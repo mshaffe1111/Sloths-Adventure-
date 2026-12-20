@@ -47,7 +47,7 @@ export function warmGround(w: number): boolean {
   if (!imgs.has(w) && typeof Image !== 'undefined') {
     const im = new Image();
     imgs.set(w, im);
-    trackAtlas(im, groundUrl(w), () => { ready.add(w); }, () => { imgs.delete(w); }, () => { imgs.delete(w); ready.delete(w); cleanFills.delete(w); });
+    trackAtlas(im, groundUrl(w), () => { ready.add(w); }, () => { imgs.delete(w); }, () => { imgs.delete(w); ready.delete(w); cleanFills.delete(w); for (const k of [...cleanLips.keys()]) if (k.startsWith(`${w}:`)) cleanLips.delete(k); });
   }
   return ready.has(w);
 }
@@ -116,9 +116,11 @@ export function fillCopies(w: number, v: number): FillCopy[] | null {
 }
 /** each world's clean fills (fillCopies), baked once its sheet is in; null where the page could not bake one */
 const cleanFills = new Map<number, Array<HTMLCanvasElement | null | undefined>>();
-/** every clean fill baked (TEST: a soil tile drawn from one is soil, not a ground square, groundSeams.test.ts) */
-const cleanSet = new WeakSet<object>();
-export const isCleanFill = (c: unknown): boolean => typeof c === 'object' && c !== null && cleanSet.has(c);
+/** every clean copy baked (a soil fill, fillTile; a lip, lipTile) and the sheet frame's corner it holds (TEST: a piece drawn from one
+ *  is that frame of the sheet, not a ground square, groundSeams.test.ts) */
+const cleanOrigin = new WeakMap<object, { x: number; y: number }>();
+export const cleanCopyOrigin = (c: unknown): { x: number; y: number } | undefined => (typeof c === 'object' && c !== null ? cleanOrigin.get(c) : undefined);
+export const isCleanCopy = (c: unknown): boolean => cleanCopyOrigin(c) !== undefined;
 /** the bake's time and memory, per world (TEST, tools: soilseam.cjs reports them) */
 export const cleanFillStats = new Map<number, { ms: number; bytes: number; count: number }>();
 function bakeCleanFills(w: number, img: HTMLImageElement): Array<HTMLCanvasElement | null | undefined> {
@@ -138,7 +140,7 @@ function bakeCleanFills(w: number, img: HTMLImageElement): Array<HTMLCanvasEleme
       for (const [sx, sy, sw, sh, dx, dy, dw, dh] of plan) cx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
       bytes += f.w * f.h * 4;
       count++;
-      cleanSet.add(c);
+      cleanOrigin.set(c, { x: f.x, y: f.y });
       return c;
     } catch {
       return null;
@@ -376,7 +378,9 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
     // (clear of the soil row packed above it, each row drawn where the whole frame put it: lipSrc)
     const [sx, sy, sw, sh] = lipSrc(l);
     const k = h / l.h;
-    ctx.drawImage(img, sx, sy, sw, sh, x, top + (sy - l.y) * k, LIP_W + 0.6, sh * k);
+    // (from the lip with its keying fringe recoloured: lipTile)
+    const [src, bx, by] = lipTile(w, l, img);
+    ctx.drawImage(src, sx - l.x + bx, sy - l.y + by, sw, sh, x, top + (sy - l.y) * k, LIP_W + 0.6, sh * k);
   }
   return true;
 }
@@ -434,9 +438,10 @@ export function drawUnderside(ctx: C, w: number, key: string, x0: number, x1: nu
         const t = Math.floor(x / LIP_W);
         const xe = Math.min(x1, x + 2, (t + 1) * LIP_W);
         const l = ls[(((t + 1) % ls.length) + ls.length) % ls.length];
-        const sx = l.x + (x - t * LIP_W) * k, top = edge((x + xe) / 2) - hide - oy;
-        b.drawImage(img, sx, l.y + sy0, (xe - x) * k, sb - sy0, x - x0, top, xe - x + 0.3, bandH + 0.3);
-        b.drawImage(img, sx, l.y + sb, (xe - x) * k, g.lip.h - LIP_INSET - sb, x - x0, top + bandH, xe - x + 0.3, rootH);
+        const [src, bx, by] = lipTile(w, l, img);
+        const sx = bx + (x - t * LIP_W) * k, top = edge((x + xe) / 2) - hide - oy;
+        b.drawImage(src, sx, by + sy0, (xe - x) * k, sb - sy0, x - x0, top, xe - x + 0.3, bandH + 0.3);
+        b.drawImage(src, sx, by + sb, (xe - x) * k, g.lip.h - LIP_INSET - sb, x - x0, top + bandH, xe - x + 0.3, rootH);
         x = xe;
       }
       b.setTransform(1, 0, 0, 1, 0, 0);
@@ -478,6 +483,77 @@ export function drawUnderside(ctx: C, w: number, key: string, x0: number, x1: nu
  * sheet is its own continuation, and a cut would show at every repeat.
  */
 export const LIP_INSET = 4;
+/** how much warmer (red minus blue, of 255) than the band just above it an edge pixel must be to be the keying's fringe (despillLip) */
+export const FRINGE_WARM = 6;
+/**
+ * THE LIP'S FRINGE (ENG-SOILSEAM, the lead 6:01 PM): the lip strips of Worlds 3, 4, 7, 8, 9 and 10 carry a warm, pinkish fringe along
+ * their band's bottom edge, left by the keying they were cut out with (World 4: rows 77-81 of 160 go from the band's (66,96,103) to
+ * (96,94,96)), a thin reddish line straight along every bank at the band's bottom. In each column of a lip's pixels (`px`, RGBA, w x h):
+ * the band is the longest run of opaque rows (alpha 250 or more); the rows from 3 above its last row to 3 below it whose pixel is more than
+ * FRINGE_WARM warmer than the band 5-7 rows above take that band's colour, their alpha kept. A column whose longest run is a root hanging
+ * on below the band, or whose edge is no warmer than its band (Worlds 1, 2, 5, 6), is left as painted. Returns the pixels changed.
+ */
+export function despillLip(px: Uint8ClampedArray, w: number, h: number): number {
+  let changed = 0;
+  for (let x = 0; x < w; x++) {
+    let end = -1, len = 0, run = -1;
+    for (let y = 0; y <= h; y++) {
+      const a = y < h ? px[(y * w + x) * 4 + 3] : 0;
+      if (a >= 250) { if (run < 0) run = y; }
+      else if (run >= 0) { if (y - run > len) { len = y - run; end = y - 1; } run = -1; }
+    }
+    if (end < 7 || len < 10) continue;
+    let r = 0, g = 0, b = 0;
+    for (let y = end - 7; y <= end - 5; y++) { const i = (y * w + x) * 4; r += px[i]; g += px[i + 1]; b += px[i + 2]; }
+    r /= 3; g /= 3; b /= 3;
+    for (let y = end - 3; y <= Math.min(h - 1, end + 3); y++) {
+      const i = (y * w + x) * 4;
+      if (!px[i + 3] || px[i] - px[i + 2] - (r - b) <= FRINGE_WARM) continue;
+      px[i] = r; px[i + 1] = g; px[i + 2] = b;
+      changed++;
+    }
+  }
+  return changed;
+}
+/** each lip with its fringe recoloured (despillLip), baked once its sheet is in, by `world:x,y`; null where the page could not */
+const cleanLips = new Map<string, HTMLCanvasElement | null>();
+/** the despill's time, memory and pixels changed, per world (TEST, tools: soilseam.cjs reports them) */
+export const cleanLipStats = new Map<number, { ms: number; bytes: number; count: number; changed: number }>();
+/**
+ * Where lip `l` of world w is drawn from: [source, x, y] of its frame's corner, the despilled copy (despillLip) when it could be made,
+ * else the sheet (its frame where GROUND_FRAMES puts it). Baked the first time it is asked for after the sheet is in, and again when the
+ * phone has taken the copy back.
+ */
+export function lipTile(w: number, l: { x: number; y: number; w: number; h: number }, img: HTMLImageElement): [CanvasImageSource, number, number] {
+  const id = `${w}:${l.x},${l.y}`;
+  let c = cleanLips.get(id);
+  if (c && canvasLost(c, 'clean lip')) c = undefined;
+  if (c === undefined) {
+    const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+    c = null;
+    let changed = 0;
+    try {
+      const cv = document.createElement('canvas');
+      cv.width = l.w;
+      cv.height = l.h;
+      const x = cv.getContext('2d', { willReadFrequently: true });
+      if (x) {
+        x.drawImage(img, l.x, l.y, l.w, l.h, 0, 0, l.w, l.h);
+        const d = x.getImageData(0, 0, l.w, l.h);
+        changed = despillLip(d.data, l.w, l.h);
+        x.putImageData(d, 0, 0);
+        c = cv;
+        cleanOrigin.set(cv, { x: l.x, y: l.y });
+      }
+    } catch {
+      c = null;
+    }
+    cleanLips.set(id, c);
+    const st = cleanLipStats.get(w) ?? { ms: 0, bytes: 0, count: 0, changed: 0 };
+    cleanLipStats.set(w, { ms: st.ms + ((typeof performance !== 'undefined' ? performance.now() : 0) - t0), bytes: st.bytes + (c ? l.w * l.h * 4 : 0), count: st.count + (c ? 1 : 0), changed: st.changed + changed });
+  }
+  return c ? [c, 0, 0] : [img, l.x, l.y];
+}
 /** the part of a lip a repeat is drawn from (its frame, LIP_INSET in from its top and bottom, its full width) */
 export function lipSrc(l: { x: number; y: number; w: number; h: number }): [number, number, number, number] {
   return [l.x, l.y + LIP_INSET, l.w, l.h - 2 * LIP_INSET];

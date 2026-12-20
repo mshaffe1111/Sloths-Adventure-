@@ -113,6 +113,44 @@ const ZOOMS = [1.0, 1.4815, 2.5];
     for (const q of rows) if (q.max > 8) console.log(`  copy vs two-piece w${q.w} fill ${q.v} zoom ${q.s}: largest ${q.max}/255, mean ${q.mean}, pixels over 8: ${q.over8}`);
     console.log(`clean copy vs the two-piece draw: ${rows.length} tiles (cut fills x ${ZOOMS.length} zooms), largest ${worst}/255, worst mean ${worstMean}, pixels over 8/255 ${px8} (information: the two-piece draw met its strip on a fractional pixel)`);
   }
+  // ---- (4) THE LIP'S FRINGE (despillLip): each world's lips as the sheet has them and as drawn from (lipTile): the band bottom's warmth
+  //      over the band's, judged on w4 and w8 (warm before, at most FRINGE_MAX after); on the clean sheets (w1, w2, w5, w6) the pixels the
+  //      copy changes, judged at most CLEAN_MAX of a lip ----
+  const FRINGE_MAX = 8, CLEAN_MAX = 0.002;
+  const lips = process.env.SOILSEAM_ROWS === '0' ? [] : await pg.evaluate(async () => {
+    const gp = await import('/src/game/groundPaint.ts');
+    const ad = await import('/src/game/groundAtlasData.ts');
+    const out = [];
+    for (let w = 1; w <= 10; w++) {
+      if (!gp.warmGround(w)) continue;
+      const img = gp.groundSheetImage(w);
+      for (const l of ad.GROUND_FRAMES[w].lips ?? [ad.GROUND_FRAMES[w].lip]) {
+        const read = (src, sx, sy) => { const c = document.createElement('canvas'); c.width = l.w; c.height = l.h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, sx, sy, l.w, l.h, 0, 0, l.w, l.h); return x.getImageData(0, 0, l.w, l.h).data; };
+        const raw = read(img, l.x, l.y);
+        const t = gp.lipTile ? gp.lipTile(w, l, img) : [img, l.x, l.y];
+        const drawn = read(t[0], t[1], t[2]);
+        // (the warmth of the band's bottom edge over the band above it, per column, the median: rows 76-81 against 66-73 of 160)
+        const fr = (a) => { const xs = []; for (let x = 0; x < l.w; x += 2) { let e = -1e9, b = 0, n = 0; for (let y = 66; y <= 73; y++) { const i = (y * l.w + x) * 4; if (a[i + 3] > 100) { b += a[i] - a[i + 2]; n++; } } if (!n) continue; b /= n; for (let y = 76; y <= 81; y++) { const i = (y * l.w + x) * 4; if (a[i + 3] > 100) e = Math.max(e, a[i] - a[i + 2] - b); } if (e > -1e9) xs.push(e); } xs.sort((u, v) => u - v); return xs[xs.length >> 1] ?? 0; };
+        let changed = 0;
+        for (let i = 0; i < raw.length; i += 4) if (raw[i] !== drawn[i] || raw[i + 1] !== drawn[i + 1] || raw[i + 2] !== drawn[i + 2] || raw[i + 3] !== drawn[i + 3]) changed++;
+        out.push({ w, at: `${l.x},${l.y}`, before: +fr(raw).toFixed(1), after: +fr(drawn).toFixed(1), changed, of: l.w * l.h });
+      }
+    }
+    const stats = gp.cleanLipStats ? [...gp.cleanLipStats.entries()].map(([w, q]) => `w${w}: ${q.count} lips, ${(q.bytes / 1048576).toFixed(2)} MB, ${q.ms.toFixed(1)} ms, ${q.changed} px recoloured`) : ['none (no despill on this build)'];
+    return { out, stats };
+  });
+  if (lips.out) {
+    let lipRed = 0;
+    for (const q of lips.out) {
+      const judged = q.w === 4 || q.w === 8, clean = [1, 2, 5, 6].includes(q.w);
+      const bad = (judged && q.after > FRINGE_MAX) || (clean && q.changed / q.of > CLEAN_MAX);
+      if (bad) lipRed++;
+      console.log(`  lip w${q.w} at ${q.at}: fringe ${q.before} -> ${q.after} warmer than its band; pixels changed ${q.changed} of ${q.of}${bad ? '  RED' : ''}`);
+    }
+    for (const t of lips.stats) console.log(`  despill ${t}`);
+    console.log(`lip fringe: ${lips.out.length} lips read, w4/w8 over ${FRINGE_MAX} after or a clean sheet changed over ${CLEAN_MAX * 100}%: ${lipRed}`);
+    red += lipRed;
+  }
   let seamRed = 0, seams = 0, artOff = 0;
   for (const r of rows) {
     if (r.err) { console.log(`  soil rows w${r.w}: ${r.err}`); red++; continue; }
@@ -184,15 +222,28 @@ const ZOOMS = [1.0, 1.4815, 2.5];
           return med(xs);
         };
         const above = factor(yb - 2, yb - 0.5, true), below = factor(yb + 2, yb + 5, false);
+        // (THE HAIRLINE along the band's bottom: its warmth (red - blue) on the drawn bank in the rows at the band's bottom edge against the
+        //  band 6-10 units above it, the median across the bank. Information, not judged: the warm fringe is in the lip strip's own pixels)
+        const warm = (u0, u1) => {
+          const xs = [];
+          for (let X = p.x + 300; X < p.x + span - 300; X += 1 / s) {
+            const x = Math.round((X - X0) * s);
+            let t = 0, n = 0;
+            for (let y = Math.round((u0 - T) * s); y <= Math.round((u1 - T) * s); y++) { const i = (y * W + x) * 4; t += d[i] - d[i + 2]; n++; }
+            xs.push(t / n);
+          }
+          return med(xs);
+        };
+        const fringe = +(Math.max(warm(yb - 1.5, yb - 0.5), warm(yb - 0.5, yb + 0.5)) - warm(yb - 10, yb - 6)).toFixed(1);
         const ref = factor(yb + 30, yb + 33, false) - factor(yb + 37, yb + 40, false);
-        res.push({ s, above: +above.toFixed(3), below: +below.toFixed(3), step: +(above - below).toFixed(3), ref: +ref.toFixed(3) });
+        res.push({ s, fringe, above: +above.toFixed(3), below: +below.toFixed(3), step: +(above - below).toFixed(3), ref: +ref.toFixed(3) });
       }
       return { bank: [p.x, p.y, p.width], kw, res };
     }, [ZOOMS, parseInt(stage, 10)]);
     if (r.err) { console.log(`  ${stage}: ${r.err}`); red++; continue; }
-    const bad = r.res.filter((q) => Math.abs(q.step) > BAND_MAX);
-    for (const q of r.res) console.log(`  ${stage} w${r.kw} bank ${r.bank.join(',')} zoom ${q.s}: the band darkened by ${q.above}, the soil under it by ${q.below}, apart ${q.step} (the soil's own change 7 units deeper: ${q.ref})${Math.abs(q.step) > BAND_MAX ? '  RED' : ''}`);
-    console.log(`lip band ${stage}: ${r.res.length} zooms, over ${BAND_MAX}: ${bad.length}`);
+    const bad = r.res.filter((q) => Math.abs(q.step) > BAND_MAX || q.fringe > FRINGE_MAX);
+    for (const q of r.res) console.log(`  ${stage} w${r.kw} bank ${r.bank.join(',')} zoom ${q.s}: the band darkened by ${q.above}, the soil under it by ${q.below}, apart ${q.step} (the soil's own change 7 units deeper: ${q.ref}); hairline: the band's bottom ${q.fringe} warmer (r-b) than the band${q.fringe > FRINGE_MAX ? '  RED' : ''}${Math.abs(q.step) > BAND_MAX ? '  RED' : ''}`);
+    console.log(`lip band ${stage}: ${r.res.length} zooms, band apart over ${BAND_MAX} or hairline over ${FRINGE_MAX}: ${bad.length}`);
     red += bad.length;
   }
   console.log(`TOTAL: RED ${red}`);

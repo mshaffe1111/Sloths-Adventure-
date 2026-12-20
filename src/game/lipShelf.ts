@@ -15,7 +15,7 @@
  */
 import type { Platform } from './types.ts';
 import { GROUND_FRAMES, type GroundSheet } from './groundAtlasData.ts';
-import { END_H, LIP_W, fillTile, groundSheetImage, lipSrc, soilCells, SOIL_TILE, LIP_INSET } from './groundPaint.ts';
+import { END_H, LIP_W, fillTile, groundSheetImage, lipSrc, lipTile, soilCells, SOIL_TILE, LIP_INSET } from './groundPaint.ts';
 import { lookHash } from './artRoll.ts';
 import { bakeSprite, blit } from './platformSprites.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -147,7 +147,8 @@ function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: Groun
       const l = ls[((Math.round(x / LIP_W) % ls.length) + ls.length) % ls.length];
       const [sx, sy, sw, sh] = lipSrc(l);
       const k = lipH / l.h;
-      c.drawImage(img, sx, sy, sw, sh, x - X0, top + LIP_INSET * k, LIP_W + 0.6, sh * k);
+      const [src, bx, by] = lipTile(w, l, img);
+      c.drawImage(src, sx - l.x + bx, sy - l.y + by, sw, sh, x - X0, top + LIP_INSET * k, LIP_W + 0.6, sh * k);
     }
     c.restore();
   }
