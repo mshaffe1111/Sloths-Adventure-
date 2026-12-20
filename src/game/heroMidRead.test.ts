@@ -56,6 +56,7 @@ test('no engine.ts reader adds half his width to his x or his height to his feet
     ['const cx = p.x + p.width / 2, cy = p.y - p.height / 2;', 1], // somethingToKick: the kick reach (next engine job)
     ['const cx = p.x + p.width / 2;', 1], // heartFall: which gap he fell at (next engine job)
     ['const feet = p.y + p.height;', 1], // the tip band (next engine job)
+    ['const mid = p.x + p.width / 2;', 1], // the camera's chase lead: 1-8's chase framing rests on it (the lead's call; ENG-W4MID REPORT)
   ]);
   const read = /\b(this\.player|p)\.x \+ (this\.player|p)\.width\b(?!\s*\*)|\b(this\.player|p)\.y \+ (this\.player|p)\.height\b(?!\s*\*)/;
   const found: string[] = [];

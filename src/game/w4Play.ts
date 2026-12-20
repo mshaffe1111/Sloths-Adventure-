@@ -1502,23 +1502,20 @@ export function drawSettleGlow(ctx: CanvasRenderingContext2D, s: PatienceSpot, r
   ctx.save();
   ctx.translate(cx, s.y - 4);
   ctx.scale(1, 0.22);
+  // (its rim at the spot's own ends, w4Kit.ts SPOT_MARK, ENG-W4MID: the mark tells the truth; a brighter band in the glow at `e`, the glow
+  //  soft past it. A band in the fill, not a stroke: the mist's software-canvas test draws only fills, mistLook.test.ts)
+  const rim = (s.x1 - s.x0) / 2, e = rim / half;
   const g = ctx.createRadialGradient(0, 0, 4, 0, 0, half);
   g.addColorStop(0, `rgba(254, 249, 195, ${0.7 * a})`);
-  g.addColorStop(0.6, `rgba(253, 230, 138, ${0.32 * a})`);
+  g.addColorStop(Math.max(0, Math.min(0.6, e - 0.2)), `rgba(253, 230, 138, ${0.32 * a})`);
+  g.addColorStop(Math.max(0, e - 0.12), `rgba(253, 230, 138, ${0.3 * a})`);
+  g.addColorStop(e, `rgba(254, 249, 195, ${0.46 * a})`);
+  g.addColorStop(Math.min(1, e + 0.12), `rgba(253, 230, 138, ${0.12 * a})`);
   g.addColorStop(1, 'rgba(253, 230, 138, 0)');
   ctx.fillStyle = g;
   ctx.beginPath();
   ctx.arc(0, 0, half, 0, Math.PI * 2);
   ctx.fill();
-  ctx.restore();
-  // its rim at the spot's own ends (w4Kit.ts SPOT_MARK, ENG-W4MID: the mark tells the truth; the glow stays soft past it)
-  const rim = (s.x1 - s.x0) / 2;
-  ctx.save();
-  ctx.strokeStyle = `rgba(253, 230, 138, ${0.55 * a})`;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.ellipse(cx, s.y - 4, rim, Math.min(10, rim * 0.22), 0, 0, Math.PI * 2);
-  ctx.stroke();
   ctx.restore();
   // motes rising off it: each a tiny soft glow (the pre-rendered glow, no hard dot)
   const mote = glowPic('#fef9c3', 'fly');

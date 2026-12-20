@@ -7774,7 +7774,10 @@ export class GameEngine {
     // (a laid chase, or a stage's rolling nuts: over its span the view leads so a hazard's drop and roll are seen a second and more
     // before they reach him at a full run, cameraFollow.ts chaseSpan; the span is the stage's own data, so it holds over every fork)
     const span = this.chaseSpanOf(this.currentStage);
-    const mid = heroMid(p);
+    // (ENG-W4MID: x + width / 2 is 22 px AHEAD of his middle (heroPoint.ts), and 1-8's chase framing rests on it: read as his middle, his
+    // middle sits CHASE_VIEW.backMin (44 px upright) in from the edge as that constant says, and a dropping nut is seen 0.93 s ahead on an
+    // upright phone, under the 1 s chaseCamera.test.ts holds. Kept as it was until the lead rules: backMin, or the 1 s on upright Normal)
+    const mid = p.x + p.width / 2;
     // (and over a stage's tip the view leans back: the whole branch end falls behind him as he swings off it, cameraFollow.ts TIP_VIEW)
     // (from the moment he is off the ground at it, on its liana or in the air, its swing back over the tip included, until he is
     // TIP_VIEW.after past it; on the run in, the chase lead shows the liana he jumps for)
