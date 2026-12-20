@@ -26,7 +26,7 @@ import { ROCK, rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { KNOT_MARK_FADE, WAIT_CUE, WAIT_LINE, besideDot, besidePlace, caughtAt, dotWaitAt, nearSpot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, knotWaitKind, newKnot, newWaitCue, stepKnot, stepWaitCue, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes, type WaitCue, type WaitKind } from './w4Kit.ts';
+import { KNOT_MARK_FADE, WAIT_CUE, spotGlow, WAIT_LINE, besideDot, besidePlace, caughtAt, dotWaitAt, nearSpot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, knotWaitKind, newKnot, newWaitCue, stepKnot, stepWaitCue, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes, type WaitCue, type WaitKind } from './w4Kit.ts';
 import { NET, stillOnNet, type Net } from './net.ts';
 import { drawSlitPatch, drawTangledDot } from './netArt.ts';
 import { SLIT_CUE, SLIT_WHERE, atSlit, byFarKnot, dotAtSlit, newScout, newSlit, newSlitCue, scoutAt, slitMark, slitOpen, slitTimes, stepScout, stepSlit, stepSlitCue, tripHazard, type ScoutState, type Slit, type SlitCue, type SlitState, type SlitTimes } from './w4Net.ts';
@@ -1298,7 +1298,7 @@ export class W4Play {
       // and his spot's ring leave it: the engine keeps leftX KNOT_LEFT_IN px in from the left edge (engine.ts updateCamera), so leftX is at
       // most KNOT_LEFT_IN - SLIT_CUE.edge right of his body's and his ring's left edge, both then at least SLIT_CUE.edge in. The lead's
       // look 12-20 at ENG-WAITHELP's stills: with the knot right of his spot (4-5's first), he stood on the left edge, his ring touching it)
-      const ring = knotSpotX(k) - Math.max(34, (k.x1 - k.x0) / 2 + 16);
+      const ring = knotSpotX(k) - spotGlow((k.x1 - k.x0) / 2);
       const left = Math.min(px - PLAYER_HALF, ring) - SLIT_CUE.edge + KNOT_LEFT_IN;
       if (u > 0 && (!best || u > best.u)) best = { x: k.x, y: Math.min((k.y + feetY) / 2, k.y + 60), u, leftX: Math.min(k.x, left) };
     });
@@ -1495,7 +1495,7 @@ export class W4Play {
  * a mist spot's glow (4-6, 4-9): a soft pale light along the ledge where standing still settles the mist, breathing slowly, with a few
  * motes rising; it fades as the mist settles (he has found it); a settled mist stays settled, so it never comes back
  */
-function drawSettleGlow(ctx: CanvasRenderingContext2D, s: PatienceSpot, reveal: number, t: number) {
+export function drawSettleGlow(ctx: CanvasRenderingContext2D, s: PatienceSpot, reveal: number, t: number) {
   const a = (1 - reveal) * (0.55 + 0.2 * Math.sin(t * 2.2 + s.x0 * 0.01));
   if (a <= 0.02) return;
   const cx = (s.x0 + s.x1) / 2, half = (s.x1 - s.x0) / 2 + 20;
@@ -1510,6 +1510,15 @@ function drawSettleGlow(ctx: CanvasRenderingContext2D, s: PatienceSpot, reveal: 
   ctx.beginPath();
   ctx.arc(0, 0, half, 0, Math.PI * 2);
   ctx.fill();
+  ctx.restore();
+  // its rim at the spot's own ends (w4Kit.ts SPOT_MARK, ENG-W4MID: the mark tells the truth; the glow stays soft past it)
+  const rim = (s.x1 - s.x0) / 2;
+  ctx.save();
+  ctx.strokeStyle = `rgba(253, 230, 138, ${0.55 * a})`;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(cx, s.y - 4, rim, Math.min(10, rim * 0.22), 0, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.restore();
   // motes rising off it: each a tiny soft glow (the pre-rendered glow, no hard dot)
   const mote = glowPic('#fef9c3', 'fly');
@@ -1991,11 +2000,13 @@ export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: Pati
 export const knotRing = (k: Pick<DotKnot, 'releases'>): boolean => k.releases.kind !== 'net';
 
 /** the glowing mark of a place he waits at (a knot's spot, a slit's hold place: ENG-SLITCUE): a soft glow at his feet with Dot's little
- *  landing mark in it, and a ring round it that fills as he keeps still (`lit`, 0..1); `mark` its brightness (0 = gone) */
-export function drawSpotMark(ctx: CanvasRenderingContext2D, cx: number, gy: number, rx: number, mark: number, lit: number, t: number) {
+ *  landing mark in it, and a ring round it that fills as he keeps still (`lit`, 0..1); `mark` its brightness (0 = gone). `rim`: the
+ *  place's own half-width, where its rim is drawn (w4Kit.ts SPOT_MARK: his middle inside the rim is on it); `glow`: the soft glow's */
+export function drawSpotMark(ctx: CanvasRenderingContext2D, cx: number, gy: number, rim: number, mark: number, lit: number, t: number, glow = spotGlow(rim)) {
   ctx.save();
   const pulse = 0.75 + 0.25 * Math.sin(t * 3.2);
   ctx.globalAlpha = mark;
+  const rx = glow;
   const g = ctx.createRadialGradient(cx, gy, 2, cx, gy, rx);
   g.addColorStop(0, `rgba(190, 255, 220, ${0.7 * pulse + 0.25 * lit})`);
   g.addColorStop(0.6, `rgba(110, 231, 183, ${0.38 * pulse + 0.2 * lit})`);
@@ -2019,13 +2030,13 @@ export function drawSpotMark(ctx: CanvasRenderingContext2D, cx: number, gy: numb
   ctx.strokeStyle = `rgba(167, 243, 208, ${0.35 + 0.2 * pulse})`;
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.ellipse(cx, gy, rx - 6, 10, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, gy, rim, 10, 0, 0, Math.PI * 2);
   ctx.stroke();
   if (lit > 0) {
     ctx.strokeStyle = 'rgba(236, 253, 245, 0.9)';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.ellipse(cx, gy, rx - 6, 10, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lit);
+    ctx.ellipse(cx, gy, rim, 10, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lit);
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
@@ -2040,10 +2051,10 @@ export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotStat
   if (mark > 0 && k.snag && (st.phase === 'caught' || st.phase === 'free')) {
     // (caught, DotKnot.snag: the place is beside her now, so the mark is there, its ring filling as he keeps still: ENG-WAITHELP)
     const b = besidePlace(k);
-    drawSpotMark(ctx, b.x, b.feet - 2, 34, mark, st.phase === 'caught' ? Math.min(1, st.t / T.free) : 1, t);
+    drawSpotMark(ctx, b.x, b.feet - 2, 28, mark, st.phase === 'caught' ? Math.min(1, st.t / T.free) : 1, t, 34);
     ctx.lineCap = 'round';
   } else if (mark > 0) {
-    drawSpotMark(ctx, knotSpotX(k), k.ground - 2, Math.max(34, (k.x1 - k.x0) / 2 + 16), mark, st.phase === 'tied' ? Math.min(1, st.t / T.ask) : 1, t);
+    drawSpotMark(ctx, knotSpotX(k), k.ground - 2, (k.x1 - k.x0) / 2, mark, st.phase === 'tied' ? Math.min(1, st.t / T.ask) : 1, t);
     // (its knot ring is stroked with the mark's round ends, as before the mark had its own function)
     ctx.lineCap = 'round';
   }
@@ -2104,7 +2115,7 @@ export function drawSlit(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState &
   // (ENG-SLITCUE) its hold place: the knot spot's own glowing mark (drawSpotMark), lit while it is shut, its ring filling as he holds it
   // open, fading once she is through (w4Net.ts slitMark). Easy's wider place, a wider mark
   const mark = slitMark(st, since);
-  if (mark > 0) drawSpotMark(ctx, (s.x0 + s.x1) / 2, s.feet - 2, Math.max(34, (s.x1 - s.x0) / 2 + T.wider + 16), mark, st.phase === 'shut' ? Math.min(1, st.t / T.hold) : 1, t);
+  if (mark > 0) drawSpotMark(ctx, (s.x0 + s.x1) / 2, s.feet - 2, (s.x1 - s.x0) / 2 + T.wider, mark, st.phase === 'shut' ? Math.min(1, st.t / T.hold) : 1, t);
 }
 
 /** Dot waiting at a slit's near edge for him (`waiting`: he is on its net while it is shut), in its open middle as he holds it, and
@@ -2124,7 +2135,7 @@ export function drawSlitDot(ctx: CanvasRenderingContext2D, s: Slit, st: SlitStat
 export function drawFrondSpot(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, t: number, sinceDone: number, shaded: boolean) {
   if (shaded && !st.done) return;
   const mark = st.done ? Math.max(0, 1 - sinceDone / KNOT_MARK_FADE) : 1;
-  if (mark > 0) drawSpotMark(ctx, (s.x0 + s.x1) / 2, s.y - 2, Math.max(34, (s.x1 - s.x0) / 2 + 16), mark, st.done ? 1 : Math.min(1, st.level), t);
+  if (mark > 0) drawSpotMark(ctx, (s.x0 + s.x1) / 2, s.y - 2, (s.x1 - s.x0) / 2, mark, st.done ? 1 : Math.min(1, st.level), t);
 }
 
 /** Dot waiting for him just over a frond's spot (w4Kit.ts dotWaitAt), facing the way it unrolls */

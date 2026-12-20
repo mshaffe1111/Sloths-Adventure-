@@ -28,6 +28,7 @@ import { StuckWatch, stuckLine } from './stuckHelper.ts';
 import { takeGuideShown } from './guideShown.ts';
 import { W5_STEP_HELP, W5_STEP_HELP_KEYS, W5_STEP_HELP_PAD } from './w5Lines.ts';
 import { KICK_NEAR_PX, refinedControls } from './refinedControls.ts';
+import { heroFeet, heroLeft, heroMid, heroRight } from './heroPoint.ts';
 import { SectionTrack } from './sectionTrack.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
@@ -747,7 +748,7 @@ export class GameEngine {
     if (!t || this.humMusic) return;
     if (this.drumBeat?.t !== t) this.drumBeat = { t, b: { beats: t.beats, beat: tempoBeat(t, this.easy) } };
     // (the twist, ENG-29-e G1: doubled while his middle is inside a span the brief's mark laid, tempo.ts drumDoubled, on both settings)
-    sound.drumTick(this.drumBeat.b, this.gameTime, drumDoubled(t, this.player.x + this.player.width / 2));
+    sound.drumTick(this.drumBeat.b, this.gameTime, drumDoubled(t, heroMid(this.player)));
   }
   private set gameTime(t: number) { this.clock.seek(t); }
   private standingOnId: number = -1;
@@ -1771,7 +1772,7 @@ export class GameEngine {
     if (!this.viewCssW) return null;
     const p = this.player;
     const run = this.dotRun;
-    const wx = run ? run.fl.x : p.x + p.width / 2;
+    const wx = run ? run.fl.x : heroMid(p);
     const wy = run ? run.fl.y : p.y - 50; // (his drawing stands well above his box: head about 125 up, feet about 10 down)
     return { x: (wx - this.camera.x) * this.zoom, y: (wy - this.camera.y) * this.zoom };
   }
@@ -2154,7 +2155,7 @@ export class GameEngine {
     this.drumStep();
     this.barStep();
     // (a breathing row aimed at his last put-back: when he reaches its mark, the pace he came back at is kept for the next: breathAim.ts)
-    if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, this.player.x + this.player.width / 2, this.clock.time(), this.breathLags);
+    if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, heroMid(this.player), this.clock.time(), this.breathLags);
     this.irisOpen = Math.max(0, this.irisOpen - dt);
     if (this.irisOpen <= 0) this.tangleWarm = 0;
     // every liana swings on its own (the climbing vines hang still): it is drawn, and caught, where its swing puts it now
@@ -7282,7 +7283,7 @@ export class GameEngine {
     // a breathing row ahead never meets him in lockstep (breathAim.ts, FIX-284): each is turned on its breath to have just risen as he
     // comes to it (at the soonest the first time, then as late as he came back last time), while the iris is still fully closed
     // (nothing is seen to jump)
-    this.breathWatch = aimBreaths(this.platforms, p.x + p.width / 2, this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+    this.breathWatch = aimBreaths(this.platforms, heroMid(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
     // (a phrase counting in or playing ends its run; it starts again on the first ONE after he steps off its ledge: phrase.ts)
     this.bar?.putBack(p.x, p.y, this.gameTime);
     // (the stage's runtime pieces put back what his run changed: pieces/index.ts)
@@ -7544,7 +7545,7 @@ export class GameEngine {
     [...(this.proto?.gen2?.waterWarnings ?? []), ...(this.currentStage.waterSigns ?? [])].forEach((w, i) => {
       if (w.x < x0 - 80 || w.x > x1 + 80) return;
       // (it rattles for a moment as he comes up to it: once each time he comes within reach)
-      const near = Math.abs(this.player.x + this.player.width / 2 - w.x) < 150 && Math.abs(this.player.y + this.player.height - w.y) < 200;
+      const near = Math.abs(heroMid(this.player) - w.x) < 150 && Math.abs(heroFeet(this.player) - w.y) < 200;
       if (near && !this.signNear.has(i)) this.signNear.set(i, this.gameTime);
       else if (!near) this.signNear.delete(i);
       const since = this.signNear.has(i) ? this.gameTime - this.signNear.get(i)! : undefined;
@@ -7595,12 +7596,12 @@ export class GameEngine {
    */
   private drawZoneOver(ctx: CanvasRenderingContext2D) {
     const p = this.player;
-    const cx = p.x + p.width / 2;
+    const cx = heroMid(p);
     const zs = this.zonePools();
     const i = zs.findIndex((z) => cx > z.x0 && cx < z.x1 && p.y > z.surfaceY + 4);
     if (i < 0) return;
     const w = zs[i];
-    let a = Math.max(w.x0, p.x - 40), b = Math.min(w.x1, p.x + p.width + 40);
+    let a = Math.max(w.x0, heroLeft(p) - 40), b = Math.min(w.x1, heroRight(p) + 40);
     for (const q of this.platforms) {
       if (!paintedBank(q) || q.y > w.surfaceY + 10 || q.y + q.height < w.surfaceY) continue;
       if (q.x + q.width <= cx) a = Math.max(a, q.x + q.width + ZONE_INSET);
@@ -7773,7 +7774,7 @@ export class GameEngine {
     // (a laid chase, or a stage's rolling nuts: over its span the view leads so a hazard's drop and roll are seen a second and more
     // before they reach him at a full run, cameraFollow.ts chaseSpan; the span is the stage's own data, so it holds over every fork)
     const span = this.chaseSpanOf(this.currentStage);
-    const mid = p.x + p.width / 2;
+    const mid = heroMid(p);
     // (and over a stage's tip the view leans back: the whole branch end falls behind him as he swings off it, cameraFollow.ts TIP_VIEW)
     // (from the moment he is off the ground at it, on its liana or in the air, its swing back over the tip included, until he is
     // TIP_VIEW.after past it; on the run in, the chase lead shows the liana he jumps for)
@@ -8385,7 +8386,7 @@ export class GameEngine {
     const n = kit.wantThings(this.thingBuf);
     if (!n) return;
     const v = this.fillMarkView();
-    const him = this.player.x + this.player.width / 2;
+    const him = heroMid(this.player);
     for (let i = 0; i < n; i++) {
       const th = this.thingBuf[i];
       if (!thingMark(th, him, v, this.thingMk, this.onCard)) continue;
@@ -9708,7 +9709,7 @@ export class GameEngine {
     if (this.slideRun) {
       const p = this.player;
       const at = (x: number, y: number): [number, number] => [(x - this.camera.x) * this.zoom, (y - this.camera.y) * this.zoom];
-      this.slideRun.overlay(ctx, dpr, this.viewCssW, this.viewCssH, at, at(p.x + p.width / 2, p.y - 130));
+      this.slideRun.overlay(ctx, dpr, this.viewCssW, this.viewCssH, at, at(heroMid(p), p.y - 130));
     }
 
     ctx.restore(); // end DPR transform
@@ -9831,9 +9832,9 @@ export class GameEngine {
       // (never over her or the way ahead of her: the law, D10)
       const law = this.mcLaw;
       const pv = this.mcProbe;
-      law.body.x0 = sx(p.x) - 10;
+      law.body.x0 = sx(heroLeft(p)) - 10;
       law.body.y0 = sy(p.y - p.height) - 10;
-      law.body.x1 = sx(p.x + p.width) + 10;
+      law.body.x1 = sx(heroRight(p)) + 10;
       law.body.y1 = sy(p.y) + 6;
       pv.px = p.x;
       pv.py = p.y;

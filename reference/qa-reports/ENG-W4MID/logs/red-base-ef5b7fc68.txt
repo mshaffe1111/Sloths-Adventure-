@@ -1,0 +1,484 @@
+ef5b7fc68282fd7d68a0088ef4966203cdedaed5
+TAP version 13
+# Subtest: the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+not ok 1 - the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  ---
+  duration_ms: 158.222635
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/heroMidRead.test.ts:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    162 !== 140
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 140
+  actual: 162
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/heroMidRead.test.ts:40:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 2-2's breathing rows are aimed from his middle: each row's soonest is its mark less his x, at his top run speed
+not ok 2 - 2-2's breathing rows are aimed from his middle: each row's soonest is its mark less his x, at his top run speed
+  ---
+  duration_ms: 43.264845
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/heroMidRead.test.ts:43:1'
+  failureType: 'testCodeFailure'
+  error: 'row at mark 9703: soonest 0.624561403508772 from his x 9503'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/heroMidRead.test.ts:50:41)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+not ok 3 - no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+  ---
+  duration_ms: 6.075645
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/heroMidRead.test.ts:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    his middle is his x (heroPoint.ts heroMid), his feet his y (heroFeet)
+    + actual - expected
+    
+    + [
+    +   'engine.ts:750 sound.drumTick(this.drumBeat.b, this.gameTime, drumDoubled(t, this.player.x + this.player.width / 2));',
+    +   'engine.ts:1774 const wx = run ? run.fl.x : p.x + p.width / 2;',
+    +   'engine.ts:2157 if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, this.player.x + this.player.width / 2, th',
+    +   'engine.ts:7285 this.breathWatch = aimBreaths(this.platforms, p.x + p.width / 2, this.clock.time(), PHYS.maxRun, this.clock, this.breath',
+    +   'engine.ts:7547 const near = Math.abs(this.player.x + this.player.width / 2 - w.x) < 150 && Math.abs(this.player.y + this.player.height ',
+    +   'engine.ts:7603 let a = Math.max(w.x0, p.x - 40), b = Math.min(w.x1, p.x + p.width + 40);',
+    +   'engine.ts:7776 const mid = p.x + p.width / 2;',
+    +   'engine.ts:8388 const him = this.player.x + this.player.width / 2;',
+    +   'engine.ts:9711 this.slideRun.overlay(ctx, dpr, this.viewCssW, this.viewCssH, at, at(p.x + p.width / 2, p.y - 130));',
+    +   'engine.ts:9836 law.body.x1 = sx(p.x + p.width) + 10;',
+    +   'engine.ts:10296 const cx = p.x + p.width / 2;'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'engine.ts:750 sound.drumTick(this.drumBeat.b, this.gameTime, drumDoubled(t, this.player.x + this.player.width / 2));'
+    1: 'engine.ts:1774 const wx = run ? run.fl.x : p.x + p.width / 2;'
+    2: 'engine.ts:2157 if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, this.player.x + this.player.width / 2, th'
+    3: 'engine.ts:7285 this.breathWatch = aimBreaths(this.platforms, p.x + p.width / 2, this.clock.time(), PHYS.maxRun, this.clock, this.breath'
+    4: 'engine.ts:7547 const near = Math.abs(this.player.x + this.player.width / 2 - w.x) < 150 && Math.abs(this.player.y + this.player.height '
+    5: 'engine.ts:7603 let a = Math.max(w.x0, p.x - 40), b = Math.min(w.x1, p.x + p.width + 40);'
+    6: 'engine.ts:7776 const mid = p.x + p.width / 2;'
+    7: 'engine.ts:8388 const him = this.player.x + this.player.width / 2;'
+    8: 'engine.ts:9711 this.slideRun.overlay(ctx, dpr, this.viewCssW, this.viewCssH, at, at(p.x + p.width / 2, p.y - 130));'
+    9: 'engine.ts:9836 law.body.x1 = sx(p.x + p.width) + 10;'
+    10: 'engine.ts:10296 const cx = p.x + p.width / 2;'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/heroMidRead.test.ts:76:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a knot over the ground (4-9): his middle inside its drawn rim is in the knot's spot, outside it is not
+not ok 4 - a knot over the ground (4-9): his middle inside its drawn rim is in the knot's spot, outside it is not
+  ---
+  duration_ms: 2.887691
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:63:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    a knot over the ground (4-9): his middle inside the drawn rim 7330..7438 counts everywhere (not at 7330, 7331, 7332..)
+    + actual - expected
+    
+    + [
+    +   7330,
+    +   7331,
+    +   7332,
+    +   7333,
+    +   7334,
+    +   7335,
+    +   7336,
+    +   7337,
+    +   7338,
+    +   7339,
+    +   7429,
+    +   7430,
+    +   7431,
+    +   7432,
+    +   7433,
+    +   7434,
+    +   7435,
+    +   7436,
+    +   7437,
+    +   7438
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 7330
+    1: 7331
+    2: 7332
+    3: 7333
+    4: 7334
+    5: 7335
+    6: 7336
+    7: 7337
+    8: 7338
+    9: 7339
+    10: 7429
+    11: 7430
+    12: 7431
+    13: 7432
+    14: 7433
+    15: 7434
+    16: 7435
+    17: 7436
+    18: 7437
+    19: 7438
+  operator: 'deepStrictEqual'
+  stack: |-
+    truthful (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:50:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:67:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a knot on a net (4-5): his middle inside its drawn rim is in the knot's spot, outside it is not
+not ok 5 - a knot on a net (4-5): his middle inside its drawn rim is in the knot's spot, outside it is not
+  ---
+  duration_ms: 0.448386
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:63:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    a knot on a net (4-5): his middle inside the drawn rim 2630..2730 counts everywhere (not at 2630, 2631, 2632..)
+    + actual - expected
+    
+    + [
+    +   2630,
+    +   2631,
+    +   2632,
+    +   2633,
+    +   2634,
+    +   2635,
+    +   2636,
+    +   2637,
+    +   2638,
+    +   2639,
+    +   2721,
+    +   2722,
+    +   2723,
+    +   2724,
+    +   2725,
+    +   2726,
+    +   2727,
+    +   2728,
+    +   2729,
+    +   2730
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 2630
+    1: 2631
+    2: 2632
+    3: 2633
+    4: 2634
+    5: 2635
+    6: 2636
+    7: 2637
+    8: 2638
+    9: 2639
+    10: 2721
+    11: 2722
+    12: 2723
+    13: 2724
+    14: 2725
+    15: 2726
+    16: 2727
+    17: 2728
+    18: 2729
+    19: 2730
+  operator: 'deepStrictEqual'
+  stack: |-
+    truthful (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:50:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:67:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a frond (4-3): his middle inside its drawn rim is on its spot, outside it is not (the child's 4676 was over the old rim)
+not ok 6 - a frond (4-3): his middle inside its drawn rim is on its spot, outside it is not (the child's 4676 was over the old rim)
+  ---
+  duration_ms: 0.500678
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:71:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    frond: his middle inside the drawn rim 4690..4830 counts everywhere (not at 4690, 4691, 4692..)
+    + actual - expected
+    
+    + [
+    +   4690,
+    +   4691,
+    +   4692,
+    +   4693,
+    +   4694,
+    +   4695,
+    +   4696,
+    +   4697,
+    +   4698,
+    +   4699,
+    +   4821,
+    +   4822,
+    +   4823,
+    +   4824,
+    +   4825,
+    +   4826,
+    +   4827,
+    +   4828,
+    +   4829,
+    +   4830
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 4690
+    1: 4691
+    2: 4692
+    3: 4693
+    4: 4694
+    5: 4695
+    6: 4696
+    7: 4697
+    8: 4698
+    9: 4699
+    10: 4821
+    11: 4822
+    12: 4823
+    13: 4824
+    14: 4825
+    15: 4826
+    16: 4827
+    17: 4828
+    18: 4829
+    19: 4830
+  operator: 'deepStrictEqual'
+  stack: |-
+    truthful (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:50:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:75:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a slit's hold place (4-5), Normal: his middle inside its drawn rim holds it, outside it does not
+not ok 7 - a slit's hold place (4-5), Normal: his middle inside its drawn rim holds it, outside it does not
+  ---
+  duration_ms: 0.401563
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:79:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    slit Normal: his middle inside the drawn rim 8318..8378 counts everywhere (not at 8318, 8319, 8320..)
+    + actual - expected
+    
+    + [
+    +   8318,
+    +   8319,
+    +   8320,
+    +   8321,
+    +   8322,
+    +   8323,
+    +   8324,
+    +   8325,
+    +   8326,
+    +   8327,
+    +   8369,
+    +   8370,
+    +   8371,
+    +   8372,
+    +   8373,
+    +   8374,
+    +   8375,
+    +   8376,
+    +   8377,
+    +   8378
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 8318
+    1: 8319
+    2: 8320
+    3: 8321
+    4: 8322
+    5: 8323
+    6: 8324
+    7: 8325
+    8: 8326
+    9: 8327
+    10: 8369
+    11: 8370
+    12: 8371
+    13: 8372
+    14: 8373
+    15: 8374
+    16: 8375
+    17: 8376
+    18: 8377
+    19: 8378
+  operator: 'deepStrictEqual'
+  stack: |-
+    truthful (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:50:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:83:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a slit's hold place (4-5), Easy: his middle inside its drawn rim holds it, outside it does not
+not ok 8 - a slit's hold place (4-5), Easy: his middle inside its drawn rim holds it, outside it does not
+  ---
+  duration_ms: 0.338467
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:79:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    slit Easy: his middle inside the drawn rim 8304..8392 counts everywhere (not at 8304, 8305, 8306..)
+    + actual - expected
+    
+    + [
+    +   8304,
+    +   8305,
+    +   8306,
+    +   8307,
+    +   8308,
+    +   8309,
+    +   8310,
+    +   8311,
+    +   8312,
+    +   8313,
+    +   8383,
+    +   8384,
+    +   8385,
+    +   8386,
+    +   8387,
+    +   8388,
+    +   8389,
+    +   8390,
+    +   8391,
+    +   8392
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 8304
+    1: 8305
+    2: 8306
+    3: 8307
+    4: 8308
+    5: 8309
+    6: 8310
+    7: 8311
+    8: 8312
+    9: 8313
+    10: 8383
+    11: 8384
+    12: 8385
+    13: 8386
+    14: 8387
+    15: 8388
+    16: 8389
+    17: 8390
+    18: 8391
+    19: 8392
+  operator: 'deepStrictEqual'
+  stack: |-
+    truthful (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:50:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMark.test.ts:83:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the tangle (4-5): its place is bigger than its mark (left as it is), so his middle anywhere inside the drawn rim is beside her
+ok 9 - the tangle (4-5): its place is bigger than its mark (left as it is), so his middle anywhere inside the drawn rim is beside her
+  ---
+  duration_ms: 0.364825
+  type: 'test'
+  ...
+# /tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMist.test.ts:10
+# import { drawSettleGlow } from './w4Play.ts';
+#          ^
+# SyntaxError: The requested module './w4Play.ts' does not provide an export named 'drawSettleGlow'
+#     at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+#     at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.5
+# Subtest: src/game/w4MidMist.test.ts
+not ok 3 - src/game/w4MidMist.test.ts
+  ---
+  duration_ms: 1406.823702
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/w4MidMist.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 1
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4846.145294
+EXIT 1

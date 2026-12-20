@@ -1,0 +1,77 @@
+/**
+ * ENG-W4MID (the lead 12-20): the engine reads Pokey's middle as his x, never x + width / 2 (heroPoint.ts: heroSprite.ts draws him round
+ * his x, and his feet are his y). Readers that took x + width / 2 read a point 22 px ahead of him:
+ *   the breath watch (2-2's breathing rows were aimed and their arrivals noted from there: breathAim.ts),
+ *   the HUD's pickup flight (heroScreenPoint), and the drum's doubling, the water sign's rattle, the water drawn over him in a zone, the
+ *   camera's chase lead, the off-screen thing marks, the slide overlay and Meeca's thought-box keep-out (drawn or heard, not played).
+ * The real engine on 2-2 (no new export: this file loads on a base without the change and is RED there by behaviour), and a source check
+ * that no engine.ts reader adds his half-width to his x or his height to his feet, but for the three the lead put in the next engine job
+ * (kick reach, heart-fall gap, tip band: they decide play on about 40 stages and move 1-1's tier calibration; ENG-W4MID REPORT).
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import './headlessDom.ts';
+import { RealPlay } from './realPlay.ts';
+import { PHYS } from './physics.ts';
+
+type Eng = {
+  player: { x: number; y: number; width: number };
+  platforms: Array<{ x: number; y: number; pad?: { by?: string; on?: string; bar?: unknown } }>;
+  camera: { x: number; y: number };
+  zoom: number;
+  viewCssW: number;
+  dotRun: unknown;
+  checkpoint: { x: number; y: number };
+  breathWatch: Array<{ mark: number; soonest: number }>;
+  heroScreenPoint(): { x: number; y: number } | null;
+  respawnAtCheckpoint(reason: string, take?: boolean, note?: boolean): void;
+};
+
+test("the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it", () => {
+  const e = new RealPlay('2-2', 1).e as unknown as Eng;
+  e.viewCssW = 412;
+  e.camera.x = 0;
+  e.camera.y = 0;
+  e.zoom = 1;
+  e.dotRun = null;
+  const at = e.heroScreenPoint();
+  assert.ok(at);
+  assert.equal(at.x, e.player.x);
+});
+
+test("2-2's breathing rows are aimed from his middle: each row's soonest is its mark less his x, at his top run speed", () => {
+  const e = new RealPlay('2-2', 1).e as unknown as Eng;
+  const rows = e.platforms.filter((q) => q.pad?.by === 'beat' && q.pad.on !== 'bites' && !q.pad.bar).sort((a, b) => a.x - b.x);
+  assert.ok(rows.length, '2-2 has breathing rows');
+  e.checkpoint = { x: rows[0].x - 300, y: rows[0].y };
+  e.respawnAtCheckpoint('pit', false, false);
+  assert.ok(e.breathWatch.length, 'rows ahead are watched');
+  for (const w of e.breathWatch) assert.ok(Math.abs(w.soonest - Math.max(0, w.mark - e.player.x) / PHYS.maxRun) < 1e-9, `row at mark ${w.mark}: soonest ${w.soonest} from his x ${e.player.x}`);
+});
+
+test('no engine.ts reader adds half his width to his x or his height to his feet (but the next job\'s three, by name)', () => {
+  const lines = fs.readFileSync(new URL('./engine.ts', import.meta.url), 'utf8').split('\n');
+  const known = new Map([
+    ['const cx = p.x + p.width / 2, cy = p.y - p.height / 2;', 1], // somethingToKick: the kick reach (next engine job)
+    ['const cx = p.x + p.width / 2;', 1], // heartFall: which gap he fell at (next engine job)
+    ['const feet = p.y + p.height;', 1], // the tip band (next engine job)
+  ]);
+  const read = /\b(this\.player|p)\.x \+ (this\.player|p)\.width\b(?!\s*\*)|\b(this\.player|p)\.y \+ (this\.player|p)\.height\b(?!\s*\*)/;
+  const found: string[] = [];
+  lines.forEach((l, i) => {
+    const m = l.match(read);
+    if (!m) return;
+    if (!l.includes('this.player.')) {
+      // (a `p` is him only where the method set p = this.player)
+      let j = i;
+      while (j > 0 && !/^\s*(const|let) p = /.test(lines[j]) && !/^  (private |public |protected )?[a-zA-Z]+\(/.test(lines[j])) j--;
+      if (!/(const|let) p = this\.player\b/.test(lines[j])) return;
+    }
+    const t = l.trim();
+    const left = known.get(t);
+    if (left) known.set(t, left - 1);
+    else found.push(`engine.ts:${i + 1} ${t.slice(0, 120)}`);
+  });
+  assert.deepEqual(found, [], 'his middle is his x (heroPoint.ts heroMid), his feet his y (heroFeet)');
+});

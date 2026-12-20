@@ -264,6 +264,16 @@ export const underKnot = (k: DotKnot, px: number, feetY: number): boolean =>
 /** the middle of a knot's spot, where its glowing mark is painted on the ground */
 export const knotSpotX = (k: DotKnot): number => (k.x0 + k.x1) / 2;
 
+/**
+ * a wait place's glowing mark (w4Play.ts drawSpotMark; ENG-W4MID, the lead 12-20: the mark tells the truth). Its rim is drawn at the
+ * place's own ends, so his middle (the engine's player x: heroSprite.ts draws him round it) inside the rim is on the place and outside
+ * it is not; the soft glow reaches `past` beyond the rim, and at least `least` from the middle. A rim drawn wider than its place (it was
+ * 10 px past each end) showed him standing on the mark while the place did not count him (castBots' child on 4-3's fronds)
+ */
+export const SPOT_MARK = { past: 16, least: 34 } as const;
+/** the mark's soft glow, for a rim of half-width `rim` (px) */
+export const spotGlow = (rim: number): number => Math.max(SPOT_MARK.least, rim + SPOT_MARK.past);
+
 /** how long the mark under a freed knot takes to fade away (s) */
 export const KNOT_MARK_FADE = 0.5;
 
