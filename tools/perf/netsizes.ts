@@ -5,7 +5,7 @@
 import '../../src/game/headlessDom.ts';
 import { generateStage } from '../../src/game/stageGenerator.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
-const NET_BAKE_PAD = 20; // netArt.ts BAKE_PAD
+import { NET_BAKE_PAD } from '../../src/game/netArt.ts';
 
 const ks = (process.argv[2] ?? '1').split(',').map(Number);
 const levels = generateAllLevels();
