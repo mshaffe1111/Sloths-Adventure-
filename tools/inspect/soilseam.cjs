@@ -12,8 +12,8 @@
 const { chromium } = require('playwright');
 const [port, list = '4-7,4-42,1-1,2-3,3-3'] = process.argv.slice(2);
 const BAND_MAX = 0.06;
-// (the band's bottom: its largest row-to-row jump in the bank's average tone, of 255: a straight line across the bank reads over this)
-const STRAIGHT_MAX = 2.5;
+// (the band's bottom: how much of the change across 6 pixel rows of the bank's average tone falls in one row: a straight line reads over this)
+const STRAIGHT_MAX = 0.5;
 const ZOOMS = [1.0, 1.4815, 2.5];
 (async () => {
   const b = await chromium.launch();
@@ -134,7 +134,8 @@ const ZOOMS = [1.0, 1.4815, 2.5];
         // (the warmth of the band's bottom edge over the band above it, per column, the median: rows 76-81 against 66-73 of 160)
         const fr = (a) => { const xs = []; for (let x = 0; x < l.w; x += 2) { let e = -1e9, b = 0, n = 0; for (let y = 66; y <= 73; y++) { const i = (y * l.w + x) * 4; if (a[i + 3] > 100) { b += a[i] - a[i + 2]; n++; } } if (!n) continue; b /= n; for (let y = 76; y <= 81; y++) { const i = (y * l.w + x) * 4; if (a[i + 3] > 100) e = Math.max(e, a[i] - a[i + 2] - b); } if (e > -1e9) xs.push(e); } xs.sort((u, v) => u - v); return xs[xs.length >> 1] ?? 0; };
         let changed = 0;
-        for (let i = 0; i < raw.length; i += 4) if (raw[i] !== drawn[i] || raw[i + 1] !== drawn[i + 1] || raw[i + 2] !== drawn[i + 2] || raw[i + 3] !== drawn[i + 3]) changed++;
+        // (the despill's colours only: the band's fade (featherLipBand) changes alpha in every world, by design; a pixel it made faint reads its colour back rounded, so only pixels still half opaque or more are compared)
+        for (let i = 0; i < raw.length; i += 4) if (raw[i + 3] >= 128 && drawn[i + 3] >= 128 && (Math.abs(raw[i] - drawn[i]) > 2 || Math.abs(raw[i + 1] - drawn[i + 1]) > 2 || Math.abs(raw[i + 2] - drawn[i + 2]) > 2)) changed++;
         out.push({ w, at: `${l.x},${l.y}`, before: +fr(raw).toFixed(1), after: +fr(drawn).toFixed(1), changed, of: l.w * l.h });
       }
     }
@@ -223,7 +224,9 @@ const ZOOMS = [1.0, 1.4815, 2.5];
           }
           return med(xs);
         };
-        const above = factor(yb - 2, yb - 0.5, true), below = factor(yb + 2, yb + 5, false);
+        // (the band where it is still whole: 12 of its 160 rows above its bottom on the head, where its fade starts; its last rows on the base)
+        const fb0 = factor(yb - 2, yb - 0.5, true), fb1 = factor(yb - (lh / 160) * 12 - 1.5, yb - (lh / 160) * 12, true);
+        const above = Number.isNaN(fb0) ? fb1 : fb0, below = factor(yb + 2, yb + 5, false);
         // (THE HAIRLINE along the band's bottom: its warmth (red - blue) on the drawn bank in the rows at the band's bottom edge against the
         //  band 6-10 units above it, the median across the bank. Information, not judged: the warm fringe is in the lip strip's own pixels)
         const warm = (u0, u1) => {
@@ -239,8 +242,10 @@ const ZOOMS = [1.0, 1.4815, 2.5];
         // (THE BAND'S STRAIGHT BOTTOM: the tone of each pixel row averaged across the bank; a straight edge is one big jump between two
         //  rows. The largest jump within 12 units of the band's bottom against the largest in the soil 20-44 units under it)
         const rowMean = (y) => { let t = 0, n = 0; for (let X = p.x + 300; X < p.x + span - 300; X += 1 / s) { const x = Math.round((X - X0) * s), i = (y * W + x) * 4; t += (d[i] + d[i + 1] + d[i + 2]) / 3; n++; } return t / n; };
-        const jump = (u0, u1) => { let m = 0; for (let y = Math.round((u0 - T) * s); y < Math.round((u1 - T) * s); y++) m = Math.max(m, Math.abs(rowMean(y + 1) - rowMean(y))); return m; };
-        const straight = +jump(yb - 12, yb + 12).toFixed(2), soilJump = +jump(yb + 20, yb + 44).toFixed(2);
+        const jump = (u0, u1, k = 1) => { let m = 0; for (let y = Math.round((u0 - T) * s); y < Math.round((u1 - T) * s); y++) m = Math.max(m, Math.abs(rowMean(y + k) - rowMean(y))); return m; };
+        // (a hard edge puts its whole change in one pixel row; a fade spreads it: one row's largest jump over the largest change across 6
+        //  rows, 1 for a step, 1/6 for an even fade; where nothing changes (under 3 of 255 across 6 rows) there is no edge)
+        const j1 = jump(yb - 12, yb + 12), j6 = jump(yb - 12, yb + 12, 6), straight = +(j6 > 3 ? j1 / j6 : 0).toFixed(2), soilJump = +(j1).toFixed(2);
         const fringe = +(Math.max(warm(yb - 1.5, yb - 0.5), warm(yb - 0.5, yb + 0.5)) - warm(yb - 10, yb - 6)).toFixed(1);
         const ref = factor(yb + 30, yb + 33, false) - factor(yb + 37, yb + 40, false);
         res.push({ s, fringe, straight, soilJump, above: +above.toFixed(3), below: +below.toFixed(3), step: +(above - below).toFixed(3), ref: +ref.toFixed(3) });
@@ -249,7 +254,7 @@ const ZOOMS = [1.0, 1.4815, 2.5];
     }, [ZOOMS, parseInt(stage, 10)]);
     if (r.err) { console.log(`  ${stage}: ${r.err}`); red++; continue; }
     const bad = r.res.filter((q) => Math.abs(q.step) > BAND_MAX || q.fringe > FRINGE_MAX || q.straight > STRAIGHT_MAX);
-    for (const q of r.res) console.log(`  ${stage} w${r.kw} bank ${r.bank.join(',')} zoom ${q.s}: the band darkened by ${q.above}, the soil under it by ${q.below}, apart ${q.step} (the soil's own change 7 units deeper: ${q.ref}); hairline: the band's bottom ${q.fringe} warmer (r-b) than the band${q.fringe > FRINGE_MAX ? '  RED' : ''}; straight edge: largest row-to-row jump at the band's bottom ${q.straight} (the soil's own ${q.soilJump})${q.straight > STRAIGHT_MAX ? '  RED' : ''}${Math.abs(q.step) > BAND_MAX ? '  RED' : ''}`);
+    for (const q of r.res) console.log(`  ${stage} w${r.kw} bank ${r.bank.join(',')} zoom ${q.s}: the band darkened by ${q.above}, the soil under it by ${q.below}, apart ${q.step} (the soil's own change 7 units deeper: ${q.ref}); hairline: the band's bottom ${q.fringe} warmer (r-b) than the band${q.fringe > FRINGE_MAX ? '  RED' : ''}; straight edge: sharpness at the band's bottom ${q.straight} (one row's largest jump ${q.soilJump} of 255 over the largest across 6 rows)${q.straight > STRAIGHT_MAX ? '  RED' : ''}${Math.abs(q.step) > BAND_MAX ? '  RED' : ''}`);
     console.log(`lip band ${stage}: ${r.res.length} zooms, band apart over ${BAND_MAX}, hairline over ${FRINGE_MAX} or straight edge over ${STRAIGHT_MAX}: ${bad.length}`);
     red += bad.length;
   }
