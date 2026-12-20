@@ -28,7 +28,11 @@ import { engineGuideLine } from './dotLines.ts';
 import { FADE_K, GUIDE, GuideQueue, TIPS_GAP_MS, CALM, type GuideLine } from './dotGuide.ts';
 import { DotSay } from './dotSay.ts';
 import { forgetSent } from './tipMemory.ts';
-import { besidePlace, caughtAt, type DotKnot } from './w4Kit.ts';
+import { caughtAt, knotSpotX, type DotKnot } from './w4Kit.ts';
+
+/** his place beside a caught Dot (w4Kit.ts besidePlace, worked out here so this file loads on a base without it): 36 px from her on the
+ *  spot's side, his feet 45 px under her middle */
+const besideHer = (k: DotKnot) => { const d = caughtAt(k), face = k.x <= knotSpotX(k) ? -1 : 1; return { x: d.x - face * 36, feet: d.y + 45 }; };
 
 /** the lead's words (the brief, 12-20) */
 const NET_KNOT = 'Not there! Hang still on the glowing spot.';
@@ -158,7 +162,7 @@ const NET_WIGGLE = { down: true }, FLOOR_WIGGLE = { left: true };
 const ROWS: Row[] = [
   { name: 'row 1, a knot on a net (4-51)', toy: TOY_NET, words: NET_KNOT, off: netOff(NET_KNOT_ROW), place: netPlace(NET_KNOT_ROW), done: knotGone, at: spotOf(NET_KNOT_ROW), wiggle: NET_WIGGLE },
   { name: 'row 1, a timed knot on a net (4-53)', toy: TOY_TIME, words: NET_KNOT, off: netOff(NET_TIME_ROW), place: netPlace(NET_TIME_ROW), done: knotGone, at: spotOf(NET_TIME_ROW), wiggle: NET_WIGGLE },
-  { name: 'row 2, the tangle (4-54)', caught: true, toy: TOY_CAUGHT, words: TANGLE, off: tangleOff, place: tanglePlace, done: (r) => w4(r).knots[0].phase === 'free', at: (r) => besidePlace(w4(r).w4.knots[0]), wiggle: NET_WIGGLE },
+  { name: 'row 2, the tangle (4-54)', caught: true, toy: TOY_CAUGHT, words: TANGLE, off: tangleOff, place: tanglePlace, done: (r) => w4(r).knots[0].phase === 'free', at: (r) => besideHer(w4(r).w4.knots[0]), wiggle: NET_WIGGLE },
   { name: 'row 3, a knot over the ground (4-39)', toy: TOY_GROUND, words: GROUND_KNOT, off: groundOff, place: groundPlace, done: knotGone, at: () => ({ x: KNOT_ROW.knot.x, feet: KNOT_ROW.floor }), wiggle: FLOOR_WIGGLE },
   { name: 'row 4, a frond (4-34)', toy: TOY_FROND, words: FROND, off: frondOff, place: frondPlace, done: (r) => w4(r).frondDone(0), at: () => ({ x: FROND_ROW.edge - FROND_ROW.stand / 2, feet: FROND_ROW.floor }), wiggle: FLOOR_WIGGLE },
 ];
@@ -228,6 +232,24 @@ for (const row of ROWS) {
       });
     });
   }
+}
+
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)`, async () => {
+    // (the engine's 110 px, engine.ts updateCamera; on a base without the export, the same number)
+    const KNOT_LEFT_IN = ((await import('./w4Play.ts')) as { KNOT_LEFT_IN?: number }).KNOT_LEFT_IN ?? 110;
+    const { SLIT_CUE } = await import('./w4Net.ts');
+    play(TOY_NET, s, (r) => {
+      netPlace(NET_KNOT_ROW)(r);
+      for (let i = 0; i < 12; i++) r.frame({});
+      const look = (w4(r) as unknown as { look(px: number, feetY: number, vw: number): { leftX?: number; u: number } | null }).look(r.p.x, r.p.y, 960);
+      const T = NET_KNOT_ROW, ring = (T.spot.x0 + T.spot.x1) / 2 - Math.max(34, (T.spot.x1 - T.spot.x0) / 2 + 16);
+      assert.ok(look && look.leftX !== undefined, `a knot look (${JSON.stringify(look)})`);
+      const viewLeft = look!.leftX! - KNOT_LEFT_IN;
+      assert.ok(Math.min(r.p.x - 22, ring) - viewLeft >= SLIT_CUE.edge, `his body and ring ${SLIT_CUE.edge} px in at least (view left ${viewLeft}, him ${r.p.x.toFixed(0)}, ring ${ring})`);
+      assert.ok(look!.leftX! <= T.knot.x, 'the knot no further right than before');
+    });
+  });
 }
 
 test('the lines as the page builds them: Dot\'s, on Tips and on Help', async () => {

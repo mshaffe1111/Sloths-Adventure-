@@ -257,6 +257,11 @@ export const CAUGHT_LINES = { pokey: 'Hold still.', dot: 'I AM holding still. Th
 /** where a knotted vine ends while it is tied: at its knot, never shorter than a rolled-up bundle at its top, never longer than itself */
 export const tiedBottom = (topY: number, bottomY: number, knotY: number): number => Math.min(bottomY, Math.max(topY + 24, knotY));
 
+/** how far in from the view's left edge the engine keeps a knot look's `leftX` held sideways (engine.ts updateCamera: `look.leftX - 110`) */
+export const KNOT_LEFT_IN = 110;
+/** a margin (px) left of his x the view also keeps in (half his width, 44: engine.ts player), so his drawn body is clear of the edge */
+const PLAYER_HALF = 22;
+
 /** the net (not tied up out of reach) whose box holds a point: the net a knot's spot is on (ENG-WAITHELP) */
 const netAt = (nets: readonly Net[], x: number, y: number): Net | undefined => nets.find((n) => !n.off && x >= n.x0 && x <= n.x1 && y >= n.top && y <= n.bottom);
 
@@ -1288,8 +1293,13 @@ export class W4Play {
       const u = st.phase === 'tied' ? Math.min(1, st.t / this.kt.ask) : 1;
       // (aimed a little below the knot rather than halfway down to him: held upright, Dot's speech bubble covers the top of the screen,
       // and the knot and her flight up to it must show below it; the engine keeps his feet in view. Held sideways there is no room
-      // under the bubble, so `leftX`: the view puts the knot near its left edge, beside the bubble in the middle)
-      if (u > 0 && (!best || u > best.u)) best = { x: k.x, y: Math.min((k.y + feetY) / 2, k.y + 60), u, leftX: k.x };
+      // under the bubble, so `leftX`: the view puts the knot near its left edge, beside the bubble in the middle. But never so far that he
+      // and his spot's ring leave it: the engine keeps leftX KNOT_LEFT_IN px in from the left edge (engine.ts updateCamera), so leftX is at
+      // most KNOT_LEFT_IN - SLIT_CUE.edge right of his body's and his ring's left edge, both then at least SLIT_CUE.edge in. The lead's
+      // look 12-20 at ENG-WAITHELP's stills: with the knot right of his spot (4-5's first), he stood on the left edge, his ring touching it)
+      const ring = knotSpotX(k) - Math.max(34, (k.x1 - k.x0) / 2 + 16);
+      const left = Math.min(px - PLAYER_HALF, ring) - SLIT_CUE.edge + KNOT_LEFT_IN;
+      if (u > 0 && (!best || u > best.u)) best = { x: k.x, y: Math.min((k.y + feetY) / 2, k.y + 60), u, leftX: Math.min(k.x, left) };
     });
     // a shut slit he hangs still beside in the wrong place (ENG-SLITCUE): the view eases over between him and its hold place, so the tear,
     // Dot waiting at it and the mark are on screen with him, upright too (Matt, 12-19: at the net's top right, upright, they were not)
