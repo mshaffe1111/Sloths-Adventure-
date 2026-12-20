@@ -10,8 +10,9 @@ An edge is cut when (a) it touches another piece in the sheet (a sheet border ha
 down 15-28 in most worlds; a fill's darker or lighter edge that is in the art stays under it (World 4: every fill's last 5 columns ~4-5
 darker, its sheet-border edges too; World 2: its tops 5-6 off, on the sheet's border as well as inside it), and (c) where the piece
 across is another soil fill, that fill's facing edge is off too (more than BLEED / 2): two fills bleed into each other; one fill's edge
-off alone is its own paint (World 7: fills 0 and 1 end 7 lighter over fills 2 and 3, whose tops are clean). Cut by DEPTH px (the bleed is 3 rows deep, R-165.146), or deeper where the tone is still off further in. A cut edge's rows are drawn
-from a fill whose same edge is whole (groundPaint.ts fillParts: the fills share their edge strips), so every fill stays on the lattice.
+off alone is its own paint (World 7: fills 0 and 1 end 7 lighter over fills 2 and 3, whose tops are clean). Cut by DEPTH px (the bleed is 3 rows deep, R-165.146), or deeper where the tone is still off further in. groundPaint.ts fillParts keeps
+every fill's columns on the lattice: a cut top or bottom is stretched over (a row moves at most ~2 units), a cut side's columns are drawn
+from a fill whose same side is whole (the fills share their edge strips).
 
   python3 tools/art/hfground/filltrim.py           (writes src/game/groundTrimData.ts, prints each sheet's cut edges and why)
   python3 tools/art/hfground/filltrim.py --check   (exit 1 when the committed table differs from what the sheets say)

@@ -96,32 +96,31 @@ export type FillPart = [number, number, number, number, number, number, number, 
 /** the hair each piece of a tile is drawn over the next (world units), so no gap shows between two at any zoom */
 const PART_HAIR = 0.6;
 /**
- * World w's soil fill v as a tile `size` units square, in pieces that keep it on the brick lattice (1024 px = `size`): the fill less its
- * cut edges (FILL_TRIM, the WebP's bleed), each at the place it holds in the whole fill and a hair over the cut edges, then each cut edge's
- * rows or columns from a fill whose same edge is whole (the fills share their edge strips: any one's last rows match any other's, 1.6
- * apart against 7 mid-tile), over that hair. ENG-SOILSEAM: the whole tile cut FILL_INSET a side and stretched across the 600 units put
+ * World w's soil fill v as a tile `size` units square, in pieces that keep its COLUMNS on the brick lattice (1024 px = `size`): the fill
+ * less its cut edges (FILL_TRIM, the WebP's bleed). Its rows less a cut top or bottom are drawn over the whole height (a cut of 3-4 rows
+ * moves a row at most ~2 units up or down, and the cracks run up and down); a cut side would move columns, so the fill is drawn to the
+ * place its columns hold in the whole fill and the cut side's columns come from a fill whose same side is whole (the fills share their
+ * edge strips), over a hair of it (Worlds 6 and 9 only). ENG-SOILSEAM: the whole tile cut FILL_INSET a side and stretched both ways put
  * every soil row seam ~1.8 units sideways of where the art carries on, one straight line of jogged cracks (4-7's first bank, y 1200).
- * A sheet no table lists is cut FILL_INSET a side and stretched, as before (groundSeams.test.ts: every world is listed).
+ * One piece a tile in every world but 6 and 9 (bankCull.test.ts: a bank's pieces a frame). A sheet no table lists is cut FILL_INSET a
+ * side and stretched, as before (groundSeams.test.ts: every world is listed).
  */
 export function fillParts(w: number, v: number, size: number): FillPart[] {
   const g = GROUND_FRAMES[w], f = g.fills[v], tr = FILL_TRIM[w]?.[v];
   if (!tr) return [[...fillSrc(f), 0, 0, size, size]];
-  const [t, r, b, l] = tr, kx = size / f.w, ky = size / f.h, H = PART_HAIR;
-  const out: FillPart[] = [];
-  // (the fill less its cut edges, a hair over each cut one: the edge's own piece is drawn over that hair)
-  const x0 = l * kx - (l ? H : 0), y0 = t * ky - (t ? H : 0), x1 = (f.w - r) * kx + (r ? H : 0), y1 = (f.h - b) * ky + (b ? H : 0);
-  out.push([f.x + l, f.y + t, f.w - l - r, f.h - t - b, x0, y0, x1 - x0, y1 - y0]);
-  // (a donor: a fill whose same edge is whole; [top, right, bottom, left])
+  const [t, r, b, l] = tr, kx = size / f.w, H = PART_HAIR;
+  const x0 = l * kx - (l ? H : 0), x1 = (f.w - r) * kx + (r ? H : 0);
+  const out: FillPart[] = [[f.x + l, f.y + t, f.w - l - r, f.h - t - b, x0, 0, x1 - x0, size]];
+  // (a donor: a fill whose same side is whole; [top, right, bottom, left])
   const donor = (side: number) => {
     const j = g.fills.findIndex((_, i) => FILL_TRIM[w]?.[i]?.[side] === 0);
     return j < 0 ? null : g.fills[j];
   };
-  const L = donor(3), R = donor(1), T = donor(0), B = donor(2);
-  if (l && L) out.push([L.x, L.y + t, l, f.h - t - b, 0, t * ky, l * kx, (f.h - t - b) * ky]);
-  if (r && R) out.push([R.x + R.w - r, R.y + t, r, f.h - t - b, (f.w - r) * kx, t * ky, r * kx, (f.h - t - b) * ky]);
-  // (the top and bottom strips run the whole width, the corners with them)
-  if (t && T) out.push([T.x, T.y, T.w, t, 0, 0, size, t * ky]);
-  if (b && B) out.push([B.x, B.y + B.h - b, B.w, b, 0, (f.h - b) * ky, size, b * ky]);
+  const L = l ? donor(3) : null, R = r ? donor(1) : null;
+  if (L) out.push([L.x, L.y + t, l, f.h - t - b, 0, 0, l * kx, size]);
+  if (R) out.push([R.x + R.w - r, R.y + t, r, f.h - t - b, (f.w - r) * kx, 0, r * kx, size]);
+  // (no fill with that side whole: the fill is stretched over the side as before)
+  if ((l && !L) || (r && !R)) out.splice(0, out.length, [f.x + l, f.y + t, f.w - l - r, f.h - t - b, 0, 0, size, size]);
   return out;
 }
 
@@ -252,7 +251,7 @@ function drawBlobs(ctx: C, x0: number, x1: number, top: number, bottom: number) 
 }
 
 /** the strips the lip's band takes the soil's darkening in (shadeLip): each 1/n more of it, so no strip's edge shows */
-const LIP_SHADE_STRIPS = 6;
+const LIP_SHADE_STRIPS = 3;
 /** where the lip's band takes the soil's darkening (world units, with the walking line at y): from none at LIP_MAT (the turf's rooty
  *  underside starts there; above it the moss) to the soil's own at LIP_BAND (the band's straight bottom, where the soil shows under it) */
 export function lipShadeRows(w: number, y: number): [number, number] | null {

@@ -15,7 +15,7 @@ import { paintedBank } from './w1Pits.ts';
 import { RealPlay } from './realPlay.ts';
 import type { Platform } from './types.ts';
 
-test('every soil fill, in every world, lies on the exact brick lattice, less only the edges its sheet bled into, which are filled from a clean fill (ENG-SOILSEAM: FILL_INSET on every edge, stretched, jogged every soil row seam; R-165.146 / R-165.129: the bleed)', () => {
+test("every soil fill, in every world, keeps its columns on the exact brick lattice, less only the edges its sheet bled into; a cut side's columns come from a clean fill (ENG-SOILSEAM: FILL_INSET on every edge, stretched both ways, jogged every soil row seam ~1.8 units sideways; R-165.146 / R-165.129: the bleed)", () => {
   let n = 0, cut = 0;
   const SIZE = 600.6;
   for (const [ws, g] of Object.entries(GROUND_FRAMES)) {
@@ -27,19 +27,23 @@ test('every soil fill, in every world, lies on the exact brick lattice, less onl
       for (const e of [t, r, b, l]) assert.ok(e === 0 || (e >= FILL_INSET && e <= 6), `${where}: a cut edge loses the bleed's 3-6 px, an uncut one none (${tr[v]})`);
       const parts = fillParts(w, v, SIZE);
       const k = SIZE / f.w;
-      // (the fill's own piece: each sheet px where the whole fill puts it, to within the hair it is drawn over a cut edge)
+      // (the fill's own piece: never its cut rows or columns; each column where the whole fill puts it, to within the hair it is drawn over
+      //  a cut side; its rows over the whole height, so a row moves at most by the rows cut)
       const [sx, sy, sw, sh, dx, dy, dw, dh] = parts[0];
       assert.equal(sx, f.x + l); assert.equal(sy, f.y + t); assert.equal(sw, f.w - l - r); assert.equal(sh, f.h - t - b);
       for (const [px, at] of [[sx - f.x, dx], [sx - f.x + sw, dx + dw]] as const) assert.ok(Math.abs(at - px * k) <= 0.61, `${where}: column ${px} at ${at}, the lattice puts it at ${px * k}`);
-      for (const [py, at] of [[sy - f.y, dy], [sy - f.y + sh, dy + dh]] as const) assert.ok(Math.abs(at - py * k) <= 0.61, `${where}: row ${py} at ${at}, the lattice puts it at ${py * k}`);
-      // (a cut edge's piece comes from a fill whose same edge is whole, from that edge, and every point of the tile is drawn)
+      assert.ok(dy === 0 && Math.abs(dh - SIZE) < 1e-9, `${where}: its rows over the tile's height`);
+      // (a cut side's piece comes from a fill whose same side is whole, from that side, and every point of the tile is drawn)
       for (const [qx, qy, qw, qh] of parts.slice(1)) {
         const j = g.fills.findIndex((o) => qx >= o.x && qy >= o.y && qx + qw <= o.x + o.w && qy + qh <= o.y + o.h);
-        assert.ok(j >= 0, `${where}: a cut edge drawn from inside one fill`);
-        const o = g.fills[j], side = qy === o.y && qh < 7 ? 0 : qy + qh === o.y + o.h && qh < 7 ? 2 : qx === o.x ? 3 : 1;
-        assert.equal(FILL_TRIM[w][j][side], 0, `${where}: its cut edge drawn from fill ${j}'s edge ${side}, which is whole`);
+        assert.ok(j >= 0 && qw < 7, `${where}: a cut side drawn from inside one fill`);
+        const o = g.fills[j], side = qx === o.x ? 3 : 1;
+        assert.ok(side === 3 || qx + qw === o.x + o.w, `${where}: from fill ${j}'s own edge`);
+        assert.equal(FILL_TRIM[w][j][side], 0, `${where}: its cut side drawn from fill ${j}'s side ${side}, which is whole`);
         cut++;
       }
+      if (l || r) assert.equal(parts.length, 1 + (l ? 1 : 0) + (r ? 1 : 0), `${where}: each cut side filled`);
+      else assert.equal(parts.length, 1, `${where}: one piece (bankCull.test.ts: a bank's pieces a frame)`);
       for (let gy = 0; gy <= 20; gy++) for (let gx = 0; gx <= 20; gx++) {
         const X = (gx / 20) * (SIZE - 0.01), Y = (gy / 20) * (SIZE - 0.01);
         assert.ok(parts.some(([, , , , px, py, pw, ph]) => X >= px && X <= px + pw && Y >= py && Y <= py + ph), `${where}: (${X.toFixed(1)}, ${Y.toFixed(1)}) of the tile drawn`);
@@ -47,7 +51,7 @@ test('every soil fill, in every world, lies on the exact brick lattice, less onl
       n++;
     });
   }
-  assert.ok(n >= 40 && cut >= 20, `${n} fills checked, ${cut} cut edges filled`);
+  assert.ok(n >= 40 && cut >= 3, `${n} fills checked, ${cut} cut sides filled`);
 });
 
 test("the lip's band takes the soil's darkening only under its moss: from LIP_MAT, none, to its band's bottom (LIP_BAND, row 80 of 160 in every world's lip), whole (ENG-SOILSEAM)", () => {
