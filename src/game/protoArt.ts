@@ -2499,16 +2499,12 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
-      // (a square its paint never reached is not drawn: it holds no pixel. One it reached is cut to its ink box on its right and its
-      //  foot only, from the whole square's own corner: the same source corner, scale and place, so the GPU samples it as it sampled the
-      //  whole square. A top or left cut moved that corner and the sampling with it, up to 6 of 255 inside the soil, the A/B of 4-42.
-      //  A square painted at another scale, drawn scaled while the zoom moves, is drawn whole)
-      const b = s === scale ? squareInk.get(cv) : undefined;
-      if (b === null) continue;
-      const p0 = CHUNK_PAD * s, p1 = (CHUNK_PAD + CHUNK) * s;
-      const u1 = b ? Math.min(p1, p0 + Math.ceil(b.x1 - p0)) : p1, v1 = b ? Math.min(p1, p0 + Math.ceil(b.y1 - p0)) : p1;
-      if (!(u1 > p0 && v1 > p0)) continue;
-      ctx.drawImage(cv, p0, p0, u1 - p0, v1 - p0, cx * CHUNK, cy * CHUNK, (u1 - p0) / s, (v1 - p0) / s);
+      // (a square its paint never reached is not drawn: it holds no pixel (inkContext's box, null). Where a bank's end or top crosses
+      //  the view, the squares over the open air beside it are painted and were stamped whole every frame: 4-42's basin, 6 of its 15
+      //  squares, half a screen a frame for nothing (drawcheck's drawImageScreens, ENG-PERF47). A square with paint is stamped whole as
+      //  ever: cut to its box, the GPU sampled the cut square differently, up to 6 of 255 inside the soil, the uncut A/B)
+      if (squareInk.get(cv) === null) continue;
+      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   return true;
 }
@@ -2526,8 +2522,7 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   cv.width = cv.height = size;
   const g0 = cv.getContext('2d');
   if (!g0) return null;
-  // (painted through inkContext: the square keeps the box its paint reaches, and only that box is stamped each frame, squareInk. A square
-  // is mostly air where a bank's top or end crosses it: drawn whole it cost a screen a frame of clear pixels in 4-42's basin, ENG-PERF47)
+  // (painted through inkContext: the square keeps the box its paint reaches, squareInk; one whose paint reached nothing is never stamped)
   const ink = inkContext(g0);
   const g = ink.ctx;
   g.imageSmoothingEnabled = true;
@@ -2553,9 +2548,9 @@ export function groundSquaresInk(): Array<{ k: string; cv: HTMLCanvasElement; s:
   for (const [k, cv] of c.tiles) if (cv) out.push({ k, cv, s: c.at.get(k) ?? 0, box: squareInk.get(cv), pad: CHUNK_PAD, chunk: CHUNK });
   return out;
 }
-/** each painted square's ink box (inkContext, its own pixels), or null where its paint reached nothing: only that box is stamped */
+/** each painted square's ink box (inkContext, its own pixels), or null where its paint reached nothing: that square is not stamped */
 const squareInk = new WeakMap<HTMLCanvasElement, InkBox | null>();
-/** clear pixels kept round a square's ink box, so the stamp's filtering at the box's edge reads only clear pixels, as the whole square's did */
+/** clear pixels kept round a square's ink box (the pixel check reads that no paint lies outside it: inkverify.cjs) */
 const INK_MARGIN = 4;
 
 /** a platform the branch loop may draw as a PERCH (drawPerchArt) over a climb's top: its own filter (R-165.687) */

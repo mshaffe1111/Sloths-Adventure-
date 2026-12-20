@@ -1,7 +1,7 @@
 // ENG-PERF47: every ground square's undrawn pixels are clear (protoArt.ts groundSquaresInk, inkBox.ts). On the dev server (vite), for each
 // stage: __play(id), Pokey pinned standing at 10 places along it, and at each, every painted square read back FROM A COPY (never the
-// square itself): (1) paint outside its ink box (the tracker's claim: none), (2) paint outside what the frame stamps of it (the right and
-// foot cut, or nothing for a null box). Prints a counts line per stage and a total; exit 1 on any paint left undrawn.
+// square itself): (1) paint outside its ink box (the tracker's claim: none), (2) paint outside what the frame stamps of it (nothing, for a
+// null box). Prints a counts line per stage and a total; exit 1 on any paint left undrawn.
 //   node inkverify.cjs <port> <upright|sideways> <stage,stage,...>
 const { chromium } = require('playwright');
 const [port, orient = 'upright', list = '4-42'] = process.argv.slice(2);
@@ -42,8 +42,8 @@ const vp = orient === 'upright' ? { width: 400, height: 880 } : { width: 880, he
           const d = g.getImageData(0, 0, tmp.width, tmp.height).data;
           const p0 = q.pad * q.s, p1 = (q.pad + q.chunk) * q.s, b = q.box;
           if (b === null) o.nulls++;
-          // what the frame stamps (protoArt.ts drawGroundChunks): the square's p0..p1, cut on its right and foot to the box
-          const u1 = b ? Math.min(p1, p0 + Math.ceil(b.x1 - p0)) : b === null ? p0 : p1, v1 = b ? Math.min(p1, p0 + Math.ceil(b.y1 - p0)) : b === null ? p0 : p1;
+          // what the frame stamps (protoArt.ts drawGroundChunks): the square's p0..p1 whole, or nothing for a null box
+          const u1 = b === null ? p0 : p1, v1 = b === null ? p0 : p1;
           if (b && (u1 < p1 || v1 < p1)) o.cut++;
           for (let y = 0; y < tmp.height; y++)
             for (let x = 0; x < tmp.width; x++) {

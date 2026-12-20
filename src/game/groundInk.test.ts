@@ -1,8 +1,8 @@
 /**
  * THE GROUND SQUARES' INK (ENG-PERF47, drawcheck's 4-42: drawImageScreens 7.46 of 7.5 upright). A painted ground square was stamped whole
  * every frame, though where a bank's end or top crosses it most of it is air: 4-42's basin drew a screen of ground squares a frame, two
- * thirds of it clear. Each square now keeps the box its paint reaches (inkBox.ts: from the calls, no readback), is cut to it on its right
- * and its foot (its corner kept, so it samples as the whole square did), and is not drawn at all where its paint reached nothing.
+ * thirds of it clear: 6 of its 15 squares held no paint at all. Each square now keeps the box its paint reaches (inkBox.ts: from the
+ * calls, no readback) and is not stamped where its paint reached nothing; one with paint is stamped whole, as ever.
  *   npx tsx --test src/game/groundInk.test.ts
  */
 import './headlessDom.ts';
@@ -117,7 +117,7 @@ function stubArt() {
 }
 const P = (x: number, x1: number, y: number, extra: Partial<Platform> = {}): Platform => ({ id: x, x, y, width: x1 - x, height: 600, type: 'solid', ...extra }) as Platform;
 
-test("a ground square past a bank's end is stamped only as far as its paint reaches, and a square its paint never reached is not stamped (4-42's basin: drawcheck's drawImageScreens)", async () => {
+test("a ground square its paint never reached is not stamped; one it reached is stamped whole, as ever (4-42's basin: drawcheck's drawImageScreens)", async () => {
   const { recs, ctx2d, restore } = stubArt();
   try {
     const { drawProtoScene, protoArtReady, setKitWorld } = await import('./protoArt.ts');
@@ -142,14 +142,13 @@ test("a ground square past a bank's end is stamped only as far as its paint reac
     const at = (x: number) => stamps.find((q) => Math.abs(q.x - x) < 1);
     assert.ok(at(9984) && at(9984)!.w === 256, `the square under the bank is stamped whole: ${JSON.stringify(stamps)}`);
     const end = at(10240);
-    assert.ok(end, `the square holding the bank's end is stamped: ${JSON.stringify(stamps)}`);
-    assert.ok(end!.w < 200, `the square holding the bank's end (60 of its 256 under the bank) is stamped ${end!.w.toFixed(1)} wide, not whole`);
+    assert.ok(end && end.w === 256 && end.h === 256, `the square holding the bank's end (paint in it) is stamped whole, as ever: ${JSON.stringify(stamps)}`);
     assert.equal(at(10496), undefined, `the square no paint of the bank reaches is not stamped: ${JSON.stringify(stamps)}`);
-    // (and every stamp keeps the whole square's corner and scale: source (2 s, 2 s) to the square's own corner)
+    // (and the squares stamped are stamped as the base stamped them: source (2 s, 2 s, 256 s, 256 s) to the whole world square)
     for (const r of recs.filter(square)) {
-      const s = r.a[2] / r.a[6];
-      assert.ok(Math.abs(r.a[0] - 2 * s) < 1e-9 && Math.abs(r.a[1] - 2 * s) < 1e-9, `a stamp from its square's corner: ${r.a.join(',')}`);
-      assert.ok(Math.abs(r.a[4] / 256 - Math.round(r.a[4] / 256)) < 1e-9 && Math.abs(r.a[5] / 256 - Math.round(r.a[5] / 256)) < 1e-9, `at its square's corner: ${r.a.join(',')}`);
+      const s = r.a[2] / 256;
+      assert.ok(Math.abs(r.a[0] - 2 * s) < 1e-9 && Math.abs(r.a[1] - 2 * s) < 1e-9 && Math.abs(r.a[3] - 256 * s) < 1e-9, `a whole square: ${r.a.join(',')}`);
+      assert.ok(r.a[6] === 256 && r.a[7] === 256 && r.a[4] % 256 === 0 && r.a[5] % 256 === 0, `at its square: ${r.a.join(',')}`);
     }
   } finally {
     restore();

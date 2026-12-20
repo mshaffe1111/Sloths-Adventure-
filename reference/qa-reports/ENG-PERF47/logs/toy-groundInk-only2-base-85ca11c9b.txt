@@ -1,17 +1,31 @@
 TAP version 13
-# Subtest: a ground square past a bank's end is stamped only as far as its paint reaches, and a square its paint never reached is not stamped (4-42's basin: drawcheck's drawImageScreens)
-not ok 1 - a ground square past a bank's end is stamped only as far as its paint reaches, and a square its paint never reached is not stamped (4-42's basin: drawcheck's drawImageScreens)
+# Subtest: a ground square its paint never reached is not stamped; one it reached is stamped whole, as ever (4-42's basin: drawcheck's drawImageScreens)
+not ok 1 - a ground square its paint never reached is not stamped; one it reached is stamped whole, as ever (4-42's basin: drawcheck's drawImageScreens)
   ---
-  duration_ms: 743.233386
+  duration_ms: 257.678033
   type: 'test'
   location: '/tmp/claude-0/s/535382506724/scratchpad/wt-base/src/game/groundInk2.test.ts:77:1'
   failureType: 'testCodeFailure'
-  error: "the square holding the bank's end (60 of its 256 under the bank) is stamped 256.0 wide, not whole"
+  error: |-
+    the square no paint of the bank reaches is not stamped: [{"x":9984,"y":1280,"w":256,"h":256},{"x":10240,"y":1280,"w":256,"h":256},{"x":10496,"y":1280,"w":256,"h":256}]
+    + actual - expected
+    
+    + {
+    +   h: 256,
+    +   w: 256,
+    +   x: 10496,
+    +   y: 1280
+    + }
+    - undefined
+    
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
-  expected: true
-  actual: false
-  operator: '=='
+  actual:
+    x: 10496
+    y: 1280
+    w: 256
+    h: 256
+  operator: 'strictEqual'
   stack: |-
     TestContext.<anonymous> (/tmp/claude-0/s/535382506724/scratchpad/wt-base/src/game/groundInk2.test.ts:103:12)
     async Test.run (node:internal/test_runner/test:1054:7)
@@ -25,5 +39,5 @@ not ok 1 - a ground square past a bank's end is stamped only as far as its paint
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 952.891403
+# duration_ms 531.11845
 EXIT 1
