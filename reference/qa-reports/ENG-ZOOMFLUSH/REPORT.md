@@ -1,7 +1,7 @@
 # ENG-ZOOMFLUSH: one frame of 96-134 ms when the camera zooms back in on 4-9
 
-## FIRST: state and the exact next step (LOCK_TIME ET)
-- **FIXED. Bar (a)-(e) met as ruled by the lead (5:00 PM: pixels and memory ACCEPTED).** LOCK_LINE The slow frame was NOT the spire and NOT the zoom. It was **Pokey's idle yawn
+## FIRST: state and the exact next step (5:55 PM ET)
+- **FIXED. Bar (a)-(e) met as ruled by the lead (5:00 PM: pixels and memory ACCEPTED).** Lock 102/102 unchanged vs 590cd46b7. The slow frame was NOT the spire and NOT the zoom. It was **Pokey's idle yawn
   starting**: its sheet (idle-yawn.webp, 1712x2310, 15.8 MB decoded) was decoded a second time on the main thread, inside the canvas flush
   at his restore. Chrome had thrown away the copy decoded at stage ready, because 4-9's sheets overflow its decode cache. The yawn starts
   about 10 s after he stands still, which is when the look eases back in.
@@ -54,7 +54,7 @@
 | (d) drawcheck 4-9 both shapes, alone | head `✓ 4-9 port`, `✓ 4-9 land`, `PASS (71 s)`; base `PASS (68 s)`; every number identical base vs head (`diff exit 0`) | logs/drawcheck-4-9-*.txt |
 | (d) uncut A/B, full list | 351 of 384 numbers equal; 33 differ by small amounts in BOTH directions, at the same call sites (sheetBake's two drawSheet lines appear the same 24 times in both, lines +2 from the import). NOISE, CHECKED: 2-9 alone, alternating: base 13.50 / 13.50, head 13.50 / 11.00 (shrunkOver2_5x land), while the base's full run gave 11.0, so this metric flips between the same two values on both builds. drawcheck's stills are not same-moment run to run (47 of 48 differ across the whole screen, base vs head), so they can't give a per-layer pixel A/B; the pixel proof is pixab/pixopts (The look) | logs/drawcheck-ab-full.txt, logs/drawcheck-ab-sheetbake.txt, logs/drawcheck-noise-2-9.txt |
 | (e) tests of every file changed and every test importing them | 164/164 (23 files); tsc EXIT 0; generalitycheck PASS (26 literals, 26 known) | logs/tests-head.txt |
-| (e) lock vs 590cd46b7 | LOCK_ROW | logs/lock-record-base-590cd46b7.txt, logs/lock-check-head-147af56ec.txt |
+| (e) lock vs 590cd46b7 | `lock: 102/102 stages unchanged` EXIT 0 (816 builds recorded on the base; the "gained verdicts and drops (not hashed)" line is the same as SPIRE3's on its own check) | logs/lock-record-base-590cd46b7.txt, logs/lock-check-head-147af56ec.txt |
 | Growth stage to stage (lead's 5:00 PM), one page 1-1 -> 4-9 -> 1-1 by __play | head footprint 735 / 751 / 700 MB, malloc 531 / 609 / 521; base 640 / 650 / 655, malloc 419 / 498 / 404. Clip sheet fetches 36 at every step on both builds (fetched once a session); hud-atlas requests 3 on the head throughout. No growth | logs/growth-1-1-4-9-1-1.txt (second pass; the first pass's fetch counts read 0 because the page's resource-timing buffer was full) |
 
 ## The look (bar c; the lead's item 4)
@@ -90,4 +90,4 @@
 - My first checkpoint gave a typed time (4:27 PM); it was sent about 4:22.
 
 ## Hours and cost
-- 4:10 PM to END_TIME ET, about HOURS h of a 2 h budget. get_session reports no cost figure for this session.
+- 4:10 PM to 5:55 PM ET, about 1.8 h of a 2 h budget. get_session reports no cost figure for this session.
