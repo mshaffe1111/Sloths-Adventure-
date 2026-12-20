@@ -56,13 +56,14 @@ test("a fall's bodies are drawn only between its box's top and foot (no tile par
 });
 
 /**
- * A fall's INNER body sides are not drawn where their picture is clear (ENG-FALLDRAW, the lead 12-19: 4-42 upright 7.99 > 7.5 at x 2350):
- * where two bodies meet, each is drawn wider by INNER_SPREAD with its picture faded to clear over its spray edge (fallFade e0), and those
- * clear columns were drawn (drawcheck counts their area; they change no pixel). Every faded body's drawImage now starts past its inner
- * side's clear columns (two clear columns kept at the cut). Read on a recording context, falls of several widths, at several times. RED
- * with the whole pictures (50a044d00: every inner side from column 0).
+ * A fall's faded bodies are drawn WHOLE, no column cut (the lead's ruling (A), 12-20 2:09 PM). ENG-FALLDRAW cut each faded body's clear
+ * inner columns out of its source rect (4-42 upright 7.99 > 7.5 screens). Under the bodies' 'low' smoothing (ENG-FALLFRAME) a cut body no
+ * longer drew exactly as the whole picture: the within-run uncut A/B at 4-5's fall foot read largest 2 upright / 3 sideways over its bar
+ * of 1, and copies, snapped sides or exactly clear columns did not bring it back (logs/1220). Drawn whole it reads 0, and 4-42's
+ * drawImageScreens is 7.46 of 7.5 (the margin is an engine-queue item: won back in 4-42's own draws, never by raising the limit).
+ * Read on a recording context: every faded body draw takes its picture's full width onto its body's whole rect. RED on 5298df281.
  */
-test("a fall's bodies leave out their inner sides' clear columns", async () => {
+test("a fall's faded bodies are drawn whole: the picture's full width onto the body's whole rect", async () => {
   const G = globalThis as unknown as Record<string, unknown>;
   const wasImage = G.Image;
   const doc = G.document as Record<string, unknown>;
@@ -84,7 +85,7 @@ test("a fall's bodies leave out their inner sides' clear columns", async () => {
   const misses: string[] = [];
   let faded = 0;
   try {
-    const { drawFallBodies, fallsArtReady, fallBodies, fallBodyRect, fallFade } = await import('./w4FallsArt.ts');
+    const { drawFallBodies, fallsArtReady, fallBodies, fallBodyRect } = await import('./w4FallsArt.ts');
     for (let i = 0; i < 80 && !fallsArtReady(); i++) await new Promise((r) => setTimeout(r, 5));
     assert.ok(fallsArtReady(), 'the stubbed sheet loaded');
     for (const box of [{ x: 2080, width: 520, top: 0, bottom: 1400 }, { x: 600, width: 340, top: 900, bottom: 1240 }, { x: 0, width: 900, top: -200, bottom: 2600 }]) {
@@ -96,14 +97,11 @@ test("a fall's bodies leave out their inner sides' clear columns", async () => {
             if (!made.has(a[0]) || a.length < 9) return;
             const W = (a[0] as { width: number }).width;
             const [sx, sw, dx, dw] = [a[1], a[3], a[5], a[7]] as number[];
-            const mid = dx + dw / 2;
-            const hit = rects.find(({ r }) => mid > r.x0 && mid < r.x1);
-            if (!hit) return void misses.push(`fall at ${box.x}: a faded body drawn at ${dx.toFixed(1)} in no body's rect`);
+            // (whole bodies overlap their neighbours by their spread: each draw is matched to the body whose rect it covers exactly)
+            const hit = rects.find(({ r }) => Math.abs(dx - r.x0) < 1e-6 && Math.abs(dx + dw - r.x1) < 1e-6);
+            if (!hit) return void misses.push(`fall at ${box.x}: a faded body drawn over ${dx.toFixed(1)}..${(dx + dw).toFixed(1)}, no body's whole rect`);
             faded++;
-            const inL = hit.b.k > 0, inR = hit.b.k < all.length - 1;
-            const e0 = fallFade(inL && inR ? 2 : 1).e0 * W;
-            if (inL && sx < e0 - 2.5) misses.push(`fall at ${box.x} body ${hit.b.k} t ${t}: drawn from column ${sx} of ${W}, its first ${e0.toFixed(1)} clear`);
-            if (inR && sx + sw > W - e0 + 2.5) misses.push(`fall at ${box.x} body ${hit.b.k} t ${t}: drawn to column ${sx + sw} of ${W}, its last ${e0.toFixed(1)} clear`);
+            if (sx !== 0 || Math.abs(sw - W) > 1e-9) misses.push(`fall at ${box.x} body ${hit.b.k} t ${t}: drawn from columns ${sx}..${sx + sw} of ${W}`);
           } : () => {},
           set: () => true,
         });
@@ -115,5 +113,5 @@ test("a fall's bodies leave out their inner sides' clear columns", async () => {
     doc.createElement = wasCreate;
   }
   assert.ok(faded > 20, `faded bodies were drawn (${faded})`);
-  assert.deepEqual(misses.slice(0, 6), [], `${misses.length} faded body draws over their clear columns`);
+  assert.deepEqual(misses.slice(0, 6), [], `${misses.length} faded body draws not whole`);
 });
