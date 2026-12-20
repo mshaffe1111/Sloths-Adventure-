@@ -69,7 +69,7 @@ test('a kept flood answers only the same air: a wall, a lid or the reach that di
   const from = { x0: 200, x1: 260, y0: 500, y1: 500 };
   // (two reaches alike at the take-off's height and at the bottom, so the window is the same; the narrow one holds him over the take-off)
   const wide = () => 600, narrow = (dy: number) => (dy === 0 || dy <= -400 ? 600 : 5);
-  let floods = new FloodCache(8);
+  let floods = new FloodCache(10_000);
   const ask = (w: ReturnType<typeof world>, reach: (dy: number) => number, id: string, p: Platform, cached: boolean) =>
     airFrom(from, w, 100, reach, 900, [...w.walls, ...w.lids, piece, under], cached ? { floods, reachId: id } : undefined)(p);
   type Case = [string, ReturnType<typeof world>, (dy: number) => number, string, Platform];
@@ -81,26 +81,27 @@ test('a kept flood answers only the same air: a wall, a lid or the reach that di
   for (const [a, b] of pairs) {
     const fa = ask(a[1], a[2], a[3], a[4], false), fb = ask(b[1], b[2], b[3], b[4], false);
     assert.notEqual(fa, fb, `${a[0]} / ${b[0]}: the toy answers differently`);
-    floods = new FloodCache(8);
+    floods = new FloodCache(10_000);
     assert.equal(ask(a[1], a[2], a[3], a[4], true), fa, a[0]);
     assert.equal(ask(b[1], b[2], b[3], b[4], true), fb, b[0]);
     assert.equal(ask(a[1], a[2], a[3], a[4], true), fa, `${a[0]} again`);
   }
   // a wall moved in place after its flood was kept: the next ask sees the wall where it is now
-  floods = new FloodCache(8);
+  floods = new FloodCache(10_000);
   const wb = { ...wallB }, w1 = world([wallA, wb], [wallA]);
   assert.equal(ask(w1, wide, 'wide', piece, true), ask(world([wallA, wallB], [wallA]), wide, 'wide', piece, false));
   wb.x = 600;
   assert.equal(ask(w1, wide, 'wide', piece, true), ask(world([wallA, wallBAway], [wallA]), wide, 'wide', piece, false), 'the moved wall');
   // a kept flood half flooded (a yes found early), then the wall it was made with moved in place, then the same air asked again (a new
   // wall where the first stood): its rows not yet made must see the wall where it stood when the flood was made (the kept flood's copy)
-  floods = new FloodCache(8);
+  floods = new FloodCache(10_000);
   const deep = P(6, 300, 880, 100, 20);
   const wc = { ...wallBAway }, w2 = world([wallA, wc], [wallA]);
   assert.equal(ask(w2, wide, 'wide', piece, true), ask(world([wallA, wallBAway], [wallA]), wide, 'wide', piece, false));
   wc.x = 260;
   assert.equal(ask(world([wallA, { ...wallBAway }], [wallA]), wide, 'wide', deep, true), ask(world([wallA, wallBAway], [wallA]), wide, 'wide', deep, false), 'the same air after the first wall moved');
-  // bounded
+  // bounded by rows
+  floods = new FloodCache(200);
   for (let i = 0; i < 20; i++) ask(world([wallA, P(2, 300 + 40 * i, 500, 200, 400)], [wallA]), wide, 'wide', piece, true);
-  assert.equal(floods.size, 8);
+  assert.ok(floods.size > 1 && floods.size < 20 && floods.heldRows <= 200, `${floods.size} floods, ${floods.heldRows} rows`);
 });

@@ -580,7 +580,7 @@ class AirReachMemo {
 }
 /**
  * The air test's reach by height and its floods, by the moves it reads (validateStageOn), the most recently used last. ENG-AIRFAST2:
- * bounded (the lead, 12-20 4:07 PM): at most AIR_REACH_KEEP move sets are kept (1 MB of reach each, and at most AIR_FLOODS_KEEP floods),
+ * bounded (the lead, 12-20 4:07 PM): at most AIR_REACH_KEEP move sets are kept (1 MB of reach each, and its kept floods at most AIR_FLOOD_ROWS rows),
  * the least recently used dropped first; a dropped one is filled again when asked, the same numbers. A stage's own arcs are not in the
  * key (they were, and every stage's arcs kept another 1 MB for the session): they are put on at the lookup.
  */
@@ -595,19 +595,20 @@ interface AirReachSet {
 }
 const AIR_REACH = new Map<string, AirReachSet>();
 export const AIR_REACH_KEEP = 4;
-export const AIR_FLOODS_KEEP = 256;
+/** the rows of kept floods a move set holds (a flood ~180 bytes a row after it has flooded: 3-1's 512 kept floods held +36 MB) */
+export const AIR_FLOOD_ROWS = 16384;
 /** how many move sets the air test holds now, their reach arrays' bytes and their floods (levelCheckAirReach.test.ts) */
-export const airReachHeld = (): { keys: number; bytes: number; floods: number } => {
-  let floods = 0;
-  for (const e of AIR_REACH.values()) floods += e.floods.size;
-  return { keys: AIR_REACH.size, bytes: AIR_REACH.size * 2 * AIR_REACH_SIZE * 8, floods };
+export const airReachHeld = (): { keys: number; bytes: number; floods: number; floodRows: number } => {
+  let floods = 0, floodRows = 0;
+  for (const e of AIR_REACH.values()) { floods += e.floods.size; floodRows += e.floods.heldRows; }
+  return { keys: AIR_REACH.size, bytes: AIR_REACH.size * 2 * AIR_REACH_SIZE * 8, floods, floodRows };
 };
 function airReachFor(allowDouble: boolean, hold: number, allowGlide: boolean): AirReachSet {
   const key = `${allowDouble}|${hold}|${allowGlide}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
   let m = AIR_REACH.get(key);
   if (m) { AIR_REACH.delete(key); AIR_REACH.set(key, m); return m; }
   while (AIR_REACH.size >= AIR_REACH_KEEP) AIR_REACH.delete(AIR_REACH.keys().next().value as string);
-  AIR_REACH.set(key, (m = { ledge: new AirReachMemo(), climb: new AirReachMemo(), allowDouble, hold, allowGlide, floods: new FloodCache(AIR_FLOODS_KEEP) }));
+  AIR_REACH.set(key, (m = { ledge: new AirReachMemo(), climb: new AirReachMemo(), allowDouble, hold, allowGlide, floods: new FloodCache(AIR_FLOOD_ROWS) }));
   return m;
 }
 /** the air test's reach at a height (the furthest any move the set allows carries him there, +8; -1 none): a function of the set, the

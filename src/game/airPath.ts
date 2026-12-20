@@ -152,12 +152,16 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
 /**
  * Floods kept by everything a flood reads (airFrom's `cache`): the take-off, the window, top and bottom, his body, the walls and lids it
  * keeps (each one's place and size, in order), every top in its strip, and the reach (`reachId`, which the owner keeps to one reach
- * function per id). At most `keep`, the least recently asked dropped first.
+ * function per id). Bounded by their rows (a flood's memory grows with its rows: a tall stage's floods hold several hundred each): at
+ * most `rows` rows kept, the least recently asked dropped first.
  */
 export class FloodCache {
   private readonly m = new Map<string, Flood>();
-  constructor(readonly keep: number) {}
+  private held = 0;
+  constructor(readonly rows: number) {}
   get size(): number { return this.m.size; }
+  /** the rows its floods hold */
+  get heldRows(): number { return this.held; }
   /** @internal */
   take(key: string): Flood | undefined {
     const f = this.m.get(key);
@@ -166,8 +170,14 @@ export class FloodCache {
   }
   /** @internal */
   put(key: string, f: Flood): void {
-    while (this.m.size >= this.keep) this.m.delete(this.m.keys().next().value as string);
+    while (this.m.size && this.held + f.rowCount > this.rows) {
+      const k = this.m.keys().next().value as string;
+      this.held -= this.m.get(k)!.rowCount;
+      this.m.delete(k);
+    }
+    if (f.rowCount > this.rows) return;
     this.m.set(key, f);
+    this.held += f.rowCount;
   }
 }
 
@@ -234,6 +244,8 @@ class Flood {
   private readonly walls: Platform[];
   private readonly rows: number[] = [];
   private readonly n: number;
+  /** its rows (FloodCache's measure) */
+  get rowCount(): number { return this.n; }
   /** the rows each wall stands beside: wallLo[w] .. wallHi[w] - 1; each row's lids (those whose top is its height), in the lids' order */
   private readonly wallLo: number[] = [];
   private readonly wallHi: number[] = [];
