@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 9:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 9:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -25,71 +25,47 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - World 4 (12-11): the lead's mix `reference/design/v2/w4-mix.md`; Matt's page https://claude.ai/artifact/PmoQwr4ok6Znrrs6BwE8WV.
 
 ## Live
-- 0.10.13 LIVE (4-2 First Glide): PR #90 merged Tue 12-15 (main 8939dee94). APK v0.10.13-58 on Releases (CHECKED):
-  https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.13-58/app-debug.apk. Site gh-pages d91b46b99 (CHECKED).
-- World 3: 9 of 9 live. World 4: 4 of 9 live (4-1 0.10.12, 4-2 0.10.13, 4-3 + 4-4 0.10.14).
-- 0.10.14 LIVE (4-3 Not in a Hurry + 4-4 Both Hands): PR #91 merged by Matt 11:08 AM (main a2f042a6d, a merge commit). APK v0.10.14-59
-  on Releases, target a2f042a6d, 193.5 MB, uploaded (run 50509104032 success; CHECKED):
-  https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.14-59/app-debug.apk. Site: publish run 50509104041
-  success; gh-pages 84899d7a4 "Publish a2f042a"; pages run 50514636975 success 12:03 PM (its twin 50514636640 cancelled, as on 12-15)
-  (CHECKED via the API; the live host is blocked from here).
-- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.15 FREEZE 2 fdf87b203 (version 1797714562-4b0a, updated
-  4:10 PM 12-19; smoke OK; CHECKED): 4-5 Together + 4-6 Mid-Dive as they ship.
+- 0.10.15 (4-5 Together + 4-6 Mid-Dive): PR #92 MERGED by Matt 8:30 PM 12-19 (main da950469e, a merge commit, tree = 15964ab45).
+  APK v0.10.15-60 on Releases (CHECKED; the first APK run 50565201513 failed on a Maven Central 429, its failed job re-run, attempt 2
+  success): https://github.com/mshaffe1111/Sloths-Adventure-/releases. SITE: 'Publish game to the gh-pages branch' 50565201381 was
+  21/31 jobs done at 9:19 PM, slowed by three Candidate runs the W5 raters' pushes started (my miss: no [skip ci] in their brief).
+  CHECK FIRST TOMORROW: that run, 'pages build and deployment', the live title 0.10.15; then tell Matt to tap Refresh.
+- World 3: 9 of 9 live. World 4: 6 of 9 live (4-1 0.10.12, 4-2 0.10.13, 4-3 + 4-4 0.10.14, 4-5 + 4-6 0.10.15).
+- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.15 FREEZE 2 fdf87b203 (= what is now live).
 
-## Today, Sat 12-19: what reaches Matt, and by when
-1. 0.10.14: merged 11:08 AM; APK link sent 11:18; the site deployed 12:03 PM (CHECKED). DONE.
-2. 0.10.15 (4-5 Together + 4-6 Mid-Dive, + the fern bridge's polish): REL-45 started 11:17 AM; union ~12:20, freeze ~2:45, full set
-   ~4:15; Matt's test link after the lead's own play, ~5 PM. NOT promised until the full set is green.
-3. The union came at 11:41 AM (60e9d8e5a); ENG-DOTQ (4-8's Dot lines), ENG-47B (4-7's pieces with their art) and ENG-49B (4-9's
-   spire pieces 2-8) started on it 11:43-11:45. 4-7's level can start once ENG-47B is accepted (~3 PM); 4-8's release after ENG-DOTQ.
+## Where every line stands (end of Sat 12-19, every lane STOPPED by 9:20 PM; lane-look scheduled tasks deleted)
+- REL-48, 0.10.16 = 4-8 Her Cliff, Floor by Floor + ENG-DOTQ + ENG-BOTS1 jobs 1-5 + ENG-CARDLIFE jobs 1, 3 + ENG-47DRAW jobs 1, 4:
+  FREEZE afe3ef320, CI 50563798450 31/31 (CHECKED), the full local set green (REPORTED), report head 7f1839c39. Session
+  session_01FhBbYKvCmKYgQhbm8kEEFt. Next steps: its REPORT top and FREEZE.md.
+- DIRECT-47B (4-7 Off the Edge), t-direct-47 284935fbd, CODE HEAD edbc43824 (BOTS1 job 7 in): castBots 4-7 1-40 both, fake and touch,
+  every tier 40/40, 0 rescues; lock 101/102 only 4-7. NOT DONE: darkBots alone on edbc43824 (~30 min). session_01FhBbYL92wXHHJ4HqJ4mj9H.
+- W5 RATERS: rounds 1-3 DONE, vote counted (below, lane log 8:45 PM). Round 4 (directions + one sketch per stage, 390x844) on my go.
+  R1 session_01FhBbYMUUFm3Ez9KcjqZgHi (t-w5-rater-1 41b37be3d), R2 session_01FhBbYKpsHsMm1gcvPZyLcV (727eb5d12),
+  R3 session_01FhBbYJr8urSbm2RQRkY76j (434430f1b). Brief briefs-1219/w5-raters.txt (now with [skip ci]).
+  VOTE: 5-1 Wonder Boy 8 (3/3) | 5-2 Kirby SSU 68 (3/3) | 5-3 Super Meat Boy 77 (3/3) | 5-4 Jungle Hunt 2 (2/3) | 5-5 Hollow Knight 88,
+  pouch after (2/3) | 5-6 Earthworm Jim 41 (3/3) | 5-7 Symphony of the Night 51 (2/3) | 5-8 SMB Wonder 100 (3/3) | 5-9 Ghosts 'n
+  Goblins 6 (3/3). Caveat: R3 saw R1's round 3 before voting (said so); Matt sees both sides of 5-4/5-5/5-7 with the sketches.
+- ENG-FALLFRAME t-eng-fallframe c601bbb2f, code 5298df281: job 1 (net tiles at device scale) DONE; job 2 (b) 'low' bodies HELD: the
+  uncut A/B is largest 2/3 at 4-5's falls (bar 1). Next: the faded bodies drawn from the whole picture under a clip. Nothing of it in a
+  release until the A/B is at 1. session_01FhBbYLXDwCv8TKTmcHYU8H.
+- ENG-SPIRE2 FINAL t-eng-spire2 6de38171b, code 54d798ad7 (accepted). ENG-BOTS1 FINAL 3b7f4665b (job 7 718e5fec8 + 1a52cfe88).
+  ENG-CARDLIFE FINAL a79c486fb (jobs 1+3 39c14ac83 in 0.10.16; job 4 code 5a1648f77 for DIRECT-49B).
+- ENG-SPIRE3: brief written (briefs-1219/eng-spire3.txt), NOT started.
 
-## Lanes (about five working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-Briefs: reference/handoffs/briefs-1215/. accept.ts on t-eng-accept (b70dfd33d); worktree scratchpad/wt-accept. Inherited reds by
-ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17's close (each one's full entry: the 12-17 archive).
-- REL-45 session_01FhBbYKGQQxLDtxPPtyqPnQ (release, xhigh): CREATED 11:17 AM. Brief briefs-1219/rel-45.txt (5e438aa79): 0.10.15 =
-  4-5 + 4-6 + ENG-46E/46F + ENG-QUEUE3/4 + ENG-CHIME2 + ENG-FERN, on main a2f042a6d, branch release-0.10.15; the union pushed first
-  (~1 h; the next lanes base on it); 4-3's clue words in the brief; 4-5's/4-6's clues to the lead. Hard stop 5 h 30 from start.
-- ENG-FERN / ENG-NETREACH session_01FhBbYNbbfednBEJVpSoFPV (engine, high): ENG-FERN ACCEPTED 12:04 PM at 6ac769c46. NOW ENG-NETREACH
-  (briefs-1219/eng-netreach.txt; t-eng-netreach from the union; hard stop 1 h 45). ENG-FERN: CREATED 11:17 AM. Brief briefs-1219/eng-fern.txt: the fern bridge's
-  dotted lower edge at device scale 2 and its 384/400 draw calls sideways; base main a2f042a6d, branch t-eng-fern; stills base vs head
-  both shapes for the lead to LOOK at. Budget 1 h 15, hard stop 1 h 45 from start. Lands in REL-45.
-- ENG-DOTQ session_01FhBbYP6E7E5nXa3YMK7sAE (engine, xhigh): CREATED 11:43 AM. Brief briefs-1219/eng-dotq.txt (9ee472b93): a level's
-  laid line is said at its place; kit, lesson and repeat lines wait behind it (4-8's collar x2850 shown x3943/x5228; the spire line's
-  slot taken by lesson.shrine). Base 60e9d8e5a, branch t-eng-dotq; design in 20 min, WAIT FOR GO. Hard stop 2 h 15 from start.
-- ENG-47B session_01FhBbYMwLHsBs3DbQHLDrtH (engine, high): CREATED 11:45 AM. Brief briefs-1219/eng-47b.txt (581dc8719): takes over
-  t-eng-47a a2dae1286 (ENG-47A's session closed at 244k context): merge the union, then the painted art (hf789/cut/47) replaces the
-  stand-ins; stills, drawcheck, frame gaps. Branch t-eng-47b. Hard stop 3 h 45 from start.
-- ENG-49B session_01FhBbYNXDjaFqgn8QPgA5bX (engine, high): CREATED 11:45 AM. Brief briefs-1219/eng-49b.txt (581dc8719): takes over
-  t-eng-49a dbe46e167 (ENG-49A closed at 460k context; piece 1 proved): merge the union, then pieces 2-8 in its plan's order with the
-  hf789/cut/49 art; crown-band and spire-wall HELD for the next HF run. Branch t-eng-49b. Hard stop 5 h from start.
-- DIRECT-45P session_01FhBbYJspNB2BrdKujbHzYB (level, high): CREATED 11:53 AM. Brief briefs-1219/direct-45p.txt (02762cab8): 4-5 lays
-  NO petals (petals.test 'spread out' 17070 px; red on 4-5's own head too): lay them on t-direct-45p from the union; list first.
-  Hard stop 1 h 30 from start. (DIRECT-45 itself closed: 594k context.)
-- ENG-BOTLEAF session_01FhBbYLJWSryEDcs1iZCgZS (engine, high): CREATED 12:17 PM. Brief briefs-1219/eng-botleaf.txt (4ff8fd5ac): bots
-  that know the leaf (ENG-46A's taughtBefore, from 4-6's line) stall at 4-5's walk-off steps (x9611, x9891); fix in the bot by rule.
-  Branch t-eng-botleaf from the union. Hard stop 1 h 45 from start. Unblocks REL-45's freeze.
-- REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release): 0.10.14 DONE: freeze 4 e6d5e1dad, full set green, docs final 5573297cc.
-- DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level): 4-8 merge 76da216d5, REPORT final t-direct-48 389ce333e; HELD for the Dot-queue item.
-- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine): ENG-43FIX ACCEPTED e0c617cdc (in freeze 4). Knows the fern bridge: the polish job.
-- ENG-CHIME / QUEUE session_01FhBbYMp8wUe1qx3vhTfktP (engine): ENG-QUEUE3 ACCEPTED 217e7ea6a (lands in REL-45).
-- ENG-QUEUE4 session_01FhBbYMQabfxvLBhTeh9pdD (engine): head fa3eec972 (lands in REL-45).
-- ENG-CHIME2 session_01FhBbYP7w3sedRAfipSmfzT (engine): head 8b9ee920e (lands in REL-45).
-- ENG-46F session_01FhBbYKnwxPDR8grg6tzqV4 (engine): head 8a1d89684. ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY: job 2 for REL-45.
-- ENG-45A (archived): e89490b44 (zones #14). DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu, DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm:
-  4-5 and 4-6 laid; ENG-46E 9961c5989. ENG-48E/F/G/H: accepted, merged in DIRECT-48.
-- Lane looks: scheduled tasks trig_01BVHiv7CZMQjHNHbwmLk189 (:19) and trig_017GmQVTzpiJ4GZst2wQUeqg (:49) (the minimum is hourly).
-
-## Next, in order
-1. REL-45 (RUNNING; ENG-FERN accepted, ENG-NETREACH and DIRECT-45P feed its freeze). ENG-46B's queued tool job (touch-input castBots 4-6: 4 bot rescues) stays CARRIED.
-2. RUNNING on REL-45's union: ENG-DOTQ, ENG-47B, ENG-49B. Then DIRECT-47 (4-7's level) and 4-8's release union.
-3. The Dot-queue engine item (a kit/lesson line ahead of a level's story line: 4-8's collar line late, the spire line losing its slot
-   to lesson.shrine), then 4-8's release from t-direct-48 389ce333e.
-4. DONE 1:27 PM without an HF run: 4-9's crown-band and spire-wall re-cut (33b8f0a04); ENG-49B plugs them in.
-5. Next HF run (the lead, this afternoon, one batch): 4-7's second moss-rock take (ENG-47B alternates A/B per tile); add any 4-9
-   piece ENG-49B's report names as still code-drawn.
-CARRIED: child N s26 bot late start (a real child makes it, 0.29 s spare); castBots `--input touch` taps; 4-2 updraft-top HUD overlap;
-netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due in a frame is said;
-old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 archive's item 4 list.
+## Next, in order (Sun 12-20)
+1. Check 0.10.15's site went live (above). Tell Matt.
+2. 0.10.16: REL-48 (same session) merges da950469e into release-0.10.16 (tree unchanged, proven), pushes with no skip word; its
+   Candidate run is the shipping CI; the test page from that head; MY PLAY of 4-8 to the exit; republish EnK5; the PR (not draft)
+   with PR-BODY.md when Matt says push.
+3. W5 round 4 GO to the three raters with the vote; then the lead's mix (reference/design/v2/w5-mix.md, the w4-mix.md shape) and the
+   sketches to Matt, one question at a time.
+4. ENG-SPIRE3 (4-9: the level check's wall test for block 82; the look-down stutter; vine tops on creaking boughs, stills first).
+5. DIRECT-47B's darkBots alone on edbc43824; then 4-7 into the next release with FALLFRAME's work once its A/B is at 1.
+6. Engine queue: the clear card's time (1:54 shown for a 2:26 run sideways, engine.ts:4268; and after rescues); the climb-down lesson
+   firing where no way down (4-6 stump, 4-7 last floor; vinePair.ts wayDownTrunk); the goal lesson up at the shrine and in the sail;
+   a card's comeback (way.4-7); 4-7's start profile (550/517 ms at x 203); ENG-DRAW59; touch-input castBots; then DIRECT-49B.
+CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over
+"Touch the door!" (4-8); only the last hint due in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400.
 
 ## Scoreboard (levels live / hours per level / dollars per level)
 - World 3: 9 of 9 live. World 4: 4-1 (0.10.12), 4-2 (0.10.13) live 12-15.
@@ -465,3 +441,4 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
 - 8:58 PM: ENG-FALLFRAME STOPPED 8:57 PM, t-eng-fallframe c601bbb2f, code head 5298df281 held off every release (REPORTED): drawcheck full gate 50/50 PASS 1095 s; uncut A/B 194 spots, over-1: 2 (only 4-5-falls, the ruled finding), control 0; memory along 4-5 upright most 11.30 MiB, end 0.55 (base end 31.75); 43 direct-import tests + 7 touched all EXIT 0. Not run: lock, castBots, spireprof p95. Tomorrow: the clip draw (REPORT top). Lanes still running: DIRECT-47B (darkBots ~9:12, stop 9:25). Raters, SPIRE2, BOTS1, CARDLIFE, REL-48, FALLFRAME all stopped.
 - 8:59 PM: REL-48 final stop 8:59 PM, release-0.10.16 = 7f1839c39 (reference/ only). Its next step (REPORT top and FREEZE.md) matches my order for tomorrow, plus the name diff of the new candidate run against 50563798450. CORRECTION to my 5:36 note (REPORTED, with its proof): REL-48's container clock is NOT fast; at 8:58:20 PM date -u and GitHub's Date header read the same second, and its 8:14:44 push started its run at 01:14:45Z. The '5:51 PM' on its 5:35 message was typed by hand (owned by it). My 5:36 'clock fast' reading is withdrawn.
 - 9:19 PM: LANE LOOK (:19). MY MISS: the W5 raters' brief had no [skip ci] rule, so every rater push to t-w5-rater-* started the full Candidate run (candidate.yml: push to release-* and t-*). Two were cancelled by the workflow's own per-branch concurrency; three are QUEUED now (50566528852, 50566569520, 50566608425, 31 jobs each, design-only commits). They compete for runners with 0.10.15's 'Publish game to the gh-pages branch' 50565201381 (21 of 31 jobs done, 3 running, 7 queued at 9:19). I do not cancel runs; the site goes live when its jobs get runners. Fixed for round 4: the brief now requires [skip ci] on every commit. Lanes: only DIRECT-47B running (darkBots), stop 9:25.
+- 9:21 PM: CLOSE OF DAY (Matt 8:30 PM: stop around 9:30). DIRECT-47B STOPPED 9:20 PM, 284935fbd, code edbc43824; darkBots alone stopped unfinished (4 counts lines by 9:20), next step on its REPORT top. Every lane stopped; both lane-look scheduled tasks DELETED. STATUS top sections rewritten for tomorrow (Live, where every line stands, Next).
