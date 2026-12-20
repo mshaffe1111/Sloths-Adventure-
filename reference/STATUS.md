@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 5:49 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 5:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -130,3 +130,4 @@ CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames
 - 5:38 PM: SOILSEAM corrected itself: the 4-7 bank-end box is NOT art. It is engine code, mossPiece.ts:409 drawJoin: rock cut from gorge-face.webp laid over the floor's end at a moss join, with a straight top and 12-unit alpha steps. The art queue item (1) is withdrawn. RULED: fix drawJoin in this lane (soft top and sides, still covering the seam; every join stage checked). Sent back: the proof stills it quoted are not on origin (3f98ad73a has 5 stills).
 - 5:43 PM: AIRFAST (b) PASS, narrowly (8b85f4d49): lcdump --layouts 4 alone, interleaved 3x3; base median 166 s, 1234a6a7a 290 (1.75x), head 204 (1.229x; the line is 207.5). (c) phone load and (d) shard next; the 134-file run (35 green, 0 red) probably won't finish before the 6:34 stop.
 - 5:49 PM: LANE LOOK (5:49). SOILSEAM 8e911699c: C built (08b342cad); looked at 4-7start-sideways and lip-crop-4-7. The tone step is gone, but a thin reddish-brown HAIRLINE still runs straight across the bank at the lip band's bottom, base and head alike: SENT BACK (cause still, fix, toy row). ZOOMFLUSH: drawcheck base and head both PASS (per its session summary), 4-9 next; no push since 4:58. AIRFAST 8b85f4d49: (b) logs on origin. W4MID 1e4f9913e: bar running, stills pending.
+- 5:51 PM: W4MID checkpoint 3: castBots 2-9 the same in substance; 2-2 every tier PASS, Normal child/middle/expert times move a little (breath rows aimed from his real middle; tying seeds to respawns). SENT BACK: the stills and castBots logs it quoted are not on origin (1e4f9913e has no stills/).
