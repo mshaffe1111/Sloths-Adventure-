@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { drawKnot } from './w4Play.ts';
-import { DOT_HELP, WAIT_CUE, WAIT_LINE, dotAtKnot, dotWaitAt, knotSpotX, knotWaitKind, newWaitCue, stepWaitCue, type DotKnot } from './w4Kit.ts';
+import { DOT_HELP, WAIT_CUE, WAIT_LINE, dotAskAt, dotAtKnot, dotWaitAt, knotSpotX, knotWaitKind, newWaitCue, stepWaitCue, type DotKnot } from './w4Kit.ts';
 
 /** a context that records each ellipse (its middle and the alpha it was drawn at) and each Dot frame drawn (drawImage) */
 function recorder() {
@@ -47,10 +47,14 @@ test('row 1: a net knot\'s spot shows its glowing mark (as before), and Dot wait
   assert.equal(dotAtKnot(K1, { phase: 'tied', t: 0 }, 0, DOT_HELP, false), null, 'not out before the cue');
   const d = dotAtKnot(K1, { phase: 'tied', t: 0 }, 0, DOT_HELP, true)!;
   const w = dotWaitAt(knotSpotX(K1), K1.ground, 1);
-  assert.deepEqual({ x: d.x, y: d.y, face: d.face }, { x: w.x, y: w.y, face: 1 }, 'over the spot at his head\'s height, facing the knot');
-  // (the same place as she hovers once he asks there: no jump when he gets there)
-  const ask = dotAtKnot(K1, { phase: 'tied', t: DOT_HELP.ask }, 0, DOT_HELP, false)!;
-  assert.deepEqual({ x: ask.x, y: ask.y }, { x: w.x, y: w.y });
+  const a = dotAskAt(knotSpotX(K1), K1.ground, 1);
+  assert.deepEqual({ x: d.x, y: d.y, face: d.face }, { x: w.x, y: w.y, face: 1 }, 'just over the spot, facing the knot');
+  // (once he asks there she rises from just over the mark to his head, as before)
+  const ask = dotAtKnot(K1, { phase: 'tied', t: DOT_HELP.ask }, 0, DOT_HELP, true)!;
+  const half = dotAtKnot(K1, { phase: 'tied', t: DOT_HELP.ask / 2 }, 0, DOT_HELP, true)!;
+  assert.ok(half.y < w.y && half.y > a.y, 'rising, no jump');
+  assert.deepEqual({ x: ask.x, y: ask.y }, { x: a.x, y: a.y }, 'as he asks she rises to his head');
+  assert.ok(w.y > a.y && K1.ground - w.y === WAIT_CUE.over, 'waiting, she is low, just over the mark');
 });
 
 test('the cue: out and said after 2 s still off the place, not before; said once a stage; out only while he is near', () => {

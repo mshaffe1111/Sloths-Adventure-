@@ -1263,7 +1263,7 @@ export class W4Play {
       if (!c?.kind || c.t <= 0) return;
       const pl = knotWaitPlace(k, c.kind);
       const u = Math.min(1, c.t / WAIT_CUE.frame);
-      if (u > 0 && (!best || u > best.u)) best = { x: (px + pl.x) / 2, y: Math.min(feetY, pl.feet) - 60, u };
+      if (u > 0 && (!best || u > best.u)) best = { x: (px + pl.x) / 2, y: Math.min(feetY, pl.feet) - WAIT_CUE.lift, u };
     });
     // 4-3's tree falls: on the terrace at the foot of a fall that still pours (or jumping up into it), far enough from the tree that it would be behind the
     // view, the view centres between him and the tree, a little toward the tree (they are 340-360 px apart there: both fit the 440 px of

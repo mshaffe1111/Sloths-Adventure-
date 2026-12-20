@@ -179,8 +179,11 @@ export function besideDot(k: DotKnot, px: number, feetY: number): boolean {
   return Math.hypot(px - d.x, feetY - 45 - d.y) <= CAUGHT.beside;
 }
 
-/** where Dot hovers at a knot's spot, by his head as he waits there (dotAtKnot's asking place; and where she waits for him: WAIT HELP) */
-export const dotWaitAt = (x: number, feet: number, face: -1 | 1): { x: number; y: number } => ({ x: x + face * 22, y: feet - 92 });
+/** where Dot hovers at a knot's spot, by his head as he waits there (dotAtKnot's asking place) */
+export const dotAskAt = (x: number, feet: number, face: -1 | 1): { x: number; y: number } => ({ x: x + face * 22, y: feet - 92 });
+/** where Dot waits for him at a wait place (WAIT HELP): just over its glowing mark, low, so she and the mark read as one place and she is
+ *  clear of her card (with her out, the page puts the card in the band under the top HUD, over the middle: DotGuide.tsx planFor) */
+export const dotWaitAt = (x: number, feet: number, face: -1 | 1): { x: number; y: number } => ({ x: x + face * 22, y: feet - WAIT_CUE.over });
 
 /** where he keeps still to free a caught Dot (DotKnot.snag): beside her on his side of the knot, his feet under her middle's height
  *  (besideDot: his middle within CAUGHT.beside of her). Its glowing mark is drawn here while she is caught (w4Play.ts drawKnot) */
@@ -198,9 +201,11 @@ export function besidePlace(k: DotKnot): { x: number; feet: number } {
  * near a piece but keeping still off its place for `stuck` s, Dot goes to the place and waits there (`out`: until he leaves the piece or it
  * is done), the view eases over in `frame` s (w4Play.ts look), and she says the row's line (WAIT_LINE) ONCE a stage (the page says the same
  * words once a stage, dotSay.ts REPEAT.plain), through W4Host.say as the tear's line goes; the card comes down the moment the piece is done
- * (W4Host.unsay). `far`: how near (px) to a ground knot's or a frond's spot counts as near it (as SLIT_CUE.far)
+ * (W4Host.unsay). `far`: how near (px) to a ground knot's or a frond's spot counts as near it (as SLIT_CUE.far). `over`: how high over
+ * the place's ground Dot waits (dotWaitAt). `lift`: how far over the place's ground the view's middle goes as it eases over (w4Play.ts
+ * look): the place below the screen's middle, clear of her card in the top band, held sideways too
  */
-export const WAIT_CUE = { stuck: 2, far: 200, frame: 1 } as const;
+export const WAIT_CUE = { stuck: 2, far: 200, frame: 1, over: 52, lift: 130 } as const;
 
 /** the wait places: a knot on a net's mesh (timed or not), a caught Dot on her net, a knot over the ground, a frond's spot */
 export type WaitKind = 'netKnot' | 'tangle' | 'groundKnot' | 'frond';
@@ -278,15 +283,16 @@ export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = D
   // beside the knot, on his side of it
   const px = k.x - face * 26;
   const py = k.y + 4;
-  const w = dotWaitAt(sx, k.ground, face);
-  const hx = k.from ? k.from.x : w.x;
-  const hy = k.from ? k.from.y : w.y;
+  const a = dotAskAt(sx, k.ground, face);
+  const hx = k.from ? k.from.x : a.x;
+  const hy = k.from ? k.from.y : a.y;
   if (st.phase === 'tied') {
-    // (`waiting`: he kept still off the spot, so she waits for him at it, where she hovers as he asks: WAIT HELP)
-    if (st.t <= 0) return waiting ? { x: hx, y: hy + Math.sin(t * 6) * 3, face, pecking: false } : null;
+    // (`waiting`: he kept still off the spot, so she waits for him at it, just over its mark (WAIT HELP); as he asks she rises from there)
+    const wy = waiting && !k.from ? dotWaitAt(sx, k.ground, face).y : hy + 14;
+    if (st.t <= 0) return waiting ? { x: hx, y: wy + Math.sin(t * 6) * 3, face, pecking: false } : null;
     // she comes out and hovers by his head while he keeps still
     const u = Math.min(1, st.t / T.ask);
-    return { x: hx, y: hy + 14 * (1 - u) + Math.sin(t * 6) * 3, face, pecking: false };
+    return { x: hx, y: wy + (hy - wy) * u + Math.sin(t * 6) * 3, face, pecking: false };
   }
   if (st.phase === 'flying') {
     const u = Math.min(1, st.t / T.fly);
