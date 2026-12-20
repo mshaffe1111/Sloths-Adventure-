@@ -99,7 +99,7 @@ test("the design's order: the top over the gorge, the first slide onto a flat, t
     // (7: rocks across the slope ahead of the first rock line; then the spray under the high ledge)
     assert.ok(M.rocks.length === 2 && M.rocks[0] - M.rockSay.x >= 1000, `${s}: the first rock well past its line`);
     // (Dot's warm-air line before the first spray, on the flat between the rocks: not the wayside's flat (the lead, 12-19))
-    assert.ok(M.warmSay.x >= M.rocksFlat[0] && M.warmSay.x <= M.rocksFlat[1] && M.warmSay.x < M.sprayLip.x && Math.abs(M.warmSay.x - M.half.x) > 1000, `${s}: the warm-air line's place`);
+    assert.ok(M.warmSay.x > M.half.x + 800 && M.warmSay.x < M.sprayLip.x - 1000, `${s}: the warm-air line's place: after the halfway (the wayside's moment first), well before the spray`);
     assert.ok((by('7 rocks and spray').sprays ?? []).length === 1 && M.highLedge[2] < M.sprayLip.y, `${s}: the spray lifts him above the lip`);
     // (8: the pipe: a U whose far wall ends in a lip, the flat past it; 9: the last lip: no words, the edge, the white under it)
     assert.ok(M.pipeFlat[0] > M.pipeLip.x && M.pipeFlat[2] > M.pipeLip.y, `${s}: the pipe's flat past its lip`);

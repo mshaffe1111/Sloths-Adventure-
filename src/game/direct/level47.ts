@@ -259,8 +259,6 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     const ra = add('rocks', run(c, [[0, 0], [1500, 660], [1700, 660]], ['ground', 'ground']));
     const ea = last(ra);
     m.rocksFlat = [ea.x, ea.x + ROCKS_REST, ea.y];
-    // (Dot's warm-air line on this flat, the calm one before the spray run where no other card shows: the lead, 12-19)
-    m.warmSay = pt(ea.x + 60, ea.y);
     const flA = f(ea.x + 150, ea.y);
     const r = add('rocks 2', run(pt(m.rocksFlat[1], ea.y), [[0, 0], [1400, 390], [1800, 390]], ['ground', 'ground']));
     m.rocks = [c.x + 1350, m.rocksFlat[1] + 1250];
@@ -268,6 +266,10 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     // (the floor after the rocks is a calm flat REST wide: the wayside's halfway falls on it, Marks.half)
     const c2 = pt(e.x + REST, e.y);
     m.half = pt(Math.round((m.spawn!.x + 0) / 2), e.y);
+    // (Dot's warm-air line at the calm flat's far end, after the halfway: on the rocks' rest its card was still up at the halfway, and the
+    //  wayside line waiting behind it was dropped (DIRECT-47B's lines trace, 5d527c263; the lead's 7:13 PM ruling: the level's placement to
+    //  fix). Here the wayside has had its moment first, and the card is up before the spray run, the first warm air past its lip)
+    m.warmSay = pt(c2.x - 150, e.y);
     const rs = add('spray', run(c2, [[0, 0], [900, 400], [1050, 360]], ['ground', 'lip']));
     m.sprayLip = last(rs);
     m.basin = [m.sprayLip.x, c2.x + 1700, c2.y + 900];
