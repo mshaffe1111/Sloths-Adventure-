@@ -1,0 +1,33 @@
+# 4-8-kid-easy-sideways-fresh-head on 39c14ac83 clean 6:43 PM
+{"stage":"4-8","bot":"kid","setting":"easy","orient":"sideways","wall":151,"end":"shrine","g":132.1,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 2.8s x629: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 3.3s x767: Dot+2Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 4s x951: Dot+1Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 10s x2609: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 10.5s x2756: Dot+1One of these plants isn't like the others. Hmm.Skip tips
+  SAID 11.6s x3070: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 12.1s x3208: DotIt's watching its stair. Knock some fruit down!
+  SAID 12.7s x3233: Dot+1It's watching its stair. Knock some fruit down!
+  SAID 14.3s x3117: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 18.1s x3666: Dot+3It's watching its stair. Knock some fruit down!
+  SAID 19.2s x3943: DotFlick up into the trunk to grab it.
+  SAID 19.8s x4099: Dot+3Flick up into the trunk to grab it.
+  SAID 20.3s x4105: DotThat collar. That's his.
+  SAID 20.9s x4188: Dot+1That collar. That's his.
+  SAID 21.4s x4330: Dot+2That collar. That's his.
+  SAID 23.6s x4632: Dot+3That collar. That's his.
+  SAID 24.1s x4770: Dot+4That collar. That's his.
+  SAID 25.1s x5073: DotChimes! Wind's coming.
+  SAID 25.7s x5246: Dot+2Chimes! Wind's coming.
+  SAID 29s x6163: Dot+1Chimes! Wind's coming.
+  SAID 29.6s x6329: DotChimes! Wind's coming.
+  SAID 30.6s x6576: DotFlick up to hop up or over.
+  SAID 42.3s x7582: DotIt won't let you pass. Wait for the wind.
+  SAID 46s x8107: Dot+1It won't let you pass. Wait for the wind.
+  SAID 47.6s x8549: DotIt won't let you pass. Wait for the wind.
+  SAID 55.5s x9920: DotA flag! Fall, and you start again here.
+  SAID 68.6s x12176: DotSlide down beside the fern to search it.
+  SAID 89.1s x15244: DotBehind falling water, nobody can see you. Wait here.
+  SAID 124.1s x17741: DotReach the shrine to finish the stage.
+  SAID 132.1s x18285: DotHer spire. That's where we're going, isn't it?
+EXIT 0

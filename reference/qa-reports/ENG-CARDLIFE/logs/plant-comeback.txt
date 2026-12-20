@@ -1,0 +1,93 @@
+# PLANT on 39c14ac83: the comeback limit disabled
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index 993c38a74..9e89bbff1 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -849,7 +849,7 @@ export class GuideQueue {
+       //  cut by the rock-hit must at 1,842, came back at 3,300 and held the collar say. A must is never dropped; on a climb x stands still)
+       if (w.cutBack && !isUrgent(w.line) && env.px !== undefined) {
+         const at = this.firstAt.get(w.line.key);
+-        if (at !== undefined && Math.abs(env.px - at) > LATE.px) return false;
++        if (false && at !== undefined && Math.abs(env.px - at) > LATE.px) return false;
+       }
+       // (a tip whose thing he has done already is not said, nor anything after it)
+       if (!isUrgent(w.line) && !w.back && env.stale?.(w.line)) return false;
+TAP version 13
+# Subtest: 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar lands at its spot
+not ok 1 - 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar lands at its spot
+  ---
+  duration_ms: 14.279159
+  type: 'test'
+  location: '/home/user/cardlife/src/game/cardComeback.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    not back: x560, x3536
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/cardlife/src/game/cardComeback.test.ts:52:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the same when the rock-hit line is a must (stageWarn)
+not ok 2 - the same when the rock-hit line is a must (stageWarn)
+  ---
+  duration_ms: 12.066064
+  type: 'test'
+  location: '/home/user/cardlife/src/game/cardComeback.test.ts:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/cardlife/src/game/cardComeback.test.ts:59:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: pin: a card cut near its spot still comes back in full
+ok 3 - pin: a card cut near its spot still comes back in full
+  ---
+  duration_ms: 17.250278
+  type: 'test'
+  ...
+# Subtest: pin: a must cut by another must is never dropped, however far he goes
+ok 4 - pin: a must cut by another must is never dropped, however far he goes
+  ---
+  duration_ms: 11.830633
+  type: 'test'
+  ...
+# Subtest: pin: on a climb (x stands still) a cut card comes back
+ok 5 - pin: on a climb (x stands still) a cut card comes back
+  ---
+  duration_ms: 14.962563
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 473.608015
+EXIT 1

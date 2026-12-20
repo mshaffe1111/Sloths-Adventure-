@@ -1,9 +1,9 @@
-# PLANT on 29f3d03c0: the card-life branch disabled (&& false)
+# PLANT on 39c14ac83: the card-life branch disabled (&& false)
 diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
-index 477b18884..e9209dff8 100644
+index 993c38a74..999f5aef9 100644
 --- a/src/game/dotGuide.ts
 +++ b/src/game/dotGuide.ts
-@@ -961,7 +961,7 @@ export class GuideQueue {
+@@ -975,7 +975,7 @@ export class GuideQueue {
        //  standing still; once it has had its whole reading time AND he has moved on, LATE.px (a line's moment) from where it landed, it has
        //  been read and leaves, so the next line waiting shows where it was laid. A must waits for its tap; nothing ends before its reading
        //  time. 4-7 on the page: the warm-air card, held its 21 s in the air (handOff waits out danger), lost the wayside behind it)
@@ -16,13 +16,13 @@ TAP version 13
 # Subtest: a laid card he has walked on from leaves once read, and the line waiting shows (not its 3x)
 ok 1 - a laid card he has walked on from leaves once read, and the line waiting shows (not its 3x)
   ---
-  duration_ms: 10.919982
+  duration_ms: 13.263262
   type: 'test'
   ...
 # Subtest: in danger (in the air) too: the card read and walked past leaves; the line waiting starts once he is out of danger
 not ok 2 - in danger (in the air) too: the card read and walked past leaves; the line waiting starts once he is out of danger
   ---
-  duration_ms: 4.498593
+  duration_ms: 6.515634
   type: 'test'
   location: '/home/user/cardlife/src/game/cardLife.test.ts:58:1'
   failureType: 'testCodeFailure'
@@ -44,25 +44,25 @@ not ok 2 - in danger (in the air) too: the card read and walked past leaves; the
 # Subtest: pin: a slow reader standing still keeps the card its 3x (R-165.175)
 ok 3 - pin: a slow reader standing still keeps the card its 3x (R-165.175)
   ---
-  duration_ms: 5.396122
+  duration_ms: 5.949492
   type: 'test'
   ...
 # Subtest: pin: a card he has walked on from but not yet read is never cut short (no flicker)
 ok 4 - pin: a card he has walked on from but not yet read is never cut short (no flicker)
   ---
-  duration_ms: 5.082101
+  duration_ms: 13.998742
   type: 'test'
   ...
 # Subtest: pin: a must waits for its tap: walked on from and read, it keeps its 3x
 ok 5 - pin: a must waits for its tap: walked on from and read, it keeps its 3x
   ---
-  duration_ms: 4.351395
+  duration_ms: 11.755105
   type: 'test'
   ...
 # Subtest: the measure is LATE.px from where it landed
 not ok 6 - the measure is LATE.px from where it landed
   ---
-  duration_ms: 2.964665
+  duration_ms: 10.394533
   type: 'test'
   location: '/home/user/cardlife/src/game/cardLife.test.ts:85:1'
   failureType: 'testCodeFailure'
@@ -89,5 +89,5 @@ not ok 6 - the measure is LATE.px from where it landed
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 270.327401
+# duration_ms 403.570362
 EXIT 1
