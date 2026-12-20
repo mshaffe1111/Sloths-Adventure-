@@ -53,14 +53,15 @@ test("every soil fill, in every world, is drawn whole on the exact brick lattice
   assert.ok(n >= 40 && cut >= 20, `${n} fills checked, ${cut} cut edges made clean`);
 });
 
-test("the lip's band takes the soil's darkening only under its moss: from LIP_MAT, none, to its band's bottom (LIP_BAND, row 80 of 160 in every world's lip), whole (ENG-SOILSEAM)", () => {
+test("the lip's band takes the soil's darkening only under its moss: none at LIP_MAT, whole where its bottom starts to fade (BAND_FEATHER rows over LIP_BAND, row 80 of 160 in every world's lip), none again just past its bottom, where the soil shows (ENG-SOILSEAM)", () => {
   for (const [ws, g] of Object.entries(GROUND_FRAMES)) {
     const w = Number(ws), y = 1000;
     const rows = lipShadeRows(w, y)!;
-    const h = (LIP_W * g.lip.h) / g.lip.w, top = y - g.lip.surf * h;
-    assert.ok(Math.abs(rows[0] - (top + LIP_MAT * h)) < 1e-9 && Math.abs(rows[1] - (top + 0.5 * h)) < 1e-9, `world ${w}: ${rows}`);
-    // (the moss and its tufts stand above LIP_MAT: none of them is darkened; the roots hang below the band: none of them either)
-    assert.ok(rows[0] > top + 0.3 * h && rows[1] - rows[0] > 10, `world ${w}: the ramp ${rows} under the moss`);
+    const h = (LIP_W * g.lip.h) / g.lip.w, top = y - g.lip.surf * h, r = h / g.lip.h;
+    assert.ok(Math.abs(rows[0] - (top + LIP_MAT * h)) < 1e-9, `world ${w}: from LIP_MAT ${rows}`);
+    assert.ok(Math.abs(rows[1] - (top + (0.5 * g.lip.h - BAND_FEATHER) * r)) < 1e-9, `world ${w}: whole where the fade starts ${rows}`);
+    assert.ok(Math.abs(rows[2] - (top + (0.5 * g.lip.h + 2) * r)) < 1e-9, `world ${w}: none past the band's bottom ${rows}`);
+    assert.ok(rows[0] > top + 0.3 * h && rows[0] < rows[1] && rows[1] < rows[2], `world ${w}: the ramp ${rows} under the moss`);
   }
 });
 

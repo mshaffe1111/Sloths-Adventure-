@@ -293,36 +293,42 @@ function drawBlobs(ctx: C, x0: number, x1: number, top: number, bottom: number) 
     for (let bx = Math.floor(x0 / BLOB_PERIOD) * BLOB_PERIOD; bx < x1; bx += BLOB_PERIOD) ctx.drawImage(bf, bx, by, BLOB_PERIOD, BLOB_PERIOD);
 }
 
-/** the strips the lip's band takes the soil's darkening in (shadeLip): each 1/n more of it, so no strip's edge shows */
-const LIP_SHADE_STRIPS = 3;
+/** the lip's rows (of 160) each strip of its band's darkening spans (shadeLip): a strip's step is then under 2 of 255 */
+const LIP_SHADE_ROWS = 1.5;
 /** where the lip's band takes the soil's darkening (world units, with the walking line at y): from none at LIP_MAT (the turf's rooty
- *  underside starts there; above it the moss) to the soil's own at LIP_BAND (the band's straight bottom, where the soil shows under it) */
-export function lipShadeRows(w: number, y: number): [number, number] | null {
+ *  underside starts there; above it the moss) to the soil's whole darkening where its bottom starts to fade (featherLipBand), then down
+ *  with that fade to none just past the band's bottom (LIP_BAND), where the soil shows through it: [start, whole, end] */
+export function lipShadeRows(w: number, y: number): [number, number, number] | null {
   const g = GROUND_FRAMES[w];
   if (!g) return null;
-  const h = (LIP_W * g.lip.h) / g.lip.w, top = y - g.lip.surf * h;
-  return [top + LIP_MAT * h, top + LIP_BAND * h];
+  const h = (LIP_W * g.lip.h) / g.lip.w, top = y - g.lip.surf * h, r = h / g.lip.h;
+  const band = LIP_BAND * g.lip.h;
+  return [top + LIP_MAT * h, top + (band - BAND_FEATHER) * r, top + (band + 2) * r];
 }
 /**
  * The soil's darkening (shadeSoil: the blobs and the darkening with depth, the same arguments as the soil under it) laid over a lip
- * already drawn along x0..x1 with the walking line at y, on the lip's own pixels ('source-atop') and only on its opaque band: from none at
- * LIP_MAT to the soil's whole darkening at the band's bottom (LIP_BAND), in LIP_SHADE_STRIPS. ENG-SOILSEAM: the soil was darkened and the
- * lip, drawn after it, was not, so the band's straight bottom stood as a lighter stripe with a hard edge along every bank (4-7's first
- * bank: lip 91, the soil under it 79). Its moss above LIP_MAT and the roots hanging under the band are as drawn.
+ * already drawn along x0..x1 with the walking line at y, on the pixels there ('source-atop'), as much as the lip covers them: from none at
+ * LIP_MAT to whole where the band's bottom starts to fade (featherLipBand), then down with the fade to none past the band's bottom, where
+ * only the soil (darkened already) shows (lipShadeRows), in strips LIP_SHADE_ROWS apart. ENG-SOILSEAM: the soil was darkened and the lip,
+ * drawn after it, was not, so the band's straight bottom stood as a lighter stripe with a hard edge along every bank (4-7's first bank: lip
+ * 91, the soil under it 79). Its moss above LIP_MAT and the roots hanging under the band are as drawn.
  */
 export function shadeLip(ctx: C, w: number, x0: number, x1: number, y: number, viewBottom: number, viewTop?: number, depthAt?: DepthAt): boolean {
   if (!sheet(w)) return false;
-  const rows = lipShadeRows(w, y);
+  const rows = lipShadeRows(w, y), g = GROUND_FRAMES[w];
   if (!rows || x1 <= x0) return true;
-  const [a, b] = rows, n = LIP_SHADE_STRIPS, step = (b - a) / n;
+  const [a, m, e] = rows, r = (LIP_W * g.lip.h) / g.lip.w / g.lip.h;
+  const n = Math.max(2, Math.ceil((e - a) / (LIP_SHADE_ROWS * r))), step = (e - a) / n;
   for (let i = 0; i < n; i++) {
-    const ya = a + i * step;
+    const ya = a + i * step, mid = ya + step / 2;
+    const k = mid <= m ? (mid - a) / (m - a) : (e - mid) / (e - m);
+    if (!(k > 0)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(x0, ya, x1 - x0, step);
     ctx.clip();
     ctx.globalCompositeOperation = 'source-atop';
-    ctx.globalAlpha *= (i + 1) / n;
+    ctx.globalAlpha *= Math.min(1, k);
     shadeSoil(ctx, w, x0, x1, ya, ya + step, viewBottom, viewTop, depthAt);
     ctx.restore();
   }
@@ -808,7 +814,7 @@ function shadeEnd(
       const kx = fw / at.ew, ky = fh / END_H;
       g.save();
       g.setTransform(at.right ? kx : -kx, 0, 0, ky, at.right ? -(at.x + at.left) * kx : (at.x - at.left) * kx, -top * ky);
-      const X0 = at.x - at.ew * 2, X1 = at.x + at.ew * 2, n = LIP_SHADE_STRIPS, [a, b] = rows, step = (b - a) / n;
+      const X0 = at.x - at.ew * 2, X1 = at.x + at.ew * 2, n = 3, [a, b] = rows, step = (b - a) / n;
       for (let i = 0; i <= n; i++) {
         const ya = i < n ? a + i * step : b, yb = i < n ? ya + step : top + END_H;
         g.save();
