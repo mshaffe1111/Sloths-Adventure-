@@ -29,8 +29,10 @@ const vp = orient === 'upright' ? { width: 390, height: 844 } : { width: 844, he
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: process.env.PB_SHOT_FROM ? 2 : 1, isMobile: true, hasTouch: true });
 await ctx.route(/script\.google\.com/, (r) => r.abort());
-await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
+await ctx.addInitScript(([d, stage, bot, setting, seed, SEEN]) => {
   try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); } catch {}
+  // (ENG-CARDLIFE: PB_SEEN, a JSON list for the skills-seen key: a save that has already been taught those things, e.g. gusts in 4-2)
+  try { if (SEEN) localStorage.setItem(SEEN[0], SEEN[1]); } catch {}
   // (the page's own matchMedia, kept before any bot import: tools/inspect/firsttimer.ts:360-363 replaces it so only pointer:coarse answers
   //  true, which broke every other media query on the page, the clear card's short-screen and upright checks among them; the lead 12-15)
   const REAL_MM = window.matchMedia.bind(window);
@@ -136,7 +138,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
       } catch (e) { await new Promise((r) => setTimeout(r, 50)); }
     }
   })();
-}, [setting, stage, bot, setting, seed]);
+}, [setting, stage, bot, setting, seed, process.env.PB_SEEN ? ['sloth_dot_seen', process.env.PB_SEEN] : null]);
 const page = await ctx.newPage();
 const errs = [];
 page.on('pageerror', (e) => { errs.push(e.message.slice(0, 200)); console.log('PAGEERROR', e.message.slice(0, 200)); });

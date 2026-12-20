@@ -1,33 +1,33 @@
-# chimeOnce.test.ts on a67c04fd1
+# chimeOnce.test.ts on 5a1648f77
 TAP version 13
 # Subtest: Tips: a level's gust row that names the chimes teaches them; the kit's chime tip after it says nothing (4-2's double line)
 ok 1 - Tips: a level's gust row that names the chimes teaches them; the kit's chime tip after it says nothing (4-2's double line)
   ---
-  duration_ms: 368.326385
+  duration_ms: 808.366556
   type: 'test'
   ...
 # Subtest: Tips: the kit's chime tip comes first when the level's row is laid after the first chime; the row then says nothing
 ok 2 - Tips: the kit's chime tip comes first when the level's row is laid after the first chime; the row then says nothing
   ---
-  duration_ms: 197.919784
+  duration_ms: 321.876746
   type: 'test'
   ...
 # Subtest: Tips: with no chime row and two cards started in the 30 s before the first chime, the kit's tip still reaches the card, once
 ok 3 - Tips: with no chime row and two cards started in the 30 s before the first chime, the kit's tip still reaches the card, once
   ---
-  duration_ms: 190.385697
+  duration_ms: 280.224472
   type: 'test'
   ...
 # Subtest: Help: with the level's chime row said, no second chime line inside the first gust's warning (nor after it in this stage)
 ok 4 - Help: with the level's chime row said, no second chime line inside the first gust's warning (nor after it in this stage)
   ---
-  duration_ms: 191.61643
+  duration_ms: 334.64925
   type: 'test'
   ...
 # Subtest: Help: the kit's chime tip said first, the level's row after it in the same stage says nothing (once a stage on Help)
 ok 5 - Help: the kit's chime tip said first, the level's row after it in the same stage says nothing (once a stage on Help)
   ---
-  duration_ms: 213.46275
+  duration_ms: 291.708161
   type: 'test'
   ...
 1..5
@@ -38,5 +38,5 @@ ok 5 - Help: the kit's chime tip said first, the level's row after it in the sam
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1875.74958
+# duration_ms 4046.179139
 EXIT 0

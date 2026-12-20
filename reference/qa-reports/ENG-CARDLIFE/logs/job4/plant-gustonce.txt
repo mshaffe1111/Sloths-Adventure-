@@ -1,24 +1,37 @@
-# PLANT on 946b28278: the gust lane skip off
+# PLANT on 5a1648f77: both gust drops off
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index 2ef7b6995..40589fcdc 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -812,7 +812,7 @@ export class GuideQueue {
+     //  tip and came up after it). The zone line up first keeps the tip after it: they teach two things, the beat and then the chimes)
+     // (the lead's ruling (B), 12-19 7:55 PM: only a gust line that is not a first-time teach: DotSay.say strips the mech of a line whose thing
+     //  is already taught, so one that still carries it teaches how to read the beat, and is said: queueThree.test 1)
+-    if (line.gustLane !== undefined && line.named) this.waiting = this.waiting.filter((w) => !(w.line.gustLane === line.gustLane && !w.line.named && !w.line.mech));
++    if (line.gustLane !== undefined && line.named) this.waiting = this.waiting.filter((w) => !(w.line.gustLane === line.gustLane && !w.line.named && !w.line.mech && false));
+     const rep = this.saidAt.has(line.key) || (this.heard.get(norm(line.text))?.n ?? 0) > 0;
+     this.cur = { line, startedAt: now, base, n: ++this.n, ...(rep ? { rep } : {}) };
+     // (the tap's lesson: on Dot's first card that waits to be read; a move tip closes when its move is done, and Pokey's own thought
 diff --git a/src/game/engine.ts b/src/game/engine.ts
-index 17181225b..e40e80585 100644
+index 51b58e4d5..8ab2eebda 100644
 --- a/src/game/engine.ts
 +++ b/src/game/engine.ts
-@@ -2433,7 +2433,7 @@ export class GameEngine {
-         // (ENG-CARDLIFE job 4: ONE card per gust: a lane whose card was the kit's tip about it says no zone line; the next lane of its kind
-         //  still may)
-         const zi = zones.indexOf(z);
--        if (this.gustCarded.has(zi)) continue;
-+        if (false && this.gustCarded.has(zi)) continue;
+@@ -2437,7 +2437,7 @@ export class GameEngine {
+         if (this.gustCarded.has(zi)) {
+           const zt = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(this.currentStage.config.id, `tip:${t}`), chimed);
+           const m = zt ? firstOf(zt.text) : undefined;
+-          if (m && seenSkills().has(`mech:${m}`)) continue;
++          if (false && m && seenSkills().has(`mech:${m}`)) continue;
+         }
          this.zoneHinted[z.kind] = true;
          // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
-         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
 TAP version 13
-# Subtest: ONE card per gust (normal): the chime tip said first, the lane's gust line is not said after it
-not ok 1 - ONE card per gust (normal): the chime tip said first, the lane's gust line is not said after it
+# Subtest: ONE card per gust (normal): gusts taught on this save, the chime tip said first, the lane's gust line is not said after it
+not ok 1 - ONE card per gust (normal): gusts taught on this save, the chime tip said first, the lane's gust line is not said after it
   ---
-  duration_ms: 44.477091
+  duration_ms: 53.919198
   type: 'test'
-  location: '/home/user/cardlife/src/game/gustOnce.test.ts:51:3'
+  location: '/home/user/cardlife/src/game/gustOnce.test.ts:56:3'
   failureType: 'testCodeFailure'
   error: |-
     normal: no gust line after the chime tip for the same lane: [{"text":"Hear the chimes? The wind is coming, and they swing the way it blows","x":200},{"text":"Gusts blow on a beat. Watch the leaves.","x":380}]
@@ -31,24 +44,30 @@ not ok 1 - ONE card per gust (normal): the chime tip said first, the lane's gust
   actual: 1
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (/home/user/cardlife/src/game/gustOnce.test.ts:57:12)
+    TestContext.<anonymous> (/home/user/cardlife/src/game/gustOnce.test.ts:62:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.start (node:internal/test_runner/test:944:17)
     startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
   ...
-# Subtest: pin (normal): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
-ok 2 - pin (normal): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+# Subtest: ruling (B) (normal): gusts NOT yet taught (a fresh save), the chime tip first: the gust line is still said after it (a first-time teach is never dropped)
+ok 2 - ruling (B) (normal): gusts NOT yet taught (a fresh save), the chime tip first: the gust line is still said after it (a first-time teach is never dropped)
   ---
-  duration_ms: 14.157366
+  duration_ms: 30.367922
   type: 'test'
   ...
-# Subtest: ONE card per gust (easy): the chime tip said first, the lane's gust line is not said after it
-not ok 3 - ONE card per gust (easy): the chime tip said first, the lane's gust line is not said after it
+# Subtest: pin (normal): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+ok 3 - pin (normal): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
   ---
-  duration_ms: 18.396299
+  duration_ms: 14.582018
   type: 'test'
-  location: '/home/user/cardlife/src/game/gustOnce.test.ts:51:3'
+  ...
+# Subtest: ONE card per gust (easy): gusts taught on this save, the chime tip said first, the lane's gust line is not said after it
+not ok 4 - ONE card per gust (easy): gusts taught on this save, the chime tip said first, the lane's gust line is not said after it
+  ---
+  duration_ms: 30.761382
+  type: 'test'
+  location: '/home/user/cardlife/src/game/gustOnce.test.ts:56:3'
   failureType: 'testCodeFailure'
   error: |-
     easy: no gust line after the chime tip for the same lane: [{"text":"Hear the chimes? The wind is coming, and they swing the way it blows","x":200},{"text":"Gusts blow on a beat. Watch the leaves.","x":380}]
@@ -61,7 +80,7 @@ not ok 3 - ONE card per gust (easy): the chime tip said first, the lane's gust l
   actual: 1
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (/home/user/cardlife/src/game/gustOnce.test.ts:57:12)
+    TestContext.<anonymous> (/home/user/cardlife/src/game/gustOnce.test.ts:62:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -69,19 +88,53 @@ not ok 3 - ONE card per gust (easy): the chime tip said first, the lane's gust l
     Test.run (node:internal/test_runner/test:1101:12)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
-# Subtest: pin (easy): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
-ok 4 - pin (easy): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+# Subtest: ruling (B) (easy): gusts NOT yet taught (a fresh save), the chime tip first: the gust line is still said after it (a first-time teach is never dropped)
+ok 5 - ruling (B) (easy): gusts NOT yet taught (a fresh save), the chime tip first: the gust line is still said after it (a first-time teach is never dropped)
   ---
-  duration_ms: 11.906321
+  duration_ms: 28.476501
   type: 'test'
   ...
-1..4
-# tests 4
+# Subtest: pin (easy): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+ok 6 - pin (easy): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+  ---
+  duration_ms: 17.330396
+  type: 'test'
+  ...
+# Subtest: ONE card per gust, the 4-6 order (gusts taught): the gust line sent first waits, the chime tip goes up first, the gust line is not said after it
+not ok 7 - ONE card per gust, the 4-6 order (gusts taught): the gust line sent first waits, the chime tip goes up first, the gust line is not said after it
+  ---
+  duration_ms: 6.824171
+  type: 'test'
+  location: '/home/user/cardlife/src/game/gustOnce.test.ts:104:1'
+  failureType: 'testCodeFailure'
+  error: `no gust line after the chime tip: ["Watch the mist, Pokey.","Chimes! Wind's coming.","Gusts blow on a beat. Watch the leaves."]`
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/cardlife/src/game/gustOnce.test.ts:108:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ruling (B), the 4-6 order with gusts NOT yet taught: the chime tip up first, then the gust line (a first-time teach is never dropped)
+ok 8 - ruling (B), the 4-6 order with gusts NOT yet taught: the chime tip up first, then the gust line (a first-time teach is never dropped)
+  ---
+  duration_ms: 4.050503
+  type: 'test'
+  ...
+1..8
+# tests 8
 # suites 0
-# pass 2
-# fail 2
+# pass 5
+# fail 3
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1007.00518
+# duration_ms 1549.625289
 EXIT 1

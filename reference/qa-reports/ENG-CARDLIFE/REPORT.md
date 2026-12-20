@@ -1,16 +1,7 @@
 # ENG-CARDLIFE: a Dot card leaves once it has been read (1); a cut card's comeback has a limit (3); one card per gust (4, NOT DONE)
 
-**JOB 4 NOT DONE (stopped at the lead's 7:43 PM budget; jobs 1 and 3 are DONE at 39c14ac83). EXACT NEXT STEP:** the rule must act on what
-Dot SHOWS, not on what the engine sends. On 4-6 adult (head 946b28278) the lane's gust line is SENT first (x 11,302) and waits in Dot's queue,
-the chime tip is sent at x 11,687 and goes up FIRST, then the gust line shows (x 12,369): two cards for one gust, the 4-9 order on screen.
-Carry the lane on both GuideLines (engine.ts guide opts -> dotLines.ts engineGuideLine -> GuideLine, e.g. `gustLane`), and in dotGuide.ts
-begin(): when a line naming the chimes (thing 'chimes') of lane L goes up, drop a WAITING zone gust line of lane L (counted as taught). Keep
-gust-line-then-chime-tip as pinned (gustRow.test 4-5, chimeOnce.test 2, 5). Then gustOnce.test + a queue toy of the 4-6 order (RED on base),
-rerun job4 (b), and the 14 plays (4-2 adult head's spy caught 0 events: rerun it; 4-1 kid and 4-8 both were still running at the stop).
-
-Engine lane. Brief: reference/handoffs/briefs-1219/eng-cardlife.txt (ccr-30301e37-pzupmq 985f1dbba). Start **5:54 PM ET** (date).
-Base **f0aef5788** (release-0.10.16). Branch **t-eng-cardlife**. Code head **39c14ac83**. GO: job (1) 5:58 PM, job (3) 5:59 PM.
-Every row below was CHECKED by me (ENG-CARDLIFE) with its log, unless it says REPORTED.
+**Jobs 1 and 3: DONE, accepted by the lead at 39c14ac83 (darkBots 42/42 on it). Job 4: code head 5a1648f77, toys and the six tests green;
+the page re-read is the last item (see job 4's table; NEXT STEP there if a row is still open).**
 
 ## The causes (on f0aef5788)
 
@@ -76,24 +67,31 @@ the level's own) and laid hint rows carry no place (engine.ts:3770-3777). ownFir
   comeback is the same on both trees (4-3 adult's shrine line comes back +264 px on both; 4-5's gap lesson and 4-6's flag lesson and
   wayside come back on both: those are cut by the level's line, not a must, and keep their comeback).
 
-## Job 4: one card per gust (the lead 6:54 PM; its own commits: code 946b28278, logs under logs/job4/)
-- Cause (f0aef5788): the lane's first zone line (engine.ts zone loop, "Gusts blow on a beat. Watch the leaves.") and the kit's chime tip
-  (w4Play.ts, "Hear the chimes? ..." / "Chimes! Wind's coming.") are each said once by their own memory; nothing ties them to one lane. 4-4's
-  storm says one only because its zone line is the chimed one (FIRST_OF 'chimes'), and only in that order.
-- Change: w4Play.ts TipOpts.lane (the chime tip names its lane, c.zone); engine.ts `gustCarded`: once a lane's chime tip is SENT, that lane's
-  zone line is not said (the next lane of its kind still may). Words unchanged; no stage id.
-- ONE DIRECTION: c186dabee did both orders, and chimeOnce.test 2, 5 and gustRow.test 4, 5 went red (green on base): they pin the gust line
-  first and THEN the kit's chime tip naming the chimes. Narrowed in 946b28278 to the 4-9 order (tip first, no gust line). The other order is
-  the lead's call (it would overrule those pins).
+## Job 4: one card per gust (the lead 6:54 PM; ruling (B) 7:55 PM; its own commits, code head 5a1648f77, logs under logs/job4/)
+- Cause (f0aef5788): the lane's first zone line ("Gusts blow on a beat. Watch the leaves.", engine.ts zone loop) and the kit's chime tip
+  (w4Play.ts, "Chimes! Wind's coming." / "Hear the chimes? ...") each have their own once-memory; nothing ties them to one lane, in the
+  engine (what is sent) or in Dot's queue (what goes up). On 4-6's page the gust line is SENT first (x 11,302), waits in the queue, and the
+  chime tip (sent x 11,687) goes up first; then the gust line comes up after it.
+- The rule (the lead): when the chime tip comes first, the gust line repeats the moment and is not said; gust line first, then the chime tip
+  stays two cards (they teach the beat, then the chimes: chimeOnce.test 2, 5 and gustRow.test 4, 5 pin it). Ruling (B): a gust line that is
+  a FIRST-TIME teach (gusts not yet taught on this save) is never dropped: it teaches how to read the beat (queueThree.test 1 pins it).
+- Change: w4Play.ts TipOpts.lane (the chime tip names its lane, c.zone). engine.ts `gustCarded` (the lanes whose chime tip was sent): the
+  lane's zone line is not sent once gusts are taught on this save (seenSkills 'mech:' + firstOf(the line)). GuideLine.gustLane, carried
+  engine GuideOpts -> App.tsx / realPlay.ts -> DotGuide.tsx engineLine -> dotLines.ts engineGuideLine; dotGuide.ts begin(): a NAMED line of
+  lane L (the chime tip) going up drops lane L's gust line still WAITING, only when that line carries no mech (DotSay.say strips the mech of
+  a thing already taught). Words unchanged; no stage id.
+- History: c186dabee did both orders (chimeOnce/gustRow red) -> 946b28278 send side, tip first only (accepted) -> ff130cae4 queue side
+  (queueThree 1 red: it dropped a first-time teach) -> a67c04fd1/5a1648f77 ruling (B) on both sides.
 
 | Bar item | Result | Log |
 |---|---|---|
-| (a) gustOnce.test (real engine, the first-gust toy 4-87: he waits in sight of the chime, out of the zone line's reach, then walks in), base f0aef5788 | **2 / 2 fail**: RED 1, 3 (normal, easy): "Hear the chimes? ..." at x 200, then "Gusts blow on a beat. Watch the leaves." at x 380. Pins 2, 4 (walking straight in, the first card is the gust line, byte for byte) green | job4/gustOnce-base-f0aef5788.txt |
-| gustOnce.test on head 946b28278 | **4 / 4** | job4/gustOnce-946b28278.txt |
-| plant: the lane skip off | RED 1, 3 | job4/plant-gustonce.txt |
-| (b) whole, on 946b28278 | stormRow 15/0, chimeOnce 5/0, queueThree 7/0, queueLaid 10/0, queueBeats 5/0, gustRow 5/0 | job4/*-946b28278.txt |
-| tsc, generality | EXIT 0; PASS | job4/tsc-151ef20b4.txt, generality-151ef20b4.txt |
-| (c) page plays 4-1..4-6, 4-8 both shapes, head 946b28278 vs base f0aef5788 | **11 of 14 head plays read** (4-1 kid and 4-8 both still running at the stop; 4-2 adult head's spy caught 0 events though the page said 17 lines: unmeasured, rerun). Laid lines: none worse than 600 px on the 10 measured; 0 flicker. **Lines that change**: **4-5, both shapes**: base said "Chimes! Wind's coming." then "Gusts blow on a beat. Watch the leaves." (adult x 10,783 / 11,674; kid gust line x 11,298 then the chime x 11,884); head the chime tip only (x 10,765 / 11,104). **4-6, both shapes: NOT fixed** (gust line sent first, shown after the chime tip: the next step above). 4-2 kid: the first gust still says the leaves' line, byte for byte (x 5,037), then its own chime row, as base. 4-3, 4-4: the one chimed lane line, as base. Other card differences are lessons play-to-play (lesson:fruit, checkpoint, shrine) | job4/page/table-job4.md, cards-job4.txt, *.txt, *.log.json.gz | job4/page/ |
+| gustOnce.test, base f0aef5788 | **5 pass / 3 fail**: RED 1, 4 (the tip-first order, gusts taught: "Hear the chimes?..." x 200 then "Gusts blow..." x 380, normal and easy), RED 7 (the 4-6 order, gusts taught: the gust line sent first, the chime tip up first, the gust line after it). Green on base too: 2, 5 (tip first, NOT taught: two cards), 3, 6 (walking straight in, the first card is the gust line byte for byte), 8 (the 4-6 order NOT taught: two cards) | job4/gustOnce-base-f0aef5788.txt |
+| gustOnce.test, head 5a1648f77 | **8 / 8** | job4/gustOnce-5a1648f77.txt |
+| plant: both drops off | RED 1, 4, 7 | job4/plant-gustonce.txt |
+| the six, whole, head 5a1648f77 | stormRow 15/0, chimeOnce 5/0, queueThree 7/0, queueLaid 10/0, queueBeats 5/0, gustRow 5/0 | job4/*-5a1648f77.txt |
+| tsc, generality | EXIT 0; PASS (26 literals, 26 known) | job4/tsc-5a1648f77.txt, generality-5a1648f77.txt |
+| page, 4-5 and 4-6 both shapes + 4-2 adult, head 5a1648f77 vs base f0aef5788 (fresh saves) | **Fresh saves (gusts NOT yet taught: the gust line is a first-time teach, so ruling (B) keeps it): 4-5 and 4-6, both shapes, show BOTH cards on head as on base** (4-5 adult: the chime tip x 10,744, then the gust line x 11,638; base x 10,783 / 11,674. 4-5 kid: head the chime tip x 11,298 then the gust line x 11,755; base the gust line x 11,298 then the chime x 11,884 (play-to-play order). 4-6 adult: chime x 11,687, gust line x 12,369 (base 12,498); 4-6 kid: gust line x 11,707, chime x 12,384 (base 12,504)). So the lead's 4-5 check: on the page plays' save its gust line WAS a first-time teach, and 4-5 keeps two cards on a fresh save. (On 946b28278, before (B), 4-5 showed one card: job4/page-946b28278/.) **4-2 adult (spy working)**: the first gust says the leaves' line byte for byte (x 5,489), then 4-2's chime row (x 5,508), as base. Laid lines within 600 on all 5 head plays, none worse (4-2 adult 1250 +516 -> +194; every other line within 10 px of base; job4/page/table-job4-B.md), 0 flicker. **A save with gusts and chimes taught (PB_SEEN), 4-6 adult Normal (Tips)**: NEITHER card is said, base or head (Tips says a thing once per save), so on Tips the one-card rule never shows; it acts on Help: TAUGHT_KID | job4/page/ |
+
 
 ## Found, not mine
 - **The scratch 4-7 (f0aef5788 + t-direct-47 d94d0aae1) does not reproduce DIRECT-47's 78969cc65 trace**: the wayside is queued at x

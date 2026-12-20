@@ -1,34 +1,34 @@
-# gustRow.test.ts on a67c04fd1
+# gustRow.test.ts on 5a1648f77
 TAP version 13
 # Subtest: the lane is a wind zone and its chime listens to it
 ok 1 - the lane is a wind zone and its chime listens to it
   ---
-  duration_ms: 30.186022
+  duration_ms: 41.617431
   type: 'test'
   ...
 # Subtest: the chimes swing first, then the gust blows the way they leaned, then a quiet spell
 ok 2 - the chimes swing first, then the gust blows the way they leaned, then a quiet spell
   ---
-  duration_ms: 1.711232
+  duration_ms: 11.347782
   type: 'test'
   ...
 # Subtest: the builder's check: no chime, a chime on no floor or behind the lane, or no warn does not lay
 ok 3 - the builder's check: no chime, a chime on no floor or behind the lane, or no warn does not lay
   ---
-  duration_ms: 2.552353
+  duration_ms: 2.360412
   type: 'test'
   ...
 # Subtest: normal: in the real engine the chimes ring first, Dot says so, and a gust carries him along
 ok 4 - normal: in the real engine the chimes ring first, Dot says so, and a gust carries him along
   ---
-  duration_ms: 29.808512
+  duration_ms: 24.079521
   type: 'test'
   ...
 # normal: the chimes rang at frame 84, he was carried 40 px by frame 155
 # Subtest: easy: in the real engine the chimes ring first, Dot says so, and a gust carries him along
 ok 5 - easy: in the real engine the chimes ring first, Dot says so, and a gust carries him along
   ---
-  duration_ms: 5.360607
+  duration_ms: 5.288702
   type: 'test'
   ...
 # easy: the chimes rang at frame 84, he was carried 40 px by frame 155
@@ -40,5 +40,5 @@ ok 5 - easy: in the real engine the chimes ring first, Dot says so, and a gust c
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 772.451302
+# duration_ms 981.460401
 EXIT 0
