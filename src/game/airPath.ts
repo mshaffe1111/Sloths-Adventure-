@@ -137,8 +137,9 @@ class Flood {
   private readonly walls: Platform[] = [];
   private readonly rows: number[] = [];
   private readonly n: number;
-  /** each row's walls (indices into walls), in the walls' order; each row's lids (those whose top is its height), in the lids' order */
-  private readonly cutsAt: Array<number[] | undefined>;
+  /** the rows each wall stands beside: wallLo[w] .. wallHi[w] - 1; each row's lids (those whose top is its height), in the lids' order */
+  private readonly wallLo: number[] = [];
+  private readonly wallHi: number[] = [];
   private readonly lidAt: Array<Platform[] | undefined>;
   /** row k's spans are first[k] .. first[k] + count[k] - 1 (first -1: not made yet); span f's ends sp[2f], sp[2f + 1] */
   private readonly first: number[];
@@ -204,20 +205,18 @@ class Flood {
     const n = (this.n = rows.length);
     this.lidAt = new Array(n);
     for (const p of lids) { const k = this.rowAt(p.y); const at = this.lidAt[k]; if (at) at.push(p); else this.lidAt[k] = [p]; }
-    // the walls beside him on each row (from a wall's top down; on its top exactly he stands on it), each wall handed only the rows it
-    // stands beside (the rows are sorted, and blockBeside holds on one run of them), in the walls' order
-    const cutsAt: Array<number[] | undefined> = (this.cutsAt = new Array(n));
+    // the rows each wall stands beside him on (from a wall's top down; on its top exactly he stands on it): the rows are sorted, and
+    // blockBeside holds on one run of them, from the first row more than 6 px under its top to the last his height overlaps its body
     for (let w = 0; w < walls.length; w++) {
       const c = walls[w];
       const over = c.y + 6;
       let a = 0, b = n;
       while (a < b) { const m = (a + b) >> 1; if (rows[m] > over) b = m; else a = m + 1; }
-      for (let k = a; k < n; k++) {
-        const y = rows[k];
-        if (!(y > c.y && blockBeside(y, height, c))) break;
-        const at = cutsAt[k];
-        if (at) at.push(w); else cutsAt[k] = [w];
-      }
+      const lo = a;
+      b = n;
+      while (a < b) { const m = (a + b) >> 1; if (rows[m] > c.y && blockBeside(rows[m], height, c)) a = m + 1; else b = m; }
+      this.wallLo.push(lo);
+      this.wallHi.push(a);
     }
     this.first = new Array(n).fill(-1);
     this.count = new Array(n).fill(0);
@@ -250,14 +249,18 @@ class Flood {
     if (r < 0) return at0;
     const a = Math.max(this.X0, from.x0 - r), b = Math.min(this.X1, from.x1 + r);
     if (!(b > a)) return at0;
-    const at = this.cutsAt[k];
-    if (!at) { sp.push(a, b); this.reached.push(0); this.count[k] = 1; return at0; }
+    // (the walls beside him on this row, in the walls' order)
+    const walls = this.walls, wallLo = this.wallLo, wallHi = this.wallHi;
+    let w = 0;
+    while (w < walls.length && !(k >= wallLo[w] && k < wallHi[w])) w++;
+    if (w === walls.length) { sp.push(a, b); this.reached.push(0); this.count[k] = 1; return at0; }
     let cur = CUT_A, next = CUT_B;
     cur.length = 0;
     cur.push(a, b);
     const half = this.world.half;
-    for (const w of at) {
-      const c = this.walls[w];
+    for (; w < walls.length; w++) {
+      if (!(k >= wallLo[w] && k < wallHi[w])) continue;
+      const c = walls[w];
       cutFlat(cur, c.x - half, c.x + c.width + half, next);
       const t = cur; cur = next; next = t;
       if (!cur.length) break;
