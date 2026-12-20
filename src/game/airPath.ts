@@ -75,7 +75,13 @@ export class Near<T extends { x: number; width: number }> {
       if (at) for (const i of at) if (this.stamp[i] !== t) { this.stamp[i] = t; into.push(i); }
     }
     for (const i of this.wide) into.push(i);
-    if (sorted && into.length > 1) into.sort(byNumber);
+    // (a short list: sorted in place by insertion)
+    if (sorted) for (let a = 1; a < into.length; a++) {
+      const v = into[a];
+      let b = a - 1;
+      while (b >= 0 && into[b] > v) { into[b + 1] = into[b]; b--; }
+      into[b + 1] = v;
+    }
     return into;
   }
   /** is any item whose x span meets x0..x1 one `test` holds for? (the same as asking every item: one beside the strip is never it) */
@@ -91,9 +97,9 @@ export class Near<T extends { x: number; width: number }> {
   }
 }
 const CELL = 256;
-const byNumber = (a: number, b: number) => a - b;
 /** scratch lists (a flood's setup never runs inside another's) */
 const IDX: number[] = [], TOPS: number[] = [], CUT_A: number[] = [], CUT_B: number[] = [];
+let TOPS_SORT = new Float64Array(256);
 
 /** is any wall's body inside the box x0..x1, y0..y1 (open)? (every wall asked, or only those near by x: the same answer) */
 export function wallIn(world: AirWorld, x0: number, x1: number, y0: number, y1: number): boolean {
@@ -191,16 +197,20 @@ class Flood {
     }
     for (const p of lids) tops.push(p.y);
     for (const c of walls) if (c.y >= top && c.y <= bottom) tops.push(c.y);
-    tops.sort(byNumber);
+    // (sorted as numbers natively: every top is a number in top..bottom, none NaN)
+    const m = tops.length;
+    if (TOPS_SORT.length < m) TOPS_SORT = new Float64Array(Math.max(m, 2 * TOPS_SORT.length));
+    for (let q = 0; q < m; q++) TOPS_SORT[q] = tops[q];
+    const sorted = TOPS_SORT.subarray(0, m).sort();
     const rows = this.rows;
     let j = 0, last = NaN;
     for (let y = top; y < bottom; y += ROW) {
       const g = Math.round(y);
       if (!(g >= top && g <= bottom)) continue;
-      while (j < tops.length && tops[j] < g) { if (tops[j] !== last) rows.push((last = tops[j])); j++; }
+      while (j < m && sorted[j] < g) { if (sorted[j] !== last) rows.push((last = sorted[j])); j++; }
       if (g !== last) rows.push((last = g));
     }
-    for (; j < tops.length; j++) if (tops[j] !== last) rows.push((last = tops[j]));
+    for (; j < m; j++) if (sorted[j] !== last) rows.push((last = sorted[j]));
     // (the steps never fall: Math.round of a rising y; a top equal to a step is the same row)
     const n = (this.n = rows.length);
     this.lidAt = new Array(n);
