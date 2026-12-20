@@ -396,4 +396,13 @@ a storybook place that moves and reacts to you, is wonder without danger; World 
 the twilight just before the moonflower. At 5-4 it is a good stage; at 5-7 it is the answer to a question. Symphony's upside-down
 crossing is a strong idea, but it is a stage about Pokey's body; the story's 5-7 is about his line.
 
+
+## Sketches (one per stage, 390 x 844)
+
+reference/design/v2/w5-sketches/rater-2/5-1.png .. 5-9.png, each the stage's key moment, drawn with simple shapes against Pokey's
+height (about 70 px), labels on a light backing. Rebuilt by `node reference/design/v2/w5-sketches/rater-2/sketch.js <out dir>` with
+the pre-installed Playwright. Looked at all nine at full size before pushing: the first render cut off the carvings on 5-1, 5-3 and 5-6,
+clipped 5-8's title and overlapped labels on 5-1 and 5-5; all fixed and re-rendered. They are rough pictures of a moment, not art.
+
 Text written: Sun Dec 20 13:53:28 EST 2026
+Round 4 end: Sun Dec 20 13:55:47 EST 2026
