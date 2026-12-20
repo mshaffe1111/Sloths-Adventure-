@@ -181,6 +181,16 @@ export function besideDot(k: DotKnot, px: number, feetY: number): boolean {
 
 /** where Dot hovers at a knot's spot, by his head as he waits there (dotAtKnot's asking place) */
 export const dotAskAt = (x: number, feet: number, face: -1 | 1): { x: number; y: number } => ({ x: x + face * 22, y: feet - 92 });
+/**
+ * where Dot keeps once he is ON a wait place (the lead 12-20, ENG-W4MID: beside him, never over his body): her middle `side` px from his
+ * middle on the piece's side (his drawn body reaches about 31 px from his middle, heroSprite.ts; her flying frame 40 at her scale 0.6,
+ * dotAtlasData.ts fly2 132 px; and a hair), at his shoulders, `up` px over his feet (he is drawn about 89 tall)
+ */
+export const DOT_BESIDE = { side: 72, up: 58 } as const;
+export const dotBeside = (x: number, feet: number, face: -1 | 1): { x: number; y: number } => ({ x: x + face * DOT_BESIDE.side, y: feet - DOT_BESIDE.up });
+/** where he is while he waits on a place: his middle and his feet (the engine's player x and y: heroPoint.ts) */
+export type HimAt = { readonly x: number; readonly feet: number };
+
 /** where Dot waits for him at a wait place (WAIT HELP): just over its glowing mark, low, so she and the mark read as one place and she is
  *  clear of her card (with her out, the page puts the card in the band under the top HUD, over the middle: DotGuide.tsx planFor) */
 export const dotWaitAt = (x: number, feet: number, face: -1 | 1): { x: number; y: number } => ({ x: x + face * 22, y: feet - WAIT_CUE.over });
@@ -288,22 +298,25 @@ export function knotMark(st: KnotState, sinceFree: number): number {
  * the knot, then pecking at it from beside it. `face` is the way she looks (toward the knot). `waiting`: he has kept still near it but off
  * its spot (WAIT HELP), so she hovers at the spot for him before he asks
  */
-export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = DOT_HELP, waiting = false): { x: number; y: number; face: -1 | 1; pecking: boolean; caught?: true; startled?: true } | null {
+export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = DOT_HELP, waiting = false, him?: HimAt): { x: number; y: number; face: -1 | 1; pecking: boolean; caught?: true; startled?: true } | null {
   const sx = knotSpotX(k);
   const face: -1 | 1 = k.x <= sx ? -1 : 1;
   // beside the knot, on his side of it
   const px = k.x - face * 26;
   const py = k.y + 4;
-  const a = dotAskAt(sx, k.ground, face);
+  // (`him`: he is on the spot (w4Play.ts knotHim): she keeps beside him at his shoulders, never over him, ENG-W4MID; else by the spot's head)
+  const a = him && !k.from ? dotBeside(him.x, him.feet, face) : dotAskAt(sx, k.ground, face);
   const hx = k.from ? k.from.x : a.x;
   const hy = k.from ? k.from.y : a.y;
   if (st.phase === 'tied') {
     // (`waiting`: he kept still off the spot, so she waits for him at it, just over its mark (WAIT HELP); as he asks she rises from there)
-    const wy = waiting && !k.from ? dotWaitAt(sx, k.ground, face).y : hy + 14;
-    if (st.t <= 0) return waiting ? { x: hx, y: wy + Math.sin(t * 6) * 3, face, pecking: false } : null;
-    // she comes out and hovers by his head while he keeps still
+    const w = dotWaitAt(sx, k.ground, face);
+    const wx = waiting && !k.from ? w.x : hx;
+    const wy = waiting && !k.from ? w.y : hy + 14;
+    if (st.t <= 0) return waiting ? { x: wx, y: wy + Math.sin(t * 6) * 3, face, pecking: false } : null;
+    // she comes out and hovers beside him while he keeps still (from her wait over the mark, if she was there)
     const u = Math.min(1, st.t / T.ask);
-    return { x: hx, y: wy + (hy - wy) * u + Math.sin(t * 6) * 3, face, pecking: false };
+    return { x: wx + (hx - wx) * u, y: wy + (hy - wy) * u + Math.sin(t * 6) * 3, face, pecking: false };
   }
   if (st.phase === 'flying') {
     const u = Math.min(1, st.t / T.fly);

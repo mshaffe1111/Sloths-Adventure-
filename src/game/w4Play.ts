@@ -26,7 +26,7 @@ import { ROCK, rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { KNOT_MARK_FADE, WAIT_CUE, spotGlow, WAIT_LINE, besideDot, besidePlace, caughtAt, dotWaitAt, nearSpot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, knotWaitKind, newKnot, newWaitCue, stepKnot, stepWaitCue, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes, type WaitCue, type WaitKind } from './w4Kit.ts';
+import { KNOT_MARK_FADE, WAIT_CUE, spotGlow, dotBeside, type HimAt, WAIT_LINE, besideDot, besidePlace, caughtAt, dotWaitAt, nearSpot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, knotWaitKind, newKnot, newWaitCue, stepKnot, stepWaitCue, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes, type WaitCue, type WaitKind } from './w4Kit.ts';
 import { NET, stillOnNet, type Net } from './net.ts';
 import { drawSlitPatch, drawTangledDot } from './netArt.ts';
 import { SLIT_CUE, SLIT_WHERE, atSlit, byFarKnot, dotAtSlit, newScout, newSlit, newSlitCue, scoutAt, slitMark, slitOpen, slitTimes, stepScout, stepSlit, stepSlitCue, tripHazard, type ScoutState, type Slit, type SlitCue, type SlitState, type SlitTimes } from './w4Net.ts';
@@ -294,6 +294,10 @@ export class W4Play {
   /** by patience spot: a frond's wait help (only fronds have one: the buds' painted pad and the mist's settle glow are on the place
    *  itself), and when it unrolled (its mark fades: frondDoneAt) */
   private frondCue: WaitCue[] = [];
+  /** (ENG-W4MID) where he stood on each knot's spot while he asked (kept through her trip), and on each frond's spot now: Dot keeps beside him
+   *  there, never over him (w4Kit.ts dotBeside) */
+  private knotHim: Array<HimAt | undefined> = [];
+  private frondHim: Array<HimAt | undefined> = [];
   private frondDoneAt: Array<number | undefined> = [];
   /** the wait lines said this stage (each once a stage, at whichever piece: w4Kit.ts WAIT_CUE) */
   private waitHeard = new Set<WaitKind>();
@@ -490,6 +494,7 @@ export class W4Play {
     spots.forEach((s, i) => {
       const was = this.patience[i];
       const here = onSpot(s, p.x, p.y, was);
+      if (s.kind === 'frond') this.frondHim[i] = here ? { x: p.x, feet: p.y } : undefined;
       // (a bud's pad: he is on it, or over it in a jump, so it never settles from under him; patience.ts PATIENCE.sink)
       const over = here || (s.kind === 'bud' && p.x >= s.x0 - PAD_EDGE && p.x <= s.x1 + PAD_EDGE && p.y <= spotY(s, was) + PATIENCE.reach);
       const now = stepPatience(s, was, here, still, dt, shaded[i], over);
@@ -642,6 +647,8 @@ export class W4Play {
       const was = this.knots[i];
       // (standing still on its spot, or hanging still on a net there: net.ts stillOnNet)
       const asking = underKnot(k, p.x, p.y) && (still || stillOnNet(p));
+      // (ENG-W4MID: where he stands on its spot while it is tied, so Dot keeps beside him; kept as she flies, picks and comes back)
+      if (was.phase === 'tied') this.knotHim[i] = underKnot(k, p.x, p.y) ? { x: p.x, feet: p.y } : undefined;
       if (was.phase === 'tied' && underKnot(k, p.x, p.y)) {
         const teach = knotTeach(k);
         h.tip(teach.id, teach.text, 3.6, teach.teach ? { teach: true } : undefined);
@@ -659,7 +666,7 @@ export class W4Play {
       const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt, this.kt, { snag: !!k.snag, freeing: by && (still || stillOnNet(p)), hazard });
       if (now.phase === 'back' && was.phase !== 'back') {
         // (she turns where she is now)
-        const d = dotAtKnot(k, was, h.t, this.kt);
+        const d = dotAtKnot(k, was, h.t, this.kt, this.knotCue[i]?.out, this.knotHim[i]);
         if (d) now.turnedAt = { x: d.x, y: d.y };
       }
       if (now.phase === 'free' && was.phase !== 'free') {
@@ -921,7 +928,7 @@ export class W4Play {
     });
     for (const v of this.vines) if (v.rope && near(v.x)) drawCliffVine(ctx, v, t);
     // (a knot that frees a net is drawn over the nets: drawOverNets)
-    (w4.knots ?? []).forEach((k, i) => k.releases.kind !== 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt, this.knotCue[i]?.out));
+    (w4.knots ?? []).forEach((k, i) => k.releases.kind !== 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt, this.knotCue[i]?.out, this.knotHim[i]));
     // a fall's plug: the boulder he rolls under its water (the push platform; painted over the log the scene would draw), the spout
     // the water pours from, and the water running off the boulder once it is in
     (w4.falls ?? []).forEach((w, i) => {
@@ -1263,7 +1270,7 @@ export class W4Play {
         ctx.fill();
       }
     }
-    (this.w4.knots ?? []).forEach((k, i) => k.releases.kind === 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt, this.knotCue[i]?.out));
+    (this.w4.knots ?? []).forEach((k, i) => k.releases.kind === 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt, this.knotCue[i]?.out, this.knotHim[i]));
   }
 
   /** standing still on a mist spot, the view drifts over to the way up it is showing him: where to look, and how much (0..1). `vw`: the
@@ -1352,7 +1359,7 @@ export class W4Play {
     // Dot at a slit: over him, in its open middle (drawSlitDot)
     (this.w4.slits ?? []).forEach((s, i) => s.x > v.x0 - 300 && s.x < v.x1 + 300 && drawSlitDot(ctx, s, this.slits[i], t, this.st, this.slitNear[i]));
     // Dot waiting at a frond's spot for him (ENG-WAITHELP), over him
-    (this.w4.patience ?? []).forEach((s, i) => s.kind === 'frond' && this.frondCue[i]?.out && s.x1 > v.x0 - 300 && s.x0 < v.x1 + 300 && drawFrondDot(ctx, s, t));
+    (this.w4.patience ?? []).forEach((s, i) => s.kind === 'frond' && this.frondCue[i]?.out && s.x1 > v.x0 - 300 && s.x0 < v.x1 + 300 && drawFrondDot(ctx, s, t, this.frondHim[i], Math.min(1, (this.patience[i]?.stillFor ?? 0) / DOT_HELP_EASE)));
     (this.w4.falls ?? []).forEach((w) => w.veil && w.x + w.width > v.x0 - 300 && w.x < v.x1 + 300 && drawVeil(ctx, w, t));
     (this.w4.patience ?? []).forEach((s, i) => {
       if (s.kind !== 'mist' || s.area) return; // (a band of mist is drawn as one bank, behind him: drawBack)
@@ -2041,7 +2048,7 @@ export function drawSpotMark(ctx: CanvasRenderingContext2D, cx: number, gy: numb
 }
 
 /** a knot, its spot's mark and Dot at it (exported for its draw test) */
-export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number, T: KnotTimes, waiting = false) {
+export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number, T: KnotTimes, waiting = false, him?: HimAt) {
   ctx.save();
   // the spot he waits on: a soft glow on the ground with Dot's little landing mark in it, and a ring round it that fills as he keeps still
   const mark = knotMark(st, st.freedAt === undefined ? 0 : t - st.freedAt);
@@ -2075,11 +2082,11 @@ export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotStat
     }
   }
   // Dot: out by his head while he waits (or waiting at the spot for him: `waiting`, ENG-WAITHELP), flying up to the knot, then pecking it loose
-  const d = dotAtKnot(k, st, t, T, waiting);
+  const d = dotAtKnot(k, st, t, T, waiting, him);
   if (d) {
     if (st.phase === 'flying') {
       // a faint trail behind her, so the flight reads
-      const back = dotAtKnot(k, { phase: 'flying', t: Math.max(0, st.t - 0.12) }, t, T);
+      const back = dotAtKnot(k, { phase: 'flying', t: Math.max(0, st.t - 0.12) }, t, T, waiting, him);
       if (back) {
         // (soft glows along her path, fading behind her: no drawn line)
         const pic = glowPic('#a7f3d0', 'fly');
@@ -2135,9 +2142,19 @@ export function drawFrondSpot(ctx: CanvasRenderingContext2D, s: PatienceSpot, st
   if (mark > 0) drawSpotMark(ctx, (s.x0 + s.x1) / 2, s.y - 2, (s.x1 - s.x0) / 2, mark, st.done ? 1 : Math.min(1, st.level), t);
 }
 
-/** Dot waiting for him just over a frond's spot (w4Kit.ts dotWaitAt), facing the way it unrolls */
-export function drawFrondDot(ctx: CanvasRenderingContext2D, s: PatienceSpot, t: number) {
-  const d = dotWaitAt((s.x0 + s.x1) / 2, s.y, s.dir ?? 1);
+/** (ENG-W4MID) how long she takes to move from over a frond's mark to beside him once he stands on it (s; as a knot's ask on Normal) */
+const DOT_HELP_EASE = 0.6;
+/** where Dot is at a frond's spot: waiting just over its mark for him (w4Kit.ts dotWaitAt), and once he is on it (`him`), beside him at
+ *  his shoulders, never over him (dotBeside), `u` of the way there (0..1); facing the way it unrolls */
+export function frondDotAt(s: PatienceSpot, him?: HimAt, u = 1): { x: number; y: number } {
+  const w = dotWaitAt((s.x0 + s.x1) / 2, s.y, s.dir ?? 1);
+  if (!him) return w;
+  const b = dotBeside(him.x, him.feet, s.dir ?? 1);
+  return { x: w.x + (b.x - w.x) * u, y: w.y + (b.y - w.y) * u };
+}
+/** Dot waiting for him at a frond's spot (frondDotAt), facing the way it unrolls */
+export function drawFrondDot(ctx: CanvasRenderingContext2D, s: PatienceSpot, t: number, him?: HimAt, u = 1) {
+  const d = frondDotAt(s, him, u);
   drawDotFrame(ctx, flyFrame(t), d.x, d.y + Math.sin(t * 6) * 3, 0.6, s.dir ?? 1, 0);
 }
 
