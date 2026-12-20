@@ -564,8 +564,9 @@ export interface CheckGraph {
 
 /** his body, against the water: half its width, its height, and how far over the ground he took off from a jump can carry his head */
 /** the air test's reach by whole px of height (a plain number lookup within +-32k px; a map past that) */
+const AIR_REACH_SIZE = 65536;
 class AirReachMemo {
-  private readonly vals = new Float64Array(65536).fill(NaN);
+  private readonly vals = new Float64Array(AIR_REACH_SIZE).fill(NaN);
   private readonly far = new Map<number, number>();
   get(d: number): number | undefined {
     const i = d + 32768;
@@ -577,8 +578,21 @@ class AirReachMemo {
     if (i >= 0 && i < 65536) this.vals[i] = v; else this.far.set(d, v);
   }
 }
-/** the air test's reach by height, by everything it reads (validateStageOn reachOf) */
+/** the air test's reach by height, by the moves it reads (validateStageOn reachOf), the most recently used last. ENG-AIRFAST2: bounded
+ *  (the lead, 12-20 4:07 PM): at most AIR_REACH_KEEP move sets are kept (1 MB each), the least recently used dropped first; a dropped one
+ *  is filled again from the reach tables when asked, the same numbers. A stage's own arcs are not in the key (they were, and every
+ *  stage's arcs kept another 1 MB for the session): they are put on at the lookup */
 const AIR_REACH = new Map<string, { ledge: AirReachMemo; climb: AirReachMemo }>();
+export const AIR_REACH_KEEP = 4;
+/** how many move sets the air test's reach memo holds now, and its typed arrays' bytes (levelCheckAirReach.test.ts) */
+export const airReachHeld = (): { keys: number; bytes: number } => ({ keys: AIR_REACH.size, bytes: AIR_REACH.size * 2 * AIR_REACH_SIZE * 8 });
+function airReachFor(key: string): { ledge: AirReachMemo; climb: AirReachMemo } {
+  let m = AIR_REACH.get(key);
+  if (m) { AIR_REACH.delete(key); AIR_REACH.set(key, m); return m; }
+  while (AIR_REACH.size >= AIR_REACH_KEEP) AIR_REACH.delete(AIR_REACH.keys().next().value as string);
+  AIR_REACH.set(key, (m = { ledge: new AirReachMemo(), climb: new AirReachMemo() }));
+  return m;
+}
 const BODY_HALF = 16;
 const BODY_H = 48;
 let headRise = 0;
@@ -905,10 +919,10 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const airRise = () => maxRise() + 26;
   // (the reach by height, kept across checks: it reads only the moves this stage allows and the jump's numbers, all in the key, and the
   // reach tables under it never change once filled (physics.ts reachTable). ENG-AIRFAST: one memo a check refilled ~180 heights each)
-  const reachKey = `${allowDouble}|${opts.hold || 0}|${allowGlide}|${opts.arcs ? `${opts.arcs.single.gap},${opts.arcs.double.gap}` : '-'}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
-  let reachMemos = AIR_REACH.get(reachKey);
-  if (!reachMemos) AIR_REACH.set(reachKey, (reachMemos = { ledge: new AirReachMemo(), climb: new AirReachMemo() }));
-  const reachMemoOf = reachMemos;
+  // (the stage's arcs are put on at the lookup, not kept in the memo: the same max, then the same +8)
+  const reachKey = `${allowDouble}|${opts.hold || 0}|${allowGlide}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
+  const reachMemoOf = airReachFor(reachKey);
+  const airArcGap = opts.arcs ? Math.max(opts.arcs.single.gap, opts.arcs.double.gap) : -Infinity;
   const reachOf = (kind: 'ledge' | 'climb', dy: number): number => {
     const d = Math.round(dy);
     const reachMemo = reachMemoOf[kind];
@@ -917,12 +931,11 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       r = Math.max(reachJump(d, false), allowDouble ? reachJump(d, true) : -1);
       if (opts.hold) r = Math.max(r, reachJumpHeld(d, false, opts.hold), allowDouble ? reachJumpHeld(d, true, opts.hold) : -1);
       if (allowGlide) r = Math.max(r, reachGlide(d, false), reachGlide(d, true));
-      if (opts.arcs && d <= 20) r = Math.max(r, opts.arcs.single.gap, opts.arcs.double.gap);
       if (kind === 'climb') r = Math.max(r, reachMin(d, PHYS.treeHopV, 240, true), reachMin(d, PHYS.treeLeapV, 330, true));
-      if (r >= 0) r += 8;
       reachMemo.set(d, r);
     }
-    return r;
+    if (d <= 20 && airArcGap > r) r = airArcGap;
+    return r >= 0 ? r + 8 : r;
   };
   const wallNear = (x0: number, x1: number, y0: number, y1: number) => wallIn(air, x0, x1, y0, y1);
   /** one flood a take-off, as deep as asked so far (a deeper landing floods it again, deeper); cleared when a walk starts */
