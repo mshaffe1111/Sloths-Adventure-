@@ -492,4 +492,4 @@ Sketch: 5-9.png.
   bounce are the first to cut if the engine line needs room.
 - New lines above are all marked "(new, needs approval)"; every quoted line is the code's.
 
-Round 4 end: (by `date`, below)
+Round 4 end: Sun Dec 20 13:59:32 EST 2026. Sketches: w5-sketches/rater-1/5-1.png to 5-9.png (390x844, each with its HTML), every one looked at; 5-3's title and 5-6's pulley (basket sinks, deck rises, as Meeca's room 4) fixed after the first look.
