@@ -162,11 +162,11 @@ const MORE: Kind[] = [
   { name: 'leaf jump, no double', v0: PHYS.jumpV, vx: PHYS.maxRun, dbl: false, glide: true },
   { name: 'leaf bounce, double', v0: PHYS.bounceV, vx: PHYS.maxRun, dbl: true, glide: true },
 ];
-interface Path { prev: Float64Array; y: Float64Array; x: Float64Array; vy: Float64Array; deepest: number }
+interface Path { prev: Float64Array; y: Float64Array; x: Float64Array; vy: Float64Array; deepest: number; highest: number }
 function oldPaths(v0: number, vx: number, dbl: boolean, dt: number, glide: boolean): Path[] {
   const tries = dbl ? Array.from({ length: 36 }, (_, i) => i * dt * (1 / 30 / dt)) : [-1];
   return tries.map((tD) => {
-    const p: Path = { prev: new Float64Array(600), y: new Float64Array(600), x: new Float64Array(600), vy: new Float64Array(600), deepest: -Infinity };
+    const p: Path = { prev: new Float64Array(600), y: new Float64Array(600), x: new Float64Array(600), vy: new Float64Array(600), deepest: -Infinity, highest: Infinity };
     const b: AirBody = { x: 0, y: 0, vx, vy: -v0 };
     let t = 0, doubled = !dbl, fallT = 0, left: number = GLIDE.maxTime;
     for (let i = 0; i < 600; i++) {
@@ -189,6 +189,7 @@ function oldPaths(v0: number, vx: number, dbl: boolean, dt: number, glide: boole
       t += dt;
       p.y[i] = b.y; p.x[i] = b.x; p.vy[i] = b.vy;
       if (b.y > p.deepest) p.deepest = b.y;
+      if (b.y < p.highest) p.highest = b.y;
     }
     return p;
   });
@@ -214,6 +215,9 @@ test('ENG-AIRFAST2: every 2 px height past the table, to 8192 px past the deepes
   assert.equal(kinds.length, 14);
   for (const k of kinds) for (const dt of SIM_DTS) {
     const paths = oldPaths(k.v0, k.vx, k.dbl, dt, !!k.glide);
+    // (every height any of its flights comes to lies inside the range checked: past it both answer -1, the old flight never getting there
+    // and fillFar landing only heights a frame crosses)
+    for (const p of paths) assert.ok(p.deepest < -(LCDUMP_DEEPEST - 8192) && -p.highest < LCDUMP_HIGHEST + 8192, `${k.name}: a flight leaves the range checked`);
     // (the replay is the old flight: held to oldSimulateReach itself every 514 px)
     for (let dy = -8194; dy >= LCDUMP_DEEPEST - 8192; dy -= 514) assert.equal(replay(paths, dy), oldSimulateReach(dy, k.v0, k.vx, k.dbl, dt, !!k.glide), `${k.name} replay at ${dy}`);
     const check1 = (dy: number) => {
