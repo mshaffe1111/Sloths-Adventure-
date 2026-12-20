@@ -17,6 +17,8 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { GUST_ROW as G, GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { ZONE_LINE } from './dotTips.ts';
 import { forgetSent } from './tipMemory.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { FADE_K, GuideQueue, TIPS_GAP_MS, readMs } from './dotGuide.ts';
 
 type Setting = 'normal' | 'easy';
 const CHIME_TIP = /Chimes! Wind's coming\.|Hear the chimes\? The wind is coming/;
@@ -62,3 +64,35 @@ for (const s of ['normal', 'easy'] as const) {
     assert.equal(first?.text, 'Gusts blow on a beat. Watch the leaves.', `${s}: ${JSON.stringify(said)}`);
   });
 }
+
+// (the lead, 12-19 7:43 PM: the 4-6 order on the page, both shapes: the lane's gust line is SENT first (x 11,302) and waits in Dot's queue
+//  behind the card up; the kit's chime tip, sent after it (x 11,687), goes up FIRST; then the gust line came up after it: two cards for one
+//  gust. Through the page's queue (engineGuideLine, GuideQueue on the phone: FADE_K, readDone, seesScreen, cards tapped once read): when
+//  the lane's chime tip goes up, the lane's gust line still waiting is not said)
+const ID = '4-6';
+const lineOf = (text: string, o: Parameters<typeof engineGuideLine>[2]) => engineGuideLine(text, ID, { dot: true, ms: 3600, ...o })!;
+function queueOrder(withLane: boolean) {
+  const q = new GuideQueue(true, TIPS_GAP_MS);
+  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+  const up = lineOf('Jump at the edge for the high road!', { teach: true });
+  const gust = lineOf(ZONE_LINE.wind, { pastX: 12260, ...(withLane ? { gustLane: 0 } : {}) });
+  const chime = lineOf("Chimes! Wind's coming.", { thing: 'chimes', ...(withLane ? { gustLane: 0 } : {}) });
+  const started: string[] = [];
+  for (let ms = 0; ms < 40000; ms += 33) {
+    if (ms === 0) q.push(up, ms);
+    if (ms === 990) q.push(gust, ms);
+    if (ms === 2013) q.push(chime, ms);
+    q.tick(ms, { danger: false, moveCount: () => 0, px: 11000 + ms / 10 });
+    if (q.cur && !q.cur.onScreen && ms - q.cur.startedAt >= 600) q.onScreen(ms);
+    if (q.cur && ms - q.cur.startedAt >= readMs(q.cur.line.text)) q.tap(ms);
+    for (const e of q.drain()) if (e.type === 'start') started.push(e.show.line.text);
+  }
+  return started;
+}
+test('ONE card per gust, the 4-6 order: the gust line sent first waits, the chime tip goes up first, the gust line is not said after it', () => {
+  const said = queueOrder(true);
+  const c = said.indexOf("Chimes! Wind's coming."), g = said.indexOf(ZONE_LINE.wind);
+  assert.ok(c >= 0, `the chime tip is said: ${JSON.stringify(said)}`);
+  assert.ok(g < 0 || g < c, `no gust line after the chime tip: ${JSON.stringify(said)}`);
+  assert.equal(g, -1, `the 4-6 order (the tip up first): ${JSON.stringify(said)}`);
+});
