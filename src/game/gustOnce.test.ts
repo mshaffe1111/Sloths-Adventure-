@@ -82,16 +82,18 @@ const lineOf = (text: string, o: Parameters<typeof engineGuideLine>[2]) => engin
 function queueOrder(withLane: boolean, taught: boolean) {
   const q = new GuideQueue(true, TIPS_GAP_MS);
   q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
-  const up = lineOf('Jump at the edge for the high road!', { teach: true });
+  // (a short card up first (its read 4 s): on the page the gust line waited 8.2 s, inside its 9 s wait; a longer card here lets it run out
+  //  by time and the toy proves nothing)
+  const up = lineOf('Watch the mist, Pokey.', { teach: true });
   // (gusts already taught: DotSay.say strips a taught thing's mech, dotSay.ts, so the line waiting carries none)
   const g0 = lineOf(ZONE_LINE.wind, { pastX: 12260, ...(withLane ? { gustLane: 0 } : {}) });
   const gust = taught ? { ...g0, mech: undefined } : g0;
   const chime = lineOf("Chimes! Wind's coming.", { thing: 'chimes', ...(withLane ? { gustLane: 0 } : {}) });
   const started: string[] = [];
   for (let ms = 0; ms < 40000; ms += 33) {
-    if (ms === 0) q.push(up, ms);
-    if (ms === 990) q.push(gust, ms);
-    if (ms === 2013) q.push(chime, ms);
+    if (ms === 2970) q.push(up, ms);
+    if (ms === 4983) q.push(gust, ms);
+    if (ms === 5016) q.push(chime, ms);
     q.tick(ms, { danger: false, moveCount: () => 0, px: 11000 + ms / 10 });
     if (q.cur && !q.cur.onScreen && ms - q.cur.startedAt >= 600) q.onScreen(ms);
     if (q.cur && ms - q.cur.startedAt >= readMs(q.cur.line.text)) q.tap(ms);
