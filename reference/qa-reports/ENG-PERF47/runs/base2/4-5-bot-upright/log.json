@@ -1,0 +1,268 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 200,
+   "y": 4200,
+   "g": 0.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 200,
+   "y": 4200,
+   "g": 1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 209,
+   "y": 4200,
+   "g": 1.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 346,
+   "y": 4200,
+   "g": 2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 17,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 485,
+   "y": 4200,
+   "g": 2.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 32,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 632,
+   "y": 4200,
+   "g": 3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 48,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 770,
+   "y": 4200,
+   "g": 3.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 63,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 908,
+   "y": 4200,
+   "g": 4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 78,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 1046,
+   "y": 4200,
+   "g": 4.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 93,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 1185,
+   "y": 4200,
+   "g": 5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 108,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 1312,
+   "y": 4182,
+   "g": 5.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 124,
+   "done": "PB_STOP",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!",
+   "exitX": 17270,
+   "panel": null
+  }
+ ],
+ "said": [
+  "3.5s x770: DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!"
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "lives": [],
+  "hits": [],
+  "respawns": 0,
+  "beads": {
+   "fetch": 0,
+   "refetch": 0,
+   "set": 0,
+   "toss": 0,
+   "throw": 0,
+   "cradle": 0
+  },
+  "t0": 1.4333333333333345,
+  "text": "×3\nDot\n\nA net! Climb it any way: up, down or across.\n\nTap here when you've read it. I'll wait!"
+ }
+}
