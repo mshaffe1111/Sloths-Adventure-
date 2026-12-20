@@ -39,13 +39,14 @@ function play(xAt: (ms: number) => number, cutAt: number, landAfter = 0): { star
   return { starts, cut, teachAt };
 }
 
-test("4-7's shape: the wayside card cut by the level's teach line, he runs on 9,000 px: it is not said again", () => {
-  // (he runs right at 300 px/s from x 25,200, as the adult does there. Cut 1.0 s after it went up, inside its minimum time, as on the
-  //  page (way.4-7 up 1.5 s with Dot's flight); and cut after its minimum time)
+test("4-7's shape (the lead 4:23 PM): cut HALF-READ by the level's teach line, he runs on 9,000 px: it comes back once, whole; cut after its full read time, never again", async () => {
+  const { readMs } = await import('./dotGuide.ts');
+  const full = readMs(WAY.text);
+  // (he runs right at 300 px/s from x 25,200, as the adult does there; cut 1.0 s in (the page's moment) and after the minimum: half-read)
   for (const cutAt of [1000, GUIDE.minShowMs + 200]) {
     const r = play((t) => 25200 + 0.3 * Math.max(0, t - 5000), cutAt);
-    assert.ok(r.teachAt > 0 && r.cut, `cut at ${cutAt} ms: the teach line came in over it (cut ${r.cut}, teach at ${Math.round(r.teachAt)} ms)`);
-    assert.equal(r.starts.length, 1, `cut at ${cutAt} ms: said once: ${r.starts.map((s) => `x${Math.round(s.x)}@${Math.round(s.t)}`).join(', ')}`);
+    assert.ok(r.teachAt > 0 && r.cut, `cut at ${cutAt} ms: the teach line came in over it`);
+    assert.equal(r.starts.length, 2, `cut at ${cutAt} ms (half-read, ${full} ms to read): back once: ${r.starts.map((s) => `x${Math.round(s.x)}@${Math.round(s.t)}`).join(', ')}`);
   }
 });
 
@@ -121,8 +122,9 @@ test('item 3 guard (the lead 3:57 PM): a held wayside card never starts within t
   assert.deepEqual(starts, [], `never started near the door: ${starts.map((x) => `x${Math.round(x)}`).join(', ')}`);
 });
 
-test("the lead 3:38 (whole, exactly once): a wayside card on screen 4 s, cut by a first-time lesson that is not a hazard (4-7's climb tip), is not said again 5,000 px on", async () => {
+test("the lead 4:23 (whole once): a wayside card cut half-read by a first-time lesson that is not a hazard (4-7's climb tip) comes back once, whole, however far on", async () => {
   const { lessonDotLine } = await import('./lessons.ts');
+  const { readMs } = await import('./dotGuide.ts');
   const climb = lessonDotLine('climb', 'screen')!;
   assert.ok(!climb.hazard, 'the climb tip is not a hazard lesson');
   const q = new GuideQueue(true, 30000);
@@ -130,13 +132,18 @@ test("the lead 3:38 (whole, exactly once): a wayside card on screen 4 s, cut by 
   q.fadeK = 3;
   q.seesScreen = true;
   const xAt = (t: number) => 29000 + 0.3 * Math.max(0, t - 5000);
-  const starts: number[] = [];
-  for (let t = 0; t <= 60000; t += 1000 / 30) {
+  const shows: Array<{ x: number; t: number; up?: number }> = [];
+  for (let t = 0; t <= 90000; t += 1000 / 30) {
     if (Math.abs(t - 5000) < 17) q.push(WAY, t);
+    // (cut 4.2 s in, as on the page: half of its 7.5 s read)
     if (Math.abs(t - 9200) < 17) q.push(climb, t);
     q.tick(t, { danger: false, moveCount: () => 0, px: xAt(t) });
-    for (const e of q.drain()) if (e.type === 'start' && e.show.line.key === WAY.key) starts.push(Math.round(xAt(t)));
+    for (const e of q.drain()) {
+      if (e.type === 'start' && e.show.line.key === WAY.key) shows.push({ x: Math.round(xAt(t)), t });
+      if (e.type === 'end' && e.show.line.key === WAY.key) shows[shows.length - 1].up = t - shows[shows.length - 1].t;
+    }
     if (q.cur && !q.cur.onScreen) q.onScreen(t);
   }
-  assert.equal(starts.length, 1, `once: ${starts.map((x) => `x${x}`).join(', ')}`);
+  assert.equal(shows.length, 2, `half-read, then once whole: ${shows.map((s) => `x${s.x} up ${s.up ?? 'to the end'}`).join(', ')}`);
+  assert.ok(shows[1].up === undefined || shows[1].up >= readMs(WAY.text), `the second whole: up ${shows[1].up} ms of ${readMs(WAY.text)}`);
 });

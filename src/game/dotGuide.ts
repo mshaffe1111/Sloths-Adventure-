@@ -642,7 +642,10 @@ export class GuideQueue {
     //  teach, came back at 34,526 on the next climb. A card a first-time hazard lesson cuts keeps its comeback in full (ENG-QUEUE ruling
     //  1: push); a card about a thing with a place (GuideLine.pastX: the fern clue) goes when the thing is behind him, as it did (behind);
     //  on a climb x stands still)
-    const wayBack = lateWindowed(l) && l.pastX === undefined && env.px !== undefined ? { nearX: cur.landedX ?? env.px } : {};
+    // (the lead 4:23 PM: only a card that has had its FULL read time on screen may be dropped so; cut half-read, it comes back once,
+    //  whole, at the next quiet moment wherever he is)
+    const readWhole = now - (cur.landedAt ?? cur.startedAt) >= readMs(l.text);
+    const wayBack = lateWindowed(l) && l.pastX === undefined && readWhole && env.px !== undefined ? { nearX: cur.landedX ?? env.px } : {};
     if (unseen || (early && !this.shownMin.has(l.key))) {
       // (never on screen: not heard, not said; it is next after the level's line, as it was)
       // (ENG-DOTQ: nor a card cut before it has EVER had its minimum time (a first showing, or one coming back to be finished: wantLines job
@@ -739,7 +742,9 @@ export class GuideQueue {
       // (ENG-47FIX: a WAYSIDE card with no place of its own, on screen and cut by anything but a first-time hazard lesson (ENG-QUEUE
       //  ruling 1 keeps that comeback), comes back only near where that showing landed (Waiting.nearX): 4-7's way.4-7, up 4.2 s, cut by
       //  the climb lesson at x 31,576, came again at 34,526: the lead's 3:38 ruling, whole and exactly once)
-      const wayNear = waysideCard(cur.line) && cur.line.pastX === undefined && cur.onScreen && !line.hazard && this.lastEnv?.px !== undefined ? { nearX: cur.landedX ?? this.lastEnv.px } : {};
+      //  (the lead 4:23 PM: only once it has had its FULL read time on screen; cut half-read (way.4-7 up 4.2 s of its 7.5 s), it comes
+      //  back once, whole, wherever he is)
+      const wayNear = waysideCard(cur.line) && cur.line.pastX === undefined && cur.onScreen && !line.hazard && now - (cur.landedAt ?? cur.startedAt) >= readMs(cur.line.text) && this.lastEnv?.px !== undefined ? { nearX: cur.landedX ?? this.lastEnv.px } : {};
       if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}), ...(isUrgent(line) ? { cutBack: true } : {}), ...wayNear });
       this.cur = null;
       this.begin(line, now, 0);
