@@ -78,6 +78,18 @@ export class Near<T extends { x: number; width: number }> {
     for (let k = 0; k < idx.length; k++) out[k] = this.items[idx[k]];
     return out;
   }
+  /** every item whose x span meets x0..x1 (and perhaps a few beside it), each once, in no set order: for a caller to whom order is nothing */
+  each(x0: number, x1: number, fn: (item: T) => void): void {
+    const c0 = Math.floor(x0 / CELL), c1 = Math.floor(x1 / CELL);
+    if (!(c1 >= c0) || c1 - c0 > 4096) { for (const it of this.items) fn(it); return; }
+    if (++this.turn === 0xffffffff) { this.stamp.fill(0); this.turn = 1; }
+    const t = this.turn;
+    for (let c = c0; c <= c1; c++) {
+      const at = this.cells.get(c);
+      if (at) for (const i of at) if (this.stamp[i] !== t) { this.stamp[i] = t; fn(this.items[i]); }
+    }
+    for (const i of this.wide) fn(this.items[i]);
+  }
   /** is any item whose x span meets x0..x1 one `test` holds for? (the same as asking every item: one beside the strip is never it) */
   some(x0: number, x1: number, test: (item: T) => boolean): boolean {
     const c0 = Math.floor(x0 / CELL), c1 = Math.floor(x1 / CELL);
@@ -91,6 +103,13 @@ export class Near<T extends { x: number; width: number }> {
   }
 }
 const CELL = 256;
+
+/** is any wall's body inside the box x0..x1, y0..y1 (open)? (every wall asked, or only those near by x: the same answer) */
+export function wallIn(world: AirWorld, x0: number, x1: number, y0: number, y1: number): boolean {
+  const near = world.near;
+  if (!near || near.walls.items !== world.walls) return world.walls.some((c) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0);
+  return near.walls.some(x0 - 1, x1 + 1, (c) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0);
+}
 
 /** a world with its pieces by x (`pieces`: what airFrom is handed as its pieces; the same array, or it looks at all of them) */
 export function airWorld(world: Omit<AirWorld, 'near'>, pieces: readonly Platform[]): AirWorld {
@@ -116,28 +135,33 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
   // (only what lies in the strip is looked at: each is then tested exactly as before, so the lists are the same, in the same order)
   const wallsIn = near && near.walls.items === world.walls ? near.walls.find(X0 - world.half - 1, X1 + world.half + 1) : world.walls;
   const lidsIn = near && near.lids.items === world.lids ? near.lids.find(X0 - 1, X1 + 1) : world.lids;
-  const piecesIn = near && near.pieces.items === pieces ? near.pieces.find(X0 - 1, X1 + 1) : pieces;
   // (a climb's own body already inside a wall is no wall to him: the engine stops him only coming at a face from outside it, engine.ts
   // fromLeft / fromRight, so he leaves a vine on a trunk at any height)
   const climb = from.y1 > from.y0;
   const walls = wallsIn.filter((c) => c.x < X1 + world.half && c.x + c.width > X0 - world.half && c.y < bottom && c.y + c.height > top - world.height
     && !(climb && c.x < from.x1 && c.x + c.width > from.x0 && c.y < from.y1 && c.y + c.height > from.y0 - world.height));
   const lids = lidsIn.filter((p) => p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom);
-  // the rows: a step apart, and every top that matters exactly (the take-off's, each piece's, each lid's and wall's)
-  const ys = new Set<number>([from.y0, from.y1]);
-  for (let y = top; y < bottom; y += ROW) ys.add(Math.round(y));
-  for (const p of piecesIn) if (p.x < X1 && p.x + p.width > X0) ys.add(p.y);
+  // the rows: a step apart, and every top that matters exactly (the take-off's, each piece's, each lid's and wall's), from top to bottom,
+  // each height once
+  const ys: number[] = [];
+  const add = (y: number) => { if (y >= top && y <= bottom) ys.push(y); };
+  add(from.y0);
+  add(from.y1);
+  for (let y = top; y < bottom; y += ROW) add(Math.round(y));
+  const onPiece = (p: Platform) => { if (p.x < X1 && p.x + p.width > X0) add(p.y); };
+  if (near && near.pieces.items === pieces) near.pieces.each(X0 - 1, X1 + 1, onPiece); else for (const p of pieces) onPiece(p);
   const lidAt = new Map<number, Platform[]>();
   for (const p of lids) {
-    ys.add(p.y);
+    add(p.y);
     const at = lidAt.get(p.y);
     if (at) at.push(p); else lidAt.set(p.y, [p]);
   }
-  for (const c of walls) ys.add(c.y);
-  const rows = [...ys].filter((y) => y >= top && y <= bottom).sort((a, b) => a - b);
-  const n = rows.length;
-  const rowOf = new Map<number, number>();
-  for (let k = 0; k < n; k++) rowOf.set(rows[k], k);
+  for (const c of walls) add(c.y);
+  ys.sort((a, b) => a - b);
+  let n = 0;
+  for (let q = 0; q < ys.length; q++) if (q === 0 || ys[q] !== ys[q - 1]) ys[n++] = ys[q];
+  ys.length = n;
+  const rows = ys;
   // the walls beside him on each row (from a wall's top down; on its top exactly he stands on it), each wall handed only the rows it
   // stands beside (the rows are sorted, and blockBeside holds on one run of them), in the walls' order
   const cutsAt: Array<number[] | undefined> = new Array(n);
@@ -218,8 +242,11 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
     }
   }
   return (p: Platform): boolean => {
-    const k = rowOf.get(p.y);
-    if (k === undefined) return false;
+    // (its row: the one at its top's height exactly, if any)
+    let a = 0, b = n;
+    while (a < b) { const m = (a + b) >> 1; if (rows[m] < p.y) a = m + 1; else b = m; }
+    if (!(a < n && rows[a] === p.y)) return false;
+    const k = a;
     // (he lands on it with any of his body over it, and a foot that misses its edge by a little lands too: engine.ts, LAND_HALF)
     const x0 = p.x - world.land, x1 = p.x + p.width + world.land;
     const c = comes[k];

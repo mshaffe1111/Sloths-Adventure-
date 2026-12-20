@@ -22,7 +22,7 @@ import { lineHop } from './lineReach.ts';
 import type { Rope } from './types.ts';
 import type { Zone } from './zones.ts';
 import { maxRise } from './protoCheck.ts';
-import { airFrom, airWorld, roomOn, type AirWorld } from './airPath.ts';
+import { airFrom, airWorld, roomOn, wallIn, type AirWorld } from './airPath.ts';
 import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
@@ -563,8 +563,22 @@ export interface CheckGraph {
 }
 
 /** his body, against the water: half its width, its height, and how far over the ground he took off from a jump can carry his head */
+/** the air test's reach by whole px of height (a plain number lookup within +-32k px; a map past that) */
+class AirReachMemo {
+  private readonly vals = new Float64Array(65536).fill(NaN);
+  private readonly far = new Map<number, number>();
+  get(d: number): number | undefined {
+    const i = d + 32768;
+    if (i >= 0 && i < 65536) { const v = this.vals[i]; return v === v ? v : undefined; }
+    return this.far.get(d);
+  }
+  set(d: number, v: number): void {
+    const i = d + 32768;
+    if (i >= 0 && i < 65536) this.vals[i] = v; else this.far.set(d, v);
+  }
+}
 /** the air test's reach by height, by everything it reads (validateStageOn reachOf) */
-const AIR_REACH = new Map<string, { ledge: Map<number, number>; climb: Map<number, number> }>();
+const AIR_REACH = new Map<string, { ledge: AirReachMemo; climb: AirReachMemo }>();
 const BODY_HALF = 16;
 const BODY_H = 48;
 let headRise = 0;
@@ -893,7 +907,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   // reach tables under it never change once filled (physics.ts reachTable). ENG-AIRFAST: one memo a check refilled ~180 heights each)
   const reachKey = `${allowDouble}|${opts.hold || 0}|${allowGlide}|${opts.arcs ? `${opts.arcs.single.gap},${opts.arcs.double.gap}` : '-'}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
   let reachMemos = AIR_REACH.get(reachKey);
-  if (!reachMemos) AIR_REACH.set(reachKey, (reachMemos = { ledge: new Map(), climb: new Map() }));
+  if (!reachMemos) AIR_REACH.set(reachKey, (reachMemos = { ledge: new AirReachMemo(), climb: new AirReachMemo() }));
   const reachMemoOf = reachMemos;
   const reachOf = (kind: 'ledge' | 'climb', dy: number): number => {
     const d = Math.round(dy);
@@ -910,7 +924,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     }
     return r;
   };
-  const wallNear = (x0: number, x1: number, y0: number, y1: number) => air.near!.walls.some(x0 - 1, x1 + 1, (c) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0);
+  const wallNear = (x0: number, x1: number, y0: number, y1: number) => wallIn(air, x0, x1, y0, y1);
   /** one flood a take-off, as deep as asked so far (a deeper landing floods it again, deeper); cleared when a walk starts */
   const floods = new Map<Platform | Vine, { bottom: number; lands: (p: Platform) => boolean }>();
   const landsFrom = (key: Platform | Vine, from: { x0: number; x1: number; y0: number; y1: number }, kind: 'ledge' | 'climb', b: Platform): boolean => {
