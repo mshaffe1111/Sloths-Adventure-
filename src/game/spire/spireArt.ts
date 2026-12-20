@@ -125,9 +125,10 @@ function tileAcross(g: CanvasRenderingContext2D, im: CanvasImageSource, iw: numb
 function bakeRock(c: number, rows: number): HTMLCanvasElement | null {
   const im = paint.wall;
   if (!im) return null;
-  const W = Math.round(c * TS), th = WALL_H * TS, cv = canvas(W, th * rows), g = cv.getContext('2d')!;
+  // (and ROCK_OVER px of the next tile under the band: the next band's stamp starts over it, so where two bands meet no seam shows)
+  const W = Math.round(c * TS), th = WALL_H * TS, cv = canvas(W, th * rows + ROCK_BAND.over), g = cv.getContext('2d')!;
   g.imageSmoothingQuality = 'high';
-  for (let r = 0; r < rows; r++) tileAcross(g, im, im.naturalWidth, im.naturalHeight, wallTiles(W, im.naturalWidth), W, r * th, th);
+  for (let r = 0; r <= rows; r++) tileAcross(g, im, im.naturalWidth, im.naturalHeight, wallTiles(W, im.naturalWidth), W, r * th, th);
   return cv;
 }
 
@@ -170,11 +171,18 @@ function bakeLips(): HTMLCanvasElement[] | null {
 /** the lip's parts (world px): a cap's width and the middle's (it repeats); set from the paintings when they bake */
 const LIP = { cap: 24, mid: 240, /** the lip's solid top this far under the picture's top (its moss tufts stand over the floor line) */ top: 4 };
 
-/** the baked pictures for this spire and a view `viewH` (world px) tall: the rock is baked tall enough that one slice is one stamp. A
- *  picture whose painting is not in yet is baked when it is */
-function bake(s: SpireSpec, viewH: number): Baked | null {
-  const rows = Math.ceil(viewH / WALL_H) + 2, c = circ(s);
-  if (!baked || baked.r !== s.r || baked.rows < rows) {
+/**
+ * The rock is baked ONCE a spire, as one band of whole wall tiles no taller than a phone's texture side (ROCK_BAND: 5 tiles, 3600 px at
+ * 2x, and ROCK_OVER past them), and laid down the view band after band (the wall tile is seamless top to bottom, so the band repeats with
+ * no seam). Any view a framed piece opens (a look down, a giant's frame: bossCamera.ts) is drawn from it as it is: the view growing never
+ * bakes it again (ENG-SPIRE3: 4-9's look down at x 35200 re-baked the whole rock mid-play, a 150 ms frame, and taller than 4096 px)
+ */
+export const ROCK_BAND = { tiles: 5, over: 32, /** no baked side past this (px): some phones' texture limit */ side: 4096 } as const;
+/** the baked pictures for this spire (the rock's band whatever the view's height). A picture whose painting is not in yet is baked when
+ *  it is */
+function bake(s: SpireSpec): Baked | null {
+  const rows = ROCK_BAND.tiles, c = circ(s);
+  if (!baked || baked.r !== s.r) {
     const rock = bakeRock(c, rows);
     if (!rock) return null;
     spireArtRelease();
@@ -212,6 +220,24 @@ function shearStamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: nu
   ctx.setTransform(1, (right - left) / (Rr - L), 0, 1, L, left);
   ctx.drawImage(img, u, v, uw, vh, 0, 0, Rr - L, h);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+/**
+ * shearStamp of the picture's rows v0..v0+vh, where the picture is a band `band` px tall (0: none) that repeats down: the rows past the
+ * band's foot come from its top again, each part its share of the height h. A part runs on ROCK_BAND.over px past the foot (the band
+ * holds them) and the next part is stamped over it, so where two parts meet the picture is whole
+ */
+function bandStamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, uw: number, vh: number, x0: number, x1: number, yA: number, yB: number, h: number, v0: number, band: number): void {
+  if (!band || v0 + vh <= band + ROCK_BAND.over) { shearStamp(ctx, img, u, uw, vh, x0, x1, yA, yB, h, v0); return; }
+  const per = h / vh;
+  let v = v0 % band, done = 0;
+  while (done < vh - 1e-6) {
+    const part = Math.min(vh - done, band - v), over = Math.min(vh - done - part, ROCK_BAND.over);
+    const d = done * per;
+    shearStamp(ctx, img, u, uw, part + over, x0, x1, yA + d, yB + d, (part + over) * per, v);
+    done += part;
+    v = 0;
+  }
 }
 
 /** where along a ledge `w` long the lip picture is at `d` world px from its left end: the picture's x (px) and where that part ends (world px
@@ -291,18 +317,18 @@ export function clipOutsideRock(ctx: CanvasRenderingContext2D, s: SpireSpec, axi
  * v0..v0+vh (px) are drawn from `top` (device px, at the front) `H` device px tall. `dark` stamps it at the round shading's darkness, slice by
  * slice (the crown's shadow). Its columns are the strip's (stripU), the picture C round.
  */
-function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, top: number, H: number, v0: number, vh: number, dark: boolean, lim = Math.PI / 2): void {
+function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, top: number, H: number, v0: number, vh: number, dark: boolean, lim = Math.PI / 2, band = 0): void {
   const W = img.width, k = v.k;
   for (let a0 = -lim; a0 < lim - 1e-6; ) {
     const a1 = Math.min(lim, a0 + Math.min(sliceWidth(a0, s.r, TILT_SIN, k), dark ? SHADOW_STEP : Math.PI));
     if (dark) ctx.globalAlpha = darkAt(Math.sin((a0 + a1) / 2));
     const u0 = (stripU(s, v.centre + a0 * s.r) / circ(s)) * W, uw = ((a1 - a0) * s.r * W) / circ(s), yA = ry(s, v, top, a0), yB = ry(s, v, top, a1);
-    if (u0 + uw <= W) shearStamp(ctx, img, u0, uw, vh, rx(s, v, a0), rx(s, v, a1), yA, yB, H, v0);
+    if (u0 + uw <= W) bandStamp(ctx, img, u0, uw, vh, rx(s, v, a0), rx(s, v, a1), yA, yB, H, v0, band);
     else {
       // (the strip's own seam: the slice is cut in two at it, each part to its share of the angle)
       const w1 = W - u0, am = a0 + ((a1 - a0) * w1) / uw, ym = ry(s, v, top, am);
-      if (w1 > 0.01) shearStamp(ctx, img, u0, w1, vh, rx(s, v, a0), rx(s, v, am), yA, ym, H, v0);
-      if (uw - w1 > 0.01) shearStamp(ctx, img, 0, uw - w1, vh, rx(s, v, am), rx(s, v, a1), ym, yB, H, v0);
+      if (w1 > 0.01) bandStamp(ctx, img, u0, w1, vh, rx(s, v, a0), rx(s, v, am), yA, ym, H, v0, band);
+      if (uw - w1 > 0.01) bandStamp(ctx, img, 0, uw - w1, vh, rx(s, v, am), rx(s, v, a1), ym, yB, H, v0, band);
     }
     a0 = a1;
   }
@@ -323,7 +349,7 @@ const ROCK_WAIT = 'rgb(62, 78, 72)';
  */
 export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, ledges: readonly SpireLedge[]): void {
   warmSpireArt();
-  const b = bake(s, v.vh), k = v.k;
+  const b = bake(s), k = v.k;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // (every picture here is drawn near its own size: the cheap smoothing, PERFORMANCE-RULES §2.8)
@@ -340,7 +366,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
     } else {
       // (the wall from the ring line down: every ring's floor is on a mortar line)
       const v0 = ((((yA - s.ringY) % WALL_H) + WALL_H) % WALL_H) * TS;
-      stampRound(ctx, s, v, b.rock, (yA - v.camY) * k, (yB - yA) * k, v0, (yB - yA) * TS, false);
+      stampRound(ctx, s, v, b.rock, (yA - v.camY) * k, (yB - yA) * k, v0, (yB - yA) * TS, false, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
       ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, Rr - L, S1 - S0);
     }
   }
