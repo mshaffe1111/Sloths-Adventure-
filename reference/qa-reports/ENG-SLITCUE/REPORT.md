@@ -44,8 +44,26 @@ ownCutIn).
    once a stage"). The engine repeats it every 12 s while he stays stuck (toy: 2.1 s and 14.1 s), but the card shows it once. What stays
    on screen for a player who missed it: Dot at the tear and the glowing mark, for as long as he is on that net.
 
-## Job 3: the same fault elsewhere (report only)
-(to come)
+## Job 3: the same fault elsewhere (report only; nothing changed)
+Found by building every shipped World 4 stage (layout 1, Normal) in the real engine and listing its wait-in-one-place pieces
+(`j3-scan.txt`, the output of `j3scan.ts` run from a worktree root). 4-1, 4-2, 4-4, 4-6, 4-7, 4-10 and 4-D lay none of them. "Shown" = drawn on screen
+where he must be; "told" = the ENGINE says something to a player who waits in the WRONG place (a level's own laid line before the piece is
+not counted: it is said once, at a place, whatever he does).
+
+| Piece | Stage: x (his place) | Place shown on screen? | Wrong-place waiter told? | Note for the lead |
+|---|---|---|---|---|
+| far knot through a slit (HOLD IT OPEN) | 4-5: slit 8412 (place 8328-8368, feet 2682), knot 8640 | YES now (the mark, Dot at the tear) | YES now ("Not there!...", 2 s) | this job |
+| knot on a net (mesh spot) | 4-5: 2640-2720 (first), 14340-14420, 15364-15444, 16388-16468 | yes: the knot mark on the mesh at his feet (drawKnot) | **no**: KNOT_TEACH_NET is said only once he is under it | the same fault as the slit's: hanging still a cell away says nothing. The same cue fits (stuck 2 s on the knot's net, not on its spot) |
+| timed knot on a net | 4-5: 10520-10600, 11720-11800 | yes: the same mark | **no** (as above); turned back by a rock or gust, the rocks teach is the level's laid line | as above |
+| the tangle (caught Dot, snag) | 4-5: knot 12960, his place within 72 px of her (caughtAt) | partly: Dot tangled is drawn; his place beside her has no mark | **no**: the two caught lines come only once he is beside her | a player hanging still 100 px off her hears nothing |
+| knot on the ground (vine) | 4-9: 7340-7428, 11777-11865, 30428-30516, 40730-40818, 45721-45809 | yes: the knot mark on the ground | **no**: KNOT_TEACH only once he is on the spot | 4-9 lays its own "Stand still under the knot" hint once |
+| she scouts | 4-5: net 6, 6400-7200 (5 holds) | yes: Dot sits on the next hold | n/a: nothing to wait for (he climbs to her) | none |
+| frond (patience) | 4-3: 980-1100, 3780-3900, 4700-4820, 13140-13260, 17980-18100 | partly: the frond itself stands at the spot's edge; no mark on the spot | **no** | waiting beside the frond, off its spot, nothing happens and nothing is said |
+| bud (patience) | 4-3: 6950-7100, 10860-10980, 12410-12530, 15470-15620, 20570-20680 (great); 4-8: 6500-6630, 9840-9970 | yes: the painted pad he stands on | **no** | the pad is the place, so the risk is low |
+| mist band (patience) | 4-3: 8580-8700, 16580-16700; 4-9: 24932-25132 | yes: the settle glow on the ledge (drawSettleGlow) | **no** | low: the glow is on the ledge itself |
+
+The lead rules on each row. My read: the net knots, timed knots and the tangle are the slit's fault exactly (a still on the right net, a
+few cells off, says nothing), and the same two-part cue (`stepSlitCue` and its line) would cover them with one row of words each.
 
 ## Found, not mine
 - A far knot that is also timed (DotKnot.timed + via a slit): if a gust turns her back, the knot goes back to 'tied', but the slit stays
