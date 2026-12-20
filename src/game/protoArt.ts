@@ -2499,15 +2499,16 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
-      // (only the square's ink box, on the same mapping as the whole square: source pixel (u, v) lands where it did, nothing else is drawn.
-      //  A square painted at another scale, drawn scaled while the zoom moves, is drawn whole as before: resampled, a part of it differed
-      //  from the whole by up to 5 of 255 along a lip, the A/B of 4-42 sideways at its start)
+      // (a square its paint never reached is not drawn: it holds no pixel. One it reached is cut to its ink box on its right and its
+      //  foot only, from the whole square's own corner: the same source corner, scale and place, so the GPU samples it as it sampled the
+      //  whole square. A top or left cut moved that corner and the sampling with it, up to 6 of 255 inside the soil, the A/B of 4-42.
+      //  A square painted at another scale, drawn scaled while the zoom moves, is drawn whole)
       const b = s === scale ? squareInk.get(cv) : undefined;
       if (b === null) continue;
-      const u0 = Math.max(CHUNK_PAD * s, b?.x0 ?? 0), v0 = Math.max(CHUNK_PAD * s, b?.y0 ?? 0);
-      const u1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.x1 ?? Infinity), v1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.y1 ?? Infinity);
-      if (!(u1 > u0 && v1 > v0)) continue;
-      ctx.drawImage(cv, u0, v0, u1 - u0, v1 - v0, cx * CHUNK + u0 / s - CHUNK_PAD, cy * CHUNK + v0 / s - CHUNK_PAD, (u1 - u0) / s, (v1 - v0) / s);
+      const p0 = CHUNK_PAD * s, p1 = (CHUNK_PAD + CHUNK) * s;
+      const u1 = b ? Math.min(p1, p0 + Math.ceil(b.x1 - p0)) : p1, v1 = b ? Math.min(p1, p0 + Math.ceil(b.y1 - p0)) : p1;
+      if (!(u1 > p0 && v1 > p0)) continue;
+      ctx.drawImage(cv, p0, p0, u1 - p0, v1 - p0, cx * CHUNK, cy * CHUNK, (u1 - p0) / s, (v1 - p0) / s);
     }
   return true;
 }
@@ -2543,6 +2544,14 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   }
   squareInk.set(cv, ink.box(INK_MARGIN));
   return cv;
+}
+/** (TEST, tools: the painted squares with their scale and ink box, to read that every pixel left undrawn is clear) */
+export function groundSquaresInk(): Array<{ k: string; cv: HTMLCanvasElement; s: number; box: InkBox | null | undefined; pad: number; chunk: number }> {
+  const c = chunks;
+  if (!c) return [];
+  const out = [];
+  for (const [k, cv] of c.tiles) if (cv) out.push({ k, cv, s: c.at.get(k) ?? 0, box: squareInk.get(cv), pad: CHUNK_PAD, chunk: CHUNK });
+  return out;
 }
 /** each painted square's ink box (inkContext, its own pixels), or null where its paint reached nothing: only that box is stamped */
 const squareInk = new WeakMap<HTMLCanvasElement, InkBox | null>();

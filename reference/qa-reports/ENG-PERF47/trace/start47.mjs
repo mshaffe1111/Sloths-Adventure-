@@ -42,7 +42,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           const W = { kid: ft.FT_KID, adult: ft.FT_ADULT, child: setting === 'easy' ? ft.FT_CHILD_EASY : ft.FT_CHILD, middle: setting === 'easy' ? ft.FT_MIDDLE_EASY : ft.FT_MIDDLE, expert: ft.FT_EXPERT }[bot];
           const who = bot === 'kid' || bot === 'adult' ? { ...W, setting } : W;
           if (!globalThis.__headlessCtx) { const cv = document.createElement('canvas'); cv.width = 800; cv.height = 450; globalThis.__headlessCtx = cv.getContext('2d'); }
-          const tB = performance.now(); const r = new ft.FirstTimerRun(stage, +seed, who, { realInput: true }); PB.tStart = { importMs: Math.round(tB - tA), ctorMs: Math.round(performance.now() - tB), at: Math.round(tB) };
+          const tB = performance.now(); const r = PB.pre ?? new ft.FirstTimerRun(stage, +seed, who, { realInput: true }); PB.tStart = { importMs: Math.round(tB - tA), ctorMs: Math.round(performance.now() - tB), at: Math.round(tB) };
           const s = Object.create(rpm.RealPlay.prototype);
           Object.assign(s, { e: P, input: P.input, stage: P.currentStage, said: [], passed: [], safe: false, died: false, placed: false, real: { inp: P.input, holdMs: undefined, taps: true, last: { dir: 0, climb: 0, jump: false } } });
           P.input.last ??= { dir: 0, down: false, up: false, hold: false, touchHold: false };
@@ -102,18 +102,21 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           window.__E = this;
           if (!run) {
             if (window.__NOBOT) { if (!PB.started && (this.inputGrace ?? 0) <= 0) { PB.started = true; PB.t0 = this.gameTime; } return U.call(this, dt); }
-            if (!PB.starting && (this.inputGrace ?? 0) <= 0 && document.documentElement.dataset.hudCard !== '1') { PB.starting = true; start(this).catch((e) => { PB.err = String(e?.stack ?? e).slice(0, 600); PB.done = 'error'; }); }
+            if (!PB.starting && (!window.__PREBUILD || PB.pre || PB.err) && (this.inputGrace ?? 0) <= 0 && document.documentElement.dataset.hudCard !== '1') { PB.starting = true; start(this).catch((e) => { PB.err = String(e?.stack ?? e).slice(0, 600); PB.done = 'error'; }); }
             return U.call(this, dt);
           }
           inBot = true;
           try { step(this); } catch (e) { PB.err = String(e?.stack ?? e).slice(0, 600); PB.done = 'error'; } finally { inBot = false; }
         };
         PB.hooked = true;
+        if (window.__PREBUILD) { (async () => { const ft = await import('/tools/inspect/firsttimer.ts'); const W = { kid: ft.FT_KID, adult: ft.FT_ADULT, child: setting === 'easy' ? ft.FT_CHILD_EASY : ft.FT_CHILD, middle: setting === 'easy' ? ft.FT_MIDDLE_EASY : ft.FT_MIDDLE, expert: ft.FT_EXPERT }[bot];
+          const who = bot === 'kid' || bot === 'adult' ? { ...W, setting } : W; if (!globalThis.__headlessCtx) { const cv = document.createElement('canvas'); cv.width = 800; cv.height = 450; globalThis.__headlessCtx = cv.getContext('2d'); } const t = performance.now(); PB.pre = new ft.FirstTimerRun(stage, +seed, who, { realInput: true }); PB.preMs = Math.round(performance.now() - t); PB.preAt = Math.round(t); })().catch((e) => { PB.err = 'prebuild ' + String(e); }); }
       } catch (e) { await new Promise((r) => setTimeout(r, 50)); }
     }
   })();
 }, [setting, stage, bot, setting, seed]);
 if (process.env.PB_NOBOT) await ctx.addInitScript(() => { window.__NOBOT = 1; });
+if (process.env.PB_PREBUILD) await ctx.addInitScript(() => { window.__PREBUILD = 1; });
 const page = await ctx.newPage();
 const errs = [];
 page.on('pageerror', (e) => { errs.push(e.message.slice(0, 200)); console.log('PAGEERROR', e.message.slice(0, 200)); });
@@ -147,6 +150,7 @@ while (Date.now() - t0 < 1800 * 1000) {
   // a find's card (a keepsake, a note) pauses the stage until it is closed: read 2 s, then Close, as a reader would
   { const close = page.getByRole('button', { name: /^Close$/ });
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }
+  if (process.env.PB_NOBOT && st.started && !globalThis.__held) { globalThis.__held = 1; await page.evaluate(() => dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', code: 'ArrowRight' }))); }
   log.push(st);
   if (process.env.PB_STOP && st.started && st.g !== undefined && st.g > +process.env.PB_STOP) { st.done = 'PB_STOP'; }
   if (cdp && st.started && heaps.start === undefined) heaps.start = await heap();
@@ -167,7 +171,7 @@ if (process.env.PB_GAPS) { const g = await page.evaluate(() => window.__g).catch
 const missedShots = shots.filter((q) => !q.done).map((q) => q.name);
 fs.writeFileSync(`${out}/log.json`, JSON.stringify({ log, said, errs, cerrs, det }, null, 1));
 console.log(JSON.stringify({ stage, bot, setting, orient, wall: Math.round((Date.now() - t0) / 1000), end: lastSt?.done, g: lastSt?.g, x: lastSt?.x, exitX: lastSt?.exitX, lost: det.lives, hits: det.hits?.length, rescues: lastSt?.rescues, rescueWhy: det.rescueWhy, beads: det.beads, taps, pageErrors: errs.length, consoleErrors: cerrs.length, err: lastSt?.err, plats: lastSt?.plats, endText: (det.text || '').replace(/\s+/g, ' ').slice(0, 160), ...(gaps ? { gaps: { ...gaps, list: undefined } } : {}), ...(cdp ? { heapMB: heaps } : {}), ...(shots.length ? { missedShots } : {}) }));
-{ const all = await page.evaluate(() => window.__all).catch(() => []); const ts = await page.evaluate(() => window.__PB.tStart).catch(() => null);
+{ const all = await page.evaluate(() => window.__all).catch(() => []); const ts = await page.evaluate(() => ({ ...(window.__PB.tStart ?? {}), preMs: window.__PB.preMs, preAt: window.__PB.preAt })).catch(() => null);
   fs.writeFileSync(`${out}/frames.json`, JSON.stringify(all));
   const g1 = all.filter((r) => r[2] <= (all.find((q) => q[4])?.[2] ?? 0) + 1.0 || r[2] <= 2.0); // the first game second after the bot starts (or 2 s)
   const big = [...all].sort((a, z) => z[1] - a[1])[0];
