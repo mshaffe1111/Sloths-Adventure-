@@ -1,7 +1,6 @@
-# ENG-FALLFRAME: the falls' slow frames (in progress)
+# ENG-FALLFRAME: the falls' slow frames
 
-NEXT STEP (if this lane stops here): checkpoint (b) is sent; job (2) waits for the lead's look. Then the frame bar (spireprof) and the
-final bar (tsc, tests, drawcheck full gate, the A/B, the lock, castBots) on the final head.
+NEXT STEP: (filled in at the stop)
 
 Lane ENG-FALLFRAME (Opus 5.5 high), branch t-eng-fallframe, base t-eng-47draw 2ab0aaccd. Brief:
 reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupmq). GO on job (1) 7:42 PM (the lead).
@@ -27,9 +26,29 @@ reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupm
 | (a) memory held at the fall foot | base: the two nets in view whole, 1000x1160 + 1000x1190 = 9.18 MiB (both shapes). Head c7038f59f: upright `"bytes":11848232` (11.3 MiB, 16 tiles), sideways `"bytes":8509460` (8.1 MiB, 12 tiles) | logs/zoomstep-probe-c7038f59f.txt |
 | (a) memory along 4-5 and at its end (22 spots: the fall foot, each net, the exit) | base: every net drawn is held to the stage's end: 31.75 MiB by the end (computed from the nets' sizes; base netArt.ts never lets a bake go). Head f3cb259a7: upright most held 11.30 MiB (the fall foot), end 0.55 MiB; sideways most 9.65 MiB, end 3.33 MiB (bcbb493bb, tiles baked ahead: 29.66 MiB upright; c7038f59f, an out-of-view net's tiles kept: 19.04 MiB) | logs/netsizes-base.txt, logs/memsweep-f3cb259a7.txt, logs/memsweep-bcbb493bb-ringahead.txt, logs/memsweep-c7038f59f.txt |
 | (b) a zoom step in play (framing 4% wider at the fall foot, 40 frames timed) | c7038f59f upright steady `26.6`, step frames max `40.6`, the frame baking every tile in view at once `36.7`; sideways steady ~`31`, step max `41`, all-at-once `40.6`. No frame over 50 ms | logs/zoomstep-probe-c7038f59f.txt |
+| first sight (the lead, 7:49 PM): at each of 4-5's 20 nets, the fall foot and the exit, every tile in view baked in one frame (the worst case: a respawn or camera cut; walking in, a tile comes into view a column at a time), 3 reps, f3cb259a7 | upright max `46.7` (the fall foot, steady 32.1 there), sideways max `47.7` (x 5240, steady 34.4); `over 50: 0` both shapes, 44 spots | logs/firstsight-f3cb259a7.txt |
 | (d) nothing moves off the nets: one frame drawn with and without the nets, same page and state, every 4-5 spot (21 along the stage + the fall foot), both shapes | `changedOutside 0`, `control 0` at all 44 spots; 37 of them with net pixels drawn | logs/netfootprint-c7038f59f.txt |
 
-## Job (2): measured only (nothing landed; the lead looks first)
+## Job (2): the fall bodies at smoothing 'low' (LANDED: 5298df281, the lead's ruling 8:31 PM: (b), not (a))
+- `src/game/w4FallsArt.ts` drawFallBodies: `ctx.imageSmoothingQuality = 'low'` inside its save/restore (the bodies only).
+- `src/game/fallsQuality.test.ts` (new): every body draw under 'low', the context's own 'high' given back: RED on f3cb259a7
+  (`+ 'high' - 'low'`), GREEN on 5298df281.
+- Lifts onto the frozen release afe3ef320: 5298df281 alone -> 836a2b8aa clean; all four code commits in order -> 130c186e9, b6f49d149,
+  fbf06eb67, d065348d7, clean.
+
+### FINAL BAR (head 5298df281; base 2ab0aaccd run in the same minutes for 4-5; 4-9 in the scratch merge, its base run 25 min earlier)
+| bar | result | log |
+|---|---|---|
+| tsc | `npx tsc --noEmit -p .` no output, 5298df281 | (run in the tree) |
+| touched tests, each its own process | netArtBake `# pass 4 # fail 0`, netArt `3/0`, fallsQuality `1/0`, fallsCrop `2/0`, w4FallsSeam `5/0`, fallsToy `5/0`, waterfalls `5/0`, all `EXIT 0` | logs/tests/*.txt |
+| PERF_COST 4-5 fall foot, base 2ab0aaccd -> head | upright frame `39.30` -> `22.50` ms (bodies 9.90 -> 1.70, nets 8.40 -> ~0); sideways `40.40` -> `26.30` (bodies 8.90 -> 1.60, nets 10.80 -> ~0) | logs/final-cost-4-5-{base,head}-read.txt |
+| PERF_COST 4-9 foot (1100:2400) | upright `27.60` -> `18.30` (bodies 7.40 -> 3.30); sideways `14.10` -> `12.20` (3.10 -> 1.90) | logs/cost-4-9-head-read.txt (base), logs/final-cost-4-9-head-5298df281-read.txt |
+| PERF_COST 4-9 far face (7500:1860) | upright `29.60` -> `22.60` (bodies 6.80 -> 2.60); sideways `13.60` -> `11.40` (3.20 -> 1.50) | same |
+| stage start, 4-5 (firstframes.cjs, rAF gaps after live, 2 runs) | largest gap upright base 50 / head 50, sideways base 50 / head 67; over 100: 0 every run (bar 120) | logs/stagestart-firstframes.txt (head tree switched f3cb259a7 -> 5298df281 during it) |
+| stills, base beside head | stills/final/4-5-fallfoot-{port,land}-base-2ab0aaccd-vs-head-5298df281.png, stills/final/4-9-foot-{port,land}-base-vs-head-5298df281.png | |
+| ENG-47DRAW's within-run uncut A/B at 4-5's fall foot | base `largest 1` both shapes; head `largest 2` upright, `largest 3` sideways (1479 / 1117 channel values). FOUND: under smoothing 'low' the fall bodies' column cut (ENG-FALLDRAW fadedCols) no longer draws exactly as the whole picture at the cut edge; more clear columns kept (2: `largest 1` sideways, `2` upright) only move the edge. Invisible; OVER the A/B's bar of 1: the lead's ruling | logs/final-cost-4-5-head.txt, logs/try-fadedcols-*.txt |
+
+### The measurements behind the ruling
 Both variants are patches in logs/ (job2a-prescaled.patch.txt, job2b-low.patch.txt). 4-9 measured in a SCRATCH merge of t-direct-49
 373b213d0 onto bcbb493bb (17 conflicts resolved by keeping both sides; never pushed). Bodies = w4FallsArt.ts's body site left out, PERF_COST.
 | spot | now (bodies / frame, ms) | (a) pre-scaled once a size, stamped 1:1 | (b) smoothing 'low' for the bodies |
