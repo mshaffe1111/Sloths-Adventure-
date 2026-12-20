@@ -128,8 +128,48 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
   const X0 = Math.max(world.lo, from.x0 - far);
   const X1 = Math.min(world.hi, from.x1 + far);
   if (X1 <= X0) return () => false;
-  const flood = new Flood(from, world, from.y0 - rise, bottom, X0, X1, reach, pieces);
-  return (p) => flood.lands(p);
+  const top = from.y0 - rise;
+  // ENG-AIRFAST2: the flood is made only when a landing needs it. A landing on a take-off row (its top at the take-off's y0 or y1) is
+  // proved first by that row's start spans alone (startLands): exactly what a new flood holds there before its first step, so a yes from
+  // them is the flood's own first answer; anything else is asked of the flood, made then, with the same window, top and bottom
+  let flood: Flood | null = null;
+  return (p) => {
+    if (!flood && startLands(from, world, top, bottom, X0, X1, reach, p)) return true;
+    return (flood ??= new Flood(from, world, top, bottom, X0, X1, reach, pieces)).lands(p);
+  };
+}
+
+/**
+ * Does a take-off row prove this landing before any flood step (airFrom)? Only a landing whose top is the take-off's y0 or y1 (rows a flood
+ * always has, Flood's tops). That row's spans are Flood.spans' own: the window at its reach (max(reach(y0 - y), 0) on a take-off row),
+ * less every wall Flood keeps (the same test, in the same order) that stands beside him at that height (Flood's wallLo..wallHi run is
+ * where blockBeside holds: it holds on one run of heights). The start spans are those that hold the take-off's x; the flood's lands()
+ * says yes before stepping when one of them meets the landing's x. No: the flood is asked.
+ */
+function startLands(from: AirStart, world: AirWorld, top: number, bottom: number, X0: number, X1: number, reach: ReachAt, p: Platform): boolean {
+  const y = p.y;
+  if (!(y === from.y0 || y === from.y1) || !(y >= top && y <= bottom)) return false;
+  const r = Math.max(reach(from.y0 - y), 0);
+  const a = Math.max(X0, from.x0 - r), b = Math.min(X1, from.x1 + r);
+  if (!(b > a)) return false;
+  const half = world.half, height = world.height, climb = from.y1 > from.y0;
+  let cur = CUT_A, next = CUT_B;
+  cur.length = 0;
+  cur.push(a, b);
+  const near = world.near;
+  const wIdx = near && near.walls.items === world.walls ? near.walls.near(X0 - half - 1, X1 + half + 1, IDX, true) : null;
+  for (let q = 0, m = wIdx ? wIdx.length : world.walls.length; q < m; q++) {
+    const c = world.walls[wIdx ? wIdx[q] : q];
+    if (!(c.x < X1 + half && c.x + c.width > X0 - half && c.y < bottom && c.y + c.height > top - height
+      && !(climb && c.x < from.x1 && c.x + c.width > from.x0 && c.y < from.y1 && c.y + c.height > from.y0 - height))) continue;
+    if (!(y > c.y && blockBeside(y, height, c))) continue;
+    cutFlat(cur, c.x - half, c.x + c.width + half, next);
+    const t = cur; cur = next; next = t;
+    if (!cur.length) return false;
+  }
+  const x0 = p.x - world.land, x1 = p.x + p.width + world.land;
+  for (let q = 0; q < cur.length; q += 2) if (cur[q] < from.x1 && cur[q + 1] > from.x0 && cur[q] < x1 && cur[q + 1] > x0) return true;
+  return false;
 }
 
 /**
