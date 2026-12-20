@@ -1,7 +1,8 @@
-# ENG-CARDLIFE: a Dot card leaves once it has been read (1); a cut card's comeback has a limit (3); one card per gust (4, NOT DONE)
+# ENG-CARDLIFE: a Dot card leaves once it has been read (1); a cut card's comeback has a limit (3); one card per gust (4)
 
-**Jobs 1 and 3: DONE, accepted by the lead at 39c14ac83 (darkBots 42/42 on it). Job 4: code head 5a1648f77, toys and the six tests green;
-the page re-read is the last item (see job 4's table; NEXT STEP there if a row is still open).**
+**Jobs 1 and 3: DONE, accepted by the lead at 39c14ac83 (darkBots 42/42 on it). Job 4 (ruling (B)): code head 5a1648f77; toys RED on base
+and GREEN on head, plant red, the six tests whole, 4-5 / 4-6 both shapes and 4-2 adult re-read (no line changes on fresh saves: a first-time
+gust line is kept). NEXT STEP for job 4: DIRECT-49's 4-9 lines trace on a release holding 5a1648f77, on a save that has played 4-2, on Help.**
 
 ## The causes (on f0aef5788)
 
