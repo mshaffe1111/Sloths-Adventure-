@@ -13,8 +13,8 @@ Code head **92710970b** (commits ba4a7dd68 .. 92710970b on t-eng-airfast; later 
 --include=*.test.ts | sort | tail -n +36`, one `npx tsx --test <file>` each (the first 35 are logs/lc-importers-head-92710970b.txt);
 also every test importing physics.ts, since fillFar is in it (the simplest: deploy.yml's 6 shards on the head). (2) (d) again, like for
 like: the SAME file list on base and head (head's shard 5 list less levelCheckPocket.test.ts, run on both; or levelCheckRoof + the
-pocket test alone), alone, timed. stageSheets.test.ts's red (#794, W4_FALL_STAGES lacks 4-9) was started alone on base and head at the
-stop: logs/preload-{base,head}.txt if they landed; if base is red too it is inherited (4-9's data), not this lane's. (3) If the lead wants margin on (b)/(c): the flood's setup is now most of the air test (88 rows, 11
+pocket test alone), alone, timed. stageSheets.test.ts's red (#794, W4_FALL_STAGES lacks 4-9) is INHERITED: alone, base 6de38171b `# pass 8 # fail 1`
+EXIT 1 with the same `W4_FALL_STAGES: the stages with falls`, head the same (logs/stagesheets-alone-{base,head}.txt): 4-9's data list. (3) If the lead wants margin on (b)/(c): the flood's setup is now most of the air test (88 rows, 11
 walls, 18 lids a flood, ~24 us); the next exact cut is fewer floods (a take-off's start row proves same-height landings without a flood,
 18% of asks), not a faster flood.
 
@@ -64,6 +64,7 @@ past-the-table asks. 4-9 and 4-5 load in ~8 ms on all three versions on this pat
 
 ## Found, not mine
 - Shard 5/6's two reds on base 6de38171b: #46 (packed piece / art file drawn or allow-listed) and #683 (piece hook render layer order).
+- stageSheets.test.ts on 6de38171b and the head alike: `W4_FALL_STAGES` is ['4-8'], the built stages with falls are ['4-8', '4-9'].
 - SPIRE3's flood answers depend on the order landings are asked (a take-off's flood keeps the bottom of its first ask and triples it
   for a deeper one; a deeper flood can reach more). Kept exactly as it is here (the job was same answers), but it is order-dependent.
 
@@ -74,4 +75,4 @@ past-the-table asks. 4-9 and 4-5 load in ~8 ms on all three versions on this pat
   in 60 s with +-15% noise.
 
 ## Hours and cost
-3:49 PM to 6:17 PM ET, about 2.5 h (budget 2 h, hard stop 2 h 45). Cost: not read (get_session not called before the stop).
+3:49 PM to 6:17 PM ET, about 2.5 h (budget 2 h, hard stop 2 h 45). Cost: get_session gives no cost figure for this session (model and effort only: Opus 5.5, high).
