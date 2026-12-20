@@ -1,11 +1,11 @@
 # ENG-BOTS1: the bots play like a person at five places (REPORT)
 
-**STATUS (8:13 PM):** jobs 1-5 DONE (code ffac882c8); job 6 DONE (55d489812; darkBots alone 42/42 as base). Job 7 (718e5fec8 code,
-1a52cfe88 toy): toy RED/GREEN on 692636d09; 4-7 1-40 both 280 -> 360/360, 0 rescues, 0 worse; 4-1..4-6 and 4-8 every row identical to
-job 6; key test files on job 7 (botsLikePerson 9 + 1 skipped, firstTimerBot 12, fallsBots 8, keepBots 3, castBots 30: all EXIT 0;
-tierBots running). The other 84 bot test files are running (3 at a time) to beat the 8:38 hard stop; darkBots (33 min alone) is NOT run
-on job 7. **Exact next step if they did not finish:** on 1a52cfe88 run every file in logs/testfiles-91.txt, each alone (darkBots
-too), and compare with logs/tests-head-ffac882c8-summary.txt (89 green + validate/world1 inherited).
+**STATUS (8:25 PM, stopped):** jobs 1-5 DONE (code ffac882c8). Job 6 DONE (55d489812; darkBots alone 42/42, as base). Job 7 (718e5fec8
+code, 1a52cfe88 toy): toy RED/GREEN on 692636d09; 4-7 1-40 both 280 -> 360/360, 0 rescues, 0 worse; 4-1..4-6 and 4-8 every row identical
+to job 6; 90 bot test files on job 7, each its own process: 88 EXIT 0 + the 2 inherited (validate 39/4, world1 2/5, as base)
+(logs/job7/tests-on-job7-summary.txt, per-file outputs in tests-on-job7-perfile.tgz). **Not run on job 7: darkBots.test.ts** (33 min
+alone; no time before the 8:38 hard stop). **Exact next step:** at 1a52cfe88, `npx tsx --test src/game/gen2/darkBots.test.ts` alone;
+compare with logs/job6/darkBots-head-55d489812-alone.txt (42/42, counts identical to base).
 
 Base release-0.10.16 at f0aef5788. Branch t-eng-bots1, final head **ffac882c8** (bots only: `tools/inspect/firsttimer.ts`,
 `src/game/botsLikePerson.test.ts`; no level, no level data, no engine play code). Commits: 0a33a6aca job 1, c3a92b2fc jobs 2-4,
@@ -86,7 +86,7 @@ median 284.5 -> 257.8 s).
   47,074 shifted), WITH `# pass 1` (logs/job7/toy-on-692636d09-*.txt). On a line whose engine has no moss (my base) it is skipped.
   4-7 1-40 both, every bot, 692636d09 + job 7 vs DIRECT-47B's own rows on 5d527c263: PASS 280 -> **360**/360, rescues 80 -> **0**,
   worse 0, no passing row's time moved. Easy kid and adult: 0/40 -> 40/40 each. 4-1..4-6 1-12 both: every row IDENTICAL to job 6's
-  (time included). 4-8 and the key test files: see the STATUS line at the top.
+  (time included). 4-8 1-40: every row identical to job 6's. Test files: see the STATUS line at the top.
 
 ## Found, not mine
 - (was found here at the jobs 1-5 final; became job 6 above) 4-9 ring 2's stones measure 110 px on Normal and 130 px on Easy in
