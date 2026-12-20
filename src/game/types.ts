@@ -133,6 +133,11 @@ export interface PlayerState {
    *  a sway from strand to strand) */
   climbPair?: number;
   climbingVineId?: number;
+  /** on a climbable net (net.ts; `climbing` is true too): its id, seconds he has held still on it, and how far he has climbed on it
+   *  (px, up, down or across: the climb clip's cycle runs on it, heroClips.ts climbU, so a climb across animates as a climb up does) */
+  netId?: number;
+  netStill?: number;
+  netTravel?: number;
   isVineSwinging?: boolean;
   /** hanging from a rope (shimmy) */
   hanging?: boolean;

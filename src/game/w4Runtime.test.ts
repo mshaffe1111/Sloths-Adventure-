@@ -5,17 +5,20 @@
  */
 import { forgetSent } from './tipMemory.ts';
 import { RealPlay, DT, withFixtureConfig } from './realPlay.ts';
+import { generateAllLevels } from './worldsData.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
 import { FALLS_TOY, fallsToyLayout, fallsToyW4 } from './direct/fallsHarness.ts';
+import { LOOKOUT_TOY, lookoutToyLayout, lookoutToyW4 } from './direct/lookoutHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rockAt } from './rockfall.ts';
 import { FALLS, surgeFlow } from './waterfalls.ts';
-import { DOT_HELP } from './w4Kit.ts';
+import { DOT_HELP, knotSpotX, underKnot, type DotKnot } from './w4Kit.ts';
+import { holdable, netGrab, stillOnNet, type Net } from './net.ts';
+import { goTo } from '../../tools/inspect/netBot.ts';
 import { CAP } from './capuchin.ts';
-import { NEST } from './eaglet.ts';
 import { NEST_WIND } from './w4Nests.ts';
 import { PATIENCE } from './patience.ts';
 import { zoneState } from './zones.ts';
@@ -179,10 +182,12 @@ test('a surging fall pours and goes quiet on its own beat, in the running game',
   assert.ok(quiet > 30 && pour > 30, `both: quiet ${quiet}, pouring ${pour} frames`);
 }));
 
-// (found by the property: the old 4-4's knots were pinned by id; 4-4 became the direct level 'Both Hands', DIRECT-44, 12-15)
+// (found by the property: the old 4-4's knots were pinned by id; 4-4 became the direct level 'Both Hands', DIRECT-44, 12-15. The knot
+//  that RELEASES A VINE: 4-5's knots free nets (DIRECT-45; REL-45), their own tests are netKnotRow's)
 test('Dot\'s knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
-  const sim = w4With('a knot of Dot\'s', (_, w4) => (w4.knots ?? []).length > 0);
-  const k = w4Of(sim).knots[0];
+  const sim = w4With('a knot of Dot\'s that frees a vine', (_, w4) => (w4.knots ?? []).some((q: DotKnot) => q.releases.kind === 'vine'));
+  const ki = (w4Of(sim).knots as DotKnot[]).findIndex((q) => q.releases.kind === 'vine');
+  const k = w4Of(sim).knots[ki];
   const v = sim.vines.find((q) => q.id === k.releases.id)!;
   const tied = v.bottomY;
   const ground = floorAt(sim, (k.x0 + k.x1) / 2, k.ground, DOT_HELP.reach)!;
@@ -190,10 +195,10 @@ test('Dot\'s knot: standing still under it, she flies up and picks it, and the v
   sim.stand(k.x0 - 80, ground.y);
   for (let f = 0; f < 40; f++) sim.frame({ right: true });
   sim.wait(0.2);
-  assert.equal(sim.w4!.knots[0].phase, 'tied', 'passing by');
+  assert.equal(sim.w4!.knots[ki].phase, 'tied', 'passing by');
   sim.stand((k.x0 + k.x1) / 2, ground.y);
   sim.wait(DOT_HELP.ask + DOT_HELP.fly + DOT_HELP.pick + 1.2);
-  assert.equal(sim.w4!.knots[0].phase, 'free');
+  assert.equal(sim.w4!.knots[ki].phase, 'free');
   assert.ok(v.bottomY > tied + 100, `the vine came down (${tied} to ${v.bottomY})`);
   assert.ok(sim.said.some((s) => /tied up|knot/i.test(s.text)), 'Dot says so');
 });
@@ -223,9 +228,19 @@ test('the thief: it takes the petal when he comes near, drops it when he catches
   assert.ok(petal.collected && sim.p.fruitsCollected === before + 1, 'and the petal is his');
 }));
 
-test('a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing', () => {
-  const look = (hide: boolean) => {
-    const sim = new RealPlay('4-5', 1);
+// (the veiled lookout on its own toy, 4-56, ENG-45A job 4: a piece's test never depends on a level laying it; the old 4-5 was the only one,
+//  until 4-5 went direct without it, DIRECT-45 12-17)
+const onLookoutToy = <R,>(fn: () => R): R => {
+  DIRECT_LEVELS[LOOKOUT_TOY] = { id: LOOKOUT_TOY, layouts: [{ normal: lookoutToyLayout('normal'), easy: lookoutToyLayout('easy') }], w4Extras: lookoutToyW4 };
+  try {
+    return withFixtureConfig(threadFixtureLevel(LOOKOUT_TOY), fn);
+  } finally {
+    delete DIRECT_LEVELS[LOOKOUT_TOY];
+  }
+};
+test('a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing', () => {
+  const look = (hide: boolean) => onLookoutToy(() => {
+    const sim = new RealPlay(LOOKOUT_TOY, 1);
     const w4 = w4Of(sim);
     const i = w4.monkeys.findIndex((m: { job: string }) => m.job === 'lookout');
     const m = w4.monkeys[i];
@@ -235,7 +250,7 @@ test('a lookout (4-5): seen in the open it stares, then screeches and calls her;
     sim.stand(x, fl.y);
     sim.wait(CAP.stare + 0.5);
     return sim.w4!.monkeys[i];
-  };
+  });
   assert.ok(look(false).cool > 0, 'out in the open: it screeched');
   const hidden = look(true);
   assert.ok(hidden.cool === 0 && hidden.mode === 'sit', 'behind the water: nothing');
@@ -264,26 +279,6 @@ test('a guard (4-8): on its feet it will not let him by; once a gust knocks it o
   assert.equal(sim.w4!.monkeys[i].mode, 'blown');
   sim.t = nextPhase(zone, sim.t, 'idle', phase);
   assert.ok(walkPast(), 'past it once it is down');
-});
-
-test('the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens', () => {
-  const sim = new RealPlay('4-6', 1);
-  const n = w4Of(sim).nests[0];
-  const ledge = floorAt(sim, (n.x0 + n.x1) / 2, n.y)!;
-  const lookAt = (t: number) => {
-    const c = (((t + n.offset) % n.every) + n.every) % n.every;
-    return c >= n.every - NEST.look;
-  };
-  sim.t = nextPhase({ period: n.every }, 0, 'look', (t) => (lookAt(t) ? 'look' : 'no')) + 0.1;
-  const x = Math.max(n.x0 + 30, ledge.x + 30);
-  sim.stand(x, ledge.y);
-  sim.wait(0.6);
-  assert.ok(Math.abs(sim.p.x - x) < 1, 'still: not moved');
-  const t0 = sim.t;
-  sim.stand(x, ledge.y);
-  for (let f = 0; f < 12; f++) sim.frame({ right: true });
-  const walked = sim.p.x - x;
-  assert.ok(lookAt(t0) && walked < 285 * 12 * DT * 0.5, `blown back while they look (moved ${Math.round(walked)} px in 0.4 s)`);
 });
 
 test('warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist', () => {
@@ -362,12 +357,40 @@ const PIECES: Array<{ what: string; words: RegExp; at: (w4: W4, st: RealPlay['st
   { what: 'pouring water', words: /water|fall/i, at: (w) => (w.falls ?? []).map((f: any) => ({ x: f.x, y: f.bottom })) },
   { what: 'knots', words: /tied|knot/i, at: (w) => (w.knots ?? []).map((k: any) => ({ x: k.x0, y: k.ground })) },
   { what: 'monkeys', words: /monkey|lookout|guard|capuchin/i, at: (w) => (w.monkeys ?? []).map((m: any) => ({ x: m.job === 'lookout' ? m.x0 : m.x, y: m.y })) },
-  { what: 'eaglets', words: /eaglet/i, at: (w) => (w.nests ?? []).map((n: any) => ({ x: n.x0, y: n.y })) },
   // (he glides into warm air from the side, at about the middle of its height)
   { what: 'warm air', words: /warm air/i, at: (w) => (w.updrafts ?? []).map((u: any) => ({ x: u.x0, y: (u.top + u.bottom) / 2 })) },
   { what: 'chimes', words: /chime|wind/i, at: (w) => (w.chimes ?? []).map((c: any) => ({ x: c.x, y: c.y })) },
   { what: 'netting', words: /netting|chick/i, at: (w) => (w.cliffNests ?? []).map((n: any) => ({ x: n.x, y: n.y + 26 })) },
 ];
+
+/**
+ * RIDE THE NET TO A KNOT ON IT, as a player does (ENG-45B): a knot whose spot is on a net's mesh (DotKnot.mesh) is taught by the kit itself,
+ * said only while he is under it on the net (w4Play.ts knotTeach, 'w4:knotNet'), so a walker stood on floors never hears it. He is stood on
+ * the floor he takes that net from (the one under its spot he can grab it from, nearest the spot), takes it, climbs to the knot's spot
+ * (its middle x, his feet at its ground: netBot.ts goTo, the bots' own way there) and hangs still. Returns once he is there and still.
+ */
+function rideToKnot(r: RealPlay, k: DotKnot) {
+  const nets = (r.e as unknown as { nets?: Net[] }).nets ?? [];
+  const to = { x: knotSpotX(k), feet: k.ground, mesh: true };
+  const n = nets.find((q) => !q.off && holdable(q, to.x, to.feet));
+  assert.ok(n, `the knot at (${to.x}, ${to.feet}) is on no net he can hold`);
+  const gx = (q: Platform) => Math.max(n.x0, q.x + 12, Math.min(n.x1, q.x + q.width - 12, to.x));
+  const floor = r.platforms
+    .filter((q) => !q.broken && q.y >= to.feet && q.x < n.x1 && q.x + q.width > n.x0 && netGrab([n], gx(q), q.y))
+    .sort((a, b) => a.y - b.y)[0];
+  assert.ok(floor, `no floor to take the net under the knot at (${to.x}, ${to.feet}) from`);
+  r.stand(gx(floor), floor.y);
+  r.frame();
+  let there = false;
+  for (let i = 0; i < 30 * 20 && !there; i++) {
+    const step = goTo(r, nets, to);
+    there = !!step?.wait && r.p.netId !== undefined;
+    r.frame(step?.pad ?? {});
+  }
+  for (let i = 0; i < 30 * 2 && !stillOnNet(r.p); i++) r.frame();
+  assert.ok(there && r.p.netId !== undefined && underKnot(k, r.p.x, r.p.y) && stillOnNet(r.p),
+    `he did not hang still on the net under the knot at (${to.x}, ${to.feet}) (at ${Math.round(r.p.x)}, ${Math.round(r.p.y)}, net ${r.p.netId})`);
+}
 
 test('Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game', () => {
   for (const id of ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8']) {
@@ -420,6 +443,9 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
       const pool = met.length ? met : all;
       return pool.length ? { piece, first: pool.reduce((a, b) => (along(b) < along(a) ? b : a)) } : null;
     }).filter((f): f is NonNullable<typeof f> => !!f);
+    // (the first of the knots on a net's mesh: the kit teaches it itself, on the net, so he rides there to hear it, rideToKnot)
+    const meshKnot = (f: (typeof firsts)[number]): DotKnot | undefined => f.piece.what === 'knots'
+      ? ((w4.knots ?? []) as DotKnot[]).find((k) => k.mesh && k.x0 === f.first.x && k.ground === f.first.y) : undefined;
     // (a walker of its own: the check below stands this stage's sim at each hint afresh, as before)
     const walker = route ? new RealPlay(id, 1) : sim;
     const floorAt = (q: { x: number; y: number }) => walker.platforms
@@ -433,6 +459,8 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
         // (each piece whose first one lies here or before: what had been said by now is what explained it)
         while (k < due.length && along(due[k].first) <= w.s + 40) {
           const f = due[k++];
+          const mk = meshKnot(f);
+          if (mk) rideToKnot(walker, mk);
           walker.wait(7);
           heard.set(f.piece.what, walker.said.some((l) => f.piece.words.test(l.text) && (!st.direct || walker.shows(l, 'reminders'))));
         }
@@ -443,6 +471,25 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
       }
       // (what the walk was told is kept in the save and in this session's memory of sent tips (tipMemory.ts): the check below starts
       //  from a fresh one of each, as each stage does)
+      localStorage.clear();
+      forgetSent();
+    } else {
+      // (a stage judged by its laid hints hears the kit's own words too, as the walker above does (the chimes' "Hear the chimes? ..." as
+      //  the first ones ring, a net knot's teach on the net: laid in no hint; DIRECT-45's 4-5, ENG-45B): a rider of its own on the real
+      //  engine goes to each piece's first in the order he meets them, stands on its floor a gust's whole cycle, or hangs under a knot on a
+      //  net (rideToKnot), and what had been said by then counts with the laid hints below. Then a fresh save and memory of sent tips)
+      const rider = new RealPlay(id, 1);
+      for (const f of [...firsts].sort((a, b) => along(a.first) - along(b.first))) {
+        const mk = meshKnot(f);
+        if (mk) rideToKnot(rider, mk);
+        else {
+          const fl = rider.platforms.filter((q) => !q.broken && q.x <= f.first.x && q.x + q.width >= f.first.x)
+            .sort((a, b) => Math.abs(a.y - f.first.y) - Math.abs(b.y - f.first.y))[0];
+          if (fl) rider.stand(f.first.x, fl.y);
+        }
+        rider.wait(7);
+        heard.set(f.piece.what, rider.said.some((l) => f.piece.words.test(l.text) && (!st.direct || rider.shows(l, 'reminders'))));
+      }
       localStorage.clear();
       forgetSent();
     }
@@ -477,7 +524,8 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
     for (const { piece, first } of firsts) {
       // (judged on Tips for a DIRECT level's laid lines, its own words; a generated stage's hints are the engine's, judged as said: their
       //  Tips gap is the engine line's, DIRECT-43 4:58 PM to the lead. On a loop, what his walk was told on the way, Tips too: `heard`)
-      const ok = route ? !!heard.get(piece.what) : hints.some((h) => piece.words.test(h.text) && fires(h, before(first)) && (!st.direct || onTips.has(h)));
+      // (and what the kit itself says by then, heard on Tips by a rider on the real engine: the chimes' teach, a net knot's teach (ENG-45B))
+      const ok = route ? !!heard.get(piece.what) : hints.some((h) => piece.words.test(h.text) && fires(h, before(first)) && (!st.direct || onTips.has(h))) || !!heard.get(piece.what);
       assert.ok(ok, `${id}: nothing Tips shows says "${piece.words.source}" before the first of ${piece.what} at (${Math.round(first.x)}, ${Math.round(first.y)})${route ? ` (met ${Math.round(along(first))} px along his way)` : ''}`);
     }
   }

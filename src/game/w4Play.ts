@@ -12,11 +12,10 @@
  */
 import { drawDotFrame, flyFrame } from './dotSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
-import { drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
+import { bakeW4Bent, drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
-import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
@@ -24,7 +23,11 @@ import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { chimeLean, dotAtKnot, DOT_HELP, KNOT_TEACH, knotMark, knotSpotX, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState } from './w4Kit.ts';
+import { besideDot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
+import { stillOnNet, type Net } from './net.ts';
+import { drawSlitPatch, drawTangledDot } from './netArt.ts';
+import { atSlit, dotAtSlit, newScout, newSlit, scoutAt, slitOpen, slitTimes, stepScout, stepSlit, tripHazard, type ScoutState, type Slit, type SlitState, type SlitTimes } from './w4Net.ts';
+import { isEasy } from './difficulty.ts';
 import { zoneState, type Zone } from './zones.ts';
 import { nestWind, type CliffNest } from './w4Nests.ts';
 import { TIMED } from './physics.ts';
@@ -80,6 +83,8 @@ export interface W4Extras {
   pools?: Array<Pool & { art?: { cx: number; b: number; w: number } }>;
   chimes?: Chime[];
   knots?: DotKnot[];
+  /** torn slits in the nets (w4Net.ts): he holds one open, Dot slips through to a far knot */
+  slits?: Slit[];
   monkeys?: Array<Capuchin & { petalId?: number }>;
   fruit?: FruitTree[];
   updrafts?: Updraft[];
@@ -100,8 +105,6 @@ export interface W4Extras {
   pillarTrunks?: boolean;
   /** 4-3: what Dot says as the first boulder stops its fall, in place of the plain line (its dry steps are each a double jump up) */
   dryTip?: string;
-  /** 4-6: sleeping eaglets (eaglet.ts) */
-  nests?: Nest[];
   decor?: W4Decor[];
   /** 4-8's nests on the cliff (w4Nests.ts): which cage each one is and the puzzle around it; a freed chick's parent blows a tailwind */
   cliffNests?: CliffNest[];
@@ -117,6 +120,15 @@ export interface W4Extras {
 }
 
 /** what the engine lends World 4 each frame */
+/** a kit tip's extras (W4Host.tip) */
+export interface TipOpts {
+  thing?: string;
+  at?: number;
+  who?: 'Dot' | 'Pokey';
+  teach?: true;
+  story?: true;
+}
+
 export interface W4Host {
   t: number;
   player: Player;
@@ -129,21 +141,29 @@ export interface W4Host {
   /** he is hidden from watchers (in a bush, or behind pouring water) */
   hidden: boolean;
   hurt(dir: number): void;
-  /** a Dot line, once per stage (`key` remembers it); `thing`: the thing it teaches the first time (a dotTips.ts FIRST_OF thing), said
-   *  once per save on Tips by whichever line about it comes first (engine.ts GuideOpts.thing) */
-  tip(key: string, text: string, seconds: number, thing?: string, at?: number): void;
+  /**
+   * a Dot line, once per stage (`key` remembers it). `o.thing`: the thing it teaches the first time (a dotTips.ts FIRST_OF thing), said
+   * once per save on Tips by whichever line about it comes first (engine.ts GuideOpts.thing), `o.at` where that thing stands (the
+   * ringing chime); `o.who` another speaker's (Pokey's); `o.teach`: the stage's own teach (GuideOpts.teach), said on Tips too; `o.story`:
+   * the stage's own story moment, said after whatever card is up, never dropped (a story line the stage lays: engine.ts GuideOpts `laid`,
+   * its 60 s wait; the caught lines, ENG-45B). (One options bag since REL-45 joined 4-3's thing/at and 4-5's who/teach/story)
+   */
+  tip(key: string, text: string, seconds: number, o?: TipOpts): void;
   /** a Dot line, every time (a note she reads aloud) */
   say?(text: string, seconds: number): void;
   /** keep a find in the satchel SILENTLY (a note Dot has just read off a leaf): no bell, no burst, no card */
   keep?(findId: string): void;
-  /** a moment a level's line can wait on (engine.moments, wayside.ts dotOn): `patience:<id>:done` as a spot finishes */
-  moment?(name: string): void;
   float(text: string, x: number, y: number, color: string): void;
   /** a lookout called the Sovereign */
   screech(x: number): void;
   /** a nudge of the camera (0..1 of trauma), for a rock landing close by */
   shake?(amount: number): void;
   sfx(kind: 'rock' | 'rockWarn' | 'chime' | 'monkey' | 'frond' | 'knot' | 'splash' | 'gust' | 'cry'): void;
+  /** the stage's climbable nets (net.ts): a knot may free one tied up out of reach */
+  nets?: Net[];
+  /** a moment of play, named once (engine.ts moments): a laid line can wait on it (wayside.ts dotOn: a named knot's `knot:<name>:caught`,
+   *  a patience spot's `patience:<id>:done` as it finishes, ...) */
+  moment?(name: string): void;
   /** he fell into the mist (deepFall) */
   fellOff?(): void;
   /** 4-9: a guard he was close to was blown off its ledge (the aerie's goal counts them) */
@@ -225,6 +245,9 @@ export const GUARD_LEAP = 200;
 /** 4-9: a guard blown off its ledge counts for the goal when he is this close to it (px): any further, and he could not get past it */
 export const BLOWN_NEAR = 1000;
 
+/** a caught Dot (w4Kit.ts DotKnot.snag): the lead's lines for 4-5 (World 4's mix, "The tangle, once"; approved), said once as he reaches her */
+export const CAUGHT_LINES = { pokey: 'Hold still.', dot: 'I AM holding still. This is me holding still.' } as const;
+
 /** where a knotted vine ends while it is tied: at its knot, never shorter than a rolled-up bundle at its top, never longer than itself */
 export const tiedBottom = (topY: number, bottomY: number, knotY: number): number => Math.min(bottomY, Math.max(topY + 24, knotY));
 
@@ -241,6 +264,13 @@ export class W4Play {
   private clock = 0;
   /** each mist spot: the clock when its mist was fully shown while he has stood on it (undefined: not yet, or he has left it) */
   private mistShown: Array<number | undefined> = [];
+  /** Dot's knot times on this setting (w4Kit.ts knotTimes: Easy picks faster) */
+  private readonly kt: KnotTimes = knotTimes(isEasy());
+  private readonly st: SlitTimes = slitTimes(isEasy());
+  private slits: Array<SlitState & { doneAt?: number }> = [];
+  /** her scouting on each net with a marked way (Net.scout), by the net's id; the nets as last seen (drawOverNets) */
+  private scouts = new Map<number, ScoutState>();
+  private nets: readonly Net[] = [];
   private vineFull = new Map<number, number>();
   private vineTied = new Map<number, number>();
   private monkeys: CapState[];
@@ -260,8 +290,6 @@ export class W4Play {
   private view = { x0: -Infinity, x1: Infinity };
   /** the first boulder's line (dryTip) has been said */
   private dryTold = false;
-  /** each nest: the last look that blew him back, and when its latest flurry started and which way it pushes */
-  private nestBlow: Array<{ cycle: number; at: number; dir: number }>;
   /** 4-9: the guards that have been blown off their ledges while he was close (each counts once), and when each omen began */
   private blownOff = new Set<number>();
   private omenAt: number[];
@@ -278,14 +306,16 @@ export class W4Play {
     // (and 4-3's painted buds and leaf, when the stage has a bud: budArt.ts)
     if ((w4.patience ?? []).some((q) => q.kind === 'bud')) budArtLoad();
     this.patience = (w4.patience ?? []).map(() => newPatience());
+    // (a fern that unrolls into a bridge: its bent painting baked now, as the stage starts, not on the frame the bridge first shows)
+    if ((w4.patience ?? []).some((q) => q.kind === 'frond' && q.platformId !== undefined)) bakeW4Bent('frondBridge', FROND_DECK.top);
     this.flow = (w4.falls ?? []).map(() => 1);
     this.fallSide = (w4.falls ?? []).map(() => -1);
     this.pool = (w4.pools ?? []).map(() => 1);
     this.knots = (w4.knots ?? []).map(() => newKnot());
+    this.slits = (w4.slits ?? []).map(() => newSlit());
     this.monkeys = (w4.monkeys ?? []).map((m) => newCapuchin(m));
     this.fruit = (w4.fruit ?? []).map((f) => ({ state: 'hang', x: f.x, y: f.y, vy: 0, at: 0 }));
     this.chimeRang = (w4.chimes ?? []).map(() => -9);
-    this.nestBlow = (w4.nests ?? []).map(() => ({ cycle: -1, at: -9, dir: 1 }));
     this.omenAt = (w4.omens ?? []).map(() => NaN);
     // a frond's bridge is not there until it unrolls
     for (const s of w4.patience ?? []) {
@@ -424,32 +454,6 @@ export class W4Play {
       }
     });
 
-    // the eaglets: moving near the nest while they look about blows him back a few steps, again and again while he keeps moving there
-    // (a flurry holds him where he is, so a look cannot be walked through); standing still, nothing happens. Once he is out of their
-    // sight no new flurry starts, so he is never blown further than one flurry past the edge of it (eaglet.ts)
-    (w4.nests ?? []).forEach((n, i) => {
-      const b = this.nestBlow[i];
-      const near = nearNest(n, p.x, p.y);
-      const phase = nestAt(n, h.t).phase;
-      if (near && phase === 'stir') h.tip('w4:nestStir', 'Shh! One is waking. Stand still while they look', 3);
-      if (near && !still && phase === 'look' && h.t - b.at >= NEST.blow) {
-        const cycle = nestCycle(n, h.t);
-        if (b.cycle !== cycle) {
-          h.float('PEEP PEEP!', n.x, n.y - 100, '#fde68a');
-          h.tip('w4:nestBlow', 'Whoa! Stand still while they look, and go while they sleep', 3.4);
-        }
-        b.cycle = cycle;
-        b.at = h.t;
-        b.dir = p.x >= n.x ? 1 : -1;
-        h.sfx('gust');
-      }
-      const u = (h.t - b.at) / NEST.blow;
-      if (u >= 0 && u < 1) {
-        p.x += b.dir * NEST.push * (1 - u) * dt;
-        p.vx = 0;
-        speed = Math.min(speed, 0.1);
-      }
-    });
 
     // the falls: plugged by their boulder, or pouring on their own rhythm; the pools follow them, and the logs float on the pools
     const platX = (id: number) => h.platforms.find((q) => q.id === id)?.x;
@@ -507,30 +511,77 @@ export class W4Play {
       if (log) log.y = poolLogY(pool, this.pool[i]);
     });
 
-    // the chimes: ring when a gust is coming (on screen)
+    // the chimes: ring when a gust is coming, heard while he is near their lane or their pole (chimeHeard: wherever the pole hangs, he
+    // hears it before he walks into the wind). Dot's first-time line names them swinging, so she says it only with the pole in his view
     (w4.chimes ?? []).forEach((c, i) => {
       const z = h.zones[c.zone];
-      if (!z || Math.abs(c.x - p.x) > 700) return;
+      if (!z || !chimeHeard(c, z, p.x)) return;
       const lean = chimeLean(z, h.t);
       if (lean.ringing && h.t - this.chimeRang[i] > 0.6) {
         this.chimeRang[i] = h.t;
         h.sfx('chime');
-        if (zoneState(z, h.t).phase === 'warn') h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, 'chimes', c.x);
+        if (zoneState(z, h.t).phase === 'warn' && chimeSeen(c, p.x)) h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, { thing: 'chimes', at: c.x });
       }
     });
+
+    // a slit in a net: he hangs still at it and holds it wide; once she is through, she flies on to its far knot (w4Net.ts)
+    (w4.slits ?? []).forEach((s, i) => {
+      const was = this.slits[i];
+      const now: SlitState & { doneAt?: number } = stepSlit(was, atSlit(s, p.x, p.y, this.st) && stillOnNet(p), dt, this.st);
+      if (now.phase === 'done' && was.phase !== 'done') {
+        now.doneAt = h.t;
+        const k = this.knots[s.knot];
+        if (k && k.phase === 'tied') this.knots[s.knot] = { phase: 'flying', t: 0 };
+      } else if (was.doneAt !== undefined) now.doneAt = was.doneAt;
+      this.slits[i] = now;
+    });
+
+    // she scouts: on a net with a marked way she sits on the next hold he needs (w4Net.ts); not while she is out on a knot or a slit
+    this.nets = h.nets ?? [];
+    for (const n of this.nets) {
+      if (!n.scout?.length) continue;
+      const busy = this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back') || this.slits.some((q) => q.phase === 'through' || (q.phase === 'shut' && q.t > 0));
+      this.scouts.set(n.id, stepScout(n.scout, this.scouts.get(n.id) ?? newScout(), { x: p.x, y: p.y - 70 }, p.netId === n.id && !busy, dt));
+    }
 
     // Dot and the knots: stand still under one and she flies up and picks it loose
     (w4.knots ?? []).forEach((k, i) => {
       const was = this.knots[i];
-      const asking = underKnot(k, p.x, p.y) && still;
-      if (was.phase === 'tied' && underKnot(k, p.x, p.y)) h.tip('w4:knot', KNOT_TEACH, 3.6);
-      const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt);
+      // (standing still on its spot, or hanging still on a net there: net.ts stillOnNet)
+      const asking = underKnot(k, p.x, p.y) && (still || stillOnNet(p));
+      if (was.phase === 'tied' && underKnot(k, p.x, p.y)) {
+        const teach = knotTeach(k);
+        h.tip(teach.id, teach.text, 3.6, teach.teach ? { teach: true } : undefined);
+      }
+      // caught (DotKnot.snag): he frees her by keeping still beside her (on the net or on ground)
+      const by = was.phase === 'caught' && besideDot(k, p.x, p.y);
+      if (by) {
+        // (the lead's lines, 4-5: said once, as he comes to her, as story lines: after whatever card is up, never dropped. As a race's end
+        //  and as information each waited only 9 s, and behind a card held longer (the chime card on Easy) both went unsaid: ENG-45B)
+        h.tip('w4:caughtPokey', CAUGHT_LINES.pokey, 2.4, { who: 'Pokey', story: true });
+        h.tip('w4:caughtDot', CAUGHT_LINES.dot, 3.4, { who: 'Dot', story: true });
+      }
+      // a timed trip (DotKnot.timed): a gust over her path or a rock across it turns her back, unhurt (w4Net.ts tripHazard)
+      const hazard = tripHazard(k, h.zones, w4.rocks ?? [], h.t);
+      const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt, this.kt, { snag: !!k.snag, freeing: by && (still || stillOnNet(p)), hazard });
+      if (now.phase === 'back' && was.phase !== 'back') {
+        // (she turns where she is now)
+        const d = dotAtKnot(k, was, h.t, this.kt);
+        if (d) now.turnedAt = { x: d.x, y: d.y };
+      }
       if (now.phase === 'free' && was.phase !== 'free') {
         now.freedAt = h.t;
         h.sfx('knot');
         h.float('DOT PICKED THE KNOT!', k.x, k.y - 30, '#a7f3d0');
       } else if (was.freedAt !== undefined) now.freedAt = was.freedAt;
       this.knots[i] = now;
+      // (a named knot's moments, for the level's own lines: w4Kit.ts knotMoment)
+      if (k.name && now.phase !== was.phase && (now.phase === 'caught' || now.phase === 'free')) h.moment?.(knotMoment(k.name, now.phase));
+      // a net tied up out of reach unrolls as she frees it (net.ts Net.off)
+      if (now.freedAt !== undefined && k.releases.kind === 'net') {
+        const n = h.nets?.find((q) => q.id === k.releases.id);
+        if (n?.off) n.off = false;
+      }
       if (now.freedAt !== undefined && k.releases.kind === 'vine') {
         const v = h.vines.find((q) => q.id === k.releases.id);
         const full = this.vineFull.get(k.releases.id);
@@ -681,7 +732,8 @@ export class W4Play {
       if (s.kind === 'bud' && !s.exit && near((s.x0 + s.x1) / 2)) drawBud(ctx, s, this.patience[i], this.shaded(i), t);
     });
     for (const v of this.vines) if (v.rope && near(v.x)) drawCliffVine(ctx, v, t);
-    (w4.knots ?? []).forEach((k, i) => near(k.x) && drawKnot(ctx, k, this.knots[i], t));
+    // (a knot that frees a net is drawn over the nets: drawOverNets)
+    (w4.knots ?? []).forEach((k, i) => k.releases.kind !== 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
     // a fall's plug: the boulder he rolls under its water (the push platform; painted over the log the scene would draw), the spout
     // the water pours from, and the water running off the boulder once it is in
     (w4.falls ?? []).forEach((w, i) => {
@@ -719,7 +771,6 @@ export class W4Play {
       if (o.kind === 'shadow' && since < OMEN.shadow) drawSovereignPass(ctx, view, o, since / OMEN.shadow);
       else if (o.kind === 'feather' && since < OMEN.feather + OMEN.rest) drawFeather(ctx, o, since);
     });
-    (w4.nests ?? []).forEach((n, i) => near(n.x) && drawNest(ctx, n, t, t - this.nestBlow[i].at));
     // the mist bank over everything in it (ledges and trunks alike), behind Pokey so he can always be seen in it
     if (view.y0 !== undefined && view.y1 !== undefined) this.drawMistBank(ctx, t, { x0: view.x0, x1: view.x1, y0: view.y0, y1: view.y1 });
     // the places that settle the mist: a soft glow on the ledge, over the mist, so he can tell which ledges to stand still on
@@ -943,6 +994,38 @@ export class W4Play {
     ctx.restore();
   }
 
+  /** Dot is out in the stage herself now (at or on her way to a knot, caught, at a slit, scouting a hold): the guide shows no second
+   *  Dot by him (GuideView.dotOut) */
+  dotOut(): boolean {
+    // (every knot: a vine's or a rope's as well as a net's; the lead 12-15: the same fault, fixed once)
+    if (this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back' || (k.phase === 'tied' && k.t > 0))) return true;
+    if (this.slits.some((q) => q.phase === 'through' || (q.phase === 'shut' && q.t > 0))) return true;
+    for (const n of this.nets) {
+      const st = this.scouts.get(n.id);
+      if (st && n.scout && scoutAt(n.scout, st)) return true;
+    }
+    return false;
+  }
+
+  /** over the stage's nets (engine.ts draws them after drawBack): the knots that free a net, with Dot at them, and the slits she slips through */
+  drawOverNets(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number }) {
+    const near = (x: number) => x > view.x0 - 300 && x < view.x1 + 300;
+    (this.w4.slits ?? []).forEach((s, i) => near(s.x) && drawSlit(ctx, s, this.slits[i], t, this.st));
+    // scouting: Dot on the next hold he needs (her fly frame, settled; a perched frame is the lead's call)
+    for (const n of this.nets) {
+      const st = this.scouts.get(n.id);
+      const d = st && n.scout ? scoutAt(n.scout, st) : null;
+      if (!d || !near(d.x)) continue;
+      if (!drawDotFrame(ctx, flyFrame(t), d.x, d.y + (d.sitting ? Math.sin(t * 5) * 1.5 : 0), 0.6, 1, 0)) {
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    (this.w4.knots ?? []).forEach((k, i) => k.releases.kind === 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
+  }
+
   /** standing still on a mist spot, the view drifts over to the way up it is showing him: where to look, and how much (0..1) */
   look(px: number, feetY: number): MistLook | null {
     let best: MistLook | null = null;
@@ -967,7 +1050,7 @@ export class W4Play {
     (this.w4.knots ?? []).forEach((k, i) => {
       const st = this.knots[i];
       if (!underKnot(k, px, feetY) || (st.phase === 'free' && (st.freedAt === undefined || this.clock - st.freedAt > 1.2))) return;
-      const u = st.phase === 'tied' ? Math.min(1, st.t / DOT_HELP.ask) : 1;
+      const u = st.phase === 'tied' ? Math.min(1, st.t / this.kt.ask) : 1;
       // (aimed a little below the knot rather than halfway down to him: held upright, Dot's speech bubble covers the top of the screen,
       // and the knot and her flight up to it must show below it; the engine keeps his feet in view. Held sideways there is no room
       // under the bubble, so `leftX`: the view puts the knot near its left edge, beside the bubble in the middle)
@@ -989,6 +1072,8 @@ export class W4Play {
   /** in front of Pokey: the mist that hides the high ledges until he stands still */
   drawFront(ctx: CanvasRenderingContext2D, platforms: Platform[], t: number) {
     const v = this.view;
+    // Dot at a slit: over him, in its open middle (drawSlitDot)
+    (this.w4.slits ?? []).forEach((s, i) => s.x > v.x0 - 300 && s.x < v.x1 + 300 && drawSlitDot(ctx, s, this.slits[i], t, this.st));
     (this.w4.falls ?? []).forEach((w) => w.veil && w.x + w.width > v.x0 - 300 && w.x < v.x1 + 300 && drawVeil(ctx, w, t));
     (this.w4.patience ?? []).forEach((s, i) => {
       if (s.kind !== 'mist' || s.area) return; // (a band of mist is drawn as one bank, behind him: drawBack)
@@ -1496,7 +1581,7 @@ function drawUpdraft(ctx: CanvasRenderingContext2D, u: Updraft, t: number) {
 
 /** the fern bridge painting's deck (the walk along its stem): its top in the frame's own px at column `col`, a curve fitted to the
  *  painting (tools/art/frond/opaque.py measures it; frame 408 x 130, w4PropsData.ts frondBridge) */
-const FROND_DECK = { frameW: 408, top: (col: number) => 135.1 - 0.4456 * col + 0.0010804 * col * col } as const;
+const FROND_DECK = { top: (col: number) => 135.1 - 0.4456 * col + 0.0010804 * col * col } as const;
 
 /** a frond's drawn span across [left, right] (world px): its root at the spot's edge, the curl that stands there, and the bridge it
  *  unrolls into with the painting's 20 px past each end (drawFrond) */
@@ -1517,11 +1602,10 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
   const edge = d === 1 ? s.x1 + 20 : s.x0 - 20;
   const bridge = s.platformId !== undefined ? platforms.find((q) => q.id === s.platformId) : undefined;
   // (the bridge: its painting is arched, its deck (the stem's walk) rising some 43 px mid-span, so drawn whole he walked UNDER the leaves.
-  //  It is drawn in strips, each lowered so the deck lies flat on the bridge he walks on, his feet on it end to end: FROND_DECK, Matt's
-  //  look at 0.10.14 and the lead's bar 12-17, ENG-43FIX)
+  //  It is drawn bent, each column lowered so the deck lies flat on the bridge he walks on, his feet on it end to end: FROND_DECK, Matt's
+  //  look at 0.10.14 and the lead's bar 12-17, ENG-43FIX. Baked once and drawn as one image, so no join shows: ENG-FERN)
   if (u >= 1 && bridge) {
-    const w = bridge.width + 40, k = w / FROND_DECK.frameW;
-    if (drawW4Bent(ctx, 'frondBridge', bridge.x - 20, w, (col) => bridge.y - k * FROND_DECK.top(col), 3, d < 0)) return;
+    if (drawW4Bent(ctx, 'frondBridge', bridge.x - 20, bridge.width + 40, bridge.y, FROND_DECK.top, d < 0)) return;
   } else if (drawW4(ctx, u < 0.34 ? 'frondCurl' : u < 0.67 ? 'frondUncurl' : 'frondHalf', edge, s.y + 4, 64 + 30 * u, { rot: d * u * 0.6, flip: d < 0 })) return;
   if (d < 0) return; // (the plain-shape stand-in only draws the rightward frond; the atlas is there long before anyone reaches one)
   const x0 = s.x1;
@@ -1584,7 +1668,11 @@ export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: Pati
   if (f.open > 0) drawBudArt(ctx, look.open, x, y + 2, { rot, alpha: f.open * dim });
 }
 
-function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number) {
+/** is a knot drawn as the code ring (a vine's or a rope's knot), not as part of a painted net bundle (a net's knot)? */
+export const knotRing = (k: Pick<DotKnot, 'releases'>): boolean => k.releases.kind !== 'net';
+
+/** a knot, its spot's mark and Dot at it (exported for its draw test) */
+export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number, T: KnotTimes) {
   ctx.save();
   // the spot he waits on: a soft glow on the ground with Dot's little landing mark in it, and a ring round it that fills as he keeps still
   const mark = knotMark(st, st.freedAt === undefined ? 0 : t - st.freedAt);
@@ -1593,7 +1681,7 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
     const rx = Math.max(34, (k.x1 - k.x0) / 2 + 16);
     const gy = k.ground - 2;
     const pulse = 0.75 + 0.25 * Math.sin(t * 3.2);
-    const lit = st.phase === 'tied' ? Math.min(1, st.t / DOT_HELP.ask) : 1;
+    const lit = st.phase === 'tied' ? Math.min(1, st.t / T.ask) : 1;
     ctx.globalAlpha = mark;
     const g = ctx.createRadialGradient(cx, gy, 2, cx, gy, rx);
     g.addColorStop(0, `rgba(190, 255, 220, ${0.7 * pulse + 0.25 * lit})`);
@@ -1629,10 +1717,11 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
     }
     ctx.globalAlpha = 1;
   }
-  if (st.phase !== 'free') {
+  // (a knot that frees a net is the painted bundle's own knot, netArt.ts: no code ring is drawn there, the lead 12-15)
+  if (st.phase !== 'free' && knotRing(k)) {
     // the knot: it shakes while she picks at it, and comes loose a strand at a time
     const shake = st.phase === 'picking' ? Math.sin(t * 40) * 2.5 : 0;
-    const left = st.phase === 'picking' ? 1 - 0.5 * Math.min(1, st.t / DOT_HELP.pick) : 1;
+    const left = st.phase === 'picking' ? 1 - 0.5 * Math.min(1, st.t / T.pick) : 1;
     ctx.strokeStyle = '#7c4a1e';
     ctx.lineWidth = 6;
     ctx.beginPath();
@@ -1648,11 +1737,11 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
     }
   }
   // Dot: out by his head while he waits, flying up to the knot, then pecking it loose
-  const d = dotAtKnot(k, st, t);
+  const d = dotAtKnot(k, st, t, T);
   if (d) {
     if (st.phase === 'flying') {
       // a faint trail behind her, so the flight reads
-      const back = dotAtKnot(k, { phase: 'flying', t: Math.max(0, st.t - 0.12) }, t);
+      const back = dotAtKnot(k, { phase: 'flying', t: Math.max(0, st.t - 0.12) }, t, T);
       if (back) {
         // (soft glows along her path, fading behind her: no drawn line)
         const pic = glowPic('#a7f3d0', 'fly');
@@ -1665,7 +1754,9 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
         ctx.globalAlpha = 1;
       }
     }
-    if (!drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, d.face, d.pecking ? 0.25 : 0)) {
+    // caught (DotKnot.snag): her painted tangled frames (netArt.ts), at her flying scale
+    if (d.caught) drawTangledDot(ctx, d.x, d.y, 0.6, d.face, t);
+    else if (!drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, d.face, d.pecking ? 0.25 : 0)) {
       ctx.fillStyle = '#10b981';
       ctx.beginPath();
       ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
@@ -1674,6 +1765,23 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
   }
   ctx.restore();
 }
+
+/** a slit torn in a net (w4Net.ts): its two painted patches cross-faded as he holds it open (netArt.ts drawSlitPatch); Dot at it is
+ *  drawn in FRONT of him (drawSlitDot, from drawFront: the lead 12-15, she showed behind his head) */
+function drawSlit(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState & { doneAt?: number }, t: number, T: SlitTimes) {
+  drawSlitPatch(ctx, s.x, s.y, slitOpen(st, T, st.doneAt === undefined ? 0 : t - st.doneAt));
+}
+
+/** Dot waiting in a slit's open middle and slipping through it (w4Net.ts dotAtSlit), drawn over Pokey */
+function drawSlitDot(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState, t: number, T: SlitTimes) {
+  const d = dotAtSlit(s, st, t, T);
+  if (!d) return;
+  ctx.save();
+  ctx.globalAlpha = d.alpha;
+  drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, s.side === -1 ? 1 : -1, 0);
+  ctx.restore();
+}
+
 
 /** a vine hanging down the cliff (4-8): tied up in a coil under its knot until Dot frees it, then it drops to the ground (v.bottomY moves) */
 function drawCliffVine(ctx: CanvasRenderingContext2D, v: Vine, t: number) {
@@ -2001,138 +2109,6 @@ export function drawLandingShadow(ctx: CanvasRenderingContext2D, x: number, feet
   if (h < 30) return;
   const u = Math.max(0, 1 - h / 700);
   drawSoftShadow(ctx, x, ledgeY + 2, 44 + 44 * u, 12 + 9 * u, 0.3 + 0.55 * u);
-}
-
-/** a nest of harpy eaglets: asleep (heads tucked, a z), one stirring (a head up), both looking about, and a flurry of wings */
-function drawNest(ctx: CanvasRenderingContext2D, n: Nest, t: number, sinceBlow: number) {
-  const { phase, u } = nestAt(n, t);
-  const blowing = sinceBlow >= 0 && sinceBlow < NEST.blow + 0.3;
-  const painted = drawPaintedNest(ctx, n, phase, u, blowing, t);
-  ctx.save();
-  ctx.translate(n.x, n.y);
-  ctx.scale(1.3, 1.3);
-  if (!painted) drawStandInNest(ctx, phase, u, blowing, t);
-  // (over the painted eaglet's head, which stands taller than the stand-in's, and higher still over it flying)
-  else ctx.translate(0, phase === 'look' ? -84 : -48);
-  // what they are doing, over their heads
-  ctx.font = `bold 22px ${FONT_UI}`;
-  ctx.textAlign = 'center';
-  if (phase === 'sleep') {
-    const z = (t * 0.8) % 1;
-    ctx.globalAlpha = 1 - z * 0.8;
-    ctx.strokeStyle = '#1e293b';
-    ctx.lineWidth = 3;
-    ctx.strokeText('z', 18 + z * 14, -50 - z * 26);
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillText('z', 18 + z * 14, -50 - z * 26);
-  } else if (phase === 'stir') {
-    ctx.fillStyle = '#f59e0b';
-    ctx.fillText('?', -12, -80);
-  } else {
-    ctx.fillStyle = '#dc2626';
-    ctx.fillText('!', 0, -86);
-  }
-  // a flurry of the painted wind (the gust strip, bossFx.ts) out both ways when they blow him back
-  if (blowing) {
-    const a = Math.max(0, 1 - sinceBlow / (NEST.blow + 0.3));
-    for (let k = 0; k < 2; k++) {
-      for (const side of [-1, 1]) drawFx(ctx, 'gust', side * (90 + sinceBlow * 260 + k * 14), -24 - k * 22, 110 - k * 20, { h: 22 - k * 4, alpha: a, flipX: side < 0 });
-    }
-  }
-  ctx.restore();
-}
-
-/** the painted nest is drawn this wide (the stand-in's bowl, a little wider); its bowl's underside is this far up the painting */
-const NEST_ART = { w: 150, bowlFull: 0.28, bowlEmpty: 0.05 };
-
-/**
- * The painted nest: the eaglet in it while it sleeps (bobbing up as it stirs), and once it looks about, the empty nest with the eaglet
- * up and flapping over it (harder in a flurry), until it settles back in. False before the atlas loads.
- */
-function drawPaintedNest(ctx: CanvasRenderingContext2D, n: Nest, phase: NestPhase, u: number, blowing: boolean, t: number): boolean {
-  if (!w4ArtReady()) return false;
-  if (phase !== 'look') {
-    const hop = phase === 'stir' ? Math.abs(Math.sin(u * Math.PI * 3)) * 6 : 0;
-    return drawW4(ctx, 'nestEaglet', n.x, n.y + w4Height('nestEaglet', NEST_ART.w) * NEST_ART.bowlFull - hop, NEST_ART.w);
-  }
-  drawW4(ctx, 'nestEmpty', n.x, n.y + w4Height('nestEmpty', NEST_ART.w) * NEST_ART.bowlEmpty, NEST_ART.w);
-  // (it lifts out over the first moment of the look, then hovers, bobbing with its wingbeats)
-  const lift = Math.min(1, u * 5);
-  const beat = Math.sin(t * (blowing ? 30 : 12));
-  return drawW4(ctx, 'eagletFly', n.x + (blowing ? beat * 3 : 0), n.y - 20 - 70 * lift + beat * 4, 130, { rot: blowing ? beat * 0.12 : beat * 0.04 });
-}
-
-/** the stand-in nest: two chicks, asleep (heads tucked), one stirring (a head up), both looking about, flapping in a flurry */
-function drawStandInNest(ctx: CanvasRenderingContext2D, phase: NestPhase, u: number, blowing: boolean, t: number) {
-  // (a stand-in until the painted nest loads, made to read as the same bird: one big grey harpy eaglet with a pale face, in a deep nest,
-  // so the eaglets never look like two different birds on two screens)
-  const chick = (dx: number, up: number, eyes: boolean, flap: number) => {
-    ctx.fillStyle = '#94a3b8';
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 2;
-    if (flap) {
-      for (const side of [-1, 1]) {
-        ctx.beginPath();
-        ctx.ellipse(dx + side * 18, -28, 15, 6, side * (0.5 + flap), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
-    }
-    ctx.beginPath();
-    ctx.ellipse(dx, -22, 17, 15, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    const hy = -30 - up * 18;
-    ctx.beginPath();
-    ctx.arc(dx + 4, hy, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    // the little crest
-    ctx.beginPath();
-    ctx.moveTo(dx, hy - 9);
-    ctx.lineTo(dx - 3, hy - 17);
-    ctx.lineTo(dx + 5, hy - 10);
-    ctx.fill();
-    ctx.fillStyle = '#334155';
-    ctx.beginPath();
-    ctx.moveTo(dx + 13, hy - 1);
-    ctx.lineTo(dx + 20, hy + 2);
-    ctx.lineTo(dx + 13, hy + 4);
-    ctx.fill();
-    if (eyes) {
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(dx + 7, hy - 2, 2.4, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      ctx.strokeStyle = '#475569';
-      ctx.beginPath();
-      ctx.moveTo(dx + 4, hy - 2);
-      ctx.lineTo(dx + 10, hy - 2);
-      ctx.stroke();
-    }
-  };
-  const flap = blowing ? 0.5 * Math.sin(t * 40) : 0;
-  const up1 = phase === 'look' ? 1 : phase === 'stir' ? Math.min(1, u * 3) : 0;
-  ctx.save();
-  ctx.translate(0, -26);
-  ctx.scale(1.5, 1.5);
-  chick(-4, up1, phase !== 'sleep', flap);
-  ctx.restore();
-  // the nest: a deep bowl of woven sticks in front of it
-  ctx.fillStyle = '#7c5a36';
-  ctx.beginPath();
-  ctx.ellipse(0, -30, 56, 30, 0, 0, Math.PI);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = '#4a3420';
-  ctx.lineWidth = 3;
-  for (let k = 0; k < 7; k++) {
-    ctx.beginPath();
-    ctx.moveTo(-50 + k * 14, -30 + (k % 2) * 8);
-    ctx.lineTo(-36 + k * 14, -6 - (k % 2) * 8);
-    ctx.stroke();
-  }
 }
 
 /**

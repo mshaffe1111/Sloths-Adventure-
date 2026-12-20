@@ -136,23 +136,15 @@ test('thorn vines on the clock: every vine does exactly what it did, the one tha
   assert.ok(n > 2_000_000, `${n} reads compared`);
 });
 
-// ───────────── the second round: nests, teapots, orchids, surging falls, Dot's gusts, river logs, lifts ─────────────
-import { NEST, nestAt, type Nest, type NestPhase } from './eaglet.ts';
+// ───────────── the second round: teapots, orchids, surging falls, Dot's gusts, river logs, lifts ─────────────
 import { ORCHID, orchidAt, potAt, type Orchid, type OrchidPhase, type PotPhase, type Teapot } from './w5Kit.ts';
 import { surgeFlow, type Waterfall } from './waterfalls.ts';
 import { GUST_WARN, gustState, type Gust } from './dotFlightStage.ts';
 import { driftCycle, driftProgress, driftX, type DriftInfo } from './river.ts';
 import { liftCycle, liftY, type LiftInfo } from './lift.ts';
 
-// ── frozen as of 347d50fa: eaglet.ts nestAt, w5Kit.ts potAt and orchidAt, waterfalls.ts surgeFlow, dotFlightStage.ts gustState,
+// ── frozen as of 347d50fa (the eaglets' nestAt retired with eaglet.ts, ENG-46A 12-17): w5Kit.ts potAt and orchidAt, waterfalls.ts surgeFlow, dotFlightStage.ts gustState,
 //    river.ts driftX and driftProgress, lift.ts liftY ──
-function oldNestAt(n: Nest, t: number): { phase: NestPhase; u: number } {
-  const c = (((t + n.offset) % n.every) + n.every) % n.every;
-  const sleep = n.every - NEST.stir - NEST.look;
-  if (c < sleep) return { phase: 'sleep', u: c / sleep };
-  if (c < sleep + NEST.stir) return { phase: 'stir', u: (c - sleep) / NEST.stir };
-  return { phase: 'look', u: (c - sleep - NEST.stir) / NEST.look };
-}
 function oldPotAt(p: Teapot, t: number): { phase: PotPhase; u: number } {
   const cyc = p.idle + p.warn + p.puff;
   const s = (((t + p.offset) % cyc) + cyc) % cyc;
@@ -207,27 +199,27 @@ function oldLiftY(l: LiftInfo, t: number): number {
   return l.top + (l.bottom - l.top) * ease((u - 2 * l.wait - ride) / ride);
 }
 
-test('eagle nests, teapots and orchids on the clock: each does exactly what it did', () => {
+test('teapots and orchids on the clock: each does exactly what it did', () => {
   const roll = rng(5404);
   const ts = moments(roll);
   let n = 0;
   const seen = new Set<string>();
-  for (let i = 0; i < 150; i++) {
-    const nest = { x: 0, y: 0, x0: -200, x1: 200, every: i ? len(roll, 4, 9) : 6, offset: i ? len(roll, 0, 9) : 0 } as Nest;
+  // (225 rolls: the 150 rolls of three pieces read over 2,000,000 times; two pieces need half as many again to keep that bar)
+  for (let i = 0; i < 225; i++) {
+    // (the draws the retired eagle nest took: the teapots and orchids are rolled as before)
+    if (i) { len(roll, 4, 9); len(roll, 0, 9); }
     const pot = { x: 0, y: 0, dir: 1, idle: len(roll, 1, 4), warn: len(roll, 0.4, 1.6), puff: len(roll, 0.4, 2), offset: len(roll, 0, 7) } as Teapot;
     const period = i % 3 ? 6 : len(roll, 4.5, 8);
     const orchid = { x: 0, y: 0, w: 120, period, open: Math.min(period - 2 * ORCHID.tell - 0.6, len(roll, ORCHID.minOpen, 4.2)), offset: len(roll, 0, 7) } as Orchid;
     for (const t of ts) {
-      const a = nestAt(nest, t);
       const b = potAt(pot, t);
       const c = orchidAt(orchid, t);
-      seen.add('nest ' + a.phase).add('pot ' + b.phase).add('orchid ' + c.phase);
-      n += same(a, oldNestAt(nest, t), () => `${JSON.stringify(nest)} at ${t}`);
+      seen.add('pot ' + b.phase).add('orchid ' + c.phase);
       n += same(b, oldPotAt(pot, t), () => `${JSON.stringify(pot)} at ${t}`);
       n += same(c, oldOrchidAt(orchid, t), () => `${JSON.stringify(orchid)} at ${t}`);
     }
   }
-  assert.equal(seen.size, 3 + 3 + 4, [...seen].join());
+  assert.equal(seen.size, 3 + 4, [...seen].join());
   assert.ok(n > 2_000_000, `${n} reads compared`);
 });
 

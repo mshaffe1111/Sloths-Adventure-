@@ -1,0 +1,9 @@
+# 4-6-adult-normal-upright-loff on f0ac9c610 (vite dev, the lead's pagebot.mjs, lessons off, fresh save)
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"upright","wall":163,"end":"shrine","g":147.9,"x":20065,"exitX":20100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:28 SCORE 3,800 BEST New! PETALS 24/24 FOES 0 HITS T"}
+EXIT 0
+ok         1700 -> x1764   lag    64 @   6.6s  teach  When she dives, jump into her wind and h
+ok         3100 -> x3164   lag    64 @  21.0s  teach  See the line in the mist? Get out of it!
+ok        16300 -> x16407  lag   107 @ 113.0s  teach  Let go early to drop out of her next div
+ok        18900 -> x18960  lag    60 @ 143.9s  Dot    She's gone. Okay. I can breathe again.
+ok        10200 -> x10252  lag    52 @  75.8s  Pokey  Dot's flying low. I pretend I haven't no
+BAR PASS

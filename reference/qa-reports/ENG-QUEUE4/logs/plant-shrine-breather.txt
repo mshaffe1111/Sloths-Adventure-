@@ -1,0 +1,106 @@
+# plant shrine-breather on 42c03de74 + test file of the head
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 375b1ff8e..827c5059d 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -8139,7 +8139,7 @@ export class GameEngine {
+     // (nor is a danger's lesson held back by the breather after a harmless one: the petals' lesson at 2.6 s held the gap's back for six
+     // seconds, past the first gap of 1-8 and 2-2's first river, QA 2026-10-28)
+     // (nor the goal's, the stage's last chance to be seen: GOAL_LESSONS. 1-1: the last flag's lesson's breather ran out at the shrine)
+-    if (!id || (quiet && id !== 'swing' && !GOAL_LESSONS.has(id) && !(this.lessonLast && HARMLESS_LESSONS.has(this.lessonLast) && !HARMLESS_LESSONS.has(id)))) return;
++    if (!id || (quiet && id !== 'swing' && !(this.lessonLast && HARMLESS_LESSONS.has(this.lessonLast) && !HARMLESS_LESSONS.has(id)))) return;
+     // only when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling on him (lessons.ts cardSafe).
+     // The swing's lesson may also come on the vine: a liana keeps swinging with no thumb, and a lesson that waited for him to land came
+     // only after his first let-go, when grabbing, pumping and letting go had all been needed already (QA, 1-6, 2026-10-26)
+diff --git a/src/game/queueThree.test.ts b/src/game/queueThree.test.ts
+index 91799cf54..9d98d907f 100644
+--- a/src/game/queueThree.test.ts
++++ b/src/game/queueThree.test.ts
+@@ -14,7 +14,7 @@ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+ import { RealPlay, withFixtureConfig } from './realPlay.ts';
+ import { engineGuideLine } from './dotLines.ts';
+-import { FADE_K, GuideQueue, readMs, TIPS_GAP_MS as TIPS_GAP, type GuideLine } from './dotGuide.ts';
++import { FADE_K, GUIDE, GuideQueue, readMs, TIPS_GAP_MS as TIPS_GAP, type GuideLine } from './dotGuide.ts';
+ import { DotSay } from './dotSay.ts';
+ import { forgetSent } from './tipMemory.ts';
+ import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from './lessons.ts';
+@@ -150,13 +150,15 @@ function shrineRow(flagBack: number, width = 6000): DirectLayout {
+   return l;
+ }
+ 
+-test('4a. the goal line: a flag just before the shrine does not keep "Reach the shrine" from being SEEN before the shrine (fresh save)', () => {
+-  // (1-1's end on the page: the flag lesson at the last flag starts the lessons' 6 s breather, and he is at the shrine inside it)
+-  for (const speed of [180, 300]) {
+-    const l = shrineRow(1500);
+-    const said = play(l, l.exit.x, { speed, hold: 3 });
++test('4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)', () => {
++  // (1-1's end on the page: the flag lesson at the last flag starts the lessons' 6 s breather, and he is at the shrine inside it; with the
++  //  flag further back nothing is up as the shrine comes on screen, and Tips' gap since the flag's line held it)
++  for (const c of [{ back: 1500, speed: 180 }, { back: 1500, speed: 300 }, { back: 2500, speed: 180 }]) {
++    const l = shrineRow(c.back);
++    const said = play(l, l.exit.x, { speed: c.speed, hold: 3 });
+     const at = said.find((s) => s.text === SHRINE);
+-    assert.ok(at && at.x < l.exit.x - 40, `speed ${speed}: the goal line came at x ${at?.x}, the shrine at ${l.exit.x}: ${trace(said)}`);
++    const seenBy = l.exit.x - (GUIDE.minShowMs / 1000) * c.speed;
++    assert.ok(at && at.x <= seenBy, `flag ${c.back} back, speed ${c.speed}: the goal line came at x ${at?.x}; up its minimum time before the shrine (${l.exit.x}) needs x <= ${Math.round(seenBy)}: ${trace(said)}`);
+   }
+ });
+ 
+TAP version 13
+# Subtest: 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+ok 1 - 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+  ---
+  duration_ms: 84.178738
+  type: 'test'
+  ...
+# Subtest: 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+ok 2 - 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+  ---
+  duration_ms: 23.610521
+  type: 'test'
+  ...
+# Subtest: 4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)
+not ok 3 - 4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)
+  ---
+  duration_ms: 50.352691
+  type: 'test'
+  location: '/tmp/claude-0/s/184423460657/scratchpad/wt-plant/src/game/queueThree.test.ts:153:1'
+  failureType: 'testCodeFailure'
+  error: 'flag 1500 back, speed 300: the goal line came at x 5800; up its minimum time before the shrine (5800) needs x <= 5350: 13.8s x4300 A flag! Fall, and you start again here. | 20s x5800 Reach the shrine to finish the stage.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/184423460657/scratchpad/wt-plant/src/game/queueThree.test.ts:161:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
+ok 4 - 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
+  ---
+  duration_ms: 5.151925
+  type: 'test'
+  ...
+# Subtest: 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
+ok 5 - 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
+  ---
+  duration_ms: 4.514689
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1217.497377
+EXIT 1

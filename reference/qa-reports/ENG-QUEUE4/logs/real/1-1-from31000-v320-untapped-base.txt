@@ -1,0 +1,7 @@
+# on 217e7ea6a 18:19
+# 1-1 last stretch from x31000 at 320 px/s, untapped, Tips, fresh save; shrine at x34084; camera view 960 px wide; flags at x3999 x6544 x10524 x14389 x18004 x18908 x22751 x25504 x27445 x29425 x31405 x33385
+  LESSON fruit sent at x31832 t 2.6s (its thing x-)
+  LESSON gap sent at x32600 t 5.0s (its thing x32904)
+  SAID 2.5s x31800 [4533 ms] Up the bank! Step to step
+# GOAL LINE: NEVER SHOWN
+EXIT 0

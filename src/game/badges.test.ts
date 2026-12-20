@@ -5,8 +5,8 @@ import {
   type EvalContext, type LevelRecord, type StageStats,
 } from './badges.ts';
 import { parseBadgeStore } from './badgeStore.ts';
-import { FINDS } from './finds.ts';
 import { ROAD_STAGES } from './journalMet.ts';
+import { FINDS } from './finds.ts';
 import { WORLDS_DATA } from './worldsData.ts';
 import { EMBLEM_FRAMES, MEDALLION_FRAMES, MEDAL_ATLAS_SIZE } from './medalAtlasData.ts';
 
@@ -182,7 +182,10 @@ test('naturalist needs all 19 journal creatures: the 11 predators and the 8 met 
   assert.ok(has({ store: s, ...base }, 'naturalist'));
   // a save from before the change: its road stages were cleared, but nothing put the road cards in the store; they count from the clears
   const old = recordStage(emptyStore(), stage({ seen: predators }));
-  const cleared: LevelRecord[] = ['2-9', '3-1', '4-5', '4-6', '5-2', '5-4', '5-M'].map((id) => ({ id, worldIndex: +id[0], miniIndex: 0, completed: true, stars: 1 }));
+  // (the capuchins' stage found by what holds them, journalMet.ts ROAD_STAGES: 4-5 held them until it went direct, DIRECT-45 12-17)
+  const capuchinStage = ROAD_STAGES.capuchin[0];
+  if (!capuchinStage) throw new Error('no stage holds the capuchins');
+  const cleared: LevelRecord[] = ['2-9', '3-1', capuchinStage, '4-6', '5-2', '5-4', '5-M'].map((id) => ({ id, worldIndex: +id[0], miniIndex: 0, completed: true, stars: 1 }));
   assert.ok(has({ store: old, ...base, levels: [...none, ...cleared] }, 'naturalist'));
   // and a medal already won for the eleven predators stays won (its id is the same)
   assert.ok(has({ store: { ...emptyStore(), earned: { naturalist: 1 } }, ...base }, 'naturalist'));

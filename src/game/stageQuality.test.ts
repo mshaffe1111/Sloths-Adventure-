@@ -48,7 +48,6 @@ function stage(l: (typeof levels)[number], variant: number | null): GeneratedSta
  */
 const FORK_POP_0107 = ['2-8', '3-5', '3-6', '3-7', '3-8', '3-9', '4-2', '4-4', '4-5', '4-7', '4-8', '4-9', '5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '8-4',
   '9-1', '9-3', '9-4', '9-5', '9-6', '9-8', '9-9', '10-1', '10-3', '10-6', '10-7', '10-9'];
-const forkPop = FORK_POP_0107.map((id) => horizontal.find((l) => l.id === id)!);
 /**
  * THE ROWS THAT CHANGED GOING DIRECT, AS THEY WERE AT 0.10.7 (ENG-TESTS, the lead 12-11): copied from main bdd0b7720
  * src/game/stagePlan.ts:100-102 (World 3's rows 6-8). Going direct, 3-6 dropped its count to 2, 3-7 became a sprint ('The Hidden Door')
@@ -59,7 +58,17 @@ const ROWS_0107: Record<string, StageSpec> = {
   '3-6': { type: 'relic_hunt', name: "Grandma's Things", desc: "Dot hid Grandma's things in the ferns. Find {n} of them.", goal: 5 },
   '3-7': { type: 'relic_hunt', name: 'Which Fern?', desc: 'All ferns look alike. Find {n} more of Grandma\'s things.', goal: 6 },
   '3-8': { type: 'vine_runner', name: 'Thorn Vine Swing', desc: 'Swing past the thorn vines without touching the thorns.', goal: undefined },
+  // (DIRECT-45, 12-17: 4-5 went direct as an ascent ('Together'); at 0.10.7 it was this stealth row, main bdd0b7720 stagePlan.ts World 4 row 5)
+  '4-5': { type: 'stealth', name: "The Sovereign's Dive", desc: 'The Sky Sovereign is hunting. Stay under cover.', goal: undefined },
 };
+// (an id whose row changed type going direct (4-5: a stealth stage then, an ascent now) is found among every stage, and built from its
+//  0.10.7 row below (ROWS_0107); a missing id throws)
+const forkPop = FORK_POP_0107.map((id) => {
+  const l = (ROWS_0107[id] ? levels : horizontal).find((q) => q.id === id);
+  if (!l) throw new Error(`the fork population's ${id} is no stage`);
+  return l;
+});
+
 function oldStage(l: (typeof levels)[number], variant: number | null): GeneratedStage {
   const direct = DIRECT_LEVELS as Record<string, (typeof DIRECT_LEVELS)[string]>;
   const own = direct[l.id];
@@ -174,17 +183,15 @@ test('the stages AS PLAYED grow from about two and a quarter minutes in World 1 
   assert.ok(m1 >= 135, `World 1 median ${m1.toFixed(0)} s`);
   assert.ok(m10 >= 215 && m10 <= 255, `World 10 median ${m10.toFixed(0)} s`);
   assert.ok(m1 <= m10, `World 1 median ${m1.toFixed(0)} s is past World 10's ${m10.toFixed(0)} s`);
-  assert.deepEqual(growthBreaks(worlds, (line) => console.log(`${line} (as played)`)), []);
+  // (RETIRED 12-19, Matt's ruling 1:08 PM ET via the lead: "ship 4-5 and 4-6 as they are"; the line "each world plays longer than the
+  //  last" (growthBreaks on the stages as played, the lead's own from November, never Matt's) is dropped: with 4-5 and 4-6 World 4's
+  //  median as played is 148 s against World 3's 173 s. Every other line here and the 2-minute floor stand as they were; REL-45)
   for (const q of worlds[9]) assert.ok(q.t <= 300, `${q.id} runs past five minutes`);
 });
 
-test('the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)', () => {
-  const worlds = playedWorlds();
-  const m3 = median(worlds[2].map((q) => q.t));
-  const w4 = (under: number) => worlds.map((w, i) => (i === 3 ? w.map((q) => ({ ...q, t: Math.min(q.t, m3 - under) })) : w));
-  assert.deepEqual(growthBreaks(w4(7)), ['World 4 is shorter than World 3'], 'World 4 shortened to 7 s under World 3, read as played');
-  assert.deepEqual(growthBreaks(w4(6)), [], 'six seconds under: inside the line');
-});
+// (RETIRED 12-19 with the line it planted, Matt's ruling 1:08 PM ET: 'the growth check on the played stages fails a played World 4
+//  shortened in the read' proved the as-played growth line above on the real stages; that line is dropped, so is its plant. growthBreaks
+//  and its own rows below stand as they were; REL-45)
 
 test('two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)', () => {
   const T = (gen2: boolean, ts: number[]): Timed[] => ts.map((t) => ({ gen2, t }));

@@ -1,0 +1,30 @@
+4-2 normal chime 0: pole x 5950, lane 5990..7280 from the left, near edge 5990, first rings at x 5250 (740 px before the edge, needs 399: ok), enters at x 5990
+4-2 normal chime 1: pole x 8950, lane 8990..10270 from the left, near edge 8990, first rings at x 8250 (740 px before the edge, needs 399: ok), enters at x 8990
+4-2 normal chime 2: pole x 12050, lane 12090..13380 from the left, near edge 12090, first rings at x 11350 (740 px before the edge, needs 399: ok), enters at x 12090
+4-2 normal chime 3: pole x 11730, lane 10870..11690 from the left, near edge 10870, first rings at x 10170 (700 px before the edge, needs 399: ok), enters at x 10870
+4-2 normal chime 4: pole x 5630, lane 4770..5590 from the left, near edge 4770, first rings at x 4070 (700 px before the edge, needs 399: ok), enters at x 4770
+4-2 normal chime 5: pole x 5440, lane 5480..6300 from the left, near edge 5480, first rings at x 4740 (740 px before the edge, needs 399: ok), enters at x 5480
+4-2 normal chime 6: pole x 11320, lane 11360..12180 from the left, near edge 11360, first rings at x 10620 (740 px before the edge, needs 399: ok), enters at x 11360
+4-2 normal chime 7: pole x 13440, lane 13480..14980 from the left, near edge 13480, first rings at x 12740 (740 px before the edge, needs 399: ok), enters at x 13480
+4-3 normal chime 0: pole x 2440, lane 2500..3200 from the left, near edge 2500, first rings at x 1740 (760 px before the edge, needs 399: ok), enters at x 2500
+4-3 normal chime 1: pole x 20160, lane 19500..20100 from the left, near edge 19500, first rings at x 18800 (700 px before the edge, needs 399: ok), enters at x 19500
+4-4 normal chime 0: pole x 4840, lane 4740..5680 from the left, near edge 4740, first rings at x 4040 (700 px before the edge, needs 399: ok), enters at x 4740
+4-4 normal chime 1: pole x 9650, lane 9240..9750 from the left, near edge 9240, first rings at x 8540 (700 px before the edge, needs 399: ok), enters at x 9240
+4-4 normal chime 2: pole x 12770, lane 13150..13660 from the left, near edge 13150, first rings at x 12070 (1080 px before the edge, needs 399: ok), enters at x 13150
+4-4 normal chime 3: pole x 19440, lane 19340..19680 from the left, near edge 19340, first rings at x 18640 (700 px before the edge, needs 399: ok), enters at x 19340
+4-2 easy   chime 0: pole x 5950, lane 5990..7280 from the left, near edge 5990, first rings at x 5250 (740 px before the edge, needs 399: ok), enters at x 5990
+4-2 easy   chime 1: pole x 8950, lane 8990..10270 from the left, near edge 8990, first rings at x 8250 (740 px before the edge, needs 399: ok), enters at x 8990
+4-2 easy   chime 2: pole x 12050, lane 12090..13380 from the left, near edge 12090, first rings at x 11350 (740 px before the edge, needs 399: ok), enters at x 12090
+4-2 easy   chime 3: pole x 11730, lane 10910..11690 from the left, near edge 10910, first rings at x 10210 (700 px before the edge, needs 399: ok), enters at x 10910
+4-2 easy   chime 4: pole x 5630, lane 4810..5590 from the left, near edge 4810, first rings at x 4110 (700 px before the edge, needs 399: ok), enters at x 4810
+4-2 easy   chime 5: pole x 5440, lane 5480..6260 from the left, near edge 5480, first rings at x 4740 (740 px before the edge, needs 399: ok), enters at x 5480
+4-2 easy   chime 6: pole x 11320, lane 11360..12140 from the left, near edge 11360, first rings at x 10620 (740 px before the edge, needs 399: ok), enters at x 11360
+4-2 easy   chime 7: pole x 13440, lane 13480..14980 from the left, near edge 13480, first rings at x 12740 (740 px before the edge, needs 399: ok), enters at x 13480
+4-3 easy   chime 0: pole x 2440, lane 2500..3200 from the left, near edge 2500, first rings at x 1740 (760 px before the edge, needs 399: ok), enters at x 2500
+4-3 easy   chime 1: pole x 20160, lane 19500..20100 from the left, near edge 19500, first rings at x 18800 (700 px before the edge, needs 399: ok), enters at x 19500
+4-4 easy   chime 0: pole x 4840, lane 4740..5680 from the left, near edge 4740, first rings at x 4040 (700 px before the edge, needs 399: ok), enters at x 4740
+4-4 easy   chime 1: pole x 9640, lane 9240..9740 from the left, near edge 9240, first rings at x 8540 (700 px before the edge, needs 399: ok), enters at x 9240
+4-4 easy   chime 2: pole x 12760, lane 13140..13640 from the left, near edge 13140, first rings at x 12060 (1080 px before the edge, needs 399: ok), enters at x 13140
+4-4 easy   chime 3: pole x 19420, lane 19320..19660 from the left, near edge 19320, first rings at x 18620 (700 px before the edge, needs 399: ok), enters at x 19320
+# chimes 28 in-time 28 late 0 never 0
+EXIT 0

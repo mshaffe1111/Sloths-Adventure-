@@ -16,7 +16,7 @@ import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone
 import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
-import { emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
+import { dotAwayFromGuide, emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
 import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
   aheadRect,
@@ -724,6 +724,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     let flip = 0;
     let wings = false;
     let dotOn = false;
+    let dotCut = false;
     let bubIn = false;
     let bubOut = false;
     let bubSlow = false;
@@ -858,8 +859,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const safe = safeNow();
       const target = l.at ? { x: l.at.x, y: l.at.y, r: 30 } : findTarget(l.topic, v);
       const p: Plan = { mode: 'hover', wx: 0, wy: 0, sx: 0, sy: 0, target, topic: l.topic, bub: null, bubDx: 0, bubDy: 0, placedAt: run.clock };
-      if (v.flight) {
+      if (dotAwayFromGuide(v)) {
         // Dot's own flight: she is the one flying, so her line sits in the band under the top HUD, with no ring
+        // (and Dot out in the stage itself, World 4's nets: she is at the knot, so no second Dot by him: GuideView.dotOut)
         p.mode = 'pokey';
         p.target = null;
         p.sx = v.cssW / 2;
@@ -1224,6 +1226,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
         if (run.state !== 'flying' || !cur || v.light!.fly) run.state = 'there';
       }
+      // (Dot out in the stage itself, World 4's knots and nets: the guide draws no Dot of its own, sprite or painting, whatever line is up,
+      //  and a line up with her placed by him is placed again in the top band, as one begun while she is out is (planFor). ENG-45A B: a
+      //  knot's teach begins the frame he reaches the spot, while she is still by him, and stayed placed there: two Dots while she flew up
+      //  and picked it. Her flight stage plans every line in the band from its start: unchanged)
+      const away = !!v.dotOut;
+      if (away && cur && run.plan && run.plan.mode !== 'pokey') startLine(cur);
       const p = run.plan;
       // (she stays on her perch a little longer when another line is waiting: not away and back again, DOT-17)
       if (!lit && !cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
@@ -1232,10 +1240,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.fromX = run.dsx;
         run.fromY = run.dsy - (p?.mode === 'perch' && frame ? frame.h / 2 : 0);
       }
-      const vis = run.state !== 'away';
+      const vis = run.state !== 'away' && !away;
       // perched, with her painted poses loaded: the posed painting stands in for the sprite
-      const perched = run.state === 'there' && p?.mode === 'perch' && perchArtReady();
+      const perched = run.state === 'there' && p?.mode === 'perch' && perchArtReady() && !away;
       // (she holds his claw: the stage draws her at his paw, pieces/clawPiece.ts; here no second Dot)
+      dotCut = toggle(dotRef.current, 'cut', away, dotCut);
       dotOn = toggle(dotRef.current, 'on', vis && !perched && !v.light?.held, dotOn);
       if (run.state === 'flying' && p) {
         const u = Math.min(1, (now - run.flyT0) / FLY_MS);

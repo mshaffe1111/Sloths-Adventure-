@@ -16,6 +16,7 @@
  *   collecting handling time for relics and cages
  * For a vertical stage (an ascent) it is the sum of the time of every step of the climb that the generator recorded.
  *   giants     over a walking giant's stretch (gait.ts) the walk is never quicker than the giant's own script lets him by (gaitTime.ts)
+ *   nets       a climb on a net at his speeds on one (net.ts NET), and his wait at each of Dot's knots (w4Kit.ts DotKnot): netSeconds, knotSeconds
  * Deaths and retries are not modelled: they only add time, so these are clean-run numbers.
  *
  * Three players are modelled: `typical` (takes the safe lane of every fork), `fast` (quick hands, takes the quickest lane), `slow`.
@@ -26,8 +27,13 @@ import { validateStage, type CheckGraph } from './levelCheck.ts';
 import { JUMP_RISE, PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
+import { GLIDE } from './glide.ts';
+import { diveSeconds, diveWaitSeconds } from './diveTime.ts';
 import { stretchLen } from './gait.ts';
 import { PATIENCE, type PatienceSpot } from './patience.ts';
+import { NET, netJoins } from './net.ts';
+import { DOT_HELP, DOT_HELP_EASY, type DotKnot } from './w4Kit.ts';
+import { SLIT, SLIT_EASY } from './w4Net.ts';
 
 export interface ModelParams {
   name: 'fast' | 'typical' | 'slow';
@@ -38,6 +44,8 @@ export interface ModelParams {
   fightFlier: number;
   /** which lane of a fork the player takes: the safe (low) one, or whichever is quicker */
   lanes: 'safe' | 'quick';
+  /** the Easy setting: Dot picks a knot faster and a slit opens sooner (knotSeconds); unset is Normal */
+  easy?: boolean;
 }
 
 export const MODEL_TYPICAL: ModelParams = { name: 'typical', alpha: 0.65, fightGround: 3.0, fightFlier: 2.0, lanes: 'safe' };
@@ -174,7 +182,9 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   if (stage.config.objectiveType === 'ascent' && towerWalk === undefined) {
     if (!played) return modelAscent(stage, P);
     const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
-    const wait = patienceSeconds(stage, played.through);
+    // (his wait at the patience spots on the route (4-3), at Dot's knots (4-5) and at her dives (4-6): each its own term, 0 where the
+    //  stage has none)
+    const wait = patienceSeconds(stage, played.through) + playedKnotSeconds(stage, P) + playedDiveSeconds(stage, P);
     return { total: played.seconds + wait + fight, walk: played.seconds, special: wait, zone: 0, fight, collect: 0, forks: [] };
   }
   const v = walkSpeed(P);
@@ -219,6 +229,7 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   }
   special += (stage.rivers ?? []).length * TIME.riverExtra;
   special += patienceSeconds(stage, played?.through);
+  special += playedKnotSeconds(stage, P);
 
   let zone = 0;
   for (const z of stage.zones ?? []) {
@@ -236,6 +247,8 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
 
   // (a bead room's ledges and cradles: TIME.beadPiece each, the typical player's, scaled by speed as climbs are)
   special += beadRoomSeconds(stage, P);
+  // (her dives: each ride's rise and a great dive's forced wait, diveTime.ts; read alike in every branch, as Dot's knots are)
+  special += playedDiveSeconds(stage, P);
 
   let collect = 0;
   for (const c of stage.collectibles) {
@@ -274,9 +287,46 @@ function modelAscent(stage: GeneratedStage, P: ModelParams): TimeBreakdown {
     else if (s.kind === 'cross') t += s.w / v;
   }
   const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
-  const wait = patienceSeconds(stage);
+  const wait = patienceSeconds(stage) + playedKnotSeconds(stage, P);
   return { total: t + wait + fight, walk: t, special: wait, zone: 0, fight, collect: 0, forks: [] };
 }
+
+// ───────────────────────────── nets and Dot's knots: the one place their time is reckoned ─────────────────────────────
+
+/**
+ * A climb on a net from the ledge he takes it from to the ledge he leaves it onto (levelCheck.ts 3c, net.ts netJoins), at his speeds on one
+ * (net.ts NET: up 110, down 130, across 90 px/s). He moves both ways at once on a diagonal (net.ts stepNet), so the longer of the two
+ * counts, plus the grab and the vault (a climb's overhead, TIME.ascent) and half the landing walked, as every step of a route is
+ */
+export function netSeconds(from: Pick<Platform, 'x' | 'y' | 'width'>, to: Pick<Platform, 'x' | 'y' | 'width'>, P: ModelParams): number {
+  const rise = from.y - to.y;
+  const upDown = rise >= 0 ? rise / NET.up : -rise / NET.down;
+  const across = Math.max(0, to.x - (from.x + from.width), from.x - (to.x + to.width)) / NET.side;
+  return Math.max(upDown, across) + TIME.ascent.climbOverhead * (MODEL_TYPICAL.alpha / P.alpha) + (0.5 * to.width) / walkSpeed(P);
+}
+
+/**
+ * His wait at Dot's knots (w4Kit.ts DotKnot), from the pieces' own times (DOT_HELP, w4Net.ts SLIT; Easy's DOT_HELP_EASY and SLIT_EASY): at
+ * each, he keeps still for her to ask (or holds a slit open and she slips through it, a far knot: DotKnot.from), she flies up and picks it;
+ * a snag (DotKnot.snag) catches her and he keeps still beside her until she is free. A timed trip turned back is a mistake, not modelled
+ * (as deaths are not)
+ */
+export function knotSeconds(knots: readonly DotKnot[], easy = false): number {
+  const T = easy ? DOT_HELP_EASY : DOT_HELP;
+  const S = easy ? SLIT_EASY : SLIT;
+  let t = 0;
+  for (const k of knots) t += (k.from ? S.hold + S.through : T.ask) + T.fly + T.pick + (k.snag ? T.free : 0);
+  return t;
+}
+
+/** the stage's knots (World 4: protoStage.ts W4Extras, direct/netLay.ts withNets) */
+const knotsOf = (stage: GeneratedStage): readonly DotKnot[] => (stage as { proto?: { w4?: { knots?: DotKnot[] } } }).proto?.w4?.knots ?? [];
+
+/**
+ * His wait at a stage's own knots, in the setting P plays (P.easy): the one place every time model takes it from (modelStage's every
+ * branch, and climbTime.ts modelPlayed, which held none until ENG-45B: a laid climb with knots read 24 s short of the model on 4-5)
+ */
+export const playedKnotSeconds = (stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number => knotSeconds(knotsOf(stage), P.easy);
 
 /** all three players at once */
 export function modelAll(stage: GeneratedStage) {
@@ -332,6 +382,17 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
     const rise = p.y - q.y;
     return (rise > JUMP_RISE ? A.hop2 * k : rise > 0 ? A.hop * k : 0.5 * k) + (gapX(p, q) + 0.5 * q.width) / v;
   };
+  // (a link only a net makes, levelCheck.ts 3c: one the same stage with no nets does not have. It is climbed, netSeconds; a link a jump
+  //  makes too stays a hop)
+  const nets = stage.nets ?? [];
+  let byNet: (a: string, b: string) => boolean = () => false;
+  if (nets.length) {
+    let g0: CheckGraph | null = null;
+    validateStage({ ...stage, nets: [] }, { inspect: (x) => { g0 = x; }, rooms: false, slots: false });
+    const jumps = (g0 as CheckGraph | null)?.adj;
+    const climbs = new Set(netJoins(nets, graph.plats).map(([a, b]) => `${graph.key(a)}>${graph.key(b)}`));
+    byNet = (a, b) => climbs.has(`${a}>${b}`) && !jumps?.get(a)?.has(b);
+  }
   const dist = new Map<string, number>([[graph.key(start), 0]]);
   /** how each piece was reached: the piece before it, and the vine on the way (if any) */
   const prev = new Map<string, { from: string; vine?: number }>();
@@ -353,7 +414,20 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
     };
     for (const n of graph.adj.get(at) ?? []) {
       const q = byKey.get(n);
-      if (q) { relax(n, hop(p, q)); continue; }
+      if (q) { relax(n, byNet(at, n) ? netSeconds(p, q, P) : hop(p, q)); continue; }
+      // (her wake (node u<i>: the level check's drafts are the stage's own updrafts, in order, and direct/lay.ts lays her wakes among
+      //  them): glide in, rise to its top with the open leaf, drift out onto the next piece. Without it a laid climb of rides, 4-6, had no
+      //  route at all (NaN); ENG-46A fault job F2. World 4's warm air is not routed here, as before: routed, 4-2's loop read 258 s against
+      //  its bots' 144-196 s, so it keeps its own reading until a job times it truly)
+      const u = /^u\d+$/.test(n) ? stage.updrafts?.[Number(n.slice(1))] : undefined;
+      if (u && !(stage.dives ?? []).some((d) => d.wake.x0 === u.x0 && d.wake.x1 === u.x1 && d.wake.top === u.top && d.wake.bottom === u.bottom)) continue;
+      if (u) {
+        for (const m of graph.adj.get(n) ?? []) {
+          const r = byKey.get(m);
+          if (r) relax(m, (gapX(p, r) + 0.5 * r.width) / v + Math.max(0, Math.min(p.y, u.bottom) - u.top) / GLIDE.liftMax);
+        }
+        continue;
+      }
       const vn = vines.get(n);
       if (!vn) continue;
       // (a vine: walk to it, climb from where he grabs it to the piece he leaves it for, or swing across)
@@ -413,3 +487,12 @@ export function patienceOnWay(s: PatienceSpot, through?: ReadonlySet<number> | n
 
 /** the stage's patience spots (World 4: protoStage.ts, direct/lay.ts PatienceRow) */
 const spotsOf = (stage: GeneratedStage): readonly PatienceSpot[] => (stage as { proto?: { w4?: { patience?: PatienceSpot[] } } }).proto?.w4?.patience ?? [];
+
+/**
+ * His time at her dives (dive.ts: World 4's rides), in the setting the stage was built for (its rows carry Easy's longer clock): every
+ * ride's rise and a great dive's forced wait, diveTime.ts diveSeconds, and his mean wait at a ride on her cycle for a usable blow,
+ * diveWaitSeconds (ENG-46E: a separate wait, never the rise again). The one place every time model takes it from (modelStage's played
+ * and run branches, climbTime.ts modelPlayed), as playedKnotSeconds is for Dot's knots (ENG-45B). ENG-46A fault job C, 12-17
+ */
+export const playedDiveSeconds = (stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number =>
+  diveSeconds(stage.dives ?? [], walkSpeed(P)) + diveWaitSeconds(stage.dives ?? []);

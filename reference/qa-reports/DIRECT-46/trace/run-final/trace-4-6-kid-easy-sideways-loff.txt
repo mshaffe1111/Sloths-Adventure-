@@ -1,0 +1,9 @@
+# 4-6-kid-easy-sideways-loff on f0ac9c610 (vite dev, the lead's pagebot.mjs, lessons off, fresh save)
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"sideways","wall":145,"end":"shrine","g":130.4,"x":20069,"exitX":20100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Easy NEW MEDALS Flawless! TIME 2:10 SCORE 3,800 BEST New! PETALS 24/24 FOES 0 HITS TAKEN 0 Meeca's trail: Old Orders The nes"}
+EXIT 0
+ok         1700 -> x1783   lag    83 @   7.4s  teach  When she dives, jump into her wind and h
+ok         3100 -> x3121   lag    21 @  13.5s  teach  See the line in the mist? Get out of it!
+ok        16300 -> x16332  lag    32 @  96.9s  teach  Let go early to drop out of her next div
+ok        18900 -> x19019  lag   119 @ 126.4s  Dot    She's gone. Okay. I can breathe again.
+ok        10200 -> x10340  lag   140 @  55.1s  Pokey  Dot's flying low. I pretend I haven't no
+BAR PASS

@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider
+ok 1 - the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider
+  ---
+  duration_ms: 0.876121
+  type: 'test'
+  ...
+# Subtest: normal: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+ok 2 - normal: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  ---
+  duration_ms: 40.781446
+  type: 'test'
+  ...
+# normal: the far knot freed 4.13 s after he stopped at the slit
+# Subtest: normal: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+ok 3 - normal: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+  ---
+  duration_ms: 9.246779
+  type: 'test'
+  ...
+# Subtest: easy: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+ok 4 - easy: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  ---
+  duration_ms: 5.886038
+  type: 'test'
+  ...
+# easy: the far knot freed 2.80 s after he stopped at the slit
+# Subtest: easy: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+ok 5 - easy: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+  ---
+  duration_ms: 10.719374
+  type: 'test'
+  ...
+# Subtest: normal: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-15, no new pose)
+not ok 6 - normal: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-15, no new pose)
+  ---
+  duration_ms: 8.62809
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:90:3'
+  failureType: 'testCodeFailure'
+  error: "his body clear of the slit's middle (-39 px)"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:106:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:23:70)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:23:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:91:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# normal: 25 frames slipping through; clearance between his body and the slit's middle: -39 px
+# Subtest: easy: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-15, no new pose)
+not ok 7 - easy: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-15, no new pose)
+  ---
+  duration_ms: 5.061165
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:90:3'
+  failureType: 'testCodeFailure'
+  error: "his body clear of the slit's middle (-39 px)"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:106:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:23:70)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:23:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:91:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# easy: 25 frames slipping through; clearance between his body and the slit's middle: -39 px
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1016.003885
+EXIT 1

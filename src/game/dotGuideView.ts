@@ -111,6 +111,9 @@ export interface GuideView {
   reveal: boolean;
   /** Dot's own flight stage (she is the player: no perch, no ring, and Pokey's state means nothing) */
   flight: boolean;
+  /** Dot is out in the stage itself (World 4: by him asking for a knot, flying to it, picking it, caught, slipping through a slit, scouting a hold;
+   *  w4Play.ts dotOut): her line is said from there, with no second Dot by him (DotGuide.tsx, as in her flight stage) */
+  dotOut?: boolean;
   /** 7-4's slide (w7SlideRun.ts): the view is behind Pokey's back, and no story aside covers the flume ahead */
   slide?: boolean;
   /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice) */
@@ -218,3 +221,8 @@ export function emptyGuideView(): GuideView {
 /** world to screen (css px) */
 export const toScreenX = (v: GuideView, x: number) => (x - v.camX) * v.zoom;
 export const toScreenY = (v: GuideView, y: number) => (y - v.camY) * v.zoom;
+
+/** Is Dot away from the guide's place by him: flying her own stage (GuideView.flight), or out in the stage itself (World 4's nets and knots,
+ *  GuideView.dotOut)? A line begun then is said from the band under the top HUD with no Dot by him (DotGuide.tsx planFor); while she is
+ *  out in the stage the guide draws no Dot of its own at all, card or not (DotGuide.tsx, ENG-45A B) */
+export const dotAwayFromGuide = (v: Pick<GuideView, 'flight' | 'dotOut'>): boolean => !!(v.flight || v.dotOut);

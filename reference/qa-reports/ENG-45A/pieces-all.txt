@@ -1,0 +1,311 @@
+TAP version 13
+# Subtest: held anywhere in its box by his hands, his feet never under its bottom; not in a hole, not tied up
+ok 1 - held anywhere in its box by his hands, his feet never under its bottom; not in a hole, not tied up
+  ---
+  duration_ms: 0.515382
+  type: 'test'
+  ...
+# Subtest: up, down and across at the net speeds, slow beside a trunk; stopped, he stays
+ok 2 - up, down and across at the net speeds, slow beside a trunk; stopped, he stays
+  ---
+  duration_ms: 0.622033
+  type: 'test'
+  ...
+# Subtest: never past its edges: at the top, the bottom and the sides it says so and holds him there
+ok 3 - never past its edges: at the top, the bottom and the sides it says so and holds him there
+  ---
+  duration_ms: 0.095354
+  type: 'test'
+  ...
+# Subtest: a hole stops his hands at its edge, the other way goes on
+ok 4 - a hole stops his hands at its edge, the other way goes on
+  ---
+  duration_ms: 0.137439
+  type: 'test'
+  ...
+# Subtest: a grab inside it, or just past a side, takes it; one far off, or a tied-up net, does not
+ok 5 - a grab inside it, or just past a side, takes it; one far off, or a tied-up net, does not
+  ---
+  duration_ms: 0.107314
+  type: 'test'
+  ...
+# Subtest: holding still is counted only while he does not move on it
+ok 6 - holding still is counted only while he does not move on it
+  ---
+  duration_ms: 0.084741
+  type: 'test'
+  ...
+# Subtest: up at the top vaults onto a ledge beside it, not one far off or too high
+ok 7 - up at the top vaults onto a ledge beside it, not one far off or too high
+  ---
+  duration_ms: 0.14163
+  type: 'test'
+  ...
+# Subtest: normal: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still, and she is out
+ok 8 - normal: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still, and she is out
+  ---
+  duration_ms: 36.524383
+  type: 'test'
+  ...
+# normal: caught after 2.6 s; climbed to her in 3.7 s; out after 1.90 s of keeping still (free 1.8 s)
+# Subtest: normal: beside her but moving, she is not freed (only keeping still frees her)
+ok 9 - normal: beside her but moving, she is not freed (only keeping still frees her)
+  ---
+  duration_ms: 7.209707
+  type: 'test'
+  ...
+# Subtest: easy: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still, and she is out
+ok 10 - easy: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still, and she is out
+  ---
+  duration_ms: 11.422746
+  type: 'test'
+  ...
+# easy: caught after 1.7 s; climbed to her in 3.7 s; out after 1.13 s of keeping still (free 1 s)
+# Subtest: easy: beside her but moving, she is not freed (only keeping still frees her)
+ok 11 - easy: beside her but moving, she is not freed (only keeping still frees her)
+  ---
+  duration_ms: 6.99412
+  type: 'test'
+  ...
+# Subtest: normal: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+ok 12 - normal: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+  ---
+  duration_ms: 40.22417
+  type: 'test'
+  ...
+# normal: Dot freed the knot after 2.73 s of hanging still
+# Subtest: normal: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+ok 13 - normal: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+  ---
+  duration_ms: 7.686191
+  type: 'test'
+  ...
+# Subtest: easy: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+ok 14 - easy: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+  ---
+  duration_ms: 12.554016
+  type: 'test'
+  ...
+# easy: Dot freed the knot after 1.83 s of hanging still
+# Subtest: easy: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+ok 15 - easy: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+  ---
+  duration_ms: 11.069814
+  type: 'test'
+  ...
+# Subtest: Easy: she picks faster than on Normal (DOT_HELP_EASY)
+ok 16 - Easy: she picks faster than on Normal (DOT_HELP_EASY)
+  ---
+  duration_ms: 0.14597
+  type: 'test'
+  ...
+# Subtest: normal: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+ok 17 - normal: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+  ---
+  duration_ms: 36.161554
+  type: 'test'
+  ...
+# normal: up 110 px/s, across 90 px/s, down 130 px/s; held 2 s, moved 0.0 px
+# Subtest: normal: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+ok 18 - normal: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+  ---
+  duration_ms: 11.06789
+  type: 'test'
+  ...
+# normal: shelf in 2.6 s, across and onto the far ledge in 8.9 s
+# Subtest: normal: a jump leaps off the net; down at its foot over the ground steps off
+ok 19 - normal: a jump leaps off the net; down at its foot over the ground steps off
+  ---
+  duration_ms: 12.740044
+  type: 'test'
+  ...
+# Subtest: easy: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+ok 20 - easy: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+  ---
+  duration_ms: 5.4502
+  type: 'test'
+  ...
+# easy: up 110 px/s, across 90 px/s, down 130 px/s; held 2 s, moved 0.0 px
+# Subtest: easy: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+ok 21 - easy: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+  ---
+  duration_ms: 9.710385
+  type: 'test'
+  ...
+# easy: shelf in 2.6 s, across and onto the far ledge in 8.9 s
+# Subtest: easy: a jump leaps off the net; down at its foot over the ground steps off
+ok 22 - easy: a jump leaps off the net; down at its foot over the ground steps off
+  ---
+  duration_ms: 4.338047
+  type: 'test'
+  ...
+# Subtest: normal: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catches it
+ok 23 - normal: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catches it
+  ---
+  duration_ms: 2.839175
+  type: 'test'
+  ...
+# normal: caught on net 2 after 20 frames at (1966, 416)
+# Subtest: easy: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catches it
+ok 24 - easy: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catches it
+  ---
+  duration_ms: 2.120565
+  type: 'test'
+  ...
+# easy: caught on net 2 after 20 frames at (1966, 416)
+# Subtest: she scouts: sitting on the next hold he needs, hopping on as his hands reach it; not while he is off the net
+ok 25 - she scouts: sitting on the next hold he needs, hopping on as his hands reach it; not while he is off the net
+  ---
+  duration_ms: 1.00499
+  type: 'test'
+  ...
+# Subtest: normal: REAL ENGINE: on the cascade net Dot sits on the hold he needs next, and hops on as he reaches each one
+ok 26 - normal: REAL ENGINE: on the cascade net Dot sits on the hold he needs next, and hops on as he reaches each one
+  ---
+  duration_ms: 18.380613
+  type: 'test'
+  ...
+# normal: holds she moved on through: 0,1,2,3,4
+# Subtest: easy: REAL ENGINE: on the cascade net Dot sits on the hold he needs next, and hops on as he reaches each one
+ok 27 - easy: REAL ENGINE: on the cascade net Dot sits on the hold he needs next, and hops on as he reaches each one
+  ---
+  duration_ms: 7.313053
+  type: 'test'
+  ...
+# easy: holds she moved on through: 0,1,2,3,4
+# Subtest: the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider
+ok 28 - the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider
+  ---
+  duration_ms: 0.788846
+  type: 'test'
+  ...
+# Subtest: normal: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+ok 29 - normal: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  ---
+  duration_ms: 29.885203
+  type: 'test'
+  ...
+# normal: the far knot freed 4.13 s after he stopped at the slit
+# Subtest: normal: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+ok 30 - normal: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+  ---
+  duration_ms: 8.0348
+  type: 'test'
+  ...
+# Subtest: easy: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+ok 31 - easy: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  ---
+  duration_ms: 10.162118
+  type: 'test'
+  ...
+# easy: the far knot freed 2.80 s after he stopped at the slit
+# Subtest: easy: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+ok 32 - easy: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+  ---
+  duration_ms: 6.244123
+  type: 'test'
+  ...
+# Subtest: normal: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+ok 33 - normal: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+  ---
+  duration_ms: 52.655932
+  type: 'test'
+  ...
+# normal: turned back true; nearest the falling rock came to her: 118 px
+# Subtest: normal: sent just before a gust, she flaps back to him; the knot stays tied
+ok 34 - normal: sent just before a gust, she flaps back to him; the knot stays tied
+  ---
+  duration_ms: 19.112449
+  type: 'test'
+  ...
+# Subtest: normal: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+ok 35 - normal: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+  ---
+  duration_ms: 8.621737
+  type: 'test'
+  ...
+# normal: sent at 5.8 s, the knot free
+# Subtest: easy: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+ok 36 - easy: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+  ---
+  duration_ms: 25.093937
+  type: 'test'
+  ...
+# easy: turned back true; nearest the falling rock came to her: 118 px
+# Subtest: easy: sent just before a gust, she flaps back to him; the knot stays tied
+ok 37 - easy: sent just before a gust, she flaps back to him; the knot stays tied
+  ---
+  duration_ms: 18.656097
+  type: 'test'
+  ...
+# Subtest: easy: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+ok 38 - easy: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+  ---
+  duration_ms: 8.401963
+  type: 'test'
+  ...
+# easy: sent at 6.0 s, the knot free
+# Subtest: pad 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+ok 39 - pad 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+  ---
+  duration_ms: 50.82447
+  type: 'test'
+  ...
+# pad 1034: up-and-over moved 84 across, 103 up
+# pad 1034: across moved -132
+# Subtest: touch 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+ok 40 - touch 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+  ---
+  duration_ms: 10.773519
+  type: 'test'
+  ...
+# touch 1034: up-and-over moved 72 across, 88 up
+# touch 1034: across moved -129
+# Subtest: touch 390: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+ok 41 - touch 390: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+  ---
+  duration_ms: 4.449183
+  type: 'test'
+  ...
+# touch 390: up-and-over moved 72 across, 88 up
+# touch 390: across moved -126
+# Subtest: touch: a quick flick up and over still leaps off the net, the way it leans (as off a trunk)
+ok 42 - touch: a quick flick up and over still leaps off the net, the way it leans (as off a trunk)
+  ---
+  duration_ms: 3.861357
+  type: 'test'
+  ...
+# Subtest: the chimes hang still between gusts, ring toward the coming gust while it warns, and lean with it while it blows
+ok 43 - the chimes hang still between gusts, ring toward the coming gust while it warns, and lean with it while it blows
+  ---
+  duration_ms: 0.786323
+  type: 'test'
+  ...
+# Subtest: standing still under a knot sends Dot up; she flies, picks it, and it comes free
+ok 44 - standing still under a knot sends Dot up; she flies, picks it, and it comes free
+  ---
+  duration_ms: 0.215812
+  type: 'test'
+  ...
+# Subtest: passing under a knot without stopping does not send her
+ok 45 - passing under a knot without stopping does not send her
+  ---
+  duration_ms: 0.078653
+  type: 'test'
+  ...
+# Subtest: under the knot means inside its spot, on its ground
+ok 46 - under the knot means inside its spot, on its ground
+  ---
+  duration_ms: 0.102653
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2174.109176
+EXIT 0

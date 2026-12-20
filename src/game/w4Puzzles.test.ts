@@ -116,32 +116,6 @@ test('the knot pulley lift (the old 4-1\'s, on its toy 4-80) in the real engine:
   }
 });
 
-test('4-6 in the real engine: shut, the pinwheel stands still; the lever opens the shutter and the gusts wind the lift up with him on it', () => {
-  const r = new RealPlay('4-6', 1);
-  const kit = kitOf(r);
-  for (const room of kit.rooms) {
-    const lift = room.lifts[0];
-    const z = room.shutters[0].zone!;
-    const up = r.platforms.find((p) => p.id === room.spec.beyond.on)!;
-    // standing on the lift with the shutter shut: through two gusts' time, nothing moves
-    r.stand(lift.plat.x + 14, lift.plat.y);
-    r.wait(7);
-    assert.equal(z.shut, true, 'shut to start with');
-    assert.ok(!room.pinwheels[0].spin && lift.level === 0, 'no wind, no winding');
-    face(r, -1);
-    r.frame({ punch: true });
-    r.frame();
-    assert.equal(room.levers[0].on, true, 'the lever is pulled from the lift');
-    assert.equal(z.shut, false, 'and the shutter is open');
-    const y0 = r.p.y;
-    r.wait(16);
-    assert.ok(lift.level >= 0.999, `wound right up (${lift.level.toFixed(2)})`);
-    assert.ok(r.p.y < y0 - 250, `he rode it (${Math.round(y0)} -> ${Math.round(r.p.y)})`);
-    walkTo(r, up.x + up.width / 2);
-    assert.ok(Math.abs(r.p.y - up.y) < 3, 'on the ledge up there');
-  }
-});
-
 test('4-8 in the real engine: a mango for the capuchin, its stone back, the stone in the basket, up to the nest, and the chick freed', () => {
   const r = new RealPlay('4-8', 1);
   const kit = kitOf(r);

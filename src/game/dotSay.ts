@@ -7,7 +7,7 @@
  *   - a line counts as heard once it has been up GUIDE.minShowMs (DOT-1): only then are its stage tip, its lesson and the thing it
  *     teaches written down, so a line the setting dropped, or that waited until it was old news, is taught another time.
  */
-import { CALM, GUIDE, TIPS_GAP_MS, isUrgent, type GuideLine, type GuideQueue } from './dotGuide.ts';
+import { CALM, GUIDE, TIPS_GAP_MS, isUrgent, ownLine, type GuideLine, type GuideQueue } from './dotGuide.ts';
 import { thingOf } from './dotTips.ts';
 import { helpAllows, knownMoveTip, markSkillSeen, tipsSkill, type DotHelp } from './dotGuideHelp.ts';
 import { confirmHeard } from './tipMemory.ts';
@@ -54,7 +54,10 @@ export class DotSay {
     // any setting: the thing is taught once, by whichever came first. ENG-CHIME: 4-2's kit chime tip came 0.4 s after the level's row)
     if (l.named && !isUrgent(l)) {
       const t = thingOf(l);
-      if (t && this.queue.holds((w) => thingOf(w) === t)) return false;
+      // (ENG-QUEUE4, the lead's ruling 12-17 6:16 PM: the level's OWN line for a thing whose kit line is only WAITING, never on the card,
+      //  takes that line's place (say drops it): the level's words are the more specific. Once a line about it is up or has been, the
+      //  level's line is a repeat, as before. 4-2's "Hear the chimes? A gust is coming. Ride it!" was lost to the kit's waiting chime tip)
+      if (t && this.queue.holds((w) => thingOf(w) === t) && !(ownLine(l) && this.queue.waitingUnsaid((w) => thingOf(w) === t && !ownLine(w)))) return false;
     }
     // (Tips: not a stage tip for a move already done in an earlier stage)
     if (this.help !== 'teach' && this.queue.calm && knownMoveTip(l, this.movesBefore)) return false;
@@ -73,6 +76,9 @@ export class DotSay {
     if (!this.allows(l)) return false;
     // (a line about a thing already taught is a reminder: it waits its turn like any other)
     if (l.mech && this.seen.has(`mech:${l.mech}`)) l = { ...l, mech: undefined };
+    // (the level's own line taking a waiting kit line's place: that line goes, ENG-QUEUE4)
+    const t = l.named && !isUrgent(l) && ownLine(l) ? thingOf(l) : undefined;
+    if (t) this.queue.dropWaiting((w) => thingOf(w) === t && !ownLine(w));
     this.queue.push(l, now);
     return true;
   }

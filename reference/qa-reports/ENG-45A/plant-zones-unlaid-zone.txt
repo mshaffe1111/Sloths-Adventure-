@@ -1,0 +1,75 @@
+# plant: lay.ts lays a spore zone beside every gust (a zone the data does not lay), on 13dc446b5 + the fix; Thu Dec 17 11:42:34 EST 2026
++      zones.push({ ...(z as Zone), kind: 'spore' } as Zone); // PLANT: a zone the data does not lay
+TAP version 13
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+not ok 1 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 8258.150268
+  type: 'test'
+  location: '/tmp/claude-0/s/254725671990/m45/src/game/zones.test.ts:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-2: its zones are exactly the ones its own data lays
+    + actual - expected
+    
+      [
+    +   'spore',
+    +   'spore',
+    +   'spore',
+    +   'spore',
+    +   'spore',
+    +   'spore',
+    +   'spore',
+    +   'spore',
+        'wind',
+        'wind',
+        'wind',
+        'wind',
+        'wind',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'wind'
+    1: 'wind'
+    2: 'wind'
+    3: 'wind'
+    4: 'wind'
+    5: 'wind'
+    6: 'wind'
+    7: 'wind'
+  actual:
+    0: 'spore'
+    1: 'spore'
+    2: 'spore'
+    3: 'spore'
+    4: 'spore'
+    5: 'spore'
+    6: 'spore'
+    7: 'spore'
+    8: 'wind'
+    9: 'wind'
+    10: 'wind'
+    11: 'wind'
+    12: 'wind'
+    13: 'wind'
+    14: 'wind'
+    15: 'wind'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/254725671990/m45/src/game/zones.test.ts:116:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8956.535462
+EXIT 1

@@ -1,0 +1,21 @@
+# 1-1-adult-normal-sideways-lon-fix-6b0579301 on 6b0579301 clean Thu Dec 17 17:13:57 EST 2026
+{"stage":"1-1","bot":"adult","setting":"normal","orient":"sideways","wall":52,"end":"shrine","g":45.8,"x":31942,"exitX":31973,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":17,"x":84,"y":1608,"stuck":"{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[140,140],"endText":"WORLD 1 · EMERALD CANOPY SKIP WORLD 1 Emerald Canopy TAP TO CONTINUE"}
+  SAID 0.5s x140: WAITING []
+  SAID 1.5s x140: WAITING ["Slide your thumb to run. Keep it down."]
+  SAID 2s x237: WAITING []
+  SAID 19.8s x26025: WAITING ["Flick up onto the mushroom to bounce."]
+  SAID 19.8s x26025: DotFlick up onto the mushroom to bounce.
+  SAID 22.4s x26692: WAITING []
+  SAID 32.6s x28440: WAITING ["A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 34.6s x29002: WAITING ["A flag! Fall, and you start again here."]
+  SAID 35.1s x29140: WAITING []
+  SAID 40.2s x30460: WAITING ["A flag! Fall, and you start again here."]
+  SAID 42.2s x30984: WAITING []
+EXIT 0
+# LAID x2011 "Touch anywhere and slide to run. You do not have to touch Po": SHOWN: NO
+# LAID x2184 "Slide up and across to jump. Keep running and slide your thu": SHOWN: NO
+# LAID x3926 "Jump the little gaps": SHOWN: NO
+# LAID x5558 "Flick up again in the air to jump twice": SHOWN: NO
+# LAID x11842 "Up the bank! Step to step": SHOWN: NO
+# LAID x27377 "No soft moss up here!": SHOWN: NO
+# WAITING at the end: []

@@ -1,0 +1,38 @@
+# plays45-4-5-adult-normal-sideways on fdf87b203a515befa9f8fbc99d26691338467a22 (vite dev in /tmp/claude-0/s/017167299034/scratchpad/wt-page; REL-44/tools/pagebot44.mjs; a fresh save; a still every 0.3 s)
+Sat Dec 19 15:32:21 EST 2026
+{"stage":"4-5","bot":"adult","setting":"normal","orient":"sideways","wall":181,"end":"shrine","g":167.3,"x":17233,"exitX":17270,"lost":[],"hits":0,"rescues":0,"taps":12,"cardTaps":12,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Normal NEW MEDALS Not a scratch! TIME 2:47 SCORE 3,450 BEST New! PETALS 22/23 FOES 0 HITS 0 Meeca's trail: Two Kinds of Knot"}
+  SAID 2.9s x393: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 4.6s x881: DotA net! Climb it any way: up, down or across.Skip tips
+  SAID CARD SHOWN 2 x1324: {"op":1,"vis":"visible","x":117,"y":294,"w":324,"h":85,"vw":844,"vh":390} A net! Climb it any way: up, down or across.
+  SAID 7s x1381: Dot+1A net! Climb it any way: up, down or across.Skip tips
+  SAID 12.1s x2137: DotFlick up to hop up or over.
+  SAID CARD SHOWN 3 x2478: {"op":1,"vis":"visible","x":520,"y":146,"w":207,"h":47,"vw":844,"vh":390} Flick up to hop up or over.
+  SAID 16.3s x2676: Dot+1Hang still under the knot. I'll untie it.
+  SAID CARD SHOWN 4 x2676: {"op":1,"vis":"visible","x":455,"y":121,"w":281,"h":47,"vw":844,"vh":390} Hang still under the knot. I'll untie it.
+  SAID 19.2s x2709: Dot+2Hang still under the knot. I'll untie it.
+  SAID 22.6s x3059: DotFlick up to hop up or over.
+  SAID 23.3s x3233: Dot+1Flick up to hop up or over.
+  SAID 23.8s x3390: DotFlick up to hop up or over.
+  SAID CARD SHOWN 5 x3547: {"op":1,"vis":"visible","x":16,"y":142,"w":207,"h":47,"vw":844,"vh":390} Flick up to hop up or over.
+  SAID 25s x3722: Dot+1Flick up to hop up or over.
+  SAID 28.6s x4094: DotA flag! Fall, and you start again here.
+  SAID CARD SHOWN 6 x4256: {"op":1,"vis":"visible","x":436,"y":88,"w":281,"h":47,"vw":844,"vh":390} A flag! Fall, and you start again here.
+  SAID 47.1s x5952: DotI'll sit on the next hold. Follow me up!
+  SAID CARD SHOWN 7 x6415: {"op":1,"vis":"visible","x":433,"y":116,"w":287,"h":47,"vw":844,"vh":390} I'll sit on the next hold. Follow me up!
+  SAID 58.1s x7421: DotToo tight for me! Hang still by the tear and hold it.
+  SAID CARD SHOWN 8 x7903: {"op":1,"vis":"visible","x":256,"y":264,"w":370,"h":47,"vw":844,"vh":390} Too tight for me! Hang still by the tear and hold it.
+  SAID 78.1s x9995: DotRocks! Wait till they stop, then hang still. I'll go.
+  SAID CARD SHOWN 9 x10360: {"op":1,"vis":"visible","x":232,"y":264,"w":356,"h":47,"vw":844,"vh":390} Rocks! Wait till they stop, then hang still. I'll go.
+  SAID 93.6s x10789: DotChimes! Wind's coming.
+  SAID CARD SHOWN 10 x11095: {"op":1,"vis":"visible","x":28,"y":133,"w":190,"h":47,"vw":844,"vh":390} Chimes! Wind's coming.
+  SAID 96.6s x11427: Dot+1Chimes! Wind's coming.
+  SAID 98.8s x11680: DotGusts blow on a beat. Watch the leaves.
+  SAID CARD SHOWN 11 x11755: {"op":1,"vis":"visible","x":419,"y":121,"w":299,"h":47,"vw":844,"vh":390} Gusts blow on a beat. Watch the leaves.
+  SAID 118.6s x12969: Pokey+1Hold still.
+  SAID CARD SHOWN 12 x12969: {"op":1,"vis":"visible","x":623,"y":110,"w":94,"h":47,"vw":844,"vh":390} Pokey+1Hold still.
+  SAID 123.3s x13189: DotI AM holding still. This is me holding still.
+  SAID CARD SHOWN 13 x13495: {"op":1,"vis":"visible","x":421,"y":242,"w":307,"h":47,"vw":844,"vh":390} I AM holding still. This is me holding still.
+  SAID 159.2s x16424: DotReach the shrine to finish the stage.
+  SAID CARD SHOWN 14 x16424: {"op":1,"vis":"visible","x":284,"y":210,"w":276,"h":47,"vw":844,"vh":390} Reach the shrine to finish the stage.
+EXIT 0
+Sat Dec 19 15:35:25 EST 2026

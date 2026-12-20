@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: every chime on every built stage rings in a warning before he walks into its lane
+not ok 1 - every chime on every built stage rings in a warning before he walks into its lane
+  ---
+  duration_ms: 3689.79507
+  type: 'test'
+  location: '/tmp/claude-0/s/388673327273/scratchpad/base/src/game/chimeLane.test.ts:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    chimes not heard before their lane
+    + actual - expected
+    
+    + [
+    +   '4-2 normal chime 3 (pole 11730, lane 10870..11690, rang never before, needs 399)',
+    +   '4-2 normal chime 4 (pole 5630, lane 4770..5590, rang never before, needs 399)',
+    +   '4-3 normal chime 1 (pole 20160, lane 19500..20100, rang 40 px before, needs 399)',
+    +   '4-4 normal chime 1 (pole 9650, lane 9240..9750, rang 280 px before, needs 399)',
+    +   '4-2 easy chime 3 (pole 11730, lane 10910..11690, rang never before, needs 399)',
+    +   '4-2 easy chime 4 (pole 5630, lane 4810..5590, rang never before, needs 399)',
+    +   '4-3 easy chime 1 (pole 20160, lane 19500..20100, rang 40 px before, needs 399)',
+    +   '4-4 easy chime 1 (pole 9640, lane 9240..9740, rang 300 px before, needs 399)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '4-2 normal chime 3 (pole 11730, lane 10870..11690, rang never before, needs 399)'
+    1: '4-2 normal chime 4 (pole 5630, lane 4770..5590, rang never before, needs 399)'
+    2: '4-3 normal chime 1 (pole 20160, lane 19500..20100, rang 40 px before, needs 399)'
+    3: '4-4 normal chime 1 (pole 9650, lane 9240..9750, rang 280 px before, needs 399)'
+    4: '4-2 easy chime 3 (pole 11730, lane 10910..11690, rang never before, needs 399)'
+    5: '4-2 easy chime 4 (pole 5630, lane 4810..5590, rang never before, needs 399)'
+    6: '4-3 easy chime 1 (pole 20160, lane 19500..20100, rang 40 px before, needs 399)'
+    7: '4-4 easy chime 1 (pole 9640, lane 9240..9740, rang 300 px before, needs 399)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/388673327273/scratchpad/base/src/game/chimeLane.test.ts:25:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4655.57676
+EXIT 1

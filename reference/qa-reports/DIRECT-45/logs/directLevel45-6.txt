@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: the registry: 4-5 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-5 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 16.296862
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's four teach lines (one row each), the one panel, the journal row; nothing else is laid
+ok 2 - the words, verbatim: Dot's four teach lines (one row each), the one panel, the journal row; nothing else is laid
+  ---
+  duration_ms: 1.705315
+  type: 'test'
+  ...
+# Subtest: the design's order: the first net, the first knot, the cascade, she scouts, hold it open, timed trips, the rest, the tangle, the last net
+ok 3 - the design's order: the first net, the first knot, the cascade, she scouts, hold it open, timed trips, the rest, the tangle, the last net
+  ---
+  duration_ms: 0.295709
+  type: 'test'
+  ...
+# Subtest: every knot is the only way on: the ledge its net leads to stands out of a leap off the net he waits on, and of a jump from his ground
+ok 4 - every knot is the only way on: the ledge its net leads to stands out of a leap off the net he waits on, and of a jump from his ground
+  ---
+  duration_ms: 1.888289
+  type: 'test'
+  ...
+# Subtest: every knot in one screen with the spot he asks from (upright and sideways); the slit too; the scouted holds holdable
+ok 5 - every knot in one screen with the spot he asks from (upright and sideways); the slit too; the scouted holds holdable
+  ---
+  duration_ms: 1.629195
+  type: 'test'
+  ...
+# Subtest: the timed trips are timed: a rock falls across her way to the first, a gust lane blows over her way to the second
+ok 6 - the timed trips are timed: a rock falls across her way to the first, a gust lane blows over her way to the second
+  ---
+  duration_ms: 1.17302
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same nets and knots, the tangle's climb one turn shorter (no hole), the gust gentler, no flag or heart fewer
+ok 7 - Easy is never harder: the same nets and knots, the tangle's climb one turn shorter (no hole), the gust gentler, no flag or heart fewer
+  ---
+  duration_ms: 0.373343
+  type: 'test'
+  ...
+# Subtest: the game's own checks: the level check passes on both settings (the nets joined); flags no more than 2,300 apart
+ok 8 - the game's own checks: the level check passes on both settings (the nets joined); flags no more than 2,300 apart
+  ---
+  duration_ms: 32.180109
+  type: 'test'
+  ...
+# Subtest: every ledge he vaults onto off a net stands at its top + NET.hands; every ledge he takes a net from stands out of its top vault
+ok 9 - every ledge he vaults onto off a net stands at its top + NET.hands; every ledge he takes a net from stands out of its top vault
+  ---
+  duration_ms: 1.525982
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 796.907408

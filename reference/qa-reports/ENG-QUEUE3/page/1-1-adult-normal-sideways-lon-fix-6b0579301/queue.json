@@ -1,0 +1,66 @@
+[
+ {
+  "at": 13799,
+  "ev": "push",
+  "text": "Slide your thumb to run. Keep it down.",
+  "src": "coach",
+  "kind": "teach",
+  "x": 140
+ },
+ {
+  "at": 29653,
+  "ev": "push",
+  "text": "This way, Pokey! Try over here.",
+  "src": "struggle",
+  "kind": "struggle",
+  "x": 65
+ },
+ {
+  "at": 32321,
+  "ev": "push",
+  "text": "Flick up onto the mushroom to bounce.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 26022
+ },
+ {
+  "at": 32333,
+  "ev": "push",
+  "text": "Flick up onto the mushroom to bounce.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 26022
+ },
+ {
+  "at": 45119,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 28384
+ },
+ {
+  "at": 45131,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 28394
+ },
+ {
+  "at": 52520,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 30350
+ },
+ {
+  "at": 52533,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 30359
+ }
+]

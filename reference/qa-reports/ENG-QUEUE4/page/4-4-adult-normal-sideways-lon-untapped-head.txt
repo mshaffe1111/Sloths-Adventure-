@@ -1,0 +1,46 @@
+# 4-4-adult-normal-sideways-lon-untapped-head on ba1e4c7a2 clean 18:59
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"sideways","wall":162,"end":"shrine","g":154.5,"x":20931,"exitX":20970,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Normal NEW MEDALS Not a scratch! TIME 2:34 SCORE 2,700 BEST New! PETALS 24/25 FOES 0 HITS 0 Meeca's trail: The Wind Lane T"}
+  SAID 0.5s x140: WAITING []
+  SAID 3.5s x738: WAITING ["Flick up by the post to grab on."]
+  SAID 3.5s x738: DotFlick up by the post to grab on.Skip tips
+  SAID 4s x876: WAITING ["Flick up by the post to grab on.","Flick up by the post to grab on."]
+  SAID 4s x876: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 4.5s x1023: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 6s x1438: WAITING ["Flick up by the post to grab on."]
+  SAID 6s x1438: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 8.1s x1699: WAITING ["Flick up by the post to grab on.","Flick up as you swing forward to leap."]
+  SAID 8.1s x1699: DotFlick up as you swing forward to leap.
+  SAID 10.7s x1873: WAITING ["Flick up as you swing forward to leap."]
+  SAID 12.8s x2503: WAITING ["Flick up as you swing forward to leap.","Slide your thumb to creep along."]
+  SAID 13.3s x2563: WAITING ["Slide your thumb to creep along."]
+  SAID 16.8s x2998: DotFlick up to hop up or over.
+  SAID 19.4s x3302: WAITING []
+  SAID 28.6s x4416: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 29.1s x4476: WAITING ["A flag! Fall, and you start again here.","Chimes! Wind's coming.","A flag! Fall, and you start again here."]
+  SAID 29.1s x4476: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 33.7s x5030: WAITING ["A flag! Fall, and you start again here.","Chimes! Wind's coming."]
+  SAID 33.7s x5030: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 35.7s x5274: WAITING ["A flag! Fall, and you start again here."]
+  SAID 38.2s x5530: WAITING []
+  SAID 45.9s x6530: WAITING ["A flag! Fall, and you start again here.","Hear a horn? Hang still till the rope settles.","A flag! Fall, and you start again here."]
+  SAID 46.4s x6590: WAITING ["A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 46.4s x6590: DotHear a horn? Hang still till the rope settles.
+  SAID 46.9s x6650: Dot+1Hear a horn? Hang still till the rope settles.
+  SAID 50.5s x7078: WAITING ["A flag! Fall, and you start again here."]
+  SAID 50.5s x7078: DotHear a horn? Hang still till the rope settles.
+  SAID 53.5s x7442: WAITING ["A flag! Fall, and you start again here.","Somebody's on the other end of that.","Somebody's on the other end of that."]
+  SAID 54.6s x7630: WAITING ["A flag! Fall, and you start again here.","Somebody's on the other end of that."]
+  SAID 54.6s x7630: DotSomebody's on the other end of that.
+  SAID 55.1s x7700: WAITING ["Somebody's on the other end of that."]
+  SAID 59.7s x8264: WAITING ["Somebody's on the other end of that.","A flag! Fall, and you start again here."]
+  SAID 59.7s x8264: Dot+1Somebody's on the other end of that.
+  SAID 60.7s x8388: WAITING ["Somebody's on the other end of that."]
+  SAID 60.7s x8388: DotA flag! Fall, and you start again here.
+  SAID 73s x10102: WAITING []
+  SAID 151.5s x20267: DotReach the shrine to finish the stage.
+EXIT 0
+# LAID x760 "Soldiers' ropes! Grab on. Tap once to let go.": SHOWN at 4 s x876 (+116 px from its spot)
+# LAID x4390 "When the chimes ring, a gust is coming. Hold tight!": SHOWN at 28.6 s x4416 (+26 px from its spot)
+# LAID x6470 "Hear a horn? Hang still till the rope settles.": SHOWN at 46.4 s x6590 (+120 px from its spot)
+# LAID x7430 "Somebody's on the other end of that.": SHOWN at 54.6 s x7630 (+200 px from its spot)
+# WAITING at the end: []

@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: the registry: 4-5 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-5 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 13.243739
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's four teach lines (one row each), the one panel, the journal row; nothing else is laid
+ok 2 - the words, verbatim: Dot's four teach lines (one row each), the one panel, the journal row; nothing else is laid
+  ---
+  duration_ms: 1.374738
+  type: 'test'
+  ...
+# Subtest: the design's order: the first net, the first knot, the cascade, she scouts, hold it open, timed trips, the rest, the tangle, the last net
+ok 3 - the design's order: the first net, the first knot, the cascade, she scouts, hold it open, timed trips, the rest, the tangle, the last net
+  ---
+  duration_ms: 0.242595
+  type: 'test'
+  ...
+# Subtest: every knot is the only way on: the ledge its net leads to stands out of a leap off the net he waits on, and of a jump from his ground
+ok 4 - every knot is the only way on: the ledge its net leads to stands out of a leap off the net he waits on, and of a jump from his ground
+  ---
+  duration_ms: 1.673451
+  type: 'test'
+  ...
+# Subtest: every knot in one screen with the spot he asks from (upright and sideways); the slit too; the scouted holds holdable
+ok 5 - every knot in one screen with the spot he asks from (upright and sideways); the slit too; the scouted holds holdable
+  ---
+  duration_ms: 1.265651
+  type: 'test'
+  ...
+# Subtest: the timed trips are timed: a rock falls across her way to the first, a gust lane blows over her way to the second
+ok 6 - the timed trips are timed: a rock falls across her way to the first, a gust lane blows over her way to the second
+  ---
+  duration_ms: 1.103995
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same nets and knots, the tangle's climb one turn shorter (no hole), the gust gentler, no flag or heart fewer
+ok 7 - Easy is never harder: the same nets and knots, the tangle's climb one turn shorter (no hole), the gust gentler, no flag or heart fewer
+  ---
+  duration_ms: 0.246956
+  type: 'test'
+  ...
+# Subtest: the game's own checks: the level check passes on both settings (the nets joined); flags no more than 2,300 apart
+ok 8 - the game's own checks: the level check passes on both settings (the nets joined); flags no more than 2,300 apart
+  ---
+  duration_ms: 49.094933
+  type: 'test'
+  ...
+# Subtest: every ledge he vaults onto off a net stands at its top + NET.hands; every ledge he takes a net from stands out of its top vault
+ok 9 - every ledge he vaults onto off a net stands at its top + NET.hands; every ledge he takes a net from stands out of its top vault
+  ---
+  duration_ms: 1.587574
+  type: 'test'
+  ...
+# Subtest: no line a stage panel plays is also said in any scene the game plays
+ok 10 - no line a stage panel plays is also said in any scene the game plays
+  ---
+  duration_ms: 8.021233
+  type: 'test'
+  ...
+# Subtest: a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+ok 11 - a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+  ---
+  duration_ms: 0.2937
+  type: 'test'
+  ...
+# Subtest: the panels are the act card lines, in its order, with the pictures it gave them
+ok 12 - the panels are the act card lines, in its order, with the pictures it gave them
+  ---
+  duration_ms: 0.188578
+  type: 'test'
+  ...
+# Subtest: the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+ok 13 - the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+  ---
+  duration_ms: 0.072918
+  type: 'test'
+  ...
+# Subtest: the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card
+ok 14 - the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card
+  ---
+  duration_ms: 0.22683
+  type: 'test'
+  ...
+# Subtest: every world has lines, in the right places and the right lengths
+ok 15 - every world has lines, in the right places and the right lengths
+  ---
+  duration_ms: 8.932616
+  type: 'test'
+  ...
+# Subtest: the story decides who can speak: Dot is not where he is not, and the petal tells it in the third person
+ok 16 - the story decides who can speak: Dot is not where he is not, and the petal tells it in the third person
+  ---
+  duration_ms: 2.700709
+  type: 'test'
+  ...
+# Subtest: no line is used twice, and none leans on the habits that read as machine-made
+ok 17 - no line is used twice, and none leans on the habits that read as machine-made
+  ---
+  duration_ms: 0.667945
+  type: 'test'
+  ...
+# Subtest: the first stage, the guardians and the hidden Hollow stay quiet; the rest speak
+ok 18 - the first stage, the guardians and the hidden Hollow stay quiet; the rest speak
+  ---
+  duration_ms: 3.4212
+  type: 'test'
+  ...
+# Subtest: the lines know which stage they are in: flowers, cages, sneaking
+ok 19 - the lines know which stage they are in: flowers, cages, sneaking
+  ---
+  duration_ms: 0.212979
+  type: 'test'
+  ...
+# Subtest: plants and payoffs are where the story needs them
+ok 20 - plants and payoffs are where the story needs them
+  ---
+  duration_ms: 0.88962
+  type: 'test'
+  ...
+# Subtest: a scripted line waits for its moment
+ok 21 - a scripted line waits for its moment
+  ---
+  duration_ms: 0.254904
+  type: 'test'
+  ...
+# Subtest: a line can wait on a moment of play, by data: 1-3's "excuse me" waits on the first punch that sends a snake off (P13, 11-12)
+ok 22 - a line can wait on a moment of play, by data: 1-3's "excuse me" waits on the first punch that sends a snake off (P13, 11-12)
+  ---
+  duration_ms: 0.236672
+  type: 'test'
+  ...
+# Subtest: a fall is answered a beat later, once, and before the scripted line
+ok 23 - a fall is answered a beat later, once, and before the scripted line
+  ---
+  duration_ms: 0.200706
+  type: 'test'
+  ...
+# Subtest: the same stage always says the same thing
+ok 24 - the same stage always says the same thing
+  ---
+  duration_ms: 0.870126
+  type: 'test'
+  ...
+# Subtest: lines stay up long enough to read, but not forever
+ok 25 - lines stay up long enough to read, but not forever
+  ---
+  duration_ms: 0.153578
+  type: 'test'
+  ...
+# Subtest: what has been heard is remembered per stage, and the switch is a device setting
+ok 26 - what has been heard is remembered per stage, and the switch is a device setting
+  ---
+  duration_ms: 0.251367
+  type: 'test'
+  ...
+# Subtest: a saved game carries what was heard, but the switch stays on the device
+ok 27 - a saved game carries what was heard, but the switch stays on the device
+  ---
+  duration_ms: 0.407121
+  type: 'test'
+  ...
+# Subtest: only the stages that hide a fern (a keepsake in 5, or 2 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where
+ok 28 - only the stages that hide a fern (a keepsake in 5, or 2 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where
+  ---
+  duration_ms: 0.409235
+  type: 'test'
+  ...
+# Subtest: the fern hint comes first at the start, once, and only while the fern is still waiting
+ok 29 - the fern hint comes first at the start, once, and only while the fern is still waiting
+  ---
+  duration_ms: 0.103266
+  type: 'test'
+  ...
+# Subtest: where Dot is away, the thought is Pokey's own
+ok 30 - where Dot is away, the thought is Pokey's own
+  ---
+  duration_ms: 0.041531
+  type: 'test'
+  ...
+# Subtest: a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap
+ok 31 - a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap
+  ---
+  duration_ms: 0.097457
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1076.766886

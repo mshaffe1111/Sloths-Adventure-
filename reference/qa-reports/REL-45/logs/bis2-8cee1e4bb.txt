@@ -1,0 +1,6 @@
+head 8cee1e4bb
+not ok 1 - the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end
+not ok 2 - respawned on a soldiers' hung deck under its line, he jumps up to the line and goes on: never off the deck's end (ENG-44B, 4-4 L11)
+# pass 0
+# fail 2
+EXIT

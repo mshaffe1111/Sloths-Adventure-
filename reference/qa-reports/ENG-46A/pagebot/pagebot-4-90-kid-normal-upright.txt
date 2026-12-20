@@ -1,0 +1,5 @@
+# pagebot 4-90 (diveLine) kid normal upright on aadbd3c3c
+{"stage":"4-90","bot":"kid","setting":"normal","orient":"upright","wall":20,"end":"shrine","g":13.3,"x":2966,"exitX":3000,"lost":[],"hits":0,"rescues":0,"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-90 · Out of the Gorge Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 0:13 SCORE 0 YOUR BEST 0 FOES 0 HITS"}
+  SAID 5.1s x1172: DotShe's going!
+  SAID 12.8s x2837: Dot+1She's going!
+EXIT 0

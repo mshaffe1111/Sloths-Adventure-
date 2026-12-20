@@ -1,0 +1,126 @@
+a2f042a6dfe5cc56440ab6002b005b88df8a64aa
+TAP version 13
+# Subtest: 1 a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on screen, and not when none is
+ok 1 - 1 a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on screen, and not when none is
+  ---
+  duration_ms: 1.536236
+  type: 'test'
+  ...
+# Subtest: 1b a frond's drawn span runs from its root to the far end of its bridge, either way it unrolls (frondSpan)
+ok 2 - 1b a frond's drawn span runs from its root to the far end of its bridge, either way it unrolls (frondSpan)
+  ---
+  duration_ms: 0.151445
+  type: 'test'
+  ...
+# Subtest: 2 4-3, played: the mist settles while he stands, and stays settled while he walks on to the second hidden ledge and waits there
+ok 3 - 2 4-3, played: the mist settles while he stands, and stays settled while he walks on to the second hidden ledge and waits there
+  ---
+  duration_ms: 63.525104
+  type: 'test'
+  ...
+# Subtest: 1c rightward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+ok 4 - 1c rightward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+  ---
+  duration_ms: 1.537656
+  type: 'test'
+  ...
+# Subtest: 1d rightward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once, not every frame
+not ok 5 - 1d rightward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once, not every frame
+  ---
+  duration_ms: 1.605326
+  type: 'test'
+  location: '/tmp/claude-0/s/558724415054/scratchpad/wt-base/src/game/fix43.test.ts:180:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    drawImage calls for one unrolled bridge, three frames running (base: 136 strips each)
+    + actual - expected
+    
+      [
+    +   136,
+    +   136,
+    +   136
+    -   1,
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 1
+    1: 1
+    2: 1
+  actual:
+    0: 136
+    1: 136
+    2: 136
+  operator: 'deepStrictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/558724415054/scratchpad/wt-base/src/game/fix43.test.ts:193:16)
+    withCanvases (/tmp/claude-0/s/558724415054/scratchpad/wt-base/src/game/fix43.test.ts:121:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/558724415054/scratchpad/wt-base/src/game/fix43.test.ts:185:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1c leftward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+ok 6 - 1c leftward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+  ---
+  duration_ms: 0.404742
+  type: 'test'
+  ...
+# Subtest: 1d leftward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once, not every frame
+not ok 7 - 1d leftward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once, not every frame
+  ---
+  duration_ms: 1.054711
+  type: 'test'
+  location: '/tmp/claude-0/s/558724415054/scratchpad/wt-base/src/game/fix43.test.ts:180:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    drawImage calls for one unrolled bridge, three frames running (base: 136 strips each)
+    + actual - expected
+    
+      [
+    +   136,
+    +   136,
+    +   136
+    -   1,
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 1
+    1: 1
+    2: 1
+  actual:
+    0: 136
+    1: 136
+    2: 136
+  operator: 'deepStrictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/558724415054/scratchpad/wt-base/src/game/fix43.test.ts:193:16)
+    withCanvases (/tmp/claude-0/s/558724415054/scratchpad/wt-base/src/game/fix43.test.ts:121:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/558724415054/scratchpad/wt-base/src/game/fix43.test.ts:185:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 863.235722
+EXIT 1

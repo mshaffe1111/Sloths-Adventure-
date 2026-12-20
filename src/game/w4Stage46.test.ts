@@ -6,7 +6,6 @@ import { validateStage } from './levelCheck.ts';
 import { skillGuaranteedAt } from './skills.ts';
 import { reachJump, SAFE } from './physics.ts';
 import { PATIENCE } from './patience.ts';
-import { NEST, nearNest, nestAt, nestFair, type Nest } from './eaglet.ts';
 import { W4Play, type W4Host } from './w4Play.ts';
 import type { LevelConfig, Platform, PlayerState as Player } from './types.ts';
 
@@ -100,28 +99,6 @@ test('4-6: the mist starts small and grows, the hidden ledges are the way up, an
   }
 });
 
-test('4-6: the nests are fair: taught alone first, time to cross while they sleep, room to be blown back, clear of the trunks', () => {
-  for (const s of SEEDS) {
-    const st = build(s);
-    const nests = st.proto.w4?.nests ?? [];
-    assert.ok(nests.length >= 2, `seed ${s}`);
-    const ledgeOf = (n: Nest) => st.platforms.find((p) => p.y === n.y && p.x <= n.x0 && p.x + p.width >= n.x1);
-    const first = nests[0];
-    // the first is alone on its ledge, with the hint where he arrives
-    assert.equal(nests.filter((n) => n.y === first.y).length, 1, `seed ${s}`);
-    assert.ok(st.proto.hints.some((h) => /Sleeping eaglets/.test(h.text) && h.aboveY !== undefined && Math.abs(h.aboveY - first.y) <= 20), `seed ${s}`);
-    const push = (NEST.push * NEST.blow) / 2 + 10;
-    for (const n of nests) {
-      assert.ok(nestFair(n, RUN), `seed ${s}: no time to cross the nest at ${n.x}`);
-      const l = ledgeOf(n);
-      assert.ok(l, `seed ${s}: a nest off its ledge`);
-      assert.ok(n.x0 - push >= l.x && n.x1 + push <= l.x + l.width, `seed ${s}: blown back off the ledge`);
-      // the trunks up to and away from the ledge stand outside the nest's sight (he is never climbing when they look)
-      for (const v of st.vines) if (v.topY <= n.y + 10 && v.bottomY >= n.y - 10) assert.ok(v.x < n.x0 - 40 || v.x > n.x1 + 40, `seed ${s}: a trunk in the nest's sight`);
-    }
-  }
-});
-
 // ---- the mist and the nests in play (w4Play.ts)
 
 const dt = 1 / 30;
@@ -170,57 +147,6 @@ test('the mist: thick until he stands still on the spot, clear once it settles, 
   }
 });
 
-test('the nests: moving while they look blows him back a few steps; standing still while they look, nothing happens', () => {
-  const nest: Nest = { x: 1000, y: 700, x0: 800, x1: 1200, every: 6, offset: 0 };
-  const lookAt = 6 - NEST.look + 0.05; // a moment into the first look
-  assert.equal(nestAt(nest, lookAt).phase, 'look');
-  assert.equal(nestAt(nest, 6 - NEST.look - NEST.stir / 2).phase, 'stir');
-  assert.equal(nestAt(nest, 1).phase, 'sleep');
-  assert.ok(nearNest(nest, 900, 700) && !nearNest(nest, 700, 700) && !nearNest(nest, 900, 900));
-  const flurry = (NEST.push * NEST.blow) / 2;
-  // walking in from the left while they look: blown back to the left, and held back while he keeps pushing on in their sight
-  {
-    const { h, player, tips } = host([]);
-    const w = new W4Play({ nests: [nest] }, [], []);
-    h.t = lookAt;
-    player.x = 900;
-    player.vx = 250;
-    let slowed = false;
-    for (let i = 0; i < 6; i++) {
-      player.vx = 250;
-      slowed ||= w.step(dt, h).speed < 0.5;
-      h.t += dt;
-    }
-    assert.ok(slowed, 'a flurry does not hold him back');
-    run(w, h, 0.6, () => { player.vx = 250; });
-    assert.ok(player.x < 900 - 60, `not blown back (x ${Math.round(player.x)})`);
-    assert.ok(tips.includes('w4:nestBlow'));
-    // keep walking (in the test nothing moves him on, so only the flurries move him): out of their sight, and never far past it
-    run(w, h, NEST.look, () => { player.vx = 250; });
-    assert.ok(player.x < nest.x0, `still in their sight (x ${Math.round(player.x)})`);
-    assert.ok(player.x > nest.x0 - flurry - 1, `blown too far (x ${Math.round(player.x)})`);
-  }
-  // standing still through the whole look: not moved
-  {
-    const { h, player } = host([]);
-    const w = new W4Play({ nests: [nest] }, [], []);
-    h.t = lookAt - NEST.stir;
-    player.x = 950;
-    run(w, h, NEST.stir + NEST.look);
-    assert.equal(player.x, 950);
-  }
-  // moving while they sleep: not moved
-  {
-    const { h, player } = host([]);
-    const w = new W4Play({ nests: [nest] }, [], []);
-    h.t = 0.5;
-    player.x = 950;
-    player.vx = 250;
-    run(w, h, 1.5, () => { player.vx = 250; });
-    assert.equal(player.x, 950);
-  }
-});
-
 test('4-6: no hop in the mist needs more than a plain jump across', () => {
   for (const s of SEEDS) {
     const st = build(s);
@@ -235,74 +161,8 @@ test('4-6: no hop in the mist needs more than a plain jump across', () => {
   }
 });
 
-// ---- the longer climb (Matt, 2026-10-25: stages vary, 4-6 is a four-minute one): the nests and the mist together, across the tree,
-// and the high mist with a ledge halfway
-
-/** the mist spots whose standing ledge has eaglets watching the spot */
-const nestSpots = (st: ReturnType<typeof build>) =>
-  st.proto.w4!.patience!.filter((m) => (st.proto.w4!.nests ?? []).some((n) => n.y === m.y && nearNest(n, (m.x0 + m.x1) / 2, m.y)));
-
-test('4-6: the nests and the mist together: the eaglets watch the spot and the first step, stand clear of the mist, and the climb leaves their sight', () => {
-  for (const s of SEEDS) {
-    const st = build(s);
-    const spots = nestSpots(st);
-    const nests = st.proto.w4!.nests!;
-    // one nest by the first, then one either side of a longer column
-    assert.equal(spots.length, 2, `seed ${s}`);
-    assert.deepEqual(spots.map((m) => nests.filter((n) => n.y === m.y).length), [1, 2], `seed ${s}`);
-    assert.ok(st.proto.hints.some((h) => /Eaglets by the mist/.test(h.text) && h.aboveY !== undefined && Math.abs(h.aboveY - spots[0].y) <= 20), `seed ${s}: not taught`);
-    for (const m of spots) {
-      const mx = (m.x0 + m.x1) / 2;
-      const watching = nests.filter((n) => n.y === m.y);
-      // the whole spot is in their sight (standing still there is what keeps him safe, and what settles the mist)
-      for (const n of watching) assert.ok(nearNest(n, m.x0, m.y) && nearNest(n, m.x1, m.y), `seed ${s}: the spot is half out of their sight`);
-      // the nests (heads up, and the z over them) stand clear of the mist
-      assert.ok(m.area!.bottom <= m.y - 140, `seed ${s}: the nests are in the mist`);
-      // the first step: plain to see (not hidden), a plain hop up, and in their sight
-      const step = st.platforms.find((p) => p.width < 200 && p.y < m.y && p.y > m.area!.bottom && Math.abs(p.x + p.width / 2 - mx) <= 220);
-      assert.ok(step && !m.hides!.includes(step.id) && m.y - step.y <= SAFE.rise1, `seed ${s}: no first step`);
-      assert.ok(watching.every((n) => nearNest(n, step.x + step.width / 2, step.y)), `seed ${s}: the first step is out of their sight`);
-      // two hops into the mist and he is out of their sight
-      const hidden = m.hides!.map((id) => st.platforms.find((p) => p.id === id)!).sort((a, b) => b.y - a.y);
-      assert.ok(watching.every((n) => !nearNest(n, hidden[1].x + hidden[1].width / 2, hidden[1].y)), `seed ${s}: still in their sight high in the mist`);
-    }
-    // two nests on one spot: on the same rhythm, one waking a little after the other, so both sleep long enough to climb out of sight
-    const pair = nests.filter((n) => n.y === spots[1].y);
-    assert.equal(pair[0].every, pair[1].every, `seed ${s}`);
-    let both = 0, best = 0;
-    for (let t = 0; t < pair[0].every * 2; t += 0.05) {
-      both = pair.every((n) => nestAt(n, t).phase === 'sleep') ? both + 0.05 : 0;
-      best = Math.max(best, both);
-    }
-    assert.ok(best >= 1.9, `seed ${s}: both sleep at once for only ${best.toFixed(2)} s`);
-  }
-});
-
-test('4-6: across the tree: ropes between nest ledges, each rope landing and leaving out of the eaglets\' sight', () => {
-  for (const s of SEEDS) {
-    const st = build(s);
-    const nests = st.proto.w4!.nests!;
-    assert.ok(st.proto.hints.some((h) => /All the way across the tree/.test(h.text)), `seed ${s}: not explained`);
-    const on = (p: Platform) => nests.filter((n) => n.y === p.y && n.x > p.x && n.x < p.x + p.width);
-    // the ledges with nests that a rope reaches
-    const roped = st.platforms.filter((p) => on(p).length && (st.ropes ?? []).some((r) => r.g0 === p.y || r.g1 === p.y));
-    // (round 5: a roll that climbs by turns crosses to the snakes' ledges instead, and has no nests across the tree)
-    if (st.proto.hints.some((h) => /rope after rope/.test(h.text))) {
-      assert.equal(roped.length, 0, `seed ${s}`);
-      continue;
-    }
-    assert.ok(roped.length >= 3, `seed ${s}: ${roped.length} nest ledges across the tree`);
-    assert.ok(roped.some((p) => on(p).length === 2), `seed ${s}: no ledge with two nests`);
-    for (const p of roped) {
-      for (const r of (st.ropes ?? []).filter((q) => q.g0 === p.y)) {
-        // the rope's ends over this ledge: he lets go or jumps up there, never where they can see him
-        for (const rx of [r.x0, r.x1].filter((x) => x >= p.x && x <= p.x + p.width)) {
-          for (const n of on(p)) assert.ok(rx < n.x0 - 60 || rx > n.x1 + 60, `seed ${s}: a rope ends in the eaglets' sight at ${rx}`);
-        }
-      }
-    }
-  }
-});
+// ---- the longer climb (Matt, 2026-10-25: stages vary, 4-6 is a four-minute one): the high mist with a ledge halfway (the eaglets'
+// tests retired with eaglet.ts, ENG-46A 12-17)
 
 test('4-6: the high mist: two tall columns, each with a ledge halfway that the lower mist shows and that settles the upper mist', () => {
   for (const s of SEEDS) {
