@@ -39,7 +39,6 @@ export interface AirWorld {
 
 const ROW = 16;
 const NONE: readonly Platform[] = [];
-const NO_SPANS: ReadonlyArray<[number, number]> = [];
 
 /**
  * Items by x (ENG-AIRFAST: the air test looked at every wall, lid and piece of the stage on every flood and every room question; a stage
@@ -154,63 +153,67 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
       if (at) at.push(w); else cutsAt[k] = [w];
     }
   }
-  // each row's free spans: the window (on the climb's own rows at least the climb) less the walls beside him there
-  const free: Array<ReadonlyArray<[number, number]>> = new Array(n);
+  // each row's free spans: the window (on the climb's own rows at least the climb) less the walls beside him there. All rows' spans in
+  // one flat list, as pairs: row k's are sp[2 first[k]] .. sp[2 first[k + 1]] (ENG-AIRFAST: a pair array a row was most of the garbage)
+  const first = new Int32Array(n + 1);
+  const sp: number[] = [];
   for (let k = 0; k < n; k++) {
+    first[k] = sp.length >> 1;
     const y = rows[k];
     const r = Math.max(reach(from.y0 - y), y >= from.y0 && y <= from.y1 ? 0 : -1);
-    if (r < 0) { free[k] = NO_SPANS; continue; }
-    let spans: Array<[number, number]> = [[Math.max(X0, from.x0 - r), Math.min(X1, from.x1 + r)]];
-    if (!(spans[0][1] > spans[0][0])) { free[k] = NO_SPANS; continue; }
+    if (r < 0) continue;
+    const a = Math.max(X0, from.x0 - r), b = Math.min(X1, from.x1 + r);
+    if (!(b > a)) continue;
     const at = cutsAt[k];
-    if (at) for (const w of at) {
+    if (!at) { sp.push(a, b); continue; }
+    let cur = CUT_A, next = CUT_B;
+    cur.length = 0;
+    cur.push(a, b);
+    for (const w of at) {
       const c = walls[w];
-      spans = cut(spans, c.x - world.half, c.x + c.width + world.half);
-      if (!spans.length) break;
+      cutFlat(cur, c.x - world.half, c.x + c.width + world.half, next);
+      const t = cur; cur = next; next = t;
+      if (!cur.length) break;
     }
-    free[k] = spans;
+    for (let q = 0; q < cur.length; q++) sp.push(cur[q]);
   }
-  // every span by one number: first[k] + i
-  const first = new Int32Array(n + 1);
-  for (let k = 0; k < n; k++) first[k + 1] = first[k] + free[k].length;
+  first[n] = sp.length >> 1;
   const reached = new Uint8Array(first[n]);
   // (where he comes down into each row from the one over it: the air he falls through there, before that row's own tops catch him; as
   // pairs a0, b0, a1, b1, ...)
   const comes: Array<number[] | undefined> = new Array(n);
   const stack: number[] = [];
-  const visit = (k: number, i: number) => { const f = first[k] + i; if (!reached[f]) { reached[f] = 1; stack.push(k, i); } };
+  // (a span by its one number f: row k's spans are first[k] .. first[k + 1] - 1, its ends sp[2f], sp[2f + 1])
+  const visit = (k: number, f: number) => { if (!reached[f]) { reached[f] = 1; stack.push(k, f); } };
   // start: the spans of every take-off row that hold the take-off's own x
   for (let k = 0; k < n; k++) {
     if (rows[k] < from.y0 || rows[k] > from.y1) continue;
-    const fk = free[k];
-    for (let i = 0; i < fk.length; i++) if (fk[i][0] < from.x1 && fk[i][1] > from.x0) visit(k, i);
+    for (let f = first[k]; f < first[k + 1]; f++) if (sp[2 * f] < from.x1 && sp[2 * f + 1] > from.x0) visit(k, f);
   }
+  const open: number[] = [], open2: number[] = [];
   while (stack.length) {
-    const i = stack.pop()!, k = stack.pop()!;
-    const s = free[k][i];
+    const f = stack.pop()!, k = stack.pop()!;
+    const s0 = sp[2 * f], s1 = sp[2 * f + 1];
     // up: through anything but a wall
-    if (k > 0) {
-      const up = free[k - 1];
-      for (let j = 0; j < up.length; j++) if (up[j][0] < s[1] && up[j][1] > s[0]) visit(k - 1, j);
-    }
+    if (k > 0) for (let g = first[k - 1]; g < first[k]; g++) if (sp[2 * g] < s1 && sp[2 * g + 1] > s0) visit(k - 1, g);
     // down: not through a top he stands on (a lid at this row's height); a lid whose top is the next row's catches him there
     if (k + 1 < n) {
-      const down = free[k + 1];
       // (rows hold every lid's top exactly, so the next row's lids are the only ones between the two)
       const lidsHere = lidAt.get(rows[k]) ?? NONE, lidsNext = lidAt.get(rows[k + 1]) ?? NONE;
-      for (let j = 0; j < down.length; j++) {
-        const t = down[j];
-        const a = Math.max(s[0], t[0]), b = Math.min(s[1], t[1]);
+      for (let g = first[k + 1]; g < first[k + 2]; g++) {
+        const a = Math.max(s0, sp[2 * g]), b = Math.min(s1, sp[2 * g + 1]);
         if (!(b > a)) continue;
-        let open: Array<[number, number]> = [[a, b]];
-        for (const p of lidsHere) { open = cut(open, p.x, p.x + p.width); if (!open.length) break; }
-        if (!open.length) continue;
+        let cur = open, next = open2;
+        cur.length = 0;
+        cur.push(a, b);
+        for (const p of lidsHere) { cutFlat(cur, p.x, p.x + p.width, next); const t = cur; cur = next; next = t; if (!cur.length) break; }
+        if (!cur.length) continue;
         let c = comes[k + 1];
         if (!c) comes[k + 1] = c = [];
-        for (const [o0, o1] of open) c.push(o0, o1);
-        for (const p of lidsNext) { open = cut(open, p.x, p.x + p.width); if (!open.length) break; }
-        if (!open.length) continue;
-        visit(k + 1, j);
+        for (let q = 0; q < cur.length; q++) c.push(cur[q]);
+        for (const p of lidsNext) { cutFlat(cur, p.x, p.x + p.width, next); const t = cur; cur = next; next = t; if (!cur.length) break; }
+        if (!cur.length) continue;
+        visit(k + 1, g);
       }
     }
   }
@@ -221,10 +224,23 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
     const x0 = p.x - world.land, x1 = p.x + p.width + world.land;
     const c = comes[k];
     if (c) for (let q = 0; q < c.length; q += 2) if (c[q] < x1 && c[q + 1] > x0) return true;
-    const fk = free[k];
-    for (let i = 0; i < fk.length; i++) if (reached[first[k] + i] && fk[i][0] < x1 && fk[i][1] > x0) return true;
+    for (let f = first[k]; f < first[k + 1]; f++) if (reached[f] && sp[2 * f] < x1 && sp[2 * f + 1] > x0) return true;
     return false;
   };
+}
+
+/** scratch lists for cutFlat (airFrom is never re-entered) */
+const CUT_A: number[] = [], CUT_B: number[] = [];
+
+/** `from` (spans as pairs) less x0..x1, into `to` (cleared first): cut's own rule, pair for pair */
+function cutFlat(from: readonly number[], x0: number, x1: number, to: number[]): void {
+  to.length = 0;
+  for (let q = 0; q < from.length; q += 2) {
+    const s0 = from[q], s1 = from[q + 1];
+    if (x1 <= s0 || x0 >= s1) { to.push(s0, s1); continue; }
+    if (x0 > s0) to.push(s0, x0);
+    if (x1 < s1) to.push(x1, s1);
+  }
 }
 
 /**
