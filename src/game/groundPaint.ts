@@ -543,7 +543,8 @@ export const BAND_FEATHER = 12;
 /**
  * THE BAND'S STRAIGHT BOTTOM (ENG-SOILSEAM, the lead 6:38 PM): every lip strip's moss band ends on one row (80 of 160), so where the
  * band meets the soil a straight edge ran along every bank. In each column of a lip's pixels (`px`, RGBA, w x h) the band is the longest
- * run of opaque rows (alpha 250 or more), found as despillLip finds it; its alpha is faded from whole BAND_FEATHER rows above its last
+ * run of opaque rows (alpha 250 or more), found as despillLip finds it, and each column's edge followed down from just above the lip's
+ * typical band bottom (so a band split by its own outline row is faded at its real edge, not left as a dash); its alpha is faded from whole BAND_FEATHER rows above its last
  * row to nothing just past it (the partly see-through rows under it with it), so the band melts into the soil under it at each column's
  * own edge. A column whose longest run is a root hanging on below the band, and every row above the fade (the moss and its tufts), keep
  * their own alpha. Returns the pixels changed.
@@ -565,8 +566,13 @@ export function featherLipBand(px: Uint8ClampedArray, w: number, h: number, rows
   const typical = found[found.length >> 1];
   let changed = 0;
   for (let x = 0; x < w; x++) {
-    const end = ends[x];
-    if (end < 0 || end > typical + 6 || end < rows) continue;
+    // (this column's edge: followed down from just above the lip's typical band bottom, through the band's dark outline rows too (alpha
+    //  128 or more); a column the band does not reach there has none; one whose run goes on far below is a root)
+    const from = typical - 3;
+    if (from < rows || px[(from * w + x) * 4 + 3] < 128) continue;
+    let end = from;
+    while (end + 1 < h && px[((end + 1) * w + x) * 4 + 3] >= 128) end++;
+    if (end > typical + 6) continue;
     // (whole at end - rows, nothing at end + 2: the band's own last rows and the edge rows under it)
     for (let y = end - rows + 1; y < Math.min(h, end + 4); y++) {
       const k = Math.max(0, Math.min(1, (end + 2 - y) / (rows + 1)));
