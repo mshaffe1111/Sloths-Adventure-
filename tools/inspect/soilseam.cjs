@@ -224,9 +224,10 @@ const ZOOMS = [1.0, 1.4815, 2.5];
           }
           return med(xs);
         };
-        // (the band where it is still whole: 12 of its 160 rows above its bottom on the head, where its fade starts; its last rows on the base)
+        // (the band where it takes the most darkening: its last rows before the fade (featherLipBand, 12 of its 160 rows over its bottom),
+        //  or its last rows where it is not faded (the base). Its faded rows hold only roots still opaque, darkened little by design)
         const fb0 = factor(yb - 2, yb - 0.5, true), fb1 = factor(yb - (lh / 160) * 12 - 1.5, yb - (lh / 160) * 12, true);
-        const above = Number.isNaN(fb0) ? fb1 : fb0, below = factor(yb + 2, yb + 5, false);
+        const above = Math.max(Number.isNaN(fb0) ? 0 : fb0, Number.isNaN(fb1) ? 0 : fb1), below = factor(yb + 2, yb + 5, false);
         // (THE HAIRLINE along the band's bottom: its warmth (red - blue) on the drawn bank in the rows at the band's bottom edge against the
         //  band 6-10 units above it, the median across the bank. Information, not judged: the warm fringe is in the lip strip's own pixels)
         const warm = (u0, u1) => {

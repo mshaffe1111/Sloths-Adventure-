@@ -320,8 +320,9 @@ export function shadeLip(ctx: C, w: number, x0: number, x1: number, y: number, v
   const [a, m, e] = rows, r = (LIP_W * g.lip.h) / g.lip.w / g.lip.h;
   const n = Math.max(2, Math.ceil((e - a) / (LIP_SHADE_ROWS * r))), step = (e - a) / n;
   for (let i = 0; i < n; i++) {
-    const ya = a + i * step, mid = ya + step / 2;
-    const k = mid <= m ? (mid - a) / (m - a) : (e - mid) / (e - m);
+    // (whole for the 3 rows before the fade starts: the band's last whole rows take the soil's whole darkening)
+    const ya = a + i * step, mid = ya + step / 2, m0 = m - 3 * r;
+    const k = mid <= m0 ? (mid - a) / (m0 - a) : mid <= m ? 1 : (e - mid) / (e - m);
     if (!(k > 0)) continue;
     ctx.save();
     ctx.beginPath();
