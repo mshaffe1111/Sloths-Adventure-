@@ -66,6 +66,7 @@ import { drawDrapedPair } from './pairArt.ts';
 import { drawFieldVine } from './vineFieldArt.ts';
 import { cachedLinearGradient } from './gradCache.ts';
 import { DRESS_FOOT, cachedBake, footCut, type DressFoot } from './columnDress.ts';
+import { inkContext, type InkBox } from './inkBox.ts';
 export { fitTrunks };
 type DecoLeaves = { x: number; y: number; w: number; flip?: boolean; kind?: 'bushWide' | 'fernClump' | 'bushTall' };
 let decoTrunks: ReadonlyArray<DecoTrunk> = [];
@@ -1511,7 +1512,13 @@ function drawWallChunks(
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
-      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      // (only the square's ink box, on the same mapping as the whole square: source pixel (u, v) lands where it did, nothing else is drawn)
+      const b = squareInk.get(cv);
+      if (b === null) continue;
+      const u0 = Math.max(CHUNK_PAD * s, b?.x0 ?? 0), v0 = Math.max(CHUNK_PAD * s, b?.y0 ?? 0);
+      const u1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.x1 ?? Infinity), v1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.y1 ?? Infinity);
+      if (!(u1 > u0 && v1 > v0)) continue;
+      ctx.drawImage(cv, u0, v0, u1 - u0, v1 - v0, cx * CHUNK + u0 / s - CHUNK_PAD, cy * CHUNK + v0 / s - CHUNK_PAD, (u1 - u0) / s, (v1 - v0) / s);
     }
   // the darkening with depth, by the view (drawSoil's, with the set-back shade folded into its colour)
   const [sr, sg, sb, sa] = WALL_SET_BACK;
@@ -2498,7 +2505,13 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
-      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      // (only the square's ink box, on the same mapping as the whole square: source pixel (u, v) lands where it did, nothing else is drawn)
+      const b = squareInk.get(cv);
+      if (b === null) continue;
+      const u0 = Math.max(CHUNK_PAD * s, b?.x0 ?? 0), v0 = Math.max(CHUNK_PAD * s, b?.y0 ?? 0);
+      const u1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.x1 ?? Infinity), v1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.y1 ?? Infinity);
+      if (!(u1 > u0 && v1 > v0)) continue;
+      ctx.drawImage(cv, u0, v0, u1 - u0, v1 - v0, cx * CHUNK + u0 / s - CHUNK_PAD, cy * CHUNK + v0 / s - CHUNK_PAD, (u1 - u0) / s, (v1 - v0) / s);
     }
   return true;
 }
@@ -2514,8 +2527,12 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   const size = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const cv = document.createElement('canvas');
   cv.width = cv.height = size;
-  const g = cv.getContext('2d');
-  if (!g) return null;
+  const g0 = cv.getContext('2d');
+  if (!g0) return null;
+  // (painted through inkContext: the square keeps the box its paint reaches, and only that box is stamped each frame, squareInk. A square
+  // is mostly air where a bank's top or end crosses it: drawn whole it cost a screen a frame of clear pixels in 4-42's basin, ENG-PERF47)
+  const ink = inkContext(g0);
+  const g = ink.ctx;
   g.imageSmoothingEnabled = true;
   g.imageSmoothingQuality = 'high';
   g.setTransform(scale, 0, 0, scale, -(x - CHUNK_PAD) * scale, -(y - CHUNK_PAD) * scale);
@@ -2523,13 +2540,18 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   // all painted yet keeps one gradient a bank, PERFORMANCE-RULES §8's per-frame limit)
   if (groundLook === 'bough') {
     drawBoughGround(g, banks, boughJoins, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300 }, true);
-    return cv;
+  } else {
+    groundDepth = groundLine(banks, groundCeilings(platforms, banks));
+    drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
+    groundDepth = null;
   }
-  groundDepth = groundLine(banks, groundCeilings(platforms, banks));
-  drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
-  groundDepth = null;
+  squareInk.set(cv, ink.box(INK_MARGIN));
   return cv;
 }
+/** each painted square's ink box (inkContext, its own pixels), or null where its paint reached nothing: only that box is stamped */
+const squareInk = new WeakMap<HTMLCanvasElement, InkBox | null>();
+/** clear pixels kept round a square's ink box, so the stamp's filtering at the box's edge reads only clear pixels, as the whole square's did */
+const INK_MARGIN = 4;
 
 /** a platform the branch loop may draw as a PERCH (drawPerchArt) over a climb's top: its own filter (R-165.687) */
 function perchable(p: Platform): boolean {
