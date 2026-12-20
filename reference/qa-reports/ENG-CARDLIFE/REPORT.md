@@ -117,5 +117,5 @@ the level's own) and laid hint rows carry no place (engine.ts:3770-3777). ownFir
 - A cut-back limit must name its cutter: the same push path brings back a card cut by a hazard lesson (ruling 1), and that comeback is pinned.
 
 ## Hours and cost
-- 5:54 PM to 7:42 PM ET (date); jobs 1 and 3 final at 7:12 PM; job 4 from 7:19 PM to 8:17 PM (budget 7:43 PM, then the lead's 7:43 PM go to the 8:29 PM hard stop); GO 5:58 PM (job 1) and 5:59 PM (job 3); budget 1 h 50 from GO (7:48 PM).
+- 5:54 PM to 8:17 PM ET (date); jobs 1 and 3 final at 7:12 PM; job 4 from 7:19 PM to 8:17 PM (budget 7:43 PM, then the lead's 7:43 PM go to the 8:29 PM hard stop); GO 5:58 PM (job 1) and 5:59 PM (job 3); budget 1 h 50 from GO (7:48 PM).
 - Cost: get_session reports no figure for this session; not known here.
