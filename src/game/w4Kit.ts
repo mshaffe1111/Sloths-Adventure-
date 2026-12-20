@@ -239,12 +239,12 @@ export function stepWaitCue(c: WaitCue, near: boolean, stuck: boolean, dt: numbe
   return { kind: c.kind, t, at: say ? clock : c.at, out, say };
 }
 
-/** is he near a spot on the ground (his feet on its ground, his middle within WAIT_CUE.far of it; `side`: only on that side of it, +1
- *  right, -1 left, as a frond's spot, whose far side is the gap it bridges)? */
-export function nearSpot(s: { x0: number; x1: number }, ground: number, px: number, feetY: number, side?: 1 | -1): boolean {
+/** is he near a spot on the ground (his feet on its ground, his middle within WAIT_CUE.far of it)? `gap`: the side its gap is on (a
+ *  frond's spot: the way it unrolls, +1 right, -1 left), where he is never near it: only on the spot and back from it */
+export function nearSpot(s: { x0: number; x1: number }, ground: number, px: number, feetY: number, gap?: 1 | -1): boolean {
   if (Math.abs(feetY - ground) > DOT_HELP.reach) return false;
-  const lo = side === 1 ? s.x0 - WAIT_CUE.far : s.x0 - (side === -1 ? 0 : WAIT_CUE.far);
-  const hi = side === -1 ? s.x1 + WAIT_CUE.far : s.x1 + (side === 1 ? 0 : WAIT_CUE.far);
+  const lo = gap === -1 ? s.x0 : s.x0 - WAIT_CUE.far;
+  const hi = gap === 1 ? s.x1 : s.x1 + WAIT_CUE.far;
   return px >= lo && px <= hi;
 }
 
@@ -252,7 +252,8 @@ export function nearSpot(s: { x0: number; x1: number }, ground: number, px: numb
  *  beside her. A far knot (DotKnot.from: only a slit frees it) has the tear's own cue (w4Net.ts SLIT_CUE) */
 export function knotWaitKind(k: Pick<DotKnot, 'mesh' | 'from'> & Partial<DotKnot>, phase: KnotPhase): WaitKind | null {
   if (k.from) return null;
-  if (phase === 'tied') return k.mesh ? 'netKnot' : null;
+  if (phase === 'tied') return k.mesh ? 'netKnot' : 'groundKnot';
+  if (phase === 'caught') return 'tangle';
   return null;
 }
 
