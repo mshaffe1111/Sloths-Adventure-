@@ -209,6 +209,10 @@ export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: 
   ctx.rect(w.x - 80, w.top, w.width + 160, w.bottom - w.top);
   ctx.clip();
   ctx.globalAlpha = alpha * Math.min(1, flow * 1.4);
+  // (plain smoothing: each body is a 168/233/355 x 598 picture stretched to its box, and under the game's 'high' it cost 9.6-14.3 ms a
+  //  frame at 4-5's fall foot; 'low' 4.0-4.7, the soft water reading the same. The bodies only; restore gives the context its own back.
+  //  ENG-FALLFRAME, the lead's ruling 12-19)
+  ctx.imageSmoothingQuality = 'low';
   const all = bodies(w.x, w.width);
   for (const b of all) {
     const f = FALL_FRAMES[b.n];
