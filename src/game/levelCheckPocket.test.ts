@@ -45,3 +45,21 @@ test('the plant: with the wall gone the leap off the vine into the pocket is lin
   console.log(`# open: reached ${[...v.reachableIds].sort((a, b) => a - b).join(' ')}`);
   assert.ok(v.reachableIds.includes(4), 'the pocket\'s floor is reached');
 });
+
+// (the lead, 12-20: the air test's landing is no wider than the game's. The engine (engine.ts onFloor) stands a falling Pokey on a piece
+// while his middle is within STAND_SIDE of his width, plus FORGIVE.landPx, past its end; the check counts Normal's, the smaller.)
+test('the air test lands him no further past a piece\'s end than the engine does, on either setting', async () => {
+  const { STAND_SIDE, HERO_WIDTH, FORGIVE } = await import('./physics.ts');
+  const { airFrom } = await import('./airPath.ts');
+  const land = STAND_SIDE * HERO_WIDTH + FORGIVE.normal.landPx;
+  for (const s of ['normal', 'easy'] as const) assert.ok(land <= STAND_SIDE * HERO_WIDTH + FORGIVE[s].landPx, `${s}: ${land} within the engine's`);
+  // a slot 60 px wide between two walls, and a piece whose end lies `d` px past the slot's far side, under the walls' tops: the air reaches
+  // it only while his middle, in the slot (16 px in from the wall's face), is within `land` of its end
+  const wallA = { id: 1, x: 0, y: 500, width: 200, height: 400, type: 'solid' } as Platform;
+  const wallB = { id: 2, x: 260, y: 500, width: 200, height: 400, type: 'solid' } as Platform;
+  const world = { walls: [wallA, wallB], lids: [wallA, wallB], half: 16, height: 48, land, lo: 0, hi: 2000 };
+  const piece = (d: number) => ({ id: 3, x: 244 + d, y: 700, width: 100, height: 20, type: 'solid' } as Platform);
+  const at = (d: number) => airFrom({ x0: 200, x1: 260, y0: 500, y1: 500 }, world, 100, () => 600, 900, [wallA, wallB, piece(d)])(piece(d));
+  assert.equal(at(Math.floor(land) - 1), true, 'just within the engine\'s reach past its end: landed');
+  assert.equal(at(Math.ceil(land) + 1), false, 'just past it: not landed');
+});
