@@ -41,12 +41,30 @@ have climbs past 500 px that the back-out now reaches). 4-1 middle N s4 149.8->1
 narrowed crumble rule (identical with followVine turned off). 4-8: every row's time moved (every run passes floor V's veils; child N
 median 284.5 -> 257.8 s).
 
+## Job 6 (the lead's GO 6:44 PM): 4-9 ring 2's crumbling stepping stones (commit 55d489812, on top of the jobs 1-5 head)
+- (a) **It is the bot.** DIRECT-49's `reference/qa-reports/DIRECT-49/logs/runC-thumb.txt` (5299a4bc4): a scripted thumb on the real
+  InputEngine (hold right, jump at each edge; holds 0.25 and 0.45 s; with and without a 0.3/0.6 s beat) crosses these stones
+  (10050..10940 Normal, 10020..10900 Easy) on both settings.
+- **Cause** (not the jump's aim): in World 4 he knows the leaf. Off the ledge over the ring zone the leaf opens (`overDeep`: the zone
+  270 px under the gap) and is kept held to the ground, so he glides on past the 130 px stone (kid Easy 7 on S2: x 10,162 still 11 px
+  over its top, past its end at 10,150), into the zone. After that miss the jump memory turns the spot into a double, which overshoots
+  further. Traced with FT_FRAMES (pad `jump` held through the whole flight).
+- **Change** (firsttimer.ts, `leafDrop` and one line after the in-flight leaf hold): once the jump's own hold is over, he lets go of the
+  leaf over the floor he means to land on: no deep drop under him (not `overDeep`) and that floor carries his way on (`fallsOntoWay`).
+  Guard: letting go only shortens his flight; it credits no reach or timing.
+- **Proof**: toy (130 px crumbling stones, 120 px gaps, 270 px over a floor, leaf known) base f0aef5788 `# pass 0 # fail 9` (the job 6
+  pair: adult s1, kid s2 fall into the zone) / head `# pass 9 # fail 0` (logs/job6/toys-base-f0aef5788.txt). castBots, against base and
+  against jobs 1-5 (logs/job6/cmp-vs-base.txt, cmp-vs-jobs1-5.txt):
+  4-9 S2 seeds 1-12 both, every bot: PASS 45 -> **106**/108, rescues 214 -> **2** (jobs 1-5 alone: 86, 28), worse 0. **Ring 2: 0.**
+  The last 2: kid N 8 x 28,491 (ring 5) and kid N 10 x 5,454 (ring 1), each "backed out by the climb ... 3 times" (he backs out cleanly,
+  then misses that zone's jump 3 times); both rows had more rescues on base (8 and 9) and on jobs 1-5 (1 and 2).
+  4-7 1-40 (S1): 360/360, 0 rescues, 0 worse (38 rows moved time). 4-8 1-40: 360/360, 0 worse (41 moved). 4-1..4-6: 0 worse; moved time:
+  4-2 101 rows, 4-3 70, 4-6 4, 4-5 1; 4-2's child is SLOWER: median Normal 388.2 -> 409.1 s, Easy 270.1 -> 283.8 s (none failing,
+  rescued, losing a life or under the floor). Test files: see the job 6 line below.
+
 ## Found, not mine
-- **4-9 ring 2's crumbling stepping stones** (110 px stones, 150 px gaps; S2, 26 of the 28 rescues left): with 8d75784ef the stones are
-  whole after every fall (traced `oooo`), job 1 backs him out each time, but the kid/adult OVERSHOOT the first stone off the ledge
-  (kid E 7: x 10,030 at y 1,676, past stone 33 into the gap) three times: "backed out by the climb at x 9700 3 times". The hop's aim onto
-  a short stone is its own bot skill (DIRECT-49 77137bcbb names the same overshoot); not in my five jobs. Ring 5's last 2 (S2): Easy
-  seeds 7, 9, the same jump missed 3 times after a clean back-out.
+- (was found here at the jobs 1-5 final; became job 6 above) 4-9 ring 2's stones measure 110 px on Normal and 130 px on Easy in
+  S2's build (RealPlay seeds 1 and 7), not the 160 px the lead's 6:18 PM note expected.
 - **castBots --input touch** on 4-8 seeds 7, 22, 39 (base): far worse than fake (13 rescues for child E s39); the lead's carried item, not chased (logs/repro/j5-cast-touch.txt).
 - REL-48's page plays of 4-8 were kid Easy and adult Normal only (plays48 logs): the two child seeds had no page play to match; judged by
   what a person does. Why the page's kid Easy s39 went at x 17,153 was not traced: the headless margin was one frame (3.98 vs 3.97 s).
