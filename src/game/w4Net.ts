@@ -108,10 +108,11 @@ export function slitOpen(st: SlitState, T: SlitTimes = SLIT, since = 0): number 
  * SHOWING AND SAYING THE PLACE (ENG-SLITCUE; Matt 12-19 on 4-5: "There is nothing to signal dot to drop the additional netting"): a shut
  * slit shows the knot spot's own glowing mark at its hold place (w4Play.ts drawSpotMark, the mark a knot's spot has), fading once she is
  * through (slitMark); while he is on its net (or hangs by its far knot) Dot waits at the tear's near edge, facing him (dotAtSlit `waiting`);
- * and hanging still there anywhere but the place for `stuck` seconds, she says where (SLIT_WHERE), again at most every `again` seconds.
+ * and hanging still there anywhere but the place for `stuck` seconds, she says where (SLIT_WHERE), ONCE a stage (the page says the same
+ * words once a stage, dotSay.ts REPEAT.plain: Matt 10-29; the lead's ruling 12-20), and it comes down once the far knot is free (W4Host.unsay).
  * `frame`: seconds of that still before the view has eased over to frame the tear with him (w4Play.ts look). `far`: how near (px) his hands come to a far knot that only a slit frees to count as hanging by it ("hang still by the bundle")
  */
-export const SLIT_CUE = { stuck: 2, again: 12, far: 200, edge: 40, glide: 0.3, frame: 1 } as const;
+export const SLIT_CUE = { stuck: 2, far: 200, edge: 40, glide: 0.3, frame: 1 } as const;
 
 /** how bright a slit's mark at its hold place is (0 = gone): lit while it is shut or she is in it, fading once she is through (as a
  *  freed knot's mark does, w4Kit.ts KNOT_MARK_FADE) */
@@ -134,15 +135,16 @@ export const SLIT_WHERE: string = DOT_LINES.find((q) => q[0] === SLIT_WHERE_ID)?
 export interface SlitCue {
   /** seconds he has hung still in the wrong place */
   t: number;
-  /** the clock when she last said where (-Infinity: not yet) */
+  /** the clock when she said where (-Infinity: not yet; she says it once) */
   at: number;
 }
 export const newSlitCue = (): SlitCue => ({ t: 0, at: -Infinity });
 
-/** one frame: `stuck` = he hangs still on the slit's net (or by its far knot), not in its place, while it is shut. `say`: she says it now */
+/** one frame: `stuck` = he hangs still on the slit's net (or by its far knot), not in its place, while it is shut. `say`: she says it now
+ *  (once: never again once said) */
 export function stepSlitCue(c: SlitCue, stuck: boolean, dt: number, clock: number): SlitCue & { say: boolean } {
   const t = stuck ? c.t + dt : 0;
-  const say = stuck && t >= SLIT_CUE.stuck && clock - c.at >= SLIT_CUE.again;
+  const say = stuck && t >= SLIT_CUE.stuck && c.at === -Infinity;
   return { t, at: say ? clock : c.at, say };
 }
 

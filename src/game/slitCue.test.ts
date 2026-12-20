@@ -3,8 +3,8 @@
  * signal dot to drop the additional netting the 2nd time."). He hung still at the top right of the slit's net, beside the far bundle, whose
  * knot only the slit frees: nothing happened and nobody said why. Now (w4Net.ts SLIT_CUE, w4Play.ts):
  *   - hanging still on a shut slit's net (or by the far knot it frees) anywhere but its hold place for SLIT_CUE.stuck (2 s), Dot says
- *     where: "Not there! Hang still here, by the tear." (dotLinesData.ts 'w4.slit.where'), again at most every SLIT_CUE.again (12 s) while
- *     he stays stuck; never in the place; never once the slit is open;
+ *     where: "Not there! Hang still here, by the tear." (dotLinesData.ts 'w4.slit.where'), ONCE a stage (the page's own rule, dotSay.ts
+ *     REPEAT.plain); never in the place; never once the slit is open; and it is taken down once the far knot is free (W4Host.unsay);
  *   - while he is on its net and it is shut, Dot is out at the tear (W4Play.dotOut: her line is said from there, no second Dot by him).
  * The REAL engine on the slit's toy row (direct/netSlitHarness.ts, 4-52), both settings; and the page's path for the line (engineGuideLine,
  * DotSay, GuideQueue on Tips and on Help: queueLaid.test.ts 5d's harness), a fresh save: it must START on the card within 3 s of his wait.
@@ -51,7 +51,9 @@ function play<R>(s: S, fn: (r: RealPlay, card: () => Array<{ text: string; t: nu
       const was = e.callbacks.onGuide;
       e.callbacks.onGuide = (text: string, sec: number, passed?: boolean, opts: E = {}) => {
         was?.(text, sec, passed, opts);
-        if (passed || !text) return;
+        // (a line whose moment has passed goes, up or waiting, as DotGuide.tsx passedLine takes it down)
+        if (passed) { const pl = engineGuideLine(text, NET_SLIT_TOY, { dot: true }); if (pl) q.clear((w) => w.key === pl.key, clock); return; }
+        if (!text) return;
         const gl = engineGuideLine(text, NET_SLIT_TOY, { dot: true, ms: sec * 1000, ...opts });
         if (gl) dot.say(gl, clock);
       };
@@ -65,6 +67,7 @@ function play<R>(s: S, fn: (r: RealPlay, card: () => Array<{ text: string; t: nu
         for (const ev of q.drain()) if (ev.type === 'start') shown.push({ text: ev.show.line.text, t: clock / 1000 });
         return out;
       };
+      cardNow = () => q.cur?.line.text ?? null;
       return fn(r, () => shown, () => clock / 1000);
     });
   } finally {
@@ -98,10 +101,12 @@ function toPlace(r: RealPlay) {
   assert.ok(r.p.netId === 1 && Math.abs(r.p.y - sl.feet) < 6, `at the slit's place (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)})`);
 }
 
+/** the line on Dot's card now (the page's queue) */
+let cardNow: () => string | null = () => null;
 const saidWhere = (r: RealPlay) => r.said.filter((q) => q.text === WHERE);
 
 for (const s of ['normal', 'easy'] as const) {
-  test(`${s}: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), not again within 12 s`, () => {
+  test(`${s}: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once`, () => {
     play(s, (r, card, clock) => {
       toTopRight(r);
       const t0 = clock();
@@ -114,11 +119,15 @@ for (const s of ['normal', 'easy'] as const) {
       console.log(`# ${s}: engine said it at ${JSON.stringify(engineAt)} s after he hung still; on the card at ${JSON.stringify(card().filter((q) => q.text === WHERE).map((q) => +(q.t - t0).toFixed(2)))} s`);
       assert.ok(engineAt.length >= 1, `Dot never said where (engine said: ${JSON.stringify(r.said.map((q) => q.text))})`);
       assert.ok(engineAt[0] >= 2 && engineAt[0] <= 2.4, `the first time 2 s after he hung still, not sooner (at ${engineAt[0]} s)`);
-      for (let k = 1; k < engineAt.length; k++) assert.ok(engineAt[k] - engineAt[k - 1] >= 12 - 1e-6, `not again within 12 s: ${JSON.stringify(engineAt)}`);
-      assert.ok(engineAt.length >= 2 && engineAt[1] <= 14.5, `said again while he stays stuck: ${JSON.stringify(engineAt)}`);
+      assert.equal(engineAt.length, 1, `said once in 26 s still there, never again (Matt 10-29: the same words once a stage): ${JSON.stringify(engineAt)}`);
       const first = card().find((q) => q.text === WHERE);
       assert.ok(first, `the line reached the card (shown: ${JSON.stringify(card())})`);
       assert.ok(first!.t - t0 <= 3, `on the card within 3 s of his wait (${(first!.t - t0).toFixed(2)} s)`);
+      assert.equal(card().filter((q) => q.text === WHERE).length, 1, 'on the card once');
+      // (he moves and hangs still again: not said again)
+      for (let i = 0; i < 30; i++) r.frame({ left: true });
+      for (let i = 0; i < 30 * 4; i++) r.frame({});
+      assert.equal(saidWhere(r).length, 1, 'not again after he moves and stops again');
       assert.equal(w4(r).slits[0].phase, 'shut', 'nothing opened');
     });
   });
@@ -170,3 +179,24 @@ test('the line as the page builds it: Dot\'s, on Tips and on Help (and with the 
   assert.equal(gl.who, 'Dot');
   for (const h of ['reminders', 'teach'] as const) assert.ok(helpAllows(gl, h, new Set()), h);
 });
+
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)`, () => {
+    play(s, (r, card) => {
+      toTopRight(r);
+      for (let i = 0; i < 30 * 3 && cardNow() !== WHERE; i++) r.frame({});
+      assert.equal(cardNow(), WHERE, `the line is on the card (shown: ${JSON.stringify(card())})`);
+      toPlace(r);
+      let freedAt = -1;
+      for (let i = 0; i < 30 * 8 && freedAt < 0; i++) {
+        r.frame({});
+        if (w4(r).knots[0].phase === 'free') freedAt = i;
+      }
+      assert.ok(freedAt >= 0, 'the far knot was freed');
+      assert.ok(r.passed.some((q) => q.text === WHERE), `the engine took it down (passed: ${JSON.stringify(r.passed)})`);
+      assert.notEqual(cardNow(), WHERE, 'not on the card once the knot is free');
+      for (let i = 0; i < 30 * 3; i++) r.frame({});
+      assert.notEqual(cardNow(), WHERE, 'and it does not come back');
+    });
+  });
+}

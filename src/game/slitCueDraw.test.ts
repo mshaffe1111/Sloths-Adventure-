@@ -81,9 +81,9 @@ test('Dot waits at the tear\'s near edge, at its middle\'s height, facing him, w
   drawSlitDot(ctx, S, { phase: 'shut', t: 0 }, 0, SLIT, true);
 });
 
-test('the cue: said after 2 s still in the wrong place, not before, not again within 12 s; moving starts it again', () => {
+test('the cue: said after 2 s still in the wrong place, not before, and only once (never again, however long, however often he stops)', () => {
   let c = newSlitCue();
-  let said: number[] = [];
+  const said: number[] = [];
   let clock = 0;
   const run = (secs: number, stuck: boolean) => {
     for (let i = 0; i < Math.round(secs * 30); i++) {
@@ -97,13 +97,10 @@ test('the cue: said after 2 s still in the wrong place, not before, not again wi
   assert.deepEqual(said, [], 'not before 2 s');
   run(0.2, true);
   assert.equal(said.length, 1, 'at 2 s');
-  run(9, true);
-  assert.equal(said.length, 1, 'not again within 12 s');
-  run(3.5, true);
-  assert.equal(said.length, 2, 'again 12 s after');
-  assert.ok(said[1] - said[0] >= 12 - 1e-6);
-  said = [];
+  run(30, true);
+  assert.equal(said.length, 1, 'not again, still there 30 s');
   run(0.5, false);
-  run(1.9, true);
-  assert.deepEqual(said, [], 'moving starts the 2 s again');
+  run(5, true);
+  assert.equal(said.length, 1, 'not again after he moves and stops again');
+  assert.equal('again' in SLIT_CUE, false, 'no repeat clock');
 });

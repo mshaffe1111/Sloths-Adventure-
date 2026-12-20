@@ -154,6 +154,9 @@ export interface W4Host {
   tip(key: string, text: string, seconds: number, o?: TipOpts): void;
   /** a Dot line, every time (a note she reads aloud) */
   say?(text: string, seconds: number): void;
+  /** the moment a line was about has passed: take it down, up or waiting (DotGuide.tsx passedLine; a slit's "Not there!" once its far
+   *  knot is free, ENG-SLITCUE) */
+  unsay?(text: string): void;
   /** keep a find in the satchel SILENTLY (a note Dot has just read off a leaf): no bell, no burst, no card */
   keep?(findId: string): void;
   float(text: string, x: number, y: number, color: string): void;
@@ -627,6 +630,8 @@ export class W4Play {
       }
       if (now.phase === 'free' && was.phase !== 'free') {
         now.freedAt = h.t;
+        // (a far knot freed through its slit: her "Not there!" is old news, down now if it is up or waiting: ENG-SLITCUE)
+        if ((w4.slits ?? []).some((s, j) => s.knot === i && this.slitCue[j]?.at > -Infinity)) h.unsay?.(SLIT_WHERE);
         h.sfx('knot');
         h.float('DOT PICKED THE KNOT!', k.x, k.y - 30, '#a7f3d0');
       } else if (was.freedAt !== undefined) now.freedAt = was.freedAt;
