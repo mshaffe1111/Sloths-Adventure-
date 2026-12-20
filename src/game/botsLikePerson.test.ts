@@ -9,12 +9,15 @@
  *   4. a crumble: he never stands a beat on one (the pad pause, padPause), as on 4-9's crumbling ledge at a vine's top.
  *   5. a horn lookout's veils (4-8's floor V): in a veil he waits at its far side, and he holds the stick across a dash (hidePlan, rhythm).
  *   6. crumbling stepping stones (4-9's ring 2), told of the leaf: he lets the leaf go over the stone he lands on (leafDrop).
+ *   7. a moss run's dip before its lip (4-7's last run): riding it forward is never a fall back (mossRide). On a line with no moss in the
+ *      engine (moss is 4-7's piece) the toy has nothing to ride and is skipped.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
-import { withFixtureConfig } from './realPlay.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { LEAF_TEACH } from './direct/leafHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { HORN_LOOK_TOY, hornLookToyLayout } from './direct/hornLookHarness.ts';
@@ -211,3 +214,37 @@ for (const [name, who] of WHO) {
     }
   });
 }
+
+/**
+ * 4-7's last run, as laid on Easy (x 46,150-48,250, shifted by -45,750, -4,360): moss into a dip, a small rise, down to the lip over a catch
+ * 600 px under it, a vine up from the catch to the shrine's ledge. Riding the dip at full speed with no input, the route's next point past
+ * it sits lower, and the off-route rewind counted the ride as falls back: kid and adult Easy 0/40, 'fell back down from here 3 times' at
+ * x ~47,074. A person just rides it; DIRECT-47B's scripted run reaches the shrine on Easy (164.5 s).
+ */
+function mossDipRow(): unknown {
+  return {
+    width: 4400, height: 2000, spawn: { x: 160, floor: 500 }, exit: { x: 3640, floor: 320 },
+    beats: [
+      { name: 'A the top', x0: 0, x1: 400, floors: [{ x0: 0, x1: 400, y: 500, style: 'moss_stone' }], says: [{ x: 220, text: LEAF_TEACH, teach: true }] },
+      { name: 'B the run', x0: 400, x1: 2500, moss: [{ pts: [{ x: 400, y: 500 }, { x: 1200, y: 800 }, { x: 1500, y: 750 }, { x: 2300, y: 1060 }, { x: 2500, y: 1020 }], ends: ['ground', 'lip'] }] },
+      { name: 'C the catch', x0: 2500, x1: 3200, floors: [{ x0: 2500, x1: 3200, y: 1620, style: 'moss_stone' }], climbs: [{ x: 3176, top: 320, bottom: 1620 }] },
+      { name: 'D the top', x0: 3200, x1: 4400, floors: [{ x0: 3200, x1: 4400, y: 320, style: 'moss_stone' }] },
+    ],
+  };
+}
+
+test('4-7\'s last moss run, its dip before the lip: the kid and the adult on Easy ride it, never "fell back down", no rescue', (t) => {
+  const id = HORN_LOOK_TOY;
+  const row = mossDipRow() as ReturnType<typeof hornLookToyLayout>;
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: row, easy: row }] };
+  try {
+    const runs = withFixtureConfig(threadFixtureLevel(id), () => ((new RealPlay(id, 1) as unknown as { e: { mossPaths?: unknown[] } }).e.mossPaths ?? []).length);
+    if (!runs) { t.skip('no moss in this engine (4-7\'s piece)'); return; }
+    for (const bot of ['kid', 'adult'] as const) for (const seed of [1, 2]) {
+      const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, 'easy', id, seed));
+      assert.ok(r.pass && r.rescues === 0, `${bot} easy seed ${seed}: ${r.end}, ${r.rescues} rescues, stuck ${JSON.stringify(r.stuck)}`);
+    }
+  } finally {
+    delete DIRECT_LEVELS[id];
+  }
+});

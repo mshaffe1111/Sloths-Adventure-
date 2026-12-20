@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: 4-7's last moss run, its dip before the lip: the kid and the adult on Easy ride it, never "fell back down", no rescue
+ok 1 - 4-7's last moss run, its dip before the lip: the kid and the adult on Easy ride it, never "fell back down", no rescue
+  ---
+  duration_ms: 446.742864
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1322.460379
