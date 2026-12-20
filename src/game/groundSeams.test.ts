@@ -7,7 +7,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FILL_INSET, LIP_MAT, LIP_W, fillParts, lipShadeRows } from './groundPaint.ts';
+import { FILL_INSET, LIP_MAT, LIP_W, fillCopies, isCleanFill, lipShadeRows } from './groundPaint.ts';
 import { FILL_TRIM } from './groundTrimData.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { LIP_UNDER, faceCut, lipUnder, stepDownTo, stepFootLips } from './protoArt.ts';
@@ -15,9 +15,8 @@ import { paintedBank } from './w1Pits.ts';
 import { RealPlay } from './realPlay.ts';
 import type { Platform } from './types.ts';
 
-test("every soil fill, in every world, keeps its columns on the exact brick lattice, less only the edges its sheet bled into; a cut side's columns come from a clean fill (ENG-SOILSEAM: FILL_INSET on every edge, stretched both ways, jogged every soil row seam ~1.8 units sideways; R-165.146 / R-165.129: the bleed)", () => {
+test("every soil fill, in every world, is drawn whole on the exact brick lattice: a fill its sheet bled into is made clean once, each cut edge copied 1:1 from a clean fill's same edge (ENG-SOILSEAM: FILL_INSET on every edge, stretched, jogged every soil row seam ~1.8 units sideways; R-165.146 / R-165.129: the bleed)", () => {
   let n = 0, cut = 0;
-  const SIZE = 600.6;
   for (const [ws, g] of Object.entries(GROUND_FRAMES)) {
     const w = Number(ws), tr = FILL_TRIM[w];
     assert.ok(tr && tr.length === g.fills.length, `world ${w}: every fill has its measured cuts (python3 tools/art/hfground/filltrim.py)`);
@@ -25,33 +24,33 @@ test("every soil fill, in every world, keeps its columns on the exact brick latt
       const where = `world ${w} fill ${v}`;
       const [t, r, b, l] = tr[v];
       for (const e of [t, r, b, l]) assert.ok(e === 0 || (e >= FILL_INSET && e <= 6), `${where}: a cut edge loses the bleed's 3-6 px, an uncut one none (${tr[v]})`);
-      const parts = fillParts(w, v, SIZE);
-      const k = SIZE / f.w;
-      // (the fill's own piece: never its cut rows or columns; each column where the whole fill puts it, to within the hair it is drawn over
-      //  a cut side; its rows over the whole height, so a row moves at most by the rows cut)
-      const [sx, sy, sw, sh, dx, dy, dw, dh] = parts[0];
-      assert.equal(sx, f.x + l); assert.equal(sy, f.y + t); assert.equal(sw, f.w - l - r); assert.equal(sh, f.h - t - b);
-      for (const [px, at] of [[sx - f.x, dx], [sx - f.x + sw, dx + dw]] as const) assert.ok(Math.abs(at - px * k) <= 0.61, `${where}: column ${px} at ${at}, the lattice puts it at ${px * k}`);
-      assert.ok(dy === 0 && Math.abs(dh - SIZE) < 1e-9, `${where}: its rows over the tile's height`);
-      // (a cut side's piece comes from a fill whose same side is whole, from that side, and every point of the tile is drawn)
-      for (const [qx, qy, qw, qh] of parts.slice(1)) {
-        const j = g.fills.findIndex((o) => qx >= o.x && qy >= o.y && qx + qw <= o.x + o.w && qy + qh <= o.y + o.h);
-        assert.ok(j >= 0 && qw < 7, `${where}: a cut side drawn from inside one fill`);
-        const o = g.fills[j], side = qx === o.x ? 3 : 1;
-        assert.ok(side === 3 || qx + qw === o.x + o.w, `${where}: from fill ${j}'s own edge`);
-        assert.equal(FILL_TRIM[w][j][side], 0, `${where}: its cut side drawn from fill ${j}'s side ${side}, which is whole`);
+      const plan = fillCopies(w, v);
+      if (!(t || r || b || l)) { assert.equal(plan, null, `${where}: clean, drawn from the sheet as it is`); n++; return; }
+      assert.ok(plan, `${where}: made clean`);
+      // (the fill whole first, 1:1 at its own place)
+      assert.deepEqual(plan[0], [f.x, f.y, f.w, f.h, 0, 0, f.w, f.h], `${where}: the fill whole first`);
+      // (then each cut edge, exactly its cut band, 1:1 from a fill whose same edge is whole, from that edge)
+      const bands: Array<[number, number, number, number, number]> = [];
+      if (l) bands.push([3, 0, 0, l, f.h]);
+      if (r) bands.push([1, f.w - r, 0, r, f.h]);
+      if (t) bands.push([0, 0, 0, f.w, t]);
+      if (b) bands.push([2, 0, f.h - b, f.w, b]);
+      assert.equal(plan.length, 1 + bands.length, `${where}: one copy a cut edge`);
+      bands.forEach(([side, bx, by, bw, bh], i) => {
+        const [sx, sy, sw, sh, dx, dy, dw, dh] = plan[1 + i];
+        assert.deepEqual([dx, dy, dw, dh], [bx, by, bw, bh], `${where}: edge ${side} copied over exactly its cut band`);
+        assert.ok(sw === dw && sh === dh, `${where}: edge ${side} copied 1:1`);
+        const j = g.fills.findIndex((o) => sx >= o.x && sy >= o.y && sx + sw <= o.x + o.w && sy + sh <= o.y + o.h);
+        assert.ok(j >= 0 && j !== v, `${where}: edge ${side} from inside another fill`);
+        const o = g.fills[j];
+        assert.ok(sx - o.x === dx && sy - o.y === dy, `${where}: edge ${side} from the same place in fill ${j}`);
+        assert.equal(FILL_TRIM[w][j][side], 0, `${where}: edge ${side} from fill ${j}, whose same edge is whole`);
         cut++;
-      }
-      if (l || r) assert.equal(parts.length, 1 + (l ? 1 : 0) + (r ? 1 : 0), `${where}: each cut side filled`);
-      else assert.equal(parts.length, 1, `${where}: one piece (bankCull.test.ts: a bank's pieces a frame)`);
-      for (let gy = 0; gy <= 20; gy++) for (let gx = 0; gx <= 20; gx++) {
-        const X = (gx / 20) * (SIZE - 0.01), Y = (gy / 20) * (SIZE - 0.01);
-        assert.ok(parts.some(([, , , , px, py, pw, ph]) => X >= px && X <= px + pw && Y >= py && Y <= py + ph), `${where}: (${X.toFixed(1)}, ${Y.toFixed(1)}) of the tile drawn`);
-      }
+      });
       n++;
     });
   }
-  assert.ok(n >= 40 && cut >= 3, `${n} fills checked, ${cut} cut sides filled`);
+  assert.ok(n >= 40 && cut >= 20, `${n} fills checked, ${cut} cut edges made clean`);
 });
 
 test("the lip's band takes the soil's darkening only under its moss: from LIP_MAT, none, to its band's bottom (LIP_BAND, row 80 of 160 in every world's lip), whole (ENG-SOILSEAM)", () => {
@@ -206,7 +205,8 @@ test("a dip pocket's soil (gen2 World 1) is painted into the ground's squares wi
     const st = { brokeAt: new Map(), movedAt: new Map() };
     for (let i = 0; i < 4; i++) drawProtoScene(main, plats, [], [], 0, view, st);
     const fill = GROUND_FRAMES[1].fills;
-    const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
+    // (a soil tile: from a fill on the sheet, or from a fill made clean once, ENG-SOILSEAM)
+    const soil = (r: Rec) => (sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)) || (r.a.length === 8 && isCleanFill(r.src));
     assert.ok(recs.some((r) => r.into !== 'main' && soil(r)), 'the ground squares were painted with soil');
     const live = recs.filter((r) => r.into === 'main' && soil(r));
     assert.equal(live.length, 0, `${live.length} soil tiles drawn live over the ground's squares (the pocket's: laid from the view, a lighter box)`);
@@ -236,8 +236,9 @@ test('a sheet arriving in play never throws the painted ground away: the squares
     const view = { x0: 10240, x1: 11263, y0: 1280, y1: 1791 };
     const st = { brokeAt: new Map(), movedAt: new Map() };
     const fill = GROUND_FRAMES[1].fills;
-    const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
-    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
+    // (a soil tile: from a fill on the sheet, or from a fill made clean once, ENG-SOILSEAM)
+    const soil = (r: Rec) => (sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)) || (r.a.length === 8 && isCleanFill(r.src));
+    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object) && !isCleanFill(r.src);
     for (let i = 0; i < 6; i++) drawProtoScene(main, plats, [], [], 0, view, st);
     recs.length = 0;
     drawProtoScene(main, plats, [], [], 0, view, st);
@@ -283,8 +284,9 @@ test('THE RING: the squares just outside the view are painted ahead of it, so a 
     const main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D;
     const st = { brokeAt: new Map(), movedAt: new Map() };
     const fill = GROUND_FRAMES[1].fills;
-    const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
-    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
+    // (a soil tile: from a fill on the sheet, or from a fill made clean once, ENG-SOILSEAM)
+    const soil = (r: Rec) => (sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)) || (r.a.length === 8 && isCleanFill(r.src));
+    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object) && !isCleanFill(r.src);
     /** one frame with the view's top at `y0` (world): the soil tiles drawn live, the squares drawn, the soil painted into squares */
     const frame = (y0: number) => {
       main.setTransform(2, 0, 0, 2, -10240 * 2, -y0 * 2);
@@ -438,8 +440,9 @@ test('a zooming camera keeps the painted ground: across a scale change no square
     const view = { x0: 20480, x1: 21503, y0: 1280, y1: 1791 };
     const st = { brokeAt: new Map(), movedAt: new Map() };
     const fill = GROUND_FRAMES[1].fills;
-    const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
-    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
+    // (a soil tile: from a fill on the sheet, or from a fill made clean once, ENG-SOILSEAM)
+    const soil = (r: Rec) => (sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)) || (r.a.length === 8 && isCleanFill(r.src));
+    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object) && !isCleanFill(r.src);
     // (as the engine draws: the view's height in world units, the soil's darkening laid out for it, follows the zoom: engine.ts setDepthView)
     const at = (s: number) => {
       main.setTransform(s, 0, 0, s, -20480 * s, -1280 * s);
@@ -491,8 +494,9 @@ test("a zooming camera keeps the painted bank wall (2-6's): across a scale chang
     const main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D;
     const view = { x0: 30240, x1: 31263, y0: 1280, y1: 1791 };
     const fill = GROUND_FRAMES[2].fills;
-    const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
-    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
+    // (a soil tile: from a fill on the sheet, or from a fill made clean once, ENG-SOILSEAM)
+    const soil = (r: Rec) => (sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)) || (r.a.length === 8 && isCleanFill(r.src));
+    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object) && !isCleanFill(r.src);
     const at = (s: number) => main.setTransform(s, 0, 0, s, -30240 * s, -1280 * s);
     at(2);
     for (let i = 0; i < 6; i++) drawEarthWall(main, wall, view);

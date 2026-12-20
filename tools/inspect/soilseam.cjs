@@ -70,6 +70,49 @@ const ZOOMS = [1.0, 1.4815, 2.5];
     }
     return out;
   }, ZOOMS);
+  // ---- (3) the clean copy against the two-piece draw it replaced (ENG-SOILSEAM option A, 5bcb7aa0f's fillParts): each cut fill drawn
+  //      as one tile both ways at three zooms; the copy's bake time and memory, per world ----
+  const copies = process.env.SOILSEAM_ROWS === '0' ? [] : await pg.evaluate(async (ZOOMS) => {
+    const gp = await import('/src/game/groundPaint.ts');
+    const ad = await import('/src/game/groundAtlasData.ts');
+    const td = await import('/src/game/groundTrimData.ts').catch(() => null);
+    if (!td || !gp.fillTile) return [{ err: 'no clean fills on this build' }];
+    const out = [];
+    for (let w = 1; w <= 10; w++) {
+      if (!gp.warmGround(w)) continue;
+      const g = ad.GROUND_FRAMES[w], img = gp.groundSheetImage(w), T = td.FILL_TRIM[w];
+      for (let v = 0; v < g.fills.length; v++) {
+        if (!T[v].some((e) => e > 0)) continue;
+        const f = g.fills[v], [t, r, b, l] = T[v], H = 0.6;
+        for (const s of ZOOMS) {
+          const size = 600.6, kx = size / f.w, ky = size / f.h, N = Math.ceil(size * s);
+          const draw = (paint) => { const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.setTransform(s, 0, 0, s, 0, 0); paint(x); return x.getImageData(0, 0, N, N).data; };
+          const C = draw((x) => { const [src, sx, sy, sw, sh] = gp.fillTile(w, v, img); x.drawImage(src, sx, sy, sw, sh, 0, 0, size, size); });
+          const A = draw((x) => {
+            const x0 = l * kx - (l ? H : 0), y0 = t * ky - (t ? H : 0), x1 = (f.w - r) * kx + (r ? H : 0), y1 = (f.h - b) * ky + (b ? H : 0);
+            x.drawImage(img, f.x + l, f.y + t, f.w - l - r, f.h - t - b, x0, y0, x1 - x0, y1 - y0);
+            const don = (side) => g.fills[g.fills.findIndex((_, i) => T[i][side] === 0)];
+            if (l) { const d = don(3); x.drawImage(img, d.x, d.y + t, l, f.h - t - b, 0, t * ky, l * kx, (f.h - t - b) * ky); }
+            if (r) { const d = don(1); x.drawImage(img, d.x + d.w - r, d.y + t, r, f.h - t - b, (f.w - r) * kx, t * ky, r * kx, (f.h - t - b) * ky); }
+            if (t) { const d = don(0); x.drawImage(img, d.x, d.y, d.w, t, 0, 0, size, t * ky); }
+            if (b) { const d = don(2); x.drawImage(img, d.x, d.y + d.h - b, d.w, b, 0, (f.h - b) * ky, size, b * ky); }
+          });
+          let mx = 0, sum = 0, n = 0, over8 = 0;
+          for (let y = 2; y < N - 2; y++) for (let x = 2; x < N - 2; x++) { const i = (y * N + x) * 4; let d = 0; for (let c = 0; c < 4; c++) d = Math.max(d, Math.abs(C[i + c] - A[i + c])); mx = Math.max(mx, d); sum += d; n++; if (d > 8) over8++; }
+          out.push({ w, v, s, max: mx, mean: +(sum / n).toFixed(3), over8 });
+        }
+      }
+    }
+    const stats = [...gp.cleanFillStats.entries()].map(([w, q]) => ({ w, ms: +q.ms.toFixed(1), mb: +(q.bytes / 1048576).toFixed(1), count: q.count }));
+    return [{ stats }, ...out];
+  }, ZOOMS);
+  if (copies.length && copies[0].err) console.log(`clean copies: ${copies[0].err}`);
+  else if (copies.length) {
+    for (const q of copies[0].stats) console.log(`  clean fills w${q.w}: ${q.count} copies, ${q.mb} MB, baked in ${q.ms} ms`);
+    const rows = copies.slice(1), worst = rows.reduce((a, q) => Math.max(a, q.max), 0), worstMean = rows.reduce((a, q) => Math.max(a, q.mean), 0), px8 = rows.reduce((a, q) => a + q.over8, 0);
+    for (const q of rows) if (q.max > 8) console.log(`  copy vs two-piece w${q.w} fill ${q.v} zoom ${q.s}: largest ${q.max}/255, mean ${q.mean}, pixels over 8: ${q.over8}`);
+    console.log(`clean copy vs the two-piece draw: ${rows.length} tiles (cut fills x ${ZOOMS.length} zooms), largest ${worst}/255, worst mean ${worstMean}, pixels over 8/255 ${px8} (information: the two-piece draw met its strip on a fractional pixel)`);
+  }
   let seamRed = 0, seams = 0, artOff = 0;
   for (const r of rows) {
     if (r.err) { console.log(`  soil rows w${r.w}: ${r.err}`); red++; continue; }

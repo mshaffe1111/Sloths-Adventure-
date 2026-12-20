@@ -9,6 +9,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { inkContext } from './inkBox.ts';
+import { isCleanFill } from './groundPaint.ts';
 import type { Platform } from './types.ts';
 
 // (a 2D context that only keeps its transform: the tracker works the box out from the calls it is handed)
@@ -137,7 +138,7 @@ test("a ground square its paint never reached is not stamped; one it reached is 
     for (let i = 0; i < 6; i++) drawProtoScene(main, plats, [], [], 0, view, st);
     recs.length = 0;
     drawProtoScene(main, plats, [], [], 0, view, st);
-    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
+    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object) && !isCleanFill(r.src);
     const stamps = recs.filter(square).map((r) => ({ x: r.a[4], y: r.a[5], w: r.a[6], h: r.a[7] }));
     const at = (x: number) => stamps.find((q) => Math.abs(q.x - x) < 1);
     assert.ok(at(9984) && at(9984)!.w === 256, `the square under the bank is stamped whole: ${JSON.stringify(stamps)}`);

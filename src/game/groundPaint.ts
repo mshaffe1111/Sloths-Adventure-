@@ -47,7 +47,7 @@ export function warmGround(w: number): boolean {
   if (!imgs.has(w) && typeof Image !== 'undefined') {
     const im = new Image();
     imgs.set(w, im);
-    trackAtlas(im, groundUrl(w), () => { ready.add(w); }, () => { imgs.delete(w); }, () => { imgs.delete(w); ready.delete(w); });
+    trackAtlas(im, groundUrl(w), () => { ready.add(w); }, () => { imgs.delete(w); }, () => { imgs.delete(w); ready.delete(w); cleanFills.delete(w); });
   }
   return ready.has(w);
 }
@@ -91,37 +91,78 @@ export function fillSrc(f: { x: number; y: number; w: number; h: number }, trim:
   const [t, r, b, l] = trim;
   return [f.x + l, f.y + t, f.w - l - r, f.h - t - b];
 }
-/** a soil tile's pieces: [sx, sy, sw, sh] from the sheet onto [dx, dy, dw, dh], the destination from the tile's corner */
-export type FillPart = [number, number, number, number, number, number, number, number];
-/** the hair each piece of a tile is drawn over the next (world units), so no gap shows between two at any zoom */
-const PART_HAIR = 0.6;
+/** one copy into a clean fill: [sx, sy, sw, sh] from the sheet onto [dx, dy, dw, dh] of the fill's own canvas (sheet px, 1 : 1) */
+export type FillCopy = [number, number, number, number, number, number, number, number];
 /**
- * World w's soil fill v as a tile `size` units square, in pieces that keep its COLUMNS on the brick lattice (1024 px = `size`): the fill
- * less its cut edges (FILL_TRIM, the WebP's bleed). Its rows less a cut top or bottom are drawn over the whole height (a cut of 3-4 rows
- * moves a row at most ~2 units up or down, and the cracks run up and down); a cut side would move columns, so the fill is drawn to the
- * place its columns hold in the whole fill and the cut side's columns come from a fill whose same side is whole (the fills share their
- * edge strips), over a hair of it (Worlds 6 and 9 only). ENG-SOILSEAM: the whole tile cut FILL_INSET a side and stretched both ways put
- * every soil row seam ~1.8 units sideways of where the art carries on, one straight line of jogged cracks (4-7's first bank, y 1200).
- * One piece a tile in every world but 6 and 9 (bankCull.test.ts: a bank's pieces a frame). A sheet no table lists is cut FILL_INSET a
- * side and stretched, as before (groundSeams.test.ts: every world is listed).
+ * How world w's soil fill v is made clean (null: it needs nothing, drawn from the sheet as it is): the fill whole, then each edge its
+ * sheet bled into (FILL_TRIM) copied over from a fill whose same edge is whole, at the same place (the fills share their edge strips:
+ * any one's last rows match any other's, 1.6 apart against 7 mid-tile). The sides first, then the top and bottom strips the whole width,
+ * corners with them. Baked once per world when its sheet is in (cleanFill), so every soil tile is one drawImage of the whole 1024 px on
+ * the 600 units of the brick lattice. ENG-SOILSEAM: every fill cut FILL_INSET a side and the 1018 px stretched over the 600 units put each
+ * soil row seam ~1.8 units sideways of where the art carries on, one straight line of jogged cracks (4-7's first bank, y 1200).
  */
-export function fillParts(w: number, v: number, size: number): FillPart[] {
+export function fillCopies(w: number, v: number): FillCopy[] | null {
   const g = GROUND_FRAMES[w], f = g.fills[v], tr = FILL_TRIM[w]?.[v];
-  if (!tr) return [[...fillSrc(f), 0, 0, size, size]];
-  const [t, r, b, l] = tr, kx = size / f.w, H = PART_HAIR;
-  const x0 = l * kx - (l ? H : 0), x1 = (f.w - r) * kx + (r ? H : 0);
-  const out: FillPart[] = [[f.x + l, f.y + t, f.w - l - r, f.h - t - b, x0, 0, x1 - x0, size]];
-  // (a donor: a fill whose same side is whole; [top, right, bottom, left])
-  const donor = (side: number) => {
-    const j = g.fills.findIndex((_, i) => FILL_TRIM[w]?.[i]?.[side] === 0);
-    return j < 0 ? null : g.fills[j];
-  };
-  const L = l ? donor(3) : null, R = r ? donor(1) : null;
-  if (L) out.push([L.x, L.y + t, l, f.h - t - b, 0, 0, l * kx, size]);
-  if (R) out.push([R.x + R.w - r, R.y + t, r, f.h - t - b, (f.w - r) * kx, 0, r * kx, size]);
-  // (no fill with that side whole: the fill is stretched over the side as before)
-  if ((l && !L) || (r && !R)) out.splice(0, out.length, [f.x + l, f.y + t, f.w - l - r, f.h - t - b, 0, 0, size, size]);
+  if (!tr || !tr.some((e) => e > 0)) return null;
+  const [t, r, b, l] = tr;
+  // (a donor: a fill whose same edge is whole; [top, right, bottom, left]. None: the edge is copied from the fill's own next line in)
+  const donor = (side: number) => g.fills[g.fills.findIndex((_, i) => FILL_TRIM[w]?.[i]?.[side] === 0)] ?? null;
+  const out: FillCopy[] = [[f.x, f.y, f.w, f.h, 0, 0, f.w, f.h]];
+  if (l) { const d = donor(3); out.push(d ? [d.x, d.y, l, d.h, 0, 0, l, f.h] : [f.x + l, f.y, 1, f.h, 0, 0, l, f.h]); }
+  if (r) { const d = donor(1); out.push(d ? [d.x + d.w - r, d.y, r, d.h, f.w - r, 0, r, f.h] : [f.x + f.w - r - 1, f.y, 1, f.h, f.w - r, 0, r, f.h]); }
+  if (t) { const d = donor(0); out.push(d ? [d.x, d.y, d.w, t, 0, 0, f.w, t] : [f.x, f.y + t, f.w, 1, 0, 0, f.w, t]); }
+  if (b) { const d = donor(2); out.push(d ? [d.x, d.y + d.h - b, d.w, b, 0, f.h - b, f.w, b] : [f.x, f.y + f.h - b - 1, f.w, 1, 0, f.h - b, f.w, b]); }
   return out;
+}
+/** each world's clean fills (fillCopies), baked once its sheet is in; null where the page could not bake one */
+const cleanFills = new Map<number, Array<HTMLCanvasElement | null | undefined>>();
+/** every clean fill baked (TEST: a soil tile drawn from one is soil, not a ground square, groundSeams.test.ts) */
+const cleanSet = new WeakSet<object>();
+export const isCleanFill = (c: unknown): boolean => typeof c === 'object' && c !== null && cleanSet.has(c);
+/** the bake's time and memory, per world (TEST, tools: soilseam.cjs reports them) */
+export const cleanFillStats = new Map<number, { ms: number; bytes: number; count: number }>();
+function bakeCleanFills(w: number, img: HTMLImageElement): Array<HTMLCanvasElement | null | undefined> {
+  const g = GROUND_FRAMES[w], t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+  let bytes = 0, count = 0;
+  const out = g.fills.map((f, v) => {
+    const plan = fillCopies(w, v);
+    if (!plan) return undefined;
+    try {
+      const c = document.createElement('canvas');
+      c.width = f.w;
+      c.height = f.h;
+      const cx = c.getContext('2d');
+      if (!cx) return null;
+      // (sheet px onto the copy's px, 1 : 1: no smoothing, so the copy holds the sheet's own pixels)
+      cx.imageSmoothingEnabled = false;
+      for (const [sx, sy, sw, sh, dx, dy, dw, dh] of plan) cx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      bytes += f.w * f.h * 4;
+      count++;
+      cleanSet.add(c);
+      return c;
+    } catch {
+      return null;
+    }
+  });
+  cleanFillStats.set(w, { ms: (typeof performance !== 'undefined' ? performance.now() : 0) - t0, bytes, count });
+  return out;
+}
+/**
+ * Where world w's soil fill v is drawn from, whole: [source, sx, sy, sw, sh]. The sheet itself for a fill its sheet did not bleed into;
+ * its clean copy (fillCopies) for one it did, baked the first time it is asked for after the sheet is in, and again when the phone has
+ * taken the copy back (canvasLost.ts). Where a copy cannot be made, the sheet's fill less its cut edges, stretched (as before).
+ */
+export function fillTile(w: number, v: number, img: HTMLImageElement): [CanvasImageSource, number, number, number, number] {
+  const f = GROUND_FRAMES[w].fills[v];
+  if (!fillCopies(w, v)) return [img, f.x, f.y, f.w, f.h];
+  let cs = cleanFills.get(w);
+  if (!cs || (cs[v] && canvasLost(cs[v], 'clean soil fill'))) {
+    cs = bakeCleanFills(w, img);
+    cleanFills.set(w, cs);
+  }
+  const c = cs[v];
+  if (c) return [c, 0, 0, f.w, f.h];
+  return [img, ...fillSrc(f, FILL_TRIM[w]?.[v])];
 }
 
 /**
@@ -193,8 +234,9 @@ export function drawSoil(
   if (x1 <= x0 || bottom <= top) return true;
   const { img, g } = s;
   for (const cell of soilCells(x0, x1, top, bottom, SOIL_TILE, g.fills.length)) {
+    const [src, sx, sy, sw, sh] = fillTile(w, cell.v % g.fills.length, img);
     // (a hair over a tile, so no gap shows between two at any zoom)
-    for (const [sx, sy, sw, sh, dx, dy, dw, dh] of fillParts(w, cell.v % g.fills.length, SOIL_TILE + PART_HAIR)) ctx.drawImage(img, sx, sy, sw, sh, cell.x + dx, cell.y + dy, dw, dh);
+    ctx.drawImage(src, sx, sy, sw, sh, cell.x, cell.y, SOIL_TILE + 0.6, SOIL_TILE + 0.6);
   }
   if (shade) shadeSoil(ctx, w, x0, x1, top, bottom, viewBottom, viewTop, depthAt);
   return true;
@@ -210,12 +252,11 @@ export function drawSoilCut(ctx: C, w: number, x0: number, x1: number, top: numb
   if (!s) return false;
   if (x1 <= x0 || bottom <= top) return true;
   const { img, g } = s;
-  const T = SOIL_TILE + PART_HAIR;
+  const T = SOIL_TILE + 0.6;
   for (const cell of soilCells(x0, x1, top, bottom, SOIL_TILE, g.fills.length)) {
-    for (const [sx, sy, sw, sh, dx, dy, dw, dh] of fillParts(w, cell.v % g.fills.length, T)) {
-      const c = cropToBox(cell.x + dx, cell.y + dy, dw, dh, sw, sh, x0, top, x1, bottom);
-      if (c) ctx.drawImage(img, sx + c[0], sy + c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
-    }
+    const [src, sx, sy, sw, sh] = fillTile(w, cell.v % g.fills.length, img);
+    const c = cropToBox(cell.x, cell.y, T, T, sw, sh, x0, top, x1, bottom);
+    if (c) ctx.drawImage(src, sx + c[0], sy + c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
   }
   return true;
 }

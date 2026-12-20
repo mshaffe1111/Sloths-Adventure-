@@ -15,7 +15,7 @@
  */
 import type { Platform } from './types.ts';
 import { GROUND_FRAMES, type GroundSheet } from './groundAtlasData.ts';
-import { END_H, LIP_W, fillParts, groundSheetImage, lipSrc, soilCells, SOIL_TILE, LIP_INSET } from './groundPaint.ts';
+import { END_H, LIP_W, fillTile, groundSheetImage, lipSrc, soilCells, SOIL_TILE, LIP_INSET } from './groundPaint.ts';
 import { lookHash } from './artRoll.ts';
 import { bakeSprite, blit } from './platformSprites.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -113,7 +113,8 @@ function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: Groun
     c.closePath();
     c.clip();
     for (const cell of soilCells(X0 - 40, X0 + width + 40, Y0, Y0 + BODY_DEPTH, SOIL_TILE, g.fills.length)) {
-      for (const [sx, sy, sw, sh, dx, dy, dw, dh] of fillParts(w, cell.v, SOIL_TILE)) c.drawImage(img, sx, sy, sw, sh, cell.x - X0 + dx, cell.y - Y0 + dy, dw, dh);
+      const [src, sx, sy, sw, sh] = fillTile(w, cell.v, img);
+      c.drawImage(src, sx, sy, sw, sh, cell.x - X0, cell.y - Y0, SOIL_TILE, SOIL_TILE);
     }
     c.restore();
     // (its underside darkened toward its foot, then only its last BODY_EDGE px softened: only the body is in the sprite yet, so neither
