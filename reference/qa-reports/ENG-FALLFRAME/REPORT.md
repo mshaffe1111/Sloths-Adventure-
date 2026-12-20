@@ -108,6 +108,8 @@ FINAL BAR on 903a777ac (12-20):
 | uncut A/B at 4-9's foot and far face, (A) | `largest 0` at all four (5298df281: one `largest 1`) | logs/1220/cost-4-9-new.txt, cost-4-9-old.txt |
 | PERF_COST 4-5 fall foot, final head (bodies / frame) | upright 7.6 / 24.7, sideways 5.6 / 25.3 (base in the same session: 11.9 / 40.9, 9.4 / 37.2) | logs/1220/cost-4-5-A-903a777ac-read.txt |
 | PERF_COST 4-9, 5298df281 beside (A), same minutes (bodies / frame) | foot upright 4.4 / 24.6 -> 6.0 / 23.0; sideways 2.4 / 15.1 -> 2.2 / 16.7. Far face upright 1.6 / 19.3 -> 2.9 / 18.2; sideways 2.2 / 13.3 -> 2.8 / 13.3 | logs/1220/cost-4-9-{old,new}-read.txt |
+| drawcheck FULL gate with stills, 903a777ac | `played 50 of 50 asked (scenario x orientation)`, `PASS (1008 s; raw results in /tmp/drawcheck-DCyaXF)`, EXIT 0 | logs/1220/gate-full-903a777ac.txt |
+| the uncut A/B over the gate's spots | `spots 194 over-1: 0 control!=0: 0` (12-19 on 5298df281: over-1: 2, both at 4-5's fall foot) | same |
 | 4-42 drawcheck, 3 runs | upright `drawImageScreens 7.46 (limit 7.5)` all three, sideways `7.22` all three, `EXIT 0` each: it does not move | logs/1220/drawcheck-4-42-run{1,2,3}.txt |
 | the lock, release 7f1839c39 vs release + bcbb493bb..5298df281 + 903a777ac (b13d3b82b) | record `lock: wrote 3264 builds of 102 stages`; check `lock: 102/102 stages unchanged`, EXIT 0 | logs/1220/lock-*.txt |
 | castBots 4-5, seeds 1-12, both settings | base 2ab0aaccd = head 903a777ac (identical summaries); every row `PASS 12/12` (9 rows) | logs/1220/cast4-5-*.txt |
@@ -130,4 +132,4 @@ the five commits above is ruling (A) for the bodies already. 9e93c94aa (reverted
 - Read the message queue before every long run: the lead's 7:49 PM ask sat unread for 36 minutes.
 
 ## Hours and cost
-Session created 7:33 PM ET; stopped 9:01 PM ET (about 1 h 28 min). Model Opus 5.5, effort high (get_session). Cost: not shown by get_session.
+Session created 7:33 PM ET; stopped 9:01 PM ET (about 1 h 28 min). 12-20: GO 1:49 PM, stopped 2:48 PM (about 1 h). Model Opus 5.5, effort high (get_session). Cost: not shown by get_session.
