@@ -224,3 +224,29 @@ funniest, clearest version of that on a phone; it is the hard, fair last stretch
 (cups as steps, the warm pots' air, the head chair he never sits in) as its summit; R3's name, "All That Silk", is the Queen's own line.
 
 Round 2 end: Sat Dec 19 20:43:13 EST 2026.
+
+## Round 3 (the vote)
+
+Round 3 start: Sat Dec 19 20:44:32 EST 2026 (read rater 2's round 2, t-w5-rater-2 at its 20:42:25 end, and rater 3's, t-w5-rater-3 at its 20:42:53 end, both whole).
+
+Two corrections I take from their round 2 before voting: R2 is right that my orb web's "climb the dry spokes" is hands ON silk, which
+breaks the carving's own words: the web stays as something you go around, never a climb. R3 is right that a dusk wave you can see behind
+you is a push: it now halts at every rest ledge (bare bark, where he may stand as long as he likes), so a child plans on a rest, never in the wave.
+One series, once: with Symphony of the Night voted at 5-7, I vote Hollow Knight (not Castlevania III) at 5-5, so World 5 has one Castlevania.
+
+| Stage | My final beat | My final game | Why, in one line |
+|---|---|---|---|
+| 5-1 | Don't Sit (the eyelids, the chairs that look back, R2's chair you bounce off but must not stay on) | **Wonder Boy (8)** | Matt's own idea 24 names its meter; as a pull toward the next cold drip, with bark always safe, it is not a timer. |
+| 5-2 | Don't Eat (the greedy coati who eats, naps where he ate, and loses) | **Kirby Super Star Ultra (68)** | The Gourmet Race is the part people remember, and here the slow one wins by not stopping, set up before the pouch line pays it off. |
+| 5-3 | Hands Off the Silk (silk among the vines, never touched) | **Super Meat Boy (77)** | The instant retry is the most phone-friendly best thing on the list and keeps a hard reading stage kind; all three agree. |
+| 5-4 | Barely Afternoon (the orchids close behind him at a walk; dusk comes early) | **Jungle Hunt (2)** | A run that keeps changing how he moves (vine, glide, teapot air, net) while the dusk sets the pace; it halts at rests, so it never hurries him. |
+| 5-5 | Where She Ran (her circles at each fork, what she left behind; ends on the orchid branch; the pouch scene) | **Hollow Knight (88)** | Reading a lovely, lonely place by what others left is what players remember; it pays off Dot's "Watch the trees." |
+| 5-6 | No Tea. Be Rude. (Dot's bent pin found low) | **Earthworm Jim (41)** | The gag is the solution, and the comedy is the right turn after the tender pouch scene; all three agree. |
+| 5-7 | The Guests Who Sat (the floor turns to silk; he crosses back under the same garden, hanging) | **Castlevania: Symphony of the Night (51)** | The place you knew, turned over, with the one verb no other World 5 stage leads with: hanging, the sloth's own way. |
+| 5-8 | Don't Stop to Look (the bloom where Pell caught her; the hidden note, Pell's blanket, in plain sight) | **Super Mario Bros. Wonder (100)** | The level turns into a wonder, and the wonder is the trap; all three agree, and the one Mario. |
+| 5-9 | All That Silk: the table she set a week ago (cups as steps, lanterns lit ahead of him, the head chair he never sits in; the Heartbloom petal by a fern near the shrine) | **Ghosts 'n Goblins (6)** | The badge-of-honour last stretch, with Arthur's lost armour as a doily stuck on his head after the first silk: the grown-up's peak and a child's laugh. |
+
+Spread: block 1 (2, 6, 8), block 2 (41), block 3 (51, 68), block 4 (77, 88, 100). One Castlevania, one Mario, no Donkey Kong, no Celeste.
+Castle of Illusion, Castlevania III and Yoshi's Island are left out; their best ideas stay as beats (the table, the forks, the placed cake).
+
+Round 3 end: Sat Dec 19 20:44:32 EST 2026.
