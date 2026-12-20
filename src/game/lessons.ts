@@ -13,6 +13,8 @@ import type { GuideLine, TopicId } from './dotGuide.ts';
 import { dotLine, gestureMove, targetTopic } from './dotLines.ts';
 import { waterNear } from './river.ts';
 import { wayDownTrunk } from './vinePair.ts';
+import { PHYS } from './physics.ts';
+import { GUIDE } from './dotGuide.ts';
 
 export type LessonId =
   | 'foe' | 'nostomp' | 'eagle' | 'tough'
@@ -423,6 +425,17 @@ export const HARMLESS_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['fruit
 /** the stage's goal ("Reach the shrine"): harmless, but it is SEEN before the end of the stage or never. The lessons' breather does not
  *  hold it back (engine.ts lessonTick), and on the card it does not wait out Tips' gaps (GuideLine.soon). ENG-QUEUE4 */
 export const GOAL_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['shrine']);
+/** (ENG-47FIX job 2) the goal's lesson never starts with him nearer the door than Dot's flight and the card's minimum at his top run
+ *  (GUIDE.flyMs + GUIDE.minShowMs at PHYS.maxRun, ~600 px): it would land and fade at the reach. It is asked within a quarter more */
+export const GOAL_FLOOR_PX = ((GUIDE.flyMs + GUIDE.minShowMs) / 1000) * PHYS.maxRun;
+export const GOAL_ASK_PX = GOAL_FLOOR_PX * 1.25;
+/** may the goal's lesson be asked at `d` px from the door? */
+export const goalAskable = (d: number): boolean => d <= GOAL_ASK_PX && d >= GOAL_FLOOR_PX;
+/** he is inside the goal's floor now (the door nearer than GOAL_FLOOR_PX): its line, waiting, may not START (dotGuide.ts TickEnv.late) */
+export function goalTooNear(s: { px: number; py: number; collectibles: readonly { type: string; x: number; y: number }[] }): boolean {
+  for (const c of s.collectibles) if (c.type === 'exit_totem') return Math.hypot(c.x - s.px, c.y - s.py) < GOAL_FLOOR_PX;
+  return false;
+}
 /** the lessons about a HAZARD, something that costs him (a foe, a gap, a crumbling or moving floor, the water): the first one shows before
  *  the hazard, so it comes in over a card up (dotGuide.ts GuideLine.hazard; ENG-QUEUE ruling 1). A move to learn (climb, swing, rope,
  *  bounce) is not one */
@@ -523,7 +536,10 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   // (the goal: picked when the shrine first comes ON SCREEN, not within NEAR.thing of it. A new player must see it before he is there: on
   //  1-1 the flag lesson 1,500 px before the shrine took the last stretch and "Reach the shrine" was never sent. ENG-QUEUE4, the lead's
   //  ruling 12-17)
-  { const sh = want('shrine') ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && c.x >= s.px - 40 && onScreen(c.x, c.y)) : undefined;
+  // (ENG-47FIX job 2, the lead's ruling 3:41 PM: picked by his DISTANCE to the door, the same in both shapes, not by the shrine coming on
+  //  screen: upright 4-7's (and 1-1's) shrine first shows ~200 px out, and the card landed and faded at the reach, a blink. It is asked
+  //  within GOAL_ASK_PX, and never inside GOAL_FLOOR_PX, Dot's flight and the card's minimum at his top run: there it would blink)
+  { const sh = want('shrine') ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && c.x >= s.px - 40 && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
     if (sh) return pin('shrine', sh.x); }
   return null;
 }

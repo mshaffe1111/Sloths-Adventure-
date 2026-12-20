@@ -329,6 +329,9 @@ export interface TickEnv {
    * heart's lesson once he is back to full health): a waiting line for it is dropped unsaid, with its next step (QA 2026-10-29, 2-2)
    */
   stale?(l: GuideLine): boolean;
+  /** (ENG-47FIX job 2) a line WAITING whose moment is too near its end to start whole now (the goal's lesson with him inside its floor,
+   *  lessons.ts goalTooNear): dropped unsaid. A card already up keeps its time */
+  late?(l: GuideLine): boolean;
   /**
    * not now: the line keeps waiting (its usual wait) but does not start. Inside a puzzle room only the room's own lines, the warnings,
    * the locked exit, a lesson and a new thing's first line are said: no chatter while he thinks (World 8 builder, 2026-10-29)
@@ -496,7 +499,7 @@ export class GuideQueue {
   pending(now: number, env?: TickEnv): number {
     let n = 0;
     for (const w of this.waiting) {
-      if (heldBack(w.line, env) || env?.hush?.(w.line) || (!isUrgent(w.line) && !w.back && env?.stale?.(w.line))) continue;
+      if (heldBack(w.line, env) || env?.hush?.(w.line) || (!isUrgent(w.line) && !w.back && env?.stale?.(w.line)) || env?.late?.(w.line)) continue;
       const timed = !w.line.move || w.line.thing || ((w.line.soon || w.line.mech) && w.line.mech !== w.line.move && (w.base === undefined || w.base < 0));
       if (timed ? now <= w.until : !(w.base !== undefined && w.base >= 0 && env && env.moveCount(w.line.move!) > w.base)) n++;
     }
@@ -864,6 +867,7 @@ export class GuideQueue {
       if (w.nearX !== undefined && env.px !== undefined && Math.abs(env.px - w.nearX) > LATE.px) return false;
       // (a tip whose thing he has done already is not said, nor anything after it)
       if (!isUrgent(w.line) && !w.back && env.stale?.(w.line)) return false;
+      if (env.late?.(w.line)) return false;
       // (calm) words said often enough this stage, or a move tip whose move he has done since it was said, are not said again
       // (calm) the same warning again and again as the eagle passes is nagging: at most repeatWarn times a stage
       if (this.calm && w.line.kind === 'danger' && (this.heard.get(norm(w.line.text))?.n ?? 0) >= this.repeatWarn) return false;

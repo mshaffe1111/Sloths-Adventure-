@@ -128,3 +128,46 @@ test('job 3: the clear card\'s time is the game time at the shrine reach, the ex
   assert.equal(Math.round(sent! * countProgress(COUNT_START_MS + COUNT_MS)), sent);
   assert.ok(Math.round(sent! * countProgress(COUNT_START_MS + COUNT_MS / 3)) < sent! - 10, 'a third of the way through the count it reads well short');
 });
+
+// Job 2, the lead's ruling 3:41 PM: the goal's lesson is asked by his DISTANCE to the door (within GOAL_ASK_PX, never inside GOAL_FLOOR_PX),
+// the same whatever the view shows: upright the shrine first showed ~200 px out and the card blinked at the reach.
+test('job 2 toy: the goal lesson is asked at the same distance upright and sideways, and never inside the floor', async () => {
+  const { pickLesson, GOAL_ASK_PX, GOAL_FLOOR_PX } = await import('./lessons.ts');
+  const door = { type: 'exit_totem', x: 5000, y: 500, collected: false };
+  const at = (px: number, view: { x0: number; x1: number; y0: number; y1: number }) =>
+    pickLesson({ px, py: 500, view, enemies: [], collectibles: [door], vines: [], platforms: [], checkpoints: [], rivers: [] }, new Set());
+  // (an upright phone sees ~390 px of the world across, sideways ~844: around him)
+  const upright = (px: number) => ({ x0: px - 150, x1: px + 240, y0: 0, y1: 900 });
+  const sideways = (px: number) => ({ x0: px - 250, x1: px + 594, y0: 200, y1: 800 });
+  for (const v of [upright, sideways]) {
+    const name = v === upright ? 'upright' : 'sideways';
+    assert.equal(at(5000 - (GOAL_ASK_PX + 40), v(5000 - (GOAL_ASK_PX + 40))), null, `${name}: not yet, further than GOAL_ASK_PX`);
+    assert.equal(at(5000 - (GOAL_ASK_PX - 20), v(5000 - (GOAL_ASK_PX - 20))), 'shrine', `${name}: asked within GOAL_ASK_PX, shrine on screen or not`);
+    assert.equal(at(5000 - (GOAL_FLOOR_PX - 20), v(5000 - (GOAL_FLOOR_PX - 20))), null, `${name}: never inside the floor`);
+  }
+  assert.ok(GOAL_FLOOR_PX > 590 && GOAL_FLOOR_PX < 610 && GOAL_ASK_PX > 740 && GOAL_ASK_PX < 760, `the floor ${GOAL_FLOOR_PX}, the ask ${GOAL_ASK_PX}`);
+});
+
+test('job 2 toy: the goal line waiting behind a card while he walks inside the floor never starts (TickEnv.late)', async () => {
+  const { GuideQueue, GUIDE } = await import('./dotGuide.ts');
+  const { lessonDotLine, lessonOfLine } = await import('./lessons.ts');
+  const goal = lessonDotLine('shrine', 'screen')!;
+  assert.equal(lessonOfLine(goal), 'shrine');
+  const other = { key: 'story:x', text: 'A long story line that takes its time to read, as wayside cards do, and it is up now.', kind: 'story', who: 'Dot', source: 'story', waitMs: 60000 } as const;
+  for (const late of [false, true]) {
+    const q = new GuideQueue(true, 30000);
+    q.readDone = true;
+    q.fadeK = 3;
+    q.seesScreen = true;
+    const starts: string[] = [];
+    for (let t = 0; t <= 30000; t += 1000 / 30) {
+      if (Math.abs(t - 1000) < 17) q.push(other as never, t);
+      if (Math.abs(t - 1000 - GUIDE.minShowMs) < 17) q.push(goal, t);
+      q.tick(t, { danger: false, moveCount: () => 0, late: (l) => late && lessonOfLine(l) === 'shrine' });
+      for (const ev of q.drain()) if (ev.type === 'start') starts.push(ev.show.line.key);
+      if (q.cur && !q.cur.onScreen) q.onScreen(t);
+      if (q.cur && t - q.cur.startedAt > 6000) q.tap(t);
+    }
+    assert.equal(starts.includes(goal.key), !late, `late ${late}: the goal line ${late ? 'never starts' : 'starts after the card'} (${starts.join(', ')})`);
+  }
+});
