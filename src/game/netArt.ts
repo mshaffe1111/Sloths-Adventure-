@@ -11,6 +11,7 @@
  * loaded a net is not drawn (stagePreload.ts decodes them before a stage with nets starts). No stage id here.
  */
 import { NET_HOLES, type Net, type NetHole } from './net.ts';
+import { canvasLost } from './canvasLost.ts';
 
 /** the cell (world px): Pokey (89) is about 2.8 cells tall */
 export const NET_CELL = 32;
@@ -64,34 +65,198 @@ export function setNetArtForTest(set: Partial<Record<NetPiece, HTMLImageElement>
   for (const [k, v] of Object.entries(set ?? {})) pics.set(k as NetPiece, v as HTMLImageElement);
 }
 
-const BAKE_PAD = 20;
-const bakes = new Map<number, { key: string; cv: HTMLCanvasElement }>();
+/** the room round a net's box its bake keeps (world px): the edge rope (16 tall on the line) and the pegs (32) stand out past the box */
+export const NET_BAKE_PAD = 20;
+const NEEDS: readonly NetPiece[] = ['taut', 'rope', 'peg', 'bundle', 'hole80', 'hole120', 'hole160'];
+/** a bake's tile (device px, square): a net is baked at the device's own scale in tiles, only those in and next to the view kept */
+export const NET_TILE = 512;
 const bakeKey = (n: Net) => `${n.x0},${n.x1},${n.top},${n.bottom},${n.off ? 1 : 0},${(n.holes ?? []).map((h) => `${h.x0}/${h.x1}/${h.y0}/${h.y1}`).join(';')},${(n.cutouts ?? []).map((h) => `${h.x0}/${h.y0}`).join(';')}`;
 
-const NEEDS: readonly NetPiece[] = ['taut', 'rope', 'peg', 'bundle', 'hole80', 'hole120', 'hole160'];
+/**
+ * One net baked at one device scale `k` (device px per world px: dpr x zoom, the transform the engine draws the world with). Its box in
+ * device px (X0, Y0 whole, so every tile lands on whole device pixels) and its tiles, `${col},${row}` -> canvas, made as they come into
+ * view. Painted from the pictures (drawn at twice their world size) straight to the device's pixels and stamped 1:1: the old bake, at
+ * world size and stretched ~1.8x to the screen under smoothing 'high' every frame, cost 6.6-8.8 ms at 4-5's fall foot (ENG-FALLFRAME).
+ */
+interface NetBake { key: string; k: number; X0: number; Y0: number; W: number; H: number; tiles: Map<string, HTMLCanvasElement> }
+/** each net's bake at the scale it is drawn at now */
+const bakes = new Map<number, NetBake>();
+/** each net's bake at the scale before a zoom step, drawn scaled until the new one has every tile in view (then let go) */
+const olds = new Map<number, NetBake>();
+/** the scale of the last frame drawn: a frame at another scale is a step, and while the zoom moves no tile is baked unless one must be */
+let lastK = 0;
 
-export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], view: { x0: number; x1: number }) {
+const freeBake = (b: NetBake | undefined) => {
+  if (b) for (const cv of b.tiles.values()) cv.width = 0;
+};
+/** a net's box at scale k, in whole device px */
+function boxAt(n: Net, k: number) {
+  const X0 = Math.floor((n.x0 - NET_BAKE_PAD) * k), Y0 = Math.floor((n.top - NET_BAKE_PAD) * k);
+  return { X0, Y0, W: Math.ceil((n.x1 + NET_BAKE_PAD) * k) - X0, H: Math.ceil((n.bottom + NET_BAKE_PAD) * k) - Y0 };
+}
+/** the tiles (col, row ranges) of a bake that a world rect covers, `ring` tiles more each way, inside the bake */
+function tilesOver(b: NetBake, x0: number, x1: number, y0: number, y1: number, ring: number) {
+  const cols = Math.ceil(b.W / NET_TILE), rows = Math.ceil(b.H / NET_TILE);
+  return {
+    c0: Math.max(0, Math.floor((x0 * b.k - b.X0) / NET_TILE) - ring),
+    c1: Math.min(cols - 1, Math.floor((x1 * b.k - b.X0) / NET_TILE) + ring),
+    r0: Math.max(0, Math.floor((y0 * b.k - b.Y0) / NET_TILE) - ring),
+    r1: Math.min(rows - 1, Math.floor((y1 * b.k - b.Y0) / NET_TILE) + ring),
+  };
+}
+/** whether every tile of a bake in a world rect is made (and not taken back) */
+function wholeIn(b: NetBake, x0: number, x1: number, y0: number, y1: number): boolean {
+  const v = tilesOver(b, x0, x1, y0, y1, 0);
+  for (let r = v.r0; r <= v.r1; r++) for (let c = v.c0; c <= v.c1; c++) {
+    const cv = b.tiles.get(`${c},${r}`);
+    if (!cv || canvasLost(cv, 'net tile')) return false;
+  }
+  return true;
+}
+function bakeTile(n: Net, b: NetBake, c: number, r: number): HTMLCanvasElement | null {
+  const cv = document.createElement('canvas');
+  cv.width = Math.min(NET_TILE, b.W - c * NET_TILE);
+  cv.height = Math.min(NET_TILE, b.H - r * NET_TILE);
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = 'high';
+  g.setTransform(b.k, 0, 0, b.k, -(b.X0 + c * NET_TILE), -(b.Y0 + r * NET_TILE));
+  paintNet(g, n);
+  b.tiles.set(`${c},${r}`, cv);
+  return cv;
+}
+
+/**
+ * The nets in view, each stamped from its bake at the device's scale, 1:1. Re-baked on the zoom's step as the backdrop strips' fits are
+ * (scenery.ts drawFitted): while the scale moves the last bake is drawn scaled; once it holds, at most one tile is baked a frame, and a
+ * net switches to its new bake when every tile in view is made. A tile in view with nothing to draw it from (the net's first frame, a net
+ * untied) is baked at once. Kept: the tiles in view and one ring round them (baked ahead, one a frame), the rest let go.
+ */
+export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], view: { x0: number; x1: number; y0?: number; y1?: number }) {
   if (NEEDS.some((k) => !netPic(k))) return;
+  const t = ctx.getTransform();
+  const k = Math.hypot(t.a, t.b);
+  if (!(k > 0) || !Number.isFinite(k)) return;
+  const moving = lastK !== 0 && Math.abs(k - lastK) > 1e-9;
+  lastK = k;
+  let budget = moving ? 0 : 1;
+  const vy0 = view.y0 ?? -1e9, vy1 = view.y1 ?? 1e9;
+  const kept = new Set<number>();
+  // (one view's width and height of margin: a net that far off is let go whole)
+  const mx = view.x1 - view.x0, my = view.y0 === undefined || view.y1 === undefined ? 1e9 : view.y1 - view.y0;
+  const ahead: Array<{ n: Net; b: NetBake; c: number; r: number }> = [];
   for (const n of nets) {
-    if (n.x1 < view.x0 - 60 || n.x0 > view.x1 + 60) continue;
+    if (n.x1 < view.x0 - mx || n.x0 > view.x1 + mx || n.bottom < vy0 - my || n.top > vy1 + my) continue;
+    kept.add(n.id);
     const key = bakeKey(n);
     let b = bakes.get(n.id);
-    if (!b || b.key !== key) {
-      const cv = b?.cv ?? document.createElement('canvas');
-      cv.width = Math.ceil(n.x1 - n.x0 + BAKE_PAD * 2);
-      cv.height = Math.ceil(n.bottom - n.top + BAKE_PAD * 2);
-      const c = cv.getContext('2d');
-      if (!c) continue;
-      c.clearRect(0, 0, cv.width, cv.height);
-      c.save();
-      c.translate(BAKE_PAD - n.x0, BAKE_PAD - n.top);
-      paintNet(c, n);
-      c.restore();
-      b = { key, cv };
+    if (b && b.key !== key) {
+      // (the net changed (untied): neither bake shows it now)
+      freeBake(b);
+      freeBake(olds.get(n.id));
+      olds.delete(n.id);
+      b = undefined;
+    }
+    if (b && Math.abs(b.k - k) > 1e-9) {
+      // a zoom step: this bake is the old one now if it was whole in view (an older one goes); one still being made is let go
+      if (wholeIn(b, view.x0, view.x1, vy0, vy1)) {
+        freeBake(olds.get(n.id));
+        olds.set(n.id, b);
+      } else freeBake(b);
+      b = undefined;
+    }
+    if (!b) {
+      b = { key, k, ...boxAt(n, k), tiles: new Map() };
       bakes.set(n.id, b);
     }
-    ctx.drawImage(b.cv, n.x0 - BAKE_PAD, n.top - BAKE_PAD);
+    if (n.x1 + NET_BAKE_PAD < view.x0 || n.x0 - NET_BAKE_PAD > view.x1 || n.bottom + NET_BAKE_PAD < vy0 || n.top - NET_BAKE_PAD > vy1) continue;
+    const vis = tilesOver(b, view.x0, view.x1, vy0, vy1, 0);
+    // (a tile the phone took back is baked again)
+    for (const [id, cv] of b.tiles) if (canvasLost(cv, 'net tile')) b.tiles.delete(id);
+    const missing: Array<[number, number]> = [];
+    for (let r = vis.r0; r <= vis.r1; r++) for (let c = vis.c0; c <= vis.c1; c++) if (!b.tiles.has(`${c},${r}`)) missing.push([c, r]);
+    let old = olds.get(n.id);
+    if (old && !wholeIn(old, view.x0, view.x1, vy0, vy1)) {
+      freeBake(old);
+      olds.delete(n.id);
+      old = undefined;
+    }
+    const oldVis = old ? tilesOver(old, view.x0, view.x1, vy0, vy1, 0) : null;
+    if (missing.length && !old) {
+      // nothing else shows it: every tile in view now
+      for (const [c, r] of missing) bakeTile(n, b, c, r);
+      missing.length = 0;
+    }
+    while (missing.length && budget > 0) {
+      const [c, r] = missing.shift()!;
+      bakeTile(n, b, c, r);
+      budget--;
+    }
+    if (missing.length && old && oldVis) {
+      // the old bake, scaled, until the new one is whole in view
+      for (let r = oldVis.r0; r <= oldVis.r1; r++) for (let c = oldVis.c0; c <= oldVis.c1; c++) {
+        const cv = old.tiles.get(`${c},${r}`)!;
+        ctx.drawImage(cv, (old.X0 + c * NET_TILE) / old.k, (old.Y0 + r * NET_TILE) / old.k, cv.width / old.k, cv.height / old.k);
+      }
+    } else {
+      if (old) {
+        freeBake(old);
+        olds.delete(n.id);
+      }
+      // 1:1: the tile's pixels on the device's, at whole device pixels (the camera is snapped to them; a shake is rounded)
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      const ex = Math.round(t.e), ey = Math.round(t.f);
+      for (let r = vis.r0; r <= vis.r1; r++) for (let c = vis.c0; c <= vis.c1; c++) {
+        const cv = b.tiles.get(`${c},${r}`);
+        if (cv) ctx.drawImage(cv, b.X0 + c * NET_TILE + ex, b.Y0 + r * NET_TILE + ey);
+      }
+      ctx.restore();
+    }
+    // the ring round the view: baked ahead (one a frame, when the zoom holds), the rest let go
+    const ring = tilesOver(b, view.x0, view.x1, vy0, vy1, 1);
+    for (const id of [...b.tiles.keys()]) {
+      const [c, r] = id.split(',').map(Number);
+      if (c < ring.c0 - 1 || c > ring.c1 + 1 || r < ring.r0 - 1 || r > ring.r1 + 1) {
+        b.tiles.get(id)!.width = 0;
+        b.tiles.delete(id);
+      }
+    }
+    for (let r = ring.r0; r <= ring.r1; r++) for (let c = ring.c0; c <= ring.c1; c++) if (!b.tiles.has(`${c},${r}`)) ahead.push({ n, b, c, r });
   }
+  while (budget > 0 && ahead.length) {
+    const a = ahead.shift()!;
+    bakeTile(a.n, a.b, a.c, a.r);
+    budget--;
+  }
+  // a net far out of view is let go whole
+  for (const id of [...bakes.keys()]) if (!kept.has(id)) {
+    freeBake(bakes.get(id));
+    bakes.delete(id);
+    freeBake(olds.get(id));
+    olds.delete(id);
+  }
+}
+
+/** the bytes the nets' bakes hold now (the tiles of every bake, the old ones included): the memory check (ENG-FALLFRAME) */
+export function netBakeBytes(): { bytes: number; largest: number; tiles: number } {
+  let bytes = 0, largest = 0, tiles = 0;
+  for (const m of [bakes, olds]) for (const b of m.values()) for (const cv of b.tiles.values()) {
+    const s = cv.width * cv.height * 4;
+    bytes += s;
+    largest = Math.max(largest, s);
+    tiles++;
+  }
+  return { bytes, largest, tiles };
+}
+/** the tests start from no bakes */
+export function resetNetBakesForTest(): void {
+  for (const m of [bakes, olds]) {
+    for (const b of m.values()) freeBake(b);
+    m.clear();
+  }
+  lastK = 0;
 }
 
 /** the hole patch for a hole's box (its width), or null when the box is not one of the patch sizes */
