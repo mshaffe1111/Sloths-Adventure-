@@ -168,3 +168,56 @@ the gorgeous, hard last stretch). **Pick: Castlevania (7).**
 
 Round 1 end: Sat Dec 19 20:39:41 EST 2026
 
+## Round 2 (the debate)
+
+Round 2 start: Sat Dec 19 20:41:09 EST 2026
+
+Read whole: rater 1 (t-w5-rater-1 580e68e6c, the game), rater 3 (t-w5-rater-3 62a6d198f, the player). Where all three agree on a game
+(Earthworm Jim for the tea, Wonder for don't stop to look), I only argue the slot. One fact I checked: Bit.Trip Runner is already 2-1's
+and 2-9's (reference/design/2-9.md line 102, river.ts line 172), so I CONCEDE my 5-6 pick; both of them were right to drop it.
+
+**Order of the carvings.** Both put SILK at 5-3 and the tea right after the pouch (5-6); I had SILK 5-4 and the tea at 5-7. I concede
+both. R1's point is the story's own rhythm: after the tender scene, the comedy (World 4 did the same after "Feathers"). And with
+SIT, EAT, SILK in the three gold stages, the drowsy "barely afternoon" stage lands at 5-4, exactly when the mood turns to dusk (w5.ts).
+
+**5-1 (Yoshi's Island R1 / Wonder Boy R3 / Castle of Illusion me).** All three teach the world's rule here; I put the drowsiness at 5-3.
+R3's strongest point: the code opens World 5 on "counting the insides of his own eyelids", so the eyelids are 5-1's beat. Conceded:
+drowsiness is 5-1. R1's strongest point against Wonder Boy is "a draining bar is a timer". Answer: neither R3 nor I take the bar; we take
+its pull (the next cold drip always in sight), and the drowse grows only in sweet air or on soft things, which is R1's own rule. Yoshi's
+best thing is a soft countdown after a HIT; DON'T SIT is not a hit, it is a temptation, and a pull toward the next drip says "keep walking"
+better than a countdown says "get it back". I vote Wonder Boy, and give up my chairs-as-springboards (it moves to 5-9's table, below).
+
+**5-2 (Kirby R1 and me / Yoshi's Island R3).** R3's strongest point is the story's, and it beats mine: the race is Pokey's answer to Dot's
+"Is that true, or is that just something you say?", so it belongs AFTER the pouch, not before (I said "before he says it"; an answer
+lands harder after the question). And Yoshi's aimed cake is Meeca's 5-M room 2 almost word for word ("a beetle... eats a cake and falls
+asleep where it ate"; "a cake on the far plate brings the other beetle onto it"), which makes DON'T EAT a stage where the cake is a tool
+and never food. I concede: Yoshi's Island at 5-2, Kirby moves to 5-7 (below). To R1: the coati still races, just later.
+
+**5-3 Silk (Super Castlevania IV R1 / Super Meat Boy R3 / Jungle Hunt me).** R3's point against mine stands: 1-6 and 4-4 already swing, so a
+vine-swing stage repeats them. Conceded. Against R1's turning orb web, a story objection: climbing the dry spokes is hands ON silk, and the
+carving says HANDS OFF THE SILK. The rule a child learns must be the carving's rule, or her note means nothing. R3's rooms keep it true:
+never touch the silk at all, and a touch costs a second, not a heart (Meeca's "holds her a moment and drops her"). I move to Super Meat Boy.
+
+**5-4 (Jungle Hunt dusk R1 / Castlevania III two roads R3 / my Wonder Boy drips).** R1's dusk is the code's narration ("the orchids were
+already closing, a few at a time") made into a camera that moves at Pokey's own walk: you cannot stop and never need to hurry. That is
+what my Bit.Trip stage was for, and it lands at the world's turn to dusk. R3's strongest point: the soldiers' road vs the soft path asks
+"whose side" like Pell's note. Answer: it invents a road the story never shows, and the note reads better where Pell actually was (5-8).
+I vote Jungle Hunt's dusk at 5-4.
+
+**5-5 (Hollow Knight R1 / Castle of Illusion R3 / Donkey Kong Country Returns me).** R1's strongest point is Dot's own line, the code's:
+"If she carved one, she carved more... Watch the trees." A stage that follows Meeca's circles fork by fork pays that off, and "she got
+away" is the hope the pouch scene needs before Dot's fear. That beats my silhouette (a look, and a second Donkey Kong). I concede to
+Hollow Knight, with one story fix: the pin is Dot's, not Meeca's. finds.ts's World 5 pocket is "A bent pin... the kind that holds an
+envelope shut" ("not that letter"), and it lies in the 6th stage. So 5-5 shows Meeca's marks and the album; the pin goes to 5-6.
+
+**5-6 / 5-7 / 5-8.** Tea at 5-6, Earthworm Jim (agreed), Dot's bent pin in it, found low. 5-7: Kirby's race (R3's slot, R1's and my
+game): the rival stops at every lovely thing (a chair, a cake, a cup), the slow sloth arrives. 5-8: Wonder, where Pell caught her (R3
+and me); R1 had it at 5-7, the same beat one stage earlier, so we only differ by the race's slot. Pell's blanket note here (R1 and me).
+
+**5-9 (Castle of Illusion R1 / Ghosts 'n Goblins R3 / Castlevania me).** R1's strongest point is the story's strongest image: "The eagle
+sent word a sloth was coming, so I set the table. A week ago." The last stage IS that table, at Pokey's height, the chair at its head he
+never sits in. That beats my long walk to a host's door. R3's point (the badge of honour) is about how hard it is, not which game: the
+table can be World 5's hardest stage. I add R1's 5-8 image to it: the guests who sat long ago, still sitting, wrapped and snoring
+("You'd be, forever, a very still chair", the code's line, made visible). I vote Castle of Illusion.
+Round 2 end: Sat Dec 19 20:42:25 EST 2026
+
