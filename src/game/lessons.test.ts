@@ -117,7 +117,10 @@ test('pick-ups and the exit: one lesson each, the cage before the fruit beside i
   assert.equal(pickLesson(scene({ collectibles: [{ type: 'relic', x: 1150, y: 300, collected: false }] }), none), 'idol');
   assert.equal(pickLesson(scene({ collectibles: [{ type: 'relic', x: 1150, y: 300, collected: false, hidden: true }] }), none), null, 'not a hidden one');
   assert.equal(pickLesson(col('powerup_magnet'), none), 'power');
-  assert.equal(pickLesson(col('exit_totem'), none), 'shrine');
+  // (the goal's: asked by his distance to the door, within GOAL_ASK_PX and never inside GOAL_FLOOR_PX, where it would blink: ENG-47FIX
+  //  job 2, the lead's ruling 12-20 3:41 PM. 680 px ahead: asked; 150 px, beside him: not)
+  assert.equal(pickLesson(scene({ collectibles: [{ type: 'exit_totem', x: 1680, y: 480, collected: false }] }), none), 'shrine');
+  assert.equal(pickLesson(col('exit_totem'), none), null, 'not inside the floor');
   assert.equal(pickLesson(scene({ collectibles: [{ type: 'fruit', x: 1150, y: 480, collected: true }] }), none), null, 'already taken');
   const both = scene({ collectibles: [{ type: 'fruit', x: 1100, y: 480, collected: false }, { type: 'cage', x: 1200, y: 480, collected: false }] });
   assert.equal(pickLesson(both, none), 'cage');

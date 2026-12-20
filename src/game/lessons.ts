@@ -539,7 +539,10 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   // (ENG-47FIX job 2, the lead's ruling 3:41 PM: picked by his DISTANCE to the door, the same in both shapes, not by the shrine coming on
   //  screen: upright 4-7's (and 1-1's) shrine first shows ~200 px out, and the card landed and faded at the reach, a blink. It is asked
   //  within GOAL_ASK_PX, and never inside GOAL_FLOOR_PX, Dot's flight and the card's minimum at his top run: there it would blink)
-  { const sh = want('shrine') ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && c.x >= s.px - 40 && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
+  // (and "not behind him" the way the stage travels: on a climb or a way down x is not the way on, so the door may be either side; the
+  //  old test, c.x >= px - 40, read a run right only, and on 2-6 (a climb) it kept the door out of the ask's band: no goal line at all)
+  const notBehind = (x: number) => (s.travel === 'left' ? x <= s.px + 80 : s.travel === 'up' || s.travel === 'down' ? true : x >= s.px - 40);
+  { const sh = want('shrine') ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && notBehind(c.x) && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
     if (sh) return pin('shrine', sh.x); }
   return null;
 }
