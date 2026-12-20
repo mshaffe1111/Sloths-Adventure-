@@ -38,7 +38,7 @@ Guard (a bot never passes where a thumb can't): (1) he walks and climbs; (2+3) h
 | realReach | not touched: `git diff --stat f0aef5788 ffac882c8` = firsttimer.ts + botsLikePerson.test.ts only | |
 | lock (16 layouts x both; base f0aef5788 recorded, head ffac882c8 checked) | `lock: 102/102 stages unchanged` | logs/lock-check-head-ffac882c8-vs-base-f0aef5788.txt, lock-record-base-f0aef5788.txt |
 | tsc | clean on head (no output) | |
-| test files that import firsttimer.ts (91, transitive; list logs/testfiles-91.txt), each its own process, head ffac882c8 | **88 EXIT 0**; 2 red, both INHERITED (the same subtests on base f0aef5788 alone): tools/validate/validate.test.ts `# pass 39 # fail 4` both, tools/validate/world1.test.ts `# pass 2 # fail 5` both; src/game/gen2/darkBots.test.ts hit my 30 min timeout under load (EXIT 124); re-run ALONE: head ffac882c8 `# tests 42 # pass 42 # fail 0`, base the same, every counts line identical (33 min each) -> **89 green + 2 inherited of 91** | logs/tests-head-ffac882c8-summary.txt, inherited-*-on-base-f0aef5788.txt, darkBots-*-alone.txt |
+| test files that import firsttimer.ts (91, transitive; list logs/testfiles-91.txt), each its own process, head ffac882c8 | **88 EXIT 0**; 2 red, both INHERITED (the same subtests on base f0aef5788 alone): tools/validate/validate.test.ts `# pass 39 # fail 4` both, tools/validate/world1.test.ts `# pass 2 # fail 5` both; src/game/gen2/darkBots.test.ts hit my 30 min timeout under load (EXIT 124); re-run ALONE: head ffac882c8 `# tests 42 # pass 42 # fail 0`, base the same, every counts line identical (33 min each) -> **89 green + 2 inherited of 91** | logs/tests-head-ffac882c8-summary.txt (each file, counts line, EXIT), every file's own output in tests-head-ffac882c8-perfile.tgz, inherited-*-on-base-f0aef5788.txt, darkBots-*-alone.txt |
 
 The 9 time-only rows (each named): 4-2 kid N s3 189.5->153.1, s5 248.3->152.6, child N s10 591.2->392.6 (faster), child N s1
 357.4->401.2, s7 367.4->386.1, child E s10 293.6->307.8, s12 282.4->270.1: all job 1 (identical on 0a33a6aca alone: 4-2's moss hollows
@@ -64,11 +64,12 @@ median 284.5 -> 257.8 s).
   The last 2: kid N 8 x 28,491 (ring 5) and kid N 10 x 5,454 (ring 1), each "backed out by the climb ... 3 times" (he backs out cleanly,
   then misses that zone's jump 3 times); both rows had more rescues on base (8 and 9) and on jobs 1-5 (1 and 2).
   4-7 1-40 (S1): 360/360, 0 rescues, 0 worse (38 rows moved time). 4-8 1-40: 360/360, 0 worse (41 moved). 4-1..4-6: 0 worse; moved time:
-  4-2 101 rows, 4-3 70, 4-6 4, 4-5 1; 4-2's child is SLOWER: median Normal 388.2 -> 409.1 s, Easy 270.1 -> 283.8 s (none failing,
+  4-2 101 rows, 4-3 70, 4-6 4, 4-5 1 (every moved row, 4-1..4-9, with its time, pass, rescues, lives and floor: logs/job6/moved-rows.txt;
+  0 fail, 0 rescued, 0 lose a life, 0 under the floor); 4-2's child is SLOWER: median Normal 388.2 -> 409.1 s, Easy 270.1 -> 283.8 s (none failing,
   rescued, losing a life or under the floor).
   Test files on 55d489812 (the 91 minus darkBots, each its own process): **88 EXIT 0** (botsLikePerson `# pass 9 # fail 0`, tierBots
   `# pass 9 # fail 0`); the same 2 INHERITED reds (validate `# pass 39 # fail 4`, world1 `# pass 2 # fail 5`, as on base). darkBots running
-  alone on 55d489812 since 7:30 PM (logs/job6/tests-head-55d489812-summary.txt). tsc clean.
+  alone on 55d489812 since 7:30 PM (logs/job6/tests-head-55d489812-summary.txt; each file's own output in tests-head-55d489812-perfile.tgz). tsc clean.
 
 ## Found, not mine
 - (was found here at the jobs 1-5 final; became job 6 above) 4-9 ring 2's stones measure 110 px on Normal and 130 px on Easy in
