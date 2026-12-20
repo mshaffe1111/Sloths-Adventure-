@@ -1,0 +1,116 @@
+ok 1 - the vocabulary is read from the code: a new ZoneKind with no table entry fails (a)
+ok 2 - beats.ts's families are its off() labels: addAs, a 'beat:' literal and a span's label; a zone span passes its own
+ok 3 - a symbol the table names must resolve: a renamed channel fails (e)
+ok 4 - a piece a built stage uses needs a bot AND a channel, or a known-list entry for the missing half (b)
+ok 5 - the known list only shrinks: a covered entry, or one no built stage uses, fails (d)
+ok 6 - the meter refuses a piece it has no channel for: unpriced throws, a known one keeps its old price; a refusal is a fault (c)
+ok 7 - on real stages: the first stage the meter refuses (found by what it lays) names a piece it lays with no channel, never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+# Subtest: a water wheel's bucket is the wheel's piece (move:wheel), not a moving floor; with no rideWheel bot the gate still FAILS (b)
+ok 8 - a water wheel's bucket is the wheel's piece (move:wheel), not a moving floor; with no rideWheel bot the gate still FAILS (b)
+ok 9 - the probe judges a down tower only
+ok 10 - RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+ok 11 - RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose first closed floor has a hurt bed under it, found by that property: refused by name
+ok 12 - RED (the introduce, the view): the green roll on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+ok 13 - in ONE process each setting is the setting played (Normal, Easy, Normal)
+ok 14 - GREEN: the green 3-1 roll (normal) finishes with the climb down, is not refused, and its first closed floor is reported
+ok 15 - GREEN: the green 3-1 roll (easy) finishes with the climb down, is not refused, and its first closed floor is reported
+ok 16 - in World 1's SHIPPED kit 1-3's pool is its own, every piece: its eight beats, its arrival, its four rests and its exit, and nothing of World 1's library; 1-1's pool is as it was
+ok 17 - the cast rows are w1Cast.ts's, plus the short-patch rows and the top-up tag; a pair's sockets stand 85-130 px apart
+ok 18 - every roll is the designed level, on both settings: no throw, no error, the arc beat for beat, a purge laid to its quota, three minutes
+ok 19 - the stage carries its cast: proto.cast.kinds is ['snake'], and Dot says the story keeper's line once
+ok 20 - the first snake of the stage is asleep on both settings, under the lesson hive
+ok 21 - every trap has its handle and a snake under it, at the phone's numbers
+ok 22 - arming: a load is a trap only when an animal of the cast stands under it; the trap is hung over the middle of that animal's patch
+ok 23 - Easy keeps every trap: the snake under a load stays on Easy, softened (Socket.easy stay), and Easy is still never the harder
+ok 24 - Dot's trap line is a TEACH line, and she says it three seconds of walking before the first vine, on both settings
+ok 25 - the way out: one rope before the totem, a try-it and never the way, a vine between two living trees on its banks; its hollow is one hop deep, so he can walk through it and back
+ok 26 - the goal is every vine: Matt's share of the animals (three in four) comes to the snakes the vines send gliding on Normal, so a child who shakes every vine never walks back
+ok 27 - the plain-view rule is the builder's own: a pickup laid in front of a hung load refuses the roll by name
+ok 28 - the arc is dealt the same on every seed: the lesson and its practice on the ground, the stair and the perch a climb, the two no-trap beats a hazard
+ok 29 - Normal runs hotter and asks for one real jump; Easy is the same level, flat and gentler
+ok 30 - the shipped kit rolls 1-3 under its own id: the same arc, clean on both settings (not yet the verdicts' clean: it has no flown rows of its own)
+ok 31 - the seed list's quiet line holds on the game's own roll: nowhere on 1-3 are 4 s or more with nothing to do (Normal, seeds 1-6)
+ok 32 - every quiet piece of 1-3's own keeps a root hop near both ends and every few hundred px (the quiet line, by the pieces themselves)
+ok 33 - with the skill every bot steps when it steps, follows behind it and stops on the prints it has left, passes under the one that comes toward him, and holds still through the closing: no miss, no stamp, NO FOOT ON HIM, no rescue, out through the broken wall (Easy and Normal, sideways and upright)
+ok 34 - over the seeds (the toy row, seeds 1-16, every bot): NO FOOT comes down on any bot, following it or under the one that walks toward him; none is heard, none is stamped; every run ends at the shrine
+ok 35 - standing clear of a print a foot may yet come down on removed (noPrintGap: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): on the base (115ed27b1) feet came down on the child (the plant, under the one that walks toward him as it marked time or half-stepped); since ENG-33R A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (ENG-33U: it does not lift where he could come under it, gait.ts GaitState.still; gaitKeep.test.ts), so with the skill removed none does, on Normal over seeds 1-16
+ok 36 - the listening skill removed (the plant): every bot is stamped back
+ok 37 - keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): following the one that walks his way NO foot comes down on any bot, since ENG-33V (he keeps a pace behind its hind foot, gaitPiece.ts keepBehind; on the base bdd0b772 6 feet came down on 4 of 7 tiers following it); under the one that walks toward him the skill still bears the weight: feet come down there
+ok 38 - ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no miss, no stamp, no foot on him, no rescue, never stuck, out through the wall (Easy and Normal, sideways and upright)
+ok 39 - across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back
+ok 40 - OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two giants in his view, none appears or goes in it, no miss, no stamp, no foot on him, no rescue, never stuck, out through the broken wall (Easy and Normal, sideways and upright)
+ok 41 - out of the dark with the listening skill removed (the plant): every bot is heard, and none gets through clean
+ok 42 - NOSE TO NOSE: every bot stands where he is once it is on its way, and it comes to him; he holds still under its nose through its stand and its sniff, stays as it walks on over him and follows its prints out through the wall its last stamp broke: no miss, no stamp, no foot on him, no rescue, never stuck (Easy and Normal, sideways and upright)
+ok 43 - nose to nose with waiting for it removed (noNoseWait; ENG-33R, on the base the plant: no bot got through clean): he runs on to its wall and is still only where its sign shows, and it comes to him there: every bot gets through clean
+ok 44 - THE CAREFUL PLAYER on 3-3 (he moves only while it walks, stands when it stops, keeps a pace behind the hind foot of one walking his way): Normal and Easy, sideways and upright, seeds 1-16: he reaches the exit; no foot on him, no put-back, no heart or life lost; never stuck (no span over the guard's bound in which neither he nor a giant near him changed)
+ok 45 - a let-go or log catch on the route is a move beat, busy for its whole time (2-4 seed 1, Normal)
+ok 46 - a let-go's wait on a LOCKED court is lockedDrops' (one pairing), on an unlocked river lianaDrops' grid (the tempo toy, w2TempoToy)
+ok 47 - the keep fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 48 - keep: middle, normal crosses the pads and reaches the shrine
+ok 49 - keep: middle, easy crosses the pads and reaches the shrine
+ok 50 - keep: child, normal crosses the pads and reaches the shrine
+ok 51 - keep: child, easy crosses the pads and reaches the shrine
+ok 52 - planted: with keepHopping off, the keep pond takes a bot the skill carries across
+ok 53 - the rise fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 54 - rise: middle, normal crosses the pads and reaches the shrine
+ok 55 - rise: middle, easy crosses the pads and reaches the shrine
+ok 56 - rise: child, normal crosses the pads and reaches the shrine
+ok 57 - rise: child, easy crosses the pads and reaches the shrine
+ok 58 - the breath fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 59 - breath: middle, normal crosses the pads and reaches the shrine
+ok 60 - breath: middle, easy crosses the pads and reaches the shrine
+ok 61 - breath: child, normal crosses the pads and reaches the shrine
+ok 62 - breath: child, easy crosses the pads and reaches the shrine
+ok 63 - planted: with breath off, the breath pond takes a bot the skill carries across
+ok 64 - the spur fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 65 - spur: middle, normal crosses the pads and reaches the shrine
+ok 66 - spur: middle, easy crosses the pads and reaches the shrine
+ok 67 - spur: child, normal crosses the pads and reaches the shrine
+ok 68 - spur: child, easy crosses the pads and reaches the shrine
+ok 69 - planted: with outBack off, the spur pond takes a bot the skill carries across
+ok 70 - planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 15, 19, 20, 39: more lives lost without it on each)
+ok 71 - OUT-AND-BACK's pin: he is followed out to the stone first, and once he has stood there never back out to it from the way back (FIX-22: 2-2 Easy seed 12, a middle bot hopped stone to pad and back for 20 s)
+ok 72 - OUT-AND-BACK's pin and a respawn: set down beside the way back he stays on it; set down behind the spur his place is found there and the stone is his to stand at again
+ok 73 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+ok 74 - the fixture: one deep log river, rolled clean
+ok 75 - middle, normal: rides the logs across the river and reaches the shrine
+ok 76 - middle, easy: rides the logs across the river and reaches the shrine
+ok 77 - child, normal: rides the logs across the river and reaches the shrine
+ok 78 - child, easy: rides the logs across the river and reaches the shrine
+ok 79 - the ride plant's roll: one deep log river, rolled clean
+ok 80 - planted: with the ride skill off, the middle and child bots drown in the river
+ok 81 - middle, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 82 - middle, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 83 - middle, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 84 - middle, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 85 - child, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 86 - child, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 87 - child, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 88 - child, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 89 - planted: with the handed-to-the-bank skill off, the child on Normal hops at the water off the long log and drowns over the bar
+ok 90 - 2-1, against the flow and up the far bank on: the child on Normal (16, 15, 39, 6, 40, 11) and the adult on Normal (16) cross clean
+ok 91 - 2-1, a refused hop leaves a way on: the child on Normal (1) is never stood at the far bank until a rescue
+ok 92 - 2-4, a bot that refuses a hop is never ridden into a rescue: the adult on Normal (30) is never carried under on a log he stands on
+ok 93 - 2-4, every hop off a log is judged: the adult on Normal (6) is never sent back onto a log going under
+ok 94 - 2-1, he never runs off the front of the log he just landed on: the child on Normal (11) stops on it
+ok 95 - planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (17) and loses 5+ more lives (15, 39, 6)
+ok 96 - in the real engine: on a log flowing AT him, a held hop the upstream gate refuses is aimed again after his reaction, never held for the whole ride back (SKILLS.reAim; RED with it off)
+ok 97 - SKILLS.reAim keeps the honest aim (D121, the lead's two conditions): on a log a re-draw never comes inside his stopReact, and the press is decided on the aimed hop alone, never its drawn thumb noise
+ok 98 - SKILLS.reAim is the CHILD bot's alone (ENG-BOT27b, the lead's ruling 11-23): with it on, every other cast bot holds the refused aim exactly as with it off, frame for frame (RED if the switch leaks past FirstTimer.reAim)
+ok 99 - 2-7 middle Easy 11: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+ok 100 - 2-7 expert Normal 29: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+ok 101 - on the race leg, a log running his way: every tier walks to its front and stands there, never off it, never into the water (the front stand)
+ok 102 - along and reached: the travel axis and its direction
+ok 103 - the first-timer on an up stage (1-4): his furthest on is the best height, not the furthest right
+ok 104 - the first-timer on a run (1-1): furthest on is still the furthest right
+ok 105 - the tier bots on a leftward fixture: the pieces he entered and the piece he is in are counted from the right
+# tests 105
+# suites 0
+# pass 105
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 273794.178509
+== 8 test file(s): PASS, 4.6 min
+rolledplan shard 5/10: PASS (8 lines: tools/difficulty/coveragecheck.test.ts, tools/engine/finishProbe.test.ts, tools/engine/library13.test.ts, tools/inspect/gaitBots.test.ts, tools/inspect/letGoBeat.test.ts, tools/inspect/padRide.test.ts, tools/inspect/riverRide.test.ts, tools/inspect/travelBots.test.ts)

@@ -1,0 +1,16 @@
+head 311950c38fdcaecd6ca55cbc0e52d6c231f30d21 (the pushed FREEZE 2) test page build + smoke (NOT published); start 3:43 PM
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+Additional callback time came from the callbacks below and from callbacks under 1s.
+2 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+
+test link: 433 files (limit 480, 47 free; largest file 7.8 MB, limit 13)
+test link: no dist-published (a fresh machine): the map lists every file and removes none; add every live path not in dist as null first (Artifact list, scope "files"), and run build.py --published once it is published
+432 new/changed, 0 removed against the last publish -> tools/testlink/filesmap.json
+work-index.html refreshed from dist/index.html
+build EXIT 0
+title: load 919 ms, 34 requests, 36.8 MB by load, 56.2 MB in all, 11 <img> decoded, 0 problems
+1-1: load 622 ms, 80 requests, 51.8 MB by load, 86.6 MB in all, 7 <img> decoded, 0 problems
+2-5: load 793 ms, 61 requests, 62.2 MB by load, 79.0 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /tmp/claude-0/s/672022429593/scratchpad/wt/u4/tools/testlink/smoke-out)
+smoke EXIT 0
+end 3:44 PM

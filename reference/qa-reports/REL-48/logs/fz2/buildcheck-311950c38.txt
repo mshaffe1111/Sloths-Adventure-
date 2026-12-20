@@ -1,0 +1,6 @@
+head 311950c38fdcaecd6ca55cbc0e52d6c231f30d21 buildcheck ALONE; start 3:21 PM
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+  normal: p50 53 ms, p95 123 ms, max 176 ms (30 builds, CPU x4)
+  easy: p50 50 ms, p95 93 ms, max 118 ms (30 builds, CPU x4)
+EXIT 0
+end 3:22 PM

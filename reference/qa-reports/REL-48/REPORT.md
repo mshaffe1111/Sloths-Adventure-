@@ -1,5 +1,44 @@
 # REL-48: the 0.10.16 candidate (4-8 "Her Cliff, Floor by Floor" + ENG-DOTQ, Dot's queue)
 
+**12-20: FREEZE 2 `311950c38` is the head that ships. Its full set is DONE and GREEN; this line 3:54 PM ET 12-20 (from `date`).**
+The lead's GO came at 2:58 PM by this clock (his message stamped 3:03). Merge, lift and re-freeze by 3:00:43 PM; the set 3:02-3:53 PM.
+
+What FREEZE 2 holds over FREEZE 1 `afe3ef320` (logs in logs/fz2/, CI result lines in ci-50673011713/):
+- `3838f5a26` merges main `da950469e` (0.10.15 as merged, PR #92) as a merge commit. Its tree is EXACTLY 7f1839c39's (28a822068):
+  main's tree is 15964ab45's (be3ae94f3), so `git diff da950469e 3838f5a26` = `git diff 15964ab45 7f1839c39` (1107 files, the
+  release's own changes) and nothing else.
+- S `ad0936804`: ENG-SLITCUE, 4-5's tear. 78d5e4a57, 7ae59b41e and 3a6b44868 cherry-picked in order, each CLEAN; its src equals the
+  lane's 3a6b44868 exactly (6 files: w4Net.ts, w4Play.ts, engine.ts, dotLinesData.ts, slitCue.test.ts, slitCueDraw.test.ts).
+- FREEZE 2 `311950c38` adds FREEZE.md only. Its message has no skip word; candidate run 50673011713 started 2 s after the push.
+
+**PASSED on FREEZE 2 `311950c38`** (each log's head on its first line):
+| Check | Counts line | Result |
+|---|---|---|
+| CI candidate 50673011713 | "completed success", **31 of 31 jobs** (3:00:45-3:53:14 PM ET); test shards 949 / 968 / 1056 / 1145 / 1015 / 1022 = **6,155**, "# fail 0" each, 1 todo (as before); gates: art 1148 images, chunkcheck PASS, generality 26/26, coveragecheck, roadmap 508/62, timecheck (26 commits, 107 stamps), clipcheck "PASS (83 known)", kbdcheck PASS, drawcheck "played 50 of 50" PASS, paintcheck 0-2 PASS, slotcheck "0 slots found", rolled 1-10 PASS, seedlists 1-7 every list PASS | **success** |
+| the suite by NAME vs FREEZE 1's run 50563798450 (6,139) | **+16 / -0**: all 16 are ENG-SLITCUE's new tests (slitCue.test.ts, slitCueDraw.test.ts); new fails 0 | 0 unexplained |
+| drawcheck ALONE | "played 50 of 50 asked (scenario x orientation)", "PASS (1159 s)" | EXIT 0 |
+| buildcheck ALONE | "PASS"; normal p95 123 ms, easy p95 93 ms (budget 150) | EXIT 0 |
+| castBots 4-5 s1-40 both, every tier | every tier PASS 40/40; 360/360 shrine, 0 rescues, 0 lives, quickest 148.9 s; every tier line IDENTICAL to castBots 4-5 on 7f1839c39 (FREEZE 1's tree; ENG-SLITCUE's base log) | EXIT 0 |
+| castBots 4-8 s1-40 both, every tier | every tier PASS 40/40; 360/360 shrine, 0 rescues; **360 of 360 runs identical** to FREEZE 1's tree (97a44a072), run by run | EXIT 0 |
+| live 4-1..4-6 s1-12 both, every tier | every line PASS 12/12; **648 of 648 runs identical** to FREEZE 1's tree (which matched 0.10.15's game) | EXIT 0 x6 |
+| lock vs 0.10.15's own record (fdf87b203), 16 layouts x both, --intended 4-8 | "lock: 101/102 stages unchanged", only 4-8 | EXIT 0 |
+| registrycheck | "registrycheck: PASS (18 stages ... 15 hand-made levels' sheets ... 4-8 ...)" | EXIT 0 |
+| clipcheck | "PASS (83 known) (1267 s)" | EXIT 0 |
+| BASE_PATH build + chunkcheck; build:store | vite build EXIT 0, "chunkcheck: PASS"; "Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses." | EXIT 0 x3 |
+| tsc, artcheck, knowncheck, generality, roadmapcheck, timecheck, coveragecheck | tsc 0; PASS each | EXIT 0 x7 |
+| **4-5's tear on the real page** (ENG-SLITCUE's slitshoot.mjs; fresh save, stories on; Pokey held where Matt stood, then on the hold place) | Normal: the line "Not there! Hang still here, by the tear." on Dot's card **2.13 s** upright / **2.17 s** sideways (bar: within 3 s); n8 free **4.07 / 4.0 s** after he hangs on the mark; no card once n8 is free; 0 off-screen samples. Easy: **2.2 / 2.2 s**; n8 free **2.77 / 2.73 s**; the same. Stills looked at: Dot at the tear, the glowing mark at the hold place (wider on Easy), the card clear of all three; then he is on the mark, the far net unrolled, no card | PASS x4 |
+| 4-8 page plays (fresh, taps, a still every 0.3 s) | upright SHRINE 139.1 s, sideways SHRINE 139.2 s: 0 hits, 0 lives, 0 rescues, 0 page / 0 console errors; **all 455 stills looked at** (10 sheets, stills/fz2/) | SHRINE x2 |
+| test page, built from the PUSHED head 311950c38 (main's guard passed) | "test link: 433 files (limit 480, 47 free; largest file 7.8 MB, limit 13)"; "smoke: OK". In this container at scratchpad/wt/u4/tools/testlink/dist (map: filesmap.json beside it); NOT published | EXIT 0 x2 |
+| Play Store §6 scan afe3ef320..311950c38 -- src (S's 6 files) | 0 hits; the whole release 15964ab45..311950c38: 1 hit, in a test (as on FREEZE 1) | 0 in game |
+
+**Seen on the stills, named (carried, not new):** on the upright 4-8 play, Dot's "Slide your thumb down to climb down." is up about
+5 s on floor IV's flat (x 13,450-14,225) after he drops a lip, where he can't act on it. It's readable, and not over him. It's the
+carried lessons.ts climb-down item, more visible on this run than on FREEZE 1's. Nothing else rough.
+
+**STILL TO RUN: nothing.** Next: the lead's play of the test page, then Matt's link, then the PR on Matt's word with PR-BODY.md.
+
+---
+## 12-19, FREEZE 1 (kept as it was written that night)
 **STOPPED for the night, this line 8:58 PM ET 12-19 (from `date`), inside the lead's hard stop (stop by 9:25 PM). Head: see the last line of
 this section.**
 

@@ -1,0 +1,72 @@
+ok 1 - LET-GO ONTO A LOG: the route boards a liana river from the air and the meter prices the let-go by its share (gap280 41% > long 86%)
+ok 2 - A CATCH OFF A LOG: the catch toy (no bank reaches the liana) prices the jump off the riding log by its window; the route boards from the bank
+ok 3 - PLANTED: without its channel a stage laying a liana over a river is refused by the meter and failed by the coverage gate
+ok 4 - the leave is lineFaults' own flown safeWindow, priced as a timed press he may wait for
+ok 5 - a crossing with a wide safe window prices low, a tight one high (wider mud; a second heron out of step)
+ok 6 - the stop: where he and the N little ones all stand inside the reeds (lineInCover), W - N x gap - 20 px; narrower reeds price higher
+ok 7 - a spook adds its fetch cost: 2 x distance / his run, at the meter's replay rate
+ok 8 - a stretch's first crossing: its whole first calm; free where the first look only warns (freeFirst, Easy); nobody following, nothing asked
+ok 9 - the follow toy end to end: the engine's own FollowPlay, line:follow a piece, both settings; without the follow row it is the old refusal
+ok 10 - one liana bank to bank is one swing, scored at its release, not two
+ok 11 - a chain of two lianas is two swings; a ledge-to-ledge swing the check linked is one
+ok 12 - a missed swing costs what the ground under it costs, as a jump does
+ok 13 - on the real World 1 stages: one swing a liana the route hangs on, and none charged a life on a soft-pit stage
+ok 14 - a release is a timed press in the window the engine flies for that perch: bits = windowBits(period, heldLandings window)
+ok 15 - a route link that leaps a chain's middle liana is flown liana by liana (chainOf), never through a false one
+ok 16 - the catch off a bank: a liana every running jump catches is the whole swing (free); one out of reach is none
+ok 17 - a vine snake is a creature in reach by its own warn (its tell), a threat at its liana's release, costing what the swing costs
+ok 18 - a chase is one challenge a stretch, the front's share of his run, and the front overlaps every move inside its stretch
+ok 19 - a rolling nut is a hop timed to its roll; a fruit is read in its tell; a teach only bumps; each height its own move
+ok 20 - a watched stretch: each pass the run to the worst spot's nearest cover plus the calm-in, of the warn; its eye over the stretch
+ok 21 - a creature beat finds its member on the member's own ground, not only within 200 px of where it perches (1-7's eagles)
+ok 22 - on the real World 1 stages: a hand-built chase is scored by its stretches, never as a two-bit hazard a beat
+ok 23 - a falling pod's window is its quiet less the time the route keeps him in its column; a crossing as long as the quiet is split
+ok 24 - the anchor is 1-1 on its fixed layouts (anchor11.ts): a relist of 1-1 that moves every position never moves the scale
+ok 25 - PREDATOR READ: the boa is read by its freeze window, flown on the real engine; a shorter rear narrows it; Easy never narrower
+ok 26 - PREDATOR READ on a real stage: on 1-9, every awake boa of its cast is a 'predator-read' at creatureBits(freezeWindow), none a plain creature
+ok 27 - 2-1 on Normal: the water warning is laid as a warning (a must) and every laid line is said on Tips
+ok 28 - planted: the marks taken off (the warning laid as plain words), the gate fails by name, the warning as info
+ok 29 - the walk finds the climbing rolled stages (1-4 among them) and no run
+ok 30 - 1-4 with its bands: no miss, on Normal and Easy, built as asked
+ok 31 - planted: 1-4 with the bands off (x alone) fails by name, both judgments
+ok 32 - a fall is held to the engine's fall cap: 5,955 px takes 6.5 s, not 2.6
+ok 33 - a fall off a ledge lands on the first wood under it, never on wood under that
+ok 34 - a stage that travels DOWN is walked floor by floor: every storey is stood on, in order
+ok 35 - PLANTED: a down stage whose tower is cut short reads short
+ok 36 - a jump across a low step to a ledge past it still lands (the arc passes over the step)
+ok 37 - a tall block beside a ledge shuts that way down: the fall does not pass through its body
+ok 38 - a roof root over a floor an animal that leaps holds is crept at the root's speed, not walked under
+ok 39 - a roof root nobody holds is walked under at a run, as the bots walk it
+ok 40 - in the glowworms' dark he stands at a rim until the landing's light wakes; a light an earlier stop woke costs nothing
+ok 41 - rideWheel ON: every tier boards, rides and steps off the wheel: no scramble, no pond, across in about half a turn
+ok 42 - PLANTED: rideWheel OFF, every tier scrambles bucket to bucket instead of riding (RED)
+ok 43 - (a) a history whose commit subjects pass 1 MiB still finds its merged PR
+# Subtest: (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+ok 44 - (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+ok 45 - a stamp 10 minutes ahead of its commit fails, with file:line, the stamp and the commit
+ok 46 - on the minute passes; the 2-minute grace holds; 3 minutes ahead fails
+ok 47 - a stamp from an earlier day passes, including a dateless late-night time in an after-midnight commit
+ok 48 - the shapes the repo uses are read, the day taken from the date next to the time or earlier on the line
+ok 49 - weekdays, wrapped lines, colons and the one-hour dateless window (shapes met on the lead branch, 11-08..11-18)
+ok 50 - quotes of the future fail like any stamp; another zone and plans/deadlines are not stamps
+ok 51 - a line only moved or re-indented is not judged again; a stamp corrected later is judged against the later commit and clears
+ok 52 - only the judged files are read: packets, handoffs, qa REPORT.md, STATE, LESSONS; nothing else
+ok 53 - the default range is the merge base with main; --since judges by ET day; bad arguments exit 2
+ok 54 - the ET clock: November is UTC-5, July UTC-4
+ok 55 - a stage id before a time is no date: "1-2 at 2:10 PM" committed 11-18 3:00 PM is not a 64,749-minute breach
+ok 56 - a real stamp still fails: "11-18 3:15 PM ET" committed at 3:09 PM
+ok 57 - "10-10 boss" with no time is ignored; a real "11-17 9:00 PM ET" committed 11-18 passes
+ok 58 - the window's edges: 7 days before and 1 day after are dates; a real day outside it is not judged
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91462.03329
+== 9 test file(s): PASS, 1.5 min
+== registrycheck: npx tsx tools/engine/registrycheck.ts
+registrycheck: PASS (18 stages: 1-1, 1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-6, 2-7, 2-9, 3-1, each registered everywhere; 15 hand-made levels' sheets: 3-2, 3-3, 3-4, 3-5, 3-6, 3-7, 3-8, 3-9, 4-1, 4-2, 4-3, 4-4, 4-5, 4-6, 4-8; 18 lists checked in CI; 207 s)
+== registrycheck: PASS, 3.5 min
+rolledplan shard 8/10: PASS (10 lines: registrycheck, tools/difficulty/lianaChannel.test.ts, tools/difficulty/lineChannel.test.ts, tools/difficulty/score.test.ts, tools/engine/storyTipScan.test.ts, tools/engine/tipwalk.test.ts, tools/inspect/routeFalls.test.ts, tools/inspect/wheelRide.test.ts, tools/roadmapcheck.test.mjs, tools/timecheck.test.mjs)

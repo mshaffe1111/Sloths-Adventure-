@@ -1,0 +1,844 @@
+[
+ {
+  "label": "fz2",
+  "setting": "normal",
+  "shape": "upright",
+  "net": 7,
+  "storiesOff": false,
+  "cardAtA": "Not there! Hang still here, by the tear.",
+  "cardAtB": null,
+  "offScreenSamples": 0,
+  "move": [
+   {
+    "ph": "still",
+    "g": 20.97,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.07,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.2,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.3,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.4,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.5,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.63,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.73,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.83,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.97,
+    "px": 8500,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2021,
+    "off": 296,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.07,
+    "px": 8491,
+    "py": 2570,
+    "camX": 8255,
+    "camY": 2026,
+    "off": 236,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.2,
+    "px": 8479,
+    "py": 2570,
+    "camX": 8285,
+    "camY": 2030,
+    "off": 194,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.3,
+    "px": 8470,
+    "py": 2570,
+    "camX": 8280,
+    "camY": 2031,
+    "off": 190,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.4,
+    "px": 8461,
+    "py": 2570,
+    "camX": 8265,
+    "camY": 2032,
+    "off": 196,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.53,
+    "px": 8449,
+    "py": 2570,
+    "camX": 8242,
+    "camY": 2032,
+    "off": 207,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.63,
+    "px": 8440,
+    "py": 2570,
+    "camX": 8225,
+    "camY": 2032,
+    "off": 215,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.77,
+    "px": 8428,
+    "py": 2570,
+    "camX": 8204,
+    "camY": 2033,
+    "off": 224,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.9,
+    "px": 8416,
+    "py": 2570,
+    "camX": 8184,
+    "camY": 2033,
+    "off": 232,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 23,
+    "px": 8407,
+    "py": 2570,
+    "camX": 8171,
+    "camY": 2033,
+    "off": 236,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 23.17,
+    "px": 8392,
+    "py": 2570,
+    "camX": 8151,
+    "camY": 2033,
+    "off": 241,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.33,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8135,
+    "camY": 2033,
+    "off": 251,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.47,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8131,
+    "camY": 2032,
+    "off": 255,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.57,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8131,
+    "camY": 2031,
+    "off": 255,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.67,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8131,
+    "camY": 2030,
+    "off": 255,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.77,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8132,
+    "camY": 2029,
+    "off": 254,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.93,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8135,
+    "camY": 2027,
+    "off": 251,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.03,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8137,
+    "camY": 2026,
+    "off": 249,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.13,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8140,
+    "camY": 2025,
+    "off": 246,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.27,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8143,
+    "camY": 2023,
+    "off": 243,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.37,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8145,
+    "camY": 2022,
+    "off": 241,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.47,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8146,
+    "camY": 2022,
+    "off": 240,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.57,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8146,
+    "camY": 2022,
+    "off": 240,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.7,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8147,
+    "camY": 2021,
+    "off": 239,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.8,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8147,
+    "camY": 2021,
+    "off": 239,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.93,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8147,
+    "camY": 2021,
+    "off": 239,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 25.03,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8147,
+    "camY": 2021,
+    "off": 239,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 25.17,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8147,
+    "camY": 2021,
+    "off": 239,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 25.27,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8147,
+    "camY": 2021,
+    "off": 239,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 25.37,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8147,
+    "camY": 2021,
+    "off": 239,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 25.47,
+    "px": 8386,
+    "py": 2570,
+    "camX": 8147,
+    "camY": 2021,
+    "off": 239,
+    "onScreen": true
+   }
+  ],
+  "cards": [
+   "Too tight for me! Hang still by the tear and hold it.",
+   "Not there! Hang still here, by the tear."
+  ],
+  "lineOnCardAfter": 2.13,
+  "lineText": "Not there! Hang still here, by the tear.",
+  "dotOutAtMatt": true,
+  "farKnotFreeAfter": 4.07,
+  "slit": "done"
+ },
+ {
+  "label": "fz2",
+  "setting": "normal",
+  "shape": "sideways",
+  "net": 7,
+  "storiesOff": false,
+  "cardAtA": "Not there! Hang still here, by the tear.",
+  "cardAtB": null,
+  "offScreenSamples": 0,
+  "move": [
+   {
+    "ph": "still",
+    "g": 20.73,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 20.83,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 20.97,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.07,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.17,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.27,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.37,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.47,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.57,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "still",
+    "g": 21.7,
+    "px": 8500,
+    "py": 2570,
+    "camX": 7824,
+    "camY": 2240,
+    "off": 676,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 21.8,
+    "px": 8491,
+    "py": 2570,
+    "camX": 7896,
+    "camY": 2253,
+    "off": 595,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 21.9,
+    "px": 8482,
+    "py": 2570,
+    "camX": 7938,
+    "camY": 2263,
+    "off": 544,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22,
+    "px": 8473,
+    "py": 2570,
+    "camX": 7940,
+    "camY": 2268,
+    "off": 533,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.13,
+    "px": 8461,
+    "py": 2570,
+    "camX": 7920,
+    "camY": 2271,
+    "off": 541,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.23,
+    "px": 8452,
+    "py": 2570,
+    "camX": 7900,
+    "camY": 2272,
+    "off": 552,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.33,
+    "px": 8443,
+    "py": 2570,
+    "camX": 7880,
+    "camY": 2273,
+    "off": 563,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.43,
+    "px": 8434,
+    "py": 2570,
+    "camX": 7861,
+    "camY": 2273,
+    "off": 573,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.53,
+    "px": 8425,
+    "py": 2570,
+    "camX": 7843,
+    "camY": 2273,
+    "off": 582,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.67,
+    "px": 8413,
+    "py": 2570,
+    "camX": 7822,
+    "camY": 2273,
+    "off": 591,
+    "onScreen": true
+   },
+   {
+    "ph": "left",
+    "g": 22.77,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7807,
+    "camY": 2273,
+    "off": 597,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 22.87,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7797,
+    "camY": 2273,
+    "off": 607,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7789,
+    "camY": 2271,
+    "off": 615,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.1,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7785,
+    "camY": 2269,
+    "off": 619,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.2,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7782,
+    "camY": 2266,
+    "off": 622,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.3,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7780,
+    "camY": 2263,
+    "off": 624,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.4,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7779,
+    "camY": 2259,
+    "off": 625,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.53,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7777,
+    "camY": 2255,
+    "off": 627,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.63,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7777,
+    "camY": 2252,
+    "off": 627,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.73,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7777,
+    "camY": 2248,
+    "off": 627,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.83,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2245,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 23.97,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2242,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.07,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2241,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.17,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2240,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.27,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2240,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.37,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2240,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.47,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2240,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.57,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2240,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.7,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2240,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.8,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2240,
+    "off": 628,
+    "onScreen": true
+   },
+   {
+    "ph": "after",
+    "g": 24.9,
+    "px": 8404,
+    "py": 2570,
+    "camX": 7776,
+    "camY": 2240,
+    "off": 628,
+    "onScreen": true
+   }
+  ],
+  "cards": [
+   "Too tight for me! Hang still by the tear and hold it.",
+   "Not there! Hang still here, by the tear."
+  ],
+  "lineOnCardAfter": 2.17,
+  "lineText": "Not there! Hang still here, by the tear.",
+  "dotOutAtMatt": true,
+  "farKnotFreeAfter": 4,
+  "slit": "done"
+ }
+]

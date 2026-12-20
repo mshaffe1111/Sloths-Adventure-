@@ -1,0 +1,9 @@
+head 311950c38fdcaecd6ca55cbc0e52d6c231f30d21 BASE_PATH build + chunkcheck, then build:store; start 3:43 PM
+vite build EXIT 0
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+chunkcheck EXIT 0
+
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+build:store EXIT 0
+end 3:43 PM

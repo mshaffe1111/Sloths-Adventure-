@@ -1,0 +1,6 @@
+head 311950c38fdcaecd6ca55cbc0e52d6c231f30d21 ENG-SLITCUE's slitshoot.mjs, 4-5 step 6 (the tear), normal, stories on, fresh save, both shapes; start 3:38 PM
+{"label":"fz2","setting":"normal","shape":"upright","net":7,"storiesOff":false,"cardAtA":"Not there! Hang still here, by the tear.","cardAtB":null,"offScreenSamples":0,"cards":["Too tight for me! Hang still by the tear and hold it.","Not there! Hang still here, by the tear."],"lineOnCardAfter":2.13,"lineText":"Not there! Hang still here, by the tear.","dotOutAtMatt":true,"farKnotFreeAfter":4.07,"slit":"done"}
+{"label":"fz2","setting":"normal","shape":"sideways","net":7,"storiesOff":false,"cardAtA":"Not there! Hang still here, by the tear.","cardAtB":null,"offScreenSamples":0,"cards":["Too tight for me! Hang still by the tear and hold it.","Not there! Hang still here, by the tear."],"lineOnCardAfter":2.17,"lineText":"Not there! Hang still here, by the tear.","dotOutAtMatt":true,"farKnotFreeAfter":4,"slit":"done"}
+all played
+EXIT 0
+end 3:40 PM

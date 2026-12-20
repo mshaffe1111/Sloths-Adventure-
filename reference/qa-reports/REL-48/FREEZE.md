@@ -87,3 +87,6 @@ Over FREEZE `afe3ef320` (CI 50563798450, 31 of 31) and its report-only commits (
   slitCue, slitCueDraw, netSlitRow, netKnotTeach, playerText, ciTests 116/116; timecheck PASS (25 commits); knowncheck PASS.
 The game outside reference/ differs from FREEZE afe3ef320 ONLY by S (6 files: w4Net.ts, w4Play.ts, engine.ts, dotLinesData.ts and two
 tests). So the full set runs again once, on this head, with 4-5 beside 4-8 (the lead's list).
+
+The full set on FREEZE 2 `311950c38`, every check by name with its counts line: REPORT.md's top. CI 50673011713 "completed success",
+31 of 31 jobs; the suite by name vs FREEZE 1's run: +16 / -0 (ENG-SLITCUE's new tests). Every local check ran on this exact head.
