@@ -91,10 +91,38 @@ export function fillSrc(f: { x: number; y: number; w: number; h: number }, trim:
   const [t, r, b, l] = trim;
   return [f.x + l, f.y + t, f.w - l - r, f.h - t - b];
 }
-/** the part of world w's soil fill i a tile is drawn from (fillSrc, with the world's own measured cuts) */
-export function fillSrcOf(w: number, i: number): [number, number, number, number] {
-  const g = GROUND_FRAMES[w];
-  return fillSrc(g.fills[i], FILL_TRIM[w]?.[i]);
+/** a soil tile's pieces: [sx, sy, sw, sh] from the sheet onto [dx, dy, dw, dh], the destination from the tile's corner */
+export type FillPart = [number, number, number, number, number, number, number, number];
+/** the hair each piece of a tile is drawn over the next (world units), so no gap shows between two at any zoom */
+const PART_HAIR = 0.6;
+/**
+ * World w's soil fill v as a tile `size` units square, in pieces that keep it on the brick lattice (1024 px = `size`): the fill less its
+ * cut edges (FILL_TRIM, the WebP's bleed), each at the place it holds in the whole fill and a hair over the cut edges, then each cut edge's
+ * rows or columns from a fill whose same edge is whole (the fills share their edge strips: any one's last rows match any other's, 1.6
+ * apart against 7 mid-tile), over that hair. ENG-SOILSEAM: the whole tile cut FILL_INSET a side and stretched across the 600 units put
+ * every soil row seam ~1.8 units sideways of where the art carries on, one straight line of jogged cracks (4-7's first bank, y 1200).
+ * A sheet no table lists is cut FILL_INSET a side and stretched, as before (groundSeams.test.ts: every world is listed).
+ */
+export function fillParts(w: number, v: number, size: number): FillPart[] {
+  const g = GROUND_FRAMES[w], f = g.fills[v], tr = FILL_TRIM[w]?.[v];
+  if (!tr) return [[...fillSrc(f), 0, 0, size, size]];
+  const [t, r, b, l] = tr, kx = size / f.w, ky = size / f.h, H = PART_HAIR;
+  const out: FillPart[] = [];
+  // (the fill less its cut edges, a hair over each cut one: the edge's own piece is drawn over that hair)
+  const x0 = l * kx - (l ? H : 0), y0 = t * ky - (t ? H : 0), x1 = (f.w - r) * kx + (r ? H : 0), y1 = (f.h - b) * ky + (b ? H : 0);
+  out.push([f.x + l, f.y + t, f.w - l - r, f.h - t - b, x0, y0, x1 - x0, y1 - y0]);
+  // (a donor: a fill whose same edge is whole; [top, right, bottom, left])
+  const donor = (side: number) => {
+    const j = g.fills.findIndex((_, i) => FILL_TRIM[w]?.[i]?.[side] === 0);
+    return j < 0 ? null : g.fills[j];
+  };
+  const L = donor(3), R = donor(1), T = donor(0), B = donor(2);
+  if (l && L) out.push([L.x, L.y + t, l, f.h - t - b, 0, t * ky, l * kx, (f.h - t - b) * ky]);
+  if (r && R) out.push([R.x + R.w - r, R.y + t, r, f.h - t - b, (f.w - r) * kx, t * ky, r * kx, (f.h - t - b) * ky]);
+  // (the top and bottom strips run the whole width, the corners with them)
+  if (t && T) out.push([T.x, T.y, T.w, t, 0, 0, size, t * ky]);
+  if (b && B) out.push([B.x, B.y + B.h - b, B.w, b, 0, (f.h - b) * ky, size, b * ky]);
+  return out;
 }
 
 /**
@@ -166,9 +194,8 @@ export function drawSoil(
   if (x1 <= x0 || bottom <= top) return true;
   const { img, g } = s;
   for (const cell of soilCells(x0, x1, top, bottom, SOIL_TILE, g.fills.length)) {
-    const [sx, sy, sw, sh] = fillSrcOf(w, cell.v % g.fills.length);
     // (a hair over a tile, so no gap shows between two at any zoom)
-    ctx.drawImage(img, sx, sy, sw, sh, cell.x, cell.y, SOIL_TILE + 0.6, SOIL_TILE + 0.6);
+    for (const [sx, sy, sw, sh, dx, dy, dw, dh] of fillParts(w, cell.v % g.fills.length, SOIL_TILE + PART_HAIR)) ctx.drawImage(img, sx, sy, sw, sh, cell.x + dx, cell.y + dy, dw, dh);
   }
   if (shade) shadeSoil(ctx, w, x0, x1, top, bottom, viewBottom, viewTop, depthAt);
   return true;
@@ -184,11 +211,12 @@ export function drawSoilCut(ctx: C, w: number, x0: number, x1: number, top: numb
   if (!s) return false;
   if (x1 <= x0 || bottom <= top) return true;
   const { img, g } = s;
-  const T = SOIL_TILE + 0.6;
+  const T = SOIL_TILE + PART_HAIR;
   for (const cell of soilCells(x0, x1, top, bottom, SOIL_TILE, g.fills.length)) {
-    const [sx, sy, sw, sh] = fillSrcOf(w, cell.v % g.fills.length);
-    const c = cropToBox(cell.x, cell.y, T, T, sw, sh, x0, top, x1, bottom);
-    if (c) ctx.drawImage(img, sx + c[0], sy + c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
+    for (const [sx, sy, sw, sh, dx, dy, dw, dh] of fillParts(w, cell.v % g.fills.length, T)) {
+      const c = cropToBox(cell.x + dx, cell.y + dy, dw, dh, sw, sh, x0, top, x1, bottom);
+      if (c) ctx.drawImage(img, sx + c[0], sy + c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
+    }
   }
   return true;
 }
