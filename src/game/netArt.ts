@@ -169,6 +169,17 @@ export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], vi
       b = { key, k, ...boxAt(n, k), tiles: new Map() };
       bakes.set(n.id, b);
     }
+    // a tile more than one tile out of view is let go, this net in view or not (one is kept, so a tile at the view's edge is not baked
+    // again and again); none is baked ahead: a tile coming into view is baked then (about 1.2 ms a tile at 4-5's fall foot), and ahead
+    // they held 29.7 MiB at 4-5's two widest nets upright (ENG-FALLFRAME)
+    const ring = tilesOver(b, view.x0, view.x1, vy0, vy1, 1);
+    for (const [id, cv] of [...b.tiles]) {
+      const [c, r] = id.split(',').map(Number);
+      if (c < ring.c0 || c > ring.c1 || r < ring.r0 || r > ring.r1) {
+        cv.width = 0;
+        b.tiles.delete(id);
+      }
+    }
     if (n.x1 + NET_BAKE_PAD < view.x0 || n.x0 - NET_BAKE_PAD > view.x1 || n.bottom + NET_BAKE_PAD < vy0 || n.top - NET_BAKE_PAD > vy1) continue;
     const vis = tilesOver(b, view.x0, view.x1, vy0, vy1, 0);
     // (a tile the phone took back is baked again)
@@ -212,17 +223,6 @@ export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], vi
         if (cv) ctx.drawImage(cv, b.X0 + c * NET_TILE + ex, b.Y0 + r * NET_TILE + ey);
       }
       ctx.restore();
-    }
-    // a tile more than one tile out of view is let go (one is kept, so a tile at the view's edge is not baked again and again); none is
-    // baked ahead: a tile coming into view is baked then (about 1.2 ms a tile at 4-5's fall foot, ENG-FALLFRAME), and ahead they held
-    // 29.7 MiB at 4-5's two widest nets upright
-    const ring = tilesOver(b, view.x0, view.x1, vy0, vy1, 1);
-    for (const id of [...b.tiles.keys()]) {
-      const [c, r] = id.split(',').map(Number);
-      if (c < ring.c0 || c > ring.c1 || r < ring.r0 || r > ring.r1) {
-        b.tiles.get(id)!.width = 0;
-        b.tiles.delete(id);
-      }
     }
   }
   // a net far out of view is let go whole

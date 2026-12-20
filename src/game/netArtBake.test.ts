@@ -83,6 +83,10 @@ test('memory: only the tiles in and next to the view are held, none bigger than 
   assert.ok(m.largest <= T * T * 4, `largest ${m.largest}`);
   const whole = Math.ceil((NET.x1 - NET.x0 + 40) * K) * Math.ceil((NET.bottom - NET.top + 40) * K) * 4;
   assert.ok(m.bytes < whole, `held ${m.bytes} under the whole net at this scale ${whole}`);
+  // the view moved just past the net (out of view, still within a view of it): its tiles go too (they were kept: 19.0 MiB at 4-5's x 5240)
+  NA.drawNets(screen(K, 2150, VIEW.y0).ctx, [NET], { x0: 2150, x1: 2590, y0: VIEW.y0, y1: VIEW.y1 });
+  assert.equal(NA.netBakeBytes().bytes, 0, 'a net just out of view holds no tiles');
+  NA.drawNets(s.ctx, [NET], VIEW);
   NA.drawNets(s.ctx, [NET], { x0: 9000, x1: 9440, y0: 2400, y1: 3368 });
   assert.equal(NA.netBakeBytes().bytes, 0, 'out of view by more than a view: nothing held');
 });
