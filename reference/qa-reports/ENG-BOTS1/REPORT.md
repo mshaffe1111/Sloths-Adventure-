@@ -84,5 +84,8 @@ median 284.5 -> 257.8 s).
 - A bot fix that changes timing on one piece (the pad pause) moves rows on every level that has that piece: narrow it to the case where
   the piece really hurts him, and sweep 4-1..4-6 before calling it done.
 
+- A time stamp is read, then written: three of my messages carried a time typed in the same step as the `date` call (5:58 for 5:57;
+  8:01 twice for 8:00). Run date, read its output, then send.
+
 ## Hours and cost
-Session from 5:53 PM ET (get_session created_at 22:53:42Z); GO 6:04 PM; jobs 1-5 final 7:07 PM. Cost: get_session shows no cost field.
+Session from 5:53 PM ET (get_session created_at 22:53:42Z); GO 6:04 PM; jobs 1-5 final 7:06 PM; job 6 done 8:00 PM (about 2 h from GO). Cost: get_session shows no cost field.
