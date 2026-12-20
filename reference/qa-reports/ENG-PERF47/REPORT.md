@@ -3,8 +3,11 @@
 STATE: DONE; the full unit set partial (below). Job 1: the 4-7 start gap is the measuring bot's own start (no engine fault; 4-7's first second 33-50 ms
 both shapes with the bot's plan built during load). Job 2 LANDED, exact: 4-42 drawImageScreens upright 7.46 -> 6.94, sideways 7.22 ->
 6.92; full gate PASS 50/50, A/B largest 0 at all 194 spots; lock 102/102; castBots 4-7 / 4-5 base = head.
-NEXT STEP: the full unit set (src/game/gen2 on) runs at the release; the lead: (1) rule on job 1 (no engine change; DIRECT-47B's page start row re-read with PB_PREBUILD); (2) look at
-stills/*.jpg; (3) merge t-eng-perf47's code (inkBox.ts, protoArt.ts, groundInk.test.ts) for 0.10.17.
+RULED (the lead, 5:04 PM): job 1 harness-only, job 2 accepted. Done at 5:07 PM: trace/start47.mjs builds the bot's plan at load BY
+DEFAULT (PB_PREBUILD=0 for the old way; checked: `"ctorMs":0 ... "preMs":435`, largest gap 33); reference/methods/gates.md
+"Pitfalls" carries the two lines.
+NEXT STEP: merge t-eng-perf47's code (inkBox.ts, protoArt.ts, groundInk.test.ts) for 0.10.17; the release's full set covers the gen2
+test files I did not run.
 
 Lane ENG-PERF47 (Opus 5.5 high), branch t-eng-perf47. Base: t-direct-47 edbc43824 + `git merge --no-ff 903a777ac` = 85ca11c9b, merged
 clean. Start 2:51 PM ET. Code head b9b8e3103. Brief: reference/handoffs/briefs-1220/eng-perf47.txt (lead branch ccr-30301e37-pzupmq).

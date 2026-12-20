@@ -136,6 +136,11 @@ Every gate in the table, in order. Run the full unit suite in the background (it
     machine-independent (AMD EPYC CI runner: ref 43.0 ms, 26% off REF.ms, not adjusted). It prints CPU, reference, raw and scaled, so CI
     collects the pairs for a reference with the builder's memory profile. The bar (scaled p90 500, max 1500) and the planted slowdown are unchanged.
 
+- 2026-12-20 (ENG-PERF47): a page bot's start gap is the bot's, not the game's, unless its plan is built at load. pagebot's
+  FirstTimerRun plans the whole stage (findRoute -> validateStage) in the frame its first input is due: 406 ms on 4-7, read as a 400-550 ms
+  "start gap" (PB_GAPS) the game did not have (no bot: 50 ms). reference/qa-reports/ENG-PERF47/trace/start47.mjs builds the plan while the
+  stage loads by default (PB_PREBUILD=0 for the old way); copy that before reading any page bot's first-second number against §1's 120 ms.
+
 ## Tried and didn't work
 - Hard-coding unsafe-inset bands and ignoring CSS: headless Chrome's `env(safe-area-inset-*)` is 0, so the game placed things in the bands and every screen "failed". Chrome's CDP `Emulation.setSafeAreaInsetsOverride` (Chromium 153 here) makes `env()` real; use it.
 - Counting every text line past an overflow-hidden ancestor: every scrolled list "failed". Stop the ancestor walk at a scroll box on that axis.

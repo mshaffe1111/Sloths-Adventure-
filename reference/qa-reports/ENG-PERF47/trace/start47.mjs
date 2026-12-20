@@ -2,6 +2,7 @@
 //   starts), PB_PROF=1 (a CPU profile from the stage going live to PB_STOP, saved as prof.cpuprofile, its top self-time functions inside
 //   the largest gap printed), PB_ALLGAPS=1 (every rAF gap with its page time, game time and x: the frame log), PB_NOBOT=1 (no bot: Right held
 //   by the page's keyboard), and PB_T (timings of the bot's own start: the import and FirstTimerRun constructor, to tell harness from game).
+//   The bot's plan (FirstTimerRun) is built while the stage loads by default; PB_PREBUILD=0 builds it in the frame its first input is due.
 // DIRECT-47 COPY of reference/qa-reports/DIRECT-46/trace/pagebot.mjs (harness only, 4-7's), with three additions, each off unless asked:
 //   PB_SHOTS="name:x0:x1,..."  a still (2x) the first poll he is inside x0..x1 (the beat stills); PB_POLL ms between polls (default 500)
 //   PB_GAPS=1                  the frame gaps over the whole run (rAF to rAF, as frameprof.cjs keeps them), each gap over 50 ms with x
@@ -116,7 +117,9 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
   })();
 }, [setting, stage, bot, setting, seed]);
 if (process.env.PB_NOBOT) await ctx.addInitScript(() => { window.__NOBOT = 1; });
-if (process.env.PB_PREBUILD) await ctx.addInitScript(() => { window.__PREBUILD = 1; });
+// (the bot's plan is built while the stage loads, BY DEFAULT: built in the frame its first input was due it read as a 400-550 ms
+//  'start gap' on 4-7 that was the bot's own (ENG-PERF47, the lead's ruling 12-20). PB_PREBUILD=0 builds it there, as pagebot did)
+if (process.env.PB_PREBUILD !== '0') await ctx.addInitScript(() => { window.__PREBUILD = 1; });
 const page = await ctx.newPage();
 const errs = [];
 page.on('pageerror', (e) => { errs.push(e.message.slice(0, 200)); console.log('PAGEERROR', e.message.slice(0, 200)); });
