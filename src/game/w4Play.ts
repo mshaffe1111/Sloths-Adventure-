@@ -26,7 +26,7 @@ import { ROCK, rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { besideDot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
+import { WAIT_CUE, WAIT_LINE, besideDot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, knotWaitKind, newKnot, newWaitCue, stepKnot, stepWaitCue, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes, type WaitCue, type WaitKind } from './w4Kit.ts';
 import { NET, stillOnNet, type Net } from './net.ts';
 import { drawSlitPatch, drawTangledDot } from './netArt.ts';
 import { SLIT_CUE, SLIT_WHERE, atSlit, byFarKnot, dotAtSlit, newScout, newSlit, newSlitCue, scoutAt, slitMark, slitOpen, slitTimes, stepScout, stepSlit, stepSlitCue, tripHazard, type ScoutState, type Slit, type SlitCue, type SlitState, type SlitTimes } from './w4Net.ts';
@@ -257,6 +257,12 @@ export const CAUGHT_LINES = { pokey: 'Hold still.', dot: 'I AM holding still. Th
 /** where a knotted vine ends while it is tied: at its knot, never shorter than a rolled-up bundle at its top, never longer than itself */
 export const tiedBottom = (topY: number, bottomY: number, knotY: number): number => Math.min(bottomY, Math.max(topY + 24, knotY));
 
+/** the net (not tied up out of reach) whose box holds a point: the net a knot's spot is on (ENG-WAITHELP) */
+const netAt = (nets: readonly Net[], x: number, y: number): Net | undefined => nets.find((n) => !n.off && x >= n.x0 && x <= n.x1 && y >= n.top && y <= n.bottom);
+
+/** where he must be for a knot's wait (its spot's middle, his feet on its ground) */
+const knotWaitPlace = (k: DotKnot, _kind: WaitKind): { x: number; feet: number } => ({ x: knotSpotX(k), feet: k.ground });
+
 export class W4Play {
   private patience: PatienceState[];
   /** which patience spots have finished once (their moment published: W4Host.moment) */
@@ -278,6 +284,10 @@ export class W4Play {
   private slitNear: boolean[] = [];
   /** by slit: how long he has hung still in the wrong place, and when she last said where (w4Net.ts stepSlitCue) */
   private slitCue: SlitCue[] = [];
+  /** by knot: he keeps still near it but off its place (w4Kit.ts WAIT HELP: Dot goes to the place and says where; ENG-WAITHELP) */
+  private knotCue: WaitCue[] = [];
+  /** the wait lines said this stage (each once a stage, at whichever piece: w4Kit.ts WAIT_CUE) */
+  private waitHeard = new Set<WaitKind>();
   /** her scouting on each net with a marked way (Net.scout), by the net's id; the nets as last seen (drawOverNets) */
   private scouts = new Map<number, ScoutState>();
   private nets: readonly Net[] = [];
@@ -342,6 +352,7 @@ export class W4Play {
     this.slits = (w4.slits ?? []).map(() => newSlit());
     this.slitNear = (w4.slits ?? []).map(() => false);
     this.slitCue = (w4.slits ?? []).map(() => newSlitCue());
+    this.knotCue = (w4.knots ?? []).map(() => newWaitCue());
     this.monkeys = (w4.monkeys ?? []).map((m) => newCapuchin(m));
     this.fruit = (w4.fruit ?? []).map((f) => ({ state: 'hang', x: f.x, y: f.y, vy: 0, at: 0 }));
     this.chimeRang = (w4.chimes ?? []).map(() => -9);
@@ -599,7 +610,7 @@ export class W4Play {
     this.nets = h.nets ?? [];
     for (const n of this.nets) {
       if (!n.scout?.length) continue;
-      const busy = this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back') || this.slits.some((q, j) => q.phase === 'through' || (q.phase === 'shut' && (q.t > 0 || this.slitNear[j])));
+      const busy = this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back') || this.slits.some((q, j) => q.phase === 'through' || (q.phase === 'shut' && (q.t > 0 || this.slitNear[j]))) || this.knotCue.some((c) => c.out);
       this.scouts.set(n.id, stepScout(n.scout, this.scouts.get(n.id) ?? newScout(), { x: p.x, y: p.y - 70 }, p.netId === n.id && !busy, dt));
     }
 
@@ -636,6 +647,8 @@ export class W4Play {
         h.float('DOT PICKED THE KNOT!', k.x, k.y - 30, '#a7f3d0');
       } else if (was.freedAt !== undefined) now.freedAt = was.freedAt;
       this.knots[i] = now;
+      // (ENG-WAITHELP) showing and saying the place: near the knot but keeping still off its place, Dot goes to the place and says where
+      this.stepKnotWait(i, k, now, p, still, dt, h);
       // (a named knot's moments, for the level's own lines: w4Kit.ts knotMoment)
       if (k.name && now.phase !== was.phase && (now.phase === 'caught' || now.phase === 'free')) h.moment?.(knotMoment(k.name, now.phase));
       // a net tied up out of reach unrolls as she frees it (net.ts Net.off)
@@ -876,7 +889,7 @@ export class W4Play {
     });
     for (const v of this.vines) if (v.rope && near(v.x)) drawCliffVine(ctx, v, t);
     // (a knot that frees a net is drawn over the nets: drawOverNets)
-    (w4.knots ?? []).forEach((k, i) => k.releases.kind !== 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
+    (w4.knots ?? []).forEach((k, i) => k.releases.kind !== 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt, this.knotCue[i]?.out));
     // a fall's plug: the boulder he rolls under its water (the push platform; painted over the log the scene would draw), the spout
     // the water pours from, and the water running off the boulder once it is in
     (w4.falls ?? []).forEach((w, i) => {
@@ -1148,11 +1161,38 @@ export class W4Play {
 
   /** Dot is out in the stage herself now (at or on her way to a knot, caught, at a slit, scouting a hold): the guide shows no second
    *  Dot by him (GuideView.dotOut) */
+  /** (ENG-WAITHELP) one knot's wait help this frame (w4Kit.ts WAIT_CUE): near it, keeping still off its place for 2 s, Dot goes to the place
+   *  (dotAtKnot `waiting`) and says where once a stage; its line comes down the moment the wait is done (the knot leaves the wait it was for) */
+  private stepKnotWait(i: number, k: DotKnot, st: KnotState, p: Player, still: boolean, dt: number, h: W4Host) {
+    const kind = knotWaitKind(k, st.phase);
+    let c = this.knotCue[i] ?? newWaitCue();
+    if (c.kind !== kind) {
+      if (c.kind && c.at > -Infinity) h.unsay?.(WAIT_LINE[c.kind]);
+      c = newWaitCue(kind);
+    }
+    let near = false, stuck = false;
+    if (kind === 'netKnot') {
+      // (on the net its spot is on, anywhere but the spot)
+      const n = netAt(h.nets ?? [], knotSpotX(k), k.ground);
+      near = !!n && p.netId === n.id;
+      stuck = near && stillOnNet(p) && !underKnot(k, p.x, p.y);
+    }
+    void still;
+    const n = stepWaitCue(c, near, stuck, dt, h.t, !!kind && this.waitHeard.has(kind));
+    if (kind && n.say && WAIT_LINE[kind]) {
+      this.waitHeard.add(kind);
+      h.say?.(WAIT_LINE[kind], 3.4);
+    }
+    this.knotCue[i] = { kind, t: n.t, at: n.at, out: n.out };
+  }
+
   dotOut(): boolean {
     // (every knot: a vine's or a rope's as well as a net's; the lead 12-15: the same fault, fixed once)
     if (this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back' || (k.phase === 'tied' && k.t > 0))) return true;
     // (and waiting at a slit's near edge for him: ENG-SLITCUE)
     if (this.slits.some((q, i) => q.phase === 'through' || (q.phase === 'shut' && (q.t > 0 || this.slitNear[i])))) return true;
+    // (and waiting at a wait place for him: ENG-WAITHELP)
+    if (this.knotCue.some((c) => c.out)) return true;
     for (const n of this.nets) {
       const st = this.scouts.get(n.id);
       if (st && n.scout && scoutAt(n.scout, st)) return true;
@@ -1176,7 +1216,7 @@ export class W4Play {
         ctx.fill();
       }
     }
-    (this.w4.knots ?? []).forEach((k, i) => k.releases.kind === 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
+    (this.w4.knots ?? []).forEach((k, i) => k.releases.kind === 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt, this.knotCue[i]?.out));
   }
 
   /** standing still on a mist spot, the view drifts over to the way up it is showing him: where to look, and how much (0..1). `vw`: the
@@ -1216,6 +1256,14 @@ export class W4Play {
       if (!this.slitNear[i] || this.slits[i].phase !== 'shut') return;
       const u = Math.min(1, (this.slitCue[i]?.t ?? 0) / SLIT_CUE.frame);
       if (u > 0 && (!best || u > best.u)) best = { x: (px + (s.x0 + s.x1) / 2) / 2, y: Math.min(feetY, s.feet) - 60, u };
+    });
+    // a wait place he keeps still near but off (ENG-WAITHELP, as the tear's): the view eases over between him and the place
+    (this.w4.knots ?? []).forEach((k, i) => {
+      const c = this.knotCue[i];
+      if (!c?.kind || c.t <= 0) return;
+      const pl = knotWaitPlace(k, c.kind);
+      const u = Math.min(1, c.t / WAIT_CUE.frame);
+      if (u > 0 && (!best || u > best.u)) best = { x: (px + pl.x) / 2, y: Math.min(feetY, pl.feet) - 60, u };
     });
     // 4-3's tree falls: on the terrace at the foot of a fall that still pours (or jumping up into it), far enough from the tree that it would be behind the
     // view, the view centres between him and the tree, a little toward the tree (they are 340-360 px apart there: both fit the 440 px of
@@ -1925,7 +1973,7 @@ export function drawSpotMark(ctx: CanvasRenderingContext2D, cx: number, gy: numb
 }
 
 /** a knot, its spot's mark and Dot at it (exported for its draw test) */
-export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number, T: KnotTimes) {
+export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number, T: KnotTimes, waiting = false) {
   ctx.save();
   // the spot he waits on: a soft glow on the ground with Dot's little landing mark in it, and a ring round it that fills as he keeps still
   const mark = knotMark(st, st.freedAt === undefined ? 0 : t - st.freedAt);
@@ -1953,8 +2001,8 @@ export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotStat
       }
     }
   }
-  // Dot: out by his head while he waits, flying up to the knot, then pecking it loose
-  const d = dotAtKnot(k, st, t, T);
+  // Dot: out by his head while he waits (or waiting at the spot for him: `waiting`, ENG-WAITHELP), flying up to the knot, then pecking it loose
+  const d = dotAtKnot(k, st, t, T, waiting);
   if (d) {
     if (st.phase === 'flying') {
       // a faint trail behind her, so the flight reads
