@@ -1,0 +1,15 @@
+4-42 sideways: squares read 418, null boxes 94, cut 39, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-7 sideways: squares read 712, null boxes 201, cut 109, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-5 sideways: squares read 1346, null boxes 450, cut 87, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-6 sideways: squares read 1455, null boxes 247, cut 4, paint outside its box 0 (max alpha 0), paint left undrawn 0
+1-1 sideways: squares read 1273, null boxes 114, cut 29, paint outside its box 0 (max alpha 0), paint left undrawn 0
+1-4 sideways: squares read 408, null boxes 318, cut 40, paint outside its box 0 (max alpha 0), paint left undrawn 0
+2-6 sideways: squares read 502, null boxes 382, cut 40, paint outside its box 0 (max alpha 0), paint left undrawn 0
+3-3 sideways: squares read 842, null boxes 48, cut 5, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-1 sideways: squares read 1498, null boxes 244, cut 11, paint outside its box 0 (max alpha 0), paint left undrawn 0
+7-3 sideways: squares read 1395, null boxes 352, cut 73, paint outside its box 0 (max alpha 0), paint left undrawn 0
+8-4 sideways: squares read 1439, null boxes 204, cut 319, paint outside its box 0 (max alpha 0), paint left undrawn 0
+  3-1-sky: page failed (page.evaluate: TypeError: Cannot read properties of null (reading 'platforms')), attempt 1
+  3-1-sky: page failed (page.evaluate: TypeError: Cannot read properties of null (reading 'platforms')), attempt 2
+TOTAL sideways: squares read 11288, null boxes 2654, cut 756, paint outside a box or left undrawn 1
+EXIT 1
