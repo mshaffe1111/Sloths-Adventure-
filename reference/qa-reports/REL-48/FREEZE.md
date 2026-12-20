@@ -71,3 +71,8 @@ buildcheck alone).
 - Inherited reds not in CI: validate.test 39/4 and world1.test 2/5, the same on the base (ENG-BOTS1's 91 files).
 
 The full set on this freeze, every check by name: REPORT.md "THE FULL SET"; CI 50563798450 "completed success", 31 of 31 jobs.
+
+NEXT (the lead, 8:41 PM ET 12-19): tomorrow main's merge `da950469e` (0.10.15, PR #92) goes into release-0.10.16 as a merge commit,
+pushed with no skip word. Its tree must equal this freeze's outside reference/ (`git diff --quiet afe3ef320 <merge> -- .
+':!reference'`); then every local check run on afe3ef320 stands for it, because the tree is the same, and that head's candidate run is
+the CI of the head that ships. The test page is built from that pushed head.

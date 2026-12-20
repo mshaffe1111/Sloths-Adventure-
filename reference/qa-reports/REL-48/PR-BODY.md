@@ -3,8 +3,9 @@
 **Candidate:** `release-0.10.16`, frozen at **FREEZE `afe3ef320b396ee95d14c579fcd8d6b39c96f7d5`**. Commits after it are report-only (`[skip ci]`). Its full
 candidate run: **50563798450, "completed success", 31 of 31 jobs** (head_sha afe3ef320, 8:14 PM-8:54 PM ET). Built on release-0.10.15 `15964ab45` (0.10.15 FREEZE 2 `fdf87b203`, CI 50535780640, 31 of 31).
 Matt merged 0.10.15 at 8:30 PM ET (main `da950469e`, PR #92, a merge commit whose tree is exactly `15964ab45`'s): nothing here
-changes; this branch holds all of 0.10.15 and only adds to it. The branch does not hold main's merge commit itself (merging it in
-is the lead's call: a push starts a new candidate run).
+changes; this branch holds all of 0.10.15 and only adds to it. The branch does not hold main's merge commit yet: by the lead's ruling
+(8:41 PM ET) it goes in tomorrow as a merge commit (tree identical to the freeze's), and THAT head's candidate run is the one
+this PR ships on (update this line with its run id).
 
 ## What's new for a player, in plain words
 - **4-8, Her Cliff, Floor by Floor** (World 4, Mist Cascades). Pokey climbs the Sky Sovereign's cliff one floor at a time, five

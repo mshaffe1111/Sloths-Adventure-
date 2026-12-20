@@ -1,14 +1,48 @@
 # REL-48: the 0.10.16 candidate (4-8 "Her Cliff, Floor by Floor" + ENG-DOTQ, Dot's queue)
 
-**FINAL, written 8:46 PM ET 12-19 (from `date`).** FREEZE `afe3ef320` (pushed 8:14:44 PM ET); its candidate run 50563798450 (the
-CI section below). Phase 1, phase 2, the lead's rulings, the three named finals and the full set on the freeze are done.
+**STOPPED for the night, this line 8:58 PM ET 12-19 (from `date`), inside the lead's hard stop (stop by 9:25 PM). Head: see the last line of
+this section.**
+
+**PASSED on FREEZE `afe3ef320`** (pushed 8:14:44 PM ET; every counts line in "THE FULL SET" below):
+- CI candidate 50563798450: "completed success", 31 of 31 jobs; 6,139 tests, 0 fail, 1 todo; by name vs 0.10.15's run 50535780640:
+  +110 / -21, every name in a test file this release changed.
+- drawcheck ALONE "played 50 of 50 asked", "PASS (951 s)"; buildcheck ALONE PASS (normal p95 105 ms, easy p95 64 ms).
+- clipcheck "PASS (83 known)"; build:store "Store build check passed"; BASE_PATH build + chunkcheck PASS; tsc, artcheck, knowncheck,
+  generality, roadmapcheck, timecheck, coveragecheck PASS.
+- On 97a44a072 (the same tree outside reference/): darkBots alone 42/42; castBots 4-8 s1-40 both 360/360, 0 rescues; live 4-1..4-6
+  every line 12/12, the game unchanged against 0.10.15's rows; lock 101/102 (only 4-8); registrycheck PASS; Play Store scan 0 in game.
+- 4-8 page plays both shapes: SHRINE, 0 hits, 0 rescues, 0 errors, all 491 stills looked at; queue-spy traces both shapes LAID PASS,
+  FLICKER 0.
+
+**STILL TO RUN:** nothing of the set on afe3ef320. Owed: the CI run of the head that will SHIP (the merge below), the test page
+built from that pushed head (tonight's was a scratch merge, never pushed or published), the lead's play.
+
+**THE EXACT NEXT STEP (the lead's ruling, 8:41 PM ET; tomorrow, first thing; no merge pushed tonight):**
+1. `git fetch origin main release-0.10.16`; on release-0.10.16: `git merge --no-ff da950469ed74c898906859883865c5769ef075a2` (a
+   merge commit, no squash; main = 0.10.15's merge, PR #92).
+2. Prove the tree: `git diff --quiet afe3ef320 HEAD -- . ':!reference'` (empty; main's tree is 15964ab45's, already inside the
+   release). Write in FREEZE.md: every local check run on afe3ef320 stands for this head, because the tree is the same.
+3. Push it with NO skip word anywhere in the message (`git log -1 --format=%B | grep -ci skip` = 0); check that the runs API lists a
+   candidate run for its head_sha within 2 minutes; that run is the CI of the exact head that ships. Diff its suite by name against
+   50563798450 (it should be identical).
+4. Build the test page from that pushed head (`python3 tools/testlink/build.py "0.10.16 candidate: 4-8"`, then
+   `node tools/testlink/smoke.mjs`); do NOT publish it (the lead does, after his play).
+5. The PR opens only after the lead's play and Matt's word, with PR-BODY.md (update its candidate line to the merge head's run).
+
+**THE CLOCK:** the lead's 5:36 PM message read this container as about 15 minutes fast. It is not: at 8:58:20 PM ET `date -u` and
+GitHub's own `Date:` header read the same second (01:58:20 GMT), and the freeze pushed at 8:14:44 PM by `date` started its run at
+01:14:45Z. The "5:51 PM" on my 5:35 message was a time I typed by hand, owned under "Owned slips". Every time in this report is
+from `date`, the same clock as GitHub's.
+
+Earlier status line: FINAL, written 8:46 PM ET 12-19 (from `date`). FREEZE `afe3ef320` (pushed 8:14:44 PM ET); its candidate run
+50563798450 (the CI section below). Phase 1, phase 2, the lead's rulings, the three named finals and the full set on the freeze are done.
 
 Brief: `reference/handoffs/briefs-1219/rel-48.txt` (ccr-30301e37-pzupmq). Start 4:15 PM ET (date). Base: release-0.10.15 `15964ab45`
 (0.10.15 freeze 2 `fdf87b203` + report-only commits). Matt merged 0.10.15 at 8:30 PM ET (main `da950469e`, PR #92, a merge commit
 whose tree is exactly `15964ab45`'s): nothing in this release changes; release-0.10.16 holds all of it. The test page's main guard
 (D174) refuses a tree without main's merge commit, so the test page was built from a LOCAL merge in scratch (`8c8733f14` =
-afe3ef320 + da950469e, tree identical to afe3ef320's), not pushed. Whether to merge main into release-0.10.16 is the lead's call
-(a push starts a new candidate run).
+afe3ef320 + da950469e, tree identical to afe3ef320's), not pushed. The lead ruled at 8:41 PM ET: no merge pushed tonight; tomorrow
+main's merge goes into release-0.10.16 as a merge commit, the test page is rebuilt from that pushed head (the next step above).
 
 ## The union (each line ONE commit whose only parent is the head before it; no line history, no report picture)
 `15964ab45` -> M1 `8bf7f7b4a` -> M2 `f58aa94ad` (pushed [skip ci] 4:29 PM; ls-remote equal; the runs API lists 0 runs for it).
