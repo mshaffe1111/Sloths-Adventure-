@@ -120,3 +120,23 @@ test('item 3 guard (the lead 3:57 PM): a held wayside card never starts within t
   }
   assert.deepEqual(starts, [], `never started near the door: ${starts.map((x) => `x${Math.round(x)}`).join(', ')}`);
 });
+
+test("the lead 3:38 (whole, exactly once): a wayside card on screen 4 s, cut by a first-time lesson that is not a hazard (4-7's climb tip), is not said again 5,000 px on", async () => {
+  const { lessonDotLine } = await import('./lessons.ts');
+  const climb = lessonDotLine('climb', 'screen')!;
+  assert.ok(!climb.hazard, 'the climb tip is not a hazard lesson');
+  const q = new GuideQueue(true, 30000);
+  q.readDone = true;
+  q.fadeK = 3;
+  q.seesScreen = true;
+  const xAt = (t: number) => 29000 + 0.3 * Math.max(0, t - 5000);
+  const starts: number[] = [];
+  for (let t = 0; t <= 60000; t += 1000 / 30) {
+    if (Math.abs(t - 5000) < 17) q.push(WAY, t);
+    if (Math.abs(t - 9200) < 17) q.push(climb, t);
+    q.tick(t, { danger: false, moveCount: () => 0, px: xAt(t) });
+    for (const e of q.drain()) if (e.type === 'start' && e.show.line.key === WAY.key) starts.push(Math.round(xAt(t)));
+    if (q.cur && !q.cur.onScreen) q.onScreen(t);
+  }
+  assert.equal(starts.length, 1, `once: ${starts.map((x) => `x${x}`).join(', ')}`);
+});

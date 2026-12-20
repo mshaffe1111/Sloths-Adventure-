@@ -73,10 +73,10 @@ Each run: the kid, a fresh save per stage, seed 1, the engine's own lessons and 
 | Toys, head | wayDownGoal 7/7, waysideOnce 6/6 (also in the test files row) | logs/tests-d0635dab3/ |
 | 4-7 page trace, adult N upright (shrine tail) | SHRINE, 0 hits/lives/rescues; **no climb-down line**; **way.4-7 once**, at 93.5 s x 34,526: held for the warm-air teach, then shown whole (the lead: a story aside, not tied to its spot, so once and later is right); **goal line 142.3 s x 48,726, 3.4 s before the reach** (145.73), gone at the reach; **card 2:26 = reach** | page/page-d0635dab3-L-aNu.txt |
 | 4-7 page trace, kid E sideways | SHRINE, 0 hits/lives/rescues; no climb-down line; **way.4-7 once**, at its spot (70.8 s x 24,861: the teach is beyond a whole card's reach at his speed, so no hold); goal line 160.7 s, **3.5 s before the reach** (164.17); **card 2:44 = reach** | page/page-d0635dab3-L-kEs.txt |
-| 4-7 adult N sideways, stills | PENDING | page/page-d0635dab3-L-aNs.txt |
-| castBots 4-7 1-40 both, fake | every tier 40/40, 0 lives, under the floor 0; tier lines vs DIRECT-47B's b8789c685: see the diff file | logs/castbots/castbots-fake-d0635dab3.txt, diff-fake-d0635dab3.txt |
-| castBots touch | PENDING | logs/castbots/castbots-touch-d0635dab3.txt |
-| Test files (58: the brief's four, every importer of vinePair/dotGuide/lessons, the DotGuide component tests, the toys) | PENDING | logs/tests-d0635dab3/SUMMARY.txt |
+| 4-7 adult N sideways (stills, shrine tail) | SHRINE, 0 hits/lives/rescues; no climb-down line; **way.4-7 once** (92.8 s x 34,526, after the teach); goal line 143.4 s, **3.2 s before the reach** (146.60); **card 2:27 = reach** (146.6 rounds to 147). Stills: STRIP-headd0635dab3-aNs.jpg: the goal card up at the shrine edge, none in the sail; the clear card mid-count at 2.5 s (2:18) and 2:27 once counted | page/page-d0635dab3-L-aNs.txt |
+| castBots 4-7 1-40 both, fake | **every tier 40/40**, 0 lives, under the floor 0; every tier line IDENTICAL to DIRECT-47B's castbots-fake-b8789c685.txt (`diff` empty) | logs/castbots/castbots-fake-d0635dab3.txt, diff-fake-d0635dab3.txt |
+| castBots 4-7 1-40 both, touch | **every tier 40/40**; every tier line IDENTICAL to DIRECT-47B's castbots-touch-b8789c685.txt (`diff` empty) | logs/castbots/castbots-touch-d0635dab3.txt, diff-touch-d0635dab3.txt |
+| Test files (58: the brief's four, every importer of vinePair/dotGuide/lessons, the DotGuide component tests, the toys) | **58 files, every one EXIT 0; 583 tests, 583 pass, 0 fail** | logs/tests-d0635dab3/SUMMARY.txt |
 | tsc / generality / the lock vs edbc43824 | PENDING | logs/tsc-d0635dab3.txt, generalitycheck-d0635dab3.txt, lock-check-d0635dab3.txt |
 
 Kept from fce91d967 (before the 3:10 rulings): traces in both shapes, castBots fake and touch (identical to DIRECT-47B), the lock

@@ -736,7 +736,11 @@ export class GuideQueue {
       const floor = this.readFloor(cur);
       const heard = (cur.line.scene && up >= readMs(cur.line.text) * GUIDE.sceneHeard) || (lessonCut && up >= floor) || (this.calm && up >= floor && !cur.line.move);
       // (on the phone it waits longer: the cards ahead of it stay till tapped, up to 3x their reading time, and it is being finished)
-      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}), ...(isUrgent(line) ? { cutBack: true } : {}) });
+      // (ENG-47FIX: a WAYSIDE card with no place of its own, on screen and cut by anything but a first-time hazard lesson (ENG-QUEUE
+      //  ruling 1 keeps that comeback), comes back only near where that showing landed (Waiting.nearX): 4-7's way.4-7, up 4.2 s, cut by
+      //  the climb lesson at x 31,576, came again at 34,526: the lead's 3:38 ruling, whole and exactly once)
+      const wayNear = waysideCard(cur.line) && cur.line.pastX === undefined && cur.onScreen && !line.hazard && this.lastEnv?.px !== undefined ? { nearX: cur.landedX ?? this.lastEnv.px } : {};
+      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}), ...(isUrgent(line) ? { cutBack: true } : {}), ...wayNear });
       this.cur = null;
       this.begin(line, now, 0);
       if (forward) this.starts.pop();
