@@ -76,3 +76,14 @@ NEXT (the lead, 8:41 PM ET 12-19): tomorrow main's merge `da950469e` (0.10.15, P
 pushed with no skip word. Its tree must equal this freeze's outside reference/ (`git diff --quiet afe3ef320 <merge> -- .
 ':!reference'`); then every local check run on afe3ef320 stands for it, because the tree is the same, and that head's candidate run is
 the CI of the head that ships. The test page is built from that pushed head.
+
+# FREEZE 2 (the release head that ships): written 3:00 PM ET 12-20 (from `date`), on the lead's GO (his message stamped 3:03 PM, queued 2:58 PM by the server)
+Over FREEZE `afe3ef320` (CI 50563798450, 31 of 31) and its report-only commits (`a67b89e1d`, `7f1839c39`):
+- `3838f5a26`: main `da950469e` (0.10.15 as merged, PR #92) merged in as a merge commit (parents 7f1839c39, da950469e). Its tree is
+  EXACTLY 7f1839c39's (28a822068), because main's tree is 15964ab45's (be3ae94f3), already inside this branch; `git diff da950469e
+  3838f5a26` = `git diff 15964ab45 7f1839c39` (1107 files, the release's own changes, nothing else).
+- S `ad0936804`: ENG-SLITCUE (4-5's tear), its three code commits 78d5e4a57, 7ae59b41e, 3a6b44868 cherry-picked in order, each clean;
+  its src equals the lane's 3a6b44868 exactly; report folder from its final 8ea030537, 20 pictures left off main. On S: tsc 0;
+  slitCue, slitCueDraw, netSlitRow, netKnotTeach, playerText, ciTests 116/116; timecheck PASS (25 commits); knowncheck PASS.
+The game outside reference/ differs from FREEZE afe3ef320 ONLY by S (6 files: w4Net.ts, w4Play.ts, engine.ts, dotLinesData.ts and two
+tests). So the full set runs again once, on this head, with 4-5 beside 4-8 (the lead's list).
