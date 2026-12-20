@@ -1,13 +1,10 @@
 # ENG-FALLFRAME: the falls' slow frames
 
-FINAL HEAD: 5298df281 (code: bcbb493bb, c7038f59f, f3cb259a7, 5298df281; every one lifts clean onto afe3ef320).
-NEXT STEP (the lead's ruling, 8:44 PM): the within-run uncut A/B at 4-5's fall foot reads largest 2 upright / 3 sideways under the
-bodies' 'low' smoothing (base 1); the bar stays 1, and 5298df281 goes to no release until it is 1 again. Tomorrow: under 'low', draw
-the faded bodies' visible columns from the WHOLE picture under a clip (not from a cut source rect), so the sampling at the cut edge is
-the whole picture's (w4FallsArt.ts drawFallBodies, the `pic && c` branch; fadedCols then names the clip, not the source). Test first
-(the uncut A/B at 4-5-falls both shapes: `largest 1`). Measure PERF_COST at 4-5's fall foot, 4-9's foot and far face beside 5298df281;
-keep it if the A/B is back to 1 both shapes and most of the saving holds; else send both numbers to the lead. Not run in this lane
-(dropped from the 8:31 PM final bar): the lock 102/102, castBots 4-1..4-6, spireprof's p95 frame bar.
+FINAL HEAD (12-20): 903a777ac (code: bcbb493bb, c7038f59f, f3cb259a7, 5298df281, e348b275b; tool 903a777ac). The lead's ruling (A),
+2:09 PM: the bodies at 'low' with no column cut; the uncut A/B at 4-5's fall foot 0 / 0.
+NEXT STEP: ENGINE-QUEUE ITEM: 4-42's drawImageScreens is 7.46 of its 7.5 limit upright (three runs, the same each time): win the
+margin back in 4-42's own draws, never by raising the limit. e348b275b does not lift onto release-0.10.16 (the cut it removes is not
+there); release + the other five commits is already ruling (A) for the bodies (see the 12-20 section). Not run: spireprof's p95 frame bar.
 
 Lane ENG-FALLFRAME (Opus 5.5 high), branch t-eng-fallframe, base t-eng-47draw 2ab0aaccd. Brief:
 reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupmq). GO on job (1) 7:42 PM (the lead).
@@ -101,6 +98,20 @@ PERF_COST at 4-5's fall foot, all four in the same minutes (bodies left out / fr
 | 5298df281 ('low', cut) | 5.5 / 26.1 | 4.9 / 30.7 | logs/1220/cost-sameminutes-old-read.txt |
 | 9e93c94aa ('low', copies) | 4.6 / 22.7 | 5.7 / 31.3 | logs/1220/cost-sameminutes-head-read.txt |
 | (A) 'low', no cut (the code of e348b275b) | 7.6 / 29.2 | 6.9 / 35.6 | logs/1220/cost-sameminutes-nocut-read.txt |
+
+FINAL BAR on 903a777ac (12-20):
+| bar | result | log |
+|---|---|---|
+| tsc | `tsc EXIT 0` | logs/1220/tests/tsc.txt |
+| touched tests and every test importing w4FallsArt.ts, each its own process | fallsCrop `# pass 2 # fail 0`, fallsQuality `1/0`, w4FallsSeam `5/0`, fallsToy `5/0`, waterfalls `5/0`, diveRow `25/0`, netArtBake `4/0`, netArt `3/0`; all `EXIT 0` | logs/1220/tests/ |
+| uncut A/B at 4-5's fall foot, final head | `largest 0` both shapes, control 0 | logs/1220/cost-4-5-A-903a777ac.txt |
+| uncut A/B at 4-9's foot and far face, (A) | `largest 0` at all four (5298df281: one `largest 1`) | logs/1220/cost-4-9-new.txt, cost-4-9-old.txt |
+| PERF_COST 4-5 fall foot, final head (bodies / frame) | upright 7.6 / 24.7, sideways 5.6 / 25.3 (base in the same session: 11.9 / 40.9, 9.4 / 37.2) | logs/1220/cost-4-5-A-903a777ac-read.txt |
+| PERF_COST 4-9, 5298df281 beside (A), same minutes (bodies / frame) | foot upright 4.4 / 24.6 -> 6.0 / 23.0; sideways 2.4 / 15.1 -> 2.2 / 16.7. Far face upright 1.6 / 19.3 -> 2.9 / 18.2; sideways 2.2 / 13.3 -> 2.8 / 13.3 | logs/1220/cost-4-9-{old,new}-read.txt |
+| 4-42 drawcheck, 3 runs | upright `drawImageScreens 7.46 (limit 7.5)` all three, sideways `7.22` all three, `EXIT 0` each: it does not move | logs/1220/drawcheck-4-42-run{1,2,3}.txt |
+| the lock, release 7f1839c39 vs release + bcbb493bb..5298df281 + 903a777ac (b13d3b82b) | record `lock: wrote 3264 builds of 102 stages`; check `lock: 102/102 stages unchanged`, EXIT 0 | logs/1220/lock-*.txt |
+| castBots 4-5, seeds 1-12, both settings | base 2ab0aaccd = head 903a777ac (identical summaries); every row `PASS 12/12` (9 rows) | logs/1220/cast4-5-*.txt |
+| stills, base beside head | stills/1220/4-5-fallfoot-{port,land}-base-2ab0aaccd-vs-head-903a777ac.png, stills/1220/4-9-foot-{port,land}-base-vs-head-903a777ac.png (4-9's base: the scratch merge before the falls change) | |
 
 Lifts onto release-0.10.16 (7f1839c39, scratch cherry-picks): bcbb493bb -> b64f0c936, c7038f59f -> 4b88c3822, f3cb259a7 -> 1aa32e1cd,
 5298df281 -> da0321126, 903a777ac -> 1e8b4c419, all clean. e348b275b does NOT lift: release has neither the column cut it removes
