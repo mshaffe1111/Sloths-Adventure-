@@ -1,4 +1,12 @@
-# ENG-CARDLIFE: a Dot card leaves once it has been read (1); a cut card's comeback has a limit (3)
+# ENG-CARDLIFE: a Dot card leaves once it has been read (1); a cut card's comeback has a limit (3); one card per gust (4, NOT DONE)
+
+**JOB 4 NOT DONE (stopped at the lead's 7:43 PM budget; jobs 1 and 3 are DONE at 39c14ac83). EXACT NEXT STEP:** the rule must act on what
+Dot SHOWS, not on what the engine sends. On 4-6 adult (head 946b28278) the lane's gust line is SENT first (x 11,302) and waits in Dot's queue,
+the chime tip is sent at x 11,687 and goes up FIRST, then the gust line shows (x 12,369): two cards for one gust, the 4-9 order on screen.
+Carry the lane on both GuideLines (engine.ts guide opts -> dotLines.ts engineGuideLine -> GuideLine, e.g. `gustLane`), and in dotGuide.ts
+begin(): when a line naming the chimes (thing 'chimes') of lane L goes up, drop a WAITING zone gust line of lane L (counted as taught). Keep
+gust-line-then-chime-tip as pinned (gustRow.test 4-5, chimeOnce.test 2, 5). Then gustOnce.test + a queue toy of the 4-6 order (RED on base),
+rerun job4 (b), and the 14 plays (4-2 adult head's spy caught 0 events: rerun it; 4-1 kid and 4-8 both were still running at the stop).
 
 Engine lane. Brief: reference/handoffs/briefs-1219/eng-cardlife.txt (ccr-30301e37-pzupmq 985f1dbba). Start **5:54 PM ET** (date).
 Base **f0aef5788** (release-0.10.16). Branch **t-eng-cardlife**. Code head **39c14ac83**. GO: job (1) 5:58 PM, job (3) 5:59 PM.
@@ -68,6 +76,25 @@ the level's own) and laid hint rows carry no place (engine.ts:3770-3777). ownFir
   comeback is the same on both trees (4-3 adult's shrine line comes back +264 px on both; 4-5's gap lesson and 4-6's flag lesson and
   wayside come back on both: those are cut by the level's line, not a must, and keep their comeback).
 
+## Job 4: one card per gust (the lead 6:54 PM; its own commits: code 946b28278, logs under logs/job4/)
+- Cause (f0aef5788): the lane's first zone line (engine.ts zone loop, "Gusts blow on a beat. Watch the leaves.") and the kit's chime tip
+  (w4Play.ts, "Hear the chimes? ..." / "Chimes! Wind's coming.") are each said once by their own memory; nothing ties them to one lane. 4-4's
+  storm says one only because its zone line is the chimed one (FIRST_OF 'chimes'), and only in that order.
+- Change: w4Play.ts TipOpts.lane (the chime tip names its lane, c.zone); engine.ts `gustCarded`: once a lane's chime tip is SENT, that lane's
+  zone line is not said (the next lane of its kind still may). Words unchanged; no stage id.
+- ONE DIRECTION: c186dabee did both orders, and chimeOnce.test 2, 5 and gustRow.test 4, 5 went red (green on base): they pin the gust line
+  first and THEN the kit's chime tip naming the chimes. Narrowed in 946b28278 to the 4-9 order (tip first, no gust line). The other order is
+  the lead's call (it would overrule those pins).
+
+| Bar item | Result | Log |
+|---|---|---|
+| (a) gustOnce.test (real engine, the first-gust toy 4-87: he waits in sight of the chime, out of the zone line's reach, then walks in), base f0aef5788 | **2 / 2 fail**: RED 1, 3 (normal, easy): "Hear the chimes? ..." at x 200, then "Gusts blow on a beat. Watch the leaves." at x 380. Pins 2, 4 (walking straight in, the first card is the gust line, byte for byte) green | job4/gustOnce-base-f0aef5788.txt |
+| gustOnce.test on head 946b28278 | **4 / 4** | job4/gustOnce-946b28278.txt |
+| plant: the lane skip off | RED 1, 3 | job4/plant-gustonce.txt |
+| (b) whole, on 946b28278 | stormRow 15/0, chimeOnce 5/0, queueThree 7/0, queueLaid 10/0, queueBeats 5/0, gustRow 5/0 | job4/*-946b28278.txt |
+| tsc, generality | EXIT 0; PASS | job4/tsc-151ef20b4.txt, generality-151ef20b4.txt |
+| (c) page plays 4-1..4-6, 4-8 both shapes, head 946b28278 vs base f0aef5788 | **11 of 14 head plays read** (4-1 kid and 4-8 both still running at the stop; 4-2 adult head's spy caught 0 events though the page said 17 lines: unmeasured, rerun). Laid lines: none worse than 600 px on the 10 measured; 0 flicker. **Lines that change**: **4-5, both shapes**: base said "Chimes! Wind's coming." then "Gusts blow on a beat. Watch the leaves." (adult x 10,783 / 11,674; kid gust line x 11,298 then the chime x 11,884); head the chime tip only (x 10,765 / 11,104). **4-6, both shapes: NOT fixed** (gust line sent first, shown after the chime tip: the next step above). 4-2 kid: the first gust still says the leaves' line, byte for byte (x 5,037), then its own chime row, as base. 4-3, 4-4: the one chimed lane line, as base. Other card differences are lessons play-to-play (lesson:fruit, checkpoint, shrine) | job4/page/table-job4.md, cards-job4.txt, *.txt, *.log.json.gz | job4/page/ |
+
 ## Found, not mine
 - **The scratch 4-7 (f0aef5788 + t-direct-47 d94d0aae1) does not reproduce DIRECT-47's 78969cc65 trace**: the wayside is queued at x
   ~13,550 (not 24,794) and the roads and rock cards are 'cleared' by their passX at ~2 s. The 3x hold shows with a reader who never taps:
@@ -92,5 +119,5 @@ the level's own) and laid hint rows carry no place (engine.ts:3770-3777). ownFir
 - A cut-back limit must name its cutter: the same push path brings back a card cut by a hazard lesson (ruling 1), and that comeback is pinned.
 
 ## Hours and cost
-- 5:54 PM to 7:11 PM ET (date) for this report; GO 5:58 PM (job 1) and 5:59 PM (job 3); budget 1 h 50 from GO (7:48 PM).
+- 5:54 PM to 7:42 PM ET (date); jobs 1 and 3 final at 7:12 PM; job 4 from 7:19 PM to 7:42 PM (budget 7:43 PM); GO 5:58 PM (job 1) and 5:59 PM (job 3); budget 1 h 50 from GO (7:48 PM).
 - Cost: get_session reports no figure for this session; not known here.
