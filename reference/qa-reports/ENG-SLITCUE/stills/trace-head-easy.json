@@ -1,0 +1,32 @@
+[
+ {
+  "label": "head",
+  "setting": "easy",
+  "shape": "upright",
+  "net": 7,
+  "cards": [
+   "Too tight for me! Hang still by the tear and hold it.",
+   "Not there! Hang still here, by the tear."
+  ],
+  "lineOnCardAfter": 2.23,
+  "lineText": "Not there! Hang still here, by the tear.",
+  "dotOutAtMatt": true,
+  "farKnotFreeAfter": 2.7,
+  "slit": "done"
+ },
+ {
+  "label": "head",
+  "setting": "easy",
+  "shape": "sideways",
+  "net": 7,
+  "cards": [
+   "Too tight for me! Hang still by the tear and hold it.",
+   "Not there! Hang still here, by the tear."
+  ],
+  "lineOnCardAfter": 2.2,
+  "lineText": "Not there! Hang still here, by the tear.",
+  "dotOutAtMatt": true,
+  "farKnotFreeAfter": 2.7,
+  "slit": "done"
+ }
+]

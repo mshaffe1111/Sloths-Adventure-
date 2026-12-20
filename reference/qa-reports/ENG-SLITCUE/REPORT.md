@@ -1,0 +1,55 @@
+# ENG-SLITCUE: a player can't find the tear in 4-5 (REPORT)
+
+**STATE (2:16 PM ET):** jobs 1 and 2 are done and checkpointed to the lead, at code head 7ae59b41e on t-eng-slitcue (base: release-0.10.16
+at 7f1839c39). The toys are RED on the base and GREEN on the head, and the stills and page trace are pushed.
+**NEXT STEP:** the bar's long runs (d): the lock vs the base, castBots 4-5 seeds 1-40 both settings, drawcheck 4-5 alone. Then the
+cherry-pick check (e), then job 3's table.
+
+## What changed (engine files only; no stage id, no level data)
+- `src/game/w4Net.ts`: `SLIT_CUE` (stuck 2 s, again 12 s, far 200 px, edge 40, glide 0.3 s, frame 1 s); `slitMark` (lit while shut or
+  through, fades over the knot mark's KNOT_MARK_FADE once done); `slitWaitAt` (the tear's near edge, at its middle's height);
+  `byFarKnot` (his hands within 200 px of a far knot that only a slit frees); `stepSlitCue` (2 s still in the wrong place, then again at most
+  every 12 s); `dotAtSlit(.., waiting)` (Dot waits at the near edge facing him, and glides to the middle over 0.3 s as he holds it);
+  `SLIT_WHERE` (read from its dotLinesData.ts row).
+- `src/game/w4Play.ts`: per slit, `slitNear` (he is on the net its tear is in, or by its far knot, while it is shut and that knot is still
+  tied) and `slitCue`. Each frame the cue steps; at `say` it calls `h.say(SLIT_WHERE, 3.4)`. `dotOut()` and her scouting's `busy` count her
+  waiting at the tear. `drawSlit` draws the knot spot's own mark at the hold place (the mark is now one function, `drawSpotMark`, that
+  `drawKnot` uses too, drawn as before). `drawSlitDot` draws her waiting. `look()` eases the view over between him and the hold place once he
+  has hung still in the wrong place for 1 s (upright, the tear, Dot and the mark were off screen at Matt's spot: still a-matt, base).
+- `src/game/dotLinesData.ts`: one row, `w4.slit.where`, kind 'help', "Not there! Hang still here, by the tear."
+- Tests: `src/game/slitCue.test.ts` (the real engine on the slit toy 4-52, both settings, with the page's queue) and
+  `src/game/slitCueDraw.test.ts` (the mark, Dot's place, the cue's clock, a knot's spot unchanged).
+
+**The line's route (told to the lead at 1:52 PM):** it goes out through `h.say` (Dot's line, laid, said every time), not `h.tip`.
+`h.tip` is once a stage per device (tipMemory), and a 'help' row sent bare becomes 'struggle' from the engine, which Tips (Normal's default)
+drops. As a laid line it shows on Tips and Help, skips the Tips gap and busy cap, and never cuts in over a must or a warning (dotGuide.ts
+ownCutIn).
+
+## Proof so far
+| Bar | Result | Log / file |
+|---|---|---|
+| (a) toys RED on base, GREEN on head | base 7f1839c39: slitCue.test.ts 4 of 9 fail (the 2 "where Matt stood" and the 2 "Dot out" tests; the 4 guards and the queue check pass), slitCueDraw.test.ts fails to load (`SyntaxError: ... does not provide an export named 'SLIT_CUE'`). Head 7ae59b41e: 14 of 14 pass | run in the clean worktrees |
+| (a) engine timing (toy, both settings) | said at 2.1 s and 14.1 s after he hung still; on the page queue's card at 2.1 s | slitCue.test.ts console line |
+| (b) stills, 4-5 step 6, 412x915 and 915x412, base beside head, Normal and Easy | 16 stills: `stills/4-5-<base\|head>-<setting>-<shape>-<a-matt\|b-place>.jpg` | `stills/` |
+| (c) first-timer trace on the page, fresh save | head Normal: on the card 2.2 s upright, 2.17 s sideways; Easy 2.23 / 2.2 s. n8 free 4.03-4.1 s (Normal) and 2.7 s (Easy) after the hold place. Base: never said (null), dotOut false | `stills/trace-*.json` |
+| touched tests (49 files that import w4Play/w4Net/w4Kit/dotLinesData + playerText + dotGuide* + queue* + slitCue*) at 78d5e4a57 | 572 of 572 pass | rerun at the head is owed (the look change came after) |
+
+## Rough spots, named
+1. **The "Not there!" card can outstay its moment.** In still b-place he is in the right place, the tear is open and n8 has dropped, and the
+   card is still up (on the phone a card stays until it is tapped or has been up 3x its reading time). The engine can take a passed line
+   down (`onGuide(text, 0, true)`, engine.ts:3747), but W4Host has no hook for it, and engine.ts is outside this brief's files. The fix is
+   about 3 lines (W4Host `unsay?(text)`, engine.ts wiring it to the passed-line call, w4Play calling it the frame he enters the place).
+   It needs the lead's word because it touches engine.ts.
+2. **The page says the line once a stage**, whatever the engine sends: dotSay.ts:21 `REPEAT.plain = 1` (Matt 2026-10-29, "the same words
+   once a stage"). The engine repeats it every 12 s while he stays stuck (toy: 2.1 s and 14.1 s), but the card shows it once. What stays
+   on screen for a player who missed it: Dot at the tear and the glowing mark, for as long as he is on that net.
+
+## Job 3: the same fault elsewhere (report only)
+(to come)
+
+## Found, not mine
+- A far knot that is also timed (DotKnot.timed + via a slit): if a gust turns her back, the knot goes back to 'tied', but the slit stays
+  'done' (stepSlit's done is final), and a far knot has no spot. No shipped stage lays one; noted for the lead.
+
+## Learned
+(to come)
