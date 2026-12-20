@@ -154,3 +154,76 @@ Heartbloom petal is off the table, crouched by a fern. Unique: the only stage th
 - Mario appears once (Wonder), Donkey Kong and Celeste not at all.
 
 Round 1 end: Sat Dec 19 20:38:57 EST 2026.
+
+## Round 2 (the debate)
+
+Round 2 start: Sat Dec 19 20:41:08 EST 2026 (the lead's go, 8:42 PM; read rater 2 at c3d789d64, rater 3 at 62a6d198f, both whole).
+
+First, a mistake of mine, owned: my 5-5 put "her hairpin" on the ground from the pocket hint "My pin! Look low." (finds.ts). Rater 2 is
+right: the World 5 pocket is DOT's bent pin, "That's for pinning letters shut, no, not that letter" (finds.ts pocket 5, the code's
+line), so it belongs after the pouch scene, never as Meeca's. Checked in the code before conceding.
+
+Where all three already agree (no debate): Earthworm Jim for NO TEA. BE RUDE.; Super Mario Bros. Wonder for DON'T STOP TO LOOK; the
+carvings in Meeca's order; the pouch scene after the fifth stage; "stillness is not the enemy, comfort is" (all three, in our words).
+
+**5-1 Don't Sit (beat agreed). Game: Yoshi's Island (me) / Castle of Illusion (R2) / Wonder Boy (R3; R2 has it at 5-3).**
+Their strongest point (R3, and R2's 5-3): Matt's own idea 24 names Adventure Island's energy meter, Wonder Boy's twin, for World 5's
+drowsiness, and both made it a pull toward the next cold drip, not a drain. That is my mechanic under the game Matt named. **I concede
+Wonder Boy for 5-1**: Yoshi's countdown was my way to dodge a timer, and R2's rule dodges it better ("standing on bark under a drip is
+safe for as long as he likes"). I'd keep R3's drips off a fixed beat (a beat you must arrive on is a timer again). R2's best idea for
+5-1, the soft chair as a springboard you must not stay on, fits inside Wonder Boy's stage as its first chair; Castle of Illusion goes on.
+
+**5-2 Don't Eat (beat agreed). Game: Kirby Super Star Ultra (me, R2) / Yoshi's Island (R3).**
+R3's strongest point: "eating to win says the opposite of the carving", and aiming a thrown cake lets the player place the sleeper.
+Answer: in our race Pokey never eats; the rival eats and loses, which IS the carving, and R3 picks the same race for 5-7, so we
+agree on the game and differ on the slot. On a phone, a flick that must land a cake in one spot is the hardest thumb skill we could
+ask for (the carry rule's throw has no aim line); the race needs no new input. Hold Kirby at 5-2, where DON'T EAT is found. R2's
+nudge-a-cake-along-a-plank gives R3 his placing without the aim: I take it into the stage.
+
+**5-3 (beat: silk, me and R3 / Barely Afternoon, R2). Game: Super Castlevania IV (me) / Jungle Hunt (R2) / Super Meat Boy (R3).**
+Castlevania twice, the lead's question: **I concede Super Castlevania IV.** Its turning web is too near 4-9's turning spire (I named
+that myself), it is an L engine piece for one stage, and it made two Castlevanias. Of the other two, **Super Meat Boy**: its best thing,
+the instant retry, is the most phone-native thing on the list and makes a reading stage kind; Jungle Hunt's best thing is the timing of
+vine to vine, which 1-6 and 4-4 already gave, and R2's own line ("the question is which line, not when") is not Jungle Hunt's. My orb
+web goes in as one SMB room: dry spokes safe, the shining spiral sticky (true of real orb webs). Silk at 5-3, right after the cakes, as
+Meeca cut them; R2's Barely Afternoon is Wonder Boy's dew, which now opens the world at 5-1.
+
+**5-4 (beat: Barely Afternoon, me / silk, R2 / Two Roads, R3). Game: Jungle Hunt (me) / Jungle Hunt (R2) / Castlevania III (R3).**
+R3's strongest point: the fork hands World 5's problem to the thumb, "awake and hard, or easy and sleepy", and the soldiers' road is
+where the blanket note's "waiting for permission to stop" belongs. That is a better stage than my dusk wave here, and a choice stage
+is something no other World 5 stage gives. **I concede 5-4 to Two Roads: Castlevania III (22)**; 1-5's over/under was a short taste,
+as R3 says. My dusk wave is not lost: it moves to 5-7 (below). One change I'd ask: the note goes to 5-8 (see there).
+
+**5-5 (beat: Where She Ran, me / Up the Bloom Trees, R2 / Orchids in Rows, R3). Game: Hollow Knight / DKC Returns / Castle of Illusion.**
+All three end on the orchid branch and the pouch, so the stage is the halfway's lead-in. **I concede Hollow Knight**: my trail-reading
+leans on 3-3's footprints and on the pin I misread. R2's strongest point is the silhouette climb into the early sunset, the one
+thing everybody remembers from DKC Returns; but it is a fourth Donkey Kong game in this project (DK, DK Jr., DKC are used) and
+Matt's warning names Donkey Kong, and reading soft from safe by outline alone on a phone screen is the hardest read we could pick for
+the breather. **I back R3: Orchids in Rows, Castle of Illusion (26)**, the alive storybook (Matt's idea 18 as rows that breathe), the
+album up the bloom trees (R2's find placement, kept). My giant table leaves Castle of Illusion and goes to 5-9 as its beat.
+
+**5-6 No Tea. Be Rude. (me, R3) / Slow Isn't Stopped: Bit.Trip Runner (R2; R2's tea is 5-7).**
+R2's strongest point: the stage straight after "Is that true, or is that just something you say?" should answer it in play. I agree,
+but Bit.Trip Runner is the song stage 2-9 already is (R3 and I both ruled it out on that), and an auto-walk takes away the one choice
+World 5 is about: whether to stop. Hold the comedy at 5-6 (two of us): after the tender pouch scene, a laugh, as World 4 put its
+lightest stage after its hardest. Dot's bent pin lies low here (R2's and finds.ts's sixth stage).
+
+**5-7 (beat: Don't Stop to Look, me / Tea, R2 / Slow Isn't Stopped, R3). Game: Wonder / Earthworm Jim / Kirby.**
+Both of them put the bloom at 5-8 and a "slow isn't stopped" stage after the pouch: **I concede both points.** Wonder moves to 5-8
+with the others. For 5-7 I bring back my dusk wave as that stage: **Slow Isn't Stopped, Jungle Hunt (2)**: the twilight closes the
+orchids behind him at exactly a sloth's walking pace, the run keeps changing how he moves (vine, leaf glide, a teapot's warm air, a
+net), and he stays ahead by never stopping, never hurrying. It answers Dot's question without a song (2-9) and without a second race
+(5-2). R3's race at 5-7 I answer at 5-2. The Heartbloom petal: off the line, for the patient (R3's idea), or 5-9's shrine (finds.ts).
+
+**5-8 Don't Stop to Look (all three now). Game: Symphony of the Night (me) / Wonder (R2, R3).** Conceded above. The hidden note goes
+HERE (R2): Pell's blanket, found where Pell caught her, means most to a player who played 5-M; at R3's 5-4 it is just a note. My
+upside-down crossing is dropped (one idea a stage; Wonder's is the bloom).
+
+**5-9 (beat: The Set Table, me / The Queen's Garden, R2 / All That Silk, R3). Game: Castle of Illusion / Castlevania (7) / Ghosts 'n Goblins (6).**
+With Castlevania III at 5-4, Castlevania (7) here would be two Castlevanias again: R3 saw that first. R2's strongest point (candles
+lit one by one ahead of him, because she is watching) is a story beat any game can carry. **I back Ghosts 'n Goblins**: its best
+thing is the one a player tells a friend, Arthur losing his armour, and R3's doily stuck on Pokey's head after the first silk is the
+funniest, clearest version of that on a phone; it is the hard, fair last stretch an X-9 should be. Keep R2's candles and my set table
+(cups as steps, the warm pots' air, the head chair he never sits in) as its summit; R3's name, "All That Silk", is the Queen's own line.
+
+Round 2 end: Sat Dec 19 20:43:13 EST 2026.
