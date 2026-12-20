@@ -14,3 +14,10 @@ export const heroFeet = (p: Pick<HeroBox, 'y'>): number => p.y;
 /** his box's left and right edges (world px): his middle less and plus half his width */
 export const heroLeft = (p: Pick<HeroBox, 'x' | 'width'>): number => p.x - p.width / 2;
 export const heroRight = (p: Pick<HeroBox, 'x' | 'width'>): number => p.x + p.width / 2;
+
+/** the same points from the page's view of him (dotGuideView.ts GuideView and AheadProbe: `px` his middle, `pw` his width; the engine
+ *  fills them from his x and width, engine.ts guideView) */
+export interface ViewBox { readonly px: number; readonly pw: number }
+export const viewMid = (v: Pick<ViewBox, 'px'>): number => v.px;
+export const viewLeft = (v: ViewBox): number => v.px - v.pw / 2;
+export const viewRight = (v: ViewBox): number => v.px + v.pw / 2;

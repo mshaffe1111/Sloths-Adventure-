@@ -9,6 +9,7 @@
 import type { TopicId } from './dotGuide.ts';
 import { grownSteps } from './helpLadder.ts';
 import { toScreenX, toScreenY, type GuideView } from './dotGuideView.ts';
+import { viewLeft, viewMid, viewRight } from './heroPoint.ts';
 
 export interface Rect {
   x0: number;
@@ -99,7 +100,7 @@ const inView = (v: GuideView, x: number, y: number, m = 0) =>
  */
 export function findTarget(topic: TopicId | undefined, v: GuideView): Target | null {
   if (!topic || topic === 'controls') return null;
-  const cx = v.px + v.pw / 2;
+  const cx = viewMid(v);
   const f = v.facing;
   let best: Target | null = null;
   let bestD = Infinity;
@@ -257,7 +258,7 @@ export function choosePerch(v: GuideView, t: Target, safe: SafeArea): Perch | nu
   const z = v.zoom;
   const tx = toScreenX(v, t.x);
   const ty = toScreenY(v, t.y);
-  const pcx = toScreenX(v, v.px + v.pw / 2);
+  const pcx = toScreenX(v, viewMid(v));
   const pfy = toScreenY(v, v.py);
   const f = v.facing;
   const maxD = PERCH_NEAR.max;
@@ -478,7 +479,7 @@ export function cardOnHim(v: GuideView, bx: number, by: number, bw: number, bh: 
 
 /** Pokey's box on screen, grown by `m` */
 export function pokeyRect(v: GuideView, m = 24): Rect {
-  const x = toScreenX(v, v.px);
+  const x = toScreenX(v, viewLeft(v));
   const y = toScreenY(v, v.py - v.ph);
   return { x0: x - m, y0: y - m, x1: x + v.pw * v.zoom + m, y1: y + v.ph * v.zoom + m };
 }
@@ -600,18 +601,18 @@ export function grownRects(v: GuideView, out: Rect[]): Rect[] {
 
 export function landingRects(v: GuideView, out: Rect[]): Rect[] {
   const z = v.zoom;
-  const front = v.facing > 0 ? v.px + v.pw : v.px;
+  const front = v.facing > 0 ? viewRight(v) : viewLeft(v);
   const range = (v.cssW * 0.7) / z;
   for (let i = 0; i < v.platforms.length; i++) {
     const q = v.platforms[i];
     if (q.broken) continue;
     // (the one under his feet)
-    if (q.x <= v.px + v.pw && q.x + q.width >= v.px && Math.abs(q.y - v.py) < 8) continue;
+    if (q.x <= viewRight(v) && q.x + q.width >= viewLeft(v) && Math.abs(q.y - v.py) < 8) continue;
     if (v.travel === 'down') {
       // a way DOWN (R-165.634): the ledge he drops to is below him, to either side, as far down as the screen shows (a soft drop is
       // often more than 160 px); the near 220 px of it either side of him is where he lands and reads what is there
       if (q.y <= v.py + 8 || q.y > v.py + v.cssH / z) continue;
-      const mid = v.px + v.pw / 2;
+      const mid = viewMid(v);
       const a = Math.max(q.x, mid - range), b = Math.min(q.x + q.width, mid + range);
       if (b <= a) continue;
       const c = Math.max(a, Math.min(b, mid));
@@ -668,8 +669,8 @@ export function aheadMoveOf(l: { move?: string; topic?: string } | null | undefi
 }
 export function aheadZone(v: AheadProbe, out: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 }, rise = JUMP_RISE, move: AheadMove = 'jump'): Rect {
   const z = v.zoom;
-  const x0 = (v.px - v.camX) * z;
-  const x1 = (v.px + v.pw - v.camX) * z;
+  const x0 = (viewLeft(v) - v.camX) * z;
+  const x1 = (viewRight(v) - v.camX) * z;
   const feet = (v.py - v.camY) * z;
   const head = (v.py - v.ph - v.camY) * z;
   const len = JUMP_LEN * AHEAD_JUMPS * z;
@@ -729,7 +730,7 @@ export function aheadZone(v: AheadProbe, out: Rect = { x0: 0, y0: 0, x1: 0, y1: 
 export function actionRects(v: GuideView, out: Rect[]): Rect[] {
   const z = v.zoom;
   const f = v.facing;
-  const front = f > 0 ? v.px + v.pw : v.px;
+  const front = f > 0 ? viewRight(v) : viewLeft(v);
   const reach = JUMP_LEN * AHEAD_JUMPS;
   const ahead = (x: number) => (x - front) * f;
   const sx = (x: number) => toScreenX(v, x);
@@ -738,7 +739,7 @@ export function actionRects(v: GuideView, out: Rect[]): Rect[] {
   if (v.grounded) {
     for (let i = 0; i < v.platforms.length; i++) {
       const q = v.platforms[i];
-      if (q.broken || q.x > v.px + v.pw || q.x + q.width < v.px || Math.abs(q.y - v.py) > 8) continue;
+      if (q.broken || q.x > viewRight(v) || q.x + q.width < viewLeft(v) || Math.abs(q.y - v.py) > 8) continue;
       const lip = f > 0 ? q.x + q.width : q.x;
       if (ahead(lip) > reach) continue;
       out.push({ x0: sx(lip) - 60 * z, y0: sy(q.y) - 90 * z, x1: sx(lip) + 40 * z, y1: sy(q.y) + 40 * z });
@@ -747,7 +748,7 @@ export function actionRects(v: GuideView, out: Rect[]): Rect[] {
   // the rope he must grab (its near post, where he jumps for it), or the far post of the one he hangs from
   for (let i = 0; i < v.ropes.length; i++) {
     const r = v.ropes[i];
-    const on = v.hanging && v.px + v.pw > r.x0 && v.px < r.x1 && Math.abs(v.py - v.ph - r.y) < 120;
+    const on = v.hanging && viewRight(v) > r.x0 && viewLeft(v) < r.x1 && Math.abs(v.py - v.ph - r.y) < 120;
     const near = f > 0 ? r.x0 : r.x1;
     const far = f > 0 ? r.x1 : r.x0;
     // (hanging from it: both posts, the far one he lets go at and the one he took off from, which is still his to fall back to: D10's
@@ -762,7 +763,7 @@ export function actionRects(v: GuideView, out: Rect[]): Rect[] {
   for (let i = 0; i < v.vines.length; i++) {
     const vi = v.vines[i];
     if (ahead(vi.x) < 0 || ahead(vi.x) > reach) continue;
-    if (v.climbing && Math.abs(vi.x - (v.px + v.pw / 2)) < 30) continue;
+    if (v.climbing && Math.abs(vi.x - viewMid(v)) < 30) continue;
     const y1 = Math.min(vi.bottomY, v.py + 60);
     const y0 = Math.max(vi.topY, y1 - 260);
     out.push({ x0: sx(vi.x) - 44 * z, y0: sy(y0), x1: sx(vi.x) + 44 * z, y1: sy(y1) + 20 * z });
