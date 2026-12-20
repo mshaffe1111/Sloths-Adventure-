@@ -1,8 +1,8 @@
 # ENG-47FIX report: four engine faults that held 4-7 back
 
-**STATE:** code head **fce91d967** on t-eng-47fix (base edbc43824; no level data touched). Jobs 1, 2 and 4 are fixed in engine code.
+**STATE: DONE, every bar item run.** Code head **fce91d967** on t-eng-47fix (base edbc43824; no level data touched). Jobs 1, 2 and 4 are fixed in engine code.
 Job 3 was not an engine fault: the stills read the card while its time was still counting up. Toys RED on the base, GREEN on the head.
-The 4-7 page traces pass in both shapes. castBots fake and touch are identical to DIRECT-47B's logs. The 55 test files are green on the head. Still landing when this was written: the lock check.
+The 4-7 page traces pass in both shapes. castBots fake and touch are identical to DIRECT-47B's logs. The 55 test files are green on the head; the lock is 102/102 unchanged.
 **NEXT STEP (exact):** the lead rules on two things. (1) Job 1's rule, against the table (§Job 1: the graph flags 13 trunks with a
 "dead-end foot" and 53 "drops whose foot goes on"; my reading of both is below). (2) The two named rough spots under "Found": the goal
 line flying in ~200 px before the door, and way.4-7 now up only ~1 s before the warm-air teach on adult N upright.
@@ -61,7 +61,7 @@ It took three passes; two misses were mine, and each was caught by a check:
 | (d) job 1's table, every stage, both settings | below, and job1/table.md (all 110 rows), table-{normal,easy}-head.txt | job1/ |
 | (e) castBots 4-7 1-40 both, fake, fce91d967 | **every tier 40/40, 0 lives, under the floor 0**; every tier line IDENTICAL to DIRECT-47B's castbots-fake-b8789c685.txt (`diff` empty): kid N med 145 (min 144.4), kid E 162.3, adult N 144.8, adult E 162, child N 252.5, child E 218.5 (hits 5, 'other'), middle N 168.4, middle E 181.6 (hits 1), expert N 156.7; wall 160 s | logs/castbots/castbots-fake-fce91d967.txt, diff-fake-vs-DIRECT47B-b8789c685.txt |
 | (e) castBots 4-7 1-40 both, touch, fce91d967 | **every tier 40/40, 0 lives, under the floor 0**; every tier line IDENTICAL to DIRECT-47B's castbots-touch-b8789c685.txt (`diff` empty): kid N med 145.5 (min 145), kid E 162.8, adult N 145, adult E 162.1, child N 252.3 (hits 3), child E 219.8 (hits 3), middle N 168.3, middle E 181.1 (hits 1), expert N 156.4; wall 173 s | logs/castbots/castbots-touch-fce91d967.txt, diff-touch-vs-DIRECT47B-b8789c685.txt |
-| (e) the lock, 16 layouts x both settings, fce91d967 vs a record on edbc43824 | record `lock: wrote ... builds`, EXIT 0; check PENDING at this write | logs/lock-record-edbc43824.txt, lock-check-*.txt |
+| (e) the lock, 16 layouts x both settings, fce91d967 vs a record on edbc43824 | record `lock: wrote 3264 builds of 102 stages`, EXIT 0; check **`lock: 102/102 stages unchanged`**, EXIT 0 (the 'gained verdicts and drops' line is the same not-hashed note DIRECT-47B's check printed). Nothing in level data moved | logs/lock-record-edbc43824.txt, logs/lock-edbc43824.json, logs/lock-check-fce91d967.txt |
 | (e) tsc | EXIT 0 on fce91d967 | logs/tsc-head.txt |
 | (e) generality check | `PASS` (26 literals, 26 known), EXIT 0 | logs/generalitycheck-fa087d5b0.txt (the engine files are unchanged by fce91d967 except dotGuide.ts's lines above) |
 | (e) test files: playerText, dotGuide, cardLife, lessons, every test importing vinePair / dotGuide / lessons, the toys, climbDown*, levelLines, linesRow (55 files, one process each) | 7689e25cb: all green except lessons (2), queueBeats (1), queueLaid (1), queueThree (2), each green on the base (logs/base-*-edbc43824.txt), so mine; all fixed by fce91d967 (the job 4 passes above, the lessons fixture). **fce91d967: 55 files, every one EXIT 0; 569 tests, 569 pass, 0 fail** (playerText 82/82, dotGuide 28/28, cardLife 6/6, lessons 15/15, wayDownGoal 5/5, waysideOnce 3/3) | logs/tests-7689e25cb/, logs/tests-fce91d967/SUMMARY.txt |
@@ -113,7 +113,7 @@ there (136 frames, exitHeld 4.57 s, subtracted). Page: 4-7 in both shapes (above
 - A queue toy must cut at the page's own moment (inside the minimum time), not a tidy one. Mine passed while the page failed.
 
 ## Hours and cost
-Started 2:38 PM; this write ~3:30 PM (~52 min). get_session shows no cost field (REPORTED: none to quote).
+Started 2:38 PM; done 3:37 PM (~1 h, inside the 2 h budget). get_session shows no cost field (REPORTED: none to quote).
 </content>
 </invoke>
 <invoke name="Bash">
