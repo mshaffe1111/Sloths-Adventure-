@@ -6,7 +6,7 @@
  *     source (2 s, 2 s, 256 s, 256 s) to the world square (cx 256, cy 256, 256, 256), as the base did. (A square whose box was empty is
  *     not drawn at all and cannot be put back: such a square holds no paint by the box's own rule.)
  *   - a fall's faded body picture (w4FallsArt.ts fadedCols: a canvas the size of a body frame, 168, 233 or 355 x 598) drawn without its
- *     clear columns: drawn whole across, on the same mapping.
+ *     clear columns: drawn whole across, on the same mapping; so is a body drawn from its columns' own copy (bodyCols, ENG-FALLFRAME).
  *   - ENG-47DRAW's backdrop stop (scenery.ts setBackdropStop): a strip's foot, a mist puff or the lane's pool cut at the stop row, drawn
  *     whole; a fitted strip cut there, carried on down to the canvas's bottom.
  * window.__uncutCount counts the draws put back.
@@ -41,6 +41,12 @@
           window.__uncutCount++;
           return orig.call(this, img, sx, sy, sw, want, dx, dy, dw, want * per);
         }
+      } else if (img.fallWhole && H === 598) {
+        // ENG-FALLFRAME: a faded body's visible columns drawn from their own copy (w4FallsArt.ts bodyCols): the whole faded picture they
+        // were copied from, drawn across on the same mapping (its columns before fallC0 to the left)
+        const k = dw / sw, Wp = img.fallWhole.width;
+        window.__uncutCount++;
+        return orig.call(this, img.fallWhole, 0, sy, Wp, sh, dx - (img.fallC0 + sx) * k, dy, Wp * k, dh);
       } else if (H === 598 && BODY_W.has(W) && (sx > 0 || sx + sw < W)) {
         const k = dw / sw;
         window.__uncutCount++;
