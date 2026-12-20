@@ -1,6 +1,6 @@
-tests on the work tree (head code), 4:27 PM ET: src/game/heldSheet.test.ts src/game/art/catalogMerge.test.ts src/game/art/invDress.test.ts src/game/art/inventory.test.ts src/game/atlasLoader.test.ts src/game/diveLook.test.ts src/game/diveRow.test.ts src/game/fieldGate.test.ts src/game/gaitDraw.test.ts src/game/heroClips.test.ts src/game/heroClipsBody.test.ts src/game/heroClipsCut.test.ts src/game/heroClipsEnds.test.ts src/game/heroClipsSeams.test.ts src/game/heroGate.test.ts src/game/heroMotion.test.ts src/game/humReplay.test.ts src/game/padArt.test.ts src/game/railHunter.test.ts src/game/sealedLine.test.ts src/game/stageManifest.test.ts src/game/ciTests.test.ts
-# tests 149
-# pass 149
+tests on the work tree (head code), 4:41 PM ET: every test file that imports a changed file (heldSheet, heroClips, plainSheets, heroSprite, heroTint, sheetBake, hud/painted): src/game/heldSheet.test.ts src/game/dotTips.test.ts src/game/art/catalogMerge.test.ts src/game/art/invDress.test.ts src/game/art/inventory.test.ts src/game/atlasLoader.test.ts src/game/diveLook.test.ts src/game/diveRow.test.ts src/game/fieldGate.test.ts src/game/gaitDraw.test.ts src/game/heroClips.test.ts src/game/heroClipsBody.test.ts src/game/heroClipsCut.test.ts src/game/heroClipsEnds.test.ts src/game/heroClipsSeams.test.ts src/game/heroGate.test.ts src/game/heroMotion.test.ts src/game/humReplay.test.ts src/game/padArt.test.ts src/game/railHunter.test.ts src/game/sealedLine.test.ts src/game/stageManifest.test.ts src/game/ciTests.test.ts
+# tests 164
+# pass 164
 # fail 0
 tsc EXIT 0
 generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known

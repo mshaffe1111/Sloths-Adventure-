@@ -2,7 +2,8 @@
  * ENG-ZOOMFLUSH (12-20): Pokey's clip sheets are held decoded, as ImageBitmaps (heldSheet.ts, PERFORMANCE-RULES §2.12), and a clip draws
  * from that bitmap. As plain pictures they were decoded into the browser's cache at the stage's start, thrown out of it on a stage with
  * many sheets, and decoded again on the frame of the clip's first draw: on 4-9 the yawn (1712x2310) cost one frame of 96-134 ms, ten
- * seconds into a look. The stage's wait and warm-up (plainSheets.ts) use the same held copy, never a second picture of the sheet.
+ * seconds into a look. The stage's wait and warm-up (plainSheets.ts) use the same held copy, never a second picture of the sheet. The
+ * HUD sheet, drawn into canvases by Dot's bubble and her panels, is held the same way (it was decoded again twice in play on 4-9).
  * node has no Image, fetch of an asset or createImageBitmap: all three are stubbed, the bitmap as its own class.
  */
 import test from 'node:test';
@@ -81,4 +82,13 @@ test("the stage's wait and warm-up use the clips' held bitmaps: no second pictur
   assert.equal(warmPlain(urls, ctx), urls.length);
   assert.ok(drawn.every((im) => im instanceof FakeBitmap), 'the warm-up drew something other than the held bitmaps');
   assert.equal(warmPlain(urls, ctx), 0, 'a sheet was warmed twice');
+});
+
+test("the HUD sheet drawn into canvases (Dot's bubble, her panels) is its held bitmap once in, asked for as soon as the picture loads", async () => {
+  const { hudArtReady, hudArtImage, HUD_ATLAS_URL } = await import('../components/hud/painted.tsx');
+  hudArtReady();
+  await settle();
+  assert.ok(fetched.includes(HUD_ATLAS_URL), 'the HUD sheet was not fetched as bytes for a bitmap once its picture was in');
+  const im = hudArtImage();
+  assert.ok(im instanceof FakeBitmap, `the canvases draw the HUD sheet from a ${im?.constructor?.name}, not its held bitmap`);
 });

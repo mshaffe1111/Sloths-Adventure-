@@ -24,7 +24,7 @@ await pg.goto(url, { timeout: 120000 }); await pg.waitForTimeout(2500);
 await pg.evaluate(() => { for (let w = 1; w <= 11; w++) for (const k of ['w', 'm', 'g', 'n']) localStorage.setItem(`sloth_story_${k}${w}`, '1'); });
 let cdp;
 const traceOn = async () => { cdp = await ctx.newCDPSession(pg);
-  await cdp.send('Tracing.start', { transferMode: 'ReturnAsStream', traceConfig: { includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline', 'disabled-by-default-devtools.timeline.frame', 'cc', 'disabled-by-default-cc.debug', 'skia', 'disabled-by-default-skia', 'gpu', 'blink', 'blink.canvas', 'v8.execute', 'toplevel', 'viz', 'benchmark'] } }); };
+  await cdp.send('Tracing.start', { transferMode: 'ReturnAsStream', traceConfig: { includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline', 'disabled-by-default-devtools.timeline.frame', 'cc', 'disabled-by-default-cc.debug', 'skia', 'disabled-by-default-skia', 'gpu', 'blink', 'blink.canvas', 'v8.execute', 'toplevel', 'viz', 'benchmark', 'blink.user_timing'] } }); };
 // (TRACE_EARLY=1: the trace from before the stage opens, so its load and warm-up decodes are in it too)
 if (process.env.TRACE && process.env.TRACE_EARLY) await traceOn();
 await pg.goto(`${url}?autostart=1&level=${stage}${process.env.GPUPROF ? '&ctest=1&gpuprof=1' : ''}`, { timeout: 180000 });
@@ -48,7 +48,7 @@ await pg.evaluate(async ([pinQ, ease]) => {
 }, [process.env.Q !== undefined ? Number(process.env.Q) : null, process.env.ZOOMEASE ? Number(process.env.ZOOMEASE) : 0]);
 await pg.waitForFunction(() => !!window.__eng, null, { timeout: 30000 });
 if (process.env.TRACE && !process.env.TRACE_EARLY) await traceOn();
-await pg.evaluate(([x, y]) => { const p = window.__eng.player; if (!Number.isNaN(x)) { p.x = x; p.y = y; p.vx = 0; p.vy = 0; } window.__t0 = performance.now(); window.__on = true; }, [X, Y]);
+await pg.evaluate(([x, y]) => { const p = window.__eng.player; if (!Number.isNaN(x)) { p.x = x; p.y = y; p.vx = 0; p.vy = 0; } window.__t0 = performance.now(); performance.mark('zf-put'); window.__on = true; }, [X, Y]);
 // (REWARM=<ms>: at that time after he is put there, Pokey's clip sheets are each drawn once, 4x4 px, onto a scratch canvas, timed: the
 //  stage-ready warm-up's draw, again; if the slow frame is that sheet's decode, it moves to this moment)
 if (process.env.REWARM) { await pg.waitForTimeout(Number(process.env.REWARM));

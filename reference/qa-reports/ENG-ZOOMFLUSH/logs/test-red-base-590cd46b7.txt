@@ -1,5 +1,7 @@
-  error: |-
-    19 plain pictures made for the clips: a plain picture's decoded copy is the browser's to throw away
---
-  error: |-
+not ok 1 - every clip sheet is held as a bitmap, and the idle clips draw from it (no plain picture of a clip is made)
+not ok 2 - the stage's wait and warm-up use the clips' held bitmaps: no second picture, each drawn once
     the wait made a second, plain picture of a clip sheet
+not ok 3 - the HUD sheet drawn into canvases (Dot's bubble, her panels) is its held bitmap once in, asked for as soon as the picture loads
+  error: 'the HUD sheet was not fetched as bytes for a bitmap once its picture was in'
+# pass 0
+# fail 3
