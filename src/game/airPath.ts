@@ -178,18 +178,22 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
     }
   }
   // each row's free spans: the window (on the climb's own rows at least the climb) less the walls beside him there. All rows' spans in
-  // one flat list, as pairs: row k's are sp[2 first[k]] .. sp[2 first[k + 1]] (ENG-AIRFAST: a pair array a row was most of the garbage)
-  const first = new Int32Array(n + 1);
+  // one flat list, as pairs, each row's made the first time the flood comes to it (ENG-AIRFAST: a landing is mostly proved long before
+  // the flood has been everywhere): row k's are spans first[k] .. first[k] + count[k] - 1, span f's ends sp[2f], sp[2f + 1]
+  let most = n;
+  for (let k = 0; k < n; k++) most += cutsAt[k]?.length ?? 0;
+  const first = new Int32Array(n).fill(-1), count = new Int32Array(n);
   const sp: number[] = [];
-  for (let k = 0; k < n; k++) {
-    first[k] = sp.length >> 1;
+  const spans = (k: number): number => {
+    if (first[k] >= 0) return first[k];
+    const at0 = (first[k] = sp.length >> 1);
     const y = rows[k];
     const r = Math.max(reach(from.y0 - y), y >= from.y0 && y <= from.y1 ? 0 : -1);
-    if (r < 0) continue;
+    if (r < 0) return at0;
     const a = Math.max(X0, from.x0 - r), b = Math.min(X1, from.x1 + r);
-    if (!(b > a)) continue;
+    if (!(b > a)) return at0;
     const at = cutsAt[k];
-    if (!at) { sp.push(a, b); continue; }
+    if (!at) { sp.push(a, b); count[k] = 1; return at0; }
     let cur = CUT_A, next = CUT_B;
     cur.length = 0;
     cur.push(a, b);
@@ -200,31 +204,44 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
       if (!cur.length) break;
     }
     for (let q = 0; q < cur.length; q++) sp.push(cur[q]);
-  }
-  first[n] = sp.length >> 1;
-  const reached = new Uint8Array(first[n]);
+    count[k] = cur.length >> 1;
+    return at0;
+  };
+  const reached = new Uint8Array(most);
   // (where he comes down into each row from the one over it: the air he falls through there, before that row's own tops catch him; as
   // pairs a0, b0, a1, b1, ...)
   const comes: Array<number[] | undefined> = new Array(n);
   const stack: number[] = [];
-  // (a span by its one number f: row k's spans are first[k] .. first[k + 1] - 1, its ends sp[2f], sp[2f + 1])
-  const visit = (k: number, f: number) => { if (!reached[f]) { reached[f] = 1; stack.push(k, f); } };
+  // (the landing being asked, while the flood goes on for it: its row and x, and whether the flood has come onto it yet)
+  let askK = -1, askX0 = 0, askX1 = 0, landed = false;
+  const visit = (k: number, f: number) => {
+    if (reached[f]) return;
+    reached[f] = 1;
+    stack.push(k, f);
+    if (k === askK && sp[2 * f] < askX1 && sp[2 * f + 1] > askX0) landed = true;
+  };
   // start: the spans of every take-off row that hold the take-off's own x
   for (let k = 0; k < n; k++) {
     if (rows[k] < from.y0 || rows[k] > from.y1) continue;
-    for (let f = first[k]; f < first[k + 1]; f++) if (sp[2 * f] < from.x1 && sp[2 * f + 1] > from.x0) visit(k, f);
+    const f0 = spans(k);
+    for (let f = f0; f < f0 + count[k]; f++) if (sp[2 * f] < from.x1 && sp[2 * f + 1] > from.x0) visit(k, f);
   }
   const open: number[] = [], open2: number[] = [];
-  while (stack.length) {
+  /** one span on from the stack: the flood's own step (the reached set grows the same whatever the order, to the same end) */
+  const step = () => {
     const f = stack.pop()!, k = stack.pop()!;
     const s0 = sp[2 * f], s1 = sp[2 * f + 1];
     // up: through anything but a wall
-    if (k > 0) for (let g = first[k - 1]; g < first[k]; g++) if (sp[2 * g] < s1 && sp[2 * g + 1] > s0) visit(k - 1, g);
+    if (k > 0) {
+      const g0 = spans(k - 1);
+      for (let g = g0; g < g0 + count[k - 1]; g++) if (sp[2 * g] < s1 && sp[2 * g + 1] > s0) visit(k - 1, g);
+    }
     // down: not through a top he stands on (a lid at this row's height); a lid whose top is the next row's catches him there
     if (k + 1 < n) {
       // (rows hold every lid's top exactly, so the next row's lids are the only ones between the two)
       const lidsHere = lidAt.get(rows[k]) ?? NONE, lidsNext = lidAt.get(rows[k + 1]) ?? NONE;
-      for (let g = first[k + 1]; g < first[k + 2]; g++) {
+      const g0 = spans(k + 1);
+      for (let g = g0; g < g0 + count[k + 1]; g++) {
         const a = Math.max(s0, sp[2 * g]), b = Math.min(s1, sp[2 * g + 1]);
         if (!(b > a)) continue;
         let cur = open, next = open2;
@@ -234,13 +251,16 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
         if (!cur.length) continue;
         let c = comes[k + 1];
         if (!c) comes[k + 1] = c = [];
-        for (let q = 0; q < cur.length; q++) c.push(cur[q]);
+        for (let q = 0; q < cur.length; q += 2) {
+          c.push(cur[q], cur[q + 1]);
+          if (k + 1 === askK && cur[q] < askX1 && cur[q + 1] > askX0) landed = true;
+        }
         for (const p of lidsNext) { cutFlat(cur, p.x, p.x + p.width, next); const t = cur; cur = next; next = t; if (!cur.length) break; }
         if (!cur.length) continue;
         visit(k + 1, g);
       }
     }
-  }
+  };
   return (p: Platform): boolean => {
     // (its row: the one at its top's height exactly, if any)
     let a = 0, b = n;
@@ -249,10 +269,14 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
     const k = a;
     // (he lands on it with any of his body over it, and a foot that misses its edge by a little lands too: engine.ts, LAND_HALF)
     const x0 = p.x - world.land, x1 = p.x + p.width + world.land;
+    // what the flood has found so far proves a landing (it only grows); if not, the flood goes on until it does or has been everywhere
     const c = comes[k];
     if (c) for (let q = 0; q < c.length; q += 2) if (c[q] < x1 && c[q + 1] > x0) return true;
-    for (let f = first[k]; f < first[k + 1]; f++) if (reached[f] && sp[2 * f] < x1 && sp[2 * f + 1] > x0) return true;
-    return false;
+    if (first[k] >= 0) for (let f = first[k]; f < first[k] + count[k]; f++) if (reached[f] && sp[2 * f] < x1 && sp[2 * f + 1] > x0) return true;
+    askK = k; askX0 = x0; askX1 = x1; landed = false;
+    while (!landed && stack.length) step();
+    askK = -1;
+    return landed;
   };
 }
 
