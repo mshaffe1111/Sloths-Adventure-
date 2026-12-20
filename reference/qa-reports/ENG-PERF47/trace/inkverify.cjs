@@ -62,7 +62,7 @@ const vp = orient === 'upright' ? { width: 400, height: 880 } : { width: 880, he
       st.maxA = Math.max(st.maxA, r.maxA); st.where.push(...r.where.slice(0, 2));
     }
     console.log(`${stage} ${orient}: squares read ${st.squares}, null boxes ${st.nulls}, cut ${st.cut}, paint outside its box ${st.outBox} (max alpha ${st.maxA}), paint left undrawn ${st.outDrawn}${st.where.length ? ' ' + st.where.slice(0, 4).join(' | ') : ''}`);
-    squares += st.squares; nulls += st.nulls; cut += st.cut; bad += st.outBox + st.outDrawn;
+    squares += st.squares; nulls += st.nulls; cut += st.cut; bad += st.outBox + st.outDrawn + (st.squares ? 0 : 1); if (!st.squares) console.log(`  ${stage}: NO SQUARES READ (the page's protoArt module not reached): a failure, not a pass`);
     await pg.close();
   }
   console.log(`TOTAL ${orient}: squares read ${squares}, null boxes ${nulls}, cut ${cut}, paint outside a box or left undrawn ${bad}`);

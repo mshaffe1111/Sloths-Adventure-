@@ -15,6 +15,8 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   // the path being built, in device pixels (its points as they are added, under the transform of that moment, as the canvas does)
   let px0 = Infinity, py0 = Infinity, px1 = -Infinity, py1 = -Infinity;
+  // (a context property as a number: one a stand-in context does not keep reads 0)
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
   const W = () => g.canvas?.width ?? Infinity, H = () => g.canvas?.height ?? Infinity;
   // the clip's box (device pixels): each clip() narrows it to the path's box, save/restore keep it as the canvas keeps its clip
   let cx0 = -Infinity, cy0 = -Infinity, cx1 = Infinity, cy1 = Infinity;
@@ -35,8 +37,8 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
   // (a box painted: widened by the shadow the context would cast with it, then taken into the ink box)
   const take = (bx0: number, by0: number, bx1: number, by1: number) => {
     if (!(bx1 >= bx0 && by1 >= by0)) return;
-    const blur = g.shadowBlur || 0, ox = g.shadowOffsetX || 0, oy = g.shadowOffsetY || 0;
-    if ((blur > 0 || ox || oy) && g.shadowColor && !/^(transparent|rgba\([^)]*,\s*0(\.0*)?\))$/.test(String(g.shadowColor).replace(/\s+/g, ''))) {
+    const blur = num(g.shadowBlur), ox = num(g.shadowOffsetX), oy = num(g.shadowOffsetY);
+    if ((blur > 0 || ox || oy) && typeof g.shadowColor === 'string' && !/^(transparent|rgba\([^)]*,\s*0(\.0*)?\))$/.test(String(g.shadowColor).replace(/\s+/g, ''))) {
       const s = blur * 2 + 2;
       bx0 = Math.min(bx0, bx0 + ox - s); by0 = Math.min(by0, by0 + oy - s); bx1 = Math.max(bx1, bx1 + ox + s); by1 = Math.max(by1, by1 + oy + s);
     }
@@ -50,12 +52,12 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
   const stroke = () => {
     const t = m();
     // (half the line's width out from the path, and a miter join's spike: up to miterLimit half-widths)
-    const lw = (g.lineWidth || 1) * scaleOf(t);
-    const out = lw * (g.lineJoin === 'miter' || !g.lineJoin ? Math.max(1, g.miterLimit || 10) : 1) + lw;
+    const lw = (num(g.lineWidth) || 1) * scaleOf(t);
+    const out = lw * (g.lineJoin === 'round' || g.lineJoin === 'bevel' ? 1 : Math.max(1, num(g.miterLimit) || 10)) + lw;
     take(px0 - out, py0 - out, px1 + out, py1 + out);
   };
   // (filters and composite modes that can paint outside what is drawn: the whole canvas)
-  const unknown = () => (g.filter && g.filter !== 'none' ? all() : undefined);
+  const unknown = () => (typeof g.filter === 'string' && g.filter !== '' && g.filter !== 'none' ? all() : undefined);
   const hooks: Record<string, (...a: never[]) => unknown> = {
     save: () => { clips.push([cx0, cy0, cx1, cy1]); return g.save(); },
     reset: () => { cx0 = cy0 = -Infinity; cx1 = cy1 = Infinity; clips.length = 0; px0 = py0 = Infinity; px1 = py1 = -Infinity; return (g as unknown as { reset: () => void }).reset(); },

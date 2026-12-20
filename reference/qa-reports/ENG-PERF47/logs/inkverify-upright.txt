@@ -1,0 +1,2 @@
+4-42 upright: squares read 486, null boxes 110, cut 50, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-7 upright: squares read 354, null boxes 105, cut 24, paint outside its box 0 (max alpha 0), paint left undrawn 0
