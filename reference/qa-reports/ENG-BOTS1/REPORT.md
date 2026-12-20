@@ -60,7 +60,10 @@ median 284.5 -> 257.8 s).
   then misses that zone's jump 3 times); both rows had more rescues on base (8 and 9) and on jobs 1-5 (1 and 2).
   4-7 1-40 (S1): 360/360, 0 rescues, 0 worse (38 rows moved time). 4-8 1-40: 360/360, 0 worse (41 moved). 4-1..4-6: 0 worse; moved time:
   4-2 101 rows, 4-3 70, 4-6 4, 4-5 1; 4-2's child is SLOWER: median Normal 388.2 -> 409.1 s, Easy 270.1 -> 283.8 s (none failing,
-  rescued, losing a life or under the floor). Test files: see the job 6 line below.
+  rescued, losing a life or under the floor).
+  Test files on 55d489812 (the 91 minus darkBots, each its own process): **88 EXIT 0** (botsLikePerson `# pass 9 # fail 0`, tierBots
+  `# pass 9 # fail 0`); the same 2 INHERITED reds (validate `# pass 39 # fail 4`, world1 `# pass 2 # fail 5`, as on base). darkBots running
+  alone on 55d489812 since 7:30 PM (logs/job6/tests-head-55d489812-summary.txt). tsc clean.
 
 ## Found, not mine
 - (was found here at the jobs 1-5 final; became job 6 above) 4-9 ring 2's stones measure 110 px on Normal and 130 px on Easy in
