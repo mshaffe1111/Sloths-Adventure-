@@ -98,7 +98,20 @@ fail 0` (RED case: the vine at x 6000 vaulting left onto a crumbling 5890..6000 
 VAULT_GAP, a swinging liana: none). Not wired; the sweep not run.
 
 ## Job (5), the look-down spike: NOT DONE (see FIRST, step 1)
-Reproduced on head: `SPIREPROF_AT=35200:780` 4-9 upright, one 191 ms draw 3.7 s in (under load). Leads only.
+Reproduced on head: `SPIREPROF_AT=35200:780` 4-9 upright, one 191 ms draw 3.7 s in (under load). Leads only, all taken at load 10-17 on
+4 cores (drawcheck, the lock and both castBots running), so none is a measurement:
+- the game's own per-layer times (gpuProf.ts, `?ctest=1&gpuprof=1`, tools/lookmeth.mjs with GPUPROF=1): every slow frame at x 35200 is
+  'ground' (drawSpire: the rock and its ledges) 38-165 ms and 'bg' 7-33 ms; 'decor', 'front' and 'overlay' (where a panel would
+  draw) 0.0-7 ms. At a quiet spot (x 27500, ring 4) under the same load 'ground' averages 47.6 ms over its slow frames, at 35200 61.7
+  (logs/job5-layers-at27500.txt, logs/job5-layers-at35200.txt). So the panel's art is NOT shown to be the cost; the rock's draw is the
+  suspect, and why it costs more at the top is the open question.
+- this.zoom stayed 0.9343 for 6 s standing on the spot (tools/lookmeth.mjs), so the look's widening did not reach applyZoom in these runs:
+  check first whether the look began at all (LookDownPiece states) before measuring it.
+
+## The touched tests, each in its own process (tree = b7a1a9a51)
+17 files: every spire*.test, ringCatchStrip/Wall, realReachDoor, vineTop/vineTopStill, and every test importing realReach.ts, ringCatch.ts,
+bossFx.ts, stageReady.ts or vineTop.ts (gen2/tower, stage11, w4KeepReach, w4RealReach, w5RealReach): **17 EXIT 0, 0 fail**
+(logs/tests-summary.txt, logs/tests/). NOT run: every test that imports engine.ts through RealPlay (about 180; the release runs the set).
 
 ## Found, not mine
 - **4-9's pillar tops "never reached"** (w4RealReach still red on 4-9 for this alone): 16 of the 17 "the level check reaches platform N,
