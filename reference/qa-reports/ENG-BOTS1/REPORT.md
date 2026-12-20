@@ -1,8 +1,11 @@
 # ENG-BOTS1: the bots play like a person at five places (REPORT)
 
-**STATUS (8:01 PM, stopped):** jobs 1-5 DONE at code head ffac882c8; job 6 DONE at code head 55d489812 (its own commit on top).
-Every bar item green or named. The last item, darkBots.test.ts alone on 55d489812: `# tests 42 # pass 42 # fail 0`, every counts line
-identical to base f0aef5788 (logs/job6/darkBots-head-55d489812-alone.txt). Nothing left to run.
+**STATUS (8:13 PM):** jobs 1-5 DONE (code ffac882c8); job 6 DONE (55d489812; darkBots alone 42/42 as base). Job 7 (718e5fec8 code,
+1a52cfe88 toy): toy RED/GREEN on 692636d09; 4-7 1-40 both 280 -> 360/360, 0 rescues, 0 worse; 4-1..4-6 and 4-8 every row identical to
+job 6; key test files on job 7 (botsLikePerson 9 + 1 skipped, firstTimerBot 12, fallsBots 8, keepBots 3, castBots 30: all EXIT 0;
+tierBots running). The other 84 bot test files are running (3 at a time) to beat the 8:38 hard stop; darkBots (33 min alone) is NOT run
+on job 7. **Exact next step if they did not finish:** on 1a52cfe88 run every file in logs/testfiles-91.txt, each alone (darkBots
+too), and compare with logs/tests-head-ffac882c8-summary.txt (89 green + validate/world1 inherited).
 
 Base release-0.10.16 at f0aef5788. Branch t-eng-bots1, final head **ffac882c8** (bots only: `tools/inspect/firsttimer.ts`,
 `src/game/botsLikePerson.test.ts`; no level, no level data, no engine play code). Commits: 0a33a6aca job 1, c3a92b2fc jobs 2-4,
@@ -69,6 +72,21 @@ median 284.5 -> 257.8 s).
   Test files on 55d489812 (the 91 minus darkBots, each its own process): **88 EXIT 0** (botsLikePerson `# pass 9 # fail 0`, tierBots
   `# pass 9 # fail 0`); the same 2 INHERITED reds (validate `# pass 39 # fail 4`, world1 `# pass 2 # fail 5`, as on base). darkBots alone on
   55d489812: `# tests 42 # pass 42 # fail 0`, counts identical to base -> 89 green + 2 inherited of 91 (logs/job6/tests-head-55d489812-summary.txt; each file's own output in tests-head-55d489812-perfile.tgz). tsc clean.
+
+## Job 7 (the lead's 7:58 PM, hard stop 8:38): 4-7's last moss run (commits 718e5fec8 code, 1a52cfe88 toy)
+- **Cause** (DIRECT-47B's castBots on t-direct-47 692636d09: kid and adult Easy 0/40, 'fell back down from here 3 times' at x ~47,074,
+  rescued at 47,853): riding the last run's dip grounded at full speed, the route's next point past the dip sits lower (the run ends on
+  lip F over a catch), so the off-route rewind fired and each rewind was counted a fall back.
+- **Change**: `mossRide` (grounded on a moss run, the engine's `mossPaths` read structurally, moving faster than 60 px/s the way the route
+  runs from his place): the rewind is NOT counted (`const fell = far && !this.mossRiding`). My first try held the rewind itself
+  (`offRoute = 0`): Easy passed, but on Normal every bot was then rescued at x ~40,355 ('an open drop ahead': his place never re-found
+  past a lip), 169 rows worse; narrowed to the count only before committing. Guard: nothing is credited; only the count is skipped.
+- **Proof**: toy (4-7's last run as laid on Easy, shifted by -45,750 / -4,360: moss dip, rise, lip over a catch 600 px down, a vine to the
+  shrine) in botsLikePerson.test.ts: on 692636d09 WITHOUT job 7 `# fail 1` ('fell back down from here 3 times' at x 1,324, the real
+  47,074 shifted), WITH `# pass 1` (logs/job7/toy-on-692636d09-*.txt). On a line whose engine has no moss (my base) it is skipped.
+  4-7 1-40 both, every bot, 692636d09 + job 7 vs DIRECT-47B's own rows on 5d527c263: PASS 280 -> **360**/360, rescues 80 -> **0**,
+  worse 0, no passing row's time moved. Easy kid and adult: 0/40 -> 40/40 each. 4-1..4-6 1-12 both: every row IDENTICAL to job 6's
+  (time included). 4-8 and the key test files: see the STATUS line at the top.
 
 ## Found, not mine
 - (was found here at the jobs 1-5 final; became job 6 above) 4-9 ring 2's stones measure 110 px on Normal and 130 px on Easy in
