@@ -16,6 +16,9 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
   // the path being built, in device pixels (its points as they are added, under the transform of that moment, as the canvas does)
   let px0 = Infinity, py0 = Infinity, px1 = -Infinity, py1 = -Infinity;
   const W = () => g.canvas?.width ?? Infinity, H = () => g.canvas?.height ?? Infinity;
+  // the clip's box (device pixels): each clip() narrows it to the path's box, save/restore keep it as the canvas keeps its clip
+  let cx0 = -Infinity, cy0 = -Infinity, cx1 = Infinity, cy1 = Infinity;
+  const clips: number[][] = [];
   const all = () => { x0 = -Infinity; y0 = -Infinity; x1 = Infinity; y1 = Infinity; };
   const m = (): M => g.getTransform();
   const pt = (t: M, x: number, y: number) => {
@@ -37,6 +40,8 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
       const s = blur * 2 + 2;
       bx0 = Math.min(bx0, bx0 + ox - s); by0 = Math.min(by0, by0 + oy - s); bx1 = Math.max(bx1, bx1 + ox + s); by1 = Math.max(by1, by1 + oy + s);
     }
+    bx0 = Math.max(bx0, cx0); by0 = Math.max(by0, cy0); bx1 = Math.min(bx1, cx1); by1 = Math.min(by1, cy1);
+    if (!(bx1 > bx0 && by1 > by0)) return;
     if (bx0 < x0) x0 = bx0; if (by0 < y0) y0 = by0; if (bx1 > x1) x1 = bx1; if (by1 > y1) y1 = by1;
   };
   const scaleOf = (t: M) => Math.max(Math.hypot(t.a, t.b), Math.hypot(t.c, t.d));
@@ -51,6 +56,14 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
   // (filters and composite modes that can paint outside what is drawn: the whole canvas)
   const unknown = () => (g.filter && g.filter !== 'none' ? all() : undefined);
   const hooks: Record<string, (...a: never[]) => unknown> = {
+    save: () => { clips.push([cx0, cy0, cx1, cy1]); return g.save(); },
+    reset: () => { cx0 = cy0 = -Infinity; cx1 = cy1 = Infinity; clips.length = 0; px0 = py0 = Infinity; px1 = py1 = -Infinity; return (g as unknown as { reset: () => void }).reset(); },
+    restore: () => { const c = clips.pop(); if (c) [cx0, cy0, cx1, cy1] = c; return g.restore(); },
+    // (a clip by a Path2D: its reach is not known here, so it narrows nothing)
+    clip: (...a: unknown[]) => {
+      if (!a.length || typeof a[0] === 'string') { cx0 = Math.max(cx0, px0); cy0 = Math.max(cy0, py0); cx1 = Math.min(cx1, px1); cy1 = Math.min(cy1, py1); }
+      return (g.clip as (...a: unknown[]) => void)(...a);
+    },
     beginPath: () => { px0 = py0 = Infinity; px1 = py1 = -Infinity; return g.beginPath(); },
     moveTo: (x: number, y: number) => { pt(m(), x, y); return g.moveTo(x, y); },
     lineTo: (x: number, y: number) => { pt(m(), x, y); return g.lineTo(x, y); },
