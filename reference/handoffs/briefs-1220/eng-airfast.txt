@@ -1,0 +1,37 @@
+ENG-AIRFAST: THE AIR TEST, SAME ANSWERS, NO MORE THAN +25% COST. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it,
+pasted, never typed. Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every run
+longer than 5 minutes. PUSH every piece of evidence you quote before you quote it, and push within your first 30 minutes. EVERY COMMIT
+MESSAGE CARRIES [skip ci].
+
+WHY: 4-9 has a sealed pocket (block 82) that the level check counted as reachable. ENG-SPIRE3 fixed the check with an air test
+(src/game/airPath.ts, called from levelCheck.ts on every jump, drop and vine leap): a link counts only if air joins the take-off to the
+landing. Its answers are accepted. Its cost is not: `lcdump --layouts 4` timed alone went from 137 s (base 6de38171b) to 212 s (head
+1234a6a7a), +55%. And the SHIPPED game runs the level check while a stage loads on a phone (engine.ts:1343 -> generateStage ->
+validateStage at stageGenerator.ts:2928, :3103, :3113; World 4 Normal adds w4Normal.ts:35, :42; Easy adds easyMode.ts:141, :142, :304,
+:541). So this is phone load time, not only CI time. The air test does not land until it costs at most base +25%, with not one answer changed.
+
+BASE: t-eng-spire3 at 590cd46b7 (its code is 1234a6a7a; later commits are reports). BRANCH t-eng-airfast. Engine files only
+(airPath.ts, levelCheck.ts and their tests; tools/engine/lcdump.ts for timing). General code, no stage id. Rule 3.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: reference/qa-reports/ENG-SPIRE3/REPORT.md's FIRST section whole (job 1 and "Exact next step"), src/game/airPath.ts,
+levelCheck.ts's diff from 6de38171b, levelCheckPocket.test.ts, reference/PERFORMANCE-RULES.md.
+
+THE JOB: make the air test cheaper without changing one answer. SPIRE3's lead to start from: a pair with open sky over the landing and no
+wall between needs no flood (flood only when the landing lies under a lid or beyond a wall from the take-off), and cache floods across
+walks. Any other idea is yours. Profile first, and say where the 75 s went before you change anything.
+
+BAR, in order:
+(a) SAME ANSWERS: lcdump on your head vs 1234a6a7a's dump: `reached ids changed: 0 builds; errors changed: 0 builds` over all 3264 builds.
+    Your head vs base 6de38171b must show the same 125 builds SPIRE3's did, line for line (diff the two diffs). levelCheckPocket.test.ts GREEN.
+(b) COST, timed ALONE (nothing else running; say so with `uptime` before each): lcdump --layouts 4, 3 runs each, base 6de38171b,
+    1234a6a7a and your head, interleaved. Your head's median at most 1.25 x base's median.
+(c) PHONE LOAD: the time generateStage takes for 4-9, 4-5, 1-1, 3-1 and 9-3, Normal and Easy, base vs 1234a6a7a vs head, 5 reps each
+    (a node timing of generateStage alone is enough; say how you timed it). Head at most base +25% on each, or tell me which and why.
+(d) CI: the test shard that runs levelCheck's tests, base vs head, timed.
+(e) The 105 test files that import levelCheck.ts, whole, one process each; tsc; the lock vs 1234a6a7a (102/102 with 9-3 intended, as
+    SPIRE3's); generalitycheck.
+CHECKPOINT to me after the profile and your plan, before you build. CLOCK: budget 2 h from your GO, hard stop 2 h 45. REPORT at
+reference/qa-reports/ENG-AIRFAST/REPORT.md, its top the state and the exact next step. Commits end with the two trailer lines your
+session's system reminder gives; no model names elsewhere.
