@@ -1,2 +1,21 @@
 4-42 upright: squares read 486, null boxes 110, cut 50, paint outside its box 0 (max alpha 0), paint left undrawn 0
 4-7 upright: squares read 354, null boxes 105, cut 24, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-5 upright: squares read 698, null boxes 171, cut 57, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-6 upright: squares read 453, null boxes 51, cut 5, paint outside its box 0 (max alpha 0), paint left undrawn 0
+1-1 upright: squares read 626, null boxes 71, cut 22, paint outside its box 0 (max alpha 0), paint left undrawn 0
+1-4 upright: squares read 453, null boxes 389, cut 40, paint outside its box 0 (max alpha 0), paint left undrawn 0
+2-6 upright: squares read 456, null boxes 376, cut 38, paint outside its box 0 (max alpha 0), paint left undrawn 0
+3-3 upright: squares read 439, null boxes 23, cut 6, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-1 upright: squares read 1052, null boxes 162, cut 12, paint outside its box 0 (max alpha 0), paint left undrawn 0
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target crashed 
+    at /home/user/Sloths-Adventure-/reference/qa-reports/ENG-PERF47/trace/inkverify.cjs:30:26 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v22.23.5
+EXIT 1

@@ -9,7 +9,7 @@ const vp = orient === 'upright' ? { width: 400, height: 880 } : { width: 880, he
 (async () => {
   const b = await chromium.launch();
   let bad = 0, squares = 0, nulls = 0, cut = 0;
-  for (const stage of list.split(',')) {
+  for (const stage of list.split(',')) for (let attempt = 1; attempt <= 2; attempt++) { try {
     const pg = await b.newPage({ viewport: vp, deviceScaleFactor: 2 });
     await pg.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`, { timeout: 180000 });
     for (let i = 0; i < 240; i++) { if (await pg.evaluate(() => typeof window.__play === 'function')) break; await pg.waitForTimeout(500); }
@@ -64,7 +64,8 @@ const vp = orient === 'upright' ? { width: 400, height: 880 } : { width: 880, he
     console.log(`${stage} ${orient}: squares read ${st.squares}, null boxes ${st.nulls}, cut ${st.cut}, paint outside its box ${st.outBox} (max alpha ${st.maxA}), paint left undrawn ${st.outDrawn}${st.where.length ? ' ' + st.where.slice(0, 4).join(' | ') : ''}`);
     squares += st.squares; nulls += st.nulls; cut += st.cut; bad += st.outBox + st.outDrawn + (st.squares ? 0 : 1); if (!st.squares) console.log(`  ${stage}: NO SQUARES READ (the page's protoArt module not reached): a failure, not a pass`);
     await pg.close();
-  }
+    break;
+  } catch (e) { console.log(`  ${stage}: page failed (${String(e.message || e).split('\n')[0]}), attempt ${attempt}`); if (attempt === 2) bad++; } }
   console.log(`TOTAL ${orient}: squares read ${squares}, null boxes ${nulls}, cut ${cut}, paint outside a box or left undrawn ${bad}`);
   await b.close();
   process.exit(bad ? 1 : 0);
