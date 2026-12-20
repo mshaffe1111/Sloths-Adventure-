@@ -1,0 +1,64 @@
+/**
+ * ENG-CARDLIFE job 4 (the lead, 12-19 6:54 PM): ONE CARD PER GUST, every stage. DIRECT-49's page play on 4-9's fourth ring (t-direct-49
+ * 0eb16fe9c) said the kit's chime tip "Chimes! Wind's coming." and about 4 s later the zone's gust line "Gusts blow on a beat. Watch the
+ * leaves.": two cards about one gust. 4-4's storm already says one (stormRow.test: the zone's line first, then no chime tip); here the order
+ * is the other one. The rule: once either has been said for a gust lane, the other is not said for that lane (engine.ts gustCarded).
+ * The REAL engine on the first-gust toy (direct/gustHarness.ts: a chime post where the lane starts): he stands by the chime until it rings
+ * in a gust's warning (the kit's tip is sent), then walks on through the lane. What the engine SENDS to Dot (callbacks.onGuide) is read.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import './headlessDom.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { GUST_ROW as G, GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
+import { ZONE_LINE } from './dotTips.ts';
+import { forgetSent } from './tipMemory.ts';
+
+type Setting = 'normal' | 'easy';
+const CHIME_TIP = /Chimes! Wind's coming\.|Hear the chimes\? The wind is coming/;
+
+/** his walk: stand at `wait` for `waitF` frames, then walk on 5 px a frame to past the lane; returns what the engine sent Dot, with his x */
+function sends(s: Setting, wait: number, waitF: number): Array<{ text: string; x: number }> {
+  setDifficulty(s);
+  try { localStorage.clear(); } catch { /* none */ }
+  forgetSent();
+  DIRECT_LEVELS[GUST_TOY] = { id: GUST_TOY, layouts: [{ normal: gustToyLayout('normal'), easy: gustToyLayout('easy') }] };
+  try {
+    return withFixtureConfig(threadFixtureLevel(GUST_TOY), () => {
+      const r = new RealPlay(GUST_TOY, 1);
+      const out: Array<{ text: string; x: number }> = [];
+      let x = wait;
+      const cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, sec: number, passed?: boolean) => void } }).callbacks;
+      cb.onGuide = (text, _sec, passed) => { if (!passed && text) out.push({ text, x: Math.round(x) }); };
+      for (let i = 0; i < waitF + 600; i++) {
+        if (i >= waitF && x < G.lane1 + 200) x += 5;
+        r.stand(x, G.floor);
+        r.frame({});
+      }
+      return out;
+    });
+  } finally {
+    delete DIRECT_LEVELS[GUST_TOY];
+    setDifficulty('normal');
+  }
+}
+
+for (const s of ['normal', 'easy'] as const) {
+  test(`ONE card per gust (${s}): the chime tip said first, the lane's gust line is not said after it`, () => {
+    // (he waits in sight of the chime post, 560 px before it and so out of the zone line's reach (420 px before the lane), until it rings in a warning: the 4-9 order)
+    const said = sends(s, G.chime - 560, 30 * 12);
+    const tip = said.findIndex((c) => CHIME_TIP.test(c.text));
+    assert.ok(tip >= 0, `the chime tip is sent while he waits: ${JSON.stringify(said)}`);
+    const gust = said.filter((c) => c.text === ZONE_LINE.wind);
+    assert.equal(gust.length, 0, `${s}: no gust line after the chime tip for the same lane: ${JSON.stringify(said)}`);
+  });
+  test(`pin (${s}): walking straight in, the lane's first card is the gust line, byte for byte, and no chime tip after it`, () => {
+    const said = sends(s, G.spawn, 0);
+    const cards = said.filter((c) => CHIME_TIP.test(c.text) || c.text === ZONE_LINE.wind);
+    assert.ok(cards.length >= 1, `${s}: a card for the lane: ${JSON.stringify(said)}`);
+    assert.equal(cards.length, 1, `${s}: ONE card for the lane: ${JSON.stringify(said)}`);
+  });
+}

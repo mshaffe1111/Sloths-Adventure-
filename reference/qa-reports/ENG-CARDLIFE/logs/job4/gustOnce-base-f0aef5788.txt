@@ -1,0 +1,114 @@
+# gustOnce.test.ts on base f0aef5788 (the test file copied in)
+TAP version 13
+# Subtest: ONE card per gust (normal): the chime tip said first, the lane's gust line is not said after it
+not ok 1 - ONE card per gust (normal): the chime tip said first, the lane's gust line is not said after it
+  ---
+  duration_ms: 54.331905
+  type: 'test'
+  location: '/home/user/cl-base2/src/game/gustOnce.test.ts:50:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: no gust line after the chime tip for the same lane: [{"text":"Hear the chimes? The wind is coming, and they swing the way it blows","x":200},{"text":"Gusts blow on a beat. Watch the leaves.","x":380}]
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/cl-base2/src/game/gustOnce.test.ts:56:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: pin (normal): walking straight in, the lane's first card is the gust line, byte for byte, and no chime tip after it
+not ok 2 - pin (normal): walking straight in, the lane's first card is the gust line, byte for byte, and no chime tip after it
+  ---
+  duration_ms: 12.048142
+  type: 'test'
+  location: '/home/user/cl-base2/src/game/gustOnce.test.ts:58:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: ONE card for the lane: [{"text":"Gusts blow on a beat. Watch the leaves.","x":380},{"text":"Hear the chimes? The wind is coming, and they swing the way it blows","x":585}]
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/cl-base2/src/game/gustOnce.test.ts:62:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: ONE card per gust (easy): the chime tip said first, the lane's gust line is not said after it
+not ok 3 - ONE card per gust (easy): the chime tip said first, the lane's gust line is not said after it
+  ---
+  duration_ms: 17.74565
+  type: 'test'
+  location: '/home/user/cl-base2/src/game/gustOnce.test.ts:50:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    easy: no gust line after the chime tip for the same lane: [{"text":"Hear the chimes? The wind is coming, and they swing the way it blows","x":200},{"text":"Gusts blow on a beat. Watch the leaves.","x":380}]
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/cl-base2/src/game/gustOnce.test.ts:56:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: pin (easy): walking straight in, the lane's first card is the gust line, byte for byte, and no chime tip after it
+not ok 4 - pin (easy): walking straight in, the lane's first card is the gust line, byte for byte, and no chime tip after it
+  ---
+  duration_ms: 12.00794
+  type: 'test'
+  location: '/home/user/cl-base2/src/game/gustOnce.test.ts:58:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    easy: ONE card for the lane: [{"text":"Gusts blow on a beat. Watch the leaves.","x":380},{"text":"Hear the chimes? The wind is coming, and they swing the way it blows","x":585}]
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/cl-base2/src/game/gustOnce.test.ts:62:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 811.915317
+EXIT 1

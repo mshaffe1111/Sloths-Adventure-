@@ -1004,6 +1004,10 @@ export class GameEngine {
   private mc: MeecaPlay | null = null;
   private mcCinematic: boolean | null = null;
   private zoneHinted: Record<string, boolean> = {};
+  /** ENG-CARDLIFE job 4 (the lead 12-19 6:54 PM): ONE card per gust. The gust lanes (zone indexes) that have had their card this run: the
+   *  zone's first line, or the kit's tip about that lane (TipOpts.lane, the chimes'). Whichever comes first, the other is not said for it
+   *  (4-4's storm: the zone's line, then no chime tip; the other order, the chime tip, then no gust line for that lane) */
+  private gustCarded = new Set<number>();
   /** true while rising from a mushroom/vine launch (those must not be cut short like a jump) */
   private launched = false;
   /** swimming (swim.ts): his dive and the first-swim moment; whether he has swum yet this stage; when Dot says how to get out */
@@ -2425,6 +2429,10 @@ export class GameEngine {
         // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
         // (nor in a bead room's dark: the glow-bead he carries is its light, ENG-BEADLINE)
         if (zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes())) continue;
+        // (ENG-CARDLIFE job 4: ONE card per gust: a lane whose card was the kit's tip about it says no zone line; the next lane of its kind
+        //  still may)
+        const zi = zones.indexOf(z);
+        if (this.gustCarded.has(zi)) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
@@ -2436,6 +2444,7 @@ export class GameEngine {
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
         if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
           markTipHeard(zid, `zone:${zl.kind}`);
+          this.gustCarded.add(zi);
           // (where its thing is: the zone's far end, so a first time about it waits while the zone is ahead and goes once it is behind him,
           //  never dropped by time with the zone still to come; ENG-QUEUE3, dotGuide.ts THING_AHEAD_MS)
           this.guide(zl.text, 3.6, { pastX: z.x1 });
@@ -11081,6 +11090,8 @@ export class GameEngine {
       //  a stage's row naming the same thing or a zone's fallback comes first; it does not wait out Tips' busy cap, ENG-CHIME)
       tip: (key, text, seconds, o) => {
         if (tipHeard(id, key)) return;
+        // (ENG-CARDLIFE job 4: ONE card per gust: a lane that has had its card, the zone's line, says no kit tip about it)
+        if (o?.lane !== undefined && this.gustCarded.has(o.lane)) return;
         // (a kit tip about a thing the stage teaches itself, still to come ahead of him, waits for it, and is not marked sent: one line for one
         //  lesson. 4-4's kit chime tip fired 240 px before the stage's chime row and, on Help, that row was then the same thing again)
         // (`at`: where the thing it is about stands, the ringing chime: only a teach laid at or before it is due for it)
@@ -11089,6 +11100,7 @@ export class GameEngine {
         //  (dotTips laidAhead): the kit's line waits behind the level's, and once that has shown the thing is taught)
         if (o?.thing && laidAhead(o.thing, this.proto?.hints ?? [], p.x, this.mode.travel === 'right' ? 1 : this.mode.travel === 'left' ? -1 : 0)) return;
         markTipHeard(id, key);
+        if (o?.lane !== undefined) this.gustCarded.add(o.lane);
         // (a story moment, o.story: its speaker named and held as a story line the stage lays, GuideOpts `laid`: the 60 s wait)
         // (a lesson he cannot get on without, o.must, a gatekeeper's fruit or a guard's wind, is said on every help setting: GuideOpts.warn)
         const g = {
