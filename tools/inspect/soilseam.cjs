@@ -12,6 +12,8 @@
 const { chromium } = require('playwright');
 const [port, list = '4-7,4-42,1-1,2-3,3-3'] = process.argv.slice(2);
 const BAND_MAX = 0.06;
+// (the band's bottom: its largest row-to-row jump in the bank's average tone, of 255: a straight line across the bank reads over this)
+const STRAIGHT_MAX = 2.5;
 const ZOOMS = [1.0, 1.4815, 2.5];
 (async () => {
   const b = await chromium.launch();
@@ -234,16 +236,21 @@ const ZOOMS = [1.0, 1.4815, 2.5];
           }
           return med(xs);
         };
+        // (THE BAND'S STRAIGHT BOTTOM: the tone of each pixel row averaged across the bank; a straight edge is one big jump between two
+        //  rows. The largest jump within 12 units of the band's bottom against the largest in the soil 20-44 units under it)
+        const rowMean = (y) => { let t = 0, n = 0; for (let X = p.x + 300; X < p.x + span - 300; X += 1 / s) { const x = Math.round((X - X0) * s), i = (y * W + x) * 4; t += (d[i] + d[i + 1] + d[i + 2]) / 3; n++; } return t / n; };
+        const jump = (u0, u1) => { let m = 0; for (let y = Math.round((u0 - T) * s); y < Math.round((u1 - T) * s); y++) m = Math.max(m, Math.abs(rowMean(y + 1) - rowMean(y))); return m; };
+        const straight = +jump(yb - 12, yb + 12).toFixed(2), soilJump = +jump(yb + 20, yb + 44).toFixed(2);
         const fringe = +(Math.max(warm(yb - 1.5, yb - 0.5), warm(yb - 0.5, yb + 0.5)) - warm(yb - 10, yb - 6)).toFixed(1);
         const ref = factor(yb + 30, yb + 33, false) - factor(yb + 37, yb + 40, false);
-        res.push({ s, fringe, above: +above.toFixed(3), below: +below.toFixed(3), step: +(above - below).toFixed(3), ref: +ref.toFixed(3) });
+        res.push({ s, fringe, straight, soilJump, above: +above.toFixed(3), below: +below.toFixed(3), step: +(above - below).toFixed(3), ref: +ref.toFixed(3) });
       }
       return { bank: [p.x, p.y, p.width], kw, res };
     }, [ZOOMS, parseInt(stage, 10)]);
     if (r.err) { console.log(`  ${stage}: ${r.err}`); red++; continue; }
-    const bad = r.res.filter((q) => Math.abs(q.step) > BAND_MAX || q.fringe > FRINGE_MAX);
-    for (const q of r.res) console.log(`  ${stage} w${r.kw} bank ${r.bank.join(',')} zoom ${q.s}: the band darkened by ${q.above}, the soil under it by ${q.below}, apart ${q.step} (the soil's own change 7 units deeper: ${q.ref}); hairline: the band's bottom ${q.fringe} warmer (r-b) than the band${q.fringe > FRINGE_MAX ? '  RED' : ''}${Math.abs(q.step) > BAND_MAX ? '  RED' : ''}`);
-    console.log(`lip band ${stage}: ${r.res.length} zooms, band apart over ${BAND_MAX} or hairline over ${FRINGE_MAX}: ${bad.length}`);
+    const bad = r.res.filter((q) => Math.abs(q.step) > BAND_MAX || q.fringe > FRINGE_MAX || q.straight > STRAIGHT_MAX);
+    for (const q of r.res) console.log(`  ${stage} w${r.kw} bank ${r.bank.join(',')} zoom ${q.s}: the band darkened by ${q.above}, the soil under it by ${q.below}, apart ${q.step} (the soil's own change 7 units deeper: ${q.ref}); hairline: the band's bottom ${q.fringe} warmer (r-b) than the band${q.fringe > FRINGE_MAX ? '  RED' : ''}; straight edge: largest row-to-row jump at the band's bottom ${q.straight} (the soil's own ${q.soilJump})${q.straight > STRAIGHT_MAX ? '  RED' : ''}${Math.abs(q.step) > BAND_MAX ? '  RED' : ''}`);
+    console.log(`lip band ${stage}: ${r.res.length} zooms, band apart over ${BAND_MAX}, hairline over ${FRINGE_MAX} or straight edge over ${STRAIGHT_MAX}: ${bad.length}`);
     red += bad.length;
   }
   console.log(`TOTAL: RED ${red}`);

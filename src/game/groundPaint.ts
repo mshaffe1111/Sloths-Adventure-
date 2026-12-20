@@ -532,6 +532,44 @@ export function despillLip(px: Uint8ClampedArray, w: number, h: number): number 
   }
   return changed;
 }
+/** how many of a lip's rows (of its 160) its band's bottom is faded out over (featherLipBand): ~8 world units, 12-24 px on a phone */
+export const BAND_FEATHER = 12;
+/**
+ * THE BAND'S STRAIGHT BOTTOM (ENG-SOILSEAM, the lead 6:38 PM): every lip strip's moss band ends on one row (80 of 160), so where the
+ * band meets the soil a straight edge ran along every bank. In each column of a lip's pixels (`px`, RGBA, w x h) the band is the longest
+ * run of opaque rows (alpha 250 or more), found as despillLip finds it; its alpha is faded from whole BAND_FEATHER rows above its last
+ * row to nothing just past it (the partly see-through rows under it with it), so the band melts into the soil under it at each column's
+ * own edge. A column whose longest run is a root hanging on below the band, and every row above the fade (the moss and its tufts), keep
+ * their own alpha. Returns the pixels changed.
+ */
+export function featherLipBand(px: Uint8ClampedArray, w: number, h: number, rows = BAND_FEATHER): number {
+  // (the band's bottom row in most columns: a column whose run ends far below it is a root, left as painted)
+  const ends: number[] = new Array(w).fill(-1);
+  for (let x = 0; x < w; x++) {
+    let end = -1, len = 0, run = -1;
+    for (let y = 0; y <= h; y++) {
+      const a = y < h ? px[(y * w + x) * 4 + 3] : 0;
+      if (a >= 250) { if (run < 0) run = y; }
+      else if (run >= 0) { if (y - run > len) { len = y - run; end = y - 1; } run = -1; }
+    }
+    if (len >= 10) ends[x] = end;
+  }
+  const found = ends.filter((e) => e >= 0).sort((a, b) => a - b);
+  if (!found.length) return 0;
+  const typical = found[found.length >> 1];
+  let changed = 0;
+  for (let x = 0; x < w; x++) {
+    const end = ends[x];
+    if (end < 0 || end > typical + 6 || end < rows) continue;
+    // (whole at end - rows, nothing at end + 2: the band's own last rows and the edge rows under it)
+    for (let y = end - rows + 1; y < Math.min(h, end + 4); y++) {
+      const k = Math.max(0, Math.min(1, (end + 2 - y) / (rows + 1)));
+      const i = (y * w + x) * 4 + 3, a = Math.round(px[i] * k);
+      if (a !== px[i]) { px[i] = a; changed++; }
+    }
+  }
+  return changed;
+}
 /** each lip with its fringe recoloured (despillLip), baked once its sheet is in, by `world:x,y`; null where the page could not */
 const cleanLips = new Map<string, HTMLCanvasElement | null>();
 /** the despill's time, memory and pixels changed, per world (TEST, tools: soilseam.cjs reports them) */
@@ -558,6 +596,7 @@ export function lipTile(w: number, l: { x: number; y: number; w: number; h: numb
         x.drawImage(img, l.x, l.y, l.w, l.h, 0, 0, l.w, l.h);
         const d = x.getImageData(0, 0, l.w, l.h);
         changed = despillLip(d.data, l.w, l.h);
+        featherLipBand(d.data, l.w, l.h);
         x.putImageData(d, 0, 0);
         c = cv;
         cleanOrigin.set(cv, { x: l.x, y: l.y });

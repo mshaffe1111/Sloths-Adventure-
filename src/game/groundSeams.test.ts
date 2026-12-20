@@ -7,7 +7,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FILL_INSET, FRINGE_WARM, LIP_MAT, LIP_W, cleanCopyOrigin, despillLip, fillCopies, isCleanCopy, lipShadeRows } from './groundPaint.ts';
+import { BAND_FEATHER, FILL_INSET, FRINGE_WARM, LIP_MAT, LIP_W, cleanCopyOrigin, despillLip, featherLipBand, fillCopies, isCleanCopy, lipShadeRows } from './groundPaint.ts';
 import { FILL_TRIM } from './groundTrimData.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { LIP_UNDER, faceCut, lipUnder, stepDownTo, stepFootLips } from './protoArt.ts';
@@ -548,4 +548,27 @@ test("the lip's keying fringe is found from each column's own alpha edge and rec
   const one = lipOf([0]), oneBefore = Uint8ClampedArray.from(one);
   assert.equal(despillLip(one, W, H), 0, 'a lip with no fringe along most of it: no pixel changed');
   assert.deepEqual(one, oneBefore);
+});
+
+test("the lip band's straight bottom is faded out at each column's own edge, over BAND_FEATHER rows: whole above, nothing past it; a root and the moss keep their alpha (ENG-SOILSEAM: the band's bottom read as a straight line along every bank)", () => {
+  const W = 6, H = 80, top = 10, edge = [44, 45, 44, 46, 45];
+  const px = new Uint8ClampedArray(W * H * 4);
+  const set = (x: number, y: number, a: number) => px.set([66, 96, 103, a], (y * W + x) * 4);
+  // (moss tufts above the band, partly see-through; the band; one edge row under it; column 5 a root running on to row 75)
+  for (let x = 0; x < W; x++) { set(x, top - 2, 101); set(x, top - 1, 180); }
+  for (let x = 0; x < 5; x++) { for (let y = top; y <= edge[x]; y++) set(x, y, 255); set(x, edge[x] + 1, 111); }
+  for (let y = top; y <= 75; y++) set(5, y, 255);
+  const before = Uint8ClampedArray.from(px);
+  const a = (x: number, y: number, d = px) => d[(y * W + x) * 4 + 3];
+  const n = featherLipBand(px, W, H);
+  assert.ok(n > 0, 'the band faded');
+  for (let x = 0; x < 5; x++) {
+    const e = edge[x];
+    assert.equal(a(x, e - BAND_FEATHER), 255, `column ${x}: whole above the fade`);
+    for (let y = e - BAND_FEATHER + 1; y <= e + 1; y++) assert.ok(a(x, y) <= a(x, y - 1), `column ${x}, row ${y}: no step back up`);
+    assert.ok(a(x, e) < 40 && a(x, e + 1) < 20, `column ${x}: nothing left at its edge (${a(x, e)}, ${a(x, e + 1)})`);
+    assert.ok(a(x, e - BAND_FEATHER / 2) > 80 && a(x, e - BAND_FEATHER / 2) < 200, `column ${x}: half way, half (${a(x, e - BAND_FEATHER / 2)})`);
+  }
+  for (let y = 0; y < H; y++) assert.equal(a(5, y), a(5, y, before), `the root, row ${y}: its own alpha`);
+  for (let x = 0; x < W; x++) for (const y of [top - 2, top - 1, top]) assert.equal(a(x, y), a(x, y, before), `the moss (${x}, ${y}): its own alpha`);
 });
