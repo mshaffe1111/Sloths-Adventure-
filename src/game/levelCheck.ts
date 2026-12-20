@@ -878,7 +878,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
    * reached by a leap off vine 21 through wall 81 and by drops through the ring's ledges). Only where a wall stands near: with none, the
    * reach links stand as they were. Every reach counted generously (no margin, every move the stage allows).
    */
-  let air: AirWorld = { walls: [], lids: [], half: BODY_HALF, height: BODY_H, lo: 0, hi: 0 };
+  let air: AirWorld = { walls: [], lids: [], half: BODY_HALF, height: BODY_H, land: LAND_HALF + 7, lo: 0, hi: 0 };
   const airRise = () => maxRise() + 26;
   const reachMemo = new Map<string, number>();
   const reachOf = (kind: 'ledge' | 'climb', dy: number): number => {
@@ -956,7 +956,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     blocks = plats.filter((p) => p.type === 'solid' && p.height >= 50 && !p.broken && !p.push);
     // (the air between a take-off and a landing, airPath.ts: the walls as above, and every solid piece that stands where it is as a lid)
     floods.clear();
-    air = { walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, lo: stripLo, hi: stripHi };
+    air = { walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: LAND_HALF + 7, lo: stripLo, hi: stripHi };
 
     // 1. jumps between platforms (only compare neighbours within a plausible horizontal window)
     // To the right the window is 460 px. To the left a platform can only be reached if the gap is within the furthest any jump

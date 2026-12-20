@@ -25,8 +25,9 @@ export interface AirWorld {
   walls: readonly Platform[];
   /** pieces that stand where they are and hold him when he falls onto their tops (solid ones of any height) */
   lids: readonly Platform[];
-  /** his body's half width and height */
+  /** his body's half width and height, and how far past a piece's end his middle may be and still land on it */
   half: number;
+  land: number;
   height: number;
   /** the strip he is kept inside */
   lo: number;
@@ -116,7 +117,8 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
   return (p: Platform): boolean => {
     const k = rowOf.get(p.y);
     if (k === undefined) return false;
-    const x0 = p.x, x1 = p.x + p.width;
+    // (he lands on it with any of his body over it, and a foot that misses its edge by a little lands too: engine.ts, LAND_HALF)
+    const x0 = p.x - world.land, x1 = p.x + p.width + world.land;
     if (comes[k].some(([a, b]) => a < x1 && b > x0)) return true;
     return free[k].some((s, i) => reached[k][i] && s[0] < x1 && s[1] > x0);
   };
