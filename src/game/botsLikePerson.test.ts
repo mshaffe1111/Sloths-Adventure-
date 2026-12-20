@@ -8,6 +8,7 @@
  *      to the way, never jumping back off it toward the lip he was thrown from (followVine).
  *   4. a crumble: he never stands a beat on one (the pad pause, padPause), as on 4-9's crumbling ledge at a vine's top.
  *   5. a horn lookout's veils (4-8's floor V): in a veil he waits at its far side, and he holds the stick across a dash (hidePlan, rhythm).
+ *   6. crumbling stepping stones (4-9's ring 2), told of the leaf: he lets the leaf go over the stone he lands on (leafDrop).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -180,3 +181,33 @@ test('a horn lookout\'s veils spread as 4-8\'s floor V: every bot waits at a vei
     delete DIRECT_LEVELS[id];
   }
 });
+
+/**
+ * 4-9 ring 2's crumbling stepping stones, as laid on Easy (130 px stones, 120 px gaps, 270 px over the zone's floor), told of the leaf.
+ * Hopping off the ledge, the leaf opened as he fell (overDeep: the zone under the gap) and was kept to the ground, so he floated on past
+ * the stone into the zone (kid Easy 7, x 10,162 at 11 px over its top, past its end at 10,150), three times, rescued. DIRECT-49's scripted
+ * thumb (logs/runC-thumb.txt: hold right, jump at each edge) crosses them. A person lets go over the stone he lands on.
+ */
+for (const [name, who] of WHO) {
+  test(`${name}: told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one`, () => {
+    for (const seed of [1, 2, 3]) {
+      const stones = [0, 1, 2, 3].map((i) => ({ ...block(10 + i, 1150 + i * 250, Y, 130), type: 'fragile' }) as Platform);
+      const route = Array.from({ length: 200 }, (_, i) => ({ x: 100 + i * 24, y: Y }));
+      const r = new FirstTimerRun('1-1', seed, who, { route, cap: 14, rescueAfter: 1000 });
+      r.sim.bare([block(1, 0, Y, 1030), ...stones, block(2, 2270, Y, 2600), block(3, 0, Y + 270, 5000, 300)]);
+      (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+      (r as unknown as { learned: Set<string> }).learned.add('glide');
+      r.sim.stand(600, Y);
+      r.prog.relocate(r.sim.p);
+      let fell = false;
+      const frame = r.sim.frame.bind(r.sim);
+      r.sim.frame = (pad) => {
+        frame(pad);
+        if (r.sim.p.grounded && r.sim.p.y > Y + 100) fell = true;
+      };
+      r.play();
+      assert.ok(!fell, `seed ${seed}: fell into the zone (now x ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)})`);
+      assert.ok(r.sim.p.x > 2400, `seed ${seed}: never across (x ${Math.round(r.sim.p.x)})`);
+    }
+  });
+}

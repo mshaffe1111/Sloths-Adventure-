@@ -4560,6 +4560,11 @@ export class FirstTimerRun {
         j.hold = age + (j.hold2 !== undefined && !j.bounced ? j.hold2 : h2);
       }
       if (this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && ((p.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || this.leafOpen() || this.overDeep())) out.jump = this.leafWant = true;
+      // (the jump's own hold over, the leaf is let go over the floor he means to land on: a short drop under him (not overDeep) on the
+      //  way on (fallsOntoWay). Kept open to the ground, it floated him on over 4-9 ring 2's 130 px crumbling stones at a run (kid Easy 7:
+      //  x 10,162 still 11 px over the first stone's top past its end at 10,150) into the zone, three times, rescued. A person hopping
+      //  stones lets go over the stone; DIRECT-49's scripted thumb (runC-thumb.txt: hold right, jump at each edge) crosses them. ENG-BOTS1 job 6)
+      if (this.leafWant && age >= j.hold && this.leafDrop()) out.jump = this.leafWant = false;
       return out;
     }
 
@@ -8601,6 +8606,11 @@ export class FirstTimerRun {
     let below = Infinity;
     for (const q of this.sim.platforms) if (!q.broken && q.x <= p.x && q.x + q.width >= p.x && q.y >= p.y - 1) below = Math.min(below, q.y - p.y);
     return below >= LEAF_DEEP;
+  }
+
+  /** over the floor he means to land on (job 6): no deep drop under him, and that floor carries his way on */
+  private leafDrop(): boolean {
+    return !this.overDeep() && this.fallsOntoWay();
   }
 
   /** a plain fall from here lands him on his way on (SKILLS.leafStepOff): the nearest floor under him, and the route's next points (within
