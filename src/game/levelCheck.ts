@@ -22,7 +22,7 @@ import { lineHop } from './lineReach.ts';
 import type { Rope } from './types.ts';
 import type { Zone } from './zones.ts';
 import { maxRise } from './protoCheck.ts';
-import { airFrom, airWorld, roomOn, wallIn, type AirWorld } from './airPath.ts';
+import { airFrom, airWorld, FloodCache, roomOn, wallIn, type AirWorld } from './airPath.ts';
 import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
@@ -578,21 +578,57 @@ class AirReachMemo {
     if (i >= 0 && i < 65536) this.vals[i] = v; else this.far.set(d, v);
   }
 }
-/** the air test's reach by height, by the moves it reads (validateStageOn reachOf), the most recently used last. ENG-AIRFAST2: bounded
- *  (the lead, 12-20 4:07 PM): at most AIR_REACH_KEEP move sets are kept (1 MB each), the least recently used dropped first; a dropped one
- *  is filled again from the reach tables when asked, the same numbers. A stage's own arcs are not in the key (they were, and every
- *  stage's arcs kept another 1 MB for the session): they are put on at the lookup */
-const AIR_REACH = new Map<string, { ledge: AirReachMemo; climb: AirReachMemo }>();
+/**
+ * The air test's reach by height and its floods, by the moves it reads (validateStageOn), the most recently used last. ENG-AIRFAST2:
+ * bounded (the lead, 12-20 4:07 PM): at most AIR_REACH_KEEP move sets are kept (1 MB of reach each, and at most AIR_FLOODS_KEEP floods),
+ * the least recently used dropped first; a dropped one is filled again when asked, the same numbers. A stage's own arcs are not in the
+ * key (they were, and every stage's arcs kept another 1 MB for the session): they are put on at the lookup.
+ */
+interface AirReachSet {
+  ledge: AirReachMemo;
+  climb: AirReachMemo;
+  allowDouble: boolean;
+  hold: number;
+  allowGlide: boolean;
+  /** the floods asked of this move set (airPath.ts FloodCache: by everything a flood reads, its reach by kind and arcs) */
+  floods: FloodCache;
+}
+const AIR_REACH = new Map<string, AirReachSet>();
 export const AIR_REACH_KEEP = 4;
-/** how many move sets the air test's reach memo holds now, and its typed arrays' bytes (levelCheckAirReach.test.ts) */
-export const airReachHeld = (): { keys: number; bytes: number } => ({ keys: AIR_REACH.size, bytes: AIR_REACH.size * 2 * AIR_REACH_SIZE * 8 });
-function airReachFor(key: string): { ledge: AirReachMemo; climb: AirReachMemo } {
+export const AIR_FLOODS_KEEP = 256;
+/** how many move sets the air test holds now, their reach arrays' bytes and their floods (levelCheckAirReach.test.ts) */
+export const airReachHeld = (): { keys: number; bytes: number; floods: number } => {
+  let floods = 0;
+  for (const e of AIR_REACH.values()) floods += e.floods.size;
+  return { keys: AIR_REACH.size, bytes: AIR_REACH.size * 2 * AIR_REACH_SIZE * 8, floods };
+};
+function airReachFor(allowDouble: boolean, hold: number, allowGlide: boolean): AirReachSet {
+  const key = `${allowDouble}|${hold}|${allowGlide}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
   let m = AIR_REACH.get(key);
   if (m) { AIR_REACH.delete(key); AIR_REACH.set(key, m); return m; }
   while (AIR_REACH.size >= AIR_REACH_KEEP) AIR_REACH.delete(AIR_REACH.keys().next().value as string);
-  AIR_REACH.set(key, (m = { ledge: new AirReachMemo(), climb: new AirReachMemo() }));
+  AIR_REACH.set(key, (m = { ledge: new AirReachMemo(), climb: new AirReachMemo(), allowDouble, hold, allowGlide, floods: new FloodCache(AIR_FLOODS_KEEP) }));
   return m;
 }
+/** the air test's reach at a height (the furthest any move the set allows carries him there, +8; -1 none): a function of the set, the
+ *  kind and the arcs only (a kept flood calls it after its check) */
+function airReach(e: AirReachSet, kind: 'ledge' | 'climb', arcGap: number, dy: number): number {
+  const d = Math.round(dy);
+  const memo = e[kind];
+  let r = memo.get(d);
+  if (r === undefined) {
+    r = Math.max(reachJump(d, false), e.allowDouble ? reachJump(d, true) : -1);
+    if (e.hold) r = Math.max(r, reachJumpHeld(d, false, e.hold), e.allowDouble ? reachJumpHeld(d, true, e.hold) : -1);
+    if (e.allowGlide) r = Math.max(r, reachGlide(d, false), reachGlide(d, true));
+    if (kind === 'climb') r = Math.max(r, reachMin(d, PHYS.treeHopV, 240, true), reachMin(d, PHYS.treeLeapV, 330, true));
+    memo.set(d, r);
+  }
+  // (the stage's arcs, put on at the lookup: the same max, then the same +8)
+  if (d <= 20 && arcGap > r) r = arcGap;
+  return r >= 0 ? r + 8 : r;
+}
+/** airReach as a flood's reach (made here, outside any check, so a kept flood holds nothing of the check that made it) */
+const airReachFn = (e: AirReachSet, kind: 'ledge' | 'climb', arcGap: number) => (dy: number): number => airReach(e, kind, arcGap, dy);
 const BODY_HALF = 16;
 const BODY_H = 48;
 let headRise = 0;
@@ -917,26 +953,11 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
    */
   let air: AirWorld = airWorld({ walls: [], lids: [], half: BODY_HALF, height: BODY_H, land: AIR_LAND, lo: 0, hi: 0 }, []);
   const airRise = () => maxRise() + 26;
-  // (the reach by height, kept across checks: it reads only the moves this stage allows and the jump's numbers, all in the key, and the
-  // reach tables under it never change once filled (physics.ts reachTable). ENG-AIRFAST: one memo a check refilled ~180 heights each)
-  // (the stage's arcs are put on at the lookup, not kept in the memo: the same max, then the same +8)
-  const reachKey = `${allowDouble}|${opts.hold || 0}|${allowGlide}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
-  const reachMemoOf = airReachFor(reachKey);
+  // (the reach by height and the floods, kept across checks by the moves this stage allows (airReachFor): the reach tables under them
+  // never change once filled (physics.ts reachTable). ENG-AIRFAST: one memo a check refilled ~180 heights each)
+  const airSet = airReachFor(allowDouble, opts.hold || 0, allowGlide);
   const airArcGap = opts.arcs ? Math.max(opts.arcs.single.gap, opts.arcs.double.gap) : -Infinity;
-  const reachOf = (kind: 'ledge' | 'climb', dy: number): number => {
-    const d = Math.round(dy);
-    const reachMemo = reachMemoOf[kind];
-    let r = reachMemo.get(d);
-    if (r === undefined) {
-      r = Math.max(reachJump(d, false), allowDouble ? reachJump(d, true) : -1);
-      if (opts.hold) r = Math.max(r, reachJumpHeld(d, false, opts.hold), allowDouble ? reachJumpHeld(d, true, opts.hold) : -1);
-      if (allowGlide) r = Math.max(r, reachGlide(d, false), reachGlide(d, true));
-      if (kind === 'climb') r = Math.max(r, reachMin(d, PHYS.treeHopV, 240, true), reachMin(d, PHYS.treeLeapV, 330, true));
-      reachMemo.set(d, r);
-    }
-    if (d <= 20 && airArcGap > r) r = airArcGap;
-    return r >= 0 ? r + 8 : r;
-  };
+  const airReachBy = { ledge: airReachFn(airSet, 'ledge', airArcGap), climb: airReachFn(airSet, 'climb', airArcGap) };
   const wallNear = (x0: number, x1: number, y0: number, y1: number) => wallIn(air, x0, x1, y0, y1);
   /** one flood a take-off, as deep as asked so far (a deeper landing floods it again, deeper); cleared when a walk starts */
   const floods = new Map<Platform | Vine, { bottom: number; lands: (p: Platform) => boolean }>();
@@ -944,7 +965,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     let f = floods.get(key);
     if (!f || f.bottom < b.y) {
       const bottom = Math.max(b.y, f ? f.bottom + 2 * (f.bottom - from.y0) : from.y1 + 600);
-      f = { bottom, lands: airFrom(from, air, airRise(), (dy) => reachOf(kind, dy), bottom, plats) };
+      f = { bottom, lands: airFrom(from, air, airRise(), airReachBy[kind], bottom, plats, { floods: airSet.floods, reachId: `${kind}|${airArcGap}` }) };
       floods.set(key, f);
     }
     return f.lands(b);

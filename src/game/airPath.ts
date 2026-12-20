@@ -99,7 +99,6 @@ export class Near<T extends { x: number; width: number }> {
 const CELL = 256;
 /** scratch lists (a flood's setup never runs inside another's) */
 const IDX: number[] = [], TOPS: number[] = [], CUT_A: number[] = [], CUT_B: number[] = [];
-let TOPS_SORT = new Float64Array(256);
 
 /** is any wall's body inside the box x0..x1, y0..y1 (open)? (every wall asked, or only those near by x: the same answer) */
 export function wallIn(world: AirWorld, x0: number, x1: number, y0: number, y1: number): boolean {
@@ -122,54 +121,106 @@ export type ReachAt = (dy: number) => number;
  * he can be at each height), flooded once down to `bottom`: the answer for a piece is whether he can come onto its top from the air (or
  * along its own height). A piece whose top is under `bottom` is not answered (false); ask again with a deeper bottom.
  */
-export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: ReachAt, bottom: number, pieces: readonly Platform[]): (p: Platform) => boolean {
+export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: ReachAt, bottom: number, pieces: readonly Platform[],
+  cache?: { floods: FloodCache; reachId: string }): (p: Platform) => boolean {
   bottom = Math.max(bottom, from.y1);
   const far = Math.max(reach(0), reach(from.y0 - bottom), 0);
   const X0 = Math.max(world.lo, from.x0 - far);
   const X1 = Math.min(world.hi, from.x1 + far);
   if (X1 <= X0) return () => false;
   const top = from.y0 - rise;
-  // ENG-AIRFAST2: the flood is made only when a landing needs it. A landing on a take-off row (its top at the take-off's y0 or y1) is
-  // proved first by that row's start spans alone (startLands): exactly what a new flood holds there before its first step, so a yes from
-  // them is the flood's own first answer; anything else is asked of the flood, made then, with the same window, top and bottom
-  let flood: Flood | null = null;
-  return (p) => {
-    if (!flood && startLands(from, world, top, bottom, X0, X1, reach, p)) return true;
-    return (flood ??= new Flood(from, world, top, bottom, X0, X1, reach, pieces)).lands(p);
-  };
+  const g = gather(from, world, top, bottom, X0, X1, pieces);
+  if (!cache) {
+    const flood = new Flood(from, world.half, world.height, world.land, top, bottom, X0, X1, reach, g.walls, g.lids, g.tops);
+    return (p) => flood.lands(p);
+  }
+  // ENG-AIRFAST2: the same flood is asked again by the next check (1-1's Easy load floods 1,088 times, 136 of them different): one is
+  // kept by everything it reads, so a check asks the one already flooded (a flood answers the same whatever was asked of it before)
+  const key = floodKey(cache.reachId, from, world, top, bottom, X0, X1, g);
+  let flood = cache.floods.take(key);
+  if (!flood) {
+    // (its walls and lids copied: a kept flood reads them after this check, and a later check may move a piece)
+    const copy = (c: Platform) => ({ x: c.x, y: c.y, width: c.width, height: c.height }) as Platform;
+    flood = new Flood({ x0: from.x0, x1: from.x1, y0: from.y0, y1: from.y1 }, world.half, world.height, world.land, top, bottom, X0, X1, reach,
+      g.walls.map(copy), g.lids.map(copy), g.tops);
+    cache.floods.put(key, flood);
+  }
+  const f = flood;
+  return (p) => f.lands(p);
 }
 
 /**
- * Does a take-off row prove this landing before any flood step (airFrom)? Only a landing whose top is the take-off's y0 or y1 (rows a flood
- * always has, Flood's tops). That row's spans are Flood.spans' own: the window at its reach (max(reach(y0 - y), 0) on a take-off row),
- * less every wall Flood keeps (the same test, in the same order) that stands beside him at that height (Flood's wallLo..wallHi run is
- * where blockBeside holds: it holds on one run of heights). The start spans are those that hold the take-off's x; the flood's lands()
- * says yes before stepping when one of them meets the landing's x. No: the flood is asked.
+ * Floods kept by everything a flood reads (airFrom's `cache`): the take-off, the window, top and bottom, his body, the walls and lids it
+ * keeps (each one's place and size, in order), every top in its strip, and the reach (`reachId`, which the owner keeps to one reach
+ * function per id). At most `keep`, the least recently asked dropped first.
  */
-function startLands(from: AirStart, world: AirWorld, top: number, bottom: number, X0: number, X1: number, reach: ReachAt, p: Platform): boolean {
-  const y = p.y;
-  if (!(y === from.y0 || y === from.y1) || !(y >= top && y <= bottom)) return false;
-  const r = Math.max(reach(from.y0 - y), 0);
-  const a = Math.max(X0, from.x0 - r), b = Math.min(X1, from.x1 + r);
-  if (!(b > a)) return false;
-  const half = world.half, height = world.height, climb = from.y1 > from.y0;
-  let cur = CUT_A, next = CUT_B;
-  cur.length = 0;
-  cur.push(a, b);
-  const near = world.near;
+export class FloodCache {
+  private readonly m = new Map<string, Flood>();
+  constructor(readonly keep: number) {}
+  get size(): number { return this.m.size; }
+  /** @internal */
+  take(key: string): Flood | undefined {
+    const f = this.m.get(key);
+    if (f) { this.m.delete(key); this.m.set(key, f); }
+    return f;
+  }
+  /** @internal */
+  put(key: string, f: Flood): void {
+    while (this.m.size >= this.keep) this.m.delete(this.m.keys().next().value as string);
+    this.m.set(key, f);
+  }
+}
+
+/** everything a flood reads, as one string (FloodCache): numbers print exactly (the shortest form that reads back the same double) */
+function floodKey(reachId: string, from: AirStart, world: AirWorld, top: number, bottom: number, X0: number, X1: number, g: Gathered): string {
+  let k = `${reachId}|${from.x0},${from.x1},${from.y0},${from.y1}|${world.half},${world.height},${world.land}|${top},${bottom},${X0},${X1}|`;
+  for (const c of g.walls) k += `${c.x},${c.y},${c.width},${c.height};`;
+  k += '|';
+  for (const c of g.lids) k += `${c.x},${c.y},${c.width};`;
+  k += '|';
+  for (let q = 0; q < g.tops.length; q++) k += `${g.tops[q]};`;
+  return k;
+}
+
+interface Gathered { walls: Platform[]; lids: Platform[]; tops: Float64Array }
+/**
+ * What a flood is made of: the walls in its strip (with his body beside them), the lids in it, and every top that matters there (the
+ * take-off's, each piece's, each lid's and wall's), sorted. Only what lies in the strip is looked at: each is then tested exactly as
+ * before, so the lists are the same, in the same order.
+ */
+function gather(from: AirStart, world: AirWorld, top: number, bottom: number, X0: number, X1: number, pieces: readonly Platform[]): Gathered {
+  const near = world.near, half = world.half, height = world.height;
+  // (a climb's own body already inside a wall is no wall to him: the engine stops him only coming at a face from outside it, engine.ts
+  // fromLeft / fromRight, so he leaves a vine on a trunk at any height)
+  const climb = from.y1 > from.y0;
+  const walls: Platform[] = [];
   const wIdx = near && near.walls.items === world.walls ? near.walls.near(X0 - half - 1, X1 + half + 1, IDX, true) : null;
   for (let q = 0, m = wIdx ? wIdx.length : world.walls.length; q < m; q++) {
     const c = world.walls[wIdx ? wIdx[q] : q];
-    if (!(c.x < X1 + half && c.x + c.width > X0 - half && c.y < bottom && c.y + c.height > top - height
-      && !(climb && c.x < from.x1 && c.x + c.width > from.x0 && c.y < from.y1 && c.y + c.height > from.y0 - height))) continue;
-    if (!(y > c.y && blockBeside(y, height, c))) continue;
-    cutFlat(cur, c.x - half, c.x + c.width + half, next);
-    const t = cur; cur = next; next = t;
-    if (!cur.length) return false;
+    if (c.x < X1 + half && c.x + c.width > X0 - half && c.y < bottom && c.y + c.height > top - height
+      && !(climb && c.x < from.x1 && c.x + c.width > from.x0 && c.y < from.y1 && c.y + c.height > from.y0 - height)) walls.push(c);
   }
-  const x0 = p.x - world.land, x1 = p.x + p.width + world.land;
-  for (let q = 0; q < cur.length; q += 2) if (cur[q] < from.x1 && cur[q + 1] > from.x0 && cur[q] < x1 && cur[q + 1] > x0) return true;
-  return false;
+  const lids: Platform[] = [];
+  const lIdx = near && near.lids.items === world.lids ? near.lids.near(X0 - 1, X1 + 1, IDX, true) : null;
+  for (let q = 0, m = lIdx ? lIdx.length : world.lids.length; q < m; q++) {
+    const p = world.lids[lIdx ? lIdx[q] : q];
+    if (p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom) lids.push(p);
+  }
+  const tops = TOPS;
+  tops.length = 0;
+  if (from.y0 >= top && from.y0 <= bottom) tops.push(from.y0);
+  if (from.y1 >= top && from.y1 <= bottom) tops.push(from.y1);
+  const pIdx = near && near.pieces.items === pieces ? near.pieces.near(X0 - 1, X1 + 1, IDX, false) : null;
+  for (let q = 0, m = pIdx ? pIdx.length : pieces.length; q < m; q++) {
+    const p = pieces[pIdx ? pIdx[q] : q];
+    if (p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom) tops.push(p.y);
+  }
+  for (const p of lids) tops.push(p.y);
+  for (const c of walls) if (c.y >= top && c.y <= bottom) tops.push(c.y);
+  // (sorted as numbers natively: every top is a number in top..bottom, none NaN)
+  const sorted = new Float64Array(tops.length);
+  for (let q = 0; q < tops.length; q++) sorted[q] = tops[q];
+  return { walls, lids, tops: sorted.sort() };
 }
 
 /**
@@ -180,7 +231,7 @@ function startLands(from: AirStart, world: AirWorld, top: number, bottom: number
  * also reaches, and no only once it has been everywhere.
  */
 class Flood {
-  private readonly walls: Platform[] = [];
+  private readonly walls: Platform[];
   private readonly rows: number[] = [];
   private readonly n: number;
   /** the rows each wall stands beside: wallLo[w] .. wallHi[w] - 1; each row's lids (those whose top is its height), in the lids' order */
@@ -204,44 +255,13 @@ class Flood {
   private askX1 = 0;
   private landed = false;
 
-  constructor(private readonly from: AirStart, private readonly world: AirWorld, top: number, bottom: number, private readonly X0: number,
-    private readonly X1: number, private readonly reach: ReachAt, pieces: readonly Platform[]) {
-    const near = world.near, half = world.half, height = world.height;
-    // (only what lies in the strip is looked at: each is then tested exactly as before, so the lists are the same, in the same order)
-    // (a climb's own body already inside a wall is no wall to him: the engine stops him only coming at a face from outside it, engine.ts
-    // fromLeft / fromRight, so he leaves a vine on a trunk at any height)
-    const climb = from.y1 > from.y0;
-    const walls = this.walls;
-    const wIdx = near && near.walls.items === world.walls ? near.walls.near(X0 - half - 1, X1 + half + 1, IDX, true) : null;
-    for (let q = 0, m = wIdx ? wIdx.length : world.walls.length; q < m; q++) {
-      const c = world.walls[wIdx ? wIdx[q] : q];
-      if (c.x < X1 + half && c.x + c.width > X0 - half && c.y < bottom && c.y + c.height > top - height
-        && !(climb && c.x < from.x1 && c.x + c.width > from.x0 && c.y < from.y1 && c.y + c.height > from.y0 - height)) walls.push(c);
-    }
-    const lids: Platform[] = [];
-    const lIdx = near && near.lids.items === world.lids ? near.lids.near(X0 - 1, X1 + 1, IDX, true) : null;
-    for (let q = 0, m = lIdx ? lIdx.length : world.lids.length; q < m; q++) {
-      const p = world.lids[lIdx ? lIdx[q] : q];
-      if (p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom) lids.push(p);
-    }
-    // the rows: a step apart, and every top that matters exactly (the take-off's, each piece's, each lid's and wall's), from top to
-    // bottom, each height once (the tops sorted on their own, merged into the steps, which come in order)
-    const tops = TOPS;
-    tops.length = 0;
-    if (from.y0 >= top && from.y0 <= bottom) tops.push(from.y0);
-    if (from.y1 >= top && from.y1 <= bottom) tops.push(from.y1);
-    const pIdx = near && near.pieces.items === pieces ? near.pieces.near(X0 - 1, X1 + 1, IDX, false) : null;
-    for (let q = 0, m = pIdx ? pIdx.length : pieces.length; q < m; q++) {
-      const p = pieces[pIdx ? pIdx[q] : q];
-      if (p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom) tops.push(p.y);
-    }
-    for (const p of lids) tops.push(p.y);
-    for (const c of walls) if (c.y >= top && c.y <= bottom) tops.push(c.y);
-    // (sorted as numbers natively: every top is a number in top..bottom, none NaN)
-    const m = tops.length;
-    if (TOPS_SORT.length < m) TOPS_SORT = new Float64Array(Math.max(m, 2 * TOPS_SORT.length));
-    for (let q = 0; q < m; q++) TOPS_SORT[q] = tops[q];
-    const sorted = TOPS_SORT.subarray(0, m).sort();
+  constructor(private readonly from: AirStart, private readonly half: number, private readonly height: number, private readonly land: number,
+    top: number, bottom: number, private readonly X0: number, private readonly X1: number, private readonly reach: ReachAt,
+    walls: Platform[], lids: readonly Platform[], sorted: Float64Array) {
+    this.walls = walls;
+    // the rows: a step apart, and every top that matters exactly (gather: sorted), from top to bottom, each height once (the tops merged
+    // into the steps, which come in order)
+    const m = sorted.length;
     const rows = this.rows;
     let j = 0, last = NaN;
     for (let y = top; y < bottom; y += ROW) {
@@ -307,7 +327,7 @@ class Flood {
     let cur = CUT_A, next = CUT_B;
     cur.length = 0;
     cur.push(a, b);
-    const half = this.world.half;
+    const half = this.half;
     for (; w < walls.length; w++) {
       if (!(k >= wallLo[w] && k < wallHi[w])) continue;
       const c = walls[w];
@@ -374,7 +394,7 @@ class Flood {
     const k = this.rowAt(p.y);
     if (k < 0) return false;
     // (he lands on it with any of his body over it, and a foot that misses its edge by a little lands too: engine.ts, LAND_HALF)
-    const x0 = p.x - this.world.land, x1 = p.x + p.width + this.world.land;
+    const x0 = p.x - this.land, x1 = p.x + p.width + this.land;
     // what the flood has found so far proves a landing (it only grows); if not, the flood goes on until it does or has been everywhere
     const c = this.comes[k];
     if (c) for (let q = 0; q < c.length; q += 2) if (c[q] < x1 && c[q + 1] > x0) return true;
