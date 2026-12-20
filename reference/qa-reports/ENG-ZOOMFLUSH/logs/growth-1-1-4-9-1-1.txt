@@ -1,0 +1,19 @@
+one page, 1-1 -> 4-9 -> 1-1 switched in place (window.__play), 10 s each, sideways; base 590cd46b7 (5181) then head 147af56ec (5182), 5:46 PM ET (the lock ran beside it: memory only)
+-- base
+GROWTH 915x412 1-1: renderer private footprint 635 MB, malloc 414, discardable 523, canvas 107 | clip sheet fetches 0 (0 sheets, most fetches of one 0), hud-atlas requests 0
+GROWTH 915x412 then 4-9: renderer private footprint 629 MB, malloc 478, discardable 540, canvas 125 | clip sheet fetches 0 (0 sheets, most fetches of one 0), hud-atlas requests 0
+GROWTH 915x412 then 1-1 again: renderer private footprint 589 MB, malloc 411, discardable 526, canvas 149 | clip sheet fetches 0 (0 sheets, most fetches of one 0), hud-atlas requests 0
+-- head
+GROWTH 915x412 1-1: renderer private footprint 718 MB, malloc 529, discardable 537, canvas 116 | clip sheet fetches 0 (0 sheets, most fetches of one 0), hud-atlas requests 0
+GROWTH 915x412 then 4-9: renderer private footprint 744 MB, malloc 608, discardable 510, canvas 135 | clip sheet fetches 0 (0 sheets, most fetches of one 0), hud-atlas requests 0
+GROWTH 915x412 then 1-1 again: renderer private footprint 761 MB, malloc 530, discardable 525, canvas 154 | clip sheet fetches 0 (0 sheets, most fetches of one 0), hud-atlas requests 0
+
+AGAIN with the resource-timing buffer raised (the first pass's fetch counts were 0: the buffer was full), 5:48 PM ET
+-- base
+GROWTH 915x412 1-1: renderer private footprint 640 MB, malloc 419, partition_alloc 298, discardable 530, canvas 109 | clip sheet fetches 36 (18 sheets, most fetches of one 2), hud-atlas requests 1
+GROWTH 915x412 then 4-9: renderer private footprint 650 MB, malloc 498, partition_alloc 318, discardable 538, canvas 122 | clip sheet fetches 36 (18 sheets, most fetches of one 2), hud-atlas requests 1
+GROWTH 915x412 then 1-1 again: renderer private footprint 655 MB, malloc 404, partition_alloc 348, discardable 529, canvas 142 | clip sheet fetches 36 (18 sheets, most fetches of one 2), hud-atlas requests 1
+-- head
+GROWTH 915x412 1-1: renderer private footprint 735 MB, malloc 531, partition_alloc 292, discardable 538, canvas 112 | clip sheet fetches 36 (18 sheets, most fetches of one 2), hud-atlas requests 3
+GROWTH 915x412 then 4-9: renderer private footprint 751 MB, malloc 609, partition_alloc 312, discardable 534, canvas 131 | clip sheet fetches 36 (18 sheets, most fetches of one 2), hud-atlas requests 3
+GROWTH 915x412 then 1-1 again: renderer private footprint 700 MB, malloc 521, partition_alloc 308, discardable 528, canvas 155 | clip sheet fetches 36 (18 sheets, most fetches of one 2), hud-atlas requests 3
