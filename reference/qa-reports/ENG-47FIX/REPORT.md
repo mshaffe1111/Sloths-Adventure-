@@ -1,14 +1,14 @@
 # ENG-47FIX report: four engine faults that held 4-7 back (with the lead's rulings of 2:52, 3:10, 3:38, 3:41 and 3:57 PM)
 
-**STATE:** final code head **d0635dab3** on t-eng-47fix (base edbc43824; no level data touched). Jobs 1, 2 and 4 and item 3 are built
-as the lead ruled; job 3 needed no engine change. The bar on d0635dab3 is the table under "Bar".
+**STATE: DONE.** Final head **f9fca5185** (code head **63223ee9e** + item 5's allow-list line) on t-eng-47fix (base edbc43824; no level data touched). Jobs 1, 2 and 4 and item 3 are built
+as the lead ruled; job 3 needed no engine change. Item 5 (artUse) is done. The bar is the table under "Bar".
 **NEXT STEP (exact):** the lead reads the bar, the stills (stills/STRIP-*-d0635dab3*, stills/1-1/) and the base-vs-head goal table.
 
 Times are Eastern, pasted from `date`. Started 2:38 PM. Checkpoints: 1 at 2:49, 2 at 3:06, 3 at 3:54. A premature DONE went at 3:36,
 before I had read the lead's 2:52 / 3:10 / 3:23 messages: my miss (I had not read my queue). Frame numbers and page timings come from
 a software renderer (headless Chromium in a cloud container), not a phone.
 
-## What changed (on d0635dab3)
+## What changed (on 63223ee9e / f9fca5185)
 - **Job 1 (accepted 3:57)** `src/game/vinePair.ts` `wayDownTrunk(v, platforms, travel)`. A trunk is a WAY DOWN only where (a) its top
   is a floor (the old test, kept as `floorTopTrunk` for the dark's light, so nothing drawn changes), (b) a floor lies within 120 px
   under its foot, and (c) that floor reaches further along the stage's travel than the floor at its top. On a way down this is always
@@ -30,6 +30,14 @@ a software renderer (headless Chromium in a cloud container), not a phone.
   shows once, whole. A card queued behind a level line already up is dropped by ruling 2, as before (dotGuide (B)). The guard: a held
   wayside card never starts within the goal lesson's ask distance of the door (TickEnv.`nearGoal`, `lessons.ts` goalNear). On every
   traced run the guard dropped nothing: way.4-7 started each time (below).
+- **One more (found on the page at 4:19, after the guard)** `dotGuide.ts` push: on d0635dab3 way.4-7 showed TWICE in one adult N upright
+  run. It started at 74.3 s x 29,381 (held for the teach), was up 4.2 s, was cut by the climb tip at 31,576 (a first-time lesson, not a
+  hazard), and came again at 34,526. Now a wayside card with no place of its own, on screen and cut by anything but a first-time hazard
+  lesson, comes back only within LATE.px of where that showing landed (`Waiting.nearX`). Toy waysideOnce 7: RED on d0635dab3, GREEN on
+  63223ee9e (toy-wayside-d0635dab3.txt).
+- **Item 5 (the lead 4:07)** `src/game/artUse.allow.json`: `w4PropsData.ts#ledgeA` taken off (4-7 draws it; the list only shrinks).
+  artUse.test RED on edbc43824 and on 63223ee9e (both name 'w4PropsData.ts#ledgeA'), `# pass 1 # fail 0` after
+  (logs/artUse-base-edbc43824.txt, artUse-63223ee9e-before.txt, artUse-after.txt).
 - **Tests.**
   - `src/game/wayDownGoal.test.ts`, 7 tests: jobs 1-3 and the distance ask.
   - `src/game/waysideOnce.test.ts`, 6 tests: job 4, item 3, the guard, 3 pins.
@@ -66,21 +74,22 @@ Each run: the kid, a fresh save per stage, seed 1, the engine's own lessons and 
 - **1-1 on the real page** (566840579, adult N, page/page-566840579-1-1-*): the card is on screen upright from 36.5 s (x 31,374) to the
   reach at 38.57 s, and sideways from 43.5 s to 45.47 s. Whole in both shapes. Stills: stills/1-1/head566840579-ask-{1,2}-*.jpg.
 
-## Bar (d0635dab3 unless named)
+## Bar (63223ee9e unless named; f9fca5185 adds only the allow-list line)
 | Item | Result | Log |
 |---|---|---|
-| Toys, base edbc43824 | wayDownGoal RED 6/7 (job 3's GREEN: the engine was right); waysideOnce RED 2/5 (job 4 + item 3; the 3 pins green) | toyfinal-*-base-edbc43824.txt |
-| Toys, head | wayDownGoal 7/7, waysideOnce 6/6 (also in the test files row) | logs/tests-d0635dab3/ |
-| 4-7 page trace, adult N upright (shrine tail) | SHRINE, 0 hits/lives/rescues; **no climb-down line**; **way.4-7 once**, at 93.5 s x 34,526: held for the warm-air teach, then shown whole (the lead: a story aside, not tied to its spot, so once and later is right); **goal line 142.3 s x 48,726, 3.4 s before the reach** (145.73), gone at the reach; **card 2:26 = reach** | page/page-d0635dab3-L-aNu.txt |
-| 4-7 page trace, kid E sideways | SHRINE, 0 hits/lives/rescues; no climb-down line; **way.4-7 once**, at its spot (70.8 s x 24,861: the teach is beyond a whole card's reach at his speed, so no hold); goal line 160.7 s, **3.5 s before the reach** (164.17); **card 2:44 = reach** | page/page-d0635dab3-L-kEs.txt |
-| 4-7 adult N sideways (stills, shrine tail) | SHRINE, 0 hits/lives/rescues; no climb-down line; **way.4-7 once** (92.8 s x 34,526, after the teach); goal line 143.4 s, **3.2 s before the reach** (146.60); **card 2:27 = reach** (146.6 rounds to 147). Stills: STRIP-headd0635dab3-aNs.jpg: the goal card up at the shrine edge, none in the sail; the clear card mid-count at 2.5 s (2:18) and 2:27 once counted | page/page-d0635dab3-L-aNs.txt |
-| castBots 4-7 1-40 both, fake | **every tier 40/40**, 0 lives, under the floor 0; every tier line IDENTICAL to DIRECT-47B's castbots-fake-b8789c685.txt (`diff` empty) | logs/castbots/castbots-fake-d0635dab3.txt, diff-fake-d0635dab3.txt |
-| castBots 4-7 1-40 both, touch | **every tier 40/40**; every tier line IDENTICAL to DIRECT-47B's castbots-touch-b8789c685.txt (`diff` empty) | logs/castbots/castbots-touch-d0635dab3.txt, diff-touch-d0635dab3.txt |
-| Test files (58: the brief's four, every importer of vinePair/dotGuide/lessons, the DotGuide component tests, the toys) | **58 files, every one EXIT 0; 583 tests, 583 pass, 0 fail** | logs/tests-d0635dab3/SUMMARY.txt |
-| tsc / generality / the lock vs edbc43824 | PENDING | logs/tsc-d0635dab3.txt, generalitycheck-d0635dab3.txt, lock-check-d0635dab3.txt |
+| Toys, base edbc43824 | wayDownGoal RED 6/7 (job 3's GREEN: the engine was right); waysideOnce RED 2/5 at that point (job 4 + item 3); the guard test and test 7 came later: test 7 RED on d0635dab3 | toyfinal-*-base-edbc43824.txt, toy-wayside-d0635dab3.txt |
+| Toys, head | wayDownGoal 7/7, waysideOnce 7/7 | logs/tests-63223ee9e/ |
+| 4-7 page trace, adult N upright (stills) | SHRINE, 0 hits/lives/rescues; **no climb-down line**; **way.4-7 once**, 91.9-104.8 s from x 34,526, whole (the lead 3:57: a story aside, so once and later is right; DIRECT-47B's lines bar marks it LATE, lag 9,731, by that bar's old 600 px rule); **goal line at 143.0 s, 3.0 s before the reach** (146.03); **card 2:26 = reach**. Stills: STRIP-head63223ee9e-aNu.jpg: the goal card whole at the shrine edge, none at the shrine or in the sail | page/page-63223ee9e-N-aNu.txt, trace-63223ee9e-N-aNu.txt |
+| 4-7 page trace, kid E sideways | SHRINE; no climb-down line; **way.4-7 once, at its spot** (70.6 s x 24,833); goal line 3.1 s before the reach (164.03); **card 2:44 = reach**; lines **BAR PASS** | page/page-63223ee9e-N-kEs.txt, trace-63223ee9e-N-kEs.txt |
+| 4-7 adult N sideways (stills) | SHRINE; no climb-down; way.4-7 once (94.5 s); goal line 3.1 s before the reach (146.70); card 2:27 = reach. Stills: STRIP-head63223ee9e-aNs.jpg: the goal card whole at the shrine edge, caught fading in the 'shrine' frame (the fade is ~0.4 s from the reach: page-fce91d967-aNu-TAIL.txt), none in the sail | page/page-63223ee9e-N-aNs.txt |
+| 1-1 page, adult N, both shapes (566840579; the goal code is unchanged since) | the goal card on screen ~2 s before the reach in both shapes, whole | page/page-566840579-1-1-*, stills/1-1/ |
+| castBots 4-7 1-40 both, fake | every tier 40/40, 0 lives, under the floor 0; every tier line IDENTICAL to DIRECT-47B's b8789c685 log (`diff` empty) | logs/castbots/castbots-fake-63223ee9e.txt, diff-fake-63223ee9e.txt |
+| castBots 4-7 1-40 both, touch | the same, IDENTICAL (`diff` empty) | logs/castbots/castbots-touch-63223ee9e.txt, diff-touch-63223ee9e.txt |
+| Test files (58: the brief's four, every importer of vinePair/dotGuide/lessons, the DotGuide component tests, the toys) | **63223ee9e: 58 files, every one EXIT 0; 584 tests, 584 pass, 0 fail** (d0635dab3: 583/583) | logs/tests-d0635dab3/, logs/tests-63223ee9e/SUMMARY.txt |
+| tsc / generality | **63223ee9e: tsc EXIT 0; generality check PASS, EXIT 0** (also on d0635dab3) | logs/tsc-*.txt, generalitycheck-*.txt |
+| The lock, 16 layouts x both settings, vs edbc43824 | **`lock: 102/102 stages unchanged`, EXIT 0** (run on d0635dab3; the later commits touch only Dot's queue and the art allow-list, neither builds a stage) | logs/lock-check-d0635dab3.txt |
 
-Kept from fce91d967 (before the 3:10 rulings): traces in both shapes, castBots fake and touch (identical to DIRECT-47B), the lock
-102/102, and 55 test files 569/569.
+Kept from fce91d967 (before the 3:10 rulings): the traces, castBots identical, the lock 102/102, 55 files 569/569.
 
 ## Item 4 (4-5's petals tip)
 On 566840579, adult N upright, "Run through petals to pick them up." showed once (3.0 s, x 503). It is the fruit lesson's card, not a
@@ -101,4 +110,4 @@ wayside card, so the place limit does not touch it. The lead checks WAITHELP's d
 - "Not behind him" written as `x >= px - 40` assumes a run right; read the stage's travel.
 
 ## Hours and cost
-Started 2:38 PM. get_session shows no cost field (REPORTED: none to quote).
+Started 2:38 PM; done 4:34 PM (1 h 56 m, inside the 2 h budget). get_session shows no cost field (REPORTED: none to quote).
