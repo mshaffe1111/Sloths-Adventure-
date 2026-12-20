@@ -851,6 +851,14 @@ export class GuideQueue {
         const at = this.firstAt.get(w.line.key);
         if (at !== undefined && Math.abs(env.px - at) > LATE.px) return false;
       }
+      // (ENG-47FIX job 4: and a WAYSIDE line (ruling 2's: laid, or a story aside) that has been up once, waiting to come back however it
+      //  was cut short (by the level's own teach line too, not only a must or a warning), comes back only while he is near where it first
+      //  went up: LATE.px past it, its moment has gone, and it is dropped, never said again. 4-7 on the page: way.4-7 up at x 25,256, cut
+      //  at 25,570 by the warm-air teach, came back at 34,526 on the next climb. On a climb x stands still)
+      if (lateWindowed(w.line) && env.px !== undefined) {
+        const at = this.firstAt.get(w.line.key);
+        if (at !== undefined && Math.abs(env.px - at) > LATE.px) return false;
+      }
       // (a tip whose thing he has done already is not said, nor anything after it)
       if (!isUrgent(w.line) && !w.back && env.stale?.(w.line)) return false;
       // (calm) words said often enough this stage, or a move tip whose move he has done since it was said, are not said again

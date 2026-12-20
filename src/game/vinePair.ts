@@ -28,12 +28,41 @@ export function climbReach(v: Pick<Vine, 'pair'>, climbing: boolean): number {
 }
 
 /**
- * A trunk whose top is a FLOOR (a piece's top within 14 px of the trunk's top, the trunk within a grab's reach of it): its way on can be DOWN
- * it (hold down at its top: engine.ts downAtTop), and a top flush with a floor reads as a stump. ONE test for Dot's climb-down lesson
- * (lessons.ts pickLesson) and the dark's light at its top (engine.ts): R-165.662, Matt on 3-1, "No way down I could see"
+ * A trunk whose top is a FLOOR (a piece's top within 14 px of the trunk's top, the trunk within a grab's reach of it): he can climb DOWN
+ * it (hold down at its top: engine.ts downAtTop), and a top flush with a floor reads as a stump. The dark's light at its top (engine.ts):
+ * R-165.662, Matt on 3-1, "No way down I could see". Dot's climb-down lesson asks more: wayDownTrunk, below (ENG-47FIX job 1)
  */
-export function wayDownTrunk(v: { x: number; topY: number; vineType?: string }, platforms: ReadonlyArray<{ x: number; y: number; width: number; broken?: boolean }>): boolean {
+export function floorTopTrunk(v: { x: number; topY: number; vineType?: string }, platforms: ReadonlyArray<{ x: number; y: number; width: number; broken?: boolean }>): boolean {
   return v.vineType === 'tree_climb' && platforms.some((p) => !p.broken && Math.abs(p.y - v.topY) <= 14 && v.x >= p.x - GRAB_REACH && v.x <= p.x + p.width + GRAB_REACH);
+}
+
+/** how far under a climb's foot a floor may lie and still be where climbing down it sets him (px): he steps off the foot a few px over
+ *  it (engine.ts Exit B); a floor further down is a drop, not the climb's own floor */
+export const FOOT_FLOOR_DROP = 120;
+
+type Plat = { x: number; y: number; width: number; broken?: boolean };
+/** the pieces a climb's line meets at height `y` (top `lo` px over it to `hi` px under it), within a grab's reach of its x */
+const floorsAt = (v: { x: number }, platforms: ReadonlyArray<Plat>, y: number, lo: number, hi: number): Plat[] =>
+  platforms.filter((p) => !p.broken && p.y >= y - lo && p.y <= y + hi && v.x >= p.x - GRAB_REACH && v.x <= p.x + p.width + GRAB_REACH);
+
+/**
+ * A WAY DOWN (Dot's climb-down lesson, lessons.ts pickLesson; ENG-47FIX job 1): a trunk whose top is a floor (floorTopTrunk) AND whose
+ * foot sets him on a floor (a piece within FOOT_FLOOR_DROP under its foot) that goes ON: that floor reaches further along the stage's
+ * travel (stageModes.ts, the stage's data) than the floor at its top. On a run right, its far right end lies past the top floor's; on a
+ * run left, mirrored; on a way down, it is lower (always); on a climb up or in a room, never (down is back). So a one-way climb up a
+ * wall, its floor behind the trunk and its top floor ahead (all six of 4-7's), is not a way down: climbing down it only goes back
+ * (Matt's "the last lip: Dot says nothing"); 3-1's tower, a way down, keeps every trunk. No stage id, x or seed: the pieces and the travel.
+ */
+export function wayDownTrunk(v: { x: number; topY: number; bottomY: number; vineType?: string }, platforms: ReadonlyArray<Plat>, travel: 'right' | 'left' | 'up' | 'down' | 'stay'): boolean {
+  if (!floorTopTrunk(v, platforms)) return false;
+  const foot = floorsAt(v, platforms, v.bottomY, 14, FOOT_FLOOR_DROP);
+  if (!foot.length) return false;
+  if (travel === 'down') return true;
+  if (travel === 'up' || travel === 'stay') return false;
+  const top = floorsAt(v, platforms, v.topY, 14, 14);
+  // (the furthest either reaches along the run: its far end the way the stage goes)
+  const far = (ps: Plat[]) => (travel === 'right' ? Math.max(...ps.map((p) => p.x + p.width)) : -Math.min(...ps.map((p) => p.x)));
+  return far(foot) > far(top);
 }
 
 /** the climb's rustle: a soft grip per hand, about every 0.36-0.48 s on a single; quicker in step with a quicker climb */

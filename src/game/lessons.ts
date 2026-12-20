@@ -321,7 +321,7 @@ export interface LessonScene {
   /** the part of the world on screen */
   view: { x0: number; x1: number; y0: number; y1: number };
   enemies: { type: string; x: number; y: number; defeated: boolean; stompable?: boolean; kitWant?: string }[];
-  collectibles: { type: string; x: number; y: number; collected: boolean; hidden?: boolean }[];
+  collectibles: { type: string; x: number; y: number; collected: boolean; hidden?: boolean; touched?: boolean }[];
   vines: { x: number; topY: number; bottomY: number; vineType?: string }[];
   platforms: { x: number; y: number; width: number; type: string; broken?: boolean }[];
   /** the flags; `reached` once he has run past one (the checkpoint card comes on the flag, not on the way to it) */
@@ -341,12 +341,16 @@ export interface LessonScene {
   /** an animal the stage teaches by its own line (one under a set drop trap: the trap's teach line, StageHint.teach): the stock foe
    *  lesson leaves it to that line, and comes at an animal the stage does not teach (1-3's bare branch). Left out: none */
   ownTeach?: (e: { x: number; y: number }) => boolean;
+  /** which way the stage travels (its data, LevelConfig.travel; stageModes.ts): a trunk is a way down only where its foot's floor goes
+   *  on further that way than its top's (vinePair.ts wayDownTrunk). Left out: a run right */
+  travel?: 'right' | 'left' | 'up' | 'down' | 'stay';
 }
 
 /** what a lesson's done-check reads: the stage's things (their collected and defeated flags) and his hearts */
 export interface LessonState extends Pick<LessonScene, 'hp' | 'maxHp' | 'hanging'> {
   enemies: readonly { type: string; defeated: boolean }[];
-  collectibles: readonly { type: string; collected: boolean }[];
+  /** (`touched`: the shrine he has reached, engine.ts exitTotemReached sets it on the exit's piece) */
+  collectibles: readonly { type: string; collected: boolean; touched?: boolean }[];
 }
 
 const FRUIT = ['fruit', 'flower', 'leaf'];
@@ -377,6 +381,10 @@ export function lessonDone(id: LessonId, s: LessonState): boolean {
     case 'eagle': return beat((t) => t === 'eagle');
     case 'nostomp': return beat((t) => NO_STOMP.has(t));
     case 'tough': return beat((t) => TOUGH.has(t));
+    // (the goal's: he is at the shrine (its reach, engine.ts atExitDoor: at it or past it). Its line is done there: never picked or queued,
+    //  and one up comes down at once (dotGuide.ts env.stale). ENG-47FIX job 2: 4-7's "Reach the shrine to finish the stage." stayed up
+    //  at the shrine and through the sail)
+    case 'shrine': return s.collectibles.some((c) => c.type === 'exit_totem' && !!c.touched);
     default: return false;
   }
 }
@@ -479,7 +487,7 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   }
   // (a trunk whose top is a floor, on the floor he stands on: the way on can be down it, and a top flush with the floor reads as a stump;
   // the climb down, said once at the first one. R-165.662: 3-1's tower turns at its walls by trunks, 2 to 8 of them a roll)
-  const atWayDownTop = (v: LessonScene['vines'][number]) => s.py >= v.topY - 12 && s.py <= v.topY + 14 && wayDownTrunk(v, s.platforms);
+  const atWayDownTop = (v: LessonScene['vines'][number]) => s.py >= v.topY - 12 && s.py <= v.topY + 14 && wayDownTrunk(v, s.platforms, s.travel ?? 'right');
   // (at such a top the way on is down: the climb down first, and the grab is never asked of that trunk, there is no trunk to flick up
   // into, he stands on it. 3-1 seed 4 Easy sideways: 'Flick up into the trunk to grab it.' held the bubble at the first trunk-down)
   { const cd = want('climbdown') ? s.vines.find((v) => Math.abs(v.x - s.px) <= NEAR.climb && atWayDownTop(v) && onScreen(v.x, v.topY)) : undefined;
