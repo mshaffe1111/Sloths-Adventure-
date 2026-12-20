@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: every painting is an inventory row, its file in the build, sized against Pokey as it is drawn
+ok 1 - every painting is an inventory row, its file in the build, sized against Pokey as it is drawn
+  ---
+  duration_ms: 1.226512
+  type: 'test'
+  ...
+# Subtest: a soldiers' line lays its own painted rope and posts, a broken end its frayed end: no stand-in
+ok 2 - a soldiers' line lays its own painted rope and posts, a broken end its frayed end: no stand-in
+  ---
+  duration_ms: 78.294048
+  type: 'test'
+  ...
+# Subtest: the hanging line, the hung deck and the storm draw their paintings; the engine draws no liana or platform look for them
+ok 3 - the hanging line, the hung deck and the storm draw their paintings; the engine draws no liana or platform look for them
+  ---
+  duration_ms: 28.017941
+  type: 'test'
+  ...
+# Subtest: in the real engine a hanging line is in neither of the engine's liana lists (its piece draws it)
+ok 4 - in the real engine a hanging line is in neither of the engine's liana lists (its piece draws it)
+  ---
+  duration_ms: 1431.649089
+  type: 'test'
+  ...
+# Subtest: on every toy a post's painted mist foot sinks into the mist band: the band's top is no lower than the post foot + 4 px over it
+ok 5 - on every toy a post's painted mist foot sinks into the mist band: the band's top is no lower than the post foot + 4 px over it
+  ---
+  duration_ms: 73.218043
+  type: 'test'
+  ...
+# Subtest: a post standing on ground shows no painted mist puff above the grass line; a post over the white keeps its foot
+ok 6 - a post standing on ground shows no painted mist puff above the grass line; a post over the white keeps its foot
+  ---
+  duration_ms: 19.243918
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3027.939388
+EXIT 0

@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: section: jitter and swinging across a line between two stretches enter each once, not back and forth
+ok 1 - section: jitter and swinging across a line between two stretches enter each once, not back and forth
+  ---
+  duration_ms: 6.806742
+  type: 'test'
+  ...
+# Subtest: section: a straight run through a hand-built stage, walking or running, enters every stretch once and in order
+ok 2 - section: a straight run through a hand-built stage, walking or running, enters every stretch once and in order
+  ---
+  duration_ms: 168.631883
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2972.522725
+EXIT 0

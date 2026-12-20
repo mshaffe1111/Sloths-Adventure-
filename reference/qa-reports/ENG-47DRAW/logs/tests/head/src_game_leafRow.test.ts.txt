@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: normal: the leaf toy passes the level check with the leaf, and fails without it
+ok 1 - normal: the leaf toy passes the level check with the leaf, and fails without it
+  ---
+  duration_ms: 255.005097
+  type: 'test'
+  ...
+# Subtest: normal: a step-off, a wider one, a real gap: each by its own move
+ok 2 - normal: a step-off, a wider one, a real gap: each by its own move
+  ---
+  duration_ms: 0.223784
+  type: 'test'
+  ...
+# Subtest: easy: the leaf toy passes the level check with the leaf, and fails without it
+ok 3 - easy: the leaf toy passes the level check with the leaf, and fails without it
+  ---
+  duration_ms: 4.950843
+  type: 'test'
+  ...
+# Subtest: easy: a step-off, a wider one, a real gap: each by its own move
+ok 4 - easy: a step-off, a wider one, a real gap: each by its own move
+  ---
+  duration_ms: 0.131031
+  type: 'test'
+  ...
+# Subtest: every hollow is soft: under its gap, deeper than a double jump up to the far side, a climb back up its near wall
+ok 5 - every hollow is soft: under its gap, deeper than a double jump up to the far side, a climb back up its near wall
+  ---
+  duration_ms: 1.306711
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1642.634342
+EXIT 0

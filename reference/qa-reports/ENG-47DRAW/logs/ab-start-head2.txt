@@ -7,3 +7,58 @@ draw check: 4-1, 4-5, 4-7, 1-1, 2-2, 3-3 at q0, upright and sideways, 4 spots ea
 [land 23:41:00] 4-1 land 37s 1 spots, 8 counted frames, 59 sites 
 [port 23:41:02] uncut spots: 4-1 port spot 0 (x 360): cut vs uncut 0 channel values differ (largest 0), 6 draws put back; control 0
 [port 23:41:03] 4-1 port 37s 1 spots, 8 counted frames, 64 sites 
+[land 23:41:30] uncut spots: 4-5 land spot 0 (x 200): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:41:30] 4-5 land 29s 1 spots, 9 counted frames, 58 sites 
+[port 23:41:31] uncut spots: 4-5 port spot 0 (x 200): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 23:41:32] 4-5 port 29s 1 spots, 9 counted frames, 52 sites 
+[land 23:42:01] uncut spots: 4-7 land spot 0 (x 200): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:42:01] 4-7 land 31s 1 spots, 9 counted frames, 63 sites 
+[port 23:42:04] uncut spots: 4-7 port spot 0 (x 200): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 23:42:04] 4-7 port 32s 1 spots, 8 counted frames, 54 sites 
+[land 23:42:29] uncut spots: 2-2 land spot 0 (x 140): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:42:29] 2-2 land 28s 1 spots, 8 counted frames, 65 sites 
+[port 23:42:32] uncut spots: 2-2 port spot 0 (x 140): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 23:42:32] 2-2 port 28s 1 spots, 8 counted frames, 49 sites 
+[land 23:42:58] uncut spots: 3-3 land spot 0 (x 250): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:42:58] 3-3 land 29s 1 spots, 8 counted frames, 100 sites 
+[port 23:43:01] uncut spots: 3-3 port spot 0 (x 250): cut vs uncut 0 channel values differ (largest 0), 4 draws put back; control 0
+[port 23:43:01] 3-3 port 29s 1 spots, 8 counted frames, 74 sites 
+
+✓ 1-1 port
+  note shrunkOver2_5x 2.00 at spot 0 (x 140) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w1NewArt.ts:87 (blit) 1.00/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+✓ 4-1 port
+✓ 4-5 port
+✓ 4-7 port
+✓ 2-2 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 140) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 3-3 port
+✓ 1-1 land
+  note shrunkOver2_5x 7.00 at spot 0 (x 140) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 3.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.00/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/w1NewArt.ts:87 (blit) 1.00/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+✓ 4-1 land
+✓ 4-5 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 200) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-7 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 200) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 2-2 land
+  note shrunkOver2_5x 9.63 at spot 0 (x 140) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 4.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 3.63/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-3 land
+  note shrunkOver2_5x 2.00 at spot 0 (x 250) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 12 of 12 asked (scenario x orientation)
+
+PASS (219 s; raw results in /tmp/drawcheck-caVSdx)
+EXIT 0

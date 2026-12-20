@@ -1,0 +1,63 @@
+TAP version 13
+# Subtest: the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider
+ok 1 - the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider
+  ---
+  duration_ms: 0.83713
+  type: 'test'
+  ...
+# Subtest: normal: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+ok 2 - normal: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  ---
+  duration_ms: 165.737342
+  type: 'test'
+  ...
+# normal: the far knot freed 4.13 s after he stopped at the slit
+# Subtest: normal: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+ok 3 - normal: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+  ---
+  duration_ms: 32.368193
+  type: 'test'
+  ...
+# Subtest: easy: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+ok 4 - easy: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  ---
+  duration_ms: 10.628773
+  type: 'test'
+  ...
+# easy: the far knot freed 2.80 s after he stopped at the slit
+# Subtest: easy: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+ok 5 - easy: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+  ---
+  duration_ms: 84.277715
+  type: 'test'
+  ...
+# Subtest: normal: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-15, no new pose)
+ok 6 - normal: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-15, no new pose)
+  ---
+  duration_ms: 8.85249
+  type: 'test'
+  ...
+# normal: 25 frames slipping through; clearance between his body and the slit's middle: 25 px
+# Subtest: easy: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-15, no new pose)
+ok 7 - easy: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-15, no new pose)
+  ---
+  duration_ms: 6.473112
+  type: 'test'
+  ...
+# easy: 25 frames slipping through; clearance between his body and the slit's middle: 25 px
+# Subtest: Dot at the slit: waiting in its open middle and slipping through away from his side, never at his head (the lead 12-15)
+ok 8 - Dot at the slit: waiting in its open middle and slipping through away from his side, never at his head (the lead 12-15)
+  ---
+  duration_ms: 0.817254
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2808.838148
+EXIT 0

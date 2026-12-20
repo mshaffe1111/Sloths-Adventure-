@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: normal: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+ok 1 - normal: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+  ---
+  duration_ms: 209.467107
+  type: 'test'
+  ...
+# Subtest: easy: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+ok 2 - easy: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+  ---
+  duration_ms: 60.449983
+  type: 'test'
+  ...
+# Subtest: normal: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+ok 3 - normal: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+  ---
+  duration_ms: 19.000452
+  type: 'test'
+  ...
+# Subtest: easy: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+ok 4 - easy: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+  ---
+  duration_ms: 25.492191
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4119.439562
+EXIT 0

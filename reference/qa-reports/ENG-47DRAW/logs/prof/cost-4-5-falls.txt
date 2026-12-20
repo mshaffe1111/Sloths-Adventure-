@@ -1,0 +1,22 @@
+draw check: 4-5-falls, 4-3 at q0, upright and sideways, 4 spots each
+[port 23:46:19] 4-3 port 62s 4 spots, 33 counted frames, 86 sites 
+[land 23:46:43] 4-3 land 86s 4 spots, 32 counted frames, 111 sites 
+[port 23:47:06] 4-5-falls port 47s 1 spots, 8 counted frames, 63 sites 
+[land 23:47:29] 4-5-falls land 46s 1 spots, 9 counted frames, 67 sites 
+
+✓ 4-3 port
+✓ 4-5-falls port
+✓ 4-3 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 7900) (reported; fails over 32)
+      src/game/w4Play.ts:1202 (drawSettleGlow) 1.00/frame  | ctx.drawImage(mote, mx - 6, s.y - 12 - u * 46, 12, 12);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.13/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 4-5-falls land
+  note shrunkOver2_5x 5.00 at spot 0 (x 4800) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 4.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (152 s; raw results in /tmp/drawcheck-WM5uv3)

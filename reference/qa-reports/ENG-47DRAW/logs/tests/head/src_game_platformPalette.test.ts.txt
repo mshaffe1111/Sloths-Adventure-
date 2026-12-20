@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: awayFromFur leaves far colours alone and moves near ones past the limit
+ok 1 - awayFromFur leaves far colours alone and moves near ones past the limit
+  ---
+  duration_ms: 5.689132
+  type: 'test'
+  ...
+# Subtest: in every world and every scene seed the lit lip of every standable surface is clearly away from the fur
+ok 2 - in every world and every scene seed the lit lip of every standable surface is clearly away from the fur
+  ---
+  duration_ms: 21.609214
+  type: 'test'
+  ...
+# Subtest: wood bodies are never fur-coloured, and are darker (or bleached paler) than the hero
+ok 3 - wood bodies are never fur-coloured, and are darker (or bleached paler) than the hero
+  ---
+  duration_ms: 11.817756
+  type: 'test'
+  ...
+# Subtest: the palette is cached per look, so a stage keeps its colours
+ok 4 - the palette is cached per look, so a stage keeps its colours
+  ---
+  duration_ms: 0.24424
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 545.369549
+EXIT 0

@@ -1,0 +1,15 @@
+draw check: 4-7 at q0, upright and sideways, 4 spots each
+[land 00:29:58] uncut spots: 4-7 land spot 0 (x 26720): cut vs uncut 2673 channel values differ (largest 1), 84 draws put back; control 0
+[port 00:30:00] uncut spots: 4-7 port spot 0 (x 26720): cut vs uncut 4718 channel values differ (largest 1), 93 draws put back; control 0
+[land 00:30:03] uncut spots: 4-7 land spot 1 (x 33410): cut vs uncut 1206 channel values differ (largest 1), 52 draws put back; control 0
+[land 00:30:04] 4-7 land 43s 2 spots, 16 counted frames, 90 sites 
+[port 00:30:06] uncut spots: 4-7 port spot 1 (x 33410): cut vs uncut 4224 channel values differ (largest 1), 60 draws put back; control 0
+[port 00:30:06] 4-7 port 47s 2 spots, 15 counted frames, 76 sites 
+
+✓ 4-7 port
+✓ 4-7 land
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (80 s; raw results in /tmp/drawcheck-0YhqBo)
+EXIT 0

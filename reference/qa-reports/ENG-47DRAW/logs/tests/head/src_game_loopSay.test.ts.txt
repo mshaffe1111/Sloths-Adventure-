@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: a line west of the start with beforeX waits until he walks west past it, said once; without it, it fires at the start
+ok 1 - a line west of the start with beforeX waits until he walks west past it, said once; without it, it fires at the start
+  ---
+  duration_ms: 240.598495
+  type: 'test'
+  ...
+# Subtest: the lay check: a beforeX under its x could never be said, and is refused
+ok 2 - the lay check: a beforeX under its x could never be said, and is refused
+  ---
+  duration_ms: 3.337949
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3618.282864
+EXIT 0

@@ -1,0 +1,31 @@
+TAP version 13
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  ---
+  duration_ms: 453.063196
+  type: 'test'
+  location: '/home/user/wtM/src/game/w4Runtime.test.ts:395:1'
+  failureType: 'testCodeFailure'
+  error: '4-7: nothing Tips shows says "warm air" before the first of warm air at (26490, 6330)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wtM/src/game/w4Runtime.test.ts:529:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3385.457056
+EXIT 1

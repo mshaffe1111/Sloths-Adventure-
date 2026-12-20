@@ -1,0 +1,71 @@
+TAP version 13
+# Subtest: THE TUNE: its steps are the lullaby's, played in order across the stage's phrases (creep then climb); a lone thread rings the home note; never named
+ok 1 - THE TUNE: its steps are the lullaby's, played in order across the stage's phrases (creep then climb); a lone thread rings the home note; never named
+  ---
+  duration_ms: 4.047218
+  type: 'test'
+  ...
+# Subtest: A NOTE YOU HEAR: a TRUE note rings clear, a SOFT one pale (the same pitch: never a wrong note), each voiced once at its game time
+ok 2 - A NOTE YOU HEAR: a TRUE note rings clear, a SOFT one pale (the same pitch: never a wrong note), each voiced once at its game time
+  ---
+  duration_ms: 0.833709
+  type: 'test'
+  ...
+# Subtest: ON THE AUDIO CLOCK: a cue at game time g sounds at g's audio moment to within one frame, ahead or (the piece's look-back) just behind; three minutes of notes drift by nothing
+ok 3 - ON THE AUDIO CLOCK: a cue at game time g sounds at g's audio moment to within one frame, ahead or (the piece's look-back) just behind; three minutes of notes drift by nothing
+  ---
+  duration_ms: 32.594767
+  type: 'test'
+  ...
+# Subtest: ON THE AUDIO CLOCK: game time standing (a lost life's down) cuts what has not sounded; going back cuts too
+ok 4 - ON THE AUDIO CLOCK: game time standing (a lost life's down) cuts what has not sounded; going back cuts too
+  ---
+  duration_ms: 0.21538
+  type: 'test'
+  ...
+# Subtest: THE BAND BUILDS: +1 layer on each clean phrase, entering on the next bar line (never mid-bar); back to the hum on a fall or a respawn; capped
+ok 5 - THE BAND BUILDS: +1 layer on each clean phrase, entering on the next bar line (never mid-bar); back to the hum on a fall or a respawn; capped
+  ---
+  duration_ms: 1.392836
+  type: 'test'
+  ...
+# Subtest: THE BAND IS DRUMLESS and in the tune's key: every band cue is a pad, a bass or a figure on a step of the scale
+ok 6 - THE BAND IS DRUMLESS and in the tune's key: every band cue is a pad, a bass or a figure on a step of the scale
+  ---
+  duration_ms: 0.483909
+  type: 'test'
+  ...
+# Subtest: EASY: the band plays every other note for him (the weak beats only, from the phrase's ONE), so the tune still comes out whole; his own weak-beat notes are not voiced twice
+ok 7 - EASY: the band plays every other note for him (the weak beats only, from the phrase's ONE), so the tune still comes out whole; his own weak-beat notes are not voiced twice
+  ---
+  duration_ms: 13.723457
+  type: 'test'
+  ...
+# Subtest: a replayed note (34D hands it in HumNote form) rings like a live one at the game time it is given
+ok 8 - a replayed note (34D hands it in HumNote form) rings like a live one at the game time it is given
+  ---
+  duration_ms: 4.837331
+  type: 'test'
+  ...
+# Subtest: NO NEW ALLOCATION PER STEP: the cue list and its cues are reused (the note path makes nothing a frame)
+ok 9 - NO NEW ALLOCATION PER STEP: the cue list and its cues are reused (the note path makes nothing a frame)
+  ---
+  duration_ms: 0.519383
+  type: 'test'
+  ...
+# Subtest: humToyNotes is the toy the tests read (sanity)
+ok 10 - humToyNotes is the toy the tests read (sanity)
+  ---
+  duration_ms: 0.293856
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1327.851788
+EXIT 0
