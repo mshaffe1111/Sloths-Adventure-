@@ -1,0 +1,42 @@
+[
+ {
+  "label": "base",
+  "setting": "normal",
+  "piece": "knot49",
+  "shape": "upright",
+  "storiesOff": false,
+  "readyAfter": null,
+  "lineOnCardAfter": null,
+  "cardAtA": "Run through petals to pick them up.",
+  "dotOutAtOff": false,
+  "doneAfter": 0.6,
+  "cardDownAfter": 0.1,
+  "cardAtB": "Run through petals to pick them up.",
+  "cards": [
+   "Run through petals to pick them up.",
+   "Flick up to hop up or over.",
+   "Chimes! Wind's coming.",
+   "Run through petals to pick them up."
+  ]
+ },
+ {
+  "label": "base",
+  "setting": "normal",
+  "piece": "knot49",
+  "shape": "sideways",
+  "storiesOff": false,
+  "readyAfter": null,
+  "lineOnCardAfter": null,
+  "cardAtA": "Run through petals to pick them up.",
+  "dotOutAtOff": false,
+  "doneAfter": 0.67,
+  "cardDownAfter": 0.1,
+  "cardAtB": "Run through petals to pick them up.",
+  "cards": [
+   "Run through petals to pick them up.",
+   "Flick up to hop up or over.",
+   "Chimes! Wind's coming.",
+   "Run through petals to pick them up."
+  ]
+ }
+]

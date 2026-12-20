@@ -26,7 +26,7 @@ const PIECES = {
     done: 'e.w4.knots[4].phase === "free"', words: 'Over here! Hang still right beside me.' },
   knot49: { stage: '4-9', before: { x: 6700, y: 3244 }, off: { x: 7220, y: 3244 }, place: { x: 7384, y: 3244 },
     done: 'e.w4.knots[0].phase !== "tied"', words: 'Not there! Stand still on the glowing spot.' },
-  frond43: { stage: '4-3', before: { x: 500, y: 1500 }, off: { x: 860, y: 1500 }, place: { x: 1040, y: 1500 },
+  frond43: { stage: '4-3', before: { x: 700, y: 1500 }, off: { x: 860, y: 1500 }, place: { x: 1040, y: 1500 },
     done: 'e.w4.frondDone(0)', words: 'Stand still right here, by the frond.' },
 };
 
@@ -38,7 +38,10 @@ const label = storiesOff ? `${label0}-storiesoff` : label0;
 const port = Number(portArg || 5199);
 fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+// (its own process group, so the whole of it, npx and the vite under it, is stopped at the end: a vite left behind holds about 1 GB)
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+const stopVite = () => { try { process.kill(-vite.pid, 'SIGTERM'); } catch { /* gone */ } };
+process.on('exit', stopVite);
 let vout = '';
 vite.stdout.on('data', (d) => (vout += d));
 vite.stderr.on('data', () => {});
@@ -130,7 +133,7 @@ for (const o of [{ id: 'upright', viewport: { width: 412, height: 915 } }, { id:
   await ctx.close();
 }
 await browser.close();
-vite.kill('SIGTERM');
+stopVite();
 fs.writeFileSync(path.join(outDir, `trace-${name}.json`), JSON.stringify(rows, null, 1) + '\n');
 console.log(bad ? `${bad} NOT PLAYED` : 'all played');
 process.exit(bad ? 1 : 0);

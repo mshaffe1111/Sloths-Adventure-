@@ -1,0 +1,45 @@
+[
+ {
+  "label": "head",
+  "setting": "normal",
+  "piece": "tangle45",
+  "shape": "upright",
+  "storiesOff": false,
+  "netAtOff": 13,
+  "readyAfter": 2.63,
+  "lineOnCardAfter": 2.23,
+  "cardAtA": "Over here! Hang still right beside me.",
+  "dotOutAtOff": true,
+  "doneAfter": 1.77,
+  "cardDownAfter": 1.87,
+  "cardAtB": "Hold still.",
+  "cards": [
+   "Run through petals to pick them up.",
+   "Rocks! Wait till they stop, then hang still. I'll go.",
+   "Hang still under the knot. I'll untie it.",
+   "Run through petals to pick them up.",
+   "Over here! Hang still right beside me."
+  ]
+ },
+ {
+  "label": "head",
+  "setting": "normal",
+  "piece": "tangle45",
+  "shape": "sideways",
+  "storiesOff": false,
+  "netAtOff": 13,
+  "readyAfter": 2.73,
+  "lineOnCardAfter": 2.23,
+  "cardAtA": "Over here! Hang still right beside me.",
+  "dotOutAtOff": true,
+  "doneAfter": 1.73,
+  "cardDownAfter": 1.83,
+  "cardAtB": "Hold still.",
+  "cards": [
+   "Rocks! Wait till they stop, then hang still. I'll go.",
+   "Hang still under the knot. I'll untie it.",
+   "Run through petals to pick them up.",
+   "Over here! Hang still right beside me."
+  ]
+ }
+]

@@ -1,0 +1,4 @@
+{"label":"base","setting":"normal","piece":"frond43","shape":"upright","storiesOff":false,"readyAfter":null,"lineOnCardAfter":null,"cardAtA":"Flick up to hop up or over.","dotOutAtOff":false,"doneAfter":4.37,"cardDownAfter":0.1,"cardAtB":"Slide your thumb down to climb down.","cards":["A curled fern! Ferns open for a sloth who waits.","Flick up to hop up or over."]}
+{"label":"base","setting":"normal","piece":"frond43","shape":"sideways","storiesOff":false,"readyAfter":null,"lineOnCardAfter":null,"cardAtA":"Flick up to hop up or over.","dotOutAtOff":false,"doneAfter":4.4,"cardDownAfter":0.13,"cardAtB":"Slide your thumb down to climb down.","cards":["A curled fern! Ferns open for a sloth who waits.","Flick up to hop up or over."]}
+all played
+EXIT 0

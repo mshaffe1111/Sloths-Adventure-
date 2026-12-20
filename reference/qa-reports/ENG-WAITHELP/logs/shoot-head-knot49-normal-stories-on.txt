@@ -1,0 +1,4 @@
+{"label":"head","setting":"normal","piece":"knot49","shape":"upright","storiesOff":false,"readyAfter":null,"lineOnCardAfter":2.17,"cardAtA":"Not there! Stand still on the glowing spot.","dotOutAtOff":true,"doneAfter":0.63,"cardDownAfter":0.63,"cardAtB":"Chimes! Wind's coming.","cards":["Run through petals to pick them up.","Flick up to hop up or over.","Chimes! Wind's coming.","Not there! Stand still on the glowing spot."]}
+{"label":"head","setting":"normal","piece":"knot49","shape":"sideways","storiesOff":false,"readyAfter":null,"lineOnCardAfter":2,"cardAtA":"Not there! Stand still on the glowing spot.","dotOutAtOff":true,"doneAfter":0.6,"cardDownAfter":0.7,"cardAtB":"Chimes! Wind's coming.","cards":["Run through petals to pick them up.","Flick up to hop up or over.","Chimes! Wind's coming.","Not there! Stand still on the glowing spot."]}
+all played
+EXIT 0

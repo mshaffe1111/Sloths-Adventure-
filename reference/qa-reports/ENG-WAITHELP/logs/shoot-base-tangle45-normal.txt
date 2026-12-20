@@ -1,0 +1,4 @@
+{"label":"base","setting":"normal","piece":"tangle45","shape":"upright","storiesOff":false,"netAtOff":13,"readyAfter":2.6,"lineOnCardAfter":null,"cardAtA":"Run through petals to pick them up.","dotOutAtOff":true,"doneAfter":1.77,"cardDownAfter":0.1,"cardAtB":"Hold still.","cards":["Run through petals to pick them up.","Rocks! Wait till they stop, then hang still. I'll go.","Hang still under the knot. I'll untie it.","Run through petals to pick them up."]}
+{"label":"base","setting":"normal","piece":"tangle45","shape":"sideways","storiesOff":false,"netAtOff":13,"readyAfter":2.63,"lineOnCardAfter":null,"cardAtA":"Run through petals to pick them up.","dotOutAtOff":true,"doneAfter":1.83,"cardDownAfter":0.1,"cardAtB":"Hold still.","cards":["Run through petals to pick them up.","Rocks! Wait till they stop, then hang still. I'll go.","Hang still under the knot. I'll untie it.","Run through petals to pick them up."]}
+all played
+EXIT 0

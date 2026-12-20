@@ -1,0 +1,4 @@
+{"label":"head","setting":"easy","piece":"frond43","shape":"upright","storiesOff":false,"readyAfter":null,"lineOnCardAfter":2.8,"cardAtA":"Stand still right here, by the frond.","dotOutAtOff":true,"doneAfter":2.87,"cardDownAfter":2.97,"cardAtB":"Flick up to hop up or over.","cards":["A curled fern! Ferns open for a sloth who waits.","Flick up to hop up or over.","Stand still right here, by the frond."]}
+{"label":"head","setting":"easy","piece":"frond43","shape":"sideways","storiesOff":false,"readyAfter":null,"lineOnCardAfter":2.63,"cardAtA":"Stand still right here, by the frond.","dotOutAtOff":true,"doneAfter":2.93,"cardDownAfter":2.93,"cardAtB":"Flick up to hop up or over.","cards":["A curled fern! Ferns open for a sloth who waits.","Flick up to hop up or over.","Stand still right here, by the frond."]}
+all played
+EXIT 0
