@@ -6,7 +6,23 @@ FRAME NUMBERS ARE A SOFTWARE RENDERER'S: headless Chromium in this container dra
 numbers, not a phone's.
 
 ## FIRST: where it stands, and the exact next step
-(written at the end)
+(the final table at the end of this file holds the head and the bar's counts lines; this list is the next steps, in the lead's order)
+1. **Job 5, the look-down spike (4-9 x 35200), NOT DONE.** Leads: every long frame's whole cost is inside renderSpire (every GameEngine
+   method timed in the page, tools/lookmeth.mjs); this.zoom stayed 0.9343 for 6 s standing on the spot, so the widening is not the usual
+   zoom change. Next: on a QUIET machine, `node reference/qa-reports/ENG-SPIRE2/tools/lookmeth.mjs http://localhost:5300/ 412x915 35200:780`
+   for the frame, then split renderSpire's passes (time each in a scratch copy: the backdrop, the gorge plate / panel, the rock, the
+   ledges, the pieces) to find what is first drawn or first fitted as the look begins; make it under the card in stageReady (general
+   code), then spireprof `SPIREPROF_AT=35200:780` 3 reps, no frame over 50 ms, and the stage's start still at most 120 ms.
+2. **The level check credits 4-9's block 82** (a sealed pocket): validateStage's graph reaches it by p70 -> v21 -> p82, a leap off climbing
+   vine 21 (x 32100, 780..1050) through wall 81 (x 32120..32190, 780..2800), and by drops from p79, p80, p83, p84, p85 and v22 into
+   pockets the ledges over them and the buttresses seal (tools/lc82.mts). The model's vine leaps and drops do not test a full-height
+   wall between take-off and landing. Next: a general wall test on those edges, proven by every stage's levelCheck output unchanged but
+   82 (the lead's condition). Until then w4RealReach on 4-9 is red on 82 alone.
+3. **Job 3, a vine's top never on a fragile floor: half done.** vineTop.ts `vaultWood` / `vineTopFaults` and the toy
+   src/game/vineTopStill.test.ts (`# pass 2 # fail 0`, logs/job3-toy-green.txt) are on the branch, wired into nothing. Next:
+   `npx tsx reference/qa-reports/ENG-SPIRE2/tools/vinetops.mts 4` (every stage the lock builds, layouts 1-4, both settings, and 4-9; it
+   changes no stage); if nothing trips, wire vineTopFaults into levelCheck.ts validateStage beside spireDoorFaults with no list; if a
+   shipped stage trips, send the lead each find with a still and stop (the lead's 6:50 PM ruling).
 
 ## Step 1, the merge
 7ca162520: one merge of d5326a69e (ENG-SPIRECRUMBLE job 4) onto 1d7b770a5, no conflicts (engine.ts drawParticles and its stills only).
@@ -39,11 +55,50 @@ numbers, not a phone's.
 | door toy (4-98) RED on base | src/game/realReachDoor.test.ts `# pass 0 # fail 2`: shrine false, traps p2.0 v1 p1.1, no door gone through | logs/job4-door-toy-red-base-1d7b770a5.txt |
 | door toy GREEN | `# pass 2 # fail 0`: door 1825 p2.0 -> p3.2; the dead end gives nothing new | logs/job4-door-toy-green.txt |
 
-## Job (1), the particles' frame cost
-(below)
+## Job (1), the particles' frame cost: ACCEPTED by the lead 7:39 PM (ruling (a)), at 265b4e59a
+- The brief's guessed cause, half right, half wrong (checkpoint (a)): the effects sheet is never baked or mip-warmed before play (CHECKED:
+  at live only hero-standard.webp is in sheetBake; boss-fx registers on its first draw in play and stays unbaked). But that is not the
+  61 ms frame: from play start the first effects frame costs 22.8 / 27.1 / 18.8 ms against 21.7 / 15.2 / 18.0 before it, and warming it
+  ahead did not help (logs/job1-cause/). The cost was every frame there was a particle: drawing each piece from its own cut gave p95
+  -8% on the same build (logs/job1-cause/ab2-sheet-vs-piece.txt).
+- What changed: bossFx.ts `fxCut` / `warmFxCuts` / `fxCutBytes`, `PARTICLE_PIECES`, `PARTICLE_TINTS`; FxOpts.cut; engine.ts
+  drawFxParticle passes `cut: true` (dust, splash, feather, spark) and the water's tints from PARTICLE_TINTS; stageReady.ts calls
+  warmFxCuts under the card on every stage and names it in the ready line. Memory, fixed: 32 canvases (8 dust + 6 spark 200x200, splash
+  280x209, feather 140x33, and the 8 dust frames in 2 fixed tints) = 4934 KB, made once for the game's life.
+
+| Item | Result | Log |
+|---|---|---|
+| spire toy upright, 5 reps alternating | median p95 base 35.9 head 35.8 = 0.997x; worst base 58.2 head 57.5; frames over 50 base 4 head 2 | logs/job1-spireprof-summary.txt |
+| spire toy sideways | 25.0 vs 27.0 = 1.080x; worst base 61.6 head 41.9; over 50 base 1 head 0 | same |
+| 4-1 upright | 40.5 vs 39.3 = 0.970x; over 50 base 30 head 20 | same |
+| 4-1 sideways | first run 1.113x (both sides drifting rep by rep); head-first rerun 51.8 vs 51.9 = 1.002x, worst base 78.3 head 67.7 (the lead's reading) | logs/job1-spireprof-summary-4-1-sideways-headfirst.txt |
+| "no frame over 50 ms" | NOT met by base either on this machine (it ran ~30% slower than at checkpoint (a)); head no worse on any of the four | same |
+| look, frozen frame, every cut look on screen | control base vs base worst 11/255; spire (7ca162520 vs head) 1835 px over 8/255, worst 50 upright, 1627 px worst 67 sideways; 4-1 1402 px over 8, worst 40; every pixel over 8 is on a particle's outline (4-1 sideways also the swaying ferns, both sides). Accepted by the lead as outline-only; the pairs: stills/pair-*-before-left-after-right.png | logs/job1-fxstill-*.txt |
+| ready line | `fx cuts 32 (4934 KB)` on 4-96 and 4-1, both shapes | logs/job1-fxstill-*.txt |
+
+## Job (2) addition (the lead's 6:50 PM), at 54d798ad7
+ringCatchFaults: an end endClosed calls closed must also stop the full-speed run-off there; if the run-off leaves the ground the end is a
+fault, named. endClosed now needs more than CLOSE_IN (2 px) of overlap: the agreement caught a real false close on the toy (a 0.5 px
+graze of the pillar calling an open end 43 px away closed). 4-9: `110 edges; closed by a wall 30; the run-off agrees 30; disagrees 0;
+ringCatchFaults 0`, both settings (logs/job2-add-agree49.txt). ringCatchWall.test `# pass 4 # fail 0` with the plank plant (a thin plank
+at his chest past an open end: named, both settings) (logs/job2-add-green.txt).
+
+## Job (4) (A) and (B), at 54d798ad7
+- (A) RealReach.coveredTops: a top lying at the same y under floors that cover its whole width, none fragile, every one stood on, counts
+  as stood on. 4-9 "the level check reaches N, the engine never does": 17 -> 1, both settings (only 82) (logs/job4AB-reach49-head.txt);
+  4-1..4-8 both settings base = head every line (logs/job4A-reach-head-4-*.txt against logs/job4-reach-base-1d7b770a5-4-*.txt).
+- (B) RealReach was right: block 82 is NOT a soft-lock (my 6:57 PM find was wrong: my drop test placed him by hand in a gap the
+  buttresses 83 and 84 close, from y 520, 260 over ring 6, where his highest jump rises ~165) (logs/found-block82-gap-walls.txt). A
+  general walk-off aim change was tried and reverted.
 
 ## Job (3), a vine's top never on a fragile floor
-(below)
+Moved to the next step by the lead (7:47 PM). vineTop.ts vaultWood (the platforms the engine's vault reading, ledgeOut, lands on) and
+vineTopFaults (every climbing vine, both ways, no fragile platform in its vault wood); toy src/game/vineTopStill.test.ts `# pass 2 #
+fail 0` (RED case: the vine at x 6000 vaulting left onto a crumbling 5890..6000 named; GREEN: still ground, none; a crumble past
+VAULT_GAP, a swinging liana: none). Not wired; the sweep not run.
+
+## Job (5), the look-down spike: NOT DONE (see FIRST, step 1)
+Reproduced on head: `SPIREPROF_AT=35200:780` 4-9 upright, one 191 ms draw 3.7 s in (under load). Leads only.
 
 ## Found, not mine
 - **4-9's pillar tops "never reached"** (w4RealReach still red on 4-9 for this alone): 16 of the 17 "the level check reaches platform N,
@@ -54,3 +109,16 @@ numbers, not a phone's.
   and 80 (34318..) lands on it (`drop at x 34200 from y 780: grounded ... y 1050 on platform 82`), and nothing takes him back up: every
   jump and double jump from x 32300..36000 tops out at feet y 885 (ring 6 is 780); the vine at 32100 is past the wall. Not looked for a
   Dot rescue in the real page. logs/found-block82-*.txt, tools/drop82.mts, tools/up82.mts. Sent to the lead 6:57 PM.
+  **WITHDRAWN 7:47 PM**: the gap is sealed by buttresses 83 and 84 (y 520..2800); no player reaches it. My drop test placed him there.
+- My misses: I read the lead's 6:50 PM and 6:58 PM messages at 7:41 PM, not after each checkpoint (countermeasure: ReadNotifications
+  before every commit and every long run). In my 7:56 PM message the time was typed, not pasted (date said 7:51 PM). The block 82 find
+  was a placement, not a flight (countermeasure: a find about where he can get is proven by a flight from a place he can reach).
+
+## Learned
+- A first-use cost and a steady cost look alike in one bad frame. Time the frames from play start, with and without the fix, before
+  believing either; and in Chrome's canvas a draw's own timing includes the queued work it flushes.
+- A geometric "closed" or "reachable" needs the engine's word too: the run-off agreement caught a false close, and a drop placed by hand
+  invented a soft-lock that walls made impossible.
+
+## Hours and cost
+6:26 PM ET (start) to (end, below). get_session at 7:52 PM: cost_usd 3.69 (as the session reports it; may not be the whole).
