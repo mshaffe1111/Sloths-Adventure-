@@ -16,6 +16,7 @@ await pg.addInitScript(() => {
     const t = performance.now(); const r = di.apply(this, a); const d = performance.now() - t;
     const rel = performance.now() - window.__t0; const dst = this.canvas === document.querySelector('canvas') ? null : this.canvas;
     if (window.__on && window.__win && dst && rel > window.__win[0] && rel < window.__win[1]) { const key = `${name(a[0])} -> canvas ${dst.width}x${dst.height}`; window.__cnt[key] = (window.__cnt[key] ?? 0) + 1; }
+    if (name(a[0]) === 'spire-wall.webp' && !window.__wallSeen?.[this.canvas.width + 'x' + this.canvas.height]) { (window.__wallSeen ??= {})[this.canvas.width + 'x' + this.canvas.height] = 1; window.__slow.push(`rock bake: canvas ${this.canvas.width}x${this.canvas.height} at ${Math.round(performance.now())} ms`); }
     if (window.__on && d > 3) window.__slow.push(`${Math.round(t - window.__t0)} ms: ${d.toFixed(1)} ms ${name(a[0])} -> ${this.canvas === document.querySelector('canvas') ? 'screen' : `canvas ${this.canvas.width}x${this.canvas.height}`} zoom ${window.__eng ? window.__eng.zoom.toFixed(3) : '?'}`);
     return r;
   };

@@ -1,0 +1,13 @@
+ENG-SPIRE3 job 2 (b), the zoom-back spike, traced 2:45-3:01 PM ET on head (work tree, 1234a6a7a's code), software renderer.
+- spireprof AT=35200:780 upright, 3 reps base and head: no frame over 50 ms on the zoom back (logs/job2-spireprof-35200-3reps.txt).
+- upright with ?gpuprof=1 (per-layer readback): one frame 121-131 ms at zoom 0.811, 'hero' 83.5 (logs/job2-trace-base-gpuprof-layers.txt, base).
+- SIDEWAYS 915x412 without gpuprof: one frame 96-119 ms at zoom 0.661 on base AND head (logs/job2-rock-bakes.txt: base 10079 ms 112.2,
+  head 10107 ms 111.8).
+- renderSpire timed by segment (temporary patch): ` bg 0.1 ground 7.6 decor 0.3 hero 93.9 end 0.0 zoom 0.661`, again
+  ` bg 0.2 ground 10.3 decor 0.5 hero 108.1 end 0.0 zoom 0.661`.
+- No canvas call over 3 ms in that frame on any context (drawImage, getImageData, putImageData, createPattern, fill, stroke, fillRect,
+  on- and off-screen), no off-screen drawImage at all, no createImageBitmap.
+- CPU profile 1.5 s round it (heroprof.mjs): SELF 267ms restore | 208ms setTransform | 177ms (idle) | 78ms (program);
+  INCL drawStandard heroSprite.ts:430 268ms -> restore 267ms; shearStamp spireArt.ts:229 213ms -> setTransform 208ms.
+READING: the time is the canvas's queued drawing flushed at drawStandard's ctx.restore() (and at shearStamp's setTransform), not
+Pokey's clip: the hero is where the flush lands. Why one flush at zoom 0.661 (sideways) / 0.811 (upright) is heavy is NOT found.
