@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 1:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 1:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -34,24 +34,21 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - World 3: 9 of 9 live. World 4: 6 of 9 live (4-1 0.10.12, 4-2 0.10.13, 4-3 + 4-4 0.10.14, 4-5 + 4-6 0.10.15).
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.15 FREEZE 2 fdf87b203 (= what is now live).
 
-## Where every line stands (end of Sat 12-19, every lane STOPPED by 9:20 PM; lane-look scheduled tasks deleted)
-- REL-48, 0.10.16 = 4-8 Her Cliff, Floor by Floor + ENG-DOTQ + ENG-BOTS1 jobs 1-5 + ENG-CARDLIFE jobs 1, 3 + ENG-47DRAW jobs 1, 4:
-  FREEZE afe3ef320, CI 50563798450 31/31 (CHECKED), the full local set green (REPORTED), report head 7f1839c39. Session
-  session_01FhBbYKvCmKYgQhbm8kEEFt. Next steps: its REPORT top and FREEZE.md.
-- DIRECT-47B (4-7 Off the Edge), t-direct-47 284935fbd, CODE HEAD edbc43824 (BOTS1 job 7 in): castBots 4-7 1-40 both, fake and touch,
-  every tier 40/40, 0 rescues; lock 101/102 only 4-7. NOT DONE: darkBots alone on edbc43824 (~30 min). session_01FhBbYL92wXHHJ4HqJ4mj9H.
-- W5 RATERS: rounds 1-3 DONE, vote counted (below, lane log 8:45 PM). Round 4 (directions + one sketch per stage, 390x844) on my go.
-  R1 session_01FhBbYMUUFm3Ez9KcjqZgHi (t-w5-rater-1 41b37be3d), R2 session_01FhBbYKpsHsMm1gcvPZyLcV (727eb5d12),
-  R3 session_01FhBbYJr8urSbm2RQRkY76j (434430f1b). Brief briefs-1219/w5-raters.txt (now with [skip ci]).
-  VOTE: 5-1 Wonder Boy 8 (3/3) | 5-2 Kirby SSU 68 (3/3) | 5-3 Super Meat Boy 77 (3/3) | 5-4 Jungle Hunt 2 (2/3) | 5-5 Hollow Knight 88,
-  pouch after (2/3) | 5-6 Earthworm Jim 41 (3/3) | 5-7 Symphony of the Night 51 (2/3) | 5-8 SMB Wonder 100 (3/3) | 5-9 Ghosts 'n
-  Goblins 6 (3/3). Caveat: R3 saw R1's round 3 before voting (said so); Matt sees both sides of 5-4/5-5/5-7 with the sketches.
-- ENG-FALLFRAME t-eng-fallframe c601bbb2f, code 5298df281: job 1 (net tiles at device scale) DONE; job 2 (b) 'low' bodies HELD: the
-  uncut A/B is largest 2/3 at 4-5's falls (bar 1). Next: the faded bodies drawn from the whole picture under a clip. Nothing of it in a
-  release until the A/B is at 1. session_01FhBbYLXDwCv8TKTmcHYU8H.
-- ENG-SPIRE2 FINAL t-eng-spire2 6de38171b, code 54d798ad7 (accepted). ENG-BOTS1 FINAL 3b7f4665b (job 7 718e5fec8 + 1a52cfe88).
-  ENG-CARDLIFE FINAL a79c486fb (jobs 1+3 39c14ac83 in 0.10.16; job 4 code 5a1648f77 for DIRECT-49B).
-- ENG-SPIRE3: brief written (briefs-1219/eng-spire3.txt), NOT started.
+## Lanes (Sun 12-20; the lead opens each every 30 minutes: lane looks trig_01G2cs9Eo4eUEtpE1JdH8csx :19, trig_01XoPJGQ3DoFQSUFXpZbPUud :49)
+- ENG-SLITCUE session_01FhBbYLYXJtgJ9YhS9fChRT (engine, high): STARTED 1:48 PM. briefs-1219/eng-slitcue.txt: 4-5's tear has no
+  on-screen cue (Matt, live). Base release-0.10.16, branch t-eng-slitcue. Budget 2 h, hard stop 2 h 45 (~4:35 PM). Ships WITH 0.10.16.
+- ENG-SPIRE3 session_01FhBbYMA8wJbk4n4XDWiQuy (engine, high): STARTED 1:49 PM. briefs-1219/eng-spire3.txt (4-9: the level check's
+  wall test for block 82; the look-down stutter; vine tops on creaking boughs, stills only). Base t-eng-spire2 6de38171b. Hard stop ~4:35.
+- W5 RATERS round 4 GO 1:48 PM (directions + a 390x844 sketch per stage; the vote in the message; new rule: every wait place shown
+  on screen and Dot says where; R2 adds its case for 5-4/5-5/5-7): R1 session_01FhBbYMUUFm3Ez9KcjqZgHi, R2 session_01FhBbYKpsHsMm1gcvPZyLcV,
+  R3 session_01FhBbYJr8urSbm2RQRkY76j. Budget 1 h, hard stop 3:20 PM. Then the lead's mix and the sketches to Matt.
+- DIRECT-47B session_01FhBbYL92wXHHJ4HqJ4mj9H: darkBots alone on edbc43824 (1:49 PM), hard stop 2:40 PM.
+- ENG-FALLFRAME session_01FhBbYLXDwCv8TKTmcHYU8H: the faded bodies under a clip (A/B back to 1), then its bar. Hard stop ~4:05 PM.
+- REL-48 session_01FhBbYKvCmKYgQhbm8kEEFt (release-0.10.16 7f1839c39, FREEZE afe3ef320, CI 31/31): IDLE until SLITCUE is accepted;
+  then main's merge + SLITCUE, re-freeze, the full set once, my play, EnK5, the PR on Matt's word.
+- Waiting: DIRECT-49B (after SPIRE3), the engine queue (Next 6).
+- W5 VOTE: 5-1 Wonder Boy 8 (3/3) | 5-2 Kirby SSU 68 (3/3) | 5-3 Super Meat Boy 77 (3/3) | 5-4 Jungle Hunt 2 (2/3) | 5-5 Hollow Knight 88
+  (2/3) | 5-6 Earthworm Jim 41 (3/3) | 5-7 Symphony of the Night 51 (2/3) | 5-8 SMB Wonder 100 (3/3) | 5-9 Ghosts 'n Goblins 6 (3/3).
 
 ## Next, in order (Sun 12-20)
 0. FIRST: ENG-SLITCUE (briefs-1219/eng-slitcue.txt): 4-5's tear has no on-screen cue (Matt, live, 10:39 PM). Matt 11 PM: the fix ships WITH
@@ -77,3 +74,4 @@ CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames
 
 ## Lane log (today)
 - 1:46 PM: START (Matt 1:45 PM: "All right, let's start up for today."). Drill done: RULES.md and STATUS.md read; no notifications queued; no lane running; no lane-look tasks. Yesterday's STATUS saved to reference/archive/status/2026-12-19.md. Order: ENG-SLITCUE first (Matt's ruling: with 0.10.16), W5 round 4, ENG-SPIRE3, DIRECT-47B darkBots, ENG-FALLFRAME's clip draw.
+- 1:49 PM: STARTED ENG-SLITCUE (1:48) and ENG-SPIRE3 (1:49); W5 round 4 GO (1:48); DIRECT-47B darkBots and ENG-FALLFRAME's clip draw resumed (1:49); lane-look tasks re-made (:19, :49).
