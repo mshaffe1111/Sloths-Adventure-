@@ -2,7 +2,7 @@
  * The nets at the device's scale (ENG-FALLFRAME, the lead's ruling 12-19 6:48 PM): a net was baked once at WORLD size and stretched to
  * the screen (dpr x zoom, ~1.8x upright) under smoothing 'high' every frame: 6.6 ms upright, 8.8 sideways at 4-5's fall foot. Now each
  * net is baked at the device's scale, in tiles, and stamped 1:1 (no resample); re-baked on the zoom's step as the backdrop strips' fits
- * are (one tile a frame once the zoom holds, the old bake drawn scaled meanwhile); only the tiles in and next to the view are kept.
+ * are (one tile a frame once the zoom holds, the old bake drawn scaled meanwhile); only the tiles in view (and a ring, once seen) are kept.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -77,8 +77,9 @@ test('memory: only the tiles in and next to the view are held, none bigger than 
   const m = NA.netBakeBytes?.();
   assert.ok(m, 'the bytes held can be read');
   const T = NA.NET_TILE;
-  // the view is 801 x 1762 device px: at most 3 x 5 tiles touch it, plus one ring round them (5 x 7)
-  assert.ok(m.tiles <= 35, `tiles held ${m.tiles}`);
+  // the view (801 x 1762 device px) touches 3 x 4 of this net's tiles; none is baked ahead (ahead, a ring of them held 29.7 MiB at 4-5's
+  // two widest nets upright)
+  assert.equal(m.tiles, 12, `tiles held ${m.tiles}`);
   assert.ok(m.largest <= T * T * 4, `largest ${m.largest}`);
   const whole = Math.ceil((NET.x1 - NET.x0 + 40) * K) * Math.ceil((NET.bottom - NET.top + 40) * K) * 4;
   assert.ok(m.bytes < whole, `held ${m.bytes} under the whole net at this scale ${whole}`);

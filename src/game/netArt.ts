@@ -131,7 +131,7 @@ function bakeTile(n: Net, b: NetBake, c: number, r: number): HTMLCanvasElement |
  * The nets in view, each stamped from its bake at the device's scale, 1:1. Re-baked on the zoom's step as the backdrop strips' fits are
  * (scenery.ts drawFitted): while the scale moves the last bake is drawn scaled; once it holds, at most one tile is baked a frame, and a
  * net switches to its new bake when every tile in view is made. A tile in view with nothing to draw it from (the net's first frame, a net
- * untied) is baked at once. Kept: the tiles in view and one ring round them (baked ahead, one a frame), the rest let go.
+ * untied, a tile scrolling into view) is baked at once. Kept: the tiles in view and one ring round them, the rest let go.
  */
 export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], view: { x0: number; x1: number; y0?: number; y1?: number }) {
   if (NEEDS.some((k) => !netPic(k))) return;
@@ -145,7 +145,6 @@ export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], vi
   const kept = new Set<number>();
   // (one view's width and height of margin: a net that far off is let go whole)
   const mx = view.x1 - view.x0, my = view.y0 === undefined || view.y1 === undefined ? 1e9 : view.y1 - view.y0;
-  const ahead: Array<{ n: Net; b: NetBake; c: number; r: number }> = [];
   for (const n of nets) {
     if (n.x1 < view.x0 - mx || n.x0 > view.x1 + mx || n.bottom < vy0 - my || n.top > vy1 + my) continue;
     kept.add(n.id);
@@ -214,21 +213,17 @@ export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], vi
       }
       ctx.restore();
     }
-    // the ring round the view: baked ahead (one a frame, when the zoom holds), the rest let go
+    // a tile more than one tile out of view is let go (one is kept, so a tile at the view's edge is not baked again and again); none is
+    // baked ahead: a tile coming into view is baked then (about 1.2 ms a tile at 4-5's fall foot, ENG-FALLFRAME), and ahead they held
+    // 29.7 MiB at 4-5's two widest nets upright
     const ring = tilesOver(b, view.x0, view.x1, vy0, vy1, 1);
     for (const id of [...b.tiles.keys()]) {
       const [c, r] = id.split(',').map(Number);
-      if (c < ring.c0 - 1 || c > ring.c1 + 1 || r < ring.r0 - 1 || r > ring.r1 + 1) {
+      if (c < ring.c0 || c > ring.c1 || r < ring.r0 || r > ring.r1) {
         b.tiles.get(id)!.width = 0;
         b.tiles.delete(id);
       }
     }
-    for (let r = ring.r0; r <= ring.r1; r++) for (let c = ring.c0; c <= ring.c1; c++) if (!b.tiles.has(`${c},${r}`)) ahead.push({ n, b, c, r });
-  }
-  while (budget > 0 && ahead.length) {
-    const a = ahead.shift()!;
-    bakeTile(a.n, a.b, a.c, a.r);
-    budget--;
   }
   // a net far out of view is let go whole
   for (const id of [...bakes.keys()]) if (!kept.has(id)) {
