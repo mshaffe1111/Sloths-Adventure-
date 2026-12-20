@@ -7,7 +7,6 @@
  * Every draw returns false until the sheet has loaded, and its caller then draws the old stand-in.
  */
 import { trackAtlas } from './atlasLoader.ts';
-import { canvasLost } from './canvasLost.ts';
 import { FALL_FRAMES } from './w4FallsData.ts';
 
 type Piece = keyof typeof FALL_FRAMES;
@@ -154,29 +153,6 @@ function fadedBody(n: Piece, flip: boolean, left: boolean, right: boolean): HTML
   faded.set(key, cv);
   return cv;
 }
-/**
- * A faded body's visible columns (fadedCols c0..c1), copied 1:1 into their own canvas once and drawn across its whole width: a body
- * drawn from a source rect cut at its clear columns sampled the cut edge differently from the whole picture under the bodies' 'low'
- * smoothing (the within-run uncut A/B at 4-5's fall foot: 2 and 3 over its bar of 1, ENG-FALLFRAME); a whole picture's edge is sampled
- * as the whole picture's, and the area drawn is the cut's. Each copy carries `fallWhole` and `fallC0` (where its columns came from), so
- * tools/perf/uncut.js can draw the whole faded picture in its place for the A/B.
- */
-const crops = new Map<HTMLCanvasElement, HTMLCanvasElement>();
-function bodyCols(pic: HTMLCanvasElement, c: { c0: number; c1: number }): HTMLCanvasElement {
-  const had = crops.get(pic);
-  if (had && had.width === c.c1 - c.c0 && !canvasLost(had, 'fall body columns')) return had;
-  const cv = had ?? document.createElement('canvas');
-  cv.width = c.c1 - c.c0;
-  cv.height = pic.height;
-  const g = cv.getContext('2d');
-  if (!g) return pic;
-  g.clearRect(0, 0, cv.width, cv.height);
-  g.drawImage(pic, c.c0, 0, cv.width, pic.height, 0, 0, cv.width, pic.height);
-  Object.assign(cv, { fallWhole: pic, fallC0: c.c0 });
-  crops.set(pic, cv);
-  return cv;
-}
-
 /** the bodies across a fall, the same every frame (from its place): mixed widths, never the same piece twice in a row */
 function bodies(x0: number, width: number): Body[] {
   const picks: Array<{ n: Piece; e: number; flip: boolean }> = [];
@@ -252,16 +228,13 @@ export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: 
     const c = pic ? fadedCols(pic.width, inL, inR) : null;
     const dx0 = c ? r.x0 + ((r.x1 - r.x0) * c.c0) / pic!.width : r.x0;
     const dw = c ? ((r.x1 - r.x0) * (c.c1 - c.c0)) / pic!.width : r.x1 - r.x0;
-    // (those columns from their own copy, drawn whole across: bodyCols)
-    const cols = pic && c ? bodyCols(pic, c) : null;
     // (edge to edge, no overlap: the water is see-through, so an overlap would show as a line across it. Each tile only its rows inside
     //  the box: the clip cut the rest away unseen, but it was still filled (4-42's fall over the moss: drawcheck's drawImageScreens 8.29
     //  over 7.5 upright, ENG-47B))
     for (let y = w.top - th + off; y < w.bottom; y += th) {
       const v0 = Math.max(0, (w.top - y) / th), v1 = Math.min(1, (w.bottom - y) / th);
       if (!(v1 > v0)) continue;
-      if (cols && cols !== pic) ctx.drawImage(cols, 0, v0 * cols.height, cols.width, (v1 - v0) * cols.height, dx0, y + v0 * th, dw, (v1 - v0) * th);
-      else if (pic && c) ctx.drawImage(pic, c.c0, v0 * pic.height, c.c1 - c.c0, (v1 - v0) * pic.height, dx0, y + v0 * th, dw, (v1 - v0) * th);
+      if (pic && c) ctx.drawImage(pic, c.c0, v0 * pic.height, c.c1 - c.c0, (v1 - v0) * pic.height, dx0, y + v0 * th, dw, (v1 - v0) * th);
       else blit(ctx, b.n, r.x0, y, r.x1 - r.x0, th, b.flip, v0, v1);
     }
   }
