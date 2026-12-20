@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: the eagle keeps a steady rhythm: calm, a warning, a sweep, then calm again, the sweep changing side each time
+ok 1 - the eagle keeps a steady rhythm: calm, a warning, a sweep, then calm again, the sweep changing side each time
+  ---
+  duration_ms: 1.632729
+  type: 'test'
+  ...
+# Subtest: outside a watched stretch the eagle stays away
+ok 2 - outside a watched stretch the eagle stays away
+  ---
+  duration_ms: 0.76428
+  type: 'test'
+  ...
+# Subtest: the shadow crosses the whole view during a sweep
+ok 3 - the shadow crosses the whole view during a sweep
+  ---
+  duration_ms: 0.138039
+  type: 'test'
+  ...
+# Subtest: crouching inside a bush or hanging inside a hanging bush hides him; standing in a bush or out in the open does not
+ok 4 - crouching inside a bush or hanging inside a hanging bush hides him; standing in a bush or out in the open does not
+  ---
+  duration_ms: 0.166544
+  type: 'test'
+  ...
+# Subtest: the shadow sees him only during the sweep, only near it, and only once a sweep
+ok 5 - the shadow sees him only during the sweep, only near it, and only once a sweep
+  ---
+  duration_ms: 0.093091
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 265.869891
+EXIT 0

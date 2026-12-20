@@ -1,0 +1,42 @@
+CPU profile over 20289.9 ms (self time, top 40: ms, %):
+      8966  44.2%  save (native)
+    6677.1  32.9%  restore (native)
+    3453.1    17%  (program) (native)
+     116.6   0.6%  (garbage collector) (native)
+     111.5   0.5%  drawImage (native)
+      75.2   0.4%  drawPopups /src/game/engine.ts
+      63.4   0.3%  update /src/game/engine.ts
+      46.6   0.2%  getImageData (native)
+      40.6   0.2%  tick /src/components/dot/DotGuide.tsx
+      30.2   0.1%  render /src/game/engine.ts
+        26   0.1%  blit /src/game/w4FallsArt.ts
+      25.9   0.1%  P.update (native)
+        23   0.1%  getContext (native)
+      22.5   0.1%  P.render (native)
+      20.1   0.1%  draw /src/game/pieces/fallsPiece.ts
+      19.9   0.1%  requestAnimationFrame (native)
+        17   0.1%  drawFitted /src/game/scenery.ts
+      16.5   0.1%  fernFrond /src/game/flora.ts
+      14.3   0.1%  drawStrip /src/game/scenery.ts
+      13.7   0.1%  step /src/game/w4Play.ts
+      12.7   0.1%  stampDecor /src/game/envKit.ts
+      11.6   0.1%  fill (native)
+      11.3   0.1%  getGamepads (native)
+        11   0.1%  setFrame /src/components/dot/DotGuide.tsx
+      10.7   0.1%  safeNow /src/components/dot/DotGuide.tsx
+      10.6   0.1%  drawProtoScene /src/game/protoArt.ts
+       9.5     0%  getTransform (native)
+         9     0%  draw /src/game/envKit.ts
+       8.5     0%  drawFallFoot /src/game/w4FallsArt.ts
+       8.4     0%  layerWpx /src/game/scenery.ts
+       8.4     0%  rgba /src/game/artKit.ts
+       8.3     0%  resizeCanvas /src/game/engine.ts
+       8.2     0%  renderSwayLeaves /src/game/life.ts
+       8.1     0%  grownRects /src/game/dotGuidePerch.ts
+         8     0%  journeyStages /src/game/badges.ts
+       7.5     0%  bakeDecor /src/game/envKit.ts
+       7.1     0%  paintDecorAt /src/game/envKit.ts
+         7     0%  updateCamera /src/game/engine.ts
+         7     0%  runDecorQueue /src/game/envKit.ts
+       6.9     0%  gunnera /src/game/envKit.ts
+SPIREPROF 4-5-412x915-x1-q0-at4800_4200-nocard-prof card=false frames=252 fps=12.57 work p50=55.5 p95=119.8 max=242.4 draw p95=119.6 gaps>50=249 worstGap=269.7 quality=0 hero={"x":4800,"y":4200,"zoom":0.9363636363636364}

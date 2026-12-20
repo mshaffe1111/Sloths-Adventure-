@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: a trunk too tall to jump is climbed, never jumped or glided through; one a jump clears is no wall
+ok 1 - a trunk too tall to jump is climbed, never jumped or glided through; one a jump clears is no wall
+  ---
+  duration_ms: 426.999611
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3089.215054
+EXIT 0

@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: every world has a backdrop recipe, a ground, a grass edge and a wildlife kit
+ok 1 - every world has a backdrop recipe, a ground, a grass edge and a wildlife kit
+  ---
+  duration_ms: 0.713465
+  type: 'test'
+  ...
+# Subtest: the ten worlds do not all share one skyline or one ground
+ok 2 - the ten worlds do not all share one skyline or one ground
+  ---
+  duration_ms: 8.437153
+  type: 'test'
+  ...
+# Subtest: changing the scene seed notifies listeners once and only when it really changes
+ok 3 - changing the scene seed notifies listeners once and only when it really changes
+  ---
+  duration_ms: 0.192342
+  type: 'test'
+  ...
+# Subtest: rolled seeds are non-zero integers and (almost always) different
+ok 4 - rolled seeds are non-zero integers and (almost always) different
+  ---
+  duration_ms: 0.225706
+  type: 'test'
+  ...
+# Subtest: the look of a world is stable for a seed, varies between seeds, and keeps its identity
+ok 5 - the look of a world is stable for a seed, varies between seeds, and keeps its identity
+  ---
+  duration_ms: 0.521975
+  type: 'test'
+  ...
+# Subtest: wildlife kits never ask for more than a few dozen things
+ok 6 - wildlife kits never ask for more than a few dozen things
+  ---
+  duration_ms: 0.082521
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 840.546718
+EXIT 0

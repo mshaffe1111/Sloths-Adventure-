@@ -34,16 +34,18 @@ const hash = (n: number) => {
   return v - Math.floor(v);
 };
 
-function blit(ctx: CanvasRenderingContext2D, n: Piece, x: number, y: number, w: number, h: number, flip = false) {
+/** draw piece `n` into (x, y, w, h), mirrored if `flip`; only the rows v0..v1 of it (shares of its height: the rest is never drawn) */
+function blit(ctx: CanvasRenderingContext2D, n: Piece, x: number, y: number, w: number, h: number, flip = false, v0 = 0, v1 = 1) {
   const f = FALL_FRAMES[n];
+  const sy = f.y + v0 * f.h, sh = (v1 - v0) * f.h, dy = v0 * h, dh = (v1 - v0) * h;
   if (!flip) {
-    ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+    ctx.drawImage(img!, f.x, sy, f.w, sh, x, y + dy, w, dh);
     return;
   }
   ctx.save();
   ctx.translate(x + w, y);
   ctx.scale(-1, 1);
-  ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+  ctx.drawImage(img!, f.x, sy, f.w, sh, 0, dy, w, dh);
   ctx.restore();
 }
 
@@ -113,6 +115,15 @@ export function fallFade(sides: 1 | 2): { e0: number; mid: number; e1: number } 
   const span = 1 + INNER_SPREAD * sides;
   const mid = (INNER_SPREAD + 0.5 - (1 - BODY_OVERLAP) / 2) / span;
   return { e0: FALL_EDGE, mid, e1: 2 * mid - FALL_EDGE };
+}
+/**
+ * the columns of a faded body picture `w` px wide that it paints (c0..c1): an inner side's columns over its spray edge are clear (the
+ * fade is 0 from the side to e0: a column is clear when its middle is), and are left out but for two clear columns at the cut (the
+ * smoothing reads up to two either side)
+ */
+export function fadedCols(w: number, left: boolean, right: boolean): { c0: number; c1: number } {
+  const e0 = fallFade(left && right ? 2 : 1).e0 * w;
+  return { c0: left ? Math.max(0, Math.floor(e0 - 0.5) - 1) : 0, c1: right ? Math.min(w, Math.ceil(w - e0 + 0.5) + 1) : w };
 }
 /** each body picture with its inner side(s) faded (FALL_EDGE..FALL_FADE), baked once: by piece, flip and which sides are inner */
 const faded = new Map<string, HTMLCanvasElement | null>();
@@ -208,10 +219,19 @@ export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: 
     const r = fallBodyRect(b, bw, all.length);
     const inL = b.k > 0, inR = b.k < all.length - 1;
     const pic = inL || inR ? fadedBody(b.n, b.flip, inL, inR) : null;
-    // (edge to edge, no overlap: the water is see-through, so an overlap would show as a line across it)
+    // (a faded picture is CLEAR over each inner side's spray edge (fallFade e0): those columns change no pixel, so they are not drawn,
+    //  two clear columns kept at each cut so the smoothing at the edge reads the same clear. 4-42's fall: ENG-FALLDRAW)
+    const c = pic ? fadedCols(pic.width, inL, inR) : null;
+    const dx0 = c ? r.x0 + ((r.x1 - r.x0) * c.c0) / pic!.width : r.x0;
+    const dw = c ? ((r.x1 - r.x0) * (c.c1 - c.c0)) / pic!.width : r.x1 - r.x0;
+    // (edge to edge, no overlap: the water is see-through, so an overlap would show as a line across it. Each tile only its rows inside
+    //  the box: the clip cut the rest away unseen, but it was still filled (4-42's fall over the moss: drawcheck's drawImageScreens 8.29
+    //  over 7.5 upright, ENG-47B))
     for (let y = w.top - th + off; y < w.bottom; y += th) {
-      if (pic) ctx.drawImage(pic, r.x0, y, r.x1 - r.x0, th);
-      else blit(ctx, b.n, r.x0, y, r.x1 - r.x0, th, b.flip);
+      const v0 = Math.max(0, (w.top - y) / th), v1 = Math.min(1, (w.bottom - y) / th);
+      if (!(v1 > v0)) continue;
+      if (pic && c) ctx.drawImage(pic, c.c0, v0 * pic.height, c.c1 - c.c0, (v1 - v0) * pic.height, dx0, y + v0 * th, dw, (v1 - v0) * th);
+      else blit(ctx, b.n, r.x0, y, r.x1 - r.x0, th, b.flip, v0, v1);
     }
   }
   ctx.restore();

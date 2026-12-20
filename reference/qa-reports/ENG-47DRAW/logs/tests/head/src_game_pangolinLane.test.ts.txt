@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: the pangolin mum is a fair World 3 kind: a lane roller (a charger aiming ahead), her ball low enough to jump
+ok 1 - the pangolin mum is a fair World 3 kind: a lane roller (a charger aiming ahead), her ball low enough to jump
+  ---
+  duration_ms: 3.839254
+  type: 'test'
+  ...
+# Subtest: laid free, her first roll is slow and harmless; she rolls end to end whichever side he is on; the second roll hurts (Normal)
+ok 2 - laid free, her first roll is slow and harmless; she rolls end to end whichever side he is on; the second roll hurts (Normal)
+  ---
+  duration_ms: 3.678177
+  type: 'test'
+  ...
+# Subtest: laid free, her first roll is slow and harmless; she rolls end to end whichever side he is on; the second roll hurts (Easy)
+ok 3 - laid free, her first roll is slow and harmless; she rolls end to end whichever side he is on; the second roll hurts (Easy)
+  ---
+  duration_ms: 0.466306
+  type: 'test'
+  ...
+# Subtest: a charger NOT laid free (World 6's tayra) is unchanged: its first charge hurts on both settings, at full speed, at him
+ok 4 - a charger NOT laid free (World 6's tayra) is unchanged: its first charge hurts on both settings, at full speed, at him
+  ---
+  duration_ms: 2.472297
+  type: 'test'
+  ...
+# Subtest: the lane toy in the real engine (normal): a sloth standing in her lane is not hurt by the free roll, and is by the next
+ok 5 - the lane toy in the real engine (normal): a sloth standing in her lane is not hurt by the free roll, and is by the next
+  ---
+  duration_ms: 93.150741
+  type: 'test'
+  ...
+# Subtest: the lane toy in the real engine (easy): a sloth standing in her lane is not hurt by the free roll, and is by the next
+ok 6 - the lane toy in the real engine (easy): a sloth standing in her lane is not hurt by the free roll, and is by the next
+  ---
+  duration_ms: 79.979014
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2141.103846
+EXIT 0

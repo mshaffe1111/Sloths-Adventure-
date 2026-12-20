@@ -22,9 +22,10 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PlayerState } from '../types.ts';
 import { MOSS, mossAt, mossCamBox, mossPath, mossS, MOSS_CAM, type MossPath, type MossRide, type MossRun } from '../mossSlide.ts';
 import { PHYS } from '../physics.ts';
-import { MOSS_FACE } from '../mossBody.ts';
+import { MOSS_FACE, mossFaces, mossFaceX, mossFills, type MossFace } from '../mossBody.ts';
 import { drawSlidePokey, MOSS_ART, MOSS_ART_FIT, mossPic, mossRockB, warmMossArt, type SlideCell } from '../mossArt.ts';
 import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
+import { groundBanks } from '../protoArt.ts';
 
 /**
  * How the painting is laid along a run:
@@ -35,6 +36,10 @@ import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
  *   lipCut  the lip picture is drawn from this x of it (world px): its flat top and face; the ramp left of it lies under the crust
  *   face    under a lip end the rock breaks off: every `step` px down it steps in by the `jag` profile plus `slant` a step, `max` at most
  *   col     the rock under a run is drawn in columns this wide (px, a 512 tile's divisor), each from its own highest surface down
+ *   slot    under a lip whose undercut a bank of ground meets (mossBody.ts mossFills; protoArt.ts groundBanks: its soil runs on down, never
+ *           a thin ledge over open air), the run's rock is laid BEHIND the floor (layer 'under', before
+ *           the ground) from `into` px inside the drawn face out to `under` px under the floor's near end, from the floor's top down: the
+ *           rock reads as one mass from the lip down to the ledge, no slot of backdrop between them (ENG-47DRAW)
  *   join    where a floor meets a run's ground end, the moss's rock is laid over the floor's end, fading out `w` px onto it in `step` px
  *           strips, from `under` px below the floor's top (its walking band stays its own); a floor's end within `near` px of the run's
  */
@@ -43,6 +48,7 @@ export const MOSS_LAY = {
   face: MOSS_FACE,
   col: 128,
   join: { w: 72, step: 12, under: 34, near: 8 },
+  slot: { into: 6, under: 120 },
 } as const;
 /**
  * His slide frames (drawHero):
@@ -71,6 +77,8 @@ class MossPiece implements StagePiece {
   private firstRide = NaN;
   /** each floor that meets a run's ground end (mossJoins): its rock feathered over the floor's end */
   private readonly joins: MossJoin[];
+  /** each lip face a floor meets under its undercut (mossFills), with that floor's top and near end: the rock drawn behind it (drawSlot) */
+  private readonly slots: MossSlot[];
 
   constructor(stage: GeneratedStage) {
     this.paths = (stage.moss ?? []).map(mossPath);
@@ -81,7 +89,11 @@ class MossPiece implements StagePiece {
     this.states = this.rocks.map(newSlideRock);
     this.burst = this.rocks.map(() => NaN);
     this.joins = mossJoins(this.paths, stage.platforms);
-    this.layers = this.rocks.length || this.joins.length ? ['back', 'world'] : ['back'];
+    // (only a floor that is a bank of ground, its soil running on down out of sight: under a thin ledge the drop is open air all along it,
+    //  and rock hung under its near end stood as a box with a straight side, 4-7's lip B)
+    const banks = groundBanks(stage.platforms);
+    this.slots = mossFaces(this.paths).flatMap((f) => (f.lip ? mossFills([f], stage.platforms).filter(({ floor }) => banks.includes(floor)).map(({ floor }) => ({ face: f, top: floor.y, near: f.out > 0 ? floor.x : floor.x + floor.width })) : []));
+    this.layers = [...(this.slots.length ? ['under' as const] : []), 'back', ...(this.rocks.length || this.joins.length ? ['world' as const] : [])];
     // (4-1's painted rock and its grit: their sheets loading from the stage's start)
     if (this.rocks.length) { w4ArtReady(); w4GritReady(); }
   }
@@ -153,6 +165,10 @@ class MossPiece implements StagePiece {
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, vx0 = v.x - 40, vx1 = v.x + v.w / v.zoom + 40, foot = v.y + v.h / v.zoom + 40;
+    if (layer === 'under') {
+      for (const sl of this.slots) drawSlot(ctx, this.paths[sl.face.run], sl, vx0, vx1, v.y - 40, foot);
+      return;
+    }
     if (layer === 'world') {
       // (the moss's rock feathered over the end of each floor that meets a run: no straight seam where two paintings of rock meet)
       for (const j of this.joins) if (j.x + MOSS_LAY.join.w > vx0 && j.x - MOSS_LAY.join.w < vx1) drawJoin(ctx, j, v.y - 40, foot);
@@ -340,6 +356,39 @@ function rockRect(ctx: CanvasRenderingContext2D, takes: ReadonlyArray<HTMLImageE
     const ya = Math.max(y0, ty), yb = Math.min(y1, ty + T.h);
     ctx.drawImage(pic, (a - tx) * sx, (ya - ty) * sy, (b - a) * sx, (yb - ya) * sy, a, ya, b - a, yb - ya);
   }
+}
+
+/** a lip face a floor meets under its undercut: the face, the floor's top, its near end's x */
+interface MossSlot { face: MossFace; top: number; near: number }
+
+/**
+ * The rock behind the floor under a lip (MOSS_LAY.slot), drawn before the ground: from MOSS_LAY.slot.into inside the drawn face (the body,
+ * drawn later in the same takes from the same origin, lies over that overlap with the same pixels) out to MOSS_LAY.slot.under past the
+ * floor's near end (the floor's own ground covers that), from the floor's top down to `foot`. The face itself, drawn and solid, is the
+ * body's (mossBody.ts MOSS_FACE), unchanged.
+ */
+function drawSlot(ctx: CanvasRenderingContext2D, m: MossPath, sl: MossSlot, vx0: number, vx1: number, top: number, foot: number) {
+  const f = sl.face, S = MOSS_LAY.slot, F = MOSS_FACE;
+  const y0 = Math.max(sl.top, top), outer = sl.near + f.out * S.under;
+  if (!(foot > y0)) return;
+  const inner = f.x - f.out * (F.max + S.into);
+  if (Math.max(inner, outer) < vx0 || Math.min(inner, outer) > vx1) return;
+  const takes = loadedTakes();
+  if (!takes[0]) return;
+  ctx.save();
+  ctx.beginPath();
+  // (the face, `into` inside it, from the floor's top down: at each of its drawn points, and where it crosses the top)
+  ctx.moveTo(mossFaceX(f, y0)! - f.out * S.into, y0);
+  const base = f.y + F.top;
+  for (let i = Math.max(0, Math.ceil((y0 - base) / F.step)), y = base + i * F.step; y < foot; i++, y += F.step) if (y > y0) ctx.lineTo(mossFaceX(f, y)! - f.out * S.into, y);
+  ctx.lineTo(mossFaceX(f, foot)! - f.out * S.into, foot);
+  ctx.lineTo(outer, foot);
+  ctx.lineTo(outer, y0);
+  ctx.closePath();
+  ctx.clip();
+  const C = MOSS_LAY.col, o = rockOrigin(m.run), xa = Math.max(Math.min(inner, outer), vx0), xb = Math.min(Math.max(inner, outer), vx1);
+  for (let cx = o.x + Math.floor((xa - o.x) / C) * C; cx < xb; cx += C) rockRect(ctx, takes, o, Math.max(cx, xa), Math.min(cx + C, xb), y0, foot);
+  ctx.restore();
 }
 
 /** a floor meeting a run's ground end: the end's x, the floor's top, and the side the floor is on (-1 left of the run, 1 right) */

@@ -1,0 +1,30 @@
+draw check: 4-42, 4-5-falls at q0, upright and sideways, 4 spots each
+[land 23:01:13] uncut spots: 4-42 land spot 0 (x 450): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 23:01:14] uncut spots: 4-42 port spot 0 (x 450): cut vs uncut 34 channel values differ (largest 1), 6 draws put back; control 0
+[land 23:01:17] uncut spots: 4-42 land spot 1 (x 2350): cut vs uncut 112 channel values differ (largest 1), 17 draws put back; control 0
+[port 23:01:19] uncut spots: 4-42 port spot 1 (x 2350): cut vs uncut 169 channel values differ (largest 1), 24 draws put back; control 0
+[land 23:01:21] uncut spots: 4-42 land spot 2 (x 2350): cut vs uncut 109 channel values differ (largest 1), 18 draws put back; control 0
+[port 23:01:24] uncut spots: 4-42 port spot 2 (x 2350): cut vs uncut 169 channel values differ (largest 1), 25 draws put back; control 0
+[land 23:01:26] uncut spots: 4-42 land spot 3 (x 3350): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:01:26] 4-42 land 40s 4 spots, 32 counted frames, 107 sites 
+[port 23:01:28] uncut spots: 4-42 port spot 3 (x 3350): cut vs uncut 0 channel values differ (largest 0), 4 draws put back; control 0
+[port 23:01:28] 4-42 port 43s 4 spots, 33 counted frames, 95 sites 
+[land 23:01:56] uncut spots: 4-5-falls land spot 0 (x 4800): cut vs uncut 1517 channel values differ (largest 1), 124 draws put back; control 0
+[land 23:01:56] 4-5-falls land 31s 1 spots, 8 counted frames, 67 sites 
+[port 23:02:00] uncut spots: 4-5-falls port spot 0 (x 4800): cut vs uncut 2650 channel values differ (largest 1), 117 draws put back; control 0
+[port 23:02:00] 4-5-falls port 32s 1 spots, 9 counted frames, 63 sites 
+
+✓ 4-42 port
+✓ 4-5-falls port
+✓ 4-42 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-5-falls land
+  note shrunkOver2_5x 5.00 at spot 0 (x 4800) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 4.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (94 s; raw results in /tmp/drawcheck-aARuvo)
+EXIT 0

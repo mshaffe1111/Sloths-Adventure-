@@ -550,7 +550,7 @@ export interface DirectLevel {
   patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience;
   /** a TOY's own World 4 pieces no row lays (a fall, a boulder plug, a pool and its log, a thief and its petal), laid after everything
    *  its rows lay (the falls toy's, direct/fallsHarness.ts). Never a level's: a level lays only rows */
-  w4?: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4;
+  w4?: (platforms: readonly Platform[], firstId: number, firstCid: number, firstVid: number) => ToyW4;
   /** a TOY's own World 4 extras where no row lays them (a lookout capuchin, a curtain of water: w4Play.ts W4Extras), after its rows' and
    *  its `w4` pieces' (the veiled lookout's toy, direct/lookoutHarness.ts, ENG-45A job 4). Never a level's: a level lays only rows */
   w4Extras?: () => Partial<import('../w4Play.ts').W4Extras>;
@@ -576,18 +576,20 @@ export function withPatience(st: GeneratedStage, make: (platforms: readonly Plat
 
 /** what a toy's World 4 hook lays (DirectLevel.w4): its platforms (ids from `firstId` on), its collectibles (ids from `firstCid` on: a
  *  thief's petal), its falls, its pools and its monkeys */
-export interface ToyW4 { platforms: Platform[]; collectibles?: Collectible[]; falls?: Waterfall[]; pools?: Pool[]; monkeys?: Array<Capuchin & { petalId?: number }> }
+export interface ToyW4 { platforms: Platform[]; collectibles?: Collectible[]; falls?: Waterfall[]; pools?: Pool[]; monkeys?: Array<Capuchin & { petalId?: number }>; /** vines of its own (ids from `firstVid` on) */ vines?: Vine[]; /** Dot's knots (w4Kit.ts DotKnot) */ knots?: import('../w4Kit.ts').DotKnot[] }
 /** a stage with a toy's own World 4 pieces added after its rows: their platforms and collectibles, and the falls, pools and monkeys in its
  *  World 4 extras */
-export function withToyW4(st: GeneratedStage, make: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4): GeneratedStage {
+export function withToyW4(st: GeneratedStage, make: (platforms: readonly Platform[], firstId: number, firstCid: number, firstVid: number) => ToyW4): GeneratedStage {
   const firstId = st.platforms.reduce((m, p) => Math.max(m, p.id), 0) + 1;
   const firstCid = st.collectibles.reduce((m, c) => Math.max(m, c.id), 0) + 1;
-  const { platforms, collectibles = [], falls = [], pools = [], monkeys = [] } = make(st.platforms, firstId, firstCid);
+  const firstVid = st.vines.reduce((m, v) => Math.max(m, v.id), 0) + 1;
+  const { platforms, collectibles = [], falls = [], pools = [], monkeys = [], vines = [], knots = [] } = make(st.platforms, firstId, firstCid, firstVid);
   st.platforms.push(...platforms);
   st.collectibles.push(...collectibles);
-  const proto = (st as GeneratedStage & { proto?: { w4?: { falls?: Waterfall[]; pools?: Pool[]; monkeys?: ToyW4['monkeys'] } } }).proto!;
+  st.vines.push(...vines);
+  const proto = (st as GeneratedStage & { proto?: { w4?: { falls?: Waterfall[]; pools?: Pool[]; monkeys?: ToyW4['monkeys']; knots?: ToyW4['knots'] } } }).proto!;
   const w4 = proto.w4 ?? {};
-  proto.w4 = { ...w4, falls: [...(w4.falls ?? []), ...falls], pools: [...(w4.pools ?? []), ...pools], monkeys: [...(w4.monkeys ?? []), ...monkeys] };
+  proto.w4 = { ...w4, falls: [...(w4.falls ?? []), ...falls], pools: [...(w4.pools ?? []), ...pools], monkeys: [...(w4.monkeys ?? []), ...monkeys], ...(knots.length ? { knots: [...(w4.knots ?? []), ...knots] } : {}) };
   return st;
 }
 

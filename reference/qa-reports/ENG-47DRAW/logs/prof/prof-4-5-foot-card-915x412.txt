@@ -1,0 +1,42 @@
+CPU profile over 20314.7 ms (self time, top 40: ms, %):
+    9695.6  47.7%  drawImage (native)
+      7990  39.3%  (program) (native)
+    1267.8   6.2%  restore (native)
+     129.3   0.6%  fill (native)
+      93.4   0.5%  fernFrond /src/game/flora.ts
+      87.6   0.4%  drawPopups /src/game/engine.ts
+      68.8   0.3%  update /src/game/engine.ts
+      45.5   0.2%  getContext (native)
+      40.7   0.2%  P.render (native)
+      40.3   0.2%  tick /src/components/dot/DotGuide.tsx
+      35.9   0.2%  save (native)
+      29.5   0.1%  P.update (native)
+      29.3   0.1%  requestAnimationFrame (native)
+      27.1   0.1%  render /src/game/engine.ts
+      24.5   0.1%  drawFallBodies /src/game/w4FallsArt.ts
+      24.3   0.1%  resizeCanvas /src/game/engine.ts
+      24.2   0.1%  (garbage collector) (native)
+      22.6   0.1%  drawGroundChunks /src/game/protoArt.ts
+      16.8   0.1%  bakeDecor /src/game/envKit.ts
+      16.2   0.1%  gunnera /src/game/envKit.ts
+      15.6   0.1%  clearRect (native)
+      15.5   0.1%  (idle) (native)
+      14.6   0.1%  updateCamera /src/game/engine.ts
+      14.1   0.1%  stampDecor /src/game/envKit.ts
+      12.7   0.1%  drawProtoScene /src/game/protoArt.ts
+      12.5   0.1%  draw /src/game/envKit.ts
+      12.4   0.1%  f /src/game/artKit.ts
+      12.3   0.1%  setFrame /src/components/dot/DotGuide.tsx
+      11.9   0.1%  renderScenery /src/game/scenery.ts
+      11.2   0.1%  getTransform (native)
+      11.1   0.1%  getImageData (native)
+      10.3   0.1%  draw /src/game/terrain.ts
+       9.9     0%  rgba /src/game/artKit.ts
+       9.7     0%  dotOut /src/game/w4Play.ts
+       9.3     0%  tick /src/game/dotGuide.ts
+       8.7     0%  drawFitted /src/game/scenery.ts
+       8.6     0%  stroke (native)
+       8.5     0%  beginPath (native)
+       8.4     0%  quadraticCurveTo (native)
+       8.3     0%  GameEngine.loop /src/game/engine.ts
+SPIREPROF 4-5-915x412-x1-q0-at4800_4200-prof card=false frames=275 fps=13.73 work p50=35.4 p95=82.5 max=114.8 draw p95=81.2 gaps>50=269 worstGap=167.9 quality=0 hero={"x":4800,"y":4200,"zoom":0.762962962962963}

@@ -11,10 +11,6 @@ its type, style, art and flags. Nothing here is typed by hand. Built on branch e
 
 | array | kind | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 | first | stages | laid at |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| drafts47 | across |  |  |  | 2 |  |  |  |  |  |  | 4-7 | 1 |  |
-| drafts47 | bonus |  |  |  | 2 |  |  |  |  |  |  | 4-7 | 1 |  |
-| drafts47 | rock |  |  |  | 3 |  |  |  |  |  |  | 4-7 | 1 |  |
-| drafts47 | up |  |  |  | 4 |  |  |  |  |  |  | 4-7 | 1 |  |
 | updrafts | (none) |  |  |  | 11 |  |  |  |  |  |  | 4-7 | 1 | W4 src/game/protoStage.ts:5762 |
 
 ## animal

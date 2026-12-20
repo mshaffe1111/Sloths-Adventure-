@@ -1,0 +1,25 @@
+TAP version 13
+# FOUND a knot of Dot's that frees a vine on 4-8
+# FOUND a boulder over a floor on 4-8
+# Subtest: Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 1 - Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+  ---
+  duration_ms: 2457.029452
+  type: 'test'
+  ...
+# Subtest: walking along the floor under a boulder never moves it, and it is no wall down there
+ok 2 - walking along the floor under a boulder never moves it, and it is no wall down there
+  ---
+  duration_ms: 852.821539
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6054.424693
+EXIT 0

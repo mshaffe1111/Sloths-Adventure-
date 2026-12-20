@@ -1,0 +1,42 @@
+CPU profile over 20333.1 ms (self time, top 40: ms, %):
+    8891.3  43.7%  save (native)
+    7095.8  34.9%  restore (native)
+    3314.5  16.3%  (program) (native)
+     151.5   0.7%  drawImage (native)
+      55.8   0.3%  drawPopups /src/game/engine.ts
+      36.4   0.2%  blit /src/game/w4FallsArt.ts
+      34.7   0.2%  fernFrond /src/game/flora.ts
+        29   0.1%  stampDecor /src/game/envKit.ts
+      28.7   0.1%  update /src/game/engine.ts
+      27.5   0.1%  getImageData (native)
+      27.2   0.1%  tick /src/components/dot/DotGuide.tsx
+      25.8   0.1%  getContext (native)
+      25.3   0.1%  P.update (native)
+      24.3   0.1%  P.render (native)
+      21.3   0.1%  render /src/game/engine.ts
+      18.9   0.1%  (idle) (native)
+      16.4   0.1%  fill (native)
+      15.7   0.1%  calmPools /src/game/engine.ts
+      13.6   0.1%  setFrame /src/components/dot/DotGuide.tsx
+      13.1   0.1%  bakeDecor /src/game/envKit.ts
+      12.7   0.1%  requestAnimationFrame (native)
+      12.5   0.1%  gunnera /src/game/envKit.ts
+      12.4   0.1%  (garbage collector) (native)
+        12   0.1%  drawProtoScene /src/game/protoArt.ts
+      10.9   0.1%  renderScenery /src/game/scenery.ts
+      10.8   0.1%  draw /src/game/envKit.ts
+      10.6   0.1%  drawGroundChunks /src/game/protoArt.ts
+       9.9     0%  drawHeroSloth /src/game/vectorArt.ts
+       9.7     0%  drawFallFoot /src/game/w4FallsArt.ts
+       9.7     0%  resizeCanvas /src/game/engine.ts
+       8.6     0%  dotOut /src/game/w4Play.ts
+       8.5     0%  drawNets /src/game/netArt.ts
+       8.2     0%  ensure /src/game/scenery.ts
+       7.7     0%  stepW4 /src/game/engine.ts
+       7.4     0%  rgba /src/game/artKit.ts
+         7     0%  guideView /src/game/engine.ts
+       6.2     0%  drawCalmWater /src/game/engine.ts
+       5.8     0%  isContextLost (native)
+       5.6     0%  wayDodgeOn /src/game/engine.ts
+       5.6     0%  pickLesson /src/game/lessons.ts
+SPIREPROF 4-5-412x915-x1-q0-at4800_4200-prof card=false frames=274 fps=13.7 work p50=54.4 p95=102.8 max=137.7 draw p95=102.3 gaps>50=271 worstGap=171.5 quality=0 hero={"x":4800,"y":4200,"zoom":0.9363636363636364}

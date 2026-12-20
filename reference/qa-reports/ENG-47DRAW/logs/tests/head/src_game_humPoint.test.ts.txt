@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: a. the level is a pure function of distance: silent past its reach, loudest near, monotone, Easy louder and never over 1
+ok 1 - a. the level is a pure function of distance: silent past its reach, loudest near, monotone, Easy louder and never over 1
+  ---
+  duration_ms: 1.064046
+  type: 'test'
+  ...
+# Subtest: a2. the row's reach (the level's own number): a longer reach is heard further, still monotone, Easy still louder, never over 1
+ok 2 - a2. the row's reach (the level's own number): a longer reach is heard further, still monotone, Easy still louder, never over 1
+  ---
+  duration_ms: 0.523587
+  type: 'test'
+  ...
+# Subtest: b. the voice: one looping hum on the effects bus, started by a level over 0, eased to each level, let go when its level goes stale
+ok 3 - b. the voice: one looping hum on the effects bus, started by a level over 0, eased to each level, let go when its level goes stale
+  ---
+  duration_ms: 567.559558
+  type: 'test'
+  ...
+# Subtest: c. the conductor makes no hum while muted or while the sound is not running (the app away); it does on the effects bus otherwise
+ok 4 - c. the conductor makes no hum while muted or while the sound is not running (the app away); it does on the effects bus otherwise
+  ---
+  duration_ms: 1.092727
+  type: 'test'
+  ...
+# Subtest: d. on the toy the level rises as he walks to the point; and a run is frame for frame the same with the hum row and without it
+ok 5 - d. on the toy the level rises as he walks to the point; and a run is frame for frame the same with the hum row and without it
+  ---
+  duration_ms: 181.885905
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3474.566578
+EXIT 0
