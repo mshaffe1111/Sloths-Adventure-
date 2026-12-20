@@ -1,6 +1,7 @@
 # ENG-SOILSEAM: straight lines across the soil face (report)
 
-STATE: code head e79aaf806 on t-eng-soilseam (pushed). Every bar item GREEN except as named in the table (see "Open").
+STATE: code head d34074f1d on t-eng-soilseam (pushed). Every bar item GREEN on the final code (the table names the head each ran on);
+one look item open for the lead's ruling ("Open" 1).
 NEXT STEP: the lead: (1) look at stills/lip-crop-4-7.jpg (the band's own straight bottom, tone, still reads: "Open" 1); (2) rule on it;
 (3) merge t-eng-soilseam's code (groundPaint.ts, groundTrimData.ts, lipShelf.ts, protoArt.ts, pieces/mossPiece.ts, the two tests) for 0.10.17.
 
@@ -17,7 +18,7 @@ Not the 256-unit ground squares: the same frame drawn live is identical in the b
    the w4 fills laid outside the game, inset 0 vs 3).
 3. **The bank-end box ("stops short, with a hard edge")**: CODE, pieces/mossPiece.ts drawJoin: the moss run's rock (gorge-face.webp) laid
    over the floor's end from a straight top at j.y + 34, in six 12-unit columns of falling alpha (stills/bank-end-join-proof.png: the
-   frame with only gorge-face skipped has no box). My first call ("the end piece's art") was wrong and corrected at 5:38 PM.
+   frame with only gorge-face skipped has no box; fixed: stills/bank-end-4-7-final.png, base left, head right). My first call ("the end piece's art") was wrong and corrected at 5:38 PM.
 4. **The thin reddish hairline at the band's bottom** (the lead's 5:52 look): the lip strips' own pixels, a warm keying fringe on rows
    77-81 (stills/lip-fringe-w4-sheet.png), in w3, w4, w7, w8, w9, w10. Fixed in the engine on the lead's ruling (b), 6:01 PM.
 
@@ -33,7 +34,7 @@ Not the 256-unit ground squares: the same frame drawn live is identical in the b
 - `src/game/protoArt.ts`: drawBankArt, the dip pockets and the step-foot lips call shadeLip after drawLip.
 - `src/game/lipShelf.ts`: its soil and lip from fillTile / lipTile.
 - `src/game/pieces/mossPiece.ts` drawJoin: the same rock composed in one reused scratch canvas, faded with two gradients (along: whole at
-  the run's end to nothing 72 units onto the floor; down: in over 12 units either side of `under`), drawn as one picture.
+  the run's end to nothing 72 units onto the floor; down: from nothing at `under`, 34, to whole 24 units lower), drawn as one picture.
 - Tests: `groundSeams.test.ts` (the fill copy plan in every world; the lip rows; despillLip on a fringed, a clean and a root column, and a
   lip with no fringe untouched; the ring/zoom/lip tests read a clean copy as its sheet frame), `groundInk.test.ts` (the same recognizer).
 - Toy: `tools/inspect/soilseam.cjs <port>` (browser, the page's own code).
@@ -50,13 +51,13 @@ w10 6276; w1, w2, w5, w6: 0.
 | bar | result | log |
 |---|---|---|
 | (a) toy RED on base | b9b8e3103 (port 5301, tree 57155b440): `soil rows: ... off the art's own lattice 38`; lip band 4-7, 4-42, 1-1, 2-3, 3-3 every zoom RED; `lip fringe: 30 lips read, ... : 6`; `TOTAL: RED 59`, EXIT 1 | logs/toy-soilseam-base-b9b8e3103.txt |
-| (a) toy GREEN on head | e79aaf806: `soil rows: 60 seams read (10 worlds x 3 zooms x 2), off the art's own lattice 0`; every lip band `... over 0.06 or hairline over 8: 0`; `lip fringe: 30 lips read, w4/w8 over 8 after or a clean sheet changed over 0.2%: 0` (w4 42-46 -> 1.3-2, w8 38-43 -> 0.9-7); `TOTAL: RED 0`, EXIT 0 | logs/toy-soilseam-head.txt |
+| (a) toy GREEN on head | e79aaf806 (no moss in the toy; d34074f1d's change is drawJoin's alone): `soil rows: 60 seams read (10 worlds x 3 zooms x 2), off the art's own lattice 0`; every lip band `... over 0.06 or hairline over 8: 0`; `lip fringe: 30 lips read, w4/w8 over 8 after or a clean sheet changed over 0.2%: 0` (w4 42-46 -> 1.3-2, w8 38-43 -> 0.9-7); `TOTAL: RED 0`, EXIT 0 | logs/toy-soilseam-head.txt |
 | unit, planted | groundSeams.test.ts: the old stretch planted -> `# fail 1`; no clean copies -> `# fail 1`; despill off -> `# fail 1` | (run in this session) |
-| (c) drawcheck FULL | DRAWCHECK_FULL | logs/gate-full-head.txt |
-| (c) 4-42 / 4-7 | DC_4_42 / DC_4_7 | logs/dc-4-42-head.txt, logs/dc-4-7-head.txt |
-| (c) inkverify 13 stages | e79aaf806: `TOTAL upright: squares read 8500, null boxes 1930, cut 0, paint outside a box or left undrawn 0` EXIT 0; `TOTAL sideways: squares read 12937, null boxes 3090, cut 0, paint outside a box or left undrawn 0` EXIT 0 (4-42, 4-7, 4-5, 4-6, 1-1, 1-4, 2-6, 3-3, 3-1, 4-1, 7-3, 8-4, 4-9) | logs/inkverify-head-{upright,sideways}.txt |
-| (d) tests of every file changed + importers | e79aaf806: `# tests 99`, `# pass 99`, `# fail 0` (14 files incl. bankCull, groundInk, groundSeams, pieces, moss) | logs/unit-changed-head.txt |
-| (d) tsc / generality / trim table | EXIT 0 / `PASS` EXIT 0 / `groundTrimData.ts matches the sheets` | logs/tsc-head.txt, logs/generality-head.txt |
+| (c) drawcheck FULL, alone | 026ff9913: `played 50 of 50 asked (scenario x orientation)`, `PASS (1181 s; ...)`, EXIT 0. 026ff9913 -> d34074f1d: despillLip's lip-level gate (which lips' pixel colours change; every lip is drawn from its copy either way: the same calls) and drawJoin, which only 4-7 draws (not in the gate's list); 4-7 and 4-42 run on d34074f1d below | logs/gate-full-head.txt |
+| (c) 4-42 / 4-7, the same command base and head (DRAWCHECK_VERBOSE=1 DRAWCHECK_SCENARIOS=x, 4 spots) | 4-42 d34074f1d: `drawImageScreens 6.94` / `6.92`, EXIT 0 (base b9b8e3103 6.94 / 6.92, ENG-PERF47 logs); 4-7 d34074f1d twice: `4.99` / `6.66`, drawImageCalls 57 / 91; base b9b8e3103 twice, same command: `4.99` / `6.66`, calls 57 / 102. (e79aaf806 read 6.67: its join box began 12 units above the old top; d34074f1d starts it at the old top.) PERF47's 4-7 6.09 / 6.57 was a 1-spot start run, not comparable | logs/dc-4-42-head.txt, logs/dc-4-7-head-run{1,2}.txt, logs/dc-4-7-base-b9b8e3103{,-run2}.txt, logs/dc-4-7-head.txt (e79aaf806) |
+| (c) inkverify 13 stages | e79aaf806 (d34074f1d adds only drawJoin, a piece over the ground, not its squares): `TOTAL upright: squares read 8500, null boxes 1930, cut 0, paint outside a box or left undrawn 0` EXIT 0; `TOTAL sideways: squares read 12937, null boxes 3090, cut 0, paint outside a box or left undrawn 0` EXIT 0 (4-42, 4-7, 4-5, 4-6, 1-1, 1-4, 2-6, 3-3, 3-1, 4-1, 7-3, 8-4, 4-9) | logs/inkverify-head-{upright,sideways}.txt |
+| (d) tests of every file changed + importers | d34074f1d: `# tests 99`, `# pass 99`, `# fail 0` (14 files incl. bankCull, groundInk, groundSeams, pieces, moss) | logs/unit-changed-head.txt |
+| (d) tsc / generality / trim table | d34074f1d: EXIT 0 / `PASS` EXIT 0 / `groundTrimData.ts matches the sheets` | logs/tsc-head.txt, logs/generality-head.txt |
 | (d) lock vs b9b8e3103 | recorded on the base tree: `lock: wrote 3264 builds of 102 stages` EXIT 0; checked on 11aa994dc: `lock: 102/102 stages unchanged` EXIT 0. 11aa994dc -> e79aaf806 changes only despillLip's lip-level gate (groundPaint.ts, drawing) and a test | logs/lock-record-base-b9b8e3103.txt, logs/lock-check-head.txt |
 | load | first ground square after __play, 4-7 / 1-1, 3 runs each, base vs head: 3.5-5.8 s both, noise on this machine (drawcheck and lock beside it) | logs/loadtime-base-5301-head-5302.txt |
 
@@ -73,7 +74,6 @@ lip-crop-8-4.jpg. The light band, the y 1200 jog line, the end box and the hairl
    base too, under the lighter band. A next step, if wanted: feather the band's bottom 3-4 rows in the lip copy (lipTile), the lead's call.
 2. The art's own soil seams in w5, w6, w7, w10 (the toy's 'art' lines, 26-27 of 60): the art laid whole is itself 2-5 px off at its brick
    seam. The art queue (the lead, 5:30 PM).
-3. Drawcheck: see the table for which head each ran on.
 
 ## Found, not mine
 - A faint vertical line in the grey rock under 4-7's first moss run at world x ~800, base and head alike (the moss body's edge / backdrop).
@@ -83,4 +83,4 @@ lip-crop-8-4.jpg. The light band, the y 1200 jog line, the end box and the hairl
 - Measure a seam against the art's own whole lay, never against zero: slanted cracks move a row-to-row match even inside a tile.
 - A "box" on the ground may be another piece's paint: skip one picture in drawImage and look before calling it the art.
 
-Hours and cost: 4:53 PM to ~6:35 PM ET, about 1 h 40 m (session created 4:52 PM, get_session); cost not shown by get_session.
+Hours and cost: 4:53 PM to ~6:45 PM ET, about 1 h 50 m (GO 5:07 PM: ~1 h 38 m) (session created 4:52 PM, get_session); cost not shown by get_session.
