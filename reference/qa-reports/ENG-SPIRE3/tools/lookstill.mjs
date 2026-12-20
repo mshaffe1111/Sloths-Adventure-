@@ -20,13 +20,23 @@ await pg.evaluate(async () => {
 });
 await pg.waitForFunction(() => !!window.__eng, null, { timeout: 30000 });
 await pg.evaluate(([x, y]) => { const p = window.__eng.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; }, [X, Y]);
+// (LOOKSTILL_AT=<s>: the still at that much GAME time after he is stood there, the same moment on any build; unset: at the zoom's least)
+const atT = process.env.LOOKSTILL_AT ? Number(process.env.LOOKSTILL_AT) : null;
+// (LOOKSTILL_Z=<zoom>: the still at the first frame the look's zoom is at or under it, on its way out: the same moment of the ease)
+const atZ = process.env.LOOKSTILL_Z ? Number(process.env.LOOKSTILL_Z) : null;
 let least = 9, settled = 0;
-for (let i = 0; i < 160 && settled < 6; i++) {
+if (atZ !== null) {
+  await pg.waitForFunction((z) => window.__eng.zoom <= z, atZ, { polling: 'raf', timeout: 60000 });
+  least = await pg.evaluate(() => window.__eng.zoom);
+} else if (atT !== null) {
+  const g0 = await pg.evaluate(() => window.__eng.gameTime);
+  await pg.waitForFunction(([g, d]) => window.__eng.gameTime >= g + d, [g0, atT], { polling: 'raf', timeout: 60000 });
+  least = await pg.evaluate(() => window.__eng.zoom);
+} else for (let i = 0; i < 160 && settled < 6; i++) {
   await pg.waitForTimeout(100);
   const z = await pg.evaluate(() => window.__eng.zoom);
   if (z < least - 0.0005) { least = z; settled = 0; } else if (least < 0.8) settled++;
 }
-await pg.evaluate(() => { const p = window.__eng.player; p.vx = 0; });
 await pg.screenshot({ path: out });
-console.log(`still ${out}: zoom ${least.toFixed(4)} (the look's least), he at ${await pg.evaluate(() => `${Math.round(window.__eng.player.x)},${Math.round(window.__eng.player.y)}`)}`);
+console.log(`still ${out}: zoom ${least.toFixed(4)} (${atZ !== null ? `the first frame at or under ${atZ}` : atT !== null ? `at game time +${atT} s` : "the look's least"}), he at ${await pg.evaluate(() => `${Math.round(window.__eng.player.x)},${Math.round(window.__eng.player.y)}`)}`);
 await b.close();
