@@ -1,9 +1,9 @@
 # ENG-PERF47: 4-7's first-second stall, and 4-42's draw margin
 
-STATE: DONE but the unit row. Job 1: the 4-7 start gap is the measuring bot's own start (no engine fault; 4-7's first second 33-50 ms
+STATE: DONE; the full unit set partial (below). Job 1: the 4-7 start gap is the measuring bot's own start (no engine fault; 4-7's first second 33-50 ms
 both shapes with the bot's plan built during load). Job 2 LANDED, exact: 4-42 drawImageScreens upright 7.46 -> 6.94, sideways 7.22 ->
 6.92; full gate PASS 50/50, A/B largest 0 at all 194 spots; lock 102/102; castBots 4-7 / 4-5 base = head.
-NEXT STEP: the lead: (1) rule on job 1 (no engine change; DIRECT-47B's page start row re-read with PB_PREBUILD); (2) look at
+NEXT STEP: the full unit set (src/game/gen2 on) runs at the release; the lead: (1) rule on job 1 (no engine change; DIRECT-47B's page start row re-read with PB_PREBUILD); (2) look at
 stills/*.jpg; (3) merge t-eng-perf47's code (inkBox.ts, protoArt.ts, groundInk.test.ts) for 0.10.17.
 
 Lane ENG-PERF47 (Opus 5.5 high), branch t-eng-perf47. Base: t-direct-47 edbc43824 + `git merge --no-ff 903a777ac` = 85ca11c9b, merged
@@ -53,7 +53,7 @@ Machine: 4 cores, 16 GB, headless Chromium with a SOFTWARE renderer (no GPU): ev
 | (e) tsc, generality | tsc EXIT 0; generality `PASS` (26 literals, 26 known) (7b1a3779d; b9b8e3103 only removes code) | logs/tsc-7b1a3779d.txt, logs/generality-7b1a3779d.txt |
 | (f) 4-7's first 5 s frame log, base vs head | per run: ~290-299 rAF frames, median 17 ms, p95 17 ms, over 50: 0, base and head alike (headless rAF runs at 60; the game's 30 fps lock is inside it) | runs/base2/FRAMES5S.txt, runs/head/FRAMES5S.txt |
 | noise | the loaded first series (load ~9: gate, castBots and lock beside it) read 50-67 first-second, 67-83 at the moss ride; the quiet series 33-50. Software renderer, 4 cores | runs/base-1st/ |
-| (e) unit tests, the CLAUDE.md set, b9b8e3103 | UNIT_PENDING | logs/unit-head-b9b8e3103.txt |
+| (e) unit tests, the CLAUDE.md set, b9b8e3103 | PARTIAL, not finished by my hard stop: src/audio, src/game/*.test.ts and src/components ran whole: `2030` top-level ok, `1` not ok, the one red artUse.test.ts (inherited: the same on 85ca11c9b alone, `# fail 1`). Stopped in src/game/gen2 (darkBots and the files after it, ~160 files, not run by me). Every other test file that imports protoArt.ts or inkBox.ts, run alone: `# tests 51`, `# pass 51`, `# fail 0`, EXIT 0 | logs/unit-head-b9b8e3103.txt, logs/unit-importers-b9b8e3103.txt, logs/artUse-base-85ca11c9b-alone.txt |
 
 ## Found, not mine
 - artUse.test.ts fails on the merged base alone the same way: `src/game/w4PropsData.ts#ledgeA` is drawn now and should come off
