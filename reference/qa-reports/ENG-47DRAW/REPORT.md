@@ -11,6 +11,14 @@ reference/handoffs/briefs-1219/eng-47draw.txt (ccr-30301e37-pzupmq). Started 5:3
 `TZ=America/New_York date` except one I wrote by hand (named under "Found, not mine / my misses"). Logs: `logs/` beside this file;
 stills: `stills/`. Every count line is copied from its log and CHECKED by me unless marked REPORTED.
 
+## Lift lists (checked by cherry-pick onto ab7a4f958 in a scratch worktree)
+- JOB 1, in order: 4793c33c0, c526883d9, cb5b164d0, 060fb6a7c, 24f54faac, 5535f1825, c79c81a05, 50e7ae4c8, 567bffc3f, a8b776310: all pick
+  clean onto ab7a4f958, `tsc EXIT 0`. Tools only: 7a48c0f2e, 2ab0aaccd (spireprof.mjs).
+- JOB 4: 9dc6eafdf. On ab7a4f958 alone it conflicts in src/game/w4Runtime.test.ts only (that base's knot test is the older
+  `w4With('a knot of Dot's', ...)` form; the vine form came with the ENG-MOSSBODY merge): take this side.
+- JOBS 2-3 (with 4-7): 732a0f0b3 (the merge), d90c522ef, ebb6c171a (job 2), d4f2a3e12 (job 3).
+- (1c) (a)/(b): not started. The lead's GO (6:48 PM) reached this session at 7:31 PM, and the bar could not be met by 7:44: its own lane.
+
 ## What changed (file:line at the head)
 - STEP 1, the merge: 732a0f0b3 = f1a928343 (ENG-MOSSBODY's accepted code) into ab7a4f958, ONE merge commit, git: "Automatic merge went
   well", no conflicts.
