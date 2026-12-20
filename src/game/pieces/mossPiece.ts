@@ -40,14 +40,15 @@ import { groundBanks } from '../protoArt.ts';
  *           a thin ledge over open air), the run's rock is laid BEHIND the floor (layer 'under', before
  *           the ground) from `into` px inside the drawn face out to `under` px under the floor's near end, from the floor's top down: the
  *           rock reads as one mass from the lip down to the ledge, no slot of backdrop between them (ENG-47DRAW)
- *   join    where a floor meets a run's ground end, the moss's rock is laid over the floor's end, fading out `w` px onto it in `step` px
- *           strips, from `under` px below the floor's top (its walking band stays its own); a floor's end within `near` px of the run's
+ *   join    where a floor meets a run's ground end, the moss's rock is laid over the floor's end, fading out smoothly `w` px onto it and
+ *           in over `soft` px either side of `under` px below the floor's top (its walking band stays its own; `step` px strips only where
+ *           the page cannot make the join's scratch canvas, drawJoin); a floor's end within `near` px of the run's
  */
 export const MOSS_LAY = {
   bend: 0.05, slice: 128, turn: 0.25, pool: 200, lipCut: 100,
   face: MOSS_FACE,
   col: 128,
-  join: { w: 72, step: 12, under: 34, near: 8 },
+  join: { w: 72, step: 12, under: 34, soft: 12, near: 8 },
   slot: { into: 6, under: 120 },
 } as const;
 /**
@@ -405,19 +406,82 @@ export function mossJoins(paths: readonly MossPath[], platforms: ReadonlyArray<{
   return out;
 }
 
-/** the moss's rock laid over the floor's end at a join, fading out across MOSS_LAY.join.w onto the floor, under its top band */
+let joinScratch: HTMLCanvasElement | null = null;
+/**
+ * The moss's rock laid over the floor's end at a join, fading out across MOSS_LAY.join.w onto the floor, under its top band. Composed in a
+ * scratch canvas reused every frame (the join's box on screen, a few hundred px), there faded with two gradients ('destination-in'): along
+ * x from whole at the run's end to nothing a join's width onto the floor, and down from nothing at MOSS_LAY.join.under - soft to whole at
+ * under + soft under the floor's top, so it lies under the turf; then drawn as one picture. ENG-SOILSEAM: laid as six 12-unit columns,
+ * each a step fainter, from a straight top at `under`, it stood on 4-7's first bank as a lighter box with a straight bottom and 12-unit
+ * steps (the 'band that stops short with a hard edge'). Where the page cannot make the scratch, the columns as before.
+ */
 function drawJoin(ctx: CanvasRenderingContext2D, j: MossJoin, top: number, foot: number) {
   const takes = loadedTakes();
   if (!takes[0]) return;
-  const J = MOSS_LAY.join, o = rockOrigin(j.run), y0 = Math.max(top, j.y + J.under), n = Math.ceil(J.w / J.step);
-  const was = ctx.globalAlpha;
-  for (let k = 0; k < n; k++) {
-    // (k = 0 at the run's end, fully the moss's rock; fading to nothing a join's width onto the floor)
-    const a = j.side < 0 ? j.x - (k + 1) * J.step : j.x + k * J.step;
-    ctx.globalAlpha = was * (1 - (k + 0.5) / n);
-    rockRect(ctx, takes, o, a, a + J.step, y0, foot);
+  const J = MOSS_LAY.join, o = rockOrigin(j.run), T = GORGE_ART.face;
+  const yA = Math.max(top, j.y + J.under - J.soft), yFull = j.y + J.under + J.soft;
+  const xa = j.side < 0 ? j.x - J.w : j.x, xb = j.side < 0 ? j.x : j.x + J.w;
+  if (!(foot > yA)) return;
+  // (the rock across [xa, xb), cut at its tiles' columns: rockRect draws inside one tile across)
+  const lay = (g: CanvasRenderingContext2D, y0: number) => {
+    for (let a = xa; a < xb; ) {
+      const b = Math.min(xb, o.x + (Math.floor((a - o.x) / T.w) + 1) * T.w);
+      rockRect(g, takes, o, a, b, y0, foot);
+      a = b;
+    }
+  };
+  const m = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+  let g: CanvasRenderingContext2D | null = null;
+  try {
+    if (m && typeof document !== 'undefined') {
+      if (!joinScratch) joinScratch = document.createElement('canvas');
+      g = joinScratch.getContext('2d');
+    }
+  } catch {
+    g = null;
   }
-  ctx.globalAlpha = was;
+  if (!m || !g || !joinScratch) {
+    const n = Math.ceil(J.w / J.step), was = ctx.globalAlpha;
+    for (let k = 0; k < n; k++) {
+      const a = j.side < 0 ? j.x - (k + 1) * J.step : j.x + k * J.step;
+      ctx.globalAlpha = was * (1 - (k + 0.5) / n);
+      rockRect(ctx, takes, o, a, a + J.step, j.y + J.under, foot);
+    }
+    ctx.globalAlpha = was;
+    return;
+  }
+  // (the box on the canvas, in its pixels, cut to the canvas)
+  const xs = [xa, xb, xa, xb].map((x, i) => m.a * x + m.c * (i < 2 ? yA : foot) + m.e), ys = [xa, xb, xa, xb].map((x, i) => m.b * x + m.d * (i < 2 ? yA : foot) + m.f);
+  const cw = ctx.canvas?.width ?? Infinity, chh = ctx.canvas?.height ?? Infinity;
+  const bx0 = Math.max(0, Math.floor(Math.min(...xs))), by0 = Math.max(0, Math.floor(Math.min(...ys)));
+  const bx1 = Math.min(cw, Math.ceil(Math.max(...xs))), by1 = Math.min(chh, Math.ceil(Math.max(...ys)));
+  if (!(bx1 > bx0 && by1 > by0)) return;
+  const sc = joinScratch, bw = bx1 - bx0, bh = by1 - by0;
+  if (sc.width < bw) sc.width = bw;
+  if (sc.height < bh) sc.height = bh;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalCompositeOperation = 'source-over';
+  g.globalAlpha = 1;
+  g.clearRect(0, 0, bw, bh);
+  g.setTransform(m.a, m.b, m.c, m.d, m.e - bx0, m.f - by0);
+  g.imageSmoothingEnabled = ctx.imageSmoothingEnabled;
+  lay(g, yA);
+  g.globalCompositeOperation = 'destination-in';
+  const along = g.createLinearGradient(j.x, 0, j.side < 0 ? xa : xb, 0);
+  along.addColorStop(0, 'rgba(0,0,0,1)');
+  along.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = along;
+  g.fillRect(xa, yA, xb - xa, foot - yA);
+  const down = g.createLinearGradient(0, j.y + J.under - J.soft, 0, yFull);
+  down.addColorStop(0, 'rgba(0,0,0,0)');
+  down.addColorStop(1, 'rgba(0,0,0,1)');
+  g.fillStyle = down;
+  g.fillRect(xa, yA, xb - xa, foot - yA);
+  g.globalCompositeOperation = 'source-over';
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(sc, 0, 0, bw, bh, bx0, by0, bw, bh);
+  ctx.restore();
 }
 
 /**
