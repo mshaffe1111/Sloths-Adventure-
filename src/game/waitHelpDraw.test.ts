@@ -108,6 +108,7 @@ test('row 4: a frond\'s spot has the mark (it had none), filling as he waits, fa
   assert.ok(fading.length && fading.every((e) => e.alpha > 0 && e.alpha < 1), 'fading once unrolled');
   assert.equal(at({ ...st0, level: 1, done: true }, KNOT_MARK_FADE + 0.1, false).length, 0, 'gone once faded');
   assert.equal(at(st0, 0, true).length, 0, 'none while a grown spot shades it (waiting there does nothing)');
+  assert.equal(at({ ...st0, level: 1, done: true }, Infinity, false).length, 0, 'none on one unrolled with no time of its own');
   // (near: back from it on its own ground, never out over the gap it bridges)
   assert.ok(nearSpot(F, F.y, F.x0 - WAIT_CUE.far, F.y, F.dir) && nearSpot(F, F.y, F.x1, F.y, F.dir));
   assert.ok(!nearSpot(F, F.y, F.x1 + 1, F.y, F.dir), 'not past its edge, over the gap');

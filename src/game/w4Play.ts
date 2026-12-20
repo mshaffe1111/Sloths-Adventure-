@@ -910,8 +910,9 @@ export class W4Play {
         const [a, b] = frondSpan(s, platforms);
         if (b > view.x0 - 300 && a < view.x1 + 300) {
           // (its spot's glowing mark first, under the frond's curl at its edge: ENG-WAITHELP)
+          // (one unrolled with no time of its own (it came that way): long done, no mark)
           const at = this.frondDoneAt[i];
-          drawFrondSpot(ctx, s, this.patience[i], t, at === undefined ? 0 : t - at, this.shaded(i));
+          drawFrondSpot(ctx, s, this.patience[i], t, at === undefined ? Infinity : t - at, this.shaded(i));
           drawFrond(ctx, s, this.patience[i], platforms);
         }
       }
