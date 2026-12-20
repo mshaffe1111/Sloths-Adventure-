@@ -75,7 +75,7 @@ const CLIMB_UP = 1300, LEDGE_UP = 400;
 /** the first rocks' flat, a flagged rest between the two rocks runs (the +15 s plan (c), the lead 12-19 5:50 PM; was 300) */
 const ROCKS_REST = 650;
 /** the last climb (the +15 s plan (a)): the closing slide's lip throws him onto a catch CATCH under it; a vine LAST_CLIMB up to the last floor */
-const LAST_CLIMB = 1300, LAST_CATCH_W = 700, LAST_FLOOR_W = 500;
+const LAST_CLIMB = 1300, LAST_CATCH_W = 700, LAST_FLOOR_W = 700;
 /** flags on the moss: at most this far apart (px; levels.test: under 2,300), never in this far before a rock, nor this near a joint or lip */
 const FLAG_EVERY = 2100, FLAG_ROCK = 1300, FLAG_LIP = 250;
 /** the second leaf gap (the turn: longer, nothing under it) */
@@ -218,7 +218,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
 
   // 6 THE REST POOL: a flag, a heart, the fall behind, the panel (the wayside's halfway falls on the calm flat after the first rocks)
   {
-    m.pool = [c.x, c.x + 2000, c.y];
+    // (1,800: 300 past the panel; 200 of it went to the last floor so the cards before the halfway clear sooner: DIRECT-47B's lines trace)
+    m.pool = [c.x, c.x + 1800, c.y];
     m.panel = pt(c.x + 1500, c.y);
     const fl = f(c.x + 200, c.y);
     beats.push({
@@ -269,7 +270,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     // (Dot's warm-air line at the calm flat's far end, after the halfway: on the rocks' rest its card was still up at the halfway, and the
     //  wayside line waiting behind it was dropped (DIRECT-47B's lines trace, 5d527c263; the lead's 7:13 PM ruling: the level's placement to
     //  fix). Here the wayside has had its moment first, and the card is up before the spray run, the first warm air past its lip)
-    m.warmSay = pt(c2.x - 150, e.y);
+    m.warmSay = pt(c2.x - 100, e.y);
     const rs = add('spray', run(c2, [[0, 0], [900, 400], [1050, 360]], ['ground', 'lip']));
     m.sprayLip = last(rs);
     m.basin = [m.sprayLip.x, c2.x + 1700, c2.y + 900];
