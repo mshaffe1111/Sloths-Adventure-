@@ -485,13 +485,16 @@ export function drawUnderside(ctx: C, w: number, key: string, x0: number, x1: nu
 export const LIP_INSET = 4;
 /** how much warmer (red minus blue, of 255) than the band just above it an edge pixel must be to be the keying's fringe (despillLip) */
 export const FRINGE_WARM = 6;
+/** how much warmer than its band a lip's edge must be along most of it (the median column) for the lip to have a fringe at all: the clean
+ *  sheets' lips reach 6.3 (World 6's first), the fringed ones 10.3 and up (World 7's third; World 10's third, 5.7, the faintest, stays) */
+export const FRINGE_LIP = 9;
 /**
  * THE LIP'S FRINGE (ENG-SOILSEAM, the lead 6:01 PM): the lip strips of Worlds 3, 4, 7, 8, 9 and 10 carry a warm, pinkish fringe along
  * their band's bottom edge, left by the keying they were cut out with (World 4: rows 77-81 of 160 go from the band's (66,96,103) to
  * (96,94,96)), a thin reddish line straight along every bank at the band's bottom. In each column of a lip's pixels (`px`, RGBA, w x h):
  * the band is the longest run of opaque rows (alpha 250 or more); the rows from 3 above its last row to 3 below it whose pixel is more than
  * FRINGE_WARM warmer than the band 5-7 rows above take that band's colour, their alpha kept. Only on a lip that has a fringe: its edge
- * more than FRINGE_WARM warmer than its band along most of it (the median column); a lip without (Worlds 1, 2, 5, 6) is left as painted,
+ * more than FRINGE_LIP warmer than its band along most of it (the median column); a lip without (Worlds 1, 2, 5, 6) is left as painted,
  * every pixel. A column whose longest run is a root hanging on below the band is left as painted too. Returns the pixels changed.
  */
 export function despillLip(px: Uint8ClampedArray, w: number, h: number): number {
@@ -516,7 +519,7 @@ export function despillLip(px: Uint8ClampedArray, w: number, h: number): number 
   }
   // (a lip whose edge is, along most of it, no warmer than its band has no fringe: it is left as painted, every pixel)
   const sorted = warmer.filter((v) => v > -Infinity).sort((u, v) => u - v);
-  if (!sorted.length || sorted[sorted.length >> 1] <= FRINGE_WARM) return 0;
+  if (!sorted.length || sorted[sorted.length >> 1] <= FRINGE_LIP) return 0;
   let changed = 0;
   for (let c = 0; c < cols.length; c++) {
     const x = ends[2 * c], end = ends[2 * c + 1], [r, g, b] = cols[c];
