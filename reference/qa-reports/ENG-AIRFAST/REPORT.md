@@ -8,7 +8,23 @@ Code head **92710970b** (commits ba4a7dd68 .. 92710970b on t-eng-airfast; later 
 - (a) SAME ANSWERS: **PASS** (CHECKED). (b) COST: **PASS, narrowly** (1.229x, line 1.25x; CHECKED). (c) PHONE LOAD: **9 of 10 within
   +25%; 1-1 Easy 1.26x** (CHECKED; why below). (d) CI SHARD: **NOT A FAIR COMPARISON as run** (see (d)). (e) tsc, generality, lock:
   **PASS**; the 134 levelCheck test files: **35 run, 35 green, 99 NOT RUN** (paused for the timed runs, then out of time).
-- Outside the brief's file list: src/game/physics.ts (fillFar) and src/game/reachFill.test.ts. Told the lead at 4:18 PM; no answer seen.
+- Outside the brief's file list: src/game/physics.ts (fillFar) and src/game/reachFill.test.ts, as its own commit cdfc18bdc. The lead
+  answered YES with conditions at 4:18 PM and set conditions on the reach cache at 4:07 PM. I did not read either until 6:19 PM (I never
+  read my queue at a checkpoint; my miss). None of those conditions is met yet: see OWED.
+**OWED (the lead, 6:21 PM: none started; for the follow-up lane), each with its counts line:**
+1. levelCheck.ts AIR_REACH (the reach memo kept across checks) is NOT bounded: module-level, never cleared, two Float64Array(65536)
+   (1 MB) per distinct key. Bound it (clear when a stage load ends, or cap it) and report its peak entries and size on 4-9 and 4-5 (lead 4:07).
+2. physics.ts fillFar: reachFill.test checks past the table every 258 px to -24000 and 950 px to +12000 for all 11 kinds x 2 ticks
+   (dense every 2 px on one table over -12400..-12000), NOT "height for height from 8192 px past the deepest height lcdump asks";
+   the deepest asked height is not measured. Owed: that test, with the depth named (lead 4:18 (1)).
+3. The far table's memory (t.far, a Map per reach table, never cleared) is NOT measured: peak size on 3-1 and 4-9 (lead 4:18 (2)).
+4. castBots 3-1 1-40 vs base: NOT RUN (the bots read reach too; lead 4:18 (3)). The lock vs 1234a6a7a is unchanged (102/102, above).
+5. Every reachAt caller listed, each confirmed to get the same answer: NOT DONE (lead 4:18 (4)). Known: flightReach, reachMin, reachMinGlide,
+   maxDropReach (physics.ts), and through them reachJump/reachJumpHeld/reachGlide/reachBounce/reachBounceGlide and their callers.
+6. 1-1 Easy phone load at 1.26x (line 1.25x): bring it under, or the lead rules on it.
+7. The 99 of the 134 levelCheck-importing test files not run (step (1) below).
+8. (d) like for like (step (2) below).
+The fallback shortcut (the lead's 4:07 condition 2) was never built.
 **Exact next step:** (1) run the remaining 99 of the 134 files one process each on 92710970b: `grep -rlE "levelCheck\.ts'" src tools
 --include=*.test.ts | sort | tail -n +36`, one `npx tsx --test <file>` each (the first 35 are logs/lc-importers-head-92710970b.txt);
 also every test importing physics.ts, since fillFar is in it (the simplest: deploy.yml's 6 shards on the head). (2) (d) again, like for
