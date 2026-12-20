@@ -1,0 +1,80 @@
+# cardComeback.test.ts on base f0aef5788 (the test file copied in)
+TAP version 13
+# Subtest: 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar lands at its spot
+not ok 1 - 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar lands at its spot
+  ---
+  duration_ms: 9.804464
+  type: 'test'
+  location: '/home/user/cl-base2/src/game/cardComeback.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    not back: x560, x3536
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/cl-base2/src/game/cardComeback.test.ts:52:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the same when the rock-hit line is a must (stageWarn)
+not ok 2 - the same when the rock-hit line is a must (stageWarn)
+  ---
+  duration_ms: 6.760569
+  type: 'test'
+  location: '/home/user/cl-base2/src/game/cardComeback.test.ts:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/cl-base2/src/game/cardComeback.test.ts:59:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: pin: a card cut near its spot still comes back in full
+ok 3 - pin: a card cut near its spot still comes back in full
+  ---
+  duration_ms: 4.525303
+  type: 'test'
+  ...
+# Subtest: pin: a must cut by another must is never dropped, however far he goes
+ok 4 - pin: a must cut by another must is never dropped, however far he goes
+  ---
+  duration_ms: 7.613759
+  type: 'test'
+  ...
+# Subtest: pin: on a climb (x stands still) a cut card comes back
+ok 5 - pin: on a climb (x stands still) a cut card comes back
+  ---
+  duration_ms: 4.295749
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 169.95009
+EXIT 1

@@ -1,0 +1,23 @@
+# 4-2-kid-easy-sideways-fresh-head on 39c14ac83 clean 6:52 PM
+{"stage":"4-2","bot":"kid","setting":"easy","orient":"sideways","wall":172,"end":"shrine","g":147.6,"x":15367,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Easy NEW MEDALS Not a scratch! TIME 2:27 SCORE 4,500 BEST New! PETALS 35/36 FOES 0 HITS 0 Meeca's trail: A Long Feather A"}
+  SAID 2.9s x1527: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.4s x1674: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 4.7s x2015: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 5.2s x2172: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 9.7s x3396: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID 10.2s x3553: Dot+1A flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID 10.8s x3710: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 11.3s x3847: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 13.1s x4325: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 13.6s x4463: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 16s x5083: DotGusts blow on a beat. Watch the leaves.
+  SAID 18.2s x5701: DotHear the chimes? A gust is coming. Ride it!
+  SAID 18.7s x5839: Dot+1Hear the chimes? A gust is coming. Ride it!
+  SAID 19.8s x6143: DotHear the chimes? A gust is coming. Ride it!
+  SAID 25s x7555: DotFlick up to hop up or over.
+  SAID 31.4s x9393: DotSlide your thumb down to climb down.
+  SAID 48.2s x14168: DotFlick up into the trunk to grab it.
+  SAID 51s x14071: DotSlide your thumb up to climb.
+  SAID 71.6s x8660: DotWarm air off the spray! Glide into it and up you go.
+  SAID 145.5s x14882: DotReach the shrine to finish the stage.
+EXIT 0

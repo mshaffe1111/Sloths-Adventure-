@@ -1,0 +1,9 @@
+# 4-7-kid-easy-sideways-loffnt-h47 on cebeb9006 clean 6:46 PM
+{"stage":"4-7","bot":"kid","setting":"easy","orient":"sideways","wall":177,"end":"shrine","g":161.9,"x":49410,"exitX":49390,"lost":[],"hits":0,"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[27,27],"endText":"×3"}
+  SAID 7.4s x2233: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 36.1s x13043: DotJump at the edge for the high road!Skip tips
+  SAID 38.3s x13658: Dot+1Jump at the edge for the high road!Skip tips
+  SAID 38.9s x13932: Dot turns her bare patch away so it won't show. It shows.
+  SAID 58.2s x20189: DotA shadow means a rock. Jump it!
+  SAID 63.7s x22297: DotWarm air off the falls! Open your leaf and ride it up.
+EXIT 0

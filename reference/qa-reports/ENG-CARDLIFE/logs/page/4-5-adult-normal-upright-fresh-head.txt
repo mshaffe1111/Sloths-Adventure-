@@ -1,0 +1,23 @@
+# 4-5-adult-normal-upright-fresh-head on 39c14ac83 clean 6:51 PM
+{"stage":"4-5","bot":"adult","setting":"normal","orient":"upright","wall":177,"end":"shrine","g":160.9,"x":17233,"exitX":17270,"lost":[],"hits":0,"rescues":0,"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:40 SCORE 3,450 BEST New! PETALS 22/23 HITS "}
+  SAID 3.2s x825: DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 5.8s x1384: Dot+1A net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 11.1s x2202: DotFlick up to hop up or over.Skip tips
+  SAID 14.7s x2661: DotHang still under the knot. I'll untie it.
+  SAID 15.3s x2676: Dot+1Hang still under the knot. I'll untie it.
+  SAID 17.9s x2700: Dot+2Hang still under the knot. I'll untie it.
+  SAID 21.6s x3104: DotFlick up to hop up or over.
+  SAID 22.1s x3243: Dot+1Flick up to hop up or over.
+  SAID 22.6s x3390: DotFlick up to hop up or over.
+  SAID 23.6s x3676: Dot+1Flick up to hop up or over.
+  SAID 27.8s x4136: DotA flag! Fall, and you start again here.
+  SAID 46.1s x6008: DotI'll sit on the next hold. Follow me up!
+  SAID 57.3s x7550: DotToo tight for me! Hang still by the tear and hold it.
+  SAID 77.1s x10050: DotRocks! Wait till they stop, then hang still. I'll go.
+  SAID 86.4s x10813: DotChimes! Wind's coming.
+  SAID 89s x11390: Dot+1Chimes! Wind's coming.
+  SAID 91.6s x11698: DotGusts blow on a beat. Watch the leaves.
+  SAID 112s x12969: Pokey+1Hold still.
+  SAID 116.7s x13183: DotI AM holding still. This is me holding still.
+  SAID 159.9s x17067: DotReach the shrine to finish the stage.
+EXIT 0

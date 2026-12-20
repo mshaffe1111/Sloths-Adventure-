@@ -1,0 +1,26 @@
+# 4-3-adult-normal-upright-fresh-head on 39c14ac83 clean 6:55 PM
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":158,"end":"shrine","g":144.1,"x":20661,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:24 SCORE 5,150 BEST New! PETALS 29/33"}
+  SAID 2.5s x669: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.5s x954: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.3s x1577: DotFlick up to hop up or over.Skip tips
+  SAID 11.8s x2010: Dot+2Flick up to hop up or over.Skip tips
+  SAID 12.4s x2167: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 12.9s x2304: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 13.9s x2590: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 18.6s x3657: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 19.1s x3804: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 20.1s x3840: DotSlide your thumb down to climb down.
+  SAID 20.6s x3840: Dot+1Slide your thumb down to climb down.
+  SAID 24.7s x4124: DotSlide your thumb down to climb down.
+  SAID 53s x7215: DotA flag! Fall, and you start again here.
+  SAID 54.1s x7500: Dot+1A flag! Fall, and you start again here.
+  SAID 54.6s x7638: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 74.6s x10976: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 100.3s x14542: DotShaky branches drop. Don't stop on them!
+  SAID 112.2s x15537: DotDon't look at my tail. Molting season. A real season.
+  SAID 138.9s x20535: DotReach the shrine to finish the stage.
+  SAID 139.4s x20607: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 139.9s x20607: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0
