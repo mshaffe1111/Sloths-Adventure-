@@ -1,9 +1,8 @@
 # ENG-BOTS1: the bots play like a person at five places (REPORT)
 
-**STATUS (7:34 PM):** jobs 1-5 DONE at code head ffac882c8 (every bar item green or named). Job 6 (55d489812) proven on every bar
-item except one: `src/game/gen2/darkBots.test.ts` on 55d489812, running alone since 7:30 PM (33 min alone on ffac882c8, 42/42 there).
-**Exact next step if I have stopped:** in a clean worktree at 55d489812, `npx tsx --test src/game/gen2/darkBots.test.ts`, and compare
-its `# tests / # pass / # fail` and every `# ... counts` line with logs/darkBots-head-ffac882c8-alone.txt (42/42; counts identical to base).
+**STATUS (8:01 PM, stopped):** jobs 1-5 DONE at code head ffac882c8; job 6 DONE at code head 55d489812 (its own commit on top).
+Every bar item green or named. The last item, darkBots.test.ts alone on 55d489812: `# tests 42 # pass 42 # fail 0`, every counts line
+identical to base f0aef5788 (logs/job6/darkBots-head-55d489812-alone.txt). Nothing left to run.
 
 Base release-0.10.16 at f0aef5788. Branch t-eng-bots1, final head **ffac882c8** (bots only: `tools/inspect/firsttimer.ts`,
 `src/game/botsLikePerson.test.ts`; no level, no level data, no engine play code). Commits: 0a33a6aca job 1, c3a92b2fc jobs 2-4,
@@ -68,8 +67,8 @@ median 284.5 -> 257.8 s).
   0 fail, 0 rescued, 0 lose a life, 0 under the floor); 4-2's child is SLOWER: median Normal 388.2 -> 409.1 s, Easy 270.1 -> 283.8 s (none failing,
   rescued, losing a life or under the floor).
   Test files on 55d489812 (the 91 minus darkBots, each its own process): **88 EXIT 0** (botsLikePerson `# pass 9 # fail 0`, tierBots
-  `# pass 9 # fail 0`); the same 2 INHERITED reds (validate `# pass 39 # fail 4`, world1 `# pass 2 # fail 5`, as on base). darkBots running
-  alone on 55d489812 since 7:30 PM (logs/job6/tests-head-55d489812-summary.txt; each file's own output in tests-head-55d489812-perfile.tgz). tsc clean.
+  `# pass 9 # fail 0`); the same 2 INHERITED reds (validate `# pass 39 # fail 4`, world1 `# pass 2 # fail 5`, as on base). darkBots alone on
+  55d489812: `# tests 42 # pass 42 # fail 0`, counts identical to base -> 89 green + 2 inherited of 91 (logs/job6/tests-head-55d489812-summary.txt; each file's own output in tests-head-55d489812-perfile.tgz). tsc clean.
 
 ## Found, not mine
 - (was found here at the jobs 1-5 final; became job 6 above) 4-9 ring 2's stones measure 110 px on Normal and 130 px on Easy in
