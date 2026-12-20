@@ -1,0 +1,41 @@
+ENG-SPIRE3: WHAT 4-9 STILL NEEDS FROM THE ENGINE (three jobs). Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it,
+pasted. Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every run longer than 5
+minutes. PUSH every piece of evidence you quote before you quote it. Every push carries [skip ci].
+
+BASE: t-eng-spire2 at 6de38171b (ENG-SPIRE2's final: its code 54d798ad7, its REPORT and logs, tools/lc82.mts, and job 3's unwired
+vineTop.ts with its toy). BRANCH t-eng-spire3. ENGINE AND TOOL FILES ONLY, general code: no stage id, no level data. Every code commit
+must lift CLEAN by itself onto release-0.10.16 afe3ef320 (prove it with a trial cherry-pick in a scratch tree and name the result).
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/PERFORMANCE-RULES.md §1-2. On your base: reference/qa-reports/ENG-SPIRE2/REPORT.md whole (its "FIRST" list is your job list).
+
+JOB 1, THE LEVEL CHECK CREDITS A SEALED POCKET (SPIRE2's next step 2). validateStage reaches 4-9's block 82 by p70 -> v21 -> p82, a leap
+off climbing vine 21 through full-height wall 81, and by drops from p79, p80, p83, p84, p85 and v22 into pockets the ledges and buttresses
+seal (tools/lc82.mts). Its vine leaps and drops do not test a full-height wall between take-off and landing. Fix it in the model, in
+general: a leap or drop edge is refused when a solid it cannot pass stands between take-off and landing. BAR: a toy RED on the base and
+GREEN on the head (a vine beside a wall with a pocket behind it); every stage's levelCheck output, all 102 stages, layouts 1-16, both
+settings, identical base vs head EXCEPT 4-9's block 82 (diff the outputs; name the command). If ANY other stage's output changes, stop
+and send me the list with a still of each: I rule before anything lands. 4-9 must be in your run: merge t-direct-49 in a SCRATCH tree
+only, never pushed.
+
+JOB 2, 4-9's LOOK-DOWN STUTTER (SPIRE2's next step 1; cause found by it, not fixed). At x 35200 the look zooms out (0.936 -> 0.57) and
+back. (a) Zooming out: spire/spireArt.ts bake() re-bakes the whole rock when the view grows past its rows (150 ms frame, 'ground' 139.5).
+Bake the rock in row-bands so no canvas side passes 4096 px, and warm the widest view a framed piece can open (bossCamera.ts
+GIANT_FRAME.max) under the card, before play. Name the memory before and after, both shapes. (b) Zooming back in: Pokey's clip draw
+(161 ms frame, 'hero' 114.1). Trace it first (time drawHeroSloth's clip bake as the zoom eases back), then fix it in general (every
+framed view, not 4-9). BAR: spireprof `SPIREPROF_AT=35200:780` 3 reps on the scratch merge, base beside head: both spikes gone, the
+look's frames at most its zoomed-out steady frames (SPIRE2 read 46-52 ms on this software renderer; name yours); the stage start no
+slower than base; the lock 102/102 unchanged; the drawcheck full gate PASS; stills of the look's widest frame base beside head, both
+shapes (they must read the same).
+
+JOB 3, A VINE'S TOP ON A CREAKING BOUGH (SPIRE2's next step 3): MEASURE AND SHOW ONLY, nothing wired. The sweep found 20 of 20 of 1-5's
+layout-1 finds are World 1 creaking boughs. Before I rule whether a creaking bough counts as fragile for this rule, I need pictures and
+one number per find: stills of four of 1-5's finds (layout 1, both shapes, Pokey at the vine's top), and for every find the bough's
+time to give way beside the time to step from the vine's top to solid wood (or "no solid wood in reach"). Send me the sheet and the
+table. Nothing narrows the rule to get green.
+
+ORDER: 1, 2, 3. Checkpoint to me after each job: the head, the bar's counts lines, the stills' paths. STOP at the budget's end with the
+REPORT's top naming the exact next step. CLOCK: budget 2 h from your GO, hard stop 2 h 45. Your REPORT is
+reference/qa-reports/ENG-SPIRE3/REPORT.md. Frame numbers are a software renderer's; say so beside them. Commits end with the two trailer
+lines your session's system reminder gives; no model names anywhere else.
