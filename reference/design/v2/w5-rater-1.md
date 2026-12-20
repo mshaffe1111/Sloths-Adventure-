@@ -182,10 +182,9 @@ nudge-a-cake-along-a-plank gives R3 his placing without the aim: I take it into 
 
 **5-3 (beat: silk, me and R3 / Barely Afternoon, R2). Game: Super Castlevania IV (me) / Jungle Hunt (R2) / Super Meat Boy (R3).**
 Castlevania twice, the lead's question: **I concede Super Castlevania IV** (too near 4-9's turning spire, an L piece for one stage,
-and two Castlevanias). Of the other two, **Super Meat Boy**: its best thing,
-the instant retry, is the most phone-native thing on the list and makes a reading stage kind; Jungle Hunt's best thing is the timing of
-vine to vine, which 1-6 and 4-4 already gave, and R2's own line ("the question is which line, not when") is not Jungle Hunt's. My orb
-web goes in as one SMB room (dry spokes safe, the shining spiral sticky, true of real orb webs). Silk at 5-3, in Meeca's order;
+two Castlevanias). **I back Super Meat Boy**: the instant retry is the most phone-native best thing on the list and makes a reading
+stage kind; Jungle Hunt's best thing, vine-to-vine timing, is what 1-6 and 4-4 already gave, and R2's own "which line, not when" is not
+it. My orb web becomes one SMB room (dry spokes safe, the shining spiral sticky, as in real orb webs). Silk at 5-3, in Meeca's order;
 R2's Barely Afternoon is Wonder Boy's dew, now at 5-1.
 
 **5-4 (beat: Barely Afternoon, me / silk, R2 / Two Roads, R3). Game: Jungle Hunt (me) / Jungle Hunt (R2) / Castlevania III (R3).**
