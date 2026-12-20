@@ -34,6 +34,36 @@ release (the lead, 2:55 PM), not 0.10.16.
 3. **Job 3 DONE and RULED (the lead, 3:08 PM):** a creaking bough is a taught, safe drop (Dot's line says so; the fall is 165 px to solid
    floor); it does NOT count as fragile for the 4-9 rule (a vine's top never on a crumbling floor).
 
+## Brief seed: ENG-ZOOMFLUSH (the lead, 3:30 PM: its own lane, done before 4-9 ships)
+- The fault: 4-9 at x 35200 (ring 6), the look down; on the way back in, ONE frame of 96-134 ms. Sideways 915x412 in a plain run (no
+  profiler), at zoom ~0.61-0.66, base 6de38171b and head 1234a6a7a alike; upright only under ?gpuprof=1 (121-131 ms at zoom 0.811).
+  Software renderer numbers.
+- Where the time lands: renderSpire's 'hero' segment, at drawStandard's ctx.restore() (heroSprite.ts), where the canvas flushes its
+  queued drawing (CPU profile over 1.5 s: restore 267 ms self, shearStamp's setTransform 208 ms). No canvas call over 3 ms on any
+  context, no off-screen draw, no createImageBitmap.
+- Bisect table (sideways, the frame over 50 ms by segment, ms):
+
+| skipped | result |
+|---|---|
+| nothing | hero 94.5 (zoom 0.661) |
+| the whole rock layer (drawSpire) | NO frame over 50 ms |
+| backdrop (renderScenery) | hero 116.9 |
+| decor (vines, doors, pickups, pieces) | hero 104.6 |
+| front (pieces, particles, zone FX) | hero 107.2 |
+| hero (no flush point) | NO frame over 50 ms |
+| rock stone stamps only | hero 125.6 |
+| rock shade only | hero 111.2 |
+| ledge lips only | hero 89.9 |
+| crown only | hero 130.1 |
+| her ledge only | hero 111.2, 122.9 |
+| band 5 tiles (3632 px) / 2 tiles (1472) / 1 tile (752) | 94-110 / 106-135 / 122: NOT the rock canvas's size |
+
+- Next steps: (1) a Chrome trace with raster categories (disabled-by-default-devtools.timeline, cc, skia) on that frame; (2) the same run
+  with the spire drawn at quality 1; (3) the same zoom ease (in and out) on a stage with no spire.
+- Where the patch went: the bisect's skip flags and segment timer were a temporary edit to engine.ts renderSpire and spire/spireArt.ts
+  drawSpire, taken out again (never committed). The drivers are on the branch: tools/bisect.mjs (needs that patch), tools/heroprof.mjs
+  (CPU profile part runs as is), tools/drawtrace.mjs; the logs: logs/job2b-hero-spike-trace.txt.
+
 ## Job 1: the level check credits a sealed pocket
 - What changed: src/game/airPath.ts (new): `airFrom` floods the air from one take-off (a ledge's top, or a climb's whole height): rows of
   his feet's height, a wall (solid, 50 px+) stops his body from its top down, a ledge's top catches him falling (the take-off's own too),
