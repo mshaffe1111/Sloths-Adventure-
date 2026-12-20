@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 9:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 10:10 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -27,9 +27,9 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 ## Live
 - 0.10.15 (4-5 Together + 4-6 Mid-Dive): PR #92 MERGED by Matt 8:30 PM 12-19 (main da950469e, a merge commit, tree = 15964ab45).
   APK v0.10.15-60 on Releases (CHECKED; the first APK run 50565201513 failed on a Maven Central 429, its failed job re-run, attempt 2
-  success): https://github.com/mshaffe1111/Sloths-Adventure-/releases. SITE: 'Publish game to the gh-pages branch' 50565201381 was
-  21/31 jobs done at 9:19 PM, slowed by three Candidate runs the W5 raters' pushes started (my miss: no [skip ci] in their brief).
-  CHECK FIRST TOMORROW: that run, 'pages build and deployment', the live title 0.10.15; then tell Matt to tap Refresh.
+  success): https://github.com/mshaffe1111/Sloths-Adventure-/releases. SITE LIVE (CHECKED 10:12 PM via the API; the live host is blocked
+  from here): publish 50565201381 success 10:09 PM; gh-pages 210fe2c90 'Publish da95046'; pages build 50574021849 success (twin
+  cancelled, as before); the published main script assets/index-DDco-Chj.js holds '0.10.15' and What's New 'Nets, knots and her wind'.
 - World 3: 9 of 9 live. World 4: 6 of 9 live (4-1 0.10.12, 4-2 0.10.13, 4-3 + 4-4 0.10.14, 4-5 + 4-6 0.10.15).
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.15 FREEZE 2 fdf87b203 (= what is now live).
 
@@ -53,7 +53,7 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - ENG-SPIRE3: brief written (briefs-1219/eng-spire3.txt), NOT started.
 
 ## Next, in order (Sun 12-20)
-1. Check 0.10.15's site went live (above). Tell Matt.
+1. DONE 10:12 PM: 0.10.15's site is live (above); Matt told.
 2. 0.10.16: REL-48 (same session) merges da950469e into release-0.10.16 (tree unchanged, proven), pushes with no skip word; its
    Candidate run is the shipping CI; the test page from that head; MY PLAY of 4-8 to the exit; republish EnK5; the PR (not draft)
    with PR-BODY.md when Matt says push.
@@ -442,3 +442,4 @@ CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames
 - 8:59 PM: REL-48 final stop 8:59 PM, release-0.10.16 = 7f1839c39 (reference/ only). Its next step (REPORT top and FREEZE.md) matches my order for tomorrow, plus the name diff of the new candidate run against 50563798450. CORRECTION to my 5:36 note (REPORTED, with its proof): REL-48's container clock is NOT fast; at 8:58:20 PM date -u and GitHub's Date header read the same second, and its 8:14:44 push started its run at 01:14:45Z. The '5:51 PM' on its 5:35 message was typed by hand (owned by it). My 5:36 'clock fast' reading is withdrawn.
 - 9:19 PM: LANE LOOK (:19). MY MISS: the W5 raters' brief had no [skip ci] rule, so every rater push to t-w5-rater-* started the full Candidate run (candidate.yml: push to release-* and t-*). Two were cancelled by the workflow's own per-branch concurrency; three are QUEUED now (50566528852, 50566569520, 50566608425, 31 jobs each, design-only commits). They compete for runners with 0.10.15's 'Publish game to the gh-pages branch' 50565201381 (21 of 31 jobs done, 3 running, 7 queued at 9:19). I do not cancel runs; the site goes live when its jobs get runners. Fixed for round 4: the brief now requires [skip ci] on every commit. Lanes: only DIRECT-47B running (darkBots), stop 9:25.
 - 9:21 PM: CLOSE OF DAY (Matt 8:30 PM: stop around 9:30). DIRECT-47B STOPPED 9:20 PM, 284935fbd, code edbc43824; darkBots alone stopped unfinished (4 counts lines by 9:20), next step on its REPORT top. Every lane stopped; both lane-look scheduled tasks DELETED. STATUS top sections rewritten for tomorrow (Live, where every line stands, Next).
+- 10:10 PM: 0.10.15 SITE LIVE (CHECKED via the API): publish 50565201381 success, gh-pages 210fe2c90 'Publish da95046', pages build 50574021849 success; the published index-DDco-Chj.js holds 0.10.15 and 'Nets, knots and her wind'. The three rater Candidate runs are still running (design-only, not cancelled).
