@@ -61,7 +61,7 @@ test('a trunk whose top is the floor he stands on gets the climb-down lesson, on
   // (the tower's next storey under the trunk's foot, and the stage's travel, down: the trunk is a way down, vinePair.ts wayDownTrunk;
   //  ENG-47FIX job 1)
   const below = { x: 700, y: 860, width: 700, type: 'solid' };
-  const tower = (o: Parameters<typeof scene>[0]) => scene({ travel: 'down', ...o, platforms: [...(o.platforms ?? []), below] });
+  const tower = (o: NonNullable<Parameters<typeof scene>[0]>) => scene({ travel: 'down', ...o, platforms: [...(o.platforms ?? []), below] });
   const climbed = new Set<LessonId>(['climb']);
   assert.equal(pickLesson(tower({ vines: [trunk], platforms: [floor] }), climbed), 'climbdown');
   // (at a trunk's top at a floor's end, where the trunk stands just off it, within the grab's reach: the same)
@@ -89,7 +89,7 @@ test("at a way-down trunk's top the lesson is the climb DOWN, never the grab: it
   // (the tower's next storey under the trunk's foot, and the stage's travel, down: the trunk is a way down, vinePair.ts wayDownTrunk;
   //  ENG-47FIX job 1)
   const below = { x: 700, y: 860, width: 700, type: 'solid' };
-  const tower = (o: Parameters<typeof scene>[0]) => scene({ travel: 'down', ...o, platforms: [...(o.platforms ?? []), below] });
+  const tower = (o: NonNullable<Parameters<typeof scene>[0]>) => scene({ travel: 'down', ...o, platforms: [...(o.platforms ?? []), below] });
   // (a fresh save, nothing had: the climb down, not the grab)
   assert.equal(pickLesson(tower({ vines: [trunk], platforms: [floor] }), none), 'climbdown');
   assert.equal(pickLesson(tower({ vines: [{ ...trunk, x: 1430 }], platforms: [floor], px: 1380, view: { x0: 1000, x1: 1700, y0: 100, y1: 700 } }), none), 'climbdown');
