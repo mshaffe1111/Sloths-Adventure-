@@ -1,0 +1,170 @@
+# World 5 rater 2 (lens: THE STORY)
+
+Start: Sat Dec 19 20:29:17 EST 2026
+
+## Round 1 (alone)
+
+Round 1 start: Sat Dec 19 20:29:17 EST 2026
+
+Lens: THE STORY. Lines quoted are the code's (storyWorlds.ts W5 / W5_MID, storyBosses.ts 5, meecaLines.ts, finds.ts), never
+STORY-REWRITE.md. Two lines on that page are not in the code any more ("Nobody has ever not eaten the cake", "Somebody carved me a
+note"), so nothing below leans on them.
+
+### What World 5's story asks (the spine I read)
+- **Slow is not stopped.** The thesis is Pokey's own line at the halfway (the code's line): "Slow isn't stopped." The sanctuary is a
+  place where everyone stopped: the Queen set a table "A week ago" and has waited nine years; the album's "Her chair" page (the code's
+  caption) is a man who "stayed where it was... for a year". So World 5 must teach the difference between Pokey's stillness (patient,
+  for a reason, on bare bark) and the sanctuary's stillness (comfortable, for good, on something soft). Every stage draws that line.
+- **Two hands write to Pokey.** Meeca carves warnings; the Queen leaves polite cards ("Do sit. The pot is warm. It is always warm.",
+  the code's line). Meeca's five carvings come in the order she cut them on 5-M (meecaLines.ts): DON'T SIT, DON'T EAT, HANDS OFF THE
+  SILK, NO TEA. BE RUDE., DON'T STOP TO LOOK. LOVE, M. Each stage finds at most one, and only where its rule bites; between them,
+  her trail marks (the circle and arrow from her prologue). Dot's line sets it up (the code's): "If she carved one, she carved more.
+  She never leaves just one of anything. Watch the trees." The Queen's card answers each carving (new lines, marked, need Matt).
+- **The light goes early.** The code's narration: "It was barely afternoon, and the orchids were already closing, a few at a time."
+  w5.ts's mood is gold for 5-1..5-3, dusk for 5-4..5-6, twilight for 5-7..5-9. The world gets lovelier and sleepier as it darkens.
+- **Dot's pouch** is the hidden weight: planted in 5-4/5-5 (her wing goes to it, no words), paid at the halfway, then her bent pin
+  (finds.ts: the World 5 pocket, "That's for pinning letters shut, no, not that letter") in the stage right after (the 6th, as finds.ts says).
+- **Where Meeca was caught.** Her last carving's place (the moonflower, where Pell "Since the first tree", meecaLines.ts) is a stage
+  for Pokey: the player knows what happened there, Pokey only finds "LOVE, M." That is World 5's emotional peak before the Queen.
+
+### The nine beats, in order
+1. **5-1 Do Sit** (gold): into the sanctuary past the soft chairs; the world's rule, felt: soft things want you to stop, bark doesn't.
+2. **5-2 Don't Eat** (gold): cakes on every stump; a quick, greedy animal eats, naps, and the slow sloth passes it. DON'T EAT.
+3. **5-3 Barely Afternoon** (gold, going): the orchids close a few at a time and Pokey's eyelids go with them; the closing flowers
+   drip cold dew, and the dew keeps him awake. Meeca's trail marks only (circle and arrow), no warning.
+4. **5-4 Hands Off the Silk** (dusk): the silk hangs among the vines and is lovelier; read every reach. HANDS OFF THE SILK.
+   Dot's wing goes to her pouch for the first time in a stage (a look, no words).
+5. **5-5 Up the Bloom Trees** (dusk): the climb into the early sunset, the album "Where They Went" in the high branches; the stage
+   ends on "a branch where the orchids hung in rows" and **the pouch scene** plays (halfway): "Slow isn't stopped."
+6. **5-6 Slow Isn't Stopped** (dusk): Pokey's line made into a stage: he keeps his own steady pace through the whole of it. Dot's
+   bent pin on the ground ("Look low", finds.ts hint).
+7. **5-7 Tea Is Served** (twilight): the spider butlers, the warm pots, the steam; manners cost him, rudeness opens the way. NO TEA. BE RUDE.
+8. **5-8 Don't Stop to Look** (twilight): the most beautiful thing in the game opens around him, and it holds anyone who stands to
+   look. Her last carving, DON'T STOP TO LOOK. LOVE, M., at the place she was caught. **Hidden note** (Pell's blanket, finds.ts w5_note)
+   here, in plain sight: the player who played 5-M knows whose blanket it was. (Its hint, "A mossy stump, right after the soft chairs",
+   moves with it; a data change.)
+9. **5-9 The Queen's Garden** (twilight): the walk up to her table, every rule at once, her cards now in the second person; the
+   **Heartbloom petal** "Nearly at the shrine, between two blossom trees. Slow down." (finds.ts hint, kept: "slow down", not "stop").
+   It ends at the set table and the guardian scene ("Welcome, darling. Do stay awhile. Everyone does. Eventually.").
+
+### The picks (shortlist: number, block, best thing; then the pick)
+
+**5-1 Do Sit.** Shortlist: Castle of Illusion (26, B2: a storybook world where everyday things are huge, lovely and a little
+dangerous, and the bounce off them); Wonder Boy (8, B1: a draining meter that always pulls you forward); Yoshi's Island (44, B2: a
+soft pastel world with its own look); Kirby Super Star Ultra (68, B3: joy anyone can finish). **Pick: Castle of Illusion (26).**
+- Best thing: walking into a fairy tale, where the comforts of home (cakes, toys, chairs) are giant, lovely and turned into the level.
+- Why this beat: the story's first image is a set table and two soft chairs; Dot's "That's very polite." / "That's what makes it
+  scary." is the fairy-tale feeling exactly. Beat the rest because 5-1 must be wonder first, rule second; Wonder Boy's drain is 5-3's.
+- On a phone: the chairs and cushions are bouncy; land and jump on again and he goes high, linger a moment and he sinks into "a very
+  still chair" (held, wiggle free, no life lost the first time; Easy: a longer moment). Bark and stone are always safe to stand on.
+- Gives what no other stage does: the trap is the springboard. Soft is safe only while you refuse to stay. Not 1-2's bounce chain (fixed
+  mushrooms), not World 4 (no soft thing hurts there).
+
+**5-2 Don't Eat.** Shortlist: Kirby Super Star Ultra (68, B3: one cheerful idea per sub-game, the eating race everyone remembers);
+Pac-Land (3, B1: a cartoon road home); Wonder Boy (8, B1: fruit keeps you going); DuckTales (21, B1: treasure-hunting in a cartoon).
+**Pick: Kirby Super Star Ultra (68).**
+- Best thing: one joyful, simple idea at a time that a child finishes and a grown-up still enjoys; its eating race is the one people tell.
+- Why this beat: DON'T EAT, turned round. A quick, greedy forest animal (a coati, new) races Pokey down the banquet path, eats every
+  cake, and falls asleep where it ate (Meeca's own lesson on 5-M: "a beetle... eats a cake and falls asleep where it ate"). Pokey
+  never eats and never hurries, and passes it again and again. Tortoise and hare, which is "Slow isn't stopped" before he says it.
+- On a phone: walk, jump, climb as ever; the sleeping coati is a soft step or a blocker; a cake nudged along a plank chooses where
+  it naps next (the 5-M plate idea). Easy: the coati naps longer.
+- Gives: the answer to the lead's problem in one picture: the one in a hurry is the one who stops. No other stage races anybody.
+
+**5-3 Barely Afternoon.** Shortlist: Wonder Boy (8, B1: the drain that keeps you moving forward, fruit by fruit); Bit.Trip Runner (75,
+B3: steady motion on a beat); Mega Man 2 (16, B1: perfectly tuned vanishing-block patterns); Limbo (78, B4: a world whose dangers sit in
+plain sight). **Pick: Wonder Boy (8).**
+- Best thing: you are always being pulled to the next fruit; the meter is a pull, not a push.
+- Why this beat: the code's narration is this stage: "counting the insides of his own eyelids" and "the orchids were already closing,
+  a few at a time." Pokey's drowsiness (Matt's idea 24 in the second table, the drowsiness meter, IN for World 5: "a cold dew drip wakes him (no eating in the sanctuary)").
+  The fruit is the story's inversion: in this forest you may not eat, so the closing orchids squeeze out cold dew, and that wakes him.
+- On a phone: no gauge (the first table's idea 24, heartbeat calm, was folded in with "no gauge"); his eyelids droop and the edges soften (the veil look) while he stands on anything soft
+  or in the warm air; walking under a drip snaps him awake. A line of drips is always in sight ahead, so the pull is visible.
+  Standing on bark under a drip is safe for as long as he likes: stillness is not the enemy, comfort is. Easy: more drips.
+- Gives: the only stage where his own tiredness is the danger, the beat World 5's first lines are about.
+
+**5-4 Hands Off the Silk.** Shortlist: Jungle Hunt (2, B1: the thrill of a clean chain of vine swings); Super Castlevania IV (29, B2:
+hooking and swinging with total control); Ghosts 'n Goblins (6, B1: one touch strips you, the next costs); Limbo (78, B4: a trap you
+read before it bites). **Pick: Jungle Hunt (2).**
+- Best thing: the rhythm of reaching from one vine to the next, a chain that feels great when it flows.
+- Why this beat: Meeca's room 3 on 5-M is "a shining silk line hangs down like a vine (grabbed, it holds her a moment and drops her)".
+  Here the vines hang among the Queen's silk, and the silk is the prettier line. Every reach is a choice. HANDS OFF THE SILK is found
+  on the first trunk, and the Queen's card on the first silk (new: "Do touch the silk. It is very fine." needs Matt).
+- On a phone: the 1-6 swing and the World 3 hang come back (everything builds on everything); silk catches and politely lets go,
+  dropping him a tier, never a pit. The end: a vine ladder tied up with a silk knot, cut free by a thrown pinecone (5-M's room 3, and
+  3-8's throw). Easy: silk glints longer before he reaches.
+- Gives: not 4-4 (ropes with no ground, wind and horn) and not 1-6 (one kind of vine): here the question is which line, not when.
+
+**5-5 Up the Bloom Trees.** Shortlist: Donkey Kong Country Returns (70, B3: the silhouette stages against a huge setting sun); Castlevania
+III (22, B1: a fork that changes what you meet); Muramasa (65, B3: hand-painted beauty); Hollow Knight (88, B4: a sad history read in
+what is left). **Pick: Donkey Kong Country Returns (70).** (A second Donkey Kong Country: it earns its place because its best thing, the
+silhouette, is nothing World 3's DKC level took; that one was barrels and buddies.)
+- Best thing: playing a level in black shapes against a blazing sunset, where you read every danger by its outline.
+- Why this beat: dusk comes early (the code's mood turns at 5-4), and the stage climbs into it to the halfway. The album is up there,
+  "Up the Bloom Trees. Try the high branches first." (finds.ts hint), whose page "Her chair" is the General's grief. The light
+  failing as you climb is the mood of the pouch scene: quiet, tender, afraid of being too late.
+- On a phone: a climb of vines, nets and branches; in silhouette, a closed orchid (soft, sinks) and a knot of bark (safe) differ only
+  by shape, so the reading Pokey learned in 5-1..5-4 is tested by outline alone. The sun sinks as he rises; nothing chases him.
+- Ends on "a branch where the orchids hung in rows. Pokey stood, because the note said so." The pouch scene plays.
+- Gives: the world's one climb, its one silhouette, and the halfway. No World 4 climb was played in silhouette.
+
+**5-6 Slow Isn't Stopped.** Shortlist: Bit.Trip Runner (75, B3: you never stop moving and every move lands on the beat); Pac-Land (3,
+B1: the road home); Wonder Boy (8, B1: keep moving); The Lion King (37, B2: one long cinematic run). **Pick: Bit.Trip Runner (75).**
+- Best thing: you can't stop and you don't have to think about going; you only answer the beat, and it turns into a flow.
+- Why this beat: it comes straight after "Slow isn't stopped." / "Is that true, or is that just something you say?" / "I don't know
+  yet. It hasn't been wrong." The stage is the answer: Pokey walks his own slow pace the whole way and never stops, and it works.
+- On a phone: he walks by himself at sloth speed (never faster); the thumb only jumps, climbs, ducks under and grabs, on the
+  sanctuary's slow breathing beat (Matt's idea 18, the breathing strangler fig, IN for World 5). One thumb, the kindest stage for a
+  seven-year-old; the grown-up gets a perfect-run tally of petals. A miss: back to the last flag. Dot's bent pin lies low by the path:
+  duck to pick it up on the beat. Easy: a slower beat, wider windows.
+- Gives: the only stage you cannot stop in, in the world where stopping is the danger. Not 3-4 (stand still and listen to a hum).
+
+**5-7 Tea Is Served.** Shortlist: Earthworm Jim (41, B2: a cartoon world where the comedy IS the puzzle); Aladdin (36, B2: an interactive
+cartoon); Cuphead (87, B4: every set-piece a hand-animated show); Super Mario Bros. 3 (15, B1: each level a stage play). **Pick: Earthworm
+Jim (41).**
+- Best thing: the joke and the puzzle are the same thing; you laugh at what you have to do.
+- Why this beat: the funniest carving is the one to play here: NO TEA. BE RUDE. Spider butlers politely hold trays across every arch;
+  accept a cup and he gets a sleepy moment (5-M's room 4); be rude and he tips the pot, the tea runs down a trough, a basket drops,
+  a lift rises (her exact trick). The Queen's card: "Tea is served." (new, needs Matt).
+- On a phone: the warm pots puff steam on a clock (w5's teapots); the steam is rising air, and World 4's leaf rides it up (World 4
+  carried forward). Linger in it and he gets drowsy. Each butler is one small comic puzzle. Dot's comedy is at home here.
+- Gives: World 5's one puzzle-comedy stage; rudeness as a verb. No World 3 or 4 stage made the player laugh at the solution.
+
+**5-8 Don't Stop to Look.** Shortlist: Super Mario Bros. Wonder (100, B4: the moment a level turns into something astonishing);
+Muramasa (65, B3: painted beauty); Castlevania: Symphony of the Night (51, B3: the world turned over when you thought you knew it);
+Ghosts 'n Goblins (6, B1: brutal but fair). **Pick: Super Mario Bros. Wonder (100).** (My only Mario, and it is the newest one, not the
+SMB/SMW we lean on.)
+- Best thing: partway through, the level becomes something nobody expected, and you play through the wonder.
+- Why this beat: Meeca's last room on 5-M: the moonflower opens, she "stops to look, and Lieutenant Pell steps out". Here the
+  moonflowers open all at once, the twilight garden lights up, the music lifts: the most beautiful moment of World 5, and it is the
+  trap. The bloom folds round anyone who stands to look. Pokey finds DON'T STOP TO LOOK. LOVE, M. at the place she was caught, and
+  the blanket note in plain sight nearby.
+- On a phone: before the bloom, the dark path whose steps show only in the glow (5-M's room 5, Pokey's turn); during it, walk on
+  through, and the bloom's light is also what shows the way. Easy: the petals fold slower. The wonder ends, the dark comes back.
+- Gives: the world's emotional peak, and beauty as the hazard. No other stage changes its whole look mid-way.
+
+**5-9 The Queen's Garden.** Shortlist: Castlevania (7, B1: the long, deliberate approach to the master's house, stairs and candles);
+Hollow Knight (88, B4: an old kingdom's grief); Mega Man 2 (16, B1: the final gauntlet of everything learned); Ghouls 'n Ghosts (17, B1:
+the gorgeous, hard last stretch). **Pick: Castlevania (7).**
+- Best thing: a deliberate hero climbing the stairs of a great house toward its host, every step weighed, the candles lighting the way.
+- Why this beat: the Queen has been expecting him for a week (the code's line: "The eagle sent word a sloth was coming, so I set the
+  table. A week ago."). Her garden is her house: terraces and stairs up to the table, lanterns lit one by one ahead of him as he comes,
+  because she is watching. Every rule at once (chair, cake, silk, tea, the bloom); her cards say "you" now (new: "Your chair, darling."
+  needs Matt). No new carving: Meeca's rules are all behind him; this is the test.
+- On a phone: slow, sure moves on terraces; each terrace one rule. The Heartbloom petal: "between two blossom trees. Slow down.":
+  walking slowly there (not stopping) shows the fern to crouch by. Easy: one rule per terrace.
+- Gives: the world's final exam and the arrival at a host's door; Castlevania's deliberate pace is a sloth's pace.
+
+### The whole world (the mix)
+- **Not all "don't stop":** five stages carry it in five different ways (bounce off the soft 5-1, the napping rival 5-2, the dew line
+  5-3, the walk that can't stop 5-6, the bloom 5-8). The other four are about something else: reading (5-4 silk), the climb and the
+  halfway (5-5), comedy (5-7), the arrival (5-9).
+- **Not all silk, flowers or tea:** chairs 5-1, cakes 5-2, orchids and dew 5-3, silk 5-4, sunset 5-5, the breathing fig 5-6, pots 5-7,
+  moonflowers 5-8, her garden 5-9. Each of Meeca's five carvings is found once, in her order.
+- **Pokey's stillness survives:** on bark, under a drip, on a vine, he may stand as long as he likes. The world never punishes
+  patience, only comfort. That is why it still feels like Pokey's world.
+- **Spread:** blocks 1 (2, 7, 8), 2 (26, 41), 3 (68, 70, 75), 4 (100). No game from Worlds 1-4. One Mario, no Celeste, no Donkey Kong Jr.
+- **Dot:** reads the carvings and the cards, keeps the jokes (5-2, 5-7), goes quiet at 5-8; her wing to the pouch at 5-4/5-5, the pin at 5-6.
+
+Round 1 end: Sat Dec 19 20:39:41 EST 2026
+
