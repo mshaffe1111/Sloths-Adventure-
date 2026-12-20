@@ -32,10 +32,71 @@ export interface AirWorld {
   /** the strip he is kept inside */
   lo: number;
   hi: number;
+  /** the walls, lids and pieces by x (airWorld): a question about one strip of the stage looks only at what lies in it. Unset: every
+   *  piece is looked at, the same answers */
+  near?: { walls: Near<Platform>; lids: Near<Platform>; pieces: Near<Platform> };
 }
 
 const ROW = 16;
 const NONE: readonly Platform[] = [];
+const NO_SPANS: ReadonlyArray<[number, number]> = [];
+
+/**
+ * Items by x (ENG-AIRFAST: the air test looked at every wall, lid and piece of the stage on every flood and every room question; a stage
+ * has hundreds, a flood's strip a dozen). `find(x0, x1)` gives every item whose x span meets x0..x1 (and perhaps a few beside it), in the
+ * items' own order: a caller that tests each one as before gets the same answer as when it tested them all.
+ */
+export class Near<T extends { x: number; width: number }> {
+  private readonly cells = new Map<number, number[]>();
+  /** items laid too wide (or oddly) for the cells: always handed out */
+  private readonly wide: number[] = [];
+  private readonly stamp: Uint32Array;
+  private turn = 0;
+  constructor(readonly items: readonly T[]) {
+    this.stamp = new Uint32Array(items.length);
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const c0 = Math.floor(it.x / CELL), c1 = Math.floor((it.x + it.width) / CELL);
+      if (!(c1 >= c0) || c1 - c0 > 64 || !Number.isFinite(c0) || !Number.isFinite(c1)) { this.wide.push(i); continue; }
+      for (let c = c0; c <= c1; c++) {
+        const at = this.cells.get(c);
+        if (at) at.push(i); else this.cells.set(c, [i]);
+      }
+    }
+  }
+  find(x0: number, x1: number): T[] {
+    const c0 = Math.floor(x0 / CELL), c1 = Math.floor(x1 / CELL);
+    if (!(c1 >= c0) || c1 - c0 > 4096) return this.items.slice();
+    if (++this.turn === 0xffffffff) { this.stamp.fill(0); this.turn = 1; }
+    const t = this.turn, idx: number[] = [];
+    for (let c = c0; c <= c1; c++) {
+      const at = this.cells.get(c);
+      if (at) for (const i of at) if (this.stamp[i] !== t) { this.stamp[i] = t; idx.push(i); }
+    }
+    for (const i of this.wide) idx.push(i);
+    idx.sort((a, b) => a - b);
+    const out: T[] = new Array(idx.length);
+    for (let k = 0; k < idx.length; k++) out[k] = this.items[idx[k]];
+    return out;
+  }
+  /** is any item whose x span meets x0..x1 one `test` holds for? (the same as asking every item: one beside the strip is never it) */
+  some(x0: number, x1: number, test: (item: T) => boolean): boolean {
+    const c0 = Math.floor(x0 / CELL), c1 = Math.floor(x1 / CELL);
+    if (!(c1 >= c0) || c1 - c0 > 4096) return this.items.some(test);
+    for (let c = c0; c <= c1; c++) {
+      const at = this.cells.get(c);
+      if (at) for (const i of at) if (test(this.items[i])) return true;
+    }
+    for (const i of this.wide) if (test(this.items[i])) return true;
+    return false;
+  }
+}
+const CELL = 256;
+
+/** a world with its pieces by x (`pieces`: what airFrom is handed as its pieces; the same array, or it looks at all of them) */
+export function airWorld(world: Omit<AirWorld, 'near'>, pieces: readonly Platform[]): AirWorld {
+  return { ...world, near: { walls: new Near(world.walls), lids: new Near(world.lids), pieces: new Near(pieces) } };
+}
 
 /** the furthest he gets from the take-off at a height dy over it (negative: under it), -1: never that high */
 export type ReachAt = (dy: number) => number;
@@ -52,16 +113,21 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
   const X0 = Math.max(world.lo, from.x0 - far);
   const X1 = Math.min(world.hi, from.x1 + far);
   if (X1 <= X0) return () => false;
+  const near = world.near;
+  // (only what lies in the strip is looked at: each is then tested exactly as before, so the lists are the same, in the same order)
+  const wallsIn = near && near.walls.items === world.walls ? near.walls.find(X0 - world.half - 1, X1 + world.half + 1) : world.walls;
+  const lidsIn = near && near.lids.items === world.lids ? near.lids.find(X0 - 1, X1 + 1) : world.lids;
+  const piecesIn = near && near.pieces.items === pieces ? near.pieces.find(X0 - 1, X1 + 1) : pieces;
   // (a climb's own body already inside a wall is no wall to him: the engine stops him only coming at a face from outside it, engine.ts
   // fromLeft / fromRight, so he leaves a vine on a trunk at any height)
   const climb = from.y1 > from.y0;
-  const walls = world.walls.filter((c) => c.x < X1 + world.half && c.x + c.width > X0 - world.half && c.y < bottom && c.y + c.height > top - world.height
+  const walls = wallsIn.filter((c) => c.x < X1 + world.half && c.x + c.width > X0 - world.half && c.y < bottom && c.y + c.height > top - world.height
     && !(climb && c.x < from.x1 && c.x + c.width > from.x0 && c.y < from.y1 && c.y + c.height > from.y0 - world.height));
-  const lids = world.lids.filter((p) => p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom);
+  const lids = lidsIn.filter((p) => p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom);
   // the rows: a step apart, and every top that matters exactly (the take-off's, each piece's, each lid's and wall's)
   const ys = new Set<number>([from.y0, from.y1]);
   for (let y = top; y < bottom; y += ROW) ys.add(Math.round(y));
-  for (const p of pieces) if (p.x < X1 && p.x + p.width > X0) ys.add(p.y);
+  for (const p of piecesIn) if (p.x < X1 && p.x + p.width > X0) ys.add(p.y);
   const lidAt = new Map<number, Platform[]>();
   for (const p of lids) {
     ys.add(p.y);
@@ -70,48 +136,82 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
   }
   for (const c of walls) ys.add(c.y);
   const rows = [...ys].filter((y) => y >= top && y <= bottom).sort((a, b) => a - b);
-  const rowOf = new Map(rows.map((y, k) => [y, k]));
-  // each row's free spans: the window (on the climb's own rows at least the climb) less the walls beside him there (from a wall's top
-  // down; on its top exactly he stands on it)
-  const free: Array<Array<[number, number]>> = rows.map((y) => {
+  const n = rows.length;
+  const rowOf = new Map<number, number>();
+  for (let k = 0; k < n; k++) rowOf.set(rows[k], k);
+  // the walls beside him on each row (from a wall's top down; on its top exactly he stands on it), each wall handed only the rows it
+  // stands beside (the rows are sorted, and blockBeside holds on one run of them), in the walls' order
+  const cutsAt: Array<number[] | undefined> = new Array(n);
+  for (let w = 0; w < walls.length; w++) {
+    const c = walls[w];
+    const over = c.y + 6;
+    let a = 0, b = n;
+    while (a < b) { const m = (a + b) >> 1; if (rows[m] > over) b = m; else a = m + 1; }
+    for (let k = a; k < n; k++) {
+      const y = rows[k];
+      if (!(y > c.y && blockBeside(y, world.height, c))) break;
+      const at = cutsAt[k];
+      if (at) at.push(w); else cutsAt[k] = [w];
+    }
+  }
+  // each row's free spans: the window (on the climb's own rows at least the climb) less the walls beside him there
+  const free: Array<ReadonlyArray<[number, number]>> = new Array(n);
+  for (let k = 0; k < n; k++) {
+    const y = rows[k];
     const r = Math.max(reach(from.y0 - y), y >= from.y0 && y <= from.y1 ? 0 : -1);
-    if (r < 0) return [];
+    if (r < 0) { free[k] = NO_SPANS; continue; }
     let spans: Array<[number, number]> = [[Math.max(X0, from.x0 - r), Math.min(X1, from.x1 + r)]];
-    if (!(spans[0][1] > spans[0][0])) return [];
-    for (const c of walls) {
-      if (!(y > c.y && blockBeside(y, world.height, c))) continue;
+    if (!(spans[0][1] > spans[0][0])) { free[k] = NO_SPANS; continue; }
+    const at = cutsAt[k];
+    if (at) for (const w of at) {
+      const c = walls[w];
       spans = cut(spans, c.x - world.half, c.x + c.width + world.half);
       if (!spans.length) break;
     }
-    return spans;
-  });
-  const reached = rows.map((_, k) => new Uint8Array(free[k].length));
-  // (where he comes down into each row from the one over it: the air he falls through there, before that row's own tops catch him)
-  const comes: Array<Array<[number, number]>> = rows.map(() => []);
-  const queue: Array<[number, number]> = [];
-  const visit = (k: number, i: number) => { if (!reached[k][i]) { reached[k][i] = 1; queue.push([k, i]); } };
-  // start: the spans of every take-off row that hold the take-off's own x
-  for (let k = 0; k < rows.length; k++) {
-    if (rows[k] < from.y0 || rows[k] > from.y1) continue;
-    free[k].forEach((s, i) => { if (s[0] < from.x1 && s[1] > from.x0) visit(k, i); });
+    free[k] = spans;
   }
-  while (queue.length) {
-    const [k, i] = queue.pop()!;
+  // every span by one number: first[k] + i
+  const first = new Int32Array(n + 1);
+  for (let k = 0; k < n; k++) first[k + 1] = first[k] + free[k].length;
+  const reached = new Uint8Array(first[n]);
+  // (where he comes down into each row from the one over it: the air he falls through there, before that row's own tops catch him; as
+  // pairs a0, b0, a1, b1, ...)
+  const comes: Array<number[] | undefined> = new Array(n);
+  const stack: number[] = [];
+  const visit = (k: number, i: number) => { const f = first[k] + i; if (!reached[f]) { reached[f] = 1; stack.push(k, i); } };
+  // start: the spans of every take-off row that hold the take-off's own x
+  for (let k = 0; k < n; k++) {
+    if (rows[k] < from.y0 || rows[k] > from.y1) continue;
+    const fk = free[k];
+    for (let i = 0; i < fk.length; i++) if (fk[i][0] < from.x1 && fk[i][1] > from.x0) visit(k, i);
+  }
+  while (stack.length) {
+    const i = stack.pop()!, k = stack.pop()!;
     const s = free[k][i];
     // up: through anything but a wall
-    if (k > 0) free[k - 1].forEach((t, j) => { if (t[0] < s[1] && t[1] > s[0]) visit(k - 1, j); });
+    if (k > 0) {
+      const up = free[k - 1];
+      for (let j = 0; j < up.length; j++) if (up[j][0] < s[1] && up[j][1] > s[0]) visit(k - 1, j);
+    }
     // down: not through a top he stands on (a lid at this row's height); a lid whose top is the next row's catches him there
-    if (k + 1 < rows.length) {
-      const y0 = rows[k], y1 = rows[k + 1];
-      free[k + 1].forEach((t, j) => {
-        let open: Array<[number, number]> = [[Math.max(s[0], t[0]), Math.min(s[1], t[1])]];
-        if (!(open[0][1] > open[0][0])) return;
-        // (rows hold every lid's top exactly, so the next row's lids are the only ones between the two)
-        for (const p of lidAt.get(y0) ?? NONE) { open = cut(open, p.x, p.x + p.width); if (!open.length) return; }
-        comes[k + 1].push(...open);
-        for (const p of lidAt.get(y1) ?? NONE) { open = cut(open, p.x, p.x + p.width); if (!open.length) return; }
+    if (k + 1 < n) {
+      const down = free[k + 1];
+      // (rows hold every lid's top exactly, so the next row's lids are the only ones between the two)
+      const lidsHere = lidAt.get(rows[k]) ?? NONE, lidsNext = lidAt.get(rows[k + 1]) ?? NONE;
+      for (let j = 0; j < down.length; j++) {
+        const t = down[j];
+        const a = Math.max(s[0], t[0]), b = Math.min(s[1], t[1]);
+        if (!(b > a)) continue;
+        let open: Array<[number, number]> = [[a, b]];
+        for (const p of lidsHere) { open = cut(open, p.x, p.x + p.width); if (!open.length) break; }
+        if (!open.length) continue;
+        let c = comes[k + 1];
+        if (!c) comes[k + 1] = c = [];
+        for (const [o0, o1] of open) c.push(o0, o1);
+        for (const p of lidsNext) { open = cut(open, p.x, p.x + p.width); if (!open.length) break; }
+        if (!open.length) continue;
         visit(k + 1, j);
-      });
+      }
     }
   }
   return (p: Platform): boolean => {
@@ -119,8 +219,11 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
     if (k === undefined) return false;
     // (he lands on it with any of his body over it, and a foot that misses its edge by a little lands too: engine.ts, LAND_HALF)
     const x0 = p.x - world.land, x1 = p.x + p.width + world.land;
-    if (comes[k].some(([a, b]) => a < x1 && b > x0)) return true;
-    return free[k].some((s, i) => reached[k][i] && s[0] < x1 && s[1] > x0);
+    const c = comes[k];
+    if (c) for (let q = 0; q < c.length; q += 2) if (c[q] < x1 && c[q + 1] > x0) return true;
+    const fk = free[k];
+    for (let i = 0; i < fk.length; i++) if (reached[first[k] + i] && fk[i][0] < x1 && fk[i][1] > x0) return true;
+    return false;
   };
 }
 
@@ -131,12 +234,16 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
  */
 export function roomOn(p: Platform, world: AirWorld): boolean {
   let open: Array<[number, number]> = [[p.x, p.x + p.width]];
-  for (const c of world.walls) {
+  // (a wall or a top beside its x cuts nothing: only those over it are looked at, airWorld)
+  const near = world.near;
+  const walls = near && near.walls.items === world.walls ? near.walls.find(p.x - world.half - 1, p.x + p.width + world.half + 1) : world.walls;
+  const lids = near && near.lids.items === world.lids ? near.lids.find(p.x - 1, p.x + p.width + 1) : world.lids;
+  for (const c of walls) {
     if (c === p || !(p.y > c.y && blockBeside(p.y, world.height, c))) continue;
     open = cut(open, c.x - world.half, c.x + c.width + world.half);
     if (!open.length) return false;
   }
-  for (const q of world.lids) {
+  for (const q of lids) {
     if (q === p || !(q.y < p.y && q.y > p.y - world.height)) continue;
     open = cut(open, q.x, q.x + q.width);
     if (!open.length) return false;

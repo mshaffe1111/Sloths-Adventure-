@@ -22,7 +22,7 @@ import { lineHop } from './lineReach.ts';
 import type { Rope } from './types.ts';
 import type { Zone } from './zones.ts';
 import { maxRise } from './protoCheck.ts';
-import { airFrom, roomOn, type AirWorld } from './airPath.ts';
+import { airFrom, airWorld, roomOn, type AirWorld } from './airPath.ts';
 import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
@@ -563,6 +563,8 @@ export interface CheckGraph {
 }
 
 /** his body, against the water: half its width, its height, and how far over the ground he took off from a jump can carry his head */
+/** the air test's reach by height, by everything it reads (validateStageOn reachOf) */
+const AIR_REACH = new Map<string, { ledge: Map<number, number>; climb: Map<number, number> }>();
 const BODY_HALF = 16;
 const BODY_H = 48;
 let headRise = 0;
@@ -885,13 +887,18 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
    * reached by a leap off vine 21 through wall 81 and by drops through the ring's ledges). Only where a wall stands near: with none, the
    * reach links stand as they were. Every reach counted generously (no margin, every move the stage allows).
    */
-  let air: AirWorld = { walls: [], lids: [], half: BODY_HALF, height: BODY_H, land: AIR_LAND, lo: 0, hi: 0 };
+  let air: AirWorld = airWorld({ walls: [], lids: [], half: BODY_HALF, height: BODY_H, land: AIR_LAND, lo: 0, hi: 0 }, []);
   const airRise = () => maxRise() + 26;
-  const reachMemo = new Map<string, number>();
+  // (the reach by height, kept across checks: it reads only the moves this stage allows and the jump's numbers, all in the key, and the
+  // reach tables under it never change once filled (physics.ts reachTable). ENG-AIRFAST: one memo a check refilled ~180 heights each)
+  const reachKey = `${allowDouble}|${opts.hold || 0}|${allowGlide}|${opts.arcs ? `${opts.arcs.single.gap},${opts.arcs.double.gap}` : '-'}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
+  let reachMemos = AIR_REACH.get(reachKey);
+  if (!reachMemos) AIR_REACH.set(reachKey, (reachMemos = { ledge: new Map(), climb: new Map() }));
+  const reachMemoOf = reachMemos;
   const reachOf = (kind: 'ledge' | 'climb', dy: number): number => {
     const d = Math.round(dy);
-    const k = `${kind}${d}`;
-    let r = reachMemo.get(k);
+    const reachMemo = reachMemoOf[kind];
+    let r = reachMemo.get(d);
     if (r === undefined) {
       r = Math.max(reachJump(d, false), allowDouble ? reachJump(d, true) : -1);
       if (opts.hold) r = Math.max(r, reachJumpHeld(d, false, opts.hold), allowDouble ? reachJumpHeld(d, true, opts.hold) : -1);
@@ -899,11 +906,11 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       if (opts.arcs && d <= 20) r = Math.max(r, opts.arcs.single.gap, opts.arcs.double.gap);
       if (kind === 'climb') r = Math.max(r, reachMin(d, PHYS.treeHopV, 240, true), reachMin(d, PHYS.treeLeapV, 330, true));
       if (r >= 0) r += 8;
-      reachMemo.set(k, r);
+      reachMemo.set(d, r);
     }
     return r;
   };
-  const wallNear = (x0: number, x1: number, y0: number, y1: number) => air.walls.some((c) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0);
+  const wallNear = (x0: number, x1: number, y0: number, y1: number) => air.near!.walls.some(x0 - 1, x1 + 1, (c) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0);
   /** one flood a take-off, as deep as asked so far (a deeper landing floods it again, deeper); cleared when a walk starts */
   const floods = new Map<Platform | Vine, { bottom: number; lands: (p: Platform) => boolean }>();
   const landsFrom = (key: Platform | Vine, from: { x0: number; x1: number; y0: number; y1: number }, kind: 'ledge' | 'climb', b: Platform): boolean => {
@@ -971,7 +978,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // (the air between a take-off and a landing, airPath.ts: the walls as above, and every solid piece that stands where it is as a lid)
     floods.clear();
     roomMemo.clear();
-    air = { walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: AIR_LAND, lo: stripLo, hi: stripHi };
+    air = airWorld({ walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: AIR_LAND, lo: stripLo, hi: stripHi }, plats);
 
     // 1. jumps between platforms (only compare neighbours within a plausible horizontal window)
     // To the right the window is 460 px. To the left a platform can only be reached if the gap is within the furthest any jump
