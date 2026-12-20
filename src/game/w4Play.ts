@@ -662,7 +662,7 @@ export class W4Play {
         h.tip('w4:caughtDot', CAUGHT_LINES.dot, 3.4, { who: 'Dot', story: true });
       }
       // a timed trip (DotKnot.timed): a gust over her path or a rock across it turns her back, unhurt (w4Net.ts tripHazard)
-      const hazard = tripHazard(k, h.zones, w4.rocks ?? [], h.t);
+      const hazard = tripHazard(k, h.zones, w4.rocks ?? [], h.t, this.knotHim[i]);
       const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt, this.kt, { snag: !!k.snag, freeing: by && (still || stillOnNet(p)), hazard });
       if (now.phase === 'back' && was.phase !== 'back') {
         // (she turns where she is now)

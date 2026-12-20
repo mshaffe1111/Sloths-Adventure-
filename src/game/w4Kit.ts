@@ -304,8 +304,10 @@ export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = D
   // beside the knot, on his side of it
   const px = k.x - face * 26;
   const py = k.y + 4;
-  // (`him`: he is on the spot (w4Play.ts knotHim): she keeps beside him at his shoulders, never over him, ENG-W4MID; else by the spot's head)
-  const a = him && !k.from ? dotBeside(him.x, him.feet, face) : dotAskAt(sx, k.ground, face);
+  // (`him`: he is on the spot (w4Play.ts knotHim): she keeps beside him at his shoulders, never over him, on his side AWAY from the knot:
+  //  4-5's timed knot drops its rocks between him and the knot, across her trip, so the knot's side is in their lane (netTimeRow.test.ts);
+  //  ENG-W4MID. Else by the spot's head)
+  const a = him && !k.from ? dotBeside(him.x, him.feet, (-face) as -1 | 1) : dotAskAt(sx, k.ground, face);
   const hx = k.from ? k.from.x : a.x;
   const hy = k.from ? k.from.y : a.y;
   if (st.phase === 'tied') {
