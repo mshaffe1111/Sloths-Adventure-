@@ -6,7 +6,7 @@ import type { LevelConfig } from '../../game/types.ts';
 import type { GameEngine, LostLine } from '../../game/engine.ts';
 import type { CoachStep } from '../../game/touchCoach.ts';
 import type { ControlStyle } from '../../game/controlPrefs.ts';
-import { lessonDotLine, lessonOfLine, lessonSaidBy, goalTooNear, lessonStale, lessonsSeen, type LessonId } from '../../game/lessons.ts';
+import { lessonDotLine, lessonOfLine, lessonSaidBy, goalNear, goalTooNear, lessonStale, lessonsSeen, type LessonId } from '../../game/lessons.ts';
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
@@ -312,6 +312,8 @@ class GuideRun {
   };
   /** the goal's lesson waiting with him already inside its floor: it may not start (lessons.ts goalTooNear; ENG-47FIX job 2) */
   late = (l: GuideLine): boolean => lessonOfLine(l) === 'shrine' && goalTooNear(this.view);
+  /** he is within the goal lesson's ask distance of the door: a held wayside card does not start (lessons.ts goalNear; ENG-47FIX) */
+  nearGoal = (): boolean => goalNear(this.view);
   gone = (l: GuideLine): boolean => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, this.view);
   /** one of the level's own lines is still to be said or read: the clear card waits for it at the door (engine.ts linesHold; ENG-DQ) */
   linesHold = (): boolean => this.queue.ownPending(this.clock);
@@ -1157,7 +1159,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
-      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, behind: run.behind, away: run.away, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
+      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
         // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
         laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0),
         // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and

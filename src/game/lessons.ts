@@ -431,6 +431,12 @@ export const GOAL_FLOOR_PX = ((GUIDE.flyMs + GUIDE.minShowMs) / 1000) * PHYS.max
 export const GOAL_ASK_PX = GOAL_FLOOR_PX * 1.25;
 /** may the goal's lesson be asked at `d` px from the door? */
 export const goalAskable = (d: number): boolean => d <= GOAL_ASK_PX && d >= GOAL_FLOOR_PX;
+/** he is within the goal lesson's ask distance of the door (GOAL_ASK_PX): a wayside card held for a level line does not start there
+ *  (dotGuide.ts TickEnv.nearGoal; ENG-47FIX item 3 guard) */
+export function goalNear(s: { px: number; py: number; collectibles: readonly { type: string; x: number; y: number }[] }): boolean {
+  for (const c of s.collectibles) if (c.type === 'exit_totem') return Math.hypot(c.x - s.px, c.y - s.py) <= GOAL_ASK_PX;
+  return false;
+}
 /** he is inside the goal's floor now (the door nearer than GOAL_FLOOR_PX): its line, waiting, may not START (dotGuide.ts TickEnv.late) */
 export function goalTooNear(s: { px: number; py: number; collectibles: readonly { type: string; x: number; y: number }[] }): boolean {
   for (const c of s.collectibles) if (c.type === 'exit_totem') return Math.hypot(c.x - s.px, c.y - s.py) < GOAL_FLOOR_PX;

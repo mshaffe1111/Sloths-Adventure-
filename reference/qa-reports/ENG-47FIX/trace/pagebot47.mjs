@@ -138,6 +138,8 @@ while (Date.now() - t0 < 1800 * 1000) {
   }).catch((err) => ({ err: String(err).slice(0, 120) }));
   if (st.bub && st.bub !== lastBub) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: ${st.bub.slice(0, 140)}`); lastBub = st.bub; }
   if (st.bub && st.bub.includes("I'll wait")) { if (!bubSince) bubSince = Date.now(); else if (Date.now() - bubSince > 2000) { await page.locator('.dg-bub').first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); bubSince = 0; } } else bubSince = 0;
+  // (ENG-47FIX: a fresh save's prologue before 1-1: Skip intro, so the stage starts)
+  { const sk = page.getByRole('button', { name: /Skip intro/i }); if (await sk.count().catch(() => 0)) { said.push(`${st.g ?? '?'}s: PROLOGUE skipped`); await sk.first().click({ timeout: 1000 }).catch(() => {}); } }
   // a find's card (a keepsake, a note) pauses the stage until it is closed: read 2 s, then Close, as a reader would
   { const close = page.getByRole('button', { name: /^Close$/ });
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }

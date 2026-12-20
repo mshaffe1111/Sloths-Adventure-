@@ -97,3 +97,26 @@ test('item 3 pin: with no level line laid ahead, the wayside card starts at once
   assert.equal(r.starts.length, 1);
   assert.ok(r.starts[0].t < 5000 + 1000, `at once: ${Math.round(r.starts[0].t)} ms`);
 });
+
+test('item 3 guard (the lead 3:57 PM): a held wayside card never starts within the goal lesson\'s ask distance of the door', async () => {
+  const { wholeHoldPx } = await import('./dotGuide.ts');
+  const { GOAL_ASK_PX } = await import('./lessons.ts');
+  const q = new GuideQueue(true, 30000);
+  q.readDone = true;
+  q.fadeK = 3;
+  q.seesScreen = true;
+  // (the door 300 px past the teach line's spot: by the time the teach line is done he is within the ask distance)
+  const speed = 285, laidAt = 25500, door = laidAt + 300;
+  const xAt = (t: number) => Math.min(door - 20, 25000 + (speed * Math.max(0, t - 4300)) / 1000);
+  let warmPushed = false;
+  const starts: number[] = [];
+  for (let t = 0; t <= 40000; t += 1000 / 30) {
+    const x = xAt(t);
+    if (Math.abs(t - 5000) < 17) q.push(WAY, t);
+    if (!warmPushed && x >= laidAt) { warmPushed = true; q.push(WARM, t); }
+    q.tick(t, { danger: false, moveCount: () => 0, px: x, laidWhole: () => !warmPushed && laidAt - x >= 0 && laidAt - x <= wholeHoldPx(speed), nearGoal: () => door - x <= GOAL_ASK_PX });
+    for (const e of q.drain()) if (e.type === 'start' && e.show.line.key === WAY.key) starts.push(x);
+    if (q.cur && !q.cur.onScreen) q.onScreen(t);
+  }
+  assert.deepEqual(starts, [], `never started near the door: ${starts.map((x) => `x${Math.round(x)}`).join(', ')}`);
+});

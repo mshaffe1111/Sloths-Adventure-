@@ -352,6 +352,9 @@ export interface TickEnv {
    *  minimum at his speed; dotTips.ts laidSoon, wholeHoldPx): a wayside card does not start now (it would be cut before it is seen
    *  whole); it waits, its moment held, until that line is done, then shows once */
   laidWhole?(): boolean;
+  /** (ENG-47FIX item 3 guard, the lead 3:57 PM) he is within the goal lesson's ask distance of the door (lessons.ts goalNear): a held
+   *  wayside card never starts there (the stage's end is the goal's) */
+  nearGoal?(): boolean;
 }
 
 /**
@@ -883,6 +886,7 @@ export class GuideQueue {
         if (at !== undefined && Math.abs(env.px - at) > LATE.px) return false;
       }
       if (w.nearX !== undefined && env.px !== undefined && Math.abs(env.px - w.nearX) > LATE.px) return false;
+      if (w.heldFor && env.nearGoal?.()) return false;
       // (a tip whose thing he has done already is not said, nor anything after it)
       if (!isUrgent(w.line) && !w.back && env.stale?.(w.line)) return false;
       if (env.late?.(w.line)) return false;
@@ -1090,6 +1094,8 @@ export class GuideQueue {
     if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;
     // (ENG-47FIX item 3: nor a wayside card with the level's own line laid within a whole card's reach ahead: it waits for that line)
     if (waysideCard(b.line) && !b.back && env.laidWhole?.()) return false;
+    // (and a wayside card held back so never starts within the goal lesson's ask distance of the door, the lead 3:57 PM)
+    if (b.heldFor && env.nearGoal?.()) return false;
     if (env.danger && !isUrgent(b.line) && !b.line.anyway) return false;
     // (the cards he asked for by tapping: only the breath, R-165.175; on the phone, a card a warning cut short too: it comes back to be
     // read in full, not 30 s later)
