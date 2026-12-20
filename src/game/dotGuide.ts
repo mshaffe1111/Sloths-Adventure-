@@ -283,6 +283,9 @@ interface Waiting {
   /** ENG-47FIX job 4: a wayside card (ruling 2's) the level's own line cut after it was on screen (ownCutIn), coming back: his x where that
    *  showing landed. LATE.px past it, its moment has gone: dropped, never said again (4-7's way.4-7 came back 9,000 px on) */
   nearX?: number;
+  /** ENG-47FIX item 3: a wayside card held back for the level's own line laid just ahead (TickEnv.laidWhole): its moment is kept until
+   *  that line is done */
+  heldFor?: true;
   /** (ruling 2) when it was queued; how long its window clock has stood still since (the goal card, or a camera moment hushing it); and
    *  his x at its first tick: its moment */
   t0?: number;
@@ -345,6 +348,10 @@ export interface TickEnv {
   /** ENG-DOTQ (the lead's rulings 12-19 12:52 and 1:09 PM): a line the level lays, not said yet, is due within repeatHoldPx of his walk
    *  ahead (Dot's flight + the blink floor; dotTips.ts laidSoon): a REPEAT does not start now (it would yield to that line at once, and blink) */
   laidSoon?(): boolean;
+  /** (ENG-47FIX item 3, the lead 3:38 PM) the level's own line is laid ahead within a WHOLE card's reach (Dot's flight + the card's
+   *  minimum at his speed; dotTips.ts laidSoon, wholeHoldPx): a wayside card does not start now (it would be cut before it is seen
+   *  whole); it waits, its moment held, until that line is done, then shows once */
+  laidWhole?(): boolean;
 }
 
 /**
@@ -360,6 +367,11 @@ export const LATE = { ms: 8000, px: 600 } as const;
  * by that line inside its floor: a blink. Derived from the two, so it moves with either.
  */
 export const repeatHoldPx = (speed: number): number => (Math.abs(speed) * (GUIDE.flyMs + GUIDE.blinkMs)) / 1000;
+/** (ENG-47FIX item 3) how far ahead (world px, at `speed` px/s) the level's own line holds a wayside card from starting: Dot's flight and
+ *  the card's minimum, so the card is seen whole before that line comes in over it */
+export const wholeHoldPx = (speed: number): number => (Math.abs(speed) * (GUIDE.flyMs + GUIDE.minShowMs)) / 1000;
+/** a WAYSIDE card: a story aside the stage's data says at its spot (a `story:` line), not the level's own laid line, not a scene */
+export const waysideCard = (l: GuideLine): boolean => l.source === 'story' && l.key.startsWith('story:') && !l.laid && !l.scene && !isUrgent(l);
 /** (ENG-QUEUE2) how much longer than its wait a first-time line about a thing still ahead of him may wait (tick): its place is known
  *  (GuideLine.pastX) and it goes the moment the thing is behind him; this bounds it where the stage does not travel sideways */
 export const THING_AHEAD_MS = 60000;
@@ -853,7 +865,13 @@ export class GuideQueue {
       // (ENG-QUEUE ruling 2: a laid line or an aside past its moment, LATE.ms or LATE.px, is dropped unsaid. Its clock stands still while
       //  nothing may start (the stage-start goal card) or a moment the camera shows hushes it: it is said a breath after that moment)
       if (w.t0 !== undefined && !w.back && lateWindowed(w.line)) {
-        if (env.hold || env.hush?.(w.line)) w.paused = (w.paused ?? 0) + dt;
+        // (ENG-47FIX item 3: a wayside card held for the level's own line (laid just ahead, or up now) keeps its moment: its clock stands
+        //  still and its place moves with him, so it shows once, whole, after that line)
+        //  (only a card the line laid ahead held back: one queued behind a level line already up is ruling 2's, dropped past its moment)
+        if (waysideCard(w.line) && env.laidWhole?.()) w.heldFor = true;
+        const forOwn = !!w.heldFor && (!!env.laidWhole?.() || (!!this.cur && ownLine(this.cur.line)));
+        if (forOwn && env.px !== undefined) w.at = env.px;
+        if (env.hold || env.hush?.(w.line) || forOwn) w.paused = (w.paused ?? 0) + dt;
         if (w.at === undefined && env.px !== undefined) w.at = env.px;
         if (now - w.t0 - (w.paused ?? 0) > LATE.ms || (w.at !== undefined && env.px !== undefined && Math.abs(env.px - w.at) > LATE.px)) return false;
       }
@@ -1070,6 +1088,8 @@ export class GuideQueue {
     // (ENG-DOTQ: a repeat, a general line said before, does not start with the level's own line due a blink away ahead: it would be cut
     //  at once. It waits and comes after that line)
     if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;
+    // (ENG-47FIX item 3: nor a wayside card with the level's own line laid within a whole card's reach ahead: it waits for that line)
+    if (waysideCard(b.line) && !b.back && env.laidWhole?.()) return false;
     if (env.danger && !isUrgent(b.line) && !b.line.anyway) return false;
     // (the cards he asked for by tapping: only the breath, R-165.175; on the phone, a card a warning cut short too: it comes back to be
     // read in full, not 30 s later)

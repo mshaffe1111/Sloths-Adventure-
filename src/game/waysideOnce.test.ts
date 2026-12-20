@@ -61,3 +61,39 @@ test('pin: cut near its spot (he stands while the teach line is read), it still 
   assert.equal(r.starts.length, 2, `back once: ${r.starts.map((s) => `x${Math.round(s.x)}@${Math.round(s.t)}`).join(', ')}`);
   assert.ok(Math.abs(r.starts[1].x - r.starts[0].x) <= LATE.px, 'near its spot');
 });
+
+// Item 3 (the lead 3:38 PM): a 1 s showing that is then cut is not "seen". A wayside card does not START when the level's own line is laid
+// within a whole card's reach ahead of him (Dot's flight + the card's minimum at his speed, wholeHoldPx); it waits, its moment held,
+// until that line is done, then shows once, whole. 4-7's shape: way.4-7 due at x 25,200, the warm-air teach laid at 25,500, he runs 285 px/s.
+test("item 3: the wayside card waits for the level's teach line laid just ahead, then shows once, whole, after it", async () => {
+  const { wholeHoldPx } = await import('./dotGuide.ts');
+  const q = new GuideQueue(true, 30000);
+  q.readDone = true;
+  q.fadeK = 3;
+  q.seesScreen = true;
+  const speed = 285;
+  const xAt = (t: number) => 25000 + (speed * Math.max(0, t - 4300)) / 1000;
+  const laidAt = 25500;
+  let warmPushed = false;
+  const ev: Array<{ key: string; type: string; t: number; x: number; why?: string }> = [];
+  for (let t = 0; t <= 60000; t += 1000 / 30) {
+    const x = xAt(t);
+    if (Math.abs(t - 5000) < 17) q.push(WAY, t);
+    if (!warmPushed && x >= laidAt) { warmPushed = true; q.push(WARM, t); }
+    q.tick(t, { danger: false, moveCount: () => 0, px: x, laidWhole: () => !warmPushed && laidAt - x >= 0 && laidAt - x <= wholeHoldPx(speed) });
+    for (const e of q.drain()) ev.push({ key: e.show.line.key, type: e.type, t, x, ...(e.type === 'end' ? { why: e.why } : {}) });
+    if (q.cur && !q.cur.onScreen) q.onScreen(t);
+  }
+  const wayStarts = ev.filter((e) => e.key === WAY.key && e.type === 'start');
+  const warmStart = ev.find((e) => e.key === WARM.key && e.type === 'start');
+  assert.equal(wayStarts.length, 1, `once: ${ev.map((e) => `${e.type} ${e.key} x${Math.round(e.x)}`).join(', ')}`);
+  assert.ok(warmStart && wayStarts[0].t > warmStart.t, 'after the teach line');
+  const wayEnd = ev.find((e) => e.key === WAY.key && e.type === 'end');
+  assert.ok(!wayEnd || (wayEnd.t - wayStarts[0].t >= GUIDE.minShowMs && wayEnd.why !== 'cut'), `whole: up ${wayEnd ? wayEnd.t - wayStarts[0].t : 'to the end'} ms`);
+});
+
+test('item 3 pin: with no level line laid ahead, the wayside card starts at once, as before', () => {
+  const r = play((t) => 25200 + 0.3 * Math.max(0, t - 5000), 60000);
+  assert.equal(r.starts.length, 1);
+  assert.ok(r.starts[0].t < 5000 + 1000, `at once: ${Math.round(r.starts[0].t)} ms`);
+});
