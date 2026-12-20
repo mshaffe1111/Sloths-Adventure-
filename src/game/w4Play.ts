@@ -261,6 +261,8 @@ export const tiedBottom = (topY: number, bottomY: number, knotY: number): number
 export const KNOT_LEFT_IN = 110;
 /** a margin (px) left of his x the view also keeps in (half his width, 44: engine.ts player), so his drawn body is clear of the edge */
 const PLAYER_HALF = 22;
+/** half of Dot's painted flying frame at her scale 0.6 (dotAtlasData.ts fly2, 132 px across) */
+const DOT_HALF = 40;
 
 /** the net (not tied up out of reach) whose box holds a point: the net a knot's spot is on (ENG-WAITHELP) */
 const netAt = (nets: readonly Net[], x: number, y: number): Net | undefined => nets.find((n) => !n.off && x >= n.x0 && x <= n.x1 && y >= n.top && y <= n.bottom);
@@ -1306,7 +1308,10 @@ export class W4Play {
       // most KNOT_LEFT_IN - SLIT_CUE.edge right of his body's and his ring's left edge, both then at least SLIT_CUE.edge in. The lead's
       // look 12-20 at ENG-WAITHELP's stills: with the knot right of his spot (4-5's first), he stood on the left edge, his ring touching it)
       const ring = knotSpotX(k) - spotGlow((k.x1 - k.x0) / 2);
-      const left = Math.min(px - PLAYER_HALF, ring) - SLIT_CUE.edge + KNOT_LEFT_IN;
+      // (and Dot beside him, on his side away from the knot (w4Kit.ts dotBeside, ENG-W4MID): her frame's left edge in too)
+      const face: -1 | 1 = k.x <= knotSpotX(k) ? -1 : 1;
+      const dot = k.from ? Infinity : dotBeside(px, feetY, (-face) as -1 | 1).x - DOT_HALF;
+      const left = Math.min(px - PLAYER_HALF, ring, dot) - SLIT_CUE.edge + KNOT_LEFT_IN;
       if (u > 0 && (!best || u > best.u)) best = { x: k.x, y: Math.min((k.y + feetY) / 2, k.y + 60), u, leftX: Math.min(k.x, left) };
     });
     // a shut slit he hangs still beside in the wrong place (ENG-SLITCUE): the view eases over between him and its hold place, so the tear,

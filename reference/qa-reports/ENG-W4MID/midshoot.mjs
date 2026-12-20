@@ -17,7 +17,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
  *  `wait` ms after pinning (a knot's or a slit's "on" shot: 0.4 s, its ring filling, before it is done and its mark fades; shoot its
  *  "off" shot first, the same page) */
 /** a knot held just short of asking (its ring half filled), so the view can settle while he waits on it: run every frame */
-const HOLD_KNOT = 'const q = e.w4.knots[0]; if (q.phase === "tied" && q.t > 0.55) e.w4.knots[0] = { phase: "tied", t: 0.55 }';
+const HOLD_KNOT = 'const q = e.w4.knots[0]; if (q.phase === "tied" && q.t > 0.45) e.w4.knots[0] = { phase: "tied", t: 0.45 }';
 /** 4-3's first frond held half unrolled (its ring half filled) */
 const HOLD_FROND = 'const i = e.w4.w4.patience.findIndex((s) => s.kind === "frond" && s.x0 === 980); const q = e.w4.patience[i]; if (q && !q.done && q.level > 0.5) e.w4.patience[i] = { ...q, level: 0.5 }';
 const SHOTS = {
