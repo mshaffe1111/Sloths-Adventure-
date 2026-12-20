@@ -213,3 +213,28 @@ carvings come in Meeca's order. Two of three already agree: the race with a gree
   The Heartbloom petal goes here (R1 and R2: "Nearly at the shrine... Slow down."); I withdraw it from my 5-7.
 
 Round 2 end: Sat Dec 19 20:42:53 EST 2026 (by `date`).
+
+---
+
+## Round 3 (the vote). Start Sat Dec 19 20:45:21 EST 2026 (by `date`).
+Read whole: rater 1's round 2 (t-w5-rater-1, end 20:43:13) and rater 2's round 2 (t-w5-rater-2, end 20:42:25). Said plainly: rater 1's
+round 3 was already pushed in the same file when I fetched, and I read it with its round 2; my votes below are my own.
+Our round 2s crossed: on 5-1 and 5-2 each of us conceded to someone who conceded to us. Votes, settled on the merits for my lens:
+
+| Stage | My final beat | My final game | Why, one line |
+|---|---|---|---|
+| 5-1 | Don't Sit: the eyelids, the chairs that look back; R2's soft chair you bounce off but must not stay on is its first chair | **Wonder Boy (8)** | Matt's idea 24 by name; as a pull toward the next cold drip (no fixed beat, R1), with bark always safe, it is a lure, not a timer. |
+| 5-2 | Don't Eat: the greedy coati who eats, naps where he ate, and loses; one room where a nudged cake picks his nap | **Kirby Super Star Ultra (68)** | R1 is right for my lens: an aimed flick with no aim line is the hardest thumb skill we could ask of a child; the race needs no new input. |
+| 5-3 | Hands Off the Silk: one-screen silk rooms, never touched; one room is R1's orb web, gone round, not climbed | **Super Meat Boy (77)** | All three: the instant retry makes a hard reading stage kind, and a touch costs a second (Meeca's "holds her a moment"). |
+| 5-4 | Barely Afternoon: the orchids close behind him at a walk; the wave halts at every bare-bark rest | **Jungle Hunt (2)** | R1 answered my objection (a child plans on a rest, never in the wave); a run that changes how he moves is the world's most varied stage. |
+| 5-5 | Where She Ran: her circles at each fork, the chair she wriggled out of; the album up high; ends on the orchid branch; THE POUCH | **Hollow Knight (88)** | It pays off Dot's "Watch the trees." (the code's line), and with SotN at 5-7 it keeps one Castlevania; I'd still lay her forks as two real ways. |
+| 5-6 | No Tea. Be Rude.: the butlers, the warm pots' air; Dot's bent pin found low | **Earthworm Jim (41)** | All three: the gag is the solution, and a laugh is the right turn after the tender pouch scene. |
+| 5-7 | The Guests Who Sat: the floor gives out to silk and he crosses back UNDER the same garden, hanging | **Castlevania: Symphony of the Night (51)** | The only World 5 stage whose verb is hanging, the sloth's own; R2's race-after-the-pouch would put two paced stages (5-4, 5-7) where this gives a whole new one. |
+| 5-8 | Don't Stop to Look: the bloom where Pell caught her; LOVE, M.; the hidden note (Pell's blanket) in plain sight | **Super Mario Bros. Wonder (100)** | All three: the wonder is the trap, the world's peak of feeling; the one Mario. |
+| 5-9 | All That Silk: the table she set a week ago (cups as steps, lanterns lit ahead, the head chair he never sits in); the Heartbloom petal by a fern near the shrine | **Ghosts 'n Goblins (6)** | The grown-up's badge of honour before the Queen, and the doily on his head after the first silk is a child's laugh; R2's table image is its summit. |
+
+Spread: block 1 (2, 6, 8), block 2 (41), block 3 (51, 68), block 4 (77, 88, 100). One Castlevania, one Mario, no Donkey Kong, no Celeste.
+Left out with their best ideas kept as beats: Castle of Illusion (the chair springboard, the table), Yoshi's Island (the placed cake),
+Castlevania III (the fork, inside Hollow Knight's stage).
+
+Round 3 end: Sat Dec 19 20:45:21 EST 2026 (by `date`).
