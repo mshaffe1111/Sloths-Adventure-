@@ -221,3 +221,33 @@ table can be World 5's hardest stage. I add R1's 5-8 image to it: the guests who
 ("You'd be, forever, a very still chair", the code's line, made visible). I vote Castle of Illusion.
 Round 2 end: Sat Dec 19 20:42:25 EST 2026
 
+## Round 3 (the vote)
+
+Round 3 start: Sat Dec 19 20:44:59 EST 2026. Read: rater 1 round 2 (t-w5-rater-1 8c1e0e6ef), rater 3 round 2 (t-w5-rater-3 569ca8c16), both whole.
+Where two of the other three positions already met, I vote with them unless the story says no; where all three split, I vote to make
+a majority on the version that keeps the story's beat. Final:
+
+1. **5-1 Don't Sit: Wonder Boy (8).** The code opens World 5 on his eyelids; the next cold drip always in sight is a pull, not a clock
+   (no bar, bark under a drip safe for good; R1's "no fixed beat" kept), and the bouncy soft chair you must not stay on is its first chair.
+2. **5-2 Don't Eat: Kirby Super Star Ultra (68).** The greedy coati eats and naps, the slow sloth passes; before the pouch, because the
+   code's answer there is "I don't know yet. It hasn't been wrong.": he can only say "hasn't been wrong" if the player has seen it work.
+3. **5-3 Hands Off the Silk: Super Meat Boy (77).** All three; short rooms, a touch costs a second (Meeca's "holds her a moment and drops
+   her"), and the carving stays literal: no room, the orb-web one included, ever asks his hands onto silk.
+4. **5-4 Where She Ran: Castlevania III (22).** R1's two roads and R3's fork, with the story's beat on top: at each fork Meeca's circle
+   and arrow (her 5-M trail mark) show which way she ran, off the soldiers' trampled road; Dot's "Watch the trees" paid off.
+5. **5-5 Orchids in Rows: Castle of Illusion (26).** The breather before the pouch, the storybook garden that breathes (Matt's idea 18),
+   the album "Up the Bloom Trees" high; it ends on "a branch where the orchids hung in rows. Pokey stood, because the note said so."
+6. **5-6 No Tea. Be Rude.: Earthworm Jim (41).** All three; the laugh after the tender scene; Dot's bent pin found low ("not that letter").
+7. **5-7 Slow Isn't Stopped: Jungle Hunt (2).** With R1: the twilight closes the orchids behind him at a sloth's walk and the run keeps
+   changing how he moves; to R3's "a wave is a timer": it can never outpace a walk, and it holds at every flag on bark, so the planner
+   always has a place to think. It is Pokey's halfway line, played.
+8. **5-8 Don't Stop to Look: Super Mario Bros. Wonder (100).** All three; the moonflower where she stopped and Pell stepped out; DON'T
+   STOP TO LOOK. LOVE, M.; Pell's blanket note in plain sight nearby (all three now).
+9. **5-9 All That Silk: Ghosts 'n Goblins (6).** With R1 and R3: the hard, fair last stretch, the doily on his head after the first silk;
+   its summit is the table set "A week ago" (R1's), her lanterns lit ahead of him (mine), the guests who sat still sitting, wrapped;
+   the Heartbloom petal "Nearly at the shrine... Slow down." Ends at the table: "Welcome, darling. Do stay awhile."
+
+Finds and scenes (unchanged by the vote): album 5-5, the pouch scene after 5-5, Dot's pin 5-6, Pell's note 5-8, the petal 5-9.
+Spread: block 1 (2, 6, 8, 22), block 2 (26, 41), block 3 (68), block 4 (77, 100). One Castlevania, one Mario, no Donkey Kong, no Celeste.
+
+Round 3 end: Sat Dec 19 20:44:59 EST 2026
