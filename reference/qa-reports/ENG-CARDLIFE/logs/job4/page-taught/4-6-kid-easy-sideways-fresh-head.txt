@@ -1,0 +1,25 @@
+# 4-6-kid-easy-sideways-fresh-head on 5a1648f77 clean 8:12 PM
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"sideways","wall":143,"end":"shrine","g":129.5,"x":20061,"exitX":20100,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Easy NEW MEDALS Flawless! TIME 2:09 SCORE 4,200 BEST New! PETALS 27/27 FOES 0 HITS 0 Meeca's trail: A Silver Scale A fish sc"}
+  SAID 3.1s x512: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 3.6s x651: Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 4.1s x788: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 7.7s x1774: DotWhen she dives, jump into her wind and hold on!
+  SAID 8.2s x1912: Dot+1When she dives, jump into her wind and hold on!
+  SAID 11.7s x2550: DotSlide your thumb down to climb down.
+  SAID 13.8s x3112: DotSee the line in the mist? Get out of it!
+  SAID 14.8s x3388: Dot+1See the line in the mist? Get out of it!
+  SAID 19.9s x4798: Dot+2See the line in the mist? Get out of it!
+  SAID 21.4s x5222: DotSlide your thumb down to climb down.
+  SAID 21.9s x5220: Dot+1Slide your thumb down to climb down.
+  SAID 27.5s x6544: DotA flag! Fall, and you start again here.
+  SAID 44.2s x8244: DotFlick up into the trunk to grab it.
+  SAID 50.8s x9558: DotSlide your thumb up to climb.
+  SAID 53.9s x10238: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 58.3s x11427: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 62.9s x11693: DotGusts blow on a beat. Watch the leaves.
+  SAID 65.5s x11693: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 69.6s x12363: DotChimes! Wind's coming.
+  SAID 96.5s x16403: DotLet go early to drop out of her next dive.
+  SAID 124.9s x18928: DotShe's gone. Okay. I can breathe again.
+  SAID 126.9s x19490: Dot+1She's gone. Okay. I can breathe again.
+EXIT 0

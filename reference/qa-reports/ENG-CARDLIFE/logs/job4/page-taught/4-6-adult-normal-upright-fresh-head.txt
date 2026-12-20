@@ -1,0 +1,18 @@
+# 4-6-adult-normal-upright-fresh-head on 5a1648f77 clean 8:08 PM
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"upright","wall":148,"end":"shrine","g":134.8,"x":20062,"exitX":20100,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:14 SCORE 4,200 BEST New! PETALS 27/27 HITS TAKEN 0 "}
+  SAID 3s x595: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 7.1s x1719: DotWhen she dives, jump into her wind and hold on!Skip tips
+  SAID 8.1s x1937: Dot+1When she dives, jump into her wind and hold on!Skip tips
+  SAID 14.8s x1960: DotSlide your thumb down to climb down.
+  SAID 17.8s x2473: Dot+1Slide your thumb down to climb down.
+  SAID 20.9s x3320: DotSee the line in the mist? Get out of it!
+  SAID 21.4s x3459: Dot+1See the line in the mist? Get out of it!
+  SAID 27s x5006: DotSee the line in the mist? Get out of it!
+  SAID 57.9s x9198: DotA flag! Fall, and you start again here.
+  SAID 66.1s x9820: DotFlick up into the trunk to grab it.
+  SAID 67.6s x10244: Dot+1Flick up into the trunk to grab it.
+  SAID 69.6s x10806: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 103.8s x16383: DotLet go early to drop out of her next dive.
+  SAID 130.2s x18911: DotShe's gone. Okay. I can breathe again.
+  SAID 133.8s x19887: Dot+1She's gone. Okay. I can breathe again.
+EXIT 0
