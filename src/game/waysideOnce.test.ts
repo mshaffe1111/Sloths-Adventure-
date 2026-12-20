@@ -16,7 +16,7 @@ const WAY: GuideLine = { key: 'story:half', text: "Dot turns her bare patch away
 const WARM = engineGuideLine('Warm air off the falls! Open your leaf and ride it up.', '4-7', { dot: true, ms: 4000, teach: true })!;
 
 /** the wayside card at t 5 s, the teach line `cutAt` ms later; his x by time (ms); returns each start of the wayside card (t, x) */
-function play(xAt: (ms: number) => number, cutAt: number): { starts: Array<{ t: number; x: number }>; cut: boolean; teachAt: number } {
+function play(xAt: (ms: number) => number, cutAt: number, landAfter = 0): { starts: Array<{ t: number; x: number }>; cut: boolean; teachAt: number } {
   const q = new GuideQueue(true, 30000);
   q.readDone = true;
   q.fadeK = 3;
@@ -34,16 +34,24 @@ function play(xAt: (ms: number) => number, cutAt: number): { starts: Array<{ t: 
       if (ev.type === 'start' && ev.show.line.key === WARM.key) teachAt = t;
       if (ev.type === 'end' && ev.show.line.key === WAY.key && ev.why === 'cut') cut = true;
     }
-    if (q.cur && !q.cur.onScreen) q.onScreen(t);
+    if (q.cur && !q.cur.onScreen && t - q.cur.startedAt >= landAfter) q.onScreen(t);
   }
   return { starts, cut, teachAt };
 }
 
 test("4-7's shape: the wayside card cut by the level's teach line, he runs on 9,000 px: it is not said again", () => {
-  // (he runs right at 300 px/s from x 25,200, as the adult does there)
-  const r = play((t) => 25200 + 0.3 * Math.max(0, t - 5000), GUIDE.minShowMs + 200);
-  assert.ok(r.teachAt > 0 && r.cut, `the teach line came in over it (cut ${r.cut}, teach at ${Math.round(r.teachAt)} ms)`);
-  assert.equal(r.starts.length, 1, `said once: ${r.starts.map((s) => `x${Math.round(s.x)}@${Math.round(s.t)}`).join(', ')}`);
+  // (he runs right at 300 px/s from x 25,200, as the adult does there. Cut 1.0 s after it went up, inside its minimum time, as on the
+  //  page (way.4-7 up 1.5 s with Dot's flight); and cut after its minimum time)
+  for (const cutAt of [1000, GUIDE.minShowMs + 200]) {
+    const r = play((t) => 25200 + 0.3 * Math.max(0, t - 5000), cutAt);
+    assert.ok(r.teachAt > 0 && r.cut, `cut at ${cutAt} ms: the teach line came in over it (cut ${r.cut}, teach at ${Math.round(r.teachAt)} ms)`);
+    assert.equal(r.starts.length, 1, `cut at ${cutAt} ms: said once: ${r.starts.map((s) => `x${Math.round(s.x)}@${Math.round(s.t)}`).join(', ')}`);
+  }
+});
+
+test('pin: a wayside card cut before Dot has landed with it (never on screen) still comes next, wherever he is (queueThree 4c)', () => {
+  const r = play((t) => 25200 + 0.3 * Math.max(0, t - 5000), 300, GUIDE.flyMs);
+  assert.ok(r.starts.length >= 2, `it comes again: ${r.starts.map((s) => `x${Math.round(s.x)}@${Math.round(s.t)}`).join(', ')}`);
 });
 
 test('pin: cut near its spot (he stands while the teach line is read), it still comes back once, within LATE.px of where it went up', () => {
