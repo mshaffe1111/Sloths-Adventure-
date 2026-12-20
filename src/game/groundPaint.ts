@@ -293,8 +293,8 @@ function drawBlobs(ctx: C, x0: number, x1: number, top: number, bottom: number) 
     for (let bx = Math.floor(x0 / BLOB_PERIOD) * BLOB_PERIOD; bx < x1; bx += BLOB_PERIOD) ctx.drawImage(bf, bx, by, BLOB_PERIOD, BLOB_PERIOD);
 }
 
-/** the lip's rows (of 160) each strip of its band's darkening spans (shadeLip): a strip's step is then under 2 of 255 */
-const LIP_SHADE_ROWS = 1.5;
+/** the lip's rows (of 160) each strip of its band's darkening spans (shadeLip): a strip's step is then about 1 of 255 */
+const LIP_SHADE_ROWS = 0.75;
 /** where the lip's band takes the soil's darkening (world units, with the walking line at y): from none at LIP_MAT (the turf's rooty
  *  underside starts there; above it the moss) to the soil's whole darkening where its bottom starts to fade (featherLipBand), then down
  *  with that fade to none just past the band's bottom (LIP_BAND), where the soil shows through it: [start, whole, end] */
