@@ -1596,6 +1596,8 @@ export class RealReach {
     const { traps, dieOnly } = this.opts.traps ? this.findTraps() : { traps: [], dieOnly: [] };
     const exitPl = this.exitPlatform();
     const platforms = new Set([...[...this.reached.values()].filter((a) => a.kind === 'p' || a.kind === 'b').map((a) => a.id), ...this.budPadsStood()]);
+    // (and a top lying flush under a floor he stood on: stood on with it, coveredTops)
+    for (const id of this.coveredTops(platforms)) platforms.add(id);
     return {
       reached: this.reached,
       platforms,
@@ -1608,6 +1610,26 @@ export class RealReach {
       frames: this.frames,
       notes: this.notes,
     };
+  }
+
+  /**
+   * The tops stood on with the floor over them (ENG-SPIRE2 job 4 (A), the lead's ruling 12-19): a platform whose top lies at the same y
+   * as floors that cover its whole width (4-9's pillars and buttresses, each under the ring floor that runs over it) is stood on when he
+   * stands there, though the engine names the floor; it counts as stood on when every floor covering it was. A crumbling floor covers
+   * nothing: once it gives, the top under it is a floor of its own. `stood`: the platforms stood on; the ids it adds.
+   */
+  private coveredTops(stood: ReadonlySet<number>): number[] {
+    const out: number[] = [];
+    for (const pl of this.sim.platforms) {
+      if (stood.has(pl.id) || pl.broken) continue;
+      const over = this.sim.platforms.filter((q) => q !== pl && !q.broken && Math.abs(q.y - pl.y) < 0.5 && q.x < pl.x + pl.width && q.x + q.width > pl.x);
+      if (!over.length || over.some((q) => q.type === 'fragile' || !stood.has(q.id))) continue;
+      // (the whole width covered: the covering floors' spans, joined, run from the top's left end to its right)
+      let x = pl.x;
+      for (const q of [...over].sort((a, b) => a.x - b.x)) if (q.x <= x + 0.5) x = Math.max(x, q.x + q.width);
+      if (x >= pl.x + pl.width - 0.5) out.push(pl.id);
+    }
+    return out;
   }
 
   /** the platform parts the engine stood on (for comparing with the level check: a platform buried under another counts as nothing) */

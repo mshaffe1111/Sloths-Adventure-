@@ -22,6 +22,8 @@ import type { Platform } from '../types.ts';
 /** a ledge's end he can fall off: its lip's x, its floor, the way off it (-1 off a left end, 1 off a right end) */
 export interface RingEdge { x: number; y: number; side: -1 | 1 }
 
+/** how far into his body a wall must stand to close an end (px; endClosed) */
+const CLOSE_IN = 2;
 /** how far a ledge must reach under an edge for the two to count as one walk (px): ledges that meet are one floor, no edge between */
 const JOIN = 2;
 /** how long a flight may take before it is called stuck (s) */
@@ -68,7 +70,9 @@ export interface Flight { how: 'drop' | 'run'; edge: RingEdge; landedY: number |
  *  puts it, overlaps a platform (a pillar, a buttress, the rock): he cannot walk off there. A floor at the lip's own level is not a wall
  *  (ledges that meet are joined, ringEdges) */
 export function endClosed(platforms: readonly Platform[], edge: RingEdge, half: number, height: number): boolean {
-  const cx = edge.x + edge.side * (half + 1), x0 = cx - half, x1 = cx + half, y0 = edge.y - height, y1 = edge.y;
+  // (by more than a sliver: a wall his body only grazes, CLOSE_IN px or less, leaves the way off open; the run-off agreement found a
+  //  0.5 px graze on the toy calling an open end closed)
+  const cx = edge.x + edge.side * (half + 1), x0 = cx - half + CLOSE_IN, x1 = cx + half - CLOSE_IN, y0 = edge.y - height, y1 = edge.y;
   return platforms.some((q) => !q.broken && q.x < x1 && q.x + q.width > x0 && q.y < y1 && q.y + q.height > y0);
 }
 
@@ -113,7 +117,12 @@ export function ringCatchFaults(s: SpireSpec, make: () => RealPlay, read: RingRe
   if (!edges.length) return ['the spire has no ledge edge above its foot to fly off'];
   const out: string[] = [];
   for (const edge of edges) {
-    for (const f of flyOff(make, edge)) {
+    const flights = flyOff(make, edge);
+    // (an end called closed by its wall is proven by the engine: the full-speed run-off there never leaves the ground either. A wall he
+    //  can pass through would hide a real drop: then the end is a fault; the lead's addition to job 2, 12-19)
+    const closed = flights.some((f) => f.closed), ran = flights.find((f) => f.how === 'run');
+    if (closed && ran && (ran.left || ran.died)) out.push(`the ${edge.side < 0 ? 'left' : 'right'} end at x ${Math.round(edge.x)} (ring ${ringOf(s, edge.y)}, y ${edge.y}): a wall closes it, yet a full-speed run-off leaves the ground there`);
+    for (const f of flights) {
       // (a run-off that never left the ground ran into a wall he cannot run off: no miss. A drop off an end a wall closes is not flown)
       if (f.closed || (f.how === 'run' && !f.left && !f.died)) continue;
       const at = `the ${edge.side < 0 ? 'left' : 'right'} end at x ${Math.round(edge.x)} (ring ${ringOf(s, edge.y)}, y ${edge.y}), ${f.how === 'drop' ? 'a drop' : 'a full-speed run-off'}`;

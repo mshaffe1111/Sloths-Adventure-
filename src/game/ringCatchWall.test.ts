@@ -27,7 +27,7 @@ const WALL_X = Math.round(SP.x0 + Math.floor(SP.turns / 2) * circ(SP) + CATCH_RO
 const WALL_W = 60;
 
 /** the check on the toy, a wall against WALL_X, ring 1 laid with `without` of its catch pieces taken out */
-function check(s: S, without: number[] = []): { faults: string[]; edges: string[] } {
+function check(s: S, without: number[] = [], plank = false): { faults: string[]; edges: string[] } {
   setDifficulty(s);
   DIRECT_LEVELS[SPIRE_CATCH_TOY] = { id: SPIRE_CATCH_TOY, layouts: [{ normal: spireCatchLayout('normal', without), easy: spireCatchLayout('easy', without) }] };
   try {
@@ -35,6 +35,12 @@ function check(s: S, without: number[] = []): { faults: string[]; edges: string[
       const make = () => {
         const r = new RealPlay(SPIRE_CATCH_TOY, 1);
         const ps = r.e.platforms as Platform[];
+        // (the agreement plant: no pillar, but a thin plank at his chest just past the end: his body there overlaps it, yet he runs off
+        //  under it; a "closed" end the engine does not close)
+        if (plank) {
+          ps.push({ id: 9001, x: WALL_X, y: Y2 - 40, width: WALL_W, height: 24, type: 'solid' } as Platform);
+          return r;
+        }
         // (a pillar standing over ring 2's floor, from 200 px above it down past the foot, the floors under it ending at its faces: as 4-9's
         //  pillars and buttresses, e.g. x 32120..32190 from y 780 to 2800 with ring 5 and ring 4 ending at it)
         const x1 = WALL_X + WALL_W;
@@ -74,5 +80,13 @@ test('PLANT: the ring 1 catch under the open ends taken out: the check names the
     console.log(`# planted ${s}: ${faults.length} faults: ${faults.join(' | ')}`);
     assert.ok(faults.some((f) => /left end/.test(f) && /ring 2/.test(f) && /fell past|past the ring below/.test(f)), `${s}: an open end over the hole is named`);
     assert.ok(!faults.some(walled), `${s}: the walled end is never dropped off`);
+  }
+});
+
+test('PLANT (the agreement): an end closed by geometry only, a thin plank at his chest he runs off under: named, both settings', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const { faults } = check(s, [], true);
+    console.log(`# plank ${s}: ${faults.length} faults: ${faults.join(' | ')}`);
+    assert.ok(faults.some((f) => f.includes(`right end at x ${WALL_X} `) && /a wall closes it, yet a full-speed run-off leaves the ground/.test(f)), `${s}: the disagreement is named`);
   }
 });
