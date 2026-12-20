@@ -908,12 +908,16 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     }
     return f.lands(b);
   };
+  /** a piece that moves (a drifting log, a moving piece, a lift's or a wheel's stop) is not where it is laid: the air is not asked */
+  const goes = (p: Platform) => p.type === 'moving' || p.type === 'drift' || !!p.lift || !!p.wheel || !!p.push;
   const airLedge = (a: Platform, b: Platform): boolean => {
+    if (goes(a) || goes(b)) return true;
     const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b);
     if (!wallNear(Math.min(ax0, bx0) - BODY_HALF, Math.max(ax1, bx1) + BODY_HALF, a.y - airRise() - BODY_H, Math.max(a.y, b.y))) return true;
     return landsFrom(a, { x0: ax0, x1: ax1, y0: a.y, y1: a.y }, 'ledge', b);
   };
   const airClimb = (v: Vine, b: Platform): boolean => {
+    if (goes(b)) return true;
     // (his body on the climb: the engine holds him at the vine's x, his 19 px half each side, engine.ts)
     const x0 = v.x - 19, x1 = v.x + 19, [bx0, bx1] = ext(b);
     if (!wallNear(Math.min(x0, bx0) - BODY_HALF, Math.max(x1, bx1) + BODY_HALF, v.topY - airRise() - BODY_H, Math.max(v.bottomY, b.y))) return true;
