@@ -1,6 +1,6 @@
 # ENG-47DRAW report: 4-7's last drawing items, the old 4-7's retirement, two toy rows
 
-**FINAL, 7:33 PM ET. Jobs (1), (2), (3), (4) DONE with the bar met on code head a8b776310 (later commits: this report and logs). (1c):
+**FINAL, 7:30 PM ET (from date). Jobs (1), (2), (3), (4) DONE with the bar met on code head a8b776310 (later commits: this report and logs). (1c):
 the finding is in, NO cut made: the lead has options (a)/(b)/(c) in my 6:48 PM message and has not ruled. NEXT STEP for (1c): the lead
 picks (a) the net baked at the device scale and drawn 1:1, (b) the fall bodies and the net drawn with smoothing 'low', or (c) its own lane;
 then the cut, its A/B (a look change, shown as stills), and spireprof's p95 at 4-5's fall foot against 4-3's walk on a quiet machine
@@ -103,4 +103,4 @@ imageSmoothingQuality 'high' (engine.ts:1658): the net a world-size bake drawn u
 - Read the thing's own outline (soilOutline) rather than a margin of your own: a margin both missed a real gap and opened a false one.
 
 ## Hours and cost
-Started 5:33 PM ET, GO 5:44 PM, report 7:33 PM ET: about 1 h 50 from GO (budget 2 h). Cost: get_session gives none.
+Started 5:33 PM ET, GO 5:44 PM, report 7:30 PM ET: about 1 h 46 from GO (budget 2 h). Cost: get_session gives none.
