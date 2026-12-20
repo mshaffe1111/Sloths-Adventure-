@@ -15,7 +15,7 @@ await pg.addInitScript(() => { window.__first = [];
   // (the first draw of each picture file after he is put there: which sheet a slow frame drew for the first time)
   const di = CanvasRenderingContext2D.prototype.drawImage, seen = new Set();
   CanvasRenderingContext2D.prototype.drawImage = function (...a) { const s = a[0];
-    const n = s instanceof HTMLImageElement ? (s.src.split('/').pop() || '').split('?')[0] : s && s.constructor ? s.constructor.name : '';
+    const n = s instanceof HTMLImageElement ? (s.src.split('/').pop() || '').split('?')[0] : s instanceof ImageBitmap ? `ImageBitmap ${s.width}x${s.height}${s.width === 1712 && s.height === 2310 ? ' (idle-yawn)' : ''}` : s && s.constructor ? s.constructor.name : '';
     if (s instanceof HTMLImageElement) (window.__imgs ??= new Map()).set(n, s);
     if (window.__on && n && !seen.has(n)) { seen.add(n); window.__first.push(`${Math.round(performance.now() - window.__t0)} ${n}`); }
     return di.apply(this, a); };
