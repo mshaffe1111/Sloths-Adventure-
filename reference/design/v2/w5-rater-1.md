@@ -181,8 +181,8 @@ ask for (the carry rule's throw has no aim line); the race needs no new input. H
 nudge-a-cake-along-a-plank gives R3 his placing without the aim: I take it into the stage.
 
 **5-3 (beat: silk, me and R3 / Barely Afternoon, R2). Game: Super Castlevania IV (me) / Jungle Hunt (R2) / Super Meat Boy (R3).**
-Castlevania twice, the lead's question: **I concede Super Castlevania IV.** Its turning web is too near 4-9's turning spire (I named
-that myself), it is an L engine piece for one stage, and it made two Castlevanias. Of the other two, **Super Meat Boy**: its best thing,
+Castlevania twice, the lead's question: **I concede Super Castlevania IV** (too near 4-9's turning spire, an L piece for one stage,
+and two Castlevanias). Of the other two, **Super Meat Boy**: its best thing,
 the instant retry, is the most phone-native thing on the list and makes a reading stage kind; Jungle Hunt's best thing is the timing of
 vine to vine, which 1-6 and 4-4 already gave, and R2's own line ("the question is which line, not when") is not Jungle Hunt's. My orb
 web goes in as one SMB room (dry spokes safe, the shining spiral sticky, true of real orb webs). Silk at 5-3, in Meeca's order;
