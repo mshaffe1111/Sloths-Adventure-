@@ -113,7 +113,7 @@ there (136 frames, exitHeld 4.57 s, subtracted). Page: 4-7 in both shapes (above
 - A queue toy must cut at the page's own moment (inside the minimum time), not a tidy one. Mine passed while the page failed.
 
 ## Hours and cost
-Started 2:38 PM; done 3:37 PM (~1 h, inside the 2 h budget). get_session shows no cost field (REPORTED: none to quote).
+Started 2:38 PM; done 3:36 PM (58 min, inside the 2 h budget). get_session shows no cost field (REPORTED: none to quote).
 </content>
 </invoke>
 <invoke name="Bash">
