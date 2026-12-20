@@ -55,6 +55,8 @@ reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupm
 | memory sweep along 4-5, final head (22 spots, the exit last) | upright most `11.30 MiB` (the fall foot), end `0.55 MiB`; sideways most `9.65 MiB`, end `3.33 MiB`; largest bake `1048576` (one tile). Base: 5.48 MiB largest, 9.18 MiB at the fall foot, 31.75 MiB by the end | logs/memsweep-final-5298df281.txt |
 | stage start, 4-5 (firstframes.cjs, rAF gaps after live, 2 runs) | largest gap upright base 50 / head 50, sideways base 50 / head 67; over 100: 0 every run (bar 120) | logs/stagestart-firstframes.txt (head tree switched f3cb259a7 -> 5298df281 during it) |
 | stills, base beside head | stills/final/4-5-fallfoot-{port,land}-base-2ab0aaccd-vs-head-5298df281.png, stills/final/4-9-foot-{port,land}-base-vs-head-5298df281.png | |
+| drawcheck FULL gate (24 scenarios + 4-5-falls, both shapes), 5298df281, with stills (PERF_SHOT_SPOTS) | `played 50 of 50 asked (scenario x orientation)`, `PASS (1095 s; raw results in /tmp/drawcheck-usHPWa)`, EXIT 0 | logs/gate-full-5298df281.txt |
+| the within-run uncut A/B over the gate's spots | `spots 194 over-1: 2 control!=0: 0`: the two are 4-5-falls land 0 `largest 3` and port 0 `largest 2` (the finding below); every other spot 0 or 1 | logs/gate-full-5298df281.txt |
 | ENG-47DRAW's within-run uncut A/B at 4-5's fall foot | base `largest 1` both shapes; head `largest 2` upright, `largest 3` sideways (1479 / 1117 channel values). FOUND: under smoothing 'low' the fall bodies' column cut (ENG-FALLDRAW fadedCols) no longer draws exactly as the whole picture at the cut edge; more clear columns kept (2: `largest 1` sideways, `2` upright) only move the edge. Invisible; OVER the A/B's bar of 1: the lead's ruling | logs/final-cost-4-5-head.txt, logs/try-fadedcols-2.txt (2 kept: 1 / 2), logs/try-fadedcols-3.txt (3 kept: 3 / 2) |
 
 ### The measurements behind the ruling
@@ -82,4 +84,4 @@ stills/4-9/, stills/4-9-foot-port-falls-crop-head-a-b.png.
 - Read the message queue before every long run: the lead's 7:49 PM ask sat unread for 36 minutes.
 
 ## Hours and cost
-Session created 7:33 PM ET; stopped as stated at the end. Model Opus 5.5, effort high (get_session). Cost: not shown by get_session.
+Session created 7:33 PM ET; stopped 9:01 PM ET (about 1 h 28 min). Model Opus 5.5, effort high (get_session). Cost: not shown by get_session.
