@@ -1,5 +1,10 @@
 # ENG-BOTS1: the bots play like a person at five places (REPORT)
 
+**STATUS (7:34 PM):** jobs 1-5 DONE at code head ffac882c8 (every bar item green or named). Job 6 (55d489812) proven on every bar
+item except one: `src/game/gen2/darkBots.test.ts` on 55d489812, running alone since 7:30 PM (33 min alone on ffac882c8, 42/42 there).
+**Exact next step if I have stopped:** in a clean worktree at 55d489812, `npx tsx --test src/game/gen2/darkBots.test.ts`, and compare
+its `# tests / # pass / # fail` and every `# ... counts` line with logs/darkBots-head-ffac882c8-alone.txt (42/42; counts identical to base).
+
 Base release-0.10.16 at f0aef5788. Branch t-eng-bots1, final head **ffac882c8** (bots only: `tools/inspect/firsttimer.ts`,
 `src/game/botsLikePerson.test.ts`; no level, no level data, no engine play code). Commits: 0a33a6aca job 1, c3a92b2fc jobs 2-4,
 31a8af9af job 5, ffac882c8 job 4 narrowed. Each cherry-picks clean onto both scratch merges below (checked by cherry-pick).
