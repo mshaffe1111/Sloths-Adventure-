@@ -1,0 +1,75 @@
+  RED soil row w1 zoom 1 y 1800: cracks under the seam best match 3 px sideways; the art laid whole -1 (inside a tile 0)
+  RED soil row w2 zoom 1 y 1200: cracks under the seam best match -2 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w2 zoom 1 y 1800: cracks under the seam best match -2 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w2 zoom 1.4815 y 1200: cracks under the seam best match -3 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w2 zoom 1.4815 y 1800: cracks under the seam best match -3 px sideways; the art laid whole 0 (inside a tile 0)
+  art: soil row w2 zoom 2.5 y 1200: the art laid whole is -7 px off at its own seam (inside a tile 0); the game -5
+  RED soil row w2 zoom 2.5 y 1800: cracks under the seam best match -5 px sideways; the art laid whole -8 (inside a tile 0)
+  RED soil row w3 zoom 1 y 1800: cracks under the seam best match -2 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w3 zoom 1.4815 y 1200: cracks under the seam best match -3 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w3 zoom 2.5 y 1800: cracks under the seam best match -5 px sideways; the art laid whole 5 (inside a tile 0)
+  RED soil row w4 zoom 1 y 1200: cracks under the seam best match 2 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w4 zoom 1 y 1800: cracks under the seam best match 2 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w4 zoom 1.4815 y 1200: cracks under the seam best match 3 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w4 zoom 1.4815 y 1800: cracks under the seam best match 3 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w4 zoom 2.5 y 1200: cracks under the seam best match 5 px sideways; the art laid whole 1 (inside a tile 0)
+  RED soil row w4 zoom 2.5 y 1800: cracks under the seam best match 5 px sideways; the art laid whole 1 (inside a tile 0)
+  art: soil row w5 zoom 1 y 1200: the art laid whole is -2 px off at its own seam (inside a tile -4); the game -3
+  art: soil row w5 zoom 1 y 1800: the art laid whole is -2 px off at its own seam (inside a tile 2); the game -2
+  art: soil row w5 zoom 1.4815 y 1200: the art laid whole is -3 px off at its own seam (inside a tile -5); the game -4
+  art: soil row w5 zoom 1.4815 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 2); the game -3
+  RED soil row w5 zoom 2.5 y 1200: cracks under the seam best match -5 px sideways; the art laid whole -3 (inside a tile 0)
+  art: soil row w5 zoom 2.5 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -5
+  art: soil row w6 zoom 1 y 1200: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -2
+  art: soil row w6 zoom 1 y 1800: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -2
+  RED soil row w6 zoom 1.4815 y 1200: cracks under the seam best match -4 px sideways; the art laid whole -2 (inside a tile 0)
+  art: soil row w6 zoom 1.4815 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -4
+  RED soil row w6 zoom 2.5 y 1200: cracks under the seam best match -8 px sideways; the art laid whole -5 (inside a tile 0)
+  RED soil row w6 zoom 2.5 y 1800: cracks under the seam best match -8 px sideways; the art laid whole -2 (inside a tile 0)
+  RED soil row w7 zoom 1 y 1200: cracks under the seam best match 5 px sideways; the art laid whole 1 (inside a tile -1)
+  RED soil row w7 zoom 1 y 1800: cracks under the seam best match 5 px sideways; the art laid whole 2 (inside a tile -1)
+  RED soil row w7 zoom 1.4815 y 1200: cracks under the seam best match 8 px sideways; the art laid whole 2 (inside a tile -1)
+  RED soil row w7 zoom 1.4815 y 1800: cracks under the seam best match 8 px sideways; the art laid whole 2 (inside a tile -1)
+  art: soil row w7 zoom 2.5 y 1200: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -2
+  RED soil row w7 zoom 2.5 y 1800: cracks under the seam best match -2 px sideways; the art laid whole 2 (inside a tile 0)
+  RED soil row w8 zoom 1 y 1200: cracks under the seam best match -2 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w8 zoom 1 y 1800: cracks under the seam best match -2 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w8 zoom 1.4815 y 1200: cracks under the seam best match -3 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w8 zoom 1.4815 y 1800: cracks under the seam best match -3 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w8 zoom 2.5 y 1200: cracks under the seam best match -5 px sideways; the art laid whole -1 (inside a tile 0)
+  RED soil row w8 zoom 2.5 y 1800: cracks under the seam best match -5 px sideways; the art laid whole -1 (inside a tile 0)
+  RED soil row w9 zoom 1 y 1200: cracks under the seam best match -2 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w9 zoom 1 y 1800: cracks under the seam best match -2 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w9 zoom 1.4815 y 1200: cracks under the seam best match -3 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w9 zoom 1.4815 y 1800: cracks under the seam best match -3 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w9 zoom 2.5 y 1200: cracks under the seam best match -5 px sideways; the art laid whole 0 (inside a tile 0)
+  RED soil row w9 zoom 2.5 y 1800: cracks under the seam best match -5 px sideways; the art laid whole 0 (inside a tile 0)
+  art: soil row w10 zoom 1 y 1200: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -1
+  RED soil row w10 zoom 1 y 1800: cracks under the seam best match -7 px sideways; the art laid whole -3 (inside a tile 0)
+  art: soil row w10 zoom 1.4815 y 1200: the art laid whole is -4 px off at its own seam (inside a tile 0); the game -2
+  RED soil row w10 zoom 1.4815 y 1800: cracks under the seam best match -8 px sideways; the art laid whole -4 (inside a tile 0)
+  art: soil row w10 zoom 2.5 y 1200: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w10 zoom 2.5 y 1800: the art laid whole is -5 px off at its own seam (inside a tile 0); the game -4
+soil rows: 60 seams read (10 worlds x 3 zooms x 2), off the art's own lattice 38; the art itself off at its seam (information, not judged) 27
+  4-7 w4 bank 15650,4000,1800 zoom 1: the band darkened by 0, the soil under it by 0.163, apart -0.163 (the soil's own change 7 units deeper: -0.01)  RED
+  4-7 w4 bank 15650,4000,1800 zoom 1.4815: the band darkened by 0, the soil under it by 0.163, apart -0.163 (the soil's own change 7 units deeper: -0.01)  RED
+  4-7 w4 bank 15650,4000,1800 zoom 2.5: the band darkened by 0, the soil under it by 0.163, apart -0.163 (the soil's own change 7 units deeper: -0.011)  RED
+lip band 4-7: 3 zooms, over 0.06: 3
+  4-42 w4 bank 2600,760,1500 zoom 1: the band darkened by 0, the soil under it by 0.21, apart -0.21 (the soil's own change 7 units deeper: -0.011)  RED
+  4-42 w4 bank 2600,760,1500 zoom 1.4815: the band darkened by 0, the soil under it by 0.21, apart -0.21 (the soil's own change 7 units deeper: -0.01)  RED
+  4-42 w4 bank 2600,760,1500 zoom 2.5: the band darkened by 0, the soil under it by 0.21, apart -0.21 (the soil's own change 7 units deeper: -0.01)  RED
+lip band 4-42: 3 zooms, over 0.06: 3
+  1-1 w1 bank 25300,709,1624 zoom 1: the band darkened by 0, the soil under it by 0.204, apart -0.204 (the soil's own change 7 units deeper: -0.011)  RED
+  1-1 w1 bank 25300,709,1624 zoom 1.4815: the band darkened by 0, the soil under it by 0.204, apart -0.204 (the soil's own change 7 units deeper: -0.011)  RED
+  1-1 w1 bank 25300,709,1624 zoom 2.5: the band darkened by 0, the soil under it by 0.204, apart -0.204 (the soil's own change 7 units deeper: -0.011)  RED
+lip band 1-1: 3 zooms, over 0.06: 3
+  2-3 w2 bank 24637,602,900 zoom 1: the band darkened by 0, the soil under it by 0.214, apart -0.214 (the soil's own change 7 units deeper: -0.013)  RED
+  2-3 w2 bank 24637,602,900 zoom 1.4815: the band darkened by 0, the soil under it by 0.213, apart -0.213 (the soil's own change 7 units deeper: -0.013)  RED
+  2-3 w2 bank 24637,602,900 zoom 2.5: the band darkened by 0, the soil under it by 0.213, apart -0.213 (the soil's own change 7 units deeper: -0.012)  RED
+lip band 2-3: 3 zooms, over 0.06: 3
+  3-3 w3 bank 11700,770,3800 zoom 1: the band darkened by 0, the soil under it by 0.201, apart -0.201 (the soil's own change 7 units deeper: -0.01)  RED
+  3-3 w3 bank 11700,770,3800 zoom 1.4815: the band darkened by 0, the soil under it by 0.199, apart -0.199 (the soil's own change 7 units deeper: -0.01)  RED
+  3-3 w3 bank 11700,770,3800 zoom 2.5: the band darkened by 0, the soil under it by 0.199, apart -0.199 (the soil's own change 7 units deeper: -0.01)  RED
+lip band 3-3: 3 zooms, over 0.06: 3
+TOTAL: RED 53
+EXIT 1

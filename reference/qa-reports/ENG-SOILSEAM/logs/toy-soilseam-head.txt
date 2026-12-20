@@ -1,0 +1,49 @@
+  art: soil row w2 zoom 2.5 y 1200: the art laid whole is -7 px off at its own seam (inside a tile 0); the game -7
+  art: soil row w2 zoom 2.5 y 1800: the art laid whole is -8 px off at its own seam (inside a tile 0); the game -8
+  art: soil row w3 zoom 2.5 y 1800: the art laid whole is 5 px off at its own seam (inside a tile 0); the game 5
+  art: soil row w5 zoom 1 y 1800: the art laid whole is -2 px off at its own seam (inside a tile 2); the game -2
+  art: soil row w5 zoom 1.4815 y 1200: the art laid whole is -3 px off at its own seam (inside a tile 2); the game -3
+  art: soil row w5 zoom 1.4815 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 2); the game -3
+  art: soil row w5 zoom 2.5 y 1200: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w5 zoom 2.5 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 2); the game -3
+  art: soil row w6 zoom 1 y 1200: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -2
+  art: soil row w6 zoom 1 y 1800: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -1
+  art: soil row w6 zoom 1.4815 y 1200: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w6 zoom 1.4815 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w6 zoom 2.5 y 1200: the art laid whole is -5 px off at its own seam (inside a tile 0); the game -5
+  art: soil row w6 zoom 2.5 y 1800: the art laid whole is -2 px off at its own seam (inside a tile 0); the game 2
+  art: soil row w7 zoom 1 y 1200: the art laid whole is 1 px off at its own seam (inside a tile -1); the game 1
+  art: soil row w7 zoom 1 y 1800: the art laid whole is 2 px off at its own seam (inside a tile -1); the game 2
+  art: soil row w7 zoom 1.4815 y 1200: the art laid whole is 2 px off at its own seam (inside a tile -1); the game 2
+  art: soil row w7 zoom 1.4815 y 1800: the art laid whole is 2 px off at its own seam (inside a tile -1); the game 2
+  art: soil row w7 zoom 2.5 y 1200: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w7 zoom 2.5 y 1800: the art laid whole is 2 px off at its own seam (inside a tile 0); the game 2
+  art: soil row w10 zoom 1 y 1200: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -2
+  art: soil row w10 zoom 1 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w10 zoom 1.4815 y 1200: the art laid whole is -4 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w10 zoom 1.4815 y 1800: the art laid whole is -4 px off at its own seam (inside a tile 0); the game -4
+  art: soil row w10 zoom 2.5 y 1200: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -2
+  art: soil row w10 zoom 2.5 y 1800: the art laid whole is -5 px off at its own seam (inside a tile 0); the game -5
+soil rows: 60 seams read (10 worlds x 3 zooms x 2), off the art's own lattice 0; the art itself off at its seam (information, not judged) 26
+  4-7 w4 bank 15650,4000,1800 zoom 1: the band darkened by 0.158, the soil under it by 0.164, apart -0.006 (the soil's own change 7 units deeper: -0.01)
+  4-7 w4 bank 15650,4000,1800 zoom 1.4815: the band darkened by 0.159, the soil under it by 0.164, apart -0.004 (the soil's own change 7 units deeper: -0.011)
+  4-7 w4 bank 15650,4000,1800 zoom 2.5: the band darkened by 0.159, the soil under it by 0.164, apart -0.005 (the soil's own change 7 units deeper: -0.011)
+lip band 4-7: 3 zooms, over 0.06: 0
+  4-42 w4 bank 2600,760,1500 zoom 1: the band darkened by 0.206, the soil under it by 0.21, apart -0.004 (the soil's own change 7 units deeper: -0.011)
+  4-42 w4 bank 2600,760,1500 zoom 1.4815: the band darkened by 0.207, the soil under it by 0.21, apart -0.003 (the soil's own change 7 units deeper: -0.01)
+  4-42 w4 bank 2600,760,1500 zoom 2.5: the band darkened by 0.207, the soil under it by 0.21, apart -0.003 (the soil's own change 7 units deeper: -0.01)
+lip band 4-42: 3 zooms, over 0.06: 0
+  1-1 w1 bank 25300,709,1624 zoom 1: the band darkened by 0.197, the soil under it by 0.204, apart -0.007 (the soil's own change 7 units deeper: -0.011)
+  1-1 w1 bank 25300,709,1624 zoom 1.4815: the band darkened by 0.195, the soil under it by 0.203, apart -0.008 (the soil's own change 7 units deeper: -0.011)
+  1-1 w1 bank 25300,709,1624 zoom 2.5: the band darkened by 0.197, the soil under it by 0.204, apart -0.006 (the soil's own change 7 units deeper: -0.011)
+lip band 1-1: 3 zooms, over 0.06: 0
+  2-3 w2 bank 24637,602,900 zoom 1: the band darkened by 0.194, the soil under it by 0.214, apart -0.02 (the soil's own change 7 units deeper: -0.012)
+  2-3 w2 bank 24637,602,900 zoom 1.4815: the band darkened by 0.197, the soil under it by 0.214, apart -0.017 (the soil's own change 7 units deeper: -0.012)
+  2-3 w2 bank 24637,602,900 zoom 2.5: the band darkened by 0.197, the soil under it by 0.214, apart -0.018 (the soil's own change 7 units deeper: -0.012)
+lip band 2-3: 3 zooms, over 0.06: 0
+  3-3 w3 bank 11700,770,3800 zoom 1: the band darkened by 0.179, the soil under it by 0.2, apart -0.021 (the soil's own change 7 units deeper: -0.01)
+  3-3 w3 bank 11700,770,3800 zoom 1.4815: the band darkened by 0.191, the soil under it by 0.199, apart -0.008 (the soil's own change 7 units deeper: -0.01)
+  3-3 w3 bank 11700,770,3800 zoom 2.5: the band darkened by 0.242, the soil under it by 0.199, apart 0.043 (the soil's own change 7 units deeper: -0.01)
+lip band 3-3: 3 zooms, over 0.06: 0
+TOTAL: RED 0
+EXIT 0

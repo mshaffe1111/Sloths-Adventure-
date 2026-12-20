@@ -1,33 +1,64 @@
 /**
  * World 1's ground seams (RF2, the lead 2026-11-12): the soil fills are sampled clear of the dark their lossy sheet bled into their edges,
- * and a floor's lip runs on under a short raised bank between two floors.
+ * on the exact brick lattice (ENG-SOILSEAM), the lip's band takes the soil's darkening, and a floor's lip runs on under a short raised
+ * bank between two floors.
  *   npx tsx --test src/game/groundSeams.test.ts
  */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FILL_INSET, fillSrc } from './groundPaint.ts';
+import { FILL_INSET, LIP_MAT, LIP_W, fillParts, lipShadeRows } from './groundPaint.ts';
+import { FILL_TRIM } from './groundTrimData.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { LIP_UNDER, faceCut, lipUnder, stepDownTo, stepFootLips } from './protoArt.ts';
 import { paintedBank } from './w1Pits.ts';
 import { RealPlay } from './realPlay.ts';
 import type { Platform } from './types.ts';
 
-test('every soil fill, in every world, is sampled at least 3 sheet pixels in from each edge (the WebP bleed: World 1 fill 2 falls 60 -> 36 over its last 3 rows, a hairline along every soil row, R-165.146 / R-165.129)', () => {
-  assert.ok(FILL_INSET >= 3, `FILL_INSET ${FILL_INSET}: the bleed is 3 rows deep`);
-  let n = 0;
-  for (const [w, g] of Object.entries(GROUND_FRAMES)) {
-    for (const f of g.fills) {
-      const [sx, sy, sw, sh] = fillSrc(f);
-      const where = `world ${w} fill at ${f.x},${f.y}`;
-      assert.ok(sx >= f.x + 3 && sy >= f.y + 3, `${where}: sampled from its top or left edge rows`);
-      assert.ok(sx + sw <= f.x + f.w - 3 && sy + sh <= f.y + f.h - 3, `${where}: sampled from its bottom or right edge rows`);
-      // (and only those: the rest of the fill is used, so a tile still reads as the painted soil at its size)
-      assert.ok(sw >= f.w - 8 && sh >= f.h - 8, `${where}: cut more than the bleed`);
+test('every soil fill, in every world, lies on the exact brick lattice, less only the edges its sheet bled into, which are filled from a clean fill (ENG-SOILSEAM: FILL_INSET on every edge, stretched, jogged every soil row seam; R-165.146 / R-165.129: the bleed)', () => {
+  let n = 0, cut = 0;
+  const SIZE = 600.6;
+  for (const [ws, g] of Object.entries(GROUND_FRAMES)) {
+    const w = Number(ws), tr = FILL_TRIM[w];
+    assert.ok(tr && tr.length === g.fills.length, `world ${w}: every fill has its measured cuts (python3 tools/art/hfground/filltrim.py)`);
+    g.fills.forEach((f, v) => {
+      const where = `world ${w} fill ${v}`;
+      const [t, r, b, l] = tr[v];
+      for (const e of [t, r, b, l]) assert.ok(e === 0 || (e >= FILL_INSET && e <= 6), `${where}: a cut edge loses the bleed's 3-6 px, an uncut one none (${tr[v]})`);
+      const parts = fillParts(w, v, SIZE);
+      const k = SIZE / f.w;
+      // (the fill's own piece: each sheet px where the whole fill puts it, to within the hair it is drawn over a cut edge)
+      const [sx, sy, sw, sh, dx, dy, dw, dh] = parts[0];
+      assert.equal(sx, f.x + l); assert.equal(sy, f.y + t); assert.equal(sw, f.w - l - r); assert.equal(sh, f.h - t - b);
+      for (const [px, at] of [[sx - f.x, dx], [sx - f.x + sw, dx + dw]] as const) assert.ok(Math.abs(at - px * k) <= 0.61, `${where}: column ${px} at ${at}, the lattice puts it at ${px * k}`);
+      for (const [py, at] of [[sy - f.y, dy], [sy - f.y + sh, dy + dh]] as const) assert.ok(Math.abs(at - py * k) <= 0.61, `${where}: row ${py} at ${at}, the lattice puts it at ${py * k}`);
+      // (a cut edge's piece comes from a fill whose same edge is whole, from that edge, and every point of the tile is drawn)
+      for (const [qx, qy, qw, qh] of parts.slice(1)) {
+        const j = g.fills.findIndex((o) => qx >= o.x && qy >= o.y && qx + qw <= o.x + o.w && qy + qh <= o.y + o.h);
+        assert.ok(j >= 0, `${where}: a cut edge drawn from inside one fill`);
+        const o = g.fills[j], side = qy === o.y && qh < 7 ? 0 : qy + qh === o.y + o.h && qh < 7 ? 2 : qx === o.x ? 3 : 1;
+        assert.equal(FILL_TRIM[w][j][side], 0, `${where}: its cut edge drawn from fill ${j}'s edge ${side}, which is whole`);
+        cut++;
+      }
+      for (let gy = 0; gy <= 20; gy++) for (let gx = 0; gx <= 20; gx++) {
+        const X = (gx / 20) * (SIZE - 0.01), Y = (gy / 20) * (SIZE - 0.01);
+        assert.ok(parts.some(([, , , , px, py, pw, ph]) => X >= px && X <= px + pw && Y >= py && Y <= py + ph), `${where}: (${X.toFixed(1)}, ${Y.toFixed(1)}) of the tile drawn`);
+      }
       n++;
-    }
+    });
   }
-  assert.ok(n >= 30, `${n} fills checked`);
+  assert.ok(n >= 40 && cut >= 20, `${n} fills checked, ${cut} cut edges filled`);
+});
+
+test("the lip's band takes the soil's darkening only under its moss: from LIP_MAT, none, to its band's bottom (LIP_BAND, row 80 of 160 in every world's lip), whole (ENG-SOILSEAM)", () => {
+  for (const [ws, g] of Object.entries(GROUND_FRAMES)) {
+    const w = Number(ws), y = 1000;
+    const rows = lipShadeRows(w, y)!;
+    const h = (LIP_W * g.lip.h) / g.lip.w, top = y - g.lip.surf * h;
+    assert.ok(Math.abs(rows[0] - (top + LIP_MAT * h)) < 1e-9 && Math.abs(rows[1] - (top + 0.5 * h)) < 1e-9, `world ${w}: ${rows}`);
+    // (the moss and its tufts stand above LIP_MAT: none of them is darkened; the roots hang below the band: none of them either)
+    assert.ok(rows[0] > top + 0.3 * h && rows[1] - rows[0] > 10, `world ${w}: the ramp ${rows} under the moss`);
+  }
 });
 
 const P = (x: number, x1: number, y: number, extra: Partial<Platform> = {}): Platform => ({ id: x, x, y, width: x1 - x, height: 90, type: 'solid', ...extra }) as Platform;

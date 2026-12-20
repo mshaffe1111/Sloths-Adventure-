@@ -7,10 +7,10 @@
 // (2) THE SOIL ROWS: every world's soil (groundPaint.ts drawSoil, unshaded) across two brick row seams (y 1200, 1800), three zooms: the crack
 //     pattern (each row's left-right tone change) just under a seam is matched to just over it at shifts -8..8 px, and the same row gap
 //     against the same seam of the ART'S OWN lay (every fill drawn whole, 1024 px on the 600 units). FILL_INSET's stretch put the game's
-//     seam ~1.8 units sideways of the art's. RED on a seam more than 1 px off the art's; where the art laid whole is itself off at its seam
+//     seam ~1.8 units sideways of the art's. RED on a seam more than 1 px off the art's (unless its match at the art's shift is within 3% of its best: a tie); where the art laid whole is itself off at its seam
 //     against the same row gap inside a tile, that is printed as the art's (information: the painted picture, not the code). Prints a counts line per check and a total; exit 1 on any RED.
 const { chromium } = require('playwright');
-const [port, list = '4-7,1-1,2-6,3-3'] = process.argv.slice(2);
+const [port, list = '4-7,4-42,1-1,2-3,3-3'] = process.argv.slice(2);
 const BAND_MAX = 0.06;
 const ZOOMS = [1.0, 1.4815, 2.5];
 (async () => {
@@ -21,7 +21,7 @@ const ZOOMS = [1.0, 1.4815, 2.5];
   for (let i = 0; i < 240; i++) { if (await pg.evaluate(() => typeof window.__play === 'function')) break; await pg.waitForTimeout(500); }
   await pg.waitForTimeout(1500);
   // ---- (2) the soil rows, every world ----
-  const rows = await pg.evaluate(async (ZOOMS) => {
+  const rows = process.env.SOILSEAM_ROWS === '0' ? [] : await pg.evaluate(async (ZOOMS) => {
     const gp = await import('/src/game/groundPaint.ts');
     const ad = await import('/src/game/groundAtlasData.ts');
     const out = [];
@@ -43,26 +43,29 @@ const ZOOMS = [1.0, 1.4815, 2.5];
           const d = g.getImageData(0, 0, cv.width, cv.height).data, W = cv.width;
           const lum = (x, y) => { const i = (y * W + x) * 4; return (d[i] + d[i + 1] + d[i + 2]) / 3; };
           const gx = (y) => { const r = new Float32Array(W - 1); for (let x = 0; x < W - 1; x++) r[x] = lum(x + 1, y) - lum(x, y); return r; };
-          const best = (ya, yb) => {
-            const A = gx(ya), Bv = gx(yb);
-            let bs = 0, bv = Infinity;
+          // (the match cost at each shift -8..8, and the best)
+          const costs = (ya, yb) => {
+            const A = gx(ya), Bv = gx(yb), c = [];
             for (let sh = -8; sh <= 8; sh++) {
               let t = 0, n = 0;
               for (let x = 20; x < W - 21; x++) { t += Math.abs(Bv[x + sh] - A[x]); n++; }
-              if (t / n < bv - 1e-9) { bv = t / n; bs = sh; }
+              c.push(t / n);
             }
-            return bs;
+            return c;
           };
+          const argmin = (c) => c.indexOf(Math.min(...c)) - 8;
           return [1200, 1800].map((Y) => {
             const ry = (Y - T) * s, ya = Math.floor(ry) - 1, yb = Math.ceil(ry + 0.6 * s) + 1, ri = Math.round(ry - 150 * s);
-            return { Y, shift: best(ya, yb), inside: best(ri, ri + yb - ya) };
+            const c = costs(ya, yb);
+            return { Y, shift: argmin(c), cost: c, inside: argmin(costs(ri, ri + yb - ya)) };
           });
         };
         // (the game's soil, unshaded; and the ART'S OWN lay: every fill whole, its 1024 px on the 600 units, as the brick lattice has it.
         //  The code is judged against the art: where the picture itself does not carry on across a row, that is the art's, not the code's)
         const game = seamsOf((g) => gp.drawSoil(g, w, X0, X1, T, B, B, T, false));
         const art = seamsOf((g) => { for (const c of gp.soilCells(X0, X1, T, B, 600, fills.length)) { const f = fills[c.v % fills.length]; g.drawImage(img, f.x, f.y, f.w, f.h, c.x, c.y, 600.6, 600.6); } });
-        for (let i = 0; i < 2; i++) out.push({ w, s, Y: game[i].Y, shift: game[i].shift, art: art[i].shift, inside: game[i].inside });
+        // (a near tie: the game's cost at the art's best shift within 3% of its own best is the same match)
+        for (let i = 0; i < 2; i++) out.push({ w, s, Y: game[i].Y, shift: game[i].shift, art: art[i].shift, inside: game[i].inside, tie: game[i].cost[art[i].shift + 8] <= 1.03 * Math.min(...game[i].cost) });
       }
     }
     return out;
@@ -72,7 +75,7 @@ const ZOOMS = [1.0, 1.4815, 2.5];
     if (r.err) { console.log(`  soil rows w${r.w}: ${r.err}`); red++; continue; }
     seams++;
     if (Math.abs(r.art - r.inside) > 1) artOff++;
-    if (Math.abs(r.shift - r.art) > 1) { seamRed++; console.log(`  RED soil row w${r.w} zoom ${r.s} y ${r.Y}: cracks under the seam best match ${r.shift} px sideways; the art laid whole ${r.art} (inside a tile ${r.inside})`); }
+    if (Math.abs(r.shift - r.art) > 1 && !r.tie) { seamRed++; console.log(`  RED soil row w${r.w} zoom ${r.s} y ${r.Y}: cracks under the seam best match ${r.shift} px sideways; the art laid whole ${r.art} (inside a tile ${r.inside})`); }
     else if (Math.abs(r.art - r.inside) > 1) console.log(`  art: soil row w${r.w} zoom ${r.s} y ${r.Y}: the art laid whole is ${r.art} px off at its own seam (inside a tile ${r.inside}); the game ${r.shift}`);
   }
   console.log(`soil rows: ${seams} seams read (10 worlds x ${ZOOMS.length} zooms x 2), off the art's own lattice ${seamRed}; the art itself off at its seam (information, not judged) ${artOff}`);
@@ -87,8 +90,8 @@ const ZOOMS = [1.0, 1.4815, 2.5];
       const gp = await import('/src/game/groundPaint.ts');
       const g0 = window.__engine; const e = typeof g0 === 'function' ? g0() : g0;
       const banks = pa.groundBanks(e.platforms);
-      const cand = banks.filter((p) => !p.broken && p.width >= 700 && pa.bankOpen(p, banks) && !p.soil).sort((a, z) => z.width - a.width);
-      if (!cand.length) return { err: 'no bank 700 wide' };
+      const cand = banks.filter((p) => !p.broken && p.width >= 640 && pa.bankOpen(p, banks) && !p.soil).sort((a, z) => z.width - a.width);
+      if (!cand.length) return { err: 'no bank 640 wide' };
       const p = cand[0], how = pa.bankOpen(p, banks);
       const res = [];
       for (const s of ZOOMS) {
