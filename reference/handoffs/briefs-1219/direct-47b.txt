@@ -1,0 +1,39 @@
+DIRECT-47B: FINISH 4-7 "OFF THE EDGE", ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write
+it, pasted. Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every run longer than
+5 minutes. PUSH every piece of evidence you quote before you quote it. Every push carries [skip ci]. Touch only 4-7's files and rows.
+An engine fault is never patched in the level: stop and tell the lead.
+
+BASE: t-direct-47 at 7e9a68e0e (code 30e6c7027). Same branch, t-direct-47. FIRST READ its REPORT
+(reference/qa-reports/DIRECT-47/REPORT.md): its "NEXT STEPS" and "+15 s plan" are your plan, with the changes below.
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/level.md, this brief,
+reference/STAGE-RULES.md, reference/handoffs/briefs-1219/direct-47.txt (the level's design and words).
+
+STEP 1, THE MERGES (one merge commit each, every conflict read from both sides, both sides' tests kept; tsc after each):
+ a. ENG-MOSSBODY job 5: 2c3cff7a4 (t-eng-mossbody; w4Runtime's flag test learns moss flags).
+ b. ENG-47DRAW: t-eng-47draw 2ab0aaccd, whole (the backdrop stop row, the moss slot behind lips A/D/E, the old 4-7 retired, the knot toy).
+ c. ENG-BOTS1: t-eng-bots1 at its job 6 head (55d489812 or the head the lead names in STATUS): his place follows him up a vine, the
+    leaf let go over his landing, and the rest.
+ d. ENG-CARDLIFE: t-eng-cardlife at its job 4 head (946b28278 or the head the lead names): a card leaves when read and he moves on; one
+    card per gust.
+ If a head is not yet named in STATUS when you reach it, lay step 2 and come back. A conflict you cannot read: STOP, tell the lead.
+STEP 2, THE +15 s PLAN (accepted by the lead 5:50 PM): (a) the closing slide ends on a lip over a catch with a 1,300 vine to the last
+ floor; (b) a third fork whose high road needs the leaf in the long one's second half; (c) the first rocks' flat widened to a flagged
+ rest. Measure a CLEAN quick run with a scripted runner (like holdup47.mts), never by subtracting the bots' stuck seconds.
+STEP 3, THE BAR on one final head:
+ - directLevel47, levels.test, w4Runtime whole: every red named. The inherited red "Dot explains each World 4 piece: 4-7 nothing Tips
+   shows says 'warm air' before the first warm air at (26,490, 6,330)" is 4-7's DATA: make the warm line reach a Tips player before
+   the first warm air, words unchanged (the lead's words). If it can't be done in data, stop and tell the lead.
+ - reach47 (exit true, missed 0, traps none, both settings) and w4RealReach with 4-7.
+ - castBots 4-7 seeds 1-40 both settings, fake then `--input touch`: no run under 2:00, quick median at least 2:15, every miss named.
+ - drawcheck 4-7 alone both shapes; the frame pass (spireprof, SPIREPROF_Q=0) at 4-7's falls and at its start against 4-3's walk, same
+   minutes, as a PREVIEW (ENG-FALLFRAME owns the falls' cost); the start gap measured and named (4-7's 367/450 ms vs 4-6's 100 is an
+   engine item, not yours to fix).
+ - The lines trace both shapes (trace/: pagebot47.mjs, a FRESH vite per run, outside the repo, never commit while a page run is live):
+   way.4-7 SHOWN in every trace (the lead's 7:13 PM ruling: a wayside waiting behind a card is the level's placement to fix).
+ - Stills at the final head, both shapes, with the beats; "Flick up a little before the edge." no longer appears.
+ - The lock vs a record on release-0.10.16's head (only 4-7 moves); the test files your data can affect, each in its own process.
+   NOT the full unit suite: it runs once, at release.
+CHECKPOINTS: (a) 30 min: the merges (each conflict named), tsc, the three test files' counts on the merged head; no wait. (b) the +15 s
+plan laid and the clean quick run's time, both settings, WAIT FOR GO. (c) final.
+BUDGET 2 h 30 from GO, hard stop 3 h 30 from start. If you stop, push, and write the exact next step at the top of your REPORT.
