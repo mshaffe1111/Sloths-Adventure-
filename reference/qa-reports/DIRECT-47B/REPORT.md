@@ -3,10 +3,17 @@
 **STATUS AT THE STOP (9:25 PM hard stop, Matt 8:30 PM): see "NEXT STEP" right below. Times Eastern, from `date`.**
 
 ## NEXT STEP (exact)
-__NEXT__
+**darkBots.test alone on the code head**: `npx tsx --test src/game/gen2/darkBots.test.ts > logs/darkBots-alone-edbc43824.txt` (its own
+process, nothing else heavy beside it; ~30 min), then compare every counts line with ENG-BOTS1's
+`reference/qa-reports/ENG-BOTS1/logs/job6/darkBots-head-55d489812-alone.txt` (42/42). Started 8:41 PM on b8789c685 beside castBots touch and
+the 40 test files; at the 9:25 PM hard stop it had printed 4 of its counts lines and no result: stopped at 9:20 PM, the partial log kept
+(logs/darkBots-alone-b8789c685-PARTIAL-stopped-9.20.txt; HOP RIM, WALLED, TWO RIMS, DIP lines so far). Everything else on the brief's bar
+is done and green, below; 4-7 is ready for the release union once darkBots matches and the lead plays it.
+Then, for the lead (the engine line, not the level's data): the four rough spots under "Stills" (the climb-down lesson at the last floor,
+the goal lesson in the sail, the clear card's 1:54 sideways, the wayside's comeback); CARDLIFE's next head when it is named.
 
 Lane DIRECT-47B, branch t-direct-47 (the base 7e9a68e0e, code 30e6c7027). Started 7:37 PM; checkpoint (a) 7:45 PM; checkpoint (b)
-7:52 PM; GO 7:53 PM; this report __END__. Clock: __HOURS__ from start (budget 2 h 30 from GO, hard stop moved by the lead to 9:25 PM).
+7:52 PM; GO 7:53 PM; this report 9:20 PM (hard stop 9:25 PM). Clock: about 1 h 43 m from the start (7:37 to 9:20 PM), 1 h 27 m from GO (budget 2 h 30 from GO; the hard stop moved by the lead to 9:25 PM).
 Cost: get_session on this session shows no cost field (REPORTED: none to quote).
 
 ## Heads
@@ -49,7 +56,7 @@ tsc EXIT 0 after every merge and on b8789c685 (logs/tsc-*.txt).
 | castBots 4-7 1-40 both, touch, b8789c685 | **every tier 40/40, 0 rescues, 0 lives, under the floor 0**: kid N 40/40 med 145.5 (min 145) hits 0; kid E 40/40 med 162.8 (min 162.2) hits 0; adult N 40/40 med 145 (min 144.6) hits 0; adult E 40/40 med 162.1 (min 161.8) hits 0; child N 40/40 med 252.3 (min 227.5) hits 3; child E 40/40 med 219.8 (min 203.8) hits 3; middle N 40/40 med 168.3 (min 158.5) hits 0; middle E 40/40 med 181.1 (min 175.9) hits 1; expert N 40/40 med 156.4 (min 150.4) hits 0 | logs/castbots/castbots-touch-b8789c685.txt |
 | (before job 7) castBots fake / touch on 5d527c263 | every Normal tier 40/40; kid E and adult E 0/40, each one rescue at x ~47,074 'fell back down from here 3 times': the bot's progress count on the last run's moss dip (traced: he rides it grounded at full speed); RULED the bot's by the lead, fixed by BOTS1 job 7 | logs/castbots/*-5d527c263.*, trace-kid-easy-s1-* |
 | the 'other' hits | each a moss slide rock (firsttimer causeNow reads only World 4's clock rocks, so a slide rock's hit is 'other'): middle E s35 at x 29,725, the rock at 29,750 (lip D's run). No life lost in any run | logs/harms-middle-easy-c2e375047.txt, harms47.mts |
-| darkBots.test alone, b8789c685 | __DARK__ | logs/darkBots-alone-b8789c685.txt |
+| darkBots.test alone, b8789c685 | NOT FINISHED: started 8:41 PM beside the touch run and the 40 test files; 4 counts lines printed, no result at 9:20 PM; stopped for the hard stop (the next step) | logs/darkBots-alone-b8789c685.txt |
 | drawcheck 4-7 alone, both shapes | PASS (4-7 port, 4-7 land; 81 s) on 5d527c263 | logs/drawcheck-47-5d527c263.txt |
 | frame PREVIEW (spireprof q0, throttle 1, the same minutes; castBots touch was running beside it) | 4-3 walk: upright work p50 15.3 / p95 19.9, 29.95 fps; sideways 20.6 / 26.9, 29.77. 4-7 start walk: upright 17.3 / 28.4, 29.31 fps, worst gap 86.7; sideways 22.5 / 30.5, 28.96, worst 108.2. Falls (standing): the rest pool's fall 14.1 / 23.5, 30 fps (up), 19.5 / 25.6 (side); **the spray basin x 27,200: 32.7 / 38.3, 23.86 fps upright; 30.3 / 36.4, 24.56 fps sideways**; the chain basin x 33,950: 16.3 / 31.9, 25.69 fps upright (28 gaps over 50), 18.1 / 27.7, 29.41 sideways. ENG-FALLFRAME's | prof/spireprof-q0-5d527c263.txt |
 | start gap (page, PB_GAPS) | 4-7: 450 ms (5d527c263 up), 567 (fef36899f up), 550 (c2e375047 up), 517 (c2e375047 side), each at x 203 in the first second (4-6's 100 on DIRECT-47's machine); RULED by the lead 8:31 PM: an engine item already queued (4-7's start profile), not the level's | page-*/4-7-*.txt |
