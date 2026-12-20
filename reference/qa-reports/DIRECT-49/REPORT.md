@@ -101,7 +101,7 @@ A climb round the turning spire: the foot, six rings, her ledge.
 | Lines trace + real-page plays (lessons off) | adult N upright 211.5 s and sideways 211.2 s: BAR PASS; kid E upright 295.7 s and sideways 287.4 s: the door line LATE (lag 935), because the bot's rescue put it past the spot after a pillar turn-back. Each teach line SHOWS on Dot's card (card-*.png) | trace/logs-1d7b770a5/ |
 | Named tests (first run after laying) | thread 18/18; rollGuard 36/36 (after the length); storyNoTwice 5/5; groundwork 5/5; w4Runtime 14/16 (the 2 reds: Dot's vine knot and a boulder over a floor: no stage lays them now, toy rows the engine line's, the lead's 5:18 PM); knowncheck PASS; registrycheck "a hand-made level, its sheets registered"; coveragecheck FAIL "move:door: in the code, no entry" (INHERITED: red on 2c15f3031 too, with "beat:eaglet nests") | logs/ |
 | Spire piece tests on the release merge, each its own process | spire 4/4, spireCatch 6/6, spireDoors 17/17, spireGlide 3/3, spireMoves 16/16, spireTop 17/17 | logs/merge-summary.txt |
-| The full unit suite | first run on e11592afc (the level laid): reds only the 3 inherited (artUse nestEmpty, climbTime 4-5, directLevel32) plus my two then-unfixed (dotLines "4-9's goal says guards", easyMode's flag hearts), both fixed after. The final run on 9634fd62a: see the end of this report | logs/suite-*.txt |
+| The full unit suite | first run on e11592afc (the level laid; cut at 3,260 reported): reds only the 3 inherited (artUse nestEmpty, climbTime 4-5, directLevel32) plus my two then-unfixed (dotLines "4-9's goal says guards", easyMode's flag hearts), both fixed after. The run on 9634fd62a was STOPPED BY THE LEAD (6:54 PM: it ran past the hard stop on a head the merges replace; the full suite runs once, at release), NOT finished: 1,982 reported, 2 not ok, both INHERITED: artUse nestEmpty, and dotOutKnot "4-8 vine knot" (red on release-0.10.16 f58aa94ad too: `Cannot read properties of undefined (reading '0')`, checked) | logs/suite-e11592afc.txt, logs/suite-9634fd62a-STOPPED.txt |
 
 ## Tests re-found by property (they pinned the old 4-9 by id)
 - chimeOnce.test's STAGE: the first World 4 stage with chimes and no chime row of its own (it finds 4-5); throws when none.
@@ -129,8 +129,14 @@ Rough, named plainly:
 - The falls draw upright (ENG-47DRAW).
 - w4Runtime's knot and boulder tests have no stage left (toy rows, the engine line's).
 - coveragecheck move:door (inherited).
-- The kit's gust fallback ("Gusts blow on a beat. Watch the leaves.") follows its own chime line ("Chimes! Wind's coming.") about 4 s
-  later on ring 4, in the page play: two kit lines about one gust. REPORTED to the lead here; not mine to change.
+- TWO GUST CARDS ON RING 4 (the lead: an engine item, the same rule as 4-4's storm, one card per gust; to ENG-CARDLIFE): the kit's chime
+  tip, then about 5 s later its gust fallback. From the page plays on 1d7b770a5 (trace/logs-1d7b770a5/, the SAID lines):
+  - adult N upright: 124.7 s x 19851 "Chimes! Wind's coming." (125.3 s x 20040 the same card, +1); 130.0 s x 21031 "Gusts blow on a beat.
+    Watch the leaves."
+  - adult N sideways: 124.6 s x 19759; 125.2 s x 19925 (+1); 130.1 s x 20973.
+  - kid E upright: 214.4 s x 19906; 215.1 s x 20040 (+1); 219.5 s x 20979.
+  - kid E sideways: 214.1 s x 19925; 214.7 s x 20040 (+1); 219.6 s x 21112.
+  Ring 4 starts at x 20120 (its climb at 20040; its first chime at 20270, lane A 20320-20870).
 
 ## Learned
 - On a spire, every vine up from a ring that runs on underneath is a way round every move before it. Check the route on the real page
