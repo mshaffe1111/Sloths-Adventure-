@@ -1,0 +1,37 @@
+ENG-W4MID: WORLD 4 READS POKEY'S LEFT EDGE AS HIS MIDDLE. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it,
+pasted, never typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin
+refs/heads/<branch>` line. READ YOUR MESSAGE QUEUE (ReadNotifications) after every checkpoint, at every poll, and before every run longer
+than 5 minutes: messages from the lead can arrive only there. Push within your first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci].
+Stop every program you start (a vite left behind holds ~1 GB).
+
+WHY (found by ENG-WAITHELP, its REPORT "Found, not mine"): the World 4 code treats `p.x` as Pokey's middle (`underKnot`, `onSpot` and
+others), but the engine's player x is his LEFT edge (width 44, engine.ts:1522). So a player standing on a knot's or frond's glowing mark
+can be drawn on it and still not count as on the spot: a child standing 24 px short of a frond's spot shows on the mark's left rim and
+waits for nothing. That is unfair to a real player, and Dot now tells them "Stand still on the glowing spot" while they think they are on it.
+
+BASE: t-eng-waithelp at ef5b7fc68 (ENG-SLITCUE + ENG-WAITHELP: the newest World 4 wait code). BRANCH t-eng-w4mid. Engine code only
+(w4Play.ts, w4Net.ts, w4Kit.ts and whatever else reads the player in World 4's pieces), general, no stage id. Rule 3.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: reference/qa-reports/ENG-WAITHELP/REPORT.md (whole), reference/STAGE-RULES.md.
+
+THE JOB:
+1. LIST every place World 4's code reads the player's x or y as a point: file:line, what it means there (his middle, his feet, his hand),
+   and what it reads now. Include Dot's place-finding (nearSpot, look() and the like). Send me the list as your CHECKPOINT before you change
+   anything, with which ones are wrong.
+2. Fix each wrong one to read the point it means, through ONE shared helper (his middle, his feet), never a per-piece +22.
+3. Each spot's size stays as it is: a fix must not make a spot easier or harder than its mark shows. Where the mark and the spot disagree in
+   size, say so; don't change either without my word.
+
+BAR, in order:
+(a) RED FIRST: a toy per wrong reader: Pokey drawn centred on the mark counts as on the spot; Pokey drawn off the mark does not. RED on
+    ef5b7fc68, GREEN on head.
+(b) STILLS, 2x, both shapes, base beside head: him standing exactly on the mark's middle at a 4-3 frond, a 4-5 knot, a 4-9 ground knot and
+    one more World 4 wait place: whether it counts, said on the still.
+(c) castBots 1-40 both settings for every World 4 stage your fix touches (4-1..4-9, name them): every tier still PASS; every changed line
+    explained (it should be faster where the child waited short).
+(d) The lock vs ef5b7fc68 (102/102 unchanged: no level data moves); the tests of every file you change, whole; waitHelp*, slitCue*,
+    netKnotTeach, fix43; tsc; generalitycheck.
+CLOCK: budget 2 h from your GO, hard stop 2 h 45. REPORT at reference/qa-reports/ENG-W4MID/REPORT.md, its top the state and the exact
+next step. Commits end with the two trailer lines your session's system reminder gives (your OWN session id); no model names elsewhere.
