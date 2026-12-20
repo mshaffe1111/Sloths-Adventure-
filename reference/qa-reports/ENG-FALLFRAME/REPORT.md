@@ -6,7 +6,7 @@ final bar (tsc, tests, drawcheck full gate, the A/B, the lock, castBots) on the 
 Lane ENG-FALLFRAME (Opus 5.5 high), branch t-eng-fallframe, base t-eng-47draw 2ab0aaccd. Brief:
 reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupmq). GO on job (1) 7:42 PM (the lead).
 
-## Job (1): the nets at the device's scale (LANDED: bcbb493bb, c7038f59f)
+## Job (1): the nets at the device's scale (LANDED: bcbb493bb, c7038f59f, f3cb259a7)
 - `src/game/netArt.ts` drawNets: each net baked at k = the drawing transform's scale (dpr x zoom) in 512 px tiles, its box snapped to
   whole device pixels, each tile painted with setTransform(k, 0, 0, k, -tileX, -tileY) (tiles join exactly), from the 2x pictures with
   smoothing 'high'; stamped 1:1 (setTransform(1,0,0,1), drawImage(tile, x, y), whole pixels). Re-baked on the zoom's step as the strips'
@@ -16,5 +16,28 @@ reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupm
 - `src/game/engine.ts` drawNets call: passes the view's y range.
 - `src/game/netArtBake.test.ts` (new): 4 tests, RED on 2ab0aaccd (4 fail), GREEN on head; the memory test RED on bcbb493bb (the ring baked
   ahead), GREEN on c7038f59f.
-- Each code commit lifts clean onto release-0.10.16 by itself (scratch tree, cherry-pick): bcbb493bb -> 3531c4427, then c7038f59f -> 4c1b32bb6.
+- Each code commit lifts clean onto release-0.10.16 by itself (scratch tree, cherry-pick): bcbb493bb -> 3531c4427, then c7038f59f -> 4c1b32bb6, then f3cb259a7 -> c32a2b21a.
 - `tools/perf/netsizes.ts`: every net's bake in bytes, world size and at a device scale.
+
+## Job (1) proof so far (head as named; harness: run.mjs at 400x880 / 880x400, q0, k 1.82 / 1.48; software renderer in a container)
+| bar | result | log |
+|---|---|---|
+| cost at 4-5's fall foot (PERF_COST, median of 15) | base 2ab0aaccd: frame `38.30` / `41.90` ms, nets `6.60` / `8.80` ms. Head bcbb493bb: frame `33.40` / `33.10`, nets `3.80` / `0.10` | logs/cost-base-2ab0aaccd-read.txt, logs/cost-head-bcbb493bb-read.txt |
+| (a) memory, largest bake | base: one net whole at world size, largest 840x1710 = 5.48 MiB; head: one tile, 512x512 = 1 MiB (`"largest":1048576`) | logs/netsizes-base.txt, logs/memsweep-*.txt |
+| (a) memory held at the fall foot | base: the two nets in view whole, 1000x1160 + 1000x1190 = 9.18 MiB (both shapes). Head c7038f59f: upright `"bytes":11848232` (11.3 MiB, 16 tiles), sideways `"bytes":8509460` (8.1 MiB, 12 tiles) | logs/zoomstep-probe-c7038f59f.txt |
+| (a) memory along 4-5 and at its end (22 spots: the fall foot, each net, the exit) | base: every net drawn is held to the stage's end: 31.75 MiB by the end (computed from the nets' sizes; base netArt.ts never lets a bake go). Head f3cb259a7: upright most held 11.30 MiB (the fall foot), end 0.55 MiB; sideways most 9.65 MiB, end 3.33 MiB (bcbb493bb, tiles baked ahead: 29.66 MiB upright; c7038f59f, an out-of-view net's tiles kept: 19.04 MiB) | logs/netsizes-base.txt, logs/memsweep-f3cb259a7.txt, logs/memsweep-bcbb493bb-ringahead.txt, logs/memsweep-c7038f59f.txt |
+| (b) a zoom step in play (framing 4% wider at the fall foot, 40 frames timed) | c7038f59f upright steady `26.6`, step frames max `40.6`, the frame baking every tile in view at once `36.7`; sideways steady ~`31`, step max `41`, all-at-once `40.6`. No frame over 50 ms | logs/zoomstep-probe-c7038f59f.txt |
+| (d) nothing moves off the nets: one frame drawn with and without the nets, same page and state, every 4-5 spot (21 along the stage + the fall foot), both shapes | `changedOutside 0`, `control 0` at all 44 spots; 37 of them with net pixels drawn | logs/netfootprint-c7038f59f.txt |
+
+## Job (2): measured only (nothing landed; the lead looks first)
+Both variants are patches in logs/ (job2a-prescaled.patch.txt, job2b-low.patch.txt). 4-9 measured in a SCRATCH merge of t-direct-49
+373b213d0 onto bcbb493bb (17 conflicts resolved by keeping both sides; never pushed). Bodies = w4FallsArt.ts's body site left out, PERF_COST.
+| spot | now (bodies / frame, ms) | (a) pre-scaled once a size, stamped 1:1 | (b) smoothing 'low' for the bodies |
+|---|---|---|---|
+| 4-5 fall foot upright | 10.9 / 38.3 (base); 14.3 / 33.4 (head, new nets) | 2.9 / 21.0 (on head) | 4.7 / 29.5 (on base, old nets) |
+| 4-5 fall foot sideways | 9.6 / 41.9 (base); 9.6 / 33.1 (head) | 6.1 / 28.6 | 4.0 / 31.2 |
+| 4-9 foot upright / sideways | 7.4 / 27.6; 3.1 / 14.1 | 3.4 / 24.3; 2.6 / 16.0 | 4.5 / 21.6; 2.5 / 13.3 |
+| 4-9 far face (7500:1860) upright / sideways | 6.8 / 29.6; 3.2 / 13.6 | 1.3 / 17.4; 1.4 / 12.0 | 1.7 / 21.3; 2.1 / 12.7 |
+(a)'s pictures held at the fall foot: `"bytes":9817072,"pictures":8` upright, `6516144` sideways. Look: largest difference to now 16/255
+(4-5 foot) and 29/255 (4-9 sideways, the water's scroll phase rounded to whole pixels); (b) 15/255 and 8/255. Stills: stills/bodies-*,
+stills/4-9/, stills/4-9-foot-port-falls-crop-head-a-b.png.
