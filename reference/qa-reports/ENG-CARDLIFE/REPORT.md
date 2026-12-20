@@ -55,8 +55,8 @@ the level's own) and laid hint rows carry no place (engine.ts:3770-3777). ownFir
 | stills, one card leaving and the next one showing, both shapes (4-7 scratch, the reader who never taps, 2x) | upright: up-head-1 (way.4-7 up, x 15,626) -> up-head-2 (it has left, read, x 16,820) -> up-head-3 (the rock card on screen, x 20,576); base at x 18,572: way.4-7 still up (up-base). Sideways: side-head-1 x 15,524 -> side-head-2 x 16,617 -> side-head-3 x 20,530; base at x 18,595 still up | stills/*.jpg |
 
 ### Each laid-line change base -> head (px from its spot; page/table-final.md)
-- 4-2 adult: leaf 1250 +516 -> +452 (better); kid: 1250 +359 -> +332, 3650 +178 -> +187, 5500 +182 -> +210 (+28, the stage's first lines;
-  play-to-play: the bot's place when each starts). 4-3 adult: 620 +178 -> +215, 1990 +269 -> +213, 7400 +294 -> +284; kid: 620 +187 -> +205,
+- 4-2 adult: leaf 1250 +516 -> +452 (better); kid: 1250 +359 -> +332, 3650 +178 -> +187, 5500 +182 -> +210 (+28;
+  play-to-play: the bot's place when the line starts). 4-3 adult: 620 +178 -> +215, 1990 +269 -> +213, 7400 +294 -> +284; kid: 620 +187 -> +205,
   1990 +206 -> +178, 7400 +296 -> +167. 4-8 adult: rocks 560 +272 -> +179; kid: collar 3960 +320 -> +145. Every other line within 10 px.
   None goes past 600; none MISSING on either tree.
 - **Flicker, head 1**: 4-3 adult upright, "Reach the shrine to finish the stage." landed x 20,562 and was cut 0.03 s later by the must "A
@@ -71,14 +71,14 @@ the level's own) and laid hint rows carry no place (engine.ts:3770-3777). ownFir
 ## Found, not mine
 - **The scratch 4-7 (f0aef5788 + t-direct-47 d94d0aae1) does not reproduce DIRECT-47's 78969cc65 trace**: the wayside is queued at x
   ~13,550 (not 24,794) and the roads and rock cards are 'cleared' by their passX at ~2 s. The 3x hold shows with a reader who never taps:
-  base kid sideways, the wayside up 19.1 s until the rock line cut it (x 13,916 -> 20,125), the warm card up 23.2 s (x 22,214 -> 30,883);
-  head 7.5 s and 8.1 s.
+  base kid sideways, the wayside on screen 19.1 s until the rock line cut it (x 13,916 -> 20,125), the warm card 22.5 s (x 22,389 -> 30,883);
+  head 7.5 s and 7.5 s.
 - **On the page the warm card is not a move tip**: engineGuideLine(..., {teach}) gives it move 'glide', but on the page (lessons off) it
-  ended by holdFor on base (23.2 s = 3 x 7.5 s + flight): job (1)'s branch covers it. (My 5:59 PM message said it would not: corrected.)
+  ended by holdFor on base (22.5 s on screen = 3 x 7.5 s): job (1)'s branch covers it. (My 5:59 PM message said it would not: corrected.)
 - **The wayside's own window (LATE.px 600 from where it was QUEUED) still drops it if it waits behind a card for more than ~2.4 s of
   walking** (cardLife.test's toy at 250 px/s: queued 1.1 s before the card leaves, it is said; queued 2.1 s before, it is dropped at x
   14,600). Ruling 2's, the lead's; not changed.
-- **4-8 head kid: the fern card (story:F) cut by the rocks teach at x 564 came back at x 8,282 (+7,791 px)**: a comeback after the LEVEL's
+- **4-8 head kid: the fern card (story:F) cut by the rocks teach at x 564 came back at x 2,480 (+1,916 px; +7,791 on the e3b108681 play)**: a comeback after the LEVEL's
   line cut it (ownCutIn's storyBack, :621), not a must's: outside job (3) as briefed. Its find is still ahead there (pastX), so it is not
   "behind". The lead's call whether the limit reaches it.
 - The scratch merge had 11 conflicts (all additive: 4-8's rows vs 4-7's), union-resolved, plus three hand fixes (storyStage.ts a missing
