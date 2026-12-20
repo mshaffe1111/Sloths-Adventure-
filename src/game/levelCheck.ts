@@ -22,7 +22,7 @@ import { lineHop } from './lineReach.ts';
 import type { Rope } from './types.ts';
 import type { Zone } from './zones.ts';
 import { maxRise } from './protoCheck.ts';
-import { airJoins, type AirWorld } from './airPath.ts';
+import { airFrom, type AirWorld } from './airPath.ts';
 import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
@@ -897,19 +897,27 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     return r;
   };
   const wallNear = (x0: number, x1: number, y0: number, y1: number) => air.walls.some((c) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0);
+  /** one flood a take-off, as deep as asked so far (a deeper landing floods it again, deeper); cleared when a walk starts */
+  const floods = new Map<Platform | Vine, { bottom: number; lands: (p: Platform) => boolean }>();
+  const landsFrom = (key: Platform | Vine, from: { x0: number; x1: number; y0: number; y1: number }, kind: 'ledge' | 'climb', b: Platform): boolean => {
+    let f = floods.get(key);
+    if (!f || f.bottom < b.y) {
+      const bottom = Math.max(b.y, f ? f.bottom + 2 * (f.bottom - from.y0) : from.y1 + 600);
+      f = { bottom, lands: airFrom(from, air, airRise(), (dy) => reachOf(kind, dy), bottom, plats) };
+      floods.set(key, f);
+    }
+    return f.lands(b);
+  };
   const airLedge = (a: Platform, b: Platform): boolean => {
     const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b);
-    const top = a.y - airRise(), bot = Math.max(a.y, b.y);
-    if (!wallNear(Math.min(ax0, bx0) - BODY_HALF, Math.max(ax1, bx1) + BODY_HALF, top - BODY_H, bot)) return true;
-    return airJoins({ x0: ax0, x1: ax1, y0: a.y, y1: a.y }, { x0: bx0, x1: bx1, y: b.y }, b, air, airRise(), (dy) => reachOf('ledge', dy));
+    if (!wallNear(Math.min(ax0, bx0) - BODY_HALF, Math.max(ax1, bx1) + BODY_HALF, a.y - airRise() - BODY_H, Math.max(a.y, b.y))) return true;
+    return landsFrom(a, { x0: ax0, x1: ax1, y0: a.y, y1: a.y }, 'ledge', b);
   };
   const airClimb = (v: Vine, b: Platform): boolean => {
-    const [bx0, bx1] = ext(b);
     // (his body on the climb: the engine holds him at the vine's x, his 19 px half each side, engine.ts)
-    const x0 = v.x - 19, x1 = v.x + 19;
-    const top = v.topY - airRise(), bot = Math.max(v.bottomY, b.y);
-    if (!wallNear(Math.min(x0, bx0) - BODY_HALF, Math.max(x1, bx1) + BODY_HALF, top - BODY_H, bot)) return true;
-    return airJoins({ x0, x1, y0: v.topY, y1: v.bottomY }, { x0: bx0, x1: bx1, y: b.y }, b, air, airRise(), (dy) => reachOf('climb', dy));
+    const x0 = v.x - 19, x1 = v.x + 19, [bx0, bx1] = ext(b);
+    if (!wallNear(Math.min(x0, bx0) - BODY_HALF, Math.max(x1, bx1) + BODY_HALF, v.topY - airRise() - BODY_H, Math.max(v.bottomY, b.y))) return true;
+    return landsFrom(v, { x0, x1, y0: v.topY, y1: v.bottomY }, 'climb', b);
   };
 
   /** a stage of legs (gen2 legs.ts, flow 'legs'): each platform's RUN leg (right or left), by the leg's box as laid; a column's pieces
@@ -947,6 +955,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // (a boulder is the push's own wall, cut out of the ground it stands on above: World 4)
     blocks = plats.filter((p) => p.type === 'solid' && p.height >= 50 && !p.broken && !p.push);
     // (the air between a take-off and a landing, airPath.ts: the walls as above, and every solid piece that stands where it is as a lid)
+    floods.clear();
     air = { walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, lo: stripLo, hi: stripHi };
 
     // 1. jumps between platforms (only compare neighbours within a plausible horizontal window)

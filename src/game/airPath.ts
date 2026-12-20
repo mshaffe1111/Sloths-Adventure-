@@ -19,8 +19,6 @@ import { blockBeside } from './physics.ts';
 
 /** a take-off: he stands anywhere on x0..x1 at y0 (a ledge), or holds a climb at x0..x1 anywhere from y0 down to y1 (a vine) */
 export interface AirStart { x0: number; x1: number; y0: number; y1: number }
-/** a landing: the top of a piece, x0..x1 at y */
-export interface AirLand { x0: number; x1: number; y: number }
 
 export interface AirWorld {
   /** solid pieces 50 px tall or more that stand where they are: walls to him beside them */
@@ -35,35 +33,43 @@ export interface AirWorld {
   hi: number;
 }
 
-const ROW = 8;
+const ROW = 16;
+const NONE: readonly Platform[] = [];
 
 /** the furthest he gets from the take-off at a height dy over it (negative: under it), -1: never that high */
 export type ReachAt = (dy: number) => number;
 
 /**
- * does some path of air join `from` to the top of `to` (the piece `land`, never a lid to itself)? `rise` is how far over the take-off's
- * top (y0) his feet can go; `reach` bounds how far from the take-off he can be at each height.
+ * Every landing a take-off has air to (`from`; `rise`: how far over the take-off's top, y0, his feet go; `reach`: how far from the take-off
+ * he can be at each height), flooded once down to `bottom`: the answer for a piece is whether he can come onto its top from the air (or
+ * along its own height). A piece whose top is under `bottom` is not answered (false); ask again with a deeper bottom.
  */
-export function airJoins(from: AirStart, to: AirLand, land: Platform | undefined, world: AirWorld, rise: number, reach: ReachAt): boolean {
+export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: ReachAt, bottom: number, pieces: readonly Platform[]): (p: Platform) => boolean {
   const top = from.y0 - rise;
-  const bottom = Math.max(from.y1, to.y);
-  // (the widest window any row allows bounds the box; a row's own window narrows it)
-  const far = Math.max(reach(0), reach(from.y0 - bottom), reach(from.y0 - to.y), 0);
-  const X0 = Math.max(world.lo, Math.min(from.x0, to.x0) - far);
-  const X1 = Math.min(world.hi, Math.max(from.x1, to.x1) + far);
-  if (X1 <= X0) return false;
+  bottom = Math.max(bottom, from.y1);
+  const far = Math.max(reach(0), reach(from.y0 - bottom), 0);
+  const X0 = Math.max(world.lo, from.x0 - far);
+  const X1 = Math.min(world.hi, from.x1 + far);
+  if (X1 <= X0) return () => false;
   // (a climb's own body already inside a wall is no wall to him: the engine stops him only coming at a face from outside it, engine.ts
   // fromLeft / fromRight, so he leaves a vine on a trunk at any height)
   const climb = from.y1 > from.y0;
-  const walls = world.walls.filter((c) => c !== land && c.x < X1 + world.half && c.x + c.width > X0 - world.half && c.y < bottom && c.y + c.height > top - world.height
+  const walls = world.walls.filter((c) => c.x < X1 + world.half && c.x + c.width > X0 - world.half && c.y < bottom && c.y + c.height > top - world.height
     && !(climb && c.x < from.x1 && c.x + c.width > from.x0 && c.y < from.y1 && c.y + c.height > from.y0 - world.height));
-  const lids = world.lids.filter((p) => p !== land && p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom);
-  // the rows: a step apart, and every top that matters exactly (the take-off's, the landing's, each lid's and wall's)
-  const ys = new Set<number>([from.y0, from.y1, to.y]);
+  const lids = world.lids.filter((p) => p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom);
+  // the rows: a step apart, and every top that matters exactly (the take-off's, each piece's, each lid's and wall's)
+  const ys = new Set<number>([from.y0, from.y1]);
   for (let y = top; y < bottom; y += ROW) ys.add(Math.round(y));
-  for (const p of lids) ys.add(p.y);
-  for (const c of walls) if (c.y >= top && c.y <= bottom) ys.add(c.y);
+  for (const p of pieces) if (p.x < X1 && p.x + p.width > X0) ys.add(p.y);
+  const lidAt = new Map<number, Platform[]>();
+  for (const p of lids) {
+    ys.add(p.y);
+    const at = lidAt.get(p.y);
+    if (at) at.push(p); else lidAt.set(p.y, [p]);
+  }
+  for (const c of walls) ys.add(c.y);
   const rows = [...ys].filter((y) => y >= top && y <= bottom).sort((a, b) => a - b);
+  const rowOf = new Map(rows.map((y, k) => [y, k]));
   // each row's free spans: the window (on the climb's own rows at least the climb) less the walls beside him there (from a wall's top
   // down; on its top exactly he stands on it)
   const free: Array<Array<[number, number]>> = rows.map((y) => {
@@ -73,61 +79,56 @@ export function airJoins(from: AirStart, to: AirLand, land: Platform | undefined
     if (!(spans[0][1] > spans[0][0])) return [];
     for (const c of walls) {
       if (!(y > c.y && blockBeside(y, world.height, c))) continue;
-      const a = c.x - world.half, b = c.x + c.width + world.half;
-      const next: Array<[number, number]> = [];
-      for (const [s0, s1] of spans) {
-        if (b <= s0 || a >= s1) { next.push([s0, s1]); continue; }
-        if (a > s0) next.push([s0, a]);
-        if (b < s1) next.push([b, s1]);
-      }
-      spans = next;
+      spans = cut(spans, c.x - world.half, c.x + c.width + world.half);
       if (!spans.length) break;
     }
     return spans;
   });
-  const idx = (k: number, i: number) => k * 4096 + i;
-  const seen = new Set<number>();
+  const reached = rows.map((_, k) => new Uint8Array(free[k].length));
+  // (where he comes down into each row from the one over it: the air he falls through there, before that row's own tops catch him)
+  const comes: Array<Array<[number, number]>> = rows.map(() => []);
   const queue: Array<[number, number]> = [];
-  const landK = rows.indexOf(to.y);
-  const hits = (k: number, s: [number, number]) => k === landK && s[0] < to.x1 && s[1] > to.x0;
+  const visit = (k: number, i: number) => { if (!reached[k][i]) { reached[k][i] = 1; queue.push([k, i]); } };
   // start: the spans of every take-off row that hold the take-off's own x
   for (let k = 0; k < rows.length; k++) {
     if (rows[k] < from.y0 || rows[k] > from.y1) continue;
-    free[k].forEach((s, i) => {
-      if (s[0] < from.x1 && s[1] > from.x0 && !seen.has(idx(k, i))) { seen.add(idx(k, i)); queue.push([k, i]); }
-    });
+    free[k].forEach((s, i) => { if (s[0] < from.x1 && s[1] > from.x0) visit(k, i); });
   }
-  // (a span that lies over the landing and is joined to the take-off in its own row: he walks or hops along it)
   while (queue.length) {
     const [k, i] = queue.pop()!;
     const s = free[k][i];
-    if (hits(k, s)) return true;
     // up: through anything but a wall
-    if (k > 0) free[k - 1].forEach((t, j) => {
-      if (t[0] < s[1] && t[1] > s[0] && !seen.has(idx(k - 1, j))) { seen.add(idx(k - 1, j)); queue.push([k - 1, j]); }
-    });
-    // down: beside every lid whose top lies between the two rows (it catches him over its top)
+    if (k > 0) free[k - 1].forEach((t, j) => { if (t[0] < s[1] && t[1] > s[0]) visit(k - 1, j); });
+    // down: not through a top he stands on (a lid at this row's height); a lid whose top is the next row's catches him there
     if (k + 1 < rows.length) {
       const y0 = rows[k], y1 = rows[k + 1];
-      const caught = lids.filter((p) => p.y >= y0 && p.y <= y1);
       free[k + 1].forEach((t, j) => {
-        if (seen.has(idx(k + 1, j))) return;
         let open: Array<[number, number]> = [[Math.max(s[0], t[0]), Math.min(s[1], t[1])]];
         if (!(open[0][1] > open[0][0])) return;
-        for (const p of caught) {
-          const next: Array<[number, number]> = [];
-          for (const [o0, o1] of open) {
-            if (p.x + p.width <= o0 || p.x >= o1) { next.push([o0, o1]); continue; }
-            if (p.x > o0) next.push([o0, p.x]);
-            if (p.x + p.width < o1) next.push([p.x + p.width, o1]);
-          }
-          open = next;
-          if (!open.length) return;
-        }
-        seen.add(idx(k + 1, j));
-        queue.push([k + 1, j]);
+        // (rows hold every lid's top exactly, so the next row's lids are the only ones between the two)
+        for (const p of lidAt.get(y0) ?? NONE) { open = cut(open, p.x, p.x + p.width); if (!open.length) return; }
+        comes[k + 1].push(...open);
+        for (const p of lidAt.get(y1) ?? NONE) { open = cut(open, p.x, p.x + p.width); if (!open.length) return; }
+        visit(k + 1, j);
       });
     }
   }
-  return false;
+  return (p: Platform): boolean => {
+    const k = rowOf.get(p.y);
+    if (k === undefined) return false;
+    const x0 = p.x, x1 = p.x + p.width;
+    if (comes[k].some(([a, b]) => a < x1 && b > x0)) return true;
+    return free[k].some((s, i) => reached[k][i] && s[0] < x1 && s[1] > x0);
+  };
+}
+
+/** spans less x0..x1 */
+function cut(spans: Array<[number, number]>, x0: number, x1: number): Array<[number, number]> {
+  const next: Array<[number, number]> = [];
+  for (const [s0, s1] of spans) {
+    if (x1 <= s0 || x0 >= s1) { next.push([s0, s1]); continue; }
+    if (x0 > s0) next.push([s0, x0]);
+    if (x1 < s1) next.push([x1, s1]);
+  }
+  return next;
 }
