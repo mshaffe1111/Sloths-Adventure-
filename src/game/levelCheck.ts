@@ -22,6 +22,7 @@ import { lineHop } from './lineReach.ts';
 import type { Rope } from './types.ts';
 import type { Zone } from './zones.ts';
 import { maxRise } from './protoCheck.ts';
+import { airJoins, type AirWorld } from './airPath.ts';
 import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
@@ -871,6 +872,46 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     return !(Math.min(inL, inR) <= back);
   };
 
+  /**
+   * is there air between the take-off and the landing at all (airPath.ts)? A leap off a climb or a drop off a ledge with a wall it cannot
+   * pass between (a pocket a full-height wall closes on one side and a ledge roofs over) is no way on (ENG-SPIRE3: 4-9's block 82 was
+   * reached by a leap off vine 21 through wall 81 and by drops through the ring's ledges). Only where a wall stands near: with none, the
+   * reach links stand as they were. Every reach counted generously (no margin, every move the stage allows).
+   */
+  let air: AirWorld = { walls: [], lids: [], half: BODY_HALF, height: BODY_H, lo: 0, hi: 0 };
+  const airRise = () => maxRise() + 26;
+  const reachMemo = new Map<string, number>();
+  const reachOf = (kind: 'ledge' | 'climb', dy: number): number => {
+    const d = Math.round(dy);
+    const k = `${kind}${d}`;
+    let r = reachMemo.get(k);
+    if (r === undefined) {
+      r = Math.max(reachJump(d, false), allowDouble ? reachJump(d, true) : -1);
+      if (opts.hold) r = Math.max(r, reachJumpHeld(d, false, opts.hold), allowDouble ? reachJumpHeld(d, true, opts.hold) : -1);
+      if (allowGlide) r = Math.max(r, reachGlide(d, false), reachGlide(d, true));
+      if (opts.arcs && d <= 20) r = Math.max(r, opts.arcs.single.gap, opts.arcs.double.gap);
+      if (kind === 'climb') r = Math.max(r, reachMin(d, PHYS.treeHopV, 240, true), reachMin(d, PHYS.treeLeapV, 330, true));
+      if (r >= 0) r += 8;
+      reachMemo.set(k, r);
+    }
+    return r;
+  };
+  const wallNear = (x0: number, x1: number, y0: number, y1: number) => air.walls.some((c) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0);
+  const airLedge = (a: Platform, b: Platform): boolean => {
+    const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b);
+    const top = a.y - airRise(), bot = Math.max(a.y, b.y);
+    if (!wallNear(Math.min(ax0, bx0) - BODY_HALF, Math.max(ax1, bx1) + BODY_HALF, top - BODY_H, bot)) return true;
+    return airJoins({ x0: ax0, x1: ax1, y0: a.y, y1: a.y }, { x0: bx0, x1: bx1, y: b.y }, b, air, airRise(), (dy) => reachOf('ledge', dy));
+  };
+  const airClimb = (v: Vine, b: Platform): boolean => {
+    const [bx0, bx1] = ext(b);
+    // (his body on the climb: the engine holds him at the vine's x, his 19 px half each side, engine.ts)
+    const x0 = v.x - 19, x1 = v.x + 19;
+    const top = v.topY - airRise(), bot = Math.max(v.bottomY, b.y);
+    if (!wallNear(Math.min(x0, bx0) - BODY_HALF, Math.max(x1, bx1) + BODY_HALF, top - BODY_H, bot)) return true;
+    return airJoins({ x0, x1, y0: v.topY, y1: v.bottomY }, { x0: bx0, x1: bx1, y: b.y }, b, air, airRise(), (dy) => reachOf('climb', dy));
+  };
+
   /** a stage of legs (gen2 legs.ts, flow 'legs'): each platform's RUN leg (right or left), by the leg's box as laid; a column's pieces
    *  and the walls between legs belong to none */
   const runLegOf = new Map<number, number>();
@@ -905,6 +946,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     const byX = [...plats].sort((a, b) => ext(a)[0] - ext(b)[0]);
     // (a boulder is the push's own wall, cut out of the ground it stands on above: World 4)
     blocks = plats.filter((p) => p.type === 'solid' && p.height >= 50 && !p.broken && !p.push);
+    // (the air between a take-off and a landing, airPath.ts: the walls as above, and every solid piece that stands where it is as a lid)
+    air = { walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, lo: stripLo, hi: stripHi };
 
     // 1. jumps between platforms (only compare neighbours within a plausible horizontal window)
     // To the right the window is 460 px. To the left a platform can only be reached if the gap is within the furthest any jump
@@ -958,6 +1001,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         if ((r >= 0 && gap <= r * MARGIN - TAKEOFF_SLACK) || (opts.arcs && a.type !== 'bouncy' && dy <= 20 && gap <= arcGap(opts.arcs, a, b, allowDouble))) {
           if (pouring.length && waterBetween(ax0, ax1, a.y, bx0, bx1, b.y)) continue;
           if (a.type !== 'bouncy' && blockBetween(a, b, ax0, ax1, bx0, bx1)) continue;
+          if (a.type !== 'bouncy' && !airLedge(a, b)) continue;
           // (gen2 stages only for this release, the lead 11-06: roofedDrop moved 4-9 layout 4's find; only 1-1 may change in 0.9.5, so the
           // old generator's stages keep main's check: 4-9's dead stair is its own roadmap item)
           if (gen2Built && a.type !== 'bouncy' && dy < -8 && roofedDrop(a, b, bx0, bx1, dy)) continue;
@@ -1005,7 +1049,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
             if (r >= 0 && gx <= r * MARGIN) ok = true;
           }
         }
-        if (ok && !across(x0, x1, p.y)) {
+        if (ok && !across(x0, x1, p.y) && airClimb(v, p)) {
           link(n, pid(p));
           climbEdges++;
         }
