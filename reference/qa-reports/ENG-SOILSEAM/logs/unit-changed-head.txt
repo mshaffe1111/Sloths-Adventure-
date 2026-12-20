@@ -1,0 +1,557 @@
+TAP version 13
+# Subtest: a strip laid along a long bank keeps only the repeats on screen, each where the full strip has it
+ok 1 - a strip laid along a long bank keeps only the repeats on screen, each where the full strip has it
+  ---
+  duration_ms: 4.549378
+  type: 'test'
+  ...
+# Subtest: a long ground bank (3-3's) draws a handful of pieces a frame at a narrow phone's view, wherever the view is
+ok 2 - a long ground bank (3-3's) draws a handful of pieces a frame at a narrow phone's view, wherever the view is
+  ---
+  duration_ms: 196.913847
+  type: 'test'
+  ...
+# Subtest: a stair's stacked steps each draw only their own top, as a stub rounded at both ends; the floor draws only past the stair
+ok 3 - a stair's stacked steps each draw only their own top, as a stub rounded at both ends; the floor draws only past the stair
+  ---
+  duration_ms: 1.319061
+  type: 'test'
+  ...
+# Subtest: a plain bank keeps the full bough and its ends; a stretch two thicknesses wide or more is never a stub
+ok 4 - a plain bank keeps the full bough and its ends; a stretch two thicknesses wide or more is never a stub
+  ---
+  duration_ms: 0.245367
+  type: 'test'
+  ...
+# Subtest: chase piece 1-2 Normal: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+ok 5 - chase piece 1-2 Normal: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+  ---
+  duration_ms: 561.438274
+  type: 'test'
+  ...
+# Subtest: chase piece 1-2 Normal: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+ok 6 - chase piece 1-2 Normal: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+  ---
+  duration_ms: 247.759421
+  type: 'test'
+  ...
+# Subtest: chase piece 1-2 Normal: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+ok 7 - chase piece 1-2 Normal: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+  ---
+  duration_ms: 240.302508
+  type: 'test'
+  ...
+# Subtest: chase piece 1-2 Easy: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+ok 8 - chase piece 1-2 Easy: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+  ---
+  duration_ms: 258.525215
+  type: 'test'
+  ...
+# Subtest: chase piece 1-2 Easy: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+ok 9 - chase piece 1-2 Easy: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+  ---
+  duration_ms: 204.608462
+  type: 'test'
+  ...
+# Subtest: chase piece 1-2 Easy: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+ok 10 - chase piece 1-2 Easy: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+  ---
+  duration_ms: 242.285737
+  type: 'test'
+  ...
+# Subtest: chase piece 2-1 Normal: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+ok 11 - chase piece 2-1 Normal: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+  ---
+  duration_ms: 4302.421234
+  type: 'test'
+  ...
+# Subtest: chase piece 2-1 Normal: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+ok 12 - chase piece 2-1 Normal: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+  ---
+  duration_ms: 335.949271
+  type: 'test'
+  ...
+# Subtest: chase piece 2-1 Normal: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+ok 13 - chase piece 2-1 Normal: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+  ---
+  duration_ms: 390.377232
+  type: 'test'
+  ...
+# Subtest: chase piece 2-1 Easy: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+ok 14 - chase piece 2-1 Easy: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+  ---
+  duration_ms: 6138.919033
+  type: 'test'
+  ...
+# Subtest: chase piece 2-1 Easy: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+ok 15 - chase piece 2-1 Easy: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+  ---
+  duration_ms: 169.015551
+  type: 'test'
+  ...
+# Subtest: chase piece 2-1 Easy: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+ok 16 - chase piece 2-1 Easy: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+  ---
+  duration_ms: 225.543621
+  type: 'test'
+  ...
+# Subtest: chase piece: a stage that lays no chase starts none; every stage that lays one starts exactly one, and nothing else collapses beside it
+ok 17 - chase piece: a stage that lays no chase starts none; every stage that lays one starts exactly one, and nothing else collapses beside it
+  ---
+  duration_ms: 15897.812611
+  type: 'test'
+  ...
+# Subtest: chase piece: a lay that cannot run is refused by name, never run
+ok 18 - chase piece: a lay that cannot run is refused by name, never run
+  ---
+  duration_ms: 455.356398
+  type: 'test'
+  ...
+# Subtest: piece hook on 1-2: a piece's toFlag hurt is a heart and back to his flag (no knock, safe time or not), every piece put back
+ok 19 - piece hook on 1-2: a piece's toFlag hurt is a heart and back to his flag (no knock, safe time or not), every piece put back
+  ---
+  duration_ms: 341.243754
+  type: 'test'
+  ...
+# Subtest: piece hook on 3-3: a piece's toFlag hurt is a heart and back to his flag (no knock, safe time or not), every piece put back
+ok 20 - piece hook on 3-3: a piece's toFlag hurt is a heart and back to his flag (no knock, safe time or not), every piece put back
+  ---
+  duration_ms: 54.28776
+  type: 'test'
+  ...
+# Subtest: a chase section is never painted as ground: paintedPlatforms leaves it to its chase drawer, even laid thin with a branch style
+ok 21 - a chase section is never painted as ground: paintedPlatforms leaves it to its chase drawer, even laid thin with a branch style
+  ---
+  duration_ms: 0.200629
+  type: 'test'
+  ...
+# Subtest: a chase section is never in the plain draw list (the list drawn before the painted art is ready), on any stage that has one
+ok 22 - a chase section is never in the plain draw list (the list drawn before the painted art is ready), on any stage that has one
+  ---
+  duration_ms: 193.293702
+  type: 'test'
+  ...
+# Subtest: the trailing edge (C4): baked once per screen size, ONE drawImage a frame and no gradient, at the break (or the edge) at his feet, alpha by gap; baked again on a new size or a lost canvas (D6)
+ok 23 - the trailing edge (C4): baked once per screen size, ONE drawImage a frame and no gradient, at the break (or the edge) at his feet, alpha by gap; baked again on a new size or a lost canvas (D6)
+  ---
+  duration_ms: 1.686441
+  type: 'test'
+  ...
+# Subtest: terrainLook decides as the draw chain did, on a stage of every world
+ok 24 - terrainLook decides as the draw chain did, on a stage of every world
+  ---
+  duration_ms: 9513.502717
+  type: 'test'
+  ...
+# Subtest: footingOf follows engine-render's four rules
+ok 25 - footingOf follows engine-render's four rules
+  ---
+  duration_ms: 0.463133
+  type: 'test'
+  ...
+# Subtest: footingsFor gives every platform of a built stage a footing
+ok 26 - footingsFor gives every platform of a built stage a footing
+  ---
+  duration_ms: 521.316287
+  type: 'test'
+  ...
+# Subtest: 2c: the rock is solid from its face in to the rim, down to its last rows; it is only ever raised
+ok 27 - 2c: the rock is solid from its face in to the rim, down to its last rows; it is only ever raised
+  ---
+  duration_ms: 25.137181
+  type: 'test'
+  ...
+# Subtest: 2c: every world's face line (the soil's and the river's cut) has 25 points (World 1: its old 9), starting at the corner or in
+ok 28 - 2c: every world's face line (the soil's and the river's cut) has 25 points (World 1: its old 9), starting at the corner or in
+  ---
+  duration_ms: 0.416864
+  type: 'test'
+  ...
+# Subtest: 2c: the solid bank end and its step copies are baked again when the phone takes their canvas back (LESSONS D6)
+ok 29 - 2c: the solid bank end and its step copies are baked again when the phone takes their canvas back (LESSONS D6)
+  ---
+  duration_ms: 30.717125
+  type: 'test'
+  ...
+# Subtest: inkContext: the box holds every paint under its transform, a stroke by its width, a clip narrows it, save/restore keep the clip; nothing painted is null
+ok 30 - inkContext: the box holds every paint under its transform, a stroke by its width, a clip narrows it, save/restore keep the clip; nothing painted is null
+  ---
+  duration_ms: 1.859495
+  type: 'test'
+  ...
+# Subtest: a ground square its paint never reached is not stamped; one it reached is stamped whole, as ever (4-42's basin: drawcheck's drawImageScreens)
+ok 31 - a ground square its paint never reached is not stamped; one it reached is stamped whole, as ever (4-42's basin: drawcheck's drawImageScreens)
+  ---
+  duration_ms: 301.486252
+  type: 'test'
+  ...
+# Subtest: every soil fill, in every world, is drawn whole on the exact brick lattice: a fill its sheet bled into is made clean once, each cut edge copied 1:1 from a clean fill's same edge (ENG-SOILSEAM: FILL_INSET on every edge, stretched, jogged every soil row seam ~1.8 units sideways; R-165.146 / R-165.129: the bleed)
+ok 32 - every soil fill, in every world, is drawn whole on the exact brick lattice: a fill its sheet bled into is made clean once, each cut edge copied 1:1 from a clean fill's same edge (ENG-SOILSEAM: FILL_INSET on every edge, stretched, jogged every soil row seam ~1.8 units sideways; R-165.146 / R-165.129: the bleed)
+  ---
+  duration_ms: 8.087522
+  type: 'test'
+  ...
+# Subtest: the lip's band takes the soil's darkening only under its moss: from LIP_MAT, none, to its band's bottom (LIP_BAND, row 80 of 160 in every world's lip), whole (ENG-SOILSEAM)
+ok 33 - the lip's band takes the soil's darkening only under its moss: from LIP_MAT, none, to its band's bottom (LIP_BAND, row 80 of 160 in every world's lip), whole (ENG-SOILSEAM)
+  ---
+  duration_ms: 0.282549
+  type: 'test'
+  ...
+# Subtest: a floor's lip runs on under a short raised bank between two floors, and only there (R-165.146: W1C's 1-3 box under the bank)
+ok 34 - a floor's lip runs on under a short raised bank between two floors, and only there (R-165.146: W1C's 1-3 box under the bank)
+  ---
+  duration_ms: 0.379947
+  type: 'test'
+  ...
+# Subtest: on 1-3's designed roll, every short raised bank between two floors gets the floor's lip under it
+ok 35 - on 1-3's designed roll, every short raised bank between two floors gets the floor's lip under it
+  ---
+  duration_ms: 354.671032
+  type: 'test'
+  ...
+# Subtest: a backdrop strip's foot (below its painted bottom, over a chasm) is its bottom edge averaged into soft columns and darkened downward, never its last rows stretched into streaks (R-165.129: 1-1's low log)
+ok 36 - a backdrop strip's foot (below its painted bottom, over a chasm) is its bottom edge averaged into soft columns and darkened downward, never its last rows stretched into streaks (R-165.129: 1-1's low log)
+  ---
+  duration_ms: 0.729486
+  type: 'test'
+  ...
+# Subtest: a dip pocket's soil (gen2 World 1) is painted into the ground's squares with its banks, never live over them: live, laid from the view, it stood as a lighter box between 1-1's earth pillars (R-165.129)
+ok 37 - a dip pocket's soil (gen2 World 1) is painted into the ground's squares with its banks, never live over them: live, laid from the view, it stood as a lighter box between 1-1's earth pillars (R-165.129)
+  ---
+  duration_ms: 128.496361
+  type: 'test'
+  ...
+# Subtest: a sheet arriving in play never throws the painted ground away: the squares already painted are drawn while they are painted again, a few a frame (FIX-22b)
+ok 38 - a sheet arriving in play never throws the painted ground away: the squares already painted are drawn while they are painted again, a few a frame (FIX-22b)
+  ---
+  duration_ms: 97.753424
+  type: 'test'
+  ...
+# Subtest: THE RING: the squares just outside the view are painted ahead of it, so a row that scrolls in is drawn from its squares, never live; only a jump of the view past the ring finds squares missing
+ok 39 - THE RING: the squares just outside the view are painted ahead of it, so a row that scrolls in is drawn from its squares, never live; only a jump of the view past the ring finds squares missing
+  ---
+  duration_ms: 95.674859
+  type: 'test'
+  ...
+# Subtest: a floor's lip runs LIP_UNDER on under a higher bank beside it, so the bank's end face, curving back in above the floor, never shows the backdrop as a box (W1C's 91-up bank, 1-3's 76-up banks)
+ok 40 - a floor's lip runs LIP_UNDER on under a higher bank beside it, so the bank's end face, curving back in above the floor, never shows the backdrop as a box (W1C's 91-up bank, 1-3's 76-up banks)
+  ---
+  duration_ms: 7.1413
+  type: 'test'
+  ...
+# Subtest: a wall's end face stops at the step that stands against it, not at the floor under that step: no grass tab hangs under a painted block in front of the wall, and nothing see-through where the floor's lip run filled the notch (R-165.344, FIX-TAB: 1-6's stairs of stones, 100 tabs in World 1)
+ok 41 - a wall's end face stops at the step that stands against it, not at the floor under that step: no grass tab hangs under a painted block in front of the wall, and nothing see-through where the floor's lip run filled the notch (R-165.344, FIX-TAB: 1-6's stairs of stones, 100 tabs in World 1)
+  ---
+  duration_ms: 0.368672
+  type: 'test'
+  ...
+# Subtest: every ground lip, in every world, is sampled clear of the soil row packed above it, and drawn where its frame puts it (R-165.243)
+ok 42 - every ground lip, in every world, is sampled clear of the soil row packed above it, and drawn where its frame puts it (R-165.243)
+  ---
+  duration_ms: 0.753107
+  type: 'test'
+  ...
+# Subtest: a zooming camera keeps the painted ground: across a scale change no square with an older tile is drawn by the code painter, and the squares are painted again at the new scale once the zoom holds (R-165.650)
+ok 43 - a zooming camera keeps the painted ground: across a scale change no square with an older tile is drawn by the code painter, and the squares are painted again at the new scale once the zoom holds (R-165.650)
+  ---
+  duration_ms: 49.096562
+  type: 'test'
+  ...
+# Subtest: a zooming camera keeps the painted bank wall (2-6's): across a scale change no square with an older tile is drawn by the code painter (R-165.650)
+ok 44 - a zooming camera keeps the painted bank wall (2-6's): across a scale change no square with an older tile is drawn by the code painter (R-165.650)
+  ---
+  duration_ms: 17.534594
+  type: 'test'
+  ...
+# Subtest: a log on a stump is thin and its stump meets its underside (conditions 1)
+ok 45 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  ---
+  duration_ms: 23178.142533
+  type: 'test'
+  ...
+# Subtest: every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+ok 46 - every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+  ---
+  duration_ms: 49.932688
+  type: 'test'
+  ...
+# Subtest: every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+ok 47 - every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+  ---
+  duration_ms: 34.885007
+  type: 'test'
+  ...
+# Subtest: gen2 1-1 Roll B's dip pockets are found, each narrow and closed in by higher banks
+ok 48 - gen2 1-1 Roll B's dip pockets are found, each narrow and closed in by higher banks
+  ---
+  duration_ms: 466.505607
+  type: 'test'
+  ...
+# Subtest: no stage outside gen2 World 1 (Worlds 2 to 4, whichever generator builds it, and any World 1 stage the old one builds) has a pocket: their ground draws exactly as before
+ok 49 - no stage outside gen2 World 1 (Worlds 2 to 4, whichever generator builds it, and any World 1 stage the old one builds) has a pocket: their ground draws exactly as before
+  ---
+  duration_ms: 14316.381239
+  type: 'test'
+  ...
+# Subtest: 2b: a safe river log's waterline crosses its painted bark at least 60% of the way down (long and short logs)
+ok 50 - 2b: a safe river log's waterline crosses its painted bark at least 60% of the way down (long and short logs)
+  ---
+  duration_ms: 5.662395
+  type: 'test'
+  ...
+# Subtest: 2c: the river under a painted bank stops at the bank's own painted face, both ends; a side with no bank runs straight down
+ok 51 - 2c: the river under a painted bank stops at the bank's own painted face, both ends; a side with no bank runs straight down
+  ---
+  duration_ms: 8.175868
+  type: 'test'
+  ...
+# Subtest: the broken top is never flat: teeth at uneven depths, no level step, inside the cap
+ok 52 - the broken top is never flat: teeth at uneven depths, no level step, inside the cap
+  ---
+  duration_ms: 0.985319
+  type: 'test'
+  ...
+# Subtest: a toy row of 6 World 2 rocks: at least 2 pictures, no two neighbours alike
+ok 53 - a toy row of 6 World 2 rocks: at least 2 pictures, no two neighbours alike
+  ---
+  duration_ms: 0.76248
+  type: 'test'
+  ...
+# Subtest: every id pattern (runs of equal hashes too): no two neighbours alike, in every world, by x order not list order
+ok 54 - every id pattern (runs of equal hashes too): no two neighbours alike, in every world, by x order not list order
+  ---
+  duration_ms: 58.410064
+  type: 'test'
+  ...
+# Subtest: the same stage gets the same rocks every time (by id, not by chance)
+ok 55 - the same stage gets the same rocks every time (by id, not by chance)
+  ---
+  duration_ms: 0.729207
+  type: 'test'
+  ...
+# Subtest: only painted rocks get a look
+ok 56 - only painted rocks get a look
+  ---
+  duration_ms: 0.113496
+  type: 'test'
+  ...
+# Subtest: World 2's rock list is the world data's (W2_ART.rock), each one in World 2's inventory, ready and in scale with Pokey
+ok 57 - World 2's rock list is the world data's (W2_ART.rock), each one in World 2's inventory, ready and in scale with Pokey
+  ---
+  duration_ms: 5.936463
+  type: 'test'
+  ...
+# Subtest: a world with no list draws its kit boulder alone (mirrored by turns)
+ok 58 - a world with no list draws its kit boulder alone (mirrored by turns)
+  ---
+  duration_ms: 0.148075
+  type: 'test'
+  ...
+# Subtest: the sheet's cells are the cutter's own (src/assets/w1to4art/w1-new.json), and the squirrels and hollow logs are among them
+ok 59 - the sheet's cells are the cutter's own (src/assets/w1to4art/w1-new.json), and the squirrels and hollow logs are among them
+  ---
+  duration_ms: 5.537884
+  type: 'test'
+  ...
+# Subtest: 1-1's dressing names pieces the sheet has (bar the clue with no art), and 1-1 preloads the sheet
+ok 60 - 1-1's dressing names pieces the sheet has (bar the clue with no art), and 1-1 preloads the sheet
+  ---
+  duration_ms: 620.147886
+  type: 'test'
+  ...
+# Subtest: a hollow log is painted by the kit (its own picture), never as a bank of earth or the drawn ground
+ok 61 - a hollow log is painted by the kit (its own picture), never as a bank of earth or the drawn ground
+  ---
+  duration_ms: 0.187445
+  type: 'test'
+  ...
+# Subtest: a lily pad over a stage's drawn water sits on its surface, wherever its own top is
+ok 62 - a lily pad over a stage's drawn water sits on its surface, wherever its own top is
+  ---
+  duration_ms: 1051.90088
+  type: 'test'
+  ...
+# Subtest: 1-1 keeps one sky all stage: its sunrise set, and no climb turns the backdrop (R-164.2, Matt 11-04: 'I'd rather just have one sky')
+ok 63 - 1-1 keeps one sky all stage: its sunrise set, and no climb turns the backdrop (R-164.2, Matt 11-04: 'I'd rather just have one sky')
+  ---
+  duration_ms: 507.903944
+  type: 'test'
+  ...
+# Subtest: a hollow log is two roads: its top over the floor by 120 or more and its inside clear for Pokey (48 tall), from 310 wide (the designer's split rule)
+ok 64 - a hollow log is two roads: its top over the floor by 120 or more and its inside clear for Pokey (48 tall), from 310 wide (the designer's split rule)
+  ---
+  duration_ms: 198.333935
+  type: 'test'
+  ...
+# Subtest: every lily pad a built stage lays is on water: a zone the stage draws, or a river (Matt, 11-05: 'lily pads only on water')
+ok 65 - every lily pad a built stage lays is on water: a zone the stage draws, or a river (Matt, 11-05: 'lily pads only on water')
+  ---
+  duration_ms: 17589.29649
+  type: 'test'
+  ...
+# Subtest: falling into a drawn water zone splashes once, then the fall goes on
+ok 66 - falling into a drawn water zone splashes once, then the fall goes on
+  ---
+  duration_ms: 230.875624
+  type: 'test'
+  ...
+# Subtest: a drawn water zone is a body of water: its fill goes from its surface to below the stage's lowest ground, never a strip over a void
+ok 67 - a drawn water zone is a body of water: its fill goes from its surface to below the stage's lowest ground, never a strip over a void
+  ---
+  duration_ms: 140.300379
+  type: 'test'
+  ...
+# Subtest: nothing sits sunk under a stage's drawn water (Matt, 11-05: 'Why are logs underwater?'): every built stage, and the checker itself
+ok 68 - nothing sits sunk under a stage's drawn water (Matt, 11-05: 'Why are logs underwater?'): every built stage, and the checker itself
+  ---
+  duration_ms: 2650.649442
+  type: 'test'
+  ...
+# Subtest: bank dressing never stands where a hollow log lies (it drew in the log's mouths)
+ok 69 - bank dressing never stands where a hollow log lies (it drew in the log's mouths)
+  ---
+  duration_ms: 0.285805
+  type: 'test'
+  ...
+# Subtest: a drawn water zone's kind picks its art (the designer, 11-05): deadly and teaching are the world's murky pit water, calm the swim water; deadly by default
+ok 70 - a drawn water zone's kind picks its art (the designer, 11-05): deadly and teaching are the world's murky pit water, calm the swim water; deadly by default
+  ---
+  duration_ms: 0.394519
+  type: 'test'
+  ...
+# Subtest: a soft pit (a floor 130 down) is found with its steps; a 75 px sunk step is not a pit; a floorless gap is a fall
+ok 71 - a soft pit (a floor 130 down) is found with its steps; a 75 px sunk step is not a pit; a floorless gap is a fall
+  ---
+  duration_ms: 2.176557
+  type: 'test'
+  ...
+# Subtest: a tall stump standing on the ground is ground, not a gap; a breaking branch over a gap is not a floor
+ok 72 - a tall stump standing on the ground is ground, not a gap; a breaking branch over a gap is not a floor
+  ---
+  duration_ms: 0.265939
+  type: 'test'
+  ...
+# Subtest: the way out of a soft pit: a step in it, or a floor within a sunk step of its lower lip; deeper with no step is a trap
+ok 73 - the way out of a soft pit: a step in it, or a floor within a sunk step of its lower lip; deeper with no step is a trap
+  ---
+  duration_ms: 0.212687
+  type: 'test'
+  ...
+# Subtest: 1-8's long branch: the holes between the chase's sections are falls
+ok 74 - 1-8's long branch: the holes between the chase's sections are falls
+  ---
+  duration_ms: 0.262343
+  type: 'test'
+  ...
+# Subtest: World 1, layout 1: the vault pits are soft pits with steps, 1-3 has none; the only unmarked floorless gaps outside 1-8 are 1-6's water
+ok 75 - World 1, layout 1: the vault pits are soft pits with steps, 1-3 has none; the only unmarked floorless gaps outside 1-8 are 1-6's water
+  ---
+  duration_ms: 6396.535268
+  type: 'test'
+  ...
+# Subtest: 1-1 (layout 1, seed 769, x22604): a 119 px slot between two banks with a block in it is no fall, by realFalls and by findW1Pits
+ok 76 - 1-1 (layout 1, seed 769, x22604): a 119 px slot between two banks with a block in it is no fall, by realFalls and by findW1Pits
+  ---
+  duration_ms: 0.325499
+  type: 'test'
+  ...
+# Subtest: a floorless gap is water unless a builder marks a bank `pit: 'drop'`: then it is a painted drop
+ok 77 - a floorless gap is water unless a builder marks a bank `pit: 'drop'`: then it is a painted drop
+  ---
+  duration_ms: 0.318194
+  type: 'test'
+  ...
+# Subtest: a marked drop is painted only between two banks of earth with nothing standing in it; beside a slab, a branch or with ground in it, it is open air (R-164.6, R-164.8, Matt's stills 03-08)
+ok 78 - a marked drop is painted only between two banks of earth with nothing standing in it; beside a slab, a branch or with ground in it, it is open air (R-164.6, R-164.8, Matt's stills 03-08)
+  ---
+  duration_ms: 0.175594
+  type: 'test'
+  ...
+# Subtest: a drop's dark follows its banks' own painted faces all the way down, and is closed where they meet (R-164.8)
+ok 79 - a drop's dark follows its banks' own painted faces all the way down, and is closed where they meet (R-164.8)
+  ---
+  duration_ms: 3.256649
+  type: 'test'
+  ...
+# Subtest: PLANTED: a hollow's own hurt floor is its bottom, not ground in it; a block standing in that hollow is still caught
+ok 80 - PLANTED: a hollow's own hurt floor is its bottom, not ground in it; a block standing in that hollow is still caught
+  ---
+  duration_ms: 175.128023
+  type: 'test'
+  ...
+# Subtest: World 1, 16 layouts: every painted drop has a bank of earth at both sides and nothing standing in it; only the mixer's stages mark drops (engine-core)
+ok 81 - World 1, 16 layouts: every painted drop has a bank of earth at both sides and nothing standing in it; only the mixer's stages mark drops (engine-core)
+  ---
+  duration_ms: 9445.397345
+  type: 'test'
+  ...
+# Subtest: a marked drop between two banks at any height is judged against its own two banks, not the stage's one ground line (the mixer's 1-5)
+ok 82 - a marked drop between two banks at any height is judged against its own two banks, not the stage's one ground line (the mixer's 1-5)
+  ---
+  duration_ms: 1.288732
+  type: 'test'
+  ...
+# Subtest: a floorless gap inside a soft heartFalls zone is a soft pit, not water; one outside it still counts (planted)
+ok 83 - a floorless gap inside a soft heartFalls zone is a soft pit, not water; one outside it still counts (planted)
+  ---
+  duration_ms: 0.148168
+  type: 'test'
+  ...
+# Subtest: a hollow's torn lips each hang into at most a quarter of it, so over a narrow hollow they never meet as a column of roots (EN-W Rough 1)
+ok 84 - a hollow's torn lips each hang into at most a quarter of it, so over a narrow hollow they never meet as a column of roots (EN-W Rough 1)
+  ---
+  duration_ms: 859.070254
+  type: 'test'
+  ...
+# Subtest: a hollow has two painted walls, World 1's own bank end face (not one mirrored picture), standing at most HOLLOW_JUT into it and rounded into its floor, never a box; its dark and its thorns stay between its walls, so close hollows share a clean bank (the lead 11-12)
+ok 85 - a hollow has two painted walls, World 1's own bank end face (not one mirrored picture), standing at most HOLLOW_JUT into it and rounded into its floor, never a box; its dark and its thorns stay between its walls, so close hollows share a clean bank (the lead 11-12)
+  ---
+  duration_ms: 1019.248589
+  type: 'test'
+  ...
+# Subtest: a hollow's banks' sides over it are closed (EN-W Roughs 2, 3)
+ok 86 - a hollow's banks' sides over it are closed (EN-W Roughs 2, 3)
+  ---
+  duration_ms: 784.599276
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: ground laid 5,000 px away does not move a gap here (nodeMix World 1 string 57: its log chain)
+ok 87 - per-gap ruler: ground laid 5,000 px away does not move a gap here (nodeMix World 1 string 57: its log chain)
+  ---
+  duration_ms: 15230.233134
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: a hole between two banks off the stage's commonest top is judged by its own lips
+ok 88 - per-gap ruler: a hole between two banks off the stage's commonest top is judged by its own lips
+  ---
+  duration_ms: 0.18398
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: a log chain over a hole is one gap between the banks, judged against the earth below; the logs are never lips
+ok 89 - per-gap ruler: a log chain over a hole is one gap between the banks, judged against the earth below; the logs are never lips
+  ---
+  duration_ms: 0.245482
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: a hole wider than 1,600 px between two banks is judged (no cap)
+ok 90 - per-gap ruler: a hole wider than 1,600 px between two banks is judged (no cap)
+  ---
+  duration_ms: 0.055546
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: a piece lying on the ground is no pit wall (1-2 layout 3, seed 3, x14136..14684: a 124 px log on a falling stair)
+ok 91 - per-gap ruler: a piece lying on the ground is no pit wall (1-2 layout 3, seed 3, x14136..14684: a 124 px log on a falling stair)
+  ---
+  duration_ms: 0.082654
+  type: 'test'
+  ...
+1..91
+# tests 91
+# suites 0
+# pass 91
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68367.968957
+EXIT 0
