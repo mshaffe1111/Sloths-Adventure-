@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: control: with no press during the beat, he comes back at the flag with both jumps and throws nothing
+ok 1 - control: with no press during the beat, he comes back at the flag with both jumps and throws nothing
+  ---
+  duration_ms: 327.294103
+  type: 'test'
+  ...
+# Subtest: a flick up made while he is going down (the 0.75 s life-lost beat) must not jump him at the flag
+ok 2 - a flick up made while he is going down (the 0.75 s life-lost beat) must not jump him at the flag
+  ---
+  duration_ms: 120.201194
+  type: 'test'
+  ...
+# Subtest: a tap (punch) made during the beat must not swing at the flag
+ok 3 - a tap (punch) made during the beat must not swing at the flag
+  ---
+  duration_ms: 101.571955
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1676.725591
+EXIT 0

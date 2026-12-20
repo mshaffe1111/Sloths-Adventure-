@@ -1,0 +1,15 @@
+const g = e.ctx, W = e.canvas.width, H = e.canvas.height, v = e.viewNow(), k = v.k, pad = 22;
+const was = e.gameTime;
+e.gameTime = 40; e.render(); const A = g.getImageData(0, 0, W, H).data;
+e.gameTime = 40; e.render(); const A2 = g.getImageData(0, 0, W, H).data;
+const nets = e.nets; e.nets = []; e.gameTime = 40; e.render(); const B = g.getImageData(0, 0, W, H).data; e.nets = nets; e.gameTime = was;
+const rects = nets.map((n) => [Math.floor((n.x0 - pad - v.x) * k), Math.floor((n.top - pad - v.y) * k), Math.ceil((n.x1 + pad - v.x) * k), Math.ceil((n.bottom + pad - v.y) * k)]);
+let inside = 0, outside = 0, outMax = 0, control = 0;
+for (let i = 0; i < A.length; i += 4) {
+  if (A[i] !== A2[i] || A[i + 1] !== A2[i + 1] || A[i + 2] !== A2[i + 2]) control++;
+  const m = Math.max(Math.abs(A[i] - B[i]), Math.abs(A[i + 1] - B[i + 1]), Math.abs(A[i + 2] - B[i + 2]));
+  if (!m) continue;
+  const p = i >> 2, x = p % W, y = (p / W) | 0;
+  if (rects.some((r) => x >= r[0] && x < r[2] && y >= r[1] && y < r[3])) inside++; else { outside++; if (m > outMax) outMax = m; }
+}
+return { k, netsInView: rects.filter((r) => r[2] > 0 && r[0] < W && r[3] > 0 && r[1] < H).length, changedInsideNets: inside, changedOutside: outside, outMax, control };

@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: a fall's bodies are drawn only between its box's top and foot (no tile part the clip would cut away)
+ok 1 - a fall's bodies are drawn only between its box's top and foot (no tile part the clip would cut away)
+  ---
+  duration_ms: 14.363905
+  type: 'test'
+  ...
+# Subtest: a fall's bodies leave out their inner sides' clear columns
+ok 2 - a fall's bodies leave out their inner sides' clear columns
+  ---
+  duration_ms: 0.722691
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 166.815141
+EXIT 0

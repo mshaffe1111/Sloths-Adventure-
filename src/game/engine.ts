@@ -9497,9 +9497,9 @@ export class GameEngine {
     drawZoneBases(ctx, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
     if (lair && this.currentStage.arena) drawLairWorld(ctx, lair, this.currentStage.arena, lairView, this.gameTime);
 
-    // climbable nets (behind the hero; netArt.ts: a code stand-in until the painted set lands)
+    // climbable nets (behind the hero; netArt.ts: baked at the device's scale, the tiles in view stamped 1:1)
     if (this.nets.length) {
-      drawNets(ctx, this.nets, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+      drawNets(ctx, this.nets, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });
       this.w4?.drawOverNets(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     }
 
