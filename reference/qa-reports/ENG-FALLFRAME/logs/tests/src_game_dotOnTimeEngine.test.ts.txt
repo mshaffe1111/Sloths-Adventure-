@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+ok 1 - the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+  ---
+  duration_ms: 27.477665
+  type: 'test'
+  ...
+# Subtest: the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+ok 2 - the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+  ---
+  duration_ms: 13.946093
+  type: 'test'
+  ...
+# Subtest: the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+ok 3 - the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+  ---
+  duration_ms: 27.345444
+  type: 'test'
+  ...
+# Subtest: the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+ok 4 - the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+  ---
+  duration_ms: 3.633801
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 928.2466
+EXIT 0

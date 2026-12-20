@@ -1,6 +1,9 @@
 # ENG-FALLFRAME: the falls' slow frames
 
-NEXT STEP: (filled in at the stop)
+FINAL HEAD: 5298df281 (code: bcbb493bb, c7038f59f, f3cb259a7, 5298df281; every one lifts clean onto afe3ef320).
+NEXT STEP (the lead's ruling needed first): the within-run uncut A/B at 4-5's fall foot reads largest 2 / 3 under the bodies' 'low'
+smoothing (base 1): accept it for 'low' bodies, drop job 2 (b), or rework the faded-column cut (see the FINAL BAR table). NOT RUN in
+this lane (dropped from the lead's 8:31 PM final bar): the lock 102/102 and castBots 4-1..4-6; spireprof p95 frame bar (3 reps a shape).
 
 Lane ENG-FALLFRAME (Opus 5.5 high), branch t-eng-fallframe, base t-eng-47draw 2ab0aaccd. Brief:
 reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupmq). GO on job (1) 7:42 PM (the lead).
@@ -44,9 +47,10 @@ reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupm
 | PERF_COST 4-5 fall foot, base 2ab0aaccd -> head | upright frame `39.30` -> `22.50` ms (bodies 9.90 -> 1.70, nets 8.40 -> ~0); sideways `40.40` -> `26.30` (bodies 8.90 -> 1.60, nets 10.80 -> ~0) | logs/final-cost-4-5-{base,head}-read.txt |
 | PERF_COST 4-9 foot (1100:2400) | upright `27.60` -> `18.30` (bodies 7.40 -> 3.30); sideways `14.10` -> `12.20` (3.10 -> 1.90) | logs/cost-4-9-head-read.txt (base), logs/final-cost-4-9-head-5298df281-read.txt |
 | PERF_COST 4-9 far face (7500:1860) | upright `29.60` -> `22.60` (bodies 6.80 -> 2.60); sideways `13.60` -> `11.40` (3.20 -> 1.50) | same |
+| memory sweep along 4-5, final head (22 spots, the exit last) | upright most `11.30 MiB` (the fall foot), end `0.55 MiB`; sideways most `9.65 MiB`, end `3.33 MiB`; largest bake `1048576` (one tile). Base: 5.48 MiB largest, 9.18 MiB at the fall foot, 31.75 MiB by the end | logs/memsweep-final-5298df281.txt |
 | stage start, 4-5 (firstframes.cjs, rAF gaps after live, 2 runs) | largest gap upright base 50 / head 50, sideways base 50 / head 67; over 100: 0 every run (bar 120) | logs/stagestart-firstframes.txt (head tree switched f3cb259a7 -> 5298df281 during it) |
 | stills, base beside head | stills/final/4-5-fallfoot-{port,land}-base-2ab0aaccd-vs-head-5298df281.png, stills/final/4-9-foot-{port,land}-base-vs-head-5298df281.png | |
-| ENG-47DRAW's within-run uncut A/B at 4-5's fall foot | base `largest 1` both shapes; head `largest 2` upright, `largest 3` sideways (1479 / 1117 channel values). FOUND: under smoothing 'low' the fall bodies' column cut (ENG-FALLDRAW fadedCols) no longer draws exactly as the whole picture at the cut edge; more clear columns kept (2: `largest 1` sideways, `2` upright) only move the edge. Invisible; OVER the A/B's bar of 1: the lead's ruling | logs/final-cost-4-5-head.txt, logs/try-fadedcols-*.txt |
+| ENG-47DRAW's within-run uncut A/B at 4-5's fall foot | base `largest 1` both shapes; head `largest 2` upright, `largest 3` sideways (1479 / 1117 channel values). FOUND: under smoothing 'low' the fall bodies' column cut (ENG-FALLDRAW fadedCols) no longer draws exactly as the whole picture at the cut edge; more clear columns kept (2: `largest 1` sideways, `2` upright) only move the edge. Invisible; OVER the A/B's bar of 1: the lead's ruling | logs/final-cost-4-5-head.txt, logs/try-fadedcols-2.txt (2 kept: 1 / 2), logs/try-fadedcols-3.txt (3 kept: 3 / 2) |
 
 ### The measurements behind the ruling
 Both variants are patches in logs/ (job2a-prescaled.patch.txt, job2b-low.patch.txt). 4-9 measured in a SCRATCH merge of t-direct-49
@@ -60,3 +64,17 @@ Both variants are patches in logs/ (job2a-prescaled.patch.txt, job2b-low.patch.t
 (a)'s pictures held at the fall foot: `"bytes":9817072,"pictures":8` upright, `6516144` sideways. Look: largest difference to now 16/255
 (4-5 foot) and 29/255 (4-9 sideways, the water's scroll phase rounded to whole pixels); (b) 15/255 and 8/255. Stills: stills/bodies-*,
 stills/4-9/, stills/4-9-foot-port-falls-crop-head-a-b.png.
+
+## Found, not mine
+- release-0.10.16 froze at afe3ef320 without this work (the lead, 8:31 PM).
+- Cross-run stills are not comparable pixel for pixel here even off any change (the fronds sway, the backdrop): use within-run A/Bs.
+- t-direct-49 merged onto t-eng-47draw: 17 small conflicts (both lines added levels), and the merge drops w4Nests.ts / w4LongDrop.ts
+  (a rename seen as delete): anyone merging these lines must restore both.
+
+## Learned
+- Bake at the device's scale in tiles, never whole: a whole net at k 1.8 was 18 MiB; the ring baked ahead looked cheap and held 29.7 MiB.
+  Sweep the memory along the whole stage, not at one spot: both leaks showed only away from the spot.
+- Read the message queue before every long run: the lead's 7:49 PM ask sat unread for 36 minutes.
+
+## Hours and cost
+Session created 7:33 PM ET; stopped as stated at the end. Model Opus 5.5, effort high (get_session). Cost: not shown by get_session.
