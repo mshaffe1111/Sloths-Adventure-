@@ -1,0 +1,43 @@
+ENG-47FIX: FOUR ENGINE FAULTS THAT HOLD 4-7 BACK. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it,
+pasted. Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every run longer than 5
+minutes. PUSH every piece of evidence you quote before you quote it. EVERY COMMIT MESSAGE CARRIES [skip ci].
+
+WHY: 4-7 (Off the Edge) is built and its bar is met (DIRECT-47B, t-direct-47, code edbc43824: castBots every tier 40/40, darkBots alone
+42/42, page traces pass). Its stills showed four faults that are the ENGINE's, not the level's (reference/qa-reports/DIRECT-47B/REPORT.md
+on t-direct-47, "Stills", items 1-4). 4-7 does not ship to Matt with them. Rule 3: the level is never patched; every fix is general code.
+
+BASE: t-direct-47 at edbc43824 (fetch it; later commits there are report-only). BRANCH t-eng-47fix. Engine files and their tests only;
+no level data, no stage id in engine code.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On
+t-direct-47: the DIRECT-47B REPORT's "Stills" section and its stills (reference/qa-reports/DIRECT-47B/stills-c2e375047/SHEET-*.jpg).
+
+JOB 1, THE CLIMB-DOWN LESSON FIRES WHERE NO WAY DOWN IS. "Slide your thumb down to climb down." (lessons.ts; vinePair.ts wayDownTrunk)
+counts ANY vine whose top meets a floor as a way down. Every 4-7 vine is a one-way climb up; the lesson fires at the first vine top he
+stands on while Dot is free (8b's top upright; the LAST floor sideways, where it stays up at the shrine and through the sail: Matt's
+"the last lip: Dot says nothing"). Make the rule true: a vine is a way down only where climbing down it takes him somewhere he can
+stand and go on from (find how the engine already knows a vine's foot and what is under it; name the rule you use). Then a table: every
+stage where the lesson fires on the base, x and where it fires on your head. A stage that LOSES the lesson where a real way down exists
+is a fail; a stage that keeps a false one is a fail.
+JOB 2, THE GOAL LESSON STAYS UP AT THE SHRINE. "Reach the shrine to finish the stage." (the engine's goal lesson, fresh save) is up at
+the shrine and in the sail, both shapes. It comes down, and is never queued, once he is at the shrine (its reach) or past it.
+JOB 3, THE CLEAR CARD'S TIME IS WRONG. 4-7 runs of 145.8 s (upright) and 146.5 s (sideways) game time, no rescues, showed 2:17 and 1:54.
+Both are wrong (146 s is 2:26). Trace engine.ts:4268 (cheerAt or gameTime - exitHeld) and whatever feeds the card. Find the cause; the
+card shows the run's own game time, the same rule in both shapes. Say which other stages it touched (every stage with a sail or a held
+exit) and prove two of them.
+JOB 4, WAY.4-7 COMES BACK ONCE. The wayside card way.4-7 comes back once later (x 34,526 upright, 31,576 sideways). FIRST check whether
+CARDLIFE job 4 (5a1648f77, frozen for DIRECT-49B) already fixes it: cherry-pick it onto a scratch of your base and run the trace. If it
+does, say so with the trace and write no new code for it (the lead rules on lifting it). If not, fix the comeback: a wayside card said
+and dropped is never said again in the stage.
+
+BAR: (a) a toy for each job, RED on edbc43824 and GREEN on your head. (b) The 4-7 page trace (fresh save, adult Normal upright and kid
+Easy sideways, as DIRECT-47B ran them): no climb-down lesson at a one-way vine, no goal lesson at the shrine or in the sail, way.4-7
+said once, the clear card's time equal to the trace's game time (+-1 s) in both. (c) Stills, both shapes, base beside head: the last floor,
+the shrine, the sail, the clear card. The lead looks at every still. (d) Job 1's table, all stages. (e) Unchanged elsewhere: castBots
+4-7 every tier, seeds as DIRECT-47B ran them, times beside its log; the lock vs edbc43824 (nothing in level data moves); playerText,
+dotGuide, cardLife and lessons tests whole; tsc; every test file you touched, whole.
+ORDER: jobs 3, 1, 2, 4 (checkpoint to me after job 3's cause is found, and again with the toys and stills before the long runs), then
+the bar. CLOCK: budget 2 h from your GO, hard stop 2 h 45. REPORT at reference/qa-reports/ENG-47FIX/REPORT.md, its top the state and the
+exact next step. Frame numbers are a software renderer's; say so. Commits end with the two trailer lines your session's system reminder
+gives; no model names elsewhere.
