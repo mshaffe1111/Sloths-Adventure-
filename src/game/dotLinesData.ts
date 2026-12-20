@@ -361,6 +361,8 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.4-4.knotSeed", "4-4", "stage hint", "info", "Another vine tied up in the trees... what is it for?", "Another vine tied up in the trees... what is it for?", null, null, "tied vine"],
   ["hint.4-4.rocks", "4-4", "stage hint", "info", "Rocks fall on the next landing! Hang on until the shadow comes and the rock falls, then let go", null, null, null, "rock shadow on the landing"],
   ["hint.4-4.wind", "4-4", "stage hint", "info", "The wind blows across the gorges here. Listen for the chimes", "Wind crosses the gorges here. Listen for the chimes.", null, null, "chimes"],
+  // (any slit, ENG-SLITCUE: he hangs still on a slit's net in the wrong place; said by w4Play.ts, again at most every 12 s: the lead's words, 12-20)
+  ["w4.slit.where", "", "guide", "help", "Not there! Hang still here, by the tear.", "Not there! Hang still here, by the tear.", null, null, "the tear"],
   ["w4.knot", "4-4", "guide", "info", "That vine is tied up too high! Stand still on the glowing spot beside it, and I'll fly up and untie it. It takes me about three seconds", "Tied too high for you!", null, null, "glowing spot"],
   ["float.hide.cliffs", "4-5", "float", "info", "HIDE! WATER OR BUSH", "HIDE! WATER OR BUSH", null, null, null],
   ["hint.4-5.fall", "4-5", "stage hint", "info", "Stand behind a waterfall. She cannot see you through the water", "She can't see through a waterfall.", null, null, "waterfall"],

@@ -15,7 +15,8 @@
  */
 import { ROCK, rockAt, type RockDrop } from './rockfall.ts';
 import { zoneState, type Zone } from './zones.ts';
-import { knotSpotX, type DotKnot } from './w4Kit.ts';
+import { KNOT_MARK_FADE, knotSpotX, type DotKnot } from './w4Kit.ts';
+import { DOT_LINES } from './dotLinesData.ts';
 
 /** the box her trip crosses (from beside his head, or her `from`, to the knot), with room for her wings */
 export function tripBox(k: DotKnot): { x0: number; x1: number; y0: number; y1: number } {
@@ -103,13 +104,59 @@ export function slitOpen(st: SlitState, T: SlitTimes = SLIT, since = 0): number 
   return Math.max(0, 1 - since / 0.5);
 }
 
-/** where Dot is while she slips through (null when she is not at it): from by his head, into the slit, and out of sight beyond it */
-export function dotAtSlit(s: Slit, st: SlitState, t: number, T: SlitTimes = SLIT): { x: number; y: number; alpha: number } | null {
+/**
+ * SHOWING AND SAYING THE PLACE (ENG-SLITCUE; Matt 12-19 on 4-5: "There is nothing to signal dot to drop the additional netting"): a shut
+ * slit shows the knot spot's own glowing mark at its hold place (w4Play.ts drawSpotMark, the mark a knot's spot has), fading once she is
+ * through (slitMark); while he is on its net (or hangs by its far knot) Dot waits at the tear's near edge, facing him (dotAtSlit `waiting`);
+ * and hanging still there anywhere but the place for `stuck` seconds, she says where (SLIT_WHERE), again at most every `again` seconds.
+ * `far`: how near (px) his hands come to a far knot that only a slit frees to count as hanging by it ("hang still by the bundle")
+ */
+export const SLIT_CUE = { stuck: 2, again: 12, far: 200, edge: 40, glide: 0.3 } as const;
+
+/** how bright a slit's mark at its hold place is (0 = gone): lit while it is shut or she is in it, fading once she is through (as a
+ *  freed knot's mark does, w4Kit.ts KNOT_MARK_FADE) */
+export function slitMark(st: SlitState, sinceDone: number): number {
+  if (st.phase === 'done') return Math.max(0, 1 - sinceDone / KNOT_MARK_FADE);
+  return 1;
+}
+
+/** where Dot waits for him at a shut slit: at the tear's near edge (his side), at its middle's height */
+export const slitWaitAt = (s: Pick<Slit, 'x' | 'y' | 'side'>): { x: number; y: number } => ({ x: s.x + s.side * SLIT_CUE.edge, y: s.y - 10 });
+
+/** is he hanging by a far knot (his hands within SLIT_CUE.far of it)? */
+export const byFarKnot = (k: { x: number; y: number }, px: number, feetY: number, hands: number): boolean =>
+  Math.abs(px - k.x) <= SLIT_CUE.far && Math.abs(feetY - hands - k.y) <= SLIT_CUE.far;
+
+/** the row of Dot's line when he hangs still in the wrong place (dotLinesData.ts: a change is a text edit in that one row) */
+export const SLIT_WHERE_ID = 'w4.slit.where';
+export const SLIT_WHERE: string = DOT_LINES.find((q) => q[0] === SLIT_WHERE_ID)?.[5] ?? '';
+
+export interface SlitCue {
+  /** seconds he has hung still in the wrong place */
+  t: number;
+  /** the clock when she last said where (-Infinity: not yet) */
+  at: number;
+}
+export const newSlitCue = (): SlitCue => ({ t: 0, at: -Infinity });
+
+/** one frame: `stuck` = he hangs still on the slit's net (or by its far knot), not in its place, while it is shut. `say`: she says it now */
+export function stepSlitCue(c: SlitCue, stuck: boolean, dt: number, clock: number): SlitCue & { say: boolean } {
+  const t = stuck ? c.t + dt : 0;
+  const say = stuck && t >= SLIT_CUE.stuck && clock - c.at >= SLIT_CUE.again;
+  return { t, at: say ? clock : c.at, say };
+}
+
+/** where Dot is while she slips through (null when she is not at it): from by his head, into the slit, and out of sight beyond it.
+ *  `waiting`: he is on its net (or by its far knot) and it is shut: she waits at its near edge for him (slitWaitAt), facing him */
+export function dotAtSlit(s: Slit, st: SlitState, t: number, T: SlitTimes = SLIT, waiting = false): { x: number; y: number; alpha: number; face?: -1 | 1 } | null {
   // (in the slit's open middle, away from his side, never behind his head: the lead 12-15; w4Play.ts draws her in front of him)
   if (st.phase === 'shut') {
-    if (st.t <= 0) return null;
-    // she waits in the slit's middle while he opens it
-    return { x: s.x, y: s.y - 10 + Math.sin(t * 6) * 3, alpha: 1 };
+    const w = slitWaitAt(s);
+    const bob = Math.sin(t * 6) * 3;
+    if (st.t <= 0) return waiting ? { x: w.x, y: w.y + bob, alpha: 1, face: s.side } : null;
+    // she waits in the slit's middle while he opens it (gliding in from its near edge when she was waiting there)
+    const u = waiting ? Math.min(1, st.t / SLIT_CUE.glide) : 1;
+    return { x: w.x + (s.x - w.x) * u, y: s.y - 10 + bob, alpha: 1 };
   }
   if (st.phase !== 'through') return null;
   const u = Math.min(1, st.t / T.through);
