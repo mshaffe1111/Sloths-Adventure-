@@ -126,3 +126,22 @@ test('R-165.207: maxDropReach, read from the tables, equals the old one that sim
     }
   }
 });
+
+// ENG-AIRFAST: heights past the table's range are filled in one pass per flight too (physics.ts fillFar), not flown one at a time
+test('ENG-AIRFAST: heights past the table\'s range equal the old simulation (every table, both ticks; one table densely)', () => {
+  for (const k of [...ONE_ONE, ...OTHERS]) for (const dt of SIM_DTS) {
+    check(k, dt, span(-24000, -8194, 258));
+    check(k, dt, span(8194, 12000, 950));
+    check(k, dt, [-8193, -8193.1, -8194.9, -60000, 60000]);
+  }
+  for (const dt of SIM_DTS) check(ONE_ONE[1], dt, span(-12400, -12000, 2));
+});
+
+test('ENG-AIRFAST: asking 3,900 heights past the table flies one table\'s flights once, not a flight set per height', () => {
+  const k = { v0: PHYS.jumpV + 1, vx: PHYS.maxRun, dbl: true, dt: SIM_DTS[0] };
+  const before = reachFramesFlown();
+  for (let dy = -8194; dy >= -16000; dy -= 2) flightReach(dy, k);
+  const flown = reachFramesFlown() - before;
+  // (36 tries x 600 frames: the whole far fill; one height at a time flew up to that per height)
+  assert.ok(flown <= 36 * 600, `asking 3,900 heights past the table flew ${flown} air frames (ceiling ${36 * 600})`);
+});
