@@ -83,4 +83,4 @@ lip-crop-8-4.jpg. The light band, the y 1200 jog line, the end box and the hairl
 - Measure a seam against the art's own whole lay, never against zero: slanted cracks move a row-to-row match even inside a tile.
 - A "box" on the ground may be another piece's paint: skip one picture in drawImage and look before calling it the art.
 
-Hours and cost: 4:53 PM to ~6:45 PM ET, about 1 h 50 m (GO 5:07 PM: ~1 h 38 m) (session created 4:52 PM, get_session); cost not shown by get_session.
+Hours and cost: 4:53 PM to 6:36 PM ET, about 1 h 43 m (from GO at 5:07 PM: 1 h 29 m) (session created 4:52 PM, get_session); cost not shown by get_session.
