@@ -1,0 +1,13 @@
+# 4-3-kid-easy-sideways-loff-base on 60e9d8e5a clean 12:31 PM
+{"stage":"4-3","bot":"kid","setting":"easy","orient":"sideways","wall":199,"end":"shrine","g":184.6,"x":20668,"exitX":20700,"lost":[],"hits":0,"rescues":3,"rescueWhy":[{"t":91.2,"x":12933,"y":560,"stuck":"{\"x\":12805,\"y\":560,\"t\":71.2,\"dur\":20,\"what\":\"the way on is 260 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":111.2,"x":12998,"y":820,"stuck":"{\"x\":12998,\"y\":820,\"t\":91.2,\"dur\":20,\"what\":\"a still spot (frond)\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":132.9,"x":13393,"y":1120,"stuck":"{\"x\":13913,\"y\":820,\"t\":132.9,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Easy NEW MEDALS Not a scratch! TIME 3:05 SCORE 5,150 BEST New! PETALS 29/33 FOES 0 HITS 0 Meeca's trail: Behind the Fa"}
+  SAID 2.6s x687: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.5s x2067: DotWhen the chimes ring, a gust is coming. Hold tight!Skip tips
+  SAID 11.1s x2223: Dot+1When the chimes ring, a gust is coming. Hold tight!Skip tips
+  SAID 17.2s x3758: DotWhen the chimes ring, a gust is coming. Hold tight!Skip tips
+  SAID 47.9s x7494: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 65.7s x11044: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 157.6s x15629: DotDon't look at my tail. Molting season. A real season.
+  SAID 181.9s x20632: DotA Heartbloom! And it's sitting right on the shrine door.
+EXIT 0

@@ -50,7 +50,7 @@ import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
 import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
 import { NET_CAUGHT_TOY, netCaughtToyLayout } from './direct/netCaughtHarness.ts';
 import { NET_FAR_TOY, netFarToyLayout } from './direct/netFarHarness.ts';
-import { LOOKOUT_TOY, lookoutToyLayout, lookoutToyW4 } from './direct/lookoutHarness.ts';
+import { VEILED_LOOKOUT_TOY, veiledLookoutToyLayout, veiledLookoutToyW4 } from './direct/veiledLookoutHarness.ts';
 import type { W4Extras } from './w4Play.ts';
 import { NET_SLIT_TOY, netSlitToyLayout } from './direct/netSlitHarness.ts';
 import { NET_TIME_TOY, netTimeToyLayout } from './direct/netTimeHarness.ts';
@@ -64,6 +64,13 @@ import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
 import { BROKEN_TOY, brokenToyLayout, HUNG_TOY, hungToyLayout, HORN_LINE_TOY, hornLineToyLayout, LINES_TOY, linesToyLayout, STORM_TOY, stormToyLayout } from './direct/linesHarness.ts';
 import { FALLS_TOY, fallsToyLayout, fallsToyW4 } from './direct/fallsHarness.ts';
 import { KNOT_TOY, knotToyLayout, knotToyW4 } from './direct/knotToyHarness.ts';
+import { GUARD_TOY, guardToyLayout } from './direct/guardHarness.ts';
+import { LOOKOUT_TOY, lookoutToyLayout } from './direct/lookoutHarness.ts';
+import { TWO_TOY, twoToyLayout } from './direct/twoHarness.ts';
+import { NOTCH_TOY, notchToyLayout } from './direct/notchHarness.ts';
+import { VIEW_TOY, viewToyLayout } from './direct/viewHarness.ts';
+import { HORN_LOOK_TOY, hornLookToyLayout } from './direct/hornLookHarness.ts';
+import { GATE_TOY, gateToyLayout } from './direct/gateHarness.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
 import type { RoomSpec } from './puzzleKit.ts';
@@ -305,7 +312,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   netCaught: { id: NET_CAUGHT_TOY, layout: netCaughtToyLayout, from: '4-1', cfg: { asides: false } },
   netFar: { id: NET_FAR_TOY, layout: netFarToyLayout, from: '4-1', cfg: { asides: false } },
   // (the veiled lookout, ENG-45A job 4: its own World 4 extras, no direct row lays a capuchin or a veil)
-  lookout: { id: LOOKOUT_TOY, layout: lookoutToyLayout, w4Extras: lookoutToyW4, from: '4-1', cfg: { asides: false } },
+  veiledLookout: { id: VEILED_LOOKOUT_TOY, layout: veiledLookoutToyLayout, w4Extras: veiledLookoutToyW4, from: '4-1', cfg: { asides: false } },
   netSlit: { id: NET_SLIT_TOY, layout: netSlitToyLayout, from: '4-1', cfg: { asides: false } },
   netTime: { id: NET_TIME_TOY, layout: netTimeToyLayout, from: '4-1', cfg: { asides: false } },
   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
@@ -332,6 +339,14 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   storm: { id: STORM_TOY, layout: (s) => stormToyLayout(s), from: '4-1', cfg: { asides: false } },
   broken: { id: BROKEN_TOY, layout: brokenToyLayout, from: '4-1', cfg: { asides: false } },
   hung: { id: HUNG_TOY, layout: hungToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-8's toys, ENG-48A: on 4-1's config too)
+  lookout: { id: LOOKOUT_TOY, layout: lookoutToyLayout, from: '4-1', cfg: { asides: false } },
+  guard: { id: GUARD_TOY, layout: (s) => guardToyLayout(s), from: '4-1', cfg: { asides: false } },
+  two: { id: TWO_TOY, layout: twoToyLayout, from: '4-1', cfg: { asides: false } },
+  notches: { id: NOTCH_TOY, layout: notchToyLayout, from: '4-1', cfg: { asides: false } },
+  view: { id: VIEW_TOY, layout: viewToyLayout, from: '4-1', cfg: { asides: false } },
+  hornlook: { id: HORN_LOOK_TOY, layout: hornLookToyLayout, from: '4-1', cfg: { asides: false } },
+  winchgate: { id: GATE_TOY, layout: gateToyLayout, from: '4-1', cfg: { asides: false } },
   // (the old 4-1 builder's knot pulley lift room, held on a toy for the first-timer bot's rule, ENG-W4 1d)
   lift: { id: LIFT_TOY, layout: liftToyLayout, rooms: liftToyRooms, from: '4-1', cfg: { asides: false } },
   // (the frond, held on a toy for its runtime test now that 4-1 is a direct level with none, ENG-43A job 2)

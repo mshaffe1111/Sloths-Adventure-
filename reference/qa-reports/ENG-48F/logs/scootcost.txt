@@ -1,0 +1,2 @@
+# scootcost reps 40: plain 400 frames median 0.019 ms; blow (send-back starts) 40 median 0.034 ms; scoot 280 frames median 0.019 ms
+EXIT 0

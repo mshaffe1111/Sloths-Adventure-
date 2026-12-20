@@ -1,0 +1,6 @@
+# twoRow.test.ts on B da6d54f1d + the test and toy only, 8:15 PM
+not ok 1 - Normal lays a guard and a gatekeeper on one floor, the tree between them; Easy lays the gatekeeper only; the level check passes both
+not ok 2 - played in the floor's order: the gust knocks the guard, he passes it, knocks the fruit down outside the lookout's watch, and slips up the stair while it eats (both settings)
+# pass 0
+# fail 2
+EXIT 1

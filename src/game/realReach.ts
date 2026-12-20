@@ -12,6 +12,10 @@
  *      World 4's pieces are worked the way the stage teaches them: standing still under a knot (Dot frees the vine) and on a frond's spot
  *      (the bridge unrolls) once those spots are reached; a boulder is pushed into its channel (the fall dries) only once everything that
  *      can be reached without it has been, so a pool's log is ridden before its fall is stopped.
+ *      The General's capuchins (capuchin.ts, 4-8) the way the stage teaches them (REACH_KEEP): a collared gatekeeper met on a walk is got
+ *      past only by knocking its fruit down from beside its tree, outside its watch, and walking on while it eats; on a horn lookout's
+ *      floor he waits in cover (a veil, or outside its stretch) and walks to the next only while it is turned away for long enough; a
+ *      guard he pushes on into until a gust knocks it over (the walk's wait). Only the engine letting him by counts.
  *   3. Every collectible still lying there is tried from the places near it: touched for a flower, a heart or a seed, punched open for a
  *      nest's netting, crouched beside for a keepsake in a fern. Only the engine saying it was picked up counts.
  *   4. From every place reached, the way on to the shrine is looked for (a move that leads somewhere already known to lead there); a
@@ -36,6 +40,9 @@ import type { Slit } from './w4Net.ts';
 import { CAUGHT, caughtAt, knotSpotX, type DotKnot } from './w4Kit.ts';
 import { skipPieces } from './pieces/index.ts';
 import type { StagePiece } from './stagePiece.types.ts';
+import { awayLeft, CAP, type Capuchin, type CapState } from './capuchin.ts';
+import type { Waterfall } from './waterfalls.ts';
+import type { FruitTree } from './w4Play.ts';
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
 /** where a move can start: a stretch of a platform, a trunk, a rope, a liana (as caught), a mushroom (where he bounced), a net (the part of
@@ -159,6 +166,23 @@ const MOSS_FRAMES = 900;
 const STAND_MIN = 24;
 
 interface Updraft { x0: number; x1: number; top: number; bottom: number }
+
+/**
+ * The capuchin skills (header, point 2), on unless planted off (w4KeepReach.test.ts plants each off: RED):
+ *   fruit  a collared gatekeeper (a lookout with a stair) stops his walk: from beside its fruit tree, outside its watch, on ground this
+ *          walk has covered, he punches the fruit down, stands still till it has gone to eat, then walks on past it.
+ *   hide   on a horn lookout's floor he leaves cover (a veil, or outside its stretch) only while it is turned away long enough to reach the
+ *          next cover at his run, and keeps going once he has set off (its bristle, and any grace, are the engine's).
+ */
+export const REACH_KEEP = { fruit: true, hide: true };
+/**
+ * castBots' numbers (tools/inspect/firsttimer.ts KEEP_BOT and keeperPlan, one source in spirit; that file is a tool and the engine does
+ * not import it): `side` px beside the tree's fruit his blow lands on it (the engine: his fist 40 ahead and 40 up, within 70 of it);
+ * `before` px short of a horn stretch is its business; `spare` s on top of the run to the next cover. `fruitWait` s at most for a fruit
+ * eaten earlier to grow back (w4Play's FRUIT_BACK is 9), `eatWait` s at most for the lookout to reach it and start eating, `hold` s at
+ * most waiting in cover on one walk
+ */
+const KEEP_REACH = { side: 45, before: 160, spare: 0.4, fruitWait: 12, eatWait: 5, hold: 60 } as const;
 
 export class RealReach {
   readonly sim: RealPlay;
@@ -379,8 +403,12 @@ export class RealReach {
       let last = x;
       let still = 0;
       let waited = false;
-      for (let f = 0; f < 2400; f++) {
-        sim.frame(dir < 0 ? { left: true } : { right: true });
+      let held = 0;
+      for (let f = 0; f < 2400 + held; f++) {
+        // (on a horn lookout's floor: he waits in cover until it has turned away for long enough to reach the next)
+        const hold = held < KEEP_REACH.hold / DT && this.hornHold(dir);
+        if (hold) held++;
+        sim.frame(hold ? {} : dir < 0 ? { left: true } : { right: true });
         this.frames++;
         const p = sim.p;
         // (walked off the floor onto the moss at a run's ground end: the moss is the slide's, not this floor's stretch (viaMoss rides it).
@@ -392,8 +420,19 @@ export class RealReach {
           if (p.grounded && !sim.died && sim.standingOn !== pl.id) this.pending.push({ id: sim.standingOn, x: p.x, fromId: pl.id, fromX: x });
           break;
         }
+        if (hold) {
+          still = 0;
+          last = p.x;
+          continue;
+        }
         if (Math.abs(p.x - last) < 0.3) {
           if (++still >= 10) {
+            // stopped by a collared gatekeeper: its fruit knocked down from ground walked this walk, then on while it eats
+            if (this.freeKeeper(dir, dir < 0 ? p.x : Math.min(x, ends[0] ?? x), dir < 0 ? x : p.x)) {
+              still = 0;
+              last = sim.p.x;
+              continue;
+            }
             // stopped: a wall, or something that holds him a while (a guard, the eaglets): wait for it once, then try again
             if (waited) break;
             waited = true;
@@ -413,6 +452,93 @@ export class RealReach {
     known.push(s);
     this.stretches.set(pl.id, known);
     return s;
+  }
+
+  /** the World 4 capuchins in play (w4Play.ts): their rows, their states, the fruit trees and their fruit (null: none) */
+  private caps(): { ms: Capuchin[]; ss: CapState[]; trees: FruitTree[]; fruit: Array<{ state: string }> } | null {
+    const w4 = this.sim.w4 as unknown as { w4: { monkeys?: Capuchin[]; fruit?: FruitTree[] }; monkeys: CapState[]; fruit: Array<{ state: string }> } | null;
+    if (!w4?.w4.monkeys?.length) return null;
+    return { ms: w4.w4.monkeys, ss: w4.monkeys, trees: w4.w4.fruit ?? [], fruit: w4.fruit };
+  }
+
+  /** a horn lookout's veils: the falls with a veil over its stretch, on its floor (w4Play.ts hornVeils) */
+  private hornVeils(m: Capuchin): Waterfall[] {
+    const falls: Waterfall[] = this.sim.w4?.w4?.falls ?? [];
+    return falls.filter((w) => w.veil && w.x + w.width > (m.x0 ?? 0) && w.x < (m.x1 ?? 0) && Math.abs(w.bottom - m.horn!.ground) < 2);
+  }
+
+  /**
+   * REACH_KEEP.fruit: a collared gatekeeper (a lookout with a stair) on his floor stops his walk `dir`. From beside its fruit tree, outside
+   * its watch, on ground this walk has covered (lo..hi), he waits for the fruit if it was eaten, turns to it, punches it down and stands
+   * still till the lookout has gone to eat it. True: it is eating, and he walks on from beside the tree
+   */
+  private freeKeeper(dir: -1 | 1, lo: number, hi: number): boolean {
+    if (!REACH_KEEP.fruit) return false;
+    const c = this.caps();
+    if (!c) return false;
+    const sim = this.sim;
+    const p = sim.p;
+    const busy = (k: number) => c.ss[k].mode === 'eat' || c.ss[k].mode === 'lured';
+    const i = c.ms.findIndex((m, k) => m.job === 'lookout' && m.stair !== undefined && Math.abs(m.y - p.y) < 30 && (c.ss[k].x - p.x) * dir > 0 && Math.abs(c.ss[k].x - p.x) < 40 && !busy(k));
+    if (i < 0) return false;
+    const m = c.ms[i];
+    const tree = c.trees.findIndex((f) => Math.abs(f.ground - m.y) < 1 && Math.abs(f.x - m.x) < CAP.lure);
+    if (tree < 0) return false;
+    const f = c.trees[tree];
+    const outside = (x: number) => x < (m.x0 ?? m.x) || x > (m.x1 ?? m.x);
+    const stand = [f.x - KEEP_REACH.side, f.x + KEEP_REACH.side].filter((x) => outside(x) && x >= lo - 2 && x <= hi + 2).sort((u, v) => Math.abs(u - p.x) - Math.abs(v - p.x))[0];
+    if (stand === undefined) {
+      this.notes.push(`keeper ${i}: no ground walked beside its tree outside its watch`);
+      return false;
+    }
+    const face: -1 | 1 = f.x >= stand ? 1 : -1;
+    sim.stand(stand, p.y);
+    const wait = (s: number, until: () => boolean) => {
+      for (let w = 0; w < s / DT && !until(); w++) {
+        sim.frame();
+        this.frames++;
+      }
+      return until();
+    };
+    if (!wait(KEEP_REACH.fruitWait, () => c.fruit[tree].state === 'hang')) return false;
+    if (p.facing !== face) {
+      sim.frame(face > 0 ? { right: true } : { left: true });
+      this.frames++;
+    }
+    for (let k = 0; k < 4 && c.fruit[tree].state === 'hang'; k++) {
+      sim.frame({ punch: true });
+      for (let w = 0; w < 14; w++) sim.frame();
+      this.frames += 15;
+    }
+    const ok = c.fruit[tree].state !== 'hang' && wait(KEEP_REACH.eatWait, () => c.ss[i].mode === 'eat');
+    this.notes.push(`keeper ${i}: ${ok ? 'its fruit knocked down from' : 'knocking its fruit down did not take it off its stair, from'} x ${Math.round(stand)}`);
+    return ok;
+  }
+
+  /**
+   * REACH_KEEP.hide: on a horn lookout's floor, walking `dir`: true when he should stand still this frame (in cover, and it is not turned
+   * away for long enough to reach the next cover at his run). Out in the open he keeps going: he set off for the next cover
+   */
+  private hornHold(dir: -1 | 1): boolean {
+    if (!REACH_KEEP.hide) return false;
+    const c = this.caps();
+    if (!c) return false;
+    const sim = this.sim;
+    const p = sim.p;
+    for (let k = 0; k < c.ms.length; k++) {
+      const m = c.ms[k], st = c.ss[k];
+      if (!m.horn || st.fumbled || Math.abs(m.horn.ground - p.y) > 30) continue;
+      const x0 = m.x0 ?? m.x, x1 = m.x1 ?? m.x;
+      if (dir > 0 ? p.x < x0 - KEEP_REACH.before || p.x > x1 : p.x > x1 + KEEP_REACH.before || p.x < x0) continue;
+      const veils = this.hornVeils(m);
+      const inCover = p.x < x0 || p.x > x1 || !!sim.w4?.behindFall(p.x, p.y);
+      if (!inCover) return false;
+      const ahead = veils.filter((w) => (dir > 0 ? w.x > p.x : w.x + w.width < p.x)).sort((a, b) => (a.x - b.x) * dir)[0];
+      const nextAt = ahead ? (dir > 0 ? ahead.x + 12 : ahead.x + ahead.width - 12) : dir > 0 ? x1 + 20 : x0 - 20;
+      const need = Math.abs(nextAt - p.x) / PHYS.maxRun + KEEP_REACH.spare;
+      return awayLeft(m, sim.t, st) < need;
+    }
+    return false;
   }
 
   private standAnchor(pl: Platform, x: number): Anchor {

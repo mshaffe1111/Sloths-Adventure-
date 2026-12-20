@@ -439,7 +439,8 @@ export const DOT_HINTS: Record<string, string> = {
   w3_snail: 'Footprints in a Circle? Some of those prints are very slow.',
   w4_note: 'Not in a Hurry. Wait by the rolled leaf. Pink bells!',
   w4_keepsake: 'First Glide. Ride the spray up, leaf open. Way up!',
-  w4_book: 'Nests on the Cliff hide more than eggs. Peek everywhere.',
+  // (4-8 Her Cliff, Floor by Floor: the lead's words 12-17 4:46 PM)
+  w4_book: 'Her cliff hides more than lookouts. Peek in the ferns.',
   w4_pocket: 'Above the Mist. I dropped it flying, it could be anywhere!',
   w4_snail: "Early in The Aerie. He can't have got far.",
   w5_note: "A mossy stump, right after the soft chairs. Don't sit!",

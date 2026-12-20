@@ -285,6 +285,11 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-7.roads", "4-7", "stage hint", "info", "Jump at the edge for the high road!", "Jump at the edge for the high road!", null, null, "the high road"],
   ["say.4-7.rock", "4-7", "stage hint", "info", "A shadow means a rock. Jump it!", "A shadow means a rock. Jump it!", null, null, "the falling rocks"],
   ["say.4-7.warm", "4-7", "stage hint", "info", "Warm air off the falls! Open your leaf and ride it up.", "Warm air off the falls! Open your leaf and ride it up.", null, null, "warm air"],
+  // (4-8's own lines, said where direct/level48.ts lays them (LINE_IDS_48): the lead's words, 12-17 (DIRECT-48's brief); the first
+  //  collar's teach and the ending at the top; the rocks' teach, the lead's 12-17 4:46 PM)
+  ["say.4-8.rocks", "4-8", "stage hint", "info", "Rocks again! Wait under the ledge till they fall.", "Rocks again! Wait under the ledge till they fall.", null, null, "rock shadow"],
+  ["say.4-8.collar", "4-8", "stage hint", "info", "That collar. That's his.", "That collar. That's his.", null, null, "the General's collar"],
+  ["say.4-8.spire", "4-8", "stage hint", "story", "Her spire. That's where we're going, isn't it?", "Her spire. That's where we're going, isn't it?", null, null, null],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
@@ -367,7 +372,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.4-5.hunting", "4-5", "stage hint", "info", "The Sky Sovereign is hunting along the cliffs. Stay under cover!", "The Sky Sovereign is hunting.", null, null, "bushes"],
   ["hint.4-5.two", "4-5", "stage hint", "info", "Two lookouts! Knock the second fruit down from behind the waterfall", "Two lookouts. One can't see the falls.", null, null, "second fruit"],
   ["w4.lookout", "4-5", "guide", "info", "That monkey is watching! Get under cover before it shouts", "That monkey is watching!", null, null, "lookout monkey"],
-  ["w4.veil", "4-5", "guide", "info", "Behind the water nobody can see you. Wait here while she goes by", null, null, null, "waterfall"],
+  ["w4.veil", "4-5", "guide", "info", "Behind falling water, nobody can see you. Wait here.", "Behind falling water, nobody can see you. Wait here.", null, null, "waterfall"],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
   ["hint.4-6.snakes", "4-6", "stage hint", "move", "Snakes on the ledges! Punch them or hop over them", null, null, "tap", "snakes"],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
@@ -394,7 +399,11 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.4-8.perch", "4-8", "stage hint", "info", "A guard on the high perch! When the wind knocks it over, run past and glide with the wind behind you", null, null, null, "capuchin on the perch"],
   ["hint.4-8.shiny", "4-8", "stage hint", "info", "Something shiny, far out past that nest...", "Something shiny, far out past that nest...", null, null, "golden seed"],
   ["w4.blowOff", "4-8", "guide", "info", "Now! Run past before it climbs back up", null, null, null, "the way past"],
-  ["w4.guard", "4-8", "guide", "info", "The guard will not let you pass. Wait for the wind to blow it over", "It won't let you pass.", null, null, "capuchin"],
+  ["w4.guard", "4-8", "guide", "info", "The guard will not let you pass. Wait for the wind to blow it over", "It won't let you pass. Wait for the wind.", null, null, "capuchin"],
+  ["w4.keeper", "4-8", "guide", "info", "That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look", "It's watching its stair. Knock some fruit down!", null, null, "capuchin"],
+  ["w4.keeper.block", "4-8", "guide", "info", "That lookout will not let you up. Knock some fruit down for it, and slip past while it eats", "Knock some fruit down, then slip past.", null, null, "capuchin"],
+  ["w4.hornlook", "4-8", "guide", "info", "It's looking! Hide behind the falling water before it blows its horn", "It's looking! Hide behind the falls!", null, null, "capuchin"],
+  ["w4.hornHit", "4-8", "guide", "info", "It spotted you! Back behind the falling water.", "It spotted you! Back behind the falling water.", null, null, "capuchin"],
   ["hint.4-9.back", "4-9", "stage hint", "info", "It climbs back up quick. Be right behind it when the gust comes", null, null, null, "capuchin"],
   ["hint.4-9.chimes", "4-9", "stage hint", "info", "The chimes! They ring before the wind blows. Jump with it behind you", null, null, null, null],
   ["hint.4-9.edge", "4-9", "stage hint", "info", "A guard on the edge! When the wind blows it off, run, and glide with the gust behind you", null, null, null, "capuchin on the edge"],
@@ -426,7 +435,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["flight.scratch", "flight", "flight", "info", "Ow. A heart gone, and one scratch for my tally. Only the hearts count: lose them all and it's back to the last flower. Scratches never end anything.", "Ow. One scratch for my tally. Only hearts count.", null, null, "hearts"],
   ["flight.sway", "flight", "flight", "info", "This bit sways in the wind and the hole moves with it. Hover, watch it, and go when it comes to me.", "The hole sways. Hover, and go when it comes to me.", null, null, "swaying hole"],
   ["flight.thorns", "flight", "flight", "info", "Iron thorns. Each one I touch costs a heart. The hearts are what matter; the scratches are just my tally. Somebody has to count.", "Iron thorns! Each one I touch costs a heart.", null, null, "thorns"],
-  ["hint.4-8.open", "4-8", "stage hint", "goal", "Eaglet chicks are caught in old netting on the cliff nests. Free them!", null, null, null, null],
   ["hint.4-9.guards", "4-9", "stage hint", "goal", "Guards on the ledges up here. ${GUARD_GOAL_49} of them stand between us and her", "${GUARD_GOAL_49} guards stand between us and her.", null, null, "goal card"],
   ["w4.floor", "4-1", "guide", "help", "Back on the ground! Follow the petals ${way}, to the trunk by the start, and climb back up", "Back on the ground! Follow the petals ${way} to the trunk.", null, null, "trunk by the start"],
   ["w4.rockHit", "4-1", "guide", "help", "Ouch! Stop before the shadow, and go once the rock has fallen", "Ouch! Lift your thumb before the shadow.", null, null, "rock shadow"],

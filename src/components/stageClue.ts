@@ -56,7 +56,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '4-D': C('Still Here', 'Meeca\'s note came out through the gap as wide as a folded letter. A white feather stayed behind on the thorns.'),
   '4-6': C('A Silver Scale', 'A fish scale as big as your hand, stuck to the rock where she pulled out of her dive.'),
   '4-7': C('Soft Landing', 'Moss at the bottom of the long drop, thick as a bed, and just as welcome.'),
-  '4-8': C('Eaglets', 'The eaglets you freed are already arguing about who flies first.'),
+  '4-8': C('Eaglets', 'Her chicks peek over the nest. They\'ve never seen a sloth before.'),
   '4-9': C('Talon Gouges', 'Fresh talon marks on the rock. The Sovereign lands here.'),
   '4-10': C('On the Ground', 'The Sky Sovereign stands on the ground and looks at it as if it might bite.'),
   // ── World 5 · Orchid Sanctuary: her five warnings, cut with a hairpin as she ran

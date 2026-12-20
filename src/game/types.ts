@@ -612,9 +612,8 @@ export interface Collectible {
   riddle?: boolean;
   /**
    * World 2's reed cages: the little one inside (Matt's sheet: a baby capybara, duckling or otter), and when it was freed (game time).
-   * 'eaglet': World 4's nests on the cliff (4-8), a chick caught in old netting (w4Nests.ts draws it)
    */
-  critter?: 'capy' | 'duck' | 'otter' | 'eaglet';
+  critter?: 'capy' | 'duck' | 'otter';
   freedAt?: number;
   /** a pickup ON a carrier (a drifting log, a lily pad; ENG-W2b, the lead's sign-off 11:38 AM ET 11-15): the platform it sits on and where
    *  from that platform's left end and top; the engine sets it there every step (ridePickups.ts), so it goes where the platform goes, and

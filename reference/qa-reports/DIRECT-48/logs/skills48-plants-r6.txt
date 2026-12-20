@@ -1,0 +1,6 @@
+{"off":"none","bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"time":175.2,"rescues":0,"hits":0,"hitBy":{},"stuck":[]}
+{"off":"none","bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":true,"time":160.6,"rescues":0,"hits":0,"hitBy":{},"stuck":[]}
+{"off":"hide","bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"time":135.4,"rescues":0,"hits":0,"hitBy":{},"stuck":[]}
+{"off":"hide","bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":true,"time":119.9,"rescues":0,"hits":1,"hitBy":{"other":1},"stuck":[]}
+{"off":"none","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":145.9,"rescues":0,"hits":2,"hitBy":{"rock":2},"stuck":[]}
+{"off":"hide","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":96,"rescues":0,"hits":5,"hitBy":{"rock":2,"other":3},"stuck":[]}

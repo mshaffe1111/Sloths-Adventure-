@@ -1,0 +1,96 @@
+runs main 108 head 108; same 13; differ 95
+  DIFF ('4-4', 'adult', 'easy', 2): time 166.3 -> 166.4
+  DIFF ('4-4', 'adult', 'easy', 6): time 166.2 -> 166.4
+  DIFF ('4-4', 'adult', 'easy', 7): time 166.3 -> 166.4
+  DIFF ('4-4', 'adult', 'easy', 11): time 166.4 -> 166.3
+  DIFF ('4-4', 'adult', 'easy', 12): time 166.4 -> 166.3
+  DIFF ('4-4', 'adult', 'normal', 1): time 171.7 -> 154.1
+  DIFF ('4-4', 'adult', 'normal', 2): time 171.8 -> 154.1
+  DIFF ('4-4', 'adult', 'normal', 3): time 171.7 -> 154.1
+  DIFF ('4-4', 'adult', 'normal', 4): time 171.9 -> 154
+  DIFF ('4-4', 'adult', 'normal', 5): time 171.8 -> 154.1
+  DIFF ('4-4', 'adult', 'normal', 6): time 171.9 -> 154.3
+  DIFF ('4-4', 'adult', 'normal', 7): time 171.7 -> 154.3
+  DIFF ('4-4', 'adult', 'normal', 8): time 171.7 -> 154.2
+  DIFF ('4-4', 'adult', 'normal', 9): time 171.7 -> 153.9
+  DIFF ('4-4', 'adult', 'normal', 10): time 171.7 -> 154.1
+  DIFF ('4-4', 'adult', 'normal', 11): time 172 -> 154.1
+  DIFF ('4-4', 'adult', 'normal', 12): time 171.7 -> 154.1
+  DIFF ('4-4', 'child', 'easy', 1): time 180.1 -> 180.4; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'child', 'easy', 2): time 180.1 -> 180.7
+  DIFF ('4-4', 'child', 'easy', 3): time 181.5 -> 179.9
+  DIFF ('4-4', 'child', 'easy', 5): time 167.4 -> 177.7
+  DIFF ('4-4', 'child', 'easy', 6): time 193.6 -> 177.8; lives 2 -> 1; hitBy {'water': 2} -> {'water': 1}
+  DIFF ('4-4', 'child', 'easy', 7): time 177 -> 176.8; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'child', 'easy', 8): time 198.3 -> 178.6; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'child', 'easy', 9): time 180 -> 213; lives 0 -> 1; hitBy {} -> {'water': 1}
+  DIFF ('4-4', 'child', 'easy', 10): time 179.3 -> 179.6; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'child', 'easy', 11): time 178.8 -> 191.9
+  DIFF ('4-4', 'child', 'easy', 12): time 180.2 -> 219.3; lives 0 -> 3; hitBy {} -> {'water': 3}
+  DIFF ('4-4', 'child', 'normal', 1): time 178.6 -> 179.1; lives 0 -> 1; hitBy {} -> {'water': 1}
+  DIFF ('4-4', 'child', 'normal', 2): time 184.5 -> 188.4
+  DIFF ('4-4', 'child', 'normal', 3): time 187.1 -> 171.1; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'child', 'normal', 4): time 187.1 -> 188.3; lives 0 -> 1; hitBy {} -> {'water': 1}
+  DIFF ('4-4', 'child', 'normal', 5): time 184.5 -> 176.9
+  DIFF ('4-4', 'child', 'normal', 6): time 184.5 -> 180.5
+  DIFF ('4-4', 'child', 'normal', 7): time 184.3 -> 184.2
+  DIFF ('4-4', 'child', 'normal', 8): time 183.3 -> 176.7
+  DIFF ('4-4', 'child', 'normal', 9): time 195 -> 174; lives 2 -> 0; hitBy {'water': 2} -> {}
+  DIFF ('4-4', 'child', 'normal', 10): time 184.3 -> 186.5
+  DIFF ('4-4', 'child', 'normal', 11): time 177.7 -> 187.5
+  DIFF ('4-4', 'child', 'normal', 12): time 187.6 -> 161.6
+  DIFF ('4-4', 'expert', 'normal', 1): time 155 -> 152.7
+  DIFF ('4-4', 'expert', 'normal', 2): time 154.5 -> 154.2
+  DIFF ('4-4', 'expert', 'normal', 3): time 146.4 -> 153.7
+  DIFF ('4-4', 'expert', 'normal', 5): time 154.9 -> 154
+  DIFF ('4-4', 'expert', 'normal', 6): time 154.3 -> 154.2
+  DIFF ('4-4', 'expert', 'normal', 7): time 154.3 -> 153.1
+  DIFF ('4-4', 'expert', 'normal', 8): time 146.6 -> 147.3
+  DIFF ('4-4', 'expert', 'normal', 9): time 146.8 -> 147
+  DIFF ('4-4', 'expert', 'normal', 10): time 152.5 -> 155.3; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'expert', 'normal', 11): time 154.5 -> 155
+  DIFF ('4-4', 'expert', 'normal', 12): time 155 -> 153.3
+  DIFF ('4-4', 'kid', 'easy', 1): time 166.6 -> 166.5
+  DIFF ('4-4', 'kid', 'easy', 2): time 177 -> 166.7
+  DIFF ('4-4', 'kid', 'easy', 3): time 166.6 -> 166.9
+  DIFF ('4-4', 'kid', 'easy', 5): time 166.4 -> 166.7
+  DIFF ('4-4', 'kid', 'easy', 6): time 166.6 -> 166.4
+  DIFF ('4-4', 'kid', 'easy', 7): time 177.1 -> 166.7
+  DIFF ('4-4', 'kid', 'easy', 8): time 166.4 -> 166.2
+  DIFF ('4-4', 'kid', 'easy', 9): time 166.6 -> 166.5
+  DIFF ('4-4', 'kid', 'easy', 11): time 166.5 -> 166.3
+  DIFF ('4-4', 'kid', 'easy', 12): time 167.1 -> 166.3
+  DIFF ('4-4', 'kid', 'normal', 1): time 171.9 -> 153.9
+  DIFF ('4-4', 'kid', 'normal', 2): time 179.8 -> 154.1; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'kid', 'normal', 3): time 171.8 -> 154.2
+  DIFF ('4-4', 'kid', 'normal', 4): time 172 -> 154.3
+  DIFF ('4-4', 'kid', 'normal', 5): time 179.9 -> 154.2; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'kid', 'normal', 6): time 171.8 -> 154.3
+  DIFF ('4-4', 'kid', 'normal', 7): time 171.7 -> 154.1
+  DIFF ('4-4', 'kid', 'normal', 9): time 171.7 -> 154.3
+  DIFF ('4-4', 'kid', 'normal', 10): time 180.1 -> 154.1; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'kid', 'normal', 11): time 179.7 -> 154.1; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'kid', 'normal', 12): time 179.8 -> 154; lives 1 -> 0; hitBy {'water': 1} -> {}
+  DIFF ('4-4', 'middle', 'easy', 1): time 167.8 -> 158
+  DIFF ('4-4', 'middle', 'easy', 3): time 176.8 -> 158.5
+  DIFF ('4-4', 'middle', 'easy', 4): time 176.8 -> 166.3
+  DIFF ('4-4', 'middle', 'easy', 5): time 175.2 -> 167.4
+  DIFF ('4-4', 'middle', 'easy', 6): time 177.1 -> 166.2
+  DIFF ('4-4', 'middle', 'easy', 7): time 177.8 -> 164.8
+  DIFF ('4-4', 'middle', 'easy', 8): time 177.3 -> 157
+  DIFF ('4-4', 'middle', 'easy', 9): time 176.7 -> 167.1
+  DIFF ('4-4', 'middle', 'easy', 10): time 169.1 -> 167.1
+  DIFF ('4-4', 'middle', 'easy', 11): time 178.1 -> 169.1
+  DIFF ('4-4', 'middle', 'easy', 12): time 177.6 -> 176.8; lives 0 -> 1; hitBy {} -> {'water': 1}
+  DIFF ('4-4', 'middle', 'normal', 1): time 154.5 -> 155
+  DIFF ('4-4', 'middle', 'normal', 2): time 154.3 -> 147
+  DIFF ('4-4', 'middle', 'normal', 3): time 154 -> 154.4
+  DIFF ('4-4', 'middle', 'normal', 4): time 179.8 -> 155.8
+  DIFF ('4-4', 'middle', 'normal', 5): time 154.4 -> 154.7
+  DIFF ('4-4', 'middle', 'normal', 6): time 155.5 -> 149
+  DIFF ('4-4', 'middle', 'normal', 7): time 154.8 -> 154.5
+  DIFF ('4-4', 'middle', 'normal', 8): time 155.4 -> 152.2
+  DIFF ('4-4', 'middle', 'normal', 9): time 146.2 -> 156.7
+  DIFF ('4-4', 'middle', 'normal', 10): time 174.6 -> 146.4
+  DIFF ('4-4', 'middle', 'normal', 11): time 171.1 -> 153.3
+  DIFF ('4-4', 'middle', 'normal', 12): time 148.4 -> 155.5

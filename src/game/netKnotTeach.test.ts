@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { RealPlay, levelConfig, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { NET_KNOT_ROW as T, NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
@@ -17,6 +17,8 @@ import { forgetSent, keep, tipHeard } from './tipMemory.ts';
 import { KNOT_TEACH, knotTeach, type DotKnot } from './w4Kit.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { helpAllows } from './dotGuideHelp.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { generateStage } from './stageGenerator.ts';
 
 /** the lead's words, verbatim (12-17) */
 const NET_WORDS = "Hang still under the knot. I'll untie it.";
@@ -90,19 +92,35 @@ test("4-51's net knot on a fresh phone: the net teach, not the vine words", () =
   }
 });
 
-test("4-8's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard", () => {
+/** the first shipped stage (every world, layout 1) laying a knot on the ground that frees a vine, and that knot's index (found by the
+ *  property over every shipped stage, never by id: the old 4-8 laid it until 4-8 went direct without knots, DIRECT-48; REL-48); none: a
+ *  clear failure (a toy row for the vine knot is ENG-47DRAW's job 4) */
+function groundVineKnot(): { id: string; ki: number } {
+  const ground = (q: DotKnot) => q.releases.kind === 'vine' && !q.mesh;
+  for (const c of generateAllLevels().filter((q) => !q.secret)) {
+    const lays = (generateStage(levelConfig(c.id), 'normal') as { proto?: { w4?: { knots?: DotKnot[] } } }).proto?.w4?.knots ?? [];
+    if (!lays.some(ground)) continue;
+    const w4 = (new RealPlay(c.id, 1).e as unknown as { w4?: { w4: { knots?: DotKnot[] } } }).w4;
+    const ki = (w4?.w4.knots ?? []).findIndex(ground);
+    if (ki >= 0) return { id: c.id, ki };
+  }
+  throw new Error('no shipped stage lays a knot on the ground that frees a vine: these tests need one (a toy row for it: ENG-47DRAW job 4)');
+}
+
+test("a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard", () => {
   fresh();
   try {
+    const { id: sid, ki } = groundVineKnot();
     const run = (heard: boolean) => {
-      const r = new RealPlay('4-8', 1);
+      const r = new RealPlay(sid, 1);
       const id = stageOf(r);
-      const k = knotsOf(r).w4.knots[0];
+      const k = knotsOf(r).w4.knots[ki];
       assert.equal(k.releases.kind, 'vine', 'a vine knot');
       assert.ok(!k.mesh, 'on the ground');
       if (heard) keep(id, 'w4:knot');
       r.stand((k.x0 + k.x1) / 2, k.ground);
-      for (let i = 0; i < 30 * 6 && knotsOf(r).knots[0].phase !== 'free'; i++) r.frame({});
-      assert.equal(knotsOf(r).knots[0].phase, 'free', 'she picked it');
+      for (let i = 0; i < 30 * 6 && knotsOf(r).knots[ki].phase !== 'free'; i++) r.frame({});
+      assert.equal(knotsOf(r).knots[ki].phase, 'free', 'she picked it');
       const lines = r.said.map((s) => s.text);
       assert.ok(!lines.includes(NET_WORDS), 'never the net words on a vine knot');
       assert.ok(!tipHeard(id, 'w4:knotNet'), "the net teach's id is left for a net knot");
@@ -142,13 +160,14 @@ test("4-51's net teach goes out as the stage's own teach, so Tips (Normal's defa
   }
 });
 
-test("4-8's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)", () => {
+test("a World 4 stage's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)", () => {
   fresh();
   try {
-    const r = new RealPlay('4-8', 1);
-    const k = knotsOf(r).w4.knots[0];
+    const { id: sid, ki } = groundVineKnot();
+    const r = new RealPlay(sid, 1);
+    const k = knotsOf(r).w4.knots[ki];
     r.stand((k.x0 + k.x1) / 2, k.ground);
-    for (let i = 0; i < 30 * 6 && knotsOf(r).knots[0].phase !== 'free'; i++) r.frame({});
+    for (let i = 0; i < 30 * 6 && knotsOf(r).knots[ki].phase !== 'free'; i++) r.frame({});
     const said = r.said.filter((s) => s.text === KNOT_TEACH);
     assert.ok(said.length >= 1, 'the vine words were said');
     const tip = said.find((s) => !s.o?.teach && s.s === 3.6);

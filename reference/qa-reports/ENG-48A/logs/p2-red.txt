@@ -1,0 +1,6 @@
+# guardRow.test.ts on B da6d54f1d + the test and toy only (no engine change), 7:38 PM
+# SyntaxError: The requested module './w4Play.ts' does not provide an export named 'monkeyDrawn'
+not ok 1 - src/game/guardRow.test.ts
+# pass 0
+# fail 1
+EXIT 1

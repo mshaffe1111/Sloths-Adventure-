@@ -1,0 +1,6 @@
+# Play Store §6 diff scan 15964ab45..f58aa94ad -- src (0.10.15's release head .. the 0.10.16 union)
+ 83 files changed, 4619 insertions(+), 1065 deletions(-)
+added lines matching network/wake/visibility/history/indexedDB/AudioContext/navigator/urls/storage/permissions (comments excluded):
+3595:+    for (const [k, v] of Object.entries(device)) localStorage.setItem(k, v);
+hits: 1
+(the 1 hit is src/game/w4Runtime.test.ts kitSays: a test restoring its own device's storage; game code: 0 hits)

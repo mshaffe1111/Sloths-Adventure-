@@ -1,0 +1,26 @@
+castBots 4-9, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 2/12; under the floor 0; time median 207.6 s (min 199.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 2,10,1,5,9,4,12,7)
+        fail 2: shrine rescued x2  (seeds 3,11)
+        rescued at: x 8959 (backed out by the climb at x 8100 3 times) 2; x 10999 (backed out by the climb at x 9700 3 times) 1; x 10764 (backed out by the climb at x 9700 3 times) 1; x 10597 (backed out by the climb at x 9700 3 times) 1; x 10900 (backed out by the climb at x 9700 3 times) 1; x 10612 (backed out by the climb at x 9700 3 times) 1; x 8996 (backed out by the climb at x 8100 3 times) 1; x 10574 (backed out by the climb at x 9700 3 times) 1; x 10591 (backed out by the climb at x 9700 3 times) 1; x 11021 (backed out by the climb at x 9700 3 times) 1; x 10628 (backed out by the climb at x 9700 3 times) 1
+kid    easy   PASS 5/12; under the floor 0; time median 197.9 s (min 186.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 5: shrine rescued x1  (seeds 1,5,4,3,7)
+        fail 2: shrine rescued x2  (seeds 9,12)
+        rescued at: x 10569 (backed out by the climb at x 9700 3 times) 1; x 10587 (backed out by the climb at x 9700 3 times) 1; x 10969 (backed out by the climb at x 9700 3 times) 1; x 29917 (backed out by the climb at x 29050 3 times) 1; x 10553 (backed out by the climb at x 9700 3 times) 1; x 5343 (backed out by the climb at x 5000 3 times) 1; x 10551 (backed out by the climb at x 9700 3 times) 1; x 10537 (backed out by the climb at x 9700 3 times) 1; x 29918 (backed out by the climb at x 29050 3 times) 1
+adult  normal PASS 5/12; under the floor 0; time median 207.2 s (min 200.2); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x1  (seeds 6,10,1,5,8,12,7)
+        rescued at: x 10987 (backed out by the climb at x 9700 3 times) 1; x 11208 (backed out by the climb at x 9700 3 times) 1; x 10971 (backed out by the climb at x 9700 3 times) 1; x 10747 (backed out by the climb at x 9700 3 times) 1; x 10541 (backed out by the climb at x 9700 3 times) 1; x 10991 (backed out by the climb at x 9700 3 times) 1; x 10989 (backed out by the climb at x 9700 3 times) 1
+adult  easy   PASS 5/12; under the floor 0; time median 196.4 s (min 195.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 6: shrine rescued x1  (seeds 10,1,4,12,3,11)
+        fail 1: shrine rescued x2  (seeds 9)
+        rescued at: x 10557 (backed out by the climb at x 9700 3 times) 1; x 10535 (backed out by the climb at x 9700 3 times) 1; x 10550 (backed out by the climb at x 9700 3 times) 1; x 29909 (backed out by the climb at x 29050 3 times) 1; x 10575 (backed out by the climb at x 9700 3 times) 1; x 10537 (backed out by the climb at x 9700 3 times) 1; x 10585 (backed out by the climb at x 9700 3 times) 1; x 10952 (backed out by the climb at x 9700 3 times) 1
+child  normal PASS 11/12; under the floor 0; time median 507.7 s (min 404); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 4)
+        rescued at: x 5269 (backed out by the climb at x 5040 8 times) 1
+child  easy   PASS 11/12; under the floor 0; time median 302.8 s (min 270.6); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 12)
+        rescued at: x 5875 (backed out by the climb at x 5000 8 times) 1
+middle normal PASS 12/12; under the floor 0; time median 243 s (min 218.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 12/12; under the floor 0; time median 223.9 s (min 206.5); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 12/12; under the floor 0; time median 221.1 s (min 196.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+EXIT 0

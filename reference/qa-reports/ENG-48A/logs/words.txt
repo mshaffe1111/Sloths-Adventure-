@@ -1,0 +1,23 @@
+# the lead's words (8:18 PM and 9:00 PM rulings) on the working tree after 56ffb8fe5, 9:19 PM
+375:  ["w4.guard", "4-8", "guide", "info", "The guard will not let you pass. Wait for the wind to blow it over", "It won't let you pass. Wait for the wind.", null, null, "capuchin"],
+376:  ["w4.keeper", "4-8", "guide", "info", "That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look", "It's watching its stair. Knock some fruit down!", null
+377:  ["w4.keeper.block", "4-8", "guide", "info", "That lookout will not let you up. Knock some fruit down for it, and slip past while it eats", "Knock some fruit down, then slip past.", null, null, "
+378:  ["w4.hornlook", "4-8", "guide", "info", "It's looking! Hide behind the falling water before it blows its horn", "It's looking! Hide behind the falls!", null, null, "capuchin"],
+379:  ["w4.hornHit", "4-8", "guide", "info", "Ouch! When it blows its horn, get behind the falling water", "Ouch! Hide before it blows its horn.", null, null, "capuchin"],
+ok 1 - Matt's lines keep to the limits: 8 words for a move tip, 12 for a story line or anything else
+ok 2 - Matt's lines use touch words only: no keys, buttons or sides of the screen
+ok 3 - every id is unique, and every gesture named is one the guide knows
+ok 4 - a line is swapped by its old words, a cut one is not said, and one the review does not have is said as it is
+ok 5 - the goal lines fill their holes: the verb, the count and the noun
+ok 6 - 4-9's goal says guards, as its counter does
+ok 7 - every story aside the stages say has its approved line (or is cut on purpose)
+ok 8 - the move a tip waits for comes from its gesture and what it points at
+ok 9 - Dot's in-play lines keep under the QA rule's 10 words where QA found them over (2026-10-29: 4-3's molting line, the tough lesson, 3-2's fern)
+ok 10 - every line paired as saying the same thing (SAME_TIP) is a line of the review, and the pairs name each other
+ok 11 - 4-3 Easy: the fall's tip is not said 10 s after the stage hint said the same (QA 2026-10-29), and still comes without the hint
+# pass 11
+# fail 0
+## the lay check (a) and its plant: logs/p1-plants.txt PLANT H
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, fruit that keeps it on its stair, or a meal out of view of its stair
+# pass 5
+# fail 0

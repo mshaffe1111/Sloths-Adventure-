@@ -1,0 +1,15 @@
+castBots 4-8, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 139 s (min 138.9); hits 21 lives 0 (rock 21); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 39/40; under the floor 0; time median 132 s (min 131.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 39)
+        rescued at: x 17153 (nothing in the way the bot can see) 1
+adult  normal PASS 40/40; under the floor 0; time median 139 s (min 138.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 132 s (min 132); hits 35 lives 0 (rock 35); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 38/40; under the floor 0; time median 284.5 s (min 262); hits 73 lives 1 (rock 74); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 22,7)
+        rescued at: x 14810 (nothing in the way the bot can see) 1; x 16160 (nothing in the way the bot can see) 1
+child  easy   PASS 40/40; under the floor 0; time median 200.4 s (min 181.4); hits 27 lives 0 (rock 27); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 161 s (min 153); hits 29 lives 0 (rock 29); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 153 s (min 132.9); hits 16 lives 0 (rock 16); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 153.5 s (min 152.9); hits 15 lives 0 (rock 15); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0

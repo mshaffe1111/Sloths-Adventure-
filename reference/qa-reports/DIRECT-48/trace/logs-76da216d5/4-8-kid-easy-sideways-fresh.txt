@@ -1,0 +1,30 @@
+{"stage":"4-8","bot":"kid","setting":"easy","orient":"sideways","wall":180,"end":"shrine","g":160.1,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 3s x684: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 3.8s x905: Dot+1Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 10.5s x2748: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 11.1s x2922: Dot+2One of these plants isn't like the others. Hmm.Skip tips
+  SAID 12.2s x3227: DotIt's watching its stair. Knock some fruit down!
+  SAID 12.8s x3232: Dot+3It's watching its stair. Knock some fruit down!
+  SAID 14.4s x3120: Dot+4It's watching its stair. Knock some fruit down!
+  SAID 17.6s x3519: Dot+5It's watching its stair. Knock some fruit down!
+  SAID 19.2s x3943: DotThat collar. That's his.
+  SAID 20s x4105: Dot+2That collar. That's his.
+  SAID 21.6s x4330: Dot+3That collar. That's his.
+  SAID 24.5s x4890: DotIt gave you away! Tap some fruit down to distract it.
+  SAID 25.1s x5063: Dot+3It gave you away! Tap some fruit down to distract it.
+  SAID 29.8s x6403: Dot+4It gave you away! Tap some fruit down to distract it.
+  SAID 30.3s x6541: Dot+3It gave you away! Tap some fruit down to distract it.
+  SAID 33s x6576: DotFlick up to hop up or over.
+  SAID 33.6s x6576: Dot+1Flick up to hop up or over.
+  SAID 39.4s x6585: DotOne of these plants isn't like the others. Hmm.
+  SAID 44.2s x6645: Dot+1One of these plants isn't like the others. Hmm.
+  SAID 46.9s x7292: DotA flag! Fall, and you start again here.
+  SAID 48.6s x7594: DotIt won't let you pass. Wait for the wind.
+  SAID 54.7s x8091: Dot+1It won't let you pass. Wait for the wind.
+  SAID 55.7s x8376: DotFlick up into the trunk to grab it.
+  SAID 99.7s x11691: DotSlide your thumb down to climb down.
+  SAID 101.1s x12075: DotSlide down beside the fern to search it.
+  SAID 117.2s x15263: DotBehind falling water, nobody can see you. Wait here.
+  SAID 158.8s x18140: DotReach the shrine to finish the stage.
+  SAID 160.1s x18285: Dot+1Reach the shrine to finish the stage.
+EXIT 0

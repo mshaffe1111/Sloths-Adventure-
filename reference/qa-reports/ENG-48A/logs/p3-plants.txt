@@ -1,0 +1,36 @@
+# P3 winch-gate plants, 8:33 PM
+## GREEN
+ok 1 - the row lays a solid gate across the floor, taller than his highest jump, on its horn clock; Easy doubles the horn and the open spell
+ok 2 - shut, he cannot get by it, walking or jumping (both settings)
+ok 3 - the horn sounds once a cycle near it and Dot looks up; then it rises, and he walks under it and on (both settings)
+ok 4 - it never comes down on him: under it past its open spell it holds, no hurt, and comes down once he has gone
+ok 5 - the lay refuses an open spell too short to get under, no shut spell, or a ledge in the way of it rising
+# pass 5
+# fail 0
+## PLANT A: no hold (it comes down on him)
+not ok 4 - it never comes down on him: under it past its open spell it holds, no hurt, and comes down once he has gone
+# pass 4
+# fail 1
+## PLANT B: the old 150 px gate (under his highest jump)
+not ok 1 - the row lays a solid gate across the floor, taller than his highest jump, on its horn clock; Easy doubles the horn and the open spell
+not ok 2 - shut, he cannot get by it, walking or jumping (both settings)
+# pass 3
+# fail 2
+## PLANT C: no horn
+# pass 5
+# fail 0
+## PLANT D: no shut-spell check
+not ok 5 - the lay refuses an open spell too short to get under, no shut spell, or a ledge in the way of it rising
+# pass 4
+# fail 1
+## PLANT E: it rises too little to walk under
+not ok 5 - the lay refuses an open spell too short to get under, no shut spell, or a ledge in the way of it rising
+# pass 4
+# fail 1
+## PLANT C again (the test now counts audio.ts playHorn)
+not ok 3 - the horn sounds once a cycle near it and Dot looks up; then it rises, and he walks under it and on (both settings)
+# pass 4
+# fail 1
+## GREEN after
+# pass 5
+# fail 0

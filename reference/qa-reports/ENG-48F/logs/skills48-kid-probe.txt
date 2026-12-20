@@ -1,0 +1,13 @@
+{"off":"none","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":167,"rescues":0,"hits":2,"hitBy":{"rock":2},"stuck":[]}
+{"off":"none","bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"time":166.9,"rescues":0,"hits":1,"hitBy":{"rock":1},"stuck":[]}
+{"off":"none","bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"time":167,"rescues":0,"hits":1,"hitBy":{"rock":1},"stuck":[]}
+{"off":"none","bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":159.9,"rescues":0,"hits":0,"hitBy":{},"stuck":[]}
+{"off":"none","bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":true,"time":174,"rescues":0,"hits":0,"hitBy":{},"stuck":[]}
+{"off":"none","bot":"kid","setting":"easy","seed":3,"end":"shrine","pass":true,"time":160,"rescues":0,"hits":1,"hitBy":{"rock":1},"stuck":[]}
+{"off":"hide","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":false,"time":194.7,"rescues":3,"hits":3,"hitBy":{"rock":2,"other":1},"stuck":[{"x":16261,"what":"nothing in the way the bot can see"},{"x":16711,"what":"nothing in the way the bot can see"},{"x":17311,"what":"nothing in the way the bot can see"}]}
+{"off":"hide","bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":false,"time":252.2,"rescues":6,"hits":2,"hitBy":{"rock":1,"other":1},"stuck":[{"x":15030,"what":"nothing in the way the bot can see"},{"x":15361,"what":"nothing in the way the bot can see"},{"x":15801,"what":"nothing in the way the bot can see"}]}
+{"off":"hide","bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":false,"time":194.3,"rescues":3,"hits":2,"hitBy":{"rock":1,"other":1},"stuck":[{"x":16261,"what":"nothing in the way the bot can see"},{"x":16711,"what":"nothing in the way the bot can see"},{"x":17311,"what":"nothing in the way the bot can see"}]}
+{"off":"hide","bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":128.7,"rescues":0,"hits":0,"hitBy":{},"stuck":[]}
+{"off":"hide","bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":true,"time":140.3,"rescues":0,"hits":0,"hitBy":{},"stuck":[]}
+{"off":"hide","bot":"kid","setting":"easy","seed":3,"end":"shrine","pass":true,"time":128.6,"rescues":0,"hits":1,"hitBy":{"rock":1},"stuck":[]}
+EXIT 0

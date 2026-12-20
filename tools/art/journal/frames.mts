@@ -56,7 +56,6 @@ export const PICKS: Record<string, Pick> = {
   royal_guard: { sheet: E('guard-anim.webp'), frames: GUARD_ANIM, seqs: GUARD_SEQ, pick: ['tell', 0.5] },
   glowworms: { sheet: 'props/w3-props.webp', frames: W3_FRAMES as unknown as Frames, pick: 'glowHang1' },
   capuchin: { sheet: 'props/w4-props.webp', frames: W4_FRAMES as unknown as Frames, pick: 'capWalk' },
-  eaglet: { sheet: 'props/w4-props.webp', frames: W4_FRAMES as unknown as Frames, pick: 'nestEaglet' },
   butler: { sheet: E('butler-poses.webp'), frames: BUTLER_FRAMES, pick: 'idle' },
   seamstress: { sheet: E('seamstress-poses.webp'), frames: SEAMSTRESS_FRAMES, pick: 'idle' },
   pell: { sheet: E('pell-anim.webp'), frames: PELL_ANIM, seqs: PELL_SEQ, pick: ['idle', 0.3] },

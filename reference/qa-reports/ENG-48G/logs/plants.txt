@@ -1,0 +1,37 @@
+# plants on c8fe61444 (each planted alone, then restored)
+== P1 every band end closed (the straight cut back)
+not ok 6 - a mist band's end in open air is soft: no column at full strength beside a clear one; it fades in over MIST_END.w (4-8's end, ENG-48G)
+not ok 7 - a mist band's end under a painted lip or face, or at the world's side, is drawn as before: the same draws (4-1's, ENG-48G)
+# pass 5
+# fail 2
+== P2 the world's side counted as open air
+not ok 6 - a mist band's end in open air is soft: no column at full strength beside a clear one; it fades in over MIST_END.w (4-8's end, ENG-48G)
+not ok 7 - a mist band's end under a painted lip or face, or at the world's side, is drawn as before: the same draws (4-1's, ENG-48G)
+# pass 5
+# fail 2
+== P3 an end under a face or lip faded (4-1 would change)
+not ok 6 - a mist band's end in open air is soft: no column at full strength beside a clear one; it fades in over MIST_END.w (4-8's end, ENG-48G)
+not ok 7 - a mist band's end under a painted lip or face, or at the world's side, is drawn as before: the same draws (4-1's, ENG-48G)
+# pass 5
+# fail 2
+== P4 the view's drift not a share of the screen (the base's)
+not ok 1 - the toy lays its view; the piece draws the painting on the far layer only, one picture, at its own parallax
+not ok 2 - the lay check refuses a view whose art is not in the catalog, and one no camera can show; it passes the toy's
+not ok 3 - its painting is in World 4's inventory, its file in the build at 2x its world size; a stage with a view preloads it
+not ok 4 - a far view is seen WHOLE from its stand in both shapes, for every camera that keeps him in view there (the toy; 4-8's numbers)
+# pass 1
+# fail 4
+== P5 the stand check off
+not ok 4 - a far view is seen WHOLE from its stand in both shapes, for every camera that keeps him in view there (the toy; 4-8's numbers)
+# pass 4
+# fail 1
+== P6 the foot fade off
+not ok 5 - a far view's foot is never a hard cut: its hazed copy fades out to clear over its lowest VIEW.foot (made once, at load)
+# pass 4
+# fail 1
+== restored
+# pass 7
+# fail 0
+# pass 5
+# fail 0
+EXIT 0

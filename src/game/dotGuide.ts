@@ -158,6 +158,11 @@ export const GUIDE = {
   storyGapMs: 8000,
   /** any other line waits this short breath */
   breathMs: 600,
+  /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a card that has landed keeps the screen at least this long before the level's new line
+   *  comes in over it: it does not blink (4-2 on the page: the opening aside landed and was cut 0.03 s later). One not yet landed is cut at once */
+  blinkMs: 500,
+  /** Dot's flight with a card before it lands (DotGuide.tsx flies her this long; onScreen comes as she lands) */
+  flyMs: 600,
   /** default queue waits by kind (ms): a tip for a spot he has run past is old news, a story line can wait a while */
   waitMs: { must: 12000, danger: 2500, teach: 12000, goal: 30000, struggle: 15000, info: 9000, story: 60000, journal: 120000 } as Record<GuideKind, number>,
   /** the pause menu shows this many of her last lines */
@@ -286,6 +291,8 @@ export interface Showing {
   n: number;
   /** its bubble has appeared (onScreen) */
   onScreen?: boolean;
+  /** ENG-DOTQ: when it landed (onScreen): a card just landed keeps the screen GUIDE.blinkMs (ownCutIn), so it never blinks */
+  landedAt?: number;
   /** the tap's lesson rides on this card (TAP_HINT): its words are read too */
   hint?: string;
   /** ENG-QUEUE4: this card has been on the card before (the same key started earlier, or the same words heard this stage): a repeat. It
@@ -320,6 +327,12 @@ export interface TickEnv {
   hush?(l: GuideLine): boolean;
   /** his world x now: a laid line or an aside more than LATE.px from where it was queued is past its moment (ENG-QUEUE ruling 2) */
   px?: number;
+  /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a line the level lays naming this line's thing stands just ahead of him (dotTips.ts
+   *  laidAhead): this general line does not start; it waits behind the level's line, and once that has shown the thing is taught */
+  laidAhead?(l: GuideLine): boolean;
+  /** ENG-DOTQ (the lead's rulings 12-19 12:52 and 1:09 PM): a line the level lays, not said yet, is due within repeatHoldPx of his walk
+   *  ahead (Dot's flight + the blink floor; dotTips.ts laidSoon): a REPEAT does not start now (it would yield to that line at once, and blink) */
+  laidSoon?(): boolean;
 }
 
 /**
@@ -329,6 +342,12 @@ export interface TickEnv {
  * Must, warn and teach lines are outside it, and a card cut short mid-read and coming back to be finished (Waiting.back) is too.
  */
 export const LATE = { ms: 8000, px: 600 } as const;
+/**
+ * ENG-DOTQ (the lead's ruling 12-19 1:09 PM): how far ahead (world px, at `speed` px/s) a line the level lays holds a REPEAT from starting:
+ * the whole time from a card's start to its full floor, Dot's flight and the blink floor. A repeat started nearer would land and be cut
+ * by that line inside its floor: a blink. Derived from the two, so it moves with either.
+ */
+export const repeatHoldPx = (speed: number): number => (Math.abs(speed) * (GUIDE.flyMs + GUIDE.blinkMs)) / 1000;
 /** (ENG-QUEUE2) how much longer than its wait a first-time line about a thing still ahead of him may wait (tick): its place is known
  *  (GuideLine.pastX) and it goes the moment the thing is behind him; this bounds it where the stage does not travel sideways */
 export const THING_AHEAD_MS = 60000;
@@ -366,7 +385,7 @@ const firstTime = (l: GuideLine): boolean => l.source === 'lesson' || l.source =
 /** a waiting line's place in the order: its kind's; the level's own lines ahead of every general line (its teach line first, then the
  *  story lines its data lays) */
 const rank = (l: GuideLine): number => (l.laid ? PRIORITY.teach + 0.25 : PRIORITY[l.kind] + (l.stageTeach ? 0.5 : 0));
-const heldBack = (l: GuideLine, env?: TickEnv): boolean => !!env?.swinging && l.topic === 'gap' && l.move === 'jump';
+const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
 
 export type GuideEvent =
   | { type: 'start'; show: Showing }
@@ -526,9 +545,14 @@ export class GuideQueue {
     //  Only the first time it is shown: coming back once after a level's line came in over it, it waits its turn (no taking turns)
     //  Not over the level's own TEACH card (StageHint.teach, stageTeach) either: that card is its beat's lesson, and a stock lesson cutting it
     //  was P13's defect (1-3's trap tip, cut at 1.5 s by the snake's punch lesson: dotTeach.test). A deviation from "any card" put to the lead
+    // (ENG-DOTQ: no general line comes in over the card up while the level's NEW line waits: that goes first, and the general line would be
+    //  cut the moment it went up; wantLines job 6's move tip was, and lost)
+    if (general(line) && this.waiting.some((w) => w.line !== line && this.ownFirst(w))) return false;
     if (this.hazardCuts(line, now)) return true;
     // (ENG-QUEUE4: the goal line goes next once the shrine is on screen: over ANY card up, once that card has had its minimum time)
-    if (line.goalNext && !!cur && !this.saidAt.has(line.key) && now - cur.startedAt >= GUIDE.minShowMs) return true;
+    // (ENG-DOTQ: over the level's NEW line, not before that line's whole reading time: the goal line came due near it and waits behind it;
+    //  and not while the level's new line waits: that goes first, and the goal line would be cut the moment it went up)
+    if (line.goalNext && !!cur && !this.saidAt.has(line.key) && !this.waiting.some((w) => this.ownFirst(w)) && now - cur.startedAt >= (ownLine(cur.line) && !cur.rep ? Math.max(GUIDE.minShowMs, readMs(cur.line.text)) : GUIDE.minShowMs)) return true;
     // (ENG-DQ: the level's own line over a general card comes in by ownCutIn, from tick; a general line never cuts the level's own card
     //  before its whole reading time, whatever it is, and once read that card has been heard)
     if (cur && ownLine(line) && !ownLine(cur.line)) return false;
@@ -552,16 +576,25 @@ export class GuideQueue {
     // (nor over a hazard's first lesson (GuideLine.hazard) before it has been on screen its minimum time: it came in to show before the
     //  hazard; then the level's line may come in as over any general card, and the lesson comes back once. ENG-QUEUE)
     if (cur?.line.hazard && (!cur.onScreen && this.seesScreen || now - cur.startedAt < GUIDE.minShowMs)) return false;
-    // (ENG-QUEUE4, the lead's ruling 12-17: a REPEAT up, a card he has been shown already (Showing.rep: 4-8's fern clue come back), does not
-    //  hold a NEW teach line of the level's own for its minimum time: it gives way at once, and that line is shown before its thing)
-    // (nor while the goal line waits: it goes next, ENG-QUEUE4)
-    if (this.waiting.some((x) => x.line.goalNext)) return false;
+    // (ENG-DOTQ, the lead's GO 12-19 11:50 AM: THE LEVEL'S NEW LINE GOES FIRST. Its own line not yet heard (ownFirst) comes in AT ONCE over
+    //  a general card up (a kit tip, a lesson, the goal line, an aside, a help tip), seen or not, a repeat or not: a line that came due near
+    //  it never goes ahead of it (4-8: the collar teach, laid at x2850, waited behind the fern clue and the keeper's must; the spire line
+    //  behind the goal line). Still ahead of it: a must or a warning (urgent: push), a first-time hazard lesson in its minimum time (above),
+    //  danger and the goal card (below). (The level's own line said again never reaches the card on a calm queue: tick's repeat rule drops
+    //  the same words, so it never holds the new one: queueLaid 5b)
+    const first = (x: Waiting): boolean => this.ownFirst(x) && !heldBack(x.line, env) && !env.hush?.(x.line);
+    // (the goal line waiting holds the level's other lines (it goes next, ENG-QUEUE4), but not its NEW one)
+    if (this.waiting.some((x) => x.line.goalNext) && !this.waiting.some(first)) return false;
     const early = !!cur && !unseen && now - cur.startedAt < GUIDE.minShowMs;
-    if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs || (early && !cur.rep)) return false;
+    // (ENG-DOTQ: a FIRST showing that has just landed keeps the screen GUIDE.blinkMs: no blink. A repeat (Showing.rep) yields at once, as
+    //  QUEUE4 ruled; it does not start when the level's line it would yield to is that close ahead (mayStart, TickEnv.laidSoon))
+    if (cur?.landedAt !== undefined && !cur.rep && now - cur.landedAt < GUIDE.blinkMs) return false;
+    if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs) return false;
     let w: Waiting | null = null;
     for (const x of this.waiting) {
       if (!ownLine(x.line) || heldBack(x.line, env) || env.hush?.(x.line)) continue;
-      if (early && !(x.line.kind === 'teach' && !this.saidAt.has(x.line.key))) continue;
+      // (before the card up has had its minimum time only the level's NEW line comes in)
+      if (early && !first(x)) continue;
       // (a card coming back to be finished does not cut a hazard's lesson: it waits its turn, ENG-QUEUE)
       if (cur.line.hazard && x.back) continue;
       if (!w || rank(x.line) > rank(w.line) || (rank(x.line) === rank(w.line) && x.seq < w.seq)) w = x;
@@ -572,8 +605,10 @@ export class GuideQueue {
     const l = cur.line;
     // (the tap's lesson rode on the card cut: the next card that waits to be read carries it)
     if (cur.hint) this.tapHint = true;
-    if (unseen) {
+    if (unseen || (early && !this.shownMin.has(l.key))) {
       // (never on screen: not heard, not said; it is next after the level's line, as it was)
+      // (ENG-DOTQ: nor a card cut before it has EVER had its minimum time (a first showing, or one coming back to be finished: wantLines job
+      //  6's move tip): not heard (DOT-1); it comes once more, right after. A card already seen its minimum is not brought back)
       const h = this.heard.get(norm(l.text));
       if (h) h.n = Math.max(0, h.n - 1);
       this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? -1 : undefined });
@@ -589,6 +624,18 @@ export class GuideQueue {
     this.clearCur = false;
     this.begin(w.line, now, w.line.move ? env.moveCount(w.line.move) : 0);
     return true;
+  }
+  /** ENG-DOTQ: the keys of the cards that have been up their minimum time this stage (seen, DOT-1): marked each tick (markShown) */
+  private shownMin = new Set<string>();
+  /** the env of the last tick: push's cut-in asks it whether the line is held back where he is (heldBack) */
+  private lastEnv: TickEnv | undefined;
+  private markShown(now: number): void {
+    if (this.cur && now - this.cur.startedAt >= GUIDE.minShowMs) this.shownMin.add(this.cur.line.key);
+  }
+  /** ENG-DOTQ: a waiting line that is the level's own (ownLine) and not yet heard: never started this stage (its key, or its words), or cut
+   *  short and coming back to be read in full (Waiting.back). It goes first (best, ownCutIn) */
+  private ownFirst(w: Waiting): boolean {
+    return ownLine(w.line) && (!!w.back || (!this.saidAt.has(w.line.key) && !((this.heard.get(norm(w.line.text))?.n ?? 0) > 0)));
   }
   /** story cards cut short that have come back once (ENG-MUST (3): a second cut does not bring one back again) */
   private storyCut = new Set<string>();
@@ -635,7 +682,8 @@ export class GuideQueue {
     // too, for a warning that cuts in at once. 1-7's "Hide! Into a bush!" came 10 s after "Slide down in a bush to hide!")
     if (this.calm && line.kind === 'danger' && ((this.heard.get(norm(line.text))?.n ?? 0) >= this.repeatWarn || SAME_TIP.get(line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs))) return;
     const cur = this.cur;
-    const lessonCut = this.cutsIn(line, now);
+    // (a line held back where he is now (heldBack: on a liana, or the level's line about its thing just ahead, ENG-DOTQ) does not cut in)
+    const lessonCut = !heldBack(line, this.lastEnv) && this.cutsIn(line, now);
     // (the lead's ruling (c), 12-17: a hazard lesson ruling 1 brings forward does not count toward Tips' busy limit: it is one more, as the
     //  busy rule allows a first-time hazard about to hit. 4-2's headwind teach met the limit behind the gap lesson and was lost)
     const forward = lessonCut && this.hazardCuts(line, now);
@@ -729,9 +777,9 @@ export class GuideQueue {
 
   private best(now: number, env?: TickEnv): Waiting | null {
     let best: Waiting | null = null;
-    // (ENG-QUEUE4: the goal line waiting goes before everything else waiting)
+    // (ENG-QUEUE4: the goal line waiting goes before everything else waiting; ENG-DOTQ: but the level's NEW line (ownFirst) goes before it)
     const goal = this.waiting.find((w) => w.line.goalNext && !heldBack(w.line, env) && !env?.hush?.(w.line));
-    if (goal) return goal;
+    if (goal && !this.waiting.some((w) => this.ownFirst(w) && !heldBack(w.line, env) && !env?.hush?.(w.line))) return goal;
     for (const w of this.waiting) {
       if (heldBack(w.line, env) || env?.hush?.(w.line)) continue;
       // (a stage's own teach line outranks the stock lines of its priority waiting with it, R-165.147: 1-3's trap tip queued behind the
@@ -771,6 +819,8 @@ export class GuideQueue {
     // A move tip for a move he has already done this stage is not said at all (QA v189: "Flick up again midair" came 21 s after she
     // had been double jumping)
     // (the next step of a lesson still comes, in its place)
+    this.markShown(now);
+    this.lastEnv = env;
     const skipped: GuideLine[] = [];
     const before = this.waiting;
     const dt = this.lastTick >= 0 ? Math.max(0, now - this.lastTick) : 0;
@@ -837,7 +887,7 @@ export class GuideQueue {
     }
     // (calm: a lesson that came while the line up was still new comes in once that line has had its minimum time, DOT-6)
     if (this.cur && this.calm) {
-      const w = this.waiting.find((x) => this.cutsIn(x.line, now));
+      const w = this.waiting.find((x) => !heldBack(x.line, env) && this.cutsIn(x.line, now));
       if (w) {
         this.waiting.splice(this.waiting.indexOf(w), 1);
         this.push(w.line, now);
@@ -979,6 +1029,9 @@ export class GuideQueue {
    *  in full gives way to it by this too (ENG-MUST (B)) */
   private mayStart(b: Waiting, now: number, env: TickEnv): boolean {
     if (env.hold) return false;
+    // (ENG-DOTQ: a repeat, a general line said before, does not start with the level's own line due a blink away ahead: it would be cut
+    //  at once. It waits and comes after that line)
+    if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;
     if (env.danger && !isUrgent(b.line) && !b.line.anyway) return false;
     // (the cards he asked for by tapping: only the breath, R-165.175; on the phone, a card a warning cut short too: it comes back to be
     // read in full, not 30 s later)
@@ -1012,6 +1065,7 @@ export class GuideQueue {
     const c = this.cur;
     if (!c || c.onScreen) return;
     c.onScreen = true;
+    c.landedAt = now;
     // (on the phone, R-165.175: from the moment it is on screen, however long her flight; 1-2 measured 3.7 s on screen of a 5 s line)
     if (now > c.startedAt) c.startedAt = this.readDone ? now : Math.min(now, c.startedAt + 1500);
   }

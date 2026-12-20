@@ -1,0 +1,29 @@
+# plays45-4-6-adult-normal-sideways on fdf87b203a515befa9f8fbc99d26691338467a22 (vite dev in /tmp/claude-0/s/017167299034/scratchpad/wt-page; REL-44/tools/pagebot44.mjs; a fresh save; a still every 0.3 s)
+Sat Dec 19 15:37:58 EST 2026
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"sideways","wall":151,"end":"shrine","g":134.8,"x":20062,"exitX":20100,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Normal NEW MEDALS Flawless! TIME 1:47 SCORE 3,360 BEST – PETALS 22/27 FOES 0 HITS 0 Meeca's trail: A Silver Scale A fish sca"}
+  SAID 4.2s x1083: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 1 x1572: {"op":1,"vis":"visible","x":16,"y":131,"w":281,"h":70,"vw":844,"vh":390} A flag! Fall, and you start again here.
+  SAID 6.6s x1756: DotWhen she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 7.3s x1931: Dot+2When she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 2 x1937: {"op":1,"vis":"visible","x":53,"y":298,"w":359,"h":70,"vw":844,"vh":390} When she dives, jump into her wind and hold on!
+  SAID 14.3s x1937: DotSlide your thumb down to climb down.Skip tips
+  SAID 15s x2015: Dot+1Slide your thumb down to climb down.Skip tips
+  SAID CARD SHOWN 3 x2138: {"op":0,"vis":"hidden","x":334,"y":295,"w":289,"h":85,"vw":844,"vh":390} Slide your thumb down to climb down.
+  SAID 20.2s x3136: DotSee the line in the mist? Get out of it!
+  SAID CARD SHOWN 4 x3625: {"op":1,"vis":"visible","x":16,"y":160,"w":287,"h":47,"vw":844,"vh":390} See the line in the mist? Get out of it!
+  SAID 66.1s x9830: DotFlick up into the trunk to grab it.
+  SAID 67.9s x10318: Dot+1Flick up into the trunk to grab it.
+  SAID CARD SHOWN 5 x10318: {"op":1,"vis":"visible","x":16,"y":144,"w":251,"h":47,"vw":844,"vh":390} Flick up into the trunk to grab it.
+  SAID 69.7s x10825: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID CARD SHOWN 6 x11196: {"op":0,"vis":"hidden","x":256,"y":256,"w":371,"h":65,"vw":844,"vh":390} PokeyDot's flying low. I pretend I haven't noticed. She pret
+  SAID 75s x11687: Dot+1Chimes! Wind's coming.
+  SAID CARD SHOWN 7 x11962: {"op":1,"vis":"visible","x":459,"y":147,"w":190,"h":47,"vw":844,"vh":390} Chimes! Wind's coming.
+  SAID 79.9s x12572: DotGusts blow on a beat. Watch the leaves.
+  SAID CARD SHOWN 8 x13069: {"op":1,"vis":"visible","x":421,"y":312,"w":299,"h":47,"vw":844,"vh":390} Gusts blow on a beat. Watch the leaves.
+  SAID 103.8s x16374: DotLet go early to drop out of her next dive.
+  SAID CARD SHOWN 9 x16620: {"op":1,"vis":"visible","x":418,"y":310,"w":304,"h":47,"vw":844,"vh":390} Let go early to drop out of her next dive.
+  SAID 130.7s x19031: DotShe's gone. Okay. I can breathe again.
+  SAID CARD SHOWN 10 x19519: {"op":0,"vis":"hidden","x":0,"y":0,"w":282,"h":47,"vw":844,"vh":390} She's gone. Okay. I can breathe again.
+  SAID 133.1s x19703: Dot+1She's gone. Okay. I can breathe again.
+EXIT 0
+Sat Dec 19 15:40:36 EST 2026
