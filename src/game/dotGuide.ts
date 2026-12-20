@@ -276,8 +276,8 @@ interface Waiting {
   back?: boolean;
   /** a first-time lesson a level's line came in over (ENG-DQ): it comes once more, right after, unless its move is done or it is stale */
   again?: boolean;
-  /** ENG-CARDLIFE (3): a card a must or a warning cut short (the cutter urgent), coming back to be read in full: dropped once he is LATE.px
-   *  past where it first went up (GuideQueue.firstAt). A card a first-time hazard lesson cut keeps its comeback (ENG-QUEUE ruling 1:
+  /** ENG-CARDLIFE (3): a card a must or a warning cut short (the cutter urgent), or a wayside card the level's own line cut (ENG-47FIX
+   *  job 4, ownCutIn), coming back to be read in full: dropped once he is LATE.px past where it first went up (GuideQueue.firstAt). A card a first-time hazard lesson cut keeps its comeback (ENG-QUEUE ruling 1:
    *  queueBeats.test 1) */
   cutBack?: boolean;
   /** (ruling 2) when it was queued; how long its window clock has stood still since (the goal card, or a camera moment hushing it); and
@@ -615,6 +615,11 @@ export class GuideQueue {
     const l = cur.line;
     // (the tap's lesson rode on the card cut: the next card that waits to be read carries it)
     if (cur.hint) this.tapHint = true;
+    // (ENG-47FIX job 4: a WAYSIDE card (ruling 2's: laid, or a story aside) SAID (on screen, not cut unseen: that one comes next, as it
+    //  was) and cut by the level's own line comes back only near its moment, as one a must or a warning cuts (Waiting.cutBack,
+    //  ENG-CARDLIFE (3)): LATE.px past where it first went up, it is dropped, never said again. 4-7 on the page: way.4-7 up at x 25,256, cut at 25,570 by the warm-air teach, came back at 34,526 on the next climb. A card
+    //  a first-time hazard lesson cuts keeps its comeback in full (ENG-QUEUE ruling 1: push); on a climb x stands still)
+    const wayBack = lateWindowed(l) ? { cutBack: true } : {};
     if (unseen || (early && !this.shownMin.has(l.key))) {
       // (never on screen: not heard, not said; it is next after the level's line, as it was)
       // (ENG-DOTQ: nor a card cut before it has EVER had its minimum time (a first showing, or one coming back to be finished: wantLines job
@@ -624,11 +629,11 @@ export class GuideQueue {
       this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? -1 : undefined });
     } else if (firstTime(l) && !this.again.has(l.key)) {
       this.again.add(l.key);
-      this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? cur.base : undefined, again: true });
+      this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? cur.base : undefined, again: true, ...wayBack });
     } else if (this.storyBack(l, now - cur.startedAt)) {
       // (ENG-MUST (3), the lead 12-15 6:07 PM: a story card cut before its whole reading time is said again in full, once, after the
       //  level's line: 4-2's wayside card cut at 1.5 s of its 14 s was lost)
-      this.waiting.push({ line: l, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(l)), seq: -++this.seq, back: true });
+      this.waiting.push({ line: l, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(l)), seq: -++this.seq, back: true, ...wayBack });
     }
     this.cur = null;
     this.clearCur = false;
@@ -848,14 +853,6 @@ export class GuideQueue {
       //  near where it first went up: LATE.px past it, its moment has gone, and it is dropped. 4-8 on the page: the rocks teach, landed x 730,
       //  cut by the rock-hit must at 1,842, came back at 3,300 and held the collar say. A must is never dropped; on a climb x stands still)
       if (w.cutBack && !isUrgent(w.line) && env.px !== undefined) {
-        const at = this.firstAt.get(w.line.key);
-        if (at !== undefined && Math.abs(env.px - at) > LATE.px) return false;
-      }
-      // (ENG-47FIX job 4: and a WAYSIDE line (ruling 2's: laid, or a story aside) that has been up once, waiting to come back however it
-      //  was cut short (by the level's own teach line too, not only a must or a warning), comes back only while he is near where it first
-      //  went up: LATE.px past it, its moment has gone, and it is dropped, never said again. 4-7 on the page: way.4-7 up at x 25,256, cut
-      //  at 25,570 by the warm-air teach, came back at 34,526 on the next climb. On a climb x stands still)
-      if (lateWindowed(w.line) && env.px !== undefined) {
         const at = this.firstAt.get(w.line.key);
         if (at !== undefined && Math.abs(env.px - at) > LATE.px) return false;
       }
