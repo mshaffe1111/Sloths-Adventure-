@@ -122,7 +122,7 @@ test('every moss run: no stretch over the steepest; every ground end met on a le
 test('no slot under a lip: every ledge, catch and basin under a lip starts at the lip itself (12-19: the bot fell into 50 px slots four times)', () => {
   for (const s of SETTINGS) {
     const M = MARKS_47[s];
-    for (const [name, lip, x0] of [['lip A', M.lipA, M.ledgeA[0]], ['lip B', M.lipB, M.catchB[0]], ['lip D', M.lipD, M.ledgeD[0]], ['the spray', M.sprayLip, M.basin[0]], ['the chain', M.chainLip, M.chainBasin[0]], ['the long one', M.longLip, M.pipeStep[0]], ['lip E', M.lipE, M.catchE[0]]] as const) {
+    for (const [name, lip, x0] of [['lip A', M.lipA, M.ledgeA[0]], ['lip B', M.lipB, M.catchB[0]], ['lip D', M.lipD, M.ledgeD[0]], ['the spray', M.sprayLip, M.basin[0]], ['the chain', M.chainLip, M.chainBasin[0]], ['the long one', M.longLip, M.pipeStep[0]], ['lip E', M.lipE, M.catchE[0]], ['lip F', M.lipF, M.catchF[0]]] as const) {
       assert.equal(x0, lip.x, `${s}: ${name}'s floor under it starts ${x0 - lip.x} px past the lip`);
     }
   }
@@ -136,6 +136,10 @@ test("the climbs (the lead's plan, 12-19): lips D and E each throw him onto a ca
       assert.ok(climbs.some((c) => c.x === top[0] - 24 && c.top === top[2] && c.bottom === low[2] && c.bottom - c.top === 1800), `${s}: ${name}'s vine`);
     }
     assert.ok(climbs.some((c) => c.top === M.upLedge[2] && c.bottom - c.top === 1300) && climbs.some((c) => c.top === M.upTop[2] && c.bottom === M.upLedge[2] && c.bottom - c.top === 1300), `${s}: back up the mountain`);
+    // (the +15 s plan (a), the lead 12-19 5:50 PM: the closing slide's lip F over a catch 600 under, a vine of 1,300 to the last floor)
+    assert.equal(M.catchF[0], M.lipF.x, `${s}: lip F's catch starts at the lip`);
+    assert.equal(M.catchF[2] - M.lipF.y, 600, `${s}: lip F's catch`);
+    assert.ok(climbs.some((c) => c.x === M.last[0] - 24 && c.top === M.last[2] && c.bottom === M.catchF[2] && c.bottom - c.top === 1300), `${s}: lip F's vine to the last floor`);
   }
 });
 
@@ -204,12 +208,13 @@ test('played: the moss line is said on the level moss after the first slide, the
   } finally { setDifficulty('normal'); }
 });
 
-test('played: the second fork needs the leaf: a tap at its lip never lands on the high shelf; Jump held from just before it does (both settings)', () => {
+test('played: the second and third forks need the leaf: a tap at the lip never lands on the high shelf; Jump held from just before it does (both settings)', () => {
   try {
     for (const s of SETTINGS) {
       setDifficulty(s);
       const M = MARKS_47[s];
-      const run = M.runs.find((q) => q.name === 'high road by leaf')!.run;
+      for (const [name, fork, high] of [['high road by leaf', M.fork2, M.high2], ['the long one', M.fork3, M.high3]] as const) {
+      const run = M.runs.find((q) => q.name === name)!.run;
       const fly = (hold: number) => {
         const r = new RealPlay('4-7', 1, cfg());
         const e = r.e as unknown as { mossRide: { v: number } | null };
@@ -219,15 +224,16 @@ test('played: the second fork needs the leaf: a tap at its lip never lands on th
         for (let i = 0; i < 30 * 12; i++) {
           let pad: Record<string, boolean> = {};
           if (!e.mossRide && r.p.grounded && pressed < 0) pad.right = true;
-          if (pressed < 0 && e.mossRide && r.p.x >= M.fork2.x - 40) { pad = { press: true, jump: true }; pressed = r.t; }
+          if (pressed < 0 && e.mossRide && r.p.x >= fork.x - 40) { pad = { press: true, jump: true }; pressed = r.t; }
           else if (pressed >= 0 && r.t - pressed < hold) pad.jump = true;
           r.frame(pad);
-          if (pressed >= 0 && r.t - pressed > 0.2 && (r.p.grounded || e.mossRide)) return !e.mossRide && Math.abs(r.p.y - M.high2[2]) < 4;
+          if (pressed >= 0 && r.t - pressed > 0.2 && (r.p.grounded || e.mossRide)) return !e.mossRide && Math.abs(r.p.y - high[2]) < 4;
         }
         return false;
       };
-      assert.equal(fly(0.1), false, `${s}: a tap reached the high shelf`);
-      assert.equal(fly(3), true, `${s}: Jump held did not reach the high shelf`);
+      assert.equal(fly(0.1), false, `${s}: ${name}: a tap reached the high shelf`);
+      assert.equal(fly(3), true, `${s}: ${name}: Jump held did not reach the high shelf`);
+      }
     }
   } finally { setDifficulty('normal'); }
 });

@@ -1,0 +1,2 @@
+normal: SHRINE at 149.2 s; lives 0 -> undefined; hits 0
+  spawn@0.0  mossSay@5.4  lipA@16.4  lipB@19.2  lipC@23.6  roadsSay@29.2  fork@32.2  panel@40.4  fork2@44.0  rockSay@47.7  warmSay@52.1  half@58.7  sprayLip@64.4  lipD@73.3  chainLip@87.1  fork3@111.6  longLip@113.1  pipeLip@114.6  lipE@125.2  lipF@140.3
