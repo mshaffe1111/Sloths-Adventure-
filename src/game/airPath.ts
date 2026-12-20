@@ -124,6 +124,26 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
   };
 }
 
+/**
+ * is there room for him to stand anywhere on top of `p` (his height clear over some part of it: no wall's body there, no other top within
+ * his height over it)? A piece with none (a pit's lip laid under the ground's end, a log inside a bank) is buried: no air reaches it,
+ * and whether it is stood on is not this file's question (the level check keeps what it said of it before).
+ */
+export function roomOn(p: Platform, world: AirWorld): boolean {
+  let open: Array<[number, number]> = [[p.x, p.x + p.width]];
+  for (const c of world.walls) {
+    if (c === p || !(p.y > c.y && blockBeside(p.y, world.height, c))) continue;
+    open = cut(open, c.x - world.half, c.x + c.width + world.half);
+    if (!open.length) return false;
+  }
+  for (const q of world.lids) {
+    if (q === p || !(q.y < p.y && q.y > p.y - world.height)) continue;
+    open = cut(open, q.x, q.x + q.width);
+    if (!open.length) return false;
+  }
+  return true;
+}
+
 /** spans less x0..x1 */
 function cut(spans: Array<[number, number]>, x0: number, x1: number): Array<[number, number]> {
   const next: Array<[number, number]> = [];

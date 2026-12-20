@@ -22,7 +22,7 @@ import { lineHop } from './lineReach.ts';
 import type { Rope } from './types.ts';
 import type { Zone } from './zones.ts';
 import { maxRise } from './protoCheck.ts';
-import { airFrom, type AirWorld } from './airPath.ts';
+import { airFrom, roomOn, type AirWorld } from './airPath.ts';
 import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
@@ -910,14 +910,17 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   };
   /** a piece that moves (a drifting log, a moving piece, a lift's or a wheel's stop) is not where it is laid: the air is not asked */
   const goes = (p: Platform) => p.type === 'moving' || p.type === 'drift' || !!p.lift || !!p.wheel || !!p.push;
+  // (a buried landing, no room over it to stand, is not this test's: the links stand as they were. roomOn, airPath.ts)
+  const roomMemo = new Map<Platform, boolean>();
+  const room = (b: Platform) => { let r = roomMemo.get(b); if (r === undefined) roomMemo.set(b, (r = roomOn(b, air))); return r; };
   const airLedge = (a: Platform, b: Platform): boolean => {
-    if (goes(a) || goes(b)) return true;
+    if (goes(a) || goes(b) || !room(b)) return true;
     const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b);
     if (!wallNear(Math.min(ax0, bx0) - BODY_HALF, Math.max(ax1, bx1) + BODY_HALF, a.y - airRise() - BODY_H, Math.max(a.y, b.y))) return true;
     return landsFrom(a, { x0: ax0, x1: ax1, y0: a.y, y1: a.y }, 'ledge', b);
   };
   const airClimb = (v: Vine, b: Platform): boolean => {
-    if (goes(b)) return true;
+    if (goes(b) || !room(b)) return true;
     // (his body on the climb: the engine holds him at the vine's x, his 19 px half each side, engine.ts)
     const x0 = v.x - 19, x1 = v.x + 19, [bx0, bx1] = ext(b);
     if (!wallNear(Math.min(x0, bx0) - BODY_HALF, Math.max(x1, bx1) + BODY_HALF, v.topY - airRise() - BODY_H, Math.max(v.bottomY, b.y))) return true;
@@ -960,6 +963,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     blocks = plats.filter((p) => p.type === 'solid' && p.height >= 50 && !p.broken && !p.push);
     // (the air between a take-off and a landing, airPath.ts: the walls as above, and every solid piece that stands where it is as a lid)
     floods.clear();
+    roomMemo.clear();
     air = { walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: LAND_HALF + 7, lo: stripLo, hi: stripHi };
 
     // 1. jumps between platforms (only compare neighbours within a plausible horizontal window)
