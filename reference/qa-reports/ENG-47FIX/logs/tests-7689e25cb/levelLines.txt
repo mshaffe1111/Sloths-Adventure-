@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: normal: every 4-4 toy row passes the level check
+ok 1 - normal: every 4-4 toy row passes the level check
+  ---
+  duration_ms: 286.731494
+  type: 'test'
+  ...
+# Subtest: normal: a line taken out of the way, or the broken line's gust, leaves the far side out of reach
+ok 2 - normal: a line taken out of the way, or the broken line's gust, leaves the far side out of reach
+  ---
+  duration_ms: 107.504016
+  type: 'test'
+  ...
+# Subtest: easy: every 4-4 toy row passes the level check
+ok 3 - easy: every 4-4 toy row passes the level check
+  ---
+  duration_ms: 40.16716
+  type: 'test'
+  ...
+# Subtest: easy: a line taken out of the way, or the broken line's gust, leaves the far side out of reach
+ok 4 - easy: a line taken out of the way, or the broken line's gust, leaves the far side out of reach
+  ---
+  duration_ms: 28.883117
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1988.588171
+EXIT 0
