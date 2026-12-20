@@ -1,11 +1,12 @@
 # ENG-MOSSBODY report: the moss run's rock is rock; the bots leave the fork's high shelf
 
 Lane ENG-MOSSBODY (Opus 5.5 high), branch t-eng-mossbody, base bca8adf8a (origin/t-direct-47). Brief:
-reference/handoffs/briefs-1219/eng-mossbody.txt (ccr-30301e37-pzupmq). Started 4:08 PM ET. Head: see the last commit on the branch
-(the code head is f1a928343; this report and its logs ride on top of it). Every time below is Eastern, from `TZ=America/New_York date`.
+reference/handoffs/briefs-1219/eng-mossbody.txt (ccr-30301e37-pzupmq), and job (4) from the lead's message of 4:35 PM (a flag on a
+moss run; it reached this session at 5:12 PM). Started 4:08 PM ET. The code head is b8dcf2f3e; this report and its logs ride on top.
+The proof table's first block ran at f1a928343 (jobs 1-3); THE BAR AGAIN block below ran at b8dcf2f3e (jobs 1-4), the final head. Every time below is Eastern, from `TZ=America/New_York date`.
 Logs: `logs/` beside this file. Stills: `stills/`. Every count line is copied from its log; CHECKED by me unless marked REPORTED.
 
-## What changed (file:line at f1a928343)
+## What changed, jobs 1-3 (file:line at f1a928343)
 1. ENGINE, cause 1: the rock under a run.
    - `src/game/mossBody.ts` (new, pure): `MOSS_FACE` (the lip face's numbers, moved here: `pieces/mossPiece.ts:43` MOSS_LAY.face IS
      this object, so the drawing and the solid read one set of numbers); `mossFaces` (each run's two side faces: straight down at a ground
@@ -67,6 +68,48 @@ where he fell. child Easy seed 7 the same place. Gone at head (castBots 4-7 head
 | generality | `generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known` PASS | inline |
 | tsc | `npx tsc --noEmit -p .` exit 0 at f1a928343 | inline |
 
+## THE BAR AGAIN, on the final head b8dcf2f3e (jobs 1-4; logs/final/)
+| Bar item | Counts line | Log |
+|---|---|---|
+| castBots 4-7 seeds 1-12 both, every bot | every row `PASS 12/12`: 108/108, rescues 0, lives 0 (base bca8adf8a: every row 0/12) | logs/final/cast4-7-head.txt, logs/cast47-base.txt |
+| castBots 4-1..4-6 seeds 1-12 both | each base = head, identical summary files, every row 12/12 | logs/final/cast4-N-head.txt, logs/cast4-N-base.txt |
+| slideBots seeds 1-12 | `slideBots seeds 1-12: 540/540 PASS, valley set-backs 0` (base the same) | logs/final/slideBots-head.txt |
+| realReach 4-7 | Normal and Easy: `exitReached true; traps 0 []; dieOnly 0; reached 26; platforms 23; missed 0` | logs/final/rr47-*.txt |
+| lockall --layouts 16 --check (the base's record) | `lock: 102/102 stages unchanged` | logs/final/lock-head.txt |
+| tsc / generality | exit 0 / `103 engine files ..., 26 literals, 26 known` PASS | inline |
+| test files, each its own process | mossFlag 2/2, mossBody 6/6, mossSlide 24/24, mossCam 4/4, mossEdge 6/6, mossPipe 4/4, mossRoads 7/7, mossRocks 7/7, mossSpray 4/4, mossEnd 10/10, realReachMoss 10/10, slideBots.test 11/11, mossArt 7/7, gen2/mossLay 7/7, firsttimer.test 27/27, castBots.test 30/30, directLevel47 10/10: `# fail 0` each | logs/final/t-*.txt |
+| levels.test (it reads the level check) | `# tests 14 # pass 13 # fail 1`: the one red is 4-7's flag spacing (`flag gap 2500; flag gap 5050; ... 6200`), the flags DIRECT-47 is laying on the runs now: not mine | logs/final/t-levels.txt |
+| drawcheck, alone | `played 48 of 48 asked (scenario x orientation)` `PASS (1051 s)` | logs/final/drawcheck-head.txt |
+
+## Job (4): a flag on a moss run (the lead's ruling, 4:35 PM)
+- `src/game/mossSlide.ts` `mossFlagRide`: the speed a ride from the run's top has at a point (walked onto the higher ground end at
+  walking pace, nothing pressed on the slopes, walking on after a stop on level moss), by mossStep itself; null where that ride never
+  reaches the point on the moss (past a throw, off a ground end, stopped in a valley before it). `mossFlagFault`: the level check's
+  refusals (a flag in a valley; one whose ride on stops in a valley: the set-back would loop; one only reached through a throw).
+- `src/game/engine.ts` `mossPutBack`, called by every put-back (respawnAtCheckpoint: a lost life, a flag resumed; softFall: a valley's
+  set-back, Easy's soft falls): every put-back ends the slide he was on; put back where a run's surface is (a flag on a run, no floor
+  there) he comes back RIDING at that speed. `mossFrame` holds him at the flag, his speed kept, while the respawn's iris opens
+  (0.45 s): without the hold he was 270 px down the slope before the screen opened (still `flag-...-0` taken before the hold: he was
+  already off the flag at 0.06 s).
+- `src/game/levelCheck.ts` (the checkpoints): a flag with no floor under it on a run he comes onto stands unless mossFlagFault refuses it.
+- The flag is drawn as any flag (stageArt.ts drawCheckpointArt, its post's foot at the flag's y): on the slope it stands upright, its
+  foot on the moss surface (stills).
+- BASE, named: put back at a flag on a run (the toy's, near the slope's foot), he is put in the air at rest, caught by the moss at
+  v 30, never reaches the lip, rocks in the dip and is set back to the same flag: 2 valley set-backs in 15 s, for ever. (A flag is never
+  taken on 4-7's runs today: the level check refuses any flag off a floor.)
+
+| Bar item (job 4) | Counts line | Log |
+|---|---|---|
+| RED base (base engine and level check, my mossSlide.ts for the import) | `# tests 2 # pass 0 # fail 2` ("back at the flag he is not on the moss (no ride)"; "the plain flag refused") | logs/mossFlag-red-base.txt |
+| GREEN head | `# tests 2 # pass 2 # fail 0` (see THE BAR AGAIN) | logs/final/t-mossFlag.txt |
+| PLANT: mossPutBack's call out (engine.ts respawn) | `# tests 2 # pass 1 # fail 1` ("back at the flag he is not on the moss (no ride)") | logs/mossFlag-plant.txt |
+| PLANT: the level check's moss-flag rule out | `# tests 2 # pass 1 # fail 1` ("the plain flag refused") | logs/mossFlag-plant-check.txt |
+| Stills, 4-7's long run, a flag laid at x 35600 on it, put back as after a lost life (the engine's respawnAtCheckpoint), the world held still for each capture (the engine's pause) | 0.12 s: `{"x":35600,"y":6933,"riding":true,"v":580}` the iris opening on him at his flag (Normal; Easy v 490); 0.6 s: just off it, riding at the ride's speed; 1.5 s riding on | stills/flag-4-7-{normal,easy}-flag-{0,a,b}-{upright,sideways}.jpg, logs/shoot-flag-*.txt |
+
+The look: the iris opens on him at his flag, the post upright on the slope, its foot on the moss; the camera and the lines ("9 lives
+left") as on any respawn; then the speed camera frames ahead of him as on any slide (upright, the flag leaves the frame on the left as he
+goes). Not checked: a flag laid in 4-7's own data (DIRECT-47 lays them; the stills lay one at run time on the real page).
+
 ## The look (stills: `stills/`, the real page, 390x844 and 844x390 at 2x)
 - base: `base-4-7-normal-lipE-set-*` he stands on lip E's catch ledge at x 43125; `base-4-7-normal-lipE-catch-*` after Left held 0.9 s:
   `{"x":42815,"y":10165,"grounded":false}`, inside the rock (the frame is all rock; he is not in it).
@@ -77,6 +120,7 @@ where he fell. child Easy seed 7 the same place. Gone at head (castBots 4-7 head
   ledge's mossy cap. Closing that slot is a drawing job (the lip face, or the ledge's start at the face).
 
 ## Found, not mine
+- levels.test: 4-7's flags more than 2,300 px apart (DIRECT-47's data, being laid on the runs now).
 - 4-7 kid Normal runs under the 2-minute floor (`under the floor 6`, median 120 s) now that nothing stalls him: 4-7's time (DIRECT-47).
 - The drawn slot under each lip (above).
 - `fell back down from here N times` names the route's best point, not where he fell: it sent cause 3 to the vine (firsttimer.ts rescue note).
@@ -84,6 +128,7 @@ where he fell. child Easy seed 7 the same place. Gone at head (castBots 4-7 head
 ## Learned
 - When something is drawn as solid, its solid shape should come from the drawing's own numbers (one object both read), or the two drift.
 - A bot rule's guessed cause is a print away: one FTDBG line on the two press rules named the real one in a minute.
+- A still of something fast must hold the world for the capture (the engine's pause): at 600 px/s he moved 270 px while it was taken.
 
 ## Hours and cost
-Started 4:08 PM ET; checkpoint (1) red 4:23 PM; (1)(2)(3) 4:36 PM; report 5:11 PM (about 1 h 05 m; budget 1 h 30). Cost: get_session gives no figure (REPORTED: none shown).
+Started 4:08 PM ET; checkpoint (1) red 4:23 PM; (1)(2)(3) 4:36 PM; jobs 1-3 reported 5:11 PM (about 1 h 05 m; budget 1 h 30); job (4) reached me 5:12 PM, sized to the lead 5:14, bar green at b8dcf2f3e 5:46 PM (about 35 m; budget 45 m); report 6:03 PM (hard stop 7:00 PM). Cost: get_session gives no figure (REPORTED: none shown).
