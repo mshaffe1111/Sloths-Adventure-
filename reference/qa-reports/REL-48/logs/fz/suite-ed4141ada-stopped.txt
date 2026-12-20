@@ -1,0 +1,1 @@
+STOPPED by REL-48 at 7:37 PM ET: the head moved (B, C, D1, D4); CI runs the whole suite on the freeze. Results so far: 3276 ok, 1 not ok (the known TODO R-165.312)

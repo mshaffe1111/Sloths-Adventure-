@@ -1,0 +1,7 @@
+head 78d078115: every test file that uses dotGuide (67 files); start 7:19 PM
+# tests 605
+# pass 605
+# fail 0
+# todo 0
+EXIT 0
+end 7:22 PM
