@@ -1698,6 +1698,8 @@ export const LEAF_HOLD = { vy: 150, age: 0.4 } as const;
  *  the rule alone let go, folded it, and opened it again, frame after frame: 4-85's kid fluttered down short into the moss, ENG-42A P8) */
 /** a far side at most this far under his ledge (px) is read for a double by a bot that knows the leaf (jumpFor) */
 const LEAF_LOW = 200;
+/** riding moss (mossRide): faster than this (px/s) along the route's way is a ride, never a fall back */
+const MOSS_RIDE_MOVING = 60;
 /** a crumble keeps the pad pause (padPause) only when it still has this long (s) past the beat before it gives */
 const CRUMBLE_BEAT = 0.4;
 /** a vine he holds (followVine): a route point within `across` px of its x is on it; one at most `below` px under his feet is not behind
@@ -9338,6 +9340,25 @@ export class FirstTimerRun {
   }
 
   /**
+   * RIDING MOSS FORWARD (ENG-BOTS1 job 7): grounded on a moss run (the engine's mossPaths, World 4's slide), still moving the way the route
+   * runs from his place on it. The off-route rewind read the ride through a dip as falls back where the route's next point past the dip
+   * sits lower (4-7's last run, ending on lip F over a catch: kid and adult Easy 0/40, 'fell back down from here 3 times' at x ~47,074,
+   * rescued at 47,853, riding at vx 509 -> 476 with no input). A person just rides it. Only the COUNT is skipped: the rewind still finds his
+   * place again (holding the rewind itself left his place behind a lip on Normal: every bot rescued at x ~40,355, 'an open drop ahead').
+   * Read structurally: a stage with no moss never has it
+   */
+  private mossRiding = false;
+  private mossRide(p: PlayerState): boolean {
+    if (!p.grounded || Math.abs(p.vx) < MOSS_RIDE_MOVING) return false;
+    const runs = (this.e as unknown as { mossPaths?: ReadonlyArray<{ x0: number; x1: number }> }).mossPaths ?? [];
+    if (!runs.some((m) => p.x >= m.x0 && p.x <= m.x1)) return false;
+    const pts = this.prog.pts, i = this.prog.cur;
+    if (!pts.length) return false;
+    const run = pts[Math.min(i + 10, pts.length - 1)].x - pts[Math.max(i - 10, 0)].x;
+    return run !== 0 && Math.sign(run) === Math.sign(p.vx);
+  }
+
+  /**
    * HIS PLACE FOLLOWS HIM UP A VINE (ENG-BOTS1 jobs 2-4). Progress.step follows him only VINE_FOLLOW.window points on, so a vine caught in
    * the AIR past that (4-7's 1,800 px catch vines: thrown off a lip, caught 46+ points on, cur 1310 at the lip x 30445 while he climbed at
    * 31426) or a vine the route does not run up (it arcs from the vine's foot to the ledge beside: 4-9's x 6000) left his place behind:
@@ -9376,6 +9397,8 @@ export class FirstTimerRun {
     const onLine = p.isVineSwinging && !!sim.vines.find((q) => q.id === p.swingVineId)?.line;
     let more = this.prog.step(onLine ? { x: p.x, y: p.y, hanging: true } : p);
     if (this.followVine(p)) more = true;
+    // (riding moss forward is never a fall back: job 7, mossRide. His place is still found again (the rewind), it is only not counted)
+    this.mossRiding = this.mossRide(p);
     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
     // landings: did the jump get him on?
     const held = p.climbing || p.isVineSwinging || p.hanging;
@@ -9450,7 +9473,7 @@ export class FirstTimerRun {
         // (a rewind by `under` alone is never counted as a fall-back: a hop's top pulls his place back up onto the leg over him
         //  (Progress.step), and counted, three hops were 'fell back down from here 3 times' and a rescue (2-6 adult N 33 -> 23); counted
         //  after a takeoff over 175 px up, falls the old rewind never saw (off under 260) became rescues (kid E 15 rows moved). BUILD-26f)
-        const fell = far;
+        const fell = far && !this.mossRiding;
         // (the same fall three times, never getting higher: noted as a loop and he is put past it, as the same death three times is.
         // bot-fix 2026-11-01: each fall moved his place back down the way, so the climb back up counted as progress and the 20 s clock
         // never ran out: on 1-4 he climbed and fell from the same branch every 24 s until the cap, and the run read "time")
