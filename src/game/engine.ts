@@ -14,7 +14,7 @@ import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
-import { FERN_HMM, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { FERN_HMM, firstOf, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -2430,10 +2430,15 @@ export class GameEngine {
         // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
         // (nor in a bead room's dark: the glow-bead he carries is its light, ENG-BEADLINE)
         if (zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes())) continue;
-        // (ENG-CARDLIFE job 4: ONE card per gust: a lane whose card was the kit's tip about it says no zone line; the next lane of its kind
-        //  still may)
+        // (ENG-CARDLIFE job 4: ONE card per gust: a lane whose card was the kit's tip about it says no zone line, once the zone line's thing
+        //  is already taught on this save (the lead's ruling (B), 12-19 7:55 PM: a first-time teach is never dropped, it teaches how to read
+        //  the beat); the next lane of its kind still may)
         const zi = zones.indexOf(z);
-        if (this.gustCarded.has(zi)) continue;
+        if (this.gustCarded.has(zi)) {
+          const zt = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(this.currentStage.config.id, `tip:${t}`), chimed);
+          const m = zt ? firstOf(zt.text) : undefined;
+          if (m && seenSkills().has(`mech:${m}`)) continue;
+        }
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
