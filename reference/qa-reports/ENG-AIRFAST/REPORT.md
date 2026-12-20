@@ -3,8 +3,20 @@
 Base t-eng-spire3 590cd46b7 (code 1234a6a7a). Start 3:49 PM ET 12-20 (first `date`). Every time is pasted from
 `TZ=America/New_York date`; every hash from git. CHECKED = by me, on the log named (logs/ in this folder).
 
-## FIRST: where it stands, and the exact next step
-(filled at the end)
+## FIRST: where it stands, and the exact next step (6:17 PM ET, at the hard stop)
+Code head **92710970b** (commits ba4a7dd68 .. 92710970b on t-eng-airfast; later commits are logs/report). Every bar run is on 92710970b.
+- (a) SAME ANSWERS: **PASS** (CHECKED). (b) COST: **PASS, narrowly** (1.229x, line 1.25x; CHECKED). (c) PHONE LOAD: **9 of 10 within
+  +25%; 1-1 Easy 1.26x** (CHECKED; why below). (d) CI SHARD: **NOT A FAIR COMPARISON as run** (see (d)). (e) tsc, generality, lock:
+  **PASS**; the 134 levelCheck test files: **35 run, 35 green, 99 NOT RUN** (paused for the timed runs, then out of time).
+- Outside the brief's file list: src/game/physics.ts (fillFar) and src/game/reachFill.test.ts. Told the lead at 4:18 PM; no answer seen.
+**Exact next step:** (1) run the remaining 99 of the 134 files one process each on 92710970b: `grep -rlE "levelCheck\.ts'" src tools
+--include=*.test.ts | sort | tail -n +36`, one `npx tsx --test <file>` each (the first 35 are logs/lc-importers-head-92710970b.txt);
+also every test importing physics.ts, since fillFar is in it (the simplest: deploy.yml's 6 shards on the head). (2) (d) again, like for
+like: the SAME file list on base and head (head's shard 5 list less levelCheckPocket.test.ts, run on both; or levelCheckRoof + the
+pocket test alone), alone, timed. stageSheets.test.ts's red (#794, W4_FALL_STAGES lacks 4-9) was started alone on base and head at the
+stop: logs/preload-{base,head}.txt if they landed; if base is red too it is inherited (4-9's data), not this lane's. (3) If the lead wants margin on (b)/(c): the flood's setup is now most of the air test (88 rows, 11
+walls, 18 lids a flood, ~24 us); the next exact cut is fewer floods (a take-off's start row proves same-height landings without a flood,
+18% of asks), not a faster flood.
 
 ## Where the 75 s went (the profile, before any change)
 lcdump --layouts 1 (204 builds), alone (logs/profile-layouts1.txt): base 6de38171b `seconds=42`, 1234a6a7a `seconds=74` (instrumented).
@@ -31,8 +43,35 @@ of a layouts-1 run; 3-1 alone 2.7 s of its 4.7 s. Cold per process, so a phone p
   the head (logs/reachfill-head.txt).
 
 ## The bar
-(filled at the end)
+| Bar | Result | Log |
+|---|---|---|
+| (a) head vs 1234a6a7a's dump (SPIRE3's job1-lcdump-head-1234a6a7a.txt), layouts 16 | `compared 3264 builds` `reached ids changed: 0 builds {}` `errors changed: 0 builds {}` `stats only (same errors, same reached ids): 0 builds {}`; raw line diff of every field: `0 lines`. Head dump `COUNTS builds=3264 stages=102 buildsWithErrors=112 seconds=1012` EXIT 0 (not alone) | logs/lcdump-diff-1234a6a7a-vs-head.txt, logs/lcdump-raw-diff-1234a6a7a-vs-head.txt, logs/lcdump-head-92710970b.txt |
+| (a) head vs base 6de38171b, diffed against SPIRE3's base vs 1234a6a7a | `reached ids changed: 125 builds` (the same 14 stages, the same counts); diff of the two diffs: exit 0, `0` lines | logs/lcdump-diff-base-vs-head.txt, logs/lcdump-diff-of-diffs.txt |
+| (a) levelCheckPocket.test.ts | `# pass 3 # fail 0` (after every commit; and in the 134-file run, logs/lc-importers-head-92710970b.txt) | - |
+| (b) lcdump --layouts 4 alone, 3 runs each, interleaved, `uptime` before each | base 6de38171b `seconds=181/166/155` (median 166); 1234a6a7a `291/290/273` (median 290, 1.75x); head 92710970b `209/202/204` (median **204 = 1.229x**, line 207.5). This box ran slower than SPIRE3's (base 137 there); the ratio is the measure | logs/barb-lcdump-layouts4-3x3-alone.txt |
+| (c) phone load: engine.ts:1343's own expression (`withGoals(generateStage(config,'normal'))`, Easy `easyStage(withGoals(generateStage(config,'easy')))`), timed with performance.now around it, ONE call in a FRESH node process each (a phone's first load: every cache cold), 5 reps, base / 1234a6a7a / head interleaved, alone | medians ms, base / 1234a6a7a / head: 4-9 N 8/8/7, E 8/8/8; 4-5 N 9/7/7, E 8/7/9; 1-1 N 192/318/217 (1.13x), **E 197/396/248 (1.26x)**; 3-1 N 890/3378/894 (1.00x), E 1280/4921/1126 (0.88x); 9-3 N 134/205/163 (1.22x), E 163/214/195 (1.20x) | logs/barc-phone-load-cold-5reps.txt |
+| (d) deploy.yml shard 5/6 (sorted files mod 6: base's holds levelCheckRoof.test.ts, head's levelCheckPocket.test.ts) | base `seconds=666 rc=1 # tests 991 # pass 989 # fail 2` (inherited: #46 "every packed piece and art file is drawn...", #683 "piece hook: render() draws every layer once..."); head `seconds=1041 rc=1 # tests 933 # pass 931 # fail 2` (#46 as base; #794 stageSheets.test.ts `W4_FALL_STAGES: the stages with falls` expected ['4-8'], got ['4-8', '4-9']: a 4-9 data list, not the air test; run alone on base and head, see FIRST). NOT LIKE FOR LIKE: the head's one new test file moves every later file to the next shard, so the two shards hold different files | logs/bard-shard5.txt |
+| (e) tsc | `EXIT 0` | logs/tsc-head.txt |
+| (e) generalitycheck | `generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known` `PASS` | logs/generality-head.txt |
+| (e) lock, layouts 4 | head vs a 1234a6a7a record: `lock: 102/102 stages unchanged` EXIT 0; head vs a 6de38171b record `--intended 9-3`: `lock: 101/102 stages unchanged`, `9-3 (intended): collectibles, dress` EXIT 0 (as SPIRE3's) | logs/lock-*.txt |
+| (e) the files importing levelCheck.ts, one process each | 134 today (`grep -rlE "levelCheck\.ts'"` over *.test.ts; SPIRE3 counted 105): **35 run, 35 green, 0 red; 99 not run** | logs/lc-importers-head-92710970b.txt |
+| reachFill.test.ts (physics.ts fillFar) | RED on 6de38171b `flew 58054091 air frames (ceiling 21600)` EXIT 1; GREEN head `# pass 7 # fail 0` | logs/reachfill-red-base.txt, logs/reachfill-head.txt |
+
+Why 1-1 Easy is over: a cold first load builds 1-1 through the gen2 pipeline's repeated checks (checkAndRepair, the proven-seed build),
+each with its own floods, and a fresh process has no reach memo yet; the head's floods cost +51 ms there (median 248 vs 197 ms; reps
+223-318 vs 176-223, the noisiest pair). 1234a6a7a was +201 ms. 3-1 gets faster than base because fillFar also serves base's own
+past-the-table asks. 4-9 and 4-5 load in ~8 ms on all three versions on this path (not traced why; the same on base).
 
 ## Found, not mine
+- Shard 5/6's two reds on base 6de38171b: #46 (packed piece / art file drawn or allow-listed) and #683 (piece hook render layer order).
+- SPIRE3's flood answers depend on the order landings are asked (a take-off's flood keeps the bottom of its first ask and triples it
+  for a deeper one; a deeper flood can reach more). Kept exactly as it is here (the job was same answers), but it is order-dependent.
+
 ## Learned
+- Time the bar's own measure early: layouts 4 weighed the per-flood setup far more than layouts 1 did (layouts 1 said 1.2x when
+  layouts 4 said 1.31x). And a new test file reshuffles deploy.yml's shards: compare shards by file list, never by number.
+- A replay bench (real floods captured from real stages, replayed against candidate airPath files) answers in 3 s what lcdump answers
+  in 60 s with +-15% noise.
+
 ## Hours and cost
+3:49 PM to 6:17 PM ET, about 2.5 h (budget 2 h, hard stop 2 h 45). Cost: not read (get_session not called before the stop).
