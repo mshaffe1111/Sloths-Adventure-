@@ -521,25 +521,31 @@ test("a zooming camera keeps the painted bank wall (2-6's): across a scale chang
   }
 });
 
-test("the lip's keying fringe is found from each column's own alpha edge and recoloured to the band above, alpha kept; a root and a clean edge are left as painted (ENG-SOILSEAM: World 4's warm hairline along the band's bottom)", () => {
-  const W = 3, H = 40;
-  const px = new Uint8ClampedArray(W * H * 4);
-  const set = (x: number, y: number, r: number, g: number, b: number, a: number) => px.set([r, g, b, a], (y * W + x) * 4);
+test("the lip's keying fringe is found from each column's own alpha edge and recoloured to the band above, alpha kept; a root, a clean edge and a lip with no fringe are left as painted (ENG-SOILSEAM: World 4's warm hairline along the band's bottom)", () => {
+  const W = 6, H = 40;
   const band = [66, 96, 103] as const;
-  // (column 0: a band rows 5-24 with World 4's warm fringe on its last rows and the edge under it; column 1: a band whose edge is no
-  //  warmer; column 2: a brown root running on from the band to row 38)
-  for (let y = 5; y <= 24; y++) for (let x = 0; x < 3; x++) set(x, y, ...band, 255);
-  set(0, 23, 96, 94, 96, 254); set(0, 24, 96, 94, 96, 250); set(0, 25, 93, 86, 84, 111); set(0, 26, 74, 61, 55, 29);
-  set(1, 24, 60, 90, 99, 252); set(1, 25, 58, 88, 97, 120);
-  for (let y = 25; y <= 38; y++) set(2, y, 90, 60, 40, 255);
-  const before = Uint8ClampedArray.from(px);
-  const warm = (x: number, y: number, a = px) => a[(y * W + x) * 4] - a[(y * W + x) * 4 + 2];
-  assert.ok(warm(0, 24, before) - (band[0] - band[2]) > 30 && warm(0, 25, before) - (band[0] - band[2]) > 30, 'the fringe is warm before');
+  const lipOf = (fringed: number[]) => {
+    const px = new Uint8ClampedArray(W * H * 4);
+    const set = (x: number, y: number, r: number, g: number, b: number, a: number) => px.set([r, g, b, a], (y * W + x) * 4);
+    for (let y = 5; y <= 24; y++) for (let x = 0; x < W; x++) set(x, y, ...band, 255);
+    // (fringed columns: World 4's warm last rows and the edge under them; column 4: an edge no warmer; column 5: a brown root on to row 38)
+    for (const x of fringed) { set(x, 23, 96, 94, 96, 254); set(x, 24, 96, 94, 96, 250); set(x, 25, 93, 86, 84, 111); set(x, 26, 74, 61, 55, 29); }
+    set(4, 24, 60, 90, 99, 252); set(4, 25, 58, 88, 97, 120);
+    for (let y = 25; y <= 38; y++) set(5, y, 90, 60, 40, 255);
+    return px;
+  };
+  const warm = (a: Uint8ClampedArray, x: number, y: number) => a[(y * W + x) * 4] - a[(y * W + x) * 4 + 2];
+  const px = lipOf([0, 1, 2, 3]), before = Uint8ClampedArray.from(px);
+  assert.ok(warm(before, 0, 24) - (band[0] - band[2]) > 30, 'the fringe is warm before');
   const n = despillLip(px, W, H);
-  for (const y of [23, 24, 25, 26]) {
-    assert.ok(warm(0, y) - (band[0] - band[2]) <= FRINGE_WARM, `row ${y}: the fringe takes the band's colour (warmth ${warm(0, y)})`);
-    assert.equal(px[(y * W) * 4 + 3], before[(y * W) * 4 + 3], `row ${y}: its alpha kept`);
+  for (const x of [0, 1, 2, 3]) for (const y of [23, 24, 25, 26]) {
+    assert.ok(warm(px, x, y) - (band[0] - band[2]) <= FRINGE_WARM, `(${x}, ${y}): the fringe takes the band's colour (warmth ${warm(px, x, y)})`);
+    assert.equal(px[(y * W + x) * 4 + 3], before[(y * W + x) * 4 + 3], `(${x}, ${y}): its alpha kept`);
   }
-  assert.equal(n, 4, `${n} pixels changed: the fringe's four`);
-  for (let i = 0; i < px.length; i += 4) if ((i / 4) % W !== 0) assert.equal(px[i] + px[i + 1] + px[i + 2], before[i] + before[i + 1] + before[i + 2], `pixel ${i / 4}: the clean edge and the root as painted`);
+  assert.equal(n, 16, `${n} pixels changed: the fringe's sixteen`);
+  for (let i = 0; i < px.length; i += 4) if ((i / 4) % W >= 4) assert.equal(px[i] + px[i + 1] + px[i + 2], before[i] + before[i + 1] + before[i + 2], `pixel ${i / 4}: the clean edge and the root as painted`);
+  // (a lip whose edge is warm in one column only has no fringe: nothing changes)
+  const one = lipOf([0]), oneBefore = Uint8ClampedArray.from(one);
+  assert.equal(despillLip(one, W, H), 0, 'a lip with no fringe along most of it: no pixel changed');
+  assert.deepEqual(one, oneBefore);
 });

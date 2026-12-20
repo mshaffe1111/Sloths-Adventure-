@@ -490,11 +490,13 @@ export const FRINGE_WARM = 6;
  * their band's bottom edge, left by the keying they were cut out with (World 4: rows 77-81 of 160 go from the band's (66,96,103) to
  * (96,94,96)), a thin reddish line straight along every bank at the band's bottom. In each column of a lip's pixels (`px`, RGBA, w x h):
  * the band is the longest run of opaque rows (alpha 250 or more); the rows from 3 above its last row to 3 below it whose pixel is more than
- * FRINGE_WARM warmer than the band 5-7 rows above take that band's colour, their alpha kept. A column whose longest run is a root hanging
- * on below the band, or whose edge is no warmer than its band (Worlds 1, 2, 5, 6), is left as painted. Returns the pixels changed.
+ * FRINGE_WARM warmer than the band 5-7 rows above take that band's colour, their alpha kept. Only on a lip that has a fringe: its edge
+ * more than FRINGE_WARM warmer than its band along most of it (the median column); a lip without (Worlds 1, 2, 5, 6) is left as painted,
+ * every pixel. A column whose longest run is a root hanging on below the band is left as painted too. Returns the pixels changed.
  */
 export function despillLip(px: Uint8ClampedArray, w: number, h: number): number {
-  let changed = 0;
+  // (each column: its band's last opaque row and the band's colour 5-7 rows above it; then how much warmer its edge is than that)
+  const ends: number[] = [], cols: number[][] = [], warmer: number[] = [];
   for (let x = 0; x < w; x++) {
     let end = -1, len = 0, run = -1;
     for (let y = 0; y <= h; y++) {
@@ -506,6 +508,18 @@ export function despillLip(px: Uint8ClampedArray, w: number, h: number): number 
     let r = 0, g = 0, b = 0;
     for (let y = end - 7; y <= end - 5; y++) { const i = (y * w + x) * 4; r += px[i]; g += px[i + 1]; b += px[i + 2]; }
     r /= 3; g /= 3; b /= 3;
+    let most = -Infinity;
+    for (let y = end - 3; y <= Math.min(h - 1, end + 3); y++) { const i = (y * w + x) * 4; if (px[i + 3]) most = Math.max(most, px[i] - px[i + 2] - (r - b)); }
+    ends.push(x, end);
+    cols.push([r, g, b]);
+    warmer.push(most);
+  }
+  // (a lip whose edge is, along most of it, no warmer than its band has no fringe: it is left as painted, every pixel)
+  const sorted = warmer.filter((v) => v > -Infinity).sort((u, v) => u - v);
+  if (!sorted.length || sorted[sorted.length >> 1] <= FRINGE_WARM) return 0;
+  let changed = 0;
+  for (let c = 0; c < cols.length; c++) {
+    const x = ends[2 * c], end = ends[2 * c + 1], [r, g, b] = cols[c];
     for (let y = end - 3; y <= Math.min(h - 1, end + 3); y++) {
       const i = (y * w + x) * 4;
       if (!px[i + 3] || px[i] - px[i + 2] - (r - b) <= FRINGE_WARM) continue;
