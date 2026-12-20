@@ -185,8 +185,8 @@ Castlevania twice, the lead's question: **I concede Super Castlevania IV.** Its 
 that myself), it is an L engine piece for one stage, and it made two Castlevanias. Of the other two, **Super Meat Boy**: its best thing,
 the instant retry, is the most phone-native thing on the list and makes a reading stage kind; Jungle Hunt's best thing is the timing of
 vine to vine, which 1-6 and 4-4 already gave, and R2's own line ("the question is which line, not when") is not Jungle Hunt's. My orb
-web goes in as one SMB room: dry spokes safe, the shining spiral sticky (true of real orb webs). Silk at 5-3, right after the cakes, as
-Meeca cut them; R2's Barely Afternoon is Wonder Boy's dew, which now opens the world at 5-1.
+web goes in as one SMB room (dry spokes safe, the shining spiral sticky, true of real orb webs). Silk at 5-3, in Meeca's order;
+R2's Barely Afternoon is Wonder Boy's dew, now at 5-1.
 
 **5-4 (beat: Barely Afternoon, me / silk, R2 / Two Roads, R3). Game: Jungle Hunt (me) / Jungle Hunt (R2) / Castlevania III (R3).**
 R3's strongest point: the fork hands World 5's problem to the thumb, "awake and hard, or easy and sleepy", and the soldiers' road is
@@ -195,11 +195,9 @@ is something no other World 5 stage gives. **I concede 5-4 to Two Roads: Castlev
 as R3 says. My dusk wave is not lost: it moves to 5-7 (below). One change I'd ask: the note goes to 5-8 (see there).
 
 **5-5 (beat: Where She Ran, me / Up the Bloom Trees, R2 / Orchids in Rows, R3). Game: Hollow Knight / DKC Returns / Castle of Illusion.**
-All three end on the orchid branch and the pouch, so the stage is the halfway's lead-in. **I concede Hollow Knight**: my trail-reading
-leans on 3-3's footprints and on the pin I misread. R2's strongest point is the silhouette climb into the early sunset, the one
-thing everybody remembers from DKC Returns; but it is a fourth Donkey Kong game in this project (DK, DK Jr., DKC are used) and
-Matt's warning names Donkey Kong, and reading soft from safe by outline alone on a phone screen is the hardest read we could pick for
-the breather. **I back R3: Orchids in Rows, Castle of Illusion (26)**, the alive storybook (Matt's idea 18 as rows that breathe), the
+**I concede Hollow Knight** (my trail leans on 3-3's footprints and the pin I misread). R2's strongest point: the silhouette climb into
+the early sunset, the thing everybody remembers from DKC Returns; but it is a fourth Donkey Kong game here (DK, DK Jr., DKC used), Matt's
+warning names Donkey Kong, and reading soft from safe by outline alone on a phone is the hardest read we could pick for the breather. **I back R3: Orchids in Rows, Castle of Illusion (26)**, the alive storybook (Matt's idea 18 as rows that breathe), the
 album up the bloom trees (R2's find placement, kept). My giant table leaves Castle of Illusion and goes to 5-9 as its beat.
 
 **5-6 No Tea. Be Rude. (me, R3) / Slow Isn't Stopped: Bit.Trip Runner (R2; R2's tea is 5-7).**
