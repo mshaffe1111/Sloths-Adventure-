@@ -42,8 +42,8 @@ const NONE: readonly Platform[] = [];
 
 /**
  * Items by x (ENG-AIRFAST: the air test looked at every wall, lid and piece of the stage on every flood and every room question; a stage
- * has hundreds, a flood's strip a dozen). `find(x0, x1)` gives every item whose x span meets x0..x1 (and perhaps a few beside it), in the
- * items' own order: a caller that tests each one as before gets the same answer as when it tested them all.
+ * has hundreds, a flood's strip a dozen). Every item whose x span meets x0..x1 is handed out (and perhaps a few beside it): a caller that
+ * tests each one as before gets the same answer as when it tested them all.
  */
 export class Near<T extends { x: number; width: number }> {
   private readonly cells = new Map<number, number[]>();
@@ -63,32 +63,20 @@ export class Near<T extends { x: number; width: number }> {
       }
     }
   }
-  find(x0: number, x1: number): T[] {
+  /** the indices (into items) of every item whose x span meets x0..x1, each once, in `into` (cleared first); `sorted`: in the items' order */
+  near(x0: number, x1: number, into: number[], sorted: boolean): number[] {
+    into.length = 0;
     const c0 = Math.floor(x0 / CELL), c1 = Math.floor(x1 / CELL);
-    if (!(c1 >= c0) || c1 - c0 > 4096) return this.items.slice();
-    if (++this.turn === 0xffffffff) { this.stamp.fill(0); this.turn = 1; }
-    const t = this.turn, idx: number[] = [];
-    for (let c = c0; c <= c1; c++) {
-      const at = this.cells.get(c);
-      if (at) for (const i of at) if (this.stamp[i] !== t) { this.stamp[i] = t; idx.push(i); }
-    }
-    for (const i of this.wide) idx.push(i);
-    idx.sort((a, b) => a - b);
-    const out: T[] = new Array(idx.length);
-    for (let k = 0; k < idx.length; k++) out[k] = this.items[idx[k]];
-    return out;
-  }
-  /** every item whose x span meets x0..x1 (and perhaps a few beside it), each once, in no set order: for a caller to whom order is nothing */
-  each(x0: number, x1: number, fn: (item: T) => void): void {
-    const c0 = Math.floor(x0 / CELL), c1 = Math.floor(x1 / CELL);
-    if (!(c1 >= c0) || c1 - c0 > 4096) { for (const it of this.items) fn(it); return; }
+    if (!(c1 >= c0) || c1 - c0 > 4096) { for (let i = 0; i < this.items.length; i++) into.push(i); return into; }
     if (++this.turn === 0xffffffff) { this.stamp.fill(0); this.turn = 1; }
     const t = this.turn;
     for (let c = c0; c <= c1; c++) {
       const at = this.cells.get(c);
-      if (at) for (const i of at) if (this.stamp[i] !== t) { this.stamp[i] = t; fn(this.items[i]); }
+      if (at) for (const i of at) if (this.stamp[i] !== t) { this.stamp[i] = t; into.push(i); }
     }
-    for (const i of this.wide) fn(this.items[i]);
+    for (const i of this.wide) into.push(i);
+    if (sorted && into.length > 1) into.sort(byNumber);
+    return into;
   }
   /** is any item whose x span meets x0..x1 one `test` holds for? (the same as asking every item: one beside the strip is never it) */
   some(x0: number, x1: number, test: (item: T) => boolean): boolean {
@@ -103,12 +91,16 @@ export class Near<T extends { x: number; width: number }> {
   }
 }
 const CELL = 256;
+const byNumber = (a: number, b: number) => a - b;
+/** scratch lists (a flood's setup never runs inside another's) */
+const IDX: number[] = [], TOPS: number[] = [], CUT_A: number[] = [], CUT_B: number[] = [];
 
 /** is any wall's body inside the box x0..x1, y0..y1 (open)? (every wall asked, or only those near by x: the same answer) */
 export function wallIn(world: AirWorld, x0: number, x1: number, y0: number, y1: number): boolean {
   const near = world.near;
-  if (!near || near.walls.items !== world.walls) return world.walls.some((c) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0);
-  return near.walls.some(x0 - 1, x1 + 1, (c) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0);
+  const hit = (c: Platform) => c.x < x1 && c.x + c.width > x0 && c.y < y1 && c.y + c.height > y0;
+  if (!near || near.walls.items !== world.walls) return world.walls.some(hit);
+  return near.walls.some(x0 - 1, x1 + 1, hit);
 }
 
 /** a world with its pieces by x (`pieces`: what airFrom is handed as its pieces; the same array, or it looks at all of them) */
@@ -125,163 +117,225 @@ export type ReachAt = (dy: number) => number;
  * along its own height). A piece whose top is under `bottom` is not answered (false); ask again with a deeper bottom.
  */
 export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: ReachAt, bottom: number, pieces: readonly Platform[]): (p: Platform) => boolean {
-  const top = from.y0 - rise;
   bottom = Math.max(bottom, from.y1);
   const far = Math.max(reach(0), reach(from.y0 - bottom), 0);
   const X0 = Math.max(world.lo, from.x0 - far);
   const X1 = Math.min(world.hi, from.x1 + far);
   if (X1 <= X0) return () => false;
-  const near = world.near;
-  // (only what lies in the strip is looked at: each is then tested exactly as before, so the lists are the same, in the same order)
-  const wallsIn = near && near.walls.items === world.walls ? near.walls.find(X0 - world.half - 1, X1 + world.half + 1) : world.walls;
-  const lidsIn = near && near.lids.items === world.lids ? near.lids.find(X0 - 1, X1 + 1) : world.lids;
-  // (a climb's own body already inside a wall is no wall to him: the engine stops him only coming at a face from outside it, engine.ts
-  // fromLeft / fromRight, so he leaves a vine on a trunk at any height)
-  const climb = from.y1 > from.y0;
-  const walls = wallsIn.filter((c) => c.x < X1 + world.half && c.x + c.width > X0 - world.half && c.y < bottom && c.y + c.height > top - world.height
-    && !(climb && c.x < from.x1 && c.x + c.width > from.x0 && c.y < from.y1 && c.y + c.height > from.y0 - world.height));
-  const lids = lidsIn.filter((p) => p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom);
-  // the rows: a step apart, and every top that matters exactly (the take-off's, each piece's, each lid's and wall's), from top to bottom,
-  // each height once
-  const ys: number[] = [];
-  const add = (y: number) => { if (y >= top && y <= bottom) ys.push(y); };
-  add(from.y0);
-  add(from.y1);
-  for (let y = top; y < bottom; y += ROW) add(Math.round(y));
-  const onPiece = (p: Platform) => { if (p.x < X1 && p.x + p.width > X0) add(p.y); };
-  if (near && near.pieces.items === pieces) near.pieces.each(X0 - 1, X1 + 1, onPiece); else for (const p of pieces) onPiece(p);
-  const lidAt = new Map<number, Platform[]>();
-  for (const p of lids) {
-    add(p.y);
-    const at = lidAt.get(p.y);
-    if (at) at.push(p); else lidAt.set(p.y, [p]);
-  }
-  for (const c of walls) add(c.y);
-  ys.sort((a, b) => a - b);
-  let n = 0;
-  for (let q = 0; q < ys.length; q++) if (q === 0 || ys[q] !== ys[q - 1]) ys[n++] = ys[q];
-  ys.length = n;
-  const rows = ys;
-  // the walls beside him on each row (from a wall's top down; on its top exactly he stands on it), each wall handed only the rows it
-  // stands beside (the rows are sorted, and blockBeside holds on one run of them), in the walls' order
-  const cutsAt: Array<number[] | undefined> = new Array(n);
-  for (let w = 0; w < walls.length; w++) {
-    const c = walls[w];
-    const over = c.y + 6;
-    let a = 0, b = n;
-    while (a < b) { const m = (a + b) >> 1; if (rows[m] > over) b = m; else a = m + 1; }
-    for (let k = a; k < n; k++) {
-      const y = rows[k];
-      if (!(y > c.y && blockBeside(y, world.height, c))) break;
-      const at = cutsAt[k];
-      if (at) at.push(w); else cutsAt[k] = [w];
+  const flood = new Flood(from, world, from.y0 - rise, bottom, X0, X1, reach, pieces);
+  return (p) => flood.lands(p);
+}
+
+/**
+ * One take-off's air (airFrom). The air is cut in rows (a step apart, and every top that matters exactly); each row's free spans are the
+ * window less the walls beside him there; the flood joins spans up (through anything but a wall) and down (not through a top he stands
+ * on). ENG-AIRFAST: a row's spans are made the first time the flood comes to it, and the flood goes on only until the landing asked is
+ * proved: the reached set only grows, to the same end whatever the order, so a landing is answered yes only from what the whole flood
+ * also reaches, and no only once it has been everywhere.
+ */
+class Flood {
+  private readonly walls: Platform[] = [];
+  private readonly rows: number[] = [];
+  private readonly n: number;
+  /** each row's walls (indices into walls), in the walls' order; each row's lids (those whose top is its height), in the lids' order */
+  private readonly cutsAt: Array<number[] | undefined>;
+  private readonly lidAt: Array<Platform[] | undefined>;
+  /** row k's spans are first[k] .. first[k] + count[k] - 1 (first -1: not made yet); span f's ends sp[2f], sp[2f + 1] */
+  private readonly first: number[];
+  private readonly count: number[];
+  private readonly sp: number[] = [];
+  private readonly reached: number[] = [];
+  /** where he comes down into each row from the one over it (the air he falls through there, before that row's own tops catch him),
+   *  as pairs a0, b0, a1, b1, ... */
+  private readonly comes: Array<number[] | undefined>;
+  private readonly stack: number[] = [];
+  private readonly open: number[] = [];
+  private readonly open2: number[] = [];
+  /** the landing being asked, while the flood goes on for it: its row and x, and whether the flood has come onto it yet */
+  private askK = -1;
+  private askX0 = 0;
+  private askX1 = 0;
+  private landed = false;
+
+  constructor(private readonly from: AirStart, private readonly world: AirWorld, top: number, bottom: number, private readonly X0: number,
+    private readonly X1: number, private readonly reach: ReachAt, pieces: readonly Platform[]) {
+    const near = world.near, half = world.half, height = world.height;
+    // (only what lies in the strip is looked at: each is then tested exactly as before, so the lists are the same, in the same order)
+    // (a climb's own body already inside a wall is no wall to him: the engine stops him only coming at a face from outside it, engine.ts
+    // fromLeft / fromRight, so he leaves a vine on a trunk at any height)
+    const climb = from.y1 > from.y0;
+    const walls = this.walls;
+    const wIdx = near && near.walls.items === world.walls ? near.walls.near(X0 - half - 1, X1 + half + 1, IDX, true) : null;
+    for (let q = 0, m = wIdx ? wIdx.length : world.walls.length; q < m; q++) {
+      const c = world.walls[wIdx ? wIdx[q] : q];
+      if (c.x < X1 + half && c.x + c.width > X0 - half && c.y < bottom && c.y + c.height > top - height
+        && !(climb && c.x < from.x1 && c.x + c.width > from.x0 && c.y < from.y1 && c.y + c.height > from.y0 - height)) walls.push(c);
+    }
+    const lids: Platform[] = [];
+    const lIdx = near && near.lids.items === world.lids ? near.lids.near(X0 - 1, X1 + 1, IDX, true) : null;
+    for (let q = 0, m = lIdx ? lIdx.length : world.lids.length; q < m; q++) {
+      const p = world.lids[lIdx ? lIdx[q] : q];
+      if (p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom) lids.push(p);
+    }
+    // the rows: a step apart, and every top that matters exactly (the take-off's, each piece's, each lid's and wall's), from top to
+    // bottom, each height once (the tops sorted on their own, merged into the steps, which come in order)
+    const tops = TOPS;
+    tops.length = 0;
+    if (from.y0 >= top && from.y0 <= bottom) tops.push(from.y0);
+    if (from.y1 >= top && from.y1 <= bottom) tops.push(from.y1);
+    const pIdx = near && near.pieces.items === pieces ? near.pieces.near(X0 - 1, X1 + 1, IDX, false) : null;
+    for (let q = 0, m = pIdx ? pIdx.length : pieces.length; q < m; q++) {
+      const p = pieces[pIdx ? pIdx[q] : q];
+      if (p.x < X1 && p.x + p.width > X0 && p.y >= top && p.y <= bottom) tops.push(p.y);
+    }
+    for (const p of lids) tops.push(p.y);
+    for (const c of walls) if (c.y >= top && c.y <= bottom) tops.push(c.y);
+    tops.sort(byNumber);
+    const rows = this.rows;
+    let j = 0, last = NaN;
+    for (let y = top; y < bottom; y += ROW) {
+      const g = Math.round(y);
+      if (!(g >= top && g <= bottom)) continue;
+      while (j < tops.length && tops[j] < g) { if (tops[j] !== last) rows.push((last = tops[j])); j++; }
+      if (g !== last) rows.push((last = g));
+    }
+    for (; j < tops.length; j++) if (tops[j] !== last) rows.push((last = tops[j]));
+    // (the steps never fall: Math.round of a rising y; a top equal to a step is the same row)
+    const n = (this.n = rows.length);
+    this.lidAt = new Array(n);
+    for (const p of lids) { const k = this.rowAt(p.y); const at = this.lidAt[k]; if (at) at.push(p); else this.lidAt[k] = [p]; }
+    // the walls beside him on each row (from a wall's top down; on its top exactly he stands on it), each wall handed only the rows it
+    // stands beside (the rows are sorted, and blockBeside holds on one run of them), in the walls' order
+    const cutsAt: Array<number[] | undefined> = (this.cutsAt = new Array(n));
+    for (let w = 0; w < walls.length; w++) {
+      const c = walls[w];
+      const over = c.y + 6;
+      let a = 0, b = n;
+      while (a < b) { const m = (a + b) >> 1; if (rows[m] > over) b = m; else a = m + 1; }
+      for (let k = a; k < n; k++) {
+        const y = rows[k];
+        if (!(y > c.y && blockBeside(y, height, c))) break;
+        const at = cutsAt[k];
+        if (at) at.push(w); else cutsAt[k] = [w];
+      }
+    }
+    this.first = new Array(n).fill(-1);
+    this.count = new Array(n).fill(0);
+    this.comes = new Array(n);
+    // start: the spans of every take-off row that hold the take-off's own x
+    const sp = this.sp;
+    for (let k = 0; k < n; k++) {
+      if (rows[k] < from.y0 || rows[k] > from.y1) continue;
+      const f0 = this.spans(k);
+      for (let f = f0; f < f0 + this.count[k]; f++) if (sp[2 * f] < from.x1 && sp[2 * f + 1] > from.x0) this.visit(k, f);
     }
   }
-  // each row's free spans: the window (on the climb's own rows at least the climb) less the walls beside him there. All rows' spans in
-  // one flat list, as pairs, each row's made the first time the flood comes to it (ENG-AIRFAST: a landing is mostly proved long before
-  // the flood has been everywhere): row k's are spans first[k] .. first[k] + count[k] - 1, span f's ends sp[2f], sp[2f + 1]
-  let most = n;
-  for (let k = 0; k < n; k++) most += cutsAt[k]?.length ?? 0;
-  const first = new Int32Array(n).fill(-1), count = new Int32Array(n);
-  const sp: number[] = [];
-  const spans = (k: number): number => {
+
+  /** the row at height y exactly (-1: none) */
+  private rowAt(y: number): number {
+    const rows = this.rows, n = this.n;
+    let a = 0, b = n;
+    while (a < b) { const m = (a + b) >> 1; if (rows[m] < y) a = m + 1; else b = m; }
+    return a < n && rows[a] === y ? a : -1;
+  }
+
+  /** row k's free spans, made the first time: the window (on the climb's own rows at least the climb) less the walls beside him there */
+  private spans(k: number): number {
+    const first = this.first;
     if (first[k] >= 0) return first[k];
+    const sp = this.sp, from = this.from;
     const at0 = (first[k] = sp.length >> 1);
-    const y = rows[k];
-    const r = Math.max(reach(from.y0 - y), y >= from.y0 && y <= from.y1 ? 0 : -1);
+    const y = this.rows[k];
+    const r = Math.max(this.reach(from.y0 - y), y >= from.y0 && y <= from.y1 ? 0 : -1);
     if (r < 0) return at0;
-    const a = Math.max(X0, from.x0 - r), b = Math.min(X1, from.x1 + r);
+    const a = Math.max(this.X0, from.x0 - r), b = Math.min(this.X1, from.x1 + r);
     if (!(b > a)) return at0;
-    const at = cutsAt[k];
-    if (!at) { sp.push(a, b); count[k] = 1; return at0; }
+    const at = this.cutsAt[k];
+    if (!at) { sp.push(a, b); this.reached.push(0); this.count[k] = 1; return at0; }
     let cur = CUT_A, next = CUT_B;
     cur.length = 0;
     cur.push(a, b);
+    const half = this.world.half;
     for (const w of at) {
-      const c = walls[w];
-      cutFlat(cur, c.x - world.half, c.x + c.width + world.half, next);
+      const c = this.walls[w];
+      cutFlat(cur, c.x - half, c.x + c.width + half, next);
       const t = cur; cur = next; next = t;
       if (!cur.length) break;
     }
-    for (let q = 0; q < cur.length; q++) sp.push(cur[q]);
-    count[k] = cur.length >> 1;
+    for (let q = 0; q < cur.length; q += 2) { sp.push(cur[q], cur[q + 1]); this.reached.push(0); }
+    this.count[k] = cur.length >> 1;
     return at0;
-  };
-  const reached = new Uint8Array(most);
-  // (where he comes down into each row from the one over it: the air he falls through there, before that row's own tops catch him; as
-  // pairs a0, b0, a1, b1, ...)
-  const comes: Array<number[] | undefined> = new Array(n);
-  const stack: number[] = [];
-  // (the landing being asked, while the flood goes on for it: its row and x, and whether the flood has come onto it yet)
-  let askK = -1, askX0 = 0, askX1 = 0, landed = false;
-  const visit = (k: number, f: number) => {
-    if (reached[f]) return;
-    reached[f] = 1;
-    stack.push(k, f);
-    if (k === askK && sp[2 * f] < askX1 && sp[2 * f + 1] > askX0) landed = true;
-  };
-  // start: the spans of every take-off row that hold the take-off's own x
-  for (let k = 0; k < n; k++) {
-    if (rows[k] < from.y0 || rows[k] > from.y1) continue;
-    const f0 = spans(k);
-    for (let f = f0; f < f0 + count[k]; f++) if (sp[2 * f] < from.x1 && sp[2 * f + 1] > from.x0) visit(k, f);
   }
-  const open: number[] = [], open2: number[] = [];
-  /** one span on from the stack: the flood's own step (the reached set grows the same whatever the order, to the same end) */
-  const step = () => {
+
+  private visit(k: number, f: number): void {
+    if (this.reached[f]) return;
+    this.reached[f] = 1;
+    this.stack.push(k, f);
+    if (k === this.askK && this.sp[2 * f] < this.askX1 && this.sp[2 * f + 1] > this.askX0) this.landed = true;
+  }
+
+  /** one span on from the stack: the flood's own step */
+  private step(): void {
+    const stack = this.stack, sp = this.sp, n = this.n;
     const f = stack.pop()!, k = stack.pop()!;
     const s0 = sp[2 * f], s1 = sp[2 * f + 1];
     // up: through anything but a wall
     if (k > 0) {
-      const g0 = spans(k - 1);
-      for (let g = g0; g < g0 + count[k - 1]; g++) if (sp[2 * g] < s1 && sp[2 * g + 1] > s0) visit(k - 1, g);
+      const g0 = this.spans(k - 1);
+      for (let g = g0, gn = g0 + this.count[k - 1]; g < gn; g++) if (sp[2 * g] < s1 && sp[2 * g + 1] > s0) this.visit(k - 1, g);
     }
     // down: not through a top he stands on (a lid at this row's height); a lid whose top is the next row's catches him there
     if (k + 1 < n) {
       // (rows hold every lid's top exactly, so the next row's lids are the only ones between the two)
-      const lidsHere = lidAt.get(rows[k]) ?? NONE, lidsNext = lidAt.get(rows[k + 1]) ?? NONE;
-      const g0 = spans(k + 1);
-      for (let g = g0; g < g0 + count[k + 1]; g++) {
+      const lidsHere = this.lidAt[k], lidsNext = this.lidAt[k + 1];
+      const g0 = this.spans(k + 1);
+      for (let g = g0, gn = g0 + this.count[k + 1]; g < gn; g++) {
         const a = Math.max(s0, sp[2 * g]), b = Math.min(s1, sp[2 * g + 1]);
         if (!(b > a)) continue;
-        let cur = open, next = open2;
+        if (!lidsHere && !lidsNext) {
+          this.comeDown(k + 1, a, b);
+          this.visit(k + 1, g);
+          continue;
+        }
+        let cur = this.open, next = this.open2;
         cur.length = 0;
         cur.push(a, b);
-        for (const p of lidsHere) { cutFlat(cur, p.x, p.x + p.width, next); const t = cur; cur = next; next = t; if (!cur.length) break; }
+        if (lidsHere) for (const p of lidsHere) { cutFlat(cur, p.x, p.x + p.width, next); const t = cur; cur = next; next = t; if (!cur.length) break; }
         if (!cur.length) continue;
-        let c = comes[k + 1];
-        if (!c) comes[k + 1] = c = [];
-        for (let q = 0; q < cur.length; q += 2) {
-          c.push(cur[q], cur[q + 1]);
-          if (k + 1 === askK && cur[q] < askX1 && cur[q + 1] > askX0) landed = true;
-        }
-        for (const p of lidsNext) { cutFlat(cur, p.x, p.x + p.width, next); const t = cur; cur = next; next = t; if (!cur.length) break; }
+        for (let q = 0; q < cur.length; q += 2) this.comeDown(k + 1, cur[q], cur[q + 1]);
+        if (lidsNext) for (const p of lidsNext) { cutFlat(cur, p.x, p.x + p.width, next); const t = cur; cur = next; next = t; if (!cur.length) break; }
         if (!cur.length) continue;
-        visit(k + 1, g);
+        this.visit(k + 1, g);
       }
     }
-  };
-  return (p: Platform): boolean => {
-    // (its row: the one at its top's height exactly, if any)
-    let a = 0, b = n;
-    while (a < b) { const m = (a + b) >> 1; if (rows[m] < p.y) a = m + 1; else b = m; }
-    if (!(a < n && rows[a] === p.y)) return false;
-    const k = a;
-    // (he lands on it with any of his body over it, and a foot that misses its edge by a little lands too: engine.ts, LAND_HALF)
-    const x0 = p.x - world.land, x1 = p.x + p.width + world.land;
-    // what the flood has found so far proves a landing (it only grows); if not, the flood goes on until it does or has been everywhere
-    const c = comes[k];
-    if (c) for (let q = 0; q < c.length; q += 2) if (c[q] < x1 && c[q + 1] > x0) return true;
-    if (first[k] >= 0) for (let f = first[k]; f < first[k] + count[k]; f++) if (reached[f] && sp[2 * f] < x1 && sp[2 * f + 1] > x0) return true;
-    askK = k; askX0 = x0; askX1 = x1; landed = false;
-    while (!landed && stack.length) step();
-    askK = -1;
-    return landed;
-  };
-}
+  }
 
-/** scratch lists for cutFlat (airFrom is never re-entered) */
-const CUT_A: number[] = [], CUT_B: number[] = [];
+  private comeDown(k: number, a: number, b: number): void {
+    let c = this.comes[k];
+    if (!c) this.comes[k] = c = [];
+    c.push(a, b);
+    if (k === this.askK && a < this.askX1 && b > this.askX0) this.landed = true;
+  }
+
+  lands(p: Platform): boolean {
+    const k = this.rowAt(p.y);
+    if (k < 0) return false;
+    // (he lands on it with any of his body over it, and a foot that misses its edge by a little lands too: engine.ts, LAND_HALF)
+    const x0 = p.x - this.world.land, x1 = p.x + p.width + this.world.land;
+    // what the flood has found so far proves a landing (it only grows); if not, the flood goes on until it does or has been everywhere
+    const c = this.comes[k];
+    if (c) for (let q = 0; q < c.length; q += 2) if (c[q] < x1 && c[q + 1] > x0) return true;
+    const sp = this.sp, f0 = this.first[k];
+    if (f0 >= 0) for (let f = f0; f < f0 + this.count[k]; f++) if (this.reached[f] && sp[2 * f] < x1 && sp[2 * f + 1] > x0) return true;
+    this.askK = k;
+    this.askX0 = x0;
+    this.askX1 = x1;
+    this.landed = false;
+    while (!this.landed && this.stack.length) this.step();
+    this.askK = -1;
+    return this.landed;
+  }
+}
 
 /** `from` (spans as pairs) less x0..x1, into `to` (cleared first): cut's own rule, pair for pair */
 function cutFlat(from: readonly number[], x0: number, x1: number, to: number[]): void {
@@ -303,14 +357,16 @@ export function roomOn(p: Platform, world: AirWorld): boolean {
   let open: Array<[number, number]> = [[p.x, p.x + p.width]];
   // (a wall or a top beside its x cuts nothing: only those over it are looked at, airWorld)
   const near = world.near;
-  const walls = near && near.walls.items === world.walls ? near.walls.find(p.x - world.half - 1, p.x + p.width + world.half + 1) : world.walls;
-  const lids = near && near.lids.items === world.lids ? near.lids.find(p.x - 1, p.x + p.width + 1) : world.lids;
-  for (const c of walls) {
+  const wIdx = near && near.walls.items === world.walls ? near.walls.near(p.x - world.half - 1, p.x + p.width + world.half + 1, IDX, false) : null;
+  for (let q = 0, m = wIdx ? wIdx.length : world.walls.length; q < m; q++) {
+    const c = world.walls[wIdx ? wIdx[q] : q];
     if (c === p || !(p.y > c.y && blockBeside(p.y, world.height, c))) continue;
     open = cut(open, c.x - world.half, c.x + c.width + world.half);
     if (!open.length) return false;
   }
-  for (const q of lids) {
+  const lIdx = near && near.lids.items === world.lids ? near.lids.near(p.x - 1, p.x + p.width + 1, IDX, false) : null;
+  for (let k = 0, m = lIdx ? lIdx.length : world.lids.length; k < m; k++) {
+    const q = world.lids[lIdx ? lIdx[k] : k];
     if (q === p || !(q.y < p.y && q.y > p.y - world.height)) continue;
     open = cut(open, q.x, q.x + q.width);
     if (!open.length) return false;
