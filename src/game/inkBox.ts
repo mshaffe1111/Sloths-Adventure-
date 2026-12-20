@@ -19,7 +19,7 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
   // the clip's box (device pixels): each clip() narrows it to the path's box, save/restore keep it as the canvas keeps its clip
   let cx0 = -Infinity, cy0 = -Infinity, cx1 = Infinity, cy1 = Infinity;
   const clips: number[][] = [];
-  const all = () => { x0 = -Infinity; y0 = -Infinity; x1 = Infinity; y1 = Infinity; };
+  const all = () => { x0 = 0; y0 = 0; x1 = W(); y1 = H(); };
   const m = (): M => g.getTransform();
   const pt = (t: M, x: number, y: number) => {
     const X = t.a * x + t.c * y + t.e, Y = t.b * x + t.d * y + t.f;
@@ -40,7 +40,8 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
       const s = blur * 2 + 2;
       bx0 = Math.min(bx0, bx0 + ox - s); by0 = Math.min(by0, by0 + oy - s); bx1 = Math.max(bx1, bx1 + ox + s); by1 = Math.max(by1, by1 + oy + s);
     }
-    bx0 = Math.max(bx0, cx0); by0 = Math.max(by0, cy0); bx1 = Math.min(bx1, cx1); by1 = Math.min(by1, cy1);
+    // (and to the canvas: a paint wholly off it takes nothing, else two off either side would box the whole canvas between them)
+    bx0 = Math.max(bx0, cx0, 0); by0 = Math.max(by0, cy0, 0); bx1 = Math.min(bx1, cx1, W()); by1 = Math.min(by1, cy1, H());
     if (!(bx1 > bx0 && by1 > by0)) return;
     if (bx0 < x0) x0 = bx0; if (by0 < y0) y0 = by0; if (bx1 > x1) x1 = bx1; if (by1 > y1) y1 = by1;
   };

@@ -1512,13 +1512,7 @@ function drawWallChunks(
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
-      // (only the square's ink box, on the same mapping as the whole square: source pixel (u, v) lands where it did, nothing else is drawn)
-      const b = squareInk.get(cv);
-      if (b === null) continue;
-      const u0 = Math.max(CHUNK_PAD * s, b?.x0 ?? 0), v0 = Math.max(CHUNK_PAD * s, b?.y0 ?? 0);
-      const u1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.x1 ?? Infinity), v1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.y1 ?? Infinity);
-      if (!(u1 > u0 && v1 > v0)) continue;
-      ctx.drawImage(cv, u0, v0, u1 - u0, v1 - v0, cx * CHUNK + u0 / s - CHUNK_PAD, cy * CHUNK + v0 / s - CHUNK_PAD, (u1 - u0) / s, (v1 - v0) / s);
+      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   // the darkening with depth, by the view (drawSoil's, with the set-back shade folded into its colour)
   const [sr, sg, sb, sa] = WALL_SET_BACK;
@@ -2505,8 +2499,10 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
-      // (only the square's ink box, on the same mapping as the whole square: source pixel (u, v) lands where it did, nothing else is drawn)
-      const b = squareInk.get(cv);
+      // (only the square's ink box, on the same mapping as the whole square: source pixel (u, v) lands where it did, nothing else is drawn.
+      //  A square painted at another scale, drawn scaled while the zoom moves, is drawn whole as before: resampled, a part of it differed
+      //  from the whole by up to 5 of 255 along a lip, the A/B of 4-42 sideways at its start)
+      const b = s === scale ? squareInk.get(cv) : undefined;
       if (b === null) continue;
       const u0 = Math.max(CHUNK_PAD * s, b?.x0 ?? 0), v0 = Math.max(CHUNK_PAD * s, b?.y0 ?? 0);
       const u1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.x1 ?? Infinity), v1 = Math.min((CHUNK_PAD + CHUNK) * s, b?.y1 ?? Infinity);
