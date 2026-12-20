@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: it waits until it hears him, then follows his trail at its pace, never closer than its gap
+ok 1 - it waits until it hears him, then follows his trail at its pace, never closer than its gap
+  ---
+  duration_ms: 1.939361
+  type: 'test'
+  ...
+# Subtest: he gets a leash ahead (Normal 300): it turns back toward where it began; he comes back and it follows again
+ok 2 - he gets a leash ahead (Normal 300): it turns back toward where it began; he comes back and it follows again
+  ---
+  duration_ms: 5.413982
+  type: 'test'
+  ...
+# Subtest: he gets a leash ahead (Easy 450): it turns back toward where it began; he comes back and it follows again
+ok 3 - he gets a leash ahead (Easy 450): it turns back toward where it began; he comes back and it follows again
+  ---
+  duration_ms: 0.259061
+  type: 'test'
+  ...
+# Subtest: in an active spore cloud it dozes where it is, and goes on when the cloud is gone
+ok 4 - in an active spore cloud it dozes where it is, and goes on when the cloud is gone
+  ---
+  duration_ms: 0.15348
+  type: 'test'
+  ...
+# Subtest: led to its crack it slips in, home for good; a set-back leaves one not home waiting where it is
+ok 5 - led to its crack it slips in, home for good; a set-back leaves one not home waiting where it is
+  ---
+  duration_ms: 0.744668
+  type: 'test'
+  ...
+# Subtest: per row: two led ones are data, each its own pace, leash and home
+ok 6 - per row: two led ones are data, each its own pace, leash and home
+  ---
+  duration_ms: 14.100167
+  type: 'test'
+  ...
+# Subtest: the builder's check: it waits on a floor, its home is a walk away, and the walk never climbs or drops more than a step
+ok 7 - the builder's check: it waits on a floor, its home is a walk away, and the walk never climbs or drops more than a step
+  ---
+  duration_ms: 22.069294
+  type: 'test'
+  ...
+# Subtest: the walk toy in the real engine (normal): run ahead and it turns back; lead it patiently and it is home, its crack lit
+ok 8 - the walk toy in the real engine (normal): run ahead and it turns back; lead it patiently and it is home, its crack lit
+  ---
+  duration_ms: 266.747626
+  type: 'test'
+  ...
+# Subtest: the walk toy in the real engine (easy): run ahead and it turns back; lead it patiently and it is home, its crack lit
+ok 9 - the walk toy in the real engine (easy): run ahead and it turns back; lead it patiently and it is home, its crack lit
+  ---
+  duration_ms: 197.641217
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3013.725513
+EXIT 0

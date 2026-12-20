@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: pad 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+ok 1 - pad 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+  ---
+  duration_ms: 75.175279
+  type: 'test'
+  ...
+# pad 1034: up-and-over moved 84 across, 103 up
+# pad 1034: across moved -132
+# Subtest: touch 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+ok 2 - touch 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+  ---
+  duration_ms: 8.325706
+  type: 'test'
+  ...
+# touch 1034: up-and-over moved 72 across, 88 up
+# touch 1034: across moved -129
+# Subtest: touch 390: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+ok 3 - touch 390: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+  ---
+  duration_ms: 5.223988
+  type: 'test'
+  ...
+# touch 390: up-and-over moved 72 across, 88 up
+# touch 390: across moved -126
+# Subtest: touch: a quick flick up and over still leaps off the net, the way it leans (as off a trunk)
+ok 4 - touch: a quick flick up and over still leaps off the net, the way it leans (as off a trunk)
+  ---
+  duration_ms: 37.001165
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2686.181255
+EXIT 0

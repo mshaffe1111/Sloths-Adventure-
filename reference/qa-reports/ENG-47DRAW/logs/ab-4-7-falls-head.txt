@@ -1,0 +1,21 @@
+draw check: 4-7-falls at q0, upright and sideways, 4 spots each
+[port 00:29:57] uncut spots: 4-7-falls port spot 0 (x 17050): cut vs uncut 4495 channel values differ (largest 1), 47 draws put back; control 0
+[land 00:29:58] uncut spots: 4-7-falls land spot 0 (x 17050): cut vs uncut 4470 channel values differ (largest 1), 50 draws put back; control 0
+[land 00:30:03] uncut spots: 4-7-falls land spot 1 (x 26690): cut vs uncut 2722 channel values differ (largest 1), 84 draws put back; control 0
+[port 00:30:03] uncut spots: 4-7-falls port spot 1 (x 26690): cut vs uncut 5155 channel values differ (largest 1), 93 draws put back; control 0
+[land 00:30:08] uncut spots: 4-7-falls land spot 2 (x 33410): cut vs uncut 1379 channel values differ (largest 1), 51 draws put back; control 0
+[port 00:30:09] uncut spots: 4-7-falls port spot 2 (x 33410): cut vs uncut 4345 channel values differ (largest 1), 59 draws put back; control 0
+[land 00:30:12] uncut spots: 4-7-falls land spot 3 (x 36950): cut vs uncut 0 channel values differ (largest 0), 56 draws put back; control 0
+[land 00:30:12] 4-7-falls land 54s 4 spots, 33 counted frames, 95 sites 
+[port 00:30:13] uncut spots: 4-7-falls port spot 3 (x 36950): cut vs uncut 186 channel values differ (largest 1), 56 draws put back; control 0
+[port 00:30:13] 4-7-falls port 56s 4 spots, 32 counted frames, 97 sites 
+
+✓ 4-7-falls port
+✓ 4-7-falls land
+  note shrunkOver2_5x 1.00 at spot 0 (x 17050) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (88 s; raw results in /tmp/drawcheck-XwQbnC)
+EXIT 0

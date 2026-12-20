@@ -1,0 +1,51 @@
+draw check: 4-5, 4-42, 4-5-falls at q0, upright and sideways, 4 spots each
+[port 23:17:04] uncut spots: 4-5 port spot 0 (x 650): cut vs uncut 0 channel values differ (largest 0), 6 draws put back; control 0
+[land 23:17:04] uncut spots: 4-5 land spot 0 (x 650): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 23:17:08] uncut spots: 4-5 port spot 1 (x 6060): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:17:09] uncut spots: 4-5 land spot 1 (x 6060): cut vs uncut 183 channel values differ (largest 1), 116 draws put back; control 0
+[port 23:17:12] uncut spots: 4-5 port spot 2 (x 11210): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:17:13] uncut spots: 4-5 land spot 2 (x 11210): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 23:17:16] uncut spots: 4-5 port spot 3 (x 17179): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[port 23:17:16] 4-5 port 40s 4 spots, 32 counted frames, 93 sites 
+[land 23:17:18] uncut spots: 4-5 land spot 3 (x 17179): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:17:18] 4-5 land 41s 4 spots, 34 counted frames, 112 sites 
+[port 23:17:44] uncut spots: 4-42 port spot 0 (x 450): cut vs uncut 34 channel values differ (largest 1), 6 draws put back; control 0
+[land 23:17:45] uncut spots: 4-42 land spot 0 (x 450): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 23:17:49] uncut spots: 4-42 port spot 1 (x 2350): cut vs uncut 169 channel values differ (largest 1), 17 draws put back; control 0
+[land 23:17:50] uncut spots: 4-42 land spot 1 (x 2350): cut vs uncut 111 channel values differ (largest 1), 17 draws put back; control 0
+[land 23:17:54] uncut spots: 4-42 land spot 2 (x 2350): cut vs uncut 111 channel values differ (largest 1), 18 draws put back; control 0
+[port 23:17:54] uncut spots: 4-42 port spot 2 (x 2350): cut vs uncut 169 channel values differ (largest 1), 18 draws put back; control 0
+[port 23:17:58] uncut spots: 4-42 port spot 3 (x 3350): cut vs uncut 0 channel values differ (largest 0), 4 draws put back; control 0
+[port 23:17:58] 4-42 port 42s 4 spots, 32 counted frames, 96 sites 
+[land 23:17:59] uncut spots: 4-42 land spot 3 (x 3350): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:17:59] 4-42 land 40s 4 spots, 32 counted frames, 107 sites 
+[land 23:18:27] uncut spots: 4-5-falls land spot 0 (x 4800): cut vs uncut 1531 channel values differ (largest 1), 124 draws put back; control 0
+[land 23:18:28] 4-5-falls land 29s 1 spots, 9 counted frames, 67 sites 
+[port 23:18:29] uncut spots: 4-5-falls port spot 0 (x 4800): cut vs uncut 2558 channel values differ (largest 1), 117 draws put back; control 0
+[port 23:18:29] 4-5-falls port 31s 1 spots, 8 counted frames, 63 sites 
+
+✓ 4-5 port
+✗ 4-42 port
+  ✗ drawImageScreens 7.69 at spot 2 (x 2350) > limit 7.5
+      src/game/scenery.ts:2091 (drawFitted) 1.15/frame  | if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r)
+      src/game/scenery.ts:2468 (drawVignette) 1.00/frame  | ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
+      src/game/protoArt.ts:2498 (drawGroundChunks) 0.91/frame  | ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHU
+      src/game/w4FallsArt.ts:233 (drawFallBodies) 0.46/frame  | if (pic && c) ctx.drawImage(pic, c.c0, v0 * pic.height, c.c1 - c.c0, (v1 - v0) * pic.heigh
+      src/game/w4Grit.ts:353 (drawSoftColumn) 0.35/frame  | ctx.drawImage(c, x, top, w, h);
+✓ 4-5-falls port
+✓ 4-5 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 650) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.26/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.24/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 4-42 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-5-falls land
+  note shrunkOver2_5x 5.00 at spot 0 (x 4800) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 4.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 6 of 6 asked (scenario x orientation)
+
+FAIL: 1 breach(es) (133 s; raw results in /tmp/drawcheck-Jj0LNn)
+EXIT 1

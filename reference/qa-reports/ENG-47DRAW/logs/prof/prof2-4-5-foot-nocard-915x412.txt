@@ -1,0 +1,73 @@
+CPU profile over 20374.3 ms (self time, top 40: ms, %):
+    9886.2  48.5%  drawImage (native)
+    7778.8  38.2%  (program) (native)
+    1335.9   6.6%  restore (native)
+     109.8   0.5%  fernFrond /src/game/flora.ts
+     105.9   0.5%  fill (native)
+      73.2   0.4%  drawPopups /src/game/engine.ts
+      63.5   0.3%  update /src/game/engine.ts
+      48.1   0.2%  render /src/game/engine.ts
+      46.9   0.2%  P.update (native)
+      43.1   0.2%  save (native)
+      31.6   0.2%  (garbage collector) (native)
+      25.2   0.1%  requestAnimationFrame (native)
+      24.9   0.1%  tick /src/components/dot/DotGuide.tsx
+      24.7   0.1%  P.render (native)
+      23.8   0.1%  getContext (native)
+        20   0.1%  draw /src/game/envKit.ts
+      19.3   0.1%  gunnera /src/game/envKit.ts
+      18.9   0.1%  getImageData (native)
+      18.1   0.1%  drawGroundChunks /src/game/protoArt.ts
+      16.6   0.1%  moveTo (native)
+      15.5   0.1%  shelterOf /src/game/cameraFollow.ts
+      15.2   0.1%  setFrame /src/components/dot/DotGuide.tsx
+      14.9   0.1%  now (native)
+      14.6   0.1%  beginPath (native)
+      14.4   0.1%  onFloor /src/game/engine.ts
+      14.1   0.1%  quadraticCurveTo (native)
+        14   0.1%  scale (native)
+      13.9   0.1%  updateCamera /src/game/engine.ts
+      13.8   0.1%  (idle) (native)
+      13.1   0.1%  stampDecor /src/game/envKit.ts
+      13.1   0.1%  innerSerialize (native)
+        12   0.1%  step /src/game/w4Play.ts
+      11.9   0.1%  getBoundingClientRect (native)
+        11   0.1%  getTransform (native)
+      10.4   0.1%  bakeDecor /src/game/envKit.ts
+        10     0%  canvasLost /src/game/canvasLost.ts
+       9.6     0%  renderScenery /src/game/scenery.ts
+       9.5     0%  drawFitted /src/game/scenery.ts
+       9.5     0%  f /src/game/artKit.ts
+       9.2     0%  ellipse (native)
+native canvas calls by their caller (ms, %):
+    9802.2  48.1%  drawImage <- drawGroundChunks src/game/protoArt.ts:2375
+    1332.6   6.5%  restore <- drawStandard src/game/heroSprite.ts:403
+      94.3   0.5%  fill <- fernFrond src/game/flora.ts:670
+      33.6   0.2%  drawImage <- drawFallBodies src/game/w4FallsArt.ts:203
+      25.7   0.1%  save <- render src/game/engine.ts:9120
+      18.9   0.1%  getImageData <- bakeDecor src/game/envKit.ts:728
+      16.7   0.1%  drawImage <- drawFitted src/game/scenery.ts:2040
+       9.7     0%  drawImage <- drawGroundFlora src/game/paintedScenery.ts:92
+       7.3     0%  fill <- gunnera src/game/envKit.ts:52
+       7.2     0%  save <- blit src/game/w4FallsArt.ts:38
+       6.9     0%  clip <- drawFallBodies src/game/w4FallsArt.ts:203
+       6.9     0%  save <- featherOnGround src/game/envKit.ts:499
+       6.7     0%  drawImage <- renderSwayLeaves src/game/life.ts:794
+       4.4     0%  stroke <- fernFrond src/game/flora.ts:670
+       4.3     0%  drawImage <- blit src/game/w4FallsArt.ts:38
+       3.9     0%  drawImage <- bakeDecor src/game/envKit.ts:728
+       3.5     0%  drawImage <- drawSheet src/game/sheetBake.ts:79
+       2.5     0%  drawImage <- drawNets src/game/netArt.ts:73
+       2.2     0%  drawImage <- mistDrift src/game/scenery.ts:1485
+       2.2     0%  fill <- mossCushion src/game/envKit.ts:518
+         2     0%  save <- drawStandard src/game/heroSprite.ts:403
+       1.1     0%  stroke <- gunnera src/game/envKit.ts:52
+       1.1     0%  stroke <- draw src/game/envKit.ts:869
+         1     0%  restore <- drawFallBodies src/game/w4FallsArt.ts:203
+       0.9     0%  save <- renderSwayLeaves src/game/life.ts:794
+       0.8     0%  fill <- drawStandard src/game/heroSprite.ts:403
+       0.8     0%  stroke <- featherOnGround src/game/envKit.ts:499
+       0.8     0%  fill <- featherOnGround src/game/envKit.ts:499
+       0.6     0%  drawImage <- drawVignette src/game/scenery.ts:2460
+       0.6     0%  restore <- mistDrift src/game/scenery.ts:1485
+SPIREPROF 4-5-915x412-x1-q0-at4800_4200-nocard-prof card=false frames=237 fps=11.88 work p50=49.6 p95=80.8 max=119.4 draw p95=80.2 gaps>50=236 worstGap=179.9 quality=0 hero={"x":4800,"y":4200,"zoom":0.762962962962963}

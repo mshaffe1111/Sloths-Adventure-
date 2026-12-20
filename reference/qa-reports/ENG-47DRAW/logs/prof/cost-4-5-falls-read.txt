@@ -1,0 +1,59 @@
+4-5-falls port spot 0 (x 4800, y 4200, camera 4668,3432): 162 draws, control 0 (the frame drawn twice: must be 0)
+  the frame's time (ms, median, flushed): 40.80 (again at the end 40.10); each site's draws left out saves:
+      10.70 ms  1.090 screens  src/game/w4FallsArt.ts:233
+      10.70 ms  0.888 screens  src/game/netArt.ts:93
+       4.90 ms  1.000 screens  src/game/scenery.ts:2468
+       3.80 ms  0.579 screens  src/game/protoArt.ts:2501
+       2.00 ms  1.250 screens  src/game/scenery.ts:2091
+       1.40 ms  0.499 screens  src/game/scenery.ts:1498
+       0.50 ms  0.017 screens  src/game/sheetBake.ts:125
+       0.30 ms  0.260 screens  src/game/scenery.ts:1515
+       0.20 ms  0.263 screens  src/game/scenery.ts:2098
+       0.20 ms  0.180 screens  src/game/scenery.ts:1499
+      -0.10 ms  0.294 screens  src/game/w4FallsArt.ts:42
+      -0.10 ms  0.011 screens  src/game/paintedScenery.ts:104
+      -0.80 ms  0.174 screens  src/game/w4FallsArt.ts:48
+      -0.90 ms  0.000 screens  src/game/paintedScenery.ts:102
+      -1.20 ms  0.000 screens  src/game/life.ts:808
+  each site left out whole (its draws together):
+4-3 port spot 1 (x 7900, y 820, camera 7768,505): 24 draws, control 0 (the frame drawn twice: must be 0)
+  the frame's time (ms, median, flushed): 15.20 (again at the end 14.00); each site's draws left out saves:
+       6.80 ms  0.983 screens  src/game/protoArt.ts:2501
+       5.40 ms  1.000 screens  src/game/scenery.ts:2468
+       1.40 ms  0.003 screens  src/game/sheetBake.ts:124
+       1.30 ms  0.017 screens  src/game/sheetBake.ts:125
+       1.10 ms  0.000 screens  src/game/life.ts:808
+       1.10 ms  0.006 screens  src/game/vectorArt.ts:1010
+       0.80 ms  0.260 screens  src/game/scenery.ts:1515
+       0.70 ms  0.379 screens  src/game/scenery.ts:2091
+       0.20 ms  0.005 screens  src/game/paintedScenery.ts:104
+      -0.30 ms  0.005 screens  src/game/readable.ts:93
+4-5-falls land spot 0 (x 4800, y 4200, camera 4355,3860): 175 draws, control 0 (the frame drawn twice: must be 0)
+  the frame's time (ms, median, flushed): 42.00 (again at the end 41.10); each site's draws left out saves:
+      10.60 ms  0.850 screens  src/game/w4FallsArt.ts:233
+       7.90 ms  1.000 screens  src/game/protoArt.ts:2501
+       7.60 ms  0.688 screens  src/game/netArt.ts:93
+       4.90 ms  1.235 screens  src/game/scenery.ts:2091
+       4.90 ms  1.000 screens  src/game/scenery.ts:2468
+       2.60 ms  0.392 screens  src/game/scenery.ts:1515
+       2.50 ms  0.391 screens  src/game/w4FallsArt.ts:42
+       2.50 ms  0.328 screens  src/game/w4FallsArt.ts:48
+       2.20 ms  0.161 screens  src/game/scenery.ts:1498
+       2.20 ms  0.292 screens  src/game/scenery.ts:1499
+       1.70 ms  0.038 screens  src/game/life.ts:808
+       1.30 ms  0.011 screens  src/game/sheetBake.ts:124
+       0.80 ms  0.008 screens  src/game/paintedScenery.ts:104
+       0.30 ms  0.008 screens  src/game/paintedScenery.ts:102
+  each site left out whole (its draws together):
+4-3 land spot 1 (x 7900, y 820, camera 7455,478): 88 draws, control 0 (the frame drawn twice: must be 0)
+  the frame's time (ms, median, flushed): 27.30 (again at the end 27.40); each site's draws left out saves:
+       7.50 ms  0.937 screens  src/game/protoArt.ts:2501
+       4.40 ms  1.000 screens  src/game/scenery.ts:2468
+       3.80 ms  1.889 screens  src/game/scenery.ts:2091
+       3.10 ms  0.426 screens  src/game/scenery.ts:1514
+       2.80 ms  0.790 screens  src/game/scenery.ts:1498
+       2.00 ms  0.012 screens  src/game/stageArt.ts:178
+       1.90 ms  0.035 screens  src/game/readable.ts:93
+       1.90 ms  0.004 screens  src/game/paintedScenery.ts:104
+       1.70 ms  0.002 screens  src/game/paintedScenery.ts:102
+       1.70 ms  0.297 screens  src/game/scenery.ts:2097

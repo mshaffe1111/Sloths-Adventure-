@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: a. the pure watch: rung 1 then rung 2 on ground already seen, each once a place; new ground restarts the clock; Easy sooner
+ok 1 - a. the pure watch: rung 1 then rung 2 on ground already seen, each once a place; new ground restarts the clock; Easy sooner
+  ---
+  duration_ms: 17.398374
+  type: 'test'
+  ...
+# Subtest: b. on the toy: a wanderer hears rung 1 then rung 2 (the place's words, a point toward it); a quick walker never does
+ok 2 - b. on the toy: a wanderer hears rung 1 then rung 2 (the place's words, a point toward it); a quick walker never does
+  ---
+  duration_ms: 232.783828
+  type: 'test'
+  ...
+# Subtest: c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps quiet where it runs; a stage with no places has none
+ok 3 - c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps quiet where it runs; a stage with no places has none
+  ---
+  duration_ms: 9.892688
+  type: 'test'
+  ...
+# Subtest: d. only Dot's LOST help points when its perch has no room, and is held there; every other pointing line hovers beside him as before
+ok 4 - d. only Dot's LOST help points when its perch has no room, and is held there; every other pointing line hovers beside him as before
+  ---
+  duration_ms: 0.242108
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3373.318009
+EXIT 0

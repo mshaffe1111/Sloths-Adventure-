@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: her dive is drawn BEHIND him: on the world layer, last in it, over her lane and her wake; no front layer
+ok 1 - her dive is drawn BEHIND him: on the world layer, last in it, over her lane and her wake; no front layer
+  ---
+  duration_ms: 88.183221
+  type: 'test'
+  ...
+# Subtest: her wake: one strip up the column, each piece starting where the last ended, its ends faded, its painting climbing
+ok 2 - her wake: one strip up the column, each piece starting where the last ended, its ends faded, its painting climbing
+  ---
+  duration_ms: 21.936349
+  type: 'test'
+  ...
+# Subtest: her lane is drawn from the shaded lane picture (baked once), not the clear one
+ok 3 - her lane is drawn from the shaded lane picture (baked once), not the clear one
+  ---
+  duration_ms: 27.375102
+  type: 'test'
+  ...
+# Subtest: the rest nook: only under a ROOF over a story panel (thin, at roof height, reaching well past the panel both ways)
+ok 4 - the rest nook: only under a ROOF over a story panel (thin, at roof height, reaching well past the panel both ways)
+  ---
+  duration_ms: 1.534921
+  type: 'test'
+  ...
+# Subtest: the rest nook's picture: in the game at 2x its world size, with its catalog row
+ok 5 - the rest nook's picture: in the game at 2x its world size, with its catalog row
+  ---
+  duration_ms: 878.178471
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2622.698639
+EXIT 0

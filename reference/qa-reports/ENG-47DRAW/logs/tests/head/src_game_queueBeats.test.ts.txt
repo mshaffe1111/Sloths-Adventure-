@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: 1. the crumble tip is on the card BEFORE he reaches a wide crumbling shelf, though the level's long card is up (the shelf's near end, a hazard comes in)
+ok 1 - 1. the crumble tip is on the card BEFORE he reaches a wide crumbling shelf, though the level's long card is up (the shelf's near end, a hazard comes in)
+  ---
+  duration_ms: 66.441775
+  type: 'test'
+  ...
+# Subtest: 2. a laid aside starts within 8 s and 600 px of its moment, or never: here a long teach card is up, so it is dropped, not said in another beat
+ok 2 - 2. a laid aside starts within 8 s and 600 px of its moment, or never: here a long teach card is up, so it is dropped, not said in another beat
+  ---
+  duration_ms: 55.20564
+  type: 'test'
+  ...
+# Subtest: 2b. a laid aside with nothing in its way starts at its moment
+ok 3 - 2b. a laid aside with nothing in its way starts at its moment
+  ---
+  duration_ms: 20.780838
+  type: 'test'
+  ...
+# Subtest: 3. a card read in full gives way to the line waiting behind it (Tips' 30 s gap or not): it is not held ~3x its reading time
+ok 4 - 3. a card read in full gives way to the line waiting behind it (Tips' 30 s gap or not): it is not held ~3x its reading time
+  ---
+  duration_ms: 119.497589
+  type: 'test'
+  ...
+# Subtest: (c) the gap lesson brought forward does not spend a busy slot: the headwind teach after it is said (Tips, the phone)
+ok 5 - (c) the gap lesson brought forward does not spend a busy slot: the headwind teach after it is said (Tips, the phone)
+  ---
+  duration_ms: 15.55406
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2656.110408
+EXIT 0

@@ -1,0 +1,51 @@
+draw check: 4-5 at q0, upright and sideways, 4 spots each
+[land 22:37:17] 4-5 land 36s 1 spots, 8 counted frames, 67 sites 
+[port 22:37:18] 4-5 port 35s 1 spots, 8 counted frames, 62 sites 
+
+✓ 4-5 port
+✗ 4-5 land
+  ✗ drawImageScreens 7.56 at spot 0 (x 4800) > limit 7.5
+      src/game/scenery.ts:2085 (drawFitted) 1.77/frame  | if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r)
+      src/game/protoArt.ts:2429 (drawGroundChunks) 1.00/frame  | ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHU
+      src/game/scenery.ts:2439 (drawVignette) 1.00/frame  | ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
+      src/game/w4FallsArt.ts:233 (drawFallBodies) 0.85/frame  | if (pic && c) ctx.drawImage(pic, c.c0, v0 * pic.height, c.c1 - c.c0, (v1 - v0) * pic.heigh
+      src/game/scenery.ts:1496 (mistDrift) 0.70/frame  | ctx.drawImage(pic, x - rx, vh * (0.55 + i * 0.07) - ry, rx * 2, ry * 2);
+  note shrunkOver2_5x 5.00 at spot 0 (x 4800) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 4.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+FAIL: 1 breach(es) (70 s; raw results in /tmp/drawcheck-Y6smMC)
+EXIT 1
+
+4-5 land ?layout=null spot 0 (x 4800, y 4200, camera 4355,3860): drawImage 7.56 screens a frame
+  1.772 screens  8.0 draws  src/game/scenery.ts:2085 (drawFitted)
+  1.000 screens  15.0 draws  src/game/protoArt.ts:2429 (drawGroundChunks)
+  1.000 screens  1.0 draws  src/game/scenery.ts:2439 (drawVignette)
+  0.850 screens  114.5 draws  src/game/w4FallsArt.ts:233 (drawFallBodies)
+  0.697 screens  5.0 draws  src/game/scenery.ts:1496 (mistDrift)
+  0.688 screens  2.0 draws  src/game/netArt.ts:93 (drawNets)
+  0.426 screens  1.0 draws  src/game/scenery.ts:1510 (lanePool)
+  0.377 screens  11.0 draws  src/game/w4FallsArt.ts:42 (blit)
+  0.342 screens  8.0 draws  src/game/scenery.ts:2089 (drawFitted)
+  0.341 screens  8.0 draws  src/game/w4FallsArt.ts:48 (blit)
+  0.037 screens  3.0 draws  src/game/life.ts:808 (renderSwayLeaves)
+  0.011 screens  1.0 draws  src/game/sheetBake.ts:124 (drawSheet)
+  0.008 screens  5.0 draws  src/game/paintedScenery.ts:102 (drawGroundFlora)
+  0.008 screens  4.0 draws  src/game/paintedScenery.ts:104 (drawGroundFlora)
+  images drawn (draws a frame):
+    15.0  falls.webp
+    15.0  canvas 386x386 <- w4.webp
+    6.5  canvas 233x598 <- falls.webp
+    6.0  canvas 125x102 <- flowers-atlas.webp
+    5.4  canvas 355x598 <- falls.webp
+    5.0  canvas 128x128 <- (drawn in code)
+    3.0  canvas 1300x801 <- w4storm-mid.webp
+    3.0  canvas 48x48 <- w4storm-mid.webp
+    3.0  canvas 1406x841 <- w4storm-near.webp
+    3.0  canvas 48x48 <- w4storm-near.webp
+    3.0  canvas 125x102 <- plants-atlas.webp
+    2.0  canvas 1593x961 <- w4storm-far.webp
+    2.0  canvas 48x48 <- w4storm-far.webp
+    2.0  canvas 168x598 <- falls.webp

@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: every look that names a petal set names a real one, and World 2 drifts the river set
+ok 1 - every look that names a petal set names a real one, and World 2 drifts the river set
+  ---
+  duration_ms: 0.635137
+  type: 'test'
+  ...
+# Subtest: an unset or unknown set is the mixed sheet; every set has painted frames inside a 512 px sheet
+ok 2 - an unset or unknown set is the mixed sheet; every set has painted frames inside a 512 px sheet
+  ---
+  duration_ms: 0.229101
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 797.543624
+EXIT 0

@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+ok 1 - the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+  ---
+  duration_ms: 1.247341
+  type: 'test'
+  ...
+# Subtest: 4-85: the expert on normal plays it through with no rescue
+ok 2 - 4-85: the expert on normal plays it through with no rescue
+  ---
+  duration_ms: 2162.642838
+  type: 'test'
+  ...
+# Subtest: 4-85: the kid on easy plays it through with no rescue
+ok 3 - 4-85: the kid on easy plays it through with no rescue
+  ---
+  duration_ms: 1278.494792
+  type: 'test'
+  ...
+# Subtest: 4-85: the middle on normal plays it through with no rescue
+ok 4 - 4-85: the middle on normal plays it through with no rescue
+  ---
+  duration_ms: 476.409111
+  type: 'test'
+  ...
+# Subtest: 4-86: the kid on normal plays it through with no rescue
+ok 5 - 4-86: the kid on normal plays it through with no rescue
+  ---
+  duration_ms: 1501.945334
+  type: 'test'
+  ...
+# Subtest: 4-86: the middle on easy plays it through with no rescue
+ok 6 - 4-86: the middle on easy plays it through with no rescue
+  ---
+  duration_ms: 975.472221
+  type: 'test'
+  ...
+# Subtest: 4-89: the adult on normal plays it through with no rescue
+ok 7 - 4-89: the adult on normal plays it through with no rescue
+  ---
+  duration_ms: 1066.347945
+  type: 'test'
+  ...
+# Subtest: 4-89: the child on easy plays it through with no rescue
+ok 8 - 4-89: the child on easy plays it through with no rescue
+  ---
+  duration_ms: 1164.641168
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11342.805572
+EXIT 0
