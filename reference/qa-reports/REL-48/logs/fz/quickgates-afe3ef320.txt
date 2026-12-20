@@ -1,0 +1,43 @@
+head afe3ef320b396ee95d14c579fcd8d6b39c96f7d5 quick gates; start 8:32 PM
+== npx tsc --noEmit -p .
+EXIT 0
+== node tools/perf/artcheck.mjs
+  src/assets/w6to10/bosses/thornbark-anim-1.webp 2048x6899
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+EXIT 0
+== node tools/perf/knowncheck.mjs
+✓ src/game/walkUnderSlot.known.json: 0 entries
+✓ src/game/artUse.allow.json: 208 entries
+PASS
+EXIT 0
+== npx tsx tools/engine/generalitycheck.ts
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
+== node tools/roadmapcheck.mjs
+  by tier (helper hours, measured, R-12): Day 1 953, Important 365, Parking lot 147.5, Matt's call 4.1
+  all: 1469.6 helper hours (Matt's own items and the decisions left out: 23)
+PASS
+EXIT 0
+== node tools/timecheck.mjs
+time-stamp check over a2f042a6dfe5cc56440ab6002b005b88df8a64aa..HEAD: 50 commits, 18 files, 2031 lines they wrote, 126 stamps
+PASS
+EXIT 0
+== npx tsx tools/difficulty/coveragecheck.ts
+meter coverage: 19 built stages (1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 2-1 2-2 2-3 2-4 2-5 2-6 2-7 2-9 3-1), 34 pieces used, 5 known gaps
+coveragecheck: PASS
+EXIT 0
+== BASE_PATH=/Sloths-Adventure-/ npx vite build
+/bin/bash: line 1: /tmp/claude-0/s/672022429593/logs/fz/vitebuild-afe3ef320.txt: No such file or directory
+EXIT 1
+tail: cannot open '/tmp/claude-0/s/672022429593/logs/fz/vitebuild-afe3ef320.txt' for reading: No such file or directory
+== node tools/perf/chunkcheck.mjs
+chunkcheck: FAIL: /tmp/claude-0/s/672022429593/scratchpad/wt/j1/dist not found (run npx vite build first)
+EXIT 1
+== npm run build:store
+
+✓ built in 8.95s
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+EXIT 0
+end 8:35 PM

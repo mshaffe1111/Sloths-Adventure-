@@ -1,9 +1,14 @@
 # REL-48: the 0.10.16 candidate (4-8 "Her Cliff, Floor by Floor" + ENG-DOTQ, Dot's queue)
 
-**DRAFT, this line 5:43 PM ET 12-19 (from `date`; its first stamp, "5:19 PM", was typed by hand, owned).** Phase 1 done, phase 2 done; the lead's rulings applied (commits K, N, E, VERSION, W1); the freeze waits on his word.
+**FINAL, written 8:46 PM ET 12-19 (from `date`).** FREEZE `afe3ef320` (pushed 8:14:44 PM ET); its candidate run 50563798450 (the
+CI section below). Phase 1, phase 2, the lead's rulings, the three named finals and the full set on the freeze are done.
 
 Brief: `reference/handoffs/briefs-1219/rel-48.txt` (ccr-30301e37-pzupmq). Start 4:15 PM ET (date). Base: release-0.10.15 `15964ab45`
-(0.10.15 freeze 2 `fdf87b203` + report-only commits). Matt had not merged 0.10.15 when this started (main `a2f042a6d`).
+(0.10.15 freeze 2 `fdf87b203` + report-only commits). Matt merged 0.10.15 at 8:30 PM ET (main `da950469e`, PR #92, a merge commit
+whose tree is exactly `15964ab45`'s): nothing in this release changes; release-0.10.16 holds all of it. The test page's main guard
+(D174) refuses a tree without main's merge commit, so the test page was built from a LOCAL merge in scratch (`8c8733f14` =
+afe3ef320 + da950469e, tree identical to afe3ef320's), not pushed. Whether to merge main into release-0.10.16 is the lead's call
+(a push starts a new candidate run).
 
 ## The union (each line ONE commit whose only parent is the head before it; no line history, no report picture)
 `15964ab45` -> M1 `8bf7f7b4a` -> M2 `f58aa94ad` (pushed [skip ci] 4:29 PM; ls-remote equal; the runs API lists 0 runs for it).
@@ -38,22 +43,119 @@ M2's 21, both sides kept unless said:
 20. w4Stage48.test.ts (modify/delete): deleted as 4-8's line retired it (the old 4-8's pins). 21. firsttimer.test.ts: 4-8's one added
     test is word for word the release's: kept once.
 
-## Phase 2 so far (each log in logs/, its head on its first line)
+## After the union (each its own commit; the lead's rulings in STATUS on ccr-30301e37-pzupmq)
+- `8f1557d5c`: the true day (12-17) beside four undated times in DIRECT-48's squashed report (timecheck).
+- K `4a0d61ed1`: the vine-knot tests find their knot by property over every shipped stage (4:38 PM).
+- N `977f3bde9`: paintcheck.known.json drops `4-8|moss_stone|h87|ground` (fixed by 4-8's line; the list only shrinks).
+- E `15c7a2958`: the eaglets' road card retires whole: journal.ts entry, journalMet ROAD_STAGES, journalCardsData frame,
+  w4PropsData eagletFly/nestEaglet, frames.mts, dotLinesData's hint row, creatureLore, three catalog rows, inventory re-emitted.
+  badges.test: the Naturalist medal counts 18 cards; a save from before (holding 'eaglet') still loads, 17/18 + eaglet is not the
+  medal, 18/18 is, an earned medal stays. 160/160 on 11 files; knowncheck PASS.
+- VERSION `388604286`: 0.10.16, What's New "Five floors up her cliff" (approved 4:35 PM).
+- W1 `a31f9fea6` (collar say x 3200), then W2 `f0aef5788` (5:43 PM ruling): the collar say at x 3960 = STAIR.I - 370, where the
+  second collared lookout (x 4290) first shows whole upright (the engine's own camera, tools/firstshow48.mts); directLevel48.test
+  pins it between the first stair and the second's watch, within one upright screen.
+- B `ec9c0bfc7`: ENG-BOTS1 final `ffac882c8` (report tip `c23f1ec7f`), base `f0aef5788`, 0 conflicts, code patch-id equal
+  (e4c860daa544); pushed on the lead's 7:34 darkBots word.
+- C `78d078115`: ENG-CARDLIFE final `39c14ac83` (report tip `7d24f2618`), base `f0aef5788`, 0 conflicts, patch-id equal
+  (7755e6e39f8d); 8 report pictures off main.
+- D1 `10633baa7`: ENG-47DRAW job 1, nine named commits in order, each clean (the lead 7:32; 567bffc3f/a8b776310 not taken, 7:34);
+  report folder from its last report tip `8375096a2`, 18 pictures off main. limits.json ADDS the 4-5-falls scenario; no limit moved.
+- D4 `97a44a072`: ENG-47DRAW job 4 `9dc6eafdf` (the knot toy 4-39), 3 files in conflict: threadFixtureStage imports both;
+  dotOutKnot.test the toy's version (the lead 6:47); w4Runtime.test both imports, Dot's knot test through onW4With (the toy
+  fallback) with K's walk-through property kept.
+- `26f20bee8`: ENG-CARDLIFE's REPORT line 95 budget end "(7:48 PM)" written "(to 7:48 PM)", the plan time it is (timecheck found
+  it on my first freeze try, never pushed).
+- FREEZE `afe3ef320` (reference/ only; tree outside reference/ = 97a44a072's, `git diff` empty), on the lead's 7:41 PM word with two
+  conditions, both met: ENG-CARDLIFE's darkBots 42/42 (STATUS 7:52 PM) and darkBots alone on the combined head 97a44a072 42/42
+  (7:40-8:09 PM). Its message: no skip word (grep -ci = 0); the runs API listed run 50563798450 for its head_sha within 1 minute.
+
+## Phase 2 on the union (logs/, each log's head on its first line)
 | Check | Counts line | Result |
 |---|---|---|
 | lock: union vs 0.10.15's OWN record (built at fdf87b203 first, 3264 builds of 102 stages, 16 layouts x both), --intended 4-8 | "lock: 101/102 stages unchanged"; only 4-8 moved | EXIT 0 |
-| castBots 4-8 s1-40 both, every tier | 360/360 shrine, 357 PASS, 0 strands, none under 2:00 (quickest 131.9 s), 1 life (child N s25); 3 bot rescues on floor V's veils: kid E s39 x17153, child N s7 x16316, child N s22 x15131 | the lead's word pending |
+| castBots 4-8 s1-40 both, every tier | 360/360 shrine, 357 PASS, 0 strands, none under 2:00 (quickest 131.9 s), 1 life (child N s25); 3 bot rescues on floor V's veils: kid E s39 x17153, child N s7 x16316, child N s22 x15131 | fixed by B: 0 rescues on the freeze's tree |
 | why 4-8's medians are ~28 s quicker than DIRECT-48's | kid/adult N s1-3: union 139.0 s; 76da216d5 153-202 s; the union's game with 4-8's own firsttimer.ts 153-167 s; not the queue (dotGuide.ts change out: 139.0), not the taught-before moves (knows []: 139.0) | the bot tool |
 | live 4-1..4-6 s1-12 both, every tier, beside 0.10.15's own rows (REL-45 fdf87b203) | 648 of 648 runs identical; every line PASS 12/12 | EXIT 0 x6 |
-| 4-8 page traces, ENG-DOTQ's queue spy, fresh, lessons on | adult N upright and kid E sideways: shrine, 0 rescues, 0 errors, LAID PASS; collar on the card before the lookout (x3033 / x3106), cut by the keeper's must (0.5 s / 0.23 s, kid: 1 flicker), back after it read in full; the spire line NOT on the card before the end (its spot 85 px short of the door, under Dot's 0.6 s flight) | to the lead |
-| 4-8 door plays both shapes (taps), a still every 0.3 s from x17400 | shrine 139.3 / 138.9 s, 0 rescues, 0 errors; "Touch the door!" whole, Dot's card never over it (stills/) | to the lead |
+| 4-8 page traces, ENG-DOTQ's queue spy, fresh, lessons on | adult N upright and kid E sideways: shrine, 0 rescues, 0 errors, LAID PASS; collar on the card before the lookout (x3033 / x3106), cut by the keeper's must (0.5 s / 0.23 s, kid: 1 flicker), back after it read in full; the spire line NOT on the card before the end (its spot 85 px short of the door, under Dot's 0.6 s flight) | ruled: W1, W2; spire on the end card |
+| 4-8 door plays both shapes (taps), a still every 0.3 s from x17400 | shrine 139.3 / 138.9 s, 0 rescues, 0 errors; "Touch the door!" whole, Dot's card never over it (stills/) | item CLOSED (5:18 PM) |
 | registrycheck (union) | PASS, 15 sheets | EXIT 0 |
-| paintcheck --part 2/3 (union) | "FIXED, still listed: 4-8\|moss_stone\|h87\|ground", FAIL | red c), the lead's word pending |
 | timecheck | squash artifact (four 12-17 times) fixed by `8f1557d5c`; PASS (32 commits, 99 stamps) | PASS |
 | generality, knowncheck, artcheck, roadmapcheck | PASS each | PASS |
 | Play Store §6 scan 15964ab45..f58aa94ad -- src | 1 hit, in a test (w4Runtime.test kitSays restores its own storage); game code 0 | 0 in game |
-| 200 test files (4-8, World 4, the toys, ENG-DOTQ's queue set incl. darkBots, every changed test, tools tests) | running; reds so far: artUse (eagletFly, nestEaglet never drawn: each side retired one drawer), dotOutKnot (pinned to the old 4-8's vine knot) | pending |
+| paintcheck --part 2/3 (union) | "FIXED, still listed: 4-8\|moss_stone\|h87\|ground", FAIL | fixed by N |
+| 200 test files on f58aa94ad | 1805 tests, 1798 pass, 6 fail (all the old 4-8's pins: fixed by K and E), 1 todo | fixed |
+| floor V page plays (a31f9fea6): kid E s39 and child N s7, both shapes, the castBots rescue seeds | all SHRINE (139.3/132.0 s; 262.3/272.4 s), 0 rescues, 0 errors | the bot tool, fixed by B |
+| W2 re-trace (f0aef5788) | adult upright collar +143 LAID PASS; kid E sideways +697 (a rock hit's must cut the rocks teach, back at x 3300) | ruled (a): CARDLIFE job 3 |
+| pre-freeze on ed4141ada | clipcheck PASS (83 known); paintcheck 0/3 1/3 2/3 PASS; slotcheck 0 slots; seedlist 1-1 PASS (161); kbdcheck PASS; coverage, tsc, timecheck, knowncheck, generality, roadmap, artcheck, build + chunkcheck, build:store PASS; buildcheck FAIL p95 152 ms under full load (the suite beside it): re-run ALONE on the freeze, PASS; the whole suite stopped at 3,276 ok, 1 known TODO, 0 fails (head moved) | see the freeze |
 
-## Pending with the lead
-Gorge A/B; a) artUse eaglet frames; b) dotOutKnot by property (ready, green alone); c) paintcheck's stale id; the 3 bot rescues on 4-8;
-What's New (draft sent 4:37 PM); 4-8's clue ('Eaglets', the old 4-8's) and journalMet eaglet ['4-8'].
+## THE FULL SET on the freeze `afe3ef320` (logs/fz/; game checks on `97a44a072` count for it: the same tree outside reference/)
+| Check | Counts line | Result |
+|---|---|---|
+| CI candidate 50563798450 | "completed success", **31 of 31 jobs** (head_sha afe3ef320, 8:14:45-8:54:11 PM ET): test shards 913 / 989 / 1113 / 1187 / 983 / 954 = **6,139**, "# fail 0" each, 1 todo (as before). Gates: tsc; art "1148 images"; chunkcheck PASS; knowncheck; generality 26/26; coveragecheck; roadmap 508 open / 62 done; timecheck PASS (50 commits, 126 stamps); clipcheck "PASS (83 known)"; kbdcheck PASS; drawcheck "played 50 of 50", PASS; paintcheck 0-2 PASS (157 / 97 / 100 known ids); slotcheck "3264 builds ... 0 slots found"; rolled 1-10 PASS; seedlists 1-7 every listed stage PASS. Result lines in ci-50563798450/ | **success** |
+| the unit suite by NAME vs 0.10.15's run 50535780640 | 6,050 -> 6,139 names, new fails 0: **+110 / -21, every name located in a test file this release changed** (logs/fz/locate-50563798450.txt; the 21: 15 pins of the OLD 4-8 (10 in w4Stage48.test.ts, which M2 deleted; w4Puzzles, w4Runtime's freed chick, dotOutKnot and netKnotTeach x2, re-found by property), 4 queue tests ENG-DOTQ reworded (dotOnTime x2, storySeen, dotTeach), the eaglet card's 2 (journalMet; badges 19 -> 18)) | 0 unexplained |
+| drawcheck ALONE (nothing else on the machine), the gate's scenarios incl. 4-5-falls | "played 50 of 50 asked (scenario x orientation)", "PASS (951 s)" | EXIT 0 |
+| buildcheck ALONE | "buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS"; normal p95 105 ms, easy p95 64 ms | EXIT 0 |
+| darkBots.test alone on 97a44a072 (B + C + D1 + D4 in) | "# tests 42 # pass 42 # fail 0" | EXIT 0 |
+| castBots 4-8 s1-40 both, every tier (97a44a072) | 360/360 shrine, every line PASS 40/40, 0 rescues, 0 strands (4 short waits, 8-11.5 s; the union had 71), none under 2:00 (quickest 131.7 s), 1 life (child N) | EXIT 0 |
+| live 4-1..4-6 s1-12 both, every tier, beside 0.10.15's own rows (97a44a072) | every line PASS 12/12; 4-3, 4-4, 4-5, 4-6 identical row for row (108/108 each); 4-1 differs in 2 runs, 4-2 in 7 (time and hits only); with f0aef5788's firsttimer.ts (before ENG-BOTS1) put back on the same game, 4-1 and 4-2 are 108/108 identical: the moves are the bot tool's | the game unchanged |
+| lock vs 0.10.15's own record (fdf87b203; 3264 builds, 16 layouts x both), --intended 4-8 (97a44a072) | "lock: 101/102 stages unchanged"; only 4-8 | EXIT 0 |
+| registrycheck (97a44a072) | "registrycheck: PASS (18 stages ... 15 hand-made levels' sheets: 3-2 ... 4-6, 4-8; 18 lists checked in CI; 169 s)" | EXIT 0 |
+| tsc; artcheck; knowncheck; generality; roadmapcheck; timecheck; coveragecheck | tsc 0; "PASS" each; generality 26 literals, 26 known; timecheck 50 commits, 126 stamps | EXIT 0 x7 |
+| BASE_PATH build + chunkcheck; build:store | vite build EXIT 0, "chunkcheck: PASS"; "Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses." | EXIT 0 x3 |
+| clipcheck | "PASS (83 known) (596 s)" | EXIT 0 |
+| 4-8 page plays, fresh saves, lessons ON, every card tapped after its read time, a still every 0.3 s (pagebot48r) | upright SHRINE 139.1 s, sideways SHRINE 139.3 s: 0 hits, 0 lives, 0 rescues, 0 page / 0 console errors each; ALL 491 stills looked at (12 sheets, stills/fz/) | SHRINE x2 |
+| 4-8 queue-spy traces (ENG-DOTQ's pagebot-dotq + analyze.py), adult N upright, kid E sideways, fresh | both SHRINE (139.1 / 131.9 s), 0 rescues, 0 errors; LAID PASS both; FLICKER 0 both; rocks +198 / +179, collar +143 / +370 (read in full, the second lookout on screen), spire +85 at the end (the end card, as ruled); one general lesson each cut by the keeper's must before landing | LAID PASS x2 |
+| test page build + smoke (from the LOCAL merge with main, tree = afe3ef320's) | "test link: 433 files (limit 480, 47 free; largest file 7.8 MB, limit 13)"; "smoke: OK" | EXIT 0 x2; NOT published |
+| Play Store §6 scan 15964ab45..97a44a072 -- src (103 files) | 1 hit, in a test (w4Runtime.test restores its own storage); 0 in game code | 0 in game |
+| seedlist 4-8 --check | a hand-made level: no listed seeds | CANNOT RUN, not a pass; the lock and registrycheck stand in |
+
+### What the stills show (judged as Matt would on a phone)
+- Upright: Pokey on screen in every still except while he waits inside a falling veil on floor V (the design: "Behind falling water,
+  nobody can see you"); Dot's cards in the top band, never over him; "That collar. That's his." comes with the collared lookout on
+  screen at the tree; the rest panel ("Five floors of his lookouts. And we're only on three." / "Then we're over halfway. I'm
+  counting that as winning.") reads whole; at the door "Touch the door!" reads whole; the spire line comes up as the stage ends.
+- Sideways: the same; the cards sit clear of him (upper band, or beside him on the long floor-II lane card); the horn lookout's
+  edge glow shows on the right while it watches from off the screen; the eaglet chicks' nest by the door (the clue's picture).
+- Nothing rough found on these two plays.
+
+## Carried, by the lead's word (named, not fixed in this release)
+- 8-2 kid Easy fails 7/12 on the base and the head (carried from 0.10.15; not this release's).
+- 4-2's first updraft: hovering at its very top his head is in the HUD band (4-2's level height; carried from 0.10.15).
+- The World 4 props sheet still holds the retired frames' pixels (nestEmpty, eagletFly, nestEaglet) until the art lane re-packs it.
+- The climb-down lesson can come while he stands at the top of a vine he just came up (4-8 upright x 14741 on a floor-V play; 4-6's
+  first wind in 0.10.15): the lessons.ts item for an engine lane.
+- 4-8 upright x 17786: the off-screen door's "Touch the door!" is clamped top right under the menu leaf, legible, not covered (labelSafe).
+- The spire line stays on the end card (its spot 85 px before the door; no place shows the spire in both shapes 2.5 s before the
+  door clear of the flag lesson; the lead's 5:37 PM entry).
+- 4-8's fern story card comes back +1,916 px (its find still ahead; the lead 7:13 PM).
+- Not in CI, the same on the base: validate.test 39/4, world1.test 2/5 (ENG-BOTS1's 91 files).
+
+## Owned slips (each told to the lead)
+- Typed time stamps in messages, 4:27-5:36 PM (approximate) and "5:51 PM" at about 5:35, and the REPORT draft's first "5:19 PM":
+  replaced by `date` stamps (35f20aa66); every stamp since is pasted from `date` run right before.
+- Two log paths missing "scratchpad" (union phase, and the freeze's first deploy build at 8:32 PM): the build re-run at once, PASS.
+- The first upright door play ran without taps (12 rescues at the lookouts' trees): set aside; pagebot48r with taps used since.
+- B `ec9c0bfc7` also holds three of REL-48's own report files (clipcheck/paintcheck logs, a 116 KB still): I staged the whole
+  reference/qa-reports folder instead of the lane's own. Reference only; pushed, not rewritten. Countermeasure: each squash stages
+  `reference/qa-reports/<LANE>` only (done for C, D1).
+- `python3 tools/testlink/build.py --help` built the test page into the ignored dist folder of the main checkout (build.py has no
+  help and drops flags): no tracked file changed; the real build ran in its own worktree.
+- My first freeze commit (never pushed) failed timecheck on ENG-CARDLIFE's budget end: found by running timecheck BEFORE the push,
+  fixed by `26f20bee8`, then the freeze re-made.
+
+## Lessons applied (reference/LESSONS.md)
+- D30 (a time is pasted from `date` in the same step): every message and file stamp since 5:36 PM; timecheck run before every push.
+- D23 (merge the latest release before judging; stamp the base on every sheet): every log names its head on its first line.
+- The squash rule (no level-branch history, no report pictures on main): STILLS-OFF-MAIN.md in each squashed folder.
+- REL-45's freeze-1 slip (a skip marker in the body): the freeze message grepped for "skip" (0), and the runs API checked in 1 min.
+
+## Learned (for the next release lane)
+- Stage only the lane's own folder in a squash (`git add -A reference/qa-reports/<LANE>`), never the whole qa-reports folder.
+- Run timecheck on the freeze commit BEFORE pushing it: a lane's report can carry a plan time without a plan word.
+- When a game check must count for the freeze, run it on the code head and prove the freeze's tree outside reference/ is the same
+  (`git diff --quiet <code head> <freeze> -- . ':!reference'`): the single-threaded darkBots wait was used for castBots, live and the lock.
+- Read the lead's rulings from STATUS on ccr-30301e37-pzupmq: send_message replies do not reach a lane mid-turn.
+
+## Time
+4:15 PM to 8:56 PM ET 12-19 (both from `date`), inside the hard stop (the brief: stop by 9:45 PM). Worktrees removed at the end; only programs I started were stopped.

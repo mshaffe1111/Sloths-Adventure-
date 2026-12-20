@@ -1,0 +1,7 @@
+# 34 queue events, 1 queue(s), 12 cards started, 11 landed
+# end shrine g 139.1 x 18285/18320 rescues 0 hits 1 lost 0 taps 5 pageErrors 0 consoleErrors 0
+ok       laid x560    -> landed x758      +198 px @   3.1s, up 6.0s tapped  Rocks again! Wait under 
+ok       laid x3960   -> landed x4103     +143 px @ 18.97s, up 4.0s read  That collar. That's his.
+ok       laid x18200  -> landed x18285     +85 px @139.13s, up up at end  Her spire. That's where 
+# FLICKER 0 (on screen < 0.5 s, then cut); cut before landing (never seen): 1
+# LAID PASS

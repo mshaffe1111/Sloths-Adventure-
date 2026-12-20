@@ -1,0 +1,9 @@
+Complete job name: gates / seedlists (4)
+##[group]Run L=$(npx tsx tools/engine/registrycheck.ts --lists --shard 4/7) || exit 1; while read -r s p <&3; do echo "== $s${p:+ $p}"; npx tsx tools/engine/seedlist.ts "$s" --check ${p:+--part "$p"} || exit 1; done 3<<< "$L"
+[36;1mL=$(npx tsx tools/engine/registrycheck.ts --lists --shard 4/7) || exit 1; while read -r s p <&3; do echo "== $s${p:+ $p}"; npx tsx tools/engine/seedlist.ts "$s" --check ${p:+--part "$p"} || exit 1; done 3<<< "$L"[0m
+seedlist 2-5: the verdicts refuse 0 of 100 listed seeds
+seedlist 2-5: PASS (100 seeds, each clean on both settings)
+seedlist 3-1 part 4/4: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): 0 of 25 listed seeds refused ('no way to the exit'), 124 s
+seedlist 3-1 part 4/4: REPORTED, 'a closed floor whose only way down is a climb down': 25 of 25 (normal), 25 of 25 (easy)
+seedlist 3-1 part 4/4: the verdicts refuse 0 of 25 listed seeds
+seedlist 3-1 part 4/4: PASS (25 of 102 seeds, each clean on both settings; the whole-list checks run in part 1)

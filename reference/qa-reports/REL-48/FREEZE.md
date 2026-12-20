@@ -69,3 +69,5 @@ buildcheck alone).
   the lead's 5:37 PM entry, ACCEPTED).
 - 4-8's fern story card comes back +1,916 px (its find still ahead; the lead 7:13 PM).
 - Inherited reds not in CI: validate.test 39/4 and world1.test 2/5, the same on the base (ENG-BOTS1's 91 files).
+
+The full set on this freeze, every check by name: REPORT.md "THE FULL SET"; CI 50563798450 "completed success", 31 of 31 jobs.
