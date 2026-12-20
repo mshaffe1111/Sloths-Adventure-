@@ -72,6 +72,41 @@ Both variants are patches in logs/ (job2a-prescaled.patch.txt, job2b-low.patch.t
 (4-5 foot) and 29/255 (4-9 sideways, the water's scroll phase rounded to whole pixels); (b) 15/255 and 8/255. Stills: stills/bodies-*,
 stills/4-9/, stills/4-9-foot-port-falls-crop-head-a-b.png.
 
+## 12-20: the bodies' column cut under 'low' (GO 1:49 PM; the lead's ruling (A) 2:09 PM: 'low' with no column cut)
+- Tried first (test-first, fallsWholeCols.test.ts RED on 5298df281 "198 cut draws", GREEN on 9e93c94aa): each faded body's visible
+  columns copied 1:1 into their own canvas and drawn whole across (not the clip in the GO: drawcheck counts each drawImage's whole
+  destination rect, instrument.js:55, and caps clips at 19, so whole pictures under per-body clips would add clips and put 4-42 back over
+  7.5). It did not bring the A/B back. Reverted (d3d2ce0ca) by the ruling.
+- LANDED e348b275b (code) + 903a777ac (tool): faded bodies drawn whole (the picture's full width onto the body's whole rect); fadedCols
+  deleted; uncut.js's body put-back deleted (nothing cuts them). fallsCrop.test.ts's second test holds the ruled rule: RED on 5298df281
+  (`drawn from columns 25..143 of 168`), GREEN on e348b275b.
+- 4-42's drawImageScreens margin (7.46 of 7.5 in the first run): an ENGINE-QUEUE ITEM: win it back in 4-42's own draws, never by
+  raising the limit.
+
+| uncut A/B at 4-5's fall foot (bar 1), upright / sideways | result | log |
+|---|---|---|
+| 5298df281, the source cut at the clear columns | `largest 2` / `largest 3` | logs/final-cost-4-5-head.txt |
+| copies drawn whole (9e93c94aa) | `largest 2` / `largest 3` | logs/1220/ab-copies-9e93c94aa.txt |
+| copies, sides snapped to whole device px | `largest 3` / `largest 2` | logs/1220/ab-copies-snapped.txt |
+| the cut, clear columns made exactly clear (the fade gradient is dithered) | `largest 2` / `largest 3` | logs/1220/ab-cut-exactclear.txt |
+| (A) no column cut | `largest 0` / `largest 0` | logs/1220/ab-nocut-4-5-4-42.txt |
+The differences were single device-pixel columns at fixed screen spots (x 7 and 792 upright), ±1-3 either way (signed mean about
+-0.1): rounding in the renderer where a draw is cut, not anything the cut columns held.
+
+PERF_COST at 4-5's fall foot, all four in the same minutes (bodies left out / frame, ms). THE MACHINE IS NOISIER TODAY than on 12-19
+(5298df281's bodies read 1.7 / 1.6 then, 5.5 / 4.9 today):
+| build | upright | sideways | log |
+|---|---|---|---|
+| base 2ab0aaccd ('high', cut) | 11.9 / 40.9 | 9.4 / 37.2 | logs/1220/cost-sameminutes-base-read.txt |
+| 5298df281 ('low', cut) | 5.5 / 26.1 | 4.9 / 30.7 | logs/1220/cost-sameminutes-old-read.txt |
+| 9e93c94aa ('low', copies) | 4.6 / 22.7 | 5.7 / 31.3 | logs/1220/cost-sameminutes-head-read.txt |
+| (A) 'low', no cut (the code of e348b275b) | 7.6 / 29.2 | 6.9 / 35.6 | logs/1220/cost-sameminutes-nocut-read.txt |
+
+Lifts onto release-0.10.16 (7f1839c39, scratch cherry-picks): bcbb493bb -> b64f0c936, c7038f59f -> 4b88c3822, f3cb259a7 -> 1aa32e1cd,
+5298df281 -> da0321126, 903a777ac -> 1e8b4c419, all clean. e348b275b does NOT lift: release has neither the column cut it removes
+(ab7a4f958, ENG-FALLDRAW) nor fallsCrop.test.ts (0a555ae47, ENG-47B). On release the faded bodies are already drawn whole, so release +
+the five commits above is ruling (A) for the bodies already. 9e93c94aa (reverted) conflicts on release and is not needed.
+
 ## Found, not mine
 - release-0.10.16 froze at afe3ef320 without this work (the lead, 8:31 PM).
 - Cross-run stills are not comparable pixel for pixel here even off any change (the fronds sway, the backdrop): use within-run A/Bs.
