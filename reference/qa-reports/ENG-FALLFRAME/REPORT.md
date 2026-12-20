@@ -1,9 +1,13 @@
 # ENG-FALLFRAME: the falls' slow frames
 
 FINAL HEAD: 5298df281 (code: bcbb493bb, c7038f59f, f3cb259a7, 5298df281; every one lifts clean onto afe3ef320).
-NEXT STEP (the lead's ruling needed first): the within-run uncut A/B at 4-5's fall foot reads largest 2 / 3 under the bodies' 'low'
-smoothing (base 1): accept it for 'low' bodies, drop job 2 (b), or rework the faded-column cut (see the FINAL BAR table). NOT RUN in
-this lane (dropped from the lead's 8:31 PM final bar): the lock 102/102 and castBots 4-1..4-6; spireprof p95 frame bar (3 reps a shape).
+NEXT STEP (the lead's ruling, 8:44 PM): the within-run uncut A/B at 4-5's fall foot reads largest 2 upright / 3 sideways under the
+bodies' 'low' smoothing (base 1); the bar stays 1, and 5298df281 goes to no release until it is 1 again. Tomorrow: under 'low', draw
+the faded bodies' visible columns from the WHOLE picture under a clip (not from a cut source rect), so the sampling at the cut edge is
+the whole picture's (w4FallsArt.ts drawFallBodies, the `pic && c` branch; fadedCols then names the clip, not the source). Test first
+(the uncut A/B at 4-5-falls both shapes: `largest 1`). Measure PERF_COST at 4-5's fall foot, 4-9's foot and far face beside 5298df281;
+keep it if the A/B is back to 1 both shapes and most of the saving holds; else send both numbers to the lead. Not run in this lane
+(dropped from the 8:31 PM final bar): the lock 102/102, castBots 4-1..4-6, spireprof's p95 frame bar.
 
 Lane ENG-FALLFRAME (Opus 5.5 high), branch t-eng-fallframe, base t-eng-47draw 2ab0aaccd. Brief:
 reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupmq). GO on job (1) 7:42 PM (the lead).
@@ -44,6 +48,7 @@ reference/handoffs/briefs-1219/eng-fallframe.txt (lead branch ccr-30301e37-pzupm
 |---|---|---|
 | tsc | `npx tsc --noEmit -p .` no output, 5298df281 | (run in the tree) |
 | touched tests, each its own process | netArtBake `# pass 4 # fail 0`, netArt `3/0`, fallsQuality `1/0`, fallsCrop `2/0`, w4FallsSeam `5/0`, fallsToy `5/0`, waterfalls `5/0`, all `EXIT 0` | logs/tests/*.txt |
+| every test file importing engine.ts or netArt.ts directly (43), each its own process, on 5298df281 | 43 files `EXIT 0`; summed `# pass 206` `# fail 0` (918 test files reach engine.ts through other files; not run: the engine change is the drawNets call in render, which headless tests never call) | logs/tests/src_*.txt |
 | PERF_COST 4-5 fall foot, base 2ab0aaccd -> head | upright frame `39.30` -> `22.50` ms (bodies 9.90 -> 1.70, nets 8.40 -> ~0); sideways `40.40` -> `26.30` (bodies 8.90 -> 1.60, nets 10.80 -> ~0) | logs/final-cost-4-5-{base,head}-read.txt |
 | PERF_COST 4-9 foot (1100:2400) | upright `27.60` -> `18.30` (bodies 7.40 -> 3.30); sideways `14.10` -> `12.20` (3.10 -> 1.90) | logs/cost-4-9-head-read.txt (base), logs/final-cost-4-9-head-5298df281-read.txt |
 | PERF_COST 4-9 far face (7500:1860) | upright `29.60` -> `22.60` (bodies 6.80 -> 2.60); sideways `13.60` -> `11.40` (3.20 -> 1.50) | same |
