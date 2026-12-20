@@ -41,7 +41,7 @@ import { groundBanks } from '../protoArt.ts';
  *           the ground) from `into` px inside the drawn face out to `under` px under the floor's near end, from the floor's top down: the
  *           rock reads as one mass from the lip down to the ledge, no slot of backdrop between them (ENG-47DRAW)
  *   join    where a floor meets a run's ground end, the moss's rock is laid over the floor's end, fading out smoothly `w` px onto it and
- *           in over `soft` px either side of `under` px below the floor's top (its walking band stays its own; `step` px strips only where
+ *           in over 2 `soft` px from `under` px below the floor's top (its walking band stays its own; `step` px strips only where
  *           the page cannot make the join's scratch canvas, drawJoin); a floor's end within `near` px of the run's
  */
 export const MOSS_LAY = {
@@ -410,8 +410,8 @@ let joinScratch: HTMLCanvasElement | null = null;
 /**
  * The moss's rock laid over the floor's end at a join, fading out across MOSS_LAY.join.w onto the floor, under its top band. Composed in a
  * scratch canvas reused every frame (the join's box on screen, a few hundred px), there faded with two gradients ('destination-in'): along
- * x from whole at the run's end to nothing a join's width onto the floor, and down from nothing at MOSS_LAY.join.under - soft to whole at
- * under + soft under the floor's top, so it lies under the turf; then drawn as one picture. ENG-SOILSEAM: laid as six 12-unit columns,
+ * x from whole at the run's end to nothing a join's width onto the floor, and down from nothing at MOSS_LAY.join.under to whole at
+ * under + 2 soft under the floor's top, so it lies under the turf; then drawn as one picture. ENG-SOILSEAM: laid as six 12-unit columns,
  * each a step fainter, from a straight top at `under`, it stood on 4-7's first bank as a lighter box with a straight bottom and 12-unit
  * steps (the 'band that stops short with a hard edge'). Where the page cannot make the scratch, the columns as before.
  */
@@ -419,7 +419,8 @@ function drawJoin(ctx: CanvasRenderingContext2D, j: MossJoin, top: number, foot:
   const takes = loadedTakes();
   if (!takes[0]) return;
   const J = MOSS_LAY.join, o = rockOrigin(j.run), T = GORGE_ART.face;
-  const yA = Math.max(top, j.y + J.under - J.soft), yFull = j.y + J.under + J.soft;
+  // (never above the old top, `under`: the box drawn is no bigger than the six columns were, drawcheck's drawImageScreens)
+  const yA = Math.max(top, j.y + J.under), yFull = j.y + J.under + 2 * J.soft;
   const xa = j.side < 0 ? j.x - J.w : j.x, xb = j.side < 0 ? j.x : j.x + J.w;
   if (!(foot > yA)) return;
   // (the rock across [xa, xb), cut at its tiles' columns: rockRect draws inside one tile across)
@@ -472,7 +473,7 @@ function drawJoin(ctx: CanvasRenderingContext2D, j: MossJoin, top: number, foot:
   along.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = along;
   g.fillRect(xa, yA, xb - xa, foot - yA);
-  const down = g.createLinearGradient(0, j.y + J.under - J.soft, 0, yFull);
+  const down = g.createLinearGradient(0, j.y + J.under, 0, yFull);
   down.addColorStop(0, 'rgba(0,0,0,0)');
   down.addColorStop(1, 'rgba(0,0,0,1)');
   g.fillStyle = down;
