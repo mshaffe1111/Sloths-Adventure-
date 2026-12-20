@@ -145,3 +145,86 @@ test('ENG-AIRFAST: asking 3,900 heights past the table flies one table\'s flight
   // (36 tries x 600 frames: the whole far fill; one height at a time flew up to that per height)
   assert.ok(flown <= 36 * 600, `asking 3,900 heights past the table flew ${flown} air frames (ceiling ${36 * 600})`);
 });
+
+/**
+ * ENG-AIRFAST2 (the lead's 4:18 PM condition): past the table, EVERY 2 px height from the table's edge to LCDUMP_DEEPEST + 8192 px under
+ * the take-off (and as far over it), for every table reachAt serves, both ticks, equals the old one-height flight. LCDUMP_DEEPEST: the
+ * deepest height `lcdump --layouts 16` asks reachAt (all 3264 builds, instrumented, reference/qa-reports/ENG-AIRFAST2/logs). The oracle
+ * flies each try once with oldSimulateReach's own frames (they never depend on the height) and replays oldSimulateReach's per-height loop
+ * over them, frame for frame: the same answer as flying it again per height (held to oldSimulateReach itself on a sample, below).
+ */
+const LCDUMP_DEEPEST = -27363;
+/** the highest it asks (+11,275 px) */
+const LCDUMP_HIGHEST = 11275;
+/** every table lcdump asks reachAt (the same run: 14 kinds, both ticks, 28 tables): ONE_ONE and OTHERS, and these three */
+const MORE: Kind[] = [
+  { name: 'held jump, no double', v0: Math.round(PHYS.jumpV * Math.sqrt(EASY_HOLD)), vx: PHYS.maxRun, dbl: false },
+  { name: 'leaf jump, no double', v0: PHYS.jumpV, vx: PHYS.maxRun, dbl: false, glide: true },
+  { name: 'leaf bounce, double', v0: PHYS.bounceV, vx: PHYS.maxRun, dbl: true, glide: true },
+];
+interface Path { prev: Float64Array; y: Float64Array; x: Float64Array; vy: Float64Array; deepest: number }
+function oldPaths(v0: number, vx: number, dbl: boolean, dt: number, glide: boolean): Path[] {
+  const tries = dbl ? Array.from({ length: 36 }, (_, i) => i * dt * (1 / 30 / dt)) : [-1];
+  return tries.map((tD) => {
+    const p: Path = { prev: new Float64Array(600), y: new Float64Array(600), x: new Float64Array(600), vy: new Float64Array(600), deepest: -Infinity };
+    const b: AirBody = { x: 0, y: 0, vx, vy: -v0 };
+    let t = 0, doubled = !dbl, fallT = 0, left: number = GLIDE.maxTime;
+    for (let i = 0; i < 600; i++) {
+      if (!doubled && t >= tD - 1e-9) { b.vy = -PHYS.doubleV; doubled = true; }
+      p.prev[i] = b.y;
+      if (glide) {
+        const x0 = b.x, y0 = b.y;
+        airStep(b, dt, 1, false);
+        b.x = x0;
+        b.y = y0;
+        if (b.vy <= -GLIDE.refillUp) left = GLIDE.maxTime;
+        fallT = b.vy > GLIDE.minFall ? fallT + dt : 0;
+        if (fallT >= GLIDE.onset && left > 0) {
+          left = Math.max(0, left - dt);
+          if (b.vy > GLIDE.fallSpeed) b.vy = Math.max(GLIDE.fallSpeed, b.vy - GLIDE.brake * dt);
+        }
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+      } else airStep(b, dt, 1, false);
+      t += dt;
+      p.y[i] = b.y; p.x[i] = b.x; p.vy[i] = b.vy;
+      if (b.y > p.deepest) p.deepest = b.y;
+    }
+    return p;
+  });
+}
+/** oldSimulateReach's per-height loop over the flown frames (a try whose feet never get down to the height can neither land on it nor
+ *  fall 400 px past it: its loop runs out, -1) */
+function replay(paths: Path[], dy: number): number {
+  const target = -dy;
+  let best = -1;
+  for (const p of paths) {
+    if (p.deepest < target) continue;
+    for (let i = 0; i < 600; i++) {
+      if (p.vy[i] >= 0 && p.prev[i] <= target + 14 && p.y[i] >= target) { if (p.x[i] > best) best = p.x[i]; break; }
+      if (p.y[i] > target + 400) break;
+    }
+  }
+  return best;
+}
+
+test('ENG-AIRFAST2: every 2 px height past the table, to 8192 px past the deepest lcdump asks, equals the old flight (every table, both ticks)', () => {
+  let n = 0, landed = 0;
+  const kinds = [...ONE_ONE, ...OTHERS, ...MORE];
+  assert.equal(kinds.length, 14);
+  for (const k of kinds) for (const dt of SIM_DTS) {
+    const paths = oldPaths(k.v0, k.vx, k.dbl, dt, !!k.glide);
+    // (the replay is the old flight: held to oldSimulateReach itself every 514 px)
+    for (let dy = -8194; dy >= LCDUMP_DEEPEST - 8192; dy -= 514) assert.equal(replay(paths, dy), oldSimulateReach(dy, k.v0, k.vx, k.dbl, dt, !!k.glide), `${k.name} replay at ${dy}`);
+    const check1 = (dy: number) => {
+      const got = flightReach(dy, { ...k, dt }), want = replay(paths, dy);
+      if (!Object.is(got, want)) assert.fail(`${k.name} at 1/${Math.round(1 / dt)} s, dy ${dy}: ${got}, the old flight ${want}`);
+      n++;
+      if (want >= 0) landed++;
+    };
+    for (let dy = -8194; dy >= LCDUMP_DEEPEST - 8192; dy -= 2) check1(dy);
+    for (let dy = 8194; dy <= LCDUMP_HIGHEST + 8192; dy += 2) check1(dy);
+  }
+  console.log(`# ${n} heights past the table (-8194 to ${LCDUMP_DEEPEST - 8192}, 8194 to ${LCDUMP_HIGHEST + 8192}, every 2 px, 28 tables): ${landed} land, all equal`);
+  assert.ok(n > 300_000 && landed > 10_000, `${n} heights, ${landed} landed`);
+});
