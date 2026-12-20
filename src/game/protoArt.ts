@@ -29,7 +29,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, endFace, warmGround, type DepthAt } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, type DepthAt } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -1350,6 +1350,8 @@ export function drawBankArt(
     ctx.rect(la, p.y - 120, lb - la, 260);
     ctx.clip();
     drawLip(ctx, w, la, lb, p.y, view);
+    // (its band takes the soil's darkening, so the band's straight bottom does not stand lighter than the soil under it: shadeLip)
+    shadeLip(ctx, w, view ? Math.max(la, view.x0 - 20) : la, view ? Math.min(lb, view.x1 + 20) : lb, p.y, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, groundDepth ?? undefined);
     ctx.restore();
   }
   const end = (right: boolean, step?: number) => {
@@ -2045,6 +2047,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     ctx.rect(p.x - 1, p.y - 120, p.width + 2, 260);
     ctx.clip();
     drawLip(ctx, kitWorld, p.x - 1, p.x + p.width + 1, p.y, view);
+    shadeLip(ctx, kitWorld, Math.max(p.x - 1, view.x0 - 20), Math.min(p.x + p.width + 1, view.x1 + 20), p.y, view.y1 ?? 0, view.y0, groundDepth ?? undefined);
     ctx.restore();
   }
   // the floor's lip runs on under a short raised bank (stepFootLips), over the foot of its end pieces, cut clean at the floor's top
@@ -2058,6 +2061,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     ctx.rect(f.x0 - 2, f.y - 1, f.x1 - f.x0 + 4, 141);
     ctx.clip();
     drawLip(ctx, kitWorld, f.x0 - 2, f.x1 + 2, f.y, view);
+    shadeLip(ctx, kitWorld, Math.max(f.x0 - 2, view.x0 - 20), Math.min(f.x1 + 2, view.x1 + 20), f.y, f.y + DEPTH_BELOW * depthView, f.y - DEPTH_ABOVE * depthView, groundDepth ?? undefined);
     ctx.restore();
   }
   shadeUpTo(-Infinity);

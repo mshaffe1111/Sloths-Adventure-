@@ -14,6 +14,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { GROUND_FRAMES, type GroundSheet } from './groundAtlasData.ts';
+import { FILL_TRIM } from './groundTrimData.ts';
 import { lookHash } from './artRoll.ts';
 import { canvasLost } from './canvasLost.ts';
 import { cropToBox } from './drawThrift.ts';
@@ -73,17 +74,27 @@ function endFrame(g: GroundSheet, x: number): GroundSheet['end'] {
   return es[Math.floor(lookHash(Math.round(x), 71) * es.length) % es.length];
 }
 /**
- * How far inside its frame a soil fill is sampled, in sheet pixels. The sheets are lossy WebP, and a fill packed against a darker piece
- * (the lip strip under fills 2 and 3 in every world, a neighbour's edge in Worlds 6 and 9) takes that piece's dark into its last 1-3
- * rows: World 1's fill 2 falls from 60 to 36 over its last three rows. Laid edge to edge every 600 units, those rows drew a dark hairline
- * along every soil row and column (R-165.146: under a raised bank at World 1's floor line; R-165.129: across 1-1's earth pillars at
- * y 1200). The fills' edge strips are shared (any fill's last rows match any other's, 1.6 apart against 7 mid-tile), so leaving out 3
- * rows a side drops about 1.8 units of soil at a join, and nothing shows.
+ * How far inside its frame a soil fill was sampled, in sheet pixels, on every edge: the cut for a fill no table lists (FILL_TRIM lists
+ * every world's sheet; groundSeams.test.ts). The sheets are lossy WebP, and a fill packed against a darker piece (the lip strip under
+ * fills 2 and 3 in most worlds, a neighbour's edge in Worlds 6 and 9) takes that piece's dark into its last 1-4 rows: World 1's fill 2
+ * falls from 60 to 36 over its last three rows, a dark hairline along every soil row (R-165.146, R-165.129).
  */
 export const FILL_INSET = 3;
-/** the part of a soil fill a tile is drawn from (its frame, FILL_INSET in from every edge) */
-export function fillSrc(f: { x: number; y: number; w: number; h: number }): [number, number, number, number] {
-  return [f.x + FILL_INSET, f.y + FILL_INSET, f.w - 2 * FILL_INSET, f.h - 2 * FILL_INSET];
+/**
+ * The part of a soil fill a tile is drawn from: the fill whole, less only the edges its sheet bled a neighbouring piece into (`trim`,
+ * [top, right, bottom, left] sheet px: FILL_TRIM, tools/art/hfground/filltrim.py). ENG-SOILSEAM: every edge was cut by FILL_INSET and the
+ * 1018 px left stretched over the 600 units, so the next brick row's texture landed ~6 rows down and ~1.8 units sideways from where the
+ * brick-periodic art carries on: every soil row seam was one straight line of jogged cracks across a bank's face (4-7's first bank,
+ * y 1200). Drawn whole, 1024 px are the 600 units of the lattice and a crack runs on across the seam.
+ */
+export function fillSrc(f: { x: number; y: number; w: number; h: number }, trim: readonly [number, number, number, number] = [FILL_INSET, FILL_INSET, FILL_INSET, FILL_INSET]): [number, number, number, number] {
+  const [t, r, b, l] = trim;
+  return [f.x + l, f.y + t, f.w - l - r, f.h - t - b];
+}
+/** the part of world w's soil fill i a tile is drawn from (fillSrc, with the world's own measured cuts) */
+export function fillSrcOf(w: number, i: number): [number, number, number, number] {
+  const g = GROUND_FRAMES[w];
+  return fillSrc(g.fills[i], FILL_TRIM[w]?.[i]);
 }
 
 /**
@@ -155,7 +166,7 @@ export function drawSoil(
   if (x1 <= x0 || bottom <= top) return true;
   const { img, g } = s;
   for (const cell of soilCells(x0, x1, top, bottom, SOIL_TILE, g.fills.length)) {
-    const [sx, sy, sw, sh] = fillSrc(g.fills[cell.v % g.fills.length]);
+    const [sx, sy, sw, sh] = fillSrcOf(w, cell.v % g.fills.length);
     // (a hair over a tile, so no gap shows between two at any zoom)
     ctx.drawImage(img, sx, sy, sw, sh, cell.x, cell.y, SOIL_TILE + 0.6, SOIL_TILE + 0.6);
   }
@@ -175,7 +186,7 @@ export function drawSoilCut(ctx: C, w: number, x0: number, x1: number, top: numb
   const { img, g } = s;
   const T = SOIL_TILE + 0.6;
   for (const cell of soilCells(x0, x1, top, bottom, SOIL_TILE, g.fills.length)) {
-    const [sx, sy, sw, sh] = fillSrc(g.fills[cell.v % g.fills.length]);
+    const [sx, sy, sw, sh] = fillSrcOf(w, cell.v % g.fills.length);
     const c = cropToBox(cell.x, cell.y, T, T, sw, sh, x0, top, x1, bottom);
     if (c) ctx.drawImage(img, sx + c[0], sy + c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
   }
@@ -192,11 +203,7 @@ export function shadeSoil(ctx: C, w: number, x0: number, x1: number, top: number
   if (!s) return false;
   const { g } = s;
   // the large soft darkening, anchored to the world
-  const bf = blobField();
-  if (bf) {
-    for (let by = Math.floor(top / BLOB_PERIOD) * BLOB_PERIOD; by < bottom; by += BLOB_PERIOD)
-      for (let bx = Math.floor(x0 / BLOB_PERIOD) * BLOB_PERIOD; bx < x1; bx += BLOB_PERIOD) ctx.drawImage(bf, bx, by, BLOB_PERIOD, BLOB_PERIOD);
-  }
+  drawBlobs(ctx, x0, x1, top, bottom);
   // darker with depth, by the view: nothing above where he stands (about the middle of the view), DEPTH_DARK by its bottom, so two
   // banks of different heights side by side are darkened alike and meet with no step
   if (!depthAt) {
@@ -204,6 +211,51 @@ export function shadeSoil(ctx: C, w: number, x0: number, x1: number, top: number
     return true;
   }
   for (const r of depthRuns(x0, x1, depthAt)) depthBand(ctx, g.deep, r.x0, r.x1, top, bottom, r.vb, r.vt);
+  return true;
+}
+
+/** the large soft darkening's blobs over x0..x1 by top..bottom (world units), anchored to the world: shadeSoil, and the end pieces and
+ *  lips that take the soil's darkening (shadeLip, shadeEnd) */
+function drawBlobs(ctx: C, x0: number, x1: number, top: number, bottom: number) {
+  const bf = blobField();
+  if (!bf) return;
+  for (let by = Math.floor(top / BLOB_PERIOD) * BLOB_PERIOD; by < bottom; by += BLOB_PERIOD)
+    for (let bx = Math.floor(x0 / BLOB_PERIOD) * BLOB_PERIOD; bx < x1; bx += BLOB_PERIOD) ctx.drawImage(bf, bx, by, BLOB_PERIOD, BLOB_PERIOD);
+}
+
+/** the strips the lip's band takes the soil's darkening in (shadeLip): each 1/n more of it, so no strip's edge shows */
+const LIP_SHADE_STRIPS = 6;
+/** where the lip's band takes the soil's darkening (world units, with the walking line at y): from none at LIP_MAT (the turf's rooty
+ *  underside starts there; above it the moss) to the soil's own at LIP_BAND (the band's straight bottom, where the soil shows under it) */
+export function lipShadeRows(w: number, y: number): [number, number] | null {
+  const g = GROUND_FRAMES[w];
+  if (!g) return null;
+  const h = (LIP_W * g.lip.h) / g.lip.w, top = y - g.lip.surf * h;
+  return [top + LIP_MAT * h, top + LIP_BAND * h];
+}
+/**
+ * The soil's darkening (shadeSoil: the blobs and the darkening with depth, the same arguments as the soil under it) laid over a lip
+ * already drawn along x0..x1 with the walking line at y, on the lip's own pixels ('source-atop') and only on its opaque band: from none at
+ * LIP_MAT to the soil's whole darkening at the band's bottom (LIP_BAND), in LIP_SHADE_STRIPS. ENG-SOILSEAM: the soil was darkened and the
+ * lip, drawn after it, was not, so the band's straight bottom stood as a lighter stripe with a hard edge along every bank (4-7's first
+ * bank: lip 91, the soil under it 79). Its moss above LIP_MAT and the roots hanging under the band are as drawn.
+ */
+export function shadeLip(ctx: C, w: number, x0: number, x1: number, y: number, viewBottom: number, viewTop?: number, depthAt?: DepthAt): boolean {
+  if (!sheet(w)) return false;
+  const rows = lipShadeRows(w, y);
+  if (!rows || x1 <= x0) return true;
+  const [a, b] = rows, n = LIP_SHADE_STRIPS, step = (b - a) / n;
+  for (let i = 0; i < n; i++) {
+    const ya = a + i * step;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0, ya, x1 - x0, step);
+    ctx.clip();
+    ctx.globalCompositeOperation = 'source-atop';
+    ctx.globalAlpha *= (i + 1) / n;
+    shadeSoil(ctx, w, x0, x1, ya, ya + step, viewBottom, viewTop, depthAt);
+    ctx.restore();
+  }
   return true;
 }
 
@@ -531,12 +583,18 @@ export function endFaded(img: HTMLImageElement, e: GroundSheet['end'], w: number
 
 let shaded: HTMLCanvasElement | null = null;
 /**
- * `pic` (a piece's copy, its frame's size) darkened with depth as the soil around it is (shadeSoil's depthBand: nothing above the middle
- * of the bank's view, DEPTH_DARK in the world's deep colour by its bottom), on its own pixels only, in a scratch canvas reused for every
- * end. Solid now down to its foot, the rock drawn unshaded stood as a lighter stripe down the darkened soil (ENG-24h's first stills, 2-2
- * and 2-4 upright). The banks are painted once into the ground's squares, so this runs when a square is painted, not each frame.
+ * `pic` (a piece's copy, its frame's size) darkened as the soil around it is, on its own pixels only, in a scratch canvas reused for every
+ * end: the large soft blobs, anchored to the world where the piece stands (`at`; ENG-SOILSEAM: the end's band and rock without them stood
+ * lighter than the soil beside them, the band's bottom a hard step where the bank's end begins), ramped in over the lip's band as
+ * shadeLip does so its moss is as drawn; then darkened with depth (shadeSoil's depthBand: nothing above the middle of the bank's view,
+ * DEPTH_DARK in the world's deep colour by its bottom). Solid now down to its foot, the rock drawn unshaded stood as a lighter stripe down
+ * the darkened soil (ENG-24h's first stills, 2-2 and 2-4 upright). The banks are painted once into the ground's squares, so this runs
+ * when a square is painted, not each frame.
  */
-function shadeEnd(pic: CanvasImageSource, fw: number, fh: number, top: number, deep: GroundSheet['deep'], depth: [number, number]): CanvasImageSource {
+function shadeEnd(
+  pic: CanvasImageSource, fw: number, fh: number, top: number, deep: GroundSheet['deep'], depth: [number, number],
+  at?: { w: number; x: number; y: number; right: boolean; left: number; ew: number },
+): CanvasImageSource {
   try {
     if (!shaded || canvasLost(shaded, 'bank end shade')) shaded = document.createElement('canvas');
     if (shaded.width !== fw || shaded.height !== fh) { shaded.width = fw; shaded.height = fh; }
@@ -544,9 +602,28 @@ function shadeEnd(pic: CanvasImageSource, fw: number, fh: number, top: number, d
     g.globalCompositeOperation = 'copy';
     g.drawImage(pic, 0, 0, fw, fh);
     g.globalCompositeOperation = 'source-atop';
+    const rows = at && lipShadeRows(at.w, at.y);
+    if (at && rows) {
+      // (world units into the frame's pixels: a right end's frame starts `left` from x; a left end is the same piece mirrored about x)
+      const kx = fw / at.ew, ky = fh / END_H;
+      g.save();
+      g.setTransform(at.right ? kx : -kx, 0, 0, ky, at.right ? -(at.x + at.left) * kx : (at.x - at.left) * kx, -top * ky);
+      const X0 = at.x - at.ew * 2, X1 = at.x + at.ew * 2, n = LIP_SHADE_STRIPS, [a, b] = rows, step = (b - a) / n;
+      for (let i = 0; i <= n; i++) {
+        const ya = i < n ? a + i * step : b, yb = i < n ? ya + step : top + END_H;
+        g.save();
+        g.beginPath();
+        g.rect(X0, ya, X1 - X0, yb - ya);
+        g.clip();
+        g.globalAlpha = i < n ? (i + 1) / n : 1;
+        drawBlobs(g, X0, X1, ya, yb);
+        g.restore();
+      }
+      g.restore();
+    }
     const [vt, vb] = depth;
-    const at = (yy: number) => ((yy - top) * fh) / END_H;
-    const gr = g.createLinearGradient(0, at(vt + (vb - vt) * 0.5), 0, at(vb));
+    const atY = (yy: number) => ((yy - top) * fh) / END_H;
+    const gr = g.createLinearGradient(0, atY(vt + (vb - vt) * 0.5), 0, atY(vb));
     gr.addColorStop(0, `rgba(${deep[0]},${deep[1]},${deep[2]},0)`);
     gr.addColorStop(1, `rgba(${deep[0]},${deep[1]},${deep[2]},${DEPTH_DARK})`);
     g.fillStyle = gr;
@@ -573,7 +650,7 @@ export function drawEnd(ctx: C, w: number, x: number, y: number, right: boolean,
   const faded = cutAt !== undefined ? endFaded(s.img, e, w, cutAt - top, fade) : null;
   if (cutAt !== undefined && !faded) return true;
   const own = faded ?? endSolid(s.img, e, w);
-  const pic = own && depth ? shadeEnd(own, e.w, e.h, top, s.g.deep, depth) : own;
+  const pic = own && depth ? shadeEnd(own, e.w, e.h, top, s.g.deep, depth, { w, x, y, right, left: -e.cx * ew, ew }) : own;
   ctx.save();
   ctx.translate(x, 0);
   if (!right) ctx.scale(-1, 1);
