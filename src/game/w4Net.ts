@@ -109,9 +109,9 @@ export function slitOpen(st: SlitState, T: SlitTimes = SLIT, since = 0): number 
  * slit shows the knot spot's own glowing mark at its hold place (w4Play.ts drawSpotMark, the mark a knot's spot has), fading once she is
  * through (slitMark); while he is on its net (or hangs by its far knot) Dot waits at the tear's near edge, facing him (dotAtSlit `waiting`);
  * and hanging still there anywhere but the place for `stuck` seconds, she says where (SLIT_WHERE), again at most every `again` seconds.
- * `far`: how near (px) his hands come to a far knot that only a slit frees to count as hanging by it ("hang still by the bundle")
+ * `frame`: seconds of that still before the view has eased over to frame the tear with him (w4Play.ts look). `far`: how near (px) his hands come to a far knot that only a slit frees to count as hanging by it ("hang still by the bundle")
  */
-export const SLIT_CUE = { stuck: 2, again: 12, far: 200, edge: 40, glide: 0.3 } as const;
+export const SLIT_CUE = { stuck: 2, again: 12, far: 200, edge: 40, glide: 0.3, frame: 1 } as const;
 
 /** how bright a slit's mark at its hold place is (0 = gone): lit while it is shut or she is in it, fading once she is through (as a
  *  freed knot's mark does, w4Kit.ts KNOT_MARK_FADE) */

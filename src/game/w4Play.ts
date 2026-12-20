@@ -29,7 +29,7 @@ import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlo
 import { besideDot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
 import { NET, stillOnNet, type Net } from './net.ts';
 import { drawSlitPatch, drawTangledDot } from './netArt.ts';
-import { SLIT_WHERE, atSlit, byFarKnot, dotAtSlit, newScout, newSlit, newSlitCue, scoutAt, slitMark, slitOpen, slitTimes, stepScout, stepSlit, stepSlitCue, tripHazard, type ScoutState, type Slit, type SlitCue, type SlitState, type SlitTimes } from './w4Net.ts';
+import { SLIT_CUE, SLIT_WHERE, atSlit, byFarKnot, dotAtSlit, newScout, newSlit, newSlitCue, scoutAt, slitMark, slitOpen, slitTimes, stepScout, stepSlit, stepSlitCue, tripHazard, type ScoutState, type Slit, type SlitCue, type SlitState, type SlitTimes } from './w4Net.ts';
 import { isEasy } from './difficulty.ts';
 import { zoneState, type Zone } from './zones.ts';
 import { TIMED } from './physics.ts';
@@ -1204,6 +1204,13 @@ export class W4Play {
       // and the knot and her flight up to it must show below it; the engine keeps his feet in view. Held sideways there is no room
       // under the bubble, so `leftX`: the view puts the knot near its left edge, beside the bubble in the middle)
       if (u > 0 && (!best || u > best.u)) best = { x: k.x, y: Math.min((k.y + feetY) / 2, k.y + 60), u, leftX: k.x };
+    });
+    // a shut slit he hangs still beside in the wrong place (ENG-SLITCUE): the view eases over between him and its hold place, so the tear,
+    // Dot waiting at it and the mark are on screen with him, upright too (Matt, 12-19: at the net's top right, upright, they were not)
+    (this.w4.slits ?? []).forEach((s, i) => {
+      if (!this.slitNear[i] || this.slits[i].phase !== 'shut') return;
+      const u = Math.min(1, (this.slitCue[i]?.t ?? 0) / SLIT_CUE.frame);
+      if (u > 0 && (!best || u > best.u)) best = { x: (px + (s.x0 + s.x1) / 2) / 2, y: Math.min(feetY, s.feet) - 60, u };
     });
     // 4-3's tree falls: on the terrace at the foot of a fall that still pours (or jumping up into it), far enough from the tree that it would be behind the
     // view, the view centres between him and the tree, a little toward the tree (they are 340-360 px apart there: both fit the 440 px of

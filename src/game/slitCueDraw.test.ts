@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { drawKnot, drawSlit, drawSlitDot } from './w4Play.ts';
 import { KNOT_MARK_FADE, DOT_HELP, type DotKnot } from './w4Kit.ts';
-import { SLIT, SLIT_CUE, SLIT_EASY, SLIT_WHERE, dotAtSlit, newSlitCue, slitMark, slitWaitAt, stepSlitCue, type Slit } from './w4Net.ts';
+import { SLIT, SLIT_CUE, SLIT_EASY, SLIT_WHERE, dotAtSlit, newSlitCue, slitMark, slitWaitAt, stepSlitCue, type Slit, type SlitTimes } from './w4Net.ts';
 
 /** a context that records each ellipse (its middle and the alpha it was drawn at) */
 function recorder() {
@@ -28,7 +28,7 @@ function recorder() {
 
 /** 4-5's slit as laid (direct/level45.ts X.slit, w4Net.ts slitSpot): his middle 8328..8368, feet 2682 */
 const S: Slit = { x: 8412, y: 2612, side: -1, x0: 8328, x1: 8368, feet: 2682, knot: 0 };
-const markAt = (st: Parameters<typeof drawSlit>[2], t: number, T = SLIT) => {
+const markAt = (st: Parameters<typeof drawSlit>[2], t: number, T: SlitTimes = SLIT) => {
   const { ctx, ellipses } = recorder();
   drawSlit(ctx, S, st, t, T);
   return ellipses.filter((e) => e.x === (S.x0 + S.x1) / 2 && e.y === S.feet - 2);

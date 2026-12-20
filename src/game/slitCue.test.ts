@@ -29,7 +29,7 @@ const WHERE = 'Not there! Hang still here, by the tear.';
 
 type S = 'normal' | 'easy';
 type E = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-type W4 = { knots: Array<{ phase: string }>; slits: Array<{ phase: string }>; w4: { slits: Slit[] }; dotOut(): boolean };
+type W4 = { knots: Array<{ phase: string }>; slits: Array<{ phase: string }>; w4: { slits: Slit[] }; dotOut(): boolean; look(px: number, feetY: number): { x: number; u: number } | null };
 const w4 = (r: RealPlay) => (r.e as unknown as { w4: W4 }).w4;
 
 /** the toy, on a fresh save; `page`: Dot's queue as the page builds it (Tips on Normal, Help on Easy: dotGuideHelp.ts dotHelp's defaults) */
@@ -137,7 +137,7 @@ for (const s of ['normal', 'easy'] as const) {
     });
   });
 
-  test(`${s}: while he is on the slit's net and it is shut, Dot is out at the tear; on the floor she is not`, () => {
+  test(`${s}: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear`, () => {
     play(s, (r) => {
       r.stand(T.net1.x0 - 120, T.floor);
       for (let i = 0; i < 10; i++) r.frame({});
@@ -145,6 +145,11 @@ for (const s of ['normal', 'easy'] as const) {
       toTopRight(r);
       r.frame({});
       assert.equal(w4(r).dotOut(), true, 'on the net, at its top right: Dot out at the tear');
+      // (and hanging still there, the view eases over to frame the tear with him: W4Play.look, between him and the hold place)
+      for (let i = 0; i < 45; i++) r.frame({});
+      const sl = w4(r).w4.slits[0], cx = (sl.x0 + sl.x1) / 2;
+      const look = w4(r).look(r.p.x, r.p.y);
+      assert.ok(look && look.u === 1 && look.x < r.p.x && look.x > cx, `the view frames the tear with him (${JSON.stringify(look)})`);
     });
   });
 
