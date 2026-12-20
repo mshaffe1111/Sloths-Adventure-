@@ -224,6 +224,10 @@ M2's 21, both sides kept unless said:
 - REL-45's freeze-1 slip (a skip marker in the body): the freeze message grepped for "skip" (0), and the runs API checked in 1 min.
 
 ## Learned (for the next release lane)
+- (12-20, OWNED) The lead's messages wait in this session's notification queue until the turn ends or the lane calls ReadNotifications.
+  His 3:04 PM message (add a What's New line, then FREEZE 3) reached the queue about 3:03 PM, but I read it only at 3:56 PM, after the
+  set had run on FREEZE 2; he had withdrawn it at 3:53 PM. Countermeasure: during a long run, call ReadNotifications at every poll, as well
+  as reading STATUS.
 - Stage only the lane's own folder in a squash (`git add -A reference/qa-reports/<LANE>`), never the whole qa-reports folder.
 - Run timecheck on the freeze commit BEFORE pushing it: a lane's report can carry a plan time without a plan word.
 - When a game check must count for the freeze, run it on the code head and prove the freeze's tree outside reference/ is the same
