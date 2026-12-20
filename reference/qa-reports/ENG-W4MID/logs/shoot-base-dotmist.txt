@@ -1,0 +1,8 @@
+{"shot":"mist49off","label":"base","setting":"normal","shape":"upright","file":"mist49off-base-normal-upright.png","x":24872,"y":2934,"place":{"x0":24932,"x1":25132,"y":2934},"counts":false,"cam":[24740.00000002701,2396.5485436893214],"zoom":0.9363636363636364}
+{"shot":"dot43stand","label":"base","setting":"normal","shape":"upright","file":"dot43stand-base-normal-upright.png","x":700,"y":1500,"place":null,"counts":null,"cam":[567.9999999988714,962.5485436893201],"zoom":0.9363636363636364}
+{"shot":"dot43vine","label":"base","setting":"normal","shape":"upright","file":"dot43vine-base-normal-upright.png","x":1124,"y":1650,"place":null,"counts":null,"cam":[991.9999999975339,1022.8155339805826],"zoom":0.9363636363636364}
+{"shot":"mist49off","label":"base","setting":"normal","shape":"sideways","file":"mist49off-base-normal-sideways.png","x":24872,"y":2934,"place":{"x0":24932,"x1":25132,"y":2934},"counts":false,"cam":[24292.190305726424,2382.8052547194297],"zoom":0.6147268408551069}
+{"shot":"dot43stand","label":"base","setting":"normal","shape":"sideways","file":"dot43stand-base-normal-sideways.png","x":700,"y":1500,"place":null,"counts":null,"cam":[250.3276699014776,1202.9999999999995],"zoom":0.762962962962963}
+{"shot":"dot43vine","label":"base","setting":"normal","shape":"sideways","file":"dot43vine-base-normal-sideways.png","x":1124,"y":1650,"place":null,"counts":null,"cam":[674.3276699019974,1352.9999975269234],"zoom":0.762962962962963}
+all played
+EXIT 0

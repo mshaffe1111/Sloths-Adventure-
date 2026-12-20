@@ -29,6 +29,8 @@ const SHOTS = {
   knot49on: { stage: '4-9', pin: { x: 7384, y: 3244 }, hold: HOLD_KNOT, place: '(({ x0, x1, ground }) => ({ x0, x1, y: ground }))(e.w4.w4.knots[0])' },
   knot49off: { stage: '4-9', pin: { x: 7434, y: 3244 }, hold: HOLD_KNOT, place: '(({ x0, x1, ground }) => ({ x0, x1, y: ground }))(e.w4.w4.knots[0])' },
   // Dot beside him (dotGuidePerch.ts): standing, and on a vine, each with the stage's own first line put on her card by hand (e.guide)
+  // 4-9's first mist band: him 60 px short of its spot (the glow full, its rim band at the spot's ends), and on it
+  mist49off: { stage: '4-9', pin: { js: '(() => { const s = e.w4.w4.patience.filter((q) => q.kind === "mist").sort((a, b) => a.x0 - b.x0)[0]; return { x: s.x0 - 60, y: s.y }; })()' }, place: 'e.w4.w4.patience.filter((q) => q.kind === "mist").sort((a, b) => a.x0 - b.x0)[0]', wait: 2000 },
   dot43stand: { stage: '4-3', pin: { x: 700, y: 1500 }, keepCards: true, wait: 3500 },
   dot43vine: { stage: '4-3', pin: { js: '(() => { const v = e.vines.filter((q) => q.vineType === "tree_climb").sort((a, b) => a.x - b.x)[0]; return { x: v.x, y: (v.topY + v.bottomY) / 2, climb: true }; })()' }, keepCards: true, before: 'e.guide(e.proto.hints[0].text, 6)', wait: 3500 },
   // the camera's chase lead (engine.ts updateCamera `mid`): 1-8's chase span, him on the ground in it
@@ -121,7 +123,7 @@ for (const o of [{ id: 'upright', viewport: { width: 412, height: 915 } }, { id:
       return { x: p.x, y: p.y, place: pl ? { x0: pl.x0, x1: pl.x1, y: pl.y } : null, counts, cam: [e.camera.x, e.camera.y], zoom: e.zoom };
     }, [S.place ?? null, setting === 'easy', label, id]);
     await sleep(150);
-    const file = `${id}-${label}-${setting}-${o.id}.png`;
+    const file = `${id}-${label}-${setting}-${o.id}.png`; // (converted to .jpg for the branch afterwards)
     await page.screenshot({ path: path.join(outDir, file) });
     await page.evaluate(() => document.getElementById('__mid')?.remove());
     const row = { shot: id, label, setting, shape: o.id, file, ...info };

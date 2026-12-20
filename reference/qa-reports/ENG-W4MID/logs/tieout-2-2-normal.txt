@@ -1,0 +1,54 @@
+2-2 Normal, per seed: base ef5b7fc68 vs head 1e4f9913e (the breath watch re-aims at each respawn, engine.ts respawnAtCheckpoint)
+child: 21 seeds identical, 19 changed; of the changed, 0 had no respawn on either; seeds with no respawn on base: 5, of them identical: 5
+  seed 2: time 383 -> 364.8 s, lives lost 5 -> 4, pass True->True
+  seed 4: time 374.3 -> 370.4 s, lives lost 3 -> 3, pass True->True
+  seed 5: time 376.3 -> 376.2 s, lives lost 2 -> 2, pass True->True
+  seed 6: time 361.2 -> 361.3 s, lives lost 2 -> 2, pass True->True
+  seed 9: time 342.6 -> 342.7 s, lives lost 1 -> 1, pass True->True
+  seed 10: time 365.5 -> 365.6 s, lives lost 5 -> 5, pass True->True
+  seed 15: time 430.1 -> 387.9 s, lives lost 2 -> 1, pass True->True
+  seed 16: time 383.7 -> 371.6 s, lives lost 4 -> 3, pass True->True
+  seed 20: time 357.3 -> 357.4 s, lives lost 1 -> 1, pass True->True
+  seed 21: time 415.2 -> 399.9 s, lives lost 10 -> 6, pass True->True
+  seed 23: time 389.7 -> 389.1 s, lives lost 5 -> 5, pass True->True
+  seed 24: time 417.9 -> 382.2 s, lives lost 9 -> 8, pass True->True
+  seed 25: time 392.2 -> 389.6 s, lives lost 3 -> 3, pass True->True
+  seed 28: time 387.9 -> 419.7 s, lives lost 4 -> 8, pass True->True
+  seed 31: time 353.9 -> 353.1 s, lives lost 2 -> 2, pass True->True
+  seed 32: time 355 -> 355.1 s, lives lost 4 -> 4, pass True->True
+  seed 33: time 356.7 -> 356.8 s, lives lost 2 -> 2, pass True->True
+  seed 36: time 389.9 -> 390 s, lives lost 6 -> 6, pass True->True
+  seed 37: time 351.1 -> 350.3 s, lives lost 2 -> 1, pass True->True
+middle: 18 seeds identical, 22 changed; of the changed, 0 had no respawn on either; seeds with no respawn on base: 5, of them identical: 5
+  seed 2: time 210.7 -> 211 s, lives lost 2 -> 2, pass True->True
+  seed 4: time 219.8 -> 219.9 s, lives lost 2 -> 2, pass True->True
+  seed 5: time 196.5 -> 196.6 s, lives lost 1 -> 1, pass True->True
+  seed 6: time 212.3 -> 212.4 s, lives lost 1 -> 1, pass True->True
+  seed 8: time 197.1 -> 200 s, lives lost 3 -> 2, pass True->True
+  seed 9: time 208.4 -> 208.5 s, lives lost 2 -> 2, pass True->True
+  seed 10: time 207.6 -> 207.7 s, lives lost 1 -> 1, pass True->True
+  seed 12: time 194.7 -> 193 s, lives lost 1 -> 1, pass True->True
+  seed 14: time 229.6 -> 218.9 s, lives lost 4 -> 2, pass True->True
+  seed 16: time 229 -> 229.4 s, lives lost 4 -> 4, pass True->True
+  seed 18: time 216 -> 216.1 s, lives lost 2 -> 2, pass True->True
+  seed 20: time 210.7 -> 203.6 s, lives lost 1 -> 1, pass True->True
+  seed 24: time 212.9 -> 213 s, lives lost 2 -> 2, pass True->True
+  seed 29: time 212 -> 219.4 s, lives lost 1 -> 2, pass True->True
+  seed 30: time 205.6 -> 205.7 s, lives lost 1 -> 1, pass True->True
+  seed 31: time 213.8 -> 213.9 s, lives lost 2 -> 2, pass True->True
+  seed 32: time 218.2 -> 218.3 s, lives lost 2 -> 2, pass True->True
+  seed 34: time 213.9 -> 219.2 s, lives lost 2 -> 2, pass True->True
+  seed 35: time 215.2 -> 215.3 s, lives lost 1 -> 1, pass True->True
+  seed 38: time 203 -> 199.8 s, lives lost 2 -> 2, pass True->True
+  seed 39: time 208.9 -> 210.6 s, lives lost 4 -> 4, pass True->True
+  seed 40: time 201.9 -> 199.6 s, lives lost 5 -> 4, pass True->True
+expert: 31 seeds identical, 9 changed; of the changed, 0 had no respawn on either; seeds with no respawn on base: 19, of them identical: 19
+  seed 6: time 183.6 -> 183.7 s, lives lost 2 -> 2, pass True->True
+  seed 9: time 191.4 -> 191.5 s, lives lost 4 -> 4, pass True->True
+  seed 11: time 186.9 -> 201 s, lives lost 1 -> 4, pass True->True
+  seed 21: time 179.5 -> 176.7 s, lives lost 2 -> 2, pass True->True
+  seed 22: time 189.4 -> 189.6 s, lives lost 4 -> 4, pass True->True
+  seed 24: time 177.6 -> 177.7 s, lives lost 1 -> 1, pass True->True
+  seed 26: time 182.1 -> 182.2 s, lives lost 1 -> 1, pass True->True
+  seed 28: time 185 -> 185.1 s, lives lost 1 -> 1, pass True->True
+  seed 33: time 195.4 -> 195.6 s, lives lost 3 -> 3, pass True->True
