@@ -4,29 +4,35 @@ Base: t-eng-spire2 at 6de38171b (it already holds 4-9: t-direct-49's later commi
 4-9 is in every run below). GO 1:50 PM ET 12-20 (first `date`). Every time is pasted from `TZ=America/New_York date`; every hash from git.
 CHECKED = by me, on the log named (logs/ in this folder). FRAME NUMBERS ARE A SOFTWARE RENDERER'S (headless Chromium, no phone GPU).
 
-## FIRST: where it stands, and the exact next step
-1. **Job 1: the lead ruled LAND (2:55 PM) on six conditions; their state:** (1) real engine over every sealed pocket's ledge: DONE,
-   `pocketjump: 5786 moves off the ledges, the pocket's floor stood on 0 times` (4-9 82 under 79 and 80, 9-3 L1, 5-6 L3, 10-7 L4;
-   logs/job1-pocketjump-real-engine.txt). (2) 3-1 Easy: the engine never reached p77 / p80 / p97 (RealReach L4 and L5, and 240 flights
-   off p9's end with a turn back: 0; the engine has no glide at 3-1), BUT RealReach stands on only 19-20 of the stage's platforms there,
-   so it is not proof the ledges are sealed (logs/job1-reach31-L*.txt, logs/job1-glide31-real-engine.txt). (3) the landing: ACCEPTED
-   2:58 PM (AIR_LAND, toy 3). (4) the dump timed ALONE: NOT DONE (both runs had company: base 698 s, head 956 s; drawcheck ran after).
-   (5) 9-3 L1's find #117: id unchanged in the lock's build (base find #117 at 10656,554 -> head #117 at 2278,554); its old place is NOT in
-   a sealed pocket (over ground p32 under a ledge 78 px up): it moved because the generator's pick from the reachable list shifted when
-   p78 (a sealed pocket floor) left the list. Stills NOT TAKEN: the page's builds of 9-3 are not the lock's (page ?layout=fixed: find
-   #120 at 15845,557; ?layout=1: #131 at 2898,554). (6) maxGapUsed: changed in 459 builds, read by nothing in src or tools (grep).
-   Exact next step: time `npx tsx tools/engine/lcdump.ts --layouts 16` alone on base 6de38171b and on head, one run each, nothing beside
-   (about 12 and 16 min); find which page build is the lock's 9-3 L1 (stageGenerator.ts rollLayoutVariant vs lockall's setLayoutVariant)
-   for (5)'s stills; then rerun the tests importing levelCheck.ts.
-2. **Job 2 (b) NOT FIXED; its own lane with 4-9's release (the lead, 3:08 PM).** A plain run, sideways, base and head alike: one frame
+## FIRST: where it stands, and the exact next step (3:44 PM ET)
+Code head 1234a6a7a (job 1: 1726d31af, dec59cd27, 6c643b9f3, 83347e363, e9b4ddccb, 1234a6a7a; job 2 (a): 825c8f9d1). Lands with 4-9's
+release (the lead, 2:55 PM), not 0.10.16.
+1. **Job 1: LAND, the lead's conditions met but one.** (1) ACCEPTED: real engine, `pocketjump: 5786 moves off the ledges, the pocket's
+   floor stood on 0 times`; a drop from above into 4-9's slot between buttresses 83/84 does reach 82, but nothing leads to their tops
+   (y 520): UNREACHABLE. (2) ACCEPTED AS UNPROVEN (the lead's ruling): 3-1 Easy's p77/p80/p97 never reached by the engine (RealReach,
+   240 flights off p9's end), but RealReach stands on only 19-20 of 3-1's platforms; the flood's "not reached" is the safe side: at worst
+   a find moves to a place proved reachable, never into a sealed one. (3) ACCEPTED: AIR_LAND. (5) ACCEPTED without stills: 9-3 layout 1's
+   find #117 keeps its id; its old place is reachable ground (not a pocket); it moved because the generator's pick shifted when sealed floor
+   p78 left the reachable list. The lock with that change intended: `9-3 (intended): collectibles, dress` EXIT 0
+   (logs/lock-check-head-1234a6a7a-intended-9-3.txt). (6) ACCEPTED: stats.maxGapUsed changed in 459 builds, read by nothing.
+   **(4) OVER THE LINE: the level check is 55% slower.** `lcdump --layouts 4` alone, one run each: base 6de38171b `seconds=137`, head
+   1234a6a7a `seconds=212` (logs/job1-lcdump-timed-alone-layouts4.txt). Not measured: which CI gate it moves and by how much (the test
+   shards call validateStage through many tests; lockall builds call it in the generator).
+   **Exact next step:** make the air test cheaper without changing one answer (the diff stays `compared 3264 builds` with 4-9's 82 and the
+   listed pockets only): e.g. flood only when the landing lies under a lid or beyond a wall from the take-off (a pair with open sky over
+   the landing and no wall between needs no flood), and cache floods across walks; then time lcdump --layouts 4 alone again and the CI
+   test shard that runs levelCheck's tests, base vs head. Then run the tests importing levelCheck.ts (105 files).
+2. **Job 2 (a) ACCEPTED (3:08 PM), drawcheck PASS:** full gate on 1234a6a7a `PASS (1046 s)` EXIT 0 (alone; logs/drawcheck-head-1234a6a7a.txt),
+   and 4-9 both shapes `✓ 4-9 port`, `✓ 4-9 land`, `PASS (57 s)` (its list has no 4-9; logs/drawcheck-4-9-head-1234a6a7a.txt). So the
+   +10% whole-run p50 is the accepted trade.
+   **Job 2 (b) NOT FIXED; its own lane with 4-9's release (the lead, 3:08 PM).** A plain run, sideways, base and head alike: one frame
    96-134 ms at zoom ~0.61-0.66 on the way back in (upright: only under gpuprof). Bisected (logs/job2b-hero-spike-trace.txt): only taking
    the WHOLE rock layer (drawSpire) away removes it; no single part of it does (stone, shade, ledge lips, crown, her ledge), nor the
    backdrop, the decor, the front pieces; the time lands at Pokey's ctx.restore(), where the queued drawing is flushed. The size test:
    it does NOT follow the rock band's size (5 tiles 94-110 ms, 2 tiles 106-135, 1 tile 122). Next: a Chrome trace with raster
    categories on that frame; the same with the spire drawn at quality 1; the same zoom ease on a stage with no spire.
-3. Job 3 DONE and RULED (the lead, 3:08 PM): a creaking bough is a taught, safe drop (Dot's line says so; the fall is 165 px to solid
-   floor); it does NOT count as fragile for the 4-9 rule (a vine's top never on a crumbling floor). Job 2 (a) ACCEPTED 3:08 PM pending
-   drawcheck.
+3. **Job 3 DONE and RULED (the lead, 3:08 PM):** a creaking bough is a taught, safe drop (Dot's line says so; the fall is 165 px to solid
+   floor); it does NOT count as fragile for the 4-9 rule (a vine's top never on a crumbling floor).
 
 ## Job 1: the level check credits a sealed pocket
 - What changed: src/game/airPath.ts (new): `airFrom` floods the air from one take-off (a ledge's top, or a climb's whole height): rows of
@@ -43,8 +49,8 @@ CHECKED = by me, on the log named (logs/ in this folder). FRAME NUMBERS ARE A SO
 | toy RED on base | levelCheckPocket.test on 6de38171b: `# pass 1 # fail 1` EXIT 1 (walled: `reached 1 2 3 4 6`: the pocket floor 4, and 6 past the buttress) | logs/job1-toy-red-base-6de38171b.txt |
 | toy GREEN | `# pass 3 # fail 0` (walled: `reached 1 2 3`; the plant without the wall reaches 4; the landing no wider than the engine's) | src/game/levelCheckPocket.test.ts |
 | 4-9 | lc82: `reachable false; nodes with an edge into 82: p83 ; p84` (the buttresses' tops, themselves unreached) | - |
-| every stage, layouts 1-16, both settings | `compared 3264 builds; reached ids changed: 125 builds; errors changed: 0 builds`: 4-9 lost [82] 32/32; 93 builds of 13 other stages (see FIRST 1) | logs/job1-lcdump-diff-base-vs-e9b4ddccb.txt |
-| the lock (layouts 4) | record on base `lock: wrote 816 builds of 102 stages`; check on e9b4ddccb `lock: 101/102 stages unchanged`, `9-3: collectibles, dress` EXIT 1 | logs/lock-record-base-6de38171b.txt, logs/lock-check-head-e9b4ddccb.txt |
+| every stage, layouts 1-16, both settings | `compared 3264 builds; reached ids changed: 125 builds; errors changed: 0 builds`: 4-9 lost [82] 32/32; 93 builds of 13 other stages (see FIRST 1) | logs/job1-lcdump-diff-base-vs-1234a6a7a.txt (the same on e9b4ddccb) |
+| the lock (layouts 4) | record on base `lock: wrote 816 builds of 102 stages`; check on 1234a6a7a `lock: 101/102 stages unchanged`, `9-3: collectibles, dress` EXIT 1; with `--intended 9-3` EXIT 0 | logs/lock-record-base-6de38171b.txt, logs/lock-check-head-1234a6a7a*.txt |
 | lift onto release-0.10.16 afe3ef320 | 1726d31af, dec59cd27, 6c643b9f3 cherry-picked clean (scratch tree) | - |
 | cost | the full dump 1022 s on head vs 698 s on base (the lock ran beside part of the head's) | the dumps' COUNTS lines |
 
@@ -80,10 +86,14 @@ Pictures: stills/job1-changed-pieces-sheet.png and sheet2.png (diagrams of the s
 - The zoom-back spike (job 2 b) is on base too, sideways, without any profiler.
 - 9-3 layout 1 placed a find in a sealed pocket (base); the generator trusts the level check's reach.
 
+## My misses
+- First push at 2:51 PM, an hour in (the lead could not open the work). The 3:20 PM in one message was typed, not pasted (date: 3:18 PM).
+- The first air model was wider than the engine (LAND_HALF + 7) and moved World 2 whole before I read the engine's own numbers.
+
 ## Learned
 - A geometric check's model must match the engine's own numbers (landing width, wall half-width) or it moves 30+ stages for nothing:
   the first run moved World 2 whole until the landing counted his body.
 - Push in the first half hour, even work in progress.
 
 ## Hours and cost
-1:50 PM ET (GO) to the time in the last commit.
+1:50 PM ET (GO) to 3:44 PM ET (this report), 1 h 54 min. get_session gives no cost figure for this session.
