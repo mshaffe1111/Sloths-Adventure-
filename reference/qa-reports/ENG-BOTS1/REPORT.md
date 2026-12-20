@@ -22,18 +22,18 @@ Guard (a bot never passes where a thumb can't): (1) he walks and climbs; (2+3) h
 ## The proof (every counts line copied from its log)
 | Bar item | Result | Log |
 |---|---|---|
-| Toys, RED on base / GREEN on head (7 tests, adult N + kid E each; job 5 kid/child/adult both settings) | base f0aef5788 `# pass 0 # fail 7`; head `# pass 7 # fail 0` | logs/toys-base-f0aef5788.txt; head: see tests line |
+| Toys, RED on base / GREEN on head (7 tests, adult N + kid E each; job 5 kid/child/adult both settings) | base f0aef5788 `# pass 0 # fail 7`; head ffac882c8 `# pass 7 # fail 0` | logs/toys-base-f0aef5788.txt; head: tests summary (src_game_botsLikePerson) |
 | 4-7 seeds 1-40 both, every bot (S1) | PASS 260 -> **360**/360; rescues 140 -> **0**; worse 0, better 100; "on a vine ... no way on" notes 0 | logs/cmp-scratch-7856084cf-vs-0183438bd.txt, castbots/sweep-scr*-4-7* |
 | 4-9 seeds 1-12 both (S1, 896213e38) | PASS 32 -> 75/108; rescues 238 -> 38; worse 0. Ring 5 (job 1's): 127 -> 3 | cmp-scratch-7856084cf-vs-0183438bd.txt |
 | 4-9 seeds 1-12 both (S2, 5299a4bc4, 8d75784ef in) | PASS 45 -> **86**/108; rescues 214 -> **28**; worse 0, better 62 | cmp-scratch2-1735abf1b-vs-12947cf55.txt |
 | 4-8 seeds 1-40 both (head vs base) | PASS 357 -> **360**/360; rescues 3 -> **0** (kid E 39, child N 7, 22); worse 0 | cmp-base-f0aef5788-vs-head-ffac882c8.txt |
 | 4-1..4-6 seeds 1-12 both, every bot | 648 rows: PASS 648 -> 648, rescues 0 -> 0, **0 rows worse**, 0 better; 9 rows moved time only (below) | same cmp file |
 | slideBots 1-12 (S1 with/without) | `540/540 PASS, valley set-backs 0` both | slideBots-scr*.txt |
-| tierBots | tools/inspect/tierBots.test.ts: see tests line | |
+| tierBots (the 200 calibration runs replay; child, middle, expert match the testers on 1-1) | tools/inspect/tierBots.test.ts EXIT 0 on head | tests summary |
 | realReach | not touched: `git diff --stat f0aef5788 ffac882c8` = firsttimer.ts + botsLikePerson.test.ts only | |
-| lock | LOCK_LINE | |
+| lock (16 layouts x both; base f0aef5788 recorded, head ffac882c8 checked) | `lock: 102/102 stages unchanged` | logs/lock-check-head-ffac882c8-vs-base-f0aef5788.txt, lock-record-base-f0aef5788.txt |
 | tsc | clean on head (no output) | |
-| test files that import firsttimer.ts (91, transitive), each its own process | TESTS_LINE | logs/tests-head-summary.txt |
+| test files that import firsttimer.ts (91, transitive; list logs/testfiles-91.txt), each its own process, head ffac882c8 | **88 EXIT 0**; 2 red, both INHERITED (the same subtests on base f0aef5788 alone): tools/validate/validate.test.ts `# pass 39 # fail 4` both, tools/validate/world1.test.ts `# pass 2 # fail 5` both; src/game/gen2/darkBots.test.ts hit my 30 min timeout under load (EXIT 124), re-run ALONE on head and base from 7:00 PM: result to follow | logs/tests-head-ffac882c8-summary.txt, inherited-*-on-base-f0aef5788.txt |
 
 The 9 time-only rows (each named): 4-2 kid N s3 189.5->153.1, s5 248.3->152.6, child N s10 591.2->392.6 (faster), child N s1
 357.4->401.2, s7 367.4->386.1, child E s10 293.6->307.8, s12 282.4->270.1: all job 1 (identical on 0a33a6aca alone: 4-2's moss hollows
@@ -59,4 +59,4 @@ median 284.5 -> 257.8 s).
   the piece really hurts him, and sweep 4-1..4-6 before calling it done.
 
 ## Hours and cost
-Session from 5:53 PM ET (get_session created_at 22:53:42Z); GO 6:04 PM; report written 6:4x PM. Cost: get_session shows no cost field.
+Session from 5:53 PM ET (get_session created_at 22:53:42Z); GO 6:04 PM; jobs 1-5 final 7:07 PM. Cost: get_session shows no cost field.
