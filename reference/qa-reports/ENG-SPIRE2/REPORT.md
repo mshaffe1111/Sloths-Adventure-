@@ -7,22 +7,50 @@ numbers, not a phone's.
 
 ## FIRST: where it stands, and the exact next step
 (the final table at the end of this file holds the head and the bar's counts lines; this list is the next steps, in the lead's order)
-1. **Job 5, the look-down spike (4-9 x 35200), NOT DONE.** Leads: every long frame's whole cost is inside renderSpire (every GameEngine
-   method timed in the page, tools/lookmeth.mjs); this.zoom stayed 0.9343 for 6 s standing on the spot, so the widening is not the usual
-   zoom change. Next: on a QUIET machine, `node reference/qa-reports/ENG-SPIRE2/tools/lookmeth.mjs http://localhost:5300/ 412x915 35200:780`
-   for the frame, then split renderSpire's passes (time each in a scratch copy: the backdrop, the gorge plate / panel, the rock, the
-   ledges, the pieces) to find what is first drawn or first fitted as the look begins; make it under the card in stageReady (general
-   code), then spireprof `SPIREPROF_AT=35200:780` 3 reps, no frame over 50 ms, and the stage's start still at most 120 ms.
+1. **Job 5, the look-down spike (4-9 x 35200): CAUSE FOUND, NOT FIXED.** Quiet read (load 1.4, after the lock and castBots):
+   spireprof `SPIREPROF_AT=35200:780` 3 reps on head: work max 135.6 / 136.0 / 140.4 ms, one long frame each (logs/job5-quiet-read-head-35200.txt).
+   The game's own layer times (`?ctest=1&gpuprof=1`, tools/lookmeth.mjs GPUPROF=1 LOOK_MS=12000; logs/job5-quiet-layers-35200.txt):
+   the look begins ~6.6 s after he is stood there (zoom 0.936 -> 0.57, held, back from ~9.2 s), and there are TWO spikes, neither the panel:
+   - **zooming out, 7.37 s: 150 ms, 'ground' 139.5 ms.** spire/spireArt.ts `bake(s, viewH)` re-bakes the whole rock when the view grows
+     taller than its rows (`baked.rows < rows`): the look's wider view needs 7 rows where the ready frame baked 5. Fix (general): bake under
+     the card for the widest view a framed piece can open (bossCamera.ts GIANT_FRAME.max 1.65): rows = ceil(viewH * 1.65 / WALL_H) + 2.
+     CAUTION: upright that is 2011 x 5040 px (7 rows x 720), over 4096 on a side (some phones' texture limit); the look already makes it
+     mid-play today. Better: bake the rock in row-bands (two canvases) so no side passes 4096, then warm the widest.
+   - **zooming back in, 10.34 s: 161 ms, 'hero' 114.1 ms.** Pokey's draw on the way back in (heroClipsLive / his clip bakes at the size
+     he is drawn): not traced further. Next: time drawHeroSloth's clip bake as the zoom eases back up; warm his clips at the stage's
+     usual k after any framed view, or keep the usual-size bake while he is drawn smaller.
+   - while zoomed out every frame is ~46-52 ms ('ground' 34-40: more rock in view at the same device size), so even with both spikes
+     gone the look sits at the 50 ms line on this software renderer.
+   Bar to meet: spireprof `SPIREPROF_AT=35200:780` 3 reps no frame over 50 ms, the stage's start still at most 120 ms.
 2. **The level check credits 4-9's block 82** (a sealed pocket): validateStage's graph reaches it by p70 -> v21 -> p82, a leap off climbing
    vine 21 (x 32100, 780..1050) through wall 81 (x 32120..32190, 780..2800), and by drops from p79, p80, p83, p84, p85 and v22 into
    pockets the ledges over them and the buttresses seal (tools/lc82.mts). The model's vine leaps and drops do not test a full-height
    wall between take-off and landing. Next: a general wall test on those edges, proven by every stage's levelCheck output unchanged but
    82 (the lead's condition). Until then w4RealReach on 4-9 is red on 82 alone.
 3. **Job 3, a vine's top never on a fragile floor: half done.** vineTop.ts `vaultWood` / `vineTopFaults` and the toy
-   src/game/vineTopStill.test.ts (`# pass 2 # fail 0`, logs/job3-toy-green.txt) are on the branch, wired into nothing. Next:
-   `npx tsx reference/qa-reports/ENG-SPIRE2/tools/vinetops.mts 4` (every stage the lock builds, layouts 1-4, both settings, and 4-9; it
-   changes no stage); if nothing trips, wire vineTopFaults into levelCheck.ts validateStage beside spireDoorFaults with no list; if a
-   shipped stage trips, send the lead each find with a still and stop (the lead's 6:50 PM ruling).
+   src/game/vineTopStill.test.ts (`# pass 2 # fail 0`, logs/job3-toy-green.txt) are on the branch, wired into nothing. The sweep RAN
+   (quiet machine, 8:08-8:12 PM, changes no stage): `vinetops: 102 stages (4-9 among them), 816 builds, 4090 climbing vines read, stages
+   with a find: 1 (1-5)`, 152 finds over its layouts 1-4 and both settings (logs/job3-vinetops-sweep.txt). Every 1-5 find on layout 1 is a
+   World 1 CREAKING BOUGH (`creak 1.1`, 20 of 20; logs/job3-1-5-kinds.txt): its climbing vines lead up onto creaking limbs. 4-9 has none.
+   So a SHIPPED stage trips, and by the lead's ruling job 3 stops here: no stills taken yet. Next: the lead rules whether a creaking bough
+   (World 1's taught mechanic) counts as "fragile" for this rule; then stills of 1-5's finds, then wire it (or narrow it to crumbling
+   ledges, which the lead must approve: never narrowed to get green).
+
+## The final bar (code head 54d798ad7; later commits are the report, logs and job 3's unwired half)
+| Bar item | Result | Log |
+|---|---|---|
+| (1) frames | ACCEPTED by the lead 7:39 PM (spire 0.997x / 1.080x, 4-1 0.970x / 1.002x head-first; no worse than base on frames over 50) | logs/job1-spireprof-summary*.txt |
+| (1) look | outline-only differences, accepted 7:39 PM; every other pixel within the base-vs-base floor | logs/job1-fxstill-*.txt, stills/ |
+| (2) ring catch at a wall | toy RED on base / GREEN; 4-9 30 -> 0 both settings; agreement 30/30 | logs/job2-*.txt |
+| (4) RealReach through a door | 4-9 both settings shrine reached, missed 0, traps 0; 4-1..4-8 base = head (also after (A)) | logs/job4-*.txt, logs/job4A-*.txt |
+| tsc | clean on every commit | - |
+| generality | `PASS` | - |
+| the touched tests, own processes | 17 files EXIT 0, 0 fail | logs/tests-summary.txt |
+| castBots 4-1..4-8 seeds 1-12 both settings | base 1d7b770a5 = head (4-7 after sorting finish order) | logs/castbots-base-vs-head.txt, logs/castbots/ |
+| the lock | record on base `lock: wrote 816 builds of 102 stages` EXIT 0; check on head `lock: 102/102 stages unchanged` EXIT 0 | logs/lock-record-base-1d7b770a5.txt, logs/lock-check-head.txt |
+| drawcheck full gate (head) | `PASS (1417 s)` EXIT 0 (run under load from the lock and castBots: counts, not times) | logs/drawcheck-head.txt |
+| (3) | half: function and toy; sweep: 1 shipped stage trips (1-5, creaking boughs); stopped for the lead's ruling | logs/job3-* |
+| (5) | cause found, not fixed (FIRST, step 1) | logs/job5-* |
 
 ## Step 1, the merge
 7ca162520: one merge of d5326a69e (ENG-SPIRECRUMBLE job 4) onto 1d7b770a5, no conflicts (engine.ts drawParticles and its stills only).
@@ -134,4 +162,4 @@ bossFx.ts, stageReady.ts or vineTop.ts (gen2/tower, stage11, w4KeepReach, w4Real
   invented a soft-lock that walls made impossible.
 
 ## Hours and cost
-6:26 PM ET (start) to (end, below). get_session at 7:52 PM: cost_usd 3.69 (as the session reports it; may not be the whole).
+6:26 PM ET (start) to the end time in the last commit's message. get_session at 7:52 PM: cost_usd 3.69 (as the session reports it; may not be the whole).

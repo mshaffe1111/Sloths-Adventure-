@@ -43,7 +43,7 @@ await pg.evaluate(async () => {
 });
 await pg.waitForFunction(() => !!window.__eng, null, { timeout: 30000 });
 await pg.evaluate(([x, y]) => { const p = window.__eng.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; window.__t0 = performance.now(); window.__on = true; }, [X, Y]);
-await pg.waitForTimeout(6000);
+await pg.waitForTimeout(Number(process.env.LOOK_MS ?? 12000));
 const fr = await pg.evaluate(() => window.__frames);
 const layers = await pg.evaluate(() => window.__layers);
 await b.close();
