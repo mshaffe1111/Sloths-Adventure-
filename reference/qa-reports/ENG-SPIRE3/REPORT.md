@@ -22,6 +22,14 @@ release (the lead, 2:55 PM), not 0.10.16.
    listed pockets only): e.g. flood only when the landing lies under a lid or beyond a wall from the take-off (a pair with open sky over
    the landing and no wall between needs no flood), and cache floods across walks; then time lcdump --layouts 4 alone again and the CI
    test shard that runs levelCheck's tests, base vs head. Then run the tests importing levelCheck.ts (105 files).
+   **The lead's ruling (3:47 PM): job 1's air test does NOT land until it costs at most base +25% with not one answer changed: lane
+   ENG-AIRFAST, with 4-9's release, seeded by the next step above.** And it is PHONE LOAD TIME, not only CI's: YES, the shipped game
+   calls validateStage (so the air flood) while a stage loads. engine.ts:1343 builds the stage on load:
+   `this.currentStage = this.easy ? easyStage(withGoals(generateStage(config, 'easy'))) : withGoals(generateStage(config, 'normal'));`
+   generateStage (stageGenerator.ts:2981) reaches it at stageGenerator.ts:3103 (`finishStage(stage, acceptedIds ?? validateStage(...))`),
+   :3113 (finishReach, gen2 stages), :2928 (the layout-variant search), and World 4 Normal through w4Normal (stageGenerator.ts:3030 ->
+   w4Normal.ts:35 and :42, twice); Easy adds easyStage -> easyMode.ts:141 and :142 (twice more), :304, :541. Also on the load path:
+   petalPass.ts:43/55/110, stageTime.ts:363/395, protoStage.ts:5185, gen2/pipeline.ts:4760-4773, mixer/w1mix.ts:1292 (not traced each).
 2. **Job 2 (a) ACCEPTED (3:08 PM), drawcheck PASS:** full gate on 1234a6a7a `PASS (1046 s)` EXIT 0 (alone; logs/drawcheck-head-1234a6a7a.txt),
    and 4-9 both shapes `✓ 4-9 port`, `✓ 4-9 land`, `PASS (57 s)` (its list has no 4-9; logs/drawcheck-4-9-head-1234a6a7a.txt). So the
    +10% whole-run p50 is the accepted trade.
