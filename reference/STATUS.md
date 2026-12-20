@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 6:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 6:57 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -32,38 +32,31 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
   from here): publish 50565201381 success 10:09 PM; gh-pages 210fe2c90 'Publish da95046'; pages build 50574021849 success (twin
   cancelled, as before); the published main script assets/index-DDco-Chj.js holds '0.10.15' and What's New 'Nets, knots and her wind'.
 - World 3: 9 of 9 live. World 4: 6 of 9 live (4-1 0.10.12, 4-2 0.10.13, 4-3 + 4-4 0.10.14, 4-5 + 4-6 0.10.15).
-- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.15 FREEZE 2 fdf87b203 (= what is now live).
+- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.16 FREEZE 2 311950c38 (republished ~4:03 PM,
+  version 1797800582-5f59; the lead played 4-8 upright to the shrine 139.2 s, 0 hits, and 4-5's tear line at 2.2 s, both CHECKED).
 
 ## Lanes (Sun 12-20; the lead opens each every 30 minutes: lane looks trig_01G2cs9Eo4eUEtpE1JdH8csx :19, trig_01XoPJGQ3DoFQSUFXpZbPUud :49)
-- ENG-SLITCUE session_01FhBbYLYXJtgJ9YhS9fChRT (engine, high): STARTED 1:48 PM. briefs-1219/eng-slitcue.txt: 4-5's tear has no
-  on-screen cue (Matt, live). Base release-0.10.16, branch t-eng-slitcue. Budget 2 h, hard stop 2 h 45 (~4:35 PM). Ships WITH 0.10.16.
-- ENG-SPIRE3 session_01FhBbYMA8wJbk4n4XDWiQuy (engine, high): STARTED 1:49 PM. briefs-1219/eng-spire3.txt (4-9: the level check's
-  wall test for block 82; the look-down stutter; vine tops on creaking boughs, stills only). Base t-eng-spire2 6de38171b. Hard stop ~4:35.
-- W5 RATERS round 4 GO 1:48 PM (directions + a 390x844 sketch per stage; the vote in the message; new rule: every wait place shown
-  on screen and Dot says where; R2 adds its case for 5-4/5-5/5-7): R1 session_01FhBbYMUUFm3Ez9KcjqZgHi, R2 session_01FhBbYKpsHsMm1gcvPZyLcV,
-  R3 session_01FhBbYJr8urSbm2RQRkY76j. Budget 1 h, hard stop 3:20 PM. Then the lead's mix and the sketches to Matt.
-- DIRECT-47B session_01FhBbYL92wXHHJ4HqJ4mj9H: darkBots alone on edbc43824 (1:49 PM), hard stop 2:40 PM.
-- ENG-FALLFRAME session_01FhBbYLXDwCv8TKTmcHYU8H: the faded bodies under a clip (A/B back to 1), then its bar. Hard stop ~4:05 PM.
-- REL-48 session_01FhBbYKvCmKYgQhbm8kEEFt (release-0.10.16 7f1839c39, FREEZE afe3ef320, CI 31/31): IDLE until SLITCUE is accepted;
-  then main's merge + SLITCUE, re-freeze, the full set once, my play, EnK5, the PR on Matt's word.
-- Waiting: DIRECT-49B (after SPIRE3), the engine queue (Next 6).
-- W5 VOTE: 5-1 Wonder Boy 8 (3/3) | 5-2 Kirby SSU 68 (3/3) | 5-3 Super Meat Boy 77 (3/3) | 5-4 Jungle Hunt 2 (2/3) | 5-5 Hollow Knight 88
-  (2/3) | 5-6 Earthworm Jim 41 (3/3) | 5-7 Symphony of the Night 51 (2/3) | 5-8 SMB Wonder 100 (3/3) | 5-9 Ghosts 'n Goblins 6 (3/3).
+- REL-48 session_01FhBbYKvCmKYgQhbm8kEEFt: 0.10.16 FREEZE 2 311950c38 (head 2388292ea), Candidate 50673011713 31/31 GREEN. STANDING BY
+  for Matt's "push"; then the PR (not a draft) release-0.10.16 -> main. The 3:04 What's New line missed it: moved to 0.10.17.
+- ENG-SOILSEAM session_01FhBbYKzeuLdnB36nzGsPX6 (started 4:53, hard stop ~7:38): DONE at 2eca848c8 (code d34074f1d), SENT BACK 6:38 to
+  feather the lip band's straight bottom edge (lip-crop-4-7).
+- ENG-AIRFAST2 session_01FhBbYP3qVMoLA1LRiyq6nn (started 6:22, hard stop ~8:22): items 1-2 reported; item 3's cut 532e7b2e5 in lcdump.
+- ENG-MIDPLAY (briefs-1220/eng-midplay.txt; base t-eng-w4mid 2b2428a60 / code 2ea813937; t-eng-midplay): the play readers of his
+  middle (kick reach, heartFall, tip band, dotBehind, dotGuideWatch), the chase camera (ruled: neither B nor C), "Not there!" unsaid on
+  the spot; castBots on the touched stages; 1-1's calibration re-recorded. Budget 2 h, hard stop 2 h 45.
+- Accepted for 0.10.17: 4-7 edbc43824 + FALLFRAME 903a777ac, 47FIX 4dc420844, PERF47 b9b8e3103, WAITHELP ef5b7fc68, W4MID 2ea813937.
+- Accepted for 4-9's release: SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0, ZOOMFLUSH 147af56ec. Then DIRECT-49B.
+- WORLD 5: on hold for Matt's answer (a fresh round of games from his list, per level, with a pitch each; or use what's there).
 
-## Next, in order (Sun 12-20)
-0. FIRST: ENG-SLITCUE (briefs-1219/eng-slitcue.txt): 4-5's tear has no on-screen cue (Matt, live, 10:39 PM). Matt 11 PM: the fix ships WITH
-   0.10.16 (REL-48 re-freezes with it, then the full set once). Start it before anything else; REL-48's merge of main waits for it.
-1. DONE 10:12 PM: 0.10.15's site is live (above); Matt told.
-2. 0.10.16: REL-48 (same session) merges da950469e into release-0.10.16 (tree unchanged, proven), pushes with no skip word; its
-   Candidate run is the shipping CI; the test page from that head; MY PLAY of 4-8 to the exit; republish EnK5; the PR (not draft)
-   with PR-BODY.md when Matt says push.
-3. W5 round 4 GO to the three raters with the vote; then the lead's mix (reference/design/v2/w5-mix.md, the w4-mix.md shape) and the
-   sketches to Matt, one question at a time.
-4. ENG-SPIRE3 (4-9: the level check's wall test for block 82; the look-down stutter; vine tops on creaking boughs, stills first).
-5. DIRECT-47B's darkBots alone on edbc43824; then 4-7 into the next release with FALLFRAME's work once its A/B is at 1.
-6. Engine queue: the clear card's time (1:54 shown for a 2:26 run sideways, engine.ts:4268; and after rescues); the climb-down lesson
-   firing where no way down (4-6 stump, 4-7 last floor; vinePair.ts wayDownTrunk); the goal lesson up at the shrine and in the sail;
-   a card's comeback (way.4-7); 4-7's start profile (550/517 ms at x 203); ENG-DRAW59; touch-input castBots; then DIRECT-49B.
+## Next, in order (Sun 12-20, from 7 PM)
+1. Matt's "push" for 0.10.16 -> REL-48's PR; after his merge: the deploy, the APK on Releases, the site.
+2. Matt's World 5 answer -> a per-level choice page: three games from his list per level, a pitch each; he decides per level.
+3. SOILSEAM's feather (the lead looks at the lip crops), AIRFAST2 items 3-5, MIDPLAY's checkpoints.
+4. DIRECT-49B once AIRFAST2 is accepted (stageSheets #794: W4_FALL_STAGES lacks 4-9 is the level line's).
+5. The 0.10.17 release session after 0.10.16 merges: 4-7 + FALLFRAME + 47FIX + PERF47 + WAITHELP + W4MID + SOILSEAM + the tear/knot line.
+6. Engine queue: ENG-DRAW59; touch-input castBots; 4-9's story plate decodes on the main thread (57-65 ms about 1 s in); the clear
+   card's time (engine.ts:4268); the climb-down lesson where no way down; 4-7 upright: Pokey's exit words under Dot at the door.
+   Art: soil seams in w5/w6/w7/w10 (2-5 px at their own brick seam).
 CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over
 "Touch the door!" (4-8); only the last hint due in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400.
 
@@ -139,3 +132,4 @@ CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames
 - 6:35 PM: SOILSEAM reported DONE at 2eca848c8 (code d34074f1d): toy RED 59 -> 0; drawcheck FULL PASS; 4-42 = base; 4-7 = base; inkverify 0; lock 102/102; 99/99 tests. Lead looked at lip-crop-4-7 and 4-7start: the hairline and light band are gone, but the band's straight bottom edge still reads as a line. SENT BACK: feather it in the lip copy, every world, with a toy straightness read and crops (hard stop ~7:38).
 - 6:50 PM: LANE LOOK (6:49). W4MID 2ea813937: SENT BACK. The cmp-frond43on/knot49on stills it called 'head: Dot at his shoulder' were last made at e859f49c9, before the Dot-beside code, and still show her over his face; told to remake them on the final head. AIRFAST2 5d5911fdc: item 1 (reachAt test over 540,904 heights in 28 tables, all equal; far table 2.5 MB, filled once; callers listed) and item 2 (AIR_REACH was unbounded at 17.8 MB, now LRU 4) REPORTED. The fewer-floods cut 532e7b2e5 is pushed; its lcdump and castBots 3-1 are running. SOILSEAM feathering the band edge (last push 6:35).
 - 6:53 PM: ENG-W4MID ACCEPTED and archived (1.8 h; no cost figure at archive). Final 2b2428a60, code 2ea813937, on ef5b7fc68 (SLITCUE + WAITHELP). Lead LOOKED at the remade cmp-frond43on, knot49on and knot45on: Dot now waits at his shoulder clear of his body, on the side away from the knot. Rims sit at the spot ends; heroPoint.ts helper; Dot's perch reads his middle. 684/684; lock 102/102; castBots 2-2 tied out, 2-9 and 4-5 identical; drawcheck 4-3/4-5/4-9 PASS. For 0.10.17. ENG-MIDPLAY queue (listed in its REPORT): engine.ts :5070 kick reach, :10296 heart-fall gap, :3759 tip band, :7777 chase framing vs the 1 s nut; dotBehind.ts:17; dotGuideWatch.ts:93; the 1-1 tier recalibration. ADDED by the lead: 'Not there!' stays on the card for a moment after he steps on the spot (knot49on still); unsay it as soon as he's on.
+- 6:57 PM: ENG-MIDPLAY brief written (briefs-1220/eng-midplay.txt). The chase camera RULED: neither B (his back edge off-screen) nor C (0.93 s): read his true middle, keep all of him on screen and the 1 s, or stop with numbers. STATUS top rewritten (test link = 0.10.16 FREEZE 2; lanes; next).
