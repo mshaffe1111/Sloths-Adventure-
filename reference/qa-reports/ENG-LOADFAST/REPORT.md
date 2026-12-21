@@ -6,7 +6,21 @@ commit 1726d31af (`git log -1 1726d31af^`), the "head before the air test" AIRFA
 `TZ=America/New_York date`, every hash from git.
 
 ## FIRST: where it stands
-__TOP__
+**1-1 Easy: inside 1.25x on the pooled reps, by 0.08: new/base 1.17 (median 229.5 / 195.5 ms, 40 interleaved fresh-process reps of
+each version; the base's own head d9cf32de4 1.27 on the same reps). Not inside on every 5-rep run: this box's 5-rep medians swung
+0.93-1.36 for the same code** (rotated-order 7 reps 0.93; 11 reps 1.15; 7 reps 1.20; 5 reps 1.19 and 1.36). Every other row pooled is
+at or under 1.20 (bar (c) below, logs/barc-pooled.txt). **Bar (b): 1.13x** (lcdump --layouts 4, alone, 3x3: 188 / 166 s).
+**Bar (d): castBots 1-1 and 3-1, seeds 1-40, both settings: 0 rows differ** (360/360 each). **Same answers:** lcdump 3264 builds,
+0 lines differ vs 1234a6a7a and vs d9cf32de4; every one of the 43,903 level checks inside those builds the same as head; lock 102/102.
+How (exact reuse only): a world print per walk so a kept flood is found by a short key; and a flood handed from one reach to another only
+where the two give the same number at every height it reads (check 7 shares 3-6's floods, 8 shares 7's). 1-1 Easy: new floods 409 -> 273.
+- NOT RUN: the CI shard like for like (3x3 alone needs ~1-1.5 h of quiet box; it did not fit before the hard stop); the lead's read-only
+  count of check 7 with arcs (no 15 minutes left inside the budget).
+- darkBots.test.ts run to its end: `# tests 42 # pass 42 # fail 0`, 3,136 s, in its own process (others ran beside it, not alone on the box).
+**Exact next step:** the lead decides whether 1.17 on 40 pooled reps (rotated 0.93, 5-rep runs 1.19 and 1.36) clears the line for 4-9;
+if a single 5-rep read must clear it, run `STAGES="1-1" tools/barc2.sh 5` (rotated order) on a quieter box. The CI shard: `tools/bard.sh`
+of ENG-AIRFAST2 with its paths set to this branch's head and 6de38171b, alone, 3x3. What is left over base on 1-1 Easy is check 1's 137
+new floods (+12 ms; no earlier check to share with) and ~1-3 ms a recheck of the air test's own asks.
 
 ## Job 1: 1-1 Easy's 8 checks, timed one by one (sent to the lead 2:18 PM, before building)
 How: a timer round each top-level validateStage (tools/instcheck2.py, not committed), one phone load (engine.ts's own lines) per fresh
@@ -71,7 +85,8 @@ So no plant beyond the reach is possible; the reach plant (airAgrees says yes wi
 ### (a) the same answers
 - lcdump --layouts 16 on 8f85d887c (the logic; 701819995 adds only the quick keys' bookkeeping, counters and test probes): `COUNTS
   builds=3264 stages=102 buildsWithErrors=112 seconds=949` EXIT 0; raw diff of every build line: **0 lines differ vs 1234a6a7a, 0 vs
-  d9cf32de4** (logs/lcdump-diff-8f85d887c.txt). On the code head: __LCFINAL__
+  d9cf32de4** (logs/lcdump-diff-8f85d887c.txt). On the code head (branch 66fe067b4 = code 701819995): `COUNTS builds=3264 stages=102 buildsWithErrors=112
+  seconds=1285` EXIT 0, **0 lines differ vs 1234a6a7a, 0 vs d9cf32de4** (logs/lcdump-diff-final.txt).
 - Stronger, every check: every validateStage call at every depth inside all 3264 builds (tools/lcdumpall.ts + install.py; errors and
   reached ids, hashed per build), head d9cf32de4 vs new: `checks: head checks=43903, new checks=43903`, **build lines differing: 0**.
 - Lock vs my base's code d9cf32de4 (record on d9cf32de4 --layouts 4, check on 701819995): **`lock: 102/102 stages unchanged`** EXIT 0
@@ -119,7 +134,8 @@ are noise on a path this job did not touch. Every interleaved rep pooled (logs/b
 | 2-1 normal | 17 | 1296 | 1331 | 1328 | 1.03 | 1.02 |
 ### (d) castBots, seeds 1-40, both settings, base code d9cf32de4 vs new 701819995, not timed
 - 1-1: rows 360 / 360, **rows differing 0** (sorted JSON rows), summary output differing: 0 lines (logs/castbots-1-1-*.txt, .jsonl).
-- 3-1: __CB31__
+- 3-1: rows 360 / 360, **rows differing 0**, summary output differing: 0 lines (logs/castbots-3-1-*.txt, .jsonl). (The two 3-1 runs
+  ran side by side, not timed.)
 ### (e) memory
 | what (new) | bound | MB at the bound | peak in 12 stage loads, one process (logs/memrun-12stages.txt) |
 |---|---|---|---|
@@ -131,7 +147,18 @@ are noise on a path this job did not touch. Every interleaved rep pooled (logs/b
 Heap after GC across the 12 loads: 64.6 -> 85 MB by the 9th load, then flat (84.2-86.6). Tests that each cannot grow past its bound
 (levelCheckAirReach.test.ts): prints (3 x 16 worlds made: at most 16 kept), quick keys (count cap; none left for a dropped flood).
 ### (f) tests, tsc, generality
-__TESTS__
+- Every test file that imports a file I changed (levelCheck.ts or airPath.ts): **127 files**, one `npx tsx --test` process each
+  (tools/runone.sh, cap 1800 s), full worktree at 701819995 (logs/tests-importers-new.txt, tests-importers-new-b.txt: two runners, 6 files
+  run by both, the same results): **126 green, 1 red**; `tests pass=1269 fail=1` (the first run of each file).
+- The red: src/game/levels.test.ts `every level has a flag every ~1500px` (4-9: met-order flag gap 1920->6620 4700; ...): run on my base
+  faeddbb30 and on new, each its own process: both `# pass 13 # fail 1` EXIT 1, the same lines (logs/levels-base-faeddbb30.txt,
+  levels-new-701819995.txt): **INHERITED** (4-9's flags; as AIRFAST2 found).
+- src/game/levelCheckAirReach.test.ts (the bound and print tests): in the 127, green; alone `# pass 6 # fail 0`. Plants: logs/plants.txt.
+- gen2/darkBots.test.ts (not an importer; AIRFAST2's owed run): to its end, `# tests 42 # pass 42 # fail 0`, rc=0, 3,136 s
+  (logs/darkbots-new.txt). stageSheets.test.ts (#794, known inherited) imports neither file: not run.
+- The CI shard like for like: **NOT RUN** (above).
+- tsc `EXIT 0` (logs/tsc-new.txt). generalitycheck `generality check: 103 engine files (310 exempt under the engine folders), 26
+  literals, 26 known` `PASS` (logs/generality-new.txt).
 
 ## Found, not mine
 - The level check's reach memo is keyed by 4 of PHYS's numbers (jumpV, maxRun, treeHopV, treeLeapV; levelCheck.ts airReachFor); the reach
@@ -149,4 +176,5 @@ __TESTS__
   heights), compare exactly those, and nothing else needs to match.
 
 ## Hours and cost
-__COST__
+2:12 PM to 4:43 PM ET (session made 2:10 PM ET), about 2 h 35 min (budget 2 h, hard stop 3 h: over the budget, inside the hard stop; the
+parallel test, castBots and darkBots runs took the last hour). Cost: get_session gives no cost figure (model and effort only: Opus 5.5, high).
