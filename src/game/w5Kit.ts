@@ -843,11 +843,9 @@ export const W5_TEACH = {
   steam: 'You breathed the steam! Sleepy for a bit. Go between puffs',
   thread: 'Those threads hum if you touch them, and the spiders wake and come. Flick up and jump over them',
   hummed: 'It hummed! Here come the spiders',
-  sheet: 'Lovely silk. Don\'t stop to look at it. It takes it as a compliment. Slide right on past',
   orchid: 'The big orchids close on a beat. When one shivers, it\'s about to shut. Flick up onto it while it\'s open',
   sway: 'This orchid sways. Jump when it swings close.',
   cocoon: 'Somebody\'s wrapped up in that cocoon! Tap to punch it open and set them free',
   silk: 'A silk line, like a vine. Flick up into it to swing',
-  seamstress: 'That\'s the Seamstress, knitting her silk. Don\'t stand there watching her. Slide on past before she looks up',
   spider: 'A jumping spider! It crouches before it rushes. Tap to punch it, or jump on it',
 } as const;

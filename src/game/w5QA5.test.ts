@@ -253,6 +253,8 @@ test('5-4: the silk is taught in silk words, and the let-go follows the grab at 
 
 // ───────────────────────────── 7. pulling free ─────────────────────────────
 
+// ───────────────────────────── 8. the goal counter ─────────────────────────────
+
 test('the new HUD\'s goal counter never fades past reading (over a log it stays at least 60% there)', () => {
   const css = fs.readFileSync(new URL('../components/hud/hud.css', import.meta.url), 'utf8');
   const m = /\.vh-goal\.vh-see:not\(\.hidden\)\s*\{\s*opacity:\s*([\d.]+)\s*!important/.exec(css);

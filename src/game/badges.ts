@@ -378,9 +378,9 @@ export const BADGES: BadgeDef[] = [
     ['gold', 500, 'Catch 500 petals in the orchids before they close'],
   ], (c) => c.store.counters.orchidPetals),
   ...tiered('silk', 'Silk Shaker', 'web', 'ghost', [
-    ['bronze', 5, 'Shake the creeping silk off 5 times'],
-    ['silver', 40, 'Shake the creeping silk off 40 times'],
-    ['gold', 150, 'Shake the creeping silk off 150 times'],
+    ['bronze', 5, 'Wiggle free of the silk 5 times'],
+    ['silver', 40, 'Wiggle free of the silk 40 times'],
+    ['gold', 150, 'Wiggle free of the silk 150 times'],
   ], (c) => c.store.counters.silkShed),
 
   // ── bronze: first feats ──

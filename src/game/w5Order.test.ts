@@ -234,10 +234,10 @@ function lessonsOf(id: Id, st: Built): Lesson[] {
     const sp = st.enemies.filter((e) => e.type === 'spider').sort((a, b) => a.x - b.x)[0];
     out.push({ name: 'the silk line', text: W5_TEACH.silk, at: inf.firstLine.x });
     out.push({ name: "Dot's fifth rule", text: W5_HINTS.s54admire.old, at: sheet0.x0 });
-    out.push({ name: 'the silk sheet', text: W5_TEACH.sheet, at: sheet0.x0 });
+    // (the silk sheet's own line and the Seamstress's were cut with their cost: the lead's ruling 12-21)
     // (two silk lines in a row: no line, the swing's own tip teaches the let-go; "Flick up at the front" was cut, the lead's sweep)
     void two;
-    out.push({ name: 'the Seamstress', text: W5_TEACH.seamstress, at: seam.x0 });
+    void seam;
     out.push({ name: 'the high bridge', text: W5_HINTS.s54high.old, at: step });
     out.push({ name: 'the jumping spider', text: W5_TEACH.spider, at: sp.x, reach: SPIDER5.sense });
     return out;

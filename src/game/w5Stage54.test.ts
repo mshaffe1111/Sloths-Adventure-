@@ -162,17 +162,11 @@ test("5-4's lines: in Dot's voice and the line bar (under 10 words; a first sigh
     assert.ok(words(h.text) <= 8, `"${h.text}"`);
     assert.equal(engineGuideLine(h.old, '5-4')!.text, h.text);
   }
-  // the silk teaches its swing (a control, the first time it is needed) and the help after he is caught names the move; the sheet and
-  // the Seamstress name the danger and its rule, never the move
+  // the silk teaches its swing (a control, the first time it is needed). The sheet's and the Seamstress's lines, and the new look's
+  // fifth rule, were cut with their cost (the lead's ruling 12-21): the sheets are scenery, she only knits
   for (const t of [W5_TEACH.silk]) assert.match(engineGuideLine(t, '5-4', { dot: true })!.text, /flick|slide|tap/i);
-  for (const t of [W5_TEACH.sheet, W5_TEACH.seamstress]) {
-    const l = engineGuideLine(t, '5-4', { dot: true })!;
-    assert.ok(words(l.text) < 10, `"${l.text}"`);
-    assert.doesNotMatch(l.text, /flick|slide|tap/i, `"${l.text}" does not say the move`);
-  }
-  // the silk is named, never "it" alone (QA: "And don't admire it" named nothing)
-  assert.match(engineGuideLine(W5_TEACH.sheet, '5-4')!.text, /silk/);
-  assert.match(W5_HINTS.s54admire.text, /admire the silk/);
+  assert.equal(W5_HINTS.s54admire.text, null);
+  assert.ok(!('sheet' in W5_TEACH) && !('seamstress' in W5_TEACH));
   // the silk line's tip, then how to let go
   const silk = engineGuideLine(W5_TEACH.silk, '5-4', { dot: true })!;
   assert.match(silk.text, /silk/);
@@ -221,51 +215,23 @@ function standAt(sim: RealPlay, x: number) {
   for (let i = 0; i < 6; i++) sim.frame();
 }
 
-test("5-4 in the real engine: lingering at the Seamstress's sheet, she looks up (on screen, warned for 0.8 s), then casts (costing nothing); walking on calls it off", () => {
-  for (const [w, h] of [[390, 844], [844, 390]]) {
-    const st = build(1);
-    const x = w5(st);
-    const sm = x.seamstresses![0];
-    const sheet = x.sheets![sm.sheet];
-    try {
-      localStorage.removeItem('sloth_tips_5-4');
-    } catch {
-      /* no storage */
-    }
-    const sim = new RealPlay('5-4', 1);
-    sim.safe = false;
-    const e = sim.e;
-    e.viewCssW = w;
-    e.viewCssH = h;
-    e.introT = 99;
-    e.applyZoom();
-    standAt(sim, sheet.x1 - 60);
-    const seams = e.w5.seams as Array<{ phase: string }>;
-    let tellAt = -1, castAt = -1;
-    for (let i = 0; i < 30 * 4 && castAt < 0; i++) {
-      sim.frame();
-      if (seams[0].phase === 'tell' && tellAt < 0) tellAt = sim.t;
-      if (seams[0].phase === 'cast' && castAt < 0) castAt = sim.t;
-    }
-    assert.ok(tellAt > 0 && castAt - tellAt >= 0.6, `${w}x${h}: tell ${tellAt.toFixed(2)} cast ${castAt.toFixed(2)}`);
-    // (her lace costs nothing now, the lead's ruling 2, 12-21: no silk on him, no hold)
-    for (let i = 0; i < 10; i++) sim.frame();
-    assert.equal(e.w5.silk, 0, `${w}x${h}: silk ${e.w5.silk}`);
-    assert.equal(e.w5.held, false);
-    // and walking on during the tell: no lace
-    const sim2 = new RealPlay('5-4', 1);
-    sim2.safe = false;
-    sim2.e.viewCssW = w;
-    sim2.e.viewCssH = h;
-    sim2.e.introT = 99;
-    sim2.e.applyZoom();
-    standAt(sim2, sheet.x1 - 60);
-    const s2 = sim2.e.w5.seams as Array<{ phase: string }>;
-    for (let i = 0; i < 30 * 3 && s2[0].phase !== 'tell'; i++) sim2.frame();
-    assert.equal(s2[0].phase, 'tell');
-    for (let i = 0; i < 30; i++) sim2.frame({ right: true });
-    assert.ok((s2[0].phase as string) !== 'cast', `${w}x${h}: walked on, and she cast anyway`);
+test("5-4 in the real engine: lingering at the Seamstress's sheet, she knits on: she never looks up and never casts (the lead's ruling 12-21)", () => {
+  const st = build(1);
+  const x = w5(st);
+  const sm = x.seamstresses![0];
+  const sheet = x.sheets![sm.sheet];
+  const sim = new RealPlay('5-4', 1);
+  sim.safe = false;
+  standAt(sim, sheet.x1 - 60);
+  const seams = sim.e.w5.seams as Array<{ phase: string }>;
+  const hp = sim.p.hp;
+  for (let i = 0; i < 30 * 8; i++) {
+    sim.frame();
+    assert.equal(seams[0].phase, 'knit', `at ${i} frames`);
   }
+  assert.equal(sim.e.w5.silk, 0);
+  assert.equal(sim.e.w5.held, false);
+  assert.equal(sim.p.hp, hp);
 });
 
 // ───────────────────────────── the chains, with a real thumb ─────────────────────────────

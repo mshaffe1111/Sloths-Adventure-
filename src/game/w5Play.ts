@@ -10,8 +10,8 @@ import { drawPaintedButterfly } from './butterflySprites.ts';
 import { drawFx } from './bossFx.ts';
 import {
   BUTLER, CAKE, chairPull, CHAIR, COCOON, hitCocoon, humReaches, inSteam, newButler, newCocoon, newGate, newSoft, orchidAt, potAt, punchReachesCocoon,
-  admiring, droopStep, onSoftSpan, popLanding, seatedIn, sleepySpeed, SOFT, spoutOf, stepButler, stepGate, stepSoft, TEAPOT, THREAD, threadTouched,
-  touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, newSeam, SEAMSTRESS, stepSeam, type ButlerState, type CocoonState,
+  droopStep, onSoftSpan, popLanding, seatedIn, sleepySpeed, SOFT, spoutOf, stepButler, stepGate, stepSoft, TEAPOT, THREAD, threadTouched,
+  touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, newSeam, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SeamState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
 import { cocoonStop, onRest, type SwayBloom } from './w5Kit.ts';
@@ -126,9 +126,6 @@ export class W5Play {
   private pendingTip: { key: string; text: string; seconds: number; at: number } | null = null;
   /** how drowsy the screen shows him (the engine's drowsy veil): the cakes' and the steam's sleepiness only (never the soft ground's) */
   veil = 0;
-  /** when he last pushed a new way (in front of a silk sheet: pulling away, not lingering), and the steer last frame */
-  private wiggleAt = -99;
-  private lastSteer: -1 | 0 | 1 = 0;
   /** when a wiggle in a seat last counted (he wobbles in the silk: wobble) */
   private tugAt = -99;
   /** for the Trophy Room: trays punched away, and the times he wiggled free of a soft seat (the Silk Shaker badge) */
@@ -299,16 +296,7 @@ export class W5Play {
     });
     this.seated = seated;
 
-    // the silk sheets: lingering in front of one is what the Seamstress watches for (it costs nothing now: the lead's ruling 2, 12-21)
-    let admire = false;
-    const admired = new Set<number>();
-    (w5.sheets ?? []).forEach((s, i) => {
-      if (admiring(s, p.x, p.y, p.vx, p.grounded)) {
-        admire = true;
-        admired.add(i);
-      }
-      if (ahead(s.x0, s.bottom, 420)) h.tip(said(W5_TEACH.sheet), W5_TEACH.sheet, 3.6);
-    });
+    // (the silk sheets hang as scenery, and the Seamstress at hers only knits: neither costs anything, the lead's ruling 12-21)
 
     // the silk lines: Dot's line as the first comes into view (they swing like lianas: the engine's vine rules)
     for (const v of this.silkLines) {
@@ -360,26 +348,6 @@ export class W5Play {
     // (his sleepy frames: heroStandard.ts stdPick reads this)
     const step = droopStep(this.soft.droop);
     p.sleepy = step === 0 && this.soft.phase === 'free' ? undefined : { droop: step, seat: this.soft.phase === 'free' ? null : this.soft.phase };
-    if (h.steer !== 0 && h.steer !== this.lastSteer) this.wiggleAt = h.t;
-    this.lastSteer = h.steer;
-    const lingering = admire && h.t - this.wiggleAt > WIGGLE_HOLD;
-
-    // the Seamstress: knitting; let him linger at her sheet and she looks up (the tell, a "!" over her), then casts her lace. Moving on
-    // during the tell calls it off. She looks up only in full view on the screen, so the warning is always seen. (Her lace costs nothing
-    // now: the lead's ruling 2, 12-21; she still looks up and casts)
-    (w5.seamstresses ?? []).forEach((sm, i) => {
-      const v = h.view;
-      const seen = !v || onScreen(v, sm.x, sm.y - SEAMSTRESS.h / 2, 60, SEAMSTRESS.h, 10);
-      const sh = w5.sheets?.[sm.sheet];
-      if (sh && ahead(sh.x0, sh.bottom, SEAM_SEE)) h.tip(said(W5_TEACH.seamstress), W5_TEACH.seamstress, 3.8);
-      const was = this.seams[i];
-      const out = stepSeam(was, { lingering: lingering && admired.has(sm.sheet), seen }, dt);
-      this.seams[i] = out.st;
-      if (out.cast) {
-        this.laceAt[i] = h.t;
-        h.sfx('puff');
-      }
-    });
 
     // sleepiness (a cake, the steam): it wears off
     this.sleepy = Math.max(0, this.sleepy - dt);
@@ -933,8 +901,6 @@ function drawLaceThrow(ctx: CanvasRenderingContext2D, fx: number, fy: number, tx
   }
   drawFx(ctx, 'silkBall', ex, ey, 18 + 6 * Math.sin(t * 8), { rot: t * 4, alpha: al });
 }
-/** a wiggle this recent (s) means he is pulling free, not lingering in front of a silk sheet */
-export const WIGGLE_HOLD = 0.5;
 /** a breath between one line of a scene and the next (a little over dotGuide.ts GUIDE.breathMs) */
 const SCENE_BREATH = 0.8;
 

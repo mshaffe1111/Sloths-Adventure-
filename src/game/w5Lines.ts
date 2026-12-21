@@ -23,7 +23,7 @@ export interface W5Hint {
 
 export const W5_HINTS = {
   // ── 5-1 The Loveliest Place ──
-  s51start: { stage: '5-1', kind: 'info', old: 'The loveliest place on the whole road. Keep running, Pokey, and don\'t stop', text: 'The loveliest place on the road. Don\'t stop.' },
+  s51start: { stage: '5-1', kind: 'info', old: 'The loveliest place on the whole road. Keep running, Pokey, and don\'t stop', text: 'The loveliest place on the road.' },
   s51carving: { stage: '5-1', kind: 'story', old: 'Meeca carved that. With a hairpin, on the move. She\'s so resourceful', text: 'She carved it with a hairpin. So resourceful.' },
   s51table: { stage: '5-1', kind: 'story', old: 'A table set for two. That\'s very polite. That\'s what makes it scary', text: 'Very polite. That\'s what makes it scary.' },
   s51petals: { stage: '5-1', kind: 'info', old: 'Petals all along the high branches. Take them on the run', text: 'Petals up high. Take them on the run.' },
@@ -33,7 +33,7 @@ export const W5_HINTS = {
     keys: 'A wide gap. Press Space again in the air', text: 'Wide gap! Flick up again midair.', gesture: 'double-jump', target: 'far side of the gap',
   },
   s51guests: { stage: '5-1', kind: 'story', old: 'All those wrapped-up chairs. Those were guests. They sat down', text: 'Those were guests. They sat down.' },
-  s51end: { stage: '5-1', kind: 'info', old: 'Nearly through the garden. Don\'t slow down now', text: 'Nearly through. Don\'t slow down now.' },
+  s51end: { stage: '5-1', kind: 'info', old: 'Nearly through the garden. Don\'t slow down now', text: 'Nearly through the garden.' },
   // ── 5-2 Don't Sit ──
   // (the rules are the stage's mechanics, not a story aside: said at once, not after a story line's wait. QA, 2026-10-26)
   s52rules: {
@@ -62,7 +62,7 @@ export const W5_HINTS = {
   },
   s52chair: { stage: '5-2', kind: 'story', old: 'Don\'t even think about sitting. You\'d be a chair, Pokey. You\'d be, forever, a very still chair', text: 'You\'d be a chair. Forever, a very still chair.' },
   s52all: { stage: '5-2', kind: 'info', old: 'Threads, cakes and chairs, all at once. Slow and steady, but never still', text: 'Keep going. Don\'t stop anywhere soft.' },
-  s52end: { stage: '5-2', kind: 'info', old: 'Nearly out of the garden. Keep moving', text: 'Nearly out. Keep moving.' },
+  s52end: { stage: '5-2', kind: 'info', old: 'Nearly out of the garden. Keep moving', text: 'Nearly out of the garden.' },
   // ── 5-3 Closing Orchids ──
   // (the story's "barely afternoon, and the orchids were already closing": said at the start, before the first orchid)
   s53start: {
@@ -84,7 +84,7 @@ export const W5_HINTS = {
   // It names the silk: QA found "And don't admire it" unclear, the "it" naming nothing)
   s54admire: {
     stage: '5-4', kind: 'info', old: 'Rule five. Don\'t admire the silk. It takes it as a compliment, and then it keeps you',
-    text: 'Rule five. Don\'t admire the silk.',
+    text: null,
   },
   // (before the first chain of two: let go at the front of the swing, and the next line is there to catch)
   s54chain: {
@@ -96,7 +96,7 @@ export const W5_HINTS = {
     stage: '5-4', kind: 'info', old: 'A silk bridge, way up high. Hop up the branches. If you miss a line, there\'s a branch below to catch you',
     text: 'Silk way up high. A branch catches misses.',
   },
-  s54end: { stage: '5-4', kind: 'info', old: 'Nearly across. Don\'t look back at the silk', text: 'Nearly across. Don\'t look back at it.' },
+  s54end: { stage: '5-4', kind: 'info', old: 'Nearly across. Don\'t look back at the silk', text: 'Nearly across.' },
 } as const satisfies Record<string, W5Hint>;
 
 /**
@@ -111,7 +111,7 @@ const T = W5_TEACH;
 /** the first-time tips (said anywhere in World 5, so no stage) */
 const TEACH_ROWS: DotLineRow[] = [
   ['w5.soft', '', 'guide', 'info', T.soft, T.soft, null, null, 'pokey'],
-  ['w5.sat', '', 'guide', 'move', T.sat, T.sat, null, 'slide', 'pokey'],
+  ['w5.sat', '', 'guide', 'info', T.sat, T.sat, null, null, 'pokey'],
   ['w5.chair', '', 'guide', 'info', T.chair, 'Soft chairs. They keep whoever sits.', null, null, 'soft chair'],
   ['w5.cake', '', 'guide', 'info', T.cake, 'Cakes make you slow!', null, null, 'cake'],
   ['w5.ate', '', 'guide', 'help', T.ate, 'That cake made you slow. Keep sliding.', null, null, 'pokey'],
@@ -120,13 +120,11 @@ const TEACH_ROWS: DotLineRow[] = [
   ['w5.steam', '', 'guide', 'help', T.steam, 'Sleepy steam! Slide past between puffs.', null, null, 'pokey'],
   ['w5.thread', '', 'guide', 'info', T.thread, 'Threads! The spiders listen to them.', null, null, 'thread'],
   ['w5.hummed', '', 'guide', 'info', T.hummed, 'It hummed! Spiders coming!', null, null, 'spider'],
-  ['w5.sheet', '', 'guide', 'info', T.sheet, 'The silk sheets catch whoever looks.', null, null, 'silk sheet'],
   ['w5.orchid', '', 'guide', 'info', T.orchid, 'Orchids! They close, then open again.', null, null, 'orchid'],
   ['w5.sway', '', 'guide', 'info', T.sway, 'This orchid sways. Jump when it swings close.', null, null, 'orchid'],
   ['w5.cocoon', '', 'guide', 'info', T.cocoon, 'Somebody\'s in there!', null, null, 'cocoon'],
   ['w5.silk', '', 'guide', 'move', T.silk, 'Flick up into the silk to swing.', 'Then flick up and forward to let go.', 'flick-up', 'vine'],
   ['w5.spider', '', 'guide', 'info', T.spider, 'Spiders! These ones are soft.', null, null, 'spider'],
-  ['w5.seamstress', '', 'guide', 'info', T.seamstress, 'The Seamstress. She sews whoever she sees.', null, null, 'seamstress'],
   ['w5.step', '', 'guide', 'help', W5_STEP_HELP, 'Keep sliding forward as you flick up.', null, 'flick-up', 'step'],
 ];
 
@@ -138,8 +136,8 @@ const TEACH_ROWS: DotLineRow[] = [
 export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   // (the soft rule's first line: about the ground, said even to a phone that has slid before; its seat's line is help, always said)
   'w5.soft',
-  'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.sheet', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
-  'w5.seamstress', 'hint.5-2.rules', 'hint.5-2.doze', 'hint.5-4.chain',
+  'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
+  'hint.5-2.rules', 'hint.5-2.doze', 'hint.5-4.chain',
 ]);
 
 const HINT_ROWS: DotLineRow[] = Object.entries(W5_HINTS).map(([id, h]) => {

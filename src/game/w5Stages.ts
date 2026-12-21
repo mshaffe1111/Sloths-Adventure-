@@ -1262,7 +1262,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
       const x0 = x;
       if (!sheets.length) {
         fresh('sheet', 300);
-        hint(x - 300, { stage: '5-5', kind: 'move', old: W5_TEACH.sheet, text: null });
+        hint(x - 300, { stage: '5-5', kind: 'move', old: 'Lovely silk. Don\'t stop to look at it. It takes it as a compliment. Slide right on past', text: null });
       }
       run(R.r(200, 260));
       const s0 = x;
