@@ -280,6 +280,12 @@ interface Waiting {
    *  past where it first went up (GuideQueue.firstAt). A card a first-time hazard lesson cut keeps its comeback (ENG-QUEUE ruling 1:
    *  queueBeats.test 1) */
   cutBack?: boolean;
+  /** ENG-47FIX job 4: a wayside card (ruling 2's) the level's own line cut after it was on screen (ownCutIn), coming back: his x where that
+   *  showing landed. LATE.px past it, its moment has gone: dropped, never said again (4-7's way.4-7 came back 9,000 px on) */
+  nearX?: number;
+  /** ENG-47FIX item 3: a wayside card held back for the level's own line laid just ahead (TickEnv.laidWhole): its moment is kept until
+   *  that line is done */
+  heldFor?: true;
   /** (ruling 2) when it was queued; how long its window clock has stood still since (the goal card, or a camera moment hushing it); and
    *  his x at its first tick: its moment */
   t0?: number;
@@ -326,6 +332,9 @@ export interface TickEnv {
    * heart's lesson once he is back to full health): a waiting line for it is dropped unsaid, with its next step (QA 2026-10-29, 2-2)
    */
   stale?(l: GuideLine): boolean;
+  /** (ENG-47FIX job 2) a line WAITING whose moment is too near its end to start whole now (the goal's lesson with him inside its floor,
+   *  lessons.ts goalTooNear): dropped unsaid. A card already up keeps its time */
+  late?(l: GuideLine): boolean;
   /**
    * not now: the line keeps waiting (its usual wait) but does not start. Inside a puzzle room only the room's own lines, the warnings,
    * the locked exit, a lesson and a new thing's first line are said: no chatter while he thinks (World 8 builder, 2026-10-29)
@@ -339,6 +348,13 @@ export interface TickEnv {
   /** ENG-DOTQ (the lead's rulings 12-19 12:52 and 1:09 PM): a line the level lays, not said yet, is due within repeatHoldPx of his walk
    *  ahead (Dot's flight + the blink floor; dotTips.ts laidSoon): a REPEAT does not start now (it would yield to that line at once, and blink) */
   laidSoon?(): boolean;
+  /** (ENG-47FIX item 3, the lead 3:38 PM) the level's own line is laid ahead within a WHOLE card's reach (Dot's flight + the card's
+   *  minimum at his speed; dotTips.ts laidSoon, wholeHoldPx): a wayside card does not start now (it would be cut before it is seen
+   *  whole); it waits, its moment held, until that line is done, then shows once */
+  laidWhole?(): boolean;
+  /** (ENG-47FIX item 3 guard, the lead 3:57 PM) he is within the goal lesson's ask distance of the door (lessons.ts goalNear): a held
+   *  wayside card never starts there (the stage's end is the goal's) */
+  nearGoal?(): boolean;
 }
 
 /**
@@ -354,6 +370,11 @@ export const LATE = { ms: 8000, px: 600 } as const;
  * by that line inside its floor: a blink. Derived from the two, so it moves with either.
  */
 export const repeatHoldPx = (speed: number): number => (Math.abs(speed) * (GUIDE.flyMs + GUIDE.blinkMs)) / 1000;
+/** (ENG-47FIX item 3) how far ahead (world px, at `speed` px/s) the level's own line holds a wayside card from starting: Dot's flight and
+ *  the card's minimum, so the card is seen whole before that line comes in over it */
+export const wholeHoldPx = (speed: number): number => (Math.abs(speed) * (GUIDE.flyMs + GUIDE.minShowMs)) / 1000;
+/** a WAYSIDE card: a story aside the stage's data says at its spot (a `story:` line), not the level's own laid line, not a scene */
+export const waysideCard = (l: GuideLine): boolean => l.source === 'story' && l.key.startsWith('story:') && !l.laid && !l.scene && !isUrgent(l);
 /** (ENG-QUEUE2) how much longer than its wait a first-time line about a thing still ahead of him may wait (tick): its place is known
  *  (GuideLine.pastX) and it goes the moment the thing is behind him; this bounds it where the stage does not travel sideways */
 export const THING_AHEAD_MS = 60000;
@@ -493,7 +514,7 @@ export class GuideQueue {
   pending(now: number, env?: TickEnv): number {
     let n = 0;
     for (const w of this.waiting) {
-      if (heldBack(w.line, env) || env?.hush?.(w.line) || (!isUrgent(w.line) && !w.back && env?.stale?.(w.line))) continue;
+      if (heldBack(w.line, env) || env?.hush?.(w.line) || (!isUrgent(w.line) && !w.back && env?.stale?.(w.line)) || env?.late?.(w.line)) continue;
       const timed = !w.line.move || w.line.thing || ((w.line.soon || w.line.mech) && w.line.mech !== w.line.move && (w.base === undefined || w.base < 0));
       if (timed ? now <= w.until : !(w.base !== undefined && w.base >= 0 && env && env.moveCount(w.line.move!) > w.base)) n++;
     }
@@ -615,20 +636,30 @@ export class GuideQueue {
     const l = cur.line;
     // (the tap's lesson rode on the card cut: the next card that waits to be read carries it)
     if (cur.hint) this.tapHint = true;
+    // (ENG-47FIX job 4: a WAYSIDE card (ruling 2's: laid, or a story aside) SAID (on screen, if only a moment: one cut before Dot landed
+    //  with it comes next, as it was) and cut by the level's own line comes back only near its moment (Waiting.nearX: where that showing
+    //  landed): LATE.px past it, it is dropped, never said again. 4-7 on the page: way.4-7 up at x 25,164, cut at 25,606 by the warm-air
+    //  teach, came back at 34,526 on the next climb. A card a first-time hazard lesson cuts keeps its comeback in full (ENG-QUEUE ruling
+    //  1: push); a card about a thing with a place (GuideLine.pastX: the fern clue) goes when the thing is behind him, as it did (behind);
+    //  on a climb x stands still)
+    // (the lead 4:23 PM: only a card that has had its FULL read time on screen may be dropped so; cut half-read, it comes back once,
+    //  whole, at the next quiet moment wherever he is)
+    const readWhole = now - (cur.landedAt ?? cur.startedAt) >= readMs(l.text);
+    const wayBack = lateWindowed(l) && l.pastX === undefined && readWhole && env.px !== undefined ? { nearX: cur.landedX ?? env.px } : {};
     if (unseen || (early && !this.shownMin.has(l.key))) {
       // (never on screen: not heard, not said; it is next after the level's line, as it was)
       // (ENG-DOTQ: nor a card cut before it has EVER had its minimum time (a first showing, or one coming back to be finished: wantLines job
       //  6's move tip): not heard (DOT-1); it comes once more, right after. A card already seen its minimum is not brought back)
       const h = this.heard.get(norm(l.text));
       if (h) h.n = Math.max(0, h.n - 1);
-      this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? -1 : undefined });
+      this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? -1 : undefined, ...(unseen ? {} : wayBack) });
     } else if (firstTime(l) && !this.again.has(l.key)) {
       this.again.add(l.key);
-      this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? cur.base : undefined, again: true });
+      this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? cur.base : undefined, again: true, ...wayBack });
     } else if (this.storyBack(l, now - cur.startedAt)) {
       // (ENG-MUST (3), the lead 12-15 6:07 PM: a story card cut before its whole reading time is said again in full, once, after the
       //  level's line: 4-2's wayside card cut at 1.5 s of its 14 s was lost)
-      this.waiting.push({ line: l, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(l)), seq: -++this.seq, back: true });
+      this.waiting.push({ line: l, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(l)), seq: -++this.seq, back: true, ...wayBack });
     }
     this.cur = null;
     this.clearCur = false;
@@ -708,7 +739,13 @@ export class GuideQueue {
       const floor = this.readFloor(cur);
       const heard = (cur.line.scene && up >= readMs(cur.line.text) * GUIDE.sceneHeard) || (lessonCut && up >= floor) || (this.calm && up >= floor && !cur.line.move);
       // (on the phone it waits longer: the cards ahead of it stay till tapped, up to 3x their reading time, and it is being finished)
-      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}), ...(isUrgent(line) ? { cutBack: true } : {}) });
+      // (ENG-47FIX: a WAYSIDE card with no place of its own, on screen and cut by anything but a first-time hazard lesson (ENG-QUEUE
+      //  ruling 1 keeps that comeback), comes back only near where that showing landed (Waiting.nearX): 4-7's way.4-7, up 4.2 s, cut by
+      //  the climb lesson at x 31,576, came again at 34,526: the lead's 3:38 ruling, whole and exactly once)
+      //  (the lead 4:23 PM: only once it has had its FULL read time on screen; cut half-read (way.4-7 up 4.2 s of its 7.5 s), it comes
+      //  back once, whole, wherever he is)
+      const wayNear = waysideCard(cur.line) && cur.line.pastX === undefined && cur.onScreen && !line.hazard && now - (cur.landedAt ?? cur.startedAt) >= readMs(cur.line.text) && this.lastEnv?.px !== undefined ? { nearX: cur.landedX ?? this.lastEnv.px } : {};
+      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}), ...(isUrgent(line) ? { cutBack: true } : {}), ...wayNear });
       this.cur = null;
       this.begin(line, now, 0);
       if (forward) this.starts.pop();
@@ -840,7 +877,13 @@ export class GuideQueue {
       // (ENG-QUEUE ruling 2: a laid line or an aside past its moment, LATE.ms or LATE.px, is dropped unsaid. Its clock stands still while
       //  nothing may start (the stage-start goal card) or a moment the camera shows hushes it: it is said a breath after that moment)
       if (w.t0 !== undefined && !w.back && lateWindowed(w.line)) {
-        if (env.hold || env.hush?.(w.line)) w.paused = (w.paused ?? 0) + dt;
+        // (ENG-47FIX item 3: a wayside card held for the level's own line (laid just ahead, or up now) keeps its moment: its clock stands
+        //  still and its place moves with him, so it shows once, whole, after that line)
+        //  (only a card the line laid ahead held back: one queued behind a level line already up is ruling 2's, dropped past its moment)
+        if (waysideCard(w.line) && env.laidWhole?.()) w.heldFor = true;
+        const forOwn = !!w.heldFor && (!!env.laidWhole?.() || (!!this.cur && ownLine(this.cur.line)));
+        if (forOwn && env.px !== undefined) w.at = env.px;
+        if (env.hold || env.hush?.(w.line) || forOwn) w.paused = (w.paused ?? 0) + dt;
         if (w.at === undefined && env.px !== undefined) w.at = env.px;
         if (now - w.t0 - (w.paused ?? 0) > LATE.ms || (w.at !== undefined && env.px !== undefined && Math.abs(env.px - w.at) > LATE.px)) return false;
       }
@@ -851,8 +894,11 @@ export class GuideQueue {
         const at = this.firstAt.get(w.line.key);
         if (at !== undefined && Math.abs(env.px - at) > LATE.px) return false;
       }
+      if (w.nearX !== undefined && env.px !== undefined && Math.abs(env.px - w.nearX) > LATE.px) return false;
+      if (w.heldFor && env.nearGoal?.()) return false;
       // (a tip whose thing he has done already is not said, nor anything after it)
       if (!isUrgent(w.line) && !w.back && env.stale?.(w.line)) return false;
+      if (env.late?.(w.line)) return false;
       // (calm) words said often enough this stage, or a move tip whose move he has done since it was said, are not said again
       // (calm) the same warning again and again as the eagle passes is nagging: at most repeatWarn times a stage
       if (this.calm && w.line.kind === 'danger' && (this.heard.get(norm(w.line.text))?.n ?? 0) >= this.repeatWarn) return false;
@@ -1055,6 +1101,10 @@ export class GuideQueue {
     // (ENG-DOTQ: a repeat, a general line said before, does not start with the level's own line due a blink away ahead: it would be cut
     //  at once. It waits and comes after that line)
     if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;
+    // (ENG-47FIX item 3: nor a wayside card with the level's own line laid within a whole card's reach ahead: it waits for that line)
+    if (waysideCard(b.line) && !b.back && env.laidWhole?.()) return false;
+    // (and a wayside card held back so never starts within the goal lesson's ask distance of the door, the lead 3:57 PM)
+    if (b.heldFor && env.nearGoal?.()) return false;
     if (env.danger && !isUrgent(b.line) && !b.line.anyway) return false;
     // (the cards he asked for by tapping: only the breath, R-165.175; on the phone, a card a warning cut short too: it comes back to be
     // read in full, not 30 s later)

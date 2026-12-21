@@ -1,0 +1,53 @@
+  TAIL {"g":164.63,"bub":"","reachG":164.17}
+  TAIL {"g":164.77,"bub":"","reachG":164.17}
+  TAIL {"g":164.87,"bub":"","reachG":164.17}
+  TAIL {"g":165,"bub":"","reachG":164.17}
+  TAIL {"g":165.1,"bub":"","reachG":164.17}
+  TAIL {"g":165.2,"bub":"","reachG":164.17}
+  TAIL {"g":165.33,"bub":"","reachG":164.17}
+  TAIL {"g":165.43,"bub":"","reachG":164.17}
+  TAIL {"g":165.57,"bub":"","reachG":164.17}
+  TAIL {"g":165.67,"bub":"","reachG":164.17}
+  TAIL {"g":165.8,"bub":"","reachG":164.17}
+  TAIL {"g":165.9,"bub":"","reachG":164.17}
+  TAIL {"g":166,"bub":"","reachG":164.17}
+  TAIL {"g":166.13,"bub":"","reachG":164.17}
+  TAIL {"g":166.23,"bub":"","reachG":164.17}
+  TAIL {"g":166.37,"bub":"","reachG":164.17}
+  TAIL {"g":166.47,"bub":"","reachG":164.17}
+  TAIL {"g":166.57,"bub":"","reachG":164.17}
+  TAIL {"g":166.73,"bub":"","reachG":164.17}
+  TAIL {"g":166.87,"bub":"","reachG":164.17}
+  TAIL {"g":166.97,"bub":"","reachG":164.17}
+  TAIL {"g":167.07,"bub":"","reachG":164.17}
+  TAIL {"g":167.17,"bub":"","reachG":164.17}
+  TAIL {"g":167.27,"bub":"","reachG":164.17}
+  TAIL {"g":167.4,"bub":"","reachG":164.17}
+  TAIL {"g":167.53,"bub":"","reachG":164.17}
+  TAIL {"g":167.67,"bub":"","reachG":164.17}
+  TAIL {"g":167.77,"bub":"","reachG":164.17}
+  TAIL {"g":167.9,"bub":"","reachG":164.17}
+  TAIL {"g":168,"bub":"","reachG":164.17}
+  TAIL {"g":168.1,"bub":"","reachG":164.17}
+  TAIL {"g":168.23,"bub":"","reachG":164.17}
+  TAIL {"g":168.33,"bub":"","reachG":164.17}
+  TAIL {"g":168.43,"bub":"","reachG":164.17}
+  TAIL {"g":168.57,"bub":"","reachG":164.17}
+  TAIL {"g":168.7,"bub":"","reachG":164.17}
+  TAIL {"g":168.77,"bub":"","reachG":164.17}
+  TAIL {"g":168.87,"bub":"","reachG":164.17}
+  TAIL {"g":168.97,"bub":"","reachG":164.17}
+  TAIL {"g":169.2,"bub":"","reachG":164.17}
+VICTORY {"timeSec":164,"stars":3,"score":12250,"g":168.73,"cheerAt":164.16666666665992,"exitHeld":2.63,"reachG":164.17,"cardText":"STAGE CLEARED! Stage 4-7 · Off the Edge Easy NEW MEDALS Flawless! TIME 2:44 SCORE 12,250 BEST New! PETALS 57/57 FOES 0 HITS 0 Meeca's trail: Soft Landing Moss at the bottom of the long drop, thick as "}
+{"stage":"4-7","bot":"kid","setting":"easy","orient":"sideways","wall":189,"end":"shrine","g":164.6,"x":49407,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Easy NEW MEDALS Flawless! TIME 2:44 SCORE 12,250 BEST New! PETALS 57/57 FOES 0 HITS 0 Meeca's trail: Soft Landing Moss a"}
+  SAID 3.1s x724: DotFlick up to hop up or over.Skip tips
+  SAID 7.2s x2223: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 8.9s x2677: Dot+1On wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 25.2s x9240: DotFlick up into the trunk to grab it.
+  SAID 32.8s x11885: DotA flag! Fall, and you start again here.
+  SAID 36.1s x13062: DotJump at the edge for the high road!
+  SAID 57.5s x20035: DotA shadow means a rock. Jump it!
+  SAID 70.8s x24861: Dot turns her bare patch away so it won't show. It shows.
+  SAID 73.6s x25643: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 160.7s x48726: DotReach the shrine to finish the stage.
+EXIT 0

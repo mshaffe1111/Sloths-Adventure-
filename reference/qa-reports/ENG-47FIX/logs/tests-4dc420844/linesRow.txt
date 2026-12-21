@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: a taut line is a required rope with the line look, a hanging line a swing liana with line; a short line is refused
+ok 1 - a taut line is a required rope with the line look, a hanging line a swing liana with line; a short line is refused
+  ---
+  duration_ms: 10.846416
+  type: 'test'
+  ...
+# Subtest: normal: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
+ok 2 - normal: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
+  ---
+  duration_ms: 24.589013
+  type: 'test'
+  ...
+# Subtest: normal: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
+ok 3 - normal: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
+  ---
+  duration_ms: 12.907221
+  type: 'test'
+  ...
+# Subtest: normal: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
+ok 4 - normal: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
+  ---
+  duration_ms: 37.600532
+  type: 'test'
+  ...
+# Subtest: easy: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
+ok 5 - easy: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
+  ---
+  duration_ms: 3.022397
+  type: 'test'
+  ...
+# Subtest: easy: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
+ok 6 - easy: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
+  ---
+  duration_ms: 2.897226
+  type: 'test'
+  ...
+# Subtest: easy: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
+ok 7 - easy: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
+  ---
+  duration_ms: 27.497402
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1573.988192
+EXIT 0

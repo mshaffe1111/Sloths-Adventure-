@@ -263,7 +263,7 @@ import { drawLianaMoss, drawMossCover, drawPerchedEagle, drawSnag, mossHeight } 
 import { drawEagleRoost } from './w19Art.ts';
 import { shakeOffset } from './screenShake.ts';
 import { POWER_UP_SECS } from './powerUps.ts';
-import { climbReach, climbSpeedOf, rustleGap, wayDownTrunk } from './vinePair.ts';
+import { climbReach, climbSpeedOf, floorTopTrunk, rustleGap } from './vinePair.ts';
 import { FeelRoom } from './feelPair.ts';
 import { drawTrunkTop, throughFloor, trunkTopBox } from './w3CapsArt.ts';
 import { clusterAbove, floorUnder, handsSpan, handsSpeed, handsX, keepHands, pushClusters, stepHands, type Hands, type VineCluster } from './vineField.ts';
@@ -1251,11 +1251,12 @@ export class GameEngine {
   private linesWait = 0;
   private linesTap = false;
   private linesDone = false;
-  /** the trunks whose top is a floor (vinePair.ts wayDownTrunk): each keeps a light at its top in the dark (R-165.662) */
+  /** the trunks whose top is a floor (vinePair.ts floorTopTrunk): each keeps a light at its top in the dark (R-165.662) */
   private wayDownTops?: Vine[];
-  /** the stage's trunks whose top is a floor (vinePair.ts wayDownTrunk), found once a stage: the dark's light, a down tower's trunk tops */
+  /** the stage's trunks whose top is a floor (vinePair.ts floorTopTrunk), found once a stage: the dark's light, a down tower's trunk tops
+   *  (Dot's climb-down lesson asks more of a trunk: vinePair.ts wayDownTrunk, lessons.ts) */
   private wayDownTrunks(): Vine[] {
-    return (this.wayDownTops ??= this.vines.filter((q) => wayDownTrunk(q, this.platforms)));
+    return (this.wayDownTops ??= this.vines.filter((q) => floorTopTrunk(q, this.platforms)));
   }
   /** which way this stage travels (stageModes.ts, from config.travel): the exit wall, which flag is further on, the progress bar */
   private mode: TravelMode = MODES.right;
@@ -8306,7 +8307,9 @@ export class GameEngine {
   /** look for the first of something new ahead of the hero a few times a second; when one is there, stop and let the app explain it */
   private lessonTick() {
     // (Meeca's stage has no Dot and no lesson cards: her own thoughts teach it, meecaPlay.ts)
-    if (this.isGameOver || this.mc) return;
+    // (nor once he is at the shrine: the stage is won, and a lesson there stays up through the cheer and the exit's moment. ENG-47FIX
+    //  job 2: 4-7's goal line and climb-down line were up at the shrine and in the sail)
+    if (this.isGameOver || this.mc || this.exitTotemReached) return;
     if ((this.lessonFrame = (this.lessonFrame + 1) % 6) !== 0) return;
     // a find picked up a moment ago: its reader opens as soon as stopping is safe (before any lesson), and a lesson leaves it a breather
     if (this.findsWaiting.length) {
@@ -8363,6 +8366,7 @@ export class GameEngine {
         maxHp: p.maxHp,
         rooms: this.kit?.roomSpans,
         ownTeach: this.cast?.traps.length ? this.underTrap : undefined,
+        travel: this.mode.travel,
       },
       seen,
     );

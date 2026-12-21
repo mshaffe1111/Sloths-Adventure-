@@ -1,0 +1,39 @@
+  SHOT 1-top {"x":200,"y":1000,"g":0.2,"bub":""}
+  SHOT 2-rest-moss-line {"x":2293,"y":1120,"g":7.9,"bub":"DotOn wet moss you slide. You can still jump!Tap here when y"}
+  SHOT 4-lipB-leaf-over-catch {"x":8850,"y":2357,"g":21.9,"bub":""}
+  SHOT 4b-leaf-gap {"x":10831,"y":2666,"g":26.1,"bub":""}
+  SHOT 6-rest-pool-panel {"x":17090,"y":4000,"g":43.7,"bub":""}
+  SHOT 6b-leaf-fork {"x":18588,"y":4306,"g":47.6,"bub":""}
+  SHOT 7-rock-shadow {"x":21071,"y":5191,"g":54.4,"bub":"DotA shadow means a rock. Jump it!"}
+  SHOT 7-rocks-rest {"x":22158,"y":5490,"g":56.8,"bub":"Dot+1A shadow means a rock. Jump it!"}
+  SHOT 7-spray-lift {"x":26899,"y":6098,"g":69.3,"bub":"Dot+1Warm air off the falls! Open your leaf and ride it up."}
+  SHOT 7b-climb {"x":31576,"y":6932,"g":79.4,"bub":"DotSlide your thumb up to climb."}
+  SHOT 7c-leaf-chain {"x":33680,"y":6045,"g":89.8,"bub":""}
+  SHOT 8-long-one-fall {"x":37909,"y":4048,"g":111.5,"bub":""}
+  SHOT 8-fork3 {"x":38585,"y":4284,"g":112.7,"bub":""}
+  SHOT 8-pipe {"x":40145,"y":5044,"g":116.5,"bub":""}
+  SHOT 9-lipF-catch {"x":48418,"y":5290,"g":140.9,"bub":"DotSlide your thumb down to climb down."}
+  SHOT 9-lipF-climb {"x":48726,"y":5305,"g":141.6,"bub":""}
+  SHOT 9-shrine-edge {"x":49170,"y":4680,"g":146,"bub":"DotReach the shrine to finish the stage."}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+VICTORY {"timeSec":147,"stars":3,"score":12700,"g":151.27,"cheerAt":146.69999999999425,"exitHeld":2.63,"reachG":146.7,"cardText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:27 SCORE 12,700 BEST New! PETALS 57/57 HITS TAKEN 0 FOES 0 Meeca's trail: Soft Landing "}
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":174,"end":"shrine","g":146.7,"x":49354,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:27 SCORE 12,700 BEST New! PETALS 57/57 HITS TAK","missedShots":["5-fork-roads-line","8b-three-rocks"]}
+  SAID 3.5s x669: DotFlick up to hop up or over.Skip tips
+  SAID 7.2s x2115: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 31.7s x13071: DotJump at the edge for the high road!
+  SAID 52.3s x20137: DotA shadow means a rock. Jump it!
+  SAID 56.8s x22158: Dot+1A shadow means a rock. Jump it!
+  SAID 58.6s x22665: DotA flag! Fall, and you start again here.
+  SAID 63.9s x24861: Dot+1A flag! Fall, and you start again here.
+  SAID 65s x25146: Dot turns her bare patch away so it won't show. It shows.
+  SAID 66.6s x25606: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 67.2s x25754: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID 79.4s x31576: DotSlide your thumb up to climb.
+  SAID 80.2s x31576: Dot+1Slide your thumb up to climb.
+  SAID 94.9s x34526: Dot turns her bare patch away so it won't show. It shows.
+  SAID 135.5s x45795: DotSlide your thumb down to climb down.
+  SAID 146s x49170: DotReach the shrine to finish the stage.
+EXIT 0
