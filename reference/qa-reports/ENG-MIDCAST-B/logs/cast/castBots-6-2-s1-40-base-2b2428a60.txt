@@ -1,0 +1,13 @@
+castBots 6-2, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 156.3 s (min 136.2); hits 122 lives 6 (watcher 13, foe:frog 103, foe:tayra 4, foe:caiman 2, water 6); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 0; time median 148.7 s (min 131.3); hits 66 lives 7 (foe:frog 55, water 7, foe:tayra 2, watcher 9); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 39/40; under the floor 0; time median 151.2 s (min 132.2); hits 79 lives 8 (watcher 9, foe:frog 67, foe:caiman 2, water 8, foe:tayra 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 37)
+        rescued at: x 27547 (the same death 3 times) 1
+adult  easy   PASS 40/40; under the floor 0; time median 146.5 s (min 130); hits 47 lives 3 (foe:frog 40, water 3, foe:caiman 1, watcher 6); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 40/40; under the floor 0; time median 488.4 s (min 396.3); hits 126 lives 113 (watcher 76, water 111, foe:frog 46, foe:caiman 4, foe:tayra 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 40/40; under the floor 0; time median 320.4 s (min 265.1); hits 78 lives 145 (watcher 40, water 145, foe:frog 33, foe:caiman 3, foe:tayra 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 233.8 s (min 183.6); hits 62 lives 100 (water 100, foe:frog 43, watcher 17, foe:caiman 1, foe:tayra 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 195.8 s (min 169.8); hits 36 lives 65 (water 65, foe:frog 25, foe:caiman 2, watcher 9); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 200.2 s (min 161.6); hits 60 lives 97 (water 97, watcher 11, foe:frog 47, foe:caiman 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (199 s, tree 2b2428a60, base and head side by side)

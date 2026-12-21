@@ -1,7 +1,7 @@
 # ENG-MIDCAST-B: castBots for ENG-MIDPLAY-B's head, from the far end of ENG-MIDPLAY's 45-stage list (REPORT)
 
-**STATE (2:53 PM ET): running. 5 stages done (7-8 7-6 7-2 6-10 6-8), all IDENTICAL by rows. 6-7 running, 6-3 queued. Lists not met yet.**
-**NEXT STEP:** keep going backwards down the list (6-3, 6-2, 6-1, 5-10 ...), naming each stage to ENG-MIDPLAY-B before it starts.
+**STATE (3:11 PM ET): running. 10 stages done (7-8 7-6 7-2 6-10 6-8 6-7 6-3 6-2 6-1 5-10), all IDENTICAL by rows. 5-8 running. Lists not met yet.**
+**NEXT STEP:** keep going backwards down the list (5-8, 5-7, 5-6, 5-5 ...), naming each stage to ENG-MIDPLAY-B before it starts.
 
 Base tree 2b2428a60, head tree 16d9d4f9d (t-eng-midplay-b, ruling B: the danger watch back on the base's read). Branch t-eng-midcast-b
 from 16d9d4f9d: logs and this report only, no code.
@@ -23,6 +23,12 @@ from 16d9d4f9d: logs and this report only, no code.
 | 7-2 | IDENTICAL | every bot, setting, seed (text logs identical too) |
 | 6-10 | IDENTICAL by rows | the text logs differ only in the order of the hit-cause list (child N, middle N) |
 | 6-8 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 6-7 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 6-3 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 6-2 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 6-1 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 5-10 | IDENTICAL | every bot, setting, seed (text logs identical too) |
 
 ## Found, not mine
-- 6-10: every run is 7-24 s, "under the floor 40" for every tier, on base and head alike.
+- 6-10: every tier "under the floor 40" (medians 7.1-23.5 s), on base and head alike (base line: kid normal PASS 40/40; under the floor 40; time median 7.1 s).
+- 5-10: every tier under the floor on 34-40 of 40 (medians 7.1-33.6 s), on base and head alike (base line: expert normal PASS 34/40; under the floor 34; time median 8.8 s).

@@ -1,0 +1,15 @@
+castBots 5-10, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 40; time median 8.4 s (min 7); hits 47 lives 0 (foe:spider 34, hazard:thing 9, other 4); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 40; time median 7.1 s (min 6.9); hits 35 lives 0 (foe:spider 29, hazard:thing 4, other 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 40; time median 8.4 s (min 6.9); hits 45 lives 0 (other 15, hazard:thing 12, foe:spider 18); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 40; time median 7.1 s (min 6.9); hits 36 lives 0 (hazard:thing 8, foe:spider 24, other 4); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 40/40; under the floor 39; time median 33.6 s (min 16.2); hits 493 lives 75 (foe:spider 510, other 37, hazard:thing 21); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 40/40; under the floor 40; time median 14.7 s (min 8); hits 114 lives 4 (foe:spider 93, hazard:thing 11, other 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 40; time median 9.9 s (min 7.4); hits 48 lives 0 (foe:spider 26, other 13, hazard:thing 9); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 39/40; under the floor 39; time median 9.8 s (min 7.2); hits 42 lives 0 (foe:spider 20, other 11, hazard:thing 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 11)
+        rescued at: x 1640 (on a vine at 1640,382 with no way on) 1
+expert normal PASS 34/40; under the floor 34; time median 8.8 s (min 7.3); hits 55 lives 1 (foe:spider 29, hazard:thing 13, other 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 6: shrine rescued x1  (seeds 7,21,6,10,22,38)
+        rescued at: x 1640 (a drop of 195 px ahead, the way on is 195 px down) 3; x 1640 (the way on is 195 px down) 1; x 1640 (on a vine at 1640,382 with no way on) 1; x 1640 (on a vine at 1640,393 with no way on) 1
+EXIT 0 (15 s, tree 2b2428a60, base and head side by side)
