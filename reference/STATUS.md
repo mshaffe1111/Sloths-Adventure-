@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 9:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 9:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -31,19 +31,21 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - World 4 (12-11): the lead's mix `reference/design/v2/w4-mix.md`; Matt's page https://claude.ai/artifact/PmoQwr4ok6Znrrs6BwE8WV.
 
 ## Live
+- 0.10.16 (4-8 Her Cliff, Floor by Floor): PR #93 MERGED by Matt 8:22 PM 12-20 (main c5c433d56). APK v0.10.16-61 on Releases (CHECKED).
+  SITE LIVE (CHECKED 9:46 PM via the API): publish 50707050720 attempt 1 failed on a runner apt 403, the lead re-ran the failed jobs,
+  attempt 2 success; gh-pages ec84c5f49 'Publish c5c433d'; pages build 50716210619 success (twin cancelled); live script
+  assets/index-B1fApPWb.js holds '0.10.16'. EnK5 not yet rebuilt from main (tomorrow, step 1).
 - 0.10.15 (4-5 Together + 4-6 Mid-Dive): PR #92 MERGED by Matt 8:30 PM 12-19 (main da950469e, a merge commit, tree = 15964ab45).
   APK v0.10.15-60 on Releases (CHECKED; the first APK run 50565201513 failed on a Maven Central 429, its failed job re-run, attempt 2
   success): https://github.com/mshaffe1111/Sloths-Adventure-/releases. SITE LIVE (CHECKED 10:12 PM via the API; the live host is blocked
   from here): publish 50565201381 success 10:09 PM; gh-pages 210fe2c90 'Publish da95046'; pages build 50574021849 success (twin
   cancelled, as before); the published main script assets/index-DDco-Chj.js holds '0.10.15' and What's New 'Nets, knots and her wind'.
-- World 3: 9 of 9 live. World 4: 6 of 9 live (4-1 0.10.12, 4-2 0.10.13, 4-3 + 4-4 0.10.14, 4-5 + 4-6 0.10.15).
+- World 3: 9 of 9 live. World 4: 7 of 9 live (4-1 0.10.12, 4-2 0.10.13, 4-3 + 4-4 0.10.14, 4-5 + 4-6 0.10.15, 4-8 0.10.16).
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.16 FREEZE 2 311950c38 (republished ~4:03 PM,
   version 1797800582-5f59; the lead played 4-8 upright to the shrine 139.2 s, 0 hits, and 4-5's tear line at 2.2 s, both CHECKED).
 
 ## Lanes (closed 12-20 at 10 PM, Matt 9:43 PM: "Lets stop at 10pm... Start winding down"; lane looks deleted 9:44)
-- REL-48 session_01FhBbYKvCmKYgQhbm8kEEFt: 0.10.16 merged (PR #93, 8:22 PM, main c5c433d56); APK v0.10.16-61 on Releases (CHECKED);
-  SITE NOT LIVE: publish 50707050720 failed at rolled (10) on a runner apt 403 (packages.microsoft.com), not the game; the lead re-ran
-  the failed jobs 9:38 PM (attempt 2). REL-48 reports by 9:58 PM, then stops; archive it after.
+- REL-48 ARCHIVED 9:47 PM ($90.75 whole session): 0.10.16 shipped, site live (CHECKED).
 - Every other lane is ARCHIVED (MIDPLAY, MIDCAST, DRAW59, SOILSEAM, AIRFAST2, W5-SCOUT, W5-PITCH-1/2/3).
 - Accepted for 0.10.17: 4-7 edbc43824 + FALLFRAME 903a777ac, 47FIX 4dc420844, PERF47 b9b8e3103, WAITHELP ef5b7fc68, W4MID 2ea813937,
   SOILSEAM 7bc5507ad (t-eng-soilseam ef891f607), DRAW59 f984986d1 (t-eng-draw59 78013142f); MIDPLAY decb7bceb ONLY after ruling B's
@@ -52,8 +54,8 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
   OPEN: 1-1 Easy load 1.28x (line 1.25): ENG-LOADFAST first; darkBots.test and the CI shard not run. Then DIRECT-49B.
 
 ## Next, in order (Mon 12-21)
-1. 0.10.16's site: if attempt 2 is green, check the pages build and the live title (0.10.16), rebuild EnK5 from main, tell Matt. If it
-   403s again: a small CI fix PR from main for the browser install step (needs Matt's "push").
+1. Rebuild Matt's test link EnK5 from main c5c433d56 (0.10.16 is live). Note: the runner's apt 403 on packages.microsoft.com may return
+   on any CI run; if it does twice, a small CI fix PR for the browser install step (needs Matt's "push").
 2. ENG-MIDPLAY ruling B (engine, high): put base's read (px + pw / 2) back in dotGuideWatch's inDanger only, with its toy; castBots 5-9
    and 6-5 must show base again; then castBots on the 45 stages neither lane ran (MIDPLAY REPORT's list), from t-eng-midplay 91fe812a6.
    Then a design job for the danger watch's reach (lean ahead on purpose, or a smaller reach behind).
@@ -183,3 +185,4 @@ said; old 4-9 mist band hard ends; the knot stall near x7400.
 - 9:42 PM: MATT on what sitting costs: "Held until he wiggles" (the lead's pick): the existing CHAIR wiggle, never a heart, Easy stands on its own after 2 s; in 5-9 a sit is a miss. w5-plan.md ruling 2 updated. World 5 design is DECIDED; next is piece briefs (engine line), tomorrow.
 
 - 9:43 PM: WIND-DOWN (Matt 9:43 PM: stop at 10). Lane looks deleted. Lanes and Next rewritten for Mon 12-21. Only REL-48 runs (watching attempt 2 until 9:58).
+- 9:46 PM: 0.10.16 SITE LIVE (CHECKED: attempt 2 green, gh-pages ec84c5f49, pages build 50716210619, live script holds 0.10.16). REL-48 ARCHIVED ($90.75). No lane runs. Closed for the night.
