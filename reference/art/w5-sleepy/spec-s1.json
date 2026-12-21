@@ -1,0 +1,242 @@
+{
+ "items": [
+  {
+   "name": "droop_3",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows a cartoon sloth. Draw the same sloth, the same face and eyes, the same fur colours, the same bandage wrist wraps, the same brown leather satchel on its strap at the same hip, the same thin dark outline and soft painted cartoon style, the whole body in the picture, three-quarter side view facing RIGHT, on the same flat plain grey background, with no ground and no shadow. Keep the same standing pose exactly: the same arms, legs, body, satchel and strap, unchanged. Change only his face and head: his eyelids droop heavily, almost shut, only a thin sliver of eye showing under each lid, a drowsy sleepy look, and his head tipped a little forward and down. Very sleepy.",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face, different eyes, missing satchel, satchel on the other side, ground, floor, shadow, scenery, chair, armchair, sofa, cushion, blanket, photo, 3d render, text, watermark, blurry, facing left",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.5
+    },
+    {
+     "seed": 2,
+     "lora": 0.5
+    },
+    {
+     "seed": 3,
+     "lora": 0.3
+    }
+   ]
+  },
+  {
+   "name": "nod",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    418,
+    478,
+    545,
+    688
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows a cartoon sloth. Draw the same sloth, the same face and eyes, the same fur colours, the same bandage wrist wraps, the same brown leather satchel on its strap at the same hip, the same thin dark outline and soft painted cartoon style, the whole body in the picture, three-quarter side view facing RIGHT, on the same flat plain grey background, with no ground and no shadow. The same standing pose and the same body, but he is nodding off to sleep: his head has dropped forward and down towards his chest, eyes fully shut, mouth a little open, shoulders slumped, arms hanging limp.",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face, different eyes, missing satchel, satchel on the other side, ground, floor, shadow, scenery, chair, armchair, sofa, cushion, blanket, photo, 3d render, text, watermark, blurry, facing left",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.5
+    },
+    {
+     "seed": 2,
+     "lora": 0.5
+    },
+    {
+     "seed": 3,
+     "lora": 0.3
+    }
+   ]
+  },
+  {
+   "name": "sit_1",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows a cartoon sloth. Draw the same sloth, the same face and eyes, the same fur colours, the same bandage wrist wraps, the same brown leather satchel on its strap at the same hip, the same thin dark outline and soft painted cartoon style, the whole body in the picture, three-quarter side view facing RIGHT, on the same flat plain grey background, with no ground and no shadow. New pose: sitting down, his bottom on the top of the box, his legs hanging down over its front edge with his feet dangling, his paws resting in his lap, slumped and cosy, heavy half-shut sleepy eyes, a small drowsy smile. He sits on the top front edge of a plain solid bright blue box (a flat pure blue block with no detail, no cushion, no texture).",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face, different eyes, missing satchel, satchel on the other side, ground, floor, shadow, scenery, chair, armchair, sofa, cushion, blanket, photo, 3d render, text, watermark, blurry, facing left",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.7
+    },
+    {
+     "seed": 2,
+     "lora": 0.7
+    },
+    {
+     "seed": 3,
+     "lora": 0.5
+    }
+   ]
+  },
+  {
+   "name": "sitsilk_1",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows a cartoon sloth. Draw the same sloth, the same face and eyes, the same fur colours, the same bandage wrist wraps, the same brown leather satchel on its strap at the same hip, the same thin dark outline and soft painted cartoon style, the whole body in the picture, three-quarter side view facing RIGHT, on the same flat plain grey background, with no ground and no shadow. New pose: sitting down, his bottom on the top of the box, his legs hanging down over its front edge, slumped, heavy half-shut sleepy eyes. He sits on the top front edge of a plain solid bright blue box (a flat pure blue block with no detail, no cushion, no texture). Thin pale white spider-silk threads are wrapped loosely round and round his body, his arms, his legs and the blue box, like loose shiny strands of a cocoon, his face left clear.",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face, different eyes, missing satchel, satchel on the other side, ground, floor, shadow, scenery, chair, armchair, sofa, cushion, blanket, photo, 3d render, text, watermark, blurry, facing left",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.7
+    },
+    {
+     "seed": 2,
+     "lora": 0.7
+    },
+    {
+     "seed": 3,
+     "lora": 0.5
+    }
+   ]
+  },
+  {
+   "name": "wiggle_l_0",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows a cartoon sloth. Draw the same sloth, the same face and eyes, the same fur colours, the same bandage wrist wraps, the same brown leather satchel on its strap at the same hip, the same thin dark outline and soft painted cartoon style, the whole body in the picture, three-quarter side view facing RIGHT, on the same flat plain grey background, with no ground and no shadow. New pose: sitting on the box and wrapped in the silk, struggling to get free: his whole body leaning hard backwards to the LEFT, away from the way he faces, pulling against the threads, eyes wide open, teeth gritted, a determined effortful face, the threads stretched taut. He sits on the top front edge of a plain solid bright blue box (a flat pure blue block with no detail, no cushion, no texture). Thin pale white spider-silk threads are wrapped loosely round and round his body, his arms, his legs and the blue box, like loose shiny strands of a cocoon, his face left clear.",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face, different eyes, missing satchel, satchel on the other side, ground, floor, shadow, scenery, chair, armchair, sofa, cushion, blanket, photo, 3d render, text, watermark, blurry, facing left",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.7
+    },
+    {
+     "seed": 2,
+     "lora": 0.7
+    },
+    {
+     "seed": 3,
+     "lora": 0.5
+    }
+   ]
+  },
+  {
+   "name": "wiggle_r_0",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows a cartoon sloth. Draw the same sloth, the same face and eyes, the same fur colours, the same bandage wrist wraps, the same brown leather satchel on its strap at the same hip, the same thin dark outline and soft painted cartoon style, the whole body in the picture, three-quarter side view facing RIGHT, on the same flat plain grey background, with no ground and no shadow. New pose: sitting on the box and wrapped in the silk, struggling to get free: his whole body leaning hard forwards to the RIGHT, the way he faces, both arms straining forward, eyes wide open, teeth gritted, a determined effortful face, the threads stretched taut. He sits on the top front edge of a plain solid bright blue box (a flat pure blue block with no detail, no cushion, no texture). Thin pale white spider-silk threads are wrapped loosely round and round his body, his arms, his legs and the blue box, like loose shiny strands of a cocoon, his face left clear.",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face, different eyes, missing satchel, satchel on the other side, ground, floor, shadow, scenery, chair, armchair, sofa, cushion, blanket, photo, 3d render, text, watermark, blurry, facing left",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.7
+    },
+    {
+     "seed": 2,
+     "lora": 0.7
+    },
+    {
+     "seed": 3,
+     "lora": 0.5
+    }
+   ]
+  },
+  {
+   "name": "pop_0",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows a cartoon sloth. Draw the same sloth, the same face and eyes, the same fur colours, the same bandage wrist wraps, the same brown leather satchel on its strap at the same hip, the same thin dark outline and soft painted cartoon style, the whole body in the picture, three-quarter side view facing RIGHT, on the same flat plain grey background, with no ground and no shadow. New pose: bursting up and forward out of his seat into the air, springing off the top of a plain solid bright blue box below him, his legs kicking free, both arms flung up, broken pale white silk threads snapping and flying off him, eyes open, a big happy relieved grin.",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face, different eyes, missing satchel, satchel on the other side, ground, floor, shadow, scenery, chair, armchair, sofa, cushion, blanket, photo, 3d render, text, watermark, blurry, facing left",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.7
+    },
+    {
+     "seed": 2,
+     "lora": 0.7
+    },
+    {
+     "seed": 3,
+     "lora": 0.5
+    }
+   ]
+  }
+ ]
+}

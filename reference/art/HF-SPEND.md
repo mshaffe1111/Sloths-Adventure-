@@ -278,3 +278,11 @@ Decided by the lead (2:05 PM ET): the parked 12-12 take hf41/cut/gorge-face-b.we
 both edges (cuts down the dark cracks, never a fade). This replaces Next item 5's planned HF run for the moss rock's second take.
 No sandbox, no job: $0. File: hf41/cut/gorge-face-b2.webp (README.md there). Balance unchanged: ~$52.66 (ESTIMATED).
 
+
+## 2026-12-21 afternoon (World 5: Pokey's sleepy frames, ART-W5SLEEPY for ENG-W5A; brief briefs-1221/art-w5sleepy.txt @ bc806e32d)
+Decided by the lead (brief 12-21): 21 cells of Pokey sleepy (droop, droopwalk, nod, sit, sitsilk, wiggle, pop) to ART-SPEC.md (44094cb0e),
+Qwen-Image-Edit-2511 + the Pokey LoRA, edits FROM his own frames. Cap $9 for the job, $3.50 for step 1 (7 key poses x 3 takes, then
+WAIT for the lead). Balance before: ~$52.66 (ESTIMATED, the last line above); about $10 stays in reserve. Each row's cost is the full
+sandbox limit at the flavor's hourly price (the upper bound). Logged by ART-W5SLEEPY.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
