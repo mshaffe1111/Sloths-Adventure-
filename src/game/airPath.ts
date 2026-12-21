@@ -35,9 +35,14 @@ export interface AirWorld {
   /** the walls, lids and pieces by x (airWorld): a question about one strip of the stage looks only at what lies in it. Unset: every
    *  piece is looked at, the same answers */
   near?: { walls: Near<Platform>; lids: Near<Platform>; pieces: Near<Platform> };
+  /** the world's print (airWorld): one id for every world whose walls, lids, pieces (each one's place and size, in order), body and strip
+   *  are the same numbers. Unset: none (every flood is gathered and keyed whole, airFrom) */
+  id?: number;
 }
 
 const ROW = 16;
+/** the quick keys a FloodCache holds (each ~100 characters, and its long key's string shared with the flood's own entry) */
+export const AIR_ALIAS_KEEP = 4096;
 const NONE: readonly Platform[] = [];
 
 /**
@@ -109,9 +114,42 @@ export function wallIn(world: AirWorld, x0: number, x1: number, y0: number, y1: 
 }
 
 /** a world with its pieces by x (`pieces`: what airFrom is handed as its pieces; the same array, or it looks at all of them) */
-export function airWorld(world: Omit<AirWorld, 'near'>, pieces: readonly Platform[]): AirWorld {
-  return { ...world, near: { walls: new Near(world.walls), lids: new Near(world.lids), pieces: new Near(pieces) } };
+export function airWorld(world: Omit<AirWorld, 'near' | 'id'>, pieces: readonly Platform[]): AirWorld {
+  return { ...world, near: { walls: new Near(world.walls), lids: new Near(world.lids), pieces: new Near(pieces) }, id: worldId(airPrint(world, pieces)) };
 }
+
+/**
+ * ENG-LOADFAST: everything a flood reads of its world, as one string: his body, the strip, and every wall's, lid's and piece's place and
+ * size in order (numbers print exactly: the shortest form that reads back the same double). Two worlds with one print hand every flood the
+ * same walls, lids and tops (gather reads nothing else of them), so a take-off asked again in it is the same flood (airFrom's `quick`).
+ */
+export function airPrint(world: Omit<AirWorld, 'near' | 'id'>, pieces: readonly Platform[]): string {
+  let k = `${world.half},${world.height},${world.land},${world.lo},${world.hi}|`;
+  for (const c of world.walls) k += `${c.x},${c.y},${c.width},${c.height};`;
+  k += '|';
+  for (const c of world.lids) k += `${c.x},${c.y},${c.width},${c.height};`;
+  k += '|';
+  for (const c of pieces) k += `${c.x},${c.y},${c.width},${c.height};`;
+  return k;
+}
+/** the last AIR_PRINT_KEEP worlds' prints and their ids, the most recently used last (an id is never handed out twice: a print dropped
+ *  and seen again gets a new one, and the quick keys of the old one are never asked again) */
+const PRINTS = new Map<string, number>();
+export const AIR_PRINT_KEEP = 16;
+let printNext = 0;
+function worldId(print: string): number {
+  let id = PRINTS.get(print);
+  if (id !== undefined) { PRINTS.delete(print); PRINTS.set(print, id); return id; }
+  while (PRINTS.size >= AIR_PRINT_KEEP) PRINTS.delete(PRINTS.keys().next().value as string);
+  PRINTS.set(print, (id = ++printNext));
+  return id;
+}
+/** how many prints are kept and their characters (levelCheckAirReach.test.ts: the bound) */
+export const airPrintsHeld = (): { prints: number; chars: number } => {
+  let chars = 0;
+  for (const k of PRINTS.keys()) chars += k.length;
+  return { prints: PRINTS.size, chars };
+};
 
 /** the furthest he gets from the take-off at a height dy over it (negative: under it), -1: never that high */
 export type ReachAt = (dy: number) => number;
@@ -129,6 +167,15 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
   const X1 = Math.min(world.hi, from.x1 + far);
   if (X1 <= X0) return () => false;
   const top = from.y0 - rise;
+  // ENG-LOADFAST: a take-off asked again in a world with the same print (the next check of the same platforms: 1-1 Easy's 8 checks see
+  // two) is handed its kept flood by a short key, with no gather and no long key: the same world, reach, take-off, top and bottom make
+  // the same window and the same gather, so the long key it was kept by is the one gather would make again
+  const quick = cache && world.id !== undefined && world.near?.pieces.items === pieces
+    ? `${world.id}|${cache.reachId}|${from.x0},${from.x1},${from.y0},${from.y1}|${top},${bottom}` : undefined;
+  if (quick !== undefined) {
+    const kept = cache!.floods.quick(quick);
+    if (kept) return (p) => kept.lands(p);
+  }
   const g = gather(from, world, top, bottom, X0, X1, pieces);
   if (!cache) {
     const flood = new Flood(from, world.half, world.height, world.land, top, bottom, X0, X1, reach, g.walls, g.lids, g.tops);
@@ -145,6 +192,7 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
       g.walls.map(copy), g.lids.map(copy), g.tops);
     cache.floods.put(key, flood);
   }
+  if (quick !== undefined) cache.floods.alias(quick, key);
   const f = flood;
   return (p) => f.lands(p);
 }
@@ -157,9 +205,24 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
  */
 export class FloodCache {
   private readonly m = new Map<string, Flood>();
+  /** quick keys (airFrom: world print id, reach, take-off, top, bottom) to the long key their flood is kept by, at most `aliases` */
+  private readonly q = new Map<string, string>();
   private held = 0;
-  constructor(readonly rows: number) {}
+  constructor(readonly rows: number, readonly aliases = AIR_ALIAS_KEEP) {}
   get size(): number { return this.m.size; }
+  /** the quick keys it holds */
+  get aliasCount(): number { return this.q.size; }
+  /** @internal the flood a quick key was kept for, if it is still kept */
+  quick(qk: string): Flood | undefined {
+    const k = this.q.get(qk);
+    return k === undefined ? undefined : this.take(k);
+  }
+  /** @internal */
+  alias(qk: string, key: string): void {
+    if (this.q.has(qk)) return;
+    while (this.q.size >= this.aliases) this.q.delete(this.q.keys().next().value as string);
+    this.q.set(qk, key);
+  }
   /** the rows its floods hold */
   get heldRows(): number { return this.held; }
   /** @internal */

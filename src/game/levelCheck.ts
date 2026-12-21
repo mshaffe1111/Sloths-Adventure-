@@ -565,17 +565,32 @@ export interface CheckGraph {
 /** his body, against the water: half its width, its height, and how far over the ground he took off from a jump can carry his head */
 /** the air test's reach by whole px of height (a plain number lookup within +-32k px; a map past that) */
 const AIR_REACH_SIZE = 65536;
+/** ENG-LOADFAST: the heights in one block of the memo (a block is made the first time a height in it is asked: a load asks a few
+ *  thousand heights, and filling 4 x 512 KB with NaN on every phone load was a GC's work for nothing) */
+const AIR_REACH_BLOCK = 1024;
 class AirReachMemo {
-  private readonly vals = new Float64Array(AIR_REACH_SIZE).fill(NaN);
+  private readonly blocks: Array<Float64Array | undefined> = new Array(AIR_REACH_SIZE / AIR_REACH_BLOCK);
   private readonly far = new Map<number, number>();
+  /** the blocks made (each AIR_REACH_BLOCK x 8 bytes; all of them: the old whole array) */
+  made = 0;
   get(d: number): number | undefined {
     const i = d + 32768;
-    if (i >= 0 && i < 65536) { const v = this.vals[i]; return v === v ? v : undefined; }
+    if (i >= 0 && i < 65536) {
+      const b = this.blocks[(i / AIR_REACH_BLOCK) | 0];
+      if (!b) return undefined;
+      const v = b[i % AIR_REACH_BLOCK];
+      return v === v ? v : undefined;
+    }
     return this.far.get(d);
   }
   set(d: number, v: number): void {
     const i = d + 32768;
-    if (i >= 0 && i < 65536) this.vals[i] = v; else this.far.set(d, v);
+    if (i >= 0 && i < 65536) {
+      const k = (i / AIR_REACH_BLOCK) | 0;
+      let b = this.blocks[k];
+      if (!b) { b = this.blocks[k] = new Float64Array(AIR_REACH_BLOCK).fill(NaN); this.made++; }
+      b[i % AIR_REACH_BLOCK] = v;
+    } else this.far.set(d, v);
   }
 }
 /**
@@ -592,6 +607,10 @@ interface AirReachSet {
   allowGlide: boolean;
   /** the floods asked of this move set (airPath.ts FloodCache: by everything a flood reads, its reach by kind and arcs) */
   floods: FloodCache;
+  /** ENG-LOADFAST: by this set's arcs and another reach's (airAgrees), the heights where the two are proven the same number: [lo, hi,
+   *  stopLo, stopHi] (lo..hi both in, empty when lo > hi; stopLo, stopHi the nearest heights proven to differ, never passed). At most
+   *  AIR_AGREE_KEEP kept, the oldest dropped */
+  agree: Map<string, { with: AirReachSet; at: number[] }>;
 }
 const AIR_REACH = new Map<string, AirReachSet>();
 export const AIR_REACH_KEEP = 4;
@@ -601,20 +620,36 @@ export const AIR_FLOOD_ROWS = 16384;
 export const airReachHeld = (): { keys: number; bytes: number; floods: number; floodRows: number } => {
   let floods = 0, floodRows = 0;
   for (const e of AIR_REACH.values()) { floods += e.floods.size; floodRows += e.floods.heldRows; }
-  return { keys: AIR_REACH.size, bytes: AIR_REACH.size * 2 * AIR_REACH_SIZE * 8, floods, floodRows };
+  let blocks = 0;
+  for (const e of AIR_REACH.values()) blocks += e.ledge.made + e.climb.made;
+  return { keys: AIR_REACH.size, bytes: blocks * AIR_REACH_BLOCK * 8, floods, floodRows };
 };
 function airReachFor(allowDouble: boolean, hold: number, allowGlide: boolean): AirReachSet {
   const key = `${allowDouble}|${hold}|${allowGlide}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
   let m = AIR_REACH.get(key);
   if (m) { AIR_REACH.delete(key); AIR_REACH.set(key, m); return m; }
-  while (AIR_REACH.size >= AIR_REACH_KEEP) AIR_REACH.delete(AIR_REACH.keys().next().value as string);
-  AIR_REACH.set(key, (m = { ledge: new AirReachMemo(), climb: new AirReachMemo(), allowDouble, hold, allowGlide, floods: new FloodCache(AIR_FLOOD_ROWS) }));
+  while (AIR_REACH.size >= AIR_REACH_KEEP) {
+    const k = AIR_REACH.keys().next().value as string;
+    const gone = AIR_REACH.get(k)!;
+    AIR_REACH.delete(k);
+    // (nothing else holds a dropped set: the recent reaches and the other sets' agreements let it go with it)
+    for (let i = AIR_RECENT.length - 1; i >= 0; i--) if (AIR_RECENT[i].set === gone) AIR_RECENT.splice(i, 1);
+    for (const e of AIR_REACH.values()) for (const [id, r] of e.agree) if (r.with === gone) e.agree.delete(id);
+  }
+  AIR_REACH.set(key, (m = { ledge: new AirReachMemo(), climb: new AirReachMemo(), allowDouble, hold, allowGlide, floods: new FloodCache(AIR_FLOOD_ROWS), agree: new Map() }));
   return m;
 }
 /** the air test's reach at a height (the furthest any move the set allows carries him there, +8; -1 none): a function of the set, the
  *  kind and the arcs only (a kept flood calls it after its check) */
 function airReach(e: AirReachSet, kind: 'ledge' | 'climb', arcGap: number, dy: number): number {
   const d = Math.round(dy);
+  let r = airReachRaw(e, kind, d);
+  // (the stage's arcs, put on at the lookup: the same max, then the same +8)
+  if (d <= 20 && arcGap > r) r = arcGap;
+  return r >= 0 ? r + 8 : r;
+}
+/** the set's own reach at a whole height, before the arcs (memoised) */
+function airReachRaw(e: AirReachSet, kind: 'ledge' | 'climb', d: number): number {
   const memo = e[kind];
   let r = memo.get(d);
   if (r === undefined) {
@@ -624,9 +659,68 @@ function airReach(e: AirReachSet, kind: 'ledge' | 'climb', arcGap: number, dy: n
     if (kind === 'climb') r = Math.max(r, reachMin(d, PHYS.treeHopV, 240, true), reachMin(d, PHYS.treeLeapV, 330, true));
     memo.set(d, r);
   }
-  // (the stage's arcs, put on at the lookup: the same max, then the same +8)
-  if (d <= 20 && arcGap > r) r = arcGap;
-  return r >= 0 ? r + 8 : r;
+  return r;
+}
+/** a reach the air test asks: a move set and the stage's arcs (airReach) */
+interface AirReachOf { set: AirReachSet; arcGap: number }
+/** the reach at a whole height as airReach answers it, less its +8 (the arcs put on) */
+const airReachEff = (e: AirReachSet, kind: 'ledge' | 'climb', arcGap: number, d: number): number => {
+  const r = airReachRaw(e, kind, d);
+  return d <= 20 && arcGap > r ? arcGap : r;
+};
+export const AIR_AGREE_KEEP = 8;
+/**
+ * ENG-LOADFAST: is reach `o`'s the same number as reach `b`'s at every whole height from lo to hi (rounded as airReach rounds)? A flood
+ * reads its reach only at heights in that span (airPath.ts airFrom: 0, the bottom's, and each row's, all between its bottom and its top),
+ * so where the two agree the flood is the same flood, whichever made it. Each height is compared once (a run outward from 0, stopped for
+ * good at the first height they differ). 1-1 Easy: the full walk without the arcs (easyMode.ts easyHoldSoften) asks the floods the
+ * petal pass's walk with them just made (the arcs only reach past a jump's own reach at a height a flood of it never reads), and the
+ * held walk the full walk's (the held jump goes further than the full one only 8,989 px and more under the take-off).
+ */
+function airAgrees(o: AirReachOf, b: AirReachOf, kind: 'ledge' | 'climb', lo: number, hi: number): boolean {
+  lo = Math.round(lo);
+  hi = Math.round(hi);
+  if (!(lo <= 0 && hi >= 0)) return false;
+  const e = o.set;
+  const id = `${kind}|${o.arcGap}|${b.arcGap}|${b.set.hold}|${b.set.allowDouble}|${b.set.allowGlide}`;
+  let rec = e.agree.get(id);
+  if (!rec || rec.with !== b.set) {
+    while (e.agree.size >= AIR_AGREE_KEEP) e.agree.delete(e.agree.keys().next().value as string);
+    e.agree.set(id, (rec = { with: b.set, at: [1, 0, -Infinity, Infinity] }));
+  }
+  const a = rec.at;
+  const same = (d: number) => airReachEff(e, kind, o.arcGap, d) === airReachEff(b.set, kind, b.arcGap, d);
+  if (a[0] > a[1]) {
+    if (!same(0)) { a[2] = 0; a[3] = 0; return false; }
+    a[0] = 0;
+    a[1] = 0;
+  }
+  while (a[0] > lo) {
+    if (a[0] - 1 <= a[2]) return false;
+    if (!same(a[0] - 1)) { a[2] = a[0] - 1; return false; }
+    a[0]--;
+  }
+  while (a[1] < hi) {
+    if (a[1] + 1 >= a[3]) return false;
+    if (!same(a[1] + 1)) { a[3] = a[1] + 1; return false; }
+    a[1]++;
+  }
+  return true;
+}
+/** the reaches the last checks kept floods by (at most AIR_RECENT_KEEP, the latest last): a check's flood may be one of theirs
+ *  (airAgrees) */
+const AIR_RECENT: AirReachOf[] = [];
+const AIR_RECENT_KEEP = 2;
+const sameReach = (a: AirReachOf, b: AirReachOf) => a.set === b.set && Object.is(a.arcGap, b.arcGap);
+/** the reaches other than `o` that floods were kept by lately, the latest first */
+const airRecent = (o: AirReachOf): AirReachOf[] => AIR_RECENT.filter((r) => !sameReach(r, o)).reverse();
+/** floods are kept by reach `o` now: it is the latest */
+function airKeptBy(o: AirReachOf): void {
+  const at = AIR_RECENT.findIndex((r) => sameReach(r, o));
+  if (at === AIR_RECENT.length - 1 && at >= 0) return;
+  if (at >= 0) AIR_RECENT.splice(at, 1);
+  AIR_RECENT.push(o);
+  while (AIR_RECENT.length > AIR_RECENT_KEEP) AIR_RECENT.shift();
 }
 /** airReach as a flood's reach (made here, outside any check, so a kept flood holds nothing of the check that made it) */
 const airReachFn = (e: AirReachSet, kind: 'ledge' | 'climb', arcGap: number) => (dy: number): number => airReach(e, kind, arcGap, dy);
@@ -962,11 +1056,19 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const wallNear = (x0: number, x1: number, y0: number, y1: number) => wallIn(air, x0, x1, y0, y1);
   /** one flood a take-off, as deep as asked so far (a deeper landing floods it again, deeper); cleared when a walk starts */
   const floods = new Map<Platform | Vine, { bottom: number; lands: (p: Platform) => boolean }>();
+  // (a flood may be one a reach the last checks asked made: the same flood where the two reaches agree on its heights, airAgrees)
+  const own: AirReachOf = { set: airSet, arcGap: airArcGap };
+  const others = airRecent(own).map((o) => ({ o, by: { ledge: airReachFn(o.set, 'ledge', o.arcGap), climb: airReachFn(o.set, 'climb', o.arcGap) } }));
   const landsFrom = (key: Platform | Vine, from: { x0: number; x1: number; y0: number; y1: number }, kind: 'ledge' | 'climb', b: Platform): boolean => {
     let f = floods.get(key);
     if (!f || f.bottom < b.y) {
       const bottom = Math.max(b.y, f ? f.bottom + 2 * (f.bottom - from.y0) : from.y1 + 600);
-      f = { bottom, lands: airFrom(from, air, airRise(), airReachBy[kind], bottom, plats, { floods: airSet.floods, reachId: `${kind}|${airArcGap}` }) };
+      const rise = airRise();
+      const lo = from.y0 - Math.max(bottom, from.y1);
+      const other = others.find(({ o }) => airAgrees(own, o, kind, lo, rise));
+      const use = other ? other.o : own;
+      if (!other) airKeptBy(own);
+      f = { bottom, lands: airFrom(from, air, rise, (other ? other.by : airReachBy)[kind], bottom, plats, { floods: use.set.floods, reachId: `${kind}|${use.arcGap}` }) };
       floods.set(key, f);
     }
     return f.lands(b);
