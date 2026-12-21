@@ -1,6 +1,6 @@
 # ENG-MIDCAST: castBots for ENG-MIDPLAY's change, from the far end of its list (REPORT)
 
-**STATE (8:37 PM ET, draft): running. Done: 10-10 to 10-1 (10 stages). Running: 9-10. No stop: every worse tier so far is the danger watch alone.**
+**STATE (8:55 PM ET, draft): running. Done: 10-10 to 10-1, 9-10 to 9-6 (15 stages). Running: 9-5. No stop: every worse tier so far is the danger watch alone.**
 
 **NEXT STEP:** keep the queue going (`/home/user/runs/queue.txt`, runner `run.sh`, analyzer `watch.sh`); stop where ENG-MIDPLAY's list meets mine.
 
@@ -31,6 +31,11 @@ Base tree 2b2428a60, head tree decb7bceb (t-eng-midplay). Branch t-eng-midcast f
 | 10-3 | IDENTICAL | every bot, setting, seed | - |
 | 10-2 | moved; not worse | child N only, seed 35: hits 969->956, lives 178->175, rescues 718->721, goal got 19->18; pass 0/40 both trees | not replayed (no tier worse by the brief's test) |
 | 10-1 | moved; WORSE child normal (hits 994->998, seed 25: 25->29 hits, but lives 20->11, 411.4->391.6 s; still passes) | kid N seed 10: hits 502->501, lives 304->298, rescues 122->121. Passes unchanged (kid 1/40, child 28/40) | danger watch ALONE returns seed 25 to base (others 0 of 1). ACCEPTED |
+| 9-10 | IDENTICAL (by rows; the text logs differ only in run order) | every bot, setting, seed | - |
+| 9-9 | moved; WORSE kid N (hits 884->887, seed 21), kid E (lives 58->59, seeds 17,21), child N (lives 308->313, seeds 13,17,24,35), expert N (hits 549->550, seed 14; lives 89->87) | passes unchanged (0/40 every tier, both trees); child N goal got 539->515 | danger watch ALONE returns all 8 moved runs to base (others 0 of 8). ACCEPTED |
+| 9-8 | moved; not worse | kid E seed 17 only: hits 388->385, lives 70->69; pass 1/40 both trees | not replayed (no tier worse) |
+| 9-7 | IDENTICAL | every bot, setting, seed | - |
+| 9-6 | moved; WORSE child N (hits 1397->1420, lives 272->274, seeds 23,36,37) | kid E seed 25 hits 459->456; adult E seed 35 hits 291->290, lives 36->35; expert N seed 11 hits 477->475, lives 65->64. Passes unchanged (kid E 0/40, adult E 2/40, child N 0/40) | danger watch ALONE returns all 3 child runs to base (others 0 of 3). ACCEPTED |
 
 ## Stages not run
 (filled at the end)

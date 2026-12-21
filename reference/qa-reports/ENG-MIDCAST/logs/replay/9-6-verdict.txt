@@ -1,0 +1,24 @@
+9-6-head-child.jsonl: of the moved runs, back to base 0, as head 3, neither 0
+  child normal 23    head  replay: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0 | base: sealed door pass false 398.5s got 17/23 hits 35 lives 6 resc 0 | head: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0
+  child normal 36    head  replay: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0 | base: sealed door pass false 358s got 15/24 hits 31 lives 6 resc 0 | head: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0
+  child normal 37    head  replay: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0 | base: sealed door pass false 382.7s got 7/24 hits 35 lives 5 resc 0 | head: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0
+9-6-heartfall-child.jsonl: of the moved runs, back to base 0, as head 3, neither 0
+  child normal 23    head  replay: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0 | base: sealed door pass false 398.5s got 17/23 hits 35 lives 6 resc 0 | head: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0
+  child normal 36    head  replay: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0 | base: sealed door pass false 358s got 15/24 hits 31 lives 6 resc 0 | head: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0
+  child normal 37    head  replay: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0 | base: sealed door pass false 382.7s got 7/24 hits 35 lives 5 resc 0 | head: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0
+9-6-kick-child.jsonl: of the moved runs, back to base 0, as head 3, neither 0
+  child normal 23    head  replay: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0 | base: sealed door pass false 398.5s got 17/23 hits 35 lives 6 resc 0 | head: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0
+  child normal 36    head  replay: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0 | base: sealed door pass false 358s got 15/24 hits 31 lives 6 resc 0 | head: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0
+  child normal 37    head  replay: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0 | base: sealed door pass false 382.7s got 7/24 hits 35 lives 5 resc 0 | head: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0
+9-6-tipband-child.jsonl: of the moved runs, back to base 0, as head 3, neither 0
+  child normal 23    head  replay: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0 | base: sealed door pass false 398.5s got 17/23 hits 35 lives 6 resc 0 | head: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0
+  child normal 36    head  replay: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0 | base: sealed door pass false 358s got 15/24 hits 31 lives 6 resc 0 | head: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0
+  child normal 37    head  replay: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0 | base: sealed door pass false 382.7s got 7/24 hits 35 lives 5 resc 0 | head: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0
+9-6-danger-child.jsonl: of the moved runs, back to base 3, as head 0, neither 0
+  child normal 23    BASE  replay: sealed door pass false 398.5s got 17/23 hits 35 lives 6 resc 0 | base: sealed door pass false 398.5s got 17/23 hits 35 lives 6 resc 0 | head: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0
+  child normal 36    BASE  replay: sealed door pass false 358s got 15/24 hits 31 lives 6 resc 0 | base: sealed door pass false 358s got 15/24 hits 31 lives 6 resc 0 | head: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0
+  child normal 37    BASE  replay: sealed door pass false 382.7s got 7/24 hits 35 lives 5 resc 0 | base: sealed door pass false 382.7s got 7/24 hits 35 lives 5 resc 0 | head: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0
+9-6-behind-child.jsonl: of the moved runs, back to base 0, as head 3, neither 0
+  child normal 23    head  replay: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0 | base: sealed door pass false 398.5s got 17/23 hits 35 lives 6 resc 0 | head: sealed door pass false 383.7s got 21/23 hits 32 lives 4 resc 0
+  child normal 36    head  replay: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0 | base: sealed door pass false 358s got 15/24 hits 31 lives 6 resc 0 | head: sealed door pass false 369.1s got 15/24 hits 45 lives 7 resc 0
+  child normal 37    head  replay: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0 | base: sealed door pass false 382.7s got 7/24 hits 35 lives 5 resc 0 | head: sealed door pass false 413.5s got 14/24 hits 47 lives 8 resc 0

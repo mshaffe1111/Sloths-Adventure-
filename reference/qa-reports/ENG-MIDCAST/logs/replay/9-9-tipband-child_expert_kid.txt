@@ -1,0 +1,42 @@
+castBots 9-9, seeds 13,14,17,21,24,35; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 0/6; under the floor 0; time median - s (min -); hits 212 lives 45 (foe:jaguar 42, foe:tayra 35, other 33, foe:harpy 42, foe:boa 22, foe:snake 26, water 18, foe:caiman 14, foe:eagle 13, foe:ocelot 12); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 2/21  (seeds 13)
+        fail 1: sealed door goal 18/25  (seeds 14)
+        fail 1: sealed door goal 6/26  (seeds 17)
+        fail 1: sealed door goal 16/27  (seeds 21)
+        fail 1: sealed door goal 17/23  (seeds 24)
+        fail 1: sealed door goal 21/28 rescued x1  (seeds 35)
+        rescued at: x 7395 (the way on is 225 px down) 1
+child  easy   PASS 0/6; under the floor 0; time median - s (min -); hits 101 lives 10 (foe:jaguar 10, foe:snake 19, other 22, foe:harpy 17, foe:boa 10, foe:ocelot 5, foe:caiman 5, water 8, foe:eagle 7, foe:tayra 8); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 8/10  (seeds 13)
+        fail 1: sealed door goal 3/12  (seeds 14)
+        fail 1: sealed door goal 2/13  (seeds 17)
+        fail 1: sealed door goal 6/13  (seeds 21)
+        fail 1: sealed door goal 4/11  (seeds 24)
+        fail 1: sealed door goal 5/13 rescued x1  (seeds 35)
+        rescued at: x 7415 (the way on is 237 px down) 1
+expert normal PASS 0/6; under the floor 0; time median - s (min -); hits 83 lives 8 (foe:jaguar 4, foe:tayra 5, other 18, foe:harpy 20, foe:eagle 14, foe:boa 11, foe:snake 11, foe:caiman 5, foe:ocelot 1, water 2); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 11/21  (seeds 13)
+        fail 1: sealed door goal 14/25  (seeds 14)
+        fail 1: sealed door goal 16/26  (seeds 17)
+        fail 1: sealed door goal 16/27  (seeds 21)
+        fail 1: sealed door goal 14/23  (seeds 24)
+        fail 1: sealed door goal 19/28 rescued x1  (seeds 35)
+        rescued at: x 7455 (the way on is 228 px down) 1
+kid    normal PASS 0/6; under the floor 0; time median - s (min -); hits 131 lives 20 (foe:jaguar 14, foe:tayra 23, foe:snake 32, foe:eagle 6, foe:caiman 10, foe:boa 15, foe:harpy 17, other 19, foe:ocelot 7, water 8); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 7/21 rescued x1  (seeds 13)
+        fail 1: sealed door goal 8/25  (seeds 14)
+        fail 1: sealed door goal 15/26  (seeds 17)
+        fail 1: sealed door goal 17/27 rescued x1  (seeds 21)
+        fail 1: sealed door goal 13/23  (seeds 24)
+        fail 1: sealed door goal 9/28 rescued x1  (seeds 35)
+        rescued at: x 6913 (the way on is 95 px up) 1; x 5365 (set down here 3 times) 1; x 6864 (the way on is 77 px up) 1
+kid    easy   PASS 0/6; under the floor 0; time median - s (min -); hits 82 lives 8 (foe:jaguar 3, foe:tayra 10, foe:snake 19, other 15, foe:harpy 12, foe:eagle 4, foe:caiman 4, foe:boa 8, foe:ocelot 8, water 7); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 6/10 rescued x1  (seeds 13)
+        fail 1: sealed door goal 2/12  (seeds 14)
+        fail 1: sealed door goal 5/13  (seeds 17)
+        fail 1: sealed door goal 7/13  (seeds 21)
+        fail 1: sealed door goal 6/11  (seeds 24)
+        fail 1: sealed door goal 5/13 rescued x1  (seeds 35)
+        rescued at: x 6926 (the way on is 95 px up) 1; x 6863 (the way on is 77 px up) 1
+EXIT 0 (tree decb7bceb with tipband switched back)

@@ -21,3 +21,11 @@
 9-10 start 8:35 PM
 9-10 MOVED EXIT 0 (15 s EXIT 0 (15 s done 8:35 PM
 9-9 start 8:35 PM
+9-9 MOVED EXIT 0 (185  EXIT 0 (191  done 8:39 PM
+9-8 start 8:39 PM
+9-8 MOVED EXIT 0 (269  EXIT 0 (266  done 8:43 PM
+9-7 start 8:43 PM
+9-7 IDENTICAL EXIT 0 (404  EXIT 0 (383  done 8:50 PM
+9-6 start 8:50 PM
+9-6 MOVED EXIT 0 (169  EXIT 0 (166  done 8:53 PM
+9-5 start 8:53 PM

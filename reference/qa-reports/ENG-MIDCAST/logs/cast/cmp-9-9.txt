@@ -1,0 +1,6 @@
+kid normal    WORSE base: pass 0/40 med - hits 884 lives 144 rescues 24 got 416 | head: pass 0/40 med - hits 887 lives 144 rescues 24 got 423 | seeds moved 1: 21
+kid easy      WORSE base: pass 0/40 med - hits 513 lives 58 rescues 25 got 150 | head: pass 0/40 med - hits 512 lives 59 rescues 24 got 153 | seeds moved 2: 17,21
+child normal  WORSE base: pass 0/40 med - hits 1500 lives 308 rescues 3 got 539 | head: pass 0/40 med - hits 1490 lives 313 rescues 3 got 515 | seeds moved 4: 13,17,24,35
+expert normal WORSE base: pass 0/40 med - hits 549 lives 89 rescues 1 got 523 | head: pass 0/40 med - hits 550 lives 87 rescues 1 got 521 | seeds moved 1: 14
+replay bots child,expert,kid seeds 13,14,17,21,24,35
+ANALYZED 9-9 8:43 PM

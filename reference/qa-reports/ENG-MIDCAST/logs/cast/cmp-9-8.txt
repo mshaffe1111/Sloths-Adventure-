@@ -1,0 +1,2 @@
+kid easy      moved base: pass 1/40 med 123.4 hits 388 lives 70 rescues 100 got 157 | head: pass 1/40 med 123.4 hits 385 lives 69 rescues 100 got 157 | seeds moved 1: 17
+ANALYZED 9-8 8:43 PM

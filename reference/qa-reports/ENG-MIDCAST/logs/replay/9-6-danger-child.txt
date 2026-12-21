@@ -1,0 +1,9 @@
+castBots 9-6, seeds 23,36,37; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 0/3; under the floor 0; time median - s (min -); hits 101 lives 17 (foe:snake 29, foe:boa 14, foe:eagle 15, foe:jaguar 16, foe:tayra 16, foe:harpy 8, other 4, water 4, foe:caiman 8, foe:ocelot 4); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 17/23  (seeds 23)
+        fail 1: sealed door goal 15/24  (seeds 36)
+        fail 1: sealed door goal 7/24  (seeds 37)
+child  easy   PASS 0/3; under the floor 0; time median - s (min -); hits 46 lives 2 (foe:snake 11, foe:eagle 5, foe:jaguar 9, foe:boa 6, foe:tayra 2, foe:harpy 4, other 4, foe:caiman 2, water 2, foe:ocelot 3); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 2: sealed door goal 5/11  (seeds 23,37)
+        fail 1: sealed door goal 4/11  (seeds 36)
+EXIT 0 (tree decb7bceb with danger switched back)
