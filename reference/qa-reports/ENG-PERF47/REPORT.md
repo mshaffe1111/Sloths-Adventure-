@@ -68,6 +68,6 @@ Machine: 4 cores, 16 GB, headless Chromium with a SOFTWARE renderer (no GPU): ev
   margin: the source rect's corner and size change how it samples (up to 6/255). Skip a draw whole, or prove the cut with the uncut A/B.
 - Before blaming the game for a start stall, time the harness: pagebot's bot plans the whole stage in the frame its first input is due.
 
-Hours and cost: 2:51 PM to ~4:55 PM ET, about 2 h 05 m (session created 2:50 PM, get_session); cost not shown by get_session.
+Hours and cost: 12-20 2:51 PM to ~12-20 4:55 PM ET, about 2 h 05 m (session created 12-20 2:50 PM, get_session); cost not shown by get_session.
 Lessons applied (the card's): test first (RED on base, GREEN on head), prove nothing moved (lock, castBots), look at it (stills),
 a red I did not cause run alone on the base (artUse).
