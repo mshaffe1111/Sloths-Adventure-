@@ -171,6 +171,8 @@ for n in sorted(pieces):
     r.update(ex)
     if ex['kind'] == 'soft':
         r['sinkPx'] = 3
+    if n == 'wheel':
+        r['use'] = 'DROPPED (lead 12-21 6:06 PM): pixels left in the sheet so no rect moves; not catalogued, not to be drawn'
     if ex['kind'] == 'stump':
         r['topY'] = round(walk_top(im) / SHIP, 1)
     out.append(r)
@@ -187,6 +189,8 @@ cols = ['id', 'file', 'frame', 'world_best', 'worlds', 'kind', 'layer', 'engine_
 layer = {'soft': 'platform', 'trolley': 'danger look', 'part': 'decor near', 'hop': 'platform', 'stump': 'platform'}
 rows = []
 for r in out:
+    if r['name'] == 'wheel':
+        continue  # dropped by the lead 12-21 6:06 PM: mint spoke gaps; trolley s23 carries its own wheels
     wy = r.get('walkTopY', r.get('topY'))
     rows.append([f"game/props/w5-props2#{r['name']}", 'src/assets/props/w5-props2.webp', r['name'], 5, [5], f"W5 {r['name']}",
                  layer[r['kind']], f"W5 5-1 {r['kind']} {r['name']}", r['w'], r['h'],

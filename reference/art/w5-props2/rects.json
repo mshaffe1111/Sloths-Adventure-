@@ -173,7 +173,8 @@
    "drawH": 30.0,
    "pokeyScale": 0.34,
    "kind": "part",
-   "take": "b3-wheel-s11"
+   "take": "b3-wheel-s11",
+   "use": "DROPPED (lead 12-21 6:06 PM): pixels left in the sheet so no rect moves; not catalogued, not to be drawn"
   }
  ]
 }

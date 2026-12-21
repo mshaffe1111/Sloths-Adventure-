@@ -1,6 +1,31 @@
-# ART-W5PROPS report (updated 6:05 PM ET, 12-21)
-**State:** THE CUT IS DONE and pushed, for the lead to show Matt. Nothing is wired (ENG-W5B registers the sheet).
-**Exact next step:** the lead shows Matt reference/art/w5-props2/mock-sheet.jpg; on his word ENG-W5B wires w5-props2 from rects.json.
+# ART-W5PROPS report (final, 6:06 PM ET, 12-21)
+**State:** DONE. The cut was ACCEPTED by the lead at 6:06 PM and has gone to Matt. ENG-W5B wires it. This lane has stopped.
+**Exact next step (not mine):** ENG-W5B registers w5-props2 from rects.json. A1 and a turning wheel wait for the next World 5 paint batch (Next, below).
+
+## For the engine (ENG-W5B): the files and the numbers
+- Sheet: src/assets/props/w5-props2.webp (2048x498, sheet px = 3x game px; sha256 0c9c97d2...).
+- Rects: reference/art/w5-props2/rects.json.
+- Catalog rows (inventory/w5.json column order, 12 rows, NOT wired): reference/art/w5-props2/catalog-rows.json.
+- Pieces, sheet rect (x,y,w,h) and drawn size in game px:
+  - bolsterA sheet (1057,6,840,133) draw 280.0x44.2
+  - bolsterB sheet (6,236,840,130) draw 280.0x43.2
+  - mossBedA sheet (852,236,665,120) draw 221.6x40.0
+  - mossBedB sheet (284,372,720,110) draw 240.0x36.7
+  - trolleyFolded sheet (438,6,274,216) draw 91.2x72.0
+  - trolleyOffer sheet (718,6,333,216) draw 110.9x72.0
+  - pot sheet (1010,372,186,107) draw 62.0x35.7
+  - rugA sheet (1523,236,276,120) draw 92.0x39.9
+  - rugB sheet (6,372,272,120) draw 90.5x40.0
+  - cup sheet (1202,372,124,102) draw 41.3x34.0
+  - stumpA sheet (6,6,210,224) draw 70.0x74.6
+  - stumpB sheet (222,6,210,216) draw 70.0x72.0
+- Trolley: trolleyFolded is 91x72; trolleyOffer is 111x72.
+  - trolleyOffer grows LEFT only: the folded frame sits at x 19.6 inside it. Draw the offer frame 19.6 px further left so the cart doesn't move.
+  - The seat box in trolleyOffer: x 0.0, w 42.2, top 36.4 (the cushion plus its brass footplate, down at the ground).
+- Soft pieces: draw them sinkPx 3 game px INTO the ground line. walkTopY, the y from the piece's top where his feet go: bolsterA 5.0, bolsterB 5.3, mossBedA 5.3, mossBedB 6.0.
+- Stumps: topY (the flat cut top, where the sparkle sits): stumpA 1.3, stumpB 1.0.
+- wheel: DROPPED by the lead. Its pixels stay in the sheet so no rect moves. It is not catalogued and not to be drawn.
+- Accepted as painted: the pot at 62x36; trolley s23's own small wheels.
 
 Money: ~$2.75 of $8 (step 1 ~$1.60 + step 2 ~$1.15, full limits, upper bounds). The cut ran locally: $0.
 
@@ -71,3 +96,7 @@ Money: step-1 sandbox ~$1.60 (full 35-min limit, upper bound) of $3.50 step / $8
 | C1 pot | Good: terracotta pot on its side, soil, pink orchid; reads hard and small. |
 | C2 rug | s23/s37 read as a firm roll; s11 half-unrolled (weaker). |
 | C3 cup | Reads as a tipped cup; small at 41-44 wide, fine. |
+
+A turning wheel, if wanted later, joins the same batch: "one single round cart wheel seen exactly face-on, a perfect circle, cream
+wooden spokes, a brass rim and hub, the gaps between the spokes EMPTY and see-through to the background"; on magenta (not mint,
+so cream spokes key cleanly), 1024x1024, seeds 11/23/37.
