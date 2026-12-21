@@ -1,0 +1,49 @@
+ART-W5SLEEPY: PAINT POKEY'S WORLD 5 SLEEPY FRAMES ON HUGGING FACE (droop, nod, sat, sat in silk, wiggle, pop off). Art lane, Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step, pasted, never typed. Every hash is pasted
+from git. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint, at every poll, and before
+every sandbox start. A picture you quote is pushed first, with its `git ls-remote` line. Every commit subject carries [skip ci].
+
+WHY: World 5's rule (Matt's chosen design, 12-20): soft things make Pokey's eyes droop; stopping on soft sits him down, held in silk
+until the player wiggles free. The tell must be on HIS FACE AND BODY, painted, at phone size, never a meter or a screen effect. Today
+Pokey has no side-on sleepy frame at all (Meeca has every one). The engine builder ENG-W5A waits on these frames.
+
+BASE AND BRANCH: `git fetch origin ccr-30301e37-pzupmq` and work from its tip 5801f786da (it holds the art tools, the art folder, the
+spend log and the settings rule that allows the two Hugging Face sandbox tools). Branch t-art-w5sleepy (checked free).
+READ: reference/RULES.md on that base; THE SPEC, whole: `git fetch origin t-eng-w5base` then
+`git show 44094cb0e451b184c12aff92bf7b0c2752635b58:reference/qa-reports/ENG-W5A/ART-SPEC.md` (the 21 cells, the sheet they must
+match, the anchor, the file wanted back, the cut order). The proven way to paint Pokey: tools/art/hfpokey/ (pokeygpu.py, its specs,
+jobs.txt: Qwen-Image-Edit-2511 with the Pokey LoRA) and the last run that used it, reference/art/hf789/ (spec-789a.json's Pokey slide
+poses, run789.sh, which writes each contact sheet the moment it exists) with its rows in reference/art/HF-SPEND.md (12-15 and 12-17:
+read what went wrong there). Pokey's current sheet comes from main: `git show c5c433d56:src/assets/hero/hero-standard.webp` and
+src/game/heroStandardData.ts; Meeca's poses: src/assets/props/meeca-night.webp and reference/prop-sheets/w5puzzle/meeca-poses.jpg.
+
+THE JOB:
+1. KEY POSES FIRST, ONE SANDBOX: droop_3, nod (head down), sit_1, sitsilk_1, wiggle_l_0, wiggle_r_0, pop_0: edits FROM his own frames
+   (idle, blink, walk_0), 3 takes each. STOP. A contact sheet at PHONE SIZE: each take drawn at the size the game draws him (89 px
+   tall standing), beside his real idle frame, on a World 5 backdrop crop, plus the same sheet at 4x. Push it, send me the paths,
+   and WAIT: I look before anything is cut or extended. The bar: it is plainly the same Pokey (face, fur colour, satchel on his right
+   hip, strap, bandaged forearms, line weight, soft cel shading) and a child reads "sleepy", "stuck in the seat", "wiggling", "free"
+   at 89 px. A take that fails is named and not used.
+2. ON MY WORD, the rest: droop_1, droop_2 and the 8 droopwalk frames. These must keep his body IDENTICAL to idle and walk_0..7: prefer
+   the smallest change that looks painted (only the eyelids and a small head tip), by edit or by a local paint-over from the picked
+   droop, whichever holds the model; say which you used. Then nod_0..3, sit_0, sitsilk_0, wiggle_*_1, pop_1.
+3. THE CUT: src/assets/hero/pokey-w5-sleepy.webp exactly as the spec says (256x256 cells, 8 columns, the anchor at 128,248, standing
+   Pokey 200 px, nothing touching a cell's edge, clean transparent edges with no halo or key-colour spill), the source PNGs in
+   reference/art/w5-sleepy/, and a flip-book check: each strip played at the spec's frame rate as a GIF or frame row at phone size,
+   beside his walk, so a pop or a jitter in size, anchor or colour shows. Look at every frame yourself first and say plainly what
+   looks rough.
+NOT YOURS: engine code (ENG-W5A wires the sheet), any other art, Dot's or Pokey's lines.
+
+THE MONEY: cap $9 for the whole job, $3.50 for step 1. ONE sandbox at a time, with a time limit set, terminated the minute a batch is
+back; the contact sheet is written and brought back BEFORE anything else runs (a 12-15 run lost every picture by not doing so).
+HF-SPEND.md on your branch: the job's header row before the first sandbox (balance before: ~$52.66 ESTIMATED, the last line there;
+about $10 stays in reserve), a row after each sandbox (start and end from date, the flavor, its limit, cost as the full limit at the
+flavor's hourly price), the running balance. THE HUGGING FACE TOKEN IS NEVER WRITTEN ANYWHERE: not in code, files, commits, messages
+or logs; the sandbox gets it only through --forward-hf-token. If a Hugging Face call is refused: stop and send me the exact refusal;
+never work around it, never retry in a loop.
+
+CLOCK: start now; step 1's contact sheet to me within 1 h 15. Hard stop 3 h 30 after you start: terminate any sandbox, push, the exact
+next step at the top of your REPORT. Wake every 8 minutes while a sandbox runs.
+REPORT: reference/qa-reports/ART-W5SLEEPY/REPORT.md on your branch, one page, the state and exact next step at its top, CHECKED or
+REPORTED on every claim, money against the cap. Commits end with the two trailer lines your own session's system reminder gives.
