@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 3:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 3:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -47,8 +47,10 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 ## What reaches Matt today
 - 4-7 "Off the Edge" on his test link as 0.10.17, with World 4's wait-place marks and the soil-seam fix, once REL-49's full set is
   green and the lead has played it to the shrine. No time is promised until the freeze is green (RULES rule 1). Then his "push".
-  TWO THINGS HOLD IT (3:10 PM): (1) the wind count, Matt's A or B, below; (2) Dot's wayside line way.4-7 shows TWICE on adult runs of
-  the union (once on ENG-47FIX's own head): REL-49 is bisecting M2 / M3; the fix goes to the engine line, not the release lane.
+  ONE THING HOLDS IT: the wind count, Matt's A or B, below (and REL-49's whole unit suite, running since 3:23 PM).
+  KNOWN AND ACCEPTED in 0.10.17 (the lead, 3:21 PM): Dot's wayside line in 4-7 can start, be cut 4 s in by the first-time climb tip, and
+  come back whole 17 s later (adult runs of the union, 3 of 3; once on the lanes before DRAW59, a drawing-only lane). The cards run on
+  the wall clock, the game per frame, so either shape can happen on a phone; mechanism NOT proven. Root goes on the engine queue.
 - OPEN QUESTION TO MATT (asked 2:50 PM; the only one open): zones.test is RED on 4-7. Slot 7 of World 4 asks 3 wind pieces; 4-7 lays 2
   (its two spray lifts). A = the level line adds a third wind piece to 4-7 (4-7 slips, its checks run again); B (the lead's pick) =
   hand-made levels are asked for at least one of their world's thing, not the old generator's number. The lead bends no count himself.
@@ -96,7 +98,8 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
    ZOOMFLUSH 147af56ec, AIRFAST2 d9cf32de4. World 4 is then 9 of 9.
 3. The release after 0.10.17: MIDPLAY decb7bceb + MIDPLAY-B, with the danger watch's reach decided.
 4. ENG-LAIRDRAW (boss lairs' per-frame drawing: 5-10, 6-10, 9-10, 10-10; list in ENG-DRAW59's REPORT).
-5. Engine queue, unchanged: touch-input castBots; 4-9's story plate decode on the main thread; the climb-down lesson; 4-5's first net
+5. Engine queue: NEW 12-21: a story line must not start when a first-time lesson is due inside its read time, and the card timers
+   move off the wall clock (way.4-7 twice, REL-49's BISECT.txt c5ddc7285). Then, unchanged: touch-input castBots; 4-9's story plate decode on the main thread; the climb-down lesson; 4-5's first net
    knot upright (Dot half off-screen); 4-7 upright exit words under Dot; soil seams w5/w6/w7/w10; soilseam.cjs RED 1.
 CARRIED: 8-9 Normal and 4-9 unbeaten by every bot tier (0/40 on base); 10-2 child N 0/40 on base; child N s26 bot late start; 4-2
 updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due
@@ -197,3 +200,6 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   ART-W5SLEEPY: no push since 2:29 PM; its sheet is due ~3:40 PM. ART-W5PROPS 036ba56b7: spec and spend header in.
 - 3:11 PM: ENG-MIDCAST-B 10 stages identical (c2ec5354c, REPORTED). 3:18 PM: the scoreboard written from a helper's read of the
   platform's session costs (REPORTED; the lead did not re-add the 116 rows).
+- 3:23 PM: REL-49's bisect (c5ddc7285, REPORTED): way.4-7 once on 4dc420844, on M2, on M2 + WAITHELP, on + W4MID; twice only with
+  DRAW59 added, which changes drawing alone. RULED 3:21 PM: accepted as named for 0.10.17 (the 4:23 half-read shape); no repeats; the
+  root is an engine job after the release. Whole unit suite started, three shards.
