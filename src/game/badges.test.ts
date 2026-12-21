@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  BADGES, BADGE_BY_ID, REWARDS, TIER_POINTS, TOTAL_POINTS, WORLD_NAMES, award, emptyStore, evaluate, pointsOf, recordStage, rewardsUnlocked,
+  BADGES, BADGE_BY_ID, JOURNAL_CARDS, REWARDS, TIER_POINTS, TOTAL_POINTS, WORLD_NAMES, award, emptyStore, evaluate, pointsOf, recordStage, rewardsUnlocked,
   type EvalContext, type LevelRecord, type StageStats,
 } from './badges.ts';
 import { parseBadgeStore } from './badgeStore.ts';
@@ -162,23 +162,23 @@ test('Ghost Walk: ten clears without a hit, over any number of stages', () => {
   assert.ok(has({ store: s, ...base }, 'ghost_walk'));
 });
 
-test('naturalist needs all 19 journal creatures: the 11 predators and the 8 met on the road (the glowworms, the 3-1 card, KIT-W3a)', () => {
+test('naturalist needs all 18 journal creatures: the 11 predators and the 7 met on the road (the glowworms, the 3-1 card, KIT-W3a; the eaglets\' card retired, REL-48)', () => {
   const nat = BADGE_BY_ID.naturalist;
-  assert.equal(nat.desc, 'Meet all 19 creatures in the journal');
+  assert.equal(nat.desc, 'Meet all 18 creatures in the journal');
   const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'frog', 'harpy'];
   let s = recordStage(emptyStore(), stage({ seen: predators }));
   assert.ok(!has({ store: s, ...base }, 'naturalist'), 'the eleven predators alone are not enough any more');
-  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 11, need: 19 });
+  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 11, need: 18 });
   // the road cards are stage actors: a won stage that holds them puts them in the store (one stage at a time)
   // (the capuchin's road card by the stage that holds it, never by id: the old 4-3 was pinned here, DIRECT-43)
   const capuchin = ROAD_STAGES.capuchin[0];
   assert.ok(capuchin, 'a stage meets the capuchin');
   for (const id of ['2-9', '3-1', capuchin, '4-6', '5-2', '5-4']) s = recordStage(s, stage({ id }));
-  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 17, need: 19 });
+  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 16, need: 18 });
   assert.ok(!has({ store: s, ...base }, 'naturalist'), 'Pell and the soldiers are still to meet');
   assert.ok(!recordStage(s, stage({ id: '5-M', win: false })).seen.includes('pell'), 'a lost stage meets nobody');
   s = recordStage(s, stage({ id: '5-M' }));
-  for (const r of ['royal_guard', 'glowworms', 'capuchin', 'eaglet', 'butler', 'seamstress', 'soldier', 'pell']) assert.ok(s.seen.includes(r), r);
+  for (const r of ['royal_guard', 'glowworms', 'capuchin', 'butler', 'seamstress', 'soldier', 'pell']) assert.ok(s.seen.includes(r), r);
   assert.ok(has({ store: s, ...base }, 'naturalist'));
   // a save from before the change: its road stages were cleared, but nothing put the road cards in the store; they count from the clears
   const old = recordStage(emptyStore(), stage({ seen: predators }));
@@ -189,6 +189,27 @@ test('naturalist needs all 19 journal creatures: the 11 predators and the 8 met 
   assert.ok(has({ store: old, ...base, levels: [...none, ...cleared] }, 'naturalist'));
   // and a medal already won for the eleven predators stays won (its id is the same)
   assert.ok(has({ store: { ...emptyStore(), earned: { naturalist: 1 } }, ...base }, 'naturalist'));
+});
+
+// (REL-48, the lead 12-19: the eaglets' road card retired whole once no stage laid eaglets; a save from before holds 'eaglet' in its
+//  seen list: it still loads, the id is kept and ignored, and the Naturalist medal counts the 18 cards the journal shows)
+test("a save from before the eaglets' card retired still loads, and the journal's 18 cards and the Naturalist medal count right", () => {
+  const nat = BADGE_BY_ID.naturalist;
+  const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'frog', 'harpy'];
+  const road = ['royal_guard', 'glowworms', 'capuchin', 'butler', 'seamstress', 'soldier', 'pell'];
+  const raw = (seen: string[], earned: Record<string, number> = {}) => JSON.stringify({ v: 1, earned, kills: {}, seen, counters: {}, quiet: [] });
+  // (every card but one, and the eaglets: 17 of 18, the eaglets not counted)
+  const old = parseBadgeStore(raw([...predators, ...road.slice(1), 'eaglet']));
+  assert.ok(old.seen.includes('eaglet'), "the save loads with its 'eaglet' kept");
+  assert.ok(!JOURNAL_CARDS.includes('eaglet') && JOURNAL_CARDS.length === 18, `the journal's cards: ${JOURNAL_CARDS.length}`);
+  assert.deepEqual(nat.progress!({ store: old, ...base }), { have: 17, need: 18 });
+  assert.ok(!has({ store: old, ...base }, 'naturalist'), "the eaglets do not stand in for a card still to meet");
+  // (all 18 and the eaglets: the medal)
+  const all = parseBadgeStore(raw([...predators, ...road, 'eaglet']));
+  assert.deepEqual(nat.progress!({ store: all, ...base }), { have: 18, need: 18 });
+  assert.ok(has({ store: all, ...base }, 'naturalist'));
+  // (a medal won before, on 19 cards with the eaglets, stays won: its id is the same)
+  assert.ok(has({ store: parseBadgeStore(raw(['eaglet'], { naturalist: 1 })), ...base }, 'naturalist'));
 });
 
 test('a perfect save earns every record-based medal; world medals follow their world', () => {

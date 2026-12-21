@@ -1,0 +1,20 @@
+# 4-1-kid-easy-sideways-fresh-head on 39c14ac83 clean 6:46 PM
+{"stage":"4-1","bot":"kid","setting":"easy","orient":"sideways","wall":183,"end":"shrine","g":117.1,"x":21982,"exitX":22016,"lost":[],"hits":1,"rescues":0,"taps":12,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[66,66],"endText":"NEW SKILL! YOU LEARNED Leaf Glide Open a big leaf and drift far over the drop. Flick up, keep your thumb on the glass. Continue"}
+  SAID STORY (Next): The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.
+  SAID STORY (Next): She had hold of one of his claws and was pulling with everything she had. The vine didn't notice.
+  SAID STORY (Next): Waterfalls as tall as the sky. The water ran cloudy, which the old sloths say happens when the Heartbloom has stayed closed too long.
+  SAID 3.1s x488: DotFlick up into the trunk to grab it.Skip tips
+  SAID 4.6s x536: DotGrit falling means a rock's coming. Under the ledge, quick!Tap here when you've read it. I'll wait!
+  SAID 5.6s x543: Dot+1Grit falling means a rock's coming. Under the ledge, quick!Tap here when you've read it. I'll wait!
+  SAID 12.4s x2422: DotSlide your thumb up to climb.
+  SAID 15.2s x2858: DotSlide your thumb down to climb down.
+  SAID 31.4s x5342: DotFlick up to hop up or over.
+  SAID 37.6s x6597: DotFlick up by the post to grab on.
+  SAID 51.7s x7781: DotA flag! Fall, and you start again here.
+  SAID 83.4s x15157: DotShaky branches drop. Don't stop on them!
+  SAID 89.2s x16375: DotOuch! Lift your thumb before the shadow.
+  SAID 90.8s x16612: Dot+1Ouch! Lift your thumb before the shadow.
+  SAID 93.3s x17132: Dot+2Ouch! Lift your thumb before the shadow.
+  SAID 94.3s x17296: DotOuch! Lift your thumb before the shadow.
+  SAID 115.5s x21604: DotReach the shrine to finish the stage.
+EXIT 0

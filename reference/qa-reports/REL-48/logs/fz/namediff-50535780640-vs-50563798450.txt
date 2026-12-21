@@ -1,0 +1,133 @@
+old 6050 tests, new 6139 tests; new fails 0
++110 / -21
+  + 1. no fair minimum for a general card (ENG-DOTQ): the level's NEW line cuts it at once, and that card comes back once, in full, after it
+  + 1. up: the level's NEW line comes in over a general tip AT ONCE, not after its minimum or its 12 s cap; the tip, cut before its minimum, comes back once after i
+  + 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar lands at its spot
+  + 5a. 4-8 fresh: the collar teach is said at its place (x2850, the blink floor allowed), before the keeper's must line, though the fern clue is on the card
+  + 5b. 4-8 lessons off: the collar teach goes before the hurt tip ("Ouch!") at its place, and the rocks line said again never goes ahead of it
+  + 5c. 4-8's end: the spire line laid at x18200 is on the card before the shrine, though the goal line came first (x18140)
+  + 5d. the toy row, the real engine: each laid line starts at its place (the blink floor allowed); the flag lesson and the goal line are still said
+  + 5f. the order: the level's NEW line goes before the goal line, whatever is up, and the goal line waits out its reading time
+  + 5g. F1, the blink floor: a card that has just LANDED keeps the screen 0.5 s before the level's new line comes in; one not yet landed is cut at once
+  + 5h. F2 (4-2's case, a toy in the real engine): the kit's chime line waits behind the level's row that names the chimes 480 px ahead; the row is on the card at i
+  + 5i. F2 in the queue, 4-2's adult page timing: the kit's chime line, sent while the row was still 700 px ahead, waits behind "I've got you." and does not start o
+  + 5j. (the lead 12:52 PM) a REPEAT does not start while the level's line is due a blink's walk ahead: it comes after that line; a repeat up yields at once
+  + 5k. (the lead 1:09 PM) the repeat's hold reaches Dot's flight + the blink floor: a repeat that would start 0.8 s of walk before the collar, and be cut 0.2 s aft
+  + Easy is never harder: the same floors, flags and stairs; floor IV one gatekeeper; the rocks slower and longer warned; a heart at every flag
+  + KEEP_SKILL.fruit planted off: the bots never get past the collared lookout (RED)
+  + KEEP_SKILL.hide: the middle bot crosses the horn lookout's floor never seen (its horn never blows); planted off, it is seen and the horn blows (RED)
+  + Normal lays a guard and a gatekeeper on one floor, the tree between them; Easy lays the gatekeeper only; the level check passes both
+  + REACH_KEEP.fruit planted off: the collared lookout never lets him by (RED)
+  + REACH_KEEP.hide planted off: walking on in the horn lookout's sight, it blows (RED)
+  + RealReach on the guard wind left toy (easy): the shrine reached, nowhere stranded
+  + RealReach on the guard wind left toy (normal): the shrine reached, nowhere stranded
+  + RealReach on the guard wind right toy (easy): the shrine reached, nowhere stranded
+  + RealReach on the guard wind right toy (normal): the shrine reached, nowhere stranded
+  + RealReach on the horn lookout toy (easy): the shrine reached, nowhere stranded, never seen
+  + RealReach on the horn lookout toy (normal): the shrine reached, nowhere stranded, never seen
+  + RealReach on the lookout toy (easy): the shrine reached, nowhere stranded
+  + RealReach on the lookout toy (normal): the shrine reached, nowhere stranded
+  + RealReach on the two on one ledge toy (easy): the shrine reached, nowhere stranded
+  + RealReach on the two on one ledge toy (normal): the shrine reached, nowhere stranded
+  + a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+  + a World 4 stage's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+  + a curtain of water (World 4): behind it Dot says, in the lead's words, that nobody can see him there
+  + a far view is seen WHOLE from its stand in both shapes, for every camera that keeps him in view there (the toy; 4-8's numbers)
+  + a far view's foot is never a hard cut: its hazed copy fades out to clear over its lowest VIEW.foot (made once, at load)
+  + a horn lookout's veils spread as 4-8's floor V: every bot waits at a veil's far side and crosses, no rescue
+  + a laid card he has walked on from leaves once read, and the line waiting shows (not its 3x)
+  + a level's capuchins are laid in the General's collar
+  + a line the stage lays goes before an aside and plain information waiting with it, and comes in over the card up AT ONCE; that card, cut before its minimum, come
+  + a save from before the eaglets' card retired still loads, and the journal's 18 cards and the Naturalist medal count right
+  + a stage with a collared capuchin or a winch-gate asks for the paintings before its first frame; one without never does
+  + a teach line comes in at once over a lesson, not after its 1.5 s minimum nor Tips' 30 s gap: it belongs to the beat just ahead; the lesson comes back once after
+  + a vine knot: the guide knows Dot is out while she asks, flies and picks, and not once it is free
+  + caught before he has reached any veil, he is sent back out past the end of its stretch he came in by; walking on in its sight never gets him past the water he l
+  + each collared monkey moment shows its painted pose, one picture, the collar and horn painted on it
+  + every bot passes each of 4-8's capuchin toys on its own feet, no rescue: both settings, sideways and upright (seed 1)
+  + every lookout's watch and each veil he stands in, and the stair he goes up, in one upright screen; the horn lookout's fumble framed with him
+  + every painted 4-8 piece is in the inventory, its file in the build at its catalog size; the poses drawn a little under Pokey
+  + every pose a collared lookout, horn lookout or guard is drawn in wears the collar: painted on, or drawn at a neck anchor in its frame
+  + five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; each outcrop a climb up and back down to its own fl
+  + frameMoment: both whole when the view holds both; when it cannot, the monkey whole first (it is the point of the moment)
+  + he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both sett
+  + hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+  + in danger (in the air) too: the card read and walked past leaves; the line waiting starts once he is out of danger
+  + it never comes down on him: under it past its open spell it holds, no hurt, and comes down once he has gone
+  + its painting is in World 4's inventory, its file in the build at 2x its world size; a stage with a view preloads it
+  + knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, and paces on from where it lay
+  + naturalist needs all 18 journal creatures: the 11 predators and the 7 met on the road (the glowworms, the 3-1 card, KIT-W3a; the eaglets' card retired, REL-48)
+  + on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+  + one open leg that fits a turn-away: no hold at the best arrival; on average, the wait for a turn-away with the leg still in it
+  + pin: a card cut near its spot still comes back in full
+  + pin: a card he has walked on from but not yet read is never cut short (no flicker)
+  + pin: a must cut by another must is never dropped, however far he goes
+  + pin: a must waits for its tap: walked on from and read, it keeps its 3x
+  + pin: a slow reader standing still keeps the card its 3x (R-165.175)
+  + pin: on a climb (x stands still) a cut card comes back
+  + played in the floor's order: the gust knocks the guard, he passes it, knocks the fruit down outside the lookout's watch, and slips up the stair while it eats (b
+  + reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+  + seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+  + shut, he cannot get by it, walking or jumping (both settings)
+  + standing at its stand, the view LOOKS toward it: the engine's frame from him to the view's x, grown over VIEW_LOOK.ease, and let go when he leaves
+  + summed over the stage: every horn lookout, a lookout with no horn none; nothing on a stage without World 4
+  + the adult (Normal): a long vine caught in the air: he climbs it and steps on onto the top floor, never back off it
+  + the adult (Normal): on a crumble he never stands a beat
+  + the adult (Normal): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+  + the collar, the horn and the gate are the painted pictures, never shapes; nothing before they load
+  + the design's order: I the collared lookout (after the rocks), II the guard (its lane met first), III the gate (after the headwind), the rest, IV two on one ledg
+  + the eaglets' road card is retired whole: no road stages, no journal card, no card picture, no props frames
+  + the game's own checks pass on both settings (levelCheck), and every piece's lay check (cliffKeep's, rocks, gusts) holds, or the build throws
+  + the gatekeeper eating while he slips past to its stair: the eating monkey is whole on screen, upright and sideways
+  + the goal (Matt's band has nothing to count on a sprint, groundwork.test.ts): the shrine alone on both settings; plants: a count, the old rescue row and Easy ask
+  + the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both settings and winds
+  + the horn lookout fumbling its horn as he reaches the top: the lookout is whole on screen, upright and sideways
+  + the horn sounds once a cycle near it and Dot looks up; then it rises, and he walks under it and on (both settings)
+  + the kid (Easy): a long vine caught in the air: he climbs it and steps on onto the top floor, never back off it
+  + the kid (Easy): on a crumble he never stands a beat
+  + the kid (Easy): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+  + the lay check refuses a view whose art is not in the catalog, and one no camera can show; it passes the toy's
+  + the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, fruit that keeps it on its stair, or a meal out of view of its stair
+  + the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+  + the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, a narrow veil, or a fumble too far from it to 
+  + the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+  + the lay refuses an open spell too short to get under, no shut spell, or a ledge in the way of it rising
+  + the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+  + the measure is LATE.px from where it landed
+  + the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+  + the old netting is retired: every cage a World 4 stage lays holds a little one the game draws and that follows him home
+  + the registry: 4-8 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  + the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+  + the row lays a solid gate across the floor, taller than his highest jump, on its horn clock; Easy doubles the horn and the open spell
+  + the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer, never under World 4's
+  + the same when the rock-hit line is a must (stageWarn)
+  + the stretch: open legs between the veils over its floor; a veil off its floor or a plain fall is no cover; the fumble ends it
+  + the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both settings)
+  + the toy lays its view; the piece draws the painting on the far layer only, one picture, at its own parallax
+  + the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the 
+  + turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+  + two open legs that do not fit one turn-away together: at the best arrival he waits once behind the veil for the next
+  + unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+  + watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; nothing while it looks away, when it is on the screen
+  + watching, it sees him standing in the open: it bristles for its stare, then blows: one rock called down, shadow first, and he scoots back behind the last veil h
+  - 1. the fair minimum: the level's line never cuts a general card short before its minimum time (1.5 s)
+  - 1. up: the level's line comes in over a general tip once that card has had its minimum time (1.5 s), not after its 12 s cap; the plain tip counts as seen
+  - 4-8 (LV-12): from the plugged boulder the jump to the nest's branch lands with any press in a 7-frame window, a short or a full hold
+  - 4-8 in the real engine: a mango for the capuchin, its stone back, the stone in the basket, up to the nest, and the chick freed
+  - 4-8 is hand-built
+  - 4-8 runtime: a freed chick's parent blows a tailwind ahead of the nest for a while, and only then
+  - 4-8 runtime: a guard will not let him by, nor over; a gust knocks it down long enough to pass, on every beat
+  - 4-8 runtime: standing still under a knot, Dot frees the vine and it drops to the ground
+  - 4-8 runtime: the fall pushes a jump down and folds the leaf until the boulder is in its channel
+  - 4-8 vine knot: the guide knows Dot is out while she asks, flies and picks, and not once it is free
+  - 4-8's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+  - 4-8's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+  - 4-8: each idea is taught where it first comes, and the netting for every control
+  - 4-8: each puzzle is needed: the nest cannot be reached without what it teaches
+  - 4-8: every roll can be finished, has one exit, and takes a quick player about three minutes
+  - 4-8: the goal is the nests, with one and a half times as many on the cliff, every one of them reachable
+  - a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+  - a line the stage lays goes before an aside and plain information waiting with it; the card up has its minimum time (1.5 s) first, and no more
+  - a teach line comes in at the lesson's 1.5 s minimum, not after Tips' 30 s gap: it belongs to the beat just ahead; the lesson comes back once after it
+  - naturalist needs all 19 journal creatures: the 11 predators and the 8 met on the road (the glowworms, the 3-1 card, KIT-W3a)
+  - the eaglets card is met only on a stage whose own lines name its eaglets

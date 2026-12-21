@@ -1,0 +1,79 @@
+ok 1 - the toy is the dark's own: gen2/dark.ts reads the ledge's right end as a rim whose landing's glowworm sleeps
+ok 2 - darkOpen: the rule's own reaction at its stopping distance or under, and the spare room past it at a run on top
+ok 3 - a stop at a sleeping rim is one press against a deadline on the room the laid stage gives; a retry; the zone's beat adds nothing
+ok 4 - less room reads harder, never past the rule's own reaction; Easy never over Normal
+ok 5 - a hurt floor under the rim makes a blind step off cost a heart (the stage's own heartFalls), soft where it is soft
+ok 6 - a dark with no stop on the route asks nothing; a stage with no dark asks nothing
+ok 7 - planted: a dark the channel cannot read is refused (UnpricedPiece), never priced as nothing
+ok 8 - a rim whose landing is lit on a clock is a window he waits for: the rule's go window (lit, less DARK_AHEAD) out of the period
+ok 9 - a spore cloud is a timed crossing on its own clock: the clear spell less his time in it, out of the period; a miss only slows him
+ok 10 - 3-1 end to end (seed 1, both settings): scored, its dark priced stop by stop on the rule's numbers, its spore clouds on their clocks
+ok 11 - planted: the coverage table without the dark's or the spore's channel or bot is a coveragecheck fault on a stage that lays them
+ok 12 - a side-on wall painted as bank soil is caught: 2-6 GREEN as built, RED with a 24 x 94 face, GREEN at 60 wide
+ok 13 - 1-6's posts and 8-1's sliver: RED without the narrow-bank drawer, GREEN with it; the post's shaft meets the collider and the sliver is part of one painted bank
+ok 14 - chase bots: the CHILD bot on normal on a laid stretch, three seeds: the front never catches him
+ok 15 - chase bots: the MIDDLE bot on normal on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+ok 16 - chase bots: the EXPERT bot on normal on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+ok 17 - chase bots: the MIDDLE bot on easy on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+ok 18 - chase bots (OPEN, todo): the CHILD bot on Normal reaches the fork on 2 or more of 3 seeds # TODO measured 1 of 3 (ENG-B4): every miss a fall at a 120 px gap, never a catch
+ok 19 - chase bots, PLANTED (rule 21): a player who stops at every edge past the stop budget is caught without the skill and safe with it
+ok 20 - chase bots read the nut and the fruit: the MIDDLE bot on normal, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+ok 21 - chase bots read the nut and the fruit: the EXPERT bot on normal, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+ok 22 - chase bots read the nut and the fruit: the MIDDLE bot on easy, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+ok 23 - chase bots, PLANTED (rule 21): with the nut and fruit reading removed the same player is touched; with it he is not
+ok 24 - chase bots at the still fork: the MIDDLE bot on normal, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+ok 25 - chase bots at the still fork: the EXPERT bot on normal, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+ok 26 - chase bots at the still fork: the MIDDLE bot on easy, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+ok 27 - chase bots, PLANTED (rule 21): at the still fork a player without the hide runs on into the eagle's pass and is dived on; with it he is not
+ok 28 - chase bots and the runner liana: the MIDDLE STRIDER bot on normal, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+ok 29 - chase bots and the runner liana: the EXPERT STRIDER bot on normal, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+ok 30 - chase bots and the runner liana: the MIDDLE STRIDER bot on easy, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+ok 31 - chase bots, PLANTED (rule 21): the runner liana's held thumb removed (noRunnerHold), the MIDDLE strider lifts his thumb on the run in by his rhythm and stands at the lip from some moments; with it, from none
+ok 32 - chase bots, PLANTED (rule 21): the liana not phased (the piece off the hook), the same strider stands at the lip to wait for it from some moments; phased, from none
+ok 33 - chase bots on EASY: the CHILD bot clears every chase gap Easy's lay allows (CHASE_LAY.easyGap 50 px) on 3 of 3 seeds: no fall, no catch, through
+ok 34 - chase bots on EASY, PLANTED (rule 21): 10 px past Easy's chase gap the same CHILD drops a seed (the number is the edge of what he clears)
+ok 35 - wait-for-the-tail: the bot crosses clump to clump under the heron with nobody spooked and brings all three home
+ok 36 - planted: with wait-for-the-tail off the heron catches the line out on the mud (a run the skill crossed clean spooks)
+ok 37 - fetch-the-spooked: one spooked back to the stretch start, the bot goes back for it and brings all three home
+ok 38 - planted: with fetch-the-spooked off the spooked one is left at its reed and the door stays sealed
+ok 39 - lead-the-line, time enough (the clock started as he sets off): the bot leads the line through the low road, nobody set back
+ok 40 - planted: with keep-the-road off the edge press hops the porch off the wall-step on the low road, and time enough goes high
+ok 41 - lead-the-line, too late for the line (he dawdled 19 s): the bot reads the water and leads them round by the high road, nobody set back
+ok 42 - planted: with the read removed the bot takes the low road late and the close splits the line (one or more set on the near bank)
+ok 43 - hop-back (2-3 gen2 row, seed 5): the line spooked back past the boulder, he hops it on his way back and fetches them, no rescue
+ok 44 - planted: with hop-back off he stands against the boulder until he is rescued past it
+ok 45 - fetch-clock (2-3 gen2 row, seed 5, beat 7: three clumps, the longest walk back): the child, at his own slow pace, fetches the whole line back with no rescue: the way back is not stuck
+ok 46 - planted: with the fetch clock off the child is rescued while he is still walking back for them
+ok 47 - no-line-go: nobody in his line (the cages left shut), he walks through the reeds that start before the stretch and on to the sealed door, no wait for a look
+ok 48 - planted: with no-line-go off the middle stands in the clump before the stretch waiting for a look that never comes, until the clock runs out
+ok 49 - the reading follows the kit row: the boa is posted and still-beaten, the snake walks
+ok 50 - a posted animal stillness beats reads as the freeze (L), never a fight (normal)
+ok 51 - a walking animal still reads as a fight or its trick, never the freeze (normal)
+ok 52 - a posted animal stillness beats reads as the freeze (L), never a fight (easy)
+ok 53 - a walking animal still reads as a fight or its trick, never the freeze (easy)
+ok 54 - the move letter: a posted animal stillness beats is L, a plain animal F
+ok 55 - enemy by a landing: a posted boa is measured from its body, a walking snake from its patrol span
+ok 56 - rideWheel ON, 2-6's row: every tier reaches the shrine, rides every wheel both ways round, no pond, across inside a turn
+ok 57 - PLANTED: rideWheel OFF, every tier scrambles bucket to bucket on 2-6's row instead of riding (RED)
+ok 58 - the meter's wheel channel prices every wheel on 2-6's row: a board each (every moment boards: 0 bits), a step-off each but the 'in' streets
+ok 59 - the tower's turns, 2-6's row: the middle and the expert finish with NO rescue, seeds 1, 2, 20 and 28 (ENG-26e)
+ok 60 - PLANTED: trunkCatch OFF, a double that grabs a trunk or turn vine straight off the ground flicks him off it: rescues come back (RED)
+# Subtest: (control) an entry added to a list FAILs
+ok 61 - (control) an entry added to a list FAILs
+ok 62 - (new list) a list the base does not have is a new list, and passes with a note
+# Subtest: (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+ok 63 - (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+# tests 63
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 46986.805254
+== 7 test file(s): PASS, 0.8 min
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+== buildcheck: PASS, 0.6 min
+tipwalk: PASS
+== tipwalk: PASS, 0.4 min
+rolledplan shard 10/10: PASS (9 lines: buildcheck, tipwalk, tools/difficulty/darkChannel.test.ts, tools/engine/sideWall.test.ts, tools/inspect/chaseBots.test.ts, tools/inspect/lineBot.test.ts, tools/inspect/posted.test.ts, tools/inspect/rowWheels.test.ts, tools/perf/knowncheck.test.mjs)

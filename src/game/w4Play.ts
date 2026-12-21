@@ -16,20 +16,22 @@ import { bakeW4Bent, drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
-import { capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
+import { COLLAR_AT, drawCollar } from './collarArt.ts';
+import { drawKeepHorn, drawKeepPose, isKeepPose, keepPoseSize, type KeepPose } from './keepArt.ts';
+import { bristleGrace, CAP, capBlocks, fumbleHorn, HORN, looking, newCapuchin, SCOOT, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
+import { sound } from './audio.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
-import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
+import { ROCK, rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
 import { besideDot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
-import { stillOnNet, type Net } from './net.ts';
+import { NET, stillOnNet, type Net } from './net.ts';
 import { drawSlitPatch, drawTangledDot } from './netArt.ts';
-import { atSlit, dotAtSlit, newScout, newSlit, scoutAt, slitOpen, slitTimes, stepScout, stepSlit, tripHazard, type ScoutState, type Slit, type SlitState, type SlitTimes } from './w4Net.ts';
+import { SLIT_CUE, SLIT_WHERE, atSlit, byFarKnot, dotAtSlit, newScout, newSlit, newSlitCue, scoutAt, slitMark, slitOpen, slitTimes, stepScout, stepSlit, stepSlitCue, tripHazard, type ScoutState, type Slit, type SlitCue, type SlitState, type SlitTimes } from './w4Net.ts';
 import { isEasy } from './difficulty.ts';
 import { zoneState, type Zone } from './zones.ts';
-import { nestWind, type CliffNest } from './w4Nests.ts';
 import { TIMED } from './physics.ts';
 import type { Collectible, Platform, PlayerState as Player, Vine } from './types.ts';
 import { FONT_UI } from './fonts.ts';
@@ -106,8 +108,6 @@ export interface W4Extras {
   /** 4-3: what Dot says as the first boulder stops its fall, in place of the plain line (its dry steps are each a double jump up) */
   dryTip?: string;
   decor?: W4Decor[];
-  /** 4-8's nests on the cliff (w4Nests.ts): which cage each one is and the puzzle around it; a freed chick's parent blows a tailwind */
-  cliffNests?: CliffNest[];
   /** 4-9: the Sovereign overhead (her shadow, a feather) */
   omens?: Omen[];
   /**
@@ -127,6 +127,8 @@ export interface TipOpts {
   who?: 'Dot' | 'Pokey';
   teach?: true;
   story?: true;
+  /** a lesson he needs to get on (a gatekeeper's fruit, a guard's wind, the horn): said on every help setting (GuideOpts.warn) */
+  must?: true;
 }
 
 export interface W4Host {
@@ -146,11 +148,15 @@ export interface W4Host {
    * once per save on Tips by whichever line about it comes first (engine.ts GuideOpts.thing), `o.at` where that thing stands (the
    * ringing chime); `o.who` another speaker's (Pokey's); `o.teach`: the stage's own teach (GuideOpts.teach), said on Tips too; `o.story`:
    * the stage's own story moment, said after whatever card is up, never dropped (a story line the stage lays: engine.ts GuideOpts `laid`,
-   * its 60 s wait; the caught lines, ENG-45B). (One options bag since REL-45 joined 4-3's thing/at and 4-5's who/teach/story)
+   * its 60 s wait; the caught lines, ENG-45B); `o.must`: a lesson he needs to get on, said on every help setting (GuideOpts.warn; 4-8's
+   * gatekeepers, ENG-48A). (One options bag since REL-45 joined 4-3's thing/at and 4-5's who/teach/story; REL-48 joined 4-8's must)
    */
   tip(key: string, text: string, seconds: number, o?: TipOpts): void;
   /** a Dot line, every time (a note she reads aloud) */
   say?(text: string, seconds: number): void;
+  /** the moment a line was about has passed: take it down, up or waiting (DotGuide.tsx passedLine; a slit's "Not there!" once its far
+   *  knot is free, ENG-SLITCUE) */
+  unsay?(text: string): void;
   /** keep a find in the satchel SILENTLY (a note Dot has just read off a leaf): no bell, no burst, no card */
   keep?(findId: string): void;
   float(text: string, x: number, y: number, color: string): void;
@@ -268,6 +274,10 @@ export class W4Play {
   private readonly kt: KnotTimes = knotTimes(isEasy());
   private readonly st: SlitTimes = slitTimes(isEasy());
   private slits: Array<SlitState & { doneAt?: number }> = [];
+  /** by slit: he is on its net, or hangs by its far knot, while it is shut (Dot waits at its near edge for him: ENG-SLITCUE) */
+  private slitNear: boolean[] = [];
+  /** by slit: how long he has hung still in the wrong place, and when she last said where (w4Net.ts stepSlitCue) */
+  private slitCue: SlitCue[] = [];
   /** her scouting on each net with a marked way (Net.scout), by the net's id; the nets as last seen (drawOverNets) */
   private scouts = new Map<number, ScoutState>();
   private nets: readonly Net[] = [];
@@ -275,6 +285,23 @@ export class W4Play {
   private vineTied = new Map<number, number>();
   private monkeys: CapState[];
   private fruit: Array<{ state: 'hang' | 'fall' | 'ground' | 'gone'; x: number; y: number; vy: number; at: number }>;
+  /** a gatekeeper's screech shooing him back: until when (game time) and which way */
+  private shoo: { until: number; dir: 1 | -1 } | null = null;
+  /** the soldiers' rocks a horn lookout has called down (one each blow, where he was heading: RockDrops whose one cycle starts at the
+   *  horn), and the horns fumbled into the mist (by monkey, when and from where, the way it fell) */
+  readonly hornRocks: Array<RockDrop & { at: number }> = [];
+  readonly fumbles = new Map<number, { t: number; x: number; y: number; dir: 1 | -1 }>();
+  /** how many times a horn lookout has blown this visit (the bots' and tests' count: seen in the open) */
+  hornBlows = 0;
+  /**
+   * the send-back under way (capuchin.ts SCOOT): the x he is scooting back to (behind the water he last left), which way, how fast, and
+   * the horn lookout whose watch starts again when he gets there. Null: none
+   */
+  scoot: { to: number; dir: 1 | -1; speed: number; until: number; m: number } | null = null;
+  /** how many times a horn lookout has sent him back this visit (the bots' and tests' count) */
+  sendBacks = 0;
+  /** by horn lookout: the last place on its floor it could not see him (a veil's middle, or just past its stretch's end) */
+  private lastCover = new Map<number, number>();
   private chimeRang: number[];
   private rockHit = new Set<string>();
   /**
@@ -313,6 +340,8 @@ export class W4Play {
     this.pool = (w4.pools ?? []).map(() => 1);
     this.knots = (w4.knots ?? []).map(() => newKnot());
     this.slits = (w4.slits ?? []).map(() => newSlit());
+    this.slitNear = (w4.slits ?? []).map(() => false);
+    this.slitCue = (w4.slits ?? []).map(() => newSlitCue());
     this.monkeys = (w4.monkeys ?? []).map((m) => newCapuchin(m));
     this.fruit = (w4.fruit ?? []).map((f) => ({ state: 'hang', x: f.x, y: f.y, vy: 0, at: 0 }));
     this.chimeRang = (w4.chimes ?? []).map(() => -9);
@@ -337,11 +366,10 @@ export class W4Play {
   }
 
   /**
-   * one frame. Returns how much of his walking speed is left (shallow water slows a wade), any push the stage's own winds give him on
-   * top of the gust lanes (a freed eaglet's parent beating its wings: px/s, + to the right), and whether pouring water threw him back
+   * one frame. Returns how much of his walking speed is left (shallow water slows a wade), and whether pouring water threw him back
    * this frame (the engine takes his steering for a moment, FALLS.stagger, so the knock reads)
    */
-  step(dt: number, h: W4Host): { speed: number; wind: number; knocked: boolean } {
+  step(dt: number, h: W4Host): { speed: number; knocked: boolean } {
     const p = h.player;
     const w4 = this.w4;
     this.clock = h.t;
@@ -410,6 +438,27 @@ export class W4Play {
       }
     });
     if (this.rockHit.size > 64) this.rockHit.clear();
+    // the rocks a horn lookout called down: the grit as its shadow starts, the crash, a heart if it lands on him; gone once it has shattered
+    for (let k = this.hornRocks.length - 1; k >= 0; k--) {
+      const r = this.hornRocks[k];
+      const s = rockAt(r, h.t), key = `horn${r.at}`;
+      if (s.phase === 'warn' && !this.rockHit.has(key + 'w')) {
+        this.rockHit.add(key + 'w');
+        h.sfx('rockWarn');
+      }
+      if (s.phase === 'shatter' && !this.rockHit.has(key + 's')) {
+        this.rockHit.add(key + 's');
+        h.sfx('rock');
+        const k2 = rockShake(r, p.x, p.y);
+        if (k2 > 0) h.shake?.(k2);
+      }
+      if (!this.rockHit.has(key) && p.invincibleTimer <= 0 && rockHits(r, h.t, p.x, p.y, 64)) {
+        this.rockHit.add(key);
+        h.hurt(p.x >= r.x ? 1 : -1);
+        h.tip('w4:rockHit', 'Ouch! Stop before the shadow, and go once the rock has fallen', 3.2);
+      }
+      if (h.t - r.at > HORN_ROCK_LIFE) this.hornRocks.splice(k, 1);
+    }
 
     // patience: the fern frond unrolls for a sloth who waits on its spot; the mist settles for one who stands still; a bud opens and
     // lifts him; a spot in the shade of one that has grown does not fill (patience.ts)
@@ -496,7 +545,7 @@ export class W4Play {
       }
       if (!inFall(w, p.x, p.y, 64)) return;
       // a curtain of water to hide behind (4-5): it hides him and leaves him be
-      if (w.veil) h.tip('w4:veil', 'Behind the water nobody can see you. Wait here while she goes by', 3.2);
+      if (w.veil) h.tip('w4:veil', 'Behind falling water, nobody can see you. Wait here.', 3.2);
       else if (this.flow[i] > FALLS.trickle) {
         const v = fallPush(this.flow[i], p, dt);
         p.vy = v.vy;
@@ -534,13 +583,23 @@ export class W4Play {
         if (k && k.phase === 'tied') this.knots[s.knot] = { phase: 'flying', t: 0 };
       } else if (was.doneAt !== undefined) now.doneAt = was.doneAt;
       this.slits[i] = now;
+      // (ENG-SLITCUE) showing and saying the place: on its net (the net its tear is in), or hanging by the far knot only it frees, while it
+      // is shut and that knot still tied, Dot waits at the tear (drawFront); hanging still anywhere there but its place, she says where
+      const far = (w4.knots ?? [])[s.knot];
+      const tied = !far || this.knots[s.knot]?.phase === 'tied';
+      const home = (h.nets ?? []).find((n) => !n.off && s.x >= n.x0 && s.x <= n.x1 && s.y >= n.top && s.y <= n.bottom);
+      const near = now.phase === 'shut' && tied && p.netId !== undefined && (p.netId === home?.id || (!!far && byFarKnot(far, p.x, p.y, NET.hands)));
+      this.slitNear[i] = near;
+      const cue = stepSlitCue(this.slitCue[i], near && stillOnNet(p) && !atSlit(s, p.x, p.y, this.st), dt, h.t);
+      this.slitCue[i] = { t: cue.t, at: cue.at };
+      if (cue.say && SLIT_WHERE) h.say?.(SLIT_WHERE, 3.4);
     });
 
     // she scouts: on a net with a marked way she sits on the next hold he needs (w4Net.ts); not while she is out on a knot or a slit
     this.nets = h.nets ?? [];
     for (const n of this.nets) {
       if (!n.scout?.length) continue;
-      const busy = this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back') || this.slits.some((q) => q.phase === 'through' || (q.phase === 'shut' && q.t > 0));
+      const busy = this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back') || this.slits.some((q, j) => q.phase === 'through' || (q.phase === 'shut' && (q.t > 0 || this.slitNear[j])));
       this.scouts.set(n.id, stepScout(n.scout, this.scouts.get(n.id) ?? newScout(), { x: p.x, y: p.y - 70 }, p.netId === n.id && !busy, dt));
     }
 
@@ -571,6 +630,8 @@ export class W4Play {
       }
       if (now.phase === 'free' && was.phase !== 'free') {
         now.freedAt = h.t;
+        // (a far knot freed through its slit: her "Not there!" is old news, down now if it is up or waiting: ENG-SLITCUE)
+        if ((w4.slits ?? []).some((s, j) => s.knot === i && this.slitCue[j]?.at > -Infinity)) h.unsay?.(SLIT_WHERE);
         h.sfx('knot');
         h.float('DOT PICKED THE KNOT!', k.x, k.y - 30, '#a7f3d0');
       } else if (was.freedAt !== undefined) now.freedAt = was.freedAt;
@@ -616,7 +677,10 @@ export class W4Play {
     // the capuchins
     (w4.monkeys ?? []).forEach((m, i) => {
       const s = this.monkeys[i];
-      if (Math.abs(s.x - p.x) > 1200 && s.mode !== 'flee') return;
+      // (a monkey far from him rests, unless he is on or near the stretch it watches or paces: a horn lookout watches its floor from its
+      // own ledge well away)
+      const onIts = m.x0 !== undefined && m.x1 !== undefined && p.x > m.x0 - 600 && p.x < m.x1 + 600;
+      if (Math.abs(s.x - p.x) > 1200 && s.mode !== 'flee' && !onIts) return;
       if (m.job === 'thief') {
         const hit = !!h.punch && Math.abs(h.punch.x - s.x) < 50 && Math.abs(h.punch.y - (s.y - 20)) < 50;
         const ev = stepThief(m, s, p.x, p.y, hit, dt);
@@ -636,13 +700,45 @@ export class W4Play {
           h.float('IT DROPPED IT!', s.x, s.y - 60, '#fde68a');
         }
       } else if (m.job === 'lookout') {
-        const ev = stepLookout(m, s, p.x, h.hidden, lying, dt);
-        if (s.mode === 'stare') h.tip('w4:lookout', 'That monkey is watching! Get under cover before it shouts', 3);
+        // (a horn lookout: the last place on its floor it could not see him, where a send-back takes him)
+        if (m.horn) this.noteCover(i, m, s, p.x, p.y);
+        const ev = stepLookout(m, s, p.x, h.hidden || this.scoot?.m === i, lying, dt, h.t);
+        // (a horn lookout starting to bristle: time for the slowest player to reach the nearest water or past its stretch, capuchin.ts)
+        if (m.horn && s.mode === 'stare' && s.t === 0) {
+          const big = 1e9;
+          s.grace = bristleGrace(m, p.x, [...this.hornVeils(m).map((w) => [w.x, w.x + w.width] as const), [-big, m.x0 ?? -big], [m.x1 ?? big, big]]);
+        }
+        const keeper = m.stair !== undefined;
+        // (the horn lookout fumbles its horn as he reaches the top: the played beat, once a visit)
+        if (m.horn && !s.fumbled && Math.abs(p.x - m.horn.fumble) < 40 && Math.abs(p.y - s.y) < 200) {
+          fumbleHorn(s);
+          this.fumbles.set(i, { t: h.t, x: s.x, y: s.y, dir: lookAway(m, s) });
+          h.sfx('monkey');
+          h.float('NO, NO, NO!', s.x, s.y - 80, '#fde68a');
+        }
+        if (s.mode === 'stare') {
+          if (keeper) h.tip('w4:keeper', 'That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look', 3.4, { must: true });
+          else if (m.horn) h.tip('w4:hornlook', "It's looking! Hide behind the falling water before it blows its horn", 3.4, { must: true });
+          else h.tip('w4:lookout', 'That monkey is watching! Get under cover before it shouts', 3);
+        }
         if (ev.screech) {
           h.sfx('monkey');
-          h.float('EEK EEK!', s.x, s.y - 70, '#fca5a5');
-          h.screech(s.x);
-          h.tip('w4:screech', 'It gave you away! Knock some fruit down, and it will be too busy to look', 3.6);
+          if (m.horn) {
+            // (the horn: the soldiers above drop a rock where he is heading, its shadow first; never into a fall he could hide in)
+            sound.playHorn();
+            this.hornBlows++;
+            h.float('HOOOO!', s.x, s.y - 80, '#fca5a5');
+            this.hornRocks.push(hornRock(m, p.x, p.vx, h.t, w4.falls ?? []));
+            // (and he scoots back behind the water he last left: no life, no heart; its watch starts again when he is there)
+            this.sendBack(i, m, s, p.x, p.facing, h.t);
+            h.tip('w4:hornHit', 'It spotted you! Back behind the falling water.', 3.2, { must: true });
+          } else {
+            h.float('EEK EEK!', s.x, s.y - 70, '#fca5a5');
+            // (a gatekeeper shoos him back a step, and calls nobody: the lead's ruling A, 12-15; any other lookout calls the Sovereign)
+            if (keeper) this.shoo = { until: h.t + CAP.shooFor, dir: p.x >= s.x ? 1 : -1 };
+            else h.screech(s.x);
+            h.tip('w4:screech', 'It gave you away! Knock some fruit down, and it will be too busy to look', 3.6);
+          }
         }
         if (ev.ate) {
           const f = this.fruit.find((q) => q.state === 'ground' && q.x === ev.ate!.x && q.y === ev.ate!.y);
@@ -667,21 +763,67 @@ export class W4Play {
             if (Math.abs(p.x - s.x) < 400) h.tip('w4:blowOff', 'Now! Run past before it climbs back up', 2.6);
           }
         }
-        if (capBlocks(m, s, p.x) && p.y < s.y + 40 && p.y > s.y - GUARD_LEAP) {
-          // a guard on its feet will not let him by: he bumps back off it (and a jump over it meets it leaping up at him)
-          p.x = s.x + (p.x >= s.x ? 30 : -30);
-          p.vx = 0;
-          h.tip('w4:guard', 'The guard will not let you pass. Wait for the wind to blow it over', 3.2);
-        }
+      }
+      if (capBlocks(m, s, p.x) && p.y < s.y + 40 && p.y > s.y - GUARD_LEAP) {
+        // a guard on its feet, or a gatekeeper not eating, will not let him by: he bumps back off it (and a jump over it meets it leaping
+        // up at him)
+        p.x = s.x + (p.x >= s.x ? 30 : -30);
+        p.vx = 0;
+        if (m.job === 'guard') h.tip('w4:guard', 'The guard will not let you pass. Wait for the wind to blow it over', 3.2, { must: true });
+        else h.tip('w4:keeper', 'That lookout will not let you up. Knock some fruit down for it, and slip past while it eats', 3.4, { must: true });
       }
     });
+    // (a gatekeeper's screech shoos him back a step: away from it, a moment, no hurt)
+    if (this.shoo && h.t < this.shoo.until && !p.climbing) p.vx = this.shoo.dir * CAP.shoo;
+    else this.shoo = null;
+    // (a horn lookout's send-back: he scoots back to the water he left, his thumb's steering held off (knocked); there, its watch restarts)
+    const sc = this.scoot;
+    if (sc) {
+      // (the last step is no longer than any other: within one frame's run of the water he is set in it)
+      const close = (sc.to - p.x) * sc.dir <= sc.speed * dt || h.t >= sc.until;
+      if (close || p.climbing || p.hanging || p.isVineSwinging) {
+        if (close) {
+          p.x = sc.to;
+          p.vx = 0;
+        }
+        // (there: its watch starts again, and the horn's beat is over: it looks, so stepping straight back out is seen)
+        const ms = this.monkeys[sc.m];
+        ms.lookFrom = h.t;
+        if (ms.mode === 'screech') {
+          ms.mode = 'sit';
+          ms.t = 0;
+        }
+        this.scoot = null;
+      } else {
+        p.vx = sc.dir * sc.speed;
+        p.facing = sc.dir;
+        knocked = true;
+      }
+    }
     // the Sovereign overhead (4-9): each omen plays once, the first time he passes it
     (w4.omens ?? []).forEach((o, i) => {
       if (!Number.isNaN(this.omenAt[i]) || p.x < o.x) return;
       this.omenAt[i] = h.t;
       if (o.kind === 'shadow') h.sfx('cry');
     });
-    return { speed, wind: w4.cliffNests?.length ? nestWind(h.collectibles, p.x, p.y, p.grounded, h.t) : 0, knocked };
+    return { speed, knocked };
+  }
+
+  /**
+   * A horn lookout watching the floor he is on from off the screen (camX..camX + viewW, world px): which edge it watches from, and how
+   * strong that edge's glow is: faint while it watches, pulsing while it bristles or blows, nothing while it is turned away or has fumbled
+   * its horn, or when it is on the screen (then he sees it). The engine draws it (engine.ts drawAmberEdge).
+   */
+  lookEdge(px: number, camX: number, viewW: number, t: number): { fromLeft: boolean; k: number } | null {
+    const ms = this.w4.monkeys ?? [];
+    for (let i = 0; i < ms.length; i++) {
+      const m = ms[i], s = this.monkeys[i];
+      if (!m.horn || s.fumbled || px < (m.x0 ?? 0) - 150 || px > (m.x1 ?? 0)) continue;
+      if (s.x >= camX && s.x <= camX + viewW) continue;
+      const k = s.mode === 'stare' || s.mode === 'screech' ? 0.6 + 0.4 * Math.sin(t * 11) : looking(m, t, s) ? 0.28 : 0;
+      if (k > 0) return { fromLeft: s.x < camX, k };
+    }
+    return null;
   }
 
   /**
@@ -724,6 +866,7 @@ export class W4Play {
     });
     for (const u of w4.updrafts ?? []) if (near((u.x0 + u.x1) / 2)) drawUpdraft(ctx, u, t);
     for (const r of w4.rocks ?? []) if (near(r.x)) drawRockFx(ctx, r, t);
+    for (const r of this.hornRocks) if (near(r.x)) drawRockFx(ctx, r, t);
     (w4.patience ?? []).forEach((s, i) => {
       // (a frond by its whole drawn span, root to the bridge's far end: by its root alone it was culled once he was past halfway across,
       //  and he walked on air over a solid bridge, Matt's play of 0.10.14, ENG-43FIX)
@@ -765,6 +908,15 @@ export class W4Play {
       drawFruit(ctx, f.x, f.y);
     });
     (w4.monkeys ?? []).forEach((m, i) => near(this.monkeys[i].x) && drawMonkey(ctx, m, this.monkeys[i], t));
+    // (a fumbled horn tumbling over the lip into the mist: the played beat, HORN.fumble s)
+    this.fumbles.forEach((f) => {
+      const q = fumbledHorn(f, t - f.t);
+      if (!q) return;
+      ctx.save();
+      ctx.globalAlpha = q.alpha;
+      drawHorn(ctx, q.x, q.y, 24, q.rot, f.dir);
+      ctx.restore();
+    });
     (w4.omens ?? []).forEach((o, i) => {
       const since = t - this.omenAt[i];
       if (!(since >= 0)) return;
@@ -999,7 +1151,8 @@ export class W4Play {
   dotOut(): boolean {
     // (every knot: a vine's or a rope's as well as a net's; the lead 12-15: the same fault, fixed once)
     if (this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back' || (k.phase === 'tied' && k.t > 0))) return true;
-    if (this.slits.some((q) => q.phase === 'through' || (q.phase === 'shut' && q.t > 0))) return true;
+    // (and waiting at a slit's near edge for him: ENG-SLITCUE)
+    if (this.slits.some((q, i) => q.phase === 'through' || (q.phase === 'shut' && (q.t > 0 || this.slitNear[i])))) return true;
     for (const n of this.nets) {
       const st = this.scouts.get(n.id);
       if (st && n.scout && scoutAt(n.scout, st)) return true;
@@ -1026,8 +1179,9 @@ export class W4Play {
     (this.w4.knots ?? []).forEach((k, i) => k.releases.kind === 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
   }
 
-  /** standing still on a mist spot, the view drifts over to the way up it is showing him: where to look, and how much (0..1) */
-  look(px: number, feetY: number): MistLook | null {
+  /** standing still on a mist spot, the view drifts over to the way up it is showing him: where to look, and how much (0..1). `vw`: the
+   *  view's width (world px), so a monkey at its moment is framed whole */
+  look(px: number, feetY: number, vw?: number): MistLook | null {
     let best: MistLook | null = null;
     (this.w4.patience ?? []).forEach((s, i) => {
       if (s.kind !== 'mist' || !s.area || !onSpot(s, px, feetY)) return;
@@ -1056,6 +1210,13 @@ export class W4Play {
       // under the bubble, so `leftX`: the view puts the knot near its left edge, beside the bubble in the middle)
       if (u > 0 && (!best || u > best.u)) best = { x: k.x, y: Math.min((k.y + feetY) / 2, k.y + 60), u, leftX: k.x };
     });
+    // a shut slit he hangs still beside in the wrong place (ENG-SLITCUE): the view eases over between him and its hold place, so the tear,
+    // Dot waiting at it and the mark are on screen with him, upright too (Matt, 12-19: at the net's top right, upright, they were not)
+    (this.w4.slits ?? []).forEach((s, i) => {
+      if (!this.slitNear[i] || this.slits[i].phase !== 'shut') return;
+      const u = Math.min(1, (this.slitCue[i]?.t ?? 0) / SLIT_CUE.frame);
+      if (u > 0 && (!best || u > best.u)) best = { x: (px + (s.x0 + s.x1) / 2) / 2, y: Math.min(feetY, s.feet) - 60, u };
+    });
     // 4-3's tree falls: on the terrace at the foot of a fall that still pours (or jumping up into it), far enough from the tree that it would be behind the
     // view, the view centres between him and the tree, a little toward the tree (they are 340-360 px apart there: both fit the 440 px of
     // an upright phone, the trunk clear of the edge). The engine keeps him in view
@@ -1066,6 +1227,16 @@ export class W4Play {
       const u = Math.max(0, Math.min(1, (px - ft.x - 110) / 140));
       if (u > 0 && (!best || u > best.u)) best = { x: ft.x + (px - ft.x) * 0.46, y: feetY - 120, u };
     }
+    // 4-8's capuchins at their moment (the lead's ruling, 12-15): a gatekeeper eating while he slips past it on its floor (he watches it to
+    // time his pass), and the horn lookout fumbling its horn at the top: the view frames the monkey whole, him beside it when both fit,
+    // upright too (on the narrow view the monkey first: it is the point of the moment)
+    (this.w4.monkeys ?? []).forEach((m, i) => {
+      const s = this.monkeys[i];
+      const eats = m.stair !== undefined && (s.mode === 'eat' || s.mode === 'lured') && Math.abs(feetY - m.y) < 40 && Math.abs(s.x - px) < MOMENT.near;
+      const fumbles = !!m.horn && s.mode === 'fumble';
+      if (!eats && !fumbles) return;
+      best = { x: frameMoment(px, s.x, vw), y: fumbles ? s.y - 60 : feetY - 90, u: 1 };
+    });
     return best;
   }
 
@@ -1073,7 +1244,7 @@ export class W4Play {
   drawFront(ctx: CanvasRenderingContext2D, platforms: Platform[], t: number) {
     const v = this.view;
     // Dot at a slit: over him, in its open middle (drawSlitDot)
-    (this.w4.slits ?? []).forEach((s, i) => s.x > v.x0 - 300 && s.x < v.x1 + 300 && drawSlitDot(ctx, s, this.slits[i], t, this.st));
+    (this.w4.slits ?? []).forEach((s, i) => s.x > v.x0 - 300 && s.x < v.x1 + 300 && drawSlitDot(ctx, s, this.slits[i], t, this.st, this.slitNear[i]));
     (this.w4.falls ?? []).forEach((w) => w.veil && w.x + w.width > v.x0 - 300 && w.x < v.x1 + 300 && drawVeil(ctx, w, t));
     (this.w4.patience ?? []).forEach((s, i) => {
       if (s.kind !== 'mist' || s.area) return; // (a band of mist is drawn as one bank, behind him: drawBack)
@@ -1083,6 +1254,46 @@ export class W4Play {
         if (pl) drawMist(ctx, pl, 1 - show, t);
       }
     });
+  }
+
+  /** a horn lookout's veils: the falls with a veil over its stretch, on its floor */
+  private hornVeils(m: Capuchin): Waterfall[] {
+    return (this.w4.falls ?? []).filter((w) => w.veil && w.x + w.width > (m.x0 ?? 0) && w.x < (m.x1 ?? 0) && Math.abs(w.bottom - m.horn!.ground) < 2);
+  }
+
+  /** he is on a horn lookout's floor where it cannot see him: inside one of its veils, or past either end of its stretch. Kept per lookout.
+   *  A veil he dashes through while it bristles at him is not cover he was safe in (capuchin.ts HORN.calm): only a calm one counts */
+  private noteCover(i: number, m: Capuchin, s: CapState, px: number, py: number) {
+    if (Math.abs(py - m.horn!.ground) > 40 || s.mode === 'stare' || s.mode === 'screech') return;
+    const x0 = m.x0 ?? px, x1 = m.x1 ?? px;
+    if (px < x0) this.lastCover.set(i, x0 - SCOOT.outside);
+    else if (px > x1) this.lastCover.set(i, x1 + SCOOT.outside);
+    else {
+      const v = this.hornVeils(m).find((w) => inFall(w, px, py, 64));
+      if (v) this.lastCover.set(i, v.x + v.width / 2);
+    }
+  }
+
+  /**
+   * A horn lookout `i` has blown at him in the open at px: the scoot back to the last place on its floor it could not see him (when he
+   * was never in cover there, the nearest cover behind him), at SCOOT.speed or faster, so it always takes at most SCOOT.most (capuchin.ts)
+   */
+  private sendBack(i: number, m: Capuchin, s: CapState, px: number, facing: number, t: number) {
+    // (no cover noted on its floor (he came onto it in its sight): the nearest behind him, a veil or past the stretch's end; never ahead)
+    const covers = [...this.hornVeils(m).map((w) => w.x + w.width / 2), (m.x0 ?? px) - SCOOT.outside, (m.x1 ?? px) + SCOOT.outside];
+    const behind = covers.filter((x) => (x - px) * facing <= 0).sort((a, b) => Math.abs(a - px) - Math.abs(b - px))[0];
+    const to = this.lastCover.get(i) ?? behind ?? covers.sort((a, b) => Math.abs(a - px) - Math.abs(b - px))[0];
+    const d = Math.abs(to - px);
+    // (it blew: the screech's own rest must not hide the watch that starts again behind the water; it watches him all the way back)
+    s.cool = 0;
+    s.lookFrom = t;
+    this.sendBacks++;
+    if (d < 1) {
+      s.lookFrom = t;
+      return;
+    }
+    const speed = Math.max(SCOOT.speed, d / SCOOT.most);
+    this.scoot = { to, dir: to > px ? 1 : -1, speed, until: t + d / speed + 0.2, m: i };
   }
 
   /** is he behind a pouring fall? (a hiding place from lookouts and the Sovereign) */
@@ -1671,51 +1882,57 @@ export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: Pati
 /** is a knot drawn as the code ring (a vine's or a rope's knot), not as part of a painted net bundle (a net's knot)? */
 export const knotRing = (k: Pick<DotKnot, 'releases'>): boolean => k.releases.kind !== 'net';
 
+/** the glowing mark of a place he waits at (a knot's spot, a slit's hold place: ENG-SLITCUE): a soft glow at his feet with Dot's little
+ *  landing mark in it, and a ring round it that fills as he keeps still (`lit`, 0..1); `mark` its brightness (0 = gone) */
+export function drawSpotMark(ctx: CanvasRenderingContext2D, cx: number, gy: number, rx: number, mark: number, lit: number, t: number) {
+  ctx.save();
+  const pulse = 0.75 + 0.25 * Math.sin(t * 3.2);
+  ctx.globalAlpha = mark;
+  const g = ctx.createRadialGradient(cx, gy, 2, cx, gy, rx);
+  g.addColorStop(0, `rgba(190, 255, 220, ${0.7 * pulse + 0.25 * lit})`);
+  g.addColorStop(0.6, `rgba(110, 231, 183, ${0.38 * pulse + 0.2 * lit})`);
+  g.addColorStop(1, 'rgba(110, 231, 183, 0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(cx, gy, rx, 15, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // the landing mark: three little strokes, like a hummingbird's footprint
+  ctx.strokeStyle = `rgba(236, 253, 245, ${0.7 + 0.3 * lit})`;
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = 'round';
+  for (const a of [-0.55, 0, 0.55]) {
+    ctx.beginPath();
+    ctx.moveTo(cx, gy + 3);
+    ctx.lineTo(cx + Math.sin(a) * 11, gy + 3 - Math.cos(a) * 7);
+    ctx.stroke();
+  }
+  // its rim, faint, so the spot reads as a place to stand; and how long he has kept still: the ring fills, and stays full while she
+  // is up there
+  ctx.strokeStyle = `rgba(167, 243, 208, ${0.35 + 0.2 * pulse})`;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(cx, gy, rx - 6, 10, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  if (lit > 0) {
+    ctx.strokeStyle = 'rgba(236, 253, 245, 0.9)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(cx, gy, rx - 6, 10, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lit);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
 /** a knot, its spot's mark and Dot at it (exported for its draw test) */
 export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number, T: KnotTimes) {
   ctx.save();
   // the spot he waits on: a soft glow on the ground with Dot's little landing mark in it, and a ring round it that fills as he keeps still
   const mark = knotMark(st, st.freedAt === undefined ? 0 : t - st.freedAt);
   if (mark > 0) {
-    const cx = knotSpotX(k);
-    const rx = Math.max(34, (k.x1 - k.x0) / 2 + 16);
-    const gy = k.ground - 2;
-    const pulse = 0.75 + 0.25 * Math.sin(t * 3.2);
-    const lit = st.phase === 'tied' ? Math.min(1, st.t / T.ask) : 1;
-    ctx.globalAlpha = mark;
-    const g = ctx.createRadialGradient(cx, gy, 2, cx, gy, rx);
-    g.addColorStop(0, `rgba(190, 255, 220, ${0.7 * pulse + 0.25 * lit})`);
-    g.addColorStop(0.6, `rgba(110, 231, 183, ${0.38 * pulse + 0.2 * lit})`);
-    g.addColorStop(1, 'rgba(110, 231, 183, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.ellipse(cx, gy, rx, 15, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // the landing mark: three little strokes, like a hummingbird's footprint
-    ctx.strokeStyle = `rgba(236, 253, 245, ${0.7 + 0.3 * lit})`;
-    ctx.lineWidth = 2.5;
+    drawSpotMark(ctx, knotSpotX(k), k.ground - 2, Math.max(34, (k.x1 - k.x0) / 2 + 16), mark, st.phase === 'tied' ? Math.min(1, st.t / T.ask) : 1, t);
+    // (its knot ring is stroked with the mark's round ends, as before the mark had its own function)
     ctx.lineCap = 'round';
-    for (const a of [-0.55, 0, 0.55]) {
-      ctx.beginPath();
-      ctx.moveTo(cx, gy + 3);
-      ctx.lineTo(cx + Math.sin(a) * 11, gy + 3 - Math.cos(a) * 7);
-      ctx.stroke();
-    }
-    // its rim, faint, so the spot reads as a place to stand; and how long he has kept still: the ring fills, and stays full while she
-    // is up there
-    ctx.strokeStyle = `rgba(167, 243, 208, ${0.35 + 0.2 * pulse})`;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(cx, gy, rx - 6, 10, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    if (lit > 0) {
-      ctx.strokeStyle = 'rgba(236, 253, 245, 0.9)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.ellipse(cx, gy, rx - 6, 10, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lit);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
   }
   // (a knot that frees a net is the painted bundle's own knot, netArt.ts: no code ring is drawn there, the lead 12-15)
   if (st.phase !== 'free' && knotRing(k)) {
@@ -1768,17 +1985,23 @@ export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotStat
 
 /** a slit torn in a net (w4Net.ts): its two painted patches cross-faded as he holds it open (netArt.ts drawSlitPatch); Dot at it is
  *  drawn in FRONT of him (drawSlitDot, from drawFront: the lead 12-15, she showed behind his head) */
-function drawSlit(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState & { doneAt?: number }, t: number, T: SlitTimes) {
-  drawSlitPatch(ctx, s.x, s.y, slitOpen(st, T, st.doneAt === undefined ? 0 : t - st.doneAt));
+export function drawSlit(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState & { doneAt?: number }, t: number, T: SlitTimes) {
+  const since = st.doneAt === undefined ? 0 : t - st.doneAt;
+  drawSlitPatch(ctx, s.x, s.y, slitOpen(st, T, since));
+  // (ENG-SLITCUE) its hold place: the knot spot's own glowing mark (drawSpotMark), lit while it is shut, its ring filling as he holds it
+  // open, fading once she is through (w4Net.ts slitMark). Easy's wider place, a wider mark
+  const mark = slitMark(st, since);
+  if (mark > 0) drawSpotMark(ctx, (s.x0 + s.x1) / 2, s.feet - 2, Math.max(34, (s.x1 - s.x0) / 2 + T.wider + 16), mark, st.phase === 'shut' ? Math.min(1, st.t / T.hold) : 1, t);
 }
 
-/** Dot waiting in a slit's open middle and slipping through it (w4Net.ts dotAtSlit), drawn over Pokey */
-function drawSlitDot(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState, t: number, T: SlitTimes) {
-  const d = dotAtSlit(s, st, t, T);
+/** Dot waiting at a slit's near edge for him (`waiting`: he is on its net while it is shut), in its open middle as he holds it, and
+ *  slipping through it (w4Net.ts dotAtSlit), drawn over Pokey */
+export function drawSlitDot(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState, t: number, T: SlitTimes, waiting = false) {
+  const d = dotAtSlit(s, st, t, T, waiting);
   if (!d) return;
   ctx.save();
   ctx.globalAlpha = d.alpha;
-  drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, s.side === -1 ? 1 : -1, 0);
+  drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, d.face ?? (s.side === -1 ? 1 : -1), 0);
   ctx.restore();
 }
 
@@ -1861,12 +2084,23 @@ function drawFruit(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.restore();
 }
 
-/** the painted pose for what a monkey is doing */
-function monkeyPose(m: Capuchin, s: CapState): W4Piece {
+/**
+ * the painted pose for what a monkey is doing. A collared one (4-8's: the General's) wears its painted 4-8 pose where there is one
+ * (keepArt.ts): staring at him in the open it bristles, knocked over it sits dazed once its roll stops, and a horn lookout holding its horn
+ * sits with it, blows it and fumbles it; everything else is World 4's pose with the painted collar drawn on at its neck
+ */
+export function monkeyPose(m: Capuchin, s: CapState): W4Piece | KeepPose {
+  if (m.collar) {
+    if (s.mode === 'stare') return 'mkBristle';
+    if (s.mode === 'blown' && !m.blowOff && s.t >= CAP.tumble) return 'mkDazed';
+    if (m.horn && s.mode === 'fumble') return 'mkFumble';
+    if (m.horn && !s.fumbled && s.mode === 'screech') return 'mkHornblow';
+    if (m.horn && !s.fumbled && s.mode === 'sit') return 'mkHornsit';
+  }
   switch (s.mode) {
     case 'flee': return s.carrying ? 'capRunPetal' : 'capWalk';
     case 'tease': return s.carrying ? 'capHoldPetal' : 'capFists';
-    case 'dropped': case 'blown': return 'capStartled';
+    case 'dropped': case 'blown': case 'fumble': return 'capStartled';
     case 'stare': return 'capWorried';
     case 'screech': return 'capScreech';
     case 'lured': return 'capWalk';
@@ -1876,32 +2110,92 @@ function monkeyPose(m: Capuchin, s: CapState): W4Piece {
   }
 }
 
-function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: number) {
+/** how a monkey is drawn this frame: its painted pose, where its feet's middle is (x, y), its width, its turn about its middle (rad),
+ *  its fade, mirrored. drawMonkey draws exactly this; the tests read it (guardRow.test.ts: a knocked-over guard never leaves its ledge).
+ *  Not for a 4-9 guard blown clean off (drawBlownOff) */
+export function monkeyDrawn(m: Capuchin, s: CapState, t: number): { pose: W4Piece | KeepPose; x: number; y: number; w: number; rot: number; alpha: number; flip: boolean } {
+  if (s.mode === 'blown' && s.t < CAP.tumble) {
+    // knocked over: one roll the wind's way along its ledge (tumbleX moves it), then it lies dazed where it stopped
+    const dir = s.fell ?? 1, u = Math.min(1, s.t / CAP.tumble);
+    return { pose: 'capStartled', x: s.x, y: s.y, w: 64, rot: u < 1 ? dir * u * Math.PI * 2 : 0, alpha: 1, flip: dir < 0 };
+  }
   const moving = s.mode === 'flee' || s.mode === 'lured' || s.mode === 'pace';
-  const left = m.job === 'guard' ? s.dir < 0 : s.mode === 'flee' ? (m.path?.[s.post]?.x ?? s.x) < s.x : s.mode === 'lured' ? (s.fruit?.x ?? s.x) < s.x : false;
+  const left = m.job === 'guard' ? s.dir < 0 : s.mode === 'flee' ? (m.path?.[s.post]?.x ?? s.x) < s.x : s.mode === 'lured' ? (s.fruit?.x ?? s.x) < s.x
+    : m.horn ? (looking(m, t, s) && !s.fumbled ? -lookAway(m, s) : lookAway(m, s)) < 0 : false;
   const bob = moving ? Math.abs(Math.sin(t * 14)) * 3 : 0;
+  const pose = monkeyPose(m, s);
+  if (s.mode === 'blown') {
+    // (its roll over: it lies where it stopped, facing the way it rolled)
+    const dir = s.fell ?? 1;
+    return { pose, x: s.x, y: s.y, w: isKeepPose(pose) ? keepPoseSize(pose).w : 64, rot: 0, alpha: 1, flip: dir < 0 };
+  }
+  return { pose, x: s.x, y: s.y - bob, w: isKeepPose(pose) ? keepPoseSize(pose).w : 70, rot: 0, alpha: 1, flip: left };
+}
+
+/** a staring monkey's '?' over its head (its bottom at y) */
+function drawStareMark(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  ctx.save();
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = `bold 20px ${FONT_UI}`;
+  ctx.fillText('?', x - 5, y);
+  ctx.restore();
+}
+
+/** a knocked-over guard lying dazed (after its roll): three little sparks circling over its head (a small code-drawn touch) */
+function drawDazed(ctx: CanvasRenderingContext2D, x: number, top: number, t: number) {
+  ctx.save();
+  ctx.fillStyle = '#fde68a';
+  for (let k = 0; k < 3; k++) {
+    const a = t * 4 + (k * Math.PI * 2) / 3;
+    ctx.beginPath();
+    ctx.arc(x + Math.cos(a) * 16, top - 6 + Math.sin(a) * 5, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: number) {
   if (s.mode === 'blown' && m.blowOff) {
     drawBlownOff(ctx, m, s);
     return;
   }
-  if (s.mode === 'blown') {
-    if (drawW4(ctx, 'capStartled', s.x + s.t * 300, s.y - s.t * 60, 64, { rot: s.t * 8, alpha: Math.max(0, 1 - s.t / 0.8) })) return;
-  } else if (drawW4(ctx, monkeyPose(m, s), s.x, s.y - bob, 70, { flip: left })) {
-    if (s.mode === 'stare') {
-      ctx.save();
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = `bold 20px ${FONT_UI}`;
-      ctx.fillText('?', s.x - 5, s.y - 82);
-      ctx.restore();
-    }
+  const d = monkeyDrawn(m, s, t);
+  const dazed = s.mode === 'blown' && s.t >= CAP.tumble;
+  if (isKeepPose(d.pose)) {
+    // (4-8's painted pose, the collar and any horn painted on: keepArt.ts; preloaded with the stage, stagePreload.ts 'w4-48')
+    drawKeepPose(ctx, d.pose, d.x, d.y, d.flip);
+    const h = keepPoseSize(d.pose).h;
+    if (s.mode === 'stare') drawStareMark(ctx, d.x, d.y - h - 6);
+    if (dazed) drawDazed(ctx, d.x, d.y - h + 10, t);
     return;
   }
+  if (w4ArtReady()) {
+    const h = w4Height(d.pose, d.w);
+    if (d.rot) {
+      // (the roll turns it about its middle, so it rolls along the ledge rather than swinging from its feet)
+      ctx.save();
+      ctx.translate(d.x, d.y - h / 2);
+      ctx.rotate(d.rot);
+      drawW4(ctx, d.pose, 0, h / 2, d.w, { flip: d.flip });
+      if (m.collar) drawCollar(ctx, d.pose, 0, h / 2, d.w, h, d.flip);
+      ctx.restore();
+    } else {
+      drawW4(ctx, d.pose, d.x, d.y, d.w, { flip: d.flip });
+      // (the General's collar, at the pose's neck: collarArt.ts; the horn lookout's horn hangs from it until it is fumbled)
+      if (m.collar) drawCollar(ctx, d.pose, d.x, d.y, d.w, h, d.flip);
+      if (m.horn && !s.fumbled) drawHeldHorn(ctx, d.pose, d.x, d.y, d.w, h, d.flip);
+    }
+    if (s.mode === 'stare') drawStareMark(ctx, s.x, s.y - 76);
+    if (dazed) drawDazed(ctx, d.x, d.y - h, t);
+    return;
+  }
+  const bob = s.y - d.y;
   ctx.save();
-  ctx.translate(s.x, s.y);
-  if (s.mode === 'blown') {
-    ctx.globalAlpha = Math.max(0, 1 - s.t / 0.8);
-    ctx.translate(s.t * 300, -s.t * 60);
-    ctx.rotate(s.t * 8);
+  ctx.translate(d.x, d.y + bob);
+  if (d.rot) {
+    ctx.translate(0, -20);
+    ctx.rotate(d.rot);
+    ctx.translate(0, 20);
   }
   // tail, body, cream face under a dark cap
   ctx.strokeStyle = '#3b2416';
@@ -1943,6 +2237,7 @@ function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: 
     ctx.stroke();
   }
   ctx.restore();
+  if (dazed) drawDazed(ctx, d.x, d.y - 56, t);
 }
 
 function drawMist(ctx: CanvasRenderingContext2D, pl: Platform, a: number, t: number) {
@@ -2214,4 +2509,72 @@ function drawFeather(ctx: CanvasRenderingContext2D, o: Omen, since: number) {
   const rot = u < 1 ? Math.sin(since * 1.7 + 0.6) * 0.7 : 1.45;
   const a = since > OMEN.feather + OMEN.rest - 1 ? Math.max(0, OMEN.feather + OMEN.rest - since) : 1;
   drawFx(ctx, 'feather', x, y, 30, { rot, alpha: a, ay: 0.5 });
+}
+
+
+/** a horn rock lives this long (s): its warning, its fall from HORN.top, its shatter, and a little after */
+const HORN_ROCK_LIFE = 4;
+
+/** the way the horn lookout looks AWAY from its stretch (to the gorge): +1 right, -1 left */
+export function lookAway(m: Capuchin, s: CapState): 1 | -1 {
+  return ((m.x0 ?? s.x) + (m.x1 ?? s.x)) / 2 < s.x ? 1 : -1;
+}
+
+/**
+ * The rock a horn lookout calls down at game time `at` on a sloth at px moving at vx: aimed where he is heading (his speed over its warning
+ * and fall, at most HORN.lead ahead), kept inside its stretch, and never inside a fall he could hide in (moved out past its edge, the way
+ * he came from). One cycle: its shadow (`horn.warn`) starts now (cycle position = the warning's start, rockfall.ts rockAt's own clock).
+ */
+export function hornRock(m: Capuchin, px: number, vx: number, at: number, falls: readonly Waterfall[]): RockDrop & { at: number } {
+  const c = m.horn!;
+  const land = c.ground, top = land - HORN.top, fallT = (land - top) / ROCK.speed;
+  let x = px + Math.max(-HORN.lead, Math.min(HORN.lead, vx * (c.warn + fallT)));
+  x = Math.max(m.x0 ?? x, Math.min(m.x1 ?? x, x));
+  for (const w of falls) {
+    if (!w.veil) continue;
+    const pad = ROCK.radius + 6;
+    if (x > w.x - pad && x < w.x + w.width + pad) x = px <= w.x + w.width / 2 ? w.x - pad : w.x + w.width + pad;
+  }
+  const every = 1e6;
+  const warnAt = every - c.warn - fallT - ROCK.shatter;
+  return { x, top, land, every, warn: c.warn, offset: warnAt - at, at };
+}
+
+/** the horn on its collar cord (the painted horn, keepArt.ts), at the pose's neck: only on a World 4 pose (a horn lookout lured off its post
+ *  by a fruit); its painted 4-8 poses hold the horn themselves */
+function drawHeldHorn(ctx: CanvasRenderingContext2D, pose: W4Piece, x: number, bottom: number, w: number, h: number, flip: boolean) {
+  const a = COLLAR_AT[pose];
+  if (!a) return;
+  const m = flip ? -1 : 1;
+  const cx = x + (a.x - 0.5) * w * m + 10 * m, cy = bottom - h + a.y * h + 8;
+  drawHorn(ctx, cx, cy, w * 0.32, 0.5 * m, m);
+}
+
+/** the painted horn (keepArt.ts) `len` long, its middle at (x, y), turned `rot`, its bell the way `m` faces */
+export function drawHorn(ctx: CanvasRenderingContext2D, x: number, y: number, len: number, rot: number, m: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.scale(m, 1);
+  drawKeepHorn(ctx, len);
+  ctx.restore();
+}
+
+/** where a fumbled horn is `u` s after the fumble: tossed up and out over the lip the way it looks away, then falling into the mist; null
+ *  once it is gone (HORN.fumble) */
+export function fumbledHorn(f: { x: number; y: number; dir: 1 | -1 }, u: number): { x: number; y: number; rot: number; alpha: number } | null {
+  if (u < 0 || u >= HORN.fumble) return null;
+  return { x: f.x + f.dir * (40 + 170 * u), y: f.y - 60 - 260 * u + 700 * u * u, rot: f.dir * u * 7, alpha: Math.min(1, (HORN.fumble - u) / 0.6) };
+}
+
+/** MOMENT: a monkey at its moment is framed when he is this near it (px across), its sprite's half width with a margin (px), his own */
+export const MOMENT = { near: 420, monkey: 60, him: 34 } as const;
+
+/** the view's middle (x) that frames a monkey at mx whole, and him at px too when the view (vw wide) holds both; else the monkey first */
+export function frameMoment(px: number, mx: number, vw?: number): number {
+  const mid = (px + mx) / 2;
+  if (vw === undefined) return mid;
+  const lo = Math.min(px - MOMENT.him, mx - MOMENT.monkey), hi = Math.max(px + MOMENT.him, mx + MOMENT.monkey);
+  if (hi - lo <= vw) return Math.max(hi - vw / 2, Math.min(lo + vw / 2, mid));
+  return Math.max(mx + MOMENT.monkey - vw / 2, Math.min(mx - MOMENT.monkey + vw / 2, mid));
 }

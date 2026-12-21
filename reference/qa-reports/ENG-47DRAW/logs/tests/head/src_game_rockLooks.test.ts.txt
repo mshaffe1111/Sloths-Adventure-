@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: a toy row of 6 World 2 rocks: at least 2 pictures, no two neighbours alike
+ok 1 - a toy row of 6 World 2 rocks: at least 2 pictures, no two neighbours alike
+  ---
+  duration_ms: 0.796984
+  type: 'test'
+  ...
+# Subtest: every id pattern (runs of equal hashes too): no two neighbours alike, in every world, by x order not list order
+ok 2 - every id pattern (runs of equal hashes too): no two neighbours alike, in every world, by x order not list order
+  ---
+  duration_ms: 47.499213
+  type: 'test'
+  ...
+# Subtest: the same stage gets the same rocks every time (by id, not by chance)
+ok 3 - the same stage gets the same rocks every time (by id, not by chance)
+  ---
+  duration_ms: 0.876733
+  type: 'test'
+  ...
+# Subtest: only painted rocks get a look
+ok 4 - only painted rocks get a look
+  ---
+  duration_ms: 0.096614
+  type: 'test'
+  ...
+# Subtest: World 2's rock list is the world data's (W2_ART.rock), each one in World 2's inventory, ready and in scale with Pokey
+ok 5 - World 2's rock list is the world data's (W2_ART.rock), each one in World 2's inventory, ready and in scale with Pokey
+  ---
+  duration_ms: 8.506502
+  type: 'test'
+  ...
+# Subtest: a world with no list draws its kit boulder alone (mirrored by turns)
+ok 6 - a world with no list draws its kit boulder alone (mirrored by turns)
+  ---
+  duration_ms: 0.167662
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1793.084041
+EXIT 0

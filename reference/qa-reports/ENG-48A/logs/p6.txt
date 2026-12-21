@@ -1,0 +1,30 @@
+# P6 notches. RED on B da6d54f1d (the test and toy only; no notchPiece.ts), 8:18 PM
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/918875183829/scratchpad/wtD/src/game/pieces/notchPiece.ts' imported from /tmp/claude-0/s/918875183829/scratchpad/wtD/src/game/notchRow.test.ts
+not ok 1 - src/game/notchRow.test.ts
+# pass 0
+# fail 1
+EXIT 1
+## GREEN
+ok 1 - the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both settings)
+ok 2 - the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+ok 3 - the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+# pass 3
+# fail 0
+## PLANT A: no floors-order check
+ok 1 - the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both settings)
+ok 2 - the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+not ok 3 - the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+# pass 2
+# fail 1
+## PLANT B: drawn as a HUD (screen layer)
+ok 1 - the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both settings)
+not ok 2 - the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+ok 3 - the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+# pass 2
+# fail 1
+## PLANT C: no carved-twice check
+ok 1 - the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both settings)
+ok 2 - the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+not ok 3 - the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+# pass 2
+# fail 1

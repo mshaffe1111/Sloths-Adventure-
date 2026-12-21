@@ -1,0 +1,16 @@
+{"stage":"4-8","bot":"adult","setting":"normal","orient":"upright","wall":211,"end":"shrine","g":195,"x":18285,"exitX":18320,"lost":[],"hits":1,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot Her spire. That's where we're going, isn't it?"}
+  SAID 2.7s x619: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 11s x2904: DotThat collar. That's his.Skip tips
+  SAID 12.1s x3199: DotIt's watching its stair. Knock some fruit down!
+  SAID 12.6s x3232: Dot+1It's watching its stair. Knock some fruit down!
+  SAID 18.7s x4030: DotThat collar. That's his.
+  SAID 20.3s x4330: Dot+1That collar. That's his.
+  SAID 23.8s x5001: DotGusts blow on a beat. Watch the leaves.
+  SAID 24.4s x5145: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 26.5s x5755: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 30.5s x6564: DotChimes! Wind's coming.
+  SAID 31.1s x6564: Dot+1Chimes! Wind's coming.
+  SAID 48.4s x7646: DotIt won't let you pass. Wait for the wind.
+  SAID 129.2s x11975: DotSlide down beside the fern to search it.
+  SAID 195s x18285: DotHer spire. That's where we're going, isn't it?
+EXIT 0

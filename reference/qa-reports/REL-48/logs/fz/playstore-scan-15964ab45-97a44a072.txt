@@ -1,0 +1,6 @@
+# Play Store §6 diff scan 15964ab45..97a44a072 -- src (0.10.15's release head .. the 0.10.16 code head; the freeze adds reference/ only)
+ 103 files changed, 5343 insertions(+), 1129 deletions(-)
+added lines matching network/wake/visibility/history/indexedDB/AudioContext/navigator/urls/storage/permissions (comments excluded), with their files:
+b/src/game/w4Runtime.test.ts: +    for (const [k, v] of Object.entries(device)) localStorage.setItem(k, v);
+hits: 1
+(the 1 hit is src/game/w4Runtime.test.ts kitSays: a test restoring its own device's storage; game code: 0 hits)

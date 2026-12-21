@@ -1,0 +1,73 @@
+CPU profile over 20355.2 ms (self time, top 40: ms, %):
+    8923.5  43.8%  save (native)
+    6853.9  33.7%  restore (native)
+    3422.2  16.8%  (program) (native)
+     119.9   0.6%  drawImage (native)
+      56.8   0.3%  drawPopups /src/game/engine.ts
+      48.9   0.2%  (garbage collector) (native)
+      47.4   0.2%  render /src/game/engine.ts
+      42.5   0.2%  P.update (native)
+      35.4   0.2%  getContext (native)
+        35   0.2%  (idle) (native)
+      32.5   0.2%  P.render (native)
+      32.1   0.2%  tick /src/components/dot/DotGuide.tsx
+      30.6   0.2%  update /src/game/engine.ts
+      25.4   0.1%  fernFrond /src/game/flora.ts
+      19.2   0.1%  requestAnimationFrame (native)
+        18   0.1%  fill (native)
+      15.4   0.1%  resizeCanvas /src/game/engine.ts
+        14   0.1%  gunnera /src/game/envKit.ts
+      13.8   0.1%  updateCamera /src/game/engine.ts
+      13.3   0.1%  drawFitted /src/game/scenery.ts
+      13.1   0.1%  draw /src/game/envKit.ts
+      12.8   0.1%  getBoundingClientRect (native)
+      12.8   0.1%  getImageData (native)
+      11.8   0.1%  pickLesson /src/game/lessons.ts
+      11.6   0.1%  drawStrip /src/game/scenery.ts
+      11.3   0.1%  drawStandard /src/game/heroSprite.ts
+      10.5   0.1%  drawFallBodies /src/game/w4FallsArt.ts
+      10.1     0%  setFrame /src/components/dot/DotGuide.tsx
+       9.4     0%  blit /src/game/w4FallsArt.ts
+       9.1     0%  bodies /src/game/w4FallsArt.ts
+       9.1     0%  stampDecor /src/game/envKit.ts
+       9.1     0%  pickWeighted /src/game/envKit.ts
+       8.9     0%  (anon) /src/game/scenery.ts
+       8.4     0%  paintDecorAt /src/game/envKit.ts
+       8.2     0%  (anon) /src/game/w4Play.ts
+       7.4     0%  drawProtoScene /src/game/protoArt.ts
+       7.3     0%  draw /src/game/pieces/fallsPiece.ts
+       7.2     0%  renderDpr /src/game/engine.ts
+       6.6     0%  look /src/game/w4Play.ts
+       6.1     0%  renderScenery /src/game/scenery.ts
+native canvas calls by their caller (ms, %):
+    8901.6  43.7%  save <- blit src/game/w4FallsArt.ts:38
+    6847.7  33.6%  restore <- drawStandard src/game/heroSprite.ts:403
+        42   0.2%  drawImage <- drawFallBodies src/game/w4FallsArt.ts:203
+      19.3   0.1%  drawImage <- blit src/game/w4FallsArt.ts:38
+      17.5   0.1%  drawImage <- drawFitted src/game/scenery.ts:2040
+      17.4   0.1%  save <- render src/game/engine.ts:9120
+      12.8   0.1%  getImageData <- bakeDecor src/game/envKit.ts:728
+      11.7   0.1%  drawImage <- drawGroundFlora src/game/paintedScenery.ts:92
+       9.7     0%  fill <- fernFrond src/game/flora.ts:670
+       7.4     0%  drawImage <- renderSwayLeaves src/game/life.ts:794
+       6.8     0%  drawImage <- lanePool src/game/scenery.ts:1504
+       4.8     0%  drawImage <- drawGroundChunks src/game/protoArt.ts:2375
+       4.7     0%  drawImage <- bakeDecor src/game/envKit.ts:728
+       3.7     0%  restore <- drawFallBodies src/game/w4FallsArt.ts:203
+       3.1     0%  fill <- pebbleStack src/game/envKit.ts:478
+       2.8     0%  fill <- gunnera src/game/envKit.ts:52
+       2.3     0%  save <- drawPopups src/game/engine.ts:10241
+       2.2     0%  drawImage <- drawVignette src/game/scenery.ts:2460
+       1.9     0%  fill <- drawStandard src/game/heroSprite.ts:403
+       1.6     0%  restore <- blit src/game/w4FallsArt.ts:38
+       1.4     0%  drawImage <- drawNets src/game/netArt.ts:73
+       1.1     0%  drawImage <- mistDrift src/game/scenery.ts:1485
+       1.1     0%  clip <- drawFallBodies src/game/w4FallsArt.ts:203
+       0.9     0%  drawImage <- drawSheet src/game/sheetBake.ts:79
+       0.9     0%  save <- featherOnGround src/game/envKit.ts:499
+       0.6     0%  fill <- featherOnGround src/game/envKit.ts:499
+       0.6     0%  stroke <- gunnera src/game/envKit.ts:52
+       0.6     0%  save <- drawGroundFlora src/game/paintedScenery.ts:92
+       0.3     0%  save <- renderSwayLeaves src/game/life.ts:794
+       0.3     0%  save <- drawStandard src/game/heroSprite.ts:403
+SPIREPROF 4-5-412x915-x1-q0-at4800_4200-nocard-prof card=false frames=303 fps=15.12 work p50=51.2 p95=79.1 max=139.9 draw p95=75 gaps>50=289 worstGap=168.2 quality=0 hero={"x":4800,"y":4200,"zoom":0.9363636363636364}

@@ -1,0 +1,8 @@
+head 97a44a072: tsc, then the 129 test files that import scenery/protoArt/threadFixtureStage or the knot toy; start 7:37 PM
+tsc EXIT 0
+# tests 867
+# pass 867
+# fail 0
+# todo 0
+EXIT 0
+end 7:40 PM

@@ -1,0 +1,32 @@
+4-3	patience#0	frond	spot 980-1100 y 1500 id r1
+4-3	patience#1	frond	spot 3780-3900 y 1340 id r2
+4-3	patience#2	frond	spot 4700-4820 y 1340 id r2b
+4-3	patience#3	bud	spot 6950-7100 y 1340 id r3
+4-3	patience#4	mist band	spot 8580-8700 y 820 id r4
+4-3	patience#5	bud	spot 10860-10980 y 820 id r5
+4-3	patience#6	bud	spot 12410-12530 y 820 id B
+4-3	patience#7	frond	spot 13140-13260 y 820 id A
+4-3	patience#8	bud	spot 15470-15620 y 1080 id r7b
+4-3	patience#9	mist band	spot 16580-16700 y 820 id r8m
+4-3	patience#10	frond	spot 17980-18100 y 820 id r8f
+4-3	patience#11	bud	spot 20570-20680 y 820 id great
+4-5	knot#0	net mesh	x 2880 spot 2640-2720 feet 3430 name first
+4-5	knot#1	net FAR(via slit)	x 8640 spot 8412-8412 feet -1000000
+4-5	knot#2	net mesh timed	x 10760 spot 10520-10600 feet 2830
+4-5	knot#3	net mesh timed	x 11960 spot 11720-11800 feet 2550
+4-5	knot#4	net mesh snag	x 12960 spot 12900-12980 feet 2300 name tangle
+4-5	knot#5	net mesh	x 14580 spot 14340-14420 feet 1490
+4-5	knot#6	net mesh	x 15604 spot 15364-15444 feet 1010
+4-5	knot#7	net mesh	x 16628 spot 16388-16468 feet 530
+4-5	slit#0	side -1	x 8412 place 8328-8368 feet 2682 knot 1
+4-5	scout net 6	x 6400-7200 holds 5
+4-D no w4
+4-8	patience#0	bud	spot 6500-6630 y 1720 id bud.II
+4-8	patience#1	bud	spot 9840-9970 y 1440 id bud.III
+4-9	knot#0	vine	x 7384 spot 7340-7428 feet 3244
+4-9	knot#1	vine	x 11821 spot 11777-11865 feet 2683
+4-9	knot#2	vine	x 30472 spot 30428-30516 feet 2226
+4-9	knot#3	vine	x 40774 spot 40730-40818 feet 1400
+4-9	knot#4	vine	x 45765 spot 45721-45809 feet 925
+4-9	patience#0	mist band	spot 24932-25132 y 2934
+4-10 no w4

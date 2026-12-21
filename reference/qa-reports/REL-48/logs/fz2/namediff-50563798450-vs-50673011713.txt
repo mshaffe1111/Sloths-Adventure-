@@ -1,0 +1,18 @@
+old 6139 tests, new 6155 tests; new fails 0
++16 / -0
+  + Dot waits at the tear's near edge, at its middle's height, facing him, while he is on its net; glides to its middle as he holds it
+  + a knot's spot is drawn as before (the mark now one function both use)
+  + a shut slit's hold place shows the knot spot's glowing mark; once she is through it fades as a freed knot's does
+  + easy: climbing about on the net (never still 2 s) says nothing
+  + easy: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+  + easy: in the slit's place it is never said; the tear opens and the far knot is picked
+  + easy: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+  + easy: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+  + normal: climbing about on the net (never still 2 s) says nothing
+  + normal: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+  + normal: in the slit's place it is never said; the tear opens and the far knot is picked
+  + normal: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+  + normal: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+  + the cue: said after 2 s still in the wrong place, not before, and only once (never again, however long, however often he stops)
+  + the line as the page builds it: Dot's, on Tips and on Help (and with the story switch on, Quiet)
+  + the words are the lead's, in one row of dotLinesData.ts

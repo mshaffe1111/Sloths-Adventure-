@@ -1,0 +1,2 @@
+played 50 of 50 asked (scenario x orientation)
+PASS (1453 s; raw results in /tmp/drawcheck-RUZplP)

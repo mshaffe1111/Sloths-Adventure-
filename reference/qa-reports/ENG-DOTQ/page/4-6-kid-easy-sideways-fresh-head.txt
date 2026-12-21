@@ -1,0 +1,24 @@
+# 4-6-kid-easy-sideways-fresh-head on ec1c74a37 clean 1:26 PM
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"sideways","wall":146,"end":"shrine","g":130.4,"x":20069,"exitX":20100,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Easy NEW MEDALS Flawless! TIME 2:10 SCORE 3,800 BEST New! PETALS 24/24 FOES 0 HITS 0 Meeca's trail: Old Orders The nests are"}
+  SAID 2.8s x696: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 3.8s x991: Dot+1One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 6.7s x1793: DotWhen she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 7.3s x1949: Dot+2When she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 11.2s x2679: DotSlide your thumb down to climb down.Skip tips
+  SAID 11.7s x2817: Dot+1Slide your thumb down to climb down.Skip tips
+  SAID 12.8s x3112: DotSee the line in the mist? Get out of it!
+  SAID 13.9s x3416: Dot+1See the line in the mist? Get out of it!
+  SAID 18.6s x4733: Dot+2See the line in the mist? Get out of it!
+  SAID 20.8s x5241: DotSlide your thumb down to climb down.
+  SAID 21.9s x5272: Dot+1Slide your thumb down to climb down.
+  SAID 26.5s x6431: DotA flag! Fall, and you start again here.
+  SAID 54.9s x10314: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 58.7s x11355: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 64.1s x11529: DotGusts blow on a beat. Watch the leaves.
+  SAID 65.2s x11529: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 70.5s x12414: DotChimes! Wind's coming.
+  SAID 87.9s x13879: DotFlick up into the trunk to grab it.
+  SAID 97.1s x16372: DotLet go early to drop out of her next dive.
+  SAID 126.3s x19037: DotShe's gone. Okay. I can breathe again.
+  SAID 127.9s x19470: Dot+1She's gone. Okay. I can breathe again.
+EXIT 0

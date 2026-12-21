@@ -280,6 +280,36 @@ export function teachDue(thing: string, hints: readonly { x?: number; text: stri
   return hints.some((h) => h.teach && hintThing(h) === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX) && !(upTo !== undefined && h.x !== undefined && h.x > upTo));
 }
 
+/** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): how far ahead of him a level's own line naming a thing holds the kit's line about it */
+export const LAID_AHEAD_PX = 600;
+/**
+ * ENG-DOTQ: a line the level lays naming this thing (hintThing), not shown yet, stands ahead of him within LAID_AHEAD_PX of its known place
+ * (`dir`: 1 when the stage travels right, -1 left, 0 up or down: within that distance either side). The kit's line about the thing waits
+ * behind it: it is not sent, and once the level's line has shown the thing is taught and the kit's line is not said (DotSay). A kit line
+ * already SHOWN before he comes near the level's line stays as it was: then the level's line is the repeat (the lead's 12-17 ruling).
+ * 4-2: the kit's "Chimes! Wind's coming." started at x5020 for a chime ringing before the row, and "Hear the chimes? A gust is coming.
+ * Ride it!" (x5500) was then refused as the same thing again.
+ */
+export function laidAhead(thing: string, hints: readonly { x?: number; text: string; thing?: string; shown?: boolean; beforeX?: number }[], x: number, dir: 1 | -1 | 0 = 1): boolean {
+  return hints.some((h) => {
+    if (h.x === undefined || h.shown || hintThing(h) !== thing || (h.beforeX !== undefined && x > h.beforeX)) return false;
+    const ahead = dir === 0 ? Math.abs(h.x - x) : (h.x - x) * dir;
+    return ahead >= 0 && ahead <= LAID_AHEAD_PX;
+  });
+}
+
+/**
+ * ENG-DOTQ (the lead's ruling 12-19 12:52 PM): a line the level lays at a place (its teach or its story line), not shown yet, is due
+ * within `dist` px ahead of him (`dir` as laidAhead). A repeat of a general line does not start then: it would yield to that line at once.
+ */
+export function laidSoon(hints: readonly { x?: number; text: string; teach?: true; story?: string; shown?: boolean; beforeX?: number }[], x: number, dir: 1 | -1 | 0, dist: number): boolean {
+  return hints.some((h) => {
+    if (h.x === undefined || h.shown || !(h.teach || h.story) || (h.beforeX !== undefined && x > h.beforeX)) return false;
+    const ahead = dir === 0 ? Math.abs(h.x - x) : (h.x - x) * dir;
+    return ahead >= 0 && ahead <= dist;
+  });
+}
+
 /**
  * How far above or below a zone's box (world px) he may be and still be "near" it for its zone line: a third of an upright phone's view,
  * so the zone is on his screen when Dot names it. 3-1's first look (TAIL-31-a): the line's proximity read x only, so a spore zone

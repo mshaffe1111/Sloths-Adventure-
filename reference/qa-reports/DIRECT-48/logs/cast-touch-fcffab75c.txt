@@ -1,0 +1,45 @@
+castBots 4-8, seeds 1-4; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/4; under the floor 0; time median - s (min -); hits 5 lives 15 (rock 5, water 15); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x13  (seeds 2,3,4)
+        fail 1: shrine rescued x24  (seeds 1)
+kid    easy   PASS 0/4; under the floor 0; time median - s (min -); hits 2 lives 18 (water 18, rock 2); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x15  (seeds 2)
+        fail 1: shrine rescued x21  (seeds 3)
+        fail 1: shrine rescued x25  (seeds 4)
+        fail 1: shrine rescued x22  (seeds 1)
+adult  normal PASS 0/4; under the floor 0; time median - s (min -); hits 7 lives 6 (rock 7, water 6); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x15  (seeds 2)
+        fail 1: shrine rescued x4  (seeds 3)
+        fail 1: shrine rescued x12  (seeds 4)
+        fail 1: shrine rescued x7  (seeds 1)
+adult  easy   PASS 0/4; under the floor 0; time median - s (min -); hits 1 lives 5 (water 5, rock 1); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x15  (seeds 2)
+        fail 1: shrine rescued x21  (seeds 3)
+        fail 1: shrine rescued x4  (seeds 4)
+        fail 1: shrine rescued x12  (seeds 1)
+child  normal PASS 0/4; under the floor 0; time median - s (min -); hits 7 lives 6 (rock 5, water 6, other 2); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x11  (seeds 2)
+        fail 1: shrine rescued x10  (seeds 3)
+        fail 1: shrine rescued x7  (seeds 4)
+        fail 1: shrine rescued x4  (seeds 1)
+child  easy   PASS 0/4; under the floor 0; time median - s (min -); hits 5 lives 27 (rock 5, water 27); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x9  (seeds 2)
+        fail 1: shrine rescued x13  (seeds 3)
+        fail 1: shrine rescued x16  (seeds 4)
+        fail 1: shrine rescued x20  (seeds 1)
+middle normal PASS 0/4; under the floor 0; time median - s (min -); hits 3 lives 17 (rock 3, water 17); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x12  (seeds 2)
+        fail 1: shrine rescued x15  (seeds 3)
+        fail 1: shrine rescued x7  (seeds 4)
+        fail 1: shrine rescued x10  (seeds 1)
+middle easy   PASS 0/4; under the floor 0; time median - s (min -); hits 3 lives 32 (water 32, rock 3); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x22  (seeds 2)
+        fail 1: shrine rescued x13  (seeds 3)
+        fail 1: shrine rescued x16  (seeds 4)
+        fail 1: shrine rescued x20  (seeds 1)
+expert normal PASS 0/4; under the floor 0; time median - s (min -); hits 6 lives 18 (rock 6, water 18); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x12  (seeds 2)
+        fail 1: shrine rescued x16  (seeds 3)
+        fail 1: shrine rescued x14  (seeds 4)
+        fail 1: shrine rescued x21  (seeds 1)
+EXIT 0

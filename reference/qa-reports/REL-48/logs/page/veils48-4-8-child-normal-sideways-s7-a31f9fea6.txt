@@ -1,0 +1,56 @@
+# veils48-4-8-child-normal-sideways-s7 on a31f9fea66a70df36c0eb9cb1bd54a112df8ad9a (vite dev in /tmp/claude-0/s/672022429593/scratchpad/wt/u4; pagebot48r.mjs; fresh save; stills every 0.3 s at x 14600-18000)
+Sat Dec 19 17:47:25 EST 2026
+{"stage":"4-8","bot":"child","setting":"normal","orient":"sideways","wall":287,"end":"shrine","g":272.4,"x":18285,"exitX":18320,"lost":[],"hits":5,"rescues":0,"taps":14,"cardTaps":14,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 2.9s x297: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 1 x332: {"op":1,"vis":"visible","x":401,"y":107,"w":277,"h":70,"vw":844,"vh":390} Run through petals to pick them up.
+  SAID 8.1s x614: DotRocks again! Wait under the ledge till they fall.Skip tips
+  SAID CARD SHOWN 2 x667: {"op":1,"vis":"visible","x":104,"y":88,"w":348,"h":85,"vw":844,"vh":390} Rocks again! Wait under the ledge till they fall.
+  SAID 39.4s x3094: DotPokey! Oh, you're up, you're up, good, my heart does a thing.
+  SAID 40.9s x3175: DotIt's watching its stair. Knock some fruit down!
+  SAID 41.5s x3170: Dot+2It's watching its stair. Knock some fruit down!
+  SAID CARD SHOWN 4 x3117: {"op":1,"vis":"visible","x":374,"y":88,"w":339,"h":47,"vw":844,"vh":390} It's watching its stair. Knock some fruit down!
+  SAID 45.2s x3300: Dot+3It's watching its stair. Knock some fruit down!
+  SAID 47.7s x3572: DotThat collar. That's his.
+  SAID 48.3s x3618: Dot+3That collar. That's his.
+  SAID 49.3s x3808: Dot+2That collar. That's his.
+  SAID CARD SHOWN 5 x3808: {"op":1,"vis":"visible","x":342,"y":173,"w":178,"h":47,"vw":844,"vh":390} That collar. That's his.
+  SAID 52.9s x4071: DotFlick up to hop up or over.
+  SAID 53.5s x4071: Dot+1Flick up to hop up or over.
+  SAID CARD SHOWN 6 x4106: {"op":1,"vis":"visible","x":16,"y":142,"w":207,"h":47,"vw":844,"vh":390} Flick up to hop up or over.
+  SAID 56.1s x4289: Dot+3Flick up to hop up or over.
+  SAID 59.2s x4627: DotFlick up into the trunk to grab it.
+  SAID 60.3s x4739: Dot+3Flick up into the trunk to grab it.
+  SAID CARD SHOWN 7 x4856: {"op":1,"vis":"visible","x":470,"y":88,"w":251,"h":47,"vw":844,"vh":390} Flick up into the trunk to grab it.
+  SAID 63.9s x5040: DotChimes! Wind's coming.
+  SAID 64.5s x5119: Dot+2Chimes! Wind's coming.
+  SAID CARD SHOWN 8 x5230: {"op":1,"vis":"visible","x":22,"y":142,"w":190,"h":47,"vw":844,"vh":390} Chimes! Wind's coming.
+  SAID 66.5s x5345: Dot+1Chimes! Wind's coming.
+  SAID 69.1s x5604: DotGusts blow on a beat. Watch the leaves.
+  SAID 69.7s x5648: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID CARD SHOWN 9 x5764: {"op":1,"vis":"visible","x":256,"y":256,"w":299,"h":47,"vw":844,"vh":390} Gusts blow on a beat. Watch the leaves.
+  SAID 77.9s x6282: DotIt won't let you pass. Wait for the wind.
+  SAID 78.4s x6285: Dot+1It won't let you pass. Wait for the wind.
+  SAID CARD SHOWN 10 x6309: {"op":1,"vis":"visible","x":256,"y":264,"w":294,"h":47,"vw":844,"vh":390} It won't let you pass. Wait for the wind.
+  SAID 92.3s x6578: DotPokey! Oh, you're up, you're up, good, my heart does a thing.
+  SAID 92.8s x6725: Dot+1Pokey! Oh, you're up, you're up, good, my heart does a thing.
+  SAID CARD SHOWN 11 x6829: {"op":1,"vis":"visible","x":256,"y":232,"w":371,"h":65,"vw":844,"vh":390} Pokey! Oh, you're up, you're up, good, my heart does a thing
+  SAID 97s x7239: DotPokey! Oh, you're up, you're up, good, my heart does a thing.
+  SAID 127.1s x9818: DotA flag! Fall, and you start again here.
+  SAID CARD SHOWN 12 x9914: {"op":1,"vis":"visible","x":16,"y":152,"w":281,"h":47,"vw":844,"vh":390} A flag! Fall, and you start again here.
+  SAID 160.7s x11490: DotHurt? Grab a heart to heal.
+  SAID CARD SHOWN 13 x11752: {"op":0.26,"vis":"visible","x":46,"y":123,"w":212,"h":47,"vw":844,"vh":390} Hurt? Grab a heart to heal.
+  SAID 164.2s x12065: DotSlide down beside the fern to search it.
+  SAID CARD SHOWN 14 x12161: {"op":1,"vis":"visible","x":256,"y":256,"w":296,"h":47,"vw":844,"vh":390} Slide down beside the fern to search it.
+  SAID 203.2s x14999: DotIt's looking! Hide behind the falls!
+  SAID 204.9s x15261: Dot+1It's looking! Hide behind the falls!
+  SAID CARD SHOWN 15 x15261: {"op":1,"vis":"visible","x":16,"y":142,"w":261,"h":47,"vw":844,"vh":390} It's looking! Hide behind the falls!
+  SAID 209s x15483: DotBehind falling water, nobody can see you. Wait here.
+  SAID CARD SHOWN 16 x15517: {"op":1,"vis":"visible","x":256,"y":256,"w":371,"h":65,"vw":844,"vh":390} Behind falling water, nobody can see you. Wait here.
+  SAID 226.7s x16160: DotIt spotted you! Back behind the falling water.
+  SAID CARD SHOWN 17 x16160: {"op":1,"vis":"visible","x":245,"y":256,"w":335,"h":47,"vw":844,"vh":390} It spotted you! Back behind the falling water.
+  SAID 257.9s x17606: DotReach the shrine to finish the stage.
+  SAID CARD SHOWN 18 x17701: {"op":1,"vis":"visible","x":256,"y":256,"w":276,"h":47,"vw":844,"vh":390} Reach the shrine to finish the stage.
+  SAID 271.8s x18267: DotHer spire. That's where we're going, isn't it?
+  SAID 272.4s x18285: Dot+1Her spire. That's where we're going, isn't it?
+EXIT 0
+Sat Dec 19 17:52:15 EST 2026

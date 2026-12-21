@@ -1,0 +1,62 @@
+# ENG-BOTS1: the bots play like a person at five places (REPORT)
+
+Base release-0.10.16 at f0aef5788. Branch t-eng-bots1, final head **ffac882c8** (bots only: `tools/inspect/firsttimer.ts`,
+`src/game/botsLikePerson.test.ts`; no level, no level data, no engine play code). Commits: 0a33a6aca job 1, c3a92b2fc jobs 2-4,
+31a8af9af job 5, ffac882c8 job 4 narrowed. Each cherry-picks clean onto both scratch merges below (checked by cherry-pick).
+Brief: `reference/handoffs/briefs-1219/eng-bots1.txt` on ccr-30301e37-pzupmq. Everything below is CHECKED by me (ENG-BOTS1) unless it says REPORTED.
+
+SCRATCH merges (never on t-eng-bots1; both-sides additions resolved as a union, scratch only):
+- S1 = f0aef5788 + t-direct-47 d94d0aae1 (9dd516c5c) + t-direct-49 896213e38 (92feac955) + 2 fixups = **7856084cf**; with my commits **0183438bd**.
+- S2 (the lead's 6:04 PM: once DIRECT-49 had 8d75784ef) = 9dd516c5c + t-direct-49 **5299a4bc4** = **1735abf1b**; with my commits **12947cf55**.
+
+## What changed (firsttimer.ts, line numbers at ffac882c8)
+| Job | Cause found (base) | Change |
+|---|---|---|
+| 1 walled zone (4-9) | `backOutStep` read only climbs within `BACK_OUT.reach` = 500 px; 4-9's ring-5 vines lie 741-1,340 px behind (ring 2: 730-1,451). And walking back to one took him off the way overhead: the off-route rewind counted a "fell back down" every 0.5 s (the real x 29,126 rescue). | `BACK_OUT.reach` gone (:1708); `backStretch` (:8577): his floor's run each way, cut at the first wall over `DOUBLE_RISE`+10; nearest climb in it; the off-route counter held while backing out (:8527) and the stuck clock held (:9310); loop guard: the same climb a 3rd time is a rescue "backed out by the climb at x N 3 times" (:8562); the 12 s give restarts at the climb. |
+| 2+3 long vine (4-7) | `Progress.step` follows only `cur+40` points. Caught in the air on the 1,800 px vine, its points start ~46 on (adult N 1: cur 1310 at the lip 30445,7466; vine points from 1356), so his place stayed at the lip: the climb was "on a vine ... with no way on" (13-20 s) and at the top the way on was behind and below: he jumped LEFT off it. | `followVine` (:9169, called :9197): holding a tree vine (the engine's `nearTreeVine`; `PlayerState.climbingVineId` is never set on a climb) with his point not on it at/over his feet, his place goes to the first point ahead (200 on, never past a pin, `Progress.ahead`) on the vine's column at/over his feet, or at its top's height within `LEVEL_REACH` (`VINE_FOLLOW` :1703). |
+| 4 still on a crumble (4-9) | Being ON the crumble is the engine's own top-out (Up at a vine's top sets him on the ledge its top touches), as for a person. The STANDING was the bot's: found by tagging every `return {}` in `intend`: the **pad pause** (a 0.25-0.5 s beat on any floor < 220 px after landing). The crumble was already cracking from his touch at the top before. | :4934: no pad pause on a crumble that gives before the beat is over (+`CRUMBLE_BEAT` 0.4 s, :1700). A fresh crumble (4-1's 1.1 s) keeps the beat (dropping it on every crumble moved 4-1: child N s1/s7 lost a life each; narrowed in ffac882c8). |
+| 5 floor V veils (4-8) | (a) `hidePlan` waits where he entered cover, the veil's NEAR edge: x 17,153 -> next cover 17,762 needs 609/170 + 0.4 = 3.98 s; the turn-away is 4.0 s, read a frame in 3.97 s: never goes (37 s). (b) The child's open-ground steer rhythm lets go mid-dash (~50 px/s): the first dash 14,710 -> 15,212 never fits 4 s; blown back 3 times, rescued. | In a veil he walks to its far side less his run-on (`runOut`), never short of its middle (:4007; 12 px in, the child ran 47 px out into the open); the steer rhythm holds while he dashes to cover (`hideGo`, :8347), as it already does when chased or on a sinking pad. |
+
+Guard (a bot never passes where a thumb can't): (1) he walks and climbs; (2+3) his place moves only while he is already on the vine; (4) he walks on instead of standing; (5) he stands further into cover and holds the stick across. Nothing credits reach, timing or a gap.
+
+## The proof (every counts line copied from its log)
+| Bar item | Result | Log |
+|---|---|---|
+| Toys, RED on base / GREEN on head (7 tests, adult N + kid E each; job 5 kid/child/adult both settings) | base f0aef5788 `# pass 0 # fail 7`; head ffac882c8 `# pass 7 # fail 0` | logs/toys-base-f0aef5788.txt; head: tests summary (src_game_botsLikePerson) |
+| 4-7 seeds 1-40 both, every bot (S1) | PASS 260 -> **360**/360; rescues 140 -> **0**; worse 0, better 100; "on a vine ... no way on" notes 0 | logs/cmp-scratch-7856084cf-vs-0183438bd.txt, castbots/sweep-scr*-4-7* |
+| 4-9 seeds 1-12 both (S1, 896213e38) | PASS 32 -> 75/108; rescues 238 -> 38; worse 0. Ring 5 (job 1's): 127 -> 3 | cmp-scratch-7856084cf-vs-0183438bd.txt |
+| 4-9 seeds 1-12 both (S2, 5299a4bc4, 8d75784ef in) | PASS 45 -> **86**/108; rescues 214 -> **28**; worse 0, better 62 | cmp-scratch2-1735abf1b-vs-12947cf55.txt |
+| 4-8 seeds 1-40 both (head vs base) | PASS 357 -> **360**/360; rescues 3 -> **0** (kid E 39, child N 7, 22); worse 0 | cmp-base-f0aef5788-vs-head-ffac882c8.txt |
+| 4-1..4-6 seeds 1-12 both, every bot | 648 rows: PASS 648 -> 648, rescues 0 -> 0, **0 rows worse**, 0 better; 9 rows moved time only (below) | same cmp file |
+| slideBots 1-12 (S1 with/without) | `540/540 PASS, valley set-backs 0` both | slideBots-scr*.txt |
+| tierBots (the 200 calibration runs replay; child, middle, expert match the testers on 1-1) | tools/inspect/tierBots.test.ts EXIT 0 on head | tests summary |
+| realReach | not touched: `git diff --stat f0aef5788 ffac882c8` = firsttimer.ts + botsLikePerson.test.ts only | |
+| lock (16 layouts x both; base f0aef5788 recorded, head ffac882c8 checked) | `lock: 102/102 stages unchanged` | logs/lock-check-head-ffac882c8-vs-base-f0aef5788.txt, lock-record-base-f0aef5788.txt |
+| tsc | clean on head (no output) | |
+| test files that import firsttimer.ts (91, transitive; list logs/testfiles-91.txt), each its own process, head ffac882c8 | **88 EXIT 0**; 2 red, both INHERITED (the same subtests on base f0aef5788 alone): tools/validate/validate.test.ts `# pass 39 # fail 4` both, tools/validate/world1.test.ts `# pass 2 # fail 5` both; src/game/gen2/darkBots.test.ts hit my 30 min timeout under load (EXIT 124), re-run ALONE on head and base from 7:00 PM: result to follow | logs/tests-head-ffac882c8-summary.txt, inherited-*-on-base-f0aef5788.txt |
+
+The 9 time-only rows (each named): 4-2 kid N s3 189.5->153.1, s5 248.3->152.6, child N s10 591.2->392.6 (faster), child N s1
+357.4->401.2, s7 367.4->386.1, child E s10 293.6->307.8, s12 282.4->270.1: all job 1 (identical on 0a33a6aca alone: 4-2's moss hollows
+have climbs past 500 px that the back-out now reaches). 4-1 middle N s4 149.8->157.3, expert N s6 141.5->140.6 (rock hits 3->1): the
+narrowed crumble rule (identical with followVine turned off). 4-8: every row's time moved (every run passes floor V's veils; child N
+median 284.5 -> 257.8 s).
+
+## Found, not mine
+- **4-9 ring 2's crumbling stepping stones** (110 px stones, 150 px gaps; S2, 26 of the 28 rescues left): with 8d75784ef the stones are
+  whole after every fall (traced `oooo`), job 1 backs him out each time, but the kid/adult OVERSHOOT the first stone off the ledge
+  (kid E 7: x 10,030 at y 1,676, past stone 33 into the gap) three times: "backed out by the climb at x 9700 3 times". The hop's aim onto
+  a short stone is its own bot skill (DIRECT-49 77137bcbb names the same overshoot); not in my five jobs. Ring 5's last 2 (S2): Easy
+  seeds 7, 9, the same jump missed 3 times after a clean back-out.
+- **castBots --input touch** on 4-8 seeds 7, 22, 39 (base): far worse than fake (13 rescues for child E s39); the lead's carried item, not chased (logs/repro/j5-cast-touch.txt).
+- REL-48's page plays of 4-8 were kid Easy and adult Normal only (plays48 logs): the two child seeds had no page play to match; judged by
+  what a person does. Why the page's kid Easy s39 went at x 17,153 was not traced: the headless margin was one frame (3.98 vs 3.97 s).
+- Scratch-only: the 4-7 + 4-9 union leaves `src/game/journalMet.test.ts` with a type error (the two lanes' road cards); not on my branch.
+
+## Learned
+- Reading which `return {}` in `intend` fired (tag each with its line, in a throwaway tree) found job 4's cause in one run; the stand
+  had looked like a vine-top problem.
+- A bot fix that changes timing on one piece (the pad pause) moves rows on every level that has that piece: narrow it to the case where
+  the piece really hurts him, and sweep 4-1..4-6 before calling it done.
+
+## Hours and cost
+Session from 5:53 PM ET (get_session created_at 22:53:42Z); GO 6:04 PM; jobs 1-5 final 7:07 PM. Cost: get_session shows no cost field.

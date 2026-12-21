@@ -41,6 +41,9 @@ for (const id of (scenArg || '').split(',')) if (/^\d+-\d+$/.test(id) && !SCENAR
 // woken and the camera stands at its widest look (upright pulled out, sideways looking up: the frame where the art is drawn smallest);
 // the rest are the footings on the way down under the woken roof (any stage whose dark names a sky; none: the scenario fails)
 for (const id of (scenArg || '').split(',')) if (/^\d+-\d+-sky$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id.replace(/-sky$/, ''), q: '', spots: 8, sky: true });
+// '<stage>-falls' (ENG-47DRAW): the same stage played at each of its painted falls' feet (st.cascades: the middle of the fall, his feet on
+// the floor nearest the fall's foot under it), where the fall, its spray and the basin are all in view; a stage with no falls fails
+for (const id of (scenArg || '').split(',')) if (/^\d+-\d+-falls$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id.replace(/-falls$/, ''), q: '', spots: 8, falls: true });
 const RUN = SCENARIOS.filter((s) => !scenArg || scenArg.split(',').includes(s.id));
 // PERF_Q=2 measures the lightest picture (q2, canvas at 1x CSS) instead of q0
 const QUALITY = Number(process.env.PERF_Q || 0);
@@ -88,6 +91,8 @@ async function playOne(browser, scen, orient) {
   }
   // PERF_SRCLOG=1: also name the image behind every draw and its largest drawn size (srclog.js; it changes no judged count)
   if (process.env.PERF_SRCLOG) await ctx.addInitScript({ path: path.join(here, 'srclog.js') });
+  // PERF_SHOT_SPOTS=1: uncut.js, the base's draws put back on demand (the still's A/B, below)
+  if (process.env.PERF_SHOT_SPOTS) await ctx.addInitScript({ path: path.join(here, 'uncut.js') });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
@@ -113,7 +118,7 @@ async function playOne(browser, scen, orient) {
   }
 
   // the harness's render(): pin Pokey, then time, count or just draw
-  const info = await page.evaluate(({ n, sky }) => {
+  const info = await page.evaluate(({ n, sky, falls }) => {
     const e = window.__perf.engine();
     if (!e) return { error: 'no engine' };
     const S = window.__perf;
@@ -143,6 +148,17 @@ async function playOne(browser, scen, orient) {
     // the governor never changes the picture during a measurement (the quality is set by the harness at every spot)
     if (e.gov) { e.gov.takeUp = () => false; e.gov.feed = () => false; }
     const st = e.currentStage;
+    if (falls) {
+      const cs = st.cascades || [];
+      if (!cs.length) return { error: 'no painted falls on this stage' };
+      const spots = cs.map((c) => {
+        const x = Math.round((c.x0 + c.x1) / 2);
+        const under = (e.platforms || []).filter((q) => q.type === 'solid' && !q.broken && q.x <= x && q.x + q.width >= x);
+        const p = under.sort((a, b) => Math.abs(a.y - c.bottom) - Math.abs(b.y - c.bottom))[0];
+        return { x, y: Math.round(p ? p.y : c.bottom) };
+      });
+      return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, falls: cs, spots };
+    }
     if (sky) {
       // the sky's lip, then the footings under its roof, top to bottom (one per 100 px band), as the player meets them on the way down
       const z = (st.zones || []).find((q) => q.kind === 'dark' && q.sky);
@@ -172,8 +188,12 @@ async function playOne(browser, scen, orient) {
       spawn: [st.spawnX, st.spawnY], exit: [st.exitTotemX, st.exitTotemY], spots,
       dotRun: !!e.dotRun, slideRun: !!e.slideRun, proto: !!e.proto,
     };
-  }, { n: SPOTS || scen.spots, sky: !!scen.sky });
+  }, { n: SPOTS || scen.spots, sky: !!scen.sky, falls: !!scen.falls });
   if (info.error) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: info.error, errors }; }
+  // PERF_SPOT_AT=x:y[,x:y..]: these standing spots (his feet at y) in place of the stage's own, to read or shoot one place (a fall's basin)
+  // PERF_SPOT_SPAWN=1: the stage's start (his spawn) in place of the stage's own spots (ENG-47DRAW's A/B at a stage start)
+  if (process.env.PERF_SPOT_SPAWN && info.spawn) info.spots = [{ x: Math.round(info.spawn[0]), y: Math.round(info.spawn[1]) }];
+  if (process.env.PERF_SPOT_AT) info.spots = process.env.PERF_SPOT_AT.split(',').map((s) => { const [x, y] = s.split(':').map(Number); return { x, y }; });
 
   const spotsOut = [];
   for (let si = 0; si < info.spots.length; si++) {
@@ -210,6 +230,108 @@ async function playOne(browser, scen, orient) {
       sites: [...window.__perf.sites.values()].map((s) => [s.area.drawImage || 0, s.n.drawImage || 0]),
       srcs: window.__srclog ? Object.fromEntries(Object.entries(window.__srclog.dump()).map(([k, v]) => [k, v.n])) : undefined,
     })) : undefined;
+    // PERF_SHOT_SPOTS=1: the canvas as it stands at the end of this spot, outDir/spots/<scenario>-<orient>-<spot>.png. The clock is the
+    // harness's own, so two builds shot this way draw the same frame at the same spot: tools/perf/spotdiff.mjs compares them pixel for
+    // pixel (a cut that leaves out only what is never seen must change none: ENG-FALLDRAW)
+    if (process.env.PERF_SHOT_SPOTS) {
+      // (drawn once more at a set time: the water, the mist and the sway all move with the stage's clock, which stands at a different
+      //  time in each run; a still drawn at the same time in both shows only what the builds draw differently)
+      // (and in this page, from this state, the frame drawn three times: as this build draws it (A), again (A2: the control, nothing
+      //  changed), and with every draw ENG-FALLDRAW cut put back as the base drew it (B, uncut.js). A = B: the cuts change no pixel)
+      const shot = await page.evaluate(([si, shakeT]) => {
+        const e = window.__perf.engine(), was = e.gameTime;
+        const g = e.canvas.getContext('2d');
+        // (PERF_SHAKE=t: the camera's trauma held at t for every draw, the frame shaken as after a fall or a hit: ENG-47DRAW)
+        const shake = () => { if (shakeT) e.camera.trauma = shakeT; };
+        const grab = () => { e.gameTime = 40 + si; shake(); e.render(); return g.getImageData(0, 0, e.canvas.width, e.canvas.height).data; };
+        window.__uncutCanvas = e.canvas;
+        // (settled first: a frame still making its ground squares or backdrop fits within its per-frame budget changes from one draw to
+        //  the next with nothing cut, and the control then reads it: 1-1 and 2-1 upright, ENG-FALLDRAW)
+        for (let k = 0; k < 6; k++) { e.gameTime = 40 + si; shake(); e.render(); }
+        const A = grab();
+        const u = e.canvas.toDataURL('image/png');
+        const A2 = grab();
+        window.__uncut = true;
+        window.__uncutCount = 0;
+        const B = grab();
+        const back = window.__uncutCount;
+        const ub = e.canvas.toDataURL('image/png');
+        window.__uncut = false;
+        e.gameTime = was;
+        const diff = (x, y) => { let n = 0, m = 0; for (let i = 0; i < x.length; i++) { const d = Math.abs(x[i] - y[i]); if (d) { n++; if (d > m) m = d; } } return [n, m]; };
+        const [nc, mc] = diff(A, A2), [nb, mb] = diff(A, B);
+        return { u, ub, uncut: { control: nc, controlMax: mc, differs: nb, differsMax: mb, putBack: back } };
+      }, [si, Number(process.env.PERF_SHAKE || 0)]);
+      const f = path.join(outDir, 'spots', `${scen.id}-${orient.id}-${si}.png`);
+      fs.mkdirSync(path.dirname(f), { recursive: true });
+      fs.writeFileSync(f, Buffer.from(shot.u.split(',')[1], 'base64'));
+      if (shot.uncut.differs) fs.writeFileSync(f.replace('.png', '-uncut.png'), Buffer.from(shot.ub.split(',')[1], 'base64'));
+      state.uncut = shot.uncut;
+      log(`uncut spots: ${scen.id} ${orient.id} spot ${si} (x ${spot.x}): cut vs uncut ${shot.uncut.differs} channel values differ (largest ${shot.uncut.differsMax}), ${shot.uncut.putBack} draws put back; control ${shot.uncut.control}`);
+    }
+    // PERF_PROBE='<js body of (e) => ...>': its value at each spot, logged (a look at the engine's state where a spot is judged)
+    if (process.env.PERF_PROBE) log(`probe: ${scen.id} ${orient.id} spot ${si}: ${JSON.stringify(await page.evaluate((src) => new Function('e', src)(window.__perf.engine()), process.env.PERF_PROBE))}`);
+    // PERF_COVER=1: what this spot's frame draws and then covers (ENG-47DRAW). The frame is settled and drawn once (A); then drawn again
+    // once per drawImage onto the game's canvas with that ONE draw left out, and compared with A pixel for pixel: a draw whose pixels are
+    // all covered by what is drawn later changes none. Each row: the draw's site, its area on screen (device px, cut to the canvas) and
+    // how many pixels it changes, with the box they lie in. Printed by tools/perf/covered.mjs
+    if (process.env.PERF_COVER) {
+      state.cover = await page.evaluate((si) => {
+        const e = window.__perf.engine(), was = e.gameTime;
+        const g = e.canvas.getContext('2d'), W = e.canvas.width, H = e.canvas.height;
+        const P = CanvasRenderingContext2D.prototype, orig = P.drawImage;
+        let n = 0, skip = -1, skipSet = null;
+        const rows = [];
+        const where = () => {
+          const old = Error.prepareStackTrace; Error.prepareStackTrace = (_e, cs) => cs; const cs = new Error().stack; Error.prepareStackTrace = old;
+          for (const c of cs) { const f = c.getFileName() || ''; if (f.includes('/src/')) return { site: `${f.replace(/^https?:\/\/[^/]+/, '').replace(/\?.*$/, '')}:${c.getLineNumber()}:${c.getColumnNumber()}`, fn: c.getFunctionName() || '' }; }
+          return { site: '?', fn: '' };
+        };
+        const box = (ctx, a) => {
+          const [dx, dy, dw, dh] = a.length >= 8 ? a.slice(4, 8) : a.length >= 4 ? a.slice(0, 4) : [a[0], a[1], NaN, NaN];
+          const m = ctx.getTransform();
+          const xs = [], ys = [];
+          for (const [x, y] of [[dx, dy], [dx + dw, dy], [dx, dy + dh], [dx + dw, dy + dh]]) { xs.push(m.a * x + m.c * y + m.e); ys.push(m.b * x + m.d * y + m.f); }
+          const x0 = Math.max(0, Math.min(...xs)), x1 = Math.min(W, Math.max(...xs)), y0 = Math.max(0, Math.min(...ys)), y1 = Math.min(H, Math.max(...ys));
+          return x1 > x0 && y1 > y0 ? Math.round((x1 - x0) * (y1 - y0)) : 0;
+        };
+        let record = false;
+        P.drawImage = function (img, ...a) {
+          if (this.canvas === e.canvas) {
+            const k = n++;
+            if (record) rows.push({ ...where(), area: Number.isFinite(a[2]) || a.length === 2 ? box(this, a.length === 2 ? [a[0], a[1], img.width, img.height] : a) : 0, w: img.width, h: img.height });
+            if (k === skip || (skipSet && skipSet.has(k))) return;
+          }
+          return orig.call(this, img, ...a);
+        };
+        const draw = () => { n = 0; e.gameTime = 40 + si; e.render(); return g.getImageData(0, 0, W, H).data; };
+        for (let k = 0; k < 6; k++) draw();
+        record = true; const A = draw(); record = false;
+        const A2 = draw();
+        let control = 0; for (let i = 0; i < A.length; i++) if (A[i] !== A2[i]) control++;
+        for (let k = 0; k < rows.length; k++) {
+          skip = k; const B = draw(); skip = -1;
+          let c = 0, bx0 = W, by0 = H, bx1 = -1, by1 = -1;
+          for (let i = 0; i < A.length; i += 4) if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2]) { c++; const p = i >> 2, x = p % W, y = (p / W) | 0; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+          rows[k].changed = c; rows[k].bbox = c ? [bx0, by0, bx1 + 1, by1 + 1] : null;
+        }
+        // (and each call site's draws left out together: two draws that cover each other (a strip's foot under the next strip's) each
+        //  change nothing alone; left out together they show what the site adds to the frame)
+        const sites = {};
+        rows.forEach((w, k) => { (sites[w.site] = sites[w.site] || []).push(k); });
+        const groups = [];
+        for (const [site, ks] of Object.entries(sites)) {
+          skipSet = new Set(ks); const B = draw(); skipSet = null;
+          let c = 0, bx0 = W, by0 = H, bx1 = -1, by1 = -1;
+          for (let i = 0; i < A.length; i += 4) if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2]) { c++; const p = i >> 2, x = p % W, y = (p / W) | 0; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+          groups.push({ site, changed: c, bbox: c ? [bx0, by0, bx1 + 1, by1 + 1] : null });
+        }
+        P.drawImage = orig;
+        e.gameTime = was;
+        return { W, H, control, rows, groups };
+      }, si);
+      log(`cover: ${scen.id} ${orient.id} spot ${si} (x ${spot.x}): ${state.cover.rows.length} draws, control ${state.cover.control}`);
+    }
     spotsOut.push({ ...spot, ...state, by });
   }
   const dump = await page.evaluate(() => {
@@ -227,6 +349,7 @@ async function playOne(browser, scen, orient) {
 async function mapSites(results) {
   const files = new Set();
   for (const r of results) for (const s of r.sites || []) for (const k of ['site', 'caller', 'layer']) if (s[k] && s[k].startsWith('/src/')) files.add(s[k].replace(/:\d+:\d+$/, ''));
+  for (const r of results) for (const sp of r.spots || []) for (const c of (sp.cover && sp.cover.rows) || []) if (c.site.startsWith('/src/')) files.add(c.site.replace(/:\d+:\d+$/, ''));
   const maps = {};
   for (const f of files) {
     try {
@@ -253,6 +376,7 @@ async function mapSites(results) {
     cache.set(s, out);
     return out;
   };
+  for (const r of results) for (const sp of r.spots || []) for (const c of [...((sp.cover && sp.cover.rows) || []), ...((sp.cover && sp.cover.groups) || [])]) c.site = map(c.site);
   for (const r of results) for (const s of r.sites || []) {
     s.site = map(s.site); s.caller = map(s.caller); s.layer = map(s.layer);
     const m = s.site.match(/^(.*):(\d+)$/);

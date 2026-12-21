@@ -1,0 +1,26 @@
+# 4-3-adult-normal-upright-fresh-base on f0aef5788 clean 6:13 PM
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":160,"end":"shrine","g":144.6,"x":20661,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:24 SCORE 5,150 BEST New! PETALS 29/33"}
+  SAID 2.8s x696: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.3s x835: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.7s x1651: DotFlick up to hop up or over.Skip tips
+  SAID 12.3s x2102: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 13.4s x2388: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 13.9s x2535: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 18.6s x3629: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 19.2s x3777: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 20.2s x3840: DotSlide your thumb down to climb down.
+  SAID 20.7s x3840: Dot+1Slide your thumb down to climb down.
+  SAID 25s x4143: DotSlide your thumb down to climb down.
+  SAID 53.3s x7233: DotA flag! Fall, and you start again here.
+  SAID 54.3s x7518: Dot+1A flag! Fall, and you start again here.
+  SAID 54.8s x7657: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 74.6s x10930: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 100.5s x14552: DotShaky branches drop. Don't stop on them!
+  SAID 112.5s x15564: DotDon't look at my tail. Molting season. A real season.
+  SAID 138.7s x20424: DotReach the shrine to finish the stage.
+  SAID 139.2s x20581: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 140.3s x20607: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+  SAID 144.6s x20661: DotReach the shrine to finish the stage.
+EXIT 0

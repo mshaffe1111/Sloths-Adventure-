@@ -70,6 +70,9 @@ import { PAD_FAIR } from '../../src/game/gen2/rideLay.ts';
 import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
 import { POD, fallSeconds } from '../../src/game/podfall.ts';
 import { PATIENCE, spotY, type PatienceSpot, type PatienceState } from '../../src/game/patience.ts';
+import { CAP, awayLeft, looking, type CapState, type Capuchin } from '../../src/game/capuchin.ts';
+import { inFall, type Waterfall } from '../../src/game/waterfalls.ts';
+import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
 import { CRADLE, KIT, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
@@ -366,6 +369,18 @@ export const FERN_SKILL = { search: true };
  * it is full (a bud: open and at its top), then goes on. The great bud before a shut shrine the same. Any stage's spots, by their data.
  */
 export const STILL_SKILL = { wait: true };
+/**
+ * KEEP_SKILL (ENG-48A; 4-8's gatekeeper lookout, capuchin.ts, direct/cliffKeep.ts), any stage's by its data, once Dot has said it:
+ *   fruit  a gatekeeper lookout ahead on his floor, not eating (told to knock some fruit down): to its fruit tree, stood beside it outside
+ *          the lookout's watch, facing it; his hesitation, punches till the fruit falls; still till it has gone to eat; then on, up its stair.
+ *   hide   a horn lookout watching his floor (told to hide behind the falling water): he goes from veil to veil only while it is turned away
+ *          with time to reach the next cover; while it watches he stays in his veil, or out in the open makes for the nearest one.
+ * (A guard needs no skill of its own: every bot pushing on into it is let by when a gust knocks it over, measured on toy 4-61 both winds,
+ * ENG-48A REPORT.) keepBots.test.ts plants it off -> RED.
+ */
+export const KEEP_SKILL = { fruit: true, hide: true };
+/** KEEP: how far ahead a gatekeeper is his business (px); how long he tries its tree before he gives up (s) */
+const KEEP_BOT = { ahead: 700, tree: 14, walk: 170, spare: 0.4, before: 160 } as const;
 /** how far ahead a spot is gone to (px, from his middle to its middle), and how far behind him it still counts (he stopped a little past it) */
 const STILL_AHEAD = 220;
 const STILL_BEHIND = 70;
@@ -1681,9 +1696,16 @@ export const LEAF_HOLD = { vy: 150, age: 0.4 } as const;
  *  the rule alone let go, folded it, and opened it again, frame after frame: 4-85's kid fluttered down short into the moss, ENG-42A P8) */
 /** a far side at most this far under his ledge (px) is read for a double by a bot that knows the leaf (jumpFor) */
 const LEAF_LOW = 200;
-/** backing out of a soft pit (backOutStep): the way on at least `deep` px over him, a climb within `reach` px behind him whose top is a
- *  ledge's (within `ledge` px of its end), reached within `at` px; given up after `give` s */
-const BACK_OUT = { deep: 200, reach: 500, ledge: 40, at: 8, give: 12 } as const;
+/** a crumble keeps the pad pause (padPause) only when it still has this long (s) past the beat before it gives */
+const CRUMBLE_BEAT = 0.4;
+/** a vine he holds (followVine): a route point within `across` px of its x is on it; one at most `below` px under his feet is not behind
+ *  him; the next `look` points are searched; a point within `topBand` px of its top's height is the way on from its top */
+const VINE_FOLLOW = { across: 40, below: 40, look: 200, topBand: 80 } as const;
+/** backing out of a soft pit (backOutStep): the way on at least `deep` px over him, a climb in the stretch he is shut in on his floor
+ *  (backStretch: to its drop or to a wall over a double's rise, either way) whose top is a ledge's (within `ledge` px of its end), reached
+ *  within `at` px; given up after `give` s. (`reach` was a flat 500 px: 4-9's walled ring zones keep their vine 741-1,451 px from where a
+ *  miss sets him down, so he hopped at the pillar ahead until rescued, ENG-BOTS1 job 1) */
+const BACK_OUT = { deep: 200, ledge: 40, at: 8, give: 12 } as const;
 /** a drop under him this deep or more (px) is one a bot that knows the leaf keeps Jump held over (overDeep) */
 const LEAF_DEEP = 180;
 /** a walk-off's floor carries his way on when a route point within this far of him (px, along x) lies on its top (fallsOntoWay) */
@@ -2071,6 +2093,9 @@ export interface RunOptions {
   /** drive the engine through the game's own InputEngine (RealPlay.useRealInput: the touch layer's calls and minimum hold), never FakeInput's
    *  bare press: true for the touch's hold, a number for another (ms, the Pad button's PAD_HOP_MS) (ENG-24) */
   realInput?: true | number;
+  /** with realInput: his punches and kicks reach the engine as the touch layer's tap and double tap (RealPlay.useRealInput taps); unset,
+   *  they are dropped, as before */
+  taps?: boolean;
   /** called after every frame with the run's sim (a clip's recording, ENG-24 lianaClip) and the bot (a hand-built toy's press, ENG-DARK) */
   onFrame?: (sim: RealPlay, bot: object) => void;
   /** the route's points; default: the inspector's main route on the engine's own stage */
@@ -2409,6 +2434,12 @@ export class FirstTimerRun {
   private cageAim: { id: number; at: number; vineX: number | null; down: boolean } | null = null;
   /** the glinting fern he is searching (its index on the stage) and when his hesitation is over */
   private fernAim: { i: number; at: number } | null = null;
+  /** KEEP_SKILL fruit: the gatekeeper (monkey index) and its tree he is working, when his next blow comes, when he gives it up */
+  private keeperAim: { i: number; tree: number; at: number; until: number; placed?: boolean } | null = null;
+  /** KEEP_SKILL hide: the cover he set off for while the horn lookout looked away (x): he keeps going to it, as a player who has set off does */
+  private hideGo: number | null = null;
+  /** KEEP_SKILL hide: the horn lookouts' send-backs he has seen (one more: he was sent back, and his cover ahead is forgotten) */
+  private hideSent = 0;
   /** STILL_SKILL: the patience spot he is going to or standing on, and when he gives it up (it never filled); the spots he is done with */
   private stillAim: { i: number; until: number } | null = null;
   private stillDone = new Set<number>();
@@ -2536,6 +2567,8 @@ export class FirstTimerRun {
   private dropOff: { id: number; dir: -1 | 1; t: number } | null = null;
   /** climbing back out of a soft pit by the climb behind him (backOutStep): the climb, the ledge's side at its top, the phase, its start */
   private backOut: { x: number; top: number; bottom: number; ledge: -1 | 1; phase: 'walk' | 'climb' | 'off'; t0: number } | null = null;
+  /** how many times he set off to back out by each climb (by its x), backOutStep's loop */
+  private backOutAt = new Map<number, number>();
   /** how many times he climbed back out of a soft pit (FTRun.backOuts) */
   backOuts = 0;
   /** the jump coming is for a way on over his head: read as a climb, steered to this x */
@@ -2563,7 +2596,7 @@ export class FirstTimerRun {
     this.r = rng(seed * 7919 + (opts.trial ?? 0) * 104723 + salt(who, 1, 2));
     this.rHop = rng(seed * 7919 + (opts.trial ?? 0) * 104723 + salt(who, 1, 2) + 50021);
     this.sim = new RealPlay(id, seed);
-    if (opts.realInput) this.sim.useRealInput(opts.realInput === true ? undefined : opts.realInput);
+    if (opts.realInput) this.sim.useRealInput(opts.realInput === true ? undefined : opts.realInput, !!opts.taps);
     this.start = { x: this.sim.p.x };
     this.mode = MODES[this.sim.stage.config.travel ?? 'right'];
     this.sim.safe = false;
@@ -3928,6 +3961,111 @@ export class FirstTimerRun {
     return { down: true };
   }
 
+  /** the World 4 capuchins in play (w4Play.ts): their data, their states, the fruit trees and their fruit's states; null: none */
+  private capsNow(): { ms: Capuchin[]; ss: CapState[]; trees: FruitTree[]; fruit: Array<{ state: string }> } | null {
+    const w4 = this.sim.w4 as unknown as { w4: { monkeys?: Capuchin[]; fruit?: FruitTree[] }; monkeys: CapState[]; fruit: Array<{ state: string }> } | null;
+    if (!w4?.w4.monkeys?.length) return null;
+    return { ms: w4.w4.monkeys, ss: w4.monkeys, trees: w4.w4.fruit ?? [], fruit: w4.fruit };
+  }
+
+  /** KEEP_SKILL hide: a horn lookout watching the floor he is on: veil to veil while it is turned away; in cover, or to cover, while it
+   *  watches. Null: no horn lookout his business (the route goes on) */
+  private hidePlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
+    if (!KEEP_SKILL.hide || !this.learned.has('hide') || !p.grounded) return null;
+    const c = this.capsNow();
+    if (!c) return null;
+    const k = c.ms.findIndex((m, j) => !!m.horn && !c.ss[j].fumbled && Math.abs(m.horn.ground - p.y) < 30 && p.x > (m.x0 ?? 0) - KEEP_BOT.before && p.x < (m.x1 ?? 0));
+    if (k < 0) return null;
+    const m = c.ms[k], st = c.ss[k];
+    const w4 = this.sim.w4 as unknown as { w4: { falls?: Waterfall[] }; sendBacks: number; scoot: unknown };
+    // (sent back behind the water (w4Play.ts sendBack): the cover he had set off for is behind him now; he waits there, as a player does)
+    if (w4.scoot || w4.sendBacks !== this.hideSent) {
+      this.hideSent = w4.sendBacks;
+      this.hideGo = null;
+    }
+    const veils = (w4.w4.falls ?? []).filter((w) => w.veil && w.x + w.width > (m.x0 ?? 0) && w.x < (m.x1 ?? 0));
+    const inCover = veils.some((w) => inFall(w, p.x, p.y, 64)) || p.x < (m.x0 ?? 0) - 10;
+    // (the next cover the way on: the next veil's near edge, or past the stretch's end)
+    const ahead = veils.filter((w) => (fdir > 0 ? w.x > p.x : w.x + w.width < p.x)).sort((a, b) => (a.x - b.x) * fdir)[0];
+    const nextAt = ahead ? (fdir > 0 ? ahead.x + 12 : ahead.x + ahead.width - 12) : fdir > 0 ? (m.x1 ?? 0) + 20 : (m.x0 ?? 0) - 20;
+    const need = Math.abs(nextAt - p.x) / KEEP_BOT.walk + KEEP_BOT.spare;
+    // (set off for a cover: he keeps going to it (its bristle gives him the time to get there); a slow thumb turning back each time it
+    // looked round never got across, child seeds 2, 10, 11)
+    if (this.hideGo !== null) {
+      if ((this.hideGo - p.x) * fdir > 0) return null;
+      this.hideGo = null;
+    }
+    if (awayLeft(m, t, st) >= need) {
+      this.hideGo = nextAt;
+      return null;
+    }
+    // (in a veil, he waits at its FAR side, the start of his next dash, as a person does: stopped at its near edge, 4-8's floor V had a
+    //  dash of 609 px to the next veil (17153 -> 17762), need 3.98 s against the lookout's 4.0 s turn-away read a frame in (3.97 s): the
+    //  kid on Easy 39 stood there 37 s to a rescue, the page's own player went through (ENG-BOTS1 job 5). The far side is still in its
+    //  cover (w4Play.ts noteCover, inFall: strictly inside the veil) by his run-on after he lets go (runOut), never short of its middle:
+    //  12 px in, the child's late lift-off ran him 47 px out of the veil's far side into the open, 4-8 child Easy 22 at x 17,305)
+    const mine = veils.find((w) => inFall(w, p.x, p.y, 64));
+    if (mine) {
+      const far = fdir > 0 ? Math.max(mine.x + mine.width / 2, mine.x + mine.width - 12 - this.runOut()) : Math.min(mine.x + mine.width / 2, mine.x + 12 + this.runOut());
+      if ((far - p.x) * fdir > 6) return side(fdir);
+    }
+    if (inCover) return {};
+    // (out in the open with no time: the nearest cover, either way)
+    const near = veils.map((w) => w.x + w.width / 2).sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x))[0];
+    if (near === undefined) return null;
+    if (looking(m, t, st) || Math.abs(near - p.x) / KEEP_BOT.walk < need) return side(near > p.x ? 1 : -1);
+    return null;
+  }
+
+  /** KEEP_SKILL fruit: a gatekeeper ahead, not eating: knock its fruit down from outside its watch, and wait till it goes to eat */
+  private keeperPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
+    if (!KEEP_SKILL.fruit) return null;
+    const c = this.capsNow();
+    if (!c) return null;
+    const eating = (k: number) => c.ss[k].mode === 'eat' || c.ss[k].mode === 'lured';
+    let a = this.keeperAim;
+    if (a && (eating(a.i) || t > a.until)) {
+      this.keeperAim = null;
+      return null;
+    }
+    if (!a) {
+      if (!p.grounded || !this.learned.has('fruit')) return null;
+      const i = c.ms.findIndex((m, k) => {
+        const ahead = (c.ss[k].x - p.x) * fdir;
+        return m.job === 'lookout' && m.stair !== undefined && Math.abs(m.y - p.y) < 30 && ahead > -20 && ahead < KEEP_BOT.ahead && !eating(k);
+      });
+      if (i < 0) return null;
+      const m = c.ms[i];
+      const tree = c.trees.findIndex((f) => Math.abs(f.ground - m.y) < 1 && Math.abs(f.x - m.x) < CAP.lure);
+      if (tree < 0) return null;
+      a = this.keeperAim = { i, tree, at: Infinity, until: t + KEEP_BOT.tree };
+    }
+    // (knocked down: he stands still while it goes for it)
+    if (c.fruit[a.tree]?.state !== 'hang') return {};
+    const m = c.ms[a.i], f = c.trees[a.tree];
+    if (!p.grounded) return {};
+    // (his blow lands on the fruit from here, facing it (the engine's: 40 px ahead and 40 up, within 70 px of the fruit; 60 kept), out of
+    // the lookout's watch: a blow; else to the stand beside the tree outside its watch, the nearer side, and turned to face it)
+    // (one side of the tree, kept: under the fruit itself the way to face it flips at every step, and a kid's thumb turned him for ever)
+    const outside = (x: number) => x < (m.x0 ?? m.x) || x > (m.x1 ?? m.x);
+    const stand = [f.x - 45, f.x + 45].filter(outside).sort((u, v) => Math.abs(u - p.x) - Math.abs(v - p.x))[0] ?? f.x - 45 * fdir;
+    const face: -1 | 1 = f.x >= stand ? 1 : -1;
+    const off = (f.x - p.x) * face;
+    const lands = Math.hypot(p.x + face * 40 - f.x, p.y - 40 - f.y) < 60;
+    // (placed once well inside his reach, he stays placed while the blow still lands: the step that turns him to face it moves him a
+    // few px, and a hard edge sent him back and forth across it for ever, adult seed 7 and kid seed 8)
+    a.placed = outside(p.x) && lands && off <= 90 && (a.placed ? off >= -10 : off >= 10);
+    if (!a.placed) return side(stand > p.x ? 1 : -1);
+    if (a.at === Infinity) a.at = t + this.who.hesitate;
+    if (p.facing !== face) return side(face);
+    // (his hesitation over, the blow comes on the first frame he faces it: a kid's thumb turned him back and forth inside his swap gap
+    // and the blow never came, kid seed 8)
+    if (t < a.at) return {};
+    a.at = t + 0.2 + between(this.r, this.who.swap);
+    this.lastPress = t;
+    return { punch: true };
+  }
+
   /** STILL_SKILL: a patience spot ahead at his height, not full and not in shade: onto its middle, then no thumb till it is full */
   private stillPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
     if (!STILL_SKILL.wait) return null;
@@ -4070,6 +4208,8 @@ export class FirstTimerRun {
       // (the freeze in a hunter's rear, 1-9's beat 2: told to freeze or not to move. Never 'hold / keep / stand still': 1-7's hide line
       // and the still spots say those, and a still spot's 'still' is used up at the spot (stillSpot), so the freeze has its own words)
       if (/\b(freeze|frozen|don'?t (move|budge|twitch))\b/.test(t)) this.learned.add('freeze');
+      // (4-8's gatekeeper lookout: its fruit knocked down, KEEP_SKILL)
+      if (/\bfruit\b/.test(t) && /\b(knock|drop|shake)\b/.test(t)) this.learned.add('fruit');
     }
   }
 
@@ -4277,6 +4417,12 @@ export class FirstTimerRun {
     // a patience spot ahead (STILL_SKILL): onto it, and still till it is full
     const sp = this.jump ? null : this.stillPlan(p, t, fdir, side);
     if (sp) return sp;
+    // a gatekeeper lookout ahead (KEEP_SKILL fruit): its fruit knocked down, then on while it eats
+    const kp = this.jump ? null : this.keeperPlan(p, t, fdir, side);
+    if (kp) return kp;
+    // a horn lookout watching his floor (KEEP_SKILL hide): veil to veil while it looks away
+    const hp = this.jump ? null : this.hidePlan(p, t, fdir, side);
+    if (hp) return hp;
     // (under a chime stone's ground, a step up ahead: he holds still, any press kept for after, while its animal would see him there)
     if (!this.jump && this.punchAt === null && this.ringStepHold(fdir)) return {};
     // a press he has decided on comes when his thumb gets there (the reaction noise)
@@ -4781,6 +4927,11 @@ export class FirstTimerRun {
       //  the water, ENG-24 drop toy gap280, middle Normal 17 lives. Every other river keeps it as it was (its bots' plants are measured on
       //  it, riverRide.test; the general change is ENG-24 REPORT's suggestion)
       if (here && here.width < 220 && !this.padPause && !(PAD_SKILL.keepHopping && here.pad) && !(SKILLS.ride && SKILLS.handed && SKILLS.dropOnLog && here.drift && here.drift.dir === dir && this.lianaRiver(here))) this.padPause = { until: t + between(this.r, [0.25, 0.5]), id: here.id };
+      // (never a beat on a CRUMBLE that gives before it is over: a person sees it shaking and walks on off it. The beat let 4-9's
+      //  crumbling ledge at a vine's top, already cracking from his touch at the top before, give under the kid, who had been set on it
+      //  by the vine's own top-out (ENG-SPIRECRUMBLE's 'a bot weakness', ENG-BOTS1 job 4). A fresh one (4-1's, 1.1 s) outlasts the beat
+      //  and keeps it: dropped there, 4-1's child Normal met its rocks on other beats and lost lives (seeds 1, 7))
+      if (this.padPause && here?.type === 'fragile' && (here.fragileTimer ?? here.crumbleAfter ?? 1.1) < this.padPause.until - t + CRUMBLE_BEAT) this.padPause = null;
       if (!this.padPause) return side(pullBack ? (-dir as -1 | 1) : dir);
     }
     if (this.padPause) {
@@ -8190,6 +8341,10 @@ export class FirstTimerRun {
     if (!p.grounded || this.jump || this.pending || this.standing || this.lateArmed || want.press || !(want.left || want.right)) return want;
     // (KEEP-HOPPING: on a sinking pad his thumb never lets go between steers: padRead)
     if (PAD_SKILL.keepHopping && this.floorAt(p.x, p.y, 6)?.pad) return want;
+    // (nor on a dash to the next cover while a horn lookout is turned away (hidePlan's hideGo): told to wait behind the water and go, a
+    //  child holds the stick across. With the open ground's let-go he made about 50 px/s, 500 px to the first veil in a 4 s turn-away
+    //  was out of reach, and he was blown back three times to a rescue: 4-8 child Normal 22 at x 14,810, ENG-BOTS1 job 5)
+    if (this.hideGo !== null) return want;
     if (t < this.gapUntil) {
       const out = { ...want };
       delete out.left;
@@ -8357,7 +8512,7 @@ export class FirstTimerRun {
   /**
    * BACK OUT OF A SOFT PIT (ENG-42A P8; 4-2's moss hollows: "a miss lands soft on the moss, and a vine on the near wall climbs him back
    * up"): told of the leaf, down on a floor with the way on (the route's next point) BACK_OUT.deep or more over him, and a climb from his
-   * floor up to a ledge within BACK_OUT.reach of him (behind him, at the pit's near wall), he walks back to it, climbs it, steps off onto that ledge
+   * floor up to a ledge in the stretch he is shut in (backStretch; behind him, at the pit's near wall), he walks back to it, climbs it, steps off onto that ledge
    * and goes on from there (he tries the gap again). He stood at the pit's far wall till the rescue. Read only by a bot that knows the
    * leaf, so no stage before the leaf moves
    */
@@ -8366,8 +8521,13 @@ export class FirstTimerRun {
     const b = this.backOut;
     if (b) {
       if (this.t - b.t0 > BACK_OUT.give) { this.backOut = null; return null; }
+      // (walking back along his floor to the climb takes him off the way overhead (far, Progress.under), and each half second of it was
+      //  a fall back to the off-route rewind: 4-9's ring zone, its vine 741 px behind, rescued him mid-walk, ENG-BOTS1 job 1. It is a
+      //  person's retry, as pitWayBack's is; its own loop guard (backOutAt) ends one that never gets him further)
+      this.offRoute = 0;
       if (b.phase === 'walk') {
-        if (p.climbing) b.phase = 'climb';
+        // (the give runs again from his hands on the climb: the walk back across a long stretch is not the climb's time)
+        if (p.climbing) { b.phase = 'climb'; b.t0 = this.t; }
         else if (Math.abs(p.x - b.x) > BACK_OUT.at) return side(b.x > p.x ? 1 : -1);
         else return { up: true };
       }
@@ -8383,18 +8543,48 @@ export class FirstTimerRun {
     if (!this.leafKnown() || !p.grounded || p.climbing) return null;
     const tgt = this.prog.target(p);
     if (!tgt || p.y - tgt.y < BACK_OUT.deep) return null;
+    // (either side: his route's next point can sit just behind him at the pit's far wall, 4-85 middle Normal 2 x 2341 under 2338. Any
+    //  climb he can walk to on his own floor, the nearest first: the stretch he is shut in, never past a wall he cannot jump, which a
+    //  person sees as the zone's end. A flat 500 px left 4-9's ring zones' vines out of his reach, ENG-BOTS1 job 1)
+    const [lo, hi] = this.backStretch(p);
+    let best: { v: Vine; q: Platform } | null = null;
     for (const v of this.sim.vines) {
       if (v.vineType !== 'tree_climb' || (v as { off?: boolean }).off || Math.abs(v.bottomY - p.y) > 14 || p.y - v.topY < BACK_OUT.deep) continue;
-      const dx = v.x - p.x;
-      // (either side: his route's next point can sit just behind him at the pit's far wall, 4-85 middle Normal 2 x 2341 under 2338)
-      if (Math.abs(dx) > BACK_OUT.reach) continue;
+      if (v.x < lo || v.x > hi || (best && Math.abs(v.x - p.x) >= Math.abs(best.v.x - p.x))) continue;
       // (the ledge at its top, beside it)
       const q = this.sim.platforms.find((o) => !o.broken && Math.abs(o.y - v.topY) < 3 && v.x >= o.x - BACK_OUT.ledge && v.x <= o.x + o.width + BACK_OUT.ledge);
-      if (!q) continue;
-      this.backOut = { x: v.x, top: v.topY, bottom: v.bottomY, ledge: q.x + q.width / 2 > v.x ? 1 : -1, phase: 'walk', t0: this.t };
-      return side(dx > 0 ? 1 : -1);
+      if (q) best = { v, q };
     }
-    return null;
+    if (!best) return null;
+    const { v, q } = best;
+    // (the same climb back `tries3` times, no further on: a loop, as the same pit three times is (pitWayBack); he is put past it. The
+    //  clock holds while he backs out (a person's retry), so without this a jump he always misses was tried to the cap)
+    const n = (this.backOutAt.get(v.x) ?? 0) + 1;
+    this.backOutAt.set(v.x, n);
+    if (n >= this.tries3) {
+      this.backOutAt.delete(v.x);
+      const note = { x: Math.round(p.x), y: Math.round(p.y), t: +this.t.toFixed(1), dur: 0, what: `backed out by the climb at x ${Math.round(v.x)} ${n} times`, step: null, dip: null, puzzle: false, rescued: true };
+      this.stuck.push(note);
+      if (!this.rescue(note)) this.end = 'stranded';
+      return null;
+    }
+    this.backOut = { x: v.x, top: v.topY, bottom: v.bottomY, ledge: q.x + q.width / 2 > v.x ? 1 : -1, phase: 'walk', t0: this.t };
+    return side(v.x > p.x ? 1 : -1);
+  }
+
+  /** the stretch of floor he is shut in where he stands (backOutStep): each way, to the end of the floor he walks on (over every seam,
+   *  ledgeEnds) or to the first wall rising from it over a double's rise (DOUBLE_RISE: a face he cannot jump), whichever comes first */
+  private backStretch(p: { x: number; y: number }): [number, number] {
+    const end = (d: -1 | 1): number => {
+      let x = this.ledgeEnds(p, d)?.run ?? p.x;
+      for (const o of this.sim.platforms) {
+        if (o.broken || o.y > p.y - (DOUBLE_RISE + 10) || o.y + o.height < p.y - 10) continue;
+        const face = d > 0 ? o.x : o.x + o.width;
+        if ((face - p.x) * d >= 0 && (face - x) * d < 0) x = face;
+      }
+      return x;
+    };
+    return [end(-1), end(1)];
   }
 
   /** he has been told of the leaf and has it (LEAF_HOLD, LEAF_LOW) */
@@ -8966,6 +9156,33 @@ export class FirstTimerRun {
     this.prog.best = Math.max(this.prog.best, bi);
   }
 
+  /**
+   * HIS PLACE FOLLOWS HIM UP A VINE (ENG-BOTS1 jobs 2-4). Progress.step follows him only VINE_FOLLOW.window points on, so a vine caught in
+   * the AIR past that (4-7's 1,800 px catch vines: thrown off a lip, caught 46+ points on, cur 1310 at the lip x 30445 while he climbed at
+   * 31426) or a vine the route does not run up (it arcs from the vine's foot to the ledge beside: 4-9's x 6000) left his place behind:
+   * the climb counted no progress ('on a vine ... with no way on', 13-20 s) and at the top the way on read behind and below him, so he
+   * jumped off LEFT (4-7 adult Normal 1, child Normal 17) or stepped onto the crumble on the wrong side (4-9 kid Normal 1). While he holds
+   * a climbing vine and the point he is at is not on it at or over his feet, he is put at the first point ahead that is: on the vine's
+   * column at or over his feet, or at its top's height within LEVEL_REACH (the way on from its top). Only points of the way's own,
+   * ahead of him, never past a pin (Progress.ahead): he is where he is, on the vine, and the way on from there is what a person sees
+   */
+  private followVine(p: PlayerState): boolean {
+    if (!p.climbing) return false;
+    // (the trunk in his hands: the engine's own (nearTreeVine, kept while he climbs); PlayerState.climbingVineId is not set on a climb)
+    const v = (this.e as unknown as { nearTreeVine?: Vine | null }).nearTreeVine;
+    if (!v || v.vineType !== 'tree_climb') return false;
+    const pts = this.prog.pts, cur = this.prog.cur;
+    if (!pts.length) return false;
+    const col = (q: Pt) => Math.abs(q.x - v.x) <= VINE_FOLLOW.across && q.y >= v.topY - VINE_FOLLOW.across && q.y <= v.bottomY + 10;
+    // (a point on the vine at or over his feet, or the way on at its top's height: where his place belongs while he holds it)
+    const fits = (q: Pt) => (col(q) && q.y <= p.y + VINE_FOLLOW.below) || (Math.abs(q.y - v.topY) <= VINE_FOLLOW.topBand && Math.abs(q.x - v.x) <= LEVEL_REACH);
+    if (fits(pts[cur])) return false;
+    for (let k = cur + 1; k < Math.min(pts.length, cur + VINE_FOLLOW.look); k++) {
+      if (!pts[k].rope && fits(pts[k])) return this.prog.ahead(k);
+    }
+    return false;
+  }
+
   private closeStuck(_rescued: boolean) {
     this.stuckOpen = null;
     this.noProg = 0;
@@ -8977,6 +9194,7 @@ export class FirstTimerRun {
     // (on a soldiers' hanging line he still holds a line: the route's rope points along the chain are his to follow, 4-4, ENG-44A)
     const onLine = p.isVineSwinging && !!sim.vines.find((q) => q.id === p.swingVineId)?.line;
     let more = this.prog.step(onLine ? { x: p.x, y: p.y, hanging: true } : p);
+    if (this.followVine(p)) more = true;
     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
     // landings: did the jump get him on?
     const held = p.climbing || p.isVineSwinging || p.hanging;
@@ -9089,7 +9307,7 @@ export class FirstTimerRun {
     if (more) this.fetchLoops = 0;
     const wantMore = this.wantMore;
     this.wantMore = false;
-    if (more || fetched || this.huntMore || this.puzzleWait || this.stillSpot || figsWork || this.climbBack || wantMore) {
+    if (more || fetched || this.huntMore || this.puzzleWait || this.stillSpot || figsWork || this.climbBack || this.backOut || wantMore) {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;

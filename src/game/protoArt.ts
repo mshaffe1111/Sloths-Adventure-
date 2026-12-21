@@ -2071,6 +2071,78 @@ export function groundCeilings(platforms: readonly Platform[], banks: readonly P
   return stackZones.length ? ceilingsFor(platforms, banks, bankSig(banks), stackZones, stackWaters) : [];
 }
 
+/**
+ * THE GROUND'S COVER (ENG-47DRAW): the highest world y below which the painted ground's opaque soil spans the whole of [x0, x1], or
+ * Infinity where it does not (a gap, a pit, water, a hung bank, a stage drawing its ground some other way). A bank's soil runs on down
+ * out of sight (paintTile), so under a bank, from COVER.top under its top, nothing drawn before the ground can show: the backdrop band
+ * (scenery.ts renderScenery: the strips, their feet, the mist and the lane's pool) stops there. Each bank counts inside its soil's own
+ * outline (soilOutline, as drawBankArt clips it: an open end's face wobbles and curves), COVER.edge in from it. Left out: a stage with stacked legs (a
+ * ceiling hangs banks over air), a bough stage, World 1's hurt pits and dip pockets, a bank drawGround does not paint itself, a broken one.
+ * The banks are read once per platform list (no allocation per frame; only `broken` is read each frame).
+ */
+export const COVER = { top: 40, deep: 4000, edge: 8 } as const;
+/** (the banks counted, one entry a band, in coverSpan's order) */
+let coverFor: readonly Platform[] | null = null;
+let coverLen = -1;
+let coverBanks: Platform[] = [];
+/** each counted bank's span: x0, x1, top (world units), in coverBanks' order */
+let coverSpan: Float64Array = new Float64Array(0);
+function coverBuild(platforms: readonly Platform[]) {
+  coverFor = platforms;
+  coverLen = platforms.length;
+  coverBanks = [];
+  const rows: number[] = [];
+  if (groundLook !== 'bough' && !stackZones.length) {
+    const banks = groundBanks(platforms);
+    const sig = bankSig(banks);
+    for (const p of banks) {
+      if (p.pit === 'hurt' || isPocket(p, banks) || (kitWorld === 7 && highLedge(p, banks))) continue;
+      const how = bankOpen(p, banks, sig);
+      if (!how || how.open.underside) continue;
+      // (the soil's own outline, as drawBankArt clips it (soilOutline: a closed side straight down, an open end its face, a step's face down
+      //  to the lower bank's top and straight under it), read in bands: from COVER.top under the top, and from under each side's step;
+      //  in each band the soil spans from its left side's furthest-in x to its right side's, at every depth in the band and below)
+      const o = soilOutline(kitWorld, p, how.open, p.y + COVER.deep);
+      const n = o.pts.length;
+      const levels = [p.y + COVER.top];
+      for (const st of [how.open.leftStep, how.open.rightStep]) if (st !== undefined) levels.push(faceCut(p.y, st) + COVER.edge);
+      for (const L of levels) {
+        let x0 = -Infinity, x1 = Infinity;
+        for (let i = 0; i < n; i++) {
+          const [x, y] = o.pts[i];
+          // (a point in the band, or the one just above it on its side: the segment that crosses into the band)
+          const next = o.pts[(i + 1) % n], prev = o.pts[(i - 1 + n) % n];
+          if (!(y >= L || next[1] >= L || prev[1] >= L)) continue;
+          if (x < p.x + p.width / 2) x0 = Math.max(x0, x);
+          else x1 = Math.min(x1, x);
+        }
+        // (COVER.edge in from a face; a closed side is straight a unit past the end, under the next bank's, which does the same: the two
+        //  soils overlap there by design, no edge between them)
+        const a = x0 === p.x - 1 ? x0 : x0 + COVER.edge, b = x1 === p.x + p.width + 1 ? x1 : x1 - COVER.edge;
+        if (b > a) { rows.push(a, b, L); coverBanks.push(p); }
+      }
+    }
+  }
+  coverSpan = Float64Array.from(rows);
+}
+export function groundCoverTop(platforms: readonly Platform[], x0: number, x1: number): number {
+  if (!protoArtReady() || !warmGround(kitWorld)) return Infinity;
+  if (platforms !== coverFor || platforms.length !== coverLen) coverBuild(platforms);
+  const n = coverBanks.length, S = coverSpan;
+  // (the cover at x: the highest top of a counted bank over x; the row is the lowest of those across [x0, x1]. It changes only where a
+  //  span starts or ends, so it is read at x0 and at each span's ends inside [x0, x1])
+  let worst = -Infinity;
+  for (let c = -1; c < 2 * n; c++) {
+    const x = c < 0 ? x0 : S[(c >> 1) * 3 + (c & 1)];
+    if (x < x0 || x >= x1 || (c >= 0 && coverBanks[c >> 1].broken)) continue;
+    let best = Infinity;
+    for (let i = 0; i < n; i++) if (!coverBanks[i].broken && S[i * 3] <= x && S[i * 3 + 1] > x && S[i * 3 + 2] < best) best = S[i * 3 + 2];
+    if (best > worst) worst = best;
+    if (worst === Infinity) return Infinity;
+  }
+  return worst;
+}
+
 export function groundBanks(platforms: readonly Platform[]): Platform[] {
   // (a bank narrower than Pokey: a sliver flush with the bank it continues is drawn as that bank's own end, one box; a post standing alone
   // is left to livePostArt.ts, drawn at the end of the scene: narrowBank.ts, R-165.440, the look follows the collider)

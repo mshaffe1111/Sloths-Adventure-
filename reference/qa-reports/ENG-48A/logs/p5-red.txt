@@ -1,0 +1,6 @@
+# hornLookRow.test.ts on B da6d54f1d + the test and toy only, 8:28 PM
+# SyntaxError: The requested module './capuchin.ts' does not provide an export named 'HORN'
+not ok 1 - src/game/hornLookRow.test.ts
+# pass 0
+# fail 1
+EXIT 1

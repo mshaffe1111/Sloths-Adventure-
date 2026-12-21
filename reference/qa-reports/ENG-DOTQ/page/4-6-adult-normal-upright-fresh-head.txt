@@ -1,0 +1,26 @@
+# 4-6-adult-normal-upright-fresh-head on ec1c74a37 clean 1:27 PM
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"upright","wall":162,"end":"shrine","g":148.1,"x":20065,"exitX":20100,"lost":[],"hits":0,"rescues":0,"taps":8,"cardTaps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:28 SCORE 3,800 BEST New! PETALS 24/24 HITS TAKEN 0 "}
+  SAID 4.1s x1093: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID 6.7s x1764: DotWhen she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 7.2s x1764: Dot+1When she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 14.5s x1764: DotA flag! Fall, and you start again here.Skip tips
+  SAID 15.5s x1993: Dot+1A flag! Fall, and you start again here.Skip tips
+  SAID 16.6s x2115: DotSlide your thumb down to climb down.
+  SAID 17.6s x2243: Dot+1Slide your thumb down to climb down.
+  SAID 20.8s x3118: DotSee the line in the mist? Get out of it!
+  SAID 21.8s x3403: Dot+2See the line in the mist? Get out of it!
+  SAID 28.5s x4857: DotSlide your thumb down to climb down.
+  SAID 29.1s x4857: Dot+1Slide your thumb down to climb down.
+  SAID 34.7s x5378: DotA flag! Fall, and you start again here.
+  SAID 76.1s x10353: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 80.1s x11446: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 84.9s x11518: DotChimes! Wind's coming.
+  SAID 85.4s x11518: Dot+1Chimes! Wind's coming.
+  SAID 89s x11975: DotChimes! Wind's coming.
+  SAID 90.1s x12270: DotGusts blow on a beat. Watch the leaves.
+  SAID 112.7s x16324: DotLet go early to drop out of her next dive.
+  SAID 125s x16793: DotFlick up into the trunk to grab it.
+  SAID 131.8s x17306: DotSlide your thumb up to climb.
+  SAID 144s x18969: DotShe's gone. Okay. I can breathe again.
+  SAID 147s x19816: Dot+1She's gone. Okay. I can breathe again.
+EXIT 0

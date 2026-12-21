@@ -1,0 +1,135 @@
+old 6050 tests, new 6139 tests; new fails 0
++110 / -21
+  + src/game/dotOnTime.test.ts (changed) : 1. no fair minimum for a general card (ENG-DOTQ): the level's NEW line cuts it at once, and that card comes ba
+  + src/game/storySeen.test.ts (changed) : 1. up: the level's NEW line comes in over a general tip AT ONCE, not after its minimum or its 12 s cap; the ti
+  + src/game/cardComeback.test.ts (changed) : 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar la
+  + src/game/queueLaid.test.ts (changed) : 5a. 4-8 fresh: the collar teach is said at its place (x2850, the blink floor allowed), before the keeper's mus
+  + src/game/queueLaid.test.ts (changed) : 5b. 4-8 lessons off: the collar teach goes before the hurt tip ("Ouch!") at its place, and the rocks line said
+  + src/game/queueLaid.test.ts (changed) : 5c. 4-8's end: the spire line laid at x18200 is on the card before the shrine, though the goal line came first
+  + src/game/queueLaid.test.ts (changed) : 5d. the toy row, the real engine: each laid line starts at its place (the blink floor allowed); the flag lesso
+  + src/game/queueLaid.test.ts (changed) : 5f. the order: the level's NEW line goes before the goal line, whatever is up, and the goal line waits out its
+  + src/game/queueLaid.test.ts (changed) : 5g. F1, the blink floor: a card that has just LANDED keeps the screen 0.5 s before the level's new line comes 
+  + src/game/queueLaid.test.ts (changed) : 5h. F2 (4-2's case, a toy in the real engine): the kit's chime line waits behind the level's row that names th
+  + src/game/queueLaid.test.ts (changed) : 5i. F2 in the queue, 4-2's adult page timing: the kit's chime line, sent while the row was still 700 px ahead,
+  + src/game/queueLaid.test.ts (changed) : 5j. (the lead 12:52 PM) a REPEAT does not start while the level's line is due a blink's walk ahead: it comes a
+  + src/game/queueLaid.test.ts (changed) : 5k. (the lead 1:09 PM) the repeat's hold reaches Dot's flight + the blink floor: a repeat that would start 0.8
+  + src/game/directLevel48.test.ts (changed) : Easy is never harder: the same floors, flags and stairs; floor IV one gatekeeper; the rocks slower and longer 
+  + src/game/keepBots.test.ts (changed) : KEEP_SKILL.fruit planted off: the bots never get past the collared lookout (RED)
+  + src/game/keepBots.test.ts (changed) : KEEP_SKILL.hide: the middle bot crosses the horn lookout's floor never seen (its horn never blows); planted of
+  + src/game/twoRow.test.ts (changed) : Normal lays a guard and a gatekeeper on one floor, the tree between them; Easy lays the gatekeeper only; the l
+  + src/game/w4KeepReach.test.ts (changed) : REACH_KEEP.fruit planted off: the collared lookout never lets him by (RED)
+  + src/game/w4KeepReach.test.ts (changed) : REACH_KEEP.hide planted off: walking on in the horn lookout's sight, it blows (RED)
+  + src/game/w4KeepReach.test.ts (changed) : RealReach on the guard wind left toy (easy): the shrine reached, nowhere stranded
+  + src/game/w4KeepReach.test.ts (changed) : RealReach on the guard wind left toy (normal): the shrine reached, nowhere stranded
+  + src/game/w4KeepReach.test.ts (changed) : RealReach on the guard wind right toy (easy): the shrine reached, nowhere stranded
+  + src/game/w4KeepReach.test.ts (changed) : RealReach on the guard wind right toy (normal): the shrine reached, nowhere stranded
+  + src/game/botsLikePerson.test.ts (changed) : RealReach on the horn lookout toy (easy): the shrine reached, nowhere stranded, never seen
+  + src/game/botsLikePerson.test.ts (changed) : RealReach on the horn lookout toy (normal): the shrine reached, nowhere stranded, never seen
+  + src/game/w4KeepReach.test.ts (changed) : RealReach on the lookout toy (easy): the shrine reached, nowhere stranded
+  + src/game/w4KeepReach.test.ts (changed) : RealReach on the lookout toy (normal): the shrine reached, nowhere stranded
+  + src/game/w4KeepReach.test.ts (changed) : RealReach on the two on one ledge toy (easy): the shrine reached, nowhere stranded
+  + src/game/w4KeepReach.test.ts (changed) : RealReach on the two on one ledge toy (normal): the shrine reached, nowhere stranded
+  + src/game/netKnotTeach.test.ts (changed) : a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' 
+  + src/game/netKnotTeach.test.ts (changed) : a World 4 stage's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second
+  + src/game/w4Runtime.test.ts (changed) : a curtain of water (World 4): behind it Dot says, in the lead's words, that nobody can see him there
+  + src/game/viewRow.test.ts (changed) : a far view is seen WHOLE from its stand in both shapes, for every camera that keeps him in view there (the toy
+  + src/game/viewRow.test.ts (changed) : a far view's foot is never a hard cut: its hazed copy fades out to clear over its lowest VIEW.foot (made once,
+  + src/game/botsLikePerson.test.ts (changed) : a horn lookout's veils spread as 4-8's floor V: every bot waits at a veil's far side and crosses, no rescue
+  + src/game/cardLife.test.ts (changed) : a laid card he has walked on from leaves once read, and the line waiting shows (not its 3x)
+  + src/game/collarArt.test.ts (changed) : a level's capuchins are laid in the General's collar
+  + src/game/storySeen.test.ts (changed) : a line the stage lays goes before an aside and plain information waiting with it, and comes in over the card u
+  + src/game/badges.test.ts (changed) : a save from before the eaglets' card retired still loads, and the journal's 18 cards and the Naturalist medal 
+  + src/game/keepArt.test.ts (changed) : a stage with a collared capuchin or a winch-gate asks for the paintings before its first frame; one without ne
+  + src/game/dotTeach.test.ts (changed) : a teach line comes in at once over a lesson, not after its 1.5 s minimum nor Tips' 30 s gap: it belongs to the
+  + src/game/dotOutKnot.test.ts (changed) : a vine knot: the guide knows Dot is out while she asks, flies and picks, and not once it is free
+  + src/game/hornLookRow.test.ts (changed) : caught before he has reached any veil, he is sent back out past the end of its stretch he came in by; walking 
+  + src/game/keepArt.test.ts (changed) : each collared monkey moment shows its painted pose, one picture, the collar and horn painted on it
+  + src/game/keepBots.test.ts (changed) : every bot passes each of 4-8's capuchin toys on its own feet, no rescue: both settings, sideways and upright (
+  + src/game/directLevel48.test.ts (changed) : every lookout's watch and each veil he stands in, and the stair he goes up, in one upright screen; the horn lo
+  + src/game/keepArt.test.ts (changed) : every painted 4-8 piece is in the inventory, its file in the build at its catalog size; the poses drawn a litt
+  + src/game/collarArt.test.ts (changed) : every pose a collared lookout, horn lookout or guard is drawn in wears the collar: painted on, or drawn at a n
+  + src/game/directLevel48.test.ts (changed) : five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; e
+  + src/game/momentCamera.test.ts (changed) : frameMoment: both whole when the view holds both; when it cannot, the monkey whole first (it is the point of t
+  + src/game/lookoutRow.test.ts (changed) : he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while
+  + src/game/hornLookRow.test.ts (changed) : hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+  + src/game/cardLife.test.ts (changed) : in danger (in the air) too: the card read and walked past leaves; the line waiting starts once he is out of da
+  + src/game/gateRow.test.ts (changed) : it never comes down on him: under it past its open spell it holds, no hurt, and comes down once he has gone
+  + src/game/budArt.test.ts (NOT changed), src/game/viewRow.test.ts (changed) : its painting is in World 4's inventory, its file in the build at 2x its world size; a stage with a view preloa
+  + src/game/guardRow.test.ts (changed) : knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, 
+  + src/game/badges.test.ts (changed) : naturalist needs all 18 journal creatures: the 11 predators and the 7 met on the road (the glowworms, the 3-1 
+  + src/game/guardRow.test.ts (changed) : on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+  + src/game/hornTime.test.ts (changed) : one open leg that fits a turn-away: no hold at the best arrival; on average, the wait for a turn-away with the
+  + src/game/cardComeback.test.ts (changed) : pin: a card cut near its spot still comes back in full
+  + src/game/cardLife.test.ts (changed) : pin: a card he has walked on from but not yet read is never cut short (no flicker)
+  + src/game/cardComeback.test.ts (changed) : pin: a must cut by another must is never dropped, however far he goes
+  + src/game/cardLife.test.ts (changed) : pin: a must waits for its tap: walked on from and read, it keeps its 3x
+  + src/game/cardLife.test.ts (changed) : pin: a slow reader standing still keeps the card its 3x (R-165.175)
+  + src/game/cardComeback.test.ts (changed) : pin: on a climb (x stands still) a cut card comes back
+  + src/game/twoRow.test.ts (changed) : played in the floor's order: the gust knocks the guard, he passes it, knocks the fruit down outside the lookou
+  + src/game/hornLookRow.test.ts (changed) : reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blo
+  + src/game/lookoutRow.test.ts (changed) : seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no
+  + src/game/gateRow.test.ts (changed) : shut, he cannot get by it, walking or jumping (both settings)
+  + src/game/viewRow.test.ts (changed) : standing at its stand, the view LOOKS toward it: the engine's frame from him to the view's x, grown over VIEW_
+  + src/game/hornTime.test.ts (changed) : summed over the stage: every horn lookout, a lookout with no horn none; nothing on a stage without World 4
+  + src/game/botsLikePerson.test.ts (changed) : the adult (Normal): a long vine caught in the air: he climbs it and steps on onto the top floor, never back of
+  + src/game/botsLikePerson.test.ts (changed) : the adult (Normal): on a crumble he never stands a beat
+  + src/game/botsLikePerson.test.ts (changed) : the adult (Normal): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one p
+  + src/game/keepArt.test.ts (changed) : the collar, the horn and the gate are the painted pictures, never shapes; nothing before they load
+  + src/game/directLevel48.test.ts (changed) : the design's order: I the collared lookout (after the rocks), II the guard (its lane met first), III the gate 
+  + src/game/journalMet.test.ts (changed) : the eaglets' road card is retired whole: no road stages, no journal card, no card picture, no props frames
+  + src/game/directLevel48.test.ts (changed) : the game's own checks pass on both settings (levelCheck), and every piece's lay check (cliffKeep's, rocks, gus
+  + src/game/momentCamera.test.ts (changed) : the gatekeeper eating while he slips past to its stair: the eating monkey is whole on screen, upright and side
+  + src/game/directLevel48.test.ts (changed) : the goal (Matt's band has nothing to count on a sprint, groundwork.test.ts): the shrine alone on both settings
+  + src/game/guardRow.test.ts (changed) : the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both se
+  + src/game/momentCamera.test.ts (changed) : the horn lookout fumbling its horn as he reaches the top: the lookout is whole on screen, upright and sideways
+  + src/game/gateRow.test.ts (changed) : the horn sounds once a cycle near it and Dot looks up; then it rises, and he walks under it and on (both setti
+  + src/game/botsLikePerson.test.ts (changed) : the kid (Easy): a long vine caught in the air: he climbs it and steps on onto the top floor, never back off it
+  + src/game/botsLikePerson.test.ts (changed) : the kid (Easy): on a crumble he never stands a beat
+  + src/game/botsLikePerson.test.ts (changed) : the kid (Easy): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past 
+  + src/game/viewRow.test.ts (changed) : the lay check refuses a view whose art is not in the catalog, and one no camera can show; it passes the toy's
+  + src/game/lookoutRow.test.ts (changed) : the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, fruit that keeps it on its stai
+  + src/game/guardRow.test.ts (changed) : the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+  + src/game/hornLookRow.test.ts (changed) : the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over 
+  + src/game/notchRow.test.ts (changed) : the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+  + src/game/gateRow.test.ts (changed) : the lay refuses an open spell too short to get under, no shut spell, or a ledge in the way of it rising
+  + src/game/lookoutRow.test.ts (changed) : the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bris
+  + src/game/cardLife.test.ts (changed) : the measure is LATE.px from where it landed
+  + src/game/notchRow.test.ts (changed) : the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+  + src/game/w4Runtime.test.ts (changed) : the old netting is retired: every cage a World 4 stage lays holds a little one the game draws and that follows
+  + src/game/directLevel48.test.ts (changed) : the registry: 4-8 is its hand-made file on both settings, the same stage on every build; its row as the lead g
+  + src/game/hornLookRow.test.ts (changed) : the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside th
+  + src/game/gateRow.test.ts (changed) : the row lays a solid gate across the floor, taller than his highest jump, on its horn clock; Easy doubles the 
+  + src/game/hornLookRow.test.ts (changed) : the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as lon
+  + src/game/cardComeback.test.ts (changed) : the same when the rock-hit line is a must (stageWarn)
+  + src/game/hornTime.test.ts (changed) : the stretch: open legs between the veils over its floor; a veil off its floor or a plain fall is no cover; the
+  + src/game/notchRow.test.ts (changed) : the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both sett
+  + src/game/viewRow.test.ts (changed) : the toy lays its view; the piece draws the painting on the far layer only, one picture, at its own parallax
+  + src/game/directLevel48.test.ts (changed) : the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue;
+  + src/game/hornLookRow.test.ts (changed) : turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+  + src/game/hornTime.test.ts (changed) : two open legs that do not fit one turn-away together: at the best arrival he waits once behind the veil for th
+  + src/game/lookoutRow.test.ts (changed) : unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+  + src/game/hornLookRow.test.ts (changed) : watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; not
+  + src/game/hornLookRow.test.ts (changed) : watching, it sees him standing in the open: it bristles for its stare, then blows: one rock called down, shado
+  - src/game/dotOnTime.test.ts (changed) : 1. the fair minimum: the level's line never cuts a general card short before its minimum time (1.5 s)
+  - src/game/dotOnTime.test.ts (changed) : 1. up: the level's line comes in over a general tip once that card has had its minimum time (1.5 s), not after
+  - src/game/w4Stage48.test.ts (changed) : 4-8 (LV-12): from the plugged boulder the jump to the nest's branch lands with any press in a 7-frame window, 
+  - src/game/w4Puzzles.test.ts (changed) : 4-8 in the real engine: a mango for the capuchin, its stone back, the stone in the basket, up to the nest, and
+  - NOT LOCATED : 4-8 is hand-built
+  - src/game/w4Stage48.test.ts (changed) : 4-8 runtime: a freed chick's parent blows a tailwind ahead of the nest for a while, and only then
+  - src/game/w4Stage48.test.ts (changed) : 4-8 runtime: a guard will not let him by, nor over; a gust knocks it down long enough to pass, on every beat
+  - src/game/w4Stage48.test.ts (changed) : 4-8 runtime: standing still under a knot, Dot frees the vine and it drops to the ground
+  - src/game/w4Stage48.test.ts (changed) : 4-8 runtime: the fall pushes a jump down and folds the leaf until the boulder is in its channel
+  - src/game/dotOutKnot.test.ts (changed) : 4-8 vine knot: the guide knows Dot is out while she asks, flies and picks, and not once it is free
+  - src/game/netKnotTeach.test.ts (changed) : 4-8's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+  - src/game/netKnotTeach.test.ts (changed) : 4-8's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+  - src/game/w4Stage48.test.ts (changed) : 4-8: each idea is taught where it first comes, and the netting for every control
+  - src/game/w4Stage48.test.ts (changed) : 4-8: each puzzle is needed: the nest cannot be reached without what it teaches
+  - src/game/w4Stage48.test.ts (changed) : 4-8: every roll can be finished, has one exit, and takes a quick player about three minutes
+  - src/game/w4Stage48.test.ts (changed) : 4-8: the goal is the nests, with one and a half times as many on the cliff, every one of them reachable
+  - src/game/w4Runtime.test.ts (changed) : a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch
+  - src/game/storySeen.test.ts (changed) : a line the stage lays goes before an aside and plain information waiting with it; the card up has its minimum 
+  - src/game/dotTeach.test.ts (changed) : a teach line comes in at the lesson's 1.5 s minimum, not after Tips' 30 s gap: it belongs to the beat just ahe
+  - src/game/badges.test.ts (changed) : naturalist needs all 19 journal creatures: the 11 predators and the 8 met on the road (the glowworms, the 3-1 
+  - src/game/journalMet.test.ts (changed) : the eaglets card is met only on a stage whose own lines name its eaglets
+# located on afe3ef320 (+) / fdf87b203 (-); not located: 1
+# by hand: '- 4-8 is hand-built' = fdf87b203:src/game/w4Stage48.test.ts:29, the file M2 deleted (4-8's line retired it): changed. Every +/- name is located in a test file this release changed.

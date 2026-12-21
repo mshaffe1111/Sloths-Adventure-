@@ -1,0 +1,24 @@
+# 4-8-adult-normal-upright-fresh-w2 on f0aef5788 clean 5:49 PM
+{"stage":"4-8","bot":"adult","setting":"normal","orient":"upright","wall":153,"end":"shrine","g":139.2,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +2 Her spire. That's where we're going, isn't it?"}
+  SAID 2.5s x619: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 11.7s x3153: DotFlick up to hop up or over.Skip tips
+  SAID 12.2s x3233: DotIt's watching its stair. Knock some fruit down!
+  SAID 18.8s x4103: DotThat collar. That's his.
+  SAID 19.8s x4240: Dot+1That collar. That's his.
+  SAID 20.3s x4330: Dot+2That collar. That's his.
+  SAID 23.9s x5065: DotChimes! Wind's coming.
+  SAID 24.4s x5203: Dot+1Chimes! Wind's coming.
+  SAID 27.9s x6241: DotChimes! Wind's coming.
+  SAID 42.1s x7536: DotIt won't let you pass. Wait for the wind.
+  SAID 43.6s x7778: Dot+1It won't let you pass. Wait for the wind.
+  SAID 47.2s x8457: DotIt won't let you pass. Wait for the wind.
+  SAID 70.5s x11388: DotFlick up into the trunk to grab it.
+  SAID 74.7s x12231: DotSlide your thumb up to climb.
+  SAID 75.2s x12370: Dot+1Slide your thumb up to climb.
+  SAID 76.3s x12641: DotSlide your thumb up to climb.
+  SAID 101.1s x15251: DotBehind falling water, nobody can see you. Wait here.
+  SAID 131.6s x17795: DotA flag! Fall, and you start again here.
+  SAID 137.2s x18098: DotReach the shrine to finish the stage.
+  SAID 138.7s x18230: Dot+2Reach the shrine to finish the stage.
+  SAID 139.2s x18285: DotHer spire. That's where we're going, isn't it?
+EXIT 0

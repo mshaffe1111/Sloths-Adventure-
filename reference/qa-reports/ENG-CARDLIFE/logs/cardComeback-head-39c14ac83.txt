@@ -1,0 +1,42 @@
+# cardComeback.test.ts on head 39c14ac83
+TAP version 13
+# Subtest: 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar lands at its spot
+ok 1 - 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar lands at its spot
+  ---
+  duration_ms: 10.292924
+  type: 'test'
+  ...
+# Subtest: the same when the rock-hit line is a must (stageWarn)
+ok 2 - the same when the rock-hit line is a must (stageWarn)
+  ---
+  duration_ms: 7.001461
+  type: 'test'
+  ...
+# Subtest: pin: a card cut near its spot still comes back in full
+ok 3 - pin: a card cut near its spot still comes back in full
+  ---
+  duration_ms: 12.365866
+  type: 'test'
+  ...
+# Subtest: pin: a must cut by another must is never dropped, however far he goes
+ok 4 - pin: a must cut by another must is never dropped, however far he goes
+  ---
+  duration_ms: 15.273333
+  type: 'test'
+  ...
+# Subtest: pin: on a climb (x stands still) a cut card comes back
+ok 5 - pin: on a climb (x stands still) a cut card comes back
+  ---
+  duration_ms: 8.467202
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 272.074093
+EXIT 0

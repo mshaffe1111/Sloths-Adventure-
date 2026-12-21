@@ -1,0 +1,36 @@
+# plays48-4-8-adult-normal-sideways on 311950c38fdcaecd6ca55cbc0e52d6c231f30d21 (vite dev in /tmp/claude-0/s/672022429593/scratchpad/wt/u1; REL-48 pagebot48r.mjs (REL-44 pagebot44 + taps); a fresh save; a still every 0.3 s)
+Sun Dec 20 15:35:12 EST 2026
+{"stage":"4-8","bot":"adult","setting":"normal","orient":"sideways","wall":155,"end":"shrine","g":139.2,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 2.7s x546: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID 3.5s x758: Dot+1Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 4.3s x997: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 2 x1191: {"op":1,"vis":"visible","x":374,"y":127,"w":348,"h":70,"vw":844,"vh":390} Rocks again! Wait under the ledge till they fall.
+  SAID 12.6s x3233: DotIt's watching its stair. Knock some fruit down!
+  SAID 13.2s x3210: Dot+1It's watching its stair. Knock some fruit down!
+  SAID CARD SHOWN 3 x3130: {"op":1,"vis":"visible","x":253,"y":88,"w":339,"h":47,"vw":844,"vh":390} It's watching its stair. Knock some fruit down!
+  SAID 18.3s x3855: DotIt's watching its stair. Knock some fruit down!
+  SAID 18.9s x4030: DotThat collar. That's his.Skip tips
+  SAID 20.6s x4330: Dot+2That collar. That's his.Skip tips
+  SAID CARD SHOWN 4 x4330: {"op":1,"vis":"visible","x":107,"y":88,"w":178,"h":85,"vw":844,"vh":390} That collar. That's his.
+  SAID 23.8s x4917: DotChimes! Wind's coming.
+  SAID 24.5s x5111: Dot+1Chimes! Wind's coming.
+  SAID CARD SHOWN 5 x5487: {"op":1,"vis":"visible","x":44,"y":142,"w":190,"h":47,"vw":844,"vh":390} Chimes! Wind's coming.
+  SAID 29.2s x6477: DotFlick up to hop up or over.
+  SAID CARD SHOWN 6 x6558: {"op":1,"vis":"visible","x":27,"y":153,"w":207,"h":47,"vw":844,"vh":390} Flick up to hop up or over.
+  SAID 42.7s x7571: DotIt won't let you pass. Wait for the wind.
+  SAID 44s x7860: Dot+1It won't let you pass. Wait for the wind.
+  SAID CARD SHOWN 7 x7860: {"op":1,"vis":"visible","x":471,"y":146,"w":294,"h":47,"vw":844,"vh":390} It won't let you pass. Wait for the wind.
+  SAID 47.4s x8494: DotIt won't let you pass. Wait for the wind.
+  SAID 70.6s x11406: DotFlick up into the trunk to grab it.
+  SAID CARD SHOWN 8 x11645: {"op":1,"vis":"visible","x":40,"y":135,"w":251,"h":47,"vw":844,"vh":390} Flick up into the trunk to grab it.
+  SAID 73.3s x11838: DotSlide your thumb up to climb.
+  SAID CARD SHOWN 9 x11850: {"op":0,"vis":"hidden","x":16,"y":112,"w":230,"h":47,"vw":844,"vh":390} Slide your thumb up to climb.
+  SAID 73.9s x11994: Dot+1Slide your thumb up to climb.
+  SAID 76.3s x12641: DotSlide your thumb up to climb.
+  SAID 101.2s x15297: DotBehind falling water, nobody can see you. Wait here.
+  SAID CARD SHOWN 10 x15729: {"op":1,"vis":"visible","x":256,"y":256,"w":371,"h":65,"vw":844,"vh":390} Behind falling water, nobody can see you. Wait here.
+  SAID 131.1s x17781: DotReach the shrine to finish the stage.
+  SAID CARD SHOWN 11 x17824: {"op":1,"vis":"visible","x":259,"y":264,"w":276,"h":47,"vw":844,"vh":390} Reach the shrine to finish the stage.
+  SAID 139.2s x18285: DotHer spire. That's where we're going, isn't it?
+EXIT 0
+Sun Dec 20 15:37:57 EST 2026

@@ -20,6 +20,16 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.16',
+    date: '2026-12-19',
+    title: 'Five floors up her cliff',
+    items: [
+      "New stage: Her Cliff, Floor by Floor. I climb five floors past the General's lookouts.",
+      'When Dot has something new to tell me about a place, she says it right there.',
+      'When the horn lookout watches me from off the screen, that edge of the screen glows.',
+    ],
+  },
+  {
     version: '0.10.15',
     date: '2026-12-19',
     title: 'Nets, knots and her wind',

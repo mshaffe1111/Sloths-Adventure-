@@ -1,0 +1,51 @@
+TAP version 13
+# Subtest: normal: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+ok 1 - normal: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+  ---
+  duration_ms: 339.469251
+  type: 'test'
+  ...
+# normal: turned back true; nearest the falling rock came to her: 118 px
+# Subtest: normal: sent just before a gust, she flaps back to him; the knot stays tied
+ok 2 - normal: sent just before a gust, she flaps back to him; the knot stays tied
+  ---
+  duration_ms: 39.605537
+  type: 'test'
+  ...
+# Subtest: normal: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+ok 3 - normal: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+  ---
+  duration_ms: 15.451517
+  type: 'test'
+  ...
+# normal: sent at 5.8 s, the knot free
+# Subtest: easy: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+ok 4 - easy: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+  ---
+  duration_ms: 96.350963
+  type: 'test'
+  ...
+# easy: turned back true; nearest the falling rock came to her: 118 px
+# Subtest: easy: sent just before a gust, she flaps back to him; the knot stays tied
+ok 5 - easy: sent just before a gust, she flaps back to him; the knot stays tied
+  ---
+  duration_ms: 94.814223
+  type: 'test'
+  ...
+# Subtest: easy: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+ok 6 - easy: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+  ---
+  duration_ms: 15.412619
+  type: 'test'
+  ...
+# easy: sent at 6.0 s, the knot free
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3275.420721
+EXIT 0

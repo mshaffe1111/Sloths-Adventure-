@@ -1,0 +1,6 @@
+# RED on base f5787fc93 (viewRow.test.ts copied into a clean worktree at the base), 4:57 PM
+#     throw new ERR_MODULE_NOT_FOUND(
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/918875183829/scratchpad/w1/src/game/direct/viewHarness.ts' imported from /tmp/claude-0/s/918875183829/scratchpad/w1/src/game/viewRow.test.ts
+#   code: 'ERR_MODULE_NOT_FOUND',
+not ok 1 - src/game/viewRow.test.ts
+  code: 'ERR_TEST_FAILURE'

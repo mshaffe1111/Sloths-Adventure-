@@ -1,0 +1,15 @@
+head 311950c38fdcaecd6ca55cbc0e52d6c231f30d21 drawcheck ALONE (nothing else running on this machine); start 3:02 PM
+✓ 3-1-sky land
+  note shrunkOver2_5x 6.00 at spot 3 (x 640) (reported; fails over 32)
+      src/game/protoArt.ts:983 (drawBranchArt) 4.50/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 4-5-falls land
+  note shrunkOver2_5x 5.00 at spot 0 (x 4800) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 4.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 50 of 50 asked (scenario x orientation)
+
+PASS (1159 s; raw results in /tmp/drawcheck-sb8GdB)
+EXIT 0
+end 3:21 PM

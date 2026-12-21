@@ -1,0 +1,27 @@
+# 4-8-kid-easy-sideways-fresh-fz on afe3ef320 clean 8:43 PM
+{"stage":"4-8","bot":"kid","setting":"easy","orient":"sideways","wall":146,"end":"shrine","g":131.9,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 2.6s x611: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 3.1s x748: Dot+2Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 3.6s x887: Dot+1Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 5.2s x1311: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 9.7s x2572: DotA flag! Fall, and you start again here.Skip tips
+  SAID 12.3s x3233: DotIt's watching its stair. Knock some fruit down!
+  SAID 12.8s x3232: Dot+1It's watching its stair. Knock some fruit down!
+  SAID 13.8s x3199: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 15.8s x3300: Dot+1It's watching its stair. Knock some fruit down!
+  SAID 17.8s x3621: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 19.4s x4007: DotFlick up to hop up or over.
+  SAID 19.9s x4105: Dot+2Flick up to hop up or over.
+  SAID 21.4s x4330: DotThat collar. That's his.
+  SAID 21.9s x4330: Dot+2That collar. That's his.
+  SAID 23.4s x4614: Dot+3That collar. That's his.
+  SAID 26.4s x5492: DotChimes! Wind's coming.
+  SAID 26.9s x5629: Dot+2Chimes! Wind's coming.
+  SAID 29s x6191: Dot+1Chimes! Wind's coming.
+  SAID 29.5s x6329: DotChimes! Wind's coming.
+  SAID 42.1s x7584: DotIt won't let you pass. Wait for the wind.
+  SAID 68.6s x12174: DotSlide down beside the fern to search it.
+  SAID 89.3s x15281: DotBehind falling water, nobody can see you. Wait here.
+  SAID 123.8s x17729: DotReach the shrine to finish the stage.
+  SAID 131.9s x18285: DotHer spire. That's where we're going, isn't it?
+EXIT 0

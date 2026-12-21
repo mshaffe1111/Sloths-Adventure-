@@ -1,0 +1,26 @@
+# 4-3-adult-normal-upright-fresh-head on ec1c74a37 clean 1:16 PM
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":225,"end":"shrine","g":209.7,"x":20666,"exitX":20700,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":100.2,"x":12969,"y":560,"stuck":"{\"x\":12475,\"y\":574,\"t\":80.2,\"dur\":20,\"what\":\"the way on is 246 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":151.9,"x":13460,"y":1120,"stuck":"{\"x\":13890,\"y\":820,\"t\":151.9,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:29 SCORE 5,250 BEST New! PETALS 30/33"}
+  SAID 2.7s x678: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.3s x825: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.4s x1549: DotFlick up to hop up or over.Skip tips
+  SAID 12s x1991: Dot+1Flick up to hop up or over.Skip tips
+  SAID 12.5s x2148: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 13.6s x2443: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 14.1s x2590: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 20.2s x3840: DotSlide your thumb down to climb down.
+  SAID 20.7s x3840: Dot+1Slide your thumb down to climb down.
+  SAID 25s x4143: DotSlide your thumb down to climb down.
+  SAID 53.7s x7334: DotA flag! Fall, and you start again here.
+  SAID 54.2s x7473: Dot+1A flag! Fall, and you start again here.
+  SAID 54.7s x7620: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 74.6s x10921: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 118.9s x13379: DotFlick up into the trunk to grab it.
+  SAID 122.5s x13627: DotSlide your thumb up to climb.
+  SAID 165.6s x14503: DotShaky branches drop. Don't stop on them!
+  SAID 177.8s x15585: DotDon't look at my tail. Molting season. A real season.
+  SAID 203.8s x20410: DotReach the shrine to finish the stage.
+  SAID 204.9s x20630: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 205.4s x20630: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0

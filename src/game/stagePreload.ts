@@ -14,6 +14,8 @@ import { W3CAPS_URL } from './w3CapsData.ts';
 import { W17_URLS, w17Ready } from './w17Art.ts';
 import { W19_URLS, w19Ready } from './w19Art.ts';
 import { BUD_URLS, budArtLoad } from './budArt.ts';
+import { KEEP_URLS, keepArtLoad } from './keepArt.ts';
+import { VIEW_URLS, viewArtLoad } from './pieces/viewPiece.ts';
 import { CRUMBLE_ART_URL, crumbleArtReady } from './crumbleArt.ts';
 import { W7_FACE_URLS, w7FaceReady } from './w7FaceArt.ts';
 import { w810FaceReady } from './w810FaceArt.ts';
@@ -276,6 +278,12 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'w4-43') {
       budArtLoad();
       urls.push(...BUD_URLS);
+    } else if (k === 'w4-views') {
+      viewArtLoad();
+      urls.push(...VIEW_URLS);
+    } else if (k === 'w4-48') {
+      keepArtLoad();
+      urls.push(...KEEP_URLS);
     } else if (k.startsWith('rocks:')) {
       const u = rockSheetUrls(Number(k.slice(6)));
       for (const url of u) rockSheetReady(url);

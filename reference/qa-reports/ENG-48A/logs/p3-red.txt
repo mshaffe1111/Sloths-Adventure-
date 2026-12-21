@@ -1,0 +1,6 @@
+# gateRow.test.ts on B da6d54f1d + the test and toy only, 8:33 PM
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/918875183829/scratchpad/wtD/src/game/pieces/gatePiece.ts' imported from /tmp/claude-0/s/918875183829/scratchpad/wtD/src/game/gateRow.test.ts
+not ok 1 - src/game/gateRow.test.ts
+# pass 0
+# fail 1
+EXIT 1

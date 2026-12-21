@@ -1,0 +1,8 @@
+# 4-7-adult-normal-upright-loff-h47 on cebeb9006 clean 6:53 PM
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":190,"end":"shrine","g":172.9,"x":49394,"exitX":49390,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":88.8,"x":30253,"y":6958,"stuck":"{\"x\":30568,\"y\":7540,\"t\":88.8,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":153.3,"x":44858,"y":5997,"stuck":"{\"x\":45162,\"y\":6581,\"t\":153.3,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"taps":2,"cardTaps":2,"pageErrors":0,"consoleErrors":0,"err":"","plats":[27,27],"endText":"×3"}
+  SAID 7.4s x2199: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 31.8s x13135: DotJump at the edge for the high road!Skip tips
+  SAID 34.5s x14180: Dot turns her bare patch away so it won't show. It shows.
+  SAID 52.1s x20116: DotA shadow means a rock. Jump it!
+  SAID 57.4s x22340: DotWarm air off the falls! Open your leaf and ride it up.
+EXIT 0

@@ -3,8 +3,9 @@
  * (badges.ts), so the medal is for exactly the cards the journal shows met. It sits apart because journal.ts imports badges.ts.
  *
  * A predator is met when it has come on screen (the stage's `seen`, kept in the medal store), or when a stage that holds it in
- * another way is cleared (the eagle's shadow in 1-7). The seven met on the road (the River King's guard, the capuchins, the
- * eaglets, the Butler, the Seamstress, Pell and the soldiers) are stage actors, not foes the engine counts as seen: each is met
+ * another way is cleared (the eagle's shadow in 1-7). The seven met on the road (the River King's guard, the glowworms, the
+ * capuchins, the Butler, the Seamstress, Pell and the soldiers; the eaglets' card retired with the last stage that laid them, REL-48
+ * 12-19) are stage actors, not foes the engine counts as seen: each is met
  * when a stage that holds it is cleared, and from then on it is kept in `seen` too (badges.ts recordStage).
  */
 
@@ -13,7 +14,6 @@ export const ROAD_STAGES = {
   royal_guard: ['2-9'],
   glowworms: ['3-1', '3-2'],
   capuchin: ['4-8', '4-9'],
-  eaglet: ['4-8'],
   butler: ['5-2', '5-M'],
   seamstress: ['5-4'],
   soldier: ['5-M'],

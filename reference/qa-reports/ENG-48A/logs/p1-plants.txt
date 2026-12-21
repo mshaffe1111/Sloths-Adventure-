@@ -1,0 +1,69 @@
+# P1 plants on the P1 work tree (base B da6d54f1d), 7:45 PM
+## GREEN first
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 5
+# fail 0
+## PLANT A: a gatekeeper never blocks (capuchin capBlocks)
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+not ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 4
+# fail 1
+## PLANT B: Easy's longer bristle ignored (capuchin stepLookout)
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+not ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 4
+# fail 1
+## PLANT C: the screech hurts him instead of shooing (w4Play)
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+not ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 4
+# fail 1
+## PLANT D: no shoo (the old screech) (w4Play)
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+not ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 4
+# fail 1
+## PLANT E: it never goes back to its post (capuchin stepLookout)
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+not ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 4
+# fail 1
+## PLANT F: no eats-on-its-stair check (cliffKeep lookoutFaults)
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+not ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 4
+# fail 1
+## PLANT G: no stair check (cliffKeep lookoutFaults)
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+not ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 4
+# fail 1
+## PLANT H: no view check (the lead's ruling 2a: the eat spot within 180 px of its stair), 8:57 PM
+not ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, fruit that keeps it on its stair, or a meal out of view of its stair
+# pass 4
+# fail 1

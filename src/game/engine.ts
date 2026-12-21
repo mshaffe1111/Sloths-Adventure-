@@ -14,7 +14,7 @@ import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
-import { FERN_HMM, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { FERN_HMM, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -80,7 +80,7 @@ import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShadow, drawBackGlow, drawLit, drawBloom, type Rig } from './polish.ts';
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
@@ -181,7 +181,6 @@ import { roomBox, tipText } from './puzzleKit.ts';
 import { isStoryRow } from './dotLines.ts';
 import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
-import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
 import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
@@ -241,7 +240,7 @@ import { maxHearts } from './secret.ts';
 import { drawLeafCover, drawPushLog, drawSeed, markSeedFound, seedFound, waterArt, type ProtoExtras } from './protoStage.ts';
 import { CHEER_SECONDS, footfallsBetween, hasClip, heroClipsEnabled, heroClipsLive, resetHeroClips, warmHeroClips } from './heroClips.ts';
 import { releaseDecorPics } from './envKit.ts';
-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
 import { drawFx, fxFrame } from './bossFx.ts';
@@ -550,6 +549,17 @@ export interface LostLine { key: string; at?: { x: number; y: number } }
  *  (half width and half height, screen px) of her sprite and her glowworm's glow that no floating word is drawn on (drawPopups lifts it
  *  over her). She is a DOM sprite over the canvas, so the words cannot be drawn above her: they go clear of her */
 export const DOT_WORDS_CLEAR = { w: 34, h: 30 } as const;
+
+/** an amber glow up one edge of the screen (screen space): the eagle's warning, a lookout watching from off the screen; `k` its strength */
+export function drawAmberEdge(ctx: CanvasRenderingContext2D, fromLeft: boolean, k: number, vw: number, vh: number): void {
+  const width = vw * 0.22;
+  const g = ctx.createLinearGradient(fromLeft ? 0 : vw, 0, fromLeft ? width : vw - width, 0);
+  g.addColorStop(0, `rgba(245, 158, 11, ${0.8 * k})`);
+  g.addColorStop(0.35, `rgba(251, 191, 36, ${0.35 * k})`);
+  g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(fromLeft ? 0 : vw - width, 0, width, vh);
+}
 
 export class GameEngine {
   private canvas: HTMLCanvasElement;
@@ -5048,7 +5058,7 @@ export class GameEngine {
     this.floodClock?.freed(c.id, this.gameTime);
     this.player.crittersRescued++;
     // (2-3: the little one drops out and follows him; the goal counts it once it is home, rescueCount)
-    if (this.follow && c.critter && c.critter !== 'eaglet') this.follow.free(c.critter, { x: c.x, y: c.y }, this.landUnder(c.x, c.y + 26));
+    if (this.follow && c.critter) this.follow.free(c.critter, { x: c.x, y: c.y }, this.landUnder(c.x, c.y + 26));
     this.runScore += 400;
     sound.playCritterRescued();
     this.addFloatingText('+400', c.x, c.y - 30, '#c084fc');
@@ -7775,7 +7785,8 @@ export class GameEngine {
     // (a mist band's look over one stretch is OVER once its hold and ease back are (MIST_LOOK): from then on it is no look at all, so the
     //  view is the one the same stand gives with no mist, the at-rest look and the landing included (the lead's ruling 12-17, ENG-MISTREST:
     //  it stayed a look while he stood on the settled spot, and the landing look, which runs only with no look, never came back))
-    const seen = this.w4?.look(p.x, p.y) ?? null;
+    // (`vw`: the view's width, so a monkey at its moment is framed whole, ENG-48A)
+    const seen = this.w4?.look(p.x, p.y, vw) ?? null;
     const over = !!seen?.mist && !!seen.ahead && (seen.since ?? -1) >= MIST_LOOK.hold + MIST_LOOK.back;
     const look = over ? null : seen;
     if (!look) this.lookFrame = null;
@@ -8458,6 +8469,7 @@ export class GameEngine {
     out.lives = this.lives;
     out.lostTo = this.lostTo;
     out.kickNear = this.input.kickNear;
+    out.hints = this.proto?.hints ?? out.hints;
     out.boss = !!this.boss || !!this.currentStage.arena;
     // (a chase: he is on a laid chase's stretch (chase.ts ChaseLay: its front runs behind him there))
     out.chase = !!this.currentStage.chase && stretchAt(this.currentStage.chase, p.x) >= 0;
@@ -8971,11 +8983,20 @@ export class GameEngine {
     //  world's strips under it: drawn and then covered, they cost about 3 screens of image a frame, drawcheck 4-71/4-73/4-74 land, ENG-44A)
     const ownSky = !!this.currentStage.sky;
     if (!ownScene && !walled && !ownSky) {
+      // (the backdrop stops where the painted ground's opaque soil spans the whole view: under it nothing of the backdrop can show, about
+      //  0.7 of a screen of its feet and mist drawn and covered at 4-42's fall and 4-5's fall foot, ENG-47DRAW. In the view's units, the
+      //  snap given as slack (the world moves against the view by under a device pixel). Not while the view shakes: the ground's squares
+      //  are drawn for the view unshaken (drawGroundChunks), so a shaken frame shows the backdrop in a strip at its edge, 4-5 x 11210)
+      const still = shakeX === 0 && shakeY === 0;
+      setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2) - this.camera.y + 1 : Infinity);
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
+      setBackdropStop(Infinity);
       // the falling petals or leaves drift behind the stage, so the ground and its soil hide them (scenery.ts renderDrift; BUILD-24c)
       setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
       renderDrift(ctx, world.id, this.camera.x, vw, vh, this.gameTime, this.quality > 0);
     }
+    // (a far view laid by its level, pieces/viewPiece.ts: behind everything in the world, with its own parallax, after the strips)
+    if (this.pieces.length) drawPieces(this.pieces, ctx, 'far', this.pieceHost);
     // 4-7: under the ledges is a long drop into the mist, never the painted ground (w4Play drawAbyss)
     if (this.proto?.w4?.deepFall !== undefined) {
       const lipY = this.camLedge?.y ?? this.player.y;
@@ -9249,8 +9270,6 @@ export class GameEngine {
       }
       // World 2's painted reed cages, and the little one hopping home once it is free
       if (item.type === 'cage' && item.critter && drawW2Cage(ctx, item, this.gameTime, false, !!this.follow)) return;
-      // 4-8's eaglets in their nests, the netting over them, and their parents (w4Nests.ts)
-      if (item.type === 'cage' && item.critter === 'eaglet') return drawNest(ctx, item, this.gameTime);
       // (the post's letters and replies, post.ts: their art, else the plain petal)
       if ((item.mark === 'letter' || item.mark === 'reply') && !item.collected && this.currentStage.post && drawPostItem(ctx, item, this.gameTime, this.currentStage.post.art)) return;
       drawCollectible(ctx, item, this.gameTime, this.currentStage.config.worldIndex, this.currentStage.config.miniIndex);
@@ -9558,6 +9577,9 @@ export class GameEngine {
     // (the stage's runtime pieces in screen px, with the chase and watch edges: layer 'screen')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'screen', this.pieceHost);
     if (this.proto?.watch && !this.follow) this.drawWatchEdge(ctx, this.camera.viewportWidth, this.camera.viewportHeight);
+    // (a horn lookout watching his floor from off the screen: the edge it watches from glows, and pulses while it bristles; w4Play.ts)
+    const lookEdge = this.w4?.lookEdge(this.player.x, this.camera.x, this.camera.viewportWidth, this.gameTime);
+    if (lookEdge) drawAmberEdge(ctx, lookEdge.fromLeft, lookEdge.k, this.camera.viewportWidth, this.camera.viewportHeight);
 
     // 3. Render Foreground Foliage (Framing screen edges)
     const bloom = !!rig && this.quality === 0 && polishTier() === 0;
@@ -10521,15 +10543,7 @@ export class GameEngine {
     const w = this.watch;
     if (w.phase !== 'warn') return;
     const u = Math.min(1, w.t / w.dur);
-    const k = (0.35 + 0.65 * u) * (0.6 + 0.4 * Math.sin(this.gameTime * 11));
-    const width = vw * 0.22;
-    const fromLeft = w.dir === 1;
-    const g = ctx.createLinearGradient(fromLeft ? 0 : vw, 0, fromLeft ? width : vw - width, 0);
-    g.addColorStop(0, `rgba(245, 158, 11, ${0.8 * k})`);
-    g.addColorStop(0.35, `rgba(251, 191, 36, ${0.35 * k})`);
-    g.addColorStop(1, 'rgba(251, 191, 36, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(fromLeft ? 0 : vw - width, 0, width, vh);
+    drawAmberEdge(ctx, w.dir === 1, (0.35 + 0.65 * u) * (0.6 + 0.4 * Math.sin(this.gameTime * 11)), vw, vh);
   }
 
   /** does a watcher at (x, y) hear the puzzle kit's noise now (noise.ts) */
@@ -11078,18 +11092,28 @@ export class GameEngine {
         //  lesson. 4-4's kit chime tip fired 240 px before the stage's chime row and, on Help, that row was then the same thing again)
         // (`at`: where the thing it is about stands, the ringing chime: only a teach laid at or before it is due for it)
         if (o?.thing && teachDue(o.thing, this.proto?.hints ?? [], p.x, o.at)) return;
+        // (ENG-DOTQ, the lead's ruling 12-19 12:19 PM: nor while a line the level lays naming the same thing stands just ahead of him
+        //  (dotTips laidAhead): the kit's line waits behind the level's, and once that has shown the thing is taught)
+        if (o?.thing && laidAhead(o.thing, this.proto?.hints ?? [], p.x, this.mode.travel === 'right' ? 1 : this.mode.travel === 'left' ? -1 : 0)) return;
         markTipHeard(id, key);
         // (a story moment, o.story: its speaker named and held as a story line the stage lays, GuideOpts `laid`: the 60 s wait)
+        // (a lesson he cannot get on without, o.must, a gatekeeper's fruit or a guard's wind, is said on every help setting: GuideOpts.warn)
         const g = {
           ...(o?.thing ? { thing: o.thing } : {}),
           ...(o?.story ? { who: o.who ?? ('Dot' as const), laid: true as const } : o?.who && o.who !== 'Dot' ? { who: o.who } : {}),
           ...(o?.teach ? { teach: true as const } : {}),
+          ...(o?.must ? { warn: true as const } : {}),
         };
         this.guide(text, seconds, Object.keys(g).length ? g : undefined);
       },
       // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
       // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)
       say: (text, seconds) => this.guide(text, seconds, { who: 'Dot', laid: true }),
+      // (its moment has passed: the line goes, up or waiting, as a passed stage tip does (DotGuide.tsx passedLine); ENG-SLITCUE)
+      unsay: (text) => {
+        if (this.stageHint?.text === text) this.stageHint = null;
+        this.callbacks.onGuide?.(text, 0, true);
+      },
       // (a find a patience spot carries, kept as Dot reads its words off the leaf: keepFindSilently)
       keep: (fid) => this.keepFindSilently(fid),
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
@@ -11130,8 +11154,6 @@ export class GameEngine {
     this.dragSpeed *= out.speed;
     // thrown back by pouring water: his steering comes back a moment later, so the knock reads as a knock
     if (out.knocked) this.inputGrace = Math.max(this.inputGrace, FALLS.stagger);
-    // a freed eaglet's parent beating its wings over the nest (4-8): a tailwind on top of the gust lanes
-    this.windV += out.wind;
   }
 
   /** the puzzle kit's view of the engine this frame (one object, its fields kept up to date) */

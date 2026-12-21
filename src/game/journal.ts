@@ -56,7 +56,6 @@ export const ROAD_ENTRIES: readonly RoadEntry[] = [
   { id: 'royal_guard', name: "River King's Guard", tip: 'Head-on he blocks. Flick sideways to kick, or hit from behind.', first: 2, stages: ROAD_STAGES.royal_guard },
   { id: 'glowworms', name: 'Glowworms', tip: 'Baby gnats that glow to catch supper. Stand still to see them.', first: 3, stages: ROAD_STAGES.glowworms },
   { id: 'capuchin', name: 'Capuchin Monkey', tip: 'Never hurts. Catch the thief, hide from lookouts, wait out guards.', first: 4, stages: ROAD_STAGES.capuchin },
-  { id: 'eaglet', name: 'Harpy Eaglets', tip: 'Go while they sleep. Lift your thumb and freeze when one peeks.', first: 4, stages: ROAD_STAGES.eaglet },
   { id: 'butler', name: 'The Butler', tip: 'Offers sleepy cake. Tap to punch the tray, or flick up over.', first: 5, stages: ROAD_STAGES.butler },
   { id: 'seamstress', name: 'The Seamstress', tip: "Don't watch her knit. Slide on past before she looks up.", first: 5, stages: ROAD_STAGES.seamstress },
   { id: 'soldier', name: "Iron-Claw's Soldiers", tip: 'They march Meeca north. In camp they sleep: never wake them.', first: 5, stages: ROAD_STAGES.soldier },

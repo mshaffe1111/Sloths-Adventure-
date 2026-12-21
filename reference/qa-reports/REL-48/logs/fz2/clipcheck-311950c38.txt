@@ -1,0 +1,9 @@
+head 311950c38fdcaecd6ca55cbc0e52d6c231f30d21 clipcheck; start 3:22 PM
+  known inset .wm.fixed > .relative.z-10 > .map-node.ready  "1"  (inside the left inset)
+      world map: World 1 of 10 @ side/fresh; world map: Worlds pop-up @ side/fresh; world map: Worlds pop-up (scrolled to the end) @ side/fresh; world map: World 4 of 10 @ side/old; +2 more
+  known inset .wm.fixed > .relative.z-10 > .map-node.ready  "Stage 5-M: On the March North, Stealth"  (inside the left inset)
+      world map: World 5 of 10 @ side/done
+
+PASS (83 known) (1267 s; contact sheet and breaches.json in /tmp/clipcheck-xbp9cg)
+EXIT 0
+end 3:43 PM

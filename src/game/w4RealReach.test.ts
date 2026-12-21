@@ -4,7 +4,8 @@
  * from a reach model; this is the engine's own word on it.
  *
  * By default each stage is played on its first layout roll. `REAL_REACH_SEEDS=16` plays the 16 rolls the stage tests use (1 + 37 i),
- * which takes a long while; `REAL_REACH_STAGES=4-2,4-8` picks stages.
+ * which takes a long while; `REAL_REACH_STAGES=4-2,4-7` picks stages. (The old
+ * 4-8's proto plan went with its nests, ENG-48E: 4-8 is a direct level with its own tests.)
  */
 // (ENG-SLOT: the walk-under slot rule off here (`slots: false`): this test judges reachability exactly as on main. ENG-SLOT found World 4's 4-1/4-6 rolls carry walk-under slots at their 24-px shelves (a known live fault, the lead's next list); tools/engine/slotcheck.ts (layouts 1-16) is the rule's live gate)
 import { RealReach } from './realReach.ts';

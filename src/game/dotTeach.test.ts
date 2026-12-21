@@ -46,7 +46,8 @@ test('a teach line stays its full reading time: the stock lesson that comes 2 s 
 
 // (ENG-DQ, the lead's ruling 10:22 AM 12-10: the level's own line comes in over a general card, a lesson's too, once that card has had its
 //  1.5 s minimum; a first-time lesson so cut comes back once, right after. Before: it waited the lesson's whole reading time)
-test('a teach line comes in at the lesson\'s 1.5 s minimum, not after Tips\' 30 s gap: it belongs to the beat just ahead; the lesson comes back once after it', () => {
+// (ENG-DOTQ, the lead's GO 12-19 11:50 AM: the level's NEW line comes in AT ONCE, the 1.5 s floor is gone; the lesson still comes back once)
+test('a teach line comes in at once over a lesson, not after its 1.5 s minimum nor Tips\' 30 s gap: it belongs to the beat just ahead; the lesson comes back once after it', () => {
   // (the "Tips" setting, the default: only a first-time hazard about to hit, a first move or a new thing's first line skip its gap)
   const q = new GuideQueue(true, TIPS_GAP_MS);
   // (a line it may not cut: a lesson's teach line, up its reading time; Tips holds anything else 30 s after it)
@@ -61,7 +62,7 @@ test('a teach line comes in at the lesson\'s 1.5 s minimum, not after Tips\' 30 
     if (k === tip.key && at < 0) at = t;
     if (k && k !== ups[ups.length - 1]) ups.push(k);
   }
-  assert.ok(at >= CALM.startMs + GUIDE.minShowMs && at - CALM.startMs <= GUIDE.minShowMs + 100, `said at ${at} ms: once the lesson up has had its minimum (${CALM.startMs + GUIDE.minShowMs}), not ${CALM.startMs + TIPS_GAP_MS}`);
+  assert.ok(at >= CALM.startMs + 500 && at <= CALM.startMs + 500 + 100, `said at ${at} ms: at once (${CALM.startMs + 500}), not at the lesson's minimum (${CALM.startMs + GUIDE.minShowMs}) nor ${CALM.startMs + TIPS_GAP_MS}`);
   assert.deepEqual(ups, ['first', tip.key, 'first'], 'and the lesson comes back once, right after it');
 });
 

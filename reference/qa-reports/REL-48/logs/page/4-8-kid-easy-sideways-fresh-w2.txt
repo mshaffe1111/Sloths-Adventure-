@@ -1,0 +1,52 @@
+# 4-8-kid-easy-sideways-fresh-w2 on f0aef5788 clean 5:51 PM
+{"stage":"4-8","bot":"kid","setting":"easy","orient":"sideways","wall":153,"end":"shrine","g":139.1,"x":18285,"exitX":18320,"lost":[],"hits":2,"rescues":0,"taps":9,"cardTaps":9,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 2.5s x500: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 3s x638: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 3.5s x785: Dot+1Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 7.6s x1872: DotOuch! Lift your thumb before the shadow.
+  SAID 8.1s x2010: Dot+2Ouch! Lift your thumb before the shadow.
+  SAID 9.6s x2396: Dot+3Ouch! Lift your thumb before the shadow.
+  SAID 11.1s x2810: Dot+4Ouch! Lift your thumb before the shadow.
+  SAID 12.2s x3096: Dot+2Ouch! Lift your thumb before the shadow.
+  SAID 12.7s x3234: Dot+4Ouch! Lift your thumb before the shadow.
+  SAID 13.2s x3233: DotIt's watching its stair. Knock some fruit down!
+  SAID 13.7s x3232: Dot+3It's watching its stair. Knock some fruit down!
+  SAID 14.7s x3238: Dot+4It's watching its stair. Knock some fruit down!
+  SAID 19.8s x3300: DotRocks again! Wait under the ledge till they fall.Skip tips
+  SAID 20.3s x3381: Dot+4Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 21.8s x3787: Dot+3Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 22.3s x3896: Dot+2Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 22.8s x4044: Dot+3Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 23.8s x4114: Dot+4Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 24.9s x4330: Dot+5Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 25.4s x4330: Dot+6Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 26.9s x4611: DotThat collar. That's his.
+  SAID 27.4s x4749: Dot+5That collar. That's his.
+  SAID 27.9s x4888: Dot+4That collar. That's his.
+  SAID 29.4s x5302: Dot+3That collar. That's his.
+  SAID 31.9s x6002: DotChimes! Wind's coming.
+  SAID 32.5s x6149: Dot+2Chimes! Wind's coming.
+  SAID 33s x6288: Dot+1Chimes! Wind's coming.
+  SAID 33.5s x6374: DotIt won't let you pass. Wait for the wind.
+  SAID 34s x6352: Dot+3It won't let you pass. Wait for the wind.
+  SAID 41.1s x6573: DotChimes! Wind's coming.
+  SAID 41.6s x6573: Dot+2Chimes! Wind's coming.
+  SAID 44.6s x7323: Dot+1Chimes! Wind's coming.
+  SAID 46.1s x7746: DotOne of these plants isn't like the others. Hmm.
+  SAID 48.7s x8144: DotFlick up into the trunk to grab it.
+  SAID 49.7s x8429: Dot+1Flick up into the trunk to grab it.
+  SAID 52.2s x9117: DotSlide your thumb up to climb.
+  SAID 52.7s x9264: Dot+1Slide your thumb up to climb.
+  SAID 55.3s x9446: DotOne of these plants isn't like the others. Hmm.
+  SAID 56.3s x9496: Dot+1One of these plants isn't like the others. Hmm.
+  SAID 57.3s x9716: DotFlick up to hop up or over.
+  SAID 57.8s x9864: Dot+1Flick up to hop up or over.
+  SAID 62.3s x9907: Dot+2Flick up to hop up or over.
+  SAID 63.9s x9907: DotOne of these plants isn't like the others. Hmm.
+  SAID 64.4s x9907: Dot+1One of these plants isn't like the others. Hmm.
+  SAID 66.4s x10405: DotOne of these plants isn't like the others. Hmm.
+  SAID 85.3s x13422: DotA flag! Fall, and you start again here.
+  SAID 96s x15247: DotBehind falling water, nobody can see you. Wait here.
+  SAID 130.9s x17710: DotReach the shrine to finish the stage.
+  SAID 139.1s x18285: DotHer spire. That's where we're going, isn't it?
+EXIT 0

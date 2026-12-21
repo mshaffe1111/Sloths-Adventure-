@@ -21,7 +21,6 @@ export const CREATURE_LORE: Record<string, string> = {
   royal_guard: 'The River King\'s guard has stood at the same gate for twenty years and has never once been told what he is guarding. He blocks anyone in front of him, out of habit.',
   glowworms: "Glowworms are the babies of a tiny fly, the fungus gnat. Each one hangs sticky threads and glows to bring insects to them. Glowing gnat babies live in Brazil's rainforests too. Real ones dim slowly when bothered. These ones wait for a sloth to stand still.",
   capuchin: 'The capuchins of the cascades steal for fun and keep a lookout for the same reason. They never hurt anyone. They just never give anything back.',
-  eaglet: 'The Sky Sovereign\'s chicks sleep most of the day and peek the rest. If one sees you, it screams for its mother. Lift your thumb and stay perfectly still.',
   butler: 'The Butler has served the Queen\'s tea for longer than anyone remembers. His cakes are delicious, and anyone who eats one falls asleep for a week. He means well.',
   seamstress: 'The Seamstress knits the Queen\'s silk and never looks up. If you watch her work, you start to feel sleepy too. Best to slide on past.',
   soldier: 'Iron-Claw\'s soldiers march in a straight line and sleep in a straight line. Most of them joined for the uniform. None of them have asked where they are going.',

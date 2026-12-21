@@ -1,0 +1,29 @@
+tree: f58aa94ad + uncommitted src/game/dotOutKnot.test.ts only; 5:01 PM
+== npx tsx tools/engine/generalitycheck.ts
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
+== node tools/perf/knowncheck.mjs
+✓ src/game/heroBody.known.json: 2 entries
+✓ src/game/walkUnderSlot.known.json: 0 entries
+✓ src/game/artUse.allow.json: 208 entries
+PASS
+EXIT 0
+== node tools/perf/artcheck.mjs
+  src/assets/w6to10/bosses/thornbark-anim-0.webp 2048x6757
+  src/assets/w6to10/bosses/thornbark-anim-1.webp 2048x6899
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+EXIT 0
+== node tools/roadmapcheck.mjs
+  R-162 Later (PLAN-TO-80's "Later" list: good ideas, not for launch): S187 M77 L18 = 706.1 helper hours
+  by tier (helper hours, measured, R-12): Day 1 953, Important 365, Parking lot 147.5, Matt's call 4.1
+  all: 1469.6 helper hours (Matt's own items and the decisions left out: 23)
+PASS
+EXIT 0
+== node tools/timecheck.mjs
+✗ reference/qa-reports/DIRECT-48/REPORT.md:39  "4:55 PM" is 25:34 after its commit f58aa94a (4:29:26 PM ET 12-19); a stamp may not be later than its commit (+2 min)
+✗ reference/qa-reports/DIRECT-48/REPORT.md:64  "4:46 PM" is 16:34 after its commit f58aa94a (4:29:26 PM ET 12-19); a stamp may not be later than its commit (+2 min)
+✗ reference/qa-reports/DIRECT-48/REPORT.md:77  "5:12 PM" is 42:34 after its commit f58aa94a (4:29:26 PM ET 12-19); a stamp may not be later than its commit (+2 min)
+FAIL (4)
+EXIT 1

@@ -1,0 +1,30 @@
+# 4-8-adult-normal-upright-fresh-union on f58aa94ad clean 4:50 PM
+{"stage":"4-8","bot":"adult","setting":"normal","orient":"upright","wall":154,"end":"shrine","g":139.2,"x":18285,"exitX":18320,"lost":[],"hits":1,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +2 Her spire. That's where we're going, isn't it?"}
+  SAID 2.7s x629: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 11.2s x2969: DotThat collar. That's his.Skip tips
+  SAID 11.7s x3106: Dot+1That collar. That's his.Skip tips
+  SAID 12.2s x3233: DotIt's watching its stair. Knock some fruit down!
+  SAID 12.8s x3232: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 18s x3837: Dot+1It's watching its stair. Knock some fruit down!
+  SAID 19s x4103: DotThat collar. That's his.
+  SAID 20.1s x4277: Dot+1That collar. That's his.
+  SAID 20.6s x4330: Dot+2That collar. That's his.
+  SAID 24.3s x5130: DotChimes! Wind's coming.
+  SAID 24.8s x5267: Dot+1Chimes! Wind's coming.
+  SAID 26.9s x5908: Dot+2Chimes! Wind's coming.
+  SAID 28.4s x6341: DotFlick up to hop up or over.
+  SAID 29.5s x6561: Dot+1Flick up to hop up or over.
+  SAID 31.6s x6561: DotChimes! Wind's coming.
+  SAID 42.4s x7542: DotIt won't let you pass. Wait for the wind.
+  SAID 44s x7860: Dot+1It won't let you pass. Wait for the wind.
+  SAID 47.2s x8457: DotIt won't let you pass. Wait for the wind.
+  SAID 70.2s x11445: DotFlick up into the trunk to grab it.
+  SAID 74.1s x12213: DotSlide your thumb up to climb.
+  SAID 75.2s x12498: Dot+1Slide your thumb up to climb.
+  SAID 75.7s x12636: DotSlide your thumb up to climb.
+  SAID 101.1s x15251: DotBehind falling water, nobody can see you. Wait here.
+  SAID 131.5s x17795: DotA flag! Fall, and you start again here.
+  SAID 137.1s x18080: DotReach the shrine to finish the stage.
+  SAID 138.7s x18230: Dot+2Reach the shrine to finish the stage.
+  SAID 139.2s x18285: DotHer spire. That's where we're going, isn't it?
+EXIT 0
