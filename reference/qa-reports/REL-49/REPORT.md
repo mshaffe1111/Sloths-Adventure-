@@ -78,6 +78,15 @@ named six): run by no workflow, on ciTests.known.json:5 with its reason (never p
   gap: the next two on the same build are 2,600 px from 23,300 and 2,500 px from 26,300, both over the 2,080 limit.
 - padRide: ENG-W4MID moved engine.ts's breath readers (breath arrivals, breath aim: "decides play") from x + 22 to his middle.
 
+
+## The lead's ruling on the three reds (5:24 PM; his message)
+Each red is fixed at its source in its own lane, started on my tip `a3606cc4f`: DIRECT-47C (t-direct-47c: 4-7's petals, every gap),
+ENG-BREATH (t-eng-breath: both breath readers back to the live read through one named function, and an audit of every reader ENG-W4MID
+moved that decides play), ENG-STACKSEAM (t-eng-stackseam: the bank seam). I join each head when the lead names it (one merge commit
+each), then the whole suite again and the full set; nothing run on `86afcd6a7` counts for the freeze except as a comparison.
+His fallback if the seam fix is out of reach: 0.10.17 without ENG-SOILSEAM. How (sent 5:30 PM): one commit, the reverse of
+`git diff b9b8e3103 7bc5507ad -- . ':!reference'` (18 code commits, all ENG-SOILSEAM's; 9 files); `git apply --check` passes plain
+and -3 on `a3606cc4f`; none of the 9 touched since; no outside file names their symbols.
 ## zones.test (the lead's rulings after my 2:48 PM message)
 - The red: zones.test.ts test 7, '4-7: its layout declares no zone'. The new 4-7 ('sprint', World 4) lays no zone row; 0.10.16's old
   4-7 built 3 wind zones; zones.test (unchanged by this release) holds a direct level to its own data. The SAME red on DIRECT-47B's
@@ -167,6 +176,9 @@ ENG-PERF47:71 = 12-20. Only the day was added.
 - Run the whole suite in shards of the CI command, but expect node to report a shard's files in list order: one long early file
   (darkBots, dark.test) holds back the counts for the whole shard.
 - Paste every time from `date` in the same step as the message; the session's clock line is not `date`.
+- (The lead, 5:24 PM) The level line and three engine lanes ran only the tests naming their own work, and two later lanes called these
+  reds "inherited" because their bases had them. From now every brief defines inherited as red on MAIN.
+- The whole suite took 1 h 46 min here (3 shards on 4 cores, 9 test processes at once; darkBots last). CI's 6 shards take ~50 min.
 
 ## Owned slips
 - npm's install touched package-lock.json in the main checkout's working tree; restored before any commit, never committed.
