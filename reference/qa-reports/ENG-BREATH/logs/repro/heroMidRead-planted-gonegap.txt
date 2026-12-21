@@ -1,0 +1,83 @@
+PLANTED: 'gap' in firsttimer.ts GONE_TOPICS, at ba9799671
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index fa0f9d376..d1c9ceebc 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -61,7 +61,7 @@ type FriendsChimney = {
+ };
+ 
+ /** a move tip about one of these is over once none is in view (as DotGuide.tsx has it) */
+-const GONE_TOPICS = new Set<TopicId>(['trunk', 'vine', 'rope', 'log', 'foe']);
++const GONE_TOPICS = new Set<TopicId>(['trunk', 'vine', 'rope', 'log', 'foe', 'gap']);
+ import { driftCycle, driftX, DRIFT_CATCH, lianasOver, LOG_DROP, logClock, onRiver, riverAt, riverEnd, type RiverZone } from '../../src/game/river.ts';
+ import { pacerOff, type Pacer } from '../../src/game/pacer.ts';
+ import { RIDE } from '../../src/game/ride.ts';
+TAP version 13
+# Subtest: the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+ok 1 - the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  ---
+  duration_ms: 550.455633
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+ok 2 - 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+  ---
+  duration_ms: 316.591148
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+ok 3 - 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+  ---
+  duration_ms: 215.469756
+  type: 'test'
+  ...
+# Subtest: the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+ok 4 - the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+  ---
+  duration_ms: 25.520317
+  type: 'test'
+  ...
+# Subtest: no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+ok 5 - no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+  ---
+  duration_ms: 27.471224
+  type: 'test'
+  ...
+# Subtest: findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+ok 6 - findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+  ---
+  duration_ms: 11051.976242
+  type: 'test'
+  ...
+# Subtest: every findTarget caller is listed: the ones that decide never ask for gap or water (whose filter reads where he is)
+not ok 7 - every findTarget caller is listed: the ones that decide never ask for gap or water (whose filter reads where he is)
+  ---
+  duration_ms: 239.436269
+  type: 'test'
+  location: '/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:168:1'
+  failureType: 'testCodeFailure'
+  error: "tools/inspect/firsttimer.ts GONE_TOPICS asks for gap or water: 'trunk', 'vine', 'rope', 'log', 'foe', 'gap'"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:204:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16515.060327
+EXIT 1

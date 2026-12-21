@@ -1,0 +1,54 @@
+ba9799671 src/game/heroMidRead.test.ts alone
+TAP version 13
+# Subtest: the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+ok 1 - the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  ---
+  duration_ms: 849.524367
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+ok 2 - 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+  ---
+  duration_ms: 255.583102
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+ok 3 - 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+  ---
+  duration_ms: 142.512666
+  type: 'test'
+  ...
+# Subtest: the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+ok 4 - the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+  ---
+  duration_ms: 9.377634
+  type: 'test'
+  ...
+# Subtest: no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+ok 5 - no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+  ---
+  duration_ms: 14.627708
+  type: 'test'
+  ...
+# Subtest: findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+ok 6 - findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+  ---
+  duration_ms: 9653.618319
+  type: 'test'
+  ...
+# Subtest: every findTarget caller is listed: the ones that decide never ask for gap or water (whose filter reads where he is)
+ok 7 - every findTarget caller is listed: the ones that decide never ask for gap or water (whose filter reads where he is)
+  ---
+  duration_ms: 349.572222
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16063.41423
+EXIT 0
