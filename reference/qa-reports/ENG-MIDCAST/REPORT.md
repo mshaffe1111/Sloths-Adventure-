@@ -1,8 +1,8 @@
 # ENG-MIDCAST: castBots for ENG-MIDPLAY's change, from the far end of its list (REPORT)
 
-**STATE (9:18 PM ET, draft): running. Done: 10-10 to 10-1, 9-10 to 9-1, 8-10 (21 stages). Running: 8-7. No stop: every worse tier so far is the danger watch alone.**
+**STATE (9:26 PM ET, final): 24 stages run, 10-10 down to 7-10 in the brief's order. 12 IDENTICAL, 3 moved but not worse, 9 moved with a worse tier. Every worse tier traced to ONE reader, Dot's danger watch (dotGuideWatch.ts:95), alone: accepted under the lead's 7:52 PM ruling. Nothing sent to the lead as a stop. Every program I started is stopped.**
 
-**NEXT STEP:** keep the queue going (`/home/user/runs/queue.txt`, runner `run.sh`, analyzer `watch.sh`); stop where ENG-MIDPLAY's list meets mine.
+**NEXT STEP:** the 36 stages below under "Stages not run" need the same run (ENG-MIDPLAY stopped at 6-6; our lists did not meet). The tools are in `logs/tools/`: two worktrees at 2b2428a60 and decb7bceb plus a scratch one, a queue file of stages, `run.sh <queue>`, then `analyze.sh <stage>` for each one (it replays any worse tier one reader at a time on its own).
 
 Base tree 2b2428a60, head tree decb7bceb (t-eng-midplay). Branch t-eng-midcast from decb7bceb: logs and this report only, no code.
 
@@ -42,13 +42,30 @@ Base tree 2b2428a60, head tree decb7bceb (t-eng-midplay). Branch t-eng-midcast f
 | 9-2 | moved; WORSE expert N only (seed 3: hits 8->15, lives 1->3, rescues 6->5, a rescued finish on both; tier hits 757->764, lives 133->135) | pass 0/40 both trees | danger watch ALONE returns seed 3 to base (others 0 of 1). ACCEPTED |
 | 9-1 | moved; WORSE kid N (seed 3: tier hits 533->536, lives 274->277, rescues 92->93) and child N (seed 5: tier hits 951->966, lives 601->605) | passes and medians unchanged (kid N 2/40 121.9 s, child N 30/40 396.2 s) | danger watch ALONE returns both runs to base (others 0 of 2). ACCEPTED |
 | 8-10 | IDENTICAL | every bot, setting, seed | - |
+| 8-7 | moved; not worse | adult E seed 15 only: hits 214->210; pass 0/40 both trees | not replayed (no tier worse) |
+| 8-1 | IDENTICAL (by rows; the text logs differ only in run order) | every bot, setting, seed | - |
+| 7-10 | IDENTICAL | every bot, setting, seed | - |
 
-## Stages not run
-(filled at the end)
+## Summary
+- IDENTICAL by rows (12): 10-10 10-8 10-6 10-5 10-4 10-3 9-10 9-7 9-3 8-10 8-1 7-10.
+- Moved, no tier worse (3): 10-2, 9-8, 8-7.
+- Moved, a tier worse (9): 10-9 10-7 10-1 9-9 9-6 9-5 9-4 9-2 9-1. On every one: passes unchanged; pass medians unchanged except 10-1 child N
+  (411.4 -> 407.3 s) and 9-5 child E (229.1 -> 230 s); the worse counts are hits and lives on runs that fail on base too, or still pass. Replays: the danger watch switched
+  back ALONE returned every moved run of every worse tier to base (23 runs of 23); heart-fall, kick, tip band and dotBehind switched back
+  alone returned none of them. The moved runs of the 3 not-worse stages were not replayed (the brief asks it for worse tiers only).
+
+## Stages not run (36, by me; ENG-MIDPLAY's own report says which of them it ran)
+7-8 7-6 7-2 6-10 6-8 6-7 6-3 6-2 6-1 5-10 5-8 5-7 5-6 5-5 5-4 5-3 5-2 5-1 4-10 4-6 4-2 4-1 3-10 3-9 3-7 3-5 3-2 2-10 2-8 2-7 2-6 2-4 2-2 2-1
+1-10 1-4. Why: 3-8 min a stage with both trees side by side on 4 cores; I stopped at 9:25 PM to finish inside the 2 h hard stop.
 
 ## Found, not mine
 - 10-9 fails on base for every bot (0-1 of 40 pass, sealed doors); 10-10's runs are 7-20 s (under the 120 s floor on base). Both as on base.
 
 ## Learned
+- castBots' text summary lists seeds and hit causes in run order, which changes between runs at --par 2: a plain diff of two logs says
+  "moved" on stages that did not move (9-10, 8-1). Compare the --rows files per bot, setting and seed (`logs/tools/cmp.mjs`).
+- Every worse move in this half came through the bots' copy of Dot's tip queue (firsttimer.ts keeps GuideQueue and inDanger): a change to
+  when a tip starts moves bot runs even where no play reader changed.
 
 ## Hours and cost
+Clock from GO 7:51 PM to 9:26 PM ET, 1 h 35 (budget 1 h 45). get_session (CHECKED): model as configured, effort high; it gives no dollar figure.

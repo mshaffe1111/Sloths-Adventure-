@@ -1,0 +1,2 @@
+adult easy    moved base: pass 0/40 med - hits 214 lives 8 rescues 141 got 39 | head: pass 0/40 med - hits 210 lives 8 rescues 141 got 39 | seeds moved 1: 15
+ANALYZED 8-7 9:20 PM
