@@ -1,0 +1,4 @@
+castBots 10-1, seeds 25; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 1/1; under the floor 0; time median 391.6 s (min 391.6); hits 29 lives 11 (foe:eagle 14, foe:boa 11, foe:tayra 1, foe:snake 1, water 9, other 1, foe:harpy 3); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 1/1; under the floor 0; time median 254.8 s (min 254.8); hits 6 lives 7 (foe:eagle 3, foe:snake 1, water 7, foe:harpy 1, foe:caiman 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (tree decb7bceb with kick switched back)

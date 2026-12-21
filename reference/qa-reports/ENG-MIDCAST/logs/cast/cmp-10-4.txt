@@ -1,0 +1,2 @@
+IDENTICAL (every bot, setting and seed: end, pass, time, goal, rescues, hits, lives, turn-backs)
+ANALYZED 10-4 8:21 PM

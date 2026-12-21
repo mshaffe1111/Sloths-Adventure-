@@ -1,0 +1,2 @@
+child normal  moved base: pass 0/40 med - hits 969 lives 178 rescues 718 got 19 | head: pass 0/40 med - hits 956 lives 175 rescues 721 got 18 | seeds moved 1: 35
+ANALYZED 10-2 8:32 PM

@@ -1,0 +1,12 @@
+10-1-head-child.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  child normal 25    head  replay: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0 | base: shrine pass true 411.4s got 1/1 hits 25 lives 20 resc 0 | head: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0
+10-1-heartfall-child.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  child normal 25    head  replay: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0 | base: shrine pass true 411.4s got 1/1 hits 25 lives 20 resc 0 | head: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0
+10-1-kick-child.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  child normal 25    head  replay: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0 | base: shrine pass true 411.4s got 1/1 hits 25 lives 20 resc 0 | head: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0
+10-1-tipband-child.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  child normal 25    head  replay: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0 | base: shrine pass true 411.4s got 1/1 hits 25 lives 20 resc 0 | head: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0
+10-1-danger-child.jsonl: of the moved runs, back to base 1, as head 0, neither 0
+  child normal 25    BASE  replay: shrine pass true 411.4s got 1/1 hits 25 lives 20 resc 0 | base: shrine pass true 411.4s got 1/1 hits 25 lives 20 resc 0 | head: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0
+10-1-behind-child.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  child normal 25    head  replay: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0 | base: shrine pass true 411.4s got 1/1 hits 25 lives 20 resc 0 | head: shrine pass true 391.6s got 1/1 hits 29 lives 11 resc 0

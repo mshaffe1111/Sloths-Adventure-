@@ -1,0 +1,4 @@
+kid normal    moved base: pass 1/40 med 134.1 hits 502 lives 304 rescues 122 got 40 | head: pass 1/40 med 134.1 hits 501 lives 298 rescues 121 got 40 | seeds moved 1: 10
+child normal  WORSE base: pass 28/40 med 411.4 hits 994 lives 653 rescues 19 got 40 | head: pass 28/40 med 407.3 hits 998 lives 644 rescues 19 got 40 | seeds moved 1: 25
+replay bots child seeds 25
+ANALYZED 10-1 8:36 PM

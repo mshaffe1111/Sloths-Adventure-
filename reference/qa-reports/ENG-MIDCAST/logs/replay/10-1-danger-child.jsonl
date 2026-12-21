@@ -1,0 +1,2 @@
+{"bot":"child","setting":"normal","stage":"10-1","seed":25,"end":"shrine","pass":true,"time":411.4,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":25,"lives":20,"hitBy":{"foe:eagle":11,"foe:boa":11,"foe:tayra":1,"foe:snake":1,"water":19,"foe:harpy":1,"foe:ocelot":1},"cast":null,"stuck":[]}
+{"bot":"child","setting":"easy","stage":"10-1","seed":25,"end":"shrine","pass":true,"time":254.8,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":6,"lives":7,"hitBy":{"foe:eagle":3,"foe:snake":1,"water":7,"foe:harpy":1,"foe:caiman":1},"cast":null,"stuck":[]}
