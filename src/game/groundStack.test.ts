@@ -393,6 +393,48 @@ test('the out-and-back toy: the painted underside hangs its roots below the ceil
   }
 });
 
+// ENG-STACKSEAM, the lead's ruling: a leaked alpha is caught here, not only by the page toy (soilseam.cjs). The lip's shade strips
+// (groundPaint.ts shadeLip) each darken at their own share k of the context's alpha (a ramp up to whole, 3 rows whole, then the fade),
+// not at a running product of the strips before them, and the context's alpha is the same after the lip as before it, so the next draw
+// records the alpha it had. Planted RED with shadeLip's `globalAlpha *= k` moved above its save (the alpha alone leaked: every other
+// test of the ground stayed green): reference/qa-reports/ENG-STACKSEAM/logs/.
+const { shadeLip } = await import('./groundPaint.ts');
+test("the lip's shade strips each take their own share of the alpha, and the alpha after the lip is the alpha before it", () => {
+  setKitWorld(2);
+  setGroundLook(undefined);
+  setGroundPaint(true);
+  assert.ok(protoArtReady(), 'the painted layer is ready');
+  const r = new RecordingCtx();
+  const a0 = 0.8;
+  r.globalAlpha = a0;
+  const y = 1000;
+  // (the view's bottom just under the lip, so the darkening with depth is drawn over every strip)
+  assert.ok(shadeLip(r as unknown as CanvasRenderingContext2D, 2, 0, 600, y, y + 100, y - 900), 'the lip shade is drawn');
+  assert.equal(r.globalAlpha, a0, 'the alpha after the lip is the alpha before it');
+  r.fillRect(0, 0, 10, 10);
+  assert.equal(r.draws[r.draws.length - 1].alpha, a0, 'the draw after the lip records the alpha it had before it');
+  // (the strips in order down the lip, by the clip each is drawn in, and the alpha each one's draws record)
+  const strips = new Map<number, number[]>();
+  for (const d of r.draws.slice(0, -1)) {
+    const c = d.clips[d.clips.length - 1];
+    if (!c) continue;
+    const top = Math.round(Math.min(...c.polys.flat().map((q) => q[1])) * 1000);
+    strips.set(top, [...(strips.get(top) ?? []), d.alpha ?? 1]);
+  }
+  const ks = [...strips.entries()].sort((a, b) => a[0] - b[0]).map(([, as]) => {
+    assert.ok(as.every((a) => Math.abs(a - as[0]) < 1e-12), 'every draw of one strip at one alpha');
+    return as[0] / a0;
+  });
+  assert.ok(ks.length >= 4, `the lip shaded in strips (${ks.length})`);
+  assert.ok(ks.every((k) => k > 0 && k <= 1 + 1e-12), `every strip's share in (0, 1]: ${ks.map((k) => k.toFixed(3)).join(' ')}`);
+  // (up to whole, whole, then down: a running product never comes back up to whole once a strip under it was less)
+  const top = ks.indexOf(Math.max(...ks));
+  assert.ok(Math.abs(ks[top] - 1) < 1e-9, `the band's last whole rows take the whole alpha: ${ks.map((k) => k.toFixed(3)).join(' ')}`);
+  assert.ok(ks[0] < 1, 'the first strip under the lip mat takes less than the whole');
+  for (let i = 1; i <= top; i++) assert.ok(ks[i] >= ks[i - 1] - 1e-12, `the ramp rises to whole: ${ks.map((k) => k.toFixed(3)).join(' ')}`);
+  for (let i = top + 1; i < ks.length; i++) assert.ok(ks[i] <= ks[i - 1] + 1e-12, `the fade falls from whole: ${ks.map((k) => k.toFixed(3)).join(' ')}`);
+});
+
 // ENG-GROUND-d: the race leg's band is under no other leg's paint ANYWHERE, ends included. The zones fed only the race leg's own box, so
 // where another leg comes DOWN into its band (the toy's descent: stairs and still pools standing over the floor he walks at their foot,
 // past the out leg's end) no ceiling stood: each pool ran its water, bed and soil to the view's foot, two straight-sided columns over the
