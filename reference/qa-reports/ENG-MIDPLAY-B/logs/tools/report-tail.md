@@ -1,5 +1,6 @@
 
 ## Found, not mine
+- 8-5 kid Normal is PASS 0/40 on the base and the head alike, with 157 rescues (inherited; the lead carries it).
 - An animal's middle is not settled in the engine: the kick reach reads `e.x + e.width / 2` (engine.ts:5076), its shadow is drawn
   centred on `e.x` (engine.ts:9323), the danger watch and the lesson cards read `e.x`. Any reach design (item 4) should settle it first.
 - DANGER's comment (dotGuideWatch.ts:86) says its distances are "the same distances the lesson cards wait for"; the numbers are, the

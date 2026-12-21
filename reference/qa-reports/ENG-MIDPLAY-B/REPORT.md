@@ -1,11 +1,11 @@
 # ENG-MIDPLAY-B: ruling B (the danger watch back to the base's read), proven; the stages nobody ran (REPORT)
 
-**STATE (4:48 PM ET): ALL ITEMS DONE. Item 1 ACCEPTED; item 2: my head equals the base on all 7 danger-watch stages, 8-2's heart-fall move kept, 1-5's move was the danger watch; item 3: the 45 covered by two lanes, 43 IDENTICAL, 8-3 and 8-5 moved by the heart-fall reader alone (8-3 ACCEPTED; 8-5 has one run PASS to FAIL, sent 4:48 PM, awaiting the ruling); item 4 RULED (option 3 as ENG-WATCH, option 1 ships); bars b, c, d green but 3 inherited test files. Every program I started is stopped.**
+**STATE (4:48 PM ET): FINAL. Item 1 ACCEPTED; item 2: my head equals the base on all 7 danger-watch stages, 8-2's heart-fall move kept, 1-5's move was the danger watch; item 3 CLOSED (the lead): 45 of 45 run between this lane and ENG-MIDCAST-B, 43 IDENTICAL, 8-3 and 8-5 moved by the heart-fall reader alone and ACCEPTED; item 4 RULED (option 3 as ENG-WATCH, option 1 ships); bars b, c, d green but 3 inherited test files. Every program I started is stopped.**
 
 Base t-eng-midplay 91fe812a6 (code decb7bceb). Branch t-eng-midplay-b. Code head **16d9d4f9d** (every later commit: logs and this report only).
 The lead (12-21): item 1 ACCEPTED (its reply to checkpoint 1, queued 2:26 PM); 5-9 and 6-5 ACCEPTED as REPORTED. Second lane ENG-MIDCAST-B runs item 3 from the back of the list on base 2b2428a60 vs 16d9d4f9d (its own REPORT).
 
-**NEXT STEP:** the lead: rule on 8-5 (above, item 3). Then lift 16d9d4f9d onto t-eng-midplay with decb7bceb's five code commits (42c6f04e6, 71d05dbba, 7dbeba09e, 1e71434f3, decb7bceb) and brief ENG-WATCH from item 4's list. No code is owed by this lane.
+**NEXT STEP:** the lead: lift 16d9d4f9d onto t-eng-midplay with decb7bceb's five code commits (42c6f04e6, 71d05dbba, 7dbeba09e, 1e71434f3, decb7bceb) and brief ENG-WATCH from item 4's list. No code or run is owed by this lane.
 
 ## What changed (file:line on 16d9d4f9d; `git diff decb7bceb 16d9d4f9d --stat -- src tools`: these 3 files, +54 -8)
 | Where | Was (decb7bceb) | Now |
@@ -106,7 +106,7 @@ hits, lives, turn-backs) AND by the text log with every list put in one order (`
 | 7-7 | base EXIT 0  head EXIT 0  | rows: IDENTICAL (every bot, setting and seed: end, pass, time, goal, rescues, hits, lives, turn-backs); text: IDENTICAL. | logs/item3/castBots-7-7-s1-40-{base-2b2428a60,head-16d9d4f9d}.txt, cmp-7-7.txt |
 | 7-9 | base EXIT 0  head EXIT 0  | rows: IDENTICAL (every bot, setting and seed: end, pass, time, goal, rescues, hits, lives, turn-backs); text: IDENTICAL. | logs/item3/castBots-7-9-s1-40-{base-2b2428a60,head-16d9d4f9d}.txt, cmp-7-9.txt |
 | 8-3 | base EXIT 0  head EXIT 0  | rows: kid normal WORSE base: pass 31/40 med 193.8 hits 118 lives 34 rescues 10 got 40 -> head: pass 31/40 med 195.5 hits 120 lives 35 rescues 10 got 40 -> seeds moved 3: 13,27,38; child normal WORSE base: pass 37/40 med 416.9 hits 234 lives 174 rescues 3 got 40 -> head: pass 37/40 med 410.2 hits 215 lives 184 rescues 3 got 40 -> seeds moved 13: 1,6,10,13,14,17,22,24,26,29,30,33,38; middle normal WORSE base: pass 39/40 med 241.1 hits 60 lives 94 rescues 1 got 40 -> head: pass 39/40 med 242.3 hits 62 lives 93 rescues 1 got 40 -> seeds moved 5: 14,17,24,29,40; expert normal WORSE base: pass 40/40 med 221.1 hits 59 lives 71 rescues 0 got 40 -> head: pass 40/40 med 221.1 hits 56 lives 75 rescues 0 got 40 -> seeds moved 4: 1,14,17,22; text: differs. **MOVED, ACCEPTED (the lead, 4:28 PM: the 8-2 ruling covers it), heart-fall reader only by the one-reader replay (replay/8-3-verdict.txt, 25 of 25); seeds kid N 13,27,38; child N 1,6,10,13,14,17,22,24,26,29,30,33,38; middle N 14,17,24,29,40; expert N 1,14,17,22** | logs/item3/castBots-8-3-s1-40-{base-2b2428a60,head-16d9d4f9d}.txt, cmp-8-3.txt |
-| 8-5 | base EXIT 0  head EXIT 0  | rows: kid normal WORSE base: pass 0/40 med - hits 28 lives 73 rescues 157 got 40 -> head: pass 0/40 med - hits 30 lives 76 rescues 157 got 40 -> seeds moved 3: 10,25,26; child normal WORSE base: pass 7/40 med 299 hits 12 lives 326 rescues 125 got 40 -> head: pass 8/40 med 299 hits 11 lives 338 rescues 122 got 40 -> seeds moved 6: 5,9,10,21,25,37; middle normal moved base: pass 10/40 med 202.8 hits 16 lives 265 rescues 101 got 40 -> head: pass 11/40 med 203.9 hits 16 lives 259 rescues 99 got 40 -> seeds moved 4: 5,9,25,37; expert normal WORSE base: pass 26/40 med 185.7 hits 8 lives 112 rescues 21 got 40 -> head: pass 27/40 med 187 hits 8 lives 122 rescues 20 got 40 -> seeds moved 2: 21,25; text: differs. **MOVED, heart-fall reader only by the one-reader replay (replay/8-5-verdict.txt, 15 of 15); one run PASS to FAIL (child N 37), PASS counts up on child, middle, expert N; sent to the lead 4:48 PM; seeds kid N 10,25,26; child N 5,9,10,21,25,37; middle N 5,9,25,37; expert N 21,25** | logs/item3/castBots-8-5-s1-40-{base-2b2428a60,head-16d9d4f9d}.txt, cmp-8-5.txt |
+| 8-5 | base EXIT 0  head EXIT 0  | rows: kid normal WORSE base: pass 0/40 med - hits 28 lives 73 rescues 157 got 40 -> head: pass 0/40 med - hits 30 lives 76 rescues 157 got 40 -> seeds moved 3: 10,25,26; child normal WORSE base: pass 7/40 med 299 hits 12 lives 326 rescues 125 got 40 -> head: pass 8/40 med 299 hits 11 lives 338 rescues 122 got 40 -> seeds moved 6: 5,9,10,21,25,37; middle normal moved base: pass 10/40 med 202.8 hits 16 lives 265 rescues 101 got 40 -> head: pass 11/40 med 203.9 hits 16 lives 259 rescues 99 got 40 -> seeds moved 4: 5,9,25,37; expert normal WORSE base: pass 26/40 med 185.7 hits 8 lives 112 rescues 21 got 40 -> head: pass 27/40 med 187 hits 8 lives 122 rescues 20 got 40 -> seeds moved 2: 21,25; text: differs. **MOVED, ACCEPTED (the lead, 4:48 PM: the 8-2 / 8-3 ruling covers it), heart-fall reader only by the one-reader replay (replay/8-5-verdict.txt, 15 of 15); PASS to FAIL child N 37; FAIL to PASS child N 5, 21, middle N 37, expert N 25; seeds kid N 10,25,26; child N 5,9,10,21,25,37; middle N 5,9,25,37; expert N 21,25** | logs/item3/castBots-8-5-s1-40-{base-2b2428a60,head-16d9d4f9d}.txt, cmp-8-5.txt |
 | 8-8 | base EXIT 0  head EXIT 0  | rows: IDENTICAL (every bot, setting and seed: end, pass, time, goal, rescues, hits, lives, turn-backs); text: IDENTICAL. | logs/item3/castBots-8-8-s1-40-{base-2b2428a60,head-16d9d4f9d}.txt, cmp-8-8.txt |
 
 **FINDING: 8-3 (sent to the lead 4:27 PM).** Four Normal tiers worse, passes unchanged, every moved run still at the shrine:
@@ -117,13 +117,13 @@ middle N seed 29: 9 -> 3). One-reader replay of the 25 moved runs (scratch tree 
 to their base rows; kick, behind, tip band and the untouched control leave 25 of 25 as head. The same reader as 8-2's move, accepted
 12-20 7:19 PM; 8-3 is a heart-fall stage (MIDPLAY's survey) that nobody had run. **ACCEPTED by the lead (its reply queued 4:28 PM): the 8-2 ruling covers it, a correct read is not re-tuned to match a wrong one; nothing changes in the code. The lead also set the rule for the rest: a move that is the heart-fall reader alone, with every PASS count unchanged and every moved run at the shrine, is logged the same way and the lane goes on.**
 
-**8-5 (sent to the lead 4:48 PM as a STOP under its rule: one moved run went PASS to FAIL).** Four Normal tiers moved; every tier's PASS
+**8-5 (sent to the lead 4:48 PM as a STOP under its rule: one moved run went PASS to FAIL; ACCEPTED, below).** Four Normal tiers moved; every tier's PASS
 count stayed or ROSE: kid N 0/40 both, lives 73 -> 76; child N 7 -> 8/40, lives 326 -> 338, hits 12 -> 11, median 299 s both; middle N
 10 -> 11/40, lives 265 -> 259, median 202.8 -> 203.9 s; expert N 26 -> 27/40, lives 112 -> 122, median 185.7 -> 187 s. Every moved run
 ends at the shrine (a pass also needs 0 rescues): PASS -> FAIL child N seed 37 (0 -> 2 rescues, 17 -> 24 lives); FAIL -> PASS child N 5
 and 21, middle N 37, expert N 25; the rest fail on both (`replay/8-5-moved-runs.txt`). One-reader replay of the 15 moved runs
 (`replay/8-5-verdict.txt`): **the heart-fall gap reader alone** returns 15 of 15 to base; kick, behind, tip band and the control leave
-15 of 15 as head. Every moved life is a "pit" life. **Awaiting the lead's ruling at the time of writing.**
+15 of 15 as head. Every moved life is a "pit" life. **ACCEPTED by the lead (its reply queued 4:48 PM) under the 8-2 / 8-3 ruling: the same correct read, moving runs both ways by seed. Moved, ACCEPTED, heart-fall reader only; the one PASS to FAIL is child N 37, the four the other way child N 5 and 21, middle N 37, expert N 25.**
 
 **The 45 covered.** This lane: 6-9 7-1 7-3 7-5 7-7 7-9 8-3 8-5 8-8 (9; 7 IDENTICAL by rows and text, 8-3 and 8-5 moved by the
 heart-fall reader alone). ENG-MIDCAST-B: the other 36, all IDENTICAL by rows (t-eng-midcast-b 4b3c39eb7,
@@ -204,6 +204,7 @@ option 2 closed.)
 
 
 ## Found, not mine
+- 8-5 kid Normal is PASS 0/40 on the base and the head alike, with 157 rescues (inherited; the lead carries it).
 - An animal's middle is not settled in the engine: the kick reach reads `e.x + e.width / 2` (engine.ts:5076), its shadow is drawn
   centred on `e.x` (engine.ts:9323), the danger watch and the lesson cards read `e.x`. Any reach design (item 4) should settle it first.
 - DANGER's comment (dotGuideWatch.ts:86) says its distances are "the same distances the lesson cards wait for"; the numbers are, the
