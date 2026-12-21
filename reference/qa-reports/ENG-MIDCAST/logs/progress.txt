@@ -1,0 +1,5 @@
+10-10 start 7:51 PM
+10-10 IDENTICAL EXIT 0 (16 s EXIT 0 (16 s done 7:51 PM
+10-9 start 7:51 PM
+10-9 MOVED EXIT 0 (180  EXIT 0 (180  done 7:54 PM
+10-8 start 7:54 PM

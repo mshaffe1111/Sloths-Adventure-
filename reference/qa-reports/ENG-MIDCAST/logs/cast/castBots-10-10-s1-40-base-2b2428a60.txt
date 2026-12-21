@@ -1,0 +1,14 @@
+castBots 10-10, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 40; time median 7.2 s (min 6.9); hits 60 lives 0 (hazard:thing 21, other 21, foe:ocelot 18); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 40; time median 7.2 s (min 6.9); hits 58 lives 0 (foe:ocelot 16, hazard:thing 21, other 21); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 40; time median 7.2 s (min 6.9); hits 59 lives 0 (hazard:thing 21, other 21, foe:ocelot 17); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 40; time median 7.2 s (min 6.9); hits 48 lives 0 (hazard:thing 21, other 21, foe:ocelot 6); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 36/40; under the floor 35; time median 19.8 s (min 14.5); hits 479 lives 70 (foe:ocelot 255, hazard:thing 230, other 64); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 21,35,4)
+        fail 1: stranded goal 0/1  (seeds 16)
+        rescued at: x 850 (set down here 8 times) 2; x 1690 (the way on is 195 px down) 1
+child  easy   PASS 40/40; under the floor 40; time median 13.4 s (min 8.3); hits 102 lives 1 (hazard:thing 56, foe:ocelot 36, other 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 40; time median 9.6 s (min 7.7); hits 59 lives 0 (hazard:thing 39, other 6, foe:ocelot 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 40; time median 9.1 s (min 7.2); hits 53 lives 0 (hazard:thing 35, other 7, foe:ocelot 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 40; time median 8 s (min 7.1); hits 46 lives 0 (hazard:thing 22, foe:ocelot 17, other 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (16 s, tree 2b2428a60, base and head side by side)

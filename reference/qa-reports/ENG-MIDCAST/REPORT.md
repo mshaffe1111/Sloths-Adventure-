@@ -1,0 +1,35 @@
+# ENG-MIDCAST: castBots for ENG-MIDPLAY's change, from the far end of its list (REPORT)
+
+**STATE (8:00 PM ET, draft): running. Done: 10-10, 10-9. Running: 10-8.**
+
+**NEXT STEP:** keep the queue going (`/home/user/runs/queue.txt`, runner `run.sh`, analyzer `watch.sh`); stop where ENG-MIDPLAY's list meets mine.
+
+Base tree 2b2428a60, head tree decb7bceb (t-eng-midplay). Branch t-eng-midcast from decb7bceb: logs and this report only, no code.
+
+## How (CHECKED by ENG-MIDCAST)
+- Each stage: `npx tsx tools/inspect/castBots.ts --stage <s> --seeds 1-40 --setting both --par 2 --rows <rows>` on the base tree and on
+  the head tree, **side by side** (two worktrees, both at once, 4 cores). Logs: `logs/cast/castBots-<s>-s1-40-{base-2b2428a60,head-decb7bceb}.txt`.
+- The text summaries print seeds and hit causes in run order, which differs between runs at --par 2, so a plain diff of the logs is noisy.
+  The verdict is from the rows instead: `logs/tools/cmp.mjs` compares every bot, setting and seed (end, pass, time, goal, rescues, hits,
+  lives, turn-backs) and prints each moved tier: pass, median, hits, lives, rescues, goal got, and the seeds that moved. `logs/cast/cmp-<s>.txt`.
+- A tier WORSE (fewer passes, more lives or more hits): its rows kept (`logs/trace/<s>-<bot>-<setting>-{base,head}.jsonl`), then the moved
+  seeds replayed on a scratch copy of decb7bceb (never committed) with ONE reader switched back to base at a time: heart-fall
+  (engine.ts:10305), kick (engine.ts:5074), tip band (engine.ts:3762), danger watch (dotGuideWatch.ts:95), dotBehind (dotBehind.ts:18-19);
+  plus an untouched head run as the control. `logs/tools/replay.sh`, `logs/replay/<s>-<reader>-<bots>.txt`, verdict `logs/replay/<s>-verdict.txt`
+  (`cmpsub.mjs`: each moved run, back to BASE, as head, or neither).
+
+## The table
+| Stage | Verdict | What moved (base -> head) | Cause (one-reader replay) |
+|---|---|---|---|
+| 10-10 | IDENTICAL | every bot, setting, seed | - |
+| 10-9 | moved; WORSE kid normal, adult normal, adult easy (hits only) | kid N hits 833->838 (seeds 21,30); adult N hits 546->553 (seed 28); adult E hits 326->327 (seed 28); child N hits 1840->1812, lives 369->365; child E hits 618->613, lives 72->71; expert N hits 559->556, lives 84->83. Passes and medians unchanged (kid 0/40, adult 1/40 both trees) | danger watch ALONE returns all 4 worse runs to base (heart-fall, kick, tip band, dotBehind: 0 of 4). ACCEPTED (lead 7:52 PM) |
+
+## Stages not run
+(filled at the end)
+
+## Found, not mine
+- 10-9 fails on base for every bot (0-1 of 40 pass, sealed doors); 10-10's runs are 7-20 s (under the 120 s floor on base). Both as on base.
+
+## Learned
+
+## Hours and cost
