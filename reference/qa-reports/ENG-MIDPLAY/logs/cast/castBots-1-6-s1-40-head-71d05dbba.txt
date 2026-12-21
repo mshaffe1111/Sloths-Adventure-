@@ -1,0 +1,17 @@
+castBots 1-6, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 37/40; under the floor 0; time median 242 s (min 224.7); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 9,31,35)
+        rescued at: x 45973 (fell into this pit 3 times (its far wall 210 px up)) 1; x 28371 (fell into this pit 3 times (its far wall 225 px up)) 1; x 46161 (fell into this pit 3 times (its far wall 227 px up)) 1
+kid    easy   PASS 40/40; under the floor 0; time median 209.1 s (min 202.3); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 39/40; under the floor 0; time median 224.8 s (min 207.6); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 27)
+        rescued at: x 33388 (fell into this pit 3 times (its far wall 204 px up)) 1
+adult  easy   PASS 40/40; under the floor 0; time median 205.9 s (min 202); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 39/40; under the floor 0; time median 474 s (min 431.2); hits 0 lives 7 (pit 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 40)
+        rescued at: x 45741 (fell into this pit 8 times (its far wall 234 px up)) 1
+child  easy   PASS 40/40; under the floor 0; time median 373.9 s (min 337.6); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 283.1 s (min 261.2); hits 0 lives 3 (pit 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 261 s (min 240.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 251.2 s (min 236); hits 0 lives 3 (pit 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (562 s, tree 71d05dbba)

@@ -1,8 +1,8 @@
 # ENG-MIDPLAY: the readers of Pokey's middle that decide play (REPORT)
 
-**STATE (TIME_PLACEHOLDER): items 1-6 done, every bar item run but (a), which covers CAST_COUNT of the 88 touched stages (plus item 6's 4-5).**
+**STATE (8:40 PM ET): items 1-6 done, every bar item run but (a), which covers 10 of the 88 touched stages (plus item 6's 4-5 and 4-9).**
 Base 2b2428a60 (t-eng-w4mid; code 2ea813937), branch t-eng-midplay, code head **decb7bceb** (later commits: report and logs only).
-The lead's rulings: 8-2 ACCEPTED (7:19 PM); items 5 and 6 ACCEPTED (7:41 PM); 8-6 RULED A (7:52 PM).
+The lead's rulings: 8-2 ACCEPTED (7:19 PM); items 5 and 6 ACCEPTED (7:41 PM); 8-6 RULED A (7:52 PM); 8-9 adult Easy, the same reader, read as covered by A (sent 8:02 PM, no reply yet).
 
 **NEXT STEP (the lead):**
 1. (a) is not finished: the stages under "NOT RUN by this lane" below. ENG-MIDCAST runs the list from the back on decb7bceb; where the
@@ -77,9 +77,26 @@ On the page, 1-8's chase with a REAL run (the right key held, vx 268 at the shot
 The head is 71d05dbba (items 1-4) for every stage but 4-5 and 4-9 (decb7bceb): 71d05dbba..decb7bceb changes only the chase camera (only
 1-8 has a chase span, and RealPlay doesn't run its camera there: `logs/chase-span-survey.txt`) and the World 4 wait cards (only 4-5 has
 net knots and the slit, only 4-9 ground knots: `tools/w4survey.ts`), so the two heads play every other stage the same. Order: the
-stages two or more readers touch first (`logs/stage-order.txt`, from the layout-1 survey `logs/survey-stages-layout1.txt`).
+stages two or more readers touch first (`logs/stage-order.txt`, from the layout-1 survey `logs/survey-stages-layout1.txt`). Limit,
+named: the survey read layout 1 on Normal; a stage with an animal, cage or boss only on other layouts or on Easy is not in the list.
+The heart-fall list is the brief's (layout 1 lacks 8-9's).
 
-CAST_TABLE
+| Stage | head | EXIT base/head | base vs head | what moved and why |
+|---|---|---|---|---|
+| 1-5 | 71d05dbba | EXIT 0/0 | 1 moved: expert N | expert N: +1 animal punched (50 -> 51); not traced (not worse) |
+| 8-2 | 71d05dbba | EXIT 0/0 | 1 moved: child N | child N seed 5 worse: the heart-fall gap (item 2). ACCEPTED 7:19 PM |
+| 8-6 | 71d05dbba | EXIT 0/0 | 4 moved: child N, expert N, middle E, middle N | child N seeds 9 (worse) and 29 (better), expert N seed 24, middle N seed 8: Dot's danger watch (item 4). RULED A 7:52 PM. middle E better (-1 hit), not traced |
+| 8-9 | 71d05dbba | EXIT 0/0 | 5 moved: adult E, adult N, child N, expert N, kid N | adult E seed 4 worse: Dot's danger watch (item 4), ruling A. adult N, child N, kid N better; expert N same hits (boa/jaguar split); not traced. Normal 0/40 INHERITED |
+| 1-1 | 71d05dbba | EXIT 0/0 | identical, all 9 lines |  |
+| 1-2 | 71d05dbba | EXIT 0/0 | identical, all 9 lines |  |
+| 1-3 | 71d05dbba | EXIT 0/0 | identical, all 9 lines |  |
+| 1-6 | 71d05dbba | EXIT 0/0 | identical, all 9 lines |  |
+| 1-7 | 71d05dbba | EXIT 0/0 | identical, all 9 lines |  |
+| 1-8 | 71d05dbba | EXIT 0/0 | same counts, all 9 lines (order of a list only: child N, middle N) |  |
+| 4-5 | decb7bceb | EXIT 0/0 | identical, all 9 lines |  |
+| 4-9 | decb7bceb | EXIT 0/0 | identical, all 9 lines | every bot 0/40 on base too (shrine only after rescues): INHERITED |
+
+NOT RUN by this lane (78): 1-9 2-3 2-5 2-9 3-1 5-9 6-4 6-5 6-6 6-9 7-1 7-3 7-5 7-7 7-9 8-3 8-5 8-8 1-4 1-10 2-1 2-2 2-4 2-6 2-7 2-8 2-10 3-2 3-5 3-7 3-9 3-10 4-1 4-2 4-6 4-10 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-10 6-1 6-2 6-3 6-7 6-8 6-10 7-2 7-6 7-8 7-10 8-1 8-7 8-10 9-1 9-2 9-3 9-4 9-5 9-6 9-7 9-8 9-9 9-10 10-1 10-2 10-3 10-4 10-5 10-6 10-7 10-8 10-9 10-10
 
 ## Moved stages, traced (bar a; the lead's rulings)
 Every moved run was replayed on 71d05dbba with ONE reader at a time switched back to base's read (a scratch tree, nothing committed;
@@ -137,4 +154,4 @@ jaguar) now clear, 185-189 px behind now at hand. Better on 8-9: adult Normal (h
   Run at most two castBots trees at once and pause (SIGSTOP the loop, not the run) for drawcheck.
 
 ## Hours and cost
-6:59 PM ET (start message) to END_PLACEHOLDER, about HOURS_PLACEHOLDER h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).
+6:59 PM ET (start message) to 8:40 PM ET, about 1.7 h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).

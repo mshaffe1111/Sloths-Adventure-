@@ -1,0 +1,15 @@
+castBots 1-7, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 39/40; under the floor 0; time median 189 s (min 180.3); hits 140 lives 2 (foe:eagle 140, pit 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 360
+        fail 1: shrine rescued x1  (seeds 8)
+        rescued at: x 30679 (a 225 px wall ahead, an open drop ahead, the way on is 145 p) 1
+kid    easy   PASS 39/40; under the floor 0; time median 186.1 s (min 176.4); hits 36 lives 0 (foe:eagle 36); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 360
+        fail 1: shrine rescued x1  (seeds 27)
+        rescued at: x 30055 (a 241 px wall ahead, in a dip 54 px deep, an open drop ahead) 1
+adult  normal PASS 40/40; under the floor 0; time median 198.1 s (min 186.3); hits 127 lives 0 (foe:eagle 127); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 360
+adult  easy   PASS 40/40; under the floor 0; time median 193 s (min 189); hits 30 lives 0 (foe:eagle 30); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 360
+child  normal PASS 40/40; under the floor 0; time median 484.6 s (min 445); hits 141 lives 0 (foe:eagle 141); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 360
+child  easy   PASS 40/40; under the floor 0; time median 334.6 s (min 308.9); hits 57 lives 0 (foe:eagle 57); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 360
+middle normal PASS 40/40; under the floor 0; time median 272.4 s (min 241.8); hits 117 lives 0 (foe:eagle 117); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 360
+middle easy   PASS 40/40; under the floor 0; time median 240.8 s (min 223.4); hits 45 lives 0 (foe:eagle 45); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 360
+expert normal PASS 40/40; under the floor 0; time median 227.7 s (min 210); hits 140 lives 0 (foe:eagle 140); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 360
+EXIT 0 (248 s, tree 71d05dbba)
