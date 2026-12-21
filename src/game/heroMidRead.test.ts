@@ -131,7 +131,16 @@ test("findTarget's found-or-not, which the tip queue and the struggle help decid
     e.viewCssH = 915;
     e.zoom = 1;
     const W = e.currentStage.config.levelWidth;
-    for (let x = 200; x < W; x += 157) {
+    // (every 157 px, and 11 px either side of every thing a decision topic can find: a read 22 px off differs only in that band)
+    e.camera.x = 0;
+    e.viewCssW = W + 1000;
+    const all = e.guideView(emptyGuideView()) as unknown as { vines: Array<{ x: number }>; enemies: Array<{ x: number }>; ropes: Array<{ x0: number; x1: number }> };
+    const things = [...all.vines.map((q) => q.x), ...all.enemies.map((q) => q.x), ...all.ropes.flatMap((q) => [q.x0 + 20, q.x1 - 20])];
+    e.viewCssW = 412;
+    const xs: number[] = [];
+    for (let x = 200; x < W; x += 157) xs.push(x);
+    for (const t of things) xs.push(t - 11, t + 11);
+    for (const x of xs) {
       for (const face of [1, -1] as const) {
         e.player.x = x;
         e.camera.x = x - 206;
