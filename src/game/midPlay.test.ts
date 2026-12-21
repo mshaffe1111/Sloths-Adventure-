@@ -69,7 +69,8 @@ test("a tip's band holds his FEET (his y), as the level check's tipReach walks t
     const p = (r.e as unknown as Eng).player;
     assert.ok(p.grounded, 'standing');
     const hints = (r.e as unknown as { proto: { hints: StageHint[] } }).proto.hints;
-    const h = { x: p.x - 40, text: 'ENG-MIDPLAY band toy', band: band(p.y) } as StageHint;
+    const text = 'ENG-MIDPLAY band toy';
+    const h: StageHint = { x: p.x - 40, text, pad: text, keys: text, band: band(p.y) };
     hints.push(h);
     for (let i = 0; i < 3; i++) r.frame();
     return !!h.shown;
