@@ -13,7 +13,7 @@
  *      stay for the lair.)
  *   W1 lowland rainforest (the snake): shed skin, hollow logs, heliconia.
  */
-import { tone, mix, lighten, darken, rgba, type RNG, type Tone } from './artKit.ts';
+import { tone, mix, lighten, darken, rgba, opaqueMerge, type RNG, type Tone } from './artKit.ts';
 import { fernFrond } from './flora.ts';
 import { glowCopies, glowScale, pickGlow } from './glow.ts';
 import { leaf, bromeliad } from './rainforest.ts';
@@ -627,6 +627,8 @@ const figroot: PlantFn = (ctx, x, y, s, look, r) => {
 
 // ───────────────────────────── W9: volcanic regrowth ─────────────────────────────
 
+/** the light threads of a lehua pompom */
+const LEHUA_HI = '#ff6a4a';
 /** ohia: a scorched, twisted little tree that is the first to come back, tipped with red lehua pompoms */
 const ohia: PlantFn = (ctx, x, y, s, look, r) => {
   const bark = tone('#3a2a26', '#0a0505');
@@ -651,14 +653,21 @@ const ohia: PlantFn = (ctx, x, y, s, look, r) => {
     leafSprayTiny(ctx, tx, ty, s * 0.22, tone(look.leaves[1] ?? '#c8c02a'), r);
     const col = '#e8281a';
     glowDot(ctx, tx, ty, s * 0.4, col, 0.3);
+    ctx.lineWidth = 1.6;
+    // (the 16 threads in their own order, each run of threads of one colour in one stroke: 11 strokes a tip in place of 16, every thread
+    //  stacked over the ones before it as it was, so the pompom's middle is the colour it was. An ohia blends its glow, so it is never
+    //  baked; it was 289 of 9-1's 1,820 fills and strokes a frame: ENG-DRAW59. A see-through colour strokes each thread alone.)
+    const merge = opaqueMerge(ctx, col, LEHUA_HI);
     for (let k = 0; k < 16; k++) {
+      const c = k % 3 ? col : LEHUA_HI;
+      if (!merge || k === 0 || c !== ((k - 1) % 3 ? col : LEHUA_HI)) {
+        ctx.strokeStyle = c;
+        ctx.beginPath();
+      }
       const a = (k / 16) * TAU;
-      ctx.strokeStyle = k % 3 ? col : '#ff6a4a';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
       ctx.moveTo(tx, ty);
       ctx.lineTo(tx + Math.cos(a) * s * 0.17, ty + Math.sin(a) * s * 0.17);
-      ctx.stroke();
+      if (!merge || k === 15 || c !== ((k + 1) % 3 ? col : LEHUA_HI)) ctx.stroke();
     }
   }
 };

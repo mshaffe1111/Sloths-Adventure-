@@ -78,7 +78,9 @@ export interface GuideView {
   camY: number;
   cssW: number;
   cssH: number;
-  /** Pokey: x is his left edge, y his feet */
+  /** Pokey: px is his MIDDLE (the engine's player x: heroSprite.ts draws him round it), py his feet, pw and ph his box's size. Never
+   *  px + pw / 2: read him through heroPoint.ts viewMid / viewLeft / viewRight (ENG-W4MID, the lead 12-20; this line said "left edge",
+   *  and Dot's perch was placed 22 px ahead of him) */
   px: number;
   py: number;
   pw: number;

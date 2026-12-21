@@ -369,6 +369,13 @@ export const DOT_LINES: readonly DotLineRow[] = [
   // (any slit, ENG-SLITCUE: he hangs still on a slit's net in the wrong place; said once by w4Play.ts as Dot's own line (W4Host.say), taken
   //  down when the far knot is free (W4Host.unsay: keyed by its words, so no old text to swap: as help.kickAir). The lead's words, 12-20)
   ["w4.slit.where", "", "guide", "help", null, "Not there! Hang still here, by the tear.", null, null, "the tear"],
+  // (every other World 4 wait place, ENG-WAITHELP: he keeps still near it but off its place for 2 s; said once a stage by w4Play.ts as
+  //  Dot's own line (W4Host.say), taken down the moment the piece is done (W4Host.unsay: keyed by its words, so no old text). The lead's
+  //  words, 12-20)
+  ["w4.wait.netKnot", "", "guide", "help", null, "Not there! Hang still on the glowing spot.", null, null, "glowing spot"],
+  ["w4.wait.tangle", "", "guide", "help", null, "Over here! Hang still right beside me.", null, null, "glowing spot beside Dot"],
+  ["w4.wait.groundKnot", "", "guide", "help", null, "Not there! Stand still on the glowing spot.", null, null, "glowing spot"],
+  ["w4.wait.frond", "", "guide", "help", null, "Stand still right here, by the frond.", null, null, "glowing spot by the frond"],
   ["w4.knot", "4-4", "guide", "info", "That vine is tied up too high! Stand still on the glowing spot beside it, and I'll fly up and untie it. It takes me about three seconds", "Tied too high for you!", null, null, "glowing spot"],
   ["float.hide.cliffs", "4-5", "float", "info", "HIDE! WATER OR BUSH", "HIDE! WATER OR BUSH", null, null, null],
   ["hint.4-5.fall", "4-5", "stage hint", "info", "Stand behind a waterfall. She cannot see you through the water", "She can't see through a waterfall.", null, null, "waterfall"],

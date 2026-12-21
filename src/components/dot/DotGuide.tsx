@@ -17,6 +17,7 @@ import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { dotAwayFromGuide, emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
+import { viewMid } from '../../game/heroPoint.ts';
 import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
   aheadRect,
@@ -1298,7 +1299,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           run.dsy += (spot.y + bob - run.dsy) * k;
         }
         // (in flight she faces the way she flies; at rest she faces him, waiting and watching)
-        const him = toScreenX(v, v.px + v.pw / 2);
+        const him = toScreenX(v, viewMid(v));
         run.face = v.light!.fly && Math.abs(run.dsx - wasX) > 0.6 ? (run.dsx > wasX ? 1 : -1) : him >= run.dsx ? 1 : -1;
       } else if (run.state === 'there' && p) {
         spotNow(p, spot);

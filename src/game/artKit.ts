@@ -66,6 +66,17 @@ export function rgba(c: string, a: number): string {
   return `rgba(${r},${g},${b},${a})`;
 }
 
+/**
+ * Whether shapes of the given colours can be merged into one path per colour and still paint the same pixels: only where each colour is
+ * opaque (#rgb, #rrggbb or rgb()), drawn at full alpha over what is there. A see-through colour painted twice is darker where two shapes
+ * overlap, and one path paints the overlap once, so those stay one fill per shape (ENG-DRAW59; PERFORMANCE-RULES.md §8.1).
+ */
+export function opaqueMerge(ctx: CanvasRenderingContext2D, a: string, b = a): boolean {
+  if (ctx.globalAlpha !== 1 || ctx.globalCompositeOperation !== 'source-over') return false;
+  return opaque(a) && opaque(b);
+}
+const opaque = (c: string) => c.startsWith('rgb(') || (c[0] === '#' && (c.length === 4 || c.length === 7));
+
 export interface Tone {
   hi: string;
   light: string;

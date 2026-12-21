@@ -1,0 +1,82 @@
+[
+ {
+  "shot": "knot49off",
+  "label": "head",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "knot49off-head-normal-upright.png",
+  "x": 7434,
+  "y": 3244,
+  "place": {
+   "x0": 7340,
+   "x1": 7428,
+   "y": 3244
+  },
+  "counts": false,
+  "cam": [
+   7189.000000242556,
+   2625.40776717167
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "knot49on",
+  "label": "head",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "knot49on-head-normal-upright.png",
+  "x": 7384,
+  "y": 3244,
+  "place": {
+   "x0": 7340,
+   "x1": 7428,
+   "y": 3244
+  },
+  "counts": true,
+  "cam": [
+   7181.111112994342,
+   2553.379584744124
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "knot49off",
+  "label": "head",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "knot49off-head-normal-sideways.png",
+  "x": 7434,
+  "y": 3244,
+  "place": {
+   "x0": 7340,
+   "x1": 7428,
+   "y": 3244
+  },
+  "counts": false,
+  "cam": [
+   6809.364078143574,
+   2844.0000002878187
+  ],
+  "zoom": 0.762962962962963
+ },
+ {
+  "shot": "knot49on",
+  "label": "head",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "knot49on-head-normal-sideways.png",
+  "x": 7384,
+  "y": 3244,
+  "place": {
+   "x0": 7340,
+   "x1": 7428,
+   "y": 3244
+  },
+  "counts": true,
+  "cam": [
+   7207.952604211483,
+   2776.222222291098
+  ],
+  "zoom": 0.762962962962963
+ }
+]

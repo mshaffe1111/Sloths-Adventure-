@@ -11,6 +11,7 @@
  * Pure (no canvas, no engine): the stage builder, the engine and the tests agree on what each one is doing.
  */
 import { zoneState, type Zone } from './zones.ts';
+import { DOT_LINES } from './dotLinesData.ts';
 
 // ───────────────────────────── chimes ─────────────────────────────
 
@@ -178,12 +179,110 @@ export function besideDot(k: DotKnot, px: number, feetY: number): boolean {
   return Math.hypot(px - d.x, feetY - 45 - d.y) <= CAUGHT.beside;
 }
 
+/** where Dot hovers at a knot's spot, by his head as he waits there (dotAtKnot's asking place) */
+export const dotAskAt = (x: number, feet: number, face: -1 | 1): { x: number; y: number } => ({ x: x + face * 22, y: feet - 92 });
+/**
+ * where Dot keeps once he is ON a wait place (the lead 12-20, ENG-W4MID: beside him, never over his body): her middle `side` px from his
+ * middle on the piece's side (his drawn body reaches about 31 px from his middle, heroSprite.ts; her flying frame 40 at her scale 0.6,
+ * dotAtlasData.ts fly2 132 px; and a hair), at his shoulders, `up` px over his feet (he is drawn about 89 tall)
+ */
+export const DOT_BESIDE = { side: 72, up: 58 } as const;
+export const dotBeside = (x: number, feet: number, face: -1 | 1): { x: number; y: number } => ({ x: x + face * DOT_BESIDE.side, y: feet - DOT_BESIDE.up });
+/** where he is while he waits on a place: his middle and his feet (the engine's player x and y: heroPoint.ts) */
+export type HimAt = { readonly x: number; readonly feet: number };
+
+/** where Dot waits for him at a wait place (WAIT HELP): just over its glowing mark, low, so she and the mark read as one place and she is
+ *  clear of her card (with her out, the page puts the card in the band under the top HUD, over the middle: DotGuide.tsx planFor) */
+export const dotWaitAt = (x: number, feet: number, face: -1 | 1): { x: number; y: number } => ({ x: x + face * 22, y: feet - WAIT_CUE.over });
+
+/** where he keeps still to free a caught Dot (DotKnot.snag): beside her on his side of the knot, his feet under her middle's height
+ *  (besideDot: his middle within CAUGHT.beside of her). Its glowing mark is drawn here while she is caught (w4Play.ts drawKnot) */
+export function besidePlace(k: DotKnot): { x: number; feet: number } {
+  const d = caughtAt(k);
+  const face = k.x <= knotSpotX(k) ? -1 : 1;
+  return { x: d.x - face * 36, feet: d.y + 45 };
+}
+
+// ───────────────────────────── showing and saying where to wait ─────────────────────────────
+
+/**
+ * WAIT HELP (ENG-WAITHELP; the lead's rule 12-20: every place he must wait or stand still is SHOWN, and if he waits still in the wrong
+ * place, Dot says where). The tear's cue (w4Net.ts SLIT_CUE, ENG-SLITCUE) as one piece for every World 4 wait place (w4Play.ts):
+ * near a piece but keeping still off its place for `stuck` s, Dot goes to the place and waits there (`out`: until he leaves the piece or it
+ * is done), the view eases over in `frame` s (w4Play.ts look), and she says the row's line (WAIT_LINE) ONCE a stage (the page says the same
+ * words once a stage, dotSay.ts REPEAT.plain), through W4Host.say as the tear's line goes; the card comes down the moment the piece is done
+ * (W4Host.unsay). `far`: how near (px) to a ground knot's or a frond's spot counts as near it (as SLIT_CUE.far). `over`: how high over
+ * the place's ground Dot waits (dotWaitAt). `lift`: how far over the place's ground the view's middle goes as it eases over (w4Play.ts
+ * look): the place below the screen's middle, clear of her card in the top band, held sideways too
+ */
+export const WAIT_CUE = { stuck: 2, far: 200, frame: 1, over: 52, lift: 130 } as const;
+
+/** the wait places: a knot on a net's mesh (timed or not), a caught Dot on her net, a knot over the ground, a frond's spot */
+export type WaitKind = 'netKnot' | 'tangle' | 'groundKnot' | 'frond';
+/** each one's row in dotLinesData.ts (a change of words is a text edit in that one row) */
+export const WAIT_LINE_ID: Readonly<Record<WaitKind, string>> = { netKnot: 'w4.wait.netKnot', tangle: 'w4.wait.tangle', groundKnot: 'w4.wait.groundKnot', frond: 'w4.wait.frond' };
+export const WAIT_LINE: Readonly<Record<WaitKind, string>> = Object.fromEntries(
+  (Object.keys(WAIT_LINE_ID) as WaitKind[]).map((k) => [k, DOT_LINES.find((q) => q[0] === WAIT_LINE_ID[k])?.[5] ?? '']),
+) as Record<WaitKind, string>;
+
+export interface WaitCue {
+  /** which wait it is for (null: none now; a change starts the cue again) */
+  kind: WaitKind | null;
+  /** seconds he has kept still off the place */
+  t: number;
+  /** the clock when she said where at this piece (-Infinity: not here) */
+  at: number;
+  /** Dot is out at the place, waiting for him */
+  out: boolean;
+}
+export const newWaitCue = (kind: WaitKind | null = null): WaitCue => ({ kind, t: 0, at: -Infinity, out: false });
+
+/**
+ * one frame: `near` = he is at the piece (on a net knot's net, on a caught Dot's net, on a ground knot's or a frond's ground nearby: its
+ * place included); `stuck` = near, keeping still, off its place. `heard`: the row's line was said already this stage (at any piece).
+ * `say`: she says it now. She goes out to the place once he has kept still off it `stuck` s, and stays while he is near
+ */
+export function stepWaitCue(c: WaitCue, near: boolean, stuck: boolean, dt: number, clock: number, heard: boolean): WaitCue & { say: boolean } {
+  const t = near && stuck ? c.t + dt : 0;
+  const out = near && (c.out || t >= WAIT_CUE.stuck);
+  const say = t >= WAIT_CUE.stuck && c.at === -Infinity && !heard;
+  return { kind: c.kind, t, at: say ? clock : c.at, out, say };
+}
+
+/** is he near a spot on the ground (his feet on its ground, his middle within WAIT_CUE.far of it)? `gap`: the side its gap is on (a
+ *  frond's spot: the way it unrolls, +1 right, -1 left), where he is never near it: only on the spot and back from it */
+export function nearSpot(s: { x0: number; x1: number }, ground: number, px: number, feetY: number, gap?: 1 | -1): boolean {
+  if (Math.abs(feetY - ground) > DOT_HELP.reach) return false;
+  const lo = gap === -1 ? s.x0 : s.x0 - WAIT_CUE.far;
+  const hi = gap === 1 ? s.x1 : s.x1 + WAIT_CUE.far;
+  return px >= lo && px <= hi;
+}
+
+/** which wait a knot is in now (null: none): tied on a net's mesh, or tied over the ground; a caught Dot (DotKnot.snag) waits for him
+ *  beside her. A far knot (DotKnot.from: only a slit frees it) has the tear's own cue (w4Net.ts SLIT_CUE) */
+export function knotWaitKind(k: Pick<DotKnot, 'mesh' | 'from'> & Partial<DotKnot>, phase: KnotPhase): WaitKind | null {
+  if (k.from) return null;
+  if (phase === 'tied') return k.mesh ? 'netKnot' : 'groundKnot';
+  if (phase === 'caught') return 'tangle';
+  return null;
+}
+
 /** is he standing in the knot's spot? */
 export const underKnot = (k: DotKnot, px: number, feetY: number): boolean =>
   px >= k.x0 && px <= k.x1 && Math.abs(feetY - k.ground) <= DOT_HELP.reach;
 
 /** the middle of a knot's spot, where its glowing mark is painted on the ground */
 export const knotSpotX = (k: DotKnot): number => (k.x0 + k.x1) / 2;
+
+/**
+ * a wait place's glowing mark (w4Play.ts drawSpotMark; ENG-W4MID, the lead 12-20: the mark tells the truth). Its rim is drawn at the
+ * place's own ends, so his middle (the engine's player x: heroSprite.ts draws him round it) inside the rim is on the place and outside
+ * it is not; the soft glow reaches `past` beyond the rim, and at least `least` from the middle. A rim drawn wider than its place (it was
+ * 10 px past each end) showed him standing on the mark while the place did not count him (castBots' child on 4-3's fronds)
+ */
+export const SPOT_MARK = { past: 16, least: 34 } as const;
+/** the mark's soft glow, for a rim of half-width `rim` (px) */
+export const spotGlow = (rim: number): number => Math.max(SPOT_MARK.least, rim + SPOT_MARK.past);
 
 /** how long the mark under a freed knot takes to fade away (s) */
 export const KNOT_MARK_FADE = 0.5;
@@ -196,21 +295,30 @@ export function knotMark(st: KnotState, sinceFree: number): number {
 
 /**
  * where Dot is while she helps (null when she is not out): hovering by his head as he waits on the spot, then flying up in an arc to
- * the knot, then pecking at it from beside it. `face` is the way she looks (toward the knot).
+ * the knot, then pecking at it from beside it. `face` is the way she looks (toward the knot). `waiting`: he has kept still near it but off
+ * its spot (WAIT HELP), so she hovers at the spot for him before he asks
  */
-export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = DOT_HELP): { x: number; y: number; face: -1 | 1; pecking: boolean; caught?: true; startled?: true } | null {
+export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = DOT_HELP, waiting = false, him?: HimAt): { x: number; y: number; face: -1 | 1; pecking: boolean; caught?: true; startled?: true } | null {
   const sx = knotSpotX(k);
   const face: -1 | 1 = k.x <= sx ? -1 : 1;
   // beside the knot, on his side of it
   const px = k.x - face * 26;
   const py = k.y + 4;
-  const hx = k.from ? k.from.x : sx + face * 22;
-  const hy = k.from ? k.from.y : k.ground - 92;
+  // (`him`: he is on the spot (w4Play.ts knotHim): she keeps beside him at his shoulders, never over him, on his side AWAY from the knot:
+  //  4-5's timed knot drops its rocks between him and the knot, across her trip, so the knot's side is in their lane (netTimeRow.test.ts);
+  //  ENG-W4MID. Else by the spot's head)
+  const a = him && !k.from ? dotBeside(him.x, him.feet, (-face) as -1 | 1) : dotAskAt(sx, k.ground, face);
+  const hx = k.from ? k.from.x : a.x;
+  const hy = k.from ? k.from.y : a.y;
   if (st.phase === 'tied') {
-    if (st.t <= 0) return null;
-    // she comes out and hovers by his head while he keeps still
+    // (`waiting`: he kept still off the spot, so she waits for him at it, just over its mark (WAIT HELP); as he asks she rises from there)
+    const w = dotWaitAt(sx, k.ground, face);
+    const wx = waiting && !k.from ? w.x : hx;
+    const wy = waiting && !k.from ? w.y : hy + 14;
+    if (st.t <= 0) return waiting ? { x: wx, y: wy + Math.sin(t * 6) * 3, face, pecking: false } : null;
+    // she comes out and hovers beside him while he keeps still (from her wait over the mark, if she was there)
     const u = Math.min(1, st.t / T.ask);
-    return { x: hx, y: hy + 14 * (1 - u) + Math.sin(t * 6) * 3, face, pecking: false };
+    return { x: wx + (hx - wx) * u, y: wy + (hy - wy) * u + Math.sin(t * 6) * 3, face, pecking: false };
   }
   if (st.phase === 'flying') {
     const u = Math.min(1, st.t / T.fly);

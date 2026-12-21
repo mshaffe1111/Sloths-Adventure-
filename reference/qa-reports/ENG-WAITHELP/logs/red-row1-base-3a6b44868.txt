@@ -1,0 +1,268 @@
+TAP version 13
+# \# row 1, a knot on a net (4-51), normal: engine said it at [] s; on the card at [] s; Dot out at -1 s
+# \# row 1, a knot on a net (4-51), easy: engine said it at [] s; on the card at [] s; Dot out at -1 s
+# \# row 1, a timed knot on a net (4-53), normal: engine said it at [] s; on the card at [] s; Dot out at -1 s
+# \# row 1, a timed knot on a net (4-53), easy: engine said it at [] s; on the card at [] s; Dot out at -1 s
+# Subtest: row 1, a knot on a net (4-51), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+not ok 1 - row 1, a knot on a net (4-51), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 47.542531
+  type: 'test'
+  location: '/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:115:5'
+  failureType: 'testCodeFailure'
+  error: 'Dot never said where (said: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:129:16)
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:77:14)
+    withFixtureConfig (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:50:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:116:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: row 1, a knot on a net (4-51), normal: in the place it is never said, and the piece works
+ok 2 - row 1, a knot on a net (4-51), normal: in the place it is never said, and the piece works
+  ---
+  duration_ms: 9.43643
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), normal: the card comes down the moment the piece is done
+not ok 3 - row 1, a knot on a net (4-51), normal: the card comes down the moment the piece is done
+  ---
+  duration_ms: 9.028313
+  type: 'test'
+  location: '/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:154:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the line is on the card (shown: [])
+    + actual - expected
+    
+    + null
+    - 'Not there! Hang still on the glowing spot.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Not there! Hang still on the glowing spot.'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:158:16)
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:77:14)
+    withFixtureConfig (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:50:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:155:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+not ok 4 - row 1, a knot on a net (4-51), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 10.720849
+  type: 'test'
+  location: '/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:115:5'
+  failureType: 'testCodeFailure'
+  error: 'Dot never said where (said: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:129:16)
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:77:14)
+    withFixtureConfig (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:50:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:116:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: in the place it is never said, and the piece works
+ok 5 - row 1, a knot on a net (4-51), easy: in the place it is never said, and the piece works
+  ---
+  duration_ms: 6.159258
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: the card comes down the moment the piece is done
+not ok 6 - row 1, a knot on a net (4-51), easy: the card comes down the moment the piece is done
+  ---
+  duration_ms: 6.404365
+  type: 'test'
+  location: '/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:154:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the line is on the card (shown: [])
+    + actual - expected
+    
+    + null
+    - 'Not there! Hang still on the glowing spot.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Not there! Hang still on the glowing spot.'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:158:16)
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:77:14)
+    withFixtureConfig (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:50:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:155:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+not ok 7 - row 1, a timed knot on a net (4-53), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 19.913056
+  type: 'test'
+  location: '/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:115:5'
+  failureType: 'testCodeFailure'
+  error: 'Dot never said where (said: ["Gusts blow on a beat. Watch the leaves.","Hear the chimes? The wind is coming, and they swing the way it blows"])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:129:16)
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:77:14)
+    withFixtureConfig (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:50:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:116:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: in the place it is never said, and the piece works
+ok 8 - row 1, a timed knot on a net (4-53), normal: in the place it is never said, and the piece works
+  ---
+  duration_ms: 8.774981
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: the card comes down the moment the piece is done
+not ok 9 - row 1, a timed knot on a net (4-53), normal: the card comes down the moment the piece is done
+  ---
+  duration_ms: 10.532187
+  type: 'test'
+  location: '/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:154:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the line is on the card (shown: [{"text":"Gusts blow on a beat. Watch the leaves.","t":2.5}])
+    + actual - expected
+    
+    + 'Gusts blow on a beat. Watch the leaves.'
+    - 'Not there! Hang still on the glowing spot.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Not there! Hang still on the glowing spot.'
+  actual: 'Gusts blow on a beat. Watch the leaves.'
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:158:16)
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:77:14)
+    withFixtureConfig (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:50:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:155:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+not ok 10 - row 1, a timed knot on a net (4-53), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 15.982572
+  type: 'test'
+  location: '/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:115:5'
+  failureType: 'testCodeFailure'
+  error: 'Dot never said where (said: ["Gusts blow on a beat. Watch the leaves.","Hear the chimes? The wind is coming, and they swing the way it blows"])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:129:16)
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:77:14)
+    withFixtureConfig (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:50:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:116:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: in the place it is never said, and the piece works
+ok 11 - row 1, a timed knot on a net (4-53), easy: in the place it is never said, and the piece works
+  ---
+  duration_ms: 6.012482
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: the card comes down the moment the piece is done
+not ok 12 - row 1, a timed knot on a net (4-53), easy: the card comes down the moment the piece is done
+  ---
+  duration_ms: 6.966594
+  type: 'test'
+  location: '/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:154:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the line is on the card (shown: [{"text":"Gusts blow on a beat. Watch the leaves.","t":2.5}])
+    + actual - expected
+    
+    + 'Gusts blow on a beat. Watch the leaves.'
+    - 'Not there! Hang still on the glowing spot.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Not there! Hang still on the glowing spot.'
+  actual: 'Gusts blow on a beat. Watch the leaves.'
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:158:16)
+    <anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:77:14)
+    withFixtureConfig (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:50:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/855536381653/scratchpad/base/src/game/waitHelp.test.ts:155:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: the lines as the page builds them: Dot's, on Tips and on Help
+ok 13 - the lines as the page builds them: Dot's, on Tips and on Help
+  ---
+  duration_ms: 0.501825
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 5
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4485.186243
+EXIT 1
