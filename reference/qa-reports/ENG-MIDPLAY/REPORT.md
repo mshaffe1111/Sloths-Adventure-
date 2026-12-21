@@ -1,6 +1,6 @@
 # ENG-MIDPLAY: the readers of Pokey's middle that decide play (REPORT)
 
-**STATE (8:51 PM ET): items 1-6 done, every bar item run but (a), which covers 13 of the 88 touched stages (plus item 6's 4-5 and 4-9).**
+**STATE (8:55 PM ET): items 1-6 done, every bar item run but (a), which covers 14 of the 88 touched stages (plus item 6's 4-5 and 4-9).**
 Base 2b2428a60 (t-eng-w4mid; code 2ea813937), branch t-eng-midplay, code head **decb7bceb** (later commits: report and logs only).
 The lead's rulings: 8-2 ACCEPTED (7:19 PM); items 5 and 6 ACCEPTED (7:41 PM); 8-6 RULED A (7:52 PM); 8-9 adult Easy, the same reader, read as covered by A (sent 8:02 PM, no reply yet).
 
@@ -111,10 +111,11 @@ The heart-fall list is the brief's (layout 1 lacks 8-9's).
 | 1-9 | 71d05dbba | EXIT 0/0 | 2 moved: child E, kid N | child E better (hits 88 -> 87); kid N the same 258 hits (boa 209 -> 210, eagle 51 -> 50); not traced (not worse) |
 | 2-3 | 71d05dbba | EXIT 0/0 | identical, all 9 lines |  |
 | 2-5 | 71d05dbba | EXIT 0/0 | identical, all 9 lines |  |
+| 2-9 | 71d05dbba | EXIT 0/0 | same counts, all 9 lines (order of a list only: child E, middle E) |  |
 | 4-5 | decb7bceb | EXIT 0/0 | identical, all 9 lines |  |
 | 4-9 | decb7bceb | EXIT 0/0 | identical, all 9 lines | every bot 0/40 on base too (shrine only after rescues): INHERITED |
 
-NOT RUN by this lane (75): 2-9 3-1 5-9 6-4 6-5 6-6 6-9 7-1 7-3 7-5 7-7 7-9 8-3 8-5 8-8 1-4 1-10 2-1 2-2 2-4 2-6 2-7 2-8 2-10 3-2 3-5 3-7 3-9 3-10 4-1 4-2 4-6 4-10 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-10 6-1 6-2 6-3 6-7 6-8 6-10 7-2 7-6 7-8 7-10 8-1 8-7 8-10 9-1 9-2 9-3 9-4 9-5 9-6 9-7 9-8 9-9 9-10 10-1 10-2 10-3 10-4 10-5 10-6 10-7 10-8 10-9 10-10
+NOT RUN by this lane (74): 3-1 5-9 6-4 6-5 6-6 6-9 7-1 7-3 7-5 7-7 7-9 8-3 8-5 8-8 1-4 1-10 2-1 2-2 2-4 2-6 2-7 2-8 2-10 3-2 3-5 3-7 3-9 3-10 4-1 4-2 4-6 4-10 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-10 6-1 6-2 6-3 6-7 6-8 6-10 7-2 7-6 7-8 7-10 8-1 8-7 8-10 9-1 9-2 9-3 9-4 9-5 9-6 9-7 9-8 9-9 9-10 10-1 10-2 10-3 10-4 10-5 10-6 10-7 10-8 10-9 10-10
 
 ## Moved stages, traced (bar a; the lead's rulings)
 Every moved run was replayed on 71d05dbba with ONE reader at a time switched back to base's read (a scratch tree, nothing committed;
@@ -173,4 +174,4 @@ jaguar) now clear, 185-189 px behind now at hand. Better on 8-9: adult Normal (h
   Run at most two castBots trees at once and pause (SIGSTOP the loop, not the run) for drawcheck.
 
 ## Hours and cost
-6:59 PM ET (start message) to 8:51 PM ET, about 1.9 h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).
+6:59 PM ET (start message) to 8:55 PM ET, about 1.9 h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).

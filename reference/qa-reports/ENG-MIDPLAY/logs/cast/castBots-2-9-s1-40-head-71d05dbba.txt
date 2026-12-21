@@ -1,0 +1,18 @@
+castBots 2-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 23/40; under the floor 0; time median 214.1 s (min 196.9); hits 2 lives 11 (water 11, foe:turtle 2); cleared kick 279; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 41
+        fail 10: shrine rescued x1  (seeds 3,5,17,23,35,2,20,24,30,38)
+        fail 4: shrine rescued x2  (seeds 1,9,29,14)
+        fail 3: shrine rescued x3  (seeds 4,18,32)
+        rescued at: x 11789 (a turtle near) 1; x 11886 (a turtle near) 1; x 22794 (a turtle near) 1; x 21072 (a turtle near) 1; x 22402 (a turtle near) 1; x 23064 (a turtle near) 1; x 21840 (a turtle near) 1; x 21073 (a turtle near) 1; x 21479 (a turtle near) 1; x 22806 (a turtle near) 1; x 11616 (a turtle near) 1; x 22381 (a turtle near) 1; x 11610 (a turtle near) 1; x 12994 (a turtle near) 1; x 21681 (a turtle near) 1; x 11754 (a turtle near) 1; x 12394 (a turtle near) 1; x 11701 (a turtle near) 1; x 22411 (a turtle near) 1; x 23136 (a turtle near) 1; x 21137 (a turtle near) 1; x 13007 (a turtle near) 1; x 22529 (a turtle near) 1; x 21292 (a turtle near) 1; x 22056 (a turtle near) 1; x 22661 (a turtle near) 1; x 13095 (a turtle near) 1
+kid    easy   PASS 24/40; under the floor 0; time median 246 s (min 220); hits 4 lives 2 (foe:turtle 4, water 2); cleared kick 279; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 41
+        fail 12: shrine rescued x1  (seeds 1,17,19,31,35,39,10,12,20,22,32,36)
+        fail 4: shrine rescued x2  (seeds 5,21,25,8)
+        rescued at: x 12888 (a turtle near) 1; x 12979 (a turtle near) 1; x 13169 (a turtle near) 1; x 12879 (a turtle near) 1; x 21823 (a turtle near) 1; x 12135 (a turtle near) 1; x 22517 (a turtle near) 1; x 22621 (a turtle near) 1; x 24029 (a turtle near) 1; x 21845 (a turtle near) 1; x 22672 (a turtle near) 1; x 21934 (a turtle near) 1; x 12061 (a turtle near) 1; x 22622 (a turtle near) 1; x 23379 (a turtle near) 1; x 21803 (a turtle near) 1; x 22733 (a turtle near) 1; x 12778 (a turtle near) 1; x 13665 (a turtle near) 1; x 22199 (a turtle near) 1
+adult  normal PASS 40/40; under the floor 0; time median 170.4 s (min 164.6); hits 0 lives 0 (none); cleared kick 280; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 40
+adult  easy   PASS 40/40; under the floor 0; time median 182.9 s (min 176.3); hits 0 lives 0 (none); cleared kick 280; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 40
+child  normal PASS 40/40; under the floor 0; time median 364.1 s (min 330.9); hits 3 lives 12 (water 12, other 2, foe:turtle 1); cleared kick 280; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 40
+child  easy   PASS 40/40; under the floor 0; time median 295.3 s (min 259.7); hits 14 lives 23 (water 23, other 10, foe:turtle 4); cleared kick 280; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 40
+middle normal PASS 40/40; under the floor 0; time median 202.3 s (min 189.1); hits 1 lives 4 (water 4, foe:turtle 1); cleared kick 280; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 40
+middle easy   PASS 40/40; under the floor 0; time median 204.8 s (min 188); hits 5 lives 3 (other 4, water 3, foe:turtle 1); cleared kick 280; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 40
+expert normal PASS 40/40; under the floor 0; time median 184.5 s (min 171.3); hits 2 lives 1 (water 1, foe:turtle 2); cleared kick 280; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 40
+EXIT 0 (326 s, tree 71d05dbba)
