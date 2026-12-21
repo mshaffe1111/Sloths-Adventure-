@@ -637,8 +637,9 @@ export class W5Play {
       if (!vis(o.x, 120)) return;
       const u = this.shySt[i].open, flip = i % 2 === 1;
       const tall = (n: 'orchidOpen' | 'orchidClosed') => (SHY.h * W5_FRAMES[n].w) / W5_FRAMES[n].h;
+      // (the closed bloom whole underneath, the open one fading over it: never see-through mid-way)
+      if (u < 1) drawW5(ctx, 'orchidClosed', o.x, o.y + 4, tall('orchidClosed'), { flip });
       if (u > 0) drawW5(ctx, 'orchidOpen', o.x, o.y + 4, tall('orchidOpen'), { flip, ...(u < 1 ? { alpha: u } : {}) });
-      if (u < 1) drawW5(ctx, 'orchidClosed', o.x, o.y + 4, tall('orchidClosed'), { flip, ...(u > 0 ? { alpha: 1 - u } : {}) });
     });
   }
 
