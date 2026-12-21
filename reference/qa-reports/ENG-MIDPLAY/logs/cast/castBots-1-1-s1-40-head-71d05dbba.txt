@@ -1,0 +1,21 @@
+castBots 1-1, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 28/40; under the floor 0; time median 155.4 s (min 144.6); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 11: shrine rescued x1  (seeds 1,7,11,19,21,23,37,18,22,28,32)
+        fail 1: shrine rescued x2  (seeds 24)
+        rescued at: x 6498 (the same death 3 times) 1; x 5970 (the same death 3 times) 1; x 12522 (the way on is 96 px up) 1; x 6426 (the same death 3 times) 1; x 7629 (the same death 3 times) 1; x 6082 (the same death 3 times) 1; x 12923 (the way on is 97 px up) 1; x 10980 (the way on is 98 px up) 1; x 31449 (set down here 3 times) 1; x 6321 (the same death 3 times) 1; x 11512 (the way on is 97 px up) 1; x 9961 (the way on is 99 px up) 1; x 10418 (the way on is 96 px up) 1
+kid    easy   PASS 33/40; under the floor 0; time median 152.3 s (min 142.6); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x1  (seeds 11,37,18,24,28,30,32)
+        rescued at: x 13238 (the way on is 96 px up) 1; x 13657 (the way on is 97 px up) 1; x 11510 (the way on is 98 px up) 1; x 12135 (the way on is 97 px up) 1; x 10568 (the way on is 99 px up) 1; x 19465 (the way on is 116 px up) 1; x 10848 (the way on is 96 px up) 1
+adult  normal PASS 33/40; under the floor 0; time median 148.2 s (min 138.6); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x1  (seeds 11,37,18,24,26,28,32)
+        rescued at: x 12512 (the way on is 96 px up) 1; x 12924 (the way on is 97 px up) 1; x 10980 (the way on is 98 px up) 1; x 11520 (the way on is 97 px up) 1; x 6438 (the same death 3 times) 1; x 9971 (the way on is 99 px up) 1; x 10412 (the way on is 96 px up) 1
+adult  easy   PASS 33/40; under the floor 0; time median 147.5 s (min 136.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x1  (seeds 11,37,18,24,28,30,32)
+        rescued at: x 13242 (the way on is 96 px up) 1; x 13665 (the way on is 97 px up) 1; x 11514 (the way on is 98 px up) 1; x 12143 (the way on is 97 px up) 1; x 10569 (the way on is 99 px up) 1; x 19459 (the way on is 116 px up) 1; x 10849 (the way on is 96 px up) 1
+child  normal PASS 38/40; under the floor 0; time median 409.8 s (min 373.7); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 1,33)
+        rescued at: x 6498 (set down here 8 times) 1; x 6375 (the same death 8 times) 1
+child  easy   PASS 40/40; under the floor 0; time median 294 s (min 266.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 202.9 s (min 188.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 194.6 s (min 177.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 171.6 s (min 161.6); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0

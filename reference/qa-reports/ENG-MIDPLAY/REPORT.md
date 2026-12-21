@@ -51,7 +51,20 @@ On the page, 1-8's chase with a REAL run (the right key held, vx 268 at the shot
   never saw a steady run. Kept and named, not used.
 
 ## Proof (CHECKED by ENG-MIDPLAY; logs on this branch, `reference/qa-reports/ENG-MIDPLAY/logs/`)
-(filled at the end)
+| Bar | Counts line | Log |
+|---|---|---|
+| toys, items 1-4 (`src/game/midPlay.test.ts`: kick reach, heart-fall gap, tip band, Dot's behind and danger; each just inside / just outside its reach, both sides of him, real engine) | base 2b2428a60 `# pass 0 # fail 5` EXIT 1; head `# pass 5 # fail 0` | toys-red-base-2b2428a60.txt, toys-head-wip.txt |
+| toys, item 6 (8 new: waitHelp.test.ts rows 1, 1-timed, 3 x both settings; slitCue.test.ts x both settings) | base `# pass 2 # fail 8` (the 2 are the slit's existing far-knot tests the name filter also caught); head waitHelp `# pass 39 # fail 0`, slitCue `# pass 13 # fail 0` | waitcards-red-base-2b2428a60.txt, waitHelp-head-wip.txt, slitCue-head-wip.txt |
+| item 5: chaseCamera.test.ts (1 s check unchanged; new body guard) + heroMidRead.test.ts (known list now empty) | head `# pass 7 # fail 0`; base `# pass 6 # fail 1` (heroMidRead names the 4 lines) | chase-head-lead.txt, chase-base-2b2428a60.txt |
+| (b) 1-1 calibration, `tierBots.ts --stage 1-1 --tiers child,middle,expert --seeds 1-40 --setting both --calibrate` (BOTS.md's command) on decb7bceb | **byte-identical** to the committed calibration-main.jsonl (`cmp`): 0 of 200 runs moved, every check and pieceSeconds the same; nothing to recommit; firstRun11's pick cannot move | calibration-head-decb7bceb.jsonl, calcmp-committed-vs-head-decb7bceb.txt |
+| (b) tierBots.test.ts whole on decb7bceb | `# pass 9 # fail 0` EXIT 0 | tierBots-test-head-decb7bceb.txt |
+| (c) lock vs 2ea813937 (base 2b2428a60 has identical src and tools), `lockall.ts --layouts 16`, recorded on base, `--check` on decb7bceb | `lock: 102/102 stages unchanged`, EXIT 0 (3264 builds; the "gen2 gained verdicts and drops (not hashed)" line is the known one) | lockall-out-base-2b2428a60.txt, lockall-check-head-decb7bceb-vs-base-2b2428a60.txt |
+| (c) generalitycheck on decb7bceb | `26 literals, 26 known` PASS EXIT 0 | generality-head-decb7bceb.txt |
+| (c) tsc on decb7bceb | EXIT 0 | tsc-item5.txt |
+| (d) every test file importing a changed file (engine, dotBehind, dotGuideWatch, w4Kit, w4Play, protoStage, heroPoint), plus chaseCamera, slitCue*, waitHelp*, midPlay, heroMidRead; one process each, on decb7bceb | PENDING | touched-tests-head-decb7bceb.txt |
+| (e) drawcheck 1-8 and 4-3 alone, both shapes | PENDING | drawcheck-1-8-4-3-head-decb7bceb.txt |
+| (a) castBots seeds 1-40 both settings, base 2b2428a60 vs head | see the table below | cast/ |
+
 
 ## Moved stages, traced (bar a; the lead's rulings)
 Every moved run was replayed on 71d05dbba with ONE reader at a time switched back to base's read (a scratch tree, nothing committed;
