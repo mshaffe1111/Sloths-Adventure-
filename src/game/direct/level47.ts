@@ -403,9 +403,10 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       floors: [ground(m.rocks3Flat[0], m.rocks3Flat[1], m.rocks3Flat[2]), ground(m.catchE[0], m.catchE[1], m.catchE[2]), ground(m.climbTop2[0], m.climbTop2[1], m.climbTop2[2])],
       climbs: [{ x: m.climbTop2[0] - 24, top: m.climbTop2[2], bottom: m.catchE[2] }],
       // (one halfway up the climb, at the vine's x: lip E throws him straight to the vine, over the catch, so a petal on the catch was
-      //  off his line, and one on the climb's top was jumped over (DIRECT-47C's page trace and bots))
+      //  off his line, and one on the climb's top was jumped over (DIRECT-47C's page trace and bots); at y 5,910, ~165 px over where
+      //  he grabs the vine, in clear view at the grab in both shapes (higher, it showed under the HUD sideways: the lead, 12-21)
       // (and one at the head of its first slope: the pipe's lip throws him over its flat on Normal, so a petal on the flat was off his line)
-      petals: [...along(ra, c.x + 200, c.x + 200, 1), ...along(ra, c.x + 400, c.x + 900, 2), ...along(r, m.rocks3Flat[1] + 300, m.rocks3Flat[1] + 700, 2), { x: m.climbTop2[0] - 24, floor: Math.round((m.catchE[2] + m.climbTop2[2]) / 2) + 34, n: 1 }],
+      petals: [...along(ra, c.x + 200, c.x + 200, 1), ...along(ra, c.x + 400, c.x + 900, 2), ...along(r, m.rocks3Flat[1] + 300, m.rocks3Flat[1] + 700, 2), { x: m.climbTop2[0] - 24, floor: m.catchE[2] - 750 + 34, n: 1 }],
       flags: [flA, fl, flT], hearts: hearts([flA, fl, flT]),
     });
     c = pt(m.climbTop2[1], m.climbTop2[2]);
