@@ -1,8 +1,14 @@
 # REL-49: the 0.10.17 candidate (4-7 "Off the Edge" + ENG-47FIX + World 4's wait help)
 
-**STATE (2:52 PM ET 12-21, from `date`): phase 1 done, one RED found and sent to the lead (zones.test, 4-7 lays no zone; the line's
-own red, also on edbc43824); phase 2 mostly done; NOT frozen.** The exact next step: the lead's ruling on zones.test (my 2:48 PM
-message), then the 4-7 page traces' result, the whole unit suite, then the freeze on the lead's go.
+**STATE (3:25 PM ET 12-21, from `date`): NOT frozen. Phase 1 and phase 2 run; two open items, each with the lead:**
+1. **zones.test (RED, Matt's question):** the lead's Part 1 is in (`0b87cf8f7` the test made exact: a direct level's spray lifts are
+   its world's wind, counted from the built stage; `86afcd6a7` an absent zone list read as empty). 4-7 now fails ONLY on the count
+   line: "4-7 is missing its zones (0 zones and 2 pieces laid, 3 asked)": EXPECTED, left red until Matt answers (the lead's Part 2:
+   a third wind piece in 4-7, or hand-made levels asked for one of their world's thing). The freeze waits on it.
+2. **way.4-7 shown twice in the adult page traces** (half-read, cut by the climb tip, back once whole): bisected to ENG-DRAW59 (no
+   card code in it; the mechanism not proven); the lead's ruling asked (3:23 PM).
+**The exact next step:** the whole unit suite (running, 3 shards on `86afcd6a7`), then the lead's word on item 2 and Matt's on item 1;
+then the freeze (no skip word anywhere in its message), its CI run, the full set, the test page (not published).
 
 Brief: `reference/handoffs/briefs-1221/rel-49.txt` at `1d182c593` (origin/claude/practical-hopper-ddpvwh). Start 2:16 PM ET (`date`).
 Base: main `c5c433d56` (0.10.16, PR #93, live). The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new since 2:02 PM).
@@ -51,6 +57,38 @@ runs for it). tsc EXIT 0 after each; registrycheck PASS after each (16 hand-made
 | quick gates on `f7452080c` (then the stamp fix) | knowncheck PASS (artUse.allow 1 fewer), generality 26/26 PASS, roadmapcheck PASS, artcheck PASS, coveragecheck PASS; timecheck FAIL 16 (squash stamps) then PASS (6 commits, 99 stamps) | PASS |
 | words (whatsNew.test, playerText.test, the ten stageClue readers, directLevel47) | 4/4, 82/82, every file fail 0 | PASS |
 | soilseam.cjs | run by no workflow, package script, test or tool (two comments in groundPaint.ts name it); its line not moved | not in the set |
+
+## zones.test (the lead's rulings after my 2:48 PM message)
+- The red: zones.test.ts test 7, '4-7: its layout declares no zone'. The new 4-7 ('sprint', World 4) lays no zone row; 0.10.16's old
+  4-7 built 3 wind zones; zones.test (unchanged by this release) holds a direct level to its own data. The SAME red on DIRECT-47B's
+  level head `edbc43824`: the line's, not the merge's.
+- **The gap that let it through:** the 4-7 line ran only the test files naming 4-7, and zones.test walks every level without naming
+  one, so a whole-world rule test never ran on the new level before the release.
+- Part 1 (the lead, done): `0b87cf8f7` DIRECT_PIECE_ROWS { sprays: 'wind' } (direct/lay.ts:1136 "a spray is World 4's warm air");
+  `declared` reads both maps; the count floor = zones + the built stage's spray lifts; the listed-roll lines and the procedural branch
+  unchanged. `86afcd6a7` `(s.zones ?? [])` at the other-kinds and own-kind lines (found by proof 3: both threw TypeError for a level
+  with no zone list).
+- Proofs (logs/phase1/zones-proof-*.txt; the throwaways as .txt in zones-proof-throwaways/, never in src): (1) the head: 20/21, only
+  "4-7 is missing its zones (0 zones and 2 pieces laid, 3 asked)" (the same after the guard); (2) planted, 4-7's sprays rows removed in
+  memory: "4-7: its layout declares no zone"; (3) the count line logged not thrown: 21/21, "ZONES counts: 7 ...: 3-1 spore 3; 3-9 spore
+  2; 4-2 wind 8 + 4 pieces; 4-3 wind 2; 4-4 wind 4; 4-7 wind 0 + 2 pieces; 4-8 wind 6" (0.10.16's line: the same six with the same
+  numbers).
+- Part 2 waits for Matt (the lead asked him): the count, 2 wind pieces laid against 3 asked by slot 7's recipe.
+
+## The 4-7 page traces (logs/phase2/trace47/, traceAB/)
+ENG-47FIX's pagebot47.mjs and trace.py, a fresh save, lessons on, every waiting card tapped after 2 s, on `f7452080c`:
+| Run | End | Lines | Goal card | Clear card |
+|---|---|---|---|---|
+| adult N upright | SHRINE 146.0 s, 0 hits, 0 rescues, 0 page / 0 console errors | the four teach lines on time (lag 35-135 px); no climb-down line; way.4-7 at 74.5 s x29,509, cut by the climb tip 4.1 s later, back whole at 91.7 s x34,526 | 142.4 s, 3.3 s before the reach (145.73), whole at the shrine edge | TIME 2:26 = 145.73 s; the new clue |
+| adult N sideways | SHRINE 146.8 s, the same zeros | the same; way.4-7 at 75.4 s x29,509 then whole at 92.5 s x34,526 | 3.1 s before the reach (146.67) | TIME 2:27 = 146.67 s |
+| kid E sideways | SHRINE 164.2 s, the same zeros | way.4-7 half-read at its spot (70.2 s x24,814, cut by the warm-air teach), then once whole (89.4 s x31,576): ENG-47FIX's accepted 4:23 shape; BAR PASS | 3.0 s before the reach (163.77) | TIME 2:44 = 163.77 s |
+- Stills looked at (upright sheet): Dot's cards in the top band clear of him; the rest-pool panel; the goal card whole at the shrine
+  edge beside "Touch the door!"; the clear card with "Meeca's trail: A Green Belly".
+- **The way.4-7 bisect** (adult N upright, quiet machine, one run at a time): 4dc420844 ONCE; M2 `532d984ab` ONCE; M2 + ENG-WAITHELP
+  (scratch `34e9e18d7`, never pushed) ONCE; M2 + ENG-WAITHELP + ENG-W4MID (scratch `ab3404595`) ONCE; the union (+ ENG-DRAW59) TWICE
+  (3 of 3 adult runs). ENG-DRAW59 changes only drawing (gradCache.ts, flora.ts, envPlants.ts, artKit.ts, w5Look.ts, limits.json's 4
+  scenes). DotGuide.tsx times cards on the wall clock (8 uses of performance.now / Date.now); the measured pacing (polls per 10 game-s)
+  is the same in every run, so the mechanism is NOT proven. Sent to the lead 3:23 PM.
 
 ## The words (the lead's ruling 2:33 PM)
 - 4-7's Stage Cleared clue (stageClue.ts:58), replaced with the lead's: 'A Green Belly' / "Moss stains all down your front. The
