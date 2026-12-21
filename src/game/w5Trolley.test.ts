@@ -333,3 +333,31 @@ test('5-83: sat facing away from its body, the pop sets him down on the bark, ne
   assert.ok(bad.inside, `planted: set down inside its body (x ${bad.x.toFixed(0)})`);
   setDifficulty('normal');
 });
+
+/** sat in a trolley's seat and wiggled free: is the wiggle card still up the frame he stands? `plant` drops the host's clearTipIf */
+function wiggleCardAfter(setting: 'normal' | 'easy', plant: boolean): { up: boolean; said: boolean } {
+  const sim = toy(setting);
+  const tr = w5Of(sim).trolleys![0];
+  sim.stand(tr.x0 - 40, tr.y);
+  for (let i = 0; i < 30 * 30 && plats(sim).find((q) => q.id === tr.seatId)!.broken; i++) sim.frame();
+  const seat = plats(sim).find((q) => q.id === tr.seatId)!;
+  if (plant) {
+    const w = (sim.e as unknown as { w5: { step: (dt: number, h: Record<string, unknown>) => unknown } }).w5;
+    const step = w.step.bind(w);
+    w.step = (dt, h) => step(dt, { ...h, clearTipIf: undefined });
+  }
+  for (let k = 0; k < 40 && sim.p.x < seat.x + seat.width / 2; k++) sim.frame({ right: true });
+  for (let k = 0; k < 30 && !w5Run(sim).held; k++) sim.frame();
+  for (let k = 0; k < 30 * 4 && w5Run(sim).held; k++) sim.frame(setting === 'normal' ? (Math.floor(k / 4) % 2 ? { right: true } : { left: true }) : {});
+  const hint = () => (sim.e as unknown as { stageHint: { text: string } | null }).stageHint?.text;
+  return { up: hint() === W5_TEACH.sat, said: sim.said.some((l) => l.text === W5_TEACH.sat) };
+}
+
+for (const setting of ['normal', 'easy'] as const) {
+  test(`5-83 (${setting}): the wiggle card comes down the frame he stands free; planted (no clear): it outlives the sit (RED)`, () => {
+    const ok = wiggleCardAfter(setting, false);
+    assert.ok(ok.said, 'Dot said the wiggle line');
+    assert.equal(ok.up, false, 'down the frame he stands');
+    assert.equal(wiggleCardAfter(setting, true).up, true, 'planted: still up after he is free');
+  });
+}

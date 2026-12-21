@@ -893,8 +893,10 @@ export const SHY = {
   /** how long it takes to close, and to open again (s) */
   close: 0.5,
   open: 0.9,
-  /** its width by default (px; the live orchid's 124 is a ledge's: roadside blooms are smaller, about Pokey's height tall) */
-  w: 96,
+  /** its width by default (px): the bloom is drawn by HEIGHT (h), so this is its room on the road only */
+  w: 72,
+  /** drawn this tall (px), open or closed: under Pokey's 89, a roadside bloom beside him, never over him (the lead 12-21) */
+  h: 72,
 } as const;
 
 /** one frame of a shy orchid (pure): how open it is (1 open .. 0 closed) and whether it is closing for him; from his middle x */

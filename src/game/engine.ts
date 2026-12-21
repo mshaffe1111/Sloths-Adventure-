@@ -11610,7 +11610,7 @@ export class GameEngine {
     this.glide.on = true;
     this.glideOpen = 1;
     // (World 4's gust lane's look round him, from the edge to past the landing: drawn only, never a push)
-    const wind = { kind: 'wind', x0: 0, x1: a.land + 260, top: a.y - 200, bottom: a.floor - 40, baseY: a.floor - 60, dir: 1, period: 1e6, warn: 0.001, active: 1e6 - 0.002, force: a.vx, offset: -1 } as unknown as Zone;
+    const wind = { kind: 'wind', arrow: false, x0: 0, x1: a.land + 260, top: a.y - 200, bottom: a.floor - 40, baseY: a.floor - 60, dir: 1, period: 1e6, warn: 0.001, active: 1e6 - 0.002, force: a.vx, offset: -1 } as unknown as Zone;
     this.arriving = { vx: a.vx, land: a.land, floor: a.floor, wind };
   }
 
@@ -11682,6 +11682,9 @@ export class GameEngine {
         this.guide(text, seconds);
       },
       clearTip: () => this.clearGuide(),
+      clearTipIf: (text) => {
+        if (this.stageHint?.text === text) this.clearGuide();
+      },
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
       rescue: () => {

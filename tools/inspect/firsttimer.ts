@@ -386,6 +386,15 @@ export const SOFT_SKILL = { keepMoving: true, wiggle: true };
  * moving on it and wiggles him free if he sits.)
  */
 export const TROLLEY_SKILL = { wait: true };
+/**
+ * BLOOM_SKILL (ENG-W5B job 6; a bounce bloom over water: the engine's bouncy platform in a gap over the stage's water, lay.ts
+ * Beat.blooms; rowsRow.test.ts / bloomRow.test.ts plant it off -> RED), any stage's by its data: a bloom ahead in the gap at the end of his
+ * floor, nothing under it but water, the far bank beyond it: he runs to the lip and leaves it on a full hop aimed at the cap, steers onto
+ * its middle as he comes down, and once it has thrown him steers on for the far bank, holding the leaf open if he would fall short.
+ */
+export const BLOOM_SKILL = { cross: true };
+/** how far before the lip (px, his middle) he leaves it, and how near the cap's middle he steers (px) */
+const BLOOM_HOP = { lip: 14, aim: 8 } as const;
 /** how far short of a trolley's side a waiting bot stands (px): past its reach and its seat, with a step to spare */
 const TROLLEY_WAIT = 200;
 /**
@@ -8522,9 +8531,56 @@ export class FirstTimerRun {
     }
     return null;
   }
+  /** BLOOM_SKILL: the crossing under way (the bloom, the far bank, whether it has thrown him yet), or null */
+  private bloomRun: { b: Platform; far: Platform; bounced: boolean; lip: number } | null = null;
+  private bloomPad(): Pad | null {
+    if (!BLOOM_SKILL.cross) return null;
+    const p = this.sim.p;
+    const plats = this.sim.platforms;
+    const water = (this.sim.stage as { waterY?: number }).waterY;
+    if (water === undefined || p.climbing || p.hanging || p.isVineSwinging) { this.bloomRun = null; return null; }
+    const way = Math.sign(((this.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
+    if (!this.bloomRun) {
+      if (!p.grounded) return null;
+      // (his floor, its lip the way he goes, and a bloom in the gap past it with nothing under it but water, then the far bank)
+      const here = plats.find((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - p.y) < 3 && p.x >= q.x - 4 && p.x <= q.x + q.width + 4);
+      if (!here) return null;
+      const lip = way > 0 ? here.x + here.width : here.x;
+      if ((lip - p.x) * way < 0 || Math.abs(lip - p.x) > 420) return null;
+      const b = plats.find((q) => q.type === 'bouncy' && !q.broken && ((q.x + q.width / 2 - lip) * way) > 0 && Math.abs(q.x + q.width / 2 - lip) < 320 && q.y >= p.y - 60 && q.y < water
+        && !plats.some((u) => u !== q && u.type === 'solid' && !u.broken && u.y > q.y && u.y < water && u.x < q.x + q.width && u.x + u.width > q.x));
+      if (!b) return null;
+      const bx = b.x + b.width / 2;
+      const far = plats.filter((q) => q.type === 'solid' && !q.broken && q !== here && ((way > 0 ? q.x : q.x + q.width) - bx) * way > 0 && Math.abs(q.y - p.y) < 160)
+        .sort((u, v) => Math.abs((way > 0 ? u.x : u.x + u.width) - bx) - Math.abs((way > 0 ? v.x : v.x + v.width) - bx))[0];
+      if (!far) return null;
+      this.bloomRun = { b, far, bounced: false, lip };
+    }
+    const run = this.bloomRun;
+    const bx = run.b.x + run.b.width / 2;
+    const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
+    // (down on the far bank: done)
+    if (p.grounded && Math.abs(p.y - run.far.y) < 3 && p.x >= run.far.x && p.x <= run.far.x + run.far.width) { this.bloomRun = null; return null; }
+    if (p.grounded && Math.abs(p.y - run.b.y) > 3) {
+      // (on his own bank: to the lip at a run, and off it on a full hop)
+      if ((run.lip - p.x) * way > BLOOM_HOP.lip) return way > 0 ? { right: true } : { left: true };
+      return { ...(way > 0 ? { right: true } : { left: true }), jump: true, press: true };
+    }
+    if (!p.grounded && p.vy < -400 && Math.abs(p.x - bx) < run.b.width) run.bounced = true;
+    if (!run.bounced) {
+      // (on the way to the cap: the hop held while rising, then steered onto its middle)
+      return { ...toward(bx, BLOOM_HOP.aim), ...(p.vy < 0 ? { jump: true } : {}) };
+    }
+    // (thrown: on for the far bank, its near part, the leaf held open as he comes down so he carries)
+    const land = way > 0 ? run.far.x + 60 : run.far.x + run.far.width - 60;
+    return { ...toward(land, 10), ...(p.vy > 0 ? { jump: true } : {}) };
+  }
+
   private pad(): Pad {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
+    const bloom = this.bloomPad();
+    if (bloom) return this.thumbOn(bloom);
     const wait = this.trolleyPad();
     if (wait) return this.thumbOn(wait);
     const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)

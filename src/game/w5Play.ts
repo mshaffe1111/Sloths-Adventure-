@@ -14,7 +14,7 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { WALL_H } from './physics.ts';
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -57,6 +57,8 @@ export interface W5Host {
   tip(key: string, text: string, seconds: number): void;
   /** the warning on screen has had its moment (the wrap came): take it down, so the next line need not wait behind it */
   clearTip?(): void;
+  /** take Dot's line down now only if it is still this one (the wiggle card, the frame he stands free) */
+  clearTipIf?(text: string): void;
   /** the moment for a line already sent has passed: take it down, up or still waiting (a scene's line he walked away from) */
   passTip?(text: string): void;
   /** a floating word in the world (`life` seconds: the engine's pop-up time when not given) */
@@ -441,6 +443,9 @@ export class W5Play {
       // (set down: on the floor found there, or let fall where there was none)
       Object.assign(p, { x: st.land.x, y: st.land.y ?? st.y, vx: 0, vy: 0, grounded: st.land.y !== null });
       this.seat = null;
+      // (the wiggle card goes the frame he stands free: it outlived the sit by its seconds, the lead 12-21, ENG-W5B's stills)
+      this.pendingTip = this.pendingTip?.text === W5_TEACH.sat ? null : this.pendingTip;
+      h.clearTipIf?.(W5_TEACH.sat);
     }
     this.pull = this.soft.phase === 'free' ? pull : 0;
     // (his sleepy frames: heroStandard.ts stdPick reads this)
@@ -618,6 +623,18 @@ export class W5Play {
     return { cakesAvoided: this.traysKnocked + uneaten, orchidPetals, silkShed: this.silkShed };
   }
 
+  /** the shy orchids, BEHIND him (drawBack only; w5Draw.test.ts checks it): the painted open and closed blooms standing on their floor, each
+   *  drawn SHY.h tall, cross-faded as it closes and opens (the painted half frame is grey beside the pink open one: a pink half is OWED) */
+  private drawShy(ctx: CanvasRenderingContext2D, vis: (x: number, pad?: number) => boolean) {
+    (this.w5.shy ?? []).forEach((o, i) => {
+      if (!vis(o.x, 120)) return;
+      const u = this.shySt[i].open, flip = i % 2 === 1;
+      const tall = (n: 'orchidOpen' | 'orchidClosed') => (SHY.h * W5_FRAMES[n].w) / W5_FRAMES[n].h;
+      if (u > 0) drawW5(ctx, 'orchidOpen', o.x, o.y + 4, tall('orchidOpen'), { flip, ...(u < 1 ? { alpha: u } : {}) });
+      if (u < 1) drawW5(ctx, 'orchidClosed', o.x, o.y + 4, tall('orchidClosed'), { flip, ...(u > 0 ? { alpha: 1 - u } : {}) });
+    });
+  }
+
   /** a polite trolley. STAND-INS (OWED until w5-props2.webp lands): its body is the painted set table with a napkin (teaTableNapkin), its
    *  seat the painted lace ledge (doilyLong) folding out of its side; home, it stands back in the hedge gap, a little up the bank */
   private drawTrolley(ctx: CanvasRenderingContext2D, tr: Trolley, st: TrolleyState, t: number) {
@@ -691,12 +708,7 @@ export class W5Play {
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
     });
-    // (the shy orchids: the painted open, half and closed blooms, standing on their floor, behind him)
-    (w5.shy ?? []).forEach((o, i) => {
-      if (!vis(o.x, o.w)) return;
-      const u = this.shySt[i].open;
-      drawW5(ctx, u > 0.7 ? 'orchidOpen' : u > 0.25 ? 'orchidHalf' : 'orchidClosed', o.x, o.y + 4, o.w, { flip: i % 2 === 1 });
-    });
+    this.drawShy(ctx, vis);
     // (the hop props. STAND-INS (OWED until w5-props2.webp lands): the pot is the painted teapot, the rolled rug the painted silk lump,
     //  the cup the painted teacup, each drawn at its prop's width standing on its floor)
     for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5(ctx, PROP_STAND_IN[pr.kind], pr.x, pr.y + 2, HOP_PROP[pr.kind].w, { flip: !!pr.flip });
