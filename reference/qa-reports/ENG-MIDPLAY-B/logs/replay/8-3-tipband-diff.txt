@@ -1,0 +1,3 @@
+tree 16d9d4f9d with ONLY tipband switched back (scratch); changed lines: 2
+-      const feet = heroFeet(p);
++      const feet = p.y + p.height;

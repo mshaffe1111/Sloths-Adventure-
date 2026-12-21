@@ -1,0 +1,3 @@
+castBots 8-3, seeds 1,6,10,13,14,17,22,24,26,29,30,33,38; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 13/13; under the floor 0; time median 379.3 s (min 357.7); hits 75 lives 76 (pit 75, foe:ocelot 76); cleared none; told of traps 0/13; first trap sprung 0/13; traps sprung 0/0; turned back 0; left 0
+EXIT 0

@@ -8,10 +8,10 @@ NO new line starts (dotGuide.ts:1058 mayStart, :662 handOff), except an urgent o
 `anyway`. A line already on screen stays. The page adds a boss, a chase, and 0.3 s in the air (DotGuide.tsx:1143); the bots copy the same
 queue and the same `inDanger` (tools/inspect/firsttimer.ts:1112) and heed the tips, which is why the watch moves bot runs.
 
-**Where it measures from.** Not his middle: half his width (22 px) to the RIGHT of it, whichever way he faces (dangerFrom, ruling B).
+**Where it measures from.** Not his middle, and not by which way he faces: half his width (22 px) to the RIGHT of it, whichever way he faces (dangerFrom, ruling B).
 At his top run speed (PHYS.maxRun 285 px/s, the same on Easy and Normal):
 
-| | going right (most of every stage) | going left |
+| | facing / going right (most of every stage) | facing / going left |
 |---|---|---|
 | animal ahead | 212 px = 0.74 s | 168 px = 0.59 s |
 | animal behind | 168 px = 0.59 s | 212 px = 0.74 s |
@@ -28,11 +28,11 @@ An animal walking at him closes faster than this (its own speed adds); one he is
   (engine.ts:5076) while its shadow is drawn centred on `e.x` (engine.ts:9323). Which point is an animal's middle is not settled in the
   engine; any reach design should settle it first (Found, not mine).
 - Measured cost of moving the watch onto his middle (ENG-MIDPLAY's change, 190 px each way), castBots seeds 1-40 both settings, on the
-  43 stages run on 12-20: 3 runs PASS to FAIL (5-9 child Easy 35, kid Normal 10; 6-5 child Normal 30), more hits or lives on 8-6, 8-9,
-  6-6, 9-1, 9-2, 9-4, 9-5, 9-6, 9-9, 10-1, 10-7, 10-9, fewer on others; every one traced to this reader alone (ENG-MIDPLAY and
-  ENG-MIDCAST REPORTs). The flip logs show both sides at work: animals 190-212 px ahead becoming "clear" (a tip may start with a boa
-  0.7 s ahead) and animals 168-190 px behind becoming "at hand" (tips held while a spider sits just behind him; 5-9's PASS drops were
-  mostly this side).
+  45 stages run on 12-20 (ENG-MIDPLAY 21, ENG-MIDCAST 24): 3 runs PASS to FAIL (5-9 child Easy seed 35 and kid Normal seed 10; 6-5 child
+  Normal seed 30); more hits or lives, passes kept, on 8-6, 8-9, 6-6, 9-1, 9-2, 9-4, 9-5, 9-6, 9-9, 10-1, 10-7, 10-9; fewer on some
+  others (1-5's one more animal punched was this reader too: item 2). Every one traced to this reader alone. The flip logs show both
+  sides at work: animals 190-212 px ahead becoming "clear" (a tip may start with a boa 0.7 s ahead: 8-6) and animals 168-190 px behind
+  becoming "at hand" (tips held while a spider sits just behind him: 67 of 104 flips on 5-9's failing run).
 
 **Options.**
 1. **Keep it as it is (today's ruling B), and write it down as the design.** What a player gets: exactly the live game. Tips wait for
@@ -43,7 +43,7 @@ An animal walking at him closes faster than this (its own speed adds); one he is
    Tips and lesson cards agree. Cost, measured: bots worse on about a third of the stages run, 3 PASS to FAIL; the level line would
    need to re-check those stages' tips, and DANGER.foeDx is the number a later job would be tempted to re-tune (it must not be, without
    a ruling).
-3. **Lean the way he travels: 212 px ahead and 168 px behind his middle, both ways (`px + 22 * travel`).** What a player gets: going
+3. **Lean the way he faces: 212 px ahead and 168 px behind his middle, both ways (`px + 22 * facing`; GuideView has `facing`, dotGuideView.ts:90; its `travel` is the STAGE's way, not his).** What a player gets: going
    right, exactly today (so the bots' runs on right-running stretches should not move); going left, the watch looks ahead too (fixes the
    backwards lean on return legs and climbs that go left). Can be paired with the lesson cards taking the same lean so the two agree.
    Cost: a toy test plus a castBots sweep of the stages with leftward stretches (the moves would be there only); the lean is still a

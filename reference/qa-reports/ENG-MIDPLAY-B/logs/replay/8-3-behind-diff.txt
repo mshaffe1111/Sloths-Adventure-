@@ -1,0 +1,5 @@
+tree 16d9d4f9d with ONLY behind switched back (scratch); changed lines: 4
+-  if (v.travel === 'right') return viewLeft(v) > x + BEHIND_PX;
+-  if (v.travel === 'left') return viewRight(v) < x - BEHIND_PX;
++  if (v.travel === 'right') return v.px > x + BEHIND_PX;
++  if (v.travel === 'left') return v.px + v.pw < x - BEHIND_PX;

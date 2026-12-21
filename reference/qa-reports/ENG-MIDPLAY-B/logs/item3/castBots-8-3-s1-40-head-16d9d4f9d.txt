@@ -1,0 +1,27 @@
+castBots 8-3, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 31/40; under the floor 0; time median 195.5 s (min 171.8); hits 120 lives 35 (foe:ocelot 99, foe:boa 26, pit 29, other 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 7,11,23,39,12,24,30,40)
+        fail 1: shrine rescued x2  (seeds 32)
+        rescued at: x 10142 (a 225 px wall ahead, an open drop ahead, the way on is 116 p) 3; x 8858 (a 225 px wall ahead, an open drop ahead, the way on is 122 p) 2; x 8850 (a 225 px wall ahead, an open drop ahead, the way on is 107 p) 1; x 8959 (a 225 px wall ahead, an open drop ahead, the way on is 108 p) 1; x 8885 (a 225 px wall ahead, an open drop ahead, the way on is 108 p) 1; x 15254 (a 225 px wall ahead, an open drop ahead, the way on is 152 p) 1; x 21450 (the same death 3 times) 1
+kid    easy   PASS 27/40; under the floor 0; time median 192.8 s (min 162.4); hits 75 lives 0 (foe:ocelot 63, foe:boa 12); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 9: shrine rescued x1  (seeds 3,9,13,17,8,14,36,38,40)
+        fail 2: shrine rescued x2  (seeds 22,24)
+        fail 1: shrine rescued x5  (seeds 16)
+        fail 1: shrine rescued x3  (seeds 32)
+        rescued at: x 9208 (a 225 px wall ahead, an open drop ahead, the way on is 142 p) 2; x 29578 (a 225 px wall ahead, an open drop ahead, the way on is 133 p) 2; x 19812 (a 225 px wall ahead, an open drop ahead, the way on is 130 p) 2; x 10429 (a 225 px wall ahead, an open drop ahead, the way on is 150 p) 1; x 26907 (a 225 px wall ahead, an open drop ahead, the way on is 124 p) 1; x 33217 (fell into this pit 3 times (its far wall 217 px up)) 1; x 9101 (a 225 px wall ahead, an open drop ahead, the way on is 149 p) 1; x 11335 (a 225 px wall ahead, an open drop ahead, the way on is 131 p) 1; x 9194 (a 225 px wall ahead, an open drop ahead, the way on is 145 p) 1; x 10881 (a 225 px wall ahead, an open drop ahead, the way on is 140 p) 1; x 11801 (a 225 px wall ahead, an open drop ahead, the way on is 144 p) 1; x 16704 (the way on is 149 px up) 1; x 41056 (a 225 px wall ahead, an open drop ahead, the way on is 144 p) 1; x 19213 (fell into this pit 3 times (its far wall 185 px up)) 1; x 9186 (the way on is 149 px up) 1; x 18013 (a 225 px wall ahead, an open drop ahead, the way on is 140 p) 1; x 32545 (a 225 px wall ahead, an open drop ahead, the way on is 139 p) 1; x 17899 (a 225 px wall ahead, an open drop ahead, the way on is 124 p) 1
+adult  normal PASS 32/40; under the floor 0; time median 185.3 s (min 171.7); hits 49 lives 7 (foe:ocelot 27, foe:boa 23, pit 6); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 7,11,23,27,39,12,30,40)
+        rescued at: x 10142 (a 225 px wall ahead, an open drop ahead, the way on is 116 p) 3; x 8850 (a 225 px wall ahead, an open drop ahead, the way on is 107 p) 2; x 8959 (a 225 px wall ahead, an open drop ahead, the way on is 108 p) 1; x 8885 (a 225 px wall ahead, an open drop ahead, the way on is 108 p) 1; x 8858 (a 225 px wall ahead, an open drop ahead, the way on is 122 p) 1
+adult  easy   PASS 36/40; under the floor 0; time median 190.1 s (min 165.9); hits 26 lives 0 (foe:boa 14, foe:ocelot 12); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x1  (seeds 25,31,16,40)
+        rescued at: x 18839 (a 225 px wall ahead, an open drop ahead, the way on is 132 p) 1; x 27975 (a 225 px wall ahead, an open drop ahead, the way on is 127 p) 1; x 27650 (a 225 px wall ahead, an open drop ahead, the way on is 146 p) 1; x 11335 (a 225 px wall ahead, an open drop ahead, the way on is 131 p) 1
+child  normal PASS 37/40; under the floor 0; time median 410.2 s (min 322.2); hits 215 lives 184 (pit 178, foe:ocelot 185, foe:boa 36); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 7,27,39)
+        rescued at: x 10142 (a 225 px wall ahead, an open drop ahead, the way on is 116 p) 2; x 8850 (a 225 px wall ahead, an open drop ahead, the way on is 107 p) 1
+child  easy   PASS 40/40; under the floor 0; time median 289.9 s (min 254.9); hits 72 lives 0 (foe:ocelot 61, foe:boa 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 39/40; under the floor 0; time median 242.3 s (min 214.3); hits 62 lives 93 (foe:ocelot 38, pit 93, foe:boa 24); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 21)
+        rescued at: x 15867 (the same death 8 times) 1
+middle easy   PASS 40/40; under the floor 0; time median 216.3 s (min 201.8); hits 31 lives 0 (foe:ocelot 20, foe:boa 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 222.5 s (min 184.6); hits 56 lives 75 (pit 75, foe:ocelot 33, foe:boa 23); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (856 s, tree head 16d9d4f9d, two runs at once)

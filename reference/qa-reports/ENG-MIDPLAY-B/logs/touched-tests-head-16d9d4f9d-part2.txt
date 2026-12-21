@@ -64,3 +64,33 @@ tools/inspect/pitClimb.test.ts: # pass 16 # fail 0 EXIT 0
 tools/inspect/plainBots.test.ts: # pass 5 # fail 0 EXIT 0
 tools/inspect/rescueWait.test.ts: # pass 1 # fail 0 EXIT 0
 tools/inspect/riverRide.test.ts: # pass 28 # fail 0 EXIT 0
+tools/inspect/rowWheels.test.ts: # pass 5 # fail 0 EXIT 0
+tools/inspect/snapRide.test.ts: # pass 12 # fail 0 EXIT 0
+tools/inspect/snapperBonk.test.ts: # pass 12 # fail 0 EXIT 0
+tools/inspect/snapperTaught.test.ts: # pass 13 # fail 0 EXIT 0
+tools/inspect/tempoToys.test.ts: # pass 2 # fail 0 EXIT 0
+tools/inspect/travelBots.test.ts: # pass 4 # fail 0 EXIT 0
+tools/inspect/wheelBoard.test.ts: # pass 4 # fail 0 EXIT 0
+tools/inspect/wheelRide.test.ts: # pass 2 # fail 0 EXIT 0
+tools/inspect/wheelStepOff.test.ts: # pass 2 # fail 0 EXIT 0
+tools/validate/validate.test.ts: # pass 39 # fail 4 EXIT 1
+    not ok 40 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+      name: 'AssertionError'
+    not ok 41 - route: a jump down past ground in between lands on that ground first
+      name: 'AssertionError'
+    not ok 42 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+      name: 'AssertionError'
+    not ok 43 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+      name: 'AssertionError'
+tools/validate/world1.test.ts: # pass 2 # fail 5 EXIT 1
+    not ok 2 - something bites (the old rule): on 1-1, 1-2 and 1-7 a miss costs something on 20% or more of the beats after the first 30 s
+      name: 'AssertionError'
+    not ok 3 - something bites, the truer rule (a fall of over 200 px bites, the lead 11-04): 1-2 and 1-7 cost something; 1-1's high branches bite
+      name: 'AssertionError'
+    not ok 4 - no padding: 1-1's finish, measured, is under half the stage and lays no piece 5 times
+      name: 'AssertionError'
+    not ok 5 - two tempos and real pacing: some World 1 stage asks both to hurry and to wait; most get tight
+      name: 'AssertionError'
+src/game/chaseCamera.test.ts: # pass 4 # fail 0 EXIT 0
+files 75 pass 664 fail 10 nonzero exits 3 end 4:03 PM
+EXIT 3

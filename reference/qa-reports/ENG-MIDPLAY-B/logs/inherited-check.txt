@@ -1,0 +1,27 @@
+b91 91fe812a6 tools/validate/validate.test.ts: # pass 39 # fail 4 EXIT 1
+    not ok 40 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+    not ok 41 - route: a jump down past ground in between lands on that ground first
+    not ok 42 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+    not ok 43 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+head 16d9d4f9d tools/validate/validate.test.ts: # pass 39 # fail 4 EXIT 1
+    not ok 40 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+    not ok 41 - route: a jump down past ground in between lands on that ground first
+    not ok 42 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+    not ok 43 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+b91 91fe812a6 tools/validate/world1.test.ts: # pass 2 # fail 5 EXIT 1
+    not ok 2 - something bites (the old rule): on 1-1, 1-2 and 1-7 a miss costs something on 20% or more of the beats after the first 30 s
+    not ok 3 - something bites, the truer rule (a fall of over 200 px bites, the lead 11-04): 1-2 and 1-7 cost something; 1-1's high branches bite
+    not ok 4 - no padding: 1-1's finish, measured, is under half the stage and lays no piece 5 times
+    not ok 5 - two tempos and real pacing: some World 1 stage asks both to hurry and to wait; most get tight
+    not ok 6 - branches cannot be outrun: none of 1-5's breaking branch runs is crossed by just holding right with none giving way under him
+head 16d9d4f9d tools/validate/world1.test.ts: # pass 2 # fail 5 EXIT 1
+    not ok 2 - something bites (the old rule): on 1-1, 1-2 and 1-7 a miss costs something on 20% or more of the beats after the first 30 s
+    not ok 3 - something bites, the truer rule (a fall of over 200 px bites, the lead 11-04): 1-2 and 1-7 cost something; 1-1's high branches bite
+    not ok 4 - no padding: 1-1's finish, measured, is under half the stage and lays no piece 5 times
+    not ok 5 - two tempos and real pacing: some World 1 stage asks both to hurry and to wait; most get tight
+    not ok 6 - branches cannot be outrun: none of 1-5's breaking branch runs is crossed by just holding right with none giving way under him
+b91 91fe812a6 tools/inspect/padRide.test.ts: # pass 26 # fail 1 EXIT 1
+    not ok 27 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+head 16d9d4f9d tools/inspect/padRide.test.ts: # pass 26 # fail 1 EXIT 1
+    not ok 27 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+DONE
