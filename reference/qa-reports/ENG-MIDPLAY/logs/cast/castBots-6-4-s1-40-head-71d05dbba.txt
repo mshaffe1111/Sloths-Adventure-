@@ -1,0 +1,13 @@
+castBots 6-4, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 7; time median 155.8 s (min 105.4); hits 73 lives 0 (foe:frog 66, foe:caiman 5, foe:tayra 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 9; time median 154.3 s (min 103.1); hits 40 lives 0 (foe:caiman 3, foe:frog 36, foe:tayra 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 12; time median 150.5 s (min 102.6); hits 21 lives 0 (foe:frog 16, foe:caiman 5); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 10; time median 149 s (min 103.2); hits 15 lives 0 (foe:caiman 3, foe:frog 12); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 39/40; under the floor 0; time median 355.7 s (min 246.6); hits 43 lives 0 (foe:caiman 7, foe:frog 36); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 21)
+        rescued at: x 2575 (nothing in the way the bot can see) 1
+child  easy   PASS 40/40; under the floor 0; time median 252.3 s (min 168.7); hits 16 lives 0 (foe:caiman 4, foe:frog 11, foe:tayra 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 203.6 s (min 145.1); hits 23 lives 0 (foe:caiman 5, foe:frog 18); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 174.1 s (min 122.5); hits 10 lives 0 (foe:caiman 3, foe:frog 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 176.2 s (min 123); hits 12 lives 0 (foe:frog 7, foe:caiman 5); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (434 s, tree 71d05dbba)

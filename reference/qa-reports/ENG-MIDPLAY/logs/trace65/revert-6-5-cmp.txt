@@ -1,0 +1,4 @@
+kick switched back: seed 30 FAIL sealed door 360.6 s lives 3 = HEAD
+band switched back: seed 30 FAIL sealed door 360.6 s lives 3 = HEAD
+danger switched back: seed 30 pass shrine 491.9 s lives 13 = BASE
+behind switched back: seed 30 FAIL sealed door 360.6 s lives 3 = HEAD

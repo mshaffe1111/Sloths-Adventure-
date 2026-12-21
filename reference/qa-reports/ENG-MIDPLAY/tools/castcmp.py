@@ -1,7 +1,7 @@
 # castcmp.py: per stage, base vs head castBots summary lines; prints identical or each moved bot line (base -> head)
 import glob, os, re, sys
 L = '/home/user/Sloths-Adventure-/reference/qa-reports/ENG-MIDPLAY/logs/cast'
-order = [l.strip() for l in open('/tmp/claude-0/s/060182239571/scratchpad/order.txt') if l.strip()]
+order = [l.strip() for l in open('/home/user/Sloths-Adventure-/reference/qa-reports/ENG-MIDPLAY/logs/stage-order.txt') if l.strip()]
 def lines(f):
     t = open(f).read()
     if 'EXIT' not in t: return None

@@ -1,0 +1,18 @@
+castBots 6-5, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 3/40; under the floor 0; time median 393.7 s (min 358.1); hits 520 lives 103 (foe:ocelot 307, foe:caiman 69, foe:frog 62, foe:tayra 106, water 55, foe:harpy 16, foe:jaguar 8); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 6: sealed door goal 14/17  (seeds 5,31,12,14,20,38)
+        fail 5: sealed door goal 16/17  (seeds 6,10,22,30,32)
+        fail 4: sealed door goal 13/17  (seeds 1,3,17,8)
+        fail 3: sealed door goal 15/17  (seeds 15,27,4)
+        fail 3: sealed door goal 10/17  (seeds 35,26,40)
+        fail 3: sealed door goal 11/17  (seeds 37,2,18)
+        fail 2: sealed door goal 12/17  (seeds 7,28)
+        fail 2: sealed door goal 6/17  (seeds 11,33)
+        fail 2: sealed door goal 8/17  (seeds 13,19)
+        fail 2: sealed door goal 13/17 rescued x1  (seeds 21,23)
+        fail 2: sealed door goal 9/17  (seeds 24,34)
+        fail 1: sealed door goal 3/17  (seeds 29)
+        fail 1: sealed door goal 5/17  (seeds 39)
+        fail 1: sealed door goal 7/17  (seeds 36)
+        rescued at: x 20599 (nothing in the way the bot can see) 1; x 3574 (a caiman near) 1
+EXIT 0 decb7bceb

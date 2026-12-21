@@ -1,0 +1,2 @@
+runs 40 40
+seed 30: pass True->False end shrine->sealed door time 491.9->360.6 lives 13->3 hits 18->8 rescues 0->0

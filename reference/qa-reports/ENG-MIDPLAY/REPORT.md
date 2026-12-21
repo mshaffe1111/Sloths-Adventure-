@@ -1,16 +1,19 @@
 # ENG-MIDPLAY: the readers of Pokey's middle that decide play (REPORT)
 
-**STATE (9:03 PM ET): items 1-6 done, every bar item run but (a), which covers 15 of the 88 touched stages (plus item 6's 4-5 and 4-9).**
+**STATE (9:20 PM ET): items 1-6 done, every bar item run but (a), which covers 19 of the 88 touched stages (plus item 6's 4-5 and 4-9).**
 Base 2b2428a60 (t-eng-w4mid; code 2ea813937), branch t-eng-midplay, code head **decb7bceb** (later commits: report and logs only).
-The lead's rulings: 8-2 ACCEPTED (7:19 PM); items 5 and 6 ACCEPTED (7:41 PM); 8-6 RULED A (7:52 PM); 8-9 adult Easy, the same reader, read as covered by A (sent 8:02 PM, no reply yet).
+The lead's rulings: 8-2 ACCEPTED (7:19 PM); items 5 and 6 ACCEPTED (7:41 PM); 8-6 RULED A (7:52 PM); 8-9 adult Easy, the same reader, read as covered by A (sent 8:02 PM, no reply). Findings 3 (5-9) and 4 (6-5), PASS drops, the same reader: awaiting the lead's ruling, sent 9:12 PM.
 
 **NEXT STEP (the lead):**
-1. (a) is not finished: the stages under "NOT RUN by this lane" below. ENG-MIDCAST runs the list from the back on decb7bceb; where the
-   two met is in its report. Same rule for each: a tier worse is traced with the one-reader replay (`tools/revert2.sh`) and sent.
-2. 4-9 (item 6's ground knots): run, identical base vs decb7bceb; its bots fail 0/40 on base too (inherited, below).
-3. Lift the code commits 42c6f04e6, 71d05dbba, 7dbeba09e, 1e71434f3, decb7bceb. Files: `src/game` engine, dotBehind, dotGuideWatch,
+1. Rule on finding 3 (5-9) and finding 4 (6-5): pass drops, both from Dot's danger watch (item 4) by the one-reader replays (below).
+   My recommendation: hold item 4's inDanger line back (one line) and give the danger watch's reach its own job with a design call.
+2. (a) is not finished: the stages under "NOT RUN by this lane" below. ENG-MIDCAST ran the list from the back on decb7bceb (10-10 back
+   to about 8-7, by its 9:16 PM message; its report has the end). The lists did NOT meet: 6-9 onward in my order, through 8-1, are run
+   by neither (they continue tomorrow, the lead 9:07 PM). Same rule for each: a tier worse is traced with `tools/revert2.sh` and sent.
+3. 4-9 (item 6's ground knots): run, identical base vs decb7bceb; its bots fail 0/40 on base too (inherited, below).
+4. Lift the code commits (after the ruling on item 4's inDanger line) 42c6f04e6, 71d05dbba, 7dbeba09e, 1e71434f3, decb7bceb. Files: `src/game` engine, dotBehind, dotGuideWatch,
    protoStage (a comment), w4Kit, w4Play; tests midPlay (new), heroMidRead, chaseCamera, waitHelp, slitCue.
-4. Nothing to recommit for the tier calibration (byte-identical); firstRun11's pick does not move.
+5. Nothing to recommit for the tier calibration (byte-identical); firstRun11's pick does not move.
 
 ## What changed (file:line on decb7bceb)
 | Item | Where | Was | Now |
@@ -113,10 +116,14 @@ The heart-fall list is the brief's (layout 1 lacks 8-9's).
 | 2-5 | 71d05dbba | EXIT 0/0 | identical, all 9 lines |  |
 | 2-9 | 71d05dbba | EXIT 0/0 | same counts, all 9 lines (order of a list only: child E, middle E) |  |
 | 3-1 | 71d05dbba | EXIT 0/0 | identical, all 9 lines |  |
+| 5-9 | 71d05dbba | EXIT 0/0 | 4 moved: adult E, child E, expert N, kid N | FINDING 3: child E seed 35 and kid N seed 10 PASS -> FAIL, child E seeds 9 and 15 more hits: Dot's danger watch (item 4). Expert N, adult E better |
+| 6-4 | 71d05dbba | EXIT 0/0 | 1 moved: child E | child E better (17 -> 16 hits); not traced |
+| 6-5 | 71d05dbba | EXIT 0/0 | 3 moved: adult N, child N, middle E | FINDING 4: child N seed 30 PASS -> FAIL: Dot's danger watch (item 4). adult N +1 life (not traced); middle E better |
+| 6-6 | 71d05dbba | EXIT 0/0 | 1 moved: child N (order of a list only: adult E, adult N, child E, expert N, kid N, middle E) |  |
 | 4-5 | decb7bceb | EXIT 0/0 | identical, all 9 lines |  |
 | 4-9 | decb7bceb | EXIT 0/0 | identical, all 9 lines | every bot 0/40 on base too (shrine only after rescues): INHERITED |
 
-NOT RUN by this lane (73): 5-9 6-4 6-5 6-6 6-9 7-1 7-3 7-5 7-7 7-9 8-3 8-5 8-8 1-4 1-10 2-1 2-2 2-4 2-6 2-7 2-8 2-10 3-2 3-5 3-7 3-9 3-10 4-1 4-2 4-6 4-10 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-10 6-1 6-2 6-3 6-7 6-8 6-10 7-2 7-6 7-8 7-10 8-1 8-7 8-10 9-1 9-2 9-3 9-4 9-5 9-6 9-7 9-8 9-9 9-10 10-1 10-2 10-3 10-4 10-5 10-6 10-7 10-8 10-9 10-10
+NOT RUN by this lane (69): 6-9 7-1 7-3 7-5 7-7 7-9 8-3 8-5 8-8 1-4 1-10 2-1 2-2 2-4 2-6 2-7 2-8 2-10 3-2 3-5 3-7 3-9 3-10 4-1 4-2 4-6 4-10 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-10 6-1 6-2 6-3 6-7 6-8 6-10 7-2 7-6 7-8 7-10 8-1 8-7 8-10 9-1 9-2 9-3 9-4 9-5 9-6 9-7 9-8 9-9 9-10 10-1 10-2 10-3 10-4 10-5 10-6 10-7 10-8 10-9 10-10
 
 ## Moved stages, traced (bar a; the lead's rulings)
 Every moved run was replayed on 71d05dbba with ONE reader at a time switched back to base's read (a scratch tree, nothing committed;
@@ -152,6 +159,25 @@ unchanged). Only inDanger switched back gives base exactly; kick, heartfall, ban
 jaguar) now clear, 185-189 px behind now at hand. Better on 8-9: adult Normal (hits 606 -> 600, lives 104 -> 103), child Normal
 (1029 -> 1026), kid Normal (722 -> 721); expert Normal the same 549 hits. INHERITED on 8-9: every Normal tier PASS 0/40 on base and head.
 
+**FINDING 3: 5-9, PASS drops (the lead rules; awaiting the lead's ruling, sent 9:12 PM).** Five runs moved (`trace59/diff-5-9.txt`):
+- child Easy seed 35: PASS -> FAIL (shrine 242.2 s, 1 hit -> sealed door 220 s, 11 hits)
+- kid Normal seed 10: PASS -> FAIL (shrine 141.8 s, 1 hit -> sealed door 125.6 s, 5 hits)
+- child Easy seed 9: 2 -> 8 hits; seed 15: 3 -> 12 hits, 0 -> 1 life (both still pass); kid Normal seed 7: 2 -> 1 hit (better)
+
+(summary: child Easy PASS 36 -> 35/40, hits 129 -> 154; kid Normal PASS 20 -> 19/40, hits 138 -> 141; expert Normal hits 60 -> 59 and
+adult Easy median 118.7 -> 117.9 s, better.) Cause: Dot's danger watch alone. With only inDanger switched back all five replay base
+exactly, both flips pass again; kick, band or behind switched back, all five stay head (`trace59/revert-5-9-cmp.txt`). Flip log, child
+Easy 35 on head (`trace59/dangerflip-log-child-easy35-head.txt`, 104 flips): 67 are spiders 168-190 px BEHIND his true middle now "at
+hand" (e.g. the spider at 18998, 187 px behind; 209 from the misread), 37 spiders 190-212 px ahead now clear. Mostly the behind side:
+a tip is held back while a spider sits just behind him, so tips start later and the bots, heeding them, end 2 of 80 runs at a sealed
+door.
+
+**FINDING 4: 6-5, a PASS drop (the lead rules; awaiting the lead's ruling, sent 9:21 PM).** child Normal PASS 4 -> 3/40: one run, seed 30, shrine 491.9 s, 13 lives
+-> sealed door 360.6 s, 3 lives (`trace65/diff-6-5-child-normal.txt`; the summary's lives 113 -> 103 and hits 530 -> 520 are this run
+ending earlier). Cause: Dot's danger watch alone: with only inDanger switched back seed 30 replays base exactly; kick, band or behind
+switched back, it stays head (`trace65/revert-6-5-cmp.txt`). No flip log taken (time). Not traced: adult Normal lives 5 -> 6, hits
+203 -> 205 (PASS 9/40 both); middle Easy better (137 -> 134 hits). 6-4: child Easy better (17 -> 16 hits), not traced.
+
 **1-5, expert Normal:** one more animal cleared by punch (50 -> 51; left 112 -> 111). Not traced (not worse; the lead: fine, named).
 
 ## Found, not mine
@@ -175,4 +201,4 @@ jaguar) now clear, 185-189 px behind now at hand. Better on 8-9: adult Normal (h
   Run at most two castBots trees at once and pause (SIGSTOP the loop, not the run) for drawcheck.
 
 ## Hours and cost
-6:59 PM ET (start message) to 9:03 PM ET, about 2.1 h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).
+6:59 PM ET (start message) to 9:20 PM ET, about 2.4 h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).
