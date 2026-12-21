@@ -1,0 +1,21 @@
+castBots 5-1, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 38/40; under the floor 0; time median 181.9 s (min 166.6); hits 30 lives 0 (foe:spider 30); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 16,33)
+        rescued at: x 15293 (in a dip 92 px deep, the way on is 134 px up) 1; x 15791 (in a dip 92 px deep, the way on is 136 px up) 1
+kid    easy   PASS 38/40; under the floor 0; time median 174.9 s (min 160.8); hits 24 lives 0 (foe:spider 24); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 16,33)
+        rescued at: x 15290 (in a dip 92 px deep, the way on is 134 px up) 1; x 15777 (in a dip 92 px deep, the way on is 136 px up) 1
+adult  normal PASS 39/40; under the floor 0; time median 169.2 s (min 158.1); hits 11 lives 0 (foe:spider 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 16)
+        rescued at: x 15300 (in a dip 92 px deep, the way on is 134 px up) 1
+adult  easy   PASS 38/40; under the floor 0; time median 164.2 s (min 152.2); hits 10 lives 0 (foe:spider 10); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 16,33)
+        rescued at: x 15313 (in a dip 92 px deep, the way on is 134 px up) 1; x 15781 (in a dip 92 px deep, the way on is 136 px up) 1
+child  normal PASS 39/40; under the floor 0; time median 535.5 s (min 493.2); hits 118 lives 11 (foe:spider 129); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 5)
+        rescued at: x 34832 (nothing in the way the bot can see) 1
+child  easy   PASS 40/40; under the floor 0; time median 333.2 s (min 301.4); hits 105 lives 2 (foe:spider 107); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 243.2 s (min 210.5); hits 3 lives 0 (foe:spider 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 214 s (min 196.8); hits 7 lives 0 (foe:spider 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 201.1 s (min 185.2); hits 5 lives 0 (foe:spider 5); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (268 s, tree 16d9d4f9d, base and head side by side)

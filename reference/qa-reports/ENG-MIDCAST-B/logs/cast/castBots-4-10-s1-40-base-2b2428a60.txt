@@ -1,0 +1,25 @@
+castBots 4-10, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/40; under the floor 0; time median - s (min -); hits 105 lives 0 (hazard:thing 83, other 22); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: stranded goal 0/1  (seeds 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40)
+kid    easy   PASS 0/40; under the floor 0; time median - s (min -); hits 70 lives 0 (other 30, hazard:thing 40); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: stranded goal 0/1  (seeds 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40)
+adult  normal PASS 0/40; under the floor 0; time median - s (min -); hits 70 lives 0 (hazard:thing 49, other 21); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: stranded goal 0/1  (seeds 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40)
+adult  easy   PASS 0/40; under the floor 0; time median - s (min -); hits 59 lives 0 (other 24, hazard:thing 35); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: stranded goal 0/1  (seeds 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40)
+child  normal PASS 0/40; under the floor 0; time median - s (min -); hits 377 lives 41 (hazard:thing 355, other 63); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 38: stranded goal 0/1  (seeds 1,5,7,9,11,13,15,17,19,21,23,25,27,29,33,35,37,39,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40)
+        fail 2: stranded goal 0/1 rescued x1  (seeds 3,31)
+        rescued at: x 1921 (a 140 px wall ahead) 1; x 1541 (a 140 px wall ahead) 1
+child  easy   PASS 0/40; under the floor 0; time median - s (min -); hits 191 lives 8 (hazard:thing 170, other 29); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 35: stranded goal 0/1  (seeds 3,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,34,36,38,40)
+        fail 3: shrine rescued x1  (seeds 5,39,32)
+        fail 2: stranded goal 0/1 rescued x1  (seeds 1,7)
+        rescued at: x 2246 (nothing in the way the bot can see) 5
+middle normal PASS 0/40; under the floor 0; time median - s (min -); hits 132 lives 1 (hazard:thing 119, other 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: stranded goal 0/1  (seeds 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40)
+middle easy   PASS 0/40; under the floor 0; time median - s (min -); hits 107 lives 0 (hazard:thing 88, other 19); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: stranded goal 0/1  (seeds 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40)
+expert normal PASS 0/40; under the floor 0; time median - s (min -); hits 127 lives 1 (hazard:thing 107, other 21); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: stranded goal 0/1  (seeds 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40)
+EXIT 0 (20 s, tree 2b2428a60, base and head side by side)

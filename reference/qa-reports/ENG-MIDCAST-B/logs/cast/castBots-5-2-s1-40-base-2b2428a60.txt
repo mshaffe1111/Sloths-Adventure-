@@ -1,0 +1,13 @@
+castBots 5-2, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 241.5 s (min 215.5); hits 226 lives 5 (foe:spider 231); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 0; time median 232 s (min 207.1); hits 130 lives 0 (foe:spider 130); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 0; time median 229 s (min 205.3); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 222.1 s (min 197.3); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 40/40; under the floor 0; time median 671.2 s (min 583.7); hits 187 lives 20 (foe:spider 207); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 40/40; under the floor 0; time median 425.7 s (min 368.8); hits 73 lives 0 (foe:spider 73); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 39/40; under the floor 0; time median 307.9 s (min 263.8); hits 1 lives 0 (foe:spider 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 15)
+        rescued at: x 26581 (a 137 px wall ahead) 1
+middle easy   PASS 40/40; under the floor 0; time median 283.1 s (min 245.8); hits 1 lives 0 (foe:spider 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 264.7 s (min 240.3); hits 1 lives 0 (foe:spider 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (377 s, tree 2b2428a60, base and head side by side)
