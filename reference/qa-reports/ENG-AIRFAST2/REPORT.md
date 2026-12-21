@@ -41,7 +41,10 @@ own build: all 3264 builds; and alone per stage with `--stages 3-1`, `4-9`, `4-5
   **3-1** (lcdump 3-1, 32 builds, fresh process): `INST far tables {"tables":18,"farEntries":44030,"farBytesEst":1761200}`, fill map
   peak 5,152 entries (logs/inst-3-1.txt). **4-9** and **4-5**: `past-table asks=0`, `farEntries 0` (logs/inst-4-9.txt, inst-4-5.txt).
   Whole lcdump: 28 tables, 62,185 entries (~2.5 MB at ~40 bytes a Map entry, an estimate).
-- **(c) castBots 3-1 seeds 1-40, both settings**: see the proof table (head d9cf32de4 vs 1234a6a7a).
+- **(c) castBots 3-1 seeds 1-40, both settings** (`npx tsx tools/inspect/castBots.ts --stage 3-1 --seeds 1-40 --setting both --rows`),
+  1234a6a7a vs head d9cf32de4, not timed: `rows: 1234a6a7a 360, head 360; rows differing: 0`, `summary output (less its uptime line)
+  differing: 0 lines`, both EXIT 0 (logs/castbots-3-1-diff.txt, castbots-3-1-{1234a6a7a,head}.txt). (Every bot is PASS 0/40 on 3-1 on
+  both: the same rescues, the same seeds; see Found, not mine.)
 - **(d) every reachAt caller** (physics.ts): reachAt is called only by `flightReach` (:350, any table), `maxDropReach` (:473, jump and
   bounce, single and double, both ticks), `reachMin` (:492; through it reachJump :511, reachBounce :512, reachJumpHeld :519, and the tree
   hop and leap levelCheck asks) and `reachMinGlide` (:499; through it reachGlide :505, reachBounceGlide :506). Every other reach in the
@@ -74,7 +77,42 @@ own build: all 3264 builds; and alone per stage with `--stages 3-1`, `4-9`, `4-5
   load uses 1 or 2 move sets. A first cap by count (256 floods a set) held +36 MB on 3-1 (tall floods): replaced by the row cap.
 
 ## Item 3: phone load
-(filled at the end)
+**Bar (c), timed alone** (logs/barc-phone-load-alone-5reps.txt; tools/barc.sh, tools/loadone.ts): engine.ts:1340-1343's own lines
+(`applySetting`, then `withGoals(generateStage(config,'normal'))`, Easy `easyStage(withGoals(generateStage(config,'easy')))`), timed with
+performance.now around them, ONE load in a FRESH node process each (a phone's first load: every cache cold), 5 reps, base 6de38171b /
+1234a6a7a / head d9cf32de4 interleaved, `uptime` before each rep; the test runs were paused (SIGSTOP) for it, no other process ran.
+| stage | base median (5 reps) | 1234a6a7a | head median (5 reps) | head / base |
+|---|---|---|---|---|
+| 4-9 N | 8 [8,8,14,7,7] | 8 | 7 [8,7,7,7,8] | 0.88 |
+| 4-9 E | 7 [8,7,12,7,7] | 7 | 7 [8,7,8,7,7] | 1.00 |
+| 4-5 N | 6 [11,7,6,6,6] | 7 | 7 [7,6,7,7,6] | 1.17 (1 ms) |
+| 4-5 E | 6 [7,6,6,6,7] | 7 | 7 [7,6,7,7,10] | 1.17 (1 ms) |
+| 1-1 N | 151 [160,149,151,147,155] | 282 | 183 [199,183,181,178,194] | 1.21 |
+| **1-1 E** | **164** [176,158,177,159,164] | 338 | **210** [213,217,201,210,204] | **1.28: OVER the 1.25 line (205 ms)** |
+| 3-1 N | 828 | 2928 | 816 | 0.99 |
+| 3-1 E | 994 | 4049 | 1073 | 1.08 |
+| 9-3 N | 124 | 173 | 145 | 1.17 |
+| 9-3 E | 142 | 203 | 157 | 1.11 |
+**9 of 10 within +25%; 1-1 Easy is 1.28x, over.** (ENG-AIRFAST's head measured 1.26 there on its box; this box, with applySetting in
+the timed lines, reads its code about 213 / 162 = 1.31 in a quick quiet check.) 4-9 and 4-5 load in ~7 ms on every version: their
+load made no air reach memo at all on the instrumented prior head (its validateStageOn never ran on that path; not traced further).
+Where 1-1 Easy's +46 ms goes (an in-process timer on the head's code, quiet box): 8 checks take 106 ms vs base 61; inside, the air test
+~37 ms: gathering a flood's walls, lids and tops 6-8 ms (1,094 floods asked), its key 3.5 ms, new floods 5-7 ms (409 made, 685 kept
+ones handed back), landings 9-12 ms (3,816 asked), wallIn 3.5 ms (4,688), roomOn 3 ms (1,224). The rest is the check's own bookkeeping.
+I found no further EXACT cut in the time: the flood key needs the gather, and a gather is the old setup's own cost.
+
+**Where a 1-1 load's time goes on BASE too (the lead, 7:18 PM): ideas only, none built.** A 1-1 Easy load runs **8 level checks of the
+same 154-piece stage** (logs/base-1-1-checks.txt, base 6de38171b, stack per call; Normal runs 5):
+1-2. gen2 pipeline checkAndRepair -> checkStage (pipeline.ts:4862 -> :4763): the first finds 1 error, the repair runs, the second checks
+   again. 3. stageGenerator.ts:3113 finishReach (rooms off). 4-6. petalPass.ts:43 judgeReach x3 (petalPass :86, :103 twice).
+7-8. easyMode.ts:141 and :142 easyHoldSoften: the full jump, then the 70% hold.
+- 1-1 is built from its proven seed list: the same seed gives the same layout, the same first error and the same repair on every load.
+  The repaired layout (or the repair's choice) could be baked at build time per proven seed, so checks 1-2 are not re-found on the phone.
+- Checks 3-6 walk the same stage with the same moves; 4-6 differ only in what petalPass moved between them. One check's graph could be
+  kept and asked again where nothing it read has changed (the same idea as the kept floods, one level up), or petalPass could read the
+  reach finishReach already found when it moved nothing.
+- The furthest step: a level the lock proves layout-for-layout could ship its checked result (reach, errors) with its proven seeds, and
+  the phone load would check nothing, as 4-9 and 4-5 already load in 7 ms. That moves cost to the build, where CI already pays it.
 
 ## Items 4, 5 and the rest
 (filled at the end)
