@@ -5,6 +5,8 @@
  *   ENG-BREATH, through heroPoint.ts breathFrom: the live game's read that BREATH_AIM was proven on),
  *   the HUD's pickup flight (heroScreenPoint), and the drum's doubling, the water sign's rattle, the water drawn over him in a zone, the
  *   camera's chase lead, the off-screen thing marks, the slide overlay and Meeca's thought-box keep-out (drawn or heard, not played).
+ * And the page's findTarget (dotGuidePerch.ts): its cx ranks which target Dot points at (drawn); its decision callers (the tip queue's
+ * `gone`, the struggle help) read only whether a target is found, which does not depend on the read: pinned by the last test here.
  * The real engine on 2-2, and a source check
  * that no engine.ts reader adds his half-width to his x or his height to his feet, but for the three the lead put in the next engine job
  * (kick reach, heart-fall gap, tip band: they decide play on about 40 stages and move 1-1's tier calibration; ENG-W4MID REPORT).
@@ -107,4 +109,42 @@ test('no engine.ts reader adds half his width to his x or his height to his feet
     else found.push(`engine.ts:${i + 1} ${t.slice(0, 120)}`);
   });
   assert.deepEqual(found, [], 'his middle is his x (heroPoint.ts heroMid), his feet his y (heroFeet)');
+});
+
+// ENG-BREATH audit (the lead 12-21): ENG-W4MID moved dotGuidePerch.ts findTarget's cx onto his middle and called it "draw only". It has
+// DECISION callers too: the tip queue's `gone` (DotGuide.tsx and tools/inspect/firsttimer.ts: trunk, vine, rope, log, foe) and the struggle
+// help's way on (DotGuide.tsx: trunk, vine, ledge). Those read only WHETHER a target is found, and for those topics that never depends on
+// where he is read from (cx ranks the candidates, which is drawing). Pinned here on the real engine's view: a filter on cx added to one of
+// those topics turns this red (PLANTED), and then the decision has moved off the live game's read (px + pw / 2) and needs the lead.
+test("findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2", async () => {
+  const { findTarget } = await import('./dotGuidePerch.ts');
+  const { emptyGuideView } = await import('./dotGuideView.ts');
+  const DECIDE = ['trunk', 'vine', 'rope', 'log', 'foe', 'ledge'] as const;
+  const seen = new Map<string, number>();
+  const bad: string[] = [];
+  for (const id of ['1-1', '1-3', '2-2', '4-5']) {
+    const r = new RealPlay(id, 1);
+    const e = r.e as unknown as Eng & { guideView(o: object): Parameters<typeof findTarget>[1]; viewCssH: number; currentStage: { config: { levelWidth: number } } };
+    e.viewCssW = 412;
+    e.viewCssH = 915;
+    e.zoom = 1;
+    const W = e.currentStage.config.levelWidth;
+    for (let x = 200; x < W; x += 157) {
+      for (const face of [1, -1] as const) {
+        e.player.x = x;
+        e.camera.x = x - 206;
+        const v = e.guideView(emptyGuideView());
+        (v as { facing: number }).facing = face;
+        const ahead = { ...v, px: v.px + v.pw / 2 };
+        for (const t of DECIDE) {
+          const a = !!findTarget(t, v), b = !!findTarget(t, ahead);
+          if (a) seen.set(t, (seen.get(t) ?? 0) + 1);
+          if (a !== b) bad.push(`${id} x ${x} facing ${face} ${t}: from his middle ${a}, from px + pw / 2 ${b}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(bad, [], 'a decision topic found from one read and not the other');
+  // (the check has teeth only where targets are found: every decision topic but rope is found somewhere on these four stages)
+  for (const t of ['trunk', 'vine', 'log', 'foe', 'ledge']) assert.ok((seen.get(t) ?? 0) > 0, `${t} is found somewhere (${[...seen].join(', ')})`);
 });
