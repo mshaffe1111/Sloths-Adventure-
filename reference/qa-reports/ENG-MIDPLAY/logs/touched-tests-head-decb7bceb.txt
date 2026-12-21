@@ -33,3 +33,15 @@ src/game/fernLamp.test.ts: # pass 3 # fail 0 EXIT 0
 src/game/findWords.test.ts: # pass 1 # fail 0 EXIT 0
 src/game/fix43.test.ts: # pass 7 # fail 0 EXIT 0
 src/game/flagSpan.test.ts: # pass 2 # fail 0 EXIT 0
+src/game/flowerReach.test.ts: # pass 4 # fail 0 EXIT 0
+src/game/forgive.test.ts: # pass 5 # fail 0 EXIT 0
+src/game/friendsCamera.test.ts: # pass 7 # fail 0 EXIT 0
+src/game/gen2/builtOnArcs.test.ts: # pass 2 # fail 0 EXIT 0
+src/game/gen2/promises11.test.ts: # pass 2 # fail 0 EXIT 0
+src/game/gen2/variety.test.ts: # pass 10 # fail 0 EXIT 0
+src/game/gen2/w5Arena.test.ts: # pass 15 # fail 0 EXIT 0
+src/game/gen2/w6Rooms.test.ts: # pass 15 # fail 0 EXIT 0
+src/game/gen2/w6Swim.test.ts: # pass 6 # fail 0 EXIT 0
+src/game/gen2/w7Rooms.test.ts: # pass 11 # fail 0 EXIT 0
+src/game/gen2/w8Rooms.test.ts: # pass 19 # fail 0 EXIT 0
+src/game/gen2/worlds/w2Arc29.test.ts: # pass 14 # fail 0 EXIT 0

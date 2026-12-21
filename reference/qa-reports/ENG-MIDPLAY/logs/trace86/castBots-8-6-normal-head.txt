@@ -1,0 +1,5 @@
+castBots 8-6, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 40/40; under the floor 0; time median 320.6 s (min 275); hits 159 lives 31 (foe:boa 171, pit 19); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 197.9 s (min 158.9); hits 101 lives 29 (pit 25, foe:boa 104, other 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 169.5 s (min 145.4); hits 98 lives 13 (foe:boa 102, pit 9); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 71d05dbba
