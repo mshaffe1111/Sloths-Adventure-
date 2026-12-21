@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 3:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -37,12 +37,12 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.16 FREEZE 2 311950c38. CHECKED 12-21: main c5c433d56
   differs from 311950c38 only in reference/qa-reports/REL-48 files, so the link already IS the live game; no rebuild needed.
 
-## TWO LEADS (found 2:58 PM; Matt's to settle; nothing new starts until he does)
-- The last lead, session_01FhBbYNaMzqjyr4Y3Ldjhke, is RUNNING: Matt spoke to it at 2:47 PM ("Start now", its commit b3c36c1e6 on
-  ccr-30301e37-pzupmq) and it was writing its own REL-49 / LOADFAST / danger-watch / World 5 briefs for the same branch names
-  (CHECKED in its event list). Matt said "Lets start" HERE at 2:02 PM; this session's seven lanes have run since 2:10 PM.
-- Sent to it (priority now): every lane, hash and ruling, and the ask not to start a second set. Whichever session Matt names keeps all
-  seven lanes; the other hands over and stops. Until then this session keeps the running lanes looked at and starts nothing.
+## One lead (settled 3:03 PM by Matt)
+- Two lead sessions were live from 2:47 to 3:03 PM (Matt typed "Lets start" here at 2:02 PM and "Start now" in the 12-20 lead's
+  session at 2:48 PM). The 12-20 lead stopped its four duplicate lanes at 2:59 PM before any pushed (CHECKED: no such branch on the
+  remote). Matt's answer in that session, read by this lead in its event record: "Session start leads". This session leads; the
+  12-20 lead (session_01FhBbYNaMzqjyr4Y3Ldjhke) is closed and points Matt here.
+- OWED from its list: check Matt's handoff doc (artifact Y664eSHsuhSWhwQAq52pVa) says 0.10.16 under "Where we are today".
 
 ## What reaches Matt today
 - 4-7 "Off the Edge" on his test link as 0.10.17, with World 4's wait-place marks and the soil-seam fix, once REL-49's full set is
@@ -166,3 +166,6 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   character long by the lead: his miss, a typed hash). The lead looked: the last lead's session is live and Matt is in it.
   ENG-W5A's job 2 plan (a 'stump' kind in patience.ts, run by W5Play; World 4 untouched) accepted with three conditions.
 - 2:58 PM: TWO LEADS found and told to the last lead and to Matt. See the section at the top.
+- 2:59 PM: REL-49's zones.test part 1 (0b87cf8f7, REPORTED; the lead reads the diff at the next look): spray lifts counted, the one
+  red left is the count "0 zones and 2 pieces laid, 3 asked". A hidden crash on the next two lines (an absent zone list) gets a guard.
+- 3:04 PM: ONE LEAD again: Matt chose this session (3:03 PM, CHECKED in the other session's record). New work may start again.
