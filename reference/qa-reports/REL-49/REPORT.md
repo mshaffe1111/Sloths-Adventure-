@@ -119,6 +119,16 @@ ENG-47FIX's pagebot47.mjs and trace.py, a fresh save, lessons on, every waiting 
   scenes). DotGuide.tsx times cards on the wall clock (8 uses of performance.now / Date.now); the measured pacing (polls per 10 game-s)
   is the same in every run, so the mechanism is NOT proven. Sent to the lead 3:23 PM.
 
+## After the lead's rulings (each its own commit, [skip ci])
+- **J1 `22cac686d`**: ENG-STACKSEAM (t-eng-stackseam `56f9b77eb`), from its base `a3606cc4f`, 0 conflicts, test files only
+  (groundStack.test.ts and towerGround.test.ts: the recorder carries globalAlpha through save/restore; tools/inspect/stackseamShoot.mjs);
+  code patch-id = the lane's (4f4df7cf9f6c); 46 pictures off. Alone: groundStack 17/17, towerGround 3/3. The groundStack red was the
+  test's recorder, not a seam on the page (the lead opened the crops).
+- **Ruling B `8e87dbe60`** (Matt 5:48 PM ET: "Hey, I'll let you decide things like this."; the lead decided B, with two words at 6:09 PM):
+  zones.test.ts only. A generated level keeps the count line exactly; a hand-made level (DIRECT_LEVELS) lays, on both settings, at least
+  one zone or piece of its world's kinds (HAND_KINDS: World 3 dark or spores, World 4 wind), built and reachable. Proof (logs/phase1/
+  zonesB/): before 20/21, after 21/21 (the ZONES counts line identical); plants 1-5 red by their lines (in the commit's message).
+
 ## Known, accepted (named, not fixed in this release)
 - **way.4-7 shown twice on the adult page runs** (the lead's ruling, accepted as named for 0.10.17): on the union, in 3 of 3 adult runs
   (adult N upright x2, adult N sideways x1), "Dot turns her bare patch away so it won't show. It shows." starts at ~75 s (x 29,4xx),
