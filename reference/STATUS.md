@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 7:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 7:55 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -61,7 +61,7 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
    card's time (engine.ts:4268); the climb-down lesson where no way down; 4-5's first net knot upright: Dot half off-screen; Dot's danger watch leaning ahead of him (design question); 4-7 upright: Pokey's exit words under Dot at the door.
    Art: soil seams in w5/w6/w7/w10 (2-5 px at their own brick seam). tools/inspect/soilseam.cjs RED 1 (1-1 zoom 1 edge
    sharpness 0.51 vs its 0.5 on a 3.1/255 six-row change; one-row 1.6/255; no visible edge): spread the ramp at zoom 1, line unmoved.
-CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over
+CARRIED: 8-9 Normal unbeaten by every bot tier (0/40, base; MIDPLAY 12-20); child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over
 "Touch the door!" (4-8); only the last hint due in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400.
 
 ## Scoreboard (levels live / hours per level / dollars per level)
@@ -156,3 +156,4 @@ CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames
 - 7:48 PM: MIDPLAY STOP (REPORTED): 8-6's moves are NOT the kick reach. With only the kick read switched back, the 4 moved seeds (child 9: 293.9 -> 333.1 s, 0 -> 2 lives, 3 -> 9 hits; child 29 better; expert 24 and middle 8 +1 boa hit) still replay as head. Replaying heart-fall, band, danger, behind one at a time; child 9 first. Queue paused. Ruling waits on the cause.
 - 7:50 PM: LANE LOOK (:49). AIRFAST2 7e10cff11: lead READ its REPORT. The count I asked: of 1-1 Easy's 8 checks, the kept floods already hand back every recheck's 137 (548 of 685 kept); checks 7 and 8 (easyHoldSoften) make 272 new floods, 7 because 1-1's flown arcs are NOT passed on the Easy recheck (to examine: intended or not), 8 by the hold. No whole result reusable exactly; next idea: reuse the walk graph where only pickups moved (checks 3-6). Tests 186/188 run, stageSheets #794 and levels.test 4-9 flag gap INHERITED (red on base 6de38171b too); tsc, generality, lock 102/102, lcdump 0 differ. DRAW59 79cf2ee48: survey logs pushed, head re-measure running. MIDPLAY b0fd7bf5c: 8-6 trace logs pushed, one-reader replays running. MIDCAST: no push yet (started 7:47). Lesson: a git fetch naming a branch that isn't there aborts the whole fetch; fetch new branches alone.
 - 7:52 PM: MIDPLAY 8-6 CAUSE (4c0e24a2a, REPORTED): item 4's Dot danger watch (dotGuideWatch inDanger, DANGER.foeDx 190), not the kick. With that reader alone switched back all four moved seeds replay base exactly; any other reader switched back, head exactly. The bots keep the page's tip queue (firsttimer.ts:1112), so a tip may now start with a boa 190-212 px ahead (and one 168-190 behind now holds it). RULED A: the reader does what its number says; foeDx unmoved; nothing re-tuned. QUEUED (design, later): should Dot's danger watch lean ahead of him on purpose (the misread leaned it 22 px ahead)?
+- 7:55 PM: MIDPLAY 8-9 (REPORTED): INHERITED, every Normal tier PASS 0/40 on base and head alike (today's 8-9, an older-world stage; noted for World 8's rebuild). Moved: adult Easy +3 jaguar hits (pass 7/40, lives, median unchanged), tracing; four Normal tiers slightly better. Queue resumed at 1-1.
