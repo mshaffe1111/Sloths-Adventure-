@@ -246,6 +246,9 @@ export const TROLLEY = {
   seatUp: TO.drawH - TO.seat.top,
   seatOut: TO.foldedX,
   seatUnder: TO.seat.w - TO.foldedX,
+  /** bark it needs between him and its end, past the seat's reach, to offer it (px): closer than that (he walked up to it while it paused
+   *  at a turn), it holds still with its seat folded: the seat never folds out onto him */
+  seatRoom: 4,
   /** the seat folding out, offered, folding away (s) */
   out: 0.35,
   wait: 3.0,
@@ -345,8 +348,9 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
   const over = (x: number) => trolleyGap(x, inp.mid, 1) < -2 && trolleyGap(x, inp.mid, -1) < -2 && inp.feet < tr.y - T.h - 2;
   const inWay = (x: number, dir: -1 | 1) => near && !inp.onTop && ((ahead(x, dir) && trolleyGap(x, inp.mid, dir) < T.reach) || over(x));
   const offer = (dir: -1 | 1) => {
-    // (over it, not beside it: it only holds still, seat folded, till he has come down)
-    if (!ahead(s.x, dir)) return;
+    // (over it, not beside it: it only holds still, seat folded, till he has come down; and right up against it, with no room for the
+    //  seat, the same: it holds, folded, till he has stepped back or gone over)
+    if (!ahead(s.x, dir) || trolleyGap(s.x, inp.mid, dir) < T.seatOut + T.seatRoom) return;
     Object.assign(s, { phase: 'offer', t: 0, seat: dir });
     offered = true;
   };
