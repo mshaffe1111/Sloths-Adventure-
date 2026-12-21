@@ -896,7 +896,7 @@ export default function App() {
           // (the last few ride along: two lines in one frame are both said, DotGuide.tsx GuideFeed)
           onGuide: (text, seconds, passed, o) =>
             setGuideLine((g) => {
-              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}), ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}), ...(o?.thing ? { thing: o.thing } : {}) };
+              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.gustLane !== undefined ? { gustLane: o.gustLane } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}), ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}), ...(o?.thing ? { thing: o.thing } : {}) };
               return { ...line, recent: [...(g?.recent ?? []).slice(-5), line] };
             }),
           onStageStats: (s) => {

@@ -69,6 +69,9 @@ export interface GuideLine {
    * (QA, 5-2, 2026-10-26: the cake, thread and tray tips were dropped unseen because she had already jumped and punched.)
    */
   thing?: boolean;
+  /** ENG-CARDLIFE job 4 (the lead 12-19 7:43 PM): the gust lane (zone index) this line is about: the lane's zone line, or a kit tip naming a
+   *  thing of that lane (the chimes'). ONE card per gust: when the tip goes up, that lane's zone line still WAITING is not said (begin) */
+  gustLane?: number;
   /**
    * one line of a scene played in a stage (5-5's pouch scene, w5Lines.ts W5_POUCH): a story line, but the next one follows after a
    * breath, not a story aside's long wait, so the people in it talk to each other
@@ -841,6 +844,12 @@ export class GuideQueue {
   }
 
   private begin(line: GuideLine, now: number, base: number): void {
+    // (ENG-CARDLIFE job 4: ONE card per gust. A tip about a thing of a gust lane (the chimes) going up says what that lane's zone line would:
+    //  a gust is coming. Its zone line still waiting is not said after it (4-6 on the page: the gust line sent first waited behind the chime
+    //  tip and came up after it). The zone line up first keeps the tip after it: they teach two things, the beat and then the chimes)
+    // (the lead's ruling (B), 12-19 7:55 PM: only a gust line that is not a first-time teach: DotSay.say strips the mech of a line whose thing
+    //  is already taught, so one that still carries it teaches how to read the beat, and is said: queueThree.test 1)
+    if (line.gustLane !== undefined && line.named) this.waiting = this.waiting.filter((w) => !(w.line.gustLane === line.gustLane && !w.line.named && !w.line.mech));
     const rep = this.saidAt.has(line.key) || (this.heard.get(norm(line.text))?.n ?? 0) > 0;
     this.cur = { line, startedAt: now, base, n: ++this.n, ...(rep ? { rep } : {}) };
     // (the tap's lesson: on Dot's first card that waits to be read; a move tip closes when its move is done, and Pokey's own thought
