@@ -1,8 +1,49 @@
-# ART-W5PROPS report (updated 5:58 PM ET, 12-21)
-**State:** step 2 takes and sheet back and pushed (reference/art/w5-props2/step2/); WAITING for the lead's picks. Nothing cut yet.
-**Exact next step:** on the lead's picks, cut w5-props2.webp + rects.json locally from step2/takes (no new sandbox needed unless A1 is repainted).
+# ART-W5PROPS report (updated 6:05 PM ET, 12-21)
+**State:** THE CUT IS DONE and pushed, for the lead to show Matt. Nothing is wired (ENG-W5B registers the sheet).
+**Exact next step:** the lead shows Matt reference/art/w5-props2/mock-sheet.jpg; on his word ENG-W5B wires w5-props2 from rects.json.
 
-Money: step 1 ~$1.60 + step 2 ~$1.15 = ~$2.75 of $8 (full limits, upper bounds; REPORTED from the limits, not the bill).
+Money: ~$2.75 of $8 (step 1 ~$1.60 + step 2 ~$1.15, full limits, upper bounds). The cut ran locally: $0.
+
+## The cut (CHECKED by me: the sheet, check-edges-dark.png, check-b1-b2-registered.png and every mock panel looked at)
+- src/assets/props/w5-props2.webp: 2048x498, 212 KB, 13 pieces at 3x their game size. rects.json has, for each piece:
+  - x, y, w, h (sheet px) and drawW, drawH (game px);
+  - soft pieces: walkTopY and sinkPx 3; stumps: topY (the flat top);
+  - trolleyOffer: seat {x 0, w 42.2, top 36.4} and folded_x_in_this_frame 19.6.
+- Keyed sources: reference/art/w5-props2/src/*.png. Catalog rows in inventory/w5.json's column order: catalog-rows.json (NOT wired).
+- Made by reference/art/w5-props2/cut.py from step2/takes.
+- Pieces (game px; Pokey 89):
+
+| Piece | Take | Size |
+|---|---|---|
+| bolsterA | a2 s23 | 280x44 |
+| bolsterB | a2 s37 | 280x43 |
+| mossBedA | a3 s23 | 222x40 |
+| mossBedB | a3 s11 | 240x37 |
+| trolleyFolded | b1 s23 | 91x72 |
+| trolleyOffer | b2 from23 s11 | 111x72 |
+| wheel | b3 s11 | 30x30 |
+| pot | c1 s23 | 62x36 |
+| rugA | c2 s37 | 92x40 |
+| rugB | c2 s23 | 90x40 |
+| cup | c3 s11 | 41x34 |
+| stumpA | d1 s37 | 70x75 |
+| stumpB | d1 s23 | 70x72 |
+
+- B1/B2 registered: B2 is built from B1's own pixels everywhere except the lower-left, where the seat moved. The edit redrew every line a few px, so the top, teapot, right legs and right wheel are B1's exact pixels in both frames. The seam (feathered 6 px) runs below the lace, left of the right leg. The difference panel shows only the lower-left changing. B2 grows 19.6 px to the LEFT only.
+- Keying: the background colour taken from each take's border. Gaps between legs and spokes in the exact key colour are cut out. Painted ground shadows (the key colour darkened) are removed on the bolsters, pot, rugs and stumps. A white rim is peeled on the stumps, rolls, moss, pot, rugs and wheel. Every edge is recoloured from 3 px inside, so there is no key spill. On dark and brown ground: no halo seen (check-edges-dark.png).
+- Mocks: every piece on World 5's real ground at the game's zoom, measured from Pokey in each still (upright 140 device px = zoom 1.57; sideways 116 = 1.30). 7 upright panels (390x844 at 2x) and 4 sideways (844x390). One sheet for Matt: mock-sheet.jpg. Soft pieces sit 3 game px into the ground line.
+
+ROUGH, named:
+1. The wheel's spoke gaps are painted pale mint, not see-through (cutting them would cut the cream spokes).
+2. B1 s23 has small gold wheels of its own, as the lead picked it. If the engine turns B3 wheels, they should sit over those.
+3. The pot is 36 tall, not 50 (the take is wide; nothing is stretched).
+
+## Next
+A1 flat cushion, for the next World 5 paint batch (no sandbox for it alone). Spec line: "one wide flat tufted floor cushion lying on
+the ground, seen exactly side-on (flat side view, no perspective, no top surface visible beyond a thin edge), about 150x44 game px
+(three and a half times as wide as tall), dusty rose velvet, softly puffed edges, one button dimple, cream lace trim along its side;
+the only object in the picture"; negative "three-quarter view, perspective, top view, chair, armchair, sofa, chaise, back, backrest,
+arms, armrest, legs, feet, second object, furniture"; on mint, 1792x512, seeds 11/23/37.
 
 ## Step 2 (CHECKED: looked at sheet-phone.jpg and the A takes at full size by me)
 | Piece | Verdict |
