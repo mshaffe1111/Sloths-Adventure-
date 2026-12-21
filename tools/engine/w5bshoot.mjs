@@ -33,6 +33,19 @@ let shots = 0;
 
 /** each toy's scenes: (h) => shots, h the page helpers */
 const SCENES = {
+  async glide(h) {
+    // (the stage again from its start: the glide-in plays on entering; its first, middle and landing frames)
+    const state = () => h.read(() => { const e = window.__engine(); return { arriving: !!e.arriving, t: +e.gameTime.toFixed(2), cam: [Math.round(e.camera.x), Math.round(e.camera.y)] }; });
+    await h.page.evaluate((id) => window.__play(id), toyId);
+    for (let i = 0; i < 30 && !(await h.read(() => !!window.__engine()?.arriving)); i++) { await h.page.clock.runFor(50); await sleep(100); }
+    await h.step(300);
+    await h.shot('1-glide-in-first', state);
+    await h.step(1000);
+    await h.shot('2-glide-in-middle', state);
+    for (let i = 0; i < 40 && (await h.read(() => !window.__engine().player.grounded)); i++) await h.step(100);
+    await h.step(200);
+    await h.shot('3-glide-in-landed', state);
+  },
   async trolley(h) {
     const tr = await h.read(() => window.__engine().w5.trolleyView.map(({ tr }) => ({ x0: tr.x0, x1: tr.x1, y: tr.y })));
     const st = (i = 0) => h.read((i) => { const e = window.__engine(); const v = e.w5.trolleyView[i].st; return { x: Math.round(v.x), phase: v.phase, seat: v.seat, him: e.w5.softNow.phase }; }, i);
@@ -127,8 +140,8 @@ try {
         console.log('shot', path.basename(file), JSON.stringify(p), state ? JSON.stringify(await state()) : '');
       },
     };
-    // (the stage's intro card has its few seconds first)
-    await step(5500);
+    // (the stage's intro card has its few seconds first; the glide-in replays its stage itself)
+    if (toyName !== 'glide') await step(5500);
     await SCENES[toyName](h);
     await ctx.close();
   }
