@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -166,3 +166,4 @@ CARRIED: 8-9 Normal unbeaten by every bot tier (0/40, base; MIDPLAY 12-20); chil
 - 8:11 PM: MATT 8:10 PM: "So let's do the push right now." REL-48 told to open the PR (release-0.10.16 2388292ea -> main, not a draft). And World 5's way (verbatim in Matt's rulings): 3 games a level with why, he picks, 3 pitch agents, the lead pitches, he picks the main one, the lead adds the best of the other two. W5-SCOUT brief written.
 - 8:12 PM: W5-SCOUT STARTED 8:12 PM (session_01FhBbYNvXCSPSUGvm8kMDMg, designer, high). The three 12-19 raters archived (R2 $8.87 now; R1 $12.20 and R3 $8.78 were already archived).
 - 8:13 PM: REL-48's create-PR call was DENIED by its own session's permission check; it did not retry. The lead opened it from this session on Matt's word: PR #93 https://github.com/mshaffe1111/Sloths-Adventure-/pull/93, release-0.10.16 -> main, draft false, head 2388292ea, mergeable clean (CHECKED via the API). Body = REL-48's PR-BODY.md with the lead's session line. W5-SCOUT start 8:13 (t-w5-scout at 73015faee).
+- 8:16 PM: MIDCAST checkpoint (60a71329a): 10-10, 10-8, 10-6, 10-5 IDENTICAL (lead diffed 10-10's base/head summary lines: identical, CHECKED); 10-9 and 10-7 a few more hits on some Normal tiers, passes unchanged; the danger watch alone returns them to base: covered by ruling A. Inherited: 10-7 Normal pass 0/40 every tier on base (an older-world stage). Pace 3-8 min a stage; ~12-15 more by its stop.
