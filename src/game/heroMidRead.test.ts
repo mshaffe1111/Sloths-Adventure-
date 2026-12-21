@@ -50,12 +50,9 @@ test("2-2's breathing rows are aimed from his middle: each row's soonest is its 
   for (const w of e.breathWatch) assert.ok(Math.abs(w.soonest - Math.max(0, w.mark - e.player.x) / PHYS.maxRun) < 1e-9, `row at mark ${w.mark}: soonest ${w.soonest} from his x ${e.player.x}`);
 });
 
-test('no engine.ts reader adds half his width to his x or his height to his feet (but the next job\'s three, by name)', () => {
+test('no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the kick reach, the heart-fall gap and the tip band; the chase lead by name)', () => {
   const lines = fs.readFileSync(new URL('./engine.ts', import.meta.url), 'utf8').split('\n');
   const known = new Map([
-    ['const cx = p.x + p.width / 2, cy = p.y - p.height / 2;', 1], // somethingToKick: the kick reach (next engine job)
-    ['const cx = p.x + p.width / 2;', 1], // heartFall: which gap he fell at (next engine job)
-    ['const feet = p.y + p.height;', 1], // the tip band (next engine job)
     ['const mid = p.x + p.width / 2;', 1], // the camera's chase lead: 1-8's chase framing rests on it (the lead's call; ENG-W4MID REPORT)
   ]);
   const read = /\b(this\.player|p)\.x \+ (this\.player|p)\.width\b(?!\s*\*)|\b(this\.player|p)\.y \+ (this\.player|p)\.height\b(?!\s*\*)/;

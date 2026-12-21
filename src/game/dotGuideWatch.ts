@@ -5,6 +5,7 @@
 import type { MoveId } from './dotGuide.ts';
 import type { GuideView } from './dotGuideView.ts';
 import { dotText } from './dotLines.ts';
+import { viewMid } from './heroPoint.ts';
 
 const MOVES: readonly MoveId[] = ['run', 'jump', 'double', 'grab', 'climb', 'leap', 'glide', 'punch', 'kick', 'crouch', 'push', 'bounce'];
 /** a mushroom's spring launches him faster than any jump can (PHYS.bounceV 830 against jumpV 640): past this, it was a bounce */
@@ -90,7 +91,8 @@ export function inDanger(v: GuideView): boolean {
   if (v.hurt) return true;
   const held = v.climbing || v.swinging || v.hanging;
   if (!v.grounded && !held && !v.gliding && v.vy > DANGER.fallVy) return true;
-  const cx = v.px + v.pw / 2;
+  // (his middle, heroPoint.ts: px + pw / 2 read him 22 px ahead, ENG-MIDPLAY)
+  const cx = viewMid(v);
   for (let i = 0; i < v.enemies.length; i++) {
     const e = v.enemies[i];
     if (e.defeated) continue;

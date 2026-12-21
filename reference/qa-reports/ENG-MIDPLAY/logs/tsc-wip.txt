@@ -1,0 +1,2 @@
+src/game/midPlay.test.ts(72,15): error TS2352: Conversion of type '{ x: number; text: string; band: [number, number]; }' to type 'StageHint' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ x: number; text: string; band: [number, number]; }' is missing the following properties from type 'StageHint': pad, keys
