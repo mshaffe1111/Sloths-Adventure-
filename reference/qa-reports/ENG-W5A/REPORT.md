@@ -1,11 +1,19 @@
 # ENG-W5A: World 5's one rule (soft ground) and stand-to-find, with their toys
 
-**STATE: JOB 1 and JOB 2 built, tested and pushed on t-eng-w5base. NOTHING FROM THIS LINE GOES TOWARD MAIN until painted soft ground and
-Pokey's painted sleepy frames are wired (the lead's ruling 12-21): the side-on 'blink' stand-in on the live chairs lives on this branch only.**
-**EXACT NEXT STEP:** BAR_NEXT
+## OWED (read first)
+**NOTHING FROM THIS LINE GOES TOWARD MAIN until these three are painted and wired (the lead's ruling 12-21):**
+1. **Painted soft ground** (a cushion, a moss bed): today soft is drawn as plain `moss_stone`, exactly like bark (the lead's paint job).
+2. **Pokey's painted sleepy frames** (ART-W5SLEEPY, `ART-SPEC.md`): today his side-on `blink` frame stands in while he stands heavy-eyed or
+   sits, under the old painted silk; nothing while he walks on soft. That stand-in shows on every live World 5 chair seat on this branch.
+   When they are wired, the cakes' and the steam's sleepiness moves to the same frames and `drawSleepyOnPokey`'s glow and moon ring and
+   W5Play.veil retire with it (one look for one feeling); not built now.
+3. **A bare stump** (ART-W5PROPS): the stump is World 5's painted `fernStump` (a broken stump behind a fern), the toy's named stand-in.
+
+**STATE:** JOB 1 (the rule, SIT retired, toy 5-81, bot skills) and JOB 2 (stand-to-find, toy 5-82, bot skill) built, tested, pushed on
+t-eng-w5base. Bar (a), (b), (c), (e), (f) in; (d) as below. **EXACT NEXT STEP:** BAR_NEXT
 
 Base main c5c433d56; release-0.10.17's union head f4538216778 merged in at f6f4d3706 (one conflict, threadFixtureStage.ts TOYS, both sides'
-rows kept). Final code head: HEAD_FINAL. Logs: `logs/` (each log's first line names it and its hash). Stills: `pics-soft/`, `pics-stump/`,
+rows kept). Final code head: b026c9ee4 (later commits: logs and this report). Logs: `logs/` (each log's first line names it and its hash). Stills: `pics-soft/`, `pics-stump/`,
 `pics-seam/` (390x844 upright and 844x390 sideways, 2x). Step 0's table: `STEP0.md`. The art lane's spec: `ART-SPEC.md`.
 
 ## What changed
@@ -22,8 +30,8 @@ rows kept). Final code head: HEAD_FINAL. Logs: `logs/` (each log's first line na
   W5Play mounts on any stage with `proto.w5` or a soft platform. Host carries `poke`, `easy`.
 - **His stand-in sleepy frame** (`heroStandard.ts` stdPick, `heroClips.ts` clipPick): his own side-on eyes-shut `blink` frame while standing
   heavy-eyed on soft or sat. STAND-IN (named below).
-- **The Seamstress** (the lead's ruling 12-21): she knits and never looks up or casts (`w5Play.ts` no longer calls `stepSeam`); the sheets
-  hang as scenery. Live stages that hold them: sheets 5-4 (3), 5-5 (4), 5-7 (2); the Seamstress 5-4 (1), 5-7 (1) (probe of the shipped
+- **The Seamstress** (the lead's ruling 12-21): she knits and never looks up or casts (her look-up, cast, lace and "!" deleted with
+  `stepSeam`); the sheets hang as scenery. Live stages that hold them: sheets 5-4 (3), 5-5 (4), 5-7 (2); the Seamstress 5-4 (1), 5-7 (1) (probe of the shipped
   builds, seed 1). Still: `pics-seam/`.
 - **Words** (the lead's, 12-21): W5_TEACH.soft / .sat / .stump; new-look text s51start, s51end, s52end, s54end changed; s54admire text null;
   every `old` kept exactly (5-5's sheet hint keeps its old words inline, w5Stages.ts). Badges.ts Silk Shaker: "Wiggle free of the silk N
@@ -46,10 +54,28 @@ rows kept). Final code head: HEAD_FINAL. Logs: `logs/` (each log's first line na
   silk + 5-4's lines (s54admire has no new-look card).
 
 ## The proof (counts lines copied from the logs)
-BAR_TABLE
+| Bar | Result (counts line as the log prints it) | Log |
+|---|---|---|
+| (a) toys 5-81 and 5-82, castBots' castRun seeds 1-12, every bot, both settings | `COUNTS runs 216 bad 0 (every tier to the shrine, 0 rescues, 0 strands, Easy never held past 2 s)`; 0 sits; stump petals 3/3 in 106 of 108 stump-toy runs, 2/3 in 2 (petals are optional) | `logs/toybar-seeds1-12.txt` (at e6120f988) |
+| (b) live World 5, 5-M and 5-1..5-10, seeds 1-12, all bots, both settings, base vs head | `COUNTS stages 11 rows 1188 moved 152; stages made unbeatable 0; NEW stranded ends 0 (5-M 108 and 5-8 9 end stranded in BOTH trees: inherited)`. Pass 5-1 107->108, 5-3 18->17, 5-7 103->101, 5-9 78->77; 5-M/5-6/5-8/5-10 moved 0. Cause of every moved row: the retired rule (bots no longer stop and shed silk; SOFT_SKILL walks them past seats), both directions | `logs/live-w5-diff.txt`, `logs/live-w5-base-c5c433d56.jsonl`, `logs/live-w5-head-ce8cb290e.jsonl` |
+| (c) the lock, 16 layouts x both settings, base vs head | JOB 1 alone: `COUNTS builds 3264 moved 32 stages moved ['5-1'] parts ['proto.w5']` (c5c433d56 vs ce8cb290e). Final: `COUNTS builds 3264 (head 3264) moved 32 stages moved ['5-1'] parts ['proto.w5']` (union f4538216 vs e6120f988). The one part is the retired `gentle` flag; every other stage identical. generalitycheck `PASS`; tsc 0 | `logs/lock-diff-*.txt`, `logs/lock-*.txt` |
+| (d) every test file importing a file I changed, one process each | TOUCHED_LINE | `logs/touched-*.txt`, `logs/dottips-tests.txt` |
+| (e) drawcheck, the toys alone, both shapes | `PASS (231 s; ...)`, 4 of 4 played (5-81 and 5-82, port and land). At my pre-merge head 5-81 failed on World 5's own shrine gradients (found, not mine; the union caches them) | `logs/drawcheck-toys.txt`, `logs/drawcheck-5-81-*.txt` |
+| (f) stills, 390x844 and 844x390 at 2x | soft: walking on soft, sat and held, mid-wiggle, popped off, set down, Easy standing up (both settings); stump: sparkle, standing by it, petal pops out, picked; the Seamstress knitting on at 5-4 | `pics-soft/`, `pics-stump/`, `pics-seam/`, `logs/shoot-final.txt` (at b388cae9a) |
+| tests new, RED on base, GREEN on head | `w5Soft.test.ts` 11/11, `softRow.test.ts` 12/12, `w5Stump.test.ts` 8/8, `stumpRow.test.ts` 11/11 (on the base they cannot load: SOFT, stepSoft, softHarness, stumpHarness and the 'stump' kind do not exist there). Planted: SOFT_SKILL.keepMoving off -> child sits 15x, 2 rescues; wiggle off -> held 10.03 s; STILL_SKILL.wait off -> 0 stump petals; a stump on soft -> lay.ts throws | the test files |
 
 ## Pictures, looked at as a player would
-POLISH
+- **Soft, walking over it** (`1-walking-on-soft-*`): Dot's "Soft makes you sleepy, Pokey. Don't stop on it." is up as he crosses. ROUGH: the bed
+  looks exactly like bark, and his eyes do not droop while he walks (no droopwalk frames): a player cannot see the soft or the droop yet.
+- **Sat and held** (`2-sat-and-held-*`): "Wiggle! Left, right, left, right!" is up at once, on Normal and Easy (after the Tips fix). ROUGH:
+  he reads "wrapped standing" (the old painted silk over his standing blink frame), not "sat in a seat".
+- **Mid-wiggle** (`3-mid-wiggle-*`): the same frame with a wobble; no strain pose. ROUGH: needs wiggle_l/_r.
+- **Popped off / set down** (`4-*`, `5-*`): reads right: a hop back the way he came, landing on the bark past the bed; the silk is gone.
+- **Easy stands up** (`3-easy-stands-up-*`): he hops off by himself at 2 s with no thumb: reads right.
+- **Stump** (`pics-stump/`): the sparkle reads as a bright star on the stump's top at phone size in both shapes (raised from 30 to 42 px
+  after the first shots, where upright it was about 10 css px and easy to miss); the petal pops up out of it and comes down at his paws:
+  reads right. ROUGH: the stump is the painted fernStump (behind a fern), not a bare stump.
+- **Seamstress** (`pics-seam/`): she knits on, eyes shut, as he lingers 4 s at her sheet; no tell, no lace.
 
 ## Stand-ins (for the lead)
 1. Soft ground drawn as the plain `moss_stone` ground: it looks exactly like bark. Needs painted soft ground (the lead's paint job, queued).
@@ -58,10 +84,17 @@ POLISH
 3. Sat = that frame under the old painted silk (webSplat + cocoon fx): reads "wrapped standing", not "sat in a seat".
 4. The stump: World 5's painted `fernStump` (a broken stump behind a fern), not a BARE stump; the sparkle is the painted boss-fx spark.
 
-## OWED
-- When the painted sleepy frames are wired (the art's own wiring job): the cakes'/steam's sleepiness moves to the same frames, and
-  `drawSleepyOnPokey`'s glow and moon ring and W5Play.veil retire then (the lead's ruling 12-21: one look for one feeling). Not built now.
-- Dead code now: w5Kit `stepSeam`/`SeamState` (no caller since she only knits) and `admiring` (its tests only). Left for the lead's call.
+## The lead's rulings applied (12-21)
+- Silk Shaker thresholds stay 5 / 40 / 150 until the first rebuilt World 5 levels exist. Counts sent: at head the bots sit 0 times on every
+  live stage (SOFT_SKILL keeps them moving), so 0 wiggle-frees a run; the old rule's sheds (base, 60 Normal runs a stage): 5-1 2, 5-2 7,
+  5-4 2, 5-5 1, 5-7 27, 5-9 20, others 0 (at most 0.45 a run). A human's sits are bounded by the live soft seats: 5-1 10, 5-2 2, 5-3 1,
+  5-5 4, 5-7 14, 5-9 11 (seed 1).
+- The live-stage bot moves are accepted as the cost of one rule; the per-row list is `logs/live-w5-diff.txt`.
+- Dead code deleted (new replaces old): w5Kit `stepSeam`, `SeamState`, `SeamPhase`, `newSeam`, `admiring`, `SHEET`, `inSheet`,
+  `SEAMSTRESS.watch/tell/cast/rest`; W5Play's seams, lace throw and her tell's "!"; their tests.
+- The sparkle: kept as it is. It is not a code star: it is World 5's painted 6-frame `spark0..5` (boss-fx.webp, drawFx), twinkling, grown
+  to 42-58 px. The HUD's `icons/sparkle.webp` is an 80x80 UI icon (inventory B4, layer 'ui', no world): drawing it in the world needs a new
+  image-load path in w5Play, its catalog row moved and the chunk plan checked, more than a few lines.
 
 ## Found, not mine
 - drawcheck on 5-81 at my pre-merge head failed on World 5's own exit shrine (`w5Look.ts drawShrineArt` createRadialGradient x2): the
