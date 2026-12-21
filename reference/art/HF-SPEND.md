@@ -278,3 +278,10 @@ Decided by the lead (2:05 PM ET): the parked 12-12 take hf41/cut/gorge-face-b.we
 both edges (cuts down the dark cracks, never a fade). This replaces Next item 5's planned HF run for the moss rock's second take.
 No sandbox, no job: $0. File: hf41/cut/gorge-face-b2.webp (README.md there). Balance unchanged: ~$52.66 (ESTIMATED).
 
+
+## 2026-12-21 (ART-W5PROPS: 5-1's cushions, tea trolley and hop props; the lead's brief ce5eeedfd, cap $8, step 1 cap $3.50)
+Decided by the lead (brief briefs-1221/art-w5props.txt). Step 1: spec reference/art/w5-props2/step1/spec-w5p1.json (a74e77807): A1-A3,
+B1, B3, C1-C3 x3 seeds (Qwen-Image + style LoRA 0.8, gen789.py) and 3 B2 edits of the B1 takes (Qwen-Image-Edit-2511): 27 takes.
+Balance before: ~$52.66 ESTIMATED less ART-W5SLEEPY's $9 cap = ~$43.66 planned against (~$10 stays in reserve). Logged 3:01 PM ET.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
