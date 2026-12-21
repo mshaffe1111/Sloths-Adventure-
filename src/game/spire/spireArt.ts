@@ -1,0 +1,421 @@
+/**
+ * The turning spire's drawing (spire.ts has the numbers): the rock as ONE seamless strip drawn in vertical slices round the front half,
+ * its round shading, and its ledges drawn in slices at their own depth off the rock (the far lip of a ledge past the rock's edge first,
+ * so the rock hides its inner part). Everything here is baked once (PERFORMANCE-RULES §2.1-2.3) and stamped with drawImage: no gradient,
+ * blur, filter, clip or readback per frame, and no allocation in the frame.
+ *
+ * The rock, its crown and its ledges' lips are the lead's paintings (SPIRE_PAINT, 12-19; ENG-49A's first proof stood code-baked stand-ins in
+ * at the same size for the frame cost; this replaced them).
+ */
+import { CRUMBLE_HOLD } from '../regrow.ts';
+import { circ, lipLimit, sliceWidth, stripU, type SpireSpec } from './spire.ts';
+
+/** the baked pictures' scale (px of picture per world px): q0 draws at 2x */
+const TS = 2;
+/** the spire's ledge look: stone, and the crumble tip it names (Dot's line for a crumbling ledge drawn so; the lead's words 12-19:
+ *  "Shaky branches drop" was said over stone slabs). The engine sets it for a spire stage (lessons.ts setLessonLookTip, helpRung's words) */
+export const LEDGE_LOOK = { name: 'stone', crumbleTip: 'lesson.crumble.stone' } as const;
+/** the far face's own light: a cool, dim wash over the view, this strong at the far face's middle (farness 1); and its falls behind the
+ *  spire, this much wider than the rock each side (world px on the screen) */
+export const FAR_LIGHT = { tint: 'rgb(28, 46, 72)', alpha: 0.3, fallsOut: 110 } as const;
+/** a ledge's drawn face (world px): its top band and its full height under its floor line */
+export const LEDGE_FACE = { top: 9, h: 46 } as const;
+/** how many shades of the ledge picture (lit at the front, dimmer to the edges) */
+const LEDGE_SHADES = 10;
+/** the camera looks down on the spire this much (radians): a ring's sides stand higher on the screen than its front, so the stone
+ *  courses and the ledges bow round it (the round read). At the front, where he stands, it moves nothing */
+export const SPIRE_TILT = 0.16;
+const TILT_SIN = Math.sin(SPIRE_TILT);
+/** how far up the screen a point at angle `a`, `r` px from the axis, is drawn by the tilt (world px; 0 at the front) */
+const rise = (r: number, a: number): number => r * (1 - Math.cos(a)) * TILT_SIN;
+
+/** a ledge as the drawing reads it (an engine platform is one): a crumbling one (type 'fragile') shakes and darkens while its timer runs
+ *  (fragileTimer, of crumbleAfter or the engine's 1.1 s) and is not drawn while broken (it grows back: regrow.ts) */
+export interface SpireLedge { x: number; y: number; width: number; type?: string; fragileTimer?: number; crumbleAfter?: number; hold?: number; broken?: boolean; /** drawn by its own
+   *  painted piece (a frond's bridge, a bud's pad: w4Play.ts), never as a stone ledge */ art?: string }
+/** a crumbling ledge's shake while it goes (world px at its worst) and the engine's hold when it names none (s; engine.ts) */
+const CRUMBLE = { shake: 1.6, hold: CRUMBLE_HOLD } as const;
+
+/** a baked picture as the frame draws it: an ImageBitmap (§2.12), or the canvas where a browser has no OffscreenCanvas */
+type Pic = ImageBitmap | HTMLCanvasElement;
+interface Baked { r: number; c: number; rows: number; rock: Pic; shade: Pic; crown: [Pic, Pic] | null; ledges: Pic[] | null }
+let baked: Baked | null = null;
+
+/** the painted pictures (the lead's re-cut 12-19, reference/art/hf48v/cut/README-49.md; src/assets/w4-49), at TS (2x):
+ *  - the WALL, 718 x 720, seamless both ways, eight courses of 90 (COURSE world px each): repeated round C, its width scaled so a whole
+ *    number of tiles goes round (no seam at the turn), and down from the ring line (it starts on a mortar line, so every ring's floor is one);
+ *  - the CROWN, 1424 x 427 keyed, seamless left-right: the spire's broken top, laid with its foot `foot` world px down over the wall's top
+ *    (it ends on a whole course), never faded into the wall; repeated `tiles` times round C;
+ *  - the LEDGE LIP: its left cap, its middle (repeated along a ledge) and its right cap, LEDGE_FACE.h tall. */
+export const SPIRE_PAINT = {
+  wall: new URL('../../assets/w4-49/spire-wall.webp', import.meta.url).href,
+  crown: new URL('../../assets/w4-49/crown-band.webp', import.meta.url).href,
+  capL: new URL('../../assets/w4-49/ledge-lip-capL.webp', import.meta.url).href,
+  mid: new URL('../../assets/w4-49/ledge-lip-mid.webp', import.meta.url).href,
+  capR: new URL('../../assets/w4-49/ledge-lip-capR.webp', import.meta.url).href,
+} as const;
+/** a stone course (world px) and the wall tile's height (world px: eight courses) */
+export const COURSE = 45, WALL_H = 8 * COURSE;
+/** the crown: its foot this far down over the wall's top (world px; README-49: 22 px at 2x), and how many of it go round C (2: its stones
+ *  0.7x as wide as painted; one would stretch them 1.4x, the nearer to the wall's 0.93x) */
+export const CROWN = { foot: 11, tiles: 2, /** drawn to this angle each side, not to the rock's edge: past it the turn squeezes a broken stone
+  *  standing up out of the band to a dark sliver a few px wide, a line up the rock's edge into the sky (the lead's send-back 12-19);
+  *  here (cos 0.2) the crown's edge is 2.3% of r from the rock's, under the edge's shading */ limb: Math.acos(0.2) } as const;
+/** the wall's tiles round C: as many as keep its width nearest as painted */
+export const wallTiles = (cPx: number, tileW: number): number => Math.max(1, Math.round(cPx / tileW));
+
+type Paint = keyof typeof SPIRE_PAINT;
+const paint: Partial<Record<Paint, HTMLImageElement>> = {};
+let paintStarted = false;
+/** start loading the spire's painted pictures (once; the engine at a spire stage's start). A bake made before they are in is made again */
+export function warmSpireArt(): void {
+  if (paintStarted || typeof Image === 'undefined') return;
+  paintStarted = true;
+  for (const key of Object.keys(SPIRE_PAINT) as Paint[]) {
+    const im = new Image();
+    im.onload = () => { paint[key] = im; };
+    im.src = SPIRE_PAINT[key];
+  }
+}
+
+/** a baked canvas made an ImageBitmap at once (through an OffscreenCanvas): a frame stamps a bitmap, never a canvas it might copy
+ *  (PERFORMANCE-RULES §2.12; the first proof measured the rock drawn from its canvas at about 20 ms a frame headless). The canvas is let go */
+function pic(cv: HTMLCanvasElement): Pic {
+  if (typeof OffscreenCanvas === 'undefined') return cv;
+  const off = new OffscreenCanvas(cv.width, cv.height);
+  off.getContext('2d')!.drawImage(cv, 0, 0);
+  cv.width = cv.height = 0;
+  return off.transferToImageBitmap();
+}
+
+function canvas(w: number, h: number): HTMLCanvasElement {
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(w));
+  cv.height = Math.max(1, Math.round(h));
+  return cv;
+}
+
+/** the round shading's darkness at u = sin(angle) (-1 left edge .. 1 right): lit from the upper left, dark round both edges */
+function darkAt(u: number): number {
+  const a = Math.asin(Math.max(-1, Math.min(1, u)));
+  const lit = Math.max(0, Math.cos(a + 0.5));
+  const rim = Math.pow(Math.abs(u), 4);
+  return Math.min(0.9, (1 - (0.22 + 0.78 * lit)) * 0.95 + rim * 0.4);
+}
+
+/** the round shading over the rock, one picture stretched across it */
+function bakeShade(): HTMLCanvasElement {
+  const n = 256, cv = canvas(n, 1), g = cv.getContext('2d')!;
+  for (let i = 0; i < n; i++) {
+    g.fillStyle = `rgba(6, 10, 14, ${darkAt(((i + 0.5) / n) * 2 - 1).toFixed(3)})`;
+    g.fillRect(i, 0, 1, 1);
+  }
+  return cv;
+}
+
+/** `im` repeated `n` times across a w-px-wide canvas at height h, each copy on whole px (its width scaled a little; no seam at the turn) */
+function tileAcross(g: CanvasRenderingContext2D, im: CanvasImageSource, iw: number, ih: number, n: number, w: number, y: number, h: number): void {
+  for (let i = 0; i < n; i++) {
+    const x0 = Math.round((i * w) / n), x1 = Math.round(((i + 1) * w) / n);
+    g.drawImage(im, 0, 0, iw, ih, x0, y, x1 - x0, h);
+  }
+}
+
+/** the rock: the painted wall round C and `rows` tiles down (null until the wall is in) */
+function bakeRock(c: number, rows: number): HTMLCanvasElement | null {
+  const im = paint.wall;
+  if (!im) return null;
+  // (and ROCK_OVER px of the next tile under the band: the next band's stamp starts over it, so where two bands meet no seam shows)
+  const W = Math.round(c * TS), th = WALL_H * TS, cv = canvas(W, th * rows + ROCK_BAND.over), g = cv.getContext('2d')!;
+  g.imageSmoothingQuality = 'high';
+  for (let r = 0; r <= rows; r++) tileAcross(g, im, im.naturalWidth, im.naturalHeight, wallTiles(W, im.naturalWidth), W, r * th, th);
+  return cv;
+}
+
+/** the crown round C, and its shadow (its own shape, dark: stamped over it at the round shading's darkness, slice by slice) */
+function bakeCrown(c: number): [HTMLCanvasElement, HTMLCanvasElement] | null {
+  const im = paint.crown;
+  if (!im) return null;
+  const W = Math.round(c * TS), H = im.naturalHeight, cv = canvas(W, H), g = cv.getContext('2d')!;
+  g.imageSmoothingQuality = 'high';
+  tileAcross(g, im, im.naturalWidth, H, CROWN.tiles, W, 0, H);
+  const sh = canvas(W, H), g2 = sh.getContext('2d')!;
+  g2.drawImage(cv, 0, 0);
+  g2.globalCompositeOperation = 'source-in';
+  g2.fillStyle = 'rgb(6, 10, 14)';
+  g2.fillRect(0, 0, W, H);
+  return [cv, sh];
+}
+
+/** the ledge lip, its three parts side by side [capL | mid | capR] (LIP gives where), one copy per shade (null until they are in) */
+function bakeLips(): HTMLCanvasElement[] | null {
+  const { capL, mid, capR } = paint;
+  if (!capL || !mid || !capR) return null;
+  const H = LEDGE_FACE.h * TS, base = canvas(capL.naturalWidth + mid.naturalWidth + capR.naturalWidth, H), g = base.getContext('2d')!;
+  g.drawImage(capL, 0, 0, capL.naturalWidth, H);
+  g.drawImage(mid, capL.naturalWidth, 0, mid.naturalWidth, H);
+  g.drawImage(capR, capL.naturalWidth + mid.naturalWidth, 0, capR.naturalWidth, H);
+  LIP.cap = capL.naturalWidth / TS;
+  LIP.mid = mid.naturalWidth / TS;
+  const out = [base];
+  for (let s = 1; s < LEDGE_SHADES; s++) {
+    const cv = canvas(base.width, base.height), c2 = cv.getContext('2d')!;
+    c2.drawImage(base, 0, 0);
+    c2.globalCompositeOperation = 'source-atop';
+    c2.fillStyle = `rgba(6, 10, 14, ${(0.065 * s).toFixed(3)})`;
+    c2.fillRect(0, 0, cv.width, cv.height);
+    out.push(cv);
+  }
+  return out;
+}
+/** the lip's parts (world px): a cap's width and the middle's (it repeats); set from the paintings when they bake */
+const LIP = { cap: 24, mid: 240, /** the lip's solid top this far under the picture's top (its moss tufts stand over the floor line) */ top: 4 };
+
+/**
+ * The rock is baked ONCE a spire, as one band of whole wall tiles no taller than a phone's texture side (ROCK_BAND: 5 tiles, 3600 px at
+ * 2x, and ROCK_OVER past them), and laid down the view band after band (the wall tile is seamless top to bottom, so the band repeats with
+ * no seam). Any view a framed piece opens (a look down, a giant's frame: bossCamera.ts) is drawn from it as it is: the view growing never
+ * bakes it again (ENG-SPIRE3: 4-9's look down at x 35200 re-baked the whole rock mid-play, a 150 ms frame, and taller than 4096 px)
+ */
+export const ROCK_BAND = { tiles: 5, over: 32, /** no baked side past this (px): some phones' texture limit */ side: 4096 } as const;
+/** the baked pictures for this spire (the rock's band whatever the view's height). A picture whose painting is not in yet is baked when
+ *  it is */
+function bake(s: SpireSpec): Baked | null {
+  const rows = ROCK_BAND.tiles, c = circ(s);
+  if (!baked || baked.r !== s.r) {
+    const rock = bakeRock(c, rows);
+    if (!rock) return null;
+    spireArtRelease();
+    baked = { r: s.r, c, rows, rock: pic(rock), shade: pic(bakeShade()), crown: null, ledges: null };
+  }
+  if (!baked.crown) {
+    const cr = bakeCrown(c);
+    if (cr) baked.crown = [pic(cr[0]), pic(cr[1])];
+  }
+  if (!baked.ledges) baked.ledges = bakeLips()?.map(pic) ?? null;
+  return baked;
+}
+
+/** let the baked pictures go (the stage is left) */
+export function spireArtRelease(): void {
+  for (const p of baked ? [baked.rock, baked.shade, ...(baked.crown ?? []), ...(baked.ledges ?? [])] : []) {
+    if ('close' in p) p.close();
+    else p.width = p.height = 0;
+  }
+  baked = null;
+}
+
+/** where the view is: the spire's axis on the screen and the camera (CSS px), and the device px per world px */
+export interface SpireView { centre: number; camY: number; axis: number; vw: number; vh: number; k: number; /** the game's clock (s): a crumbling ledge's shake */ t?: number }
+
+/** a point of the rock's face at angle `a`: its screen x, and the top of the drawn rock there (device px; no closure made per frame) */
+const rx = (s: SpireSpec, v: SpireView, a: number): number => (v.axis + s.r * Math.sin(a)) * v.k;
+const ry = (s: SpireSpec, v: SpireView, top: number, a: number): number => top - rise(s.r, a) * v.k;
+
+/** one ledge slice sheared to its two top corners (device px): its left side at x0 from yA, its right at x1 from yB, h tall; the sides on
+ *  whole device px so the slices meet. The transform is put back to the device's (the caller draws in device px) */
+function shearStamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, uw: number, vh: number, x0: number, x1: number, yA: number, yB: number, h: number, v = 0): void {
+  const L = Math.round(Math.min(x0, x1)), Rr = Math.max(L + 1, Math.round(Math.max(x0, x1)));
+  const left = x0 <= x1 ? yA : yB, right = x0 <= x1 ? yB : yA;
+  ctx.setTransform(1, (right - left) / (Rr - L), 0, 1, L, left);
+  ctx.drawImage(img, u, v, uw, vh, 0, 0, Rr - L, h);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+/**
+ * shearStamp of the picture's rows v0..v0+vh, where the picture is a band `band` px tall (0: none) that repeats down: the rows past the
+ * band's foot come from its top again, each part its share of the height h. A part runs on ROCK_BAND.over px past the foot (the band
+ * holds them) and the next part is stamped over it, so where two parts meet the picture is whole
+ */
+function bandStamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, uw: number, vh: number, x0: number, x1: number, yA: number, yB: number, h: number, v0: number, band: number): void {
+  if (!band || v0 + vh <= band + ROCK_BAND.over) { shearStamp(ctx, img, u, uw, vh, x0, x1, yA, yB, h, v0); return; }
+  const per = h / vh;
+  let v = v0 % band, done = 0;
+  while (done < vh - 1e-6) {
+    const part = Math.min(vh - done, band - v), over = Math.min(vh - done - part, ROCK_BAND.over);
+    const d = done * per;
+    shearStamp(ctx, img, u, uw, part + over, x0, x1, yA + d, yB + d, (part + over) * per, v);
+    done += part;
+    v = 0;
+  }
+}
+
+/** where along a ledge `w` long the lip picture is at `d` world px from its left end: the picture's x (px) and where that part ends (world px
+ *  from the left end): its left cap, its middle repeated, its right cap (a ledge shorter than two caps is half of each) */
+function lipAt(d: number, w: number, out: { u: number; end: number }): void {
+  const cap = Math.min(LIP.cap, w / 2);
+  if (d < cap) { out.u = d * TS; out.end = cap; return; }
+  if (d >= w - cap) { out.u = (LIP.cap + LIP.mid + LIP.cap - (w - d)) * TS; out.end = w; return; }
+  const m = (d - cap) % LIP.mid;
+  out.u = (LIP.cap + m) * TS;
+  out.end = Math.min(w - cap, d + LIP.mid - m);
+}
+const lipOut = { u: 0, end: 0 };
+
+/** one pass of the ledges: 'back' draws the slices past the rock's edge (before the rock), 'front' the rest (after it). Each slice is cut
+ *  where the lip picture's parts meet, so every stamp takes one stretch of the painting */
+function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, lips: Pic[], ledges: readonly SpireLedge[], back: boolean): void {
+  const lim = lipLimit(s, s.depth), R = s.r + s.depth, k = v.k, texH = lips[0].height;
+  const h = LEDGE_FACE.h * k;
+  for (let i = 0; i < ledges.length; i++) {
+    const pl = ledges[i];
+    if (pl.broken || pl.art) continue;
+    // (her ledge is drawn from its painting, drawHerLedge)
+    const hl = s.herLedge;
+    if (hl && pl.y === hl.y && pl.x >= hl.x0 - 1 && pl.x + pl.width <= hl.x1 + 1) continue;
+    if (pl.y + LEDGE_FACE.h < v.camY || pl.y - LIP.top > v.camY + v.vh) continue;
+    // (a crumbling ledge going: how far gone, 0..1; it shakes and is drawn a shade darker)
+    const go = pl.fragileTimer === undefined ? 0 : Math.max(0, Math.min(1, 1 - pl.fragileTimer / (pl.crumbleAfter ?? pl.hold ?? CRUMBLE.hold)));
+    const shakeY = go > 0 ? Math.sin((v.t ?? 0) * 83) * CRUMBLE.shake * go * k : 0;
+    let a0 = (pl.x - v.centre) / s.r, a1 = (pl.x + pl.width - v.centre) / s.r;
+    if (a1 < -lim || a0 > lim) continue;
+    if (a0 < -lim) a0 = -lim;
+    if (a1 > lim) a1 = lim;
+    const top = pl.y - v.camY - LIP.top;
+    for (let c0 = a0; c0 < a1 - 1e-6; ) {
+      const c1 = c0 + Math.min(a1 - c0, sliceWidth(c0, R, TILT_SIN, k)), mid = (c0 + c1) / 2;
+      const e1 = v.centre + c1 * s.r - pl.x;
+      let d = v.centre + c0 * s.r - pl.x;
+      c0 = c1;
+      if (Math.abs(mid) > Math.PI / 2 !== back) continue;
+      const shade = Math.min(LEDGE_SHADES - 1, Math.floor(Math.abs(mid) / (Math.PI / 2 / LEDGE_SHADES) + (back ? 1 : 0) + (go > 0 ? 1 : 0)));
+      while (d < e1 - 1e-6) {
+        lipAt(d, pl.width, lipOut);
+        const e = Math.min(e1, lipOut.end), ca = (pl.x + d - v.centre) / s.r, cb = (pl.x + e - v.centre) / s.r;
+        // (sheared to the curve's own height at its two sides: the lip's top, its moss and its joints run on smooth round the spire; the
+        //  lead's send-back 12-19)
+        shearStamp(ctx, lips[shade], lipOut.u, Math.max(0.5, (e - d) * TS), texH, (v.axis + R * Math.sin(ca)) * k, (v.axis + R * Math.sin(cb)) * k,
+          (top - rise(R, ca)) * k + shakeY, (top - rise(R, cb)) * k + shakeY, h);
+        d = e;
+      }
+    }
+  }
+}
+
+/**
+ * Clip the next draws to the view outside the rock (CSS px, the caller's own transform): the rock is opaque, so the backdrop under it is
+ * never drawn (PERFORMANCE-RULES §2.5; one clip of up to four rectangles a frame). The rock's face is taken in by its lift at the edges
+ * (the tilt raises its foot there), so nothing is left undrawn round it. The caller restores.
+ */
+export function clipOutsideRock(ctx: CanvasRenderingContext2D, s: SpireSpec, axis: number, camY: number, vw: number, vh: number): void {
+  const lift = s.r * TILT_SIN;
+  const x0 = axis - s.r + 1, x1 = axis + s.r - 1, y0 = Math.max(0, s.top - camY + 1), y1 = Math.min(vh, s.foot - camY - lift - 1);
+  ctx.beginPath();
+  if (x1 <= x0 || y1 <= y0) ctx.rect(0, 0, vw, vh);
+  else {
+    ctx.rect(0, 0, x0, vh);
+    ctx.rect(x1, 0, vw - x1, vh);
+    if (y0 > 0) ctx.rect(x0, 0, x1 - x0, y0);
+    if (y1 < vh) ctx.rect(x0, y1, x1 - x0, vh - y1);
+  }
+  ctx.clip();
+}
+
+/**
+ * One picture laid round the rock's face (radius r) over the front half, in slices sheared to the curve's height at their two sides, so its
+ * courses and joints run on round, never stair-stepped (the lead's send-back 12-19; ENG-49A's first proof stamped them square). Its rows
+ * v0..v0+vh (px) are drawn from `top` (device px, at the front) `H` device px tall. `dark` stamps it at the round shading's darkness, slice by
+ * slice (the crown's shadow). Its columns are the strip's (stripU), the picture C round.
+ */
+function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, top: number, H: number, v0: number, vh: number, dark: boolean, lim = Math.PI / 2, band = 0): void {
+  const W = img.width, k = v.k;
+  for (let a0 = -lim; a0 < lim - 1e-6; ) {
+    const a1 = Math.min(lim, a0 + Math.min(sliceWidth(a0, s.r, TILT_SIN, k), dark ? SHADOW_STEP : Math.PI));
+    if (dark) ctx.globalAlpha = darkAt(Math.sin((a0 + a1) / 2));
+    const u0 = (stripU(s, v.centre + a0 * s.r) / circ(s)) * W, uw = ((a1 - a0) * s.r * W) / circ(s), yA = ry(s, v, top, a0), yB = ry(s, v, top, a1);
+    if (u0 + uw <= W) bandStamp(ctx, img, u0, uw, vh, rx(s, v, a0), rx(s, v, a1), yA, yB, H, v0, band);
+    else {
+      // (the strip's own seam: the slice is cut in two at it, each part to its share of the angle)
+      const w1 = W - u0, am = a0 + ((a1 - a0) * w1) / uw, ym = ry(s, v, top, am);
+      if (w1 > 0.01) bandStamp(ctx, img, u0, w1, vh, rx(s, v, a0), rx(s, v, am), yA, ym, H, v0, band);
+      if (uw - w1 > 0.01) bandStamp(ctx, img, 0, uw - w1, vh, rx(s, v, am), rx(s, v, a1), ym, yB, H, v0, band);
+    }
+    a0 = a1;
+  }
+  if (dark) ctx.globalAlpha = 1;
+}
+
+/** the crown's shadow is stamped in slices this narrow at most (radians): one shade a slice, a step of the shading too small to see (a
+ *  chord-wide slice showed bands: the still 12-19) */
+const SHADOW_STEP = 0.05;
+
+/** the rock's colour while its painting loads (the first frames of a spire stage only) */
+const ROCK_WAIT = 'rgb(62, 78, 72)';
+
+/**
+ * The spire, the frame's whole middle layer: its ledges' far lips, the rock in slices with its shading, its crown at the top, then its
+ * ledges' fronts. Drawn in device px (it sets its own transform and puts the caller's back). `ledges` are the stage's ledges (flat, every
+ * turn's copy).
+ */
+export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, ledges: readonly SpireLedge[]): void {
+  warmSpireArt();
+  const b = bake(s), k = v.k;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // (every picture here is drawn near its own size: the cheap smoothing, PERFORMANCE-RULES §2.8)
+  ctx.imageSmoothingQuality = 'low';
+  if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, true);
+  const lift = s.r * TILT_SIN;
+  const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, s.foot);
+  if (yB > yA) {
+    const L = Math.round((v.axis - s.r) * k), Rr = Math.round((v.axis + s.r) * k);
+    const S0 = Math.round((yA - v.camY - lift) * k), S1 = Math.round((yB - v.camY) * k);
+    if (!b) {
+      ctx.fillStyle = ROCK_WAIT;
+      ctx.fillRect(L, S0, Rr - L, S1 - S0);
+    } else {
+      // (the wall from the ring line down: every ring's floor is on a mortar line)
+      const v0 = ((((yA - s.ringY) % WALL_H) + WALL_H) % WALL_H) * TS;
+      stampRound(ctx, s, v, b.rock, (yA - v.camY) * k, (yB - yA) * k, v0, (yB - yA) * TS, false, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
+      ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, Rr - L, S1 - S0);
+    }
+  }
+  // (the crown: its foot CROWN.foot over the wall's top, on its lowest course; its own shadow over it, never a fade into the wall)
+  if (b?.crown) {
+    const ch = b.crown[0].height / TS, cTop = s.top + CROWN.foot - ch;
+    if (cTop < v.camY + v.vh && cTop + ch + s.r * TILT_SIN > v.camY) {
+      stampRound(ctx, s, v, b.crown[0], (cTop - v.camY) * k, ch * k, 0, b.crown[0].height, false, CROWN.limb);
+      stampRound(ctx, s, v, b.crown[1], (cTop - v.camY) * k, ch * k, 0, b.crown[1].height, true, CROWN.limb);
+    }
+  }
+  if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, false);
+  if (s.herLedge) drawHerLedge(ctx, s, v, s.herLedge);
+  ctx.restore();
+}
+
+/** her ledge's painting (160 x ... at 2x: 900 x 390, its walking line 202 px from its top), loaded once */
+const HER = { url: new URL('../../assets/w4-49/her-ledge.webp', import.meta.url).href, w: 450, h: 195, walk: 101 } as const;
+let herPic: HTMLImageElement | null = null, herStarted = false;
+function herLedgePic(): HTMLImageElement | null {
+  if (!herStarted && typeof Image !== 'undefined') {
+    herStarted = true;
+    const im = new Image();
+    im.onload = () => { herPic = im; };
+    im.src = HER.url;
+  }
+  return herPic;
+}
+
+/**
+ * Her ledge round the spire: the painting stretched over its floor (x0..x1), its walking line on the floor, drawn in slices sheared to the
+ * curve at the ledges' depth, the front half only (its far end turns away behind the rock). Device px, as drawSpire.
+ */
+function drawHerLedge(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, hl: { x0: number; x1: number; y: number }): void {
+  const im = herLedgePic();
+  if (!im) return;
+  const R = s.r + s.depth, k = v.k, top = hl.y - HER.walk;
+  if (top + HER.h < v.camY || top > v.camY + v.vh) return;
+  let a0 = (hl.x0 - v.centre) / s.r, a1 = (hl.x1 - v.centre) / s.r;
+  if (a1 < -Math.PI / 2 || a0 > Math.PI / 2) return;
+  a0 = Math.max(a0, -Math.PI / 2);
+  a1 = Math.min(a1, Math.PI / 2);
+  const span = hl.x1 - hl.x0, H = HER.h * k;
+  for (let c0 = a0; c0 < a1 - 1e-6; ) {
+    const da = Math.min(a1 - c0, sliceWidth(c0, R, TILT_SIN, k)), c1 = c0 + da;
+    const fx0 = v.centre + c0 * s.r, fx1 = v.centre + c1 * s.r;
+    const u = ((fx0 - hl.x0) / span) * im.naturalWidth, uw = Math.max(0.5, ((fx1 - fx0) / span) * im.naturalWidth);
+    const yA = (top - v.camY - rise(R, c0)) * k, yB = (top - v.camY - rise(R, c1)) * k;
+    shearStamp(ctx, im, u, uw, im.naturalHeight, (v.axis + R * Math.sin(c0)) * k, (v.axis + R * Math.sin(c1)) * k, yA, yB, H);
+    c0 = c1;
+  }
+}

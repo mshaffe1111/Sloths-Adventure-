@@ -217,6 +217,10 @@ export interface GeneratedStage {
   deepFall?: number;
   /** Dot's netting flight (dotFlightStage.ts): she flies it, there is no ground, and the engine hands the stage to dotFlightRun.ts */
   dot?: import('./dotFlightStage.ts').DotStage;
+  /** the stage is laid round a turning spire (spire/spire.ts): flat in play, drawn round by the engine (4-9, ENG-49A) */
+  spire?: import('./spire/spire.ts').SpireSpec;
+  /** THE LOOK DOWN spots (pieces/lookDownPiece.ts; direct/lay.ts Beat.looks) */
+  looks?: import('./pieces/lookDownPiece.ts').LookRow[];
   /** one-way ways on that are no jump or climb, for the level check: from a platform to a platform (7-4: the crumble and the slide) */
   links?: Array<{ from: number; to: number }>;
   /** puzzle rooms (puzzleKit.ts, run by puzzlePlay.ts): their pieces and wires, for a hand-built stage or the generator alike */

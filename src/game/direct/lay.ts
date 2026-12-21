@@ -8,6 +8,7 @@
  *
  * Heights are the y of a floor's TOP (y grows downward). A level's file gives two layouts, one a setting (Normal, Easy).
  */
+import { CRUMBLE_HOLD } from '../regrow.ts';
 import { knotMomentNames, withNets } from './netLay.ts';
 import { ROOT_SPEED } from '../rope.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
@@ -121,7 +122,7 @@ const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
 export type RailKind = 'oldThorn';
 export type Animal = keyof typeof BODY;
 
-export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true }
+export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a crumbling shelf holds this long once he lands on it (seconds; absent: the engine's 1.1). Laid as Platform.hold (the hold only: never Platform.crumbleAfter, World 7's ruin tile). Checked: only on a crumbling shelf, more than 0, and on Easy never under 1.1 (Easy never harder) */ crumbleAfter?: number; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true }
 /** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
 /** (each end is set under a giant glow-cap, CAP, unless `bare`) */
 export interface Root { x0: number; x1: number; floor: number; up: number; bare?: true; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
@@ -419,6 +420,9 @@ export interface Beat {
    *  across to where he will land (`to`: x, and its floor), hovers there, and flies back. No words, no hold. Checked (showFaults): both
    *  ends on a floor, the landing in view of him (SHOW_REACH) */
   shows?: ShowSpot[];
+  /** THE LOOK DOWN (pieces/lookDownPiece.ts; 4-9): a spot on a floor where, standing still, the view widens down to `down` (the white far
+   *  below) for a moment; `say`, the level's line as it begins */
+  looks?: import('../pieces/lookDownPiece.ts').LookRow[];
   /** THE DRIFTING FEATHER (pieces/featherPiece.ts, ENG-42A P1): as he passes `x` it lets go high over the near edge (`from`) and drifts
    *  down along the leaf's line to its landing (`to`: x, and that floor), where it lies for good. Scenery: no hit box, no words. Checked
    *  (featherFaults): the landing on a floor, `from` inside the world and well over the landing, and let go before he reaches `from` */
@@ -537,6 +541,9 @@ export interface DirectLayout {
   /** the STORM SKY behind everything he touches, its far lightning flashing (lineArt.ts drawStorm, pieces/linePiece.ts; 4-4): the
    *  'over the white' read, with the mist band under the lines */
   sky?: 'storm';
+  /** a TURNING SPIRE (spire/spire.ts, 4-9): the stage is laid round it, flat in play and drawn round by the engine; its rings are the
+   *  beats' floors, laid every turn (spire.ts unroll). Carried to the stage as it is (GeneratedStage.spire) */
+  spire?: import('../spire/spire.ts').SpireSpec;
   /** the water's surface under the floors (only where a beat leaves a gap) */
   waterY?: number;
   /** the stage's beats (clock.ts ClockDef): what a thread on a clock swings on */
@@ -631,7 +638,15 @@ export function withRooms(st: GeneratedStage, make: (platforms: readonly Platfor
 /** the engine's stage for a layout: every row turned into the engine's own record, where the file put it. `setting`: the setting the
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
-  return withNets(layRows(config, L, setting), L.beats);
+  const st = withNets(layRows(config, L, setting), L.beats);
+  if (!L.spire) return st;
+  // (a spire door is a way on the level check walks: the floor under its mouth to the floor under its far mouth, spire/spireDoor.ts)
+  const under = (x: number, y: number) => st.platforms.find((p) => p.y === y && p.x <= x && p.x + p.width >= x);
+  const links = (L.spire.doors ?? []).flatMap((d) => {
+    const a = d.to === null ? undefined : under(d.x, d.y), b = d.to === null ? undefined : under(d.to, d.y);
+    return a && b && a !== b ? [{ from: a.id, to: b.id }] : [];
+  });
+  return { ...st, spire: L.spire, ...(links.length ? { links: [...(st.links ?? []), ...links] } : {}) };
 }
 
 function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
@@ -669,6 +684,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const moss: MossRun[] = [];
   const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
   let edgeExit: import('../pieces/edgeExitPiece.ts').EdgeExit | undefined;
+  const looks: import('../pieces/lookDownPiece.ts').LookRow[] = [];
   const chimes: Array<{ x: number; y: number; zone: number; post?: 1 | -1 }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
@@ -684,7 +700,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
     for (const f of b.floors ?? []) {
-      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log' } as Platform);
+      if (f.crumbleAfter !== undefined) {
+        const at = `direct level ${config.id}: floor at x ${f.x0}..${f.x1} (y ${f.y}) in beat '${b.name}'`;
+        if (!f.crumble) throw new Error(`${at}: crumbleAfter ${f.crumbleAfter} on a floor that does not crumble`);
+        if (!(f.crumbleAfter > 0)) throw new Error(`${at}: crumbleAfter ${f.crumbleAfter} is not a time`);
+        if (setting === 'easy' && f.crumbleAfter < CRUMBLE_HOLD) throw new Error(`${at}: crumbleAfter ${f.crumbleAfter} s on Easy is under the engine's ${CRUMBLE_HOLD} s (Easy is never harder)`);
+      }
+      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}) } as Platform);
       floorPlats.push(platforms[platforms.length - 1]);
       if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
     }
@@ -751,6 +773,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const f of b.feathers ?? []) feathers.push({ x: f.x, from: { ...f.from }, to: { ...f.to } });
     for (const d of b.dives ?? []) dives.push(setting === 'easy' ? diveEasy(d) : structuredClone(d));
     for (const w of b.shows ?? []) shows.push({ x: w.x, floor: w.floor, to: { ...w.to } });
+    for (const l of b.looks ?? []) looks.push({ ...l });
     for (const c of b.sprays ?? []) sprays.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
     for (const k of b.slideRocks ?? []) slideRockRows.push({ ...k, beat: b.name });
     if (b.edgeExit) {
@@ -1147,7 +1170,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}), ...(looks.length ? { looks } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),

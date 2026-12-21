@@ -65,7 +65,7 @@ import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn } from './game/extraStages.ts
 import { midSceneAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
-import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore } from './components/screenFlow.ts';
+import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
 import { bootDone } from './game/boot.ts';
 import { keepScreenOn, nativeApp } from './game/appShell.ts';
 import { ConfirmDialog } from './components/nav/Nav.tsx';
@@ -993,6 +993,10 @@ export default function App() {
               // plays inside 5-5, at the rest branch: midScene.ts)
               // halfway through a world, Dot catches up with a note from Meeca
               setScreen('world_mid');
+            } else if (straightOnTo(lvl, generateAllLevels())) {
+              // (a stage that ends at the next one's door goes straight on into it, by its own story first: 4-9 at her door, then 4-10's
+              //  intro, her line said there once; screenFlow.ts straightOnTo)
+              startLevel(straightOnTo(lvl, generateAllLevels())!);
             } else if (lvl.miniIndex === 9 && WORLD_GATE[lvl.worldIndex] && !hasSeenGateStory(lvl.worldIndex)) {
               // at the fortress gate, Dot goes around to the cookhouse seam and leaves Flicker with him
               setScreen('world_gate');
