@@ -413,7 +413,6 @@ export const STEP_UP = { min: 20, max: 96, near: 14 } as const;
 export const FACE_NEAR = 90;
 /** World 5: how far over a ledge's edge the lip's hoist puts his body (px past the face), so a foot is on it (the floor check wants ~8) */
 export const LIP_IN = 13;
-const STUCK_HOLD = 7;
 
 /** what the shrine says when Pokey steps into it, one line per world in its own voice (polish report ST-5: it said "SANCTUARY UNLOCKED!
  * VICTORY!" on every stage of every world, and World 10's fortress is no sanctuary) */
@@ -1434,7 +1433,8 @@ export class GameEngine {
     this.passTips = [];
     this.pushLogs = this.platforms.filter((pl) => !!pl.push && !pl.art); // (a pushed boulder is World 4's to paint: w4Play.ts)
     this.w4 = this.proto?.w4 ? new W4Play(this.proto.w4, this.platforms, this.vines) : null;
-    this.w5 = this.proto?.w5 ? new W5Play(this.proto.w5, this.platforms, this.vines) : null;
+    // (World 5's pieces, and soft ground wherever a stage lays it: w5Kit.ts SOFT)
+    this.w5 = this.proto?.w5 || this.platforms.some((q) => q.soft) ? new W5Play(this.proto?.w5 ?? {}, this.platforms, this.vines) : null;
     this.moments.length = 0;
     this.startCast();
     // (every world, the generated stages too, Gemini G4: not Meeca's stage, the boss arenas or Dot's flight)
@@ -2238,6 +2238,7 @@ export class GameEngine {
     this.lessonTick();
     // the puzzle kit reads the intents again (puzzlePlay.ts control): a tap by a piece uses it, and carrying, the jump and kick throw
     if (this.kit) this.kitControls();
+    if (this.w5) this.w5Controls();
     // a vine field's pods, its torn clusters' fall and its gates (fieldPlay.ts)
     if (this.field) {
       if (this.knocked > 0) this.knocked = this.player.grounded ? 0 : this.knocked - dt;
@@ -6046,8 +6047,7 @@ export class GameEngine {
   }
   /**
    * the engine lines Dot has shown since the last frame (guideShown.ts, audit C-03): the recorder's `dot` moment is logged for each, and
-   * a stuck helper's line is given now: its watch is told (not again this stage), and in World 5 the stillness waits while she says it
-   * (her help is read, not the silk's warning over it)
+   * a stuck helper's line is given now: its watch is told (not again this stage)
    */
   private takeShown() {
     for (const text of takeGuideShown()) {
@@ -6057,7 +6057,6 @@ export class GameEngine {
       if (i < 0) continue;
       const s = this.stuckSent.splice(i, 1)[0];
       s.watch.told();
-      this.w5?.holdStill(STUCK_HOLD);
       recorder.event(s.ev, s.x);
     }
   }
@@ -11311,6 +11310,28 @@ export class GameEngine {
    * the spiders they wake, the sheets, the orchids and the cocoons. Sleepy (a cake, the steam) or silk-stuck, he walks slower; a chair's
    * tug is a push like the wind's.
    */
+  /** his thumb this frame, for World 5's soft seats (read before a seat that holds him takes it), and whether it is a fresh tap or flick */
+  private w5Steer: -1 | 0 | 1 = 0;
+  private w5Poke = false;
+  private w5PokeWas = false;
+  /**
+   * World 5's soft seats (w5Play.ts, w5Kit.ts SOFT): the wiggle is read from his thumb first; while a seat holds him (sinking in, held,
+   * popping off) his steering, jumping and attacks are not his, as in the puzzle kit's trap chair (kitControls)
+   */
+  private w5Controls() {
+    const inp = this.input.state;
+    this.w5Steer = inp.left && !inp.right ? -1 : inp.right && !inp.left ? 1 : 0;
+    const poke = inp.punchPressed || inp.jumpPressed || inp.kickPressed;
+    this.w5Poke = poke && !this.w5PokeWas;
+    this.w5PokeWas = poke;
+    if (!this.w5!.held) return;
+    Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
+    this.jumpBufferTimer = 0;
+    this.upIntent = 0;
+    this.climbAssist = 0;
+    this.atkQueue = null;
+  }
+
   private stepW5(dt: number) {
     const p = this.player;
     const id = this.currentStage.config.id;
@@ -11319,7 +11340,10 @@ export class GameEngine {
     const out = this.w5!.step(dt, {
       t: this.gameTime,
       player: p,
-      steer: s.left && !s.right ? -1 : s.right && !s.left ? 1 : 0,
+      // (his thumb as w5Controls read it, before a seat holding him took it)
+      steer: this.w5Steer,
+      poke: this.w5Poke,
+      easy: this.easy,
       // (the spiders crouch only in full view: the real view at every orientation, viewportWidth being the CSS width over the zoom)
       view: { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight },
       platforms: this.platforms,
@@ -11327,10 +11351,6 @@ export class GameEngine {
       enemies: this.enemies,
       punch: p.punching && (p.attackU ?? 1) < 0.6 ? { x: p.x + p.facing * 40, y: p.y - 40 } : null,
       swing: this.swingId,
-      hurt: (dir) => {
-        this.damagePlayer(1);
-        if (dir) p.vx = dir * 200;
-      },
       tip: (key, text, seconds) => {
         if (tipHeard(id, key)) return;
         markTipHeard(id, key);

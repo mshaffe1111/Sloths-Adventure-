@@ -2,10 +2,9 @@
  * World 5's pieces of play (the Orchid Sanctuary), the rules only. Each one comes from the story (reference/STORY-REWRITE.md "World 5"):
  * Dot's five rules are the mechanics, and the sanctuary's lovely things are the traps.
  *
- *   don't sit     standing still too long makes Pokey drowsy and silk starts creeping up him. A move or a wiggle shakes it off; still
- *                 long enough and he is wrapped (a heart, or in 5-1, where it is taught gently, only a fright). Soft armchairs beside the
- *                 path tug him toward them as he passes; sitting in one brings the silk on faster. Silk-wrapped "visitor" chairs are
- *                 the guests who sat (scenery).
+ *   soft ground   the world's one rule: bark is safe forever; soft things (cushions, moss beds, a soft chair's seat) droop his eyes,
+ *                 and stopping on one sits him, held in silk until he wiggles free; never a heart (SOFT, stepSoft). Soft armchairs beside
+ *                 the path tug him toward their seats as he passes. Silk-wrapped "visitor" chairs are the guests who sat (scenery).
  *   don't eat     tiny cakes look like pickups but make him sleepy (slower for a few seconds). Whether ANY cake was eaten in World 5 is
  *                 saved with the game, for the Queen's line and a badge (CAKE_KEY).
  *   don't drink   warm teapots ("always warm") puff sleepy steam on a rhythm; walking through a puff makes him sleepy.
@@ -24,96 +23,143 @@
 import { cycle3 } from './clock.ts';
 import type { Vine } from './types.ts';
 
-// ───────────────────────────── don't sit ─────────────────────────────
+// ───────────────────────────── soft ground (the world's one rule) ─────────────────────────────
+//
+// Bark, stone and wood are safe to stand on for as long as he likes. SOFT things (a cushion, a moss bed, a chair's seat: Platform.soft,
+// and the seat of a soft armchair) make his eyes droop while he is on them. Walking over soft is fine. STOPPING on soft sits him down:
+// silk holds him in the seat until the player wiggles left and right (the trap chair's wiggle, puzzleKit.ts CHAIR, the one the player
+// met as Meeca), then it pops him off the way he came. Never a heart. Easy: he stands up on his own after SOFT.easyUp seconds.
+// The tell is his face and body (his painted sleepy frames), never a meter (w5-plan.md rulings 1 and 2).
 
-export const SIT = {
-  /** slower than this (px/s) on the ground counts as standing still */
+export const SOFT = {
+  /** slower than this (px/s) on the ground, with no thumb on him, is stopped */
   still: 20,
-  /** seconds of standing still before the silk starts creeping */
-  drowse: 2.4,
-  /** seconds from the first silk to wrapped (5-1's gentle lesson takes longer) */
-  creep: 3.4,
-  gentleCreep: 4.6,
-  /** silk shed per second while he moves, and with each wiggle (a new push left or right) */
-  shake: 1.6,
-  wiggle: 0.34,
-  /** how much faster it all comes on sitting in a chair, or lingering in front of a silk sheet */
-  seat: 2.2,
-  linger: 1.8,
-  /** the share of his speed the silk takes at its thickest (it is sticky: shaking it off is a little slow) */
-  slow: 0.35,
-  /** seconds after a wrap before stillness counts again (the silk has just burst off) */
-  cool: 1.2,
-  /**
-   * seconds of standing still before Dot first says so (W5_TEACH.still): well before the silk can start at `drowse`, so the rule is
-   * taught before it ever catches him (QA v198: the silk grabbed him "silently", its line only after the first catch)
-   */
-  notice: 1,
-  /** the silk a jump sheds at once (a jump is a wiggle: it is never swallowed by the silk) */
-  jump: 0.4,
-  /** with more silk than this on him, pulling against it shows (WOBBLE) */
-  showTug: 0.08,
+  /** seconds stopped on soft before he sits: a sloth that merely pauses mid-step does not sit */
+  settle: 0.4,
+  /** seconds on soft for his eyes to droop all the way (three steps of his droop frames), and off it to wake again */
+  droopIn: 0.75,
+  droopOut: 0.5,
+  /** the trap chair's own wiggle (puzzleKit.ts CHAIR): he sinks in this long before a wiggle counts, this many wiggles free him, a steady
+   *  push one way this long counts as one, a slide the same way again counts after the thumb was off this long, and nobody is ever held
+   *  longer than giveUp */
+  sink: 0.55,
+  wiggles: 4,
+  strain: 0.5,
+  again: 0.15,
+  giveUp: 10,
+  /** Easy: he stands up by himself this long after he sat (s) */
+  easyUp: 2,
+  /** the pop off: its time (s), its arc's height (px), and how far past the soft's end on the side he came from it sets him down (px) */
+  pop: 0.5,
+  arc: 46,
+  past: 34,
 } as const;
 
-/** how he wobbles in the silk while he pulls against it (W5Play.wobble): world px, more the thicker it is; how quick; how long after */
-export const WOBBLE = { px: 1.5, perSilk: 3.5, rate: 38, hold: 0.3 } as const;
+export type SoftPhase = 'free' | 'sink' | 'held' | 'pop';
 
-export interface SitState {
-  /** seconds he has stood still (scaled by the chair and the sheet) */
-  still: number;
-  /** how far up him the silk has crept, 0..1 */
-  silk: number;
-  /** the way he was steering last frame */
+export interface SoftState {
+  /** how far his eyes have drooped, 0..1 */
+  droop: number;
+  /** seconds stopped on soft in a row */
+  stopped: number;
+  phase: SoftPhase;
+  /** seconds in this phase (sink and held: since he sat) */
+  t: number;
+  /** wiggles counted this sit */
+  wig: number;
+  /** a steady push one way, how long */
+  push: number;
+  /** last frame's steer, the last way he slid, and how long the thumb has been off */
+  lastDir: -1 | 0 | 1;
+  dir: -1 | 0 | 1;
+  idle: number;
+}
+
+export const newSoft = (): SoftState => ({ droop: 0, stopped: 0, phase: 'free', t: 0, wig: 0, push: 0, lastDir: 0, dir: 0, idle: 1 });
+
+export interface SoftInput {
+  /** on the ground on something soft */
+  onSoft: boolean;
+  /** on the ground, not moving, no thumb steering him */
+  stopped: boolean;
+  /** the thumb's steer this frame */
   steer: -1 | 0 | 1;
-  /** seconds of the cool-down after a wrap */
-  cool: number;
+  /** a tap or a flick this frame (a wiggle too, as in the trap chair) */
+  poke: boolean;
 }
 
-export const newSit = (): SitState => ({ still: 0, silk: 0, steer: 0, cool: 0 });
-
-export interface SitInput {
-  /** on the ground and not moving (or dawdling in front of a silk sheet) */
-  still: boolean;
-  /** the steering this frame */
-  steer: -1 | 0 | 1;
-  /** in a soft chair */
-  seated: boolean;
-  /** lingering in front of a silk sheet */
-  admiring: boolean;
+export interface SoftStep {
+  s: SoftState;
+  /** he sat this frame */
+  sat: boolean;
+  /** a wiggle counted this frame */
+  wiggled: boolean;
+  /** the pop began this frame, and why: his wiggles, Easy standing him up, or the long wait */
+  popped: 'wiggle' | 'easy' | 'giveUp' | null;
 }
 
-/** one frame of the stillness rule: the new state, whether he was wrapped this frame, and whether the silk has just begun to creep */
-export function stepSit(s: SitState, inp: SitInput, dt: number, gentle = false): { s: SitState; wrapped: boolean; began: boolean } {
-  let { still, silk, cool } = s;
-  // a new push one way or the other is a wiggle: it sheds a chunk of silk at once
-  const wiggled = inp.steer !== 0 && inp.steer !== s.steer;
-  if (cool > 0) {
-    cool = Math.max(0, cool - dt);
-    return { s: { still: 0, silk: Math.max(0, silk - SIT.shake * dt), steer: inp.steer, cool }, wrapped: false, began: false };
+/** one frame of the soft-ground rule (pure): `easy` is the Easy setting */
+export function stepSoft(s: SoftState, inp: SoftInput, dt: number, easy: boolean): SoftStep {
+  const st: SoftState = { ...s, t: s.t + dt };
+  let sat = false;
+  let wiggled = false;
+  let popped: SoftStep['popped'] = null;
+  if (st.phase === 'free') {
+    st.stopped = inp.onSoft && inp.stopped ? st.stopped + dt : 0;
+    if (st.stopped >= SOFT.settle) {
+      Object.assign(st, { phase: 'sink', t: 0, wig: 0, push: 0, lastDir: 0, dir: 0, idle: 1, stopped: 0 });
+      sat = true;
+    }
+  } else if (st.phase === 'sink' || st.phase === 'held') {
+    if (st.phase === 'sink' && st.t >= SOFT.sink) st.phase = 'held';
+    if (st.phase === 'held') {
+      // a wiggle: each change of the way he slides, a fresh slide after letting go, any tap or flick, or a steady push one way for a
+      // moment (puzzlePlay.ts stepNight's chair, the same counting)
+      st.push = inp.steer !== 0 && inp.steer === s.lastDir ? st.push + dt : 0;
+      const strain = st.push >= SOFT.strain;
+      if (strain) st.push = 0;
+      const again = inp.steer !== 0 && s.lastDir === 0 && (inp.steer !== s.dir || s.idle >= SOFT.again);
+      wiggled = (inp.steer !== 0 && s.lastDir !== 0 && inp.steer !== s.lastDir) || again || inp.poke || strain;
+      if (wiggled) st.wig++;
+    }
+    st.idle = inp.steer === 0 ? s.idle + dt : 0;
+    if (inp.steer !== 0) st.dir = inp.steer;
+    st.lastDir = inp.steer;
+    if (st.wig >= SOFT.wiggles) popped = 'wiggle';
+    else if (easy && st.t >= SOFT.easyUp && st.phase === 'held') popped = 'easy';
+    else if (st.t >= SOFT.giveUp && st.phase === 'held') popped = 'giveUp';
+    if (popped) Object.assign(st, { phase: 'pop', t: 0 });
+  } else if (st.phase === 'pop' && st.t >= SOFT.pop) {
+    Object.assign(st, { phase: 'free', t: 0, stopped: 0 });
   }
-  const rate = (inp.seated ? SIT.seat : 1) * (inp.admiring ? SIT.linger : 1);
-  if (inp.still) {
-    still += dt * rate;
-    if (still > SIT.drowse) silk += (dt * rate) / (gentle ? SIT.gentleCreep : SIT.creep);
-  } else {
-    still = 0;
-    silk -= SIT.shake * dt;
-  }
-  if (wiggled) silk -= SIT.wiggle;
-  silk = Math.max(0, silk);
-  const began = s.silk <= 0 && silk > 0;
-  if (silk >= 1) return { s: { still: 0, silk: 0, steer: inp.steer, cool: SIT.cool }, wrapped: true, began };
-  return { s: { still, silk, steer: inp.steer, cool }, wrapped: false, began };
+  // (his eyes: heavy on soft and all the way shut while he sits; they open again off it)
+  const heavy = st.phase === 'sink' || st.phase === 'held' || (st.phase === 'free' && inp.onSoft);
+  st.droop = heavy ? Math.min(1, st.droop + dt / SOFT.droopIn) : Math.max(0, st.droop - dt / SOFT.droopOut);
+  if (st.phase === 'sink' || st.phase === 'held') st.droop = 1;
+  return { s: st, sat, wiggled, popped };
 }
 
-/** how drowsy he looks (0..1): a soft hint as the stillness builds, then the silk itself */
-export function sitDrowsy(s: SitState): number {
-  const pre = Math.max(0, Math.min(1, (s.still - SIT.drowse * 0.5) / (SIT.drowse * 0.5)));
-  return Math.min(1, Math.max(pre * 0.3, s.silk));
+/** the three steps of his droop frames (0 eyes open, 1..3 heavier), from the droop level */
+export const droopStep = (droop: number): 0 | 1 | 2 | 3 => (droop <= 0.05 ? 0 : droop < 0.4 ? 1 : droop < 0.75 ? 2 : 3);
+
+/** a stretch of soft ground: [x0, x1] with its top at y (a soft platform's top, or a soft chair's seat on its ground) */
+export interface SoftSpan {
+  x0: number;
+  x1: number;
+  y: number;
+  /** how far his feet may be off `y` and still be on it (px; a chair's seat on uneven ground: CHAIR.level) */
+  tol?: number;
 }
 
-/** the share of his walking speed the silk leaves him */
-export const silkSpeed = (silk: number): number => 1 - SIT.slow * Math.max(0, Math.min(1, silk));
+/** is he (middle x, feet y, on the ground) on this soft stretch? */
+export const onSoftSpan = (sp: SoftSpan, px: number, feetY: number, grounded: boolean): boolean =>
+  grounded && px >= sp.x0 && px <= sp.x1 && Math.abs(feetY - sp.y) <= (sp.tol ?? 3);
+
+/** where the pop sets him down: past the soft's end on the side he came from (`back` -1 left, 1 right) */
+export const popLanding = (sp: SoftSpan, back: -1 | 1): number => (back < 0 ? sp.x0 - SOFT.past : sp.x1 + SOFT.past);
+
+/** how he wobbles as he pulls against the silk in the seat (W5Play.wobble): world px, how quick; how long after a wiggle */
+export const WOBBLE = { px: 5, rate: 38, hold: 0.3 } as const;
 
 /** a soft armchair beside the path (`wrapped`: one of the guests who sat, scenery only) */
 export interface Chair {
@@ -520,9 +566,6 @@ export const SEAMSTRESS = {
   /** seconds the cast takes (the lace flying), and her rest after it before she will look up again */
   cast: 0.5,
   rest: 2.5,
-  /** the silk her lace puts on him, and the most it can leave on him (her lace alone never wraps him: the stillness does) */
-  lace: 0.4,
-  most: 0.85,
   /**
    * how tall she stands knitting (world units): a head over Pokey, so she reads as a figure upright and sideways (she was 96, the Butler's
    * height, and upright at 320 x 782 she was lost among the sheet's lace, QA v200); her tell stands taller (w5Creatures seamTop)
@@ -560,8 +603,6 @@ export function stepSeam(st: SeamState, inp: { lingering: boolean; seen: boolean
   return { st: t >= SEAMSTRESS.rest ? newSeam() : { ...st, t }, cast: false };
 }
 
-/** the silk on him after her lace lands */
-export const laced = (silk: number): number => Math.max(silk, Math.min(SEAMSTRESS.most, silk + SEAMSTRESS.lace));
 
 // ───────────────────────────── closing orchids ─────────────────────────────
 
@@ -747,8 +788,6 @@ export interface W5Decor {
 export interface W5Extras {
   /** the light: golden afternoon (5-1 to 5-3), dusk, misty violet twilight (never night: World 8 is the night) */
   mood?: 'gold' | 'dusk' | 'twilight';
-  /** 5-1: the stillness is taught gently: a wrap is only a fright, never a heart */
-  gentle?: boolean;
   chairs?: Chair[];
   tables?: TeaTable[];
   cakes?: Cake[];
@@ -792,10 +831,9 @@ export const onRest = (r: RestBranch, px: number, py: number, grounded: boolean)
  * tip). The new look swaps each for Matt's short line (w5Lines.ts: 8 words or fewer, naming the thumb move).
  */
 export const W5_TEACH = {
-  still: 'Don\'t stop here, Pokey, don\'t even slow down. The silk creeps up on anyone who stands still. Slide on, keep moving',
-  sit: 'Don\'t stand still here, Pokey! The silk creeps up on you. Keep moving, or slide left and right to shake it off',
-  wrapped: 'Wrapped up! Never stand still for long here. Slide your thumb to wiggle free',
-  wrapGentle: 'Wake up, Pokey! That silk nearly had you. Keep moving',
+  /** the soft-ground rule (the lead's words, 12-21; w5Soft.test.ts holds them verbatim): his eyes first droop on soft; he first sits */
+  soft: 'Soft makes you sleepy, Pokey. Don\'t stop on it.',
+  sat: 'Wiggle! Left, right, left, right!',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',
@@ -809,7 +847,6 @@ export const W5_TEACH = {
   sway: 'This orchid sways. Jump when it swings close.',
   cocoon: 'Somebody\'s wrapped up in that cocoon! Tap to punch it open and set them free',
   silk: 'A silk line, like a vine. Flick up into it to swing',
-  spider: 'A jumping spider! It crouches before it rushes. Tap to punch it, or jump on it',
   seamstress: 'That\'s the Seamstress, knitting her silk. Don\'t stand there watching her. Slide on past before she looks up',
-  laced: 'She saw you looking, and now there\'s lace all over you! Slide left and right to shake it off',
+  spider: 'A jumping spider! It crouches before it rushes. Tap to punch it, or jump on it',
 } as const;

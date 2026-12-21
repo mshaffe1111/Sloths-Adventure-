@@ -5,7 +5,7 @@
  * 5-1 The Loveliest Place (sprint, the golden afternoon): "Run through the loveliest place on the road. Do not stop."
  *   1. START    the first tree, with Meeca's carving: POKEY. DON'T SIT. M. (cut with a hairpin as they marched her past).
  *   2. LEARN    the little table in the middle of the path, set for two, with its card ("Do sit. The pot is warm. It is always warm.")
- *               and two soft chairs that tug: the stillness is taught gently here (a wrap is only a fright: W5Extras.gentle).
+ *               and two soft chairs that tug (their seats are soft ground: w5Kit.ts SOFT).
  *   3. DEVELOP  the open garden: soft jumps, stumps, a high road of petals, and the jumping spider (it crouches, then rushes). Everything
  *               up to the first wide gap is one plain jump high (1-1's stepping-stone numbers); the second jump is taught at that gap,
  *               the first place that needs it (QA, 2026-10-26).
@@ -1485,7 +1485,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   const cfg: LevelConfig = { ...config, levelWidth: W, levelHeight: Math.max(config.levelHeight, 900), ...(plan === '5-3' ? { targetCount: Math.round(flowers * W5_HARVEST_SHARE) } : {}) };
   if (plan === '5-5') cfg.targetCount = COCOON_GOAL_55;
   const w5: W5Extras = {
-    mood: 'gold', petals: true, ...(plan === '5-1' ? { gentle: true } : {}),
+    mood: 'gold', petals: true,
     chairs, tables, cakes, butlers, threads, carvings, spiders, decor, ...(orchids.length ? { orchids } : {}), ...(pots.length ? { pots } : {}), ...(sheets.length ? { sheets } : {}), ...(sways.length ? { sways } : {}),
   };
   // 5-5: the dusk (the other take from 5-4's, w5Backdrop.ts), the cocoons and the rest branch

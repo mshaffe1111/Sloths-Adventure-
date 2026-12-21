@@ -53,6 +53,7 @@ import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BUD_TOY, budToyLayout } from './direct/budHarness.ts';
 import { SHADE_TOY, shadeToyLayout } from './direct/shadeHarness.ts';
 import { STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
+import { SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -352,6 +353,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   cub: { id: WANT_CUB_TOY, layout: cubToyLayout, cfg: { asides: false } },
   // (3-9's last two pieces, ENG-39C: the outflow parade and the friends' chimney, on the bat's want)
   friends: { id: FRIENDS_TOY, layout: friendsToyLayout, cfg: { asides: false } },
+  // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
+  soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

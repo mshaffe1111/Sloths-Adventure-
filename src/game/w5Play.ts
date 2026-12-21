@@ -9,10 +9,10 @@ import { drawPetal } from './petalSprites.ts';
 import { drawPaintedButterfly } from './butterflySprites.ts';
 import { drawFx } from './bossFx.ts';
 import {
-  BUTLER, CAKE, chairPull, COCOON, hitCocoon, humReaches, inSteam, newButler, newCocoon, newGate, newSit, orchidAt, potAt, punchReachesCocoon,
-  admiring, seatedIn, silkSpeed, sitDrowsy, sleepySpeed, SIT, spoutOf, stepButler, stepGate, stepSit, TEAPOT, THREAD, threadTouched,
-  touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, laced, newSeam, SEAMSTRESS, stepSeam, type ButlerState, type CocoonState,
-  type GateState, type SeamState, type SitState, type ViewBox, type W5Extras, WOBBLE,
+  BUTLER, CAKE, chairPull, CHAIR, COCOON, hitCocoon, humReaches, inSteam, newButler, newCocoon, newGate, newSoft, orchidAt, potAt, punchReachesCocoon,
+  admiring, droopStep, onSoftSpan, popLanding, seatedIn, sleepySpeed, SOFT, spoutOf, stepButler, stepGate, stepSoft, TEAPOT, THREAD, threadTouched,
+  touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, newSeam, SEAMSTRESS, stepSeam, type ButlerState, type CocoonState,
+  type GateState, type SeamState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
 import { cocoonStop, onRest, type SwayBloom } from './w5Kit.ts';
 import { W5_POUCH } from './w5Lines.ts';
@@ -33,8 +33,12 @@ import { FONT_UI } from './fonts.ts';
 export interface W5Host {
   t: number;
   player: Player;
-  /** the way he is steering (-1 left, 1 right, 0 neither) */
+  /** the way he is steering (-1 left, 1 right, 0 neither): his thumb's, read before a seat holding him takes it (engine.ts w5Controls) */
   steer: -1 | 0 | 1;
+  /** a tap or a flick this frame (in a seat it is a wiggle too) */
+  poke?: boolean;
+  /** the Easy setting: a seat stands him up by itself (SOFT.easyUp) */
+  easy?: boolean;
   /** what the camera shows (world units): a spider crouches only in full view of it (w5Kit SPIDER5.edge) */
   view?: ViewBox;
   platforms: Platform[];
@@ -43,8 +47,6 @@ export interface W5Host {
   /** his punch landed this frame (at his fist), and which swing it is (one hit per swing) */
   punch: { x: number; y: number } | null;
   swing: number;
-  /** a hit that costs a heart (the wrap) */
-  hurt(dir: number): void;
   /** a Dot line, once per stage (`key` remembers it) */
   tip(key: string, text: string, seconds: number): void;
   /** the warning on screen has had its moment (the wrap came): take it down, so the next line need not wait behind it */
@@ -53,7 +55,7 @@ export interface W5Host {
   passTip?(text: string): void;
   /** a floating word in the world (`life` seconds: the engine's pop-up time when not given) */
   float(text: string, x: number, y: number, color: string, life?: number): void;
-  sfx(kind: 'hum' | 'wrap' | 'cake' | 'puff' | 'tray' | 'free' | 'crack'): void;
+  sfx(kind: 'hum' | 'wrap' | 'cake' | 'puff' | 'tray' | 'free' | 'crack' | 'sink' | 'wiggle' | 'pop'): void;
   /** a creature freed from a cocoon (a rescue stage counts it) */
   rescue?(): void;
   /** a cake was eaten (World 5's cake record) */
@@ -76,8 +78,6 @@ const SEAM_SEE = 760;
  */
 const COCOON_SEE = 900;
 const said = (key: string) => `tip:${key}`;
-/** how much silk must have crept onto him (0..1) for shaking it off to count in the Trophy Room */
-export const SILK_SHED_FROM = 0.25;
 /** what a cake or the tray did to him stays up this long (s): the engine's 0.8 s pop-up was gone before it was read */
 export const W5_POP_LIFE = 1.6;
 type W5Box = { x0: number; y0: number; x1: number; y1: number };
@@ -88,14 +88,18 @@ const CARD_MAX_SCALE = 1.8;
 export const cardScale = (zoom: number): number => Math.max(1, Math.min(CARD_MAX_SCALE, CARD_READ_ZOOM / zoom));
 
 export class W5Play {
-  private sit: SitState = newSit();
-  /** he has moved since the stage started (or since a respawn): standing at the start, reading Dot's first line, never wraps him */
+  /** the soft-ground rule (w5Kit.ts SOFT): his droop, and a seat holding him */
+  private soft: SoftState = newSoft();
+  /** where a seat holds him (his feet), the soft he sat on, and the way he came (the pop sets him down past its end that side) */
+  private seat: { x: number; y: number; span: SoftSpan; back: -1 | 1; land: { x: number; y: number | null } } | null = null;
+  /** the soft platforms (Platform.soft), found once */
+  private softPlats: Platform[];
+  private platformsRef: Platform[];
+  /** he has moved since the stage started (or since a respawn): standing on soft at the start, reading Dot's first line, never sits him */
   private moved = false;
   /** seconds of sleepiness left (a cake, the steam, the Butler's tray), and how long this spell of it was (the moon's ring) */
   private sleepy = 0;
   private sleepyFor = 1;
-  /** seconds in which standing still does not count (the stuck-helper has just spoken: its line is read first, not the silk's) */
-  private grace = 0;
   private eaten: boolean[];
   private butlers: ButlerState[];
   private trayFly: Array<{ x: number; y: number; vx: number; vy: number; at: number } | null>;
@@ -120,19 +124,16 @@ export class W5Play {
   private clock = 0;
   /** a line held a moment, to follow the warning it replaces (the wrap's line, after the creep's warning comes down) */
   private pendingTip: { key: string; text: string; seconds: number; at: number } | null = null;
-  /** how drowsy the screen shows him (the engine's drowsy veil) */
+  /** how drowsy the screen shows him (the engine's drowsy veil): the cakes' and the steam's sleepiness only (never the soft ground's) */
   veil = 0;
-  /** when he last wiggled (a new push left or right) */
+  /** when he last pushed a new way (in front of a silk sheet: pulling away, not lingering), and the steer last frame */
   private wiggleAt = -99;
-  /** for the jump that sheds silk: was he on the ground last frame */
-  private wasGrounded = true;
-  /** when he last pulled against the silk (steering or jumping with it on him), and how much was on him then */
+  private lastSteer: -1 | 0 | 1 = 0;
+  /** when a wiggle in a seat last counted (he wobbles in the silk: wobble) */
   private tugAt = -99;
-  private tugSilk = 0;
-  /** for the Trophy Room: trays punched away, times the silk was shaken off, and the most silk on him since it was last off */
+  /** for the Trophy Room: trays punched away, and the times he wiggled free of a soft seat (the Silk Shaker badge) */
   private traysKnocked = 0;
   private silkShed = 0;
-  private silkPeak = 0;
 
   /**
    * how far (world px, signed) to draw him off his place this moment: a quick wobble while he pulls against the silk, so being stuck is
@@ -140,9 +141,9 @@ export class W5Play {
    */
   wobble(t: number): number {
     const since = t - this.tugAt;
-    if (since < 0 || since > WOBBLE.hold || this.tugSilk <= SIT.showTug) return 0;
+    if (since < 0 || since > WOBBLE.hold || this.soft.phase !== 'held') return 0;
     const fade = 1 - since / WOBBLE.hold;
-    return Math.sin(t * WOBBLE.rate) * (WOBBLE.px + WOBBLE.perSilk * this.tugSilk) * fade;
+    return Math.sin(t * WOBBLE.rate) * WOBBLE.px * fade;
   }
 
   /**
@@ -185,29 +186,21 @@ export class W5Play {
     if (w5.butlers?.length) warmW5Butler();
     if (w5.seamstresses?.length) warmW5Seamstress();
     this.silks = vines.filter((v) => v.silk);
-  }
-
-  /**
-   * Dot's stuck-helper has just spoken (he keeps jumping at a step and landing where he began): for `seconds` the stillness does not
-   * count, so her help is what he reads, not the silk's warning over it (QA, 5-1, 2026-10-26: stuck at a step, all she said was "Wake
-   * up, Pokey!"). The silk already on him comes off as he hops.
-   */
-  holdStill(seconds: number) {
-    this.grace = Math.max(this.grace, seconds);
+    this.softPlats = platforms.filter((q) => q.soft);
+    this.platformsRef = platforms;
   }
 
   /** everything about him back to fresh (a respawn, or the test harness placing him somewhere new) */
   calm() {
-    this.sit = newSit();
-    this.silkPeak = 0;
+    this.soft = newSoft();
+    this.seat = null;
+    if (this.player) this.player.sleepy = undefined;
     this.sleepy = 0;
     this.pull = 0;
     this.seated = -1;
     this.veil = 0;
     this.moved = false;
-    this.grace = 0;
     this.tugAt = -99;
-    this.tugSilk = 0;
     // (the Seamstress back to her knitting)
     this.seams = this.seams.map(() => newSeam());
   }
@@ -239,9 +232,18 @@ export class W5Play {
     return !orchidAt(this.w5.orchids![i], this.clock).picks;
   }
 
-  /** the silk on him (0..1), for the tests and the look */
+  /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
+  get held(): boolean {
+    return this.soft.phase !== 'free';
+  }
+  /** the soft rule's state, for the tests, the bots and his sleepy frames (heroSprite.ts): his droop, and the seat's phase and time */
+  get softNow(): Readonly<SoftState> {
+    return this.soft;
+  }
+  /** how thick the seat's silk is on him (0..1): it wraps him as he sinks in, holds while he is held, and snaps off as he pops */
   get silk(): number {
-    return this.sit.silk;
+    const s = this.soft;
+    return s.phase === 'sink' ? Math.min(1, s.t / SOFT.sink) : s.phase === 'held' ? 1 : s.phase === 'pop' ? Math.max(0, 1 - s.t / (SOFT.pop * 0.4)) : 0;
   }
   get asleep(): number {
     return this.sleepy;
@@ -274,27 +276,25 @@ export class W5Play {
       const pl = this.orchidPlat.get(i);
       if (pl) pl.broken = !s.solid;
       if (ahead(o.x, o.y)) h.tip(said(W5_TEACH.orchid), W5_TEACH.orchid, 4);
-      // the first orchid's stretch, from where its line comes to just past it: no silk creeps here, the lesson is the orchid (QA v200:
-      // "Quick! Flick up before the orchid shuts!" came while the silk had him behind a stump, and it shut before he was free)
-      if (o.lesson && p.x > o.x - SEE - 40 && p.x < o.x + o.w / 2 + 80 && Math.abs(p.y - o.y) < 300) this.grace = Math.max(this.grace, 0.2);
     });
 
     // the swaying orchids: Dot's line as the first comes into view (they never close: the timing is the jump)
     for (const { pl } of this.swayPlat) if (ahead(pl.x + pl.width / 2, pl.y)) h.tip(said(W5_TEACH.sway), W5_TEACH.sway, 4);
 
-    // the soft chairs tug him toward them as he passes; sitting in one brings the silk on faster
+    // the soft chairs tug him toward their seats as he passes (a seat is soft ground: stop in it and he sits)
     let pull = 0;
     let seated = -1;
+    const chairSeats: SoftSpan[] = [];
     (w5.chairs ?? []).forEach((c, i) => {
       if (c.wrapped) return;
+      chairSeats.push({ x0: c.x - CHAIR.seat, x1: c.x + CHAIR.seat, y: c.y, tol: CHAIR.level });
       pull += chairPull(c, p.x, p.y, p.grounded);
       if (seatedIn(c, p.x, p.y) && p.grounded) seated = i;
       if (ahead(c.x, c.y, 480)) h.tip(said(W5_TEACH.chair), W5_TEACH.chair, 3.6);
     });
-    this.pull = pull;
     this.seated = seated;
 
-    // the silk sheets: lingering in front of one counts as standing still (and faster)
+    // the silk sheets: lingering in front of one is what the Seamstress watches for (it costs nothing now: the lead's ruling 2, 12-21)
     let admire = false;
     const admired = new Set<number>();
     (w5.sheets ?? []).forEach((s, i) => {
@@ -312,76 +312,68 @@ export class W5Play {
       break;
     }
 
-    // don't sit: standing still lets the silk creep up him; moving or a wiggle shakes it off; too long, and he is wrapped
-    if (h.steer !== 0) this.moved = true;
-    this.grace = Math.max(0, this.grace - dt);
-    // (wiggling in front of a silk sheet is pulling free, not admiring it: a thumb sliding back and forth there kept him slower than a
-    // walk, so it still counted as lingering and the silk came on as fast as he shook it off; separate slides walked him out of it.
-    // QA v198: either way frees him now)
-    if (h.steer !== 0 && h.steer !== this.sit.steer) this.wiggleAt = h.t;
-    const lingering = admire && h.t - this.wiggleAt > WIGGLE_HOLD;
-    const still = this.moved && this.grace <= 0 && ((p.grounded && !p.climbing && Math.abs(p.vx) < SIT.still && h.steer === 0) || lingering);
-    const r = stepSit(this.sit, { still, steer: h.steer, seated: seated >= 0, admiring: lingering }, dt, !!w5.gentle);
-    this.sit = r.s;
-    // (taught before it ever catches him: the first time he stops, well before the silk can start. QA v198: the silk "grabbed silently",
-    // its line only coming once it was on him)
-    if (r.s.still >= SIT.notice && r.s.silk <= 0) h.tip(said(W5_TEACH.still), W5_TEACH.still, 3.4);
-    if (r.began) h.tip(said(W5_TEACH.sit), W5_TEACH.sit, 4.2);
-    // a jump is a wiggle: it sheds silk at once (and every moment in the air sheds more), so a jump is never lost in the silk
-    const tookOff = this.wasGrounded && !p.grounded && p.vy < -200 && !p.climbing && !p.isVineSwinging;
-    this.wasGrounded = p.grounded;
-    const silkBefore = this.sit.silk;
-    if (tookOff && this.sit.silk > 0) this.sit = { ...this.sit, silk: Math.max(0, this.sit.silk - SIT.jump) };
-    // pulling against the silk shows: he wobbles in it while he steers or jumps with silk on him (wobble)
-    const pulled = Math.max(this.sit.silk, tookOff ? silkBefore : 0);
-    // silk that had got a real hold on him (a quarter of the way) and is now all shaken off counts as shaken off once
-    this.silkPeak = r.wrapped ? 0 : Math.max(this.silkPeak, silkBefore, this.sit.silk);
-    if (this.sit.silk <= 0 && this.silkPeak >= SILK_SHED_FROM) {
-      this.silkShed++;
-      this.silkPeak = 0;
+    // SOFT GROUND (the world's rule, w5Kit.ts SOFT): soft droops his eyes; stopped on it, he sits, held in silk until he wiggles free
+    if (h.steer !== 0 || !p.grounded) this.moved = true;
+    const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), ...chairSeats];
+    const span = this.soft.phase === 'free' && this.moved && !p.climbing && !p.hanging ? spans.find((sp) => onSoftSpan(sp, p.x, p.y, p.grounded)) : undefined;
+    const stopped = p.grounded && Math.abs(p.vx) < SOFT.still && h.steer === 0;
+    const r = stepSoft(this.soft, { onSoft: !!span || this.soft.phase !== 'free', stopped, steer: h.steer, poke: !!h.poke }, dt, !!h.easy);
+    this.soft = r.s;
+    if (span && r.s.droop >= 0.3) h.tip(said(W5_TEACH.soft), W5_TEACH.soft, 3.6);
+    if (r.sat && span) {
+      // (the way he came: from behind him as he faces; the pop sets him down past the soft's end on that side, on its floor there)
+      const back: -1 | 1 = p.facing > 0 ? -1 : 1;
+      const lx = popLanding(span, back);
+      this.seat = { x: p.x, y: p.y, span, back, land: { x: lx, y: this.floorAt(lx, span.y) } };
+      h.sfx('sink');
+      h.clearTip?.();
+      this.pendingTip = { key: said(W5_TEACH.sat), text: W5_TEACH.sat, seconds: 3.6, at: h.t + 0.15 };
     }
-    if (pulled > SIT.showTug && (h.steer !== 0 || tookOff)) {
+    if (r.wiggled) {
       this.tugAt = h.t;
-      this.tugSilk = pulled;
+      h.sfx('wiggle');
     }
+    if (r.popped) {
+      h.sfx('pop');
+      if (r.popped === 'wiggle') this.silkShed++;
+    }
+    const st = this.seat;
+    if (st && (r.s.phase === 'sink' || r.s.phase === 'held')) {
+      Object.assign(p, { x: st.x, y: st.y, vx: 0, vy: 0, grounded: true, ducking: false });
+    } else if (st && r.s.phase === 'pop') {
+      // thrown off the way he came, in an arc to the floor past the soft's end (puzzlePlay.ts's chair pop, to a floor found there)
+      const u = Math.min(1, r.s.t / SOFT.pop);
+      const y1 = st.land.y ?? st.y;
+      Object.assign(p, { x: st.x + (st.land.x - st.x) * u, y: st.y + (y1 - st.y) * u - Math.sin(u * Math.PI) * SOFT.arc, vx: 0, vy: 0, grounded: false, facing: -st.back as 1 | -1 });
+    } else if (st && r.s.phase === 'free') {
+      // (set down: on the floor found there, or let fall where there was none)
+      Object.assign(p, { x: st.land.x, y: st.land.y ?? st.y, vx: 0, vy: 0, grounded: st.land.y !== null });
+      this.seat = null;
+    }
+    this.pull = this.soft.phase === 'free' ? pull : 0;
+    // (his sleepy frames: heroStandard.ts stdPick reads this)
+    const step = droopStep(this.soft.droop);
+    p.sleepy = step === 0 && this.soft.phase === 'free' ? undefined : { droop: step, seat: this.soft.phase === 'free' ? null : this.soft.phase };
+    if (h.steer !== 0 && h.steer !== this.lastSteer) this.wiggleAt = h.t;
+    this.lastSteer = h.steer;
+    const lingering = admire && h.t - this.wiggleAt > WIGGLE_HOLD;
 
-    // the Seamstress: knitting; let him linger at her sheet and she looks up (the tell, a "!" over her), then casts lace onto him. Moving
-    // on during the tell calls it off. She looks up only in full view on the screen, so the warning is always seen
+    // the Seamstress: knitting; let him linger at her sheet and she looks up (the tell, a "!" over her), then casts her lace. Moving on
+    // during the tell calls it off. She looks up only in full view on the screen, so the warning is always seen. (Her lace costs nothing
+    // now: the lead's ruling 2, 12-21; she still looks up and casts)
     (w5.seamstresses ?? []).forEach((sm, i) => {
-      const sh = w5.sheets?.[sm.sheet];
       const v = h.view;
       const seen = !v || onScreen(v, sm.x, sm.y - SEAMSTRESS.h / 2, 60, SEAMSTRESS.h, 10);
+      const sh = w5.sheets?.[sm.sheet];
       if (sh && ahead(sh.x0, sh.bottom, SEAM_SEE)) h.tip(said(W5_TEACH.seamstress), W5_TEACH.seamstress, 3.8);
       const was = this.seams[i];
-      // (wiggling free of her lace, as she says to, is not lingering: she does not cast again at a thumb sliding left and right)
-      const out = stepSeam(was, { lingering: lingering && admired.has(sm.sheet) && !r.wrapped, seen }, dt);
+      const out = stepSeam(was, { lingering: lingering && admired.has(sm.sheet), seen }, dt);
       this.seams[i] = out.st;
-      // (her "!" is drawn over everything while she looks up, on its badge: drawWarnings)
       if (out.cast) {
-        this.sit = { ...this.sit, silk: laced(this.sit.silk) };
         this.laceAt[i] = h.t;
         h.sfx('puff');
-        h.float('LACE!', p.x, p.y - 96, '#f5d0fe');
-        h.clearTip?.();
-        this.pendingTip = { key: said(W5_TEACH.laced), text: W5_TEACH.laced, seconds: 3.4, at: h.t + 0.15 };
       }
     });
-    if (r.wrapped) {
-      h.sfx('wrap');
-      // (the creep's warning comes down, and the wrap's own line follows a beat later: both are urgent, and one sent over the other
-      // would wait behind it until it was old news; the beat lets the screen take the first down before the second arrives)
-      h.clearTip?.();
-      const at = h.t + 0.15;
-      if (w5.gentle) {
-        // 5-1 teaches it gently: the silk bursts off and Dot wakes him; no heart
-        h.float('WAKE UP!', p.x, p.y - 96, '#f5d0fe');
-        this.pendingTip = { key: said(W5_TEACH.wrapGentle), text: W5_TEACH.wrapGentle, seconds: 3.2, at };
-      } else {
-        h.float('WRAPPED!', p.x, p.y - 96, '#f5d0fe');
-        h.hurt(0);
-        this.pendingTip = { key: said(W5_TEACH.wrapped), text: W5_TEACH.wrapped, seconds: 3.6, at };
-      }
-    }
 
     // sleepiness (a cake, the steam): it wears off
     this.sleepy = Math.max(0, this.sleepy - dt);
@@ -524,8 +516,8 @@ export class W5Play {
       }
     }
     this.stepSilks(h);
-    this.veil = Math.max(sitDrowsy(this.sit) * 0.8, this.sleepy > 0 ? 0.55 * Math.min(1, this.sleepy) : 0);
-    return { speed: sleepySpeed(this.sleepy) * silkSpeed(this.sit.silk), pull };
+    this.veil = this.sleepy > 0 ? 0.55 * Math.min(1, this.sleepy) : 0;
+    return { speed: sleepySpeed(this.sleepy), pull: this.pull };
   }
 
   /**
@@ -536,6 +528,16 @@ export class W5Play {
     const uneaten = win ? this.eaten.filter((e) => !e).length : 0;
     const orchidPetals = collectibles.filter((c) => c.collected && this.orchidOf.has(c.id)).length;
     return { cakesAvoided: this.traysKnocked + uneaten, orchidPetals, silkShed: this.silkShed };
+  }
+
+  /** the top of the floor under x nearest to y (a platform's top within a storey of it), or null: none there */
+  private floorAt(x: number, y: number): number | null {
+    let best: number | null = null;
+    for (const q of this.platformsRef) {
+      if (q.broken || x < q.x || x > q.x + q.width || q.y < y - 90 || q.y > y + 400) continue;
+      if (best === null || Math.abs(q.y - y) < Math.abs(best - y)) best = q.y;
+    }
+    return best;
   }
 
   private ateCake(h: W5Host, doze: (s: number) => void) {
@@ -633,7 +635,7 @@ export class W5Play {
     const w5 = this.w5;
     const p = this.player;
     for (const d of w5.decor ?? []) if (d.front && d.x > view.x0 - d.w && d.x < view.x1 + d.w) this.decor(ctx, d, t);
-    if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y, this.sit.silk, t);
+    if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y, this.silk, t);
     if (p && this.sleepy > 0) drawSleepyOnPokey(ctx, p.x, p.y, this.sleepy / Math.max(0.1, this.sleepyFor), t);
     for (const s of w5.spiders ?? []) {
       const e = this.enemies.find((q) => q.id === s.id);
@@ -872,7 +874,6 @@ export class W5Play {
       sc.next = h.t + (W5_POUCH[sc.i]?.after ?? wait);
       sc.end = h.t + wait;
     }
-    if (this.restPlaying(h.t) && onRest(rest, p.x, p.y, p.grounded)) this.holdStill(0.25);
   }
   /** he is on the rest branch's calm stretch (where the pouch scene plays) */
   private inCalm = false;

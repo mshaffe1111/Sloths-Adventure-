@@ -400,7 +400,7 @@ test('5-1 in the real engine: each stump before the lesson climbed with one plai
   }
 });
 
-test('World 5: jumping again and again at a step, the stuck-helper speaks, and the silk waits while it does (5-1 and 5-2)', () => {
+test('World 5: jumping again and again at a step, the stuck-helper speaks, and standing on bark to read it costs nothing (5-1 and 5-2)', () => {
   for (const id of ['5-1', '5-2'] as const) {
     const st = build(id, 1);
     // a step one jump climbs (a plain stump), and one only the second jump climbs (a tall stump, after the lesson)
@@ -420,17 +420,15 @@ test('World 5: jumping again and again at a step, the stuck-helper speaks, and t
         sim.frame({ press: true, jump: true });
         for (let i = 0; i < 4; i++) sim.frame({ jump: true });
         for (let i = 0; i < 40; i++) sim.frame();
-        // (a long, puzzled pause: the silk starts to creep)
+        // (a long, puzzled pause)
         sim.wait(2.6);
         const s = sim.said.find((x) => (line === W5_STEP_HELP ? STEP_LINES : WALL_LINES).includes(x.text));
         if (s) saidAt = s.t;
       }
       assert.ok(saidAt > 0, `${id}: the help at the ${q.h} px step is said`);
-      // after it, the stillness waits: he can stand and read it, and the silk's warning does not come over it
-      const n = sim.said.length;
+      // after it, he can stand and read it: bark holds nothing (ENG-W5A: the stillness rule retired)
       sim.wait(5);
-      const after = sim.said.slice(n).map((s) => s.text);
-      assert.ok(!after.includes(W5_TEACH.sit) && !after.includes(W5_TEACH.wrapGentle) && !after.includes(W5_TEACH.wrapped), `${id}: ${after.join(' | ')}`);
+      assert.equal(sim.e.w5.held, false, `${id}: nothing holds him on bark`);
       assert.equal(sim.p.hp, hp, `${id}: no heart lost while she says it`);
       assert.equal(sim.e.w5.silk, 0, `${id}: no silk on him while she says it`);
     }
