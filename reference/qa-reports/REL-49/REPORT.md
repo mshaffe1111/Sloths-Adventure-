@@ -1,13 +1,12 @@
 # REL-49: the 0.10.17 candidate (4-7 "Off the Edge" + ENG-47FIX + World 4's wait help)
 
-**STATE (3:25 PM ET 12-21, from `date`): NOT frozen. Phase 1 and phase 2 run; two open items, each with the lead:**
+**STATE (3:24 PM ET 12-21, from `date`): NOT frozen. Phase 1 and phase 2 run; two open items, each with the lead:**
 1. **zones.test (RED, Matt's question):** the lead's Part 1 is in (`0b87cf8f7` the test made exact: a direct level's spray lifts are
    its world's wind, counted from the built stage; `86afcd6a7` an absent zone list read as empty). 4-7 now fails ONLY on the count
    line: "4-7 is missing its zones (0 zones and 2 pieces laid, 3 asked)": EXPECTED, left red until Matt answers (the lead's Part 2:
    a third wind piece in 4-7, or hand-made levels asked for one of their world's thing). The freeze waits on it.
-2. **way.4-7 shown twice in the adult page traces** (half-read, cut by the climb tip, back once whole): bisected to ENG-DRAW59 (no
-   card code in it; the mechanism not proven); the lead's ruling asked (3:23 PM).
-**The exact next step:** the whole unit suite (running, 3 shards on `86afcd6a7`), then the lead's word on item 2 and Matt's on item 1;
+2. **way.4-7 shown twice in the adult page traces**: ACCEPTED AS NAMED by the lead (3:21 PM ruling), below under "Known, accepted".
+**The exact next step:** the whole unit suite (running, 3 shards on `86afcd6a7`; its line to the lead), then Matt's answer on item 1;
 then the freeze (no skip word anywhere in its message), its CI run, the full set, the test page (not published).
 
 Brief: `reference/handoffs/briefs-1221/rel-49.txt` at `1d182c593` (origin/claude/practical-hopper-ddpvwh). Start 2:16 PM ET (`date`).
@@ -90,6 +89,28 @@ ENG-47FIX's pagebot47.mjs and trace.py, a fresh save, lessons on, every waiting 
   scenes). DotGuide.tsx times cards on the wall clock (8 uses of performance.now / Date.now); the measured pacing (polls per 10 game-s)
   is the same in every run, so the mechanism is NOT proven. Sent to the lead 3:23 PM.
 
+## Known, accepted (named, not fixed in this release)
+- **way.4-7 shown twice on the adult page runs** (the lead's ruling, accepted as named for 0.10.17): on the union, in 3 of 3 adult runs
+  (adult N upright x2, adult N sideways x1), "Dot turns her bare patch away so it won't show. It shows." starts at ~75 s (x 29,4xx),
+  the climb tip ("Slide your thumb up to climb.", a first-time lesson) cuts it 4.1 s in, and it comes back once whole at ~92 s
+  (x 34,526): the accepted 4:23 shape (a half-read line comes back whole), not a lost or doubled-whole line. Kid E sideways matches
+  ENG-47FIX's own accepted run. The bisect (adult N upright, quiet, one at a time):
+
+  | Tree | way.4-7 |
+  |---|---|
+  | 4dc420844 (ENG-47FIX final) | once, 92.3 s x34,526 |
+  | M2 `532d984ab` (M1 + M2) | once, 92.4 s |
+  | M2 + ENG-WAITHELP (scratch `34e9e18d7`, never pushed) | once, 94.6 s |
+  | M2 + ENG-WAITHELP + ENG-W4MID (scratch `ab3404595`, never pushed) | once, 93.5 s |
+  | the union `f7452080c` (+ ENG-DRAW59) | twice (75.3 s x29,417, then 92.5 s x34,526) |
+
+  The flip is in ENG-DRAW59, which changes only drawing. **The mechanism is NOT proven**: DotGuide.tsx times the cards on the wall
+  clock while the game steps per frame, and the measured pacing is the same in every run. The root (a story line may start when a
+  first-time lesson is due inside its read time; card timers on the wall clock) goes to the engine queue after this release (the lead).
+- The child bot's short waits on 4-7 at x ~39,600 ("the way on is 377 px down", 8-12 s; 15 fake / 11 touch of 360), the same runs as
+  DIRECT-47B's own.
+- 4-3's three child Easy runs +4.5 / +7.2 / +7.8 s (time only), from the wait help (M3); every other live move is the bot tool's.
+
 ## The words (the lead's ruling 2:33 PM)
 - 4-7's Stage Cleared clue (stageClue.ts:58), replaced with the lead's: 'A Green Belly' / "Moss stains all down your front. The
   mountain came with you to the very edge." (the old 'Soft Landing' named the old level's long drop).
@@ -118,3 +139,5 @@ ENG-PERF47:71 = 12-20. Only the day was added.
 ## Owned slips
 - npm's install touched package-lock.json in the main checkout's working tree; restored before any commit, never committed.
 - My first rows comparer counted runs found on one side only as "differ" (the 4-3 bisect read "identical 0"); fixed, re-run.
+- The REPORT's state line said "3:25 PM", typed by hand, not pasted from `date` (committed in 3ee5cd8f5 at about 3:21 PM); replaced
+  with a time pasted from `date` before any freeze; timecheck runs on the freeze commit before its push.
