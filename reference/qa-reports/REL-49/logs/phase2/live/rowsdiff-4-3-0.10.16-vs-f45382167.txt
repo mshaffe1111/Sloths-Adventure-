@@ -68,4 +68,4 @@ middle normal s7   time 182.5 -> 184.2
 middle normal s9   time 182.4 -> 176.7
 middle normal s11  time 176.2 -> 179.8
 middle normal s12  time 181.8 -> 183.4
-runs compared 108; identical 38; differ 70
+runs compared 108; identical 38; differ 70; only in one side 0

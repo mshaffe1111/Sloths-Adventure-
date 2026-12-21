@@ -1,2 +1,2 @@
 middle easy   s4   time 150.4 -> 150.1
-runs compared 108; identical 107; differ 1
+runs compared 108; identical 107; differ 1; only in one side 0

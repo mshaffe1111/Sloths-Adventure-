@@ -99,4 +99,4 @@ middle normal s9   time 197.6 -> 198.3
 middle normal s10  time 200.7 -> 204.5
 middle normal s11  time 201.4 -> 205.3
 middle normal s12  time 186.3 -> 192.9
-runs compared 108; identical 7; differ 101
+runs compared 108; identical 7; differ 101; only in one side 0
