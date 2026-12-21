@@ -1,0 +1,15 @@
+castBots 2-7, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 39/40; under the floor 0; time median 169.8 s (min 157.7); hits 0 lives 17 (water 17); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 23)
+        rescued at: x 14185 (water ahead) 1
+kid    easy   PASS 40/40; under the floor 0; time median 179 s (min 168.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 0; time median 161.6 s (min 153.8); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 168.5 s (min 161.5); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 38/40; under the floor 0; time median 365.4 s (min 315.9); hits 0 lives 52 (water 52); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 35,39)
+        rescued at: x 13193 (water ahead) 1; x 10320 (set down here 8 times) 1
+child  easy   PASS 40/40; under the floor 0; time median 256 s (min 235.6); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 194.7 s (min 171.9); hits 0 lives 31 (water 31); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 185.4 s (min 177.6); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 169.9 s (min 146.9); hits 0 lives 29 (water 29); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (335 s, tree 16d9d4f9d, base and head side by side)

@@ -1,0 +1,56 @@
+castBots 2-8, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/40; under the floor 0; time median - s (min -); hits 24 lives 104 (water 104, foe:snake 24); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 12: sealed door goal 0/12  (seeds 11,15,29,31,33,39,2,6,12,28,36,38)
+        fail 11: sealed door goal 0/10  (seeds 1,9,17,19,21,4,10,14,16,20,24)
+        fail 7: sealed door goal 0/13  (seeds 3,5,13,35,30,34,40)
+        fail 6: sealed door goal 0/11  (seeds 7,8,18,22,26,32)
+        fail 3: sealed door goal 0/14  (seeds 23,25,37)
+        fail 1: sealed door goal 0/12 rescued x1  (seeds 27)
+        rescued at: x 14940 (the same death 3 times) 1
+kid    easy   PASS 0/40; under the floor 0; time median - s (min -); hits 15 lives 19 (foe:snake 15, water 19); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 20: sealed door goal 0/8  (seeds 3,5,11,13,15,27,29,31,33,35,39,2,6,12,28,30,34,36,38,40)
+        fail 17: sealed door goal 0/7  (seeds 1,7,9,17,19,21,4,8,10,14,16,18,20,22,24,26,32)
+        fail 3: sealed door goal 0/9  (seeds 23,25,37)
+adult  normal PASS 0/40; under the floor 0; time median - s (min -); hits 13 lives 31 (water 31, foe:snake 13); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 13: sealed door goal 0/12  (seeds 11,15,27,29,31,33,39,2,6,12,28,36,38)
+        fail 11: sealed door goal 0/10  (seeds 1,9,17,19,21,4,10,14,16,20,24)
+        fail 7: sealed door goal 0/13  (seeds 3,5,13,35,30,34,40)
+        fail 5: sealed door goal 0/11  (seeds 7,8,22,26,32)
+        fail 3: sealed door goal 0/14  (seeds 23,25,37)
+        fail 1: sealed door goal 0/11 rescued x1  (seeds 18)
+        rescued at: x 10000 (an open drop ahead, water ahead) 1
+adult  easy   PASS 0/40; under the floor 0; time median - s (min -); hits 6 lives 4 (foe:snake 6, water 4); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 20: sealed door goal 0/8  (seeds 3,5,11,13,15,27,29,31,33,35,39,2,6,12,28,30,34,36,38,40)
+        fail 17: sealed door goal 0/7  (seeds 1,7,9,17,19,21,4,8,10,14,16,18,20,22,24,26,32)
+        fail 3: sealed door goal 0/9  (seeds 23,25,37)
+child  normal PASS 0/40; under the floor 0; time median - s (min -); hits 33 lives 456 (water 456, foe:snake 33); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 12: sealed door goal 0/12  (seeds 11,15,27,29,31,33,39,2,12,28,36,38)
+        fail 11: sealed door goal 0/10  (seeds 1,9,17,19,21,4,10,14,16,20,24)
+        fail 7: sealed door goal 0/13  (seeds 3,5,13,35,30,34,40)
+        fail 6: sealed door goal 0/11  (seeds 7,8,18,22,26,32)
+        fail 3: sealed door goal 0/14  (seeds 23,25,37)
+        fail 1: sealed door goal 0/12 rescued x1  (seeds 6)
+        rescued at: x 15447 (set down here 8 times) 1
+child  easy   PASS 0/40; under the floor 0; time median - s (min -); hits 20 lives 265 (water 265, foe:snake 20); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 18: sealed door goal 0/8  (seeds 3,5,11,13,27,29,31,33,35,39,2,6,12,28,30,34,36,40)
+        fail 17: sealed door goal 0/7  (seeds 1,7,9,17,19,21,4,8,10,14,16,18,20,22,24,26,32)
+        fail 3: sealed door goal 0/9  (seeds 23,25,37)
+        fail 2: sealed door goal 0/8 rescued x1  (seeds 15,38)
+        rescued at: x 13353 (set down here 8 times) 1; x 9566 (set down here 8 times) 1
+middle normal PASS 0/40; under the floor 0; time median - s (min -); hits 14 lives 239 (water 239, foe:snake 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 13: sealed door goal 0/12  (seeds 11,15,27,29,31,33,39,2,6,12,28,36,38)
+        fail 11: sealed door goal 0/10  (seeds 1,9,17,19,21,4,10,14,16,20,24)
+        fail 7: sealed door goal 0/13  (seeds 3,5,13,35,30,34,40)
+        fail 6: sealed door goal 0/11  (seeds 7,8,18,22,26,32)
+        fail 3: sealed door goal 0/14  (seeds 23,25,37)
+middle easy   PASS 0/40; under the floor 0; time median - s (min -); hits 8 lives 82 (water 82, foe:snake 8); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 20: sealed door goal 0/8  (seeds 3,5,11,13,15,27,29,31,33,35,39,2,6,12,28,30,34,36,38,40)
+        fail 17: sealed door goal 0/7  (seeds 1,7,9,17,19,21,4,8,10,14,16,18,20,22,24,26,32)
+        fail 3: sealed door goal 0/9  (seeds 23,25,37)
+expert normal PASS 0/40; under the floor 0; time median - s (min -); hits 11 lives 127 (water 127, foe:snake 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 13: sealed door goal 0/12  (seeds 11,15,27,29,31,33,39,2,6,12,28,36,38)
+        fail 11: sealed door goal 0/10  (seeds 1,9,17,19,21,4,10,14,16,20,24)
+        fail 7: sealed door goal 0/13  (seeds 3,5,13,35,30,34,40)
+        fail 6: sealed door goal 0/11  (seeds 7,8,18,22,26,32)
+        fail 3: sealed door goal 0/14  (seeds 23,25,37)
+EXIT 0 (198 s, tree 16d9d4f9d, base and head side by side)

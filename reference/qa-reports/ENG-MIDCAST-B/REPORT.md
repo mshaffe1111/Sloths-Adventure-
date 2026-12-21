@@ -1,7 +1,7 @@
 # ENG-MIDCAST-B: castBots for ENG-MIDPLAY-B's head, from the far end of ENG-MIDPLAY's 45-stage list (REPORT)
 
-**STATE (3:59 PM ET): running. 25 stages done (7-8 down to 3-7), all IDENTICAL by rows. 3-5 running, 3-2 and 2-10 queued. ENG-MIDPLAY-B (3:54 PM): its front at 7-9, 6-9 7-1 7-3 7-5 7-7 done; lists not met yet.**
-**NEXT STEP:** keep going backwards down the list (3-5, 3-2, 2-10, 2-8 ...), naming each stage to ENG-MIDPLAY-B before it starts.
+**STATE (4:13 PM ET): running. 30 stages done (7-8 down to 2-7), all IDENTICAL by rows. 2-6 running, 2-4 and 2-2 queued. ENG-MIDPLAY-B (4:03 PM): front still 7-9; its queue 8-3 8-5 8-8 1-4 1-10 2-1; lists not met yet.**
+**NEXT STEP:** keep going backwards down the list (2-6, 2-4, 2-2, 2-1 ...), naming each stage to ENG-MIDPLAY-B before it starts.
 
 Base tree 2b2428a60, head tree 16d9d4f9d (t-eng-midplay-b, ruling B: the danger watch back on the base's read). Branch t-eng-midcast-b
 from 16d9d4f9d: logs and this report only, no code.
@@ -43,6 +43,11 @@ from 16d9d4f9d: logs and this report only, no code.
 | 3-10 | IDENTICAL by rows; INHERITED (every tier 0/40 on base) | the text logs differ only in seed order. Base line: kid normal PASS 0/40, fail 40: stranded goal 0/1 |
 | 3-9 | IDENTICAL | every bot, setting, seed (text logs identical too) |
 | 3-7 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 3-5 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 3-2 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 2-10 | IDENTICAL; INHERITED (every tier 0/40 on base) | every bot, setting, seed (text logs identical too). Base line: kid normal PASS 0/40, fail 40: stranded goal 0/1 rescued x1 |
+| 2-8 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 2-7 | IDENTICAL | every bot, setting, seed (text logs identical too) |
 
 ## Found, not mine
 - 6-10: every tier "under the floor 40" (medians 7.1-23.5 s), on base and head alike (base line: kid normal PASS 40/40; under the floor 40; time median 7.1 s).
@@ -50,3 +55,4 @@ from 16d9d4f9d: logs and this report only, no code.
 - 5-5: every tier fails 0/40 on base and head alike, every fail at a sealed door (inherited).
 - 4-10: every tier fails 0/40 on base and head alike, every run stranded, goal 0/1 (inherited).
 - 3-10: every tier fails 0/40 on base and head alike, every run stranded, goal 0/1 (inherited).
+- 2-10: every tier fails 0/40 on base and head alike, every run stranded, goal 0/1 (inherited).
