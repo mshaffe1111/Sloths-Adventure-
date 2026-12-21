@@ -107,6 +107,11 @@ export interface LevelConfig {
 }
 
 export interface PlayerState {
+  /** on a moss run (mossSlide.ts): the slope's angle under him (radians, y down); unset off the moss */
+  sliding?: number;
+  /** thrown into the air off the moss by a lip or a crest (engine.ts mossFrame), not by his own jump: until he lands, catches on or opens
+   *  the leaf (drawn in the painted flung frame, pieces/mossPiece.ts) */
+  flung?: boolean;
   /** down for a moment after losing a life (engine.ts lifeLost): drawn in his knocked-out pose (AN-1) */
   downed?: boolean;
   /** standing still right at the end of a ledge, facing out over it this way (1 its right end, -1 its left; engine.ts edgeOffset) */
@@ -345,6 +350,9 @@ export interface Platform {
   moonflower?: true;
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */
   bare?: boolean;
+  /** a painted piece draws the rock under this shelf itself (its own floor: the rest nook under its roof): the shelf painter draws its
+   *  lip only, no body of soil (lipShelf.ts; set as the pieces start, from PieceKind.paintsUnder; draw only) */
+  lipOnly?: true;
   /** the branch picture drawn this much thicker or thinner (0.8-1.3; draw only, the walkable top is unchanged) */
   thick?: number;
   /** draw only: the painted bough cut at these world x (a neighbour's end a hop away: their painted ends overlapped) */

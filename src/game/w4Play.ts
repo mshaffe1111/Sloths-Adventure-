@@ -129,6 +129,9 @@ export interface TipOpts {
   story?: true;
   /** a lesson he needs to get on (a gatekeeper's fruit, a guard's wind, the horn): said on every help setting (GuideOpts.warn) */
   must?: true;
+  /** ENG-CARDLIFE job 4 (the lead 12-19 6:54 PM): ONE card per gust: the gust lane (its zone's index) this tip is about. Once its tip has
+   *  been sent, the lane's first zone line is not said (engine.ts gustCarded) */
+  lane?: number;
 }
 
 export interface W4Host {
@@ -569,7 +572,7 @@ export class W4Play {
       if (lean.ringing && h.t - this.chimeRang[i] > 0.6) {
         this.chimeRang[i] = h.t;
         h.sfx('chime');
-        if (zoneState(z, h.t).phase === 'warn' && chimeSeen(c, p.x)) h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, { thing: 'chimes', at: c.x });
+        if (zoneState(z, h.t).phase === 'warn' && chimeSeen(c, p.x)) h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, { thing: 'chimes', at: c.x, lane: c.zone });
       }
     });
 

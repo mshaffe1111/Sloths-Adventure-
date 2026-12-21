@@ -1,0 +1,5 @@
+{"stage":"4-5","bot":"adult","setting":"normal","orient":"sideways","wall":7,"end":"PB_STOP","g":5.1,"x":1111,"exitX":17270,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"×3 300 Dot A net! Climb it any way: up, down or across. Skip tips","gaps":{"n":203,"median":17,"p95":17,"max":17,"over50":0}}
+BOTSTART {"importMs":21,"ctorMs":0,"at":7711,"preMs":123,"preAt":3341} LARGEST [6023,33,0.03,200,0] FIRST5S_OVER50 []
+  SAID 3s x549: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 4.1s x835: DotA net! Climb it any way: up, down or across.Skip tips
+EXIT 0

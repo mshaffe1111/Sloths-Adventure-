@@ -1,0 +1,32 @@
+shot /tmp/claude-0/s/416289399975/stills-base/4-41-normal-shadow-upright.jpg {"x":1113,"y":814,"vx":549,"rocks":["warn","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-41-normal-rock-lies-upright.jpg {"x":1534,"y":999,"vx":549,"rocks":["lie","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-41-normal-over-rock-upright.jpg {"x":1736,"y":1005,"vx":549,"rocks":["lie","warn"]}
+run 4-41 normal upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 596 median 17 p95 50 max 100 ms, over 50 ms 16 (stills' captures included)
+  gap over 50 ms {"ms":100,"at":2.48,"x":1186,"moss":true,"rocks":"warn/idle"}
+  gap over 50 ms {"ms":67,"at":9.08,"x":3665,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":9.18,"x":3692,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":9.23,"x":3711,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":9.33,"x":3739,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":9.43,"x":3766,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":9.5,"x":3785,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":9.57,"x":3803,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":9.68,"x":3831,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":9.85,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":9.97,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":10.03,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":10.08,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":10.2,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":10.27,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":10.47,"x":3868,"moss":false,"rocks":"gone/gone"}
+shot /tmp/claude-0/s/416289399975/stills-base/4-41-normal-shadow-sideways.jpg {"x":830,"y":689,"vx":549,"rocks":["warn","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-41-normal-rock-lies-sideways.jpg {"x":1544,"y":1003,"vx":549,"rocks":["lie","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-41-normal-over-rock-sideways.jpg {"x":1727,"y":1005,"vx":549,"rocks":["lie","warn"]}
+run 4-41 normal sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 599 median 17 p95 33 max 133 ms, over 50 ms 6 (stills' captures included)
+  gap over 50 ms {"ms":133,"at":2.2,"x":976,"moss":true,"rocks":"warn/idle"}
+  gap over 50 ms {"ms":50,"at":6.15,"x":3077,"moss":true,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":6.45,"x":3139,"moss":true,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":6.5,"x":3146,"moss":true,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":6.77,"x":3154,"moss":true,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":6.88,"x":3170,"moss":true,"rocks":"gone/gone"}
+EXIT 0
+EXIT 0

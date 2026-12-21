@@ -1,0 +1,23 @@
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-easy-at-shrine-upright.jpg {"x":2507,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-easy-sailing-upright.jpg {"x":2673,"y":1156,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-easy-into-white-upright.jpg {"x":2788,"y":1525,"vx":70,"rocks":[]}
+run 4-43 easy upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 628 median 17 p95 50 max 100 ms, over 50 ms 10 (stills' captures included)
+  gap over 50 ms {"ms":50,"at":7.08,"x":1972,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":9.43,"x":2559,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":9.5,"x":2567,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":10.1,"x":2637,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":10.17,"x":2643,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":10.23,"x":2648,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":10.35,"x":2655,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":10.42,"x":2659,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":83,"at":11.02,"x":2682,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":100,"at":11.12,"x":2690,"moss":false,"rocks":""}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-easy-at-shrine-sideways.jpg {"x":2505,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-easy-sailing-sideways.jpg {"x":2672,"y":1154,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-easy-into-white-sideways.jpg {"x":2787,"y":1523,"vx":70,"rocks":[]}
+run 4-43 easy sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 689 median 17 p95 33 max 100 ms, over 50 ms 3 (stills' captures included)
+  gap over 50 ms {"ms":50,"at":6.12,"x":1850,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":100,"at":9,"x":2517,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":83,"at":12.8,"x":2830,"moss":false,"rocks":""}
+EXIT 0
+EXIT 0

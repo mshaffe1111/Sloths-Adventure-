@@ -1,0 +1,106 @@
+4-9 port spot 0 (x 1100, y 2400, camera 880,1832): 98 draws, control 0 (the frame drawn twice: must be 0)
+  1.361 screens drawn  0.312 changed  (23%)  3 draws  src/game/scenery.ts:2091  [2390x1585 1595x982 1725x1031]
+  1.353 screens drawn  0.631 changed  (47%)  13 draws  src/game/w4FallsArt.ts:237  [355x598 233x598 168x598]
+  0.785 screens drawn  0.406 changed  (52%)  5 draws  src/game/scenery.ts:1498  [128x128]
+  0.716 screens drawn  0.417 changed  (58%)  3 draws  src/game/scenery.ts:2097  [48x48]
+  0.510 screens drawn  0.465 changed  (91%)  63 draws  src/game/spire/spireArt.ts:213  [576x92 2011x3600]
+  0.461 screens drawn  0.432 changed  (94%)  1 draws  src/game/spire/spireArt.ts:344  [256x1]
+  0.065 screens drawn  0.035 changed  (55%)  9 draws  src/game/spire/spireCtx.ts:145  [96x96 87x96 512x131]
+  0.017 screens drawn  0.007 changed  (40%)  1 draws  src/game/sheetBake.ts:125  [1536x1918]
+  total 5.268 screens drawn, 2.705 changed by leaving one out
+  the frame's time (ms, median, flushed): 18.30 (again at the end 18.30); each site's draws left out saves:
+       5.60 ms  0.510 screens  src/game/spire/spireArt.ts:213
+       3.30 ms  1.353 screens  src/game/w4FallsArt.ts:237
+       2.90 ms  0.716 screens  src/game/scenery.ts:2097
+       2.80 ms  0.785 screens  src/game/scenery.ts:1498
+       1.70 ms  0.461 screens  src/game/spire/spireArt.ts:344
+       1.30 ms  1.361 screens  src/game/scenery.ts:2091
+       0.90 ms  0.065 screens  src/game/spire/spireCtx.ts:145
+      -0.00 ms  0.017 screens  src/game/sheetBake.ts:125
+  each site left out whole (its draws together):
+    1.361 drawn  0.306 changed  (22%)  box 0,0,800,1356 of 800x1760  src/game/scenery.ts:2091
+    1.353 drawn  0.535 changed  (40%)  box 0,0,800,1760 of 800x1760  src/game/w4FallsArt.ts:237
+    0.785 drawn  0.298 changed  (38%)  box 0,747,800,1684 of 800x1760  src/game/scenery.ts:1498
+    0.716 drawn  0.230 changed  (32%)  box 0,1356,800,1760 of 800x1760  src/game/scenery.ts:2097
+    0.510 drawn  0.457 changed  (90%)  box 46,0,755,1117 of 800x1760  src/game/spire/spireArt.ts:213
+    0.461 drawn  0.432 changed  (94%)  box 109,0,691,1116 of 800x1760  src/game/spire/spireArt.ts:344
+    0.065 drawn  0.016 changed  (25%)  box 77,879,530,1040 of 800x1760  src/game/spire/spireCtx.ts:145
+    0.017 drawn  0.007 changed  (40%)  box 329,798,488,947 of 800x1760  src/game/sheetBake.ts:125
+4-9 port spot 1 (x 7500, y 1860, camera 7280,1534): 121 draws, control 0 (the frame drawn twice: must be 0)
+  1.362 screens drawn  0.202 changed  (15%)  4 draws  src/game/scenery.ts:2091  [2390x1585 1595x982 1725x1031]
+  1.353 screens drawn  0.327 changed  (24%)  16 draws  src/game/w4FallsArt.ts:237  [355x598 233x598 168x598]
+  0.790 screens drawn  0.129 changed  (16%)  5 draws  src/game/scenery.ts:1498  [128x128]
+  0.759 screens drawn  0.701 changed  (92%)  90 draws  src/game/spire/spireArt.ts:213  [576x92 2011x3600]
+  0.717 screens drawn  0.234 changed  (33%)  4 draws  src/game/scenery.ts:2097  [48x48]
+  0.685 screens drawn  0.651 changed  (95%)  1 draws  src/game/spire/spireArt.ts:344  [256x1]
+  0.017 screens drawn  0.007 changed  (40%)  1 draws  src/game/sheetBake.ts:125  [1536x1918]
+  total 5.683 screens drawn, 2.252 changed by leaving one out
+  the frame's time (ms, median, flushed): 22.60 (again at the end 22.20); each site's draws left out saves:
+      12.60 ms  0.759 screens  src/game/spire/spireArt.ts:213
+       3.50 ms  0.685 screens  src/game/spire/spireArt.ts:344
+       2.60 ms  1.353 screens  src/game/w4FallsArt.ts:237
+       1.60 ms  1.362 screens  src/game/scenery.ts:2091
+       1.00 ms  0.717 screens  src/game/scenery.ts:2097
+       0.80 ms  0.790 screens  src/game/scenery.ts:1498
+       0.80 ms  0.017 screens  src/game/sheetBake.ts:125
+  each site left out whole (its draws together):
+    1.362 drawn  0.200 changed  (15%)  box 0,0,800,1356 of 800x1760  src/game/scenery.ts:2091
+    1.353 drawn  0.309 changed  (23%)  box 0,0,800,1760 of 800x1760  src/game/w4FallsArt.ts:237
+    0.790 drawn  0.098 changed  (12%)  box 0,748,800,1684 of 800x1760  src/game/scenery.ts:1498
+    0.759 drawn  0.690 changed  (91%)  box 46,0,755,1658 of 800x1760  src/game/spire/spireArt.ts:213
+    0.717 drawn  0.109 changed  (15%)  box 0,1355,800,1760 of 800x1760  src/game/scenery.ts:2097
+    0.685 drawn  0.651 changed  (95%)  box 109,0,691,1658 of 800x1760  src/game/spire/spireArt.ts:344
+    0.017 drawn  0.007 changed  (40%)  box 330,359,488,507 of 800x1760  src/game/sheetBake.ts:125
+4-9 land spot 0 (x 1100, y 2400, camera 506,2103): 93 draws, control 0 (the frame drawn twice: must be 0)
+  1.972 screens drawn  0.821 changed  (42%)  5 draws  src/game/scenery.ts:2091  [1948x961 1300x801 1406x841]
+  0.785 screens drawn  0.509 changed  (65%)  5 draws  src/game/scenery.ts:1498  [128x128]
+  0.614 screens drawn  0.314 changed  (51%)  10 draws  src/game/w4FallsArt.ts:237  [233x598 355x598 168x598]
+  0.342 screens drawn  0.267 changed  (78%)  5 draws  src/game/scenery.ts:2097  [48x48]
+  0.203 screens drawn  0.174 changed  (85%)  57 draws  src/game/spire/spireArt.ts:213  [576x92 2011x2880]
+  0.171 screens drawn  0.152 changed  (89%)  1 draws  src/game/spire/spireArt.ts:344  [256x1]
+  0.043 screens drawn  0.024 changed  (55%)  9 draws  src/game/spire/spireCtx.ts:145  [96x96 54x60 512x131]
+  0.011 screens drawn  0.005 changed  (41%)  1 draws  src/game/sheetBake.ts:124  [1152x1439]
+  total 4.142 screens drawn, 2.265 changed by leaving one out
+  the frame's time (ms, median, flushed): 12.20 (again at the end 12.10); each site's draws left out saves:
+       2.90 ms  0.785 screens  src/game/scenery.ts:1498
+       2.40 ms  0.203 screens  src/game/spire/spireArt.ts:213
+       1.90 ms  0.614 screens  src/game/w4FallsArt.ts:237
+       1.80 ms  1.972 screens  src/game/scenery.ts:2091
+       1.40 ms  0.342 screens  src/game/scenery.ts:2097
+       0.90 ms  0.043 screens  src/game/spire/spireCtx.ts:145
+       0.70 ms  0.171 screens  src/game/spire/spireArt.ts:344
+       0.20 ms  0.011 screens  src/game/sheetBake.ts:124
+  each site left out whole (its draws together):
+    1.972 drawn  0.713 changed  (36%)  box 0,0,1760,739 of 1760x800  src/game/scenery.ts:2091
+    0.785 drawn  0.375 changed  (48%)  box 0,338,1760,766 of 1760x800  src/game/scenery.ts:1498
+    0.614 drawn  0.271 changed  (44%)  box 460,0,1299,800 of 1760x800  src/game/w4FallsArt.ts:237
+    0.342 drawn  0.121 changed  (36%)  box 0,685,1760,800 of 1760x800  src/game/scenery.ts:2097
+    0.203 drawn  0.168 changed  (83%)  box 591,0,1169,508 of 1760x800  src/game/spire/spireArt.ts:213
+    0.171 drawn  0.152 changed  (89%)  box 643,0,1117,508 of 1760x800  src/game/spire/spireArt.ts:344
+    0.043 drawn  0.011 changed  (25%)  box 617,315,986,446 of 1760x800  src/game/spire/spireCtx.ts:145
+    0.011 drawn  0.005 changed  (41%)  box 822,249,951,370 of 1760x800  src/game/sheetBake.ts:124
+4-9 land spot 1 (x 7500, y 1860, camera 6906,1518): 74 draws, control 0 (the frame drawn twice: must be 0)
+  1.973 screens drawn  0.690 changed  (35%)  6 draws  src/game/scenery.ts:2091  [1948x961 1300x801 1406x841]
+  0.790 screens drawn  0.412 changed  (52%)  5 draws  src/game/scenery.ts:1498  [128x128]
+  0.614 screens drawn  0.184 changed  (30%)  10 draws  src/game/w4FallsArt.ts:237  [233x598 355x598 168x598]
+  0.342 screens drawn  0.177 changed  (52%)  6 draws  src/game/scenery.ts:2097  [48x48]
+  0.286 screens drawn  0.271 changed  (95%)  45 draws  src/game/spire/spireArt.ts:213  [576x92 2011x2880]
+  0.269 screens drawn  0.259 changed  (96%)  1 draws  src/game/spire/spireArt.ts:344  [256x1]
+  0.011 screens drawn  0.005 changed  (42%)  1 draws  src/game/sheetBake.ts:124  [1152x1439]
+  total 4.285 screens drawn, 1.998 changed by leaving one out
+  the frame's time (ms, median, flushed): 11.40 (again at the end 10.80); each site's draws left out saves:
+       3.60 ms  0.286 screens  src/game/spire/spireArt.ts:213
+       2.50 ms  0.790 screens  src/game/scenery.ts:1498
+       1.80 ms  1.973 screens  src/game/scenery.ts:2091
+       1.50 ms  0.614 screens  src/game/w4FallsArt.ts:237
+       1.40 ms  0.342 screens  src/game/scenery.ts:2097
+       1.40 ms  0.269 screens  src/game/spire/spireArt.ts:344
+       0.70 ms  0.011 screens  src/game/sheetBake.ts:124
+  each site left out whole (its draws together):
+    1.973 drawn  0.645 changed  (33%)  box 0,0,1760,738 of 1760x800  src/game/scenery.ts:2091
+    0.790 drawn  0.295 changed  (37%)  box 0,338,1760,766 of 1760x800  src/game/scenery.ts:1498
+    0.614 drawn  0.173 changed  (28%)  box 459,0,1300,800 of 1760x800  src/game/w4FallsArt.ts:237
+    0.342 drawn  0.087 changed  (25%)  box 0,688,1760,800 of 1760x800  src/game/scenery.ts:2097
+    0.286 drawn  0.269 changed  (94%)  box 592,0,1166,800 of 1760x800  src/game/spire/spireArt.ts:213
+    0.269 drawn  0.259 changed  (96%)  box 643,0,1117,800 of 1760x800  src/game/spire/spireArt.ts:344
+    0.011 drawn  0.005 changed  (42%)  box 822,316,951,437 of 1760x800  src/game/sheetBake.ts:124

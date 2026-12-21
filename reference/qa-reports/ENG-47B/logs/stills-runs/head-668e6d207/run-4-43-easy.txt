@@ -1,0 +1,20 @@
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-easy-at-shrine-upright.jpg {"x":2507,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-easy-sailing-upright.jpg {"x":2673,"y":1156,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-easy-into-white-upright.jpg {"x":2788,"y":1525,"vx":70,"rocks":[]}
+run 4-43 easy upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 877 median 17 p95 17 max 167 ms, over 50 ms 2 (stills' captures included)
+  gap over 50 ms {"ms":50,"at":3.05,"x":1354,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":167,"at":10.52,"x":2531,"moss":false,"rocks":""}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-easy-at-shrine-sideways.jpg {"x":2507,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-easy-sailing-sideways.jpg {"x":2673,"y":1156,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-easy-into-white-sideways.jpg {"x":2788,"y":1525,"vx":70,"rocks":[]}
+run 4-43 easy sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 614 median 17 p95 33 max 117 ms, over 50 ms 8 (stills' captures included)
+  gap over 50 ms {"ms":67,"at":1.8,"x":751,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":4.52,"x":1772,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":5.02,"x":1812,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":6.15,"x":1900,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":6.4,"x":1936,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":7.4,"x":2212,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":117,"at":8.58,"x":2519,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":10.87,"x":2723,"moss":false,"rocks":""}
+EXIT 0
+EXIT 0

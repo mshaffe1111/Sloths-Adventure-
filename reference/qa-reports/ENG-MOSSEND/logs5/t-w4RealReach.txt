@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 1239.382389
+  type: 'test'
+  ...
+# Subtest: 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 2 - 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 1805.269192
+  type: 'test'
+  ...
+# Subtest: 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 3 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 1900.442664
+  type: 'test'
+  ...
+# Subtest: 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 4 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 760.804792
+  type: 'test'
+  ...
+# Subtest: 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 5 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 247.049022
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/q/src/game/w4RealReach.test.ts:28:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1: the shrine is never reached',
+    +   'seed 1: heart #1 at (11180, 2534) is never picked up',
+    +   'seed 1: heart #2 at (12320, 2254) is never picked up',
+    +   'seed 1: heart #3 at (13720, 1774) is never picked up',
+    +   'seed 1: stranded at p1.0 (x 20..1295, y 4200)',
+    +   'seed 1: stranded at p2.1 (x 1301..1641, y 4200)',
+    +   'seed 1: the level check reaches platform 3 (x 1660..2400, y 3720), the engine never does',
+    +   'seed 1: the level check reaches platform 4 (x 2400..3040, y 4200), the engine never does',
+    +   'seed 1: the level check reaches platform 5 (x 3040..3800, y 3180), the engine never does',
+    +   'seed 1: the level check reaches platform 6 (x 3800..5720, y 4200), the engine never does',
+    +   'seed 1: the level check reaches platform 7 (x 5720..6400, y 3120), the engine never does',
+    +   'seed 1: the level check reaches platform 8 (x 6400..7200, y 4200), the engine never does',
+    +   'seed 1: the level check reaches platform 9 (x 7200..7900, y 2600), the engine never does',
+    +   'seed 1: the level check reaches platform 10 (x 7900..8740, y 4200), the engine never does',
+    +   'seed 1: the level check reaches platform 11 (x 8740..9500, y 2320), the engine never does',
+    +   'seed 1: the level check reaches platform 12 (x 9500..9800, y 2700), the engine never does',
+    +   'seed 1: the level check reaches platform 13 (x 9800..10920, y 3100), the engine never does',
+    +   'seed 1: the level check reaches platform 14 (x 10920..11500, y 2580), the engine never does',
+    +   'seed 1: the level check reaches platform 15 (x 11500..12120, y 3100), the engine never does',
+    +   'seed 1: the level check reaches platform 16 (x 12120..12600, y 2300), the engine never does',
+    +   'seed 1: the level check reaches platform 17 (x 12600..13320, y 2300), the engine never does',
+    +   'seed 1: the level check reaches platform 18 (x 13320..16790, y 1820), the engine never does',
+    +   'seed 1: the level check reaches platform 19 (x 16148..16788, y 720), the engine never does',
+    +   'seed 1: the level check reaches platform 20 (x 16788..17570, y 280), the engine never does'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1: the shrine is never reached'
+    1: 'seed 1: heart #1 at (11180, 2534) is never picked up'
+    2: 'seed 1: heart #2 at (12320, 2254) is never picked up'
+    3: 'seed 1: heart #3 at (13720, 1774) is never picked up'
+    4: 'seed 1: stranded at p1.0 (x 20..1295, y 4200)'
+    5: 'seed 1: stranded at p2.1 (x 1301..1641, y 4200)'
+    6: 'seed 1: the level check reaches platform 3 (x 1660..2400, y 3720), the engine never does'
+    7: 'seed 1: the level check reaches platform 4 (x 2400..3040, y 4200), the engine never does'
+    8: 'seed 1: the level check reaches platform 5 (x 3040..3800, y 3180), the engine never does'
+    9: 'seed 1: the level check reaches platform 6 (x 3800..5720, y 4200), the engine never does'
+    10: 'seed 1: the level check reaches platform 7 (x 5720..6400, y 3120), the engine never does'
+    11: 'seed 1: the level check reaches platform 8 (x 6400..7200, y 4200), the engine never does'
+    12: 'seed 1: the level check reaches platform 9 (x 7200..7900, y 2600), the engine never does'
+    13: 'seed 1: the level check reaches platform 10 (x 7900..8740, y 4200), the engine never does'
+    14: 'seed 1: the level check reaches platform 11 (x 8740..9500, y 2320), the engine never does'
+    15: 'seed 1: the level check reaches platform 12 (x 9500..9800, y 2700), the engine never does'
+    16: 'seed 1: the level check reaches platform 13 (x 9800..10920, y 3100), the engine never does'
+    17: 'seed 1: the level check reaches platform 14 (x 10920..11500, y 2580), the engine never does'
+    18: 'seed 1: the level check reaches platform 15 (x 11500..12120, y 3100), the engine never does'
+    19: 'seed 1: the level check reaches platform 16 (x 12120..12600, y 2300), the engine never does'
+    20: 'seed 1: the level check reaches platform 17 (x 12600..13320, y 2300), the engine never does'
+    21: 'seed 1: the level check reaches platform 18 (x 13320..16790, y 1820), the engine never does'
+    22: 'seed 1: the level check reaches platform 19 (x 16148..16788, y 720), the engine never does'
+    23: 'seed 1: the level check reaches platform 20 (x 16788..17570, y 280), the engine never does'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/q/src/game/w4RealReach.test.ts:50:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 6 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 945.353814
+  type: 'test'
+  ...
+# Subtest: 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 7 - 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4678.35671
+  type: 'test'
+  ...
+# Subtest: 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 8 - 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 15045.147128
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27431.922893
+EXIT 1

@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: a spray is World 4's warm air: one list for the engine and the level check
+ok 1 - a spray is World 4's warm air: one list for the engine and the level check
+  ---
+  duration_ms: 7.919553
+  type: 'test'
+  ...
+# Subtest: normal: the level check rides the spray to the high ledge; without it the high ledge is out of reach
+ok 2 - normal: the level check rides the spray to the high ledge; without it the high ledge is out of reach
+  ---
+  duration_ms: 73.095197
+  type: 'test'
+  ...
+# Subtest: easy: the level check rides the spray to the high ledge; without it the high ledge is out of reach
+ok 3 - easy: the level check rides the spray to the high ledge; without it the high ledge is out of reach
+  ---
+  duration_ms: 3.925491
+  type: 'test'
+  ...
+# Subtest: the builder's check: a spray on no floor, too short, or with a shelf in its column does not lay
+ok 4 - the builder's check: a spray on no floor, too short, or with a shelf in its column does not lay
+  ---
+  duration_ms: 6.963552
+  type: 'test'
+  ...
+# Subtest: the falls piece: the fall behind the ground, the spray behind him
+ok 5 - the falls piece: the fall behind the ground, the spray behind him
+  ---
+  duration_ms: 1.497942
+  type: 'test'
+  ...
+# Subtest: normal: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+ok 6 - normal: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+  ---
+  duration_ms: 37.114387
+  type: 'test'
+  ...
+# normal: leaf open at frame 24, feet rose to 293 (127 px over the ledge), landed at x 1649
+# Subtest: easy: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+ok 7 - easy: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+  ---
+  duration_ms: 6.382091
+  type: 'test'
+  ...
+# easy: leaf open at frame 24, feet rose to 293 (127 px over the ledge), landed at x 1649
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1343.195219
+EXIT 0

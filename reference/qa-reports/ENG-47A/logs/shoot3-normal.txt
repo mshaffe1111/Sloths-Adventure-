@@ -1,0 +1,12 @@
+shot /tmp/claude-0/s/524350120470/scratchpad/shots47c/4-95-normal-mid-slide-upright.jpg {"hit":true,"x":841,"y":718,"vx":538,"vy":266,"onMoss":true,"v":600,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/524350120470/scratchpad/shots47c/4-95-normal-rise-upright.jpg {"hit":true,"x":1386,"y":897,"vx":528,"vy":-90,"onMoss":true,"v":535,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/524350120470/scratchpad/shots47c/4-95-normal-rest-upright.jpg {"hit":true,"x":1760,"y":860,"vx":0,"vy":0,"onMoss":true,"v":0,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/524350120470/scratchpad/shots47c/4-95-normal-off-lip-upright.jpg {"hit":true,"x":2892,"y":1022,"vx":423,"vy":-513,"onMoss":false,"v":null,"lipX":2850,"restX":2000}
+frame gaps upright normal: n 522 over 8.8 s, median 17 ms p95 17 ms max 33 ms, over 50 ms 0
+shot /tmp/claude-0/s/524350120470/scratchpad/shots47c/4-95-normal-mid-slide-sideways.jpg {"hit":true,"x":841,"y":718,"vx":538,"vy":266,"onMoss":true,"v":600,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/524350120470/scratchpad/shots47c/4-95-normal-rise-sideways.jpg {"hit":true,"x":1386,"y":897,"vx":528,"vy":-90,"onMoss":true,"v":535,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/524350120470/scratchpad/shots47c/4-95-normal-rest-sideways.jpg {"hit":true,"x":1760,"y":860,"vx":0,"vy":0,"onMoss":true,"v":0,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/524350120470/scratchpad/shots47c/4-95-normal-off-lip-sideways.jpg {"hit":true,"x":2892,"y":1009,"vx":423,"vy":-450,"onMoss":false,"v":null,"lipX":2850,"restX":2000}
+frame gaps sideways normal: n 504 over 8.8 s, median 17 ms p95 17 ms max 50 ms, over 50 ms 0
+EXIT 0
+EXIT 0

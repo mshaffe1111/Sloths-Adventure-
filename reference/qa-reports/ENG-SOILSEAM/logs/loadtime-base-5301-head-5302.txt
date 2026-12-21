@@ -1,0 +1,12 @@
+4-7 port 5301: first ground square 5821 ms after __play; bake none (base)
+4-7 port 5302: first ground square 3820 ms after __play; bake w4 2 copies 8 MB 3.7 ms
+4-7 port 5301: first ground square 3792 ms after __play; bake none (base)
+4-7 port 5302: first ground square 5118 ms after __play; bake w4 2 copies 8 MB 3.4 ms
+4-7 port 5301: first ground square 5142 ms after __play; bake none (base)
+4-7 port 5302: first ground square 4734 ms after __play; bake w4 2 copies 8 MB 2.9 ms
+1-1 port 5301: first ground square 3539 ms after __play; bake none (base)
+1-1 port 5302: first ground square 4759 ms after __play; bake w1 2 copies 8 MB 3.0 ms
+1-1 port 5301: first ground square 4844 ms after __play; bake none (base)
+1-1 port 5302: first ground square 3664 ms after __play; bake w1 2 copies 8 MB 7.3 ms
+1-1 port 5301: first ground square 3662 ms after __play; bake none (base)
+1-1 port 5302: first ground square 4788 ms after __play; bake w1 2 copies 8 MB 38.5 ms

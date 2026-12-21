@@ -40,6 +40,11 @@ import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
 import { STEP_TOY, stepToyLayout } from './direct/stepHarness.ts';
 import { DIVE_CROSS_TOY, DIVE_GREAT_TOY, DIVE_LETGO_TOY, DIVE_LINE_TOY, DIVE_WAKE_TOY, crossToyLayout, greatToyLayout, letGoToyLayout, lineToyLayout, wakeToyLayout } from './direct/diveHarness.ts';
 import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
+import { MOSS_TOY, mossToyLayout } from './direct/mossHarness.ts';
+import { ROADS_TOY, roadsToyLayout } from './direct/roadsHarness.ts';
+import { ROCKS_TOY, rocksToyLayout } from './direct/rocksHarness.ts';
+import { MOSS_SPRAY_TOY, mossSprayToyLayout } from './direct/mossSprayHarness.ts';
+import { EDGE_TOY, edgeToyLayout } from './direct/edgeHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
 import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
@@ -58,6 +63,7 @@ import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
 import { BROKEN_TOY, brokenToyLayout, HUNG_TOY, hungToyLayout, HORN_LINE_TOY, hornLineToyLayout, LINES_TOY, linesToyLayout, STORM_TOY, stormToyLayout } from './direct/linesHarness.ts';
 import { FALLS_TOY, fallsToyLayout, fallsToyW4 } from './direct/fallsHarness.ts';
+import { KNOT_TOY, knotToyLayout, knotToyW4 } from './direct/knotToyHarness.ts';
 import { GUARD_TOY, guardToyLayout } from './direct/guardHarness.ts';
 import { LOOKOUT_TOY, lookoutToyLayout } from './direct/lookoutHarness.ts';
 import { TWO_TOY, twoToyLayout } from './direct/twoHarness.ts';
@@ -65,7 +71,6 @@ import { NOTCH_TOY, notchToyLayout } from './direct/notchHarness.ts';
 import { VIEW_TOY, viewToyLayout } from './direct/viewHarness.ts';
 import { HORN_LOOK_TOY, hornLookToyLayout } from './direct/hornLookHarness.ts';
 import { GATE_TOY, gateToyLayout } from './direct/gateHarness.ts';
-import { KNOT_TOY, knotToyLayout, knotToyW4 } from './direct/knotToyHarness.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
 import type { RoomSpec } from './puzzleKit.ts';
@@ -352,6 +357,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   cub: { id: WANT_CUB_TOY, layout: cubToyLayout, cfg: { asides: false } },
   // (3-9's last two pieces, ENG-39C: the outflow parade and the friends' chimney, on the bat's want)
   friends: { id: FRIENDS_TOY, layout: friendsToyLayout, cfg: { asides: false } },
+  // (4-7's pieces, ENG-47A: on 4-1's config too)
+  moss: { id: MOSS_TOY, layout: mossToyLayout, from: '4-1', cfg: { asides: false } },
+  roads: { id: ROADS_TOY, layout: roadsToyLayout, from: '4-1', cfg: { asides: false } },
+  rocks: { id: ROCKS_TOY, layout: rocksToyLayout, from: '4-1', cfg: { asides: false } },
+  mossSpray: { id: MOSS_SPRAY_TOY, layout: mossSprayToyLayout, from: '4-1', cfg: { asides: false } },
+  edge: { id: EDGE_TOY, layout: edgeToyLayout, from: '4-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

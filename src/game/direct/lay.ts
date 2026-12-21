@@ -67,6 +67,13 @@ import { paradeFaults, type HallRow, type ParadeRow } from '../parade.ts';
 import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } from '../friends.ts';
 import type { Pool, Waterfall } from '../waterfalls.ts';
 import type { Capuchin } from '../capuchin.ts';
+import { mossFaults, mossPath, mossY, type MossRun } from '../mossSlide.ts';
+import { EDGE_EXIT } from '../pieces/edgeExitPiece.ts';
+import { slideRockFaults, type SlideRock } from '../slideRocks.ts';
+import { PHYS } from '../physics.ts';
+const PHYS_RUN = PHYS.maxRun;
+import { lipFaults } from '../mossReach.ts';
+import { skillGuaranteedAt } from '../skills.ts';
 
 export type Setting = 'normal' | 'easy';
 /** a patience spot as a level lays it (Beat.patience) */
@@ -392,6 +399,17 @@ export interface Beat {
    *  set's rising plume over the warm air's glow. Checked (sprayFaults): a floor under it, nothing solid in its column, its top over
    *  SPRAY_MIN of rise */
   sprays?: Array<{ x0: number; x1: number; top: number; floor: number }>;
+  /** THE MOSS SLIDE (mossSlide.ts, pieces/mossPiece.ts; ENG-47A): wet-moss runs he slides down, the speed from the ground. Each a line of
+   *  points (x rising), its joints rounded; its ends 'ground' (a floor meets it at that height) or 'lip' (it throws him); `lips` its inner
+   *  joints that are lips (two roads). Checked (mossFaults): no stretch over MOSS.steepest, a floor at every ground end, no basin */
+  moss?: import('../mossSlide.ts').MossRun[];
+  /** ROCKS ACROSS A SLOPE (slideRocks.ts, ENG-47A piece 4): each over a moss run at x (its landing is the moss surface there), set off by
+   *  him as he comes at it; `drop` how high over the surface it lets go. Checked: a moss run under it */
+  slideRocks?: Array<{ x: number; drop?: number }>;
+  /** THE LAST LIP (pieces/edgeExitPiece.ts, ENG-47A piece 6): the shrine at a sheer edge: x the edge, `floor` the floor ending there,
+   *  `dir` the way off it, `drop` how far he sails down into the white. Checked: a floor ending at the edge that way, the drop inside the
+   *  world, nothing under the sail, and a white (mist) under it lying within EDGE_EXIT.sink over the sail's end */
+  edgeExit?: import('../pieces/edgeExitPiece.ts').EdgeExit;
   /** A GUST LANE and its CHIMES (World 4's wind, zones.ts 'wind', windPush; the chimes w4Kit.ts chimeLean, w4Play.ts; ENG-42A P4): wind
    *  blowing `dir` across x0..x1 over the floor at `floor`, on its own cycle (`period` s, `warn` s of the chimes swinging and ringing first,
    *  then `active` s of gust; defaults GUST), and a chime post at each x of `chimes` on that floor, swinging before every gust and leaning
@@ -648,6 +666,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const horns: number[] = [];
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
   const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [], dives: DiveRow[] = [];
+  const moss: MossRun[] = [];
+  const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
+  let edgeExit: import('../pieces/edgeExitPiece.ts').EdgeExit | undefined;
   const chimes: Array<{ x: number; y: number; zone: number; post?: 1 | -1 }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
@@ -731,6 +752,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const d of b.dives ?? []) dives.push(setting === 'easy' ? diveEasy(d) : structuredClone(d));
     for (const w of b.shows ?? []) shows.push({ x: w.x, floor: w.floor, to: { ...w.to } });
     for (const c of b.sprays ?? []) sprays.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
+    for (const k of b.slideRocks ?? []) slideRockRows.push({ ...k, beat: b.name });
+    if (b.edgeExit) {
+      if (edgeExit) throw new Error(`direct level ${config.id}: beat '${b.name}': a second last lip (one a stage)`);
+      edgeExit = { ...b.edgeExit };
+    }
+    for (const m of b.moss ?? []) moss.push({ ...m, pts: m.pts.map((q) => ({ ...q })), ends: [...m.ends] as MossRun['ends'], ...(m.lips ? { lips: [...m.lips] } : {}) });
     for (const d of b.riverDoors ?? []) riverDoors.push({ ...d });
     for (const { putBack, ...l } of b.ledges ?? []) { ledges.push({ ...l }); checked.push({ ...l, ...(putBack ? { putBack } : {}) }); }
     for (const z of b.spores ?? []) {
@@ -926,6 +953,42 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the falls and the spray lifts: inside the world, a spray on a floor with its column clear, sprayFaults)
   const badFalls = sprayFaults(cascades, sprays, platforms, { width: L.width, height: L.height });
   if (badFalls.length) throw new Error(`direct level ${config.id}: ${badFalls.join('; ')}`);
+  // (the moss runs: no stretch too steep, a floor at every ground end, no basin he stops in for good, mossFaults)
+  const badMoss = mossFaults(moss, (x, y) => platforms.some((p) => p.type === 'solid' && Math.abs(p.y - y) < 1 && x >= p.x - 1 && x <= p.x + p.width + 1));
+  if (badMoss.length) throw new Error(`direct level ${config.id}: ${badMoss.join('; ')}`);
+  // (the rocks across a slope: each over a moss run, landing on its surface there)
+  const mossPaths = moss.map(mossPath);
+  const slideRocks: SlideRock[] = slideRockRows.map((k) => {
+    const land = mossPaths.map((m) => mossY(m, k.x)).find((y) => Number.isFinite(y));
+    if (land === undefined) throw new Error(`direct level ${config.id}: beat '${k.beat}': the rock at x ${k.x} is over no moss run`);
+    return { x: k.x, land, ...(k.drop !== undefined ? { drop: k.drop } : {}) };
+  });
+  if (edgeExit) {
+    const e = edgeExit;
+    const ends = platforms.some((p) => p.type === 'solid' && Math.abs(p.y - e.floor) < 1 && Math.abs((e.dir > 0 ? p.x + p.width : p.x) - e.x) < 2);
+    if (!ends) throw new Error(`direct level ${config.id}: the last lip at x ${e.x}: no floor at ${e.floor} ends there going ${e.dir > 0 ? 'right' : 'left'}`);
+    if (e.floor + e.drop > L.height) throw new Error(`direct level ${config.id}: the last lip's sail down (${e.drop} px) runs out of the world`);
+    // (nothing to land on in the sail's way: a ledge under it would stop the ending on a floor)
+    const lo = Math.min(e.x, e.x + e.dir * 400), hi = Math.max(e.x, e.x + e.dir * 400);
+    const under = platforms.find((p) => p.y > e.floor + 1 && p.y < e.floor + e.drop && p.x < hi && p.x + p.width > lo);
+    if (under) throw new Error(`direct level ${config.id}: the last lip's sail down meets platform ${under.id} (x ${Math.round(under.x)}, y ${under.y})`);
+    // (the white he sails into, if a mist lies under the sail: he sinks into it as the ending ends, never hidden behind it early, EDGE_EXIT.sink)
+    const end = e.floor + e.drop;
+    for (const m of gorge.mists) {
+      if (!(m.x0 < hi && m.x1 > lo)) continue;
+      if (m.top < end - EDGE_EXIT.sink || m.top > end) throw new Error(`direct level ${config.id}: the last lip's white (top ${m.top}) must lie ${EDGE_EXIT.sink} px or less over the sail's end (${end}), not under it: he sinks into it as the ending ends`);
+    }
+  }
+  {
+    const badRocks = slideRockFaults(slideRocks, mossPaths, setting === 'easy', PHYS_RUN);
+    if (badRocks.length) throw new Error(`direct level ${config.id}: ${badRocks.join('; ')}`);
+  }
+  // (two roads at every inner lip, played on this setting: the low road never a pit, a jump at the lip reaches a high road, lipFaults)
+  if (moss.some((m) => m.lips?.length)) {
+    const floors = platforms.filter((p) => p.type !== 'bouncy').map((p) => ({ key: String(p.id), x: p.x, y: p.y, width: p.width }));
+    const badLips = lipFaults(moss.map(mossPath), floors, { easy: setting === 'easy', leaf: skillGuaranteedAt('glide', (config.worldIndex - 1) * 10 + config.miniIndex), bodyW: 44, foot: L.height + 100, deep: Infinity });
+    if (badLips.length) throw new Error(`direct level ${config.id}: ${badLips.join('; ')}`);
+  }
   // (the feathers: each lands on a floor, from high over it, let go before he gets there, featherFaults)
   const badFeathers = featherFaults(feathers, platforms, { width: L.width, height: L.height });
   if (badFeathers.length) throw new Error(`direct level ${config.id}: ${badFeathers.join('; ')}`);
@@ -1084,7 +1147,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),

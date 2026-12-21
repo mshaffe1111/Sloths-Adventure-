@@ -1,0 +1,71 @@
+TAP version 13
+# Subtest: the slide's table ends exactly at the run's ends: mossAt at 0 and at its length is its first and last point; mossS agrees
+ok 1 - the slide's table ends exactly at the run's ends: mossAt at 0 and at its length is its first and last point; mossS agrees
+  ---
+  duration_ms: 6.939269
+  type: 'test'
+  ...
+# Subtest: the slide hands him to the ground at the run's own end point (pure): either end, any speed
+ok 2 - the slide hands him to the ground at the run's own end point (pure): either end, any speed
+  ---
+  duration_ms: 1.027558
+  type: 'test'
+  ...
+# Subtest: normal: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+ok 3 - normal: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+  ---
+  duration_ms: 81.100572
+  type: 'test'
+  ...
+# Subtest: normal: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+ok 4 - normal: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+  ---
+  duration_ms: 12.075759
+  type: 'test'
+  ...
+# Subtest: normal: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+ok 5 - normal: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+  ---
+  duration_ms: 31.8321
+  type: 'test'
+  ...
+# Subtest: normal: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+ok 6 - normal: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+  ---
+  duration_ms: 27.622686
+  type: 'test'
+  ...
+# Subtest: easy: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+ok 7 - easy: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+  ---
+  duration_ms: 15.650452
+  type: 'test'
+  ...
+# Subtest: easy: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+ok 8 - easy: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+  ---
+  duration_ms: 11.489077
+  type: 'test'
+  ...
+# Subtest: easy: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+ok 9 - easy: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+  ---
+  duration_ms: 15.102284
+  type: 'test'
+  ...
+# Subtest: easy: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+ok 10 - easy: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+  ---
+  duration_ms: 25.77405
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1548.553797
+EXIT 0

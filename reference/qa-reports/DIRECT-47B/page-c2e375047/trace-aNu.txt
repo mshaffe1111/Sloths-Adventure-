@@ -1,0 +1,6 @@
+ok         2080 -> x2227   lag   147 @   6.8s  teach  On wet moss you slide. You can still jum
+ok        13000 -> x13099  lag    99 @  30.9s  teach  Jump at the edge for the high road!
+ok        20000 -> x20155  lag   155 @  51.5s  teach  A shadow means a rock. Jump it!
+ok        25500 -> x25616  lag   116 @  65.8s  teach  Warm air off the falls! Open your leaf a
+ok        24795 -> x25192  lag   397 @  64.3s  Petal  Dot turns her bare patch away so it won'  again x34526
+BAR PASS

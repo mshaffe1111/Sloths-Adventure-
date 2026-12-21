@@ -280,6 +280,11 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-6.line", "4-6", "stage hint", "info", "See the line in the mist? Get out of it!", "See the line in the mist? Get out of it!", null, null, "her line in the mist"],
   ["say.4-6.drop", "4-6", "stage hint", "info", "Let go early to drop out of her next dive.", "Let go early to drop out of her next dive.", null, null, "her second dive"],
   ["say.4-6.gone", "4-6", "stage hint", "story", "She's gone. Okay. I can breathe again.", "She's gone. Okay. I can breathe again.", null, null, null],
+  // (4-7's own lines, said where direct/level47.ts lays them (LINE_IDS_47): the lead's words, 12-19 (DIRECT-47's brief; the warm-air row 12-19 4:54 PM); four teach rows, no ending line)
+  ["say.4-7.moss", "4-7", "stage hint", "info", "On wet moss you slide. You can still jump!", "On wet moss you slide. You can still jump!", null, null, "the wet moss"],
+  ["say.4-7.roads", "4-7", "stage hint", "info", "Jump at the edge for the high road!", "Jump at the edge for the high road!", null, null, "the high road"],
+  ["say.4-7.rock", "4-7", "stage hint", "info", "A shadow means a rock. Jump it!", "A shadow means a rock. Jump it!", null, null, "the falling rocks"],
+  ["say.4-7.warm", "4-7", "stage hint", "info", "Warm air off the falls! Open your leaf and ride it up.", "Warm air off the falls! Open your leaf and ride it up.", null, null, "warm air"],
   // (4-8's own lines, said where direct/level48.ts lays them (LINE_IDS_48): the lead's words, 12-17 (DIRECT-48's brief); the first
   //  collar's teach and the ending at the top; the rocks' teach, the lead's 12-17 4:46 PM)
   ["say.4-8.rocks", "4-8", "stage hint", "info", "Rocks again! Wait under the ledge till they fall.", "Rocks again! Wait under the ledge till they fall.", null, null, "rock shadow"],

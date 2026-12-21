@@ -1,0 +1,7 @@
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-0-upright.jpg {"flag":{"x":35600,"y":6933},"x":35600,"y":6933,"grounded":true,"riding":true,"v":580}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-a-upright.jpg {"flag":{"x":35600,"y":6933},"x":35694,"y":6968,"grounded":true,"riding":true,"v":600}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-b-upright.jpg {"flag":{"x":35600,"y":6933},"x":36201,"y":7154,"grounded":true,"riding":true,"v":600}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-0-sideways.jpg {"flag":{"x":35600,"y":6933},"x":35600,"y":6933,"grounded":true,"riding":true,"v":580}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-a-sideways.jpg {"flag":{"x":35600,"y":6933},"x":35694,"y":6968,"grounded":true,"riding":true,"v":600}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-b-sideways.jpg {"flag":{"x":35600,"y":6933},"x":36182,"y":7147,"grounded":true,"riding":true,"v":600}
+EXIT 0

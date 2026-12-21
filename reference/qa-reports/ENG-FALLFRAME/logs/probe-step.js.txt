@@ -1,0 +1,16 @@
+const now = window.__perf.realNow; const g = e.ctx;
+const u = performance.getEntriesByType('resource').map((x) => x.name).find((n) => /\/src\/game\/netArt\.ts(\?|$)/.test(n)) ?? '/src/game/netArt.ts';
+return import(u).then((m) => {
+  const fr = () => { const t0 = now(); e.render(); g.getImageData(0, 0, 1, 1); return Math.round((now() - t0) * 10) / 10; };
+  const out = {};
+  for (let i = 0; i < 5; i++) fr();
+  out.mem = m.netBakeBytes();
+  out.base = []; for (let i = 0; i < 9; i++) out.base.push(fr());
+  const z0 = e.zoom; e.frameWide = (e.frameWide || 1) * 1.04; e.applyZoom(); out.zoom = [z0, e.zoom];
+  out.step = []; for (let i = 0; i < 40; i++) out.step.push(fr());
+  out.memStep = m.netBakeBytes();
+  e.frameWide /= 1.04; e.applyZoom(); for (let i = 0; i < 40; i++) fr();
+  m.resetNetBakesForTest(); out.first = fr(); out.memFirst = m.netBakeBytes();
+  out.after = []; for (let i = 0; i < 9; i++) out.after.push(fr());
+  return out;
+});

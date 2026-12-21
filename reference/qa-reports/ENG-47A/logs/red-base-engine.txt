@@ -1,0 +1,283 @@
+TAP version 13
+# Subtest: the toy lays one moss run, as written, and the moss piece draws it behind the platforms
+ok 1 - the toy lays one moss run, as written, and the moss piece draws it behind the platforms
+  ---
+  duration_ms: 22.22615
+  type: 'test'
+  ...
+# Subtest: the run is laid out smooth: joined end to end, a dip bends up (curvature < 0), a crest bends down (> 0), no corner
+ok 2 - the run is laid out smooth: joined end to end, a dip bends up (curvature < 0), a crest bends down (> 0), no corner
+  ---
+  duration_ms: 1.67528
+  type: 'test'
+  ...
+# Subtest: normal: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+not ok 3 - normal: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+  ---
+  duration_ms: 43.490698
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:95:3'
+  failureType: 'testCodeFailure'
+  error: 'on the moss 0 frames'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:98:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: normal: the same slide twice is the same, frame for frame (the fixed step)
+ok 4 - normal: the same slide twice is the same, frame for frame (the fixed step)
+  ---
+  duration_ms: 22.709507
+  type: 'test'
+  ...
+# Subtest: normal: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+not ok 5 - normal: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+  ---
+  duration_ms: 9.071057
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:121:3'
+  failureType: 'testCodeFailure'
+  error: 'on the second slope 0 frames'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:126:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: normal: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+not ok 6 - normal: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+  ---
+  duration_ms: 4.312572
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:135:3'
+  failureType: 'testCodeFailure'
+  error: 'never on the slope'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:149:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: normal: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+not ok 7 - normal: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+  ---
+  duration_ms: 27.005026
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:159:3'
+  failureType: 'testCodeFailure'
+  error: 'with the leaf he came down at {"x":725.7777777777777,"y":1443.333333333334,"vx":267.6666666666667,"vy":950,"on":false,"v":null,"sin":null,"g":false}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:171:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: normal: hurt on the moss: a heart, the slide slowed, no knock-back
+not ok 8 - normal: hurt on the moss: a heart, the slide slowed, no knock-back
+  ---
+  duration_ms: 4.025102
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:175:3'
+  failureType: 'testCodeFailure'
+  error: 'not sliding fast: undefined'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:178:14)
+    <anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:42:14)
+    withFixtureConfig (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/realPlay.ts:123:16)
+    play (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:38:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:176:17)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: easy: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+not ok 9 - easy: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+  ---
+  duration_ms: 8.843734
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:95:3'
+  failureType: 'testCodeFailure'
+  error: 'on the moss 0 frames'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:98:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: easy: the same slide twice is the same, frame for frame (the fixed step)
+ok 10 - easy: the same slide twice is the same, frame for frame (the fixed step)
+  ---
+  duration_ms: 20.071119
+  type: 'test'
+  ...
+# Subtest: easy: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+not ok 11 - easy: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+  ---
+  duration_ms: 15.360725
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:121:3'
+  failureType: 'testCodeFailure'
+  error: 'on the second slope 0 frames'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:126:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: easy: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+not ok 12 - easy: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+  ---
+  duration_ms: 6.845741
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:135:3'
+  failureType: 'testCodeFailure'
+  error: 'never on the slope'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:149:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: easy: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+not ok 13 - easy: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+  ---
+  duration_ms: 39.384451
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:159:3'
+  failureType: 'testCodeFailure'
+  error: 'with the leaf he came down at {"x":735.2777777777777,"y":1443.333333333334,"vx":285,"vy":950,"on":false,"v":null,"sin":null,"g":false}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:171:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: easy: hurt on the moss: a heart, the slide slowed, no knock-back
+not ok 14 - easy: hurt on the moss: a heart, the slide slowed, no knock-back
+  ---
+  duration_ms: 2.209014
+  type: 'test'
+  location: '/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:175:3'
+  failureType: 'testCodeFailure'
+  error: 'not sliding fast: undefined'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:178:14)
+    <anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:42:14)
+    withFixtureConfig (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/realPlay.ts:123:16)
+    play (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:38:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/524350120470/scratchpad/red47/src/game/mossSlide.test.ts:176:17)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: the slide itself steps the same from the same start (pure), and he is never at rest on a slope
+ok 15 - the slide itself steps the same from the same start (pure), and he is never at rest on a slope
+  ---
+  duration_ms: 0.921199
+  type: 'test'
+  ...
+# Subtest: the builder's check: too steep, a basin, a ground end with no floor: none of them lays (planted)
+ok 16 - the builder's check: too steep, a basin, a ground end with no floor: none of them lays (planted)
+  ---
+  duration_ms: 3.933726
+  type: 'test'
+  ...
+# Subtest: normal: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+ok 17 - normal: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+  ---
+  duration_ms: 198.999598
+  type: 'test'
+  ...
+# Subtest: easy: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+ok 18 - easy: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+  ---
+  duration_ms: 70.569782
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 8
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2120.519712
+EXIT 1
