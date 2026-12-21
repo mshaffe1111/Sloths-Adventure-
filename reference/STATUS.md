@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -43,7 +43,6 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 ## Lanes (Sun 12-20; the lead opens each every 30 minutes: lane looks trig_01G2cs9Eo4eUEtpE1JdH8csx :19, trig_01XoPJGQ3DoFQSUFXpZbPUud :49)
 - REL-48 session_01FhBbYKvCmKYgQhbm8kEEFt: 0.10.16 FREEZE 2 311950c38 (head 2388292ea), Candidate 50673011713 31/31 GREEN. STANDING BY
   for Matt's "push"; then the PR (not a draft) release-0.10.16 -> main. The 3:04 What's New line missed it: moved to 0.10.17.
-- ENG-AIRFAST2 session_01FhBbYP3qVMoLA1LRiyq6nn (started 6:22, hard stop ~8:22): items 1-2 reported; item 3's cut 532e7b2e5 in lcdump.
 - ENG-MIDPLAY session_01FhBbYNPDGrm7dBE8eyi2ME STARTED 6:58 PM (briefs-1220/eng-midplay.txt; base t-eng-w4mid 2b2428a60 / code 2ea813937; t-eng-midplay): the play readers of his
   middle (kick reach, heartFall, tip band, dotBehind, dotGuideWatch), the chase camera (ruled: neither B nor C), "Not there!" unsaid on
   the spot; castBots on the touched stages; 1-1's calibration re-recorded. Budget 2 h, hard stop 2 h 45.
@@ -53,7 +52,8 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
   base vs head on MIDPLAY's 60 single-reader stages from the back. Budget 1 h 45, hard stop 2 h.
 - Accepted for 0.10.17: 4-7 edbc43824 + FALLFRAME 903a777ac, 47FIX 4dc420844, PERF47 b9b8e3103, WAITHELP ef5b7fc68, W4MID 2ea813937,
   SOILSEAM 7bc5507ad (t-eng-soilseam ef891f607; base t-eng-perf47 57155b440).
-- Accepted for 4-9's release: SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0, ZOOMFLUSH 147af56ec. Then DIRECT-49B.
+- For 4-9's release: SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0, ZOOMFLUSH 147af56ec, AIRFAST2 d9cf32de4 (final faeddbb30;
+  same answers, kept floods). OPEN: 1-1 Easy load 1.28x (line 1.25): ENG-LOADFAST first; darkBots.test and the CI shard not run. Then DIRECT-49B.
 - W5-SCOUT session_01FhBbYNvXCSPSUGvm8kMDMg STARTED 8:12 PM (briefs-1220/w5-scout.txt; t-w5-scout): step 1 of Matt's 8:10 PM way. Budget 50 min, hard stop 1 h 10.
 
 ## Next, in order (Sun 12-20, from 7 PM)
@@ -167,3 +167,4 @@ CARRIED: 8-9 Normal unbeaten by every bot tier (0/40, base; MIDPLAY 12-20); chil
 - 8:12 PM: W5-SCOUT STARTED 8:12 PM (session_01FhBbYNvXCSPSUGvm8kMDMg, designer, high). The three 12-19 raters archived (R2 $8.87 now; R1 $12.20 and R3 $8.78 were already archived).
 - 8:13 PM: REL-48's create-PR call was DENIED by its own session's permission check; it did not retry. The lead opened it from this session on Matt's word: PR #93 https://github.com/mshaffe1111/Sloths-Adventure-/pull/93, release-0.10.16 -> main, draft false, head 2388292ea, mergeable clean (CHECKED via the API). Body = REL-48's PR-BODY.md with the lead's session line. W5-SCOUT start 8:13 (t-w5-scout at 73015faee).
 - 8:16 PM: MIDCAST checkpoint (60a71329a): 10-10, 10-8, 10-6, 10-5 IDENTICAL (lead diffed 10-10's base/head summary lines: identical, CHECKED); 10-9 and 10-7 a few more hits on some Normal tiers, passes unchanged; the danger watch alone returns them to base: covered by ruling A. Inherited: 10-7 Normal pass 0/40 every tier on base (an older-world stage). Pace 3-8 min a stage; ~12-15 more by its stop.
+- 8:17 PM: ENG-AIRFAST2 FINAL faeddbb30 (code d9cf32de4), ARCHIVED ($16.87; 6:22 to 8:16, over its 1 h 30 budget). REPORTED: (b) lcdump alone 1.16x (2 runs each); 186 of 188 test files green, levels.test 4-9 flag gaps INHERITED, darkBots.test NOT RUN to the end; (d) CI shard NOT RUN; lock 102/102, tsc, generality. OPEN: 1-1 Easy 1.28x. Its code is held for 4-9's release until ENG-LOADFAST brings 1-1 Easy inside the line (first: time each of 1-1 Easy's 8 checks alone; cost baking the proven seed's repair and reusing the link graph where only pickups moved); that job also runs darkBots.test and the shard.
