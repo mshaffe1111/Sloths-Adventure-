@@ -20,6 +20,7 @@ import { W5_FRAMES } from './w5PropsData.ts';
 import { drawScratch, drawW5, drawW5Box, drawW5Orchid, steamPuff, w5ArtReady, w5Height, w5Width, type W5Piece as ArtPiece } from './w5Art.ts';
 import { FONT_READ, FONT_UI } from './fonts.ts';
 import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
+import { canvasLost } from './canvasLost.ts';
 
 export type W5Piece =
   | 'table' | 'chair' | 'chairLilac' | 'wrappedChair' | 'wrappedStool' | 'cake' | 'cakePlate' | 'teapot' | 'cup' | 'card'
@@ -357,15 +358,18 @@ export function drawCard(
 export function drawCake(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, t: number, glint = true, halo = false) {
   if (halo) {
     // the same warm halo the petals have, so it reads as something to pick up
-    const r = size * 1.25 * (0.95 + 0.05 * Math.sin(t * 3 + x));
-    const g = ctx.createRadialGradient(x, y, size * 0.2, x, y, r);
-    g.addColorStop(0, 'rgba(255, 244, 170, 0.75)');
-    g.addColorStop(0.7, 'rgba(255, 230, 120, 0.35)');
-    g.addColorStop(1, 'rgba(255, 230, 120, 0)');
-    ctx.fillStyle = g;
+    // (one halo a size, made once and breathing by a scale about its middle: its inner edge breathes with it, by 5% of a fifth of the
+    //  cake, where it was held still; PERFORMANCE-RULES §2.3, ENG-DRAW59)
+    const k = 0.95 + 0.05 * Math.sin(t * 3 + x);
+    const r = size * 1.25 * k;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(k, k);
+    ctx.fillStyle = cachedRadialGradient(ctx, 0, 0, size * 0.2, 0, 0, size * 1.25, CAKE_HALO);
     ctx.fill();
+    ctx.restore();
   }
   // (the painted cake is a little taller than wide: its middle on the pickup's middle)
   const ch = size * 1.2;
@@ -825,13 +829,9 @@ export function drawThread(ctx: CanvasRenderingContext2D, x0: number, x1: number
   const g = (t * 0.6 + x0 * 0.001) % 1.6;
   if (g < 1) {
     const q = pathAt(g);
-    const grad = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, 12);
-    grad.addColorStop(0, 'rgba(255, 250, 220, 0.95)');
-    grad.addColorStop(1, 'rgba(255, 250, 220, 0)');
-    ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(q.x, q.y, 12, 0, Math.PI * 2);
-    ctx.fill();
+    fillGlow(ctx, cachedRadialGradient(ctx, 0, 0, 0, 0, 0, 12, GLINT_GLOW), q.x, q.y, 1);
   }
   // dew drops that tremble (the painted thread has its own)
   for (let i = 1; i < 4 && !painted; i++) {
@@ -1068,11 +1068,7 @@ export function drawCocoon(ctx: CanvasRenderingContext2D, x: number, b: number, 
     ctx.scale(1 + sq, 1 - sq * 0.6);
     ctx.translate(0, top - mid);
     // a dark halo against the pale orchids and grass
-    ctx.shadowColor = L.halo;
-    ctx.shadowBlur = L.haloBlur;
-    drawW5(ctx, piece, 0, bottom - top, w);
-    ctx.shadowBlur = 0;
-    ctx.shadowColor = 'transparent';
+    drawHaloed(ctx, piece, bottom - top, w, L.halo, L.haloBlur);
     const my = mid - top;
     if (!open) {
       // a peephole torn in the silk, and two eyes looking out of it at him (they blink now and then)
@@ -1577,6 +1573,50 @@ function fillView(ctx: CanvasRenderingContext2D, g: CanvasGradient, vw: number, 
 const LANTERN_GLOW = [[0, 'rgba(255, 220, 140, 0.5)'], [1, 'rgba(255, 220, 140, 0)']] as const;
 const DOOR_GLOW = [[0, 'rgba(255, 226, 150, 0.55)'], [0.6, 'rgba(255, 200, 120, 0.18)'], [1, 'rgba(255, 200, 120, 0)']] as const;
 const PENNANT_GLOW = [[0, 'rgba(253, 224, 71, 0.5)'], [1, 'rgba(253, 224, 71, 0)']] as const;
+const GLINT_GLOW = [[0, 'rgba(255, 250, 220, 0.95)'], [1, 'rgba(255, 250, 220, 0)']] as const;
+const CAKE_HALO = [[0, 'rgba(255, 244, 170, 0.75)'], [0.7, 'rgba(255, 230, 120, 0.35)'], [1, 'rgba(255, 230, 120, 0)']] as const;
+
+/**
+ * A painted piece with a soft halo round it (shadowBlur), drawn from a copy baked once with the halo (PERFORMANCE-RULES §2.2: no
+ * shadowBlur on a frame; the cocoon set one a frame on 5-5, ENG-DRAW59). Bottom middle at (0, bottom), w wide, under the transform as it
+ * stands. The copy is made at the screen's scale rounded up to a step of 1/16 of a doubling (as envKit.ts's plant pictures), so its halo is
+ * the blur it was in screen pixels; where there is no transform to read (a test) it draws as it did, with the shadow.
+ */
+const haloed = new Map<string, { cv: HTMLCanvasElement; k: number; pad: number }>();
+function drawHaloed(ctx: CanvasRenderingContext2D, piece: ArtPiece, bottom: number, w: number, color: string, blur: number) {
+  const h = w5Height(piece, w);
+  const m = typeof document !== 'undefined' && typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+  const sc = m ? Math.hypot(m.a, m.b) : 0;
+  if (!m || !(sc > 0)) {
+    ctx.shadowColor = color;
+    ctx.shadowBlur = blur;
+    drawW5(ctx, piece, 0, bottom, w);
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = 'transparent';
+    return;
+  }
+  const step = Math.ceil(Math.log2(sc) * 16);
+  const key = piece + '|' + w + '|' + step + '|' + color + '|' + blur;
+  let b = haloed.get(key);
+  if (!b || canvasLost(b.cv, 'w5 halo')) {
+    const k = 2 ** (step / 16);
+    // (the blur reaches about 1.5 of its size past the piece)
+    const pad = Math.ceil(blur * 1.5) + 2;
+    const cv = document.createElement('canvas');
+    cv.width = Math.ceil(w * k) + pad * 2;
+    cv.height = Math.ceil(h * k) + pad * 2;
+    const g = cv.getContext('2d');
+    if (!g) return;
+    if (haloed.size > 24) haloed.clear();
+    g.setTransform(k, 0, 0, k, pad, pad);
+    g.shadowColor = color;
+    g.shadowBlur = blur;
+    drawW5(g, piece, w / 2, h, w);
+    b = { cv, k, pad };
+    haloed.set(key, b);
+  }
+  ctx.drawImage(b.cv, -w / 2 - b.pad / b.k, bottom - h - b.pad / b.k, b.cv.width / b.k, b.cv.height / b.k);
+}
 /**
  * Fill the current path with a glow built at the origin, laid at (x, y) and faded by a (its stops' alphas all scaled by a, as the glow
  * made each frame had them: the same paint). The path is drawn where it stands; only the gradient moves with the transform.

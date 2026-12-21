@@ -4,7 +4,7 @@
 // are two strokes a tip. Counted on a recording context, the same calls the draw check counts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { drawW5Light } from './w5Look.ts';
+import { drawCake, drawThread, drawW5Light } from './w5Look.ts';
 import { fernFrond } from './flora.ts';
 import { EXTRA_PLANTS } from './envPlants.ts';
 import { cachedRadialGradient } from './gradCache.ts';
@@ -96,4 +96,13 @@ test('a see-through or faded frond keeps one fill a leaflet (overlaps were darke
   const glass = recorder();
   fernFrond(glass.ctx, 100, 200, 40, -Math.PI / 2, { ...t, light: 'rgba(120,200,90,0.6)' }, dice(3), 0.7);
   assert.equal(glass.fills(), 2 * (Math.max(10, Math.round(40 / 7)) - 1));
+});
+
+test('World 5 cake halo and thread glint: their glows are made once, not each frame', () => {
+  const { ctx, n } = recorder();
+  for (let f = 0; f < 30; f++) {
+    drawCake(ctx, 300, 200, 26, f / 30, true, true);
+    drawThread(ctx, 100, 400, 220, 0, 1 + f / 30);
+  }
+  assert.ok((n.gradients || 0) <= 2, `${n.gradients} gradients over 30 frames`);
 });

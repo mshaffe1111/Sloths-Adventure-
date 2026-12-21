@@ -1,10 +1,11 @@
+base 2b2428a60 drawing code + head's test file + head's gradCache.ts (the new shared helper only)
 TAP version 13
 # Subtest: World 5 light: its gradients are made once per mood, not on each frame as the view size and time change
 not ok 1 - World 5 light: its gradients are made once per mood, not on each frame as the view size and time change
   ---
-  duration_ms: 3.652072
+  duration_ms: 1.506502
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/drawCounts59.test.ts:41:1'
+  location: '/tmp/claude-0/s/636262433561/scratchpad/wt-base/src/game/drawCounts59.test.ts:50:1'
   failureType: 'testCodeFailure'
   error: 'gold: 90 gradients over 30 frames of a changing view (made once each, at most 3)'
   code: 'ERR_ASSERTION'
@@ -13,7 +14,7 @@ not ok 1 - World 5 light: its gradients are made once per mood, not on each fram
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/drawCounts59.test.ts:47:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/636262433561/scratchpad/wt-base/src/game/drawCounts59.test.ts:56:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.start (node:internal/test_runner/test:944:17)
@@ -22,9 +23,9 @@ not ok 1 - World 5 light: its gradients are made once per mood, not on each fram
 # Subtest: a fern frond is two leaflet fills (one per colour) and one stroke, whatever its length
 not ok 2 - a fern frond is two leaflet fills (one per colour) and one stroke, whatever its length
   ---
-  duration_ms: 0.943101
+  duration_ms: 0.954567
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/drawCounts59.test.ts:55:1'
+  location: '/tmp/claude-0/s/636262433561/scratchpad/wt-base/src/game/drawCounts59.test.ts:64:1'
   failureType: 'testCodeFailure'
   error: |-
     len 20: 18 fills
@@ -37,7 +38,7 @@ not ok 2 - a fern frond is two leaflet fills (one per colour) and one stroke, wh
   actual: 18
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/drawCounts59.test.ts:60:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/636262433561/scratchpad/wt-base/src/game/drawCounts59.test.ts:69:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -45,25 +46,25 @@ not ok 2 - a fern frond is two leaflet fills (one per colour) and one stroke, wh
     Test.run (node:internal/test_runner/test:1101:12)
     async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
   ...
-# Subtest: an ohia is its trunk, two branches and two pompom strokes a tip (one per colour)
-not ok 3 - an ohia is its trunk, two branches and two pompom strokes a tip (one per colour)
+# Subtest: an ohia is its trunk, two branches and 11 pompom strokes a tip (each run of one colour, in the threads' own order)
+not ok 3 - an ohia is its trunk, two branches and 11 pompom strokes a tip (each run of one colour, in the threads' own order)
   ---
-  duration_ms: 0.643169
+  duration_ms: 0.649508
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/drawCounts59.test.ts:65:1'
+  location: '/tmp/claude-0/s/636262433561/scratchpad/wt-base/src/game/drawCounts59.test.ts:74:1'
   failureType: 'testCodeFailure'
   error: |-
     51 strokes
     
-    51 !== 9
+    51 !== 36
     
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
-  expected: 9
+  expected: 36
   actual: 51
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/drawCounts59.test.ts:69:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/636262433561/scratchpad/wt-base/src/game/drawCounts59.test.ts:78:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -74,16 +75,44 @@ not ok 3 - an ohia is its trunk, two branches and two pompom strokes a tip (one 
 # Subtest: gradCache: a radial gradient with the same circles and stops is made once per context
 ok 4 - gradCache: a radial gradient with the same circles and stops is made once per context
   ---
-  duration_ms: 0.225999
+  duration_ms: 0.289696
   type: 'test'
   ...
-1..4
-# tests 4
+# Subtest: a see-through or faded frond keeps one fill a leaflet (overlaps were darker; one path would paint them once)
+ok 5 - a see-through or faded frond keeps one fill a leaflet (overlaps were darker; one path would paint them once)
+  ---
+  duration_ms: 0.164801
+  type: 'test'
+  ...
+# Subtest: World 5 cake halo and thread glint: their glows are made once, not each frame
+not ok 6 - World 5 cake halo and thread glint: their glows are made once, not each frame
+  ---
+  duration_ms: 2.407494
+  type: 'test'
+  location: '/tmp/claude-0/s/636262433561/scratchpad/wt-base/src/game/drawCounts59.test.ts:101:1'
+  failureType: 'testCodeFailure'
+  error: '46 gradients over 30 frames'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/636262433561/scratchpad/wt-base/src/game/drawCounts59.test.ts:107:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
 # suites 0
-# pass 1
-# fail 3
+# pass 2
+# fail 4
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 133.533563
+# duration_ms 194.929508
 EXIT 1
