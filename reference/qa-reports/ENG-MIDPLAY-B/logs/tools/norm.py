@@ -9,6 +9,9 @@ for l in open(sys.argv[1]):
     l=re.sub(r'\(seeds ([\d,]+)\)', lambda m: '(seeds '+','.join(sorted(m.group(1).split(','),key=int))+')', l)
     # hit causes within ( ) lists: sort the comma/space separated items
     if re.match(r'^(kid|adult|child|middle|expert)\s', l):
-        flush(); tier=re.sub(r'\(((?:[a-z]+:[\w-]+ \d+,? ?)+)\)', lambda m: '('+', '.join(sorted(x.strip() for x in m.group(1).split(',')))+')', l); det=[]
-    else: det.append(l)
+        flush(); tier=re.sub(r'(lives \d+ )\(([^)]*)\)', lambda m: m.group(1)+'('+', '.join(sorted(x.strip() for x in m.group(2).split(',')))+')', l); det=[]
+    else:
+        m = re.match(r'^(\s+[^:]+: )(.*;.*)$', l)
+        if m: l = m.group(1) + '; '.join(sorted(x.strip() for x in m.group(2).split(';')))
+        det.append(l)
 flush(); print('\n'.join(out))

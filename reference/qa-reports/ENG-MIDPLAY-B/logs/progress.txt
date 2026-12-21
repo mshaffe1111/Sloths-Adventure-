@@ -1,0 +1,21 @@
+RUNNER START 2:17 PM
+head 6-5 EXIT 0 209s done 2:21 PM
+head 5-9 EXIT 0 394s done 2:24 PM
+head 8-6 EXIT 0 343s done 2:26 PM
+mid 5-9 EXIT 0 471s done 2:34 PM
+head 8-9 EXIT 0 688s done 2:35 PM
+mid 6-5 EXIT 0 167s done 2:37 PM
+head 10-1 EXIT 0 324s done 2:41 PM
+head 10-7 EXIT 0 240s done 2:41 PM
+head 10-9 EXIT 0 321s done 2:46 PM
+head 8-2 EXIT 0 547s done 2:50 PM
+head 1-5 EXIT 0 395s done 2:53 PM
+mid 8-6 EXIT 0 370s done 2:56 PM
+mid 1-5 EXIT 0 392s done 3:03 PM
+mid 8-9 EXIT 0 645s done 3:03 PM
+base 6-9 EXIT 0 200s done 3:06 PM
+head 6-9 EXIT 0 192s done 3:07 PM
+base 7-1 EXIT 0 597s done 3:16 PM
+head 7-1 EXIT 0 611s done 3:17 PM
+base 7-3 EXIT 0 856s done 3:30 PM
+head 7-3 EXIT 0 855s done 3:31 PM

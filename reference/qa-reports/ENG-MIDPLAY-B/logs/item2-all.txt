@@ -10,7 +10,7 @@
 | 5-9 | child E | PASS 36/40, med 242.2 s, hits 129, lives 2 | PASS 35/40, med 235.7 s, hits 154, lives 3 | PASS 36/40, med 242.2 s, hits 129, lives 2 | = base |
 | 5-9 | expert N | PASS 16/40, med 156.7 s, hits 60, lives 0 | PASS 16/40, med 156.7 s, hits 59, lives 0 | PASS 16/40, med 156.7 s, hits 60, lives 0 | = base |
 | 5-9 | other 5 tiers | same counts in all three | | | |
-rows decb7bceb vs mine (cmp.mjs):
+rows decb7bceb vs mine (cmp.mjs; its 'base' is decb7bceb and its 'head' is mine, so its WORSE means mine is back toward base 2b2428a60):
 kid normal    moved base: pass 19/40 med 148 hits 141 lives 1 rescues 0 got 682 | head: pass 20/40 med 142.7 hits 138 lives 1 rescues 0 got 696 | seeds moved 2: 7,10
 adult normal  moved base: pass 25/40 med 131.2 hits 44 lives 0 rescues 0 got 756 | head: pass 25/40 med 131.2 hits 44 lives 0 rescues 0 got 756 | seeds moved 1: 23
 adult easy    moved base: pass 36/40 med 117 hits 36 lives 0 rescues 0 got 503 | head: pass 36/40 med 117.9 hits 36 lives 0 rescues 0 got 502 | seeds moved 1: 7
@@ -26,7 +26,7 @@ expert normal WORSE base: pass 16/40 med 153.9 hits 59 lives 0 rescues 0 got 601
 | 6-5 | child N | PASS 4/40, med 397.9 s, hits 530, lives 113 | PASS 3/40, med 393.7 s, hits 520, lives 103 | PASS 4/40, med 397.9 s, hits 530, lives 113 | = base |
 | 6-5 | middle E | PASS 17/40, med 148.5 s, hits 137, lives 27 | PASS 17/40, med 148.5 s, hits 134, lives 26 | PASS 17/40, med 148.5 s, hits 137, lives 27 | = base |
 | 6-5 | other 6 tiers | same counts in all three | | | |
-rows decb7bceb vs mine (cmp.mjs):
+rows decb7bceb vs mine (cmp.mjs; its 'base' is decb7bceb and its 'head' is mine, so its WORSE means mine is back toward base 2b2428a60):
 adult normal  moved base: pass 9/40 med 119.9 hits 205 lives 6 rescues 0 got 502 | head: pass 9/40 med 119.9 hits 203 lives 5 rescues 0 got 502 | seeds moved 1: 37
 child normal  WORSE base: pass 3/40 med 393.7 hits 520 lives 103 rescues 2 got 489 | head: pass 4/40 med 393.7 hits 530 lives 113 rescues 2 got 490 | seeds moved 1: 30
 middle easy   WORSE base: pass 17/40 med 148.5 hits 134 lives 26 rescues 0 got 310 | head: pass 17/40 med 148.5 hits 137 lives 27 rescues 0 got 309 | seeds moved 2: 26,35
@@ -40,7 +40,7 @@ middle easy   WORSE base: pass 17/40 med 148.5 hits 134 lives 26 rescues 0 got 3
 | 8-6 | middle E | PASS 40/40, med 165.4 s, hits 43, lives 0 | PASS 40/40, med 164.6 s, hits 42, lives 0 | PASS 40/40, med 165.4 s, hits 43, lives 0 | = base |
 | 8-6 | expert N | PASS 40/40, med 169.5 s, hits 97, lives 13 | PASS 40/40, med 169.5 s, hits 98, lives 13 | PASS 40/40, med 169.5 s, hits 97, lives 13 | = base |
 | 8-6 | other 5 tiers | same counts in all three | | | |
-rows decb7bceb vs mine (cmp.mjs):
+rows decb7bceb vs mine (cmp.mjs; its 'base' is decb7bceb and its 'head' is mine, so its WORSE means mine is back toward base 2b2428a60):
 child normal  moved base: pass 40/40 med 320.5 hits 159 lives 31 rescues 0 got 40 | head: pass 40/40 med 320.5 hits 154 lives 29 rescues 0 got 40 | seeds moved 2: 9,29
 middle normal moved base: pass 40/40 med 197.6 hits 101 lives 29 rescues 0 got 40 | head: pass 40/40 med 197.6 hits 100 lives 29 rescues 0 got 40 | seeds moved 1: 8
 middle easy   WORSE base: pass 40/40 med 164.1 hits 42 lives 0 rescues 0 got 40 | head: pass 40/40 med 164.6 hits 43 lives 0 rescues 0 got 40 | seeds moved 1: 10
@@ -55,7 +55,7 @@ expert normal moved base: pass 40/40 med 168.8 hits 98 lives 13 rescues 0 got 40
 | 8-9 | adult E | PASS 7/40, med 151.2 s, hits 354, lives 5 | PASS 7/40, med 151.2 s, hits 357, lives 5 | PASS 7/40, med 151.2 s, hits 354, lives 5 | = base |
 | 8-9 | child N | PASS 0/40, med - s, hits 1029, lives 210 | PASS 0/40, med - s, hits 1026, lives 210 | PASS 0/40, med - s, hits 1029, lives 210 | = base |
 | 8-9 | other 5 tiers | same counts in all three | | | |
-rows decb7bceb vs mine (cmp.mjs):
+rows decb7bceb vs mine (cmp.mjs; its 'base' is decb7bceb and its 'head' is mine, so its WORSE means mine is back toward base 2b2428a60):
 kid normal    WORSE base: pass 0/40 med - hits 721 lives 121 rescues 33 got 183 | head: pass 0/40 med - hits 722 lives 121 rescues 33 got 186 | seeds moved 2: 7,39
 kid easy      moved base: pass 0/40 med - hits 417 lives 6 rescues 35 got 205 | head: pass 0/40 med - hits 417 lives 6 rescues 35 got 206 | seeds moved 2: 26,38
 adult normal  WORSE base: pass 0/40 med - hits 600 lives 103 rescues 39 got 314 | head: pass 0/40 med - hits 606 lives 104 rescues 39 got 311 | seeds moved 3: 7,26,39
@@ -85,7 +85,7 @@ expert normal moved base: pass 0/40 med - hits 549 lives 136 rescues 2 got 307 |
 | 10-7 | other 5 tiers | same counts in all three | | | |
 ## 10-9  base=reference/qa-reports/ENG-MIDPLAY-B/logs/ref/castBots-10-9-s1-40-base-2b2428a60.txt  midplay=reference/qa-reports/ENG-MIDPLAY-B/logs/ref/castBots-10-9-s1-40-head-decb7bceb.txt  mine=reference/qa-reports/ENG-MIDPLAY-B/logs/cast/castBots-10-9-s1-40-head-16d9d4f9d.txt
 10-9 mine vs base 2b2428a60: IDENTICAL, all 9 tier lines and their fail lines
-10-9 mine vs MIDPLAY head: differ on adult easy, adult normal, child easy, child normal, expert normal, kid easy, kid normal, middle easy, middle normal
+10-9 mine vs MIDPLAY head: differ on adult easy, adult normal, child easy, child normal, expert normal, kid easy, kid normal
   rows vs base ref/10-9-adult-easy-base.jsonl (40 runs: adult easy): every run the same
   rows vs mid ref/10-9-adult-easy-head.jsonl (40 runs: adult easy): 1 differ: adult easy 28
   rows vs base ref/10-9-adult-normal-base.jsonl (40 runs: adult normal): every run the same
@@ -102,8 +102,8 @@ expert normal moved base: pass 0/40 med - hits 549 lives 136 rescues 2 got 307 |
 ## 8-2  base=reference/qa-reports/ENG-MIDPLAY/logs/cast/castBots-8-2-s1-40-base-2b2428a60.txt  midplay=reference/qa-reports/ENG-MIDPLAY/logs/cast/castBots-8-2-s1-40-head-71d05dbba.txt  mine=reference/qa-reports/ENG-MIDPLAY-B/logs/cast/castBots-8-2-s1-40-head-16d9d4f9d.txt
 8-2 mine vs base 2b2428a60: DIFFER: child normal
 8-2 mine vs MIDPLAY head: IDENTICAL
-  base  child  normal PASS 37/40; under the floor 0; time median 390 s (min 303); hits 68 lives 376 (pit 376, foe:ocelot 45, foe:boa 16, watcher 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-  mine  child  normal PASS 37/40; under the floor 0; time median 395.9 s (min 303); hits 67 lives 380 (pit 380, foe:ocelot 44, foe:boa 16, watcher 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+  base  child  normal PASS 37/40; under the floor 0; time median 390 s (min 303); hits 68 lives 376 (foe:boa 16, foe:ocelot 45, pit 376, watcher 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+  mine  child  normal PASS 37/40; under the floor 0; time median 395.9 s (min 303); hits 67 lives 380 (foe:boa 16, foe:ocelot 44, pit 380, watcher 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
   rows vs base trace82/rows-8-2-child-normal-base.jsonl (40 runs: child normal): 1 differ: child normal 5
   rows vs mid trace82/rows-8-2-child-normal-head.jsonl (40 runs: child normal): every run the same
 | 8-2 | child N | PASS 37/40, med 390 s, hits 68, lives 376 | PASS 37/40, med 395.9 s, hits 67, lives 380 | PASS 37/40, med 395.9 s, hits 67, lives 380 | DIFFERS from base |
@@ -112,7 +112,7 @@ expert normal moved base: pass 0/40 med - hits 549 lives 136 rescues 2 got 307 |
 1-5 mine vs base 2b2428a60: IDENTICAL, all 9 tier lines and their fail lines
 1-5 mine vs MIDPLAY head: differ on expert normal
 | 1-5 | other 9 tiers | same counts in all three | | | |
-rows decb7bceb vs mine (cmp.mjs):
+rows decb7bceb vs mine (cmp.mjs; its 'base' is decb7bceb and its 'head' is mine, so its WORSE means mine is back toward base 2b2428a60):
 expert normal moved base: pass 40/40 med 167 hits 1 lives 9 rescues 0 got 613 | head: pass 40/40 med 167 hits 1 lives 9 rescues 0 got 613 | seeds moved 1: 23
 decb7bceb run vs MIDPLAY's committed 71d05dbba log, 5-9: IDENTICAL
 decb7bceb run vs MIDPLAY's committed 71d05dbba log, 6-5: IDENTICAL

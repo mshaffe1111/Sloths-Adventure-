@@ -1,0 +1,25 @@
+castBots 7-1, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 37/40; under the floor 0; time median 161.1 s (min 140.9); hits 53 lives 69 (water 69, foe:frog 53); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 12,28,27)
+        rescued at: x 5547 (set down here 3 times) 1; x 14149 (set down here 3 times) 1; x 2963 (set down here 3 times) 1
+kid    easy   PASS 40/40; under the floor 0; time median 155.2 s (min 141.4); hits 33 lives 0 (foe:frog 33); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 39/40; under the floor 0; time median 153.1 s (min 136.5); hits 22 lives 34 (water 34, foe:frog 22); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 27)
+        rescued at: x 2963 (set down here 3 times) 1
+adult  easy   PASS 40/40; under the floor 0; time median 150.7 s (min 136.3); hits 14 lives 0 (foe:frog 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 30/40; under the floor 0; time median 505.7 s (min 407.5); hits 13 lives 461 (water 461, foe:frog 13); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 6: shrine rescued x1  (seeds 24,28,40,17,21,27)
+        fail 3: shrine rescued x2  (seeds 12,11,31)
+        fail 1: shrine rescued x4  (seeds 15)
+        rescued at: x 27972 (set down here 8 times) 2; x 12232 (set down here 8 times) 2; x 19928 (set down here 8 times) 2; x 7735 (set down here 8 times) 2; x 17675 (set down here 8 times) 2; x 19816 (set down here 8 times) 1; x 30716 (set down here 8 times) 1; x 11104 (set down here 8 times) 1; x 25500 (set down here 8 times) 1; x 21459 (set down here 8 times) 1; x 9473 (set down here 8 times) 1
+child  easy   PASS 40/40; under the floor 0; time median 296 s (min 250.8); hits 19 lives 63 (foe:frog 19, water 63); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 34/40; under the floor 0; time median 258.5 s (min 211.3); hits 17 lives 315 (water 315, foe:frog 17); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x1  (seeds 8,12,5,11)
+        fail 1: shrine rescued x2  (seeds 27)
+        fail 1: shrine rescued x3  (seeds 31)
+        rescued at: x 30716 (set down here 8 times) 2; x 12232 (set down here 8 times) 1; x 27972 (set down here 8 times) 1; x 9473 (set down here 8 times) 1; x 6308 (set down here 8 times) 1; x 7735 (set down here 8 times) 1; x 11104 (set down here 8 times) 1; x 25500 (set down here 8 times) 1
+middle easy   PASS 40/40; under the floor 0; time median 193.6 s (min 178.1); hits 14 lives 24 (water 24, foe:frog 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 39/40; under the floor 0; time median 215.2 s (min 174.4); hits 22 lives 193 (water 193, foe:frog 22); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 5)
+        rescued at: x 9473 (set down here 8 times) 1
+EXIT 0 (597 s, tree base 2b2428a60, two runs at once)
