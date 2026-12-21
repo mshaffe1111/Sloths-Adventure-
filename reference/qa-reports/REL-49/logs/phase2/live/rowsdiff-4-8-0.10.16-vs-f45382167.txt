@@ -1,0 +1,14 @@
+child  easy   s10  time 208.8 -> 194.8
+expert normal s1   time 154.9 -> 152.8
+expert normal s2   time 159.8 -> 152.8; hits 1 -> 0
+expert normal s3   time 155.6 -> 152.8
+expert normal s5   time 152.8 -> 145.8
+expert normal s6   time 152.8 -> 159.9; hits 1 -> 2
+expert normal s7   time 154.2 -> 159.8; hits 1 -> 2
+expert normal s9   hits 0 -> 1
+expert normal s10  time 152.8 -> 159.8; hits 0 -> 1
+expert normal s12  time 154.3 -> 138.8
+middle easy   s2   time 138.8 -> 145.8
+middle easy   s7   time 138.8 -> 152.8
+middle normal s9   hits 0 -> 1
+runs compared 108; identical 95; differ 13

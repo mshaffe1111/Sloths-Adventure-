@@ -1,0 +1,5 @@
+child  easy   s11  time 207 -> 216.1
+expert normal s4   time 162.2 -> 151.3
+expert normal s9   time 148.8 -> 137
+middle easy   s3   time 152.2 -> 153.1
+runs compared 108; identical 104; differ 4

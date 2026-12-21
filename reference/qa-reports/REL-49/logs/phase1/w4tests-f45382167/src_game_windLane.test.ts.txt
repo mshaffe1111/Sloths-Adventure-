@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: toy loop: the westward lanes are tailwinds for him and the high catch is no footing: no wind fault
+ok 1 - toy loop: the westward lanes are tailwinds for him and the high catch is no footing: no wind fault
+  ---
+  duration_ms: 103.604157
+  type: 'test'
+  ...
+# Subtest: toy loop: the check reads lane A as crossed westward (the east lip is fewer hops from the spawn), and lane B's footing is its floor alone
+ok 2 - toy loop: the check reads lane A as crossed westward (the east lip is fewer hops from the spawn), and lane B's footing is its floor alone
+  ---
+  duration_ms: 1.613003
+  type: 'test'
+  ...
+# Subtest: toy loop: a real eastward headwind over a gap too wide for it still errors (the low road, dir -1, a gap he crosses going east)
+ok 3 - toy loop: a real eastward headwind over a gap too wide for it still errors (the low road, dir -1, a gap he crosses going east)
+  ---
+  duration_ms: 1.657025
+  type: 'test'
+  ...
+# Subtest: a gust row's own `up` lays its box that tall over its floor
+ok 4 - a gust row's own `up` lays its box that tall over its floor
+  ---
+  duration_ms: 0.695842
+  type: 'test'
+  ...
+# Subtest: the box must hold his jump from its footing: up 100 lets go of him mid-jump (a fault), up 200 holds it
+ok 5 - the box must hold his jump from its footing: up 100 lets go of him mid-jump (a fault), up 200 holds it
+  ---
+  duration_ms: 5.997479
+  type: 'test'
+  ...
+# Subtest: 4-4's own headwind (its taught lane, dir -1, crossed going east): cut a plain jump's gap into its footing and the headwind fault stands
+ok 6 - 4-4's own headwind (its taught lane, dir -1, crossed going east): cut a plain jump's gap into its footing and the headwind fault stands
+  ---
+  duration_ms: 3239.235447
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4151.938167
