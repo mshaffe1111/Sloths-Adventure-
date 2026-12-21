@@ -1,7 +1,7 @@
 # ENG-MIDCAST-B: castBots for ENG-MIDPLAY-B's head, from the far end of ENG-MIDPLAY's 45-stage list (REPORT)
 
-**STATE (3:51 PM ET): running. 20 stages done (7-8 down to 4-6), all IDENTICAL by rows. 4-2 running, 4-1 queued. Lists not met yet.**
-**NEXT STEP:** keep going backwards down the list (4-2, 4-1, 3-10, 3-9 ...), naming each stage to ENG-MIDPLAY-B before it starts.
+**STATE (3:59 PM ET): running. 25 stages done (7-8 down to 3-7), all IDENTICAL by rows. 3-5 running, 3-2 and 2-10 queued. ENG-MIDPLAY-B (3:54 PM): its front at 7-9, 6-9 7-1 7-3 7-5 7-7 done; lists not met yet.**
+**NEXT STEP:** keep going backwards down the list (3-5, 3-2, 2-10, 2-8 ...), naming each stage to ENG-MIDPLAY-B before it starts.
 
 Base tree 2b2428a60, head tree 16d9d4f9d (t-eng-midplay-b, ruling B: the danger watch back on the base's read). Branch t-eng-midcast-b
 from 16d9d4f9d: logs and this report only, no code.
@@ -38,9 +38,15 @@ from 16d9d4f9d: logs and this report only, no code.
 | 5-1 | IDENTICAL | every bot, setting, seed (text logs identical too) |
 | 4-10 | IDENTICAL; INHERITED (every tier 0/40 on base) | every bot, setting, seed (text logs identical too). Base line: kid normal PASS 0/40, fail 40: stranded goal 0/1 |
 | 4-6 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 4-2 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 4-1 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 3-10 | IDENTICAL by rows; INHERITED (every tier 0/40 on base) | the text logs differ only in seed order. Base line: kid normal PASS 0/40, fail 40: stranded goal 0/1 |
+| 3-9 | IDENTICAL | every bot, setting, seed (text logs identical too) |
+| 3-7 | IDENTICAL | every bot, setting, seed (text logs identical too) |
 
 ## Found, not mine
 - 6-10: every tier "under the floor 40" (medians 7.1-23.5 s), on base and head alike (base line: kid normal PASS 40/40; under the floor 40; time median 7.1 s).
 - 5-10: every tier under the floor on 34-40 of 40 (medians 7.1-33.6 s), on base and head alike (base line: expert normal PASS 34/40; under the floor 34; time median 8.8 s).
 - 5-5: every tier fails 0/40 on base and head alike, every fail at a sealed door (inherited).
 - 4-10: every tier fails 0/40 on base and head alike, every run stranded, goal 0/1 (inherited).
+- 3-10: every tier fails 0/40 on base and head alike, every run stranded, goal 0/1 (inherited).
