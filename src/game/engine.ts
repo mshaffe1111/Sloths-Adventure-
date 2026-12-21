@@ -7777,16 +7777,17 @@ export class GameEngine {
     // (a laid chase, or a stage's rolling nuts: over its span the view leads so a hazard's drop and roll are seen a second and more
     // before they reach him at a full run, cameraFollow.ts chaseSpan; the span is the stage's own data, so it holds over every fork)
     const span = this.chaseSpanOf(this.currentStage);
-    // (ENG-W4MID: x + width / 2 is 22 px AHEAD of his middle (heroPoint.ts), and 1-8's chase framing rests on it: read as his middle, his
-    // middle sits CHASE_VIEW.backMin (44 px upright) in from the edge as that constant says, and a dropping nut is seen 0.93 s ahead on an
-    // upright phone, under the 1 s chaseCamera.test.ts holds. Kept as it was until the lead rules: backMin, or the 1 s on upright Normal)
-    const mid = p.x + p.width / 2;
+    // (his middle, heroPoint.ts. ENG-W4MID found 1-8's chase framing rested on reading him 22 px ahead: at a full run the eased camera
+    // trails its aim by what RUN.follow's ease trails a moving aim (34 px at 285 px/s), and the misread's 22 px bought the 1 s a dropping
+    // nut is seen. Read honestly, the chase aim now LEADS by that trail (as the widened swing's does, below), so at a run his middle sits
+    // where the aim puts it, kept no nearer the edge behind than keepHeroX's HERO_KEEP (his whole body in): ENG-MIDPLAY, the lead 12-20)
+    const mid = heroMid(p);
     // (and over a stage's tip the view leans back: the whole branch end falls behind him as he swings off it, cameraFollow.ts TIP_VIEW)
     // (from the moment he is off the ground at it, on its liana or in the air, its swing back over the tip included, until he is
     // TIP_VIEW.after past it; on the run in, the chase lead shows the liana he jumps for)
     const atTip = span?.tip !== undefined && mid <= span.tip + TIP_VIEW.after && (mid > span.tip || (!p.grounded && mid > span.tip - TIP_VIEW.after));
     this.camera.targetX = atTip ? mid - vw * TIP_VIEW.back
-      : span && mid >= span.x0 && mid <= span.x1 ? mid - chaseBack(vw, span.ahead) : eased.x - vw * FRAME.across + this.camLookX + runX;
+      : span && mid >= span.x0 && mid <= span.x1 ? mid - chaseBack(vw, span.ahead) + p.vx / RUN.follow : eased.x - vw * FRAME.across + this.camLookX + runX;
     this.camera.targetY = eased.y - vh * feetAt;
     // 4-6's mist (w4Play.ts): standing still on a mist spot, the view drifts over to the way up the settling mist is showing him
     // (a mist band's look over one stretch is OVER once its hold and ease back are (MIST_LOOK): from then on it is no look at all, so the

@@ -1,0 +1,64 @@
+TAP version 13
+#   Normal 390x844: seen 1.03 s before it reached him (view 416 px of world, him at 14% across, his body at least 13 px in)
+#   Normal 412x915: seen 1.03 s before it reached him (view 405 px of world, him at 14% across, his body at least 13 px in)
+#   Normal 844x390: seen 1.03 s before it reached him (view 1169 px of world, him at 30% across, his body at least 310 px in)
+#   Normal 915x412: seen 1.03 s before it reached him (view 1199 px of world, him at 30% across, his body at least 320 px in)
+#   Easy 390x844: seen 1.10 s before it reached him (view 416 px of world, him at 14% across, his body at least 13 px in)
+#   Easy 412x915: seen 1.07 s before it reached him (view 405 px of world, him at 14% across, his body at least 13 px in)
+#   Easy 844x390: seen 1.13 s before it reached him (view 1169 px of world, him at 31% across, his body at least 310 px in)
+#   Easy 915x412: seen 1.13 s before it reached him (view 1199 px of world, him at 30% across, his body at least 320 px in)
+#   Normal 360x800 (narrow): seen 1.03 s, view 405 px, him at 14% across, his body at least 13 px in
+#   Normal 320x782 (narrow): seen 0.90 s, view 368 px, him at 15% across, his body at least 13 px in
+#   390x844 Normal: with the lead 1.03 s, plain framing 0.83 s
+# Subtest: chase camera: on a laid stretch a dropping nut is seen 1 s+ before it reaches him at a full run, upright and sideways, Normal and Easy
+ok 1 - chase camera: on a laid stretch a dropping nut is seen 1 s+ before it reaches him at a full run, upright and sideways, Normal and Easy
+  ---
+  duration_ms: 1069.103659
+  type: 'test'
+  ...
+# Subtest: chase camera, PLANTED: with the span taken away (the plain framing) the same nut is seen later on an upright phone
+ok 2 - chase camera, PLANTED: with the span taken away (the plain framing) the same nut is seen later on an upright phone
+  ---
+  duration_ms: 89.249522
+  type: 'test'
+  ...
+# Subtest: chase camera: the span is the stage data (its stretches and hazards), and his place across never nearer the edge behind than backMin
+ok 3 - chase camera: the span is the stage data (its stretches and hazards), and his place across never nearer the edge behind than backMin
+  ---
+  duration_ms: 0.352552
+  type: 'test'
+  ...
+# Subtest: chase camera: a chase laid anew on the same stage is framed by its own span (never a stale one)
+ok 4 - chase camera: a chase laid anew on the same stage is framed by its own span (never a stale one)
+  ---
+  duration_ms: 37.281431
+  type: 'test'
+  ...
+# Subtest: the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+ok 5 - the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  ---
+  duration_ms: 293.873234
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing rows are aimed from his middle: each row's soonest is its mark less his x, at his top run speed
+ok 6 - 2-2's breathing rows are aimed from his middle: each row's soonest is its mark less his x, at his top run speed
+  ---
+  duration_ms: 72.007015
+  type: 'test'
+  ...
+# Subtest: no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)
+ok 7 - no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)
+  ---
+  duration_ms: 8.681361
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2603.157475
+EXIT 0

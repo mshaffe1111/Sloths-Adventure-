@@ -20,7 +20,10 @@ import type { Platform } from './types.ts';
 const FLOOR = 700;
 const NUT: RollSpec = { kind: 'low', dropX: 2600, speed: 140, bounce: 8 };
 
-function seen(w: number, h: number, easy: boolean, span = true): { secs: number; heroAt: number; vw: number } {
+/** his drawn body's half-width at most (heroSprite.ts: about x - 25 .. x + 31 facing right, mirrored facing left; ENG-W4MID) */
+const BODY_HALF = 31;
+
+function seen(w: number, h: number, easy: boolean, span = true): { secs: number; heroAt: number; vw: number; bodyIn: number } {
   setDifficulty(easy ? 'easy' : 'normal');
   const r = new RealPlay('1-3', 1);
   const e = r.e as unknown as { updateCamera: () => void; currentStage: GeneratedStage; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; zoom: number; pieces: Array<{ kind: string }>; chaseSpanOf: unknown };
@@ -45,14 +48,17 @@ function seen(w: number, h: number, easy: boolean, span = true): { secs: number;
   const band = (h > w ? HUD_BAND.port : HUD_BAND.land) / e.zoom;
   const rad = rollRadius('low');
   let at = -1;
+  // (the least room between his drawn body and the view's sides, every frame of the run: ENG-MIDPLAY, all of him on screen)
+  let bodyIn = Infinity;
   for (let i = 0; i < 300; i++) {
     r.frame({ right: true });
     const c = e.camera;
+    bodyIn = Math.min(bodyIn, r.p.x - BODY_HALF - c.x, c.x + vw - (r.p.x + BODY_HALF));
     const inView = nut.phase !== 'wait' && nut.x - rad >= c.x && nut.x + rad <= c.x + vw && nut.y + rad > c.y + band;
     if (at < 0 && inView) at = r.t;
     if (nut.spent) {
       assert.ok(at >= 0, `${w}x${h}: touched by a nut never seen`);
-      return { secs: r.t - at, heroAt: (r.p.x - c.x) / vw, vw };
+      return { secs: r.t - at, heroAt: (r.p.x - c.x) / vw, vw, bodyIn };
     }
   }
   throw new Error(`${w}x${h}: the nut never reached him`);
@@ -62,15 +68,17 @@ test('chase camera: on a laid stretch a dropping nut is seen 1 s+ before it reac
   for (const easy of [false, true]) {
     for (const [w, h] of [[390, 844], [412, 915], [844, 390], [915, 412]] as const) {
       const m = seen(w, h, easy);
-      console.log(`  ${easy ? 'Easy' : 'Normal'} ${w}x${h}: seen ${m.secs.toFixed(2)} s before it reached him (view ${m.vw.toFixed(0)} px of world, him at ${(m.heroAt * 100).toFixed(0)}% across)`);
+      console.log(`  ${easy ? 'Easy' : 'Normal'} ${w}x${h}: seen ${m.secs.toFixed(2)} s before it reached him (view ${m.vw.toFixed(0)} px of world, him at ${(m.heroAt * 100).toFixed(0)}% across, his body at least ${m.bodyIn.toFixed(0)} px in)`);
       assert.ok(m.secs >= ROLL.seen - 0.04, `${easy ? 'Easy' : 'Normal'} ${w}x${h}: seen only ${m.secs.toFixed(2)} s before it reached him`);
       assert.ok(m.heroAt >= CHASE_VIEW.backMin - 0.03, `${w}x${h}: him ${(m.heroAt * 100).toFixed(0)}% across, nearer the edge behind than ${CHASE_VIEW.backMin}`);
+      // (his middle is read as his middle (heroPoint.ts): his whole drawn body stays in the view through the run, ENG-MIDPLAY)
+      assert.ok(m.bodyIn >= 0, `${easy ? 'Easy' : 'Normal'} ${w}x${h}: his body ${(-m.bodyIn).toFixed(0)} px off the view's side`);
     }
   }
   // (the narrow phones, measured and named: the edge behind him gives way first, at backMin)
   for (const [w, h] of [[360, 800], [320, 782]] as const) {
     const n = seen(w, h, false);
-    console.log(`  Normal ${w}x${h} (narrow): seen ${n.secs.toFixed(2)} s, view ${n.vw.toFixed(0)} px, him at ${(n.heroAt * 100).toFixed(0)}% across`);
+    console.log(`  Normal ${w}x${h} (narrow): seen ${n.secs.toFixed(2)} s, view ${n.vw.toFixed(0)} px, him at ${(n.heroAt * 100).toFixed(0)}% across, his body at least ${n.bodyIn.toFixed(0)} px in`);
   }
   setDifficulty('normal');
 });
