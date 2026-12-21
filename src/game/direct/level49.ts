@@ -139,6 +139,19 @@ export const SPAWN = 500;
 /** the snail on the foot (x) */
 export const SNAIL = 1150;
 
+/** each ring's more flags (DIRECT-49B, the lead's GO): levels.test's flag every ~1500 px, never 2300 apart in the order he meets them and the
+ *  last under 2000 from her door. Each stands on its ring's own solid shelf just before the ring's next move, so a respawn is close before
+ *  it (STAGE-RULES §1): never on a crumbling ledge, a stone or a frond's stand, never in a gust lane. Ring 2's last and ring 6's last stand on
+ *  the far face, past their door's far mouth. Each: [x, where Easy's heart stands from it (px; clear of the petals)] */
+export const MORE_FLAGS: Readonly<Record<1 | 2 | 3 | 4 | 5 | 6, ReadonlyArray<readonly [number, number]>>> = {
+  1: [[3550, 100], [4900, 140]],
+  2: [[8150, -140], [9720, 100], [11500, -100], [13550, -100]],
+  3: [[15600, 100], [17000, 100], [18500, -100]],
+  4: [[21050, -140], [22400, -100], [24400, 100]],
+  5: [[27600, -100], [28800, 100], [30300, 100]],
+  6: [[33700, -100], [34700, -100]],
+};
+
 /** the level's doors, in the order he meets them: the first (ring 2, taught), ring 3's, ring 4's and ring 5's, then on the grown-up's
  *  ring the dead end and the real door (DOOR names each one's place in this list) */
 export const DOOR = { first: 0, r3: 1, r4: 2, r5: 3, dead: 4, last: 5 } as const;
@@ -196,9 +209,10 @@ function layout(setting: Setting): DirectLayout {
     return { floors, climbs };
   };
   const up = (k: number) => ({ x: Math.round(START[k] - CLIMB), top: ringY(k), bottom: ringY(k - 1) });
-  const flag = (k: number) => ({ x: Math.round(START[k] + 120), floor: ringY(k) });
+  /** ring k's flags: one at its start, then its more flags (MORE_FLAGS), in the order he meets them */
+  const flags = (k: 1 | 2 | 3 | 4 | 5 | 6) => [{ x: Math.round(START[k] + 120), floor: ringY(k) }, ...MORE_FLAGS[k].map(([x]) => ({ x, floor: ringY(k) }))];
   /** Easy: a heart by every flag (easyMode.test.ts: a heart at every flag where anything costs) */
-  const hearts = (k: number) => (easy ? [{ x: Math.round(START[k] + 40), floor: ringY(k) }] : []);
+  const hearts = (k: 1 | 2 | 3 | 4 | 5 | 6) => (easy ? [{ x: Math.round(START[k] + 40), floor: ringY(k) }, ...MORE_FLAGS[k].map(([x, dx]) => ({ x: x + dx, floor: ringY(k) }))] : []);
   const petal = (x: number, k: number, n = 2) => ({ x: Math.round(x), floor: ringY(k), n, apart: 120 });
   const d = s.doors!;
   /** a door's two buttresses (blocks from the bed to `over` above its ring), and its ring's gap between them */
@@ -235,7 +249,7 @@ function layout(setting: Setting): DirectLayout {
     says: [{ x: S1 + FERN_SAY, text: LINES_49.fern, teach: true, band: [ringY(1) - 50, ringY(1) + 50] }],
     patience: fronds.map((f, i) => ({ id: `frond${i + 1}`, kind: 'frond' as const, x0: f.edge - M.frond.stand, x1: f.edge, floor: ringY(1), fill: M.frond.fill[setting], span: f.gap, dir: 1 as const })),
     climbs: [...R1.climbs, up(2)],
-    flags: [flag(1)], hearts: hearts(1),
+    flags: flags(1), hearts: hearts(1),
     petals: [petal(S1 + 400, 1), petal(fronds[0].edge + fronds[0].gap + 250, 1), petal(fronds[1].edge + fronds[1].gap + 300, 1), petal(fronds[2].edge + fronds[2].gap + 150, 1, 1)],
   });
 
@@ -256,7 +270,7 @@ function layout(setting: Setting): DirectLayout {
     ],
     says: [{ x: d[DOOR.first].x - M.door1.say, text: LINES_49.door, teach: true, band: [ringY(2) - 50, ringY(2) + 50] }],
     climbs: [...R2.climbs, up(3)],
-    flags: [flag(2)], hearts: hearts(2),
+    flags: flags(2), hearts: hearts(2),
     petals: [petal(S2 + 350, 2), petal(runs[0].x1 + 300, 2), petal(runs[1].x1 + 250, 2), petal(runs[2].x1 + 100, 2, 1), petal(d[DOOR.first].to! + 250, 2)],
   });
 
@@ -268,7 +282,7 @@ function layout(setting: Setting): DirectLayout {
     floors: [...R3.floors, ...DA.blocks],
     roots: bands.map((b) => ({ x0: b.x0 - M.vine.over, x1: b.x1 + M.vine.over, floor: ringY(3), up: M.vine.up[setting], required: true, bare: true as const })),
     climbs: [...R3.climbs, up(4)],
-    flags: [flag(3)], hearts: hearts(3),
+    flags: flags(3), hearts: hearts(3),
     petals: [petal(S3 + 200, 3), petal(bands[0].x1 + 300, 3), petal(bands[1].x1 + 300, 3), petal(bands[2].x1 + 100, 3, 1), petal(d[DOOR.r3].to! + 250, 3)],
   });
 
@@ -281,7 +295,7 @@ function layout(setting: Setting): DirectLayout {
     floors: [...R4.floors, ...D2.blocks],
     gusts: G.lanes.map((l) => ({ x0: S4 + l.x0, x1: S4 + l.x1, floor: ringY(4), dir: l.dir, chimes: [S4 + l.chime], up: G.up, force: G.force[setting] })),
     climbs: [...R4.climbs, up(5)],
-    flags: [flag(4)], hearts: hearts(4),
+    flags: flags(4), hearts: hearts(4),
     petals: [petal(S4 + 900, 4), petal(gGaps[0][1] + 300, 4, 1), petal(gGaps[2][1] + 350, 4), petal(d[DOOR.r4].to! + 250, 4)],
   });
 
@@ -293,7 +307,7 @@ function layout(setting: Setting): DirectLayout {
     name: '5 the glide ledge, a door', x0: S5, x1: START[6],
     floors: [...R5.floors, ...DB.blocks],
     climbs: [...R5.climbs, up(6)],
-    flags: [flag(5)], hearts: hearts(5),
+    flags: flags(5), hearts: hearts(5),
     petals: [petal(S5 + 150, 5), petal(glides[0].g[1] + 300, 5), petal(glides[1].g[1] + 300, 5), petal(glides[2].g[1] + 150, 5, 1), petal(d[DOOR.r5].to! + 250, 5)],
   });
 
@@ -304,7 +318,7 @@ function layout(setting: Setting): DirectLayout {
     floors: [...ring(6, [], D3.gap).floors, ...D3.blocks],
     looks: [{ x0: Math.round(lookX), x1: Math.round(lookX + M.look.w), floor: ringY(6), down: SPIRE.foot + M.look.below }],
     panels: [{ id: PANEL_49, x: Math.round(lookX + M.look.w / 2), floor: ringY(6) }],
-    flags: [flag(6)], hearts: hearts(6),
+    flags: flags(6), hearts: hearts(6),
     petals: [petal(S6 + 250, 6), petal(d[DOOR.last].to! + 300, 6)],
   });
 

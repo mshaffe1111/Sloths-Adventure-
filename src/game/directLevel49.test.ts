@@ -107,10 +107,28 @@ test('the design, in order: the foot, six rings each with its one move and its f
     const firstFrond = all(s, 'patience')[0];
     assert.ok(fern.x >= START[1] && fern.x < firstFrond.x0 - 100 && fern.band![0] < ringY(1) && fern.band![1] > ringY(1), `${s}: the fern's line before the first frond`);
     assert.ok(!gapsOf(s, 1).some(([a]) => a > fern.x && a < firstFrond.x0), `${s}: a gap between the fern's line and the frond`);
-    // (a flag on each of the six rings, at its start, nothing else's)
-    assert.deepEqual(all(s, 'flags').map((f) => f.floor), [1, 2, 3, 4, 5, 6].map(ringY), `${s}: a flag a ring`);
     // (each ring's one move, in its own stretch, the order easiest first)
     const inRing = (k: number, x: number) => x >= START[k] && x < START[k + 1];
+    // (a flag at the start of each of the six rings; every flag in its ring's own stretch, on its ring's own solid shelf (no crumbling
+    //  ledge, no stone), never in a gust lane or on a frond's stand; in the order he meets them never 2300 apart, the last under 2000 from
+    //  her door (levels.test's flag rule, DIRECT-49B))
+    const fl = all(s, 'flags');
+    // (the six ring-start flags exactly: each ring's first flag, floor and x)
+    assert.deepEqual([1, 2, 3, 4, 5, 6].map((k) => fl.find((f) => f.floor === ringY(k))).map((f) => f && [f.x, f.floor]), [1, 2, 3, 4, 5, 6].map((k) => [START[k] + 120, ringY(k)]), `${s}: each ring's first flag at its start`);
+    const ringOf = (y: number) => [1, 2, 3, 4, 5, 6].find((k) => ringY(k) === y);
+    for (const f of fl) {
+      const k = ringOf(f.floor);
+      assert.ok(k !== undefined && inRing(k, f.x), `${s}: the flag at ${f.x} stands in its own ring's stretch`);
+      const under = all(s, 'floors').filter((q) => q.y === f.floor && q.x0 <= f.x && q.x1 >= f.x);
+      assert.ok(under.length > 0 && under.every((q) => !q.crumble) && under.some((q) => q.x1 - q.x0 >= 300), `${s}: the flag at ${f.x} on solid shelf, not a crumbling ledge or a stone`);
+      assert.ok(!all(s, 'gusts').some((g) => g.floor === f.floor && f.x >= g.x0 && f.x <= g.x1), `${s}: the flag at ${f.x} in a gust lane`);
+      assert.ok(!all(s, 'patience').some((p) => p.floor === f.floor && f.x >= p.x0 && f.x <= p.x1), `${s}: the flag at ${f.x} on a frond's stand`);
+    }
+    let prev = st.spawn.x;
+    for (const f of fl) { assert.ok(Math.abs(f.x - prev) < 2300, `${s}: flags ${prev} -> ${f.x} too far apart`); prev = f.x; }
+    assert.ok(Math.abs(st.exit.x - prev) < 2000, `${s}: the last flag ${prev} too far from her door`);
+    // (on Easy a heart within 260 px of every flag, on its floor)
+    if (s === 'easy') for (const f of fl) assert.ok(all(s, 'hearts').some((h) => h.floor === f.floor && Math.abs(h.x - f.x) < 260), `easy: no heart by the flag at ${f.x}`);
     const fr = all(s, 'patience'), crumbles = all(s, 'floors').filter((f) => f.crumble), roots = all(s, 'roots'), gusts = all(s, 'gusts');
     assert.ok(fr.length === 3 && fr.every((p) => p.kind === 'frond' && p.floor === ringY(1) && inRing(1, p.x0)), `${s}: ring 1, three fronds`);
     assert.ok(crumbles.length === 12 && crumbles.every((f) => f.y === ringY(2) && inRing(2, f.x0)), `${s}: ring 2, the crumbling ledges (3, 5, 4)`);
