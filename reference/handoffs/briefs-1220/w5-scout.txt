@@ -1,0 +1,53 @@
+W5-SCOUT: THREE GAMES FROM MATT'S LIST FOR EACH WORLD 5 LEVEL, AND WHY. Design only, no code. Role designer, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`,
+run in the same step, pasted. Every hash pasted from git. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it
+after every level you finish. Push within your first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci].
+
+WHY (Matt, 12-20 3:04 PM, his words): "where's the games? Where's our pitch? Agents that are going through the games that I have on my
+list? And then where's my decisions per levels? ... I have 90-something games, and I want to make sure that we're doing things fresh,
+that we're not just doing tunnel vision ... with the same most popular games out there."
+And Matt, 8:10 PM, the new way: "I want to know 3 games that is potentially for each level. Why we're picking those. I will then tell
+you which ones I like. We will then have 3 individual agents do pitches based upon the part of the story."
+So THIS job is step 1: for each of 5-1 to 5-9, THREE games from Matt's list, and why each fits that level's part of the story. Matt
+picks from what you give him. Nobody hands you a game.
+
+THE GAME: a phone-first side-scrolling platformer (touch only, upright and sideways). Pokey, a slow, patient three-toed sloth, crosses
+the rainforest to bring back his friend Meeca, taken by the General's soldiers. Dot, a small bird, is his friend and helper. Pokey's moves
+by World 5: walk, jump, climb (vines, and nets any way), hang and creep under things, stand still (his signature), the leaf glide, and
+riding rising air. No shooting, and no power-ups that change his jump. Each level is inspired by ONE game and carries the BEST THING about
+that game, in our own rainforest version, never a recreation.
+
+READ (from `git fetch origin ccr-30301e37-pzupmq`, `git show FETCH_HEAD:<path>`):
+1. reference/plans/PLATFORMER-100-MATT.md: THE LIST, WHOLE, all entries, before you pick anything. You pick only from here.
+2. reference/STORY-REWRITE.md, "World 5: Orchid Sanctuary", whole (Don't sit; the hidden note; The pouch, halfway; the Tarantula Queen;
+   Tea with the Queen). Also "What changed in World 4, and why" (where he comes from) and the start of "World 6: Deep Mangrove" (where he
+   goes). Where you quote a line, say whether it is this page's; the code's lines (src/game/story*.ts) may differ.
+3. reference/plans/INSPIRED-BY.md: Matt's favourites at the top, and the idea rows naming World 5. Weigh them.
+4. reference/STAGE-RULES.md (stages take at least 2 minutes; a mechanic's first appearance is taught).
+5. src/game/meecaStage.ts, its head comment only: 5-M opens World 5 (Meeca's night; she carves rules on trees for Pokey).
+
+THE PART OF THE STORY: give each level its moment first, in two plain lines: where Pokey is in World 5's story (arriving with Meeca's
+carved "DON'T SIT", the polite set tables, the pouch halfway, the climb to the Queen), what he feels, and what Dot is doing. Spread the
+world's story over the nine; 5-5 is near the pouch. 5-M, the hidden stage and the Queen (5-10) are not yours.
+
+THE THREE, per level:
+- Three DIFFERENT kinds of answer: e.g. one for how it moves, one for its mood, one for its puzzle or its challenge. Not three of a kind.
+- Each: the list number and name; the game's best thing in one line (what a player remembers and tells a friend); why it fits THIS
+  level's moment in one or two lines; how it would feel with one thumb as Pokey in one line. Plain words: Matt reads this on his phone.
+- FAME IS NOT A REASON (Matt: "If I get everything that's Donkey Kong Jr., Celeste, Mario, I'm going to be furious"). Across the 27:
+  every block of the list (all four) used, no block over half, no game twice, and at least 18 different series.
+- NOT ALREADY USED (each game is one level in the whole game): World 4: Ninja Gaiden, Wonder Boy III, Braid, Bionic Commando, Shadow
+  Dancer, Ori and the Blind Forest, Sonic the Hedgehog, Kung-Fu Master, Tower Toppler. World 3: Oddworld: Abe's Oddysee, Inside, Rayman
+  Legends, Metroid Dread, Donkey Kong Country, Metroid, Klonoa, Undertale. Worlds 1-2: Pitfall!, Donkey Kong, Donkey Kong Jr., Frogger,
+  Wario Land 4.
+- WORLD 5's OWN PROBLEM: the sanctuary wants him to stop, and standing still is his best move. For each game, say in one line how it
+  could make "keep moving, but not hurry" feel good, never like a timer. Beautiful, not grim: the threat is politeness (a set table, soft
+  chairs, a warm pot, silk), never gore.
+Do not read the old World 5 rater work (t-w5-rater-*), reference/design/v2/w5-mix.md or today's built World 5 stages: this is fresh.
+
+OUTPUT: reference/design/v2/w5-scout.md on branch t-w5-scout (from FETCH_HEAD). Per level: its moment (2 lines), then the three. At the
+end: the blocks and series count across the 27, and every game you read closely but left out for a level, one line each (so Matt sees
+what else was weighed). Then ONE message to the lead: the branch head (full hash), the `git ls-remote origin refs/heads/t-w5-scout` line,
+and "scout done".
+CLOCK: budget 50 minutes from your start message, hard stop 1 h 10. Commits end with the two trailer lines your session's system reminder
+gives (your OWN session id); no model names elsewhere.

@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -6,6 +6,11 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 `reference/archive/status/2026-12-17.md`. Tue 12-15: `reference/archive/status/2026-12-15.md`. Fri 12-18: nothing ran (closed).
 
 ## Matt's rulings (standing)
+- WORLD 5's WAY (Matt 12-20 8:10 PM, verbatim): "I want to know 3 games that is potentially for each level. Why we're picking those. I will
+  then tell you which ones I like. We will then have 3 individual agents do pitches based upon the part of the story. You will then pitch
+  those 3 to me, and then based upon the main one I pick, you can then pick out any of the best elements of the remaining 2 to add in."
+  Steps: (1) a fresh scout, 3 games a level from his list + why; (2) Matt picks; (3) 3 pitch agents; (4) the lead pitches the 3 per
+  level; (5) Matt picks the main one; the lead adds the best of the other two. The 12-19 vote and w5-mix.md are set aside.
 - WORLD LENGTH (Matt 12-19 1:08 PM, his answer to the lead's question): ship 4-5 and 4-6 as they are (about 2.5 min each); the lead's
   own November line "each world plays longer on average than the one before" is RETIRED. Matt's 2-minute floor per stage stands.
 - CLOSING UP 12-17 (Matt 10:11 PM: "Can we start shutting down? Once everybody's done with what they're working on, let's close it up
@@ -49,11 +54,11 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - Accepted for 0.10.17: 4-7 edbc43824 + FALLFRAME 903a777ac, 47FIX 4dc420844, PERF47 b9b8e3103, WAITHELP ef5b7fc68, W4MID 2ea813937,
   SOILSEAM 7bc5507ad (t-eng-soilseam ef891f607; base t-eng-perf47 57155b440).
 - Accepted for 4-9's release: SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0, ZOOMFLUSH 147af56ec. Then DIRECT-49B.
-- WORLD 5: on hold for Matt's answer (a fresh round of games from his list, per level, with a pitch each; or use what's there).
+- W5-SCOUT (briefs-1220/w5-scout.txt; t-w5-scout): step 1 of Matt's 8:10 PM way. Budget 50 min, hard stop 1 h 10.
 
 ## Next, in order (Sun 12-20, from 7 PM)
-1. Matt's "push" for 0.10.16 -> REL-48's PR; after his merge: the deploy, the APK on Releases, the site.
-2. Matt's World 5 answer -> a per-level choice page: three games from his list per level, a pitch each; he decides per level.
+1. Matt said PUSH 8:10 PM: REL-48 opens the PR (not a draft); after his merge: the deploy, the APK on Releases, the site.
+2. World 5 by Matt's 8:10 PM way: W5-SCOUT's 3 games a level -> a choice page for Matt -> his picks -> 3 pitch agents.
 3. SOILSEAM's feather (the lead looks at the lip crops), AIRFAST2 items 3-5, MIDPLAY's checkpoints.
 4. DIRECT-49B once AIRFAST2 is accepted (stageSheets #794: W4_FALL_STAGES lacks 4-9 is the level line's).
 5. The 0.10.17 release session after 0.10.16 merges: 4-7 + FALLFRAME + 47FIX + PERF47 + WAITHELP + W4MID + SOILSEAM + the tear/knot line.
@@ -158,3 +163,4 @@ CARRIED: 8-9 Normal unbeaten by every bot tier (0/40, base; MIDPLAY 12-20); chil
 - 7:52 PM: MIDPLAY 8-6 CAUSE (4c0e24a2a, REPORTED): item 4's Dot danger watch (dotGuideWatch inDanger, DANGER.foeDx 190), not the kick. With that reader alone switched back all four moved seeds replay base exactly; any other reader switched back, head exactly. The bots keep the page's tip queue (firsttimer.ts:1112), so a tip may now start with a boa 190-212 px ahead (and one 168-190 behind now holds it). RULED A: the reader does what its number says; foeDx unmoved; nothing re-tuned. QUEUED (design, later): should Dot's danger watch lean ahead of him on purpose (the misread leaned it 22 px ahead)?
 - 7:55 PM: MIDPLAY 8-9 (REPORTED): INHERITED, every Normal tier PASS 0/40 on base and head alike (today's 8-9, an older-world stage; noted for World 8's rebuild). Moved: adult Easy +3 jaguar hits (pass 7/40, lives, median unchanged), tracing; four Normal tiers slightly better. Queue resumed at 1-1.
 - 8:02 PM: MIDPLAY 8-9 adult Easy traced (69a59939c, REPORTED): one run (seed 4, fails on both at a sealed door) 3 -> 6 hits; the danger watch alone returns base: covered by the 7:52 ruling A.
+- 8:11 PM: MATT 8:10 PM: "So let's do the push right now." REL-48 told to open the PR (release-0.10.16 2388292ea -> main, not a draft). And World 5's way (verbatim in Matt's rulings): 3 games a level with why, he picks, 3 pitch agents, the lead pitches, he picks the main one, the lead adds the best of the other two. W5-SCOUT brief written.
