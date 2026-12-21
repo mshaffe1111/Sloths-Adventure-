@@ -13,7 +13,7 @@
  *      stay for the lair.)
  *   W1 lowland rainforest (the snake): shed skin, hollow logs, heliconia.
  */
-import { tone, mix, lighten, darken, rgba, type RNG, type Tone } from './artKit.ts';
+import { tone, mix, lighten, darken, rgba, opaqueMerge, type RNG, type Tone } from './artKit.ts';
 import { fernFrond } from './flora.ts';
 import { glowCopies, glowScale, pickGlow } from './glow.ts';
 import { leaf, bromeliad } from './rainforest.ts';
@@ -627,6 +627,8 @@ const figroot: PlantFn = (ctx, x, y, s, look, r) => {
 
 // ───────────────────────────── W9: volcanic regrowth ─────────────────────────────
 
+/** the light threads of a lehua pompom */
+const LEHUA_HI = '#ff6a4a';
 /** ohia: a scorched, twisted little tree that is the first to come back, tipped with red lehua pompoms */
 const ohia: PlantFn = (ctx, x, y, s, look, r) => {
   const bark = tone('#3a2a26', '#0a0505');
@@ -651,14 +653,31 @@ const ohia: PlantFn = (ctx, x, y, s, look, r) => {
     leafSprayTiny(ctx, tx, ty, s * 0.22, tone(look.leaves[1] ?? '#c8c02a'), r);
     const col = '#e8281a';
     glowDot(ctx, tx, ty, s * 0.4, col, 0.3);
-    for (let k = 0; k < 16; k++) {
-      const a = (k / 16) * TAU;
-      ctx.strokeStyle = k % 3 ? col : '#ff6a4a';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(tx, ty);
-      ctx.lineTo(tx + Math.cos(a) * s * 0.17, ty + Math.sin(a) * s * 0.17);
-      ctx.stroke();
+    ctx.lineWidth = 1.6;
+    if (opaqueMerge(ctx, col, LEHUA_HI)) {
+      // the pompom's 16 threads in one stroke per colour, the light ones last (as the last thread, k 15, is): 2 strokes a tip in place of
+      // 16 (an ohia was 289 of 9-1's 1,820 fills and strokes a frame; it blends its glow, so it is never baked: ENG-DRAW59)
+      for (let p = 0; p < 2; p++) {
+        const hi = p === 1;
+        ctx.strokeStyle = hi ? LEHUA_HI : col;
+        ctx.beginPath();
+        for (let k = 0; k < 16; k++) {
+          if (!(k % 3) !== hi) continue;
+          const a = (k / 16) * TAU;
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(tx + Math.cos(a) * s * 0.17, ty + Math.sin(a) * s * 0.17);
+        }
+        ctx.stroke();
+      }
+    } else {
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * TAU;
+        ctx.strokeStyle = k % 3 ? col : LEHUA_HI;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(tx + Math.cos(a) * s * 0.17, ty + Math.sin(a) * s * 0.17);
+        ctx.stroke();
+      }
     }
   }
 };
