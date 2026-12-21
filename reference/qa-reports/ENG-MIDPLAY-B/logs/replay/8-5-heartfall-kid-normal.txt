@@ -1,0 +1,7 @@
+castBots 8-5, seeds 10,25,26; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/3; under the floor 0; time median - s (min -); hits 1 lives 6 (pit 6, foe:tayra 1); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x2  (seeds 10)
+        fail 1: shrine rescued x4  (seeds 25)
+        fail 1: shrine rescued x3  (seeds 26)
+        rescued at: x 13821 (the same death 3 times) 2; x 24743 (the same death 3 times) 1; x 9044 (fell back down from here 3 times) 1; x 14111 (set down here 3 times) 1; x 23635 (set down here 3 times) 1; x 30431 (the same death 3 times) 1; x 25159 (the same death 3 times) 1; x 25475 (a 240 px wall ahead, an open drop ahead, the way on is 237 p) 1
+EXIT 0

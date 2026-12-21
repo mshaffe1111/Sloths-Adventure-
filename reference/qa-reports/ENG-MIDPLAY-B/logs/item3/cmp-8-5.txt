@@ -1,0 +1,6 @@
+8-5: base EXIT 0  head EXIT 0 
+kid normal    WORSE base: pass 0/40 med - hits 28 lives 73 rescues 157 got 40 | head: pass 0/40 med - hits 30 lives 76 rescues 157 got 40 | seeds moved 3: 10,25,26
+child normal  WORSE base: pass 7/40 med 299 hits 12 lives 326 rescues 125 got 40 | head: pass 8/40 med 299 hits 11 lives 338 rescues 122 got 40 | seeds moved 6: 5,9,10,21,25,37
+middle normal moved base: pass 10/40 med 202.8 hits 16 lives 265 rescues 101 got 40 | head: pass 11/40 med 203.9 hits 16 lives 259 rescues 99 got 40 | seeds moved 4: 5,9,25,37
+expert normal WORSE base: pass 26/40 med 185.7 hits 8 lives 112 rescues 21 got 40 | head: pass 27/40 med 187 hits 8 lives 122 rescues 20 got 40 | seeds moved 2: 21,25
+text (run-order free): differs

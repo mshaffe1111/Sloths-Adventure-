@@ -1,0 +1,5 @@
+8-5 normal, head switched back alone: 15 moved runs replayed; back to BASE 0, as HEAD 15, neither 0
+8-5 normal, heartfall switched back alone: 15 moved runs replayed; back to BASE 15, as HEAD 0, neither 0
+8-5 normal, kick switched back alone: 15 moved runs replayed; back to BASE 0, as HEAD 15, neither 0
+8-5 normal, behind switched back alone: 15 moved runs replayed; back to BASE 0, as HEAD 15, neither 0
+8-5 normal, tipband switched back alone: 15 moved runs replayed; back to BASE 0, as HEAD 15, neither 0

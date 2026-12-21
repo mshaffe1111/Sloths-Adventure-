@@ -1,0 +1,16 @@
+8-5 moved runs, base 2b2428a60 -> head 16d9d4f9d (rows)
+child N 5 | shrine pass=False 672.3s hits 0 lives 22 rescues 4 {'pit': 22} -> shrine pass=True 638s hits 0 lives 18 rescues 0 {'pit': 18}
+child N 9 | shrine pass=False 452.2s hits 0 lives 13 rescues 2 {'pit': 13} -> shrine pass=False 502.5s hits 0 lives 14 rescues 2 {'pit': 14}
+child N 10 | shrine pass=False 442.7s hits 1 lives 12 rescues 2 {'pit': 12, 'foe:tayra': 1} -> shrine pass=False 444s hits 0 lives 14 rescues 3 {'pit': 14}
+child N 21 | shrine pass=False 497.8s hits 0 lives 10 rescues 3 {'pit': 10} -> shrine pass=True 436.2s hits 0 lives 7 rescues 0 {'pit': 7}
+child N 25 | shrine pass=False 360.1s hits 0 lives 5 rescues 1 {'pit': 5} -> shrine pass=False 538.2s hits 0 lives 14 rescues 2 {'pit': 14}
+child N 37 | shrine pass=True 575.2s hits 0 lives 17 rescues 0 {'pit': 17} -> shrine pass=False 627.5s hits 0 lives 24 rescues 2 {'pit': 24}
+expert N 21 | shrine pass=True 204.1s hits 0 lives 1 rescues 0 {'pit': 1} -> shrine pass=True 289.7s hits 0 lives 10 rescues 0 {'pit': 10}
+expert N 25 | shrine pass=False 227.9s hits 0 lives 5 rescues 1 {'pit': 5} -> shrine pass=True 224s hits 0 lives 6 rescues 0 {'pit': 6}
+kid N 10 | shrine pass=False 194.4s hits 0 lives 2 rescues 2 {'pit': 2} -> shrine pass=False 211.3s hits 1 lives 4 rescues 3 {'pit': 3, 'other': 1, 'foe:tayra': 1}
+kid N 25 | shrine pass=False 184.2s hits 0 lives 2 rescues 4 {'pit': 2} -> shrine pass=False 192.7s hits 0 lives 2 rescues 2 {'pit': 2}
+kid N 26 | shrine pass=False 198.2s hits 1 lives 2 rescues 3 {'pit': 2, 'foe:tayra': 1} -> shrine pass=False 203s hits 2 lives 3 rescues 4 {'pit': 2, 'other': 1, 'foe:tayra': 2}
+middle N 5 | shrine pass=False 375.6s hits 0 lives 15 rescues 1 {'pit': 15} -> shrine pass=False 334.2s hits 0 lives 14 rescues 1 {'pit': 14}
+middle N 9 | shrine pass=False 277s hits 0 lives 5 rescues 2 {'pit': 5} -> shrine pass=False 304s hits 0 lives 12 rescues 2 {'pit': 12}
+middle N 25 | shrine pass=False 310.1s hits 0 lives 11 rescues 2 {'pit': 11} -> shrine pass=False 268.6s hits 0 lives 7 rescues 1 {'pit': 7}
+middle N 37 | shrine pass=False 317.4s hits 0 lives 12 rescues 1 {'pit': 12} -> shrine pass=True 225.2s hits 0 lives 4 rescues 0 {'pit': 4}
