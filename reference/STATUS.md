@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -86,3 +86,19 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   ENG-MIDPLAY-B and ENG-LOADFAST started; lane look armed for 2:39 PM. 0.10.17 goes WITHOUT MIDPLAY (the lead's call: a finished level
   does not wait behind a 45-stage bot run).
 - 2:13 PM: ENG-W5A started (2:13 PM), step 0 read-only first. Four lanes: REL-49, ENG-MIDPLAY-B, ENG-LOADFAST, ENG-W5A.
+- 2:16 PM: start lines from all four lanes (MIDPLAY-B 2:11, LOADFAST 2:12, W5A 2:14, REL-49 2:16), each on its brief's base.
+- 2:20 PM: ENG-LOADFAST's table (d75989fc7, REPORTED): 1-1 Easy's 8 checks cost 85.2 ms on base 6de38171b and 146.4 ms on d9cf32de4;
+  all of the extra load is in the checks; checks 2-6 re-gather walls and re-key a kept flood each ask. PLAN ACCEPTED: an exact "air
+  world" memo by fingerprint (planted 1 px miss test, bounded, MB named, lcdump 0 lines before any timing claim). RULED: easyMode.ts:140
+  runs check 7 with no arcs (looks like an oversight); NOT changed in this job; a read-only count of what it would change, if time.
+- 2:21 PM: ENG-W5A STEP 0 read by the lead (t-eng-w5base f4b490465, STEP0.md; engine.ts:11330 CHECKED). GO on job 1 (soft ground, the
+  rule, toy 5-81) on main now; job 2 (stand-to-find, patience runner lifted out of W4Play) waits for REL-49's union head.
+  RULED: (1) heart-on-stopping leaves live 5-1, 5-2, 5-3, 5-4, 5-5, 5-7, 5-9 when the new rule ships: one rule, no switch;
+  (2) silk sheets and the Seamstress's lace keep no cost, no stage rebuilt, and no line may name a cost that is gone (list owed);
+  (3) the screen-wide violet veil and the code-drawn glow retire; the tell is painted frames of his face; (4) Silk Shaker counts
+  wiggle-frees, thresholds unchanged for now, earned badges kept; (5) cakes, tray, silk vine untouched; (6) three teach lines, the
+  lead's: "Soft makes you sleepy, Pokey. Don't stop on it." / "Wiggle! Left, right, left, right!" / "A sparkle on bare bark. Stand
+  by it a moment." ART OWED BY THE LEAD: Pokey has NO side-on droop, nod, sat, sat-in-silk, wiggle or pop-off frame (Meeca has all);
+  W5A pushes ART-SPEC.md first; then an art lane on Hugging Face (balance ~$52.66 ESTIMATED, the old lead's last line 12-19).
+  Also missing for 5-1 (W5B + art): the trolley, the small hop props (pots, rolled rug, cup), a glide-in onto bark, a secret's sparkle;
+  orchids close on a timer today, not as he passes.
