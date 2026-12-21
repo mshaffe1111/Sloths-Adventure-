@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -36,6 +36,13 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 - World 3: 9 of 9 live. World 4: 7 of 9 live (4-1..4-6, 4-8). 4-7 is built and accepted, in today's release. 4-9 waits on ENG-LOADFAST.
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.16 FREEZE 2 311950c38. CHECKED 12-21: main c5c433d56
   differs from 311950c38 only in reference/qa-reports/REL-48 files, so the link already IS the live game; no rebuild needed.
+
+## TWO LEADS (found 2:58 PM; Matt's to settle; nothing new starts until he does)
+- The last lead, session_01FhBbYNaMzqjyr4Y3Ldjhke, is RUNNING: Matt spoke to it at 2:47 PM ("Start now", its commit b3c36c1e6 on
+  ccr-30301e37-pzupmq) and it was writing its own REL-49 / LOADFAST / danger-watch / World 5 briefs for the same branch names
+  (CHECKED in its event list). Matt said "Lets start" HERE at 2:02 PM; this session's seven lanes have run since 2:10 PM.
+- Sent to it (priority now): every lane, hash and ruling, and the ask not to start a second set. Whichever session Matt names keeps all
+  seven lanes; the other hands over and stops. Until then this session keeps the running lanes looked at and starts nothing.
 
 ## What reaches Matt today
 - 4-7 "Off the Edge" on his test link as 0.10.17, with World 4's wait-place marks and the soil-seam fix, once REL-49's full set is
@@ -155,3 +162,7 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   "Nearly out of the garden."; s54admire no card; s54end "Nearly across."; the silk-sheet and Seamstress tips and guide lines cut;
   Silk Shaker "Wiggle free of the silk 5 / 40 / 150 times". The Seamstress knits and never casts; sheets are scenery.
 - 2:54 PM: ART-W5PROPS started 2:54 PM (seven lanes: two are bot runs, two are paint). HF plan: sleepy cap $9 + props cap $8 of ~$52.66.
+- 2:57 PM: ART-W5PROPS start line; it found ccr-30301e37-pzupmq's tip had MOVED to b3c36c1e6 (the brief's hash was also typed one
+  character long by the lead: his miss, a typed hash). The lead looked: the last lead's session is live and Matt is in it.
+  ENG-W5A's job 2 plan (a 'stump' kind in patience.ts, run by W5Play; World 4 untouched) accepted with three conditions.
+- 2:58 PM: TWO LEADS found and told to the last lead and to Matt. See the section at the top.
