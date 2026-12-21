@@ -21,6 +21,8 @@ const SLIT_OFF = '(() => { const s = e.w4.w4.slits[0]; const n = e.nets.find((q)
 const SLIT_ON = '(() => { const s = e.w4.w4.slits[0]; return { x: (s.x0 + s.x1) / 2, y: s.feet, net: true }; })()';
 const SHOTS = {
   chase18run: { stage: '1-8', steps: [{ pin: { js: '({ run: 285, x0: 5400 })' }, wait: 2500, shot: 'run' }] },
+  // (he really runs: pinned standing at 13950 (the start of a flat 795 px log, 13881..14676) a moment, then let go with the right key held 1.5 s, kept from harm; the camera sees his real vx)
+  chase18key: { stage: '1-8', hold: 'e.player.invincibleTimer = 9', steps: [{ pin: { js: '(() => { const X = 13950; const q = e.platforms.filter((q) => q.type === "solid" && !q.broken && q.x <= X && q.x + q.width >= X).sort((a, b) => a.y - b.y)[0]; return { x: X, y: q.y }; })()' }, wait: 1200 }, { pin: { free: true }, key: 'ArrowRight', wait: 1500, shot: 'run' }] },
   knot45: { stage: '4-5', hold: HOLD_KNOT, steps: [{ pin: { x: 2634, y: 3430, net: true }, wait: 3000, until: 15000, shot: 'off' }, { pin: { x: 2680, y: 3430, net: true }, wait: 1300, shot: 'on' }] },
   knot49: { stage: '4-9', hold: HOLD_KNOT, steps: [{ pin: { x: 7434, y: 3244 }, wait: 3000, until: 15000, shot: 'off' }, { pin: { x: 7384, y: 3244 }, wait: 1300, shot: 'on' }] },
   slit45: { stage: '4-5', hold: HOLD_SLIT, steps: [{ pin: { js: SLIT_OFF }, wait: 3000, until: 15000, shot: 'off' }, { pin: { js: SLIT_ON }, wait: 1300, shot: 'on' }] },
@@ -85,10 +87,17 @@ for (const o of [{ id: 'upright', viewport: { width: 412, height: 915 } }, { id:
     });
     await page.evaluate((h) => { window.__hold = h; }, S.hold ?? null);
     for (const st of S.steps) {
-      const at = st.pin.js ? await page.evaluate((js) => { const e = window.__engine(); return eval(js); }, st.pin.js) : st.pin;
-      const net = at.net ? await page.evaluate((s) => window.__engine().nets.find((n) => !n.off && s.x >= n.x0 && s.x <= n.x1 && s.y - 70 >= n.top && s.y <= n.bottom)?.id, at) : undefined;
+      if (st.pin.free) {
+        await page.evaluate(() => { window.__pin = null; });
+        if (st.key) await page.keyboard.down(st.key);
+        await sleep(st.wait);
+      }
+      const at = st.pin.free ? null : st.pin.js ? await page.evaluate((js) => { const e = window.__engine(); return eval(js); }, st.pin.js) : st.pin;
+      if (st.pin.free) { /* shot below, after the run */ } else {
+      const net = at?.net ? await page.evaluate((s) => window.__engine().nets.find((n) => !n.off && s.x >= n.x0 && s.x <= n.x1 && s.y - 70 >= n.top && s.y <= n.bottom)?.id, at) : undefined;
       await page.evaluate((p) => { window.__pin = p.run ? { ...p, t0: performance.now() } : p; if (!p.run) Object.assign(window.__engine().player, { x: p.x, y: p.y }); }, { ...at, net });
       await sleep(st.wait);
+      }
       // (`until`: up to this long more for the "Not there!" card to reach the screen: the page queues it behind a card already up)
       if (st.until) await page.waitForFunction(() => document.body.innerText.includes('Not there!'), null, { timeout: st.until }).then(() => sleep(400)).catch(() => {});
       if (!st.shot) continue;
@@ -100,6 +109,7 @@ for (const o of [{ id: 'upright', viewport: { width: 412, height: 915 } }, { id:
         const r = cv.getBoundingClientRect();
         const sx = r.left + (p.x - e.camera.x) * e.zoom, sy = r.top + (p.y - e.camera.y) * e.zoom;
         const notThere = document.body.innerText.includes('Not there!');
+        const vx = p.vx;
         document.getElementById('__mid')?.remove();
         const box = document.createElement('div');
         box.id = '__mid';
@@ -112,12 +122,13 @@ for (const o of [{ id: 'upright', viewport: { width: 412, height: 915 } }, { id:
         cap.textContent = `${lab} ${sid}: his x (his middle, magenta) ${Math.round(p.x)}, ${Math.round(p.x - e.camera.x)} px of ${Math.round(vw)} across (${(across * 100).toFixed(0)}%); "Not there!" card ${notThere ? 'UP' : 'not up'}`;
         box.append(tick, cap);
         document.body.append(box);
-        return { x: p.x, y: p.y, cam: [e.camera.x, e.camera.y], vw, across, zoom: e.zoom, notThere };
+        return { x: p.x, y: p.y, vx, cam: [e.camera.x, e.camera.y], vw, across, zoom: e.zoom, notThere };
       }, [label, `${id} ${st.shot}`]);
       await sleep(150);
       const file = `${id}-${st.shot}-${label}-${setting}-${o.id}.png`;
       await page.screenshot({ path: path.join(outDir, file) });
       await page.evaluate(() => document.getElementById('__mid')?.remove());
+      if (st.key) await page.keyboard.up(st.key).catch(() => {});
       const row = { shot: id, step: st.shot, label, setting, shape: o.id, file, ...info };
       rows.push(row);
       console.log(JSON.stringify(row));

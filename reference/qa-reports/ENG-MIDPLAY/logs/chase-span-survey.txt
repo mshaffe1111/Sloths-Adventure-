@@ -1,0 +1,3 @@
+1-8 seed 1: chase span 2997..34196; camera live in RealPlay: false
+1-8 seed 2: chase span 3139..34305; camera live in RealPlay: false
+1-8 seed 3: chase span 2997..34055; camera live in RealPlay: false

@@ -1,0 +1,4 @@
+{"shot":"chase18key","step":"run","label":"head","setting":"normal","shape":"upright","file":"chase18key-run-head-normal-upright.png","x":14372.622222222206,"y":1001,"vx":267.6666666666667,"cam":[14325.440888895317,94.81553398058259],"vw":440,"across":0.10723030301565731,"zoom":0.9363636363636364,"notThere":false}
+{"shot":"chase18key","step":"run","label":"head","setting":"normal","shape":"sideways","file":"chase18key-run-head-normal-sideways.png","x":14372.622222222206,"y":1001,"vx":267.6666666666667,"cam":[14022.016552885403,532],"vw":1199.2718446601941,"across":0.292348787222754,"zoom":0.762962962962963,"notThere":false}
+all played
+EXIT 0
