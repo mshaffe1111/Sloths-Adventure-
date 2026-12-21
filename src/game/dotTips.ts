@@ -76,6 +76,7 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   // (held in a seat: its own thing, so the wiggle is said on Tips the first time he sits, after the soft line was heard)
   'w5.sat': 'softSeat',
   'w5.stump': 'stump',
+  'w5.trolley': 'trolley',
   'w5.chair': 'chair',
   'hint.5-2.rules': 'chair',
   'w5.cake': 'cake',

@@ -1,0 +1,137 @@
+/**
+ * Stills of 5-1'S OTHER PIECES (ENG-W5B) on the real page at phone size, upright 390x844 and sideways 844x390, 2x, from their toys:
+ *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows> [port] [easy]
+ * (softshoot.mjs's harness.) Each shot's line: his place and the piece's state.
+ *   trolley (5-83)  rolling; stopped with its seat out; him sat in its seat; him on its top; home, half seen behind the ferns
+ */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..', '..');
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const [outDir, toyName = 'trolley', portArg, which] = process.argv.slice(2);
+const port = Number(portArg || 5483);
+const setting = which === 'easy' ? 'easy' : 'normal';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+fs.mkdirSync(outDir, { recursive: true });
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', orchids: '5-86', rows: '5-87' };
+const toyId = TOYS[toyName];
+
+const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+let vout = '';
+vite.stdout.on('data', (d) => (vout += d));
+vite.stderr.on('data', (d) => (vout += d));
+for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const errors = [];
+let shots = 0;
+
+/** each toy's scenes: (h) => shots, h the page helpers */
+const SCENES = {
+  async trolley(h) {
+    const tr = await h.read(() => window.__engine().w5.trolleyView.map(({ tr }) => ({ x0: tr.x0, x1: tr.x1, y: tr.y })));
+    const st = (i = 0) => h.read((i) => { const v = window.__engine().w5.trolleyView[i].st; return { x: v.x, phase: v.phase, seat: v.seat }; }, i);
+    const t0 = tr[0];
+    // 1: rolling (him back on the bark, out of its reach; it comes out of its home toward him)
+    await h.stand(t0.x0 - 60, t0.y, 400);
+    for (let i = 0; i < 80 && (await st()).phase !== 'roll'; i++) await h.step(100);
+    await h.step(3000);
+    await h.shot('1-trolley-rolling', st);
+    // 2: stopped within reach, its seat out on his side
+    for (let i = 0; i < 200 && (await st()).phase !== 'wait'; i++) await h.step(100);
+    await h.step(200);
+    await h.shot('2-trolley-stopped-seat-out', st);
+    // 3: onto its seat and still: he sits in it (it stays)
+    const seatMid = await h.read(() => { const e = window.__engine(); const v = e.w5.trolleyView[0]; const q = e.platforms.find((p) => p.id === v.tr.seatId); return q.x + q.width / 2; });
+    await h.read((x) => { const p = window.__engine().player; p.x = x - 30; }, seatMid);
+    await h.key('ArrowRight', 120);
+    for (let i = 0; i < 30 && (await h.read(() => window.__engine().w5.softNow.phase)) !== 'held'; i++) await h.step(100);
+    await h.step(600);
+    await h.shot('3-him-sat-in-its-seat', st);
+    // 4: on its top, riding
+    const s4 = await st();
+    await h.stand(s4.x + 48, t0.y - 72, 1800);
+    await h.shot('4-him-on-its-top', st);
+    // 5: home, half seen behind the ferns (him clear of its mouth, so the camera holds it)
+    for (let i = 0; i < 400 && (await st()).phase !== 'home'; i++) {
+      const s = await st();
+      if (s.phase === 'wait' || s.phase === 'offer') await h.stand(s.x - 260, t0.y, 100);
+      else await h.step(200);
+      await h.read(() => { const p = window.__engine().player; if (p.y < 880) Object.assign(p, { y: 900, grounded: true }); });
+    }
+    await h.stand(t0.x1 - 96 - 220, t0.y, 1500);
+    await h.shot('5-trolley-home-behind-the-ferns', st);
+  },
+};
+
+try {
+  {
+    const page = await browser.newPage();
+    await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 180000 }).catch(() => {});
+    for (let t0 = Date.now(); Date.now() - t0 < 300000; ) {
+      if (await page.evaluate(() => typeof window.__play === 'function').catch(() => false)) break;
+      await sleep(1000);
+    }
+    await sleep(4000);
+    await page.close();
+  }
+  for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }]) {
+    const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await ctx.route(/script\.google\.com/, (r) => r.abort());
+    if (setting === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`${orient.id}: ${e.message.slice(0, 200)}`));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(`${orient.id} console: ${m.text().slice(0, 300)}`); });
+    const T0 = Date.UTC(2026, 11, 21, 22);
+    await page.clock.install({ time: T0 });
+    await page.clock.pauseAt(T0 + 1000);
+    await page.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`, { timeout: 180000 });
+    for (let t0 = Date.now(); Date.now() - t0 < 300000; ) {
+      await page.clock.runFor(200);
+      if (await page.evaluate(() => typeof window.__play === 'function')) break;
+      await sleep(1000);
+    }
+    for (let i = 0; i < 6; i++) { await page.clock.runFor(500); await sleep(200); }
+    if (setting === 'easy') await page.evaluate(async () => (await import('/src/game/difficulty.ts')).setDifficulty('easy'));
+    for (let tries = 0; tries < 3; tries++) {
+      await page.evaluate((id) => window.__play(id), toyId);
+      for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
+      if (await page.evaluate(() => !!window.__engine?.())) break;
+    }
+    const read = (fn, arg) => page.evaluate(fn, arg);
+    const stage = await read(() => window.__engine()?.currentStage.config.id);
+    console.log(orient.id, setting, stage);
+    if (stage !== toyId) throw new Error(`no toy ${toyId}`);
+    const step = async (ms) => { for (let t = 0; t < ms; t += 100) { await page.clock.runFor(Math.min(100, ms - t)); await sleep(15); } };
+    const h = {
+      page, read, step,
+      async stand(x, y, settle = 1200) {
+        await read(([x, y]) => { const e = window.__engine(); const p = e.player; Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.w5?.calm(); }, [x, y]);
+        await step(settle);
+      },
+      async key(k, ms) { await page.keyboard.down(k); await step(ms); await page.keyboard.up(k); },
+      async shot(name, state) {
+        const file = path.join(outDir, `${name}-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`);
+        await page.screenshot({ path: file });
+        shots++;
+        const p = await read(() => { const p = window.__engine().player; return { x: Math.round(p.x), y: Math.round(p.y), g: p.grounded }; });
+        console.log('shot', path.basename(file), JSON.stringify(p), state ? JSON.stringify(await state()) : '');
+      },
+    };
+    // (the stage's intro card has its few seconds first)
+    await step(5500);
+    await SCENES[toyName](h);
+    await ctx.close();
+  }
+} finally {
+  await browser.close();
+  try { process.kill(-vite.pid); } catch { /* */ }
+}
+console.log(`shots ${shots}`);
+console.log(errors.length ? `page errors: ${errors.join(' | ')}` : 'no page errors');
+process.exit(errors.length ? 1 : 0);

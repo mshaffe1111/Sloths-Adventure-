@@ -161,6 +161,10 @@ export interface GeneratedStage {
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */
   edgeExit?: import('./pieces/edgeExitPiece.ts').EdgeExit;
+  /** THE GLIDE-IN (direct/lay.ts DirectLayout.arrive, ENG-W5B): entered or restarted from its start, he arrives from the left, high, on
+   *  his leaf in a gentle gust lane, held gliding for him (from (x, y), drifting `vx` px/s) until his first touch or his landing near
+   *  `land` on the floor at `floor`; a respawn at a flag is a normal respawn (engine.ts startArrive) */
+  arrive?: { x: number; y: number; vx: number; land: number; floor: number };
   sprays?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** DOT SHOWS THE WAY OVER (pieces/showPiece.ts; direct/lay.ts Beat.shows): she flies to where he will land and back, once a visit */
   shows?: import('./pieces/showPiece.ts').ShowSpot[];

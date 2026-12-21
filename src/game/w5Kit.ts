@@ -193,6 +193,195 @@ export const stumpSpot = (s: FindStump): PatienceSpot => ({ kind: 'stump', ...(s
 /** where its petal comes down once out (its middle): at walking height over the stump's spot */
 export const stumpPetalAt = (s: FindStump): { x: number; y: number } => ({ x: s.x, y: s.y - STUMP.float });
 
+// ───────────────────────────── the polite tea trolley (5-1, 5-6; w5-plan piece 3) ─────────────────────────────
+//
+// A tea trolley rolls slowly to and fro along a stretch of bark, well under his walking speed. Its body is solid from the sides and its
+// top is hard wood (he may stand on it, and it carries him). It is POLITE: rolling toward him, it stops when it comes within reach of him
+// on its floor, folds its seat out on his side and waits; then it folds the seat and rolls away, HOME (a gap in the hedge at one end of
+// its stretch, the lead's ruling 12-21): parked there it is out of his lane (not solid, no seat, no cost) and it comes out again only when
+// he is not within reach of its mouth. So both ways past it work: hop it (or over its top), or wait on the bark till it goes home.
+// The offered seat is SOFT GROUND (SOFT above, unchanged): stop in it and he sits until he wiggles free; while he sits it stays. Never a
+// heart, never a strand: the level maker refuses a stretch it could strand him on (lay.ts trolleyFaults).
+
+/** a trolley's stretch: on the floor whose top is `y`; its body's left side never under x0, its right side never over x1; `home` the end
+ *  its hedge gap is at (-1 left, 1 right) */
+export interface Trolley {
+  x0: number;
+  x1: number;
+  y: number;
+  home: -1 | 1;
+  /** seconds it has already been parked at the start (default: TROLLEY.park less one, so it comes out a second in) */
+  start?: number;
+  /** the level's own name for it */
+  id?: string;
+  /** its body's platform and its seat's (laid by lay.ts; W5Play moves them) */
+  body?: number;
+  seatId?: number;
+}
+
+export const TROLLEY = {
+  /** its body as drawn (px; the art is 96x72 beside Pokey's 89): a block over WALL_H (50) is solid from the sides; over the lip's hoist
+   *  (FORGIVE.mantle 26) he is never hoisted onto it; under a plain hop's rise (JUMP_RISE ~108, STEP_UP.max 96) one hop lands on it */
+  w: 96,
+  h: 72,
+  /** how fast it rolls (px/s): under a fifth of his run (PHYS.maxRun 285), so he can always walk away from it */
+  speed: 55,
+  /** rolling toward him, it stops when the bark between his body and its side is this short (px): the seat (seatW) and room to stand */
+  reach: 120,
+  /** his body's half width for that gap (px; engine.ts's side-wall `half`) */
+  half: 19,
+  /** how high over its floor he may be and still be "on its floor" for its politeness (px): up to a double jump's rise over its top */
+  band: 260,
+  /** the offered seat: its width (px) and its top over the floor (px). Flush with the bark: a raised curb is never stood on (of two floors
+   *  under him, lift.ts pickFloor keeps the one laid first, the bark), and the soft rule reads him on it by where his feet are, as on a bed */
+  seatW: 52,
+  seatUp: 0,
+  /** the seat folding out, offered, folding away (s) */
+  out: 0.35,
+  wait: 3.0,
+  fold: 0.35,
+  /** the pause at the far end of its stretch before it turns (s) */
+  turn: 0.6,
+  /** parked at home at least this long (s) before it comes out again */
+  park: 4,
+  /** the shortest stretch (px): three bodies, so it rolls out, offers and goes home with room */
+  minStretch: 288,
+  /** bark (not soft, no gap) beyond each end of its stretch where he can wait (px): its reach and a body more */
+  bark: 180,
+  /** clear over its top along its stretch (px): Pokey (89) standing on it and a hand more, so it never carries him into anything */
+  headroom: 110,
+} as const;
+
+export type TrolleyPhase = 'home' | 'roll' | 'turn' | 'offer' | 'wait' | 'fold';
+
+export interface TrolleyState {
+  /** its body's left side */
+  x: number;
+  /** the way it rolls (or will roll) */
+  dir: -1 | 1;
+  phase: TrolleyPhase;
+  /** seconds in this phase */
+  t: number;
+  /** the side its seat is folded out on (0: folded away) */
+  seat: -1 | 0 | 1;
+}
+
+/** where its body's left side is when it is home */
+export const trolleyHomeX = (tr: Trolley): number => (tr.home < 0 ? tr.x0 : tr.x1 - TROLLEY.w);
+/** and at the far end of its stretch */
+export const trolleyFarX = (tr: Trolley): number => (tr.home < 0 ? tr.x1 - TROLLEY.w : tr.x0);
+
+export const newTrolley = (tr: Trolley): TrolleyState => ({ x: trolleyHomeX(tr), dir: (-tr.home) as -1 | 1, phase: 'home', t: tr.start ?? TROLLEY.park - 1, seat: 0 });
+
+export interface TrolleyInput {
+  /** his middle x and feet y */
+  mid: number;
+  feet: number;
+  /** standing on its top */
+  onTop: boolean;
+  /** on its offered seat, or held in it (the soft rule has him) */
+  onSeat: boolean;
+}
+
+export interface TrolleyStep {
+  s: TrolleyState;
+  /** how far its body moved this frame (px; a rider is carried this far) */
+  dx: number;
+  /** it began to roll this frame (out of home, or after a turn or an offer): its wooden knock */
+  rolled: boolean;
+  /** its seat began to fold out this frame: its little bell */
+  offered: boolean;
+}
+
+/** the bark between his body and its body on the side `side` (-1 its left, 1 its right); negative when they overlap that way */
+export function trolleyGap(x: number, mid: number, side: -1 | 1): number {
+  return side > 0 ? mid - TROLLEY.half - (x + TROLLEY.w) : x - (mid + TROLLEY.half);
+}
+
+/** is he near enough its floor for its politeness: between its floor and a double jump over its top */
+const inBand = (tr: Trolley, feet: number): boolean => feet <= tr.y + 12 && feet >= tr.y - TROLLEY.h - TROLLEY.band;
+
+/** he is within reach of its home's mouth (where its body stands when home): it never comes out onto him, or so close behind him that
+ *  he is boxed against it */
+export function mouthBusy(tr: Trolley, inp: Pick<TrolleyInput, 'mid' | 'feet'>): boolean {
+  const hx = trolleyHomeX(tr);
+  return inBand(tr, inp.feet) && trolleyGap(hx, inp.mid, 1) < TROLLEY.reach && trolleyGap(hx, inp.mid, -1) < TROLLEY.reach;
+}
+
+/** is its seat a floor now (folded far enough out to stand on) */
+export const seatOut = (s: TrolleyState): boolean =>
+  s.seat !== 0 && ((s.phase === 'offer' && s.t >= TROLLEY.out / 2) || s.phase === 'wait' || (s.phase === 'fold' && s.t < TROLLEY.fold / 2));
+
+/** how far out its seat is drawn (0 folded .. 1 out) */
+export const seatOpen = (s: TrolleyState): number =>
+  s.phase === 'offer' ? Math.min(1, s.t / TROLLEY.out) : s.phase === 'wait' ? 1 : s.phase === 'fold' ? Math.max(0, 1 - s.t / TROLLEY.fold) : 0;
+
+/** where its seat lies when out: [x0, x1] at height y */
+export function trolleySeat(tr: Trolley, s: TrolleyState): { x0: number; x1: number; y: number } {
+  const x0 = s.seat > 0 ? s.x + TROLLEY.w : s.x - TROLLEY.seatW;
+  return { x0, x1: x0 + TROLLEY.seatW, y: tr.y - TROLLEY.seatUp };
+}
+
+/** one frame of a trolley (pure) */
+export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt: number): TrolleyStep {
+  const s: TrolleyState = { ...s0, t: s0.t + dt };
+  let dx = 0, rolled = false, offered = false;
+  const T = TROLLEY;
+  const hx = trolleyHomeX(tr), fx = trolleyFarX(tr);
+  const near = inBand(tr, inp.feet);
+  // (rolling `dir`, he is in its way: ahead of it within reach on its floor (on its `dir` side), or over it in the air. Behind it, even
+  //  pressed against its back, he is not: it rolls on away from him)
+  const ahead = (x: number, dir: -1 | 1) => trolleyGap(x, inp.mid, dir) >= -2;
+  const over = (x: number) => trolleyGap(x, inp.mid, 1) < -2 && trolleyGap(x, inp.mid, -1) < -2 && inp.feet < tr.y - T.h - 2;
+  const inWay = (x: number, dir: -1 | 1) => near && !inp.onTop && ((ahead(x, dir) && trolleyGap(x, inp.mid, dir) < T.reach) || over(x));
+  const offer = (dir: -1 | 1) => {
+    // (over it, not beside it: it only holds still, seat folded, till he has come down)
+    if (!ahead(s.x, dir)) return;
+    Object.assign(s, { phase: 'offer', t: 0, seat: dir });
+    offered = true;
+  };
+  if (s.phase === 'home') {
+    if (s.t >= T.park && !mouthBusy(tr, inp)) {
+      Object.assign(s, { phase: 'roll', t: 0, dir: -tr.home });
+      rolled = true;
+    }
+  } else if (s.phase === 'turn') {
+    if (s.t >= T.turn) {
+      Object.assign(s, { phase: 'roll', t: 0, dir: -s.dir });
+      rolled = true;
+    }
+  } else if (s.phase === 'offer') {
+    if (s.t >= T.out) Object.assign(s, { phase: 'wait', t: 0 });
+  } else if (s.phase === 'wait') {
+    // (while he is on its seat, or held in it, it stays: it never rolls off with him or from under him)
+    if (inp.onSeat) s.t = Math.min(s.t, T.wait - dt);
+    if (s.t >= T.wait) Object.assign(s, { phase: 'fold', t: 0 });
+  } else if (s.phase === 'fold') {
+    if (inp.onSeat) Object.assign(s, { phase: 'wait', t: T.wait - dt });
+    else if (s.t >= T.fold) {
+      // (then away from him, the way it came: home)
+      Object.assign(s, { phase: 'roll', t: 0, dir: -s.seat, seat: 0 });
+      rolled = true;
+    }
+  } else if (s.phase === 'roll') {
+    if (!inp.onTop && inWay(s.x, s.dir)) offer(s.dir);
+    else {
+      const towardHome = s.dir === tr.home;
+      const end = towardHome ? hx : fx;
+      const nx = s.dir > 0 ? Math.min(end, s.x + T.speed * dt) : Math.max(end, s.x - T.speed * dt);
+      dx = nx - s.x;
+      s.x = nx;
+      if (s.x === end) {
+        // (home: in, out of his lane; never with him on its top, it waits at the mouth till he steps off. The far end: a pause, then back)
+        if (towardHome) {
+          if (!inp.onTop) Object.assign(s, { phase: 'home', t: 0 });
+        } else Object.assign(s, { phase: 'turn', t: 0 });
+      }
+    }
+  }
+  return { s, dx, rolled, offered };
+}
+
 /** how he wobbles as he pulls against the silk in the seat (W5Play.wobble): world px, how quick; how long after a wiggle */
 export const WOBBLE = { px: 5, rate: 38, hold: 0.3 } as const;
 
@@ -799,6 +988,8 @@ export interface W5Extras {
   rest?: RestBranch;
   /** stand-to-find: bare stumps with a sparkle, each hiding a petal (laid by data: lay.ts Beat.stumps) */
   stumps?: FindStump[];
+  /** the polite tea trolleys (laid by data: lay.ts Beat.trolleys) */
+  trolleys?: Trolley[];
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -827,6 +1018,8 @@ export const W5_TEACH = {
   sat: 'Wiggle! Left, right, left, right!',
   /** the first stump with a sparkle (the lead's words, 12-21) */
   stump: 'A sparkle on bare bark. Stand by it a moment.',
+  /** the first polite trolley (the lead's words, 12-21; w5Trolley.test.ts holds them verbatim) */
+  trolley: 'A polite trolley. Hop over it, or wait on the bark.',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',

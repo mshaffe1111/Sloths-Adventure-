@@ -10,6 +10,7 @@
  */
 import { knotMomentNames, withNets } from './netLay.ts';
 import { ROOT_SPEED } from '../rope.ts';
+import { GLIDE } from '../glide.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Anchor, ItemVariant, KitExtras, RoomSpec } from '../puzzleKit.ts';
 import type { StageHint } from '../protoStage.ts';
@@ -47,7 +48,7 @@ import type { Gate } from '../pieces/gatePiece.ts';
 import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
-import { STUMP, stumpPetalAt, type FindStump } from '../w5Kit.ts';
+import { STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Trolley } from '../w5Kit.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
@@ -296,6 +297,10 @@ export interface Beat {
   /** STAND-TO-FIND (World 5, ENG-W5A; w5Kit.ts FindStump, w5Play.ts): a bare stump with a sparkle on a floor at x; stand still against it
    *  about a second and its hidden petal pops out. Bark only: never laid over soft ground (stumpFaults). A secret, never the way on */
   stumps?: Array<Spot & { id?: string }>;
+  /** THE POLITE TEA TROLLEY (World 5, ENG-W5B; w5Kit.ts Trolley/stepTrolley, w5Play.ts): it rolls to and fro on the floor at `floor`, its
+   *  body between x0 and x1, and goes HOME into a hedge gap at one end (`home`; default: the end away from the spawn). Checked by
+   *  trolleyFaults: bark under it all and beyond each end, long enough, clear over its top, no flag in its way, home away from the spawn */
+  trolleys?: Array<{ x0: number; x1: number; floor: number; home?: 'left' | 'right'; start?: number; id?: string }>;
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -535,7 +540,41 @@ export const FERN_DOOR = { gap: 64, room: KIT.doorH + 24, wall: 40, clear: 16 } 
  *  its thing, laid at the fern, sat inside the gate (pickups.test.ts: no pickup is ever inside a solid; ENG-36R, the lead's ruling 12-10).
  *  The thing is placed clear of it, still in the fern's leaves, where he crouches against the closed rock and finds it) */
 
+/** THE GLIDE-IN (World 5's arrival, ENG-W5B; the stage's `arrive`, engine.ts startArrive): he enters at `x`, `up` over the spawn's floor,
+ *  on his leaf, falling at the leaf's own speed (glide.ts GLIDE.fallSpeed) and drifting right at World 4's gust lane's force (GUST.force),
+ *  so he comes down `land` in from the left. The floor under it all is one bare bark floor with nothing laid near (arriveFaults) */
+export const ARRIVE = { x: 40, up: 320, clear: 900 } as const;
+/** where the glide-in sets him down (its middle x): from ARRIVE.x, drifting GUST.force while falling ARRIVE.up at GLIDE.fallSpeed */
+export const arriveLand = (): number => Math.round(ARRIVE.x + (GUST.force * ARRIVE.up) / GLIDE.fallSpeed);
+
+/**
+ * The glide-in's faults (none: it may be laid). One floor of bare bark (solid, not soft, not crumbling, no gap) at the spawn's height runs
+ * from the world's left edge to ARRIVE.clear past the landing; nothing else stands over it there (no other platform, enemy, hazard zone,
+ * pickup to chase, soft, trolley or stump: nothing can hurt or pull on that screen) and the spawn is on it; and there is room overhead for
+ * the glide (the world's top is above where he starts)
+ */
+export function arriveFaults(st: Pick<GeneratedStage, 'platforms' | 'enemies' | 'zones' | 'spawnX' | 'spawnY'> & { proto?: { w5?: { trolleys?: unknown[]; stumps?: Array<{ x: number }> } } }, start: { x: number; y: number }, land: number): string[] {
+  const out: string[] = [];
+  const x1 = land + ARRIVE.clear;
+  const y = st.spawnY;
+  const floor = st.platforms.find((q) => Math.abs(q.y - y) < 1 && q.x <= 0 && q.x + q.width >= x1);
+  if (!floor) out.push(`the glide-in: no one floor at ${y} from the left edge to ${x1} (its landing and ${ARRIVE.clear} px past it)`);
+  else if (floor.soft || floor.type !== 'solid' || floor.broken) out.push('the glide-in: its floor is not bare bark (soft, crumbling or moving)');
+  const over = st.platforms.find((q) => q !== floor && q.x < x1 && q.x + q.width > 0 && q.y < y + 1 && !q.broken);
+  if (over) out.push(`the glide-in: something stands on its screen (the platform at ${over.x},${over.y})`);
+  const foe = st.enemies.find((e) => e.x < x1 + 200);
+  if (foe) out.push(`the glide-in: a creature on its screen (at ${Math.round(foe.x)})`);
+  const zone = (st.zones ?? []).find((z) => z.x0 < x1);
+  if (zone) out.push(`the glide-in: a ${zone.kind} zone on its screen`);
+  if (st.proto?.w5?.stumps?.some((s) => s.x < x1)) out.push('the glide-in: a stump on its screen');
+  if (st.spawnX > x1 || st.spawnX < 0) out.push(`the glide-in: the spawn (${st.spawnX}) is not on its floor`);
+  if (start.y < 60) out.push(`the glide-in: no room overhead (he would start at ${start.y})`);
+  return out;
+}
+
 export interface DirectLayout {
+  /** THE GLIDE-IN: the stage opens with him gliding in on the wind (ARRIVE, arriveFaults; engine.ts startArrive) */
+  arrive?: 'glide';
   /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
    *  world's top or bottom, so the height sets where a floor can sit on an upright screen (it frames his feet about 71% down) */
   width: number; height: number; spawn: Spot; exit: Spot;
@@ -607,6 +646,44 @@ export function stumpFaults(stumps: readonly FindStump[], platforms: readonly Pl
 }
 
 /** a TOY's own World 4 extras (DirectLevel.w4) merged over what its rows laid: a fresh stage, the laid one untouched */
+/**
+ * The polite trolleys' faults (none: they may be laid; ENG-W5B, the lead's ruling 12-21): never a heart and never a strand. Each one's
+ * stretch is at least TROLLEY.minStretch long; a non-soft floor at its height runs under the whole stretch and TROLLEY.bark beyond each
+ * end (bark to wait on, and no gap or soft it can carry him to); nothing stands within TROLLEY.headroom over its top along the stretch
+ * and its seat's reach (it never squeezes him, riding or beside it); no flag inside it (a respawn there could be inside its body); its
+ * home (the hedge gap it parks in, out of his lane) is the end away from the spawn, inside the world, with the whole body on the floor;
+ * and two trolleys on one floor never share a stretch
+ */
+export function trolleyFaults(trolleys: readonly Trolley[], platforms: readonly Platform[], L: { spawn: { x: number }; width: number }, flags: ReadonlyArray<{ x: number; y: number }>): string[] {
+  const out: string[] = [];
+  const T = TROLLEY;
+  const own = new Set(trolleys.flatMap((t) => [t.body, t.seatId]));
+  for (const [i, t] of trolleys.entries()) {
+    const at = `the trolley at ${t.x0}..${t.x1}`;
+    if (t.x1 - t.x0 < T.minStretch) out.push(`${at}: its stretch is ${t.x1 - t.x0} px, shorter than ${T.minStretch} (it needs room to come out, offer and go home)`);
+    const under = platforms.filter((q) => !own.has(q.id) && !q.broken && q.type === 'solid' && Math.abs(q.y - t.y) < 1);
+    const covers = (a: number, b: number) => {
+      let x = a;
+      for (const q of [...under].sort((p, r) => p.x - r.x)) if (q.x <= x + 0.5 && q.x + q.width > x) x = q.x + q.width;
+      return x >= b - 0.5;
+    };
+    if (!covers(t.x0, t.x1)) out.push(`${at}: its stretch is over a gap (no floor at ${t.y} under all of it)`);
+    else if (!covers(t.x0 - T.bark, t.x0) || !covers(t.x1, t.x1 + T.bark)) out.push(`${at}: no bark to wait on at an end (a floor at ${t.y} must run ${T.bark} px beyond each end)`);
+    if (under.some((q) => q.soft && q.x < t.x1 + T.bark && q.x + q.width > t.x0 - T.bark)) out.push(`${at}: its stretch (or the bark at its ends) is on soft ground`);
+    const top = t.y - T.h;
+    const over = platforms.find((q) => !own.has(q.id) && !q.broken && q.x < t.x1 + T.seatW && q.x + q.width > t.x0 - T.seatW && q.y < t.y - 1 && q.y + q.height > top - T.headroom);
+    if (over) out.push(`${at}: something stands within ${T.headroom} px over its top (the platform at ${over.x},${over.y}): it could squeeze him`);
+    const flag = flags.find((f) => f.x > t.x0 - T.reach && f.x < t.x1 + T.reach && Math.abs(f.y - t.y) < 4);
+    if (flag) out.push(`${at}: a flag stands in its way (${flag.x}): a respawn there could be inside it`);
+    const near = L.spawn.x < t.x0 ? 1 : L.spawn.x > t.x1 ? -1 : 0;
+    if (near !== 0 && t.home !== near) out.push(`${at}: its home is on the spawn's side: waiting for it would never let him past`);
+    const hx = trolleyHomeX(t);
+    if (hx < 0 || hx + T.w > L.width) out.push(`${at}: its home is outside the world`);
+    for (const u of trolleys.slice(i + 1)) if (Math.abs(u.y - t.y) < 1 && u.x0 < t.x1 + T.seatW && u.x1 > t.x0 - T.seatW) out.push(`${at}: it shares its stretch with the trolley at ${u.x0}..${u.x1}`);
+  }
+  return out;
+}
+
 export function withW4Extras(st: GeneratedStage, extras: Partial<import('../w4Play.ts').W4Extras>): GeneratedStage {
   const proto = (st as GeneratedStage & { proto?: { w4?: object } }).proto;
   return { ...st, proto: { ...(proto ?? {}), w4: { ...(proto?.w4 ?? {}), ...extras } } } as GeneratedStage;
@@ -653,7 +730,13 @@ export function withRooms(st: GeneratedStage, make: (platforms: readonly Platfor
 /** the engine's stage for a layout: every row turned into the engine's own record, where the file put it. `setting`: the setting the
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
-  return withNets(layRows(config, L, setting), L.beats);
+  const st = withNets(layRows(config, L, setting), L.beats);
+  if (L.arrive !== 'glide') return st;
+  // (the glide-in: from the left edge, high, to its landing on the spawn's floor; nothing near, arriveFaults)
+  const start = { x: ARRIVE.x, y: L.spawn.floor - ARRIVE.up }, land = arriveLand();
+  const bad = arriveFaults(st as Parameters<typeof arriveFaults>[0], start, land);
+  if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+  return { ...st, arrive: { ...start, vx: GUST.force, land, floor: L.spawn.floor } };
 }
 
 function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
@@ -703,6 +786,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const stumps: FindStump[] = [];
+  const trolleys: Trolley[] = [];
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
@@ -901,6 +985,15 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
+    for (const r of b.trolleys ?? []) {
+      const tr: Trolley = { x0: r.x0, x1: r.x1, y: r.floor, home: r.home ? (r.home === 'left' ? -1 : 1) : L.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}) };
+      const hx = trolleyHomeX(tr);
+      tr.body = pid++;
+      platforms.push({ id: tr.body, x: hx, y: r.floor - TROLLEY.h, width: TROLLEY.w, height: TROLLEY.h, type: 'solid', style: 'log', art: 'kit' } as Platform);
+      tr.seatId = pid++;
+      platforms.push({ id: tr.seatId, x: hx - TROLLEY.seatW, y: r.floor - TROLLEY.seatUp, width: TROLLEY.seatW, height: TROLLEY.seatUp + 12, type: 'solid', style: 'log', art: 'kit', soft: true, broken: true } as Platform);
+      trolleys.push(tr);
+    }
     for (const s of b.stumps ?? []) {
       const at = stumpPetalAt({ x: s.x, y: s.floor, petalId: 0 });
       const petalId = cid;
@@ -1166,8 +1259,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const updrafts = sprays.map((u) => ({ x0: u.x0, x1: u.x1, top: u.top, bottom: u.bottom }));
   const faultsS = stumpFaults(stumps, platforms);
   if (faultsS.length) throw new Error(`direct level ${config.id}: stumps: ${faultsS.join('; ')}`);
+  const faultsT = trolleyFaults(trolleys, platforms, L, checkpoints);
+  if (faultsT.length) throw new Error(`direct level ${config.id}: trolleys: ${faultsT.join('; ')}`);
   const proto = {
-    ...(stumps.length ? { w5: { stumps } } : {}),
+    ...(stumps.length || trolleys.length ? { w5: { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}) } } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),

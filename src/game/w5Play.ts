@@ -14,7 +14,8 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { cocoonStop, onRest, STUMP, stumpPetalAt, stumpSpot, type SwayBloom } from './w5Kit.ts';
+import { cocoonStop, newTrolley, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { WALL_H } from './physics.ts';
 import { full, isStill, newPatience, onSpot, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
 import { W5_POUCH } from './w5Lines.ts';
@@ -57,13 +58,19 @@ export interface W5Host {
   passTip?(text: string): void;
   /** a floating word in the world (`life` seconds: the engine's pop-up time when not given) */
   float(text: string, x: number, y: number, color: string, life?: number): void;
-  sfx(kind: 'hum' | 'wrap' | 'cake' | 'puff' | 'tray' | 'free' | 'crack' | 'sink' | 'wiggle' | 'pop'): void;
+  sfx(kind: 'hum' | 'wrap' | 'cake' | 'puff' | 'tray' | 'free' | 'crack' | 'sink' | 'wiggle' | 'pop' | 'roll' | 'ring'): void;
   /** a creature freed from a cocoon (a rescue stage counts it) */
   rescue?(): void;
   /** a cake was eaten (World 5's cake record) */
   ate?(): void;
 }
 
+/** a trolley's stand-in art drawn this wide (its painted table is 226x202: 81 wide stands 72 tall, the trolley's height) */
+const TROLLEY_ART_W = 81;
+/** home, it stands back in the hedge gap: drawn this far up the bank, behind the ferns */
+const TROLLEY_HOME_UP = 8;
+/** the ferns in front of a trolley's home (off its middle, toward the world's end its home is at; and wide) */
+const TROLLEY_FERNS = [{ dx: -34, w: 150 }, { dx: 30, w: 170 }] as const;
 /** how far ahead (px) a piece is "coming into view" for its first-time line */
 const SEE = 560;
 /** his feet this far over an orchid's ledge (or on it) are in its cup: his body is down among its petals (W5Play.inCup) */
@@ -103,6 +110,9 @@ export class W5Play {
   private stumpSt: PatienceState[];
   private stumpOutAt: number[];
   private readonly stumpOf = new Map<number, number>();
+  /** the polite trolleys (w5Kit.ts stepTrolley): each one's state, its body and seat platforms */
+  private trolleySt: TrolleyState[] = [];
+  private trolleyPl: Array<{ body?: Platform; seat?: Platform }> = [];
   /** he has moved since the stage started (or since a respawn): standing on soft at the start, reading Dot's first line, never sits him */
   private moved = false;
   /** seconds of sleepiness left (a cake, the steam, the Butler's tray), and how long this spell of it was (the moon's ring) */
@@ -193,6 +203,26 @@ export class W5Play {
     this.stumpOutAt = this.stumpSpots.map(() => -1);
     (w5.stumps ?? []).forEach((s, i) => this.stumpOf.set(s.petalId, i));
     this.platformsRef = platforms;
+    this.trolleySt = (w5.trolleys ?? []).map(newTrolley);
+    this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
+    this.placeTrolleys();
+  }
+
+  /** each trolley's body and seat platforms where its state has them (home: not solid, out of his lane; the seat a floor only when out) */
+  private placeTrolleys() {
+    (this.w5.trolleys ?? []).forEach((tr, i) => {
+      const st = this.trolleySt[i], pl = this.trolleyPl[i];
+      if (pl.body) Object.assign(pl.body, { x: st.x, broken: st.phase === 'home' });
+      if (pl.seat) {
+        const sp = trolleySeat(tr, st.seat ? st : { ...st, seat: 1 });
+        Object.assign(pl.seat, { x: sp.x0, broken: !seatOut(st) });
+      }
+    });
+  }
+
+  /** the trolleys, for the bots' TROLLEY_SKILL and the tests: each one's row and state */
+  get trolleyView(): ReadonlyArray<{ tr: Trolley; st: Readonly<TrolleyState> }> {
+    return (this.w5.trolleys ?? []).map((tr, i) => ({ tr, st: this.trolleySt[i] }));
   }
 
   /** everything about him back to fresh (a respawn, or the test harness placing him somewhere new) */
@@ -320,6 +350,24 @@ export class W5Play {
       break;
     }
 
+    // THE POLITE TROLLEYS (w5Kit.ts stepTrolley): rolling to and fro; toward him it stops within reach and offers its seat (soft ground,
+    // the rule below), then goes home; on its top it carries him. Its body and seat platforms follow its state (placeTrolleys)
+    (w5.trolleys ?? []).forEach((tr, i) => {
+      const st = this.trolleySt[i];
+      const mid = heroMid(p), feet = heroFeet(p);
+      const onTop = p.grounded && !p.climbing && st.phase !== 'home' && Math.abs(feet - (tr.y - TROLLEY.h)) <= 2 && mid > st.x - 12 && mid < st.x + TROLLEY.w + 12;
+      const sp = trolleySeat(tr, st);
+      const onSeat = (seatOut(st) && p.grounded && mid >= sp.x0 - 6 && mid <= sp.x1 + 6 && Math.abs(feet - sp.y) <= 3) || (this.soft.phase !== 'free' && !!this.seat && this.seat.span.y === sp.y && this.seat.span.x0 === sp.x0);
+      const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat }, dt);
+      this.trolleySt[i] = r.s;
+      if (onTop && r.dx) p.x += r.dx;
+      const seen = Math.abs(r.s.x - p.x) < 700;
+      if (r.rolled && seen) h.sfx('roll');
+      if (r.offered && seen) h.sfx('ring');
+      if (r.s.phase !== 'home' && ahead(r.s.x + TROLLEY.w / 2, tr.y)) h.tip(said(W5_TEACH.trolley), W5_TEACH.trolley, 4);
+    });
+    this.placeTrolleys();
+
     // SOFT GROUND (the world's rule, w5Kit.ts SOFT): soft droops his eyes; stopped on it, he sits, held in silk until he wiggles free
     if (h.steer !== 0 || !p.grounded) this.moved = true;
     const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), ...chairSeats];
@@ -333,7 +381,9 @@ export class W5Play {
     if (span && r.s.droop >= 0.3) h.tip(said(W5_TEACH.soft), W5_TEACH.soft, 3.6);
     if (r.sat && span) {
       // (the way he came: from behind him as he faces; the pop sets him down past the soft's end on that side, on its floor there)
-      const back: -1 | 1 = p.facing > 0 ? -1 : 1;
+      let back: -1 | 1 = p.facing > 0 ? -1 : 1;
+      // (never set down inside a solid body: a trolley's seat has its body on one side, so a pop that way goes the other way)
+      if (this.insideSolid(popLanding(span, back), span.y)) back = -back as -1 | 1;
       const lx = popLanding(span, back);
       this.seat = { x: p.x, y: p.y, span, back, land: { x: lx, y: this.floorAt(lx, span.y) } };
       h.sfx('sink');
@@ -537,6 +587,23 @@ export class W5Play {
     return { cakesAvoided: this.traysKnocked + uneaten, orchidPetals, silkShed: this.silkShed };
   }
 
+  /** a polite trolley. STAND-INS (OWED until w5-props2.webp lands): its body is the painted set table with a napkin (teaTableNapkin), its
+   *  seat the painted lace ledge (doilyLong) folding out of its side; home, it stands back in the hedge gap, a little up the bank */
+  private drawTrolley(ctx: CanvasRenderingContext2D, tr: Trolley, st: TrolleyState, t: number) {
+    const home = st.phase === 'home';
+    const cx = st.x + TROLLEY.w / 2, b = tr.y - (home ? TROLLEY_HOME_UP : 0);
+    // (a small rock as it rolls: its wheels on the bark)
+    const rock = st.phase === 'roll' ? Math.sin(t * 9 + st.x * 0.05) * 0.012 : 0;
+    drawW5(ctx, 'teaTableNapkin', cx, b + 2, TROLLEY_ART_W, { rot: rock, flip: st.dir < 0 });
+    const u = seatOpen(st);
+    if (u > 0 && st.seat) {
+      const sp = trolleySeat(tr, st);
+      const w = TROLLEY.seatW * (0.35 + 0.65 * u) + 4;
+      const x = st.seat > 0 ? st.x + TROLLEY.w + w / 2 - 6 : st.x - w / 2 + 6;
+      drawW5(ctx, 'doilyLong', x, sp.y + TROLLEY.seatUp, w);
+    }
+  }
+
   /** a find stump (the painted bare stump), its sparkle while its petal is still in it, and the petal popping out of it */
   private drawStump(ctx: CanvasRenderingContext2D, s: { x: number; y: number }, i: number, t: number) {
     drawW5(ctx, 'fernStump', s.x, s.y + 4, STUMP.w);
@@ -560,6 +627,12 @@ export class W5Play {
   }
 
   /** the top of the floor under x nearest to y (a platform's top within a storey of it), or null: none there */
+  /** a body standing at x on the floor under a seat at y: inside a trolley's body, where a pop must never set him down (its seat has
+   *  the body on one side) */
+  private insideSolid(x: number, y: number): boolean {
+    return this.trolleyPl.some(({ body: q }) => !!q && !q.broken && q.height >= WALL_H && x > q.x - TROLLEY.half && x < q.x + q.width + TROLLEY.half && q.y < y - 2 && q.y + q.height >= y - 1);
+  }
+
   private floorAt(x: number, y: number): number | null {
     let best: number | null = null;
     for (const q of this.platformsRef) {
@@ -586,6 +659,13 @@ export class W5Play {
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
+    });
+    (w5.trolleys ?? []).forEach((tr, i) => {
+      if (vis(this.trolleySt[i].x, 200)) this.drawTrolley(ctx, tr, this.trolleySt[i], t);
+      // (its home, a gap in the hedge: the painted ferns stand in front of its mouth (behind Pokey, who walks past in front of them), so
+      //  the trolley parked there is half seen behind them. STAND-IN for a painted hedge mouth, OWED)
+      const hx = trolleyHomeX(tr) + TROLLEY.w / 2;
+      if (vis(hx, 200)) for (const k of TROLLEY_FERNS) drawFern(ctx, hx + k.dx * tr.home, tr.y + 4, k.w, t);
     });
     (w5.carvings ?? []).forEach((c, i) => {
       if (vis(c.x, 200)) drawCarving(ctx, c, i * 13 + 5);

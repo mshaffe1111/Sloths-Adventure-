@@ -379,6 +379,16 @@ export const STILL_SKILL = { wait: true };
  */
 export const SOFT_SKILL = { keepMoving: true, wiggle: true };
 /**
+ * TROLLEY_SKILL (ENG-W5B; World 5's polite tea trolley, w5Kit.ts stepTrolley, run by w5Play.ts; trolleyRow.test.ts plants it off -> RED),
+ * any stage's by its data. Every bot already hops a trolley as it hops any block on its way (onto its top, or over). `wait`: on an even
+ * seed a bot takes the other way past instead: a trolley out of its home between him and the exit, near on his floor, he stands still on
+ * the bark (short of its reach and its seat) until it has gone home, then walks on past its mouth. (Its seat is soft: SOFT_SKILL keeps him
+ * moving on it and wiggles him free if he sits.)
+ */
+export const TROLLEY_SKILL = { wait: true };
+/** how far short of a trolley's side a waiting bot stands (px): past its reach and its seat, with a step to spare */
+const TROLLEY_WAIT = 200;
+/**
  * KEEP_SKILL (ENG-48A; 4-8's gatekeeper lookout, capuchin.ts, direct/cliffKeep.ts), any stage's by its data, once Dot has said it:
  *   fruit  a gatekeeper lookout ahead on his floor, not eating (told to knock some fruit down): to its fruit tree, stood beside it outside
  *          the lookout's watch, facing it; his hesitation, punches till the fruit falls; still till it has gone to eat; then on, up its stair.
@@ -8497,9 +8507,26 @@ export class FirstTimerRun {
     return this.softWig.dir > 0 ? { right: true } : { left: true };
   }
 
+  /** TROLLEY_SKILL.wait: on an even seed, a trolley out of its home between him and the exit, near on his floor: no thumb till it is home */
+  private trolleyPad(): Pad | null {
+    if (!TROLLEY_SKILL.wait || this.seed % 2 !== 0) return null;
+    const tv = (this.e.w5 as { trolleyView?: ReadonlyArray<{ tr: { y: number; home: -1 | 1 }; st: { x: number; phase: string } }> } | null | undefined)?.trolleyView;
+    const p = this.sim.p;
+    if (!tv?.length || !p.grounded || p.climbing) return null;
+    const way = Math.sign(((this.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
+    for (const { tr, st } of tv) {
+      if (st.phase === 'home' || Math.abs(p.y - tr.y) > 3) continue;
+      // (the bark between him and its near side, the way he is going: 96 its body, 19 his half)
+      const gap = way > 0 ? st.x - (p.x + 19) : p.x - 19 - (st.x + 96);
+      if (gap >= -2 && gap <= TROLLEY_WAIT) return {};
+    }
+    return null;
+  }
   private pad(): Pad {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
+    const wait = this.trolleyPad();
+    if (wait) return this.thumbOn(wait);
     const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return this.thumbOn({});
