@@ -154,7 +154,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     beats.push({
       name: '3 long slopes', x0: c.x, x1: m.lipA.x,
       moss: [r],
-      petals: [...along(r, c.x + 200, c.x + 600, 2), ...along(r, c.x + 1400, c.x + 1800, 2), ...along(r, c.x + 2600, c.x + 3000, 2)],
+      // (one more on the straight down to lip A: no stretch longer than 2 screens without a petal, petals.test; DIRECT-47C)
+      petals: [...along(r, c.x + 200, c.x + 600, 2), ...along(r, c.x + 1400, c.x + 1800, 2), ...along(r, c.x + 2600, c.x + 3000, 2), ...along(r, c.x + 4060, c.x + 4060, 1)],
     });
   }
 
@@ -210,7 +211,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       moss: [r0, r],
       floors: [ground(e.x, c2.x, e.y), shelf(m.high[0], m.high[1], m.high[2])],
       says: [{ x: m.roadsSay.x, text: LINES_47.roads, teach: true, band: [e.y - 100, e.y + 100] }],
-      petals: [...along(r0, c.x + 150, c.x + 450, 2), { x: m.high[0] + 100, floor: m.high[2], n: 3, apart: 170 }],
+      // (one on the slope off the calm flat, before the fork reads as a choice: DIRECT-47C)
+      petals: [...along(r0, c.x + 150, c.x + 450, 2), ...along(r, c2.x + 250, c2.x + 250, 1), { x: m.high[0] + 100, floor: m.high[2], n: 3, apart: 170 }],
       flags: [fl], hearts: hearts([fl]),
     });
     c = last(r);
@@ -247,7 +249,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       moss: [r],
       floors: [shelf(m.high2[0], m.high2[1], m.high2[2]), ground(e.x, e.x + 500, e.y)],
       says: [{ x: m.rockSay.x, text: LINES_47.rock, teach: true, band: [e.y - 100, e.y + 100] }],
-      petals: [{ x: m.high2[0] + 100, floor: m.high2[2], n: 3, apart: 170 }],
+      // (one on the first slope, 550 past the panel: DIRECT-47C)
+      petals: [...along(r, c.x + 250, c.x + 250, 1), { x: m.high2[0] + 100, floor: m.high2[2], n: 3, apart: 170 }],
       flags: [fl], hearts: hearts([fl]),
     });
     c = pt(e.x + 500, e.y);
@@ -286,7 +289,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       floors: [ground(m.rocksFlat[0], m.rocksFlat[1], m.rocksFlat[2]), ground(e.x, c2.x, e.y), ground(m.basin[0], m.basin[1], m.basin[2]), ground(m.highLedge[0], m.highLedge[1], m.highLedge[2])],
       cascades: [{ x0: c2.x + 1180, x1: m.basin[1], top: 0, floor: m.basin[2] }],
       sprays: [{ x0: c2.x + 1240, x1: m.basin[1], top: m.highLedge[2] - 140, floor: m.basin[2] }],
-      petals: [...along(ra, c.x + 400, c.x + 900, 2), ...along(r, m.rocksFlat[1] + 300, m.rocksFlat[1] + 700, 2), ...along(rs, c2.x + 300, c2.x + 700, 2)],
+      // (one on the calm flat between the halfway and the warm line, one on the high ledge the spray lifts him to: DIRECT-47C)
+      petals: [...along(ra, c.x + 400, c.x + 900, 2), ...along(r, m.rocksFlat[1] + 300, m.rocksFlat[1] + 700, 2), { x: c2.x - 500, floor: e.y, n: 1 }, ...along(rs, c2.x + 300, c2.x + 700, 2), { x: m.highLedge[0] + 400, floor: m.highLedge[2], n: 1 }],
       flags: [flA, fl, flH], hearts: hearts([flA, fl, flH]),
     });
     c = pt(m.highLedge[1], m.highLedge[2]);
@@ -329,7 +333,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       floors: [ground(m.chainBasin[0], m.chainBasin[1], m.chainBasin[2]), ground(m.chainLedge[0], m.chainLedge[1], m.chainLedge[2])],
       cascades: [{ x0: m.chainSpray[0] - 40, x1: m.chainSpray[1] + 40, top: 0, floor: m.chainBasin[2] }],
       sprays: [{ x0: m.chainSpray[0], x1: m.chainSpray[1], top: m.chainLedge[2] - 140, floor: m.chainBasin[2] }],
-      petals: [...along(r, c.x + 200, c.x + 500, 2)],
+      // (one on the ledge the second glide lands on: DIRECT-47C)
+      petals: [...along(r, c.x + 200, c.x + 500, 2), { x: m.chainLedge[0] + 150, floor: m.chainLedge[2], n: 1 }],
       flags: [fl], hearts: hearts([fl]),
     });
     c = pt(m.chainLedge[1], m.chainLedge[2]);
@@ -372,7 +377,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       moss: [r, rp],
       floors: [ground(m.pipeStep[0], m.pipeStep[1], m.pipeStep[2]), ground(m.pipeFlat[0], m.pipeFlat[1], m.pipeFlat[2]), shelf(m.high3[0], m.high3[1], m.high3[2])],
       cascades: [{ x0: c.x + 2500, x1: c.x + 3000, top: 0, floor: c.y + 1300 }],
-      petals: [...along(r, c.x + 300, c.x + 700, 2), ...along(r, c.x + 1500, c.x + 1900, 2), ...along(r, c.x + 2550, c.x + 3000, 2), { x: m.high3[0] + 100, floor: m.high3[2], n: 3, apart: 170 }],
+      petals: [...along(r, c.x + 300, c.x + 700, 2), ...along(r, c.x + 1500, c.x + 1900, 2), ...along(r, c.x + 2550, c.x + 3000, 2), { x: m.high3[0] + 100, floor: m.high3[2], n: 3, apart: 170 }, { x: m.pipeFlat[0] + 450, floor: m.pipeFlat[2], n: 1 }],
       flags: [fl], hearts: hearts([fl]),
     });
     c = pt(m.pipeFlat[1], m.pipeFlat[2]);
@@ -397,7 +402,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       slideRocks: m.rocks3.map((x) => ({ x })),
       floors: [ground(m.rocks3Flat[0], m.rocks3Flat[1], m.rocks3Flat[2]), ground(m.catchE[0], m.catchE[1], m.catchE[2]), ground(m.climbTop2[0], m.climbTop2[1], m.climbTop2[2])],
       climbs: [{ x: m.climbTop2[0] - 24, top: m.climbTop2[2], bottom: m.catchE[2] }],
-      petals: [...along(ra, c.x + 400, c.x + 900, 2), ...along(r, m.rocks3Flat[1] + 300, m.rocks3Flat[1] + 700, 2)],
+      // (one on catch E, on the walk from the landing to the climb: DIRECT-47C)
+      petals: [...along(ra, c.x + 400, c.x + 900, 2), ...along(r, m.rocks3Flat[1] + 300, m.rocks3Flat[1] + 700, 2), { x: m.catchE[0] + 400, floor: m.catchE[2], n: 1 }],
       flags: [flA, fl, flT], hearts: hearts([flA, fl, flT]),
     });
     c = pt(m.climbTop2[1], m.climbTop2[2]);
@@ -421,7 +427,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       climbs: [{ x: m.last[0] - 24, top: m.last[2], bottom: m.catchF[2] }],
       edgeExit: { x: m.edge, floor: m.last[2], dir: 1, drop: 700 },
       mist: { x0: m.edge, x1: m.width, top: m.last[2] + 700 - 120 },
-      petals: along(r, c.x + 300, c.x + 800, 2),
+      // (one on catch F, on the walk from the landing to the last climb: DIRECT-47C)
+      petals: [...along(r, c.x + 300, c.x + 800, 2), { x: m.catchF[0] + 400, floor: m.catchF[2], n: 1 }],
       flags: [flC, fl], hearts: hearts([flC, fl]),
     });
   }
