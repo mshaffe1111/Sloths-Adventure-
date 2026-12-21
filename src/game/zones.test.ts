@@ -89,6 +89,23 @@ const DIRECT_PIECE_ROWS: Readonly<Record<string, string>> = { sprays: 'wind' };
 /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
 const builtPieces = (s: object, kind?: string): number =>
   Object.entries(DIRECT_PIECE_ROWS).reduce((n, [row, k]) => n + (kind === undefined || k === kind ? ((s as Record<string, unknown[] | undefined>)[row]?.length ?? 0) : 0), 0);
+/** a hand-made level's zones and pieces, every kind, as BUILT and REACHABLE: each kept only where a platform the
+ *  level check reaches (validateStage's reachableIds) lies across its span between its top and its foot, or, for one laid over a gap
+ *  (4-4's gusts), where the nearest reachable platforms on both sides of it stand inside that band (he crosses it in the air); 20 px
+ *  either way */
+function handLaid(s: ReturnType<typeof generateStage>): Array<{ kind: string; x0: number; x1: number }> {
+  const reach = new Set(validateStage(s).reachableIds);
+  const plats = s.platforms.filter((p) => reach.has(p.id));
+  type Span = { x0: number; x1: number; top: number; bottom: number };
+  const inBand = (q: Span, p: { y: number } | undefined) => !!p && p.y >= q.top - 20 && p.y <= q.bottom + 20;
+  const on = (q: Span) => plats.some((p) => p.x < q.x1 && p.x + p.width > q.x0 && inBand(q, p)) || (
+    inBand(q, plats.filter((p) => p.x + p.width <= q.x0 + 1).sort((a, b) => b.x + b.width - (a.x + a.width))[0]) &&
+    inBand(q, plats.filter((p) => p.x >= q.x1 - 1).sort((a, b) => a.x - b.x)[0]));
+  const zones = (s.zones ?? []).filter((z) => on(z)).map((z) => ({ kind: z.kind, x0: z.x0, x1: z.x1 }));
+  const pieces = Object.entries(DIRECT_PIECE_ROWS).flatMap(([row, kind]) =>
+    ((s as unknown as Record<string, Span[] | undefined>)[row] ?? []).filter(on).map((q) => ({ kind, x0: q.x0, x1: q.x1 })));
+  return [...zones, ...pieces];
+}
 
 test("the direct levels' zone rows are every zone lay.ts lays, by row", () => {
   const src = readFileSync(new URL('./direct/lay.ts', import.meta.url), 'utf8');
@@ -109,6 +126,11 @@ test("the direct levels' zone rows are every zone lay.ts lays, by row", () => {
 
 /** each world's own kind of zone (the old generator lays this one kind a world) */
 const WORLD_KIND: Record<number, string> = { 3: 'spore', 4: 'wind', 5: 'web', 6: 'tide', 7: 'crumble', 8: 'dark', 9: 'geyser', 10: 'bolt' };
+/** the kinds that count as a world's own thing for a HAND-MADE level (the lead's ruling B, 12-21): World 3's grotto is the dark or its
+ *  spores (its hand-made 3-2..3-8 lay the dark, 3-9 spores and the dark); World 4's is wind, a gust zone or a spray lift (direct/lay.ts:1136,
+ *  "a spray is World 4's warm air"). A kind not in its world's set does not count (a World 4 level laying only the dark lays none of its
+ *  world's thing). Worlds 5-10 have no hand-made level asked here yet: their old generator's kind (WORLD_KIND) until one is ruled */
+const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 5: ['web'], 6: ['tide'], 7: ['crumble'], 8: ['dark'], 9: ['geyser'], 10: ['bolt'] };
 
 test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none', () => {
   const ownKind: string[] = [];
@@ -148,9 +170,19 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
         for (const z of t.zones ?? []) declared.add(z.kind);
         if ((t.sockets ?? []).some((k) => (k.allow ?? []).includes(DARK_PROP.darkFrom))) declared.add('dark');
       } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) for (const b of lay[d].beats) for (const [row, kind] of [...Object.entries(DIRECT_ZONE_ROWS), ...Object.entries(DIRECT_PIECE_ROWS)]) if ((b as unknown as Record<string, unknown[] | undefined>)[row]?.length) declared.add(kind);
+      // (a GENERATED level (a listed roll off its world's kit) keeps the generator's own count: as many zones as its world's recipe asks.
+      //  A HAND-MADE level (the registry's own mark: direct/registry.ts DIRECT_LEVELS) is asked a different question, the lead's ruling B
+      //  of 12-21 (Matt, 5:48 PM ET: "Hey, I'll let you decide things like this."): a hand-made level is designed beat by beat, and the
+      //  generator's count is how the generator spreads its own pieces, never a design rule (STAGE-RULES: variety comes from more pieces,
+      //  never from a count). So, on BOTH settings, it lays at least one zone or piece of its world's kinds (HAND_KINDS), BUILT and
+      //  REACHABLE (handLaid); one that lays none, or declares one and builds none, is red here, never passed as "whatever it declares")
+      if (!row) for (const d of ['normal', 'easy'] as const) {
+        const kinds = HAND_KINDS[l.worldIndex];
+        const got = handLaid(d === 'normal' ? s : generateStage(l, 'easy')).filter((q) => kinds.includes(q.kind));
+        assert.ok(got.length >= 1, `${l.id} (${d}): hand-made, lays none of World ${l.worldIndex}'s kinds (${kinds.join(', ')}) built and reachable`);
+      }
       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
-      const pieces = row ? 0 : builtPieces(s);
-      assert.ok((s.zones?.length ?? 0) + pieces >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones${row ? '' : ` (${s.zones?.length ?? 0} zones and ${pieces} pieces laid, ${zoneRecipes(l.worldIndex, l.miniIndex).length} asked)`}`);
+      if (row) assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
       const other = (s.zones ?? []).filter((z) => !declared.has(z.kind)).map((z) => z.kind);
       assert.deepEqual(other, [], `${l.id}: a zone of a kind its ${row ? 'kit' : 'layout'} does not declare (${[...declared].join(', ')})`);
       // (the lead's ruling 12-04: where its own data declares the WORLD'S kind, the world's hazard is in the stage: one such zone at the
