@@ -151,12 +151,12 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
       const pieces = row ? 0 : builtPieces(s);
       assert.ok((s.zones?.length ?? 0) + pieces >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones${row ? '' : ` (${s.zones?.length ?? 0} zones and ${pieces} pieces laid, ${zoneRecipes(l.worldIndex, l.miniIndex).length} asked)`}`);
-      const other = s.zones!.filter((z) => !declared.has(z.kind)).map((z) => z.kind);
+      const other = (s.zones ?? []).filter((z) => !declared.has(z.kind)).map((z) => z.kind);
       assert.deepEqual(other, [], `${l.id}: a zone of a kind its ${row ? 'kit' : 'layout'} does not declare (${[...declared].join(', ')})`);
       // (the lead's ruling 12-04: where its own data declares the WORLD'S kind, the world's hazard is in the stage: one such zone at the
       //  least is laid, so a kit whose spore sections are starved by the pick fails here by name)
       if (declared.has(WORLD_KIND[l.worldIndex])) {
-        const own = s.zones!.filter((z) => z.kind === WORLD_KIND[l.worldIndex]).length;
+        const own = (s.zones ?? []).filter((z) => z.kind === WORLD_KIND[l.worldIndex]).length;
         const ownPieces = row ? 0 : builtPieces(s, WORLD_KIND[l.worldIndex]);
         ownKind.push(`${l.id} ${WORLD_KIND[l.worldIndex]} ${own}${ownPieces ? ` + ${ownPieces} pieces` : ''}`);
         assert.ok(own + ownPieces >= 1, `${l.id}: its ${row ? 'kit' : 'layout'} declares World ${l.worldIndex}'s own zone ('${WORLD_KIND[l.worldIndex]}') and none is laid`);
