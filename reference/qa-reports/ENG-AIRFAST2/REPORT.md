@@ -4,7 +4,22 @@ Base t-eng-airfast d67b2f5e0 (code 92710970b). Start 6:22 PM ET 12-20 (first `da
 `TZ=America/New_York date`; every hash from git. CHECKED = by me, on the log named (logs/ in this folder).
 
 ## FIRST: where it stands, and the exact next step
-(filled at the end)
+Code head **d9cf32de4** (later commits are logs and this report). Every bar run is on d9cf32de4.
+- **OPEN: PHONE LOAD, 1-1 Easy is 1.28x base (164 -> 210 ms median, 5 reps alone; the line is 1.25x = 205 ms).** The other 9 rows are
+  within +25% (1-1 Normal 1.21, 9-3 1.17/1.11, 3-1 0.99/1.08, 4-9 and 4-5 ~7 ms on every version). 4-9's release waits on this (the lead).
+- DONE, CHECKED: item 1 (fillFar: height for height to 8,192 px past the deepest height lcdump asks, -27,363; far memory; castBots 3-1
+  0 rows differ; every reachAt caller listed); item 2 (the reach memo bounded: 4 move sets, row-capped floods; peaks on 4-9 and 4-5);
+  the cut (floods kept across checks, exact: lcdump 3264 builds, 0 lines differ vs 1234a6a7a and vs 92710970b); tsc; generality; the lock
+  (102/102 vs 1234a6a7a; 101/102 with 9-3 intended vs 6de38171b).
+- Tests: 188 files importing levelCheck.ts or physics.ts, one process each: 186 green, 1 red inherited (levels.test.ts, 4-9's flags,
+  the same on base), **1 NOT RUN to the end: gen2/darkBots.test.ts** (over 30 min alone; result unknown). stageSheets red: inherited.
+- Bar (b), alone: base 143/137 s, head 163/163 s: **1.16x** (2 runs each, not 3: the third did not fit the hard stop).
+  **Bar (d) (CI shard like for like): NOT RUN** (out of time; the lead's order put it last). Its file list is ready (below).
+**Exact next step (the next job's first number):** the air test is no longer where 1-1 Easy's load goes: its 8 checks are the cost
+(base 61 ms of them too). With kept floods the rechecks make 0 new floods (logs/head-1-1-checks-floods.txt); what is left is each check's
+own graph and walk. Measure, on base and head alone, the ms of checks 2 and 4-6 (rechecks of the same platforms), then cost one of: bake
+1-1's proven seeds' repaired layout at build (drops checks 1-2 on the phone), or keep a check's link graph across checks where only
+pickups moved (checks 3-6), or ship the checked result of lock-proven layouts (no check on the phone, as 4-9 and 4-5 load today).
 
 ## What changed (file:line, code head d9cf32de4)
 - src/game/levelCheck.ts:581-632 `AIR_REACH`: was module-level, never cleared, keyed by every stage's arcs: the prior head's lcdump held
@@ -132,7 +147,10 @@ no whole result can be reused exactly as things stand; reusing the walk graph wh
 
 ## Item 4: the tests on the final head
 - Every test file that imports levelCheck.ts or physics.ts: **188 files** (135 levelCheck, 101 physics; ENG-AIRFAST counted 134
-  levelCheck), one `npx tsx --test <file>` process each on d9cf32de4 (logs/tests-importers-head.txt; tools/runone.sh). (filled below)
+  levelCheck), one `npx tsx --test <file>` process each on d9cf32de4 (logs/tests-importers-head.txt; tools/runone.sh):
+  **186 green, 1 red (inherited, below), 1 NOT RUN to the end: src/game/gen2/darkBots.test.ts** (stopped by my 900 s cap while paused for
+  bar (c), then by a 1800 s cap alone: `rc=124 ... seconds=1800`; its result is unknown). gen2/game.test.ts, stopped the same way first,
+  re-ran green: `rc=0 pass=12 fail=0 seconds=936`. Counts over the 186 finished first time: `tests pass=1823 fail=1`.
 - stageSheets.test.ts (#794): alone, base 6de38171b `# pass 8 # fail 1` EXIT 1 (`W4_FALL_STAGES: the stages with falls`), head the same:
   **INHERITED** (logs/stagesheets-{base,head}.txt).
 - levels.test.ts `every level has a flag every ~1500px ...`: red on the head (`4-9: met-order flag gap 1920->6620 4700; ...`) and the
@@ -148,8 +166,29 @@ no whole result can be reused exactly as things stand; reusing the walk graph wh
 | lcdump --layouts 16, head vs 1234a6a7a and vs 92710970b | `COUNTS builds=3264 stages=102 buildsWithErrors=112 seconds=993` EXIT 0; raw diff of every build line: `0 lines differ` both | logs/lcdump-diff-head.txt, lcdump-head-d9cf32de4.txt |
 
 ## Item 3 bar (b) and item 5 bar (d)
-(filled below)
+- **(b) lcdump --layouts 4, timed ALONE** (nothing else running; `uptime` before each), base 6de38171b and head d9cf32de4 interleaved,
+  **2 runs each** (3 did not fit the hard stop; 1234a6a7a not re-run, its ratio is ENG-AIRFAST's 1.75x): base `seconds=143`, `137`;
+  head `seconds=163`, `163`, every run `COUNTS builds=816 stages=102 buildsWithErrors=28`. Head / base by median: 163 / 140 = **1.16x**
+  (line 1.25x). (logs/barb-lcdump-layouts4-2x2-alone.txt; base has no lcdump.ts, so the head's file was copied into its worktree, as
+  ENG-AIRFAST did; my first start ran base without it and was stopped.)
+- **(d) CI shard like for like: NOT RUN.** Ready to run: the 160 files of the head's deploy.yml shard 1/6 (the one holding
+  levelCheckRoof.test.ts; all 160 exist on base too), sorted file list in tools/shard-like.txt, run by tools/bard.sh on base and head
+  alone (`npx tsx --test $(cat shard-like.txt)`, timed). Expect ~10-17 min each.
 
 ## Found, not mine
+- levels.test.ts `every level has a flag every ~1500px`: 4-9's flag gaps (4700, 7590, 6030 px ...), red on base 6de38171b and the head.
+- stageSheets.test.ts: `W4_FALL_STAGES` lacks 4-9, red on base and head (as ENG-AIRFAST found).
+- castBots 3-1, seeds 1-40: every bot is PASS 0/40 on both settings on 1234a6a7a (and the head, identically): rescues at x 477-695. Not
+  this job's; worth a look by whoever owns 3-1.
+- A 1-1 load checks the same stage 8 times (Easy) / 5 times (Normal), and its first check finds the same 1 error every load (the repair
+  is re-found on the phone each time). See item 3.
+
 ## Learned
+- Count before you cut: ENG-AIRFAST's suggested cut was exact and cheap but saved 6 of 1,088 floods; a two-line counter (how many
+  floods are the same flood) found the 8x repetition in a minute.
+- A cache keyed by content is exact only if the key holds everything the kept object reads LATER, not just at build: a flood reads its
+  walls, lids and reach lazily, so they are copied and the reach is made outside the check (a closure inside validateStageOn would keep
+  the whole check alive). And bound it by what costs memory (rows), not by count: 256 tall floods held 36 MB.
+
 ## Hours and cost
+6:22 PM to 8:16 PM ET, about 1 h 55 (budget 1 h 30, hard stop 2 h). Cost: get_session gives no cost figure for this session (model and effort only: Opus 5.5, high).

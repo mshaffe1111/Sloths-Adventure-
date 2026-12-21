@@ -191,3 +191,6 @@ tools/inspect/lianaRide.test.ts rc=0 pass=6 fail=0 seconds=285
 tools/inspect/pacerRespawn.test.ts rc=0 pass=2 fail=0 seconds=178
 tools/inspect/routeFalls.test.ts rc=0 pass=9 fail=0 seconds=1
 ## re-run uncapped (1800 s cap) of the two the 900 s cap stopped while paused:
+## re-run, 1800 s cap, after the forward/back runs (the first two were stopped at 900 s while paused for bar (c)):
+src/game/gen2/game.test.ts rc=0 pass=12 fail=0 seconds=936
+src/game/gen2/darkBots.test.ts rc=124 pass= fail= seconds=1800
