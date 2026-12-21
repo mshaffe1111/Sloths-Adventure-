@@ -159,3 +159,48 @@ test("findTarget's found-or-not, which the tip queue and the struggle help decid
   // (the check has teeth only where targets are found: every decision topic but log is found somewhere on these four stages)
   for (const t of ['trunk', 'vine', 'rope', 'foe', 'ledge']) assert.ok((seen.get(t) ?? 0) > 0, `${t} is found somewhere (${[...seen].join(', ')})`);
 });
+
+// (the lead 12-21, with the test above) findTarget's gap and water cases DO read cx (`(edge - cx) * f < 20`: only an edge ahead of him).
+// Every caller that asks for gap or water only DRAWS: DotGuide.tsx planFor (where Dot flies, perches and points for a line) and its
+// re-target while a line shows. The callers that DECIDE ask only for fixed topics: the tip queue's `gone` (DotGuide.tsx, and the bots'
+// copy in tools/inspect/firsttimer.ts) for GONE_TOPICS, and the struggle help (DotGuide.tsx) for trunk, vine, ledge. Every call is listed
+// here by its line; a new call, or gap or water in a decision's topics, is red: then that decision reads cx and needs the lead.
+test("every findTarget caller is listed: the ones that decide never ask for gap or water (whose filter reads where he is)", () => {
+  const root = new URL('../../', import.meta.url);
+  const known = new Map<string, string>([
+    ['src/components/dot/DotGuide.tsx gone = (l: GuideLine): boolean => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, this.view);', 'decides: GONE_TOPICS'],
+    ['src/components/dot/DotGuide.tsx const target = l.at ? { x: l.at.x, y: l.at.y, r: 30 } : findTarget(l.topic, v);', 'draws: planFor'],
+    ['src/components/dot/DotGuide.tsx const t2 = findTarget(p.topic, v);', 'draws: the re-target'],
+    ["src/components/dot/DotGuide.tsx const tp: TopicId | undefined = findTarget('trunk', v) ? 'trunk' : findTarget('vine', v) ? 'vine' : findTarget('ledge', v) ? 'ledge' : undefined;", 'decides: trunk, vine, ledge'],
+    ['tools/inspect/firsttimer.ts this.queue.tick(this.clock, { danger, hold: t < 1, moveCount: (m) => this.moves.count(m), swinging: v.swinging, gone: (l) => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, v), px: v.px });', 'decides: GONE_TOPICS'],
+  ]);
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const d of fs.readdirSync(new URL(dir, root), { withFileTypes: true })) {
+      const rel = `${dir}${d.name}`;
+      if (d.isDirectory()) { if (d.name !== 'node_modules') walk(`${rel}/`); }
+      else if (/\.tsx?$/.test(d.name) && !/\.test\.tsx?$/.test(d.name)) files.push(rel);
+    }
+  };
+  walk('src/');
+  walk('tools/');
+  const found: string[] = [];
+  const left = new Set(known.keys());
+  for (const f of files) {
+    fs.readFileSync(new URL(f, root), 'utf8').split('\n').forEach((l, i) => {
+      const t = l.trim();
+      if (!t.includes('findTarget(') || t.startsWith('export function findTarget') || t.startsWith('//') || t.startsWith('*')) return;
+      const key = `${f} ${t}`;
+      if (known.has(key)) left.delete(key);
+      else found.push(`${f}:${i + 1} ${t.slice(0, 140)}`);
+    });
+  }
+  assert.deepEqual(found, [], 'a findTarget caller not listed here: list it with what it does (decides or draws); a decision may not ask for gap or water');
+  assert.deepEqual([...left], [], 'a listed caller is gone: change this list with it');
+  // (the decisions' own topic sets: GONE_TOPICS on the page and in the bots, and the struggle help's literal three)
+  for (const f of ['src/components/dot/DotGuide.tsx', 'tools/inspect/firsttimer.ts']) {
+    const m = fs.readFileSync(new URL(f, root), 'utf8').match(/const GONE_TOPICS = new Set<TopicId>\(\[([^\]]*)\]\)/);
+    assert.ok(m, `${f} defines GONE_TOPICS`);
+    assert.ok(!/'(gap|water)'/.test(m[1]), `${f} GONE_TOPICS asks for gap or water: ${m[1]}`);
+  }
+});
