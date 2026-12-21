@@ -1,0 +1,8 @@
+tree 71d05dbba with ONLY danger switched back (scratch):
+-  const cx = viewMid(v);
++  const cx = v.px + v.pw / 2;
+castBots 8-9, seeds 4; the floor 120 s (STAGE-RULES.md:77)
+adult  easy   PASS 0/1; under the floor 0; time median - s (min -); hits 3 lives 0 (foe:boa 2, foe:jaguar 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 6/12 rescued x3  (seeds 4)
+        rescued at: x 10248 (a 210 px wall ahead, an open drop ahead, a trunk beside him) 1; x 13431 (a 210 px wall ahead, an open drop ahead, a trunk beside him) 1; x 23058 (on a vine at 23288,420 with no way on) 1
+EXIT 0

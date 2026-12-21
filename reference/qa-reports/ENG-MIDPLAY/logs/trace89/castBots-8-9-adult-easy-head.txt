@@ -1,0 +1,22 @@
+castBots 8-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+adult  easy   PASS 7/40; under the floor 0; time median 151.2 s (min 147.2); hits 357 lives 5 (foe:jaguar 71, foe:boa 291); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 9/12  (seeds 5,15,35)
+        fail 3: sealed door goal 6/12  (seeds 9,21,25)
+        fail 3: sealed door goal 8/12  (seeds 31,37,34)
+        fail 2: sealed door goal 10/12  (seeds 3,2)
+        fail 2: sealed door goal 7/12 rescued x2  (seeds 11,29)
+        fail 2: sealed door goal 11/12  (seeds 19,18)
+        fail 2: sealed door goal 5/12 rescued x2  (seeds 27,33)
+        fail 2: sealed door goal 5/12 rescued x3  (seeds 4,20)
+        fail 2: sealed door goal 3/12 rescued x1  (seeds 6,38)
+        fail 2: sealed door goal 7/12 rescued x1  (seeds 8,24)
+        fail 2: sealed door goal 8/12 rescued x1  (seeds 10,26)
+        fail 2: sealed door goal 9/12 rescued x2  (seeds 14,30)
+        fail 1: sealed door goal 6/12 rescued x2  (seeds 1)
+        fail 1: sealed door goal 8/12 rescued x2  (seeds 13)
+        fail 1: sealed door goal 4/12 rescued x2  (seeds 17)
+        fail 1: sealed door goal 2/12 rescued x1  (seeds 22)
+        fail 1: sealed door goal 7/12 rescued x3  (seeds 36)
+        fail 1: sealed door goal 6/12 rescued x1  (seeds 40)
+        rescued at: x 21708 (on a vine at 21789,512 with no way on) 1; x 24721 (on a vine at 24802,519 with no way on) 1; x 13367 (on a vine at 13531,528 with no way on) 1; x 19754 (on a vine at 20000,455 with no way on) 1; x 13779 (a 210 px wall ahead, an open drop ahead, a trunk beside him) 1; x 26215 (on a vine at 26407,419 with no way on) 1; x 21554 (on a vine at 21789,461 with no way on) 1; x 24657 (on a vine at 24802,490 with no way on) 1; x 13496 (a 210 px wall ahead, an open drop ahead, a trunk beside him) 1; x 19937 (a 210 px wall ahead, in a dip 36 px deep) 1; x 13751 (in a dip 36 px deep) 1; x 26299 (on a vine at 26407,485 with no way on) 1; x 21553 (on a vine at 21789,475 with no way on) 1; x 24647 (on a vine at 24802,483 with no way on) 1; x 10257 (on a vine at 10412,527 with no way on) 1; x 13458 (on a vine at 13539,527 with no way on) 1; x 23180 (on a vine at 23288,515 with no way on) 1; x 3794 (in a dip 36 px deep) 1; x 2271 (on a vine at 2407,452 with no way on) 1; x 22827 (on a vine at 22908,493 with no way on) 1; x 3880 (a 210 px wall ahead, an open drop ahead, a trunk beside him) 1; x 19866 (on a vine at 20102,433 with no way on) 1; x 10194 (on a vine at 10412,461 with no way on) 1; x 13458 (on a vine at 13539,535 with no way on) 1; x 23060 (on a vine at 23288,442 with no way on) 1; x 3867 (on a vine at 3902,533 with no way on) 1; x 2307 (on a vine at 2407,459 with no way on) 1; x 22836 (a 210 px wall ahead) 1; x 3824 (on a vine at 3924,533 with no way on) 1; x 19868 (on a vine at 20102,433 with no way on) 1; x 10248 (on a vine at 10412,505 with no way on) 1; x 13394 (on a vine at 13539,542 with no way on) 1; x 23322 (in a dip 36 px deep) 1; x 3839 (a 210 px wall ahead, an open drop ahead, a trunk beside him) 1; x 2271 (a 210 px wall ahead, an open drop ahead, a trunk beside him) 1
+EXIT 0 decb7bceb

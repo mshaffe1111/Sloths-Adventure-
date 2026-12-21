@@ -1,0 +1,2 @@
+runs 40 40
+seed 4: pass False->False end sealed door->sealed door time 213.1->212.1 lives 0->0 hits 3->6 hitBy {'foe:boa': 2, 'foe:jaguar': 1}->{'foe:jaguar': 4, 'foe:boa': 2} fields ['dark', 'goal', 'hitBy', 'hits', 'rescueWhat', 'rescueXs', 'stuck', 'time']

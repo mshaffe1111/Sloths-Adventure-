@@ -1,0 +1,5 @@
+kick switched back: adult Easy seed 4: 212.1 s, hits 6 {'foe:jaguar': 4, 'foe:boa': 2} = HEAD
+heartfall switched back: adult Easy seed 4: 212.1 s, hits 6 {'foe:jaguar': 4, 'foe:boa': 2} = HEAD
+band switched back: adult Easy seed 4: 212.1 s, hits 6 {'foe:jaguar': 4, 'foe:boa': 2} = HEAD
+danger switched back: adult Easy seed 4: 213.1 s, hits 3 {'foe:boa': 2, 'foe:jaguar': 1} = BASE
+behind switched back: adult Easy seed 4: 212.1 s, hits 6 {'foe:jaguar': 4, 'foe:boa': 2} = HEAD

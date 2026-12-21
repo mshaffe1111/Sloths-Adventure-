@@ -1,0 +1,8 @@
+tree 71d05dbba with ONLY kick switched back (scratch):
+-    const cx = heroMid(p), cy = heroFeet(p) - p.height / 2;
++    const cx = p.x + p.width / 2, cy = p.y - p.height / 2;
+castBots 8-9, seeds 4; the floor 120 s (STAGE-RULES.md:77)
+adult  easy   PASS 0/1; under the floor 0; time median - s (min -); hits 6 lives 0 (foe:jaguar 4, foe:boa 2); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 5/12 rescued x3  (seeds 4)
+        rescued at: x 10257 (on a vine at 10412,527 with no way on) 1; x 13458 (on a vine at 13539,527 with no way on) 1; x 23180 (on a vine at 23288,515 with no way on) 1
+EXIT 0
