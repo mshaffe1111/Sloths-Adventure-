@@ -1,0 +1,8 @@
+# Play Store §6 diff scan c5c433d56..86afcd6a7 -- src
+ 114 files changed, 9056 insertions(+), 1338 deletions(-)
+added lines matching network/wake/visibility/history/indexedDB/AudioContext/navigator/urls/storage/permissions (comments excluded), with their files:
+b/src/game/gustOnce.test.ts: +  try { localStorage.clear(); } catch { /* none */ }
+b/src/game/waitHelp.test.ts: +  try { localStorage.clear(); } catch { /* none */ }
+b/src/game/waitHelp.test.ts: +    try { localStorage.clear(); } catch { /* none */ }
+b/src/game/wayDownGoal.test.ts: +    localStorage.clear();
+hits: 4
