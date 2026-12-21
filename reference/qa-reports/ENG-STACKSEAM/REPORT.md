@@ -44,7 +44,7 @@ Brief: reference/handoffs/briefs-1221/eng-stackseam.txt (2e93f4528). The lead's 
 | every direct importer of groundPaint / lipShelf / mossPiece | 5175a9a: bankCull 2/2, groundEnd 3/3, lipShelf 3/3, mossArt 7/7, mossBody 6/6, mossCam 4/4, mossRocks 7/7, mossSlide 24/24, riverLook 2/2, w1Pits 21/21, tools/engine/paintFall 20/20, no red (later commits change only groundStack/towerGround tests) | logs/sum-head.txt, run-head/ |
 | soilseam.cjs toy | head: every line 0 except `lip band 1-1 ... : 1` (1-1 zoom 1 straight edge 0.51 over 0.5), EXIT 1. That is SOILSEAM's own Open item 1, the same reading on its head 7bc5507ad. Not mine; not "inherited" (the toy is not on main); the lead knows it | logs/toy-soilseam-head-5175a9a.txt |
 | drawcheck 4-7 + 2-97 alone | base 86afcd6a7 `PASS (124 s)` EXIT 0; head 94a8917 `PASS (124 s)` EXIT 0. Every per-frame number equal (2-97 land: drawImageScreens 5.94, drawImageCalls 177, clips 14) except shrunkOver2_5x 8.63 vs 8.50, a sampling wobble, same src | logs/drawcheck-*.txt |
-| lock vs 86afcd6a7 | `git diff --stat 86afcd6a7 HEAD -- src ':!*.test.ts'` prints nothing; with `tools` it prints only tools/inspect/stackseamShoot.mjs (imported by nothing). Base record: `lock: wrote 3264 builds of 102 stages`; head --check: see the line below | logs/lock16-*.txt |
+| lock vs 86afcd6a7 | `git diff --stat 86afcd6a7 HEAD -- src ':!*.test.ts'` prints nothing; with `tools` it prints only tools/inspect/stackseamShoot.mjs (imported by nothing). Base record on 86afcd6a7: `lock: wrote 3264 builds of 102 stages`; head 56f9b77eb `--layouts 16 --check`: `lock: 102/102 stages unchanged` EXIT 0 | logs/lock16-base-86afcd6a7.txt, lock16-head-56f9b77eb.txt |
 | tsc | `npx tsc --noEmit -p .` EXIT 0 (after each commit) | |
 
 ## Found, not mine
