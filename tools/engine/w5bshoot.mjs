@@ -19,7 +19,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', orchids: '5-86', rows: '5-87', pond: '5-88', pool: '5-89' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', orchids: '5-86', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
 const toyId = TOYS[toyName];
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -91,6 +91,17 @@ const SCENES = {
     await h.shot('5-him-sat-on-the-rug', state);
     for (let k = 0; k < 8 && (await h.read(() => window.__engine().w5.held)); k++) await h.key(k % 2 ? 'ArrowRight' : 'ArrowLeft', 200);
     await at(4, -130); await h.shot('6-props-up-the-step', state);
+    // the soft beds: the moss bed and the bolster, him on each
+    const beds = await h.read(() => window.__engine().currentStage.proto.w5.beds);
+    await h.stand(beds[0].x - 200, beds[0].y, 1200); await h.shot('7-moss-bed', state);
+    await h.stand(beds[1].x - 60, beds[1].y - beds[1].up, 1200); await h.shot('8-him-on-the-bolster', state);
+  },
+  async stumps(h) {
+    const st = await h.read(() => window.__engine().currentStage.proto.w5.stumps);
+    const state = () => h.read(() => window.__engine().player.x);
+    await h.stand(st[0].x - 180, st[0].y, 1400); await h.shot('1-bare-stump-sparkle', state);
+    await h.stand(st[0].x - 20, st[0].y, 2400); await h.shot('2-stump-petal-out', state);
+    await h.stand(st[1].x - 180, st[1].y, 1400); await h.shot('3-bare-stump-B', state);
   },
   async glide(h) {
     // (the stage again from its start: the glide-in plays on entering; its first, middle and landing frames)
@@ -123,15 +134,16 @@ const SCENES = {
     await h.step(200);
     await h.shot('2-trolley-stopped-seat-out', st);
     // 3: onto its seat and still: he sits in it (it stays)
-    const seatMid = await h.read(() => { const e = window.__engine(); const v = e.w5.trolleyView[0]; const q = e.platforms.find((p) => p.id === v.tr.seatId); return q.x + q.width / 2; });
-    await h.read((x) => { const p = window.__engine().player; p.x = x - 30; }, seatMid);
-    await h.key('ArrowRight', 120);
+    // (onto the cushion: set on it, a step, then still)
+    const seat = await h.read(() => { const e = window.__engine(); const v = e.w5.trolleyView[0]; const q = e.platforms.find((p) => p.id === v.tr.seatId); return { x: q.x, y: q.y }; });
+    await h.read((q) => { const p = window.__engine().player; Object.assign(p, { x: q.x + 12, y: q.y, vx: 0, vy: 0, grounded: true }); }, seat);
+    await h.key('ArrowRight', 60);
     for (let i = 0; i < 30 && (await h.read(() => window.__engine().w5.softNow.phase)) !== 'held'; i++) await h.step(100);
     await h.step(600);
     await h.shot('3-him-sat-in-its-seat', st);
     // 4: on its top, riding
     const s4 = await st();
-    await h.stand(s4.x + 48, t0.y - 72, 1800);
+    await h.stand(s4.x + 46, t0.y - 57, 1800);
     await h.shot('4-him-on-its-top', st);
     // 5: home, half seen behind the ferns (him clear of its mouth, so the camera holds it)
     for (let i = 0; i < 400 && (await st()).phase !== 'home'; i++) {

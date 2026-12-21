@@ -24,6 +24,7 @@
 import { cycle3 } from './clock.ts';
 import type { PatienceSpot } from './patience.ts';
 import type { Vine } from './types.ts';
+import { W5B_FRAMES } from './w5Props2Data.ts';
 
 // ───────────────────────────── soft ground (the world's one rule) ─────────────────────────────
 //
@@ -177,9 +178,9 @@ export const STUMP = {
   reach: 46,
   /** seconds of standing still to fill once settled (patience.ts PATIENCE.settle first: about a second in all) */
   fill: 0.65,
-  /** the painted stump's width and height as drawn (px; about 0.8 of Pokey: a thing he stands by, never on) */
-  w: 84,
-  h: 76,
+  /** the painted bare stump's width and height as drawn (px; the art's stumpA 70x74.6, about 0.8 of Pokey: a thing he stands by, never on) */
+  w: W5B_FRAMES.stumpA.drawW,
+  h: W5B_FRAMES.stumpA.drawH,
   /** the petal's pop out of it: how long (s), how high its arc goes over the stump's top (px), and where it comes down: at walking height
    *  (px over the floor, the game's petal height: lay.ts PETAL_UP), in front of the stump, where he stands to be picked */
   pop: 0.55,
@@ -219,23 +220,32 @@ export interface Trolley {
   seatId?: number;
 }
 
+/** the painted trolley's frames (w5-props2.webp, ART-W5PROPS): the art sets the sizes, the engine follows it */
+const TF = W5B_FRAMES.trolleyFolded, TO = W5B_FRAMES.trolleyOffer;
 export const TROLLEY = {
-  /** its body as drawn (px; the art is 96x72 beside Pokey's 89): a block over WALL_H (50) is solid from the sides; over the lip's hoist
-   *  (FORGIVE.mantle 26) he is never hoisted onto it; under a plain hop's rise (JUMP_RISE ~108, STEP_UP.max 96) one hop lands on it */
-  w: 96,
-  h: 72,
+  /** its body: the painted cart's width (91.2) and the height of its TRAY, the top he stands on (57 px over the floor: the wood band at sheet
+   *  y ~45 of the frame's 216, measured from the art; the teapot and cup stand on it, he stands in front of them). A block over WALL_H (50)
+   *  is solid from the sides; over the lip's hoist (FORGIVE.mantle 26) he is never hoisted onto it; under a plain hop's rise (JUMP_RISE ~108,
+   *  STEP_UP.max 96) one hop lands on it */
+  w: TF.drawW,
+  h: 57,
+  /** the picture's height (px; the teapot and the handle stand over the tray) */
+  drawH: TF.drawH,
   /** how fast it rolls (px/s): under a fifth of his run (PHYS.maxRun 285), so he can always walk away from it */
   speed: 55,
-  /** rolling toward him, it stops when the bark between his body and its side is this short (px): the seat (seatW) and room to stand */
+  /** rolling toward him, it stops when the bark between his body and its side is this short (px): the seat (seatOut) and room to stand */
   reach: 120,
   /** his body's half width for that gap (px; engine.ts's side-wall `half`) */
   half: 19,
   /** how high over its floor he may be and still be "on its floor" for its politeness (px): up to a double jump's rise over its top */
   band: 260,
-  /** the offered seat: its width (px) and its top over the floor (px). Flush with the bark: a raised curb is never stood on (of two floors
-   *  under him, lift.ts pickFloor keeps the one laid first, the bark), and the soft rule reads him on it by where his feet are, as on a bed */
-  seatW: 52,
-  seatUp: 0,
+  /** the offered seat, from the art's seat box (trolleyOffer.seat): its width (42.2), its top over the floor (72 - 36.4 = 35.6: the cushion
+   *  on its brass footplate, a soft STEP he hops onto, over the lip's hoist), how far it reaches past the cart's end (the offer frame grows
+   *  19.6 that way), and so how far it runs in under the tray's end (22.6: there the cart is open, he sits tucked under it) */
+  seatW: TO.seat.w,
+  seatUp: TO.drawH - TO.seat.top,
+  seatOut: TO.foldedX,
+  seatUnder: TO.seat.w - TO.foldedX,
   /** the seat folding out, offered, folding away (s) */
   out: 0.35,
   wait: 3.0,
@@ -318,7 +328,7 @@ export const seatOpen = (s: TrolleyState): number =>
 
 /** where its seat lies when out: [x0, x1] at height y */
 export function trolleySeat(tr: Trolley, s: TrolleyState): { x0: number; x1: number; y: number } {
-  const x0 = s.seat > 0 ? s.x + TROLLEY.w : s.x - TROLLEY.seatW;
+  const x0 = s.seat > 0 ? s.x + TROLLEY.w + TROLLEY.seatOut - TROLLEY.seatW : s.x - TROLLEY.seatOut;
   return { x0, x1: x0 + TROLLEY.seatW, y: tr.y - TROLLEY.seatUp };
 }
 
@@ -391,10 +401,28 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
 export type HopPropKind = 'pot' | 'rug' | 'cup';
 /** each prop's size as drawn (px, beside Pokey's 89) and whether its top is soft ground */
 export const HOP_PROP: Record<HopPropKind, { w: number; h: number; soft: boolean }> = {
-  pot: { w: 62, h: 50, soft: false },
-  rug: { w: 92, h: 40, soft: true },
-  cup: { w: 44, h: 34, soft: false },
+  // (the art sets the sizes: w5-props2.webp's pot 62x35.7, cup 41.3x34; the rolled rug 92x39.9 drawn sunk 3 px into the ground, so its
+  //  top is 36.9 over the floor)
+  pot: { w: W5B_FRAMES.pot.drawW, h: W5B_FRAMES.pot.drawH, soft: false },
+  rug: { w: W5B_FRAMES.rugA.drawW, h: W5B_FRAMES.rugA.drawH - 3, soft: true },
+  cup: { w: W5B_FRAMES.cup.drawW, h: W5B_FRAMES.cup.drawH, soft: false },
 };
+/** soft pieces are drawn this far INTO the ground line (px; the art's sinkPx) */
+export const SOFT_SINK = 3;
+
+/** SOFT BEDS (World 5's painted soft ground, ART-W5PROPS): a bolster or a moss bed lying on the floor, soft (the one rule): its two
+ *  painted takes, and where his feet go on it (the art's walkTopY from its top, drawn SOFT_SINK into the ground) */
+export type SoftBedKind = 'bolster' | 'mossBed';
+export const SOFT_BED: Record<SoftBedKind, readonly ['bolsterA', 'bolsterB'] | readonly ['mossBedA', 'mossBedB']> = {
+  bolster: ['bolsterA', 'bolsterB'],
+  mossBed: ['mossBedA', 'mossBedB'],
+};
+/** a soft bed's painted piece, its width and its walking top over the floor (px) */
+export function softBedOf(kind: SoftBedKind, take: 0 | 1): { piece: (typeof SOFT_BED)[SoftBedKind][number]; w: number; up: number } {
+  const piece = SOFT_BED[kind][take];
+  const f = W5B_FRAMES[piece];
+  return { piece, w: f.drawW, up: Math.round((f.drawH - SOFT_SINK - f.walkTopY) * 10) / 10 };
+}
 /** the tallest a prop may stand over the path (px): a plain hop (JUMP_RISE ~108) clears it with room for his feet's arc */
 export const HOP_PROP_MAX = 70;
 
@@ -404,6 +432,13 @@ export interface HopProp {
   x: number;
   y: number;
   flip?: boolean;
+}
+/** a soft bed lying on the floor at (x, y), its middle at x: which painted take, and its walking top over the floor */
+export interface SoftBed {
+  piece: string;
+  x: number;
+  y: number;
+  up: number;
 }
 
 /** how he wobbles as he pulls against the silk in the seat (W5Play.wobble): world px, how quick; how long after a wiggle */
@@ -1076,6 +1111,8 @@ export interface W5Extras {
   trolleys?: Trolley[];
   /** hop props on the path (laid by data: lay.ts Beat.props; their blocks are platforms) */
   props?: HopProp[];
+  /** soft beds on the path (laid by data: lay.ts Beat.softBeds; their soft blocks are platforms) */
+  beds?: SoftBed[];
   /** shy orchids by the road (laid by data: lay.ts Beat.shyOrchids): dressing, never a floor */
   shy?: ShyOrchid[];
   /** the firefly's one pass at the screen's left edge, when he first reaches x (laid by data: lay.ts Beat.firefly) */

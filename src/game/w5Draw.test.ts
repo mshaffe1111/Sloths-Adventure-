@@ -26,7 +26,7 @@ export function drawOrderFaults(engine: string, w5: string): string[] {
   const back = r.indexOf('this.w5?.drawBack('), hero = r.indexOf('this.w5?.wobble('), front = r.indexOf('this.w5?.drawFront(');
   if (!(back >= 0 && hero > back && front > hero)) out.push(`render(): back ${back}, Pokey ${hero}, front ${front} (back < Pokey < front)`);
   const b = body(w5, /\n {2}drawBack\(ctx[^)]*\) \{/), f = body(w5, /\n {2}drawFront\(ctx[^)]*\) \{/);
-  for (const [name, call] of [['the shy orchids', 'this.drawShy('], ['the trolleys', 'this.drawTrolley('], ['the hop props', 'PROP_STAND_IN[']] as const) {
+  for (const [name, call] of [['the shy orchids', 'this.drawShy('], ['the trolleys', 'this.drawTrolley('], ['the hop props', 'PROP_PIECE(']] as const) {
     if (!b.includes(call)) out.push(`${name} are not drawn from drawBack`);
     if (f.includes(call)) out.push(`${name} are drawn from drawFront (over Pokey)`);
   }

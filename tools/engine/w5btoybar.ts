@@ -18,6 +18,11 @@ import type { DirectLayout, Setting } from '../../src/game/direct/lay.ts';
 const { castRun, CAST_BOTS } = await import('../inspect/castBots.ts');
 const { firstTimer } = await import('../inspect/firsttimer.ts');
 
+
+/** a trolley's solid body as the engine has it now (narrowed over its seat's inner end while the seat is out) */
+const bodyOf = (sim: RealPlay, tr: { body?: number }) => (sim.e as unknown as { platforms: Array<{ id: number; x: number; width: number }> }).platforms.find((q) => q.id === tr.body);
+const bodyX = (sim: RealPlay, tr: { body?: number }, st: { x: number }) => bodyOf(sim, tr)?.x ?? st.x;
+const bodyW = (sim: RealPlay, tr: { body?: number }) => bodyOf(sim, tr)?.width ?? TROLLEY.w;
 const LAYOUTS: Record<string, (s: Setting) => DirectLayout> = { [TROLLEY_TOY]: trolleyToyLayout, [ARRIVE_TOY]: arriveToyLayout, [PROPS_TOY]: propsToyLayout, [SHY_TOY]: shyToyLayout, [ROWS_TOY]: rowsToyLayout, [POND_TOY]: pondToyLayout, [POOL_TOY]: poolToyLayout };
 const range = (s: string) => s.split(',').flatMap((p) => { const [a, b] = p.split('-').map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); });
 const toys = (process.argv[2] ?? Object.keys(LAYOUTS).join(',')).split(',');
@@ -31,7 +36,7 @@ for (const toy of toys) {
       setDifficulty(s);
       let sits = 0, was = false, held = 0, most = 0, inside = 0;
       firstTimer(toy, seed, CAST_BOTS[bot][s]!, { cap: 1200, dotSetting: true, onFrame: (sim: RealPlay) => {
-        const w5 = (sim.e as unknown as { w5: { held: boolean; softNow: { phase: string }; trolleyView: ReadonlyArray<{ tr: { y: number }; st: { x: number; phase: string } }> } | null }).w5;
+        const w5 = (sim.e as unknown as { w5: { held: boolean; softNow: { phase: string }; trolleyView: ReadonlyArray<{ tr: { y: number; body?: number }; st: { x: number; phase: string } }> } | null }).w5;
         if (!w5) return;
         const h = w5.held && w5.softNow.phase !== 'pop';
         if (h && !was) sits++;
@@ -39,7 +44,7 @@ for (const toy of toys) {
         held = h ? held + 1 / 30 : 0;
         most = Math.max(most, held);
         const p = sim.p;
-        for (const { tr, st } of w5.trolleyView) if (st.phase !== 'home' && p.x > st.x + 2 && p.x < st.x + TROLLEY.w - 2 && p.y > tr.y - TROLLEY.h + 4 && p.y <= tr.y + 2) inside++;
+        for (const { tr, st } of w5.trolleyView) if (st.phase !== 'home' && p.x > bodyX(sim, tr, st) + 2 && p.x < bodyX(sim, tr, st) + bodyW(sim, tr) - 2 && p.y > tr.y - TROLLEY.h + 4 && p.y <= tr.y + 2) inside++;
       } });
       const r = castRun(bot, s, toy, seed);
       const ok = r.pass && r.rescues === 0 && inside === 0 && !(s === 'easy' && most > SOFT.easyUp + 0.1);

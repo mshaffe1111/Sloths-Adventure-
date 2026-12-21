@@ -42,13 +42,16 @@ test("the lead's words, verbatim", () => {
   assert.equal(W5_TEACH.trolley, 'A polite trolley. Hop over it, or wait on the bark.');
 });
 
-test('its numbers against Pokey and the physics: slow, solid from the sides, never hoisted onto, one plain hop lands on it; the seat flush', () => {
+test('its numbers against Pokey and the physics (the art sets them): slow, solid from the sides, never hoisted onto, one plain hop lands on its tray; the seat a step', () => {
   assert.ok(TROLLEY.speed < PHYS.maxRun / 5, `speed ${TROLLEY.speed} under a fifth of his run ${PHYS.maxRun}`);
   assert.ok(TROLLEY.h >= WALL_H, 'a wall from the sides');
   assert.ok(TROLLEY.h > FORGIVE.normal.mantle && TROLLEY.h > FORGIVE.easy.mantle, 'never hoisted onto by the lip');
   assert.ok(TROLLEY.h < JUMP_RISE && TROLLEY.h <= STEP_UP.max, 'one plain hop lands on its top');
-  assert.equal(TROLLEY.seatUp, 0, 'its seat lies flush on the bark: he walks onto it (a raised curb is never stood on, lift.ts pickFloor)');
-  assert.ok(TROLLEY.reach > TROLLEY.seatW + 40, 'its seat folds out short of him, with bark to stand on');
+  // (the painted seat, ART-W5PROPS: a cushion on its footplate, a soft step: over the lip's hoist (he hops onto it, never walks into it,
+  //  never hoisted onto it by accident), under a plain hop)
+  assert.ok(TROLLEY.seatUp > FORGIVE.normal.mantle && TROLLEY.seatUp < JUMP_RISE, `its seat is a step he hops onto (${TROLLEY.seatUp.toFixed(1)} up)`);
+  assert.ok(TROLLEY.reach > TROLLEY.seatOut + 60, 'its seat folds out short of him, with bark to stand on');
+  assert.deepEqual([TROLLEY.w, TROLLEY.drawH, TROLLEY.seatW, TROLLEY.seatOut], [91.2, 72, 42.2, 19.6], "the art's sizes (w5-props2 rects)");
 });
 
 // ───────────────────────────── the kit (pure) ─────────────────────────────
@@ -186,7 +189,11 @@ const w5Of = (sim: RealPlay) => (sim.stage as unknown as { proto: { w5: W5Extras
 const plats = (sim: RealPlay) => (sim.e as unknown as { platforms: Platform[] }).platforms;
 /** his middle inside a trolley's body under its top (it squeezed or pushed him; his outline may lap its side a few px as he steps down
  *  off its end, as off any block: STAND_SIDE) */
-const insideAny = (sim: RealPlay) => w5Run(sim).trolleyView.some(({ tr, st }) => st.phase !== 'home' && sim.p.y > tr.y - TROLLEY.h + 4 && sim.p.y <= tr.y + 2 && sim.p.x > st.x + 2 && sim.p.x < st.x + TROLLEY.w - 2);
+const insideAny = (sim: RealPlay) => w5Run(sim).trolleyView.some(({ tr }) => {
+  // (its solid body as the engine has it now: narrowed over the seat's inner end while the seat is out)
+  const q = plats(sim).find((r) => r.id === tr.body)!;
+  return !q.broken && sim.p.y > tr.y - TROLLEY.h + 4 && sim.p.y <= tr.y + 2 && sim.p.x > q.x + 2 && sim.p.x < q.x + q.width - 2;
+});
 
 for (const setting of ['normal', 'easy'] as const) {
   test(`5-83 (${setting}): Dot's line; waiting on the bark, it comes, offers its seat (soft), folds, goes home, and he walks past its mouth`, () => {
@@ -227,8 +234,9 @@ for (const setting of ['normal', 'easy'] as const) {
     for (; i < 30 * 30 && plats(sim).find((q) => q.id === tr.seatId)!.broken; i++) sim.frame();
     const seat = plats(sim).find((q) => q.id === tr.seatId)!;
     assert.ok(!seat.broken, 'its seat came out');
-    // (onto it, and stop)
-    for (let k = 0; k < 40 && sim.p.x < seat.x + seat.width / 2; k++) sim.frame({ right: true });
+    // (onto it (a hop up onto the cushion: placed there, then a step), and stop)
+    sim.stand(seat.x + 12, seat.y);
+    sim.frame({ right: true });
     let sat = false;
     for (let k = 0; k < 30 && !sat; k++) {
       sim.frame();
@@ -305,8 +313,9 @@ function popFacingAway(plant: boolean): { x: number; inside: boolean; seatX0: nu
   //  where the pop will set him down is chosen as he sits)
   const was = mutable.half;
   let inside = false;
+  const seatX0 = seat.x;
   try {
-    sim.stand(seat.x + seat.width / 2 + 4, tr.y);
+    sim.stand(seat.x + seat.width / 2 + 4, seat.y);
     sim.frame({ left: true });
     for (let k = 0; k < 30 && !w5Run(sim).held; k++) {
       sim.p.facing = -1;
@@ -323,14 +332,14 @@ function popFacingAway(plant: boolean): { x: number; inside: boolean; seatX0: nu
   } finally {
     mutable.half = was;
   }
-  return { x: sim.p.x, inside: inside || insideAny(sim), seatX0: seat.x };
+  return { x: sim.p.x, inside: inside || insideAny(sim), seatX0 };
 }
 
-test('5-83: sat facing away from its body, the pop sets him down on the bark, never through it; planted (no check): into its body (RED)', () => {
+test('5-83: sat facing away from its body, the pop sets him down on the bark, never through it; planted (no check): onto or into the cart (RED)', () => {
   const ok = popFacingAway(false);
-  assert.ok(!ok.inside && ok.x < ok.seatX0, `on the bark short of the seat (x ${ok.x.toFixed(0)})`);
+  assert.ok(!ok.inside && ok.x < ok.seatX0, `on the bark short of the seat (x ${ok.x.toFixed(0)}, seat at ${ok.seatX0.toFixed(0)})`);
   const bad = popFacingAway(true);
-  assert.ok(bad.inside, `planted: set down inside its body (x ${bad.x.toFixed(0)})`);
+  assert.ok(bad.inside || bad.x > bad.seatX0, `planted: not set down on the bark short of the seat: onto or into the cart (x ${bad.x.toFixed(0)})`);
   setDifficulty('normal');
 });
 
@@ -346,7 +355,8 @@ function wiggleCardAfter(setting: 'normal' | 'easy', plant: boolean): { up: bool
     const step = w.step.bind(w);
     w.step = (dt, h) => step(dt, { ...h, clearTipIf: undefined });
   }
-  for (let k = 0; k < 40 && sim.p.x < seat.x + seat.width / 2; k++) sim.frame({ right: true });
+  sim.stand(seat.x + 12, seat.y);
+  sim.frame({ right: true });
   for (let k = 0; k < 30 && !w5Run(sim).held; k++) sim.frame();
   for (let k = 0; k < 30 * 4 && w5Run(sim).held; k++) sim.frame(setting === 'normal' ? (Math.floor(k / 4) % 2 ? { right: true } : { left: true }) : {});
   const hint = () => (sim.e as unknown as { stageHint: { text: string } | null }).stageHint?.text;

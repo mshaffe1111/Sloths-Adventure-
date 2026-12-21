@@ -14,7 +14,7 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { WALL_H } from './physics.ts';
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -28,7 +28,8 @@ import {
   drawPennant, drawPiece, drawPinkBell, drawShrineArt, drawSilkOnPokey, drawSilkSheet, drawSleepyOnPokey, drawSteam, drawTeaTable, drawTeapot, drawThread,
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
-import { drawW5, w5ArtReady, w5Height, type W5Piece as ArtPiece } from './w5Art.ts';
+import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
+import { W5B_FRAMES } from './w5Props2Data.ts';
 import { drawSeamstress, drawW5Spider, seamHeadDx, seamTop, warmW5Butler, warmW5Seamstress, warmW5Spider, type ButlerPose } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
 import { drawAura } from './readable.ts';
@@ -70,10 +71,8 @@ export interface W5Host {
   ate?(): void;
 }
 
-/** each hop prop's stand-in piece (w5-props.webp) until its own painted piece is cut */
-const PROP_STAND_IN: Record<HopPropKind, ArtPiece> = { pot: 'teapot', rug: 'silkLump', cup: 'teacup' };
-/** a trolley's stand-in art drawn this wide (its painted table is 226x202: 81 wide stands 72 tall, the trolley's height) */
-const TROLLEY_ART_W = 81;
+/** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */
+const PROP_PIECE = (p: { kind: HopPropKind; x: number }): W5BPiece => (p.kind === 'rug' ? (Math.round(p.x / 97) % 2 ? 'rugB' : 'rugA') : p.kind);
 /** home, it stands back in the hedge gap: drawn this far up the bank, behind the ferns, so its top (cup and napkin) shows over them */
 const TROLLEY_HOME_UP = 18;
 /** the ferns in front of a trolley's home (off its middle, toward the world's end its home is at; and wide): low enough (fern art
@@ -225,6 +224,7 @@ export class W5Play {
       }
     }
     if (w5.firefly) FLICKER_CLIPS.ready();
+    if (w5.trolleys?.length || w5.props?.length || w5.beds?.length || w5.stumps?.length) w5bArtReady();
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
     this.placeTrolleys();
@@ -234,7 +234,10 @@ export class W5Play {
   private placeTrolleys() {
     (this.w5.trolleys ?? []).forEach((tr, i) => {
       const st = this.trolleySt[i], pl = this.trolleyPl[i];
-      if (pl.body) Object.assign(pl.body, { x: st.x, broken: st.phase === 'home' });
+      // (with its seat out the cart is open over the seat's inner end: its solid body starts TROLLEY.seatUnder in from that end, so he sits
+      //  tucked under the tray's end, as painted)
+      const open = seatOut(st) ? TROLLEY.seatUnder : 0;
+      if (pl.body) Object.assign(pl.body, { x: st.seat < 0 ? st.x + open : st.x, width: TROLLEY.w - open, broken: st.phase === 'home' });
       if (pl.seat) {
         const sp = trolleySeat(tr, st.seat ? st : { ...st, seat: 1 });
         Object.assign(pl.seat, { x: sp.x0, broken: !seatOut(st) });
@@ -643,26 +646,28 @@ export class W5Play {
     });
   }
 
-  /** a polite trolley. STAND-INS (OWED until w5-props2.webp lands): its body is the painted set table with a napkin (teaTableNapkin), its
-   *  seat the painted lace ledge (doilyLong) folding out of its side; home, it stands back in the hedge gap, a little up the bank */
+  /** a polite trolley, painted (w5-props2.webp): folded, its seat end LEADING its travel (the art's seat end is its left: mirrored when it rolls
+   *  right), so it offers on the side it rolled toward him; offered, the offer frame (it grows only toward the seat, TROLLEY.seatOut) on the
+   *  seat's side. Home, it stands back in the hedge gap, a little up the bank, behind the ferns */
   private drawTrolley(ctx: CanvasRenderingContext2D, tr: Trolley, st: TrolleyState, t: number) {
     const home = st.phase === 'home';
-    const cx = st.x + TROLLEY.w / 2, b = tr.y - (home ? TROLLEY_HOME_UP : 0);
+    const b = tr.y + 1 - (home ? TROLLEY_HOME_UP : 0);
     // (a small rock as it rolls: its wheels on the bark)
-    const rock = st.phase === 'roll' ? Math.sin(t * 9 + st.x * 0.05) * 0.012 : 0;
-    drawW5(ctx, 'teaTableNapkin', cx, b + 2, TROLLEY_ART_W, { rot: rock, flip: st.dir < 0 });
-    const u = seatOpen(st);
-    if (u > 0 && st.seat) {
-      const sp = trolleySeat(tr, st);
-      const w = TROLLEY.seatW * (0.35 + 0.65 * u) + 4;
-      const x = st.seat > 0 ? st.x + TROLLEY.w + w / 2 - 6 : st.x - w / 2 + 6;
-      drawW5(ctx, 'doilyLong', x, sp.y + TROLLEY.seatUp, w);
+    const rot = st.phase === 'roll' ? Math.sin(t * 9 + st.x * 0.05) * 0.012 : 0;
+    if (st.seat && seatOpen(st) >= 0.5) {
+      const w = W5B_FRAMES.trolleyOffer.drawW;
+      const x0 = st.seat < 0 ? st.x - TROLLEY.seatOut : st.x;
+      drawW5b(ctx, 'trolleyOffer', x0 + w / 2, b, { flip: st.seat > 0, rot });
+      return;
     }
+    drawW5b(ctx, 'trolleyFolded', st.x + TROLLEY.w / 2, b, { flip: st.dir > 0, rot });
   }
 
   /** a find stump (the painted bare stump), its sparkle while its petal is still in it, and the petal popping out of it */
   private drawStump(ctx: CanvasRenderingContext2D, s: { x: number; y: number }, i: number, t: number) {
-    drawW5(ctx, 'fernStump', s.x, s.y + 4, STUMP.w);
+    // (the painted bare stump, its two takes by turn)
+    const piece = i % 2 ? 'stumpB' : 'stumpA';
+    drawW5b(ctx, piece, s.x, s.y + 2);
     const out = this.stumpOutAt[i];
     if (out < 0) {
       // (the sparkle: the painted spark, twinkling on the stump's top edge; brighter as he fills it)
@@ -670,7 +675,8 @@ export class W5Play {
       const f = Math.floor(t * 10 + i * 3) % 6;
       const a = 0.65 + 0.35 * Math.abs(Math.sin(t * 3.1 + i));
       // (42 world px at the least: it reads on bare bark at phone size, upright and sideways, ENG-W5A stills)
-      drawFx(ctx, `spark${f}`, s.x + STUMP.w * 0.18, s.y - STUMP.h * 0.92, 42 + 16 * k, { alpha: Math.min(1, a + 0.3 * k) });
+      // (on its flat cut top: the art's topY)
+      drawFx(ctx, `spark${f}`, s.x + STUMP.w * 0.12, s.y + 2 - W5B_FRAMES[piece].drawH + W5B_FRAMES[piece].topY + 6, 42 + 16 * k, { alpha: Math.min(1, a + 0.3 * k) });
       return;
     }
     const u = (this.clock - out) / STUMP.pop;
@@ -717,9 +723,9 @@ export class W5Play {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
     });
     this.drawShy(ctx, vis);
-    // (the hop props. STAND-INS (OWED until w5-props2.webp lands): the pot is the painted teapot, the rolled rug the painted silk lump,
-    //  the cup the painted teacup, each drawn at its prop's width standing on its floor)
-    for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5(ctx, PROP_STAND_IN[pr.kind], pr.x, pr.y + 2, HOP_PROP[pr.kind].w, { flip: !!pr.flip });
+    // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
+    for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5b(ctx, PROP_PIECE(pr), pr.x, pr.y + (HOP_PROP[pr.kind].soft ? SOFT_SINK : 1), { flip: !!pr.flip });
+    for (const d of w5.beds ?? []) if (vis(d.x, 200)) drawW5b(ctx, d.piece as W5BPiece, d.x, d.y + SOFT_SINK);
     (w5.trolleys ?? []).forEach((tr, i) => {
       if (vis(this.trolleySt[i].x, 200)) this.drawTrolley(ctx, tr, this.trolleySt[i], t);
       // (its home, a gap in the hedge: the painted ferns stand in front of its mouth (behind Pokey, who walks past in front of them), so

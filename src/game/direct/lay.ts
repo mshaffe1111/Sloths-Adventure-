@@ -49,7 +49,7 @@ import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import { MEECA_WARNINGS } from '../meecaLines.ts';
-import { HOP_PROP, HOP_PROP_MAX, SHY, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type TeaTable, type Trolley } from '../w5Kit.ts';
+import { HOP_PROP, HOP_PROP_MAX, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
@@ -306,6 +306,10 @@ export interface Beat {
    *  the floor at `floor`; each a block to the bed. Checked by propFaults: never higher than a plain hop clears, wholly on one floor, in
    *  no other piece */
   props?: Array<{ kind: HopPropKind; x: number; floor: number; flip?: true }>;
+  /** SOFT BEDS (World 5, ENG-W5B; w5Kit.ts SOFT_BED, the painted bolsters and moss beds): soft ground lying on the floor at `floor`, its
+   *  middle at x, at the painted size (`take` 'A' or 'B'; default by x); a soft step he walks or hops onto (stopped on it he sits). Checked
+   *  by propFaults as a prop is */
+  softBeds?: Array<{ kind: SoftBedKind; x: number; floor: number; take?: 'A' | 'B' }>;
   /** SHY ORCHIDS (World 5, ENG-W5B; w5Kit.ts SHY, stepShy): roadside orchids that close as he passes and open again behind him; dressing,
    *  never a floor or a cost; each stands on a floor at its x (shyFaults) */
   shyOrchids?: Array<{ x: number; floor: number; w?: number }>;
@@ -710,12 +714,13 @@ export function trolleyFaults(trolleys: readonly Trolley[], platforms: readonly 
  * it); a floor at its height runs under the whole of it (never in a gap, never hanging over an edge); and it sits inside no other piece:
  * no other platform's box (its own floor excepted), no other prop, no stump's spot, no trolley's stretch or home
  */
-export function propFaults(props: ReadonlyArray<HopProp & { id: number }>, platforms: readonly Platform[], stumps: readonly FindStump[], trolleys: readonly Trolley[]): string[] {
+export function propFaults(props: ReadonlyArray<{ kind: string; x: number; y: number; id: number; w?: number; h?: number }>, platforms: readonly Platform[], stumps: readonly FindStump[], trolleys: readonly Trolley[]): string[] {
   const out: string[] = [];
   const own = new Set(props.map((p) => p.id));
   const tro = new Set(trolleys.flatMap((t) => [t.body, t.seatId]));
+  const size = (p: { kind: string; w?: number; h?: number }) => (p.w !== undefined && p.h !== undefined ? { w: p.w, h: p.h } : HOP_PROP[p.kind as HopPropKind]);
   for (const [i, p] of props.entries()) {
-    const d = HOP_PROP[p.kind];
+    const d = size(p);
     const at = `the ${p.kind} at ${p.x}`, x0 = p.x - d.w / 2, x1 = p.x + d.w / 2;
     if (d.h > HOP_PROP_MAX) out.push(`${at}: ${d.h} px high, over a plain hop's ${HOP_PROP_MAX}`);
     const floors = platforms.filter((q) => !own.has(q.id) && !tro.has(q.id) && !q.broken && q.type === 'solid' && Math.abs(q.y - p.y) < 1);
@@ -725,7 +730,7 @@ export function propFaults(props: ReadonlyArray<HopProp & { id: number }>, platf
     const top = p.y - d.h;
     const other = platforms.find((q) => !own.has(q.id) && !tro.has(q.id) && !q.broken && q.x < x1 && q.x + q.width > x0 && q.y < p.y - 1 && q.y + q.height > top - 2);
     if (other) out.push(`${at}: inside another piece (the platform at ${other.x},${other.y})`);
-    for (const r of props.slice(i + 1)) if (Math.abs(r.y - p.y) < 1 && Math.abs(r.x - p.x) < (d.w + HOP_PROP[r.kind].w) / 2) out.push(`${at}: inside the ${r.kind} at ${r.x}`);
+    for (const r of props.slice(i + 1)) if (Math.abs(r.y - p.y) < 1 && Math.abs(r.x - p.x) < (d.w + size(r).w) / 2) out.push(`${at}: inside the ${r.kind} at ${r.x}`);
     if (stumps.some((s) => Math.abs(s.y - p.y) < 1 && Math.abs(s.x - p.x) < STUMP.reach + d.w / 2)) out.push(`${at}: on a stump's spot`);
     if (trolleys.some((t) => Math.abs(t.y - p.y) < 1 && x1 > t.x0 - TROLLEY.seatW && x0 < t.x1 + TROLLEY.seatW)) out.push(`${at}: in a trolley's stretch`);
   }
@@ -859,6 +864,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const stumps: FindStump[] = [];
   const trolleys: Trolley[] = [];
   const props: Array<HopProp & { id: number }> = [];
+  const beds: Array<SoftBed & { id: number; w: number }> = [];
   const shy: ShyOrchid[] = [];
   const carved: Carving[] = [], tables: TeaTable[] = [];
   const bloomPlats: Platform[] = [];
@@ -1067,7 +1073,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       tr.body = pid++;
       platforms.push({ id: tr.body, x: hx, y: r.floor - TROLLEY.h, width: TROLLEY.w, height: TROLLEY.h, type: 'solid', style: 'log', art: 'kit' } as Platform);
       tr.seatId = pid++;
-      platforms.push({ id: tr.seatId, x: hx - TROLLEY.seatW, y: r.floor - TROLLEY.seatUp, width: TROLLEY.seatW, height: TROLLEY.seatUp + 12, type: 'solid', style: 'log', art: 'kit', soft: true, broken: true } as Platform);
+      // (the seat: a soft step on its footplate, a block to the bed so he hops onto it, never walks into it; folded away until offered)
+      platforms.push({ id: tr.seatId, x: hx - TROLLEY.seatOut, y: r.floor - TROLLEY.seatUp, width: TROLLEY.seatW, height: Math.max(L.height - (r.floor - TROLLEY.seatUp), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true, broken: true } as Platform);
       trolleys.push(tr);
     }
     for (const o of b.shyOrchids ?? []) shy.push({ x: o.x, y: o.floor, w: o.w ?? SHY.w });
@@ -1086,6 +1093,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (b.firefly) {
       if (firefly) throw new Error(`direct level ${config.id}: beat '${b.name}': a second firefly (one a level)`);
       firefly = { x: b.firefly.x };
+    }
+    for (const r of b.softBeds ?? []) {
+      const bed = softBedOf(r.kind, r.take ? (r.take === 'A' ? 0 : 1) : ((Math.round(r.x / 97) % 2) as 0 | 1));
+      const id = pid++;
+      platforms.push({ id, x: r.x - bed.w / 2, y: r.floor - bed.up, width: bed.w, height: Math.max(L.height - (r.floor - bed.up), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true } as Platform);
+      beds.push({ piece: bed.piece, x: r.x, y: r.floor, up: bed.up, id, w: bed.w });
     }
     for (const r of b.props ?? []) {
       const d = HOP_PROP[r.kind];
@@ -1360,7 +1373,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (faultsS.length) throw new Error(`direct level ${config.id}: stumps: ${faultsS.join('; ')}`);
   const faultsT = trolleyFaults(trolleys, platforms, L, checkpoints);
   if (faultsT.length) throw new Error(`direct level ${config.id}: trolleys: ${faultsT.join('; ')}`);
-  const faultsP = propFaults(props, platforms, stumps, trolleys);
+  const faultsP = propFaults([...props, ...beds.map((d) => ({ kind: d.piece, x: d.x, y: d.y, id: d.id, w: d.w, h: d.up }))], platforms, stumps, trolleys);
   if (faultsP.length) throw new Error(`direct level ${config.id}: props: ${faultsP.join('; ')}`);
   // (a bloom over water: a teaching pool under it, or a flag within reach before it: bloomFaults)
   const faultsB = bloomFaults(bloomPlats, platforms, L.waterY, safeWater, checkpoints);
@@ -1368,7 +1381,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
   const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
   if (shyBad.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyBad.map((o) => `the orchid at ${o.x} has no floor under it`).join('; ')}`);
-  const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   const proto = {
     ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),

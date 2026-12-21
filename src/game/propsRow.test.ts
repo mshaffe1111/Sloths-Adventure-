@@ -19,7 +19,8 @@ import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { JUMP_RISE, WALL_H } from './physics.ts';
-import { HOP_PROP, HOP_PROP_MAX, type W5Extras } from './w5Kit.ts';
+import { HOP_PROP, HOP_PROP_MAX, SOFT_SINK, type W5Extras } from './w5Kit.ts';
+import { W5B_FRAMES } from './w5Props2Data.ts';
 import { PROPS_ROW as R, PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
 import type { Platform } from './types.ts';
 
@@ -43,7 +44,8 @@ const held = (sim: RealPlay) => (sim.e as unknown as { w5: { held: boolean } }).
 const plats = (sim: RealPlay) => (sim.e as unknown as { platforms: Platform[] }).platforms;
 
 test("the props' sizes, the one rule (pot and cup hard, the rug soft), and every one under a plain hop", () => {
-  assert.deepEqual(HOP_PROP, { pot: { w: 62, h: 50, soft: false }, rug: { w: 92, h: 40, soft: true }, cup: { w: 44, h: 34, soft: false } });
+  // (the art sets the sizes, ART-W5PROPS: the pot 62x35.7, the cup 41.3x34, the rolled rug 92x39.9 drawn 3 px into the ground)
+  assert.deepEqual(HOP_PROP, { pot: { w: 62, h: 35.7, soft: false }, rug: { w: 92, h: 36.9, soft: true }, cup: { w: 41.3, h: 34, soft: false } });
   assert.ok(HOP_PROP_MAX < JUMP_RISE - 30, 'a plain hop clears the tallest a prop may be, with room');
   for (const d of Object.values(HOP_PROP)) assert.ok(d.h <= HOP_PROP_MAX);
 });
@@ -168,3 +170,26 @@ for (const bot of Object.keys(CAST_BOTS)) {
     });
   }
 }
+
+test('the soft beds (painted bolster and moss bed): laid at the art\'s size as soft blocks, his feet where the art says; stopping on one sits him', () => {
+  const sim = (() => { setDifficulty('normal'); register(); try { return withFixtureConfig(threadFixtureLevel(PROPS_TOY), () => new RealPlay(PROPS_TOY, 1)); } finally { delete DIRECT_LEVELS[PROPS_TOY]; } })();
+  const beds = w5Of(sim).beds!;
+  assert.deepEqual(beds.map((d) => [d.piece, d.x]), [['mossBedB', R.beds.moss], ['bolsterA', R.beds.bolster]]);
+  for (const d of beds) {
+    const f = W5B_FRAMES[d.piece as 'mossBedB' | 'bolsterA'];
+    assert.equal(d.up, Math.round((f.drawH - SOFT_SINK - f.walkTopY) * 10) / 10, `${d.piece}: his feet at the art's walkTopY`);
+    const q = plats(sim).find((r) => r.soft && Math.abs(r.x + r.width / 2 - d.x) < 1)!;
+    assert.ok(q && Math.abs(q.width - f.drawW) < 0.01 && Math.abs(q.y - (d.y - d.up)) < 0.01 && q.height >= WALL_H, `${d.piece}: a soft block ${q?.width} wide`);
+    sim.stand(d.x, d.y - d.up);
+    sim.frame({ right: true });
+    let sat = false;
+    for (let k = 0; k < 30 * 2 && !sat; k++) {
+      sim.frame();
+      sat = held(sim);
+    }
+    assert.ok(sat, `${d.piece}: stopped on it, he sat`);
+    for (let k = 0; k < 30 * 4 && held(sim); k++) sim.frame(Math.floor(k / 4) % 2 ? { right: true } : { left: true });
+    assert.ok(!held(sim), 'wiggled free');
+    for (let k = 0; k < 20; k++) sim.frame();
+  }
+});
