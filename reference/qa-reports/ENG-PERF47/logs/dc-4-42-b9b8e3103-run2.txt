@@ -1,0 +1,37 @@
+draw check: 4-42 at q0, upright and sideways, 4 spots each
+[land 21:31:17] uncut spots: 4-42 land spot 0 (x 450): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 21:31:18] uncut spots: 4-42 port spot 0 (x 450): cut vs uncut 23 channel values differ (largest 1), 6 draws put back; control 0
+[land 21:31:22] uncut spots: 4-42 land spot 1 (x 2350): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 21:31:24] uncut spots: 4-42 port spot 1 (x 2350): cut vs uncut 0 channel values differ (largest 0), 7 draws put back; control 0
+[land 21:31:27] uncut spots: 4-42 land spot 2 (x 2350): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 21:31:29] uncut spots: 4-42 port spot 2 (x 2350): cut vs uncut 0 channel values differ (largest 0), 7 draws put back; control 0
+[land 21:31:32] uncut spots: 4-42 land spot 3 (x 3350): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 21:31:32] 4-42 land 51s 4 spots, 32 counted frames, 108 sites 
+[port 21:31:33] uncut spots: 4-42 port spot 3 (x 3350): cut vs uncut 0 channel values differ (largest 0), 4 draws put back; control 0
+[port 21:31:33] 4-42 port 51s 4 spots, 33 counted frames, 96 sites 
+
+✓ 4-42 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.94 (limit 7.5)
+    drawImageCalls 69.00 (limit 400)
+    fillStrokeCalls 668.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-42 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.92 (limit 7.5)
+    drawImageCalls 86.75 (limit 400)
+    fillStrokeCalls 933.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (77 s; raw results in /tmp/drawcheck-pzTwz2)
+EXIT 0

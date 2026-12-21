@@ -36,6 +36,11 @@ for (let si = 0; si < r.spots.length; si++) {
     console.log(`  ${(s.area / px).toFixed(3)} screens drawn  ${(s.changed / px).toFixed(3)} changed  (${s.area ? Math.round((100 * s.changed) / s.area) : 0}%)  ${s.n} draws  ${site}  [${[...s.sizes].slice(0, 4).join(' ')}]`);
   }
   console.log(`  total ${(tA / px).toFixed(3)} screens drawn, ${(tC / px).toFixed(3)} changed by leaving one out`);
+  if (sp.cover.cost) {
+    const c = sp.cover.cost;
+    console.log(`  the frame's time (ms, median, flushed): ${c.base.toFixed(2)} (again at the end ${c.base2.toFixed(2)}); each site's draws left out saves:`);
+    for (const q of c.sites.slice().sort((a, b) => b.ms - a.ms)) console.log(`    ${q.ms.toFixed(2).padStart(7)} ms  ${(by.get(q.site)?.area / px || 0).toFixed(3)} screens  ${q.site}`);
+  }
   if (sp.cover.groups) {
     console.log('  each site left out whole (its draws together):');
     for (const g of sp.cover.groups.slice().sort((a, b) => (by.get(b.site)?.area || 0) - (by.get(a.site)?.area || 0))) {

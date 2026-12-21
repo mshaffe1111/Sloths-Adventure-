@@ -29,7 +29,7 @@ for (const layout of [0, 3]) {
     const asked: string[] = [];
     e.callbacks.onLesson = (id: string) => asked.push(id);
     const P = rp.platforms.filter((p) => !p.broken);
-    const v = (e.vines as Array<{ x: number; topY: number; vineType?: string }>).filter((q) => wayDownTrunk(q, P)).sort((a, b) => a.topY - b.topY)[0];
+    const v = (e.vines as Array<{ x: number; topY: number; bottomY: number; vineType?: string }>).filter((q) => wayDownTrunk(q, P, e.mode.travel)).sort((a, b) => a.topY - b.topY)[0];
     assert.ok(v, 'a way-down trunk is laid');
     // (the floor at its top nearest the trunk: the trunk stands on it or just off its end, within the grab's reach)
     const off = (p: { x: number; width: number }) => Math.max(0, p.x - v.x, v.x - (p.x + p.width));

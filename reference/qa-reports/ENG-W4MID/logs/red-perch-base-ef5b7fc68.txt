@@ -1,0 +1,114 @@
+ef5b7fc68282fd7d68a0088ef4966203cdedaed5
+TAP version 13
+# Subtest: Dot's perch keeps off his box, centred on his middle (pokeyRect)
+not ok 1 - Dot's perch keeps off his box, centred on his middle (pokeyRect)
+  ---
+  duration_ms: 1.973428
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/perchMid.test.ts:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1000 !== 978
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 978
+  actual: 1000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/perchMid.test.ts:22:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the zone ahead of him on a vine reaches as far each side of his middle (aheadZone)
+not ok 2 - the zone ahead of him on a vine reaches as far each side of his middle (aheadZone)
+  ---
+  duration_ms: 0.43417
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/perchMid.test.ts:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    130..314
+    
+    444 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 444
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/perchMid.test.ts:30:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the ledge under his feet is the one his box stands on: a ledge ending 10 px left of his middle is under him (landingRects)
+not ok 3 - the ledge under his feet is the one his box stands on: a ledge ending 10 px left of his middle is under him (landingRects)
+  ---
+  duration_ms: 0.37904
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/perchMid.test.ts:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the ledge he stands on is not a landing ([{"x0":770,"y0":420,"x1":990,"y1":514}])
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/perchMid.test.ts:41:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the HUD goes see-through over him only where his box is (needsUnder)
+not ok 4 - the HUD goes see-through over him only where his box is (needsUnder)
+  ---
+  duration_ms: 0.2237
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/perchMid.test.ts:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a piece just right of his box is not over him
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/perchMid.test.ts:47:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 243.557303
+EXIT 1

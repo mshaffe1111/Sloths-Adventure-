@@ -1,0 +1,22 @@
+draw check: 9-1 at q0, upright and sideways, 4 spots each
+[port 00:30:16] uncut spots: 9-1 port spot 0 (x 875): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 00:30:19] uncut spots: 9-1 land spot 0 (x 875): cut vs uncut 6052 channel values differ (largest 35), 0 draws put back; control 0
+[port 00:30:21] uncut spots: 9-1 port spot 1 (x 10323): cut vs uncut 2843 channel values differ (largest 14), 0 draws put back; control 0
+[port 00:30:26] uncut spots: 9-1 port spot 2 (x 18075): cut vs uncut 2137 channel values differ (largest 29), 0 draws put back; control 0
+[land 00:30:26] uncut spots: 9-1 land spot 1 (x 10323): cut vs uncut 9255 channel values differ (largest 37), 0 draws put back; control 0
+[port 00:30:32] uncut spots: 9-1 port spot 3 (x 26140): cut vs uncut 436 channel values differ (largest 13), 0 draws put back; control 0
+[land 00:30:32] uncut spots: 9-1 land spot 2 (x 18075): cut vs uncut 9523 channel values differ (largest 30), 0 draws put back; control 0
+[port 00:30:32] 9-1 port 52s 4 spots, 32 counted frames, 111 sites 
+[land 00:30:37] uncut spots: 9-1 land spot 3 (x 26140): cut vs uncut 3874 channel values differ (largest 29), 0 draws put back; control 0
+[land 00:30:37] 9-1 land 56s 4 spots, 32 counted frames, 124 sites 
+
+✓ 9-1 port
+✓ 9-1 land
+  note shrunkOver2_5x 5.00 at spot 1 (x 10323) (reported; fails over 32)
+      src/game/protoArt.ts:983 (drawBranchArt) 3.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (86 s; raw results in /tmp/drawcheck-DbRD9v)
+EXIT 0

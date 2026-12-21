@@ -30,7 +30,6 @@ import { ROCK, rockFits, type RockDrop } from './rockfall.ts';
 import { PATIENCE, type PatienceSpot } from './patience.ts';
 import { DOT_HELP, KNOT_TEACH, type Chime, type DotKnot } from './w4Kit.ts';
 import { buildWaterfallSteps } from './w4Stage43.ts';
-import { buildLongDrop } from './w4LongDrop.ts';
 import { buildStiltClimb } from './w6Stages.ts';
 import { buildSlideStage } from './w7Slide.ts';
 import { buildLanternRun } from './w8Lantern.ts';
@@ -520,7 +519,6 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
   if (plan === '4-1') return buildKapok(config, seed, false, true);
   if (plan === '4-3') return buildWaterfallSteps(config, seed);
   if (plan === '4-6') return buildKapok(config, seed, false, false, true);
-  if (plan === '4-7') return buildLongDrop(config, seed);
   if (plan === '7-4') return buildSlideStage(config, seed);
   if (plan === '8-4') return buildLanternRun(config, seed);
   if (plan === '4-9') return buildAerie(config, seed);

@@ -104,7 +104,7 @@ export function petalPass<T extends GeneratedStage>(stage: T, out?: PetalOut): T
       const arc = offArc(stage, added);
       // (and the swing checks' own reach, flowerReach.ts, which the stages' tests hold every pickup to)
       const glide = skillHeldAt('glide', (stage.config.worldIndex - 1) * 10 + stage.config.miniIndex);
-      const bad = new Set(badPickups({ platforms: stage.platforms, vines: stage.vines, ropes: stage.ropes, waterY: stage.waterY, glide }, added));
+      const bad = new Set(badPickups({ platforms: stage.platforms, vines: stage.vines, ropes: stage.ropes, waterY: stage.waterY, glide, moss: stage.moss }, added));
       // (and none only a silk line reaches: a ledge up a silk line is that line's own reward, its cocoons; World 5)
       if (stage.vines.some((v) => v.silk)) {
         for (const e of validateStage({ ...stage, vines: stage.vines.filter((v) => !v.silk) }, reachOpts(stage)).errors) {

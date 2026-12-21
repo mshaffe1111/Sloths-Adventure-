@@ -1,0 +1,11 @@
+normal pickupCheck []
+normal realReach exit false missed 36 [["flower",12000,2954],["flower",12300,3111],["flower",14510,3516],["flower",14680,3516],["flower",14850,3516],["heart",15910,4034],["flower",16250,4046],["flower",16420,4046],["flower",19850,4406],["flower",20020,4406],["flower",20190,4406],["flower",21650,5052],["flower",22150,5272],["flower",22950,5592],["flower",23250,5675],["flower",25550,5919],["flower",25950,6097],["flower",28450,6222],["flower",28950,6442],["flower",29650,6737],["flower",29950,6832],["flower",31600,6296],["flower",31950,6390],["flower",32250,6532],["flower",34500,6653],["flower",34900,6808],["flower",35700,6936],["flower",36100,7083],["flower",36900,7206],["flower",37300,7353],["flower",38100,7476],["flower",38500,7623],["flower",40900,8242],["flower",41400,8462],["flower",44500,8559],["flower",45000,8746]] traps ["p1.0","p2.1","p3.2","p4.3","p5.4","v1"] dieOnly 0 [] level-check platforms the engine never reaches [6,7,8,9,10,11,12,14,13,15,16,17,18,20,19,21,22,23] trials 492 3 s
+  note explore: 10 moves, 3404 frames
+  note deep: 14 moves, 3648 frames
+  note collect: 430 moves, 61989 frames
+easy pickupCheck []
+easy realReach exit true missed 0 [] traps ["p8.7","p10.9"] dieOnly 0 [] level-check platforms the engine never reaches [] trials 215 2 s
+  note explore: 46 moves, 16789 frames
+  note deep: 46 moves, 16789 frames
+  note collect: 46 moves, 16789 frames
+EXIT 0

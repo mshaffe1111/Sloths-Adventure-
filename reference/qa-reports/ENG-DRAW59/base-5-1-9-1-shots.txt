@@ -1,0 +1,88 @@
+draw check: 5-1, 9-1 at q0, upright and sideways, 4 spots each
+[land 00:20:50] uncut spots: 5-1 land spot 0 (x 1029): cut vs uncut 0 channel values differ (largest 0), 6 draws put back; control 0
+[port 00:20:51] uncut spots: 5-1 port spot 0 (x 1029): cut vs uncut 0 channel values differ (largest 0), 4 draws put back; control 0
+[land 00:20:58] uncut spots: 5-1 land spot 1 (x 19732): cut vs uncut 0 channel values differ (largest 0), 7 draws put back; control 0
+[port 00:20:59] uncut spots: 5-1 port spot 1 (x 19732): cut vs uncut 0 channel values differ (largest 0), 7 draws put back; control 0
+[land 00:21:06] uncut spots: 5-1 land spot 2 (x 31333): cut vs uncut 0 channel values differ (largest 0), 7 draws put back; control 0
+[port 00:21:06] uncut spots: 5-1 port spot 2 (x 31333): cut vs uncut 0 channel values differ (largest 0), 5 draws put back; control 0
+[port 00:21:13] uncut spots: 5-1 port spot 3 (x 37999): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 00:21:13] 5-1 port 74s 4 spots, 34 counted frames, 150 sites 
+[land 00:21:13] uncut spots: 5-1 land spot 3 (x 37999): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 00:21:13] 5-1 land 74s 4 spots, 32 counted frames, 144 sites 
+[port 00:22:02] uncut spots: 9-1 port spot 0 (x 875): cut vs uncut 0 channel values differ (largest 0), 4 draws put back; control 0
+[land 00:22:03] uncut spots: 9-1 land spot 0 (x 875): cut vs uncut 0 channel values differ (largest 0), 6 draws put back; control 0
+[port 00:22:08] uncut spots: 9-1 port spot 1 (x 10323): cut vs uncut 0 channel values differ (largest 0), 5 draws put back; control 0
+[land 00:22:10] uncut spots: 9-1 land spot 1 (x 10323): cut vs uncut 0 channel values differ (largest 0), 6 draws put back; control 0
+[port 00:22:14] uncut spots: 9-1 port spot 2 (x 18075): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[land 00:22:16] uncut spots: 9-1 land spot 2 (x 18075): cut vs uncut 0 channel values differ (largest 0), 7 draws put back; control 0
+[port 00:22:20] uncut spots: 9-1 port spot 3 (x 26140): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 00:22:20] 9-1 port 67s 4 spots, 32 counted frames, 111 sites 
+[land 00:22:22] uncut spots: 9-1 land spot 3 (x 26140): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 00:22:22] 9-1 land 69s 4 spots, 32 counted frames, 124 sites 
+
+✗ 5-1 port
+    gradients 4.11 (limit 2)
+  ✗ gradients 4.11 at spot 1 (x 19732) > limit 2
+      src/game/w5Look.ts:1440 (drawShrineArt) 0.53/frame  | const lg = ctx.createRadialGradient(lx, ground - lh * 0.52, 2, lx, ground - lh * 0.52, 34)
+      src/game/w5Look.ts:1500 (drawPennant) 0.26/frame  | const g = ctx.createRadialGradient(x + 14, ground - 66, 4, x + 14, ground - 66, 66);
+      src/game/w5Look.ts:1561 (w5LightFor) 0.26/frame  | const g = ctx.createLinearGradient(0, 0, vw * 0.4, vh);
+      src/game/w5Look.ts:1565 (w5LightFor) 0.26/frame  | const sun = ctx.createRadialGradient(vw * 0.1, -vh * 0.1, 0, vw * 0.1, -vh * 0.1, Math.max
+      src/game/w5Look.ts:1573 (w5LightFor) 0.26/frame  | const beam = ctx.createLinearGradient(0, 0, vh * 0.35, vh);
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.95 (limit 7.5)
+    drawImageCalls 71.00 (limit 400)
+    fillStrokeCalls 392.00 (limit 1800)
+    clips 0.33 (limit 19)
+    shrunkOver2_5x 0.13 (limit 32)
+  note shrunkOver2_5x 0.13 at spot 2 (x 31333) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.03/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 9-1 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.26 (limit 7.5)
+    drawImageCalls 159.50 (limit 400)
+    fillStrokeCalls 1188.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✗ 5-1 land
+    gradients 3.00 (limit 2)
+  ✗ gradients 3.00 at spot 3 (x 37999) > limit 2
+      src/game/w5Look.ts:1440 (drawShrineArt) 0.50/frame  | const lg = ctx.createRadialGradient(lx, ground - lh * 0.52, 2, lx, ground - lh * 0.52, 34)
+      src/game/w5Look.ts:1500 (drawPennant) 0.25/frame  | const g = ctx.createRadialGradient(x + 14, ground - 66, 4, x + 14, ground - 66, 66);
+      src/game/w5Look.ts:1454 (drawShrineArt) 0.25/frame  | const dg = ctx.createRadialGradient(dx, dy, 2, dx, dy, h * 0.2);
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.56 (limit 7.5)
+    drawImageCalls 119.00 (limit 400)
+    fillStrokeCalls 641.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 8.00 (limit 32)
+  note shrunkOver2_5x 8.00 at spot 2 (x 31333) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 3.09/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 1.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✗ 9-1 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.97 (limit 7.5)
+    drawImageCalls 227.25 (limit 400)
+    fillStrokeCalls 1820.00 (limit 1800)
+  ✗ fillStrokeCalls 1820.00 at spot 1 (x 10323) > limit 1800
+      src/game/flora.ts:696 (fernFrond) 837.00/frame  | ctx.fill();
+      src/game/envPlants.ts:661 (ohia) 288.00/frame  | ctx.stroke();
+      src/game/rainforest.ts:32 (leaf) 90.00/frame  | ctx.fill();
+      src/game/rainforest.ts:40 (leaf) 90.00/frame  | ctx.fill();
+      src/game/flora.ts:705 (fernFrond) 46.50/frame  | ctx.stroke();
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 5.00 (limit 32)
+  note shrunkOver2_5x 5.00 at spot 1 (x 10323) (reported; fails over 32)
+      src/game/protoArt.ts:983 (drawBranchArt) 3.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+FAIL: 3 breach(es) (182 s; raw results in /tmp/drawcheck-qPq3zX)
+EXIT 1

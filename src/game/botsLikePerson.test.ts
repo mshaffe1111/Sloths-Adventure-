@@ -8,12 +8,16 @@
  *      to the way, never jumping back off it toward the lip he was thrown from (followVine).
  *   4. a crumble: he never stands a beat on one (the pad pause, padPause), as on 4-9's crumbling ledge at a vine's top.
  *   5. a horn lookout's veils (4-8's floor V): in a veil he waits at its far side, and he holds the stick across a dash (hidePlan, rhythm).
+ *   6. crumbling stepping stones (4-9's ring 2), told of the leaf: he lets the leaf go over the stone he lands on (leafDrop).
+ *   7. a moss run's dip before its lip (4-7's last run): riding it forward is never a fall back (mossRide). On a line with no moss in the
+ *      engine (moss is 4-7's piece) the toy has nothing to ride and is skipped.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
-import { withFixtureConfig } from './realPlay.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { LEAF_TEACH } from './direct/leafHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { HORN_LOOK_TOY, hornLookToyLayout } from './direct/hornLookHarness.ts';
@@ -175,6 +179,70 @@ test('a horn lookout\'s veils spread as 4-8\'s floor V: every bot waits at a vei
     for (const [bot, setting] of [['kid', 'easy'], ['kid', 'normal'], ['child', 'normal'], ['child', 'easy'], ['adult', 'normal']] as const) for (const seed of [1, 2]) {
       const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed));
       assert.ok(r.pass && r.rescues === 0, `${bot} ${setting} seed ${seed}: ${r.end}, ${r.rescues} rescues, stuck ${JSON.stringify(r.stuck)}`);
+    }
+  } finally {
+    delete DIRECT_LEVELS[id];
+  }
+});
+
+/**
+ * 4-9 ring 2's crumbling stepping stones, as laid on Easy (130 px stones, 120 px gaps, 270 px over the zone's floor), told of the leaf.
+ * Hopping off the ledge, the leaf opened as he fell (overDeep: the zone under the gap) and was kept to the ground, so he floated on past
+ * the stone into the zone (kid Easy 7, x 10,162 at 11 px over its top, past its end at 10,150), three times, rescued. DIRECT-49's scripted
+ * thumb (logs/runC-thumb.txt: hold right, jump at each edge) crosses them. A person lets go over the stone he lands on.
+ */
+for (const [name, who] of WHO) {
+  test(`${name}: told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one`, () => {
+    for (const seed of [1, 2, 3]) {
+      const stones = [0, 1, 2, 3].map((i) => ({ ...block(10 + i, 1150 + i * 250, Y, 130), type: 'fragile' }) as Platform);
+      const route = Array.from({ length: 200 }, (_, i) => ({ x: 100 + i * 24, y: Y }));
+      const r = new FirstTimerRun('1-1', seed, who, { route, cap: 14, rescueAfter: 1000 });
+      r.sim.bare([block(1, 0, Y, 1030), ...stones, block(2, 2270, Y, 2600), block(3, 0, Y + 270, 5000, 300)]);
+      (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+      (r as unknown as { learned: Set<string> }).learned.add('glide');
+      r.sim.stand(600, Y);
+      r.prog.relocate(r.sim.p);
+      let fell = false;
+      const frame = r.sim.frame.bind(r.sim);
+      r.sim.frame = (pad) => {
+        frame(pad);
+        if (r.sim.p.grounded && r.sim.p.y > Y + 100) fell = true;
+      };
+      r.play();
+      assert.ok(!fell, `seed ${seed}: fell into the zone (now x ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)})`);
+      assert.ok(r.sim.p.x > 2400, `seed ${seed}: never across (x ${Math.round(r.sim.p.x)})`);
+    }
+  });
+}
+
+/**
+ * 4-7's last run, as laid on Easy (x 46,150-48,250, shifted by -45,750, -4,360): moss into a dip, a small rise, down to the lip over a catch
+ * 600 px under it, a vine up from the catch to the shrine's ledge. Riding the dip at full speed with no input, the route's next point past
+ * it sits lower, and the off-route rewind counted the ride as falls back: kid and adult Easy 0/40, 'fell back down from here 3 times' at
+ * x ~47,074. A person just rides it; DIRECT-47B's scripted run reaches the shrine on Easy (164.5 s).
+ */
+function mossDipRow(): unknown {
+  return {
+    width: 4400, height: 2000, spawn: { x: 160, floor: 500 }, exit: { x: 3640, floor: 320 },
+    beats: [
+      { name: 'A the top', x0: 0, x1: 400, floors: [{ x0: 0, x1: 400, y: 500, style: 'moss_stone' }], says: [{ x: 220, text: LEAF_TEACH, teach: true }] },
+      { name: 'B the run', x0: 400, x1: 2500, moss: [{ pts: [{ x: 400, y: 500 }, { x: 1200, y: 800 }, { x: 1500, y: 750 }, { x: 2300, y: 1060 }, { x: 2500, y: 1020 }], ends: ['ground', 'lip'] }] },
+      { name: 'C the catch', x0: 2500, x1: 3200, floors: [{ x0: 2500, x1: 3200, y: 1620, style: 'moss_stone' }], climbs: [{ x: 3176, top: 320, bottom: 1620 }] },
+      { name: 'D the top', x0: 3200, x1: 4400, floors: [{ x0: 3200, x1: 4400, y: 320, style: 'moss_stone' }] },
+    ],
+  };
+}
+
+test('4-7\'s last moss run, its dip before the lip: the kid and the adult on Easy ride it, never "fell back down", no rescue', (t) => {
+  const id = HORN_LOOK_TOY;
+  const row = mossDipRow() as ReturnType<typeof hornLookToyLayout>;
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: row, easy: row }] };
+  try {
+    const runs = withFixtureConfig(threadFixtureLevel(id), () => ((new RealPlay(id, 1) as unknown as { e: { mossPaths?: unknown[] } }).e.mossPaths ?? []).length);
+    if (!runs) { t.skip('no moss in this engine (4-7\'s piece)'); return; }
+    for (const bot of ['kid', 'adult'] as const) for (const seed of [1, 2]) {
+      const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, 'easy', id, seed));
+      assert.ok(r.pass && r.rescues === 0, `${bot} easy seed ${seed}: ${r.end}, ${r.rescues} rescues, stuck ${JSON.stringify(r.stuck)}`);
     }
   } finally {
     delete DIRECT_LEVELS[id];

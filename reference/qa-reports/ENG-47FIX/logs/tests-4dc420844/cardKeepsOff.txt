@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: her card is never under the score's pill or its +N when it blooms: its place is kept off while it is hidden too
+ok 1 - her card is never under the score's pill or its +N when it blooms: its place is kept off while it is hidden too
+  ---
+  duration_ms: 9.876271
+  type: 'test'
+  ...
+# Subtest: the check catches a planted fault: the old rule, kept off only while it shows
+ok 2 - the check catches a planted fault: the old rule, kept off only while it shows
+  ---
+  duration_ms: 2.890661
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 292.802845
+EXIT 0

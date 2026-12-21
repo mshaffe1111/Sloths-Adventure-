@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: normal: at the lip's shrine he steps off and sails down into the white; the clear waits for it; no life lost, no word
+ok 1 - normal: at the lip's shrine he steps off and sails down into the white; the clear waits for it; no life lost, no word
+  ---
+  duration_ms: 63.929837
+  type: 'test'
+  ...
+# Subtest: normal: a tap during the ending ends it at once
+ok 2 - normal: a tap during the ending ends it at once
+  ---
+  duration_ms: 6.330281
+  type: 'test'
+  ...
+# Subtest: easy: at the lip's shrine he steps off and sails down into the white; the clear waits for it; no life lost, no word
+ok 3 - easy: at the lip's shrine he steps off and sails down into the white; the clear waits for it; no life lost, no word
+  ---
+  duration_ms: 16.778246
+  type: 'test'
+  ...
+# Subtest: easy: a tap during the ending ends it at once
+ok 4 - easy: a tap during the ending ends it at once
+  ---
+  duration_ms: 5.707411
+  type: 'test'
+  ...
+# Subtest: the builder's check (planted): an edge no floor ends at, a ledge under the sail, and a white that hides him early, do not lay
+ok 5 - the builder's check (planted): an edge no floor ends at, a ledge under the sail, and a white that hides him early, do not lay
+  ---
+  duration_ms: 2.763786
+  type: 'test'
+  ...
+# Subtest: the carry hook moves nothing else: no piece carrying him, a fall costs one life and sets him back at his flag (1-1, and 4-43 before its shrine)
+ok 6 - the carry hook moves nothing else: no piece carrying him, a fall costs one life and sets him back at his flag (1-1, and 4-43 before its shrine)
+  ---
+  duration_ms: 133.153818
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 880.59848
+EXIT 0

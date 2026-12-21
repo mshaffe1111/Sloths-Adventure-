@@ -1,0 +1,285 @@
+diff --git a/src/game/drawCounts59.test.ts b/src/game/drawCounts59.test.ts
+index 36f00d12b..83c44436c 100644
+--- a/src/game/drawCounts59.test.ts
++++ b/src/game/drawCounts59.test.ts
+@@ -71,11 +71,11 @@ test('a fern frond is two leaflet fills (one per colour) and one stroke, whateve
+   }
+ });
+ 
+-test('an ohia is its trunk, two branches and two pompom strokes a tip (one per colour)', () => {
++test('an ohia is its trunk, two branches and 11 pompom strokes a tip (each run of one colour, in the threads\' own order)', () => {
+   const look = { leaves: ['#7ab04a', '#c8c02a'], ground: { outline: '#111', stone: '#777' }, haze: '#999' } as unknown as Look;
+   const { ctx, strokes } = recorder();
+   EXTRA_PLANTS.ohia.draw(ctx, 100, 300, 40, look, dice(7));
+-  assert.equal(strokes(), 1 + 2 + 3 * 2, `${strokes()} strokes`);
++  assert.equal(strokes(), 1 + 2 + 3 * 11, `${strokes()} strokes`);
+ });
+ 
+ test('gradCache: a radial gradient with the same circles and stops is made once per context', () => {
+diff --git a/src/game/envPlants.ts b/src/game/envPlants.ts
+index cbd126f1b..41cfd5f67 100644
+--- a/src/game/envPlants.ts
++++ b/src/game/envPlants.ts
+@@ -654,30 +654,20 @@ const ohia: PlantFn = (ctx, x, y, s, look, r) => {
+     const col = '#e8281a';
+     glowDot(ctx, tx, ty, s * 0.4, col, 0.3);
+     ctx.lineWidth = 1.6;
+-    if (opaqueMerge(ctx, col, LEHUA_HI)) {
+-      // the pompom's 16 threads in one stroke per colour, the light ones last (as the last thread, k 15, is): 2 strokes a tip in place of
+-      // 16 (an ohia was 289 of 9-1's 1,820 fills and strokes a frame; it blends its glow, so it is never baked: ENG-DRAW59)
+-      for (let p = 0; p < 2; p++) {
+-        const hi = p === 1;
+-        ctx.strokeStyle = hi ? LEHUA_HI : col;
++    // (the 16 threads in their own order, each run of threads of one colour in one stroke: 11 strokes a tip in place of 16, every thread
++    //  stacked over the ones before it as it was, so the pompom's middle is the colour it was. An ohia blends its glow, so it is never
++    //  baked; it was 289 of 9-1's 1,820 fills and strokes a frame: ENG-DRAW59. A see-through colour strokes each thread alone.)
++    const merge = opaqueMerge(ctx, col, LEHUA_HI) && !(globalThis as unknown as { __old59?: boolean }).__old59;
++    for (let k = 0; k < 16; k++) {
++      const c = k % 3 ? col : LEHUA_HI;
++      if (!merge || k === 0 || c !== ((k - 1) % 3 ? col : LEHUA_HI)) {
++        ctx.strokeStyle = c;
+         ctx.beginPath();
+-        for (let k = 0; k < 16; k++) {
+-          if (!(k % 3) !== hi) continue;
+-          const a = (k / 16) * TAU;
+-          ctx.moveTo(tx, ty);
+-          ctx.lineTo(tx + Math.cos(a) * s * 0.17, ty + Math.sin(a) * s * 0.17);
+-        }
+-        ctx.stroke();
+-      }
+-    } else {
+-      for (let k = 0; k < 16; k++) {
+-        const a = (k / 16) * TAU;
+-        ctx.strokeStyle = k % 3 ? col : LEHUA_HI;
+-        ctx.beginPath();
+-        ctx.moveTo(tx, ty);
+-        ctx.lineTo(tx + Math.cos(a) * s * 0.17, ty + Math.sin(a) * s * 0.17);
+-        ctx.stroke();
+       }
++      const a = (k / 16) * TAU;
++      ctx.moveTo(tx, ty);
++      ctx.lineTo(tx + Math.cos(a) * s * 0.17, ty + Math.sin(a) * s * 0.17);
++      if (!merge || k === 15 || c !== ((k + 1) % 3 ? col : LEHUA_HI)) ctx.stroke();
+     }
+   }
+ };
+diff --git a/src/game/flora.ts b/src/game/flora.ts
+index 7d69bcca9..d6e1052a3 100644
+--- a/src/game/flora.ts
++++ b/src/game/flora.ts
+@@ -698,7 +698,7 @@ export function fernFrond(ctx: CanvasRenderingContext2D, x: number, y: number, l
+   // frond in place of 2 per leaflet pair: fernFrond was 839 of 9-1's 1,820 fills and strokes a frame (ENG-DRAW59). The dice are rolled
+   // in the same order (one a leaflet pair, first to last), so every frond is the shape it was. A see-through colour or a faded or
+   // blended draw keeps one fill a leaflet (artKit.ts opaqueMerge).
+-  if (n <= LEAF_MAX && opaqueMerge(ctx, t.light, t.mid)) {
++  if (n <= LEAF_MAX && opaqueMerge(ctx, t.light, t.mid) && !(globalThis as unknown as { __old59?: boolean }).__old59) {
+     for (let i = 1; i < n; i++) LEAF_LL[i] = len * 0.3 * Math.sin(Math.PI * Math.pow(i / n, 0.7)) * (0.9 + r() * 0.2);
+     for (const side of SIDES) {
+       ctx.fillStyle = side < 0 ? t.light : t.mid;
+diff --git a/src/game/w5Look.ts b/src/game/w5Look.ts
+index 322252642..74de91aab 100644
+--- a/src/game/w5Look.ts
++++ b/src/game/w5Look.ts
+@@ -1427,6 +1427,7 @@ export function drawPinkBell(ctx: CanvasRenderingContext2D, x: number, ground: n
+  * what Dot explains): false then, and until the sheet has loaded.
+  */
+ export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: number, t: number, locked: boolean): boolean {
++  if ((globalThis as unknown as { __old59?: boolean }).__old59) return drawShrineArtOld(ctx, x, ground, t, locked);
+   if (locked || atlas?.frames.shrine || !w5ArtReady()) return false;
+   const piece = paintedFor('shrine', x) ?? 'totem';
+   const h = 262;
+@@ -1482,6 +1483,7 @@ export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground:
+  * reached, it glows gold. False until loaded.
+  */
+ export function drawPennant(ctx: CanvasRenderingContext2D, x: number, ground: number, reached: boolean, t: number): boolean {
++  if ((globalThis as unknown as { __old59?: boolean }).__old59) return drawPennantOld(ctx, x, ground, reached, t);
+   if (atlas?.frames.flag || !w5ArtReady()) return false;
+   const piece = paintedFor('flag', x) ?? 'flag';
+   // (where the pole stands across each picture)
+@@ -1504,6 +1506,7 @@ export function drawPennant(ctx: CanvasRenderingContext2D, x: number, ground: nu
+ 
+ /** the golden afternoon (5-1 to 5-3), the dusk and the misty violet twilight: a wash over the whole view, never night */
+ export function drawW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: number, mood: 'gold' | 'dusk' | 'twilight', t: number) {
++  if ((globalThis as unknown as { __old59?: boolean }).__old59) return drawW5LightOld(ctx, vw, vh, mood, t);
+   const L = w5LightFor(ctx, mood);
+   ctx.save();
+   if (L.sun) {
+@@ -1639,3 +1642,159 @@ export function drawSleepyOnPokey(ctx: CanvasRenderingContext2D, x: number, y: n
+   ctx.fill();
+   ctx.restore();
+ }
++
++function drawShrineArtOld(ctx: CanvasRenderingContext2D, x: number, ground: number, t: number, locked: boolean): boolean {
++  if (locked || atlas?.frames.shrine || !w5ArtReady()) return false;
++  const piece = paintedFor('shrine', x) ?? 'totem';
++  const h = 262;
++  const w = w5Width(piece, h);
++  // the lanterns first (behind it), their flames breathing
++  for (const s of [-1, 1] as const) {
++    const lp: ArtPiece = s < 0 ? 'lantern' : 'lantern2';
++    const lx = x + s * (w * 0.5 + 34);
++    const lh = 78;
++    drawW5(ctx, lp, lx, ground + 2, w5Width(lp, lh));
++    const fl = 0.75 + 0.25 * Math.sin(t * 7 + s * 2) * Math.sin(t * 3.1 + s);
++    const lg = ctx.createRadialGradient(lx, ground - lh * 0.52, 2, lx, ground - lh * 0.52, 34);
++    lg.addColorStop(0, `rgba(255, 220, 140, ${0.5 * fl})`);
++    lg.addColorStop(1, 'rgba(255, 220, 140, 0)');
++    ctx.fillStyle = lg;
++    ctx.beginPath();
++    ctx.arc(lx, ground - lh * 0.52, 34, 0, Math.PI * 2);
++    ctx.fill();
++  }
++  drawW5(ctx, piece, x, ground + 4, w);
++  // warm light in the little door (it is open: this is the way on)
++  const dx = x + (piece === 'totem' ? 0.04 : -0.05) * w;
++  const dy = ground - h * 0.16;
++  ctx.save();
++  ctx.globalCompositeOperation = 'lighter';
++  const dg = ctx.createRadialGradient(dx, dy, 2, dx, dy, h * 0.2);
++  const br = 0.8 + 0.2 * Math.sin(t * 2.2);
++  dg.addColorStop(0, `rgba(255, 226, 150, ${0.55 * br})`);
++  dg.addColorStop(0.6, `rgba(255, 200, 120, ${0.18 * br})`);
++  dg.addColorStop(1, 'rgba(255, 200, 120, 0)');
++  ctx.fillStyle = dg;
++  ctx.beginPath();
++  ctx.arc(dx, dy, h * 0.2, 0, Math.PI * 2);
++  ctx.fill();
++  ctx.restore();
++  // the prompt, a little over his head (as the plain shrine has it)
++  const y = ground - 118 + Math.sin(t * 5) * 4;
++  ctx.save();
++  ctx.font = `bold 15px ${FONT_UI}`;
++  ctx.textAlign = 'center';
++  ctx.textBaseline = 'middle';
++  ctx.lineWidth = 4;
++  ctx.lineJoin = 'round';
++  ctx.strokeStyle = 'rgba(6, 30, 22, 0.85)';
++  // (kept inside the screen near its edge, the caret still over the door: labelSafe.ts)
++  const tx = safeLabelX(ctx, 'Touch the door!', dx);
++  ctx.strokeText('Touch the door!', tx, y);
++  ctx.fillStyle = '#fde047';
++  ctx.fillText('Touch the door!', tx, y);
++  ctx.beginPath();
++  ctx.moveTo(dx - 6, y + 12);
++  ctx.lineTo(dx + 6, y + 12);
++  ctx.lineTo(dx, y + 19);
++  ctx.closePath();
++  ctx.fill();
++  ctx.restore();
++  return true;
++}
++
++function drawPennantOld(ctx: CanvasRenderingContext2D, x: number, ground: number, reached: boolean, t: number): boolean {
++  if (atlas?.frames.flag || !w5ArtReady()) return false;
++  const piece = paintedFor('flag', x) ?? 'flag';
++  // (where the pole stands across each picture)
++  const pole = piece === 'flag' ? 0.12 : 0.36;
++  const h = 108;
++  const w = w5Width(piece, h);
++  if (reached) {
++    const g = ctx.createRadialGradient(x + 14, ground - 66, 4, x + 14, ground - 66, 66);
++    g.addColorStop(0, 'rgba(253, 224, 71, 0.5)');
++    g.addColorStop(1, 'rgba(253, 224, 71, 0)');
++    ctx.fillStyle = g;
++    ctx.beginPath();
++    ctx.arc(x + 14, ground - 66, 66, 0, Math.PI * 2);
++    ctx.fill();
++  }
++  ctx.save();
++  ctx.translate(x, ground + 3);
++  // (a stir in the air: the pennant leans a hair about its foot)
++  ctx.rotate(Math.sin(t * 2.4 + x * 0.01) * 0.018);
++  drawW5(ctx, piece, (0.5 - pole) * w, 0, w);
++  ctx.restore();
++  return true;
++}
++
++function drawW5LightOld(ctx: CanvasRenderingContext2D, vw: number, vh: number, mood: 'gold' | 'dusk' | 'twilight', t: number) {
++  const L = w5LightForOld(ctx, vw, vh, mood);
++  ctx.save();
++  if (L.sun) {
++    // the low sun from the upper left: a warm glow screened over the view (it lightens and warms, never muddies the lilac)
++    ctx.globalCompositeOperation = 'screen';
++    ctx.fillStyle = L.sun;
++    ctx.fillRect(0, 0, vw, vh);
++    ctx.globalCompositeOperation = 'source-over';
++  }
++  ctx.fillStyle = L.wash;
++  ctx.fillRect(0, 0, vw, vh);
++  if (L.beam) {
++    // long, soft sunbeams slanting down through the canopy (one gradient, laid at each beam by a shift at the fill)
++    ctx.globalCompositeOperation = 'lighter';
++    ctx.fillStyle = L.beam;
++    for (let i = 0; i < 3; i++) {
++      const bx = ((i * 0.37 + 0.12 + Math.sin(t * 0.05 + i) * 0.02) % 1) * vw;
++      ctx.beginPath();
++      ctx.moveTo(bx - 30, 0);
++      ctx.lineTo(bx + 40, 0);
++      ctx.lineTo(bx + vh * 0.35 + 90, vh);
++      ctx.lineTo(bx + vh * 0.35 - 20, vh);
++      ctx.closePath();
++      ctx.translate(bx, 0);
++      ctx.fill();
++      ctx.translate(-bx, 0);
++    }
++  }
++  ctx.restore();
++}
++
++/**
++ * drawW5Light's gradients, kept for the view's size and the mood (PERFORMANCE-RULES §2.3: it made 2-5 a frame); the beam's is made in
++ * its own place and shifted to each beam, so the slow drift of the beams makes none.
++ */
++const w5LightOld = { vw: -1, vh: -1, mood: '', sun: null as CanvasGradient | null, wash: null as unknown as CanvasGradient, beam: null as CanvasGradient | null };
++function w5LightForOld(ctx: CanvasRenderingContext2D, vw: number, vh: number, mood: 'gold' | 'dusk' | 'twilight') {
++  const L = w5LightOld;
++  if (L.vw === vw && L.vh === vh && L.mood === mood) return L;
++  L.vw = vw;
++  L.vh = vh;
++  L.mood = mood;
++  const g = ctx.createLinearGradient(0, 0, vw * 0.4, vh);
++  L.sun = null;
++  L.beam = null;
++  if (mood === 'gold') {
++    const sun = ctx.createRadialGradient(vw * 0.1, -vh * 0.1, 0, vw * 0.1, -vh * 0.1, Math.max(vw, vh) * 1.1);
++    sun.addColorStop(0, 'rgba(255, 206, 110, 0.5)');
++    sun.addColorStop(0.5, 'rgba(255, 190, 110, 0.2)');
++    sun.addColorStop(1, 'rgba(255, 180, 120, 0.06)');
++    L.sun = sun;
++    g.addColorStop(0, 'rgba(255, 214, 128, 0.1)');
++    g.addColorStop(0.55, 'rgba(255, 190, 120, 0.04)');
++    g.addColorStop(1, 'rgba(255, 170, 150, 0.02)');
++    const beam = ctx.createLinearGradient(0, 0, vh * 0.35, vh);
++    beam.addColorStop(0, 'rgba(255, 226, 150, 0.12)');
++    beam.addColorStop(1, 'rgba(255, 226, 150, 0)');
++    L.beam = beam;
++  } else if (mood === 'dusk') {
++    g.addColorStop(0, 'rgba(255, 170, 120, 0.2)');
++    g.addColorStop(1, 'rgba(160, 110, 170, 0.14)');
++  } else {
++    g.addColorStop(0, 'rgba(170, 140, 220, 0.2)');
++    g.addColorStop(1, 'rgba(120, 100, 180, 0.18)');
++  }
++  L.wash = g;
++  return L;
++}
++
+diff --git a/tools/perf/run.mjs b/tools/perf/run.mjs
+index 68ffaf022..ea79971e5 100644
+--- a/tools/perf/run.mjs
++++ b/tools/perf/run.mjs
+@@ -251,12 +251,12 @@ async function playOne(browser, scen, orient) {
+         const A = grab();
+         const u = e.canvas.toDataURL('image/png');
+         const A2 = grab();
+-        window.__uncut = true;
++        window.__old59 = true;
+         window.__uncutCount = 0;
+         const B = grab();
+         const back = window.__uncutCount;
+         const ub = e.canvas.toDataURL('image/png');
+-        window.__uncut = false;
++        window.__old59 = false;
+         e.gameTime = was;
+         const diff = (x, y) => { let n = 0, m = 0; for (let i = 0; i < x.length; i++) { const d = Math.abs(x[i] - y[i]); if (d) { n++; if (d > m) m = d; } } return [n, m]; };
+         const [nc, mc] = diff(A, A2), [nb, mb] = diff(A, B);

@@ -15,24 +15,26 @@
  */
 import { ROCK, rockAt, type RockDrop } from './rockfall.ts';
 import { zoneState, type Zone } from './zones.ts';
-import { KNOT_MARK_FADE, knotSpotX, type DotKnot } from './w4Kit.ts';
+import { KNOT_MARK_FADE, dotBeside, knotSpotX, type DotKnot, type HimAt } from './w4Kit.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 
-/** the box her trip crosses (from beside his head, or her `from`, to the knot), with room for her wings */
-export function tripBox(k: DotKnot): { x0: number; x1: number; y0: number; y1: number } {
+/** the box her trip crosses (from where she sets off: beside him on the spot, `him` (w4Kit.ts dotBeside, ENG-W4MID: as dotAtKnot draws
+ *  her), else by the spot's head, or her `from`; to the knot), with room for her wings */
+export function tripBox(k: DotKnot, him?: HimAt): { x0: number; x1: number; y0: number; y1: number } {
   const sx = knotSpotX(k);
   const face = k.x <= sx ? -1 : 1;
-  const hx = k.from ? k.from.x : sx + face * 22;
-  const hy = k.from ? k.from.y : k.ground - 92;
+  const b = him && !k.from ? dotBeside(him.x, him.feet, (-face) as -1 | 1) : null;
+  const hx = k.from ? k.from.x : b ? b.x : sx + face * 22;
+  const hy = k.from ? k.from.y : b ? b.y : k.ground - 92;
   const px = k.x - face * 26;
   const py = k.y + 4;
   return { x0: Math.min(hx, px) - 24, x1: Math.max(hx, px) + 24, y0: Math.min(hy, py) - 40, y1: Math.max(hy, py) + 24 };
 }
 
 /** what would turn her back on a timed trip now: a wind zone BLOWING over her path, or a rock warning or falling across it; else null */
-export function tripHazard(k: DotKnot, zones: readonly Zone[], rocks: readonly RockDrop[], t: number): 'gust' | 'rock' | null {
+export function tripHazard(k: DotKnot, zones: readonly Zone[], rocks: readonly RockDrop[], t: number, him?: HimAt): 'gust' | 'rock' | null {
   if (!k.timed) return null;
-  const b = tripBox(k);
+  const b = tripBox(k, him);
   for (const r of rocks) {
     if (r.x + ROCK.radius < b.x0 || r.x - ROCK.radius > b.x1 || r.land < b.y0 || r.top > b.y1) continue;
     const ph = rockAt(r, t).phase;

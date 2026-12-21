@@ -175,6 +175,17 @@ export interface StagePiece {
   skip?(): void;
   /** its exit moment is still playing: the clear card waits for it (each piece bounds its own; a tap ends it, `skip`) */
   exitHolds?(): boolean;
+  /**
+   * its exit moment PLACES him this step (a played ending: 4-7's last lip, pieces/edgeExitPiece.ts), after the engine's own step: true while
+   * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)
+   */
+  carry?(host: PieceHost): boolean;
+  /**
+   * draws HIM this frame in a pose of this piece's own (4-7's moss: his painted slide frames turned to the slope, pieces/mossPiece.ts), in
+   * place of the standard hero: true when it drew him. Asked where the engine draws him, after a kit's own poses; the first piece that
+   * draws him wins
+   */
+  drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
   stats?(): Partial<StageStats> | undefined;
 }
@@ -183,4 +194,7 @@ export interface StagePiece {
 export interface PieceKind {
   readonly id: string;
   start(stage: GeneratedStage, host: PieceHost): StagePiece | null;
+  /** the stage's platforms whose rock under them this kind paints itself, its own floor (the rest nook under its roof): each is marked
+   *  `lipOnly` as the pieces start, so a shelf painter draws only its lip over the piece's painting, never a slab pasted on it */
+  paintsUnder?(stage: GeneratedStage): readonly Platform[];
 }

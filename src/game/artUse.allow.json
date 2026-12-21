@@ -528,12 +528,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/w4PropsData.ts#ledgeA",
-  "owner": "w1-4 builders (W4 grab bag)",
-  "world": "W4",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/w4PropsData.ts#ledgeB",
   "owner": "w1-4 builders (W4 grab bag)",
   "world": "W4",

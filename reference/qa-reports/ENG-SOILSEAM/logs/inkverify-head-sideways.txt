@@ -1,0 +1,15 @@
+4-42 sideways: squares read 487, null boxes 111, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-7 sideways: squares read 539, null boxes 173, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-5 sideways: squares read 1356, null boxes 450, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-6 sideways: squares read 1479, null boxes 239, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+1-1 sideways: squares read 1587, null boxes 164, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+1-4 sideways: squares read 405, null boxes 315, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+2-6 sideways: squares read 542, null boxes 402, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+3-3 sideways: squares read 628, null boxes 42, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+3-1 sideways: squares read 299, null boxes 179, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-1 sideways: squares read 1495, null boxes 251, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+7-3 sideways: squares read 1231, null boxes 311, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+8-4 sideways: squares read 1423, null boxes 194, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-9 sideways: squares read 1466, null boxes 259, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+TOTAL sideways: squares read 12937, null boxes 3090, cut 0, paint outside a box or left undrawn 0
+EXIT 0

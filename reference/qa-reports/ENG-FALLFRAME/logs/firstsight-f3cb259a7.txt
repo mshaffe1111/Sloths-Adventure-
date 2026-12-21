@@ -1,0 +1,51 @@
+[port 01:26:58] vite up on 5198
+[port 01:27:37] probe: 4-5 port spot 0: {"steadyMed":32.1,"sight":[45.6,46.7,45],"sightMax":46.7,"tiles":12}
+[port 01:27:41] probe: 4-5 port spot 1: {"steadyMed":20.4,"sight":[25.7,25.8,24.3],"sightMax":25.8,"tiles":6}
+[port 01:27:45] probe: 4-5 port spot 2: {"steadyMed":19.6,"sight":[27.1,25.2,25],"sightMax":27.1,"tiles":10}
+[port 01:27:49] probe: 4-5 port spot 3: {"steadyMed":21.9,"sight":[23.2,22.9,22.4],"sightMax":23.2,"tiles":4}
+[port 01:27:53] probe: 4-5 port spot 4: {"steadyMed":30,"sight":[39.2,38.7,37.8],"sightMax":39.2,"tiles":8}
+[port 01:27:58] probe: 4-5 port spot 5: {"steadyMed":30.4,"sight":[39.9,39.8,38.7],"sightMax":39.9,"tiles":8}
+[port 01:28:01] probe: 4-5 port spot 6: {"steadyMed":17.9,"sight":[27,26,25.6],"sightMax":27,"tiles":8}
+[port 01:28:05] probe: 4-5 port spot 7: {"steadyMed":20.9,"sight":[32.4,31.8,31.7],"sightMax":32.4,"tiles":12}
+[port 01:28:09] probe: 4-5 port spot 8: {"steadyMed":21,"sight":[23.7,23,22.7],"sightMax":23.7,"tiles":6}
+[port 01:28:12] probe: 4-5 port spot 9: {"steadyMed":17.9,"sight":[21.4,21.1,21.3],"sightMax":21.4,"tiles":7}
+[port 01:28:16] probe: 4-5 port spot 10: {"steadyMed":17.6,"sight":[19.1,18.3,18.6],"sightMax":19.1,"tiles":6}
+[port 01:28:20] probe: 4-5 port spot 11: {"steadyMed":21.8,"sight":[30.6,29.1,28.9],"sightMax":30.6,"tiles":9}
+[port 01:28:23] probe: 4-5 port spot 12: {"steadyMed":17.9,"sight":[19.4,18.4,19.4],"sightMax":19.4,"tiles":6}
+[port 01:28:27] probe: 4-5 port spot 13: {"steadyMed":15.1,"sight":[19.9,18.9,18.7],"sightMax":19.9,"tiles":7}
+[port 01:28:30] probe: 4-5 port spot 14: {"steadyMed":10.6,"sight":[12.4,12,11.8],"sightMax":12.4,"tiles":6}
+[port 01:28:32] probe: 4-5 port spot 15: {"steadyMed":12.2,"sight":[15.7,15.5,15.6],"sightMax":15.7,"tiles":6}
+[port 01:28:35] probe: 4-5 port spot 16: {"steadyMed":12.1,"sight":[13.4,13.2,13.1],"sightMax":13.4,"tiles":6}
+[port 01:28:39] probe: 4-5 port spot 17: {"steadyMed":18.9,"sight":[22.5,21.8,21.9],"sightMax":22.5,"tiles":3}
+[port 01:28:42] probe: 4-5 port spot 18: {"steadyMed":17,"sight":[19,18.5,18.6],"sightMax":19,"tiles":6}
+[port 01:28:45] probe: 4-5 port spot 19: {"steadyMed":18,"sight":[21.8,21.1,20.9],"sightMax":21.8,"tiles":3}
+[port 01:28:49] probe: 4-5 port spot 20: {"steadyMed":21,"sight":[22.3,22.2,22.6],"sightMax":22.6,"tiles":4}
+[port 01:28:53] probe: 4-5 port spot 21: {"steadyMed":28.7,"sight":[28.2,27.9,27.3],"sightMax":28.2,"tiles":0}
+[port 01:28:53] 4-5 port 101s 22 spots, 179 counted frames, 131 sites 
+[port 01:28:53] wrote /tmp/claude-0/s/486637740926/scratchpad/out-sight/port.json
+[land 01:28:54] vite up on 5198
+[land 01:29:33] probe: 4-5 land spot 0: {"steadyMed":31.8,"sight":[39.8,40.3,39],"sightMax":40.3,"tiles":10}
+[land 01:29:36] probe: 4-5 land spot 1: {"steadyMed":15.8,"sight":[19.4,18.2,17.5],"sightMax":19.4,"tiles":4}
+[land 01:29:40] probe: 4-5 land spot 2: {"steadyMed":15.7,"sight":[18.8,17.9,17.9],"sightMax":18.8,"tiles":4}
+[land 01:29:44] probe: 4-5 land spot 3: {"steadyMed":24.8,"sight":[28.7,30.2,32.7],"sightMax":32.7,"tiles":6}
+[land 01:29:48] probe: 4-5 land spot 4: {"steadyMed":34.4,"sight":[46.7,47.7,46.3],"sightMax":47.7,"tiles":11}
+[land 01:29:53] probe: 4-5 land spot 5: {"steadyMed":37.2,"sight":[43.5,43.5,40.3],"sightMax":43.5,"tiles":6}
+[land 01:29:56] probe: 4-5 land spot 6: {"steadyMed":17.5,"sight":[23.8,23.5,24.8],"sightMax":24.8,"tiles":6}
+[land 01:30:00] probe: 4-5 land spot 7: {"steadyMed":20.3,"sight":[25.8,23.9,24],"sightMax":25.8,"tiles":6}
+[land 01:30:04] probe: 4-5 land spot 8: {"steadyMed":23.6,"sight":[31.2,30,30.9],"sightMax":31.2,"tiles":6}
+[land 01:30:08] probe: 4-5 land spot 9: {"steadyMed":23.3,"sight":[33,28.2,26.6],"sightMax":33,"tiles":6}
+[land 01:30:12] probe: 4-5 land spot 10: {"steadyMed":20.8,"sight":[26.3,26.1,26.9],"sightMax":26.9,"tiles":8}
+[land 01:30:16] probe: 4-5 land spot 11: {"steadyMed":19.8,"sight":[22.8,23.3,24.8],"sightMax":24.8,"tiles":6}
+[land 01:30:19] probe: 4-5 land spot 12: {"steadyMed":20.8,"sight":[24.7,24.5,23.6],"sightMax":24.7,"tiles":6}
+[land 01:30:23] probe: 4-5 land spot 13: {"steadyMed":19.5,"sight":[22.2,21.5,21.1],"sightMax":22.2,"tiles":6}
+[land 01:30:26] probe: 4-5 land spot 14: {"steadyMed":18.8,"sight":[23.3,20.8,19.9],"sightMax":23.3,"tiles":6}
+[land 01:30:30] probe: 4-5 land spot 15: {"steadyMed":16.6,"sight":[18.8,18.9,18.6],"sightMax":18.9,"tiles":6}
+[land 01:30:33] probe: 4-5 land spot 16: {"steadyMed":18.5,"sight":[21.3,20.9,20.6],"sightMax":21.3,"tiles":8}
+[land 01:30:36] probe: 4-5 land spot 17: {"steadyMed":14.7,"sight":[19,18.1,17.1],"sightMax":19,"tiles":9}
+[land 01:30:39] probe: 4-5 land spot 18: {"steadyMed":13,"sight":[14.8,14.8,15.2],"sightMax":15.2,"tiles":6}
+[land 01:30:43] probe: 4-5 land spot 19: {"steadyMed":19.3,"sight":[24.8,24.5,23.8],"sightMax":24.8,"tiles":11}
+[land 01:30:46] probe: 4-5 land spot 20: {"steadyMed":22.1,"sight":[25.2,24.5,24.8],"sightMax":25.2,"tiles":6}
+[land 01:30:50] probe: 4-5 land spot 21: {"steadyMed":23.5,"sight":[25.6,26.1,26.3],"sightMax":26.3,"tiles":6}
+[land 01:30:50] 4-5 land 102s 22 spots, 178 counted frames, 135 sites 
+[land 01:30:51] wrote /tmp/claude-0/s/486637740926/scratchpad/out-sight/land.json
+EXIT 0

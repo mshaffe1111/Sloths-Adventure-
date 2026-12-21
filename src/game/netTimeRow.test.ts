@@ -29,10 +29,11 @@ const play = <R,>(s: S, fn: (r: RealPlay) => R): R => {
     setDifficulty('normal');
   }
 };
-type W4 = { knots: KnotState[]; w4: { knots: DotKnot[]; rocks: RockDrop[] } };
+type W4 = { knots: KnotState[]; w4: { knots: DotKnot[]; rocks: RockDrop[] }; knotHim?: Array<{ x: number; feet: number } | undefined>; knotCue?: Array<{ out: boolean } | undefined> };
 const w4 = (r: RealPlay) => (r.e as unknown as { w4: W4 }).w4;
 const net2 = (r: RealPlay) => (r.e as unknown as { nets: Net[] }).nets.find((n) => n.id === 2)!;
-const hz = (r: RealPlay, t: number) => tripHazard(w4(r).w4.knots[0], (r.e.currentStage.zones ?? []) as Zone[], w4(r).w4.rocks, t);
+// (her trip as the engine plays it and draws it: from beside him on the spot when he is there, w4Play.ts knotHim, ENG-W4MID)
+const hz = (r: RealPlay, t: number) => (tripHazard as (...a: unknown[]) => ReturnType<typeof tripHazard>)(w4(r).w4.knots[0], (r.e.currentStage.zones ?? []) as Zone[], w4(r).w4.rocks, t, w4(r).knotHim?.[0]);
 
 /** the gust lane is not blowing at game time t (its own clock) */
 const laneQuiet = (r: RealPlay, t: number) => ((r.e.currentStage.zones ?? []) as Zone[]).every((z: Zone) => z.kind !== 'wind' || zoneState(z, t).phase !== 'active');
@@ -72,7 +73,7 @@ for (const s of ['normal', 'easy'] as const) {
       stillFrom(r, at, K.ask + 0.3 + 3, () => {
         const st = w4(r).knots[0];
         if (st.phase === 'back') back = true;
-        const d = dotAtKnot(w4(r).w4.knots[0], st, r.t, K);
+        const d = (dotAtKnot as (...a: unknown[]) => ReturnType<typeof dotAtKnot>)(w4(r).w4.knots[0], st, r.t, K, w4(r).knotCue?.[0]?.out, w4(r).knotHim?.[0]);
         const rk = rockAt(rock, r.t);
         if (d && rk.phase === 'fall') closest = Math.min(closest, Math.hypot(d.x - rock.x, d.y - (rk.y - ROCK.radius)));
       });

@@ -46,6 +46,8 @@ import { HUNG_PIECE } from './hungPiece.ts';
 import { LINE_PIECE } from './linePiece.ts';
 import { GORGE_PIECE } from './gorgePiece.ts';
 import { FALLS_PIECE } from './fallsPiece.ts';
+import { MOSS_PIECE } from './mossPiece.ts';
+import { EDGE_EXIT_PIECE } from './edgeExitPiece.ts';
 import { SHOW_PIECE } from './showPiece.ts';
 import { FEATHER_PIECE } from './featherPiece.ts';
 import { DIVE_PIECE } from './divePiece.ts';
@@ -55,7 +57,7 @@ import { NOOK_PIECE } from './nookPiece.ts';
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
  *  the thread, which marks each score shown that step; the backdrops, the river door and the glints only draw; Dot's lamp after them: it
  *  reads where he ended the step; the hum and the lost watch last, reading where he ended it too: they only hear and speak) */
-export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE];
+export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE];
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
@@ -63,6 +65,8 @@ export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[
   for (const k of PIECE_KINDS) {
     const piece = k.start(stage, host);
     if (piece) out.push(piece);
+    // (a kind that paints the floor under a shelf itself: that shelf's painter draws its lip only, PieceKind.paintsUnder)
+    for (const p of k.paintsUnder?.(stage) ?? []) p.lipOnly = true;
   }
   return out;
 }
@@ -127,6 +131,19 @@ export function piecesLight(pieces: readonly StagePiece[], host: PieceHost, out:
 /** a tap during the exit's moment: every piece's exit moment ends at its end state (StagePiece.skip) */
 export function skipPieces(pieces: readonly StagePiece[]): void {
   for (const piece of pieces) piece.skip?.();
+}
+
+/** a piece's played ending places him this step (StagePiece.carry): true while one does */
+export function carryPieces(pieces: readonly StagePiece[], host: PieceHost): boolean {
+  let any = false;
+  for (const piece of pieces) if (piece.carry?.(host)) any = true;
+  return any;
+}
+
+/** a piece draws him this frame in its own pose (StagePiece.drawHero): true when one did */
+export function piecesDrawHero(pieces: readonly StagePiece[], ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+  for (const piece of pieces) if (piece.drawHero?.(ctx, host)) return true;
+  return false;
 }
 
 /** some piece's exit moment is still playing (StagePiece.exitHolds): the clear card waits */

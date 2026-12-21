@@ -1,0 +1,16 @@
+shot /tmp/claude-0/s/416289399975/stills-base/4-40-easy-at-lip-upright.jpg {"x":1152,"y":855,"vx":507,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-40-easy-past-lip-upright.jpg {"x":1467,"y":970,"vx":437,"rocks":[]}
+run 4-40 easy upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 626 median 17 p95 33 max 117 ms, over 50 ms 3 (stills' captures included)
+  gap over 50 ms {"ms":117,"at":2.8,"x":1220,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":9.82,"x":3450,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":10.05,"x":3468,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":11.88,"x":3468,"moss":false,"rocks":""}
+shot /tmp/claude-0/s/416289399975/stills-base/4-40-easy-at-lip-sideways.jpg {"x":1152,"y":855,"vx":507,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-40-easy-past-lip-sideways.jpg {"x":1467,"y":970,"vx":437,"rocks":[]}
+run 4-40 easy sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 527 median 17 p95 33 max 50 ms, over 50 ms 4 (stills' captures included)
+  gap over 50 ms {"ms":50,"at":6.25,"x":2652,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":7.82,"x":2933,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":9.52,"x":3403,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":9.77,"x":3467,"moss":false,"rocks":""}
+EXIT 0
+EXIT 0

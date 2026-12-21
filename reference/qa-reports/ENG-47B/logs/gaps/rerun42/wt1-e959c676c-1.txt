@@ -1,0 +1,8 @@
+run 4-42 normal upright: shrine NOT reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 2828 median 17 p95 33 max 50 ms, over 50 ms 3 (NO stills)
+  gap over 50 ms {"ms":50,"at":25.45,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":31.25,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":56.68,"x":2581,"moss":false,"rocks":""}
+run 4-42 normal sideways: shrine NOT reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 3500 median 17 p95 17 max 50 ms, over 50 ms 1 (NO stills)
+  gap over 50 ms {"ms":50,"at":9.28,"x":2581,"moss":false,"rocks":""}
+EXIT 1
+EXIT 1

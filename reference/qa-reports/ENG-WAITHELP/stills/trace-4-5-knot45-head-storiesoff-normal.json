@@ -1,0 +1,42 @@
+[
+ {
+  "label": "head-storiesoff",
+  "setting": "normal",
+  "piece": "knot45",
+  "shape": "upright",
+  "storiesOff": true,
+  "netAtOff": 2,
+  "readyAfter": null,
+  "lineOnCardAfter": null,
+  "cardAtA": "Run through petals to pick them up.",
+  "dotOutAtOff": true,
+  "doneAfter": 0.63,
+  "cardDownAfter": 0.1,
+  "cardAtB": "Hang still under the knot. I'll untie it.",
+  "cards": [
+   "Run through petals to pick them up.",
+   "A net! Climb it any way: up, down or across.",
+   "Run through petals to pick them up."
+  ]
+ },
+ {
+  "label": "head-storiesoff",
+  "setting": "normal",
+  "piece": "knot45",
+  "shape": "sideways",
+  "storiesOff": true,
+  "netAtOff": 2,
+  "readyAfter": null,
+  "lineOnCardAfter": null,
+  "cardAtA": "Run through petals to pick them up.",
+  "dotOutAtOff": true,
+  "doneAfter": 0.63,
+  "cardDownAfter": 0.13,
+  "cardAtB": "Hang still under the knot. I'll untie it.",
+  "cards": [
+   "Run through petals to pick them up.",
+   "A net! Climb it any way: up, down or across.",
+   "Run through petals to pick them up."
+  ]
+ }
+]

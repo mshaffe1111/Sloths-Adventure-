@@ -1,0 +1,9 @@
+shot /tmp/claude-0/s/416289399975/stills-final/4-40-normal-at-lip-upright.jpg {"x":1144,"y":854,"vx":597,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-40-normal-past-lip-upright.jpg {"x":1475,"y":975,"vx":514,"rocks":[]}
+run 4-40 normal upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 598 median 17 p95 17 max 100 ms, over 50 ms 1 (stills' captures included)
+  gap over 50 ms {"ms":100,"at":2.55,"x":1224,"moss":true,"rocks":""}
+shot /tmp/claude-0/s/416289399975/stills-final/4-40-normal-at-lip-sideways.jpg {"x":1144,"y":854,"vx":597,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-40-normal-past-lip-sideways.jpg {"x":1475,"y":975,"vx":514,"rocks":[]}
+run 4-40 normal sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 557 median 17 p95 33 max 50 ms, over 50 ms 0 (stills' captures included)
+EXIT 0
+EXIT 0

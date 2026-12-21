@@ -19,6 +19,8 @@ import { drawButlerPose, type ButlerPose } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
 import { drawScratch, drawW5, drawW5Box, drawW5Orchid, steamPuff, w5ArtReady, w5Height, w5Width, type W5Piece as ArtPiece } from './w5Art.ts';
 import { FONT_READ, FONT_UI } from './fonts.ts';
+import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
+import { canvasLost } from './canvasLost.ts';
 
 export type W5Piece =
   | 'table' | 'chair' | 'chairLilac' | 'wrappedChair' | 'wrappedStool' | 'cake' | 'cakePlate' | 'teapot' | 'cup' | 'card'
@@ -356,15 +358,18 @@ export function drawCard(
 export function drawCake(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, t: number, glint = true, halo = false) {
   if (halo) {
     // the same warm halo the petals have, so it reads as something to pick up
-    const r = size * 1.25 * (0.95 + 0.05 * Math.sin(t * 3 + x));
-    const g = ctx.createRadialGradient(x, y, size * 0.2, x, y, r);
-    g.addColorStop(0, 'rgba(255, 244, 170, 0.75)');
-    g.addColorStop(0.7, 'rgba(255, 230, 120, 0.35)');
-    g.addColorStop(1, 'rgba(255, 230, 120, 0)');
-    ctx.fillStyle = g;
+    // (one halo a size, made once and breathing by a scale about its middle: its inner edge breathes with it, by 5% of a fifth of the
+    //  cake, where it was held still; PERFORMANCE-RULES §2.3, ENG-DRAW59)
+    const k = 0.95 + 0.05 * Math.sin(t * 3 + x);
+    const r = size * 1.25 * k;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(k, k);
+    ctx.fillStyle = cachedRadialGradient(ctx, 0, 0, size * 0.2, 0, 0, size * 1.25, CAKE_HALO);
     ctx.fill();
+    ctx.restore();
   }
   // (the painted cake is a little taller than wide: its middle on the pickup's middle)
   const ch = size * 1.2;
@@ -824,13 +829,9 @@ export function drawThread(ctx: CanvasRenderingContext2D, x0: number, x1: number
   const g = (t * 0.6 + x0 * 0.001) % 1.6;
   if (g < 1) {
     const q = pathAt(g);
-    const grad = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, 12);
-    grad.addColorStop(0, 'rgba(255, 250, 220, 0.95)');
-    grad.addColorStop(1, 'rgba(255, 250, 220, 0)');
-    ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(q.x, q.y, 12, 0, Math.PI * 2);
-    ctx.fill();
+    fillGlow(ctx, cachedRadialGradient(ctx, 0, 0, 0, 0, 0, 12, GLINT_GLOW), q.x, q.y, 1);
   }
   // dew drops that tremble (the painted thread has its own)
   for (let i = 1; i < 4 && !painted; i++) {
@@ -1067,11 +1068,7 @@ export function drawCocoon(ctx: CanvasRenderingContext2D, x: number, b: number, 
     ctx.scale(1 + sq, 1 - sq * 0.6);
     ctx.translate(0, top - mid);
     // a dark halo against the pale orchids and grass
-    ctx.shadowColor = L.halo;
-    ctx.shadowBlur = L.haloBlur;
-    drawW5(ctx, piece, 0, bottom - top, w);
-    ctx.shadowBlur = 0;
-    ctx.shadowColor = 'transparent';
+    drawHaloed(ctx, piece, bottom - top, w, L.halo, L.haloBlur);
     const my = mid - top;
     if (!open) {
       // a peephole torn in the silk, and two eyes looking out of it at him (they blink now and then)
@@ -1437,13 +1434,9 @@ export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: 
     const lh = 78;
     drawW5(ctx, lp, lx, ground + 2, w5Width(lp, lh));
     const fl = 0.75 + 0.25 * Math.sin(t * 7 + s * 2) * Math.sin(t * 3.1 + s);
-    const lg = ctx.createRadialGradient(lx, ground - lh * 0.52, 2, lx, ground - lh * 0.52, 34);
-    lg.addColorStop(0, `rgba(255, 220, 140, ${0.5 * fl})`);
-    lg.addColorStop(1, 'rgba(255, 220, 140, 0)');
-    ctx.fillStyle = lg;
     ctx.beginPath();
     ctx.arc(lx, ground - lh * 0.52, 34, 0, Math.PI * 2);
-    ctx.fill();
+    fillGlow(ctx, cachedRadialGradient(ctx, 0, 0, 2, 0, 0, 34, LANTERN_GLOW), lx, ground - lh * 0.52, fl);
   }
   drawW5(ctx, piece, x, ground + 4, w);
   // warm light in the little door (it is open: this is the way on)
@@ -1451,15 +1444,10 @@ export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: 
   const dy = ground - h * 0.16;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const dg = ctx.createRadialGradient(dx, dy, 2, dx, dy, h * 0.2);
   const br = 0.8 + 0.2 * Math.sin(t * 2.2);
-  dg.addColorStop(0, `rgba(255, 226, 150, ${0.55 * br})`);
-  dg.addColorStop(0.6, `rgba(255, 200, 120, ${0.18 * br})`);
-  dg.addColorStop(1, 'rgba(255, 200, 120, 0)');
-  ctx.fillStyle = dg;
   ctx.beginPath();
   ctx.arc(dx, dy, h * 0.2, 0, Math.PI * 2);
-  ctx.fill();
+  fillGlow(ctx, cachedRadialGradient(ctx, 0, 0, 2, 0, 0, h * 0.2, DOOR_GLOW), dx, dy, br);
   ctx.restore();
   // the prompt, a little over his head (as the plain shrine has it)
   const y = ground - 118 + Math.sin(t * 5) * 4;
@@ -1497,13 +1485,9 @@ export function drawPennant(ctx: CanvasRenderingContext2D, x: number, ground: nu
   const h = 108;
   const w = w5Width(piece, h);
   if (reached) {
-    const g = ctx.createRadialGradient(x + 14, ground - 66, 4, x + 14, ground - 66, 66);
-    g.addColorStop(0, 'rgba(253, 224, 71, 0.5)');
-    g.addColorStop(1, 'rgba(253, 224, 71, 0)');
-    ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(x + 14, ground - 66, 66, 0, Math.PI * 2);
-    ctx.fill();
+    fillGlow(ctx, cachedRadialGradient(ctx, 0, 0, 4, 0, 0, 66, PENNANT_GLOW), x + 14, ground - 66, 1);
   }
   ctx.save();
   ctx.translate(x, ground + 3);
@@ -1516,19 +1500,18 @@ export function drawPennant(ctx: CanvasRenderingContext2D, x: number, ground: nu
 
 /** the golden afternoon (5-1 to 5-3), the dusk and the misty violet twilight: a wash over the whole view, never night */
 export function drawW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: number, mood: 'gold' | 'dusk' | 'twilight', t: number) {
-  const L = w5LightFor(ctx, vw, vh, mood);
+  const L = w5LightFor(ctx, mood);
   ctx.save();
   if (L.sun) {
     // the low sun from the upper left: a warm glow screened over the view (it lightens and warms, never muddies the lilac)
     ctx.globalCompositeOperation = 'screen';
-    ctx.fillStyle = L.sun;
-    ctx.fillRect(0, 0, vw, vh);
+    fillView(ctx, L.sun, vw, vh, vw * 0.1, -vh * 0.1, 0, Math.max(vw, vh) * 1.1);
     ctx.globalCompositeOperation = 'source-over';
   }
-  ctx.fillStyle = L.wash;
-  ctx.fillRect(0, 0, vw, vh);
+  // (the wash runs from the top left corner to (0.4 vw, vh))
+  fillView(ctx, L.wash, vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
   if (L.beam) {
-    // long, soft sunbeams slanting down through the canopy (one gradient, laid at each beam by a shift at the fill)
+    // long, soft sunbeams slanting down through the canopy (one gradient, laid at each beam at the fill, running (0.35 vh, vh) along it)
     ctx.globalCompositeOperation = 'lighter';
     ctx.fillStyle = L.beam;
     for (let i = 0; i < 3; i++) {
@@ -1539,50 +1522,113 @@ export function drawW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: numbe
       ctx.lineTo(bx + vh * 0.35 + 90, vh);
       ctx.lineTo(bx + vh * 0.35 - 20, vh);
       ctx.closePath();
+      ctx.save();
       ctx.translate(bx, 0);
+      ctx.rotate(BEAM_ANGLE);
+      ctx.scale(vh * BEAM_SPAN, vh * BEAM_SPAN);
       ctx.fill();
-      ctx.translate(-bx, 0);
+      ctx.restore();
     }
   }
   ctx.restore();
 }
 
 /**
- * drawW5Light's gradients, kept for the view's size and the mood (PERFORMANCE-RULES §2.3: it made 2-5 a frame); the beam's is made in
- * its own place and shifted to each beam, so the slow drift of the beams makes none.
+ * drawW5Light's gradients, made once per mood (PERFORMANCE-RULES §2.3) on a unit span at the origin, and laid over the view at the fill by
+ * the transform: a turn and an even scale keep a linear gradient's lines square to its run and a radial one round, so the light is the
+ * one a gradient made for this view would paint. (They were remade whenever the view's size changed, and the camera's zoom eases: 3 a
+ * frame on 5-1, ENG-DRAW59.)
  */
-const w5Light = { vw: -1, vh: -1, mood: '', sun: null as CanvasGradient | null, wash: null as unknown as CanvasGradient, beam: null as CanvasGradient | null };
-function w5LightFor(ctx: CanvasRenderingContext2D, vw: number, vh: number, mood: 'gold' | 'dusk' | 'twilight') {
+const BEAM_ANGLE = Math.atan2(1, 0.35);
+const BEAM_SPAN = Math.hypot(0.35, 1);
+const W5_LIGHT: Record<'gold' | 'dusk' | 'twilight', readonly (readonly [number, string])[]> = {
+  gold: [[0, 'rgba(255, 214, 128, 0.1)'], [0.55, 'rgba(255, 190, 120, 0.04)'], [1, 'rgba(255, 170, 150, 0.02)']],
+  dusk: [[0, 'rgba(255, 170, 120, 0.2)'], [1, 'rgba(160, 110, 170, 0.14)']],
+  twilight: [[0, 'rgba(170, 140, 220, 0.2)'], [1, 'rgba(120, 100, 180, 0.18)']],
+};
+const W5_SUN = [[0, 'rgba(255, 206, 110, 0.5)'], [0.5, 'rgba(255, 190, 110, 0.2)'], [1, 'rgba(255, 180, 120, 0.06)']] as const;
+const W5_BEAM = [[0, 'rgba(255, 226, 150, 0.12)'], [1, 'rgba(255, 226, 150, 0)']] as const;
+const w5Light = { sun: null as CanvasGradient | null, wash: null as unknown as CanvasGradient, beam: null as CanvasGradient | null };
+function w5LightFor(ctx: CanvasRenderingContext2D, mood: 'gold' | 'dusk' | 'twilight') {
   const L = w5Light;
-  if (L.vw === vw && L.vh === vh && L.mood === mood) return L;
-  L.vw = vw;
-  L.vh = vh;
-  L.mood = mood;
-  const g = ctx.createLinearGradient(0, 0, vw * 0.4, vh);
-  L.sun = null;
-  L.beam = null;
-  if (mood === 'gold') {
-    const sun = ctx.createRadialGradient(vw * 0.1, -vh * 0.1, 0, vw * 0.1, -vh * 0.1, Math.max(vw, vh) * 1.1);
-    sun.addColorStop(0, 'rgba(255, 206, 110, 0.5)');
-    sun.addColorStop(0.5, 'rgba(255, 190, 110, 0.2)');
-    sun.addColorStop(1, 'rgba(255, 180, 120, 0.06)');
-    L.sun = sun;
-    g.addColorStop(0, 'rgba(255, 214, 128, 0.1)');
-    g.addColorStop(0.55, 'rgba(255, 190, 120, 0.04)');
-    g.addColorStop(1, 'rgba(255, 170, 150, 0.02)');
-    const beam = ctx.createLinearGradient(0, 0, vh * 0.35, vh);
-    beam.addColorStop(0, 'rgba(255, 226, 150, 0.12)');
-    beam.addColorStop(1, 'rgba(255, 226, 150, 0)');
-    L.beam = beam;
-  } else if (mood === 'dusk') {
-    g.addColorStop(0, 'rgba(255, 170, 120, 0.2)');
-    g.addColorStop(1, 'rgba(160, 110, 170, 0.14)');
-  } else {
-    g.addColorStop(0, 'rgba(170, 140, 220, 0.2)');
-    g.addColorStop(1, 'rgba(120, 100, 180, 0.18)');
-  }
-  L.wash = g;
+  L.wash = cachedLinearGradient(ctx, 0, 0, 1, 0, W5_LIGHT[mood]);
+  L.sun = mood === 'gold' ? cachedRadialGradient(ctx, 0, 0, 0, 0, 0, 1, W5_SUN) : null;
+  L.beam = mood === 'gold' ? cachedLinearGradient(ctx, 0, 0, 1, 0, W5_BEAM) : null;
   return L;
+}
+/** the view (0, 0, vw, vh) filled with a unit gradient laid at (x, y), turned by ang and scaled by s */
+function fillView(ctx: CanvasRenderingContext2D, g: CanvasGradient, vw: number, vh: number, x: number, y: number, ang: number, s: number) {
+  ctx.beginPath();
+  ctx.rect(0, 0, vw, vh);
+  ctx.save();
+  ctx.translate(x, y);
+  if (ang) ctx.rotate(ang);
+  ctx.scale(s, s);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.restore();
+}
+
+/** the shrine's lanterns, its open door and a reached pennant: glows made once at the origin (cachedRadialGradient), alpha by fillGlow */
+const LANTERN_GLOW = [[0, 'rgba(255, 220, 140, 0.5)'], [1, 'rgba(255, 220, 140, 0)']] as const;
+const DOOR_GLOW = [[0, 'rgba(255, 226, 150, 0.55)'], [0.6, 'rgba(255, 200, 120, 0.18)'], [1, 'rgba(255, 200, 120, 0)']] as const;
+const PENNANT_GLOW = [[0, 'rgba(253, 224, 71, 0.5)'], [1, 'rgba(253, 224, 71, 0)']] as const;
+const GLINT_GLOW = [[0, 'rgba(255, 250, 220, 0.95)'], [1, 'rgba(255, 250, 220, 0)']] as const;
+const CAKE_HALO = [[0, 'rgba(255, 244, 170, 0.75)'], [0.7, 'rgba(255, 230, 120, 0.35)'], [1, 'rgba(255, 230, 120, 0)']] as const;
+
+/**
+ * A painted piece with a soft halo round it (shadowBlur), drawn from a copy baked once with the halo (PERFORMANCE-RULES §2.2: no
+ * shadowBlur on a frame; the cocoon set one a frame on 5-5, ENG-DRAW59). Bottom middle at (0, bottom), w wide, under the transform as it
+ * stands. The copy is made at the screen's scale rounded up to a step of 1/16 of a doubling (as envKit.ts's plant pictures), so its halo is
+ * the blur it was in screen pixels; where there is no transform to read (a test) it draws as it did, with the shadow.
+ */
+const haloed = new Map<string, { cv: HTMLCanvasElement; k: number; pad: number }>();
+function drawHaloed(ctx: CanvasRenderingContext2D, piece: ArtPiece, bottom: number, w: number, color: string, blur: number) {
+  const h = w5Height(piece, w);
+  const m = typeof document !== 'undefined' && typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+  const sc = m ? Math.hypot(m.a, m.b) : 0;
+  if (!m || !(sc > 0)) {
+    ctx.shadowColor = color;
+    ctx.shadowBlur = blur;
+    drawW5(ctx, piece, 0, bottom, w);
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = 'transparent';
+    return;
+  }
+  const step = Math.ceil(Math.log2(sc) * 16);
+  const key = piece + '|' + w + '|' + step + '|' + color + '|' + blur;
+  let b = haloed.get(key);
+  if (!b || canvasLost(b.cv, 'w5 halo')) {
+    const k = 2 ** (step / 16);
+    // (the blur reaches about 1.5 of its size past the piece)
+    const pad = Math.ceil(blur * 1.5) + 2;
+    const cv = document.createElement('canvas');
+    cv.width = Math.ceil(w * k) + pad * 2;
+    cv.height = Math.ceil(h * k) + pad * 2;
+    const g = cv.getContext('2d');
+    if (!g) return;
+    if (haloed.size > 24) haloed.clear();
+    g.setTransform(k, 0, 0, k, pad, pad);
+    g.shadowColor = color;
+    g.shadowBlur = blur;
+    drawW5(g, piece, w / 2, h, w);
+    b = { cv, k, pad };
+    haloed.set(key, b);
+  }
+  ctx.drawImage(b.cv, -w / 2 - b.pad / b.k, bottom - h - b.pad / b.k, b.cv.width / b.k, b.cv.height / b.k);
+}
+/**
+ * Fill the current path with a glow built at the origin, laid at (x, y) and faded by a (its stops' alphas all scaled by a, as the glow
+ * made each frame had them: the same paint). The path is drawn where it stands; only the gradient moves with the transform.
+ */
+function fillGlow(ctx: CanvasRenderingContext2D, g: CanvasGradient, x: number, y: number, a: number) {
+  const was = ctx.globalAlpha;
+  ctx.globalAlpha = was * a;
+  ctx.fillStyle = g;
+  ctx.translate(x, y);
+  ctx.fill();
+  ctx.translate(-x, -y);
+  ctx.globalAlpha = was;
 }
 
 /**

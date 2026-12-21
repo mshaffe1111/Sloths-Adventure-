@@ -12,6 +12,7 @@ import { buildGen2Stage } from './pipeline.ts';
 import { routeAt, towerLead, type Route } from './tower.ts';
 import { flyTower, withTowerSim } from '../../../tools/engine/towerFly.ts';
 import { RealPlay, withFixtureConfig } from '../realPlay.ts';
+import { generateAllLevels } from '../worldsData.ts';
 import { MODES } from '../stageModes.ts';
 import { CLIMB_VIEW, travelFeet } from '../cameraFollow.ts';
 
@@ -148,13 +149,27 @@ test('the climb camera in the engine: on a tower his feet rest low in the view s
 test('the climb framing is a tower\'s alone: a shipped climb of the old generator and the way down keep the framing they had', () => {
   // (three shipped stages as the game builds them today: their travel leads up or down, and their view is not moved; 4-1, the old
   // generator's kapok climb, stands in for 2-6, which is a tower since BUILD-26 and is held below)
-  for (const [id, travel] of [['4-1', 'up'], ['4-7', 'down'], ['9-2', 'up']] as const) {
+  // (the way down was the old 4-7's row; 4-7 is a direct moss level since DIRECT-47 (12-19) and reads right. The way down is found by
+  //  property below: every shipped stage that travels down, a tower's view leading down and any other's left as it was)
+  for (const [id, travel] of [['4-1', 'up'], ['9-2', 'up']] as const) {
     const sim = new RealPlay(id, 1);
     const e = sim.e as { mode: { travel: string; lead(): { dx: number; dy: number } }; currentStage: object };
     assert.equal(e.mode.travel, travel, `${id} travels ${travel}`);
     assert.notEqual(e.mode.lead().dy, 0);
     assert.equal(towerLead(e.currentStage, e.mode), 0, `${id}: no tower, so its view leads nowhere new`);
     assert.equal(travelFeet(0.55, towerLead(e.currentStage, e.mode)), 0.55);
+  }
+  {
+    const downs = generateAllLevels().filter((l) => !l.secret && (l as { travel?: string }).travel === 'down').map((l) => l.id);
+    if (!downs.length) throw new Error('no shipped stage travels down: the way down has nothing to keep');
+    for (const id of downs) {
+      const e = new RealPlay(id, 1).e as { mode: { travel: string; lead(): { dx: number; dy: number } }; currentStage: object };
+      assert.equal(e.mode.travel, 'down', `${id} travels down`);
+      assert.ok(e.mode.lead().dy > 0, `${id}: its travel leads down`);
+      const lead = towerLead(e.currentStage, e.mode);
+      assert.ok(lead === 0 || lead === 1, `${id}: a way down leads down or nowhere new (${lead})`);
+      assert.equal(travelFeet(0.55, lead), lead === 1 ? CLIMB_VIEW.down : 0.55, `${id}: its framing`);
+    }
   }
   // (and a shipped tower, as the game builds it: 2-6 The Water Wheels, laid up, leads up)
   {

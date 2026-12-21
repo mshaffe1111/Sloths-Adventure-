@@ -1,0 +1,15 @@
+4-42 upright: squares read 456, null boxes 110, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-7 upright: squares read 534, null boxes 122, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-5 upright: squares read 693, null boxes 165, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-6 upright: squares read 592, null boxes 72, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+1-1 upright: squares read 919, null boxes 91, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+1-4 upright: squares read 450, null boxes 336, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+2-6 upright: squares read 454, null boxes 334, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+3-3 upright: squares read 606, null boxes 24, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+3-1 upright: squares read 282, null boxes 177, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-1 upright: squares read 851, null boxes 97, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+7-3 upright: squares read 915, null boxes 172, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+8-4 upright: squares read 662, null boxes 97, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+4-9 upright: squares read 1086, null boxes 133, cut 0, paint outside its box 0 (max alpha 0), paint left undrawn 0
+TOTAL upright: squares read 8500, null boxes 1930, cut 0, paint outside a box or left undrawn 0
+EXIT 0

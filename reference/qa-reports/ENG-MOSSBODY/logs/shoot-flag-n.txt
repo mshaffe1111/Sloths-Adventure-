@@ -1,0 +1,5 @@
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-a-upright.jpg {"flag":{"x":35600,"y":6933},"x":35825,"y":7016,"grounded":true,"riding":true,"v":600}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-b-upright.jpg {"flag":{"x":35600,"y":6933},"x":36555,"y":7139,"grounded":true,"riding":true,"v":459}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-a-sideways.jpg {"flag":{"x":35600,"y":6933},"x":35844,"y":7023,"grounded":true,"riding":true,"v":600}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-normal-flag-b-sideways.jpg {"flag":{"x":35600,"y":6933},"x":36540,"y":7142,"grounded":true,"riding":true,"v":469}
+EXIT 0
