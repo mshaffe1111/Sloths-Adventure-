@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 3:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 3:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -47,11 +47,16 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 ## What reaches Matt today
 - 4-7 "Off the Edge" on his test link as 0.10.17, with World 4's wait-place marks and the soil-seam fix, once REL-49's full set is
   green and the lead has played it to the shrine. No time is promised until the freeze is green (RULES rule 1). Then his "push".
-- OPEN QUESTION TO MATT (asked 2:50 PM; it holds 0.10.17): zones.test is RED on 4-7. Slot 7 of World 4 asks 3 wind pieces; 4-7 lays 2 (its
-  two spray lifts). A = the level line adds a third wind piece to 4-7 (4-7 slips, its checks run again); B (the lead's pick) =
+  TWO THINGS HOLD IT (3:10 PM): (1) the wind count, Matt's A or B, below; (2) Dot's wayside line way.4-7 shows TWICE on adult runs of
+  the union (once on ENG-47FIX's own head): REL-49 is bisecting M2 / M3; the fix goes to the engine line, not the release lane.
+- OPEN QUESTION TO MATT (asked 2:50 PM; the only one open): zones.test is RED on 4-7. Slot 7 of World 4 asks 3 wind pieces; 4-7 lays 2
+  (its two spray lifts). A = the level line adds a third wind piece to 4-7 (4-7 slips, its checks run again); B (the lead's pick) =
   hand-made levels are asked for at least one of their world's thing, not the old generator's number. The lead bends no count himself.
-- PARKED until that is answered (one question at a time): `main` still carries the pre-12-03 CLAUDE.md, laws hook and lead notes.
-  Fix proposed: RULES.md, STATUS.md, CLAUDE.md and the cards ride into main with a release (docs only), on his word.
+- PARKED behind it: `main` still carries the pre-12-03 CLAUDE.md, laws hook and lead notes (fix proposed: RULES.md, STATUS.md,
+  CLAUDE.md and the cards ride into main with a release, docs only, on his word).
+- OWED TO MATT TODAY: the scoreboard (levels live / hours per level / dollars per level), stale since 12-15 (the 12-20 lead's note).
+  12-20 costs as the platform gave them: REL-48 $90.75, ENG-MIDPLAY $30.98, ENG-DRAW59 $12.01, ENG-MIDCAST $6.76, the scout $2.43,
+  three pitches $6.47. His handoff doc's "Where we are today" last says 0.10.7 (Dec 8): brought current when 0.10.17 ships.
 
 ## Lanes (started 2:10 PM 12-21 on Matt's "Lets start", 2:02 PM)
 - REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5 (release, xhigh; brief reference/handoffs/briefs-1221/rel-49.txt @ 1d182c593): release-0.10.17
@@ -82,7 +87,7 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
   Hugging Face: three soft cushions he walks on (the rule's stills show soft ground drawn as ordinary ground), the polite tea trolley
   (seat folded, seat offered, a wheel), three small hop props (orchid pot, rolled rug, cup). Base ccr-30301e37-pzupmq, branch
   t-art-w5props. STEP 1 is a gate: 3 takes a piece, a phone-size sheet to the lead, then it WAITS. Cap $8 (step 1 $3.50).
-- Lane look: every 30 minutes while a lane runs; next 3:10 PM.
+- Lane look: every 30 minutes while a lane runs; next 3:41 PM.
 
 ## Next, in order
 1. ENG-W5B on W5A's base: 5-1's props (the polite trolley, the set table with a card, the firefly), after W5A's step 0 table
@@ -169,3 +174,15 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 2:59 PM: REL-49's zones.test part 1 (0b87cf8f7, REPORTED; the lead reads the diff at the next look): spray lifts counted, the one
   red left is the count "0 zones and 2 pieces laid, 3 asked". A hidden crash on the next two lines (an absent zone list) gets a guard.
 - 3:04 PM: ONE LEAD again: Matt chose this session (3:03 PM, CHECKED in the other session's record). New work may start again.
+- 3:05 PM: the 12-20 lead closed out (REPORTED): its four lanes archived unpushed, no trigger of its own enabled, no HF job running,
+  no balance newer than ~$52.66. ART-W5PROPS's first sandbox started 3:03 PM (27 takes, limit 35 min, at most ~$1.60).
+- 3:06 PM: ENG-MIDPLAY-B item 2 (1d6d7fb39, REPORTED): its head equals the base on all 7 moved stages, seed for seed; 8-2 keeps the
+  heart-fall move; 1-5's "+1 punch" was the danger watch, not the kick. ENG-MIDCAST-B: 8 stages from the far end, all identical.
+- 3:09 PM: REL-49 SECOND RED, nothing touched: way.4-7 shown twice on both adult page traces of the union (starts at x29,509, cut 4.1 s
+  in by the climb tip, whole again at x34,526); once on 4dc420844. A/B on a quiet machine: the code, not load. Bisecting.
+- 3:11 PM: LANE LOOK, every branch fetched. REL-49 48aa7b319: the zones.test diff READ by the lead (0b87cf8f7 + 86afcd6a7: a second map
+  sprays -> wind, counted from the built stage, the count number unchanged, the procedural branch untouched): to spec, CHECKED.
+  ENG-LOADFAST 66fe067b4: airAgrees read; sound IF a flood reads nothing from the move set but its reach: asked for the list of every
+  input with file:line and a plant for any left out. ENG-W5A cee723cf3: words ruled are in (5e0cb1038), job 2 first cut pushed
+  ('stump' in patience.ts, 12 lines; the runner in W5Play), tests not yet reported. ENG-MIDCAST-B 949f65069: its table read.
+  ART-W5SLEEPY: no push since 2:29 PM; its sheet is due ~3:40 PM. ART-W5PROPS 036ba56b7: spec and spend header in.
