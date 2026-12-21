@@ -4,14 +4,13 @@
 STOPPED before any painting. Step 1's sandbox could not start: `hf_sandbox create` returned **"API request failed: 403 Forbidden"**
 at 5:46 PM ET (CHECKED: the tool's own reply; no handle came back). Per the brief it was not retried and not worked around.
 A worker restart in this session between 2:30 PM and 5:46 PM ET lost about 3 hours, so the brief's hard stop (5:54 PM) has come.
-**Next step:** once the lead (or Matt) has cleared the 403 (likely the Hugging Face sandbox permission or account; not diagnosed here),
-start ONE sandbox exactly as below and run step 1. Everything it needs is on this branch and pushed:
-- create: `--name paint-w5sleepy-s1 --image ostris/aitoolkit:latest --flavor rtx-pro-6000 --timeout 60m --scheduling-timeout 10m
-  --forward-hf-token --bucket mshaffe111/w5-xfer --bucket-mode rw --bucket-mount-path /bucket` (upper bound $2.75, under step 1's $3.50)
-- in it: `mkdir -p /w && cd /w`, curl `gens.py sheets.py spec-s1.json run-s1.sh w5-backdrop.jpg` from
-  raw.githubusercontent.com/mshaffe1111/Sloths-Adventure-/<this branch's commit>/reference/art/w5-sleepy/, then
-  `nohup sh run-s1.sh > run.log 2>&1 &`. It prints SHEETS_READY when both sheets exist: bring back out/sheet-phone.jpg.b64 and
-  out/sheet-4x.webp.b64 by cat (md5 printed in run.log), then terminate. The takes also go to the bucket at w5sleepy/s1 for step 2.
+**Next step (the lead, 5:47 PM):** ONE retry of the create, after ART-W5PROPS's sandbox has ended (the lead says, or 6:15 PM ET),
+no create after 8:00 PM; budget 1 h 30 from the minute a create returns a handle. Changed to match ART-W5PROPS's create that worked:
+NO bucket (the likely cause of the 403), limit 35 min (~$1.60), workdir /sbx/home/w:
+- create: `--name paint-w5sleepy-s1 --image ostris/aitoolkit:latest --flavor rtx-pro-6000 --timeout 35m --forward-hf-token`
+- in it: `mkdir -p /sbx/home/w && cd /sbx/home/w && curl -fsSO <raw>/<commit>/reference/art/w5-sleepy/fetch.sh && sh fetch.sh <commit>`,
+  then `nohup sh run-s1.sh > run.log 2>&1 &`. SHEETS_READY: bring back out/sheet-phone.jpg.b64 and out/sheet-4x.webp.b64 by cat
+  (95 KB parts, md5 in run.log). TAKES_READY: bring back takes.tar.b64 (all 21 takes, 512 px webp). Then terminate.
 
 ## What is built (all CHECKED by me unless marked)
 - `reference/art/w5-sleepy/spec-s1.json`: the 7 key poses x 3 takes (21): droop_3 and nod at LoRA 0.5/0.5/0.3 (small edits of idle and
