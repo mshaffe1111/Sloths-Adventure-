@@ -1,11 +1,11 @@
 # ENG-MIDPLAY-B: ruling B (the danger watch back to the base's read), proven; the stages nobody ran (REPORT)
 
-**STATE (4:31 PM ET): items 1, 2 and 4 done; bars b, c, d run (3 inherited reds named; darkBots.test.ts re-running alone); item 3: this lane 7 stages, 6 IDENTICAL and 8-3 moved (ACCEPTED, heart-fall reader only); 8-5 and 8-8 running; ENG-MIDCAST-B has the other 36 (its REPORT).**
+**STATE (4:38 PM ET): items 1, 2 and 4 done (item 4 RULED: option 3 as ENG-WATCH, option 1 ships); bars b, c, d done (3 inherited reds named); item 3: this lane 7 stages, 6 IDENTICAL and 8-3 moved (ACCEPTED, heart-fall reader only); 8-5 and 8-8 running; ENG-MIDCAST-B has the other 36 (its REPORT).**
 
 Base t-eng-midplay 91fe812a6 (code decb7bceb). Branch t-eng-midplay-b. Code head **16d9d4f9d** (every later commit: logs and this report only).
 The lead (12-21): item 1 ACCEPTED (its reply to checkpoint 1, queued 2:26 PM); 5-9 and 6-5 ACCEPTED as REPORTED. Second lane ENG-MIDCAST-B runs item 3 from the back of the list on base 2b2428a60 vs 16d9d4f9d (its own REPORT).
 
-**NEXT STEP:** this lane: finish 8-5, 8-8 and darkBots.test.ts; ENG-MIDCAST-B: its last four (2-2, 2-1, 1-10, 1-4). Then the lead: rule on item 4 (below), and lift 16d9d4f9d onto t-eng-midplay (decb7bceb's five code commits + this one).
+**NEXT STEP:** this lane: finish 8-5 and 8-8. Then the lead: lift 16d9d4f9d onto t-eng-midplay (decb7bceb's five code commits + this one) and brief ENG-WATCH from item 4's list.
 
 ## What changed (file:line on 16d9d4f9d; `git diff decb7bceb 16d9d4f9d --stat -- src tools`: these 3 files, +54 -8)
 | Where | Was (decb7bceb) | Now |
@@ -29,7 +29,7 @@ Nothing else moved: engine.ts, dotBehind.ts and MIDPLAY's other readers are as d
 | (c) lock: `lockall.ts --layouts 16` recorded on 2b2428a60, `--check` on 16d9d4f9d | `lock: 102/102 stages unchanged`, EXIT 0 (the "gen2 gained verdicts and drops (not hashed)" line is the known one, as in MIDPLAY's) | lockall-out-base-2b2428a60.txt, lockall-check-head-16d9d4f9d-vs-base-2b2428a60.txt |
 | (c) generalitycheck on 16d9d4f9d | `26 literals, 26 known` PASS EXIT 0 | generality-head-16d9d4f9d.txt |
 | (c) tsc on 16d9d4f9d | EXIT 0 | tsc-head-16d9d4f9d.txt |
-| (d) every test file that reaches dotGuideWatch.ts, midPlay.test.ts or heroMidRead.test.ts by imports (98, `tools/closure.py`), plus chaseCamera; one process each, on a clean 16d9d4f9d tree; tierBots.test.ts run whole above. dotBehind.ts has no test of its own: midPlay.test.ts covers it | part 1 (`touched-tests-head-16d9d4f9d.txt`): `files 23 pass 248 fail 0`, then darkBots.test.ts EXIT 124 (past its 30 min limit with castBots, lock and tests at once; re-run alone, -darkBots.txt). Part 2: `files 75 pass 664 fail 10 nonzero exits 3`; the 3 are INHERITED, the same tests fail alone on base 91fe812a6 (inherited-check.txt): tools/validate/validate.test.ts `# pass 39 # fail 4`, tools/validate/world1.test.ts `# pass 2 # fail 5`, tools/inspect/padRide.test.ts `# pass 26 # fail 1`, identical on 16d9d4f9d. The files the brief names: midPlay `# pass 5 # fail 0`, heroMidRead `# pass 4 # fail 0`, dotGuide (dotGuideWatch's own) `# pass 28 # fail 0`, chaseCamera `# pass 4 # fail 0` | touched-tests-head-16d9d4f9d.txt, -part2.txt, -darkBots.txt |
+| (d) every test file that reaches dotGuideWatch.ts, midPlay.test.ts or heroMidRead.test.ts by imports (98, `tools/closure.py`), plus chaseCamera; one process each, on a clean 16d9d4f9d tree; tierBots.test.ts run whole above. dotBehind.ts has no test of its own: midPlay.test.ts covers it | 98 files (99 less tierBots.test.ts, run whole under (b)): **95 green, 3 INHERITED red**, `pass 954 fail 10` in all. Part 1 (`touched-tests-head-16d9d4f9d.txt`): `files 23 pass 248 fail 0`; darkBots.test.ts there hit its 30 min limit (EXIT 124, castBots, lock and tests at once), re-run alone: `# pass 42 # fail 0` EXIT 0 (-darkBots.txt). Part 2 (-part2.txt): `files 75 pass 664 fail 10 nonzero exits 3`; the 3 are INHERITED: each fails the same tests alone on base 91fe812a6 as on 16d9d4f9d (inherited-check.txt): tools/validate/validate.test.ts `# pass 39 # fail 4`, tools/validate/world1.test.ts `# pass 2 # fail 5`, tools/inspect/padRide.test.ts `# pass 26 # fail 1`. The files the brief names: midPlay `# pass 5 # fail 0`, heroMidRead `# pass 4 # fail 0`, dotGuide (dotGuideWatch's own) `# pass 28 # fail 0`, chaseCamera `# pass 4 # fail 0`, tierBots `# pass 9 # fail 0` | touched-tests-head-16d9d4f9d.txt, -part2.txt, -darkBots.txt |
 
 ## Item 2: ruling B proven, three columns (castBots seeds 1-40, both settings)
 Columns: base 2b2428a60 | MIDPLAY's head decb7bceb | mine 16d9d4f9d. Only the tiers whose counts differ in any column are listed; each
@@ -164,6 +164,27 @@ An animal walking at him closes faster than this (its own speed adds); one he is
    backwards lean on return legs and climbs that go left). Can be paired with the lesson cards taking the same lean so the two agree.
    Cost: a toy test plus a castBots sweep of the stages with leftward stretches (the moves would be there only); the lean is still a
    number (22 px, about 0.08 s) chosen by history, so the lead may prefer to state it in seconds of his run (e.g. ahead 0.75 s).
+
+**RULED by the lead 12-21 (its reply queued 4:32 PM): option 3, as job ENG-WATCH; option 1 ships meanwhile.** (The lesson cards take
+the same lean; an animal's middle is settled first, the kick's `e.x + e.width / 2` checked as a possible second 22 px-style misread;
+option 2 closed.)
+
+**What ENG-WATCH will need (a first list from greps on 16d9d4f9d; nothing run for it; not proven exhaustive).**
+- The watch's point and its readers: dotGuideWatch.ts:97 `dangerFrom`, :105 `cx`, :109 (animals: `Math.abs(e.x - cx)`), :113 (thrown
+  things: `Math.hypot(h.x - cx, ...)`); its callers DotGuide.tsx:1143 (the page) and tools/inspect/firsttimer.ts:1112 (the bots' copy);
+  the toy midPlay.test.ts:94-108 and the gate heroMidRead.test.ts:76-99 (its one listed exception) change with it; DANGER at
+  dotGuideWatch.ts:86.
+- The lesson cards' check: engine.ts:8652 safeToStop (an animal `dx = e.x - p.x` at :8658, `Math.abs(dy) < 400` filter; thrown things
+  `Math.hypot(h.x - p.x, h.y - p.y)`, from his FEET, where the watch uses his chest), lessons.ts:543-548 CARD_SAFE / cardSafe; its
+  callers engine.ts:8191, :8242, :8313.
+- An animal's middle, read as `e.x`: dotGuideWatch.ts:109, engine.ts:8658 (cards), :3555 (an animal's attack reach `Math.abs(e.x - p.x)
+  < 260`), :3564 (its facing), :4388, :2501, :5231, :9323 (its ground shadow centred on `e.x`), :10245 (soft shadow), firsttimer.ts:1095
+  (the bots' "foe near" at 150 px). Read as `e.x + e.width / 2`: engine.ts:5076 only (the kick reach). Settle which is right first.
+- Leftward stretches: in the rows this lane holds (16 stages: 1-5 5-9 6-5 6-9 7-1 7-3 7-5 7-7 7-9 8-2 8-3 8-6 8-9 10-1 10-7 10-9, 360
+  runs each) the bots turned back 0 times, so I have seen no leftward stretch on them. The only leftward ways I found in code: a rolled
+  tower of legs whose leg travels left (gen2/pipeline.ts:3604, gen2/tower.ts:22 Flow 'legs', worlds/w2.ts:341: World 2's towers), the
+  TravelMode `left` (stageModes.ts:33-40), and Dot's behind (dotBehind.ts:19). ENG-WATCH's first step: list the stages that roll a
+  left leg, then the stages where the bots or the testers spend time facing left (a facing-left seconds count from castBots rows).
 
 
 ## Found, not mine

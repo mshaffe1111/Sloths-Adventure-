@@ -49,3 +49,24 @@ An animal walking at him closes faster than this (its own speed adds); one he is
    Cost: a toy test plus a castBots sweep of the stages with leftward stretches (the moves would be there only); the lean is still a
    number (22 px, about 0.08 s) chosen by history, so the lead may prefer to state it in seconds of his run (e.g. ahead 0.75 s).
 
+**RULED by the lead 12-21 (its reply queued 4:32 PM): option 3, as job ENG-WATCH; option 1 ships meanwhile.** (The lesson cards take
+the same lean; an animal's middle is settled first, the kick's `e.x + e.width / 2` checked as a possible second 22 px-style misread;
+option 2 closed.)
+
+**What ENG-WATCH will need (a first list from greps on 16d9d4f9d; nothing run for it; not proven exhaustive).**
+- The watch's point and its readers: dotGuideWatch.ts:97 `dangerFrom`, :105 `cx`, :109 (animals: `Math.abs(e.x - cx)`), :113 (thrown
+  things: `Math.hypot(h.x - cx, ...)`); its callers DotGuide.tsx:1143 (the page) and tools/inspect/firsttimer.ts:1112 (the bots' copy);
+  the toy midPlay.test.ts:94-108 and the gate heroMidRead.test.ts:76-99 (its one listed exception) change with it; DANGER at
+  dotGuideWatch.ts:86.
+- The lesson cards' check: engine.ts:8652 safeToStop (an animal `dx = e.x - p.x` at :8658, `Math.abs(dy) < 400` filter; thrown things
+  `Math.hypot(h.x - p.x, h.y - p.y)`, from his FEET, where the watch uses his chest), lessons.ts:543-548 CARD_SAFE / cardSafe; its
+  callers engine.ts:8191, :8242, :8313.
+- An animal's middle, read as `e.x`: dotGuideWatch.ts:109, engine.ts:8658 (cards), :3555 (an animal's attack reach `Math.abs(e.x - p.x)
+  < 260`), :3564 (its facing), :4388, :2501, :5231, :9323 (its ground shadow centred on `e.x`), :10245 (soft shadow), firsttimer.ts:1095
+  (the bots' "foe near" at 150 px). Read as `e.x + e.width / 2`: engine.ts:5076 only (the kick reach). Settle which is right first.
+- Leftward stretches: in the rows this lane holds (16 stages: 1-5 5-9 6-5 6-9 7-1 7-3 7-5 7-7 7-9 8-2 8-3 8-6 8-9 10-1 10-7 10-9, 360
+  runs each) the bots turned back 0 times, so I have seen no leftward stretch on them. The only leftward ways I found in code: a rolled
+  tower of legs whose leg travels left (gen2/pipeline.ts:3604, gen2/tower.ts:22 Flow 'legs', worlds/w2.ts:341: World 2's towers), the
+  TravelMode `left` (stageModes.ts:33-40), and Dot's behind (dotBehind.ts:19). ENG-WATCH's first step: list the stages that roll a
+  left leg, then the stages where the bots or the testers spend time facing left (a facing-left seconds count from castBots rows).
+

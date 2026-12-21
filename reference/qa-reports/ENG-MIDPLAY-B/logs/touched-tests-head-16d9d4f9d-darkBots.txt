@@ -1,1 +1,4 @@
 tree 16d9d4f9d start 3:53 PM timeout 5400s
+src/game/gen2/darkBots.test.ts: # pass 42 # fail 0 EXIT 0
+files 1 pass 42 fail 0 nonzero exits 0 end 4:37 PM
+EXIT 0
