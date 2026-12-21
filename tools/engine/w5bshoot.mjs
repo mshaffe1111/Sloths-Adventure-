@@ -133,6 +133,11 @@ const SCENES = {
     for (let i = 0; i < 200 && (await st()).phase !== 'wait'; i++) await h.step(100);
     await h.step(200);
     await h.shot('2-trolley-stopped-seat-out', st);
+    // 2b: walking into the offered seat: he stops against it, on the bark (it is a step over the lip's hoist)
+    const here = await h.read(() => window.__engine().player.x);
+    await h.key('ArrowRight', 700);
+    await h.shot('2b-walked-into-the-seat-stops-on-bark', st);
+    await h.read((x) => { const p = window.__engine().player; Object.assign(p, { x, vx: 0 }); }, here);
     // 3: onto its seat and still: he sits in it (it stays)
     // (onto the cushion: set on it, a step, then still)
     const seat = await h.read(() => { const e = window.__engine(); const v = e.w5.trolleyView[0]; const q = e.platforms.find((p) => p.id === v.tr.seatId); return { x: q.x, y: q.y }; });
