@@ -61,8 +61,8 @@ On the page, 1-8's chase with a REAL run (the right key held, vx 268 at the shot
 | (c) lock vs 2ea813937 (base 2b2428a60 has identical src and tools), `lockall.ts --layouts 16`, recorded on base, `--check` on decb7bceb | `lock: 102/102 stages unchanged`, EXIT 0 (3264 builds; the "gen2 gained verdicts and drops (not hashed)" line is the known one) | lockall-out-base-2b2428a60.txt, lockall-check-head-decb7bceb-vs-base-2b2428a60.txt |
 | (c) generalitycheck on decb7bceb | `26 literals, 26 known` PASS EXIT 0 | generality-head-decb7bceb.txt |
 | (c) tsc on decb7bceb | EXIT 0 | tsc-item5.txt |
-| (d) every test file importing a changed file (engine, dotBehind, dotGuideWatch, w4Kit, w4Play, protoStage, heroPoint), plus chaseCamera, slitCue*, waitHelp*, midPlay, heroMidRead; one process each, on decb7bceb | PENDING | touched-tests-head-decb7bceb.txt |
-| (e) drawcheck 1-8 and 4-3 alone, both shapes | PENDING | drawcheck-1-8-4-3-head-decb7bceb.txt |
+| (d) every test file importing a changed file (engine, dotBehind, dotGuideWatch, w4Kit, w4Play, protoStage, heroPoint), plus chaseCamera, slitCue*, waitHelp*, midPlay, heroMidRead; one process each, on decb7bceb (tierBots.test run whole above) | 141 files, `# pass 982 # fail 0`, no file exited non-zero. Not run: files that reach engine.ts only through realPlay (the release's full set) | touched-tests-head-decb7bceb.txt |
+| (e) drawcheck 1-8 and 4-3 alone (`DRAWCHECK_SCENARIOS=1-8,4-3`; every castBots run paused), both shapes, on decb7bceb | `✓` 1-8 port, 4-3 port, 1-8 land, 4-3 land; `played 4 of 4 asked`; PASS (96 s), EXIT 0 | drawcheck-1-8-4-3-head-decb7bceb.txt |
 | (a) castBots seeds 1-40 both settings, base 2b2428a60 vs head | see the table below | cast/ |
 
 

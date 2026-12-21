@@ -126,3 +126,19 @@ src/game/w5Play.test.ts: # pass 8 # fail 0 EXIT 0
 src/game/w5QA5.test.ts: # pass 10 # fail 0 EXIT 0
 src/game/w5QA6.test.ts: # pass 14 # fail 0 EXIT 0
 src/game/w5RealReach.test.ts: # pass 5 # fail 0 EXIT 0
+src/game/w5SpiderView.test.ts: # pass 7 # fail 0 EXIT 0
+src/game/w5Stage54.test.ts: # pass 13 # fail 0 EXIT 0
+src/game/w5Stage55.test.ts: # pass 14 # fail 0 EXIT 0
+src/game/w5Stages.test.ts: # pass 13 # fail 0 EXIT 0
+src/game/w5Sway.test.ts: # pass 1 # fail 0 EXIT 0
+src/game/w5Teach.test.ts: # pass 2 # fail 0 EXIT 0
+src/game/w6Stages.test.ts: # pass 17 # fail 0 EXIT 0
+src/game/waitHelp.test.ts: # pass 39 # fail 0 EXIT 0
+src/game/waitHelpDraw.test.ts: # pass 7 # fail 0 EXIT 0
+src/game/walkUnder.test.ts: # pass 4 # fail 0 EXIT 0
+src/game/wantCamera.test.ts: # pass 16 # fail 0 EXIT 0
+src/game/watcher.test.ts: # pass 5 # fail 0 EXIT 0
+src/game/windLane.test.ts: # pass 6 # fail 0 EXIT 0
+src/game/writtenKeys.test.ts: # pass 2 # fail 0 EXIT 0
+ALL-DONE
+files 141 pass 982 fail 0 nonzero exits 0

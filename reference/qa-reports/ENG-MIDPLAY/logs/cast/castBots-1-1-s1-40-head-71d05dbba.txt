@@ -19,3 +19,4 @@ child  easy   PASS 40/40; under the floor 0; time median 294 s (min 266.4); hits
 middle normal PASS 40/40; under the floor 0; time median 202.9 s (min 188.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
 middle easy   PASS 40/40; under the floor 0; time median 194.6 s (min 177.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
 expert normal PASS 40/40; under the floor 0; time median 171.6 s (min 161.6); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (1149 s, tree 71d05dbba)
