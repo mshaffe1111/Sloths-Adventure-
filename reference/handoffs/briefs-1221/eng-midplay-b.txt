@@ -1,0 +1,52 @@
+ENG-MIDPLAY-B: FINISH THE READERS OF POKEY'S MIDDLE (ruling B, then the stages nobody ran). Role engine, Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. Push within your first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in
+its subject. Stop only programs you started.
+
+WHY: ENG-MIDPLAY (12-20) moved every reader that DECIDES PLAY onto src/game/heroPoint.ts (his true middle and feet). It ran castBots on
+19 of the 88 stages it touches (+ 4-5, 4-9); ENG-MIDCAST ran 24 more. Every run that got worse for a tier (5-9 child Easy seed 35 and kid
+Normal seed 10 PASS to FAIL; 6-5 child Normal seed 30 PASS to FAIL; more hits on 8-6, 8-9, 10-1, 10-7, 10-9) traced, by one-reader
+replays, to ONE reader: Dot's danger watch (dotGuideWatch.ts inDanger, DANGER.foeDx 190). The old lead RULED B: that one reader goes
+back to what the base read (px + pw / 2), the watch's reach becomes a design question of its own, and nothing is re-tuned. 45 stages
+were run by neither lane. This job does B, proves it, and runs the 45, so the whole change can ship in the next release.
+
+BASE: t-eng-midplay at its tip 91fe812a6 (code decb7bceb). BRANCH t-eng-midplay-b (checked free). Engine files only; general code, no
+stage id; no level data moves.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md. On your base:
+reference/qa-reports/ENG-MIDPLAY/REPORT.md whole (its list of the 45 stages run by neither lane, its replay method, its exact next
+step), reference/qa-reports/ENG-MIDCAST/REPORT.md on origin/t-eng-midcast (tip 5345b34f7), src/game/heroPoint.ts,
+src/game/dotGuideWatch.ts and its test.
+
+THE JOB:
+1. Ruling B. In dotGuideWatch.ts's inDanger ONLY, the foe-distance read goes back to the base's value (px + pw / 2), written so the next
+   reader knows it is deliberate: a named constant or helper with a comment that says the watch leans 22 px ahead of his middle on
+   purpose until the reach is designed. A toy test: RED on 91fe812a6, GREEN on your head, and it fails if someone "fixes" it back to
+   heroMid without changing the test. heroMidRead's known list must still say the truth about this reader (do not hide it; if the gate
+   cannot express a deliberate exception, stop and tell me how you would express it).
+2. Prove B: castBots seeds 1-40, both settings, on 5-9 and 6-5, three columns: the base before MIDPLAY (t-eng-w4mid 2b2428a60),
+   MIDPLAY's head (decb7bceb), your head. Your head must equal the base on every row that MIDPLAY's own REPORT pinned to the danger
+   watch, and keep MIDPLAY's accepted moves from the other readers (8-2's heartFall, 1-5's kick). Then 8-6, 8-9, 10-1, 10-7, 10-9 the
+   same way.
+3. The 45 stages neither lane ran (the REPORT's list), castBots seeds 1-40 both settings, base 2b2428a60 vs your head, the stages two
+   or more readers touch first. Every moved stage: what moved and why, one line. A stage that got WORSE for a tier is a finding: stop
+   and send it to me with its one-reader replay before going on; never re-tune a bot, a number or a stage to hide it.
+4. One page for the design question, at the end of your REPORT: what the danger watch does today in plain words (when Dot holds a tip
+   because an animal is near, how far ahead and behind it looks, at his run speed how many seconds that is), and two or three honest
+   options for its reach with what each would change for a player. Facts and options only; the lead decides.
+
+THE BAR:
+(a) items 2 and 3 as tables, each row with its counts line copied from the log and the log's path.
+(b) 1-1's tier calibration: tierBots.test.ts whole; reference/qa-reports/R-165.59/calibration-main.jsonl byte-identical to the base's
+    (MIDPLAY re-recorded it identical; say whether B changes that).
+(c) the lock vs 2b2428a60: `lock: 102/102 stages unchanged`; generalitycheck; tsc.
+(d) tests: every test file importing a file you change, one process each, plus chaseCamera, tierBots, dotBehind, dotGuideWatch's own
+    and heroMidRead; `# fail 0`.
+CHECKPOINTS to me: your start line (time, base hash, branch pushed); item 1 with its toy and item 2's 5-9 and 6-5 tables; then every
+10 stages of item 3. CLOCK: budget 2 h 30 from your start, hard stop 3 h 30. If item 3 cannot finish, name the stages not run at the
+top of the REPORT; a second lane may take the far end of the list, so tell me your pace at the first checkpoint.
+REPORT at reference/qa-reports/ENG-MIDPLAY-B/REPORT.md, its top the state and the exact next step. Hours and cost (get_session).
+Commits end with the two trailer lines your own session's system reminder gives; no model names elsewhere.

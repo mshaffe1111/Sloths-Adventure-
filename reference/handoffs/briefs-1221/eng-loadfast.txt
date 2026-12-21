@@ -1,0 +1,52 @@
+ENG-LOADFAST: 1-1 EASY LOADS INSIDE THE LINE AGAIN, SO 4-9 CAN SHIP. Role engine, Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint, at every
+poll, and before every run longer than 5 minutes (two lanes on this line lost an afternoon by not reading theirs). Push within your
+first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in its subject. Stop only programs you started.
+
+WHY: 4-9 (World 4's last level) needs the level check's air test (ENG-SPIRE3, code 1234a6a7a): from a ledge beside a wall, only landings
+a real flight reaches count. The shipped game runs the level check while a stage loads on the phone, and the air test made that slower.
+ENG-AIRFAST and ENG-AIRFAST2 brought it back with the same answers on all 3264 builds. One number is still over the line: 1-1 Easy's
+load, 1.28x the base (medians 164 ms base, 210 ms head; the line is 1.25x and it does not move). 4-9's release waits on this job.
+
+BASE: t-eng-airfast2 at its tip faeddbb30 (code d9cf32de4). BRANCH t-eng-loadfast (checked free). The compare base for every number is
+the head before the air test: 6de38171b's line as AIRFAST2's REPORT names it (paste the hash you use; say why it is the right one).
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md. On your base:
+reference/qa-reports/ENG-AIRFAST2/REPORT.md whole (its OPEN list, how it timed (b) and (c) alone and interleaved, the flood counts of
+1-1 Easy's 8 checks, its ideas), then ENG-AIRFAST's and ENG-SPIRE3's REPORT tops, reference/PERFORMANCE-RULES.md (load time).
+
+WHAT IS KNOWN (REPORTED by AIRFAST2; confirm each in the code, file:line, before you change anything):
+- Base 1-1 Easy runs the level check 8 times on one stage: checkAndRepair x2, finishReach, petalPass x3, easyHoldSoften x2.
+- Kept floods already hand back every recheck's 137 floods (548 of 685 kept). Checks 7 and 8 (easyHoldSoften) make 272 new floods:
+  7 because 1-1's flown arcs are NOT passed on the Easy recheck (intended or an oversight? find out and say), 8 because of the hold.
+- No whole result is reusable exactly. Ideas not yet tried: reuse the walk graph where only pickups moved (checks 3-6); pass the flown
+  arcs on the Easy recheck if that is what the Normal path does.
+
+THE JOB:
+1. Time each of 1-1 Easy's 8 checks ALONE (and the same 8 on the base): a table of milliseconds and floods per check. That table decides
+   the fix; send it to me before you build.
+2. Bring 1-1 Easy inside 1.25x with THE SAME ANSWERS: the level check's reached ids and errors unchanged on every build
+   (`lcdump`, all 3264 builds: 0 lines differ vs 1234a6a7a and vs d9cf32de4). Work only with real reuse (a result kept because nothing
+   it read changed) or a real saving. NOT allowed: skipping a check on a stage because its list was proven before, sampling, a cap that
+   changes an answer, or moving the 1.25x line. If you think a proven layout could safely skip a check, write the idea up for me; do
+   not build it.
+3. What AIRFAST2 left NOT RUN: darkBots.test.ts to its end, alone; the CI shard that carries the levelCheck tests, like for like, base
+   vs head (same machine, alone, interleaved, 3 runs each); every test file that imports a file you change.
+
+THE BAR:
+(a) lcdump over all 3264 builds: 0 lines differ vs 1234a6a7a; the lock vs your base `102/102 stages unchanged`.
+(b) lcdump --layouts 4 timed alone, interleaved 3x3: head within 1.25x of the base (AIRFAST2: 1.16x; it must not get worse).
+(c) phone-load timing of generateStage, 5 reps interleaved, medians, Normal and Easy, on 1-1, 3-1, 9-3, 4-5, 4-9 and the two slowest
+    other stages you find: EVERY row at or under 1.25x of the base; 1-1 Easy named first.
+(d) castBots 1-1 and 3-1 seeds 1-40 both settings: 0 runs differ from your base.
+(e) memory: every cache you add or widen is bounded, with its size in MB named; a test that it cannot grow past its bound.
+(f) tests as in job 3, `# fail 0`; an inherited red is run alone on your base and named with its counts line (stageSheets #794 and
+    levels.test's 4-9 flag gap are known inherited on this line). tsc; generalitycheck.
+CHECKPOINTS to me: your start line (time, base hash, branch pushed); job 1's table with your plan BEFORE you build; (c)'s first read;
+the final bar. CLOCK: budget 2 h from your start, hard stop 3 h. If 1-1 Easy cannot get inside the line honestly, stop with the table
+of where every remaining millisecond goes; that is a result too.
+REPORT at reference/qa-reports/ENG-LOADFAST/REPORT.md, its top the state and the exact next step. Hours and cost (get_session).
+Commits end with the two trailer lines your own session's system reminder gives; no model names elsewhere.
