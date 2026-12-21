@@ -557,7 +557,7 @@ export function stepGate(
   return { ...g, t, lost };
 }
 
-// ───────────────────────────── don't admire the silk ─────────────────────────────
+// ───────────────────────────── the silk sheets (scenery since ENG-W5A) ─────────────────────────────
 
 /** a shimmering sheet of silk hanging by the way, over [x0, x1] from top to bottom (its ground) */
 export interface SilkSheet {
@@ -567,23 +567,12 @@ export interface SilkSheet {
   bottom: number;
 }
 
-export const SHEET = {
-  /** dawdling slower than this (px/s) in front of a sheet is admiring it */
-  pace: 150,
-} as const;
-
-export const inSheet = (s: SilkSheet, px: number, py: number): boolean => px >= s.x0 && px <= s.x1 && py >= s.top && py <= s.bottom + 4;
-/** admiring: on the ground in front of it, slower than a walk */
-export const admiring = (s: SilkSheet, px: number, py: number, vx: number, grounded: boolean): boolean =>
-  grounded && inSheet(s, px, py) && Math.abs(vx) < SHEET.pace;
 
 // ───────────────────────────── the Seamstress ─────────────────────────────
 
 /**
  * The Queen's seamstress, a pink lace-aproned spider knitting one of the silk sheets (5-4: her first, gentle appearance). She does not
- * walk or bite. She knits; but let him linger in front of her sheet, admiring it, and she looks up (the tell: she lifts her needles,
- * SEAMSTRESS.tell, with a "!" over her) and casts a length of lace onto him: more silk on him at once, never a wrap by itself. Moving on
- * past her sheet during the tell calls it off, and she goes back to her knitting.
+ * walk or bite, and since the soft-ground rule (ENG-W5A, the lead's ruling 12-21) she never looks up or casts: she knits, scenery.
  */
 export interface Seamstress {
   /** her feet (on the ground at the end of her sheet), facing her work */
@@ -595,12 +584,6 @@ export interface Seamstress {
 }
 
 export const SEAMSTRESS = {
-  /** seconds of his lingering at her sheet before she looks up; her tell (World 5's rule: every attack warned at least 0.6 s) */
-  watch: 0.5,
-  tell: 0.8,
-  /** seconds the cast takes (the lace flying), and her rest after it before she will look up again */
-  cast: 0.5,
-  rest: 2.5,
   /**
    * how tall she stands knitting (world units): a head over Pokey, so she reads as a figure upright and sideways (she was 96, the Butler's
    * height, and upright at 320 x 782 she was lost among the sheet's lace, QA v200); her tell stands taller (w5Creatures seamTop)
@@ -608,35 +591,6 @@ export const SEAMSTRESS = {
   h: 124,
 } as const;
 
-export type SeamPhase = 'knit' | 'tell' | 'cast' | 'rest';
-export interface SeamState {
-  phase: SeamPhase;
-  t: number;
-  /** seconds he has lingered at her sheet (knitting) */
-  watched: number;
-}
-export const newSeam = (): SeamState => ({ phase: 'knit', t: 0, watched: 0 });
-
-/**
- * one frame of the Seamstress: `lingering` he is admiring her sheet (w5Kit admiring); `seen` she is in full view on the screen (she
- * only looks up where he can see her do it). `cast` is true on the frame her lace lands on him.
- */
-export function stepSeam(st: SeamState, inp: { lingering: boolean; seen: boolean }, dt: number): { st: SeamState; cast: boolean } {
-  const t = st.t + dt;
-  if (st.phase === 'knit') {
-    const watched = inp.lingering ? st.watched + dt : 0;
-    if (watched >= SEAMSTRESS.watch && inp.seen) return { st: { phase: 'tell', t: 0, watched: 0 }, cast: false };
-    return { st: { phase: 'knit', t, watched }, cast: false };
-  }
-  if (st.phase === 'tell') {
-    // (he moved on, or she is off the screen: called off, back to her knitting)
-    if (!inp.lingering || !inp.seen) return { st: newSeam(), cast: false };
-    if (t >= SEAMSTRESS.tell) return { st: { phase: 'cast', t: 0, watched: 0 }, cast: true };
-    return { st: { ...st, t }, cast: false };
-  }
-  if (st.phase === 'cast') return { st: t >= SEAMSTRESS.cast ? { phase: 'rest', t: 0, watched: 0 } : { ...st, t }, cast: false };
-  return { st: t >= SEAMSTRESS.rest ? newSeam() : { ...st, t }, cast: false };
-}
 
 
 // ───────────────────────────── closing orchids ─────────────────────────────

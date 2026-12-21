@@ -12,7 +12,7 @@ import { PAST_SHRINE } from './rules.ts';
 import { findForStage, FIND_STAGE_IN } from './finds.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
 import { TIMED, vineAmp } from './physics.ts';
-import { SEAMSTRESS, SHEET, stepSeam, newSeam, W5_TEACH, type W5Extras } from './w5Kit.ts';
+import { W5_TEACH, type W5Extras } from './w5Kit.ts';
 import { W5_HINTS } from './w5Lines.ts';
 import { CATCH_Y, type W54Info } from './w5Stage54.ts';
 import { engineGuideLine } from './dotLines.ts';
@@ -181,32 +181,6 @@ test('5-4 holds no World 5 find (finds.ts), so there is none to place', () => {
 
 // ───────────────────────────── the Seamstress and the sheets ─────────────────────────────
 
-test("the Seamstress's rule: she looks up only at a player lingering by her sheet in full view, tells for at least 0.6 s, and is called off by moving on", () => {
-  assert.ok(SEAMSTRESS.tell >= 0.6);
-  const dt = 1 / 30;
-  let st = newSeam();
-  // running past: never looks up
-  for (let i = 0; i < 90; i++) st = stepSeam(st, { lingering: false, seen: true }, dt).st;
-  assert.equal(st.phase, 'knit');
-  // lingering out of view: she keeps knitting
-  for (let i = 0; i < 90; i++) st = stepSeam(st, { lingering: true, seen: false }, dt).st;
-  assert.equal(st.phase, 'knit');
-  // lingering in view: she looks up, and casts only after the whole tell
-  let castAt = -1, tellAt = -1;
-  for (let i = 0; i < 90 && castAt < 0; i++) {
-    const r = stepSeam(st, { lingering: true, seen: true }, dt);
-    if (r.st.phase === 'tell' && st.phase === 'knit') tellAt = i * dt;
-    if (r.cast) castAt = i * dt;
-    st = r.st;
-  }
-  assert.ok(tellAt >= 0 && castAt - tellAt >= 0.6, `tell at ${tellAt.toFixed(2)}, cast at ${castAt.toFixed(2)}`);
-  // moving on during the tell calls it off
-  st = newSeam();
-  for (let i = 0; i < 30 && st.phase !== 'tell'; i++) st = stepSeam(st, { lingering: true, seen: true }, dt).st;
-  assert.equal(st.phase, 'tell');
-  const r = stepSeam(st, { lingering: false, seen: true }, dt);
-  assert.ok(!r.cast && r.st.phase === 'knit');
-});
 
 /** stand him at x on the ground, take one step (so the stage has seen him move), and let go */
 function standAt(sim: RealPlay, x: number) {
@@ -223,12 +197,10 @@ test("5-4 in the real engine: lingering at the Seamstress's sheet, she knits on:
   const sim = new RealPlay('5-4', 1);
   sim.safe = false;
   standAt(sim, sheet.x1 - 60);
-  const seams = sim.e.w5.seams as Array<{ phase: string }>;
   const hp = sim.p.hp;
-  for (let i = 0; i < 30 * 8; i++) {
-    sim.frame();
-    assert.equal(seams[0].phase, 'knit', `at ${i} frames`);
-  }
+  // (she has no look-up or cast left to step: W5Play draws her knitting; nothing reaches him)
+  assert.equal('seams' in sim.e.w5, false);
+  sim.wait(8);
   assert.equal(sim.e.w5.silk, 0);
   assert.equal(sim.e.w5.held, false);
   assert.equal(sim.p.hp, hp);

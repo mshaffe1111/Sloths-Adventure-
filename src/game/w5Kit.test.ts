@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  admiring, anyCakeEaten, BUTLER, CAKE, CAKE_KEY, chairPull, CHAIR, COCOON, hitCocoon, humReaches, inSteam, loadCakes, newButler, newCocoon,
+  anyCakeEaten, BUTLER, CAKE, CAKE_KEY, chairPull, CHAIR, COCOON, hitCocoon, humReaches, inSteam, loadCakes, newButler, newCocoon,
   newGate, newTeapot, onScreen, orchidAt, orchidFair, orchidTiming, ORCHID, parseCakes, potAt, potFair, punchReachesCocoon, queenCakeLine,
   recordCake, seatedIn, shakyLetters, silkLine, sleepySpeed, SPIDER5, spoutOf, stepButler, stepGate,
   TEAPOT, threadTouched, touchesCake, trayAt, W5_TEACH, type GateState, type Orchid,
@@ -23,14 +23,6 @@ test('a soft chair tugs him toward its seat on the ground beside it, harder clos
   // never strong enough to hold back a walk (285 px/s)
   assert.ok(Math.abs(chairPull(c, 990, 580, true)) < 100);
   assert.ok(seatedIn(c, 1010, 580) && !seatedIn(c, 1060, 580));
-});
-
-test("the silk sheets: dawdling on the ground in front of one is admiring it (what the Seamstress watches for)", () => {
-  const s = { x0: 100, x1: 400, top: 300, bottom: 580 };
-  assert.ok(admiring(s, 200, 580, 40, true));
-  assert.ok(!admiring(s, 200, 580, 280, true), 'running past is fine');
-  assert.ok(!admiring(s, 500, 580, 0, true), 'away from it is fine');
-  assert.ok(!admiring(s, 200, 500, 0, false), 'not in the air');
 });
 
 test("don't eat: a cake touches his body as he walks into it, not as he jumps over, and its sleep wears off", () => {

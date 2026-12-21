@@ -11,8 +11,8 @@ import { drawFx } from './bossFx.ts';
 import {
   BUTLER, CAKE, chairPull, CHAIR, COCOON, hitCocoon, humReaches, inSteam, newButler, newCocoon, newGate, newSoft, orchidAt, potAt, punchReachesCocoon,
   droopStep, onSoftSpan, popLanding, seatedIn, sleepySpeed, SOFT, spoutOf, stepButler, stepGate, stepSoft, TEAPOT, THREAD, threadTouched,
-  touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, newSeam, SEAMSTRESS, type ButlerState, type CocoonState,
-  type GateState, type SeamState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
+  touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
+  type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
 import { cocoonStop, onRest, STUMP, stumpPetalAt, stumpSpot, type SwayBloom } from './w5Kit.ts';
 import { full, isStill, newPatience, onSpot, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
@@ -117,8 +117,6 @@ export class W5Play {
   /** the silk lines (World 5's lianas), for Dot's line as the first comes into view */
   private silkLines: Vine[];
   /** the Seamstress at her knitting, and when her last lace was cast (for its flight to him) */
-  private seams: SeamState[];
-  private laceAt: number[];
   private orchidOf = new Map<number, number>();
   /** where the table card was drawn last frame (world), for Dot's bubble to keep clear of; null when it is not up */
   private cardBox: W5Box | null = null;
@@ -162,8 +160,6 @@ export class W5Play {
 
   constructor(private readonly w5: W5Extras, platforms: Platform[], vines: Vine[]) {
     this.silkLines = vines.filter((v) => v.silk);
-    this.seams = (w5.seamstresses ?? []).map(() => newSeam());
-    this.laceAt = (w5.seamstresses ?? []).map(() => -99);
     this.eaten = (w5.cakes ?? []).map(() => false);
     this.butlers = (w5.butlers ?? []).map(() => newButler());
     this.trayFly = (w5.butlers ?? []).map(() => null);
@@ -211,7 +207,6 @@ export class W5Play {
     this.moved = false;
     this.tugAt = -99;
     // (the Seamstress back to her knitting)
-    this.seams = this.seams.map(() => newSeam());
   }
 
   /** a spider whose gate is shut (asleep, or crouching to rush): the engine leaves it standing, harmless, for this frame */
@@ -603,10 +598,8 @@ export class W5Play {
     }
     (w5.seamstresses ?? []).forEach((sm, i) => {
       if (!vis(sm.x, 200)) return;
-      const st = this.seams[i];
-      // her pose: knitting (her lace spread on the ground before her), looking up with her needles raised (the tell), casting
-      const pose = st.phase === 'tell' ? 'tell' : st.phase === 'cast' ? 'attack' : 'idle';
-      drawSeamstress(ctx, sm.x, sm.y, sm.dir, pose, t, st.phase === 'tell' ? Math.min(1, st.t / SEAMSTRESS.tell) : st.phase === 'cast' ? Math.min(1, st.t / SEAMSTRESS.cast) : 0);
+      // her pose: knitting, her lace spread on the ground before her (she never looks up or casts: ENG-W5A, the lead's ruling 12-21)
+      drawSeamstress(ctx, sm.x, sm.y, sm.dir, 'idle', t, 0);
     });
     for (const tb of w5.tables ?? []) if (vis(tb.x)) drawTeaTable(ctx, tb.x, tb.y, t);
     (w5.chairs ?? []).forEach((c, i) => {
@@ -693,11 +686,6 @@ export class W5Play {
       }
       ctx.restore();
     }
-    (w5.seamstresses ?? []).forEach((sm, i) => {
-      if (sm.x < view.x0 - 200 || sm.x > view.x1 + 200) return;
-      const since = t - this.laceAt[i];
-      if (p && since >= 0 && since < 0.7) drawLaceThrow(ctx, sm.x + sm.dir * 30, sm.y - SEAMSTRESS.h * 0.55, p.x, p.y - 30, Math.min(1, since / 0.25), 1 - Math.max(0, (since - 0.35) / 0.35), t);
-    });
     let card: W5Box | null = null;
     if (p) {
       for (const tb of w5.tables ?? []) {
@@ -761,24 +749,6 @@ export class W5Play {
       const u = Math.min(1, g.t / 0.7);
       bang(e.x, e.y - 26 - (6 + 10 * (k - 1)) * u - 8 * (k - 1), 18 + 8 * u);
     }
-    (this.w5.seamstresses ?? []).forEach((sm, i) => {
-      const st = this.seams[i];
-      if (st.phase !== 'tell' || sm.x < view.x0 - 200 || sm.x > view.x1 + 200) return;
-      // the warning: a red "!" over her that swells through the tell, as the spiders' crouch has, over the top of her raised needles (it
-      // sat on her own head) on a pale badge, so it reads against her pink and the dusk (QA v200: no "!" seen)
-      const u = Math.min(1, st.t / SEAMSTRESS.tell);
-      const size = 30 + 12 * u;
-      const y = sm.y - seamTop('tell') - 10 - 6 * u;
-      const x = sm.x + sm.dir * seamHeadDx('tell');
-      ctx.fillStyle = 'rgba(255, 247, 237, 0.92)';
-      ctx.strokeStyle = 'rgba(40, 10, 20, 0.85)';
-      ctx.lineWidth = 3 * k;
-      ctx.beginPath();
-      ctx.arc(x, y - size * k * 0.36, size * k * 0.56, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      bang(x, y, size);
-    });
     ctx.restore();
     void t;
   }
@@ -946,24 +916,6 @@ export class W5Play {
   }
 }
 
-/** the Seamstress's lace flying from her needles (fx, fy) to him (tx, ty): `u` how far it has got, `a` how much of it is still to see */
-function drawLaceThrow(ctx: CanvasRenderingContext2D, fx: number, fy: number, tx: number, ty: number, u: number, a: number, t: number) {
-  if (a <= 0) return;
-  // the painted silk thread (bossFx.ts silkRipple) laid along the arc of her throw a piece at a time, and the painted silk bundle at its
-  // head (no stroked curve or drawn loops, Matt 2026-10-29)
-  const ex = fx + (tx - fx) * u, ey = fy + (ty - fy) * u;
-  const mx = (fx + ex) / 2, my = Math.min(fy, ey) - 40;
-  const at = (k: number) => ({ x: (1 - k) * (1 - k) * fx + 2 * (1 - k) * k * mx + k * k * ex, y: (1 - k) * (1 - k) * fy + 2 * (1 - k) * k * my + k * k * ey });
-  const al = Math.max(0, Math.min(1, a));
-  const n = 8;
-  for (let i = 0; i < n; i++) {
-    const p0 = at(i / n), p1 = at((i + 1) / n);
-    const len = Math.hypot(p1.x - p0.x, p1.y - p0.y);
-    if (len < 1) continue;
-    drawFx(ctx, 'silkRipple', (p0.x + p1.x) / 2, (p0.y + p1.y) / 2 + Math.sin(t * 9 + i) * 1.5, len * 1.15, { h: 12, rot: Math.atan2(p1.y - p0.y, p1.x - p0.x), alpha: al, flipX: i % 2 === 1 });
-  }
-  drawFx(ctx, 'silkBall', ex, ey, 18 + 6 * Math.sin(t * 8), { rot: t * 4, alpha: al });
-}
 /** a breath between one line of a scene and the next (a little over dotGuide.ts GUIDE.breathMs) */
 const SCENE_BREATH = 0.8;
 
