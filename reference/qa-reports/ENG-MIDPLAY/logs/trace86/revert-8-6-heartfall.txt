@@ -1,0 +1,8 @@
+tree 71d05dbba with ONLY heartFall switched back (scratch):
+-    const cx = heroMid(p);
++    const cx = p.x + p.width / 2;
+castBots 8-6, seeds 8,9,24,29; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 4/4; under the floor 0; time median 320.6 s (min 284.4); hits 21 lives 4 (foe:boa 22, pit 3); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 4/4; under the floor 0; time median 189.2 s (min 178.4); hits 10 lives 2 (pit 2, foe:boa 10); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 4/4; under the floor 0; time median 164.7 s (min 156); hits 7 lives 1 (foe:boa 7, pit 1); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+EXIT 0

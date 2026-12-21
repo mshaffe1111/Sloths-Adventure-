@@ -1,0 +1,47 @@
+DANGERFLIP mid 20301 foe boa at 20506: 205 px from his middle (183 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20306 foe boa at 20506: 200 px from his middle (178 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20307 foe boa at 20506: 199 px from his middle (177 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20310 foe boa at 20506: 196 px from his middle (174 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 20316 foe boa at 20506: 190 px from his middle (168 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 27767 foe boa at 27979: 212 px from his middle (190 from the misread), dy 18: now clear, misread DANGER
+DANGERFLIP mid 27777 foe boa at 27979: 202 px from his middle (180 from the misread), dy 14: now clear, misread DANGER
+DANGERFLIP mid 27786 foe boa at 27979: 193 px from his middle (171 from the misread), dy 9: now clear, misread DANGER
+DANGERFLIP mid 29072 foe boa at 29282: 210 px from his middle (188 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 29082 foe boa at 29282: 200 px from his middle (178 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 29089 foe boa at 29282: 193 px from his middle (171 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 29092 foe boa at 29282: 190 px from his middle (168 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 27778 foe boa at 27987: 210 px from his middle (188 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 27787 foe boa at 27987: 201 px from his middle (179 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 27796 foe boa at 27987: 191 px from his middle (169 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 29072 foe boa at 29282: 210 px from his middle (188 from the misread), dy 18: now clear, misread DANGER
+DANGERFLIP mid 29081 foe boa at 29282: 201 px from his middle (179 from the misread), dy 14: now clear, misread DANGER
+DANGERFLIP mid 29090 foe boa at 29282: 192 px from his middle (170 from the misread), dy 9: now clear, misread DANGER
+DANGERFLIP mid 32540 foe boa at 32751: 211 px from his middle (189 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 32549 foe boa at 32751: 202 px from his middle (180 from the misread), dy -16: now clear, misread DANGER
+DANGERFLIP mid 32558 foe boa at 32751: 193 px from his middle (171 from the misread), dy -16: now clear, misread DANGER
+castBots 8-6, seeds 9; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 1/1; under the floor 0; time median 333.1 s (min 333.1); hits 9 lives 2 (foe:boa 10, pit 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (71d05dbba + a log line in inDanger, scratch)

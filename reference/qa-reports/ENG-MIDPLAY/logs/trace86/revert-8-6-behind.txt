@@ -1,0 +1,15 @@
+tree 71d05dbba with ONLY behind switched back (scratch):
+-  if (v.travel === 'right') return viewLeft(v) > x + BEHIND_PX;
+-  if (v.travel === 'left') return viewRight(v) < x - BEHIND_PX;
++  if (v.travel === 'right') return v.px > x + BEHIND_PX;
++  if (v.travel === 'left') return v.px + v.pw < x - BEHIND_PX;
+castBots 8-6, seeds 9,29; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 2/2; under the floor 0; time median 333.1 s (min 292.8); hits 12 lives 2 (foe:boa 13, pit 1); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+EXIT 0 child:9,29
+castBots 8-6, seeds 24; the floor 120 s (STAGE-RULES.md:77)
+expert normal PASS 1/1; under the floor 0; time median 156 s (min 156); hits 3 lives 0 (foe:boa 3); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+EXIT 0 expert:24
+castBots 8-6, seeds 8; the floor 120 s (STAGE-RULES.md:77)
+middle normal PASS 1/1; under the floor 0; time median 186.4 s (min 186.4); hits 3 lives 1 (pit 1, foe:boa 3); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+EXIT 0 middle:8
+ALL-DONE

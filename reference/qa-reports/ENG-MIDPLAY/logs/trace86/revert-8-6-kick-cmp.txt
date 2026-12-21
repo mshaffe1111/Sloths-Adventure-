@@ -1,0 +1,12 @@
+child seed 9: base time 293.9 lives 0 hits 3 | head 333.1 2 9 | head with kick switched back 333.1 2 9: = head
+child seed 29: base time 291.3 lives 0 hits 4 | head 292.8 0 3 | head with kick switched back 292.8 0 3: = head
+expert seed 24: base time 157 lives 0 hits 2 | head 156 0 3 | head with kick switched back 156 0 3: = head
+middle seed 8: base time 187.2 lives 1 hits 2 | head 186.4 1 3 | head with kick switched back 186.4 1 3: = head
+child seed 8: base time 284.4 lives 0 hits 3 | head 284.4 0 3 | head with kick switched back 284.4 0 3: = BASE exactly
+child seed 24: base time 320.6 lives 2 hits 6 | head 320.6 2 6 | head with kick switched back 320.6 2 6: = BASE exactly
+expert seed 8: base time 158.9 lives 0 hits 2 | head 158.9 0 2 | head with kick switched back 158.9 0 2: = BASE exactly
+expert seed 9: base time 180.8 lives 1 hits 2 | head 180.8 1 2 | head with kick switched back 180.8 1 2: = BASE exactly
+expert seed 29: base time 164.7 lives 0 hits 0 | head 164.7 0 0 | head with kick switched back 164.7 0 0: = BASE exactly
+middle seed 9: base time 191.1 lives 1 hits 4 | head 191.1 1 4 | head with kick switched back 191.1 1 4: = BASE exactly
+middle seed 24: base time 189.2 lives 0 hits 3 | head 189.2 0 3 | head with kick switched back 189.2 0 3: = BASE exactly
+middle seed 29: base time 178.4 lives 0 hits 0 | head 178.4 0 0 | head with kick switched back 178.4 0 0: = BASE exactly

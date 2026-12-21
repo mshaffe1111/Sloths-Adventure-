@@ -1,0 +1,5 @@
+kick switched back: child 9: 333.1 s, 2 lives, 9 hits = HEAD; child 29: 292.8 s, 0 lives, 3 hits = HEAD; expert 24: 156 s, 0 lives, 3 hits = HEAD; middle 8: 186.4 s, 1 lives, 3 hits = HEAD
+heartfall switched back: child 9: 333.1 s, 2 lives, 9 hits = HEAD; child 29: 292.8 s, 0 lives, 3 hits = HEAD; expert 24: 156 s, 0 lives, 3 hits = HEAD; middle 8: 186.4 s, 1 lives, 3 hits = HEAD
+band switched back: child 9: 333.1 s, 2 lives, 9 hits = HEAD; child 29: 292.8 s, 0 lives, 3 hits = HEAD; expert 24: 156 s, 0 lives, 3 hits = HEAD; middle 8: 186.4 s, 1 lives, 3 hits = HEAD
+danger switched back: child 9: 293.9 s, 0 lives, 3 hits = BASE; child 29: 291.3 s, 0 lives, 4 hits = BASE; expert 24: 157 s, 0 lives, 2 hits = BASE; middle 8: 187.2 s, 1 lives, 2 hits = BASE
+behind switched back: child 9: 333.1 s, 2 lives, 9 hits = HEAD; child 29: 292.8 s, 0 lives, 3 hits = HEAD; expert 24: 156 s, 0 lives, 3 hits = HEAD; middle 8: 186.4 s, 1 lives, 3 hits = HEAD
