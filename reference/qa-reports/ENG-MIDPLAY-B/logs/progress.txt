@@ -19,3 +19,7 @@ base 7-1 EXIT 0 597s done 3:16 PM
 head 7-1 EXIT 0 611s done 3:17 PM
 base 7-3 EXIT 0 856s done 3:30 PM
 head 7-3 EXIT 0 855s done 3:31 PM
+base 7-5 EXIT 0 637s done 3:41 PM
+head 7-5 EXIT 0 629s done 3:41 PM
+base 7-7 EXIT 0 701s done 3:53 PM
+head 7-7 EXIT 0 695s done 3:53 PM

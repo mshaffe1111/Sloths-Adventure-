@@ -1,0 +1,28 @@
+castBots 7-7, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 37/40; under the floor 0; time median 172.3 s (min 153.4); hits 125 lives 93 (foe:ocelot 83, water 93, foe:boa 22, foe:tayra 10, foe:frog 10); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 20,23,29)
+        rescued at: x 12104 (set down here 3 times) 1; x 14124 (set down here 3 times) 1; x 7740 (set down here 3 times) 1
+kid    easy   PASS 40/40; under the floor 0; time median 161.1 s (min 147.4); hits 79 lives 0 (foe:ocelot 45, foe:boa 19, foe:tayra 10, foe:frog 5); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 0; time median 160.8 s (min 145.3); hits 58 lives 20 (foe:ocelot 28, foe:boa 24, water 20, foe:tayra 3, foe:frog 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 156.5 s (min 147.7); hits 37 lives 0 (foe:ocelot 12, foe:boa 16, foe:tayra 6, foe:frog 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 33/40; under the floor 0; time median 524.1 s (min 403.1); hits 174 lives 456 (water 456, foe:ocelot 125, foe:boa 33, foe:tayra 8, foe:frog 8); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 5: shrine rescued x1  (seeds 18,38,7,15,29)
+        fail 1: shrine rescued x2  (seeds 23)
+        fail 1: sealed door goal 3/4  (seeds 37)
+        rescued at: x 25612 (set down here 8 times) 2; x 24019 (set down here 8 times) 1; x 25307 (set down here 8 times) 1; x 16688 (set down here 8 times) 1; x 17294 (set down here 8 times) 1; x 26928 (set down here 8 times) 1
+child  easy   PASS 32/40; under the floor 0; time median 286.1 s (min 245.3); hits 81 lives 56 (water 56, foe:ocelot 49, foe:tayra 11, foe:boa 17, foe:frog 4); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 7: sealed door goal 3/4  (seeds 16,26,28,3,17,21,37)
+        fail 1: sealed door goal 2/4  (seeds 31)
+middle normal PASS 33/40; under the floor 0; time median 266.3 s (min 209.9); hits 66 lives 296 (water 296, foe:ocelot 33, foe:boa 24, foe:tayra 7, foe:frog 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 4: sealed door goal 3/4  (seeds 10,16,19,21)
+        fail 2: shrine rescued x1  (seeds 12,39)
+        fail 1: sealed door goal 3/4 rescued x1  (seeds 23)
+        rescued at: x 25612 (set down here 8 times) 2; x 2703 (set down here 8 times) 1
+middle easy   PASS 32/40; under the floor 0; time median 190.8 s (min 172.3); hits 42 lives 19 (foe:ocelot 21, foe:boa 14, water 19, foe:tayra 3, foe:frog 4); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 7: sealed door goal 3/4  (seeds 16,32,3,9,15,21,39)
+        fail 1: sealed door goal 2/4  (seeds 5)
+expert normal PASS 36/40; under the floor 0; time median 214.6 s (min 178.5); hits 59 lives 176 (water 176, foe:ocelot 26, foe:boa 23, foe:tayra 9, foe:frog 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 3/4  (seeds 21,37,39)
+        fail 1: shrine rescued x1  (seeds 10)
+        rescued at: x 30097 (set down here 8 times) 1
+EXIT 0 (695 s, tree head 16d9d4f9d, two runs at once)

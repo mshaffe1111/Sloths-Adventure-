@@ -1,0 +1,5 @@
+cmp: byte-identical
+cmp EXIT 0
+runs moved: 0 of 200
+fields: {}
+child easy: pass False -> False

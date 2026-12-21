@@ -1,0 +1,26 @@
+tree 16d9d4f9d start 2:24 PM
+src/game/beadCamera.test.ts: # pass 2 # fail 0 EXIT 0
+src/game/botsLikePerson.test.ts: # pass 7 # fail 0 EXIT 0
+src/game/directLevel32.test.ts: # pass 22 # fail 0 EXIT 0
+src/game/directLevel33.test.ts: # pass 16 # fail 0 EXIT 0
+src/game/directLevel34.test.ts: # pass 9 # fail 0 EXIT 0
+src/game/directLevel35.test.ts: # pass 8 # fail 0 EXIT 0
+src/game/directLevel36.test.ts: # pass 13 # fail 0 EXIT 0
+src/game/directLevel37.test.ts: # pass 12 # fail 0 EXIT 0
+src/game/directLevel38.test.ts: # pass 12 # fail 0 EXIT 0
+src/game/directLevel39.test.ts: # pass 10 # fail 0 EXIT 0
+src/game/directLevel41.test.ts: # pass 11 # fail 0 EXIT 0
+src/game/directLevel42.test.ts: # pass 18 # fail 0 EXIT 0
+src/game/dotGuide.test.ts: # pass 28 # fail 0 EXIT 0
+src/game/dotGuidePlace.test.ts: # pass 17 # fail 0 EXIT 0
+src/game/eagleGlance.test.ts: # pass 9 # fail 0 EXIT 0
+src/game/eyes.test.ts: # pass 7 # fail 0 EXIT 0
+src/game/fallsBots.test.ts: # pass 8 # fail 0 EXIT 0
+src/game/fernBots.test.ts: # pass 3 # fail 0 EXIT 0
+src/game/firstTimerBot.test.ts: # pass 12 # fail 0 EXIT 0
+src/game/frogLine.test.ts: # pass 11 # fail 0 EXIT 0
+src/game/gaitTime.test.ts: # pass 7 # fail 0 EXIT 0
+src/game/gen2/curate.test.ts: # pass 6 # fail 0 EXIT 0
+src/game/gen2/darkBots.test.ts:   EXIT 124
+files 23 pass 248 fail 0 nonzero exits 0 end 3:04 PM
+EXIT 0

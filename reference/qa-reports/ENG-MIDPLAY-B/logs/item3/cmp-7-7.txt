@@ -1,0 +1,3 @@
+7-7: base EXIT 0  head EXIT 0 
+IDENTICAL (every bot, setting and seed: end, pass, time, goal, rescues, hits, lives, turn-backs)
+text (run-order free): IDENTICAL
