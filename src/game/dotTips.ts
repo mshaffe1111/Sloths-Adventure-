@@ -72,7 +72,10 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'hint.4-8.knot': 'knot',
   'hint.4-8.tear': 'netting',
   // World 5 (its things, w5Lines.ts W5_THING_TIPS: a reminder of one is the same thing)
-  'w5.still': 'stillness',
+  'w5.soft': 'soft',
+  // (held in a seat: its own thing, so the wiggle is said on Tips the first time he sits, after the soft line was heard)
+  'w5.sat': 'softSeat',
+  'w5.stump': 'stump',
   'w5.chair': 'chair',
   'hint.5-2.rules': 'chair',
   'w5.cake': 'cake',
