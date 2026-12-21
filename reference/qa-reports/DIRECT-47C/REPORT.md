@@ -11,7 +11,9 @@ Data only: `src/game/direct/level47.ts` petal arrays. No engine, test or wind ch
 |---|---|
 | 7406c936a | step 1 probe log (base) |
 | fa3b2432c | the nine petals A-I as planned |
-| **c157f3070** | **F, G, I moved onto his real line (the final head: every result below is on it)** |
+| c157f3070 | F, G, I moved onto his real line: the full bar below ran on it |
+| 64291020c | F lowered to y 5,910 (the lead's ruling (b), 6:04 PM): FAILED the look (on his hands sideways, taken unseen upright) |
+| **3adb04f04** | **F at y 5,850 (the lead's fallback rule): the final code head; its own re-run is the section "F's y, after c157f3070"** |
 
 ## Step 1: the gaps (CHECKED, probe = petals.ts `petalGaps`, the test's own; logs/gaps-base-a3606cc4f.txt)
 **Correction to REL-49's line: SEVEN gaps over the 2,080 limit, not three.** REL-49 printed `.slice(0, 3)` of a list sorted by
@@ -29,7 +31,7 @@ length (2,640 / 2,600 / 2,500); four more were over: 2,450 from 43,800; 2,430 (E
 | E | 27,700 | the high ledge the spray lifts him to |
 | H | 34,100 | the chain ledge the second glide lands on |
 | I | 41,300 | **moved** from the pipe flat (40,750) to the head of 8b's first slope |
-| F | 45,526, y 5,760 | **moved** from catch E (45,250) to halfway up the climb, at the vine's x |
+| F | 45,526, y 5,850 | **moved** from catch E (45,250) onto the climb, at the vine's x, ~200 px over where he grabs it (c157f3070 had y 5,760) |
 | G | 47,500 | **moved** from catch F (48,450) to the slide down to lip F |
 Why F, G, I moved (CHECKED, page trace adult N both shapes, stills-fa3b2432c/reshoot/log.json; FT_MISSED seeds 1-2 every tier):
 lips E and F throw him straight to the vine (he grabs it ~585 px above the catch floor) and never walks either catch; the pipe's lip
@@ -38,6 +40,19 @@ throws him over its flat on Normal (lands ~40,980): every Normal bot missed I th
 Longest gap now (logs/gaps-final-fa3b2432c.txt was the first head; the final head's probe line): **1,900 px both settings** (the
 existing 10,100 -> 12,000); nothing over 1,930 on any roll or setting.
 Count readers: 4-7 is a sprint (no normalGoal / easyGoal / countSet); badges count lifetime picks; directLevel47.test:177 (Easy >= Normal) holds.
+
+## F's y, after c157f3070 (the lead's ruling 6:04 PM; the re-run he named, on 3adb04f04)
+F's y changed AFTER the c157f3070 runs: the touch castBots, the 100 walkers, the lock and drawcheck below ran on c157f3070 (F at
+y 5,760) and were NOT re-run (the lead's cut); REL-49's full set on the merged head covers the final head.
+- y 5,910 (64291020c): sideways it sat on his head/hands at the grab, upright it was already taken ("+100") at the grab
+  (stills-642910200-F/). Fallback: **y 5,850** (stills-3adb04f04-F/): at the grab it is on the vine just over his hands, clear of the
+  HUD bar sideways (left of it, below its top) and in the open upright; it is taken ~0.4 s after the grab (the +0.3 s sideways
+  still shows "+100"). It is in view through his whole throw from lip E to the vine (~1.5 s), so it is seen well before he reaches it.
+- petals.test 3/3; probe longest 1,900 both settings, F's gaps 43,800 -> 45,526 = 1,726 and 45,526 -> 46,250 = 724;
+  directLevel47 12/12; reach47 normal and easy pickupCheck [], realReach exit true missed 0 traps none; FT_MISSED seeds 1-2, every
+  tier both settings: 18/18 runs missed 0; castBots fake s1-40 both: tier lines identical, **360/360 rows identical to
+  c157f3070's** (and so to REL-49's). Logs: logs-3adb04f04/ (64291020c's own: logs-642910200/, also 360/360 identical).
+- B (the lead's line): every bot tier, both roads, passes x 13,600 on that slope: FT_MISSED 0 in all 18 runs, on c157f3070 and 3adb04f04.
 
 ## The bar (on c157f3070; counts lines from the logs)
 | Item | Result | Log |
@@ -51,7 +66,7 @@ Count readers: 4-7 is a sprint (no normalGoal / easyGoal / countSet); badges cou
 | castBots 4-7 s1-40 both, touch | the same: identical lines, 360/360 runs identical; no run under 2:00 (quickest 144.4 fake / 144.6 touch); no time moved | logs/cast/castbots-touch-c157f3070.txt |
 | tsc | EXIT 0 | logs/tsc-c157f3070.txt |
 | drawcheck 4-7 alone, both shapes | PASS (4-7 port, 4-7 land; 123 s) | logs/drawcheck-47-c157f3070.txt |
-| lock vs a record on 86afcd6a7 (16 layouts, worktree) | PENDING at this writing | logs/lock-check-c157f3070-vs-86afcd6a7.txt |
+| lock vs a record on 86afcd6a7 (16 layouts, worktree; record EXIT 0, 3,264 builds) | **lock: 101/102 stages unchanged; 4-7 (intended): collectibles; EXIT 0** | logs/lock-check-c157f3070-vs-86afcd6a7.txt, lock-record-86afcd6a7.txt |
 | the walkers, each its own process | PENDING at this writing | logs/walk-c157f3070/SUMMARY.txt |
 (The first head fa3b2432c's fake castBots, with I on the pipe flat, had Normal medians 0.6-5.7 s lower; that head is gone.)
 
@@ -66,10 +81,8 @@ Each named `4-7-normal-<letter>-<x>-<where>-<shape>.jpg`; I opened every one.
 - B: on the slope off the calm flat, the roads line up; the fork is not in view yet, nothing points down one road.
 - D: on the calm flat ahead of him, clear of the flag card and of the warm line's start (400 px on, not in view).
 - E: on the high ledge as the lift sets him down, the warm card above. H: on the chain ledge ahead of the glide, by its flag.
-- F (upright): on the vine over his head as he grabs it. **Rough, named: F sideways** — as he grabs the vine the petal is at the top
-  of the screen, just under the progress bar's left end and behind the hanging fronds (F-45526-up-the-climb-sideways.jpg); a second
-  later (F2-...-later-sideways.jpg) it is in the clear over his head, but still beside the bar. Lowering it ~150 px on the vine
-  (y ~5,910) would put it mid-screen at the grab; not done on this head (it would re-open every check above). The lead's call.
+- F at y 5,760 (c157f3070): sideways it showed just under the progress bar's left end at the grab (named 6:03 PM; the lead ruled
+  (b), lower it). Final F (y 5,850): see "F's y, after c157f3070" and stills-3adb04f04-F/.
 
 ## Found, not mine
 - REL-49's petal line named 3 gaps; there were 7 (above).
@@ -83,4 +96,10 @@ Each named `4-7-normal-<letter>-<x>-<where>-<shape>.jpg`; I opened every one.
   (Tailwind rescans) and stall the page bot.
 
 ## Open at this writing
-- the lock check and the walkers (pending, above); darkBots alone if time allows; then the final message.
+- The walkers on c157f3070 (logs/walk-c157f3070/SUMMARY.txt): when this was written, 87/100 done, every one EXIT 0 except
+  zones.test 20/21, the ALLOWED known red: '4-7 is missing its zones (0 zones and 2 pieces laid, 3 asked)' (4-7's wind count,
+  Matt's question). Two runs (findsPlaced, dressLookalike) were cut by an edit to my runner script mid-run (EXIT 127, no test
+  output) and re-run: both EXIT 0. w7Game started inside the ~1 min the F edit sat in the main tree before I moved it to a
+  worktree, so it may have loaded F at y 5,910 (petals only; it tests World 7): EXIT 0 3/3. darkBots.test not run (held out).
+- NEXT STEP if stopped: wait for the last walkers (`grep -c . logs/walk-c157f3070/SUMMARY.txt` = 101 with the start line),
+  read every non-zero EXIT, then fast-forward the branch to this head's walker-log commit and message the lead the final line.
