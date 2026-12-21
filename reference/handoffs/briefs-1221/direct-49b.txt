@@ -1,0 +1,89 @@
+DIRECT-49B: FINISH 4-9 (the Spire, the last World 4 level), ONE SITTING, CLOCK ON. Role level (tag content), Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in its subject. Stop only programs
+you started. Your start text's "laws" and main's CLAUDE.md were retired 12-03: the rules are reference/RULES.md (below).
+
+WHY: World 4 is 7 of 9 live; 4-7 ships today as 0.10.17; 4-9 is the last. DIRECT-49 laid it on 12-19 and was stopped before its merges
+and its bar because the engine heads were not in. They are all in now. You merge them, close 4-9's own reds, run its bar, and hand the
+lead a head he can play to her door. You do NOT release it (REL does) and you do NOT change engine code.
+
+READ FIRST, in this order:
+- from `git fetch origin ccr-30301e37-pzupmq` (FETCH_HEAD must be 5c09515282c38db728ad5e0bc810ca6fdee7a08c): reference/RULES.md,
+  reference/cards/level.md, reference/STAGE-RULES.md.
+- from `git fetch origin claude/practical-hopper-ddpvwh`: this brief (reference/handoffs/briefs-1221/direct-49b.txt) and
+  reference/handoffs/briefs-1219/direct-49.txt (the level's design, words and bar; they stand unless this brief changes them).
+- from `git fetch origin t-direct-49` (373b213d07ba90627bdc6cc780f842fd393ff416): reference/qa-reports/DIRECT-49/REPORT.md whole. Its
+  "DIRECT-49B's steps" are your plan with the changes below. Its tools (tools/, trace/) are yours to use.
+
+BASE AND BRANCH: start from release-0.10.17's tip 45d74bfbbe267b9c75fa3d7d5ab313d46cb035ae (code head 86afcd6a7; today's release line,
+which already holds 0.10.16, the 4-7 line, ENG-BOTS1 jobs 1-7, FALLFRAME and 47DRAW by content: do NOT merge those). Your branch:
+t-direct-49b, pushed at your start line. Never push to any other branch.
+
+STEP 1, THE MERGES (one merge commit each, in this order, every conflict read from both sides, both sides' tests kept; `npx tsc
+--noEmit -p .` after each). A read-only trial by the lead's helper, each alone onto the base, found the conflicts named here:
+ 1. t-eng-loadfast b4fa0963f70d76e7126d8c9f13b8ee885c16d06b (code 701819995): brings level49.ts and the whole spire kit, ENG-SPIRE2,
+    SPIRE3 (the level check's wall test), AIRFAST, AIRFAST2, LOADFAST. Expect 7 conflicts: src/game/art/inventory/cast.json,
+    src/game/art/inventory/w4.json, src/game/direct/lay.ts, src/game/journalMet.ts, src/game/pieces/index.ts,
+    src/game/storyNoTwice.test.ts, tools/perf/spireprof.mjs. src/game/zones.test.ts: the RELEASE's file wins whole (it counts spray
+    lifts as wind; the older blob must not come back).
+ 2. t-eng-zoomflush fea4b9a4e14fb6bdf6c3565d510c34eb6113c85f (code 147af56ec: Pokey's clip sheets held decoded; 4-9's zoom-back
+    spike). Expect 0 new conflicts.
+ 3. ENG-CARDLIFE job 4, the commit 5a1648f77eab5a10f12ed5114947c0f9523e3a22 (`git merge 5a1648f77eab5a10f12ed5114947c0f9523e3a22`;
+    one card per gust when gusts are already taught; the release holds only its send side). Expect conflicts in src/game/dotGuide.ts,
+    src/game/engine.ts, src/game/gustOnce.test.ts and two ENG-CARDLIFE report files. THE RELEASE HAS MOVED these files since (wait
+    help, World 4's wait marks, the hero's middle): keep every release line and add job 4's; gustOnce.test must end 8/8 and
+    queueThree.test unchanged.
+ 4. t-direct-49 373b213d07ba90627bdc6cc780f842fd393ff416 (its REPORT, logs, runC-thumb.txt, tools: no src). Expect 0.
+A conflict you cannot read from both sides, or more than these: STOP and tell me, with the file and both hunks. Merging is all the
+engine code you touch: if a merged head fails an engine test, that is a finding for me, not a thing to patch.
+
+STEP 2, 4-9's OWN REDS (level data only; each one shown to me at checkpoint (b) BEFORE you lay it):
+ a. levels.test "every level has a flag every ~1500px (never more than 2300 apart)": 4-9 has one flag a ring (gaps 4700 to 7590 px,
+    last flag 3740 from the exit). The rule is right and stays: 4-9 needs more flags. Plan where each stands (a flat, safe spot a
+    respawn can use, never on a crumbling ledge, never where a gust lane or a frond gap starts him moving), list x, ring and what he
+    sees there, both shapes.
+ b. stageSheets.test #794: W4_FALL_STAGES (src/game/stageSheets.ts:178) names 4-9, and the test says the built 4-9 shows it no falls,
+    though the far face draws the falls. DIAGNOSE ONLY: which is true of the built stage, with file:line. If the level's data should
+    carry a falls row it lacks, that is yours; if the list or the test is wrong, it is the engine's: tell me, change nothing.
+ c. Add 4-9 to w4RealReach's default STAGES (src/game/w4RealReach.test.ts:23) and run it; block 82 is NOT yours to fix (the level
+    check's model was at fault; SPIRE3 fixed it: read that it now agrees).
+ d. zones.test: World 4 slot 9 asks 4 wind pieces; ring 4 lays 4 gust rows. It must stay exactly green. Do not remove a gust lane.
+ e. Inherited reds named on the old base, one read each on the merged head, each named green or still red with its line: dotOutKnot
+    "4-8 vine knot", artUse nestEmpty, w4Runtime's knot and boulder rows, coveragecheck "move:door".
+
+STEP 3, THE BAR, on ONE final head:
+ - Every test file that walks every level, each in its own process, the list made by grep and written in your REPORT (at least
+   levels.test, zones.test, stageSheets.test, directLevel49.test, w4Runtime, w4RealReach, storyNoTwice, registrycheck `--stage 4-9`):
+   every red named. THIS IS THE STEP 4-7's LINE SKIPPED; it cost today's release two hours. Then the whole unit suite ONCE, in the
+   background, in shards if the box allows, started right after step 2 is laid; read every red before the bots finish. If it will
+   not end inside your budget, say so at checkpoint (b) and I rule.
+ - reach49 (exit true, missed 0, traps none, both settings).
+ - castBots 4-9 seeds 1-40 both settings, fake input then `--input touch`: every tier to the exit, NO RUN UNDER 2:20, quick median at
+   least 2:40, 0 strands, every miss named (tools/misses49.mts) with x and ring. The old "4-9 unbeaten, 0/40" line was the OLD 4-9:
+   this is the first full read of the new one. A miss from the level's data is yours; any other cause: STOP, tell me.
+ - drawcheck 4-9 alone, both shapes. The frame pass (spireprof, SPIREPROF_Q=0) for 4-9 and 4-3 in the same minutes, both shapes, with
+   the six spots the REPORT lists: 4-9's work p95 within 20 percent of 4-3's and no more frames over 50 ms than 4-3's; the look-down
+   spot x 35200 named on its own (ZOOMFLUSH and SPIRE3's rock band should have cleared its 130 ms spike: measure, do not assume).
+ - The lines trace, four page plays (adult Normal and kid Easy, upright and sideways; a FRESH vite per run, outside the repo, never
+   commit while a page run is live): every line once, in order, none cut; ring 4 shows ONE gust card (x 19,851 / 21,031 in the old
+   trace); the door line on time on kid Easy.
+ - Stills at the final head, both shapes, with the beats, as contact sheets, plus these three again by name: the rock's flat cut under
+   the foot over the falls; the look down (does it play only if he stands still? say what a walking player sees); the pillars that
+   draw as ledge stubs. I open every one. Rough is named plainly, not fixed in the level if it is art or engine.
+ - The lock against a record made on the BASE's code head 86afcd6a7bde389cecfef81bfb38e8088447f589: 4-9 moves; 9-3 may move (ENG-SPIRE3
+   named it as intended: check its REPORT's own list); ANY other stage that moves is named and you STOP.
+ NOT yours: the two timing runs at the top of ENG-LOADFAST's REPORT (4-9's release runs them); the words (the lead's; change none; no
+ way.4-9 is laid and none is added); the art; any engine piece; the release.
+
+CHECKPOINTS to me: start line (time, base hash, branch pushed, `git ls-remote` line). (a) by 45 minutes: the four merges, each
+conflict named with how you read it, tsc, and the counts of levels.test, zones.test, stageSheets.test, directLevel49.test, gustOnce
+and queueThree on the merged head; no wait. (b) step 2's plan (the flags' places with stills or a drawn row; 794's diagnosis; e's
+reads): WAIT FOR MY GO on the flags. (c) final: the head, each bar line's counts copied from its log, the stills, hours and cost
+(get_session), "Learned".
+
+BUDGET: 2 h 30 from your start line, hard stop 3 h 30 from it. Matt may call a stop for the night before that: when I say stop, push,
+write the exact next step with commands at the top of your REPORT (reference/qa-reports/DIRECT-49B/REPORT.md), stop every program
+you started, and stop. A level is done only when the lead has played it to the exit.
