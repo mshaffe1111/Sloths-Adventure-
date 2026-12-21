@@ -5,6 +5,17 @@ commit 1726d31af (`git log -1 1726d31af^`), the "head before the air test" AIRFA
 **701819995** (later commits: logs and this report). CHECKED = by me, on the log named (logs/ in this folder). Every time pasted from
 `TZ=America/New_York date`, every hash from git.
 
+## OWED (the lead ruled 4:43 PM ET: 1.17 on 40 pooled reps accepted as inside the line for 4-9's level work; these two run in 4-9's release, and if (1) reads over 1.25x the release stops there)
+1. **One clean phone-load read, rotated order, 20 reps or more, 1-1 Easy and 1-1 Normal, on a quiet box** (nothing else running).
+   Three light worktrees as tools/mkwt.sh makes them (base 6de38171b at `t-base`, d9cf32de4 at `t-head`, this branch's code head at
+   `t-new`, each with ENG-AIRFAST2's tools/loadone.ts copied in), then, with S set to the folder holding them in tools/barc2.sh:
+   `STAGES="1-1" tools/barc2.sh 20 > barc-1-1-rotated-20reps.txt; python3 tools/barcsum.py barc-1-1-rotated-20reps.txt`
+   Pass: new/base median at or under 1.25 on both rows.
+2. **The CI shard like for like, alone, 3x3 interleaved:** ENG-AIRFAST2's tools/bard.sh with its file list tools/shard-like.txt (deploy.yml
+   shard 1/6, 160 files), its S set to the scratch folder and its worktrees set to 6de38171b (base) and this branch's code head (new), run
+   3 times (base, new, base, new, base, new): `bash reference/qa-reports/ENG-AIRFAST2/tools/bard.sh` x3, alone; report each run's
+   `# tests / # pass / # fail` and seconds.
+
 ## FIRST: where it stands
 **1-1 Easy: inside 1.25x on the pooled reps, by 0.08: new/base 1.17 (median 229.5 / 195.5 ms, 40 interleaved fresh-process reps of
 each version; the base's own head d9cf32de4 1.27 on the same reps). Not inside on every 5-rep run: this box's 5-rep medians swung
