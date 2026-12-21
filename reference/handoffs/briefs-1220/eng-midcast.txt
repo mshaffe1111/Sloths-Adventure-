@@ -1,0 +1,34 @@
+ENG-MIDCAST: THE BOT RUNS FOR ENG-MIDPLAY'S CHANGE, FROM THE FAR END OF ITS LIST. Role engine (tools only), Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). ENG-MIDPLAY: session_01FhBbYNPDGrm7dBE8eyi2ME (it runs the near end).
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every stage and before every
+run longer than 5 minutes. Push within your first 30 minutes and after every 5 stages. EVERY COMMIT MESSAGE CARRIES [skip ci].
+Stop every program you start.
+
+WHY: ENG-MIDPLAY moved the engine's play readers of Pokey's middle onto heroPoint.ts (the kick reach, the heart-fall gap, the tip band;
+code head decb7bceb on t-eng-midplay). That moves bots on 88 stages. It runs them in its own order from the front; you run the rest from
+the back. No code changes in this job.
+
+BASE: base tree 2b2428a60, head tree decb7bceb (both on t-eng-midplay's history). BRANCH t-eng-midcast from decb7bceb (logs and your
+REPORT only). Sparse trees are fine for castBots runs.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On
+t-eng-midplay: reference/qa-reports/ENG-MIDPLAY/REPORT.md if present (the 8-2 and 8-6 findings), reference/methods/gates.md (castBots).
+
+THE JOB: for each stage, in THIS order (the back of ENG-MIDPLAY's list first):
+10-10 10-9 10-8 10-7 10-6 10-5 10-4 10-3 10-2 10-1 9-10 9-9 9-8 9-7 9-6 9-5 9-4 9-3 9-2 9-1 8-10 8-7 8-1 7-10 7-8 7-6 7-2 6-10 6-8 6-7
+6-3 6-2 6-1 5-10 5-8 5-7 5-6 5-5 5-4 5-3 5-2 5-1 4-10 4-6 4-2 4-1 3-10 3-9 3-7 3-5 3-2 2-10 2-8 2-7 2-6 2-4 2-2 2-1 1-10 1-4
+run `npx tsx tools/inspect/castBots.ts --stage <s> --seeds 1-40 --setting both --par 2` on the base tree and on the head tree, alone or
+with the two trees side by side (say which), and diff. Before each stage, ask ENG-MIDPLAY (send_message, one line) whether it has reached
+that stage; stop where your lists meet, and tell it and me where.
+Per stage, one line: IDENTICAL, or what moved (tier, setting, pass, median, hits, lives).
+A stage WORSE for a tier (fewer passes, more lives or hits): the per-seed trace (--rows) for that tier, then a one-reader-at-a-time
+replay in a scratch copy (never committed): switch back the heart-fall read, the kick read, the tip band read, one at a time, and say
+which alone returns base. ENG-MIDPLAY's ruling from the lead: a stage moved ONLY by the kick reach (KICK_NEAR_PX now from his true middle)
+or ONLY by the heart-fall gap (±160 from his true middle) is accepted; any other cause, STOP and send it to me. Never re-tune a bot, a
+stage or a number.
+CLOCK: budget 1 h 45 from your GO, hard stop 2 h. Name every stage not run.
+REPORT at reference/qa-reports/ENG-MIDCAST/REPORT.md: the table (stage, verdict, the moved lines), the traces, the stages not run; its top
+the state and the exact next step. Commits end with the two trailer lines your session's system reminder gives (your OWN session id);
+no model names elsewhere.
