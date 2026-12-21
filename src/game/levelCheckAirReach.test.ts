@@ -105,3 +105,94 @@ test('a kept flood answers only the same air: a wall, a lid or the reach that di
   for (let i = 0; i < 20; i++) ask(world([wallA, P(2, 300 + 40 * i, 500, 200, 400)], [wallA]), wide, 'wide', piece, true);
   assert.ok(floods.size > 1 && floods.size < 20 && floods.heldRows <= 200, `${floods.size} floods, ${floods.heldRows} rows`);
 });
+
+// ENG-LOADFAST (the lead, 12-21 2:18 PM): a world's print holds everything a flood reads of it, so a take-off asked again in a world with
+// the same print is handed its kept flood by a short key; one wall, one lid or one piece moved 1 px, a height 1 px taller, or two pieces
+// swapped is another world (a miss: the flood is found again only by its whole key, gathered afresh).
+test('a world\'s print: the same numbers hit; a wall, a lid or a piece moved 1 px, or two pieces swapped, miss', async () => {
+  const { airFrom, airWorld, FloodCache, AIR_PRINT_KEEP, airPrintsHeld } = await import('./airPath.ts');
+  const P = (id: number, x: number, y: number, width: number, height: number) => ({ id, x, y, width, height, type: 'solid' }) as Platform;
+  const walls = () => [P(1, 0, 500, 200, 400), P(2, 260, 500, 200, 400)];
+  const lids = () => [P(1, 0, 500, 200, 400), P(4, 150, 650, 1100, 20)];
+  const pieces = () => [...walls(), P(4, 150, 650, 1100, 20), P(3, 300, 700, 100, 20), P(5, 650, 760, 100, 20)];
+  const make = (w: Platform[], l: Platform[], ps: Platform[]) => ({ world: airWorld({ walls: w, lids: l, half: 16, height: 48, land: 20, lo: 0, hi: 3000 }, ps), ps });
+  const floods = new FloodCache(10_000);
+  const from = { x0: 200, x1: 260, y0: 500, y1: 500 };
+  const ask = (m: ReturnType<typeof make>) => airFrom(from, m.world, 100, () => 600, 900, m.ps, { floods, reachId: 'wide' })(m.ps[4]);
+  const first = make(walls(), lids(), pieces());
+  const said = ask(first);
+  const same = make(walls(), lids(), pieces());
+  assert.equal(same.world.id, first.world.id, 'the same numbers in new pieces: the same print');
+  let hits = floods.quickHits;
+  assert.equal(ask(same), said);
+  assert.equal(floods.quickHits, hits + 1, 'the same world asked again: a hit');
+  const moved = (list: Platform[], i: number, k: keyof Platform, by = 1) => list.map((p, j) => (j === i ? { ...p, [k]: (p[k] as number) + by } : p));
+  const swapped = pieces();
+  [swapped[2], swapped[3]] = [swapped[3], swapped[2]];
+  const changes: Array<[string, ReturnType<typeof make>]> = [
+    ['one wall 1 px right', make(moved(walls(), 1, 'x'), lids(), pieces())],
+    ['one wall 1 px taller', make(moved(walls(), 1, 'height'), lids(), pieces())],
+    ['one lid 1 px down', make(walls(), moved(lids(), 1, 'y'), pieces())],
+    ['one lid 1 px wider', make(walls(), moved(lids(), 1, 'width'), pieces())],
+    ['one piece 1 px right', make(walls(), lids(), moved(pieces(), 3, 'x'))],
+    ['one piece 1 px down', make(walls(), lids(), moved(pieces(), 3, 'y'))],
+    ['two pieces swapped', make(walls(), lids(), swapped)],
+    ['his body 1 px wider', { world: airWorld({ walls: walls(), lids: lids(), half: 17, height: 48, land: 20, lo: 0, hi: 3000 }, pieces()), ps: pieces() }],
+    ['the strip 1 px shorter', { world: airWorld({ walls: walls(), lids: lids(), half: 16, height: 48, land: 20, lo: 0, hi: 2999 }, pieces()), ps: pieces() }],
+  ];
+  for (const [what, m] of changes) {
+    assert.notEqual(m.world.id, first.world.id, `${what}: another print`);
+    hits = floods.quickHits;
+    ask(m);
+    assert.equal(floods.quickHits, hits, `${what}: no quick hit`);
+  }
+  // bounded: at most AIR_PRINT_KEEP prints kept, whatever is built
+  for (let i = 0; i < 3 * AIR_PRINT_KEEP; i++) make(moved(walls(), 0, 'x', 1000 + i), lids(), pieces());
+  assert.ok(airPrintsHeld().prints <= AIR_PRINT_KEEP, `${airPrintsHeld().prints} prints kept (at most ${AIR_PRINT_KEEP})`);
+});
+
+test('quick keys are bounded and go with their flood', async () => {
+  const { airFrom, airWorld, FloodCache } = await import('./airPath.ts');
+  const P = (id: number, x: number, y: number, width: number, height: number) => ({ id, x, y, width, height, type: 'solid' }) as Platform;
+  const piece = P(3, 300, 700, 100, 20);
+  const ask = (floods: InstanceType<typeof FloodCache>, i: number, j: number) => {
+    const walls = [P(1, 0, 500, 200, 400), P(2, 300 + 40 * i, 500, 200, 400)];
+    const ps = [...walls, piece];
+    return airFrom({ x0: 200, x1: 260, y0: 500 + j, y1: 500 + j }, airWorld({ walls, lids: [walls[0]], half: 16, height: 48, land: 20, lo: 0, hi: 3000 }, ps), 100, () => 600, 900, ps, { floods, reachId: 'wide' })(piece);
+  };
+  // (rows bound: floods dropped, and their quick keys with them)
+  const byRows = new FloodCache(200, 10_000);
+  for (let i = 0; i < 40; i++) ask(byRows, i % 20, 0);
+  assert.ok(byRows.size < 20, `${byRows.size} floods kept`);
+  assert.equal(byRows.deadAliases(), 0, `quick keys of dropped floods (of ${byRows.aliasCount})`);
+  // (count bound)
+  const byCount = new FloodCache(1_000_000, 8);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 10; j++) ask(byCount, i, j);
+  assert.ok(byCount.aliasCount <= 8, `${byCount.aliasCount} quick keys (at most 8)`);
+});
+
+// ENG-LOADFAST: a flood made with one reach is handed to another only where the two give the same number at every height the flood reads
+// (levelCheck.ts airAgrees). 1-1 Easy's held walk asks its full walk's floods: the 70% hold never goes further than the full jump down to
+// thousands of px under the take-off (8,596 on these dials), and does past it.
+test('two reaches share a flood only where they agree at every height it reads', async () => {
+  const { airAgreeProbe, airReachProbe } = await import('./levelCheck.ts');
+  const full = { allowDouble: true, hold: 0, allowGlide: false, arcGap: -Infinity };
+  const held = { ...full, hold: 0.7 };
+  assert.equal(airAgreeProbe(held, full, 'ledge', -2000, 300), true, 'held and full over 1-1\'s heights');
+  // (the first height they differ, found by asking every one: the probe must refuse any span holding it)
+  let first = NaN;
+  for (let d = 0; d >= -12_000; d--) if (airReachProbe(held, 'ledge', d) !== airReachProbe(full, 'ledge', d)) { first = d; break; }
+  assert.ok(Number.isFinite(first), 'they differ somewhere');
+  console.log(`# held and full first differ at ${first} px`);
+  assert.equal(airAgreeProbe(held, full, 'ledge', first, 0), false, 'a span holding the first difference');
+  assert.equal(airAgreeProbe(held, full, 'ledge', first + 1, 0), true, 'the span just short of it');
+  assert.equal(airAgreeProbe(held, full, 'ledge', -20_000, 0), false, 'never past it once found');
+  // arcs: they reach past a jump's own reach only at the heights they cover; arcs wider than any jump differ there
+  const arcs260 = { ...full, arcGap: 260 }, arcsFar = { ...full, arcGap: 5000 };
+  const arcsDiffer = (a: typeof full) => { for (let d = -2000; d <= 300; d++) if (airReachProbe(a, 'ledge', d) !== airReachProbe(full, 'ledge', d)) return true; return false; };
+  assert.equal(airAgreeProbe(arcs260, full, 'ledge', -2000, 300), !arcsDiffer(arcs260));
+  assert.equal(airAgreeProbe(arcsFar, full, 'ledge', -2000, 300), false, '5000 px arcs');
+  assert.equal(arcsDiffer(arcsFar), true);
+  // a climb's reach is its own (the tree hop and leap)
+  assert.equal(airAgreeProbe(held, full, 'climb', -2000, 300), true);
+});

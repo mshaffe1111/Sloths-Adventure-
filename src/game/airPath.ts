@@ -205,23 +205,33 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
  */
 export class FloodCache {
   private readonly m = new Map<string, Flood>();
-  /** quick keys (airFrom: world print id, reach, take-off, top, bottom) to the long key their flood is kept by, at most `aliases` */
+  /** quick keys (airFrom: world print id, reach, take-off, top, bottom) to the long key their flood is kept by, at most `aliases`, the
+   *  oldest dropped; and each kept flood's quick keys, dropped with it (a quick key never holds a long key its flood is not kept by) */
   private readonly q = new Map<string, string>();
+  private readonly back = new Map<string, string[]>();
   private held = 0;
   constructor(readonly rows: number, readonly aliases = AIR_ALIAS_KEEP) {}
   get size(): number { return this.m.size; }
   /** the quick keys it holds */
   get aliasCount(): number { return this.q.size; }
+  /** @internal quick keys whose flood is no longer kept (levelCheckAirReach.test.ts: none, ever) */
+  deadAliases(): number { let n = 0; for (const k of this.q.values()) if (!this.m.has(k)) n++; return n; }
+  /** how many floods were handed back by a quick key (levelCheckAirReach.test.ts) */
+  quickHits = 0;
   /** @internal the flood a quick key was kept for, if it is still kept */
   quick(qk: string): Flood | undefined {
     const k = this.q.get(qk);
-    return k === undefined ? undefined : this.take(k);
+    const f = k === undefined ? undefined : this.take(k);
+    if (f) this.quickHits++;
+    return f;
   }
   /** @internal */
   alias(qk: string, key: string): void {
-    if (this.q.has(qk)) return;
+    if (this.q.has(qk) || !this.m.has(key)) return;
     while (this.q.size >= this.aliases) this.q.delete(this.q.keys().next().value as string);
     this.q.set(qk, key);
+    const b = this.back.get(key);
+    if (b) b.push(qk); else this.back.set(key, [qk]);
   }
   /** the rows its floods hold */
   get heldRows(): number { return this.held; }
@@ -237,6 +247,9 @@ export class FloodCache {
       const k = this.m.keys().next().value as string;
       this.held -= this.m.get(k)!.rowCount;
       this.m.delete(k);
+      // (its quick keys go with it; one dropped already by the count bound, or since pointed elsewhere, is left as it is)
+      for (const qk of this.back.get(k) ?? []) if (this.q.get(qk) === k) this.q.delete(qk);
+      this.back.delete(k);
     }
     if (f.rowCount > this.rows) return;
     this.m.set(key, f);

@@ -617,12 +617,12 @@ export const AIR_REACH_KEEP = 4;
 /** the rows of kept floods a move set holds (a flood ~180 bytes a row after it has flooded: 3-1's 512 kept floods held +36 MB) */
 export const AIR_FLOOD_ROWS = 16384;
 /** how many move sets the air test holds now, their reach arrays' bytes and their floods (levelCheckAirReach.test.ts) */
-export const airReachHeld = (): { keys: number; bytes: number; floods: number; floodRows: number } => {
-  let floods = 0, floodRows = 0;
-  for (const e of AIR_REACH.values()) { floods += e.floods.size; floodRows += e.floods.heldRows; }
+export const airReachHeld = (): { keys: number; bytes: number; floods: number; floodRows: number; aliases: number; agrees: number; recent: number } => {
+  let floods = 0, floodRows = 0, aliases = 0, agrees = 0;
+  for (const e of AIR_REACH.values()) { floods += e.floods.size; floodRows += e.floods.heldRows; aliases += e.floods.aliasCount; agrees += e.agree.size; }
   let blocks = 0;
   for (const e of AIR_REACH.values()) blocks += e.ledge.made + e.climb.made;
-  return { keys: AIR_REACH.size, bytes: blocks * AIR_REACH_BLOCK * 8, floods, floodRows };
+  return { keys: AIR_REACH.size, bytes: blocks * AIR_REACH_BLOCK * 8, floods, floodRows, aliases, agrees, recent: AIR_RECENT.length };
 };
 function airReachFor(allowDouble: boolean, hold: number, allowGlide: boolean): AirReachSet {
   const key = `${allowDouble}|${hold}|${allowGlide}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
@@ -675,7 +675,7 @@ export const AIR_AGREE_KEEP = 8;
  * so where the two agree the flood is the same flood, whichever made it. Each height is compared once (a run outward from 0, stopped for
  * good at the first height they differ). 1-1 Easy: the full walk without the arcs (easyMode.ts easyHoldSoften) asks the floods the
  * petal pass's walk with them just made (the arcs only reach past a jump's own reach at a height a flood of it never reads), and the
- * held walk the full walk's (the held jump goes further than the full one only 8,989 px and more under the take-off).
+ * held walk the full walk's (the held jump goes further than the full one only thousands of px under the take-off: from 8,596 px on the dials levelCheckAirReach.test.ts runs).
  */
 function airAgrees(o: AirReachOf, b: AirReachOf, kind: 'ledge' | 'climb', lo: number, hi: number): boolean {
   lo = Math.round(lo);
@@ -707,6 +707,15 @@ function airAgrees(o: AirReachOf, b: AirReachOf, kind: 'ledge' | 'climb', lo: nu
   }
   return true;
 }
+/** @internal (levelCheckAirReach.test.ts) airAgrees on two reaches made from their moves and arcs */
+export const airAgreeProbe = (a: { allowDouble: boolean; hold: number; allowGlide: boolean; arcGap: number }, b: { allowDouble: boolean; hold: number; allowGlide: boolean; arcGap: number },
+  kind: 'ledge' | 'climb', lo: number, hi: number): boolean => {
+  const sa = airReachFor(a.allowDouble, a.hold, a.allowGlide), sb = airReachFor(b.allowDouble, b.hold, b.allowGlide);
+  return airAgrees({ set: sa, arcGap: a.arcGap }, { set: sb, arcGap: b.arcGap }, kind, lo, hi);
+};
+/** @internal (the same test) the two reaches' numbers at a whole height, as a flood reads them */
+export const airReachProbe = (a: { allowDouble: boolean; hold: number; allowGlide: boolean; arcGap: number }, kind: 'ledge' | 'climb', d: number): number =>
+  airReach(airReachFor(a.allowDouble, a.hold, a.allowGlide), kind, a.arcGap, d);
 /** the reaches the last checks kept floods by (at most AIR_RECENT_KEEP, the latest last): a check's flood may be one of theirs
  *  (airAgrees) */
 const AIR_RECENT: AirReachOf[] = [];
