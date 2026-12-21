@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SEAMS = [[14049, 14336], [14689, 14848], [15102, 15360], [16805, 16896], [17125, 17408], [18382, 18432]];
 const browser = await chromium.launch();
 let bad = 0;
-for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 }, dpr: 2 }, { id: 'sideways', viewport: { width: 844, height: 390 }, dpr: 2 }, { id: 'crop4x', viewport: { width: 390, height: 844 }, dpr: 4 }]) {
+for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 }, dpr: 2 }, { id: 'sideways', viewport: { width: 844, height: 390 }, dpr: 2 }]) {
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: o.dpr, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript(() => {
@@ -58,35 +58,39 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 }, dpr: 2 
       const e = window.__engine(), ps = e.currentStage.platforms;
       const bank = ps.filter((p) => p.x <= bx + 1 && p.x + p.width >= bx + 100).sort((a, b) => a.y - b.y)[0];
       const under = ps.filter((p) => p.x <= B - 40 && p.x + p.width >= B + 40 && bank && p.y > bank.y + 120).sort((a, b) => a.y - b.y)[0];
-      if (!under) return null;
+      const on = under ?? bank;
+      if (!on) return null;
       if (e.lives < 5) e.lives = 9;
-      Object.assign(e.player, { x: B - 60, y: under.y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1 });
+      Object.assign(e.player, { x: B, y: on.y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1 });
       e.clearGuide?.();
-      return { bankY: Math.round(bank.y), floorY: Math.round(under.y) };
+      return { bankY: Math.round(bank.y), standY: Math.round(on.y), onRace: !!under };
     }, [bx, B]);
     if (!at) { console.log(tag, o.id, B, 'NO FLOOR UNDER'); bad++; continue; }
     await sleep(1800);
     await page.evaluate(() => { window.__engine().clearGuide?.(); window.__us = []; });
     await sleep(400);
     // (the frame just drawn: the strip at the change and the ones before it)
-    const rec = await page.evaluate(([B]) => {
-      const e = window.__engine(), c = e.camera, cv = document.querySelector('canvas');
-      const k = cv.width / c.viewportWidth;
-      const sxB = (B - c.x) * k;
-      const us = window.__us.slice(-400);
-      const after = us.filter((d) => Math.abs(d.x - sxB) < 1.5 && d.sx === 0);
-      const sy = after.length ? after[after.length - 1].sy : null;
-      const before = us.filter((d) => d.sy === sy && Math.abs(d.x + d.w - sxB) < k * 1.2 && d.sx > 0);
-      return { k, sxB, n: us.length, sy, afterY: after.length ? after[after.length - 1].y : null, beforeAlpha: before.map((d) => +d.alpha.toFixed(3)), alphas: [...new Set(us.map((d) => +d.alpha.toFixed(3)))].slice(0, 12), cssW: cv.getBoundingClientRect().width, cvW: cv.width };
+    const rec = await page.evaluate(async ([B]) => {
+      const e = window.__engine(), c = e.camera, cv = document.querySelector('canvas'), st = e.currentStage;
+      const gs = await import('/src/game/groundStack.ts'), w1 = await import('/src/game/w1Pits.ts'), ra = await import('/src/game/riverArt.ts');
+      const banks = st.platforms.filter(w1.paintedBank);
+      const waters = st.rivers.map((z) => ({ x0: z.x0, x1: z.x1, top: z.surfaceY, foot: ra.riverPaintFoot(z.surfaceY, !!z.safe) }));
+      const cs = gs.findCeilings(st.platforms, banks, gs.stackZonesOf(st.gen2?.tower?.legs), waters);
+      const ly = Math.min(...cs.filter((q) => B >= q.x0 && B <= q.x1).map((q) => gs.ceilingAt(q, B)));
+      const k = cv.width / c.viewportWidth, css = cv.getBoundingClientRect().width / cv.width;
+      const us = window.__us;
+      return { lineY: Math.round(ly), sx: +((B - c.x) * k * css).toFixed(1), sy: +((ly - c.y) * k * css).toFixed(1), strips: us.length, minAlpha: us.length ? +Math.min(...us.map((d) => d.alpha)).toFixed(3) : null, alphas: [...new Set(us.map((d) => +d.alpha.toFixed(3)))].sort() };
     }, [B]);
+    // (the frame held still with the view centred on the change, the line at 45% down: the loop draws a paused stage once)
+    await page.evaluate(([B, ly]) => { const e = window.__engine(), c = e.camera; e.isPaused = true; c.x = B - c.viewportWidth / 2; c.y = ly - c.viewportHeight * 0.45; window.__us = []; e.stillDrawn = false; }, [B, rec.lineY]);
+    await sleep(600);
+    Object.assign(rec, await page.evaluate(([B, ly]) => {
+      const e = window.__engine(), c = e.camera, cv = document.querySelector('canvas'), k = cv.width / c.viewportWidth, css = cv.getBoundingClientRect().width / cv.width, us = window.__us;
+      return { sx: +((B - c.x) * k * css).toFixed(1), sy: +((ly - c.y) * k * css).toFixed(1), strips: us.length, minAlpha: us.length ? +Math.min(...us.map((d) => d.alpha)).toFixed(3) : null, alphas: [...new Set(us.map((d) => +d.alpha.toFixed(3)))].sort() };
+    }, [B, rec.lineY]));
     const f = path.join(outDir, `${tag}-x${B}-${o.id}.png`);
-    if (o.id === 'crop4x') {
-      if (rec.afterY == null) { console.log(tag, o.id, B, 'no strip at the change on screen', JSON.stringify(rec)); bad++; continue; }
-      const css = rec.cssW / rec.cvW; // device canvas px -> css px
-      const cx = rec.sxB * css, cy = rec.afterY * css;
-      const clip = { x: Math.max(0, cx - 48), y: Math.max(0, cy - 10), width: 96, height: 96 };
-      await page.screenshot({ path: f, clip });
-    } else await page.screenshot({ path: f });
+    await page.screenshot({ path: f });
+    await page.evaluate(() => { const e = window.__engine(); e.isPaused = false; });
     console.log(tag, o.id, 'x', B, 'shot', f, JSON.stringify({ ...at, ...rec }));
   }
   await ctx.close();
