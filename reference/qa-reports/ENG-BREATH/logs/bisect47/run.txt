@@ -1,0 +1,73 @@
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 77 revisions left to test after this (roughly 6 steps)
+[b4fbebd53883c11d31ff76f0390134fda6efd933] DIRECT-39: castBots on 9f846f762 (unchanged from 3a41869f8)
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 38 revisions left to test after this (roughly 5 steps)
+[70c458118f47d7b7b16febbff5c7c15191661a2a] ENG-39A: walls stand free, the post scaled to the wall (width with it), shut by being out of every jump (wantFaults SHUT, or a flush roof); the toys' rock roofs gone (their paint stood 45 px off the post); the cub jumps down from its post before it walks to its bar; flights on both toys
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 18 revisions left to test after this (roughly 4 steps)
+[49fdc8cb6fd3e0b7ffc548124916add0604a0af5] Merge pull request #80 from mshaffe1111/release-0.10.4
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 9 revisions left to test after this (roughly 3 steps)
+[d8d6a973f66e0a7c4ecfcdb6d2e6c84ba9c9699c] Merge pull request #70 from mshaffe1111/release-0.9.7
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 8 revisions left to test after this (roughly 3 steps)
+[73e7bed03a60fa9095608e484c923901911f0120] Merge pull request #71 from mshaffe1111/release-0.9.8
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 8 revisions left to test after this (roughly 3 steps)
+[2a87f4cda4900233b82001260a908e8cee91646f] Merge pull request #77 from mshaffe1111/release-0.10.1
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[585ef376d57d27548cb98c30c4405bce43bea05e] Merge pull request #69 from mshaffe1111/release-0.9.6
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[6e7b85f8f7da7653b9cf94b86c355605a662945e] Merge pull request #74 from mshaffe1111/ci-tsc-reference
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[181d2846a83be3c79fd5a9a0899b7ce47dd44e27] Merge pull request #68 from mshaffe1111/studio-2
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[a89564f756eaf4c239358e29e84fd411abb134a4] Merge pull request #64 from mshaffe1111/fix-0.9.5-pockets
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[4e26e1e2cb41e67ee16e77cd8f624a336d5ba179] Merge pull request #67 from mshaffe1111/studio
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[739e1a8205660cd2c3210cc1cc630336babfcab7] Merge pull request #73 from mshaffe1111/ci-rolled-timeout
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[112425200cb2ae72c569585fa7b1b6a09341643a] Merge pull request #66 from mshaffe1111/fix-kbdcheck-server
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[e92bdcdb036274ff1a2d79cdab48399b2ac3f832] Merge pull request #63 from mshaffe1111/release-0.9.5
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[261a1aefb1223f923696756ca168741685bc1fed] Merge pull request #72 from mshaffe1111/release-0.9.9
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[795c3183f1c482cf8b7fde3f6e8eeb36e5ad5bd4] Merge pull request #75 from mshaffe1111/release-0.10.0
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[6aa2949694b6fa6b87fd156a1c2e13d263e932af] Merge pull request #65 from mshaffe1111/ctest-notes
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[68b31e66528dc02f922cfa49253e1cc62a909530] Merge pull request #62 from mshaffe1111/kaizen-gates
+running '/tmp/claude-0/s/535105488691/scratchpad/bistest.sh'
+There are only 'skip'ped commits left to test.
+The first bad commit could be any of:
+181d2846a83be3c79fd5a9a0899b7ce47dd44e27
+4e26e1e2cb41e67ee16e77cd8f624a336d5ba179
+585ef376d57d27548cb98c30c4405bce43bea05e
+112425200cb2ae72c569585fa7b1b6a09341643a
+d8d6a973f66e0a7c4ecfcdb6d2e6c84ba9c9699c
+6aa2949694b6fa6b87fd156a1c2e13d263e932af
+73e7bed03a60fa9095608e484c923901911f0120
+261a1aefb1223f923696756ca168741685bc1fed
+a89564f756eaf4c239358e29e84fd411abb134a4
+739e1a8205660cd2c3210cc1cc630336babfcab7
+e92bdcdb036274ff1a2d79cdab48399b2ac3f832
+68b31e66528dc02f922cfa49253e1cc62a909530
+6e7b85f8f7da7653b9cf94b86c355605a662945e
+795c3183f1c482cf8b7fde3f6e8eeb36e5ad5bd4
+We cannot bisect more!
+error: bisect run cannot continue any more

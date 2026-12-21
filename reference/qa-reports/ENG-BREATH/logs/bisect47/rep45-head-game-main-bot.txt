@@ -1,0 +1,7 @@
+head-game-main-bot: tree 6f02fb938 with:  1 file changed, 2 insertions(+), 210 deletions(-)
+castBots 4-5, seeds 37; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+child  easy   PASS 1/1; under the floor 0; time median 151.8 s (min 151.8); hits 0 lives 0 (none); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+castBots 4-5, seeds 4,34; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+middle easy   PASS 2/2; under the floor 0; time median 150.4 s (min 148.9); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+EXIT 0

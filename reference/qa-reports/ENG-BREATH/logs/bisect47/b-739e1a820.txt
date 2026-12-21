@@ -1,0 +1,2 @@
+castBots 4-5, seeds 37; the floor 120 s (STAGE-RULES.md:77)
+child  easy   PASS 1/1; under the floor 0; time median 262.1 s (min 262.1); hits 4 lives 0 (watcher 4); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0

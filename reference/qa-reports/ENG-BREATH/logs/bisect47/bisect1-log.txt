@@ -1,0 +1,133 @@
+# bad: [7bc5507ad503b61cedd4013d9bb6b24c8f0391a1] ENG-SOILSEAM: shadeLip's strips never under one device pixel tall (from the context's transform) [skip ci]
+# good: [f0aef57884fd8f787e79b47efca991fa154d9c11] REL-48 W2: 4-8's collar say where the second collared lookout first shows on an upright screen (x 3960, STAIR.I - 370), by the lead's ruling [skip ci]
+git bisect start '--first-parent' '7bc5507ad' 'f0aef5788'
+# bad: [2b566cb93c17931b3785ece6a902e84b9667bae3] Merge t-eng-route39 (34f8b6955: ENG-CAM39 jobs 11-11e: the rollGuard route fix, pangolinMum's meter entry, the zone rows) into the World 4 base
+git bisect bad 2b566cb93c17931b3785ece6a902e84b9667bae3
+# bad: [b4fbebd53883c11d31ff76f0390134fda6efd933] DIRECT-39: castBots on 9f846f762 (unchanged from 3a41869f8)
+git bisect bad b4fbebd53883c11d31ff76f0390134fda6efd933
+# bad: [70c458118f47d7b7b16febbff5c7c15191661a2a] ENG-39A: walls stand free, the post scaled to the wall (width with it), shut by being out of every jump (wantFaults SHUT, or a flush roof); the toys' rock roofs gone (their paint stood 45 px off the post); the cub jumps down from its post before it walks to its bar; flights on both toys
+git bisect bad 70c458118f47d7b7b16febbff5c7c15191661a2a
+# bad: [49fdc8cb6fd3e0b7ffc548124916add0604a0af5] Merge pull request #80 from mshaffe1111/release-0.10.4
+git bisect bad 49fdc8cb6fd3e0b7ffc548124916add0604a0af5
+# skip: [d8d6a973f66e0a7c4ecfcdb6d2e6c84ba9c9699c] Merge pull request #70 from mshaffe1111/release-0.9.7
+git bisect skip d8d6a973f66e0a7c4ecfcdb6d2e6c84ba9c9699c
+# skip: [73e7bed03a60fa9095608e484c923901911f0120] Merge pull request #71 from mshaffe1111/release-0.9.8
+git bisect skip 73e7bed03a60fa9095608e484c923901911f0120
+# bad: [2a87f4cda4900233b82001260a908e8cee91646f] Merge pull request #77 from mshaffe1111/release-0.10.1
+git bisect bad 2a87f4cda4900233b82001260a908e8cee91646f
+# skip: [585ef376d57d27548cb98c30c4405bce43bea05e] Merge pull request #69 from mshaffe1111/release-0.9.6
+git bisect skip 585ef376d57d27548cb98c30c4405bce43bea05e
+# skip: [6e7b85f8f7da7653b9cf94b86c355605a662945e] Merge pull request #74 from mshaffe1111/ci-tsc-reference
+git bisect skip 6e7b85f8f7da7653b9cf94b86c355605a662945e
+# skip: [181d2846a83be3c79fd5a9a0899b7ce47dd44e27] Merge pull request #68 from mshaffe1111/studio-2
+git bisect skip 181d2846a83be3c79fd5a9a0899b7ce47dd44e27
+# skip: [a89564f756eaf4c239358e29e84fd411abb134a4] Merge pull request #64 from mshaffe1111/fix-0.9.5-pockets
+git bisect skip a89564f756eaf4c239358e29e84fd411abb134a4
+# skip: [4e26e1e2cb41e67ee16e77cd8f624a336d5ba179] Merge pull request #67 from mshaffe1111/studio
+git bisect skip 4e26e1e2cb41e67ee16e77cd8f624a336d5ba179
+# skip: [739e1a8205660cd2c3210cc1cc630336babfcab7] Merge pull request #73 from mshaffe1111/ci-rolled-timeout
+git bisect skip 739e1a8205660cd2c3210cc1cc630336babfcab7
+# skip: [112425200cb2ae72c569585fa7b1b6a09341643a] Merge pull request #66 from mshaffe1111/fix-kbdcheck-server
+git bisect skip 112425200cb2ae72c569585fa7b1b6a09341643a
+# skip: [e92bdcdb036274ff1a2d79cdab48399b2ac3f832] Merge pull request #63 from mshaffe1111/release-0.9.5
+git bisect skip e92bdcdb036274ff1a2d79cdab48399b2ac3f832
+# skip: [261a1aefb1223f923696756ca168741685bc1fed] Merge pull request #72 from mshaffe1111/release-0.9.9
+git bisect skip 261a1aefb1223f923696756ca168741685bc1fed
+# bad: [795c3183f1c482cf8b7fde3f6e8eeb36e5ad5bd4] Merge pull request #75 from mshaffe1111/release-0.10.0
+git bisect bad 795c3183f1c482cf8b7fde3f6e8eeb36e5ad5bd4
+# skip: [6aa2949694b6fa6b87fd156a1c2e13d263e932af] Merge pull request #65 from mshaffe1111/ctest-notes
+git bisect skip 6aa2949694b6fa6b87fd156a1c2e13d263e932af
+# skip: [68b31e66528dc02f922cfa49253e1cc62a909530] Merge pull request #62 from mshaffe1111/kaizen-gates
+git bisect skip 68b31e66528dc02f922cfa49253e1cc62a909530
+# only skipped commits left to test
+# possible first bad commit: [795c3183f1c482cf8b7fde3f6e8eeb36e5ad5bd4] Merge pull request #75 from mshaffe1111/release-0.10.0
+# possible first bad commit: [7fce4af0d93d7cb878f73cea1ab148652b1f1c23] REL-0.10.0: THE FULL SET on b5b0e019 (gate log) + PR.md gate table: every gate PASS but the ruled funcheck (22 = INT-14's, flag for flag) (4:27 PM ET)
+# possible first bad commit: [96748de71f231d4683f7f1d232ac77f40caf891d] REL-0.10.0: PR draft: funcheck on b5b0e019 = INT-14's ruled 22 flag for flag (0 to lower); §6 save line precise (3:51 PM ET)
+# possible first bad commit: [47f37062d539f426b1e151b95fcb524dbb6a3553] REL-0.10.0: PR body draft (merges, Play Store §6 table, rough spots; gate table filled when THE FULL SET on b5b0e019 ends) (2:58 PM ET)
+# possible first bad commit: [b5b0e019111f3f9563839bcec00291cdaaed4175] Release 0.10.0 "Across the river": version 0.9.9 -> 0.10.0 (package.json, package-lock's own fields), What's New top entry in the lead's final words (2:52 PM ET)
+# possible first bad commit: [ca74f4fab0030ed98b16c7f30859a73d94dfbabc] INT-14b REPORT: the FIX-TAB ruling written as a deadline ('due'), not a stamp (timecheck) (2:36 PM ET)
+# possible first bad commit: [a5cfa376aa12c83e2bf6fb38d4d2482f1384f2b1] INT-14b REPORT: every gate once on the final code head 453b69c2 (clipcheck, buildcheck, kbdcheck alone PASS; lists 12/12; castBots traced; test link 478/480; build:store PASS); FIX-TAB ruling open at 3:30 PM (2:35 PM ET)
+# possible first bad commit: [4261c8c8e145ef3a6f2f077d5000a3edfbad7332] INT-14b REPORT: section with the EXACT NEXT STEP, merges, gate table so far, funcheck debt, castBots so far, stills, rough spots, release notes (2:16 PM ET)
+# possible first bad commit: [4aa6770dca4c3ac54a4fcb56fbfc6cd3fca7d188] INT-14b: stills on the final code head 453b69c2 (upright + sideways, whole screen, dsf 2): 1-1/1-6 painted logs and stones, 2-2 pads, 2-1 bank join + 2x crop, 1-9 opening, 2-4 raft, jetty + crop, logs' end, last log (2:09 PM ET)
+# possible first bad commit: [c4dc1867c7cc42fa68015291f9e9b6854e234a0d] INT-14b: funknown.json lowered on the final code head 453b69c2 (funlower.py: min(old, run), 32 lowered or deleted, 104 -> 77 entries, none added or raised; knowncheck PASS) (1:35 PM ET)
+# possible first bad commit: [6ef8de7b53e32e2afb1f43b2679e07c1596cdb41] INT-14b: timecheck red fixed at the source (VAR-19/REPORT.md:243): the record of VAR-19's three typed-ahead times in timecheck's own wrong-stamp form ('typed 10:12 PM'); meaning unchanged (1:31 PM ET)
+# possible first bad commit: [453b69c20c009f3850302f2c4fdd39504cce6e9a] INT-14b: merge t-gate-flake @ 68b176b8 (GATE-FLAKE-b final, code 7f05a1c0: clipcheck/buildcheck load flakes, paintcheck parts 0-2 + empty part fails, R-165.325/.330) (1:03 PM ET)
+# possible first bad commit: [68b176b827e1e84f71fd59c61ba88c3fe78e2a30] GATE-FLAKE-b: REPORT: 5 of 5 loaded runs and the alone run agree; R-165.330 planted RED->GREEN; every gate PASS on 7f05a1c0
+# possible first bad commit: [73717be896d2631089165a3a5cf989c5baf28e72] INT-14b: merge t-eng-24e @ b6d15a11 (ENG-24g + ENG-24h final, code a3f430dc: 2-4's tail, logs as wood, deep-water line, reeds, bank face opaque) (12:34 PM ET)
+# possible first bad commit: [b6d15a11affc73233a3a304fc2b956dae9124e20] ENG-24g: paintcheck part 0/3 PASS on a3f430dc (1714 builds, 0 new); the gate table is complete, every gate PASS
+# possible first bad commit: [f4979d0363700229bbe77e96af953570e64921ad] INT-14b: merge t-var-19 @ b38d9efb (VAR-19f final, code 494c9474: 1-9's variety, R-165.327/.328, libstage judges with listJudge) (11:44 AM ET)
+# possible first bad commit: [7f05a1c075303c06fae60b93527c433cfaf9bb51] GATE-FLAKE-b: paintcheck never passes having checked nothing (R-165.330)
+# possible first bad commit: [6e7b85f8f7da7653b9cf94b86c355605a662945e] Merge pull request #74 from mshaffe1111/ci-tsc-reference
+# possible first bad commit: [730af10b4d8dcaedad77c7f5de4cc4c59ce5c8a7] CI: tsc skips reference/ (QA probe scripts with container paths broke the 0.9.9 publish); tsc also runs in the gates job
+# possible first bad commit: [739e1a8205660cd2c3210cc1cc630336babfcab7] Merge pull request #73 from mshaffe1111/ci-rolled-timeout
+# possible first bad commit: [c0b30d486c1610b2945b59515de41c66c55a6db0] CI: rolled gate job 60 min (Matt 11-16 12:23 AM ET)
+# possible first bad commit: [9dfe104bb33d5bb55bede8bff5c101d0ff6a9d8f] CI: rolled gate job 25 -> 45 min (0.9.9 publish cancelled on time, not a failure)
+# possible first bad commit: [261a1aefb1223f923696756ca168741685bc1fed] Merge pull request #72 from mshaffe1111/release-0.9.9
+# possible first bad commit: [ab8d514044b08af687c213dc75cca15c7fb5d554] Merge t-fix-22b (df1715ea: 2-2's ground draw fix) into release-0.9.9
+# possible first bad commit: [df1715ea55186d635c2cf05065e9d8daf0bc3e23] FIX-22b: drawcheck PASS (2-2 sideways x 9388 5.70), stills before/after both ways, layout proof, engine-core 0zk
+# possible first bad commit: [b7c4c62a41ba064441b29c8bdbd3a5acf518de99] FIX-22b: a sheet arriving in play no longer throws the baked ground squares away
+# possible first bad commit: [6cec5bf898121e05cb43fb07a3a8f7e6340223b9] Merge t-fix-22 (a1acbbe2: the designed 2-2) into release-0.9.9
+# possible first bad commit: [a1acbbe238985926e608e2aed99d3aea1563769f] FIX-22: REPORT final (castBots 2-2/2-1 on 1i, riverRide root cause, CI tool line 212/0, keeper's checks, named spots)
+# possible first bad commit: [a26b7d27330d9765b4263225edc50a8c133e6526] FIX-22 (1i): clockRide leaves a drifting log to the river bot (its unplanted step-off reaction stood the child on Easy 8 s+ at 2-1's river edge and stopped four riverRide plants biting once t-build-22 met t-int-11); riverRide + clockRide 20/0
+# possible first bad commit: [24e482ef1104042f2e9cf4f7382bf00483d119ee] release 0.9.9: What's New with 2-2 (the lead 8:10 PM ET, the story keeper PASS)
+# possible first bad commit: [a63e00d325b0acc01847a85d99ac95595ce953f7] release 0.9.9: What's New line 4, the story keeper's edit (8:06 PM ET)
+# possible first bad commit: [bf2f30120a5d291e0bce8b2201a4cee2ed734d92] FIX-22: the spur's stills re-shot on the painted rock (both settings, both ways)
+# possible first bad commit: [6b39bb05084ea6ea38817f19c87b7f94ed0a701b] FIX-22 (1h): every pond stone is World 2's painted rock (50 px moss stone, the kit's rock), never the code-drawn block with grid lines the lead's still review found on the spur's stone; planted (w2Arc22.test.ts 'every stepping stone', red at 60 px). Relisted 100 of 100
+# possible first bad commit: [54fcb58af388742910eb1cbfb37ca5d93609f9e6] FIX-22: REPORT (suite result pending) and stills of 2-2 (first pad, a pad gone under, the breath, the spur's stone, the crown; Normal and Easy, upright and sideways)
+# possible first bad commit: [6d198be4d38d3d5fae4e06c0a2e4b9c83fa6c291] FIX-22 (1g): a bot that catches a rope his way does not take yet (2-2's dip: a hop down the steps under the rope, before the spur's stone) drops off it (down), as a person drops off a rope he grabbed by mistake; he shimmied to and fro under the way out until rescued (expert N 30/40 on the t-int-11 merge)
+# possible first bad commit: [e59aaad8085c936c63f1961498a67b8fe0b30c1a] release 0.9.9: version and What's New (the lead approved 6:51 PM ET)
+# possible first bad commit: [5cbebe0f1737a60ec063ec88af74baf3e1aca7b3] Merge t-int-11 (90297717) into release-0.9.9
+# possible first bad commit: [b307878646a62917b9438672ff00feed7fce01b8] Merge remote-tracking branch 'origin/t-int-11' into t-fix-22
+# possible first bad commit: [706ac7b7ecca4f4717566a6f4e5f107b39538efd] FIX-22 (1f): X's way back up as three painted-bank steps (the vine beside the high bank's face left every tier at its top beside the bank, stepping off toward the rope); the bots follow a rope's line only while they hang from it and head for its start (its ledge's end) until they stand there (a kid on a step under the rope walked off it toward the rope's far points); relisted 100 of 100
+# possible first bad commit: [90297717f566e649c30728a6c6301c97443b31a3] INT-11: final full suite on the final src (3755 pass, 0 fail) + fast gates and build/chunk/art re-run: PASS
+# possible first bad commit: [f393af6b7bfdd2e62557aa03feb336d31995128d] INT-11: REPORT (final bots, test link)
+# possible first bad commit: [4c9a2907c75b2564753bb40b6e0d96a5a56c1dbd] INT-11 5: test link inline ceiling 64 KB, measured: 472 files (cap 480), index.js 14.2 MB (the artifact's 16 MB a file); 80 KB gave 431 files but an 18.7 MB index.js. build.test 4/4
+# possible first bad commit: [daeeb1e89c89ff80bea394867db38ebbcb653acb] INT-11 5: test link inlines pictures under 64 KB (was 48): 511 files was over build.py's 480 cap with 1-8's and World 2's art; now 472, map written (471 new/changed; fresh machine: no dist-published). Test link only; the Pages build unchanged. build.test 4/4
+# possible first bad commit: [73e7bed03a60fa9095608e484c923901911f0120] Merge pull request #71 from mshaffe1111/release-0.9.8
+# possible first bad commit: [585f2211397e1b53a488be3833185f53d34eb011] release-0.9.8: the story keeper's words for 1-5's still and What's New lines 3 and 4 (text only)
+# possible first bad commit: [aa4d04b0dff0eac7120e09c5350fd84f7c9ba48d] release-0.9.8: #ctest plays 1-5 (its own still, alt and cards), version 0.9.8 and What's New
+# possible first bad commit: [55a9d4328c398b461b11a4a7264066924a833a2e] release-0.9.8: merge t-int-6 at f9671e3b (GREEN: 1-4, 1-5, the 0.9.8 fixes)
+# possible first bad commit: [f9671e3b8c55057d84c2cf9a4b276e17ded38e83] INT-6: fast gates on 68d015dd all 0 (docs only since 16f2e24c)
+# possible first bad commit: [68d015ddaa1cc403ce82368e599bfaad30a04e74] INT-6: gates on 16f2e24c (all 0 but roadmap), methods index row for feel-fix.md (roadmapcheck), stills and sheets of 1-4/1-5
+# possible first bad commit: [16f2e24c2dad894fa78df819310254b762ac01a6] INT-6: gate and still scripts (Easy set the game's own way; feel-cam left out: no REPORT by 7:35 PM)
+# possible first bad commit: [34782034f04bbe0d3e5b57794ac4cfac342f3a0c] INT-6: merge origin/t-feel-vine (7b77ff96, final)
+# possible first bad commit: [df7d0597240905e3950004feeb72e8ce990c8be1] INT-6: merge origin/t-polish-2 (c16fdad: src = 76dd013, lead 7:20 PM; after it only RESULTS.txt)
+# possible first bad commit: [e0863b5846ac63b85c60b420f7209b885187589e] INT-6: merge origin/t-perf-build (6fd6e00a)
+# possible first bad commit: [c16fdad82918d9e8eb9a0bcb165f550ce63c2fba] POLISH-2: no re-run (lead 7:20 PM: INT-6 gates the merged head)
+# possible first bad commit: [7b77ff96c2e3e73341fe763eb25236cb1a3464c4] FEEL-VINE: REPORT final (gates, UNRUN after the restart, camera as EXACT NEXT STEP)
+# possible first bad commit: [b3b0eafd6f89aba852ecdd64b884cfa480889549] FEEL-VINE: REPORT draft (gates in flight)
+# possible first bad commit: [d8d6a973f66e0a7c4ecfcdb6d2e6c84ba9c9699c] Merge pull request #70 from mshaffe1111/release-0.9.7
+# possible first bad commit: [f63ac4874d69a5a28286592f4c8d599f1b39f6ac] release-0.9.7: gate logs, gate table and the Play Store §6 table (docs only, reference/qa-reports/0.9.7/; gates ran on f66f32ec)
+# possible first bad commit: [f66f32ec38e5a95b5fda87ab6b5fa75122a5edfe] release-0.9.7: What's New items 1-3 as revised by the story keeper (lead-approved), within the 90-char player-text limit
+# possible first bad commit: [bcf3f82a260d2bdbd3877a7ecfa1d5755fa7452d] release-0.9.7: version 0.9.7 and What's New (story keeper's text, lead-approved 11:08 PM ET)
+# possible first bad commit: [9442c9ecd65b97dff4b1a54b61b565e0dfc9d57d] Merge origin/t-bc-fix@5fa60568 into release-0.9.7 (the lead's word, 11:07 PM ET)
+# possible first bad commit: [5fa605689918a137e49bc228fc010c0c39a82bbb] BC-FIX (R-165.163): REPORT.md to 30 lines
+# possible first bad commit: [bbe1dcad70a8a68dd178ad59be16cc8534a9de62] BC-FIX (R-165.163): REPORT.md final, buildcheck PASS 105/57 (was 446/430), every gate green, lock unchanged
+# possible first bad commit: [6e34a7580e2f91e90f37853190e1c708dcdf876b] Merge origin/t-int-2@f01c76f7 into release-0.9.7
+# possible first bad commit: [8bd6fbdfb4b38281b230587cad37cf708f04996d] BC-FIX (R-165.163): REPORT.md draft (numbers pending the final gates)
+# possible first bad commit: [3619574a9afe3e290c6f61bb5ccfb7335f55417b] BC-FIX (R-165.163): engine-core turnover note, the build's cost
+# possible first bad commit: [f01c76f7d57525d0f05e106f9a410faf0dcde1bf] INT-2: REPORT.md, the catalog rows (613b3c94)
+# possible first bad commit: [613b3c9470e22a53b6858ff3a0d32ad094a4c818] INT-2: ART-W1's 14 drop-trap rows (reference/art/catalog-rows-w1traps.csv) appended to CATALOG-MASTER.csv; inventory re-emitted (--emit)
+# possible first bad commit: [051267442ce13401e56bb1351fc82278d3de69ca] INT-2: REPORT.md final: every merge and conflict, Step 3 on 465023ef (all green but buildcheck), buildcheck pinned to t-11-pass and t-yield-2
+# possible first bad commit: [585ef376d57d27548cb98c30c4405bce43bea05e] Merge pull request #69 from mshaffe1111/release-0.9.6
+# possible first bad commit: [534c1a2a250453329a94309f64eedae3dae4111f] release-0.9.6: PR body, player strings and gate logs (docs only, reference/qa-reports/0.9.6/)
+# possible first bad commit: [06bbd29f22f791d9f09d6124ab237d1e27f4a76b] release-0.9.6: version 0.9.6, What's New (story keeper approved, lead 5:41 PM ET) and R-165.57 pad coach lines
+# possible first bad commit: [08a26a1be9ae787d0afaee2b673af143033cb3c3] release-0.9.6: merge t-int-1-1@874f11f6 (the new 1-1, Critic PASS t-critic-int-1-1@98438e6a)
+# possible first bad commit: [874f11f6a1e35754a359a083e2e689c0341c009a] INT-1-1: gates on the delta-3 head
+# possible first bad commit: [53bd446ad742678b5aa024becf461c19c860864e] INT-1-1 delta 3: Dot's ladder lines hover under the top HUD; grown steps are hard keep-outs for her bubble (overlap 0, 6 views); test, report, turnover
+# possible first bad commit: [481a47e2b5e8e0274810d3e53cfa81841a0dc90f] INT-1-1: REPORT and engine-core turnover restated on the final head (delta rulings); render-fix method line
+# possible first bad commit: [fa5ad9d1f43d92c6dc682ba3443bcd0485b7bcbe] INT-1-1 delta 2: step line lands at once when he stops (ladder line first in her queue; old stuck helper quiet while the ladder is on); camera eased: the view rises toward the bounce's top from its first frame, never more than 11 px a frame, and back down the same; proofs
+# possible first bad commit: [181d2846a83be3c79fd5a9a0899b7ce47dd44e27] Merge pull request #68 from mshaffe1111/studio-2
+# possible first bad commit: [f0ccba2671cef24d777b8db393142c8dcf9986df] Team docs follow-up to #67: the outside review's 10 fixes to the lead persona and manual, and defect D33
+# possible first bad commit: [4e26e1e2cb41e67ee16e77cd8f624a336d5ba179] Merge pull request #67 from mshaffe1111/studio
+# possible first bad commit: [7d4f08d242257ba1efc7eb1d75db3d1779bbee72] studio: the 6-role team's documents. Role cards with knowledge packs, turnover notes for every role, TEAM, STATE, the dispatch packet, the release method, the consultant and analyst roles, and the design and art references in one place (documents and art tools only; no game code)
+# possible first bad commit: [112425200cb2ae72c569585fa7b1b6a09341643a] Merge pull request #66 from mshaffe1111/fix-kbdcheck-server
+# possible first bad commit: [2708f9cd7a205bde4156c98ac6b7208cd5370d68] kbdcheck: read the server log whole with colour codes stripped (CI's vite styles 'Local:', so the deploy failed on 'dev server did not start')
+# possible first bad commit: [6aa2949694b6fa6b87fd156a1c2e13d263e932af] Merge pull request #65 from mshaffe1111/ctest-notes
+# possible first bad commit: [d7283b1b46663f460519cc289eb03173b77a952a] Keyboard check: every testers' text box stays wholly above a phone keyboard (30-60%), with a planted failure; the name box kept too
+# possible first bad commit: [64e556285bf740e5c81b4beb287c0f41dbe64443] Testers' survey: roomy notes with a live count, kept in view over the phone keyboard; typed keys stay in the text
+# possible first bad commit: [a89564f756eaf4c239358e29e84fd411abb134a4] Merge pull request #64 from mshaffe1111/fix-0.9.5-pockets
+# possible first bad commit: [358e9cc66330aae67f130269f2c474cdb5552160] pitPocket.test: stop pinning Roll B's old pocket positions
+# possible first bad commit: [e92bdcdb036274ff1a2d79cdab48399b2ac3f832] Merge pull request #63 from mshaffe1111/release-0.9.5
+# possible first bad commit: [6b413eb617e0e3bb37c715e27066267494b7d6f9] Release clerk: stamp from date (6:22)
+# possible first bad commit: [68b31e66528dc02f922cfa49253e1cc62a909530] Merge pull request #62 from mshaffe1111/kaizen-gates
