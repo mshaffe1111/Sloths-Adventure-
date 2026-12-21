@@ -1,9 +1,16 @@
 # ENG-MIDPLAY: the readers of Pokey's middle that decide play (REPORT)
 
-**STATE (draft, 7:22 PM ET): items 1-6 coded and pushed; bar (a) running; one finding sent to the lead (8-2 child Normal).**
-Base 2b2428a60 (t-eng-w4mid; code 2ea813937), branch t-eng-midplay, code head decb7bceb.
+**STATE (TIME_PLACEHOLDER): items 1-6 done, every bar item run but (a), which covers CAST_COUNT of the 88 touched stages (plus item 6's 4-5).**
+Base 2b2428a60 (t-eng-w4mid; code 2ea813937), branch t-eng-midplay, code head **decb7bceb** (later commits: report and logs only).
+The lead's rulings: 8-2 ACCEPTED (7:19 PM); items 5 and 6 ACCEPTED (7:41 PM); 8-6 RULED A (7:52 PM).
 
-**NEXT STEP:** (filled in at the end)
+**NEXT STEP (the lead):**
+1. (a) is not finished: the stages under "NOT RUN by this lane" below. ENG-MIDCAST runs the list from the back on decb7bceb; where the
+   two met is in its report. Same rule for each: a tier worse is traced with the one-reader replay (`tools/revert2.sh`) and sent.
+2. 4-9 (item 6's ground knots): run, identical base vs decb7bceb; its bots fail 0/40 on base too (inherited, below).
+3. Lift the code commits 42c6f04e6, 71d05dbba, 7dbeba09e, 1e71434f3, decb7bceb. Files: `src/game` engine, dotBehind, dotGuideWatch,
+   protoStage (a comment), w4Kit, w4Play; tests midPlay (new), heroMidRead, chaseCamera, waitHelp, slitCue.
+4. Nothing to recommit for the tier calibration (byte-identical); firstRun11's pick does not move.
 
 ## What changed (file:line on decb7bceb)
 | Item | Where | Was | Now |
@@ -66,6 +73,14 @@ On the page, 1-8's chase with a REAL run (the right key held, vx 268 at the shot
 | (a) castBots seeds 1-40 both settings, base 2b2428a60 vs head | see the table below | cast/ |
 
 
+## castBots (bar a): seeds 1-40, both settings, base 2b2428a60 vs head
+The head is 71d05dbba (items 1-4) for every stage but 4-5 and 4-9 (decb7bceb): 71d05dbba..decb7bceb changes only the chase camera (only
+1-8 has a chase span, and RealPlay doesn't run its camera there: `logs/chase-span-survey.txt`) and the World 4 wait cards (only 4-5 has
+net knots and the slit, only 4-9 ground knots: `tools/w4survey.ts`), so the two heads play every other stage the same. Order: the
+stages two or more readers touch first (`logs/stage-order.txt`, from the layout-1 survey `logs/survey-stages-layout1.txt`).
+
+CAST_TABLE
+
 ## Moved stages, traced (bar a; the lead's rulings)
 Every moved run was replayed on 71d05dbba with ONE reader at a time switched back to base's read (a scratch tree, nothing committed;
 `tools/revert1.sh`, `revert82.sh`): the reader whose switch-back gives base's row exactly is the cause.
@@ -103,8 +118,23 @@ jaguar) now clear, 185-189 px behind now at hand. Better on 8-9: adult Normal (h
 
 ## Found, not mine
 - Upright, a net knot's own view (4-5's first knot, on its spot) puts him 44 px from the left edge and Dot beside him half off the
-  screen (camera x 2636 on base and head alike; stills knot45-on-*-upright).
+  screen (camera x 2636 on base and head alike; `stills/knot45-on-*-upright.jpg`).
+- 8-9 Normal: every tier fails 0/40 on base and head alike (inherited).
+- 4-9: every bot fails 0/40 on base and head alike (inherited): they reach the shrine, but only after rescues (e.g. expert Normal:
+  "shrine rescued" on 38 seeds, "time" on 2). Its first run under heavy load passed castBots' 30 min limit on both trees (EXIT 124,
+  `cast/*-timedout1800.txt`); re-run with a 60 min limit: EXIT 0, identical.
+- On the page the knots' "Not there!" cards are often bumped by the stage's other queued lines before he reaches the spot (4-9: "Flick
+  up to hop up or over.", +4 waiting), so base and head can look alike on screen there; the engine now takes the card down either way.
+- The tangle's ("Over here! Hang still right beside me.") and the frond's ("Stand still right here, by the frond.") cards are left to come
+  down when the piece is done: their words still hold while he is on the place (w4Kit.ts WAIT_OFF_LINE). Say if they should go too.
+- Stills that are NOT evidence, named: `cmp-chase18run-*` (a clock-pinned run: the engine slowed his vx, so the camera never saw a run).
 
 ## Learned
+- A reader can decide play by a route the reader's own file doesn't show: Dot's danger watch (dotGuideWatch.ts) moved bot runs because
+  firsttimer.ts copies the page's tip queue and the bots heed tips. To find which of several readers moved a run, replay it with ONE
+  reader switched back at a time (tools/revert2.sh): the switch-back that gives base's row exactly is the cause, in minutes.
+- castBots at par 2 on two trees plus other runs oversubscribes 4 cores (load 25): stages ran 5x slower and one hit the 30 min limit.
+  Run at most two castBots trees at once and pause (SIGSTOP the loop, not the run) for drawcheck.
 
 ## Hours and cost
+6:59 PM ET (start message) to END_PLACEHOLDER, about HOURS_PLACEHOLDER h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).
