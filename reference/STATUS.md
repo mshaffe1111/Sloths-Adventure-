@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -71,6 +71,10 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 - ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC (art, high; briefs-1221/art-w5sleepy.txt @ bc806e32d): Pokey's 21 sleepy cells on
   Hugging Face to ENG-W5A's ART-SPEC.md (t-eng-w5base 44094cb0e); base ccr-30301e37-pzupmq 5801f786d, branch t-art-w5sleepy. STEP 1 is
   a gate: 7 key poses x 3 takes, a phone-size contact sheet to the lead (due ~3:40 PM), then it WAITS. Cap $9 (step 1 $3.50).
+- ART-W5PROPS session_01FhBbYNub9UK2W53zeaPKWo (art, high; briefs-1221/art-w5props.txt @ ce5eeedfd): 5-1's missing painted pieces on
+  Hugging Face: three soft cushions he walks on (the rule's stills show soft ground drawn as ordinary ground), the polite tea trolley
+  (seat folded, seat offered, a wheel), three small hop props (orchid pot, rolled rug, cup). Base ccr-30301e37-pzupmq, branch
+  t-art-w5props. STEP 1 is a gate: 3 takes a piece, a phone-size sheet to the lead, then it WAITS. Cap $8 (step 1 $3.50).
 - Lane look: every 30 minutes while a lane runs; next 3:10 PM.
 
 ## Next, in order
@@ -141,3 +145,13 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   inexact, not the level empty: a spray lift IS World 4's wind (lay.ts says so), so zones.test counts spray lifts in the built stage as
   wind for hand-made levels; REL-49 does that now, test file only, with a planted fault. (2) the COUNT (3 asked, 2 laid) is a real
   rule and is Matt's to bend: asked. COUNTERMEASURE owed on the level card: a level's builder runs every test that walks all levels.
+- 2:51 PM: REL-49 phase 2 (REPORTED, logs 37099dcc7): lock against 0.10.16's own record 101 of 102 stages unchanged, only 4-7 moved;
+  live 4-1..4-6 and 4-8 all 12/12; the run differences bisected to the bot file, but for 3 child Easy runs on 4-3 (+4.5 to +7.8 s)
+  that are World 4's wait help. Open before the freeze: the wind count (Matt), 4-7's page traces, the whole unit suite.
+- 2:53 PM: ENG-W5A checkpoint 2 (72b89ae19). The lead opened two stills (sat sideways, mid-wiggle upright): the rule works; the soft
+  ground LOOKS like ordinary ground and "sat" is a standing blink in a cocoon. Both are art, not engine: nothing from the line goes
+  toward main until painted soft ground and the sleepy frames are wired. Tests REPORTED: w5Soft 10/10, softRow 12/12, planted bot
+  faults red. WORDS RULED (the lead's): s51start "The loveliest place on the road."; s51end "Nearly through the garden."; s52end
+  "Nearly out of the garden."; s54admire no card; s54end "Nearly across."; the silk-sheet and Seamstress tips and guide lines cut;
+  Silk Shaker "Wiggle free of the silk 5 / 40 / 150 times". The Seamstress knits and never casts; sheets are scenery.
+- 2:54 PM: ART-W5PROPS started 2:54 PM (seven lanes: two are bot runs, two are paint). HF plan: sleepy cap $9 + props cap $8 of ~$52.66.
