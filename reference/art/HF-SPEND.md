@@ -286,3 +286,5 @@ WAIT for the lead). Balance before: ~$52.66 (ESTIMATED, the last line above); ab
 sandbox limit at the flavor's hourly price (the upper bound). Logged by ART-W5SLEEPY.
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
+| 5:46 PM | sandbox create REFUSED: hf_sandbox create (name paint-w5sleepy-s1, ostris/aitoolkit:latest, rtx-pro-6000, --timeout 60m, --scheduling-timeout 10m, --forward-hf-token, bucket mshaffe111/w5-xfer rw at /bucket) returned "API request failed: 403 Forbidden"; no handle came back, so nothing was created. Not retried (brief: never work around a refusal) | ART-W5SLEEPY | $0 (nothing ran) | nothing |
+Balance after: ~$52.66 (ESTIMATED, unchanged). Logged 5:46 PM by ART-W5SLEEPY.
