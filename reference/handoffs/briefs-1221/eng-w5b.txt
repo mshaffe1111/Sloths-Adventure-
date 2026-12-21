@@ -1,0 +1,96 @@
+ENG-W5B: 5-1'S OTHER PIECES (the polite trolley, the glide-in, hop props, shy orchids, and rows for what already exists).
+Role engine, Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in its subject. Stop only programs
+you started. Call no Hugging Face tool. Your start text's "laws" and main's CLAUDE.md were retired 12-03: the rules are RULES.md below.
+
+WHY: World 5 (the Orchid Sanctuary) is rebuilt level by level on the level maker (src/game/direct/), as Worlds 3 and 4 were. Pieces
+come before levels. ENG-W5A built the world's one rule (soft ground makes him sleepy) and stand-to-find, and stopped today. You build
+every OTHER piece 5-1 needs, each proven on a toy row, so that 5-1 can then be laid as data in one sitting. No level is built here and
+no live stage changes.
+
+READ FIRST, in this order:
+- from `git fetch origin ccr-30301e37-pzupmq` (FETCH_HEAD must be 5c09515282c38db728ad5e0bc810ca6fdee7a08c): reference/RULES.md,
+  reference/cards/engine.md, reference/PERFORMANCE-RULES.md (the frame and load lines), reference/STAGE-RULES.md.
+- from `git fetch origin claude/practical-hopper-ddpvwh`: this brief (reference/handoffs/briefs-1221/eng-w5b.txt) and
+  reference/design/v2/w5-plan.md: the rulings at its top, "5-1 Arrival", and rows 3, 5 and 17 of "The new pieces".
+- on your base: reference/qa-reports/ENG-W5A/REPORT.md whole and STEP0.md's table (a) (what exists for each of 5-1's names, with
+  file:line). W5A's way of working is the model: tests first, RED on the base and GREEN on the head; every new check proven by a
+  planted fault; a bot skill for anything a bot must do; stills from the real page, both shapes.
+
+BASE AND BRANCH: t-eng-w5base at c1bf8c4de4072390d81d13ec1e5591bd561c24eb (W5A's final; code head 06fc22e0a). You work on the SAME
+branch (World 5's shared base); W5A has stopped. Push to no other branch. Your report: reference/qa-reports/ENG-W5B/REPORT.md.
+
+STEP 0 (30 minutes, read only, then send me your plan and GO ON with job 1 unless I answer): for each job below, the kind and fields
+you will add (file, name), the toy row's number (World 5's dev rows, after 5-82), the tests, the bot skill if any, and anything in my
+design you think is wrong for the engine. Name every number you choose (speeds, waits, reaches) with the reason.
+
+THE JOBS, in this order (a job is done when its toy, tests, planted faults, bot read and stills are in; then the next):
+
+1. THE POLITE TEA TROLLEY (new; w5-plan piece 3; also 5-6's). Painted at about 96x72 beside Pokey's 89 (art below). The design:
+   - It rolls SLOWLY along a set stretch of flat or gently sloped bark, back and forth, well under his walking speed: he can always
+     walk away from it. It is solid from the sides. Its tabletop is hard wood: he may land and stand on it, and it carries him.
+   - It is POLITE: it never pushes him, never knocks him off an edge, never squeezes him against anything. When it comes within reach
+     of him on its floor it stops, folds out its seat on the side facing him, and waits; after its wait it folds the seat and rolls
+     away the way it came. So both ways past it work: hop over it, or wait on bark until it leaves.
+   - The offered seat is SOFT GROUND under W5A's rule exactly (droop on it; stopped 0.4 s he sits, held until he wiggles; Easy stands
+     him up at 2 s; never a heart). No second rule, no new numbers for sitting: reuse SOFT and stepSoft. While he is sat in ITS seat
+     the trolley stays (it never rolls off with him or from under him).
+   - Never a heart, never a strand: the level maker refuses (a `trolleyFaults` in lay.ts, as stumpFaults) a trolley whose stretch is
+     on soft, over a gap, shorter than it needs, overlapping another's, or leaving him no bark to wait on at either end.
+   - The lesson (first appearance is taught; the lead's words, held verbatim in a test, with its Tips thing as W5A learned):
+     'w5.trolley': "A polite trolley. Hop over it, or wait on the bark."
+   - Bots: a skill that hops it or waits, on the toy, every tier, both settings; a bot that sits in the seat wiggles free (W5A's skill).
+   - Toy: one on the flat, then two on a gentle slope (5-1's plan). Sound: reuse a soft roll and a small bell if the kit has them; say
+     what you used; no new sound files without my word.
+2. THE GLIDE-IN (5-1 opens with him arriving on World 4's wind). A stage row `arrive: 'glide'`: he enters from the left, high, already
+   gliding in a gentle gust lane (World 4's own lane, lay.ts GUST), and lands on a long floor of bare bark with nothing near. Nothing
+   can hurt on that screen. No lesson, tip or story line starts until he has landed. It plays when the stage is entered or restarted
+   from its start; a respawn at a flag is a normal respawn. He is the player's the whole way (the glide is held FOR him only until the
+   first touch or the landing). Prove: he lands on bark from every start on both settings and both shapes; the bots' start is not
+   late; the camera shows where he will land before he gets there.
+3. HOP PROPS: small solid things on the path he hops over or lands on: a fallen orchid pot (about 62x50), a rolled rug (92x40), a
+   teacup on its side (44x34). One kind, laid by a row with the prop's name; each prop says whether its top is soft: the pot and the
+   cup are HARD, the rolled rug is SOFT (the one rule, no exceptions: a rug is soft). Refused by the maker where a prop would block
+   the path higher than his plain hop, stand in a gap, or sit inside another piece. Bots hop them today or need a skill: read it.
+4. SHY ORCHIDS: the roadside orchids close AS HE PASSES and open again behind him (today's Orchid closes on a timer, w5Kit.ts
+   orchidAt). A dressing row: never a floor, never a cost, drawn from the painted open / half / closed frames already in
+   w5-props.webp. The live stages' timed orchids are untouched.
+5. ROWS FOR WHAT EXISTS (each: a row in the level maker, a toy placement, a test, a still; no new behaviour):
+   a. the carving tree (Carving, w5Kit.ts; the letters as the player cut them) laid by a row;
+   b. the set table with its card that says a line (TeaTable, TABLE_CARD): the line comes from the row;
+   c. a bounce bloom over a pond (the bouncy cap `cap-w5`, World 5's pit water): confirm the maker can lay it and what a fall into
+      the pond costs on each setting (say it; change nothing);
+   d. the firefly (Flicker, flicker-anim.webp): a row that shows him once, small, on a set path at the LEFT edge of the screen (screen
+      space, both shapes, clear of the HUD and of Dot), no touch, no cost;
+   e. Dot's wing to her pouch, once, at the carving: READ ONLY: does Dot have a painted frame for it? If not, name it as art owed and
+      build nothing (no code-drawn stand-in for a look).
+
+ART (the lead's; do not paint, do not code-draw a look): the trolley, its offered seat and wheel, the pot, rug and cup were painted
+today (branch t-art-w5props, reference/art/w5-props2/step1/takes/: b1-trolley-s23 / s37, b3-wheel, c1-pot-s23, c2-rug-s37, c3-cup-s11)
+but are NOT cut into an atlas yet, and the offered seat is being repainted. Until `src/assets/props/w5-props2.webp` and its
+rects.json exist, your toys use NAMED STAND-INS from art already in the game (say which, in the REPORT's OWED list at the top, as W5A
+did); wiring the painted pieces is a short last job I will give when the atlas lands. Every piece is sized against Pokey (89 px) and
+registered in the art inventory (src/game/art/inventory.ts) when its art is wired.
+
+THE BAR, on one final head (logs pushed, each log's first line naming it and its hash):
+ (a) every toy: castBots-style runs, every tier, both settings: bad 0; the planted faults red.
+ (b) the live World 5 stages and every other stage: the lock against a record on your base's code head 06fc22e0a: 102/102 UNCHANGED
+     (you add kinds and toys; no shipped stage may move). A moved stage is named and you STOP.
+ (c) drawcheck on the toys PASS; the trolley's and the orchids' per-frame cost named (PERFORMANCE-RULES).
+ (d) tsc 0; every test file importing a file you touched, each in its own process: every red named mine or inherited (inherited =
+     red with the same name on c1bf8c4de alone). The whole unit suite is NOT yours; it runs at a release.
+ (e) stills, 390x844 and 844x390 at 2x, of every piece in each of its states (the trolley rolling, stopped with the seat out, him
+     sat in it, him on its top; the glide-in's first, middle and landing frames; each prop; orchids open / closing / closed; the
+     table's card readable; the firefly at the edge in both shapes). I open every one.
+ (f) the REPORT: OWED at the very top; what changed with file:line; each bar line's counts copied from its log; Found, not mine;
+     Learned; hours and cost (get_session).
+
+CHECKPOINTS to me: your start line (time, base hash from git, the ls-remote line). Step 0's plan. After each job: its counts and its
+stills' paths. Final. If a job's design does not work in the engine, STOP that job, tell me what and why, go on to the next.
+
+BUDGET: 3 h from your start line, hard stop 4 h from it. Matt may call a stop for the night before that: when I say stop, push, write
+the exact next step with commands at the top of your REPORT, stop every program you started, and stop.
