@@ -1,0 +1,6 @@
+tree 71d05dbba with ONLY danger switched back (scratch):
+-  const cx = viewMid(v);
++  const cx = v.px + v.pw / 2;
+castBots 5-9, seeds 9,15,35; the floor 120 s (STAGE-RULES.md:77)
+child  easy   PASS 3/3; under the floor 0; time median 242.2 s (min 240.5); hits 6 lives 0 (foe:spider 6); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+EXIT 0

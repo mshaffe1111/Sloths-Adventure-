@@ -1,0 +1,2 @@
+{"bot":"kid","setting":"normal","stage":"5-9","seed":7,"end":"shrine","pass":true,"time":140.6,"goal":{"got":24,"need":21},"rescues":0,"turnBacks":0,"hits":1,"lives":0,"hitBy":{"foe:spider":1},"cast":null,"stuck":[]}
+{"bot":"kid","setting":"normal","stage":"5-9","seed":10,"end":"sealed door","pass":false,"time":125.6,"goal":{"got":8,"need":21},"rescues":0,"turnBacks":0,"hits":5,"lives":0,"hitBy":{"foe:spider":5},"cast":null,"stuck":[]}

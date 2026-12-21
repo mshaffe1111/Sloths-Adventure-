@@ -1,0 +1,7 @@
+castBots 5-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+child  easy   PASS 36/40; under the floor 0; time median 242.2 s (min 172.3); hits 129 lives 2 (foe:spider 130, silk 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: sealed door goal 3/5  (seeds 4,7)
+        fail 1: shrine rescued x1  (seeds 19)
+        fail 1: sealed door goal 4/5  (seeds 25)
+        rescued at: x 7819 (a spider near) 1
+EXIT 0 2b2428a60

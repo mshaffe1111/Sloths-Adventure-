@@ -1,0 +1,7 @@
+child-easy: runs 40 40
+  seed 9: pass True->True end shrine->shrine time 240.5->232.4 lives 0->0 hits 2->8 rescues 0->0
+  seed 15: pass True->True end shrine->shrine time 247.1->239.9 lives 0->1 hits 3->12 rescues 0->0
+  seed 35: pass True->False end shrine->sealed door time 242.2->220 lives 0->0 hits 1->11 rescues 0->0
+kid-normal: runs 40 40
+  seed 7: pass True->True end shrine->shrine time 141.7->140.6 lives 0->0 hits 2->1 rescues 0->0
+  seed 10: pass True->False end shrine->sealed door time 141.8->125.6 lives 0->0 hits 1->5 rescues 0->0

@@ -1,0 +1,3 @@
+{"bot":"child","setting":"easy","stage":"5-9","seed":9,"end":"shrine","pass":true,"time":232.4,"goal":{"got":5,"need":5},"rescues":0,"turnBacks":0,"hits":8,"lives":0,"hitBy":{"foe:spider":8},"cast":null,"stuck":[]}
+{"bot":"child","setting":"easy","stage":"5-9","seed":15,"end":"shrine","pass":true,"time":239.9,"goal":{"got":5,"need":5},"rescues":0,"turnBacks":0,"hits":12,"lives":1,"hitBy":{"foe:spider":13},"cast":null,"stuck":[]}
+{"bot":"child","setting":"easy","stage":"5-9","seed":35,"end":"sealed door","pass":false,"time":220,"goal":{"got":4,"need":5},"rescues":0,"turnBacks":0,"hits":11,"lives":0,"hitBy":{"foe:spider":11},"cast":null,"stuck":[]}

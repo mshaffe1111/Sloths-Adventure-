@@ -1,0 +1,15 @@
+castBots 5-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 19/40; under the floor 0; time median 148 s (min 123.9); hits 141 lives 1 (foe:spider 142); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 10/21  (seeds 9,12,14)
+        fail 3: sealed door goal 11/21  (seeds 11,27,40)
+        fail 3: sealed door goal 12/21  (seeds 18,25,32)
+        fail 2: sealed door goal 15/21  (seeds 16,37)
+        fail 2: sealed door goal 19/21  (seeds 17,34)
+        fail 2: sealed door goal 5/21  (seeds 19,35)
+        fail 1: sealed door goal 20/21  (seeds 1)
+        fail 1: sealed door goal 13/21  (seeds 3)
+        fail 1: sealed door goal 8/21  (seeds 10)
+        fail 1: sealed door goal 6/21  (seeds 15)
+        fail 1: sealed door goal 16/21  (seeds 21)
+        fail 1: sealed door goal 7/21  (seeds 29)
+EXIT 0 decb7bceb

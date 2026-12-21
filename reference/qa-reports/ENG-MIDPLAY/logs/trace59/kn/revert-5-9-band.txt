@@ -1,0 +1,7 @@
+tree 71d05dbba with ONLY band switched back (scratch):
+-      const feet = heroFeet(p);
++      const feet = p.y + p.height;
+castBots 5-9, seeds 7,10; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 1/2; under the floor 0; time median 140.6 s (min 140.6); hits 6 lives 0 (foe:spider 6); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 8/21  (seeds 10)
+EXIT 0

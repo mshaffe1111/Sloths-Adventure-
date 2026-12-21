@@ -1,0 +1,8 @@
+child-easy, kick switched back: 9: pass 232.4 s 8 hits = HEAD; 15: pass 239.9 s 12 hits = HEAD; 35: FAIL 220 s 11 hits = HEAD
+child-easy, band switched back: 9: pass 232.4 s 8 hits = HEAD; 15: pass 239.9 s 12 hits = HEAD; 35: FAIL 220 s 11 hits = HEAD
+child-easy, danger switched back: 9: pass 240.5 s 2 hits = BASE; 15: pass 247.1 s 3 hits = BASE; 35: pass 242.2 s 1 hits = BASE
+child-easy, behind switched back: 9: pass 232.4 s 8 hits = HEAD; 15: pass 239.9 s 12 hits = HEAD; 35: FAIL 220 s 11 hits = HEAD
+kid-normal, kick switched back: 7: pass 140.6 s 1 hits = HEAD; 10: FAIL 125.6 s 5 hits = HEAD
+kid-normal, band switched back: 7: pass 140.6 s 1 hits = HEAD; 10: FAIL 125.6 s 5 hits = HEAD
+kid-normal, danger switched back: 7: pass 141.7 s 2 hits = BASE; 10: pass 141.8 s 1 hits = BASE
+kid-normal, behind switched back: 7: pass 140.6 s 1 hits = HEAD; 10: FAIL 125.6 s 5 hits = HEAD
