@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 4:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 4:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -96,21 +96,21 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
   Hugging Face: three soft cushions he walks on (the rule's stills show soft ground drawn as ordinary ground), the polite tea trolley
   (seat folded, seat offered, a wheel), three small hop props (orchid pot, rolled rug, cup). Base ccr-30301e37-pzupmq, branch
   t-art-w5props. STEP 1 is a gate: 3 takes a piece, a phone-size sheet to the lead, then it WAITS. Cap $8 (step 1 $3.50).
-- STATE AT 4:22 PM (sessions listed and every branch fetched by the lead):
-  REL-49 release-0.10.17 45d74bfbb (code 86afcd6a7): whole unit suite on 3 shards since 3:21 PM, about a third done, one red allowed
-  (the wind count). Freeze order sent 4:18 PM: freeze the moment Matt answers the count, else send the suite's line and hold.
-  ENG-MIDPLAY-B 9ea182bd6: bars b and c green (REPORTED: calibration byte-identical, tierBots 9/9, lock 102/102, tsc); item 3 at 8-3,
-  6-9 7-1 7-3 7-5 7-7 identical; 3 red tests named as inherited from its base (the lead reads that claim in its REPORT).
-  ENG-MIDCAST-B 694483252: the lists met 4:17 PM; 31 of its 36 stages IDENTICAL by rows; 5-5, 4-10, 3-10, 2-10 fail every tier on the
-  base too (inherited); 2-4, 2-2, 2-1, 1-10, 1-4 left.
-  ENG-LOADFAST 1ba0f072c (code 701819995): 1-1 Easy 1.13x (line 1.25x), lcdump 0 lines over 3264 builds, lock 102/102 vs d9cf32de4
-  (REPORTED); the inputs table the lead asked for is in its REPORT (read); bar (c)'s test run stalled ~15 min on one file, it is
-  finding which. The easyMode.ts:140 count: NOT RUN.
-  ENG-W5A 800fffb80 (code b026c9ee4): both jobs built and tested; REPORT pushed with OWED at the top (painted soft ground, sleepy
-  frames, a bare stump before anything goes toward main); bar (d), 546 touched test files, at ~222 with no red; final word by 6:10 PM.
-  ART-W5SLEEPY 1cecd732e: BLOCKED at the Hugging Face prompt since 2:29 PM.
-  ART-W5PROPS d874ee574: step 1 in, judged by the lead 4:22 PM (below); step 2 waits at its one create prompt.
-- Lane look: every 30 minutes while a lane runs; next 4:51 PM (armed 4:20 PM).
+- STATE AT 4:51 PM (sessions listed and every branch fetched by the lead):
+  RUNNING: REL-49 release-0.10.17 45d74bfbb (code 86afcd6a7): whole unit suite about 3,500 tests in, 0 failures, darkBots still
+  going (its session summary); freezes the moment Matt answers the wind count. ENG-W5A 800fffb80 (code b026c9ee4): bar (d) at ~525
+  of 546 test files, no red; then its final word and it stops.
+  BLOCKED ON MATT'S TAP: ART-W5SLEEPY 1cecd732e (create prompt since 2:29 PM, $0); ART-W5PROPS 0fe43d28b (step 2's spec pushed; at
+  its one create prompt since ~4:23 PM).
+  DONE AND STOPPED: ENG-LOADFAST b4fa0963f (code 701819995) ACCEPTED 4:44 PM: 1-1 Easy 1.17x on 40 pooled interleaved reps (line
+  1.25x, not moved), same answers (lcdump 0 lines over 3264 builds, 43,903 checks, lock 102/102), 2 h 31. OWED IN 4-9's RELEASE, at
+  its REPORT's top: one rotated read of 1-1 Easy and Normal, 20 reps, quiet box (`STAGES="1-1" tools/barc2.sh 20`; over 1.25 stops
+  the release) and the CI shard like for like. ENG-MIDPLAY-B c80f5c563 (code 16d9d4f9d) FINAL 4:49 PM, 2 h 40: 45 of 45 stages run
+  with ENG-MIDCAST-B, 43 identical, 8-3 and 8-5 moved by the heart-fall reader alone and ACCEPTED (verdict files read by the lead);
+  bars REPORTED (calibration identical, tierBots 9/9, lock 102/102, generality, tsc; 10 inherited reds in 3 files). ENG-MIDCAST-B
+  4b3c39eb7 FINAL 4:38 PM, $9.63: 36 of 36 identical by rows (REPORT top read).
+  IN HAND: a read-only helper gathers 4-9's facts for DIRECT-49B's brief (DIRECT-49's REPORT at 373b213d0, the merge set, open items).
+- Lane look: every 30 minutes while a lane runs; next about 30 minutes after 4:51 PM.
 
 ## Next, in order
 1. ENG-W5B on W5A's base: 5-1's props (the polite trolley, the set table with a card, the firefly), after W5A's step 0 table
@@ -119,10 +119,15 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
    ZOOMFLUSH 147af56ec, AIRFAST2 d9cf32de4. World 4 is then 9 of 9.
 3. The release after 0.10.17: MIDPLAY decb7bceb + MIDPLAY-B, with the danger watch's reach decided.
 4. ENG-LAIRDRAW (boss lairs' per-frame drawing: 5-10, 6-10, 9-10, 10-10; list in ENG-DRAW59's REPORT).
-5. Engine queue: NEW 12-21: a story line must not start when a first-time lesson is due inside its read time, and the card timers
+5. ENG-WATCH (RULED 4:37 PM 12-21, item 4 of ENG-MIDPLAY-B's REPORT): Dot's danger watch leans the way he FACES, 212 px ahead and
+   168 px behind his middle; the lesson cards' safe-to-stop takes the same lean; an animal's middle settled engine-wide first (the kick
+   reads e.x + e.width / 2, the shadow e.x). Option 1 (today's read) ships meanwhile; option 2 (centred) closed, measured worse.
+   The release after 0.10.17 = t-eng-midplay's five commits (42c6f04e6, 71d05dbba, 7dbeba09e, 1e71434f3, decb7bceb) + 16d9d4f9d.
+6. Engine queue: NEW 12-21: a story line must not start when a first-time lesson is due inside its read time, and the card timers
    move off the wall clock (way.4-7 twice, REL-49's BISECT.txt c5ddc7285). Then, unchanged: touch-input castBots; 4-9's story plate decode on the main thread; the climb-down lesson; 4-5's first net
    knot upright (Dot half off-screen); 4-7 upright exit words under Dot; soil seams w5/w6/w7/w10; soilseam.cjs RED 1.
-CARRIED: 8-9 Normal and 4-9 unbeaten by every bot tier (0/40 on base); 10-2 child N 0/40 on base; child N s26 bot late start; 4-2
+CARRIED: 5-5, 1-10, 2-10, 3-10, 4-10 every bot tier 0/40 on the base (ENG-MIDCAST-B 12-21; 5-5 looked at when World 5 is rebuilt); 8-5 kid
+Normal 0/40 with 157 rescues on the base; easyMode.ts:140 check 7 without arcs, count NOT RUN; 8-9 Normal and 4-9 unbeaten by every bot tier (0/40 on base); 10-2 child N 0/40 on base; child N s26 bot late start; 4-2
 updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due
 in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7 Normal 0/40 every tier on base.
 
@@ -234,4 +239,14 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   s23 and s37, the wheel, pot s23, rug s37/s23, cup s11. SENT BACK: A1 cushion (too round), A2 (a chaise with arms; he must walk onto
   it), B2 (seat barely moved), and A3 the moss bed, which the lane had PASSED: all three takes are sleeping animals (an eye, paws).
   Step 2 = A1, A2, A3, B2 again + D1 bare stump x3, one sandbox, one create call. Sheet sent to Matt with the lead's read.
+- 4:28 PM: ENG-MIDPLAY-B stopped on 8-3 (lives moved on four Normal tiers, passes unchanged). The lead read engine.ts heartFall and
+  heroPoint.ts:11 (heroMid = p.x; the base read him 22 px ahead) and 8-3-verdict.txt: ACCEPTED as the 8-2 ruling covers it.
+- 4:37 PM: item 4 (the danger watch's reach) read and RULED: option 3 as ENG-WATCH; see Next.
+- 4:38 PM: ENG-MIDCAST-B FINAL. 4:44 PM: ENG-LOADFAST ACCEPTED and stopped; the lead's bar (c) method was at fault (5 reps, new always
+  last); the line did not move. 4:48 PM: 8-5 RULED (one run PASS to FAIL, four FAIL to PASS, passes up on three tiers). 4:49 PM:
+  ENG-MIDPLAY-B FINAL.
+- THE LEAD'S OWN MISSES today, for the record: a typed time twice (4:27 PM to ART-W5PROPS at 4:22; "4:49" to Matt at 4:44); a wrong
+  path given to MIDPLAY-B as "file not on the branch". Countermeasure: the time comes from the hook line or `date` in the same step.
+- 4:51 PM: LANE LOOK. Both paint lanes BLOCKED at the Hugging Face prompt (Matt told 4:22 PM, no answer yet). Three lanes done. Nothing
+  rough to send back. Matt's open items: the taps, and the wind count A or B.
 
