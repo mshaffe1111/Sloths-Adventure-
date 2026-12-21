@@ -6,7 +6,8 @@ why = {'1-5': 'expert N: +1 animal punched (50 -> 51); not traced (not worse)',
        '8-2': 'child N seed 5 worse: the heart-fall gap (item 2). ACCEPTED 7:19 PM',
        '8-6': "child N seeds 9 (worse) and 29 (better), expert N seed 24, middle N seed 8: Dot's danger watch (item 4). RULED A 7:52 PM. middle E better (-1 hit), not traced",
        '8-9': "adult E seed 4 worse: Dot's danger watch (item 4), ruling A. adult N, child N, kid N better; expert N same hits (boa/jaguar split); not traced. Normal 0/40 INHERITED",
-       '4-9': 'every bot 0/40 on base too (shrine only after rescues): INHERITED'}
+       '4-9': 'every bot 0/40 on base too (shrine only after rescues): INHERITED',
+       '1-9': 'child E better (hits 88 -> 87); kid N the same 258 hits (boa 209 -> 210, eagle 51 -> 50); not traced (not worse)'}
 def read(f):
     t = open(f).read()
     m = re.search(r'^EXIT (\d+)', t, re.M)

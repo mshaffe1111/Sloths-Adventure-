@@ -1,0 +1,11 @@
+castBots 1-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 146.6 s (min 141.3); hits 258 lives 2 (foe:boa 210, foe:eagle 50); cleared lure 160; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 360
+kid    easy   PASS 40/40; under the floor 0; time median 150 s (min 139.8); hits 117 lives 0 (foe:boa 114, foe:eagle 3); cleared lure 159; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 361
+adult  normal PASS 40/40; under the floor 0; time median 142.9 s (min 136.2); hits 116 lives 0 (foe:boa 74, foe:eagle 42); cleared lure 159; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 361
+adult  easy   PASS 40/40; under the floor 0; time median 146.6 s (min 139.6); hits 75 lives 0 (foe:boa 73, foe:eagle 2); cleared lure 159; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 361
+child  normal PASS 40/40; under the floor 0; time median 340.7 s (min 304.5); hits 252 lives 4 (foe:boa 140, foe:eagle 116); cleared lure 160; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 360
+child  easy   PASS 40/40; under the floor 0; time median 251.8 s (min 221.3); hits 87 lives 0 (foe:boa 79, foe:eagle 8); cleared lure 159; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 361
+middle normal PASS 40/40; under the floor 0; time median 193.1 s (min 180.9); hits 102 lives 0 (foe:boa 69, foe:eagle 33); cleared lure 160; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 360
+middle easy   PASS 40/40; under the floor 0; time median 180.3 s (min 167.2); hits 65 lives 0 (foe:boa 55, foe:eagle 10); cleared lure 156; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 364
+expert normal PASS 40/40; under the floor 0; time median 168.8 s (min 154.7); hits 102 lives 0 (foe:boa 69, foe:eagle 33); cleared lure 159; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 361
+EXIT 0 (210 s, tree 71d05dbba)
