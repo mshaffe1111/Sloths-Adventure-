@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 3:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 4:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -45,6 +45,13 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 - OWED from its list: check Matt's handoff doc (artifact Y664eSHsuhSWhwQAq52pVa) says 0.10.16 under "Where we are today".
 
 ## What reaches Matt today
+- NEEDS MATT'S TAP (found 3:41 PM, told to Matt 4:22 PM): Hugging Face's sandbox tool (create, status, terminate) waits for a person's
+  own Allow in every session; exec and file calls do not. ART-W5SLEEPY has sat at its `create` prompt since 2:29 PM (nothing painted,
+  $0). ART-W5PROPS's first sandbox got its Allow at 3:03 PM, then sat at `terminate` and `status` until the limit ended it. The lead's own
+  status call blocked THIS session 3:41 to 4:17 PM. The lead's miss: the 2:40 and 3:10 looks read git only, not the lanes' state.
+  COUNTERMEASURE (in the look's text now): every look lists the lanes' sessions and reads any BLOCKED one. The lanes now make ONE create
+  call per job, with a tight limit, and never call status or terminate. The lead calls no Hugging Face tool unless Matt is at the prompt.
+  The sleepy sheet promised for ~3:40 PM and the props sheet for ~4:12 PM: sleepy did not happen; props came 4:19 PM.
 - 4-7 "Off the Edge" on his test link as 0.10.17, with World 4's wait-place marks and the soil-seam fix, once REL-49's full set is
   green and the lead has played it to the shrine. No time is promised until the freeze is green (RULES rule 1). Then his "push".
   ONE THING HOLDS IT: the wind count, Matt's A or B, below (and REL-49's whole unit suite, running since 3:23 PM).
@@ -89,7 +96,21 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
   Hugging Face: three soft cushions he walks on (the rule's stills show soft ground drawn as ordinary ground), the polite tea trolley
   (seat folded, seat offered, a wheel), three small hop props (orchid pot, rolled rug, cup). Base ccr-30301e37-pzupmq, branch
   t-art-w5props. STEP 1 is a gate: 3 takes a piece, a phone-size sheet to the lead, then it WAITS. Cap $8 (step 1 $3.50).
-- Lane look: every 30 minutes while a lane runs; next 3:41 PM.
+- STATE AT 4:22 PM (sessions listed and every branch fetched by the lead):
+  REL-49 release-0.10.17 45d74bfbb (code 86afcd6a7): whole unit suite on 3 shards since 3:21 PM, about a third done, one red allowed
+  (the wind count). Freeze order sent 4:18 PM: freeze the moment Matt answers the count, else send the suite's line and hold.
+  ENG-MIDPLAY-B 9ea182bd6: bars b and c green (REPORTED: calibration byte-identical, tierBots 9/9, lock 102/102, tsc); item 3 at 8-3,
+  6-9 7-1 7-3 7-5 7-7 identical; 3 red tests named as inherited from its base (the lead reads that claim in its REPORT).
+  ENG-MIDCAST-B 694483252: the lists met 4:17 PM; 31 of its 36 stages IDENTICAL by rows; 5-5, 4-10, 3-10, 2-10 fail every tier on the
+  base too (inherited); 2-4, 2-2, 2-1, 1-10, 1-4 left.
+  ENG-LOADFAST 1ba0f072c (code 701819995): 1-1 Easy 1.13x (line 1.25x), lcdump 0 lines over 3264 builds, lock 102/102 vs d9cf32de4
+  (REPORTED); the inputs table the lead asked for is in its REPORT (read); bar (c)'s test run stalled ~15 min on one file, it is
+  finding which. The easyMode.ts:140 count: NOT RUN.
+  ENG-W5A 800fffb80 (code b026c9ee4): both jobs built and tested; REPORT pushed with OWED at the top (painted soft ground, sleepy
+  frames, a bare stump before anything goes toward main); bar (d), 546 touched test files, at ~222 with no red; final word by 6:10 PM.
+  ART-W5SLEEPY 1cecd732e: BLOCKED at the Hugging Face prompt since 2:29 PM.
+  ART-W5PROPS d874ee574: step 1 in, judged by the lead 4:22 PM (below); step 2 waits at its one create prompt.
+- Lane look: every 30 minutes while a lane runs; next 4:51 PM (armed 4:20 PM).
 
 ## Next, in order
 1. ENG-W5B on W5A's base: 5-1's props (the polite trolley, the set table with a card, the firefly), after W5A's step 0 table
@@ -203,3 +224,14 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 3:23 PM: REL-49's bisect (c5ddc7285, REPORTED): way.4-7 once on 4dc420844, on M2, on M2 + WAITHELP, on + W4MID; twice only with
   DRAW59 added, which changes drawing alone. RULED 3:21 PM: accepted as named for 0.10.17 (the 4:23 half-read shape); no repeats; the
   root is an engine job after the release. Whole unit suite started, three shards.
+- 3:27 PM: ENG-W5A checkpoint 3 read; stills opened by the lead (stump is fernStump behind a fern: D1 bare stump added to ART-W5PROPS;
+  the sparkle is the painted boss-fx spark: kept). Job 2 as PatienceKind 'stump', no Dot fly-to help; dead code deleted on the lead's word.
+- 3:41 to 4:17 PM: the lead's session BLOCKED on its own Hugging Face status call (an unanswered Allow). The 3:40 look did not happen.
+- 4:17 PM: back. Read REL-49 (3:43 PM), ENG-W5A (3:47 PM), ENG-MIDCAST-B (4:17 PM). Both paint lanes found stuck at the same prompt.
+  Sent: ART-W5PROPS to call no Hugging Face tool and push what it had; REL-49 its freeze order.
+- 4:19 PM: ART-W5PROPS step 1 pushed d874ee574 (27 takes, a phone-size sheet; ~$1.60 logged at the full limit).
+- 4:22 PM: LANE LOOK (sessions and branches). ART-W5PROPS's sheet, the 4x sheet and six takes OPENED by the lead. Style right. KEPT: trolley
+  s23 and s37, the wheel, pot s23, rug s37/s23, cup s11. SENT BACK: A1 cushion (too round), A2 (a chaise with arms; he must walk onto
+  it), B2 (seat barely moved), and A3 the moss bed, which the lane had PASSED: all three takes are sleeping animals (an eye, paws).
+  Step 2 = A1, A2, A3, B2 again + D1 bare stump x3, one sandbox, one create call. Sheet sent to Matt with the lead's read.
+
