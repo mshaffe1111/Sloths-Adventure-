@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 5:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 5:57 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -72,45 +72,48 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
 - SHOWN TO MATT 4:22 PM: ART-W5PROPS's first sheet (reference/art/w5-props2/step1/sheet-phone.jpg at d874ee574), with the lead's read.
 - His handoff doc (artifact Y664eSHsuhSWhwQAq52pVa) still says 0.10.7 under "Where we are today": brought current when 0.10.17 ships.
 
-## Lanes at 5:25 PM (sessions listed, branches fetched by the lead)
-RUNNING
-- REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5 (release, xhigh): release-0.10.17 tip a3606cc4f (code 86afcd6a7). WAITS IDLE for the three
-  heads; hard stop lifted, a new one when the heads are in. Asked: how SOILSEAM would come out cleanly if the fallback is ruled.
-- DIRECT-47C session_01FhBbYNjtEreTkWpjneKKJs (level, high; briefs-1221/direct-47c.txt @ 2e93f4528), branch t-direct-47c from a3606cc4f:
-  every petal gap listed, its plan to the lead BEFORE laying (WAIT FOR GO), then 4-7's bar. Budget 1 h, hard stop 1 h 30.
-- ENG-BREATH session_01FhBbYJtWXyfR86R6Y2uErp (engine, high; eng-breath.txt @ 2e93f4528), t-eng-breath: both breath readers back to
-  the live read through one named function (the danger watch's ruling), padRide 27/27, the W4MID audit. Budget 1 h, hard stop 1 h 30.
-- ENG-STACKSEAM session_01FhBbYMFDY39jJZrWawt563 (engine, high; eng-stackseam.txt @ 2e93f4528), t-eng-stackseam: bisect inside
-  SOILSEAM, LOOK at the six banks, fix the draw if a seam shows; if the test misreads a new draw, change nothing and ask. Says at
-  30 minutes whether a clean fix is in reach. Budget 1 h 30, hard stop 2 h.
-- DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb (level, high; direct-49b.txt @ df8199557), t-direct-49b 93772db76 on release-0.10.17's
-  45d74bfbb: started 5:00 PM, budget 7:30 PM, hard stop 8:30 PM. Checkpoint (a) 5:08 PM ACCEPTED: the four merges (loadfast 7
-  conflicts as predicted, zoomflush 0, CARDLIFE job 4 5, direct-49 0; it dropped two job-4 hunks, caught it at gustOnce 7/8, redid to
-  8/8). Checkpoint (b) 5:19 PM: the lead opened row49-normal.png and GAVE GO: 17 new flags (23 in all, gaps 660 to 2,050), a heart
-  by each on Easy, directLevel49.test's "a flag a ring" replaced by a STRONGER set of asserts with planted faults; stageSheets #794:
-  the list is right, the test's detector is blind to the spire's far face: fixed HERE on the lead's word as its own test-only commit
-  with red/green and two planted faults; coveragecheck "move:door" (came in with merge 1): entry text owed to the lead first.
-  w4RealReach 4-9 alone 1/1; 4-9's zones 4 of 4 (a replica; zones.test stops at 4-7). It merges the three fix heads when named.
-- ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq (engine, high; eng-w5b.txt @ f92ba4a68), t-eng-w5base from c1bf8c4de: started 5:03 PM,
-  budget 3 h, hard stop 4 h. Step 0 ACCEPTED 5:08 PM. RULED: the trolley has a HOME (a gap in the hedge it rolls into, out of his
-  lane; comes out only when he is clear), so waiting works as well as hopping; "two on a slope" = two flat stretches stepping down;
-  numbers 55 px/s, reach 120, seat 52x12 soft, 0.35 / 3.0 / 0.35 s, 4 s parked: feel numbers the lead judges on the toy (5-83).
-  Then the glide-in (5-84), hop props (5-85; pot and cup hard, rug SOFT), shy orchids (5-86), maker rows (5-87).
-BLOCKED ON MATT'S TAP
-- ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC, t-art-w5sleepy 1cecd732e: step 1 (7 poses x 3 takes) not started. Cap $9.
-- ART-W5PROPS session_01FhBbYNub9UK2W53zeaPKWo, t-art-w5props 0fe43d28b: step 1 judged by the lead 4:22 PM. KEPT: trolley s23 and
-  s37, the wheel, pot s23, rug s37/s23, cup s11. SENT BACK: A1 cushion (too round), A2 (a chaise with arms), B2 (the seat barely
-  moved; now out to the side at sitting height), A3 the moss bed (the lane passed it; all three takes are sleeping animals). Step 2 =
-  those four again + D1 bare stump x3, one sandbox. ~$1.60 spent of an $8 cap; balance about $51 ESTIMATED.
+## Lanes at 5:57 PM (sessions listed, branches fetched, new work opened by the lead)
+RUNNING: 0.10.17's three fixes (all on release-0.10.17 a3606cc4f, started 5:25 PM)
+- ENG-STACKSEAM session_01FhBbYMFDY39jJZrWawt563, t-eng-stackseam f96469cb6 (fix 5175a9ac4): ROOT FOUND 5:36 PM: the test's fake
+  canvas did not restore globalAlpha, so SOILSEAM's lip-shade strips made every later draw record ~0 and the reader saw "no strong
+  strip". NO SEAM: the lead opened crops4x-upright.png, pair-x15360-upright.jpg and seam-diff.txt: base = main at all six banks.
+  Fix = the recorder only (carries the whole drawing state); 16/16; plant 1 (a real seam) red at the same six banks; plant 2b (alpha
+  alone leaked) passes every unit test, caught only by soilseam.cjs: a test that closes it asked for (own commit, 15 min or tell).
+  towerGround.test's same recorder: own commit. THE FALLBACK (0.10.17 without SOILSEAM) IS NOT NEEDED. Bar (drawcheck, lock) running.
+  FOUND: about a dozen other hand-made recorders with the same flaw (veilVignette judges alpha on a wrong restore): one job after
+  the release, ONE shared recording context (ENG-RECORDER). A hard dark block in the underside art at x15360 / x17408, on main too.
+- ENG-BREATH session_01FhBbYJtWXyfR86R6Y2uErp, t-eng-breath 444f3023a (fix 6f02fb938): the toy stops him at x+22, W4MID's engine
+  noted arrival at x: he never "arrived". RULED A: breathFrom = the live read, the toy untouched (its diagnostic showed the true
+  middle is self-consistent but rises every row 0.077 s later than live on a 0.1 s lead: a design question for ENG-WATCH, not a
+  release change). padRide 27/27, heroMidRead 5/5 with plant. AUDIT: it named findTarget as deciding play, then CORRECTED itself
+  (decisions read only null-ness, which does not depend on the read): a pinning test instead of a revert. Only 2-2 has breathing
+  rows live. Running: castBots 2-2 and 4-5 (the trip box, never compared with live) main against head; the lock. Budget 6:30 PM.
+- DIRECT-47C session_01FhBbYNjtEreTkWpjneKKJs, t-direct-47c c157f3070: SEVEN gaps over 2,080, not three (REL-49 printed the top 3).
+  GO given on nine petals A to I; it moved F, G, I along their lines after the page trace showed he never walks catch E / F or the
+  pipe flat. 66 petals, longest gap 1,900. petals.test 3/3, directLevel47 12/12, reach47, registrycheck, castBots fake and touch
+  360/360 identical to REL-49's, none under 2:00 (REPORTED). Running: the 100 walker files, the lock, drawcheck, nine stills for me.
+RUNNING: the rest
+- REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5, release-0.10.17 be5e8b8c8 (code 86afcd6a7): waits for the heads. Doing ruling B now
+  (zones.test: a hand-made level lays at least one of its world's thing; three plants). SOILSEAM-out checked clean, not needed.
+- DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb, t-direct-49b bc6757c9b: flags 6 -> 23 with Easy hearts (0ab614021); the lead READ the
+  strengthened test (six ring starts exact, own ring, solid shelf, no gust lane, no frond stand, gaps < 2300, last < 2000, Easy
+  heart within 260) and #794's test-only change. RULED 5:36 PM: levels.test "water below the spawn" against the spire kit's "no
+  water": a spire stage must PROVE no fall leaves the world (solid foot edge to edge, every ring over a ring), three plants; the
+  coveragecheck move:door entry accepted. Its whole suite and castBots are running. Budget 7:30 PM, hard stop 8:30 PM.
+- ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base 914c17ac0 (code e6199445a): jobs 1 to 5 BUILT by 5:48 PM (w5Trolley 15/15,
+  trolleyRow 21/21, arriveRow 24/24, propsRow 17/17, shyRow 14/14, rowsRow 19/19; REPORTED). The lead opened eight stills and SENT
+  BACK: the grey gust arrow on the glide-in; the orchid drawn over him and its grey half frame; the Wiggle card outliving the sit
+  (a real fault, fixed). Seat flush on the bark accepted. JOB 6: a bot skill for a bloom over water. RULED: 5-1's first bloom is
+  over a TEACHING pool (no life, both settings); the maker refuses one without it. The lead plays toy 5-83 before the numbers stand.
+- ART-W5PROPS session_01FhBbYNub9UK2W53zeaPKWo: Matt tapped about 5:41 PM; step 2 painting (26 takes, 25 min limit, ~$1.15).
+- ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC, t-art-w5sleepy 815e60ea4: Matt tapped; Hugging Face answered 403. Its create asked
+  a rw bucket mount and 60 min; PROPS asked neither. ONE retry at 6:15 PM: no bucket, 35 min (~$1.60); needs Matt's tap again.
+  NEW RULE for paint lanes: never terminate, never status; the tight limit is the stop.
 DONE AND STOPPED TODAY
-- ENG-LOADFAST t-eng-loadfast b4fa0963f (code 701819995) ACCEPTED 4:44 PM: 1-1 Easy 1.17x on 40 pooled interleaved reps (line 1.25x,
-  not moved), same answers. OWED IN 4-9's RELEASE (its REPORT's top): `STAGES="1-1" tools/barc2.sh 20` rotated on a quiet box (over
-  1.25 stops the release) and the CI shard like for like. The check-7 arcs count: NOT RUN, the lead's queue.
-- ENG-MIDPLAY-B t-eng-midplay-b c80f5c563 (code 16d9d4f9d) FINAL 4:49 PM and ENG-MIDCAST-B t-eng-midcast-b 4b3c39eb7 FINAL 4:38 PM
-  ($9.63): 45 of 45 stages, 43 identical, 8-3 and 8-5 moved by the heart-fall reader alone and ACCEPTED (verdict files read).
-  NOTE: its "10 fails in 3 files inherited" are today's open faults (groundStack, padRide) + validate's four.
-- ENG-W5A t-eng-w5base c1bf8c4de (code 06fc22e0a) ACCEPTED 4:54 PM (~2 h 40, at least $8.74): the soft rule, stand-to-find, toys 5-81
-  and 5-82. OWED before anything of World 5 goes toward main: painted soft ground, sleepy frames, a bare stump, wired.
+- ENG-LOADFAST t-eng-loadfast b4fa0963f ACCEPTED 4:44 PM. OWED IN 4-9's RELEASE: `STAGES="1-1" tools/barc2.sh 20` rotated and the
+  CI shard like for like. The check-7 arcs count: NOT RUN.
+- ENG-MIDPLAY-B t-eng-midplay-b c80f5c563 (code 16d9d4f9d) and ENG-MIDCAST-B t-eng-midcast-b 4b3c39eb7: FINAL, accepted.
+- ENG-W5A t-eng-w5base c1bf8c4de ACCEPTED 4:54 PM. OWED before World 5 goes toward main: painted soft ground, sleepy frames, stump.
 - Lane look: every 30 minutes while a lane runs.
 
 ## Next, in order
@@ -155,3 +158,11 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   briefs; a typed time twice; a wrong path sent to MIDPLAY-B; "nothing else red" passed to Matt from a part-done run.
 - 5:25 PM: LANE LOOK. Eight lanes: six running (three are the release's fixes), two waiting on Matt's tap. No new push to open since
   5:19 PM; the three new lanes have not sent start lines yet.
+- 5:28 PM: DIRECT-47C's plan (seven gaps, nine petals): GO. 5:36 PM: STACKSEAM's root (the recorder): fix it, plants, list.
+  5:36 PM: DIRECT-49B's water-rule clash and door entry ruled. 5:44 PM: ENG-BREATH ruled A.
+- 5:41 PM: Matt tapped Allow in both paint lanes (PROPS painting; SLEEPY got 403). 5:48 PM: Matt: "Hey, I'll let you decide things
+  like this." -> the wind count: B; saved as a standing rule in memory.
+- 5:50 PM: the lead told Matt of a "second hidden change" (findTarget) from the lane's first reading; the lane withdrew it at
+  5:54 PM and Matt was told the same minute. MISS: passed on before the lane had read the filters. Also a third typed time (5:45).
+- 5:57 PM: LANE LOOK. Eight lanes running, none blocked. Sessions listed; every branch fetched; 4-9's test diffs read.
+
