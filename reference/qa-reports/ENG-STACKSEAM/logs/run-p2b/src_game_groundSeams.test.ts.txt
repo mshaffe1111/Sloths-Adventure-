@@ -1,0 +1,102 @@
+p2b src/game/groundSeams.test.ts at 5175a9ac45c6b67bffbd83ac0323296c2b6c0a63  1 file changed, 1 insertion(+), 1 deletion(-)
+TAP version 13
+# Subtest: every soil fill, in every world, is drawn whole on the exact brick lattice: a fill its sheet bled into is made clean once, each cut edge copied 1:1 from a clean fill's same edge (ENG-SOILSEAM: FILL_INSET on every edge, stretched, jogged every soil row seam ~1.8 units sideways; R-165.146 / R-165.129: the bleed)
+ok 1 - every soil fill, in every world, is drawn whole on the exact brick lattice: a fill its sheet bled into is made clean once, each cut edge copied 1:1 from a clean fill's same edge (ENG-SOILSEAM: FILL_INSET on every edge, stretched, jogged every soil row seam ~1.8 units sideways; R-165.146 / R-165.129: the bleed)
+  ---
+  duration_ms: 1.859644
+  type: 'test'
+  ...
+# Subtest: the lip's band takes the soil's darkening only under its moss: none at LIP_MAT, whole where its bottom starts to fade (BAND_FEATHER rows over LIP_BAND, row 80 of 160 in every world's lip), none again just past its bottom, where the soil shows (ENG-SOILSEAM)
+ok 2 - the lip's band takes the soil's darkening only under its moss: none at LIP_MAT, whole where its bottom starts to fade (BAND_FEATHER rows over LIP_BAND, row 80 of 160 in every world's lip), none again just past its bottom, where the soil shows (ENG-SOILSEAM)
+  ---
+  duration_ms: 0.25558
+  type: 'test'
+  ...
+# Subtest: a floor's lip runs on under a short raised bank between two floors, and only there (R-165.146: W1C's 1-3 box under the bank)
+ok 3 - a floor's lip runs on under a short raised bank between two floors, and only there (R-165.146: W1C's 1-3 box under the bank)
+  ---
+  duration_ms: 0.400236
+  type: 'test'
+  ...
+# Subtest: on 1-3's designed roll, every short raised bank between two floors gets the floor's lip under it
+ok 4 - on 1-3's designed roll, every short raised bank between two floors gets the floor's lip under it
+  ---
+  duration_ms: 197.391849
+  type: 'test'
+  ...
+# Subtest: a backdrop strip's foot (below its painted bottom, over a chasm) is its bottom edge averaged into soft columns and darkened downward, never its last rows stretched into streaks (R-165.129: 1-1's low log)
+ok 5 - a backdrop strip's foot (below its painted bottom, over a chasm) is its bottom edge averaged into soft columns and darkened downward, never its last rows stretched into streaks (R-165.129: 1-1's low log)
+  ---
+  duration_ms: 0.699222
+  type: 'test'
+  ...
+# Subtest: a dip pocket's soil (gen2 World 1) is painted into the ground's squares with its banks, never live over them: live, laid from the view, it stood as a lighter box between 1-1's earth pillars (R-165.129)
+ok 6 - a dip pocket's soil (gen2 World 1) is painted into the ground's squares with its banks, never live over them: live, laid from the view, it stood as a lighter box between 1-1's earth pillars (R-165.129)
+  ---
+  duration_ms: 108.189989
+  type: 'test'
+  ...
+# Subtest: a sheet arriving in play never throws the painted ground away: the squares already painted are drawn while they are painted again, a few a frame (FIX-22b)
+ok 7 - a sheet arriving in play never throws the painted ground away: the squares already painted are drawn while they are painted again, a few a frame (FIX-22b)
+  ---
+  duration_ms: 140.274577
+  type: 'test'
+  ...
+# Subtest: THE RING: the squares just outside the view are painted ahead of it, so a row that scrolls in is drawn from its squares, never live; only a jump of the view past the ring finds squares missing
+ok 8 - THE RING: the squares just outside the view are painted ahead of it, so a row that scrolls in is drawn from its squares, never live; only a jump of the view past the ring finds squares missing
+  ---
+  duration_ms: 147.610002
+  type: 'test'
+  ...
+# Subtest: a floor's lip runs LIP_UNDER on under a higher bank beside it, so the bank's end face, curving back in above the floor, never shows the backdrop as a box (W1C's 91-up bank, 1-3's 76-up banks)
+ok 9 - a floor's lip runs LIP_UNDER on under a higher bank beside it, so the bank's end face, curving back in above the floor, never shows the backdrop as a box (W1C's 91-up bank, 1-3's 76-up banks)
+  ---
+  duration_ms: 0.29846
+  type: 'test'
+  ...
+# Subtest: a wall's end face stops at the step that stands against it, not at the floor under that step: no grass tab hangs under a painted block in front of the wall, and nothing see-through where the floor's lip run filled the notch (R-165.344, FIX-TAB: 1-6's stairs of stones, 100 tabs in World 1)
+ok 10 - a wall's end face stops at the step that stands against it, not at the floor under that step: no grass tab hangs under a painted block in front of the wall, and nothing see-through where the floor's lip run filled the notch (R-165.344, FIX-TAB: 1-6's stairs of stones, 100 tabs in World 1)
+  ---
+  duration_ms: 0.438875
+  type: 'test'
+  ...
+# Subtest: every ground lip, in every world, is sampled clear of the soil row packed above it, and drawn where its frame puts it (R-165.243)
+ok 11 - every ground lip, in every world, is sampled clear of the soil row packed above it, and drawn where its frame puts it (R-165.243)
+  ---
+  duration_ms: 0.81345
+  type: 'test'
+  ...
+# Subtest: a zooming camera keeps the painted ground: across a scale change no square with an older tile is drawn by the code painter, and the squares are painted again at the new scale once the zoom holds (R-165.650)
+ok 12 - a zooming camera keeps the painted ground: across a scale change no square with an older tile is drawn by the code painter, and the squares are painted again at the new scale once the zoom holds (R-165.650)
+  ---
+  duration_ms: 104.865545
+  type: 'test'
+  ...
+# Subtest: a zooming camera keeps the painted bank wall (2-6's): across a scale change no square with an older tile is drawn by the code painter (R-165.650)
+ok 13 - a zooming camera keeps the painted bank wall (2-6's): across a scale change no square with an older tile is drawn by the code painter (R-165.650)
+  ---
+  duration_ms: 8.438173
+  type: 'test'
+  ...
+# Subtest: the lip's keying fringe is found from each column's own alpha edge and recoloured to the band above, alpha kept; a root, a clean edge and a lip with no fringe are left as painted (ENG-SOILSEAM: World 4's warm hairline along the band's bottom)
+ok 14 - the lip's keying fringe is found from each column's own alpha edge and recoloured to the band above, alpha kept; a root, a clean edge and a lip with no fringe are left as painted (ENG-SOILSEAM: World 4's warm hairline along the band's bottom)
+  ---
+  duration_ms: 0.725377
+  type: 'test'
+  ...
+# Subtest: the lip band's straight bottom is faded out at each column's own edge, over BAND_FEATHER rows: whole above, nothing past it; a root and the moss keep their alpha (ENG-SOILSEAM: the band's bottom read as a straight line along every bank)
+ok 15 - the lip band's straight bottom is faded out at each column's own edge, over BAND_FEATHER rows: whole above, nothing past it; a root and the moss keep their alpha (ENG-SOILSEAM: the band's bottom read as a straight line along every bank)
+  ---
+  duration_ms: 0.405524
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2010.645541
+EXIT 0

@@ -1,13 +1,15 @@
 # REL-49: the 0.10.17 candidate (4-7 "Off the Edge" + ENG-47FIX + World 4's wait help)
 
-**STATE (3:24 PM ET 12-21, from `date`): NOT frozen. Phase 1 and phase 2 run; two open items, each with the lead:**
-1. **zones.test (RED, Matt's question):** the lead's Part 1 is in (`0b87cf8f7` the test made exact: a direct level's spray lifts are
-   its world's wind, counted from the built stage; `86afcd6a7` an absent zone list read as empty). 4-7 now fails ONLY on the count
-   line: "4-7 is missing its zones (0 zones and 2 pieces laid, 3 asked)": EXPECTED, left red until Matt answers (the lead's Part 2:
-   a third wind piece in 4-7, or hand-made levels asked for one of their world's thing). The freeze waits on it.
-2. **way.4-7 shown twice in the adult page traces**: ACCEPTED AS NAMED by the lead (3:21 PM ruling), below under "Known, accepted".
-**The exact next step:** the whole unit suite (running, 3 shards on `86afcd6a7`; its line to the lead), then Matt's answer on item 1;
-then the freeze (no skip word anywhere in its message), its CI run, the full set, the test page (not published).
+**STATE (5:21 PM ET 12-21, from `date`): NOT frozen; FOUR reds open, each with the lead; I patch nothing (the lead: fixes come
+from the lines that own them).** The whole unit suite on `86afcd6a7` (CI's own command, 3 shards): 6,353 tests, 6,349 pass, 3 fail,
+1 todo (R-165.312, as always). Open:
+1. **zones.test** count line on 4-7 (2 wind pieces laid, 3 asked): EXPECTED, Matt's question (asked 2:50 and 4:22 PM).
+2. **petals.test** test 3 "spread out": '4-7: 2640 px from 46750'; first red DIRECT-47B's own 4-7 head `edbc43824` (level data).
+3. **groundStack.test** test 6 (the out-and-back toy's underside: 6 hard seams); first red ENG-SOILSEAM `7bc5507ad`.
+4. **padRide.test** test 27 (the breath toy, FIX-284; CI's 'rolled' job runs it); first red ENG-W4MID (on M2 + WAITHELP + W4MID).
+**The exact next step:** wait for the lead's rulings and the owning lines' fix heads; merge each by hash; re-run the touched checks
+(4-7: castBots, lock, traces if 4-7's data moves); then the freeze (no skip word anywhere in its message), its CI run, the full set,
+the test page (not published). If no answer by 7:16 PM: stop every program I started, this state stays, the same session freezes later.
 
 Brief: `reference/handoffs/briefs-1221/rel-49.txt` at `1d182c593` (origin/claude/practical-hopper-ddpvwh). Start 2:16 PM ET (`date`).
 Base: main `c5c433d56` (0.10.16, PR #93, live). The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new since 2:02 PM).
@@ -57,6 +59,34 @@ runs for it). tsc EXIT 0 after each; registrycheck PASS after each (16 hand-made
 | words (whatsNew.test, playerText.test, the ten stageClue readers, directLevel47) | 4/4, 82/82, every file fail 0 | PASS |
 | soilseam.cjs | run by no workflow, package script, test or tool (two comments in groundPaint.ts name it); its line not moved | not in the set |
 
+## The whole unit suite on `86afcd6a7` (logs/phase1/suite/; CI's own candidate.yml command, --test-shard k/3, plain bash)
+| Shard | Counts line | Not ok |
+|---|---|---|
+| 1/3 | "# tests 2274 # pass 2273 # fail 1" | zones.test 7: "4-7 is missing its zones (0 zones and 2 pieces laid, 3 asked)" (expected, Matt's) |
+| 2/3 | "# tests 2053 # pass 2050 # fail 2 # todo 1" | petals.test 3 ('4-7: 2640 px from 46750'); groundStack.test 6 (6 hard seams); the TODO R-165.312 (w1Arc19, as in every CI run) |
+| 3/3 | "# tests 2026 # pass 2026 # fail 0" | none (darkBots its last file, 5:07 PM) |
+Not in the suite glob: padRide.test (CI's 'rolled' job, rolled.units.json:14), run alone: 26/27. validate.test #40-43 (ENG-W5A's
+named six): run by no workflow, on ciTests.known.json:5 with its reason (never passed on main).
+
+## The three new reds, bisected (each test alone, its own process; logs/phase1/reds/)
+| Test | 0.10.16 c5c433d56 | first red | green before it on |
+|---|---|---|---|
+| petals.test 3 (assert :71) | 3/3 | DIRECT-47B's 4-7 head `edbc43824` (2/3) | 0.10.16 (the old 4-7) |
+| groundStack.test 6 (assert :384) | 16/16 | ENG-SOILSEAM `7bc5507ad` (15/16) | edbc43824, 85ca11c9b (+FALLFRAME), b9b8e3103 (PERF47) |
+| padRide.test 27 (assert :191) | 27/27 | M2 + ENG-WAITHELP + ENG-W4MID (scratch `ab3404595`, 26/27) | M1, M2, M2 + ENG-WAITHELP (scratch `34e9e18d7`) |
+- petals: 4-7's last petals x 46,250 and 46,750 (level47.ts:424, beat 9); none to the door at 49,390. The test reads only the longest
+  gap: the next two on the same build are 2,600 px from 23,300 and 2,500 px from 26,300, both over the 2,080 limit.
+- padRide: ENG-W4MID moved engine.ts's breath readers (breath arrivals, breath aim: "decides play") from x + 22 to his middle.
+
+
+## The lead's ruling on the three reds (5:24 PM; his message)
+Each red is fixed at its source in its own lane, started on my tip `a3606cc4f`: DIRECT-47C (t-direct-47c: 4-7's petals, every gap),
+ENG-BREATH (t-eng-breath: both breath readers back to the live read through one named function, and an audit of every reader ENG-W4MID
+moved that decides play), ENG-STACKSEAM (t-eng-stackseam: the bank seam). I join each head when the lead names it (one merge commit
+each), then the whole suite again and the full set; nothing run on `86afcd6a7` counts for the freeze except as a comparison.
+His fallback if the seam fix is out of reach: 0.10.17 without ENG-SOILSEAM. How (sent 5:30 PM): one commit, the reverse of
+`git diff b9b8e3103 7bc5507ad -- . ':!reference'` (18 code commits, all ENG-SOILSEAM's; 9 files); `git apply --check` passes plain
+and -3 on `a3606cc4f`; none of the 9 touched since; no outside file names their symbols.
 ## zones.test (the lead's rulings after my 2:48 PM message)
 - The red: zones.test.ts test 7, '4-7: its layout declares no zone'. The new 4-7 ('sprint', World 4) lays no zone row; 0.10.16's old
   4-7 built 3 wind zones; zones.test (unchanged by this release) holds a direct level to its own data. The SAME red on DIRECT-47B's
@@ -88,6 +118,16 @@ ENG-47FIX's pagebot47.mjs and trace.py, a fresh save, lessons on, every waiting 
   (3 of 3 adult runs). ENG-DRAW59 changes only drawing (gradCache.ts, flora.ts, envPlants.ts, artKit.ts, w5Look.ts, limits.json's 4
   scenes). DotGuide.tsx times cards on the wall clock (8 uses of performance.now / Date.now); the measured pacing (polls per 10 game-s)
   is the same in every run, so the mechanism is NOT proven. Sent to the lead 3:23 PM.
+
+## After the lead's rulings (each its own commit, [skip ci])
+- **J1 `22cac686d`**: ENG-STACKSEAM (t-eng-stackseam `56f9b77eb`), from its base `a3606cc4f`, 0 conflicts, test files only
+  (groundStack.test.ts and towerGround.test.ts: the recorder carries globalAlpha through save/restore; tools/inspect/stackseamShoot.mjs);
+  code patch-id = the lane's (4f4df7cf9f6c); 46 pictures off. Alone: groundStack 17/17, towerGround 3/3. The groundStack red was the
+  test's recorder, not a seam on the page (the lead opened the crops).
+- **Ruling B `8e87dbe60`** (Matt 5:48 PM ET: "Hey, I'll let you decide things like this."; the lead decided B, with two words at 6:09 PM):
+  zones.test.ts only. A generated level keeps the count line exactly; a hand-made level (DIRECT_LEVELS) lays, on both settings, at least
+  one zone or piece of its world's kinds (HAND_KINDS: World 3 dark or spores, World 4 wind), built and reachable. Proof (logs/phase1/
+  zonesB/): before 20/21, after 21/21 (the ZONES counts line identical); plants 1-5 red by their lines (in the commit's message).
 
 ## Known, accepted (named, not fixed in this release)
 - **way.4-7 shown twice on the adult page runs** (the lead's ruling, accepted as named for 0.10.17): on the union, in 3 of 3 adult runs
@@ -135,6 +175,20 @@ ENG-47FIX's pagebot47.mjs and trace.py, a fresh save, lessons on, every waiting 
 The squashes carry report lines written 12-19/12-20 with undated times, read as 12-21 after the squash (16 stamps). Each line's
 day from its own commit on the line (git blame): DIRECT-47:28,:111, ENG-47B:3, ENG-MOSSEND:6,:62,:90,:166 = 12-19; ENG-47FIX:7,:119,
 ENG-PERF47:71 = 12-20. Only the day was added.
+
+## Learned (for the next release lane)
+- A line's own runs name the test files that NAME its level; a rule test that walks every level (zones.test) names none, so it never
+  ran on 4-7 before the release. The whole unit suite on the union, before the freeze, found it.
+- Merge each lifted line from its TRUE base (edbc43824 for ENG-47FIX, 3a6b44868 for the wait help): both came in with 0 code conflicts
+  and the same patch-id as the line's own diff, where the plain merge base gave 1 and 3 conflicts.
+- When both sides of a merge add the same import at different lines, git keeps both: check every file both sides changed against each
+  side (THEIRS / OURS / MIXED), not only the conflicted ones; tsc caught two (TS2300), the classification proves the rest.
+- Run the whole suite in shards of the CI command, but expect node to report a shard's files in list order: one long early file
+  (darkBots, dark.test) holds back the counts for the whole shard.
+- Paste every time from `date` in the same step as the message; the session's clock line is not `date`.
+- (The lead, 5:24 PM) The level line and three engine lanes ran only the tests naming their own work, and two later lanes called these
+  reds "inherited" because their bases had them. From now every brief defines inherited as red on MAIN.
+- The whole suite took 1 h 46 min here (3 shards on 4 cores, 9 test processes at once; darkBots last). CI's 6 shards take ~50 min.
 
 ## Owned slips
 - npm's install touched package-lock.json in the main checkout's working tree; restored before any commit, never committed.

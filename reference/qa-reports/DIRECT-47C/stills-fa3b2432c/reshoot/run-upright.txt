@@ -1,0 +1,19 @@
+  SHOT H-34100-chain-ledge-early {"x":33795,"y":6042,"g":89.9,"bub":""}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":165,"end":"shrine","g":145.9,"x":49358,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:26 SCORE 14,050 BEST New! PETALS 63/66 ","missedShots":["F-45250-catchE-landed","G-48450-catchF-landed"]}
+  SAID 3s x549: DotFlick up to hop up or over.Skip tips
+  SAID 7.2s x2133: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 31.5s x13053: DotJump at the edge for the high road!
+  SAID 51.7s x20017: DotA shadow means a rock. Jump it!
+  SAID 56.5s x22103: Dot+1A shadow means a rock. Jump it!
+  SAID 58.1s x22545: DotA flag! Fall, and you start again here.
+  SAID 63.4s x24759: Dot+1A flag! Fall, and you start again here.
+  SAID 66.2s x25524: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 66.9s x25708: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID 79.3s x31576: DotSlide your thumb up to climb.
+  SAID 79.9s x31576: Dot+1Slide your thumb up to climb.
+  SAID 94.4s x34526: Dot turns her bare patch away so it won't show. It shows.
+  SAID 142.5s x48726: DotReach the shrine to finish the stage.
