@@ -1,6 +1,6 @@
 # ENG-MIDPLAY: the readers of Pokey's middle that decide play (REPORT)
 
-**STATE (8:40 PM ET): items 1-6 done, every bar item run but (a), which covers 10 of the 88 touched stages (plus item 6's 4-5 and 4-9).**
+**STATE (8:41 PM ET): items 1-6 done, every bar item run but (a), which covers 10 of the 88 touched stages (plus item 6's 4-5 and 4-9).**
 Base 2b2428a60 (t-eng-w4mid; code 2ea813937), branch t-eng-midplay, code head **decb7bceb** (later commits: report and logs only).
 The lead's rulings: 8-2 ACCEPTED (7:19 PM); items 5 and 6 ACCEPTED (7:41 PM); 8-6 RULED A (7:52 PM); 8-9 adult Easy, the same reader, read as covered by A (sent 8:02 PM, no reply yet).
 
@@ -57,6 +57,21 @@ On the page, 1-8's chase with a REAL run (the right key held, vx 268 at the shot
 - `cmp-chase18run-*` (a run pinned by the clock) is NOT evidence: the engine's own physics slowed his vx between frames, so the camera
   never saw a steady run. Kept and named, not used.
 
+## Pictures, item 6 (the real page, 2x, Normal, upright 412x915 and sideways 915x412; `stills/`, base | head as `cmp-*`)
+Each wait place shot twice on a fresh page: "off" (held still off the place until the "Not there!" card is on screen) and "on" (on the
+place 1.3 s, the piece held just short of done: past the page's 1.5 s least read time from the card going up, inside its 3.4 s).
+`reference/qa-reports/ENG-MIDPLAY/midplayshoot.mjs`; rows with the card state per shot in `logs/shoot-*.txt`.
+
+| Place | off: card | on (head): card | on (base): card |
+|---|---|---|---|
+| 4-5 first net knot (2634 off, 2680 on) | UP, both shapes | gone, both shapes | gone (bumped by the knot's own line: "Hang still under the knot. I'll untie it.") |
+| 4-9 first ground knot (7434 off, 7384 on) | UP, both shapes | gone, both shapes | gone (bumped: "Flick up to hop up or over.", +4 waiting) |
+| 4-5 slit (8218 off, 8348 on) | UP, both shapes | gone, both shapes | **UP**: "Not there! Hang still here, by the tear." (`cmp-slit45-on-upright.jpg`) |
+
+Polish check (looked at, 2x): on the place he stands or hangs on his ring, Dot beside him, no "Not there!" card in any head shot; the
+line that follows is Dot's own (4-5: "Hang still under the knot. I'll untie it."). Upright at 4-5's first knot the knot's view puts him
+44 px from the left edge with Dot half off it, on base and head alike (Found, not mine).
+
 ## Proof (CHECKED by ENG-MIDPLAY; logs on this branch, `reference/qa-reports/ENG-MIDPLAY/logs/`)
 | Bar | Counts line | Log |
 |---|---|---|
@@ -100,11 +115,12 @@ NOT RUN by this lane (78): 1-9 2-3 2-5 2-9 3-1 5-9 6-4 6-5 6-6 6-9 7-1 7-3 7-5 7
 
 ## Moved stages, traced (bar a; the lead's rulings)
 Every moved run was replayed on 71d05dbba with ONE reader at a time switched back to base's read (a scratch tree, nothing committed;
-`tools/revert1.sh`, `revert82.sh`): the reader whose switch-back gives base's row exactly is the cause.
+`tools/revert82.sh`, `revert1.sh`, `revert2.sh`): the reader whose switch-back gives base's row exactly is the cause.
 
 **8-2, child Normal (the lead: ACCEPTED, 7:19 PM).** One seed moved: seed 5, 330.5 s / 4 lives / 1 hit -> 442.8 s / 8 lives / 0 hits, pass
 both (summary: lives 376 -> 380, median 390 -> 395.9 s, PASS 37/40 both). Cause: the heart-fall gap (item 2). With heartFall's read
-switched back, seed 5 replays base exactly; kick, band or danger switched back each still give 442.8 s / 8 lives
+switched back, seed 5 replays base exactly; kick, band or danger switched back each still give 442.8 s / 8 lives (behind was
+not replayed on 8-2: heartFall alone already gives base exactly)
 (`logs/trace82/revert-*.txt`). The fall log (`trace82/heartfall-log-seed5-head.txt`): at t 215.7 s, and again at 257.6 s, he fell with his
 true middle 17993, 177 px before the gap 18170..18644. Read 22 px ahead that was 155 px, inside the gap's 160: a heart on base, a life
 on head; the run differs from there.
@@ -154,4 +170,4 @@ jaguar) now clear, 185-189 px behind now at hand. Better on 8-9: adult Normal (h
   Run at most two castBots trees at once and pause (SIGSTOP the loop, not the run) for drawcheck.
 
 ## Hours and cost
-6:59 PM ET (start message) to 8:40 PM ET, about 1.7 h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).
+6:59 PM ET (start message) to 8:41 PM ET, about 1.7 h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).
