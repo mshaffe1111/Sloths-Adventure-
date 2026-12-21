@@ -13,7 +13,7 @@ from scipy import ndimage
 TAKES, REFS, SPEC, OUT = sys.argv[1:5]
 os.makedirs(OUT, exist_ok=True)
 SIZE = {'a1': (150, 44), 'a2': (280, 48), 'a3': (240, 40), 'b1': (130, 72), 'b2': (130, 72), 'b3': (30, 30),
-        'c1': (62, 50), 'c2': (92, 40), 'c3': (44, 34)}
+        'c1': (62, 50), 'c2': (92, 40), 'c3': (44, 34), 'b4': (44, 36), 'd1': (70, 80)}
 POKEY_H, CHAIR = 89, (84, 94)
 
 
@@ -131,27 +131,27 @@ def build(k):
     b1e, b2e = [], []
     for n in names('b1'):
         s = n.split('-s')[-1]
-        m = f'b2-offer-from{s}-s11'
         im1 = takes[n][0]
         box = im1.getbbox()
-        if m in takes:
+        mine = [m for m in names('b2') if f'from{s}-' in m]
+        for m in mine:
             b2b = takes[m][0].getbbox()
             box = (min(box[0], b2b[0]), min(box[1], b2b[1]), max(box[2], b2b[2]), max(box[3], b2b[3]))
         f1, e1, _ = fitted(n, k, box)
         b1e.append((f'{n} {round(f1.width / k)}x{round(f1.height / k)} E{e1:.0f}', f1))
-        if m in takes:
+        for m in mine:
             f2, e2, _ = fitted(m, k, box)
             b2e.append((f'{m} E{e2:.0f}', f2))
     rows.append(row('B1 trolley, seat folded (130x72)', b1e, k))
     rows.append(row('B2 the same, seat offered (edit of each B1)', b2e, k))
     ents = []
-    for n in names('b3'):
+    for n in names('b3') + names('b4') + names('d1'):
         im, e, _ = fitted(n, k)
         ents.append((f'{n} E{e:.0f}', im))
     for n in names('c'):
         im, e, _ = fitted(n, k)
         ents.append((f'{n} {round(im.width / k)}x{round(im.height / k)} E{e:.0f}', im))
-    rows.append(row('B3 wheel (30) + C hops: C1 pot 62x50, C2 rug 92x40, C3 cup 44x34', ents, k))
+    rows.append(row('B3 wheel 30, B4 seat 44x36, D1 stump 70x80 + C hops: C1 pot 62x50, C2 rug 92x40, C3 cup 44x34', ents, k))
     W = max(r.width for r in rows)
     sheet = Image.new('RGB', (W, sum(r.height + 4 for r in rows)), (20, 20, 24))
     y = 0

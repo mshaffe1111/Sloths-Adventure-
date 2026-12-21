@@ -1,0 +1,142 @@
+{
+ "items": [
+  {
+   "name": "b1-trolley",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, a small polite antique tea trolley cart, low and long, a carved wooden frame painted cream with brass rails and brass corner knobs, two shelves, a white lace cloth on the top shelf, a little china teapot with lilac flowers and two teacups on top, a small round dusty rose cushioned seat folded flat up against its front end on brass hinges, short legs ending in small round brass axle hubs, no wheels, charming and a little too eager, leaning slightly forward, seen flat from the side, the whole thing inside the picture, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth, wheel, wheels, castors, monster, teeth, claws, arms, legs walking",
+   "w": 1328,
+   "h": 800,
+   "seeds": [
+    23,
+    37
+   ]
+  },
+  {
+   "name": "b3-wheel",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, one single round cart wheel seen straight face-on, a perfect circle, cream painted wooden spokes, a brass rim and a round brass hub in the middle, a tiny lace ribbon tied to one spoke, flat front view, centered, seen flat from the side, the whole thing inside the picture, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth, perspective, tilted, angled, oval, cart, two wheels, bicycle",
+   "w": 1024,
+   "h": 1024,
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "name": "c1-pot",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, one small terracotta flower pot fallen over on its side, a little spill of dark soil and a pink orchid stem with two blooms lying out of its mouth, the pot solid hard clay, seen flat from the side, the whole thing inside the picture, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth",
+   "w": 1024,
+   "h": 864,
+   "seeds": [
+    23
+   ]
+  },
+  {
+   "name": "c2-rug",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, one rolled-up woven rug lying on its side, a tight firm long roll of thick carpet tied with two cords, deep plum and rose patterned weave, a fringe of tassels at both ends, its spiral end showing, solid and firm, seen flat from the side, the whole thing inside the picture, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth",
+   "w": 1408,
+   "h": 672,
+   "seeds": [
+    23,
+    37
+   ]
+  },
+  {
+   "name": "c3-cup",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, one white china teacup lying tipped over on its side, a lilac flower pattern and a gold rim, its handle sticking up, solid hard porcelain, no saucer, seen flat from the side, the whole thing inside the picture, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth, saucer, spilled tea, liquid",
+   "w": 1024,
+   "h": 864,
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "name": "a1-flat",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, one wide flat floor cushion lying on the ground, very wide and low like a thick mattress pad, three and a half times as wide as it is tall, dusty rose pink velvet like an old armchair, softly puffed rounded edges, one deep button dimple in the middle of its top, a little cream lace trim along its side, a broad flat top, squashy, soft enough to sink into, seen flat from the side, the whole thing inside the picture, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth, round pouf, tall, stool, legs",
+   "w": 1792,
+   "h": 512,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "a2-roll",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, one long plain soft bolster cushion lying flat on the ground, a very long low padded roll like a rolled mattress, dusty rose velvet with thin lilac piping, button tufting in a row along it, softly rounded ends, a long flat top edge to walk along, squashy, soft enough to sink into, seen flat from the side, the whole thing inside the picture, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth, sofa, chaise longue, couch, day bed frame, furniture, legs, feet, arms, armrest, backrest, scroll ends, wood",
+   "w": 1792,
+   "h": 384,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "a3-moss",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, one long low flat mound of soft pale silvery sage green moss lying on the ground like a mattress, plush and deep, an even nearly flat top, gently rounded ends, tiny white and pale pink flowers dotted over the top, a few dew drops, seen flat from the side, the whole thing inside the picture, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth, rock, stone, dirt, soil, grass blades, tree, animal, creature, beast, sleeping animal, face, eyes, mouth, nose, ears, paws, paw pads, claws, legs, tail, head, body",
+   "w": 1792,
+   "h": 384,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "b4-seat",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, one small round dusty rose cushioned seat on a little folding brass bracket arm, the bracket sticking out sideways from a short brass hinge plate on its left edge, cream lace trim on the cushion, a tiny tea-trolley part, seen flat from the side, the whole thing inside the picture, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth, chair, stool, legs, wheels, trolley, table",
+   "w": 1024,
+   "h": 768,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "d1-stump",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark cartoon outline, soft rounded shading, pastel orchid sanctuary colours, one short plain cut tree stump, bare brown bark all round with vertical bark grooves, a flat clean cut top showing pale wood rings, a few short roots at its foot, sturdy, a little shorter than it is tall, seen flat from the side, the whole thing inside the picture, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, table, cast shadow, face, eyes, mouth, fern, moss, moss cap, flowers, leaves, mushrooms, grass, door, window, face, carving",
+   "w": 1024,
+   "h": 1152,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "b2-side-from23",
+   "src": "file:out/b1-trolley-s23.png",
+   "prompt": "Keep the picture exactly the same: the same tea trolley in the same place at the same size, the same colours, teapot, cups, lace and plain pale mint green background. Change only this: the little round pink cushioned seat now sits OUT TO THE SIDE of the trolley on a small brass fold-down arm, sticking straight out sideways from the trolley's left end at sitting height, clearly separate from the trolley, offered like an invitation to sit.",
+   "neg": "text, watermark, wheels, face, eyes, mouth, monster, different background",
+   "w": 1328,
+   "h": 800,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "b2-side-from37",
+   "src": "file:out/b1-trolley-s37.png",
+   "prompt": "Keep the picture exactly the same: the same tea trolley in the same place at the same size, the same colours, teapot, cups, lace and plain pale mint green background. Change only this: the little round pink cushioned seat now sits OUT TO THE SIDE of the trolley on a small brass fold-down arm, sticking straight out sideways from the trolley's left end at sitting height, clearly separate from the trolley, offered like an invitation to sit.",
+   "neg": "text, watermark, wheels, face, eyes, mouth, monster, different background",
+   "w": 1328,
+   "h": 800,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  }
+ ]
+}
