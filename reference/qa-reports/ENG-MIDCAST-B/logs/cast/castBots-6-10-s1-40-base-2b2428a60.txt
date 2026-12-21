@@ -1,0 +1,11 @@
+castBots 6-10, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 40; time median 7.1 s (min 6.9); hits 57 lives 0 (hazard:thing 40, other 17); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 40; time median 7.1 s (min 6.9); hits 35 lives 0 (hazard:thing 25, other 10); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 40; time median 7.1 s (min 6.9); hits 57 lives 0 (hazard:thing 40, other 17); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 40; time median 7.1 s (min 6.9); hits 30 lives 0 (hazard:thing 21, other 9); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 40/40; under the floor 40; time median 23.5 s (min 14.3); hits 153 lives 6 (hazard:thing 106, other 53); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 40/40; under the floor 40; time median 16.1 s (min 8.6); hits 74 lives 0 (hazard:thing 50, other 24); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 40; time median 9.7 s (min 8); hits 59 lives 0 (hazard:thing 48, other 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 40; time median 9.2 s (min 7.2); hits 59 lives 0 (hazard:thing 48, other 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 40; time median 8.3 s (min 7); hits 65 lives 0 (hazard:thing 43, other 22); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (17 s, tree 2b2428a60, base and head side by side)

@@ -1,0 +1,13 @@
+castBots 7-6, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 145.4 s (min 127.9); hits 59 lives 41 (foe:ocelot 22, water 41, foe:tayra 24, foe:frog 13); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 0; time median 140.2 s (min 129.3); hits 29 lives 1 (foe:ocelot 11, foe:tayra 14, foe:frog 4, water 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 0; time median 138.7 s (min 126.6); hits 28 lives 11 (water 11, foe:ocelot 10, foe:tayra 14, foe:frog 4); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 134.8 s (min 125.5); hits 17 lives 0 (foe:ocelot 4, foe:tayra 11, foe:frog 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 39/40; under the floor 0; time median 474.1 s (min 351.1); hits 108 lives 331 (foe:boa 10, foe:ocelot 71, water 330, foe:frog 11, foe:tayra 16, other 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 40)
+        rescued at: x 7840 (set down here 8 times) 1
+child  easy   PASS 40/40; under the floor 0; time median 265.6 s (min 218.6); hits 38 lives 58 (foe:ocelot 28, water 58, foe:frog 2, foe:tayra 8); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 230.9 s (min 180.3); hits 33 lives 174 (water 174, foe:ocelot 15, foe:frog 6, foe:tayra 10, foe:boa 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 177.7 s (min 157.2); hits 16 lives 23 (water 23, foe:tayra 9, foe:frog 2, foe:ocelot 5); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 192.6 s (min 160.3); hits 33 lives 130 (water 130, foe:ocelot 10, foe:frog 9, foe:tayra 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (281 s, tree 16d9d4f9d, base and head side by side)

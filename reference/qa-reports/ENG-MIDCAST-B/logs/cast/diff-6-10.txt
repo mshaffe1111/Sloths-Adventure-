@@ -1,0 +1,8 @@
+6c6
+< child  normal PASS 40/40; under the floor 40; time median 23.5 s (min 14.3); hits 153 lives 6 (hazard:thing 106, other 53); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+---
+> child  normal PASS 40/40; under the floor 40; time median 23.5 s (min 14.3); hits 153 lives 6 (other 53, hazard:thing 106); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+8c8
+< middle normal PASS 40/40; under the floor 40; time median 9.7 s (min 8); hits 59 lives 0 (hazard:thing 48, other 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+---
+> middle normal PASS 40/40; under the floor 40; time median 9.7 s (min 8); hits 59 lives 0 (other 11, hazard:thing 48); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
