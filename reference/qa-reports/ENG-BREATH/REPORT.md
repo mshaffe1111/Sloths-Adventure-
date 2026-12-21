@@ -49,8 +49,13 @@ and lead re-proven) belongs to the job that settles every "where is he" read (EN
   17270), main lands at x 16934; the new bot (job 6: "lets the leaf go over the floor he means to land on") lands 101 px shorter at 16833,
   near the ledge's front edge, stands 2 s, hops back left off it (to x ~16534, over the net knot at 16628), walks back, stands 1.5 s at 16951
   (main stood there 1.6 s at 16934) and reaches the shrine at 158.8 s. A bot's hesitation at a ledge's edge, not a wait, fall or new route.
+- Judgement: landing short is what a child does; hopping back OFF the goal ledge and walking round again is not (nothing at its edge asks
+  for it): a clumsier bot, an item for the bots' queue (ENG-BOTS1 job 6 at the last ledge), not for this release (the lead's ruling 6:34 PM).
 - Other stages: the change is in the bot only, so it can re-score castBots wherever the bots are told of the leaf; no stage's play moves.
   ENG-FALLFRAME 903a777ac is not on this path; ENG-PERF47 b9b8e3103 is on the line after the first moved commit (not checked further).
+
+**METHOD (for the engine card):** a castBots comparison across branches must hold the BOT fixed (the same `tools/inspect/firsttimer.ts` on
+both sides, e.g. `git checkout <one side> -- tools/inspect/firsttimer.ts`), or it compares the game and the test player at once.
 
 **The audit's item 2, corrected (my miss, corrected before a line was built):** I first named dotGuidePerch.ts findTarget (W4MID moved its
 cx to his middle) as deciding play, from its callers alone. Its decision callers (the tip queue's `gone` on the page DotGuide.tsx:318 and in
