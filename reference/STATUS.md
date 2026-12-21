@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 6:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 7:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -44,6 +44,8 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - ENG-MIDPLAY session_01FhBbYNPDGrm7dBE8eyi2ME STARTED 6:58 PM (briefs-1220/eng-midplay.txt; base t-eng-w4mid 2b2428a60 / code 2ea813937; t-eng-midplay): the play readers of his
   middle (kick reach, heartFall, tip band, dotBehind, dotGuideWatch), the chase camera (ruled: neither B nor C), "Not there!" unsaid on
   the spot; castBots on the touched stages; 1-1's calibration re-recorded. Budget 2 h, hard stop 2 h 45.
+- ENG-DRAW59 session_01FhBbYNmMHge9BqwKgfEpV1 STARTED 7:00 PM (briefs-1220/eng-draw59.txt; base t-eng-w4mid 2b2428a60;
+  t-eng-draw59): 5-1's per-frame gradients, 9-1's fern/ohia fills, worlds 5/6/9/10 into the draw check. Budget 2 h, hard stop 2 h 45.
 - Accepted for 0.10.17: 4-7 edbc43824 + FALLFRAME 903a777ac, 47FIX 4dc420844, PERF47 b9b8e3103, WAITHELP ef5b7fc68, W4MID 2ea813937.
 - Accepted for 4-9's release: SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0, ZOOMFLUSH 147af56ec. Then DIRECT-49B.
 - WORLD 5: on hold for Matt's answer (a fresh round of games from his list, per level, with a pitch each; or use what's there).
@@ -134,3 +136,4 @@ CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames
 - 6:53 PM: ENG-W4MID ACCEPTED and archived (1.8 h; no cost figure at archive). Final 2b2428a60, code 2ea813937, on ef5b7fc68 (SLITCUE + WAITHELP). Lead LOOKED at the remade cmp-frond43on, knot49on and knot45on: Dot now waits at his shoulder clear of his body, on the side away from the knot. Rims sit at the spot ends; heroPoint.ts helper; Dot's perch reads his middle. 684/684; lock 102/102; castBots 2-2 tied out, 2-9 and 4-5 identical; drawcheck 4-3/4-5/4-9 PASS. For 0.10.17. ENG-MIDPLAY queue (listed in its REPORT): engine.ts :5070 kick reach, :10296 heart-fall gap, :3759 tip band, :7777 chase framing vs the 1 s nut; dotBehind.ts:17; dotGuideWatch.ts:93; the 1-1 tier recalibration. ADDED by the lead: 'Not there!' stays on the card for a moment after he steps on the spot (knot49on still); unsay it as soon as he's on.
 - 6:57 PM: ENG-MIDPLAY brief written (briefs-1220/eng-midplay.txt). The chase camera RULED: neither B (his back edge off-screen) nor C (0.93 s): read his true middle, keep all of him on screen and the 1 s, or stop with numbers. STATUS top rewritten (test link = 0.10.16 FREEZE 2; lanes; next).
 - 6:59 PM: ENG-MIDPLAY STARTED 6:58 PM (session_01FhBbYNPDGrm7dBE8eyi2ME). ENG-DRAW59 brief written (5-1 gradients per frame, 9-1 fern/ohia fills; one stage each of worlds 5, 6, 9, 10 into the draw check's list; limits unchanged). SOILSEAM final a698b6446 (REPORTED): feathered band; lead LOOKED at lip-crop-4-7 (line and hairline gone, CHECKED) and lip-crop-8-4 (no lip on screen: not evidence). Its own committed toy (tools/inspect/soilseam.cjs) exits RED 5 on its head: SENT BACK to fix the READ (the band's plateau rows from shadeLip's exported rows, the 0.06 line unchanged) plus one crop with a lip on screen outside w4. Hard stop 7:38.
+- 7:00 PM: ENG-DRAW59 STARTED 7:00 PM (session_01FhBbYNmMHge9BqwKgfEpV1). Four working lanes (SOILSEAM, AIRFAST2, MIDPLAY, DRAW59) + REL-48 standing by. Truth note: my 6:59 message to SOILSEAM was headed '7:03 PM', typed, not from date.
