@@ -114,8 +114,41 @@ same 154-piece stage** (logs/base-1-1-checks.txt, base 6de38171b, stack per call
 - The furthest step: a level the lock proves layout-for-layout could ship its checked result (reach, errors) with its proven seeds, and
   the phone load would check nothing, as 4-9 and 4-5 already load in 7 ms. That moves cost to the build, where CI already pays it.
 
-## Items 4, 5 and the rest
-(filled at the end)
+**The count the lead asked for (7:33 PM; COUNT only, nothing built)**: floods saved by reusing a check's results where the stage did not
+change (logs/head-1-1-checks-floods.txt: head + counters, one 1-1 Easy load; per check the platforms' and the whole stage's fingerprint):
+| check | floods asked | made new | kept (handed back) | platforms / whole stage vs the check before |
+|---|---|---|---|---|
+| 1 checkAndRepair | 137 | 137 | 0 | - |
+| 2 checkAndRepair's recheck | 137 | 0 | 137 | platforms same; stage changed (the repair) |
+| 3 finishReach | 137 | 0 | 137 | platforms changed |
+| 4-6 petalPass x3 | 137 each | 0 | 137 each | platforms same; stage changed each time (the petals moved) |
+| 7 easyHoldSoften (full jump, no arcs) | 136 | 136 | 0 | platforms same, the whole stage the same as 8 |
+| 8 easyHoldSoften (70% hold) | 136 | 136 | 0 | same stage as 7; another move set |
+**The kept floods already save every flood the lead's list names (4 rechecks x 137 = 548 of the 685 kept); none is left to save there.**
+What is left in those checks is the check itself (its graph, links and walk; ms in the log, not timed alone). Checks 7 and 8 make 272
+new floods: 7 differs from 3-6 only by the stage's arcs (1-1's flown arcs are not passed on the Easy recheck), 8 by the hold; neither
+is the same air, so neither can be handed a kept flood exactly. No two of the 8 checks see the same whole stage AND the same options, so
+no whole result can be reused exactly as things stand; reusing the walk graph where only pickups moved (3-6) is the next idea to cost.
+
+## Item 4: the tests on the final head
+- Every test file that imports levelCheck.ts or physics.ts: **188 files** (135 levelCheck, 101 physics; ENG-AIRFAST counted 134
+  levelCheck), one `npx tsx --test <file>` process each on d9cf32de4 (logs/tests-importers-head.txt; tools/runone.sh). (filled below)
+- stageSheets.test.ts (#794): alone, base 6de38171b `# pass 8 # fail 1` EXIT 1 (`W4_FALL_STAGES: the stages with falls`), head the same:
+  **INHERITED** (logs/stagesheets-{base,head}.txt).
+- levels.test.ts `every level has a flag every ~1500px ...`: red on the head (`4-9: met-order flag gap 1920->6620 4700; ...`) and the
+  same on base 6de38171b, EXIT 1 both: **INHERITED**, 4-9's flags (logs/levels-flag-{base,head}.txt).
+
+## Also: tsc, the lock, generality
+| check | result | log |
+|---|---|---|
+| tsc | `EXIT 0` | logs/tsc-head.txt |
+| generalitycheck | `generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known` `PASS` | logs/generality-head.txt |
+| lock vs 1234a6a7a (layouts 4, record made on 1234a6a7a) | `lock: 102/102 stages unchanged` EXIT 0 | logs/lock-check-vs-1234a6a7a.txt |
+| lock vs 6de38171b `--intended 9-3` | `lock: 101/102 stages unchanged`, `9-3 (intended): collectibles, dress` EXIT 0 | logs/lock-check-vs-6de38171b-intended-9-3.txt |
+| lcdump --layouts 16, head vs 1234a6a7a and vs 92710970b | `COUNTS builds=3264 stages=102 buildsWithErrors=112 seconds=993` EXIT 0; raw diff of every build line: `0 lines differ` both | logs/lcdump-diff-head.txt, lcdump-head-d9cf32de4.txt |
+
+## Item 3 bar (b) and item 5 bar (d)
+(filled below)
 
 ## Found, not mine
 ## Learned
