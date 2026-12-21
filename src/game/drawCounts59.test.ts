@@ -71,11 +71,11 @@ test('a fern frond is two leaflet fills (one per colour) and one stroke, whateve
   }
 });
 
-test('an ohia is its trunk, two branches and two pompom strokes a tip (one per colour)', () => {
+test('an ohia is its trunk, two branches and 11 pompom strokes a tip (each run of one colour, in the threads\' own order)', () => {
   const look = { leaves: ['#7ab04a', '#c8c02a'], ground: { outline: '#111', stone: '#777' }, haze: '#999' } as unknown as Look;
   const { ctx, strokes } = recorder();
   EXTRA_PLANTS.ohia.draw(ctx, 100, 300, 40, look, dice(7));
-  assert.equal(strokes(), 1 + 2 + 3 * 2, `${strokes()} strokes`);
+  assert.equal(strokes(), 1 + 2 + 3 * 11, `${strokes()} strokes`);
 });
 
 test('gradCache: a radial gradient with the same circles and stops is made once per context', () => {
