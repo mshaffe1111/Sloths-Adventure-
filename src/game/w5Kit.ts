@@ -873,6 +873,38 @@ export function orchidAt(o: Orchid, t: number): { phase: OrchidPhase; open: numb
   return { phase: 'opening', open: u, solid: false, picks: false };
 }
 
+// ───────────────────────────── shy orchids (5-1's roadside; w5-plan "5-1 Arrival") ─────────────────────────────
+//
+// Roadside orchids that close AS HE PASSES and open again behind him (the live stages' Orchid keeps its timer: orchidAt above). Dressing
+// only: never a floor, never a cost. Drawn from the painted open / half / closed frames (w5-props.webp).
+
+/** a shy orchid growing from the floor at (x, y), `w` wide */
+export interface ShyOrchid {
+  x: number;
+  y: number;
+  w: number;
+}
+
+export const SHY = {
+  /** it closes once his middle comes this near (px): as he passes, not before he can see it open */
+  near: 140,
+  /** and opens again once he is this far from it (px), behind him (more than `near`, so it never flickers at the edge) */
+  behind: 220,
+  /** how long it takes to close, and to open again (s) */
+  close: 0.5,
+  open: 0.9,
+  /** its width by default (px; the live orchid's 124 is a ledge's: roadside blooms are smaller, about Pokey's height tall) */
+  w: 96,
+} as const;
+
+/** one frame of a shy orchid (pure): how open it is (1 open .. 0 closed) and whether it is closing for him; from his middle x */
+export function stepShy(o: ShyOrchid, st: { open: number; shut: boolean }, mid: number, dt: number): { open: number; shut: boolean } {
+  const d = Math.abs(mid - o.x);
+  const shut = d < SHY.near ? true : d >= SHY.behind ? false : st.shut;
+  const open = shut ? Math.max(0, st.open - dt / SHY.close) : Math.min(1, st.open + dt / SHY.open);
+  return { open, shut };
+}
+
 /** an orchid's beat is fair: open long enough, and shut for less than it is open (so a wait is never long) */
 export const orchidFair = (o: Orchid): boolean => o.open >= ORCHID.minOpen && o.period - o.open - 2 * ORCHID.tell <= o.open + ORCHID.tell;
 
@@ -1016,6 +1048,8 @@ export interface W5Extras {
   trolleys?: Trolley[];
   /** hop props on the path (laid by data: lay.ts Beat.props; their blocks are platforms) */
   props?: HopProp[];
+  /** shy orchids by the road (laid by data: lay.ts Beat.shyOrchids): dressing, never a floor */
+  shy?: ShyOrchid[];
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────

@@ -14,7 +14,7 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { cocoonStop, HOP_PROP, newTrolley, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { cocoonStop, HOP_PROP, newTrolley, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { WALL_H } from './physics.ts';
 import { full, isStill, newPatience, onSpot, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
@@ -116,6 +116,8 @@ export class W5Play {
   /** the polite trolleys (w5Kit.ts stepTrolley): each one's state, its body and seat platforms */
   private trolleySt: TrolleyState[] = [];
   private trolleyPl: Array<{ body?: Platform; seat?: Platform }> = [];
+  /** the shy orchids by the road (w5Kit.ts stepShy): how open each is, and whether it is shut for him */
+  private shySt: Array<{ open: number; shut: boolean }> = [];
   /** he has moved since the stage started (or since a respawn): standing on soft at the start, reading Dot's first line, never sits him */
   private moved = false;
   /** seconds of sleepiness left (a cake, the steam, the Butler's tray), and how long this spell of it was (the moon's ring) */
@@ -207,6 +209,7 @@ export class W5Play {
     (w5.stumps ?? []).forEach((s, i) => this.stumpOf.set(s.petalId, i));
     this.platformsRef = platforms;
     this.trolleySt = (w5.trolleys ?? []).map(newTrolley);
+    this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
     this.placeTrolleys();
   }
@@ -221,6 +224,11 @@ export class W5Play {
         Object.assign(pl.seat, { x: sp.x0, broken: !seatOut(st) });
       }
     });
+  }
+
+  /** the shy orchids, for the tests and the stills: how open each is (1 open .. 0 closed) */
+  get shyView(): ReadonlyArray<{ open: number; shut: boolean }> {
+    return this.shySt;
   }
 
   /** the trolleys, for the bots' TROLLEY_SKILL and the tests: each one's row and state */
@@ -352,6 +360,9 @@ export class W5Play {
       h.tip(said(W5_TEACH.silk), W5_TEACH.silk, 4);
       break;
     }
+
+    // the shy orchids: closing as he passes, open again behind him (dressing only)
+    for (let i = 0; i < this.shySt.length; i++) this.shySt[i] = stepShy(w5.shy![i], this.shySt[i], heroMid(p), dt);
 
     // THE POLITE TROLLEYS (w5Kit.ts stepTrolley): rolling to and fro; toward him it stops within reach and offers its seat (soft ground,
     // the rule below), then goes home; on its top it carries him. Its body and seat platforms follow its state (placeTrolleys)
@@ -662,6 +673,12 @@ export class W5Play {
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
+    });
+    // (the shy orchids: the painted open, half and closed blooms, standing on their floor, behind him)
+    (w5.shy ?? []).forEach((o, i) => {
+      if (!vis(o.x, o.w)) return;
+      const u = this.shySt[i].open;
+      drawW5(ctx, u > 0.7 ? 'orchidOpen' : u > 0.25 ? 'orchidHalf' : 'orchidClosed', o.x, o.y + 4, o.w, { flip: i % 2 === 1 });
     });
     // (the hop props. STAND-INS (OWED until w5-props2.webp lands): the pot is the painted teapot, the rolled rug the painted silk lump,
     //  the cup the painted teacup, each drawn at its prop's width standing on its floor)

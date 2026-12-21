@@ -33,6 +33,24 @@ let shots = 0;
 
 /** each toy's scenes: (h) => shots, h the page helpers */
 const SCENES = {
+  async orchids(h) {
+    const shy = await h.read(() => window.__engine().currentStage.proto.w5.shy);
+    const state = () => h.read(() => window.__engine().w5.shyView.map((v) => +v.open.toFixed(2)));
+    // the first orchid: open as he comes, closing as he reaches it, closed as he passes
+    await h.stand(shy[0].x - 330, shy[0].y, 1600);
+    await h.shot('1-orchid-open', state);
+    await h.page.keyboard.down('ArrowRight');
+    for (let i = 0; i < 40 && (await h.read((x) => window.__engine().player.x < x, shy[0].x - 120)); i++) await h.step(50);
+    await h.step(200);
+    await h.shot('2-orchid-closing', state);
+    for (let i = 0; i < 40 && (await h.read((x) => window.__engine().player.x < x, shy[0].x + 30)); i++) await h.step(50);
+    await h.page.keyboard.up('ArrowRight');
+    await h.step(300);
+    await h.shot('3-orchid-closed', state);
+    // and the pair behind him opening again as he walks on
+    await h.stand(shy[2].x + 300, shy[2].y, 1800);
+    await h.shot('4-orchids-open-again-behind-him', state);
+  },
   async props(h) {
     const props = await h.read(() => window.__engine().currentStage.proto.w5.props);
     const state = () => h.read(() => ({ soft: window.__engine().w5.softNow.phase }));
