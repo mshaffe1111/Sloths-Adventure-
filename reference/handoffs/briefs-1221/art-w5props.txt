@@ -1,0 +1,61 @@
+ART-W5PROPS: PAINT 5-1'S MISSING PIECES ON HUGGING FACE (soft cushions, the polite tea trolley, three small hop props). Art lane, Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step, pasted, never typed. Every hash is pasted
+from git. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint, at every poll, and before
+every sandbox start. A picture you quote is pushed first, with its `git ls-remote` line. Every commit subject carries [skip ci].
+
+WHY: World 5's one rule (Matt's chosen design, 12-20; reference/design/v2/w5-plan.md "Rulings across the world" 1-2 and "5-1 Arrival"):
+bark, stone and wood are safe forever; anything SOFT makes Pokey's eyes droop, and stopping on soft sits him down. The engine line
+(ENG-W5A, t-eng-w5base 72b89ae19) has the rule working, and its stills show the fault: the soft ground is drawn as ordinary ground, so
+a player cannot SEE what is soft. 5-1 also names pieces the game has no art for at all. A level cannot start until its pieces exist.
+
+BASE AND BRANCH: `git fetch origin ccr-30301e37-pzupmq`, work from its tip 5801f786da (the art tools, the art folder, the settings rule
+that allows the two Hugging Face sandbox tools). Branch t-art-w5props (checked free). Another art lane, ART-W5SLEEPY, is painting
+Pokey's sleepy frames on t-art-w5sleepy at the same time: it owns reference/art/HF-SPEND.md's rows for its job; you add yours under
+your own header in YOUR branch's copy and never touch its rows or its sandbox.
+READ: reference/RULES.md on that base; reference/methods/hf-art.md whole (the proven way: Qwen-Image with the style LoRA, one sandbox,
+one model load, one queued script, the contact sheet written and brought back before anything else); the last prop runs as models:
+reference/art/hf48v/ and reference/art/hf46c/ with their rows in HF-SPEND.md (read what went wrong there); World 5's own painted
+props, which yours must sit beside without a seam of style: src/assets/props/w5-props.webp and src/assets/props/dressnew-w5.webp
+(the soft armchair, the tea table, teapot, teacups, cake plate), and the cutter tools/art/cutprops.py. What exists and what does not,
+with sizes: `git fetch origin t-eng-w5base` then `git show 72b89ae19:reference/qa-reports/ENG-W5A/STEP0.md` (the first table).
+
+THE PIECES (each sized against Pokey, drawn 89 px tall in the game; paint at 4x or more; side-on, lit like w5-props, clean cut-out):
+ A. SOFT CUSHIONS he walks ACROSS and can stop on (they are ground: their TOP is where his feet go, so each needs a clear, nearly
+    flat top edge and must read SOFT at a glance, upright and sideways, against bark and against moss):
+    A1 a round floor cushion, about 150 px wide x 44 tall in the game; A2 a long bolster or day-bed cushion, about 280 x 48;
+    A3 a moss bed, a thick sleepy mound of moss with tiny flowers, about 240 x 40, plainly softer and paler than the game's ordinary
+    mossy ground (look at 5-1's ground in a still first). One sanctuary colour family (the armchair's), not three unrelated fabrics.
+ B. THE POLITE TEA TROLLEY (it rolls up slowly, stops, offers a seat, rolls on; he hops it or waits on bark): about 130 px wide x 72
+    tall in the game, low enough to hop. Three cuts that line up exactly: B1 the trolley body with its little cushioned seat FOLDED
+    away, no wheels; B2 the same body with the seat held OUT, offered; B3 one wheel, face-on, round, so the engine can turn it.
+    A teapot and cups on top, the sanctuary's lace and brass. It must look polite and a little too eager, never a monster.
+ C. THREE SMALL THINGS TO HOP (a walk-and-hop rhythm; each well under half his height, plainly solid, plainly not soft, not pickups):
+    C1 a fallen orchid pot on its side, about 62 x 50; C2 a rolled-up rug, about 92 x 40; C3 a teacup on its side, about 44 x 34.
+
+THE JOB:
+1. ONE SANDBOX, the first takes: 3 takes of every piece (A1-A3, B1 with B2 from the picked B1 by edit so they line up, B3, C1-C3).
+   STOP. A contact sheet at PHONE SIZE: each take at the size above, standing on a crop of 5-1's ground beside Pokey's real idle
+   frame (89 px) and beside the painted soft armchair, plus the same sheet at 4x. Push it, send me the paths, and WAIT: I look before
+   anything is cut. The bar: at phone size a child reads "soft, I could sink into that" for A, "a tea cart offering me a seat" for B,
+   "a small hard thing to hop" for C; every piece plainly belongs with w5-props; nothing reads as a pickup. A take that fails is
+   named and not used. Say plainly yourself what looks rough.
+2. ON MY WORD: repaint what I send back, then THE CUT: src/assets/props/w5-props2.webp, one packed sheet, with its rects and each
+   piece's size in the game written to reference/art/w5-props2/rects.json (name, x, y, w, h, drawW, drawH, the y of the walking top for
+   A1-A3 and of B's seat), source PNGs in reference/art/w5-props2/, clean transparent edges with no halo or key-colour spill, B1 and B2
+   pixel-aligned (a flip between them shows only the seat move), and one mock still at 390x844 and 844x390 with every piece placed on
+   5-1's ground beside Pokey.
+NOT YOURS: engine code, the art inventory file (the engine lane ENG-W5B registers the sheet), Pokey's frames, any line of words.
+
+THE MONEY: cap $8 for the whole job, $3.50 for step 1. ONE sandbox at a time, with a time limit set, terminated the minute a batch is
+back; the contact sheet is written and brought back BEFORE anything else runs. HF-SPEND.md on your branch: your job's header row
+before the first sandbox (balance before: ~$52.66 ESTIMATED less ART-W5SLEEPY's cap of $9, so plan against ~$43; about $10 stays in
+reserve), a row after each sandbox (start and end from date, the flavor, its limit, cost as the full limit at the flavor's hourly
+price), the running balance. THE HUGGING FACE TOKEN IS NEVER WRITTEN ANYWHERE: not in code, files, commits, messages or logs; the
+sandbox gets it only through --forward-hf-token. If a Hugging Face call is refused: stop and send me the exact refusal; never work
+around it, never retry in a loop.
+
+CLOCK: start now; step 1's contact sheet to me within 1 h 15. Hard stop 3 h after you start: terminate any sandbox, push, the exact
+next step at the top of your REPORT. Wake every 8 minutes while a sandbox runs.
+REPORT: reference/qa-reports/ART-W5PROPS/REPORT.md on your branch, one page, the state and exact next step at its top, CHECKED or
+REPORTED on every claim, money against the cap. Commits end with the two trailer lines your own session's system reminder gives.
