@@ -1,0 +1,73 @@
+ENG-W5A: WORLD 5'S RULE AND 5-1'S FIRST PIECES (soft ground makes him sleepy; standing still finds secrets). Role engine, Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in its subject. Stop only programs
+you started.
+
+WHY: World 5 (the Orchid Sanctuary) is rebuilt level by level on the new maker, as Worlds 3 and 4 were. Matt chose its design on 12-20.
+Pieces come before levels: 5-1 cannot start until its pieces are built and proven on toy rows. You build the world's ONE RULE and the
+first two pieces; a second job builds 5-1's props (the trolley, the set table, the firefly) on your base.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md. Then
+`git fetch origin claude/practical-hopper-ddpvwh`, from that FETCH_HEAD: reference/design/v2/w5-plan.md WHOLE (the rulings, 5-1, the
+piece table). It is the design; where the code's comments or an older note disagree with it, the plan wins and you tell me.
+In the code: src/game/w5Kit.ts (SIT, Chair, WOBBLE), src/game/w5Play.ts (the drowsy veil), src/game/puzzleKit.ts (CHAIR and its
+wiggle: the one the player met as Meeca in 5-M), src/game/direct/ (how World 4's pieces, toys and harnesses are laid: the
+reports of ENG-41A on origin/t-eng-42a are the model for a world's first pieces), src/game/mixer/catalog.ts, src/game/heroPoint.ts.
+
+THE DESIGN YOU BUILD (w5-plan.md rulings 1 and 2, piece table rows 1 and 2):
+- THE WORLD RULE. Bark, stone and wood are safe to stand on for as long as he likes. Soft things (cushion, moss bed, chair seat, cream,
+  petals) make his eyes droop while he is on them. WALKING over soft is fine. STOPPING on soft sits him down: silk holds him in the seat
+  until the player wiggles left and right (puzzleKit's CHAIR wiggle), then it pops him off the way he came. Never a heart, never a
+  life. Easy: he stands up on his own after 2 seconds. The tell is on Pokey's FACE and body (eyelids, a nod), never a meter or a bar,
+  and it must read at phone size upright and sideways.
+- NEW REPLACES OLD. Today w5Kit's SIT counts standing still ANYWHERE (silk creeps after 2.4 s on any ground). That rule retires: under
+  the new rule standing still on bark is safe, and in 5-1 standing still is how he FINDS things. One rule in the code when you finish,
+  no switch. The plan also retires, in later jobs, the silk swing vine, cakes eaten and the punched tray: do NOT build those now, but
+  your step 0 table says who reads each.
+- STAND-TO-FIND. He stands against a bare stump that carries a small sparkle for about a second, and a hidden petal pops out. A kind any
+  later level can lay by data (5-1, 5-3, 5-7's note, 5-8). It must never fire on soft ground, and a player who never stands still
+  loses nothing he needs.
+
+STEP 0, READ ONLY, SEND IT TO ME WITHIN 40 MINUTES, BEFORE ANY CODE. One table, each row checked in the code with file:line:
+(a) Everything 5-1's section of the plan names (the wind-lane arrival, the carving tree, orchids that close as he passes, the small
+    things he hops, the cushion beside the path, the bounce bloom over a pond, the polite trolley, the stump he ends on, the set table
+    with its card, the firefly): does a piece, a kind or painted art for it exist today? Its name, and its drawn size against Pokey.
+(b) Pokey's art: which sheets or frames could carry the droop (half-closed eyes, a nod, sitting held in silk, the wiggle, the pop off)?
+    Name each sheet and frame, or say plainly that none exists. The lead paints what is missing (Hugging Face); never draw a stand-in
+    face in code.
+(c) Every reader of w5Kit's four old rules (SIT-anywhere, the silk swing vine, cakes eaten, the punched tray): gen2 World 5, the old
+    hand-built 5-x stages, 5-M, the boss 5-10, predators/world2, 3, 5, 6, 7, 8, bots, Dot's lines, tests. For SIT-anywhere, say what
+    each LIVE stage loses when it retires (which beats stop being a threat, which Dot lines stop being true).
+(d) Your plan for the base: a branch for all of World 5's pieces. If I have sent you release-0.10.17's union head by then, build on
+    it; if not, build on main c5c433d56 and say so (one merge later, yours).
+Then WAIT for my go: I may cut or reorder from that table.
+
+THE JOB, after my go, on branch t-eng-w5base (checked free):
+1. The soft-ground kind and the world rule, in the kit, general (no stage id): droop while on soft; stop on soft sits him; the wiggle
+   frees him; Easy stands after 2 s; never a heart. The old SIT-anywhere rule taken out, every reader from (c) moved or proved.
+2. Stand-to-find, as a kind laid by data, with its sparkle and its petal.
+3. A toy row for each (as World 4's toys 4-81..4-89 were): the rule taught safely, then used. A bot skill for each on the toy: the
+   bots walk over soft without stopping, wiggle free when sat, and stand at a stump when they want the petal.
+4. Tests first: each RED on your base and GREEN on your head; each new check proven by planting the fault once.
+
+THE BAR:
+(a) the toys: castBots seeds 1-12 both settings, every tier reaches the exit, 0 rescues, 0 strands; on Easy no tier is ever held
+    longer than 2 s.
+(b) today's live World 5 (5-1..5-10 and 5-M), castBots seeds 1-12 both settings, your base vs your head: every moved row named with
+    its cause. A stage that becomes unbeatable or strands a tier is a finding: stop and send it to me.
+(c) the lock vs your base: only the stages the retired rule can move, each named; every other stage identical. generalitycheck; tsc.
+(d) every test file importing a file you change, one process each, `# fail 0`; the readers in predators/ proven by their own tests.
+(e) drawcheck for the toys alone, both shapes, inside today's limits.
+(f) stills from the real game, 390x844 and 844x390, at 2x: walking over soft (eyes drooping), sat and held, mid-wiggle, popped off,
+    Easy standing by himself; the stump's sparkle, the petal popping out. Look at each one as a player would and say plainly what looks
+    rough. Stand-in art is allowed ONLY on the toys and ONLY if you name each stand-in in a list for the lead.
+CHECKPOINTS to me: your start line; STEP 0's table (then wait); the rule working on its toy with stills; stand-to-find with stills; the
+final bar. CLOCK: step 0 40 min; the build 3 h from my go, hard stop 4 h. If it cannot finish, push and put the exact next step at
+the top of your REPORT.
+NOT YOURS: any level's data or words (5-1's level is a later job), the trolley, table and firefly (the next job), the old World 5
+stages' layouts (never rebuild a shipped level to make room), release-0.10.17, main.
+REPORT at reference/qa-reports/ENG-W5A/REPORT.md, its top the state and the exact next step. Hours and cost (get_session).
+Commits end with the two trailer lines your own session's system reminder gives; no model names elsewhere.
