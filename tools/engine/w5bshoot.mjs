@@ -33,6 +33,23 @@ let shots = 0;
 
 /** each toy's scenes: (h) => shots, h the page helpers */
 const SCENES = {
+  async props(h) {
+    const props = await h.read(() => window.__engine().currentStage.proto.w5.props);
+    const state = () => h.read(() => ({ soft: window.__engine().w5.softNow.phase }));
+    const at = (i, dx, up = 0) => h.stand(props[i].x + dx, props[i].y - up, 900);
+    // each prop with him beside it (the pot, the cup, the rug, and the pair up the step), and him on the pot's top and on the rug
+    await at(0, -120); await h.shot('1-prop-pot', state);
+    await at(1, -110); await h.shot('2-prop-cup', state);
+    await at(2, -140); await h.shot('3-prop-rug', state);
+    await at(0, 0, 50); await h.shot('4-him-on-the-pot', state);
+    await at(2, -20, 40);
+    await h.key('ArrowRight', 100);
+    for (let i = 0; i < 20 && (await h.read(() => window.__engine().w5.softNow.phase)) !== 'held'; i++) await h.step(100);
+    await h.step(400);
+    await h.shot('5-him-sat-on-the-rug', state);
+    for (let k = 0; k < 8 && (await h.read(() => window.__engine().w5.held)); k++) await h.key(k % 2 ? 'ArrowRight' : 'ArrowLeft', 200);
+    await at(4, -130); await h.shot('6-props-up-the-step', state);
+  },
   async glide(h) {
     // (the stage again from its start: the glide-in plays on entering; its first, middle and landing frames)
     const state = () => h.read(() => { const e = window.__engine(); return { arriving: !!e.arriving, t: +e.gameTime.toFixed(2), cam: [Math.round(e.camera.x), Math.round(e.camera.y)] }; });

@@ -14,7 +14,7 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { cocoonStop, newTrolley, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { cocoonStop, HOP_PROP, newTrolley, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { WALL_H } from './physics.ts';
 import { full, isStill, newPatience, onSpot, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
@@ -65,6 +65,8 @@ export interface W5Host {
   ate?(): void;
 }
 
+/** each hop prop's stand-in piece (w5-props.webp) until its own painted piece is cut */
+const PROP_STAND_IN: Record<HopPropKind, ArtPiece> = { pot: 'teapot', rug: 'silkLump', cup: 'teacup' };
 /** a trolley's stand-in art drawn this wide (its painted table is 226x202: 81 wide stands 72 tall, the trolley's height) */
 const TROLLEY_ART_W = 81;
 /** home, it stands back in the hedge gap: drawn this far up the bank, behind the ferns, so its top (cup and napkin) shows over them */
@@ -661,6 +663,9 @@ export class W5Play {
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
     });
+    // (the hop props. STAND-INS (OWED until w5-props2.webp lands): the pot is the painted teapot, the rolled rug the painted silk lump,
+    //  the cup the painted teacup, each drawn at its prop's width standing on its floor)
+    for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5(ctx, PROP_STAND_IN[pr.kind], pr.x, pr.y + 2, HOP_PROP[pr.kind].w, { flip: !!pr.flip });
     (w5.trolleys ?? []).forEach((tr, i) => {
       if (vis(this.trolleySt[i].x, 200)) this.drawTrolley(ctx, tr, this.trolleySt[i], t);
       // (its home, a gap in the hedge: the painted ferns stand in front of its mouth (behind Pokey, who walks past in front of them), so

@@ -382,6 +382,30 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
   return { s, dx, rolled, offered };
 }
 
+// ───────────────────────────── hop props (5-1's walk-and-hop rhythm; w5-plan "5-1 Arrival") ─────────────────────────────
+//
+// Small solid things on the path he hops over or lands on: a fallen orchid pot, a rolled rug, a teacup on its side. Each is a block from
+// its top down to the bed, as a floor is (a lone block under WALL_H would be walked through from the side, engine.ts's wall check), and
+// says whether its top is soft: the pot and the cup are HARD, the rolled rug is SOFT (the one rule: a rug is soft; stopped on it he sits).
+
+export type HopPropKind = 'pot' | 'rug' | 'cup';
+/** each prop's size as drawn (px, beside Pokey's 89) and whether its top is soft ground */
+export const HOP_PROP: Record<HopPropKind, { w: number; h: number; soft: boolean }> = {
+  pot: { w: 62, h: 50, soft: false },
+  rug: { w: 92, h: 40, soft: true },
+  cup: { w: 44, h: 34, soft: false },
+};
+/** the tallest a prop may stand over the path (px): a plain hop (JUMP_RISE ~108) clears it with room for his feet's arc */
+export const HOP_PROP_MAX = 70;
+
+/** a hop prop standing on the floor at (x, y), its middle at x */
+export interface HopProp {
+  kind: HopPropKind;
+  x: number;
+  y: number;
+  flip?: boolean;
+}
+
 /** how he wobbles as he pulls against the silk in the seat (W5Play.wobble): world px, how quick; how long after a wiggle */
 export const WOBBLE = { px: 5, rate: 38, hold: 0.3 } as const;
 
@@ -990,6 +1014,8 @@ export interface W5Extras {
   stumps?: FindStump[];
   /** the polite tea trolleys (laid by data: lay.ts Beat.trolleys) */
   trolleys?: Trolley[];
+  /** hop props on the path (laid by data: lay.ts Beat.props; their blocks are platforms) */
+  props?: HopProp[];
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────

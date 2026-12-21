@@ -1,0 +1,170 @@
+/**
+ * HOP PROPS (ENG-W5B; w5Kit.ts HOP_PROP, lay.ts Beat.props + propFaults, w5Play.ts draws them; toy direct/propsHarness.ts, 5-85).
+ * The lead's design (12-21): small solid things on the path he hops over or lands on: a fallen orchid pot (about 62x50), a rolled rug
+ * (92x40), a teacup on its side (44x34); one kind, laid by a row with the prop's name; the pot and the cup are HARD, the rolled rug is
+ * SOFT (the one rule); refused where a prop would block the path higher than his plain hop, stand in a gap, or sit inside another piece.
+ * Proved here: the sizes and the one rule; each prop solid from the side (walking into it stops him, both settings); standing on the pot
+ * or the cup as long as he likes never sits him, stopping on the rug does (and the wiggle frees him); every bot (the first-timer kid and
+ * adult, the child, middle and expert tiers), both settings, seeds 1 and 2, hops them all to the shrine unrescued, never sat (no skill
+ * needed: they hop any block on the way, read on this toy); the maker refuses each fault; the toy passes the level check.
+ * Planted: a prop laid as a lone block its own height (not down to the bed): he walks straight through it (RED).
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { layDirect, propFaults } from './direct/lay.ts';
+import { withFixtureConfig, RealPlay } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { validateStage } from './levelCheck.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { JUMP_RISE, WALL_H } from './physics.ts';
+import { HOP_PROP, HOP_PROP_MAX, type W5Extras } from './w5Kit.ts';
+import { PROPS_ROW as R, PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
+import type { Platform } from './types.ts';
+
+const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
+const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
+
+function register() {
+  DIRECT_LEVELS[PROPS_TOY] = { id: PROPS_TOY, layouts: [{ normal: propsToyLayout('normal'), easy: propsToyLayout('easy') }] };
+}
+function toy(setting: 'easy' | 'normal'): RealPlay {
+  setDifficulty(setting);
+  register();
+  try {
+    return withFixtureConfig(threadFixtureLevel(PROPS_TOY), () => new RealPlay(PROPS_TOY, 1));
+  } finally {
+    delete DIRECT_LEVELS[PROPS_TOY];
+  }
+}
+const w5Of = (sim: RealPlay) => (sim.stage as unknown as { proto: { w5: W5Extras } }).proto.w5;
+const held = (sim: RealPlay) => (sim.e as unknown as { w5: { held: boolean } }).w5.held;
+const plats = (sim: RealPlay) => (sim.e as unknown as { platforms: Platform[] }).platforms;
+
+test("the props' sizes, the one rule (pot and cup hard, the rug soft), and every one under a plain hop", () => {
+  assert.deepEqual(HOP_PROP, { pot: { w: 62, h: 50, soft: false }, rug: { w: 92, h: 40, soft: true }, cup: { w: 44, h: 34, soft: false } });
+  assert.ok(HOP_PROP_MAX < JUMP_RISE - 30, 'a plain hop clears the tallest a prop may be, with room');
+  for (const d of Object.values(HOP_PROP)) assert.ok(d.h <= HOP_PROP_MAX);
+});
+
+test('the level check passes the props toy, both settings; each prop is laid as a block to the bed (solid from the side at any height)', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    setDifficulty(s);
+    const st = layDirect(threadFixtureLevel(PROPS_TOY), propsToyLayout(s), s);
+    const v = validateStage(st);
+    assert.ok(v.ok, `${s}: ${v.errors.join('; ')}`);
+    const props = (st as unknown as { proto: { w5: W5Extras } }).proto.w5.props!;
+    assert.equal(props.length, R.props.length);
+    for (const p of props) {
+      const d = HOP_PROP[p.kind];
+      const q = st.platforms.find((r) => r.art === 'kit' && Math.abs(r.x + r.width / 2 - p.x) < 1 && Math.abs(r.y - (p.y - d.h)) < 1)!;
+      assert.ok(q && q.height >= WALL_H && !!q.soft === d.soft, `the ${p.kind} at ${p.x}: a block ${q?.height} tall, soft ${!!q?.soft}`);
+    }
+  }
+  setDifficulty('normal');
+});
+
+/** walk into a prop from its left for 2 s: how far past its near side his middle got */
+function walkInto(sim: RealPlay, i: number): number {
+  const p = w5Of(sim).props![i];
+  const near = p.x - HOP_PROP[p.kind].w / 2;
+  sim.stand(near - 150, p.y);
+  for (let k = 0; k < 60; k++) sim.frame({ right: true });
+  return sim.p.x - near;
+}
+
+for (const setting of ['normal', 'easy'] as const) {
+  test(`5-85 (${setting}): each prop is solid from the side: walking into it stops him short of it`, () => {
+    const sim = toy(setting);
+    for (let i = 0; i < R.props.length; i++) {
+      const past = walkInto(sim, i);
+      assert.ok(past <= 0 && Math.abs(sim.p.y - w5Of(sim).props![i].y) < 1, `prop ${i} (${R.props[i].kind}): stopped ${(-past).toFixed(0)} px short, on the floor`);
+    }
+  });
+
+  test(`5-85 (${setting}): standing on the pot or the cup never sits him; stopping on the rug does, and the wiggle frees him`, () => {
+    const sim = toy(setting);
+    for (const [i, p] of w5Of(sim).props!.entries()) {
+      const d = HOP_PROP[p.kind];
+      sim.stand(p.x - 30, p.y - d.h);
+      sim.frame({ right: true });
+      let sat = false;
+      for (let k = 0; k < 30 * 3; k++) {
+        sim.frame();
+        sat ||= held(sim);
+      }
+      assert.equal(sat, d.soft, `the ${p.kind} (${i}): ${d.soft ? 'soft: he sat' : 'hard: he stood'}`);
+      if (sat) {
+        for (let k = 0; k < 30 * 4 && held(sim); k++) sim.frame(Math.floor(k / 4) % 2 ? { right: true } : { left: true });
+        assert.ok(!held(sim), 'wiggled free');
+        for (let k = 0; k < 20; k++) sim.frame();
+        assert.ok(sim.p.grounded && Math.abs(sim.p.y - p.y) < 1, 'set down on the bark past the rug');
+      }
+    }
+  });
+}
+
+test('the maker refuses a prop too high, in a gap, over an edge, inside another piece, on a stump, or in a trolley\'s stretch', () => {
+  const floor = (x0: number, x1: number, y = 900): Platform => ({ id: x0 + 1, x: x0, y, width: x1 - x0, height: 300, type: 'solid' } as Platform);
+  const prop = (kind: 'pot' | 'rug' | 'cup', x: number, id = 99) => ({ kind, x, y: 900, id });
+  const blockOf = (p: ReturnType<typeof prop>) => ({ id: p.id, x: p.x - HOP_PROP[p.kind].w / 2, y: 900 - HOP_PROP[p.kind].h, width: HOP_PROP[p.kind].w, height: 400, type: 'solid' } as Platform);
+  const ok = [floor(0, 2000)];
+  const f = (ps: Array<ReturnType<typeof prop>>, plats: Platform[], stumps: Array<{ x: number; y: number; petalId: number }> = [], trs: Array<{ x0: number; x1: number; y: number; home: -1 | 1 }> = []) => propFaults(ps, [...plats, ...ps.map(blockOf)], stumps, trs).join(' | ');
+  assert.equal(f([prop('pot', 500)], ok), '');
+  const was = HOP_PROP.cup.h;
+  HOP_PROP.cup.h = 90;
+  try {
+    assert.match(f([prop('cup', 500)], ok), /over a plain hop/);
+  } finally {
+    HOP_PROP.cup.h = was;
+  }
+  assert.match(f([prop('pot', 500)], [floor(0, 480), floor(560, 2000)]), /no floor under all of it/);
+  assert.match(f([prop('rug', 1980)], ok), /no floor under all of it/);
+  assert.match(f([prop('cup', 500)], [...ok, { id: 7, x: 480, y: 850, width: 60, height: 30, type: 'solid' } as Platform]), /inside another piece/);
+  assert.match(f([prop('cup', 500), prop('pot', 530, 98)], ok), /inside the pot/);
+  assert.match(f([prop('cup', 500)], ok, [{ x: 530, y: 900, petalId: 1 }]), /stump/);
+  assert.match(f([prop('cup', 500)], ok, [], [{ x0: 300, x1: 900, y: 900, home: 1 }]), /trolley/);
+  // (and through the maker: a prop over the step's edge throws)
+  const L = propsToyLayout('normal');
+  const bad = structuredClone(L);
+  bad.beats[0].props!.push({ kind: 'pot', x: R.step - 10, floor: R.low });
+  assert.throws(() => layDirect(threadFixtureLevel(PROPS_TOY), bad, 'normal'), /props: .*(no floor|inside)/);
+});
+
+test('planted: a cup laid as a lone block its own height (not to the bed): he walks straight through it (RED)', () => {
+  const sim = toy('normal');
+  const p = w5Of(sim).props![1];
+  const q = plats(sim).find((r) => r.art === 'kit' && Math.abs(r.x + r.width / 2 - p.x) < 1)!;
+  q.height = HOP_PROP.cup.h;
+  const past = walkInto(sim, 1);
+  assert.ok(past > HOP_PROP.cup.w / 2, `planted: he walked ${past.toFixed(0)} px into the cup`);
+  setDifficulty('normal');
+});
+
+for (const bot of Object.keys(CAST_BOTS)) {
+  for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) {
+    test(`${bot} ${s}: hops every prop to the shrine, unrescued, never sat (seeds 1 and 2)`, () => {
+      setDifficulty(s);
+      register();
+      try {
+        withFixtureConfig(threadFixtureLevel(PROPS_TOY), () => {
+          for (const seed of [1, 2]) {
+            let sits = 0, was = false;
+            firstTimer(PROPS_TOY, seed, CAST_BOTS[bot][s]!, { cap: 900, dotSetting: true, onFrame: (sim: RealPlay) => {
+              const h = held(sim);
+              if (h && !was) sits++;
+              was = h;
+            } });
+            const r = castRun(bot, s, PROPS_TOY, seed);
+            assert.ok(r.pass && r.end === 'shrine', `seed ${seed}: ${r.end}, rescues ${r.rescues}`);
+            assert.equal(sits, 0, `seed ${seed}: never sat`);
+          }
+        });
+      } finally {
+        delete DIRECT_LEVELS[PROPS_TOY];
+        setDifficulty('normal');
+      }
+    });
+  }
+}
