@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -54,7 +54,7 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - Accepted for 0.10.17: 4-7 edbc43824 + FALLFRAME 903a777ac, 47FIX 4dc420844, PERF47 b9b8e3103, WAITHELP ef5b7fc68, W4MID 2ea813937,
   SOILSEAM 7bc5507ad (t-eng-soilseam ef891f607; base t-eng-perf47 57155b440).
 - Accepted for 4-9's release: SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0, ZOOMFLUSH 147af56ec. Then DIRECT-49B.
-- W5-SCOUT (briefs-1220/w5-scout.txt; t-w5-scout): step 1 of Matt's 8:10 PM way. Budget 50 min, hard stop 1 h 10.
+- W5-SCOUT session_01FhBbYNvXCSPSUGvm8kMDMg STARTED 8:12 PM (briefs-1220/w5-scout.txt; t-w5-scout): step 1 of Matt's 8:10 PM way. Budget 50 min, hard stop 1 h 10.
 
 ## Next, in order (Sun 12-20, from 7 PM)
 1. Matt said PUSH 8:10 PM: REL-48 opens the PR (not a draft); after his merge: the deploy, the APK on Releases, the site.
@@ -164,3 +164,4 @@ CARRIED: 8-9 Normal unbeaten by every bot tier (0/40, base; MIDPLAY 12-20); chil
 - 7:55 PM: MIDPLAY 8-9 (REPORTED): INHERITED, every Normal tier PASS 0/40 on base and head alike (today's 8-9, an older-world stage; noted for World 8's rebuild). Moved: adult Easy +3 jaguar hits (pass 7/40, lives, median unchanged), tracing; four Normal tiers slightly better. Queue resumed at 1-1.
 - 8:02 PM: MIDPLAY 8-9 adult Easy traced (69a59939c, REPORTED): one run (seed 4, fails on both at a sealed door) 3 -> 6 hits; the danger watch alone returns base: covered by the 7:52 ruling A.
 - 8:11 PM: MATT 8:10 PM: "So let's do the push right now." REL-48 told to open the PR (release-0.10.16 2388292ea -> main, not a draft). And World 5's way (verbatim in Matt's rulings): 3 games a level with why, he picks, 3 pitch agents, the lead pitches, he picks the main one, the lead adds the best of the other two. W5-SCOUT brief written.
+- 8:12 PM: W5-SCOUT STARTED 8:12 PM (session_01FhBbYNvXCSPSUGvm8kMDMg, designer, high). The three 12-19 raters archived (R2 $8.87 now; R1 $12.20 and R3 $8.78 were already archived).
