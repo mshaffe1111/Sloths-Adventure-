@@ -1,0 +1,2 @@
+runs 40 40
+seed 5: pass True->True time 330.5->442.8 lives 4->8 hits 1->0 hitBy {'pit': 4, 'foe:ocelot': 1}->{'pit': 8} fields ['goal', 'hitBy', 'hits', 'lives', 'time']

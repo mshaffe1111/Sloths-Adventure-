@@ -1,0 +1,13 @@
+HEARTFALL t 71.6 mid 6699 (misread 6721) from 6327 at - -> zone 6357..6829; gaps near 6357..6829; mid-to-gap -130 past x1
+HEARTFALL t 137.4 mid 12379 (misread 12401) from 12379 at - -> NONE; gaps near 
+HEARTFALL t 206.5 mid 17984 (misread 18006) from 17819 at - -> NONE; gaps near 18170..18644
+HEARTFALL t 215.7 mid 17993 (misread 18015) from 17799 at - -> NONE; gaps near 18170..18644; mid-to-gap -177 before x0
+HEARTFALL t 241.9 mid 19751 (misread 19773) from 19587 at - -> NONE; gaps near 18886..19372, 19965..20514
+HEARTFALL t 250.0 mid 17984 (misread 18006) from 17814 at - -> NONE; gaps near 18170..18644
+HEARTFALL t 257.6 mid 17993 (misread 18015) from 17803 at - -> NONE; gaps near 18170..18644; mid-to-gap -177 before x0
+HEARTFALL t 284.4 mid 19899 (misread 19921) from 19587 at - -> zone 19965..20514; gaps near 19965..20514; mid-to-gap -66 before x0
+HEARTFALL t 288.5 mid 19744 (misread 19766) from 19587 at - -> NONE; gaps near 18886..19372, 19965..20514
+HEARTFALL t 377.3 mid 24828 (misread 24850) from 24660 at - -> NONE; gaps near 25014..25490
+HEARTFALL t 418.3 mid 27012 (misread 27034) from 26668 at - -> zone 26698..27230; gaps near 26698..27230; mid-to-gap -218 past x1
+{"bot":"child","setting":"normal","stage":"8-2","seed":5,"end":"shrine","pass":true,"time":442.8,"goal":{"got":102,"need":62},"rescues":0,"turnBacks":0,"hits":0,"lives":8,"hitBy":{"pit":8},"cast":null,"stuck":[],"dark":{"crossed":5,"climbed":0,"unlit":["dark: went over the rim at x 1959, y 580 (right end of 1779-1959) at 16.37 s with its landing dark (needs 1 s)"],"gaveUp":[],"edgeTurns":[],"loop":1}}
+EXIT 0 (71d05dbba + a log line in heartFall, scratch)

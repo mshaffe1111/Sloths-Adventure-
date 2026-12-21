@@ -1,0 +1,13 @@
+castBots 1-5, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 39/40; under the floor 0; time median 141.2 s (min 134.2); hits 4 lives 5 (pit 4, other 1, foe:snake 4); cleared stomp 21, punch 35, kick 1; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 125
+        fail 1: shrine rescued x1  (seeds 16)
+        rescued at: x 21588 (the same death 3 times) 1
+kid    easy   PASS 40/40; under the floor 0; time median 136 s (min 131.7); hits 1 lives 0 (foe:snake 1); cleared punch 27, stomp 22; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 93
+adult  normal PASS 40/40; under the floor 0; time median 137.1 s (min 130); hits 1 lives 0 (foe:snake 1); cleared punch 46, stomp 25; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 111
+adult  easy   PASS 40/40; under the floor 0; time median 133.2 s (min 129.3); hits 0 lives 0 (none); cleared punch 28, stomp 18, trap 1; told of traps 0/40; first trap sprung 0/40; traps sprung 1/80; turned back 0; left 95
+child  normal PASS 40/40; under the floor 0; time median 393.4 s (min 364.1); hits 26 lives 35 (pit 35, foe:snake 26); cleared stomp 26, punch 51; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 105
+child  easy   PASS 40/40; under the floor 0; time median 267 s (min 233); hits 8 lives 0 (foe:snake 8); cleared punch 36, kick 2, stomp 5, trap 1; told of traps 0/40; first trap sprung 0/40; traps sprung 1/80; turned back 0; left 98
+middle normal PASS 40/40; under the floor 0; time median 196.3 s (min 183.6); hits 2 lives 18 (foe:snake 2, pit 18); cleared stomp 26, punch 60; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 96
+middle easy   PASS 40/40; under the floor 0; time median 176.7 s (min 167.1); hits 2 lives 0 (foe:snake 2); cleared punch 38, stomp 14; told of traps 0/40; first trap sprung 0/40; traps sprung 0/80; turned back 0; left 90
+expert normal PASS 40/40; under the floor 0; time median 167.1 s (min 155.6); hits 1 lives 9 (pit 9, foe:snake 1); cleared stomp 20, punch 50; told of traps 0/40; first trap sprung 0/40; traps sprung 1/80; turned back 0; left 112
+EXIT 0 (288 s, tree 2b2428a60)
