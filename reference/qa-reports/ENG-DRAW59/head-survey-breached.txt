@@ -1,0 +1,1 @@
+draw check: 5-2, 5-4, 5-5, 5-7, 5-10, 6-10, 9-8, 9-10, 10-10 at q0, upright and sideways, 4 spots each
