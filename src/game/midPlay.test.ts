@@ -5,7 +5,8 @@
  *   the heart-fall gap (heartFall: which gap he fell at, 160 px either side of it),
  *   the tip band (a rolled stage's tip waits for his feet inside its section's band: gen2/pipeline.ts tipBand is built from floor tops,
  *   and the level check's tipReach walks his feet as y, so the engine now agrees with the check),
- *   Dot's "behind him" (dotBehind.ts thingBehind: his body's back edge past the thing) and her danger watch (dotGuideWatch.ts inDanger).
+ *   Dot's "behind him" (dotBehind.ts thingBehind: his body's back edge past the thing).
+ * Not her danger watch (dotGuideWatch.ts inDanger): the lead's ruling B (12-21) keeps it 22 px right of his middle on purpose (last case).
  * Every case is just inside / just outside a reach on the real engine, both sides of him: RED on a base that reads him 22 (48) px off,
  * by behaviour (no new export, so this file loads there).
  */
@@ -90,8 +91,18 @@ test("Dot's 'behind him' is judged from his body's back edge (his middle less / 
   assert.equal(thingBehind(x, v(x + BEHIND_PX + 21, 'right')), false, 'going right, his left edge 1 px short');
 });
 
-test("Dot's danger watch measures an animal from his MIDDLE: DANGER.foeDx either side of px", () => {
-  const view = (dx: number) => ({ px: 1000, py: 500, pw: 44, ph: 48, hurt: false, grounded: true, climbing: false, swinging: false, hanging: false, gliding: false, vy: 0, hazards: [], enemies: [{ x: 1000 + dx, y: 500, defeated: false }] }) as unknown as GuideView;
-  assert.equal(inDanger(view(-(DANGER.foeDx - 10))), true, 'an animal 180 px behind his middle is at hand (px + pw / 2 read 202)');
-  assert.equal(inDanger(view(DANGER.foeDx + 10)), false, 'an animal 200 px ahead of his middle is not (px + pw / 2 read 178)');
+test("Dot's danger watch measures from 22 px RIGHT of his middle (px + pw / 2), DELIBERATELY: the lead's ruling B, 12-21", () => {
+  // ENG-MIDPLAY moved this one reader onto his middle and it moved the bots' runs (5-9, 6-5: pass to fail). Ruling B put it back on
+  // purpose until its reach is designed (dotGuideWatch.ts dangerFrom). This case fails if it is "fixed" to his middle: change the
+  // ruling, then this test, never the other way round.
+  const view = (dx: number, hazard = false) => ({ px: 1000, py: 500, pw: 44, ph: 48, hurt: false, grounded: true, climbing: false, swinging: false, hanging: false, gliding: false, vy: 0, hazards: hazard ? [{ x: 1000 + dx, y: 500 - 24 }] : [], enemies: hazard ? [] : [{ x: 1000 + dx, y: 500, defeated: false }] }) as unknown as GuideView;
+  const lean = 22;
+  assert.equal(inDanger(view(-(DANGER.foeDx - 10))), false, 'an animal 180 px behind (left of) his middle is 202 px from the watch: not at hand');
+  assert.equal(inDanger(view(DANGER.foeDx + 10)), true, 'an animal 200 px right of his middle is 178 px from the watch: at hand');
+  assert.equal(inDanger(view(lean + DANGER.foeDx - 1)), true, 'just inside on the right');
+  assert.equal(inDanger(view(lean + DANGER.foeDx + 1)), false, 'just outside on the right');
+  assert.equal(inDanger(view(lean - DANGER.foeDx + 1)), true, 'just inside on the left');
+  assert.equal(inDanger(view(lean - DANGER.foeDx - 1)), false, 'just outside on the left');
+  assert.equal(inDanger(view(-(DANGER.hazard - 15), true)), false, 'a hazard 225 px left of his middle is 247 px from the watch: not at hand');
+  assert.equal(inDanger(view(DANGER.hazard + 15, true)), true, 'a hazard 255 px right of his middle is 233 px from the watch: at hand');
 });
