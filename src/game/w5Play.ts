@@ -550,8 +550,9 @@ export class W5Play {
       // (the sparkle: the painted spark, twinkling on the stump's top edge; brighter as he fills it)
       const k = Math.min(1, this.stumpSt[i].level);
       const f = Math.floor(t * 10 + i * 3) % 6;
-      const a = 0.65 + 0.35 * Math.abs(Math.sin(t * 3.1 + i)) ;
-      drawFx(ctx, `spark${f}`, s.x + STUMP.w * 0.18, s.y - STUMP.h * 0.92, 30 + 16 * k, { alpha: Math.min(1, a + 0.3 * k) });
+      const a = 0.65 + 0.35 * Math.abs(Math.sin(t * 3.1 + i));
+      // (42 world px at the least: it reads on bare bark at phone size, upright and sideways, ENG-W5A stills)
+      drawFx(ctx, `spark${f}`, s.x + STUMP.w * 0.18, s.y - STUMP.h * 0.92, 42 + 16 * k, { alpha: Math.min(1, a + 0.3 * k) });
       return;
     }
     const u = (this.clock - out) / STUMP.pop;
