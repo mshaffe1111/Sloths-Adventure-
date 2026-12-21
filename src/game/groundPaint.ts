@@ -318,7 +318,10 @@ export function shadeLip(ctx: C, w: number, x0: number, x1: number, y: number, v
   const rows = lipShadeRows(w, y), g = GROUND_FRAMES[w];
   if (!rows || x1 <= x0) return true;
   const [a, m, e] = rows, r = (LIP_W * g.lip.h) / g.lip.w / g.lip.h;
-  const n = Math.max(2, Math.ceil((e - a) / (LIP_SHADE_ROWS * r))), step = (e - a) / n;
+  // (a strip never thinner than one device pixel, from the context's own transform: thinner, its clip's edges lost part of the darkening,
+  //  the band 0.07 short of the soil at a 1x zoom, ENG-SOILSEAM's toy)
+  const tm = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null, py = tm ? Math.hypot(tm.c, tm.d) : 0;
+  const n = Math.max(2, Math.ceil((e - a) / Math.max(LIP_SHADE_ROWS * r, py > 0 ? 1 / py : 0))), step = (e - a) / n;
   for (let i = 0; i < n; i++) {
     // (whole for the 3 rows before the fade starts: the band's last whole rows take the soil's whole darkening)
     const ya = a + i * step, mid = ya + step / 2, m0 = m - 3 * r;
