@@ -1,0 +1,63 @@
+W5-PITCH-1, -2, -3: PITCH ALL NINE WORLD 5 LEVELS FROM MATT'S PICKED GAMES. Design only, no code. Role designer, Opus 5.5 high.
+Three of you run at once, each alone. Your number is in your start message. You do not read the other two's work.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`,
+run in the same step, pasted. Every hash pasted from git. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it
+after every level you finish. Push within your first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci].
+
+WHY (Matt, 12-20 8:10 PM, his words): "I want to know 3 games that is potentially for each level. Why we're picking those. I will then
+tell you which ones I like. We will then have 3 individual agents do pitches based upon the part of the story. You will then pitch those
+3 to me, and then based upon the main one I pick, you can then pick out any of the best elements of the remaining 2 to add in."
+Steps 1 and 2 are done: a scout gave three games a level and Matt picked ONE game for each level (8:39-8:45 PM). You are step 3.
+
+MATT'S PICKS (one game a level; the kind of fit the scout gave it in brackets):
+  5-1 Pac-Land (how it moves)          5-2 Cuphead (its mood)              5-3 Castle of Illusion (its mood)
+  5-4 Mega Man 2 (its challenge)       5-5 Shovel Knight (its challenge)   5-6 Mega Man 3 (how it moves)
+  5-7 Sea of Stars (how it moves)      5-8 Guacamelee! (its challenge)     5-9 Super Meat Boy (its challenge)
+The scout's reasons for each are in w5-scout.md (READ 2). They are a starting point, not a ruling: you may take the game's best thing
+another way if it fits the level's moment better. Say so when you do. The games Matt did NOT pick are not used.
+
+YOUR LENS (every pitcher pitches whole levels; the lens is what you lean on, so the three pitches differ):
+  PITCH 1, THE GAME: the truest carrying of that game's best thing into a rainforest sloth level. What a player of that game would
+    recognise and smile at, never a recreation (no names, characters, art, music or levels of it).
+  PITCH 2, THE STORY: Pokey, Dot and Meeca's carvings; what happens in this part of World 5 and how the level makes you feel it. Where the
+    story beats and lines sit, what Dot does with her pouch, how the level ends into the next.
+  PITCH 3, THE PLAYER: a child with one thumb on a phone, upright and sideways. How each thing is taught safely, used, turned, then asked
+    for in full; the ramp across the nine; what is fair; what makes them want to play the next one.
+
+THE GAME: a phone-first side-scrolling platformer (touch only; every stage works upright and sideways; 30 frames a second). Pokey, a slow,
+patient three-toed sloth, crosses the rainforest to bring back his friend Meeca, taken by the General's soldiers. Dot, a small bird, is
+his friend and helper. Pokey's moves by World 5: walk, jump, climb (vines, and nets any way), hang and creep under things, stand still
+(his signature), the leaf glide, and riding rising air. No shooting, no power-ups that change his jump, Pokey never eats the cakes.
+WORLD 5's OWN PROBLEM: the sanctuary wants him to stop, and standing still is his best move. "Keep moving, but not hurry" must feel good,
+never like a timer. Beautiful, not grim: the threat is politeness (a set table, soft chairs, a warm pot, silk), never gore.
+
+READ (from `git fetch origin ccr-30301e37-pzupmq`, then `git show FETCH_HEAD:<path>`; then a SEPARATE `git fetch origin t-w5-scout`):
+1. reference/RULES.md (one page).
+2. reference/design/v2/w5-scout.md from t-w5-scout (FETCH_HEAD of that second fetch): each level's moment, the world rule the scout
+   proposed (sitting on soft things is the trap, bark is safe: a proposal, not decided), and the picked games' reasons.
+3. reference/plans/PLATFORMER-100-MATT.md: the nine picked games' entries.
+4. reference/STORY-REWRITE.md, "World 5: Orchid Sanctuary" whole, the end of World 4 and the start of "World 6: Deep Mangrove".
+   A line you quote comes from the code (src/game/story*.ts, src/game/meeca*.ts), never from that page; say where it is from.
+5. reference/STAGE-RULES.md: at least 2 minutes a stage; a mechanic's first appearance is taught; Dot explains any locked exit;
+   straight up or down on a vine always climbs; a required crumbling platform is whole again on respawn; Easy softens, never removes.
+6. src/game/meecaStage.ts, its head comment only (5-M opens World 5: Meeca's night, she carves rules on trees for Pokey).
+Do NOT read the old World 5 rater work (t-w5-rater-*), reference/design/v2/w5-mix.md, w5-choice, or today's built World 5 stages
+(src/game/gen2/worlds/w5*.ts, src/game/w5*.ts): this is fresh. You MAY grep the rest of src/game to see whether a piece exists.
+
+PER LEVEL (5-1 to 5-9; 5-M, the hidden stage and the Queen, 5-10, are not yours), in plain words Matt reads on his phone:
+- THE ONE WHERE: one sentence a child could say about it.
+- FROM THE GAME: its best thing, and the one way this level carries it.
+- THE LEVEL, beat by beat (6 to 10 beats, in order): what Pokey does, what you see, where Dot speaks. The first of anything is safe.
+- THE STORY: where it sits, what Pokey feels, what Dot does. Any new line you propose is at most 12 words, marked PROPOSED (the lead
+  writes the final words).
+- KEEP MOVING, NOT HURRY: how it plays in this level.
+- PIECES: each one "HAVE (file)" only if you found it in code, else "NEW: what it is in one line". Fewer new pieces is better; a new
+  piece is built once and reused, so say which other levels reuse it.
+- EASY vs NORMAL in one line. About how long it takes (at least 2 minutes).
+AT THE END: the new pieces across all nine as one list (each with the levels that use it), the ramp in one line a level, and the one
+level you are proudest of and why (one line).
+
+OUTPUT: reference/design/v2/w5-pitch-<N>.md on branch t-w5-pitch-<N> (from the lead's FETCH_HEAD). Then ONE message to the lead: the
+branch head (full hash), the `git ls-remote origin refs/heads/t-w5-pitch-<N>` line, and "pitch <N> done".
+CLOCK: budget 40 minutes from your start message, hard stop 1 h. Commits end with the two trailer lines your session's system reminder
+gives (your OWN session id); no model names elsewhere.

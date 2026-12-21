@@ -1,0 +1,64 @@
+REL-45: THE RELEASE FOR 4-5 "TOGETHER" + 4-6 "MID-DIVE", version 0.10.15. Release work, Opus 5.5 xhigh. You make the candidate head
+and run the full set once on it. You open no PR: the lead does, only on Matt's word.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'` and every hash
+from git's output; never type either by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/release.md,
+reference/methods/release.md ("Before the PR"), reference/methods/gates.md, reference/STAGE-RULES.md, and this brief.
+`git fetch --unshallow origin` if shallow. Your model is the last release: REL-44's brief (reference/handoffs/briefs-1215/rel-44.txt)
+and its REPORT.md, FREEZE.md and PR-BODY.md (reference/qa-reports/REL-44/ on main). Read its traps and slips first (a worktree borrowed
+mid-run; a full suite not run after a level-data merge; a lock log naming the wrong head). Then DIRECT-45's and DIRECT-46's REPORT.md on
+origin/t-direct-45 and origin/t-direct-46.
+
+FACTS (CHECKED by the lead, Sat 12-19):
+- main is a2f042a6d = PR #91 (0.10.14, 4-3 + 4-4), merged by Matt 11:08 AM as a MERGE commit; package.json says 0.10.14. 4-2's row
+  already carries `thing: 'chimes'` (level42.ts:357).
+- What goes in (each accepted by the lead; detail in reference/archive/status/2026-12-17.md):
+  4-5: t-direct-45, code head 244bafe7b (tip 18b6c09d6; holds ENG-45A e989a850b and e89490b44, zones #14).
+  4-6: t-direct-46, code head 5dfb549d3 (tip 5ca62541b = its lessons-ON trace). It does NOT hold ENG-46E or ENG-46F.
+  ENG-46E 9961c5989 (4-6's time model: the wait at each cycling ride; t-eng-46e). ENG-46F 8a1d89684 (the dive camera: host.focus
+  upright, host.frame sideways, airRide for EVERY rising-air stage incl. live 4-2, the wake's 4 px fade; t-eng-46f).
+  ENG-QUEUE3 217e7ea6a and ENG-QUEUE4 fa3eec972 (Dot's queue: a first-time line with a known place is never dropped by time while its
+  thing is ahead; a level's laid line takes the place of a waiting kit line for the same thing; the goal line goes next once the shrine
+  is on screen. fa3eec972 holds 217e7ea6a). ENG-CHIME2 8b9ee920e (a chime rings for its lane's near edge as well as its pole).
+  ENG-FERN (starting now, t-eng-fern from main): the fern bridge's polish; the lead names its head when accepted. Leave room for it.
+- Merge trials onto main a2f042a6d (git merge-tree, the lead ran each): t-eng-queue4 0 conflicts, t-eng-chime2 0. t-direct-45 18 files
+  (CATALOG-MASTER.csv, inventory/cast.json, inventory/w4.json, climbTime.ts, direct/lay.ts, direct/registry.ts, engine.ts, journalMet.ts,
+  stagePlan.ts, stageTime.ts, storyNoTwice.test.ts, storyStage.ts, threadFixtureStage.ts, w4Play.ts, w4Runtime.test.ts, wayside.ts,
+  tools/inspect/firsttimer.ts, tools/inspect/route.ts). t-direct-46 14 files (CATALOG-MASTER.csv, cast.json, w4.json, climbTime.ts,
+  lay.ts, registry.ts, journalMet.ts, pieces/index.ts, realReach.ts, stageTime.ts, storyNoTwice.test.ts, storyStage.ts,
+  threadFixtureStage.ts, tools/inspect/eraRoll.ts). t-eng-46e and t-eng-46f share 4-6's base 6f4d441e9.
+- As REL-44 did: no level-branch history and no report pictures reach main: each line goes in as ONE commit whose only parent is the
+  head before it, naming the line's head and base (squash-aware merge-tree from the right merge base).
+- NEVER dispatch deploy.yml. candidate.yml runs the full set on every release-* push: push [skip ci] until the freeze; the freeze push
+  goes WITHOUT it (the one CI run). Branch release-0.10.15 is free (check). `git config rerere.enabled true` first.
+
+PHASE 1 NOW: the union. From main a2f042a6d on release-0.10.15: M1 = ENG-QUEUE4 fa3eec972, M2 = ENG-CHIME2 8b9ee920e, M3 = 4-6's
+engine: ENG-46E 9961c5989 + ENG-46F 8a1d89684, M4 = 4-5's line 244bafe7b, M5 = 4-6's line 5dfb549d3. Resolve each conflict by reading
+both sides: both sides' tests kept, none weakened; every level registered. After each: tsc, registrycheck; after M4 and M5 the tests
+that name the stage or walk World 4, in a fresh process. PUSH the union [skip ci] as soon as it compiles: two engine lanes and two
+piece lanes base on it next. SEND the lead: the union head, every conflict and how you resolved it (one line each).
+PHASE 2: the checks on the union, before the freeze:
+- LOCK vs main's own record (build it at a2f042a6d first): 4-5 and 4-6 move (new). Send the lead EVERY other moved stage with its cause.
+- 4-6 on ENG-46E + 46F (DIRECT-46's numbers were without them): castBots 4-6 seeds 1-40 both settings; diveBots; 4-6's lessons-ON
+  page trace with the queue spy (DIRECT-46's on 5ca62541b: the gust line x11419, the chime line DROPPED, way.4-6 waits x10261 shows
+  x15568): say what the queue now does with each. 4-5's caught pair once each, Pokey first, both settings (DIRECT-45's run4 bar).
+- ENG-46F's airRide on the union: 4-2's first updraft before/after both shapes (his head never under the HUD), World 9's rising air.
+- ENG-CHIME2's added bar: count the chimes ringing at once on 4-2 (its high lanes now ring along their length): say the most at once.
+- WORDS (the lead's): 4-3's own Stage Cleared clue replaces 'Behind the Falls' (src/components/stageClue.ts:52):
+  '4-3': C('Stopped at Every Fern', 'Boot scuffs hurry straight past the ferns. Her small prints stop beside each one.'),
+  and SEND the lead 4-5's and 4-6's clue lines on the union with each level's panel words (the stories changed since those clues were
+  written); the lead rules them before the freeze.
+- VERSION 0.10.15 and a What's New entry (Pokey's "I", short): one line per level, at most two for things a player feels, each checked
+  against the code (file:line). SEND the lead the whole entry and WAIT.
+- FREEZE (push without [skip ci]) once ENG-FERN is in or the lead says go without it. THE FULL SET on the frozen head, every check by
+  name, as REL-44's table, the suite diffed name by name against REL-44's; castBots 4-5 and 4-6 seeds 1-40 both settings (0 rescues,
+  0 strands, none under 2:00); re-prove live 4-1..4-4 seeds 1-12 both beside main's own run; drawcheck ALONE; clipcheck, chunkcheck,
+  build:store, PLAY-STORE-RULES.md 6. The test page: build.py "0.10.15 candidate: 4-5 + 4-6", smoke.mjs; page plays of 4-5 and 4-6,
+  both shapes, fresh saves, to the shrine, 0 rescues, 0 page and 0 console errors, a still every 0.3 s judged. Do NOT publish it.
+- A red: fix it at its root if small and yours; otherwise stop and tell the lead with the log. Never loosen, skip, todo or re-pin.
+- PR-BODY: reference/qa-reports/REL-45/PR-BODY.md in REL-44's shape.
+CHECKPOINTS: the union pushed (target 1 h from start); each phase-2 item; What's New; freeze (head + run id); the full set.
+BUDGET: union 1 h; phase 2 to freeze 2 h 30; full set 1 h 30; hard stop 5 h 30 from start. Each check run gets its own worktree; never
+borrow one a run is using; stop only programs you started. NOT YOURS: any level's layout or words (tell the lead), any engine fix beyond
+a small red at its root.

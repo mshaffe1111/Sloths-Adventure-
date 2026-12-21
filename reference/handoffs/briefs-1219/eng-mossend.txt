@@ -1,0 +1,25 @@
+ENG-MOSSEND: A MOSS RUN THAT ENDS ON A SLOPE STRANDS HIM. Engine work, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'` and every hash from git's output; never type either.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. Then on
+origin/t-eng-47b: reference/qa-reports/ENG-47A/REPORT.md (the moss slide: mossSlide.ts, mossFaults, the valley set-back, the hand-off
+at a ground end) and only the code the fix needs.
+BASE: origin/t-eng-47b at 99e3ca85d (4-7's pieces, frozen). BRANCH t-eng-mossend (new). Every push [skip ci].
+
+THE FAULT (found by DIRECT-47 12-19 2:44 PM, real engine, RealPlay '4-7' with its draft run, nothing pressed after the slide): a moss
+run whose GROUND END is reached on a slope (not a level stretch) leaves him frozen at the end. Run pts (10000,2560) -> (10600,2780) ->
+(11000,2900), r 400, ends ['ground','ground'], a floor 11000-11500 at y 2900. He arrives at x 11000 y 2900 with mossRide.v 63, vx 56
+and stays there: t 30 s .. 400 s the same x/y/v; no set-back, no hand-off to the floor; Right held changes nothing. mossFaults
+accepts the run. Every toy ends its ground end on a level stretch, and those hand off fine.
+
+THE JOB: (1) reproduce it in a test (red on the base), the smallest run that shows it; (2) fix it in the engine so a ground end hands
+him to the floor whatever the slope it is reached on, his speed carried as on a level end (and a ground end with no floor at its
+height is what mossFaults refuses, if it does not already); (3) a plant (the fix taken out) red; (4) find any other way a ground end
+can freeze him (a ground end reached at a crawl, reached going LEFT, the run's FIRST end) and test each the same way; one line each in
+the REPORT, fixed or proven fine. Never shape a toy or a level around it.
+BAR: the new test red base, green head, plant red; every moss test file (mossSlide, mossCam, mossEdge, mossPipe, mossRoads, mossRocks,
+mossSpray, slideBots.test, mossArt) each its own process; slideBots seeds 1-12 both settings: 540/540 as the base; realReach on the 4-7
+toys; `npx tsx tools/engine/lockall.ts --layouts 16 --check` (no stage may move: the toys and every shipped stage end level); tsc.
+Push, then send the lead the head and every counts line. DIRECT-47 merges your head when the lead names it.
+CHECKPOINTS: the red test and its cause (file:line); the fix with the bar. BUDGET 1 h, hard stop 1 h 45 from start.
+Each check run gets its own worktree; stop only programs you started. NOT YOURS: 4-7's level (DIRECT-47), the spray's draw (ENG-47B).

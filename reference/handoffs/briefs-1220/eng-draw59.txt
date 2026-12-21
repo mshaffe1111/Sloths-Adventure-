@@ -1,0 +1,43 @@
+ENG-DRAW59: 5-1 AND 9-1 DRAW TOO MUCH EACH FRAME; THE DRAW CHECK NEVER PLAYS WORLDS 5, 6, 9, 10. Role engine, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message).
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. Push within your first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci].
+Stop every program you start.
+
+WHY (the lead CHECKED it 12-19 on main a2f042a6d, what players have): drawcheck with its scenarios set to 5-1 and 9-1 breaches.
+- 5-1: gradients made every frame, 4.11 upright (x 19,732) and 3.00 sideways (x 37,999); limit 2. w5Look.ts makes them per frame
+  (drawShrineArt ~:1440/:1454, drawPennant ~:1500, w5LightFor ~:1561/:1565/:1573), against PERFORMANCE-RULES §2.3.
+- 9-1 sideways: fillStrokeCalls 1,819.6 > 1,800 at x 10,323. flora.ts ~:696 fernFrond 839 fills a frame; envPlants.ts ~:661 ohia 289
+  strokes.
+- Neither is in the gate's list: limits.json's scenarios stop at 1-x, 2-x, 3-x, 4-1, 7-3, 8-4. So worlds 5, 6, 9 and 10 are never judged.
+
+BASE: t-eng-w4mid at its tip 2b2428a60 (code 2ea813937). BRANCH t-eng-draw59. Drawing code only (w5Look.ts, flora.ts, envPlants.ts or
+the shared piece they draw through) and tools/perf/limits.json's scenario list. General code, no stage id in drawing code. The LIMITS
+in limits.json do not move (a check is fixed, never loosened). No level data moves.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: reference/PERFORMANCE-RULES.md (§1, §2.3, §2.12, §2.13, §8.1), reference/methods/gates.md (the draw check), the top comment of
+tools/perf/drawcheck.mjs.
+
+THE JOB:
+1. Re-measure first on your base (they may have moved since 12-19): `DRAWCHECK_SCENARIOS=5-1,9-1 node tools/perf/drawcheck.mjs` with
+   DRAWCHECK_VERBOSE=1. Push the log.
+2. 5-1: make each gradient once (at load, or once per size, kept), not per frame; the same look.
+3. 9-1: bake the fern fronds and the ohia (once per kind/size at load into an ImageBitmap, §2.12), then one drawImage each; the same look.
+4. Add ONE stage of each uncovered world (5, 6, 9, 10) to limits.json's scenario list: the one with the heaviest frame in that world
+   (measure every stage of those worlds once, verbose; say how you picked). If an added stage breaches on your head and the cause is
+   engine drawing, fix it the same way; if it is not, STOP and send me the stage, the number and the call sites.
+
+THE BAR:
+(a) drawcheck FULL (the gate's whole list, with your four added) PASS on head, timed alone; and 5-1, 9-1 alone, both shapes.
+(b) THE SAME LOOK: stills base vs head at each breach spot above and at each added stage's worst spot, upright and sideways, 2x, plus a
+    pixel-diff number per pair. Any visible change is named. A difference you can't explain stops the job.
+(c) memory: what the baked copies add on 5-1 and 9-1 (MB), against §2.13's ~300 MB per stage; first-second frame times stay under
+    §1's 120 ms (the bake is at load: say how long it takes).
+(d) tsc; every test file importing a file you change, one process each, `# fail 0`; drawcheck.test.mjs; the lock vs 2ea813937
+    `lock: 102/102 stages unchanged`; generalitycheck.
+CHECKPOINT to me after item 1's numbers, and again after items 2-3 with their stills. CLOCK: budget 2 h from your GO, hard stop 2 h 45.
+REPORT at reference/qa-reports/ENG-DRAW59/REPORT.md, its top the state and the exact next step. Commits end with the two trailer lines
+your session's system reminder gives (your OWN session id); no model names elsewhere.

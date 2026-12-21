@@ -1,0 +1,36 @@
+ENG-AIRFAST2: FINISH THE AIR TEST'S SPEED-UP. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message).
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint, at every poll, and before every run longer
+than 5 minutes. ENG-AIRFAST missed two rulings by not doing this. Push within your first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci].
+Stop every program you start.
+
+WHY: ENG-AIRFAST made the level check's air test cheaper with the same answers (code 92710970b on t-eng-airfast: lcdump 3264 builds, 0
+changed vs 1234a6a7a; lcdump --layouts 4 at 1.229x base, line 1.25x). It ran out of time with items owed. 4-9's release needs all of them.
+The shipped game runs this check while a stage loads, so its cost is phone load time.
+
+BASE: t-eng-airfast at its tip (code 92710970b; later commits are logs and the report). BRANCH t-eng-airfast2. Engine files: airPath.ts,
+levelCheck.ts, physics.ts and their tests, tools/engine/lcdump.ts. General code, no stage id. Rule 3.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: reference/qa-reports/ENG-AIRFAST/REPORT.md whole (its "exact next step" and OWED list), reference/handoffs/briefs-1220/eng-airfast.txt
+(the bar this finishes), src/game/airPath.ts, src/game/physics.ts (reachAt, fillFar), reference/PERFORMANCE-RULES.md.
+
+OWED, in order:
+1. physics.ts fillFar (the lead's 4:18 PM conditions): (a) a test that reachAt matches simulateReach HEIGHT FOR HEIGHT from 8192 px past
+   the deepest height lcdump asks (say what that is), for every flight kind reachAt serves; (b) the far table's memory stays bounded:
+   peak size on 3-1 and 4-9; (c) castBots 3-1 seeds 1-40 both settings identical to 1234a6a7a (the bots read reach too); (d) the REPORT
+   lists every reachAt caller and why none gets a different answer.
+2. The reachOf cache shared across validate calls (the lead's 4:07 PM condition): bounded (cleared when a stage load ends, or capped);
+   its peak entries and size on 4-9 and 4-5. A cache that only grows is a leak.
+3. PHONE LOAD: 1-1 Easy measured 1.26x (line 1.25x). Get every row of bar (c) within +25%, with ENG-AIRFAST's next exact cut (a
+   take-off's start row proves same-height landings without a flood) or another EXACT one: lcdump 3264 builds, 0 changed after it.
+   Re-run bar (b) and (c) on the final head, timed alone, interleaved, uptime before each.
+4. TESTS: every test file that imports levelCheck.ts or physics.ts, one process each, on the final head (ENG-AIRFAST ran 35 of 134;
+   run all of them again on the final head). stageSheets.test.ts's red (#794, W4_FALL_STAGES lacks 4-9): run it on base 6de38171b too;
+   if base is red, it's inherited, so name it.
+5. CI SHARD like for like: the SAME file list, base and head, alone, timed.
+Also: tsc; the lock vs 1234a6a7a (102/102 unchanged) and vs 6de38171b with --intended 9-3; generalitycheck.
+CHECKPOINT to me after item 1, and again after item 3's cut with its lcdump line. CLOCK: budget 1 h 30 from your GO, hard stop 2 h.
+REPORT at reference/qa-reports/ENG-AIRFAST2/REPORT.md, its top the state and the exact next step. Commits end with the two trailer lines
+your session's system reminder gives (your OWN session id); no model names elsewhere.

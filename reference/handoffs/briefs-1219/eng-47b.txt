@@ -1,0 +1,26 @@
+ENG-47B: 4-7 "OFF THE EDGE"'S PIECES, FINISHED WITH THEIR ART. Engine work, Opus 5.5 high. You take over ENG-47A's branch (its session
+is closed). The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'`
+and every hash from git's output; never type either by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/art/hf789/cut/README.md (sections 4-7) and sizes.json. Then on origin/t-eng-47a (a2dae1286): reference/qa-reports/ENG-47A/
+PLAN.md and REPORT.md (pieces 1-7 built: moss slide, two roads, speed camera, rocks on a slope, side-fall spray, the last lip, bots
+and realReach; the stand-ins and the art list are in REPORT "Polish check" and "The art list").
+STEP 1, THE BASE (first hour): t-eng-47a grew from 5008aae64, before 4-3..4-6 shipped. Make branch t-eng-47b from origin/t-eng-47a and
+merge release-0.10.15 at 60e9d8e5a (REL-45's union: main 0.10.14 + Dot's queue line + 4-5 + 4-6) as ONE merge commit, every conflict
+resolved by reading both sides, both sides' tests kept, none weakened. tsc; mossSlide/slideBots/realReach 4-7 toys and every test that
+names a 4-7 toy, fresh processes. REL-45 is still fixing reds on that union (climbTime, netCaughtRow, petals, levels 'nothing past the
+shrine'): a red you meet that is red on 60e9d8e5a too is inherited; name it, do not fix it. SEND the lead: the merge head, each conflict
+and its resolution (one line each). Merge release-0.10.15 again when the lead says.
+STEP 2, THE ART (painted on HF, the lead LOOKED at each; in reference/art/hf789/cut/47/ on the lead's branch, f0808be86): crust.webp,
+moss-top.webp, moss-dip.webp, moss-lip.webp, pk-slide.webp (4 cells: slide, slide-b, lean, flung), pk-surprised.webp. Into the art
+inventory (src/game/art/inventory, catalog_master.py as the other World 4 art went in), and the stand-ins replaced outright: the moss
+piece draws the painted crust/top/dip/lip along each run (sheared, as REPORT's art list says), Pokey drawn in the slide frames rotated
+to the slope, flung off a lip, surprised on his first slide. The rock body under the moss: try World 4's cliff rock or moss_stone
+first; if neither reads, say so with a still and the lead paints it. Nothing code-drawn stands in for a major look.
+BAR: stills, base (a2dae1286's stand-ins) vs head, both shapes (390x844 and 844x390 at device scale 2), Normal and Easy, on every 4-7
+toy: mid-slide, a rise, a rest pool, off a lip, the two roads, the rocks, the spray, the last lip. drawcheck on the toys (limits held),
+the frame-gap pass with no stills (pageSlideBot STILLS=0, gaps over 50 ms named, as 2256ae61a did) plus the same on 4-1 and 4-3 as the
+control; slideBots and realReach unchanged or better; lockall --layouts 16 --check on the head (first line names the head; 4-7 toys only
+may move); tsc. Push the stills; the lead LOOKS before accepting. Then 4-7's pieces are READY and its level starts.
+CHECKPOINTS: step 1's merge; the art in with first stills; the full bar. BUDGET 3 h; hard stop 3 h 45 from start. Each check run gets
+its own worktree; stop only programs you started. NOT YOURS: Dot's queue (ENG-DOTQ), any shipped level's layout or words.

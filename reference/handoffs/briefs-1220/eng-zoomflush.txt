@@ -1,0 +1,40 @@
+ENG-ZOOMFLUSH: ONE FRAME OF 96-134 MS WHEN THE CAMERA ZOOMS BACK IN ON 4-9. Role engine, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the
+same step right before you write it, pasted, never typed. Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE
+(ReadNotifications) after every checkpoint, at every poll, and before every run longer than 5 minutes. PUSH every piece of evidence you
+quote before you quote it, and push within your first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci]. Stop every program you start
+(a vite server per run leaks about 1 GB: kill it when the run ends).
+
+WHY: PERFORMANCE-RULES §1: no frame over 50 ms in normal play after the first second. On 4-9 at x 35200 (ring 6), after the look down,
+the camera eases back in and ONE frame takes 96-134 ms. That happens sideways (915x412) in a plain run, no profiler, at zoom ~0.61-0.66,
+on base 6de38171b and on 1234a6a7a alike. Upright it only shows under ?gpuprof=1 (121-131 ms at zoom 0.811). 4-9 does not ship until
+this is fixed.
+
+BASE: t-eng-spire3 at 590cd46b7 (its code is 1234a6a7a, which has the accepted rock band of its job 2(a); later commits are reports).
+BRANCH t-eng-zoomflush. Engine and draw code only, general (no stage id). Rule 3: never shape 4-9 around it.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: reference/qa-reports/ENG-SPIRE3/REPORT.md, its "Job 2 (b)" paragraph and its section "Brief seed: ENG-ZOOMFLUSH" whole (the
+bisect table, where the time lands, the drivers tools/bisect.mjs, heroprof.mjs, drawtrace.mjs and logs/job2b-hero-spike-trace.txt);
+reference/PERFORMANCE-RULES.md; reference/methods/gates.md's drawcheck part.
+
+WHAT IS KNOWN: the time lands in renderSpire's 'hero' segment, at drawStandard's ctx.restore() (heroSprite.ts), where the canvas flushes
+its queued drawing. Taking the WHOLE rock layer (drawSpire) away removes the spike; no single part of it does. It does not follow the rock
+canvas's size. No canvas call over 3 ms, no off-screen draw, no createImageBitmap.
+
+THE JOB: find what the flush is paying for, then remove that cost without changing the look. Start where SPIRE3 stopped: (1) a Chrome trace
+with raster categories (disabled-by-default-devtools.timeline, cc, skia) on that frame; (2) the same run with the spire drawn at quality 1;
+(3) the same zoom ease, in and out, on a stage with no spire. Say whether the fault is the spire's or any zoom change's. Then fix the cause.
+NOT allowed: a lower limit, a skipped frame, a quality drop that changes the look, an on/off switch, a 4-9-only path.
+
+BAR, in order:
+(a) RED FIRST: the fault reproduced on 590cd46b7 before you change anything: 4-9 x 35200 look-down and back, sideways plain run, 3 reps,
+    each run's worst frame after the first second; upright under gpuprof, 3 reps.
+(b) GREEN: the same runs on your head: no frame over 50 ms after the first second, both shapes, 3 reps each. The same for the no-spire
+    stage of step (3), and for every other stage your fix's code path draws (name them).
+(c) THE LOOK: same-moment still pairs (base left, head right) at the widest zoom and mid-ease, both shapes, 2x. They read the same.
+(d) drawcheck FULL alone, plus 4-9 both shapes alone: PASS. Its uncut A/B equal to the base's.
+(e) The tests of every file you change, whole; tsc; the lock vs 590cd46b7 (102/102 unchanged: a draw fix moves no stage); generalitycheck.
+CHECKPOINT to me after the trace and your plan, before you build (send the numbers and what the trace shows). CLOCK: budget 2 h from your
+GO, hard stop 2 h 45. REPORT at reference/qa-reports/ENG-ZOOMFLUSH/REPORT.md, its top the state and the exact next step. Commits end
+with the two trailer lines your session's system reminder gives; no model names elsewhere.

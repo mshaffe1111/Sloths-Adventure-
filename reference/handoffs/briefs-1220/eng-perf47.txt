@@ -1,0 +1,37 @@
+ENG-PERF47: 4-7'S FIRST-SECOND STALL, AND 4-42'S DRAW MARGIN. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it,
+pasted. Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every run longer than 5
+minutes. PUSH every piece of evidence you quote before you quote it. EVERY COMMIT MESSAGE CARRIES [skip ci].
+
+WHY: 0.10.17 will carry 4-7 (DIRECT-47B, t-direct-47, code edbc43824) and ENG-FALLFRAME's faded bodies (t-eng-fallframe, code 903a777ac).
+Two performance faults stand in its way, both the engine's:
+1. 4-7's start: the page shows one gap of 450-567 ms in the first second (PB_GAPS, at x 203; 450 on 5d527c263, 567 on fef36899f, 550/517 on
+   c2e375047 upright/sideways; 4-6 reads about 100 on the same machine). PERFORMANCE-RULES §1: no frame over 50 ms, stage start and the
+   first second after a sheet loads excepted UP TO 120 ms. (DIRECT-47B REPORT, the "start gap" row.)
+2. drawcheck's 4-42: drawImageScreens 7.46 of its 7.5 limit upright (7.22 sideways), three runs the same, after FALLFRAME's ruling (A)
+   drew the faded bodies whole (ENG-FALLFRAME REPORT, top). Win the margin back in 4-42's own draws. The limit is never raised.
+
+BASE: a merge you make first: t-direct-47 at edbc43824, then `git merge --no-ff 903a777ac` (t-eng-fallframe's code head). If it does not
+merge clean, STOP and send me the conflict list. BRANCH t-eng-perf47. Engine files and their tests only; no level data, no stage id in
+engine code.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/PERFORMANCE-RULES.md §1. The two REPORTs named above (on their branches).
+
+JOB 1, 4-7'S START. Find what the first second does that 4-6's does not (a sheet decoded or a bake on the first frame, a cache warmed late,
+a whole-stage pass): trace it (gpuprof / the page's frame log), name the cause with the trace, then fix it in general code (warm it
+during the stage's load, spread it, or bake it smaller), so 4-7's largest first-second gap is at most 120 ms, both shapes, on the
+same machine and in the same minutes as a base run. Name every other stage whose start the fix changes, and show 4-6 and one more stage
+not worse.
+JOB 2, 4-42'S MARGIN. Find what 4-42 draws that it need not (overlap, a full-screen layer drawn twice, off-screen draws) and cut it, so
+drawImageScreens sits clearly under 7.5 upright (the lead's target: 7.2 or less) with no change to the look (stills, base beside head).
+
+BAR: (a) a toy for each fix, RED on your merged base and GREEN on your head, where a toy can hold it (say so where only a trace can).
+(b) 4-7's page start trace, 3 runs per shape, base beside head, largest first-second gap and its x. (c) drawcheck FULL gate with stills,
+PASS, and 4-42 three runs, both shapes. (d) Stills base beside head at 4-7's start and 4-42's spot, both shapes: the lead looks at every
+one. (e) Unchanged: the lock vs your merged base, castBots 4-7 every tier (as DIRECT-47B ran them) and 4-5 seeds 1-12 both settings,
+tsc, every test file you touched whole. (f) PERF_COST or the frame log for 4-7's first 5 s, base vs head. Frame numbers are a software
+renderer's; say so, and say how noisy the machine is.
+ORDER: job 1's cause (checkpoint to me with the trace before you fix), then the fix, then job 2, then the bar. CLOCK: budget 2 h from
+your GO, hard stop 2 h 45. REPORT at reference/qa-reports/ENG-PERF47/REPORT.md, its top the state and the exact next step. Commits end
+with the two trailer lines your session's system reminder gives; no model names elsewhere.

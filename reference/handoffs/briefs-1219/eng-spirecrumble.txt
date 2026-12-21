@@ -1,0 +1,35 @@
+ENG-SPIRECRUMBLE: THE SPIRE'S CRUMBLING LEDGES, THREE JOBS. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, pasted. Every hash is pasted from git's own
+output. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Every push carries [skip ci].
+
+BASE: t-direct-49 at 3a999da3b (DIRECT-49's merge 8af9b5b90 + its crumble proof: ENG-49B's spire pieces + the release union f58aa94ad + 4-9's level data e11592afc). BRANCH t-eng-spirecrumble.
+You touch ENGINE, PIECE AND KIT FILES ONLY: never src/game/direct/level49.ts or any level's data. DIRECT-49 (session_01FhBbYLcecMFWPogWy8K4da)
+is waiting on you: it merges your head when the lead names it.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your base:
+reference/qa-reports/ENG-49B/REPORT.md (the spire pieces; ringCatch), tools/engine/crumble49.scratch.ts and its log
+crumble-proof-8af9b5b90.txt (DIRECT-49's proof), STAGE-RULES.md's crumble rule ("a required crumbling platform is whole again on respawn").
+
+JOB (1), THE SOFT LOCK: on a spire a miss lands on the ring below (ringCatch) at no cost. That is no set-back, so engine.ts crumbledWhole
+(:7125, run only on a lost life or a softFall, :7088/:7247) never runs: the ledge he broke waits regrow.ts's 30-35 s off screen, and back
+up the vine after ~6 s he faces a 290 px hole from a ledge that crumbles under him. DIRECT-49's proof: 4-9 run B, broken ooXoo after 6.2 s,
+whole only after 40 s; castBots 4-9 seed 1 kid Normal rescued at x 6341 "fell back down from here 3 times". THE RULE (one rule for every
+spire, none in a level): a fall caught by a lower ring makes the crumbling ledges of the ring he fell from whole again, by the time he can
+be back on that ring (say which moment you pick and why: on landing, or when he next grips the vine up, and that he can never be standing
+on a ledge as it comes whole). Toy row RED on base (the fall, the climb back, the hole), fix, GREEN, a plant (the rule taken out) RED, and
+the 4-9 proof (crumble49.scratch.ts) re-run on your head: whole when he is back.
+JOB (2), EASY CRUMBLES SLOWER: a direct Floor has no crumbleAfter (lay.ts:652 lays 'fragile' with the engine's 1.1 s). Add Floor.crumbleAfter
+(seconds, optional; the engine's 1.1 s when absent), laid through to the stage's fragile platform, read by the engine's crumble. Test: a
+floor laid with 1.6 crumbles at 1.6 (fake clock), absent stays 1.1; layDirect's check refuses a value under 1.1 on Easy (Easy never harder).
+JOB (3), A KIT READING: ringCatchFaults reads ONE turn of a repeating toy (ringEdges' middle turn), so on a real stage it finds "no ledge
+edge"; run over the whole strip, its 13 "faults" on 4-9 are full-speed run-offs into walls that cannot be run off (a door's buttress end,
+every ring's end at the stage's right edge, her ledge's end past the exit). Make it read the whole strip and not count a run-off into such
+a wall; every real DROP still checked. RED: today's reading on 4-9 (the 13); GREEN; a plant (a ring edge with no ring under it) still RED.
+THE BAR: tsc; every spire test file (spire, spireCatch, spireDoors, spireGlide, spireMoves, spireTop, ringCatch and the rest ENG-49B names)
+each in its own process; your new tests; lay.test and every test naming 'crumble' or 'fragile' (tools/** included); the lock vs your base:
+NOTHING moves except what job (2) lays (nothing yet: no level sets crumbleAfter), named; castBots 4-1..4-8 seeds 1-12 both settings: base =
+head (crumbles are in other stages: a change in any row is named and explained); tierBots; drawcheck on toys 4-75 and 4-96 (no draw change
+expected).
+CHECKPOINTS: (a) 20 min: the design for (1) (the moment, the ring's ledges found how, what happens on a non-spire stage: nothing) and WAIT
+FOR GO; (b) (1) green with its proof; (c) final, all three.
+BUDGET 1 h 30 from GO, hard stop 2 h 15 from start. If you stop, push, and write the exact next step at the top of your REPORT.

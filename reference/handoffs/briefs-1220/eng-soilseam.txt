@@ -1,0 +1,36 @@
+ENG-SOILSEAM: STRAIGHT LINES ACROSS THE SOIL FACE. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it,
+pasted, never typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin
+refs/heads/<branch>` line. READ YOUR MESSAGE QUEUE (ReadNotifications) after every checkpoint, at every poll, and before every run longer
+than 5 minutes. Push within your first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci]. Stop every program you start (a vite server
+left behind holds ~1 GB).
+
+WHY: done means polished on a phone. On 4-7's very first screen the bank's soil face shows straight horizontal lines at the ground
+squares' rows (about rows 520 and 775 of each half of reference/qa-reports/ENG-PERF47/stills/4-7-start-sideways.jpg on t-eng-perf47),
+and a lighter band under the grass lip that stops short before the bank's end, with a hard edge. Base and head alike, so it is old. A faint
+soil band line shows on 4-42 too. 4-7 ships in 0.10.17, and this is the first thing a player sees.
+
+BASE: t-eng-perf47 at b9b8e3103 (4-7's line DIRECT-47B + FALLFRAME + PERF47's ground-square skip, which changes drawGroundChunks; build
+on it, never around it). BRANCH t-eng-soilseam. Engine and draw code, general, no stage id. Rule 3: never reshape a bank to hide it.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: reference/qa-reports/ENG-PERF47/REPORT.md (its job 2 and "Learned": a cut drawImage is not pixel-identical to a whole one),
+src/game/protoArt.ts paintTile and drawGroundChunks, src/game/inkBox.ts, reference/PERFORMANCE-RULES.md.
+
+THE JOB: find out why the lines show: each square painted on its own (a gradient, noise or band that restarts per square), the stamp
+(half-pixel placement, the zoom's scale, smoothing at the square's edge), or the painted art itself. Prove the cause with a still where
+only that one thing changes. Then fix it so the soil reads as one face across squares, at every zoom, both shapes. If the cause is the
+PAINTED ART (the picture itself doesn't tile), stop and tell me. Art is the lead's job; don't draw over it.
+NOT allowed: a blur or overlay that hides the line, a cost over the base's drawcheck numbers, an on/off switch.
+
+BAR, in order:
+(a) RED FIRST: a toy that reads the seam (e.g. a row of pixels across a square boundary vs inside a square, on a painted bank) RED on
+    b9b8e3103, GREEN on head.
+(b) THE LOOK: same-moment still pairs (base left, head right), 2x, both shapes: 4-7 start, 4-42 basin (x 2350), and one ground-heavy stage
+    in each of worlds 1, 2 and 3 (name them), plus one at the widest zoom on 4-9. Every line gone; nothing else reads different.
+(c) COST: drawcheck FULL alone PASS; drawImageScreens and the frame numbers at most the base's on 4-42 and 4-7; inkverify 13 stages
+    both shapes still 0 paint outside a box.
+(d) The tests of every file you change, whole (groundInk.test.ts included); tsc; the lock vs b9b8e3103 (102/102 unchanged); generalitycheck.
+CHECKPOINT to me with the cause, its proving still and your plan before you build. CLOCK: budget 2 h from your GO, hard stop 2 h 45.
+REPORT at reference/qa-reports/ENG-SOILSEAM/REPORT.md, its top the state and the exact next step. Commits end with the two trailer lines
+your session's system reminder gives (your OWN session id); no model names elsewhere.

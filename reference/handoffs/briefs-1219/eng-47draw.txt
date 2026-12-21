@@ -1,0 +1,52 @@
+ENG-47DRAW: 4-7'S LAST DRAWING ITEMS, THE OLD 4-7'S RETIREMENT, AND TWO TOY ROWS, FOUR JOBS. Role engine, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, pasted.
+Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Every push
+carries [skip ci].
+
+BASE: t-eng-falldraw-falls at ab7a4f958 (ENG-47B's falls tile crop 0a555ae47 + ENG-FALLDRAW's fall-body cut fadedCols). STEP 1: merge
+ENG-MOSSBODY's accepted code f1a928343 (t-eng-mossbody: the moss run's drawn rock is solid; mossBody.ts) as ONE merge commit, every
+conflict read from both sides. BRANCH t-eng-47draw. ENGINE, PIECE, ART-CODE AND KIT FILES ONLY: never src/game/direct/level47.ts or
+any level's data. ENG-MOSSBODY is still adding a flag-on-a-run piece (its job 4) on its own branch: do not touch its files' flag code.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/PERFORMANCE-RULES.md §1-2 and §8.1. On your base: reference/qa-reports/ENG-FALLDRAW/REPORT.md (what was tried, what is
+parked, the A/B tool and its settle), reference/qa-reports/ENG-47B/REPORT.md, and after the merge
+reference/qa-reports/ENG-MOSSBODY/REPORT.md (the faces, MOSS_FACE is the drawing's own object).
+
+JOB (1), THE LAST DRAW OVER 7.5, TWO PLACES. (a) toy 4-42 upright, on your base ab7a4f958: `drawImageScreens 7.68 at spot 0 (x 2350)
+> limit 7.5` (pinned; the gate's spot 2) (sideways 7.10): the side fall's spray over the moss rock, the scene 4-7's level lays.
+(b) 4-5 AT ITS FALL'S FOOT (x 4800, his feet at y 4200; the cascade spans x 3900-5700), a spot the gate's own four 4-5 spots miss: on
+ab7a4f958 upright passes, SIDEWAYS `drawImageScreens 7.56 > 7.5`; on 50a044d00 (before the falls cut) 7.53 upright / 7.90 sideways.
+Top sites there: scenery.ts:2085 drawFitted 1.77, w4FallsArt.ts:233 drawFallBodies 1.08, drawVignette 1.00, mistDrift 0.69,
+drawGroundChunks 0.53 (ENG-FALLDRAW's logs/fab-4-5.txt and base-4-5-pinned.txt on t-eng-falldraw ef927dab7). MAKE THE GATE SEE IT:
+copy ENG-FALLDRAW's spot tools from t-eng-falldraw ef927dab7 as they are (tools/perf/run.mjs PERF_SPOT_AT / PERF_SHOT_SPOTS,
+tools/perf/uncut.js, tools/perf/spotdiff.mjs; NOT inkBox.ts or protoArt.ts) and add 4-5's fall foot to the gate as a spot it plays,
+so the gate FAILS on your base and PASSES on your head (both runs logged). Bring both places under 7.5 WITH NO LOOK CHANGE. Find first, by call site and by
+layer, what is drawn at x 2350 and then covered (the moss rock body drawn from the surface down to the view's foot under the falls
+and spray? the backdrop under an opaque fall?); cut what is never seen. NOT the parked ground ink box (inkBox.ts/protoArt.ts on
+t-eng-falldraw: it touches every stage and has open items). Bar: drawcheck 4-42 both shapes under every limit; the A/B (tools/perf,
+settled as daff9cc5e does) at 4-42 x2350 and x450, the 4-2 falls, 4-5's falls and 4-7's own spray spots: at most 1/255 at 1:1,
+8/255 where drawn shrunk; the full drawcheck gate PASS.
+JOB (2), THE SLOT UNDER A LIP: under each moss lip the drawn face is undercut 40-90 px, so a slot of backdrop shows between the rock
+face and the catch ledge's cliff below, and he stands over its edge (ENG-MOSSBODY's stills
+head-4-7-normal-lipE-catch-{upright,sideways}.jpg: LOOK at them first). Close it in the drawing so the rock reads as one mass from the
+lip face down to the catch ledge. CAREFUL: mossBody.ts holds him out of the faces EXACTLY AS DRAWN; a change to the drawn face is a
+change to the wall. Prefer a fill that is not a face (rock drawn behind, in the slot) or the catch ledge's own cliff starting at the
+face; either way mossBody.test, mossSlide and every moss test unchanged and green, and the lip E catch still stands him on the ledge.
+Stills before and after, both shapes, every lip with a catch on 4-7 (A, B, D, E).
+JOB (3), THE OLD 4-7'S RETIREMENT (new replaces old outright, as ENG-46A retired the old 4-6): no shipped stage plays the old 4-7
+builder now (w4LongDrop.ts, protoStage.ts buildLongDrop and its plan row). Prove it (no stage id or plan reaches it), then remove it
+with what only it uses, and its tests (w4LongDrop.test.ts; w4Runtime's "warm air (4-7) ... far below the last ledge he is lost in the
+mist", which plays it through the id '4-7'), each named; a piece the old builder used that a live stage also uses stays. Bar: the lock
+unchanged (102/102: nothing a shipped stage builds moves), knowncheck, coveragecheck, registrycheck, artcheck (art only the old builder
+used: name it; its pixels stay for the re-pack), every test file that imported what you removed.
+JOB (4), TWO PIECES NO STAGE LAYS ONCE 4-9 IS REBUILT: Dot's knot that frees a vine, and a boulder over a floor. The old 4-9 was the
+last stage laying either; the new 4-9 (a spire, DIRECT-49) lays neither. Pieces are kept: give each a toy row in threadFixtureStage
+(as the falls toy is played), and point the tests that find "a World 4 stage with a knot of Dot's / a boulder over a floor"
+(w4Runtime's two, dotOutKnot.test) at the toy when no shipped stage has one, every assertion kept, throwing only if neither exists.
+Prove each test green with the old 4-9 in place AND with 4-9's builder removed from the plan (a scratch run).
+THE BAR (all four, one final head): tsc; every test you touched or that imports what you changed, each in its own process; every
+moss test file each in its own process; drawcheck full gate; the lock; castBots 4-1..4-6 seeds 1-12 both settings base = head.
+CHECKPOINTS: (a) 20 min: the merge (conflicts named), job (1)'s finding (what is drawn and covered at 4-42 x 2350 and at 4-5's fall foot, with numbers) and the
+plan for (2), and WAIT FOR GO; (b) (1) and (2) with their proofs; (c) final.
+BUDGET 2 h from GO, hard stop 2 h 45 from start. If you stop, push, and write the exact next step at the top of your REPORT.

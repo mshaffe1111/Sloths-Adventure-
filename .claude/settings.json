@@ -20,6 +20,26 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/tools/team/modelgate.mjs\""
           }
         ]
+      },
+      {
+        "matcher": "Bash|mcp__claude-code-remote__archive_session|mcp__claude-code-remote__create_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/team/leadguard.mjs\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__claude-code-remote__get_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/team/leadguard.mjs\""
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -36,5 +56,11 @@
   "env": {
     "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false",
     "CLAUDE_CODE_GOAL_CHECKIN_MINUTES": "0"
+  },
+  "permissions": {
+    "allow": [
+      "mcp__Hugging_Face__hf_sandbox",
+      "mcp__Hugging_Face__hf_sandbox_exec"
+    ]
   }
 }

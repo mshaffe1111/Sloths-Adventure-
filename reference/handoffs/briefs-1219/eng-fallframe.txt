@@ -1,0 +1,42 @@
+ENG-FALLFRAME: THE FALLS' SLOW FRAMES (4-5's fall foot, 4-9's foot and far face). Role engine, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the
+same step right before you write it, pasted. Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint
+and before every run longer than 5 minutes. PUSH every piece of evidence you quote before you quote it. Every push carries [skip ci].
+
+BASE: t-eng-47draw at 2ab0aaccd (the falls cut ab7a4f958, ENG-47B, ENG-MOSSBODY, ENG-47DRAW's backdrop stop row, and its perf tools:
+run.mjs PERF_SPOT_AT / PERF_COST, spireprof.mjs with SPIREPROF_AT and the caller map). BRANCH t-eng-fallframe. ENGINE AND TOOL FILES
+ONLY, general code: no stage id, no level data. Every code commit must lift CLEAN onto release-0.10.16 by itself (prove it with a
+trial cherry-pick in a scratch tree and name the result), because the fix goes to 4-5 (shipped) as well as 4-7 and 4-9.
+For 4-9's numbers, merge t-direct-49 373b213d0 in a SCRATCH tree only; never push that merge.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/PERFORMANCE-RULES.md §1-2. On t-eng-47draw: reference/qa-reports/ENG-47DRAW/REPORT.md and logs/prof/ (the (1c) per-site read).
+On t-direct-49: reference/qa-reports/DIRECT-49/logs/prof/summary-at-spots.txt.
+
+WHAT IS KNOWN (ENG-47DRAW (1c), its run.mjs PERF_COST, median of 15, each call site left out, software renderer in a container):
+the 4-5 fall foot (x 4800, his feet y 4200) frame is 40.8 ms upright / 42.0 sideways vs a 4-3 spot 15.2 / 27.3. Leaving out the FALL
+BODIES (w4FallsArt.ts:233) saves 10.7 / 10.6 ms; the NETS (netArt.ts:93) 10.7 / 7.6; the vignette 4.9; ground squares 3.8 / 7.9;
+strips 2.0 / 4.9. Per screen drawn, the fall bodies and nets cost 5-10x the strips. Why (read in the code): both are SCALED draws under
+imageSmoothingQuality 'high' (engine.ts:1658): the net is baked at world size (netArt.ts:80-93) and upscaled about 1.9x to the device;
+each fall body is a 233/355/168 x 598 picture stretched to its body rect under a clip and globalAlpha. The strips draw 1:1 from fits
+(drawFitted). DIRECT-49's spireprof spots on 4-9 (work p95, upright): the foot (x 1100, y 2400) 35.6, the far face (7500:1860) 33.3 and
+(27500:1050) 27.6, the near face (15000:1590) 21.9, against 4-3's walk 25.6. The slow frames are where the falls are drawn.
+
+JOB (1), THE NET AT THE DEVICE'S SCALE (the lead's 6:48 PM ruling): bake the net at dpr x zoom and draw it 1:1, re-baked on the zoom's
+step exactly as the strips' fits are. Bar: (a) name the memory: the bytes of the largest net bake, both shapes, before and after;
+(b) no frame over 50 ms at a re-bake (a zoom step in play, timed); (c) stills before and after, both shapes, at 4-5's net over the falls
+and at one other stage with a net: the net is meant to look SHARPER, so the lead judges it from the stills, not by 1/255; (d) the A/B at
+most 1/255 everywhere else (no other pixel moves; ENG-47DRAW's 128-spot wide A/B).
+JOB (2), THE FALL BODIES: measure, in this order, (a) the same pictures pre-scaled to the device once per zoom step and drawn 1:1, and
+(b) smoothing 'low' (bilinear) for the fall bodies alone. For each: the saving at both feet, and stills before and after, both shapes.
+STOP AND SEND the numbers and stills (checkpoint b): nothing lands on the fall bodies until the lead has looked.
+THE FRAME BAR (spireprof, SPIREPROF_Q=0, 1x, the same machine and minutes, nothing else heavy running, 3 reps a shape alternating):
+4-5's fall foot and 4-9's foot and far face each at most 1.2x 4-3's walk p95, both shapes; no frame over 50 ms in play. If no clean
+cut reaches 1.2x, land what is clean, report the best you reached at each spot, and stop: do not trade the look away for it.
+
+THE FINAL BAR: tsc; every test file you touched or that imports what you changed, each in its own process; drawcheck full gate PASS
+(the falls scenario included); the A/B; the lock 102/102; castBots 4-1..4-6 seeds 1-12 both settings base = head.
+CHECKPOINTS: (a) 25 min: job (1)'s plan with the memory numbers, and a first timing at 4-5's fall foot, WAIT FOR GO; (b) job (1) done
+with its stills, and job (2)'s measured numbers and stills, WAIT; (c) final.
+BUDGET 2 h from GO, hard stop 2 h 45 from start. If you stop, push, and write the exact next step at the top of your REPORT
+(reference/qa-reports/ENG-FALLFRAME/REPORT.md).

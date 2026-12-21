@@ -1,0 +1,48 @@
+ENG-SLITCUE: A PLAYER CAN'T FIND THE TEAR IN 4-5 (LIVE). Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it,
+pasted. Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every run longer than 5
+minutes. PUSH every piece of evidence you quote before you quote it. EVERY COMMIT MESSAGE CARRIES [skip ci].
+
+WHAT HAPPENED (Matt, 12-19 10:39 PM, on the live 0.10.15, with a screenshot): "4-5 is unbeatable. There is nothing to signal dot to
+drop the additional netting the 2nd time. Tried 2 times." He was at step 6 HOLD IT OPEN (level45.ts), hanging at the top right of net
+n7, beside the far bundle n8. That bundle's knot has no spot (`via: 0`): only the slit frees it. The way on is to hang still with his
+middle 64 px LEFT of the tear (w4Net.ts slitSpot: x 8328-8368, feet 2682 +- 40) for 1.2 s. Read in the code by the lead:
+- the ONLY cue is a one-time card at x 7400, on the ledge before the net ('say.4-5.slit', "Too tight for me! Hang still by the tear and
+  hold it."); a player who misses it, or reads it and can't tell where "by the tear" is, has nothing;
+- a shut tear is a faint frayed patch; Dot appears at the slit only once he is already holding the right place;
+- the first knot taught "hang still next to the bundle"; here that does nothing, and nobody says why. STAGE-RULES: Dot explains any
+  locked exit. Bots and scripted plays pass because they know the place.
+Matt's ruling (11 PM): the fix ships WITH 0.10.16 (REL-48 re-freezes with it).
+
+BASE: release-0.10.16 at its head (fetch it; code = FREEZE afe3ef320, report-only commits after). BRANCH t-eng-slitcue. ENGINE FILES
+ONLY (w4Play.ts, w4Net.ts, w4Kit.ts, dotLinesData.ts for the one new line, and their tests): general code for every slit and every
+knot a slit frees, no stage id, no level data. Rule 3: the level is never patched. Every code commit lifts clean onto release-0.10.16.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: src/game/w4Net.ts (the slit), w4Play.ts (stepSlit's call ~:528, drawSlit, drawSlitDot, the knot spot's glowing mark, w4Kit.ts
+:185-191), src/game/direct/level45.ts steps 3 and 6, STAGE-RULES.md "Dot explains any locked exit".
+
+JOB 1, SHOW THE PLACE. Reuse the piece the knots already have: the knot spot's glowing mark (w4Kit.ts:185-191, "Stand still on the
+glowing spot"). A shut slit shows the same glowing mark at its hold place (slitSpot) while it is shut, fading once Dot is through, as a
+knot's mark does. And while he is on the slit's net and it is shut, Dot waits at the tear's near edge, at the hold place's height, in
+front of him (drawn as drawSlitDot draws her), so the eye goes to the tear, not to the far bundle. No new art; no new pose.
+JOB 2, SAY THE PLACE. When he hangs still on the slit's net for 2 s anywhere but the hold place while it is shut, Dot says the kit's
+own line (a 'help' kind, registered in dotLinesData.ts like the 4-x knot rows; the lead's words): "Not there! Hang still here, by the
+tear." Said again at most every 12 s while he stays stuck, never over a must line, and never once he is in the place.
+The same rule (job 1 + job 2) for any knot that only a slit frees, so "hang still by the bundle" is always answered.
+JOB 3, LOOK FOR THE SAME FAULT ELSEWHERE (report only, change nothing): every World 4 piece where he must wait in one place (knot
+spots on nets and ground, the scout, timed trips, the tangle, the mist spots): is the place shown on screen, and is a player who waits
+in the wrong place told? A table, one row a piece, with the stage and x of each use. The lead rules on each.
+
+BAR: (a) toys RED on the base and GREEN on your head: the mark drawn at a shut slit's hold place and gone once done; Dot at the tear
+while he is on its net; the line said after 2 s still in the wrong place, not said in the right place, not repeated within 12 s.
+(b) Stills of 4-5 step 6, upright 412x915 and sideways 915x412, base beside head: Pokey where Matt stood (the net's top right, x ~8500)
+showing the mark, Dot at the tear and the card; and Pokey in the hold place with the tear open. The lead looks at every still.
+(c) A first-timer trace on the page (fresh save, Normal and Easy): stand him where Matt stood and wait; the line must come within 3 s;
+then walk him to the mark and hang still: n8 unrolls. (d) Unchanged elsewhere: the lock 102/102 vs release-0.10.16 (nothing in level
+data moves); castBots 4-5 seeds 1-40 both settings, every tier 40/40, 0 rescues, times beside the base's; drawcheck 4-5 alone both shapes;
+playerText and the dotGuide queue tests whole; tsc; your touched tests. (e) Each code commit cherry-picks clean onto release-0.10.16
+(name the scratch result).
+ORDER: 1, 2 (checkpoint to me with the toys and the stills before the long runs), then the bar, then 3. CLOCK: budget 2 h from your
+GO, hard stop 2 h 45. REPORT at reference/qa-reports/ENG-SLITCUE/REPORT.md, its top the state and the exact next step. Frame numbers are a
+software renderer's; say so. Commits end with the two trailer lines your session's system reminder gives; no model names elsewhere.

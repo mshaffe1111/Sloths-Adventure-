@@ -1,0 +1,43 @@
+ENG-WAITHELP: EVERY WORLD 4 WAIT PLACE SAYS WHERE. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it,
+pasted. Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every run longer than 5
+minutes. PUSH every piece of evidence you quote before you quote it. EVERY COMMIT MESSAGE CARRIES [skip ci].
+
+WHY: Matt got stuck on 4-5 last night (live 0.10.15) because nothing showed where to hang still at the tear, and nothing said so when he
+waited in the wrong place. ENG-SLITCUE fixed the tear (t-eng-slitcue, code 3a6b44868; it ships in 0.10.16). Its job 3 table (its REPORT.md,
+"Job 3") found the same fault at other World 4 wait places: the place is shown, but a player who waits still a little off it hears nothing.
+The lead's rule (12-20): every place he must wait or stand still is SHOWN, and if he waits still in the wrong place, Dot says where.
+
+BASE: t-eng-slitcue at 3a6b44868. BRANCH t-eng-waithelp. Engine files only (w4Play.ts, w4Net.ts, w4Kit.ts, dotLinesData.ts and their
+tests; engine.ts only if a host hook is truly needed, and say why): general code, no stage id, no level data. Rule 3.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: ENG-SLITCUE's REPORT.md whole (what changed, the line's route and gating, Learned), w4Net.ts stepSlitCue / slitMark / dotAtSlit,
+w4Play.ts slitNear / slitCue / look(), drawSpotMark.
+
+REUSE SLITCUE'S PIECE for each row below: the place shown (drawSpotMark, the same mark); on 2 s still near the piece but off its place,
+Dot goes to the place and waits there, the view eases over (look(), as the slit's), and she says the row's line once (h.say, the
+slit's route and gating: stories on, every help setting; stories off, the mark and Dot only; once a stage; never over a must or a warning;
+the card comes down the moment the piece is done, via the same unsay). The lead's words, one dotLinesData row each, kind 'help':
+1. KNOT ON A NET and TIMED KNOT ON A NET (4-5: 2640, 14340, 15364, 16388; timed 10520, 11720): on the knot's net, not on its spot.
+   "Not there! Hang still on the glowing spot."
+2. THE TANGLE (4-5: knot 12960, his place within CAUGHT.beside of her): draw the mark at his place beside her (it has none today); still
+   on her net but further off. "Over here! Hang still right beside me."
+3. KNOT ON THE GROUND (4-9: 7340, 11777, 30428, 40730, 45721): within reach of the knot, standing still, not on its spot.
+   "Not there! Stand still on the glowing spot."
+4. FROND, PATIENCE (4-3: 980, 3780, 4700, 13140, 17980): draw the mark on the spot (it has none today; the frond only stands at its edge);
+   standing still near the frond, off the spot. "Stand still right here, by the frond."
+NOT CHANGED (the lead's ruling): the buds (the painted pad is the place) and the mist bands (the settle glow is on the ledge). Say in the
+report why each is left.
+
+BAR: (a) toys, RED on 3a6b44868 and GREEN on your head, per row: the mark drawn, Dot at the place, the line once after 2 s off the place,
+not in the place, the card down when done, the slit's toys still green. (b) Stills upright 412x915 and sideways 915x412, base beside head,
+Normal: for each row, Pokey 2 s still a little off the place (the mark, Dot, the card) and in the place (done, no card): 4-5 first knot,
+4-5 tangle, 4-3 first frond, 4-9 first ground knot. One more for 4-5's first knot with "Story lines in stages" OFF. The lead looks at every
+still. (c) A first-timer page trace (fresh save, Normal and Easy) at 4-5's first knot and 4-3's first frond: the line within 3 s, then on
+the place the piece works, the card down. (d) Unchanged elsewhere: the lock vs 3a6b44868 (nothing in level data moves); castBots 4-3 and
+4-5 seeds 1-40 both settings, every tier, line for line beside the base; drawcheck 4-3, 4-5, 4-9 both shapes; playerText, dotGuide*,
+queue*, slitCue*, netKnotTeach and every test file you touched, whole; tsc; generalitycheck.
+ORDER: row 1 (checkpoint to me with its toys and stills before the other rows), rows 2-4, then the bar. CLOCK: budget 2 h from your GO,
+hard stop 2 h 45. REPORT at reference/qa-reports/ENG-WAITHELP/REPORT.md, its top the state and the exact next step. Frame numbers are a
+software renderer's; say so. Commits end with the two trailer lines your session's system reminder gives; no model names elsewhere.

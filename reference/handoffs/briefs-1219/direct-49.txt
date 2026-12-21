@@ -1,0 +1,85 @@
+DIRECT-49: 4-9 "NOTHING CLIMBS MY CLIFFS", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, pasted.
+Every hash is pasted from git's own output, never typed. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+Other lanes run beside you (4-7's level, the 0.10.16 release, two engine fixes). Touch only 4-9's files and rows. Every push carries
+[skip ci].
+
+BASE: ENG-49B's tip 2c15f3031 on t-eng-49b (code 5a5f7acc7; ACCEPTED by the lead 12-19). Every spire piece and its painted art is
+wired there: the turning spire laid by DirectLayout.spire, a miss lands on the ring below (ringCatch), one World 4 move per ring on
+the turning wall (vine band, crumbling ledges, a gust lane, a frond, the glide ledge), doors to the far face (and a dead-end door), the
+look down, her ledge and her door, the spire-top camera, the bots' door plan. BRANCH t-direct-49 (checked free 12-19).
+TWO MERGES ARE COMING, each when the lead names its head (ONE merge commit each, every conflict read from both sides, both sides'
+tests kept): (1) the release union release-0.10.16 (0.10.15 + ENG-DOTQ's line queue + 4-8): BEFORE castBots and the lines trace;
+(2) ENG-FALLDRAW (the falls' and the ground's draw cut; the far face draws the falls): BEFORE drawcheck and the frame pass.
+LAY AND PLAN NOW. A conflict you cannot read, or a red that is not your data: STOP, tell the lead. The release unions 4-9 later.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/design/v2/w4-mix.md "Rulings across the world" and
+"4-9 Nothing Climbs My Cliffs". On your base: reference/qa-reports/ENG-49A/ and ENG-49B/ PLAN.md and REPORT.md (the pieces, their toys
+4-75, 4-76, 4-96, 4-97, 4-98 and the direct/spire*Harness.ts files that lay them), and src/game/direct/level47.ts or level46.ts for
+how a direct level is written, its panel and its story card rows (read only).
+
+THE LEVEL ("the eagle's spire turns as you climb round it"; Tower Toppler, Matt's favourite): about 3:00 quick. A climb counts 20 s
+short (STAGE-RULES), so NO RUN UNDER 2:20 measured; quick median >= 2:40. Normal target 40. In order:
+ 1. The foot, out of the mist: a wide ring, nothing can hurt. The turn is taught here: walking turns the spire, ledges come round.
+    A miss anywhere above lands on the ring below (the piece; STAGE-RULES §2), never a life.
+ 2. Six rings, a flag on each. ONE World 4 move per ring, each one known from earlier in the world (4-4's vine band to shimmy,
+    crumbling stone ledges, a chimes gust lane, a frond that grows while he stands (4-3), a ledge that only comes round under a short
+    glide (the leaf, 4-2)); the order is yours, easiest first; say why at (a).
+ 3. Doors through to the far face, where the falls pour past and the light and the wind change. The first door is taught. On the
+    grown-up's ring one door is a dead end: back out and go round (no words).
+ 4. The look down near the top: the gorge, the falls, the white far below. The story panel (below) is here.
+ 5. Her door: the feather drifts down on her ledge; the stage ends at her door. straightOn is NOT set (4-10's level sets it later);
+    no ending line. The guardian's words are 4-10's, not yours.
+EASY (never harder in any number): wider rings and landings, gentler gusts, crumbles slower (not gone), a flag every ring; nothing
+removed. LEFT OUT (the design's list): rolling stones; a freeze in a door mouth; the Grandma card before the stage.
+UPRIGHT and SIDEWAYS: every ledge he must reach, every door mouth and every gust's chimes in one screen as it comes round.
+
+STORY IN A BOX (Matt 12-15): ONE panel at the look down, laid by id ('spire.look'); its two lines in storyStage.ts ONLY (one row;
+storyNoTwice green), on the plate that spot shows (name it at (a)). The bookend of 4-1's first panel:
+   P: "I'm looking down again."
+   D: "Look at the up! The up is nice!"
+THE OTHER WORDS (the lead's; verbatim; each held in ONE place and pinned in directLevel49.test.ts; every teach row `teach: true`):
+- the stage row (stagePlan.ts, world 4 row 9, replacing 'The Aerie'): name 'Nothing Climbs My Cliffs', line
+  'Her spire turns as you climb. Round and round, up to her door.' Its objective: the one a direct climb-to-the-exit stage uses (as
+  4-7's and 4-8's rows do); the old gauntlet goal (guards counted, 'hint.4-9.guards') goes with the old stage. Name the type at (a).
+- the turn, on the foot ring where he first walks: Dot "Walk on. Her spire turns as you go!"
+- the first door, before its mouth, in time to read: Dot "A door! Slide your thumb up to go through."
+- the crumbling ledges: the kit's own line 'lesson.crumble.stone' ("Cracked ledges fall. Keep moving!"); lay nothing for it.
+- Any other move the kit already teaches in its own words: tell me the line and lay nothing for it. Dot is quiet on the climb otherwise.
+- Pokey's journal '4-9' (pokeyJournal.ts, replacing the capuchin row): "Round and round her spire, all the way up. I only looked down once."
+- The find w4_snail (finds.ts, "Early in The Aerie."): if the old 4-9 carried it, lay it early (the foot or the first ring) and its
+  line becomes "Early on her spire. He can't have got far." If it lived elsewhere, tell me and change nothing.
+- KEEP, not yours to change: stageClue '4-9' and a wayside line way.4-9 if one exists (find it; said ONCE, laid at a calm spot).
+- The old 4-9's hint rows (hint.4-9.*: boulder, far, back, chimes, edge, grit, guardRocks, knot, knotSeed, mist, pacing, rocks,
+  topGuard, twoGuards, warm, wind, guards, above, aerie) go dead as the old 4-3..4-7 rows did; none may show. Invent no other line: if
+  a beat needs one, ask. ONE card per moment; a line held or dropped on the page is the engine line's: STOP with the trace.
+
+THE JOB (data only): src/game/direct/level49.ts, its line in direct/registry.ts, directLevel49.test.ts, the panel row in
+storyStage.ts, the stage row, the journal row, the find's line, the wayside trigger. An engine or piece fault STOPS you: one line to
+the lead with the log; never patch it here. Any test that pinned the OLD 4-9 by id (w4Stage49.test, chimeOnce.test's STAGE, dotLines.test
+"4-9's goal says guards", w4Catch, w4Normal, stageBackdrops, journalMet's capuchin row, stageQuality's lists, and any other) is re-found
+BY PROPERTY (throwing when nothing is found), each named in the REPORT; run every test file naming '4-9' (tools/** included) right
+after the level is laid. The old w4Stage49.ts builder is left in place unless the 4-7 pattern removed its twin: say which at (a).
+CHECKPOINTS (evidence each): (a) 20 min: the plan (each ring with its height and radius, its move, its flag, the ledges that come round
+and the gaps; the doors and the dead end; the look down and the panel's plate; her ledge and door; Easy's changes; the words' spots;
+the objective type; the answers above) and WAIT FOR GO; (b) the whole level playable: castBots' counts line (after the release merge);
+(c) final.
+THE BAR (the level card, plus): your FIRST full run right after it is laid: the whole unit suite in the background (every red read) AND,
+by name: rollGuard, groundwork, thread, storyNoTwice, w4Runtime, coveragecheck, knowncheck, registrycheck. Then: tsc; layDirect's checks
+clean on 4-9 both settings (every spire/ring/door check the kit has, ringCatchFaults and spireDoorFaults included; name them);
+directLevel49.test.ts green; every spire piece test (spire, ringCatch, spireMoves/spireCtx, spireDoor, lookDownPiece, spireTop, spireArt
+and the rest ENG-49A/B name) each in its own process; castBots 4-9 seeds 1-40 both settings: every tier to the exit, NO RUN UNDER 2:20,
+quick median >= 2:40, 0 strands, rescues named with x and ring; realReach 4-9 both (if it cannot read a spire, say so with the line
+that refuses; that is the engine line's, not a red of yours); pickupCheck 4-9 both (every petal reachable); seedlist --check both;
+paintcheck 4-9; the lock vs your base: ONLY 4-9 moved (named); drawcheck 4-9 ALONE both ways; the frame pass on 4-9 itself:
+`SPIREPROF_Q=0 node tools/perf/spireprof.mjs <dev url> 4-9 412x915 1 30 <dir>` and 915x412, and the same for 4-3 on the same machine
+in the same minutes (the lead's comparison: the spire toy measured upright work p50 25.6 / p95 41.1 vs 4-3's 24.0 / 34.1, sideways 18.4 /
+27.3 vs 24.7 / 37.6; the toy's upright slow frames bunch in its first 5 s at the foot); in each shape 4-9's work p95 within 20% of
+4-3's and no more frames over 50 ms than 4-3's, the spots of the slowest frames named (x, ring); worse is the engine line's: STOP; the lines trace (lessons off, a fresh save):
+every line ok; a real-page play (cards tapped as a player would) where each teach line SHOWS on Dot's card (x, still); stills of every
+beat from the real game, 390x844 and 844x390 (the foot out of the mist, the turn, each ring's move, a miss landing on the ring below, a
+door mouth and the far face, the dead end, the look down and the panel, her ledge, the feather, her door). Look at each; say plainly
+what looks rough.
+BUDGET 2 h from GO, hard stop 4 h. If you stop, push, and write the exact next step at the top of your REPORT.
+Not yours: the words (the lead), the art (the lead), any engine piece (the engine line), the release (REL).

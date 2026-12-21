@@ -1,0 +1,23 @@
+ENG-49B: 4-9'S TURNING SPIRE, PIECES 2-8. Engine work, Opus 5.5 high. You take over ENG-49A's branch (its session is closed: it built
+and proved piece 1, the bare turning spire, then stopped at the weekly limit before pieces 2-8). The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'` and every hash from git's
+output; never type either by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/art/hf789/cut/README.md (section 4-9) and sizes.json, reference/design/v2/w4-mix.md section "4-9". Then on origin/t-eng-49a
+(dbe46e167): reference/qa-reports/ENG-49A/PLAN.md (the pieces, their order, the art list) and REPORT.md (the proof, and THE LEAD'S
+RULING: the round spire GO; in this container the bar is RELATIVE: spire p95 <= 1.25x 4-1's at like-for-like points, drawcheck's
+limits, no gap over 60 ms in frameprof's first 5.6 s live; absolute numbers on a phone at 4-9's release).
+STEP 1, THE BASE (first hour): t-eng-49a grew from 5008aae64, before 4-3..4-6 shipped. Make branch t-eng-49b from origin/t-eng-49a and
+merge release-0.10.15 at 60e9d8e5a (REL-45's union: main 0.10.14 + Dot's queue line + 4-5 + 4-6) as ONE merge commit, every conflict
+resolved by reading both sides, both sides' tests kept, none weakened. tsc; spire.test and the proof's checks re-run (relative bar).
+REL-45 is still fixing reds on that union (climbTime, netCaughtRow, petals, levels 'nothing past the shrine'): a red you meet that is
+red on 60e9d8e5a too is inherited; name it, do not fix it. SEND the lead: the merge head, each conflict and its resolution. Merge
+release-0.10.15 again when the lead says.
+STEP 2, PIECES 2-8 in the plan's order (2 a miss lands on the ring below; 3 doors through to the far face; 4 the glide ledge;
+5 the look down near the top; 6 her door; 7 one World 4 move per ring on a turning wall; 8 the bots inside each piece). Each piece:
+RED on base, green on the head, a plant red, its toy, its bot skill, drawcheck upright, stills both shapes. The art in hand (the lead
+LOOKED at each; reference/art/hf789/cut/49/ on the lead's branch, f0808be86): door-dead.webp, door-open.webp, her-ledge.webp,
+ledge-lip-capL/mid/capR.webp: into the inventory, used by the pieces that need them. HELD: the crown-band and spire-wall paintings
+(seam ghosting; re-cut on the lead's next HF run): keep piece 1's baked rock for now and say where the new ones plug in.
+CHECKPOINTS: step 1's merge; after each piece (head, red/green counts, stills paths). BUDGET 4 h; hard stop 5 h from start. Each check
+run gets its own worktree; stop only programs you started. NOT YOURS: Dot's queue (ENG-DOTQ), any shipped level's layout or words.

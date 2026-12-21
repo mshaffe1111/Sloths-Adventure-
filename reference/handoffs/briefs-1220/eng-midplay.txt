@@ -1,0 +1,50 @@
+ENG-MIDPLAY: THE READERS OF POKEY'S MIDDLE THAT DECIDE PLAY. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message).
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. Push within your first 30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci].
+Stop every program you start.
+
+WHY: ENG-W4MID proved the engine's player x is Pokey's MIDDLE and y his FEET (heroSprite.ts:344 draws him at translate(p.x, p.y); each
+frame sits on its feet anchor). It moved every reader that only DRAWS onto one helper, src/game/heroPoint.ts (heroMid/heroFeet/heroLeft/
+heroRight; viewMid/viewLeft/viewRight). The readers that DECIDE PLAY still read him 22 px ahead (x + width/2) or 48 px low (y + height).
+They were left for this job because fixing them moves bots on about 40 stages and 1-1's committed tier calibration.
+
+BASE: t-eng-w4mid at its tip 2b2428a60 (code 2ea813937). BRANCH t-eng-midplay. Engine files only; general code, no stage id; no level
+data moves (Rule 3: an engine fault is never patched inside a level, and no level is shaped around a bot).
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: reference/qa-reports/ENG-W4MID/REPORT.md whole (its "next engine job" list and "the chase camera"), src/game/heroPoint.ts,
+tools/inspect/tierBots.test.ts top comment, reference/qa-reports/R-165.59/BOTS.md, src/game/gen2/firstRun11.ts top comment.
+
+THE JOB, each reader moved to heroPoint.ts (line numbers on 2ea813937):
+1. engine.ts:5071 somethingToKick: `cx = p.x + p.width / 2` (the kick reach, KICK_NEAR_PX 260; whether a sideways flick kicks).
+2. engine.ts:10300 heartFall: `cx = p.x + p.width / 2` (which gap he fell at, ±160).
+3. engine.ts tip band (~:3759): `feet = p.y + p.height`, a 48 px misread. The band is built from floor tops (gen2/pipeline.ts tipBand)
+   and the level check's tipReach walks his feet as y: after this the engine and the check AGREE. Say how you proved that.
+4. dotBehind.ts:17 (`v.px + v.pw < x - BEHIND_PX`, travelling left) and dotGuideWatch.ts:93 (`cx = v.px + v.pw / 2`): through the view
+   helpers.
+5. engine.ts:7780 the chase camera's `mid`. THE LEAD RULES: NOT B (his back edge off-screen) and NOT C (0.93 s breaks Matt's 1 s rule;
+   a check is never loosened). Read his true middle AND keep all of him on screen AND keep chaseCamera.test.ts's 1 s, unchanged, on every
+   screen it tests: e.g. the chase view's own lead room or zoom on narrow upright screens. Stills of 1-8's chase, base and head, upright
+   and sideways, at 2x. If no honest framing gives all three, STOP at that item and send me the numbers.
+6. The wrong-wait help cards ("Not there! Hang still on the glowing spot." w4.wait.netKnot; "Not there! Stand still on the glowing spot."
+   w4.wait.groundKnot; and any other "Not there!" wait card) come down the moment he is on the spot, the way the slit's card already does
+   (W4Host.unsay, w4Play.ts:157). A test per card; one still each, on the spot with the card gone.
+
+THE BAR:
+(a) castBots, seeds 1-40, both settings, base vs head, on every stage a reader above touches: 1. every stage with an animal, a cage or a
+    boss; 2. 1-1 1-2 1-5 1-6 3-1 8-2 8-3 8-5 8-6 8-9; 3. the 38 tip-band stages (W4MID's REPORT lists them). Start with the stages two or
+    more readers touch. Every moved stage: what moved and why, in one line. A stage that got WORSE for a tier is a finding: stop and send
+    it to me before going on; never re-tune a bot or a stage to hide it.
+(b) 1-1's tier calibration: re-record reference/qa-reports/R-165.59/calibration-main.jsonl with the tool that made it (find it; name it),
+    then tierBots.test.ts whole. The table's bars in BOTS.md do not move. If the re-judged table misses a bar, stop and send me the numbers.
+    If firstRun11.ts's pick changes, say so; do not change the pick yourself.
+(c) the lock vs 2ea813937: `lock: 102/102 stages unchanged` (no level data moves), and generalitycheck, and tsc.
+(d) tests: every test file importing a file you change, one process each, plus chaseCamera, tierBots, slitCue, waitHelp*, dotBehind and
+    dotGuideWatch's own; `# fail 0`.
+(e) drawcheck 1-8 and 4-3 alone, both shapes.
+CHECKPOINT to me after items 1-4 with (a)'s first ten stages, and again after item 5 with its stills. CLOCK: budget 2 h from your GO,
+hard stop 2 h 45; if (a) can't finish, name the stages not run.
+REPORT at reference/qa-reports/ENG-MIDPLAY/REPORT.md, its top the state and the exact next step. Commits end with the two trailer lines
+your session's system reminder gives (your OWN session id); no model names elsewhere.
