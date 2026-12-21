@@ -12,6 +12,11 @@ Lead's ruling at checkpoint 3 (5:44 PM ET message, read 5:45 PM): **A**, the fix
 - `src/game/heroMidRead.test.ts` taught the exception: test 2 pins the aim's soonest to `(mark - breathFrom) / maxRun` on the real engine on 2-2;
   test 3 (new) pins the arrival point: with his middle 12 px short of the mark (x + width / 2 10 px past it) the row is noted arrived after
   one frame; test 4 (new) lists the two breathFrom readers by name and fails on any other engine.ts reader of it.
+- `src/game/heroMidRead.test.ts` (the audit, the lead's accepted proposal 5:54 PM): test 6 pins findTarget's found-or-not for every decision
+  topic (trunk, vine, rope, log, foe, ledge) the same from his middle and from px + pw / 2, on the real engine's view of 1-7, 3-4, 5-4 and
+  8-5 (picked by `logs/tools/topicprobe.test.ts`, log `logs/repro/topicprobe-raw.txt`), every 157 px and 11 px either side of every vine,
+  foe and rope end; test 7 lists every findTarget caller in src/ and tools/ by its line as decides or draws, and fails on a new caller or on
+  gap/water in a decision's topics (gap and water are the only cases whose filter reads cx). The header names findTarget. No code reverted.
 
 ## Found (first, for ENG-WATCH: the lead's word)
 **The true-middle read is self-consistent but is not the live game's play.** `logs/repro/padRide-diag.diff`: the base engine UNCHANGED, only the
@@ -31,7 +36,10 @@ every row rises 0.077 s later against where he physically is, on a lead of 0.1 s
 same play would need near 122 px (a re-tune the ruling forbids). The design question (should the breath watch read his middle, with near
 and lead re-proven) belongs to the job that settles every "where is he" read (ENG-WATCH).
 
-__FOUND_MORE__
+**The audit's item 2, corrected (my miss, corrected before a line was built):** I first named dotGuidePerch.ts findTarget (W4MID moved its
+cx to his middle) as deciding play, from its callers alone. Its decision callers (the tip queue's `gone` on the page DotGuide.tsx:318 and in
+the bots tools/inspect/firsttimer.ts:1115; the struggle help DotGuide.tsx:1674) read only whether a target is found, and for their topics
+that never reads cx: cx only ranks candidates (drawn) and filters gap/water, which only drawing callers ask for. Now pinned (tests 6, 7).
 
 ## The bar
 | bar item | counts line | log |
@@ -39,10 +47,14 @@ __FOUND_MORE__
 | padRide.test 27/27 | head 6f02fb938 `# pass 27` `# fail 0` `EXIT 0` | logs/repro/padRide-head.txt |
 | heroMidRead gate green | head `# pass 5` `# fail 0` `EXIT 0` | logs/repro/heroMidRead-head.txt |
 | heroMidRead red with the fix planted out (both readers back on heroMid, breathFrom kept) | `# pass 2` `# fail 3` `EXIT 1` (tests 2, 3 by behaviour, 4 by source) | logs/repro/heroMidRead-planted.txt |
-| tsc | `npx tsc --noEmit -p .` printed nothing, exit 0 | __TSC__ |
-__SET__
+| tsc | `npx tsc --noEmit -p .` printed nothing, `TSC 0`, at ba9799671 (and at each commit) | run in the tree, no log file |
+| heroMidRead at ba9799671 (with the findTarget pins) | `# pass 7` `# fail 0` `EXIT 0` | logs/repro/heroMidRead-h5.txt |
+| findTarget pin red, planted cx filter on trunk | `# pass 5` `# fail 1`: '1-7 x 19161 facing 1 trunk: from his middle true, from px + pw / 2 false' | logs/repro/heroMidRead-planted-findTarget.txt |
+| caller pin red, planted 'gap' in firsttimer.ts GONE_TOPICS | `# pass 6` `# fail 1`: "GONE_TOPICS asks for gap or water" | logs/repro/heroMidRead-planted-gonegap.txt |
+| every test file importing breathAim / heroPoint / the breath watch, each alone, at 6f02fb938 (engine src unchanged to the head) | barRows `# pass 8 # fail 0`; breathAim `# pass 3 # fail 0`; heroMidRead `# pass 5 # fail 0`; perchMid `# pass 4 # fail 0`; tempo `# pass 6 # fail 0`; padRide `# pass 27 # fail 0`. No red: none mine, no open fault, none inherited | logs/repro/set-*-head.txt, padRide-head.txt |
 | the probe: live stages with breathing rows | `breathprobe.ts` (logs/tools/), every non-secret stage built as the game builds it, both settings, layouts 1-4, breathsAhead's own filter: **1 stage, 2-2** (4 rows, 10 pads) on main and on head. So the brief's "three stages" is one | logs/repro/breathprobe-{main,head}.txt |
-__CAST__
+| castBots 2-2 seeds 1-40 both settings, main c5c433d56 vs head 6f02fb938 | summary lines identical (every tier PASS 40/40; child normal 369.7 s / lives 107, middle normal 208.9 s / 73, expert normal 180.2 s / 38); rows `ROWS IDENTICAL 360/360` (sorted byte compare). No row moved, so no reader to trace | logs/repro/cast-2-2-{main,head}.{txt,jsonl} |
+__CAST45__
 __LOCK__
 
 ## The audit: every reader ENG-W4MID moved (t-eng-w4mid 2b2428a60, code 2ea813937, base ef5b7fc68), lines on THIS base a3606cc4f
@@ -53,21 +65,21 @@ Labels are the heroMidRead gate's own header (base): the breath watch and the HU
 |---|---|---|---|---|
 | engine.ts:753 | drum doubling (drumDoubled) | heard | no: sound.drumTick only | n/a (W4MID castBots 2-9 vs ef5b7fc68: equal counts) |
 | engine.ts:1813 | heroScreenPoint (HUD pickup flight) | drawn | no | n/a |
-| engine.ts:2196 | breath arrivals (noteArrivals) | decides play | YES | W4MID: castBots 2-2 vs its base ef5b7fc68, NOT live; it MOVED (Normal child/middle/expert lives and times). **Now back on the live read (this job)**; __CAST_SHORT__ |
+| engine.ts:2196 | breath arrivals (noteArrivals) | decides play | YES | W4MID: castBots 2-2 vs its base ef5b7fc68, NOT live; it MOVED (Normal child/middle/expert lives and times). **Now back on the live read (this job)**; castBots 2-2 main vs head: identical, 360/360 rows |
 | engine.ts:7366 | breath aim (aimBreaths) | decides play | YES | as above |
 | engine.ts:7628 | water sign rattle (x, and feet y+48 -> y) | drawn | no: signRattle drawing only | n/a |
 | engine.ts:7679 / :7684 | water drawn over him in a zone | drawn | no (no stage has water zones: W4MID REPORT) | n/a |
 | engine.ts:8475 | off-screen thing marks | drawn | no | n/a |
 | engine.ts:9981 | slide overlay | drawn | no | n/a |
 | engine.ts:10104 / :10106 | Meeca's thought-box keep-out | drawn | no | n/a |
-| dotGuidePerch.ts:103 | **findTarget** (cx = his middle) | "draw only" (W4MID's page list) | **YES: wrongly labelled.** findTarget decides a tip's `gone` in the tip queue, on the page (DotGuide.tsx:318) and in the bots (tools/inspect/firsttimer.ts:1115), for topics trunk, vine, rope, log, foe: which of Dot's tips are dropped | **NONE against live.** Only incidentally inside W4MID's castBots 2-2 / 2-9 / 4-5 runs vs ef5b7fc68. Touches every stage that tips a trunk, vine, rope, log or foe |
+| dotGuidePerch.ts:103 | findTarget (cx = his middle) | "draw only" (W4MID's page list) | its cx moves only drawing: the decision callers (`gone` DotGuide.tsx:318 and firsttimer.ts:1115; struggle help DotGuide.tsx:1674) read found-or-not, which does not read cx for their topics | no run against live; the reason it cannot move a decision is now a test (heroMidRead 6, 7) with two plants; castBots 2-2 identical to live includes it |
 | dotGuidePerch.ts:261 choosePerch, :482 pokeyRect, :604/:610/:615 landingRects, :672/:673 aheadZone, :733/:742/:751/:766 actionRects | Dot's perch and the boxes she keeps off | draw only | no: page layout only; no bot reads them (firsttimer imports findTarget only) | n/a |
 | DotGuide.tsx:1296 | Dot's look toward him | draw only | no | n/a |
 | seeThrough.ts:42 | HUD fade-under-him box | draw only | no | n/a |
 | w4Net.ts tripBox / tripHazard (`him`), w4Play.ts knotHim | Dot's trip hazard box starts beside him | W4MID: "the one play change" | YES (4-5's timed knot: whether a gust or rock pauses her trip) | castBots 4-5 vs ef5b7fc68 identical (W4MID), NOT vs live main |
 | w4Play.ts frondHim, dotAtKnot / dotBeside, drawSpotMark rim, the slit view's left edge | where Dot and the marks are drawn | draw only | no | n/a |
 
-Named to the lead: findTarget (no run against live; most stages) and the 4-5 trip box (compared with ef5b7fc68 only).
+Named to the lead (checkpoint 4, 5:50 PM): findTarget (then corrected, 5:54 PM) and the 4-5 trip box (compared with ef5b7fc68 only; now castBots 4-5 main vs head, above).
 
 ## Learned
 - A toy that measures "arrival" with its own copy of a reader goes red when the engine's reader moves, and the red does not by itself say
