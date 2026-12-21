@@ -176,5 +176,5 @@ Heap after GC across the 12 loads: 64.6 -> 85 MB by the 9th load, then flat (84.
   heights), compare exactly those, and nothing else needs to match.
 
 ## Hours and cost
-2:12 PM to 4:43 PM ET (session made 2:10 PM ET), about 2 h 35 min (budget 2 h, hard stop 3 h: over the budget, inside the hard stop; the
+2:12 PM to 4:43 PM ET (session made 2:10 PM ET), about 2 h 31 min (budget 2 h, hard stop 3 h: over the budget, inside the hard stop; the
 parallel test, castBots and darkBots runs took the last hour). Cost: get_session gives no cost figure (model and effort only: Opus 5.5, high).
