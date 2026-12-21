@@ -26,7 +26,7 @@ import { ROCK, rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { KNOT_MARK_FADE, WAIT_CUE, spotGlow, dotBeside, type HimAt, WAIT_LINE, besideDot, besidePlace, caughtAt, dotWaitAt, nearSpot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, knotWaitKind, newKnot, newWaitCue, stepKnot, stepWaitCue, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes, type WaitCue, type WaitKind } from './w4Kit.ts';
+import { KNOT_MARK_FADE, WAIT_CUE, WAIT_OFF_LINE, spotGlow, dotBeside, type HimAt, WAIT_LINE, besideDot, besidePlace, caughtAt, dotWaitAt, nearSpot, chimeHeard, chimeLean, chimeSeen, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, knotWaitKind, newKnot, newWaitCue, stepKnot, stepWaitCue, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes, type WaitCue, type WaitKind } from './w4Kit.ts';
 import { NET, stillOnNet, type Net } from './net.ts';
 import { drawSlitPatch, drawTangledDot } from './netArt.ts';
 import { SLIT_CUE, SLIT_WHERE, atSlit, byFarKnot, dotAtSlit, newScout, newSlit, newSlitCue, scoutAt, slitMark, slitOpen, slitTimes, stepScout, stepSlit, stepSlitCue, tripHazard, type ScoutState, type Slit, type SlitCue, type SlitState, type SlitTimes } from './w4Net.ts';
@@ -291,6 +291,8 @@ export class W4Play {
   private slitNear: boolean[] = [];
   /** by slit: how long he has hung still in the wrong place, and when she last said where (w4Net.ts stepSlitCue) */
   private slitCue: SlitCue[] = [];
+  /** each slit's "Not there!" was taken down as he got to the tear (ENG-MIDPLAY) */
+  private slitDown: boolean[] = [];
   /** by knot: he keeps still near it but off its place (w4Kit.ts WAIT HELP: Dot goes to the place and says where; ENG-WAITHELP) */
   private knotCue: WaitCue[] = [];
   /** by patience spot: a frond's wait help (only fronds have one: the buds' painted pad and the mist's settle glow are on the place
@@ -367,6 +369,7 @@ export class W4Play {
     this.slits = (w4.slits ?? []).map(() => newSlit());
     this.slitNear = (w4.slits ?? []).map(() => false);
     this.slitCue = (w4.slits ?? []).map(() => newSlitCue());
+    this.slitDown = (w4.slits ?? []).map(() => false);
     this.knotCue = (w4.knots ?? []).map(() => newWaitCue());
     this.frondCue = (w4.patience ?? []).map(() => newWaitCue());
     this.frondDoneAt = (w4.patience ?? []).map(() => undefined);
@@ -519,11 +522,11 @@ export class W4Play {
         const kind: WaitKind | null = now.done || shaded[i] ? null : 'frond';
         let c = this.frondCue[i] ?? newWaitCue();
         if (c.kind !== kind) {
-          if (c.kind && c.at > -Infinity) h.unsay?.(WAIT_LINE[c.kind]);
+          if (c.kind && c.at > -Infinity && !c.down) h.unsay?.(WAIT_LINE[c.kind]);
           c = newWaitCue(kind);
         }
         const near = !!kind && p.netId === undefined && nearSpot(s, s.y, p.x, p.y, s.dir ?? 1);
-        this.frondCue[i] = this.stepWait(c, near, near && still && !here, dt, h);
+        this.frondCue[i] = this.stepWait(c, near, near && still && !here, dt, h, near && here);
       }
       if (s.kind === 'bud') {
         // its pad goes up as it lifts, and he with it while he stands on it (stepW4 runs before he moves: he is on its new top)
@@ -631,9 +634,15 @@ export class W4Play {
       const home = (h.nets ?? []).find((n) => !n.off && s.x >= n.x0 && s.x <= n.x1 && s.y >= n.top && s.y <= n.bottom);
       const near = now.phase === 'shut' && tied && p.netId !== undefined && (p.netId === home?.id || (!!far && byFarKnot(far, p.x, p.y, NET.hands)));
       this.slitNear[i] = near;
-      const cue = stepSlitCue(this.slitCue[i], near && stillOnNet(p) && !atSlit(s, p.x, p.y, this.st), dt, h.t);
+      const onSlit = near && atSlit(s, p.x, p.y, this.st);
+      const cue = stepSlitCue(this.slitCue[i], near && stillOnNet(p) && !onSlit, dt, h.t);
       this.slitCue[i] = { t: cue.t, at: cue.at };
       if (cue.say && SLIT_WHERE) h.say?.(SLIT_WHERE, 3.4);
+      // (its "Not there!" comes down the moment he is at the tear, said here and up or waiting: ENG-MIDPLAY, the lead 12-20)
+      if (onSlit && cue.at > -Infinity && !this.slitDown[i]) {
+        this.slitDown[i] = true;
+        h.unsay?.(SLIT_WHERE);
+      }
     });
 
     // she scouts: on a net with a marked way she sits on the next hold he needs (w4Net.ts); not while she is out on a knot or a slit
@@ -1208,38 +1217,47 @@ export class W4Play {
     const kind = knotWaitKind(k, st.phase);
     let c = this.knotCue[i] ?? newWaitCue();
     if (c.kind !== kind) {
-      if (c.kind && c.at > -Infinity) h.unsay?.(WAIT_LINE[c.kind]);
+      if (c.kind && c.at > -Infinity && !c.down) h.unsay?.(WAIT_LINE[c.kind]);
       c = newWaitCue(kind);
     }
-    let near = false, stuck = false;
+    let near = false, stuck = false, on = false;
     if (kind === 'netKnot') {
       // (on the net its spot is on, anywhere but the spot)
       const n = netAt(h.nets ?? [], knotSpotX(k), k.ground);
       near = !!n && p.netId === n.id;
-      stuck = near && stillOnNet(p) && !underKnot(k, p.x, p.y);
+      on = near && underKnot(k, p.x, p.y);
+      stuck = near && stillOnNet(p) && !on;
     } else if (kind === 'tangle') {
       // (on the net she is caught in, anywhere but beside her)
       const d = caughtAt(k);
       const n = netAt(h.nets ?? [], d.x, d.y);
       near = !!n && p.netId === n.id;
-      stuck = near && stillOnNet(p) && !besideDot(k, p.x, p.y);
+      on = near && besideDot(k, p.x, p.y);
+      stuck = near && stillOnNet(p) && !on;
     } else if (kind === 'groundKnot') {
       // (standing on the knot's ground near its spot, anywhere but the spot)
       near = p.netId === undefined && nearSpot(k, k.ground, p.x, p.y);
-      stuck = near && still && !underKnot(k, p.x, p.y);
+      on = near && underKnot(k, p.x, p.y);
+      stuck = near && still && !on;
     }
-    this.knotCue[i] = this.stepWait(c, near, stuck, dt, h);
+    this.knotCue[i] = this.stepWait(c, near, stuck, dt, h, on);
   }
 
-  /** a wait cue's frame: she says its row's line once a stage (w4Kit.ts stepWaitCue) */
-  private stepWait(c: WaitCue, near: boolean, stuck: boolean, dt: number, h: W4Host): WaitCue {
+  /** a wait cue's frame: she says its row's line once a stage (w4Kit.ts stepWaitCue). `on`: he is on its place now: a "Not there!" said
+   *  at this piece comes down at once (w4Kit.ts WAIT_OFF_LINE, ENG-MIDPLAY), as the slit's does (stepW4) */
+  private stepWait(c: WaitCue, near: boolean, stuck: boolean, dt: number, h: W4Host, on: boolean): WaitCue {
     const kind = c.kind;
     const n = stepWaitCue(c, near, stuck, dt, h.t, !!kind && this.waitHeard.has(kind));
     if (kind && n.say && WAIT_LINE[kind]) {
       this.waitHeard.add(kind);
       h.say?.(WAIT_LINE[kind], 3.4);
     }
-    return { kind, t: n.t, at: n.at, out: n.out };
+    let down = c.down;
+    if (kind && on && n.at > -Infinity && !down && WAIT_OFF_LINE[kind]) {
+      h.unsay?.(WAIT_LINE[kind]);
+      down = true;
+    }
+    return { kind, t: n.t, at: n.at, out: n.out, ...(down ? { down } : {}) };
   }
 
   dotOut(): boolean {

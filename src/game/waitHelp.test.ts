@@ -234,6 +234,32 @@ for (const row of ROWS) {
   }
 }
 
+// (ENG-MIDPLAY, the lead 12-20) a "Not there!" card is wrong the moment he is on the place: it comes down then, the knot picked or not
+// (it stayed up until the knot left its wait, so he read "Not there!" hanging on the glowing spot). The rows whose words say he is off
+// the place; the tangle's and the frond's words hold on it and come down once the piece is done (above)
+for (const row of ROWS.filter((q) => q.words.startsWith('Not there!'))) {
+  for (const s of ['normal', 'easy'] as const) {
+    test(`${row.name}, ${s}: the "Not there!" card comes down the moment he is on the place, before the piece is done`, () => {
+      play(row.toy, s, (r, card, clock) => {
+        row.off(r);
+        for (let i = 0; i < 30 * 3 && cardNow() !== row.words; i++) r.frame({});
+        assert.equal(cardNow(), row.words, `the line is on the card (shown: ${JSON.stringify(card())})`);
+        const up = clock();
+        row.place(r);
+        r.frame({});
+        assert.ok(!row.done(r), 'the piece is not done yet');
+        assert.ok(r.passed.some((q) => q.text === row.words), `the engine took it down as he got on the place (passed: ${JSON.stringify(r.passed)})`);
+        // (a card up less than the page's least time to read stays that long and no longer: GuideQueue.clear, GUIDE.minShowMs)
+        while (cardNow() === row.words && clock() - up < GUIDE.minShowMs / 1000 + 0.1) r.frame({});
+        console.log(`# ${row.name}, ${s}: card down ${(clock() - up).toFixed(2)} s after it went up; piece done then: ${row.done(r)}`);
+        assert.notEqual(cardNow(), row.words, 'not on the card while he is on the place');
+        for (let i = 0; i < 30 * 3; i++) r.frame({});
+        assert.notEqual(cardNow(), row.words, 'and it does not come back');
+      });
+    });
+  }
+}
+
 for (const s of ['normal', 'easy'] as const) {
   test(`${s}: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)`, async () => {
     // (the engine's 110 px, engine.ts updateCamera; on a base without the export, the same number)

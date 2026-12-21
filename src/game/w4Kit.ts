@@ -221,6 +221,10 @@ export const WAIT_CUE = { stuck: 2, far: 200, frame: 1, over: 52, lift: 130 } as
 export type WaitKind = 'netKnot' | 'tangle' | 'groundKnot' | 'frond';
 /** each one's row in dotLinesData.ts (a change of words is a text edit in that one row) */
 export const WAIT_LINE_ID: Readonly<Record<WaitKind, string>> = { netKnot: 'w4.wait.netKnot', tangle: 'w4.wait.tangle', groundKnot: 'w4.wait.groundKnot', frond: 'w4.wait.frond' };
+/** the rows whose words say he is in the WRONG place ("Not there!"): said at a piece, their card comes down the moment he is on its place,
+ *  done or not (ENG-MIDPLAY, the lead 12-20: the card said "Not there!" while he hung on the glowing spot until the knot was picked). The
+ *  others' words still hold on the place ("Hang still right beside me", "Stand still right here"): they come down once the piece is done */
+export const WAIT_OFF_LINE: Readonly<Record<WaitKind, boolean>> = { netKnot: true, tangle: false, groundKnot: true, frond: false };
 export const WAIT_LINE: Readonly<Record<WaitKind, string>> = Object.fromEntries(
   (Object.keys(WAIT_LINE_ID) as WaitKind[]).map((k) => [k, DOT_LINES.find((q) => q[0] === WAIT_LINE_ID[k])?.[5] ?? '']),
 ) as Record<WaitKind, string>;
@@ -234,6 +238,8 @@ export interface WaitCue {
   at: number;
   /** Dot is out at the place, waiting for him */
   out: boolean;
+  /** its "Not there!" card was taken down as he got on the place (WAIT_OFF_LINE) */
+  down?: boolean;
 }
 export const newWaitCue = (kind: WaitKind | null = null): WaitCue => ({ kind, t: 0, at: -Infinity, out: false });
 
