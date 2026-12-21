@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:12 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 8:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -57,7 +57,7 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - W5-SCOUT session_01FhBbYNvXCSPSUGvm8kMDMg STARTED 8:12 PM (briefs-1220/w5-scout.txt; t-w5-scout): step 1 of Matt's 8:10 PM way. Budget 50 min, hard stop 1 h 10.
 
 ## Next, in order (Sun 12-20, from 7 PM)
-1. Matt said PUSH 8:10 PM: REL-48 opens the PR (not a draft); after his merge: the deploy, the APK on Releases, the site.
+1. Matt said PUSH 8:10 PM: PR #93 OPEN (not a draft, head 2388292ea, clean); after his merge: the deploy, the APK on Releases, the site.
 2. World 5 by Matt's 8:10 PM way: W5-SCOUT's 3 games a level -> a choice page for Matt -> his picks -> 3 pitch agents.
 3. SOILSEAM's feather (the lead looks at the lip crops), AIRFAST2 items 3-5, MIDPLAY's checkpoints.
 4. DIRECT-49B once AIRFAST2 is accepted (stageSheets #794: W4_FALL_STAGES lacks 4-9 is the level line's).
@@ -165,3 +165,4 @@ CARRIED: 8-9 Normal unbeaten by every bot tier (0/40, base; MIDPLAY 12-20); chil
 - 8:02 PM: MIDPLAY 8-9 adult Easy traced (69a59939c, REPORTED): one run (seed 4, fails on both at a sealed door) 3 -> 6 hits; the danger watch alone returns base: covered by the 7:52 ruling A.
 - 8:11 PM: MATT 8:10 PM: "So let's do the push right now." REL-48 told to open the PR (release-0.10.16 2388292ea -> main, not a draft). And World 5's way (verbatim in Matt's rulings): 3 games a level with why, he picks, 3 pitch agents, the lead pitches, he picks the main one, the lead adds the best of the other two. W5-SCOUT brief written.
 - 8:12 PM: W5-SCOUT STARTED 8:12 PM (session_01FhBbYNvXCSPSUGvm8kMDMg, designer, high). The three 12-19 raters archived (R2 $8.87 now; R1 $12.20 and R3 $8.78 were already archived).
+- 8:13 PM: REL-48's create-PR call was DENIED by its own session's permission check; it did not retry. The lead opened it from this session on Matt's word: PR #93 https://github.com/mshaffe1111/Sloths-Adventure-/pull/93, release-0.10.16 -> main, draft false, head 2388292ea, mergeable clean (CHECKED via the API). Body = REL-48's PR-BODY.md with the lead's session line. W5-SCOUT start 8:13 (t-w5-scout at 73015faee).
