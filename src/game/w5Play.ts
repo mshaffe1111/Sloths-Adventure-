@@ -14,7 +14,9 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, newSeam, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SeamState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { cocoonStop, onRest, type SwayBloom } from './w5Kit.ts';
+import { cocoonStop, onRest, STUMP, stumpPetalAt, stumpSpot, type SwayBloom } from './w5Kit.ts';
+import { full, isStill, newPatience, onSpot, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
+import { heroFeet, heroMid } from './heroPoint.ts';
 import { W5_POUCH } from './w5Lines.ts';
 import { readMs } from './dotGuide.ts';
 import {
@@ -22,7 +24,7 @@ import {
   drawPennant, drawPiece, drawPinkBell, drawShrineArt, drawSilkOnPokey, drawSilkSheet, drawSleepyOnPokey, drawSteam, drawTeaTable, drawTeapot, drawThread,
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
-import { w5ArtReady, w5Height, type W5Piece as ArtPiece } from './w5Art.ts';
+import { drawW5, w5ArtReady, w5Height, type W5Piece as ArtPiece } from './w5Art.ts';
 import { drawSeamstress, drawW5Spider, seamHeadDx, seamTop, warmW5Butler, warmW5Seamstress, warmW5Spider, type ButlerPose } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
 import { drawAura } from './readable.ts';
@@ -95,6 +97,12 @@ export class W5Play {
   /** the soft platforms (Platform.soft), found once */
   private softPlats: Platform[];
   private platformsRef: Platform[];
+  /** stand-to-find: each stump's spot and its state (patience.ts: the fill's timing lives there, once), when its petal came out, and
+   *  which stump hides each petal (by the collectible's id) */
+  private readonly stumpSpots: PatienceSpot[];
+  private stumpSt: PatienceState[];
+  private stumpOutAt: number[];
+  private readonly stumpOf = new Map<number, number>();
   /** he has moved since the stage started (or since a respawn): standing on soft at the start, reading Dot's first line, never sits him */
   private moved = false;
   /** seconds of sleepiness left (a cake, the steam, the Butler's tray), and how long this spell of it was (the moon's ring) */
@@ -184,6 +192,10 @@ export class W5Play {
     if (w5.seamstresses?.length) warmW5Seamstress();
     this.silks = vines.filter((v) => v.silk);
     this.softPlats = platforms.filter((q) => q.soft);
+    this.stumpSpots = (w5.stumps ?? []).map(stumpSpot);
+    this.stumpSt = this.stumpSpots.map(() => newPatience());
+    this.stumpOutAt = this.stumpSpots.map(() => -1);
+    (w5.stumps ?? []).forEach((s, i) => this.stumpOf.set(s.petalId, i));
     this.platformsRef = platforms;
   }
 
@@ -222,13 +234,21 @@ export class W5Play {
     return px > o.x - o.w / 2 - 12 && px < o.x + o.w / 2 + 12 && py >= o.y - CUP_REACH && py <= o.y + 6;
   }
 
-  /** a petal in a shut orchid's cup cannot be picked (or seen) */
+  /** a petal in a shut orchid's cup cannot be picked (or seen); a stump's petal is hidden in it until it has popped out (drawn by
+   *  drawBack while it pops) */
   shut(c: Collectible): boolean {
+    const k = this.stumpOf.get(c.id);
+    if (k !== undefined) return !(this.stumpOutAt[k] >= 0 && this.clock - this.stumpOutAt[k] >= STUMP.pop);
     const i = this.orchidOf.get(c.id);
     if (i === undefined) return false;
     return !orchidAt(this.w5.orchids![i], this.clock).picks;
   }
 
+  /** the stumps as patience spots, for the bots' STILL_SKILL (firsttimer.ts stillPlan reads World 4's spots the same way). A stump is
+   *  done for him once its petal is out AND down where he stands (STUMP.pop after it filled): what he waited for is the petal */
+  get stumpView(): { spots: readonly PatienceSpot[]; spot(i: number): PatienceState; spotFull(i: number): boolean; shaded(i: number): boolean } {
+    return { spots: this.stumpSpots, spot: (i) => this.stumpSt[i], spotFull: (i) => this.stumpOutAt[i] >= 0 && this.clock - this.stumpOutAt[i] >= STUMP.pop + 0.1, shaded: () => false };
+  }
   /** he was on soft ground (free, on the ground) last frame: the bots' SOFT_SKILL keeps him moving there */
   get onSoft(): boolean {
     return this.onSoftNow;
@@ -308,8 +328,10 @@ export class W5Play {
     // SOFT GROUND (the world's rule, w5Kit.ts SOFT): soft droops his eyes; stopped on it, he sits, held in silk until he wiggles free
     if (h.steer !== 0 || !p.grounded) this.moved = true;
     const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), ...chairSeats];
-    const span = this.soft.phase === 'free' && this.moved && !p.climbing && !p.hanging ? spans.find((sp) => onSoftSpan(sp, p.x, p.y, p.grounded)) : undefined;
-    this.onSoftNow = !!span;
+    // (on soft at all, for the stumps and the bots; a seat only takes him once he has moved since the start or a respawn)
+    const under = !p.climbing && !p.hanging ? spans.find((sp) => onSoftSpan(sp, heroMid(p), heroFeet(p), p.grounded)) : undefined;
+    this.onSoftNow = !!under;
+    const span = this.soft.phase === 'free' && this.moved ? under : undefined;
     const stopped = p.grounded && Math.abs(p.vx) < SOFT.still && h.steer === 0;
     const r = stepSoft(this.soft, { onSoft: !!span || this.soft.phase !== 'free', stopped, steer: h.steer, poke: !!h.poke }, dt, !!h.easy);
     this.soft = r.s;
@@ -348,6 +370,22 @@ export class W5Play {
     // (his sleepy frames: heroStandard.ts stdPick reads this)
     const step = droopStep(this.soft.droop);
     p.sleepy = step === 0 && this.soft.phase === 'free' ? undefined : { droop: step, seat: this.soft.phase === 'free' ? null : this.soft.phase };
+
+    // STAND-TO-FIND (patience.ts kind 'stump'): standing still against a stump fills it, never on soft ground; full, its petal pops out.
+    // (Dot's line comes as the FIRST stump comes into view, the taught one. There is NO "fly to the spot" wait help for a stump (World
+    //  4's frond has one, w4Play.ts frondCue): the lead's ruling 12-21, the others are secrets and stay secrets)
+    const still = isStill(p) && h.steer === 0 && !p.climbing && !this.onSoftNow && this.soft.phase === 'free';
+    (w5.stumps ?? []).forEach((s, i) => {
+      if (this.stumpOutAt[i] < 0 && ahead(s.x, s.y)) h.tip(said(W5_TEACH.stump), W5_TEACH.stump, 4);
+      const here = onSpot(this.stumpSpots[i], heroMid(p), heroFeet(p));
+      const was = this.stumpSt[i];
+      const now = stepPatience(this.stumpSpots[i], was, here && !this.onSoftNow, still, dt);
+      this.stumpSt[i] = now;
+      if (full(this.stumpSpots[i], now) && this.stumpOutAt[i] < 0) {
+        this.stumpOutAt[i] = h.t;
+        h.sfx('free');
+      }
+    });
 
     // sleepiness (a cake, the steam): it wears off
     this.sleepy = Math.max(0, this.sleepy - dt);
@@ -504,6 +542,27 @@ export class W5Play {
     return { cakesAvoided: this.traysKnocked + uneaten, orchidPetals, silkShed: this.silkShed };
   }
 
+  /** a find stump (the painted bare stump), its sparkle while its petal is still in it, and the petal popping out of it */
+  private drawStump(ctx: CanvasRenderingContext2D, s: { x: number; y: number }, i: number, t: number) {
+    drawW5(ctx, 'fernStump', s.x, s.y + 4, STUMP.w);
+    const out = this.stumpOutAt[i];
+    if (out < 0) {
+      // (the sparkle: the painted spark, twinkling on the stump's top edge; brighter as he fills it)
+      const k = Math.min(1, this.stumpSt[i].level);
+      const f = Math.floor(t * 10 + i * 3) % 6;
+      const a = 0.65 + 0.35 * Math.abs(Math.sin(t * 3.1 + i)) ;
+      drawFx(ctx, `spark${f}`, s.x + STUMP.w * 0.18, s.y - STUMP.h * 0.92, 30 + 16 * k, { alpha: Math.min(1, a + 0.3 * k) });
+      return;
+    }
+    const u = (this.clock - out) / STUMP.pop;
+    if (u >= 1) return;
+    // (up out of the stump's top in a little arc, and down to walking height where he stands: then the engine draws it as any petal, and
+    //  he picks it)
+    const to = stumpPetalAt({ x: s.x, y: s.y, petalId: 0 });
+    const y0 = s.y - STUMP.h * 0.8;
+    drawPetal(ctx, i, to.x, y0 + (to.y - y0) * u - Math.sin(u * Math.PI) * STUMP.arc, 26, u * 6, 1, Math.min(1, u * 3));
+  }
+
   /** the top of the floor under x nearest to y (a platform's top within a storey of it), or null: none there */
   private floorAt(x: number, y: number): number | null {
     let best: number | null = null;
@@ -529,6 +588,9 @@ export class W5Play {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
+    (w5.stumps ?? []).forEach((s, i) => {
+      if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
+    });
     (w5.carvings ?? []).forEach((c, i) => {
       if (vis(c.x, 200)) drawCarving(ctx, c, i * 13 + 5);
     });

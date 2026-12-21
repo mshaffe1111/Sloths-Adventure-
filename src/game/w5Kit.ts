@@ -22,6 +22,7 @@
  * Pure (no canvas, no engine): the stage builder, the engine (w5Play.ts) and the tests agree on what each one is doing.
  */
 import { cycle3 } from './clock.ts';
+import type { PatienceSpot } from './patience.ts';
 import type { Vine } from './types.ts';
 
 // ───────────────────────────── soft ground (the world's one rule) ─────────────────────────────
@@ -158,6 +159,39 @@ export const onSoftSpan = (sp: SoftSpan, px: number, feetY: number, grounded: bo
 
 /** where the pop sets him down: past the soft's end on the side he came from (`back` -1 left, 1 right) */
 export const popLanding = (sp: SoftSpan, back: -1 | 1): number => (back < 0 ? sp.x0 - SOFT.past : sp.x1 + SOFT.past);
+
+// ───────────────────────────── stand-to-find (5-1, 5-3, 5-7's note, 5-8) ─────────────────────────────
+
+/** a bare stump with a sparkle, its feet on the floor at (x, y): stand still against it and, full, its hidden petal (`petalId`, a
+ *  collectible the stage laid) pops out of it (patience.ts kind 'stump': the fill's timing lives there, once) */
+export interface FindStump {
+  x: number;
+  y: number;
+  petalId: number;
+  /** the level's own name for it */
+  id?: string;
+}
+
+export const STUMP = {
+  /** his middle this close to the stump's middle (px) is standing against it */
+  reach: 46,
+  /** seconds of standing still to fill once settled (patience.ts PATIENCE.settle first: about a second in all) */
+  fill: 0.65,
+  /** the painted stump's width and height as drawn (px; about 0.8 of Pokey: a thing he stands by, never on) */
+  w: 84,
+  h: 76,
+  /** the petal's pop out of it: how long (s), how high its arc goes over the stump's top (px), and where it comes down: at walking height
+   *  (px over the floor, the game's petal height: lay.ts PETAL_UP), in front of the stump, where he stands to be picked */
+  pop: 0.55,
+  arc: 40,
+  float: 34,
+} as const;
+
+/** the stump's patience spot (patience.ts): where to stand, and its fill */
+export const stumpSpot = (s: FindStump): PatienceSpot => ({ kind: 'stump', ...(s.id ? { id: s.id } : {}), x0: s.x - STUMP.reach, x1: s.x + STUMP.reach, y: s.y, fill: STUMP.fill });
+
+/** where its petal comes down once out (its middle): at walking height over the stump's spot */
+export const stumpPetalAt = (s: FindStump): { x: number; y: number } => ({ x: s.x, y: s.y - STUMP.float });
 
 /** how he wobbles as he pulls against the silk in the seat (W5Play.wobble): world px, how quick; how long after a wiggle */
 export const WOBBLE = { px: 5, rate: 38, hold: 0.3 } as const;
@@ -809,6 +843,8 @@ export interface W5Extras {
   petals?: boolean;
   /** 5-5: the rest branch where the orchids hang in rows, and the pouch scene played on it (w5Play.ts, w5Lines.ts W5_POUCH) */
   rest?: RestBranch;
+  /** stand-to-find: bare stumps with a sparkle, each hiding a petal (laid by data: lay.ts Beat.stumps) */
+  stumps?: FindStump[];
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -835,6 +871,8 @@ export const W5_TEACH = {
   /** the soft-ground rule (the lead's words, 12-21; w5Soft.test.ts holds them verbatim): his eyes first droop on soft; he first sits */
   soft: 'Soft makes you sleepy, Pokey. Don\'t stop on it.',
   sat: 'Wiggle! Left, right, left, right!',
+  /** the first stump with a sparkle (the lead's words, 12-21) */
+  stump: 'A sparkle on bare bark. Stand by it a moment.',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',

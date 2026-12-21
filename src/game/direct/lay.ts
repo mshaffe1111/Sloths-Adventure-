@@ -47,6 +47,7 @@ import type { Gate } from '../pieces/gatePiece.ts';
 import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
+import { STUMP, stumpPetalAt, type FindStump } from '../w5Kit.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
@@ -292,6 +293,9 @@ export interface Beat {
   spores?: Array<{ x0: number; x1: number; floor: number; period: number; warn: number; active: number; offset?: number }>;
   /** petals in a row on a floor: the first one's x, how many, how far apart */
   petals?: Array<Spot & { n: number; apart?: number }>;
+  /** STAND-TO-FIND (World 5, ENG-W5A; w5Kit.ts FindStump, w5Play.ts): a bare stump with a sparkle on a floor at x; stand still against it
+   *  about a second and its hidden petal pops out. Bark only: never laid over soft ground (stumpFaults). A secret, never the way on */
+  stumps?: Array<Spot & { id?: string }>;
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -585,6 +589,23 @@ export interface DirectLevel {
 /** what a toy's patience hook lays: the platforms its spots make (their ids from `firstId` on) and the spots */
 export interface ToyPatience { platforms: Platform[]; spots: PatienceSpot[] }
 
+/**
+ * The stand-to-find stumps' faults (none: they may be laid): each stands on a floor that runs under the whole of its spot (where he
+ * stands against it, STUMP.reach either side), on its top, and that floor is bark: never soft (a stump on soft could never be filled:
+ * stopping there sits him, w5Kit.ts SOFT)
+ */
+export function stumpFaults(stumps: readonly FindStump[], platforms: readonly Platform[]): string[] {
+  const out: string[] = [];
+  for (const s of stumps) {
+    const x0 = s.x - STUMP.reach, x1 = s.x + STUMP.reach;
+    const under = platforms.filter((q) => Math.abs(q.y - s.y) < 1 && q.x <= x1 && q.x + q.width >= x0);
+    const covered = under.some((q) => q.x <= x0 && q.x + q.width >= x1);
+    if (!covered) out.push(`the stump at ${s.x} has no floor under the whole of its spot (${x0}..${x1} at ${s.y})`);
+    if (under.some((q) => q.soft)) out.push(`the stump at ${s.x} stands on soft ground: it could never be filled`);
+  }
+  return out;
+}
+
 /** a TOY's own World 4 extras (DirectLevel.w4) merged over what its rows laid: a fresh stage, the laid one untouched */
 export function withW4Extras(st: GeneratedStage, extras: Partial<import('../w4Play.ts').W4Extras>): GeneratedStage {
   const proto = (st as GeneratedStage & { proto?: { w4?: object } }).proto;
@@ -681,6 +702,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const letDowns: Array<NonNullable<GeneratedStage['letDowns']>[number] & { bi: number }> = [], flagBeat: Array<{ x: number; y: number; bi: number }> = [];
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
+  const stumps: FindStump[] = [];
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
@@ -879,6 +901,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
+    for (const s of b.stumps ?? []) {
+      const at = stumpPetalAt({ x: s.x, y: s.floor, petalId: 0 });
+      const petalId = cid;
+      pick({ type: 'flower', botanicalVariant: 'orchid', x: at.x, y: at.y });
+      stumps.push({ x: s.x, y: s.floor, petalId, ...(s.id ? { id: s.id } : {}) });
+    }
     // (a keepsake or a book is hidden, crouched for beside a fern; a note or the snail lies in plain sight: the find's own kind, the same
     //  rule as stageGenerator.ts addFinds; REL-0109, 3-5's keepsake)
     for (const f of b.finds ?? []) {
@@ -1136,7 +1164,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const patience = patienceRows.length ? layPatience(config.id, patienceRows, platforms, () => pid++, L, config.worldIndex, L.beats.flatMap((b) => (b.finds ?? []).map((f) => f.id))) : [];
   // (a spray is World 4's warm air: the engine's and the level check's, ONE list, as 4-7 lays it)
   const updrafts = sprays.map((u) => ({ x0: u.x0, x1: u.x1, top: u.top, bottom: u.bottom }));
+  const faultsS = stumpFaults(stumps, platforms);
+  if (faultsS.length) throw new Error(`direct level ${config.id}: stumps: ${faultsS.join('; ')}`);
   const proto = {
+    ...(stumps.length ? { w5: { stumps } } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),

@@ -4084,8 +4084,12 @@ export class FirstTimerRun {
   /** STILL_SKILL: a patience spot ahead at his height, not full and not in shade: onto its middle, then no thumb till it is full */
   private stillPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
     if (!STILL_SKILL.wait) return null;
-    const spots: PatienceSpot[] | undefined = this.e.proto?.w4?.patience;
-    const w4 = this.sim.w4 as unknown as { spot(i: number): PatienceState; spotFull(i: number): boolean; shaded(i: number): boolean } | null;
+    // (World 4's spots, or World 5's find stumps: the same kind of spot, patience.ts, read the same way: w5Play.ts stumpView)
+    type Spots = { spot(i: number): PatienceState; spotFull(i: number): boolean; shaded(i: number): boolean };
+    const w4spots: PatienceSpot[] | undefined = this.e.proto?.w4?.patience;
+    const w5v = (this.e.w5 as { stumpView?: Spots & { spots: readonly PatienceSpot[] } } | null | undefined)?.stumpView;
+    const spots: readonly PatienceSpot[] | undefined = w4spots?.length ? w4spots : w5v?.spots;
+    const w4 = (w4spots?.length ? this.sim.w4 : w5v) as unknown as Spots | null;
     if (!spots?.length || !w4) return null;
     let a = this.stillAim;
     // (a let-down (ENG-WIND job 8): the spot he aimed at is no longer at his height (he fell off its shelf as it crumbled: 4-3's room 7,

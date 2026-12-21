@@ -282,6 +282,8 @@ for (const id of ['5-1', '5-2', '5-3', '5-4'] as const) {
         }
         const reach = l.reach ?? REACH;
         if (s.x > l.at - reach) problems.push(`seed ${seed}: ${l.name}: said at x ${Math.round(s.x)}, ${Math.round(l.at - s.x)} px before it (old look)`);
+        // (a line with no new-look card, said in the old look only: 5-4's fifth rule, the lead's ruling 12-21, as s54chain)
+        if (!engineGuideLine(l.text, id, { dot: true })) continue;
         const n = shown.get(keyOf(id, l.text));
         // (a move tip for a move already done this stage is rightly not said in the new look)
         const done = l.move && (run.frames.find((f) => f.t >= s.t)?.moves[l.move] ?? 0) > 0;
