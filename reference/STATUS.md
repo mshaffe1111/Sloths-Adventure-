@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -69,7 +69,7 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 - ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC (art, high; briefs-1221/art-w5sleepy.txt @ bc806e32d): Pokey's 21 sleepy cells on
   Hugging Face to ENG-W5A's ART-SPEC.md (t-eng-w5base 44094cb0e); base ccr-30301e37-pzupmq 5801f786d, branch t-art-w5sleepy. STEP 1 is
   a gate: 7 key poses x 3 takes, a phone-size contact sheet to the lead (due ~3:40 PM), then it WAITS. Cap $9 (step 1 $3.50).
-- Lane look: trig_01EjKyhPTyCpX845tbRERVPU, 2:39 PM, re-armed every 30 minutes while a lane runs.
+- Lane look: every 30 minutes while a lane runs; next 3:10 PM.
 
 ## Next, in order
 1. ENG-W5B on W5A's base: 5-1's props (the polite trolley, the set table with a card, the firefly), after W5A's step 0 table
@@ -119,3 +119,14 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 2:28 PM: REL-49's union head f45382167 pushed 2:25 PM and CHECKED by the lead; sent to ENG-W5A as job 2's base. RULED for W5A: the
   cake / teapot-steam sleepy tell (glow, moon ring, its half of the veil) stays as it is in this job, so live stages keep a tell;
   it moves to the painted frames when they are wired, and the glow retires then (owed, in W5A's REPORT).
+- 2:33 PM: REL-49 phase 1 (REPORTED): registrycheck PASS on M1, M2 and M3, 4-7 among the 16 hand-made sheets. RULED (words are the
+  lead's): 4-7's Stage Cleared clue was the old level's ("the bottom of the long drop"); now 'A Green Belly' / "Moss stains all down
+  your front. The mountain came with you to the very edge." Every other 4-7 word stands. What's New 0.10.17 "Down the wet moss", three
+  lines, accepted. It may set the version and freeze when phases 1 and 2 are green; soilseam.cjs is in no check (stays on the queue).
+- 2:40 PM: LANE LOOK, every branch fetched and opened by the lead. REL-49 release-0.10.17 f7452080c: the clue line and 0.10.17 in
+  package.json CHECKED in the diff. ENG-W5A t-eng-w5base ce8cb290e: job 1's rule read in w5Kit.ts (SOFT / stepSoft: stop 0.4 s on soft
+  sits him, 4 wiggles free him, Easy stands him up at 2 s, nobody held past 10 s, never a heart; SIT and the lace cost gone) CHECKED
+  as code, its tests REPORTED only by commit subject; 0.4 s to sit is a feel number the lead judges when it plays. ART-W5SLEEPY
+  t-art-w5sleepy 1cecd732e: spec and scripts read (edits from his own frames, 7 poses x 3 takes, no token in any file CHECKED); no
+  pictures yet. ENG-MIDPLAY-B e2c089dcf, ENG-MIDCAST-B b3de6ac8c (started 2:30 PM at 7-8), ENG-LOADFAST d75989fc7: no new push since
+  2:25, 2:30 and 2:18 PM; all three are in runs. Nothing sent back. LOADFAST gets asked for a push if 3:09 PM shows none.
