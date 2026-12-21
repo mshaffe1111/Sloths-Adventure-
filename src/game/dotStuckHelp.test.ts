@@ -23,9 +23,8 @@ import type { W5Info } from './w5Stages.ts';
 
 const STEP_LINES = [W5_STEP_HELP, W5_STEP_HELP_PAD, W5_STEP_HELP_KEYS];
 const WALL_LINES = [stuckLine('screen'), stuckLine('pad'), stuckLine('keys')];
-const STUCK_HOLD = 7;
 
-type Eng = { w5: { grace: number }; guide: (text: string, s: number) => void; gameTime: number; stop(): void };
+type Eng = { w5: unknown; guide: (text: string, s: number) => void; gameTime: number; stop(): void };
 
 /** 5-1, a player hopping at `q` again and again; Dot's guide never reports the line shown unless the test does (her setting dropped it) */
 function atStep(kind: 'step' | 'wall') {
@@ -88,16 +87,15 @@ for (const kind of ['step', 'wall'] as const) {
       // her setting dropped it: nothing was given
       assert.deepEqual(f.events.filter((v) => v.startsWith(ev)), [], `no ${ev} logged for a line nobody saw`);
       assert.deepEqual(f.events.filter((v) => v.startsWith('dot ')), [], 'no `dot` moment logged for a line nobody saw');
-      assert.ok(f.e.w5.grace < 1, `World 5's stillness is not held for a line nobody sees (grace ${f.e.w5.grace.toFixed(2)} s)`);
       // and the stage is not marked told: three more failed hops ask again
       const hops = f.hopUntil(2, 8);
       assert.equal(f.helpSent(), 2, `the help is sent again after more failed hops (${hops} hops)`);
-      // now Dot shows it (DotSay.keep's report): it is given, held and logged, once
+      // now Dot shows it (DotSay.keep's report): it is given and logged, once (World 5's stillness hold retired with the stillness rule:
+      // standing on bark to read it costs nothing now, ENG-W5A)
       guideShown(text);
       f.sim.frame();
       assert.equal(f.events.filter((v) => v.startsWith(ev)).length, 1, `${ev} logged once it is shown: ${f.events.join(' | ')}`);
       assert.equal(f.events.filter((v) => v.startsWith('dot ')).length, 1, `one \`dot\` moment once it is shown: ${f.events.join(' | ')}`);
-      assert.ok(f.e.w5.grace > STUCK_HOLD - 0.5, `the stillness waits while she says it (grace ${f.e.w5.grace.toFixed(2)} s)`);
       // told: never again this stage
       f.hopUntil(3, 8);
       assert.equal(f.helpSent(), 2, 'once shown, the help is not sent again this stage');
