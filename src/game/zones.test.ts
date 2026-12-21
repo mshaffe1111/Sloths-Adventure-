@@ -80,6 +80,15 @@ test('stages teach in order: first a harmless zone on open ground, then gaps, th
  *  its own beats lay, nothing else (ENG-CAM39 job 11c, 12-14: the reader counted only `dark`, so 3-9's spore puffs, beat 4's own data,
  *  read as undeclared). The test under this one holds this list to lay.ts itself, so a new zone row cannot be missed here */
 const DIRECT_ZONE_ROWS: Readonly<Record<string, string>> = { gusts: 'wind', spores: 'spore', dark: 'dark' };
+/** a built-directly level's beat rows that lay its world's own thing as a PIECE, not a zone (the lead's ruling 12-21, REL-49): a spray
+ *  lift is World 4's warm air, its wind (direct/lay.ts:1136 "a spray is World 4's warm air": the engine's and the level check's updrafts,
+ *  as 4-7 lays it). The row, and the world's kind it stands for. A level declares these kinds too; the pieces it laid are counted from
+ *  the BUILT stage (the stage's own list of the same name, as generateStage returns it), never from the data. Not zones: the lay.ts
+ *  test above holds DIRECT_ZONE_ROWS alone */
+const DIRECT_PIECE_ROWS: Readonly<Record<string, string>> = { sprays: 'wind' };
+/** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
+const builtPieces = (s: object, kind?: string): number =>
+  Object.entries(DIRECT_PIECE_ROWS).reduce((n, [row, k]) => n + (kind === undefined || k === kind ? ((s as Record<string, unknown[] | undefined>)[row]?.length ?? 0) : 0), 0);
 
 test("the direct levels' zone rows are every zone lay.ts lays, by row", () => {
   const src = readFileSync(new URL('./direct/lay.ts', import.meta.url), 'utf8');
@@ -138,17 +147,19 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
       if (row) for (const t of row.kit().manifest.sections) {
         for (const z of t.zones ?? []) declared.add(z.kind);
         if ((t.sockets ?? []).some((k) => (k.allow ?? []).includes(DARK_PROP.darkFrom))) declared.add('dark');
-      } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) for (const b of lay[d].beats) for (const [row, kind] of Object.entries(DIRECT_ZONE_ROWS)) if ((b as unknown as Record<string, unknown[] | undefined>)[row]?.length) declared.add(kind);
+      } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) for (const b of lay[d].beats) for (const [row, kind] of [...Object.entries(DIRECT_ZONE_ROWS), ...Object.entries(DIRECT_PIECE_ROWS)]) if ((b as unknown as Record<string, unknown[] | undefined>)[row]?.length) declared.add(kind);
       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
-      assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
+      const pieces = row ? 0 : builtPieces(s);
+      assert.ok((s.zones?.length ?? 0) + pieces >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones${row ? '' : ` (${s.zones?.length ?? 0} zones and ${pieces} pieces laid, ${zoneRecipes(l.worldIndex, l.miniIndex).length} asked)`}`);
       const other = s.zones!.filter((z) => !declared.has(z.kind)).map((z) => z.kind);
       assert.deepEqual(other, [], `${l.id}: a zone of a kind its ${row ? 'kit' : 'layout'} does not declare (${[...declared].join(', ')})`);
       // (the lead's ruling 12-04: where its own data declares the WORLD'S kind, the world's hazard is in the stage: one such zone at the
       //  least is laid, so a kit whose spore sections are starved by the pick fails here by name)
       if (declared.has(WORLD_KIND[l.worldIndex])) {
         const own = s.zones!.filter((z) => z.kind === WORLD_KIND[l.worldIndex]).length;
-        ownKind.push(`${l.id} ${WORLD_KIND[l.worldIndex]} ${own}`);
-        assert.ok(own >= 1, `${l.id}: its ${row ? 'kit' : 'layout'} declares World ${l.worldIndex}'s own zone ('${WORLD_KIND[l.worldIndex]}') and none is laid`);
+        const ownPieces = row ? 0 : builtPieces(s, WORLD_KIND[l.worldIndex]);
+        ownKind.push(`${l.id} ${WORLD_KIND[l.worldIndex]} ${own}${ownPieces ? ` + ${ownPieces} pieces` : ''}`);
+        assert.ok(own + ownPieces >= 1, `${l.id}: its ${row ? 'kit' : 'layout'} declares World ${l.worldIndex}'s own zone ('${WORLD_KIND[l.worldIndex]}') and none is laid`);
       }
       continue;
     }
