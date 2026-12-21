@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -40,9 +40,11 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 ## What reaches Matt today
 - 4-7 "Off the Edge" on his test link as 0.10.17, with World 4's wait-place marks and the soil-seam fix, once REL-49's full set is
   green and the lead has played it to the shrine. No time is promised until the freeze is green (RULES rule 1). Then his "push".
-- One open system fault for Matt to know: `main` still carries the pre-12-03 CLAUDE.md, laws hook and lead notes, so every new session
-  (this lead included) starts from retired instructions. Fix proposed: RULES.md, STATUS.md, CLAUDE.md and the cards ride into main
-  with a release (docs only), on his word.
+- OPEN QUESTION TO MATT (asked 2:50 PM; it holds 0.10.17): zones.test is RED on 4-7. Slot 7 of World 4 asks 3 wind pieces; 4-7 lays 2 (its
+  two spray lifts). A = the level line adds a third wind piece to 4-7 (4-7 slips, its checks run again); B (the lead's pick) =
+  hand-made levels are asked for at least one of their world's thing, not the old generator's number. The lead bends no count himself.
+- PARKED until that is answered (one question at a time): `main` still carries the pre-12-03 CLAUDE.md, laws hook and lead notes.
+  Fix proposed: RULES.md, STATUS.md, CLAUDE.md and the cards ride into main with a release (docs only), on his word.
 
 ## Lanes (started 2:10 PM 12-21 on Matt's "Lets start", 2:02 PM)
 - REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5 (release, xhigh; brief reference/handoffs/briefs-1221/rel-49.txt @ 1d182c593): release-0.10.17
@@ -130,3 +132,12 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   t-art-w5sleepy 1cecd732e: spec and scripts read (edits from his own frames, 7 poses x 3 takes, no token in any file CHECKED); no
   pictures yet. ENG-MIDPLAY-B e2c089dcf, ENG-MIDCAST-B b3de6ac8c (started 2:30 PM at 7-8), ENG-LOADFAST d75989fc7: no new push since
   2:25, 2:30 and 2:18 PM; all three are in runs. Nothing sent back. LOADFAST gets asked for a push if 3:09 PM shows none.
+- 2:41 PM: REL-49 (CHECKED by it, REPORTED to the lead): castBots 4-7 seeds 1-40, both inputs, every tier 40/40, none under 2:00
+  (quickest 144.4 s), run for run equal to DIRECT-47B's logs; clue and version pushed f7452080c; no player-visible "long drop" left.
+- 2:48 PM: REL-49 RED and stopped, touching nothing: zones.test 7, '4-7: its layout declares no zone' (logs 262444f5f). The same red on
+  the level line's own head edbc43824: the level line ran only the files naming 4-7, and zones.test walks every level unnamed.
+  Else green so far: 96 of 97 files, live 4-1..4-6 and 4-8 seeds 1-12 all 12/12 (times differ on some; 4-8 13 runs, being bisected).
+- 2:50 PM: the lead read zones.test.ts, windRecipes, lay.ts:1136 and level47.ts's two sprays rows (CHECKED). RULED: (1) the test is
+  inexact, not the level empty: a spray lift IS World 4's wind (lay.ts says so), so zones.test counts spray lifts in the built stage as
+  wind for hand-made levels; REL-49 does that now, test file only, with a planted fault. (2) the COUNT (3 asked, 2 laid) is a real
+  rule and is Matt's to bend: asked. COUNTERMEASURE owed on the level card: a level's builder runs every test that walks all levels.
