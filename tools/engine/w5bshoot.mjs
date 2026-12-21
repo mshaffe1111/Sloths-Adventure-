@@ -35,12 +35,16 @@ let shots = 0;
 const SCENES = {
   async trolley(h) {
     const tr = await h.read(() => window.__engine().w5.trolleyView.map(({ tr }) => ({ x0: tr.x0, x1: tr.x1, y: tr.y })));
-    const st = (i = 0) => h.read((i) => { const v = window.__engine().w5.trolleyView[i].st; return { x: v.x, phase: v.phase, seat: v.seat }; }, i);
+    const st = (i = 0) => h.read((i) => { const e = window.__engine(); const v = e.w5.trolleyView[i].st; return { x: Math.round(v.x), phase: v.phase, seat: v.seat, him: e.w5.softNow.phase }; }, i);
     const t0 = tr[0];
     // 1: rolling (him back on the bark, out of its reach; it comes out of its home toward him)
     await h.stand(t0.x0 - 60, t0.y, 400);
-    for (let i = 0; i < 80 && (await st()).phase !== 'roll'; i++) await h.step(100);
-    await h.step(3000);
+    // (rolling, and well clear of him: its whole beat goes round if it is already near)
+    for (let i = 0; i < 400; i++) {
+      const s = await st();
+      if (s.phase === 'roll' && s.x - (t0.x0 - 60 + 19) > 230) break;
+      await h.step(100);
+    }
     await h.shot('1-trolley-rolling', st);
     // 2: stopped within reach, its seat out on his side
     for (let i = 0; i < 200 && (await st()).phase !== 'wait'; i++) await h.step(100);

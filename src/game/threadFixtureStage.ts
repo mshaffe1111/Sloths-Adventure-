@@ -61,6 +61,7 @@ import { STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
 import { SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
 import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -371,6 +372,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   stumps: { id: STUMP_TOY, layout: stumpToyLayout, from: '5-1', cfg: { asides: false } },
   // (5-1's other pieces, ENG-W5B: on 5-1's config too)
   trolley: { id: TROLLEY_TOY, layout: trolleyToyLayout, from: '5-1', cfg: { asides: false } },
+  glide: { id: ARRIVE_TOY, layout: arriveToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

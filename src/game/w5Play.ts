@@ -67,10 +67,11 @@ export interface W5Host {
 
 /** a trolley's stand-in art drawn this wide (its painted table is 226x202: 81 wide stands 72 tall, the trolley's height) */
 const TROLLEY_ART_W = 81;
-/** home, it stands back in the hedge gap: drawn this far up the bank, behind the ferns */
-const TROLLEY_HOME_UP = 8;
-/** the ferns in front of a trolley's home (off its middle, toward the world's end its home is at; and wide) */
-const TROLLEY_FERNS = [{ dx: -34, w: 150 }, { dx: 30, w: 170 }] as const;
+/** home, it stands back in the hedge gap: drawn this far up the bank, behind the ferns, so its top (cup and napkin) shows over them */
+const TROLLEY_HOME_UP = 18;
+/** the ferns in front of a trolley's home (off its middle, toward the world's end its home is at; and wide): low enough (fern art
+ *  198x144: 110 wide stands 80 tall) that the parked trolley is half seen behind them, never gone */
+const TROLLEY_FERNS = [{ dx: -26, w: 110 }, { dx: 34, w: 96 }] as const;
 /** how far ahead (px) a piece is "coming into view" for its first-time line */
 const SEE = 560;
 /** his feet this far over an orchid's ledge (or on it) are in its cup: his body is down among its petals (W5Play.inCup) */

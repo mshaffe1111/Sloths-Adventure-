@@ -2310,6 +2310,8 @@ export class GameEngine {
     const underX = under?.x;
     this.camFocus = null;
     this.camFrame = null;
+    // (the glide-in: the view holds where he will land, framed with him, stepArrive)
+    if (this.arriving) this.frameArrive();
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
       this.humStep();
@@ -11612,8 +11614,7 @@ export class GameEngine {
     this.arriving = { vx: a.vx, land: a.land, floor: a.floor, wind };
   }
 
-  /** the glide-in, each frame before physics: his first touch (any thumb) or his landing ends it, and he is the player's; while it lasts
-   *  the camera holds where he will land (camFrame) */
+  /** the glide-in, each frame before physics: his first touch (any thumb) or his landing ends it, and he is the player's */
   private stepArrive() {
     const a = this.arriving!;
     const s = this.input.state, p = this.player;
@@ -11622,7 +11623,13 @@ export class GameEngine {
       this.arrivedAt = this.gameTime;
       return;
     }
-    const f = { x0: Math.max(0, Math.min(p.x, a.land) - 140), x1: a.land + 220, y0: p.y - 120, y1: a.floor + 60 };
+  }
+
+  /** the glide-in's frame: him and the floor where he will land, together (camFrame, set after the frame's reset) */
+  private frameArrive() {
+    const a = this.arriving!, p = this.player;
+    // (his head and the landing floor, a little under it: where both fit, both are held; sideways, the floor comes in as he comes down)
+    const f = { x0: Math.max(0, Math.min(p.x, a.land) - 140), x1: a.land + 220, y0: p.y - 100, y1: a.floor + 30 };
     const cf = this.camFrame as Box | null;
     this.camFrame = cf ? { x0: Math.min(cf.x0, f.x0), x1: Math.max(cf.x1, f.x1), y0: Math.min(cf.y0, f.y0), y1: Math.max(cf.y1, f.y1) } : f;
   }
