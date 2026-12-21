@@ -732,6 +732,29 @@ export function propFaults(props: ReadonlyArray<HopProp & { id: number }>, platf
   return out;
 }
 
+/** a bloom with nothing under it but the stage's water (no floor between its top and the water) */
+export function overWater(b: Platform, platforms: readonly Platform[], waterY: number | undefined): boolean {
+  return waterY !== undefined && b.y < waterY && !platforms.some((u) => u !== b && u.type === 'solid' && !u.broken && u.y > b.y && u.y < waterY && u.x < b.x + b.width && u.x + u.width > b.x);
+}
+/** how far before a bloom over water (px, its middle) a flag may stand and still be "within reach": a miss puts him back close to it */
+export const BLOOM_FLAG = 700;
+/**
+ * The blooms' faults (none: they may be laid; ENG-W5B, the lead's ruling 12-21): a bloom over water (overWater) has a TEACHING POOL under
+ * it (a softWater row whose stretch holds its middle: a splash, back on the bank, no life) or a flag within BLOOM_FLAG before it, so a miss
+ * is never a long walk back. The first bloom over water a player meets is taught on a pool (the level's brief asks for it)
+ */
+export function bloomFaults(blooms: readonly Platform[], platforms: readonly Platform[], waterY: number | undefined, pools: ReadonlyArray<{ x0: number; x1: number }>, flags: ReadonlyArray<{ x: number; y: number }>): string[] {
+  const out: string[] = [];
+  for (const b of blooms) {
+    if (!overWater(b, platforms, waterY)) continue;
+    const mid = b.x + b.width / 2;
+    const pool = pools.some((w) => mid > w.x0 && mid < w.x1);
+    const flag = flags.some((f) => f.x < mid && mid - f.x <= BLOOM_FLAG);
+    if (!pool && !flag) out.push(`the bloom at ${mid} is over water with no teaching pool under it and no flag within ${BLOOM_FLAG} px before it`);
+  }
+  return out;
+}
+
 export function withW4Extras(st: GeneratedStage, extras: Partial<import('../w4Play.ts').W4Extras>): GeneratedStage {
   const proto = (st as GeneratedStage & { proto?: { w4?: object } }).proto;
   return { ...st, proto: { ...(proto ?? {}), w4: { ...(proto?.w4 ?? {}), ...extras } } } as GeneratedStage;
@@ -838,6 +861,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const props: Array<HopProp & { id: number }> = [];
   const shy: ShyOrchid[] = [];
   const carved: Carving[] = [], tables: TeaTable[] = [];
+  const bloomPlats: Platform[] = [];
   let firefly: { x: number } | undefined;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
@@ -1057,6 +1081,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const m of b.blooms ?? []) {
       const w = m.w ?? BLOOM_W;
       platforms.push({ id: pid++, x: m.x - w / 2, y: m.y, width: w, height: 30, type: 'bouncy' } as Platform);
+      bloomPlats.push(platforms[platforms.length - 1]);
     }
     if (b.firefly) {
       if (firefly) throw new Error(`direct level ${config.id}: beat '${b.name}': a second firefly (one a level)`);
@@ -1337,10 +1362,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (faultsT.length) throw new Error(`direct level ${config.id}: trolleys: ${faultsT.join('; ')}`);
   const faultsP = propFaults(props, platforms, stumps, trolleys);
   if (faultsP.length) throw new Error(`direct level ${config.id}: props: ${faultsP.join('; ')}`);
+  // (a bloom over water: a teaching pool under it, or a flag within reach before it: bloomFaults)
+  const faultsB = bloomFaults(bloomPlats, platforms, L.waterY, safeWater, checkpoints);
+  if (faultsB.length) throw new Error(`direct level ${config.id}: blooms: ${faultsB.join('; ')}`);
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
   const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
   if (shyBad.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyBad.map((o) => `the orchid at ${o.x} has no floor under it`).join('; ')}`);
-  const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}) };
+  const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   const proto = {
     ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),

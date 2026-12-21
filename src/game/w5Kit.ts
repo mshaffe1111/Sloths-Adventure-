@@ -1080,6 +1080,9 @@ export interface W5Extras {
   shy?: ShyOrchid[];
   /** the firefly's one pass at the screen's left edge, when he first reaches x (laid by data: lay.ts Beat.firefly) */
   firefly?: { x: number };
+  /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
+   *  first over water in view brings Dot's line (W5_TEACH.bloom) */
+  blooms?: Array<{ x: number; y: number; wet: boolean }>;
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -1108,6 +1111,8 @@ export const W5_TEACH = {
   sat: 'Wiggle! Left, right, left, right!',
   /** the first stump with a sparkle (the lead's words, 12-21) */
   stump: 'A sparkle on bare bark. Stand by it a moment.',
+  /** the first bounce bloom over water (a STAND-IN line, the lead's 12-21, until the lead sends the words; rowsRow.test.ts holds it) */
+  bloom: 'A bouncy bloom. Hop on it and it tosses you over.',
   /** the first polite trolley (the lead's words, 12-21; w5Trolley.test.ts holds them verbatim) */
   trolley: 'A polite trolley. Hop over it, or wait on the bark.',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',

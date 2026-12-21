@@ -19,7 +19,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', orchids: '5-86', rows: '5-87', pond: '5-88' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', orchids: '5-86', rows: '5-87', pond: '5-88', pool: '5-89' };
 const toyId = TOYS[toyName];
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -46,6 +46,11 @@ const SCENES = {
     await h.shot('2-carving', state);
     await h.stand(R.table - 150, R.floor, 1500);
     await h.shot('3-table-card', state);
+  },
+  async pool(h) {
+    const state = () => h.read(() => { const p = window.__engine().player; return { x: Math.round(p.x), y: Math.round(p.y) }; });
+    await h.stand(700, 900, 1400);
+    await h.shot('1-teaching-pool-dot-line', state);
   },
   async pond(h) {
     const state = () => h.read(() => { const p = window.__engine().player; return { x: Math.round(p.x), y: Math.round(p.y) }; });

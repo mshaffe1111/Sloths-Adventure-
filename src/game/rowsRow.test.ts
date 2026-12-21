@@ -15,16 +15,16 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { layDirect } from './direct/lay.ts';
+import { BLOOM_FLAG, bloomFaults, layDirect } from './direct/lay.ts';
 import { withFixtureConfig, RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { CARVING_HIGH, FIREFLY, fireflyAt, type W5Extras } from './w5Kit.ts';
+import { CARVING_HIGH, FIREFLY, fireflyAt, W5_TEACH, type W5Extras } from './w5Kit.ts';
 import { CARVED_KEY, recordCarving } from './meecaCarved.ts';
 import { MEECA_WARNINGS } from './meecaLines.ts';
 import { HUD_BAND } from './cameraFollow.ts';
-import { POND_TOY, pondToyLayout, ROWS_ROW as R, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
+import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_ROW as R, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
 import type { Platform } from './types.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
@@ -180,4 +180,41 @@ test('the firefly path helper is a pure curve: shown from nothing and gone again
   assert.ok(fireflyAt(0.5, 390, 844).a === 1);
   assert.ok(fireflyAt(1, 390, 844).a === 0);
   assert.ok(DT > 0);
+});
+
+// ───────────────────────────── the teaching pool (the lead's ruling 12-21, 6:55 PM) ─────────────────────────────
+
+test("c. the maker refuses a bloom over water with neither a teaching pool under it nor a flag within reach before it", () => {
+  // (the pond toy has its flag, the pool toy its pool: both are laid)
+  assert.doesNotThrow(() => layDirect(threadFixtureLevel(POND_TOY), pondToyLayout('normal'), 'normal'));
+  assert.doesNotThrow(() => layDirect(threadFixtureLevel(POOL_TOY), poolToyLayout('normal'), 'normal'));
+  // planted: the pond's flag taken away (RED: refused), and the pool's pool taken away (RED: refused)
+  const noFlag = structuredClone(pondToyLayout('normal'));
+  delete noFlag.beats[0].flags;
+  assert.throws(() => layDirect(threadFixtureLevel(POND_TOY), noFlag, 'normal'), /blooms: the bloom at 1090 is over water with no teaching pool under it and no flag/);
+  const noPool = structuredClone(poolToyLayout('normal'));
+  delete noPool.beats[1].softWater;
+  assert.throws(() => layDirect(threadFixtureLevel(POOL_TOY), noPool, 'normal'), /no teaching pool/);
+  // (a flag too far back is no flag; a bloom over a floor is not over water)
+  const b = { id: 1, x: 1055, y: 930, width: 70, height: 30, type: 'bouncy' } as Platform;
+  assert.match(bloomFaults([b], [b], 990, [], [{ x: 1090 - BLOOM_FLAG - 10, y: 900 }]).join(), /no flag/);
+  assert.deepEqual(bloomFaults([b], [b, { id: 2, x: 1000, y: 960, width: 200, height: 40, type: 'solid' } as Platform], 990, [], []), []);
+});
+
+for (const setting of ['normal', 'easy'] as const) {
+  test(`c. 5-89 (${setting}): the teaching pool: Dot's line as the bloom comes into view; a miss is a splash and back on the near bank, no life`, () => {
+    const sim = play(POOL_TOY, poolToyLayout, setting);
+    sim.stand(R.pond.x0 - 500, R.floor);
+    for (let i = 0; i < 40; i++) sim.frame({ right: true });
+    assert.ok(sim.said.some((l) => l.text === W5_TEACH.bloom), "Dot's line (the stand-in) as the bloom came into view");
+    // (off the lip into the water, short of the bloom)
+    sim.fly(R.pond.x0 + 30, R.floor - 40, 0, 0, 0);
+    for (let i = 0; i < 60; i++) sim.frame();
+    assert.equal(sim.died, false, 'no life');
+    assert.ok(sim.p.grounded && Math.abs(sim.p.y - R.floor) < 1 && sim.p.x < R.pond.x0, `back on the near bank (x ${sim.p.x.toFixed(0)})`);
+  });
+}
+
+test("the bloom's line, the stand-in until the lead's words, verbatim", () => {
+  assert.equal(W5_TEACH.bloom, 'A bouncy bloom. Hop on it and it tosses you over.');
 });

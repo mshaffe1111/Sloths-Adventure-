@@ -12,7 +12,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { POND_TOY, pondToyLayout } from './direct/rowsHarness.ts';
+import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout } from './direct/rowsHarness.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { BLOOM_SKILL } = await import('../../tools/inspect/firsttimer.ts');
@@ -26,6 +26,22 @@ function onToy<X>(fn: () => X): X {
     setDifficulty('normal');
   }
 }
+
+test('every bot crosses the teaching pool (5-89) dry too, seed 1', () => {
+  DIRECT_LEVELS[POOL_TOY] = { id: POOL_TOY, layouts: [{ normal: poolToyLayout('normal'), easy: poolToyLayout('easy') }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(POOL_TOY), () => {
+      for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) {
+        setDifficulty(s);
+        const r = castRun(bot, s, POOL_TOY, 1);
+        assert.ok(r.pass && r.end === 'shrine' && r.lives === 0, `${bot} ${s}: ${r.end}, lives ${r.lives}, rescues ${r.rescues}`);
+      }
+    });
+  } finally {
+    delete DIRECT_LEVELS[POOL_TOY];
+    setDifficulty('normal');
+  }
+});
 
 for (const bot of Object.keys(CAST_BOTS)) {
   for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) {

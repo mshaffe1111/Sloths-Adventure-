@@ -1,4 +1,4 @@
-// The toy bar for ENG-W5B's toys (5-83 trolley, 5-84 glide-in, 5-85 hop props, 5-86 shy orchids, 5-87 rows, 5-88 the pond): every
+// The toy bar for ENG-W5B's toys (5-83 trolley, 5-84 glide-in, 5-85 hop props, 5-86 shy orchids, 5-87 rows, 5-88 the pond, 5-89 the teaching pool): every
 // cast bot (castBots.ts castRun: the first-timer kid and adult, the child, middle and expert tiers), both settings, the seeds given; one
 // JSON line a run, then a COUNTS line. bad = not a clean pass (the shrine, its goal, no rescue), or pushed into a trolley's body, or held
 // in a seat past SOFT.easyUp on Easy.
@@ -13,12 +13,12 @@ import { TROLLEY_TOY, trolleyToyLayout } from '../../src/game/direct/trolleyHarn
 import { ARRIVE_TOY, arriveToyLayout } from '../../src/game/direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from '../../src/game/direct/propsHarness.ts';
 import { SHY_TOY, shyToyLayout } from '../../src/game/direct/shyHarness.ts';
-import { POND_TOY, pondToyLayout, ROWS_TOY, rowsToyLayout } from '../../src/game/direct/rowsHarness.ts';
+import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from '../../src/game/direct/rowsHarness.ts';
 import type { DirectLayout, Setting } from '../../src/game/direct/lay.ts';
 const { castRun, CAST_BOTS } = await import('../inspect/castBots.ts');
 const { firstTimer } = await import('../inspect/firsttimer.ts');
 
-const LAYOUTS: Record<string, (s: Setting) => DirectLayout> = { [TROLLEY_TOY]: trolleyToyLayout, [ARRIVE_TOY]: arriveToyLayout, [PROPS_TOY]: propsToyLayout, [SHY_TOY]: shyToyLayout, [ROWS_TOY]: rowsToyLayout, [POND_TOY]: pondToyLayout };
+const LAYOUTS: Record<string, (s: Setting) => DirectLayout> = { [TROLLEY_TOY]: trolleyToyLayout, [ARRIVE_TOY]: arriveToyLayout, [PROPS_TOY]: propsToyLayout, [SHY_TOY]: shyToyLayout, [ROWS_TOY]: rowsToyLayout, [POND_TOY]: pondToyLayout, [POOL_TOY]: poolToyLayout };
 const range = (s: string) => s.split(',').flatMap((p) => { const [a, b] = p.split('-').map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); });
 const toys = (process.argv[2] ?? Object.keys(LAYOUTS).join(',')).split(',');
 const seeds = range(process.argv[3] ?? '1-12');

@@ -377,6 +377,13 @@ export class W5Play {
       break;
     }
 
+    // the first bounce bloom over water: Dot's line as it comes into view
+    for (const b of w5.blooms ?? []) {
+      if (!b.wet || !ahead(b.x, b.y, 700)) continue;
+      h.tip(said(W5_TEACH.bloom), W5_TEACH.bloom, 4);
+      break;
+    }
+
     // the firefly: once, the first time he reaches its x (drawn at the screen's left edge: drawLight)
     if (w5.firefly && this.fireflyAt < 0 && p.x >= w5.firefly.x) this.fireflyAt = h.t;
 
