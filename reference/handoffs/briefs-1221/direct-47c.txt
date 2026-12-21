@@ -1,0 +1,45 @@
+DIRECT-47C: 4-7's PETALS (three stretches too long without one). Role level (tag content), Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in its subject. Stop only programs
+you started. Call no Hugging Face tool. Your start text's "laws" and main's CLAUDE.md were retired 12-03: the rules are RULES.md below.
+"INHERITED" HAS ONE MEANING: red on the LIVE game's head, main c5c433d56f36ddcdee1966c2099bbcf21e76e4c4, run alone, with the same
+name. A test that is red on your base but green on main is an OPEN FAULT of the release line: name it to me, never call it inherited.
+(Three lanes called today's three reds "inherited" because their bases already had them; that is how they reached the release.)
+
+WHY: today's release 0.10.17 (4-7 "Off the Edge") is stopped by three tests that are green on the live 0.10.16 and red on the joined
+release line. REL-49 bisected each to the lane that brought it. Each is fixed at its source, in its own lane, and REL-49 joins the
+three heads. You have ONE of them. REL-49 patches nothing; neither do you outside your job.
+
+BASE: release-0.10.17 at a3606cc4f8b02d35fd189b888875ed57cb46aad5 (code head 86afcd6a7bde389cecfef81bfb38e8088447f589).
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` (FETCH_HEAD 5c09515282c38db728ad5e0bc810ca6fdee7a08c): reference/RULES.md and
+your card (reference/cards/level.md); this brief; on your base reference/qa-reports/REL-49/logs/phase1/reds/ (REL-49's bisect logs).
+Also read reference/STAGE-RULES.md (same fetch) and, on the base, reference/qa-reports/DIRECT-47B/REPORT.md (the level's builder's
+report: its tools and how it ran its bar).
+YOUR BRANCH: t-direct-47c (from the base). Report: reference/qa-reports/DIRECT-47C/REPORT.md. You touch 4-7's data
+(src/game/direct/level47.ts) and its own test file only. An engine fault is never patched in the level: STOP and tell me.
+
+THE FAULT (REPORTED by REL-49): src/game/petals.test.ts:55 test 3 "spread out (Matt, 2026-10-30): ... at most 2 screens without a
+petal" (limit 2 x 840 + 400 = 2,080 px): '4-7: 2640 px from 46750'. First red on 4-7's own level head edbc43824: the level's builder
+ran only the tests naming 4-7. The test prints only the LONGEST gap; on the same build two more are over the limit: 2,600 px from
+23,300 and 2,500 px from 26,300 (petalGaps, layout 1, Normal). The last petals are level47.ts:424 (beat '9 the last lip'); from there
+to the door at 49,390 nothing.
+
+THE JOB:
+1. List EVERY gap over 2,080 px on 4-7, every layout the game can roll, both settings (a scratch probe calling the test's own
+   petalGaps; not committed, its output pushed as a log).
+2. Send me your plan BEFORE you lay it (checkpoint): each new petal's x and what he is doing there. A petal is a breadcrumb: it lies
+   on the line he actually travels (along a slide, up a climb, over a lip), shows the way on, and never asks for a move that can cost
+   a fall or a wrong turn; none inside a wait place's mark; clear of every heart and flag by 80 px. Use as few as close every gap
+   under the limit with 150 px to spare. Say what the stage's petal count becomes and whether any count-reading test or badge reads it.
+3. Lay them (data only). 4-7's WIND COUNT is NOT yours (a question with Matt): lay no wind piece unless I send you one.
+THE BAR, on one final head: petals.test 3/3 AND your probe printing no gap over 2,080 on any layout or setting; EVERY test file that
+walks every level, each in its own process, the list made by grep and written in your REPORT (zones.test's known red on 4-7's wind
+count is the one allowed, named); directLevel47 whole; registrycheck --stage 4-7; reach47 (exit true, missed 0, traps none, both
+settings); castBots 4-7 seeds 1-40 both settings, fake then `--input touch`: every tier 40/40 as REL-49's logs
+(reference/qa-reports/REL-49/logs/), no run under 2:00, every moved time named; the lock against 86afcd6a7: ONLY 4-7 moves; drawcheck
+4-7 alone both shapes; a still of each new petal stretch, 390x844 and 844x390: I open every one.
+CHECKPOINTS: start line; step 1's list and step 2's plan, then WAIT FOR MY GO; final.
+BUDGET: 1 h from your start line, hard stop 1 h 30. At a stop: push, the exact next step at the REPORT's top, programs stopped.

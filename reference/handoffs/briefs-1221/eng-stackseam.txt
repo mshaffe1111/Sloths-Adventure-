@@ -1,0 +1,48 @@
+ENG-STACKSEAM: THE HARD SEAM ON THE BANKS (groundStack test 6, from ENG-SOILSEAM). Role engine, Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in its subject. Stop only programs
+you started. Call no Hugging Face tool. Your start text's "laws" and main's CLAUDE.md were retired 12-03: the rules are RULES.md below.
+"INHERITED" HAS ONE MEANING: red on the LIVE game's head, main c5c433d56f36ddcdee1966c2099bbcf21e76e4c4, run alone, with the same
+name. A test that is red on your base but green on main is an OPEN FAULT of the release line: name it to me, never call it inherited.
+(Three lanes called today's three reds "inherited" because their bases already had them; that is how they reached the release.)
+
+WHY: today's release 0.10.17 (4-7 "Off the Edge") is stopped by three tests that are green on the live 0.10.16 and red on the joined
+release line. REL-49 bisected each to the lane that brought it. Each is fixed at its source, in its own lane, and REL-49 joins the
+three heads. You have ONE of them. REL-49 patches nothing; neither do you outside your job.
+
+BASE: release-0.10.17 at a3606cc4f8b02d35fd189b888875ed57cb46aad5 (code head 86afcd6a7bde389cecfef81bfb38e8088447f589).
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` (FETCH_HEAD 5c09515282c38db728ad5e0bc810ca6fdee7a08c): reference/RULES.md and
+your card (reference/cards/engine.md); this brief; on your base reference/qa-reports/REL-49/logs/phase1/reds/ (REL-49's bisect logs).
+
+YOUR BRANCH: t-eng-stackseam (from the base). Report: reference/qa-reports/ENG-STACKSEAM/REPORT.md.
+
+THE FAULT (REPORTED by REL-49, logs in reds/): src/game/groundStack.test.ts:278 test 6 "the out-and-back toy: the painted underside
+hangs its roots below the ceiling line (banks and pools), over their own spans only", assert :384 'a hard seam where one strip gives
+way to the next' (rule :355: the strip after a change has no draw at alpha >= 0.8 before it), at six banks: x 14049/14336,
+14689/14848, 15102/15360, 16805/16896, 17125/17408, 18382/18432. Green on ENG-PERF47's code head b9b8e3103 and on main; red on
+ENG-SOILSEAM's head 7bc5507ad and everything after. SOILSEAM changed groundPaint.ts (fill copies, the lip's shade strips, the
+feathered lip band), lipShelf.ts, pieces/mossPiece.ts, protoArt.ts, and taught groundSeams.test and groundInk.test its new draws;
+it never ran groundStack.test.
+
+THE JOB:
+1. Reproduce alone (red on the base, green on b9b8e3103 and on main). Bisect inside SOILSEAM's own code commits
+   (`git log --oneline b9b8e3103..7bc5507ad -- src`) to the first red one. Name which draw the assert trips on at one bank.
+2. LOOK before you judge: stills of the out-and-back toy at those six banks from the real page, main beside the base, 390x844 and
+   844x390 at 2x, plus 4x crops of each bank's strip change. Is a hard edge VISIBLE where one strip gives way to the next? Push them.
+3. If it is visible: it is a real fault in the draw. Fix it in groundPaint.ts so no strip starts hard, with every SOILSEAM test still
+   green (groundSeams.test, groundInk.test, tools/inspect/soilseam.cjs's toy) and 4-7's lip and moss joins unchanged to the eye
+   (stills base beside head at 4-7's start and one moss join).
+   If it is NOT visible and the test's reader is misreading one of SOILSEAM's new draws (a clean fill copy, a shade strip): change
+   NOTHING, send me the crops, the reader's line and the draw it trips on; I rule whether the test is taught, and a planted real
+   seam must stay red. A test is never loosened to pass.
+THE BAR: groundStack.test 16/16; groundSeams, groundInk, every test file importing groundPaint.ts / lipShelf.ts / mossPiece.ts each in
+its own process, every red named (mine / open fault / inherited as defined above); drawcheck for 4-7 and the toy alone PASS with the
+per-frame cost against the base named (PERFORMANCE-RULES: a draw fix must not cost frames); the lock against 86afcd6a7: 102/102
+unchanged (drawing only); tsc 0.
+THE LEAD'S FALLBACK, not yours: 0.10.17 without SOILSEAM. Tell me at your 30-minute mark, plainly, whether a clean fix is in reach
+inside your budget; if it is not, I take the fallback and you carry on for the release after.
+CHECKPOINTS: start line; step 1's first red commit and the draw (20 min); the stills and your verdict (30 min); the fix; final.
+BUDGET: 1 h 30 from your start line, hard stop 2 h. At a stop: push, the exact next step at the REPORT's top, programs stopped.

@@ -1,0 +1,45 @@
+ENG-BREATH: THE BREATHING ROWS READ HIM WHERE THE LIVE GAME DOES (padRide #27). Role engine, Opus 5.5 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). A NEW lead since 12-21 2:02 PM ET; send the old lead nothing.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in its subject. Stop only programs
+you started. Call no Hugging Face tool. Your start text's "laws" and main's CLAUDE.md were retired 12-03: the rules are RULES.md below.
+"INHERITED" HAS ONE MEANING: red on the LIVE game's head, main c5c433d56f36ddcdee1966c2099bbcf21e76e4c4, run alone, with the same
+name. A test that is red on your base but green on main is an OPEN FAULT of the release line: name it to me, never call it inherited.
+(Three lanes called today's three reds "inherited" because their bases already had them; that is how they reached the release.)
+
+WHY: today's release 0.10.17 (4-7 "Off the Edge") is stopped by three tests that are green on the live 0.10.16 and red on the joined
+release line. REL-49 bisected each to the lane that brought it. Each is fixed at its source, in its own lane, and REL-49 joins the
+three heads. You have ONE of them. REL-49 patches nothing; neither do you outside your job.
+
+BASE: release-0.10.17 at a3606cc4f8b02d35fd189b888875ed57cb46aad5 (code head 86afcd6a7bde389cecfef81bfb38e8088447f589).
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` (FETCH_HEAD 5c09515282c38db728ad5e0bc810ca6fdee7a08c): reference/RULES.md and
+your card (reference/cards/engine.md); this brief; on your base reference/qa-reports/REL-49/logs/phase1/reds/ (REL-49's bisect logs).
+
+YOUR BRANCH: t-eng-breath (from the base). Report: reference/qa-reports/ENG-BREATH/REPORT.md.
+
+THE FAULT (CHECKED by the lead in the code): ENG-W4MID moved two engine readers from `p.x + p.width / 2` (22 px right of his middle;
+the live game, c5c433d56 engine.ts:2157 and :7285) to `heroMid(p)` (his true middle; base engine.ts:2196 noteArrivals and :7366
+aimBreaths). tools/inspect/padRide.test.ts test 27 "the breath toy ... (FIX-284)" is 27/27 on c5c433d56 and 26/27 on the base
+('wait 0.9 try 1-5: off 1.01 s in', ...). CI's 'rolled' job runs that file. No bot run ever compared this change with the live game.
+
+THE JOB:
+1. Reproduce: the file alone, red on the base, green on c5c433d56 (worktree), logs pushed.
+2. THE RULING ALREADY MADE FOR THIS KIND OF MOVE (the danger watch, 12-20 and 12-21): a reader that DECIDES PLAY goes back to the live
+   game's exact read until a design says otherwise; a correct-looking read is not kept at the cost of proven play, and no number
+   (breathAim.ts's) is re-tuned to rescue it. So: both readers take the live read again through ONE named function beside heroMid in
+   heroPoint.ts (as dangerFrom is in dotGuideWatch.ts on t-eng-midplay-b c80f5c56308ad46cfe42b2a44d6203e84f1ff9f9: read it there),
+   with a comment saying why, a toy assert that pins the point, and the heroMidRead gate taught the exception. If your reproduction
+   shows the TRUE-middle read is right and the toy's own expectation is what is stale, STOP and show me the evidence instead.
+3. THE AUDIT (as important as the fix): list EVERY reader ENG-W4MID moved to heroMid / heroPoint (branch t-eng-w4mid, tip
+   2b2428a608a26ebd7c040d3963e87c3aba75ed46, code head 2ea813937; its base was ENG-WAITHELP's ef5b7fc68), each with file:line, the
+   gate's label ("decides play" or "draws only"), and for each that decides play: what run compared it with the live game. One with
+   no such run is named to me before you finish, with the stages it touches.
+THE BAR: padRide.test 27/27; the heroMidRead gate and its toy green, red with the fix planted out; tsc 0; every test file importing
+engine.ts's breath code or heroPoint.ts, each in its own process, every red named (mine / open fault / inherited as defined above);
+castBots seeds 1-40 both settings on the three live stages with the most breathing rows (find them by a probe of the built stages;
+name the probe), main c5c433d56 against your head: every moved row traced to its reader (the one-reader replay in
+reference/qa-reports/ENG-MIDPLAY-B/logs/tools/ on t-eng-midplay-b is the method); the lock against 86afcd6a7: 102/102 unchanged.
+CHECKPOINTS: start line; the reproduction and your reading of it (15 min); the fix with padRide's count; the audit list; final.
+BUDGET: 1 h from your start line, hard stop 1 h 30. At a stop: push, the exact next step at the REPORT's top, programs stopped.
