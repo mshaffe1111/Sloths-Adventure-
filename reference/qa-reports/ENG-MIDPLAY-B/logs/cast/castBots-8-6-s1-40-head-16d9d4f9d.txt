@@ -1,0 +1,19 @@
+castBots 8-6, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 17/40; under the floor 0; time median 138.2 s (min 128.1); hits 91 lives 10 (foe:boa 94, pit 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 19: shrine rescued x1  (seeds 3,5,13,15,19,21,31,35,4,6,8,12,14,16,18,22,24,32,40)
+        fail 4: shrine rescued x2  (seeds 29,37,28,34)
+        rescued at: x 1756 (the same death 3 times) 3; x 1732 (the same death 3 times) 2; x 2336 (the same death 3 times) 2; x 1769 (the same death 3 times) 2; x 1729 (the same death 3 times) 1; x 2453 (the same death 3 times) 1; x 1763 (the same death 3 times) 1; x 1740 (the same death 3 times) 1; x 2448 (the same death 3 times) 1; x 1762 (the same death 3 times) 1; x 26044 (the same death 3 times) 1; x 1726 (the same death 3 times) 1; x 2452 (the same death 3 times) 1; x 4099 (the same death 3 times) 1; x 1641 (the same death 3 times) 1; x 1745 (the same death 3 times) 1; x 1758 (the same death 3 times) 1; x 2443 (the same death 3 times) 1; x 1761 (the same death 3 times) 1; x 4970 (the same death 3 times) 1; x 2445 (the same death 3 times) 1; x 36026 (the same death 3 times) 1
+kid    easy   PASS 39/40; under the floor 0; time median 167.8 s (min 146.1); hits 54 lives 0 (foe:boa 54); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 11)
+        rescued at: x 31463 (a 179 px wall ahead, in a dip 60 px deep, an open drop ahead) 1
+adult  normal PASS 14/40; under the floor 0; time median 134.8 s (min 129.6); hits 75 lives 5 (foe:boa 76, pit 4); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 25: shrine rescued x1  (seeds 1,3,5,13,15,17,19,21,29,31,33,35,37,2,6,8,12,16,18,22,24,32,34,38,40)
+        fail 1: shrine rescued x2  (seeds 28)
+        rescued at: x 2453 (the same death 3 times) 3; x 1761 (the same death 3 times) 3; x 1732 (the same death 3 times) 2; x 1740 (the same death 3 times) 2; x 23848 (the same death 3 times) 2; x 2445 (the same death 3 times) 2; x 1756 (the same death 3 times) 2; x 2329 (the same death 3 times) 2; x 1769 (the same death 3 times) 2; x 23843 (the same death 3 times) 1; x 1751 (the same death 3 times) 1; x 1718 (the same death 3 times) 1; x 1752 (the same death 3 times) 1; x 4961 (the same death 3 times) 1; x 2432 (the same death 3 times) 1; x 1743 (the same death 3 times) 1
+adult  easy   PASS 40/40; under the floor 0; time median 152.5 s (min 137); hits 40 lives 0 (foe:boa 40); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 40/40; under the floor 0; time median 320.5 s (min 275); hits 154 lives 29 (foe:boa 165, pit 18); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 40/40; under the floor 0; time median 225.2 s (min 187.8); hits 62 lives 0 (foe:boa 62); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 197.9 s (min 158.9); hits 100 lives 29 (pit 25, foe:boa 103, other 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 165.4 s (min 146.3); hits 43 lives 0 (foe:boa 43); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 169.5 s (min 145.4); hits 97 lives 13 (foe:boa 101, pit 9); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (343 s, tree head 16d9d4f9d, two runs at once)
