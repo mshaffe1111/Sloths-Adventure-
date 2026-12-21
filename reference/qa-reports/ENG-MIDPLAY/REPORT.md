@@ -1,15 +1,17 @@
 # ENG-MIDPLAY: the readers of Pokey's middle that decide play (REPORT)
 
-**STATE (9:20 PM ET): items 1-6 done, every bar item run but (a), which covers 19 of the 88 touched stages (plus item 6's 4-5 and 4-9).**
+**STATE (9:26 PM ET): items 1-6 done; two findings await the lead (3 and 4: pass drops, item 4's danger watch); every bar item run but (a), which covers 19 of the 88 touched stages (plus item 6's 4-5 and 4-9).**
 Base 2b2428a60 (t-eng-w4mid; code 2ea813937), branch t-eng-midplay, code head **decb7bceb** (later commits: report and logs only).
 The lead's rulings: 8-2 ACCEPTED (7:19 PM); items 5 and 6 ACCEPTED (7:41 PM); 8-6 RULED A (7:52 PM); 8-9 adult Easy, the same reader, read as covered by A (sent 8:02 PM, no reply). Findings 3 (5-9) and 4 (6-5), PASS drops, the same reader: awaiting the lead's ruling, sent 9:12 PM.
 
 **NEXT STEP (the lead):**
-1. Rule on finding 3 (5-9) and finding 4 (6-5): pass drops, both from Dot's danger watch (item 4) by the one-reader replays (below).
-   My recommendation: hold item 4's inDanger line back (one line) and give the danger watch's reach its own job with a design call.
-2. (a) is not finished: the stages under "NOT RUN by this lane" below. ENG-MIDCAST ran the list from the back on decb7bceb (10-10 back
-   to about 8-7, by its 9:16 PM message; its report has the end). The lists did NOT meet: 6-9 onward in my order, through 8-1, are run
-   by neither (they continue tomorrow, the lead 9:07 PM). Same rule for each: a tier worse is traced with `tools/revert2.sh` and sent.
+1. Rule on finding 3 (5-9) and finding 4 (6-5): three runs go from pass to fail, every one from Dot's danger watch (item 4) by the
+   one-reader replays (below); so do 8-6, 8-9 and 6-6's worse runs. My recommendation: hold item 4's inDanger line back (one line, and
+   midPlay.test.ts's danger case) and give the danger watch's reach its own job with a design call (ahead only, or less behind).
+2. (a) is not finished: the stages under "NOT RUN by this lane" below. ENG-MIDCAST ran the list from the back on decb7bceb: 10-10 back
+   to 8-7 (22 stages), then 8-1 and 7-10 (its 9:21 PM message; its report has the results). The lists did NOT meet. Run by neither (they
+   continue tomorrow, the lead 9:07 PM): 6-9 7-1 7-3 7-5 7-7 7-9 8-3 8-5 8-8 1-4 1-10 2-1 2-2 2-4 2-6 2-7 2-8 2-10 3-2 3-5 3-7 3-9 3-10
+   4-1 4-2 4-6 4-10 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-10 6-1 6-2 6-3 6-7 6-8 6-10 7-2 7-6 7-8 (45). Same rule for each: a tier worse is traced with `tools/revert2.sh` and sent.
 3. 4-9 (item 6's ground knots): run, identical base vs decb7bceb; its bots fail 0/40 on base too (inherited, below).
 4. Lift the code commits (after the ruling on item 4's inDanger line) 42c6f04e6, 71d05dbba, 7dbeba09e, 1e71434f3, decb7bceb. Files: `src/game` engine, dotBehind, dotGuideWatch,
    protoStage (a comment), w4Kit, w4Play; tests midPlay (new), heroMidRead, chaseCamera, waitHelp, slitCue.
@@ -119,7 +121,7 @@ The heart-fall list is the brief's (layout 1 lacks 8-9's).
 | 5-9 | 71d05dbba | EXIT 0/0 | 4 moved: adult E, child E, expert N, kid N | FINDING 3: child E seed 35 and kid N seed 10 PASS -> FAIL, child E seeds 9 and 15 more hits: Dot's danger watch (item 4). Expert N, adult E better |
 | 6-4 | 71d05dbba | EXIT 0/0 | 1 moved: child E | child E better (17 -> 16 hits); not traced |
 | 6-5 | 71d05dbba | EXIT 0/0 | 3 moved: adult N, child N, middle E | FINDING 4: child N seed 30 PASS -> FAIL: Dot's danger watch (item 4). adult N +1 life (not traced); middle E better |
-| 6-6 | 71d05dbba | EXIT 0/0 | 1 moved: child N (order of a list only: adult E, adult N, child E, expert N, kid N, middle E) |  |
+| 6-6 | 71d05dbba | EXIT 0/0 | 1 moved: child N (order of a list only: adult E, adult N, child E, expert N, kid N, middle E) | child N seed 17 worse (+1 life, +19 s; pass kept): Dot's danger watch (item 4). Every other line the same counts |
 | 4-5 | decb7bceb | EXIT 0/0 | identical, all 9 lines |  |
 | 4-9 | decb7bceb | EXIT 0/0 | identical, all 9 lines | every bot 0/40 on base too (shrine only after rescues): INHERITED |
 
@@ -178,6 +180,10 @@ ending earlier). Cause: Dot's danger watch alone: with only inDanger switched ba
 switched back, it stays head (`trace65/revert-6-5-cmp.txt`). No flip log taken (time). Not traced: adult Normal lives 5 -> 6, hits
 203 -> 205 (PASS 9/40 both); middle Easy better (137 -> 134 hits). 6-4: child Easy better (17 -> 16 hits), not traced.
 
+**6-6, child Normal (worse, pass kept; the same reader).** One run, seed 17: 310 s, 0 lives, 1 hit -> 329.2 s, 1 life, 0 hits, shrine
+both (summary: lives 54 -> 55, median 318.5 -> 321.6 s, PASS 26/40 both). Only inDanger switched back gives base exactly; kick, band or
+behind switched back stay head (`trace66/revert-6-6-cmp.txt`). Every other 6-6 line has the same counts (list order only).
+
 **1-5, expert Normal:** one more animal cleared by punch (50 -> 51; left 112 -> 111). Not traced (not worse; the lead: fine, named).
 
 ## Found, not mine
@@ -201,4 +207,4 @@ switched back, it stays head (`trace65/revert-6-5-cmp.txt`). No flip log taken (
   Run at most two castBots trees at once and pause (SIGSTOP the loop, not the run) for drawcheck.
 
 ## Hours and cost
-6:59 PM ET (start message) to 9:20 PM ET, about 2.4 h of the 2 h budget (get_session: created 6:58 PM ET; it reports no cost figure).
+6:59 PM ET (start message) to 9:26 PM ET, about 2.5 h: past the 2 h budget, inside the 2 h 45 hard stop; the extra went to castBots and four traces (get_session: created 6:58 PM ET; it reports no cost figure).

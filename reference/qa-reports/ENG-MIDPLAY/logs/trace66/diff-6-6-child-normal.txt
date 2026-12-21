@@ -1,0 +1,2 @@
+runs 40 40
+seed 17: pass True->True end shrine->shrine time 310->329.2 lives 0->1 hits 1->0

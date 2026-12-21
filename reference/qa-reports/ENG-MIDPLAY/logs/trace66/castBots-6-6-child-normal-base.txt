@@ -1,0 +1,6 @@
+castBots 6-6, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 26/40; under the floor 0; time median 318.5 s (min 284.3); hits 45 lives 54 (water 54, foe:frog 28, foe:ocelot 10, foe:tayra 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 13: shrine rescued x1  (seeds 6,8,18,30,40,1,9,13,23,25,27,31,37)
+        fail 1: shrine rescued x2  (seeds 33)
+        rescued at: x 7273 (the way on is 240 px down) 1; x 7168 (the puzzle "s6-dark", the way on is 226 px down) 1; x 7143 (the puzzle "s6-dark", the way on is 226 px down) 1; x 8642 (fell back down from here 8 times) 1; x 7152 (the way on is 226 px down) 1; x 7093 (the puzzle "s6-dark", the way on is 226 px down) 1; x 7066 (the way on is 226 px down) 1; x 7092 (the puzzle "s6-dark", the way on is 226 px down) 1; x 7129 (the way on is 221 px down) 1; x 6972 (the way on is 226 px down) 1; x 7011 (the way on is 226 px down) 1; x 7277 (the way on is 226 px down) 1; x 7063 (the puzzle "s6-dark", the way on is 226 px down) 1; x 31711 (fell back down from here 8 times) 1; x 7193 (the way on is 226 px down) 1
+EXIT 0 2b2428a60

@@ -1,0 +1,4 @@
+kick switched back: seed 17 329.2 s lives 1 = HEAD
+band switched back: seed 17 329.2 s lives 1 = HEAD
+danger switched back: seed 17 310 s lives 0 = BASE
+behind switched back: seed 17 329.2 s lives 1 = HEAD

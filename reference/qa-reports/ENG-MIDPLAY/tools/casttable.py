@@ -9,6 +9,7 @@ why = {'1-5': 'expert N: +1 animal punched (50 -> 51); not traced (not worse)',
        '4-9': 'every bot 0/40 on base too (shrine only after rescues): INHERITED',
        '5-9': "FINDING 3: child E seed 35 and kid N seed 10 PASS -> FAIL, child E seeds 9 and 15 more hits: Dot's danger watch (item 4). Expert N, adult E better",
        '2-9': '', '6-5': "FINDING 4: child N seed 30 PASS -> FAIL: Dot's danger watch (item 4). adult N +1 life (not traced); middle E better",
+       '6-6': "child N seed 17 worse (+1 life, +19 s; pass kept): Dot's danger watch (item 4). Every other line the same counts",
        '6-4': 'child E better (17 -> 16 hits); not traced', '1-9': 'child E better (hits 88 -> 87); kid N the same 258 hits (boa 209 -> 210, eagle 51 -> 50); not traced (not worse)'}
 def read(f):
     t = open(f).read()
