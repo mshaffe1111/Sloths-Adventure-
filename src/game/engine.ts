@@ -28,7 +28,7 @@ import { StuckWatch, stuckLine } from './stuckHelper.ts';
 import { takeGuideShown } from './guideShown.ts';
 import { W5_STEP_HELP, W5_STEP_HELP_KEYS, W5_STEP_HELP_PAD } from './w5Lines.ts';
 import { KICK_NEAR_PX, refinedControls } from './refinedControls.ts';
-import { heroFeet, heroLeft, heroMid, heroRight } from './heroPoint.ts';
+import { breathFrom, heroFeet, heroLeft, heroMid, heroRight } from './heroPoint.ts';
 import { SectionTrack } from './sectionTrack.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
@@ -2192,8 +2192,9 @@ export class GameEngine {
     this.clock.step(dt);
     this.drumStep();
     this.barStep();
-    // (a breathing row aimed at his last put-back: when he reaches its mark, the pace he came back at is kept for the next: breathAim.ts)
-    if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, heroMid(this.player), this.clock.time(), this.breathLags);
+    // (a breathing row aimed at his last put-back: when he reaches its mark, the pace he came back at is kept for the next: breathAim.ts;
+    //  read from heroPoint.ts breathFrom, the live game's point 22 px ahead of his middle, on purpose: ENG-BREATH)
+    if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, breathFrom(this.player), this.clock.time(), this.breathLags);
     this.irisOpen = Math.max(0, this.irisOpen - dt);
     if (this.irisOpen <= 0) this.tangleWarm = 0;
     // every liana swings on its own (the climbing vines hang still): it is drawn, and caught, where its swing puts it now
@@ -7362,8 +7363,8 @@ export class GameEngine {
     if (this.slideRun?.sliding) this.slideRun.respawn();
     // a breathing row ahead never meets him in lockstep (breathAim.ts, FIX-284): each is turned on its breath to have just risen as he
     // comes to it (at the soonest the first time, then as late as he came back last time), while the iris is still fully closed
-    // (nothing is seen to jump)
-    this.breathWatch = aimBreaths(this.platforms, heroMid(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+    // (nothing is seen to jump). From heroPoint.ts breathFrom, NOT his middle, on purpose (ENG-BREATH: the read BREATH_AIM was proven on)
+    this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
     // (a phrase counting in or playing ends its run; it starts again on the first ONE after he steps off its ledge: phrase.ts)
     this.bar?.putBack(p.x, p.y, this.gameTime);
     // (the stage's runtime pieces put back what his run changed: pieces/index.ts)
