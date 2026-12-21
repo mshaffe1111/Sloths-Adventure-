@@ -1848,3 +1848,190 @@ ok 1846 - a long plank (the end log, 686 px) is laid as plank pieces end to end,
 ok 1847 - gen2 1-1 draws several cut kinds; a stone over air keeps no cut piece (planted)
 ok 1848 - PAINT-292: a 50-89 px log is laid as thick painted planks: each piece's top on the log's top, its body to the foot, one length along the block, no gap, no new stretch (planted: before, no piece under 50 px only)
 ok 1849 - PAINT-292: a stone over STONE_ONE_MAX (to STONE_W_MAX, under 90 px) is laid as 2+ flat-topped stone pieces end to end, each a normal stone's size (Easy 1-1 266x55, 1-6 300x56, 1-6 Easy 400x45; the lead 5:39 PM ET: never a boulder, never one piece blown up); 90 and over stays the bank painter's
+ok 1850 - Matt's case planted: 1-1 seed 9652 (layout 17) Easy laid WITHOUT the settle draws the boulder by x 20938 past its lip; with it, nothing
+ok 1851 - settleCut: a stone at a lip moves back, a stone against a rising bank stays, one on too short a ground is named (dx NaN)
+ok 1852 - groundRun: a bank the chase breaks is no bank to lean on (its section falls; a stone drawn in front of it hangs over air), any stage
+ok 1853 - 1-1: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 1854 - 1-2: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 1855 - 1-3: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 1856 - 1-4: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 1857 - 1-5: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 1858 - 1-6: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 1859 - 1-7: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 1860 - 1-8: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 1861 - 1-9: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 1862 - a hanging cage starts down in the water, rides its rope up as a stone goes in its basket, and opens all the way up
+ok 1863 - the check: a cage room is solved only with its cage lifted; a basket the room cannot fill fails it
+ok 1864 - the across room: the stones lie on a reed island over a channel, and only a throw gets them to the basket
+ok 1865 - 2-8: every cage in the rising basins hangs off a reed island, and every room is solvable
+ok 1866 - a hanging cage in play: no punch breaks it; a stone set in its basket lifts it out and frees the little one
+ok 1867 - 2-8 in play: the water rises while he is in a basin, and drains away once he is back on a bank (a cage left behind can be gone back for)
+ok 1868 - every cage in 2-8 opens in play: each stone carried to its basket and flicked up (or tapped) in from under it
+ok 1869 - World 3 trio: every roll passes the reachability check, has one exit, and is at least two minutes for a quick player
+ok 1870 - World 3 trio: the beats are always there, in order
+ok 1871 - World 3 dark: the glowworms are asleep, one hangs over the way in, and one stop always lights the next gap
+ok 1872 - 3-2: the eyes watch the ferns, and every fern in the dark stands where he stops before a gap
+ok 1873 - 3-3: about one and a half times the prowlers it asks for, and jaguars among them
+ok 1874 - thorn vines: asleep, then a warning, then a look; a look sees him only moving within its reach
+ok 1875 - 3-5: rows of vines with room to freeze between them, and the medal in a Hush Fern
+ok 1876 - 3-6: Grandma's things hidden in ferns, more than it asks for, each one in a fern of its own
+ok 1877 - 3-6, 3-7 (planted, R-165.321): a hunt's finds name different things of Grandma's, none twice before every name is used
+ok 1878 - 3-2 holds World 3's note in plain sight
+ok 1879 - 3-7: more of Grandma's things than it asks for, some under thorn vines, some where the eyes watch, and a vine never over a flag
+ok 1880 - 3-8: a thorn vine in every gap of a liana chain, and a leap through it while it looks is seen
+ok 1881 - 3-8 on Easy: the slower swing still carries every liana to the next
+ok 1882 - 3-9: enough prowlers for the goal, a jaguar among them, and a ring whose waves leap in from the dark
+ok 1883 - a grit frame for every whole number, negative ones too, the list repeating both ways
+ok 1884 - w4Grit.ts indexes its frame lists only through gritOf (a raw `% length` index reads past the list for a negative cycle)
+ok 1885 - a knot over the ground (4-9): his middle inside its drawn rim is in the knot's spot, outside it is not
+ok 1886 - a knot on a net (4-5): his middle inside its drawn rim is in the knot's spot, outside it is not
+ok 1887 - a frond (4-3): his middle inside its drawn rim is on its spot, outside it is not (the child's 4676 was over the old rim)
+ok 1888 - a slit's hold place (4-5), Normal: his middle inside its drawn rim holds it, outside it does not
+ok 1889 - a slit's hold place (4-5), Easy: his middle inside its drawn rim holds it, outside it does not
+ok 1890 - the tangle (4-5): its place is bigger than its mark (left as it is), so his middle anywhere inside the drawn rim is beside her
+ok 1891 - the frond bridge is not there until he waits beside it, then it stays
+ok 1892 - a falling rock hurts him once if he stands under it, never if he waits to the side
+ok 1893 - the first rock he meets cannot hit him before its warning has shown to him, and Dot names it then (4-3)
+ok 1894 - past the top of a plug fall's stair (a run started from a later flag) its boulder is in its slot, and the water is not a wall behind him
+ok 1895 - rolling the boulder into the channel dries the fall, and its pool drains and the log sinks
+ok 1896 - standing still under a knot sends Dot up, and the vine drops down
+ok 1897 - a thief takes the petal; a punch while it teases gives it back where it fell
+ok 1898 - a lookout gives him away unless he hides, or a knocked-down fruit keeps it busy
+ok 1899 - rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+ok 1900 - the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+ok 1901 - a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 1902 - pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 1903 - a surging fall pours and goes quiet on its own beat, in the running game
+ok 1904 - Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 1905 - the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 1906 - a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 1907 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+ok 1908 - the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+ok 1909 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+ok 1910 - the old netting is retired: every cage a World 4 stage lays holds a little one the game draws and that follows him home
+ok 1911 - a curtain of water (World 4): behind it Dot says, in the lead's words, that nobody can see him there
+ok 1912 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet (riding, on a moss run)
+ok 1913 - walking along the floor under a boulder never moves it, and it is no wall down there
+ok 1914 - 4-5 is hand-built
+ok 1915 - 4-5: every roll can be finished, has one exit, and takes a quick player two minutes
+ok 1916 - 4-5: every watched stretch has places to hide (a bush or a curtain of water) no farther apart than a run in one calm
+ok 1917 - 4-5: every lookout watches a stretch under her watch and has its own fruit tree in reach, low enough to punch
+ok 1918 - 4-5: each idea is taught where it first appears
+ok 1919 - 4-5: behind a curtain he is hidden; the water never pushes or slows him
+ok 1920 - 4-5: a lookout that sees him screeches; the fruit punched down from its tree keeps it eating while he runs its stretch
+ok 1921 - 4-5 (LV-13): under her eye, every hop run between two places to hide has cover beside its rock: no spot of the path more than ~210 px from cover (was 330-386)
+ok 1922 - 4-1 is hand-built
+ok 1923 - 4-1: every roll can be finished, has one exit, and takes a quick climber most of two minutes
+ok 1924 - 4-1: the rocks are fair: a warning first, time to spare, never where he must climb, and one rock to a ledge
+ok 1925 - 4-1: the shrine is across a gap no jump crosses, bridged by the fern frond, and the frond is taught
+ok 1926 - 4-2: every roll can be finished without the leaf (none is needed before 4-7), has one exit, and runs its full length (STAGE_SECONDS)
+ok 1927 - 4-2: every gust lane has its chimes, gusts blow both ways, and the leaf and the chimes are taught
+ok 1928 - 4-2: the second twist rides the leaf on a high wind and turns the wind halfway over the stones, each taught as it first comes
+ok 1929 - the old generated 4-2 (a fixture) in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+ok 1930 - World 5's light goes gold, dusk, twilight as the orchids close (Matt, 2026-10-26)
+ok 1931 - the two takes of each mood alternate stage to stage: no two stages in a row look the same
+ok 1932 - every World 5 strip set is on disk, far, mid and near, and the arena's two paintings
+ok 1933 - the lip's hoist puts a foot on the ledge: caught at its corner with only a pixel over the edge, he stands, never hangs there
+ok 1934 - at a soft pit's far side, a flick that leans either way climbs: one up each step, two from the floor up onto the bank
+ok 1935 - a jump into a face carries him over its top with the thumb lifted after it, and steering away still drops him back
+ok 1936 - 5-3 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+ok 1937 - 5-4 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+ok 1938 - 5-5 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+ok 1939 - 5-5: every cocoon opens to three taps from the ground (or the branch) it hangs over, standing anywhere a fist reaches it
+ok 1940 - 5-5: the wrapped chairs read as furniture (wood and cloth showing) and stand well away from the cocoons; none lies there shut
+ok 1941 - World 5's jumping spiders: a clean stomp beats one, and a jump over one, crouched or rushing, costs nothing
+ok 1942 - 5-1: a crouching spider's "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright
+ok 1943 - the pouch scene's lines are said once: a line that gives way or is cut after it has been mostly read is not said again
+ok 1944 - 5-5: no picture sequence of the pouch follows 5-5 (it plays in the stage); the other worlds keep theirs, World 4 after 4-D
+ok 1945 - 5-5: while the pouch scene plays, Dot's bubble keeps off Pokey and off every cocoon still shut
+ok 1946 - 5-4: the silk is taught in silk words, and the let-go follows the grab at once, while he swings
+ok 1947 - 5-4: with the Seamstress's lace on him at her sheet, one slide back and forth frees him as surely as separate short slides
+ok 1948 - the new HUD's goal counter never fades past reading (over a log it stays at least 60% there)
+ok 1949 - 5-2: back at a flag after a lost life, standing untouched costs no heart (as at the stage start)
+ok 1950 - 5-5 is hand-built: a rescue, about three minutes, in the dusk (the other take from 5-4), free 12 creatures
+ok 1951 - 5-5: every roll can be finished, runs its full length, holds the goal half again over, and keeps nothing past the shrine
+ok 1952 - 5-5: the first cocoons hang low over the ground, before any that needs a branch, the web or a spider
+ok 1953 - 5-5: the high web only a silk line reaches (above any jump), over ground or a soft pit, with its cocoons on top of the goal
+ok 1954 - 5-5: the rest branch where the orchids hang in rows, a hop up, with nothing that bites near it, and the keepsake's fern
+ok 1955 - the pouch scene keeps the script's lines (12 words or fewer each), with its speakers, and a breath between them
+ok 1956 - 5-5 in the real engine: the pouch scene plays at the rest branch in order, and standing there through it the silk never creeps
+ok 1957 - 5-5 in the real engine: off the rest branch, while the scene plays, standing still still brings the silk
+ok 1958 - 5-5 in the real engine: three taps free a creature, Dot says what to do first, and the goal counts it
+ok 1959 - 5-5 in the real engine: every cocoon off the web is freed by three taps from where it hangs
+ok 1960 - Meeca's stage is the first of World 5 (before 5-1), as Dot's flight 4-D sits after 4-5: the built stages keep their numbers
+ok 1961 - 5-5: the first cocoon is tied across the path: he cannot walk or hop past it until three taps punch it open
+ok 1962 - 5-5: the cocoons read: at his head, wriggling, eyes looking out, and Dot's ring on the first, upright and sideways
+ok 1963 - 5-5 in the real engine: the pouch scene plays on the calm stretch only: walked on past it, it waits, and the spiders after it are spiders
+ok 1964 - 5-1: standing still, Dot's silk warning is on screen before the wrap, in the old look and the new
+ok 1965 - 5-2: standing still, Dot's silk warning is on screen before the wrap, in the old look and the new
+ok 1966 - every roll on both settings has a clear lane he can reach, room between obstacles, and time to read them
+ok 1967 - a sure player slides the whole chute without a hit, on both settings, and it takes about 110 s
+ok 1968 - Easy is slower with fewer obstacles, never two lanes of heads at once
+ok 1969 - the first of each kind is taught: his line comes before it, and running into it costs no heart
+ok 1970 - a hit costs one heart and a moment of safety, not a life; a life lost goes back to the last flag
+ok 1971 - 7-4 side-on: the crumble drops into the chute, the hall floor runs on past it, a hidden catch floor under it, the shrine in the chamber
+ok 1972 - every move is needed (Matt: "everything can be done just by avoiding objects"): a player who only steers is hit by every wall, gap and doorway after the taught ones
+ok 1973 - the dark under the temple: every obstacle has its own light, well above the ambient, and Pokey never goes below 60%
+ok 1974 - every jump is makeable by a real thumb (Matt, 2026-10-29: "Couldn't make it thru... let's make sure it's possible")
+ok 1975 - every slide petal is possible, and none makes a required jump fail if he goes for it (Matt, 2026-10-29)
+ok 1976 - the words are the lead's, one row each in dotLinesData.ts
+ok 1977 - which wait a knot is in: a net knot while tied; never a far knot (the tear has its own cue)
+ok 1978 - row 2: while she is caught, the mark is at his place beside her (in reach: besideDot), its ring filling as he keeps still; not at the knot's spot
+ok 1979 - row 3: a ground knot's spot shows its mark (as before); Dot waits just over it; near is on its ground within WAIT_CUE.far
+ok 1980 - row 4: a frond's spot has the mark (it had none), filling as he waits, fading once unrolled, none while shaded; Dot waits just over it
+ok 1981 - row 1: a net knot's spot shows its glowing mark (as before), and Dot waits at it for him, where she hovers as he asks
+ok 1982 - the cue: out and said after 2 s still off the place, not before; said once a stage; out only while he is near
+ok 1983 - 3-80 normal: the cub's round won while it climbs back from the fruit: it gets back to its bough first, then lies and shows its collar there
+ok 1984 - 3-80 easy: the cub's round won while it climbs back from the fruit: it gets back to its bough first, then lies and shows its collar there
+ok 1985 - 3-80: a STAY body calmed off its floor goes home first, then keeps still THERE, and its wall lifts at once as before
+ok 1986 - a calmed want: its teach card (up, waiting to be tapped) and its point line (waiting) are done at once, its calmed line is up at once
+ok 1987 - a calmed want while a line about something else is up (a move tip): its calmed line is up AT ONCE; the move tip steps aside to the front of what waits and is still said after (job 6)
+ok 1988 - a move tip that stepped aside for a calmed line is dropped once he has passed its spot (a lesson gone stale, its move done), never said again; still on the spot, it comes back (job 6b)
+ok 1989 - job 7a, in this order: a move tip up on the bough, the want calmed, he leaves the bough WITHOUT climbing down and walks 1,300 px on: the tip is never said again; still at the seat it comes back
+ok 1990 - job 8b: a calmed want's box is kept clear (her card, Dot) while its own calmed line is up, its read time after the calm; then not
+ok 1991 - job 10: a line about a want ends once the want is out of view (env.away); under its minimum time it goes as dropped unseen; in view it stays
+ok 1992 - a calmed want with no calmed line of its own: its lines are done, nothing else is said
+ok 1993 - a calmed want publishes its calm and every part of its calm walk, by its id; one that does not walk, calm and done
+ok 1994 - the engine: the cub calmed on the toy (3-80) publishes its moments as it walks; the bat (3-81) closes its lines and publishes calm and done
+ok 1995 - a laid line is about a want, or waits on a moment, only when its level says so (Say.about, Say.on), each checked; nothing from its beat
+ok 1996 - the engine: a laid line that waits on a moment is not said before it, and is said once it is had (its x a floor)
+ok 1997 - a hang want holds him its test seconds at its wall
+ok 1998 - a led want holds him while it walks its span at its pace, less his own time from where it hears him to its wall
+ok 1999 - a delivered want: an item past its want is carried back to it and he walks that stretch again; an item before it costs nothing
+ok 2000 - an endured want: its rounds of sitting, then its calm walk down and along to its bar, less his own time over that stretch
+ok 2001 - nothing holds him at a wall his route never reaches, or a want that opens nothing
+ok 2002 - wantHolds names each want it counts, with its kind and seconds (the report reads it)
+ok 2003 - 3-9: the guard counts its wants, and stays a floor under the fastest real run
+ok 2004 - a boulder in the channel dries the fall; rolled back out, the fall pours again
+ok 2005 - a surge fall pours, eases (the warning), then goes quiet, on its own rhythm
+ok 2006 - the pool drains slowly after its fall is plugged, and its log sinks with it
+ok 2007 - pouring water pushes him down in the air and slows his walk; a trickle does nothing
+ok 2008 - inside a fall means between its edges and overlapping its height
+ok 2009 - 4-7's shape (the lead 4:23 PM): cut HALF-READ by the level's teach line, he runs on 9,000 px: it comes back once, whole; cut after its full read time, never again
+ok 2010 - pin: a wayside card cut before Dot has landed with it (never on screen) still comes next, wherever he is (queueThree 4c)
+ok 2011 - pin: cut near its spot (he stands while the teach line is read), it still comes back once, within LATE.px of where it went up
+ok 2012 - item 3: the wayside card waits for the level's teach line laid just ahead, then shows once, whole, after it
+ok 2013 - item 3 pin: with no level line laid ahead, the wayside card starts at once, as before
+ok 2014 - item 3 guard (the lead 3:57 PM): a held wayside card never starts within the goal lesson's ask distance of the door
+ok 2015 - the lead 4:23 (whole once): a wayside card cut half-read by a first-time lesson that is not a hazard (4-7's climb tip) comes back once, whole, however far on
+ok 2016 - art = collider: every bucket frame puts its painted floor on the platform top and left end, a whole turn, both ways
+ok 2017 - the turned rim: a spoke points at every bucket floor, and the rim is drawn at R
+ok 2018 - a bucket spills only over the top, toward the jetty
+ok 2019 - every golden seed the game writes is part of the adventure: a save file carries it, a New Game clears it
+ok 2020 - what this adventure did on this phone, as its writers write it, is cleared by a New Game and not carried by a file
+ok 2021 - dead time: gaps over the threshold, the start and the walk to the shrine count
+ok 2022 - weighted edit distance: same is 0, a creature swapped for a jump costs the mean weight
+ok 2023 - profile cosine ignores walking
+ok 2024 - no puzzle room gives the answer on entry: a name, a nudge and the move, each under 10 words (Worlds 1-6)
+ok 2025 - a 60 px wall standing on a floor is hopped onto, never walked through
+ok 2026 - a 40 px stump on a floor is walked through, as the game lets him
+# tests 2026
+# suites 0
+# pass 2026
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6372638.518973
+EXIT 0
+end 5:07:11 PM
