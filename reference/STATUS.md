@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 9:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 9:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -40,34 +40,33 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.16 FREEZE 2 311950c38 (republished ~4:03 PM,
   version 1797800582-5f59; the lead played 4-8 upright to the shrine 139.2 s, 0 hits, and 4-5's tear line at 2.2 s, both CHECKED).
 
-## Lanes (Sun 12-20; the lead opens each every 30 minutes: lane looks trig_01G2cs9Eo4eUEtpE1JdH8csx :19, trig_01XoPJGQ3DoFQSUFXpZbPUud :49)
-- REL-48 session_01FhBbYKvCmKYgQhbm8kEEFt: 0.10.16 FREEZE 2 311950c38 (head 2388292ea), Candidate 50673011713 31/31 GREEN. STANDING BY
-  for Matt's "push"; then the PR (not a draft) release-0.10.16 -> main. The 3:04 What's New line missed it: moved to 0.10.17.
-- ENG-MIDPLAY session_01FhBbYNPDGrm7dBE8eyi2ME STARTED 6:58 PM (briefs-1220/eng-midplay.txt; base t-eng-w4mid 2b2428a60 / code 2ea813937; t-eng-midplay): the play readers of his
-  middle (kick reach, heartFall, tip band, dotBehind, dotGuideWatch), the chase camera (ruled: neither B nor C), "Not there!" unsaid on
-  the spot; castBots on the touched stages; 1-1's calibration re-recorded. Budget 2 h, hard stop 2 h 45.
-- ENG-DRAW59 session_01FhBbYNmMHge9BqwKgfEpV1 STARTED 7:00 PM (briefs-1220/eng-draw59.txt; base t-eng-w4mid 2b2428a60;
-  t-eng-draw59): 5-1's per-frame gradients, 9-1's fern/ohia fills, worlds 5/6/9/10 into the draw check. Budget 2 h, hard stop 2 h 45.
-- ENG-MIDCAST session_01FhBbYL5LSSja3SpDAQf74T STARTED 7:47 PM (briefs-1220/eng-midcast.txt; t-eng-midcast from decb7bceb): castBots
-  base vs head on MIDPLAY's 60 single-reader stages from the back. Budget 1 h 45, hard stop 2 h.
+## Lanes (closed 12-20 at 10 PM, Matt 9:43 PM: "Lets stop at 10pm... Start winding down"; lane looks deleted 9:44)
+- REL-48 session_01FhBbYKvCmKYgQhbm8kEEFt: 0.10.16 merged (PR #93, 8:22 PM, main c5c433d56); APK v0.10.16-61 on Releases (CHECKED);
+  SITE NOT LIVE: publish 50707050720 failed at rolled (10) on a runner apt 403 (packages.microsoft.com), not the game; the lead re-ran
+  the failed jobs 9:38 PM (attempt 2). REL-48 reports by 9:58 PM, then stops; archive it after.
+- Every other lane is ARCHIVED (MIDPLAY, MIDCAST, DRAW59, SOILSEAM, AIRFAST2, W5-SCOUT, W5-PITCH-1/2/3).
 - Accepted for 0.10.17: 4-7 edbc43824 + FALLFRAME 903a777ac, 47FIX 4dc420844, PERF47 b9b8e3103, WAITHELP ef5b7fc68, W4MID 2ea813937,
-  SOILSEAM 7bc5507ad (t-eng-soilseam ef891f607; base t-eng-perf47 57155b440).
-- For 4-9's release: SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0, ZOOMFLUSH 147af56ec, AIRFAST2 d9cf32de4 (final faeddbb30;
-  same answers, kept floods). OPEN: 1-1 Easy load 1.28x (line 1.25): ENG-LOADFAST first; darkBots.test and the CI shard not run. Then DIRECT-49B.
-- W5-SCOUT session_01FhBbYNvXCSPSUGvm8kMDMg STARTED 8:12 PM (briefs-1220/w5-scout.txt; t-w5-scout): step 1 of Matt's 8:10 PM way. Budget 50 min, hard stop 1 h 10.
+  SOILSEAM 7bc5507ad (t-eng-soilseam ef891f607), DRAW59 f984986d1 (t-eng-draw59 78013142f); MIDPLAY decb7bceb ONLY after ruling B's
+  change and its castBots are done (below).
+- For 4-9's release: SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0, ZOOMFLUSH 147af56ec, AIRFAST2 d9cf32de4 (final faeddbb30).
+  OPEN: 1-1 Easy load 1.28x (line 1.25): ENG-LOADFAST first; darkBots.test and the CI shard not run. Then DIRECT-49B.
 
-## Next, in order (Sun 12-20, from 7 PM)
-1. Matt said PUSH 8:10 PM: PR #93 OPEN (not a draft, head 2388292ea, clean); after his merge: the deploy, the APK on Releases, the site.
-2. World 5 by Matt's 8:10 PM way: W5-SCOUT's 3 games a level -> a choice page for Matt -> his picks -> 3 pitch agents.
-3. SOILSEAM's feather (the lead looks at the lip crops), AIRFAST2 items 3-5, MIDPLAY's checkpoints.
-4. DIRECT-49B once AIRFAST2 is accepted (stageSheets #794: W4_FALL_STAGES lacks 4-9 is the level line's).
-5. The 0.10.17 release session after 0.10.16 merges: 4-7 + FALLFRAME + 47FIX + PERF47 + WAITHELP + W4MID + SOILSEAM + the tear/knot line.
-6. Engine queue: ENG-LAIRDRAW (5-10, 6-10, 9-10, 10-10 draw far over the limits: from DRAW59's list, then into the gate); ENG-LOADFAST (1-1 Easy load 1.28x, AIRFAST2's count first); touch-input castBots; 4-9's story plate decodes on the main thread (57-65 ms about 1 s in); the clear
-   card's time (engine.ts:4268); the climb-down lesson where no way down; 4-5's first net knot upright: Dot half off-screen; Dot's danger watch leaning ahead of him (design question); 4-7 upright: Pokey's exit words under Dot at the door.
-   Art: soil seams in w5/w6/w7/w10 (2-5 px at their own brick seam). tools/inspect/soilseam.cjs RED 1 (1-1 zoom 1 edge
-   sharpness 0.51 vs its 0.5 on a 3.1/255 six-row change; one-row 1.6/255; no visible edge): spread the ramp at zoom 1, line unmoved.
-CARRIED: 8-9 Normal unbeaten by every bot tier (0/40, base; MIDPLAY 12-20); child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over
-"Touch the door!" (4-8); only the last hint due in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400.
+## Next, in order (Mon 12-21)
+1. 0.10.16's site: if attempt 2 is green, check the pages build and the live title (0.10.16), rebuild EnK5 from main, tell Matt. If it
+   403s again: a small CI fix PR from main for the browser install step (needs Matt's "push").
+2. ENG-MIDPLAY ruling B (engine, high): put base's read (px + pw / 2) back in dotGuideWatch's inDanger only, with its toy; castBots 5-9
+   and 6-5 must show base again; then castBots on the 45 stages neither lane ran (MIDPLAY REPORT's list), from t-eng-midplay 91fe812a6.
+   Then a design job for the danger watch's reach (lean ahead on purpose, or a smaller reach behind).
+3. ENG-LOADFAST, then DIRECT-49B; ENG-LAIRDRAW from DRAW59's REPORT list.
+4. World 5 piece briefs from reference/design/v2/w5-plan.md (DECIDED 12-20: Matt's mains + the lead's fold-in; sitting = held until he
+   wiggles). 19 new pieces on the engine line first, in the order the levels need them (5-1: soft ground + droop, stand-to-find, polite
+   trolley, set table, firefly). The lead writes the final words and the finds' hints before each level brief.
+5. The 0.10.17 release session (the accepted list above + the tear/knot What's New line).
+6. Engine queue, unchanged: touch-input castBots; 4-9's story plate decode on the main thread; the climb-down lesson; 4-5's first net knot
+   upright (Dot half off-screen); 4-7 upright exit words under Dot; soil seams w5/w6/w7/w10; soilseam.cjs RED 1.
+CARRIED: 8-9 Normal and 4-9 unbeaten by every bot tier (0/40 on base); 10-2 child N 0/40 on base; child N s26 bot late start; 4-2 updraft-top
+HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due in a frame is
+said; old 4-9 mist band hard ends; the knot stall near x7400.
 
 ## Scoreboard (levels live / hours per level / dollars per level)
 - World 3: 9 of 9 live. World 4: 4-1 (0.10.12), 4-2 (0.10.13) live 12-15.
@@ -182,3 +181,4 @@ CARRIED: 8-9 Normal unbeaten by every bot tier (0/40, base; MIDPLAY 12-20); chil
 - 9:38 PM: SITE NOT LIVE on 0.10.16 (REL-48 9:17, CHECKED by the lead via the API): publish run 50707050720 FAILED at gates/rolled (10): `npx playwright install --with-deps` hit a 403 on packages.microsoft.com apt (runner mirror, not the game); publish skipped; gh-pages still 0.10.15. The lead RE-RAN the failed jobs at 9:38 (attempt 2, queued). If it 403s again: a small CI fix PR from main (needs Matt's push). LANE LOOK 9:19 MISSED (the lead was in Matt's questions); this look covers it.
 - 9:41 PM: W5 PLAN written (reference/design/v2/w5-plan.md): Matt's main pitch a level plus the best of the other two, tagged P1/P2/P3; 8 world rulings (carvings at the start of the level that tests them, the last ends 5-8; place cards, pouch x4, firefly threads; no chapter line twice; finds' hints to rewrite); 19 new pieces with a cut order. OPEN for Matt: what sitting costs (P1 held until wiggle free = the CHAIR that exists, lead's pick; P2 tap to stand; P3 scooted back to the last rest post). Supersedes w5-mix.md.
 - 9:42 PM: MATT on what sitting costs: "Held until he wiggles" (the lead's pick): the existing CHAIR wiggle, never a heart, Easy stands on its own after 2 s; in 5-9 a sit is a miss. w5-plan.md ruling 2 updated. World 5 design is DECIDED; next is piece briefs (engine line), tomorrow.
+\n- 9:43 PM: WIND-DOWN (Matt 9:43 PM: stop at 10). Lane looks deleted. Lanes and Next rewritten for Mon 12-21. Only REL-48 runs (watching attempt 2 until 9:58).\n
