@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 9:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-21, updated 2:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -34,7 +34,7 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - 0.10.16 (4-8 Her Cliff, Floor by Floor): PR #93 MERGED by Matt 8:22 PM 12-20 (main c5c433d56). APK v0.10.16-61 on Releases (CHECKED).
   SITE LIVE (CHECKED 9:46 PM via the API): publish 50707050720 attempt 1 failed on a runner apt 403, the lead re-ran the failed jobs,
   attempt 2 success; gh-pages ec84c5f49 'Publish c5c433d'; pages build 50716210619 success (twin cancelled); live script
-  assets/index-B1fApPWb.js holds '0.10.16'. EnK5 not yet rebuilt from main (tomorrow, step 1).
+  assets/index-B1fApPWb.js holds '0.10.16'. Matt saw 0.10.16 on his phone (Mon 12-21 2:47 PM). EnK5 not yet rebuilt from main (tomorrow, step 1).
 - 0.10.15 (4-5 Together + 4-6 Mid-Dive): PR #92 MERGED by Matt 8:30 PM 12-19 (main da950469e, a merge commit, tree = 15964ab45).
   APK v0.10.15-60 on Releases (CHECKED; the first APK run 50565201513 failed on a Maven Central 429, its failed job re-run, attempt 2
   success): https://github.com/mshaffe1111/Sloths-Adventure-/releases. SITE LIVE (CHECKED 10:12 PM via the API; the live host is blocked
@@ -186,3 +186,4 @@ said; old 4-9 mist band hard ends; the knot stall near x7400.
 
 - 9:43 PM: WIND-DOWN (Matt 9:43 PM: stop at 10). Lane looks deleted. Lanes and Next rewritten for Mon 12-21. Only REL-48 runs (watching attempt 2 until 9:58).
 - 9:46 PM: 0.10.16 SITE LIVE (CHECKED: attempt 2 green, gh-pages ec84c5f49, pages build 50716210619, live script holds 0.10.16). REL-48 ARCHIVED ($90.75). No lane runs. Closed for the night.
+- Mon 12-21 2:47 PM: MATT confirmed 0.10.16 on his phone (the live check the lead could not make from here).
