@@ -377,7 +377,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       moss: [r, rp],
       floors: [ground(m.pipeStep[0], m.pipeStep[1], m.pipeStep[2]), ground(m.pipeFlat[0], m.pipeFlat[1], m.pipeFlat[2]), shelf(m.high3[0], m.high3[1], m.high3[2])],
       cascades: [{ x0: c.x + 2500, x1: c.x + 3000, top: 0, floor: c.y + 1300 }],
-      petals: [...along(r, c.x + 300, c.x + 700, 2), ...along(r, c.x + 1500, c.x + 1900, 2), ...along(r, c.x + 2550, c.x + 3000, 2), { x: m.high3[0] + 100, floor: m.high3[2], n: 3, apart: 170 }, { x: m.pipeFlat[0] + 450, floor: m.pipeFlat[2], n: 1 }],
+      petals: [...along(r, c.x + 300, c.x + 700, 2), ...along(r, c.x + 1500, c.x + 1900, 2), ...along(r, c.x + 2550, c.x + 3000, 2), { x: m.high3[0] + 100, floor: m.high3[2], n: 3, apart: 170 }],
       flags: [fl], hearts: hearts([fl]),
     });
     c = pt(m.pipeFlat[1], m.pipeFlat[2]);
@@ -402,8 +402,10 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       slideRocks: m.rocks3.map((x) => ({ x })),
       floors: [ground(m.rocks3Flat[0], m.rocks3Flat[1], m.rocks3Flat[2]), ground(m.catchE[0], m.catchE[1], m.catchE[2]), ground(m.climbTop2[0], m.climbTop2[1], m.climbTop2[2])],
       climbs: [{ x: m.climbTop2[0] - 24, top: m.climbTop2[2], bottom: m.catchE[2] }],
-      // (one on catch E, on the walk from the landing to the climb: DIRECT-47C)
-      petals: [...along(ra, c.x + 400, c.x + 900, 2), ...along(r, m.rocks3Flat[1] + 300, m.rocks3Flat[1] + 700, 2), { x: m.catchE[0] + 400, floor: m.catchE[2], n: 1 }],
+      // (one halfway up the climb, at the vine's x: lip E throws him straight to the vine, over the catch, so a petal on the catch was
+      //  off his line, and one on the climb's top was jumped over (DIRECT-47C's page trace and bots))
+      // (and one at the head of its first slope: the pipe's lip throws him over its flat on Normal, so a petal on the flat was off his line)
+      petals: [...along(ra, c.x + 200, c.x + 200, 1), ...along(ra, c.x + 400, c.x + 900, 2), ...along(r, m.rocks3Flat[1] + 300, m.rocks3Flat[1] + 700, 2), { x: m.climbTop2[0] - 24, floor: Math.round((m.catchE[2] + m.climbTop2[2]) / 2) + 34, n: 1 }],
       flags: [flA, fl, flT], hearts: hearts([flA, fl, flT]),
     });
     c = pt(m.climbTop2[1], m.climbTop2[2]);
@@ -427,8 +429,9 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       climbs: [{ x: m.last[0] - 24, top: m.last[2], bottom: m.catchF[2] }],
       edgeExit: { x: m.edge, floor: m.last[2], dir: 1, drop: 700 },
       mist: { x0: m.edge, x1: m.width, top: m.last[2] + 700 - 120 },
-      // (one on catch F, on the walk from the landing to the last climb: DIRECT-47C)
-      petals: [...along(r, c.x + 300, c.x + 800, 2), { x: m.catchF[0] + 400, floor: m.catchF[2], n: 1 }],
+      // (one on the slide down to lip F: lip F throws him straight to the vine, over the catch, so a petal on the catch was off his line
+      //  (DIRECT-47C's page trace))
+      petals: [...along(r, c.x + 300, c.x + 800, 2), ...along(r, c.x + 1550, c.x + 1550, 1)],
       flags: [flC, fl], hearts: hearts([flC, fl]),
     });
   }
