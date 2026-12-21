@@ -122,7 +122,9 @@ test("findTarget's found-or-not, which the tip queue and the struggle help decid
   const DECIDE = ['trunk', 'vine', 'rope', 'log', 'foe', 'ledge'] as const;
   const seen = new Map<string, number>();
   const bad: string[] = [];
-  for (const id of ['1-1', '1-3', '2-2', '4-5']) {
+  // (stages picked by a probe of every live stage, layout 1, a view every 157 px: 1-7, 3-4, 5-4 and 8-5 between them find trunk, vine,
+  //  rope, foe and ledge; no stage finds a log there, so log rides on the code's own reading: its filter has no cx either)
+  for (const id of ['1-7', '3-4', '5-4', '8-5']) {
     const r = new RealPlay(id, 1);
     const e = r.e as unknown as Eng & { guideView(o: object): Parameters<typeof findTarget>[1]; viewCssH: number; currentStage: { config: { levelWidth: number } } };
     e.viewCssW = 412;
@@ -145,6 +147,6 @@ test("findTarget's found-or-not, which the tip queue and the struggle help decid
     }
   }
   assert.deepEqual(bad, [], 'a decision topic found from one read and not the other');
-  // (the check has teeth only where targets are found: every decision topic but rope is found somewhere on these four stages)
-  for (const t of ['trunk', 'vine', 'log', 'foe', 'ledge']) assert.ok((seen.get(t) ?? 0) > 0, `${t} is found somewhere (${[...seen].join(', ')})`);
+  // (the check has teeth only where targets are found: every decision topic but log is found somewhere on these four stages)
+  for (const t of ['trunk', 'vine', 'rope', 'foe', 'ledge']) assert.ok((seen.get(t) ?? 0) > 0, `${t} is found somewhere (${[...seen].join(', ')})`);
 });
