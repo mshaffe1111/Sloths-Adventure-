@@ -136,6 +136,17 @@ The squashes carry report lines written 12-19/12-20 with undated times, read as 
 day from its own commit on the line (git blame): DIRECT-47:28,:111, ENG-47B:3, ENG-MOSSEND:6,:62,:90,:166 = 12-19; ENG-47FIX:7,:119,
 ENG-PERF47:71 = 12-20. Only the day was added.
 
+## Learned (for the next release lane)
+- A line's own runs name the test files that NAME its level; a rule test that walks every level (zones.test) names none, so it never
+  ran on 4-7 before the release. The whole unit suite on the union, before the freeze, found it.
+- Merge each lifted line from its TRUE base (edbc43824 for ENG-47FIX, 3a6b44868 for the wait help): both came in with 0 code conflicts
+  and the same patch-id as the line's own diff, where the plain merge base gave 1 and 3 conflicts.
+- When both sides of a merge add the same import at different lines, git keeps both: check every file both sides changed against each
+  side (THEIRS / OURS / MIXED), not only the conflicted ones; tsc caught two (TS2300), the classification proves the rest.
+- Run the whole suite in shards of the CI command, but expect node to report a shard's files in list order: one long early file
+  (darkBots, dark.test) holds back the counts for the whole shard.
+- Paste every time from `date` in the same step as the message; the session's clock line is not `date`.
+
 ## Owned slips
 - npm's install touched package-lock.json in the main checkout's working tree; restored before any commit, never committed.
 - My first rows comparer counted runs found on one side only as "differ" (the 4-3 bisect read "identical 0"); fixed, re-run.
