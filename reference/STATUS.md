@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -59,6 +59,9 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
   him sleepy, stopping on soft sits him until he wiggles; the old sit-anywhere rule retired) and stand-to-find, on toy rows, branch
   t-eng-w5base. STEP 0 first, read only: a table of what exists for 5-1, which Pokey frames can carry the droop, every reader of the
   old rules; it WAITS for the lead's go (and for REL-49's union head as its base). Step 0 due ~2:55 PM; build 3 h from the go.
+- ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC (art, high; briefs-1221/art-w5sleepy.txt @ bc806e32d): Pokey's 21 sleepy cells on
+  Hugging Face to ENG-W5A's ART-SPEC.md (t-eng-w5base 44094cb0e); base ccr-30301e37-pzupmq 5801f786d, branch t-art-w5sleepy. STEP 1 is
+  a gate: 7 key poses x 3 takes, a phone-size contact sheet to the lead (due ~3:40 PM), then it WAITS. Cap $9 (step 1 $3.50).
 - Lane look: trig_01EjKyhPTyCpX845tbRERVPU, 2:39 PM, re-armed every 30 minutes while a lane runs.
 
 ## Next, in order
@@ -102,3 +105,5 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   W5A pushes ART-SPEC.md first; then an art lane on Hugging Face (balance ~$52.66 ESTIMATED, the old lead's last line 12-19).
   Also missing for 5-1 (W5B + art): the trolley, the small hop props (pots, rolled rug, cup), a glide-in onto bark, a secret's sparkle;
   orchids close on a timer today, not as he passes.
+- 2:23 PM: W5A's ART-SPEC.md pushed 2:22 PM (44094cb0e): 21 cells, 256x256, anchor 128,248, matched to hero-standard.webp. ART-W5SLEEPY
+  started 2:23 PM. The spend log (reference/art/HF-SPEND.md) carried onto the lead's branch. Five lanes.
