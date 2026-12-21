@@ -1,0 +1,30 @@
+p2 src/game/lipShelf.test.ts at 5175a9ac45c6b67bffbd83ac0323296c2b6c0a63  1 file changed, 1 insertion(+), 1 deletion(-)
+TAP version 13
+# Subtest: a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
+ok 1 - a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
+  ---
+  duration_ms: 117.555387
+  type: 'test'
+  ...
+# Subtest: a World 4 thin shelf's soil body is opaque to its foot: its only fade is its last few px, its underside shaded
+ok 2 - a World 4 thin shelf's soil body is opaque to its foot: its only fade is its last few px, its underside shaded
+  ---
+  duration_ms: 1.04535
+  type: 'test'
+  ...
+# Subtest: a shelf over a piece that paints its own floor (4-6's nook roof) is drawn lip only; every other shelf keeps its body
+ok 3 - a shelf over a piece that paints its own floor (4-6's nook roof) is drawn lip only; every other shelf keeps its body
+  ---
+  duration_ms: 765.73327
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1134.265648
+EXIT 0
