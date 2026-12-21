@@ -19,7 +19,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', orchids: '5-86', rows: '5-87' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', orchids: '5-86', rows: '5-87', pond: '5-88' };
 const toyId = TOYS[toyName];
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -33,6 +33,25 @@ let shots = 0;
 
 /** each toy's scenes: (h) => shots, h the page helpers */
 const SCENES = {
+  async rows(h) {
+    const R = { firefly: 260, carving: 640, table: 1120, floor: 900 };
+    const state = () => h.read(() => { const w = window.__engine().w5; return { firefly: +w.fireflyAt.toFixed(2), t: +window.__engine().gameTime.toFixed(2) }; });
+    // the firefly at the view's left edge (his one pass, as he reaches its x)
+    await h.stand(R.firefly - 60, R.floor, 300);
+    await h.key('ArrowRight', 400);
+    await h.step(1600);
+    await h.shot('1-firefly-left-edge', state);
+    // the carving (as the player cut it: a fresh save here, her own words) and the table with its card readable
+    await h.stand(R.carving - 200, R.floor, 1200);
+    await h.shot('2-carving', state);
+    await h.stand(R.table - 150, R.floor, 1500);
+    await h.shot('3-table-card', state);
+  },
+  async pond(h) {
+    const state = () => h.read(() => { const p = window.__engine().player; return { x: Math.round(p.x), y: Math.round(p.y) }; });
+    await h.stand(840, 900, 1200);
+    await h.shot('1-bloom-over-the-pond', state);
+  },
   async orchids(h) {
     const shy = await h.read(() => window.__engine().currentStage.proto.w5.shy);
     const state = () => h.read(() => window.__engine().w5.shyView.map((v) => +v.open.toFixed(2)));

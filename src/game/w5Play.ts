@@ -14,8 +14,11 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { cocoonStop, HOP_PROP, newTrolley, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { WALL_H } from './physics.ts';
+import { carvingsForPokey } from './meecaCarved.ts';
+import { FLICKER_CLIPS } from './flickerClips.ts';
+import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_SEQ } from './flickerAnimData.ts';
 import { full, isStill, newPatience, onSpot, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
 import { W5_POUCH } from './w5Lines.ts';
@@ -116,6 +119,8 @@ export class W5Play {
   /** the polite trolleys (w5Kit.ts stepTrolley): each one's state, its body and seat platforms */
   private trolleySt: TrolleyState[] = [];
   private trolleyPl: Array<{ body?: Platform; seat?: Platform }> = [];
+  /** when the firefly's one pass began (game time; -1 not yet) */
+  fireflyAt = -1;
   /** the shy orchids by the road (w5Kit.ts stepShy): how open each is, and whether it is shut for him */
   private shySt: Array<{ open: number; shut: boolean }> = [];
   /** he has moved since the stage started (or since a respawn): standing on soft at the start, reading Dot's first line, never sits him */
@@ -209,6 +214,15 @@ export class W5Play {
     (w5.stumps ?? []).forEach((s, i) => this.stumpOf.set(s.petalId, i));
     this.platformsRef = platforms;
     this.trolleySt = (w5.trolleys ?? []).map(newTrolley);
+    // (a carving laid by a row: the letters as the player cut them in 5-M, high on its trunk if cut high; her own words on a fresh save)
+    if (w5.carvings?.some((c) => c.warn)) {
+      const cut = carvingsForPokey();
+      for (const c of w5.carvings) {
+        const k = c.warn ? cut.find((q) => q.id === c.warn) : undefined;
+        if (k) Object.assign(c, { lines: [...k.lines], ...(k.high ? { y: c.y - CARVING_HIGH } : {}) });
+      }
+    }
+    if (w5.firefly) FLICKER_CLIPS.ready();
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
     this.placeTrolleys();
@@ -360,6 +374,9 @@ export class W5Play {
       h.tip(said(W5_TEACH.silk), W5_TEACH.silk, 4);
       break;
     }
+
+    // the firefly: once, the first time he reaches its x (drawn at the screen's left edge: drawLight)
+    if (w5.firefly && this.fireflyAt < 0 && p.x >= w5.firefly.x) this.fireflyAt = h.t;
 
     // the shy orchids: closing as he passes, open again behind him (dressing only)
     for (let i = 0; i < this.shySt.length; i++) this.shySt[i] = stepShy(w5.shy![i], this.shySt[i], heroMid(p), dt);
@@ -859,6 +876,18 @@ export class W5Play {
   /** the light of the stage (screen space, after the world is drawn) */
   drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
     if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
+    // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
+    const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;
+    if (u >= 0 && u < 1) {
+      const f = fireflyAt(u, vw, vh);
+      const seq = FLICKER_SEQ.glow;
+      const name = seq[Math.floor((t - this.fireflyAt) * FLICKER_ANIM_FPS) % seq.length];
+      ctx.save();
+      ctx.globalAlpha *= f.a;
+      ctx.translate(f.x, f.y);
+      FLICKER_CLIPS.draw(ctx, name, FIREFLY.h / FLICKER_ANIM_H);
+      ctx.restore();
+    }
   }
 
   private decor(ctx: CanvasRenderingContext2D, d: { n: string; x: number; b: number; w: number; flip?: boolean }, t: number) {

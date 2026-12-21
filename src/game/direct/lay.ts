@@ -48,7 +48,8 @@ import type { Gate } from '../pieces/gatePiece.ts';
 import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
-import { HOP_PROP, HOP_PROP_MAX, SHY, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type HopProp, type HopPropKind, type ShyOrchid, type Trolley } from '../w5Kit.ts';
+import { MEECA_WARNINGS } from '../meecaLines.ts';
+import { HOP_PROP, HOP_PROP_MAX, SHY, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type TeaTable, type Trolley } from '../w5Kit.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
@@ -308,6 +309,17 @@ export interface Beat {
   /** SHY ORCHIDS (World 5, ENG-W5B; w5Kit.ts SHY, stepShy): roadside orchids that close as he passes and open again behind him; dressing,
    *  never a floor or a cost; each stands on a floor at its x (shyFaults) */
   shyOrchids?: Array<{ x: number; floor: number; w?: number }>;
+  /** MEECA'S CARVING on a trunk (World 5, ENG-W5B; w5Kit.ts Carving): `warn` names which warning (meecaLines.ts MEECA_WARNINGS id); its
+   *  letters are the ones the player cut (meecaCarved.ts), read as the stage starts */
+  carvings?: Array<{ x: number; floor: number; warn: string; size?: number }>;
+  /** THE SET TABLE with its card (World 5, ENG-W5B; w5Kit.ts TeaTable): the card says this row's line when he comes near (w5Play.ts) */
+  tables?: Array<{ x: number; floor: number; card: string }>;
+  /** A BOUNCE BLOOM (ENG-W5B): the engine's bouncy platform (drawn as its world's bounce cap: World 5's cap-w5), its middle at x, its top
+   *  at y (over a pond: a gap with the stage's water, DirectLayout.waterY) */
+  blooms?: Array<{ x: number; y: number; w?: number }>;
+  /** THE FIREFLY (World 5, ENG-W5B; w5Kit.ts FIREFLY): Flicker flies once, small, at the screen's left edge when he first reaches x; no
+   *  touch, no cost. One a level */
+  firefly?: { x: number };
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -551,6 +563,8 @@ export const FERN_DOOR = { gap: 64, room: KIT.doorH + 24, wall: 40, clear: 16 } 
  *  on his leaf, falling at the leaf's own speed (glide.ts GLIDE.fallSpeed) and drifting right at World 4's gust lane's force (GUST.force),
  *  so he comes down `land` in from the left. The floor under it all is one bare bark floor with nothing laid near (arriveFaults) */
 export const ARRIVE = { x: 40, up: 320, clear: 900 } as const;
+/** a bounce bloom's width by default (px): the engine's bounce mushroom's (stageGenerator.ts, 70) */
+export const BLOOM_W = 70;
 /** where the glide-in sets him down (its middle x): from ARRIVE.x, drifting GUST.force while falling ARRIVE.up at GLIDE.fallSpeed */
 export const arriveLand = (): number => Math.round(ARRIVE.x + (GUST.force * ARRIVE.up) / GLIDE.fallSpeed);
 
@@ -823,6 +837,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const trolleys: Trolley[] = [];
   const props: Array<HopProp & { id: number }> = [];
   const shy: ShyOrchid[] = [];
+  const carved: Carving[] = [], tables: TeaTable[] = [];
+  let firefly: { x: number } | undefined;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
@@ -1031,6 +1047,21 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       trolleys.push(tr);
     }
     for (const o of b.shyOrchids ?? []) shy.push({ x: o.x, y: o.floor, w: o.w ?? SHY.w });
+    for (const c of b.carvings ?? []) {
+      const w = MEECA_WARNINGS.find((m) => m.id === c.warn);
+      if (!w) throw new Error(`direct level ${config.id}: beat '${b.name}': no warning '${c.warn}' to carve (meecaLines.ts MEECA_WARNINGS)`);
+      // (her own words until the stage starts and reads what the player cut; the words at his eye level, as 5-1's first tree)
+      carved.push({ x: c.x, y: c.floor - 196, lines: [...w.lines], size: c.size ?? 32, trunk: { ground: c.floor, w: 128, h: 470 }, warn: c.warn });
+    }
+    for (const t of b.tables ?? []) tables.push({ x: t.x, y: t.floor, card: t.card });
+    for (const m of b.blooms ?? []) {
+      const w = m.w ?? BLOOM_W;
+      platforms.push({ id: pid++, x: m.x - w / 2, y: m.y, width: w, height: 30, type: 'bouncy' } as Platform);
+    }
+    if (b.firefly) {
+      if (firefly) throw new Error(`direct level ${config.id}: beat '${b.name}': a second firefly (one a level)`);
+      firefly = { x: b.firefly.x };
+    }
     for (const r of b.props ?? []) {
       const d = HOP_PROP[r.kind];
       const id = pid++;
@@ -1309,7 +1340,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
   const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
   if (shyBad.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyBad.map((o) => `the orchid at ${o.x} has no floor under it`).join('; ')}`);
-  const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(shy.length ? { shy } : {}) };
+  const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}) };
   const proto = {
     ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),

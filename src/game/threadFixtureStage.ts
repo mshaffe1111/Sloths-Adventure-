@@ -64,6 +64,7 @@ import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
+import { POND_TOY, pondToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -377,6 +378,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   glide: { id: ARRIVE_TOY, layout: arriveToyLayout, from: '5-1', cfg: { asides: false } },
   props: { id: PROPS_TOY, layout: propsToyLayout, from: '5-1', cfg: { asides: false } },
   orchids: { id: SHY_TOY, layout: shyToyLayout, from: '5-1', cfg: { asides: false } },
+  rows: { id: ROWS_TOY, layout: rowsToyLayout, from: '5-1', cfg: { asides: false } },
+  pond: { id: POND_TOY, layout: pondToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

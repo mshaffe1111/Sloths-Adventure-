@@ -980,6 +980,32 @@ export interface Carving {
   size?: number;
   /** a painted trunk is drawn behind the words: its foot (ground) */
   trunk?: { ground: number; w: number; h: number };
+  /** laid by a row (lay.ts Beat.carvings): which of Meeca's warnings this is (meecaLines.ts MEECA_WARNINGS id); its letters are the ones
+   *  the player cut in 5-M (meecaCarved.ts carvingsForPokey), read as the stage starts (w5Play.ts), her own words on a fresh save */
+  warn?: string;
+}
+
+/** a carving cut up on a branch (the player cut it high in 5-M: CarvedWarning.high) sits this much higher on its trunk (px) */
+export const CARVING_HIGH = 110;
+
+/** the firefly (Flicker) at the screen's left edge, once (5-1; w5-plan ruling 4): how long his pass lasts (s), his drawn height (px,
+ *  small: FLICKER_DRAW_H 40 is his size by Meeca), where on the view's left he flies (fractions of the view's width) and the height band
+ *  (fractions of its height) upright and sideways: under the HUD band and Dot's bubble, over Pokey and Dot by him */
+export const FIREFLY = {
+  life: 4.5,
+  h: 30,
+  x: [0.035, 0.075] as const,
+  upright: [0.36, 0.45] as const,
+  sideways: [0.43, 0.58] as const,
+} as const;
+
+/** where the firefly is in the view (view px) a share `u` (0..1) of the way through his pass, and how shown (0..1) */
+export function fireflyAt(u: number, vw: number, vh: number): { x: number; y: number; a: number } {
+  const band = vh > vw ? FIREFLY.upright : FIREFLY.sideways;
+  const x = vw * (FIREFLY.x[0] + (FIREFLY.x[1] - FIREFLY.x[0]) * (0.5 + 0.5 * Math.sin(u * Math.PI * 3)));
+  const y = vh * (band[1] - (band[1] - band[0]) * u) + Math.sin(u * 19) * 4;
+  const a = Math.min(1, u / 0.12, (1 - u) / 0.18);
+  return { x, y, a: Math.max(0, a) };
 }
 
 /** one letter of a carving: where it sits off its even place, its tilt and its size share. The same words always shake the same way. */
@@ -1050,6 +1076,8 @@ export interface W5Extras {
   props?: HopProp[];
   /** shy orchids by the road (laid by data: lay.ts Beat.shyOrchids): dressing, never a floor */
   shy?: ShyOrchid[];
+  /** the firefly's one pass at the screen's left edge, when he first reaches x (laid by data: lay.ts Beat.firefly) */
+  firefly?: { x: number };
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
