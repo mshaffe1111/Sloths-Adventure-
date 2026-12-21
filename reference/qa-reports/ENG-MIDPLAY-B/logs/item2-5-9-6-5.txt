@@ -1,0 +1,19 @@
+5-9 mine vs base 2b2428a60: IDENTICAL, all 9 tier lines and their fail lines
+5-9 mine vs MIDPLAY head: differ on adult easy, child easy, expert normal, kid normal
+  rows vs base trace59/rows-5-9-child-easy-base.jsonl (40 runs: child easy): every run the same
+  rows vs mid trace59/rows-5-9-child-easy-head.jsonl (40 runs: child easy): 3 differ: child easy 9; child easy 15; child easy 35
+  rows vs base trace59/rows-5-9-kid-normal-base.jsonl (40 runs: kid normal): every run the same
+  rows vs mid trace59/rows-5-9-kid-normal-head.jsonl (40 runs: kid normal): 2 differ: kid normal 7; kid normal 10
+| 5-9 | kid N | PASS 20/40, med 148 s, hits 138, lives 1 | PASS 19/40, med 148 s, hits 141, lives 1 | PASS 20/40, med 148 s, hits 138, lives 1 | = base |
+| 5-9 | adult E | PASS 36/40, med 118.7 s, hits 36, lives 0 | PASS 36/40, med 117.9 s, hits 36, lives 0 | PASS 36/40, med 118.7 s, hits 36, lives 0 | = base |
+| 5-9 | child E | PASS 36/40, med 242.2 s, hits 129, lives 2 | PASS 35/40, med 235.7 s, hits 154, lives 3 | PASS 36/40, med 242.2 s, hits 129, lives 2 | = base |
+| 5-9 | expert N | PASS 16/40, med 156.7 s, hits 60, lives 0 | PASS 16/40, med 156.7 s, hits 59, lives 0 | PASS 16/40, med 156.7 s, hits 60, lives 0 | = base |
+| 5-9 | other 5 tiers | same counts in all three | | | |
+6-5 mine vs base 2b2428a60: IDENTICAL, all 9 tier lines and their fail lines
+6-5 mine vs MIDPLAY head: differ on adult normal, child normal, middle easy
+  rows vs base trace65/rows-6-5-child-normal-base.jsonl (40 runs: child normal): every run the same
+  rows vs mid trace65/rows-6-5-child-normal-head.jsonl (40 runs: child normal): 1 differ: child normal 30
+| 6-5 | adult N | PASS 9/40, med 119.9 s, hits 203, lives 5 | PASS 9/40, med 119.9 s, hits 205, lives 6 | PASS 9/40, med 119.9 s, hits 203, lives 5 | = base |
+| 6-5 | child N | PASS 4/40, med 397.9 s, hits 530, lives 113 | PASS 3/40, med 393.7 s, hits 520, lives 103 | PASS 4/40, med 397.9 s, hits 530, lives 113 | = base |
+| 6-5 | middle E | PASS 17/40, med 148.5 s, hits 137, lives 27 | PASS 17/40, med 148.5 s, hits 134, lives 26 | PASS 17/40, med 148.5 s, hits 137, lives 27 | = base |
+| 6-5 | other 6 tiers | same counts in all three | | | |
