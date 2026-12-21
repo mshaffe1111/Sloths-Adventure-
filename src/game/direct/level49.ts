@@ -139,17 +139,20 @@ export const SPAWN = 500;
 /** the snail on the foot (x) */
 export const SNAIL = 1150;
 
-/** each ring's more flags (DIRECT-49B, the lead's GO): levels.test's flag every ~1500 px, never 2300 apart in the order he meets them and the
- *  last under 2000 from her door. Each stands on its ring's own solid shelf just before the ring's next move, so a respawn is close before
- *  it (STAGE-RULES §1): never on a crumbling ledge, a stone or a frond's stand, never in a gust lane. Ring 2's last and ring 6's last stand on
- *  the far face, past their door's far mouth. Each: [x, where Easy's heart stands from it (px; clear of the petals)] */
-export const MORE_FLAGS: Readonly<Record<1 | 2 | 3 | 4 | 5 | 6, ReadonlyArray<readonly [number, number]>>> = {
-  1: [[3550, 100], [4900, 140]],
-  2: [[8150, -140], [9720, 100], [11500, -100], [13550, -100]],
-  3: [[15600, 100], [17000, 100], [18500, -100]],
-  4: [[21050, -140], [22400, -100], [24400, 100]],
-  5: [[27600, -100], [28800, 100], [30300, 100]],
-  6: [[33700, -100], [34700, -100]],
+/** every flag, ring by ring, in the order he meets them (DIRECT-49B, the lead's GO 12-21 5:20 PM, and his 6:42 PM: "he should come back
+ *  standing where the next move shows"). levels.test's flag every ~1500 px: never 2300 apart in the order he meets them, the last under
+ *  2000 from her door. Each on its ring's own solid shelf: never a crumbling ledge, a stone or a frond's stand, never in a gust lane. A flag
+ *  whose next thing is a move stands 80 to 130 px before that move's mouth on both settings (the spire is round: only about 250 px either
+ *  side of him faces the camera, and a mouth further on is round the edge); one whose next thing is a door or the ring's climb stands
+ *  where the stretch before it is calm (ring 2's and ring 6's last on the far face, past the door). Each: [x, where Easy's heart stands
+ *  from it (px; on the shelf, clear of the petals)] */
+export const FLAGS_49: Readonly<Record<1 | 2 | 3 | 4 | 5 | 6, ReadonlyArray<readonly [number, number]>>> = {
+  1: [[2270, -160], [3790, -100], [5190, -100]],
+  2: [[6990, 60], [8210, -180], [9810, 60], [11500, -100], [13550, -100]],
+  3: [[14330, -120], [15780, -100], [17185, -100], [18500, -100]],
+  4: [[20240, -100], [21180, 60], [22730, -100], [24400, 100]],
+  5: [[26340, -120], [27860, -100], [29240, -100], [30300, 100]],
+  6: [[32300, -100], [33700, -100], [34700, -100]],
 };
 
 /** the level's doors, in the order he meets them: the first (ring 2, taught), ring 3's, ring 4's and ring 5's, then on the grown-up's
@@ -209,10 +212,10 @@ function layout(setting: Setting): DirectLayout {
     return { floors, climbs };
   };
   const up = (k: number) => ({ x: Math.round(START[k] - CLIMB), top: ringY(k), bottom: ringY(k - 1) });
-  /** ring k's flags: one at its start, then its more flags (MORE_FLAGS), in the order he meets them */
-  const flags = (k: 1 | 2 | 3 | 4 | 5 | 6) => [{ x: Math.round(START[k] + 120), floor: ringY(k) }, ...MORE_FLAGS[k].map(([x]) => ({ x, floor: ringY(k) }))];
+  /** ring k's flags (FLAGS_49), in the order he meets them */
+  const flags = (k: 1 | 2 | 3 | 4 | 5 | 6) => FLAGS_49[k].map(([x]) => ({ x, floor: ringY(k) }));
   /** Easy: a heart by every flag (easyMode.test.ts: a heart at every flag where anything costs) */
-  const hearts = (k: 1 | 2 | 3 | 4 | 5 | 6) => (easy ? [{ x: Math.round(START[k] + 40), floor: ringY(k) }, ...MORE_FLAGS[k].map(([x, dx]) => ({ x: x + dx, floor: ringY(k) }))] : []);
+  const hearts = (k: 1 | 2 | 3 | 4 | 5 | 6) => (easy ? FLAGS_49[k].map(([x, dx]) => ({ x: x + dx, floor: ringY(k) })) : []);
   const petal = (x: number, k: number, n = 2) => ({ x: Math.round(x), floor: ringY(k), n, apart: 120 });
   const d = s.doors!;
   /** a door's two buttresses (blocks from the bed to `over` above its ring), and its ring's gap between them */

@@ -113,8 +113,8 @@ test('the design, in order: the foot, six rings each with its one move and its f
     //  ledge, no stone), never in a gust lane or on a frond's stand; in the order he meets them never 2300 apart, the last under 2000 from
     //  her door (levels.test's flag rule, DIRECT-49B))
     const fl = all(s, 'flags');
-    // (the six ring-start flags exactly: each ring's first flag, floor and x)
-    assert.deepEqual([1, 2, 3, 4, 5, 6].map((k) => fl.find((f) => f.floor === ringY(k))).map((f) => f && [f.x, f.floor]), [1, 2, 3, 4, 5, 6].map((k) => [START[k] + 120, ringY(k)]), `${s}: each ring's first flag at its start`);
+    // (the first flag of each ring: every one of the six rings has a flag, and he meets the rings' flags ring by ring)
+    assert.deepEqual([...new Set(fl.map((f) => f.floor))], [1, 2, 3, 4, 5, 6].map(ringY), `${s}: the first flag of each ring, ring by ring`);
     const ringOf = (y: number) => [1, 2, 3, 4, 5, 6].find((k) => ringY(k) === y);
     for (const f of fl) {
       const k = ringOf(f.floor);
@@ -123,6 +123,20 @@ test('the design, in order: the foot, six rings each with its one move and its f
       assert.ok(under.length > 0 && under.every((q) => !q.crumble) && under.some((q) => q.x1 - q.x0 >= 300), `${s}: the flag at ${f.x} on solid shelf, not a crumbling ledge or a stone`);
       assert.ok(!all(s, 'gusts').some((g) => g.floor === f.floor && f.x >= g.x0 && f.x <= g.x1), `${s}: the flag at ${f.x} in a gust lane`);
       assert.ok(!all(s, 'patience').some((p) => p.floor === f.floor && f.x >= p.x0 && f.x <= p.x1), `${s}: the flag at ${f.x} on a frond's stand`);
+    }
+    // (a flag whose next thing is a move stands 80 to 130 px before that move's mouth, so he comes back where it shows (the spire is round);
+    //  its mouth is the first after it of: its solid shelf's end, a frond's stand, a gust lane, a door. A door, or the shelf's end at the
+    //  ring's end (its climb), is no move: that flag stands free. The lead's 6:42 PM)
+    for (const f of fl) {
+      const k = ringOf(f.floor)!;
+      const solid = all(s, 'floors').filter((q) => q.y === f.floor && !q.crumble).sort((p, q) => p.x0 - q.x0);
+      let end = f.x;
+      for (const q of solid) if (q.x0 <= end && q.x1 > end) end = q.x1;
+      const doorX = (st.spire!.doors ?? []).filter((d) => d.y === f.floor && d.x > f.x).map((d) => d.x);
+      const mouth = Math.min(end, ...doorX, ...all(s, 'patience').filter((p) => p.floor === f.floor && p.x0 > f.x).map((p) => p.x0), ...all(s, 'gusts').filter((g) => g.floor === f.floor && g.x0 > f.x).map((g) => g.x0));
+      const ringEnd = k < 6 ? START[k + 1] - 60 : st.width;
+      if (doorX.includes(mouth) || (mouth === end && Math.abs(end - ringEnd) <= 1)) continue;
+      assert.ok(mouth - f.x >= 80 && mouth - f.x <= 130, `${s}: the flag at ${f.x} stands ${mouth - f.x} px before its move's mouth at ${mouth} (80 to 130)`);
     }
     let prev = st.spawn.x;
     for (const f of fl) { assert.ok(Math.abs(f.x - prev) < 2300, `${s}: flags ${prev} -> ${f.x} too far apart`); prev = f.x; }
