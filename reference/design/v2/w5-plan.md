@@ -10,9 +10,9 @@ on 12-20) as the input for World 5's piece briefs.
 1. **The world rule** (all three pitches, from the scout): bark, stone and wood are safe to stand on forever; anything soft (cushion, moss
    bed, chair seat, cream, petals) makes Pokey's eyes droop. Walking over soft is fine. The tell is on Pokey's face, never a meter (P3),
    so it reads upright and sideways.
-2. **What sitting costs: OPEN, Matt's question.** The three pitches differ: P1 held in silk until he wiggles free (the CHAIR already in
-   puzzleKit.ts, the one the player met as Meeca in 5-M); P2 he sits and a tap stands him up; P3 the seat scoots him back to the last rest
-   post. Never a heart in any of them. The lead recommends P1's (one piece that exists, a cost the player already knows).
+2. **What sitting costs (Matt, 9:42 PM): held until he wiggles.** Silk holds him in the seat until the player wiggles left and right
+   (the CHAIR in puzzleKit.ts, CHAIR.wiggles, the one the player met as Meeca in 5-M), then it pops him off the way he came. Never a
+   heart. Easy: he stands up on his own after 2 seconds (P2's Easy). In 5-9 a sit counts as a miss: back to that room's door.
 3. **Meeca's five carvings** (`meecaLines.ts`, `meecaStage.test.ts:165`) are cut the way the player cut them in 5-M: false starts and
    the high one (`meecaCarved.ts` `carvingsForPokey()`) (P2). Each stands at the START of the level that tests its rule, so the player reads
    it, then plays it (P1): DON'T SIT 5-1, DON'T EAT 5-3, HANDS OFF THE SILK 5-4, NO TEA. BE RUDE 5-6. The last, DON'T STOP TO LOOK.
@@ -42,7 +42,7 @@ on 12-20) as the input for World 5's piece briefs.
 
 ## 5-2 The set table: Cuphead, "polite chairs that follow" (main P2)
 - The table: "Do sit. The pot is warm. It is always warm." A chair slides out an inch; standing on the stump is safe. The teach.
-- One chair hops into his path on flat ground; walk into it and he sits (cost per ruling 2). Safe the first time.
+- One chair hops into his path on flat ground; walk into it and he sits, held until he wiggles (ruling 2). Safe the first time.
 - Three chairs bow as he passes; then chairs that shuffle after him if he dawdles, and only bow if he walks on.
 - **They bob on one slow beat you can see** (P3), so a child reads when a chair will move.
 - The dining room: tabletops and the chairs' hard wooden backs are safe, seats are the trap (P2 + P1's high road on chair backs).
@@ -132,7 +132,7 @@ on 12-20) as the input for World 5's piece briefs.
 ## The new pieces (each built once, on the engine line, before the first level that needs it)
 | # | Piece | What it is | Levels |
 |---|---|---|---|
-| 1 | Sleepy soft ground + the droop tell | soft surfaces droop his eyes; stopping sits him (cost: ruling 2); the tell is on his face | all nine |
+| 1 | Sleepy soft ground + the droop tell | soft surfaces droop his eyes; stopping sits him, held until he wiggles (ruling 2); the tell is on his face | all nine |
 | 2 | Stand-to-find | stand against a bare stump about a second and a hidden petal pops out | 5-1, 5-3, 5-7 (the note), 5-8 |
 | 3 | Polite trolley | a slow tea cart that stops to offer a seat, then rolls on | 5-1, 5-6 |
 | 4 | Bowing, following chair | a chair on the beat that bows, slides out and shuffles after a dawdling Pokey | 5-2, 5-9 |
