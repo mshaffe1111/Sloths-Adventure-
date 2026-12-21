@@ -59,10 +59,10 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
   counts), the lead plays the page to the shrine, the test link EnK5 is rebuilt, Matt says "push". Most likely tomorrow morning.
 - KNOWN AND ACCEPTED in 0.10.17: Dot's wayside line in 4-7 can be cut by the first-time climb tip and come back whole (root on the
   engine queue).
-- OPEN QUESTIONS TO MATT (none answered in this session since 2:02 PM):
-  1. THE WIND COUNT (asked 2:50 PM): zones.test asks 3 wind pieces at World 4 slot 7; 4-7 lays 2 spray lifts. A = the level line adds
-     a third (now cheap: 4-7's data is open in DIRECT-47C anyway); B (the lead's pick) = hand-made levels need at least one of their
-     world's thing. The lead bends no count himself.
+- QUESTIONS TO MATT:
+  1. THE WIND COUNT: SETTLED 5:48 PM. Matt, typed: "Hey, I'll let you decide things like this." The lead decided B: a hand-made level
+     lays at least one of its world's thing, built and reachable; a generated level keeps the generator's count. REL-49 does it as
+     its own test-only commit with three planted faults. STANDING: calls of this size are the lead's; decide, tell him in one line.
   2. HUGGING FACE TAPS (told 4:22 PM): the sandbox tool (create, status, terminate) waits for Matt's own Allow in every session;
      exec and file calls do not. ART-W5SLEEPY has sat at its create prompt since 2:29 PM ($0); ART-W5PROPS at its step-2 create
      prompt since ~4:23 PM. The lead's own status call blocked this session 3:41 to 4:17 PM. The lead's miss: two looks read git only.
