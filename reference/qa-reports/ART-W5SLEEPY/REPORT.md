@@ -10,7 +10,14 @@ NO bucket (the likely cause of the 403), limit 35 min (~$1.60), workdir /sbx/hom
 - create: `--name paint-w5sleepy-s1 --image ostris/aitoolkit:latest --flavor rtx-pro-6000 --timeout 35m --forward-hf-token`
 - in it: `mkdir -p /sbx/home/w && cd /sbx/home/w && curl -fsSO <raw>/<commit>/reference/art/w5-sleepy/fetch.sh && sh fetch.sh <commit>`,
   then `nohup sh run-s1.sh > run.log 2>&1 &`. SHEETS_READY: bring back out/sheet-phone.jpg.b64 and out/sheet-4x.webp.b64 by cat
-  (95 KB parts, md5 in run.log). TAKES_READY: bring back takes.tar.b64 (all 21 takes, 512 px webp). Then terminate.
+  (95 KB parts, md5 in run.log). TAKES_READY: bring back takes.tar.b64 (all 21 takes, 512 px webp). NEVER terminate and never status (the lead, 5:48 PM: a
+  terminate waits on Matt's tap and an untapped prompt freezes the session); the 35-min limit is the stop, logged at its full cost.
+
+## Found
+- **403 on create with a bucket mount** (CHECKED 5:46 PM: the tool's reply "API request failed: 403 Forbidden", no handle). Compared with
+  ART-W5PROPS's creates that worked (same image, flavor, --forward-hf-token): mine alone mounted mshaffe111/w5-xfer rw, had a 60-min
+  limit, and was made while PROPS' sandbox ran. The retry drops the bucket. If it works, the lesson for every paint lane is: "a rw
+  bucket mount on create gets 403 on this account; bring files back by cat". (Result of the retry: below, when it has run.)
 
 ## What is built (all CHECKED by me unless marked)
 - `reference/art/w5-sleepy/spec-s1.json`: the 7 key poses x 3 takes (21): droop_3 and nod at LoRA 0.5/0.5/0.3 (small edits of idle and
