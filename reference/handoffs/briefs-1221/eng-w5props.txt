@@ -1,0 +1,50 @@
+ENG-W5PROPS: 5-1'S OTHER NEW PIECES: STAND-TO-FIND, THE POLITE TROLLEY, THE SET TABLE WITH ITS CARD, AND THE FIREFLY. Role engine,
+Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in
+the same step right before you write it, pasted, never typed. Every hash is pasted from git's own output; after every push you quote, paste
+the `git ls-remote origin refs/heads/<branch>` line. A log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH
+ReadNotifications: call it after every step and before every run longer than 5 minutes. Push within your first 30 minutes and after every
+piece. EVERY COMMIT MESSAGE CARRIES [skip ci] IN ITS SUBJECT. Stop every program you start.
+
+WHY: Matt chose World 5's new levels on 12-20 (reference/design/v2/w5-plan.md, DECIDED: read it whole; 5-1 is "Arrival: stand still to
+find secrets"). Pieces come before levels: 5-1 needs four new pieces besides the soft-ground rule (that one is ENG-W5SOFT, a parallel
+lane). The rows in w5-plan.md's "The new pieces" table:
+  2  STAND-TO-FIND: stand against a bare stump about a second and a hidden petal pops out (5-1 teaches it; 5-3, 5-7's note, 5-8 reuse it).
+  3  POLITE TROLLEY: a slow tea cart rolls up, stops, offers a seat, rolls on; he hops it or waits on bark (5-1 flat, then two on a gentle
+     slope; 5-6 again). Its seat is SOFT (ENG-W5SOFT's rule): read that lane's plan through the lead, do not build your own sit.
+  5  SET TABLE + READABLE CARD: the set table prop with a place card that can show a line (5-1 ends at it; 5-2, 5-3, 5-6, 5-9). The card's
+     words are the lead's: build the place for a line key, not the words.
+  17 THE FIREFLY (Flicker): a small light on a set path at the screen's edge, once at dusk in 5-1; one close moment in 5-8 (the close
+     moment is FIRST TO CUT if time is short: say so, build the edge path first).
+Each piece is built once, data-driven, so a level places it with numbers only (RULES rule 2, rule 3).
+
+BASE: main c5c433d56 (0.10.16, live). BRANCH: t-eng-w5props from c5c433d56 (check it is free with git ls-remote first).
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief and w5-plan.md (from `git fetch origin ccr-30301e37-pzupmq`,
+FETCH_HEAD). On your base: src/game/pieces/index.ts and two recent pieces (featherPiece.ts, padPiece.ts) for how a piece is built,
+registered and proven; src/game/direct/ harnesses; src/game/w5Kit.ts and w5Art.ts / w5PropsData.ts (what World 5 art already exists:
+teapot, chairs, cakes, butler); src/game/finds.ts (the hidden-find kinds and how a find is saved); src/game/art/inventory.ts (every piece
+is sized against Pokey from the catalog).
+
+THE JOB, in order:
+1. SURVEY AND PLAN (checkpoint 1, budget 35 min; WAIT for the lead's GO): for each of the four, what exists and is reused as is
+   (file:line), what is new, its numbers against Pokey (stand time, pop height, trolley speed and stop time, card size, firefly path and
+   size), and how a level places it as data. Name every painted picture each piece needs with its size against Pokey and whether one
+   exists in the inventory; ART IS THE LEAD'S (painted on Hugging Face): use only a named, ugly stand-in that a test marks not shippable
+   until the lead's art lands. Say how the stump find is saved (a petal is a find? a pickup? which save key) and that it works on a
+   respawn (a found petal stays found; an unfound one is still there). Send the plan as one message.
+2. BUILD on the lead's GO, one piece at a time, test first, in this order: stand-to-find, set table + card, polite trolley, firefly.
+   Toys RED on base and GREEN on your head for each piece's promise: the find pops after the stand time only while he stands against it,
+   never while walking past, and never twice; the card shows its line key; the trolley stops, waits, rolls on, never pushes him off bark,
+   never crushes or strands him, and a hop over it always lands (bots and a 30 fps step); the firefly stays inside the screen's edge band
+   upright and sideways and never covers Pokey, Dot or a card.
+3. PROVE each in a harness (src/game/direct/<name>Harness.ts): a short bare strip per piece, a scripted run, stills every 0.3 s upright and
+   sideways, pushed; the lead looks.
+4. THE CHECKS your change can affect: tsc; the whole test file of every file you touched and of every test that imports them; generality;
+   registrycheck; the lock 102/102 UNCHANGED (no live stage uses these yet: any moved stage is a fault); drawcheck on each harness, both
+   shapes; memory (no per-frame allocation; the firefly is one small sprite).
+CLOCK: budget 3 h from your start line, hard stop 4 h. A piece not done is named with its state.
+REPORT at reference/qa-reports/ENG-W5PROPS/REPORT.md: top = state and the exact next step; per piece the numbers and why, the toys
+(RED/GREEN log paths), the harness stills, the checks with counts lines, the art the lead must paint (list). Commits end with the two
+trailer lines your session's system reminder gives (your OWN session id); no model names elsewhere. NOT YOURS: soft ground, the droop and
+the sit (ENG-W5SOFT), any level, any words, any painted art. If you and ENG-W5SOFT both need one shared file, tell the lead before you
+change it.

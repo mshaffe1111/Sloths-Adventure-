@@ -1,0 +1,54 @@
+ENG-W5SOFT: WORLD 5'S RULE AS A PIECE: SOFT GROUND, THE DROOP ON HIS FACE, AND THE SEAT THAT HOLDS UNTIL HE WIGGLES. Role engine,
+Opus 5.5 xhigh (a new world rule beside an old one that is still live: the hardest kind of engine job).
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in
+the same step right before you write it, pasted, never typed. Every hash is pasted from git's own output; after every push you quote, paste
+the `git ls-remote origin refs/heads/<branch>` line. A log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH
+ReadNotifications: call it after every step and before every run longer than 5 minutes. Push within your first 30 minutes and after every
+checkpoint. EVERY COMMIT MESSAGE CARRIES [skip ci] IN ITS SUBJECT. Stop every program you start.
+
+WHY: Matt chose World 5's new levels on 12-20 (reference/design/v2/w5-plan.md, DECIDED; read its "Rulings across the world" and "The new
+pieces" table, rows 1 and 5-1's section). The world's one rule: bark, stone and wood are safe forever; anything SOFT (cushion, moss bed,
+chair seat, cream, petals) makes Pokey's eyes droop. Walking over soft is fine. STOPPING on soft sits him: silk holds him in the seat until
+the player wiggles left and right, then it pops him off the way he came. Never a heart. Easy: he stands up on his own after 2 seconds. In
+5-9 a sit is a miss (that room's own job, later; leave a clean hook for "a sit happened"). The tell is on HIS FACE, never a meter, so it
+reads upright and sideways. Matt's words for the seat (12-20 9:42 PM): "held until he wiggles" (the CHAIR in puzzleKit.ts, CHAIR.wiggles,
+the one the player met as Meeca in 5-M).
+
+BASE: main c5c433d56 (0.10.16, live). BRANCH: t-eng-w5soft from c5c433d56 (check it is free with git ls-remote first).
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief and w5-plan.md (from `git fetch origin ccr-30301e37-pzupmq`,
+FETCH_HEAD). On your base: src/game/w5Kit.ts (SIT, WOBBLE, CHAIR, seatedIn: the OLD rule, standing still ANYWHERE brings the silk),
+src/game/w5Play.ts, src/game/stillness.ts, src/game/puzzleKit.ts (CHAIR, wiggles), src/game/meecaStage.ts and its test (5-M's seat),
+src/game/pieces/index.ts and one recent piece (featherPiece.ts) for how a piece is built, registered and proven, src/game/art/inventory.ts.
+
+THE TRAP TO AVOID: the old World 5 stages (5-1..5-10 as they stand, w5Stages.ts, w5Stage54/55) are LIVE and keep the old rule until each
+new level replaces it, one at a time, as World 4's did. Your piece is a NEW piece the new levels use; it changes NO live stage. The lock
+must show 102/102 unchanged (any moved stage is a fault: find it). The old rule goes when the last old level that uses it is replaced (not
+your job; say in the REPORT exactly what will then be deleted). No on/off switch, no flag.
+
+THE JOB, in order:
+1. SURVEY AND PLAN (checkpoint 1, budget 40 min; WAIT for the lead's GO): what of this already exists and can be reused as is (the
+   CHAIR's wiggle hold, the soft kinds in the catalog, stillness.ts, any droop or sleepy face frames in the art inventory), what is new,
+   which file each part lives in. Answer: (a) how a level marks a surface soft (a platform kind, a catalog tag, a region?) so that a level
+   stays data only; (b) the exact stop that sits him (speed under what, for how long; the numbers chosen against Pokey's walk, named);
+   (c) the wiggle count and how one wiggle is read on touch (left then right, each a fresh push), Easy's 2-second stand-up; (d) the droop:
+   which frames of his face, how many steps from awake to asleep, how it clears when he steps off; whether painted frames exist or the lead
+   must paint them (ART IS THE LEAD'S: list each frame you need with its size against Pokey, and use only a named, ugly stand-in that the
+   tests mark as not shippable until the lead's frames land); (e) the "sat" event a level or room can read (5-9's miss); (f) what Dot says
+   is NOT yours (words are the lead's): give the hooks (first droop, first sit, first wiggle free) and leave the line keys empty.
+   Send the plan as one message (file:line for each reused part).
+2. BUILD IT on the lead's GO, test first: toys RED on base and GREEN on your head for: walking over soft never sits him; stopping on soft
+   sits him after the chosen time; the hold lasts until the wiggles, every time, whatever the frame rate step (30 fps loop); the pop-off
+   goes the way he came; never a heart, never a lost life; Easy stands him up after 2.0 s; bark/stone/wood never droop; the droop clears
+   off soft; upright and sideways the same.
+3. PROVE IT IN A HARNESS (src/game/direct/<name>Harness.ts as the World 4 pieces did): a short bare test strip with bark, one soft
+   cushion beside the path, one seat, one cream patch. A bot or scripted run: walks over all soft (no sit), stops on the cushion (sit,
+   wiggle free), Easy (stands up alone). Stills every 0.3 s through the droop and the sit, upright and sideways, pushed; the lead looks.
+4. THE CHECKS your change can affect: tsc; the whole test file of every file you touched and of every test that imports them (w5*.test,
+   meecaStage.test, puzzleKit*.test, stillness.test); generalitycheck; registrycheck; the lock 102/102 UNCHANGED; drawcheck on your
+   harness and 5-1 (old) both shapes; memory (no per-frame allocation in the sit path).
+CLOCK: budget 3 h from your start line (survey 40 min), hard stop 4 h. A thing not done is named.
+REPORT at reference/qa-reports/ENG-W5SOFT/REPORT.md: top = state and the exact next step; the plan as built, the numbers and why, the toys
+(RED/GREEN log paths), the harness stills, the checks with counts lines, the art the lead must paint (list), the hooks for Dot's lines,
+and what gets deleted when the last old World 5 level goes. Commits end with the two trailer lines your session's system reminder gives
+(your OWN session id); no model names elsewhere. NOT YOURS: any level, any words, any painted art, the trolley/table/find/firefly pieces
+(ENG-W5PROPS, a parallel lane on the same base: if you both need one shared file, tell the lead before you change it).

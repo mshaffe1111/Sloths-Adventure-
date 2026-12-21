@@ -1,0 +1,40 @@
+ENG-DANGERB: DOT'S DANGER WATCH BACK TO BASE'S READ (THE LEAD'S RULING B), THEN THE BOTS ON THE STAGES NOBODY RAN. Role engine, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in
+the same step right before you write it, pasted, never typed. Every hash is pasted from git's own output; after every push you quote, paste
+the `git ls-remote origin refs/heads/<branch>` line. A log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH
+ReadNotifications: call it after every step and before every run longer than 5 minutes. Push within your first 30 minutes and after every
+5 stages. EVERY COMMIT MESSAGE CARRIES [skip ci]. Stop every program you start.
+
+WHY: ENG-MIDPLAY (t-eng-midplay, code head decb7bceb, base 2b2428a60) moved the engine's readers of Pokey's middle onto heroPoint.ts. One of
+them, Dot's danger watch (dotGuideWatch.ts inDanger, item 4: `const cx = viewMid(v)` where base read `v.px + v.pw / 2`, 22 px ahead of his
+true middle), turned 3 bot passes into fails: 5-9 child Easy seed 35 and kid Normal seed 10, 6-5 child Normal seed 30. One-reader replays
+put every one, and all 23 worse runs ENG-MIDCAST traced, on that reader ALONE (t-eng-midplay logs/trace59/, logs/trace65/; t-eng-midcast
+REPORT). The lead's RULING B (12-20 9:38 PM): that one reader goes back to base's read; the watch's reach gets its own design job later.
+Items 1-3, 5 and 6 (kick reach, heart-fall gap, tip band, dotBehind, the chase camera, "Not there!") stand as they are.
+
+BASE: t-eng-midplay 91fe812a6 (code decb7bceb). BRANCH: t-eng-dangerb from 91fe812a6 (check it is free with git ls-remote first).
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief (from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD). On your base:
+reference/qa-reports/ENG-MIDPLAY/REPORT.md (findings 3 and 4, the NOT RUN list, the tools), src/game/heroPoint.ts, src/game/dotGuideWatch.ts,
+src/game/midPlay.test.ts, and the check that lists readers of his middle (heroMidRead: find it by grep; its "known" list).
+
+THE JOB, in order:
+1. THE CHANGE (checkpoint 1, budget 30 min): inDanger reads `v.px + v.pw / 2` again, exactly base's number. If the middle-reader check flags
+   it, add this one reader to its known list with the reason in one line ("Dot's danger watch leans 22 px ahead on purpose until its own
+   design job; lead ruling B 12-20") and a test that fails if any OTHER reader goes back to px + pw / 2. midPlay.test.ts's danger case
+   changes to assert base's read; every other case stays. Run the whole test file of each file you touched and of every test that imports
+   them, tsc, generalitycheck, the lock (102/102 unchanged vs decb7bceb is NOT expected: say which stages moved and why), drawcheck is not
+   needed (nothing draws). Message the lead: the diff (file:line) and the counts lines.
+2. PROOF THE FLIPS ARE GONE (checkpoint 2): castBots 5-9 and 6-5, seeds 1-40, both settings, on base 2b2428a60 and on your head, side by
+   side: every tier's line must match BASE's (pass, median, hits, lives). Also 8-6 and 8-9 (the other danger-moved stages): same check.
+   Any line that does not match base: STOP and send it to the lead with the per-seed rows.
+3. THE STAGES NOBODY RAN, on your head vs base 2b2428a60, in THIS order, one line each (IDENTICAL, or what moved):
+   1-4 1-10 2-1 2-2 2-4 2-6 2-7 2-8 2-10 3-2 3-5 3-7 3-9 3-10 4-1 4-2 4-6 4-10 5-1 5-2 5-3 5-4 (22 stages).
+   A second lane, ENG-CAST45, runs the other 23 (6-9 7-1 7-3 7-5 7-7 7-9 8-3 8-5 8-8 5-5 5-6 5-7 5-8 5-10 6-1 6-2 6-3 6-7 6-8 6-10 7-2 7-6
+   7-8) on your head once you push step 1; the lead tells you when it starts. A stage WORSE for a tier: the per-seed trace, then the
+   one-reader replay (tools/revert2.sh on your base; now four readers: kick, heart-fall, tip band, dotBehind). Ruling for this job: a run
+   moved ONLY by the kick reach or ONLY by the heart-fall gap is accepted; ANY pass lost, or any other cause: STOP that stage, send it to
+   the lead, take the next stage. Never re-tune a bot, a stage or a number.
+CLOCK: budget 2 h 30 from your start line, hard stop 3 h 15. Name every stage not run.
+REPORT at reference/qa-reports/ENG-DANGERB/REPORT.md: the change, the proof table with counts lines and log paths, the stage table, the
+stages not run, its top the state and the exact next step. Commits end with the two trailer lines your session's system reminder gives
+(your OWN session id); no model names elsewhere.

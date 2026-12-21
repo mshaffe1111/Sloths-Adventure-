@@ -1,0 +1,36 @@
+ENG-LOADFAST: 1-1 EASY LOADS UNDER THE 1.25x LINE ON A PHONE, EXACTLY THE SAME LAYOUTS. Role engine, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in
+the same step right before you write it, pasted, never typed. Every hash is pasted from git's own output; after every push you quote, paste
+the `git ls-remote origin refs/heads/<branch>` line. A log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH
+ReadNotifications: call it after every checkpoint and before every run longer than 5 minutes. Push within your first 30 minutes.
+EVERY COMMIT MESSAGE CARRIES [skip ci]. Stop every program you start.
+
+WHY: ENG-AIRFAST2 (t-eng-airfast2, final faeddbb30, code d9cf32de4) bounded the air reach memory and kept floods across checks, exactly
+(lcdump 0 lines differ). But a phone's first load of 1-1 Easy went 164 -> 210 ms median (1.28x; the line is 1.25x = 205 ms; 1-1 Normal
+1.21x). 4-9's release waits on this. Its REPORT (top, "Exact next step", and "Where a 1-1 load's time goes on BASE too") says where the time
+is: a 1-1 Easy load runs 8 level checks of the same 154-piece stage (106 ms vs base 61); each check's own graph and walk.
+
+BASE: t-eng-airfast2 faeddbb30 (code d9cf32de4). BRANCH: t-eng-loadfast from faeddbb30 (check it is free first).
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief (from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD); on your base:
+reference/qa-reports/ENG-AIRFAST2/REPORT.md whole, its tools (tools/barc.sh, tools/loadone.ts, tools/bard.sh), reference/PERFORMANCE-RULES.md.
+
+THE JOB:
+1. MEASURE FIRST (checkpoint 1, budget 40 min): on base 6de38171b and on d9cf32de4, alone, the ms of each of 1-1 Easy's 8 checks and of
+   1-1 Normal's 5 (the same fresh-process way as bar (c)). Then cost the three ideas in the REPORT in ms and in risk, one line each:
+   (a) bake 1-1's proven seeds' repaired layout at build (drops checks 1-2 on the phone); (b) keep a check's link graph across checks where
+   only pickups moved (checks 3-6); (c) ship the checked result of lock-proven layouts (no check on the phone, as 4-9 and 4-5 load today).
+   Send the table and your pick to the lead and WAIT for GO. An idea that changes what a player gets (a layout, a pickup, a check's answer)
+   is out.
+2. BUILD the pick, for every stage (no stage id, world or seed in engine code; generalitycheck). Test first (red on base, green after).
+3. THE BAR, every line with its counts line and log path:
+   (a) exact: lcdump 0 lines differ vs d9cf32de4; the lock 102/102 unchanged vs d9cf32de4; castBots 1-1 and 3-1 0 rows differ.
+   (b) phone load, bar (c)'s way (fresh process, 5 reps, interleaved, alone): every row of AIRFAST2's table at or under 1.25x base 6de38171b,
+       1-1 Easy included. Name the box.
+   (c) the test files importing every file you change, one process each; tsc; generality; registrycheck.
+   (d) OWED by AIRFAST2, run them here on your head: gen2/darkBots.test.ts to the end, alone, no cap (or its deploy.yml shard), and the CI
+       shard like for like (tools/bard.sh, its worktree paths pointed at 6de38171b and your head).
+   (e) memory: the peak on 1-1, 3-1, 4-9 and 4-5 loads, base vs head; anything over +5 MB is named.
+CLOCK: budget 2 h 30 from your start line, hard stop 3 h 15.
+REPORT at reference/qa-reports/ENG-LOADFAST/REPORT.md: the table, what changed (file:line), the proof table, "found, not mine", "learned",
+its top the state and the exact next step. Commits end with the two trailer lines your session's system reminder gives (your OWN session
+id); no model names elsewhere.
