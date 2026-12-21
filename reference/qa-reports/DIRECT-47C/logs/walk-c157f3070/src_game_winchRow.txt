@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: a winch is laid on its line, on the bar; Easy warns twice as long; winchFaults refuses what is wrong
+ok 1 - a winch is laid on its line, on the bar; Easy warns twice as long; winchFaults refuses what is wrong
+  ---
+  duration_ms: 18.05676
+  type: 'test'
+  ...
+# Subtest: normal: hanging still on line A through three horns he never lets go; each horn sounds, Dot looks up
+ok 2 - normal: hanging still on line A through three horns he never lets go; each horn sounds, Dot looks up
+  ---
+  duration_ms: 37.831644
+  type: 'test'
+  ...
+# Subtest: normal: on line B when its jerk comes he is shaken off
+ok 3 - normal: on line B when its jerk comes he is shaken off
+  ---
+  duration_ms: 24.441337
+  type: 'test'
+  ...
+# Subtest: normal: a hop from A to B is caught in the calm, and not during the jerk
+ok 4 - normal: a hop from A to B is caught in the calm, and not during the jerk
+  ---
+  duration_ms: 19.89607
+  type: 'test'
+  ...
+# Subtest: easy: hanging still on line A through three horns he never lets go; each horn sounds, Dot looks up
+ok 5 - easy: hanging still on line A through three horns he never lets go; each horn sounds, Dot looks up
+  ---
+  duration_ms: 20.415374
+  type: 'test'
+  ...
+# Subtest: easy: on line B when its jerk comes he is shaken off
+ok 6 - easy: on line B when its jerk comes he is shaken off
+  ---
+  duration_ms: 12.289398
+  type: 'test'
+  ...
+# Subtest: easy: a hop from A to B is caught in the calm, and not during the jerk
+ok 7 - easy: a hop from A to B is caught in the calm, and not during the jerk
+  ---
+  duration_ms: 18.56746
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1952.679484

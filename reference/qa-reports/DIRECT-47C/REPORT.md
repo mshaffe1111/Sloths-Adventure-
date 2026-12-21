@@ -67,7 +67,7 @@ y 5,760) and were NOT re-run (the lead's cut); REL-49's full set on the merged h
 | tsc | EXIT 0 | logs/tsc-c157f3070.txt |
 | drawcheck 4-7 alone, both shapes | PASS (4-7 port, 4-7 land; 123 s) | logs/drawcheck-47-c157f3070.txt |
 | lock vs a record on 86afcd6a7 (16 layouts, worktree; record EXIT 0, 3,264 builds) | **lock: 101/102 stages unchanged; 4-7 (intended): collectibles; EXIT 0** | logs/lock-check-c157f3070-vs-86afcd6a7.txt, lock-record-86afcd6a7.txt |
-| the walkers, each its own process | PENDING at this writing | logs/walk-c157f3070/SUMMARY.txt |
+| the walkers, each its own process (5:51-6:36 PM) | **100/100 files ran; 99 EXIT 0; 933 tests, 932 pass; the one red: zones.test 20/21, test 7 '4-7 is missing its zones (0 zones and 2 pieces laid, 3 asked)', the ALLOWED known red (4-7's wind count)** | logs/walk-c157f3070/SUMMARY.txt, one log per file |
 (The first head fa3b2432c's fake castBots, with I on the pipe flat, had Normal medians 0.6-5.7 s lower; that head is gone.)
 
 **The walker list (made by grep, logs/walk-c157f3070/LIST.txt, 100 files):** every *.test.ts under src/ and tools/ that iterates the
@@ -95,11 +95,9 @@ Each named `4-7-normal-<letter>-<x>-<where>-<shape>.jpg`; I opened every one.
 - Serve the page from a clean worktree of the head: report files written into the repo during a run make vite reload the page
   (Tailwind rescans) and stall the page bot.
 
-## Open at this writing
-- The walkers on c157f3070 (logs/walk-c157f3070/SUMMARY.txt): when this was written, 87/100 done, every one EXIT 0 except
-  zones.test 20/21, the ALLOWED known red: '4-7 is missing its zones (0 zones and 2 pieces laid, 3 asked)' (4-7's wind count,
-  Matt's question). Two runs (findsPlaced, dressLookalike) were cut by an edit to my runner script mid-run (EXIT 127, no test
-  output) and re-run: both EXIT 0. w7Game started inside the ~1 min the F edit sat in the main tree before I moved it to a
-  worktree, so it may have loaded F at y 5,910 (petals only; it tests World 7): EXIT 0 3/3. darkBots.test not run (held out).
-- NEXT STEP if stopped: wait for the last walkers (`grep -c . logs/walk-c157f3070/SUMMARY.txt` = 101 with the start line),
-  read every non-zero EXIT, then fast-forward the branch to this head's walker-log commit and message the lead the final line.
+## Done (6:37 PM)
+Every item on the bar is done. Clock: 5:25 to 6:37 PM, 1 h 12 m (budget 1 h, hard stop 1 h 30: over budget by 12 m, by the
+lead's F re-run). Notes on the walker run: two runs (findsPlaced, dressLookalike) were cut by an edit to my runner script mid-run
+(EXIT 127, no test output) and re-run: both EXIT 0. w7Game started inside the ~1 min the F edit sat in the main tree before I moved
+it to a worktree, so it may have loaded F at y 5,910 (petals only; it tests World 7): EXIT 0, 3/3. darkBots.test not run (held out:
+30+ min alone; it names 4-7 but walks the dark stages; REL-49's full set covers it).

@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: jumpHold: a hold begins only with a press; a hold kept from a press carries on; a let-go ends it
+ok 1 - jumpHold: a hold begins only with a press; a hold kept from a press carries on; a let-go ends it
+  ---
+  duration_ms: 0.978844
+  type: 'test'
+  ...
+# Subtest: the step toy, kid easy, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+ok 2 - the step toy, kid easy, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+  ---
+  duration_ms: 498.122556
+  type: 'test'
+  ...
+# Subtest: the step toy, kid normal, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+ok 3 - the step toy, kid normal, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+  ---
+  duration_ms: 214.768929
+  type: 'test'
+  ...
+# Subtest: the step toy, adult easy, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+ok 4 - the step toy, adult easy, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+  ---
+  duration_ms: 49.663339
+  type: 'test'
+  ...
+# Subtest: the step toy, adult normal, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+ok 5 - the step toy, adult normal, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+  ---
+  duration_ms: 46.659233
+  type: 'test'
+  ...
+# Subtest: the step toy, kid easy, FakeInput: off the raised stone the leaf opens and he lands across
+ok 6 - the step toy, kid easy, FakeInput: off the raised stone the leaf opens and he lands across
+  ---
+  duration_ms: 57.048629
+  type: 'test'
+  ...
+# Subtest: the step toy, kid normal, FakeInput: off the raised stone the leaf opens and he lands across
+ok 7 - the step toy, kid normal, FakeInput: off the raised stone the leaf opens and he lands across
+  ---
+  duration_ms: 51.614883
+  type: 'test'
+  ...
+# Subtest: the step toy, adult easy, FakeInput: off the raised stone the leaf opens and he lands across
+ok 8 - the step toy, adult easy, FakeInput: off the raised stone the leaf opens and he lands across
+  ---
+  duration_ms: 87.162795
+  type: 'test'
+  ...
+# Subtest: the step toy, adult normal, FakeInput: off the raised stone the leaf opens and he lands across
+ok 9 - the step toy, adult normal, FakeInput: off the raised stone the leaf opens and he lands across
+  ---
+  duration_ms: 51.476333
+  type: 'test'
+  ...
+# Subtest: the drivers, touch: walked off the stone, a hold with no flick opens nothing
+ok 10 - the drivers, touch: walked off the stone, a hold with no flick opens nothing
+  ---
+  duration_ms: 7.849882
+  type: 'test'
+  ...
+# Subtest: the drivers, touch: walked off the stone, a hold begun with a flick opens the leaf
+ok 11 - the drivers, touch: walked off the stone, a hold begun with a flick opens the leaf
+  ---
+  duration_ms: 10.743189
+  type: 'test'
+  ...
+# Subtest: the drivers, fake: walked off the stone, a hold with no flick opens nothing
+ok 12 - the drivers, fake: walked off the stone, a hold with no flick opens nothing
+  ---
+  duration_ms: 9.038945
+  type: 'test'
+  ...
+# Subtest: the drivers, fake: walked off the stone, a hold begun with a flick opens the leaf
+ok 13 - the drivers, fake: walked off the stone, a hold begun with a flick opens the leaf
+  ---
+  duration_ms: 7.439517
+  type: 'test'
+  ...
+# Subtest: the leaf flick, rule 1: falling 60 px over a floor he wants the leaf but makes no flick; 250 px over the hollow he flicks
+ok 14 - the leaf flick, rule 1: falling 60 px over a floor he wants the leaf but makes no flick; 250 px over the hollow he flicks
+  ---
+  duration_ms: 27.569154
+  type: 'test'
+  ...
+# Subtest: the leaf flick, rule 2: mid-hop with his own second flick still to come, the leaf's flick is that second flick (marked pressed, never pressed again)
+ok 15 - the leaf flick, rule 2: mid-hop with his own second flick still to come, the leaf's flick is that second flick (marked pressed, never pressed again)
+  ---
+  duration_ms: 13.397196
+  type: 'test'
+  ...
+# Subtest: the leaf flick, in a lift: low in the spray, 50 px over its basin (no real drop under him), he flicks so the spray can lift the leaf
+ok 16 - the leaf flick, in a lift: low in the spray, 50 px over its basin (no real drop under him), he flicks so the spray can lift the leaf
+  ---
+  duration_ms: 69.074427
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3207.11756

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: a log enters from under one bank and leaves under the other
+ok 1 - a log enters from under one bank and leaves under the other
+  ---
+  duration_ms: 1.519188
+  type: 'test'
+  ...
+# Subtest: the cycle repeats and never jumps mid-river
+ok 2 - the cycle repeats and never jumps mid-river
+  ---
+  duration_ms: 0.709478
+  type: 'test'
+  ...
+# Subtest: rivers teach in order: slow and with the flow first, narrower logs and rapids later
+ok 3 - rivers teach in order: slow and with the flow first, narrower logs and rapids later
+  ---
+  duration_ms: 0.827375
+  type: 'test'
+  ...
+# Subtest: every World 2 stage except the boss lair has its rivers, and no other world has any
+ok 4 - every World 2 stage except the boss lair has its rivers, and no other world has any
+  ---
+  duration_ms: 42171.44615
+  type: 'test'
+  ...
+# Subtest: logs are evenly spaced, hang below the bank lip
+ok 5 - logs are evenly spaced, hang below the bank lip
+  ---
+  duration_ms: 1184.478665
+  type: 'test'
+  ...
+# Subtest: the river lesson's stage lays at least one log river
+ok 6 - the river lesson's stage lays at least one log river
+  ---
+  duration_ms: 65.960126
+  type: 'test'
+  ...
+# Subtest: random layouts (a fresh one every time a stage is entered) still have their rivers, pass the validator and differ from each other
+ok 7 - random layouts (a fresh one every time a stage is entered) still have their rivers, pass the validator and differ from each other
+  ---
+  duration_ms: 1420.258622
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46247.774815

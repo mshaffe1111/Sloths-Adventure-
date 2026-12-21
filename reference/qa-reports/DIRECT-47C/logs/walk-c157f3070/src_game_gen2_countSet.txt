@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: a designed count: no top-up (planted: the same toy without it tops up to the goal + 2)
+ok 1 - a designed count: no top-up (planted: the same toy without it tops up to the goal + 2)
+  ---
+  duration_ms: 5710.125444
+  type: 'test'
+  ...
+# Subtest: the level list carries a designed count as the goal, and only where a stage names one
+ok 2 - the level list carries a designed count as the goal, and only where a stage names one
+  ---
+  duration_ms: 2.581427
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6199.55098
