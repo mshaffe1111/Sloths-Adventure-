@@ -232,6 +232,11 @@ export class W5Play {
     return !orchidAt(this.w5.orchids![i], this.clock).picks;
   }
 
+  /** he was on soft ground (free, on the ground) last frame: the bots' SOFT_SKILL keeps him moving there */
+  get onSoft(): boolean {
+    return this.onSoftNow;
+  }
+  private onSoftNow = false;
   /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
   get held(): boolean {
     return this.soft.phase !== 'free';
@@ -316,6 +321,7 @@ export class W5Play {
     if (h.steer !== 0 || !p.grounded) this.moved = true;
     const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), ...chairSeats];
     const span = this.soft.phase === 'free' && this.moved && !p.climbing && !p.hanging ? spans.find((sp) => onSoftSpan(sp, p.x, p.y, p.grounded)) : undefined;
+    this.onSoftNow = !!span;
     const stopped = p.grounded && Math.abs(p.vx) < SOFT.still && h.steer === 0;
     const r = stepSoft(this.soft, { onSoft: !!span || this.soft.phase !== 'free', stopped, steer: h.steer, poke: !!h.poke }, dt, !!h.easy);
     this.soft = r.s;

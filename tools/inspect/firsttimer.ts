@@ -370,6 +370,13 @@ export const FERN_SKILL = { search: true };
  */
 export const STILL_SKILL = { wait: true };
 /**
+ * SOFT_SKILL (ENG-W5A; World 5's soft ground, w5Kit.ts SOFT, run by w5Play.ts; softRow.test.ts plants each off -> RED), any stage's by
+ * its data: `keepMoving` on soft ground he never takes his thumb off (a stop there sits him): where his plan would stand him still on
+ * soft, he walks on the way he faces instead, and waits only once he is off it; `wiggle` held in a soft seat he slides left, right, left,
+ * right (his own pace between slides), as Dot says, until it lets him go.
+ */
+export const SOFT_SKILL = { keepMoving: true, wiggle: true };
+/**
  * KEEP_SKILL (ENG-48A; 4-8's gatekeeper lookout, capuchin.ts, direct/cliffKeep.ts), any stage's by its data, once Dot has said it:
  *   fruit  a gatekeeper lookout ahead on his floor, not eating (told to knock some fruit down): to its fruit tree, stood beside it outside
  *          the lookout's watch, facing it; his hesitation, punches till the fruit falls; still till it has gone to eat; then on, up its stair.
@@ -8454,7 +8461,22 @@ export class FirstTimerRun {
     return out;
   }
 
+  /** SOFT_SKILL.wiggle: held in a soft seat, a slide one way, then the other, at his own pace */
+  private softWig = { dir: 1 as -1 | 1, until: 0 };
+  private softPad(): Pad | null {
+    const w5 = this.e.w5 as { held?: boolean; softNow?: { phase: string } } | null | undefined;
+    if (!w5?.held) return null;
+    if (!SOFT_SKILL.wiggle || w5.softNow?.phase !== 'held') return {};
+    const t = this.t;
+    if (t >= this.softWig.until) {
+      this.softWig = { dir: (this.softWig.dir * -1) as -1 | 1, until: t + 0.12 + between(this.r, this.who.swap) };
+    }
+    return this.softWig.dir > 0 ? { right: true } : { left: true };
+  }
+
   private pad(): Pad {
+    const held = this.softPad();
+    if (held) return this.thumbOn(held);
     const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return this.thumbOn({});
@@ -8475,6 +8497,7 @@ export class FirstTimerRun {
     this.glowSteer(out);
     this.liftHold(out);
     this.wakeSteer(out);
+    this.softSteer(out);
     this.wasOnTrunk = !!this.sim.p.climbing;
     // (the leaf as a thumb opens it, "Flick up, keep your thumb on the glass": Jump held only begins with a flick (realPlay.ts jumpHold, the
     //  touch layer's rule on both drivers), so a leaf hold his thumb is not already keeping from a press starts with his press: off a lip
@@ -8749,6 +8772,16 @@ export class FirstTimerRun {
    * (a line told or diving crosses his column over him, DIVE_SKILL.over at most, and the wake rises past it: it would carry him into her:
    * he lets go of the leaf and drops out, foldUntil)
    */
+  /** SOFT_SKILL.keepMoving: on soft ground his thumb never comes off (a stop there sits him): with no steer, on he walks the way he faces */
+  private softSteer(out: Pad): void {
+    if (!SOFT_SKILL.keepMoving) return;
+    const w5 = this.e.w5 as { onSoft?: boolean } | null | undefined;
+    const p = this.sim.p;
+    if (!w5?.onSoft || !p.grounded || out.left || out.right) return;
+    if (p.facing < 0) out.left = true;
+    else out.right = true;
+  }
+
   private wakeSteer(out: Pad): void {
     const ds = this.diveSight(), p = this.sim.p;
     if (!ds || p.grounded || p.climbing) return;
