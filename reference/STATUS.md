@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 4:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 4:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -116,10 +116,18 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
   castBots 1-40 both inputs (no run under 2:20, quick median 2:40), drawcheck, frame pass vs 4-3, four page plays, stills, the lock
   (4-9 and 9-3 may move). Budget 2 h 30, hard stop 3 h 30 from its start line. Facts from a read-only helper (ZOOMFLUSH and CARDLIFE
   job 4 were NOT in any 4-9 line; BOTS1, FALLFRAME, 47DRAW already in the release by content; the "0/40" line was the OLD 4-9).
+  STARTED 4:58 PM: ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq (engine, high; briefs-1221/eng-w5b.txt @ f92ba4a68): 5-1's other pieces
+  on t-eng-w5base from c1bf8c4de: the polite trolley (never pushes; stops, offers a SOFT seat, rolls away; teach line "A polite
+  trolley. Hop over it, or wait on the bark."), the glide-in start, hop props (pot and cup hard, the rolled rug SOFT), shy orchids
+  that close as he passes, and maker rows for the carving, the set table's card, a bounce bloom over a pond, the firefly; Dot's
+  wing-to-pouch frame read only. Named stand-ins until the props atlas is cut. Budget 3 h, hard stop 4 h from its start line.
+  ENG-W5A FINAL 4:54 PM, ACCEPTED and stopped: t-eng-w5base c1bf8c4de (code 06fc22e0a); 546 touched files 4380 pass, 8 fail (2 its
+  own, fixed; 6 inherited on the union base: groundStack #6, padRide #27, validate #40-43: REL-49 asked to name each in its suite);
+  about 2 h 40, $8.74 at least. OWED before anything of World 5 goes toward main: painted soft ground, sleepy frames, a bare stump.
 - Lane look: every 30 minutes while a lane runs; next about 30 minutes after 4:51 PM.
 
 ## Next, in order
-1. ENG-W5B on W5A's base: 5-1's props (the polite trolley, the set table with a card, the firefly), after W5A's step 0 table
+1. (STARTED 12-21, see Lanes) ENG-W5B on W5A's base: 5-1's props (the polite trolley, the set table with a card, the firefly), after W5A's step 0 table
    says what art exists. The lead paints what is missing on Hugging Face and writes 5-1's words before the level brief.
 2. When LOADFAST is inside the line: DIRECT-49B (4-9), then 4-9's release with SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0,
    ZOOMFLUSH 147af56ec, AIRFAST2 d9cf32de4. World 4 is then 9 of 9.
@@ -256,3 +264,4 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 4:51 PM: LANE LOOK. Both paint lanes BLOCKED at the Hugging Face prompt (Matt told 4:22 PM, no answer yet). Three lanes done. Nothing
   rough to send back. Matt's open items: the taps, and the wind count A or B.
 - 4:56 PM: DIRECT-49B started (the last World 4 level). Lanes running: REL-49, ENG-W5A, DIRECT-49B; two paint lanes wait on Matt's tap.
+- 4:58 PM: ENG-W5A accepted and stopped; ENG-W5B started. Running: REL-49, DIRECT-49B, ENG-W5B. Waiting on Matt's tap: two paint lanes.
