@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-21, updated 2:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-21, updated 3:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sun 12-20 in full (0.10.16 shipped, World 5 picked and planned, every lane's entry): `reference/archive/status/2026-12-20.md`.
@@ -46,6 +46,8 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
   version 1797800582-5f59; the lead played 4-8 upright to the shrine 139.2 s, 0 hits, and 4-5's tear line at 2.2 s, both CHECKED).
 
 ## Lanes (Mon 12-21; Matt 2:48 PM: "Start now")
+SUPERSEDED 3:04 PM: NONE OF THESE RAN under this session. Matt ruled the lead is session_01FhBbYN8wYBCXvN3ZxMVwY8 ("Session start");
+its live STATUS is origin/claude/practical-hopper-ddpvwh:reference/STATUS.md. The list below is this session's unused plan.
 Briefs: reference/handoffs/briefs-1221/. About five working lanes (NORMAL PACE).
 - ENG-DANGERB (engine, high): Dot's danger watch back to base's read (ruling B), castBots 5-9/6-5/8-6/8-9 = base, then 22 stages. Base
   t-eng-midplay 91fe812a6.
@@ -82,3 +84,7 @@ said; old 4-9 mist band hard ends; the knot stall near x7400.
 - 2:47 PM: MATT confirmed 0.10.16 on his phone (the live check the lead could not make from here).
 - 2:48 PM: START (Matt: "Start now"). Drill done: RULES.md and STATUS.md read; no lane running; no lane-look tasks. Yesterday's STATUS saved to reference/archive/status/2026-12-20.md.
 - 2:56 PM: Briefs written for DANGERB, LOADFAST, REL-49, W5SOFT, W5PROPS (briefs-1221/). Merge trials for 0.10.17 run by the lead (REL-49's FACTS).
+- 2:58 PM: created DANGERB, LOADFAST, W5SOFT, W5PROPS (REL-49 refused by the model gate: no role tag). Then a peer lead, session_01FhBbYN8wYBCXvN3ZxMVwY8 ("Session start", Matt's "Lets start" at 2:02 PM, lead since 2:10), reported it already runs seven lanes on the same jobs (REL-49 release-0.10.17, MIDPLAY-B, MIDCAST-B, LOADFAST t-eng-loadfast, W5A t-eng-w5base, ART-W5SLEEPY, ART-W5PROPS). CHECKED with list_sessions and ls-remote.
+- 2:59 PM: this session's four lanes INTERRUPTED before any push (ls-remote: no t-eng-dangerb, t-eng-w5soft, t-eng-w5props; t-eng-loadfast still the peer's 66fe067b4).
+- 3:03 PM: MATT RULED (AskUserQuestion here): "Session start leads". The peer told. This session stops.
+- 3:04 PM: the four archived (no push, about 98k tokens each spent reading). No scheduled task of this session is enabled. This session holds no lane.
