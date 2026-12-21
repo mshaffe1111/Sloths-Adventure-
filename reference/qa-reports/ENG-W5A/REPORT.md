@@ -10,10 +10,11 @@
 3. **A bare stump** (ART-W5PROPS): the stump is World 5's painted `fernStump` (a broken stump behind a fern), the toy's named stand-in.
 
 **STATE:** JOB 1 (the rule, SIT retired, toy 5-81, bot skills) and JOB 2 (stand-to-find, toy 5-82, bot skill) built, tested, pushed on
-t-eng-w5base. Bar (a), (b), (c), (e), (f) in; (d) as below. **EXACT NEXT STEP:** BAR_NEXT
+t-eng-w5base. The whole bar is in (below). **EXACT NEXT STEP:** none for this job; I stop here (the lead's ruling). The next job (5-1's other
+pieces) starts from this branch on its own brief.
 
 Base main c5c433d56; release-0.10.17's union head f4538216778 merged in at f6f4d3706 (one conflict, threadFixtureStage.ts TOYS, both sides'
-rows kept). Final code head: b026c9ee4 (later commits: logs and this report). Logs: `logs/` (each log's first line names it and its hash). Stills: `pics-soft/`, `pics-stump/`,
+rows kept). Final code head: 06fc22e0a (later commits: logs and this report). Logs: `logs/` (each log's first line names it and its hash). Stills: `pics-soft/`, `pics-stump/`,
 `pics-seam/` (390x844 upright and 844x390 sideways, 2x). Step 0's table: `STEP0.md`. The art lane's spec: `ART-SPEC.md`.
 
 ## What changed
@@ -59,7 +60,7 @@ rows kept). Final code head: b026c9ee4 (later commits: logs and this report). Lo
 | (a) toys 5-81 and 5-82, castBots' castRun seeds 1-12, every bot, both settings | `COUNTS runs 216 bad 0 (every tier to the shrine, 0 rescues, 0 strands, Easy never held past 2 s)`; 0 sits; stump petals 3/3 in 106 of 108 stump-toy runs, 2/3 in 2 (petals are optional) | `logs/toybar-seeds1-12.txt` (at e6120f988) |
 | (b) live World 5, 5-M and 5-1..5-10, seeds 1-12, all bots, both settings, base vs head | `COUNTS stages 11 rows 1188 moved 152; stages made unbeatable 0; NEW stranded ends 0 (5-M 108 and 5-8 9 end stranded in BOTH trees: inherited)`. Pass 5-1 107->108, 5-3 18->17, 5-7 103->101, 5-9 78->77; 5-M/5-6/5-8/5-10 moved 0. Cause of every moved row: the retired rule (bots no longer stop and shed silk; SOFT_SKILL walks them past seats), both directions | `logs/live-w5-diff.txt`, `logs/live-w5-base-c5c433d56.jsonl`, `logs/live-w5-head-ce8cb290e.jsonl` |
 | (c) the lock, 16 layouts x both settings, base vs head | JOB 1 alone: `COUNTS builds 3264 moved 32 stages moved ['5-1'] parts ['proto.w5']` (c5c433d56 vs ce8cb290e). Final: `COUNTS builds 3264 (head 3264) moved 32 stages moved ['5-1'] parts ['proto.w5']` (union f4538216 vs e6120f988). The one part is the retired `gentle` flag; every other stage identical. generalitycheck `PASS`; tsc 0 | `logs/lock-diff-*.txt`, `logs/lock-*.txt` |
-| (d) every test file importing a file I changed, one process each | TOUCHED_LINE | `logs/touched-*.txt`, `logs/dottips-tests.txt` |
+| (d) every test file importing a file I changed, one process each | 546 files (direct importers vs the union base, `tools/team/touched.ts`) at 4d1af76ad: `# tests 4390 # pass 4380 # fail 8 # todo 2`. The 8: 2 MINE (dotStuckHelp.test C-03 step/wall read the retired stillness hold `w5.grace`/STUCK_HOLD): fixed at 06fc22e0a, `# pass 3 # fail 0`. 6 INHERITED, each red alone on the union base f4538216 with the same names and green nowhere: groundStack.test #6 (`# fail 1`), padRide.test #27 (`# fail 1`), validate.test #40-43 (`# fail 4`); the same on my head. After 4d1af76ad: the 18 direct importers of w5Kit/w5Play at b026c9ee4 `files 18 fail0 18 notok 0, tests passed 173 failed 0`, tsc EXIT 0; the dotTips importers at b388cae9a 11 of 11 files `# fail 0` (darkBots there covered by the 546 run) | `logs/touched-4d1af76ad.txt`, `logs/touched-list.txt`, `logs/touched-reds-base-vs-head.txt`, `logs/w5-importers-final-b026c9ee4.txt`, `logs/dottips-tests-b388cae9a.txt` |
 | (e) drawcheck, the toys alone, both shapes | `PASS (231 s; ...)`, 4 of 4 played (5-81 and 5-82, port and land). At my pre-merge head 5-81 failed on World 5's own shrine gradients (found, not mine; the union caches them) | `logs/drawcheck-toys.txt`, `logs/drawcheck-5-81-*.txt` |
 | (f) stills, 390x844 and 844x390 at 2x | soft: walking on soft, sat and held, mid-wiggle, popped off, set down, Easy standing up (both settings); stump: sparkle, standing by it, petal pops out, picked; the Seamstress knitting on at 5-4 | `pics-soft/`, `pics-stump/`, `pics-seam/`, `logs/shoot-final.txt` (at b388cae9a) |
 | tests new, RED on base, GREEN on head | `w5Soft.test.ts` 11/11, `softRow.test.ts` 12/12, `w5Stump.test.ts` 8/8, `stumpRow.test.ts` 11/11 (on the base they cannot load: SOFT, stepSoft, softHarness, stumpHarness and the 'stump' kind do not exist there). Planted: SOFT_SKILL.keepMoving off -> child sits 15x, 2 rescues; wiggle off -> held 10.03 s; STILL_SKILL.wait off -> 0 stump petals; a stump on soft -> lay.ts throws | the test files |
@@ -100,6 +101,8 @@ rows kept). Final code head: b026c9ee4 (later commits: logs and this report). Lo
 - drawcheck on 5-81 at my pre-merge head failed on World 5's own exit shrine (`w5Look.ts drawShrineArt` createRadialGradient x2): the
   union already caches them (cachedRadialGradient); on the merge it passes.
 - origin/release-0.10.17's tip (37099dcc7) is past the hash I was given; I merged the given f4538216.
+- Inherited reds (red alone on the union base f4538216): groundStack.test #6 (the out-and-back toy's painted underside), padRide.test
+  #27 (the breath toy, FIX-284), validate.test #40-43 (route x3, beats: rotten wood).
 - Live World 5 bots, base and head alike: 5-M 0/108 pass (all stranded), 5-5 0/108 (124 rescues), 5-8 4/108 (680 rescues), 5-6 50/108,
   5-3 ~17/108, 5-4 58/108: inherited, unchanged by this job (rows moved 0 on 5-M/5-6/5-8/5-10).
 
@@ -108,4 +111,5 @@ rows kept). Final code head: b026c9ee4 (later commits: logs and this report). Lo
 - On Dot's Tips (Normal's default) a danger line with no thing is dropped: every new World 5 line needs its key in dotTips.ts's map.
 
 ## Hours and cost
-GO 2:21 PM ET (start 2:14 PM) to END. get_session: COST.
+Start 2:14 PM ET, GO 2:21 PM, the bar in at 4:54 PM ET: about 2 h 40 min (the 546-file touched run alone took 93 min). get_session at the
+end: cost_usd 8.74 (its usage reading, not refreshed while long runs went on: treat it as a floor).
