@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 7:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-20, updated 7:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sat 12-19 in full (0.10.15 shipped, 0.10.16 frozen, the W5 vote, every lane's entry): `reference/archive/status/2026-12-19.md`.
@@ -38,15 +38,14 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 ## Lanes (Sun 12-20; the lead opens each every 30 minutes: lane looks trig_01G2cs9Eo4eUEtpE1JdH8csx :19, trig_01XoPJGQ3DoFQSUFXpZbPUud :49)
 - REL-48 session_01FhBbYKvCmKYgQhbm8kEEFt: 0.10.16 FREEZE 2 311950c38 (head 2388292ea), Candidate 50673011713 31/31 GREEN. STANDING BY
   for Matt's "push"; then the PR (not a draft) release-0.10.16 -> main. The 3:04 What's New line missed it: moved to 0.10.17.
-- ENG-SOILSEAM session_01FhBbYKzeuLdnB36nzGsPX6 (started 4:53, hard stop ~7:38): DONE at 2eca848c8 (code d34074f1d), SENT BACK 6:38 to
-  feather the lip band's straight bottom edge (lip-crop-4-7).
 - ENG-AIRFAST2 session_01FhBbYP3qVMoLA1LRiyq6nn (started 6:22, hard stop ~8:22): items 1-2 reported; item 3's cut 532e7b2e5 in lcdump.
 - ENG-MIDPLAY session_01FhBbYNPDGrm7dBE8eyi2ME STARTED 6:58 PM (briefs-1220/eng-midplay.txt; base t-eng-w4mid 2b2428a60 / code 2ea813937; t-eng-midplay): the play readers of his
   middle (kick reach, heartFall, tip band, dotBehind, dotGuideWatch), the chase camera (ruled: neither B nor C), "Not there!" unsaid on
   the spot; castBots on the touched stages; 1-1's calibration re-recorded. Budget 2 h, hard stop 2 h 45.
 - ENG-DRAW59 session_01FhBbYNmMHge9BqwKgfEpV1 STARTED 7:00 PM (briefs-1220/eng-draw59.txt; base t-eng-w4mid 2b2428a60;
   t-eng-draw59): 5-1's per-frame gradients, 9-1's fern/ohia fills, worlds 5/6/9/10 into the draw check. Budget 2 h, hard stop 2 h 45.
-- Accepted for 0.10.17: 4-7 edbc43824 + FALLFRAME 903a777ac, 47FIX 4dc420844, PERF47 b9b8e3103, WAITHELP ef5b7fc68, W4MID 2ea813937.
+- Accepted for 0.10.17: 4-7 edbc43824 + FALLFRAME 903a777ac, 47FIX 4dc420844, PERF47 b9b8e3103, WAITHELP ef5b7fc68, W4MID 2ea813937,
+  SOILSEAM 7bc5507ad (t-eng-soilseam ef891f607; base t-eng-perf47 57155b440).
 - Accepted for 4-9's release: SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0, ZOOMFLUSH 147af56ec. Then DIRECT-49B.
 - WORLD 5: on hold for Matt's answer (a fresh round of games from his list, per level, with a pitch each; or use what's there).
 
@@ -58,7 +57,8 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 5. The 0.10.17 release session after 0.10.16 merges: 4-7 + FALLFRAME + 47FIX + PERF47 + WAITHELP + W4MID + SOILSEAM + the tear/knot line.
 6. Engine queue: ENG-DRAW59; touch-input castBots; 4-9's story plate decodes on the main thread (57-65 ms about 1 s in); the clear
    card's time (engine.ts:4268); the climb-down lesson where no way down; 4-7 upright: Pokey's exit words under Dot at the door.
-   Art: soil seams in w5/w6/w7/w10 (2-5 px at their own brick seam).
+   Art: soil seams in w5/w6/w7/w10 (2-5 px at their own brick seam). tools/inspect/soilseam.cjs RED 1 (1-1 zoom 1 edge
+   sharpness 0.51 vs its 0.5 on a 3.1/255 six-row change; one-row 1.6/255; no visible edge): spread the ramp at zoom 1, line unmoved.
 CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over
 "Touch the door!" (4-8); only the last hint due in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400.
 
@@ -139,3 +139,4 @@ CARRIED: child N s26 bot late start; 4-2 updraft-top HUD overlap; netting frames
 - 7:00 PM: ENG-DRAW59 STARTED 7:00 PM (session_01FhBbYNmMHge9BqwKgfEpV1). Four working lanes (SOILSEAM, AIRFAST2, MIDPLAY, DRAW59) + REL-48 standing by. Truth note: my 6:59 message to SOILSEAM was headed '7:03 PM', typed, not from date.
 - 7:02 PM: MIDPLAY start 6:59 (t-eng-midplay pushed at base); DRAW59 start 7:01 (t-eng-draw59 at base). SOILSEAM d8d90f8ee (REPORTED): the toy now reads the band's plateau rows from lipShadeRows; the plateau ITSELF is over 0.06 at zoom 1 (0.069-0.071 on 4-7, 4-42, 1-1, 2-3; 1.48 and 2.5 under, except 2-3 0.063 at 1.48): a real finding. Lead LOOKED at lip-crop-3-3 (rim fades softly, CHECKED). SENT BACK for one bounded try by 7:38: strips at least one device px from the transform; else stop with numbers and it queues.
 - 7:03 PM: Truth note: my send-back to SOILSEAM was headed 'date: 7:05 PM' but was typed; date said 7:02. Rule kept from here: run date in the same step as every message, not before it.
+- 7:07 PM: ENG-SOILSEAM ACCEPTED and archived ($39.37 at archive; 4:53 to 7:06). Code 7bc5507ad (final ef891f607): shadeLip's strips never under one device px; plateau read 0.026-0.057 at all three zooms on 5 stages (was 0.070 at zoom 1), drawcheck 4-7 = base, 100/100 tests, tsc (REPORTED). Lead LOOKED at the new lip-crop-4-7 and 3-3 from 7bc5507ad: no line, the band and the dark rim fade softly (CHECKED). The toy stays RED 1 (1-1 zoom 1 sharpness 0.51 vs 0.5, one-row change 1.6/255): its line NOT moved; named and queued.
