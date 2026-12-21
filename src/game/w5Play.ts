@@ -1,6 +1,6 @@
 /**
- * w5Play — World 5's pieces of play, run together during a stage (the Orchid Sanctuary): the stillness and the creeping silk, the soft
- * chairs that tug, the cakes and the Butler's tray, the teapots' sleepy steam, the humming threads and the spiders they wake, the silk
+ * w5Play — World 5's pieces of play, run together during a stage (the Orchid Sanctuary): the soft ground and its seats (w5Kit.ts SOFT),
+ * the soft chairs that tug, the cakes and the Butler's tray, the teapots' sleepy steam, the humming threads and the spiders they wake, the silk
  * sheets, the closing orchids, the cocoons and Meeca's carvings. The rules live in w5Kit.ts; this file keeps their state for one run,
  * steps them against Pokey each frame, and draws them (w5Look.ts: stand-ins until the World 5 art lands). The engine only hands it
  * what it needs through `W5Host`, as World 4 does (w4Play.ts).

@@ -9,7 +9,8 @@
  *                 saved with the game, for the Queen's line and a badge (CAKE_KEY).
  *   don't drink   warm teapots ("always warm") puff sleepy steam on a rhythm; walking through a puff makes him sleepy.
  *   don't touch   some threads hum when touched, and the spiders near them turn and come (stealth without hiding spots).
- *   don't admire  shimmering silk sheets: lingering in front of one (stopped, or dawdling) counts as standing still, and faster.
+ *   don't admire  shimmering silk sheets: lingering in front of one (stopped, or dawdling) is what the Seamstress looks up at (no cost:
+ *                 the lead's ruling 2, 12-21).
  *   orchids       big orchids are platforms and pickups that open and close on a rhythm, closing earlier as the world goes on.
  *   cocoons       creatures wrapped in silk: punch one open to free them.
  *   silk lines    swing on them like lianas (the liana system: a Vine with `silk`).

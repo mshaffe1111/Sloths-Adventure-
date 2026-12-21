@@ -164,3 +164,19 @@ test('the old rule is gone: standing still on bark in 5-2 for 12 s costs nothing
   assert.equal(soft(sim).held, false);
   assert.equal(soft(sim).silk, 0);
 });
+
+test('the Silk Shaker: a shed is one wiggle-free now, and a medal already earned under the old rule is never taken away (an old save)', async () => {
+  const { award, emptyStore, evaluate } = await import('./badges.ts');
+  // (an old save: bronze and silver earned by the old rule's sheds, its counter at 45)
+  const old = { ...emptyStore(), earned: { silk_5: 1000, silk_40: 2000 } };
+  old.counters = { ...old.counters, silkShed: 45 };
+  const ctx = { levels: [], gateFound: false, thornHeart: false };
+  const now = evaluate({ ...ctx, store: old });
+  assert.ok(now.includes('silk_5') && now.includes('silk_40'), 'both still held');
+  assert.ok(!now.includes('silk_150'), 'gold not given');
+  // (and with the counter somehow lower, a medal earned stays earned)
+  const low = { ...old, counters: { ...old.counters, silkShed: 0 } };
+  const after = award(low, ctx, 3000);
+  assert.ok(evaluate({ ...ctx, store: after.store }).includes('silk_40'));
+  assert.equal(after.store.earned.silk_40, 2000, 'its date unchanged');
+});
