@@ -211,11 +211,13 @@ const ZOOMS = [1.0, 1.4815, 2.5];
         //  (raw - dark), the world's deep tone for dark; on the band where the lip is opaque, under it where no lip is, on pixels well
         //  clear of the dark (a dark pixel is moved little whatever a is))
         const dk = (ad.GROUND_FRAMES[kw].deep[0] + ad.GROUND_FRAMES[kw].deep[1] + ad.GROUND_FRAMES[kw].deep[2]) / 3;
-        const factor = (u0, u1, onLip) => {
+        // (`inner`: only the pixel rows lying wholly inside u0..u1, none rounded in from beside it)
+        const factor = (u0, u1, onLip, inner = false) => {
           const xs = [];
+          const ya = inner ? Math.ceil((u0 - T) * s) : Math.round((u0 - T) * s), yz = inner ? Math.floor((u1 - T) * s) - 1 : Math.round((u1 - T) * s);
           for (let X = p.x + 300; X < p.x + span - 300; X += 1 / s) {
             const x = Math.round((X - X0) * s);
-            for (let y = Math.round((u0 - T) * s); y <= Math.round((u1 - T) * s); y++) {
+            for (let y = ya; y <= yz; y++) {
               const la = alphaOf(lipRaw, x, y);
               if (onLip ? la !== 255 : la !== 0) continue;
               const r0 = lumOf(onLip ? lipRaw : soilRaw, x, y);
@@ -224,10 +226,13 @@ const ZOOMS = [1.0, 1.4815, 2.5];
           }
           return med(xs);
         };
-        // (the band where it takes the most darkening: its last rows before the fade (featherLipBand, 12 of its 160 rows over its bottom),
-        //  or its last rows where it is not faded (the base). Its faded rows hold only roots still opaque, darkened little by design)
-        const fb0 = factor(yb - 2, yb - 0.5, true), fb1 = factor(yb - (lh / 160) * 12 - 1.5, yb - (lh / 160) * 12, true);
-        const above = Math.max(Number.isNaN(fb0) ? 0 : fb0, Number.isNaN(fb1) ? 0 : fb1), below = factor(yb + 2, yb + 5, false);
+        // (the band where it takes the soil's whole darkening: on a build whose shadeLip exports its rows (groundPaint.ts lipShadeRows:
+        //  [start, whole, end]), the band's last 3 whole rows before its fade, read from those rows, only the pixel rows wholly inside them, so no
+        //  row of the fade is read; on the base, which has none, the band's last rows (it is not faded there). A look reads what was drawn)
+        const lr = typeof gp.lipShadeRows === 'function' ? gp.lipShadeRows(kw, p.y) : null;
+        const plateau = lr && lr.length === 3 ? [lr[1] - 3 * (lh / 160), lr[1]] : null;
+        const fb0 = plateau ? NaN : factor(yb - 2, yb - 0.5, true), fb1 = plateau ? factor(plateau[0], plateau[1], true, true) : NaN;
+        const above = plateau ? fb1 : fb0, below = factor(yb + 2, yb + 5, false);
         // (THE HAIRLINE along the band's bottom: its warmth (red - blue) on the drawn bank in the rows at the band's bottom edge against the
         //  band 6-10 units above it, the median across the bank. Information, not judged: the warm fringe is in the lip strip's own pixels)
         const warm = (u0, u1) => {

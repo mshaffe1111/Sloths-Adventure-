@@ -1,8 +1,9 @@
 # ENG-SOILSEAM: straight lines across the soil face (report)
 
 STATE: code head a698b6446 on t-eng-soilseam (pushed). The four lines and the band's straight bottom are gone on the final stills
-(lip-crop-4-7.jpg, lip-crop-8-4.jpg, 4-7start-*.jpg). Toy on the final head: soil rows, lip fringe, hairline and edge sharpness GREEN;
-5 band-darkening readings 0.063-0.074 against my 0.06 line (four at zoom 1), `TOTAL: RED 5`, EXIT 1 ("Open" 1). Drawcheck 4-7 and 4-42
+(lip-crop-4-7.jpg, lip-crop-3-3.jpg (World 3, a band on screen), 4-7start-*.jpg; lip-crop-8-4.jpg has no lip in frame). Toy on the final head: soil rows, lip fringe, hairline and edge sharpness GREEN;
+the band's darkening on its whole rows (lipShadeRows) is 0.063-0.071 short of the soil's in 5 readings, four at zoom 1, against the
+0.06 line: `TOTAL: RED 5`, EXIT 1 ("Open" 1, a real finding, not a read error). Drawcheck 4-7 and 4-42
 = base; changed-file tests 100/100; tsc, generality clean.
 NEXT STEP: the lead: (1) look at stills/lip-crop-4-7.jpg and lip-crop-8-4.jpg; (2) rule on "Open" 1; (3) merge t-eng-soilseam's code.
 
@@ -78,10 +79,12 @@ lip-crop-8-4.jpg. The light band, the y 1200 jog line, the end box and the hairl
 (page timing, not the ground).
 
 ## Open (named, not hidden)
-1. The toy's band-darkening read, at the band's last whole rows (12 of 160 above its bottom, where the fade starts): 0.014-0.074 apart
-   from the soil under it; 5 readings over my 0.06 line, four at zoom 1, where a pixel row is a whole unit and the 1.5-unit window takes in
-   the start of the fade, by design darkened less. The row-by-row print (4-7, 1.48 zoom) peaked at 0.137 against the soil's 0.163. I did
-   not move the line. The stills show no light band.
+1. THE PLATEAU ITSELF IS OVER 0.06 at zoom 1 (a real finding, the lead 7:03 PM): the toy now reads the band's darkening only on its
+   whole rows, from shadeLip's own exported rows (lipShadeRows: the 3 lip rows before the fade), only the pixel rows wholly inside them.
+   Apart from the soil under it: 4-7 0.070 / 0.052 / 0.028 (zoom 1 / 1.48 / 2.5); 4-42 0.070 / 0.053 / 0.034; 1-1 0.071 / 0.055 / 0.043;
+   2-3 0.069 / 0.063 / 0.048; 3-3 0.028 / 0.023 / 0.016. `TOTAL: RED 5`, EXIT 1 (logs/toy-soilseam-head.txt). The same rows take less
+   darkening the coarser the zoom: my guess, not checked, is that shadeLip's strips (0.75 lip rows, ~0.5 units) are thinner than a
+   pixel at zoom 1 and their clips' edges lose part of the darkening. The line was not moved. Looks: lip-crop-4-7.jpg, lip-crop-3-3.jpg.
 2. The roots under the band now start a few pixels below the band's visible end (their tops lie in the fade); visible at 2x on 4-7.
 2. The art's own soil seams in w5, w6, w7, w10 (the toy's 'art' lines, 26-27 of 60): the art laid whole is itself 2-5 px off at its brick
    seam. The art queue (the lead, 5:30 PM).
