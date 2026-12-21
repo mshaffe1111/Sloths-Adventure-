@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 4:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 4:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -109,7 +109,13 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
   with ENG-MIDCAST-B, 43 identical, 8-3 and 8-5 moved by the heart-fall reader alone and ACCEPTED (verdict files read by the lead);
   bars REPORTED (calibration identical, tierBots 9/9, lock 102/102, generality, tsc; 10 inherited reds in 3 files). ENG-MIDCAST-B
   4b3c39eb7 FINAL 4:38 PM, $9.63: 36 of 36 identical by rows (REPORT top read).
-  IN HAND: a read-only helper gathers 4-9's facts for DIRECT-49B's brief (DIRECT-49's REPORT at 373b213d0, the merge set, open items).
+  STARTED 4:56 PM: DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb (level, tag content, high; briefs-1221/direct-49b.txt @ df8199557):
+  finish 4-9 on release-0.10.17's tip 45d74bfbb, branch t-direct-49b. Merges: t-eng-loadfast b4fa0963f (7 conflicts expected),
+  t-eng-zoomflush fea4b9a4e, CARDLIFE job 4 5a1648f77, t-direct-49 373b213d0. Its own reds: levels.test flag gaps (more flags, the
+  lead's GO on their places), stageSheets #794 (diagnose only), w4RealReach with 4-9. Bar: every all-levels test, the suite once,
+  castBots 1-40 both inputs (no run under 2:20, quick median 2:40), drawcheck, frame pass vs 4-3, four page plays, stills, the lock
+  (4-9 and 9-3 may move). Budget 2 h 30, hard stop 3 h 30 from its start line. Facts from a read-only helper (ZOOMFLUSH and CARDLIFE
+  job 4 were NOT in any 4-9 line; BOTS1, FALLFRAME, 47DRAW already in the release by content; the "0/40" line was the OLD 4-9).
 - Lane look: every 30 minutes while a lane runs; next about 30 minutes after 4:51 PM.
 
 ## Next, in order
@@ -249,4 +255,4 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   path given to MIDPLAY-B as "file not on the branch". Countermeasure: the time comes from the hook line or `date` in the same step.
 - 4:51 PM: LANE LOOK. Both paint lanes BLOCKED at the Hugging Face prompt (Matt told 4:22 PM, no answer yet). Three lanes done. Nothing
   rough to send back. Matt's open items: the taps, and the wind count A or B.
-
+- 4:56 PM: DIRECT-49B started (the last World 4 level). Lanes running: REL-49, ENG-W5A, DIRECT-49B; two paint lanes wait on Matt's tap.
