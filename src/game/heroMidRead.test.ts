@@ -1,10 +1,11 @@
 /**
  * ENG-W4MID (the lead 12-20): the engine reads Pokey's middle as his x, never x + width / 2 (heroPoint.ts: heroSprite.ts draws him round
  * his x, and his feet are his y). Readers that took x + width / 2 read a point 22 px ahead of him:
- *   the breath watch (2-2's breathing rows were aimed and their arrivals noted from there: breathAim.ts),
+ *   the breath watch (2-2's breathing rows were aimed and their arrivals noted from there: breathAim.ts; KEPT there on purpose,
+ *   ENG-BREATH, through heroPoint.ts breathFrom: the live game's read that BREATH_AIM was proven on),
  *   the HUD's pickup flight (heroScreenPoint), and the drum's doubling, the water sign's rattle, the water drawn over him in a zone, the
  *   camera's chase lead, the off-screen thing marks, the slide overlay and Meeca's thought-box keep-out (drawn or heard, not played).
- * The real engine on 2-2 (no new export: this file loads on a base without the change and is RED there by behaviour), and a source check
+ * The real engine on 2-2, and a source check
  * that no engine.ts reader adds his half-width to his x or his height to his feet, but for the three the lead put in the next engine job
  * (kick reach, heart-fall gap, tip band: they decide play on about 40 stages and move 1-1's tier calibration; ENG-W4MID REPORT).
  */
@@ -14,6 +15,7 @@ import fs from 'node:fs';
 import './headlessDom.ts';
 import { RealPlay } from './realPlay.ts';
 import { PHYS } from './physics.ts';
+import { breathFrom, heroMid } from './heroPoint.ts';
 
 type Eng = {
   player: { x: number; y: number; width: number };
@@ -40,14 +42,44 @@ test("the HUD's pickup flight starts at his middle (his x), not 22 px ahead of i
   assert.equal(at.x, e.player.x);
 });
 
-test("2-2's breathing rows are aimed from his middle: each row's soonest is its mark less his x, at his top run speed", () => {
+// ENG-BREATH (the lead's ruling for readers that decide play, 12-21): the breath watch is the ONE engine reader kept on the live game's
+// point, half his width AHEAD of his middle (heroPoint.ts breathFrom), on purpose: BREATH_AIM was proven on it, and moved onto his middle
+// (ENG-W4MID) the breath toy (tools/inspect/padRide.test.ts, FIX-284) went 26/27. PLANTED: either reader back on heroMid is red here.
+test("2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle", () => {
   const e = new RealPlay('2-2', 1).e as unknown as Eng;
   const rows = e.platforms.filter((q) => q.pad?.by === 'beat' && q.pad.on !== 'bites' && !q.pad.bar).sort((a, b) => a.x - b.x);
   assert.ok(rows.length, '2-2 has breathing rows');
   e.checkpoint = { x: rows[0].x - 300, y: rows[0].y };
   e.respawnAtCheckpoint('pit', false, false);
   assert.ok(e.breathWatch.length, 'rows ahead are watched');
-  for (const w of e.breathWatch) assert.ok(Math.abs(w.soonest - Math.max(0, w.mark - e.player.x) / PHYS.maxRun) < 1e-9, `row at mark ${w.mark}: soonest ${w.soonest} from his x ${e.player.x}`);
+  const from = e.player.x + e.player.width / 2;
+  assert.equal(breathFrom(e.player), from, 'breathFrom is x + width / 2');
+  assert.ok(from - heroMid(e.player) > 20, 'breathFrom is ahead of his middle (22 px)');
+  for (const w of e.breathWatch) assert.ok(Math.abs(w.soonest - Math.max(0, w.mark - from) / PHYS.maxRun) < 1e-9, `row at mark ${w.mark}: soonest ${w.soonest} from x + width / 2 = ${from}`);
+});
+
+test("2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)", () => {
+  const r = new RealPlay('2-2', 1);
+  const e = r.e as unknown as Eng;
+  const rows = e.platforms.filter((q) => q.pad?.by === 'beat' && q.pad.on !== 'bites' && !q.pad.bar).sort((a, b) => a.x - b.x);
+  e.checkpoint = { x: rows[0].x - 300, y: rows[0].y };
+  e.respawnAtCheckpoint('pit', false, false);
+  const w = [...e.breathWatch].sort((a, b) => a.mark - b.mark)[0];
+  assert.ok(w, 'the nearest row is watched');
+  // (his middle 12 px short of the mark: x + width / 2 is 10 px past it)
+  e.player.x = w.mark - 12;
+  r.frame();
+  assert.ok(heroMid(e.player) < w.mark, `his middle ${heroMid(e.player)} is still short of the mark ${w.mark}`);
+  assert.ok(!e.breathWatch.some((q) => q.mark === w.mark), `the row at mark ${w.mark} noted him arrived (breathFrom ${breathFrom(e.player)})`);
+});
+
+test('the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)', () => {
+  const src = fs.readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
+  const uses = src.split('\n').filter((l) => l.includes('breathFrom(')).map((l) => l.trim());
+  assert.deepEqual(uses, [
+    'if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, breathFrom(this.player), this.clock.time(), this.breathLags);',
+    'this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);',
+  ], 'breathFrom (heroPoint.ts) is read by the breath watch\'s two readers and nothing else: a new reader of him uses heroMid');
 });
 
 test('no engine.ts reader adds half his width to his x or his height to his feet (but the next job\'s three, by name)', () => {
