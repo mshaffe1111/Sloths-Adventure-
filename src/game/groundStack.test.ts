@@ -42,15 +42,19 @@ class RecordingCtx {
   private src: number[] | undefined;
   private m = [1, 0, 0, 1, 0, 0];
   private clips: Array<{ polys: Pt[][]; evenodd: boolean }> = [];
-  private stack: Array<{ m: number[]; n: number }> = [];
+  private stack: Array<{ m: number[]; n: number; s: Record<string, unknown> }> = [];
   private path: Pt[][] = [];
   off = false;
   fillStyle: unknown = '#000'; strokeStyle: unknown = '#000'; globalAlpha = 1; globalCompositeOperation = 'source-over'; lineWidth = 1;
   filter = 'none'; imageSmoothingEnabled = true; imageSmoothingQuality = 'high'; lineCap = 'butt'; lineJoin = 'miter'; font = '10px x';
   shadowBlur = 0; shadowColor = 'transparent'; textAlign = 'left'; textBaseline = 'alphabetic';
   private tp(x: number, y: number): Pt { const m = this.m; return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]; }
-  save() { this.stack.push({ m: [...this.m], n: this.clips.length }); }
-  restore() { const s = this.stack.pop(); if (s) { this.m = s.m; this.clips.length = s.n; } }
+  // (save and restore carry the whole drawing state a real canvas keeps (HTML spec: the transform, the clip, the alpha, the composite op,
+  //  the styles, the line, shadow, text and smoothing settings), not only the transform and the clip: a draw's `globalAlpha *= k` between
+  //  a save and its restore compounded here, and every later draw recorded alpha ~0 (ENG-STACKSEAM: shadeLip's strips, 2.7e-46))
+  private static readonly STATE = ['fillStyle', 'strokeStyle', 'globalAlpha', 'globalCompositeOperation', 'lineWidth', 'filter', 'imageSmoothingEnabled', 'imageSmoothingQuality', 'lineCap', 'lineJoin', 'font', 'shadowBlur', 'shadowColor', 'textAlign', 'textBaseline'] as const;
+  save() { this.stack.push({ m: [...this.m], n: this.clips.length, s: Object.fromEntries(RecordingCtx.STATE.map((k) => [k, this[k]])) }); }
+  restore() { const s = this.stack.pop(); if (s) { this.m = s.m; this.clips.length = s.n; Object.assign(this, s.s); } }
   setTransform(a: number | DOMMatrix, b = 0, c = 0, d = 1, e = 0, f = 0) { this.m = typeof a === 'number' ? [a, b, c, d, e, f] : [1, 0, 0, 1, 0, 0]; }
   resetTransform() { this.m = [1, 0, 0, 1, 0, 0]; }
   transform(a: number, b: number, c: number, d: number, e: number, f: number) {
