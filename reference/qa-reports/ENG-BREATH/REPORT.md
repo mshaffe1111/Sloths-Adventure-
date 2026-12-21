@@ -1,6 +1,6 @@
 # ENG-BREATH: the breathing rows read him where the live game does (padRide #27)
 
-STATE: __STATE__
+STATE: DONE (fix job and job 2). Nothing left running. Code head ba9799671 for REL-49; the 4-5 finding is for the lead to rule on.
 
 Base release-0.10.17 a3606cc4f8b02d35fd189b888875ed57cb46aad5 (code head 86afcd6a7). Branch t-eng-breath. Fix commit 6f02fb938.
 Lead's ruling at checkpoint 3 (5:44 PM ET message, read 5:45 PM): **A**, the fix stands (the live read; the toy untouched).
@@ -36,8 +36,21 @@ every row rises 0.077 s later against where he physically is, on a lead of 0.1 s
 same play would need near 122 px (a re-tune the ruling forbids). The design question (should the breath watch read his middle, with near
 and lead re-proven) belongs to the job that settles every "where is he" read (ENG-WATCH).
 
-**4-5 moves on the release line, from the 4-7 line (M1 0df436bba), not from W4MID:** 3 Easy rows, time only, all PASS (the bar, castBots 4-5).
-A live stage's play moved by the release line, green-equal on main: an open question for the release, for the lead.
+**4-5's castBots moves on the release line, and it is the BOT, not the game (job 2, the lead 6:18 PM):** 3 Easy rows, time only, all PASS.
+- Child easy 37 steers (main 151.8 / moved 158.8 s). The 4-7 line's base f0aef5788 151.8, its code head 7bc5507ad 158.8. A plain
+  first-parent bisect was INVALID (the line's older first-parent history is release-0.10.15-era World 4: 4-5 gives 297.9 / 276.5 s or no
+  row; `logs/bisect47/steps-bisect1-invalid.txt`). Among the 50 first-parent commits that contain f0aef5788: FIRST MOVED **3750281d8**
+  "DIRECT-47B merge (c): ENG-BOTS1 job 6 55d489812" (158.8; its first parent 27dcb7275 151.8). **55d489812** alone 158.8; ffac882c8 (ENG-BOTS1
+  jobs 1-5, which main has) 151.8. f0aef5788..55d489812 changes only `tools/inspect/firsttimer.ts` and `src/game/botsLikePerson.test.ts`.
+- One-change replay: the release head's game (6f02fb938) with ONLY `tools/inspect/firsttimer.ts` from main c5c433d56: 151.8 / 150.4 / 148.9 on
+  all three rows = main exactly. 4-5's game is unchanged; nothing moves for a player.
+- Where the 7 s go (`logs/tools/trace45.ts`, his place every 0.5 s, `logs/bisect47/trace45-{main,head}.txt`): the runs are the same to
+  t 147.6 but for a 28 px lower arc at t 71.9-74.0 that rejoins. Then, jumping onto the last ledge (solid, x 16788-17570, y 280; shrine
+  17270), main lands at x 16934; the new bot (job 6: "lets the leaf go over the floor he means to land on") lands 101 px shorter at 16833,
+  near the ledge's front edge, stands 2 s, hops back left off it (to x ~16534, over the net knot at 16628), walks back, stands 1.5 s at 16951
+  (main stood there 1.6 s at 16934) and reaches the shrine at 158.8 s. A bot's hesitation at a ledge's edge, not a wait, fall or new route.
+- Other stages: the change is in the bot only, so it can re-score castBots wherever the bots are told of the leaf; no stage's play moves.
+  ENG-FALLFRAME 903a777ac is not on this path; ENG-PERF47 b9b8e3103 is on the line after the first moved commit (not checked further).
 
 **The audit's item 2, corrected (my miss, corrected before a line was built):** I first named dotGuidePerch.ts findTarget (W4MID moved its
 cx to his middle) as deciding play, from its callers alone. Its decision callers (the tip queue's `gone` on the page DotGuide.tsx:318 and in
@@ -92,4 +105,4 @@ Named to the lead (checkpoint 4, 5:50 PM): findTarget (then corrected, 5:54 PM) 
   decides the tip queue in DotGuide and the bots. grep every caller before labelling.
 
 ## Hours and cost
-__HOURS__
+Started 5:24 PM ET (get_session created_at), finished about 6:40 PM ET: about 1.3 h. Cost: get_session reports no dollar figure.
