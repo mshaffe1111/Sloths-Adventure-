@@ -36,6 +36,9 @@ every row rises 0.077 s later against where he physically is, on a lead of 0.1 s
 same play would need near 122 px (a re-tune the ruling forbids). The design question (should the breath watch read his middle, with near
 and lead re-proven) belongs to the job that settles every "where is he" read (ENG-WATCH).
 
+**4-5 moves on the release line, from the 4-7 line (M1 0df436bba), not from W4MID:** 3 Easy rows, time only, all PASS (the bar, castBots 4-5).
+A live stage's play moved by the release line, green-equal on main: an open question for the release, for the lead.
+
 **The audit's item 2, corrected (my miss, corrected before a line was built):** I first named dotGuidePerch.ts findTarget (W4MID moved its
 cx to his middle) as deciding play, from its callers alone. Its decision callers (the tip queue's `gone` on the page DotGuide.tsx:318 and in
 the bots tools/inspect/firsttimer.ts:1115; the struggle help DotGuide.tsx:1674) read only whether a target is found, and for their topics
@@ -54,8 +57,9 @@ that never reads cx: cx only ranks candidates (drawn) and filters gap/water, whi
 | every test file importing breathAim / heroPoint / the breath watch, each alone, at 6f02fb938 (engine src unchanged to the head) | barRows `# pass 8 # fail 0`; breathAim `# pass 3 # fail 0`; heroMidRead `# pass 5 # fail 0`; perchMid `# pass 4 # fail 0`; tempo `# pass 6 # fail 0`; padRide `# pass 27 # fail 0`. No red: none mine, no open fault, none inherited | logs/repro/set-*-head.txt, padRide-head.txt |
 | the probe: live stages with breathing rows | `breathprobe.ts` (logs/tools/), every non-secret stage built as the game builds it, both settings, layouts 1-4, breathsAhead's own filter: **1 stage, 2-2** (4 rows, 10 pads) on main and on head. So the brief's "three stages" is one | logs/repro/breathprobe-{main,head}.txt |
 | castBots 2-2 seeds 1-40 both settings, main c5c433d56 vs head 6f02fb938 | summary lines identical (every tier PASS 40/40; child normal 369.7 s / lives 107, middle normal 208.9 s / 73, expert normal 180.2 s / 38); rows `ROWS IDENTICAL 360/360` (sorted byte compare). No row moved, so no reader to trace | logs/repro/cast-2-2-{main,head}.{txt,jsonl} |
-__CAST45__
-__LOCK__
+| castBots 4-5 seeds 1-40 both settings, main c5c433d56 vs head 6f02fb938 (the trip box, the lead's item 3) | every tier PASS 40/40, 0 lives, 0 hits on both. 3 of 360 rows moved, time only: child easy 37 151.8 -> 158.8 s, middle easy 34 148.9 -> 149.7, middle easy 4 150.4 -> 150.1 (summary child easy median 155.7 -> 156.1; middle easy 150.4 -> 150.3, min 148.9 -> 149.2). Normal identical | logs/cast45/cast-4-5-{main,head}.{txt,jsonl} |
+| ...the 3 rows traced (one-reader replay, `logs/tools/rep45.sh`) | main 151.8 / 150.4 / 148.9; head 158.8 / 150.1 / 149.7 (controls = the full runs); head with ONLY the trip box switched back = head (not the trip box); W4MID base ef5b7fc68 = main; W4MID code head 2ea813937 = main (W4MID moves nothing here); REL-49 M1 0df436bba (the 4-7 line, first parent main) = head. **The move enters with the 4-7 line merge**, not with W4MID; not traced to a reader inside it (no budget) | logs/cast45/rep45-*.txt, *.jsonl |
+| the lock vs 86afcd6a7 (lockall.ts --layouts 16: record on 86afcd6a7, check on head 6f02fb938; engine src = ba9799671) | record `lock: wrote 3264 builds of 102 stages` `EXIT 0`; check `lock: 102/102 stages unchanged` `EXIT 0` (the gen2 verdicts line is the known one) | logs/lock/lock-out-86afcd6a7.txt, lock-check-head-vs-86afcd6a7.txt |
 
 ## The audit: every reader ENG-W4MID moved (t-eng-w4mid 2b2428a60, code 2ea813937, base ef5b7fc68), lines on THIS base a3606cc4f
 Labels are the heroMidRead gate's own header (base): the breath watch and the HUD point named first, the rest "drawn or heard, not played".
@@ -76,7 +80,7 @@ Labels are the heroMidRead gate's own header (base): the breath watch and the HU
 | dotGuidePerch.ts:261 choosePerch, :482 pokeyRect, :604/:610/:615 landingRects, :672/:673 aheadZone, :733/:742/:751/:766 actionRects | Dot's perch and the boxes she keeps off | draw only | no: page layout only; no bot reads them (firsttimer imports findTarget only) | n/a |
 | DotGuide.tsx:1296 | Dot's look toward him | draw only | no | n/a |
 | seeThrough.ts:42 | HUD fade-under-him box | draw only | no | n/a |
-| w4Net.ts tripBox / tripHazard (`him`), w4Play.ts knotHim | Dot's trip hazard box starts beside him | W4MID: "the one play change" | YES (4-5's timed knot: whether a gust or rock pauses her trip) | castBots 4-5 vs ef5b7fc68 identical (W4MID), NOT vs live main |
+| w4Net.ts tripBox / tripHazard (`him`), w4Play.ts knotHim (w4Play.ts:670) | Dot's trip hazard box starts beside him | W4MID: "the one play change" | YES (4-5's timed knot: whether a gust or rock pauses her trip) | W4MID: 4-5 vs ef5b7fc68 identical. This job: 4-5 main vs head moved 3 Easy rows, and the replay with the trip box switched back = head: the trip box moves none of them (see the bar) |
 | w4Play.ts frondHim, dotAtKnot / dotBeside, drawSpotMark rim, the slit view's left edge | where Dot and the marks are drawn | draw only | no | n/a |
 
 Named to the lead (checkpoint 4, 5:50 PM): findTarget (then corrected, 5:54 PM) and the 4-5 trip box (compared with ef5b7fc68 only; now castBots 4-5 main vs head, above).
