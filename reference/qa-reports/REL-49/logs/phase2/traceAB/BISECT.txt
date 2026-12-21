@@ -1,0 +1,4 @@
+REL-49 bisect scratch commits (LOCAL ONLY, never pushed; built with git merge-tree --merge-base 3a6b44868 onto M2 532d984ab):
+34e9e18d7 = M2 + ENG-WAITHELP (3a6b44868..ef5b7fc68)
+ab3404595 = M2 + ENG-WAITHELP + ENG-W4MID (3a6b44868..2ea813937)
+f45382167 (M3) = M2 + all of t-eng-draw59 (3a6b44868..f984986d1)
