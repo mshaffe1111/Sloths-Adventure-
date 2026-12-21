@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 3:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 3:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -54,7 +54,7 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
   hand-made levels are asked for at least one of their world's thing, not the old generator's number. The lead bends no count himself.
 - PARKED behind it: `main` still carries the pre-12-03 CLAUDE.md, laws hook and lead notes (fix proposed: RULES.md, STATUS.md,
   CLAUDE.md and the cards ride into main with a release, docs only, on his word).
-- OWED TO MATT TODAY: the scoreboard (levels live / hours per level / dollars per level), stale since 12-15 (the 12-20 lead's note).
+- The scoreboard below is written (3:19 PM); hours per level are still owed in a fair form.
   12-20 costs as the platform gave them: REL-48 $90.75, ENG-MIDPLAY $30.98, ENG-DRAW59 $12.01, ENG-MIDCAST $6.76, the scout $2.43,
   three pitches $6.47. His handoff doc's "Where we are today" last says 0.10.7 (Dec 8): brought current when 0.10.17 ships.
 
@@ -102,9 +102,18 @@ CARRIED: 8-9 Normal and 4-9 unbeaten by every bot tier (0/40 on base); 10-2 chil
 updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due
 in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7 Normal 0/40 every tier on base.
 
-## Scoreboard (levels live / hours per level / dollars per level)
-- Live on the new maker: World 3 9 of 9; World 4 7 of 9. Hours and dollars per level for World 4: NOT yet written up (owed by the lead;
-  12-20's session costs are in the archive page).
+## Scoreboard (levels live / hours per level / dollars per level), written 3:18 PM 12-21
+- Live on the new maker: World 3 9 of 9; World 4 7 of 9 (4-7 built, in 0.10.17; 4-9 waits on load speed).
+- WORLD 4, dollars per level (REPORTED: a helper read the platform's own cost figure for 116 sessions since 12-11; 10 had none yet;
+  full tables reference/archive/status/scoreboard-w4-2026-12-21.md). Lanes naming one stage: 4-1 $113, 4-2 $117, 4-3 $358, 4-4 $158,
+  4-5 $147, 4-6 $108, 4-7 $220, 4-8 $183, 4-9 $201 so far = $1,606, about $178 a level. Plus World 4's shared engine $228, its
+  releases $307 (REL-49 not in yet), its design $22: about $2,163, or about $240 a level all in. Not placed: six lanes, $216
+  (ENG-WIND $132 is likely World 4's). World 3 for scale: $784 levels and engine + $122 releases.
+- HOURS: only wall time from a lane's start to its last event is known (an idle lane still counts), so it is an upper bound and not a
+  fair "hours per level": 469 h across the 42 stage lanes; 4-3's 135 h is two lanes left idle about 50 h each. A true figure needs
+  each lane's start line and report time; owed by the lead, per level, from the next level on.
+- The 12-20 lead's session: $1,213 since 12-03. Everything since 12-11 without it: $3,718. Today from 2 PM: $36 so far (9 lanes not
+  yet priced).
 
 ## Lane log (today)
 - 2:02 PM: START (Matt: "Lets start"). A new lead session. Its start text was main's retired CLAUDE.md and laws; the real state was found
@@ -186,3 +195,5 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   input with file:line and a plant for any left out. ENG-W5A cee723cf3: words ruled are in (5e0cb1038), job 2 first cut pushed
   ('stump' in patience.ts, 12 lines; the runner in W5Play), tests not yet reported. ENG-MIDCAST-B 949f65069: its table read.
   ART-W5SLEEPY: no push since 2:29 PM; its sheet is due ~3:40 PM. ART-W5PROPS 036ba56b7: spec and spend header in.
+- 3:11 PM: ENG-MIDCAST-B 10 stages identical (c2ec5354c, REPORTED). 3:18 PM: the scoreboard written from a helper's read of the
+  platform's session costs (REPORTED; the lead did not re-add the 116 rows).
