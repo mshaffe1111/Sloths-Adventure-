@@ -52,7 +52,7 @@ test("2-2's breathing rows are aimed from his middle: each row's soonest is its 
 
 test('no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)', () => {
   const lines = fs.readFileSync(new URL('./engine.ts', import.meta.url), 'utf8').split('\n');
-  const known = new Map([
+  const known = new Map<string, number>([
   ]);
   const read = /\b(this\.player|p)\.x \+ (this\.player|p)\.width\b(?!\s*\*)|\b(this\.player|p)\.y \+ (this\.player|p)\.height\b(?!\s*\*)/;
   const found: string[] = [];
