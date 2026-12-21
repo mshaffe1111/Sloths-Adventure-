@@ -1,0 +1,18 @@
+9-1-head-child_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  child normal 5     head  replay: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0 | base: shrine pass true 314.3s got 1/1 hits 23 lives 9 resc 0 | head: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0
+  kid normal 3       head  replay: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5 | base: shrine pass false 166.1s got 1/1 hits 10 lives 7 resc 4 | head: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5
+9-1-heartfall-child_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  child normal 5     head  replay: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0 | base: shrine pass true 314.3s got 1/1 hits 23 lives 9 resc 0 | head: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0
+  kid normal 3       head  replay: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5 | base: shrine pass false 166.1s got 1/1 hits 10 lives 7 resc 4 | head: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5
+9-1-kick-child_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  child normal 5     head  replay: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0 | base: shrine pass true 314.3s got 1/1 hits 23 lives 9 resc 0 | head: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0
+  kid normal 3       head  replay: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5 | base: shrine pass false 166.1s got 1/1 hits 10 lives 7 resc 4 | head: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5
+9-1-tipband-child_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  child normal 5     head  replay: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0 | base: shrine pass true 314.3s got 1/1 hits 23 lives 9 resc 0 | head: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0
+  kid normal 3       head  replay: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5 | base: shrine pass false 166.1s got 1/1 hits 10 lives 7 resc 4 | head: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5
+9-1-danger-child_kid.jsonl: of the moved runs, back to base 2, as head 0, neither 0
+  child normal 5     BASE  replay: shrine pass true 314.3s got 1/1 hits 23 lives 9 resc 0 | base: shrine pass true 314.3s got 1/1 hits 23 lives 9 resc 0 | head: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0
+  kid normal 3       BASE  replay: shrine pass false 166.1s got 1/1 hits 10 lives 7 resc 4 | base: shrine pass false 166.1s got 1/1 hits 10 lives 7 resc 4 | head: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5
+9-1-behind-child_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  child normal 5     head  replay: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0 | base: shrine pass true 314.3s got 1/1 hits 23 lives 9 resc 0 | head: shrine pass true 386.7s got 1/1 hits 38 lives 13 resc 0
+  kid normal 3       head  replay: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5 | base: shrine pass false 166.1s got 1/1 hits 10 lives 7 resc 4 | head: shrine pass false 167.8s got 1/1 hits 13 lives 10 resc 5

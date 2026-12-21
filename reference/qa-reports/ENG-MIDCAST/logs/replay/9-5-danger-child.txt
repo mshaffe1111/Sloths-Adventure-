@@ -1,0 +1,6 @@
+castBots 9-5, seeds 24; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 0/1; under the floor 0; time median - s (min -); hits 17 lives 17 (water 16, foe:eagle 9, other 4, foe:snake 1, foe:jaguar 4); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 24)
+        rescued at: x 11374 (the same death 8 times) 1
+child  easy   PASS 1/1; under the floor 0; time median 229.1 s (min 229.1); hits 9 lives 3 (water 3, foe:eagle 3, other 2, foe:harpy 1, foe:jaguar 3); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (tree decb7bceb with danger switched back)

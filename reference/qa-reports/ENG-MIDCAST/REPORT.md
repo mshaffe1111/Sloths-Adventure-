@@ -1,6 +1,6 @@
 # ENG-MIDCAST: castBots for ENG-MIDPLAY's change, from the far end of its list (REPORT)
 
-**STATE (8:55 PM ET, draft): running. Done: 10-10 to 10-1, 9-10 to 9-6 (15 stages). Running: 9-5. No stop: every worse tier so far is the danger watch alone.**
+**STATE (9:18 PM ET, draft): running. Done: 10-10 to 10-1, 9-10 to 9-1, 8-10 (21 stages). Running: 8-7. No stop: every worse tier so far is the danger watch alone.**
 
 **NEXT STEP:** keep the queue going (`/home/user/runs/queue.txt`, runner `run.sh`, analyzer `watch.sh`); stop where ENG-MIDPLAY's list meets mine.
 
@@ -36,6 +36,12 @@ Base tree 2b2428a60, head tree decb7bceb (t-eng-midplay). Branch t-eng-midcast f
 | 9-8 | moved; not worse | kid E seed 17 only: hits 388->385, lives 70->69; pass 1/40 both trees | not replayed (no tier worse) |
 | 9-7 | IDENTICAL | every bot, setting, seed | - |
 | 9-6 | moved; WORSE child N (hits 1397->1420, lives 272->274, seeds 23,36,37) | kid E seed 25 hits 459->456; adult E seed 35 hits 291->290, lives 36->35; expert N seed 11 hits 477->475, lives 65->64. Passes unchanged (kid E 0/40, adult E 2/40, child N 0/40) | danger watch ALONE returns all 3 child runs to base (others 0 of 3). ACCEPTED |
+| 9-5 | moved; WORSE child E (lives 172->183, seed 24; median 229.1->230 s) | middle E seed 20: hits 328->327, lives 236->230. Passes unchanged (child E 36/40, middle E 33/40) | danger watch ALONE returns seed 24 to base (others 0 of 1). ACCEPTED |
+| 9-4 | moved; WORSE middle N only (seed 22: hits 4->10, lives 2->3, 160.9->182.4 s, still passes; tier hits 445->451, lives 432->433) | pass 27/40 and median 211.2 s unchanged | danger watch ALONE returns seed 22 to base (others 0 of 1). ACCEPTED |
+| 9-3 | IDENTICAL | every bot, setting, seed | - |
+| 9-2 | moved; WORSE expert N only (seed 3: hits 8->15, lives 1->3, rescues 6->5, a rescued finish on both; tier hits 757->764, lives 133->135) | pass 0/40 both trees | danger watch ALONE returns seed 3 to base (others 0 of 1). ACCEPTED |
+| 9-1 | moved; WORSE kid N (seed 3: tier hits 533->536, lives 274->277, rescues 92->93) and child N (seed 5: tier hits 951->966, lives 601->605) | passes and medians unchanged (kid N 2/40 121.9 s, child N 30/40 396.2 s) | danger watch ALONE returns both runs to base (others 0 of 2). ACCEPTED |
+| 8-10 | IDENTICAL | every bot, setting, seed | - |
 
 ## Stages not run
 (filled at the end)

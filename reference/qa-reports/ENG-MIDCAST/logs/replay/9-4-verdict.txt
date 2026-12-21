@@ -1,0 +1,12 @@
+9-4-head-middle.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  middle normal 22   head  replay: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0 | base: shrine pass true 160.9s got 1/1 hits 4 lives 2 resc 0 | head: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0
+9-4-heartfall-middle.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  middle normal 22   head  replay: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0 | base: shrine pass true 160.9s got 1/1 hits 4 lives 2 resc 0 | head: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0
+9-4-kick-middle.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  middle normal 22   head  replay: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0 | base: shrine pass true 160.9s got 1/1 hits 4 lives 2 resc 0 | head: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0
+9-4-tipband-middle.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  middle normal 22   head  replay: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0 | base: shrine pass true 160.9s got 1/1 hits 4 lives 2 resc 0 | head: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0
+9-4-danger-middle.jsonl: of the moved runs, back to base 1, as head 0, neither 0
+  middle normal 22   BASE  replay: shrine pass true 160.9s got 1/1 hits 4 lives 2 resc 0 | base: shrine pass true 160.9s got 1/1 hits 4 lives 2 resc 0 | head: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0
+9-4-behind-middle.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  middle normal 22   head  replay: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0 | base: shrine pass true 160.9s got 1/1 hits 4 lives 2 resc 0 | head: shrine pass true 182.4s got 1/1 hits 10 lives 3 resc 0

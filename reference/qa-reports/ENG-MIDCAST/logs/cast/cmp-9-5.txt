@@ -1,0 +1,4 @@
+child easy    WORSE base: pass 36/40 med 229.1 hits 438 lives 172 rescues 4 got 40 | head: pass 36/40 med 230 hits 435 lives 183 rescues 4 got 40 | seeds moved 1: 24
+middle easy   moved base: pass 33/40 med 158.3 hits 328 lives 236 rescues 11 got 40 | head: pass 33/40 med 158.2 hits 327 lives 230 rescues 11 got 40 | seeds moved 1: 20
+replay bots child seeds 24
+ANALYZED 9-5 8:58 PM

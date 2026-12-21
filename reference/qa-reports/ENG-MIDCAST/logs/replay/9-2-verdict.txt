@@ -1,0 +1,12 @@
+9-2-head-expert.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  expert normal 3    head  replay: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5 | base: shrine pass false 612.9s got 1/1 hits 8 lives 1 resc 6 | head: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5
+9-2-heartfall-expert.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  expert normal 3    head  replay: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5 | base: shrine pass false 612.9s got 1/1 hits 8 lives 1 resc 6 | head: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5
+9-2-kick-expert.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  expert normal 3    head  replay: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5 | base: shrine pass false 612.9s got 1/1 hits 8 lives 1 resc 6 | head: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5
+9-2-tipband-expert.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  expert normal 3    head  replay: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5 | base: shrine pass false 612.9s got 1/1 hits 8 lives 1 resc 6 | head: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5
+9-2-danger-expert.jsonl: of the moved runs, back to base 1, as head 0, neither 0
+  expert normal 3    BASE  replay: shrine pass false 612.9s got 1/1 hits 8 lives 1 resc 6 | base: shrine pass false 612.9s got 1/1 hits 8 lives 1 resc 6 | head: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5
+9-2-behind-expert.jsonl: of the moved runs, back to base 0, as head 1, neither 0
+  expert normal 3    head  replay: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5 | base: shrine pass false 612.9s got 1/1 hits 8 lives 1 resc 6 | head: shrine pass false 468.5s got 1/1 hits 15 lives 3 resc 5

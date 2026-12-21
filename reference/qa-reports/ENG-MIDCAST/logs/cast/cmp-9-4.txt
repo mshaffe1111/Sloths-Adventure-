@@ -1,0 +1,3 @@
+middle normal WORSE base: pass 27/40 med 211.2 hits 445 lives 432 rescues 20 got 40 | head: pass 27/40 med 211.2 hits 451 lives 433 rescues 20 got 40 | seeds moved 1: 22
+replay bots middle seeds 22
+ANALYZED 9-4 9:02 PM

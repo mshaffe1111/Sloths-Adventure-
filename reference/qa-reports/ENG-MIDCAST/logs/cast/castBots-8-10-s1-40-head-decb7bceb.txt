@@ -1,0 +1,11 @@
+castBots 8-10, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 40; time median 7.1 s (min 7.1); hits 58 lives 0 (other 23, hazard:thing 35); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 40; time median 7.1 s (min 7.1); hits 52 lives 0 (other 19, hazard:thing 33); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 40; time median 7.1 s (min 7.1); hits 53 lives 0 (hazard:thing 33, other 20); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 40; time median 7.1 s (min 7.1); hits 52 lives 0 (hazard:thing 33, other 19); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 40/40; under the floor 40; time median 19.8 s (min 15.8); hits 189 lives 10 (other 68, hazard:thing 131); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 40/40; under the floor 40; time median 14 s (min 8.3); hits 90 lives 0 (other 39, hazard:thing 51); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 40; time median 10.2 s (min 8); hits 62 lives 0 (hazard:thing 29, other 33); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 40; time median 9.1 s (min 7.1); hits 60 lives 0 (hazard:thing 26, other 34); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 40; time median 8 s (min 7.1); hits 57 lives 0 (other 33, hazard:thing 24); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (19 s, tree decb7bceb, base and head side by side)

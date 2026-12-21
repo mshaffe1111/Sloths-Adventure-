@@ -1,0 +1,14 @@
+castBots 9-1, seeds 3,5; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 1/2; under the floor 0; time median 386.7 s (min 386.7); hits 63 lives 45 (water 41, foe:eagle 28, foe:snake 7, foe:harpy 7, foe:boa 3, foe:jaguar 8, foe:tayra 5, foe:ocelot 8, other 1); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 3)
+        rescued at: x 1530 (set down here 8 times) 1
+child  easy   PASS 2/2; under the floor 0; time median 225.4 s (min 185.5); hits 22 lives 7 (foe:eagle 12, foe:harpy 3, foe:boa 2, foe:jaguar 2, foe:snake 1, water 6, foe:tayra 2, foe:ocelot 1); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+kid    normal PASS 0/2; under the floor 0; time median - s (min -); hits 27 lives 14 (foe:eagle 10, water 13, foe:harpy 8, foe:boa 2, foe:snake 5, foe:tayra 1, foe:ocelot 1, other 1); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x5  (seeds 3)
+        fail 1: shrine rescued x2  (seeds 5)
+        rescued at: x 1530 (set down here 3 times) 1; x 2833 (set down here 3 times) 1; x 7695 (the way on is 98 px up) 1; x 10656 (set down here 3 times) 1; x 21299 (the way on is 73 px up) 1; x 8837 (the way on is 75 px up) 1; x 10593 (set down here 3 times) 1
+kid    easy   PASS 0/2; under the floor 0; time median - s (min -); hits 21 lives 12 (foe:eagle 11, water 12, foe:snake 2, foe:harpy 3, other 2, foe:tayra 1, foe:ocelot 1, foe:boa 1); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x2  (seeds 3)
+        fail 1: shrine rescued x3  (seeds 5)
+        rescued at: x 1530 (set down here 3 times) 1; x 7687 (the way on is 98 px up) 1; x 3443 (the way on is 70 px up) 1; x 8841 (the way on is 72 px up) 1; x 11031 (the same death 3 times) 1
+EXIT 0 (tree decb7bceb with kick switched back)

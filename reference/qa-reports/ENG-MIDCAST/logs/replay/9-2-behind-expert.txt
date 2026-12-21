@@ -1,0 +1,5 @@
+castBots 9-2, seeds 3; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+expert normal PASS 0/1; under the floor 0; time median - s (min -); hits 15 lives 3 (foe:snake 5, foe:eagle 12, foe:harpy 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x5  (seeds 3)
+        rescued at: x 1064 (fell into this pit 8 times (its far wall 268 px up)) 1; x 3124 (fell back down from here 8 times) 1; x 3379 (fell into this pit 8 times (its far wall 560 px up)) 1; x 3980 (fell back down from here 8 times) 1; x 2524 (fell back down from here 8 times) 1
+EXIT 0 (tree decb7bceb with behind switched back)

@@ -1,0 +1,19 @@
+reverted: head; diff lines vs decb7bceb: 0
+reverted: heartfall; diff lines vs decb7bceb: 2
+-    const cx = heroMid(p);
++    const cx = p.x + p.width / 2;
+reverted: kick; diff lines vs decb7bceb: 2
+-    const cx = heroMid(p), cy = heroFeet(p) - p.height / 2;
++    const cx = p.x + p.width / 2, cy = p.y - p.height / 2;
+reverted: tipband; diff lines vs decb7bceb: 2
+-      const feet = heroFeet(p);
++      const feet = p.y + p.height;
+reverted: danger; diff lines vs decb7bceb: 2
+-  const cx = viewMid(v);
++  const cx = v.px + v.pw / 2;
+reverted: behind; diff lines vs decb7bceb: 4
+-  if (v.travel === 'right') return viewLeft(v) > x + BEHIND_PX;
+-  if (v.travel === 'left') return viewRight(v) < x - BEHIND_PX;
++  if (v.travel === 'right') return v.px > x + BEHIND_PX;
++  if (v.travel === 'left') return v.px + v.pw < x - BEHIND_PX;
+REPLAYS DONE 9-4 9:02 PM

@@ -1,0 +1,4 @@
+castBots 9-4, seeds 22; the floor 120 s (STAGE-RULES.md:77)
+middle normal PASS 1/1; under the floor 0; time median 182.4 s (min 182.4); hits 10 lives 3 (foe:eagle 2, water 3, foe:boa 3, foe:snake 2, foe:caiman 2, foe:harpy 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 1/1; under the floor 0; time median 158.4 s (min 158.4); hits 6 lives 1 (foe:eagle 2, other 1, water 1, foe:boa 1, foe:harpy 1, foe:caiman 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+EXIT 0 (tree decb7bceb with kick switched back)
