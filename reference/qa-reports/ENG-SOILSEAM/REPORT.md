@@ -1,11 +1,10 @@
 # ENG-SOILSEAM: straight lines across the soil face (report)
 
-STATE: code head a698b6446 on t-eng-soilseam (pushed). The four lines and the band's straight bottom are gone on the final stills
-(lip-crop-4-7.jpg, lip-crop-3-3.jpg (World 3, a band on screen), 4-7start-*.jpg; lip-crop-8-4.jpg has no lip in frame). Toy on the final head: soil rows, lip fringe, hairline and edge sharpness GREEN;
-the band's darkening on its whole rows (lipShadeRows) is 0.063-0.071 short of the soil's in 5 readings, four at zoom 1, against the
-0.06 line: `TOTAL: RED 5`, EXIT 1 ("Open" 1, a real finding, not a read error). Drawcheck 4-7 and 4-42
-= base; changed-file tests 100/100; tsc, generality clean.
-NEXT STEP: the lead: (1) look at stills/lip-crop-4-7.jpg and lip-crop-8-4.jpg; (2) rule on "Open" 1; (3) merge t-eng-soilseam's code.
+STATE: code head 7bc5507ad on t-eng-soilseam (pushed). The four lines and the band's straight bottom are gone on the final stills
+(lip-crop-4-7.jpg, lip-crop-3-3.jpg, 4-7start-*.jpg). Toy on the final head: everything GREEN but one reading: 1-1 at zoom 1, edge
+sharpness 0.51 against the 0.5 line, on a flat profile (largest one-row change 1.6/255, six-row change ~3.1, just over the toy's own 3/255
+'no edge' floor). `TOTAL: RED 1`, EXIT 1. Not loosened. Drawcheck 4-7 = base; changed-file tests 100/100; tsc clean.
+NEXT STEP: the lead: rule on the 1-1 zoom-1 sharpness reading ("Open" 1); merge t-eng-soilseam's code.
 
 Lane ENG-SOILSEAM (Opus 5.5 high), session_01FhBbYKzeuLdnB36nzGsPX6. Base t-eng-perf47 57155b440 (code = b9b8e3103). Branch
 t-eng-soilseam. Start 4:53 PM ET; GO 5:07 PM; report 6:3x PM. Brief: reference/handoffs/briefs-1220/eng-soilseam.txt (lead branch).
@@ -59,15 +58,16 @@ w10 6276; w1, w2, w5, w6: 0.
 | bar | result | log |
 |---|---|---|
 | (a) toy RED on base | b9b8e3103 (port 5301, tree 57155b440): `soil rows: ... off the art's own lattice 38`; lip band 4-7, 4-42, 1-1, 2-3, 3-3 every zoom RED; `lip fringe: 30 lips read, ... : 6`; `TOTAL: RED 59`, EXIT 1 | logs/toy-soilseam-base-b9b8e3103.txt |
-| (a) toy on the FINAL head a698b6446 | `soil rows: 60 seams read ..., off the art's own lattice 0`; `lip fringe: 30 lips read, w4/w8 over 8 after or a clean sheet changed over 0.2%: 0` (clean sheets: 0 px changed in colour where still half opaque); every hairline under 8 (base 30.8 on 4-7); edge sharpness 0.19-0.48, all under 0.5 (base 0.27-0.73); band darkening vs the soil under it 0.014-0.074 apart: 5 readings over 0.06 (4-7, 4-42, 1-1, 2-3 at zoom 1, 2-3 at 1.48); `TOTAL: RED 5`, EXIT 1 | logs/toy-soilseam-head.txt |
+| (a) toy on a698b6446 (before the 1-device-pixel strips) | `soil rows: 60 seams read ..., off the art's own lattice 0`; `lip fringe: 30 lips read, w4/w8 over 8 after or a clean sheet changed over 0.2%: 0` (clean sheets: 0 px changed in colour where still half opaque); every hairline under 8 (base 30.8 on 4-7); edge sharpness 0.19-0.48, all under 0.5 (base 0.27-0.73); band darkening vs the soil under it 0.014-0.074 apart: 5 readings over 0.06 (4-7, 4-42, 1-1, 2-3 at zoom 1, 2-3 at 1.48); `TOTAL: RED 5`, EXIT 1 | logs/toy-soilseam-head.txt |
 | (a) toy on e79aaf806, before the feather (no moss in the toy; d34074f1d's change is drawJoin's alone): `soil rows: 60 seams read (10 worlds x 3 zooms x 2), off the art's own lattice 0`; every lip band `... over 0.06 or hairline over 8: 0`; `lip fringe: 30 lips read, w4/w8 over 8 after or a clean sheet changed over 0.2%: 0` (w4 42-46 -> 1.3-2, w8 38-43 -> 0.9-7); `TOTAL: RED 0`, EXIT 0 | logs/toy-soilseam-head.txt |
 | unit, planted | groundSeams.test.ts: the old stretch planted -> `# fail 1`; no clean copies -> `# fail 1`; despill off -> `# fail 1` | (run in this session) |
 | (c) drawcheck FULL, alone | 026ff9913: `played 50 of 50 asked (scenario x orientation)`, `PASS (1181 s; ...)`, EXIT 0. 026ff9913 -> d34074f1d: despillLip's lip-level gate (which lips' pixel colours change; every lip is drawn from its copy either way: the same calls) and drawJoin, which only 4-7 draws (not in the gate's list); 4-7 and 4-42 run on d34074f1d below | logs/gate-full-head.txt |
-| (c) 4-42 / 4-7 on the FINAL head a698b6446 | 4-7 `drawImageScreens 4.99` / `6.66`, calls 57 / 91; 4-42 `6.94` / `6.92`, calls 68.5 / 88; EXIT 0 each (= the base's below) | logs/dc-4-7-head-final.txt, logs/dc-4-42-head-final.txt |
+| (c) 4-7 on the FINAL head 7bc5507ad | `drawImageScreens 4.99` / `6.66`, calls 57 / 91, EXIT 0 (= base) | logs/dc-4-7-head-final.txt |
+| (c) 4-42 / 4-7 on a698b6446 | 4-7 `drawImageScreens 4.99` / `6.66`, calls 57 / 91; 4-42 `6.94` / `6.92`, calls 68.5 / 88; EXIT 0 each (= the base's below) | logs/dc-4-7-head-final.txt, logs/dc-4-42-head-final.txt |
 | (c) 4-42 / 4-7, the same command base and head (DRAWCHECK_VERBOSE=1 DRAWCHECK_SCENARIOS=x, 4 spots) | 4-42 d34074f1d: `drawImageScreens 6.94` / `6.92`, EXIT 0 (base b9b8e3103 6.94 / 6.92, ENG-PERF47 logs); 4-7 d34074f1d twice: `4.99` / `6.66`, drawImageCalls 57 / 91; base b9b8e3103 twice, same command: `4.99` / `6.66`, calls 57 / 102. (e79aaf806 read 6.67: its join box began 12 units above the old top; d34074f1d starts it at the old top.) PERF47's 4-7 6.09 / 6.57 was a 1-spot start run, not comparable | logs/dc-4-42-head.txt, logs/dc-4-7-head-run{1,2}.txt, logs/dc-4-7-base-b9b8e3103{,-run2}.txt, logs/dc-4-7-head.txt (e79aaf806) |
 | (c) inkverify 13 stages | e79aaf806 (d34074f1d adds only drawJoin, a piece over the ground, not its squares): `TOTAL upright: squares read 8500, null boxes 1930, cut 0, paint outside a box or left undrawn 0` EXIT 0; `TOTAL sideways: squares read 12937, null boxes 3090, cut 0, paint outside a box or left undrawn 0` EXIT 0 (4-42, 4-7, 4-5, 4-6, 1-1, 1-4, 2-6, 3-3, 3-1, 4-1, 7-3, 8-4, 4-9) | logs/inkverify-head-{upright,sideways}.txt |
-| (d) tests of every file changed + importers | a698b6446: `# tests 100`, `# pass 100`, `# fail 0` (14 files incl. bankCull, groundInk, groundSeams, pieces, moss) | logs/unit-changed-head.txt |
-| (d) tsc / generality / trim table | a698b6446: EXIT 0 / `PASS` EXIT 0 / `groundTrimData.ts matches the sheets` | logs/tsc-head.txt, logs/generality-head.txt |
+| (d) tests of every file changed + importers | 7bc5507ad: `# tests 100`, `# pass 100`, `# fail 0` (14 files incl. bankCull, groundInk, groundSeams, pieces, moss) | logs/unit-changed-head.txt |
+| (d) tsc / generality / trim table | tsc 7bc5507ad: EXIT 0; generality a698b6446: EXIT 0 / `PASS` EXIT 0 / `groundTrimData.ts matches the sheets` | logs/tsc-head.txt, logs/generality-head.txt |
 | (d) lock vs b9b8e3103 | recorded on the base tree: `lock: wrote 3264 builds of 102 stages` EXIT 0; checked on 11aa994dc: `lock: 102/102 stages unchanged` EXIT 0. 11aa994dc -> e79aaf806 changes only despillLip's lip-level gate (groundPaint.ts, drawing) and a test | logs/lock-record-base-b9b8e3103.txt, logs/lock-check-head.txt |
 | load | first ground square after __play, 4-7 / 1-1, 3 runs each, base vs head: 3.5-5.8 s both, noise on this machine (drawcheck and lock beside it) | logs/loadtime-base-5301-head-5302.txt |
 
@@ -79,12 +79,13 @@ lip-crop-8-4.jpg. The light band, the y 1200 jog line, the end box and the hairl
 (page timing, not the ground).
 
 ## Open (named, not hidden)
-1. THE PLATEAU ITSELF IS OVER 0.06 at zoom 1 (a real finding, the lead 7:03 PM): the toy now reads the band's darkening only on its
-   whole rows, from shadeLip's own exported rows (lipShadeRows: the 3 lip rows before the fade), only the pixel rows wholly inside them.
-   Apart from the soil under it: 4-7 0.070 / 0.052 / 0.028 (zoom 1 / 1.48 / 2.5); 4-42 0.070 / 0.053 / 0.034; 1-1 0.071 / 0.055 / 0.043;
-   2-3 0.069 / 0.063 / 0.048; 3-3 0.028 / 0.023 / 0.016. `TOTAL: RED 5`, EXIT 1 (logs/toy-soilseam-head.txt). The same rows take less
-   darkening the coarser the zoom: my guess, not checked, is that shadeLip's strips (0.75 lip rows, ~0.5 units) are thinner than a
-   pixel at zoom 1 and their clips' edges lose part of the darkening. The line was not moved. Looks: lip-crop-4-7.jpg, lip-crop-3-3.jpg.
+1. The band's darkening at zoom 1 (the lead's 7:05 PM try): its whole rows read 0.063-0.071 short of the soil at zoom 1 (and 2-3 at
+   1.48), because shadeLip's strips (~0.5 units) were thinner than a device pixel there and their clips' edges lost part of the darkening.
+   CAUSE PROVEN AND FIXED (7bc5507ad): a strip is never under one device pixel tall (from the context's own transform). Now apart
+   0.016-0.057 at every stage and zoom (4-7 0.052 / 0.051 / 0.028; 4-42 0.052 / 0.051 / 0.034; 1-1 0.056 / 0.055 / 0.043; 2-3 0.057 /
+   0.056 / 0.048; 3-3 0.026 / 0.024 / 0.016). The one RED left: 1-1 zoom 1 edge sharpness 0.51 (it was 0.47): with 1-pixel strips the
+   ramp is 4 rows at that zoom; the profile there is flat (rows -14..+11 of the band's bottom: 60.8 to 52.6, the largest one-row change
+   1.6), its six-row change ~3.1 just over the toy's 3/255 floor. No visible edge; the floor not moved.
 2. The roots under the band now start a few pixels below the band's visible end (their tops lie in the fade); visible at 2x on 4-7.
 2. The art's own soil seams in w5, w6, w7, w10 (the toy's 'art' lines, 26-27 of 60): the art laid whole is itself 2-5 px off at its brick
    seam. The art queue (the lead, 5:30 PM).
@@ -97,4 +98,4 @@ lip-crop-8-4.jpg. The light band, the y 1200 jog line, the end box and the hairl
 - Measure a seam against the art's own whole lay, never against zero: slanted cracks move a row-to-row match even inside a tile.
 - A "box" on the ground may be another piece's paint: skip one picture in drawImage and look before calling it the art.
 
-Hours and cost: 4:53 PM to 6:56 PM ET, about 2 h 03 m (from GO at 5:07 PM: 1 h 49 m) (session created 4:52 PM, get_session); cost not shown by get_session.
+Hours and cost: 4:53 PM to 7:06 PM ET, about 2 h 15 m (from GO at 5:07 PM: 2 h 01 m) (session created 4:52 PM, get_session); cost not shown by get_session.
