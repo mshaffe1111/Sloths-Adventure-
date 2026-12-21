@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -49,16 +49,23 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
   from main c5c433d56 = M1 the 4-7 line 7bc5507ad (4-7 edbc43824 + FALLFRAME 903a777ac + PERF47 b9b8e3103 + SOILSEAM), M2 ENG-47FIX
   4dc420844, M3 wait help f984986d1 (WAITHELP ef5b7fc68 + W4MID 2ea813937 + DRAW59). Lead's trial merges onto main (CHECKED): 9, 9 and 3
   conflicts, mostly tests and perf tools. Budget 4 h, hard stop ~7:10 PM.
+  UNION PUSHED 2:25 PM: release-0.10.17 = f45382167 (CHECKED by the lead: three commits M1 0df436bba, M2 532d984ab, M3 f45382167 on
+  main c5c433d56; dotGuide.ts and heroPoint.ts present, w4LongDrop.ts gone). tsc 0 after each merge (REPORTED). Full set not run yet.
 - ENG-MIDPLAY-B session_01FhBbYLNyLxgJ8xkjRe7KQY (engine, high; briefs-1221/eng-midplay-b.txt): base t-eng-midplay 91fe812a6, branch
   t-eng-midplay-b. Ruling B (danger watch back to the base's read, with a toy), castBots 5-9 and 6-5, then the 45 stages nobody ran,
   then one page of options for the watch's reach. Budget 2 h 30, hard stop ~5:40 PM. For the release after 0.10.17.
+  CHECKPOINT 1, 2:25 PM (t-eng-midplay-b e2c089dcf, code 16d9d4f9d): ruling B done (the lead read the diff: dangerFrom, CHECKED); toy red
+  on base, green on head; 5-9 and 6-5 equal to base on every tier (REPORTED). Pace 4-5 min a stage, so the 45 need a second lane:
+- ENG-MIDCAST-B session_01FhBbYL6WtVeebmAH8k1HtT (engine, high; briefs-1221/eng-midcast-b.txt @ e0952a369): bot runs only, no code. The 45
+  stages from the LAST backwards, base 2b2428a60 against head 16d9d4f9d, branch t-eng-midcast-b; stops where the two lanes meet.
+  Budget 2 h, hard stop 2 h 45 from its start line.
 - ENG-LOADFAST session_01FhBbYKh8i6rc1a6EinS1xy (engine, high; briefs-1221/eng-loadfast.txt): base t-eng-airfast2 faeddbb30, branch
   t-eng-loadfast. 1-1 Easy load 1.28x -> inside 1.25x with the same answers; darkBots.test and the CI shard. Budget 2 h, hard stop
   ~5:10 PM. Gates 4-9's release (then DIRECT-49B finishes 4-9).
 - ENG-W5A session_01FhBbYNKqdmxTubLoThC1xn (engine, high; briefs-1221/eng-w5a.txt @ dc8fdb54b): World 5's one rule (bark safe, soft makes
   him sleepy, stopping on soft sits him until he wiggles; the old sit-anywhere rule retired) and stand-to-find, on toy rows, branch
-  t-eng-w5base. STEP 0 first, read only: a table of what exists for 5-1, which Pokey frames can carry the droop, every reader of the
-  old rules; it WAITS for the lead's go (and for REL-49's union head as its base). Step 0 due ~2:55 PM; build 3 h from the go.
+  t-eng-w5base. Step 0 done and read. JOB 1 (soft ground, the rule, toy 5-81) building on main since the 2:21 PM go; JOB 2 (stand-to-find)
+  merges REL-49's union head f45382167 first (sent 2:28 PM). Build budget 3 h from the go, so ~5:20 PM.
 - ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC (art, high; briefs-1221/art-w5sleepy.txt @ bc806e32d): Pokey's 21 sleepy cells on
   Hugging Face to ENG-W5A's ART-SPEC.md (t-eng-w5base 44094cb0e); base ccr-30301e37-pzupmq 5801f786d, branch t-art-w5sleepy. STEP 1 is
   a gate: 7 key poses x 3 takes, a phone-size contact sheet to the lead (due ~3:40 PM), then it WAITS. Cap $9 (step 1 $3.50).
@@ -107,3 +114,8 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   orchids close on a timer today, not as he passes.
 - 2:23 PM: W5A's ART-SPEC.md pushed 2:22 PM (44094cb0e): 21 cells, 256x256, anchor 128,248, matched to hero-standard.webp. ART-W5SLEEPY
   started 2:23 PM. The spend log (reference/art/HF-SPEND.md) carried onto the lead's branch. Five lanes.
+- 2:25 PM: ENG-MIDPLAY-B checkpoint 1 ACCEPTED (item 1 CHECKED in the diff; 5-9, 6-5 REPORTED equal). Its pace would reach ~20 of the 45
+  stages by its budget, so ENG-MIDCAST-B started 2:26 PM from the far end. Six lanes (one is bot runs only).
+- 2:28 PM: REL-49's union head f45382167 pushed 2:25 PM and CHECKED by the lead; sent to ENG-W5A as job 2's base. RULED for W5A: the
+  cake / teapot-steam sleepy tell (glow, moon ring, its half of the veil) stays as it is in this job, so live stages keep a tell;
+  it moves to the painted frames when they are wired, and the glow retires then (owed, in W5A's REPORT).
