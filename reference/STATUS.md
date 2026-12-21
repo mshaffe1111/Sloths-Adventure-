@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 2:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -55,13 +55,15 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 - ENG-LOADFAST session_01FhBbYKh8i6rc1a6EinS1xy (engine, high; briefs-1221/eng-loadfast.txt): base t-eng-airfast2 faeddbb30, branch
   t-eng-loadfast. 1-1 Easy load 1.28x -> inside 1.25x with the same answers; darkBots.test and the CI shard. Budget 2 h, hard stop
   ~5:10 PM. Gates 4-9's release (then DIRECT-49B finishes 4-9).
+- ENG-W5A session_01FhBbYNKqdmxTubLoThC1xn (engine, high; briefs-1221/eng-w5a.txt @ dc8fdb54b): World 5's one rule (bark safe, soft makes
+  him sleepy, stopping on soft sits him until he wiggles; the old sit-anywhere rule retired) and stand-to-find, on toy rows, branch
+  t-eng-w5base. STEP 0 first, read only: a table of what exists for 5-1, which Pokey frames can carry the droop, every reader of the
+  old rules; it WAITS for the lead's go (and for REL-49's union head as its base). Step 0 due ~2:55 PM; build 3 h from the go.
 - Lane look: trig_01EjKyhPTyCpX845tbRERVPU, 2:39 PM, re-armed every 30 minutes while a lane runs.
 
 ## Next, in order
-1. World 5's first piece brief (ENG-W5A): the pieces 5-1 needs, from reference/design/v2/w5-plan.md: sleepy soft ground + the droop
-   tell and the sit (held until he wiggles), stand-to-find, the polite trolley, the set table with a card, the firefly. The old
-   w5Kit.ts rules that the plan retires (sit counts anywhere, the silk swing vine, cakes eaten, the tray punched) come out, and every
-   reader of w5Kit (gen2 World 5, predators world 2, 3, 5-8) is proved. The lead writes 5-1's words first. Art: Hugging Face, the lead's.
+1. ENG-W5B on W5A's base: 5-1's props (the polite trolley, the set table with a card, the firefly), after W5A's step 0 table
+   says what art exists. The lead paints what is missing on Hugging Face and writes 5-1's words before the level brief.
 2. When LOADFAST is inside the line: DIRECT-49B (4-9), then 4-9's release with SPIRE3 1234a6a7a, AIRFAST 92710970b/d67b2f5e0,
    ZOOMFLUSH 147af56ec, AIRFAST2 d9cf32de4. World 4 is then 9 of 9.
 3. The release after 0.10.17: MIDPLAY decb7bceb + MIDPLAY-B, with the danger watch's reach decided.
@@ -83,3 +85,4 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 2:10 PM: the lead's files carried onto claude/practical-hopper-ddpvwh (963954930), briefs written and pushed (1d182c593), REL-49,
   ENG-MIDPLAY-B and ENG-LOADFAST started; lane look armed for 2:39 PM. 0.10.17 goes WITHOUT MIDPLAY (the lead's call: a finished level
   does not wait behind a 45-stage bot run).
+- 2:13 PM: ENG-W5A started (2:13 PM), step 0 read-only first. Four lanes: REL-49, ENG-MIDPLAY-B, ENG-LOADFAST, ENG-W5A.
