@@ -13,7 +13,9 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const [port, outDir, tag] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const SEAMS = [[14049, 14336], [14689, 14848], [15102, 15360], [16805, 16896], [17125, 17408], [18382, 18432]];
+const SEAMS = [[14049, 14336], [14689, 14848], [15102, 15360], [16805, 16896], [17125, 17408], [18382, 18432]].filter(([, B]) => !process.env.SEAMS || process.env.SEAMS.split(',').includes(String(B)));
+// (NOPLANT=1: the page as it ships, World 2 with no underside frames: the stand-in band)
+const PLANT = process.env.NOPLANT !== '1';
 const browser = await chromium.launch();
 let bad = 0;
 for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 }, dpr: 2 }, { id: 'sideways', viewport: { width: 844, height: 390 }, dpr: 2 }]) {
@@ -37,7 +39,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 }, dpr: 2 
   await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 300000 });
   for (let t = Date.now(); Date.now() - t < 300000 && !(await page.evaluate(() => typeof window.__play === 'function').catch(() => false)); ) await sleep(1000);
   await sleep(2500);
-  await page.evaluate(async () => {
+  if (PLANT) await page.evaluate(async () => {
     const ad = await import('/src/game/groundAtlasData.ts');
     ad.GROUND_FRAMES[2].unders = [0, 1, 2].map((i) => ({ x: 0, y: 2368 + i * 256, w: 1024, h: 256, edge: 0.75 }));
     ad.GROUND_FRAMES[2].underCorner = { x: 1408, y: 2208, w: 384, h: 576, edge: 0.7, cx: 0.83 };
