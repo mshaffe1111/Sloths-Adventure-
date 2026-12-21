@@ -1,0 +1,31 @@
+castBots 1-10, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/40; under the floor 0; time median - s (min -); hits 197 lives 21 (other 218); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: shrine rescued x3  (seeds 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39)
+        rescued at: x 1798 (nothing in the way the bot can see) 120
+kid    easy   PASS 0/40; under the floor 0; time median - s (min -); hits 104 lives 0 (other 104); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: shrine rescued x3  (seeds 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39)
+        rescued at: x 1798 (nothing in the way the bot can see) 120
+adult  normal PASS 0/40; under the floor 0; time median - s (min -); hits 159 lives 5 (other 164); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: shrine rescued x3  (seeds 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39)
+        rescued at: x 1798 (nothing in the way the bot can see) 120
+adult  easy   PASS 0/40; under the floor 0; time median - s (min -); hits 96 lives 0 (other 96); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: shrine rescued x3  (seeds 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39)
+        rescued at: x 1798 (nothing in the way the bot can see) 120
+child  normal PASS 0/40; under the floor 0; time median - s (min -); hits 302 lives 44 (other 346); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 36: shrine rescued x3  (seeds 2,6,8,10,12,16,18,20,22,24,28,30,32,34,36,38,40,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39)
+        fail 4: stranded goal 0/1 rescued x3  (seeds 4,14,26,1)
+        rescued at: x 1798 (nothing in the way the bot can see) 120
+child  easy   PASS 0/40; under the floor 0; time median - s (min -); hits 207 lives 32 (other 239); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 36: shrine rescued x3  (seeds 2,4,6,8,10,12,14,16,18,20,22,24,26,30,32,34,36,38,40,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,35)
+        fail 4: stranded goal 0/1 rescued x3  (seeds 28,33,37,39)
+        rescued at: x 1798 (nothing in the way the bot can see) 116; x 1796 (nothing in the way the bot can see) 2; x 1797 (nothing in the way the bot can see) 2
+middle normal PASS 0/40; under the floor 0; time median - s (min -); hits 200 lives 21 (other 221); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: shrine rescued x3  (seeds 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39)
+        rescued at: x 1798 (nothing in the way the bot can see) 119; x 1797 (nothing in the way the bot can see) 1
+middle easy   PASS 0/40; under the floor 0; time median - s (min -); hits 151 lives 0 (other 151); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: shrine rescued x3  (seeds 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39)
+        rescued at: x 1798 (nothing in the way the bot can see) 120
+expert normal PASS 0/40; under the floor 0; time median - s (min -); hits 163 lives 6 (other 169); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: shrine rescued x3  (seeds 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39)
+        rescued at: x 1798 (nothing in the way the bot can see) 120
+EXIT 0 (34 s, tree 16d9d4f9d, base and head side by side)
