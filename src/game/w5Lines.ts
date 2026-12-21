@@ -111,7 +111,7 @@ const T = W5_TEACH;
 /** the first-time tips (said anywhere in World 5, so no stage) */
 const TEACH_ROWS: DotLineRow[] = [
   ['w5.soft', '', 'guide', 'info', T.soft, T.soft, null, null, 'pokey'],
-  ['w5.sat', '', 'guide', 'help', T.sat, T.sat, null, 'slide', 'pokey'],
+  ['w5.sat', '', 'guide', 'move', T.sat, T.sat, null, 'slide', 'pokey'],
   ['w5.chair', '', 'guide', 'info', T.chair, 'Soft chairs. They keep whoever sits.', null, null, 'soft chair'],
   ['w5.cake', '', 'guide', 'info', T.cake, 'Cakes make you slow!', null, null, 'cake'],
   ['w5.ate', '', 'guide', 'help', T.ate, 'That cake made you slow. Keep sliding.', null, null, 'pokey'],
