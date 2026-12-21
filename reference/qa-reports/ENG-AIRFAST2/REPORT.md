@@ -20,6 +20,8 @@ Code head **d9cf32de4** (later commits are logs and this report). Every bar run 
 own graph and walk. Measure, on base and head alone, the ms of checks 2 and 4-6 (rechecks of the same platforms), then cost one of: bake
 1-1's proven seeds' repaired layout at build (drops checks 1-2 on the phone), or keep a check's link graph across checks where only
 pickups moved (checks 3-6), or ship the checked result of lock-proven layouts (no check on the phone, as 4-9 and 4-5 load today).
+**Also owed on d9cf32de4:** gen2/darkBots.test.ts run to the end (alone, no cap; or its deploy.yml shard), and bar (d): `bash
+tools/bard.sh` (paths inside it point at my scratch worktrees: set wt-base to 6de38171b and wt-h3 to d9cf32de4).
 
 ## What changed (file:line, code head d9cf32de4)
 - src/game/levelCheck.ts:581-632 `AIR_REACH`: was module-level, never cleared, keyed by every stage's arcs: the prior head's lcdump held
