@@ -1,6 +1,6 @@
 # ENG-MIDCAST: castBots for ENG-MIDPLAY's change, from the far end of its list (REPORT)
 
-**STATE (8:00 PM ET, draft): running. Done: 10-10, 10-9. Running: 10-8.**
+**STATE (8:15 PM ET, draft): running. Done: 10-10 10-9 10-8 10-7 10-6 10-5. Running: 10-4. No stop: every worse tier so far is the danger watch alone.**
 
 **NEXT STEP:** keep the queue going (`/home/user/runs/queue.txt`, runner `run.sh`, analyzer `watch.sh`); stop where ENG-MIDPLAY's list meets mine.
 
@@ -23,6 +23,10 @@ Base tree 2b2428a60, head tree decb7bceb (t-eng-midplay). Branch t-eng-midcast f
 |---|---|---|---|
 | 10-10 | IDENTICAL | every bot, setting, seed | - |
 | 10-9 | moved; WORSE kid normal, adult normal, adult easy (hits only) | kid N hits 833->838 (seeds 21,30); adult N hits 546->553 (seed 28); adult E hits 326->327 (seed 28); child N hits 1840->1812, lives 369->365; child E hits 618->613, lives 72->71; expert N hits 559->556, lives 84->83. Passes and medians unchanged (kid 0/40, adult 1/40 both trees) | danger watch ALONE returns all 4 worse runs to base (heart-fall, kick, tip band, dotBehind: 0 of 4). ACCEPTED (lead 7:52 PM) |
+| 10-8 | IDENTICAL | every bot, setting, seed | - |
+| 10-7 | moved; WORSE kid normal (hits 791->797, lives 122->123, seed 2), adult normal (hits 477->480, seed 12; lives 79->78) | child N hits 1591->1583, lives 354->346 (seed 30); middle N hits 596->592, lives 154->140 (seeds 12,21). Passes unchanged (0/40 every tier, both trees) | danger watch ALONE returns both worse runs to base (others 0 of 2). ACCEPTED |
+| 10-6 | IDENTICAL | every bot, setting, seed | - |
+| 10-5 | IDENTICAL | every bot, setting, seed | - |
 
 ## Stages not run
 (filled at the end)

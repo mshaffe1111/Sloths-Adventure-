@@ -1,0 +1,22 @@
+castBots 10-9, seeds 21,28,30; the floor 120 s (STAGE-RULES.md:77)
+adult  normal PASS 0/3; under the floor 0; time median - s (min -); hits 30 lives 9 (foe:jaguar 4, foe:eagle 2, other 2, foe:snake 6, foe:harpy 5, foe:ocelot 1, water 9, foe:boa 7, foe:caiman 3); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 17/27 rescued x2  (seeds 21)
+        fail 1: sealed door goal 4/23 rescued x2  (seeds 28)
+        fail 1: sealed door goal 20/28  (seeds 30)
+        rescued at: x 5231 (the way on is 94 px up) 1; x 13111 (the same death 3 times) 1; x 2853 (the way on is 101 px up) 1; x 6444 (the same death 3 times) 1
+adult  easy   PASS 0/3; under the floor 0; time median - s (min -); hits 18 lives 3 (foe:jaguar 2, other 3, foe:snake 4, foe:harpy 2, foe:eagle 1, water 3, foe:caiman 2, foe:ocelot 2, foe:boa 2); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 8/13 rescued x1  (seeds 21)
+        fail 1: sealed door goal 2/11 rescued x2  (seeds 28)
+        fail 1: sealed door goal 11/13  (seeds 30)
+        rescued at: x 5239 (the way on is 94 px up) 1; x 2855 (the way on is 101 px up) 1; x 6444 (the same death 3 times) 1
+kid    normal PASS 0/3; under the floor 0; time median - s (min -); hits 49 lives 7 (foe:jaguar 2, foe:boa 11, foe:eagle 4, other 3, foe:snake 14, foe:ocelot 5, water 6, foe:harpy 5, foe:tayra 3, foe:caiman 3); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 8/27 rescued x1  (seeds 21)
+        fail 1: sealed door goal 9/23 rescued x2  (seeds 28)
+        fail 1: sealed door goal 13/28  (seeds 30)
+        rescued at: x 5213 (the way on is 94 px up) 1; x 2849 (the way on is 101 px up) 1; x 5339 (set down here 3 times) 1
+kid    easy   PASS 0/3; under the floor 0; time median - s (min -); hits 33 lives 3 (foe:jaguar 2, foe:boa 3, foe:snake 7, foe:tayra 6, foe:eagle 3, other 3, foe:ocelot 4, water 3, foe:harpy 2, foe:caiman 3); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 6/13 rescued x1  (seeds 21)
+        fail 1: sealed door goal 3/11 rescued x2  (seeds 28)
+        fail 1: sealed door goal 11/13  (seeds 30)
+        rescued at: x 5214 (the way on is 94 px up) 1; x 2849 (the way on is 101 px up) 1; x 5339 (set down here 3 times) 1
+EXIT 0 (tree decb7bceb with danger switched back)

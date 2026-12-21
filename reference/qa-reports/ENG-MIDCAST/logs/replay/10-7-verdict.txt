@@ -1,0 +1,18 @@
+10-7-head-adult_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  adult normal 12    head  replay: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0 | base: sealed door pass false 139.7s got 19/23 hits 6 lives 3 resc 0 | head: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0
+  kid normal 2       head  replay: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0 | base: sealed door pass false 142.4s got 10/25 hits 20 lives 2 resc 1 | head: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0
+10-7-heartfall-adult_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  adult normal 12    head  replay: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0 | base: sealed door pass false 139.7s got 19/23 hits 6 lives 3 resc 0 | head: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0
+  kid normal 2       head  replay: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0 | base: sealed door pass false 142.4s got 10/25 hits 20 lives 2 resc 1 | head: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0
+10-7-kick-adult_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  adult normal 12    head  replay: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0 | base: sealed door pass false 139.7s got 19/23 hits 6 lives 3 resc 0 | head: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0
+  kid normal 2       head  replay: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0 | base: sealed door pass false 142.4s got 10/25 hits 20 lives 2 resc 1 | head: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0
+10-7-tipband-adult_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  adult normal 12    head  replay: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0 | base: sealed door pass false 139.7s got 19/23 hits 6 lives 3 resc 0 | head: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0
+  kid normal 2       head  replay: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0 | base: sealed door pass false 142.4s got 10/25 hits 20 lives 2 resc 1 | head: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0
+10-7-danger-adult_kid.jsonl: of the moved runs, back to base 2, as head 0, neither 0
+  adult normal 12    BASE  replay: sealed door pass false 139.7s got 19/23 hits 6 lives 3 resc 0 | base: sealed door pass false 139.7s got 19/23 hits 6 lives 3 resc 0 | head: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0
+  kid normal 2       BASE  replay: sealed door pass false 142.4s got 10/25 hits 20 lives 2 resc 1 | base: sealed door pass false 142.4s got 10/25 hits 20 lives 2 resc 1 | head: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0
+10-7-behind-adult_kid.jsonl: of the moved runs, back to base 0, as head 2, neither 0
+  adult normal 12    head  replay: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0 | base: sealed door pass false 139.7s got 19/23 hits 6 lives 3 resc 0 | head: sealed door pass false 126s got 16/23 hits 9 lives 2 resc 0
+  kid normal 2       head  replay: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0 | base: sealed door pass false 142.4s got 10/25 hits 20 lives 2 resc 1 | head: sealed door pass false 137.9s got 13/25 hits 26 lives 3 resc 0
