@@ -1,0 +1,26 @@
+// scratch probe (not committed): every petal gap over 2,080 px on 4-7, every layout roll, both settings, through the test's own petalGaps
+const root = process.argv[2];
+(globalThis as any).location ??= { search: '' };
+const { generateAllLevels } = await import(root + '/src/game/worldsData.ts');
+const { generateStage, setLayoutVariant } = await import(root + '/src/game/stageGenerator.ts');
+const { withGoals } = await import(root + '/src/game/goals.ts');
+const { easyStage } = await import(root + '/src/game/easyMode.ts');
+const { isPetal, petalGaps } = await import(root + '/src/game/petals.ts');
+const l = generateAllLevels().find((q: any) => q.id === '4-7');
+let worst = 0;
+const sigs = new Set<string>();
+for (const v of [null, 1, 2, 3, 7, 12345, 999999]) for (const d of ['normal', 'easy'] as const) {
+  setLayoutVariant(v);
+  let st: any;
+  try { st = withGoals(generateStage({ ...l, unlocked: true }, d)); } finally { setLayoutVariant(null); }
+  if (d === 'easy') st = easyStage(st);
+  const ps = st.collectibles.filter((c: any) => isPetal(c, st));
+  const all = petalGaps(st, ps, 0);
+  const over = all.filter(([a, b]: number[]) => b - a > 2080).sort((p: number[], q: number[]) => p[0] - q[0]);
+  const near = all.filter(([a, b]: number[]) => b - a > 1930 && b - a <= 2080).sort((p: number[], q: number[]) => p[0] - q[0]);
+  worst = Math.max(worst, ...all.map(([a, b]: number[]) => b - a));
+  const sig = JSON.stringify(ps.map((c: any) => [Math.round(c.x), Math.round(c.y)]));
+  sigs.add(sig);
+  console.log(`roll ${v} ${d}: ${ps.length} petals, exit ${st.exitTotemX}; over 2080: ${over.map(([a, b]: number[]) => `${Math.round(b - a)} px from ${Math.round(a)} to ${Math.round(b)}`).join('; ') || 'none'}; 1930-2080: ${near.map(([a, b]: number[]) => `${Math.round(b - a)} from ${Math.round(a)}`).join('; ') || 'none'}`);
+}
+console.log(`distinct petal layouts across rolls+settings: ${sigs.size}; longest gap anywhere: ${Math.round(worst)}`);
