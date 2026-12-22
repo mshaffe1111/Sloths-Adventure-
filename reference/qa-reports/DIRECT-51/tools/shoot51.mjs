@@ -38,7 +38,9 @@ const SCENES = {
     const go = async (name, x, fy, walk = 300, wait = 0) => { await h.stand(x, fy, 500); if (walk) await h.key('ArrowRight', walk); if (wait) await h.step(wait); await h.shot(name); };
     const only = process.env.ONLY?.split(',');
     const shots = [
-      ['02-tree', async (n) => go(n, beat('2').carvings[0].x - 260, y('2'), 500, 900)],
+      ['01-landed', async (n) => go(n, 420, y('1 '), 0, 300)],
+      ['02-tree', async (n) => go(n, beat('2').carvings[0].x - 420, y('1 '), 300, 700)],
+      ['02-tree-beside', async (n) => go(n, beat('2').carvings[0].x - 170, y('2'), 0, 700)],
       ['02b-orchids', async (n) => go(n, beat('2').shyOrchids[0].x - 330, y('2'), 900, 300)],
       ['03a-hops', async (n) => go(n, beat('3a').props[0].x - 200, y('3a'), 200)],
       ['03b-step', async (n) => go(n, beat('3b the first').props[0].x - 220, y('3b the first'), 200)],
