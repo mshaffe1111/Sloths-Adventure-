@@ -2574,9 +2574,9 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
         if (cy >= cy0 && cy <= cy1 && cx >= cx0 && cx <= cx1) continue;
         const k = cx + ',' + cy;
         if (c.tiles.has(k) && (!held || !c.tiles.get(k) || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === scale && c.dv.get(k) === dvNow))) continue;
-        // (a side the view is leaving is far off: its squares wait for those he is coming to, whatever the distance)
-        const side = (gap: number, d: number) => (gap > 0 && d < 0 ? gap + 2 * CHUNK : gap);
-        todo.push({ cx, cy, gap: Math.max(0, side(cx * CHUNK - view.x1, dr), side(view.x0 - (cx + 1) * CHUNK, dl), side(cy * CHUNK - view.y1, dd), side(view.y0 - (cy + 1) * CHUNK, du)) });
+        // (a side the view is not moving toward is far off: its squares wait for those he is coming to, whatever the distance)
+        const side = (out: boolean, gap: number, d: number) => (!out ? 0 : d > 0 ? gap : gap + 2 * CHUNK);
+        todo.push({ cx, cy, gap: Math.max(side(cx > cx1, cx * CHUNK - view.x1, dr), side(cx < cx0, view.x0 - (cx + 1) * CHUNK, dl), side(cy > cy1, cy * CHUNK - view.y1, dd), side(cy < cy0, view.y0 - (cy + 1) * CHUNK, du)) });
       }
     todo.sort((a, b) => a.gap - b.gap);
     if (pace.settled || !held) left = ringQuota(todo.map((q) => q.gap), pace.fast, left);
