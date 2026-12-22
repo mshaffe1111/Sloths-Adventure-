@@ -40,7 +40,7 @@ export function bareSky(id: string, lay: DirectLayout, s: Setting): { looked: nu
       const x0 = Math.max(0, Math.min(lay.width - vw, x - vw * FRAME.across)), y0 = Math.max(0, Math.min(lay.height - vh, y - vh * feet));
       const v = { x0, x1: x0 + vw, y0, y1: y0 + vh };
       looked++;
-      const seen = farShown(row, v).some((f) => Math.min(f.x + f.w / 2, v.x1) - Math.max(f.x - f.w / 2, v.x0) >= SEEN && Math.min(f.y0 + f.t.h, v.y1) - Math.max(f.y0, v.y0) >= SEEN);
+      const seen = farShown(row, v).some((f) => Math.min(f.x + f.w / 2, v.x1) - Math.max(f.x - f.w / 2, v.x0) >= SEEN && Math.min(f.y0 + f.h, v.y1) - Math.max(f.y0, v.y0) >= SEEN);
       if (seen || row.drops.some((d) => d.x1 + CLEAR > v.x0 && d.x0 - CLEAR < v.x1)) end();
       else { from ??= x; to = x; }
     }

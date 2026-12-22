@@ -133,6 +133,9 @@ export const FAR = {
   sink: 14, span: 360, ease: 0.5,
   /** it stands while no one real drop takes more than this share of its width (footGone) */
   stands: 0.62,
+  /** the far table's edge down the view (a share of its height), how far the things sit in over it, a small thing's place every so far, and the room
+   *  the row's own take (px on the screen) */
+  line: 0.43, sit: 9, apart: 168, room: 150,
 } as const;
 export type FarKind = 'fork' | 'spoon' | 'teapot' | 'cup' | 'cakes';
 
