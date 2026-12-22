@@ -88,6 +88,33 @@ shade of a gap's sides in three flat bands; it now comes in and goes out softly 
 STILLS (before on top): stills/w5-5-1-narrow-banks-sideways-before-top-after-bottom.jpg, w5-5-1-narrow-banks-upright-before-top-after-bottom.jpg.
 Rough, plainly: on an 80 wide bank the two ends are mirror images that meet in the middle.
 
+## 5. A step set into a floor (5-4 x 2200; for release A)
+**f891ff414b6eca1272d26c31cc95332a7a36dbf1**, on line A 36459bf2. A bank's rock stops at the lower bank whose END meets it. 5-4's pit floor is
+laid right through under the low step, so none ends there and the rock ran on down as a grey strip. floorThrough (protoArt.ts) finds it.
+Scan of 5-1 to 5-4, every bank end, 16 layouts, both settings: 5-4 alone, one bank in Normal, four in Easy. 49 test files green; drawcheck
+5-4 PASS; lock 5-1 to 5-4 against 36459bf2: 128 builds, 0 differ. STILLS: stills/w5-5-4-step-in-a-floor-*.jpg, w5-5-4-easy-step-in-a-floor-*.jpg.
+
+## 6. Narrow banks are pillars (the lead's order of 2:18 PM; for release A)
+**44142d2c4f2b9298fac5a31ffd8c71ffc6a2ebcb** (a5e7decd, the pillars; 44142d2c, the gap mist beside one), on f891ff41.
+**Cause.** Each end's painted rock face curves back in by some 40 on its way down and the soil carries on from there: on a bank 124 wide the
+two came within 18. The square block was where the painted rock stops. **Cure.** Under 240 wide and open both sides, the faces are held near
+the ends (pillarHold, heldBack): each row of the piece is slid out, never stretched, by the rock's true edge (HELD_EDGE); the rock goes out
+into the soil slowly. The floor's grass strip no longer runs out past a narrow step (5-1 x 13280, 5-8 x 1690). ENG-LIGHT's gap mist
+stays behind a narrow bank with lower ground past it.
+
+| bar | a5e7decd | 44142d2c |
+|---|---|---|
+| test files | 50 green | the 4 that name what it changes, green |
+| drawcheck, alone | 5-1, 5-4 PASS | 5-1 PASS |
+| lock 5-1 to 5-4, 16 layouts, both settings | 128 builds, 0 differ | not rerun |
+Narrow banks open both sides on the real layouts, Normal: 5-1 20, 5-2 10, 5-3 0, 5-4 10, 5-5 1, 5-6 7, 5-7 0, 5-8 11, 5-9 7.
+STILLS: stills/w5-narrow-pillars-*.jpg, w5-5-1-x13160-pillars-and-mist-after.jpg. Rough: up close a pillar is two mirror images.
+A hung narrow bank's foot (5-9 x 1720) had two horns; round now, on the branch for J6.1 (2f246664).
+
+## 7. Still open: the ground's pacing and 5-7's arch top (J6.1)
+On the branch, NOT final. The arch's top is stills/w5-5-7-arch-mossy-top.jpg. Found with the pacing, older than it: while the zoom eased
+nothing was painted ahead of the view, so a roll in 4-3 and 6-1 upright drew every new column live.
+
 ## Owed
 - Worlds 6 to 10: each shows its own painted cracked piece from the start when it is rebuilt (add it to SHOWS_BREAK).
 - A row for dry-bough.webp in the master catalog (reference/art/CATALOG-MASTER.csv).
@@ -100,5 +127,8 @@ Rough, plainly: on an 80 wide bank the two ends are mirror images that meet in t
 - 8-1's bank end has a lighter blue panel with a straight right side, the same before and after.
 
 ## Learned
+- A scan by a level's number reads the old generated stage until its laid level is joined: 5-6 to 5-9 counted wrong once; lay the level itself.
+- Taking away one fault can uncover another it hid (the mist's edge behind the frayed rock): look at the place again after the cure.
+- Commit only what has just run green: a new test went into a commit red, caught and put right before it was pushed.
 - Run the shipped stages, not only the toy: the toy said 0 while 3-1 and 4-2 had my earth hanging in the air.
 - Run the gate that guards the thing you change (endcheck) before the stills: it caught a fault my own new check could not.
