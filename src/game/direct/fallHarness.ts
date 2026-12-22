@@ -27,7 +27,9 @@ export function fallToyLayout(_setting: Setting): DirectLayout {
   return {
     width: T.width, height: T.height, spawn: { x: T.spawn, floor: y }, exit: { x: T.exit, floor: y },
     beats: [
-      { name: 'A a drop', x0: 0, x1: G.one[1], floors: [floor(0, G.one[0])] },
+      // (the toy teaches the double itself: its bots know only what this world's earlier levels said (firsttimer.ts taughtBefore), and one of
+      //  those stopped saying it when it was made by hand: the Easy kid then took a wide drop with one jump)
+      { name: 'A a drop', x0: 0, x1: G.one[1], floors: [floor(0, G.one[0])], says: [{ x: 300, text: 'Flick up again in the air to jump twice', teach: true }] },
       {
         name: 'B a crumbling run', x0: G.one[1], x1: G.crumble[1],
         floors: [floor(G.one[1], G.crumble[0]), ...T.shelves.map(([x0, x1]) => ({ x0, x1, y, thin: 24, crumble: true as const }))],

@@ -1,0 +1,12 @@
+world 1: 0 pixels of open air made solid, 0 of them near black; baked in 48 ms
+world 2: 0 pixels of open air made solid, 0 of them near black; baked in 13 ms
+world 3: 0 pixels of open air made solid, 0 of them near black; baked in 14 ms
+world 4: 0 pixels of open air made solid, 0 of them near black; baked in 11 ms
+world 5: 0 pixels of open air made solid, 0 of them near black; baked in 13 ms
+world 6: 0 pixels of open air made solid, 0 of them near black; baked in 10 ms
+world 7: 0 pixels of open air made solid, 0 of them near black; baked in 8 ms
+world 8: 0 pixels of open air made solid, 0 of them near black; baked in 13 ms
+world 9: 0 pixels of open air made solid, 0 of them near black; baked in 26 ms
+world 10: 0 pixels of open air made solid, 0 of them near black; baked in 11 ms
+endslab: 10 worlds, bad 0
+EXIT 0

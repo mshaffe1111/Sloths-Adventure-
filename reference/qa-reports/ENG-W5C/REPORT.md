@@ -93,7 +93,7 @@ hard/ (`carry`, `lip`, and 5-2's tables with the darker edge), tree/ (5-7, six p
   freezes are leans of one picture until then. Pokey's own sleepy sit frame is still W5A's owed one (his painted crouch stands in, by the lead's ruling).
 - **5-7's leaf crowns** are plain ovals beside painted bark: one try with our own canopy edges was not clearly better (the lead's rule: owed painting).
 - **Words:** none. A cushion bounce has no line of its own, by the lead's ruling (5-1's bloom taught it).
-- **The join:** the gen2 bot files not run here, listed in logs/gen2-bots-not-run.txt.
+- **The join:** the gen2 bot files listed in logs/gen2-bots-not-run.txt were not run on this lane; they are in the whole suite REL-50 runs on line A.
 
 ## Found, not mine
 - `padRide.test.ts` 27 was red on this lane's base 8b4c8a2d0 as well as on a3fe44a68; green on main db5991b36 and on the joined lines.
