@@ -9,7 +9,8 @@ import { BossPlay } from './bossPlay.ts';
 import { drawLairBack, drawLairFront, drawLairObjects, drawLairWorld, lairOwnsScene } from './lairArt.ts';
 import { drawEntrance, entranceBeat } from './bossEntrance.ts';
 import { drawCrown, drawFrond, fillAlong, fillAt, tone } from './artKit.ts';
-import { breath, fillTurn, fillTurnBox, glowLine, unitLine, vignette } from './lairKit.ts';
+import { breath, fillTurn, fillTurnBox, glowLine, glowOf, unitLine, vignette } from './lairKit.ts';
+import { drawBackCue, drawSkyPillar, setSovereignPillars } from './sovereignArt.ts';
 import { renderWorldObjects } from './terrain.ts';
 import { drawBossFighter, drawHazards } from './bossArt.ts';
 
@@ -116,7 +117,7 @@ function lairFrame(ctx: CanvasRenderingContext2D, sim: BossPlay, at: number, zoo
   drawLairFront(ctx, lair, v, time);
   ctx.restore();
 }
-const LAIRS = ['5-10', '6-10', '9-10', '10-10'];
+const LAIRS = ['1-10', '2-10', '3-10', '4-10', '5-10', '6-10', '7-10', '8-10', '9-10', '10-10'];
 
 for (const id of LAIRS) {
   test(`${id}: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, however it zooms, in either look`, () => withPage(() => {
@@ -335,6 +336,58 @@ test('a line glow is made once, stamped in three parts end to end, and made agai
   draw();
   assert.equal(made.length, 4, 'a context the phone took back');
   assert.equal(r.n.shadows || 0, 0);
+}));
+
+test('a glow round a painted thing is made once, let go oldest first, and made again when its thing, its colour, its px or its context changes', () => withPage((made) => {
+  const r = recorder();
+  const box = { x: -10, y: -10, w: 60, h: 40 };
+  let painted = 0;
+  const paint = (c: CanvasRenderingContext2D) => { painted++; c.fillRect(0, 0, 40, 20); };
+  const draw = (key: string, color = '#abcdef', scale = 2) => {
+    r.ctx.save();
+    r.ctx.scale(scale, scale);
+    glowOf(r.ctx, key, box, color, 12, paint, 4);
+    r.ctx.restore();
+  };
+  for (let i = 0; i < 20; i++) draw('test a');
+  assert.deepEqual([made.length, painted], [1, 1]);
+  // it lies where its thing does: the picture's middle is the box's
+  const [x, y, w, h] = r.paints[0].args.slice(-4);
+  assert.ok(Math.abs(x + w / 2 - 20) < 1 && Math.abs(y + h / 2 - 10) < 1, `${x} ${y} ${w} ${h}`);
+  draw('test b');
+  draw('test a', '#000001');
+  draw('test a', '#abcdef', 4);
+  assert.equal(made.length, 4, 'another thing, another colour, more px: one each');
+  draw('test a');
+  assert.equal(made.length, 4, 'and the first is still kept');
+  made[0].lost = true;
+  draw('test a');
+  assert.equal(made.length, 5, 'a context the phone took back');
+  draw('test c');
+  draw('test d');
+  assert.ok(made.filter((c) => c.width === 0).length >= 1, 'past what it keeps, the oldest gives its memory back');
+  assert.equal(r.n.shadows || 0, 0, 'never a shadowBlur on the screen');
+}));
+
+test('4-10: an aimed rock and the cue over her back set no shadowBlur on the screen, and pulse by the draw\'s alpha', () => withPage((made) => {
+  const sim = new BossPlay('4-10');
+  const r = recorder();
+  const rock = sim.e.platforms.find((p: { pillar?: number }) => p.pillar !== undefined);
+  assert.ok(rock, 'a rock');
+  const live = sim.e.skyPillars;
+  live[rock.pillar].aimed = true;
+  setSovereignPillars(live);
+  const b = { ...sim.boss, ai: { ...sim.boss.ai!, state: 'stun', t: 1, hold: 3, air: 0 } } as never;
+  const alphas = new Set<number>();
+  for (let f = 0; f < 40; f++) {
+    r.paints.length = 0;
+    drawSkyPillar(r.ctx, rock, 50 + f / 30, 0);
+    drawBackCue(r.ctx, b, sim.def.stompSpot!, sim.arena.floor, 50 + f / 30);
+    for (const p of r.paints) if (p.op === 'drawImage') alphas.add(p.alpha);
+  }
+  assert.equal(r.n.shadows || 0, 0);
+  assert.ok(alphas.size > 10, `${alphas.size} strengths of glow`);
+  assert.ok(made.length >= 3 && made.length <= 4, `${made.length} pictures: the rock's, the ring's and the chevron's`);
 }));
 
 test('an entrance: no shadowBlur on the game\'s canvas, its eyes made once a step, its name\'s glow once a line; a new name lets the last one\'s go', () => withPage((made) => {
