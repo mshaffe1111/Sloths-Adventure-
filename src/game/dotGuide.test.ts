@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FADE_K, GUIDE, GuideQueue, classifyLine, readMs, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
+import { FADE_K, GUIDE, GuideQueue, TIPS_GAP_MS, classifyLine, readMs, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { W5_TEACH } from './w5Kit.ts';
 import { StruggleWatch, STRUGGLE, STRUGGLE_LINES, MoveWatch, inDanger } from './dotGuideWatch.ts';
 import { helpAllows } from './dotGuideHelp.ts';
 import { emptyGuideView } from './dotGuideView.ts';
@@ -821,4 +823,30 @@ test('a lesson about a thing in one place: still waiting once he is past it, or 
   assert.ok(late.said === 1 && late.x! > 1200, `planted, no place: said ${late.x} px on, past the web`);
   assert.deepEqual(run({ busy: 6, place: true }), { said: 0, x: undefined, dropped: ['tip:pads'] }, 'dropped unsaid, and handed back as untaught');
   assert.deepEqual(run({ busy: 6, place: true, turn: true }).said, 0, 'he turned back: it was on the screen and is no more');
+});
+
+// ── DIRECT-51, 12-22: 5-1's trolley was never taught, 1 play in 4 ──
+test('a tip about a thing: two lines just said do not hold it back till it is old news, a third holds the next; and a hop over a gap is not its answer', () => {
+  const thing = (id: string): GuideLine => ({ key: `engine:${id}`, text: 'How polite. Flick up and hop over it.', kind: 'teach', who: 'Dot', source: 'engine', thing: true, mech: id, skill: id });
+  /** on Tips, `n` cards read 4 s apart, then the tip 10 s after the first; `hop`: he jumps on the frame it is sent and twice more: when it came up (s), null never */
+  const when = (n: number, tip: GuideLine, hop: boolean) => {
+    const q = new GuideQueue(true, TIPS_GAP_MS);
+    let jumps = 0, up: number | null = null;
+    for (let t = 0; t < 40000; t += 100) {
+      if (t % 4000 === 0 && t / 4000 < n) q.push({ key: `one${t}`, text: `Line ${t}`, kind: 'info', who: 'Dot', source: 'engine', laid: true, capMs: 2000 }, t);
+      if (t === 14000) { q.push(tip, t); if (hop) jumps++; }
+      if (hop && (t === 14100 || t === 15000)) jumps++;
+      if (q.tick(t, env({ jump: jumps }))?.line.key === tip.key && up === null) up = t / 1000;
+    }
+    return up;
+  };
+  for (const hop of [false, true]) {
+    assert.ok((when(2, thing('trolley'), hop) ?? 99) < 15, `after two lines, ${hop ? 'hopping a gap as it comes' : 'walking'}`);
+    assert.equal(when(3, thing('trolley'), hop), null, 'three lines in 30 s are enough');
+  }
+  const { thing: _t, ...plain } = thing('trolley');
+  assert.equal(when(2, plain, false), null, 'planted, no thing: never said');
+  // (its line asks for no move of the queue, though its words name one: so no jump can answer it)
+  const l = engineGuideLine(W5_TEACH.trolley, '5-1', { dot: true })!;
+  assert.deepEqual([l.key, l.thing, l.move], ['engine:w5.trolley', true, undefined]);
 });
