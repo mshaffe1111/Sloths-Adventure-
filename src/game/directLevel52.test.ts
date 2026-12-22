@@ -445,7 +445,7 @@ test('two jumps: the first gap that wants them, said on the way to it as the mov
     const g = MARKS_52[s].two, say = all(s, 'says').find((q) => q.text === WORDS.two)!;
     // (as he lands on the tabletop he leaves by: the lead's word)
     const top = all(s, 'dining').find((d) => d.kind === 'table' && d.x1 === g.x0) as { x0: number };
-    assert.ok(say.teach && say.x === top.x0, `${s}: said at ${say.x}, the tabletop from ${top.x0}`);
+    assert.ok(say.teach && say.x === top.x0 && say.passX! > g.x1 && say.passX! < g.x1 + 40, `${s}: said at ${say.x}, gone past ${say.passX}; the tabletop from ${top.x0}, the far side ${g.x1}`);
     for (const two of [false, true]) {
       const sim = play();
       sim.stand(g.x0 - 150, g.y);

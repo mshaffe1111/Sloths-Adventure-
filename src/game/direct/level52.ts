@@ -207,7 +207,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     m.two = { x0: at(880), x1: far, y: y - DINING.tops[0], bed: 530 };
     return {
       floors: [ground(at(0), at(880), y), ground(at(880), far, m.two.bed), easy ? ground(far, at(1540), y) : ground(far, end, y), ...hard(ground(end + 95, at(1540), y)), ground(at(1540), at(1630), 360)],
-      softBeds: [{ kind: 'mossBed', x: at(995), floor: m.two.bed, take: 'A' }], says: [{ x: at(690), text: LINES_52.two, teach: true }],
+      softBeds: [{ kind: 'mossBed', x: at(995), floor: m.two.bed, take: 'A' }], says: [{ x: at(690), text: LINES_52.two, teach: true, passX: far + 16 }],
       dining: [table(at(140), 250, y, 1), ...chain],
       petals: [petal(at(265), y - 56), ...overBacks(at(500), y, 1, 2), petal(at(935), y - 56, 120), petal(at(1020), y - 56, 150), ...overBacks(at(1195), y, 2, 3, 1)],
     };
@@ -236,7 +236,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
 
   // 5d RED LIGHT, GREEN LIGHT, for real: chairs on the boughs, the drop at each end
   beat('5d chairs on the boughs', 1450, (at) => ({
-    floors: [...pit(at(0), at(90), 615), over(at(90), at(685), 615), ...pit(at(685), at(800), 600), over(at(800), at(1390), 600), ground(at(1390), at(1450), 600)],
+    floors: [...pit(at(0), at(75), 615), over(at(75), at(685), 615), ...pit(at(685), at(800), 600), over(at(800), at(1390), 600), ground(at(1390), at(1450), 600)],
     chairs: [{ x0: at(220), x1: at(570), floor: 615, at: [at(370)], lane: 'right', id: 'bough' }, { x0: at(910), x1: at(1330), floor: 600, at: [at(1020), ...hard(at(1220))], lane: 'left', carry: true, id: 'boughs' }],
     petals: [petal(at(45), 615, 110), petal(at(370), 615, 150), petal(at(740), 610, 115), petal(at(1020), 600, 150), petal(at(1220), 600, 150)],
   }));
@@ -304,13 +304,13 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   // comes to the edge the moment he looks back for the first
   beat('8c bring another, quickly', 1770, (at) => {
     const y = 890, up = easy ? 160 : 210, top = y - up, face = at(1340);
-    const L = ladder(face, y, up, at(934), at(1110), 'quick', { lane: 'left' });
+    const L = ladder(face, y, up, at(1000), at(1130), 'quick', { lane: 'left' });
     m.lamps = at(200);
     const crumb = (x0: number, x1: number): Floor => ({ ...bough(x0, x1, y), crumble: true });
     return {
       floors: [ground(at(0), at(110), 830), ground(at(110), easy ? face : at(330), y), ...hard(bough(at(388), at(548), y), crumb(at(606), at(766)), bough(at(812), face, y)), ground(face, at(1770), top)],
       flags: [f(at(200), y), f(at(1715), top)], lights: [lamp(at(285), y), lamp(at(880), y), lamp(at(1748), top)], chairs: [L.row, { x0: face, x1: at(1600), floor: top, at: [face + CHAIRS.w / 2 + 60], lane: 'left', lip: true, say: LINES_52.lip, id: 'lip' }],
-      petals: [petal(at(55), 830), petal(at(468), y), petal(at(686), y), petal(at(1110), y, 150), ...L.stair.slice(0, 2), petal(at(1655), top)],
+      petals: [petal(at(55), 830), petal(at(468), y), petal(at(686), y), petal(at(1130), y, 150), ...L.stair.slice(0, 2), petal(at(1655), top)],
     };
   });
   // 8d and straight on, out over the drop: a hop onto their boughs, and two of them between him and the way off
