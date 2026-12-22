@@ -94,6 +94,7 @@ export class TouchRig {
     });
     inp.onFocusLost = () => this.g.cancelAll();
     inp.onCleared = () => this.g.restate();
+    inp.onBareTop = (bare) => this.g.bareTop(bare);
     this.nextFrame = clock + FRAME_MS;
     this.nextTick = clock + TICK_MS;
   }

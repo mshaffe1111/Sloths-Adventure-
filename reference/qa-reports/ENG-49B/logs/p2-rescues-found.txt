@@ -1,0 +1,445 @@
+TAP version 13
+# \# normal: 4 edges, 8 flights, every one caught
+# \# easy: 4 edges, 8 flights, every one caught
+# \# a full-speed run-off off ring 2 lands 140 px out (the toy's catch reaches 175)
+# \# planted normal: 4 faults, e.g. "the right end at x 4621 (ring 2, y 660), a drop: landed at y 1200, past the ring below (y 930)"
+# \# planted easy: 4 faults, e.g. "the right end at x 4621 (ring 2, y 660), a drop: landed at y 1200, past the ring below (y 930)"
+# \# kid normal: exit at 12.7 s, 2 falls off a ring, each onto the ring below
+# \# kid easy: exit at 12.7 s, 2 falls off a ring, each onto the ring below
+# \# adult normal: exit at 11.6 s, 2 falls off a ring, each onto the ring below
+# Subtest: normal: on the ring-catch toy every miss, a drop or a full-speed run-off off any ledge edge, lands on the ring below
+ok 1 - normal: on the ring-catch toy every miss, a drop or a full-speed run-off off any ledge edge, lands on the ring below
+  ---
+  duration_ms: 73.42404
+  type: 'test'
+  ...
+# Subtest: easy: on the ring-catch toy every miss, a drop or a full-speed run-off off any ledge edge, lands on the ring below
+ok 2 - easy: on the ring-catch toy every miss, a drop or a full-speed run-off off any ledge edge, lands on the ring below
+  ---
+  duration_ms: 13.869275
+  type: 'test'
+  ...
+# Subtest: both flights off ring 2 land on ring 1, and the run-off comes down inside the catch
+ok 3 - both flights off ring 2 land on ring 1, and the run-off comes down inside the catch
+  ---
+  duration_ms: 5.706996
+  type: 'test'
+  ...
+# Subtest: PLANT: one of ring 1's ledges taken out, the check names the ring 2 edges over it, both settings
+ok 4 - PLANT: one of ring 1's ledges taken out, the check names the ring 2 edges over it, both settings
+  ---
+  duration_ms: 42.418249
+  type: 'test'
+  ...
+# Subtest: the bots: kid normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+ok 5 - the bots: kid normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 1180.987809
+  type: 'test'
+  ...
+# Subtest: the bots: kid easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+ok 6 - the bots: kid easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 423.434308
+  type: 'test'
+  ...
+# Subtest: the bots: adult normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+ok 7 - the bots: adult normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 68.966824
+  type: 'test'
+  ...
+# Subtest: the bots: adult easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+not ok 8 - the bots: adult easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 174.227032
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:90:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    adult easy: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 2.5,
+    +     what: 'a drop of 270 px ahead, the way on is 125 px down',
+    +     x: 6135,
+    +     y: 660
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 6135
+      y: 660
+      t: 2.5
+      dur: 20
+      what: 'a drop of 270 px ahead, the way on is 125 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:108:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: child normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+not ok 9 - the bots: child normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 131.707269
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:90:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    child normal: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 15.4,
+    +     what: 'the way on is 90 px down',
+    +     x: 7155,
+    +     y: 930
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 7155
+      y: 930
+      t: 15.4
+      dur: 20
+      what: 'the way on is 90 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:108:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: child easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+not ok 10 - the bots: child easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 287.19465
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:90:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    child easy: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 4.7,
+    +     what: 'a drop of 270 px ahead, the way on is 125 px down',
+    +     x: 6144,
+    +     y: 660
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 35.9,
+    +     what: 'the way on is 90 px down',
+    +     x: 7148,
+    +     y: 930
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 6144
+      y: 660
+      t: 4.7
+      dur: 20
+      what: 'a drop of 270 px ahead, the way on is 125 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+    1:
+      x: 7148
+      y: 930
+      t: 35.9
+      dur: 20
+      what: 'the way on is 90 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:108:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: middle normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+not ok 11 - the bots: middle normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 214.035657
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:90:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    middle normal: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 1.6,
+    +     what: 'a drop of 270 px ahead, the way on is 125 px down',
+    +     x: 6139,
+    +     y: 660
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 26.5,
+    +     what: 'the way on is 90 px down',
+    +     x: 7143,
+    +     y: 930
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 6139
+      y: 660
+      t: 1.6
+      dur: 20
+      what: 'a drop of 270 px ahead, the way on is 125 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+    1:
+      x: 7143
+      y: 930
+      t: 26.5
+      dur: 20
+      what: 'the way on is 90 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:108:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: middle easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+not ok 12 - the bots: middle easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 203.016458
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:90:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    middle easy: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 2.7,
+    +     what: 'a drop of 270 px ahead, the way on is 125 px down',
+    +     x: 6132,
+    +     y: 660
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 27.3,
+    +     what: 'the way on is 90 px down',
+    +     x: 7150,
+    +     y: 930
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 6132
+      y: 660
+      t: 2.7
+      dur: 20
+      what: 'a drop of 270 px ahead, the way on is 125 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+    1:
+      x: 7150
+      y: 930
+      t: 27.3
+      dur: 20
+      what: 'the way on is 90 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:108:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: expert normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+not ok 13 - the bots: expert normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 158.000731
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:90:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    expert normal: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 1.4,
+    +     what: 'a drop of 270 px ahead, the way on is 125 px down',
+    +     x: 6135,
+    +     y: 660
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 27.5,
+    +     what: 'the way on is 90 px down',
+    +     x: 7143,
+    +     y: 930
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 6135
+      y: 660
+      t: 1.4
+      dur: 20
+      what: 'a drop of 270 px ahead, the way on is 125 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+    1:
+      x: 7143
+      y: 930
+      t: 27.5
+      dur: 20
+      what: 'the way on is 90 px down'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireCatch.test.ts:108:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 7
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4626.491173
+EXIT 1

@@ -497,6 +497,8 @@ export const contraPizz: NoteVoice = plucked('contraPizz', { gain: 1.1, ring: 0.
 
 export const harp: NoteVoice = plucked('harp', { gain: 0.95, ring: 1.8, damp: 0.5, bright: [3500, 10000] }, harpSynth);
 export const flute: NoteVoice = sustained('flute', { copies: 2, a: 0.07, r: 0.25, gain: 0.85, bright: [2800, 9500] }, fluteSynth);
+/** ONE flute, close and quiet: a line played alone (quietBus.ts). The section's two players beat against each other on a bare held note */
+export const fluteAlone: NoteVoice = sustained('flute', { copies: 1, a: 0.12, r: 0.5, gain: 0.85, bright: [2400, 7000] }, fluteSynth);
 export const oboe: NoteVoice = sustained('oboe', { copies: 2, a: 0.06, r: 0.25, gain: 0.8, bright: [2400, 8000] }, softLead);
 export const clarinet: NoteVoice = sustained('clarinet', { copies: 2, a: 0.06, r: 0.25, gain: 0.85, bright: [2200, 7500] }, softLead);
 export const bassoon: NoteVoice = sustained('bassoon', { copies: 2, a: 0.07, r: 0.28, gain: 0.9, bright: [1800, 6000] }, bass);

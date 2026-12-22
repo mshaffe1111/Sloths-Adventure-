@@ -1,0 +1,26 @@
+OFF easy liana 400: bark against the foot : lip past the liana's middle
+  -400:1384(grip 380)  -320:1357(grip 380)  -240:1329(grip 380)  -160:1293(grip 380)  -80:1230(grip 380)  0:1164(grip 200)  80:1108(grip 200)  160:943(grip 200)
+PLAIN easy liana 400: one press, nothing held, to a bark 160 under the foot: middle 256, best 491 (50 moments of a swing)
+OFF easy liana 400: bark against the foot : lip past the liana's middle
+  -400:1384(grip 380)  -320:1357(grip 380)  -240:1329(grip 380)  -160:1293(grip 380)  -80:1230(grip 380)  0:1164(grip 200)  80:1108(grip 200)  160:943(grip 200)
+PLAIN normal liana 300: one press, nothing held, to a bark 160 under the foot: middle 202, best 428 (43 moments of a swing)
+OFF normal liana 300: bark against the foot : lip past the liana's middle
+  -400:1327(grip 280)  -320:1299(grip 280)  -240:1264(grip 280)  -160:1225(grip 280)  -80:1137(grip 225)  0:1059(grip 150)  80:885(grip 150)  160:710(grip 150)
+PLAIN normal liana 400: one press, nothing held, to a bark 160 under the foot: middle 205, best 488 (43 moments of a swing)
+OFF normal liana 400: bark against the foot : lip past the liana's middle
+  -400:1384(grip 380)  -320:1356(grip 380)  -240:1329(grip 380)  -160:1292(grip 380)  -80:1240(grip 300)  0:1157(grip 300)  80:1054(grip 200)  160:880(grip 200)
+PLAIN normal liana 560: one press, nothing held, to a bark 160 under the foot: middle 222, best 561 (43 moments of a swing)
+OFF normal liana 560: bark against the foot : lip past the liana's middle
+  -400:1463(grip 540)  -320:1444(grip 540)  -240:1417(grip 540)  -160:1380(grip 540)  -80:1337(grip 420)  0:1292(grip 420)  80:1235(grip 280)  160:1170(grip 280)
+ON easy liana 400: its foot over the bark : the liana's middle past the lip
+  -120:1036  -40:852  40:692  120:512  200:308  280:0  360:0
+ON easy liana 400: its foot over the bark : the liana's middle past the lip
+  -120:1036  -80:956  -40:852  0:780  40:692  80:604  120:512  160:432  180:380  200:308  220:176  240:0  260:0  280:0
+ON easy liana 560: its foot over the bark : the liana's middle past the lip
+  -120:1076  -80:984  -40:880  0:812  40:728  80:636  120:552  160:456  180:404  200:316  220:0  240:0  260:0  280:0
+ON normal liana 400: its foot over the bark : the liana's middle past the lip
+  -120:976  -40:804  40:636  120:452  200:0  280:0  360:0
+ON normal liana 400: its foot over the bark : the liana's middle past the lip
+  -120:976  -80:896  -40:804  0:720  40:636  80:544  120:452  160:356  180:280  200:0  220:0  240:0  260:0  280:0
+ON normal liana 560: its foot over the bark : the liana's middle past the lip
+  -120:1016  -80:924  -40:832  0:748  40:668  80:576  120:492  160:380  180:292  200:0  220:0  240:0  260:0  280:0

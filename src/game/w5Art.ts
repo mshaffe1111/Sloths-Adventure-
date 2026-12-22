@@ -13,6 +13,7 @@
 import { drawFx, fxFrame } from './bossFx.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
+import { W5B_FRAMES } from './w5Props2Data.ts';
 
 export type W5Piece = keyof typeof W5_FRAMES;
 
@@ -332,3 +333,59 @@ function arenaSky(take: W5ArenaTake, a = 1): string {
   const c = W5_ARENA_FIT[take].sky;
   return `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 }
+
+// ───────────────────────────── the second sheet (ART-W5PROPS 12-21: the trolley, the soft beds, the hop props, the bare stumps) ─────────
+
+export type W5BPiece = keyof typeof W5B_FRAMES;
+/** the second sheet's address (src/assets/props/w5-props2.webp, 3x game px) */
+export const W5B_PROPS_URL = new URL('../assets/props/w5-props2.webp', import.meta.url).href;
+let imgB: HTMLImageElement | null = null;
+let readyB = false;
+function loadB() {
+  if (imgB || typeof Image === 'undefined') return;
+  const im = new Image();
+  imgB = im;
+  trackAtlas(im, W5B_PROPS_URL, () => { readyB = true; }, () => { imgB = null; }, () => { imgB = null; readyB = false; });
+}
+/** whether the second sheet has loaded (starts the load) */
+export function w5bArtReady(): boolean {
+  loadB();
+  return readyB && !!imgB;
+}
+/**
+ * draw a piece of the second sheet at its own painted size (drawW x drawH game px; the art sets the sizes): the middle of its base at
+ * (x, bottom), mirrored when `flip`. False until the sheet has loaded.
+ */
+export function drawW5b(ctx: CanvasRenderingContext2D, n: W5BPiece, x: number, bottom: number, opts: { flip?: boolean; rot?: number; alpha?: number } = {}): boolean {
+  if (!w5bArtReady()) return false;
+  const f = W5B_FRAMES[n];
+  ctx.save();
+  ctx.translate(x, bottom);
+  if (opts.rot) ctx.rotate(opts.rot);
+  if (opts.flip) ctx.scale(-1, 1);
+  if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
+  ctx.drawImage(imgB!, f.x, f.y, f.w, f.h, -f.drawW / 2, -f.drawH, f.drawW, f.drawH);
+  ctx.restore();
+  return true;
+}
+
+// ───────────── ENG-W5C ───────────── (the polite chairs' stand-ins, w5ChairsLook.ts: a part of a piece already painted, in a box)
+/** the dining table's top with its darker edge (2; tools/art/w5/tabletop.py bakes it from the first sheet's lace board) */
+let imgTop: HTMLImageElement | null = null, readyTop = false;
+function topReady(): boolean {
+  if (!imgTop && typeof Image !== 'undefined') {
+    const im = (imgTop = new Image());
+    im.onload = () => { readyTop = true; };
+    im.onerror = () => { imgTop = null; };
+    im.src = new URL('../assets/w5tree/w5-tabletop.webp', import.meta.url).href;
+  }
+  return readyTop;
+}
+/** draw the sheet rect `r` of the first (0) or second (1) World 5 props sheet, or the table's top (2), to fill the box (x, y, w, h). False until it has loaded */
+export function drawW5Part(ctx: CanvasRenderingContext2D, sheet: 0 | 1 | 2, r: readonly [number, number, number, number], x: number, y: number, w: number, h: number): boolean {
+  if (!(sheet === 2 ? topReady() : sheet ? w5bArtReady() : w5ArtReady())) return false;
+  ctx.drawImage((sheet === 2 ? imgTop : sheet ? imgB : img)!, r[0], r[1], r[2], r[3], x, y, w, h);
+  return true;
+}
+// ENG-W5D: the first sheet itself, for the feast's one lookup (w5FeastArt.ts: its stand-ins are cut from it); null until it has loaded
+export const w5Sheet = (): HTMLImageElement | null => (w5ArtReady() ? img : null);

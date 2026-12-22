@@ -15,20 +15,18 @@ import { stageSpec } from './stagePlan.ts';
 
 const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
 type Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info };
-const build = (id: '5-1' | '5-2' | '5-3', s: number) => buildProtoStage(levelConfig(id), s, HAND_STAGES[id]) as Built;
+const build = (id: '5-2' | '5-3', s: number) => buildProtoStage(levelConfig(id), s, HAND_STAGES[id]) as Built;
 const w5 = (st: Built) => st.proto.w5 as W5Extras;
 const hinted = (st: Built, old: string) => st.proto.hints.find((h) => h.text === old);
 
-test('5-1, 5-2 and 5-3 are hand-built, and their lengths differ', () => {
-  assert.equal(HAND_STAGES['5-1'], '5-1');
+test('5-2 and 5-3 are hand-built, and their lengths differ', () => {
   assert.equal(HAND_STAGES['5-2'], '5-2');
   assert.equal(HAND_STAGES['5-3'], '5-3');
-  for (const id of ['5-1', '5-2', '5-3']) assert.ok(STAGE_SECONDS[id] >= 150 && STAGE_SECONDS[id] <= 300, id);
-  assert.notEqual(stageSeconds('5-1'), stageSeconds('5-2'));
+  for (const id of ['5-2', '5-3']) assert.ok(STAGE_SECONDS[id] >= 150 && STAGE_SECONDS[id] <= 300, id);
   assert.notEqual(stageSeconds('5-3'), stageSeconds('5-2'));
 });
 
-for (const id of ['5-1', '5-2', '5-3'] as const) {
+for (const id of ['5-2', '5-3'] as const) {
   test(`${id}: every roll can be finished, has one exit, runs its full length, needs no pickup moved, and keeps nothing past the shrine`, () => {
     for (const s of SEEDS) {
       const st = build(id, s);
@@ -80,37 +78,23 @@ for (const id of ['5-1', '5-2', '5-3'] as const) {
   });
 }
 
-test("5-1: the first tree's carving, the table set for two with its card and its soft chairs, gently taught, and the jumping spiders", () => {
+// (the old 5-1's opening went with it, 12-22: its carving and its table are the direct level's, directLevel51.test.ts. What else it showed
+//  is still met in the stages after it: soft chairs, the guests who sat, awake spiders)
+test('the soft chairs, the guests who sat and the awake jumping spiders are still met in 5-2 and 5-3, and the table card keeps its words', () => {
   for (const s of SEEDS) {
-    const st = build('5-1', s);
-    const x = w5(st);
-    assert.equal(x.gentle, true, 'the stillness is taught gently in 5-1');
-    const carving = x.carvings![0];
-    assert.deepEqual(carving.lines, ['POKEY.', 'DON\'T', 'SIT.', 'M.']);
-    assert.ok(carving.x <= 760 && carving.trunk && !x.carvings!.slice(1).length, 'it opens on the first tree');
-    assert.ok(hinted(st, W5_HINTS.s51carving.old), `seed ${s}`);
-    const table = x.tables![0];
-    assert.equal(table.card, TABLE_CARD);
-    assert.equal(TABLE_CARD, 'Do sit. The pot is warm. It is always warm.');
-    const beside = x.chairs!.filter((c) => !c.wrapped && Math.abs(c.x - table.x) < 200);
-    assert.equal(beside.length, 2, 'two soft chairs at the table');
-    assert.ok(hinted(st, W5_HINTS.s51table.old)!.x < table.x - 120 - 480, 'the table is remarked on before its chairs tug');
-    // the guests who sat, and the jumping spider is the enemy (awake: it sees him and crouches)
-    assert.ok(x.chairs!.filter((c) => c.wrapped).length >= 4, `seed ${s}`);
-    assert.ok(st.enemies.length >= 5 && st.enemies.every((e) => e.type === 'spider'), `seed ${s}`);
-    assert.ok(x.spiders!.every((sp) => !sp.doze), 'no sleepers before the threads are taught (5-2)');
-    // 5-2's pieces come in 5-2, not before
-    assert.equal((x.cakes ?? []).length + (x.threads ?? []).length + (x.butlers ?? []).length, 0);
-    assert.equal(findForStage(5, 1), null);
-    assert.equal(x.petals, true);
+    const a = build('5-2', s), b = build('5-3', s);
+    assert.ok([a, b].every((st) => (w5(st).chairs ?? []).some((c) => !c.wrapped)), `seed ${s}: a soft chair in each`);
+    assert.ok([a, b].some((st) => (w5(st).chairs ?? []).some((c) => c.wrapped)), `seed ${s}: the guests`);
+    assert.ok([a, b].every((st) => st.enemies.every((e) => e.type === 'spider')) && [a, b].some((st) => w5(st).spiders!.some((sp) => !sp.doze)), `seed ${s}: an awake spider in one or the other`);
   }
+  assert.equal(TABLE_CARD, 'Do sit. The pot is warm. It is always warm.');
+  assert.equal(findForStage(5, 1), null);
 });
 
 test("5-2: Dot's rules, the threads and their sleeping spiders, the cakes, the Butler, the still-chair line, and Pell's note on a pink bell", () => {
   for (const s of SEEDS) {
     const st = build('5-2', s);
     const x = w5(st);
-    assert.ok(!x.gentle);
     const rules = hinted(st, W5_HINTS.s52rules.old)!;
     assert.ok(rules.x < 300, 'the rules first');
     assert.ok(hinted(st, W5_HINTS.s52chair.old), 'You\'d be a very still chair');
@@ -145,7 +129,7 @@ test("5-3: the closing orchids: a harvest from their cups, closing sooner as it 
     const st = build('5-3', s);
     const x = w5(st);
     const inf = st.w5info;
-    assert.ok(!x.gentle && x.mood === 'gold' && x.petals);
+    assert.ok(x.mood === 'gold' && x.petals);
     const orchids = x.orchids!;
     assert.ok(orchids.length >= 20 && inf.rows.length >= 6, `seed ${s}: ${orchids.length} orchids, ${inf.rows.length} rows`);
     // every orchid: fair (open long enough, never shut for long), a ledge while open or shivering, none while shut; its cup's flowers in it

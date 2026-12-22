@@ -1,0 +1,2 @@
+drop at x 34200 from y 780: grounded true at x 34200 y 1050 on platform 82 after 0.47 s
+drop at x 34290 from y 780: grounded true at x 34290 y 1050 on platform 82 after 0.47 s

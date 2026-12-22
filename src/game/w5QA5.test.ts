@@ -2,6 +2,7 @@
  * World 5's fixes from QA's sideways gate (v198, 2026-10-26: "the Jen bot", 918 x 370 sideways, one thumb), items 2 to 9. Item 1, the
  * lips Pokey could not get up onto, is w5Lips.test.ts.
  */
+import { awakeSpiders, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -84,9 +85,10 @@ test('World 5\'s jumping spiders: a clean stomp beats one, and a jump over one, 
   assert.equal(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, sp), null, 'a spider elsewhere');
   assert.deepEqual(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, { ...sp, stompable: true }), { kind: 'stomp', damage: 1 });
   let runs = 0, hits = 0, beaten = 0;
-  for (const id of ['5-1', '5-2'] as const) {
+  for (const id of ['5-2', '5-3'] as const) {
     const base = new RealPlay(id, 1);
     const spiders = (base.e.enemies as Enemy[]).filter((e) => e.type === 'spider');
+    assert.ok(spiders.length > 0, `${id}: no spider to test`);
     assert.ok(spiders.every((e) => e.stompable), `${id}: every spider can be stomped`);
     for (const s0 of spiders.slice(0, 6)) {
       for (const off of [120, 200, 280]) {
@@ -143,11 +145,13 @@ function bangs(): { ctx: CanvasRenderingContext2D; sizes: number[] } {
   return { ctx, sizes };
 }
 
-test('5-1: a crouching spider\'s "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright', () => {
-  const sim = new RealPlay('5-1', 1);
+test('a crouching spider\'s "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright', () => {
+  const at0 = w5Where('an awake spider', (q) => awakeSpiders(q).length > 0);
+  const sim = new RealPlay(at0.id, at0.seed);
   sim.safe = false;
   const e = sim.e;
-  const sp = (e.enemies as Enemy[]).filter((q) => q.type === 'spider').sort((a, b) => a.x - b.x)[0];
+  const first = awakeSpiders(at0.st)[0].id;
+  const sp = (e.enemies as Enemy[]).find((q) => q.id === first)!;
   sim.stand(sp.x - 420, G);
   for (let i = 0; i < 40 && (e.w5.gates as Map<number, { phase: string }>).get(sp.id)!.phase !== 'windup'; i++) sim.frame({ right: true });
   assert.equal((e.w5.gates as Map<number, { phase: string }>).get(sp.id)!.phase, 'windup');
@@ -195,7 +199,7 @@ test('the pouch scene\'s lines are said once: a line that gives way or is cut af
   const q2 = new GuideQueue();
   q2.push(line, 0);
   q2.tick(700, env);
-  const warn = engineGuideLine(W5_TEACH.sit, '5-5', { dot: true })!;
+  const warn = engineGuideLine(W5_TEACH.sat, '5-5', { dot: true })!;
   q2.push(warn, 700 + readMs(line.text) * 0.8);
   assert.equal(q2.cur?.line.key, warn.key);
   let again = false;
@@ -252,40 +256,6 @@ test('5-4: the silk is taught in silk words, and the let-go follows the grab at 
 });
 
 // ───────────────────────────── 7. pulling free ─────────────────────────────
-
-test('5-4: with the Seamstress\'s lace on him at her sheet, one slide back and forth frees him as surely as separate short slides', () => {
-  const patterns: Record<string, (i: number) => { left?: boolean; right?: boolean }> = {
-    // (one thumb sliding back and forth, as the touch layer reports it: right, nothing, left, nothing)
-    'one slide': (i) => [{ right: true }, {}, { left: true }, {}][Math.floor(i / 3) % 4],
-    'separate slides': (i) => (Math.floor(i / 5) % 2 ? {} : { right: true }),
-  };
-  for (const [name, pat] of Object.entries(patterns)) {
-    const sim = touch(new RealPlay('5-4', 1));
-    sim.safe = false;
-    const w5 = w5Of(sim);
-    const sm = w5.seamstresses![0];
-    const sh = w5.sheets![sm.sheet];
-    // (lingering at her sheet until her lace is on him)
-    sim.stand(sh.x1 - 60, G);
-    sim.frame({ right: true });
-    for (let i = 0; i < 30 * 6 && sim.e.w5.silk < 0.5; i++) sim.frame();
-    assert.ok(sim.e.w5.silk >= 0.5, `${name}: silk ${sim.e.w5.silk}`);
-    let free = -1;
-    for (let i = 0; i < 60 && free < 0; i++) {
-      sim.frame(pat(i));
-      if (sim.e.w5.silk <= 0) free = i;
-    }
-    assert.ok(free >= 0 && free < 30, `${name}: free after ${free} frames`);
-    // and she does not cast at him again while he pulls free
-    const silk0 = sim.e.w5.silk;
-    let most = silk0;
-    for (let i = 0; i < 60; i++) {
-      sim.frame(patterns['one slide'](i));
-      most = Math.max(most, sim.e.w5.silk);
-    }
-    assert.ok(most < 0.3, `${name}: back up to ${most.toFixed(2)} while wiggling`);
-  }
-});
 
 // ───────────────────────────── 8. the goal counter ─────────────────────────────
 

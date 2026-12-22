@@ -1,0 +1,83 @@
+TAP version 13
+# Subtest: RealReach on the lookout toy (normal): the shrine reached, nowhere stranded
+ok 1 - RealReach on the lookout toy (normal): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 254.911732
+  type: 'test'
+  ...
+# Subtest: RealReach on the lookout toy (easy): the shrine reached, nowhere stranded
+ok 2 - RealReach on the lookout toy (easy): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 105.567693
+  type: 'test'
+  ...
+# Subtest: RealReach on the horn lookout toy (normal): the shrine reached, nowhere stranded, never seen
+ok 3 - RealReach on the horn lookout toy (normal): the shrine reached, nowhere stranded, never seen
+  ---
+  duration_ms: 183.12529
+  type: 'test'
+  ...
+# Subtest: RealReach on the horn lookout toy (easy): the shrine reached, nowhere stranded, never seen
+ok 4 - RealReach on the horn lookout toy (easy): the shrine reached, nowhere stranded, never seen
+  ---
+  duration_ms: 108.755158
+  type: 'test'
+  ...
+# Subtest: RealReach on the guard wind right toy (normal): the shrine reached, nowhere stranded
+ok 5 - RealReach on the guard wind right toy (normal): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 144.00381
+  type: 'test'
+  ...
+# Subtest: RealReach on the guard wind right toy (easy): the shrine reached, nowhere stranded
+ok 6 - RealReach on the guard wind right toy (easy): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 155.471825
+  type: 'test'
+  ...
+# Subtest: RealReach on the guard wind left toy (normal): the shrine reached, nowhere stranded
+ok 7 - RealReach on the guard wind left toy (normal): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 158.679271
+  type: 'test'
+  ...
+# Subtest: RealReach on the guard wind left toy (easy): the shrine reached, nowhere stranded
+ok 8 - RealReach on the guard wind left toy (easy): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 93.873485
+  type: 'test'
+  ...
+# Subtest: RealReach on the two on one ledge toy (normal): the shrine reached, nowhere stranded
+ok 9 - RealReach on the two on one ledge toy (normal): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 141.788715
+  type: 'test'
+  ...
+# Subtest: RealReach on the two on one ledge toy (easy): the shrine reached, nowhere stranded
+ok 10 - RealReach on the two on one ledge toy (easy): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 66.077149
+  type: 'test'
+  ...
+# Subtest: REACH_KEEP.fruit planted off: the collared lookout never lets him by (RED)
+ok 11 - REACH_KEEP.fruit planted off: the collared lookout never lets him by (RED)
+  ---
+  duration_ms: 998.195839
+  type: 'test'
+  ...
+# Subtest: REACH_KEEP.hide planted off: walking on in the horn lookout's sight, it blows (RED)
+ok 12 - REACH_KEEP.hide planted off: walking on in the horn lookout's sight, it blows (RED)
+  ---
+  duration_ms: 770.980615
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6437.936444
+EXIT 0

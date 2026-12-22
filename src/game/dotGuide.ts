@@ -69,6 +69,9 @@ export interface GuideLine {
    * (QA, 5-2, 2026-10-26: the cake, thread and tray tips were dropped unseen because she had already jumped and punched.)
    */
   thing?: boolean;
+  /** ENG-CARDLIFE job 4 (the lead 12-19 7:43 PM): the gust lane (zone index) this line is about: the lane's zone line, or a kit tip naming a
+   *  thing of that lane (the chimes'). ONE card per gust: when the tip goes up, that lane's zone line still WAITING is not said (begin) */
+  gustLane?: number;
   /**
    * one line of a scene played in a stage (5-5's pouch scene, w5Lines.ts W5_POUCH): a story line, but the next one follows after a
    * breath, not a story aside's long wait, so the people in it talk to each other
@@ -430,6 +433,11 @@ export const TAP_MIN_MS = 400;
 /** 1-1 teaches the tap on Dot's first card that waits to be read (the story keeper's final words, 11-13; "I'll wait!" is Dot about
  *  herself). Said once a stage until he has cleared a card with a tap on this phone (dotGuideHelp.ts tapLearned). */
 export const TAP_HINT = "Tap here when you've read it. I'll wait!";
+
+/** (ENG-W5H) the view asks for quiet (GuideView.hushAll): what is up closes at once and what waits is let go, on every frame it asks */
+export function hushAll(queue: GuideQueue, v: { hushAll?: boolean }, now: number): void {
+  if (v.hushAll) queue.clear(() => true, now, true);
+}
 
 export class GuideQueue {
   /** `calm`: Dot toned down (CALM); `gapMs`: the least time from one line's start to the next's (Tips: TIPS_GAP_MS) */
@@ -841,6 +849,12 @@ export class GuideQueue {
   }
 
   private begin(line: GuideLine, now: number, base: number): void {
+    // (ENG-CARDLIFE job 4: ONE card per gust. A tip about a thing of a gust lane (the chimes) going up says what that lane's zone line would:
+    //  a gust is coming. Its zone line still waiting is not said after it (4-6 on the page: the gust line sent first waited behind the chime
+    //  tip and came up after it). The zone line up first keeps the tip after it: they teach two things, the beat and then the chimes)
+    // (the lead's ruling (B), 12-19 7:55 PM: only a gust line that is not a first-time teach: DotSay.say strips the mech of a line whose thing
+    //  is already taught, so one that still carries it teaches how to read the beat, and is said: queueThree.test 1)
+    if (line.gustLane !== undefined && line.named) this.waiting = this.waiting.filter((w) => !(w.line.gustLane === line.gustLane && !w.line.named && !w.line.mech));
     const rep = this.saidAt.has(line.key) || (this.heard.get(norm(line.text))?.n ?? 0) > 0;
     this.cur = { line, startedAt: now, base, n: ++this.n, ...(rep ? { rep } : {}) };
     // (the tap's lesson: on Dot's first card that waits to be read; a move tip closes when its move is done, and Pokey's own thought
@@ -1180,10 +1194,10 @@ export function classifyLine(text: string, inBoss = false): Pick<GuideLine, 'kin
   if (/^Sealed:|Finish the goal|^The shrine's shut/i.test(t)) return { kind: 'must', topic: 'exit' };
   if (/The water is rising|breaking behind us|The ring!|Drive them all off|Clear them all to open the way/i.test(t)) return { kind: 'must' };
   if (inBoss) return { kind: 'danger' };
-  // (World 5: the silk creeping up him, the wrap itself and a thread's hum come in at once, over whatever is being read: the creep is the
-  // only warning before the wrap takes a heart, QA v193)
+  // (World 5: held in a soft seat, the wiggle line, and a thread's hum come in at once, over whatever is being read: held, the way out is
+  // told the moment he sits; ENG-W5A, the soft rule)
   // (and the water warning, LV-8: worded "Flick up and over", it read as a jump tip and was dropped unsaid once he had jumped)
-  if (/^(It saw you|She saw you|Here (she|it) comes|Hide! |Hide in the bush|Ouch!|A (thorn )?vine is stirring|Her shadow!|Eyes in the dark|The eyes are back|The glowworms noticed|Don't stand still here|Wrapped up!|Wake up, Pokey|It hummed!|Careful, water|Careful! That water)/i.test(t)) {
+  if (/^(It saw you|She saw you|Here (she|it) comes|Hide! |Hide in the bush|Ouch!|A (thorn )?vine is stirring|Her shadow!|Eyes in the dark|The eyes are back|The glowworms noticed|Wiggle! Left|It hummed!|Careful, water|Careful! That water)/i.test(t)) {
     return { kind: 'danger', topic: /bush/i.test(t) ? 'bush' : /fern/i.test(t) ? 'fern' : undefined };
   }
   if (/to open the sanctuary|before the sanctuary opens/i.test(t)) return { kind: 'goal' };

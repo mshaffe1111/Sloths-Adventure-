@@ -89,11 +89,11 @@ export const STAGE_LINES: Record<string, string> = {
   '4-6': 'She dove past to fish. Her wind carried me above the mist.',
   '4-7': "Slid down the whole mountain on wet moss. The quickest I've ever been anywhere was down.",
   '4-8': 'Five floors of lookouts. The last one dropped its horn into the mist.',
-  '4-9': "The wind kept blowing the Sovereign's capuchins off their ledges. I didn't help. Much.",
+  '4-9': "Round and round her spire, all the way up. I only looked down once.",
   '4-10': "Put the Sky Sovereign on the ground. She is never on the ground. Dot is telling everybody.",
   // World 5 · Orchid Sanctuary
   '5-M': "Meeca's night, not mine. She learned every rule here the hard way, then carved them on the trees for me.",
-  '5-1': "The loveliest place on the whole road, and I wasn't allowed to stop. Typical.",
+  '5-1': "Everything here is soft, and I'm not to sit on any of it. Typical.",
   '5-2': "Soft chairs everywhere, and a card that said do sit. I didn't. Hardest thing I've done all trip.",
   '5-3': "The orchids close early here, so I had to hurry. I've heard a lot about hurrying. It's overrated.",
   '5-4': "Swung across on the silk and didn't admire it once. Not out loud, anyway.",

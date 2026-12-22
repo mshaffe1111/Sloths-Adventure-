@@ -1,0 +1,3 @@
+=== join
+normal refusals 0
+easy refusals 0

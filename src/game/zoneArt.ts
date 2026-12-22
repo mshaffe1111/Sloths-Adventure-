@@ -257,8 +257,8 @@ function drawGust(ctx: CanvasRenderingContext2D, z: Zone, st: ReturnType<typeof 
     drawLeafBit(ctx, i % 4 === 3 ? 'warm' : 'green', sx, x, y, 18 + sy * 6, t * (2 + sx * 3) * z.dir + i, Math.cos(t * 4 + i * 1.7), Math.min(0.95, 0.1 + level * 0.85));
   }
   ctx.restore();
-  // which way it blows: the painted arrow, pale, pulsing in the warning and steady while it blows
-  if (st.phase !== 'idle') {
+  // which way it blows: the painted arrow, pale, pulsing in the warning and steady while it blows (none on a lane drawn without it)
+  if (st.phase !== 'idle' && z.arrow !== false) {
     const a = st.phase === 'warn' ? 0.35 + 0.5 * Math.abs(Math.sin(st.u * Math.PI * 6)) : 0.85 * st.strength;
     const cx = (z.x0 + z.x1) / 2;
     const cy = gustBand(z).top + 34;

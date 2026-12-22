@@ -15,6 +15,7 @@ import { HERO_CLIPS, type HeroClip } from './heroClipsData.ts';
 import CLIMB2 from '../assets/hero/hero-climb2.json';
 import type { PlayerState } from './types.ts';
 import { STD_STAND_H, type StdFrame } from './heroStandardData.ts';
+import { holdSheet, type HeldSheet } from './heldSheet.ts';
 
 let forced: boolean | null = null;
 export function heroClipsEnabled(): boolean {
@@ -39,14 +40,35 @@ export const IDLE_REST = 5;
 /** how long the cheer at the exit holds the stage open before it clears */
 export const CHEER_SECONDS = 1.9;
 
-const imgs = new Map<string, HTMLImageElement>();
+// (each sheet held decoded for good, an ImageBitmap: heldSheet.ts, PERFORMANCE-RULES §2.12. As plain pictures they were decoded into the
+// browser's cache at the stage's start and thrown out of it again on a stage with many sheets, so a clip's first draw decoded its sheet on
+// the frame: the yawn, 15.8 MB, one frame of 96-134 ms on 4-9, ENG-ZOOMFLUSH 12-20)
+const imgs = new Map<string, HeldSheet>();
 const ready = new Set<string>();
-function load(name: string) {
-  if (imgs.has(name) || typeof Image === 'undefined' || !HERO_CLIPS[name]) return;
-  const im = new Image();
-  imgs.set(name, im);
-  im.onload = () => ready.add(name);
-  im.src = new URL(`../assets/hero/clips/${name}.webp`, import.meta.url).href;
+const waits = new Map<string, Promise<void>>();
+/** a clip sheet's address (plainSheets.ts lists the same, for the stage's wait and warm-up) */
+export const heroClipUrl = (name: string): string => new URL(`../assets/hero/clips/${name}.webp`, import.meta.url).href;
+function load(name: string): Promise<void> {
+  const w = waits.get(name);
+  if (w) return w;
+  if (typeof Image === 'undefined' || !HERO_CLIPS[name]) return Promise.resolve();
+  let fin = () => {};
+  const p = new Promise<void>((r) => (fin = r));
+  waits.set(name, p);
+  holdSheet(
+    heroClipUrl(name),
+    (s) => {
+      imgs.set(name, s);
+      ready.add(name);
+      fin();
+    },
+    // (a failed fetch: the next stage asks again, and the standard frames draw meanwhile, as before)
+    () => {
+      waits.delete(name);
+      fin();
+    },
+  );
+  return p;
 }
 /** start loading every clip (called when a stage starts with the clips switched on) */
 export function warmHeroClips() {
@@ -54,13 +76,22 @@ export function warmHeroClips() {
   for (const n of Object.keys(HERO_CLIPS)) load(n);
   loadClimb2();
 }
+/**
+ * The clip sheet at this address, held (plainSheets.ts: the stage's wait waits for this very copy, and its warm-up draws it, so no second
+ * picture of the same sheet is decoded beside it); null for any other address.
+ */
+export function heroClipAt(url: string): { done: Promise<void>; sheet: () => HeldSheet | null } | null {
+  const name = Object.keys(HERO_CLIPS).find((n) => heroClipUrl(n) === url);
+  if (!name) return null;
+  return { done: load(name), sheet: () => (ready.has(name) ? imgs.get(name) ?? null : null) };
+}
 export function hasClip(name: string): boolean {
   return !!HERO_CLIPS[name] && ready.has(name);
 }
 
 /** one frame of a clip, in the standard hero's terms (its sheet and a frame rect with the feet anchor) */
 export interface ClipFrame {
-  img: HTMLImageElement;
+  img: HeldSheet;
   f: StdFrame;
   name: string;
   /** a sheet drawn at its own size (atlas px to world units), not the standard hero's; and a width stretch (the two-hand climb) */
@@ -230,13 +261,20 @@ export function climb2Frame(name: string): StdFrame | null {
   if (!f) return null;
   return { x: f.x, y: f.y, w: f.w, h: f.h, ax: f.ax, ay: CLIMB2_TOP / CLIMB2_K, hx: f.ax };
 }
-let climb2Img: HTMLImageElement | null = null;
+let climb2Img: HeldSheet | null = null;
 let climb2Ready = false;
+let climb2Asked = false;
 function loadClimb2() {
-  if (climb2Img || typeof Image === 'undefined') return;
-  climb2Img = new Image();
-  climb2Img.onload = () => (climb2Ready = true);
-  climb2Img.src = new URL('../assets/hero/hero-climb2.webp', import.meta.url).href;
+  if (climb2Asked || typeof Image === 'undefined') return;
+  climb2Asked = true;
+  holdSheet(
+    new URL('../assets/hero/hero-climb2.webp', import.meta.url).href,
+    (s) => {
+      climb2Img = s;
+      climb2Ready = true;
+    },
+    () => (climb2Asked = false),
+  );
 }
 /** where his feet were last frame on a two-hand climb, and since when they have not moved (game seconds) */
 let c2LastY = NaN;
@@ -303,6 +341,12 @@ export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame 
   if (p.cheerAt !== undefined && hasClip('cheer')) {
     const c = HERO_CLIPS.cheer;
     return frameOf('cheer', Math.floor((time - p.cheerAt) * c.fps));
+  }
+  // (World 5's soft ground, standing heavy-eyed or sat in a seat: the standard hero's sleepy stand-in draws, heroStandard.ts stdPick)
+  if (p.sleepy && p.sleepy.seat !== 'pop' && (p.sleepy.seat || (p.sleepy.droop >= 2 && Math.abs(p.vx) < 10))) {
+    playing = null;
+    stillSince = time;
+    return null;
   }
   // the redrawn run, walk and fight moves (only while hurt is not showing: the flinch keeps its own frames)
   if (!ev.isHurt(time)) {
