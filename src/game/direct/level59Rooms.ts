@@ -119,11 +119,11 @@ const empty: MakeRoom = (a) => ({
   beat: { floors: [slab(a, 0, 440, 0, 260)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: NAME_CARD }] },
 });
 /** 10 HIS ROUND: the quiet is over. The butler pours along the open floor, a beat behind whoever goes on; at its end a bough that breaks, no place to stand and look,
- *  and off it two jumps to a door high over it */
-const round: MakeRoom = (a) => ({
-  name: '10 his round', rise: 236, way: [[240, 0], [326, 70]], top: 341, low: 40, door: 26,
+ *  and off it two jumps to a door high over it (Easy: the bough holds, and is nearer the door) */
+const round: MakeRoom = (a, s) => ({
+  name: '10 his round', rise: 236, way: [[240, 0], [326, easy(s) ? 96 : 70]], top: 341, low: 40, door: 26,
   beat: {
-    floors: [slab(a, 0, 260, 0, 260), { ...shelf(a, 290, 362, 70), crumble: true }, slab(a, 390, ROOM.w, 236)],
+    floors: [slab(a, 0, 260, 0, 260), easy(s) ? shelf(a, 286, 362, 96) : { ...shelf(a, 290, 362, 70), crumble: true }, slab(a, 390, ROOM.w, 236)],
     butlers2: [{ kind: 'pour', x0: a.x(90), x1: a.x(212), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'round' }],
   },
 });
@@ -155,13 +155,13 @@ const last: MakeRoom = (a) => ({
 /** 13 ITS ANSWER, the crux: the same tune mirrored, back over his own head; and from its far bark the one long leap he has learned, 200 px across, onto a petal
  *  that is there only in the light, and off it to the door before it goes (Easy: the petal nearer and lower) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 170 : 124, up = e ? 230 : 290, door = up + 60;
+  const e = easy(s), px = e ? 186 : 124, up = e ? 214 : 290, w = e ? 96 : 72, door = up + 60;
   return {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], [240, up + 60], [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
       floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 58, door)],
       pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
-      moons: [{ x: a.x(20), floor: a.y(door), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w: 72, only: 'light' as const }] }],
+      moons: [{ x: a.x(20), floor: a.y(door), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'light' as const }] }],
     },
   };
 };
