@@ -5558,7 +5558,7 @@ export class GameEngine {
   /** the stage's runtime pieces from its own data (pieces/index.ts): every registered kind is asked; a kind it lays none of starts none */
   private startPieces() {
     this.pieces = startPieces(this.currentStage, this.pieceHost);
-    if (this.dare && this.w5?.rooms) this.w5.roomPieces.push(this.dare); // (ENG-W5JOIN: ENG-W5F's steam starts again with the room it stands in)
+    if (this.dare && this.w5?.rooms && !this.w5.roomPieces.includes(this.dare)) this.w5.roomPieces.push(this.dare); // [ENG-W5F] (a room starts its pots again)
     this.startHum();
   }
 
@@ -12211,6 +12211,7 @@ export class GameEngine {
       place: (x, y, o) => this.roomPlace(x, y, o),
       roomSay: (text) => this.guide(text, 3.6, { who: 'Dot', laid: true }),
       miss: (why) => this.w5!.miss(why),
+      rest: (rx, floor) => this.dare?.rest(rx, floor, this.pieceHost) ?? true, // [ENG-W5F]
       // ── /ENG-W5H ──
       sfx: (kind) => {
         if (sound.playPuzzle(kind)) return;

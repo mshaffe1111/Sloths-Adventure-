@@ -22,8 +22,8 @@ export interface DareBotHost { sim: RealPlay; seed?: number }
 export interface DareBotPad { pad: Pad; wait: boolean }
 
 /** he stands this near a post's foot to hold (px), gives one post up after this long (s), looks for a column this far past a lip (px), waits
- *  this far short of the lip, and jumps this near it */
-const BOT = { at: 12, give: 8, past: 340, wait: 120, lip: 20 } as const;
+ *  this far short of the lip, and jumps this near it; and in a hollow shut by a wall he makes for its pot from this far (px) */
+const BOT = { at: 12, give: 8, past: 340, wait: 120, lip: 20, hollow: 900 } as const;
 interface Mem { post: number; since: number; done: Set<number>; ride: { s: Steam; i: number; dir: -1 | 1; from: number; topped: boolean } | null; late: number; ready: number }
 const mem = new WeakMap<RealPlay, Mem>();
 
@@ -78,8 +78,12 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad, eye:
   const here = sim.platforms.find((q: Platform) => !q.broken && Math.abs(q.y - p.y) < 3 && p.x >= q.x - 6 && p.x <= q.x + q.width + 6);
   if (!here) return null;
   const lip = dir > 0 ? here.x + here.width : here.x;
+  // (his floor ends at a wall no jump gets up: the pot on it is the way, and he walks to it from as far as BOT.hollow. Else only near its foot:
+  //  a pot standing on open ground is a treat, never a stop)
+  const wall = sim.platforms.some((q: Platform) => !q.broken && q !== here && q.y < p.y - 170 && q.y + q.height > p.y - 10 && Math.abs((dir > 0 ? q.x : q.x + q.width) - lip) < 30);
+  const reach = wall ? BOT.hollow : 160;
   const i = d.laid.steams.findIndex((s) => {
-    const foot = Math.abs(p.y - s.floor) < 4 && p.x >= s.x0 - 160 && p.x <= s.x1 + 160;
+    const foot = Math.abs(p.y - s.floor) < 4 && p.x >= s.x0 - reach && p.x <= s.x1 + reach;
     const near = dir > 0 ? s.x0 - lip : lip - s.x1;
     return s.top < p.y - 60 && (foot || (near >= -4 && near < BOT.past && Math.abs(lip - p.x) < BOT.wait + 160 && s.floor > p.y));
   });
