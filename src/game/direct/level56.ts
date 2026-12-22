@@ -130,7 +130,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     return { floors: [ground(at(0), at(910), low), bough(at(100), at(330), y), bough(at(450), at(640), y - 25), bough(at(780), at(930), y), ground(at(910), at(1010), 1080)], props: [prop('cup', at(480), low)], petals: [petal(at(215), y), petal(at(390), y, 85), petal(at(545), y - 25), petal(at(710), y, 85), petal(at(300), low)] };
   });
   // 2b THE FIRST CLOTH, nothing over it; its lesson said well before it
-  road('2b the first cloth', 860, 1055, (at, y) => ({ says: [{ x: at(-600), text: RUDE_LINES.cloth, warn: true }], flags: [f(at(40), y)], cloths: [cloth(at(280), at(720), y, 'one')], petals: [petal(at(160), y), petal(at(410), y, TOP), petal(at(580), y, TOP), petal(at(790), y)] }));
+  road('2b the first cloth', 860, 1055, (at, y) => ({ says: [{ x: at(-600), text: RUDE_LINES.cloth, warn: true }], flags: [f(at(40), y)], cloths: [cloth(at(235), at(675), y, 'one')], petals: [petal(at(140), y), petal(at(365), y, TOP), petal(at(535), y, TOP), petal(at(765), y)] }));
   // 4 DOT'S FIRST TUG
   const drawer = (name: string, y: number, id: string, more: Partial<Beat> = {}) => road(name, 477, y, (at) => { m.drawers.push({ x: at(280), y }); return { ...more, tugs: [{ kind: 'drawer', x: at(280), floor: y, id }], petals: [petal(at(180), y), petal(at(360), y, 130), petal(at(445), y, 215)] }; });
   // ("Be rude. I'm not very good at that." at the carving; she answers when she is: as the first drawer bangs out, and he stands still)
