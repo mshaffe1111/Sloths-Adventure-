@@ -8,7 +8,7 @@
  * jump from. An unreachable pickup is not deleted (a stage may need a number of them): it moves onto the nearest place he can stand.
  */
 import type { Collectible, Platform, Rope, Vine } from './types.ts';
-import { reachBounce, reachBounceGlide, reachGlide, reachJump } from './physics.ts';
+import { PHYS, reachBounce, reachBounceGlide, reachGlide, reachJump, reachMin } from './physics.ts';
 import { mossPath, mossPickup, mossY, type MossPath, type MossRun } from './mossSlide.ts';
 
 /** the pickup is taken when it is within 34 px of a point 20 px above his feet (engine.ts) */
@@ -68,6 +68,9 @@ const outside = (x: number, a: number, b: number) => (x < a ? a - x : x > b ? x 
 /** how far sideways a jump off this surface carries him by the time his feet come down through `dy` px above it (-1: never that high) */
 function flight(w: ReachWorld, p: Platform, dy: number): number {
   let r = Math.max(reachJump(dy, true), p.type === 'bouncy' ? reachBounce(dy, true) : -1);
+  // (ENG-W5D: a jelly's own throw, or its swell: Platform.throwV, swellV)
+  const v = Math.max(p.throwV ?? 0, p.swellV ?? 0);
+  if (v) r = Math.max(r, reachMin(dy, v, PHYS.maxRun, true));
   if (w.glide) r = Math.max(r, reachGlide(dy, true), p.type === 'bouncy' ? reachBounceGlide(dy, true) : -1);
   return r;
 }

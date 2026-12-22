@@ -104,6 +104,7 @@ const SCENES = {
     await h.stand(3400, 690, 0); await until(h, () => window.__engine().w5.rude.view.tugs[2].phase === 'shake'); await h.step(300); await h.shot('9-dot-shakes-her-head', st);
     await h.stand(3992, 690, 300); await until(h, () => { const s = window.__engine().w5.trolleyView[0].st; return s.x === 4040 && s.phase !== 'roll'; }, 40000); await h.step(500); await h.shot('10-the-trolley-comes-in', st);
     await h.put(4086, 633); await until(h, () => window.__engine().player.x > 4320, 15000); await h.shot('11-driven-over-the-gap', st);
+    await until(h, () => { const v = window.__engine().w5.trolleyView[0]; return v.st.x > v.tr.rail.x1 - 6; }, 15000); await h.shot('12-in-at-the-far-bank', st);
   },
   async camp(h) {
     const st = () => V(h);

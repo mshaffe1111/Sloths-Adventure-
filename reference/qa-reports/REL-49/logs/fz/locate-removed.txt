@@ -1,0 +1,22 @@
+ | NOT FOUND on c5c433d56 | 4-7 the warm air really carries him: by the engine's rules, a ride up 
+ | NOT FOUND on c5c433d56 | 4-7: every drop's landing fits the view under him, sideways and uprigh
+src/game/dotOutKnot.test.ts | file kept; test removed/renamed in it | a vine knot: the guide knows Dot is out while she asks, flies and pick
+src/game/groundSeams.test.ts | file kept; test removed/renamed in it | every soil fill, in every world, is sampled at least 3 sheet pixels in
+src/game/stageModes.test.ts | file kept; test removed/renamed in it | down in the engine (4-7): a lower flag is further on wherever it stand
+src/game/stageModes.test.ts | file kept; test removed/renamed in it | the data: 4-7 reads down, every climb reads up, the rest name nothing 
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7 in the real engine: the falling rocks leave a fair line, and a roc
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7 runtime: a lower flag counts as further on, whatever its x; a flag
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7 runtime: falling well below the last ledge is a fall into the mist
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7 teaches the drop before the first edge, the slip off an edge, and 
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7 upright: a crossing too wide for the view shows its warm air from 
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7: every flag stands well back from the edge on a wide ledge; a turn
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7: every roll can be finished on the leaf, and cannot be without it
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7: it goes down; rocks drop through the gaps (never onto a ledge), w
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7: no short cut: a drop that skips ledges is deeper than a fall into
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7: the caves and the turns are taught where they first come, below t
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7: the leaf as Dot teaches it (one jump, thumb held) crosses every l
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7: the path runs back and forth across the cliff, every flag lower t
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7: the view follows the path: the ledges in order, a wider view, dep
+src/game/w4LongDrop.test.ts | file DELETED in this release (0df436bba) | 4-7: the warm air: a bonus first, then the only way up to a higher led
+src/game/w4Runtime.test.ts | file kept; test removed/renamed in it | the flags (World 4): a flag further on replaces the last one, an earli
+src/game/w4Runtime.test.ts | file kept; test removed/renamed in it | warm air (4-7): the open leaf rises in it; without the leaf he falls; 

@@ -18,7 +18,7 @@ function asGuideLine(text: string, stage: string): GuideLine {
   return { key: `engine:${sw?.line.id ?? text}`, text: sw?.text ?? text, kind: c.kind, who: 'Dot', move: c.move, topic: c.topic, source: 'engine' };
 }
 
-for (const stage of ['5-1', '5-2'] as const) {
+for (const stage of ['5-2', '5-3'] as const) {
   test(`${stage}: stopped in a soft chair's seat, Dot's wiggle line comes at once, and in the new look it breaks in`, () => {
     const sim = new RealPlay(stage, 1);
     sim.safe = false;

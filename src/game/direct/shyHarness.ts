@@ -15,6 +15,8 @@ export const SHY_ROW = {
   width: 3200, height: 1300, spawn: 160, exit: 2950,
   low: 900, high: 850, step: 1700,
   orchids: [520, 860, 960, 1350, 2000, 2280] as const,
+  /** the last one carries its own number (ENG-W5T): it opens again this far behind him */
+  own: { x: 2280, opens: 100 },
 } as const;
 
 export function shyToyLayout(_setting: Setting): DirectLayout {
@@ -27,7 +29,7 @@ export function shyToyLayout(_setting: Setting): DirectLayout {
         name: 'B up a step', x0: T.step, x1: T.width,
         floors: [{ x0: T.step, x1: T.width, y: T.high, style: 'moss_stone' }],
         flags: [{ x: T.step + 120, floor: T.high }],
-        shyOrchids: T.orchids.filter((x) => x > T.step).map((x) => ({ x, floor: T.high })),
+        shyOrchids: T.orchids.filter((x) => x > T.step).map((x) => ({ x, floor: T.high, ...(x === T.own.x ? { opens: T.own.opens } : {}) })),
       },
     ],
   };

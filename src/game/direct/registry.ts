@@ -20,6 +20,7 @@ import { LEVEL_45 } from './level45.ts';
 import { LEVEL_46 } from './level46.ts';
 import { LEVEL_47 } from './level47.ts';
 import { LEVEL_48 } from './level48.ts';
+import { LEVEL_51 } from './level51.ts';
 import { LEVEL_57 } from './level57.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { LevelConfig } from '../types.ts';
@@ -41,6 +42,7 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_46.id]: LEVEL_46,
   [LEVEL_47.id]: LEVEL_47,
   [LEVEL_48.id]: LEVEL_48,
+  [LEVEL_51.id]: LEVEL_51,
   [LEVEL_57.id]: LEVEL_57,
 };
 
