@@ -118,6 +118,8 @@ export interface LessonFeed {
   /** where the thing it is about stands (world x; engine.ts onLesson): her line's place, GuideLine.pastX, so it is dropped once he is
    *  well past it (dotBehind.ts), never said late (ENG-CAM39 job 8) */
   x?: number;
+  /** he had hold of a vine, a trunk or a rope as it fired (engine.ts onLesson): its "grab it" step is over */
+  held?: boolean;
 }
 export interface DotGuideProps {
   level: LevelConfig;
@@ -682,7 +684,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     // (already on the vine or the trunk: the lesson starts after its "grab it" step)
     if (!lesson || lesson.n <= run.lastLesson) return;
     run.lastLesson = lesson.n;
-    const l0 = lessonDotLine(lesson.id, undefined, run.view.swinging || run.view.climbing || run.view.hanging);
+    const l0 = lessonDotLine(lesson.id, undefined, lesson.held);
     const l = l0 && lesson.x !== undefined && l0.pastX === undefined ? { ...l0, pastX: lesson.x } : l0;
     // (Dot's while she is with him; his own thought while she is away, World 7 above all)
     if (l) run.say(lessonSaidBy(l, run.dot));

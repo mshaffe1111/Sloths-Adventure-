@@ -1,0 +1,42 @@
+4-7 adult normal upright frame 33.34: shrine 174.9 s, 4529 steps in 5677 frames, wall 46 s, lives 0 hits 0 rescues 0, page errors 0
+   27.37s x200    up 0.2/5.0 s cleared lesson:fruit:0                     Run through petals to pick them up.
+   28.73s x558    up 3.4/5.0 s cut     lesson:gap:0                       Flick up to hop up or over.
+   32.73s x2087   up 6.0/6.0 s read    engine:say.4-7.moss                On wet moss you slide. You can still jump!
+   57.07s x13006  up 5.5/5.5 s read    engine:say.4-7.roads               Jump at the edge for the high road!
+   77.43s x20008  up 5.0/5.0 s read    engine:say.4-7.rock                A shadow means a rock. Jump it!
+    83.7s x22517  up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+   91.87s x25505  up 7.5/7.5 s read    engine:say.4-7.warm                Warm air off the falls! Open your leaf and ride it up.
+  100.63s x29271  up 4.3/7.5 s cut     story:L                            Dot turns her bare patch away so it won't show. It shows.
+     105s x31576  up 4.5/4.5 s done    lesson:climb:1                     Slide your thumb up to climb.
+  118.17s x34526  up 13.0/7.5 s read    story:L                            Dot turns her bare patch away so it won't show. It shows.
+   168.8s x48726  up 2.9/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR FAIL: 2 TIMES story:L (x29289 up 4.3 s cut, x34526 up 13.0 s read)
+linesPage: 1 runs, 1 with a fault
+4-7 adult normal upright frame 100: shrine 215.6 s, 4529 steps in 2609 frames, wall 13 s, lives 0 hits 0 rescues 0, page errors 0
+   57.43s x200    up 0.3/5.0 s cleared lesson:fruit:0                     Run through petals to pick them up.
+   59.03s x604    up 3.3/5.0 s cut     lesson:gap:0                       Flick up to hop up or over.
+   62.93s x2105   up 6.1/6.0 s read    engine:say.4-7.moss                On wet moss you slide. You can still jump!
+   87.23s x13016  up 5.5/5.5 s read    engine:say.4-7.roads               Jump at the edge for the high road!
+  107.57s x20008  up 5.0/5.0 s read    engine:say.4-7.rock                A shadow means a rock. Jump it!
+  113.77s x22499  up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+  122.07s x25524  up 7.5/7.5 s read    engine:say.4-7.warm                Warm air off the falls! Open your leaf and ride it up.
+  130.77s x29271  up 4.2/7.5 s cut     story:L                            Dot turns her bare patch away so it won't show. It shows.
+  135.07s x31576  up 4.5/4.5 s done    lesson:climb:1                     Slide your thumb up to climb.
+  148.17s x34526  up 13.1/7.5 s read    story:L                            Dot turns her bare patch away so it won't show. It shows.
+  199.07s x48726  up 2.8/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR FAIL: 2 TIMES story:L (x29326 up 4.2 s cut, x34526 up 13.1 s read)
+linesPage: 1 runs, 1 with a fault
+4-7 adult normal upright frame 300: shrine 165.7 s, 4529 steps in 1743 frames, wall 12 s, lives 0 hits 0 rescues 0, page errors 0
+   11.23s x200    up 0.7/5.0 s cleared lesson:fruit:0                     Run through petals to pick them up.
+   12.73s x577    up 3.8/5.0 s cut     lesson:gap:0                       Flick up to hop up or over.
+   16.73s x2105   up 6.0/6.0 s read    engine:say.4-7.moss                On wet moss you slide. You can still jump!
+   41.03s x13016  up 5.6/5.5 s read    engine:say.4-7.roads               Jump at the edge for the high road!
+   61.37s x20008  up 5.1/5.0 s read    engine:say.4-7.rock                A shadow means a rock. Jump it!
+   67.27s x22416  up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+   73.57s x24888  up 2.2/7.5 s cut     story:L                            Dot turns her bare patch away so it won't show. It shows.
+   75.87s x25524  up 7.5/7.5 s read    engine:say.4-7.warm                Warm air off the falls! Open your leaf and ride it up.
+   88.87s x31576  up 4.5/4.5 s done    lesson:climb:1                     Slide your thumb up to climb.
+  101.57s x34526  up 13.5/7.5 s read    story:L                            Dot turns her bare patch away so it won't show. It shows.
+  152.87s x48726  up 3.2/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR FAIL: 2 TIMES story:L (x24916 up 2.2 s cut, x34526 up 13.5 s read)
+linesPage: 1 runs, 1 with a fault
