@@ -20,6 +20,28 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.18',
+    date: '2026-12-22',
+    title: 'Round and round her tower',
+    items: [
+      'New stage: Nothing Climbs My Cliffs. Her tower turns as I climb, all the way to her door.',
+      "On her tower, the view looks down to show me how high I've climbed.",
+      'At the top of a vine, I step onto the ledge I was heading for.',
+      "When I jump off a ledge by the top of a vine, the vine doesn't grab me now.",
+      'Tidied the ground: no more little gaps where a bank meets a step.',
+    ],
+  },
+  {
+    version: '0.10.17',
+    date: '2026-12-21',
+    title: 'Down the wet moss',
+    items: [
+      'New stage: Off the Edge. I slide down the mountain on wet moss and jump the rocks.',
+      'A glowing spot shows me where to hang or stand still, and Dot flies there if I miss it.',
+      "Dot's tip to reach the shrine now comes early enough for me to read it.",
+    ],
+  },
+  {
     version: '0.10.16',
     date: '2026-12-19',
     title: 'Five floors up her cliff',

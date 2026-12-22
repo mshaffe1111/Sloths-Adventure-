@@ -1,0 +1,81 @@
+== spire 412x915 rep 1 base
+SPIREPROF spire-412x915-x1-q0 frames=586 fps=28.33 work p50=30.9 p95=35.9 max=44.8 draw p95=35.5 gaps>50=1 worstGap=60.2 quality=0 hero={"x":7960,"y":1200,"zoom":0.9363636363636364}
+== spire 412x915 rep 1 head
+SPIREPROF spire-412x915-x1-q0 frames=574 fps=27.8 work p50=30.5 p95=35.8 max=57.5 draw p95=35.5 gaps>50=3 worstGap=59.9 quality=0 hero={"x":7967,"y":1200,"zoom":0.9363636363636364}
+== spire 412x915 rep 2 base
+SPIREPROF spire-412x915-x1-q0 frames=574 fps=27.64 work p50=30.7 p95=38.2 max=58.2 draw p95=37.9 gaps>50=6 worstGap=76.6 quality=0 hero={"x":7987,"y":1200,"zoom":0.9363636363636364}
+== spire 412x915 rep 2 head
+SPIREPROF spire-412x915-x1-q0 frames=575 fps=27.71 work p50=31 p95=37.1 max=56.4 draw p95=36.7 gaps>50=3 worstGap=63.9 quality=0 hero={"x":7979,"y":1200,"zoom":0.9363636363636364}
+== spire 412x915 rep 3 base
+SPIREPROF spire-412x915-x1-q0 frames=590 fps=28.64 work p50=25.5 p95=29.1 max=36.3 draw p95=28.7 gaps>50=2 worstGap=77.8 quality=0 hero={"x":7942,"y":1200,"zoom":0.9363636363636364}
+== spire 412x915 rep 3 head
+SPIREPROF spire-412x915-x1-q0 frames=587 fps=28.39 work p50=30.4 p95=35 max=44.2 draw p95=34.7 gaps>50=1 worstGap=55.9 quality=0 hero={"x":7960,"y":1200,"zoom":0.9363636363636364}
+== spire 412x915 rep 4 base
+SPIREPROF spire-412x915-x1-q0 frames=589 fps=28.42 work p50=29.9 p95=35.5 max=45.3 draw p95=35 gaps>50=1 worstGap=67.4 quality=0 hero={"x":7979,"y":1200,"zoom":0.9363636363636364}
+== spire 412x915 rep 4 head
+SPIREPROF spire-412x915-x1-q0 frames=568 fps=27.43 work p50=30.9 p95=37 max=45.8 draw p95=36.3 gaps>50=5 worstGap=72 quality=0 hero={"x":7968,"y":1200,"zoom":0.9363636363636364}
+== spire 412x915 rep 5 base
+SPIREPROF spire-412x915-x1-q0 frames=560 fps=27.04 work p50=31.5 p95=37.5 max=56.7 draw p95=37.2 gaps>50=10 worstGap=68.3 quality=0 hero={"x":7968,"y":1200,"zoom":0.9363636363636364}
+== spire 412x915 rep 5 head
+SPIREPROF spire-412x915-x1-q0 frames=594 fps=28.82 work p50=25.4 p95=28.5 max=47.5 draw p95=28.2 gaps>50=3 worstGap=61.5 quality=0 hero={"x":7942,"y":1200,"zoom":0.9363636363636364}
+== spire 915x412 rep 1 base
+SPIREPROF spire-915x412-x1-q0 frames=608 fps=30 work p50=20 p95=24.7 max=30.8 draw p95=24.4 gaps>50=1 worstGap=53.9 quality=0 hero={"x":7856,"y":1200,"zoom":0.762962962962963}
+== spire 915x412 rep 1 head
+SPIREPROF spire-915x412-x1-q0 frames=609 fps=30 work p50=20.1 p95=27.7 max=37.4 draw p95=27.4 gaps>50=5 worstGap=54.6 quality=0 hero={"x":7874,"y":1200,"zoom":0.762962962962963}
+== spire 915x412 rep 2 base
+SPIREPROF spire-915x412-x1-q0 frames=607 fps=30 work p50=19.4 p95=22.8 max=30 draw p95=22.4 gaps>50=1 worstGap=51.6 quality=0 hero={"x":7838,"y":1200,"zoom":0.762962962962963}
+== spire 915x412 rep 2 head
+SPIREPROF spire-915x412-x1-q0 frames=605 fps=30 work p50=19.6 p95=23 max=30.9 draw p95=22.7 gaps>50=0 worstGap=50 quality=0 hero={"x":7819,"y":1200,"zoom":0.762962962962963}
+== spire 915x412 rep 3 base
+SPIREPROF spire-915x412-x1-q0 frames=610 fps=30 work p50=20.3 p95=26.8 max=61.6 draw p95=26.5 gaps>50=2 worstGap=64 quality=0 hero={"x":7881,"y":1200,"zoom":0.762962962962963}
+== spire 915x412 rep 3 head
+SPIREPROF spire-915x412-x1-q0 frames=609 fps=30 work p50=20.7 p95=31.1 max=41.9 draw p95=30.7 gaps>50=3 worstGap=51.8 quality=0 hero={"x":7864,"y":1200,"zoom":0.762962962962963}
+== spire 915x412 rep 4 base
+SPIREPROF spire-915x412-x1-q0 frames=607 fps=30 work p50=19.7 p95=25 max=37.2 draw p95=24.8 gaps>50=2 worstGap=58 quality=0 hero={"x":7845,"y":1200,"zoom":0.762962962962963}
+== spire 915x412 rep 4 head
+SPIREPROF spire-915x412-x1-q0 frames=609 fps=30 work p50=20.4 p95=25.3 max=31.7 draw p95=25 gaps>50=2 worstGap=61.9 quality=0 hero={"x":7873,"y":1200,"zoom":0.762962962962963}
+== spire 915x412 rep 5 base
+SPIREPROF spire-915x412-x1-q0 frames=612 fps=30.03 work p50=20.6 p95=25.7 max=38.7 draw p95=25.4 gaps>50=1 worstGap=50.9 quality=0 hero={"x":7899,"y":1200,"zoom":0.762962962962963}
+== spire 915x412 rep 5 head
+SPIREPROF spire-915x412-x1-q0 frames=612 fps=29.96 work p50=20.5 p95=27 max=40.2 draw p95=26.6 gaps>50=1 worstGap=69.8 quality=0 hero={"x":7903,"y":1200,"zoom":0.762962962962963}
+== 4-1 412x915 rep 1 base
+SPIREPROF 4-1-412x915-x1-q0 frames=396 fps=18.87 work p50=16.9 p95=37.8 max=60.9 draw p95=36.6 gaps>50=166 worstGap=135 quality=0 hero={"x":541,"y":6320,"zoom":0.9363636363636364}
+== 4-1 412x915 rep 1 head
+SPIREPROF 4-1-412x915-x1-q0 frames=393 fps=18.75 work p50=17 p95=36.7 max=66.2 draw p95=36.5 gaps>50=155 worstGap=145.6 quality=0 hero={"x":541,"y":6320,"zoom":0.9363636363636364}
+== 4-1 412x915 rep 2 base
+SPIREPROF 4-1-412x915-x1-q0 frames=390 fps=18.54 work p50=17.1 p95=37.2 max=58.7 draw p95=36.7 gaps>50=174 worstGap=209.9 quality=0 hero={"x":541,"y":6320,"zoom":0.9363636363636364}
+== 4-1 412x915 rep 2 head
+SPIREPROF 4-1-412x915-x1-q0 frames=393 fps=18.63 work p50=17 p95=37.7 max=66.6 draw p95=37.3 gaps>50=156 worstGap=153.8 quality=0 hero={"x":541,"y":6320,"zoom":0.9363636363636364}
+== 4-1 412x915 rep 3 base
+SPIREPROF 4-1-412x915-x1-q0 frames=370 fps=17.41 work p50=19.6 p95=40.5 max=61 draw p95=39.7 gaps>50=207 worstGap=142.1 quality=0 hero={"x":541,"y":6320,"zoom":0.9363636363636364}
+== 4-1 412x915 rep 3 head
+SPIREPROF 4-1-412x915-x1-q0 frames=400 fps=18.88 work p50=18.5 p95=43.2 max=61.7 draw p95=42.7 gaps>50=157 worstGap=183.5 quality=0 hero={"x":2497,"y":5800,"zoom":0.9363636363636364}
+== 4-1 412x915 rep 4 base
+SPIREPROF 4-1-412x915-x1-q0 frames=390 fps=18.45 work p50=17.9 p95=43.7 max=63.5 draw p95=43 gaps>50=174 worstGap=164 quality=0 hero={"x":541,"y":6320,"zoom":0.9363636363636364}
+== 4-1 412x915 rep 4 head
+SPIREPROF 4-1-412x915-x1-q0 frames=404 fps=19.12 work p50=16.3 p95=39.9 max=61 draw p95=38.8 gaps>50=157 worstGap=142.6 quality=0 hero={"x":541,"y":6320,"zoom":0.9363636363636364}
+== 4-1 412x915 rep 5 base
+SPIREPROF 4-1-412x915-x1-q0 frames=360 fps=16.94 work p50=24.2 p95=46.2 max=73 draw p95=45.8 gaps>50=233 worstGap=178.5 quality=0 hero={"x":541,"y":6320,"zoom":0.9363636363636364}
+== 4-1 412x915 rep 5 head
+SPIREPROF 4-1-412x915-x1-q0 frames=403 fps=19.12 work p50=16.3 p95=39.3 max=87.3 draw p95=38.8 gaps>50=154 worstGap=175.2 quality=0 hero={"x":541,"y":6320,"zoom":0.9363636363636364}
+== 4-1 915x412 rep 1 base
+SPIREPROF 4-1-915x412-x1-q0 frames=479 fps=22.86 work p50=29 p95=39.4 max=53.2 draw p95=39.4 gaps>50=78 worstGap=126.4 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 1 head
+SPIREPROF 4-1-915x412-x1-q0 frames=473 fps=22.7 work p50=29.5 p95=40.5 max=60.8 draw p95=40.5 gaps>50=76 worstGap=156.9 quality=0 hero={"x":541,"y":6305,"zoom":0.762962962962963}
+== 4-1 915x412 rep 2 base
+SPIREPROF 4-1-915x412-x1-q0 frames=463 fps=22.04 work p50=29.7 p95=41.2 max=58.4 draw p95=40.8 gaps>50=126 worstGap=127.7 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 2 head
+SPIREPROF 4-1-915x412-x1-q0 frames=377 fps=18.76 work p50=34.8 p95=49.2 max=69.5 draw p95=49.2 gaps>50=196 worstGap=168.6 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 3 base
+SPIREPROF 4-1-915x412-x1-q0 frames=449 fps=21.36 work p50=30.9 p95=44.2 max=61.4 draw p95=43.9 gaps>50=96 worstGap=216.3 quality=0 hero={"x":541,"y":6255,"zoom":0.762962962962963}
+== 4-1 915x412 rep 3 head
+SPIREPROF 4-1-915x412-x1-q0 frames=363 fps=17.06 work p50=40.5 p95=58.5 max=87.3 draw p95=58.1 gaps>50=213 worstGap=171.4 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 4 base
+SPIREPROF 4-1-915x412-x1-q0 frames=400 fps=19.02 work p50=33.6 p95=55.2 max=75.8 draw p95=55.1 gaps>50=181 worstGap=201.1 quality=0 hero={"x":541,"y":6149,"zoom":0.762962962962963}
+== 4-1 915x412 rep 4 head
+SPIREPROF 4-1-915x412-x1-q0 frames=420 fps=20.11 work p50=31.1 p95=46.3 max=63.7 draw p95=46.1 gaps>50=178 worstGap=147.8 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 5 base
+SPIREPROF 4-1-915x412-x1-q0 frames=413 fps=19.47 work p50=31.7 p95=50.9 max=73.5 draw p95=50.5 gaps>50=203 worstGap=128.6 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 5 head
+SPIREPROF 4-1-915x412-x1-q0 frames=382 fps=18.2 work p50=33.1 p95=66.7 max=71.2 draw p95=66 gaps>50=196 worstGap=289.1 quality=0 hero={"x":541,"y":6276,"zoom":0.762962962962963}
+EXIT 0

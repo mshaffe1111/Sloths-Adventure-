@@ -1,0 +1,8 @@
+mseam-groundSeams # pass 15 # fail 0 EXIT 0 
+mseam-groundStack # pass 17 # fail 0 EXIT 0 
+mseam-stepFoot # pass 4 # fail 0 EXIT 0 
+mseam-towerGround # pass 3 # fail 0 EXIT 0 
+m418-groundSeams # pass 15 # fail 0 EXIT 0 
+m418-groundStack # pass 17 # fail 0 EXIT 0 
+m418-stepFoot # pass 4 # fail 0 EXIT 0 
+m418-towerGround # pass 3 # fail 0 EXIT 0 

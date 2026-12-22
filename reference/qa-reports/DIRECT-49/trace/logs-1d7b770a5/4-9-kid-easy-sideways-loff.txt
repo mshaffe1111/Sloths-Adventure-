@@ -1,0 +1,25 @@
+{"stage":"4-9","bot":"kid","setting":"easy","orient":"sideways","wall":298,"end":"shrine","g":287.4,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":169.9,"x":12975,"y":2130,"stuck":"{\"x\":12975,\"y\":2130,\"t\":161.4,\"dur\":8.5,\"what\":\"a 530 px wall ahead, the way on is 270 px up\",\"step\":530,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":257.3,"x":28491,"y":1320,"stuck":"{\"x\":28491,\"y\":1320,\"t\":248.8,\"dur\":8.5,\"what\":\"a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up\",\"step\":270,\"dip\":270,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Easy NEW MEDALS Not a scratch! TIME 4:47 SCORE 7,250 BEST New! PETALS 48/49 FOES 0 HITS 0 Meeca's trail: Tal"}
+  SAID 1.8s x683: BEAT 00-foot
+  SAID 2.5s x858: BEAT 01-turn-line
+  SAID 3.1s x1024: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 7.8s x2050: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.4s x2454: BEAT 02-ring1-frond
+  SAID 10s x2454: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 51.9s x7200: BEAT 03-ring2-crumble
+  SAID 81.4s x9700: DotThis way, Pokey! Try over here.
+  SAID 150.2s x12308: BEAT 04-door-line
+  SAID 161.2s x12928: BEAT 05-door-mouth
+  SAID 170.3s x13219: DotA door! Slide your thumb up to go through.
+  SAID 173.7s x13571: BEAT 06-far-face
+  SAID 177.8s x14423: BEAT 07-ring3-band
+  SAID 214.4s x19906: DotChimes! Wind's coming.
+  SAID 215.1s x20040: Dot+1Chimes! Wind's coming.
+  SAID 217.2s x20396: BEAT 08-ring4-gust
+  SAID 219.5s x20979: DotGusts blow on a beat. Watch the leaves.
+  SAID 241.4s x26465: BEAT 09-ring5-glide
+  SAID 273.3s x32485: BEAT 10-ring6-dead-end
+  SAID 279.3s x33995: BEAT 11-ring6-door
+  SAID 283.6s x35242: BEAT 12-look-down
+  SAID 286.3s x35683: BEAT 13-her-ledge
+  SAID 287.4s x36005: BEAT 14-her-door
+EXIT 0

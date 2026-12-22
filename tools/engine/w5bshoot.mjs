@@ -1,6 +1,7 @@
 /**
  * Stills of 5-1'S OTHER PIECES (ENG-W5B) on the real page at phone size, upright 390x844 and sideways 844x390, 2x, from their toys:
- *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows> [port] [easy]
+ *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows|own|meet> [port] [easy]
+ * (A server already on the port is used, and `ORIENT=upright` or `sideways` takes one way only: keep one server up, run the two ways at once.)
  * (softshoot.mjs's harness.) Each shot's line: his place and the piece's state.
  *   trolley (5-83)  rolling; stopped with its seat out; him walked into it (on bark); him standing on its seat; him sat in its seat; him on its top; home, half seen behind the ferns
  */
@@ -19,14 +20,15 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
 const toyId = TOYS[toyName];
 
-const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+const up = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.ok, () => false);
+const vite = up ? null : spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
-vite.stdout.on('data', (d) => (vout += d));
-vite.stderr.on('data', (d) => (vout += d));
-for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+vite?.stdout.on('data', (d) => (vout += d));
+vite?.stderr.on('data', (d) => (vout += d));
+for (let i = 0; vite && i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
 let shots = 0;
@@ -144,6 +146,46 @@ const SCENES = {
     await h.step(200);
     await h.shot('3-glide-in-landed', state);
   },
+  /** ENG-W5T: an orchid with its own number (5-86's last): he runs past it; how open it is at each distance behind him, the still taken as
+   *  the last of it is on the screen */
+  async own(h) {
+    const o = await h.read(() => { const q = window.__engine().currentStage.proto.w5.shy; return { ...q[q.length - 1], k: q.length - 1 }; });
+    const at = () => h.read((o) => { const e = window.__engine(); return { behind: Math.round(e.player.x - o.x), open: +e.w5.shyView[o.k].open.toFixed(2), fromLeft: Math.round(o.x - e.camera.x) }; }, o);
+    if (process.env.OPENS) await h.read(([k, n]) => { window.__engine().currentStage.proto.w5.shy[k].opens = n; }, [o.k, Number(process.env.OPENS)]);
+    await h.stand(o.x - 420, o.y, 1200);
+    await h.page.keyboard.down('ArrowRight');
+    let shot = false;
+    for (let i = 0; i < 160; i++) {
+      await h.page.clock.runFor(34);
+      const s = await at();
+      if (s.behind > -40) console.log('  run', JSON.stringify(s));
+      if (!shot && s.behind >= 122) { await h.shot('run-past-its-own', at); shot = true; }
+      if (s.behind > 170) break;
+    }
+    await h.page.keyboard.up('ArrowRight');
+    // (and he walks past it and stops there)
+    await h.stand(o.x - 200, o.y, 900);
+    await h.page.keyboard.down('ArrowRight');
+    while ((await at()).behind < 90) await h.page.clock.runFor(34);
+    await h.page.keyboard.up('ArrowRight');
+    await h.step(1200);
+    await h.shot('stopped-just-past-its-own', at);
+  },
+  /** ENG-W5T: a parked trolley sets out the first time he sees it: he arrives while it is parked */
+  async meet(h) {
+    const tr = await h.read(() => { const t = window.__engine().w5.trolleyView[0].tr; return { x0: t.x0, x1: t.x1, y: t.y }; });
+    const at = () => h.read(() => { const e = window.__engine(), v = e.w5.trolleyView[0].st; return { phase: v.phase, off: Math.round(v.x - e.player.x), t: +v.t.toFixed(2) }; });
+    await h.stand(tr.x1 - 1400, tr.y, 200);
+    await h.read(() => { const s = window.__engine().w5; s.trolleySt[0] = { ...s.trolleySt[0], phase: 'home', x: s.trolleyView[0].tr.x1 - 91.2, t: 0, seat: 0, met: false }; });
+    await h.page.keyboard.down('ArrowRight');
+    for (let i = 0; i < 200 && (await at()).phase === 'home'; i++) await h.page.clock.runFor(34);
+    console.log('  set out', JSON.stringify(await at()));
+    for (let i = 0; i < 200 && (await at()).off > 230; i++) await h.page.clock.runFor(34);
+    await h.page.keyboard.up('ArrowRight');
+    await h.shot('meet-1-out-as-he-comes', at);
+    await h.step(1500);
+    await h.shot('meet-2-its-lesson', at);
+  },
   async trolley(h) {
     const tr = await h.read(() => window.__engine().w5.trolleyView.map(({ tr }) => ({ x0: tr.x0, x1: tr.x1, y: tr.y })));
     const st = (i = 0) => h.read((i) => { const e = window.__engine(); const v = e.w5.trolleyView[i].st; return { x: Math.round(v.x), phase: v.phase, seat: v.seat, him: e.w5.softNow.phase }; }, i);
@@ -194,7 +236,7 @@ const SCENES = {
 };
 
 try {
-  {
+  if (vite) {
     const page = await browser.newPage();
     await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 180000 }).catch(() => {});
     for (let t0 = Date.now(); Date.now() - t0 < 300000; ) {
@@ -204,7 +246,7 @@ try {
     await sleep(4000);
     await page.close();
   }
-  for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }]) {
+  for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((o) => !process.env.ORIENT || o.id === process.env.ORIENT)) {
     const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await ctx.route(/script\.google\.com/, (r) => r.abort());
     if (setting === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
@@ -254,7 +296,7 @@ try {
   }
 } finally {
   await browser.close();
-  try { process.kill(-vite.pid); } catch { /* */ }
+  try { if (vite) process.kill(-vite.pid); } catch { /* */ }
 }
 console.log(`shots ${shots}`);
 console.log(errors.length ? `page errors: ${errors.join(' | ')}` : 'no page errors');

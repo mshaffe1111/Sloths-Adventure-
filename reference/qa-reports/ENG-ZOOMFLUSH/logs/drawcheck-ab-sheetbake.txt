@@ -1,0 +1,23 @@
+ENG-ZOOMFLUSH drawcheck A/B, the sheetBake.ts drawSheet call sites (the path Pokey's clips and every baked sheet draw through), per frame at the worst spot, base 590cd46b7 vs head 147af56ec (head lines +2: the import)
+  1-1 land [shrunkOver2_5x] cv: base 1.34 head 1.56  DIFFERS
+  1-1 land [shrunkOver2_5x] sheet: base 1.25 head 1.32  DIFFERS
+  1-2 land [shrunkOver2_5x] cv: base 1.45 head 1.53  DIFFERS
+  1-3 land [shrunkOver2_5x] cv: base 1.25 head 1.25
+  1-3 land [shrunkOver2_5x] sheet: base 0.25 head 0.25
+  1-4 land [shrunkOver2_5x] cv: base 1.48 head 1.5  DIFFERS
+  1-5 land [shrunkOver2_5x] cv: base 1.69 head 1.15  DIFFERS
+  1-5 land [shrunkOver2_5x] sheet: base 0.75 head 0.73  DIFFERS
+  1-6 land [shrunkOver2_5x] cv: base 1.28 head 1.24  DIFFERS
+  1-7 land [shrunkOver2_5x] cv: base 1.47 head 1.44  DIFFERS
+  1-8 land [shrunkOver2_5x] cv: base 2.13 head 1.47  DIFFERS
+  1-9 land [shrunkOver2_5x] cv: base 1.59 head 1.47  DIFFERS
+  2-1 land [shrunkOver2_5x] sheet: base 3.0 head 3.5  DIFFERS
+  2-2 land [shrunkOver2_5x] sheet: base 1.25 head 1.25
+  2-3 land [shrunkOver2_5x] sheet: base 2.41 head 3.38  DIFFERS
+  2-4 land [shrunkOver2_5x] sheet: base 2.55 head 3.0  DIFFERS
+  2-5 land [shrunkOver2_5x] sheet: base 3.22 head 3.44  DIFFERS
+  2-7 land [shrunkOver2_5x] sheet: base 1.5 head 1.55  DIFFERS
+  2-9 land [shrunkOver2_5x] sheet: base 2.56 head 3.41  DIFFERS
+  7-3 land [shrunkOver2_5x] cv: base 2.88 head 2.91  DIFFERS
+  ctest-mix14 land [shrunkOver2_5x] cv: base 2.03 head 1.88  DIFFERS
+3 of 21 equal

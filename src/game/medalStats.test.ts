@@ -5,6 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
+import { softChair, w5Where } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { BUTLER, SOFT, type W5Extras } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
@@ -34,10 +35,11 @@ test("5-2: a tray punched away counts as a cake avoided, and on a clear so does 
   assert.equal(typeof s.quiet, 'boolean');
 });
 
-test('5-1: wiggling free of a soft chair\'s seat counts once for the Silk Shaker (ENG-W5A: a shed is one wiggle-free)', () => {
-  const sim = new RealPlay('5-1', 1);
+test('wiggling free of a soft chair\'s seat counts once for the Silk Shaker (ENG-W5A: a shed is one wiggle-free)', () => {
+  const at = w5Where('a soft chair', (q) => !!softChair(q));
+  const sim = new RealPlay(at.id, at.seed);
   sim.safe = false;
-  const chair = w5Of(sim).chairs!.find((c) => !c.wrapped)!;
+  const chair = softChair(at.st)!;
   sim.stand(chair.x - 40, chair.y);
   for (let i = 0; i < 6 && sim.p.x < chair.x - 4; i++) sim.frame({ right: true });
   for (let i = 0; i < 30 * 2 && !sim.e.w5.held; i++) sim.frame();

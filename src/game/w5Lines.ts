@@ -1,16 +1,19 @@
 /**
  * World 5's lines for Dot: the first-time teaching tips for each piece of play (w5Kit W5_TEACH, said by w5Play.ts where the piece first
- * comes into view) and the stage hints of 5-1, 5-2 and 5-3 (w5Stages.ts), each in the old look's words and in Matt's new-look style
+ * comes into view) and the stage hints of 5-2 to 5-4 (w5Stages.ts, w5Stage54.ts), each in the old look's words and in Matt's new-look style
  * (tips 8 words or fewer that name the thumb move, story lines 12 or fewer, touch words only). dotLines.ts adds these rows to the
  * approved set, so the new look swaps them in the same way; the old look keeps the old words.
  */
+import { RUDE_LINES } from './w5Rude.ts'; // ENG-W5G
 import type { DotLineRow } from './dotLinesData.ts';
 import type { GuideWho } from './dotGuide.ts';
 import { W5_TEACH } from './w5Kit.ts';
+import { FEAST_TEACH as F } from './w5Feast.ts'; // (ENG-W5D)
+import { DARE_TEACH } from './w5Dare.ts'; // [ENG-W5F]
 
 /** a stage hint: where it is said, its words for the screen, the pad and the keys (old look), and its new-look line */
 export interface W5Hint {
-  stage: '5-1' | '5-2' | '5-3' | '5-4' | '5-5';
+  stage: '5-2' | '5-3' | '5-4' | '5-5';
   kind: DotLineRow[3];
   old: string;
   pad?: string;
@@ -22,18 +25,7 @@ export interface W5Hint {
 }
 
 export const W5_HINTS = {
-  // ── 5-1 The Loveliest Place ──
-  s51start: { stage: '5-1', kind: 'info', old: 'The loveliest place on the whole road. Keep running, Pokey, and don\'t stop', text: 'The loveliest place on the road.' },
-  s51carving: { stage: '5-1', kind: 'story', old: 'Meeca carved that. With a hairpin, on the move. She\'s so resourceful', text: 'She carved it with a hairpin. So resourceful.' },
-  s51table: { stage: '5-1', kind: 'story', old: 'A table set for two. That\'s very polite. That\'s what makes it scary', text: 'Very polite. That\'s what makes it scary.' },
-  s51petals: { stage: '5-1', kind: 'info', old: 'Petals all along the high branches. Take them on the run', text: 'Petals up high. Take them on the run.' },
-  // (the second jump, taught where it is first needed: the first gap one jump cannot cross. Everything before it is one jump high)
-  s51double: {
-    stage: '5-1', kind: 'move', old: 'A wide gap. Flick up again in the air to jump twice', pad: 'A wide gap. Press Jump again in the air',
-    keys: 'A wide gap. Press Space again in the air', text: 'Wide gap! Flick up again midair.', gesture: 'double-jump', target: 'far side of the gap',
-  },
-  s51guests: { stage: '5-1', kind: 'story', old: 'All those wrapped-up chairs. Those were guests. They sat down', text: 'Those were guests. They sat down.' },
-  s51end: { stage: '5-1', kind: 'info', old: 'Nearly through the garden. Don\'t slow down now', text: 'Nearly through the garden.' },
+  // (5-1 is a direct level: its lines are dotLinesData.ts's say.5-1.* rows, laid by direct/level51.ts)
   // ── 5-2 Don't Sit ──
   // (the rules are the stage's mechanics, not a story aside: said at once, not after a story line's wait. QA, 2026-10-26)
   s52rules: {
@@ -47,18 +39,14 @@ export const W5_HINTS = {
     text: 'Sleeping spiders. Shh.', target: 'spider',
   },
   // (before the first stump only the second jump climbs, in each stage)
-  s51tall: {
-    stage: '5-1', kind: 'move', old: 'A tall stump. Flick up, then flick up again in the air to climb it', pad: 'A tall stump. Jump, then press Jump again in the air',
-    keys: 'A tall stump. Jump, then press Space again in the air', text: 'Tall stump! Flick up again midair.', gesture: 'double-jump', target: 'top of the stump',
-  },
   s52tall: {
-    stage: '5-2', kind: 'move', old: 'Tall stumps again. Flick up, then flick up again in the air to climb them', pad: 'Tall stumps again. Jump, then press Jump again in the air',
-    keys: 'Tall stumps again. Jump, then press Space again in the air', text: 'Tall stumps. Flick up again midair.', gesture: 'double-jump', target: 'top of the stump',
+    stage: '5-2', kind: 'move', old: 'Tall stumps. Flick up, then flick up again in the air to climb them', pad: 'Tall stumps. Jump, then press Jump again in the air',
+    keys: 'Tall stumps. Jump, then press Space again in the air', text: 'Tall stumps. Flick up again midair.', gesture: 'double-jump', target: 'top of the stump',
   },
-  // (5-2's first wide gap: the second jump again, a reminder)
+  // (5-2's first wide gap, the first in World 5: the second jump, a reminder of World 1's)
   s52double: {
-    stage: '5-2', kind: 'move', old: 'Another wide gap. Flick up again in the air to jump twice', pad: 'Another wide gap. Press Jump again in the air',
-    keys: 'Another wide gap. Press Space again in the air', text: 'Another wide one. Flick up again midair.', gesture: 'double-jump', target: 'far side of the gap',
+    stage: '5-2', kind: 'move', old: 'A wide gap. Flick up again in the air to jump twice', pad: 'A wide gap. Press Jump again in the air',
+    keys: 'A wide gap. Press Space again in the air', text: 'A wide gap. Flick up again midair.', gesture: 'double-jump', target: 'far side of the gap',
   },
   s52chair: { stage: '5-2', kind: 'story', old: 'Don\'t even think about sitting. You\'d be a chair, Pokey. You\'d be, forever, a very still chair', text: 'You\'d be a chair. Forever, a very still chair.' },
   s52all: { stage: '5-2', kind: 'info', old: 'Threads, cakes and chairs, all at once. Slow and steady, but never still', text: 'Keep going. Don\'t stop anywhere soft.' },
@@ -115,6 +103,22 @@ const TEACH_ROWS: DotLineRow[] = [
   ['w5.stump', '', 'guide', 'info', T.stump, T.stump, null, null, 'stump'],
   ['w5.trolley', '', 'guide', 'info', T.trolley, T.trolley, null, null, 'trolley'],
   ['w5.bloom', '', 'guide', 'info', T.bloom, T.bloom, null, null, 'bloom'],
+  // ── ENG-W5C ──
+  ['w5.follow', '', 'guide', 'info', T.follow, T.follow, null, null, 'chair'],
+  ['w5.back', '', 'guide', 'info', T.back, T.back, null, null, 'chair'],
+  // (ENG-W5E)
+  ['w5.pads', '', 'guide', 'info', T.pads, T.pads, null, null, 'leaf pad'],
+  ['w5.silkline', '', 'guide', 'info', T.silkline, T.silkline, null, null, 'silk line'],
+  // ENG-W5G (the words: w5Rude.ts RUDE_LINES)
+  ['w5.rail', '', 'guide', 'info', T.rail, T.rail, null, null, 'trolley'],
+  ['w5.cloth', '', 'guide', 'info', RUDE_LINES.cloth, RUDE_LINES.cloth, null, null, 'cloth'],
+  ['w5.tug', '', 'guide', 'info', RUDE_LINES.tug, RUDE_LINES.tug, null, null, 'ribbon'],
+  ['w5.pour', '', 'guide', 'info', RUDE_LINES.pour, RUDE_LINES.pour, null, null, 'tea'],
+  ['w5.cup', '', 'guide', 'info', RUDE_LINES.cup, RUDE_LINES.cup, null, null, 'cup'],
+  // ── ENG-W5H ──
+  ['w5.moon', '', 'guide', 'info', T.moon, T.moon, null, null, 'moonflower'],
+  ['w5.room', '', 'guide', 'info', T.room, T.room, null, null, 'door'],
+  // ── /ENG-W5H ──
   ['w5.chair', '', 'guide', 'info', T.chair, 'Soft chairs. They keep whoever sits.', null, null, 'soft chair'],
   ['w5.cake', '', 'guide', 'info', T.cake, 'Cakes make you slow!', null, null, 'cake'],
   ['w5.ate', '', 'guide', 'help', T.ate, 'That cake made you slow. Keep sliding.', null, null, 'pokey'],
@@ -128,6 +132,17 @@ const TEACH_ROWS: DotLineRow[] = [
   ['w5.cocoon', '', 'guide', 'info', T.cocoon, 'Somebody\'s in there!', null, null, 'cocoon'],
   ['w5.silk', '', 'guide', 'move', T.silk, 'Flick up into the silk to swing.', 'Then flick up and forward to let go.', 'flick-up', 'vine'],
   ['w5.spider', '', 'guide', 'info', T.spider, 'Spiders! These ones are soft.', null, null, 'spider'],
+  // (ENG-W5D: the feast's; the sniffs' three are said as they happen)
+  ['w5.jelly', '', 'guide', 'info', F.jelly, F.jelly, null, null, 'jelly'],
+  ['w5.cookie', '', 'guide', 'info', F.cookie, F.cookie, null, null, 'cookie'],
+  ['w5.shell', '', 'guide', 'info', F.shell, F.shell, null, null, 'shell'],
+  ['w5.sniff1', '', 'guide', 'story', F.sniff1, F.sniff1, null, null, null],
+  ['w5.sniff2', '', 'guide', 'story', F.sniff2, F.sniff2, null, null, null],
+  ['w5.sniff3', '', 'guide', 'story', F.sniff3, F.sniff3, null, null, null],
+  // [ENG-W5F] (the golden orchid posts and the warm steam, w5Dare.ts)
+  ['w5.post', '', 'guide', 'info', DARE_TEACH.post, DARE_TEACH.post, null, null, 'post'],
+  ['w5.warmSteam', '', 'guide', 'info', DARE_TEACH.warmSteam, DARE_TEACH.warmSteam, null, null, 'teapot'],
+  ['w5.plant', '', 'guide', 'info', DARE_TEACH.plant, DARE_TEACH.plant, null, null, 'post'],
   ['w5.step', '', 'guide', 'help', W5_STEP_HELP, 'Keep sliding forward as you flick up.', null, 'flick-up', 'step'],
 ];
 
@@ -139,6 +154,12 @@ const TEACH_ROWS: DotLineRow[] = [
 export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   // (the soft rule's first line: about the ground, said even to a phone that has slid before; its seat's line is help, always said)
   'w5.soft', 'w5.stump', 'w5.trolley', 'w5.bloom',
+  'w5.follow', 'w5.back', // ENG-W5C
+  'w5.pads', 'w5.silkline', // (ENG-W5E)
+  'w5.jelly', 'w5.cookie', 'w5.shell', // (ENG-W5D)
+  'w5.post', 'w5.warmSteam', 'w5.plant', // [ENG-W5F]
+  'w5.cloth', 'w5.tug', 'w5.pour', 'w5.cup', 'w5.rail', // ENG-W5G
+  'w5.moon', 'w5.room', // ENG-W5H
   'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-2.rules', 'hint.5-2.doze', 'hint.5-4.chain',
 ]);
@@ -195,7 +216,7 @@ const sceneId = (l: W5SceneLine) => `scene.5-5.pouch.${l.id}`;
 const POUCH_ROWS: DotLineRow[] = W5_POUCH.map((l) => [sceneId(l), '5-5', 'stage hint', 'story', l.text, l.text, null, null, null]);
 
 /** who says each scene line (dotLines.ts engineGuideLine: the engine hands over only words, and a scene has more than Dot in it) */
-export const W5_SPEAKERS: ReadonlyMap<string, GuideWho> = new Map(W5_POUCH.map((l) => [sceneId(l), l.who]));
+export const W5_SPEAKERS: ReadonlyMap<string, GuideWho> = new Map([...W5_POUCH.map((l) => [sceneId(l), l.who] as const), ['w5.sniff2', 'Pokey'] as const]); // (ENG-W5D: the second sniff's line is his)
 /** the scene's lines follow one another with a breath between, not a story aside's long wait (dotGuide.ts GuideLine.scene) */
 export const W5_SCENE_IDS: ReadonlySet<string> = new Set(W5_POUCH.map(sceneId));
 

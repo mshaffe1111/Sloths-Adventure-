@@ -6,6 +6,7 @@
  * starting with an animal at hand). And the steps: nothing before the second jump is taught needs more than one plain jump (1-1's
  * stepping-stone numbers), and the stuck-helper still speaks at a step in World 5, over the silk's warning.
  */
+import { w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -41,7 +42,7 @@ const STEP_LINES = [W5_STEP_HELP, W5_STEP_HELP_PAD, W5_STEP_HELP_KEYS];
 const WALL_LINES = [stuckLine('screen'), stuckLine('pad'), stuckLine('keys')];
 
 type Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info; w54info?: W54Info; proto: { w5: W5Extras } };
-type Id = '5-1' | '5-2' | '5-3' | '5-4';
+type Id = '5-2' | '5-3' | '5-4';
 const build = (id: Id, s: number) => buildProtoStage(levelConfig(id), s, HAND_STAGES[id]) as Built;
 const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
 // (a phone: the lines in their touch words, lessons.ts lessonInputMode)
@@ -215,10 +216,10 @@ function lessonsOf(id: Id, st: Built): Lesson[] {
   const w = st.proto.w5;
   const out: Lesson[] = [];
   const dl = st.w5info?.doubleLesson;
-  if (dl) out.push({ name: 'the second jump', text: (id === '5-1' ? W5_HINTS.s51double : W5_HINTS.s52double).old, at: dl.edge, move: 'double' });
+  if (dl) out.push({ name: 'the second jump', text: W5_HINTS.s52double.old, at: dl.edge, move: 'double' });
   const tl = st.w5info?.tallLesson;
-  if (tl) out.push({ name: 'the tall stumps', text: (id === '5-1' ? W5_HINTS.s51tall : W5_HINTS.s52tall).old, at: tl.at, move: 'double' });
-  if (id === '5-1' || id === '5-3') {
+  if (tl) out.push({ name: 'the tall stumps', text: W5_HINTS.s52tall.old, at: tl.at, move: 'double' });
+  if (id === '5-3') {
     // the first awake spider: its line before it can notice him (and, once it is on screen, crouch)
     const sp = st.enemies.filter((e) => e.type === 'spider').sort((a, b) => a.x - b.x)[0];
     out.push({ name: 'the jumping spider', text: W5_TEACH.spider, at: sp.x, reach: SPIDER5.sense });
@@ -262,7 +263,7 @@ function lessonsOf(id: Id, st: Built): Lesson[] {
   return out;
 }
 
-for (const id of ['5-1', '5-2', '5-3', '5-4'] as const) {
+for (const id of ['5-2', '5-3', '5-4'] as const) {
   test(`${id}: holding right from the start, every first-time line comes before its thing is within reach (old look and new)`, () => {
     const problems: string[] = [];
     for (const seed of process.env.W5_ORDER_SEEDS === '16' ? SEEDS : SEEDS.slice(0, 4)) {
@@ -343,8 +344,8 @@ test('the new look says a tip about a new thing even when its move was done earl
 
 test("Matt's line rules: World 5's new tips are 8 words or fewer, and the cake and the Butler say what they do", () => {
   const words = (s: string) => s.trim().split(/\s+/).length;
-  for (const text of [W5_TEACH.cake, W5_TEACH.ate, W5_TEACH.butler, W5_HINTS.s52doze.old, W5_HINTS.s51double.old, W5_HINTS.s52double.old, W5_HINTS.s51tall.old, W5_HINTS.s52tall.old, W5_STEP_HELP, W5_HINTS.s52rules.old]) {
-    const l = engineGuideLine(text, '5-2', { dot: true }) ?? engineGuideLine(text, '5-1', { dot: true })!;
+  for (const text of [W5_TEACH.cake, W5_TEACH.ate, W5_TEACH.butler, W5_HINTS.s52doze.old, W5_HINTS.s52double.old, W5_HINTS.s52tall.old, W5_STEP_HELP, W5_HINTS.s52rules.old]) {
+    const l = engineGuideLine(text, '5-2', { dot: true })!;
     assert.ok(words(l.text) <= 8 || l.key.endsWith('rules'), `"${l.text}" is ${words(l.text)} words`);
   }
   assert.match(engineGuideLine(W5_TEACH.cake, '5-2')!.text, /slow/i);
@@ -355,7 +356,8 @@ test("Matt's line rules: World 5's new tips are 8 words or fewer, and the cake a
   assert.doesNotMatch(engineGuideLine(W5_TEACH.butler, '5-2')!.text, /tap|punch/i);
 });
 
-for (const id of ['5-1', '5-2'] as const) {
+// (5-2 since 12-22: the direct 5-1 asks no second jump at all, directLevel51.test.ts "one plain jump")
+for (const id of ['5-2'] as const) {
   test(`${id}: before the second jump is taught, every step is one plain jump high (1-1's numbers), and the lesson is at the first gap that needs it`, () => {
     for (const s of SEEDS) {
       const st = build(id, s);
@@ -366,50 +368,19 @@ for (const id of ['5-1', '5-2'] as const) {
       const firstDouble = inf.gaps.find((g) => g.double)!;
       assert.equal(dl.edge, firstDouble.edge, `seed ${s}: taught at the first wide gap`);
       for (const g of inf.gaps.filter((q) => q.edge < dl.edge)) assert.ok(!g.double && g.far - g.edge <= reachJump(0, false) * 0.95, `seed ${s}: a wide gap before the lesson`);
-      if (id === '5-1') {
-        const before = inf.stumps.filter((q) => q.x < dl.edge);
-        assert.ok(before.length >= 2, `seed ${s}: stumps to practise on`);
-        assert.equal(before[0].h, W5_PLAIN_STUMPS.first);
-        for (const q of before) assert.ok(!q.taught && (W5_PLAIN_STUMPS.steps as readonly number[]).includes(q.h) || q.h === W5_PLAIN_STUMPS.first, `seed ${s}: a ${q.h} px stump at ${q.x}`);
-        // nothing else on the way up to it is taller than a plain hop: every solid face rising from the path is 70 px or less
-        for (const p of st.platforms) {
-          if (p.x >= dl.edge || p.style === 'branch') continue;
-          if (p.y + p.height >= G - 2 && p.y < G) assert.ok(G - p.y <= 70, `seed ${s}: a ${G - p.y} px face at ${p.x}`);
-        }
-      }
     }
   });
 }
 
-test('5-1 in the real engine: each stump before the lesson climbed with one plain jump (no second jump), running up to it', () => {
-  for (const seed of [1, 38, 75]) {
-    const st = build('5-1', seed);
-    for (const q of st.w5info.stumps.filter((s) => !s.taught)) {
-      const sim = new RealPlay('5-1', seed);
-      sim.stand(q.x - 180, G);
-      let landed = false, held = 0;
-      for (let i = 0; i < 60 && !landed; i++) {
-        const near = q.x - sim.p.x < 70 && sim.p.grounded && sim.p.y === G && held === 0;
-        if (near) held = 7;
-        sim.frame({ right: true, press: near, jump: held > 0 });
-        held = Math.max(0, held - 1);
-        // (up on it, or over it and on the ground past it: either way the one jump got him past the step)
-        if (sim.p.grounded && (Math.abs(sim.p.y - (G - q.h)) < 2 || sim.p.x > q.x + 60)) landed = true;
-        assert.ok(!sim.p.isDoubleJumping, 'one jump only');
-      }
-      assert.ok(landed, `seed ${seed}: the ${q.h} px stump at ${q.x}, one jump`);
-    }
-  }
-});
-
-test('World 5: jumping again and again at a step, the stuck-helper speaks, and standing on bark to read it costs nothing (5-1 and 5-2)', () => {
-  for (const id of ['5-1', '5-2'] as const) {
-    const st = build(id, 1);
+test('World 5: jumping again and again at a step, the stuck-helper speaks, and standing on bark to read it costs nothing', () => {
+  // (found by property: a stage and layout with a step one jump climbs and a stump only the second jump climbs)
+  {
+    const { id, seed, st } = w5Where('a low stump and a tall one', (q) => q.w5info.stumps.some((z) => z.h <= 100) && q.w5info.stumps.some((z) => z.h > 100));
     // a step one jump climbs (a plain stump), and one only the second jump climbs (a tall stump, after the lesson)
     const low = st.w5info.stumps.find((s) => s.h <= 100)!;
     const tall = st.w5info.stumps.find((s) => s.h > 100);
     for (const [q, line] of [[low, W5_STEP_HELP], ...(tall ? [[tall, stuckLine('keys')]] : [])] as Array<[{ x: number; h: number }, string]>) {
-      const sim = new RealPlay(id, 1);
+      const sim = new RealPlay(id, seed);
       sim.safe = false;
       // (the harness turns the stuck-helper off as cosmetic, realPlay.ts: here it is what is tested)
       delete (sim.e as Record<string, unknown>).watchForStuck;
@@ -437,8 +408,8 @@ test('World 5: jumping again and again at a step, the stuck-helper speaks, and s
   }
 });
 
-test('5-1, 5-2 and 5-3: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up', () => {
-  for (const id of ['5-1', '5-2', '5-3'] as const) {
+test('5-2 and 5-3: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up', () => {
+  for (const id of ['5-2', '5-3'] as const) {
     for (const s of SEEDS) {
       const st = build(id, s);
       const hearts = st.collectibles.filter((c) => c.type === 'heart');
@@ -573,7 +544,7 @@ test('5-5: holding right from the start, every first-time line comes before its 
     const st = buildProtoStage(levelConfig('5-5'), seed, HAND_STAGES['5-5']) as Built;
     const ls = lessons55(st);
     // (on to the shrine: the pouch scene, from the rest branch on, plays out over most of the stage)
-    const run = holdRight('5-5' as '5-1', seed, st.exitTotemX - 100, { lessons: true });
+    const run = holdRight('5-5' as '5-2', seed, st.exitTotemX - 100, { lessons: true });
     // (he has run past every cocoon: the shrine is sealed, and he has a minute there, going back for them)
     const shown = newLookShown55(run, 60);
     if (process.env.W5_ORDER_DEBUG) {
@@ -614,7 +585,7 @@ test("5-5, strolling in at a reader's pace or running: the cocoons' line is up b
     const st = buildProtoStage(levelConfig('5-5'), seed, HAND_STAGES['5-5']) as Built;
     const first = Math.min(...st.proto.w5.cocoons!.map((c) => c.x));
     for (const stroll of [0.3, 0.5, 0]) {
-      const run = holdRight('5-5' as '5-1', seed, first + 300, { lessons: true, stroll });
+      const run = holdRight('5-5' as '5-2', seed, first + 300, { lessons: true, stroll });
       const shown = newLookShown55(run);
       const n = shown.get(keyOf('5-5', W5_TEACH.cocoon));
       const pace = `${stroll ? `strolling (${stroll})` : 'running'}`;
@@ -630,12 +601,16 @@ test("5-5, strolling in at a reader's pace or running: the cocoons' line is up b
 
 // ───────────────────────────── QA 2 (Sally, 5-1 and 5-2 on v196, 320x782 upright) ─────────────────────────────
 
-test('5-1 in the real engine: the first tall stump after the lesson is climbed by a standing double flick, however quick the second flick, and not by one jump', () => {
-  for (const seed of SEEDS.slice(0, 6)) {
-    const tl = build('5-1', seed).w5info.tallLesson!;
+test('in the real engine: the first tall stump after its line is climbed by a standing double flick, however quick the second flick, and not by one jump', () => {
+  // (5-2's: the layouts that lay a tall stump, found; none is a failure)
+  const id = '5-2';
+  const seeds = Array.from({ length: 40 }, (_, i) => i + 1).filter((q) => build(id, q).w5info.tallLesson).slice(0, 6);
+  assert.ok(seeds.length >= 4, `tall stumps on ${seeds.length} layouts`);
+  for (const seed of seeds) {
+    const tl = build(id, seed).w5info.tallLesson!;
     assert.equal(tl.h, W5_FIRST_TALL, `seed ${seed}`);
     const flick = (dx: number, k: number, one = false) => {
-      const sim = new RealPlay('5-1', seed);
+      const sim = new RealPlay(id, seed);
       // (a thumb on the glass: the default jump help, jumpHelp.ts, leans a second jump taken with nothing steering)
       (sim.input as unknown as { source: string }).source = 'gesture';
       sim.stand(tl.at - dx, G);
@@ -656,10 +631,12 @@ test('5-1 in the real engine: the first tall stump after the lesson is climbed b
   }
 });
 
-test('5-1 and 5-2: the second jump\'s tip and the tall stump\'s go once he is on the ground past their spot, done or not', () => {
-  for (const id of ['5-1', '5-2'] as const) {
+test('5-2: the second jump\'s tip and the tall stump\'s go once he is on the ground past their spot, done or not', () => {
+  // (layout 1, and the first layout that also lays a tall stump: both tips)
+  const tall = w5Where('a tall stump\'s tip', (q) => !!q.w5info.tallLesson);
+  for (const [id, seed] of [['5-2', 1], [tall.id, tall.seed]] as const) {
     forgetTips(id);
-    const sim = new RealPlay(id, 1);
+    const sim = new RealPlay(id, seed);
     const st = sim.stage as unknown as Built;
     const passed: Array<{ text: string; x: number }> = [];
     (sim.e as unknown as { callbacks: { onGuide: (t: string, s: number, p?: boolean) => void } }).callbacks.onGuide = (text, _s, p) => {
@@ -682,12 +659,12 @@ test('5-1 and 5-2: the second jump\'s tip and the tall stump\'s go once he is on
       hold--;
       assert.ok(!sim.p.isDoubleJumping);
     }
-    const tip = (id === '5-1' ? W5_HINTS.s51double : W5_HINTS.s52double).old;
+    const tip = W5_HINTS.s52double.old;
     const gone = passed.find((q) => q.text === tip);
     assert.ok(gone, `${id}: the wide gap's tip was never taken down (${passed.map((q) => q.text).join(' | ')})`);
     assert.ok(gone.x >= gap.far + 60 && gone.x < gap.far + 400, `${id}: taken down at ${Math.round(gone.x)}, the gap's far side at ${gap.far}`);
     if (tl && tl.at < end - 400) {
-      const tt = passed.find((q) => q.text === (id === '5-1' ? W5_HINTS.s51tall : W5_HINTS.s52tall).old);
+      const tt = passed.find((q) => q.text === W5_HINTS.s52tall.old);
       assert.ok(tt && tt.x > tl.at, `${id}: the tall stump's tip`);
     }
     // the new look: that clears the line from Dot's queue, up or waiting, once it has had its minimum time (DotGuide.tsx passedLine)

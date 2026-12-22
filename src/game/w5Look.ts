@@ -865,7 +865,10 @@ export function drawThread(ctx: CanvasRenderingContext2D, x0: number, x1: number
 }
 
 /** a liana made of silk (World 5's silk lines): a pale, shining strand with a few dew beads, swung about its top */
-export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number }, ang: number, t: number) {
+export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number; slip?: { thin: number } }, ang: number, t: number) {
+  // (ENG-W5E: a line about to let go draws out thin and pale, trembling)
+  const thin = v.slip?.thin ?? 0;
+  if (thin > 0) ang += Math.sin(t * 60) * 0.006 * thin;
   const len = v.bottomY - v.topY;
   const tipX = v.x + Math.sin(ang) * len;
   const tipY = v.topY + Math.cos(ang) * len;
@@ -875,7 +878,7 @@ export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; to
   ctx.lineCap = 'round';
   for (const [c, lw] of [['rgba(255, 236, 190, 0.45)', 11], ['rgba(70, 50, 90, 0.75)', 7], ['#fbf6ff', 4.4], ['rgba(255, 255, 255, 0.95)', 1.6]] as const) {
     ctx.strokeStyle = c;
-    ctx.lineWidth = lw;
+    ctx.lineWidth = lw * (1 - 0.72 * thin);
     ctx.beginPath();
     ctx.moveTo(v.x, v.topY);
     ctx.quadraticCurveTo(midX, midY, tipX, tipY);
@@ -967,29 +970,6 @@ export function drawSilkSheet(ctx: CanvasRenderingContext2D, x0: number, x1: num
     ctx.arc(lx, bottom - 26 + Math.sin(t * 0.8 + lx * 0.05) * 3, 6, 0, Math.PI);
     ctx.fill();
   }
-  ctx.restore();
-}
-
-/**
- * silk creeping up Pokey (feet at x, y), `silk` 0..1 of the way: a pale veil over him as it thickens, strands tying him to the ground,
- * and wraps of thread from the ground up, each with a dark edge so it reads in the golden light. QA v198 could not see it on him (the
- * thin white loops were lost against his fur and the gold), so being stuck seemed to come from nowhere.
- */
-export function drawSilkOnPokey(ctx: CanvasRenderingContext2D, x: number, y: number, silk: number, t: number, splat = true) {
-  if (silk <= 0.02) return;
-  const k = Math.min(1, silk);
-  // painted (Matt 2026-10-29, repeating effects are painted; it was a code veil, strands and stroked wrap rings): the web splat pinning
-  // his feet to the ground (`splat`: not on a seat narrower than it, w5Play.ts), and the cocoon's wrapped silk (bossFx.ts) climbing him
-  // from the feet up as it takes hold, breathing a touch
-  if (splat) drawFx(ctx, 'webSplat', x, y + 3, 54 + 30 * k, { ay: 0.6, alpha: Math.min(1, k * 2.2) * 0.95 });
-  const ch = 96, cw = 50;
-  const top = y + 2 - (8 + 58 * k);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(x - cw, top, cw * 2, y + 6 - top);
-  ctx.clip();
-  // (the cocoon's top tenth is its thread: kept above the clip, so only the wrapped body shows)
-  drawFx(ctx, 'cocoon', x, y + 6, cw * (1 + 0.02 * Math.sin(t * 2.2)), { h: ch, ay: 1, alpha: 0.55 + 0.35 * k });
   ctx.restore();
 }
 

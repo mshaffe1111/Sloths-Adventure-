@@ -32,6 +32,9 @@ export interface TempoSpec {
   /** where the drum doubles as laid (world x, [x0, x1)): written by the pipeline from `doubleIn`, never by a brief. The engine passes
    *  `doubled` to the drum while Pokey's middle is inside one (engine.ts drumStep; audio/drum.ts drumHits) */
   double?: ReadonlyArray<{ x0: number; x1: number }>;
+  /** the drum is never heard (ENG-W5E, for 5-4 and 5-5): the stage keeps its bar only for its lianas (every hand-made stage's lianas swing on
+   *  one), and everything on the bar goes on as ever (engine.ts drumStep) */
+  silent?: true;
 }
 
 /** the drum doubles at x: inside one of the tempo's laid spans */

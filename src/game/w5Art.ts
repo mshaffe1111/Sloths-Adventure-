@@ -396,3 +396,24 @@ export function drawW5b(ctx: CanvasRenderingContext2D, n: W5BPiece, x: number, b
   ctx.restore();
   return true;
 }
+
+// ───────────── ENG-W5C ───────────── (the polite chairs' stand-ins, w5ChairsLook.ts: a part of a piece already painted, in a box)
+/** the dining table's top with its darker edge (2; tools/art/w5/tabletop.py bakes it from the first sheet's lace board) */
+let imgTop: HTMLImageElement | null = null, readyTop = false;
+function topReady(): boolean {
+  if (!imgTop && typeof Image !== 'undefined') {
+    const im = (imgTop = new Image());
+    im.onload = () => { readyTop = true; };
+    im.onerror = () => { imgTop = null; };
+    im.src = new URL('../assets/w5tree/w5-tabletop.webp', import.meta.url).href;
+  }
+  return readyTop;
+}
+/** draw the sheet rect `r` of the first (0) or second (1) World 5 props sheet, or the table's top (2), to fill the box (x, y, w, h). False until it has loaded */
+export function drawW5Part(ctx: CanvasRenderingContext2D, sheet: 0 | 1 | 2, r: readonly [number, number, number, number], x: number, y: number, w: number, h: number): boolean {
+  if (!(sheet === 2 ? topReady() : sheet ? w5bArtReady() : w5ArtReady())) return false;
+  ctx.drawImage((sheet === 2 ? imgTop : sheet ? imgB : img)!, r[0], r[1], r[2], r[3], x, y, w, h);
+  return true;
+}
+// ENG-W5D: the first sheet itself, for the feast's one lookup (w5FeastArt.ts: its stand-ins are cut from it); null until it has loaded
+export const w5Sheet = (): HTMLImageElement | null => (w5ArtReady() ? img : null);

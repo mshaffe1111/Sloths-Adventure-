@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const [W, out] = process.argv.slice(2); const I = (p: string) => import(W + p);
+await I('/src/game/headlessDom.ts');
+const { generateAllLevels } = await I('/src/game/worldsData.ts'); const { buildGen2Stage } = await I('/src/game/gen2/pipeline.ts'); const { listedStage, playFinish } = await I('/src/game/gen2/listed.ts');
+const lr = await I('/tools/engine/listRules.ts'); const { findRoute } = await I('/tools/inspect/route.ts'); const { withGoals } = await I('/src/game/goals.ts');
+const src = fs.readFileSync(W + '/tools/engine/listRules.ts', 'utf8'); const m = /import \{([^}]*pickRoute[^}]*)\} from '([^']+)'/.exec(src)!; const { pickRoute } = await import(new URL(m[2], 'file://' + W + '/tools/engine/').href);
+const id = '1-7', row = listedStage(id)!, config = { ...generateAllLevels().find((l: any) => l.id === id)!, unlocked: true };
+const st: any = buildGen2Stage({ config, kit: row.kit(), seed: 8, difficulty: 'normal' }); const played = playFinish(row, structuredClone(st), 'normal');
+console.log('quiet', JSON.stringify(lr.quietOf(config, st, (s: any, d: any) => playFinish(row, s, d))));
+const R: any = pickRoute(config.objectiveType, withGoals({ ...played } as never) as never); console.log('used keys', Object.keys(R.used), 'route keys', Object.keys(R.used.route ?? R.used.r ?? {}));
+fs.writeFileSync(out, JSON.stringify({ used: R.used.route ?? R.used.r ?? R.used, plats: st.platforms.map((p: any) => ({ id: p.id, x: p.x, y: p.y, w: p.width, h: p.height, type: p.type })), vines: st.vines }, (k, v) => (k === 'stage' ? undefined : v)));
