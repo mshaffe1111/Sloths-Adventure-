@@ -43,6 +43,10 @@ Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and fau
 - **Story lines** can wait `on` these moments: `pads:<id>:heard` (a round played through while he waits), `pads:<id>:crossed`, `bell`,
   `silk:<id>` (as he grabs it; a line with no id: `silk:0`, `silk:1` in the level's order), `bow`. `says: [{ x, text, story: 'Dot', on: 'bow' }]`; the maker
   refuses a moment the level's own rows do not publish (`webMomentNames`).
+- **Webs in a one-screen room** (`rooms`, 440 x 460 at most) may be flown over, but never to the DOOR: with every leaf shut the maker follows his best
+  flights from the door in, floor to floor and up every vine and line, and throws, naming the way, if the door out is reached. Out of reach: 218 px up
+  at any distance; 196 up across 272; 204 across 250; 210 across 226. It does NOT read a steam column, a soft bed's throw or a seat that carries him.
+  It does not ask that EACH web is needed: with two on two storeys, look yourself that he can't hop from below onto the upper one's leaves.
 - **Rooms (5-9)**: `w5.web.restartRoom(box, t, player)`; a tune begins again at its first note.
 
 **The times** (s): bud 0.6, a note every 1.35, open and still 1.2, then a 1.4 yellow fold he can still stand on; Easy the same tune, each leaf
