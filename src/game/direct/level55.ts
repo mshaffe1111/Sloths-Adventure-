@@ -58,17 +58,17 @@ const glide = (x: number, y: number, mid: number, ty: number, shares: readonly n
 
 /** the heights (y of a top; y grows down) */
 export const Y = {
-  start: 2700, first: 2650, basin: 2640, high: 2320, second: 2450, low: 2250, lip: 2190, perch: 2336, soft: 2220, third: 2110, lamps: 2010,
+  start: 2700, first: 2650, basin: 2640, high: 2320, second: 2450, low: 2250, lip: 2190, perch: 2336, soft: 2220, third: 2110, bank: 1838, lamps: 2010,
   stair: 1720, look: 1440, foot: 1690, wilted: 1240, islet: 1132, mid: 1028, liana: 986, top: 750, last: 634, height: 3300,
 } as const;
 /** where each piece stands */
 export const X = {
-  spawn: 180, gold: [960, 5150, 10150], wilted: [16620, 17310],
-  steady: 2750, basinPot: 4650, breath: 5640, third: 10800, lift: [14570, 15310], one: 16980, two: 17660,
+  spawn: 180, gold: [960, 5150, 10150], wilted: [16870, 17560],
+  steady: 2750, basinPot: 4650, breath: 5640, third: 10800, lift: [14820, 15560], one: 17230, two: 17910,
   nook: [5330, 5500], keepsake: 5410,
-  lianas: [11732, 19300],
-  flags: { first: 2280, high: 3640, low: 5935, high2: 5965, lip: 7930, lamps: 12160, lamps2: 13600, look: 15740, foot: 16425, basket: 18715 },
-  lookLip: 15940, lip: 16740,
+  lianas: [11982, 19550],
+  flags: { first: 2280, high: 3640, low: 5935, high2: 5965, lip: 7930, lamps: 12410, lamps2: 13850, look: 15990, foot: 16675, basket: 18965 },
+  lookLip: 16190, lip: 16990,
 } as const;
 
 export function build55(s: Setting): DirectLayout {
@@ -150,39 +150,42 @@ export function build55(s: Setting): DirectLayout {
 
   // 5 THE THIRD POST, the dear one; then the hardest piece. A missed note lands on the pot's own bark: he rides again
   beat('5a the third post', 9900, 10400, { floors: [bark(9900, 10400, Y.third)], posts: [at(X.gold[2], Y.third)], petals: [petal(10000, Y.third), petal(10340, Y.third, 60)] });
-  beat('5b glide, steam, two notes', 10400, 11540, {
-    climbs: [{ x: 11416, top: Y.third - 20, bottom: Y.third + 170 }],
-    floors: [bark(10655, 11440, Y.third + 170), bark(11440, 11540, Y.third - 20), bough(11095 - more(15), 11270, Y.third - 80)],
+  beat('5b glide, steam, two notes', 10400, 11600, {
+    // (a missed note: down onto the pot's own bark, back to the pot, and ride again. No vine out of there: hung by the bank it was caught in
+    //  the air with both leaves shut, hung by the perch it was a way round the pot. The bank past the notes stands out of any flight)
+    floors: [bark(10655, 11600, Y.third + 170), bough(11095 - more(15), 11270, Y.third - 80)],
     steam: [{ x: X.third, floor: Y.third + 170, top: Y.third - 280, breath: { rest: 1.6, offset: 2 } }],
-    pads: [{ id: 'high', at: [{ x: 11346, y: Y.third - 80, n: 1 }, { x: 11494, y: Y.third - 110, n: 3 }] }],
-    petals: [petal(10480, Y.third, 84), petal(10590, Y.third, 0), petal(X.third, 1990, 0), petal(X.third + 60, 1890, 0), petal(11420, Y.third - 95, 110)],
+    pads: [{ id: 'high', at: [{ x: 11336, y: Y.third - 144, n: 1 }, { x: 11480, y: Y.third - 208, n: 3 }] }],
+    petals: [petal(10480, Y.third, 84), petal(10590, Y.third, 0), petal(X.third, 1990, 0), petal(X.third + 60, 1890, 0), petal(11408, Y.third - 176, 110)],
   });
-  beat('5c the liana', 11540, 11930, { lianas: [{ x: X.lianas[0], top: Y.third - 490, bottom: Y.third - 80 }], petals: [petal(11860, Y.lamps, 130)] });
+  beat('5c the liana', 11600, 12180, {
+    floors: [bark(11600, 11794, Y.bank)], lianas: [{ x: X.lianas[0], top: Y.bank - 430, bottom: Y.bank - 20 }], petals: [petal(11690, Y.bank), petal(12110, Y.lamps, 130)],
+  });
   // 5d THE LAMPS: a breath, two hollows with a bough over each: a bed under the first, a stump's secret on the second
-  beat('5d the lamps', 11930, 14360, {
+  beat('5d the lamps', 12180, 14610, {
     floors: [
-      bark(11930, 12300, Y.lamps), bark(12300, 12560, 1960), bark(12560, 13360, 2080), bough(12640, 13300, 1900),
-      bark(13360, 13820, 1990), bark(13820, 14360, 2060), bough(13880, 14310, 1880),
+      bark(12180, 12550, Y.lamps), bark(12550, 12810, 1960), bark(12810, 13610, 2080), bough(12890, 13550, 1900),
+      bark(13610, 14070, 1990), bark(14070, 14610, 2060), bough(14130, 14560, 1880),
     ],
-    flags: [at(F.lamps, Y.lamps), at(F.lamps2, 1990)], softBeds: [{ kind: 'mossBed', x: 12980, floor: 2080 }], stumps: [{ x: 14100, floor: 1880, id: 'lamps' }],
-    shyOrchids: [at(12430, 1960), at(13440, 1990), at(13710, 1990)],
+    flags: [at(F.lamps, Y.lamps), at(F.lamps2, 1990)], softBeds: [{ kind: 'mossBed', x: 13230, floor: 2080 }], stumps: [{ x: 14350, floor: 1880, id: 'lamps' }],
+    shyOrchids: [at(12680, 1960), at(13690, 1990), at(13960, 1990)],
     petals: [
-      petal(12290, Y.lamps, 70), petal(12500, 1960), petal(12760, 1900), petal(12960, 1900, 50), petal(13160, 1900), petal(12980, 2080, 70),
-      petal(14240, 1880, 60), 
+      petal(12540, Y.lamps, 70), petal(12750, 1960), petal(13010, 1900), petal(13210, 1900, 50), petal(13410, 1900), petal(13230, 2080, 70),
+      petal(14490, 1880, 60), 
     ],
   });
 
   // 6 THE TURN. Two pots lift him to the LOOKOUT, the second one breathing; from there, level with the bare tree: over there, up it, a grey
   //   post. Down to its foot (the plain flag), and up two bare vines, nothing on them. In sight from the lookout sideways, from the foot upright
-  beat('6a the lift', 14360, 14780, {
-    floors: [bark(14360, 14780, 2180)], steam: [{ x: X.lift[0], floor: 2180, top: 1570 }],
+  beat('6a the lift', 14610, 15030, {
+    floors: [bark(14610, 15030, 2180)], steam: [{ x: X.lift[0], floor: 2180, top: 1570 }],
     petals: [petal(X.lift[0], 1930, 0), petal(X.lift[0] + 30, 1740, 0)],
   });
-  beat('6a the lift that breathes', 14780, 15520, {
-    floors: [bark(14780, 15100, Y.stair), bark(15100, 15520, Y.stair + 180)], steam: [{ x: X.lift[1], floor: Y.stair + 180, top: Y.look - 150, breath: { rest: 1.6, offset: 1 } }],
-    petals: [petal(14960, Y.stair), petal(X.lift[1], 1720, 0), petal(X.lift[1], 1590, 0), petal(X.lift[1] + 70, 1440, 0)],
+  beat('6a the lift that breathes', 15030, 15770, {
+    floors: [bark(15030, 15350, Y.stair), bark(15350, 15770, Y.stair + 180)], steam: [{ x: X.lift[1], floor: Y.stair + 180, top: Y.look - 150, breath: { rest: 1.6, offset: 1 } }],
+    petals: [petal(15210, Y.stair), petal(X.lift[1], 1720, 0), petal(X.lift[1], 1590, 0), petal(X.lift[1] + 70, 1440, 0)],
   });
-  beat('6b the lookout', 15520, X.lookLip, { floors: [bark(15520, X.lookLip, Y.look)], flags: [at(F.look, Y.look)], petals: [petal(15620, Y.look), petal(15880, Y.look)] });
+  beat('6b the lookout', 15770, X.lookLip, { floors: [bark(15770, X.lookLip, Y.look)], flags: [at(F.look, Y.look)], petals: [petal(15870, Y.look), petal(16130, Y.look)] });
   const w = X.wilted[0], foot = Y.foot;
   beat('6c the bare tree', X.lookLip, w - 80, {
     floors: [bark(X.lookLip, w - 80, foot), bough(w - 320, w - 128, foot - 225)], flags: [at(F.foot, foot)],

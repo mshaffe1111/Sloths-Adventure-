@@ -108,7 +108,7 @@ test('nothing that rests or shuts can be skipped: with the pots at rest, the lea
   for (const s of SETTINGS) played(s, () => {
     const B = (n: string) => L(s).beats.find((b) => b.name.startsWith(n))!;
     const gaps: Array<[string, number, number, number]> = [
-      ['the first breath', B('3b').x0, Y.second, 5870], ['the three notes', B('4b').x0, Y.perch, B('4c').x0], ['the third pot', B('5b').x0, Y.third, 11060],
+      ['the first breath', B('3b').x0, Y.second, 5870], ['the three notes', B('4b').x0, Y.perch, B('4c').x0], ['the third pot', B('5b').x0, Y.third, 11060], ['the two notes', 11270, Y.third - 80, 11600],
       ['the first pot', B('7a').x0, Y.wilted, B('7a').x1], ['the second pot', B('7c').x0, Y.islet, B('7c').x0 + 480], ['the last baskets', B('7d').x0, Y.mid, B('7d').x1], ['the tune come back', B('7g').x0, Y.top, B('7h').x0 - 300],
     ];
     for (const [name, lip, floor, far] of gaps) { const x = flownOver(s, lip, floor); console.log(`${s}: ${name}: furthest ${Math.round(x)}, far side ${far}`); assert.ok(x < far - 20, `${s}: ${name} is flown over from ${lip}: down at ${Math.round(x)}, its far side ${far}`); }
