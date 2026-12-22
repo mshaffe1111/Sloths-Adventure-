@@ -98,7 +98,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   const prop = (kind: HopPropKind, x: number, floor: number, flip?: true) => { m.hops.push(x); return { kind, x, floor, ...(flip ? { flip } : {}) }; };
   const hard = <T>(...q: T[]): T[] => (easy ? [] : q);
   const cloth = (x0: number, x1: number, floor: number, id: string) => { m.cloths.push({ x0, x1, y: floor, id }); return { x0, x1, floor, id }; };
-  const pour = (x0: number, x1: number, floor: number, more: { stands?: 'left'; start?: number; hot?: true } = {}) => { m.pourers.push({ x0, x1, y: floor }); return { kind: 'pour' as const, x0, x1, floor, perch: floor - Y56.bough, ...more }; };
+  const pour = (x0: number, x1: number, floor: number, more: { stands?: 'left' | 'right'; start?: number; hot?: true } = {}) => { m.pourers.push({ x0, x1, y: floor }); return { kind: 'pour' as const, x0, x1, floor, perch: floor - Y56.bough, ...more }; };
   const cup = (x: number, floor: number, id: string, more: { bow?: true } = {}) => { m.cups.push({ x, y: floor }); return { kind: 'cup' as const, x, floor, id, ...more }; };
   /** THE RIDE, the only way over: `near` px of bank, the water, `far` px of bank. Normal: open water (its flag close before); Easy: a pool, back on the bank */
   const ride = (name: string, near: number, far: number, id: string, make: (at: At, y: number) => Partial<Beat>) => {
@@ -156,11 +156,12 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   });
   // 5b THE FIRST DASH: two tables well apart and a butler over both; under one he is safe, between them he is not (caught, he only sits: the lesson)
   road('5b before the dash', 230, 1105, (at, y) => ({ flags: [f(at(110), y)] }));
+  // (of two butlers side by side the first stands left of his pour and the second right of his, so they never stand over each other)
   /** two tables and the dash between them (`gap` px in the open), a butler over it all; IN px of road first, so nobody leaps off the step onto a poured table */
   const IN = 320;
   const dash = (name: string, a: number, gap: number, z: number, ids: [string, string], more: Partial<Beat> = {}, tea: { hot?: true } = {}, two?: number) => road(name, IN + a + gap + z + 130, Y56.low, (at, y) => {
     const e0 = IN + a, s1 = e0 + gap, e1 = s1 + z;
-    return { cloths: [cloth(at(IN), at(e0), y, ids[0]), cloth(at(s1), at(e1), y, ids[1])], butlers2: two === undefined ? [pour(at(IN + 60), at(e1 - 60), y, tea)] : [pour(at(IN + 60), at(e0 + gap / 2 - 30), y, { stands: 'left', ...tea }), pour(at(e0 + gap / 2 + 30), at(e1 - 60), y, { stands: 'left', start: two, ...tea })], petals: [petal(at(170), y), petal(at(IN + a * 0.35), y, TOP), petal(at(IN + a * 0.7), y, TOP), petal(at(e0 + gap / 2), y), petal(at(s1 + z / 2), y, TOP), petal(at(e1 + 80), y)], ...more };
+    return { cloths: [cloth(at(IN), at(e0), y, ids[0]), cloth(at(s1), at(e1), y, ids[1])], butlers2: two === undefined ? [pour(at(IN + 60), at(e1 - 60), y, tea)] : [pour(at(IN + 60), at(e0 + gap / 2 - 30), y, { stands: 'left', ...tea }), pour(at(e0 + gap / 2 + 30), at(e1 - 60), y, { stands: 'right', start: two, ...tea })], petals: [petal(at(170), y), petal(at(IN + a * 0.35), y, TOP), petal(at(IN + a * 0.7), y, TOP), petal(at(e0 + gap / 2), y), petal(at(s1 + z / 2), y, TOP), petal(at(e1 + 80), y)], ...more };
   });
   // (under the first cloth, where he waits a pour out: "It smells lovely.")
   dash('5b the first dash', easy ? 380 : 420, easy ? 300 : 360, 360, ['pair', 'pair2'], { says: [{ x: c.x + IN + 240, text: LINES_56.teaPokey, story: 'Pokey' }] });
@@ -238,7 +239,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     m.drawers.push({ x: at(d), y });
     return {
       cloths: [cloth(at(IN), at(e0), y, 'long'), cloth(at(s1), at(e1), y, 'long2')],
-      butlers2: [pour(at(IN + 60), at(840), y, { stands: 'left', ...HOT }), pour(at(900), at(d + 145), y, { stands: 'left', start: CRUX_START, ...HOT })],
+      butlers2: [pour(at(IN + 60), at(840), y, { stands: 'left', ...HOT }), pour(at(900), at(d + 70), y, { stands: 'right', start: CRUX_START, ...HOT })],
       tugs: [{ kind: 'drawer', x: at(d), floor: y, id: 'drawer2' }],
       // THE BRAVE WAY: over the tops, where he pours true: a ring of petals, and a heart over the second
       petals: [petal(at(170), y), petal(at(450), y, TOP), petal(at(590), y, TOP), petal(at(920), y, 190), petal(at(s1 + 120), y, TOP), petal(at(e1 - 120), y, TOP), petal(at(d + 80), y, 130)],
@@ -253,7 +254,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
       m.end = [at(0), at(e1 + 200)];
       return {
         cloths: [cloth(at(IN), at(e0), y, 'end'), cloth(at(s1), at(e1), y, 'end2')],
-        butlers2: [pour(at(IN + 40), at(mid - 30), y, { stands: 'left', ...HOT }), pour(at(mid + 30), at(e1 + 60), y, { stands: 'left', start: END_START, ...HOT })],
+        butlers2: [pour(at(IN + 40), at(mid - 30), y, { stands: 'left', ...HOT }), pour(at(mid + 30), at(e1 + 60), y, { stands: 'right', start: END_START, ...HOT })],
         petals: [petal(at(170), y), petal(at(IN + 90), y, TOP), petal(at(e0 - 90), y, TOP), petal(at(mid), y), petal(at(s1 + z / 2), y, TOP), petal(at(e1 + 130), y)],
       };
     });
