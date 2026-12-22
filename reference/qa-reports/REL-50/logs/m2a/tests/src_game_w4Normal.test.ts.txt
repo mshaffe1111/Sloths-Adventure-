@@ -1,0 +1,24 @@
+HEAD 176c13690d0c73cc6e584039cef48cb5b920e9d6 src/game/w4Normal.test.ts
+TAP version 13
+# Subtest: World 4 on Normal: quicker Sovereign, stronger gusts, rocks more often; the first of each kind as it was taught
+ok 1 - World 4 on Normal: quicker Sovereign, stronger gusts, rocks more often; the first of each kind as it was taught
+  ---
+  duration_ms: 17784.265911
+  type: 'test'
+  ...
+# Subtest: outside World 4 the pass changes nothing
+ok 2 - outside World 4 the pass changes nothing
+  ---
+  duration_ms: 277.337769
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18985.65618
+EXIT 0

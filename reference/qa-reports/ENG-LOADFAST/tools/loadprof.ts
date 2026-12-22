@@ -1,0 +1,20 @@
+// one phone load in a fresh process, CPU-profiled over the load lines only (after the imports): writes <out>.cpuprofile
+import './src/game/headlessDom.ts';
+import { Session } from 'node:inspector/promises';
+import { writeFileSync } from 'node:fs';
+import { generateAllLevels } from './src/game/worldsData.ts';
+import { generateStage } from './src/game/stageGenerator.ts';
+import { easyStage } from './src/game/easyMode.ts';
+import { withGoals } from './src/game/goals.ts';
+import { applySetting } from './src/game/settingDials.ts';
+const [id, setting, out] = process.argv.slice(2);
+const config = { ...generateAllLevels().find((c) => c.id === id)!, unlocked: true };
+const s = new Session(); s.connect();
+await s.post('Profiler.enable'); await s.post('Profiler.setSamplingInterval', { interval: 50 }); await s.post('Profiler.start');
+const t0 = performance.now();
+applySetting(setting === 'easy' ? 'easy' : 'normal');
+const st = setting === 'easy' ? easyStage(withGoals(generateStage(config, 'easy'))) : withGoals(generateStage(config, 'normal'));
+const ms = performance.now() - t0;
+const { profile } = await s.post('Profiler.stop');
+writeFileSync(out, JSON.stringify(profile));
+console.log(`LOAD ${id} ${setting} ms=${Math.round(ms)} plats=${st.platforms.length}`);

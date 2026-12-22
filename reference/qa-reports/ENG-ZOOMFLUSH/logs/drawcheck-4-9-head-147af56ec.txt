@@ -1,0 +1,30 @@
+drawcheck 4-9 both shapes, alone, 147af56ec, 5:39 PM ET
+draw check: 4-9 at q0, upright and sideways, 4 spots each
+[land 22:40:59] 4-9 land 40s 4 spots, 32 counted frames, 44 sites 
+[port 22:41:04] 4-9 port 46s 4 spots, 34 counted frames, 43 sites 
+
+✓ 4-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.19 (limit 7.5)
+    drawImageCalls 185.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.43 (limit 7.5)
+    drawImageCalls 143.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 0.13 (limit 32)
+  note shrunkOver2_5x 0.13 at spot 3 (x 35890) (reported; fails over 32)
+      src/game/spire/spireCtx.ts:145 (drawImage) 0.03/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (71 s; raw results in /tmp/drawcheck-piAcNj)
+EXIT 0

@@ -1,0 +1,17 @@
+# head d9cf32de4 + counters (not committed), one 1-1 Easy load, fresh process; per check: ms (NOT alone: two tests ran beside), platforms' fingerprint, the whole stage's (platforms, vines, pickups, zones, ropes), opts, floods asked / made new / handed back kept, errors, reached, caller
+LOAD 1-1 easy ms=331 plats=154
+#1 58.1 ms | plats 36d90b23 all 4b684c8d | opts {"arcs":"arcs:109","slots":false} | airFrom 137 new 137 kept 0 | errors 1 reach 154 | checkStage gen2/pipeline.ts:4763:42
+#2 17.8 ms | plats 36d90b23 all 08458c42 | opts {"arcs":"arcs:109","slots":false} | airFrom 137 new 0 kept 137 | errors 0 reach 154 | checkStage gen2/pipeline.ts:4763:42
+#3 27.4 ms | plats 530a29e1 all 814967c3 | opts {"rooms":false,"arcs":"arcs:109"} | airFrom 137 new 0 kept 137 | errors 0 reach 154 | finishReach stageGenerator.ts:3113:10
+#4 14.0 ms | plats 530a29e1 all d873c999 | opts {"rooms":false,"slots":false,"arcs":"arcs:109"} | airFrom 137 new 0 kept 137 | errors 0 reach 154 | judgeReach petalPass.ts:43:16
+#5 15.2 ms | plats 530a29e1 all 5d46b012 | opts {"rooms":false,"slots":false,"arcs":"arcs:109"} | airFrom 137 new 0 kept 137 | errors 0 reach 154 | judgeReach petalPass.ts:43:16
+#6 10.2 ms | plats 530a29e1 all 566cf6b0 | opts {"rooms":false,"slots":false,"arcs":"arcs:109"} | airFrom 137 new 0 kept 137 | errors 0 reach 154 | judgeReach petalPass.ts:43:16
+#7 22.6 ms | plats 530a29e1 all fbbb8162 | opts {"inspect":"fn","rooms":false} | airFrom 136 new 136 kept 0 | errors 0 reach 154 | easyHoldSoften easyMode.ts:141:19
+#8 32.3 ms | plats 530a29e1 all fbbb8162 | opts {"hold":0.7,"inspect":"fn","rooms":false} | airFrom 136 new 136 kept 0 | errors 0 reach 154 | easyHoldSoften easyMode.ts:142:3
+## normal
+LOAD 1-1 normal ms=283 plats=154
+#1 73.9 ms | plats c2fc5195 all 3a94193a | opts {"arcs":"arcs:109","slots":false} | airFrom 137 new 137 kept 0 | errors 1 reach 154 | checkStage gen2/pipeline.ts:4763:42
+#2 18.2 ms | plats c2fc5195 all 8226977f | opts {"arcs":"arcs:109","slots":false} | airFrom 137 new 0 kept 137 | errors 0 reach 154 | checkStage gen2/pipeline.ts:4763:42
+#3 29.2 ms | plats f4a6affb all d29d2fde | opts {"rooms":false,"arcs":"arcs:109"} | airFrom 137 new 0 kept 137 | errors 0 reach 154 | finishReach stageGenerator.ts:3113:10
+#4 15.2 ms | plats f4a6affb all d29d2fde | opts {"rooms":false,"slots":false,"arcs":"arcs:109"} | airFrom 137 new 0 kept 137 | errors 0 reach 154 | judgeReach petalPass.ts:43:16
+#5 15.7 ms | plats f4a6affb all 8235f426 | opts {"rooms":false,"slots":false,"arcs":"arcs:109"} | airFrom 137 new 0 kept 137 | errors 0 reach 154 | judgeReach petalPass.ts:43:16

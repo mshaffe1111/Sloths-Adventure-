@@ -102,6 +102,9 @@ export interface LevelConfig {
   bestTime: number;
   /** a hidden bonus level that is not part of the 100 (see secret.ts) */
   secret?: 'thornbark';
+  /** the stage ends at the next one's door (4-9's climb ends at her door, the guardian's line said there, once): cleared, it goes straight on
+   *  into the next stage, by that stage's own story before it, with no victory card between (screenFlow.ts straightOnTo) */
+  straightOn?: true;
   /** which way the route leads (stageModes.ts); unset is 'right'. The engine reads travel only from here */
   travel?: import('./stageKit.types.ts').Travel;
 }
@@ -352,6 +355,10 @@ export interface Platform {
   /** a creaking limb (1-4 on, the mixer's creaky boughs; World 1's own branch art): seconds it holds once stepped on (instead of the usual
    *  1.1); unlike crumbleAfter it keeps the branch's look (the notch and the shake), not World 7's tiles */
   creak?: number;
+  /** how long a crumbling platform holds once he lands on it (seconds; the engine's 1.1 when absent): the hold ONLY, with no look of its
+   *  own (crumbleAfter is World 7's ruin tile and creak World 1's branch; both carry their look). A direct level's Floor.crumbleAfter
+   *  (direct/lay.ts) is laid here */
+  hold?: number;
   /** QUIET ground (moss; ENG-NOISE, 3-5.md): a landing on it makes no noise however far he fell (heroNoise.ts landingNoise reads it).
    *  Play only: its look is the piece's own art, never this field (World 1's 'moss_stone' style is a look, and it is not quiet) */
   quiet?: boolean;

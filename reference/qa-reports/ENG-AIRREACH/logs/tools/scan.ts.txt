@@ -1,0 +1,16 @@
+// sealed pockets on this tree's builds: a floor under a roof slab with a wall at each end; is it counted as reached, and does any pickup lie inside?
+import './src/game/headlessDom.ts';
+import { generateAllLevels } from './src/game/worldsData.ts';
+import { generateStage, setLayoutVariant } from './src/game/stageGenerator.ts';
+import { easyStage } from './src/game/easyMode.ts';
+import { withGoals } from './src/game/goals.ts';
+import { validateAsJudged } from './src/game/levelCheck.ts';
+const ids = process.argv.slice(2);
+for (const id of ids) { const c = generateAllLevels().find((q) => q.id === id)!; let builds = 0, pockets = 0, reached = 0; const inside: string[] = [], hit = new Set<string>();
+  for (const s of ['normal', 'easy'] as const) for (let v = 1; v <= 16; v++) { setLayoutVariant(v); const st: any = s === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal')); setLayoutVariant(null); builds++;
+    const P = st.platforms.filter((p: any) => p.type === 'solid' && !p.broken); let R: Set<number> | null = null;
+    for (const f of P) for (const r of P) { if (r === f || r.height >= 50 || r.x > f.x + 12 || r.x + r.width < f.x + f.width - 12 || f.y - r.y < 40 || f.y - r.y > 160) continue;
+      const wall = (x: number, side: number) => P.some((w: any) => w !== f && w.height >= 50 && w.y <= r.y + 6 && w.y + w.height >= f.y - 40 && (side < 0 ? w.x + w.width >= x - 12 && w.x + w.width <= x + 60 : w.x <= x + 12 && w.x >= x - 60));
+      if (!wall(f.x, -1) || !wall(f.x + f.width, 1)) continue; pockets++; R ??= new Set(validateAsJudged(st).reachableIds); if (R.has(f.id)) { reached++; hit.add(`${s} ${v}`); }
+      for (const k of st.collectibles) if (k.x > f.x && k.x < f.x + f.width && k.y > r.y + r.height - 4 && k.y < f.y + 6) inside.push(`${s} ${v} ${k.type}${k.hidden ? '(hidden)' : ''}@${Math.round(k.x)},${Math.round(k.y)}`); } }
+  if (pockets) console.log(`${id}: ${builds} builds, sealed pockets ${pockets}, counted reached ${reached} (on ${hit.size} builds), pickups shut inside ${inside.length}: ${inside.join('; ')}`); else console.log(`${id}: none`); }

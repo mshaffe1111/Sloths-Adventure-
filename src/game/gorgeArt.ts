@@ -25,7 +25,7 @@ export const GORGE_ART: Record<GorgePiece, { w: number; h: number }> = {
 };
 const URLS: Record<GorgePiece, string> = { face: U('gorge-face.webp'), lip: U('ledge-lip.webp'), mist: U('mist-band.webp'), root: U('lip-root.webp') };
 const pics: Partial<Record<GorgePiece, HTMLImageElement>> = {};
-let started = false;
+const started = new Set<GorgePiece>();
 
 /** where the mist band is solid, read from its own picture (ENG-W4 1b): `y` the band's lowest DENSE row (world px from its top: every
  *  row above it down from the dense body is opaque white, the rows under it the band's soft fade-out foot), and `colour` that row's own
@@ -76,11 +76,12 @@ const readMistFoot = (img: HTMLImageElement): void => {
   } catch { /* unreadable: the band draws alone, with no fill under it */ }
 };
 
-/** load every piece (once a page) */
-export function warmGorgeArt(): void {
-  if (started || typeof Image === 'undefined') return;
-  started = true;
+/** load every piece, or only those named (a turning spire's foot stands in the mist alone: spire/spireFoot.ts); each once a page */
+export function warmGorgeArt(only?: readonly GorgePiece[]): void {
+  if (typeof Image === 'undefined') return;
   for (const [k, url] of Object.entries(URLS) as Array<[GorgePiece, string]>) {
+    if (started.has(k) || (only && !only.includes(k))) continue;
+    started.add(k);
     const img = new Image();
     img.onload = () => {
       // (the mist's dense foot is read once, before it is drawn: the fill waits for it)

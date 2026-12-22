@@ -22,8 +22,16 @@ import { FIRST_OF, REMINDS_OF } from './dotTips.ts';
 import type { DotHelp } from './dotGuideHelp.ts';
 import type { StageHint } from './protoStage.ts';
 
-/** a generated World 4 stage whose gusts carry chimes (its own chime words are a reminder row, said on Help only) */
-const STAGE = '4-9';
+/** a World 4 stage whose gusts carry chimes and that lays no row of its own about them (no hint naming or saying the chimes), found BY
+ *  PROPERTY in World 4's order (it was the old 4-9 by id, a generated stage; DIRECT-49 made 4-9 a direct level): throws when none has it */
+const STAGE = (() => {
+  for (const id of ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8', '4-9']) {
+    const e = new RealPlay(id, 1).e as unknown as { proto?: { w4?: { chimes?: unknown[] }; hints?: Array<{ pad?: string; thing?: string }> } };
+    const hints = e.proto?.hints ?? [];
+    if ((e.proto?.w4?.chimes ?? []).length && !hints.some((h) => h.thing === 'chimes' || /chime/i.test(h.pad ?? ''))) return id;
+  }
+  throw new Error('no World 4 stage carries chimes without a row of its own about them');
+})();
 /** a level's gust teach row, in 4-2's words (the lead's), marked with the thing it teaches: data only */
 const ROW = 'Hear the chimes? A gust is coming. Ride it!';
 type E = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any

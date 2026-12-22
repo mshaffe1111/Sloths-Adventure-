@@ -1,0 +1,32 @@
+TAP version 13
+# \# 4-9 normal: 110 edges on 7 rings, 220 flights, faults 0; run-offs into a wall (not counted, their drops checked): 43 R36140/r7 R34175/r6 L34318/r6 R36540/r6 R31159/r5 L31302/r5 R32120/r5 L32190/r5 R36540/r5 R25127/r4 L25270/r4 R26090/r4 L26160/r4 R27010/r4 L27080/r4 R28510/r4 L28580/r4 R32120/r4 R19096/r3 L19239/r3 R20060/r3 L20130/r3 R21850/r3 L21920/r3 R23480/r3 L23550/r3 R26090/r3 R13064/r2 L13207/r2 R14030/r2 L14100/r2 R15320/r2 L15390/r2 R16720/r2 L16790/r2 R20060/r2 R6440/r1 L6510/r1 R8010/r1 L8080/r1 R9570/r1 L9640/r1 R14030/r1
+# \# 4-9 easy: 110 edges on 7 rings, 220 flights, faults 0; run-offs into a wall (not counted, their drops checked): 43 R36140/r7 R34175/r6 L34318/r6 R36540/r6 R31159/r5 L31302/r5 R32120/r5 L32190/r5 R36540/r5 R25127/r4 L25270/r4 R26090/r4 L26160/r4 R27010/r4 L27080/r4 R28510/r4 L28580/r4 R32120/r4 R19096/r3 L19239/r3 R20060/r3 L20130/r3 R21850/r3 L21920/r3 R23480/r3 L23550/r3 R26090/r3 R13064/r2 L13207/r2 R14030/r2 L14100/r2 R15320/r2 L15390/r2 R16720/r2 L16790/r2 R20060/r2 R6440/r1 L6510/r1 R7990/r1 L8060/r1 R9550/r1 L9620/r1 R14030/r1
+# \# planted: ring 1 x 6080..6440 out: 4 faults, e.g. "the left end at x 6440 (ring 2, y 1860), a drop: landed at y 2400, past the ring below (y 2130)"
+# Subtest: 4-9 normal: every edge of every ring on the whole strip, a drop and a full-speed run-off, lands on the ring below or nearer
+ok 1 - 4-9 normal: every edge of every ring on the whole strip, a drop and a full-speed run-off, lands on the ring below or nearer
+  ---
+  duration_ms: 1822.325989
+  type: 'test'
+  ...
+# Subtest: 4-9 easy: every edge of every ring on the whole strip, a drop and a full-speed run-off, lands on the ring below or nearer
+ok 2 - 4-9 easy: every edge of every ring on the whole strip, a drop and a full-speed run-off, lands on the ring below or nearer
+  ---
+  duration_ms: 1399.356525
+  type: 'test'
+  ...
+# Subtest: PLANT: on 4-9, a ring 1 floor taken out under ring 2: the check names ring 2's edges over the hole
+ok 3 - PLANT: on 4-9, a ring 1 floor taken out under ring 2: the check names ring 2's edges over the hole
+  ---
+  duration_ms: 808.072013
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5386.889519
+EXIT 0
