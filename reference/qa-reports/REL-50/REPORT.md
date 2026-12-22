@@ -1,0 +1,24 @@
+# REL-50: the 0.10.18 candidate (4-9 "Nothing Climbs My Cliffs", World 4 complete)
+
+**STATE (9:36 AM ET 12-22, from `date`): M1 in, its runs going; M2 not in yet; nothing frozen.**
+**Next step:** finish M1's runs (darkBots, 4-9's page plays, LOADFAST's owed runs on a quiet box), merge M2 on the lead's hashes, then the
+final head once: candidate.yml on the freeze push (the lead's YES, 9:35 AM), the lock, drawcheck alone, frames, soil, lines, the test page.
+
+Brief: reference/handoffs/briefs-1222/rel-50.txt at b701f4950 (claude/practical-hopper-ddpvwh). Start 9:26 AM ET. Base: main db5991b36.
+
+## What is in (each line ONE commit, its only parent the head before it; the lead's ruling A)
+| | Commit | Lane and hash | Merge base | Conflicts |
+|---|---|---|---|---|
+| M1a | e9faaaec6 | t-eng-spirefoot 77bac77b2 (4-9 with the spire engine, LOADFAST, ZOOMFLUSH, CARDLIFE job 4) | 69ad4d9d2 | 0 |
+| M1b | 7763ff0fe | t-eng-bots2 289d05816 (four bot fixes, ENG-VAULT) | 9b8f32205 | 0 |
+| words | 0734ca2ca, cf684025b | VERSION 0.10.18, What's New (the lead's four lines) | | |
+
+Tree proof (logs/m1/tree-proof.txt): against a true two-parent merge of the same hashes, 716 files are missing, the same 716 named in
+STILLS-OFF-MAIN.md, 0 differences outside reference/qa-reports.
+
+## M1's checks (CHECKED, on 7763ff0fe unless said)
+| Check | Counts | Result |
+|---|---|---|
+| tsc, M1a and M1b | EXIT 0 each | PASS |
+| registrycheck --stage 4-9, M1a and M1b | "4-9: a hand-made level, its sheets registered" | EXIT 0 x2 |
+| What's New line 2 on the page (lookwalk.mjs, both shapes) | view's foot 1208 -> 2790 -> 1208 upright, 1023 -> 2708 -> 1023 sideways, "ERRORS 0" | true |

@@ -1,0 +1,3 @@
+HEAD 7763ff0fe8831d482be8361d4364e6f593c4a388 tools/engine/finishProbe.test.ts
+TAP version 13
+# FINISHPROBE counts: the green roll is seed 3, the first of seeds 1-40 with the property
