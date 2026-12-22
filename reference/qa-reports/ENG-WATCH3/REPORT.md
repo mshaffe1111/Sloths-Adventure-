@@ -3,9 +3,18 @@
 **STATE (12:32 PM ET, 12-22): both jobs DONE and proved. levelcost and the nine-level table go on beside it (last section).**
 Branch t-eng-watch3, base main db5991b36 with MIDPLAY's five commits and 16d9d4f9d on it (commit one, cc375e9a0, alone). Code head **67591be71fda9b9ab150ef8988b6aadc7e542f4d**.
 
-**NEXT STEP, the lead:** join it into the release after 0.10.18. I tried it in scratch on release-0.10.18's head 7ac0dc7a0 (freeze 2 and its PR text): ONE conflict, two
+**NEXT STEP, the lead:** it goes into J6, with 5-6 to 5-9 (your word, 12-22). I tried it in scratch on release-0.10.18's head 7ac0dc7a0 (freeze 2 and its PR text): ONE conflict, two
 import lines in engine.ts; the lines that work are in join-engine-imports.txt. With them and 4-9's two lines (below): tsc EXIT 0, 123 test files green (1,177 tests),
 4-9, 4-7 and 3-7 BAR PASS on the page, adult Normal and kid Easy (logs/door49/joined-with-7ac0dc7a0.txt). Nothing of that scratch tree was pushed.
+
+## How it meets ENG-W5E's late-lesson rule (e5dfd3ed6)
+The two rules do not fight: ENG-W5E drops a World 5 lesson whose thing has gone by (`place`) and a line 4 s after its moment (`moment`); mine decides who goes first among the lines still
+alive. In GuideQueue.tick theirs runs first, and a line on a moment never reaches my waiting clock (an either/or), so nothing is counted twice. Merging them gives five clashes in three files, all
+answered in join-w5e.patch: DotGuide.tsx (both import lists, with my storyHoldPx for wholeHoldPx; `lessonDotLine(lesson.id, undefined, lesson.held, run.world)`), lay.ts (their moment
+namers and my passX) and engine.ts, the one that matters: hints due in one frame, where BOTH exceptions must stay, `h.on === undefined && !hintHere(h, p.x, feet)`, and feet are
+`heroFeet(p)`, not y + height. CHECKED on that merge in scratch: tsc EXIT 0, the 125 test files that touch the guide green (chunkGate only once the workflow folder was in the tree). **One hole to
+look at in J6:** my hold looks ahead for lessons, zones and chimes, not for World 5's own pieces (their tips come from w5Play), so a wayside line in World 5 can still be cut by a piece's
+first tip and come back. Trace 5-1 to 5-9 with linesPage.mjs after the join; if it shows, newThingSoon (engine.ts:8372) should read the pieces' places too.
 
 ## For the level builder
 - `says: [{ x, text, teach: true, passX }]`: **passX** is where a line's ONE spot is behind him (a door: the x just past its mouth). On the ground
@@ -89,6 +98,8 @@ room hushes story lines, so that line can never be said there: a new place or a 
 - stageStart.test.ts and w5Order.test.ts keep a copy of the watch: it reads the shared reach now.
 
 ## Owed, open, not mine
+- **3-8's and 3-5's wayside lines are never said, on live either.** 3-8 is one bead room nearly end to end and a room hushes story lines: lay it as the level's own line on calm ground past the
+  last beads (the lead agrees; old ground, so it waits). 3-5's cause is not traced.
 - 1-9's eagle stretch reads an animal's x + width (w1Arc19.ts:384): open by the lead's word, fixing it moves a shipped layout. rollLay's carries() also
   takes `y + height` for an animal's feet, which is not where they are: not touched.
 - Still shown half, then whole: 3-2's note (the level's next line is 557 px on), 3-3's wayside (a camera moment),

@@ -1,0 +1,103 @@
+diff --git a/src/components/dot/DotGuide.tsx b/src/components/dot/DotGuide.tsx
+index b6bb043aa..1d18442f4 100644
+--- a/src/components/dot/DotGuide.tsx
++++ b/src/components/dot/DotGuide.tsx
+@@ -10,11 +10,7 @@ import { lessonDotLine, lessonOfLine, lessonSaidBy, goalNear, goalTooNear, lesso
+ import { DotSay } from '../../game/dotSay.ts';
+ import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
+ import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
+-<<<<<<< HEAD
+-import { countedText, FADE_K, GUIDE, GuideQueue, isUrgent, repeatHoldPx, storyHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
+-=======
+-import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
+->>>>>>> e5dfd3ed6
++import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, storyHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
+ import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
+ import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
+ import { recorder } from '../../game/playRecorder.ts';
+@@ -698,11 +694,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+     // (already on the vine or the trunk: the lesson starts after its "grab it" step)
+     if (!lesson || lesson.n <= run.lastLesson) return;
+     run.lastLesson = lesson.n;
+-<<<<<<< HEAD
+-    const l0 = lessonDotLine(lesson.id, undefined, lesson.held);
+-=======
+-    const l0 = lessonDotLine(lesson.id, undefined, run.view.swinging || run.view.climbing || run.view.hanging, run.world);
+->>>>>>> e5dfd3ed6
++    const l0 = lessonDotLine(lesson.id, undefined, lesson.held, run.world);
+     const l = l0 && lesson.x !== undefined && l0.pastX === undefined ? { ...l0, pastX: lesson.x } : l0;
+     // (Dot's while she is with him; his own thought while she is away, World 7 above all)
+     if (l) run.say(lessonSaidBy(l, run.dot));
+diff --git a/src/game/direct/lay.ts b/src/game/direct/lay.ts
+index 5f2f284f8..8b3e34c56 100644
+--- a/src/game/direct/lay.ts
++++ b/src/game/direct/lay.ts
+@@ -289,9 +289,6 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band'
+   easy?: GaitDef['easy'];
+   closing?: Giant['closing'];
+ }
+-<<<<<<< HEAD
+-export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** its place is behind him from this x on (StageHint.passX): on the ground there, the line goes, up or waiting. For a line about ONE spot he goes through (a door: the x just past its mouth). Never under `x` */ passX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's wants publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...), its `x` a floor. Checked: a name no want here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
+-=======
+ /**
+  * THE MOMENTS A LEVEL'S ROWS PUBLISH, one namer a piece (ENG-W5E, the lead 12-22): each reads the beats and names the moments its rows will push to
+  * the engine's list in play (engine.ts moments), so a line may wait on one of them (Say.on) and on no other. A new piece with moments adds ONE LINE
+@@ -305,12 +302,11 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
+   moonMomentNames, // the breathing valley: 'moon:light-gone' (w5Moon.ts, ENG-W5H)
+ ];
+ 
+-export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
++export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[]; /** its place is behind him from this x on (StageHint.passX): on the ground there, the line goes, up or waiting. For a line about ONE spot he goes through (a door: the x just past its mouth). Never under `x` */ passX?: number }
+ 
+ /** a beat as the feast lays it, and as the rude pieces do: each with its own kind of cloth */
+ const groundCloths = (b: Beat): FeastBeat => ({ ...b, cloths: b.cloths?.flatMap((c) => ('y' in c ? [c] : [])) });
+ const longCloths = <B extends Beat>(b: B): B & RudeBeat => ({ ...b, cloths: b.cloths?.flatMap((c) => ('floor' in c ? [c] : [])) }) as B & RudeBeat;
+->>>>>>> e5dfd3ed6
+ 
+ /** one beat of the level: its name, its stretch, and everything that stands in it */
+ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'> { // (ENG-W5D: w5Feast.ts; ENG-W5G: w5RudeLay.ts)
+@@ -1311,13 +1307,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
+     //  3-9's "Can we hurry?" was about the salamander laid in its beat and closed 2 s after it showed)
+     for (const s of b.says ?? []) {
+       for (const id of s.about ?? []) if (!levelWants.some((w) => w.id === id)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it is about '${id}', no want of this level (${levelWants.map((w) => w.id).join(', ') || 'none'})`);
+-<<<<<<< HEAD
+-      if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish (${[...levelMoments].join(', ') || 'none'})`);
+-      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.passX !== undefined ? { passX: s.passX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.thing ? { thing: s.thing } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
+-=======
+       if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish, nor its other rows (${[...levelMoments].join(', ') || 'none'})`);
+-      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.thing ? { thing: s.thing } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
+->>>>>>> e5dfd3ed6
++      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.passX !== undefined ? { passX: s.passX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.thing ? { thing: s.thing } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
+     }
+     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
+     for (const g of b.giants ?? []) {
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 2064cf0d0..43325e585 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -3913,24 +3913,16 @@ export class GameEngine {
+       // starts from a later flag passes every line before it at once: of those, whose place is far behind him (hintHere), only the last is
+       // said, and only what is said counts as heard, so a line nobody saw is not lost for good)
+       // (a rolled stage's tip waits for his feet inside its section's height band, in the air or not: StageHint.band, R-165.236)
+-<<<<<<< HEAD
+       // (his feet are the engine's y (heroPoint.ts); the band is built from floor tops, gen2/pipeline.ts tipBand, and the level check's
+       //  tipReach walks his feet as y: adding his height read him 48 px low, ENG-MIDPLAY)
+       const feet = heroFeet(p);
+-      const due = p.swim ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on))));
+-      for (const h of due) {
+-        h.shown = true;
+-        if (h !== due[due.length - 1] && !hintHere(h, p.x, feet)) continue;
+-=======
+-      const feet = p.y + p.height;
+       if (this.momentAt.size < this.moments.length) for (const m of this.moments) if (!this.momentAt.has(m)) this.momentAt.set(m, { x: p.x, y: p.y });
+       const due = p.swim || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on))));
+       for (const h of due) {
+         h.shown = true;
+         // (but never one that waits on a moment: he is past both spots as it comes, and each is about that moment, said in turn. 5-4's end:
+         //  the bow brought "It bowed. Why did it bow?" and "It knows where we're going." at once, and the first was lost)
+-        if (h !== due[due.length - 1] && h.on === undefined) continue;
+->>>>>>> e5dfd3ed6
++        if (h !== due[due.length - 1] && h.on === undefined && !hintHere(h, p.x, feet)) continue;
+         // said once per stage on this device: not again on a replay or a retry (tipMemory.ts)
+         const id = `tip:${h.text}`;
+         if (tipHeard(this.currentStage.config.id, id)) continue;
