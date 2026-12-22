@@ -3,7 +3,7 @@
 STATE: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
 1. **5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7**: the step feet. FINAL, taken for 0.10.18 and J3.
 2. **44e8265f7ffc69e8063dd9db368138a2d8b3f624**: the black slabs, on top of 1. For the release after. FINAL.
-3. **e29fd49decad96cd799ad046015921423869acb6**: World 5's looks and 5-9's slits (section 3), on J3 d5867ccb with 2 merged in. Bar running.
+3. **e29fd49decad96cd799ad046015921423869acb6**: World 5's looks and 5-9's slits (section 3), on J3 d5867ccb with 2 merged in. FINAL.
 NEXT STEP: the lip that pokes about 60 px into the air beside a hanging bank (3-1) or a narrow post (2-7): not started, see Owed.
 
 ## 1. The step feet
@@ -67,7 +67,9 @@ bit for bit, ground, hitboxes and whole stage: logs/4-5-identical.txt. Still for
 | src/game/w5Looks.test.ts, stepFoot.test.ts | 3/3, 5/5; every planted fault caught | |
 | the other nine worlds' walls, toy bank, painted pixels | identical (read on 5b8509b9) | |
 | tsc | EXIT 0 | |
-| importing test files, lock against J3, drawcheck 5-1 5-8 4-5-falls | RUNNING | |
+| the 47 importing test files | all EXIT 0 | logs/tests-47-e29fd49d.txt |
+| lock against J3 d5867ccb, 16 layouts, both settings | `102/102 stages unchanged, 3264 builds, 0 differ` | logs/lock16-e29fd49d-*.txt |
+| drawcheck 5-1, 5-8, 4-5-falls, alone | `played 6 of 6 asked`, `PASS (158 s)` | logs/drawcheck-e29fd49d.txt |
 STILLS: stills/w5-pale-slab.jpg, w5-boughs-*.jpg, w5-slits-5-9-*.jpg. 5-5 lays no breaking bough here: three were set on the page.
 stills/later-worlds-crack-at-rest.jpg shows Worlds 10, 9 and 8 with the switch ON: not what ships; kept for their rebuilds.
 
