@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 9:23 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 10:02 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -40,24 +40,28 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 ## Today, Tue 12-22 (Matt 9:15 AM: "I expect a lot of work done and all of that used. I want big big progress and multiple levels completed"; 9:17 AM: today is
 ## a real test of how the lead leads the team and how creative the levels are. This sets aside NORMAL PACE for today: 15 lanes at once.)
 Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane beside it. Briefs' commit b701f4950. All started 9:22 AM, Opus 5.6.
-| Lane | Session | Branch | What | Then |
+| Lane | Session | Branch | State at 10:02 AM | Then |
 |---|---|---|---|---|
-| REL-50 (xhigh) | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | 4-9's join and release; needs the next three | lead plays, Matt's "push" |
-| ENG-49REDS | session_01FhBbYNkrGnJgFPBqTa7RGj | t-eng-49reds | the three red tests | REL-50 |
-| ENG-AIRREACH (xhigh) | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | the level check's bound | REL-50 |
-| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | the eaten jump, 3-1's still, bare sides W5-10 | REL-50 |
-| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | 5-1 whole | release after 0.10.18 |
-| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | 5-2's following chairs | DIRECT-52 |
-| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | 5-3's feast | DIRECT-53 |
-| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 5-4's musical pads, silk line, bell | DIRECT-54 |
-| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | 5-5's orchid post, steam | DIRECT-55 (needs W5E too) |
-| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | 5-6 tablecloth, butlers, tug; 5-7 camp, tree | DIRECT-56, -57 |
-| ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | 5-8 moon steps; 5-9 rooms, all-tries replay | DIRECT-58, -59 |
-| ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | sleepy 1B + every World 5 piece; two HF creates, at most $9, each on Matt's tap | the six piece lanes |
-| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | MIDPLAY + the danger watch + tips that collide | release after 0.10.18 |
-| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | boss lairs' drawing; why no bot beats a boss | same |
-| SCOUT-W6 | session_01FhBbYLV5TDctnwhTNfUCXW | t-w6-scout | World 6: three games a level | Matt picks |
-| ENG-LIGHT (9:37 AM) | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | World 5's light by x: gold, dusk, lamps, hall, evening, moon, candles | gold-to-dusk first, for 5-1; then every World 5 level |
+| REL-50 (xhigh) | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | M2a 176c13690; four plays of 4-9 to her door (REPORTED); waits for BOTS2 and AIRREACH | lead plays, Matt's "push" |
+| ENG-W5JOIN (was ENG-49REDS, DONE 09946ccd0) | session_01FhBbYNkrGnJgFPBqTa7RGj | t-eng-w5join | the one base for 5-2 to 5-9; J1 (chairs, web, light) due ~10:45 | every level |
+| ENG-AIRREACH (xhigh) | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | 6 of 96 live builds' pickups move, all taken in flight: ACCEPTED by the lead; the leak + a stable find key = next release | REL-50 |
+| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | eaten jump built 17170c72a; bar running | REL-50 |
+| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | laid at 4748d2b0e; SENT BACK 10:00: too flat (roots, a dip, a bough over the trolley, the evening stairs), 45 min; takes the light and the step fix | release after 0.10.18 |
+| DIRECT-52 (new 10:01) | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | plan due 10:30 | same |
+| DIRECT-54 (new 10:01) | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | plan due 10:30 | same |
+| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | 0343e473e given to 5-2; then seated pose + lap threads on every soft thing | DIRECT-52 |
+| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | cookies, let-it-break, jellies seen by the lead (e541d763d); other toys, seeds next | DIRECT-53 |
+| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 28b4d5465 given to 5-4; owes the bell that starts a web, the echo, a lit strand | DIRECT-54 |
+| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | posts, steam, baskets built; stills due | DIRECT-55 (needs W5E too) |
+| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | cloth and pour in work b4897b2ca; stills due | DIRECT-56, -57 |
+| ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | moonflower and rooms seen by the lead (96faf9191); HE WALKS ON next | DIRECT-58, -59 |
+| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | gold to dusk OUT bfb95700c; walk-in forest seam; lists for hall and candles (no art exists for 5-6 and 5-9: Matt decides) | every World 5 level |
+| ENG-STEPFOOT (new 9:54) | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | the square hole at the foot of a 60 px step on World 5's moss | every World 5 level |
+| ENG-SWIM (xhigh) | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | World 6's swim, fish behind him; first swim 11:15 for Matt's link | Matt feels it |
+| ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | both creates ready 2440e09c0, at most $8.30 | WAITS FOR MATT'S "ready", two taps |
+| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | midplay, the danger watch, cards that leave once done | release after 0.10.18 |
+| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | the four lairs drawn light; YES to the other six; plays bosses 1 to 4 (walk up and tap wins 48 of 48) | same |
+SCOUT-W6 DONE: Matt's page https://claude.ai/artifact/E3Ha64rC2nVs6M8xRPLJBY waits for his picks.
 THE LEAD: final words and level briefs for 5-2 to 5-9; a look at every lane every 30 minutes; joining the six piece branches.
 THE LEAD'S TWISTS (12-22, his to change): 5-2's chairs freeze when Pokey faces them; 5-4's leaf pads open as a tune; 5-5's teapots breathe; 5-6's butler
 pours a beat late along his bump in the cloth; 5-8's light walks the valley as a wave.
