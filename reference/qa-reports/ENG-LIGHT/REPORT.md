@@ -45,7 +45,8 @@ closing run was blocked by this session's auto mode and I did not go round it.
 | lock against 8b4c8a2d0, 16 layouts, both settings | bea1a3c2a | builds 3264, 102/102 unchanged, moved 0 |
 | my five toys, every bot, both settings, seeds 1-12 | bea1a3c2a | runs 540 bad 0 |
 | drawcheck, my five toys | bea1a3c2a | PASS; worst 5.48 screens of images upright (5-80), 5.10 sideways; limit 7.5 |
-| `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | the last head | pass 68, fail 0; 0 errors; PASS |
+| `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | 7b8bde891 | pass 69, fail 0; 0 errors; PASS |
+| 10 World 5 test files, on the join 2416a9b8c with this laid on it | 7b8bde891 | pass 170, fail 1: `w5Joined.test.ts` 10, two toys named 5-98; red there before this too |
 | the 250 test files that import a touched file | 310cc98dc | pass 2095, fail 2: the same two reds as below |
 | the 9 test files that import the carving and light files | 0e86e460f | pass 136, fail 0 |
 | vite build, chunkcheck | 3f5591cbf | built; PASS |
@@ -64,9 +65,13 @@ since then `drawW5Light` is the base's own code again. Not compared as pictures.
 **What it is.** Over a gap whose fall costs a heart, everything painted behind the play sinks into soft mist in the mood's own colour, so the
 bright mossy bank no longer reads as a floor. Real ledges, boughs, chairs, pads and petals are drawn after it and stay crisp. Over ground
 nothing changes. `src/game/w5GapMist.ts`, one call in `engine.ts`, the colours in `MOOD_LOOK` (`w5LightLook.ts`), 9 tests in `gapMist.test.ts`.
-**Where it stays off.** Water he climbs out of (`safeWater` over half the gap or more); a dry gap on Easy; any fall that lands on a floor below
-(all of 5-7); every live stage and every other world. No row needed: a World 5 laid-out level without one takes its number's own mood.
-**Costly gaps found:** 5-1 has 29 on Normal and 0 on Easy; 5-3 has 29 and 1; 5-7 has none.
+**Where it is: every open drop, on both settings** (7b8bde891; the lead, playing the joined 5-1). It used to be only where a fall costs a heart; 31 of
+5-1's 44 drops are free pools whose water lies 28 to 610 px down, so misted and bare holes stood side by side and read as two kinds. A drop is any
+opening between two pieces of ground that go down to the water or the level's foot; the water itself is drawn over the mist, so a pond stays a pond.
+What hangs in the air is no ground: 5-2's chair legs used to cut its mist into hard upright stripes.
+**Drops now (Normal / Easy):** 5-1 44 / 3, 5-2 10 / 3, 5-3 30 / 1, 5-4 12 / 0, 5-8 12 / 6, 5-7 none.
+**Kinds that have none:** a crack under 24 px; an opening with real ground below it, even below the view (all of 5-7; 5-1 left of the vine by x 11900):
+he lands there; the live stages and the other worlds.
 **Two departures from the lead's numbers, both from stills:** it starts AT the lip and is near full by 50 px (asked: 20 and 70), because on 5-3
 at x 12020 the moss sits level with the lip; and it is measured from the lip on HIS side, moving to the far lip as he crosses, because under
 the lower lip alone the bank at 5-1's 09-lip stayed.
@@ -82,11 +87,15 @@ soft end with no seam.
 | upright | 6.37 | 6.70 | 0.33 | 4 |
 | sideways | 6.17 | 6.38 | 0.29 | 11 |
 
+With every drop misted, on the joined 5-1 (2416a9b8c, 16 spots, the middle frame of each): worst 6.73 upright (was 6.72) and 6.38 sideways (was
+6.34); the most added at one spot 0.52 and 0.61 screens, 9 and 15 draws. At x 25192 sideways one frame in eight draws 67 screens, with or without this:
+the ground bakes two chunk pictures there in play (`protoArt.ts:2865`). Not the light's; found, not fixed.
 Its picture is baked once a mood, so it makes no gradient per frame.
-**Before and after:** `pics-mist/k51-*` (09-bank, 09-lip), `k53-*` (cookie run), `k57-*` (camp: no change, by design), `kmoods-*` (lamps, hall,
+**Before and after:** `pics-mist/every-drop-*` (six of 5-1's bare gaps, two of 5-2's chair runs), `pics-mist/k51-*` (09-bank, 09-lip), `k53-*` (cookie run), `k57-*` (camp: no change, by design), `kmoods-*` (lamps, hall,
 moon, candles toys). The `k57` sheets are dd72fd28d's, `kmoods` 310cc98dc's, `k51` and `k53` the last
 head's (gold's new colours).
-**Still rough:** 5-3 x 12020 sideways shows a little moss above the lip line; 09-lip sideways shows the painted bank in the last 60 px or so by
+**Still rough:** 5-1 x 5220 upright, a faint level line in the mist under the log: a shade baked into the ground's own picture
+(`protoArt.ts` drawGroundChunks), there before the mist, clearer with it. 5-3 x 12020 sideways shows a little moss above the lip line; 09-lip sideways shows the painted bank in the last 60 px or so by
 the far pier. 5-3 and 5-7 had no light row at the commits I shot, so the trunks stop upright, and the smeared bars show wherever there is no mist.
 
 **Him against the mist** (`logs/contrast-mist.txt`; `lightshoot.mjs` gap: he is put over the gap, 60 and 130 px under the lip; floor 18).
@@ -99,6 +108,8 @@ the far pier. 5-3 and 5-7 had no light row at the commits I shot, so the trunks 
 
 Gold's mist went down through the brown of his own fur. Its colour was changed (rosier at the lip, darker below), not the floor. My first
 readings (6 to 10) were the tool's fault: in the air his soft glow filled the measured box; it now reads his body alone there.
+
+Over the newly misted gaps (five in 5-1, one in 5-2) his lowest is 18.4 upright (5-1 x 2706) and 25.4 sideways.
 
 ## The carved trunks (the lead, for 5-8)
 Meeca's carved trunk stood in daylight beige under the moon. It now takes the light of the place it stands in, as the painted trees do
