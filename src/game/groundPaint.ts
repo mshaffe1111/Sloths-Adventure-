@@ -642,6 +642,16 @@ export function lipSrc(l: { x: number; y: number; w: number; h: number }): [numb
   return [l.x, l.y + LIP_INSET, l.w, l.h - 2 * LIP_INSET];
 }
 
+/** how far under the walking line an end piece's turf goes, the part of it that runs far in; under it the rock keeps close to its face */
+export const END_TURF = 47;
+/** how far in from the bank's end at x its end piece runs (world units) */
+export function endPieceIn(w: number, x: number): number {
+  const g = GROUND_FRAMES[w];
+  if (!g) return 0;
+  const e = endFrame(g, x);
+  return (e.cx * e.w * END_H) / e.h;
+}
+
 /** how far the wobble's centre keeps out from the bank's other side (its swing is at most 19), and the depth it eases out over */
 export const FACE_CLEAR = 28, FACE_EASE = 120;
 

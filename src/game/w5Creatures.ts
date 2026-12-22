@@ -11,6 +11,7 @@
  * returns false until its sheet is in, and the caller draws what it drew before (the spider's painted stills or its vector rig, the
  * Butler's stand-in), so nothing ever disappears.
  */
+import { SEAMSTRESS_KNIT, SEAMSTRESS_KNIT_URL } from './seamstressKnitData.ts';
 import type { Enemy } from './types.ts';
 import { bodyFor } from './creatureRig.ts';
 import { makeCreatureAnim } from './creatureAnim.ts';
@@ -152,11 +153,14 @@ function loadSeam() {
 /** start the Seamstress's poses loading (a World 5 stage where she knits, as it starts); true once they are in */
 export function warmW5Seamstress(): boolean {
   loadSeam();
-  seamAnim.ready();
+  seamKnit.ready();
   return seamReady && !!seamImg;
 }
 
 const seamAnim = makeCreatureAnim(SEAMSTRESS_ANIM_URL, SEAMSTRESS_ANIM, SEAMSTRESS_SEQ, SEAMSTRESS_ANIM_UP);
+/** her knitting alone, the same frames cut into a sheet of their own (tools/art/w5/seamknit.py): it is all a stage shows of her, and with the
+ *  whole sheet a stage held 92 MB for one small figure. The whole sheet loads the first time she does anything else */
+const seamKnit = makeCreatureAnim(SEAMSTRESS_KNIT_URL, SEAMSTRESS_KNIT, { idle: SEAMSTRESS_SEQ.idle }, SEAMSTRESS_ANIM_UP);
 /** where in her attack clip a pose stands: the tell is its first 60% (needles up), the cast the rest (the lace flies); u 0..1 through each */
 export const seamClipAt = (pose: SeamPose, u: number): number => {
   const v = Math.max(0, Math.min(1, u));
@@ -227,9 +231,10 @@ export function drawSeamstress(ctx: CanvasRenderingContext2D, x: number, b: numb
   // or more (the lead, 12-22, ENG-W5T: it was her HURT clip, half of it thrown about, the rest a held frame. At 96 px, upright on 320 x 782,
   // the web had read as a chair, QA v200; at 124 she reads as herself), the tell and the cast are the attack clip (needles raised, then the lace thrown), every frame at her stills' scale
   const kStill = h / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h;
-  if (seamAnim.ready()) {
-    const name = pose === 'idle' ? seamAnim.ping('idle', t, SEAMSTRESS_ANIM_FPS) : seamAnim.at('attack', seamClipAt(pose, u));
-    if (seamAnim.draw(ctx, name, kStill)) {
+  const clips = pose === 'idle' ? seamKnit : seamAnim;
+  if (clips.ready()) {
+    const name = pose === 'idle' ? seamKnit.ping('idle', t, SEAMSTRESS_ANIM_FPS) : seamAnim.at('attack', seamClipAt(pose, u));
+    if (clips.draw(ctx, name, kStill)) {
       ctx.restore();
       return;
     }
