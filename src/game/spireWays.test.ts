@@ -11,6 +11,7 @@
  *   - at the tower's edge a wall is the same stone seen from the side, from the rock out to its face, its cap and foot in profile, on the ledge's
  *     own end; and no lit hair of its front down that edge;
  *   - the painted backdrop's foot is in cloud, wherever he is on the spire and in both shapes (spire/spireFoot.ts drawFarCloud);
+ *   - the look down near the top shows the rings he climbed, and in play no ring is drawn where no floor is;
  *   - the fern's deck is as long as its gap at any length (spire/spireFern.ts).
  * Plants (reference/qa-reports/ENG-SPIREFOOT-2/logs/plants.txt): the climbs not drawn; one climb left out; the walls not drawn; a wall that
  * runs on down past its ledge; the feet left out; a ledge cut at a pillar.
@@ -84,7 +85,7 @@ const { PORTRAIT_VIEW_W, WORLD_VIEW_H } = await import('./cameraFollow.ts');
 const { WORLDS_DATA } = await import('./worldsData.ts');
 
 const K = 2, VW = 440, VH = 952;
-interface Eng { spire: SpireSpec; vines: Vine[]; platforms: Platform[]; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; zoom: number;
+interface Eng { spire: SpireSpec; vines: Vine[]; platforms: Platform[]; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; zoom: number; panelLook: unknown;
   renderSpire(ctx: CanvasRenderingContext2D, dpr: number, world: unknown, s: SpireSpec): void }
 /** the engine's own spire frame with flat (x, y) in the middle of an upright phone's view */
 function frame(e: Eng, x: number, y: number, vw = VW, vh = VH): Laid[] {
@@ -168,6 +169,20 @@ for (const s of ['normal', 'easy'] as const) {
       const cloud = laid.filter((l) => l.of.includes('mist-band') && l.y0 < foot && l.y1 > foot + 4);
       for (let q = 4; q < vw * K; q += 40) assert.ok(foot >= vh * K || cloud.some((l) => l.x0 <= q && l.x1 >= q), `ring ${k}, ${vw}x${vh}: the backdrop's foot (${foot.toFixed(0)}) bare at ${q}`);
     }
+  });
+
+  test(`${s}: the look down near the top shows every ring he climbed; in play no ring is drawn where no floor is`, () => {
+    const row = (e as unknown as { currentStage: { looks: Array<{ x0: number; x1: number; floor: number }> } }).currentStage.looks[0], x = (row.x0 + row.x1) / 2, sp = e.spire;
+    const rings = (look: boolean) => { const out: number[] = []; for (let y = sp.ringY; y > row.floor; y -= sp.ringH) {
+      e.panelLook = look ? { t: 1 } : null;
+      const l = frame(e, x, y).filter((q) => q.of.includes('ledge-lip') && q.w > 200 && q.y0 <= (VH / 2) * K && q.y1 >= (VH / 2 + 30) * K && q.x0 <= at(e, -1.2) && q.x1 >= at(e, 1.2));
+      if (l.length) out.push(y);
+    } e.panelLook = null; return out; };
+    const all: number[] = [];
+    for (let y = sp.ringY; y > row.floor; y -= sp.ringH) all.push(y);
+    assert.deepEqual(rings(true), all, 'the rings drawn as he looks down');
+    const floors = [...new Set(e.platforms.filter((p) => p.x <= x - 150 && p.x + p.width >= x + 150 && p.y > row.floor).map((p) => p.y))].sort((a, b) => b - a);
+    assert.deepEqual(rings(false), floors, 'the rings drawn there in play: only those with a floor');
   });
 
   test(`${s}: the ledges are drawn as they are walked: one piece where the floors meet, an end only where the floor ends or a wall stands`, () => {

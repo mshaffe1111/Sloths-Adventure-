@@ -16,6 +16,8 @@ P = [
  ("a ledge's own end not drawn", A, "  if (b?.ledgeEnd) drawLedgeEnds(ctx, s, v, b.ledgeEnd, drawn);\n", "", 'spireWays'),
  ("a hair of the wall's front down its edge", A, "  if (!faceSeen(s, a0, a1)) return;\n", "", 'spireWays'),
  ("the backdrop's foot bare", B, "    drawFarCloud(ctx, this.camera.x", "    if (vh < 0) drawFarCloud(ctx, this.camera.x", 'spireWays'),
+ ('the look down a bare tower', B, 'look: !!this.panelLook }', 'look: false }', 'spireWays'),
+ ('the climbed rings drawn in play', B, 'look: !!this.panelLook }', 'look: true }', 'spireWays'),
  ('a ledge whose end stone begins too soon', A, "out.u = (LIP.cap + LIP.mid + LIP.cap - (w - d)) * TS;", "out.u = (LIP.cap + LIP.mid + LIP.cap - (w - d) - 12) * TS;", 'spireWays'),
  ('a wide picture placed whole', X, "    if (this.round(img, a)) return;\n", "", 'spireMoves'),
  ('the slices laid flat (no lift)', X, "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k;", "Y = (q: number) => (m[5] - v.camY + 0 * q) * k;", 'spireMoves'),

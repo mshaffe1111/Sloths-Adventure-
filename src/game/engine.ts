@@ -10433,7 +10433,7 @@ export class GameEngine {
     ctx.restore();
     profMark(ctx, 'bg');
     const k = dpr * this.zoom, t = this.gameTime;
-    drawSpire(ctx, s, { centre: this.camera.x + vw / 2, camY: this.camera.y, axis: vw / 2, vw, vh, k, t }, this.platforms);
+    drawSpire(ctx, s, { centre: this.camera.x + vw / 2, camY: this.camera.y, axis: vw / 2, vw, vh, k, t, look: !!this.panelLook }, this.platforms);
     profMark(ctx, 'ground');
     // (the stage's own things, drawn round by their own draw code through the projecting context, spire/spireCtx.ts: World 4's pieces
     //  (its chimes, fronds and the rest: w4Play), the gusts' strips, the ropes, the flags, the pickups and the exit, the stage's pieces)

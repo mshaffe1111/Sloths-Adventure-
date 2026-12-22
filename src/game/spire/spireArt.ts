@@ -213,7 +213,7 @@ export function spireArtRelease(): void {
 }
 
 /** where the view is: the spire's axis on the screen and the camera (CSS px), and the device px per world px */
-export interface SpireView { centre: number; camY: number; axis: number; vw: number; vh: number; k: number; /** the game's clock (s): a crumbling ledge's shake */ t?: number }
+export interface SpireView { centre: number; camY: number; axis: number; vw: number; vh: number; k: number; /** the game's clock (s): a crumbling ledge's shake */ t?: number; /** he is looking down at the way he came: the rings under him are drawn (belowRings) */ look?: boolean }
 
 /** a point of the rock's face at angle `a`: its screen x, and the top of the drawn rock there (device px; no closure made per frame) */
 const rx = (s: SpireSpec, v: SpireView, a: number): number => (v.axis + s.r * Math.sin(a)) * v.k;
@@ -418,6 +418,16 @@ export function drawnLedges(ledges: readonly SpireLedge[], hl?: SpireSpec['herLe
   const under = spireColumns(ledges).flatMap((c) => [...(c.free ? [] : [{ x0: c.x, x1: c.x + c.width, y: c.y }]), ...(c.floor === null ? [] : [{ x0: c.x, x1: c.x + c.width, y: c.floor }])]);
   rings = [...joinLedges([...solid.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y })), ...under]).map((l) => ({ x: l.x0, y: l.y, width: l.x1 - l.x0 })), ...mine.filter((p) => p.type === 'fragile')];
   return rings;
+}
+
+/** THE RINGS HE CLIMBED, seen as he looks down (ENG-SPIREFOOT 2): the strip is flat, so past a ring's stretch its floor is not there, and the
+ *  look down near the top went down a bare tower. Every ring's line under this view's own lowest ledge, all the way round, down to the spec's
+ *  foot: for the look alone, never in play, where a ledge drawn is a ledge that holds him */
+export function belowRings(s: SpireSpec, centre: number, drawn: readonly SpireLedge[]): SpireLedge[] {
+  const half = (Math.PI / 2) * s.r * 1.3, here = drawn.filter((l) => l.x < centre + half && l.x + l.width > centre - half).map((l) => l.y), low = here.length ? Math.max(...here) : -Infinity;
+  const c = circ(s), x = Math.floor((centre - c) / c) * c, out: SpireLedge[] = [];
+  for (let y = s.ringY; y > low + s.ringH / 2; y -= s.ringH) out.push({ x, y, width: 3 * c });
+  return out;
 }
 
 /** one ledge's slices, its near ones or its far ones (`back`: past the rock's edge), each cut where the lip picture's parts meet, so every
@@ -636,6 +646,13 @@ function drawCrown(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b:
   ctx.imageSmoothingEnabled = true;
 }
 
+/** the ledges with the rings below, worked out once a look (the view stands still round the tower while he looks) */
+let lookOf: readonly SpireLedge[] | null = null, lookAt = NaN, lookAll: readonly SpireLedge[] = [];
+function lookLedges(s: SpireSpec, centre: number, own: readonly SpireLedge[]): readonly SpireLedge[] {
+  if (lookOf !== own || lookAt !== centre) { lookOf = own; lookAt = centre; lookAll = [...own, ...belowRings(s, centre, own)]; }
+  return lookAll;
+}
+
 /** the rock's colour while its painting loads (the first frames of a spire stage only) */
 const ROCK_WAIT = 'rgb(62, 78, 72)';
 
@@ -651,7 +668,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // (every picture here is drawn near its own size: the cheap smoothing, PERFORMANCE-RULES §2.8)
   ctx.imageSmoothingQuality = 'low';
-  const drawn = drawnLedges(ledges, s.herLedge);
+  const own = drawnLedges(ledges, s.herLedge), drawn = v.look ? lookLedges(s, v.centre, own) : own;
   if (b?.ledges) drawLedges(ctx, s, v, b, b.ledges, drawn, true);
   const lift = s.r * TILT_SIN;
   const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, solidY(s));
