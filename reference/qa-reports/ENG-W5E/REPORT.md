@@ -93,6 +93,12 @@ spot, a turn back, both settings. And "two lines on one moment": the engine said
 **After a fall** (wayside.test): World 5 says the lead's three, once each a stage, 60 s apart, "one heart" only when it was one; in every world such
 a line stands 4 s at most. World 5's first bounce lesson says "bloom".
 
+**Nothing is said late.** A story line on a moment waits 4 s at most, and goes at once if its place leaves the screen; two on one moment follow each
+other (dotGuide.test). No live stage has two; 3-9's one was watched on the page, both settings: on the card 0.3 s after it was sent
+(`logs/cub-line-3-9.txt`). On World 5's hand-laid levels a LESSON still waiting when its thing is behind him, or has left the screen, is dropped and stays
+untaught, so the next one teaches it (dotGuide.test, padsRow.test; planted with no place: said past the web). A new World 5 tip gets it by saying where
+its thing is: `h.tip(key, text, s, undefined, { x0, x1, y })`, and sends it only while the thing is not behind him (`notBehind`).
+
 **The bow, measured** (padsRow.test "THE BOW IS SEEN", the page's own input class): right held from 700 px off, he stops 216 px from it for 2.4 s, the look, the
 bow and the rise all while he stands still, then runs on; on 5-4 itself (DIRECT-54 at 0891ed9e2, merged in a scratch copy) 223 px and 2.5 s. With
 the stop switched off the same run scares it up before it bows. Out within 0.2 s: a jump, the other way, a fresh press, at five moments, both settings.
@@ -111,6 +117,8 @@ they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flo
 - **Art (ART-W5C):** padShut, padBud, padOpenA/B, padFold1/2, webPanel, silkEnd, bellPull, spiderBow1/2. Stand-ins: a small leaf, the closed orchid,
   the banana leaf, the yellow leaf, the web doily, today's silk strand, the live spider's crouch. Swap them in `WEB_ART` (w5PadsLook.ts).
 - **By ear:** nobody has heard it on a phone. The notes and when they play are tested; how loud they sit under the music is not judged.
+- **Late lessons:** Worlds 1 to 4 keep their old rule. With no place yet, so still able to come late: the moonflower's line (its piece remembers it
+  told it, `moonTold`), the room's and the hum's.
 - **ENG-LIGHT's own `lightMoment` line** stays beside `MOMENT_NAMERS` at the join.
 
 ## Found, not mine

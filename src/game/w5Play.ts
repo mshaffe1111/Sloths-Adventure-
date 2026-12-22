@@ -692,7 +692,7 @@ export class W5Play {
     if (this.seat && this.chairs?.carried) this.seat.x += this.chairs.carried;
     if (this.chairs?.tips && r.s.phase === 'held') { Object.assign(r.s, { phase: 'pop', t: 0 }); h.sfx('pop'); }
     if (this.seat && r.s.phase === 'pop' && r.s.t === 0) { const l = this.chairs?.landNow(); if (l) this.seat.land = l; }
-    if (span && r.s.droop >= 0.3) h.tip(said(W5_TEACH.soft), W5_TEACH.soft, 3.6);
+    if (span && r.s.droop >= 0.3) h.tip(said(W5_TEACH.soft), W5_TEACH.soft, 3.6, undefined, { x0: span.x0, x1: span.x1, y: span.y });
     if (r.sat && span) {
       // (the way he came: from behind him as he faces; the pop sets him down past the soft's end on that side, on its floor there)
       let back: -1 | 1 = p.facing > 0 ? -1 : 1;
@@ -797,7 +797,7 @@ export class W5Play {
       if (ph.phase === 'puff' && ph.u < dt / pot.puff + 1e-6 && Math.abs(pot.x - p.x) < 700) h.sfx('puff');
       if (inSteam(pot, h.t, p.x, p.y)) {
         doze(TEAPOT.sleepy);
-        h.tip(said(W5_TEACH.steam), W5_TEACH.steam, 3);
+        h.tip(said(W5_TEACH.steam), W5_TEACH.steam, 3, undefined, spot(pot.x, pot.y));
       }
     });
 
