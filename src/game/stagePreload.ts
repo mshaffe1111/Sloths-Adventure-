@@ -29,7 +29,7 @@ import { SENTRY_URLS, sentryReady } from './sentrySprite.ts';
 import { W7_CHAIRS_URL, w7ChairsReady } from './w7ChairsArt.ts';
 import { W7_TEMPLE_URLS, w7TempleReady } from './w7TempleArt.ts';
 import { enterWorld, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
-import { creatureAnimUrl, warmCreatureAnims } from './creatureAnim.ts';
+import { creatureAnimUrl, idleAnimUrls, warmCreatureAnims } from './creatureAnim.ts';
 import { BACK_URL, DOT_BRIDGES_URL, DOT_PROPS_URL, dotPropsReady, warmDotSheets } from './dotFlightArt.ts';
 import { DOT_ATLAS_URL } from './dotSprite.ts';
 import { kitUrl, paintedKitEnabled, PROTO2_URL, PROTO3_URL, rockSheetReady, warmKit, warmProto2, warmProto3 } from './protoArt.ts';
@@ -57,7 +57,7 @@ import { BACKDROP_WAIT_MS, backdropReady, stageUsesCanopy } from './paintedBackd
 import { stageSheets } from './stageSheets.ts';
 import { ALWAYS } from './stageManifest.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
-import { SPRITES, warmSprites } from './spriteSheets.ts';
+import { SPRITES, warmSprites, idleSpriteUrls } from './spriteSheets.ts';
 import { DOT_PERCH_URL, HUD_ATLAS_URL, hudArtReady, perchArtReady } from '../components/hud/painted.tsx';
 import { warmBounce } from './bounceArt.ts';
 import { BOUNCE_URL } from './bounceAtlasData.ts';
@@ -398,6 +398,21 @@ export function preloadStage(cfg: Cfg, canvas: HTMLCanvasElement | null, live: (
     if (pending === mine) pending = null;
   });
   return done;
+}
+
+/** the stage whose animals are held */
+let animalsOf = '';
+/**
+ * A stage is up (stageReady.ts, its first frame drawn under the card): the sheets of animals it does not use go. They used to stay until the
+ * world changed: by the ninth stage of World 5 about 190 MB of animals that stage never shows. Kept: those its plan or its built contents
+ * name (`keys`), and any asked for since it was made. The same stage started again lets nothing go, so a retry loads nothing.
+ */
+export function letAnimalsGo(cfg: Cfg, keys: readonly string[]): number {
+  if (cfg.id === animalsOf) return 0;
+  animalsOf = cfg.id;
+  const plan = stageSheets(cfg, { hand: protoStageEnabled(), paint: paintedKitEnabled() });
+  const keep = new Set([...plan, ...keys].filter((k) => k.startsWith('foe:')).map((k) => k.slice(4)));
+  return releaseSheets([...idleAnimUrls(keep), ...idleSpriteUrls(keep)]);
 }
 
 /**

@@ -61,6 +61,16 @@ export function creatureAnimsReady(names: Iterable<string>): boolean {
   return all;
 }
 
+/** counts the stages made (engine.ts); each creature's clips keep the count they were last asked for in */
+let made = 0;
+export const stageMade = (): void => { made++; };
+const askedIn = new Map<string, { n: number }>();
+/** the clip sheets of every creature but these, and but those the stage made last has asked for (a creature its data does not name is asked
+ *  for as its piece is made or first drawn: w5Play.ts, the Seamstress) */
+export function idleAnimUrls(keep: ReadonlySet<string>): string[] {
+  return [...URLS].filter(([n, u]) => !keep.has(n) && askedIn.get(u)?.n !== made).map(([, u]) => u);
+}
+
 /** a creature's clip sheet address, by its name (undefined for a creature with no clips) */
 export const creatureAnimUrl = (name: string): string | undefined => URLS.get(name);
 const URLS = new Map<string, string>();
@@ -79,6 +89,8 @@ export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>,
   let loaded = false;
   let need = 0;
   let checks = 0;
+  const asked = { n: -1 };
+  askedIn.set(url, asked);
   const sizeFor = (n: number) => Math.min(1, Math.max(1 / 8, Math.ceil(n * 1.1 * 8) / 8));
   const bake = (r: number) => {
     const im = img;
@@ -129,6 +141,7 @@ export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>,
   const seqOf = (s: string) => seqs[s] ?? [];
   const anim: CreatureAnim = {
     ready() {
+      asked.n = made;
       load();
       return loaded && !!img;
     },
@@ -150,6 +163,7 @@ export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>,
     },
     draw(ctx, name, k) {
       if (!loaded || !img) return false;
+      asked.n = made;
       const f = frames[name];
       if (!f) return false;
       const s = k / up;
