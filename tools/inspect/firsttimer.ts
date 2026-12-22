@@ -132,7 +132,7 @@ import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { netBotStep } from './netBot.ts';
 import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts'; // (ENG-W5H)
-import { leapable } from './leap.ts'; // (ENG-W5H)
+import { carriedOver, leapable, tallBetween } from './leap.ts'; // (ENG-W5H)
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 import { DIVE, bodyMeets, diveBody, underLip, type DivePhase, type DiveRow } from '../../src/game/dive.ts';
@@ -8785,7 +8785,20 @@ export class FirstTimerRun {
   private leapsOf(segs: ReadonlyArray<{ kind: string; x0: number; y0: number; x1: number; y1: number }>): void {
     this.leaps = this.leapsHere()
       ? segs.filter((s) => (s.kind === 'glide' || s.kind === 'presumed') && Math.abs(s.x1 - s.x0) >= LEAP.least && Math.abs(s.x1 - s.x0) <= LEAP.most).map(({ x0, y0, x1, y1 }) => ({ x0, y0, x1, y1 }))
+        .filter((q) => { const f = this.sim.platforms.find((g) => Math.abs(g.y - q.y0) < 4 && q.x0 >= g.x - 4 && q.x0 <= g.x + g.width + 4); return !!f && this.leapOver(q, this.lipOf(f, q.x1 > q.x0 ? 1 : -1)); })
       : [];
+  }
+  /** the lip he leaves floor `f` from, over any floor that goes on level from it (the traced leap starts where he came onto the ledge) */
+  private lipOf(f: Platform, dir: -1 | 1): number {
+    const end = (g: Platform) => (dir > 0 ? g.x + g.width : g.x);
+    let lip = end(f), more: Platform | undefined;
+    while ((more = this.sim.platforms.find((g) => !g.broken && g.type === 'solid' && Math.abs(g.y - f.y) < 2 && g.x <= lip + 1 && g.x + g.width >= lip - 1 && (end(g) - lip) * dir > 1))) lip = end(more);
+    return lip;
+  }
+  /** from that lip it is within the leap's reach, nothing tall stands in it and nothing that comes and goes carries him over instead (leap.ts) */
+  private leapOver(q: { y0: number; x1: number; y1: number }, lip: number): boolean {
+    const a = { x: lip, y: q.y0 }, b = { x: q.x1, y: q.y1 };
+    return leapable(Math.abs(b.x - a.x), a.y - b.y) && !tallBetween(this.sim.platforms, a, b) && !carriedOver(this.sim.stage, a, b);
   }
   private leapPad(): Pad | null {
     if (!this.leaps.length) return null;
@@ -8806,12 +8819,8 @@ export class FirstTimerRun {
     if (!here) return null;
     const q = this.leaps.find((s) => Math.abs(here.y - s.y0) < 4 && s.x0 >= here.x - 4 && s.x0 <= here.x + here.width + 4);
     if (!q) return null;
-    const dir: -1 | 1 = q.x1 > q.x0 ? 1 : -1, end = (f: Platform) => (dir > 0 ? f.x + f.width : f.x);
-    // (from the lip of the floor he stands on, over any floor that goes on level from it: the traced leap starts where he came onto the ledge)
-    let lip = end(here), more: Platform | undefined;
-    while ((more = this.sim.platforms.find((f) => !f.broken && f.type === 'solid' && Math.abs(f.y - here.y) < 2 && f.x <= lip + 1 && f.x + f.width >= lip - 1 && (end(f) - lip) * dir > 1))) lip = end(more);
-    const left = (lip - p.x) * dir;
-    if (left > 300 || !leapable(Math.abs(q.x1 - lip), q.y0 - q.y1)) return null;
+    const dir: -1 | 1 = q.x1 > q.x0 ? 1 : -1, lip = this.lipOf(here, dir), left = (lip - p.x) * dir;
+    if (left > 300 || !this.leapOver(q, lip)) return null;
     // (a few steps back, as far as the ledge and a room's side let him)
     const run = Math.min(LEAP.run, here.width - 44);
     this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200 };

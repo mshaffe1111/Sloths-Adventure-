@@ -18,7 +18,7 @@ import type { DirectLayout, Setting } from './direct/lay.ts';
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { LEAP_SKILL, FirstTimerRun } = await import('../../tools/inspect/firsttimer.ts');
 const { findRoute } = await import('../../tools/inspect/route.ts');
-const { leapable, leapReach } = await import('../../tools/inspect/leap.ts');
+const { carriedOver, leapable, leapReach, tallBetween } = await import('../../tools/inspect/leap.ts');
 const SHIPPED = Object.keys(DIRECT_LEVELS);
 function on<X>(L: DirectLayout, fn: () => X): X {
   DIRECT_LEVELS[MOON_TOY] = { id: MOON_TOY, layouts: [{ normal: L, easy: L }] };
@@ -50,6 +50,22 @@ test('the tracer: the leap from the lip, only when asked for, and not where stai
   assert.deepEqual(leapOf(L, true).over, []);
   assert.ok(leapable(274, 125) && leapable(330, 60) && leapable(640, -146));
   assert.ok(!leapable(700, -146) && !leapable(400, 125) && !leapable(200, 200) && leapReach(-300) === 0);
+});
+
+test('no leap where something that comes and goes carries him over (a leaf web, moon steps, a line), nor through a bank (ENG-W5JOIN, 12-22)', () => {
+  const a = { x: 1000, y: 900 }, b = { x: 1500, y: 900 }, pads = [1100, 1250, 1400].map((x) => ({ x, y: 890, w: 90 }));
+  const over = (w5: object) => carriedOver({ proto: { w5 } }, a, b) && carriedOver({ proto: { w5 } }, b, a);
+  assert.ok(over({ web: { groups: [{ pads }] } }), 'a leaf group lip to lip');
+  assert.ok(over({ moons: [{ steps: pads }] }), 'moon steps lip to lip');
+  assert.ok(over({ web: { groups: [{ pads: pads.slice(0, 1) }, { pads: pads.slice(1) }] } }), 'two groups, one after the other');
+  assert.ok(carriedOver({ proto: { w5: { web: { groups: [{ pads: pads.slice(0, 1), to: { by: 'liana', x: 1300 } }] } } } }, a, b), 'a group that ends at a line in the gap');
+  assert.ok(carriedOver({ proto: { w5: { web: { groups: [{ pads: pads.slice(2), from: { by: 'liana', x: 1200 } }] } } } }, a, b), 'a group that starts from one');
+  assert.ok(over({ web: { silk: [{ x: 1250 }] } }), 'a silk line');
+  assert.ok(!over({ moons: [{ steps: [{ x: 700, y: 990, w: 90 }, { x: 900, y: 930, w: 90 }] }] }), "a set that only leads up to the near lip (5-9's last room): the leap stays");
+  assert.ok(!over({}) && !carriedOver({}, a, b));
+  // (5-73's: from a step at the foot of a bank, the bank itself between him and the next low ground)
+  const bank = { x: 1000, y: 820, width: 500, height: 600 };
+  assert.ok(tallBetween([bank], a, { x: 1500, y: 1070 }) && !tallBetween([{ ...bank, y: 1000 }], a, b) && !tallBetween([{ ...bank, x: 1500 }], a, b));
 });
 
 test('ON for no shipped stage: not one hand-laid World 5 level is in this registry, and a run on a shipped one lists no leaps', () => {
