@@ -3,7 +3,7 @@
 STATE: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
 1. **5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7**: the step feet. FINAL, taken for 0.10.18 and J3.
 2. **44e8265f7ffc69e8063dd9db368138a2d8b3f624**: the black slabs, on top of 1. For the release after. FINAL.
-3. **5b8509b999c1ba5d259eb61f5c741dcd49de2376**: World 5's two looks (section 3), on J3 d5867ccb with 2 merged in. Bar running.
+3. **e29fd49decad96cd799ad046015921423869acb6**: World 5's looks and 5-9's slits (section 3), on J3 d5867ccb with 2 merged in. Bar running.
 NEXT STEP: the lip that pokes about 60 px into the air beside a hanging bank (3-1) or a narrow post (2-7): not started, see Owed.
 
 ## 1. The step feet
@@ -55,18 +55,24 @@ HOURS: 10:01 to 11:15 AM, 1 h 14 of 1 h 45. Dollars not read.
 130 and 200, 5-1's 253). protoArt.ts EARTH_FACED: World 5's high banks keep their own earth end; the old World 5 clip in drawGround is gone.
 **The breaking bough.** Drawn by protoArt.ts drawBranchArt (not terrain.ts). src/game/dryBough.ts and src/assets/w5/dry-bough.webp (31 KB,
 made by tools/art/w5/dry_bough.py from World 1's painted creaking log and broken halves): shown at rest in a world that borrows World 1's
-log; a later world shows its own painted cracked piece from the start (SHOWS_BREAK). Loaded with the stage (stageManifest 'dry-bough').
+log. World 5 alone (SHOWS_BREAK), by the lead's ruling of 12:12 PM. Loaded with the stage (stageManifest 'dry-bough').
+**5-9's root foot** was the pale slab. **5-9's slits:** the jelly's floor is laid 2 in under the bank on each side; stepDownTo and bankOver took
+only ends less than 2 apart, so the banks' undercut faces ran on down beside the floor. STEP_MEET: 2 counts. Shipped, the same slit
+stands at one foot of 4-5 alone (layouts 1 and 2, both settings), and closes there too.
+**5-1's climbs** (DIRECT-51 merged in, on the page, x 22,930 and 11,720): from the pole's top he steps onto the bank and stays on it.
 
-| bar on 5b8509b9 | result | log |
+| bar on e29fd49d | result | log |
 |---|---|---|
-| src/game/w5Looks.test.ts | 3/3; both planted faults caught | |
-| the other nine worlds' walls, toy bank, painted pixels | identical | |
-| generalitycheck; tsc; art tests; stageManifest.test | PASS; EXIT 0; EXIT 0; EXIT 0 | |
-| importing test files, lock against J3, drawcheck 5-1 5-8 10-9 | RUNNING | |
-STILLS: stills/w5-pale-slab.jpg, w5-boughs-*.jpg, later-worlds-crack-at-rest.jpg. 5-5 lays no breaking bough here: three were set on the page.
-Not done: a row for dry-bough.webp in the master catalog (reference/art/CATALOG-MASTER.csv).
+| src/game/w5Looks.test.ts, stepFoot.test.ts | 3/3, 5/5; every planted fault caught | |
+| the other nine worlds' walls, toy bank, painted pixels | identical (read on 5b8509b9) | |
+| tsc | EXIT 0 | |
+| importing test files, lock against J3, drawcheck 5-1 5-8 4-5-falls | RUNNING | |
+STILLS: stills/w5-pale-slab.jpg, w5-boughs-*.jpg, w5-slits-5-9-*.jpg. 5-5 lays no breaking bough here: three were set on the page.
+stills/later-worlds-crack-at-rest.jpg shows Worlds 10, 9 and 8 with the switch ON: not what ships; kept for their rebuilds.
 
 ## Owed
+- Worlds 6 to 10: each shows its own painted cracked piece from the start when it is rebuilt (add it to SHOWS_BREAK).
+- A row for dry-bough.webp in the master catalog (reference/art/CATALOG-MASTER.csv).
 - The lip poking into the air in 3-1 and 2-7. Lead: bankOpen's `touches` counts a bank hanging far overhead as meeting the floor's end, so
   the end is drawn closed with a lip stub. groundSeams test 9 pins the lip's reach under a narrow bank at that bank's width.
 - The cost against the base was not measured (stopped on the lead's word). The end piece's bake is about 4 ms longer, once a world, here.
