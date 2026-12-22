@@ -196,10 +196,10 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   }));
   // 6b LEAVES OVER, HOLLOW UNDER: the first ask with the high D on top, from bough to bough
   beat('6b leaves over, hollow under', 1880, (at) => ({
-    floors: [ground(at(0), at(260), 640), bough(at(240), at(520), 565), bough(at(1020), at(1300), 530), bough(at(1280), at(1560), 600), bough(at(1540), at(1800), 690),
-      ground(at(260), at(700), 720), moss(at(700), at(1100), 745), ground(at(1100), at(1360), 730), ground(at(1360), at(1600), 800), ground(at(1600), at(1880), 870)],
-    pads: [{ id: 'high', at: leaves(at, 586, [118, 126, 122], TUNE_54.high, 613) }], flags: [f(at(170), 640), f(at(1750), 870)], shyOrchids: [f(at(1400), 600), f(at(500), 720)],
-    petals: [petal(at(90), 640), petal(at(1850), 870), petal(at(400), 565), petal(at(704), 561, 80), petal(at(952), 483, 80), petal(at(1130), 530), petal(at(1660), 690), petal(at(900), 745), petal(at(1240), 730)],
+    floors: [ground(at(0), at(260), 640), bough(at(240), at(520), 565), bough(at(1162), at(1440), 530), bough(at(1420), at(1640), 600), bough(at(1620), at(1800), 690),
+      ground(at(260), at(700), 720), moss(at(700), at(1100), 745), ground(at(1100), at(1440), 730), ground(at(1440), at(1600), 800), ground(at(1600), at(1880), 870)],
+    pads: [{ id: 'high', at: leaves(at, 586, [146, 150, 144], TUNE_54.high, 613) }], flags: [f(at(170), 640), f(at(1750), 870)], shyOrchids: [f(at(1530), 600), f(at(500), 720)],
+    petals: [petal(at(90), 640), petal(at(1850), 870), petal(at(400), 565), petal(at(732), 561, 80), petal(at(882), 509, 80), petal(at(1290), 530), petal(at(1660), 690), petal(at(900), 745), petal(at(1240), 730)],
   }));
 
   // 7 RING THE BELL: nothing opens; the shiny line hangs by the bark, right over the road
@@ -235,11 +235,11 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   //   the song again, or a vine up the post or the far wall, whichever way he runs
   lip('widest', 860);
   beat('8 the widest gap', 1616, (at) => {
-    const y = 860, low = y + 210, bed = y + 210, g = 680, post = 870, home = y + HOME, far = home - 62;
+    const y = 860, low = y + 190, bed = y + 210, g = 680, post = 870, home = y + HOME, far = home - 62;
     m.hollow = [at(0), at(1616), low];
     m.lips.home = { x: at(post + 140), y };
     return {
-      floors: [moss(at(0), at(post + 20), low), moss(at(post + 60), at(1616), bed), ground(at(post), at(post + 140), y), bough(at(post + 340), at(post + 480), y + 112)],
+      floors: [moss(at(0), at(post + 20), low), moss(at(post + 60), at(1616), bed), ground(at(post), at(post + 140), y), bough(at(post + 230), at(post + 480), y + 112)],
       climbs: [{ x: at(24), top: y, bottom: low }, { x: at(post + 164), top: y, bottom: bed }, { x: at(1592), top: far, bottom: bed }], lianas: [{ x: at(g), top: y - 500, bottom: y - 95 }],
       pads: [{ id: 'ask', at: leaves(at, 110, [165, 170], TUNE_54.ask, y + HOME) }, { id: 'home', at: leaves(at, post + 140 + 66, [104, 116, 106, 114], TUNE_54.home, home) }],
       petals: [petal(at(275), y + HOME - 52, 80), petal(at(445), y + HOME - 104, 80), petal(at(g + 110), y - 40, 100), petal(at(940), y), petal(at(1180), home - 104, 80), petal(at(1402), home - 26, 80), petal(at(1560), far, 90)],
