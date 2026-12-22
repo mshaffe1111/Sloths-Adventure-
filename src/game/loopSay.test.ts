@@ -72,7 +72,7 @@ test('a line about ONE spot goes once he is on the ground past it (Say.passX): n
   const L = loopToy('normal', 'check');
   L.beats[0].says = [{ x: AT, text: 'a door', teach: true, passX: AT + 100 }];
   const st = layDirect(threadFixtureLevel(DOOR_TOY), L, 'normal');
-  const h = (st.proto as unknown as { hints: Array<{ text: string; passX?: number }> }).hints.find((q) => q.text === 'a door');
+  const h = (st as unknown as { proto: { hints: Array<{ text: string; passX?: number }> } }).proto.hints.find((q) => q.text === 'a door');
   assert.equal(h?.passX, AT + 100, 'the stage hint carries it');
   L.beats[0].says = [{ x: AT, text: 'gone as it came', passX: AT }];
   assert.throws(() => layDirect(threadFixtureLevel(DOOR_TOY), L, 'normal'), /passX 500 is not past its x 500/);
