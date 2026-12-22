@@ -167,8 +167,9 @@ const LEAVE: Record<Leave, { title: string; go: string }> = {
 export const PauseMenu: React.FC<PauseMenuProps> = ({ levelConfig, isMuted, onToggleMute, onResume, onRestart, onOpenTrophies, onOpenCards, onOpenSatchel, onOpenMap, onOpenTitle, trophyCount, trophyTotal, skills, onAskHint }) => {
   const [ask, setAsk] = React.useState<Leave | null>(null);
   // (the menus' own painting starts on its way back while he reads the question: title/TitleScene.tsx)
+  const going = React.useRef(false);
   const leaveFor = (to: 'map' | 'title') => {
-    fetchTitle();
+    void fetchTitle();
     setAsk(to);
   };
   const doLeave = { restart: onRestart, map: onOpenMap, title: onOpenTitle };
@@ -225,11 +226,18 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ levelConfig, isMuted, onTo
           }
           stay="Keep playing"
           go={LEAVE[ask].go}
-          onStay={() => setAsk(null)}
+          onStay={() => !going.current && setAsk(null)}
           onGo={() => {
+            if (going.current) return;
             const fn = doLeave[ask];
-            setAsk(null);
-            fn();
+            const go = () => {
+              setAsk(null);
+              fn();
+            };
+            // (to the title: this card stays until the title's painting is in, so it never opens on the dark)
+            if (ask !== 'title') return go();
+            going.current = true;
+            void fetchTitle().then(go);
           }}
         />
       )}

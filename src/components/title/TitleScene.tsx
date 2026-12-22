@@ -278,11 +278,25 @@ export function letTitleGo(): void {
   if (pairPic && 'close' in pairPic) pairPic.close();
   pairPic = undefined;
 }
-/** he is asked whether to leave the stage: what letTitleGo let go starts on its way back behind the question (he stays: it goes again) */
-export function fetchTitle(): void {
+/** the worlds the title shows, in turn: it always opens on the first */
+export const TITLE_WORLDS = [1, 2, 4, 6, 3, 8, 5, 7, 9, 10];
+/**
+ * He is asked whether to leave the stage: what letTitleGo let go starts on its way back behind the question (he stays: it goes again).
+ * Resolves when the title could open whole, or after `ms`: the title waits for its pair in the dark, so the pause card stays up till then.
+ */
+export function fetchTitle(ms = 1500): Promise<void> {
   wanted = true;
   loadCasts();
+  loadLog();
+  const first = TITLE_WORLDS[0];
+  if (!WORLD_CACHE.has(first)) WORLD_CACHE.set(first, loadWorld(first));
   for (const [n, w] of WORLD_CACHE) if (w.away) bringBack(n, w);
+  const w = WORLD_CACHE.get(first)!, until = performance.now() + ms;
+  const whole = () => w.ready && !!(w.mid || w.near) && logReady && !!pokey?.pics[POKEY_CAST.idle] && !!meeca?.pics[MEECA_CAST.idle];
+  return new Promise((res) => {
+    const look = () => (whole() || performance.now() > until ? res() : void window.setTimeout(look, 30));
+    look();
+  });
 }
 /** the strips let go, on their way back (loadWorld's own files, decoded before they are drawn) */
 function bringBack(n: number, w: World): void {
