@@ -8,7 +8,7 @@
 import { dropSoft, stampSoft } from './softStamp.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
-import { solidFoot, fitInkRow, inkTop } from './stripInk.ts';
+import { fitInkRow, inkTop } from './stripInk.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
@@ -2168,8 +2168,8 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   return f;
 }
 
-/** the light's strips are being drawn (their feet are kept by softStamp.ts); and this one's foot is wholly behind the near strip's, so it is left out */
-let stripLit = false, footHidden = false;
+/** the light's strips are being drawn (their feet are kept by softStamp.ts) */
+let stripLit = false;
 const footIds = new WeakMap<object, number>();
 let footCount = 0;
 function footId(foot: object): number {
@@ -2249,7 +2249,6 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     // (a screen taller than any phone: the sky's top row carries on up to the edge)
     if (sky && skyTop > 0) ctx.drawImage(cv, 0, f.sky0, bw, 1, px, 0, (bw * r) / k, skyTop + 1 / k);
     // the strip's last rows carry on down to the bottom of the view (up a climb the camera is in the air: drawStrip)
-    if (footHidden) continue;
     if (gap > 0 && f.foot && stripLit) {
       // (ENG-LIGHT: the foot under its own columns only, stamped at the screen's own pixels: softStamp.ts)
       const l = Math.max(c0 - soft, dx), n = Math.min(c1, dx + bw * r) - l;
@@ -2608,15 +2607,12 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     // (ENG-LIGHT: a level whose light passes by his x: each set's strips in their own grade, one layer passing at a time, w5LightRow.ts PASS)
     const lt = light && light.world === world && bakeScale >= 1 && !set.waiting && fa >= 1 ? light : null;
     const ltA = lt ? setNamed(lt.pair.a) : null, ltB = lt && (lt.pair.rise ? lt.pair.xB !== null : lt.pair.b !== lt.pair.a) ? setNamed(lt.pair.b) : null;
-    // (three dark feet were laid one over the other under every strip, each stretched: only the near one, where it is solid, is ever seen)
-    const underNear = [ltA, ltB].every((q) => !q || solidFoot(q.near)) && (!!ltA || !!ltB);
     const gradeOf = (g?: string) => g ?? rgba(look.grade[0], look.grade[1]);
     const lightStrip = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number) => {
       const im = q[part];
       if (!im || alpha <= 0.004) return;
       ctx.globalAlpha = alpha;
       stripLit = true;
-      footHidden = part !== 'near' && underNear;
       if (part === 'far') drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3, q.sky, farScale(q.sky, vh, ps, farMax));
       else if (part === 'mid') {
         // (upright: its trunks on to the top of the view; the room over it at its lowest, so the climb's slide never makes a new fit)
@@ -2629,7 +2625,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
         stripDeep = false;
       }
-      stripLit = footHidden = false;
+      stripLit = false;
       ctx.globalAlpha = 1;
     };
     if (lt && (ltA || ltB)) {
