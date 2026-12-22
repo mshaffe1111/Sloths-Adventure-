@@ -1,0 +1,506 @@
+diff --git a/src/game/timingEye.test.ts b/src/game/timingEye.test.ts
+new file mode 100644
+index 000000000..3f7c9867a
+--- /dev/null
++++ b/src/game/timingEye.test.ts
+@@ -0,0 +1,128 @@
++/**
++ * A HUMAN EYE ON TIMED PIECES (ENG-BOTS2, 12-22; tools/inspect/timingEye.ts). A step in the real engine that is there for only 0.36 s of every
++ * round, shorter than twice the kid's spread (0.2 s): counted exactly, the hop onto it lands every time; with a person's eye it costs the
++ * kid some tries, the child more, the expert next to nothing. He watches it round first, as his tier does, and a miss halves his error.
++ */
++import './headlessDom.ts';
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { RealPlay } from './realPlay.ts';
++import { EYE, eyeOf, SPREAD, TimingEye, type EyeHost } from '../../tools/inspect/timingEye.ts';
++import type { Platform } from './types.ts';
++
++const Y = 900, ROUND = 3, SHOWN = 0.36, DT = 1 / 30;
++const block = (id: number, x: number, y: number, width: number, height = 46): Platform => ({ id, x, y, width, height, type: 'solid' }) as Platform;
++
++/** the bark, a gap over a low floor, the step in it; he stands at the lip and hops on his count. Out: how often he missed before he was on it */
++function tries(tier: string, seed: number, exact = false): { missed: number; watched: number; done: boolean } {
++  const sim = new RealPlay('1-1', 1);
++  const step = block(3, 1060, Y, 110);
++  sim.bare([block(1, 0, Y, 1000, 600), block(2, 1000, Y + 260, 1200, 600), step]);
++  sim.stand(990, Y);
++  const harms: unknown[] = [];
++  const ft: EyeHost = { seed, who: { name: tier }, harms, sim };
++  EYE.on = 'all';
++  try {
++    let missed = 0, watched = -1, air = false;
++    // (the hop's own time from the press to the step, flown once with the step always there; he means to land in the middle of its showing)
++    const FLY = flight();
++    for (let f = 0; f < 30 * 240; f++) {
++      const eye = eyeOf(ft)!, t = sim.t, c = t % ROUND;
++      step.broken = !(c < SHOWN);
++      const p = sim.p;
++      if (air && p.grounded) {
++        air = false;
++        if (Math.abs(p.y - Y) < 4 && p.x > 1050) return { missed, watched, done: true };
++        missed++;
++        sim.stand(990, Y);
++      }
++      if (air || !p.grounded) { sim.frame({ right: p.x < 1112, jump: true }); continue; }
++      const ready = exact || eye.watched('step', 'step 3', ROUND);
++      if (ready && watched < 0) watched = t;
++      const land = (t + (exact ? 0 : eye.err('step 3')) + FLY) % ROUND;
++      if (ready && Math.abs(land - SHOWN / 2) <= DT / 2 + 1e-6) { eye.went('step 3'); air = true; sim.frame({ right: true, press: true, jump: true }); sim.frame({ right: true, jump: true }); } else sim.frame({});
++    }
++    return { missed, watched, done: false };
++  } finally { EYE.on = 'levels'; }
++}
++let flown = 0;
++function flight(): number {
++  if (flown) return flown;
++  const sim = new RealPlay('1-1', 1);
++  sim.bare([block(1, 0, Y, 1000, 600), block(3, 1060, Y, 110)]);
++  sim.stand(990, Y);
++  sim.frame({ right: true, press: true, jump: true });
++  let n = 1;
++  while (n < 90 && !(sim.p.grounded && sim.p.x > 1050)) { sim.frame({ right: sim.p.x < 1112, jump: true }); n++; }
++  assert.ok(n < 90, 'the hop lands on the step');
++  return (flown = n * DT);
++}
++const N = 40;
++const missRuns = (tier: string) => Array.from({ length: N }, (_, i) => tries(tier, i + 1)).filter((r) => r.missed > 0).length;
++
++test(`a step shown for ${SHOWN} s, under twice the kid's spread: exact, never missed; with a person's eye it costs the kid tries, by tier`, () => {
++  assert.equal(Array.from({ length: 6 }, (_, i) => tries('kid', i + 1, true)).filter((r) => r.missed || !r.done).length, 0, 'counted exactly, the hop lands every time');
++  const n = Object.fromEntries(['child', 'kid', 'middle', 'adult', 'expert'].map((t) => [t, missRuns(t)]));
++  console.log(`# runs of ${N} that missed it at least once: ${JSON.stringify(n)}`);
++  assert.ok(n.kid >= N / 5, `the kid loses something: ${n.kid} of ${N}`);
++  assert.ok(n.child > n.kid && n.kid > n.adult && n.adult >= n.expert && n.expert <= 1, JSON.stringify(n));
++});
++
++test('planted, no spread (the exact clock the bots had): the same step costs the kid nothing: RED', () => {
++  const was = SPREAD.kid;
++  SPREAD.kid = 0;
++  try { assert.equal(missRuns('kid'), 0, 'a bot that never misjudges'); } finally { SPREAD.kid = was; }
++});
++
++test('every run gets over it in the end, and few need more than three tries: a miss halves his error there, and only there', () => {
++  const all = Array.from({ length: N }, (_, i) => tries('child', i + 1));
++  assert.ok(all.every((r) => r.done), 'all over it');
++  assert.ok(all.filter((r) => r.missed > 3).length <= 2, all.map((r) => r.missed).join(' '));
++  // (the size of his error, over many draws, before a miss and after one)
++  const size = (misses: number, piece = 'a') => {
++    let sum = 0;
++    for (let seed = 1; seed <= 400; seed++) {
++      const e = new TimingEye('kid', seed);
++      e.frame(0, { x: 0, y: 0, grounded: true }, 0);
++      for (let k = 0; k < misses; k++) { e.went('a'); e.miss(); }
++      sum += e.err(piece) ** 2;
++    }
++    return Math.sqrt(sum / 400);
++  };
++  assert.ok(Math.abs(size(0) - 0.2) < 0.02 && Math.abs(size(1) - 0.1) < 0.01 && Math.abs(size(2) - 0.05) < 0.006, `${size(0)} ${size(1)} ${size(2)}`);
++  assert.ok(Math.abs(size(2, 'b') - 0.2) < 0.02, 'another piece: as before');
++});
++
++test('he watches one round first: the kid and the child at every new piece, the middle and the adult at the first of a kind, the expert never', () => {
++  const waits = (tier: string) => {
++    const e = new TimingEye(tier, 1), out: number[] = [];
++    let t = 0;
++    for (const piece of ['a', 'b']) {
++      const t0 = t;
++      for (;;) { e.frame(t, { x: 0, y: 0, grounded: true }, 0); if (e.watched('pot', piece, 3)) break; t += DT; }
++      out.push(Math.round(t - t0));
++    }
++    return out;
++  };
++  assert.deepEqual(['child', 'kid', 'middle', 'adult', 'expert'].map(waits), [[3, 3], [3, 3], [3, 0], [3, 0], [0, 0]]);
++});
++
++test('a miss is the piece he set off for, soon after: a harm, a put-back, a fall under where he meant to land; never a landing, nor a harm long after', () => {
++  const after = (go: (e: TimingEye) => void) => { const e = new TimingEye('kid', 1); e.frame(0, { x: 0, y: 0, grounded: true }, 0); e.went('a'); go(e); return e.missesAt('a'); };
++  const at = (x: number, y: number, grounded = true) => ({ x, y, grounded });
++  assert.equal(after((e) => e.frame(1, at(60, 0), 1)), 1, 'a harm');
++  assert.equal(after((e) => { e.frame(1, at(60, 20, false), 0); e.frame(1.03, at(-200, 0), 0); }), 1, 'a put-back');
++  assert.equal(after((e) => { e.frame(1, at(40, 60, false), 0); e.frame(1.2, at(60, 130), 0); }), 1, 'down on the low road');
++  assert.equal(after((e) => { e.frame(0.5, at(60, -40, false), 0); e.frame(0.8, at(90, 30), 0); e.frame(6, at(95, 30), 1); }), 0, 'landed, and hurt by something else later');
++  // (from a liana high up to a leaf 150 px lower: down on it; dropped by it as it folds; or on along the road and down a step of its own)
++  const leaf = (then: Array<[number, number, number, boolean]>) => { const e = new TimingEye('kid', 1); e.frame(0, at(0, 0, false), 0); e.went('a', 150); let was = [0, 0, 0]; for (const [t, x, y, g] of then) { for (let k = 1; k <= 9; k++) e.frame(was[0] + ((t - was[0]) * k) / 9, at(was[1] + ((x - was[1]) * k) / 9, was[2] + ((y - was[2]) * k) / 9, g && (k === 9 || was[2] === y)), 0); was = [t, x, y]; } return e.missesAt('a'); };
++  assert.equal(leaf([[0.5, 60, 90, false], [0.8, 90, 150, true], [1.2, 92, 150, true]]), 0, 'landed on it');
++  assert.equal(leaf([[0.5, 60, 90, false], [0.8, 90, 150, true], [1.4, 95, 200, false], [1.7, 100, 260, true]]), 1, 'the leaf let him down');
++  assert.equal(leaf([[0.5, 60, 90, false], [0.8, 90, 150, true], [1.1, 180, 150, true], [1.4, 260, 200, false], [1.7, 340, 260, true]]), 0, 'on his way');
++  assert.equal(leaf([[0.5, 60, 100, false], [0.9, 100, 190, false], [1.2, 120, 260, true]]), 1, 'past it, on the floor under it');
++});
++
++test('only World 5\'s own levels have it: its toys and every other stage keep the exact clock', () => {
++  const eye = (id: string, worldIndex: number) => eyeOf({ seed: 1, who: { name: 'KID' }, harms: [], sim: { t: 0, p: { x: 0, y: 0, grounded: true }, stage: { config: { id, worldIndex } } } });
++  assert.deepEqual([eye('5-4', 5), eye('5-70', 5), eye('4-7', 4), eye('1-1', 1)].map((e) => !!e), [true, false, false, false]);
++});
+diff --git a/tools/inspect/dareBot.ts b/tools/inspect/dareBot.ts
+index aa34ccf18..873b3a682 100644
+--- a/tools/inspect/dareBot.ts
++++ b/tools/inspect/dareBot.ts
+@@ -15,7 +15,8 @@ import type { DarePiece } from '../../src/game/pieces/darePiece.ts';
+ import type { Platform } from '../../src/game/types.ts';
+ import { wayOn } from './wayOn.ts'; // ENG-BOTS2
+ import { GLIDE } from '../../src/game/glide.ts';
+-import { POST, steamAt, type Steam } from '../../src/game/w5Dare.ts';
++import { POST, steamAt, steamPeriod, type Steam } from '../../src/game/w5Dare.ts';
++import { eyeOf, type EyeHost, type TimingEye } from './timingEye.ts'; // ENG-BOTS2
+ 
+ export const DARE_SKILL: { take: 'none' | 'all' | 'seed'; plant: boolean; ride: boolean } = { take: 'seed', plant: true, ride: true };
+ export interface DareBotHost { sim: RealPlay; seed?: number }
+@@ -38,7 +39,7 @@ export function dareBotStep(ft: DareBotHost): DareBotPad | null {
+   let m = mem.get(sim);
+   if (!m) mem.set(sim, (m = { post: -1, since: 0, done: new Set(), ride: null, late: ((seed * 37) % 10) / 14, ready: -1 }));
+   const go = (x: number): Pad => (x > 0 ? { right: true } : { left: true });
+-  return posts(d, sim, m, seed, go) ?? (DARE_SKILL.ride ? steam(d, sim, m, go) : null);
++  return posts(d, sim, m, seed, go) ?? (DARE_SKILL.ride ? steam(d, sim, m, go, 'harms' in ft ? eyeOf(ft as unknown as EyeHost) : null) : null);
+ }
+ 
+ function posts(d: DarePiece, sim: RealPlay, m: Mem, seed: number, go: (x: number) => Pad): DareBotPad | null {
+@@ -56,7 +57,7 @@ function posts(d: DarePiece, sim: RealPlay, m: Mem, seed: number, go: (x: number
+   return { pad: d.posts[i].armed && d.posts[i].stood > POST.settle + 0.1 ? { down: true } : {}, wait: true };
+ }
+ 
+-function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad): DareBotPad | null {
++function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad, eye: TimingEye | null): DareBotPad | null {
+   const p = sim.p;
+   const e = sim.e as unknown as { skills?: { has: (k: string) => boolean } };
+   if (!e.skills?.has('glide')) return null;
+@@ -84,22 +85,26 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad): Dar
+     return s.top < p.y - 60 && (foot || (near >= -4 && near < BOT.past && Math.abs(lip - p.x) < BOT.wait + 160 && s.floor > p.y));
+   });
+   if (i < 0) { m.ready = -1; return null; }
+-  const s = d.laid.steams[i], a = at(i), foot = Math.abs(p.y - s.floor) < 4;
++  // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. A pot that breathes he watches round once, then goes on his own count of it)
++  const s = d.laid.steams[i], count = s.breath ? eye : null, pot = `pot ${s.x}`;
++  const a = count ? steamAt(s, d.steams[i].t + count.err(pot)) : at(i), foot = Math.abs(p.y - s.floor) < 4;
+   // (time to ride from here to its low top, and to get in)
+   const need = Math.max(0, p.y - s.top) / GLIDE.liftMax + 0.2, left = a.left === Infinity ? 99 : a.left + (s.breath?.thin ?? 0);
+   const on = (a.phase === 'steady' || a.phase === 'pour') && left > need && a.top < p.y - 40;
+   if (!on) m.ready = -1;
+-  else if (m.ready < 0) m.ready = sim.t + (s.breath ? m.late : 0);
+-  const free = on && sim.t >= m.ready;
++  else if (m.ready < 0) m.ready = sim.t + (s.breath && !count ? m.late : 0);
++  const free = (!count || count.watched('pot', pot, steamPeriod(s))) && on && sim.t >= m.ready;
+   if (foot) {
+     if (Math.abs(s.x - p.x) > 60) return { pad: go(s.x - p.x), wait: true };
+     if (!free) return { pad: {}, wait: true };
+     m.ride = { s, i, dir, from: sim.t, topped: false };
++    count?.went(pot);
+     return { pad: { press: true, jump: true }, wait: false };
+   }
+   const gap = Math.abs(lip - p.x);
+   if (!free) return gap > BOT.wait ? { pad: go(dir), wait: false } : { pad: {}, wait: true };
+   if (gap > BOT.lip) return { pad: go(dir), wait: false };
+   m.ride = { s, i, dir, from: sim.t, topped: false };
++  count?.went(pot);
+   return { pad: { ...go(dir), press: true, jump: true }, wait: false };
+ }
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 83c76cb7d..9c4ea9342 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -29,7 +29,7 @@
+  */
+ import { FRIENDS } from '../../src/game/friends.ts';
+ // ── ENG-W5H ──
+-import { MOON5_STEP, stepThere, type Moon, type MoonStep, type W5Moon } from '../../src/game/w5Moon.ts';
++import { breathOf, MOON5_STEP, stepThere, type Moon, type MoonStep, type W5Moon } from '../../src/game/w5Moon.ts';
+ import type { W5Rooms } from '../../src/game/w5Rooms.ts'; // ENG-W5H
+ // ── /ENG-W5H ──
+ import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
+@@ -134,6 +134,7 @@ import { rudeBotStep, treeOf } from './rudeBot.ts'; // ENG-W5G
+ import { floorAt, treeRoutePts } from './treePlan.ts'; // ENG-W5G
+ import { netBotStep } from './netBot.ts';
+ import { padBotStep } from './padBot.ts'; // (ENG-W5E)
++import { eyeOf } from './timingEye.ts'; // a human eye on World 5's timed pieces (ENG-BOTS2)
+ import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
+ import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
+ import { HUM, threadHang } from '../../src/game/thread.ts';
+@@ -8792,10 +8793,12 @@ export class FirstTimerRun {
+     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
+     const s = run.setting;
+     const stays = (q: { st: MoonStep; dark: unknown }) => !q.dark && q.st.petal !== undefined && q.st.bark !== undefined;
++    // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. He watches a flower breathe once round, then goes on his own count of it)
++    const eye = eyeOf(this), flower = (m: Moon) => `moon ${m.x}`;
+     const there = (q: (typeof steps)[number], at: number): boolean => {
+       if (q.dark) return q.k < (q.dark as { lit: number }).lit;
+       if (stays(q)) return true;
+-      for (let u = at - MOON_HOP.before; u <= at + MOON_HOP.after; u += 0.1) if (!stepThere(q.st, q.m.phase, run.clock(q.m) + Math.max(0, u), s)) return false;
++      for (let u = at - MOON_HOP.before; u <= at + MOON_HOP.after; u += 0.1) if (!stepThere(q.st, q.m.phase, run.clock(q.m) + Math.max(0, u) + (eye?.err(flower(q.m)) ?? 0), s)) return false;
+       return true;
+     };
+     if (!p.grounded) {
+@@ -8831,7 +8834,7 @@ export class FirstTimerRun {
+     if ((lip - p.x) * way > 420) return null;
+     const run0 = Math.max(0, (lip - p.x) * way) / 285;
+     // (a moment that carries him at a quick hop and at a slow one: his own varies)
+-    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + 0.55 + k * beat)));
++    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + 0.55 + k * beat))) && (!eye || chain.every((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))));
+     const onTimed = !!mine && !stays(mine);
+     if (!ready && !onTimed) {
+       // (he waits a step back from the lip: still on bark, to and fro on a petal)
+@@ -8849,7 +8852,9 @@ export class FirstTimerRun {
+     const on: Pad = way > 0 ? { right: true } : { left: true };
+     // (a wall just past the step, the side of the ledge it leads to, stops his body short of the lip: from there he hops too)
+     const wall = MOON_SKILL.wall && plats.some((q) => q !== here && !q.broken && q.type === 'solid' && !own.has(q.id) && q.y < p.y - 14 && q.y + q.height > p.y - 60 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) >= 0 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) < 24);
+-    return (lip - p.x) * way > MOON_HOP.lip && !wall ? on : { ...on, jump: true, press: true };
++    if ((lip - p.x) * way > MOON_HOP.lip && !wall) return on;
++    if (n && !onTimed && !n.dark && !stays(n)) eye?.went(flower(n.m));
++    return { ...on, jump: true, press: true };
+   }
+   /**
+    * AMONG ROOMS HE TAKES THE SMALL STEPS (MOON_SKILL.steps; moonRow.test.ts 'a room up and back left' plants it off -> RED), on a stage that has
+@@ -8943,6 +8948,7 @@ export class FirstTimerRun {
+   // ── /ENG-W5H ──
+ 
+   private pad(): Pad {
++    eyeOf(this); // (ENG-BOTS2: his count of the timed pieces is kept up every frame, a miss seen as it happens)
+     const held = this.softPad();
+     if (held) return this.thumbOn(held);
+     const moon = this.moonPad(); // ENG-W5H
+diff --git a/tools/inspect/padBot.ts b/tools/inspect/padBot.ts
+index aca7c23b5..d59db25f8 100644
+--- a/tools/inspect/padBot.ts
++++ b/tools/inspect/padBot.ts
+@@ -12,7 +12,8 @@
+  */
+ import type { RealPlay, Pad } from '../../src/game/realPlay.ts';
+ import { PHYS, vineAngle } from '../../src/game/physics.ts';
+-import { hopTime, PADS, type PadGroup, type W5Pads } from '../../src/game/w5Pads.ts';
++import { hopTime, padAt, PADS, type PadGroup, type W5Pads } from '../../src/game/w5Pads.ts';
++import { eyeOf, type EyeHost } from './timingEye.ts'; // ENG-BOTS2
+ 
+ export const WEB_SKILL = { cross: true, swing: true, ring: true };
+ export interface PadBotHost { sim: RealPlay; seed: number; who: { stopReact: number; thumb: [number, number] } }
+@@ -39,12 +40,22 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
+   let m = minds.get(sim);
+   if (!m) minds.set(sim, (m = { hop: null, seen: new Map(), footing: { key: '', t: 0 }, rounds: new Map(), dice: 0 }));
+   const t = sim.t;
++  // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. He goes on his own count, as far wrong as his tier: a leaf is open to him
++  //  when it would be on a clock his error off. The silk line he pulls himself starts that round, so it is his count all the same)
++  const eye = late === undefined && 'harms' in ft ? eyeOf(ft as unknown as EyeHost) : null;
++  const web5 = (i: number) => `web ${web.groups[i].id}`;
++  const shows = (i: number, k: number) => {
++    const s = web.st[i], T = web.timesOf(i);
++    return !eye || !s.on ? web.at(i, k).phase : padAt(T, k, (((s.t + eye.err(web5(i))) % T.round) + T.round) % T.round).phase;
++  };
+   web.groups.forEach((g, i) => g.pads.forEach((_q, k) => {
+-    const key = `${i}:${k}`, open = web.at(i, k).phase === 'open';
++    const key = `${i}:${k}`, open = shows(i, k) === 'open';
+     if (!open) m!.seen.delete(key);
+     else if (!m!.seen.has(key)) m!.seen.set(key, t);
+   }));
+   const react = late ?? ft.who.stopReact + ft.who.thumb[0] + ft.who.thumb[1];
++  // (on his own count there is nothing to react to: only his thumb's own lag)
++  const onCue = eye ? ft.who.thumb[0] : react;
+   const lands = (g: PadGroup, k: number) => (k < g.pads.length ? g.pads[k] : { x: g.to.x + g.dir * 34, y: g.to.y });
+ 
+   // IN THE AIR: his thumb kept up as long as the hop asks, then steered to come down on his aim
+@@ -69,7 +80,9 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
+     const i = web.groups.findIndex((g) => g.from.by === 'liana' && Math.abs(g.from.x - p.x) < 260 && (g.pads[0].x - p.x) * g.dir > 0);
+     if (i < 0) return null;
+     const g = web.groups[i], since = m.seen.get(`${i}:0`);
+-    if (since === undefined || t - since < react) return { pad: g.dir > 0 ? { right: true } : { left: true }, wait: true };
++    const off = !!eye?.going(web5(i), 1);
++    if (!off && (since === undefined || t - since < onCue || (eye && !eye.watched('web', web5(i), web.timesOf(i).round)))) return { pad: g.dir > 0 ? { right: true } : { left: true }, wait: true };
++    if (!off) eye?.went(web5(i), g.pads[0].y);
+     m.hop = { g: i, k: 0, x: g.pads[0].x, y: g.pads[0].y, up: 0, t0: t };
+     return null;
+   }
+@@ -121,16 +134,17 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
+       if (late !== undefined) { if (!s.on || s.t < T.fold[0] - 1.5 * DT || s.t > T.fold[0]) return { pad: {}, wait: true }; }
+       else {
+         // (an odd seed watches the tune once through first)
+-        if (ft.seed % 2 && !g.ring && !m.rounds.has(i)) { if (s.on && s.t > Math.max(...T.open)) m.rounds.set(i, t); return { pad: {}, wait: true }; }
+-        if (since === undefined || t - since < react + 0.15 * (ft.seed % 5) / 4) return { pad: {}, wait: true };
++        if (eye ? !g.ring && !eye.watched('web', web5(i), T.round) : ft.seed % 2 && !g.ring && !m.rounds.has(i)) { if (s.on && s.t > Math.max(...T.open)) m.rounds.set(i, t); return { pad: {}, wait: true }; }
++        if (since === undefined || t - since < (eye ? onCue : react + 0.15 * (ft.seed % 5) / 4)) return { pad: {}, wait: true };
+       }
+     } else {
+       const wait = react + (late === undefined ? 0.15 * ((ft.seed + k) % 4) / 3 : 0);
+       if (t - m.footing.t < wait) return { pad: {}, wait: true };
+-      if (!last && since === undefined && web.at(i, n).phase !== 'fold') return { pad: {}, wait: true };
+-      if (!last && since !== undefined && t - since < wait) return { pad: {}, wait: true };
++      if (!last && since === undefined && shows(i, n) !== 'fold') return { pad: {}, wait: true };
++      if (!last && since !== undefined && t - since < (eye ? onCue : wait)) return { pad: {}, wait: true };
+     }
+     const err = late === undefined ? (roll(m, ft.seed) - 0.5) * 28 : 0;
++    eye?.went(web5(i), to.y);
+     m.hop = { g: i, k: n, x: to.x + err, y: to.y, up: up > 10 || need > 60 ? 0.34 : 0.2, t0: t };
+     return { pad: { ...side(g.dir), jump: true, press: true }, wait: false };
+   }
+diff --git a/tools/inspect/rudeBot.ts b/tools/inspect/rudeBot.ts
+index 99aa2b7a1..f060ae7e2 100644
+--- a/tools/inspect/rudeBot.ts
++++ b/tools/inspect/rudeBot.ts
+@@ -20,8 +20,9 @@ import type { Pad } from '../../src/game/realPlay.ts';
+ import type { RudePlay } from '../../src/game/w5RudePlay.ts';
+ import { NET, type Net } from '../../src/game/net.ts';
+ import { wayOn } from './wayOn.ts'; // ENG-BOTS2
++import { eyeOf, type EyeHost } from './timingEye.ts'; // ENG-BOTS2
++import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, pourSecs, THIRST, tugOut, type PourerState } from '../../src/game/w5Rude.ts';
+ import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type PadsWay, type TreePlan } from './treePlan.ts';
+-import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, THIRST, tugOut } from '../../src/game/w5Rude.ts';
+ 
+ export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true, low: true };
+ 
+@@ -187,6 +188,8 @@ function ride(b: Bot): Pad | null {
+   }
+   return null;
+ }
++/** s since his pour last ended (minus: till this one ends); far off in the rest of his count */
++const sinceRest = (s: PourerState, easy: boolean): number => (s.phase === 'rest' ? s.t : s.phase === 'pour' ? s.t - pourSecs('pour', easy) : -99);
+ export function rudeBotStep(bot: unknown): Pad | null {
+   const b = bot as Bot;
+   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
+@@ -213,7 +216,9 @@ export function rudeBotStep(bot: unknown): Pad | null {
+       return { ...go(way), ...(press || t.second ? { jump: true } : {}), ...(press ? { press: true } : {}) };
+     }
+   }
+-  if (r.dozing) return go(way);
++  // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels)
++  const eye = 'harms' in (bot as object) ? eyeOf(bot as EyeHost) : null;
++  if (r.dozing) { eye?.miss(); return go(way); }
+   if (!p.grounded) return null;
+   // (up on a pulled drawer or a bare table: the ledge past it, a double jump)
+   for (const [i, g] of (w.tugs ?? []).entries()) {
+@@ -278,7 +283,15 @@ export function rudeBotStep(bot: unknown): Pad | null {
+     const near = way > 0 ? q.x0 : q.x1, far = way > 0 ? q.x1 : q.x0;
+     const d = dist(near) - POUR.half - POUR.body - HALF;
+     const s = v.pourers[i];
+-    if (d > 0 && d < 40 && !(s.phase === 'rest' && s.t < 0.5)) return {};
++    if (eye) {
++      // (he has watched the count round; then he goes as the pour ends on his own count of it)
++      const spout = `pour ${q.x0}`, easy = !!(b.e as { easy?: boolean }).easy, round = (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, k) => n + pourSecs(k, easy), 0);
++      if (d > 0 && d < 40 && !eye.going(spout, 1)) {
++        const ended = sinceRest(s, easy) + eye.err(spout);
++        if (!eye.watched('pour', spout, round) || !(ended >= 0 && ended < 0.5)) return {};
++        eye.went(spout);
++      }
++    } else if (d > 0 && d < 40 && !(s.phase === 'rest' && s.t < 0.5)) return {};
+     if (d <= 0 && dist(far) > 0) {
+       const inIt = (w.cloths ?? []).some((c) => on(c.y) && dist(way > 0 ? c.x0 : c.x1) > -CLOTH.bark && inSpan(c, p.x + way * CLOTH.bark));
+       if (!inIt) return go(way);
+diff --git a/tools/inspect/timingEye.ts b/tools/inspect/timingEye.ts
+new file mode 100644
+index 000000000..81c98d771
+--- /dev/null
++++ b/tools/inspect/timingEye.ts
+@@ -0,0 +1,118 @@
++/**
++ * A HUMAN EYE ON TIMED PIECES (ENG-BOTS2, 12-22; the lead, for Matt's "factor in difficulty as we go"). The bots read a timed piece's true
++ * clock, so they never misjudged one and "0 tries lost" said nothing about how hard it is. With the eye a bot does what a person does: he
++ * watches the piece go round once, then sets off on his own count, a little early or a little late; and after a miss there he is twice as good.
++ *   - WATCHES ONE CYCLE: the kid and the child at every new piece; the middle and the adult only at the first of each kind; the expert never.
++ *   - HIS ERROR, drawn for each set-off from the run's seed and this file's own dice (no other draw of the bot's moves): normal, by tier
++ *     (SPREAD, one standard deviation), cut at 2.5. Plus is early: he takes the piece to be that much further on than it is.
++ *   - LEARNS: a miss within MISS_S of setting off (a life, a heart, a put-back, a fall under where he meant to land) halves his error at that piece.
++ * SOURCE OF THE SPREADS: none we hold measures how well a person judges when a cycle comes round. The nearest are thumb LAGS after a thing is
++ * seen (GEMINI-PCG-RESEARCH.md: 0.065 s on the Easy kid, 0.030 s on the Normal adult; MATT-RESEARCH-2026-11-04.md: taps within 0.1 s), too small
++ * for a count kept in the head. So these are the lead's starting numbers (12-22), to be set from testers' misses when there are any.
++ * WHERE: World 5's own hand-made levels only (`on`: 'levels'). A piece's toy keeps the exact bot, for it proves the piece is fair. Every other
++ * stage never asks: no timed-piece skill runs there.
++ */
++export const EYE: { on: 'levels' | 'all' | 'none' } = { on: 'levels' };
++export const SPREAD: Record<string, number> = { child: 0.3, kid: 0.2, middle: 0.15, adult: 0.1, expert: 0.05 };
++const WATCH: Record<string, 'each' | 'kind' | 'never'> = { child: 'each', kid: 'each', middle: 'kind', adult: 'kind', expert: 'never' };
++/** s: a setback this soon after he set off was that piece's; px: down on a floor this far under where he meant to land is a fall; this far on from where he landed he is past it */
++const MISS_S = 4, FELL = 90, MOVED_ON = 90;
++
++interface Look { since: number; watched: boolean; n: number; misses: number; err: number | null }
++export interface EyeHost { seed: number; who: { name: string }; harms: { length: number }; sim: { t: number; p: { x: number; y: number; grounded: boolean }; stage: unknown } }
++
++/** this error's dice (0..1): the run's seed, the piece and the count, mixed; never Math.random and never the bot's own stream */
++function dice(seed: number, piece: string, n: number): number {
++  let h = 2166136261 ^ Math.imul(seed, 2654435761);
++  for (const c of `${piece}#${n}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
++  h = Math.imul(h ^ (h >>> 15), 2246822519);
++  h = Math.imul(h ^ (h >>> 13), 3266489917);
++  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
++}
++
++export class TimingEye {
++  readonly tier: string;
++  private looks = new Map<string, Look>();
++  private kinds = new Set<string>();
++  /** `land`: he means to come down at `y`; `at`: where he did (x). Down there and moved on from it, that set-off is over */
++  private last: { piece: string; t: number; y: number; harms: number; land: boolean; at?: number } | null = null;
++  private was: { x: number; y: number } | null = null;
++  constructor(tier: string, readonly seed: number) {
++    this.tier = tier.toLowerCase();
++  }
++  private at(piece: string): Look {
++    let l = this.looks.get(piece);
++    if (!l) this.looks.set(piece, (l = { since: -1, watched: false, n: 0, misses: 0, err: null }));
++    return l;
++  }
++  /** how far wrong he has the piece's clock at this set-off (s, plus: early) */
++  err(piece: string): number {
++    const l = this.at(piece);
++    if (l.err === null) {
++      const a = dice(this.seed, piece, 2 * l.n), b = dice(this.seed, piece, 2 * l.n + 1);
++      const g = Math.sqrt(-2 * Math.log(Math.max(a, 1e-9))) * Math.cos(2 * Math.PI * b);
++      l.err = Math.max(-2.5, Math.min(2.5, g)) * (SPREAD[this.tier] ?? 0) * 0.5 ** l.misses;
++    }
++    return l.err;
++  }
++  /** he stands by the piece, which goes round every `cycle` s: has he watched it round, as his tier does? */
++  watched(kind: string, piece: string, cycle: number): boolean {
++    const l = this.at(piece);
++    if (l.watched) return true;
++    const how = WATCH[this.tier] ?? 'never';
++    if (l.since < 0) l.since = this.now;
++    l.watched = how === 'never' || (how === 'kind' && this.kinds.has(kind)) || this.now - l.since >= cycle;
++    if (l.watched) this.kinds.add(kind);
++    return l.watched;
++  }
++  /** he sets off for it now, to come down at height `to` (none: a run past it, or a ride): the next time he judges it, he judges it afresh */
++  went(piece: string, to?: number): void {
++    const l = this.at(piece);
++    l.n++;
++    l.err = null;
++    this.last = { piece, t: this.now, y: to ?? this.here.y, harms: this.here.harms, land: to !== undefined };
++  }
++  /** he has set off for it within `secs`: on his way, not choosing again */
++  going(piece: string, secs: number): boolean {
++    return this.last?.piece === piece && this.now - this.last.t < secs;
++  }
++  /** he was caught by it (a pour): its miss, once */
++  miss(): void {
++    if (!this.last) return;
++    this.at(this.last.piece).misses++;
++    this.last = null;
++  }
++  /** the misses so far, at one piece or at all of them, and how often he has set off */
++  missesAt(piece?: string): number {
++    return piece !== undefined ? this.looks.get(piece)?.misses ?? 0 : [...this.looks.values()].reduce((n, l) => n + l.misses, 0);
++  }
++  get offs(): number {
++    return [...this.looks.values()].reduce((n, l) => n + l.n, 0);
++  }
++  private now = 0;
++  private here = { y: 0, harms: 0 };
++  /** every frame, before he decides */
++  frame(t: number, p: { x: number; y: number; grounded: boolean }, harms: number): void {
++    this.now = t;
++    const L = this.last, w = this.was;
++    this.here = { y: p.y, harms };
++    this.was = { x: p.x, y: p.y };
++    if (!L) return;
++    if (L.land && L.at === undefined && p.grounded && t - L.t > 0.15 && Math.abs(p.y - L.y) < 40) L.at = p.x;
++    if (t - L.t > MISS_S || (L.at !== undefined && Math.abs(p.x - L.at) > MOVED_ON)) { this.last = null; return; }
++    if (harms > L.harms || (w && Math.hypot(p.x - w.x, p.y - w.y) >= 100) || (p.grounded && p.y > L.y + FELL)) this.miss();
++  }
++}
++
++const eyes = new WeakMap<object, TimingEye>();
++/** the eye of this run, brought up to this frame; null where the bot keeps the exact clock (a toy, every stage outside World 5's own levels) */
++export function eyeOf(ft: EyeHost): TimingEye | null {
++  const sim = ft.sim, c = (sim.stage as { config?: { id?: string; worldIndex?: number } }).config;
++  // (World 5's own levels are 5-1 to 5-10; a piece's toy is numbered past them)
++  const level = c?.worldIndex === 5 && Number(String(c.id).split('-')[1]) <= 10;
++  if (EYE.on === 'none' || (EYE.on === 'levels' && !level)) return null;
++  let eye = eyes.get(sim);
++  if (!eye) eyes.set(sim, (eye = new TimingEye(ft.who.name, ft.seed)));
++  eye.frame(sim.t, sim.p, ft.harms.length);
++  return eye;
++}

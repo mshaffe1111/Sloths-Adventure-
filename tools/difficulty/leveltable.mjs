@@ -9,7 +9,9 @@ import path from 'node:path';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const dir = arg('--dir'), seeds = arg('--seeds', '1-12'), levels = arg('--levels', '5-1,5-2,5-3,5-4,5-5,5-6,5-7,5-8,5-9').split(',');
 if (!dir) throw new Error('--dir <a scratch folder>');
-const patches = arg('--patch', '').split(',').filter(Boolean).map((p) => path.resolve(p));
+const list = (v) => v.split(',').filter(Boolean).map((p) => path.resolve(p));
+// (`--patch-on <commit>:a.patch,b.patch`: these instead, on a head that has that commit in it: a newer join has its own cut of the same fixes)
+const newer = arg('--patch-on', ''), since = newer.split(':')[0], bots = arg('--bots-are', '');
 const at = Object.fromEntries(arg('--at', '').split(',').filter(Boolean).map((p) => p.split('=')));
 const root = process.cwd(), git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const rows = [], notes = [];
@@ -30,7 +32,8 @@ for (const lv of levels) {
   if (!reg.includes(`level${n}.ts`) && !own) { rows.push({ stage: lv, head, none: true }); continue; }
   // (each patch by a three-way merge, in the order given; `name.5-6.patch` beside `name.patch` is that patch merged by hand for that lane, an
   //  empty one means it is inside the one before. One that does not go on is left out whole, and the table says so)
-  const on = [];
+  const joined = !!since && spawnSync('git', ['merge-base', '--is-ancestor', since, head], { cwd: root }).status === 0;
+  const patches = list(joined ? newer.slice(since.length + 1) : arg('--patch', '')), on = [];
   const lay = (p) => fs.statSync(p).size === 0 || (spawnSync('git', ['apply', '--3way', p], { cwd: wt }).status === 0 && !spawnSync('git', ['diff', '--name-only', '--diff-filter=U'], { cwd: wt, encoding: 'utf8' }).stdout.trim());
   const clear = () => { git(wt, 'reset', '-q', '--hard', head); git(wt, 'clean', '-fdq', 'src', 'tools'); };
   for (const base of patches) {
@@ -51,7 +54,7 @@ for (const lv of levels) {
 const tt = (t) => (t[0] === t[1] ? `${t[0]}` : `${t[0]}-${t[1]}`);
 const cell = (q) => { if (!q) return '-'; const T = q.target; return `${q.m}${T ? ` [${tt(T)}]${q.short ? '' : q.m < T[0] - 0.5 ? ' LOW' : q.m > T[1] + 0.5 ? ' HIGH' : ''}` : ''}${q.up ? `, ${q.up} of ${q.all} climbs` : ''}${q.short ? ` (${q.short} of ${q.of} DID NOT GET THERE)` : ''}${q.past ? ` (${q.past} put past)` : ''}`; };
 const bar = (v) => (v === undefined ? '-' : v ? 'PASS' : '**RED**');
-const out = [];
+const out = [`Heads: ${[...new Map(rows.map((q) => [q.stage, q.head.slice(0, 9)]))].map(([a, b]) => `${a} ${b}`).join(', ')}.${bots ? ` Bots: ${bots}.` : ''}`, ''];
 for (const s of ['normal', 'easy']) {
   out.push(`${s.toUpperCase()}, seeds ${seeds}: tries lost a play are medians, the target in [ ]; "climbs" = of all the tries lost, those that were a storey to climb again; "put past" = plays where the bot had to be lifted past a spot`, '',
     `| level | head | straight | longest | kid | adult | child | middle |${s === 'normal' ? ' expert |' : ''} crux at | from its flag | share |${s === 'normal' ? ' slow child at most 8, put past in 1 of 12 | crux at 60% or later |' : ' at most 35% straight, no run over 6 s |'}`, `|---|---|---|---|---|---|---|---|${s === 'normal' ? '---|' : ''}---|---|---|${s === 'normal' ? '---|---|' : '---|'}`);
