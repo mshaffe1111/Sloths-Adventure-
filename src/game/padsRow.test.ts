@@ -18,6 +18,7 @@ import { fly, onBare, skipTable } from '../../tools/engine/skipflight.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import { forgetSent } from './tipMemory.ts';
+import { emptyGuideView } from './dotGuideView.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { padBotStep, WEB_SKILL } = await import('../../tools/inspect/padBot.ts');
@@ -425,6 +426,7 @@ test('a lesson of World 5\'s own levels goes to Dot with its thing\'s place; dro
         const sim = new RealPlay('5-70', 1), g = web(sim).groups[0], got: unknown[] = [], guide = sim.e.callbacks.onGuide;
         sim.e.callbacks.onGuide = (text: string, s: number, passed: boolean | undefined, o?: { place?: unknown }) => { if (text === W5_TEACH.pads) got.push(o?.place ?? null); guide(text, s, passed, o); };
         const near = () => { sim.stand(g.from.x - 60, g.from.y); for (let f = 0; f < 10; f++) sim.frame({}); };
+        assert.deepEqual(sim.e.guideView(emptyGuideView()).things, ['web'], 'a line after a fall may name a web here');
         near();
         const place = { x0: g.pads[0].x, x1: g.pads[g.pads.length - 1].x, y: g.pads[0].y, key: `tip:${W5_TEACH.pads}` };
         assert.deepEqual(got, [place]);
