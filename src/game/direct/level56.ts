@@ -138,8 +138,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     return {
       floors: [ground(at(0), at(180), y), bough(at(265), at(480), y), bough(at(600), at(970), y), ground(at(180), at(1080), low), ground(at(1080), at(1180), low - 90)],
       butlers2: [cup(at(860), y, 'cup')], softBeds: [{ kind: 'mossBed', x: at(700), floor: low }],
-      // (s56tea, the Butler's own line, drops in here as he holds the cup out, once ENG-W5T's speaker is joined: story 'Butler', LINES_56.tea)
-      says: [{ x: at(640), text: LINES_56.teaPokey, story: 'Pokey' }, { x: at(880), text: LINES_56.teaDot, story: 'Dot' }],
+      says: [{ x: at(615), text: LINES_56.tea, story: 'Butler' }, { x: at(740), text: LINES_56.teaPokey, story: 'Pokey' }, { x: at(880), text: LINES_56.teaDot, story: 'Dot' }],
       petals: [petal(at(222), y, 80), petal(at(540), y, 85), petal(at(860), y, 140), petal(at(650), low, 80), petal(at(750), low, 80), petal(at(1025), y, 70)],
     };
   });
@@ -200,7 +199,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
       petals: [petal(at(120), y), ...(hide ? [petal(at(hide[0] + 200), y, TOP)] : [petal(at(260), y)]), petal(fx, y, 170), petal(fx + 40, y, 250), petal(fx + 90, y, 300)],
     };
   });
-  flower('7 tea for the flower', 660, [260, 660], 'flower', [{ x: c.x + 200, text: LINES_56.flower, story: 'Pokey' }, { x: c.x + 820, text: LINES_56.flowerDot, story: 'Dot' }]);
+  flower('7 tea for the flower', 660, [260, 660], 'flower', [{ x: c.x + 200, text: LINES_56.flower, story: 'Pokey' }, { x: c.x + 260, beforeX: c.x + 891, text: LINES_56.flowerDot, story: 'Dot', after: 8, unless: rudeMoment('flower') }]);
   // 7b THE SECOND RIDE, open water, and a butler halfway over it who pours on his own beat: duck low on the tray
   toWater('7b down to the second water', Y56.low - NEED.flower);
   ride('7b driven under the pour', 275, 275, 'ride2', (at, y) => ({
