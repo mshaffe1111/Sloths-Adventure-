@@ -126,12 +126,9 @@ export const W5_DECOR: WorldManifest['decor'] = [
 
 // ───────────────────────────── the manifest ─────────────────────────────
 
-/** the stages of World 5 gen2 builds: 5-9 (5-7 is a direct level now, direct/level57.ts; 5-8 stays hand-built, Matt 2026-10-28; 5-1..5-6 and the
- *  guardian are hand-built) */
-export const W5_GEN2_STAGES = ['5-9'] as const;
-
-/** the stages of World 5 that may hold a puzzle room (2-3 puzzle moments per world, STAGE-RULES §3): 5-9's arena gates */
-export const W5_ROOM_STAGES = ['5-9'] as const;
+/** the stages of World 5 that may hold a puzzle room: none since 5-9 went direct (12-22; direct/level59.ts). No stage of World 5 is gen2's any more; its kit and
+ *  its two rooms are proved in a toy (tools/inspect/gardenToy.ts) */
+export const W5_ROOM_STAGES: readonly string[] = [];
 
 export const W5_MANIFEST: WorldManifest = {
   world: 5,

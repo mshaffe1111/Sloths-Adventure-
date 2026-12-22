@@ -455,8 +455,19 @@ export function curateStage(stage: CurateStage, opt: CurateOptions): CurateResul
 
 // ───────────────────────────── stages and kits ─────────────────────────────
 
+/** the toy world's own stages, as its curated rolls were rolled on them (toySeeds.ts). They were read off the game's World 5 until its levels were laid by
+ *  hand one by one (12-22: 5-7 became a climb, and the toy's sections no longer fitted) */
+const toyStage = (n: number, name: string, objectiveType: LevelConfig['objectiveType'], targetCount: number, timeLimit: number, levelWidth: number): LevelConfig => ({
+  worldIndex: 5, miniIndex: n, id: `5-${n}`, name, objectiveType, targetCount, timeLimit, levelWidth, levelHeight: 900, description: '', unlocked: true, completed: false, stars: 0, highScore: 0, bestTime: 0,
+});
+const TOY_STAGES: Readonly<Record<string, LevelConfig>> = {
+  'toy-3': toyStage(3, 'Closing Orchids', 'harvest', 42, 0, 20600),
+  'toy-4': toyStage(4, 'Silk Bridges', 'vine_runner', 1, 355, 21200),
+  'toy-7': toyStage(7, "Don't Touch the Silk", 'stealth', 1, 370, 22100),
+};
+
 /**
- * A stage key to build: `toy-N` is the toy world (src/game/gen2/toyWorld.ts) with stage 5-N's config; `W-S` is the real stage with its
+ * A stage key to build: `toy-N` is the toy world (src/game/gen2/toyWorld.ts) with its own config (TOY_STAGES), or stage 5-N's when it has none; `W-S` is the real stage with its
  * world's kit, found among src/game/gen2/worlds/w<W>*.ts's exports (the first WorldKit of that world that does not call the stage
  * hand-built: an exported kit, or an exported `...Kit(stage)` function called with the stage's number, World 5's `w5Kit`;
  * `--kit file.ts:exportName` picks one).
@@ -466,7 +477,7 @@ export async function resolveStage(key: string, kitOverride?: string): Promise<C
   const levels = new Map(generateAllLevels().map((c) => [c.id, c]));
   const toy = /^toy-(\d+)$/.exec(key);
   const id = toy ? `5-${toy[1]}` : key;
-  const config = levels.get(id);
+  const config = TOY_STAGES[key] ?? levels.get(id);
   if (!config) throw new Error(`curate: no stage ${id}`);
   if (toy) {
     const { kit } = await import('../../src/game/gen2/toyWorld.ts');

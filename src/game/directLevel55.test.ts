@@ -42,20 +42,21 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? null]), [
-      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.gift, 'Pokey', DARE_MOMENTS.taken2], [WORDS.rattle, 'Dot', null]]);
+      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.rattle, 'Dot', null], [WORDS.gift, 'Pokey', DARE_MOMENTS.carried]]);
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
 });
 
-test('three golden posts, then two wilted ones: the first before the last crossing, the second at the lip of the crux, a plain flag between the pots (the lead, 12-22 1:49 PM: a rest within 10 s of it)', () => {
+test('three golden posts, two wilted ones, the first before the last crossing, the second at the lip of the crux, a plain flag between the pots (a rest within 10 s of it), then the last golden one right after the crux, with no bare post past it', () => {
   for (const s of SETTINGS) {
     const posts = all(s, 'posts');
-    assert.deepEqual(posts.map((p) => !!p.wilted), [false, false, false, true, true]);
-    const pots = all(s, 'steam').filter((q) => q.breath).map((q) => q.x).slice(-2);
+    assert.deepEqual(posts.map((p) => !!p.wilted), [false, false, false, true, true, false]);
+    const pots = all(s, 'steam').filter((q) => q.breath).map((q) => q.x).slice(-3);
     const leap = L(s).beats.find((b) => b.name.startsWith('7d'))!.x0;
     assert.ok(posts[3].x < pots[0] && pots[1] < posts[4].x && leap - posts[4].x > 70 && leap - posts[4].x < 200, `${s}: the second at the crux's lip`);
     assert.ok(all(s, 'flags').some((f) => f.x > pots[0] && f.x < pots[1]), `${s}: a flag between the pots`);
-    assert.ok(all(s, 'basketRows').some((r) => r.from.x > posts[4].x), `${s}: the baskets past the second`);
+    const land = L(s).beats.find((b) => b.name.startsWith('7e'))!.x0;
+    assert.ok(posts[5].x > leap && land - posts[5].x <= 120 && pots[2] > land, `${s}: the last golden post where the crux lands him, its pot past it`);
   }
 });
 
@@ -63,7 +64,7 @@ test('what a post costs: the first nothing, each one after it more than the one 
   for (const s of SETTINGS) {
     const flags = all(s, 'flags').map((f) => f.x), posts = all(s, 'posts');
     const back = posts.filter((p) => !p.wilted).map((p) => p.x - Math.max(X.spawn, ...flags.filter((x) => x < p.x)));
-    assert.ok(back[1] > back[0] && back[2] > back[1], `${s}: ${back.join(', ')} px back`);
+    assert.ok(back[1] > back[0] && back[2] > back[1] && back[3] > back[1], `${s}: ${back.join(', ')} px back`);
     // (free to learn on: past the first post nothing costs a life before the next plain flag, every stretch has a floor)
     const next = Math.min(...flags.filter((x) => x > posts[0].x));
     for (let x = posts[0].x; x < next; x += 20) assert.ok(all(s, 'floors').some((f) => x >= f.x0 && x <= f.x1), `${s}: a drop at ${x}`);
@@ -127,6 +128,39 @@ test('the first two breaking boughs are met where a drop costs nothing, on both 
     const F = all(s, 'floors'), firsts = F.filter((f) => f.crumble).sort((a, b) => a.x0 - b.x0).slice(0, 2);
     assert.ok(firsts.length === 2 && firsts[1].x1 < X.gold[1], `${s}: two of them before the second post`);
     for (const c of firsts) for (let x = c.x0; x <= c.x1; x += 10) assert.ok(F.some((f) => !f.crumble && f.y > c.y && x >= f.x0 && x <= f.x1), `${s}: nothing under the breaking bough at ${x}`);
+  }
+});
+
+test('the last dare: Dot shows the breaking bough from the post without a word; the bough is whole again on every return; "They\'re for somebody." only for whoever still carries one, standing safe on the far side', () => {
+  const post = X.gold[3];
+  for (const s of SETTINGS) {
+    const b = L(s).beats.find((q) => q.name.startsWith('7e'))!, bough = b.floors!.at(-1)!, far = L(s).beats.find((q) => q.name.startsWith('8a'))!, home = far.floors![0];
+    assert.deepEqual(b.shows!.map((q) => [q.x, q.to.x > bough.x0 && q.to.x < bough.x1, q.to.floor]), [[post, true, bough.y]], s);
+    assert.ok(!L(s).beats.flatMap((q) => q.says ?? []).some((q) => q.x > X.wilted[1] && q.x < home.x0), `${s}: nobody speaks between the crux and the far side`);
+    assert.equal(!!bough.crumble, s === 'normal');
+    played(s, () => {
+      const sim = new RealPlay('5-5', 1);
+      sim.safe = false;
+      const plank = () => sim.platforms.find((p) => p.x === bough.x0 && p.y === bough.y)!;
+      sim.stand(post, b.floors![0].y - 170); for (let i = 0; i < 20; i++) sim.frame({});
+      for (let n = 0; n < 2; n++) {
+        sim.stand((bough.x0 + bough.x1) / 2, bough.y);
+        for (let i = 0; i < 75; i++) sim.frame({});
+        assert.equal(!!plank().broken, s === 'normal', `${s}, time ${n + 1}: 2.5 s on it`);
+        if (s === 'easy') sim.stand(bough.x1 + 120, Y.height - 200);
+        for (let i = 0; i < 200 && !(sim.p.grounded && Math.abs(sim.p.x - post) < 60); i++) sim.frame({});
+        assert.ok(Math.abs(sim.p.x - post) < 60 && !plank().broken, `${s}, time ${n + 1}: back at the post (${Math.round(sim.p.x)}), the bough whole`);
+      }
+      // (in the air over the far side: not a word; standing on it: said, but only while he has one)
+      for (const carries of [false, true]) {
+        const r = new RealPlay('5-5', 1), said = () => r.said.some((q) => q.text === WORDS.gift);
+        if (carries) { r.stand(post, b.floors![0].y - 170); for (let i = 0; i < 20; i++) r.frame({}); for (let i = 0; i < 60; i++) r.frame({ down: true }); }
+        r.fly(home.x1 - 200, home.y - 330, 0, 0, 0); for (let i = 0; i < 8; i++) r.frame({});
+        assert.ok(!r.p.grounded && !said(), `${s}: not in the air`);
+        for (let i = 0; i < 90; i++) r.frame({});
+        assert.equal(said(), carries, `${s}, carrying: ${carries}: ${r.said.map((q) => q.text).join(' / ')}`);
+      }
+    });
   }
 });
 

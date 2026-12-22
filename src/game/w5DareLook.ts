@@ -8,11 +8,14 @@
  * Baked once where it is re-coloured or cut; nothing here makes a gradient or a filter per frame.
  */
 import { drawFx, fxFrame } from './bossFx.ts';
+import { GLIDE } from './glide.ts';
+import { shownStem } from './paintedBackdrops.ts';
 import { drawKitArt, kitArtReady } from './puzzleArt.ts';
 import { layRope, ropeKitImage, warmRopeKit } from './ropeArt.ts';
 import { ROPE_KIT } from './ropeKitData.ts';
 import { drawW5, w5ArtReady, type W5Piece } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
+import { LIGHT_STEM } from './w5LightRow.ts';
 import { BASKET, lidHop, steamAt, type Basket, type Post, type PostState, type Steam, type SteamState } from './w5Dare.ts';
 
 /** every frame of these pieces: its drawn size (world px), as asked of the art lane; its foot is its bottom middle unless said */
@@ -164,6 +167,81 @@ function steamBillow(): HTMLCanvasElement | null {
   baked.set('billow', c);
   return c;
 }
+/** the light the steam stands in: the sky on show now (as w5FeastArt.ts asks it) */
+const WORLD = 5;
+const skyLight = (): 'sun' | 'moon' => (shownStem(WORLD) === LIGHT_STEM.moon ? 'moon' : 'sun');
+/** a rising curl's canvas (px), its width in the world, and the ribbon's half-width at its fattest (px of the canvas) */
+const CURL = { cw: 184, ch: 300, w: 92, fat: 17, rim: 8 } as const;
+/**
+ * the three curls: how far each has turned from straight up (rad) at `u` of its length. The first leans and rolls over into an open hook; the second is
+ * a loose S that never closes; the third leans the other way and opens the other way, wide
+ */
+const CURL_TURN: readonly ((u: number) => number)[] = [
+  (u) => 0.5 * Math.cos(u * 7) * (1 - u) + (u > 0.5 ? 4.3 * ((u - 0.5) / 0.5) ** 1.4 : 0),
+  (u) => 0.95 * Math.sin(u * 7.4 + 0.5) + (u > 0.72 ? 1.5 * ((u - 0.72) / 0.28) ** 1.5 : 0),
+  (u) => -0.62 * Math.cos(u * 5.4) - (u > 0.46 ? 3.1 * ((u - 0.46) / 0.54) ** 1.25 : 0),
+];
+/** its two tones: the pale middle and the rim that sets it off the sky, in the sun's light and by the moon */
+const CURL_TONE = { sun: ['255,246,232', '140,108,88'], moon: ['214,218,236', '92,104,148'] } as const;
+/**
+ * RISING AIR, baked once: a RIBBON of steam, fat in its middle, thinning to nothing at its foot and fine at its tip, soft all along its edge, pale
+ * inside a faint rim; its foot melts into the billow it came out of (the lead, 12-22: on gold he must see at a glance that air rises there;
+ * and one thin even line, the same hook four times, read as wire)
+ */
+function steamCurl(shape: number, light: keyof typeof CURL_TONE): HTMLCanvasElement | null {
+  const key = `curl${shape}${light}`, had = baked.get(key);
+  if (had) return had;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = CURL.cw;
+  c.height = CURL.ch;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  // (the curl's line, walked from its foot and fitted to the canvas)
+  const n = 260, pts: Array<{ x: number; y: number }> = [];
+  for (let i = 0, x = 0, y = 0; i <= n; i++) {
+    pts.push({ x, y });
+    x += Math.sin(CURL_TURN[shape](i / n));
+    y -= Math.cos(CURL_TURN[shape](i / n));
+  }
+  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y), l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), b = Math.max(...ys), edge = CURL.fat + CURL.rim + 2;
+  const k = Math.min((CURL.cw - 2 * edge) / (r - l), (CURL.ch - 2 * edge) / (b - t)), left = (CURL.cw - k * (r - l)) / 2;
+  // (whole ribbons laid one inside the other, wide to narrow, each a thin veil: the rim's tone outside, the pale one inside, and no edge anywhere)
+  const whole = document.createElement('canvas'), w = whole.getContext('2d'), veils = 14, rims = 5;
+  if (!w) return null;
+  whole.width = CURL.cw;
+  whole.height = CURL.ch;
+  for (let v = 0; v < veils; v++) {
+    const pale = v >= rims, wide = pale ? CURL.fat * (1 - (0.75 * (v - rims)) / (veils - rims)) : CURL.fat + CURL.rim * (1 - v / rims);
+    w.clearRect(0, 0, CURL.cw, CURL.ch);
+    w.fillStyle = `rgb(${CURL_TONE[light][pale ? 0 : 1]})`;
+    pts.forEach((p, i) => {
+      const half = wide * Math.sin(Math.PI * (0.02 + 0.95 * (i / n) ** 0.9)) ** 1.1;
+      if (half < 0.4) return;
+      w.beginPath();
+      w.arc(left + (p.x - l) * k, edge + (p.y - t) * k, half, 0, Math.PI * 2);
+      w.fill();
+    });
+    g.globalAlpha = pale ? 0.2 : 0.14;
+    g.drawImage(whole, 0, 0);
+  }
+  g.globalAlpha = 1;
+  // (its foot melts away: nothing at the very end, whole by half way up)
+  const melt = g.createLinearGradient(0, CURL.ch - edge, 0, CURL.ch * 0.45);
+  melt.addColorStop(0, 'rgba(0,0,0,0)');
+  melt.addColorStop(1, 'rgba(0,0,0,1)');
+  g.globalCompositeOperation = 'destination-in';
+  g.fillStyle = melt;
+  g.fillRect(0, 0, CURL.cw, CURL.ch);
+  baked.set(key, c);
+  return c;
+}
+/** the steam and its curls baked while a stage with a pot loads, in that stage's light (never on a frame of play: together they took over 100 ms) */
+export function warmSteam(): void {
+  steamBody();
+  steamBillow();
+  CURL_TURN.forEach((_, i) => steamCurl(i, skyLight()));
+}
 /** the kit's painted rope, ten tiles in one strip, so a long rope is one or two draws */
 function ropeStrip(): HTMLCanvasElement | null {
   const had = baked.get('rope'), im = had ? null : ropeKitImage();
@@ -279,7 +357,7 @@ export function drawBunch(ctx: CanvasRenderingContext2D, x: number, y: number, n
 /** steam's painted puffs, warm white (the garden is pale gold: a rose shade under each keeps its edge readable) */
 const PUFF = ['#fffaf2', '#ffe9ef'] as const;
 /** a teapot and its steam: the lid rattling before a pour, the column to the height it lifts to now, thinning as it warns */
-export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamState): void {
+export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamState, light: keyof typeof CURL_TONE = skyLight()): void {
   const a = steamAt(s, st.t), t = st.t, dir = s.flip ? -1 : 1;
   const px = s.x - dir * POT_FIT.tipX, tip = s.floor - POT_FIT.tipY;
   const shake = a.phase === 'rattle' ? 0.35 + 0.65 * a.u : a.phase === 'pour' || a.phase === 'steady' ? 0.16 : a.phase === 'thin' ? 0.3 * a.u : 0;
@@ -296,11 +374,28 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
       ctx.drawImage(body, s.x - (PLUME.cw / 2) * kx + sway * 0.5, tip - (PLUME.ch - PLUME.foot) * ky, PLUME.cw * kx, PLUME.ch * ky);
       ctx.restore();
     }
-    const billow = steamBillow(), n = a.phase === 'thin' || a.phase === 'sink' ? 8 : 12;
+    const billow = steamBillow(), n = a.phase === 'thin' || a.phase === 'sink' ? 5 : 8;
     for (let i = 0; i < n; i++) {
       const v = (t * 0.32 + i / n) % 1, half = plumeHalf(v) * w, lane = (((i * 5) % 9) - 4) / 4;
       const size = Math.max(26, half * 1.3) * (1 + 0.22 * Math.sin(i * 2.7));
       stamp(ctx, billow, s.x + lane * Math.max(0, half - size * 0.26) + Math.sin(t * 1.6 + i * 1.9) * 8 * v + sway * v, tip - (span + 10) * v, size, { mid: true, rot: Math.sin(i * 4.1 + t * 0.5) * 0.5, alpha: a.k * 0.6 * Math.min(1, 0.3 + v * 12) * plumeThick(v) });
+    }
+    // (RISING AIR: three curls climbing it at the very speed the lift carries him, from the spout to where the lift ends now, and no higher, up
+    //  its two sides by turns, clear of him as he rides and of the petals hung in its middle. Their path is the pot's tallest, so a column that swells or
+    //  eases never makes one jump. `born`: which curl this is since the pot's clock began: each takes the next shape and the other side)
+    const run = s.floor - s.high, tall = (CURL.w * CURL.ch) / CURL.cw;
+    for (let i = 0; i < 3; i++) {
+      const gone = t * GLIDE.liftMax + (i * run) / 3, up = gone % run, y = s.floor - up, room = y - a.top, born = 3 * Math.floor(gone / run) - i + 3;
+      // (it unrolls out of the spout, its foot there till it is whole, and then climbs free)
+      const size = Math.min(1, (tip + 14 - y) / tall);
+      if (size <= 0.1 || room <= 0) continue;
+      const curl = steamCurl(born % CURL_TURN.length, light), side = born % 2 ? 1 : -1;
+      ctx.save();
+      ctx.translate(s.x + side * w * 0.34 * (0.3 * size + 0.7 * Math.max(0, Math.min(1, (tip + 14 - y - tall) / 80))), y);
+      ctx.scale(size, size);
+      ctx.globalAlpha *= (light === 'moon' ? 0.7 : 0.9) * a.k * Math.min(1, size * 2.5) * Math.min(1, room / 70);
+      if (curl) ctx.drawImage(curl, -CURL.w / 2, 0, CURL.w, tall);
+      ctx.restore();
     }
     // (and off its head two breaths curling away to nothing: it goes on as air)
     for (let i = 0; i < 2; i++) {

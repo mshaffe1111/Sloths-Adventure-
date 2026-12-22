@@ -74,8 +74,8 @@ export function meecaArtReady(): boolean {
 
 export function warmMeecaArt() {
   PELL_CLIPS.ready();
-  FLICKER_CLIPS.ready();
-  SOLDIER_CLIPS.ready();
+  FLICKER_CLIPS.whole();
+  SOLDIER_CLIPS.whole();
   carveSheet();
   blanketSheet();
   nightArtReady();
