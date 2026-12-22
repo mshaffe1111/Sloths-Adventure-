@@ -291,6 +291,10 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-8.collar", "4-8", "stage hint", "info", "That collar. That's his.", "That collar. That's his.", null, null, "the General's collar"],
   ["say.4-8.spire", "4-8", "stage hint", "story", "Her spire. That's where we're going, isn't it?", "Her spire. That's where we're going, isn't it?", null, null, null],
   // (5-1 "Don't Sit", direct/level51.ts: the lead's words, 12-22, reference/design/v2/w5-words-51.md)
+  ["say.5-5.keep", "5-5", "stage hint", "story", "Sensible. I like sensible.", "Sensible. I like sensible.", null, null, null],
+  ["say.5-5.take", "5-5", "stage hint", "story", "Brave. I hate brave.", "Brave. I hate brave.", null, null, null],
+  ["say.5-5.gift", "5-5", "stage hint", "story", "They're for somebody.", "They're for somebody.", null, null, null],
+  ["say.5-5.rattle", "5-5", "stage hint", "story", "The lid rattles first. Then whoosh.", "The lid rattles first. Then whoosh.", null, null, null],
   ["say.5-1.land", "5-1", "stage hint", "story", "Bark is safe. Soft isn't. That's the rule.", "Bark is safe. Soft isn't. That's the rule.", null, null, null],
   ["say.5-1.tree", "5-1", "stage hint", "story", "Don't sit. All right, Meeca.", "Don't sit. All right, Meeca.", null, null, null],
   ["say.5-1.shy", "5-1", "stage hint", "story", "They close when we get near. Rude.", "They close when we get near. Rude.", null, null, null],
@@ -493,7 +497,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.5-2", "5-2", "wayside", "story", "I keep thinking about that table, set for two. A trap only needs one cup.", "That table was set for two. A trap only needs one cup.", null, null, null],
   ["way.5-3", "5-3", "wayside", "story", "The orchids fold shut as he passes, one after another, like doors closing down a hall.", "The orchids close as he passes. They're early this year.", null, null, null],
   ["way.5-4", "5-4", "wayside", "story", "It's a bridge. It's a lovely bridge. I'm not admiring it. You're not admiring it.", "A bridge, a lovely bridge, I'm not admiring it, nor are you.", null, null, null],
-  ["way.5-5", "5-5", "wayside", "story", "Tally marks scratched into the silk, row after row. He doesn't count them. He cuts the threads.", "Rows of tally marks in the silk. He doesn't count. He cuts.", null, null, null],
   ["way.5-6", "5-6", "wayside", "story", "I started carving her a reply on a branch. I'm up to \"M.\" It's a good M.", "Carving her a reply. I'm up to \"M.\" It's a good M.", null, null, null],
   ["way.5-7", "5-7", "wayside", "story", "Every thread here hums when you step on it. Walk like you owe the place money.", "Every thread hums. Walk like you owe the place money.", null, null, null],
   ["way.5-8", "5-8", "wayside", "story", "I'm just checking it's still there. It's still there... I'm going to check again.", "Just checking it's still there, it's there, it's there, I'll check again.", null, null, null],

@@ -135,7 +135,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('stealth', 'Quiet, Please', 'Sleeping spiders and grabby chairs. Stay hidden and keep moving.'),
     S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
     S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
-    S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
+    // (5-5 is a direct level (direct/level55.ts): the golden orchid posts; the shrine alone opens its exit)
+    S('sprint', 'The Golden Dare', 'Gold orchids on the resting places. Take one if you dare.'),
     S('relic_hunt', 'Where She Ran', 'She got away from them here, for one night. Follow where she ran.'),
     S('stealth', "Don't Touch the Silk", 'Every thread hums. Keep out of sight.'),
     S('ascent', 'Up the Bloom Trees', 'Climb the bloom trees above the webs.'),

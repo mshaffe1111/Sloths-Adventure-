@@ -444,7 +444,7 @@ export const DOT_HINTS: Record<string, string> = {
   w4_pocket: 'Above the Mist. I dropped it flying, it could be anywhere!',
   w4_snail: "Early in The Aerie. He can't have got far.",
   w5_note: "A mossy stump, right after the soft chairs. Don't sit!",
-  w5_keepsake: 'Nearly at the shrine, between two blossom trees. Slow down.',
+  w5_keepsake: 'The Golden Dare. Ride the low steam once, not the high.',
   w5_book: 'Up the Bloom Trees. Try the high branches first.',
   w5_pocket: 'Where She Ran, somewhere on the ground. My pin! Look low.',
   w5_snail: "The Queen's Garden. He's not here for the tea.",
