@@ -1,7 +1,7 @@
 # ENG-EDGEJUMP: the eaten jump (ENG-BOTS2, 12-22)
 
-**STATUS:** BUILT; engine code complete at **17170c72a** (one commit, engine.ts and its test; no bot file, no level data). The test files are still running; everything else below is green.
-**Exact next step:** 3-1's still pair on the page (ENG-VAULT's), then nothing is left in this lane.
+**STATUS:** BUILT; engine code complete at **17170c72a** (one commit, engine.ts and its test; no bot file, no level data). Handed to REL-50 as **1515cb701** (10:41 AM ET), green on its bar.
+**Exact next step:** none here; 3-1's still pair is done (ENG-VAULT/3-1-x207-upright.jpg, -sideways.jpg).
 
 ## The rule
 For the late-jump grace he is still a jumper on the ledge he left, so beside a climb that tops out at that ledge his press is a jump, and the
@@ -30,7 +30,7 @@ was caught on its way up (up 29 to 32 px, not 98). Level with the top, or 6 px u
 | Lock, 102 stages x 16 layouts x both settings | 102 of 102 unchanged | logs/lock |
 | Bots, 20 levels, seeds 1-12, both settings, beside a8eb035e5's rows (the bot held at 9b8f32205's on both, as last night) | below | logs/castbots |
 | The bot that ships (4547ea988), a8eb035e5 beside this: 4-9, 3-7, 4-2 | 4-9 108 of 108, no row moved; 3-7 104 -> 106; 4-2 108 -> 108 | logs/shipping-bot |
-| Test files that touch climbing or controls (162, and the new one) | still running | logs/tests/summary.txt |
+| Test files that touch climbing or controls (162, and the new one) | 162 green, 1 red, INHERITED: tools/validate/validate.test.ts (39 pass, 4 fail), the same four names on main db5991b36 run alone (logs/validate-on-main.txt) | logs/tests/summary.txt |
 
 ## The bots
 | Level | Pass | Rescues | Strands | Lives lost | Rows moved | Rows worse |

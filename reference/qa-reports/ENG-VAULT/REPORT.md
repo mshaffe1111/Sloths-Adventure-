@@ -1,6 +1,6 @@
 # ENG-VAULT: off the top of a climb, he goes to its ledge (REPORT)
 
-**STATUS (10:08 PM ET):** the rule and its tests are DONE and accepted by the lead; still open: 3-1's stills on the page. Vault commits, on t-eng-bots2, no bot
+**STATUS (10:08 PM ET):** the rule and its tests are DONE and accepted by the lead; 3-1's stills are on the page too (12-22). Vault commits, on t-eng-bots2, no bot
 file touched: first **0db5cf22f**, code complete at **a8eb035e5** (0db5cf22f, 40d30b4c5, 3d98eda7b, a8eb035e5). The game under them is
 9b8f32205's. Ships with 4-9 at the earliest, never in 0.10.17.
 
@@ -10,8 +10,8 @@ file touched: first **0db5cf22f**, code complete at **a8eb035e5** (0db5cf22f, 40
 | Test files touching climbing or controls (162) | 161 green, 1 red, INHERITED: tools/validate/validate.test.ts (39 pass, 4 fail), the same four names on main c5c433d56 | none |
 | Bot sweeps, seeds 1-12, all on a8eb035e5 | 1-5, 1-4, 3-1, 2-6, 3-7, 3-9, 4-2, 3-6, 2-7, 1-6, 1-7, 1-9, 3-2, 3-4, 4-1, 4-3, 4-6, 4-7, 4-8, 4-9 | none |
 
-**Exact next step:** one still pair of one of 3-1's 7 climbs on
-the page, before and after (the lead). Then the eaten jump (below), its own commits.
+**Exact next step:** none here. 3-1's still pair is done (12-22): the climb at x 207, two thumbs, before he drops 281 px off the bare side, after he
+stands on the ledge with its petal (3-1-x207-upright.jpg, 3-1-x207-sideways.jpg). The eaten jump is built: ENG-EDGEJUMP/REPORT.md.
 
 ## The fault
 At the top of a climb the vault went the way a side was held, with no look at the ledges (engine.ts, Natural Exit A). A child with two
