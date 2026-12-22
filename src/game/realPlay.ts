@@ -279,7 +279,7 @@ export class RealPlay {
    */
   shows(line: { text: string; s?: number; o?: GuideOpts }, help: DotHelp): boolean {
     const o = line.o ?? {};
-    const l = engineGuideLine(line.text, this.id, { dot: true, ms: (line.s ?? 3) * 1000, teach: o.teach, lock: o.lock, who: o.who, warn: o.warn, laid: o.laid, pastX: o.pastX, lost: o.lost, thing: o.thing });
+    const l = engineGuideLine(line.text, this.id, { dot: true, ms: (line.s ?? 3) * 1000, teach: o.teach, lock: o.lock, who: o.who, warn: o.warn, laid: o.laid, pastX: o.pastX, lost: o.lost, thing: o.thing, gustLane: o.gustLane });
     return !!l && helpAllows(l, help, new Set(), true);
   }
 

@@ -1,0 +1,246 @@
+# names: REL-48's CI run 50673011713 (6 test shards, saved lines on main) vs the local whole suite on 86afcd6a7 (3 shards) -- a PREVIEW, not the freeze's diff
+old 6155, new 6353; + 220 / - 22
+## removed
+  - 4-7 in the real engine: the falling rocks leave a fair line, and a rock that hits him mid-glide costs a heart, never the ledge
+  - 4-7 runtime: a lower flag counts as further on, whatever its x; a flag only counts once touched
+  - 4-7 runtime: falling well below the last ledge is a fall into the mist; an updraft lifts the leaf
+  - 4-7 teaches the drop before the first edge, the slip off an edge, and every turn
+  - 4-7 the warm air really carries him: by the engine's rules, a ride up and a drift across lands on the ledge, at both tick rates
+  - 4-7 upright: a crossing too wide for the view shows its warm air from the edge, and the ledge past it from the warm air
+  - 4-7: every drop's landing fits the view under him, sideways and upright, with his head kept under the HUD (turns go by a step)
+  - 4-7: every flag stands well back from the edge on a wide ledge; a turn's flag where he lands, on his way back
+  - 4-7: every roll can be finished on the leaf, and cannot be without it
+  - 4-7: it goes down; rocks drop through the gaps (never onto a ledge), with time to spare; updrafts and close flags
+  - 4-7: no short cut: a drop that skips ledges is deeper than a fall into the mist
+  - 4-7: the caves and the turns are taught where they first come, below the ledges above
+  - 4-7: the leaf as Dot teaches it (one jump, thumb held) crosses every leaf gap, where even a double jump falls short
+  - 4-7: the path runs back and forth across the cliff, every flag lower than the last and close to it, the shrine furthest right
+  - 4-7: the view follows the path: the ledges in order, a wider view, depth for progress (and flags in that order)
+  - 4-7: the warm air: a bonus first, then the only way up to a higher ledge, over a gap too wide for the leaf, and with a rock through it
+  - a vine knot: the guide knows Dot is out while she asks, flies and picks, and not once it is free
+  - down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+  - every soil fill, in every world, is sampled at least 3 sheet pixels in from each edge (the WebP bleed: World 1 fill 2 falls 60 -> 36 over its last 3 rows, a hairline along every soil row, R-165.146 / R-165.129)
+  - the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+  - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+  - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+## added
+  + 2-2's breathing rows are aimed from his middle: each row's soonest is its mark less his x, at his top run speed
+  + 4-3 frond: off its spot she waits over its mark; on it (its ends and middle) she is beside him at his shoulders, never over him
+  + 4-40: a bot that sees the petals on the high ledge jumps at the lip and stands on the ledge (the high road)
+  + 4-40: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  + 4-40: the real-engine search, both settings: the shrine, every pickup, no trap
+  + 4-41: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  + 4-41: the real-engine search, both settings: the shrine, every pickup, no trap
+  + 4-42: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  + 4-42: the real-engine search, both settings: the shrine, every pickup, no trap
+  + 4-43: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  + 4-43: the real-engine search, both settings: the shrine, every pickup, no trap
+  + 4-5 net knot, Easy: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+  + 4-5 net knot, Normal: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+  + 4-7's last moss run, its dip before the lip: the kid and the adult on Easy ride it, never "fell back down", no rescue
+  + 4-7's shape (the lead 4:23 PM): cut HALF-READ by the level's teach line, he runs on 9,000 px: it comes back once, whole; cut after its full read time, never again
+  + 4-7: every floor that meets a run's body (the lips' catch ledges, the basins, the pipe step): walked toward the rock, he stands against its face (both settings)
+  + 4-9 ground knot, Easy: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+  + 4-9 ground knot, Normal: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+  + 4-95: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  + 4-95: the real-engine search, both settings: the shrine, every pickup, no trap
+  + Dot's perch keeps off his box, centred on his middle (pokeyRect)
+  + Easy is never harder: the landings nearer, the high shelf nearer, a heart by every flag; nothing removed
+  + ONE card per gust (easy): the chime tip said first, the lane's gust line is not said after it
+  + ONE card per gust (normal): the chime tip said first, the lane's gust line is not said after it
+  + World 5 cake halo and thread glint: their glows are made once, not each frame
+  + World 5 light: its gradients are made once per mood, not on each frame as the view size and time change
+  + a World 4 thin shelf's soil body is opaque to its foot: its only fade is its last few px, its underside shaded
+  + a World 4 vine knot: the guide knows Dot is out while she asks, flies and picks, and not once it is free
+  + a fall's bodies are drawn only between its box's top and foot (no tile part the clip would cut away)
+  + a fall's bodies are drawn with smoothing 'low', and the context's own quality is given back
+  + a fall's faded bodies are drawn whole: the picture's full width onto the body's whole rect
+  + a fern frond is two leaflet fills (one per colour) and one stroke, whatever its length
+  + a frond (4-3): his middle inside its drawn rim is on its spot, outside it is not (the child's 4676 was over the old rim)
+  + a ground square its paint never reached is not stamped; one it reached is stamped whole, as ever (4-42's basin: drawcheck's drawImageScreens)
+  + a jump off the moss never takes his speed across: up an up-ramp (a lip) it keeps the slide's whole run, and rises off the face
+  + a knot on a net (4-5): his middle inside its drawn rim is in the knot's spot, outside it is not
+  + a knot over the ground (4-9): his middle inside its drawn rim is in the knot's spot, outside it is not
+  + a mist band's spot: its glow's bright rim band at the spot's own ends; his middle inside it counts, just outside it does not
+  + a net is stamped 1:1 on the device pixels: no draw of it is resized
+  + a petal over a moss run he comes onto is his; one out of his reach above it is not; with a route, only a run the route leads onto
+  + a see-through or faded frond keeps one fill a leaflet (overlaps were darker; one path would paint them once)
+  + a shelf over a piece that paints its own floor (4-6's nook roof) is drawn lip only; every other shelf keeps its body
+  + a slit's hold place (4-5), Easy: his middle inside its drawn rim holds it, outside it does not
+  + a slit's hold place (4-5), Normal: his middle inside its drawn rim holds it, outside it does not
+  + a valley is legal only because the engine sets him back from it: with the set-back taken away the check finds the trap (planted)
+  + a zoom step: while the scale moves the old bake is drawn and nothing is baked; once it holds, one tile a frame, then 1:1
+  + an ohia is its trunk, two branches and 11 pompom strokes a tip (each run of one colour, in the threads' own order)
+  + down in the engine (the first shipped stage laid down): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+  + easy (planted): a far lip higher than he can climb brings him back: the builder's check refuses it
+  + easy sideways: at speed the view shows the ground a second ahead; off the lip it shows the landing; at rest it eases back
+  + easy upright: at speed the view shows the ground a second ahead; off the lip it shows the landing; at rest it eases back
+  + easy: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+  + easy: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+  + easy: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+  + easy: a jump as each rock comes (a tap held a moment) clears it: no heart lost
+  + easy: a leaf gap off a lip the engine crosses (Jump pressed on the lip frame, held), realReach crosses too
+  + easy: a leaf gap past every way off the lip: the engine falls short, and realReach does not cross it
+  + easy: a shelf over a run: the floor the run hands him to is the floor's own stretch, and a move from the shelf reaches it
+  + easy: a tap during the ending ends it at once
+  + easy: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+  + easy: after the shrine's played ending (the sail off a sheer edge), a move from a place before it starts there
+  + easy: at the lip's shrine he steps off and sails down into the white; the clear waits for it; no life lost, no word
+  + easy: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+  + easy: hurt on the moss: a heart, the slide slowed, no knock-back
+  + easy: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)
+  + easy: nothing pressed takes the low road (down on the slope, on to the floor); Jump at the lip takes the high road (the ledge)
+  + easy: nothing pressed: each rock has warned and fallen and lies there when he arrives; each costs one heart, the slide slowed, no knock
+  + easy: off the lip on the leaf, the spray lifts him onto the high ledge; with no spray (planted) he comes down in the basin
+  + easy: realReach's own lip move (Jump pressed on the lip frame, held) crosses that gap, as the ride bot's press does
+  + easy: stopped in a valley he is set back to the flag after MOSS.stuck, nothing lost; Dot says so the first time only
+  + easy: the half-pipe (down, up the far wall, out on its lip) lays clean; he is thrown up out of it onto the flat, no rocking, no set-back
+  + easy: the level check reaches the ledge by the spray only; the real-engine search strands him nowhere
+  + easy: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+  + easy: the real-engine search rides the slide: the shrine is reached from the top, no place strands him
+  + easy: the real-engine search takes both roads: the shrine and every petal on the high ledge, no place strands him
+  + easy: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+  + easy: the same slide twice is the same, frame for frame (the fixed step)
+  + easy: the toy lays with its lip, and the level check reaches the high ledge's petals and the shrine
+  + easy: thrown off 4-42's lip he is flung until he lands; jumping from the moss he is never flung
+  + easy: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+  + easy: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+  + every moss run: no stretch over the steepest; every ground end met on a level stretch (12-19: a ground end met on a slope strands him)
+  + every soil fill, in every world, is drawn whole on the exact brick lattice: a fill its sheet bled into is made clean once, each cut edge copied 1:1 from a clean fill's same edge (ENG-SOILSEAM: FILL_INSET on every edge, stretched, jogged every soil row seam ~1.8 units sideways; R-165.146 / R-165.129: the bleed)
+  + flags every 2,300 px at most (levels.test), the last within 2,000 of the shrine; a flag on the moss never in the 1,300 px a rock needs ahead of him, nor within 250 of a lip or joint (the lead, 12-19: ruling A)
+  + gradCache: a radial gradient with the same circles and stops is made once per context
+  + inkContext: the box holds every paint under its transform, a stroke by its width, a clip narrows it, save/restore keep the clip; nothing painted is null
+  + item 3 guard (the lead 3:57 PM): a held wayside card never starts within the goal lesson's ask distance of the door
+  + item 3 pin: with no level line laid ahead, the wayside card starts at once, as before
+  + item 3: the wayside card waits for the level's teach line laid just ahead, then shows once, whole, after it
+  + job 1 in the engine: standing on 4-7 at the top of its last trunk (a one-way climb up), the climb down is never asked
+  + job 1 toy: a one-way climb up a wall (its floor behind it, the top floor ahead) is no way down on a run; a real one is
+  + job 2 in the engine: at 4-7's shrine no lesson is asked (the goal's included), and the goal's is stale from the reach
+  + job 2 toy: the goal lesson is asked at the same distance upright and sideways, and never inside the floor
+  + job 2 toy: the goal lesson is done once the shrine is touched (never picked, one waiting or up is stale)
+  + job 2 toy: the goal line waiting behind a card while he walks inside the floor never starts (TickEnv.late)
+  + job 3: the clear card's time is the game time at the shrine reach, the exit's hold after it not counted; the card counts up to it
+  + jumping up under the lip's undercut from the catch ledge, steering into the rock: never into it from below or the side
+  + memory: only the tiles in and next to the view are held, none bigger than a tile; a net far off is let go
+  + no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+  + no slot under a lip: every ledge, catch and basin under a lip starts at the lip itself (12-19: the bot fell into 50 px slots four times)
+  + normal (planted): a far lip higher than he can climb brings him back: the builder's check refuses it
+  + normal sideways: at speed the view shows the ground a second ahead; off the lip it shows the landing; at rest it eases back
+  + normal upright: at speed the view shows the ground a second ahead; off the lip it shows the landing; at rest it eases back
+  + normal: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+  + normal: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+  + normal: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+  + normal: a jump as each rock comes (a tap held a moment) clears it: no heart lost
+  + normal: a leaf gap off a lip the engine crosses (Jump pressed on the lip frame, held), realReach crosses too
+  + normal: a leaf gap past every way off the lip: the engine falls short, and realReach does not cross it
+  + normal: a shelf over a run: the floor the run hands him to is the floor's own stretch, and a move from the shelf reaches it
+  + normal: a tap during the ending ends it at once
+  + normal: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+  + normal: after the shrine's played ending (the sail off a sheer edge), a move from a place before it starts there
+  + normal: at the lip's shrine he steps off and sails down into the white; the clear waits for it; no life lost, no word
+  + normal: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+  + normal: hurt on the moss: a heart, the slide slowed, no knock-back
+  + normal: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)
+  + normal: nothing pressed takes the low road (down on the slope, on to the floor); Jump at the lip takes the high road (the ledge)
+  + normal: nothing pressed: each rock has warned and fallen and lies there when he arrives; each costs one heart, the slide slowed, no knock
+  + normal: off the lip on the leaf, the spray lifts him onto the high ledge; with no spray (planted) he comes down in the basin
+  + normal: realReach's own lip move (Jump pressed on the lip frame, held) crosses that gap, as the ride bot's press does
+  + normal: stopped in a valley he is set back to the flag after MOSS.stuck, nothing lost; Dot says so the first time only
+  + normal: the half-pipe (down, up the far wall, out on its lip) lays clean; he is thrown up out of it onto the flat, no rocking, no set-back
+  + normal: the level check reaches the ledge by the spray only; the real-engine search strands him nowhere
+  + normal: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+  + normal: the real-engine search rides the slide: the shrine is reached from the top, no place strands him
+  + normal: the real-engine search takes both roads: the shrine and every petal on the high ledge, no place strands him
+  + normal: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+  + normal: the same slide twice is the same, frame for frame (the fixed step)
+  + normal: the toy lays with its lip, and the level check reaches the high ledge's petals and the shrine
+  + normal: thrown off 4-42's lip he is flung until he lands; jumping from the moss he is never flung
+  + normal: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+  + normal: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+  + pin (easy): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+  + pin (normal): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+  + pin: a wayside card cut before Dot has landed with it (never on screen) still comes next, wherever he is (queueThree 4c)
+  + pin: cut near its spot (he stands while the teach line is read), it still comes back once, within LATE.px of where it went up
+  + played: the moss line is said on the level moss after the first slide, the roads line on its flat, the rock line on the pool; once each
+  + played: the second and third forks need the leaf: a tap at the lip never lands on the high shelf; Jump held from just before it does (both settings)
+  + put back at a flag on a run, he comes back riding it at the speed the ride from the top has there, held at the flag while the iris opens; the lip throws him as on the way down (both settings)
+  + row 1, a knot on a net (4-51), easy: in the place it is never said, and the piece works
+  + row 1, a knot on a net (4-51), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 1, a knot on a net (4-51), easy: the card comes down the moment the piece is done
+  + row 1, a knot on a net (4-51), normal: in the place it is never said, and the piece works
+  + row 1, a knot on a net (4-51), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 1, a knot on a net (4-51), normal: the card comes down the moment the piece is done
+  + row 1, a timed knot on a net (4-53), easy: in the place it is never said, and the piece works
+  + row 1, a timed knot on a net (4-53), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 1, a timed knot on a net (4-53), easy: the card comes down the moment the piece is done
+  + row 1, a timed knot on a net (4-53), normal: in the place it is never said, and the piece works
+  + row 1, a timed knot on a net (4-53), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 1, a timed knot on a net (4-53), normal: the card comes down the moment the piece is done
+  + row 1: a net knot's spot shows its glowing mark (as before), and Dot waits at it for him, where she hovers as he asks
+  + row 2, the tangle (4-54), easy: in the place it is never said, and the piece works
+  + row 2, the tangle (4-54), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 2, the tangle (4-54), easy: the card comes down the moment the piece is done
+  + row 2, the tangle (4-54), normal: in the place it is never said, and the piece works
+  + row 2, the tangle (4-54), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 2, the tangle (4-54), normal: the card comes down the moment the piece is done
+  + row 2: while she is caught, the mark is at his place beside her (in reach: besideDot), its ring filling as he keeps still; not at the knot's spot
+  + row 3, a knot over the ground (4-39), easy: in the place it is never said, and the piece works
+  + row 3, a knot over the ground (4-39), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 3, a knot over the ground (4-39), easy: the card comes down the moment the piece is done
+  + row 3, a knot over the ground (4-39), normal: in the place it is never said, and the piece works
+  + row 3, a knot over the ground (4-39), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 3, a knot over the ground (4-39), normal: the card comes down the moment the piece is done
+  + row 3: a ground knot's spot shows its mark (as before); Dot waits just over it; near is on its ground within WAIT_CUE.far
+  + row 4, a frond (4-34), easy: in the place it is never said, and the piece works
+  + row 4, a frond (4-34), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 4, a frond (4-34), easy: the card comes down the moment the piece is done
+  + row 4, a frond (4-34), normal: in the place it is never said, and the piece works
+  + row 4, a frond (4-34), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  + row 4, a frond (4-34), normal: the card comes down the moment the piece is done
+  + row 4: a frond's spot has the mark (it had none), filling as he waits, fading once unrolled, none while shaded; Dot waits just over it
+  + the HUD goes see-through over him only where his box is (needsUnder)
+  + the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  + the adult (Normal): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+  + the builder's check (planted): a low road into a pit, and a lip with no high road, do not lay
+  + the builder's check (planted): a rock over no moss, and one too near the run's top, do not lay
+  + the builder's check (planted): an edge no floor ends at, a ledge under the sail, and a white that hides him early, do not lay
+  + the builder's check: too steep, a ground end with no floor: neither lays; a basin is a fault only without the set-back (planted)
+  + the carry hook moves nothing else: no piece carrying him, a fall costs one life and sets him back at his flag (1-1, and 4-43 before its shrine)
+  + the climbs (the lead's plan, 12-19): lips D and E each throw him onto a catch 600 under, a vine 1,800 up to the next top (a player holding Up climbs it to the floor in 8.3 s, both settings: the bots' stall there is the bot's, the engine line's); back up the mountain is two vines of 1,300 with a ledge between
+  + the cue: out and said after 2 s still off the place, not before; said once a stage; out only while he is near
+  + the data: a stage laid down reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+  + the design's order: the top over the gorge, the first slide onto a flat, the lips, the roads, the rest pool, the rocks, the spray, the long one and the pipe, the last lip
+  + the face is the drawn face: the drawing reads the same numbers; the top is the crust's half; the points are breakFace's
+  + the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet (riding, on a moss run)
+  + the floor joins: every toy floor that meets a ground end at its height, and none elsewhere
+  + the game's own checks pass on both settings: the level check reaches every floor, petal and heart
+  + the joint pieces lie where each 4-7 toy run says: dips on rest pools and in valleys, tops on crests, lips on lip ends
+  + the kid (Easy): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+  + the lead 4:23 (whole once): a wayside card cut half-read by a first-time lesson that is not a hazard (4-7's climb tip) comes back once, whole, however far on
+  + the ledge under his feet is the one his box stands on: a ledge ending 10 px left of his middle is under him (landingRects)
+  + the level check: a flag on a run stands where the ride reaches it; refused in a valley, before a valley his ride stops in, past a throw (both settings)
+  + the lines as the page builds them: Dot's, on Tips and on Help
+  + the lip band's straight bottom is faded out at each column's own edge, over BAND_FEATHER rows: whole above, nothing past it; a root and the moss keep their alpha (ENG-SOILSEAM: the band's bottom read as a straight line along every bank)
+  + the lip's band takes the soil's darkening only under its moss: none at LIP_MAT, whole where its bottom starts to fade (BAND_FEATHER rows over LIP_BAND, row 80 of 160 in every world's lip), none again just past its bottom, where the soil shows (ENG-SOILSEAM)
+  + the lip's keying fringe is found from each column's own alpha edge and recoloured to the band above, alpha kept; a root, a clean edge and a lip with no fringe are left as painted (ENG-SOILSEAM: World 4's warm hairline along the band's bottom)
+  + the pictures are the cut's sizes at 2x world, and each file is in the inventory
+  + the registry: 4-7 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it (no way down)
+  + the rock takes alternate across a run (never the second beside itself), and the second take is the face's size, in the inventory
+  + the run is laid out smooth: joined end to end, a dip bends up (curvature < 0), a crest bends down (> 0), no corner
+  + the same mirrored: a run's LEFT end a lip, its catch ledge left of it (both settings)
+  + the slide frame: surprised first, lean on a rise, the wobble at speed, flung in the air, on his feet on level moss
+  + the slide hands him to the ground at the run's own end point (pure): either end, any speed
+  + the slide itself steps the same from the same start (pure), and he is never at rest on a slope
+  + the slide's table ends exactly at the run's ends: mossAt at 0 and at its length is its first and last point; mossS agrees
+  + the tangle (4-5): its place is bigger than its mark (left as it is), so his middle anywhere inside the drawn rim is beside her
+  + the tiles drawn cover the net's part of the view, edge to edge, and land where the net is
+  + the toy lays its rocks on the moss surface; the level check passes
+  + the toy lays one moss run, as written, and the moss piece draws it behind the platforms
+  + the wayside's halfway (the bar's half, from the spawn to the shrine) falls on the calm flat after the first rocks, far from the panel
+  + the words are the lead's, one row each in dotLinesData.ts
+  + the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the wayside; nothing else is laid
+  + the zone ahead of him on a vine reaches as far each side of his middle (aheadZone)
+  + thrown slowly off a lip and steering back under it (expert Normal s6 at 4-7's lip E): he slides down the corner onto the catch ledge, never into the rock
+  + upright, with the real camera: each rock's shadow is in view a second and more before he reaches it (both settings)
+  + walking off a catch ledge that starts at a lip's x, toward the run: he stops at the rock's face and stands there (both settings)
+  + which wait a knot is in: a net knot while tied; never a far knot (the tear has its own cue)

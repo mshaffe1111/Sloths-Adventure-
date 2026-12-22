@@ -387,3 +387,5 @@ export function drawW5Part(ctx: CanvasRenderingContext2D, sheet: 0 | 1 | 2, r: r
   ctx.drawImage((sheet === 2 ? imgTop : sheet ? imgB : img)!, r[0], r[1], r[2], r[3], x, y, w, h);
   return true;
 }
+// ENG-W5D: the first sheet itself, for the feast's one lookup (w5FeastArt.ts: its stand-ins are cut from it); null until it has loaded
+export const w5Sheet = (): HTMLImageElement | null => (w5ArtReady() ? img : null);

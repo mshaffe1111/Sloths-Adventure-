@@ -155,8 +155,23 @@ export class PadInput {
     this.inp.triggerTouchClimb(d);
   }
 
+  /** where the thumb is across the pad (px from its anchor), and the lean a climb left it with as he vaulted off its top (bareTop) */
+  private dx = 0;
+  private lean = 0;
+  /** he vaulted off a climb's top whose side `bare` has no ledge (InputEngine.onBareTop): the lean the climb left the thumb with is no push;
+   *  it runs him once it goes further that way by the pad's dead zone, or once it has come back and is pushed again. 0: over */
+  bareTop(bare: -1 | 0 | 1) {
+    this.lean = bare !== 0 && this.move === 'none' && this.dx * bare > 0 ? this.dx : 0;
+  }
+
   pad(dx: number, dy: number) {
     const it = padIntent(dx, dy);
+    this.dx = dx;
+    if (this.lean !== 0) {
+      const way = Math.sign(this.lean);
+      if (dx * way <= PAD.dead || (dx - this.lean) * way > PAD.dead) this.lean = 0;
+      else it.move = 'none';
+    }
     // (on a trunk or a liana a thumb resting a little sideways is not a push to get off: CT-4)
     // (on a net, across is a climb like up and down: a push that leans either way moves him that way too)
     if (this.inp.onVine && !this.inp.onNet && !(Math.abs(dx) >= PAD.vineSideDx && Math.abs(dx) >= 2 * Math.abs(dy))) it.move = 'none';
@@ -198,6 +213,7 @@ export class PadInput {
   /** the pad's thumb lifted */
   padUp() {
     this.move = 'none';
+    this.dx = this.lean = 0;
     this.duck = false;
     this.inp.triggerTouchMove('none');
     this.inp.triggerTouchDuck(false);

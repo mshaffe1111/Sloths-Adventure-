@@ -18,8 +18,10 @@ import { getScratch } from './scratch.ts';
 import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
-import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, setFailed, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
+import { passPart, seamAt } from './w5LightRow.ts';
+import { W5_SEAMS } from './w5SeamData.ts';
 import { paintBiomeMid } from './biomes.ts';
 import { hasKit, paintNearPlant, paintFrontClump, paintFrontHang } from './envKit.ts';
 import { polishEnabled, polishTier, pskip, rigFor, polishBack, polishFront, swayWeight, swayAmount, gustAt, type LayerName, type Rig } from './polish.ts';
@@ -34,6 +36,8 @@ export type FarKind = 'peaks' | 'cliffs' | 'karst' | 'ruins' | 'volcano' | 'fort
 export type TreeKind = 'jungle' | 'palm' | 'umbrella' | 'willow' | 'shroom' | 'dead';
 
 export interface Look {
+  /** (ENG-LIGHT) how strong the ground's lace webs are drawn (1 when not given) */
+  webs?: number;
   sky: [string, string, string, string];
   sun?: { x: number; y: number; r: number; core: string; glow: string };
   stars?: boolean;
@@ -274,7 +278,9 @@ export const W5_MOOD_LOOKS: Record<W5Mood, Partial<Look>> = {
   },
 };
 /** the light of the World 5 stage being played (gold off the stages: the map, a story, another world's stage) */
-const w5MoodNow = (): W5Mood => w5Mood(backdropStage() ?? '') ?? 'gold';
+/** (ENG-LIGHT) a level with a light row: the look of its opening light, for its ground, water and frame all through (setLightBackdrop) */
+let lightBase: W5Mood | null = null;
+const w5MoodNow = (): W5Mood => lightBase ?? w5Mood(backdropStage() ?? '') ?? 'gold';
 
 interface Mood {
   tint: string;
@@ -345,10 +351,12 @@ export function lookFor(worldId: number): Look {
   const seed = getSceneSeed();
   // (World 5 follows the stage's light: gold, dusk, twilight)
   const mood = world === 5 ? w5MoodNow() : null;
-  const key = mood ? `${world}:${seed}:${mood}` : `${world}:${seed}`;
+  const key = mood ? `${world}:${seed}:${mood}${lightBase ? ':row' : ''}` : `${world}:${seed}`;
   let v = looks.get(key);
   if (!v) {
     v = makeVariant(mood ? { ...LOOKS[5], ...W5_MOOD_LOOKS[mood] } : LOOKS[world], world, seed, mood ?? undefined);
+    // (ENG-LIGHT: under a light row the lace webs on the ground are faint: beside a lamp they shone as bright as a petal to pick up)
+    if (world === 5 && lightBase) v.webs = 0.32;
     looks.set(key, v);
   }
   return v;
@@ -1955,6 +1963,8 @@ interface Fitted {
   oy: number;
   /** the strip's height in device pixels (fractional, as it was drawn) */
   d: number;
+  /** (ENG-LIGHT) its soft first columns where it begins inside the view (softEdge) */
+  edge?: { x: number; cv: HTMLCanvasElement };
   /** the first whole row of the sky, carried on up to the top of the view on a screen taller than it */
   sky0: number;
 }
@@ -1989,6 +1999,11 @@ export function stampSceneryFits(ctx: CanvasRenderingContext2D): number {
  */
 type StripMode = 'plan' | 'fit' | 'old' | 'raw';
 let stripMode: StripMode = 'raw';
+/** (ENG-LIGHT) a strip laid from its own first copy (`origin`), only over the view's columns from..to; where it begins its edge is soft
+ *  (SPAN_SOFT px), for the low moss, its trees standing clear of it. Null: the strip as ever, from the world's own origin, the whole view */
+interface StripSpan { origin: number; from: number; to: number; /** where in the strip `from` is (a share of its width) */ at?: number }
+let stripSpan: StripSpan | null = null;
+const SPAN_SOFT = 28;
 /** the grade the fits are made with (rgba), for this frame */
 let fitGrade = '';
 /** fits this frame may still make; plan's findings */
@@ -1996,9 +2011,88 @@ let fitBudget = 0;
 let planMissing = false;
 let planNoOld = false;
 
+/** (ENG-LIGHT) the first columns of a strip that begins inside the view, fading in: cut once from its fit and kept with it */
+function softEdge(f: Fitted, x: number, w: number): HTMLCanvasElement | null {
+  if (f.edge && f.edge.x === x && f.edge.cv.width === w && !canvasLost(f.edge.cv, 'backdrop edge')) return f.edge.cv;
+  const cv = f.edge?.cv ?? document.createElement('canvas');
+  cv.width = w;
+  cv.height = f.cv.height;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.drawImage(f.cv, -x, 0);
+  if (x + w > f.cv.width) c.drawImage(f.cv, f.cv.width - 1 - x, 0);
+  c.globalCompositeOperation = 'destination-in';
+  const g = c.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,1)');
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, cv.height);
+  f.edge = { x, cv };
+  return cv;
+}
+
+/** (ENG-LIGHT) UPRIGHT a middle strip ends below the top of the view, its trunks painted fading out in mid-air: they are carried on up by
+ *  their own bark, folded to and fro between the two rows `at` (shares of its height, w5SeamData.ts `up`), `room` view px over the strip's
+ *  top. Baked into its fit. Null: the strip as painted */
+let stripUp: { at: readonly [number, number]; room: number } | null = null;
+function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, at: readonly [number, number], oy: number, bw: number, d: number): void {
+  const iw = layerWpx(img), ih = layerH(img), f = Math.round(at[0] * ih), g = Math.round(at[1] * ih), px = d / ih;
+  // (the first fold is on a whole device row, so no hairline shows there)
+  let y = Math.round(oy + f * px);
+  c.clearRect(0, 0, bw, y);
+  for (let flip = true; y > 0; flip = !flip) {
+    const h = Math.round((g - f) * px);
+    c.save();
+    c.translate(0, y);
+    if (flip) c.scale(1, -1);
+    c.drawImage(img, 0, f, iw, g - f, 0, flip ? 0 : -h, bw, h);
+    c.restore();
+    y -= h;
+  }
+}
+
+/** (ENG-LIGHT) a near strip whose painted earth goes on down into the dark: over a gap the strip ended in a hard straight line, its last row
+ *  smeared below it in bars of colour. Its own earth sinks, unevenly, into one dark tone by its last row (roots and moss fading into it),
+ *  and its foot is that tone going on. Baked into its fit: no draw more */
+let stripDeep = false;
+const DEEP_SHARE = 0.27;
+let deepMask: HTMLCanvasElement | null = null;
+function sinkInDark(c: CanvasRenderingContext2D, cv: HTMLCanvasElement, bw: number): void {
+  const h = Math.round(cv.height * DEEP_SHARE), n = Math.max(2, Math.round(cv.height * 0.03));
+  if (!deepMask) {
+    // (how dark, by column and row: soft tongues of three lengths, meeting themselves at the repeat)
+    deepMask = document.createElement('canvas');
+    deepMask.width = 96;
+    deepMask.height = 32;
+    const g = deepMask.getContext('2d')!, px = g.createImageData(96, 32);
+    for (let x = 0; x < 96; x++) {
+      const w = (x / 96) * Math.PI * 2, from = 0.24 + 0.1 * Math.sin(w * 3 + 0.6) + 0.07 * Math.sin(w * 7 + 2.1) + 0.05 * Math.sin(w * 13 + 4);
+      for (let y = 0; y < 32; y++) {
+        const u = Math.min(1, Math.max(0, (y / 31 - from) / (0.86 - from)));
+        px.data[(y * 96 + x) * 4 + 3] = Math.round(255 * u * u * (3 - 2 * u));
+      }
+    }
+    g.putImageData(px, 0, 0);
+  }
+  // (the tone: the strip's own last rows as one colour, three quarters into black)
+  const t = document.createElement('canvas');
+  t.width = 96;
+  t.height = 32;
+  const g = t.getContext('2d')!;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(cv, 0, cv.height - n, bw, n, 0, 0, 1, 1);
+  g.drawImage(t, 0, 0, 1, 1, 0, 0, 96, 32);
+  g.fillStyle = 'rgba(8, 5, 12, 0.72)';
+  g.fillRect(0, 0, 96, 32);
+  g.globalCompositeOperation = 'destination-in';
+  g.drawImage(deepMask, 0, 0);
+  c.globalCompositeOperation = 'source-atop';
+  c.drawImage(t, 0, 0, 96, 32, 0, cv.height - h, bw, h);
+}
+
 function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: number): string {
   const sh = sky ? skyRows(sky, img, dh) * k : 0;
-  return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}`;
+  return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}` : ''}${stripDeep ? '|deep' : ''}`;
 }
 
 function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: number, k: number, key: string): Fitted {
@@ -2007,7 +2101,7 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   const d = dh * k;
   const sh = sky ? skyRows(sky, img, dh) * k : 0;
   const skyY = d * SKY_OVERLAP - sh;
-  const oy = sky ? Math.ceil(-skyY) : 0;
+  const oy = sky ? Math.ceil(-skyY) : stripUp ? Math.ceil(stripUp.room * k) : 0;
   const cv = document.createElement('canvas');
   cv.width = bw;
   cv.height = oy + Math.ceil(d);
@@ -2017,11 +2111,13 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   // (the same two draws drawStrip made every frame, in the same order: the strip, then its sky fading into its top)
   c.drawImage(img, 0, 0, layerWpx(img), layerH(img), 0, oy, bw, d);
   if (sky) c.drawImage(sky, 0, 0, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
+  else if (stripUp) carryUp(c, img, stripUp.at, oy, bw, d);
   // the grade, laid over the strip's own pixels only: a layer graded so and drawn over a graded layer is the same picture as the grade
   // laid over both afterwards (premultiplied "over" is linear), so the full-screen fill is not needed over a frame of fitted strips
   c.globalCompositeOperation = 'source-atop';
   c.fillStyle = fitGrade;
   c.fillRect(0, 0, cv.width, cv.height);
+  if (stripDeep) sinkInDark(c, cv, bw);
   const f: Fitted = { key, cv, foot: stripFoot(cv, 0, Math.max(0, cv.height - Math.max(2, Math.round(d * 0.03))), bw, Math.max(2, Math.round(d * 0.03))), grade: fitGrade, sky: !!sky, oy, d, sky0: sky ? Math.ceil(oy + skyY) : 0 };
   // (the oldest size goes: its pixels are freed now, not whenever the collector gets to them)
   // (three: this quality step's and the two lighter ones', all fitted under the title card, so a step down mid-play is a swap)
@@ -2067,7 +2163,7 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   const ih = layerH(img);
   // (the strip's clear rows over its paint are left out: drawn, they changed no pixel and cost about a screen a set: stripInk.ts. A fit
   // with its painted sky over it starts at row 0)
-  const ink = f.sky ? 0 : fitInkRow(inkTop(img), f.oy, f.d, ih);
+  const ink = f.sky || f.oy ? 0 : fitInkRow(inkTop(img), f.oy, f.d, ih);
   const q = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   // the top of the canvas on screen, in device pixels (whole: `top` is snapped, `oy` a whole row)
@@ -2078,21 +2174,36 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   const W = Math.ceil(vw * k);
   // (no row under the backdrop's stop: STOP_KEEP of the fit's rows past it, ENG-47DRAW)
   const Hd = Math.ceil(Math.min(vh * k, backdropStop * k + STOP_KEEP * Math.max(1, r)));
-  let x0 = -((camX * par) % pitch);
+  const span = stripSpan;
+  let x0 = span ? ((span.origin % pitch) + pitch) % pitch : -((camX * par) % pitch);
   if (x0 > 0) x0 -= pitch;
+  // (ENG-LIGHT: the columns of the view it is laid over, in device px; its soft first ones are a small picture of their own)
+  const soft = span && span.from > -SPAN_SOFT ? Math.round(SPAN_SOFT * k) : 0;
+  const c0 = span ? Math.max(0, Math.round(span.from * k) + soft) : 0, c1 = span ? Math.min(W, Math.round(span.to * k)) : W;
   for (let x = x0; x < vw; x += pitch) {
     const px = snapDev(x, k);
     const dx = Math.round(px * k);
     // just the part of the copy that is on screen (whole rows and columns of the canvas: at r 1 each lands on a whole device pixel)
-    const sx = Math.max(0, Math.floor(-dx / r));
-    const sw = Math.min(bw, Math.ceil((W - dx) / r)) - sx;
+    const sx = Math.max(0, Math.floor((c0 - dx) / r));
+    const sw = Math.min(bw, Math.ceil((c1 - dx) / r)) - sx;
     const sy = Math.max(ink, Math.floor(-y0 / r));
     const sh2 = Math.min(cv.height, Math.ceil((Hd - y0) / r)) - sy;
     if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r) / k, (sw * r) / k, (sh2 * r) / k);
+    if (soft && sh2 > 0) {
+      const s0 = Math.round(((span!.at ?? 0) * pitch * k) / r);
+      if (Math.round(span!.from * k) >= dx && Math.round(span!.from * k) < dx + Math.round(pitch * k)) {
+        const e = softEdge(f, s0, Math.ceil(soft / r) + 1);
+        if (e) ctx.drawImage(e, 0, sy, e.width, sh2, Math.round(span!.from * k) / k, (y0 + sy * r) / k, (e.width * r) / k, (sh2 * r) / k);
+      }
+    }
     // (a screen taller than any phone: the sky's top row carries on up to the edge)
     if (sky && skyTop > 0) ctx.drawImage(cv, 0, f.sky0, bw, 1, px, 0, (bw * r) / k, skyTop + 1 / k);
     // the strip's last rows carry on down to the bottom of the view (up a climb the camera is in the air: drawStrip)
-    if (gap > 0 && f.foot) {
+    if (gap > 0 && f.foot && span) {
+      // (ENG-LIGHT: the foot under its own columns only)
+      const l = Math.max(c0 - soft, dx), n = Math.min(c1, dx + bw * r) - l, per = FOOT_W / (bw * r);
+      if (n > 0) ctx.drawImage(f.foot, (l - dx) * per, 0, n * per, FOOT_H, l / k, top + dh - 1 / k, n / k, gap + 2);
+    } else if (gap > 0 && f.foot) {
       const fy = top + dh - 1 / k, rows = rowsToStop(fy, gap + 2, FOOT_H);
       if (rows === FOOT_H) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, fy, (bw * r) / k, gap + 2);
       else if (rows > 0) ctx.drawImage(f.foot, 0, 0, FOOT_W, rows, px, fy, (bw * r) / k, ((gap + 2) * rows) / FOOT_H);
@@ -2244,6 +2355,65 @@ export function setReveal(k: number, strips: PaintedSet | null): void {
   revealStrips = strips;
 }
 
+// ── ENG-LIGHT: the backdrop of a level whose light passes by his x (w5LightRow.ts) ──
+
+/** the two sets to hold and how far the sky is from the first to the second (0..1); a grade is the colour baked into that set's strips
+ *  (unset: the look's own) */
+export interface LightBackdrop {
+  a: string; b: string; k: number; gradeA?: string; gradeB?: string;
+  /** the stops' own x's: a set's trees begin at its stop's (null: the level's first, there from the start) */
+  xA: number | null; xB: number | null;
+}
+let light: { world: number; pair: LightBackdrop; k: number } | null = null;
+/** the most the backdrop's passage moves in a frame: his walk moves it a third of this; a set that comes in late, or a restart, passes
+ *  over in under two seconds instead of popping in */
+const LIGHT_STEP = 0.02;
+
+/** a stage starts: with a light row, `base` is its opening light (its ground and frame keep that look); null: a stage with none */
+export function startLightBackdrop(world: number, base: W5Mood | null, first?: string): void {
+  lightBase = base;
+  light = null;
+  if (base && first) showNamed(world, first);
+}
+
+/** each frame of such a level, before renderScenery */
+export function setLightBackdrop(world: number, want: LightBackdrop): void {
+  if (!light || light.world !== world) light = { world, pair: want, k: want.k };
+  const held = light.pair;
+  let to = want.k;
+  if (want.a !== held.a || want.b !== held.b) {
+    // (on to the next pair, or back to the last: only once the passage between is wholly over, so the set they share is the one on screen)
+    const on = want.a === held.b, back = want.b === held.a;
+    if (on && light.k < 1 && !setFailed(held.b)) to = 1;
+    else if (back && !on && light.k > 0 && !setFailed(held.a)) to = 0;
+    else {
+      light.pair = want;
+      light.k = on ? 0 : back ? 1 : want.k;
+      for (const gone of keepOnly(world, [want.a, want.b])) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
+    }
+  } else light.pair = want;
+  const p = light.pair, a = setNamed(p.a), b = p.b === p.a ? a : setNamed(p.b);
+  if (!a && !b) return;
+  // (one of them still on its way: the other stays)
+  if (!b) to = 0;
+  else if (!a) to = 1;
+  if (!a || !b) light.k = to;
+  else if (lightFits(b) && lightFits(a)) light.k += Math.max(-LIGHT_STEP, Math.min(LIGHT_STEP, to - light.k));
+  // the layer set in use holds the one that is there: swapped in place, so nothing is baked again
+  const show = a && light.k < 1 ? a : b!;
+  showNamed(world, show === a ? p.a : p.b);
+  for (const v of sets.values()) if (v.world === world && v.painted && !v.waiting && v.far !== show.far) Object.assign(v, { far: show.far, mid: show.mid, near: show.near, sky: show.sky, at: undefined });
+}
+/** the light's passage as it is drawn now, for the tests and the stills */
+export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
+/** a set's strips all have a fit to stamp */
+const lightFits = (s: PaintedSet): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.length);
+function freeFits(im: Layer): void {
+  for (const f of fits.get(im) ?? []) f.cv.width = 0;
+  fits.delete(im);
+}
+// ── end ENG-LIGHT ──
+
 let warming = false;
 /**
  * Make every fit a stage's painted strips need on this screen now, while the stage loads, so none is made during play (one a frame
@@ -2340,6 +2510,88 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         ctx.globalAlpha = 1;
       }
     };
+    // (ENG-LIGHT: a level whose light passes by his x: each set's strips in their own grade, one layer passing at a time, w5LightRow.ts PASS)
+    const lt = light && light.world === world && bakeScale >= 1 && !set.waiting && fa >= 1 ? light : null;
+    const ltA = lt ? setNamed(lt.pair.a) : null, ltB = lt && lt.pair.b !== lt.pair.a ? setNamed(lt.pair.b) : null;
+    const gradeOf = (g?: string) => g ?? rgba(look.grade[0], look.grade[1]);
+    const lightStrip = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number) => {
+      const im = q[part];
+      if (!im || alpha <= 0.004) return;
+      ctx.globalAlpha = alpha;
+      if (part === 'far') drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3, q.sky, farScale(q.sky, vh, ps, farMax));
+      else if (part === 'mid') {
+        // (upright: its trunks on to the top of the view; the room over it at its lowest, so the climb's slide never makes a new fit)
+        const up = W5_SEAMS[q === ltA ? lt!.pair.a : lt!.pair.b]?.mid.up, room = stripTop('mid', vh, ps, 24 * ps).top;
+        stripUp = up && room > 0 ? { at: up, room } : null;
+        drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
+        stripUp = null;
+      } else {
+        stripDeep = true;
+        drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        stripDeep = false;
+      }
+      ctx.globalAlpha = 1;
+    };
+    if (lt && (ltA || ltB)) {
+      const planned = (q: PaintedSet, grade: string): StripMode => {
+        planMissing = planNoOld = false;
+        fitGrade = grade;
+        for (const part of ['far', 'mid', 'near'] as const) lightStrip(q, part, 1);
+        return !planMissing ? 'fit' : !planNoOld ? 'old' : 'raw';
+      };
+      const gA = gradeOf(lt.pair.gradeA), gB = gradeOf(lt.pair.gradeB);
+      stripMode = 'plan';
+      fitBudget = warming ? Infinity : 1;
+      const mA = ltA ? planned(ltA, gA) : 'raw', mB = ltB ? planned(ltB, gB) : 'raw';
+      stripMode = 'raw';
+      if (warming) return;
+      // (a set with no fit yet is not passed to: setLightBackdrop holds the passage; alone on screen it is drawn the raw way, as below)
+      const one = !ltB || (ltA && mB === 'raw') ? ltA! : !ltA || mA === 'raw' ? ltB : null;
+      const lay = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number, span: StripSpan | null) => {
+        fitGrade = q === ltA ? gA : gB;
+        stripMode = q === ltA ? mA : mB;
+        stripSpan = span;
+        lightStrip(q, part, alpha);
+        stripSpan = null;
+        stripMode = 'raw';
+      };
+      const far = one ? (one === ltA ? 0 : 1) : passPart('far', lt.k);
+      if (far < 1) lay(ltA!, 'far', 1, null);
+      if (far > 0) lay(ltB!, 'far', far, null);
+      // (the trees and the near strip change at a place: the new forest, its first tree passing him at its stop, in front of the old one's end)
+      for (const part of ['mid', 'near'] as const) {
+        const par = part === 'mid' ? 0.2 : 0.42;
+        const pitch = (q: PaintedSet) => tileW(q[part]!) * (part === 'near' ? grown(world, 'near', ps) : ps) * STRIP_FIT[part].k;
+        // (a strip's first copy starts here in the view: a stop's forest is laid from its own first tree)
+        const cover = (x: number) => seamAt(x, camX, vw, par);
+        const origin = (q: PaintedSet, stem: string, x: number | null) => (x === null ? -camX * par : cover(x) - W5_SEAMS[stem][part].cover * pitch(q));
+        const { a, b, xA, xB } = lt.pair;
+        if (one || xB === null || !ltA![part] || !ltB![part]) {
+          const q = one ?? ltA!;
+          lay(q, part, 1, { origin: q === ltA ? origin(q, a, xA) : origin(q, b, xB), from: -Infinity, to: Infinity });
+          continue;
+        }
+        const seam = W5_SEAMS[b][part], low = W5_SEAMS[a][part].low, pA = pitch(ltA!), pB = pitch(ltB!);
+        const from = cover(xB) - (((seam.cover - seam.from) % 1) + 1) % 1 * pB;
+        const oA = origin(ltA!, a, xA);
+        let to = cover(xB);
+        if (low) {
+          // (on behind the new moss to where the old near strip is low)
+          const at = ((((to - oA) / pA) % 1) + 1) % 1;
+          if (at < low[0]) to += (low[0] - at) * pA;
+          else if (at > low[1]) to += (1 + low[0] - at) * pA;
+        }
+        if (to > 0) lay(ltA!, part, 1, { origin: oA, from: -Infinity, to });
+        if (from < vw) lay(ltB!, part, 1, { origin: origin(ltB!, b, xB), from, to: Infinity, at: seam.from });
+      }
+      if (one && (one === ltA ? mA : mB) === 'raw') {
+        ctx.fillStyle = one === ltA ? gA : gB;
+        ctx.fillRect(0, 0, vw, vh);
+      }
+      mistDrift(ctx, look, vw, vh, time);
+      lanePool(ctx, look, world, vw, vh);
+      return;
+    }
     // In gameplay the strips are stamped from fits with the grade baked in (stripMode). Not while the set fades in over the stand-in sky
     // or the 6-8 reveal fades the grade: those frames draw the full-size strips and the grade live, as before.
     let mode: StripMode = 'raw';

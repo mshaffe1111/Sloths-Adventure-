@@ -1,0 +1,3 @@
+final2 builds 3264 errors 0
+COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0 stages moved [] parts []
+EXIT 0

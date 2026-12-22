@@ -858,7 +858,10 @@ export function drawThread(ctx: CanvasRenderingContext2D, x0: number, x1: number
 }
 
 /** a liana made of silk (World 5's silk lines): a pale, shining strand with a few dew beads, swung about its top */
-export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number }, ang: number, t: number) {
+export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number; slip?: { thin: number } }, ang: number, t: number) {
+  // (ENG-W5E: a line about to let go draws out thin and pale, trembling)
+  const thin = v.slip?.thin ?? 0;
+  if (thin > 0) ang += Math.sin(t * 60) * 0.006 * thin;
   const len = v.bottomY - v.topY;
   const tipX = v.x + Math.sin(ang) * len;
   const tipY = v.topY + Math.cos(ang) * len;
@@ -868,7 +871,7 @@ export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; to
   ctx.lineCap = 'round';
   for (const [c, lw] of [['rgba(255, 236, 190, 0.45)', 11], ['rgba(70, 50, 90, 0.75)', 7], ['#fbf6ff', 4.4], ['rgba(255, 255, 255, 0.95)', 1.6]] as const) {
     ctx.strokeStyle = c;
-    ctx.lineWidth = lw;
+    ctx.lineWidth = lw * (1 - 0.72 * thin);
     ctx.beginPath();
     ctx.moveTo(v.x, v.topY);
     ctx.quadraticCurveTo(midX, midY, tipX, tipY);
@@ -1535,7 +1538,7 @@ function w5LightFor(ctx: CanvasRenderingContext2D, mood: 'gold' | 'dusk' | 'twil
   return L;
 }
 /** the view (0, 0, vw, vh) filled with a unit gradient laid at (x, y), turned by ang and scaled by s */
-function fillView(ctx: CanvasRenderingContext2D, g: CanvasGradient, vw: number, vh: number, x: number, y: number, ang: number, s: number) {
+export function fillView(ctx: CanvasRenderingContext2D, g: CanvasGradient, vw: number, vh: number, x: number, y: number, ang: number, s: number) {
   ctx.beginPath();
   ctx.rect(0, 0, vw, vh);
   ctx.save();

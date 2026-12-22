@@ -1,0 +1,15 @@
+head c157f3070cf96e1ae85db7826c71492e7294c39b DRAWCHECK_SCENARIOS=4-7; start 6:00 PM
+draw check: 4-7 at q0, upright and sideways, 4 spots each
+[land 23:02:20] 4-7 land 79s 4 spots, 32 counted frames, 119 sites 
+[port 23:02:21] 4-7 port 80s 4 spots, 32 counted frames, 101 sites 
+
+✓ 4-7 port
+✓ 4-7 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 400) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (123 s; raw results in /tmp/drawcheck-XgUXRV)
+EXIT 0
+end 6:02 PM

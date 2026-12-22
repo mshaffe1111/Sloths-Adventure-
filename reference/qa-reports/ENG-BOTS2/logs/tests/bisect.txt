@@ -1,0 +1,43 @@
+running '/tmp/claude-0/s/827842345022/scratchpad/bis.sh'
+fea4b9a4e ENG-ZOOMFLUSH: lock 102/102 unchanged; report final [skip ci] :: moved 4 of 4: child:easy:1 293.9->291.6 middle:easy:1 202.9->199.7 expert:normal:23 166.8->171.8 middle:normal:7 193.3->193.1
+Bisecting: 39 revisions left to test after this (roughly 5 steps)
+[cc1d0b3142a4b1572dff0b276dd57f3b857827be] DIRECT-49: the first use of the frond, the band and the crumbling run strict (STRICT 700 px: the double jump with the leaf's 615 and a clear 85; the lead's 5:45 PM); directLevel49 holds it (PLANT: STRICT 600 -> red) [skip ci]
+running '/tmp/claude-0/s/827842345022/scratchpad/bis.sh'
+cc1d0b314 DIRECT-49: the first use of the frond, the band and the crumbling run strict (STRICT 700 px: the dou :: moved 0 of 4: 
+Bisecting: 19 revisions left to test after this (roughly 4 steps)
+[6de38171b719ca2bf2acf15625f2d02561c29101] ENG-SPIRE2: final report at 8:13 PM ET: the bar's counts (lock 102/102, castBots base = head, drawcheck PASS, 17 tests), job 5's cause (the rock re-baked as the look widens; Pokey's clips on the way back), job 3's sweep (1-5's creaking boughs trip it; stopped for the lead), the level check's edge into block 82 [skip ci]
+running '/tmp/claude-0/s/827842345022/scratchpad/bis.sh'
+6de38171b ENG-SPIRE2: final report at 8:13 PM ET: the bar's counts (lock 102/102, castBots base = head, drawch :: moved 0 of 4: 
+Bisecting: 9 revisions left to test after this (roughly 3 steps)
+[9c4a837b9334190693a797e2a574cae405914eeb] ENG-SPIRE3 job 1: the lead's conditions (1) real-engine moves off every sealed pocket's ledge (pocketjump: 5786 moves, the floor stood on 0 times), (2) 3-1 Easy (RealReach and a targeted run off p9's end: p77 never reached), tools [skip ci]
+running '/tmp/claude-0/s/827842345022/scratchpad/bis.sh'
+9c4a837b9 ENG-SPIRE3 job 1: the lead's conditions (1) real-engine moves off every sealed pocket's ledge (pocke :: moved 4 of 4: child:easy:1 293.9->291.6 middle:easy:1 202.9->199.7 expert:normal:23 166.8->171.8 middle:normal:7 193.3->193.1
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[83347e36322cb4809fb783b70eafdbca7aea5e2f] ENG-SPIRE3 job 1: the air is not asked of a piece that moves (drift, moving, a lift's or a wheel's stop, a pushed log): it is not where it is laid (2-4 Easy's river logs back to base). Tools: drawtrace, lookstill, creaktable; job 3's table [skip ci]
+running '/tmp/claude-0/s/827842345022/scratchpad/bis.sh'
+83347e363 ENG-SPIRE3 job 1: the air is not asked of a piece that moves (drift, moving, a lift's or a wheel's s :: moved 4 of 4: child:easy:1 293.9->291.6 middle:easy:1 202.9->199.7 expert:normal:23 166.8->171.8 middle:normal:7 193.3->193.1
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[dec59cd27c739ecfa5b78f42092e5d03effc24b5] ENG-SPIRE3 job 1: one air flood a take-off, as deep as asked (airPath.ts airFrom; levelCheck caches it per walk), its lids grouped by row; tools/engine/lcdump.ts: every stage's level-check output (errors, reached ids, stats) for a base-vs-head diff [skip ci]
+running '/tmp/claude-0/s/827842345022/scratchpad/bis.sh'
+dec59cd27 ENG-SPIRE3 job 1: one air flood a take-off, as deep as asked (airPath.ts airFrom; levelCheck caches  :: moved 4 of 4: child:easy:1 293.9->291.6 middle:easy:1 202.9->199.7 expert:normal:23 166.8->171.8 middle:normal:7 193.3->193.1
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[1726d31afea1987b9baa101a3d1eb47c4c5f0665] ENG-SPIRE3 job 1: the level check refuses a leap or a drop with no air between take-off and landing (airPath.ts airJoins: rows of his feet's height, walls from their top down, a ledge's top catches him falling, every row bounded by his reach there; only where a wall stands near). Toy levelCheckPocket.test: a vine beside a full-height wall with a roofed pocket behind it, RED on base, GREEN; the plant (no wall) still links [skip ci]
+running '/tmp/claude-0/s/827842345022/scratchpad/bis.sh'
+1726d31af ENG-SPIRE3 job 1: the level check refuses a leap or a drop with no air between take-off and landing  :: moved 4 of 4: child:easy:1 293.9->291.6 middle:easy:1 202.9->199.7 expert:normal:23 166.8->171.8 middle:normal:7 193.3->193.1
+1726d31afea1987b9baa101a3d1eb47c4c5f0665 is the first bad commit
+commit 1726d31afea1987b9baa101a3d1eb47c4c5f0665
+Author: Claude <noreply@anthropic.com>
+Date:   Sun Dec 20 19:02:32 2026 +0000
+
+    ENG-SPIRE3 job 1: the level check refuses a leap or a drop with no air between take-off and landing (airPath.ts airJoins: rows of his feet's height, walls from their top down, a ledge's top catches him falling, every row bounded by his reach there; only where a wall stands near). Toy levelCheckPocket.test: a vine beside a full-height wall with a roofed pocket behind it, RED on base, GREEN; the plant (no wall) still links [skip ci]
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01FhBbYMA8wJbk4n4XDWiQuy
+
+ src/game/airPath.ts               | 133 ++++++++++++++++++++++++++++++++++++++
+ src/game/levelCheck.ts            |  46 ++++++++++++-
+ src/game/levelCheckPocket.test.ts |  47 ++++++++++++++
+ 3 files changed, 225 insertions(+), 1 deletion(-)
+ create mode 100644 src/game/airPath.ts
+ create mode 100644 src/game/levelCheckPocket.test.ts
+bisect found first bad commit

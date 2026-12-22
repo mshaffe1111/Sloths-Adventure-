@@ -7,6 +7,9 @@
  * and is open again behind him; they lay no platform and cost nothing; every bot, both settings, to the shrine; a shy orchid with no floor
  * under it is refused.
  * Planted: SHY.near set to nothing: no orchid ever closes as he passes (RED).
+ *   - (ENG-W5T, DIRECT-51's ask 12-22) one orchid may carry its own number, `opens`: it opens again once he is that far past it (upright
+ *     shows about 125 px behind him, the default is 220) and pops open, so he sees it even at a run, never a flicker at its edge; the rest keep the default; a number out of range is
+ *     refused.
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -55,6 +58,57 @@ test('the rule: open while he is far; closing once he is near; shut as he passes
   assert.ok(a.shut && a.open === 0, 'held shut between near and behind');
 });
 
+test("an orchid's own distance: it opens again once he is that far past it, the default's at 220; it closes as he comes all the same; no flicker at its edge (ENG-W5T)", () => {
+  /** walking right past it at a run: how far behind him it was when it began to open, and how far before him when it began to close */
+  const pass = (opens?: number) => {
+    const o = { x: 1000, y: 900, w: 72, ...(opens ? { opens } : {}) };
+    let st: ReturnType<typeof stepShy> = { open: 1, shut: false };
+    let shutAt = NaN, openAt = NaN;
+    for (let x = 600; x <= 1500; x += 285 * DT) {
+      const was = st.shut;
+      st = stepShy(o, st, x, DT);
+      if (!was && st.shut) { assert.ok(Number.isNaN(shutAt), 'it closes once'); shutAt = o.x - x; }
+      if (was && !st.shut) { assert.ok(Number.isNaN(openAt), 'and opens once'); openAt = x - o.x; }
+    }
+    return { shutAt, openAt };
+  };
+  const step = 285 * DT;
+  for (const n of [60, 100, 160]) {
+    const r = pass(n);
+    assert.ok(r.openAt >= n && r.openAt < n + step, `${n}: opened ${r.openAt.toFixed(0)} px behind him`);
+    assert.equal(r.shutAt, pass().shutAt, `${n}: closes as he comes, as the others do`);
+  }
+  // (at a run he SEES it: at 60 it is well open while its middle is still on an upright screen, 125 px behind him; the default is shut there)
+  const openAt125 = (opens?: number) => {
+    const q = { x: 1000, y: 900, w: 72, ...(opens ? { opens } : {}) };
+    let s: ReturnType<typeof stepShy> = { open: 1, shut: false };
+    for (let x = 600; x <= 1125; x += step) s = stepShy(q, s, x, DT);
+    return s.open;
+  };
+  assert.ok(openAt125(60) > 0.6 && openAt125(100) > 0.15 && openAt125() === 0, `open as it leaves an upright screen: 60 ${openAt125(60).toFixed(2)}, 100 ${openAt125(100).toFixed(2)}, default ${openAt125().toFixed(2)}`);
+  const plain = pass();
+  assert.ok(plain.openAt >= SHY.behind && plain.openAt < SHY.behind + step, `the default stays (${plain.openAt.toFixed(0)})`);
+  // (he stops right on its edge and shuffles: it opens once and stays; back beside it, it shuts again)
+  const o = { x: 1000, y: 900, w: 72, opens: 100 };
+  let st: ReturnType<typeof stepShy> = { open: 1, shut: false };
+  for (let x = 800; x < 1100; x += step) st = stepShy(o, st, x, DT);
+  let turns = 0;
+  for (let i = 0; i < 120; i++) {
+    const was = st.shut;
+    st = stepShy(o, st, 1100 + (i % 2 ? 6 : -6), DT);
+    if (was !== st.shut) turns++;
+  }
+  assert.ok(turns === 1 && !st.shut && st.open === 1, `opened once and stayed (${turns} turns)`);
+  st = stepShy(o, st, 1010, DT);
+  assert.ok(st.shut, 'he comes back beside it: it shuts');
+  // (he comes near, not past, and goes off again: it shuts, and opens once he is well away)
+  st = { open: 1, shut: false };
+  for (const x of [700, 880, 870, 860]) st = stepShy(o, st, x, DT);
+  assert.ok(st.shut, 'he only came near: shut');
+  for (let x = 860; x > 760; x -= step) st = stepShy(o, st, x, DT);
+  assert.ok(!st.shut, 'gone off: open again');
+});
+
 test('the toy is laid: its orchids are dressing (no platform), passes the level check; an orchid with no floor under it is refused', () => {
   for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s);
@@ -68,6 +122,11 @@ test('the toy is laid: its orchids are dressing (no platform), passes the level 
   const bad = structuredClone(shyToyLayout('normal'));
   bad.beats[0].shyOrchids!.push({ x: 600, floor: 700 });
   assert.throws(() => layDirect(threadFixtureLevel(SHY_TOY), bad, 'normal'), /shy orchids: the orchid at 600 has no floor/);
+  for (const opens of [SHY.opensMin - 1, SHY.behind + 1, NaN]) {
+    const own = structuredClone(shyToyLayout('normal'));
+    own.beats[0].shyOrchids![0].opens = opens;
+    assert.throws(() => layDirect(threadFixtureLevel(SHY_TOY), own, 'normal'), /shy orchids: the orchid at 520 opens again at/);
+  }
   setDifficulty('normal');
 });
 
@@ -97,6 +156,26 @@ for (const setting of ['normal', 'easy'] as const) {
     assert.equal(r.hurt, false, 'never a cost');
   });
 }
+
+test('5-86: the orchid with its own number opens again near behind him, the others at the default, in the engine (ENG-W5T)', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const sim = toy(s);
+    const shy = (sim.stage as unknown as { proto: { w5: W5Extras } }).proto.w5.shy!;
+    const at = shy.map(() => NaN);
+    let was = view(sim).map((v) => v.shut);
+    for (let i = 0; i < 30 * 16 && sim.p.x < R.exit - 100; i++) {
+      sim.frame({ right: true, ...(sim.p.x > R.step - 120 && sim.p.x < R.step && i % 30 < 10 ? { jump: true, press: i % 30 === 0 } : {}) });
+      const now = view(sim).map((v) => v.shut);
+      now.forEach((v, k) => { if (was[k] && !v) at[k] = sim.p.x - shy[k].x; });
+      was = now;
+    }
+    shy.forEach((o, k) => {
+      const want = o.x === R.own.x ? R.own.opens : SHY.behind;
+      assert.ok(at[k] >= want - 2 && at[k] < want + 24, `${s}: the orchid at ${o.x} opened ${at[k].toFixed(0)} px behind him (${want})`);
+    });
+  }
+  setDifficulty('normal');
+});
 
 test('planted: SHY.near set to nothing, no orchid closes as he passes (RED)', () => {
   const was = mutable.near;
