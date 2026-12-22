@@ -1,0 +1,17 @@
+ENG-STEPFOOT: THE SQUARE HOLE AT THE FOOT OF A STEP. Role engine (tag engine), Opus 5.6 high.
+BASE main db5991b365c2410e8af774c5fe2ec930d96f5807. Branch t-eng-stepfoot. COMMON.txt holds. The lead looked at the picture: it is real and it is ugly.
+THE FAULT (DIRECT-51, 12-22; stills on origin/t-direct-51 at 4748d2b0ea0d069ab2913884245d1501583d68af, reference/qa-reports/DIRECT-51/stills-fault/,
+step-foot-hole-zoom.png is the close-up): at the foot of every side-by-side step of 60 px or more on World 5's moss ground there is a square hole about
+24 px tall and 25 to 30 wide, the backdrop showing through it. ENG-W5D's jelly pits show the same thing at both lower corners (origin/t-eng-w5d at
+e541d763d5499b9fbe54863bd8d0239154234b8c, reference/qa-reports/ENG-W5D/pics-jelly/: dark blue squares).
+WHERE: src/game/protoArt.ts faceCut (24 under the lower floor's top for a step of SHORT_STEP or more), soilOutline's `cut`, and lipUnder, whose lip is meant to
+cover the notch. DIRECT-51's reading, NOT proven: World 5's lip is the shallowest of the ten worlds (65 px under its surface; the others 72 to 99).
+FIND THE CAUSE FIRST and prove it (which pixels each part really covers, per world), then fix it there: no world number, no stage number, no covering patch
+painted over the hole. Consider: the cut should follow the lip that is really drawn. Look too at the step's painted end: it curves back in under itself so far
+that a raised bank looks like a mushroom; if that is as painted and as in the other worlds, say so and leave it.
+BAR: a test that measures it, for all ten worlds: at every step foot of 60 to 400 px, no pixel between the higher bank's soil and the lower floor's lip shows
+the backdrop; red on the base for World 5 (and any other world you find), with planted faults. Every shipped stage: which ones show it today, how many feet,
+by name. The lock (drawing only: 102 of 102 layouts unchanged). Stills before and after, same page same place: 5-1 as DIRECT-51 laid it (merge its branch in
+a scratch worktree, never push that), the jelly pit, one live World 5 stage, one stage of each other world with a tall step. drawcheck on three of them.
+CHECK ALSO that t-eng-stackseam (origin, joined in 4-9's line) and your change live together: merge in a scratch worktree, its test green.
+CHECKPOINTS: start; cause proven; THE HASH (5-1 waits for it: aim at 60 minutes); final. BUDGET 1 h 45.
