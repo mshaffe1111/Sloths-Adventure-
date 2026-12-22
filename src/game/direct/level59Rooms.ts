@@ -93,12 +93,14 @@ export const SAME_CHAIR = 180;
  * THE VIEW: three petals up to a door VIEW.door over the floor, more than his jump, his second jump and the lip's hoist together, and no bark
  * between to rest on or cheat from: with the light away nothing in the room gets him up there. `phase`: each petal's flower, by its breath
  */
+/** how much later the second flower of room 8 breathes (of a breath) */
+const LATE = 0.5;
 const VIEW = { door: 226, floor: 102, up: [56, 112, 168], x: [148, 238, 328], w: 76 } as const;
 type Petals = { up: readonly number[]; x: readonly number[]; w: number; floor: number };
 const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number] }>, P: Petals = VIEW) => (a: At, _s?: Setting, near = true): Made => ({
   name, rise: VIEW.door, way: P.x.map((x, i) => [x, P.up[i]] as const), top: VIEW.door + 105, low: 60,
   beat: {
-    floors: [...(near ? [slab(a, 0, P.floor, 0)] : []), slab(a, 372, ROOM.w, VIEW.door)],
+    floors: [...(near ? [slab(a, 0, P.floor, 0)] : []), shelf(a, 372, ROOM.w, VIEW.door)],
     moons: flowers.map((f) => ({
       x: a.x(f.x), floor: a.y(f.up), ...(f.phase ? { phase: f.phase } : {}), pool: { x0: a.x(f.pool[0]), x1: a.x(f.pool[1]) },
       steps: f.petals.map((k) => ({ x: a.x(P.x[k]), y: a.y(P.up[k]), w: P.w, only: 'light' as const })),
@@ -107,8 +109,11 @@ const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phas
 });
 /** 7 one flower, one petal: a long hop out to it in the light, and off it by two jumps to a door high over it, before it goes */
 const oneLeap = view('7 the view, one petal', [{ x: 60, up: 0, petals: [0], pool: [90, ROOM.w] }], { up: [60], x: [246], w: 72, floor: 102 });
-/** 8 two flowers, the second later than the first: he sets off as the first is already closing on him */
-const twoFlowers = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0, 1], pool: [90, 290] }, { x: 428, up: VIEW.door, phase: 0.5, petals: [2], pool: [280, ROOM.w] }]);
+/** 8 two flowers, the second later than the first: he sets off as the first is already closing on him. One petal each, and off the second, low, by the two
+ *  jumps of 4 and 7 before its light goes too (Easy: three petals, stairs to the door) */
+const twoFlowersEasy = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0, 1], pool: [90, 290] }, { x: 428, up: VIEW.door, phase: 0.5, petals: [2], pool: [280, ROOM.w] }]);
+const twoFlowersLow = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0], pool: [90, 235] }, { x: 428, up: VIEW.door, phase: LATE, petals: [1], pool: [235, ROOM.w] }], { up: [36, 70], x: [184, 290], w: 72, floor: 102 });
+const twoFlowers: MakeRoom = (a, s, near) => (easy(s) ? twoFlowersEasy : twoFlowersLow)(a, s, near);
 /** the card's words, in the empty room, the same room and on the last table */
 export const NAME_CARD = 'Mr. Pokey';
 /** the card with his name, past the chair, in the same place in both: by the door it stood in front of him */
@@ -144,9 +149,9 @@ const same: MakeRoom = (a, s) => {
  * room's foot is over it, so a fall is a miss, and his price is the try
  */
 const last: MakeRoom = (a) => ({
-  name: '12 the last room', rise: 352, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [226, 290]], top: 449, low: 4, door: 22,
+  name: '12 the last room', rise: 352, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [236, 292]], top: 449, low: 4, door: 22,
   beat: {
-    floors: [ground(a, 0, 95, 0), ground(a, 95, 360, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352)],
+    floors: [ground(a, 0, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352)],
     cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
     pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
     moons: [{ x: a.x(418), floor: a.y(352), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }],

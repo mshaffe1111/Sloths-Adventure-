@@ -83,8 +83,9 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   /** a gap between two landings: one easy jump. A landing is where he breathes, the rooms are where it costs (the lead, 12-22 12:54 PM; 190 cost more than
    *  most rooms did) */
   const gap = 110;
-  /** the stairs' second gap, the same; and how much nearer the bank the taught leap starts on Easy (two jumps' worth) */
-  const step = 110, near2 = s === 'easy' ? 110 : 0;
+  /** the stairs' second gap, the same; and how far past 2800 the taught leap starts: 315 across on Normal (330 is past two jumps and the leaf from the
+   *  run-up the level check leaves), two jumps' worth on Easy */
+  const step = 110, near2 = s === 'easy' ? 110 : 15;
   const flag = (x: number, up: number) => ({ x, floor: y(up) });
   /** a line at his height only: the stairwell passes over itself, and the same x is met two and three times */
   const say = (x: number, up: number, text: string, story: 'Dot' | 'Pokey'): Say => ({ x, text, story, band: [y(up) - 60, y(up) + 10] });
@@ -131,13 +132,13 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   by([2160, 1835]);
   at('view1');
   // (its far bank and room 9 are 260 deep, no more: the turn passes under them)
-  // THE LEAP, LEARNED (the lead, 12-22: room 11's last leap must have been done once before, lower and without cost): 330 px across and 60 up, more
+  // THE LEAP, LEARNED (the lead, 12-22: room 11's last leap must have been done once before, lower and without cost): 315 px across and 60 up, more
   // than two jumps carry him (about 290), well inside two jumps and the leaf; petals along its line. Under it a hollow: a miss is the climb back
   // by its near step. Its far wall is 220 up, over any jump, so the leap is the way on
   beats.push({
     name: 'the leap, learned', x0: 2640, x1: 3290,
     floors: [t(2640, 2800 + near2, 2061, 160), t(2800 + near2, 2880 + near2, 1981, 230), t(2880 + near2, 3130, 1901, 150), t(3130, 3290, 2121, 260)], flags: [flag(2720, 2061)],
-    petals: (near2 ? [[2975, 2170], [3035, 2205], [3095, 2190]] : [[2850, 2190], [2930, 2235], [3010, 2240], [3090, 2205]]).map(([x, up]) => ({ x, floor: y(up), n: 1 })),
+    petals: (s === 'easy' ? [[2975, 2170], [3035, 2205], [3095, 2190]] : [[2870, 2180], [2945, 2215], [3020, 2215], [3090, 2190]]).map(([x, up]) => ({ x, floor: y(up), n: 1 })),
     // (only at this height: the first turn passes under this same x, 1,100 px below)
     says: [{ x: 2665, text: LINES_59.leap, warn: true, band: [y(2061) - 40, y(2061) + 10] }],
   });

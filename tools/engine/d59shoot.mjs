@@ -34,7 +34,7 @@ const state = (h) => () => h.read(() => { const w = window.__engine().w5; return
 /** every room once, for looking at the look (scene `rooms`): from its door in, or where its own thing shows best */
 const LOOK = [
   ['room-01-seating', 1348, 105, 6500], ['room-02-cakes', 1480, 325, 900], ['room-03-a-tune', 2222, 640, 2600], ['room-04-when-the-light-goes', 2618, 1070, 900], ['room-05-under-the-cloth', 2170, 1270, 2400],
-  ['room-06-thirsty', 1795, 1610, 2300], ['room-07-one-petal', 2232, 1945, 4300], ['room-08-two-flowers', 5122, 2727, 3600], ['room-09-the-empty-room', 3322, 2231, 900], ['room-10-his-round', 3760, 2231, 3000],
+  ['room-06-thirsty', 1795, 1610, 2300], ['room-07-one-petal', 2232, 1945, 4300], ['room-08-two-flowers', 5122, 2727, 4600], ['room-09-the-empty-room', 3322, 2231, 900], ['room-10-his-round', 3760, 2231, 3000],
   ['the-golden-post', 4440, 2507, 900], ['room-11-the-same-room', 4682, 2507, 900], ['room-12-the-last-room', 5740, 3185, 3000], ['room-13-and-the-leap', 6710, 3505, 3600], ['the-menu', 200, 0, 1500], ['the-last-table', 6190, 3825, 900], ['the-last-table-set', 6350, 3825, 11000],
 ];
 /** (everything past the turn stands TURN over what WELL says, level59.ts) */
