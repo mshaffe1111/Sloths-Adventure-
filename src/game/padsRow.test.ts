@@ -236,5 +236,5 @@ for (const s of SETTINGS) test(`RING THE BELL (${s}): shut and silent until he p
 test('the lead\'s words, verbatim, on their rows', () => {
   assert.equal(W5_TEACH.pads, 'Watch first. They go in order.');
   assert.equal(W5_TEACH.silkline, 'Shiny ones let go! Green ones hold.');
-  for (const [id, t] of [['w5.pads', W5_TEACH.pads], ['w5.silkline', W5_TEACH.silkline]]) { const l = engineGuideLine(t, '5-70', { dot: true })!; assert.deepEqual([l.key, l.text], [id, t]); }
+  for (const [id, t] of [['w5.pads', W5_TEACH.pads], ['w5.silkline', W5_TEACH.silkline]]) { const l = engineGuideLine(t, '5-70', { dot: true })!; assert.deepEqual([l.key, l.text], [`engine:${id}`, t]); }
 });
