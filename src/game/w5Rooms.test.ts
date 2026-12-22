@@ -80,7 +80,7 @@ for (const s of BOTH) {
       const pad = (u: number): Pad => ({ right: u < 0.42 || u > 1.5, left: u > 0.7 && u < 1.2, jump: u % 0.9 > 0.2 && u % 0.9 < 0.5, press: Math.abs((u % 0.9) - 0.23) < DT / 2 });
       for (const [i, r] of rooms.row.rooms.entries()) {
         const box = (p: Platform) => p.x < r.x1 && p.x + p.width > r.x0;
-        const snap = () => JSON.stringify([+(w5.moon!.t).toFixed(4), sim.platforms.filter(box).map((p) => [p.id, +p.x.toFixed(2), +p.y.toFixed(2), p.width, p.type, !!p.broken, p.fragileTimer ?? null])]);
+        const snap = () => JSON.stringify([w5.moon!.moons.filter((m) => m.steps.every((q) => q.x > r.x0 && q.x < r.x1)).map((m) => +w5.moon!.clock(m).toFixed(4)), sim.platforms.filter(box).map((p) => [p.id, +p.x.toFixed(2), +p.y.toFixed(2), p.width, p.type, !!p.broken, p.fragileTimer ?? null])]);
         const paths: string[] = [], starts: string[] = [];
         sim.stand(r.door.x, r.door.floor);
         run(sim, 0.4);
@@ -154,6 +154,64 @@ for (const s of BOTH) {
   });
 }
 
+for (const s of BOTH) {
+  test(`${s}: a room holds still until he is in it: from its neighbour's floor, however long he waits, every place in it stands at its first moment, a piece's too, and stepping in changes nothing he sees; PLANTED, not held, RED`, (t) => {
+    const watch = (held: boolean) => onToy(ROOMS_TOY, s, (sim, w5, rooms) => {
+      if (!held) (rooms as unknown as { holdOthers: () => void }).holdOthers = () => {};
+      const i = 2, r = rooms.row.rooms[i], m = w5.moon!.moons.find((q) => q.steps.every((z) => z.x > r.x0 && z.x < r.x1))!;
+      const ids = new Set(sim.platforms.filter((q) => q.x >= r.x0 && q.x + q.width <= r.x1 && q.y > r.top && q.y <= r.bottom).map((q) => q.id));
+      const now = () => JSON.stringify(sim.platforms.filter((q) => ids.has(q.id)).map((q) => [q.id, q.x, Math.round(q.y * 10), !!q.broken]));
+      const seen = new Set<string>();
+      let moved = 0;
+      for (const wait of [0.7, 3.3, 6.1]) {
+        // (on the floor of the room before, by the door)
+        sim.stand(r.x0 - 24, rooms.row.rooms[i - 1].out.floor);
+        run(sim, ROOM.leave + 0.1);
+        run(sim, wait, undefined, () => { seen.add(now()); moved = Math.max(moved, w5.moon!.clock(m)); });
+        const before = now();
+        let k = 0;
+        while (rooms.at !== i && k++ < 40) sim.frame({ right: true });
+        assert.equal(rooms.at, i);
+        if (held) assert.equal(now(), before, `after ${wait} s: stepping in changes nothing`);
+        // (and once he is in it, it goes)
+        const c = w5.moon!.clock(m);
+        run(sim, 0.5);
+        assert.ok(w5.moon!.clock(m) > c + 0.4, 'in it, it breathes');
+        run(sim, 3.4);
+      }
+      return { states: seen.size, clock: moved };
+    });
+    const a = watch(true), b = watch(false);
+    t.diagnostic(`held: ${a.states} state, the flower's clock never over ${a.clock.toFixed(2)} s; not held: ${b.states} states, ${b.clock.toFixed(1)} s`);
+    assert.ok(a.states === 1 && a.clock < 0.05, 'one state, the first');
+    assert.ok(b.states > 1 && b.clock > 1, 'PLANTED: not held, it breathes on without him');
+  });
+}
+
+test('THE CONTRACT for another lane\'s piece: registered in one line, it is started again with its room (box and time), after the platforms, and its h.miss is the room\'s', () => {
+  onToy(ROOMS_TOY, 'normal', (sim, w5, rooms) => {
+    const r = rooms.row.rooms[1], crumb = () => sim.platforms.filter((q) => q.type === 'fragile' && q.x < r.x1 && q.x + q.width > r.x0);
+    const all: Array<{ x0: number; t: number; whole: boolean }> = [], mine = () => all.filter((c) => c.x0 === r.x0);
+    w5.roomPieces.push({ restartRoom: (box, t) => all.push({ x0: box.x0, t, whole: crumb().every((q) => !q.broken && q.fragileTimer === undefined) }) });
+    sim.stand(r.door.x, r.door.floor);
+    run(sim, 0.1);
+    assert.equal(mine().length, 1, 'as he comes in, and not again while he is in it');
+    assert.ok(all.filter((c) => c.x0 === rooms.row.rooms[2].x0).length >= 3, 'the next room every frame: held at its first moment');
+    crumb()[0].broken = true;
+    // (what the engine hands World 5's pieces each frame: its miss, asked by a piece)
+    const step = w5.step.bind(w5);
+    let took: boolean | undefined, ask = true;
+    (w5 as unknown as { step: typeof step }).step = (dt, h) => { if (ask) { took = h.miss?.('the piece'); ask = false; } return step(dt, h); };
+    sim.frame();
+    assert.equal(took, true, 'the room takes it');
+    assert.equal(rooms.missed!.why, 'the piece');
+    const calls = mine();
+    assert.equal(calls.length, 2);
+    assert.ok(calls.every((c) => c.whole), 'its own box, and the platforms whole again before it is asked');
+    assert.ok(calls[1].t > calls[0].t);
+  });
+});
+
 test("Dot's words for a room are the lead's, said in the first one", () => {
   assert.equal(W5_TEACH.room, "Miss one and it's back to its door.");
   onToy(ROOMS_TOY, 'normal', (sim, _w5, rooms) => {
@@ -220,6 +278,34 @@ for (const s of BOTH) {
     });
   });
 
+  test(`${s}: the crowd after a long try: never faster than ${CROWD.pace} times as it was, its last part, the flowers as they were then; PLANTED, the whole of it at once, he flickers, RED`, (t) => {
+    onToy(CROWD_TOY, s, (sim, w5, rooms) => {
+      // (a minute to and fro at a run, then out of the door)
+      const there: Array<[number, number]> = Array.from({ length: 360 }, (_, k) => [k > 350 ? 200 + (k - 350) * 22 : 200 + Math.round(120 * Math.sin((k - 350) * 0.39)), 380]);
+      rooms.tries[3].push(mkTry(1, there.slice(0, 20), 'fall'), mkTry(2, there, 'made'));
+      rooms.count[3] = 2;
+      rooms.misses = 1;
+      sim.stand(ROOMS_ROW.crowd - 60, ROOMS_ROW.top);
+      let k = 0;
+      while (!rooms.crowd && k++ < 60) sim.frame({ right: true });
+      const c = rooms.crowd!, r = rooms.row.rooms[3], m = w5.moon!.moons.find((q) => q.steps.every((z) => z.x > r.x0 && z.x < r.x1))!;
+      // (px a frame at a pace: the quickest of its places, TRY.rate a second)
+      const most = (rate: number) => Math.max(...there.slice(1).map((q, i) => Math.abs(q[0] - there[i][0]))) * TRY.rate * rate * DT;
+      assert.ok(c.rate <= CROWD.pace && Math.abs(c.from + c.rate * c.secs - c.made.secs) < 0.01, 'its last part, to its end');
+      let step = 0, was = NaN, end = 0;
+      while (rooms.crowd) {
+        sim.frame();
+        if (!rooms.crowd) break;
+        if (was === was) step = Math.max(step, Math.abs(sim.p.x - was));
+        was = end = sim.p.x;
+        assert.ok(Math.abs(w5.moon!.clock(m) - (c.from + c.t * c.rate)) < 0.2, "the light where that try had it");
+      }
+      const planted = most(c.made.secs / CROWD.secs);
+      t.diagnostic(`a ${c.made.secs.toFixed(0)} s try: from ${c.from.toFixed(1)} s at x${c.rate.toFixed(1)}, ${step.toFixed(0)} px a frame at most (all of it at once: ${planted.toFixed(0)})`);
+      assert.ok(step < 25 && Math.abs(end - (r.x0 + 398)) < 24);
+      assert.ok(planted > 4 * step, 'PLANTED: the whole minute in the same time');
+    });
+  });
   test(`${s}: a tap ends it; and a run with no miss at all: he runs it alone, shorter, and Dot says nothing`, () => {
     onToy(CROWD_TOY, s, (sim, _w5, rooms) => {
       rooms.tries[1].push(mkTry(1, Array.from({ length: 20 }, (_, k): [number, number] => [60 + k * 18, 400]), 'made'));

@@ -8,6 +8,8 @@
  *                (W5Play.miss): he is back at that room's door the same frame, on his feet. No heart, no life, no card, no fade.
  *   THE RESTART  every miss, and every time he comes in, the room starts again the same way: its platforms as they were laid (place, size,
  *                broken, crumble), then every piece in it by its own `restartRoom(box, t)` (RoomPiece; the contract: ENG-W5H REPORT).
+ *   HOLDS STILL  a room he is not in stands at its first moment (light, leaves, chairs, all of it) and goes only once he is in it: what he
+ *                sees from the door is what he gets.
  *   HIS TRIES    each try's path is kept, small (TRY: a place TRY.rate times a second, the last TRY.keep a room, TRY.secs long at most).
  *   ALL AT ONCE  at the crowd's spot the room that took him the most tries starts once more and every try of it runs together, tumbling and
  *                nodding off, while he himself runs the one that made it: about CROWD.secs, a tap ends it. The room's pieces run at the
@@ -17,7 +19,7 @@ import type { Platform, PlayerState } from './types.ts';
 
 export const ROOM = {
   /** the most a room may be (world px): one upright phone screen wide; and no taller than the same phone held sideways shows whole, under
-   *  the HUD, with Pokey still 43 css px tall (620 was tried: whole, but he was 39: bossCamera.ts frameWide at its widest) */
+   *  the HUD, with Pokey still 42 css px tall (620 was tried: whole, but he was 39: bossCamera.ts frameWide at its widest) */
   w: 440, h: 460,
   /** the view keeps this much air over the highest place he stands in it (px) */
   air: 105,
@@ -27,6 +29,8 @@ export const ROOM = {
   doorClear: 90, doorFloor: 70,
   /** how near a side he comes (px, his middle), and how high over its floor the door out is open (px) */
   side: 18, doorHigh: 170,
+  /** a room he is not in stands at its first moment, from this near him (px); the one he has just left goes on this long first (s), out of the picture */
+  still: 1500, leave: 0.6,
   /** his thumb is his again this long after a miss (s): long enough not to run straight off on the thumb that missed */
   grace: 0.12,
 } as const;
@@ -43,6 +47,8 @@ export const TRY = {
 export const CROWD = {
   /** how long the run takes (s), a room he cleared first time, and the look at him at the far door after */
   secs: 5.2, alone: 3.2, end: 0.8,
+  /** never faster than this many times as it was: past it (a long try that made it) only its last part runs, or he would flicker about */
+  pace: 2.2,
   /** the most Pokeys drawn beside him */
   most: 14,
   /** a tap ends it once it has run this long (s) */
@@ -51,7 +57,13 @@ export const CROWD = {
 
 export interface RoomBox { x0: number; x1: number; y0: number; y1: number }
 /** what a piece offers so a room can start it again (the contract, 12-22: ENG-W5H REPORT "What a piece must offer") */
-export interface RoomPiece { restartRoom(box: RoomBox, t: number): void }
+// (called when he comes in and after a miss, and every frame while he is NOT in that room, which holds it at its first moment: so cheap, silent,
+// and only the piece's own things inside the box)
+export interface RoomPiece {
+  restartRoom(box: RoomBox, t: number): void;
+  /** (if it can: its room `secs` on from its first moment, for the crowd that begins part way through a long try) */
+  roomOn?(box: RoomBox, secs: number): void;
+}
 
 /** one room (lay.ts Beat.rooms): its box, the door in (where he comes back to, its middle on its floor) and the door out */
 export interface RoomRow {
@@ -143,6 +155,8 @@ export interface RoomsHost {
   frame(box: RoomBox): void;
   /** every piece in the box from its start */
   restart(box: RoomBox): void;
+  /** the pieces of a room `secs` on from their first moment (those that can) */
+  on?(box: RoomBox, secs: number): void;
   say(text: string): void;
   sfx(kind: 'pop' | 'ring' | 'free'): void;
 }
@@ -171,8 +185,10 @@ export class W5Rooms {
   private wasHeld = false;
   private pendingMiss: MissWhy | null = null;
   /** every try at once, while it runs */
-  crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; home: { x: number; y: number; facing: 1 | -1 }; alone: boolean } | null = null;
+  crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; /** where in the try that made it he begins (s) */ from: number; home: { x: number; y: number; facing: 1 | -1 }; alone: boolean } | null = null;
   private crowdDone = false;
+  /** the room he left last, and how long ago (s) */
+  private left = { room: -1, t: 0 };
 
   constructor(readonly row: RoomsRow, platforms: readonly Platform[]) {
     this.count = row.rooms.map(() => 0);
@@ -221,9 +237,21 @@ export class W5Rooms {
     if (p.x > hi) Object.assign(p, { x: hi, vx: Math.min(0, p.vx) });
   }
 
-  private restart(i: number, h: RoomsHost): void {
-    for (const k of this.kept[i]) Object.assign(k.q, { x: k.x, y: k.y, width: k.width, height: k.height, type: k.type, broken: k.broken, fragileTimer: undefined, regrowAt: undefined });
+  private restart(i: number, h: RoomsHost, but?: ReadonlySet<Platform>): void {
+    for (const k of this.kept[i]) if (!but?.has(k.q)) Object.assign(k.q, { x: k.x, y: k.y, width: k.width, height: k.height, type: k.type, broken: k.broken, fragileTimer: undefined, regrowAt: undefined });
     h.restart(boxOf(this.row.rooms[i]));
+  }
+
+  /** A ROOM HOLDS STILL UNTIL HE IS IN IT: every room near him but the one he is in stands at its first moment, so what he sees from the door
+   *  is what he gets (and never a place of the room he is in, where two boxes share one) */
+  private holdOthers(dt: number, h: RoomsHost, mine: number): void {
+    const p = h.player, own = new Set(mine < 0 ? [] : this.kept[mine].map((k) => k.q));
+    this.left.t += dt;
+    this.row.rooms.forEach((r, i) => {
+      if (i === mine || (i === this.left.room && this.left.t < ROOM.leave)) return;
+      if (p.x < r.x0 - ROOM.still || p.x > r.x1 + ROOM.still) return;
+      this.restart(i, h, own);
+    });
   }
 
   private begin(i: number): void {
@@ -267,6 +295,7 @@ export class W5Rooms {
         const r = rooms[this.at], out = Math.abs(p.x - r.out.x) < Math.abs(p.x - r.door.x) || now > this.at;
         if (out) this.end(this.at, 'made');
         else this.rec = null;
+        this.left = { room: this.at, t: 0 };
       }
       this.at = now;
       this.pendingMiss = null;
@@ -275,6 +304,7 @@ export class W5Rooms {
         this.begin(now);
       }
     }
+    this.holdOthers(dt, h, this.at);
     if (this.at < 0) {
       this.pendingMiss = null;
       this.wasHeld = h.held;
@@ -335,8 +365,10 @@ export class W5Rooms {
     const alone = this.misses === 0;
     const secs = alone ? CROWD.alone : CROWD.secs;
     const p = h.player, r = this.row.rooms[i];
-    this.crowd = { room: i, t: 0, rate: Math.max(0.6, made.secs / secs), made, others, secs, home: { x: p.x, y: p.y, facing: p.facing < 0 ? -1 : 1 }, alone };
+    const rate = Math.min(CROWD.pace, Math.max(0.6, made.secs / secs)), from = Math.max(0, made.secs - rate * secs);
+    this.crowd = { room: i, t: 0, rate, made, others, secs, from, home: { x: p.x, y: p.y, facing: p.facing < 0 ? -1 : 1 }, alone };
     this.restart(i, h);
+    if (from > 0) h.on?.(boxOf(r), from);
     h.place(r.door.x, r.door.floor, { cut: true, facing: r.out.x >= r.door.x ? 1 : -1 });
     if (this.row.crowd?.say && !alone) h.say(this.row.crowd.say);
   }
@@ -352,8 +384,9 @@ export class W5Rooms {
       return;
     }
     h.frame(this.frames[c.room]);
+    this.holdOthers(dt, h, c.room);
     // (he runs the one that made it himself: his place, his way and his speed as they were, at the crowd's pace)
-    const a = tryAt(c.made, c.t * c.rate), over = c.t >= c.secs;
+    const a = tryAt(c.made, c.from + c.t * c.rate), over = c.t >= c.secs;
     const vx = over ? 0 : a.vx;
     Object.assign(p, { x: r.x0 + a.x, y: r.top + a.y, vx: Math.max(-285, Math.min(285, vx)), vy: 0, grounded: a.doing !== DOING.air, climbing: false, hanging: false, isVineSwinging: false, ducking: false });
     if (Math.abs(a.vx) > 20 && !over) p.facing = a.vx > 0 ? 1 : -1;

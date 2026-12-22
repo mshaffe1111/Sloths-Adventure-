@@ -58,6 +58,22 @@ const footFade = (c: Ctx, w: number, h: number, from: number) => {
   c.fillRect(0, from, w, h - from);
   c.globalCompositeOperation = 'source-over';
 };
+/** the stand-in bloom's ragged white rim, softened to nothing (the lead, 12-22; it goes with the painted frame): what lies outside the bloom's
+ *  own round, over its leaves, fades out */
+const softRim = (c: Ctx, w: number, h: number) => {
+  const k = w / 168, cx = 84 * k, cy = 78 * k, g = c.createRadialGradient(cx, cy, 66 * k, cx, cy, 83 * k);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(0.55, 'rgba(0,0,0,0.55)');
+  g.addColorStop(1, 'rgba(0,0,0,1)');
+  c.save();
+  c.beginPath();
+  c.rect(0, 0, w, h * 0.72);
+  c.clip();
+  c.globalCompositeOperation = 'destination-out';
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  c.restore();
+};
 /** a trunk's top (World 5's painted trunk): its flat cut top at `ay`, its body drawn on down, its foot fading into the valley */
 const trunkTop = (c: Ctx, w: number, h: number) => {
   // (trunkB is 140 x 214: its body is cols 16-122; drawn so the body is the whole width, its roots cut off by the taller body under it)
@@ -89,9 +105,9 @@ const glowDisc = (c: Ctx, w: number, h: number, rgb: string, a: number) => {
  *  petal World 2's white lotus toned to moonlight, the bark a World 5 trunk's top */
 export const MOON_ART = {
   bud: { w: 72, h: 210, ax: 28, ay: 207, ready: () => nightReady, make: (c, w, h) => nightPic(c, 'moonBud', w, h) },
-  open: { w: 186, h: 210, ax: 85, ay: 207, ready: () => nightReady, make: (c, w, h) => nightPic(c, 'moonOpen', w, h) },
+  open: { w: 186, h: 210, ax: 85, ay: 207, ready: () => nightReady, make: (c, w, h) => { nightPic(c, 'moonOpen', w, h); softRim(c, w, h); } },
   dark: { w: 72, h: 210, ax: 28, ay: 207, ready: () => nightReady, make: (c, w, h) => { nightPic(c, 'moonBud', w, h); tone(c, w, h, 'rgba(38, 40, 66, 0.62)'); } },
-  great: { w: 370, h: 420, ax: 170, ay: 414, ready: () => nightReady, make: (c, w, h) => nightPic(c, 'moonOpen', w, h) },
+  great: { w: 370, h: 420, ax: 170, ay: 414, ready: () => nightReady, make: (c, w, h) => { nightPic(c, 'moonOpen', w, h); softRim(c, w, h); } },
   petal: { w: 128, h: 74, ax: 64, ay: 24, ready: () => lotusReady, make: (c, w, h) => { c.drawImage(lotus!, 0, 0, 360, 262, 0, 0, w, h); tone(c, w, h, 'rgba(176, 200, 255, 0.34)'); } },
   bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); footFade(c, w, h, h * 0.4); } },
   barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
@@ -168,21 +184,24 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
     const ys = m.steps.map((q) => q.y), low = Math.max(...ys);
     // (its light on the valley: one wide soft pool over its steps, breathing with it, and the bloom's own glow)
     if (lit > 0.02 && vis(mid, w)) put(ctx, 'light', mid, low - 90, lit * 0.62, (w + 160) / 256, 470 / 256);
-    if (vis(m.x, 160)) {
+    if (vis(m.x, 160 * (m.size ?? 1))) {
       if (m.dark) put(ctx, 'dark', m.x, m.y + 3);
       else {
-        const sway = Math.sin(t * 1.1 + m.x) * 0.012;
-        if (lit > 0.02) put(ctx, 'light', m.x, m.y - 128, lit * 0.9, 1.25);
+        const sway = Math.sin(t * 1.1 + m.x) * 0.012, big = m.size ?? 1;
+        if (lit > 0.02) put(ctx, 'light', m.x, m.y - 128 * big, lit * 0.9, 1.25 * big);
         ctx.save();
         ctx.translate(m.x, m.y + 3);
         ctx.rotate(sway);
+        if (big !== 1) ctx.scale(big, big);
         // (the bud swells, then the bloom springs open out of it: never the two over each other for long, which reads as a ghost)
         // (in the shade the bud breathes: a faint slow pulse, then two quicker ones just before it opens, so the wait has something to watch)
         const left = b.phase === 'shade' ? (1 - b.u) * MOON5[run.setting].shade : 0, soon = b.phase === 'shade' ? Math.max(0, 1 - left / 1.1) : 0;
         const pulse = b.phase === 'shade' ? 0.25 * (0.5 + 0.5 * Math.sin(b.u * MOON5[run.setting].shade * 2.4 - 1.5)) * (1 - soon) + soon * (0.5 - 0.5 * Math.cos(soon * Math.PI * 4)) : 0;
         if (pulse > 0.02) put(ctx, 'light', 0, -128, 0.75 * pulse, 0.55 + 0.25 * pulse, 0.7 + 0.25 * pulse);
         if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit + 0.045 * pulse, 1 + 0.05 * lit + 0.02 * pulse);
-        if (lit > 0.3) put(ctx, 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), 0.5 + 0.5 * lit, 0.8 + 0.2 * lit);
+        // (a larger one from the great flower's bake, twice the pixels)
+        const k = big > 1 ? 0.5 : 1;
+        if (lit > 0.3) put(ctx, big > 1 ? 'great' : 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), (0.5 + 0.5 * lit) * k, (0.8 + 0.2 * lit) * k);
         ctx.restore();
       }
     }
@@ -242,6 +261,11 @@ function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: V
     const y = nearestY(m, f.front) - 46;
     put(ctx, 'light', x, y, 0.55 + 0.1 * breath, 2.5, 1.35);
     put(ctx, 'light', x - dir * 120, y + 20, 0.34, 1.9, 0.9);
+  }
+  // (while he looks, the very first step is all but seen in the dark, and no second: the lead, 12-22)
+  if (f.opened.every((o) => o < 0)) {
+    const q = m.steps.reduce((a, o) => ((o.x - a.x) * dir < 0 ? o : a));
+    put(ctx, 'barkLit', q.x, q.y, 0.34, q.w / 92, 1);
   }
   m.steps.forEach((q, k) => {
     if (f.opened[k] < 0 || q.x < view.x0 - 140 || q.x > view.x1 + 140) return;

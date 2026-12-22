@@ -49,3 +49,39 @@ test('PLANTED: MOON_SKILL.walk off, the bots fall on the wave: RED', () => {
     });
   } finally { MOON_SKILL.walk = true; }
 });
+
+/** 5-9's two moonflower rooms (DIRECT-59's drawing, 12-22): a step 6 px short of the ledge it leads to, and bark to rest on between two timed steps */
+const viewRooms = (_s: Setting): DirectLayout => {
+  const F = 1000, moss = (x0: number, x1: number, y: number) => ({ x0, x1, y, style: 'moss_stone' as const });
+  const room = (id: string, x: number, y: number, two: boolean) => ({
+    name: id, x0: x, x1: x + 440, floors: [moss(x, x + 102, y), { ...moss(x + 196, x + 284, y - 95), thin: 24 }, moss(x + 368, x + 440, y - 190)],
+    moons: two
+      ? [{ x: x + 76, floor: y, pool: { x0: x + 90, x1: x + 200 }, steps: [{ x: x + 148, y: y - 45, w: 76, only: 'light' as const }] }, { x: x + 428, floor: y - 190, phase: 0.5, pool: { x0: x + 280, x1: x + 440 }, steps: [{ x: x + 325, y: y - 143, w: 74, only: 'light' as const }] }]
+      : [{ x: x + 76, floor: y, pool: { x0: x + 90, x1: x + 440 }, steps: [{ x: x + 148, y: y - 45, w: 76, only: 'light' as const }, { x: x + 325, y: y - 143, w: 74, only: 'shade' as const }] }],
+    rooms: [{ id, x0: x, x1: x + 440, top: y - 300, bottom: y + 60, door: { x: x + 30, floor: y }, out: { x: x + 400, floor: y - 190 } }],
+  });
+  return {
+    width: 2400, height: 1400, spawn: { x: 160, floor: F }, exit: { x: 2200, floor: F - 380 },
+    beats: [{ name: 'foot', x0: 0, x1: 700, floors: [moss(0, 700, F)], flags: [{ x: 500, floor: F }] }, room('one', 700, F, false), room('two', 1140, F - 190, true), { name: 'top', x0: 1580, x1: 2400, floors: [moss(1580, 2400, F - 380)], flags: [{ x: 1780, floor: F - 380 }] }],
+  };
+};
+test("5-9's two moonflower rooms: every bot, both settings, seeds 1 and 2: home, no rescue, no life; PLANTED, the wall skill off, one leans on the ledge's side for good", (t) => {
+  onToy(ROOMS_TOY, viewRooms, () => {
+    const all = (seeds: number[]) => {
+      const bad: string[] = [];
+      for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) for (const seed of seeds) {
+        setDifficulty(s);
+        const r = castRun(bot, s, ROOMS_TOY, seed);
+        if (!(r.pass && r.rescues === 0 && r.lives === 0)) bad.push(`${bot} ${s} ${seed}: ${r.end}, rescues ${r.rescues}, lives ${r.lives}`);
+      }
+      return bad;
+    };
+    assert.deepEqual(all([1, 2]), []);
+    MOON_SKILL.wall = false;
+    try {
+      const red = all([1]);
+      t.diagnostic(`planted: ${red.length} of 9: ${red.join(' | ')}`);
+      assert.ok(red.length > 0);
+    } finally { MOON_SKILL.wall = true; }
+  });
+});
