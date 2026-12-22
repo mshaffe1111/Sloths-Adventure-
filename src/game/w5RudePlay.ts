@@ -79,7 +79,7 @@ export class RudePlay {
     for (const q of platforms) this.plats.set(q.id, q);
     (w.noteChairs ?? []).forEach((c, i) => { if (c.note !== undefined) this.noteOf.set(c.note, i); });
     this.place();
-    warmRude({ tea: !!w.pourers?.length, guard: !!w.sleepers?.length, crate: !!w.tugs?.some((g) => g.kind === 'drawer'), note: !!w.noteChairs?.length, ribbon: !!w.tugs?.length });
+    warmRude({ tea: !!w.pourers?.length, guard: !!w.sleepers?.length, chestArt: !!w.tugs?.some((g) => g.kind === 'drawer'), note: !!w.noteChairs?.length, ribbon: !!w.tugs?.length });
     if (w.pourers?.length || w.cuppers?.length) warmW5Butler();
   }
 
