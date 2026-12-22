@@ -391,8 +391,10 @@ test('every hand-laid level of World 5: its story lines and its wayside line nam
 });
 
 test('a line after a fall is not lost behind a lesson that is only waiting out Tips\' gap (5-6 on the page); planted, not brief: lost; a warning still goes first', () => {
-  const run = (card: object, extra?: 'danger') => {
+  let stood = 0;
+  const run = (card: object, extra?: 'danger' | 'teach' | 'soon') => {
     const q = new GuideQueue(true, TIPS_GAP_MS), said: string[] = [];
+    stood = 0;
     q.fadeK = FADE_K;
     q.readDone = true;
     const env = { danger: false, moveCount: () => 0, px: 0 };
@@ -401,14 +403,21 @@ test('a line after a fall is not lost behind a lesson that is only waiting out T
       if (t === 5016) q.push({ key: 'two', text: 'He pours, then he rests. Go then.', kind: 'info', who: 'Dot', source: 'engine', waitMs: 60000 }, t);
       if (t === 9900) {
         q.push({ key: 'story:K', text: 'Hot! Hot! Blow on it next time.', kind: 'story', who: 'Dot', source: 'story', ...card }, t);
-        if (extra) q.push({ key: 'warn', text: 'Look out!', kind: 'danger', who: 'Dot', source: 'engine' }, t);
+        if (extra === 'danger') q.push({ key: 'warn', text: 'Look out!', kind: 'danger', who: 'Dot', source: 'engine' }, t);
       }
+      if ((extra === 'teach' || extra === 'soon') && t === 11022) q.push({ key: 'lesson', text: 'Flick up onto the bloom to bounce.', kind: 'teach', move: 'bounce', who: 'Dot', source: 'lesson', ...(extra === 'soon' ? { soon: true } : {}), waitMs: 30000 }, t);
       const s = q.tick(t, env);
+      if (s?.line.key === 'story:K') stood += 33;
       if (s && said[said.length - 1] !== s.line.key) said.push(s.line.key);
     }
     return said;
   };
   assert.deepEqual(run(wayCard('K')), ['one', 'story:K']);
+  assert.ok(stood > 3500 && stood < 3900, `${stood} ms`);
+  assert.deepEqual(run(wayCard('K'), 'teach'), ['one', 'story:K', 'lesson', 'two'], 'a lesson that comes while it is up waits its 4 s, and it does not come back after');
+  assert.ok(stood > 3500 && stood < 3900, `${stood} ms`);
+  assert.deepEqual(run(wayCard('K'), 'soon'), ['one', 'story:K', 'lesson', 'two'], 'a hazard about to hit comes in over it, and it does not come back either');
+  assert.ok(stood >= 1500 && stood < 3500, `${stood} ms`);
   assert.deepEqual(run({ waitMs: 9000, capMs: 4000 }), ['one']);
   assert.deepEqual(run(wayCard('K'), 'danger').slice(0, 2), ['one', 'warn']);
 });
