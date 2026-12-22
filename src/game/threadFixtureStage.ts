@@ -75,7 +75,7 @@ import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
 import type { RoomSpec } from './puzzleKit.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
-import { MUD_TOY, mudToyLayout, SWIM_TOY, swimToyLayout, TWO_WATERS_TOY, twoWatersToyLayout } from './direct/swimHarness.ts'; // (ENG-SWIM)
+import { MUD_TOY, mudToyLayout, SWIM_TOY, SWIM_WORDS, swimToyLayout, TWO_WATERS_TOY, twoWatersToyLayout } from './direct/swimHarness.ts'; // (ENG-SWIM)
 import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
 
 export const THREAD_FIXTURE_ID = '3-96';
@@ -366,9 +366,9 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   mossSpray: { id: MOSS_SPRAY_TOY, layout: mossSprayToyLayout, from: '4-1', cfg: { asides: false } },
   edge: { id: EDGE_TOY, layout: edgeToyLayout, from: '4-1', cfg: { asides: false } },
   // (ENG-SWIM: World 6's open water, on 6-1's config; `qa`: Matt's test-link build opens them too)
-  swim: { id: SWIM_TOY, layout: swimToyLayout, from: '6-1', cfg: { asides: false }, qa: true },
-  'clear-gray': { id: TWO_WATERS_TOY, layout: twoWatersToyLayout, from: '6-1', cfg: { asides: false }, qa: true },
-  mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false }, qa: true },
+  swim: { id: SWIM_TOY, layout: swimToyLayout, from: '6-1', cfg: { asides: false, objectiveType: 'sprint', ...SWIM_WORDS.gift }, qa: true },
+  'clear-gray': { id: TWO_WATERS_TOY, layout: twoWatersToyLayout, from: '6-1', cfg: { asides: false, objectiveType: 'sprint', ...SWIM_WORDS.two }, qa: true },
+  mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));

@@ -9,7 +9,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, type OpenWaterRow } from '../openWater.ts';
+import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
 import { drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawGrayBody, drawMudEdge, stamp, warmOpenWater, type Bed } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
@@ -100,6 +100,16 @@ export class OpenWaterPiece implements StagePiece {
     }
     return undefined;
   }
+  private floors: Platform[] | null = null;
+  /** the stage's floors with clear water a floor at its top (openWater.ts swimView), for the lessons' eye */
+  asFloors(stage: GeneratedStage): Platform[] {
+    return (this.floors ??= swimView(stage).platforms);
+  }
+  /** Dot's card keeps off him, the water ahead of him and what lies in it: over it, or at the top of the view */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
+    if (this.want) out.push(this.want);
+  }
+  private want: { x0: number; y0: number; x1: number; y1: number } | null = null;
   /** where the open air ends at x: the water's top, or the ground's (what floats in the air stays over it, scenery.ts setWeatherFloor) */
   airTop(x: number): number {
     for (const r of this.rows) if (x > r.x0 && x < r.x1) return r.y;
@@ -136,6 +146,8 @@ export class OpenWaterPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player, t = host.t, w = this.pool(p.x);
     const open = p.swim?.open;
+    this.want = open || p.leapt !== undefined ? { x0: p.x - 150, y0: (w?.surfaceY ?? p.y) - 60, x1: p.x + 150 + p.facing * 330 * (p.facing > 0 ? 1 : 0), y1: (w?.surfaceY ?? p.y) + 700 } : null;
+    if (this.want && p.facing < 0) this.want.x0 = p.x - 480;
     // his trail: where he has been in the water, and in the air out of it
     const wet = !!open || p.leapt !== undefined;
     if (wet) {

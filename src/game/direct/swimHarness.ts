@@ -14,6 +14,22 @@ export const SWIM_TOY = '6-60';
 export const TWO_WATERS_TOY = '6-61';
 export const MUD_TOY = '6-62';
 
+/**
+ * the toys' words, STAND-INS, all here (the words are the lead's): the card's name and what to do; the water's three lessons, one at a time,
+ * each where it is first of use; what clear and gray are; the mud
+ */
+export const SWIM_WORDS = {
+  gift: { name: 'The Gift', description: 'Swim to the far bank.' },
+  two: { name: 'Two Waters', description: 'Swim the clear. Hop the gray.' },
+  mud: { name: 'Mud Coming', description: 'Swim ahead of the gray.' },
+  swim: 'Hold your thumb the way you want to swim.',
+  dive: 'Slide down to dive. Let go and you float up.',
+  leap: 'Flick up to leap right out!',
+  clear: 'I can see the bottom. I can swim!',
+  gray: "Can't see the bottom. Somebody's in it. Hop over!",
+  muddy: 'The mud is coming! Swim, or climb out on a root.',
+} as const;
+
 const LAND = 770;
 /** the water's top under the bank: a low step in, and out */
 const TOP = LAND + 14;
@@ -42,17 +58,19 @@ export function swimToyLayout(_setting: Setting): DirectLayout {
         name: 'A the edge', x0: 0, x1: T.deep[0],
         floors: [{ x0: 0, x1: T.shelf[0], y: LAND }, { x0: T.shelf[0], x1: T.shelf[1], y: SHELF }],
         petals: [{ x: 330, floor: LAND, n: 1 }],
+        says: [{ x: 230, text: SWIM_WORDS.swim, teach: true, does: 'swim' }],
       },
       {
         name: 'B the gift', x0: T.deep[0], x1: T.far,
+        says: [{ x: 1330, text: SWIM_WORDS.dive, teach: true, does: 'dive' }, { x: 2230, text: SWIM_WORDS.leap, teach: true, does: 'leap' }],
         floors: [{ x0: T.deep[0], x1: T.far, y: T.bed }, ...T.arches.flatMap(bars)],
         water: [{
           kind: 'clear', x0: T.shelf[0], x1: T.far, y: TOP, bed: T.bed, fish: 9, roots: [...T.roots],
           dress: [arch(T.arches[0]), arch(T.arches[1], true), { n: 'cattails', x: 606, b: SHELF + 4, w: 78 }, { n: 'cattails', x: 5690, b: TOP + 60, w: 96, flip: true }],
           petals: [
-            // along the top, then a first dip and up again
-            ...curve(1130, 3, 140, () => 6),
-            ...curve(1540, 4, 110, (u) => 6 + 130 * Math.sin(u * Math.PI)),
+            // along the top, brushed by a thumb that only holds on; then close together, down off the top and up again: a line to follow
+            ...curve(1120, 3, 130, () => 6),
+            ...([[1466, 18], [1534, 52], [1602, 98], [1676, 138], [1756, 150], [1836, 128], [1904, 82], [1970, 34]] as const).map(([x, d]): [number, number] => [x, TOP + d]),
             // through the arch, down into the hollow between its feet and up again
             ...curve(2035, 3, 85, (u) => 90 + 100 * Math.sin(u * Math.PI)),
             // out and over: a leap
@@ -96,8 +114,8 @@ export function twoWatersToyLayout(setting: Setting): DirectLayout {
   return {
     width: T.width, height: T.height, spawn: { x: 170, floor: LAND }, exit: { x: T.exit, floor: LAND },
     beats: [
-      { name: 'A clear', x0: 0, x1: T.rootA[1], floors: [ground([0, T.first[0]]), bed(T.first), ground(T.rootA)], water: [clear(T.first, 4, curve(760, 4, 150, (u) => 6 + 110 * Math.sin(u * Math.PI)))], flags: [{ x: T.rootA[0] + 90, floor: LAND }] },
-      { name: 'B gray', x0: T.rootA[1], x1: T.rootB[1], floors: [ground(T.rootB)], water: [gray(T.grayA)] },
+      { name: 'A clear', x0: 0, x1: T.rootA[1], says: [{ x: T.first[0] - 110, text: SWIM_WORDS.clear }], floors: [ground([0, T.first[0]]), bed(T.first), ground(T.rootA)], water: [clear(T.first, 4, curve(760, 4, 150, (u) => 6 + 110 * Math.sin(u * Math.PI)))], flags: [{ x: T.rootA[0] + 90, floor: LAND }] },
+      { name: 'B gray', x0: T.rootA[1], x1: T.rootB[1], says: [{ x: T.rootA[0] + 30, text: SWIM_WORDS.gray, teach: true, warn: true }], floors: [ground(T.rootB)], water: [gray(T.grayA)] },
       { name: 'C clear again', x0: T.second[0], x1: T.rootC[1], floors: [bed(T.second), ground(T.rootC)], water: [clear(T.second, 4, curve(T.second[0] + 130, 4, 160, (u) => 20 - 150 * Math.sin(u * Math.PI)))], flags: [{ x: T.rootC[0] + 80, floor: LAND }] },
       { name: 'D gray, twice', x0: T.rootC[1], x1: T.width, floors: [ground(T.rootD), ground([T.grayC[1], T.width])], water: [gray(T.grayB), gray(T.grayC)] },
     ],
@@ -113,6 +131,7 @@ export function mudToyLayout(_setting: Setting): DirectLayout {
       { name: 'A clear', x0: 0, x1: T.pool[0], floors: [{ x0: 0, x1: T.pool[0], y: LAND }], flags: [{ x: 440, floor: LAND }] },
       {
         name: 'B the mud comes', x0: T.pool[0], x1: T.pool[1],
+        says: [{ x: T.at + 60, text: SWIM_WORDS.muddy, teach: true, warn: true }],
         floors: [{ x0: T.pool[0], x1: T.pool[1], y: T.bed }],
         water: [{
           kind: 'clear', x0: T.pool[0], x1: T.pool[1], y: TOP, bed: T.bed, fish: 6, mud: { from: 'left', at: T.at }, roots: T.roots.map(([x0, x1]) => ({ x0, x1, up: 22 })),
