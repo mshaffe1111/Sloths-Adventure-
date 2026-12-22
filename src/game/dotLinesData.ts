@@ -299,6 +299,14 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-1.light.dot", "5-1", "stage hint", "story", "Just the evening. Keep walking.", "Just the evening. Keep walking.", null, null, null],
   ["say.5-1.end", "5-1", "stage hint", "story", "It's set for two.", "It's set for two.", null, null, null],
   ["say.5-1.end.dot", "5-1", "stage hint", "story", "We're not staying.", "We're not staying.", null, null, null],
+  // (5-2 "Manners", direct/level52.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-52.txt)
+  ["say.5-2.start", "5-2", "stage hint", "story", "I'd only sit for a minute.", "I'd only sit for a minute.", null, null, null],
+  ["say.5-2.start.dot", "5-2", "stage hint", "story", "You'd be a chair. Forever.", "You'd be a chair. Forever.", null, null, null],
+  ["say.5-2.look", "5-2", "stage hint", "story", "They're very quiet, for chairs.", "They're very quiet, for chairs.", null, null, null],
+  ["say.5-2.wait", "5-2", "stage hint", "move", "Don't look at it. Let it come.", "Don't look at it. Let it come.", null, null, null],
+  ["say.5-2.ladder", "5-2", "stage hint", "story", "Thank you. I'll stand.", "Thank you. I'll stand.", null, null, null],
+  ["say.5-2.rules", "5-2", "stage hint", "story", "Don't sit, don't eat, hands off, be rude!", "Don't sit, don't eat, hands off, be rude!", null, null, null],
+  ["say.5-2.card", "5-2", "stage hint", "story", "\"The cakes are fresh.\" Oh no.", "\"The cakes are fresh.\" Oh no.", null, null, null],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
