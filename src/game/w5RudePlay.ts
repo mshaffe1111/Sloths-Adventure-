@@ -156,6 +156,7 @@ export class RudePlay {
   step(dt: number, h: RudeHost): number {
     const p = h.player, w = this.w, easy = !!h.easy;
     this.player = p;
+    if (this.placed) this.putBack(p);
     const x = heroMid(p), feet = heroFeet(p);
     const ahead = (ax: number, y: number, far = SEE) => ax > x - 40 && ax - x < far && Math.abs(y - feet) < 260;
     const say = (text: string, s = 4) => h.tip(`tip:${text}`, text, s);
@@ -268,8 +269,12 @@ export class RudePlay {
   /** a respawn (or placed anew): out from under, awake; what stands past him goes back as it was, what is behind him stays done */
   calm(): void {
     this.letGo();
-    const p = this.player;
-    if (!p) return;
+    this.placed = true;
+  }
+  /** he has just been put somewhere: what stands past him is put back on the next frame, by where he really is */
+  private placed = false;
+  private putBack(p: Player): void {
+    this.placed = false;
     const way = this.w.way ?? 1;
     (this.w.tugs ?? []).forEach((g, i) => {
       if (!respawnedBefore(p, g, way)) return;
@@ -296,6 +301,7 @@ export class RudePlay {
     const inBox = (x: number, y: number) => x >= box.x0 && x <= box.x1 && y >= box.y0 && y <= box.y1;
     const w = this.w;
     this.letGo();
+    this.placed = false;
     (w.cloths ?? []).forEach((c, i) => { if (inBox((c.x0 + c.x1) / 2, c.y)) this.cloths[i] = newCloth(); });
     (w.pourers ?? []).forEach((b, i) => { if (inBox((b.x0 + b.x1) / 2, b.y)) this.pourers[i] = newPourer(b); });
     (w.thirsty ?? []).forEach((f, i) => { if (inBox(f.x, f.y)) this.thirsty[i] = newThirsty(); });
