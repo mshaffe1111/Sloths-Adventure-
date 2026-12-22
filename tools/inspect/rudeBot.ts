@@ -10,6 +10,7 @@
  *           and on for the ledge it throws him to
  *   ride    a trolley on a rail over a gap: he waits on the bark by its stretch till it has come in to him, hops on its tray, stands still on it to
  *           the far bank, and walks off
+ *   low     a butler over the rail: he ducks on the tray before he comes under him, and stays low till he is past
  *   ways    THE TREE: he follows its plan (treePlan.ts), storey by storey, to the next ways up, wherever the shrine is; of a storey's net, vine
  *           and boughs he takes the one his seed says (a different one on the next storey), so all are climbed
  */
@@ -21,7 +22,7 @@ import { NET, type Net } from '../../src/game/net.ts';
 import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type TreePlan } from './treePlan.ts';
 import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, THIRST, tugOut } from '../../src/game/w5Rude.ts';
 
-export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true };
+export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true, low: true };
 
 interface Vined { x: number; topY: number; bottomY: number; vineType?: string }
 interface Bot {
@@ -126,6 +127,8 @@ function ride(b: Bot): Pad | null {
     if (Math.abs(p.y - top) < 3 && p.x > st.x - 12 && p.x < st.x + TROLLEY.w + 12) {
       const there = way > 0 ? st.x > tr.rail.x1 - 6 : st.x + TROLLEY.w < tr.rail.x0 + 6;
       const mid = st.x + TROLLEY.w / 2;
+      const pours = (b.e.w5 as { rude?: RudePlay | null }).rude?.view.w.pourers ?? [];
+      if (RUDE_SKILL.low && pours.some((q) => q.rail && Math.abs(q.y - tr.y) < 1 && (q.x0 - p.x) * way < 110 && (q.x0 - p.x) * way > -50)) return { down: true };
       return there ? go : Math.abs(mid - p.x) > 26 ? (mid > p.x ? { right: true } : { left: true }) : {};
     }
     if (Math.abs(p.y - tr.y) > 3) continue;
@@ -224,7 +227,7 @@ export function rudeBotStep(bot: unknown): Pad | null {
   }
   // a pour ahead: short of its reach until he rests; in it, never still
   if (RUDE_SKILL.pour) for (const [i, q] of (w.pourers ?? []).entries()) {
-    if (!on(q.y)) continue;
+    if (!on(q.y) || q.rail) continue;
     const near = way > 0 ? q.x0 : q.x1, far = way > 0 ? q.x1 : q.x0;
     const d = dist(near) - POUR.half - POUR.body - HALF;
     const s = v.pourers[i];

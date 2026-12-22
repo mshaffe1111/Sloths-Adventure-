@@ -74,6 +74,8 @@ export interface W5Host {
   rescue?(): void;
   /** a cake was eaten (World 5's cake record) */
   ate?(): void;
+  /** hot tea has caught him: one heart, and the usual safe moment (ENG-W5G) */
+  hurt?(): void;
 }
 
 /** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */

@@ -18,7 +18,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { cloth: '5-50', butlers: '5-51', flower: '5-51', tugs: '5-52', camp: '5-53', tree: '5-54' };
+const TOYS = { cloth: '5-50', butlers: '5-51', flower: '5-51', tugs: '5-52', camp: '5-53', tree: '5-54', tea: '5-65' };
 const toyId = TOYS[toyName];
 
 const up = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.ok, () => false);
@@ -54,6 +54,25 @@ const SCENES = {
     await until(h, () => window.__engine().w5.rude.view.pourers[0].phase === 'tip'); await h.step(300); await h.shot('7-butler-tips', st);
     await until(h, () => window.__engine().w5.rude.view.pourers[0].phase === 'pour'); await h.step(350); await h.shot('8-butler-pours-a-beat-late', st);
     await h.page.keyboard.up('ArrowRight'); await h.page.keyboard.up('ArrowDown');
+  },
+  /** hot tea: seen as he tips, a heart as it falls; and the butler over the rail: read from the bank, ducked under, and caught standing */
+  async tea(h) {
+    const st = () => V(h);
+    await h.stand(1000, 900, 300);
+    await until(h, () => window.__engine().w5.rude.view.pourers[0].phase === 'tip', 12000); await h.step(350); await h.shot('1-hot-he-tips-and-it-steams', st);
+    await until(h, () => window.__engine().w5.rude.view.pourers[0].phase === 'pour', 12000); await h.step(260); await h.shot('2-hot-a-heart', st);
+    await h.stand(2440, 900, 1200);
+    await until(h, () => window.__engine().w5.rude.view.pourers[1].phase === 'tip', 12000); await h.step(350); await h.shot('3-read-from-the-bank', st);
+    await until(h, () => window.__engine().w5.rude.view.pourers[1].phase === 'pour', 12000); await h.step(700); await h.shot('4-he-pours-over-the-gap', st);
+    for (const low of [true, false]) {
+      await h.stand(2440, 900, 700); await until(h, () => window.__engine().w5.trolleyView[0].st.x === 2490, 9000);
+      await until(h, () => window.__engine().w5.rude.view.pourers[1].phase === 'tip', 12000);
+      await h.put(2535, 843);
+      await until(h, () => window.__engine().player.x > 2880, 15000);
+      if (low) await h.page.keyboard.down('ArrowDown');
+      await until(h, () => window.__engine().player.x > 2952, 15000); await h.shot(low ? '5-ducked-under-it' : '6-standing-he-is-caught', st);
+      if (low) { await until(h, () => window.__engine().player.x > 3020, 15000); await h.page.keyboard.up('ArrowDown'); }
+    }
   },
   async butlers(h) {
     const st = () => V(h);

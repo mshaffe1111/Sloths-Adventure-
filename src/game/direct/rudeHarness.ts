@@ -9,6 +9,7 @@
  *   5-52 `?fixture=tugs`     a drawer as the step to a high ledge; a cloth whipped off its table, the step to a higher one; a ribbon she won't pull;
  *                            the trolley on its silk rail, ridden over a gap
  *   5-53 `?fixture=camp`     the pot with his name, four sleepers in a ring and the empty chair with the note under the bell, up a tall bank
+ *   5-65 `?fixture=tea`      hot tea on the road, then a butler over a trolley's rail: duck on the tray
  *   5-54 `?fixture=tree`     the tree with three ways up: two storeys, each climbed by a net, a vine or boughs, all three back to the one trunk
  *
  * (5-50 and 5-51 have 250 px of earth under the road: with more, a sideways phone sets the road so high that the HUD's plank covers the butler.)
@@ -58,6 +59,38 @@ export function butlerToyLayout(_s: Setting): DirectLayout {
         flags: [{ x: 2420, floor: y }], cloths: [{ ...T.cloth, floor: y, id: 'flower' }], butlers2: [{ kind: 'pour', ...T.range, floor: y, perch: T.perch, stands: 'left' }], thirsty: [{ x: T.flower, floor: y }],
       },
       { name: 'D the last butler bows', x0: T.ledge, x1: T.width, floors: [floor(T.ledge, T.width, T.high)], flags: [{ x: 3700, floor: T.high }], butlers2: [{ kind: 'cup', x: T.last, floor: T.high, bow: true }] },
+    ],
+  };
+}
+
+/** A BUTLER OVER THE RAIL (tests and stills; on the butlers' toy id): a 720 px gap that only the trolley crosses, he pours halfway; `at` s into his beat at the start */
+export const RAIL_TEA = { y: 900, gap: { x0: 1300, x1: 2020 }, butler: 1660, perch: 715, width: 3000, exit: 2700 } as const;
+export function railTeaLayout(_s: Setting, at = 0, hot = true): DirectLayout {
+  const T = RAIL_TEA, y = T.y;
+  return {
+    width: T.width, height: 1150, waterY: 960, spawn: { x: 160, floor: y }, exit: { x: T.exit, floor: y },
+    beats: [{
+      name: 'A the butler over the rail', x0: 0, x1: T.width, floors: [floor(0, T.gap.x0, y), floor(T.gap.x1, T.width, y)],
+      trolleys: [{ x0: T.gap.x0 - 110, x1: T.gap.x1 + 110, floor: y, rail: 'only' }], softWater: [{ ...T.gap, back: { x: T.gap.x0 - 80, floor: y } }],
+      butlers2: [{ kind: 'railpour', x: T.butler, floor: y, perch: T.perch, start: at, ...(hot ? { hot: true as const } : {}) }],
+    }],
+  };
+}
+
+export const TEA_TOY = '5-65';
+/** HOT TEA on the road, then a butler over a rail with the same hot tea */
+export const TEA_ROW = { y: 900, width: 4400, range: { x0: 800, x1: 1250 }, perch: 715, flag: 2060, gap: { x0: 2600, x1: 3320 }, butler: 2960, exit: 4100 } as const;
+export function teaToyLayout(_s: Setting): DirectLayout {
+  const T = TEA_ROW, y = T.y;
+  return {
+    width: T.width, height: 1150, waterY: 960, spawn: { x: 160, floor: y }, exit: { x: T.exit, floor: y },
+    beats: [
+      { name: 'A hot tea on the road', x0: 0, x1: 1900, floors: [floor(0, T.gap.x0, y)], butlers2: [{ kind: 'pour', ...T.range, floor: y, perch: T.perch, hot: true }] },
+      {
+        name: 'B duck on the tray', x0: 1900, x1: T.width, floors: [floor(T.gap.x1, T.width, y)], flags: [{ x: T.flag, floor: y }],
+        trolleys: [{ x0: T.gap.x0 - 110, x1: T.gap.x1 + 110, floor: y, rail: 'only' }], softWater: [{ ...T.gap, back: { x: T.gap.x0 - 80, floor: y } }],
+        butlers2: [{ kind: 'railpour', x: T.butler, floor: y, perch: T.perch, hot: true }],
+      },
     ],
   };
 }
@@ -140,5 +173,5 @@ export function treeToyLayout(_s: Setting): DirectLayout {
 /** every toy of this file, for the fixtures, the tests and the toy bar */
 export const RUDE_TOYS = {
   cloth: { id: CLOTH_TOY, layout: clothToyLayout }, butlers: { id: BUTLER_TOY, layout: butlerToyLayout }, tugs: { id: TUG_TOY, layout: tugToyLayout },
-  camp: { id: CAMP_TOY, layout: campToyLayout }, tree: { id: TREE_TOY, layout: treeToyLayout, travel: 'up' as const },
+  tea: { id: TEA_TOY, layout: teaToyLayout }, camp: { id: CAMP_TOY, layout: campToyLayout }, tree: { id: TREE_TOY, layout: treeToyLayout, travel: 'up' as const },
 } as const;

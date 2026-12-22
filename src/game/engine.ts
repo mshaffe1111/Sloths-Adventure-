@@ -836,6 +836,8 @@ export class GameEngine {
   private airRide = 0;
   /** the eased subject the camera aims at: a re-picked anchor or a snapped body eases in, never in one frame (cameraFollow.ts repick) */
   private camRepick = newRepick();
+  /** how far the view is up for a pouring butler (px, 0 or less; updateCamera, ENG-W5G) */
+  private camRudeY = 0;
   /** the view was lifted for a bounce (updateCamera's `lift`): its way back down is held to CAM_RISE_STEP a frame too */
   private camLifted = false;
   /** a piece's focus this step (PieceHost.focus: a threat coming at him kept in view; cleared before the pieces step, so it holds only
@@ -7987,6 +7989,13 @@ export class GameEngine {
     this.camLandY += (landY - this.camLandY) * lk;
     this.camera.targetX += this.camLandX;
     this.camera.targetY += this.camLandY;
+    // (a pouring butler on the screen or about to be: up just enough that he and his pot stand clear of the progress plank, for his count must be read; eased in
+    //  and out, and never so far that Pokey's feet leave the bottom tenth. ENG-W5G)
+    const top = this.w5?.rude?.camTop({ x0: this.camera.x - 40, x1: this.camera.x + vw + 160 }) ?? null;
+    const lift5 = top === null ? 0 : Math.max(Math.min(0, top - (this.viewCssH > this.viewCssW ? HUD_BAND.port : HUD_BAND.land) / this.zoom - this.camera.targetY), Math.min(0, p.y - vh * 0.9 - this.camera.targetY));
+    this.camRudeY += (lift5 - this.camRudeY) * Math.min(1, dt * 3.5);
+    if (Math.abs(this.camRudeY) < 0.05 && lift5 === 0) this.camRudeY = 0;
+    this.camera.targetY += this.camRudeY;
     // (on a widened swing the view leads him by what its easing trails a moving aim (RUN.follow, below): upright the eased view trailed
     // his forward sweep by ~60 px, and the far end of the perch SWING_SEEN promises fell out of it. It grows with the ease: no snap)
     if (sv && this.swingWide > 1) this.camera.targetX += (p.vx / RUN.follow) * Math.min(1, (this.swingWide - 1) / (SWING_CAM.out - 1));
@@ -11697,6 +11706,7 @@ export class GameEngine {
       },
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
       moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); }, // ENG-W5G
+      hurt: () => this.damagePlayer(1), // ENG-W5G: hot tea
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
       rescue: () => {
         p.crittersRescued++;
