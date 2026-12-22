@@ -166,7 +166,7 @@ export interface PourInput {
   easy: boolean;
 }
 /** the ends of his bough (x): his walk, where he stands on it, and a little past */
-export const boughSpan = (b: Pourer): { x0: number; x1: number } => ({ x0: b.x0 - POUR.bough - (b.side < 0 ? POUR.spoutOut : 0), x1: b.x1 + POUR.bough + (b.side > 0 ? POUR.spoutOut : 0) });
+export const boughSpan = (b: Pourer): { x0: number; x1: number } => ({ x0: b.x0 - POUR.bough - (b.side < 0 ? POUR.spoutOut + 18 : 0), x1: b.x1 + POUR.bough + (b.side > 0 ? POUR.spoutOut + 18 : 0) });
 export const pourSecs = (phase: PourPhase, easy: boolean): number => POUR[phase][easy ? 1 : 0];
 /** he is up on something in front of the butler (a cloth's top), not on the road */
 export const upInFront = (b: Pourer, feet: number): boolean => feet < b.y - CLOTH.up + 6 && feet > b.perch;

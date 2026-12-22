@@ -55,7 +55,9 @@ function hopping(b: Bot): Pad | null {
   // (short of its height at the top of the first jump: the second)
   const press = !h.second && h.air && p.vy > -90 && p.y > h.y - 24;
   if (press) h.second = true;
-  return { ...(tx > p.x + 6 ? { right: true } : tx < p.x - 6 ? { left: true } : {}), ...(p.vy < 0 || press ? { jump: true } : {}), ...(press ? { press: true } : {}) };
+  // (over it, still flying on: his thumb the other way to come down on it, or on where he will be past it)
+  const ahead = p.x + p.vx * 0.18, turn: Pad | null = ahead > h.x1 && p.vx > 60 ? { left: true } : ahead < h.x0 && p.vx < -60 ? { right: true } : null;
+  return { ...(turn ?? (tx > p.x + 6 ? { right: true } : tx < p.x - 6 ? { left: true } : {})), ...(p.vy < 0 || press ? { jump: true } : {}), ...(press ? { press: true } : {}) };
 }
 
 /** the steps of thin floors from his to the deck, lowest first (each a hop from the last), or null */
@@ -82,9 +84,14 @@ function waysUp(b: Bot): Pad | null {
   const nets = b.e.nets ?? [], vines = (b.sim.vines ?? []).filter((v) => v.vineType === 'tree_climb');
   const foot = (y: number) => Math.abs(y - p.y) < 40;
   const c = chosen.get(b);
-  const base = c && plats.find((q) => Math.abs(q.y - c.y) < 1) && p.y < c.y - 4 && p.y > c.y - 330 && here.height < 60 && here.width < 300 ? c : null;
+  let base = c && plats.find((q) => Math.abs(q.y - c.y) < 1) && p.y < c.y - 4 && p.y > c.y - 330 && here.height < 60 && here.width < 150 ? c : null;
+  // (on a bough he did not mean to be on, fallen to it from the storey over: up again by the boughs, from the wide floor under it)
+  if (!base && here.width < 150 && here.height < 60) {
+    const under = plats.filter((q) => q.type === 'solid' && !q.broken && q.width > 180 && q.y > p.y + 10).sort((a, d) => a.y - d.y)[0];
+    if (under) chosen.set(b, (base = { y: under.y, way: 2 }));
+  }
   const from = base ? plats.filter((q) => Math.abs(q.y - base.y) < 1).sort((a, d) => d.width - a.width)[0] : here;
-  for (const deck of plats.filter((q) => q.type === 'solid' && !q.broken && from.y - q.y > 200 && from.y - q.y < 520 && q.width > 300).sort((a, d) => d.y - a.y)) {
+  for (const deck of plats.filter((q) => q.type === 'solid' && !q.broken && from.y - q.y > 200 && from.y - q.y < 520 && q.width > 180).sort((a, d) => d.y - a.y)) {
     const net = nets.find((n) => !n.off && (base || foot(n.bottom)) && n.top <= deck.y && (Math.abs(n.x1 - deck.x) < 30 || Math.abs(n.x0 - deck.x - deck.width) < 30));
     const vine = vines.find((v) => (base || foot(v.bottomY)) && v.topY <= deck.y && v.x > deck.x && v.x < deck.x + deck.width);
     const steps = boughsUp(plats, from, deck);
@@ -99,7 +106,8 @@ function waysUp(b: Bot): Pad | null {
     if (!next) return null;
     const edge = Math.max(next.x + 20, Math.min(next.x + next.width - 20, p.x));
     const gap = Math.abs(edge - p.x);
-    if (gap > 95) {
+    // (from the wide floor he walks right up to it first: a hop's Up beside the trunk's vine would take the vine)
+    if (gap > (here.width > 180 ? 45 : 95)) {
       const lim = edge > p.x ? here.x + here.width - 8 : here.x + 8;
       if (Math.abs(lim - p.x) > 10 && Math.sign(lim - p.x) === Math.sign(edge - p.x)) return edge > p.x ? { right: true } : { left: true };
     }

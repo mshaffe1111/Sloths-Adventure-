@@ -17,7 +17,7 @@ import {
   rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
   type CampState, type ClothState, type CupperState, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
 } from './w5Rude.ts';
-import { BOUGH, boughPic, drawChina, drawCloth, drawRude, drawTag, tablePic, warmRude } from './w5RudeLook.ts';
+import { BOUGH, boughPic, drawChina, drawCloth, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
 
 /** what W5Play hands on each frame; `miss`: a room (5-9) takes a set-back itself (ROOM-RESTART rule 5) */
 export type RudeHost = W5Host & { miss?: (why: string) => boolean };
@@ -316,6 +316,14 @@ export class RudePlay {
     this.place();
   }
 
+  /** what Dot's bubble leaves clear: a pouring butler's whole beat, his bough down to the road (he and his spout are the count to be read; the lead, 12-22) */
+  keepOuts(view: { x0: number; x1: number }, out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    for (const b of this.w.pourers ?? []) {
+      const q = boughSpan(b);
+      if (q.x1 > view.x0 && q.x0 < view.x1) out.push({ x0: q.x0, y0: b.perch - 112, x1: q.x1, y1: b.y + 6 });
+    }
+  }
+
   // ───────────────────────────── drawing ─────────────────────────────
 
   /** where Dot is on an errand (null: by him, the guide's own), and how she looks */
@@ -457,7 +465,7 @@ export class RudePlay {
       }
       if (!vis(s.x)) return;
       const n = s.phase === 'rest' ? 'butlerRest' : s.phase === 'lift' ? 'butlerLift' : s.phase === 'tip' ? 'butlerTip' : 'butlerPour';
-      drawRude(ctx, n, s.x + b.side * POUR.spoutOut, b.perch, { t, flip: b.side < 0 });
+      drawRude(ctx, n, s.x + b.side * (POUR.spoutOut + TEA.bend), b.perch, { t, flip: b.side < 0 });
     });
     (w.cuppers ?? []).forEach((b, i) => {
       if (!vis(b.x)) return;
@@ -473,6 +481,7 @@ export class RudePlay {
     const vis = (x: number, pad = 160) => x > view.x0 - pad && x < view.x1 + pad;
     (w.cloths ?? []).forEach((c, i) => {
       if (this.cloths[i].off || c.x1 < view.x0 - 40 || c.x0 > view.x1 + 40) return;
+      if (this.under === i && p && inSpan(c, p.x)) drawTailTip(ctx, p.x, c.y, p.facing, this.moving, t);
       const pic = this.pic(i, true);
       if (pic) drawCloth(ctx, pic, c.x0, c.y, c.x1 - c.x0, this.under === i && p && p.x > c.x0 - HALF && p.x < c.x1 + HALF ? p.x : null, t);
     });
@@ -487,7 +496,7 @@ export class RudePlay {
       const c = this.w.cloths?.find((q, k) => Math.abs(q.y - b.y) < 1 && s.x > q.x0 && s.x < q.x1 && !(this.under === k && p && Math.abs(p.x - s.x) < 40));
       const foot = c ? c.y - CLOTH.up : b.y, top = b.perch - POUR.spoutUp;
       const u = Math.min(1, s.t / 0.16);
-      drawRude(ctx, 'teaStream', s.x, top + (foot - top) * u, { h: (foot - top) * u, t });
+      drawRude(ctx, 'teaStream', s.x, top + (foot - top) * u, { h: (foot - top) * u, t, flip: b.side < 0 });
       if (u >= 1) drawRude(ctx, 'teaSplash', s.x, foot, { t });
     });
     const d = this.dotAt(t);

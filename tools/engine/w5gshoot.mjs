@@ -102,6 +102,8 @@ const SCENES = {
     await until(h, () => window.__engine().w5.rude.view.tugs[1].phase === 'out'); await h.shot('7-the-bare-table', st);
     await h.put(2330, 813, 700); await h.shot('8-him-on-the-bare-table', st);
     await h.stand(3400, 690, 0); await until(h, () => window.__engine().w5.rude.view.tugs[2].phase === 'shake'); await h.step(300); await h.shot('9-dot-shakes-her-head', st);
+    await h.stand(3992, 690, 300); await until(h, () => { const s = window.__engine().w5.trolleyView[0].st; return s.x === 4040 && s.phase !== 'roll'; }, 40000); await h.step(500); await h.shot('10-the-trolley-comes-in', st);
+    await h.put(4086, 633); await until(h, () => window.__engine().player.x > 4320, 15000); await h.shot('11-driven-over-the-gap', st);
   },
   async camp(h) {
     const st = () => V(h);
@@ -115,13 +117,13 @@ const SCENES = {
   },
   async tree(h) {
     const st = () => h.read(() => { const p = window.__engine().player; return { net: p.netId, c: p.climbing, cam: [Math.round(window.__engine().camera.x), Math.round(window.__engine().camera.y)], zoom: window.__engine().zoom }; });
-    await h.stand(1300, 1500, 1500); await h.shot('1-the-foot-three-ways', st);
-    await h.stand(1100, 1500, 300); await h.key('ArrowUp', 1500); await h.shot('2-up-the-net', st);
-    await h.stand(1440, 1500, 300); await h.key('ArrowUp', 1500); await h.shot('3-up-the-vine', st);
-    await h.stand(2150, 1315, 1500); await h.shot('4-on-the-boughs', st);
-    await h.stand(1500, 1150, 1500); await h.shot('5-storey-one-the-trunk', st);
-    await h.stand(1330, 1150, 300); await h.key('ArrowUp', 1500); await h.shot('6-storey-two-the-net', st);
-    await h.stand(1600, 800, 1500); await h.shot('7-the-top', st);
+    await h.stand(1210, 1500, 1500); await h.shot('1-the-foot-three-ways', st);
+    await h.stand(1125, 1500, 300); await h.key('ArrowUp', 1500); await h.shot('2-up-the-net', st);
+    await h.stand(1345, 1500, 300); await h.key('ArrowUp', 1500); await h.shot('3-up-the-vine', st);
+    await h.stand(1575, 1315, 1500); await h.shot('4-on-the-boughs', st);
+    await h.stand(1250, 1150, 1500); await h.shot('5-storey-one-the-trunk', st);
+    await h.stand(1245, 1150, 300); await h.key('ArrowUp', 1500); await h.shot('6-storey-two-the-net', st);
+    await h.stand(1340, 800, 1500); await h.shot('7-the-top', st);
   },
 };
 

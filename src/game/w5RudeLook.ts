@@ -106,6 +106,8 @@ const cupInHand = (out: number) => (ctx: CanvasRenderingContext2D, o: RudeDraw):
   return ok;
 };
 
+/** the tea: how far toward him it leaves the spout (px), over how much of its fall it straightens, and its width at the spout and at the floor */
+export const TEA = { bend: 18, over: 80, w0: 15, w1: 7 } as const;
 /** STAND-INS: each from art already in the game, named; the bottom middle at (0, 0), facing left */
 const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) => boolean> = {
   clothHeap: (c) => drawW5Box(c, 'silkLump', -36, -24, 72, 26),
@@ -118,23 +120,24 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
   butlerTuck: cupInHand(0),
   butlerBow1: (c, o) => drawButlerPose(c, 0, 0, -1, 'hurt', o.t ?? 0, 0.6),
   butlerBow2: (c, o) => drawButlerPose(c, 0, 0, -1, 'hurt', o.t ?? 0, 1.4),
-  // (World 4's painted narrow fall in tea's amber, running: the strip tiled down the fall `h`, sliding)
+  // (World 4's painted narrow fall in tea's amber, running: out of the spout in a curve (from TEA.bend toward the butler, on the right unless flipped), thinner
+  //  as it falls, a wisp of steam off it. In short slices, only while he pours)
   teaStream: (c, o) => {
     const pic = teaPic('fall'), h = o.h ?? 64;
     if (!pic) return false;
-    const w = 20, tile = (w * pic.height) / pic.width, v = ((o.t ?? 0) * 420) % tile;
-    c.save();
-    c.beginPath();
-    c.rect(-w / 2, -h, w, h);
-    c.clip();
-    for (let y = -h + v - tile; y < 0; y += tile) c.drawImage(pic, -w / 2, y, w, tile + 0.5);
-    c.restore();
+    const tile = 116, run = ((o.t ?? 0) * 420) % tile, step = 9;
+    for (let d = 0; d < h; d += step) {
+      const k = Math.min(step, h - d), bend = Math.max(0, 1 - d / TEA.over), w = TEA.w0 + (TEA.w1 - TEA.w0) * Math.sqrt(Math.min(1, d / 190));
+      const v = (((d - run) % tile) + tile) % tile;
+      c.drawImage(pic, 0, (v / tile) * (pic.height - (step * pic.height) / tile), pic.width, (k * pic.height) / tile, TEA.bend * bend * bend - w / 2, -h + d, w, k + 0.6);
+    }
+    steamPuff(c, 6, -h * 0.55, 0.4, o.t ?? 0, 0.6, 0);
     return true;
   },
   teaSplash: (c, o) => {
     const pic = teaPic('splash');
-    if (pic) c.drawImage(pic, -30, -30 - 3 * Math.abs(Math.sin((o.t ?? 0) * 16)), 60, 34);
-    steamPuff(c, 0, -10, 0.5, o.t ?? 0, 0.6, 0);
+    if (pic) c.drawImage(pic, 0, 0, pic.width, pic.height * 0.8, -19, -16 - 2 * Math.abs(Math.sin((o.t ?? 0) * 16)), 38, 17);
+    steamPuff(c, 0, -10, 0.45, o.t ?? 0, 0.5, 0);
     return !!pic;
   },
   chest: (c) => part(c, crate(), DRESS_FRAMES.w10Crate, TUG.chestW, TUG.chestH),
@@ -334,7 +337,7 @@ export function drawRail(ctx: CanvasRenderingContext2D, tr: Trolley, st: Trolley
   }
 }
 /** the bump's half width (px) and how far the hem lifts over him */
-export const BUMP = { half: 46, lift: 9, strip: 3 } as const;
+export const BUMP = { half: 52, lift: 12, up: 9, strip: 3 } as const;
 /**
  * the cloth's front from its picture, its left at x0 on the floor y. `bump`: he is under it at that x: the drape swells over him and its hem lifts,
  * so his paws show; drawn in strips only there. One picture otherwise
@@ -350,7 +353,7 @@ export function drawCloth(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement,
     if (q - p < 0.5) return;
     const sx = (p - x0) * RES, sw = Math.min(pic.width - sx, (q - p) * RES);
     // (swollen: its top a little up, its hem lifted)
-    ctx.drawImage(pic, sx, 0, sw, pic.height, p, top - 3 * k, q - p + 0.4, h - BUMP.lift * k);
+    ctx.drawImage(pic, sx, 0, sw, pic.height, p, top - BUMP.up * k, q - p + 0.4, h + (BUMP.up - BUMP.lift) * k);
   };
   slice(x0, a, 0);
   for (let p = a; p < b; p += BUMP.strip) {
@@ -365,6 +368,33 @@ export function drawCloth(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement,
   g.addColorStop(1, 'rgba(120, 92, 130, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(a, y - CLOTH.up, b - a, CLOTH.up - CLOTH.hem - BUMP.lift);
+}
+/** the tip of his tail behind the hem, wagging a little as he creeps: always out, so where he is and which way he goes is never lost (a small code-drawn touch,
+ *  in his own browns) */
+export function drawTailTip(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, moving: boolean, t: number): void {
+  ctx.save();
+  ctx.translate(x - facing * 40, y - 9);
+  ctx.scale(facing, 1);
+  ctx.rotate((moving ? 0.28 : 0.1) * Math.sin(t * (moving ? 9 : 2.5)));
+  ctx.beginPath();
+  ctx.moveTo(8, 5);
+  ctx.quadraticCurveTo(-10, 9, -22, -2);
+  ctx.quadraticCurveTo(-27, -9, -21, -13);
+  ctx.quadraticCurveTo(-8, -10, 8, -7);
+  ctx.closePath();
+  ctx.fillStyle = '#a8622c';
+  ctx.strokeStyle = '#4a2814';
+  ctx.lineWidth = 2;
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-15, -4);
+  ctx.quadraticCurveTo(-23, -5, -21, -12);
+  ctx.quadraticCurveTo(-16, -11, -12, -9);
+  ctx.closePath();
+  ctx.fillStyle = '#7a431d';
+  ctx.fill();
+  ctx.restore();
 }
 /** the china on the cloth: cups along the top, the ones over him hopping as he goes under */
 export function drawChina(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, bump: number | null, moving: boolean, t: number): void {

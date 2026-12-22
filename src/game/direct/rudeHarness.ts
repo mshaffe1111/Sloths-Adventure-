@@ -105,25 +105,27 @@ export function campToyLayout(_s: Setting): DirectLayout {
 }
 
 export const TREE_TOY = '5-54';
-/** two storeys, `rise` apart. On each: a net at the trunk's left, a vine up the trunk, boughs at its right; each ends on that storey's deck, which is the trunk's.
- *  The second storey's net hangs over the first deck (never boughs over a net: a hop there takes the net, a jump being Up too). Its config travels UP */
+/** two storeys, `rise` apart. On each: a net at the trunk's left, a vine up the trunk, boughs at its right; each ends on that storey's deck, which is the
+ *  trunk's. From the net's left side to the first bough's right end is 435 px: all three ways on one UPRIGHT phone's screen (about 440 px across). The first bough
+ *  stands under the deck; the way goes out round the deck's end and up. The second storey's net hangs over the first deck (never boughs over a net: a hop
+ *  there takes the net, a jump being Up too). Its config travels UP */
 export const TREE_ROW = {
-  width: 3000, height: 1900, ground: 1500, rise: 350, spawn: 160, exit: 1700,
-  decks: [{ x0: 1180, x1: 1840 }, { x0: 1420, x1: 1840 }], vines: [1440, 1580],
-  /** a net's box beside a deck's end, and how far its top stands over the deck */
-  net: { w: 160, over: 70 },
-  /** the boughs from a deck's right end outward, lowest first: how far out (its near and far end) and how far under the deck */
-  boughs: [{ a: 120, b: 260, under: 255 }, { a: 250, b: 390, under: 165 }, { a: 110, b: 240, under: 80 }],
+  width: 2900, height: 1900, ground: 1500, rise: 350, spawn: 160, exit: 1420,
+  /** the trunk's left side, and everything out from it */
+  at: 1180, decks: [{ x0: 0, x1: 330 }, { x0: 120, x1: 330 }], vines: [165, 205],
+  net: { w: 110, over: 70 },
+  /** the boughs, lowest first: from the trunk's left side, and how far under the deck */
+  boughs: [{ x0: 235, x1: 325, under: 255 }, { x0: 345, x1: 445, under: 165 }, { x0: 450, x1: 550, under: 80 }],
 } as const;
 export function treeToyLayout(_s: Setting): DirectLayout {
   const T = TREE_ROW;
   const storey = (i: 0 | 1) => {
     const foot = T.ground - i * T.rise, deck = foot - T.rise, d = T.decks[i];
     return {
-      deck: { ...floor(d.x0, d.x1, deck), thin: 34 },
-      boughs: T.boughs.map((q) => ({ ...floor(d.x1 + q.a, d.x1 + q.b, deck + q.under), thin: 30 })),
-      net: { x0: d.x0 - T.net.w, x1: d.x0, top: deck - T.net.over, bottom: foot },
-      vine: { x: T.vines[i], top: deck - 40, bottom: foot - 10 },
+      deck: { ...floor(T.at + d.x0, T.at + d.x1, deck), thin: 34 },
+      boughs: T.boughs.map((q) => ({ ...floor(T.at + q.x0, T.at + q.x1, deck + q.under), thin: 30 })),
+      net: { x0: T.at + d.x0 - T.net.w, x1: T.at + d.x0, top: deck - T.net.over, bottom: foot },
+      vine: { x: T.at + T.vines[i], top: deck - 40, bottom: foot - 10 },
     };
   };
   const [one, two] = [storey(0), storey(1)];
@@ -131,7 +133,7 @@ export function treeToyLayout(_s: Setting): DirectLayout {
     width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.ground }, exit: { x: T.exit, floor: T.ground - 2 * T.rise },
     beats: [
       { name: 'A the foot of the tree', x0: 0, x1: T.width, floors: [floor(0, T.width, T.ground), one.deck, ...one.boughs], nets: [one.net], climbs: [one.vine] },
-      { name: 'B storey two', x0: 1000, x1: 2300, floors: [two.deck, ...two.boughs], nets: [two.net], climbs: [two.vine], flags: [{ x: 1700, floor: T.ground - T.rise }] },
+      { name: 'B storey two', x0: 1000, x1: 2000, floors: [two.deck, ...two.boughs], nets: [two.net], climbs: [two.vine], flags: [{ x: T.at + 290, floor: T.ground - T.rise }] },
     ],
   };
 }
