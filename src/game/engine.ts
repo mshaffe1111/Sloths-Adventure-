@@ -561,6 +561,8 @@ const TEACH_LINE = { teach: true } as const;
  *  breath (ENG-DQ, engine.linesHold); a new tap ends it sooner */
 export const EXIT_LINES_MAX_S = 10;
 const LOCK_LINE = { lock: true } as const;
+/** what he holds, as the input says it (giveBackThumb) */
+const HELD = ['left', 'right', 'up', 'down', 'jumpHeld'] as const;
 const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
@@ -2229,6 +2231,24 @@ export class GameEngine {
    * Main Physics & Simulation Tick (30 FPS)
    */
   private update(dt: number) {
+    this.updateGame(dt);
+    this.giveBackThumb();
+  }
+
+  /**
+   * HIS THUMB, TAKEN FOR A MOMENT (a sniff, a soft seat, a trap chair, a cloth: kitControls, w5Controls): what a scripted beat clears of what
+   * he HOLDS is cleared for that frame alone and given back at its end. A finger that has not moved sends nothing again, so cleared for good
+   * he stood till the child lifted and pressed once more (DIRECT-53, 5-3; heldThumb.test.ts). Between frames the input always says what is
+   * really held, so a lift or a turn during the beat counts as it comes. A press (a jump, a tap) is used up as before
+   */
+  private thumbTaken: Array<(typeof HELD)[number]> = [];
+  private giveBackThumb() {
+    if (!this.thumbTaken.length) return;
+    for (const k of this.thumbTaken) this.input.state[k] = true;
+    this.thumbTaken.length = 0;
+  }
+
+  private updateGame(dt: number) {
     // (the help offer is up: nothing moves until it is answered)
     if (this.helpAsking) return;
     if (this.helpLine && !this.helpLine.shown && takeHelpOnScreen() === this.helpLine.text) {
@@ -2389,8 +2409,12 @@ export class GameEngine {
     if (this.arriving) this.stepArrive();
     if (!this.arriving) this.lessonTick();
     // the puzzle kit reads the intents again (puzzlePlay.ts control): a tap by a piece uses it, and carrying, the jump and kick throw
-    if (this.kit) this.kitControls();
-    if (this.w5) this.w5Controls();
+    if (this.kit || this.w5) {
+      const s = this.input.state, held = HELD.filter((k) => s[k]);
+      if (this.kit) this.kitControls();
+      if (this.w5) this.w5Controls();
+      for (const k of held) if (!s[k]) this.thumbTaken.push(k); // (given back as the frame ends: giveBackThumb)
+    }
     // a vine field's pods, its torn clusters' fall and its gates (fieldPlay.ts)
     if (this.field) {
       if (this.knocked > 0) this.knocked = this.player.grounded ? 0 : this.knocked - dt;
