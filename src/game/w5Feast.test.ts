@@ -4,7 +4,7 @@
  * Planted: every fault the maker names, one bad row each: it throws.
  */
 import './headlessDom.ts';
-import { dripsFrom } from './w5FeastLook.ts';
+import { dripsFrom, drawFeastFar, drawFeastGround } from './w5FeastLook.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { layDirect, type Beat, type DirectLayout } from './direct/lay.ts';
@@ -250,4 +250,19 @@ test('the icing is one coat over a join: its drips run on from a cake to the slo
   assert.equal(dripsFrom(g, 1300, 700, false), 1300, 'a cake by a cake keeps its own');
   assert.equal(dripsFrom({ ...g, cloths: [cake(100, 430, 300, false)] }, 430, 300, true), 430, 'off a cloth the slope begins its own');
   assert.equal(dripsFrom({ ...g, cloths: [cake(100, 430, 260)] }, 430, 300, true), 430, 'a step: two coats');
+});
+
+test("the ground and the far things are drawn enlarged with 'low' smoothing, and the canvas gets its own back (5-3's frame, 12-22)", () => {
+  const f = { row: { cloths: [{ x0: 0, x1: 900, y: 300, bottom: 900, cake: true }], icing: [{ pts: [{ x: 900, y: 300 }, { x: 1300, y: 500 }] }], far: [{ kind: 'cup', x: 500, y: 300, h: 460 }] }, holes: [] };
+  for (const draw of [drawFeastFar, drawFeastGround]) {
+    const set: string[] = [], during: string[] = [];
+    let q = 'high';
+    const ctx = new Proxy({}, {
+      get: (_t, k) => (k === 'imageSmoothingQuality' ? q : k === 'globalAlpha' ? 1 : () => { during.push(q); }),
+      set: (_t, k, v) => { if (k === 'imageSmoothingQuality') set.push((q = v)); return true; },
+    }) as unknown as CanvasRenderingContext2D;
+    draw(ctx, f as unknown as Parameters<typeof draw>[1], { x0: 0, x1: 1300, y0: 0, y1: 900 });
+    assert.deepEqual(set, ['low', 'high'], draw.name);
+    assert.ok(during.every((v) => v === 'low'), draw.name);
+  }
 });

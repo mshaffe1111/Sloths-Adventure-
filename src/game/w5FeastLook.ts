@@ -25,6 +25,18 @@ const pathOf = (r: { pts: ReadonlyArray<{ x: number; y: number }> }): MossPath =
 
 export function warmFeast(): void { feastArtReady(); warmDot(); }
 
+/**
+ * The far things and the ground are small pictures drawn LARGER (a far cup 7 times over): smoothed 'low' (PERFORMANCE-RULES §8). The game's
+ * canvas smooths 'high', and enlarging that way was a fifth of 5-3's whole frame; the two differ by 16 levels of 255 at the most, in single
+ * pixels, 0.5 on average (16 views, both ways up; ENG-W5D, 12-22)
+ */
+function enlarging(ctx: CanvasRenderingContext2D, draw: () => void): void {
+  const was = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = 'low';
+  draw();
+  ctx.imageSmoothingQuality = was;
+}
+
 /** a face tiled over a box, from its own corner, cut to the view */
 function face(ctx: CanvasRenderingContext2D, n: 'clothFace' | 'icingBody', ox: number, oy: number, x0: number, x1: number, y0: number, y1: number) {
   const [w, h] = FEAST_FRAMES[n];
@@ -53,7 +65,8 @@ export function farShown(row: FeastPlay['row'], v: FeastView): Array<{ t: FeastP
 }
 
 /** THE FAR TABLE: behind the whole stage, slow (FAR.par), solid and sunk toward the sky's colour (the picture's own: w5FeastArt.ts), so nobody jumps at it */
-export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
+export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void { enlarging(ctx, () => layFar(ctx, f, v)); }
+function layFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   for (const { t, n, x, y0, w } of farShown(f.row, v)) {
     // (over a wide real drop its foot melts into the haze: the misted picture under, the whole one fading off it)
     const u = footGone(x, w, f.holes), m = u > 0 ? mistedPic(n) : null;
@@ -77,7 +90,8 @@ export function dripsFrom(g: Ground, x0: number, y: number, slope: boolean): num
   return r ? dripsFrom(g, r.pts[0].x, r.pts[0].y, true) : x0;
 }
 /** the ground the feast lays: tablecloth, cake, and the icing slopes (before every other piece) */
-export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
+export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void { enlarging(ctx, () => layGround(ctx, f, v)); }
+function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   for (const c of f.row.cloths) {
     // (a pixel on, under the slope that goes on from it: no background through the join)
     const on = c.cake && f.row.icing.some((r) => r.pts[0].x === c.x1 && r.pts[0].y === c.y) ? 1 : 0;

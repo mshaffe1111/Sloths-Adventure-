@@ -123,6 +123,8 @@ export interface PlayerState {
   drawDx?: number;
   /** no ground shadow under him this frame (World 5: on a trolley's seat, narrower than the shadow: w5Play.ts) */
   noShadow?: boolean;
+  /** the level top he stands on, when his shadow is to keep to it (World 5; polish.ts topRun, set by engine.ts as he is drawn) */
+  shadowRun?: { x0: number; x1: number };
   /** standing still at a ledge's end, stepping back from it or settled there, the drop this way (1 its right end, -1 its left; 0 not at
    * one): the step-back and teeter clips play while he faces it (heroClips.ts) */
   edgeSide?: -1 | 0 | 1;
