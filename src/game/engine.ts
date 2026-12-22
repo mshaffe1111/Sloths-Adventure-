@@ -11894,7 +11894,6 @@ export class GameEngine {
         else if (kind === 'tray') sound.playHitImpact();
         else if (kind === 'crack') sound.playPunch();
         else if (kind === 'free') sound.playCritterRescued();
-        else if (kind === 'roll') sound.playLog();
         else sound.playWhoosh();
       },
     });
