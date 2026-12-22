@@ -62,3 +62,20 @@ for (const setting of ['normal', 'easy'] as const) for (const bot of ['kid', 'ad
     assert.deepEqual(bad, []);
   });
 }
+
+test('a solid bank the way\'s line runs through is no bough: he does not take the road under it for his (DIRECT-58, 5-8 Easy)', () => {
+  for (const [deep, over] of [[46, true], [900, false]] as const) {
+    const T = toy(230, false);
+    T.platforms[2] = block(3, 950, Y - 230, 900, deep);
+    const r = new FirstTimerRun('1-1', 1, CAST_BOTS.adult.normal!, { route: T.route, cap: 25, rescueAfter: 1000 });
+    r.sim.bare(T.platforms, []);
+    r.sim.stand(T.at.x, T.at.y);
+    r.prog.relocate(r.sim.p);
+    let met = 0, said = 0;
+    const frame = r.sim.frame.bind(r.sim);
+    r.sim.frame = (pad) => { frame(pad); if (r.sim.p.grounded && Math.abs(r.sim.p.y - (Y - 230)) < 4) { met++; if ((r as unknown as { overRoad: boolean }).overRoad) said++; } };
+    r.play();
+    assert.ok(met > 10, `${deep} px deep: on it ${met} frames`);
+    assert.equal(said > 0, over, `${deep} px deep: over the road ${said} of ${met} frames`);
+  }
+});
