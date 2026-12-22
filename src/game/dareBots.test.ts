@@ -8,6 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { BASKET_TOY, BREATH_TOY, DARE_TOY, DARE_TOYS, STEAM_TOY } from './direct/dareHarness.ts';
+import type { DirectLayout } from './direct/lay.ts';
 import { withFixtureConfig, type RealPlay } from './realPlay.ts';
 import { RealReach } from './realReach.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -18,14 +19,14 @@ const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
 const { DARE_SKILL, dareOf } = await import('../../tools/inspect/dareBot.ts');
 type S = 'normal' | 'easy';
 
-function on<T>(id: string, f: () => T): T {
-  DIRECT_LEVELS[id] = { id, layouts: [{ normal: DARE_TOYS[id]('normal'), easy: DARE_TOYS[id]('easy') }] };
+function on<T>(id: string, f: () => T, lay: (s: S) => DirectLayout = DARE_TOYS[id]): T {
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   try { return withFixtureConfig(threadFixtureLevel(id), f); } finally { delete DIRECT_LEVELS[id]; }
 }
-function go(id: string, bot: string, s: S, seed: number, cap = 400) {
+function go(id: string, bot: string, s: S, seed: number, cap = 400, lay?: (s: S) => DirectLayout, each?: (q: RealPlay) => void) {
   setDifficulty(s);
   let sim: RealPlay | null = null;
-  const r = on(id, () => firstTimer(id, seed, CAST_BOTS[bot][s]!, { cap, dotSetting: true, onFrame: (q: RealPlay) => { sim = q; } }));
+  const r = on(id, () => firstTimer(id, seed, CAST_BOTS[bot][s]!, { cap, dotSetting: true, onFrame: (q: RealPlay) => { sim = q; each?.(q); } }), lay);
   return { pass: r.end === 'shrine' && r.rescues === 0, end: r.end, rescues: r.rescues, ...dareOf(sim!)!.count };
 }
 const tiers = Object.keys(CAST_BOTS).flatMap((b) => (Object.keys(CAST_BOTS[b]) as S[]).map((s) => [b, s] as const));
@@ -49,6 +50,45 @@ test('planted: with the steam skill off no kid gets up the ledge over the steady
   DARE_SKILL.ride = false;
   try { assert.equal(passes(), 0); } finally { DARE_SKILL.ride = true; }
 });
+/** a pot at the bottom of a wide, deep hollow shut by a wall: the way on is far over him, and only its steam goes there */
+const deepPot = (): DirectLayout => ({
+  width: 2400, height: 1700, spawn: { x: 160, floor: 1300 }, exit: { x: 2100, floor: 700 },
+  beats: [
+    { name: 'A the deep bark', x0: 0, x1: 1400, floors: [{ x0: 0, x1: 1400, y: 1300, style: 'moss_stone' }], steam: [{ x: 1260, floor: 1300, top: 480, breath: { rest: 6, offset: 7 } }] },
+    { name: 'B the ledge', x0: 1400, x1: 2400, floors: [{ x0: 1400, x1: 2400, y: 700, style: 'moss_stone' }] },
+  ],
+});
+test('in a wide hollow shut by a wall every tier makes for the pot and rides out, unhelped', () => {
+  for (const [b, s] of tiers) for (const seed of [1, 2]) {
+    const r = go(STEAM_TOY, b, s, seed, 200, deepPot);
+    assert.ok(r.pass, `${b} ${s} ${seed}: ${JSON.stringify(r)}`);
+  }
+});
+
+/** a pit with its pot 420 px under the banks, its rest long (DIRECT-55's last crossing) */
+const deepPit = (): DirectLayout => ({
+  width: 2600, height: 1700, spawn: { x: 160, floor: 900 }, exit: { x: 2300, floor: 900 },
+  beats: [
+    { name: 'A the bank', x0: 0, x1: 900, floors: [{ x0: 0, x1: 900, y: 900, style: 'moss_stone' }], flags: [{ x: 420, floor: 900 }] },
+    { name: 'B the pit', x0: 900, x1: 1380, floors: [{ x0: 995, x1: 1285, y: 1320, style: 'moss_stone' }], steam: [{ x: 1140, floor: 1320, top: 700, breath: { rest: 6 } }] },
+    { name: 'C home', x0: 1380, x1: 2600, floors: [{ x0: 1380, x1: 2600, y: 900, style: 'moss_stone' }] },
+  ],
+});
+test('dropped onto a pot\'s own bark far under the way, his wait for the next pour is a wait, never a fall back (DIRECT-55: helped on after 1.5 s)', () => {
+  for (const [b, s] of tiers) for (const seed of [1, 2]) {
+    let down = false;
+    // (let go over the pot as it starts to rest: set on its bark, once)
+    const r = go(STEAM_TOY, b, s, seed, 200, deepPit, (q) => {
+      const d = dareOf(q)!;
+      if (down || q.p.x < 800) return;
+      down = true;
+      d.steams[0] = { ...d.steams[0], t: 0 };
+      q.stand(1140, 1320);
+    });
+    assert.ok(down && r.pass, `${b} ${s} ${seed}: ${JSON.stringify(r)}`);
+  }
+});
+
 test('the real-flight search gets to every exit there is, and strands him nowhere', () => {
   for (const s of ['normal', 'easy'] as const) for (const id of [STEAM_TOY, BREATH_TOY, BASKET_TOY]) {
     setDifficulty(s);

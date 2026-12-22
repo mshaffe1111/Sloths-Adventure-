@@ -1,6 +1,6 @@
 /**
  * A FIGURE IN THE SCENE (ENG-W5T; the lead, 12-22; figures.ts, figuresLook.ts, direct/lay.ts Beat.figures): somebody painted, laid as scenery.
- * On 5-98, the Seamstress knitting with her back to him and a smaller butler facing him:
+ * On 5-48, the Seamstress knitting with her back to him and a smaller butler facing him:
  *   - laid as the row says; no platform, creature, pickup or zone comes with them; Pokey walks through both, nothing lost, nothing said;
  *   - each drawn once a frame, from the back layer only (behind Pokey), at her place, the way she faces, at the row's height;
  *   - every name has a painting; a name with none, no floor, a wrong side or a wrong size is refused in words.
@@ -52,7 +52,7 @@ test('drawn from the back layer only, at her place, her way and her height', () 
   const back = src.slice(src.indexOf('  drawBack('), src.indexOf('  drawFront('));
   assert.equal(src.split('drawFigure(ctx').length - 1, 1, 'one place draws them');
   assert.ok(back.includes('drawFigure(ctx'), 'drawBack, before Pokey');
-  for (const [size, dir] of [[124, 1], [100, -1]] as const) {
+  for (const [size, dir] of [[124, 1], [150, -1]] as const) {
     const calls: Array<[string, number[]]> = [];
     const ctx = new Proxy({}, { get: (_t, k) => (...a: number[]) => { calls.push([String(k), a]); }, set: () => true }) as unknown as CanvasRenderingContext2D;
     drawFigure(ctx, { name: 'seamstress', x: 500, y: 900, dir, size }, 1);
@@ -68,6 +68,7 @@ test('refused in words: a name with no painting, no floor under her, a wrong sid
   assert.throws(bad({ name: 'queen' }), /figures: no painted figure 'queen' \(seamstress, butler\)/);
   assert.throws(bad({ floor: 700 }), /the seamstress at 3260: no floor under her at 700/);
   assert.throws(bad({ facing: 0 }), /she faces 1 \(right\) or -1 \(left\)/);
-  assert.throws(bad({ size: 300 }), /300 px tall \(75 to 161: her painting is 124\)/);
+  assert.throws(bad({ size: 300 }), /300 px tall \(124 to 161\)/);
+  assert.throws(bad({ size: 100 }), /100 px tall \(124 to 161\)/);
   assert.deepEqual(figureFaults([], []), []);
 });

@@ -29,7 +29,7 @@
  */
 import { FRIENDS } from '../../src/game/friends.ts';
 // ── ENG-W5H ──
-import { MOON5_STEP, stepThere, type Moon, type MoonStep, type W5Moon } from '../../src/game/w5Moon.ts';
+import { breathOf, MOON5_STEP, stepThere, type Moon, type MoonStep, type W5Moon } from '../../src/game/w5Moon.ts';
 import type { W5Rooms } from '../../src/game/w5Rooms.ts'; // ENG-W5H
 // ── /ENG-W5H ──
 import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
@@ -134,8 +134,11 @@ import { rudeBotStep, treeOf } from './rudeBot.ts'; // ENG-W5G
 import { floorAt, treeRoutePts } from './treePlan.ts'; // ENG-W5G
 import { netBotStep } from './netBot.ts';
 import { padBotStep } from './padBot.ts'; // (ENG-W5E)
+import { eyeOf } from './timingEye.ts'; // a human eye on World 5's timed pieces (ENG-BOTS2)
 import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
 import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts'; // (ENG-W5H)
+import { carriedOver, leapable, tallBetween } from './leap.ts'; // (ENG-W5H)
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 import { chairParts, CHAIRS, ladderDir, type ChairStretch, type StretchState } from '../../src/game/w5Chairs.ts'; // ENG-W5C
@@ -421,6 +424,18 @@ export const CHAIR_SKILL = { look: true, ladder: true };
 export const MOON_SKILL = { walk: true, /** a ledge's side that stops him short of the lip: he hops from there */ wall: true, /** in a room, small steps before one tall jump (roomPad) */ steps: true };
 /** the time he gives each hop, landing to landing (s), how long a step must be there round it, and where he leaves a lip (px before it) */
 const MOON_HOP = { beat: 0.78, quick: 0.6, before: 0.2, after: 0.5, lip: 12, aim: 9 } as const;
+/**
+ * LEAP_SKILL (ENG-W5H 12-22; leap.test.ts plants it off -> RED): THE FULL LEAP. A gap the route's tracer finds no jump for, nor a second
+ * jump, only the leaf (route.ts kind 'glide'; nothing easier leads over, or it would have traced that): he takes a few steps back if he
+ * stands at the lip, runs, jumps, jumps again at the top of the first jump and holds Jump to the far side. FLOWN (REPORT, tools/engine
+ * /w5hleap.ts): 274 px across and 125 up wants the second press 0.20 to 0.53 s after the first; the top is at about 0.4. Each bot's thumb has its
+ * own error: the child, middle and expert press as the testers of their tier did (dbl2Q, measured); the kid and the adult miss the top by `err` (s, one
+ * standard deviation: a GUESS, no tester stands behind it), the kid sometimes too much, the adult seldom. A leap missed once is timed better.
+ * ON ONLY for hand-laid levels from World 5 on (`from`): shipped levels have gaps of this shape too, and their bots' runs are calibrated without
+ * it (the lead: it changes no live run). `most`: the widest it tries (px); `least`: a shorter gap is a jump's business
+ */
+export const LEAP_SKILL = { on: true, from: 5 };
+const LEAP = { least: 200, most: 720, top: 0.4, hold: 0.3, run: 120, lip: 10, err: { KID: 0.12, ADULT: 0.05 } } as const;
 /** roomPad: a next place this far up (px) is a tall jump; a plain hop's height, drop and gap (px; flown: logs/rise.txt) */
 const ROOM_HOP = { step: 16, tall: 105, up: 102, down: 170, gap: 90, /** how far round him he looks for steps (px) */ near: 460 } as const;
 // ── /ENG-W5H ──
@@ -1150,7 +1165,7 @@ class DotShadow {
     this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock, warn: !!o?.warn, thing: o?.thing }));
   }
   lesson(id: LessonId, holding: boolean) {
-    this.say(lessonDotLine(id, 'screen', holding));
+    this.say(lessonDotLine(id, 'screen', holding, Number(this.stageId.split('-')[0])));
   }
   private help(h: StruggleHelp | null, topic?: TopicId) {
     if (h) this.say({ key: h.key, text: h.text, kind: 'struggle', who: 'Dot', topic, source: 'struggle' });
@@ -1478,6 +1493,8 @@ export interface FTRun {
   holdOn: { hit: Harm | null; life: Harm | null };
   /** a tangle kind's catches this run (hush.ts; absent: none) */
   catches?: number;
+  /** where the game dropped a direction he was holding (FirstTimerRun.heldLost; absent: nowhere, or not played on the game's own input) */
+  heldLost?: Array<{ t: number; x: number; dir: -1 | 1; frames: number }>;
   /** waiting out a sleeping roof-rail head (railPlan, ENG-RAIL): his seconds held still so, in all and the longest one (absent: none) */
   railHeld?: { total: number; longest: number };
   /** hits and lives lost in the bot's own first 5 s */
@@ -2567,6 +2584,8 @@ export class FirstTimerRun {
   private stillSpot: { until: number } | null = null;
   /** ENG-W5G: a rude piece's skill has him until then (rudeBot.ts) */
   private rudeUntil = -1;
+  /** he waits on purpose at one of 5-5's pieces: on a pot's own bark, far under the way, or at a post (dareBot.ts) [ENG-W5F] */
+  private dareWait = false;
   /** off the way and under it, the way to his wood's way up he last chose standing (offWayUp), kept through a hop */
   private upHold: { x: number; y: number; t: number } | null = null;
   /** the last bud he filled, when, and the height its lift sets him at (a ride: downEnd's off-the-way end reads only that wood) */
@@ -2732,6 +2751,7 @@ export class FirstTimerRun {
       const j = this.jump;
       if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
       if (TRACE) process.stderr.write(`  ${this.t.toFixed(2)} ${j ? `${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} run ${j.running}` : `no jump, ground ${Math.round(this.ground.x)},${Math.round(this.ground.y)}`} -> LIFE LOST\n`);
+      this.learnWidth(j);
       const deaths = this.mem.died(this.ground.x, this.ground.y);
       if (!this.whatAt.some((w) => Math.abs(w.x - this.ground.x) < 60 && Math.abs(w.y - this.ground.y) < 30)) {
         this.whatAt.push({ x: this.ground.x, y: this.ground.y, what: `${reason === 'water' ? 'drowned' : reason === 'pit' ? 'fell' : 'lost a life'} going on from here`, step: null, dip: null, puzzle: false });
@@ -2757,6 +2777,7 @@ export class FirstTimerRun {
         const j = this.jump;
         if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
         if (TRACE) process.stderr.write(`  ${this.t.toFixed(2)} ${j ? `${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} run ${j.running}` : `no jump, ground ${Math.round(this.ground.x)},${Math.round(this.ground.y)}`} -> PUT BACK\n`);
+        this.learnWidth(j);
         const deaths = this.mem.died(this.ground.x, this.ground.y);
         this.respawned();
         if (deaths >= this.tries3 && this.prog.best <= best) {
@@ -2773,7 +2794,7 @@ export class FirstTimerRun {
     const tree = pts ? null : treeOf(this);
     if (tree) pts = treeRoutePts((this.treeRead = tree), this.sim.platforms, this.sim.p) ?? undefined;
     if (!pts) {
-      let route = findRoute(asIfThere(st), [], { spurs: PAD_SKILL.outBack }); // (asIfThere: steps and pads that come and go are a way on, ENG-W5H)
+      let route = findRoute(asIfThere(st), [], { spurs: PAD_SKILL.outBack, ...(this.leapsHere() ? { leaps: true } : {}) }); // (asIfThere: steps and pads that come and go are a way on, ENG-W5H)
       // (the engine's own copy of a stage with puzzle rooms or Dot's pulley is changed as it loads, and the check cannot follow it: the
       // route is then traced on the stage as built, the same roll and setting, as the inspector traces it, round 5 2026-10-29)
       // (a tower the inspector cannot trace: the stage's own laid route, each turn's climb where its vine stands (towerRoute.ts), before
@@ -2792,7 +2813,7 @@ export class FirstTimerRun {
       const legsLaid = (st as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'legs';
       const tower = takesTowerRoute(st, this.sim.p, route.traced) || legsLaid || down ? towerRoutePts(st, this.sim.p) : null;
       this.onTower = !!tower;
-      if (route.traced === 'failed' && !tower) route = findRoute(asIfThere(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy')), [], { spurs: PAD_SKILL.outBack });
+      if (route.traced === 'failed' && !tower) route = findRoute(asIfThere(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy')), [], { spurs: PAD_SKILL.outBack, ...(this.leapsHere() ? { leaps: true } : {}) });
       pts = tower ?? (route.traced === 'failed' ? [] : sampleRoute(route).map((s) => ({ x: s.x, y: s.y, ...(s.seg.kind === 'rope' ? { rope: true } : {}), ...(s.seg.kind === 'door' ? { door: true } : {}) })));
       // (no route the inspector can trace: the straight line from the spawn to the shrine gives him a way to head, and the run is marked)
       if (!pts.length && st.exitTotemX) {
@@ -2801,6 +2822,7 @@ export class FirstTimerRun {
         const n = Math.max(2, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24));
         pts = Array.from({ length: n + 1 }, (_, i) => ({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n }));
       }
+      this.leapsOf(route.traced === 'failed' || tower ? [] : route.segs); // ENG-W5H
       if (route.traced !== 'failed' && this.direct > 0) this.routeRatio = +(route.segs.reduce((a, g) => a + Math.hypot(g.x1 - g.x0, g.y1 - g.y0), 0) / this.direct).toFixed(2);
     }
     this.prog = new Progress(pts);
@@ -2882,6 +2904,46 @@ export class FirstTimerRun {
    */
   /** the gaps he has missed (the floor he left and the way he went, `id:dir`): which side of the far floor he came down on, the last time */
   private missed = new Map<string, 'short' | 'over'>();
+  /**
+   * ONE GAP MISSED SHORT TEACHES THE NEXT (ENG-BOTS2, 12-22; DIRECT-56, 5-6's broken boughs). The narrowest gap he has come down short of:
+   * from then on a gap as wide gets the second jump at once. He remembered a miss by its own gap only, so along a row of 150 px gaps he tried
+   * the same short single at each, a heart a time; a person who fell short once gives the next one more. World 5's levels only: on the
+   * stages before it the recorded runs stand as they are
+   */
+  private shortGap = Infinity;
+  private learnsWidths(): boolean {
+    return (this.sim.stage as { config?: { worldIndex?: number } }).config?.worldIndex === 5;
+  }
+  /** the gap ahead is as wide as one he fell short of, and still one a single could cross (a wider one he reads by eye: a double, or a
+   *  liana to catch half way, which a double flies past: 5-4's 325 px) */
+  private asWide(here: Platform, dir: -1 | 1): boolean {
+    if (this.shortGap === Infinity) return false;
+    const w = this.gapPast(here, dir);
+    return w >= this.shortGap - 8 && w <= reachJump(0, false);
+  }
+  /** the gap past the floor `here` going `dir` (px, to the nearest floor within 40 px of its height; Infinity: none within 600) */
+  private gapPast(here: Platform, dir: -1 | 1): number {
+    const lip = dir > 0 ? here.x + here.width : here.x;
+    let gap = Infinity;
+    for (const q of this.sim.platforms) {
+      if (q === here || Math.abs(q.y - here.y) > 40) continue;
+      const d = dir > 0 ? q.x - lip : lip - (q.x + q.width);
+      if (d >= 5 && d < gap && d < 600) gap = d;
+    }
+    return gap;
+  }
+  /** where he came back down past the height he jumped from (x), this flight: past there he drifts on under the far floor as he falls */
+  private dropX: number | null = null;
+  /** his single ended in a fall (a life, a put-back, down under the gap): short of the far floor, the gap's width is learned. Not from a
+   *  double's miss (it has nothing more to give), nor from a gap past one jump (that he reads by eye: a double already) */
+  private learnWidth(j: Jump | null): void {
+    const x = this.dropX;
+    if (!j || j.kind !== 'single' || j.dir === 0 || x === null || !this.learnsWidths()) return;
+    const g = this.ground, from = this.sim.platforms.find((q) => Math.abs(q.y - g.y) <= 8 && g.x >= q.x - LAND_HALF && g.x <= q.x + q.width + LAND_HALF);
+    if (!from) return;
+    const gap = this.gapPast(from, j.dir), lip = j.dir > 0 ? from.x + from.width : from.x;
+    if (gap <= reachJump(0, false) && (x - lip) * j.dir < gap + LAND_HALF) this.shortGap = Math.min(this.shortGap, gap);
+  }
   /** a jump over a gap ended under it, at `p`: short of the far floor's far end (into the gap or under that floor), or over it (missed) */
   private missSide(dir: -1 | 0 | 1, p: { x: number; y: number }): void {
     if (dir === 0) return;
@@ -2904,6 +2966,7 @@ export class FirstTimerRun {
     //  Normal 14 at the 380 px glide gap, x 27,950; and a miss over got a double, which goes further over. ENG-BOTS2)
     const side = here && dir !== 0 && this.leafKnown() ? this.missed.get(`${here.id}:${dir}`) : undefined;
     const plan = side === 'short' ? 'double' : side === 'over' ? 'single' : this.mem.plan(p.x, p.y);
+    if (side === undefined && here && dir !== 0 && this.asWide(here, dir)) return 'double';
     if (plan === 'double' || !(this.learned.has('double') || this.who.knowsDouble) || !here || dir === 0) return plan;
     const edgeX = dir > 0 ? here.x + here.width : here.x;
     // (SKILLS.boardHop: a log drifting his way across the lip, a step down (river.ts LOG_DROP), is the floor the boarding hop is for
@@ -8792,10 +8855,12 @@ export class FirstTimerRun {
     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
     const s = run.setting;
     const stays = (q: { st: MoonStep; dark: unknown }) => !q.dark && q.st.petal !== undefined && q.st.bark !== undefined;
+    // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. He watches a flower breathe once round, then goes on his own count of it)
+    const eye = eyeOf(this), flower = (m: Moon) => `moon ${m.x}`;
     const there = (q: (typeof steps)[number], at: number): boolean => {
       if (q.dark) return q.k < (q.dark as { lit: number }).lit;
       if (stays(q)) return true;
-      for (let u = at - MOON_HOP.before; u <= at + MOON_HOP.after; u += 0.1) if (!stepThere(q.st, q.m.phase, run.clock(q.m) + Math.max(0, u), s)) return false;
+      for (let u = at - MOON_HOP.before; u <= at + MOON_HOP.after; u += 0.1) if (!stepThere(q.st, q.m.phase, run.clock(q.m) + Math.max(0, u) + (eye?.err(flower(q.m)) ?? 0), s)) return false;
       return true;
     };
     if (!p.grounded) {
@@ -8831,7 +8896,7 @@ export class FirstTimerRun {
     if ((lip - p.x) * way > 420) return null;
     const run0 = Math.max(0, (lip - p.x) * way) / 285;
     // (a moment that carries him at a quick hop and at a slow one: his own varies)
-    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + 0.55 + k * beat)));
+    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + 0.55 + k * beat))) && (!eye || chain.every((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))));
     const onTimed = !!mine && !stays(mine);
     if (!ready && !onTimed) {
       // (he waits a step back from the lip: still on bark, to and fro on a petal)
@@ -8849,11 +8914,13 @@ export class FirstTimerRun {
     const on: Pad = way > 0 ? { right: true } : { left: true };
     // (a wall just past the step, the side of the ledge it leads to, stops his body short of the lip: from there he hops too)
     const wall = MOON_SKILL.wall && plats.some((q) => q !== here && !q.broken && q.type === 'solid' && !own.has(q.id) && q.y < p.y - 14 && q.y + q.height > p.y - 60 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) >= 0 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) < 24);
-    return (lip - p.x) * way > MOON_HOP.lip && !wall ? on : { ...on, jump: true, press: true };
+    if ((lip - p.x) * way > MOON_HOP.lip && !wall) return on;
+    if (n && !onTimed && !n.dark && !stays(n)) eye?.went(flower(n.m));
+    return { ...on, jump: true, press: true };
   }
   /**
    * AMONG ROOMS HE TAKES THE SMALL STEPS (MOON_SKILL.steps; moonRow.test.ts 'a room up and back left' plants it off -> RED), on a stage that has
-   * one-screen rooms. The traced way goes straight up where a second jump reaches: 150 px beside three ledges 70 px apart, or 120 px through a
+   * one-screen rooms, or a full leap on its way (a miss is a climb back out of the hollow under it). The traced way goes straight up where a second jump reaches: 150 px beside three ledges 70 px apart, or 120 px through a
    * bough at a landing whose steps lead round to it; and a child who does not trust that jump stood under it for good. Where the next floor on
    * his way is over a plain hop up (or the room turns back on itself: any step up) and plain hops lead to it by other floors, he goes by those;
    * where none do (he fell into a hollow), back by them to the last floor of his way. Under a thin one he hops up through it, a thick one from
@@ -8861,16 +8928,19 @@ export class FirstTimerRun {
    */
   private roomSteps: { from: number; way: Platform[]; aim: number; up: boolean } | null = null;
   private roomPad(): Pad | null {
+    // (down at a cloth's mouth or under it, the creep has him till he is out: a step taken here stood him up at the mouth, against the
+    //  table's side, for good. ENG-BOTS2, wayOn.test.ts)
+    if (((this.e.w5 as { rude?: { view: { under: number } } | null } | null | undefined)?.rude?.view.under ?? -1) >= 0) { this.roomSteps = null; return null; }
     const rooms = (this.e.w5 as { rooms?: W5Rooms | null } | null | undefined)?.rooms;
     const p = this.sim.p;
-    if (!MOON_SKILL.steps || !rooms || rooms.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
-    const r = rooms.row.rooms[rooms.at];
+    if (!MOON_SKILL.steps || (!rooms && !this.leaps.length) || rooms?.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
+    const r = rooms?.row.rooms[rooms.at];
     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
     const run = this.roomSteps;
     if (!p.grounded) return run?.up ? { ...toward(run.aim, 8), ...(p.vy < 0 ? { jump: true } : {}) } : null;
     const F = ROOM_HOP, P = this.prog.pts;
     // (a step that comes and goes is no plain floor: moonPad times those, and where his way goes on by one, this leaves him to it)
-    const steps = ((this.e.w5 as { moon?: W5Moon | null }).moon?.moons ?? []).flatMap((m) => m.steps), timed = new Set(steps.flatMap((q) => [q.petal, q.bark]));
+    const steps = ((this.e.w5 as { moon?: W5Moon | null } | null | undefined)?.moon?.moons ?? []).flatMap((m) => m.steps), timed = new Set(steps.flatMap((q) => [q.petal, q.bark]));
     const stays = new Set(steps.flatMap((q) => (q.petal !== undefined && q.bark !== undefined ? [q.petal, q.bark] : [])));
     const onStep = (q: { x: number; y: number }) => steps.some((st) => Math.abs(q.x - st.x) <= st.w / 2 + 4 && Math.abs(q.y - st.y) < MOON5_STEP.rise + 4);
     const plats = this.sim.platforms.filter((q) => !q.broken && (stays.has(q.id) || (!q.soft && !timed.has(q.id))) && q.type === 'solid' && q.x < p.x + F.near && q.x + q.width > p.x - F.near && q.y > p.y - F.near && q.y < p.y + F.down);
@@ -8937,15 +9007,81 @@ export class FirstTimerRun {
     this.roomSteps = { ...this.roomSteps!, aim: dir > 0 ? Math.max(aim, to.x + 30) : Math.min(aim, to.x + to.width - 30), up: true };
     return { ...on, jump: true, press: true };
   }
+  /** LEAP_SKILL: the leaps on his traced way (from a lip to where it lands), and the one he is on: when he left (his clock), when his second
+   *  press comes (s after), whether it has, and the way */
+  private leaps: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
+  private leap: { q: { x0: number; y0: number; x1: number; y1: number }; dir: -1 | 1; at: number; second: number; two: boolean; back: boolean } | null = null;
+  private leapFrom: object | null = null;
+  private leapTries = 0;
+  /** LEAP_SKILL is on for this stage: a hand-laid one, from World 5 on */
+  private leapsHere(): boolean {
+    return LEAP_SKILL.on && !!(DIRECT_LEVELS as Record<string, unknown>)[this.id] && (this.sim.stage.config as { worldIndex: number }).worldIndex >= LEAP_SKILL.from;
+  }
+  private leapsOf(segs: ReadonlyArray<{ kind: string; x0: number; y0: number; x1: number; y1: number }>): void {
+    this.leaps = this.leapsHere()
+      ? segs.filter((s) => (s.kind === 'glide' || s.kind === 'presumed') && Math.abs(s.x1 - s.x0) >= LEAP.least && Math.abs(s.x1 - s.x0) <= LEAP.most).map(({ x0, y0, x1, y1 }) => ({ x0, y0, x1, y1 }))
+        .filter((q) => { const f = this.sim.platforms.find((g) => Math.abs(g.y - q.y0) < 4 && q.x0 >= g.x - 4 && q.x0 <= g.x + g.width + 4); return !!f && this.leapOver(q, this.lipOf(f, q.x1 > q.x0 ? 1 : -1)); })
+      : [];
+  }
+  /** the lip he leaves floor `f` from, over any floor that goes on level from it (the traced leap starts where he came onto the ledge) */
+  private lipOf(f: Platform, dir: -1 | 1): number {
+    const end = (g: Platform) => (dir > 0 ? g.x + g.width : g.x);
+    let lip = end(f), more: Platform | undefined;
+    while ((more = this.sim.platforms.find((g) => !g.broken && g.type === 'solid' && Math.abs(g.y - f.y) < 2 && g.x <= lip + 1 && g.x + g.width >= lip - 1 && (end(g) - lip) * dir > 1))) lip = end(more);
+    return lip;
+  }
+  /** from that lip it is within the leap's reach, nothing tall stands in it and nothing that comes and goes carries him over instead (leap.ts) */
+  private leapOver(q: { y0: number; x1: number; y1: number }, lip: number): boolean {
+    const a = { x: lip, y: q.y0 }, b = { x: q.x1, y: q.y1 };
+    return leapable(Math.abs(b.x - a.x), a.y - b.y) && !tallBetween(this.sim.platforms, a, b) && !carriedOver(this.sim.stage, a, b);
+  }
+  private leapPad(): Pad | null {
+    if (!this.leaps.length) return null;
+    const p = this.sim.p, L = this.leap;
+    // (the leaf is his by now, taught worlds ago: no line on this stage need name it first, as leafKnown asks)
+    if (p.climbing || p.hanging || p.isVineSwinging || !this.e.skills?.has('glide')) { this.leap = null; return null; }
+    const on = (d: -1 | 1): Pad => (d > 0 ? { right: true } : { left: true });
+    if (!p.grounded) {
+      if (!L || L.at < 0) return null;
+      const age = this.t - L.at, over = (p.x - L.q.x1) * L.dir;
+      const steer: Pad = over < 30 ? on(L.dir) : over > 60 ? on(-L.dir as -1 | 1) : {};
+      if (!L.two && age >= L.second) { L.two = true; return { ...steer, jump: true, press: true }; }
+      return { ...steer, ...(L.two || age < Math.min(LEAP.hold, L.second - 2 * DT) ? { jump: true } : {}) };
+    }
+    // (down again, or set back at a door: whatever that was is over)
+    if (L && L.at >= 0) { if (this.t - L.at < 3 * DT) return { ...on(L.dir), jump: true }; this.leap = null; }
+    const here = this.sim.platforms.find((q) => q.id === this.sim.standingOn);
+    if (!here) return null;
+    const q = this.leaps.find((s) => Math.abs(here.y - s.y0) < 4 && s.x0 >= here.x - 4 && s.x0 <= here.x + here.width + 4);
+    if (!q) return null;
+    const dir: -1 | 1 = q.x1 > q.x0 ? 1 : -1, lip = this.lipOf(here, dir), left = (lip - p.x) * dir;
+    if (left > 300 || !this.leapOver(q, lip)) return null;
+    // (a few steps back, as far as the ledge and a room's side let him)
+    const run = Math.min(LEAP.run, here.width - 44);
+    this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200 };
+    const me = this.leap;
+    if (me.back) { if (left < run) return on(-dir as -1 | 1); me.back = false; }
+    if (left > LEAP.lip) return on(dir);
+    // (a tier bot presses as the testers of its tier did, dbl2Q, their own spread; the kid and the adult miss the top by `err`. A leap he has missed he
+    //  times better: each miss halves the error)
+    const slip = this.who.dbl2Q ? drawQ(this.r, this.who.dbl2Q, 3 * DT) - LEAP.top : (this.r() + this.r() + this.r() + this.r() - 2) * Math.sqrt(3) * (this.who.name === 'KID' ? LEAP.err.KID : LEAP.err.ADULT);
+    this.leapTries = this.leapFrom === q ? this.leapTries + 1 : 0;
+    this.leapFrom = q;
+    Object.assign(me, { at: this.t, second: Math.max(3 * DT, LEAP.top + slip * 0.5 ** this.leapTries) });
+    return { ...on(dir), jump: true, press: true };
+  }
   // ── /ENG-W5H ──
 
   private pad(): Pad {
+    eyeOf(this); // (ENG-BOTS2: his count of the timed pieces is kept up every frame, a miss seen as it happens)
     const held = this.softPad();
     if (held) return this.thumbOn(held);
     const moon = this.moonPad(); // ENG-W5H
     if (moon) return this.thumbOn(moon); // ENG-W5H
     const step = this.roomPad(); // ENG-W5H
     if (step) return this.thumbOn(step); // ENG-W5H
+    const leap = this.leapPad(); // ENG-W5H
+    if (leap) return this.thumbOn(leap); // ENG-W5H
     const bloom = this.bloomPad();
     if (bloom) return this.thumbOn(bloom);
     const wait = this.trolleyPad();
@@ -8954,7 +9090,7 @@ export class FirstTimerRun {
     const web = padBotStep(this); this.webOn = !!web; if (web) { if (web.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(web.pad); } // the web skills (padBot.ts, ENG-W5E)
     const drop = this.dropPad(); // (ENG-W5D)
     if (drop) return this.thumbOn(drop);
-    const dare = dareBotStep(this); if (dare) { if (dare.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(dare.pad); } // [ENG-W5F] 5-5's posts and steam (dareBot.ts)
+    const dare = treeOf(this) ? null : dareBotStep(this); this.dareWait = !!dare?.wait; if (dare) { if (dare.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(dare.pad); } // [ENG-W5F] 5-5's posts and steam (dareBot.ts)
     const rude = rudeBotStep(this); if (rude) { this.rudeUntil = this.t + 1; this.stillSpot = { until: this.t + DT }; return this.thumbOn(rude); } // World 5's rude pieces (rudeBot.ts, ENG-W5G)
     const net = treeOf(this) ? null : netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
@@ -9970,7 +10106,8 @@ export class FirstTimerRun {
     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
     // landings: did the jump get him on?
     const held = p.climbing || p.isVineSwinging || p.hanging;
-    if (!p.grounded && !held && !this.airFrom) this.airFrom = { t, x: p.x, y: p.y, cur: this.prog.cur };
+    if (!p.grounded && !held && !this.airFrom) { this.airFrom = { t, x: p.x, y: p.y, cur: this.prog.cur }; this.dropX = null; }
+    if (!p.grounded && this.jump && this.dropX === null && p.vy > 0 && p.y >= this.jump.y) this.dropX = p.x;
     if ((p.grounded || held) && this.airFrom) {
       const j = this.jump;
       if (t - this.airFrom.t > 0.12) {
@@ -9988,6 +10125,7 @@ export class FirstTimerRun {
           this.mem.result(j.x, j.y, j.kind, ok);
           if (putBack) this.mem.died(this.ground.x, this.ground.y);
           if (!ok && !putBack) this.missSide(j.dir, p);
+          if (!ok && (putBack || p.y > j.y + 60)) this.learnWidth(j);
           const hurt = this.harms.length > j.harms;
           this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: t, kind: j.kind, ok: ok && !hurt, hurt, running: j.running, land: ok && p.grounded ? { id: this.e.standingOnId, x: p.x, y: p.y } : undefined, hold: j.hold });
           if (j.stop !== undefined && this.stops[j.stop].ok === undefined) this.stops[j.stop].ok = ok;
@@ -10035,11 +10173,13 @@ export class FirstTimerRun {
     // (nor on a bough over the road, followOver: he is over the way, however high, never fallen off it)
     const leaving = p.grounded && (!!this.mossDrop || this.overRoad);
     // (nor while a rude piece has him, ENG-W5G: a way on a flower or a drawer has yet to open is no fall back from it)
+    // (nor while he waits on a pot's own bark for its next pour: the way on is far over him, and each half second there was counted a fall
+    //  back, a rescue after 1.5 s; DIRECT-55's last crossing. ENG-W5F)
     // (on a tree whose storeys fold back a fall sets him on a floor his way does not pass: his way is read again from that floor, and the
     //  fall counted once, by the place he had got up to; three from one place are a loop, as below. ENG-W5G)
     const tree = treeOf(this);
     if (tree && !held && p.grounded && !this.stillAim) this.treeFell(tree);
-    else if (!tree && (far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn && !(t < this.rudeUntil)) {
+    else if (!tree && (far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn && !this.dareWait && !(t < this.rudeUntil)) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;
@@ -10238,6 +10378,30 @@ export class FirstTimerRun {
     this.rimWatch.step(e.gameTime, this.sim.p, (l) => e.glowWake.get(l.id ?? -1));
   }
 
+  /**
+   * THE HELD THUMB (ENG-BOTS2, 12-22; ENG-W5D's shape, DIRECT-53's find). A finger sends its direction once, when it goes down or turns, and
+   * nothing while it is held; a sim that sets the pad afresh each frame put back whatever the game had wiped, so no bot saw a child stand still
+   * after a soft seat until he lifted his thumb. With the game's own input (RunOptions.realInput) every frame is checked: what he holds left or
+   * right, the input must still say. A spell where it does not is written down (castBots.ts fails the run). Put back or started again, his
+   * presses are dropped on purpose: not looked at till he next turns his thumb
+   */
+  readonly heldLost: Array<{ t: number; x: number; dir: -1 | 1; frames: number }> = [];
+  private thumb: { dir: -1 | 0 | 1; free: boolean; lost: boolean; lives: number } = { dir: 0, free: false, lost: false, lives: -1 };
+  private thumbKept(pad: Pad): void {
+    if (!this.opts.realInput) return;
+    const p = this.sim.p, w = this.thumb, st = this.e.input.state;
+    const dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0;
+    if (dir !== w.dir) w.free = false;
+    w.dir = dir;
+    if (w.lives < 0) w.lives = this.e.lives;
+    if (this.placed || this.e.lives !== w.lives || (this.frames > 1 && Math.hypot(p.x - this.lastX, p.y - this.lastY) >= 100)) w.free = true;
+    w.lives = this.e.lives;
+    const lost = dir !== 0 && !w.free && !(dir > 0 ? st.right && !st.left : st.left && !st.right);
+    if (lost && !w.lost) this.heldLost.push({ t: +this.t.toFixed(1), x: Math.round(p.x), dir: dir as -1 | 1, frames: 0 });
+    if (lost) this.heldLost[this.heldLost.length - 1].frames++;
+    w.lost = lost;
+  }
+
   play(): this {
     // (three times the stage's own length where it has one (STAGE_SECONDS), as 360 s is for a two-minute stage: World 4's longer stages ran out of time at 360 s while
     // the bot was still making its way up, round 5 2026-10-29)
@@ -10248,6 +10412,7 @@ export class FirstTimerRun {
       this.prog.overLine = !!this.lineOverhead();
       const pad = this.pad();
       this.sim.frame(pad);
+      this.thumbKept(pad);
       this.watchRims();
       if (PRESS_TRACE.on && pad.press && this.pressWant !== undefined) PRESS_TRACE.rows.push({ want: this.pressWant, got: this.t });
       if (this.hopOpen) {
@@ -10405,6 +10570,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     goal: run.goalNow(),
     holdOn: hold,
     ...(run.catches ? { catches: run.catches } : {}),
+    ...(run.heldLost.length ? { heldLost: run.heldLost } : {}),
     ...(run.railHeld > 0 ? { railHeld: { total: +run.railHeld.toFixed(1), longest: +run.railHeldLongest.toFixed(1) } } : {}),
     opening: harms.filter((h) => h.t < 5),
     harms,

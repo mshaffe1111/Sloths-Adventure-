@@ -380,6 +380,24 @@ for (const s of BOTH) test(`the cookie run over a real drop (${s}): never back u
   t.diagnostic(`COUNTS ${s}: tries back up ${tries} a height: at 180 px ${low}, at 218 px ${at218}, at ${RUN.up} px ${atUp}; off the ledge ${down} on a cookie ${down}; on from every cookie ${on} of 3; holds ${holds.map((h) => h.toFixed(2)).join(', ')} s`);
 });
 
+test("a fall off the run costs what World 5's drops cost (fallPrice.ts): one heart, back on solid ground before it, every cookie whole", () => {
+  const sim = toy(RUN_TOY, 'normal'), T = RUN_ROW, y = T.near + T.up;
+  const ck = plats(sim).filter((q) => q.type === 'fragile').sort((a, b) => a.x - b.x);
+  sim.stand(T.edge - 200, T.near);
+  for (let k = 0; k < 20; k++) sim.frame();
+  const hp = sim.p.hp;
+  // (down onto the first, and he stands about till it goes, and falls)
+  for (let k = 0; k < 90 && !(sim.p.grounded && Math.abs(sim.p.y - y) < 2); k++) sim.frame({ right: true });
+  assert.ok(sim.p.grounded && Math.abs(sim.p.y - y) < 2, 'on the first cookie');
+  let broke = false, k = 0;
+  for (; k < 30 * 8 && !(broke && sim.p.y <= T.near + 1); k++) { sim.frame(); broke ||= !!plat(sim, ck[0].id).broken; }
+  for (let i = 0; i < 20; i++) sim.frame();
+  assert.ok(broke, 'it broke under him');
+  assert.deepEqual([sim.died, hp - sim.p.hp], [false, 1], 'a heart, not a life');
+  assert.ok(sim.p.grounded && sim.p.x < T.edge && Math.abs(sim.p.y - T.near) < 2, `back on the ledge (${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)})`);
+  assert.ok(ck.every((c) => !plat(sim, c.id).broken), 'every cookie whole');
+});
+
 test('ROOM-RESTART: a room he is not in, restarted on every frame, touches nothing of his: his sniff, his throw, the clock (ENG-W5JOIN)', () => {
   const away = { x0: -5000, x1: -4000, y0: -1e4, y1: 1e5 };
   for (const s of BOTH) {

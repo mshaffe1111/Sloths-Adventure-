@@ -53,9 +53,11 @@ const TEACH_ROWS: DotLineRow[] = [
   // ENG-W5G (the words: w5Rude.ts RUDE_LINES)
   ['w5.rail', '', 'guide', 'info', T.rail, T.rail, null, null, 'trolley'],
   ['w5.cloth', '', 'guide', 'info', RUDE_LINES.cloth, RUDE_LINES.cloth, null, null, 'cloth'],
-  ['w5.tug', '', 'guide', 'info', RUDE_LINES.tug, RUDE_LINES.tug, null, null, 'ribbon'],
+  // (a MUST, kind lock: the ribbon can be the only way up, and on Tips only two tips start in any 30 s; the lead's yes to DIRECT-56, 12-22)
+  ['w5.tug', '', 'guide', 'lock', RUDE_LINES.tug, RUDE_LINES.tug, null, null, 'ribbon'],
   ['w5.pour', '', 'guide', 'info', RUDE_LINES.pour, RUDE_LINES.pour, null, null, 'tea'],
   ['w5.cup', '', 'guide', 'info', RUDE_LINES.cup, RUDE_LINES.cup, null, null, 'cup'],
+  ['w5.duck', '', 'guide', 'info', RUDE_LINES.duck, RUDE_LINES.duck, null, null, 'tea'],
   // ── ENG-W5H ──
   ['w5.moon', '', 'guide', 'info', T.moon, T.moon, null, null, 'moonflower'],
   ['w5.room', '', 'guide', 'info', T.room, T.room, null, null, 'door'],
@@ -99,7 +101,7 @@ export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   'w5.pads', 'w5.silkline', // (ENG-W5E)
   'w5.jelly', 'w5.cookie', 'w5.shell', // (ENG-W5D)
   'w5.post', 'w5.warmSteam', 'w5.plant', // [ENG-W5F]
-  'w5.cloth', 'w5.tug', 'w5.pour', 'w5.cup', 'w5.rail', // ENG-W5G
+  'w5.cloth', 'w5.pour', 'w5.cup', 'w5.rail', 'w5.duck', // ENG-W5G
   'w5.moon', 'w5.room', // ENG-W5H
   'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-4.chain',
