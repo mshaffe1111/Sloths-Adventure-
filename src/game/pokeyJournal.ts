@@ -96,7 +96,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-1': "Everything here is soft, and I'm not to sit on any of it. Typical.",
   '5-2': "Soft chairs everywhere, and a card that said do sit. I didn't. Hardest thing I've done all trip.",
   '5-3': "The orchids close early here, so I had to hurry. I've heard a lot about hurrying. It's overrated.",
-  '5-4': "Swung across on the silk and didn't admire it once. Not out loud, anyway.",
+  '5-4': "I rang the Queen's bell. It seemed rude to come without ringing.",
   '5-5': 'Creatures wrapped up in silk like parcels. I unwrapped every one. None of them were for me.',
   '5-6': "She got away from them here, for one night. I followed where she ran. I didn't know she could do that.",
   '5-7': "Every thread hums if you touch it. I didn't touch one. The spiders slept through the whole thing.",

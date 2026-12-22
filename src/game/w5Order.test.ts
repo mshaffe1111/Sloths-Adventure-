@@ -25,7 +25,6 @@ import { W5_POUCH } from './w5Lines.ts';
 import { W5_FIRST_TALL, W5_HEART_UP, W5_PLAIN_STUMPS, type W5Info } from './w5Stages.ts';
 import { stuckLine } from './stuckHelper.ts';
 import { inSweetSpot, reachJump } from './physics.ts';
-import type { W54Info } from './w5Stage54.ts';
 import { validateStage } from './levelCheck.ts';
 import { LESSON_DOT, lessonDotLine, type LessonId } from './lessons.ts';
 import { countedText } from './dotGuide.ts';
@@ -41,8 +40,8 @@ const CARD_MS = 1500;
 const STEP_LINES = [W5_STEP_HELP, W5_STEP_HELP_PAD, W5_STEP_HELP_KEYS];
 const WALL_LINES = [stuckLine('screen'), stuckLine('pad'), stuckLine('keys')];
 
-type Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info; w54info?: W54Info; proto: { w5: W5Extras } };
-type Id = '5-2' | '5-3' | '5-4';
+type Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info; proto: { w5: W5Extras } };
+type Id = '5-2' | '5-3';
 const build = (id: Id, s: number) => buildProtoStage(levelConfig(id), s, HAND_STAGES[id]) as Built;
 const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
 // (a phone: the lines in their touch words, lessons.ts lessonInputMode)
@@ -123,7 +122,7 @@ function holdRight(id: Id, seed: number, untilX: number, o: { lessons?: boolean;
         needs2 = tall || far;
       }
     } else if (p.isVineSwinging) {
-      // (on a silk line, 5-4: let go well inside the sweet spot, on the way forward, as a first-timer's thumb does once shown)
+      // (on a silk line: let go well inside the sweet spot, on the way forward, as a first-timer's thumb does once shown)
       const s = { angle: p.swingAngle ?? 0, omega: p.swingAngularVelocity ?? 0, len: p.swingLength ?? 100 };
       if (hold <= 0 && inSweetSpot(s, 1) && s.angle > 0.25) {
         press = true;
@@ -224,25 +223,6 @@ function lessonsOf(id: Id, st: Built): Lesson[] {
     const sp = st.enemies.filter((e) => e.type === 'spider').sort((a, b) => a.x - b.x)[0];
     out.push({ name: 'the jumping spider', text: W5_TEACH.spider, at: sp.x, reach: SPIDER5.sense });
   }
-  if (id === '5-4') {
-    // the first silk line, Dot's fifth rule and the first sheet, two lines in a row, the Seamstress, the high bridge, the first spider
-    const inf = st.w54info!;
-    const sheet0 = w.sheets![0];
-    const seam = w.sheets![inf.seamSheet];
-    const two = inf.chains.find((c) => c.vines.length >= 2 && !c.high)!;
-    const high = inf.chains.find((c) => c.high)!;
-    const step = st.platforms.find((q) => q.id === high.start)!.x - 110;
-    const sp = st.enemies.filter((e) => e.type === 'spider').sort((a, b) => a.x - b.x)[0];
-    out.push({ name: 'the silk line', text: W5_TEACH.silk, at: inf.firstLine.x });
-    out.push({ name: "Dot's fifth rule", text: W5_HINTS.s54admire.old, at: sheet0.x0 });
-    // (the silk sheet's own line and the Seamstress's were cut with their cost: the lead's ruling 12-21)
-    // (two silk lines in a row: no line, the swing's own tip teaches the let-go; "Flick up at the front" was cut, the lead's sweep)
-    void two;
-    void seam;
-    out.push({ name: 'the high bridge', text: W5_HINTS.s54high.old, at: step });
-    out.push({ name: 'the jumping spider', text: W5_TEACH.spider, at: sp.x, reach: SPIDER5.sense });
-    return out;
-  }
   const chair = (w.chairs ?? []).filter((c) => !c.wrapped).sort((a, b) => a.x - b.x)[0];
   if (chair) out.push({ name: 'the soft chairs', text: W5_TEACH.chair, at: chair.x });
   if (id === '5-2') {
@@ -263,7 +243,7 @@ function lessonsOf(id: Id, st: Built): Lesson[] {
   return out;
 }
 
-for (const id of ['5-2', '5-3', '5-4'] as const) {
+for (const id of ['5-2', '5-3'] as const) {
   test(`${id}: holding right from the start, every first-time line comes before its thing is within reach (old look and new)`, () => {
     const problems: string[] = [];
     for (const seed of process.env.W5_ORDER_SEEDS === '16' ? SEEDS : SEEDS.slice(0, 4)) {
@@ -283,7 +263,7 @@ for (const id of ['5-2', '5-3', '5-4'] as const) {
         }
         const reach = l.reach ?? REACH;
         if (s.x > l.at - reach) problems.push(`seed ${seed}: ${l.name}: said at x ${Math.round(s.x)}, ${Math.round(l.at - s.x)} px before it (old look)`);
-        // (a line with no new-look card, said in the old look only: 5-4's fifth rule, the lead's ruling 12-21, as s54chain)
+        // (a line with no new-look card is said in the old look only)
         if (!engineGuideLine(l.text, id, { dot: true })) continue;
         const n = shown.get(keyOf(id, l.text));
         // (a move tip for a move already done this stage is rightly not said in the new look)
