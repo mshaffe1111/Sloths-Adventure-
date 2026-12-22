@@ -42,6 +42,9 @@ export const LINES_58 = Object.fromEntries(Object.entries(LINE_IDS_58).map(([k, 
 const HEIGHT = 2150, DOWN = 400;
 /** the height of the ground the great flower stands on */
 const GREAT = 380;
+/** a line said right after another is laid this far past it: a runner has read the first by then, and one laid nearer is dropped unsaid once he
+ *  is LATE.px (dotGuide.ts, 600) past it (seen on the page, 12-22: both second lines of this level were never said) */
+export const NEXT_LINE = 660;
 /** his pace over a run of steps, hop after hop (px/s: 170 px every 0.78 s, w5Moon.ts MOON5_CHILD.beat) */
 export const PACE = 218;
 /** a run: its steps this far apart, middle to middle, the first one's edge this far off the lip */
@@ -183,7 +186,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     flower(marks.dark, 1290, ys.map((y, i) => ({ x: x + OFF + W / 2 + i * APART, y: Y(y) })), { dark: true });
     x += OFF + 3 * APART;
     // (after the small light goes: by x till ENG-W5H's moment comes)
-    say(x + 60, LINES_58.light, 'Pokey'); say(x + 180, LINES_58.light2, 'Dot');
+    say(x + 60, LINES_58.light, 'Pokey'); say(x + 60 + NEXT_LINE, LINES_58.light2, 'Dot');
     road(340, 1200, 220);
     const x0 = x;
     floor(x0, x0 + 820, 1290); floor(x0 + 820, x0 + 1100, 1210); shelf(x0 + 80, x0 + 430, 1150); shelf(x0 + 520, x0 + 1000, 1082);
@@ -221,11 +224,12 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
 
   // 8 WHERE SHE STOPPED
   beat('8 where she stopped');
-  road(320, 395, 280); petal(x - 200, 395);
+  road(320, 395, 300); petal(x - 200, 395);
   marks.carving = x + 170;
   b.carvings = [{ x: marks.carving, floor: Y(435), warn: 'look' }];
-  say(marks.carving + 130, LINES_58.here, 'Pokey'); say(marks.carving + 260, LINES_58.here2, 'Dot');
-  road(420, 435); road(560, GREAT);
+  // (both said well before the walk: nothing is on the screen when he turns away)
+  say(marks.carving + 20, LINES_58.here, 'Pokey'); say(marks.carving + 20 + NEXT_LINE, LINES_58.here2, 'Dot');
+  road(700, 435); road(320, 407); road(760, GREAT);
   // (the last petal before the walk: none in it)
   petal(x - 50, GREAT);
   marks.flower = x - 330; marks.lip = x;
@@ -237,7 +241,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   flower(marks.flower, GREAT, Array.from({ length: n }, (_, i) => ({ x: marks.lip + 50 + i * 100, y: Y(GREAT - up * i), w: 100 })), { follow: true });
   x += n * 100;
   const top = GREAT - up * (n - 1);
-  road(420, top, 160); petal(x - 370, top); road(260, top - 60); road(500, top - 120);
+  road(420, top, 60); petal(x - 370, top); road(260, top - 60); road(500, top - 120);
 
   for (const q of beats) for (const k of ['petals', 'flags', 'moons', 'says', 'hearts'] as const) if (!q[k]!.length) delete q[k];
   return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(620) }, exit: { x: x - 220, floor: Y(top - 120) }, beats } as DirectLayout, marks };
