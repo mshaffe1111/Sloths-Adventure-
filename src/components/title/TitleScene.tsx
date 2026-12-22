@@ -251,8 +251,9 @@ function loadWorld(n: number): World {
 
 /** the worlds kept decoded: the one on show, the one coming next, and the first one (the title always opens on it) */
 const WORLD_CACHE = new Map<number, World>();
-/** the living paintings on screen now */
+/** the living paintings on screen now, and whether one is about to be (fetchTitle) */
 let shown = 0;
+let wanted = false;
 /** how long the middle and near strips take to fade in over the soft far painting when they come back (s) */
 const BACK_FADE = 0.4;
 
@@ -262,6 +263,7 @@ const BACK_FADE = 0.4;
  */
 export function letTitleGo(): void {
   if (shown) return;
+  wanted = false;
   for (const w of WORLD_CACHE.values()) if (w.ready && (w.mid || w.near)) {
     w.mid = w.near = null;
     w.away = true;
@@ -276,13 +278,19 @@ export function letTitleGo(): void {
   if (pairPic && 'close' in pairPic) pairPic.close();
   pairPic = undefined;
 }
+/** he is asked whether to leave the stage: what letTitleGo let go starts on its way back behind the question (he stays: it goes again) */
+export function fetchTitle(): void {
+  wanted = true;
+  loadCasts();
+  for (const [n, w] of WORLD_CACHE) if (w.away) bringBack(n, w);
+}
 /** the strips let go, on their way back (loadWorld's own files, decoded before they are drawn) */
 function bringBack(n: number, w: World): void {
   w.away = false;
   const parts = (['mid', 'near'] as const).filter((p) => stripUrl(n, p));
   void Promise.all(parts.map((p) => new Promise<HTMLImageElement | null>((res) => { loadImage(stripUrl(n, p)!, res); }))).then((ims) => {
     // (another stage began meanwhile: they stay away)
-    if (!shown) { w.away = true; return; }
+    if (!shown && !wanted) { w.away = true; return; }
     parts.forEach((p, i) => (w[p] = ims[i]));
     w.backAt = performance.now();
   });

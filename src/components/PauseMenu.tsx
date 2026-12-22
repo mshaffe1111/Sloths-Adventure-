@@ -1,4 +1,5 @@
 import { ModeChip } from './ModeChip.tsx';
+import { fetchTitle } from './title/TitleScene.tsx';
 import React from 'react';
 import { sound } from '../game/audio.ts';
 import { COARSE, ControlsSetting, ShakeSetting, FullscreenSetting, AssistSetting, WaysideToggle, HapticsToggle, PerfToggle, DifficultySetting, DotHelpSetting } from './menuParts.tsx';
@@ -165,6 +166,11 @@ const LEAVE: Record<Leave, { title: string; go: string }> = {
  */
 export const PauseMenu: React.FC<PauseMenuProps> = ({ levelConfig, isMuted, onToggleMute, onResume, onRestart, onOpenTrophies, onOpenCards, onOpenSatchel, onOpenMap, onOpenTitle, trophyCount, trophyTotal, skills, onAskHint }) => {
   const [ask, setAsk] = React.useState<Leave | null>(null);
+  // (the menus' own painting starts on its way back while he reads the question: title/TitleScene.tsx)
+  const leaveFor = (to: 'map' | 'title') => {
+    fetchTitle();
+    setAsk(to);
+  };
   const doLeave = { restart: onRestart, map: onOpenMap, title: onOpenTitle };
   return (
     <>
@@ -181,8 +187,8 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ levelConfig, isMuted, onTo
           <>
             {onAskHint && <HintTile ask={onAskHint} />}
             <MenuTile icon="restart" name="Restart" line="Start this stage over" onClick={() => setAsk('restart')} title={COARSE ? undefined : 'R'} />
-            <MenuTile icon="map" name="World Map" line="Leave this stage" onClick={() => setAsk('map')} />
-            <MenuTile icon="sloth" name="Start Screen" line="Back to the title" onClick={() => setAsk('title')} />
+            <MenuTile icon="map" name="World Map" line="Leave this stage" onClick={() => leaveFor('map')} />
+            <MenuTile icon="sloth" name="Start Screen" line="Back to the title" onClick={() => leaveFor('title')} />
             <MenuTile icon="satchel" name="Satchel" line="Finds, journal, trophies" onClick={onOpenSatchel} />
             <HowToTile />
           </>
