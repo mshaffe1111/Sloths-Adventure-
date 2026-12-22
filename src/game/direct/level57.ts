@@ -40,7 +40,7 @@ export const TAG_57 = 'Not tea';
 type Pt = { x: number; y: number };
 type Row = { x: number; floor: number; n: number; apart?: number };
 /** the world: its ground, its size, and where the first ways stand (their outer edge) */
-export const TREE57 = { left: 420, width: 3800, ground: 5400, height: 5650, trunk: 1900 } as const;
+export const TREE57 = { left: 420, width: 3800, ground: 5900, height: 6150, trunk: 1790 } as const;
 const PETAL = 34, DECK = 34, BOUGH = 30;
 /** a road runs on this far past the ways at its end, so a step off their outer side lands on it, never at the tree's foot */
 const OUT = 230;
@@ -49,34 +49,40 @@ const ARCH = 190;
 /** a line's height band: this far either side of its floor (px; his feet's line is 48 under his place, engine.ts) */
 const SAY_BAND = 110;
 
-/** a floor as the level writes it: from, to (px along the storey from its start) and how high over the storey's own line */
-export type Seg = readonly [number, number, number];
+/** a floor as the level writes it: from, to (px along the storey from its start), how high over the storey's own line, and 'c' when it CRUMBLES
+ *  under him (whole on Easy). It grows back only after 30 s off his screen, so there is always another way: a break he can also jump, or a
+ *  second road */
+export type Seg = readonly [number, number, number, 'c'?];
 /** THE WAYS UP: each measured inward from the ways' outer edge (under 0: outside it) and up from their foot */
-export interface WaysRow { rise: number; /** the storey's road starts here */ from: number; nets?: Array<readonly [number, number, number]>; vines?: Array<readonly [number, number, number]>; boughs?: Seg[] }
+export interface WaysRow { rise: number; /** the storey's road starts here */ from: number; nets?: Array<readonly [number, number, number, number?]>; vines?: Array<readonly [number, number, number]>; boughs?: Seg[] }
 const NET_OVER = 70;
+/** a bough no longer than this is a hop's landing: Easy's are wider */
+const NARROW = 130;
 export const WAYS: readonly WaysRow[] = [
   // 1 all three, side by side: the net, the vine, the boughs
   { rise: 340, from: 96, nets: [[0, 96, 0]], vines: [[150, 0, 340]], boughs: [[215, 330, 85], [325, 430, 170], [215, 320, 255]] },
-  // 2 a tall stair of boughs; and a net round the outside, off the ground, for who walks on past it
+  // 2 a stair of boughs; and a net round the outside, off the ground, for who walks on past it
   { rise: 480, from: 0, nets: [[-100, 0, 80]], boughs: [[90, 200, 85], [215, 320, 170], [90, 200, 255], [215, 320, 340], [90, 200, 420]] },
-  // 3 boughs, and a net that starts a hop up
-  { rise: 340, from: 96, nets: [[0, 96, 80]], boughs: [[165, 290, 85], [300, 410, 170], [170, 290, 255]] },
+  // 3 boughs that crumble, or the net that starts a hop up
+  { rise: 340, from: 96, nets: [[0, 96, 80]], boughs: [[165, 270, 85, 'c'], [300, 400, 170, 'c'], [170, 280, 255]] },
   // 4 two vines with a perch between, or a stair of boughs
-  { rise: 400, from: 0, vines: [[230, 0, 200], [110, 200, 400]], boughs: [[60, 206, 200], [310, 420, 85], [440, 550, 165], [320, 430, 245], [440, 550, 325]] },
+  { rise: 400, from: 0, vines: [[230, 0, 200], [110, 200, 400]], boughs: [[60, 206, 200], [310, 420, 85], [440, 550, 165], [320, 430, 245], [440, 550, 325, 'c']] },
   // 5 a hop to a perch and the vine from it, or a net round the outside from the ground
   { rise: 430, from: 0, nets: [[-110, 0, 0]], vines: [[150, 90, 430]], boughs: [[20, 126, 90]] },
-  // 6 a tall stair of boughs, or the vine past it
-  { rise: 460, from: 0, vines: [[320, 0, 460]], boughs: [[50, 160, 85], [175, 275, 170], [50, 160, 255], [175, 275, 340], [50, 160, 410]] },
-  // 7 the long climb: a long net, or the boughs round the knot
-  { rise: 480, from: 128, nets: [[0, 128, 0]], boughs: [[200, 330, 85], [345, 460, 170], [200, 320, 255], [345, 460, 335], [200, 320, 412]] },
+  // 6 THE POT THEY LEFT: its steam lifts his open leaf up through the gap; or the vine past it
+  { rise: 460, from: 250, vines: [[330, 0, 460]] },
+  // 7 a long net, or boughs that crumble one after another
+  { rise: 480, from: 128, nets: [[0, 128, 0]], boughs: [[190, 290, 85], [320, 420, 170, 'c'], [190, 290, 255, 'c'], [320, 420, 335], [190, 290, 412, 'c']] },
   // 8 the vine inside, the boughs up the outside
   { rise: 500, from: 0, vines: [[90, 0, 500]], boughs: [[-215, -115, 85], [-100, -10, 170], [-215, -115, 255], [-100, -10, 340], [-215, -115, 422]] },
   // 9 a wide net, or the tallest stair (this high: no jump off the camp's high boughs reaches its road)
-  { rise: 560, from: 160, nets: [[0, 160, 0]], boughs: [[230, 340, 85], [350, 450, 170], [230, 340, 255], [350, 450, 340], [230, 340, 420], [350, 450, 490]] },
+  { rise: 560, from: 160, nets: [[0, 160, 0]], boughs: [[230, 330, 85], [350, 440, 170, 'c'], [230, 330, 255], [350, 440, 340, 'c'], [230, 330, 420], [350, 440, 490, 'c']] },
   // 10 narrow boughs, or a net a hop up
-  { rise: 340, from: 96, nets: [[0, 96, 80]], boughs: [[170, 260, 85], [300, 385, 170], [180, 265, 255]] },
-  // 11 all three once more, as at the foot
-  { rise: 340, from: 96, nets: [[0, 96, 0]], vines: [[150, 0, 340]], boughs: [[215, 305, 85], [335, 420, 170], [220, 310, 255]] },
+  { rise: 340, from: 96, nets: [[0, 96, 80]], boughs: [[170, 260, 85], [300, 385, 170, 'c'], [180, 265, 255]] },
+  // 11 THE CRUX, up the middle by the trunk: everything the tree has done, one after another, two perches to stand on. Boughs that crumble,
+  //    or higher leaps on ones that hold; the vine or the net; and the last three by the same choice
+  { rise: 790, from: 96, vines: [[285, 335, 560]], nets: [[44, 140, 335, 560]],
+    boughs: [[60, 150, 85, 'c'], [190, 280, 170, 'c'], [60, 150, 255, 'c'], [360, 440, 130], [330, 410, 262], [150, 300, 335], [305, 430, 560], [-80, 34, 560], [150, 240, 645, 'c'], [20, 110, 725, 'c'], [330, 420, 690]] },
 ];
 
 /** A BOUGH THAT BENDS: from `a` to `b` (along the storey), its height through the points given, laid as short floors each at most BEND over the
@@ -110,7 +116,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
   const storey = (name: string, len: number, roads: Seg[], high: Seg[], make: (q: At) => Partial<Beat>) => {
     const w = WAYS[beats.length - 1], o0 = o, d0 = d, foot0 = foot, line = foot - w.rise;
     const x = (u: number) => o0 + d0 * u, y = (h: number) => line - h;
-    const floors = (rows: readonly Seg[], base: number, thin: number): Floor[] => rows.map(([a, b, h]) => ({ ...span(x(a), x(b)), y: base - h, style: 'moss_stone', thin }));
+    const floors = (rows: readonly Seg[], base: number, thin: number): Floor[] => rows.map(([a, b, h, c]) => {
+      // (Easy: the narrow boughs are wider, and none crumbles)
+      const wide = easy && b - a <= NARROW ? 14 : 0;
+      return { ...span(x(a - wide), x(b + wide)), y: base - h, style: 'moss_stone' as const, thin, ...(c && !easy ? { crumble: true as const } : {}) };
+    });
     const over = (rows: readonly Seg[], u: number) => { const r = rows.filter((g) => g[0] <= u).sort((g, k) => k[0] - g[0])[0]; if (!r) throw new Error(`5-7 '${name}': nothing at ${u}`); return r[2]; };
     const petal = (u: number, h: number, up: number): Row => ({ x: x(u), floor: y(h) - (up - PETAL), n: 1 });
     const q: At = {
@@ -121,7 +131,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       say: (u, h, who, key, on) => ({ ...(d0 > 0 ? { x: x(u) } : { x: 0, beforeX: x(u) }), text: LINES_57[key], story: who, band: [y(h) - SAY_BAND, y(h) + SAY_BAND], ...(on ? { on } : {}) }),
     };
     const b = make(q);
-    const nets: NetRow[] = (w.nets ?? []).map(([a, c, from]) => ({ ...span(x(a), x(c)), top: line - NET_OVER, bottom: foot0 - from }));
+    const nets: NetRow[] = (w.nets ?? []).map(([a, c, from, to]) => ({ ...span(x(a), x(c)), top: (to === undefined ? line : foot0 - to) - NET_OVER, bottom: foot0 - from }));
     const climbs: Climb[] = (w.vines ?? []).map(([dx, from, to]) => ({ x: x(dx), top: foot0 - to - (to === w.rise ? 30 : 0), bottom: foot0 - from - 6 }));
     beats.push({
       name, x0: 0, x1: T.width, ...b,
@@ -136,83 +146,85 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   beats.push({ name: '0 the foot of the tree', x0: 0, x1: T.width, floors: [{ x0: 0, x1: T.width, y: T.ground, style: 'moss_stone' }], says: [{ x: 0, text: LINES_57.foot, story: 'Dot', band: [T.ground - SAY_BAND, T.ground + SAY_BAND] }] });
 
-  // 1 THE FORK: the road lifts, then forks: the trolley's bough under, three boughs over it
-  storey('1 the fork', 2900,
-    [[96, 420, 0], ...bend([420, 0], [780, 60]), [780, 900, 60], ...bend([900, 60], [1180, -20]), [1180, 2080, -20], ...bend([2080, -20], [2380, 50]), [2470, 2900 + OUT, 0]],
-    [[1000, 1110, 100], [1190, 1290, 150], [1350, 1640, 195], [1740, 2010, 185], [-190, -80, -130]],
+  // 1 THE FORK: hops onto the bough where a polite trolley rolls, up a tree; or over it on three boughs
+  storey('1 the fork', 2300,
+    [[96, 400, 0], [520, 780, 40], [900, 1010, 80], [1120, 1840, -20], [1960, 2300 + OUT, 0]],
+    [[1060, 1160, 150], [1250, 1340, 190], [1430, 1650, 190], [1770, 1870, 120], [-190, -80, -130]],
     (q) => ({
-      trolleys: [{ ...span(q.x(1365), q.x(1895)), floor: q.y(-20), id: 'tree' }],
+      trolleys: [{ ...span(q.x(1300), q.x(1660)), floor: q.y(-20), id: 'tree' }],
       tagPots: [{ x: q.x(-135), floor: q.y(-130), tag: TAG_57 }],
-      petals: [{ x: q.x(-172), floor: q.y(-130) - 40, n: 1 }, { x: q.x(-98), floor: q.y(-130) - 40, n: 1 }, ...q.pet([400, 700, 820]), ...q.hi([1055, 1240]), ...q.hi([1395, 1595]), ...q.hi([1495], 70), ...q.hi([1690], 100), ...q.hi([1800, 1950]), ...q.pet([2200]), ...q.pet([2425], 90), ...q.pet([2620])],
-      flags: q.flag(330, 2030),
+      petals: [{ x: q.x(-172), floor: q.y(-130) - 40, n: 1 }, { x: q.x(-98), floor: q.y(-130) - 40, n: 1 }, ...q.pet([460], 100), ...q.pet([840], 110), ...q.hi([1205], 110), ...q.hi([1540], 60), ...q.hi([1710], 90), ...q.pet([1900], 90)],
+      flags: q.flag(600, 2030),
     }));
 
-  // 2 THE SAG: down three steps to where the first sleeper sat, and up; or straight over him
-  storey('2 the sag', 2650,
-    [[0, 380, 0], ...bend([380, 0], [1100, -132]), [1100, 1560, -132], ...bend([1560, -132], [2160, 0]), [2160, 2650 + OUT, 0]],
-    [[800, 1060, 5], [1150, 1500, 25], [1590, 1780, 10]],
+  // 2 THE SAG: down the bend to where the first sleeper sat, and up; or straight over him
+  storey('2 the sag', 2050,
+    [[0, 370, 0], ...bend([490, -12], [790, -84]), [790, 1180, -96], ...bend([1180, -96], [1330, -48]), [1460, 1570, -20], [1700, 2050 + OUT, 0]],
+    [[700, 900, 25], [1030, 1230, 35]],
     (q) => ({
-      sleepers: [{ x: q.x(1320), floor: q.y(-132), face: q.back }],
-      says: [q.say(1010, -65, 'Dot', 'sleep'), q.say(1420, -65, 'Pokey', 'sleep2'), q.say(2130, 0, 'Pokey', 'bell')],
-      petals: [...q.pet([200, 520, 650, 750]), ...q.hi([900, 1000]), ...q.hi([1105], 90), ...q.hi([1220, 1420]), ...q.hi([1545], 90), ...q.hi([1690]), ...q.pet([1950, 2160, 2330])],
-      flags: q.flag(300, 1760),
+      sleepers: [{ x: q.x(990), floor: q.y(-96), face: q.back }],
+      says: [q.say(740, -65, 'Dot', 'sleep'), q.say(1090, -65, 'Pokey', 'sleep2'), q.say(1760, 0, 'Pokey', 'bell')],
+      petals: [...q.pet([430], 100), ...q.hi([965], 100), ...q.hi([1130], 60), ...q.pet([1395], 110), ...q.pet([1635], 100)],
+      flags: q.flag(290, 1790),
     }));
 
-  // 3 BROKEN IN THREE: Dot's tug
-  storey('3 broken in three', 2600,
-    [[96, 240, -24], ...bend([240, -24], [510, 0]), [510, 910, 0], ...bend([1020, 0], [1190, 24]), [1190, 1540, 24], ...bend([1540, 24], [1660, 0]), [1760, 1930, -36], ...bend([1930, -36], [2140, 0]), [2140, 2600 + OUT, 0]],
-    [[907, 1200, 210], [1280, 1500, 215], [1580, 1870, 180]],
+  // 3 BROKEN IN THREE: Dot's tug: the drawer is the step to the high road; the low one crumbles, and has the stump
+  storey('3 broken in three', 2050,
+    [[96, 330, -24], [420, 700, 0], [820, 930, 10, 'c'], [1030, 1140, 20, 'c'], [1240, 1350, 10, 'c'], [1450, 1700, -10], [1820, 2050 + OUT, 0]],
+    [[697, 930, 210], [1070, 1240, 215], [1380, 1600, 170]],
     (q) => ({
-      tugs: [{ kind: 'drawer', x: q.x(710), floor: q.y(0), side: q.on, id: 'chest' }],
-      stumps: [{ x: q.x(1350), floor: q.y(24), id: 'low' }],
-      petals: [...q.pet([290, 570]), ...q.pet([965], 90), ...q.pet([1120]), ...q.ring(1350, 24), ...q.pet([1710], 90), ...q.hi([1110, 1210, 1160]), ...q.hi([1240], 100), ...q.hi([1330, 1460]), ...q.hi([1750]), ...q.pet([2070, 2270])],
-      flags: q.flag(200, 1860),
+      tugs: [{ kind: 'drawer', x: q.x(500), floor: q.y(0), side: q.on, id: 'chest' }],
+      stumps: [{ x: q.x(1580), floor: q.y(-10), id: 'low' }],
+      petals: [...q.pet([375], 90), ...q.pet([760], 90), ...q.pet([1190], 100), ...q.hi([1000], 100), ...q.hi([1310], 100), ...q.ring(1580, -10), ...q.pet([1760], 90)],
+      flags: q.flag(230, 1890),
     }));
 
-  // 4 THE STAIR: up it, and along the net over the break at its top (a miss lands on the storey below)
-  storey('4 the stair', 2400,
-    [[0, 300, 0], ...bend([300, 0], [860, 144]), [860, 1020, 144], [1490, 1680, 150], [1760, 1890, 75], [1970, 2400 + OUT, 0]],
+  // 4 THE STAIR: hop by hop to the top of it, along the net over the break, and down
+  storey('4 the stair', 2050,
+    [[0, 330, 0], [440, 540, 50], [640, 740, 100], [840, 1000, 144], [1450, 1610, 150], [1700, 1790, 80, 'c'], [1880, 2050 + OUT, 0]],
     [],
     (q) => ({
-      nets: [{ ...span(q.x(990), q.x(1490)), top: q.y(150 + NET_OVER), bottom: q.y(150 - 130) }],
-      petals: [...q.pet([180, 480, 700, 940]), ...q.pet([1240, 1420], 30), ...q.pet([1330], 0), ...q.pet([1770, 1975, 2050])],
-      flags: q.flag(250, 1550),
+      nets: [{ ...span(q.x(970), q.x(1470)), top: q.y(150 + NET_OVER), bottom: q.y(20) }],
+      petals: [...q.pet([385], 100), ...q.pet([590], 100), ...q.pet([1120, 1320], 30), ...q.pet([1655], 60), ...q.pet([1835], 60)],
+      flags: q.flag(250, 920, 1960),
     }));
 
-  // 5 THE TEA THEY HAD: the bough bends down to where they all sat and drank it; a high road of boughs over it
-  storey('5 the tea they had', 2350,
-    [[0, 340, 0], ...bend([340, 0], [600, 48]), [600, 900, 48], [1000, 1260, 24], ...bend([1260, 24], [1520, -36]), [1520, 1760, -36], [1850, 1930, -10], [2010, 2350 + OUT, 0]],
-    [[740, 850, 130], [930, 1190, 205], [1290, 1560, 185]],
+  // 5 THE TEA THEY HAD: over their cups; boughs that crumble, or the high road; and the pot they left, still steaming
+  storey('5 the tea they had', 2200,
+    [[0, 360, 0], [480, 900, 20], [1010, 1110, 50, 'c'], [1210, 1310, 60, 'c'], [1420, 1720, -10], [1845, 2200 + OUT, 0]],
+    [[770, 860, 155], [920, 1030, 200], [1140, 1360, 200]],
     (q) => ({
-      sleepers: [{ x: q.x(1640), floor: q.y(-36), face: q.back }],
-      petals: [...q.pet([230, 460, 660]), ...q.hi([795]), ...q.hi([970, 1150]), ...q.hi([1060], 80), ...q.hi([1240], 100), ...q.hi([1340, 1510]), ...q.pet([950], 90), ...q.pet([1180, 1400]), ...q.pet([1810], 100), ...q.pet([2110])],
-      flags: q.flag(330, 1100),
+      props: [{ kind: 'cup', x: q.x(570), floor: q.y(20) }, { kind: 'pot', x: q.x(710), floor: q.y(20) }],
+      sleepers: [{ x: q.x(1600), floor: q.y(-10), face: q.back }],
+      steam: [{ x: q.x(2090), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}) }],
+      petals: [...q.pet([420], 90), ...q.hi([810], 100), ...q.hi([1070], 100), ...q.hi([1250], 60), ...q.pet([1160], 100), ...q.pet([1780], 100), { x: q.x(2090), floor: q.y(260), n: 1 }],
+      flags: q.flag(280, 1480),
     }));
 
-  // 6 THE WATCH: a stair of boughs to the lookout's perch, and the lookout on it, asleep at his post
-  storey('6 the watch', 2350,
-    [[0, 360, 0], ...bend([360, 0], [600, -48]), [600, 780, -48], [870, 950, -30], [1030, 1390, -20], [1480, 1750, -50], ...bend([1750, -50], [1950, 0]), [1950, 2350 + OUT, 0]],
-    [[690, 790, 35], [840, 1080, 110], [1130, 1410, 180], [1490, 1620, 95]],
+  // 6 THE WATCH: boughs that crumble, or the stair to the lookout's perch, and the lookout on it, asleep at his post
+  storey('6 the watch', 2200,
+    [[250, 520, 0], [630, 730, -30, 'c'], [830, 930, -40, 'c'], [1040, 1350, -30], [1450, 1530, -20, 'c'], [1600, 2200 + OUT, 0]],
+    [[640, 740, 75], [840, 930, 130], [1030, 1330, 175]],
     (q) => ({
-      sleepers: [{ x: q.x(1270), floor: q.y(180), face: q.on }],
-      petals: [...q.pet([420, 560]), ...q.hi([740, 1035]), ...q.hi([1160, 1380], 60), ...q.hi([1200, 1340], 120), ...q.hi([1555]), ...q.pet([830], 90), ...q.pet([1110, 1310]), ...q.pet([1435], 90), ...q.pet([1650, 1850]), ...q.pet([2050])],
-      flags: q.flag(250, 1700),
+      sleepers: [{ x: q.x(1190), floor: q.y(175), face: q.on }],
+      petals: [...q.hi([790], 110), ...q.hi([980], 100), ...q.hi([1080, 1300], 60), ...q.pet([780], 90), ...q.pet([1400], 100)],
+      flags: q.flag(420, 1690),
     }));
 
   // 7 THE KNOT: over the knot in the trunk, or under it, where somebody hid to sit down
-  storey('7 the knot', 2300,
-    [[128, 440, 0], ...bend([440, 0], [790, -48]), [1030, 1150, 10], [1220, 1450, 65], [1530, 1650, 20], ...bend([1730, 36], [1950, 0]), [1950, 2300 + OUT, 0]],
-    [[770, 1600, -130], [1660, 1750, -50]],
+  storey('7 the knot', 2500,
+    [[128, 440, 0], [550, 800, -40], [900, 980, 10], [1090, 1170, 45, 'c'], [1290, 1560, 65], [1690, 1790, -40], [1870, 1960, -10, 'c'], [2040, 2500 + OUT, 0]],
+    [[880, 1600, -130]],
     (q) => ({
-      sleepers: [{ x: q.x(1090), floor: q.y(-130), face: q.back }], stumps: [{ x: q.x(1320), floor: q.y(-130), id: 'hid' }],
-      petals: [...q.pet([300, 560, 700]), ...q.pet([835], 90), ...q.ring(1320, -130), ...q.hi([1530, 1705]), ...q.pet([1270, 1400]), ...q.pet([1490], 90), ...q.pet([1850, 2030])],
-      flags: q.flag(400, 1960),
+      sleepers: [{ x: q.x(1010), floor: q.y(-130), face: q.back }], stumps: [{ x: q.x(1420), floor: q.y(-130), id: 'hid' }],
+      petals: [...q.pet([495], 90), ...q.pet([850], 90), ...q.pet([1035], 100), ...q.pet([1230], 100), ...q.ring(1420, -130), ...q.pet([1625], 80), ...q.pet([1830], 90)],
+      flags: q.flag(340, 2120),
     }));
 
   // 8 THE TURN AND THE CAMP: storey 3's picture; the ledge would have taken him over the camp. The net down behind the sleepers, or the vine
   //   up and over them, and down to the empty chair in the bowl of the bough. No petals here
   storey('8 the camp', 2600,
-    [[0, 240, -24], ...bend([240, -24], [510, 0]), [510, 910, 0], [910, 1040, -206], ...bend([1040, -206], [1110, -230]), [1110, 1690, -230], ...bend([1690, -230], [1760, -206]), [1760, 1910, -206], [1980, 2090, -140], [2150, 2240, -66], ...bend([2240, -66], [2370, 0]), [2370, 2600 + OUT, 0]],
+    [[0, 430, -24], [520, 910, 0], [910, 1040, -206], ...bend([1040, -206], [1110, -230]), [1110, 1690, -230], ...bend([1690, -230], [1760, -206]), [1760, 1910, -206], [1980, 2090, -140], [2150, 2240, -66], ...bend([2240, -66], [2370, 0]), [2370, 2600 + OUT, 0]],
     [[907, 1150, 210], [254, 790, 300], [870, 1150, 310], [1115, 1210, 90]],
     (q) => {
       marks.bell = { x: q.x(1380), y: q.y(-230) - 150 };
@@ -223,21 +235,21 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
         // the trunk itself, hollow at its foot: everyone goes on through the arch where the empty chair stands
         floors: [{ ...span(q.x(1295), q.x(1465)), y: q.y(525), style: 'moss_stone', thin: 525 + 230 - ARCH }],
         sleepers: [...([[978, -206], [1154, -230], [1640, -230], [1810, -206]] as const).map(([u, h]) => ({ x: q.x(u), floor: q.y(h), face: u < 1380 ? q.on : q.back })), { x: q.x(1380), floor: q.y(-230), face: q.back, note: 'w5_note' }],
-        petals: [...q.pet([120, 2035, 2195, 2450])],
+        petals: [...q.pet([475], 90), ...q.pet([1945], 80), ...q.pet([2120], 80)],
         // (the note's page first; then he asks; she answers as he goes on)
         says: [q.say(1250, -230, 'Pokey', 'note', 'rude:note'), q.say(1530, -230, 'Dot', 'note2', 'rude:note')],
-        flags: q.flag(570, 2390),
+        flags: q.flag(350, 2390),
       };
     });
 
-  // 9, 10 ON UP: short, broken, quick
-  storey('9 on up', 1450, [[160, 560, 0], [640, 860, 48], [940, 1060, 36], ...bend([1060, 36], [1160, 0]), [1160, 1450 + OUT, 0]], [],
-    (q) => ({ petals: [...q.pet([470]), ...q.pet([600], 110), ...q.pet([750]), ...q.pet([900], 90), ...q.pet([1010])], flags: q.flag(300) }));
-  storey('10 on up again', 1050, [[96, 430, 0], [515, 660, -45], [740, 1050 + OUT, 0]], [],
-    (q) => ({ petals: [...q.pet([345]), ...q.pet([472], 90), ...q.pet([588]), ...q.pet([700], 130)], flags: q.flag(220) }));
-  // 11 THE TOP BOUGH: it dips, and lifts out over the valley
-  storey('11 the top bough', 2100, [[96, 440, 0], ...bend([440, 0], [700, -48]), [700, 900, -48], [990, 1130, 0], [1220, 1380, 45], ...bend([1380, 45], [1700, 108]), [1700, 2330, 108]], [],
-    (q) => { marks.exit = { x: q.x(2140), y: q.y(108) }; return { petals: [...q.pet([360, 570, 760]), ...q.pet([945], 100), ...q.pet([1060]), ...q.pet([1175], 120), ...q.pet([1300, 1480, 1640, 1800])], says: [q.say(1720, 108, 'Dot', 'top')], flags: q.flag(280) }; });
+  // 9, 10 ON UP: short, broken, quick; no words
+  storey('9 on up', 1500, [[160, 470, 0], [570, 650, 25, 'c'], [720, 830, 45], [930, 1010, 30, 'c'], [1080, 1500 + OUT, 0]], [],
+    (q) => ({ petals: [...q.pet([520], 100), ...q.pet([685], 100), ...q.pet([880], 100)], flags: q.flag(390) }));
+  storey('10 on up again', 1000, [[96, 430, 0], [520, 600, -30, 'c'], [680, 1000 + OUT, 0]], [],
+    (q) => ({ petals: [...q.pet([475], 100), ...q.pet([640], 100)], flags: q.flag(740) }));
+  // 11 THE TOP BOUGH, past the crux: it lifts out over the valley, a walk
+  storey('11 the top bough', 1250, [[96, 500, 0], ...bend([500, 0], [800, 60]), [800, 1480, 60]], [],
+    (q) => { marks.exit = { x: q.x(1240), y: q.y(60) }; return { petals: [...q.pet([1000])], says: [q.say(840, 60, 'Dot', 'top')], flags: q.flag(470) }; });
 
   return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 30, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true, beats } };
 }
