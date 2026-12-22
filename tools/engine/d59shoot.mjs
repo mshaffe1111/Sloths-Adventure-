@@ -1,6 +1,6 @@
 /**
  * Stills of 5-9's rooms (DIRECT-59) on the real page at phone size, 2x, one room at a time:
- *   node tools/engine/d59shoot.mjs <out dir> <all|a scene's name,...> <upright|sideways> [port] [easy]
+ *   node tools/engine/d59shoot.mjs <out dir> <all|rooms|a scene's name,...> <upright|sideways> [port] [easy]
  * (w5hshoot.mjs's harness.)
  */
 import { spawn } from 'node:child_process';
@@ -31,6 +31,12 @@ let shots = 0;
 
 /** the whole level (level59.ts); a scene stands him at a place, by its x and its height over the foot, and waits; then holds its keys, if any */
 const state = (h) => () => h.read(() => { const w = window.__engine().w5; return { room: w.rooms?.at, misses: w.rooms?.misses, soft: w.softNow.phase }; });
+/** every room once, for looking at the look (scene `rooms`): from its door in, or where its own thing shows best */
+const LOOK = [
+  ['room-01-seating', 1348, 105, 6500], ['room-02-cakes', 1480, 325, 900], ['room-03-a-tune', 2222, 640, 2600], ['room-04-when-the-light-goes', 2618, 1070, 900], ['room-05-under-the-cloth', 2170, 1270, 2400],
+  ['room-06-thirsty', 1795, 1610, 2300], ['room-07-one-petal', 2232, 1945, 4300], ['room-08-two-flowers', 5122, 2727, 3600], ['room-09-the-empty-room', 3322, 2231, 900], ['room-10-his-round', 3760, 2231, 3000],
+  ['room-11-the-same-room', 4682, 2507, 900], ['room-12-the-last-room', 5740, 3185, 3000], ['room-13-and-the-leap', 6710, 3505, 3600], ['the-menu', 200, 0, 1500], ['the-last-table', 6330, 3827, 900],
+];
 /** (everything past the turn stands TURN over what WELL says, level59.ts) */
 const T = 110;
 const SCENES = [
@@ -97,8 +103,8 @@ try {
     await step(5500);
     // (the floors as laid: a chair's ledge is lower on Easy, and all after it)
     const { floors, FOOT } = await page.evaluate(async (easy) => { const m = await import('/src/game/direct/level59.ts'); return { FOOT: m.WELL.foot, floors: m.build59(easy ? 'easy' : 'normal').layout.beats.flatMap((b) => b.floors ?? []) }; }, setting === 'easy');
-    for (const [name, x, up, wait, keys, ms] of SCENES) {
-      if (roomArg !== 'all' && !roomArg.split(',').includes(name)) continue;
+    for (const [name, x, up, wait, keys, ms] of roomArg === 'rooms' ? LOOK : SCENES) {
+      if (!['all', 'rooms'].includes(roomArg) && !roomArg.split(',').includes(name)) continue;
       // (within 80 px of where the scene says, or the scene is wrong)
       const y = floors.filter((f) => x >= f.x0 + 4 && x <= f.x1 - 4).map((f) => f.y).sort((a, b) => Math.abs(a - (FOOT - up)) - Math.abs(b - (FOOT - up)))[0];
       if (!(Math.abs(y - (FOOT - up)) <= 80)) throw new Error(`${name}: no floor near ${x}, ${up} up`);

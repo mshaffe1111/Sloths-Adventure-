@@ -137,7 +137,7 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   beats.push({
     name: 'the leap, learned', x0: 2640, x1: 3290,
     floors: [t(2640, 2800 + near2, 2061, 160), t(2800 + near2, 2880 + near2, 1981, 230), t(2880 + near2, 3130, 1901, 150), t(3130, 3290, 2121, 260)], flags: [flag(2720, 2061)],
-    petals: [[2850, 2190], [2930, 2235], [3010, 2240], [3090, 2205]].map(([x, up]) => ({ x, floor: y(up), n: 1 })),
+    petals: (near2 ? [[2975, 2170], [3035, 2205], [3095, 2190]] : [[2850, 2190], [2930, 2235], [3010, 2240], [3090, 2205]]).map(([x, up]) => ({ x, floor: y(up), n: 1 })),
     // (only at this height: the first turn passes under this same x, 1,100 px below)
     says: [{ x: 2665, text: LINES_59.leap, warn: true, band: [y(2061) - 40, y(2061) + 10] }],
   });
@@ -163,12 +163,12 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   //  the level's end stops him 35 px past it, at every height)
   beats.push({
     name: 'the last table', x0: 5920, x1: W.width,
-    floors: [t(6170, 6310, 3309, 150), t(6060, 6170, 3369, 210), t(5920, 6060, 3429, 270), t(5920, 5960, 3741, 312), t(6090, 6520, 3481), t(6520, 6650, 3515), t(6650, W.width, 3549)], flags: [flag(6240, 3309)],
+    floors: [t(6170, 6310, 3309, 150), t(6060, 6170, 3369, 210), t(5920, 6060, 3429, 270), t(5920, 5960, 3741, 312), t(6090, W.width, 3481)], flags: [flag(6240, 3309)],
     // (every try at once over the room that took him the most, then the last table, set for one, and the door's own two lines)
     crowd: { x: 6190, floor: y(3481), say: LINES_59.crowd }, tables: [{ x: 6420, floor: y(3481), card: NAME_CARD }],
-    says: [say(6300, 3481, LINES_59.dust, 'Pokey'), say(6600, 3515, LINES_59.door, 'Pokey'), say(6680, 3549, LINES_59.doorOn, 'Pokey')], lights: [candle(6120, 3481), candle(6500, 3481), candle(6960, 3549)],
+    says: [say(6300, 3481, LINES_59.dust, 'Pokey'), say(6600, 3481, LINES_59.door, 'Pokey'), say(6680, 3481, LINES_59.doorOn, 'Pokey')], lights: [candle(6120, 3481), candle(6500, 3481), candle(6960, 3481)],
   });
-  by([6240, 3309], [6120, 3369], [6020, 3429], [6140, 3481], [6490, 3481], [6590, 3515], [W.exit, 3549]);
-  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3549) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
+  by([6240, 3309], [6120, 3369], [6020, 3429], [6140, 3481], [W.exit, 3481]);
+  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3481) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
 }
 export const LEVEL_59: DirectLevel = { id: '5-9', layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };
