@@ -404,6 +404,13 @@ export const BLOOM_SKILL = { cross: true };
 export const CHAIR_SKILL = { look: true, ladder: true };
 /** how far before the lip (px, his middle) he leaves it, and how near the cap's middle he steers (px) */
 const BLOOM_HOP = { lip: 14, aim: 8 } as const;
+/**
+ * DROP_SKILL (ENG-W5D; LET IT BREAK: a cookie over a big jelly under a cliff no jump climbs, w5Feast.ts CookieDrop, laid by lay.ts
+ * Beat.cookieDrops; feastRow.test.ts plants it off -> RED), any stage's by its data: on the ledge before one he walks onto the cookie, stops
+ * over its middle and takes his thumb off till it breaks under him; thrown, he steers for the cliff. The cookie already broken (its jelly
+ * heaving), he walks off the ledge onto the jelly.
+ */
+export const DROP_SKILL = { letBreak: true };
 /** how far short of a trolley's side a waiting bot stands (px): past its reach and its seat, with a step to spare */
 const TROLLEY_WAIT = 200;
 /**
@@ -8644,6 +8651,28 @@ export class FirstTimerRun {
 
   /** (ENG-W5E) the web skill has him this frame: on the leaves he is on his way, however far under them the route's own floor runs */
   private webOn = false;
+  /** DROP_SKILL.letBreak (ENG-W5D): onto the cookie, still till it breaks, then for the cliff */
+  private dropPad(): Pad | null {
+    if (!DROP_SKILL.letBreak) return null;
+    const drops = (this.e.w5 as { feast?: { row: { drops: ReadonlyArray<{ x0: number; x1: number; y: number; cliff: number; dir: 1 | -1; cookie: number }>; cookies: ReadonlyArray<{ x: number; id: number }> } } } | null | undefined)?.feast?.row.drops;
+    if (!drops?.length) return null;
+    const p = this.sim.p;
+    if (p.climbing || p.hanging || p.isVineSwinging) return null;
+    for (const d of drops) {
+      const u = (p.x - d.x0) * d.dir, w = (d.x1 - d.x0) * d.dir;
+      if (p.y <= d.cliff + 2 && p.grounded) continue;
+      const on = d.dir > 0 ? { right: true } : { left: true }, back = d.dir > 0 ? { left: true } : { right: true };
+      // (over the pair, in the air or on the jelly: down onto it, then on for the cliff)
+      if (!p.grounded) { if (u < -20 || u > w + 120 || p.y > d.y + 200) continue; return p.y > d.cliff - 400 ? on : null; }
+      if (Math.abs(p.y - d.y) > 4 || u < -260 || u > w) continue;
+      const q = this.sim.platforms.find((k) => k.id === d.cookie);
+      if (!q || q.broken) return on;
+      const mid = (q.x + q.width / 2 - p.x) * d.dir;
+      return mid > 12 ? on : mid < -12 ? back : {};
+    }
+    return null;
+  }
+
   private pad(): Pad {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
@@ -8653,6 +8682,8 @@ export class FirstTimerRun {
     if (wait) return this.thumbOn(wait);
     const up = this.ladderPad(); if (up) { this.webOn = false; return this.thumbOn(up); } // ENG-W5C
     const web = padBotStep(this); this.webOn = !!web; if (web) { if (web.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(web.pad); } // the web skills (padBot.ts, ENG-W5E)
+    const drop = this.dropPad(); // (ENG-W5D)
+    if (drop) return this.thumbOn(drop);
     const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return this.thumbOn({});

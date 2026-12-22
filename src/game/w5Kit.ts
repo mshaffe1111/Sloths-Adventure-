@@ -1181,6 +1181,8 @@ export interface W5Extras {
   cushions?: Cushion[];
   /** (ENG-W5E) 5-4's musical web: the leaf pads in a tune, the silk lines that let go, the spider who bows (w5Pads.ts) */
   web?: import('./w5Pads.ts').W5Web;
+  /** ENG-W5D: the feast at bug size (laid by data: lay.ts Beat's FeastBeat rows; w5Feast.ts) */
+  feast?: import('./w5Feast.ts').FeastRow;
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────

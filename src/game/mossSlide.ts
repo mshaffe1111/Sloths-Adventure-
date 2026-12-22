@@ -29,6 +29,8 @@ export interface MossRun {
   ends: readonly [MossEnd, MossEnd];
   /** the inner joints (indices into pts) that are LIPS: a crest he is thrown from at speed (two roads: no jump rides the low road on) */
   lips?: readonly number[];
+  /** ENG-W5D: its look, when it is not moss: 'icing' (w5FeastLook.ts draws it; pieces/mossPiece.ts leaves it) */
+  look?: 'icing';
 }
 
 /** Dot's line the first time a valley sets him back (the lead's words, 12-15: a warn line) */

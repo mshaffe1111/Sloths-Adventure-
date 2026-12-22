@@ -42,6 +42,11 @@ import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
 import { W5Pads, type PadsHost } from './w5Pads.ts';
 import { drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
+// (ENG-W5D: the feast at bug size)
+import { FeastPlay } from './w5Feast.ts';
+import { drawFeastBack, drawFeastFar, drawFeastFront, drawFeastGround, warmFeast } from './w5FeastLook.ts';
+import { viewRect } from './artKit.ts';
+const feastView = { x0: 0, x1: 0, y0: 0, y1: 0 };
 
 /** what the engine lends World 5 each frame */
 export interface W5Host {
@@ -63,6 +68,8 @@ export interface W5Host {
   swing: number;
   /** a Dot line, once per stage (`key` remembers it) */
   tip(key: string, text: string, seconds: number): void;
+  /** (ENG-W5D) a story line for this very moment, by its speaker, once per stage (the sniffs) */
+  say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number): void;
   /** the warning on screen has had its moment (the wrap came): take it down, so the next line need not wait behind it */
   clearTip?(): void;
   /** take Dot's line down now only if it is still this one (the wiggle card, the frame he stands free) */
@@ -214,9 +221,14 @@ export class W5Play {
   /** (ENG-W5E) 5-4's musical web: its leaves, silk lines, far bell and the spider who bows (w5Pads.ts); null where none is laid */
   readonly web: W5Pads | null = null;
 
+  /** ENG-W5D: the feast's run (w5Feast.ts): its state, its rules and its restartRoom; null on a stage that lays none */
+  readonly feast: FeastPlay | null;
+
   constructor(private readonly w5: W5Extras, platforms: Platform[], vines: Vine[]) {
     if (w5.web) this.web = new W5Pads(w5.web, platforms, vines.reduce((m, v) => Math.max(m, v.id), 0) + 1, W5_TEACH);
     if (w5.web?.bow) warmW5Spider();
+    this.feast = w5.feast ? new FeastPlay(w5.feast, platforms) : null; // (ENG-W5D)
+    if (this.feast) warmFeast();
     this.silkLines = vines.filter((v) => v.silk);
     this.eaten = (w5.cakes ?? []).map(() => false);
     this.butlers = (w5.butlers ?? []).map(() => newButler());
@@ -321,6 +333,7 @@ export class W5Play {
     this.tugAt = -99;
     this.chairs?.calm(); // ENG-W5C
     // (the Seamstress back to her knitting)
+    this.feast?.letGo(); // (ENG-W5D)
   }
 
   /** a spider whose gate is shut (asleep, or crouching to rush): the engine leaves it standing, harmless, for this frame */
@@ -694,6 +707,7 @@ export class W5Play {
     }
     this.stepSilks(h);
     this.web?.step(h, dt); // (ENG-W5E)
+    this.feast?.step(dt, h); // (ENG-W5D)
     this.veil = this.sleepy > 0 ? 0.55 * Math.min(1, this.sleepy) : 0;
     return { speed: sleepySpeed(this.sleepy), pull: this.pull };
   }
@@ -793,6 +807,7 @@ export class W5Play {
   drawBack(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number }) {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
+    if (this.feast) { const v = viewRect(ctx, feastView, 4); drawFeastGround(ctx, this.feast, v); drawFeastBack(ctx, this.feast, v); } // (ENG-W5D)
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
@@ -888,6 +903,7 @@ export class W5Play {
     const w5 = this.w5;
     const p = this.player;
     for (const d of w5.decor ?? []) if (d.front && d.x > view.x0 - d.w && d.x < view.x1 + d.w) this.decor(ctx, d, t);
+    if (this.feast) drawFeastFront(ctx, this.feast, p); // (ENG-W5D)
     // SAT ON SOFT (the lead's ruling 12-22, ENG-W5C; it replaced the silk wrap that hid him): he is SEEN, sunk in, his face clear; the Queen's
     // threads creep over his lap and snap one by one as he wiggles. In a polite chair or a dining seat its cushion's front is over his feet
     if (p && this.soft.phase !== 'free') {
@@ -939,6 +955,7 @@ export class W5Play {
    * soil band (BUILD-24c, the pair of World 2's weather petals: scenery.ts renderDrift)
    */
   drawDrift(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0: number; y1: number }) {
+    if (this.feast) drawFeastFar(ctx, this.feast, view); // (ENG-W5D)
     if (this.w5.petals) {
       const vw = view.x1 - view.x0, vh = view.y1 - view.y0;
       ctx.save();
