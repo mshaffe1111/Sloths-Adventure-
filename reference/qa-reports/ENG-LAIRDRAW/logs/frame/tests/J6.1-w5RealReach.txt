@@ -1,0 +1,1 @@
+not ok 5 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded

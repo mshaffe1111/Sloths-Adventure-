@@ -1,0 +1,7 @@
+not ok 1 - 5-5 is hand-built: a rescue, about three minutes, in the dusk (the other take from 5-4), free 12 creatures
+not ok 7 - 5-5 in the real engine: the pouch scene plays at the rest branch in order, and standing there through it nothing holds him (bark)
+not ok 8 - 5-5 in the real engine: three taps free a creature, Dot says what to do first, and the goal counts it
+not ok 9 - 5-5 in the real engine: every cocoon off the web is freed by three taps from where it hangs
+not ok 11 - 5-5: the first cocoon is tied across the path: he cannot walk or hop past it until three taps punch it open
+not ok 12 - 5-5: the cocoons read: at his head, wriggling, eyes looking out, and Dot's ring on the first, upright and sideways
+not ok 13 - 5-5 in the real engine: the pouch scene plays on the calm stretch only: walked on past it, it waits, and the spiders after it are spiders

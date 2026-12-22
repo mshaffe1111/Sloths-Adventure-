@@ -1,0 +1,6 @@
+sideways n 4-3 all 1.00x camera size steady 1.00x (255) zooming - (0) by eighth [2.12, 0.93, 0.9, 1.33, 1.08, 0.91, 0.95, 1.41] ref 4.8 p90 2.05x most 3.93x at x 529
+sideways ab 5-8 all 1.38x camera size steady 1.40x (289) zooming 1.32x (61) by eighth [1.14, 1.38, 1.54, 1.43, 1.15, 1.27, 1.42, 1.43] ref 4.9 p90 1.86x most 4.25x at x 368
+sideways n 5-8 all 1.03x camera size steady 0.94x (280) zooming 1.17x (75) by eighth [0.8, 1.05, 0.89, 0.98, 1.41, 1.58, 1.65, 0.74] ref 4.8 p90 1.75x most 2.44x at x 367
+upright n 4-3 all 1.00x camera size steady 1.00x (252) zooming - (0) by eighth [1.96, 1.18, 0.7, 1.23, 0.72, 0.83, 0.72, 0.88] ref 4.8 p90 2.01x most 3.65x at x 959
+upright ab 5-8 all 1.24x camera size steady 1.21x (215) zooming 1.27x (141) by eighth [1.04, 1.26, 1.35, 1.34, 1.11, 1.23, 1.25, 1.39] ref 4.9 p90 1.58x most 3.68x at x 374
+upright n 5-8 all 0.84x camera size steady 0.71x (208) zooming 1.06x (147) by eighth [0.97, 0.89, 0.78, 0.84, 0.72, 0.74, 1.08, 0.74] ref 4.8 p90 1.30x most 3.26x at x 9780

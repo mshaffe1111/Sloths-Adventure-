@@ -1,0 +1,2 @@
+not ok 1 - 5-5: every cocoon opens to three taps from the ground (or the branch) it hangs over, standing anywhere a fist reaches it
+not ok 7 - 5-5: while the pouch scene plays, Dot's bubble keeps off Pokey and off every cocoon still shut

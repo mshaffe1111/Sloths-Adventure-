@@ -1,0 +1,15 @@
+title open true
+before any stage: held sheets 103.0 MB (19), baked 54.7 MB (22)
+5-6 held at each place: 475.5 485.8 491.6 491.2 499.1 490.1 490.6 499.9
+5-6 held at its most: sheets 232.4 MB (67), baked 288.9 MB (252); the largest: w5twi2-near.webp 3520x1736, w5.webp 2048x2944, boss-fx.webp 2048x2003, baked 1712x2310, props-atlas.webp 2048x1782, baked 2331x1545, w5-props.webp 2048x1710, w5twi2-far.webp 2640x1302, w5twi2-mid.webp 2542x1302, baked 1440x2277, hero-standard.webp 1536x1918, falls.webp 2048x1384, baked 1192x2266, hero-atlas.webp 2048x1243, baked 2880x864, baked 1870x1309, dress.webp 1024x2385, dress.webp 1024x2385, baked 1912x1176, baked 2040x1006, baked 1748x1159, baked 1312x1230, w5.webp 2048x783, dressnew-w5.webp 990x1602, baked 1744x860, baked 1403x981
+5-6 upright opened, stood at 1699 5098 8497 11814 15294 18701 22092 25491; sheets 114.4 MB, baked 149.9 MB (one place at most 79.8); HELD at most 499.9 MB, at x 25491; errors 0
+5-7 held at each place: 482.1 483.2 488.6 494.6 501.1 506 507.6 507.6
+5-7 held at its most: sheets 243.6 MB (93), baked 289.0 MB (332); the largest: w5twi1-near.webp 3520x1736, w5.webp 2048x2944, boss-fx.webp 2048x2003, baked 1712x2310, props-atlas.webp 2048x1782, w5-props.webp 2048x1710, baked 1440x2277, baked 1056x3090, w5twi1-mid.webp 2394x1302, baked 1907x1545, hero-standard.webp 1536x1918, falls.webp 2048x1384, w5twi1-far.webp 2160x1302, baked 1192x2266, hero-atlas.webp 2048x1243, baked 2880x864, dress.webp 1024x2385, dress.webp 1024x2385, baked 1762x1309, baked 1912x1176, baked 2040x1006, puzzle-kit.webp 2048x939, baked 1312x1230, w5.webp 2048x783, dressnew-w5.webp 990x1602, baked 1744x860
+5-7 upright opened, stood at 238 713 1188 1663 2138 2613 3088 3470; sheets 194.2 MB, baked 172.3 MB (one place at most 80.8); HELD at most 507.6 MB, at x 3088; errors 0
+5-8 held at each place: 545.2 556.2 554.8 568.3 571.7 571.2 571.3 577.8
+5-8 held at its most: sheets 280.1 MB (98), baked 328.8 MB (360); the largest: w5night-near.webp 3520x1736, w5.webp 2048x2944, w3-props.webp 2048x2301, boss-fx.webp 2048x2003, baked 1712x2310, props-atlas.webp 2048x1782, baked 2331x1545, w5-props.webp 2048x1710, w5night-far.webp 2640x1302, baked 1440x2277, baked 1056x3090, w5night-mid.webp 2394x1302, hero-standard.webp 1536x1918, falls.webp 2048x1384, baked 1192x2266, hero-atlas.webp 2048x1243, baked 2880x864, dress.webp 1024x2385, dress.webp 1024x2385, baked 1762x1309, baked 1912x1176, baked 2040x1006, baked 1748x1159, puzzle-kit.webp 2048x939, meeca-night.webp 2048x793, meeca-night.webp 2048x793
+5-8 upright opened, stood at 1728 5195 8648 12278 15551 19057 22463 25357; sheets 95 MB, baked 166.9 MB (one place at most 86.9); HELD at most 577.8 MB, at x 25357; errors 0
+ALL TOYS TOGETHER upright: sheets 243.4 MB (34), baked 455.1 MB
+largest: w5twi1-near.webp 3520x1736, w5.webp 2048x2944, w3-props.webp 2048x2301, boss-fx.webp 2048x2003, sheet 1712x2310, props-atlas.webp 2048x1782, canvas 2331x1545, canvas 2331x1545, w5-props.webp 2048x1710, sheet 1440x2277, canvas 1056x3090, w5twi1-mid.webp 2394x1302, canvas 1907x1545, canvas 1907x1545
+COUNTS toys 3 bad 0 errors 0
+EXIT 0
