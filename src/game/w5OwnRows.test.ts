@@ -7,6 +7,7 @@ import './headlessDom.ts';
 import type { generateStage } from './stageGenerator.ts';
 import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import * as CH from './direct/chairsHarness.ts';
+import * as DA from './direct/dareHarness.ts';
 import * as FE from './direct/feastHarness.ts';
 import { SOFT_TOY } from './direct/softHarness.ts';
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
@@ -22,8 +23,10 @@ test("World 5's own rows are every World 5 piece lay.ts builds: a new one is cou
   assert.ok(line, 'lay.ts builds its World 5 lists in w5Rows');
   const lists = [...line!.matchAll(/\.\.\.\([^?]*\? (?:\{\} : )?\{ (\w+)/g)].map((m) => m[1]).sort();
   assert.equal(lists.length, line!.split('...(').length - 1, `every list is read: ${lists.join(', ')}`);
-  assert.deepEqual(lists, [...new Set([...Object.values(W5_ROWS).map((r) => r.built), ...W5_OTHER])].sort());
+  assert.deepEqual(lists, [...new Set([...Object.values(W5_ROWS).map((r) => r.built).filter((q) => q !== 'dare'), ...W5_OTHER])].sort());
   assert.deepEqual(Object.keys(newFeastRow()).sort(), [...W5_FEAST_OWN, ...W5_FEAST_OTHER].sort(), "the feast's own lists, each counted or named");
+  // (5-5's are built beside w5Rows, in the stage's own `dare`: w5Dare.ts DareLaid, whose lists are the three rows counted)
+  assert.match(readFileSync(new URL('./w5Dare.ts', import.meta.url), 'utf8'), /export interface DareLaid \{ posts: Post\[\]; steams: Steam\[\]; baskets: Basket\[\] \}/);
 });
 
 test('planted: a hand-made World 5 level with none of its things is red, and so is one that lost a piece or laid it out of reach', () => {
@@ -50,6 +53,7 @@ test("every toy of World 5's pieces lays what its data says, each thing built an
   const TOYS: Record<string, (s: Setting) => DirectLayout> = {
     [CH.CHAIR_TOY]: CH.chairToyLayout, [CH.CHAIRS_TOY]: CH.chairsToyLayout, [CH.DINING_TOY]: CH.diningToyLayout, [CH.LADDER_TOY]: (q) => CH.ladderToyLayout(q),
     [FE.JELLY_TOY]: FE.jellyToyLayout, [FE.HILL_TOY]: FE.hillToyLayout, [FE.COOKIE_TOY]: FE.cookieToyLayout, [FE.FEAST_TOY]: FE.feastToyLayout,
+    [DA.POSTS_TOY]: DA.postsToyLayout, [DA.STEAM_TOY]: DA.steamToyLayout, [DA.BREATH_TOY]: DA.breathToyLayout, [DA.BASKET_TOY]: DA.basketToyLayout, [DA.DARE_TOY]: DA.dareToyLayout,
     ...WEB_TOYS, [TROLLEY_TOY]: trolleyToyLayout,
   };
   for (const [id, lay] of Object.entries(TOYS)) for (const d of ['normal', 'easy'] as const) {
