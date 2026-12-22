@@ -110,7 +110,7 @@ import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
 import { heldBits, lookAtPanel, PANEL_LOOK, panelLookU, startPanelLook, stepPanelLook, type PanelLook } from './pieces/lookDownPiece.ts';
-import { drawFootBehind } from './spire/spireFoot.ts';
+import { spireFootRelease } from './spire/spireFoot.ts';
 import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, warmSpireArt } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawFallBodies } from './w4FallsArt.ts';
@@ -1528,7 +1528,7 @@ export class GameEngine {
     this.ringStoodY = null;
     // (a crumbling ledge on the spire is stone: its look names its own tip, spireArt.ts LEDGE_LOOK; every other stage, the lesson's own)
     setLessonLookTip('crumble', this.spire ? LEDGE_LOOK.crumbleTip : null);
-    if (!this.spire) spireArtRelease();
+    if (!this.spire) { spireArtRelease(); spireFootRelease(); }
     else warmSpireArt();
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
@@ -10144,8 +10144,6 @@ export class GameEngine {
     renderScenery(ctx, worldId, this.camera.x, this.camera.y, vw, vh, this.gameTime, this.quality > 0, stripVh);
     // (the far face: the falls pour past behind the spire, World 4's own falls, faded in by the angle round)
     if (far > 0.02) drawFallBodies(ctx, { x: vw / 2 - s.r - FAR_LIGHT.fallsOut, width: 2 * (s.r + FAR_LIGHT.fallsOut), top: 0, bottom: vh }, 1, this.gameTime, far);
-    // (the cloud its foot stands in, the row behind it: over the backdrop and the falls, spireFoot.ts)
-    drawFootBehind(ctx, s, this.camera.x, this.camera.y, vw, vh, this.gameTime);
     ctx.restore();
     profMark(ctx, 'bg');
     const k = dpr * this.zoom, t = this.gameTime;

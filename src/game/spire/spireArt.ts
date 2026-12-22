@@ -8,7 +8,8 @@
  * at the same size for the frame cost; this replaced them).
  */
 import { CRUMBLE_HOLD } from '../regrow.ts';
-import { drawFootFront, rockFoot, solidY, warmSpireFoot } from './spireFoot.ts';
+import { canvas, drop, pic, type Pic } from './bake.ts';
+import { drawSpireFoot, solidY, warmSpireFoot } from './spireFoot.ts';
 import { circ, lipLimit, sliceWidth, stripU, type SpireSpec } from './spire.ts';
 
 /** the baked pictures' scale (px of picture per world px): q0 draws at 2x */
@@ -37,8 +38,6 @@ export interface SpireLedge { x: number; y: number; width: number; type?: string
 /** a crumbling ledge's shake while it goes (world px at its worst) and the engine's hold when it names none (s; engine.ts) */
 const CRUMBLE = { shake: 1.6, hold: CRUMBLE_HOLD } as const;
 
-/** a baked picture as the frame draws it: an ImageBitmap (§2.12), or the canvas where a browser has no OffscreenCanvas */
-type Pic = ImageBitmap | HTMLCanvasElement;
 interface Baked { r: number; c: number; rows: number; rock: Pic; shade: Pic; crown: [Pic, Pic] | null; ledges: Pic[] | null }
 let baked: Baked | null = null;
 
@@ -78,23 +77,6 @@ export function warmSpireArt(): void {
     im.onload = () => { paint[key] = im; };
     im.src = SPIRE_PAINT[key];
   }
-}
-
-/** a baked canvas made an ImageBitmap at once (through an OffscreenCanvas): a frame stamps a bitmap, never a canvas it might copy
- *  (PERFORMANCE-RULES §2.12; the first proof measured the rock drawn from its canvas at about 20 ms a frame headless). The canvas is let go */
-function pic(cv: HTMLCanvasElement): Pic {
-  if (typeof OffscreenCanvas === 'undefined') return cv;
-  const off = new OffscreenCanvas(cv.width, cv.height);
-  off.getContext('2d')!.drawImage(cv, 0, 0);
-  cv.width = cv.height = 0;
-  return off.transferToImageBitmap();
-}
-
-function canvas(w: number, h: number): HTMLCanvasElement {
-  const cv = document.createElement('canvas');
-  cv.width = Math.max(1, Math.round(w));
-  cv.height = Math.max(1, Math.round(h));
-  return cv;
 }
 
 /** the round shading's darkness at u = sin(angle) (-1 left edge .. 1 right): lit from the upper left, dark round both edges */
@@ -200,10 +182,7 @@ function bake(s: SpireSpec): Baked | null {
 
 /** let the baked pictures go (the stage is left) */
 export function spireArtRelease(): void {
-  for (const p of baked ? [baked.rock, baked.shade, ...(baked.crown ?? []), ...(baked.ledges ?? [])] : []) {
-    if ('close' in p) p.close();
-    else p.width = p.height = 0;
-  }
+  for (const p of baked ? [baked.rock, baked.shade, ...(baked.crown ?? []), ...(baked.ledges ?? [])] : []) drop(p);
   baked = null;
 }
 
@@ -359,7 +338,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   ctx.imageSmoothingQuality = 'low';
   if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, true);
   const lift = s.r * TILT_SIN;
-  const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, rockFoot(s));
+  const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, solidY(s));
   if (yB > yA) {
     const L = Math.round((v.axis - s.r) * k), Rr = Math.round((v.axis + s.r) * k);
     const S0 = Math.round((yA - v.camY - lift) * k), S1 = Math.round((yB - v.camY) * k);
@@ -385,7 +364,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   if (s.herLedge) drawHerLedge(ctx, s, v, s.herLedge);
   // (the bank of cloud its foot stands in, in front of the rock and its lowest ring's face: spireFoot.ts)
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  drawFootFront(ctx, s, v.centre - v.axis, v.camY, v.vw, v.vh, v.t ?? 0);
+  drawSpireFoot(ctx, s, v.centre - v.axis, v.camY, v.vw, v.vh, v.t ?? 0, k);
   ctx.restore();
 }
 
