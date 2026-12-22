@@ -135,8 +135,8 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
       flags: [f(at(330), y)],
     };
   });
-  // (the last one on its own, a step further down)
-  road('2c the last orchid', 520, -30, (at, y) => ({ shyOrchids: shy([at(230), y]), petals: [petal(at(360), y)] }));
+  // (the last one on its own, a step further down: the joke, it pops open again just behind his back)
+  road('2c the last orchid', 520, -30, (at, y) => ({ shyOrchids: shy([at(230), y]).map((o) => ({ ...o, opens: 60 })), petals: [petal(at(360), y)] }));
 
   road('2d up from the orchids', 440, 45, (at, y) => ({ petals: [petal(at(300), y)], flags: [f(at(110), y)] }));
   // 3 SMALL HOPS: a pot; the plank over the dip (under it bark to land on, a moss bed, and a step out); a pot
@@ -347,8 +347,8 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   road('9 the set table', 1560, -35, (at, y) => {
     m.end = [at(620), at(980), y - 55];
     m.exit = { x: at(868), y: y - 55 };
-    // (150 past the shrine: its card clear of the shrine's own words, and both on an upright screen from where he touches it)
-    m.table = { x: at(1018), y };
+    // (180 past the shrine: clear of the shrine's own lantern, its card clear of the shrine's own words, and both on an upright screen from where he touches it)
+    m.table = { x: at(1048), y };
     return {
       floors: [ground(at(0), at(620), y), ground(at(620), at(980), y - 55), ground(at(980), at(1560), y)],
       tables: [{ x: m.table.x, floor: y, card: CARD_51 }],
