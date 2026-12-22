@@ -16,7 +16,12 @@ Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and fau
   900 before it over a deadly drop, or the whole group inside one room (its door is the flag). Nothing else in a leaf's space or on his head there.
 - **Every song climbs.** With every leaf shut, a double jump and the held leaf carry him 693 px over a level gap (Easy; 629 Normal), so the maker
   refuses a web from bark to bark that can be flown over. Across, and how much higher its far bark must stand: 350, 159; 434, 122; 452, 114;
-  500, 94; 553, 69; 602, 46; 638, 30. NOT checked: a web with a liana at one end; fly that one yourself.
+  500, 94; 553, 69; 602, 46; 638, 30.
+- **A web beside a liana can be passed with its leaves shut, and the maker does NOT check it** (flown: `logs/swingflight.txt`, `tools/engine/swingflight.ts`).
+  LEAVING by a swing he carries about 1,290 px past the liana to bark 160 under its foot, 1,157 to bark level with it: no web is wide enough,
+  so make it the pretty way and hang nothing the level needs on it. COMING to a swing: the farthest the liana's middle can be from the bark's lip
+  and be caught, by its foot over that bark, Normal / Easy: 0, 720 / 780; 40, 636 / 692; 80, 544 / 604; 120, 452 / 512; 160, 356 / 432; 200, never / 308;
+  240, never / never. Bark a little past the leaves (over 90 px) counts as a liana's web too: hold it to the bark numbers above yourself.
 - **Echo** `{ id: 'answer', echo: 'call', at: [{ x, y }, ...] }`: as many leaves as its source, no notes of its own, same height order. The
   FAR leaf opens first; the song comes toward him; all stand open together at its last note.
 - **Ring the bell** `ring: { line: 'doorbell', rounds: 1 }` on a group, and `silkLines: [{ id: 'doorbell', x: 790, top: 420, bottom: 795 }]` over the
@@ -26,8 +31,10 @@ Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and fau
   go. Limits: at least 160 long, 120 px from any liana or other line, a floor within 320 under its foot. It is not in the stage's own
   lianas, so no reach check counts it. Never: as the way across.
 - **Far bell**: no row. Any silk line touched or brushed rings it, at most once in 2 s, with a ripple up the web. Costs nothing.
-- **The spider who bows** `bow: { x: 2050, floor: 850 }`, one a level, hard bark from 240 before it to 60 past it. Comes when he is within
-  240; hangs still, bows, goes up; if he comes within 110 it goes at once.
+- **The spider who bows** `bow: { x: 2050, floor: 850 }`, one a level, hard bark from 240 before it to 60 past it, 610 is better.
+  It starts down when he is within 610. The first time he is within 240 on that bark HE STOPS BY HIMSELF, about 2.5 s, until the bow is done; a
+  thumb still held carries him on; a jump, the other way or a fresh press frees him that frame; once only. No creature within 640 across and 400
+  up or down (the maker throws). Nearer than 150 it goes up at once: he who jumps over the stopping place scares it, and `bow` never comes.
 - **A quiet place** `quiet: [{ x0: 5200, x1: 6400, line: 'lullaby.thorn', at: 5800, once: true }]`, any level: the music sinks over 2 s, the forest stays, one line
   plays alone, once, when he is within 220 of `at` (default the middle) or once the moment `on` has come; walking out brings the music back.
   At least 640 across, clear of any other. The line waits till he has been inside 2.25 s (640 px at a run). Lines: `lullaby.rain`, `.thunder`,
@@ -42,10 +49,10 @@ Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and fau
 twice as long, and the next leaf sparkles. Leaves open in the tune's order but always FOLD in walking order.
 
 ## What changed (new files, and hook lines marked ENG-W5E in the shared ones)
-- `src/game/w5Pads.ts`: `PADS` :22, `padTimes` :92, `stepPads` :125, `walkFaults` (the fair walk) :163, `layPads` :217, `SILK` :288, `silkFaults` :323,
-  `BELL` :346, `BOW` :361, the runner `W5Pads` (state, restart, bell, frame). `src/game/w5PadsLook.ts`: the look, one lookup `WEB_ART`.
-- Hooks: `lay.ts` :328 rows, :882, :1105, :1402; `engine.ts` :1474 (silk vines), the catch, :2318 (framing), :2996 (letting go), :11712 (notes,
-  moments); `w5Play.ts` :188, :271, :329, :644, :749, :861; `w5Kit.ts` :1175, :1209; `types.ts` :518 `Vine.slip`; a few lines in `w5Look.ts` (thinning),
+- `src/game/w5Pads.ts`: `PADS` :22, `padTimes` :92, `stepPads` :125, `walkFaults` (the fair walk) :184, `layPads` :238, `SILK` :321, `silkFaults` :356,
+  `BELL` :379, `BOW` :394, the runner `W5Pads` (state, restart, bell, frame). `src/game/w5PadsLook.ts`: the look, one lookup `WEB_ART`.
+- Hooks: `lay.ts` :339 rows, :896, :1119, :1420; `engine.ts` :1480 (silk vines), the catch, :2325 (framing), :3004 (letting go), :3124 and :11676 (he
+  stops to look), :11732 (notes, moments); `w5Play.ts` :188, :271, :329, :644, :749, :861; `w5Kit.ts` :1175, :1209; `types.ts` :518 `Vine.slip`; a few lines in `w5Look.ts` (thinning),
   `w5Creatures.ts` (the hanging spider), `leafSprites.ts` (one leaf by name), `w5Lines.ts`, `dotTips.ts`, `threadFixtureStage.ts`.
 - Bots: `tools/inspect/padBot.ts` (cross, swing, ring), its hook in `firsttimer.ts`; no bot plans by a silk line. Tools: `w5ebar.ts`, `w5eshoot.mjs`.
 - Sound: the hum piece's own live voices (`sound.humTick`): kalimba as a leaf opens, bell as he lands, the pale bell far off. No sound files.
@@ -54,7 +61,7 @@ twice as long, and the next leaf sparkles. Leaves open in the tune's order but a
 
 - After the first head, asked for by the lead: `MOMENT_NAMERS` (lay.ts: one line a piece), the room's door as a flag, the quiet place
   (`src/game/quietPlace.ts`, `src/audio/quietBus.ts`, `src/audio/phrases.ts`; the loops play through one gain in `conductor.ts`), the shut-web check (`SKIP`
-  in w5Pads.ts, flown by `tools/engine/skipflight.ts`), `TempoSpec.silent`.
+  in w5Pads.ts, flown by `tools/engine/skipflight.ts`), `TempoSpec.silent`, he stops to look at the bow (`looking`, `stepLook`; engine.ts `w5Looks`).
 
 ## The proof, all at @@HEAD@@
 @@TABLE@@
@@ -69,8 +76,12 @@ costs a heart. Room restart equals a fresh start for 10 s (w5Pads.test), planted
 is -31.8; the line -24.9, 7.7 under the music; back to -17.0 within 2 s of leaving. Bars 5 and 6 of Meeca's lullaby, "slow the thorn that...": the
 highest note of her tune, and it stops before "holds you under".
 
+**The bow, measured** (padsRow.test "THE BOW IS SEEN", the page's own input class): right held from 700 px off, he stops 216 px from it for 2.4 s, the look, the
+bow and the rise all while he stands still, then runs on; on 5-4 itself (DIRECT-54 at 0891ed9e2, merged in a scratch copy) 223 px and 2.5 s. With
+the stop switched off the same run scares it up before it bows. Out within 0.2 s: a jump, the other way, a fresh press, at five moments, both settings.
+
 ## Pictures
-`pics-pads` 5-70 (and Easy's sparkle), `pics-silkline` 5-71, `pics-web` 5-72, `pics-swingpad` 5-73, `pics-ring` 5-74, upright 390x844 and sideways 844x390
+`pics-pads` 5-70 (and Easy's sparkle), `pics-silkline` 5-71, `pics-web` 5-72, `pics-swingpad` 5-73, `pics-ring` 5-74, `pics-bowrun` a runner at the spider, upright 390x844 and sideways 844x390
 at 2x. For stills he is PLACED on a leaf or a line; the tests and bots are what play it.
 **What looks rough:** @@ROUGH@@
 
@@ -87,6 +98,7 @@ at 2x. For stills he is PLACED on a leaf or a line; the tests and bots are what 
 ## Learned
 - Run drawcheck when the look changes, not only at the end: a gradient a leaf a frame rode three commits before my bar caught it.
 - Test the whole way a feature is used: my moments fired, but the maker refused a line that waited on one (ENG-W5JOIN found it by reading).
+- A scene tested on a player who stands and waits was never tested: the bow passed every test and no runner could see it (DIRECT-54 found it).
 - Reading a bar's odd counts, not just `bad 0`, found my edge fault (one landing plucking twice).
 - Two pieces both able to catch him must not hand him back and forth: silk dropped him, the liana beside it caught him, round and round.
 
