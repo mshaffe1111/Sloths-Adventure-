@@ -1248,9 +1248,9 @@ export class W5Play {
   }
 
   /** the light of the stage (screen space, after the world is drawn) */
-  drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number, cam?: { x: number; y: number }) {
+  drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number, cam?: { x: number; y: number }, under: { pic: HTMLCanvasElement; key: string } | null = null) {
     const row = this.lightView;
-    if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam);
+    if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam, under);
     else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;

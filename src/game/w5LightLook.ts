@@ -10,6 +10,7 @@
  * (PASS.sun) before the next sky comes in; the two moods' washes are one fill, of a gradient mixed in WASH_STEPS steps, each made once
  * and kept (PERFORMANCE-RULES 2.3); a dark mood is dark in its backdrop's own strips (`grade`, baked in, free).
  */
+import { canvasLost } from './canvasLost.ts';
 import type { LightBackdrop } from './scenery.ts';
 import { LIGHT_KIND, lightStem, moodAt, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
 import type { W5Mood } from './w5Backdrop.ts';
@@ -88,6 +89,28 @@ function wash(ctx: CanvasRenderingContext2D, a: LightMood, b: LightMood, k: numb
   return g;
 }
 
+/** the wash over the view, from its top left corner to (0.4 vw, vh) */
+const layWash = (ctx: CanvasRenderingContext2D, mix: Mix, vw: number, vh: number): void =>
+  fillView(ctx, wash(ctx, mix.a, mix.b, mix.k), vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
+/** the view's edge vignette, left out of this frame for the wash to carry (scenery.ts takeVignetteUnder) */
+interface Under { pic: HTMLCanvasElement; key: string }
+let over: { cv: HTMLCanvasElement; key: string } | null = null;
+/** the wash laid over it in its own small canvas (both are smooth), made again only when either changes: two full-screen draws in one */
+function washOver(under: Under, mix: Mix, vw: number, vh: number): HTMLCanvasElement | null {
+  const { width: w, height: h } = under.pic, key = `${under.key}|${mix.a}>${mix.b}:${Math.round(mix.k * WASH_STEPS)}`;
+  if (over && over.key === key && !canvasLost(over.cv, 'wash')) return over.cv;
+  const cv = over && !canvasLost(over.cv, 'wash') ? over.cv : document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.drawImage(under.pic, 0, 0);
+  g.scale(w / vw, h / vh);
+  layWash(g, mix, vw, vh);
+  over = { cv, key };
+  return cv;
+}
+
 /** a small picture made once and stretched where it is wanted: a lamp's round warm light, the low sun's glow, a sunbeam or a moon shaft
  *  (soft across, fading down its length to nothing) */
 type Pic = 'warm' | 'sun' | 'beam' | 'shaft';
@@ -147,43 +170,83 @@ const SHAFTS = [{ at: 0.24, w: 0.24, a: 1 }, { at: 0.56, w: 0.12, a: 0.75 }, { a
 export function drawLightBehind(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number): void {
   const { a, b, k } = mix;
   // (the sun goes in the passage's first part, and comes back in its last)
-  const sun = MOOD_LOOK[a].sun * (1 - passPart('sun', k)) + MOOD_LOOK[b].sun * (1 - passPart('sun', 1 - k)), moon = mixed(mix.rise ? { a, b, k: risePart('shaft', k) } : mix, 'shafts');
+  const sun = MOOD_LOOK[a].sun * (1 - passPart('sun', k)) + MOOD_LOOK[b].sun * (1 - passPart('sun', 1 - k)), moon = mix.rise ? Math.round(mixed({ a, b, k: risePart('shaft', k) }, 'shafts') * WASH_STEPS) / WASH_STEPS : mixed(mix, 'shafts'); // (in steps: a climb would compose it every frame)
   if (sun <= 0.01 && moon <= 0.01) return;
-  const ground = vh * GROUND_LINE, quality = ctx.imageSmoothingQuality;
+  // (each composed small, then stretched once: the glow and the three beams lie over one another, four soft pictures over the same half screen,
+  //  and cost a gold frame a quarter of its drawing. They move a pixel a second: composed again SKY_HZ times a second)
+  const ground = vh * GROUND_LINE, tick = Math.floor(t * SKY_HZ) / SKY_HZ;
+  if (sun > 0.01) staySky(ctx, 'sun', vw, ground, sun, tick, 'source-over');
+  if (moon > 0.025) staySky(ctx, 'moon', vw, ground, moon, tick, 'lighter');
+}
+
+const SKY_HZ = 6;
+/** view px a pixel of the composed sky stands for */
+const SKY_PX = 2;
+/** how far under the ground line a slanting beam's faded end reaches (a share of the ground line) */
+const SKY_DOWN = 1.06;
+const skies = new Map<'sun' | 'moon', { cv: HTMLCanvasElement; key: string }>();
+function staySky(ctx: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number, ground: number, strong: number, t: number, how: GlobalCompositeOperation): void {
+  if (typeof document === 'undefined') return;
+  const w = Math.ceil(vw / SKY_PX), h = Math.ceil((ground * SKY_DOWN) / SKY_PX), key = `${w}x${h}|${strong.toFixed(3)}|${lessMotion() ? 0 : t}`;
+  let s = skies.get(which);
+  if (!s || canvasLost(s.cv, 'sky light')) skies.set(which, (s = { cv: document.createElement('canvas'), key: '' }));
+  if (s.key !== key) {
+    if (s.cv.width !== w || s.cv.height !== h) {
+      s.cv.width = w;
+      s.cv.height = h;
+    }
+    const g = s.cv.getContext('2d');
+    if (!g) return;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, w, h);
+    g.scale(1 / SKY_PX, 1 / SKY_PX);
+    g.imageSmoothingQuality = 'low';
+    paintSky(g, which, vw, ground, strong, t);
+    s.key = key;
+  }
+  const quality = ctx.imageSmoothingQuality;
   ctx.save();
   ctx.imageSmoothingQuality = 'low';
-  const glow = sun > 0.01 ? pic('sun') : null;
+  ctx.globalCompositeOperation = how;
+  ctx.drawImage(s.cv, 0, 0, w, h, 0, 0, w * SKY_PX, h * SKY_PX);
+  ctx.restore();
+  ctx.imageSmoothingQuality = quality;
+}
+function paintSky(g: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number, ground: number, strong: number, t: number): void {
+  const glow = which === 'sun' ? pic('sun') : null, bar = pic(which === 'sun' ? 'beam' : 'shaft');
   if (glow) {
     // (low in the upper left; only the quarter of it that is in the view, down to the ground line)
     const r = Math.min(ground * 1.05, vw * 1.1);
-    ctx.globalAlpha = sun * 0.8;
-    ctx.drawImage(glow, 56, 56, 72, 72, -r / 8, -r / 8, (r * 9) / 8, (r * 9) / 8);
+    g.globalAlpha = strong * 0.8;
+    g.drawImage(glow, 56, 56, 72, 72, -r / 8, -r / 8, (r * 9) / 8, (r * 9) / 8);
   }
-  for (const [name, strong] of [['beam', sun * 0.72], ['shaft', moon * 0.2]] as const) {
-    const bar = strong > 0.005 ? pic(name) : null;
-    if (!bar) continue;
-    if (name === 'shaft') ctx.globalCompositeOperation = 'lighter';
-    SHAFTS.forEach((q, i) => {
-      const w = ground * q.w, drift = lessMotion() ? 0 : 0.03 * Math.sin(t * 0.06 + i * 2.1);
-      ctx.save();
-      ctx.globalAlpha = strong * q.a * (lessMotion() ? 1 : 0.85 + 0.15 * Math.sin(t * 0.21 + i * 1.7));
-      ctx.translate((q.at + drift) * vw, 0);
-      ctx.rotate(-0.3);
-      ctx.drawImage(bar, -w / 2, -ground * 0.06, w, ground * 1.08);
-      ctx.restore();
-    });
-  }
-  ctx.imageSmoothingQuality = quality;
-  ctx.restore();
+  if (!bar) return;
+  if (which === 'moon') g.globalCompositeOperation = 'lighter';
+  SHAFTS.forEach((q, i) => {
+    const w = ground * q.w, drift = lessMotion() ? 0 : 0.03 * Math.sin(t * 0.06 + i * 2.1);
+    g.save();
+    g.globalAlpha = strong * (which === 'sun' ? 0.72 : 0.2) * q.a * (lessMotion() ? 1 : 0.85 + 0.15 * Math.sin(t * 0.21 + i * 1.7));
+    g.translate((q.at + drift) * vw, 0);
+    g.rotate(-0.3);
+    g.drawImage(bar, -w / 2, -ground * 0.06, w, ground * 1.08);
+    g.restore();
+  });
 }
 
 /**
  * The light of the row over the finished view (screen space), `k` of the way from mood `a` to mood `b`: its wash; then the lamps', lanterns'
  * and candles' own light on what is near them (`cam`: the view's left top in the world)
  */
-export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number, sources: readonly LightSource[] = [], cam = { x: 0, y: 0 }): void {
-  // (the wash runs from the top left corner to (0.4 vw, vh))
-  fillView(ctx, wash(ctx, mix.a, mix.b, mix.k), vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
+export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number, sources: readonly LightSource[] = [], cam = { x: 0, y: 0 }, under: Under | null = null): void {
+  const both = under && washOver(under, mix, vw, vh);
+  if (both) {
+    const q = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
+    ctx.drawImage(both, 0, 0, both.width, both.height, 0, 0, vw, vh);
+    ctx.imageSmoothingQuality = q;
+  } else layWash(ctx, mix, vw, vh);
   const lit = mixed(mix, 'lights');
   if (!sources.length || lit <= 0.01) return;
   ctx.save();

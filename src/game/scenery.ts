@@ -2822,6 +2822,16 @@ export function takeVignette(world: number, vw: number, vh: number): HTMLCanvasE
   vignetteTaken = !!pic;
   return pic;
 }
+/**
+ * TAKE it for a layer laid STRAIGHT after renderOverlay, nothing between the two (World 5's light, w5LightLook.ts drawLightRow): the layer is
+ * baked over it and both are stretched as one picture, the same pixels for one full-screen draw where there were two. null, and nothing taken:
+ * no canvas, or a world whose overlay draws weather after the vignette.
+ */
+export function takeVignetteUnder(world: number, vw: number, vh: number): { pic: HTMLCanvasElement; key: string } | null {
+  const pic = typeof document === 'undefined' || !driftsBehind(world) ? null : vignettePic(vignetteCol(world), vw, vh);
+  vignetteTaken = !!pic;
+  return pic && { pic, key: vigKey };
+}
 /** the screen-edge darkening, stretched over the view */
 function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh: number) {
   const pic = vignettePic(col, vw, vh);
