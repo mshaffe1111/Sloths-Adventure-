@@ -14,9 +14,9 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { backdropBox, backdropFaults, crownFaults, CROWN_WORLDS, GREAT_TREE, TREE_ARCH, type Backdrop } from './backdrop.ts';
 import { drawTreeArt, warmTreeArt } from './greatTreeArt.ts';
 
-const G = 4600, X = 1500;
+const G = 5500, X = 1500;
 const layout = (backdrops: Backdrop[], more: Partial<DirectLayout> = {}) => (_s: Setting): DirectLayout => ({
-  width: 3000, height: 4900, spawn: { x: 160, floor: G }, exit: { x: 2800, floor: G },
+  width: 3000, height: 5800, spawn: { x: 160, floor: G }, exit: { x: 2800, floor: G },
   beats: [{ name: 'foot', x0: 0, x1: 3000, floors: [{ x0: 0, x1: 3000, y: G, style: 'moss_stone' }], backdrops }], ...more,
 });
 const TREE: Backdrop = { kind: 'greatTree', x: X, floor: G }, ARCH: Backdrop = { kind: 'treeArch', x: X, floor: G };
@@ -40,14 +40,19 @@ for (const s of ['normal', 'easy'] as const) {
 }
 
 test('faults: a tree over the edge or the top of the world, an arch on no floor, two trees; an arch in front of the tree is allowed; a crown in a world with no crown strips', () => {
-  const floor = [{ x: 0, y: G, width: 3000 }], W = { width: 3000, height: 4900 };
+  const floor = [{ x: 0, y: G, width: 3000 }], W = { width: 3000, height: 5800 };
   assert.deepEqual(backdropFaults([TREE, ARCH], floor, W), []);
   assert.deepEqual(backdropFaults([ARCH, TREE], floor, W), []);
   assert.match(backdropFaults([{ ...TREE, x: 600 }], floor, W).join(), /past the world/);
-  assert.match(backdropFaults([{ ...TREE, floor: 4000 }], [{ x: 0, y: 4000, width: 3000 }], W).join(), /over the world's top/);
+  assert.match(backdropFaults([{ ...TREE, floor: 5000 }], [{ x: 0, y: 5000, width: 3000 }], W).join(), /over the world's top/);
   assert.match(backdropFaults([{ ...ARCH, floor: G - 50 }], floor, W).join(), /no floor laid/);
   assert.match(backdropFaults([TREE, { ...TREE, x: X + 100 }], floor, W).join(), /overlaps/);
   assert.match(backdropFaults([ARCH, { ...ARCH, x: X + 100 }], floor, W).join(), /overlaps/);
+  // (the row's height: the tree stands on its foot, taller or shorter by a tenth at most; nothing else takes one)
+  assert.deepEqual(backdropFaults([{ ...TREE, tall: 5400 }], floor, W), []);
+  assert.deepEqual([backdropBox({ ...TREE, tall: 5000 }).y, backdropBox({ ...TREE, tall: 5000 }).h], [G - 5000, 5000]);
+  assert.match(backdropFaults([{ ...TREE, tall: 4000 }], floor, W).join(), /tall 4000/);
+  assert.match(backdropFaults([{ ...ARCH, tall: 755 }], floor, W).join(), /only a great tree/);
   assert.deepEqual(crownFaults({ from: 340, over: 420 }, 5), []);
   assert.deepEqual(crownFaults(undefined, 3), []);
   assert.match(crownFaults({ from: 340, over: 420 }, 3).join(), /no crown strips/);
@@ -67,7 +72,7 @@ test('the pictures: each has its box\'s own shape (never stretched), and every c
 
 test('one picture is one drawImage a frame, only its part in view, inside the picture; nothing before it has loaded', () => {
   const was = globalThis.Image, made: Array<{ onload?: () => void; naturalWidth: number; naturalHeight: number }> = [];
-  (globalThis as { Image: unknown }).Image = class { naturalWidth = 1056; naturalHeight = 2580; onload?: () => void; constructor() { made.push(this); } };
+  (globalThis as { Image: unknown }).Image = class { naturalWidth = 1056; naturalHeight = 3090; onload?: () => void; constructor() { made.push(this); } };
   try {
     warmTreeArt('greatTree');
     warmTreeArt('greatTree');
@@ -81,7 +86,7 @@ test('one picture is one drawImage a frame, only its part in view, inside the pi
       at(x, y);
       assert.equal(calls.length, 1);
       const [sx, sy, sw, sh, dx, dy, dw, dh] = calls[0];
-      assert.ok(sx >= 0 && sy >= 0 && sx + sw <= 1056 && sy + sh <= 2580, 'inside the picture');
+      assert.ok(sx >= 0 && sy >= 0 && sx + sw <= 1056 && sy + sh <= 3090, 'inside the picture');
       assert.ok(dx <= Math.max(x, box.x) && dx + dw >= Math.min(x + 585, box.x + box.w) - 0.01 && dy <= Math.max(y, box.y) && dy + dh >= Math.min(y + 1266, box.y + box.h) - 0.01, 'all of the view is covered');
       assert.ok(dw < 585 + 8 && dh < 1266 + 8, 'and no more');
     }
