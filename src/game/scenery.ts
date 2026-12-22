@@ -18,7 +18,7 @@ import { getScratch } from './scratch.ts';
 import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
-import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, setFailed, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { passPart, seamAt } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
@@ -2472,6 +2472,8 @@ function spareFits(im: Layer, n: number): void {
   for (const f of list) if (!live!.includes(f)) freeFit(f);
   fits.set(im, live!);
 }
+// (a set let go by paintedBackdrops.ts, a new stage's start or a third world's: its fits with it)
+onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); });
 function freeFits(im: Layer): void {
   for (const f of fits.get(im) ?? []) freeFit(f);
   if (going?.img === im) dropGoing();
