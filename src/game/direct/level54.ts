@@ -52,7 +52,7 @@ const HOME = 14, RISE = 85;
 /** the lip the crux starts from */
 const CRUX = 1200;
 /** a liana's swing a bar of four, Easy its own (as the web's toys: webHarness.ts) */
-const TEMPO: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0 };
+const TEMPO: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0, silent: true };
 const PETAL = 34;
 
 type Pt = { x: number; y: number };
@@ -117,10 +117,10 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   });
   beat('1c up the roots', 420, (at) => ({ floors: [ground(at(0), at(140), 1005), ground(at(140), at(270), 935), ground(at(270), at(420), 865)], flags: [f(at(345), 865)], petals: [petal(at(200), 935)] }));
 
-  // 2 GREEN OR SHINY: a miss is a shallow moss road with a step out at either end (the bed runs on under its steps)
+  // 2 GREEN OR SHINY: a miss is a shallow moss road and a step out at its far end (the bed runs on under the step)
   lip('pair', 865);
   beat('2 green or shiny', 500, (at) => ({
-    floors: [moss(at(0), at(500), 1035), ground(at(0), at(70), 950), ground(at(430), at(500), 950)], lianas: [{ x: at(188), top: 435, bottom: 845 }], silkLines: [{ x: at(350), top: 435, bottom: 845 }],
+    floors: [moss(at(0), at(500), 1035), ground(at(430), at(500), 950)], lianas: [{ x: at(188), top: 435, bottom: 845 }], silkLines: [{ x: at(350), top: 435, bottom: 845 }],
     petals: [petal(at(100), 865, 100), petal(at(270), 865, 110), petal(at(250), 1035)],
   }));
   // 2b THE FORK: the road itself dips and leads on under the bark; the bough over it ends at a green one. The shiny one hangs over the bough, nearer
@@ -177,14 +177,14 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
       floors: [...(u.floors ?? []), ground(at(184), at(308), 815)], climbs: u.climbs, pads: [{ id: 'five', at: leaves(at, 66, [88, 88, 88, 88, 88], TUNE_54.five, 690 + HOME).map((q, k) => (k === 3 ? { ...q, with: true as const } : q)) }],
     };
   });
-  // 5b TWO GREEN ONES, a perch no longer than a breath between them, all of it over the drop; from here the road goes down, into the dusk
-  beat('5b two green ones', 1290, (at) => {
-    const u = under(at, 605, 160, 1100);
+  // 5b TWO GREEN ONES, a perch between them long enough to land a flying swing on, all of it over the drop; from here the road goes down, into the dusk
+  beat('5b two green ones', 1660, (at) => {
+    const u = under(at, 605, 160, 1230);
     m.lips.two = { x: at(160), y: 605 };
     return {
-      floors: [ground(at(0), at(160), 605), ...(u.floors ?? []), ground(at(545), at(715), 620), ground(at(1100), at(1290), 690)], climbs: u.climbs,
-      lianas: [{ x: at(348), top: 175, bottom: 585 }, { x: at(890), top: 190, bottom: 600 }],
-      flags: [f(at(70), 605), f(at(1190), 690)], petals: [petal(at(260), 605, 110), petal(at(460), 605, 110), petal(at(800), 620, 110), petal(at(1000), 620, 110)],
+      floors: [ground(at(0), at(160), 605), ...(u.floors ?? []), ground(at(545), at(850), 620), ground(at(1230), at(1660), 690)], climbs: u.climbs,
+      lianas: [{ x: at(348), top: 175, bottom: 585 }, { x: at(1035), top: 190, bottom: 600 }],
+      flags: [f(at(70), 605), f(at(1500), 690)], petals: [petal(at(260), 605, 110), petal(at(480), 605, 110), petal(at(940), 620, 110), petal(at(1140), 620, 110)],
     };
   });
   // 6 THE ECHO: the first tune the other way round
@@ -193,48 +193,50 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     const u = under(at, 690, 0, 553);
     return { floors: u.floors, climbs: u.climbs, pads: [{ id: 'echo', echo: 'three', at: leaves(at, 110, [170, 165], TUNE_54.ask, 690 + HOME).map(({ x: a, y }) => ({ x: a, y })) }] };
   });
-  beat('6b one wide hop, down', 640, (at) => {
-    const u = under(at, 605, 200, 370, 200);
-    return { floors: [ground(at(0), at(200), 605), ...(u.floors ?? []), ground(at(370), at(640), 740)], climbs: u.climbs, flags: [f(at(110), 605), f(at(500), 740)], petals: [petal(at(285), 605, 110), petal(at(580), 740)] };
+  beat('6b one wide hop, down', 700, (at) => {
+    const u = under(at, 605, 300, 460, 140);
+    return { floors: [ground(at(0), at(300), 605), ...(u.floors ?? []), ground(at(460), at(700), 650)], climbs: u.climbs, flags: [f(at(150), 605), f(at(560), 650)], petals: [petal(at(380), 605, 110), petal(at(640), 650)] };
   });
   // 7 A SWING THAT LANDS ON A NOTE: two leaves, the doorbell's own ding dong
-  lip('swing', 740);
+  lip('swing', 650);
   beat('7 a swing onto a note', 652, (at) => {
-    const u = under(at, 740, 0, 652);
-    return { floors: u.floors, climbs: u.climbs, lianas: [{ x: at(188), top: 310, bottom: 720 }], pads: [{ id: 'swing', at: leaves(at, 430, [130], TUNE_54.ding, 830) }], petals: [petal(at(100), 740, 100), petal(at(300), 740, 110)] };
+    const u = under(at, 650, 0, 652);
+    return { floors: u.floors, climbs: u.climbs, lianas: [{ x: at(188), top: 220, bottom: 630 }], pads: [{ id: 'swing', at: leaves(at, 430, [130], TUNE_54.ding, 740) }], petals: [petal(at(100), 650, 100), petal(at(300), 650, 110)] };
   });
   // 7b DOWN INTO THE DUSK (the first of two rests): it gets quiet. Dot says hers on the way in, his lands on the pull
-  beat('7b down into the dusk', 1080, (at) => {
-    m.doorbell = at(960);
+  beat('7b down into the dusk', 1180, (at) => {
+    m.doorbell = at(1060);
     return {
-      floors: [ground(at(0), at(180), 830), ground(at(180), at(310), 955), ground(at(310), at(440), 1080), ground(at(440), at(1080), CRUX)],
-      flags: [f(at(90), 830), f(at(800), CRUX)], silkLines: [{ id: 'doorbell', x: m.doorbell, top: CRUX - 480, bottom: CRUX - 105 }],
-      says: [{ x: at(60), text: LINES_54.shut, story: 'Dot' }, { x: at(700), text: LINES_54.ring, story: 'Pokey', on: 'silk:doorbell' }],
-      petals: [petal(at(245), 955), petal(at(375), 1080), petal(at(600), CRUX)],
+      floors: [ground(at(0), at(180), 740), ground(at(180), at(310), 860), ground(at(310), at(440), 980), ground(at(440), at(570), 1095), ground(at(570), at(1180), CRUX)],
+      flags: [f(at(90), 740), f(at(900), CRUX)], silkLines: [{ id: 'doorbell', x: m.doorbell, top: CRUX - 480, bottom: CRUX - 105 }],
+      says: [{ x: at(60), text: LINES_54.shut, story: 'Dot' }, { x: at(800), text: LINES_54.ring, story: 'Pokey', on: 'silk:doorbell' }],
+      petals: [petal(at(245), 860), petal(at(505), 1095), petal(at(700), CRUX)],
     };
   });
 
-  // 8 RING THE BELL, THE CRUX (the turn, and the whole song): three webs one over the other between a lip and a tree. Shut and silent, all of it.
-  //   He rings: the tune, up to the right. A vine up the tree, a second line: he rings again: the tune comes back over his head, the other way
-  //   round. Up once more, and the answer across the top, home. A flag before each crossing
+  // 8 RING THE BELL, THE CRUX (the turn, and the whole song): three webs one over the other between two trees. Shut and silent, all of it.
+  //   He rings: the tune, up to the right. Up the tree's ledges, a second line: he rings again: the tune comes back over his head, the other way
+  //   round. Up the near tree, and the answer across the top, home. A flag before each crossing. (Ledges, on the trees' side, never a vine at the
+  //   web's side: at a vine's top the way on was one step off into the drop, flown 12-22)
   lip('bell', CRUX);
-  beat('8 ring the bell', 802, (at) => {
-    const BACK = 660, HOMEX = 10, y = CRUX, P = y - RISE, Q = P - 230, R = Q - RISE, R2 = R - 320, T = R2 - 48, u = under(at, y, 0, 602);
-    m.again = at(BACK + 80);
-    m.lips.back = { x: at(BACK), y: Q };
-    m.lips.home = { x: at(HOMEX), y: R2 };
+  beat('8 ring the bell', 862, (at) => {
+    const y = CRUX, P = y - RISE, Q = P - 190, R = Q - RISE, R2 = R - 380, T = R2 - 48, W = 602, u = under(at, y, 0, W, 110);
+    m.again = at(W + 88);
+    m.lips.back = { x: at(W), y: Q };
+    m.lips.home = { x: at(0), y: R2 };
     m.tower = { P, Q, R, R2, T };
     return {
-      floors: [...(u.floors ?? []), ground(at(602), at(802), P), bough(at(BACK), at(802), Q), bough(at(-180), at(BACK - 602), R), bough(at(-180), at(HOMEX), R2), bough(at(HOMEX + 606), at(804), T)],
-      climbs: [...(u.climbs ?? []), { x: at(BACK - 24), top: Q, bottom: P }, { x: at(HOMEX + 24), top: R2, bottom: R }],
-      silkLines: [{ id: 'again', x: m.again, top: Q - 480, bottom: Q - 105 }],
+      floors: [...(u.floors ?? []), ground(at(W), at(862), P), ground(at(767), at(862), P - 95), bough(at(W), at(747), Q),
+        bough(at(-260), at(0), R), { ...bough(at(-260), at(-165), R - 95), thin: 95 }, bough(at(-145), at(0), R - 190), bough(at(-260), at(-165), R - 285), bough(at(-145), at(0), R2), bough(at(W + 4), at(864), T)],
+      climbs: [...(u.climbs ?? []), ...(easy ? [{ x: at(W - 24), top: P, bottom: y + 110 }] : [])],
+      silkLines: [{ id: 'again', x: m.again, top: Q - 480, bottom: Q - 125 }],
       pads: [
         { id: 'bell', ring: { line: 'doorbell' }, at: leaves(at, 66, [106, 114, 108, 110], TUNE_54.bell, y + HOME) },
-        { id: 'back', echo: 'bell', ring: { line: 'again' }, at: leaves((dx) => at(BACK - dx), 66, [106, 114, 108, 110], TUNE_54.bell, Q + HOME).map(({ x: a, y: b }) => ({ x: a, y: b })) },
-        { id: 'home', at: leaves(at, HOMEX + 66, [104, 116, 106, 114], TUNE_54.home, R2 + HOME) },
+        { id: 'back', echo: 'bell', ring: { line: 'again' }, at: leaves((dx) => at(W - dx), 66, [106, 114, 108, 110], TUNE_54.bell, Q + HOME).map(({ x: a, y: b }) => ({ x: a, y: b })) },
+        { id: 'home', at: leaves(at, 66, [104, 116, 106, 114], TUNE_54.home, R2 + HOME) },
       ],
-      flags: [f(at(BACK + 40), Q), f(at(HOMEX - 60), R2)],
-      petals: [petal(at(740), P), petal(at(-90), R), ...up(at(HOMEX + 24), R, 170)],
+      flags: [f(at(W + 38), Q), f(at(-60), R2)],
+      petals: [petal(at(660), P), petal(at(-212), R - 95), petal(at(-70), R - 190), petal(at(-212), R - 285)],
     };
   });
   // 8b RING IT AGAIN: nobody needs it, and it is the brave way: a stair of leaves to a hidden bough no jump reaches
