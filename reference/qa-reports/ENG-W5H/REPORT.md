@@ -1,7 +1,7 @@
 # ENG-W5H: the breathing valley (5-8) and the one-screen rooms (5-9)
 
 **State:** built, code head `676cbf9f67f9e7046e49b40a2983749986d354e3` (cut on the join's J5 tree f80e45f5d, merged here) on `t-eng-w5h` (base `8b4c8a2d0`, t-eng-w5base). ENG-W5JOIN has it for J5; J3 holds 384cf5b1a.
-**Next step (whoever picks this up):** 1. After J5, the one-room and whole-level bars of 5-9 again: at 8f69a9746 most bots turn back for good at room 5's table (Found, not mine). 2. After J5, look at a step's post over a stack of rooms (5-9's stairwell): it must end on the first floor under it. 3. The toy bars on seeds 3-12 with 676cbf9f6 (only the ribbons and 5-97 have run them). 4. The difficulty meter's timed steps (dropped for 12-22 by the lead).
+**Next step (whoever picks this up):** 1. After J5, the one-room and whole-level bars of 5-9 again: at 8f69a9746 most bots turn back for good at room 5's table (Found, not mine). 2. After J5, look at a step's post over a stack of rooms (5-9's stairwell): it must end on the first floor under it. 3. 5-97 kid Normal seed 9: the bot, ENG-BOTS2's to commit (Found, not mine). 4. The difficulty meter's timed steps (dropped for 12-22 by the lead).
 
 ## For the level builder
 
@@ -82,6 +82,7 @@ The waits are worked out at the slow hop only.
 | 5-5 (a6534219a's level file), seeds 1-2; 5-9 (8ffc061e9's), seeds 1-3 | f83e307ea on 173290e33 | 18 of 18 and 27 of 27, no rescue |
 | leap.test, rudeRow, moonRow, w5Rooms; the leap toys seeds 1-3; tsc, generalitycheck | f83e307ea on 173290e33 | all pass; 135 runs, none rescued; PASS |
 | every World 5 toy bar, seeds 1-2; the ribbons, seeds 1-12 | 676cbf9f6 on f80e45f5d | bad 0 in every one (logs/leap-all-bars-2.txt) |
+| every other World 5 toy bar, seeds 3-12 | 676cbf9f6 | bad 0 in every one (logs/leap-bars-seeds-3-12.txt) |
 | 5-97, seeds 1-12 | 676cbf9f6 | 108 runs, 1 bad: kid Normal seed 9, the same with the leap off |
 | fallPrice, rudeRow; leap.test; 5-5 seed 1; 5-9 (8ffc061e9's) seeds 1-2 | 676cbf9f6 | 62 of 62; 8 of 8; 9 of 9; 18 of 18 |
 
@@ -102,7 +103,7 @@ Older, on earlier heads, not re-run: crowd cost at CPU x6, just before fa628f0f8
 - `tools/inspect/padRide.test.ts` test 27 (the breath toy, FIX-284) is red on the base too.
 - 5-9 at 8f69a9746 (DIRECT-59): seeds 1-3, 22 of 27 runs never get out of room 5, 3 more get home only after a rescue, 2 are clean. Room 5 is stuck the same at 0dc5f7365, before my leap went in (adult, seed 2). The cloth skill (rudeBot.ts) goes by the shrine's side, not the room's way, so he turns back at the table: DIRECT-59 knew it and ran with a stand-in. ENG-BOTS2's 1-way-on.patch, laid on it by hand, did not cure it.
 - 5-9 room 5: "there is no over", but a plain hop to the left goes over the table, through the 44 px between it and the cupboard (he is 48 tall). `thin: 220` or more closes it (tried 200, 204, 210: open; 220, 240: shut).
-- 5-97, kid Normal seed 9: one rescue, with the leap on or off.
+- 5-97, kid Normal seed 9: one rescue, with the leap on or off. THE BOT, not the toy or the engine: ENG-BOTS2's learnWidth (firsttimer.ts) takes one weak tap at a 60 px gap as "60 px needs a double", and the double then flies over the next 120 px shelf. Learning only from gaps of half a single's reach or more cures it (5-97 seeds 1-12 bad 0, botsWideGaps 5 of 5); sent to ENG-BOTS2, not committed here.
 
 ## Learned
 - A skill the bots learn for one level is tried with the other lanes' pieces before it is pushed: my leap flew over ENG-W5E's shut leaf webs, and only the join saw it. Then I cured only the webs and it failed on the ribbons an hour later: cure the whole kind (what may he NOT fly past?), and run every lane's bar.
@@ -113,4 +114,4 @@ Older, on earlier heads, not re-run: crowd cost at CPU x6, just before fa628f0f8
 - A bot's route that says "failed" looks like a hard level. Check the trace before the layout.
 
 ## Hours
-Start 9:26 AM ET. This page brought up to date 1:21 PM ET.
+Start 9:26 AM ET. This page brought up to date 1:30 PM ET.
