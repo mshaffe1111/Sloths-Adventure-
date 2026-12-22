@@ -38,18 +38,26 @@ const side = (m: AirMoves) => (STAND_SIDE + ASSIST.landSide * m.assist) * HERO_W
 const vine = { id: 9, x: LIP, topY: TOP_Y, bottomY: Y, vineType: 'tree_climb' } as Vine;
 
 /** fly it on the engine, away from the take-off `dir`; `each` sees every frame (how far out, how far down); the landing's piece, 0 for none */
+/** the bare world each case stands in now: laid again only when it changes (a solid piece never moves or breaks in a flight) */
+const laid = new Map<Case, string>();
+function lay(c: Case, pieces: Platform[], vines: Vine[]): void {
+  const key = JSON.stringify([pieces, vines]);
+  if (laid.get(c) === key) return;
+  laid.set(c, key);
+  c.r.bare(pieces.map((q) => ({ ...q })), vines.map((v) => ({ ...v })));
+}
 function fly(c: Case, kind: Kind, dir: 1 | -1, plan: Plan, B: Platform | null, deep: number, each?: (out: number, down: number, vy: number) => void, more: Platform[] = []): number {
   const { r } = c, e = r.e, p = r.p;
   setDifficulty(c.setting);
   const y0 = kind === 'ledge' ? Y : TOP_Y;
   if (kind === 'ledge') {
-    r.bare([P(1, dir > 0 ? LIP - 2000 : LIP, Y, 2000, 40), ...(B ? [{ ...B }] : []), ...more.map((q) => ({ ...q }))]);
+    lay(c, [P(1, dir > 0 ? LIP - 2000 : LIP, Y, 2000, 40), ...(B ? [B] : []), ...more], []);
     // his last frame standing on it: at a run (its slower beat, so the next frame is at full speed), a hair inside the overhang he stands on
     r.stand(LIP - dir * 200, Y);
     r.frame({ right: dir > 0, left: dir < 0 });
     Object.assign(p, { x: LIP + dir * (side(c.moves) - 0.01), y: Y, vx: dir * (PHYS.maxRun - PHYS.airDec / 30), vy: 0, grounded: true, facing: dir, jumpsLeft: 2 });
   } else {
-    r.bare([P(1, LIP - 1000, Y, 2000, 40), ...(B ? [{ ...B }] : [])], [{ ...vine }]);
+    lay(c, [P(1, LIP - 1000, Y, 2000, 40), ...(B ? [B] : [])], [vine]);
     // he takes hold from the ground (so the climb leaves him his coyote time) and climbs to just under where the vault takes over
     r.stand(LIP, Y);
     r.frame({});
