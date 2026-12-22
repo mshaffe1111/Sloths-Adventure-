@@ -1,6 +1,7 @@
 # ENG-W5T: World 5's small engine asks, 12-22
 
-**STATE:** every ask built, tested and pushed on `t-eng-w5t` (code head 40f45f49e), with World 5's join J3 merged in. **NEXT STEP:** ENG-W5JOIN takes it in J5.
+**STATE:** every ask built, tested and pushed on `t-eng-w5t` (code head bf47a6e1a, on J5). The soft-ground cure is in J5.1; the last three code commits are with ENG-W5JOIN for
+J6. **NEXT STEP:** ENG-W5JOIN takes them; 5-8 needs bf47a6e1a.
 
 ## For the level builder
 - **A parked trolley** rolls out the first time he sees it, on its own level, so its lesson is always said. Write nothing.
@@ -11,6 +12,8 @@
 - **The Butler speaks:** `says: [{ x, text, story: 'Butler' }]` with a butler within an upright screen of it. Tray butler: `trayButlers: [{ x, floor }]`.
 - **A hint after a while:** `says: [{ x, beforeX, text, story: 'Dot', after: 8, unless: 'rude:flower' }]`.
 - **A line that goes once he is past a place:** `says: [{ x, text, passX }]`: down once he stands on the ground (a table too) east of `passX`. Past `x`, never short of `beforeX`.
+- **Soft ground** may stand against a bank, a log or a drop: he is set down on a floor, or stands up where he sat. Write nothing.
+- **First-time lines** come on his own road: his level, or one drop below, the way he faces. A road may fold back over itself. Write nothing.
 - **A figure in the scene:** `figures: [{ name: 'seamstress' | 'butler', x, floor, facing: 1, size: 124 }]`. The Seamstress never under 124.
 - **A cup that rocks:** `props: [{ kind: 'cup', x, floor, rocks: true }]`.
 
@@ -29,6 +32,9 @@
 | nothing tall before the trolley | eb72d2278 | w5Play.ts `TROLLEY_GRASS` (it was a hedge of two 80 px ferns) |
 | the fall toy says its own double jump | cedb3a7b9 | direct/fallHarness.ts |
 | a line goes past a place | 40f45f49e | lay.ts `Say.passX`; sayPass.test.ts |
+| the pop off soft ground | e60ca70f0, bf47a6e1a | w5Play.ts `clearAt`, `clearOf`, `spared`; w5Kit.ts `SOFT.fling`, `.spare`; softPop.test.ts |
+| tips on his own road | 7b3b4b43e | w5Sight.ts |
+| the fall toy's last shelf | f9efd3224 | direct/fallHarness.ts |
 
 Toys: 5-97 what a fall costs, 5-98 the Butler and the figures. Stills: `node tools/engine/w5bshoot.mjs <dir> own|meet|voice|figure|cup|seam|acts`; it now uses a server
 already on the port, and `ORIENT=` takes one shape, so the shapes can be shot at once.
@@ -45,6 +51,19 @@ Counts are copied from the logs in `logs/`.
 - **Bots:** the trolley toy 5-83 54 runs and the orchid toy 5-86 108 runs, bad 0; the fall toy, every bot, seeds 1 to 3, all at the shrine, with and without the old 5-2.
 - **Stills opened by me, both ways:** `pics-trolley`, `pics-orchid`, `pics-butler`, `pics-figure` (320 wide too), `pics-cup`, `pics-seamstress`, `pics-dress` (5-1's four trolleys
   before and after, and parked).
+
+## The pop off soft ground (it held release A)
+5-4's soft floors are pits; the pop set him 34 px past the end, inside the bank, and he fell out of the world (ENG-W5C's find). **Why it got through:** the check "never inside
+something" was written for the trolley and knew only trolleys, and no test sat him on a real level's soft ground. Now one check covers every seat, and softPop.test.ts sits him on every
+soft floor and bed of every hand-made World 5 level as it joins.
+- Sits on 5-1 to 5-4 (line A), both settings: before, 127 bad of 592; after, 0 of 592. Chairs, dining seats and trolley seats there: 2520 sits, 0 bad.
+- 5-5 to 5-9, after: 0 bad, but for 8 of 5-8's 524 petal sits, where a still thumb drops as the petal folds (the same before; told ENG-W5H). 5-5's bed had it too: 6 of 12 before.
+- Counts and scripts: `pop/`. Stills of three pops: `pics-pop`. Six bots on each of 5-1 to 5-4: 24 of 24 to the shrine; two rescues, the same without the cure (ENG-WATCH3: the bot).
+- **A slip of mine:** the first cure also kept petals from taking him again; fixed in bf47a6e1a before 5-8 joined.
+
+## Tips on his own road
+5-7's leaves were spoken of at 0.4 s, nine storeys early. After: every tip on its own storey, in four plays. On 5-1 to 5-4 and 16 toys, one seed: no lesson lost. 66 test files: 65 green,
+the one red a slip of mine, fixed and re-run (`logs/world5-tips.txt`). `lines.mts` prints where each line is said. Not run on this head: the lock (no layout code), drawcheck, the wide sweep.
 
 ## A test whose words I changed
 `rowsRow.test.ts` "a fall into the pond is a life" held the old price. It now says the lead's new one, and that `fall: 'life'` still costs a life. The lead read it.
@@ -69,4 +88,7 @@ Counts are copied from the logs in `logs/`.
 - Run the new test once more after the last edit, before the push: one commit went out with its own test red for a minute.
 - A toy must say every move it asks for: mine leaned on another level's line and went red when that level was rebuilt.
 
-**Hours:** 10:30 AM to 12:37 PM ET, 12-22. No Hugging Face spend.
+- Doubt a clean count: my first toy comparison said "same" on 32 toys because it had never laid them. Plant a fault and see it caught.
+- Before and after on the real levels finds what the rule's own test cannot: the first tips rule lost 5-3's stump lesson and made the cookie line late.
+
+**Hours:** 10:30 AM to 12:38 PM and 12:56 PM to 2:33 PM ET, 12-22. No Hugging Face spend.
