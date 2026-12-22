@@ -29,11 +29,42 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the feast's cubes, crea
   assert.ok(sim.p.x >= 4000, `stopped at x ${sim.p.x.toFixed(0)}`);
 });
 
-test("the web and the steam are on the rooms' list of pieces to start again, and only pieces that keep ENG-W5H's contract are (ENG-W5E's, ENG-W5F's)", () => {
+test("the web, the feast and the steam are on the rooms' list of pieces to start again, each once it is made (ENG-W5E's, ENG-W5D's, ENG-W5F's)", () => {
   const src = readFileSync(new URL('./w5Play.ts', import.meta.url), 'utf8'), eng = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
   assert.match(src, /if \(this\.web\) this\.roomPieces\.push\(this\.web\);/);
   assert.match(eng, /if \(this\.dare && this\.w5\?\.rooms\) this\.w5\.roomPieces\.push\(this\.dare\);/);
   // (each line above runs after the thing it names is made)
+  assert.match(src, /if \(this\.feast\) this\.roomPieces\.push\(this\.feast\);/);
+  assert.ok(src.indexOf('this.feast = ') < src.indexOf('this.roomPieces.push(this.feast)'));
   assert.ok(src.indexOf('this.web = new W5Pads(') < src.indexOf('this.roomPieces.push(this.web)'));
   assert.ok(eng.indexOf('this.w5 = this.proto?.w5') < eng.indexOf('this.startPieces();'));
+});
+
+// ── a real room with other lanes' pieces in it ──
+/** one room, 1000..1430, over a low floor: what `more` lays in it stands between its two doors */
+const roomed = (more: object, gap: [number, number], far = 900) => (_s: Setting): DirectLayout => ({
+  width: 3000, height: 1600, spawn: { x: 300, floor: 900 }, exit: { x: 2800, floor: far },
+  beats: [
+    { name: 'before', x0: 0, x1: gap[0], floors: [{ x0: 0, x1: gap[0], y: 900, style: 'moss_stone' }], flags: [{ x: 600, floor: 900 }] },
+    { name: 'the room', x0: gap[0], x1: gap[1], ...more, rooms: [{ x0: 1000, x1: 1430, top: 560, bottom: 1010, door: { x: 1025, floor: 900 }, out: { x: 1410, floor: far } }] } as DirectLayout['beats'][number],
+    { name: 'after', x0: gap[1], x1: 3000, floors: [{ x0: gap[1], x1: 3000, y: far, style: 'moss_stone' }] },
+  ],
+});
+type RoomW5 = { rooms: { at: number }; miss(why: string): boolean; feast: { st: { cookies: unknown[]; jellies: unknown[] } } | null };
+for (const s of ['normal', 'easy'] as const) test(`${s}: in a real room a miss puts a broken cookie back whole, its clock with it, and him at the door (ENG-W5H's room, ENG-W5D's cookie)`, () => {
+  const sim = chairToy(CHAIR_TOY, roomed({ floors: [{ x0: 1100, x1: 1350, y: 975, style: 'moss_stone' }], cookies: [{ x0: 1160, y: 900 }] }, [1100, 1350]), s);
+  const w5 = sim.e.w5 as unknown as RoomW5, cookie = () => sim.platforms.find((q) => q.type === 'fragile')!;
+  for (let i = 0; i < 90; i++) sim.frame();
+  sim.stand(1030, 900);
+  for (let i = 0; i < 10; i++) sim.frame();
+  assert.equal(w5.rooms.at, 0, 'he is in the room');
+  const whole = JSON.stringify(cookie()), clock = JSON.stringify(w5.feast!.st.cookies);
+  sim.stand(1225, cookie().y);
+  for (let i = 0; i < 120 && !cookie().broken; i++) sim.frame();
+  assert.ok(cookie().broken, 'it broke under him');
+  assert.equal(w5.miss('planted'), true, 'the room takes it');
+  for (let i = 0; i < 40; i++) sim.frame();
+  assert.ok(Math.abs(sim.p.x - 1025) < 30 && Math.abs(sim.p.y - 900) < 2, `back at the door (${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)})`);
+  assert.equal(JSON.stringify(cookie()), whole, 'whole again');
+  assert.equal(JSON.stringify(w5.feast!.st.cookies), clock, 'and fresh');
 });
