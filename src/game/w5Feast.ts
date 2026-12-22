@@ -206,9 +206,12 @@ export const shellTop = (b: { y: number }, t: number): number => b.y - BEETLE.up
 
 // ───────────────────────────── the sniff ─────────────────────────────
 
-/** `n`: how many times he was tugged back (the line to say; a sniff he jumps out of first is not one) */
+/** `n`: how many of the three lines have been read (FeastPlay.heard): the next tug says the one after. A sniff he jumps out of, or a line
+ *  Dot's queue never showed, is not one */
 export interface SniffState { done: boolean[]; on: { i: number; t: number; x: number; dir: 1 | -1 } | null; since: number; n: number }
 export const newSniff = (n: number): SniffState => ({ done: Array.from({ length: n }, () => false), on: null, since: Infinity, n: 0 });
+/** the sniffs' three lines, in order (Dot, Pokey, Dot) */
+const SNIFF_LINES: readonly string[] = [FEAST_TEACH.sniff1, FEAST_TEACH.sniff2, FEAST_TEACH.sniff3];
 /** which cake he bumps this frame: walking on the ground into its side at its floor, or -1 */
 export function bumped(cakes: readonly SniffCake[], p: { x: number; y: number; grounded: boolean }, steer: -1 | 0 | 1): number {
   if (!p.grounded || steer === 0) return -1;
@@ -226,8 +229,7 @@ export function stepSniff(s: SniffState, cakes: readonly SniffCake[], p: { x: nu
   const u = Math.max(0, Math.min(1, (t - SNIFF.lean) / SNIFF.tug));
   const x = s.on.x - s.on.dir * SNIFF.back * (1 - (1 - u) * (1 - u));
   if (t >= end) return { s: { ...s, on: null, since: 0 }, x, ended: true };
-  const tugged = s.on.t < SNIFF.lean && t >= SNIFF.lean;
-  return { s: { ...s, on: { ...s.on, t }, since: 0, n: s.n + (tugged ? 1 : 0) }, x, ...(tugged ? { tugged: true as const } : {}) };
+  return { s: { ...s, on: { ...s.on, t }, since: 0 }, x, ...(s.on.t < SNIFF.lean && t >= SNIFF.lean ? { tugged: true as const } : {}) };
 }
 
 // ───────────────────────────── LET IT BREAK: the flight ─────────────────────────────
@@ -586,8 +588,9 @@ export interface FeastHost {
   /** a fresh tap or flick this frame (a Jump pressed as he touches a cake is his: no sniff begins) */
   poke?: boolean;
   tip(key: string, text: string, seconds: number): void;
-  /** a story line for this very moment, by its speaker (the sniffs, LET IT BREAK's two): once a stage, as tip */
-  say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number): void;
+  /** a story line for this very moment, by its speaker (the sniffs, LET IT BREAK's two): once a stage, as tip. `again`: said each time it is
+   *  asked till it has been shown (true back: it was, in an earlier play, and is not said) */
+  say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number, again?: true): boolean | void;
   sfx(kind: 'puff' | 'crack' | 'free' | 'wiggle' | 'cake'): void;
 }
 export interface RoomBox { x0: number; x1: number; y0: number; y1: number }
@@ -657,6 +660,8 @@ export class FeastPlay {
     for (const d of this.row.drops) by(Math.min(d.x0, d.x1), Math.max(d.x0, d.x1), d.y - 8, d.foot);
   }
 
+  /** Dot's guide has shown this line long enough to read (engine.ts takeShown): a sniff's line is said only now */
+  heard(text: string) { if (text === SNIFF_LINES[this.st.sniff.n]) this.st.sniff = { ...this.st.sniff, n: this.st.sniff.n + 1 }; }
   /** a respawn, or set down somewhere new: he is let go, the jellies are still. (A cake sniffed stays sniffed; the cookies are the engine's) */
   letGo() {
     this.st.fling = null;
@@ -747,8 +752,8 @@ export class FeastPlay {
     if (r.began) h.sfx('puff');
     if (r.tugged) {
       h.sfx('wiggle');
-      const line = [FEAST_TEACH.sniff1, FEAST_TEACH.sniff2, FEAST_TEACH.sniff3][s.sniff.n - 1];
-      if (line) h.say?.('tip:' + line, line, s.sniff.n === 2 ? 'Pokey' : 'Dot', 2.6);
+      const line = SNIFF_LINES[s.sniff.n];
+      if (line && h.say?.('tip:' + line, line, s.sniff.n === 1 ? 'Pokey' : 'Dot', 2.6, true)) this.heard(line);
     }
   }
 }

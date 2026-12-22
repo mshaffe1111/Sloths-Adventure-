@@ -11,7 +11,7 @@ import { drawSentrySprite } from './sentrySprite.ts';
 import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
-import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
+import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard, tipKept } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
 import { FERN_HMM, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
@@ -6139,6 +6139,7 @@ export class GameEngine {
    */
   private takeShown() {
     for (const text of takeGuideShown()) {
+      this.w5?.feast?.heard(text); // (ENG-W5D: a sniff's line is said once it has been read)
       // (which of Dot's lines was really shown, for the testers' "did Dot's tips help?": recorderLabels.ts)
       if (recorder.on) recorder.event('dot', dotLogId(text, this.currentStage.config.id));
       const i = this.stuckSent.findIndex((s) => s.text === text);
@@ -11699,8 +11700,8 @@ export class GameEngine {
         this.guide(text, seconds);
       },
       // (ENG-W5D: the feast's story lines, each by its speaker, seen on every help setting: GuideOpts.laid)
-      say: (key, text, who, seconds) => {
-        if (tipHeard(id, key)) return;
+      say: (key, text, who, seconds, again) => {
+        if (again ? tipKept(id, key) : tipHeard(id, key)) return true;
         markTipHeard(id, key);
         this.guide(text, seconds, { who, laid: true });
       },

@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import type { Setting } from './direct/lay.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { guideShown, takeGuideShown } from './guideShown.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { COOKIE_ROW, COOKIE_TOY, FEAST_ROW, FEAST_TOY, FEAST_TOYS, HILL_ROW, HILL_TOY, JELLY_ROW, JELLY_TOY, SNIFF_ROW, SNIFF_TOY } from './direct/feastHarness.ts';
@@ -256,6 +257,18 @@ for (const s of BOTH) {
     assert.deepEqual(said(), [], 'jumped out before the tug: no line');
     for (const x of SNIFF_ROW.cakes.slice(1)) { K().st.sniff.since = 99; kid.stand(x - 100, SNIFF_ROW.floor); for (let k = 0; k < 90; k++) kid.frame({ right: true }); }
     assert.deepEqual(said(), [FEAST_TEACH.sniff1, FEAST_TEACH.sniff2]);
+    // a line is said once it has been on the screen long enough to read (Dot's own report, guideShown.ts), not when it is sent: one her queue
+    // never showed is said again at the next cake, and nobody hears line two first (the lead, from DIRECT-53's six plays)
+    const slow = toy(SNIFF_TOY, s), cake = (i: number) => { w5(slow).feast.st.sniff.since = 99; slow.stand(SNIFF_ROW.cakes[i] - 100, SNIFF_ROW.floor); for (let k = 0; k < 90; k++) slow.frame({ right: true }); };
+    const sent: string[] = [];
+    (slow.e as unknown as { guide(l: string): void }).guide = (l) => { sent.push(l); }; // (a page whose queue has not shown it yet)
+    cake(0);
+    cake(1);
+    assert.deepEqual(sent, [FEAST_TEACH.sniff1, FEAST_TEACH.sniff1], 'sent and never shown: the next cake says it');
+    guideShown(FEAST_TEACH.sniff1);
+    slow.frame({});
+    cake(2);
+    assert.deepEqual(sent, [FEAST_TEACH.sniff1, FEAST_TEACH.sniff1, FEAST_TEACH.sniff2], 'shown: the next cake answers it');
     t.diagnostic(`COUNTS ${s}: sniffs ${sniffs} in the air ${air} falls 0; the longest ${longest.toFixed(2)} s`);
   });
 
@@ -330,13 +343,17 @@ test('ROOM-RESTART: in the middle of a wobble, a sniff, a throw, a crack or a br
     put(used); put(fresh);
     w5(fresh).feast.restartRoom(box, 0);
     w5(used).calm(); w5(fresh).calm();
+    // (two games at once here, one on a page: each reads only its own "shown" reports, guideShown.ts)
+    takeGuideShown();
+    const shown = new Map<RealPlay, readonly string[]>();
+    const own = (sim: RealPlay, pad: Parameters<RealPlay['frame']>[0]) => { shown.get(sim)?.forEach(guideShown); sim.frame(pad); shown.set(sim, takeGuideShown()); };
     // the same thumb on both for 10 s, over the first of whatever the toy has
     const from = R.bridges[0]?.x0 ?? R.cookies[0]?.x ?? R.sniffs[0]?.x ?? R.beetles[0]?.x;
     const y = R.bridges[0] ? JELLY_ROW.floor : R.cookies[0]?.y ?? R.sniffs[0]?.y ?? (R.beetles[0]?.y);
     for (const sim of [used, fresh]) sim.stand(from - 160, y);
     for (let k = 0; k < 300; k++) {
       const pad = k % 40 < 25 ? { right: true } : k % 40 < 30 ? { left: true } : {};
-      used.frame(pad); fresh.frame(pad);
+      own(used, pad); own(fresh, pad);
       assert.deepEqual([used.p.x, used.p.y, used.p.vx, used.p.vy], [fresh.p.x, fresh.p.y, fresh.p.vx, fresh.p.vy], `${id} ${s} frame ${k}`);
       assert.deepEqual(F.st, w5(fresh).feast.st, `${id} ${s} frame ${k}: the state`);
       for (const q of plats(used)) assert.equal(q.y, plat(fresh, q.id).y);
