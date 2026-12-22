@@ -2228,16 +2228,28 @@ export class GameEngine {
   }
 
   /**
-   * HIS THUMB, TAKEN FOR A MOMENT (a sniff, a soft seat, a trap chair, a cloth: kitControls, w5Controls): what a scripted beat clears of what
+   * HIS THUMB, TAKEN FOR A MOMENT (a sniff, a soft seat, a trap chair, a cloth, Meeca's trunk, a slide: every step that writes into
+   * input.state is asked between heldMask and takeThumb): what a scripted beat clears of what
    * he HOLDS is cleared for that frame alone and given back at its end. A finger that has not moved sends nothing again, so cleared for good
    * he stood till the child lifted and pressed once more (DIRECT-53, 5-3; heldThumb.test.ts). Between frames the input always says what is
    * really held, so a lift or a turn during the beat counts as it comes. A press (a jump, a tap) is used up as before
    */
-  private thumbTaken: Array<(typeof HELD)[number]> = [];
+  private thumbTaken = 0;
+  /** what is held now, a bit for each of HELD */
+  private heldMask(): number {
+    const s = this.input.state;
+    let m = 0;
+    for (let i = 0; i < HELD.length; i++) if (s[HELD[i]]) m |= 1 << i;
+    return m;
+  }
+  /** what was held before a step (its heldMask) and is not now, the step took */
+  private takeThumb(before: number) {
+    if (before) this.thumbTaken |= before & ~this.heldMask();
+  }
   private giveBackThumb() {
-    if (!this.thumbTaken.length) return;
-    for (const k of this.thumbTaken) this.input.state[k] = true;
-    this.thumbTaken.length = 0;
+    if (!this.thumbTaken) return;
+    for (let i = 0; i < HELD.length; i++) if (this.thumbTaken & (1 << i)) this.input.state[HELD[i]] = true;
+    this.thumbTaken = 0;
   }
 
   private updateGame(dt: number) {
@@ -2323,12 +2335,18 @@ export class GameEngine {
     if (this.stepEntrance(dt)) return;
     this.input.update(dt);
     if (this.dotRun) return this.stepDot(dt);
-    if (this.slideRun?.sliding) return this.stepSlide(dt);
+    const held0 = this.slideRun || this.mc ? this.heldMask() : 0;
+    if (this.slideRun?.sliding) {
+      this.stepSlide(dt);
+      this.takeThumb(held0);
+      return;
+    }
     if (this.slideRun) this.slideRun.side(dt, this.player, this.input.state);
     // 4-9's spire doors (spire/spireDoor.ts): in at a mouth with Up; while he is inside, the stage is held and the spire turns
     if (this.spire?.doors?.length && this.stepSpireDoor(dt)) return;
     // Meeca's stage: she cannot fight, and while the card, a catch or the ending is on, the controls are not hers
     if (this.mc) this.mc.filter(this.input.state as MeecaControls);
+    this.takeThumb(held0);
     {
       // what his thumb holds, for a pause in mid-air (pause / resume)
       const inp = this.input.state;
@@ -2402,10 +2420,10 @@ export class GameEngine {
     if (!this.arriving) this.lessonTick();
     // the puzzle kit reads the intents again (puzzlePlay.ts control): a tap by a piece uses it, and carrying, the jump and kick throw
     if (this.kit || this.w5) {
-      const s = this.input.state, held = HELD.filter((k) => s[k]);
+      const held = this.heldMask();
       if (this.kit) this.kitControls();
       if (this.w5) this.w5Controls();
-      for (const k of held) if (!s[k]) this.thumbTaken.push(k); // (given back as the frame ends: giveBackThumb)
+      this.takeThumb(held); // (given back as the frame ends: giveBackThumb)
     }
     // a vine field's pods, its torn clusters' fall and its gates (fieldPlay.ts)
     if (this.field) {

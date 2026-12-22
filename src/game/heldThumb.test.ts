@@ -100,6 +100,26 @@ test('a trap chair of the puzzle kit: wiggled free with the thumb still on the g
   assert.ok(x - sim.p.x > 40, `she walks on: ${(x - sim.p.x).toFixed(0)} px`);
 });
 
+test("Meeca's trunk: a slide held at a carving spot waits a moment, then walks her away, the finger never lifted", () => {
+  setDifficulty('normal');
+  const sim = new RealPlay('5-M', 1);
+  Object.assign(sim.e, { viewCssW: 844, viewCssH: 390, introT: 99 });
+  sim.e.applyZoom();
+  const bot = new MeecaBot(sim);
+  bot.card();
+  const { mc } = sim.e as unknown as { mc: MeecaPlay };
+  // (put at the trunk she carves next)
+  const tr = (mc as unknown as { next: { standX: number; standY: number } }).next;
+  sim.stand(tr.standX, tr.standY);
+  for (let i = 0; i < 3; i++) sim.frame();
+  assert.ok(mc.carveSpot, 'she stands at a trunk');
+  for (let i = 0; i < 12; i++) sim.frame();
+  sim.useRealInput();
+  const x = sim.p.x;
+  for (let i = 0; i < 45; i++) sim.frame({ left: true });
+  assert.ok(x - sim.p.x > 80, `she walked ${(x - sim.p.x).toFixed(0)} px`);
+});
+
 // EVERY WORLD 5 TOY, every lane's beats (a cloth he ducks under, a pour he dozes by, a chair that follows, a trolley, a spider's bow, rooms,
 // webs, moon steps ...): a thumb on the glass, right or slid down, hops now and then. After every frame the input still says what is held
 test('every World 5 toy, both settings: whatever a beat takes of a held thumb is given back the same frame', (t) => {
@@ -113,10 +133,10 @@ test('every World 5 toy, both settings: whatever a beat takes of a held thumb is
     let sim: RealPlay;
     try { sim = withFixtureConfig(threadFixtureLevel(id), () => new RealPlay(id, 1)); } finally { delete DIRECT_LEVELS[id]; }
     const inp = sim.useRealInput();
-    const e = sim.e as unknown as { giveBackThumb(): void; thumbTaken: string[]; irisOpen?: number };
+    const e = sim.e as unknown as { giveBackThumb(): void; thumbTaken: number; irisOpen?: number };
     let n = 0;
     const give = e.giveBackThumb.bind(sim.e);
-    e.giveBackThumb = () => { if (e.thumbTaken.length) n++; give(); };
+    e.giveBackThumb = () => { if (e.thumbTaken) n++; give(); };
     let was = inp.state.right;
     for (let k = 0; k < 30 * 25 && !sim.died; k++) {
       const down = k % 90 > 60, hop = !down && k % 45 < 8;
@@ -138,8 +158,8 @@ test('every World 5 toy, both settings: whatever a beat takes of a held thumb is
 });
 
 test('planted: nothing given back, and the input forgets the thumb at the first sniff: RED', () => {
-  const sim = toy(SNIFF_TOY, 'normal'), inp = sim.useRealInput(), e = sim.e as unknown as { giveBackThumb(): void; thumbTaken: string[] };
-  e.giveBackThumb = () => { e.thumbTaken.length = 0; };
+  const sim = toy(SNIFF_TOY, 'normal'), inp = sim.useRealInput(), e = sim.e as unknown as { giveBackThumb(): void; thumbTaken: number };
+  e.giveBackThumb = () => { e.thumbTaken = 0; };
   sim.stand(SNIFF_ROW.cakes[0] - 130, SNIFF_ROW.floor);
   for (let k = 0; k < 120; k++) sim.frame({ right: true });
   assert.ok(!inp.state.right);
