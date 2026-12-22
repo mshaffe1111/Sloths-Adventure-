@@ -45,6 +45,7 @@ import { STAGE_PANELS } from '../storyStage.ts';
 import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
 import { gateFaults, layGate, layMonkeys, layVeils, notchFaults, veilFaults, type FruitRow, type GateRow, type MonkeyRow, type VeilRow } from './cliffKeep.ts';
 import type { Gate } from '../pieces/gatePiece.ts';
+import { FALL_PRICES, WORLD_FALL, type FallPrice, type FallPrices } from '../fallPrice.ts'; // ENG-W5T
 import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
@@ -308,6 +309,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
    *  floor at `floor`, a table he ducks and creeps under (5-6; w5RudeLay.ts). See groundCloths, longCloths */
   cloths?: Array<NonNullable<FeastBeat['cloths']>[number] | NonNullable<RudeBeat['cloths']>[number]>;
   name: string; x0: number; x1: number;
+  /** what a fall inside this beat's stretch costs, where it is not the level's (DirectLayout.fall) */
+  fall?: FallPrice;
   floors?: Floor[]; roots?: Root[]; climbs?: Climb[]; dark?: Dark[]; animals?: Prowler[]; ferns?: Spot[]; flags?: Spot[]; hearts?: Spot[];
   /** A THING CARRIED TO A WANT (ENG-39B B2; 3-9's pangolin pup carried down to its mum): the thing (`item`, the puzzle kit's: picked up
    *  with a tap, carried, his hands full: no jump) lies at `at`; the want whose id is `id` takes it at `to` (a kept trader, PieceSpec
@@ -684,6 +687,10 @@ export interface DirectLayout {
   /** the BORDER of the hunted ground (hush.ts): past this x (the way `dir` says, +1 by default) the hum and the glowworm light fade out
    *  and the picture cools; back over it, warm again */
   border?: { x: number; dir?: 1 | -1 };
+  /** WHAT A FALL COSTS (fallPrice.ts, ENG-W5T): every drop of the level, off its bottom or into its water. 'heart': one heart and back on the
+   *  ledge he left (Easy: nothing lost); 'rest': one heart and back at his last rest; 'life': a life. Unset: the world's own (World 5 'heart',
+   *  Worlds 1 to 4 'life'). A beat's own `fall` wins over its stretch */
+  fall?: FallPrice;
   beats: Beat[];
   /** the words the stage's count is said in (the counter and the end card: "Grandma's things"); unset: the world's own (stagePlan.ts) */
   count?: { one: string; many: string };
@@ -1580,6 +1587,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(rocks.length || sprays.length || chimes.length || patience.length || monkeys.length || fruit.length || veils.length ? { w4: { ...(monkeys.length ? { monkeys } : {}), ...(fruit.length ? { fruit } : {}), ...(veils.length ? { falls: veils } : {}), ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}), ...(patience.length ? { patience } : {}) } } : {}),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
+  // (ENG-W5T: what a fall costs, the level's or its world's, and a beat's own; none said and none of the world's: the stage carries nothing)
+  for (const [f, what] of [[L.fall, 'the level'] as const, ...L.beats.map((b) => [b.fall, `beat '${b.name}'`] as const)]) if (f !== undefined && !FALL_PRICES.includes(f)) throw new Error(`direct level ${config.id}: ${what}: a fall costs ${FALL_PRICES.join(', ')}, not '${f}'`);
+  const fallAll = L.fall ?? WORLD_FALL[config.worldIndex], fallAt = L.beats.filter((b) => b.fall !== undefined).map((b) => ({ x0: b.x0, x1: b.x1, price: b.fall! }));
+  const fallPrice: FallPrices | null = fallAll !== undefined || fallAt.length ? { all: fallAll ?? 'life', ...(fallAt.length ? { at: fallAt } : {}) } : null;
   return {
     // (a goal the design sets (LevelConfig.countSet) is asked on Easy as the game asks it, round(goal x 0.6) (goals.ts heldEasyGoal,
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
@@ -1598,6 +1609,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(glints.threads.length || glints.ledges.length ? { glints } : {}),
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
+    ...(fallPrice ? { fallPrice } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }
