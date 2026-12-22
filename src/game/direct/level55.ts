@@ -62,7 +62,7 @@ const glide = (x: number, y: number, mid: number, ty: number, shares: readonly n
 /** the heights (y of a top; y grows down) */
 export const Y = {
   start: 2700, first: 2650, basin: 2640, high: 2320, second: 2450, low: 2250, lip: 2146, perch: 2292, soft: 2176, third: 2366, bank: 2044, lamps: 2060,
-  swing: 2136, stair: 1600, look: 1320, foot: 1500, wilted: 1120, islet: 1012, mid: 908, top: 1159, last: 1043, height: 3300,
+  swing: 2136, stair: 1600, look: 1320, foot: 1500, wilted: 1120, islet: 1012, mid: 908, top: 1305, last: 1189, height: 3300,
 } as const;
 /** where each piece stands */
 export const X = {
@@ -169,13 +169,13 @@ export function build55(s: Setting): DirectLayout {
   //   flies over it; the stump's secret is behind him where he lands, for whoever looks back
   const dusk = 12180 + D;
   beat('5d the lamps', dusk, 11900, {
-    floors: [bough(dusk, 11520, Y.lamps), bough(11520, 11900, 1990)], flags: [at(F.lamps, 1990)], stumps: [{ x: 11350, floor: Y.lamps, id: 'lamps' }],
+    floors: [bough(dusk, 11520, Y.lamps), bough(11520, 11900, 1990)], flags: [at(F.lamps, 1990)], stumps: [{ x: 11800, floor: 1990, id: 'lamps' }],
     petals: [petal(11440, Y.lamps, 70), petal(11620, 1990, 60)],
   });
 
   // 5e THE FULL LEAP again, off the lamps, with less time after it: the bough he lands on crumbles, solid wood right behind it. On Easy it holds
   beat('5e the full leap', 11900, 12700, {
-    floors: [{ ...bough(12490 - more(200), 12590, Y.swing), ...(easy ? {} : { crumble: true as const }) }, bough(12590, 12700, Y.swing)], flags: [at(12648, Y.swing)], petals: [petal(11990, 1990, 90), petal(12170, 1990, -45)],
+    floors: [{ ...bough(12480 - more(200), 12590, Y.swing), ...(easy ? {} : { crumble: true as const }) }, bough(12590, 12700, Y.swing)], flags: [at(12648, Y.swing)], petals: [petal(11990, 1990, 90), petal(12170, 1990, -45)],
   });
 
   // 5f TWO LIANAS over the valley, and the climb they fly him into: its wall stands right after, so whoever leaves the second one high comes
@@ -210,9 +210,16 @@ export function build55(s: Setting): DirectLayout {
     floors: [bark(X.two - 145 - wide, X.two + 145 + wide, Y.islet + 168), bough(m, m + 210, Y.mid)],
     steam: [{ x: X.two, floor: Y.islet + 168, top: Y.mid - 168, breath: { rest: CRUX, offset: 3.8 } }],
   });
-  const far2 = m + 210 + 643, drop = Y.mid + 146, k = far2 + 170 + 280 + 120 + 140 + 120 + 80, q = k + 420, z = q + 460, edge = m + 210;
-  beat('7d the full leap', edge, far2 + 170, { floors: [bough(far2 - more(200), far2 + 170, drop)], petals: [petal(edge + 110, Y.mid, 90), petal(edge + 260, Y.mid, -45)] });
-  beat('7d the baskets', far2 + 170, k, { basketRows: [{ from: at(far2 + 170, drop), baskets: [{ x: far2 + 510, y: drop + 60 }, { x: far2 + 770, y: drop + 85 }], to: at(k, Y.top) }] });
+  // 7d TWO FULL LEAPS IN A ROW, and what he lands on between them is breaking: both jumps and the whole leaf, then again at once. Each is well
+  //   inside the longest he can make (the lead, 12-22: at least 5%; the hard part is doing it twice). Easy: shorter, and the bough holds.
+  //   Solid wood and the flag where the second one ends
+  const LEAP = 590, W = 110, edge = m + 210, mid = edge + LEAP, far2 = mid + W + LEAP, drop = Y.mid + 292;
+  const k = far2 + 170 + 280 + 120 + 140 + 120 + 80, q = k + 420, z = q + 460;
+  beat('7d the two leaps', edge, far2 + 170, {
+    floors: [{ ...bough(mid - more(200), mid + W, Y.mid + 146), ...(easy ? {} : { crumble: true as const }) }, bough(far2 - more(200), far2 + 170, drop)], flags: [at(far2 + 110, drop)],
+    petals: [petal(edge + 110, Y.mid, 90), petal(edge + 260, Y.mid, -45), petal(mid + W + 110, Y.mid + 146, 90), petal(mid + W + 260, Y.mid + 146, -45)],
+  });
+  beat('7e the baskets', far2 + 170, k, { basketRows: [{ from: at(far2 + 170, drop), baskets: [{ x: far2 + 510, y: drop + 60 }, { x: far2 + 770, y: drop + 85 }], to: at(k, Y.top) }] });
 
   // 8 THE EASY WAY OUT. The tune comes back at the top of it all: 5-5's own three notes, the far leaf opening first (the pads' own echo)
   beat('8a the tune comes back', k, z + 300, {
@@ -233,6 +240,8 @@ export function build55(s: Setting): DirectLayout {
     floors: [bough(home, home + 330, H), bough(home + 330, end, H - 50)], flags: [at(home + 180, H)], shyOrchids: [400, 500, 600, 700].map((x) => at(home + x, H - 50)),
   });
   const width = end, exit = at(end - 150, H - 50);
-  return { width, height: Y.height, spawn: at(X.spawn, Y.start), exit, fall: 'rest', tempo: TEMPO_55, light: [{ x: 0, mood: 'dusk' }], beats };
+  return { width, height: Y.height, spawn: at(X.spawn, Y.start), exit, fall: 'rest', tempo: TEMPO_55, known: ['soft', 'pads'],
+    // gold at the start, dusk from the lip after the breath over nothing, the lamps lit from the crux's flag to the door (the lead, 12-22)
+    light: [{ x: 0, mood: 'gold' }, { x: F.perch, mood: 'dusk', over: 3000 }, { x: F.foot, mood: 'lamps', over: 3000 }], beats };
 }
 export const LEVEL_55: DirectLevel = { id: '5-5', layouts: [{ normal: build55('normal'), easy: build55('easy') }] };
