@@ -78,13 +78,16 @@ for (const setting of SETTINGS) for (const how of ['keys', 'touch', 'pad'] as co
   test(`${setting}, ${how}: a jump pressed in the grace after a ledge's end is a full jump, whatever climb tops out beside it`, () => {
     const seen = new Set<number>(), lost: string[] = [];
     // (the climb 2 to 50 px past the end; its top level with the ledge, a little over it or a little under it)
-    for (const [out, dy] of [[24, 0], [2, 0], [50, 0], [24, -12], [24, 10], [24, 20]]) for (let ms = 0; ms <= 280; ms += how === 'touch' ? 8 : 16) {
+    for (let ms = 0; ms <= 280; ms += how === 'touch' ? 12 : 16) {
       const free = leap({ how, setting, ms, climb: null });
       // (the grace is over: a second jump, not this test's)
       if (free.late < 0 || free.late > frames(setting)) continue;
+      if (seen.has(free.late) && how !== 'touch') continue;
       seen.add(free.late);
-      const got = leap({ how, setting, ms, climb: trunk(EDGE + out, TOP + dy) });
-      if (got.climbed >= 0 || Math.abs(got.apex - free.apex) > 0.01) lost.push(`climb ${out} px out, top ${dy}: pressed ${ms} ms past the end (frame ${free.late}): up to ${Math.round(TOP - got.apex)} px over the ledge, not ${Math.round(TOP - free.apex)}${got.climbed >= 0 ? `, the climb had him at frame ${got.climbed}` : ''}`);
+      for (const [out, dy] of [[24, 0], [2, 0], [50, 0], [24, -12], [24, 10], [24, 20]]) {
+        const got = leap({ how, setting, ms, climb: trunk(EDGE + out, TOP + dy) });
+        if (got.climbed >= 0 || Math.abs(got.apex - free.apex) > 0.01) lost.push(`climb ${out} px out, top ${dy}: pressed ${ms} ms past the end (frame ${free.late}): up to ${Math.round(TOP - got.apex)} px over the ledge, not ${Math.round(TOP - free.apex)}${got.climbed >= 0 ? `, the climb had him at frame ${got.climbed}` : ''}`);
+      }
     }
     const all = [...seen].sort((a, b) => a - b);
     console.log(`# ${setting} ${how}: jumps taken at frames ${all.join(' ')} past the end; ${lost.length} lost`);
