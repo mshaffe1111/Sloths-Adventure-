@@ -68,6 +68,8 @@ test('no leap where something that comes and goes carries him over (a leaf web, 
   assert.ok(over({ rude: { cloths: [], tugs: [{ kind: 'drawer', x: 1200, y: 900 }] } }) && over({ blooms: [{ x: 1250, y: 1100 }] }) && over({ made_up: { rows: [{ at: { x: 1250 } }] } }), 'a drawer, a bloom, a kind to come');
   assert.ok(!over({ beds: [{ x: 1250, y: 900 }], rooms: { rooms: [{ x0: 900, x1: 1600 }] } }), 'a bed and a room carry nobody');
   assert.ok(!over({ trolleys: [{ x0: 2000, x1: 2400, y: 900 }] }) && !over({ blooms: [{ x: 1250, y: 2400 }] }), 'further along, or a storey down');
+  const ground = (x: number, x1: number, y: number) => ({ x, y, width: x1 - x, height: 400 });
+  assert.ok(carriedOver({ platforms: [ground(400, 1440, 933)] }, a, b) && !carriedOver({ platforms: [ground(400, 1250, 933)] }, a, b) && !carriedOver({ platforms: [ground(400, 1440, 975)] }, a, b), "off a low table's top, the ground under it going on to the real gap, 60 px (5-97's); not where 250 px stay open, nor a step down in the hollow");
   assert.ok(carriedOver({ updrafts: [{ x0: 1100, x1: 1300, top: 700, bottom: 1200 }] }, a, b), 'steam');
   const basket = { x: 1190, y: 880, width: 120, height: 26 };
   assert.ok(carriedOver({ platforms: [basket] }, a, b) && !carriedOver({ platforms: [{ ...basket, y: 1115 }] }, a, b) && !carriedOver({ platforms: [{ ...basket, broken: true }] }, a, b), 'a basket at his height, not a step down in the hollow under the leap');
