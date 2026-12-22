@@ -303,6 +303,15 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-1.light.dot", "5-1", "stage hint", "story", "Just the evening. Keep walking.", "Just the evening. Keep walking.", null, null, null],
   ["say.5-1.end", "5-1", "stage hint", "story", "It's set for two.", "It's set for two.", null, null, null],
   ["say.5-1.end.dot", "5-1", "stage hint", "story", "We're not staying.", "We're not staying.", null, null, null],
+  // (5-3 "Not One Crumb", direct/level53.ts (LINE_IDS_53): the lead's words, 12-22, briefs-1222/direct-53.txt; the pieces' own first-time
+  //  lines and the three sniffs are w5Feast.ts FEAST_TEACH)
+  ["say.5-3.tree", "5-3", "stage hint", "story", "Don't eat. That one's going to hurt.", "Don't eat. That one's going to hurt.", null, null, null],
+  ["say.5-3.view", "5-3", "stage hint", "story", "It's a whole country of cake.", "It's a whole country of cake.", null, null, null],
+  ["say.5-3.beetle", "5-3", "stage hint", "story", "They just had one. Just one.", "They just had one. Just one.", null, null, null],
+  ["say.5-3.break", "5-3", "stage hint", "story", "Wait. What if you let it break?", "Wait. What if you let it break?", null, null, null],
+  ["say.5-3.fly", "5-3", "stage hint", "story", "Do that again! No, don't! Do it!", "Do that again! No, don't! Do it!", null, null, null],
+  ["say.5-3.end", "5-3", "stage hint", "story", "Not one crumb.", "Not one crumb.", null, null, null],
+  ["say.5-3.end.dot", "5-3", "stage hint", "story", "There's icing on your nose.", "There's icing on your nose.", null, null, null],
   // (5-4 "The Leaf Song", direct/level54.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-54.txt)
   ["say.5-4.tree", "5-4", "stage hint", "story", "Hands off the silk.", "Hands off the silk.", null, null, null],
   ["say.5-4.tree.dot", "5-4", "stage hint", "story", "Don't admire it, either.", "Don't admire it, either.", null, null, null],
@@ -506,7 +515,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.5.hurt1", "", "wayside", "story", "Up, up! The silk is only sticky if you stay down. That is the whole trick of silk.", "Up, up, up, silk only sticks if you stay down, so don't.", null, null, null],
   ["way.5.hurt2", "", "wayside", "story", "You're all right! Don't lick it. Pokey. Pokey, don't lick it.", "You're all right! Don't lick it. Pokey. Pokey, don't lick it.", null, null, null],
   ["way.5-2", "5-2", "wayside", "story", "I keep thinking about that table, set for two. A trap only needs one cup.", "That table was set for two. A trap only needs one cup.", null, null, null],
-  ["way.5-3", "5-3", "wayside", "story", "The orchids fold shut as he passes, one after another, like doors closing down a hall.", "The orchids close as he passes. They're early this year.", null, null, null],
+  ["way.5-3", "5-3", "wayside", "story", "Somebody baked all night for this. Nobody came.", "Somebody baked all night for this. Nobody came.", null, null, null],
   ["way.5-5", "5-5", "wayside", "story", "Tally marks scratched into the silk, row after row. He doesn't count them. He cuts the threads.", "Rows of tally marks in the silk. He doesn't count. He cuts.", null, null, null],
   ["way.5-6", "5-6", "wayside", "story", "I started carving her a reply on a branch. I'm up to \"M.\" It's a good M.", "Carving her a reply. I'm up to \"M.\" It's a good M.", null, null, null],
   ["way.5-7", "5-7", "wayside", "story", "Every thread here hums when you step on it. Walk like you owe the place money.", "Every thread hums. Walk like you owe the place money.", null, null, null],

@@ -6,7 +6,7 @@
  * starting with an animal at hand). And the steps: nothing before the second jump is taught needs more than one plain jump (1-1's
  * stepping-stone numbers), and the stuck-helper still speaks at a step in World 5, over the silk's warning.
  */
-import { w5Where } from './w5FindHarness.ts';
+import { w5Orchids, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -41,7 +41,7 @@ const STEP_LINES = [W5_STEP_HELP, W5_STEP_HELP_PAD, W5_STEP_HELP_KEYS];
 const WALL_LINES = [stuckLine('screen'), stuckLine('pad'), stuckLine('keys')];
 
 type Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info; proto: { w5: W5Extras } };
-type Id = '5-2' | '5-3';
+type Id = '5-2';
 const build = (id: Id, s: number) => buildProtoStage(levelConfig(id), s, HAND_STAGES[id]) as Built;
 const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
 // (a phone: the lines in their touch words, lessons.ts lessonInputMode)
@@ -218,11 +218,6 @@ function lessonsOf(id: Id, st: Built): Lesson[] {
   if (dl) out.push({ name: 'the second jump', text: W5_HINTS.s52double.old, at: dl.edge, move: 'double' });
   const tl = st.w5info?.tallLesson;
   if (tl) out.push({ name: 'the tall stumps', text: W5_HINTS.s52tall.old, at: tl.at, move: 'double' });
-  if (id === '5-3') {
-    // the first awake spider: its line before it can notice him (and, once it is on screen, crouch)
-    const sp = st.enemies.filter((e) => e.type === 'spider').sort((a, b) => a.x - b.x)[0];
-    out.push({ name: 'the jumping spider', text: W5_TEACH.spider, at: sp.x, reach: SPIDER5.sense });
-  }
   const chair = (w.chairs ?? []).filter((c) => !c.wrapped).sort((a, b) => a.x - b.x)[0];
   if (chair) out.push({ name: 'the soft chairs', text: W5_TEACH.chair, at: chair.x });
   if (id === '5-2') {
@@ -235,15 +230,10 @@ function lessonsOf(id: Id, st: Built): Lesson[] {
     out.push({ name: 'the cakes', text: W5_TEACH.cake, at: cake });
     out.push({ name: 'the Butler', text: W5_TEACH.butler, at: Math.min(...w.butlers!.map((b) => b.x)) - 46 });
   }
-  if (id === '5-3') {
-    // the closing orchids: the line before the first bloom's lip, the first cake before it
-    out.push({ name: 'the closing orchids', text: W5_TEACH.orchid, at: Math.min(...st.w5info.orchids.map((o) => o.x0)) });
-    out.push({ name: 'the cakes', text: W5_TEACH.cake, at: Math.min(...w.cakes!.map((c) => c.x)) });
-  }
   return out;
 }
 
-for (const id of ['5-2', '5-3'] as const) {
+for (const id of ['5-2'] as const) {
   test(`${id}: holding right from the start, every first-time line comes before its thing is within reach (old look and new)`, () => {
     const problems: string[] = [];
     for (const seed of process.env.W5_ORDER_SEEDS === '16' ? SEEDS : SEEDS.slice(0, 4)) {
@@ -388,8 +378,8 @@ test('World 5: jumping again and again at a step, the stuck-helper speaks, and s
   }
 });
 
-test('5-2 and 5-3: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up', () => {
-  for (const id of ['5-2', '5-3'] as const) {
+test('5-2: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up', () => {
+  for (const id of ['5-2'] as const) {
     for (const s of SEEDS) {
       const st = build(id, s);
       const hearts = st.collectibles.filter((c) => c.type === 'heart');
@@ -701,62 +691,6 @@ test('World 5 cakes: the touch box is inside the painted cake, and in the real e
   }
 });
 
-/** 5-3's orchids: the first one alone over the grass, then two over the grass, then the rows over the soft pits */
-test('5-3: the first orchid is alone on clear grass, one plain hop up from the path, before any row over a pit; nothing needs a second jump', () => {
-  for (const s of SEEDS) {
-    const st = build('5-3', s);
-    const inf = st.w5info;
-    assert.ok(validateStage(st).ok, `seed ${s}`);
-    const first = inf.orchids[0];
-    assert.equal(first.piece, 'lesson', `seed ${s}`);
-    // (one plain hop up from the path itself, and nothing on the grass before it to get caught behind: QA v200)
-    assert.ok(G - first.y <= 96 && first.ground === G, `seed ${s}: the first orchid ${G - first.y} px up`);
-    const inTheWay = st.platforms.filter((p) => p.y < G && p.y + p.height >= G - 4 && p.x < first.x1 + 40 && p.x + p.width > first.x0 - 600);
-    assert.deepEqual(inTheWay.map((p) => p.x), [], `seed ${s}: something on the grass before the first orchid`);
-    // (grass right under it: a miss is a drop to the path)
-    assert.ok(st.platforms.some((p) => p.y === G && p.x <= first.x0 && p.x + p.width >= first.x1), `seed ${s}: no grass under the first orchid`);
-    // the next orchids are a beat later: the lesson is on its own
-    assert.ok(inf.orchids[1].x0 - first.x1 > 500, `seed ${s}: the second orchid ${inf.orchids[1].x0 - first.x1} px after the first`);
-    // the steps over the grass come before the first row over a pit
-    const firstRow = inf.rows[0];
-    for (const o of inf.orchids.filter((q) => q.x0 < firstRow.edge)) assert.ok(o.ground === G && o.piece !== 'row', `seed ${s}: an orchid over a pit before the first row`);
-    // nothing here needs the second jump
-    assert.ok(inf.gaps.every((g) => !g.double) && inf.stumps.every((q) => q.h <= 100), `seed ${s}`);
-  }
-});
-
-test('5-3 in the real engine: a row of orchids crossed with plain jumps, starting as the first one opens, never into the pit', () => {
-  for (const seed of [1, 38, 75]) {
-    const st = build('5-3', seed);
-    const w5 = st.proto.w5;
-    for (const row of st.w5info.rows.slice(0, 3)) {
-      const sim = new RealPlay('5-3', seed);
-      const o0 = w5.orchids!.find((o) => Math.abs(o.x - (st.w5info.orchids[row.orchids[0]].x0 + st.w5info.orchids[row.orchids[0]].x1) / 2) < 2)!;
-      sim.stand(row.edge - 60, G);
-      // (he has just walked up and the first one is opening: he goes as it opens, as Dot says)
-      sim.t = o0.period * 10 + ((((0.85 - o0.offset - 0.4) % o0.period) + o0.period) % o0.period);
-      let hold = 0, deep = false;
-      for (let i = 0; i < 30 * 8 && !(sim.p.grounded && sim.p.x > row.far + 30); i++) {
-        const p = sim.p;
-        let press = false;
-        if (p.grounded && hold <= 0) {
-          const floor = sim.platforms.some((q) => !q.broken && Math.abs(q.y - p.y) < 3 && q.x <= p.x + 30 && q.x + q.width >= p.x + 30);
-          if (!floor) {
-            press = true;
-            hold = 9;
-          }
-        }
-        sim.frame({ right: true, press, jump: hold > 0 });
-        hold--;
-        assert.ok(!sim.p.isDoubleJumping, `seed ${seed}: one jump at a time`);
-        if (sim.p.y > G + 40) deep = true;
-      }
-      assert.ok(!deep, `seed ${seed}: fell into the pit at the row at ${row.edge} (x ${Math.round(sim.p.x)})`);
-      assert.ok(sim.p.x > row.far + 30 && Math.abs(sim.p.y - G) < 2, `seed ${seed}: the row at ${row.edge} not crossed (x ${Math.round(sim.p.x)}, y ${Math.round(sim.p.y)})`);
-    }
-  }
-});
-
 test('5-2: the cakes\' line is followed by one cake on its own, with room to try it, and the pair comes after', () => {
   for (const seed of SEEDS) {
     const st = build('5-2', seed);
@@ -787,42 +721,6 @@ test('5-2: the rules tip names only the rule on the tree (the others come with t
   assert.ok(text.trim().split(/\s+/).length <= 8, text);
 });
 
-test('5-3 upright (320x782, 390x844) and short (640x320): waiting at a row its first orchid is in view, and on each orchid the next', () => {
-  for (const [vw, vh] of [[320, 782], [390, 844], [640, 320]] as const) {
-    const st = build('5-3', 1);
-    const sim = new RealPlay('5-3', 1);
-    const e = sim.e;
-    delete e.updateCamera;
-    e.viewCssW = vw;
-    e.viewCssH = vh;
-    e.introT = 99;
-    e.applyZoom();
-    const w5 = st.proto.w5;
-    const inView = (o: { x0: number; x1: number; y: number }) => {
-      const cam = e.camera;
-      // (the whole bloom, and the cup above it)
-      return o.x0 >= cam.x && o.x1 <= cam.x + cam.viewportWidth && o.y - 70 >= cam.y && o.y + 20 <= cam.y + cam.viewportHeight;
-    };
-    for (const row of st.w5info.rows.slice(0, 4)) {
-      sim.stand(row.edge - 160, G);
-      for (let i = 0; i < 30 * 2 && sim.p.x < row.edge - 40; i++) sim.frame({ right: true });
-      for (let i = 0; i < 40; i++) sim.frame();
-      const first = st.w5info.orchids[row.orchids[0]];
-      assert.ok(inView(first), `${vw}x${vh}: waiting at ${row.edge}, the orchid at ${first.x0} is off the screen (view ${Math.round(e.camera.x)}..${Math.round(e.camera.x + e.camera.viewportWidth)})`);
-      for (let k = 0; k + 1 < row.orchids.length; k++) {
-        const o = st.w5info.orchids[row.orchids[k]];
-        const ko = w5.orchids!.find((q) => Math.abs(q.x - (o.x0 + o.x1) / 2) < 2)!;
-        sim.t = ko.period * 10 + ((((0.1 - ko.offset) % ko.period) + ko.period) % ko.period);
-        sim.stand((o.x0 + o.x1) / 2, o.y);
-        for (let i = 0; i < 24; i++) sim.frame();
-        const next = st.w5info.orchids[row.orchids[k + 1]];
-        assert.ok(Math.abs(sim.p.y - o.y) < 2, `${vw}x${vh}: he stands on the orchid at ${o.x0}`);
-        assert.ok(inView(next), `${vw}x${vh}: on the orchid at ${o.x0}, the next at ${next.x0} is off the screen (view ${Math.round(e.camera.x)}..${Math.round(e.camera.x + e.camera.viewportWidth)})`);
-      }
-    }
-  }
-});
-
 // ───────────────────────────── QA 4 (the expert at 320x782 upright, 5-3 and 5-5 on v198) ─────────────────────────────
 
 /** the engine's view for Dot's guide, at a phone's size, with him standing at x */
@@ -839,32 +737,29 @@ function guideViewAt(sim: RealPlay, x: number, y: number, w: number, h: number):
   return e.guideView(emptyGuideView()) as GuideView;
 }
 
-test("5-3: Dot's ring for the first closing orchid's tip is on the orchid, not on Pokey, upright and sideways", () => {
-  const l = engineGuideLine(W5_TEACH.orchid, '5-3', { dot: true })!;
-  assert.equal(l.text, 'Orchids! They close, then open again.');
-  assert.equal(l.topic, 'orchid', 'the tip is about the orchid');
-  assert.equal(l.move, undefined, 'it names the orchid, never the move');
-  for (const seed of [1, 38, 75]) {
-    const st = build('5-3', seed);
-    const first = st.w5info.orchids[0];
-    const cx = (first.x0 + first.x1) / 2;
+test("Dot's ring for the closing orchid's tip is on the orchid, not on Pokey, upright and sideways (5-7 and 5-9 hold them)", () => {
+  for (const q of w5Orchids(3)) {
+    const l = engineGuideLine(W5_TEACH.orchid, q.id, { dot: true })!;
+    assert.equal(l.text, 'Orchids! They close, then open again.');
+    assert.equal(l.topic, 'orchid', 'the tip is about the orchid');
+    assert.equal(l.move, undefined, 'it names the orchid, never the move');
     for (const [w, h] of [[320, 782], [390, 844], [844, 390], [640, 320]] as const) {
       // (where the tip comes: walking up to it, the orchid ahead of him on the screen)
-      const v = guideViewAt(new RealPlay('5-3', seed), first.x0 - 150, G, w, h);
+      const v = guideViewAt(new RealPlay(q.id, q.seed), q.o.x - q.o.w / 2 - 150, q.ground, w, h);
       const t = findTarget(l.topic, v);
-      assert.ok(t, `seed ${seed} ${w}x${h}: nothing rung`);
+      assert.ok(t, `${q.id} layout ${q.seed} ${w}x${h}: nothing rung`);
       // (on the bloom: its ledge is its top petals, its middle a little under them)
-      assert.ok(Math.abs(t.x - cx) < 4 && t.y > first.y - 30 && t.y < first.y + 110, `seed ${seed} ${w}x${h}: the ring at (${Math.round(t.x)}, ${Math.round(t.y)}), the orchid at (${cx}, ${first.y}), Pokey at ${Math.round(v.px)}`);
+      assert.ok(Math.abs(t.x - q.o.x) < 4 && t.y > q.o.y - 30 && t.y < q.o.y + 110, `${q.id} layout ${q.seed} ${w}x${h}: the ring at (${Math.round(t.x)}, ${Math.round(t.y)}), the orchid at (${q.o.x}, ${q.o.y})`);
     }
   }
 });
 
-test("the goal's \"Still {n}\" line says the count as it is when it is read, not as it was when it was sent (5-3, and every goal)", () => {
+test("the goal's \"Still {n}\" line says the count as it is when it is read, not as it was when it was sent (every goal)", () => {
   // (QA, 5-3 on v198: the HUD said 51/116 while Dot said "Still 68 flowers to collect!". The line waits its turn in her queue, and he
   // picks more up meanwhile)
-  const cfg = levelConfig('5-3');
-  const sent = goalLine('late', cfg.worldIndex, cfg.objectiveType ?? 'harvest', 68);
-  const l = engineGuideLine(sent, '5-3', { dot: true })!;
+  const cfg = generateAllLevels().find((c) => c.objectiveType === 'harvest')!; // (a stage that gathers petals, whichever it is)
+  const sent = goalLine('late', cfg.worldIndex, 'harvest', 68);
+  const l = engineGuideLine(sent, cfg.id, { dot: true })!;
   assert.equal(l.text, 'Still 68 petals to collect!');
   assert.equal(l.counted, true);
   assert.equal(countedText(l.text, 116 - 51), 'Still 65 petals to collect!');

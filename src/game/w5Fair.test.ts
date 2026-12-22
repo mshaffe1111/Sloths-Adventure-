@@ -148,9 +148,9 @@ test('in the real engine: every stump only the second jump climbs is cleared by 
 
 // ───────────────────────────── 2. dips ─────────────────────────────
 
-/** every soft pit in a stage: its near edge and far bank (5-3's rows of orchids are over soft pits too) */
+/** every soft pit in a stage: its near edge and far bank */
 function pitsOf(st: Built): Array<{ edge: number; far: number }> {
-  return [...st.w5info.gaps, ...st.w5info.rows];
+  return [...st.w5info.gaps];
 }
 
 /**
@@ -190,10 +190,10 @@ function leaveDip(id: string, seed: number, pit: { edge: number; far: number }, 
   return { flicks: -1, steps };
 }
 
-test('World 5\'s dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-2, 5-3, 5-5)', () => {
+test('World 5\'s dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-2, 5-5)', () => {
   const bad: string[] = [];
   let dips = 0;
-  for (const id of ['5-2', '5-3', '5-5']) {
+  for (const id of ['5-2', '5-5']) {
     for (const seed of SEEDS.slice(0, 4)) {
       const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as Built;
       for (const pit of pitsOf(st)) {
@@ -238,7 +238,7 @@ test('the step help is a plain flick\'s only: at a face taller than one jump, or
 test('the soft rule is taught the first time his eyes droop on soft (a soft chair\'s seat; the direct 5-1\'s rug and bed: directLevel51.test.ts), before he can sit, as a thing tip', () => {
   const row = W5_DOT_LINES.find((l) => l[0] === 'w5.soft')!;
   assert.ok(row, 'the line is approved');
-  for (const id of ['5-2', '5-3']) {
+  for (const id of ['5-2', '5-5']) {
     try {
       localStorage.removeItem(`sloth_tips_${id}`);
     } catch {
@@ -314,10 +314,10 @@ test('a spider\'s rush is one way: once he is past it, it must crouch again befo
   assert.equal(g.phase, 'calm');
 });
 
-test('5-2 and 5-3 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
+test('5-2 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
   const bad: string[] = [];
   let hits = 0;
-  for (const id of ['5-2', '5-3']) {
+  for (const id of ['5-2']) {
     for (const every of [1.5, 1.1]) {
       const r = new RealPlay(id, 1);
       const e = r.e;

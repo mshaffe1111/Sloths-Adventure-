@@ -136,7 +136,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', "Don't Sit", 'Meeca cut a rule in the bark. Stroll on, and mind the cushions.'),
     // (the live 5-2 until its own new level lands: the lead, 12-22)
     S('stealth', 'Quiet, Please', 'Sleeping spiders and grabby chairs. Stay hidden and keep moving.'),
-    S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
+    // (5-3 is a direct level (direct/level53.ts): a feast at bug size; the shrine alone opens its exit)
+    S('sprint', 'Not One Crumb', 'The feast is as big as a forest. Not one crumb.'),
     // (5-4 is a direct level (direct/level54.ts): leaves that open in a tune; the shrine alone opens its exit)
     S('sprint', 'The Leaf Song', 'The web has a tune in it. Listen, then walk.'),
     S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
