@@ -26,9 +26,12 @@ const res = [];
 for (const fx of xs.map(Number)) {
   const y = await page.evaluate(([x]) => { const e = window.__E; const cp = (e.currentStage.checkpoints ?? []).find((c) => Math.abs(c.x - x) < 5); return cp ? cp.y : null; }, [fx]);
   // (he is set down 150 px before the flag on its floor and walks over it, as a player does)
-  await page.evaluate(([x, y]) => { const e = window.__E, p = e.player; p.x = x - 150; p.y = y - 60; p.vx = 0; p.vy = 0; }, [fx, y]);
+  const ry = y ?? (await page.evaluate(([x]) => { const e = window.__E; const f = e.currentStage.platforms.filter((q) => q.x <= x && x <= q.x + q.width && q.y < 2400).sort((a, b) => a.y - b.y); return 1320; }, [fx]));
+  await page.evaluate(([x, y]) => { const e = window.__E, p = e.player; p.x = x - 150; p.y = y - 60; p.vx = 0; p.vy = 0; }, [fx, ry]);
   await sleep(800);
   await page.keyboard.down('ArrowRight'); await sleep(700); await page.keyboard.up('ArrowRight'); await sleep(600);
+  // (a spot with no flag yet (a proposed place): the checkpoint is set there by hand, on the ring's floor, as touching a flag would)
+  if (y === null) await page.evaluate(([x]) => { const e = window.__E, p = e.player; e.checkpoint = { ...(e.checkpoint ?? {}), x, y: p.y }; }, [fx]);
   const cp = await page.evaluate(() => { const c = window.__E.checkpoint; return c ? { x: Math.round(c.x), y: Math.round(c.y) } : null; });
   await tap();
   await page.evaluate(() => { window.__rec = []; window.__E.respawnAtCheckpoint('pit'); });

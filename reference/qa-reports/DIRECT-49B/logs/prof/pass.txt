@@ -1,0 +1,41 @@
+# 6:43 PM node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-3 412x915 1 30 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-3-412x915-x1-q0 card=false frames=830 fps=26.75 work p50=17.9 p95=26.8 max=53.6 draw p95=26.1 gaps>50=39 worstGap=94.7 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+# 6:44 PM node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 412x915 1 30 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-412x915-x1-q0 card=false frames=813 fps=26.06 work p50=32.3 p95=47.6 max=72.7 draw p95=47 gaps>50=61 worstGap=86.9 quality=0 hero={"x":1721,"y":2400,"zoom":0.9363636363636364}
+# 6:45 PM SPIREPROF_AT=1100:2400 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 412x915 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-412x915-x1-q0-at1100_2400 card=false frames=269 fps=26.88 work p50=33.1 p95=38.4 max=49.6 draw p95=38 gaps>50=2 worstGap=58.6 quality=0 hero={"x":1100,"y":2400,"zoom":0.9363636363636364}
+# 6:45 PM SPIREPROF_AT=7500:1860 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 412x915 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-412x915-x1-q0-at7500_1860 card=false frames=225 fps=22.42 work p50=38 p95=51.3 max=60.7 draw p95=50.6 gaps>50=46 worstGap=71.1 quality=0 hero={"x":7500,"y":2130,"zoom":0.9363636363636364}
+# 6:46 PM SPIREPROF_AT=15000:1590 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 412x915 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-412x915-x1-q0-at15000_1590 card=false frames=255 fps=25.39 work p50=34.6 p95=42.5 max=59.5 draw p95=42.1 gaps>50=7 worstGap=64.1 quality=0 hero={"x":15000,"y":1860,"zoom":0.7030716723549488}
+# 6:46 PM SPIREPROF_AT=27500:1050 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 412x915 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-412x915-x1-q0-at27500_1050 card=false frames=229 fps=22.84 work p50=39.1 p95=47.3 max=58.7 draw p95=46.9 gaps>50=20 worstGap=65.9 quality=0 hero={"x":27500,"y":1050,"zoom":0.9363636363636364}
+# 6:47 PM SPIREPROF_AT=35200:780 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 412x915 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-412x915-x1-q0-at35200_780 card=false frames=211 fps=20.99 work p50=33.9 p95=49.7 max=74.3 draw p95=49.3 gaps>50=84 worstGap=98.8 quality=0 hero={"x":35200,"y":780,"zoom":0.9363636363636364}
+# 6:47 PM SPIREPROF_AT=35800:510 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 412x915 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-412x915-x1-q0-at35800_510 card=false frames=236 fps=23.5 work p50=26.6 p95=36.5 max=49.1 draw p95=36.1 gaps>50=22 worstGap=73.1 quality=0 hero={"x":35800,"y":510,"zoom":0.9363636363636364}
+# 6:48 PM node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-3 412x915 1 30 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof/again
+SPIREPROF 4-3-412x915-x1-q0 card=false frames=831 fps=26.83 work p50=18.1 p95=28.2 max=72.8 draw p95=27.6 gaps>50=40 worstGap=133.6 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+# 6:49 PM node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 412x915 1 30 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof/again
+SPIREPROF 4-9-412x915-x1-q0 card=false frames=776 fps=24.97 work p50=34.4 p95=45.3 max=116.6 draw p95=44.9 gaps>50=51 worstGap=145.2 quality=0 hero={"x":1721,"y":2400,"zoom":0.9363636363636364}
+# 6:50 PM node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-3 915x412 1 30 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-3-915x412-x1-q0 card=false frames=719 fps=23.07 work p50=27.9 p95=40.2 max=68.7 draw p95=39.6 gaps>50=122 worstGap=101 quality=0 hero={"x":1781,"y":1800,"zoom":0.762962962962963}
+# 6:50 PM node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 915x412 1 30 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-915x412-x1-q0 card=false frames=917 fps=29.84 work p50=24.2 p95=35.4 max=55 draw p95=35 gaps>50=11 worstGap=59.8 quality=0 hero={"x":1721,"y":2400,"zoom":0.762962962962963}
+# 6:51 PM SPIREPROF_AT=1100:2400 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 915x412 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-915x412-x1-q0-at1100_2400 card=false frames=301 fps=29.98 work p50=24.8 p95=32 max=47 draw p95=31.6 gaps>50=3 worstGap=51.1 quality=0 hero={"x":1100,"y":2400,"zoom":0.762962962962963}
+# 6:52 PM SPIREPROF_AT=7500:1860 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 915x412 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-915x412-x1-q0-at7500_1860 card=false frames=297 fps=29.62 work p50=25.1 p95=34.5 max=47.1 draw p95=33.9 gaps>50=2 worstGap=51.2 quality=0 hero={"x":7500,"y":2130,"zoom":0.762962962962963}
+# 6:52 PM SPIREPROF_AT=15000:1590 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 915x412 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-915x412-x1-q0-at15000_1590 card=false frames=298 fps=29.67 work p50=23.2 p95=33 max=161.3 draw p95=32.6 gaps>50=4 worstGap=167.1 quality=0 hero={"x":15000,"y":1860,"zoom":0.762962962962963}
+# 6:53 PM SPIREPROF_AT=27500:1050 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 915x412 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-915x412-x1-q0-at27500_1050 card=false frames=272 fps=27.1 work p50=30 p95=41.2 max=79.6 draw p95=39.5 gaps>50=13 worstGap=87.5 quality=0 hero={"x":27500,"y":1050,"zoom":0.762962962962963}
+# 6:53 PM SPIREPROF_AT=35200:780 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 915x412 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-915x412-x1-q0-at35200_780 card=false frames=292 fps=29.13 work p50=25.4 p95=33.8 max=41.9 draw p95=33.1 gaps>50=7 worstGap=82.6 quality=0 hero={"x":35200,"y":780,"zoom":0.762962962962963}
+# 6:54 PM SPIREPROF_AT=35800:510 node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 915x412 1 10 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof
+SPIREPROF 4-9-915x412-x1-q0-at35800_510 card=false frames=296 fps=29.52 work p50=18.6 p95=28 max=35.3 draw p95=26.9 gaps>50=4 worstGap=59 quality=0 hero={"x":35800,"y":510,"zoom":0.762962962962963}
+# 6:54 PM node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-3 915x412 1 30 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof/again
+SPIREPROF 4-3-915x412-x1-q0 card=false frames=818 fps=26.23 work p50=25.2 p95=32.7 max=59.7 draw p95=32.3 gaps>50=34 worstGap=75.3 quality=0 hero={"x":1781,"y":1800,"zoom":0.762962962962963}
+# 6:55 PM node tools/perf/spireprof.mjs http://127.0.0.1:5280/ 4-9 915x412 1 30 /home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/logs/prof/again
+SPIREPROF 4-9-915x412-x1-q0 card=false frames=912 fps=29.76 work p50=23.2 p95=32.4 max=46.7 draw p95=31.9 gaps>50=3 worstGap=56.7 quality=0 hero={"x":3361,"y":2400,"zoom":0.762962962962963}
+PASS DONE 6:56 PM

@@ -1,0 +1,5 @@
+4-7 9-3 
+lock: 1/2 stages unchanged
+lock: gen2 gained verdicts and drops (not hashed): none
+  4-7: collectibles
+EXIT 1
