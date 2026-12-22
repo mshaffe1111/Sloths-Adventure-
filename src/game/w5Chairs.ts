@@ -91,6 +91,8 @@ export interface ChairStretch {
   at: number[];
   /** they start on the road, not beside it, their seats opening this way */
   lane?: 'left' | 'right';
+  /** chairs that NEVER move and never bow: the very same picture as one that creeps, to look at (5-9); hopped over, stood on and sat in alike */
+  still?: true;
   /** the ledge it ends under: its face's x and its top's y (LADDER) */
   ladder?: { x: number; y: number; say?: string; thanks?: string };
   /** the card the last chair holds out as he nears it (5-2's napkin) */
@@ -127,6 +129,8 @@ export interface ChairState {
   /** he was in its seat last frame; and it has sat him: it stays off the road (but a ladder's) */
   had: boolean;
   sorry: boolean;
+  /** how many times its seat has taken him (a `still` one pops him onto its wooden back every second time: on his way, never a loop) */
+  sits: number;
 }
 
 /** EVERYTHING a stretch remembers (newStretch makes it; a room's restart is a new one: ROOM-RESTART) */
@@ -179,7 +183,7 @@ export const ladderStop = (s: ChairStretch): number => s.ladder!.x - ladderDir(s
 export const newStretch = (s: ChairStretch): StretchState => ({
   t: 0, ghost: s.at.map(() => false), onBack: -99, thanked: false, easy: false,
   chairs: s.at.map((x) => ({
-    x, face: s.lane === 'right' ? 1 : -1, phase: s.lane ? 'stand' : 'beside', t: 0, hop: 'creep', from: x, to: x, startled: false, away: 0, pose: 0, bow: 0, met: false, latched: false, had: false, sorry: false,
+    x, face: s.lane === 'right' ? 1 : -1, phase: s.lane ? 'stand' : 'beside', t: 0, hop: 'creep', from: x, to: x, startled: false, away: 0, pose: 0, bow: 0, met: false, latched: false, had: false, sorry: false, sits: 0,
   })),
   caught: false, dawdle: 0, still: 0, wait: 0,
 });
@@ -258,6 +262,12 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
   const beat = b.n !== was.n;
   // (by the ledge it is wanted, not feared: it comes a hop every beat, on Easy too)
   const hopBeat = beat && (atLedge || b.n % C.every[mode] === 0);
+
+  if (s.still) {
+    // (furniture, for good: it only bobs on the beat as the others do while his back is turned)
+    for (const c of st.chairs) c.away = watched(s, c, inp) ? 0 : c.away + dt;
+    return { st, ev };
+  }
 
   // each chair: is he looking, has he passed, and the hop it is in
   st.chairs.forEach((c, i) => {
@@ -378,7 +388,7 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
 
 /** a find stump on a stretch fills only while he FACES the nearest chair of it (5-2 beat 4: still and looking, both at once) */
 export function stumpWatched(s: ChairStretch, st: StretchState, stumpX: number, inp: Pick<ChairInput, 'mid' | 'feet' | 'facing'>): boolean {
-  if (stumpX < s.x0 || stumpX > s.x1) return true;
+  if (s.still || stumpX < s.x0 || stumpX > s.x1) return true;
   let best: ChairState | null = null;
   for (const c of st.chairs) if (!c.latched && Math.abs(c.x - inp.mid) <= CHAIRS.follow && (!best || Math.abs(c.x - inp.mid) < Math.abs(best.x - inp.mid))) best = c;
   return !best || watched(s, best, inp);
@@ -438,6 +448,7 @@ export function chairFaults(rows: readonly ChairStretch[], platforms: readonly F
   rows.forEach((s, n) => {
     const at = `the chairs at ${s.x0}..${s.x1}`;
     if (!s.at.length) out.push(`${at}: no chair on it`);
+    if (s.still && (!s.lane || s.ladder || s.card)) out.push(`${at}: still chairs stand on the road (lane) and never come to a ledge or hold out a card`);
     const side = s.ladder ? ladderDir(s) : 0;
     const a = s.x0 - (side < 0 ? 0 : C.bark), b = s.x1 + (side > 0 ? 0 : C.bark);
     const floors = live.filter((q) => q.type === 'solid' && Math.abs(q.y - s.y) < 1);

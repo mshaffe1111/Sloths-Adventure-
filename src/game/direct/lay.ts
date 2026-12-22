@@ -327,10 +327,11 @@ export interface Beat {
   firefly?: { x: number };
   // ── ENG-W5C ── (5-2; the rules: w5Chairs.ts; checked by its chairFaults, diningFaults and lay.ts's bloomFaults)
   /** THE POLITE CHAIRS on the hard floor at `floor`, their bodies never leaving x0..x1: a chair at each `at` (its middle), beside the path
-   *  till he dawdles past it (`lane`: on the road from the start, its seat opening that way). `ladder`: the stretch ends under a ledge
+   *  till he dawdles past it (`lane`: on the road from the start, its seat opening that way). `still`: it never moves or bows, the same picture as one that does (on
+   *  the road: `lane`, 'left' by default). `ladder`: the stretch ends under a ledge
    *  (its face at `x`, its top at `floor`) and a chair that follows him there stops as a step up to it (`say` after a wait, `thanks` as he
    *  steps up). `card`: the last chair bows and holds out this card */
-  chairs?: Array<{ x0: number; x1: number; floor: number; at: number[]; lane?: 'left' | 'right'; ladder?: { x: number; floor: number; say?: string; thanks?: string }; card?: string; id?: string }>;
+  chairs?: Array<{ x0: number; x1: number; floor: number; at: number[]; lane?: 'left' | 'right'; still?: true; ladder?: { x: number; floor: number; say?: string; thanks?: string }; card?: string; id?: string }>;
   /** THE DINING ROOM: a tabletop x0..x1 or a carved wooden back (its middle `x`), hard, at height 1, 2 or 3 (DINING.tops); a soft trap seat
    *  (its middle `x`) between two backs */
   dining?: Array<{ kind: 'table'; x0: number; x1: number; floor: number; tier: DiningTier } | { kind: 'back'; x: number; floor: number; tier: DiningTier } | { kind: 'seat'; x: number; floor: number }>;
@@ -1128,7 +1129,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       cushions.push({ x: m.x, y: m.y, w });
     }
     for (const r of b.chairs ?? []) {
-      const s: ChairStretch = { x0: r.x0, x1: r.x1, y: r.floor, at: [...r.at], ...(r.lane ? { lane: r.lane } : {}), ...(r.ladder ? { ladder: { x: r.ladder.x, y: r.ladder.floor, ...(r.ladder.say ? { say: r.ladder.say } : {}), ...(r.ladder.thanks ? { thanks: r.ladder.thanks } : {}) } } : {}), ...(r.card ? { card: r.card } : {}), ...(r.id ? { id: r.id } : {}), ids: [] };
+      const s: ChairStretch = { x0: r.x0, x1: r.x1, y: r.floor, at: [...r.at], ...(r.lane || r.still ? { lane: r.lane ?? 'left' } : {}), ...(r.still ? { still: true as const } : {}), ...(r.ladder ? { ladder: { x: r.ladder.x, y: r.ladder.floor, ...(r.ladder.say ? { say: r.ladder.say } : {}), ...(r.ladder.thanks ? { thanks: r.ladder.thanks } : {}) } } : {}), ...(r.card ? { card: r.card } : {}), ...(r.id ? { id: r.id } : {}), ids: [] };
       newStretch(s).chairs.forEach((c, i) => {
         const step = !!s.ladder && i === 0;
         const part = chairParts(s, step ? { x: ladderStop(s), face: s.ladder!.x > ladderStop(s) ? 1 : -1 } : c), off = step ? {} : { broken: true };

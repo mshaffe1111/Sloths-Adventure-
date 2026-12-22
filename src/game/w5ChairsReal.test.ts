@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy, w5Of } from './direct/chairsToy.ts';
 import * as H from './direct/chairsHarness.ts';
-import { chairGap, CHAIRS, chairParts, DINING, LADDER, ladderStop } from './w5Chairs.ts';
+import { beatAt, chairGap, CHAIRS, chairParts, DINING, LADDER, ladderStop } from './w5Chairs.ts';
 import { stdPick } from './heroStandard.ts';
 import type { PlayerState } from './types.ts';
 import type { RealPlay } from './realPlay.ts';
@@ -205,6 +205,47 @@ test('held in a seat he SITS (his low crouch, eyes shut), never stands in front 
   const c = chair(sim);
   assert.ok(out.some((b) => b.x0 < c.x - 39 && b.x1 > c.x + 39 && b.y0 < F - 100 && b.y1 >= F), JSON.stringify(out));
   assert.equal(out.length, 1, 'only the one in view');
+});
+
+for (const s of SETTINGS) test(`a STILL chair (${s}), 5-9's empty room: the very same picture as one that creeps, drawing call for drawing call, facing it and with his back turned, till the other hops; it never moves or bows; it seats him, pops him off its front, the next time onto its wooden back; he hops over it`, () => {
+  const lay = (still: boolean) => (q: Setting): DirectLayout => {
+    const L = H.chairToyLayout(q);
+    L.beats[0].chairs = [{ x0: 900, x1: 2100, floor: F, at: [1500], ...(still ? { still: true as const } : { lane: 'left' as const }) }];
+    return L;
+  };
+  const make = (still: boolean) => chairToy(H.CHAIR_TOY, lay(still), s);
+  const calls = (sim: RealPlay) => {
+    const out: string[] = [];
+    const ctx = new Proxy({} as Record<string, unknown>, { get: (_o, k) => (...a: unknown[]) => { out.push(`${String(k)}(${a.join(',')})`); }, set: (_o, k, v) => { out.push(`${String(k)}=${v}`); return true; } });
+    w5Of(sim).chairs.drawBack(ctx as unknown as CanvasRenderingContext2D, () => true);
+    return out;
+  };
+  // facing it for 6 s, then his back turned till the other one crouches to hop: the same drawing, frame by frame
+  for (const turned of [false, true]) {
+    const a = make(true), b = make(false);
+    for (const sim of [a, b]) { sim.stand(turned ? 1700 : 1200, F); sim.frame({ right: true }); }
+    let n = 0;
+    for (; n < 180 && !(turned && beatAt(w5Of(b).chairs.view[0].st.t).u > 0.78); n++) { a.frame(); b.frame(); assert.deepEqual(calls(a), calls(b), `${turned ? 'turned' : 'facing'}, frame ${n}`); }
+    assert.ok(n > (turned ? 5 : 170));
+    // (planted: a minute on, the other has moved; this one not a pixel)
+    for (let i = 0; i < 30 * 8; i++) { a.frame(); b.frame(); assert.equal(chair(a).x, 1500); assert.equal(chair(a).bow, 0); }
+    if (turned) assert.notEqual(chair(b).x, 1500, 'the other one creeps');
+  }
+  const sim = make(true);
+  const sit = () => {
+    Object.assign(sim.p, { x: 1400, y: F, vx: 0, vy: 0, grounded: true });
+    assert.ok(until(sim, () => w5Of(sim).held, 4, { right: true }), 'he sat');
+    for (let i = 0; i < 30 * 12 && w5Of(sim).held; i++) sim.frame(Math.floor(i / 5) % 2 ? { left: true } : { right: true });
+    return { x: sim.p.x, y: sim.p.y };
+  };
+  const first = sit(), second = sit(), back = chairParts({ y: F }, { x: 1500, face: -1 }).back;
+  assert.ok(first.x < 1461 && Math.abs(first.y - F) < 2, `off its front (${first.x.toFixed(0)}, ${first.y.toFixed(0)})`);
+  assert.ok(second.x > back.x0 && second.x < back.x1 && Math.abs(second.y - back.y) < 2, `onto its back (${second.x.toFixed(0)}, ${second.y.toFixed(0)})`);
+  assert.equal(chair(sim).x, 1500);
+  const hop = make(true);
+  hop.stand(1300, F);
+  for (let i = 0; i < 90 && hop.p.x < 1650; i++) { const j = hop.p.x > 1365; hop.frame({ right: true, ...(j ? { jump: true, press: hop.p.grounded } : {}) }); assert.equal(w5Of(hop).held, false); }
+  assert.ok(hop.p.x >= 1650, 'over it');
 });
 
 /** a double jump of every timing from the floor by the ledge, or off the wooden back: how many get up */
