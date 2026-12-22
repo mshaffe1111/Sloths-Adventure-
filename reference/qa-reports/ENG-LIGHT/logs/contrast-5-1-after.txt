@@ -1,0 +1,30 @@
+shot 5-1-at00420-sideways.png {"x":420,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at00420-upright.png {"x":420,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at01980-sideways.png {"x":1980,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at01980-upright.png {"x":1980,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at03034-sideways.png {"x":3034,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at03034-upright.png {"x":3034,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at07253-sideways.png {"x":7253,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at07253-upright.png {"x":7253,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at12621-sideways.png {"x":12621,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at12621-upright.png {"x":12621,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at20695-sideways.png {"x":20695,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at20695-upright.png {"x":20695,"light":{"a":"gold","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":0},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at28200-sideways.png {"x":28200,"light":{"a":"gold","b":"dusk","k":0.998},"back":{"a":"w5","b":"w5dusk1","k":0.9983064906776733},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at28200-upright.png {"x":28200,"light":{"a":"gold","b":"dusk","k":0.998},"back":{"a":"w5","b":"w5dusk1","k":0.9983852440181794},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at33889-upright.png {"x":33889,"light":{"a":"dusk","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":1},"sets":["w5","w5dusk1"],"quality":0}
+shot 5-1-at33889-sideways.png {"x":33889,"light":{"a":"dusk","b":"dusk","k":0},"back":{"a":"w5","b":"w5dusk1","k":1},"sets":["w5","w5dusk1"],"quality":0}
+contrast 5-1 upright 420 {"pokey":{"dE":25.3,"L":44.7,"px":11751},"bark":{"dE":22.5},"spider":{"dE":26.1,"L":44.4,"px":9780}}
+contrast 5-1 sideways 420 {"pokey":{"dE":32.8,"L":51.8,"px":8286},"bark":{"dE":27.4},"spider":{"dE":35.9,"L":49.4,"px":7074}}
+contrast 5-1 upright 3034 {"pokey":{"dE":25.8,"L":49.1,"px":9540},"bark":{"dE":20.6},"spider":{"dE":25.2,"L":45.1,"px":10035}}
+contrast 5-1 sideways 3034 {"pokey":{"dE":28.9,"L":56,"px":6624},"bark":{"dE":28.6},"spider":{"dE":34.5,"L":50.2,"px":7041}}
+contrast 5-1 upright 7253 {"pokey":{"dE":21.3,"L":47.5,"px":11007},"pad":{"dE":28.7,"L":42.5,"px":4359},"bark":{"dE":17.9},"spider":{"dE":24.5,"L":43.5,"px":9768}}
+contrast 5-1 sideways 7253 {"pokey":{"dE":30.5,"L":53.2,"px":7425},"pad":{"dE":34,"L":44.4,"px":2994},"bark":{"dE":20.5},"spider":{"dE":32.1,"L":46.6,"px":6978}}
+shots 16
+page errors: 5-1 upright x 7253: bark reads 17.9, under 18 | Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'y')
+    at readContrast (eval at evaluate (:311:30), <anonymous>:39:29)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44) | Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'y')
+    at readContrast (eval at evaluate (:311:30), <anonymous>:39:29)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

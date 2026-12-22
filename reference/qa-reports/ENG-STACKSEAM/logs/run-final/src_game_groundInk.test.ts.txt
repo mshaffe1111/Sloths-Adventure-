@@ -1,0 +1,24 @@
+final src/game/groundInk.test.ts at 55df492dbd5fdbf8744db5326012945034cb917c 
+TAP version 13
+# Subtest: inkContext: the box holds every paint under its transform, a stroke by its width, a clip narrows it, save/restore keep the clip; nothing painted is null
+ok 1 - inkContext: the box holds every paint under its transform, a stroke by its width, a clip narrows it, save/restore keep the clip; nothing painted is null
+  ---
+  duration_ms: 2.207205
+  type: 'test'
+  ...
+# Subtest: a ground square its paint never reached is not stamped; one it reached is stamped whole, as ever (4-42's basin: drawcheck's drawImageScreens)
+ok 2 - a ground square its paint never reached is not stamped; one it reached is stamped whole, as ever (4-42's basin: drawcheck's drawImageScreens)
+  ---
+  duration_ms: 124.298014
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 333.548661
+EXIT 0

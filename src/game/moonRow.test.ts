@@ -11,7 +11,7 @@ import { withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_TOY, moonToyLayout, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
-import { CROWD_TOY, crowdToyLayout, ROOMS_TOY, roomsToyLayout } from './direct/roomsHarness.ts';
+import { CROWD_TOY, crowdToyLayout, ROOMS_TOY, roomsToyLayout, stairwell } from './direct/roomsHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
@@ -83,5 +83,24 @@ test("5-9's two moonflower rooms: every bot, both settings, seeds 1 and 2: home,
       t.diagnostic(`planted: ${red.length} of 9: ${red.join(' | ')}`);
       assert.ok(red.length > 0);
     } finally { MOON_SKILL.wall = true; }
+  });
+});
+
+test("a room up and back left, one right to left with its way out by the top: every bot, both settings, seeds 1 and 2: home through every room, no rescue", (t) => {
+  onToy(ROOMS_TOY, stairwell, () => {
+    const bad: string[] = [];
+    for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) for (const seed of [1, 2]) {
+      setDifficulty(s);
+      const r = castRun(bot, s, ROOMS_TOY, seed);
+      t.diagnostic(`${bot} ${s} ${seed}: ${r.end} ${r.time.toFixed(1)} s, rescues ${r.rescues}, lives ${r.lives}`);
+      if (!(r.pass && r.rescues === 0 && r.lives === 0)) bad.push(`${bot} ${s} ${seed}: ${r.end}, rescues ${r.rescues}, lives ${r.lives}: ${JSON.stringify(r.stuck?.slice(0, 2))}`);
+    }
+    assert.deepEqual(bad, []);
+    MOON_SKILL.steps = false;
+    try {
+      let red = 0;
+      for (const bot of ['kid', 'adult']) { setDifficulty('normal'); red += castRun(bot, 'normal', ROOMS_TOY, 1).rescues; }
+      assert.ok(red > 0, 'PLANTED: MOON_SKILL.steps off, the kid and the adult stand under the tall jump until rescued');
+    } finally { MOON_SKILL.steps = true; }
   });
 });

@@ -15,7 +15,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DT, RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { CROWD_TOY, crowdToyLayout, ROOMS_ROW, ROOMS_TOY, roomsToyLayout } from './direct/roomsHarness.ts';
+import { CROWD_TOY, crowdToyLayout, ROOMS_ROW, ROOMS_TOY, roomsToyLayout, stairwell } from './direct/roomsHarness.ts';
 import { CROWD, ROOM, roomFaults, TRY, tryAt, W5Rooms, type RoomRow, type Try } from './w5Rooms.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
@@ -188,6 +188,35 @@ for (const s of BOTH) {
   });
 }
 
+test('a way out by the top: both sides stay shut at the height of its last floor, and he goes up through; PLANTED, a way out at that side, he walks out', () => {
+  const at = (up: boolean) => {
+    const mk = (q: Setting) => { const L = stairwell(q); if (!up) for (const b of L.beats) for (const r of b.rooms ?? []) delete r.out.up; return L; };
+    DIRECT_LEVELS[ROOMS_TOY] = { id: ROOMS_TOY, layouts: [{ normal: mk('normal'), easy: mk('easy') }] };
+    try {
+      return withFixtureConfig(threadFixtureLevel(ROOMS_TOY), () => {
+        setDifficulty('normal');
+        const sim = new RealPlay(ROOMS_TOY, 1), rooms = (sim.e as unknown as { w5: W5Play }).w5.rooms!, i = rooms.row.rooms.findIndex((r) => r.id === 'c'), r = rooms.row.rooms[i];
+        sim.stand(r.out.x, r.out.floor);
+        run(sim, 0.2);
+        assert.equal(rooms.at, i);
+        let left = Infinity, right = -Infinity;
+        run(sim, 0.5, () => ({ left: true }), () => { left = Math.min(left, sim.p.x); });
+        const x = left;
+        if (up) {
+          sim.stand(r.out.x, r.out.floor);
+          run(sim, 0.1);
+          for (let k = 0; k < 40; k++) { sim.frame({ jump: k < 14, press: k === 0 }); right = Math.max(right, sim.p.x); }
+          assert.equal(rooms.row.rooms[rooms.at]?.id, 'd', 'up through the top, into the room over it');
+        }
+        return x - r.x0;
+      });
+    } finally { delete DIRECT_LEVELS[ROOMS_TOY]; setDifficulty('normal'); }
+  };
+  // (he is set back to ROOM.side at the start of each step, and moves a few px in it)
+  assert.ok(at(true) > ROOM.side - 12, 'held inside');
+  assert.ok(at(false) < 0, 'PLANTED: with the door at the side he is out of it');
+});
+
 test('THE CONTRACT for another lane\'s piece: registered in one line, it is started again with its room (box and time), after the platforms, and its h.miss is the room\'s', () => {
   onToy(ROOMS_TOY, 'normal', (sim, w5, rooms) => {
     const r = rooms.row.rooms[1], crumb = () => sim.platforms.filter((q) => q.type === 'fragile' && q.x < r.x1 && q.x + q.width > r.x0);
@@ -278,6 +307,34 @@ for (const s of BOTH) {
     });
   });
 
+  test(`${s}: the crowd after a long try: never faster than ${CROWD.pace} times as it was, its last part, the flowers as they were then; PLANTED, the whole of it at once, he flickers, RED`, (t) => {
+    onToy(CROWD_TOY, s, (sim, w5, rooms) => {
+      // (a minute to and fro at a run, then out of the door)
+      const there: Array<[number, number]> = Array.from({ length: 360 }, (_, k) => [k > 350 ? 200 + (k - 350) * 22 : 200 + Math.round(120 * Math.sin((k - 350) * 0.39)), 380]);
+      rooms.tries[3].push(mkTry(1, there.slice(0, 20), 'fall'), mkTry(2, there, 'made'));
+      rooms.count[3] = 2;
+      rooms.misses = 1;
+      sim.stand(ROOMS_ROW.crowd - 60, ROOMS_ROW.top);
+      let k = 0;
+      while (!rooms.crowd && k++ < 60) sim.frame({ right: true });
+      const c = rooms.crowd!, r = rooms.row.rooms[3], m = w5.moon!.moons.find((q) => q.steps.every((z) => z.x > r.x0 && z.x < r.x1))!;
+      // (px a frame at a pace: the quickest of its places, TRY.rate a second)
+      const most = (rate: number) => Math.max(...there.slice(1).map((q, i) => Math.abs(q[0] - there[i][0]))) * TRY.rate * rate * DT;
+      assert.ok(c.rate <= CROWD.pace && Math.abs(c.from + c.rate * c.secs - c.made.secs) < 0.01, 'its last part, to its end');
+      let step = 0, was = NaN, end = 0;
+      while (rooms.crowd) {
+        sim.frame();
+        if (!rooms.crowd) break;
+        if (was === was) step = Math.max(step, Math.abs(sim.p.x - was));
+        was = end = sim.p.x;
+        assert.ok(Math.abs(w5.moon!.clock(m) - (c.from + c.t * c.rate)) < 0.2, "the light where that try had it");
+      }
+      const planted = most(c.made.secs / CROWD.secs);
+      t.diagnostic(`a ${c.made.secs.toFixed(0)} s try: from ${c.from.toFixed(1)} s at x${c.rate.toFixed(1)}, ${step.toFixed(0)} px a frame at most (all of it at once: ${planted.toFixed(0)})`);
+      assert.ok(step < 25 && Math.abs(end - (r.x0 + 398)) < 24);
+      assert.ok(planted > 4 * step, 'PLANTED: the whole minute in the same time');
+    });
+  });
   test(`${s}: a tap ends it; and a run with no miss at all: he runs it alone, shorter, and Dot says nothing`, () => {
     onToy(CROWD_TOY, s, (sim, _w5, rooms) => {
       rooms.tries[1].push(mkTry(1, Array.from({ length: 20 }, (_, k): [number, number] => [60 + k * 18, 400]), 'made'));
@@ -302,6 +359,12 @@ test('the maker refuses a bad room: each fault, planted', () => {
     roomFaults({ rooms: [{ ...good, ...r }, ...more], ...(crowd ? { crowd } : {}) }, { platforms: plat, ...st }, { width: 3000, height: 1200 }).join('; ');
   assert.equal(f({}, {}, [{ ...good, id: 'b', x0: 800, x1: 1200, door: { x: 860, floor: 900 }, out: { x: 1160, floor: 900 } }], { x: 1500, floor: 900 }), '');
   assert.match(f({ x1: 900 }), /over one screen's 440 x 460/);
+  // (a way out by the top: near enough over its last floor, and a thin floor up there to come up through)
+  const roof = { x: 380, y: 800, width: 440, height: 24, type: 'solid' as const }, low: Partial<RoomRow> = { top: 800, bottom: 965, out: { x: 760, floor: 900, up: true } };
+  assert.equal(f(low, { platforms: [...plat, roof] }), '');
+  assert.match(f(low), /has no thin floor over it to come up through/);
+  assert.match(f(low, { platforms: [...plat, { ...roof, height: 90 }] }), /has no thin floor over it/);
+  assert.match(f({ ...low, top: 760 }, { platforms: [...plat, { ...roof, y: 760 }] }), /140 px over its last floor, over 110/);
   assert.match(f({ top: 400 }), /over one screen's/);
   assert.match(f({ x1: 500, out: { x: 480, floor: 900 } }), /too small/);
   assert.match(f({ door: { x: 300, floor: 900 } }), /door in \(300, 900\) is not in it/);

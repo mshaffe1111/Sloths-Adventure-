@@ -99,6 +99,11 @@ const SCENES = {
     await h.read(() => { window.__engine().player.facing = -1; });
     await h.step(2500);
     await h.shot('5-he-looks-nothing-comes', st);
+    await h.stand(1900, 900, 100);
+    await h.step(900);
+    await h.shot('5b-where-she-waited-the-strand', st);
+    await h.stand(2130, 900, 100);
+    await h.step(2500);
     // he turns his back and walks: the light comes after him, steps ahead of his feet
     await h.page.keyboard.down('ArrowRight');
     for (const [n, to] of [['6-he-turns-and-walks', 2370], ['7-the-steps-open-ahead', 2600], ['8-the-light-with-him', 3000]]) {

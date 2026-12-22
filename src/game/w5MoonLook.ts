@@ -11,7 +11,8 @@ import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_SEQ } from './flickerAnimData
 import { NIGHT_ART_URL, nightArtReady } from './meecaNightArt.ts';
 import { NIGHT_ART } from './meecaNightData.ts';
 import { trackAtlas } from './atlasLoader.ts';
-import { w5ArtReady, drawW5 } from './w5Art.ts';
+import { w5ArtReady, drawW5, drawW5Box } from './w5Art.ts';
+import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint.ts';
 import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type W5Moon } from './w5Moon.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
@@ -111,6 +112,44 @@ export const MOON_ART = {
   petal: { w: 128, h: 74, ax: 64, ay: 24, ready: () => lotusReady, make: (c, w, h) => { c.drawImage(lotus!, 0, 0, 360, 262, 0, 0, w, h); tone(c, w, h, 'rgba(176, 200, 255, 0.34)'); } },
   bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); footFade(c, w, h, h * 0.4); } },
   barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
+  /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
+  worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
+    // (a stretch of the first soil tile with no stone in it: 145 px in and 122 down of its SOIL_TILE square)
+    const [src, sx, sy, sw, sh] = fillTile(5, 0, groundSheetImage(5)!), k = sw / SOIL_TILE;
+    c.drawImage(src, sx + 145 * k, sy + 122 * (sh / SOIL_TILE), w * k, h * (sh / SOIL_TILE), 0, 0, w, h);
+    tone(c, w, h, 'rgba(214, 186, 160, 0.2)');
+    c.globalCompositeOperation = 'destination-in';
+    c.translate(w / 2, h / 2);
+    c.scale(1, h / w);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, w / 2);
+    for (const [t, a] of [[0, 1], [0.62, 0.95], [0.82, 0.5], [1, 0]] as const) g.addColorStop(t, `rgba(0, 0, 0, ${a})`);
+    c.fillStyle = g;
+    c.fillRect(-w / 2, -w / 2, w, w);
+  } },
+  /** a root, and one grey thread of silk caught on it (the painted moss root; the loose loop off the painted silk span) */
+  strand: { w: 90, h: 68, ax: 45, ay: 65, ready: () => w5ArtReady(), make: (c, w, h) => {
+    drawW5(c, 'mossRoot2', w / 2, h, 88);
+    const cv = document.createElement('canvas');
+    cv.width = 36;
+    cv.height = 56;
+    const k = cv.getContext('2d');
+    if (!k) return;
+    // (the loose loop alone, the threads hanging by it cut away: it lies 571 to 665 px along the span's 707 x 433, 150 to 246 down)
+    k.beginPath();
+    k.moveTo(0, 0);
+    k.lineTo(6, 0);
+    k.lineTo(12, 40);
+    k.lineTo(24, 40);
+    k.lineTo(30, 0);
+    k.lineTo(36, 0);
+    k.lineTo(28, 56);
+    k.lineTo(8, 56);
+    k.closePath();
+    k.clip();
+    drawW5Box(k, 'silkSpan', -571 * (36 / 94), -150 * (56 / 96), 707 * (36 / 94), 433 * (56 / 96));
+    tone(k, 36, 56, 'rgba(120, 122, 140, 0.4)');
+    c.drawImage(cv, 9, 47, 20, 18);
+  } },
   /** the light: one soft disc, stretched where it falls (cool moonlight; and Flicker's small warm one) */
   light: { w: 256, h: 256, ax: 128, ay: 128, ready: () => true, make: (c, w, h) => glowDisc(c, w, h, '206, 222, 255', 0.62) },
   warm: { w: 128, h: 128, ax: 64, ay: 64, ready: () => true, make: (c, w, h) => glowDisc(c, w, h, '255, 226, 140', 0.8) },
@@ -184,21 +223,24 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
     const ys = m.steps.map((q) => q.y), low = Math.max(...ys);
     // (its light on the valley: one wide soft pool over its steps, breathing with it, and the bloom's own glow)
     if (lit > 0.02 && vis(mid, w)) put(ctx, 'light', mid, low - 90, lit * 0.62, (w + 160) / 256, 470 / 256);
-    if (vis(m.x, 160)) {
+    if (vis(m.x, 160 * (m.size ?? 1))) {
       if (m.dark) put(ctx, 'dark', m.x, m.y + 3);
       else {
-        const sway = Math.sin(t * 1.1 + m.x) * 0.012;
-        if (lit > 0.02) put(ctx, 'light', m.x, m.y - 128, lit * 0.9, 1.25);
+        const sway = Math.sin(t * 1.1 + m.x) * 0.012, big = m.size ?? 1;
+        if (lit > 0.02) put(ctx, 'light', m.x, m.y - 128 * big, lit * 0.9, 1.25 * big);
         ctx.save();
         ctx.translate(m.x, m.y + 3);
         ctx.rotate(sway);
+        if (big !== 1) ctx.scale(big, big);
         // (the bud swells, then the bloom springs open out of it: never the two over each other for long, which reads as a ghost)
         // (in the shade the bud breathes: a faint slow pulse, then two quicker ones just before it opens, so the wait has something to watch)
         const left = b.phase === 'shade' ? (1 - b.u) * MOON5[run.setting].shade : 0, soon = b.phase === 'shade' ? Math.max(0, 1 - left / 1.1) : 0;
         const pulse = b.phase === 'shade' ? 0.25 * (0.5 + 0.5 * Math.sin(b.u * MOON5[run.setting].shade * 2.4 - 1.5)) * (1 - soon) + soon * (0.5 - 0.5 * Math.cos(soon * Math.PI * 4)) : 0;
         if (pulse > 0.02) put(ctx, 'light', 0, -128, 0.75 * pulse, 0.55 + 0.25 * pulse, 0.7 + 0.25 * pulse);
         if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit + 0.045 * pulse, 1 + 0.05 * lit + 0.02 * pulse);
-        if (lit > 0.3) put(ctx, 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), 0.5 + 0.5 * lit, 0.8 + 0.2 * lit);
+        // (a larger one from the great flower's bake, twice the pixels)
+        const k = big > 1 ? 0.5 : 1;
+        if (lit > 0.3) put(ctx, big > 1 ? 'great' : 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), (0.5 + 0.5 * lit) * k, (0.8 + 0.2 * lit) * k);
         ctx.restore();
       }
     }
@@ -243,6 +285,8 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
 function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: View): void {
   const f = run.follow[i]!, dir = followDir(m);
   const breath = 0.5 + 0.5 * Math.sin(t * 0.9);
+  if (m.waited?.worn !== undefined) put(ctx, 'worn', m.waited.worn, m.y);
+  if (m.waited?.strand !== undefined) put(ctx, 'strand', m.waited.strand, m.y);
   if (m.x > view.x0 - 420 && m.x < view.x1 + 420) {
     put(ctx, 'light', m.x, m.y - 250, 0.9, 2.7 + 0.12 * breath, 2.6);
     ctx.save();

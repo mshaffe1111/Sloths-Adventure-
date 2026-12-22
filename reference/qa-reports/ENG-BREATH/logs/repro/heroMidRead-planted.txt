@@ -1,0 +1,123 @@
+PLANTED (fix out: both breath readers on heroMid) at 6f02fb938 src/game/heroMidRead.test.ts alone
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 87035810c..918419f4d 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -2194,7 +2194,7 @@ export class GameEngine {
+     this.barStep();
+     // (a breathing row aimed at his last put-back: when he reaches its mark, the pace he came back at is kept for the next: breathAim.ts;
+     //  read from heroPoint.ts breathFrom, the live game's point 22 px ahead of his middle, on purpose: ENG-BREATH)
+-    if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, breathFrom(this.player), this.clock.time(), this.breathLags);
++    if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, heroMid(this.player), this.clock.time(), this.breathLags);
+     this.irisOpen = Math.max(0, this.irisOpen - dt);
+     if (this.irisOpen <= 0) this.tangleWarm = 0;
+     // every liana swings on its own (the climbing vines hang still): it is drawn, and caught, where its swing puts it now
+@@ -7364,7 +7364,7 @@ export class GameEngine {
+     // a breathing row ahead never meets him in lockstep (breathAim.ts, FIX-284): each is turned on its breath to have just risen as he
+     // comes to it (at the soonest the first time, then as late as he came back last time), while the iris is still fully closed
+     // (nothing is seen to jump). From heroPoint.ts breathFrom, NOT his middle, on purpose (ENG-BREATH: the read BREATH_AIM was proven on)
+-    this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
++    this.breathWatch = aimBreaths(this.platforms, heroMid(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+     // (a phrase counting in or playing ends its run; it starts again on the first ONE after he steps off its ledge: phrase.ts)
+     this.bar?.putBack(p.x, p.y, this.gameTime);
+     // (the stage's runtime pieces put back what his run changed: pieces/index.ts)
+TAP version 13
+# Subtest: the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+ok 1 - the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  ---
+  duration_ms: 465.223659
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+not ok 2 - 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+  ---
+  duration_ms: 124.787781
+  type: 'test'
+  location: '/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: 'row at mark 9703: soonest 0.7017543859649122 from x + width / 2 = 9525'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:58:41)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+not ok 3 - 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+  ---
+  duration_ms: 103.031182
+  type: 'test'
+  location: '/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:61:1'
+  failureType: 'testCodeFailure'
+  error: 'the row at mark 9703 noted him arrived (breathFrom 9713)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:73:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+not ok 4 - the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+  ---
+  duration_ms: 6.003285
+  type: 'test'
+  location: '/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    breathFrom (heroPoint.ts) is read by the breath watch's two readers and nothing else: a new reader of him uses heroMid
+    + actual - expected
+    
+    + []
+    - [
+    -   'if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, breathFrom(this.player), this.clock.time(), this.breathLags);',
+    -   'this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, breathFrom(this.player), this.clock.time(), this.breathLags);'
+    1: 'this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:79:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+ok 5 - no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+  ---
+  duration_ms: 9.779772
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12583.845387
+EXIT 1
