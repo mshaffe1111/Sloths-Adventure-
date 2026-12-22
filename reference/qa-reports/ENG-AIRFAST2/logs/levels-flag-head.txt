@@ -1,0 +1,9 @@
+# head d9cf32de4: npx tsx --test --test-name-pattern='every level has a flag' src/game/levels.test.ts
+# Subtest: every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+not ok 1 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  error: |-
+    4-9: met-order flag gap 1920->6620 4700; met-order flag gap 6620->14210 7590; met-order flag gap 14210->20240 6030; met-order flag gap 20240->26270 6030; met-order flag gap 26270->32300 6030; last flag 32300 too far from the exit 36040 (3740)
+# tests 1
+# pass 0
+# fail 1
+EXIT 1

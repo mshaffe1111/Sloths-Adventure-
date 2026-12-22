@@ -1,0 +1,4 @@
+FXSTILL spire 412x915: over 8/255: 1835 px in box 201,762,627,1062
+FXSTILL spire 412x915: hero at 2271,930 / 2271,930, particles 11 / 11; 824x1830 px: differing 508020, over 1/255 126511, worst 50/255, in box 0,0,823,1829
+FXSTILL spire 915x412: over 8/255: 1627 px in box 800,285,975,498
+FXSTILL spire 915x412: hero at 2271,930 / 2271,930, particles 11 / 11; 1830x824 px: differing 1107299, over 1/255 1097097, worst 67/255, in box 0,0,1829,823

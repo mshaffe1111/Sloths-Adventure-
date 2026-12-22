@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: every shipped level passes the reachability validator
+ok 1 - every shipped level passes the reachability validator
+  ---
+  duration_ms: 37333.070863
+  type: 'test'
+  ...
+# Subtest: the seed table is complete and not stale
+ok 2 - the seed table is complete and not stale
+  ---
+  duration_ms: 0.411795
+  type: 'test'
+  ...
+# Subtest: generation is deterministic
+ok 3 - generation is deterministic
+  ---
+  duration_ms: 258.484278
+  type: 'test'
+  ...
+# Subtest: stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+ok 4 - stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+  ---
+  duration_ms: 4.827101
+  type: 'test'
+  ...
+# Subtest: ascent stages get taller by world
+ok 5 - ascent stages get taller by world
+  ---
+  duration_ms: 0.176548
+  type: 'test'
+  ...
+# Subtest: flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+ok 6 - flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+  ---
+  duration_ms: 0.859887
+  type: 'test'
+  ...
+# Subtest: every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+ok 7 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  ---
+  duration_ms: 24135.396695
+  type: 'test'
+  ...
+# Subtest: validator rejects a pit that is too wide to jump
+ok 8 - validator rejects a pit that is too wide to jump
+  ---
+  duration_ms: 29.009142
+  type: 'test'
+  ...
+# Subtest: validator rejects a cliff whose climbing vine is removed
+ok 9 - validator rejects a cliff whose climbing vine is removed
+  ---
+  duration_ms: 26.149584
+  type: 'test'
+  ...
+# Subtest: validator rejects a wide swing gap with no liana
+ok 10 - validator rejects a wide swing gap with no liana
+  ---
+  duration_ms: 239.438773
+  type: 'test'
+  ...
+# Subtest: validator rejects an exit hanging in mid air
+ok 11 - validator rejects an exit hanging in mid air
+  ---
+  duration_ms: 21.07902
+  type: 'test'
+  ...
+# Subtest: random layout variants are always beatable, and the same variant gives the same layout
+ok 12 - random layout variants are always beatable, and the same variant gives the same layout
+  ---
+  duration_ms: 78860.911599
+  type: 'test'
+  ...
+# Subtest: different variants give different layouts, but boss lairs stay as designed
+ok 13 - different variants give different layouts, but boss lairs stay as designed
+  ---
+  duration_ms: 140.064932
+  type: 'test'
+  ...
+# Subtest: random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+ok 14 - random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+  ---
+  duration_ms: 5557.082593
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147632.766836
+EXIT 0

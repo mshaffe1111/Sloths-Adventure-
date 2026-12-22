@@ -1,0 +1,7 @@
+run B ledges 6290..6400 6490..6600 6690..6800 6890..7000 7090..7200
+fell: feet y 2130 (ring 1 2130) at 1.60 s; died false; broken ooooo
+back-up vine at 6000
+walked 2.7 s, climbed 1.2 s: feet y 1860 (ring 2 1860), grounded true
+back at the run's edge x 6182 after 6.2 s in all: ledges o(whole) o(whole) o(whole) o(whole) o(whole)
+after 40 s more standing at the edge: ooooo
+EXIT 0

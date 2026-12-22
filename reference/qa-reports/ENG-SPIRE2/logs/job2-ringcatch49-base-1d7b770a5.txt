@@ -1,0 +1,3 @@
+normal: 30 faults; 30 a drop placed inside a wall the floor's end abuts; others 0: []
+easy: 30 faults; 30 a drop placed inside a wall the floor's end abuts; others 0: []
+EXIT 0

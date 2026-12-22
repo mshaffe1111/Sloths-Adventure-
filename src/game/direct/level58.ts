@@ -174,7 +174,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     flower(at + 280, 1060, run(easy ? 'bblb' : 'ssbl', [1048, 1010, 975, 938], easy ? APART : FULL), { phase: 0.5, pool: { x0: at, x1: x } });
     // THE SHADE, the brave way: down beside the steam, over crumbling bark under the light's own steps, to the stump the light can't reach and
     // the album in the fern by it; the same way back, and the steam up. (Easy: one floor under it all, steps out at both ends)
-    if (easy) { floor(lip, lip + 80, 1240); floor(lip + 80, x - 288, low); floor(x - 288, x - 216, 1245); floor(x - 216, x - 144, 1160); floor(x - 144, x - 72, 1080); floor(x - 72, x, 1003); }
+    if (easy) { floor(lip, lip + 80, 1240); floor(lip + 80, x - 372, low); floor(x - 372, x - 300, 1245); floor(x - 300, x - 228, 1160); floor(x - 228, x - 72, 1080); floor(x - 72, x, 1003); }
     else { floor(lip, lip + 240, low); crumb(lip + 330, lip + 410, low - 5); crumb(lip + 490, lip + 570, low - 15); crumb(lip + 655, lip + 735, low - 5); floor(marks.steam - 145, marks.steam + 145, low); }
     marks.stump = lip + (easy ? 300 : 60);
     const fern = lip + (easy ? 480 : 165);
@@ -255,7 +255,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     // with nothing between them to stand and wait on: he walks with the light or he falls. (Easy: the second is whole)
     const near = x - 45, apart = easy ? APART : 190, from = x;
     const st = run(easy ? 'lbl' : 'lll', [758, 706, 655], apart);
-    if (easy) { shelf(x, x + 60, 640); x += 60; }
+    if (easy) { shelf(x, x + 60, 610); x += 60; }
     shelf(x, x + ISLE, 610);
     flower(near, 804, st.slice(0, 2), { pool: { x0: near - 80, x1: st[1].x + 85 } });
     flower(x + ISLE / 2, 610, st.slice(2), { phase: paced(st[2].x - st[0].x), pool: { x0: st[2].x - 85, x1: x + ISLE } });

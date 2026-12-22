@@ -1,0 +1,27 @@
+draw check: 4-96 at q0, upright and sideways, 4 spots each
+[land 16:57:14] 4-96 land 41s 4 spots, 34 counted frames, 26 sites 
+[port 16:57:21] 4-96 port 48s 4 spots, 32 counted frames, 26 sites 
+
+✓ 4-96 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.47 (limit 7.5)
+    drawImageCalls 353.00 (limit 400)
+    fillStrokeCalls 0.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-96 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.92 (limit 7.5)
+    drawImageCalls 221.00 (limit 400)
+    fillStrokeCalls 0.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (75 s; raw results in /tmp/drawcheck-glCOUa)
+EXIT 0

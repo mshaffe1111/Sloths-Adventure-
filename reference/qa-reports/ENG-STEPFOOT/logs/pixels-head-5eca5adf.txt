@@ -1,0 +1,12 @@
+world 1: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+world 2: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+world 3: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+world 4: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+world 5: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+world 6: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+world 7: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+world 8: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+world 9: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+world 10: 0 of 180 feet show the backdrop (0 by half or more); a floor with no step: 0 sq units see-through in 2100 of its length
+stepfoot: 1800 feet and 10 plain floors, bad 0
+EXIT 0

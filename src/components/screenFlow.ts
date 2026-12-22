@@ -77,6 +77,17 @@ export function storyBefore(
 }
 
 /**
+ * Where a cleared stage goes on to when it ends at the next one's door (LevelConfig.straightOn; 4-9 at her door, ENG-49B): the next stage
+ * in the game's list, which App.tsx starts at once (its own story before it plays first: storyBefore, her intro for 4-10's guardian), with
+ * no victory card between. Null for any other stage, or the last.
+ */
+export function straightOnTo<T extends { id: string; straightOn?: true }>(lvl: T, levels: readonly T[]): T | null {
+  if (!lvl.straightOn) return null;
+  const at = levels.findIndex((l) => l.id === lvl.id);
+  return at >= 0 && at + 1 < levels.length ? levels[at + 1] : null;
+}
+
+/**
  * Whether the Android app keeps the screen on (appShell.ts keepScreenOn): only while a stage is really played. A find's reader and 1-1's
  * help offer hold the stage with the screen still 'playing', and a phone put down on a card must sleep (PLAY-STORE-RULES §4/§6.5;
  * audit C-12)

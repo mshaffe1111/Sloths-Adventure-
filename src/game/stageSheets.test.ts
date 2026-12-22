@@ -11,6 +11,7 @@ import { drawsCapsSheet, stageDrawKeys } from './stageDrawKeys.ts';
 import { SPRITES } from './spriteSheets.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
 import { isGen2Stage } from './gen2/game.ts';
+import { farness, type SpireSpec } from './spire/spire.ts';
 import { whenSheetsReady, warmSheets, trackAtlas, releaseWorldArt, enterWorld, sheetReady } from './atlasLoader.ts';
 
 const on = { hand: true, paint: true, ctest: false };
@@ -119,6 +120,14 @@ test('every sheet a built stage draws is in its preload list, for every stage an
           // (World 4's falls are the painted waterfall set, w4FallsArt.ts; their stand-in lips are on World 4's sheet)
           if ((st as { proto?: ProtoExtras }).proto?.w4?.falls?.length) {
             hazards.add('w4-props');
+            hazards.add('w4-falls');
+            withFalls.add(l.id);
+          }
+          // (and a spire's far face draws World 4's painted falls behind the spire, read as engine.ts draws them (renderSpire, engine.ts:10109:
+          //  `if (far > 0.02) drawFallBodies(...)`, far = farness(spire, the camera's middle)): a built spire whose far face comes round to the
+          //  front somewhere along the stage. 4-9's falls are there, not in a falls row: #794, the lead's ruling 12-21 5:20 PM)
+          const sp = (st as { spire?: SpireSpec }).spire;
+          if (sp?.far && Array.from({ length: Math.ceil(st.config.levelWidth / 50) + 1 }, (_, i) => i * 50).some((x) => farness(sp, x) > 0.02)) {
             hazards.add('w4-falls');
             withFalls.add(l.id);
           }
