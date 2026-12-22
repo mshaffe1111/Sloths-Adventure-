@@ -1,3 +1,40 @@
+# ENG-BOTS2, 12-22: the bots (yesterday's report follows below)
+
+**STATUS:** three bot jobs built. On this branch: the bough and the rescue. As patches on the World 5 join (w5/), because this branch and the join conflict in 7
+files: those two, and the human eye. **Exact next step:** the jump let go too early at a 150 px gap (DIRECT-56). 3-1 by hand is DROPPED on Matt's word through the
+lead ("forward, not back"): 43 of its 60 Normal runs are rescued at x 695, and nobody has played that spot by hand yet.
+
+## 1. On a bough over the low road he runs on (firsttimer.ts followOver)
+On wood the way never stands on, with the road going on his way under his feet, his place on the way is the point under him. Before, it stayed the lip he had left,
+and every bot turned back. Not on a tower's way down. Test: src/game/botsBough.test.ts, boughs 170 to 420 px up, both ways round: 9 of 9 red before, green now.
+Live, 40 levels, seeds 1-12, both settings: it acted on 17; 16 have 0 rows worse. 3-1 only shuffled (476 -> 475 rescues, 29 rows worse), so ways down are left
+alone: 3-1 now 476 -> 476, 0 worse. tierBots: the same 11 of 200 as before, same times. On DIRECT-52's 5-2 (seeds 1-8): 65 -> 72 of 72, rescues 8 -> 0. Logs: logs/bough.
+
+## 2. A rescue never sets him down inside a block (firsttimer.ts inBlock)
+Test: src/game/botsRescueSpot.test.ts. In old counts: refused once each on 1-6, 1-7 and two 3-1 runs (kid and adult Normal 6, x 509); none of those runs lost or won a life or
+a rescue by it, so no life in the old counts was found to be this fault.
+
+## 3. A human eye on World 5's timed pieces (tools/inspect/timingEye.ts, patch only)
+He watches one round (kid and child at every new piece, middle and adult at the first of a kind, expert never), then goes on his own count, wrong by a draw of his own
+(spread: child 0.30, kid 0.20, middle 0.15, adult 0.10, expert 0.05 s); a miss at a piece halves it there. The spreads are the lead's: nothing we hold measures how well a person
+judges a cycle (the nearest are thumb lags, 0.03 to 0.065 s). World 5's own levels only; the pieces' toys keep the exact bot.
+- Asked by: leaf pads (padBot.ts), breathing pots (dareBot.ts), pours (rudeBot.ts), and moon steps (moonPad, ENG-W5H's branch, its own small patch).
+- Not asked by: the cup (he answers it by standing still), trolleys and chairs (he goes by where they are, not by a count).
+- Red test, a step shown 0.36 s a round in the real engine: runs of 40 that miss it at least once: child 20, kid 12, middle 9, adult 6, expert 0; with no spread, 0.
+- Live levels do not move: 1-1, 4-7 and 5-1, seeds 1-3, all bots, both settings: byte for byte the same rows.
+
+**What it shows (Normal, seeds 1-12, logs/eye):** the pieces forgive nearly everything.
+
+| Level (as it stood at 11:29 AM) | child: timed misses / set-offs | kid | middle | adult | expert |
+|---|---|---|---|---|---|
+| 5-4, leaves (b72484575) | 2 / 574 | 0 / 595 | 0 / 553 | 0 / 561 | 0 / 582 |
+| 5-6, pours (37b47a16c) | 10 / 96 | 4 / 44 | 4 / 63 | 6 / 58 | 6 / 65 |
+
+Hearts and lives, median per run, eye off -> on: 5-4 child 2 -> 3, kid 3 -> 3, middle 2 -> 2, adult 1 -> 1; 5-6 child 2 -> 4, kid 2 -> 2, middle 1 -> 1, adult 1 -> 1. A leaf stays open far
+longer than anybody's error. 5-8 and 5-9 were NOT run with the eye: the moon hook passes its piece's own tests on ENG-W5H's branch, no level yet.
+
+---
+
 # ENG-BOTS2: the bot walks back to a climb, and what went wrong at its top (REPORT)
 
 **STATUS (9:24 PM ET): code DONE; one OPEN FAULT that is not this job's waits on the lead's ruling:** tierBots is red on the base too, green

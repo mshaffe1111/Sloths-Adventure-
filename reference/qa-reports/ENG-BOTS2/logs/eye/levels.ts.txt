@@ -1,0 +1,12 @@
+import '../../src/game/headlessDom.ts';
+import { CAST_BOTS } from './castBots.ts';
+import { FirstTimerRun, freshPhone } from './firsttimer.ts';
+import { EYE, eyeOf } from './timingEye.ts';
+const [id, set, a, b] = [process.argv[2], process.argv[3] as any, Number(process.argv[4]), Number(process.argv[5])];
+const med = (v: number[]) => [...v].sort((x, y) => x - y)[Math.floor(v.length / 2)];
+for (const bot of ['child', 'kid', 'middle', 'adult', 'expert']) for (const on of ['none', 'levels'] as const) {
+  const who = CAST_BOTS[bot][set as 'normal']; if (!who) continue;
+  EYE.on = on; const H: number[] = [], M: number[] = [], T: number[] = [], where: Record<string, number> = {}; let R = 0, pass = 0, offs = 0;
+  for (let seed = a; seed <= b; seed++) { freshPhone(who.setting); const r: any = new FirstTimerRun(id, seed, who, { cap: 1200, dotSetting: true }); const f = r.play(); const e = eyeOf(r); H.push(f.harms.length); M.push(e?.missesAt() ?? 0); T.push(r.t); R += f.rescues; pass += +(f.end === 'shrine'); offs += e?.offs ?? 0; for (const l of (e as any)?.looks ?? []) if (l[1].misses) where[l[0]] = (where[l[0]] ?? 0) + l[1].misses; }
+  console.log(`${id} ${set} ${bot.padEnd(6)} eye ${on === 'none' ? 'off' : 'on '}: shrine ${pass}/${H.length}, rescues ${R}, hearts+lives ${H.reduce((x, y) => x + y, 0)} (median ${med(H)}), timed misses ${M.reduce((x, y) => x + y, 0)} of ${offs} set-offs, median ${med(T).toFixed(0)} s ${Object.keys(where).length ? JSON.stringify(where) : ''}`);
+}

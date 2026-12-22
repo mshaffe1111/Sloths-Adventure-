@@ -1,0 +1,20 @@
+5-51 normal child  eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 69
+5-51 normal child  eye all : shrine 8/8, rescues 0, harms 0, misses 1 in 12 set-offs (1 runs), time 74
+5-51 normal kid    eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 41
+5-51 normal kid    eye all : shrine 8/8, rescues 0, harms 0, misses 1 in 12 set-offs (1 runs), time 46
+5-51 normal middle eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 45
+5-51 normal middle eye all : shrine 8/8, rescues 0, harms 0, misses 1 in 12 set-offs (1 runs), time 49
+5-51 normal adult  eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 41
+5-51 normal adult  eye all : shrine 8/8, rescues 0, harms 0, misses 0 in 12 set-offs (0 runs), time 44
+5-51 normal expert eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 43
+5-51 normal expert eye all : shrine 8/8, rescues 0, harms 0, misses 0 in 13 set-offs (0 runs), time 43
+5-72 normal child  eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 60
+5-72 normal child  eye all : shrine 8/8, rescues 0, harms 0, misses 0 in 168 set-offs (0 runs), time 92
+5-72 normal kid    eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 54
+5-72 normal kid    eye all : shrine 8/8, rescues 0, harms 1, misses 1 in 169 set-offs (1 runs), time 83
+5-72 normal middle eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 52
+5-72 normal middle eye all : shrine 8/8, rescues 0, harms 0, misses 0 in 168 set-offs (0 runs), time 59
+5-72 normal adult  eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 51
+5-72 normal adult  eye all : shrine 8/8, rescues 0, harms 0, misses 0 in 168 set-offs (0 runs), time 58
+5-72 normal expert eye none: shrine 8/8, rescues 0, harms 0, misses 0 in 0 set-offs (0 runs), time 52
+5-72 normal expert eye all : shrine 8/8, rescues 0, harms 0, misses 0 in 168 set-offs (0 runs), time 50
