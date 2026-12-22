@@ -76,8 +76,8 @@ function bakeCake(g: CanvasRenderingContext2D, img: HTMLImageElement): void {
 }
 
 /** STAND-INS (OWED: each of these painted): where each is cut from. `tile`: laid this many times across and down, every other one across mirrored,
- *  baked once into one picture (a face the game tiles). `haze`: sunk toward the sky's colour, solid (a thing far off; the painted ones
- *  are painted so) */
+ *  baked once into one picture (a face the game tiles). `haze`: sunk toward the played sky's colour, solid (a thing far off; its
+ *  painting too, so paint it in its own plain colours, never misted or blue) */
 const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, number]; haze?: true; bake?: (g: CanvasRenderingContext2D, img: HTMLImageElement) => void }> = {
   cubeA: { from: in5('cakeSponge', at(4, 60, 144, 92)) }, cubeB: { from: in5('cakeCherry', at(8, 66, 114, 92)) },
   cream: { from: in5('silkLump'), tile: [3, 1] },
@@ -120,9 +120,10 @@ export const feastArtReady = (): boolean => { const a = w5Sheet(), b = kitSheet(
 
 /** a frame's picture, or null until its sheet has loaded */
 export function feastPic(n: FeastFrame): Pic | null {
-  const f = FEAST_ATLAS?.frames[n], sheet = f ? FEAST_ATLAS!.sheet() : null;
-  if (f) return sheet ? { img: sheet, ...f, painted: true } : null;
-  const s = STAND_IN[n], [from, c] = s.from, img = from === 'w5' ? w5Sheet() : kitSheet();
+  const f = FEAST_ATLAS?.frames[n], sheet = f ? FEAST_ATLAS!.sheet() : null, far = STAND_IN[n].haze;
+  if (f && !far) return sheet ? { img: sheet, ...f, painted: true } : null;
+  const s: (typeof STAND_IN)[FeastFrame] = f ? { from: STAND_IN[n].from, haze: true } : STAND_IN[n];
+  const c = f ?? s.from[1], img = f ? sheet : s.from[0] === 'w5' ? w5Sheet() : kitSheet();
   if (!img) { baked.delete(n); return null; }
   if (!s.tile && !s.haze && !s.bake) return { img, ...c, painted: false };
   // (a far thing takes the sky it stands under: the level's own, gold, dusk or night; another sky, and it is baked again)
@@ -149,7 +150,7 @@ export function feastPic(n: FeastFrame): Pic | null {
     g.restore();
   }
   if (s.haze) haze(g, cv, sky!.far);
-  const pic: Pic = { img: cv, x: 0, y: 0, w: cv.width, h: cv.height, painted: false };
+  const pic: Pic = { img: cv, x: 0, y: 0, w: cv.width, h: cv.height, painted: !!f };
   baked.set(n, pic);
   return pic;
 }
