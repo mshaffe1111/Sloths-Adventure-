@@ -1,0 +1,20 @@
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(path.join(process.cwd(), 'x.js'))('playwright'); const S = 'SCRATCH', port = '7821', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const vite = spawn('npx', ['vite', '--port', port, '--host', '127.0.0.1', '--strictPort'], { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'pipe'], detached: true }); let v = ''; vite.stdout.on('data', (d) => (v += d)); for (let i = 0; i < 120 && !/ready in/.test(v); i++) await sleep(500);
+const b = await chromium.launch(); try { const p = await b.newPage({ viewport: { width: 390, height: 844 } }); await p.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`); await p.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 120000 });
+  const r = await p.evaluate(async () => {
+    const C = await import('/src/game/w5Creatures.ts'), A = await import('/src/game/creatureAnim.ts'), D = await import('/src/game/seamstressAnimData.ts'), G = await import('/src/game/seamstressAtlasData.ts'), K = await import('/src/game/w5Kit.ts').catch(() => ({}));
+    const old = A.makeCreatureAnim(D.SEAMSTRESS_ANIM_URL, D.SEAMSTRESS_ANIM, D.SEAMSTRESS_SEQ, D.SEAMSTRESS_ANIM_UP), wait = (ms) => new Promise((q) => setTimeout(q, ms)); C.warmW5Seamstress(); old.ready(); await wait(4000);
+    // (the scale she is drawn at in her stills, from the drawing itself: her new drawing's own transform is noted)
+    const mk = () => { const c = document.createElement('canvas'); c.width = 520; c.height = 520; return c; }; const out = []; let sheet = null;
+    for (const [shape, dpr] of [['upright', 2], ['sideways', 1.44], ['upright, zoomed out', 1.3]]) {
+      let most = 0, n = 0, frames = 0; const size = 124;
+      for (let i = 0; i < 50; i++) { const t = i / D.SEAMSTRESS_ANIM_FPS + 0.01; const one = (f) => { const c = mk(), g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.fillStyle = 'rgb(214,150,170)'; g.fillRect(0, 0, 520, 520); g.setTransform(dpr, 0, 0, dpr, 260, 480); f(g); return c; };
+        let kk = 0; const orig = CanvasRenderingContext2D.prototype.drawImage; CanvasRenderingContext2D.prototype.drawImage = function (...a) { if (a.length === 9) kk = a[7]; return orig.apply(this, a); }; const cn = one((g) => { g.scale(window.__k ?? 1, window.__k ?? 1); C.drawSeamstress(g, 0, 0, 1, 'idle', t, 0); }); CanvasRenderingContext2D.prototype.drawImage = orig;
+        const name = old.ping('idle', t, D.SEAMSTRESS_ANIM_FPS), f = D.SEAMSTRESS_ANIM[name]; window.__k ??= size / (kk * 1); if (i === 0 && !window.__set) { window.__set = true; window.__k = 1; }
+        const kStill = (kk / f.w) * D.SEAMSTRESS_ANIM_UP; const co = one((g) => { g.scale(window.__k, window.__k); g.fillStyle = 'rgba(0,0,0,0.2)'; g.beginPath(); g.ellipse(0, 1, 34, 4, 0, 0, Math.PI * 2); g.fill(); g.scale(1, 1); old.draw(g, name, kStill); });
+        const a = cn.getContext('2d').getImageData(0, 0, 520, 520).data, b = co.getContext('2d').getImageData(0, 0, 520, 520).data; for (let q = 0; q < a.length; q++) { const d = Math.abs(a[q] - b[q]); if (d > most) most = d; if (d > 2) { n++; if (d > 20 && (window.__w ??= []).length < 14) window.__w.push(shape + ' ' + name + ' px ' + ((q >> 2) % 520) + ',' + Math.floor((q >> 2) / 520) + ' ch' + (q % 4) + ' new ' + a[q] + ' old ' + b[q]); } } frames++;
+        if (shape === 'upright' && i === 6) sheet = [co.toDataURL(), cn.toDataURL()]; }
+      out.push(`${shape}: ${frames} moments, largest difference ${most} of 255, values over 2: ${n}`); }
+    out.push(...(window.__w ?? [])); return { out, sheet };
+  }); console.log(r.out.join('\n')); r.sheet.forEach((u, i) => fs.writeFileSync(`${S}/seam-${i ? 'new' : 'old'}.png`, Buffer.from(u.split(',')[1], 'base64'))); } catch (e) { console.log('FAILED', String(e).slice(0, 500)); } finally { await b.close(); try { process.kill(-vite.pid); } catch {} }

@@ -1,0 +1,12 @@
+upright moment 0 whole picture: largest 132 px over 8: 13884 | her box (250, 284) largest 1 px differing at all: 108 over 8: 0
+upright moment 1 whole picture: largest 132 px over 8: 13887 | her box (250, 284) largest 1 px differing at all: 388 over 8: 0
+upright moment 2 whole picture: largest 132 px over 8: 13886 | her box (250, 284) largest 1 px differing at all: 106 over 8: 0
+upright moment 3 whole picture: largest 132 px over 8: 13887 | her box (250, 284) largest 1 px differing at all: 112 over 8: 0
+upright moment 4 whole picture: largest 132 px over 8: 13884 | her box (250, 284) largest 1 px differing at all: 94 over 8: 0
+upright moment 5 whole picture: largest 132 px over 8: 13882 | her box (250, 284) largest 1 px differing at all: 111 over 8: 0
+sideways moment 0 whole picture: largest 1 px over 8: 0 | her box (204, 231) largest 1 px differing at all: 159 over 8: 0
+sideways moment 1 whole picture: largest 1 px over 8: 0 | her box (204, 231) largest 1 px differing at all: 98 over 8: 0
+sideways moment 2 whole picture: largest 1 px over 8: 0 | her box (204, 231) largest 1 px differing at all: 152 over 8: 0
+sideways moment 3 whole picture: largest 1 px over 8: 0 | her box (204, 231) largest 1 px differing at all: 301 over 8: 0
+sideways moment 4 whole picture: largest 1 px over 8: 0 | her box (204, 231) largest 1 px differing at all: 183 over 8: 0
+sideways moment 5 whole picture: largest 1 px over 8: 0 | her box (204, 231) largest 1 px differing at all: 312 over 8: 0

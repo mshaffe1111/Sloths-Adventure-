@@ -1,0 +1,9 @@
+title open true
+before any stage: held sheets 103.0 MB (19), baked 51.7 MB (23)
+5-1 held at each place: 439.9 457.3 461.6 464.3 466.3 523.9 525 525
+5-1 held at its most: sheets 281.5 MB (68), baked 255.6 MB (260); the largest: w5-near.webp 3520x1736, w5dusk1-near.webp 3520x1736, w5.webp 2048x2944, flicker-anim.webp 2048x2544, boss-fx.webp 2048x2003, baked 1712x2310, props-atlas.webp 2048x1782, w5-props.webp 2048x1710, w5-far.webp 2640x1302, w5dusk1-far.webp 2640x1302, baked 1440x2277, w5dusk1-mid.webp 2394x1302, hero-standard.webp 1536x1918, w5-mid.webp 2113x1302, baked 1192x2266, hero-atlas.webp 2048x1243, baked 2880x864, dress.webp 1024x2385, baked 1912x1176, baked 1899x936, baked 1899x936, baked 1152x1439, baked 1312x1230, w5.webp 2048x783, baked 1280x1252, dressnew-w5.webp 990x1602
+5-1 sideways opened, stood at 2076 6229 10381 14534 18680 22839 26991 31144; sheets 138.3 MB, baked 151.1 MB (one place at most 67.9); HELD at most 525.0 MB, at x 31144; errors 0
+ALL TOYS TOGETHER sideways: sheets 138.3 MB (15), baked 151.1 MB
+largest: w5dusk1-near.webp 3520x1736, w5.webp 2048x2944, sheet 1712x2310, props-atlas.webp 2048x1782, w5-props.webp 2048x1710, w5dusk1-far.webp 2640x1302, w5dusk1-mid.webp 2394x1302, canvas 1899x936, canvas 1899x936, canvas 1152x1439, canvas 1280x1252, canvas 1662x819, canvas 1662x819, w5dusk1-sky.webp 2640x513
+COUNTS toys 1 bad 0 errors 0
+EXIT 0

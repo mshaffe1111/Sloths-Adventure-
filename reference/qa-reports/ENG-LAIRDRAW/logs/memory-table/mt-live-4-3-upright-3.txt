@@ -1,0 +1,9 @@
+title open true
+before any stage: held sheets 129.2 MB (21), baked 54.7 MB (22)
+4-3 held at each place: 494.9 503.2 503.3 508.2 508.3 509.6 508.6 508.6
+4-3 held at its most: sheets 439.1 MB (111), baked 179.8 MB (163); the largest: w4.webp 2048x2944, w1-near.webp 3214x1736, w4terraces-near.webp 2902x1736, baked 3938x1179, boss-fx.webp 2048x2003, idle-yawn.webp 1712x2310, idle-yawn.webp 1712x2310, props-atlas.webp 2048x1782, baked 2331x1545, baked 3864x906, w1-far.webp 2640x1302, w4terraces-far.webp 2640x1302, wave.webp 1440x2277, wave.webp 1440x2277, hero-standard.webp 1536x1918, w4-props.webp 2048x1433, w4.webp 2048x1349, w1-mid.webp 2113x1302, w4terraces-mid.webp 2076x1302, look-around.webp 1192x2266, look-around.webp 1192x2266, hero-atlas.webp 2048x1243, baked 2880x864, push.webp 1912x1176, push.webp 1912x1176, baked 1748x1159
+4-3 upright opened, stood at 1313 3938 6563 9188 11813 14438 17110 19688; sheets 102.5 MB, baked 128.9 MB (one place at most 52.3); HELD at most 509.6 MB, at x 14438; errors 0
+ALL TOYS TOGETHER upright: sheets 102.5 MB (15), baked 128.9 MB
+largest: w4.webp 2048x2944, boss-fx.webp 2048x2003, canvas 2331x1545, hero-standard.webp 1536x1918, w4-props.webp 2048x1433, w4.webp 2048x1349, look-around.webp 1192x2266, canvas 1682x1006, canvas 1528x958, hud-atlas.webp 1024x1264, canvas 1024x1024, canvas 1024x1024, stage-art.webp 1024x1003, gorge-face.webp 661x1321
+COUNTS toys 1 bad 0 errors 0
+EXIT 0
