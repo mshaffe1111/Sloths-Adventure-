@@ -35,7 +35,7 @@ const state = (h) => () => h.read(() => { const w = window.__engine().w5; return
 const LOOK = [
   ['room-01-seating', 1348, 105, 6500], ['room-02-cakes', 1480, 325, 900], ['room-03-a-tune', 2222, 640, 2600], ['room-04-when-the-light-goes', 2618, 1070, 900], ['room-05-under-the-cloth', 2170, 1270, 2400],
   ['room-06-thirsty', 1795, 1610, 2300], ['room-07-one-petal', 2232, 1945, 4300], ['room-08-two-flowers', 5122, 2727, 3600], ['room-09-the-empty-room', 3322, 2231, 900], ['room-10-his-round', 3760, 2231, 3000],
-  ['room-11-the-same-room', 4682, 2507, 900], ['room-12-the-last-room', 5740, 3185, 3000], ['room-13-and-the-leap', 6710, 3505, 3600], ['the-menu', 200, 0, 1500], ['the-last-table', 6330, 3827, 900],
+  ['the-golden-post', 4440, 2507, 900], ['room-11-the-same-room', 4682, 2507, 900], ['room-12-the-last-room', 5740, 3185, 3000], ['room-13-and-the-leap', 6710, 3505, 3600], ['the-menu', 200, 0, 1500], ['the-last-table', 6190, 3825, 900], ['the-last-table-set', 6350, 3825, 11000],
 ];
 /** (everything past the turn stands TURN over what WELL says, level59.ts) */
 const T = 110;
@@ -45,7 +45,7 @@ const SCENES = [
   ['08-the-vine', 1690, 1160 + T, 900], ['08-the-vine-top', 1370, 1500 + T, 900],
   ['09-thirsty', 1795, 1500 + T, 2300], ['09-thirsty-ledge', 2165, 1730 + T, 900], ['10-floor-above', 1900, 1835 + T, 900], ['11-view1', 2232, 1835 + T, 4300], ['12-leap-learned', 2700, 2061 + T, 5000],
   ['13-empty', 3322, 2121 + T, 900], ['14-round', 3760, 2121 + T, 2100], ['14-round-tipping', 3760, 2121 + T, 3000], ['14-golden-post', 4240, 2357 + T, 900], ['15-same', 4682, 2397 + T, 900], ['16-view2', 5122, 2617 + T, 3600], ['16-before-the-last', 5620, 2843 + T, 900], ['17-last', 5722, 2843 + T, 2600], ['17-last-shelf', 5740, 3075 + T, 3000], ['17-last-landing', 6210, 3195 + T, 900],
-  ['18-answered', 6355, 3195 + T, 2600], ['18-answered-the-leap', 6710, 3395 + T, 900], ['18-answered-the-light', 6710, 3395 + T, 3600], ['19-table', 6210, 3717 + T, 900], ['19-table-end', 6730, 3785 + T, 900],
+  ['18-answered', 6355, 3195 + T, 2600], ['18-answered-the-leap', 6710, 3395 + T, 900], ['18-answered-the-light', 6710, 3395 + T, 3600], ['19-table-end', 6730, 3715 + T, 900],
 ];
 
 try {
@@ -103,7 +103,7 @@ try {
     await step(5500);
     // (the floors as laid: a chair's ledge is lower on Easy, and all after it)
     const { floors, FOOT } = await page.evaluate(async (easy) => { const m = await import('/src/game/direct/level59.ts'); return { FOOT: m.WELL.foot, floors: m.build59(easy ? 'easy' : 'normal').layout.beats.flatMap((b) => b.floors ?? []) }; }, setting === 'easy');
-    for (const [name, x, up, wait, keys, ms] of roomArg === 'rooms' ? LOOK : SCENES) {
+    for (const [name, x, up, wait, keys, ms] of roomArg === 'rooms' ? LOOK : [...SCENES, ...LOOK]) {
       if (!['all', 'rooms'].includes(roomArg) && !roomArg.split(',').includes(name)) continue;
       // (within 80 px of where the scene says, or the scene is wrong)
       const y = floors.filter((f) => x >= f.x0 + 4 && x <= f.x1 - 4).map((f) => f.y).sort((a, b) => Math.abs(a - (FOOT - up)) - Math.abs(b - (FOOT - up)))[0];

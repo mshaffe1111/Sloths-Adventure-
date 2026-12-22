@@ -160,16 +160,18 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   beats.push({ name: 'the last landing', x0: 6140, x1: 6310, floors: [t(6140, 6310, 2959)], flags: [flag(6200, 2959)], lights: [candle(6262, 2959)] });
   by([6225, 2959]);
   at('answered');
-  // (he comes out leftward, goes up two steps and turns: the table runs back right, over the last room. The shrine stands past everything he must reach:
+  // (he comes out leftward, and up a vine: the table runs back right, over the last room. The shrine stands past everything he must reach:
   //  the level's end stops him 35 px past it, at every height)
   beats.push({
-    name: 'the last table', x0: 5920, x1: W.width,
-    floors: [t(6170, 6310, 3309, 150), t(6060, 6170, 3369, 210), t(5920, 6060, 3429, 270), t(5920, 5960, 3741, 312), t(6090, W.width, 3481)], flags: [flag(6240, 3309)],
+    name: 'the last table', x0: 6010, x1: W.width,
+    floors: [t(6050, 6310, 3309), t(6010, 6050, 3700, 415), t(6150, W.width, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309) }], flags: [flag(6240, 3309)],
     // (every try at once over the room that took him the most, then the last table, set for one, and the door's own two lines)
-    crowd: { x: 6190, floor: y(3481), say: LINES_59.crowd }, tables: [{ x: 6420, floor: y(3481), card: NAME_CARD }],
-    says: [say(6300, 3481, LINES_59.dust, 'Pokey'), say(6600, 3481, LINES_59.door, 'Pokey'), say(6680, 3481, LINES_59.doorOn, 'Pokey')], lights: [candle(6120, 3481), candle(6500, 3481), candle(6960, 3481)],
+    crowd: { x: 6230, floor: y(3479), say: LINES_59.crowd }, tables: [{ x: 6420, floor: y(3479), card: NAME_CARD }],
+    says: [say(6300, 3479, LINES_59.dust, 'Pokey'), say(6600, 3479, LINES_59.door, 'Pokey'), say(6680, 3479, LINES_59.doorOn, 'Pokey')], lights: [candle(6170, 3479), candle(6500, 3479), candle(6960, 3479)],
   });
-  by([6240, 3309], [6120, 3369], [6020, 3429], [6140, 3481], [W.exit, 3481]);
-  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3481) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
+  by([6270, 3309], [6110, 3309]);
+  way.push({ x: 6110, y: y(3479), rope: true });
+  by([6190, 3479], [W.exit, 3479]);
+  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3479) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
 }
 export const LEVEL_59: DirectLevel = { id: '5-9', layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };
