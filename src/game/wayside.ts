@@ -26,8 +26,12 @@ import { ctestEnabled } from './playRecorder.ts';
 
 /** where a stage's line is due: at the start, halfway, near the exit, or `on` a moment of play its data names (StageWay.on) */
 export type WayAt = 'start' | 'half' | 'near' | 'on';
-/** which line of a stage: L its scripted line, H the aside after the first fall, F the hint that a Hush Fern is hiding something here */
-export type WayFlag = 'L' | 'H' | 'F';
+/** which line of a stage: L its scripted line, H the aside after a fall (I and J the second and third, where a world has them: WorldWay.each), F the
+ *  hint that a Hush Fern is hiding something here */
+export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'F';
+/** the asides after a fall, in the order a stage says them */
+export const HURT_FLAGS = ['H', 'I', 'J'] as const satisfies readonly WayFlag[];
+export const isHurtFlag = (f: WayFlag): boolean => (HURT_FLAGS as readonly WayFlag[]).includes(f);
 export type WayWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker';
 export interface WayLine {
   who: WayWho;
@@ -45,10 +49,14 @@ interface HurtWay extends WayLine {
   /** the stages (1-9) of the world this line suits; unset = all of them */
   from?: number;
   to?: number;
+  /** it counts the heart: said only when he has lost exactly one */
+  oneHeart?: true;
 }
 interface WorldWay {
   stages: Record<number, StageWay>;
   hurt: HurtWay[];
+  /** every one of them may be said in a stage, once each, never two within HURT_APART_MS (unset: one a stage, a stable pick) */
+  each?: true;
 }
 
 const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
@@ -171,11 +179,13 @@ export const WAYSIDE: Record<number, WorldWay> = {
       7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
       8: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
     },
+    // (the lead's words, 12-22: the old three were about webs and cake, said in levels with neither)
     hurt: [
-      hDot('Careful! The webs are sticky and the cake is stickier. Don\'t ask how I know.'),
-      hDot('Up, up! The silk is only sticky if you stay down. That is the whole trick of silk.'),
-      hDot('You\'re all right! Don\'t lick it. Pokey. Pokey, don\'t lick it.'),
+      hDot('Ow. I felt that from up here.'),
+      hDot('Shake it off, Pokey. I\'m right here.'),
+      { ...hDot('That\'s one heart. You\'ve still got me.'), oneHeart: true },
     ],
+    each: true,
   },
   // the mangrove: noon, black water that looks back, and Dot gone after the Last Note (stage 5)
   // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Before Noon · 7 Through the Roots · 8 Stilt Climb · 9 Blackwater
@@ -306,10 +316,15 @@ export function stageLine(world: number, mini: number): (WayLine & { at: WayAt; 
 
 /** the aside after the first fall in a stage: a stable pick from this world's pool, so the same stage always says the same thing */
 export function hurtLine(world: number, mini: number): WayLine | undefined {
-  const pool = (WAYSIDE[world]?.hurt ?? []).filter((h) => (h.from === undefined || mini >= h.from) && (h.to === undefined || mini <= h.to));
-  if (!pool.length) return undefined;
-  const h = pool[(mini * 7 + world * 3) % pool.length];
-  return { who: h.who, text: h.text };
+  const h = hurtLines(world, mini)[0];
+  return h && { who: h.who, text: h.text };
+}
+/** the asides a stage may say after a fall, the HURT_FLAGS' in order: one, or each of its world's (WorldWay.each) from the stage's own pick on */
+export function hurtLines(world: number, mini: number): HurtWay[] {
+  const way = WAYSIDE[world], pool = (way?.hurt ?? []).filter((h) => (h.from === undefined || mini >= h.from) && (h.to === undefined || mini <= h.to));
+  if (!pool.length) return [];
+  const at = (mini * 7 + world * 3) % pool.length;
+  return [...pool.slice(at), ...pool.slice(0, at)].slice(0, way.each ? HURT_FLAGS.length : 1);
 }
 
 /**
@@ -360,6 +375,11 @@ export const HURT_DELAY_MS = 700;
 export const GAP_MS = 4000;
 /** a fall is only answered if the reply can come within this long; after that it is old news */
 export const HURT_WINDOW_MS = 9000;
+/** never two of them nearer than this in a stage; and one stands over play this long at most (the lead, 12-22: one stood about 8 s) */
+export const HURT_APART_MS = 60000;
+export const HURT_SHOW_MS = 4000;
+/** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs) */
+export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS } : { waitMs: 60000 });
 
 export interface WayProbe {
   world: number;
@@ -370,8 +390,14 @@ export interface WayProbe {
   playedMs: number;
   /** a fall happened this many ms ago (undefined = none waiting) */
   hurtAgoMs?: number;
+  /** the hearts it took (unset: not told, one) */
+  lost?: number;
+  /** the last aside after a fall was said this many ms ago (unset: none this run) */
+  lastHurtMs?: number;
   shownL: boolean;
   shownH: boolean;
+  shownI?: boolean;
+  shownJ?: boolean;
   /** this stage hides a fern that has not been found yet, and its hint has not been given */
   fernOpen?: boolean;
   shownF?: boolean;
@@ -386,9 +412,10 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: 
     const line = fernLine(p.world, p.mini);
     if (line) return { flag: 'F', line };
   }
-  if (p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && !p.shownH) {
-    const line = hurtLine(p.world, p.mini);
-    if (line) return { flag: 'H', line };
+  if (p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
+    const said = { H: p.shownH, I: p.shownI, J: p.shownJ }, lines = hurtLines(p.world, p.mini);
+    const k = lines.findIndex((h, i) => !said[HURT_FLAGS[i]] && (!h.oneHeart || (p.lost ?? 1) === 1));
+    if (k >= 0) return { flag: HURT_FLAGS[k], line: { who: lines[k].who, text: lines[k].text } };
   }
   const s = stageLine(p.world, p.mini);
   if (s && !p.shownL) {
