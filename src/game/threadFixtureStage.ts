@@ -422,6 +422,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   candles: { id: CANDLES_TOY, layout: candlesToyLayout, from: '5-1', cfg: { asides: false } },
   // (ENG-W5G: 5-6's and 5-7's rude pieces, 5-50 to 5-54)
   ...Object.fromEntries(Object.entries(RUDE_TOYS).map(([k, t]) => [k, { id: t.id, layout: t.layout, from: '5-1', cfg: { asides: false, ...('travel' in t ? { travel: t.travel } : {}) } }])),
+  carry: { id: CH.CARRY_TOY, layout: (s) => CH.carryToyLayout(s), from: '5-1', cfg: { asides: false } },
+  lip: { id: CH.LIP_TOY, layout: (s) => CH.lipToyLayout(s), from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

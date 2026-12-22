@@ -14,7 +14,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const [outDir, toyArg = 'chair', portArg, which] = process.argv.slice(2);
 const port = Number(portArg || 5490), easy = which === 'easy';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const TOYS = { chair: '5-60', chairs: '5-61', dining: '5-62', cushion: '5-63', ladder: '5-64', beds: '5-85', softfloor: '5-81', trolley: '5-83', live51: '5-1' };
+const TOYS = { chair: '5-60', chairs: '5-61', dining: '5-62', cushion: '5-63', ladder: '5-64', carry: '5-65', lip: '5-66', beds: '5-85', softfloor: '5-81', trolley: '5-83', live51: '5-1' };
 const F = 900;
 
 /** each toy's scenes: h the page helpers, st(i, k) chair k of stretch i as the page has it */
