@@ -1,0 +1,191 @@
+/**
+ * 5-5 "The Golden Dare" (direct/level55.ts): the level as laid; the lead's words verbatim, each in one place; the design's order; what each
+ * golden post costs and what each wilted one gives; nobody without an orchid is told of one; nothing that rests or shuts can be flown over;
+ * the wilted post in sight before he climbs; Easy never harder; the game's own checks on both settings.
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { stageSpec } from './stagePlan.ts';
+import { STAGE_LINES } from './pokeyJournal.ts';
+import { STAGE_CLUES } from '../components/stageClue.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
+import { LEVEL_55, LINE_IDS_55, LINES_55, X, Y } from './direct/level55.ts';
+import { validateStage } from './levelCheck.ts';
+import { withGoals } from './goals.ts';
+import { pickupCheck } from './petalPass.ts';
+import { setDifficulty } from './difficulty.ts';
+import { levelConfig, RealPlay } from './realPlay.ts';
+import { BASKET, DARE_MOMENTS, DARE_TEACH, POST } from './w5Dare.ts';
+import { PORTRAIT_VIEW_W, WORLD_VIEW_H } from './cameraFollow.ts';
+import type { DarePiece } from './pieces/darePiece.ts';
+
+const SETTINGS: Setting[] = ['normal', 'easy'];
+const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '5-5')!, unlocked: true });
+const L = (s: Setting): DirectLayout => LEVEL_55.layouts[0][s];
+const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) => (b[k] as unknown[] | undefined) ?? []) as NonNullable<Beat[K]> extends Array<infer T> ? T[] : never;
+const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { return f(); } finally { setDifficulty('normal'); } };
+const dare = (sim: RealPlay) => (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dare') as unknown as DarePiece;
+
+const WORDS = { keep: 'Sensible. I like sensible.', take: 'Brave. I hate brave.', gift: "They're for somebody.", rested: 'Good thing you rested here.', rattle: 'The lid rattles first. Then whoosh.' } as const;
+
+test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place', () => {
+  assert.deepEqual([stageSpec(5, 5)?.type, stageSpec(5, 5)?.name, stageSpec(5, 5)?.desc], ['sprint', 'The Golden Dare', 'Gold orchids on the resting places. Take one if you dare.']);
+  assert.equal(STAGE_LINES['5-5'], "If I pick one, I can't rest there. I picked one. I'm still thinking about it.");
+  assert.deepEqual([STAGE_CLUES['5-5'].title, STAGE_CLUES['5-5'].text], ['An Orchid, Pressed Flat', 'On the back, in small letters: FOR LATER. M.']);
+  for (const k of Object.keys(WORDS) as Array<keyof typeof WORDS>) {
+    assert.deepEqual(DOT_LINES.filter((r) => r[5] === WORDS[k]).map((r) => [r[0], r[1]]), [[LINE_IDS_55[k], '5-5']], WORDS[k]);
+    assert.equal(LINES_55[k], WORDS[k]);
+  }
+  for (const s of SETTINGS) {
+    assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? null]), [
+      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.gift, 'Pokey', DARE_MOMENTS.taken2], [WORDS.rattle, 'Dot', null]]);
+    assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
+  }
+});
+
+test('three golden posts, then two wilted ones: the first before the last crossing, the second between its two pots', () => {
+  for (const s of SETTINGS) {
+    const posts = all(s, 'posts');
+    assert.deepEqual(posts.map((p) => !!p.wilted), [false, false, false, true, true]);
+    const pots = all(s, 'steam').filter((q) => q.breath).map((q) => q.x).slice(-2);
+    assert.ok(posts[3].x < pots[0] && pots[0] < posts[4].x && posts[4].x < pots[1], `${s}: a pot after each`);
+    assert.ok(all(s, 'basketRows').some((r) => r.from.x > posts[4].x), `${s}: the baskets past the second`);
+  }
+});
+
+test('what a post costs: the first nothing, each one after it more than the one before; unpicked, no two rests are far apart', () => {
+  for (const s of SETTINGS) {
+    const flags = all(s, 'flags').map((f) => f.x), posts = all(s, 'posts');
+    const back = posts.filter((p) => !p.wilted).map((p) => p.x - Math.max(X.spawn, ...flags.filter((x) => x < p.x)));
+    assert.ok(back[1] > back[0] && back[2] > back[1], `${s}: ${back.join(', ')} px back`);
+    // (free to learn on: past the first post nothing costs a life before the next plain flag, every stretch has a floor)
+    const next = Math.min(...flags.filter((x) => x > posts[0].x));
+    for (let x = posts[0].x; x < next; x += 20) assert.ok(all(s, 'floors').some((f) => x >= f.x0 && x <= f.x1), `${s}: a drop at ${x}`);
+    const rests = [X.spawn, ...flags, ...posts.filter((p) => !p.wilted).map((p) => p.x)].sort((a, b) => a - b);
+    // (the crux is the one longer way: from the bare tree's foot over both pots and the leap, for whoever plants nothing. The lead, 12-22)
+    rests.slice(1).forEach((x, i) => assert.ok(x - rests[i] <= (rests[i] === X.flags.foot ? 3400 : 2300), `${s}: ${rests[i]} to ${x}`));
+    // (nobody is ever sent back to a place with no floor)
+    for (const q of [...all(s, 'flags'), ...posts]) assert.ok(all(s, 'floors').some((f) => f.y === q.floor && q.x - 40 >= f.x0 && q.x + 40 <= f.x1), `${s}: the rest at ${q.x} has no floor`);
+    for (const p of posts.filter((q) => q.wilted)) assert.ok(flags.some((x) => x < p.x && p.x - x <= POST.back), `${s}: a plain flag before the wilted post at ${p.x}`);
+  }
+});
+
+test('no hollow holds him: whoever drops into one of the first gaps climbs out the far side with two jumps', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const F = L(s).beats[0].floors!;
+    const hollows = F.filter((f, i) => i > 0 && i < F.length - 1 && F[i - 1].y < f.y - 100 && F[i + 1].y < f.y - 100);
+    assert.equal(hollows.length, 2);
+    for (const h of hollows) {
+      const sim = new RealPlay('5-5', 1);
+      sim.safe = false;
+      sim.stand(h.x0 + 40, h.y);
+      let out = false;
+      for (let k = 0; k < 8 && !out; k++) for (let i = 0; i < 40 && !out; i++) { sim.frame({ right: true, press: i === 6 || i === 15, jump: i >= 6 && i < 30 }); out = sim.p.grounded && sim.p.x > h.x1 && sim.p.y < h.y - 100; }
+      assert.ok(out, `${s}: the hollow at ${h.x0} holds him`);
+    }
+  });
+});
+
+test('no root wall hangs out of a bank: one with lower ground against its left covers the 230 px piece painted down its face, 60 px of curved edge and all', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const P = generateStage(levelConfig('5-5'), s).platforms.filter((p) => p.type === 'solid' && p.height >= 90);
+    const walls = P.filter((p) => P.some((q) => q !== p && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y >= 60));
+    assert.ok(walls.length > 4, `${walls.length} walls`);
+    for (const p of walls) assert.ok(p.width >= 290, `${s}: the bank at ${p.x} is ${p.width} px wide`);
+  });
+});
+
+test('a drop costs one heart on Normal and nothing on Easy: he is back at the golden post he left alone, and Dot says so; picked, at the rest before it (Easy: its bud saves him once more)', () => {
+  for (const s of SETTINGS) for (const picked of [false, true]) played(s, () => {
+    const sim = new RealPlay('5-5', 1);
+    const at = `${s}, ${picked ? 'picked' : 'left alone'}`;
+    sim.stand(X.flags.perch, Y.perch); for (let i = 0; i < 20; i++) sim.frame({});
+    sim.stand(X.gold[2], Y.third); for (let i = 0; i < 20; i++) sim.frame({});
+    if (picked) for (let i = 0; i < 60; i++) sim.frame({ down: true });
+    assert.equal(dare(sim).posts[2].phase, picked ? (s === 'easy' ? 'bud' : 'bare') : 'whole', at);
+    sim.safe = false;
+    const hearts = sim.p.hp, lives = sim.e.lives, cost = s === 'normal' ? 1 : 0;
+    // (Easy's bud, where he picked one, saves him once more; the next drop is the rest before it)
+    const backs = !picked ? [X.gold[2], X.gold[2]] : s === 'easy' ? [X.gold[2], X.flags.perch] : [X.flags.perch, X.flags.perch];
+    backs.forEach((x, n) => {
+      sim.stand(X.gold[2] + 260, Y.height - 200);
+      for (let i = 0; i < 150; i++) sim.frame({});
+      assert.ok(Math.abs(sim.p.x - x) < 60, `${at}, drop ${n + 1}: he is at ${Math.round(sim.p.x)}`);
+      assert.deepEqual([hearts - sim.p.hp, lives - sim.e.lives], [cost * (n + 1), 0], `${at}, drop ${n + 1}`);
+    });
+    assert.equal(sim.said.some((q) => q.text === WORDS.rested), !picked, `${at}: ${sim.said.map((q) => q.text).join(' / ')}`);
+  });
+});
+
+test('the plant card is only for whoever carries an orchid: with none, the wilted post says nothing', () => {
+  for (const s of SETTINGS) for (const carries of [false, true]) played(s, () => {
+    const sim = new RealPlay('5-5', 1);
+    if (carries) dare(sim).posts[0].phase = 'bare';
+    sim.stand(X.wilted[0] - 60, Y.wilted);
+    for (let i = 0; i < 60; i++) sim.frame({});
+    assert.equal(sim.said.some((q) => /plant one/.test(q.text)), carries, `${s}, carrying: ${carries}`);
+  });
+});
+
+/** what comes and goes, taken away: the pots stopped at rest, every leaf shut, the baskets gone. His best flights from the lip, both jumps
+ *  and the leaf held: the furthest floor he comes down on (a pot's own bark, 140 or more under the lip, is a try again, not a way over) */
+function flownOver(s: Setting, lip: number, floor: number): number {
+  let best = lip;
+  for (let start = 60; start <= 200; start += 70) for (let second = 3; second <= 26; second += 2) {
+    const sim = new RealPlay('5-5', 1);
+    sim.safe = false;
+    const d = dare(sim), web = (sim.e.w5 as unknown as { web?: { groups: Array<{ pads: Array<{ plat: number }> }> } }).web;
+    const gone = new Set([...(web?.groups ?? []).flatMap((g) => g.pads.map((p) => p.plat)), ...d.laid.baskets.map((b) => b.id)]);
+    for (const q of sim.platforms) if (gone.has(q.id)) q.y = 99999;
+    d.lifts = () => false;
+    sim.stand(lip - start, floor);
+    let air = -1;
+    for (let i = 0; i < 200; i++) {
+      const p = sim.p, go = air < 0 && lip - p.x < 14;
+      if (go) air = 0; else if (air >= 0) air++;
+      sim.frame({ right: true, press: go || air === second, jump: air >= 0 });
+      if (air > 4 && p.grounded) { if (p.x > lip + 40 && p.y < floor + 120) best = Math.max(best, p.x); break; }
+      if (p.y > floor + 900) break;
+    }
+  }
+  return best;
+}
+test('nothing that rests or shuts can be skipped: with the pots at rest, the leaves shut and the baskets gone, two jumps and the held leaf never reach the far side', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const B = (n: string) => L(s).beats.find((b) => b.name.startsWith(n))!;
+    const gaps: Array<[string, number, number, number]> = [
+      ['the pot over nothing', 5600, Y.low, 6080], ['the three notes', B('4b').x0, Y.perch, B('4c').x0], ['the third pot', B('5b').x0, Y.third, 10140], ['the two notes', 10350, Y.third - 130, 10680], ['the baskets over nothing', B('4d').x0, Y.soft, B('4d').x1],
+      ['the first pot', B('7a').x0, Y.wilted, B('7a').x1], ['the second pot', B('7c').x0, Y.islet, B('7c').x0 + 480], ['the two leaps', B('7d').x0, Y.mid, B('7d').x1 - 170], ['the last baskets', B('7e').x0, Y.mid + 292, B('7e').x1], ['the tune come back', B('8a').x0 + 420, Y.top, B('8b').x0 - 300],
+    ];
+    for (const [name, lip, floor, far] of gaps) { const x = flownOver(s, lip, floor); console.log(`${s}: ${name}: furthest ${Math.round(x)}, far side ${far}`); assert.ok(x < far - 20, `${s}: ${name} is flown over from ${lip}: down at ${Math.round(x)}, its far side ${far}`); }
+  });
+});
+
+test('the first wilted post is in sight before he climbs: sideways from the lookout, upright from the foot', () => {
+  const w = X.wilted[0], top = Y.wilted - 115;
+  // (cameraFollow: his feet about 71% down the view, and the way ahead at least half of it)
+  assert.ok(w - (X.lookLip - 40) < ((WORLD_VIEW_H * 844) / 390) * 0.62 && Y.look - top < WORLD_VIEW_H * 0.71, `sideways: ${w - X.lookLip} ahead, ${Y.look - top} up`);
+  assert.ok(w - X.flags.foot < PORTRAIT_VIEW_W * 0.6 && Y.foot - top < ((PORTRAIT_VIEW_W * 844) / 390) * 0.71 - 90, `upright: ${w - X.flags.foot} ahead, ${Y.foot - top} up`);
+});
+
+test('Easy is never harder: the same posts, pots, notes and flags; every floor at least as long; a heart by every flag', () => {
+  for (const k of ['posts', 'flags', 'lianas', 'climbs', 'says'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
+  const len = (s: Setting) => all(s, 'floors').map((f) => f.x1 - f.x0), n = len('normal');
+  len('easy').forEach((e, i) => assert.ok(e >= n[i], `floor ${i}: ${e} against ${n[i]}`));
+  assert.equal(all('easy', 'hearts').length, all('easy', 'flags').length);
+  assert.ok(BASKET.wEasy > BASKET.w);
+});
+
+test("the game's own checks on both settings; 55 to 90 petals (the lead, 12-22: only the ones that show a jump or a ride), every one within reach", () => {
+  for (const s of SETTINGS) played(s, () => {
+    const st = withGoals(generateStage(cfg(), s));
+    assert.deepEqual(validateStage(st).errors, [], s);
+    assert.deepEqual(pickupCheck(st), [], s);
+    const n = st.collectibles.filter((c) => c.type === 'flower').length;
+    assert.ok(n >= 55 && n <= 90, `${s}: ${n} petals`);
+  });
+});
