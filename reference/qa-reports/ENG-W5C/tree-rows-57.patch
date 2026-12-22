@@ -1,28 +1,28 @@
 diff --git a/src/game/direct/level57.ts b/src/game/direct/level57.ts
-index 18403b75b..9fcfa73f5 100644
+index c9820ceed..825d91c65 100644
 --- a/src/game/direct/level57.ts
 +++ b/src/game/direct/level57.ts
-@@ -100,7 +100,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
+@@ -134,7 +134,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
      foot = line; o = x(len); d = d > 0 ? -1 : 1;
    };
  
--  beats.push({ name: '0 the foot of the tree', x0: 0, x1: T.width, floors: [{ x0: 0, x1: T.width, y: T.ground, style: 'moss_stone' }] });
-+  beats.push({ name: '0 the foot of the tree', x0: 0, x1: T.width, floors: [{ x0: 0, x1: T.width, y: T.ground, style: 'moss_stone' }], backdrops: [{ kind: 'greatTree', x: 1790, floor: T.ground }] });
+-  beats.push({ name: '0 the foot of the tree', x0: 0, x1: T.width, floors: [{ x0: 0, x1: T.width, y: T.ground, style: 'moss_stone' }], says: [{ x: 0, text: LINES_57.foot, story: 'Dot', band: [T.ground - SAY_BAND, T.ground + SAY_BAND] }] });
++  beats.push({ name: '0 the foot of the tree', x0: 0, x1: T.width, floors: [{ x0: 0, x1: T.width, y: T.ground, style: 'moss_stone' }], backdrops: [{ kind: 'greatTree', x: 1790, floor: T.ground }], says: [{ x: 0, text: LINES_57.foot, story: 'Dot', band: [T.ground - SAY_BAND, T.ground + SAY_BAND] }] });
  
    // 1 THE FORK: the road lifts, then forks: the trolley's bough under, three boughs over it
    storey('1 the fork', 2900,
-@@ -166,7 +166,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
-         nets: [{ ...span(q.x(760), q.x(1080)), top: q.y(70), bottom: q.y(-205) }],
-         climbs: [{ x: q.x(230), top: q.y(300), bottom: q.y(-25) }],
+@@ -221,7 +221,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
+         nets: [{ ...span(q.x(910), q.x(1102)), top: q.y(70), bottom: q.y(-206) }],
+         climbs: [{ x: q.x(230), top: q.y(300), bottom: q.y(-24) }],
          // the trunk itself, hollow at its foot: everyone goes on through the arch where the empty chair stands
--        floors: [{ ...span(q.x(1145), q.x(1315)), y: q.y(525), style: 'moss_stone', thin: 525 + 230 - ARCH }],
-+        backdrops: [{ kind: 'treeArch', x: q.x(1230), floor: q.y(-230) }],
-         sleepers: [...([[880, -205], [1055, -230], [1405, -230], [1580, -205]] as const).map(([u, h]) => ({ x: q.x(u), floor: q.y(h), face: u < 1230 ? q.on : q.back })), { x: q.x(1230), floor: q.y(-230), face: q.back, note: 'w5_note' }],
-         petals: [...q.pet([120, 1885, 2060])],
-         flags: q.flag(420, 1990),
-@@ -182,7 +182,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
-   storey('9 the top bough', 1500, [[96, 480, 0], [480, 820, -45], [820, 1150, 5], [1150, 1720, 50]], [],
-     (q) => { marks.exit = { x: q.x(1560), y: q.y(50) }; return { petals: [...q.pet([400, 600, 740, 930, 1060, 1280])], flags: q.flag(280) }; });
+-        floors: [{ ...span(q.x(1295), q.x(1465)), y: q.y(525), style: 'moss_stone', thin: 525 + 230 - ARCH }],
++        backdrops: [{ kind: 'treeArch', x: q.x(1380), floor: q.y(-230) }],
+         sleepers: [...([[978, -206], [1154, -230], [1640, -230], [1810, -206]] as const).map(([u, h]) => ({ x: q.x(u), floor: q.y(h), face: u < 1380 ? q.on : q.back })), { x: q.x(1380), floor: q.y(-230), face: q.back, note: 'w5_note' }],
+         petals: [...q.pet([120, 2035, 2195, 2450])],
+         // (the note's page first; then he asks; she answers as he goes on)
+@@ -239,7 +239,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
+   storey('11 the top bough', 2100, [[96, 440, 0], ...bend([440, 0], [700, -48]), [700, 900, -48], [990, 1130, 0], [1220, 1380, 45], ...bend([1380, 45], [1700, 108]), [1700, 2330, 108]], [],
+     (q) => { marks.exit = { x: q.x(2140), y: q.y(108) }; return { petals: [...q.pet([360, 570, 760]), ...q.pet([945], 100), ...q.pet([1060]), ...q.pet([1175], 120), ...q.pet([1300, 1480, 1640, 1800])], says: [q.say(1720, 108, 'Dot', 'top')], flags: q.flag(280) }; });
  
 -  return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 30, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true, beats } };
 +  return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 30, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true, crown: { from: 340, over: 420 }, beats } };

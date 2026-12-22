@@ -32,6 +32,17 @@ run 0.05-2.05 against the testers' 1.5-3.8): the bots stand as calibrated on 0.9
 
 **12-15, ENG-43A-BOTS (t-eng-43a-bots, code a2ada2ee2, the lead's 6:07 PM ruling 1):** recommitted: ONE run of 200 moved, child Normal variant 1, a label only: its "set down here 8 times" note (x 6855, t 101.4) now reads `rescued: true`, the rescue it fired (firsttimer.ts rescue(why): a loop's own note is the one a rescue flags, never an open one beside it; no note was flagged before). No finish, life, put-back, rescue or end moved. The re-run is the command above.
 
+**12-22, ENG-AIRREACH (t-eng-airreach, code b7ee0dcca, the lead's yes, 12-22):** recommitted: NINE runs of 200 moved, all Easy, the other 191 identical. One cause: the old route ran through a step's stone (a 52 to 55 px step standing across the join of two floors at one height), the refused link is one no flight makes, and the route now goes over the steps. The route differs on seven of the 80 layouts of 1-1, all Easy (1, 3, 8, 12, 18, 30, 38), and all nine runs are on them. No life, rescue, stuck note or end moved; no limit or pass line changed. Traced and flown: reference/qa-reports/ENG-AIRREACH/REPORT.md.
+- child Easy 1 (293.9 -> 291.6 s): p111 no longer runs on through step p110 to p107 at x 25,096; he hops over the steps.
+- middle Easy 1 (202.9 -> 199.7 s, put-backs 1 -> 0): the same join.
+- middle Easy 3 (finish the same, second presses only): p104 no longer runs on through step p103 to p100 at x 23,866; he hops over the steps.
+- child Easy 8 (279.4 -> 289.3 s): p116 no longer runs on through step p115 to p112 at x 25,453; he hops over the steps.
+- middle Easy 8 (180.9 -> 183.4 s): the same join.
+- child Easy 12 (294 -> 287.7 s): p110 no longer runs on through step p109 to p107 at x 25,982; he goes over p109.
+- middle Easy 12 (193.8 -> 190.5 s): the same join.
+- child Easy 38 (301.4 -> 300.8 s): p84 no longer runs on through step p83 to p80 at x 19,195; he hops over the steps.
+- middle Easy 38 (177.9 -> 181.7 s): the same join.
+
 ## Mapping: every field, its value, its source
 
 | Field | child N / child E | middle N / middle E | expert N | Source |

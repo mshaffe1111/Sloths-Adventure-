@@ -1,0 +1,51 @@
+# ENG-AIRFAST profile, lcdump --layouts 1 (204 builds), 4 cores, nothing else running
+## uptime before instrumented run
+20:56:09 up 7 min,  0 user,  load average: 1.54, 1.06, 0.51 (UTC; 3:56 PM ET)
+## instrumented 1234a6a7a (scratch patch: timers around airFrom/roomOn/reachOf/wallNear/landsFrom, and inside airFrom's phases; never committed)
+{"airFromN":131256,"airFromMs":20988.782980000684,"roomN":145227,"roomMs":2949.850449998874,"reachN":493611,"reachMs":3124.0590330005957,"wallNearN":1239647,"wallNearTrue":697335,"wallNearMs":1464.6890559932144,"ledgeN":1161867,"climbN":128537,"landsN":697335,"landsMs":240.8530019984255,"walkSetupMs":19.32794000001968,"walks":2488,"validates":2724,"totalMs":66630.10287899991,"rowsSum":0}
+{"prep":4074.2452659986548,"free":12462.943274998519,"flood":4362.500004001611,"rows":8671746,"walls":1162232,"lids":1465921,"n":131256,"spans":9509152,"answerN":0,"answerMs":0}
+COUNTS builds=204 stages=102 buildsWithErrors=7 seconds=74
+
+## base 6de38171b uninstrumented under --cpu-prof
+COUNTS builds=204 stages=102 buildsWithErrors=7 seconds=42
+total ms 45445
+--- self top 25
+   8655 flyStep puzzleKit.ts:1
+   5617 airStep physics.ts:1
+   4965 (anon) levelCheck.ts:1
+   3512 (garbage collector) :0
+   3512 pressWindow physics.ts:1
+   1935 runCallSync main.js:2428
+   1505 (anon) pipeline.ts:1
+   1301 validateStageOn levelCheck.ts:1
+   1044 (anon) physics.ts:1
+    894 flightLandings levelCheck.ts:1
+    677 (anon) puzzleCheck.ts:1
+    600 vineAngle physics.ts:1
+
+## 1234a6a7a uninstrumented under --cpu-prof
+COUNTS builds=204 stages=102 buildsWithErrors=7 seconds=78
+total ms 81178
+--- self top 25
+  15764 (garbage collector) :0
+  10531 (anon) levelCheck.ts:1
+   8988 flyStep puzzleKit.ts:1
+   8624 airStep physics.ts:1
+   4779 airFrom airPath.ts:1
+   4023 pressWindow physics.ts:1
+   2311 (anon) airPath.ts:1
+   1881 cut airPath.ts:1
+   1874 runCallSync main.js:2428
+   1536 (anon) pipeline.ts:1
+   1404 simulateReach physics.ts:1
+   1281 validateStageOn levelCheck.ts:1
+   1269 (anon) physics.ts:1
+    980 flightLandings levelCheck.ts:1
+    964 roomOn airPath.ts:1
+    798 (anon) puzzleCheck.ts:1
+    644 pressLaunchesFrom physics.ts:1
+    620 reachMin physics.ts:1
+    600 vineAngle physics.ts:1
+    598 swingLandingsIn levelCheck.ts:1
+    490 swingStep physics.ts:1
+    427 reachMinGlide physics.ts:1

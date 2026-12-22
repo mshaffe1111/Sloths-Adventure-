@@ -607,6 +607,7 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
   rope: { ids: ['lesson.rope.grab', 'lesson.rope.creep'], topic: 'rope', pad: 'Jump by the post to grab on.', keys: 'Jump by the post to grab on.' },
   // (World 5's bounce is a flower: the lead, 12-22)
   bounce: { ids: ['lesson.bounce'], topic: 'mushroom', inWorld: { 5: ['lesson.bounce.bloom'] } },
+  // (a crumbling piece in a look that names its own tip says that instead: the turning spire's stone ledges, spire/spireArt.ts LEDGE_LOOK)
   crumble: { ids: ['lesson.crumble'], topic: 'crumble' },
   moving: { ids: ['lesson.moving'], topic: 'moving' },
   water: { ids: ['lesson.water'], topic: 'gap' },
@@ -618,6 +619,14 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
   checkpoint: { ids: ['lesson.checkpoint'], topic: 'flag' },
   shrine: { ids: ['lesson.shrine'], topic: 'exit' },
 };
+
+/** the look the stage draws a lesson's thing in, where that look names its own tip (a line id): set by the engine for the stage
+ *  (spire/spireArt.ts LEDGE_LOOK on a turning spire), read when the lesson's line is made. Unset: the lesson's own lines */
+const lookTips = new Map<LessonId, string>();
+export function setLessonLookTip(id: LessonId, tip: string | null): void {
+  if (tip) lookTips.set(id, tip);
+  else lookTips.delete(id);
+}
 
 /** one approved line as a guide line (a move line stays until its move; `next`: what follows it once done) */
 function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode): GuideLine | undefined {
@@ -665,7 +674,8 @@ export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(),
     const l = lessonStep(id, d.ids, 1, 'screen');
     if (own && l) return { ...l, text: own, next: undefined };
   }
-  return lessonStep(id, d.inWorld?.[world] ?? d.ids, 0, mode);
+  const tip = lookTips.get(id);
+  return lessonStep(id, tip ? [tip] : d.inWorld?.[world] ?? d.ids, 0, mode);
 }
 
 /**

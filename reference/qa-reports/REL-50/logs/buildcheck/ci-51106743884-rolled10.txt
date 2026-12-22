@@ -1,0 +1,12 @@
+== 7 test file(s): npx tsx --test tools/difficulty/darkChannel.test.ts tools/engine/sideWall.test.ts tools/inspect/chaseBots.test.ts tools/inspect/lineBot.test.ts tools/inspect/posted.test.ts tools/inspect/rowWheels.test.ts tools/perf/knowncheck.test.mjs
+# tests 63
+# pass 62
+# fail 0
+== 7 test file(s): PASS, 1.5 min
+== buildcheck: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium && node tools/perf/buildcheck.mjs
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): FAIL
+  normal: p50 97 ms, p95 173 ms, max 175 ms (30 builds, CPU x4)  OVER 150 ms
+  easy: p50 69 ms, p95 112 ms, max 130 ms (30 builds, CPU x4)
+== buildcheck: FAIL (exit 1), 0.5 min
+== tipwalk: npx tsx tools/engine/tipwalk.ts --layouts 4
+== tipwalk: PASS, 0.7 min

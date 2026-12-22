@@ -1,0 +1,13 @@
+normal: direct=true width=19300 plats=36 vines=17
+  spireKindFaults: []
+  spireDoorFaults: []
+  validateStage errors 0: []
+  warnings 0: []
+  ringCatch: 50 edges, faults 13: ["the right end at x 21120 (ring 7, y 510), a full-speed run-off: never landed in 4 s","the right end at x 19076 (ring 6, y 780), a full-speed run-off: never landed in 4 s","the left end at x 19259 (ring 6, y 780), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 6, y 780), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 5, y 1050), a full-speed run-off: never landed in 4 s","the right end at x 15054 (ring 4, y 1320), a full-speed run-off: never landed in 4 s","the left end at x 15237 (ring 4, y 1320), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 4, y 1320), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 3, y 1590), a full-speed run-off: never landed in 4 s","the right end at x 8017 (ring 2, y 1860), a full-speed run-off: never landed in 4 s","the left end at x 8200 (ring 2, y 1860), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 2, y 1860), a full-speed run-off: never landed in 4 s"]
+easy: direct=true width=19300 plats=36 vines=17
+  spireKindFaults: []
+  spireDoorFaults: []
+  validateStage errors 0: []
+  warnings 0: []
+  ringCatch: 50 edges, faults 13: ["the right end at x 21120 (ring 7, y 510), a full-speed run-off: never landed in 4 s","the right end at x 19076 (ring 6, y 780), a full-speed run-off: never landed in 4 s","the left end at x 19259 (ring 6, y 780), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 6, y 780), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 5, y 1050), a full-speed run-off: never landed in 4 s","the right end at x 15054 (ring 4, y 1320), a full-speed run-off: never landed in 4 s","the left end at x 15237 (ring 4, y 1320), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 4, y 1320), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 3, y 1590), a full-speed run-off: never landed in 4 s","the right end at x 8017 (ring 2, y 1860), a full-speed run-off: never landed in 4 s","the left end at x 8200 (ring 2, y 1860), a full-speed run-off: never landed in 4 s","the right end at x 21520 (ring 2, y 1860), a full-speed run-off: never landed in 4 s"]
+EXIT 0

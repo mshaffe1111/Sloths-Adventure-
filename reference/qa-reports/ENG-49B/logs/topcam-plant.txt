@@ -1,0 +1,5 @@
+PLANT: the spire-top camera rule taken out of engine.ts
+not ok 1 - at the spire's top the view keeps what stands on the top ledge under the HUD band: the exit's gate and its call, upright and sideways, his feet in view
+  error: "915x412 at 2571: view top 169.2, the gate's top 170, the band 146.8: the gate's top is under the HUD band"
+# pass 0
+# fail 1

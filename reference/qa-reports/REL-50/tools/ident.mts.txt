@@ -1,0 +1,6 @@
+// ident.mts <worktree> <stage> <out>: every listed seed of a stage REPLAYED (seedList.ts buildPlayStage's own road) on both settings, each part hashed (stageParts)
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; const [W, id, out] = process.argv.slice(2); const I = (p: string) => import(W + p);
+await I('/src/game/headlessDom.ts'); const { generateAllLevels } = await I('/src/game/worldsData.ts'); const { buildGen2Stage } = await I('/src/game/gen2/pipeline.ts'); const { listedStage, playFinish } = await I('/src/game/gen2/listed.ts'); const { loadSeedList, provenList, unpackPlan, stageParts } = await I('/src/game/gen2/seedList.ts');
+await loadSeedList(id); const L = provenList(id)!, row = listedStage(id)!, config = { ...generateAllLevels().find((l: any) => l.id === id)!, unlocked: true }; const r: any = {};
+for (let i = 0; i < L.seeds.length; i++) for (const d of ['normal', 'easy'] as const) { const k = `${L.seeds[i]} ${d}`; try { const st = buildGen2Stage({ config, kit: row.kit(), seed: L.seeds[i], difficulty: d, replay: unpackPlan(L.plans[i], L.dict) }); const parts = { ...stageParts(st), errors: JSON.stringify(st.gen2.errors ?? []) }; r[k] = createHash('sha256').update(JSON.stringify(parts)).digest('hex').slice(0, 16); } catch (e) { r[k] = 'THREW ' + (e as Error).message.slice(0, 120); } }
+fs.writeFileSync(out, JSON.stringify(r));
