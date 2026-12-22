@@ -1,6 +1,6 @@
 # ENG-W5T: World 5's small engine asks, 12-22
 
-**STATE:** every ask built, tested and pushed on `t-eng-w5t` (code head cedb3a7b9), with World 5's join J3 merged in. **NEXT STEP:** ENG-W5JOIN takes it in J5.
+**STATE:** every ask built, tested and pushed on `t-eng-w5t` (code head 40f45f49e), with World 5's join J3 merged in. **NEXT STEP:** ENG-W5JOIN takes it in J5.
 
 ## For the level builder
 - **A parked trolley** rolls out the first time he sees it, on its own level, so its lesson is always said. Write nothing.
@@ -28,18 +28,19 @@
 | the Seamstress knits | 5b428a3a2 | w5Creatures.ts `drawSeamstress` |
 | nothing tall before the trolley | eb72d2278 | w5Play.ts `TROLLEY_GRASS` (it was a hedge of two 80 px ferns) |
 | the fall toy says its own double jump | cedb3a7b9 | direct/fallHarness.ts |
-| a line goes past a place | the commit with this line | lay.ts `Say.passX`; sayPass.test.ts |
+| a line goes past a place | 40f45f49e | lay.ts `Say.passX`; sayPass.test.ts |
 
 Toys: 5-97 what a fall costs, 5-98 the Butler and the figures. Stills: `node tools/engine/w5bshoot.mjs <dir> own|meet|voice|figure|cup|seam|acts`; it now uses a server
 already on the port, and `ORIENT=` takes one shape, so the shapes can be shot at once.
 
 ## The proof
 Counts are copied from the logs in `logs/`.
-- **Every live stage:** the lock of cedb3a7b9 against J3 (d5867ccb2): 102 of 102 stages unchanged, 3264 builds. My first merge (64c1d552a against 0980f5c13): 101 unchanged;
+- **Every live stage:** the lock of 40f45f49e (and of cedb3a7b9) against J3 (d5867ccb2): 102 of 102 stages unchanged, 3264 builds. My first merge (64c1d552a against 0980f5c13): 101 unchanged;
   5-1 moved in 32 builds, only in the new part `fallPrice`. (`lock.txt`)
 - **Wide sweep, on the merge 0fac7ed22:** 153 test files, 152 green, 1 red: w5Pads.test 10. **OPEN FAULT, not mine:** it is red on J3 alone too, and J3's report names it (a test
-  room with no doors meets the real rooms). (`sweep-0fac7ed22.txt`) The two commits after it were not swept whole;
-- **the 17 files they and my asks touch, on cedb3a7b9:** 17 green, 0 red (`touched-cedb3a7b9.txt`). tsc 0, generalitycheck PASS.
+  room with no doors meets the real rooms). (`sweep-0fac7ed22.txt`) The three code commits after it were not swept whole;
+- **the 17 files they and my asks touch, on cedb3a7b9:** 17 green, 0 red; after `passX`, its own test and 12 files on lines and laid levels, 0 red
+  (`touched-cedb3a7b9.txt`). tsc 0, generalitycheck PASS.
 - **drawcheck on cedb3a7b9:** toys 5-97, 5-98, 5-83, 5-85, both ways: PASS (`drawcheck-cedb3a7b9.txt`).
 - **Bots:** the trolley toy 5-83 54 runs and the orchid toy 5-86 108 runs, bad 0; the fall toy, every bot, seeds 1 to 3, all at the shrine, with and without the old 5-2.
 - **Stills opened by me, both ways:** `pics-trolley`, `pics-orchid`, `pics-butler`, `pics-figure` (320 wide too), `pics-cup`, `pics-seamstress`, `pics-dress` (5-1's four trolleys
@@ -68,4 +69,4 @@ Counts are copied from the logs in `logs/`.
 - Run the new test once more after the last edit, before the push: one commit went out with its own test red for a minute.
 - A toy must say every move it asks for: mine leaned on another level's line and went red when that level was rebuilt.
 
-**Hours:** 10:30 AM to 12:27 PM ET, 12-22. No Hugging Face spend.
+**Hours:** 10:30 AM to 12:37 PM ET, 12-22. No Hugging Face spend.
