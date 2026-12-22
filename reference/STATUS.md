@@ -175,3 +175,7 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   would a real child's thumb do the same at a climb with a ledge on one side only (angle, ledge read or not, how many climbs)? The lead rules then.
 - 8:19 PM: ENG-W5B's props ACCEPTED on db9332a54 (walk-up stills shot by the lead: Pokey stops at each, nothing passes through his body). Its
   whole bar runs on that head, stop 9:45 PM; then 5-1's pieces are frozen and the level can be briefed.
+- 8:24 PM: 4-9's wall (job 3, t-eng-spirefoot dce35d3da, code 81a959816): PICTURE ACCEPTED by the lead (old and new read the same, still and walking).
+  Frames REPORTED 1.49x -> 0.70x of 4-3 upright, but by a timer that may miss late drawing: the strict ratio is being taken; not quoted before that.
+  Job 4 given: sky shows through the crown's foot at the join (old fault, one slit visible upright). ENG-BOTS2: two fixes in (rescues 17 -> 8 of 360),
+  tracing the rest; the lead asked whether ring 2's crumbling stones are the narrowest in the game.
