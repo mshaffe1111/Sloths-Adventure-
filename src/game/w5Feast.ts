@@ -546,6 +546,8 @@ export const newFeast = (r: FeastRow): FeastState => ({
 export interface FeastHost {
   player: PlayerState;
   steer: -1 | 0 | 1;
+  /** the moment for a line has passed: its card comes down, up or still waiting */
+  passTip?(text: string): void;
   /** a fresh tap or flick this frame (a Jump pressed as he touches a cake is his: no sniff begins) */
   poke?: boolean;
   tip(key: string, text: string, seconds: number): void;
@@ -664,7 +666,11 @@ export class FeastPlay {
     R.cookies.forEach((c, i) => {
       const q = this.pl.get(c.id), k = s.cookies[i];
       if (!q) return;
-      if (q.broken) k.broke = k.broke === Infinity ? 0 : k.broke + dt;
+      if (q.broken) {
+        // (it broke: Dot's word about cookies is over, and what comes next has the screen; the lead, 12-22: it was up through the whole throw)
+        if (k.broke === Infinity) h.passTip?.(FEAST_TEACH.cookie);
+        k.broke = k.broke === Infinity ? 0 : k.broke + dt;
+      }
       else {
         k.broke = Infinity;
         if (q.fragileTimer === undefined) k.crack = NaN;
