@@ -83,7 +83,7 @@ export function drawFollower(ctx: CanvasRenderingContext2D, c: ChairState, floor
   if (!air && c.phase === 'stand' && c.t < 0.28) tall *= 1 - 0.15 * Math.cos((c.t / 0.28) * Math.PI * 1.5) * (1 - c.t / 0.28);
   // (caught: it teeters for a moment, then holds its breath)
   if (!air && c.pose && c.t < 0.7) rot += Math.sin(c.t * 26) * 0.09 * (1 - c.t / 0.7);
-  groundShadow(ctx, c.x, floor + 2 - up, (CHAIRS.w / 2 + 4) * (1 - 0.42 * rise * k), 7 * (1 - 0.4 * rise * k), 0.34 * (1 - 0.45 * rise * k));
+  groundShadow(ctx, c.x, floor + 2 - up, (CHAIRS.w / 2 + 4) * (1 - 0.42 * rise * k), 7 * (1 - 0.4 * rise * k), 0.4 * (1 - 0.3 * rise * k));
   frame(ctx, n, c.x, floor + 2 - up - CHAIRS.arc * rise * k, { flip: c.face < 0, tall, rot });
 }
 

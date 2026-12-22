@@ -41,8 +41,10 @@ const SCENES = {
     await h.until(async () => (await h.soft()) === 'free', 6000);
     await h.step(200);
     await h.shot('6-popped-off-its-front-an-embarrassed-hop-back');
-    await h.on(0, 0);
-    await h.shot('7-standing-on-the-wooden-back');
+    await h.stand(2700, F, 300);
+    await h.shot('7-one-on-the-road-its-seat-toward-him');
+    await h.on(1, 0);
+    await h.shot('8-standing-on-the-wooden-back');
   },
   async chairs(h) {
     await h.stand(1900, F, 200);
@@ -86,7 +88,7 @@ const SCENES = {
   },
   async ladder(h) {
     await h.stand(1950, 1100, 200);
-    await h.until(async () => (await h.st(0, 0)).phase === 'hop' && (await h.st(0, 0)).x > 1400, 30000);
+    await h.until(async () => (await h.st(0, 0)).phase === 'hop' && (await h.st(0, 0)).x > 1690, 30000);
     await h.shot('1-his-back-turned-it-comes');
     await h.until(async () => (await h.st(0, 0)).latched, 60000);
     await h.step(300);
