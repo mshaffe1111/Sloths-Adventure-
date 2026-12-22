@@ -58,7 +58,8 @@ made by tools/art/w5/dry_bough.py from World 1's painted creaking log and broken
 log. World 5 alone (SHOWS_BREAK), by the lead's ruling of 12:12 PM. Loaded with the stage (stageManifest 'dry-bough').
 **5-9's root foot** was the pale slab. **5-9's slits:** the jelly's floor is laid 2 in under the bank on each side; stepDownTo and bankOver took
 only ends less than 2 apart, so the banks' undercut faces ran on down beside the floor. STEP_MEET: 2 counts. Shipped, the same slit
-stands at one foot of 4-5 alone (layouts 1 and 2, both settings), and closes there too.
+stands at one foot of 4-5 alone (layouts 1 and 2, both settings), and closes there too (x 16,788, a gap of about 50 px that read as a pit; the lead's OK). 4-5's 32 builds (16 layouts, both settings) are the same
+bit for bit, ground, hitboxes and whole stage: logs/4-5-identical.txt. Still for the release text: stills/4-5-x16788-slit-before-after.jpg.
 **5-1's climbs** (DIRECT-51 merged in, on the page, x 22,930 and 11,720): from the pole's top he steps onto the bank and stays on it.
 
 | bar on e29fd49d | result | log |
