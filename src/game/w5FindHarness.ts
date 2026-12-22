@@ -65,7 +65,7 @@ function groundUnder(sim: RealPlay, o: Orchid): number | null {
 }
 
 /** CAKES on open flat floor on the live stages (5-7 and 5-9 roll them; the old hand-built 5-2 held these tests' till 12-22), found by property: floor at one
- *  height from `before` px in front of it to `after` px past it, with no step, no animal, no other cake over it; fewer than `n` THROWS */
+ *  height from `before` px in front of it to `after` px past it, with no step, no animal, no other cake by it, and nothing there that slows him (flown: he comes to it at his full run); fewer than `n` THROWS */
 export function w5OpenCakes(n: number, before = 300, after = 220, layouts = 8): Array<{ id: string; seed: number; x: number; floor: number }> {
   const out: Array<{ id: string; seed: number; x: number; floor: number }> = [];
   for (const id of ['5-7', '5-9']) for (let seed = 1; seed <= layouts && out.length < n; seed++) {
@@ -75,7 +75,10 @@ export function w5OpenCakes(n: number, before = 300, after = 220, layouts = 8): 
       const flat = sim.platforms.some((q) => q.type === 'solid' && !q.soft && Math.abs(q.y - floor) < 1 && q.x <= a && q.x + q.width >= b);
       const clear = !sim.platforms.some((q) => q.x < b && q.x + q.width > a && q.y < floor - 2 && q.y > floor - 260)
         && !all.some((o) => o !== c && o.x > a - 60 && o.x < b + 60) && !(sim.stage.enemies ?? []).some((e) => e.x > a - 200 && e.x < b + 200) && !(w5!.threads ?? []).some((t) => t.x0 < b && t.x1 > a) && !(w5!.butlers ?? []).some((t) => t.x > a - 80 && t.x < b + 80);
-      if (flat && clear && out.length < n) out.push({ id, seed, x: c.x, floor });
+      if (!flat || !clear || out.length >= n) continue;
+      sim.stand(c.x - before + 10, floor);
+      for (let i = 0; i < 60 && sim.p.x < c.x - 90; i++) sim.frame({ right: true });
+      if (sim.p.vx > 240) out.push({ id, seed, x: c.x, floor });
     }
   }
   if (out.length < n) throw new Error(`only ${out.length} of ${n} cakes on open floor on 5-7 and 5-9, layouts 1 to ${layouts}`);

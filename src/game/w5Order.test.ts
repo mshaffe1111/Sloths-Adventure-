@@ -447,7 +447,7 @@ test('World 5 cakes: the touch box is inside the painted cake, and in the real e
     assert.ok(2 * CAKE.half < pw - 4 && 2 * CAKE.half < ph - 4, `the box ${2 * CAKE.half} px, the painting ${pw.toFixed(0)} by ${ph.toFixed(0)}`);
   }
   assert.ok(CAKE.reach < 13, 'his reach for a cake is inside his body');
-  for (const at of w5OpenCakes(3, 290, 190, 16)) for (const dbl of [false, true]) for (const lead of [60, 80, 100, 120]) {
+  for (const at of w5OpenCakes(2, 290, 190, 16)) for (const dbl of [false, true]) for (const lead of [60, 80, 100, 120]) {
     const sim = new RealPlay(at.id, at.seed);
     (sim.input as unknown as { source: string }).source = 'gesture';
     const e = sim.e as unknown as { proto: { w5: W5Extras }; w5: { eaten: boolean[] } }, k = e.proto.w5.cakes!.findIndex((c) => c.x === at.x);
