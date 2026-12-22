@@ -381,7 +381,7 @@ export const STAGE_SECONDS: Record<string, number> = {
   '4-9': 300, // the Aerie: the long climb before the Sky Sovereign
   '4-D': 200, // Dot's netting flight, after 4-5 (dotFlightStage.ts DOT_STAGE_SECONDS)
   '5-1': 150, // the direct level direct/level51.ts: a stroll in the gold afternoon (castBots' quick median)
-  '5-2': 200, // don't sit: the threads, the cakes and the Butler
+  '5-2': 160, // the direct level direct/level52.ts: the polite chairs (castBots' quick median)
   '5-3': 152, // the direct level direct/level53.ts: a feast at bug size (the grown-up bot's median)
   '5-4': 155, // the direct level direct/level54.ts: the web's tune (the bots' quick median)
   '5-M': 315, // Meeca's stage, the first of World 5: the night camp, five puzzle rooms, the clearing (meecaStage.ts meecaSeconds: 5:00 to 5:30)
@@ -524,7 +524,6 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
   if (plan === '7-4') return buildSlideStage(config, seed);
   if (plan === '8-4') return buildLanternRun(config, seed);
   if (plan === '4-9') return buildAerie(config, seed);
-  if (plan === '5-2') return buildW5Stage(config, seed, plan);
   if (plan === '5-5') return buildW5Stage(config, seed, plan);
   if (plan === '6-8') return buildStiltClimb(config, seed);
   const R = stream(seed);

@@ -2,20 +2,7 @@
  * World 5's hand-built stages (the Orchid Sanctuary), built the new way: planned beats, details rolled by the seed, every piece checked.
  * The mechanics are Dot's rules (w5Kit.ts, run by w5Play.ts); every prop comes from the story (reference/STORY-REWRITE.md "World 5").
  *
- * (5-1 is the direct level direct/level51.ts since 2026-12-22; its old plan here is gone)
- *
- * 5-2 Don't Sit (stealth, gold): "POKEY. DON'T SIT. Stay hidden and keep moving."
- *   1. START    Dot's rules: don't sit, don't eat, don't drink, don't touch the silk, don't admire the silk (with room to say them
- *               before anything they are about comes near, for a player who runs from the first moment).
- *   2. LEARN    the sleeping spiders first (one lies alone, to be hopped: it wakes only if he walks right into it), then the humming
- *               threads: strung low across the way, they hum at a touch, and the sleeping spiders near them wake and come. Each is
- *               taught before the first one he could touch (QA, 2026-10-26).
- *   3. DEVELOP  the cakes: one tiny cake on its own (they make him sleepy), then a pair; then the first Butler, holding out a tray with a cake on
- *               it (punch the tray away, or jump over him).
- *   4. TWIST    soft chairs among the threads ("You'd be a very still chair"), and Pell's blanket note in plain sight on a pink bell.
- *   5. TWIST    everything at once: threads before the jumps (the wide one with a reminder of the second jump), cakes on the high
- *               road, sleeping spiders under it, the Butler again.
- *   6. FINISH   new pairs until about 3:20 (STAGE_SECONDS).
+ * (5-1 and 5-2 are the direct levels direct/level51.ts and direct/level52.ts since 2026-12-22; their old plans here are gone)
  *
  * 5-3 is a direct level since 12-22 (direct/level53.ts): the closing orchids it held are met in 5-7 and 5-9 (gen2/worlds/w5.ts).
  *
@@ -33,7 +20,7 @@ import { W5_HINTS, type W5Hint } from './w5Lines.ts';
 import { silkLine, type Cocoon, type RestBranch } from './w5Kit.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, TreeStructure, Vine } from './types.ts';
 
-export type W5Plan = '5-2' | '5-5';
+export type W5Plan = '5-5';
 
 /** the floor of a soft pit, and the step out of it (as protoStage.ts) */
 const HOLLOW_Y = 710;
@@ -54,17 +41,8 @@ export const W5_PLAIN_STUMPS = { first: 50, steps: [50, 60, 70] } as const;
 /** after it: one jump high (60 to 88, under SAFE.rise1), or (`tall`) two */
 const STUMP_H: [number, number] = [60, 88];
 const TALL_H: [number, number] = [118, 138];
-/**
- * The first stump only the second jump climbs, after the lesson: no single jump lands on it (one reaches about 120 px with the ledge's
- * help), and a double flick from right next to it lands on top however quick the second flick (from 67 ms on: at 135 px a quick double
- * flick bumped the lip and a first-timer needed 4 tries, QA 5-1, 2026-10-26). The later ones climb back up to TALL_H.
- */
-export const W5_FIRST_TALL = 125;
 /** how far up the hearts at the flags float: walking height (the engine picks up within 34 px of his middle, 20 px above his feet) */
 export const W5_HEART_UP = 34;
-/** 5-2's reminder (its first wide gap comes in a drawn piece: far enough ahead to be read, not so far it holds up the line before) */
-const GAP_TELL_52 = 1300;
-
 /** a closing orchid over the ground (gen2/worlds/w5.ts lays them, 5-7 and 5-9): one plain hop up, its bloom's width, its beat and how long open */
 export const W5_LESSON_ORCHID = { up: 94, w: 108, period: 8, open: 5.6 } as const;
 
@@ -107,7 +85,6 @@ const WEB_UP = 205;
  * next 5, so the rolls' difficulty stays in one band, STAGE-RULES §1b). Past it, a soft pit where the piece would be.
  */
 const MOST: Record<W5Plan, { spiders: number; threads: number; sheets: number }> = {
-  '5-2': { spiders: 22, threads: 15, sheets: 0 },
   '5-5': { spiders: 18, threads: 9, sheets: 5 },
 };
 /** the most warm teapots a hand stage holds */
@@ -133,10 +110,6 @@ export interface W5Info {
   spiders: number[];
   /** the stumps (x, height, whether the second jump was taught by then) */
   stumps: Array<{ x: number; h: number; taught: boolean }>;
-  /** where the second jump is taught (5-1) or reminded (5-2): the x of its line and of the gap's edge */
-  doubleLesson?: { hint: number; edge: number };
-  /** the reminder before the first stump only the second jump climbs: the x of its line and of that stump, and its height */
-  tallLesson?: { hint: number; at: number; h?: number };
   /** 5-5: the high web (the silk line's vine id, the branch it reaches, and the cocoons over it, by their place in w5.cocoons) */
   web55?: { vine: number; branch: number; cocoons: number[] };
 }
@@ -164,8 +137,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   const pots: Teapot[] = [];
   const sheets: SilkSheet[] = [];
   const info: W5Info = { plan, flagSeconds: [0], gaps: [], highRoads: [], spiders: [], stumps: [] };
-  let doubleSaid = false;
-  let tallSaid = false;
   let pid = 1, cid = 1, eid = 1;
   let expert = 0;
   const r = Math.round;
@@ -373,25 +344,12 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   }
   /** a jump over a soft pit (two jumps' worth when `double`), petals in an arc over it */
   function gap(double = false) {
-    if (double && !doubleSaid) fresh('double', GAP_TELL_52 - 140);
-    const x0 = x;
     // (run-ins and run-outs kept short: the walks between pieces were most of World 5's dead time, 2026-10-31)
     run(R.r(120, 170));
     const edge = x;
-    let tell: StageHint | null = null;
-    if (double && !doubleSaid) {
-      // the first gap only the second jump crosses: 5-1 teaches it here (the first place that needs it), 5-2 reminds
-      doubleSaid = true;
-      // (5-2's reminder comes well ahead, at the start of its beat: its stage's story aside, once it has given way, is read to the end
-      // when it comes back, and it must not be what is on screen as he reaches the gap)
-      const at = Math.min(x0 + 20, edge - GAP_TELL_52);
-      tell = hint(at, W5_HINTS.s52double);
-      info.doubleLesson = { hint: r(at), edge: r(edge) };
-    }
     const w = r(R.r(...(double ? GAP2 : GAP1)));
     // (never wider than the jump reaches, with room to spare: a real thumb makes every one)
     const far = edge + Math.min(w, r(reachJump(0, double) * (double ? 0.8 : 0.94)));
-    if (tell) tell.passX = r(far + PASS_BY);
     close();
     softPit(edge, far);
     arc(edge + 10, far - 10, G - (double ? 170 : 128), double ? 4 : 3);
@@ -402,31 +360,12 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   }
   /** stumps to hop: one jump high, or (taller) two */
   function stumps(n: number, tall = false) {
-    // (5-2 reminds of the second jump at its first wide gap: a drawn piece's tall stump coming first brings that gap with it)
-    if (tall && plan === '5-2' && !doubleSaid) gap(true);
-    let tell: StageHint | null = null;
-    if (tall && n > 1 && !tallSaid) {
-      // the first stump only the second jump climbs: a reminder before it (QA, 2026-10-26: the help came only after 3 to 5 tries)
-      fresh('tall', 120);
-      tallSaid = true;
-      tell = hint(x - 120, W5_HINTS.s52tall);
-      info.tallLesson = { hint: r(x - 120), at: 0 };
-    }
     for (let i = 0; i < n; i++) {
       run(R.r(100, 150));
       const w = R.r(130, 190);
       const isTall = tall && i % 2 === 1;
-      // (the first tall one after the lesson is the fair one: W5_FIRST_TALL; the rest climb as World 5 does)
-      const firstTall = isTall && !!info.tallLesson && !info.tallLesson.at;
-      // (the roll is made either way, so the rest of the stage is laid out as before)
-      const rolled = isTall ? R.r(...TALL_H) : R.r(...STUMP_H);
-      const h = firstTall ? W5_FIRST_TALL : rolled;
+      const h = isTall ? R.r(...TALL_H) : R.r(...STUMP_H);
       info.stumps.push({ x: r(x), h: r(h), taught: true });
-      if (firstTall) {
-        info.tallLesson!.at = r(x);
-        info.tallLesson!.h = r(h);
-        if (tell) tell.passX = r(x + w + PASS_BY);
-      }
       block(x, x + w, h);
       flower(x + w / 2, G - h - 34, 'hibiscus');
       run(w);
@@ -499,8 +438,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
     expert += (x - x0) / RUN + 0.3 * n;
   }
   /** a humming thread strung low across the way (jump it), and `n` sleeping spiders beyond it, in the reach of its hum */
-  /** 5-2's finish: its threads and sleepers closer together (their lessons keep the spacing the hum's checks were made on) */
-  let tightThreads = false;
   function threadTrap(n: number, sleepers = true) {
     if (threads.length >= MOST[plan].threads || info.spiders.length + n > MOST[plan].spiders) {
       gap();
@@ -512,14 +449,14 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
     const tw = r(R.r(60, 90));
     threads.push({ x0: t0, x1: t0 + tw, y: G - 14 });
     // (the sleepers lie well inside the hum's reach, THREAD.alert from the thread's middle)
-    run(tw + (tightThreads ? R.r(130, 170) : R.r(160, 220)));
+    run(tw + R.r(160, 220));
     const s0 = x;
     for (let i = 0; i < n; i++) {
-      run(tightThreads ? R.r(110, 140) : R.r(120, 170));
+      run(R.r(120, 170));
       // (a woken sleeper rushes from a little behind where it lay: its patch starts there, not back at the thread)
       if (sleepers) spider(x, Math.max(s0 - 120, x - 170), x + 240, true);
     }
-    run(tightThreads ? R.r(70, 100) : R.r(120, 160));
+    run(R.r(120, 160));
     lineAt(t0, 'hummed');
     if (n) chaseTo(x);
     row(s0 + 40, x - 80, G - 34, Math.max(2, n + 1), 'orchid');
@@ -580,134 +517,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
     expert += (x - x0) / RUN + 1.6 * n;
   }
 
-  // ───────────────────────────── 5-2 Don't Sit ─────────────────────────────
-  if (plan === '5-2') {
-    beat('Start: the rules', () => {
-      hint(60, W5_HINTS.s52rules);
-      carvings.push({ x: 380, y: G - 128, lines: ['DON\'T', 'SIT.'], size: 32, trunk: { ground: G, w: 112, h: 420 } });
-      // (past the carving's trunk)
-      rest(R.r(500, 540));
-      stumps(1);
-      // (room for the rules to be said, and read, before the first sleeper or thread comes near: a player who runs from the first
-      // moment has the goal card, then the rules, then their second half, before the sleeping spiders' line; QA, 2026-10-26. A soft
-      // pit and two stumps in it, which carry no line: the opening was 9 s of plain walk, over the 4 s quiet rule)
-      rest(R.r(200, 260));
-      gap();
-      stumps(2);
-      rest(R.r(120, 160), false);
-      flag();
-    });
-    beat('Learn: the sleeping spiders, then the humming threads', () => {
-      // the first sleeper lies on its own, to be hopped (it wakes only if he walks into it); Dot's line comes well before it
-      gap();
-      hint(x, W5_HINTS.s52doze);
-      stumps(1);
-      run(R.r(520, 580));
-      spider(x, x - 160, x + 200, true);
-      run(R.r(300, 360));
-      expert += 900 / RUN;
-      // then the first thread, alone (its line comes as it comes into view, w5Play.ts), and a thread with sleepers beyond it. (The
-      // lone sleeper lies within its hum, behind him: a hum wakes spiders off the screen too, w5Play.test.ts)
-      rest(R.r(240, 300), false);
-      told.add('thread');
-      threadTrap(0, false);
-      threadTrap(2);
-      flag();
-      gap();
-      // (a breath after the landing: the thread is seen, and hopped, not landed on)
-      run(R.r(100, 140));
-      expert += 120 / RUN;
-      threadTrap(1);
-      flag();
-    });
-    beat('Develop: the cakes and the Butler', () => {
-      // (each new thing with room before it: its line is said, and read, before he is at it, whatever was said just before; QA, 2026-10-26)
-      // the first cake on its own, with room to try a hop over it, and the pair after (QA, 5-2, 2026-10-26: the line was followed at
-      // once by two cakes). Plain stumps in the room before each: no line of their own
-      stumps(2);
-      // (a plain stretch before each: upright, the view ahead is short, and a cake met just off a stump or a landing is seen too late)
-      rest(R.r(240, 300), false);
-      cakeRow(1);
-      gap();
-      rest(R.r(140, 180), false);
-      cakeRow(2);
-      flag();
-      stumps(2);
-      // (room for the Butler's line: it comes 1,100 px ahead, and the cakes' lines may still be up)
-      rest(R.r(300, 360));
-      butler();
-      flag();
-    });
-    beat('Finish', () => {
-      // (Matt, 2026-10-31: "very repetitive". The soft chairs and Pell's note come once, at a rolled place; the rest is the roll's theme,
-      // a few of many pieces drawn as a deck, and one more drawn once, so the threads, sleepers and cakes are somewhere new each play)
-      tightThreads = true;
-      const chairsAt = R.pick([0, 1, 2, 3]);
-      let chairsTaught = false;
-      /** soft chairs (only once their line has been said: until then, the guests who sat alone) */
-      const softChairs = (n: number, wrapped: number) => chairWalk(chairsTaught ? n : 0, wrapped);
-      const chairsAndNote = () => {
-        chairsTaught = true;
-        // (a calm stretch first: a hum's or a cake's line before it has its say, then the chairs' own line well ahead of them)
-        stumps(1);
-        rest(R.r(220, 280), false);
-        chairWalk(2, 3);
-        // (her remark after the chairs, not before: said first, it stepped aside for the chairs' own line and came back over it)
-        hint(x - 120, W5_HINTS.s52chair);
-        // Pell's blanket note, in plain sight: a pink bell on top of a stump beside the path
-        const note = findForStage(config.worldIndex, config.miniIndex);
-        run(R.r(200, 260));
-        const sw = 170;
-        block(x, x + sw, 70);
-        if (note && note.kind === 'note') C.push({ id: cid++, type: 'find', findId: note.id, hidden: false, x: r(x + sw / 2), y: G - 70 - 26, collected: false, bobPhase: 0 });
-        run(sw);
-        expert += (sw + 230) / RUN + 0.5;
-        threadTrap(1);
-      };
-      const next = deck([
-        () => { threadTrap(1); gap(R.chance(0.5)); },
-        () => { cakeRow(R.chance(0.5) ? 2 : 3); softChairs(2, 1); },
-        () => { highRoad(R.r(480, 600), (x0, x1, y) => { cakes.push({ x: r(x0 + (x1 - x0) * HOP_SAFE[0]), y: r(y - 34) }); }); threadTrap(1); },
-        () => { butler(); stumps(2, true); },
-        // an awake spider's patch, then a thread
-        () => { spiderRun(1, R.r(640, 700)); threadTrap(1); },
-        // a long row of sleepers behind one thread, then a cake
-        () => { threadTrap(2); cakeRow(1); },
-        // the Butler among the soft chairs, then a wide pit
-        () => { softChairs(1, 1); butler(); gap(true); },
-        // threads close together, a sleeper behind each, then a wide pit
-        () => { threadTrap(1); threadTrap(1); gap(true); },
-        // the Butler, then a cake
-        () => { butler(); cakeRow(1); },
-        // a soft pit each side of a thread
-        () => { gap(); threadTrap(1); gap(); },
-        // cakes, then a high road
-        () => { cakeRow(2); highRoad(R.r(480, 560)); },
-        // a wide pit, then a thread, and an awake spider after
-        () => { gap(true); threadTrap(1); spiderRun(1, R.r(640, 700)); },
-      ], 2, [], 2);
-      let n = 0;
-      while (expert < stageSeconds('5-2') - 6 && n < 30) {
-        if (n === chairsAt) chairsAndNote();
-        next();
-        if (n % 2 === 1 || expert - info.flagSeconds[info.flagSeconds.length - 1] > 28) flag();
-        n++;
-      }
-      if (n <= chairsAt) chairsAndNote();
-      // (whatever the theme drew, the stage keeps its own idea: six threads and five sleepers, six cakes, the Butler twice)
-      const sleepers = () => spiders.filter((sp) => sp.doze).length;
-      while (threads.length < 6 || sleepers() < 5) threadTrap(1);
-      while (cakes.length < 6) cakeRow(Math.min(2, 6 - cakes.length));
-      while (butlers.length < 2) butler();
-      // (and some awake ones: they are a threat at every size of screen, w5SpiderView.test.ts)
-      while (spiders.filter((sp) => !sp.doze).length < 3 && info.spiders.length < MOST['5-2'].spiders) spiderRun(1, R.r(640, 700));
-      if (!doubleSaid) gap(true);
-      hint(x + 40, W5_HINTS.s52end);
-      rest(R.r(480, 560));
-      if (expert < stageSeconds('5-2')) rest((stageSeconds('5-2') - expert) * RUN + 60);
-    });
-  }
-
   // ───────────────────────────── 5-5 Caught in Silk ─────────────────────────────
   // 5-5 Caught in Silk (rescue, dusk): "Free {n} creatures wrapped in the silk." (COCOON_GOAL_55; the stage hangs about half again more)
   //   1. START    the guests who sat, and silk over everything as the light goes (room for the goal card and the fern's line).
@@ -725,9 +534,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   const cocoons55: Cocoon[] = [];
   let rest55: RestBranch | undefined;
   if (plan === '5-5') {
-    // (the second jump and its stumps were taught in 5-1 and reminded in 5-2: no reminders here)
-    doubleSaid = true;
-    tallSaid = true;
     /** a cocoon hanging with its bottom COCOON_UP px above the ground at `ground` (low enough for a standing punch: COCOON.mid over his fist) */
     const cocoon = (cx: number, ground: number) => {
       // (the first is tied across the path: he punches it open to go on, so nobody walks past the stage's idea unknowing. QA, v198)

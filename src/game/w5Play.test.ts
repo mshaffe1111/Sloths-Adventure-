@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { softChair, w5Orchids, w5Where } from './w5FindHarness.ts';
+import { softChair, W5_LIVE, w5Live, w5OpenCakes, w5Orchids, w5Where } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { BUTLER, ORCHID, onScreen, SPIDER5, W5_TEACH, type GateState, type W5Extras } from './w5Kit.ts';
 
@@ -28,17 +28,16 @@ test('a soft chair tugs him toward it while he stands beside it', () => {
   assert.ok(sim.p.x > x0 + 15, `pulled from ${Math.round(x0)} to ${Math.round(sim.p.x)} (chair at ${chair.x})`);
 });
 
-test('5-2: walking into a cake makes him sleepy and slow for a few seconds', () => {
-  const sim = new RealPlay('5-2', 1);
-  const cake = w5Of(sim).cakes![0];
+test('walking into a cake makes him sleepy and slow for a few seconds', () => {
+  const cake = w5OpenCakes(1)[0], sim = new RealPlay(cake.id, cake.seed);
   const walk = (secs: number) => {
     const x = sim.p.x;
     for (let i = 0; i < Math.round(secs * 30); i++) sim.frame({ right: true });
     return sim.p.x - x;
   };
-  sim.stand(cake.x - 300, G);
+  sim.stand(cake.x - 300, cake.floor);
   const awake = walk(0.6);
-  sim.stand(cake.x - 40, G);
+  sim.stand(cake.x - 40, cake.floor);
   for (let i = 0; i < 10 && sim.e.w5.asleep <= 0; i++) sim.frame({ right: true });
   assert.ok(sim.e.w5.asleep > 0, 'he ate it');
   // (the harness's stand clears the sleep: walk on from where he is)
@@ -47,24 +46,38 @@ test('5-2: walking into a cake makes him sleepy and slow for a few seconds', () 
   assert.ok(sim.said.some((s) => s.text === W5_TEACH.cake), 'the cakes were taught before the first one');
 });
 
-test("5-2: a thread's hum wakes the sleeping spiders; each in view crouches for its warning before it comes, one off the screen once it is in view", () => {
-  const sim = new RealPlay('5-2', 1);
-  const w5 = w5Of(sim);
-  const sleepers = new Set(w5.spiders!.filter((s) => s.doze).map((s) => s.id));
+test("a thread's hum wakes the sleeping spiders; each in view crouches for its warning before it comes, one off the screen once it is in view", () => {
   type Bug = { id: number; x: number; y: number; width: number; height: number };
-  // the first thread with sleepers in reach of its hum
-  const th = w5.threads!.find((t) => sim.e.enemies.some((e: Bug) => sleepers.has(e.id) && Math.abs(e.x - (t.x0 + t.x1) / 2) < 680))!;
-  assert.ok(th, 'a thread guards sleeping spiders');
-  const gates = sim.e.w5.gates as Map<number, GateState>;
-  const near: Bug[] = sim.e.enemies.filter((e: Bug) => sleepers.has(e.id) && Math.abs(e.x - (th.x0 + th.x1) / 2) < 680);
-  for (const e of near) assert.equal(gates.get(e.id)!.phase, 'calm');
-  sim.stand(th.x0 - 60, G);
-  for (let i = 0; i < 20 && near.every((e) => gates.get(e.id)!.dozing); i++) sim.frame({ right: true });
-  const cam = sim.e.camera;
-  const view = { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight };
-  const seen = near.filter((e) => onScreen(view, e.x, e.y, e.width, e.height, SPIDER5.edge));
-  const unseen = near.filter((e) => !seen.includes(e));
-  assert.ok(seen.length > 0 && unseen.length > 0, 'the hum reaches spiders on the screen and off it');
+  /** he walks into the thread at `k` of this layout: the sleepers in reach of its hum, on the screen and off it, as it wakes them */
+  const hum = (id: string, seed: number, k: number) => {
+    const sim = new RealPlay(id, seed), w5 = w5Of(sim), th = w5.threads![k];
+    const sleepers = new Set(w5.spiders!.filter((s) => s.doze).map((s) => s.id));
+    const gates = sim.e.w5.gates as Map<number, GateState>;
+    const near: Bug[] = sim.e.enemies.filter((e: Bug) => sleepers.has(e.id) && Math.abs(e.x - (th.x0 + th.x1) / 2) < 680);
+    const calm = near.every((e) => gates.get(e.id)!.phase === 'calm');
+    // (the ground under the thread)
+    const floor = Math.min(...sim.platforms.filter((p) => p.type === 'solid' && !p.broken && p.x <= th.x0 - 60 && p.x + p.width >= th.x0 && p.y >= th.y - 4).map((p) => p.y));
+    sim.stand(th.x0 - 60, floor);
+    for (let i = 0; i < 20 && near.every((e) => gates.get(e.id)!.dozing); i++) sim.frame({ right: true });
+    const cam = sim.e.camera;
+    const view = { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight };
+    const seen = near.filter((e) => onScreen(view, e.x, e.y, e.width, e.height, SPIDER5.edge));
+    return { sim, floor, gates, near, calm, seen, unseen: near.filter((e) => !seen.includes(e)) };
+  };
+  // (found by property in the live stages, as the game builds them: a thread whose hum reaches a sleeper on the screen and one off it; none is
+  //  a failure)
+  let met: ReturnType<typeof hum> | null = null;
+  for (const id of W5_LIVE) for (let seed = 1; seed <= 6 && !met; seed++) {
+    const q = (new RealPlay(id, seed).stage as unknown as { proto?: { w5?: W5Extras } }).proto?.w5;
+    if (!q || (q.spiders ?? []).filter((s) => s.doze).length < 2) continue;
+    for (let k = 0; k < (q.threads ?? []).length && !met; k++) {
+      const h = hum(id, seed, k);
+      if (h.seen.length && h.unseen.length) met = h;
+    }
+  }
+  assert.ok(met, 'the hum reaches spiders on the screen and off it');
+  const { sim, gates, near, calm, seen, unseen } = met;
+  assert.ok(calm, 'asleep till the hum');
   for (const e of near) assert.equal(gates.get(e.id)!.dozing, false, `spider ${e.id} woke`);
   for (const e of seen) assert.equal(gates.get(e.id)!.phase, 'windup', `spider ${e.id}, on the screen, crouches`);
   // (off the screen, behind him: it does not crouch where he cannot see it)
@@ -90,22 +103,23 @@ test("5-2: a thread's hum wakes the sleeping spiders; each in view crouches for 
   for (const e of seen) assert.equal(gates.get(e.id)!.phase, 'go');
   // the one the hum woke off the screen crouches as soon as it is in view (150 px off: a sleeper would wake only at a bump)
   if (gates.get(far.id)!.phase === 'calm') {
-    sim.stand(far.x + 150, G);
+    sim.stand(far.x + 150, met.floor);
     sim.frame();
     assert.equal(gates.get(far.id)!.phase, 'windup', 'the woken spider comes once it is seen');
   }
   assert.ok(sim.said.some((s) => s.text === W5_TEACH.thread), 'the threads were taught');
 });
 
-test("5-2: a punch knocks the Butler's tray away, and then there is no cake to eat", () => {
-  const sim = new RealPlay('5-2', 1);
+test("a punch knocks the Butler's tray away, and then there is no cake to eat", () => {
+  const at = w5Live('a Butler', (q) => !!q.butlers?.length);
+  const sim = new RealPlay(at.id, at.seed);
   const b = w5Of(sim).butlers![0];
-  sim.stand(b.x - 120, G);
+  sim.stand(b.x - 120, b.y);
   sim.p.facing = 1;
   for (let i = 0; i < Math.ceil(BUTLER.tell * 30) + 3; i++) sim.frame();
   const st = () => sim.e.w5.butlers[0] as { phase: string; cake: boolean };
   assert.equal(st().phase, 'offer');
-  sim.stand(b.x - 80, G);
+  sim.stand(b.x - 80, b.y);
   sim.p.facing = 1;
   for (let i = 0; i < 12 && st().phase === 'offer'; i++) sim.frame({ punch: i === 0 });
   assert.equal(st().phase, 'knocked');
@@ -114,15 +128,16 @@ test("5-2: a punch knocks the Butler's tray away, and then there is no cake to e
   assert.equal(sim.e.w5.asleep, 0, 'walked past the empty tray awake');
 });
 
-test("5-2: walking into the Butler's held-out tray is eating its cake (sleepy), and jumping over him is not", () => {
-  const sim = new RealPlay('5-2', 1);
+test("walking into the Butler's held-out tray is eating its cake (sleepy), and jumping over him is not", () => {
+  const at = w5Live('a Butler', (q) => !!q.butlers?.length);
+  const sim = new RealPlay(at.id, at.seed);
   const b = w5Of(sim).butlers![0];
-  sim.stand(b.x - 200, G);
+  sim.stand(b.x - 200, b.y);
   for (let i = 0; i < Math.ceil(BUTLER.tell * 30) + 3; i++) sim.frame();
   for (let i = 0; i < 40 && sim.e.w5.asleep <= 0; i++) sim.frame({ right: true });
   assert.ok(sim.e.w5.asleep > 0, 'he ate the cake on the tray');
-  const sim2 = new RealPlay('5-2', 1);
-  sim2.stand(b.x - 230, G);
+  const sim2 = new RealPlay(at.id, at.seed);
+  sim2.stand(b.x - 230, b.y);
   for (let i = 0; i < Math.ceil(BUTLER.tell * 30) + 3; i++) sim2.frame();
   for (let i = 0; i < 50; i++) sim2.frame({ right: true, press: i === 6, jump: i > 6 && i < 22 });
   assert.ok(sim2.p.x > b.x + 40, 'past him');

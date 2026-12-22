@@ -303,6 +303,15 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-1.light.dot", "5-1", "stage hint", "story", "Just the evening. Keep walking.", "Just the evening. Keep walking.", null, null, null],
   ["say.5-1.end", "5-1", "stage hint", "story", "It's set for two.", "It's set for two.", null, null, null],
   ["say.5-1.end.dot", "5-1", "stage hint", "story", "We're not staying.", "We're not staying.", null, null, null],
+  // (5-2 "Manners", direct/level52.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-52.txt)
+  ["say.5-2.start", "5-2", "stage hint", "story", "I'd only sit for a minute.", "I'd only sit for a minute.", null, null, null],
+  ["say.5-2.start.dot", "5-2", "stage hint", "story", "You'd be a chair. Forever.", "You'd be a chair. Forever.", null, null, null],
+  ["say.5-2.look", "5-2", "stage hint", "story", "They're very quiet, for chairs.", "They're very quiet, for chairs.", null, null, null],
+  ["say.5-2.wait", "5-2", "stage hint", "move", "Don't look at it. Let it come.", "Don't look at it. Let it come.", null, null, null],
+  ["say.5-2.ladder", "5-2", "stage hint", "story", "Thank you. I'll stand.", "Thank you. I'll stand.", null, null, null],
+  ["say.5-2.lip", "5-2", "stage hint", "move", "Watch that one. Trust the other one.", "Watch that one. Trust the other one.", null, null, null],
+  ["say.5-2.rules", "5-2", "stage hint", "story", "Don't sit, don't eat, hands off, be rude!", "Don't sit, don't eat, hands off, be rude!", null, null, null],
+  ["say.5-2.card", "5-2", "stage hint", "story", "\"The cakes are fresh.\" Oh no.", "\"The cakes are fresh.\" Oh no.", null, null, null],
   // (5-3 "Not One Crumb", direct/level53.ts (LINE_IDS_53): the lead's words, 12-22, briefs-1222/direct-53.txt; the pieces' own first-time
   //  lines and the three sniffs are w5Feast.ts FEAST_TEACH)
   ["say.5-3.tree", "5-3", "stage hint", "story", "Don't eat. That one's going to hurt.", "Don't eat. That one's going to hurt.", null, null, null],
