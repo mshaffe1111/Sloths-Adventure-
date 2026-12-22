@@ -80,3 +80,14 @@ at its end he lets it go, and in 9 it follows him.
 castEngine.test.ts:47 (a stage with no cast), stageSheets.test.ts:58-60 (a generated stage's sheets), dipWayOut.test.ts:14 (the old stairs; its
 rule at stageGenerator.ts:3105), gen2/game.test.ts:44 (stays true). Also w5.ts:150 handBuilt, levelSeeds.ts:53, stagePlan.ts:139,
 stageClue.ts:71, pokeyJournal.ts:103, finds.ts:448, tools/engine/e3known.json, moveladder.json, inventory.json. More may show in the suite.
+
+## For the report (noted 12:18 PM ET, 12-22)
+- The lead's ruling: the breath stays as it is; the level ships at kid 0, adult 0 by the bots with the human eye, told as it is. No `lit`.
+- For the first thing we ask Matt's hands (the lead's words): "does the three-step walk between two lights feel like something?"
+- Easy's stretches against the lead's bar of 6 s each: 824 to 828 px in 3.2 to 3.3 s; 766 px in 3.3 s; 1,066 px in 4.7 s; 908 px in 4.9 s. The 890 to 899 px
+  one is counted at 14 s, but adult seed 3's trace shows 3.7 s of walking (x 13589 to 14416) and then about 10 s standing at the lip before the leaves
+  (x 14416, 62.4 s to 72.0 s) before he sets off. CHECKED on that one play.
+- Left for J5: merge it (drop the `as DirectLayout` cast on `known` if the type has it), the whole bar once, the page play, stills both ways, REPORT.md.
+- ENG-LIGHT's moonlit trunk (3f5591cbfd7589933539815419d751a07ae7f910, looked at 12:19 PM ET) is right. To check on J5's page: sideways the progress bar covers
+  the top of DON'T when he stands beside the trunk; is the whole carving clear from the bank before it (40 px higher)? If not, a higher bank. And walk the
+  gaps once with the gap mist on.
