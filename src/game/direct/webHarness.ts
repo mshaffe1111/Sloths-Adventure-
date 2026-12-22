@@ -28,6 +28,8 @@ const moss = (x0: number, x1: number, deep: number) => [
 
 /** the lower road: a moss bed under a swing, and steps up its FAR side (a miss costs the walk) */
 const low = (x0: number, x1: number, deep: number) => [{ ...bark(x0, x1, Y + deep), soft: true as const }, bark(x1 - 130, x1 - 65, Y + deep - 85), bark(x1 - 65, x1, Y + deep - 170)];
+/** and the way back up to the lip he fell from (5-4 lays the same): short of the first swing he turns round to try again, and there was only a wall */
+const back = (lip: number, deep: number) => ({ x: lip + 24, top: Y, bottom: Y + deep });
 
 /** 5-70's group: the lip, the pads, the far bark */
 export const THREE = { lip: 1000, pads: [{ x: 1078, y: 850, n: 0 }, { x: 1228, y: 795, n: 2 }, { x: 1378, y: 740, n: 4 }], far: { x: 1452, y: 730 } };
@@ -85,9 +87,9 @@ export function swingToyLayout(_s: Setting): DirectLayout {
     width: 3300, height: H, spawn: { x: 160, floor: Y }, exit: { x: 3080, floor: Y }, tempo: TEMPO,
     beats: [
       { name: 'A the bark', x0: 0, x1: T.lip, floors: [bark(0, T.lip)] },
-      { name: 'B a swing that lands on a note', x0: T.lip, x1: T.far, floors: low(T.lip, T.far, 250), lianas: [{ x: T.liana, top: 470, bottom: 880 }], pads: [{ id: 'swing', at: [{ x: T.pad, y: 905, n: 0 }, { x: T.pad + 130, y: 870, n: 3 }] }] },
+      { name: 'B a swing that lands on a note', x0: T.lip, x1: T.far, floors: low(T.lip, T.far, 250), climbs: [back(T.lip, 250)], lianas: [{ x: T.liana, top: 470, bottom: 880 }], pads: [{ id: 'swing', at: [{ x: T.pad, y: 905, n: 0 }, { x: T.pad + 130, y: 870, n: 3 }] }] },
       { name: 'C bark', x0: T.far, x1: T.lip2, floors: [bark(T.far, T.lip2)], flags: [{ x: T.far + 160, floor: Y }] },
-      { name: 'D the tune ends at a liana', x0: T.lip2, x1: T.bank2, floors: low(T.lip2, T.bank2, 250), lianas: [{ x: T.liana2, top: 470, bottom: 880 }], pads: [{ id: 'off', at: [{ x: T.pad2, y: 890, n: 1 }, { x: T.pad2 + 150, y: 890, n: 1 }] }] },
+      { name: 'D the tune ends at a liana', x0: T.lip2, x1: T.bank2, floors: low(T.lip2, T.bank2, 250), climbs: [back(T.lip2, 250)], lianas: [{ x: T.liana2, top: 470, bottom: 880 }], pads: [{ id: 'off', at: [{ x: T.pad2, y: 890, n: 1 }, { x: T.pad2 + 150, y: 890, n: 1 }] }] },
       { name: 'E home', x0: T.bank2, x1: 3300, floors: [bark(T.bank2, 3300)] },
     ],
   };

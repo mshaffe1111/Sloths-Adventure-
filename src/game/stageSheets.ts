@@ -134,9 +134,9 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (4-6 the direct level, direct/level46.ts: no animal, no prop sheet; her dives, wakes and tall falls draw from their own pictures
   //  (stageManifest 'dive-art'), its falls and gusts from World 4's kit. The old 4-6's snakes, eaglets and props are gone)
   // (5-1 the direct level, direct/level51.ts: no animal; its pieces draw from World 5's own sheets. The old 5-1's spiders are gone)
-  '5-2': ['foe:spider'],
-  '5-3': ['foe:spider'],
-  '5-4': ['foe:spider'],
+  // (5-2 the direct level, direct/level52.ts: no animal. The old 5-2's spiders are gone)
+  // (5-3 the direct level, direct/level53.ts: no animal that hurts; the feast draws from its own pictures. The old 5-3's spiders are gone)
+  // (5-4 the direct level, direct/level54.ts: no animal that hurts; its web draws from World 5's own sheets)
   '5-5': ['foe:spider'],
   '6-8': ['foe:frog', 'foe:tayra'], // Stilt Climb (w6Stages.ts): its animals
   '5-7': ['foe:spider'],
