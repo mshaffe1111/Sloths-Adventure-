@@ -48,3 +48,12 @@ ADDED 11:03 AM (from DIRECT-53's and ENG-W5D's questions):
   fall makes every piece whole again. Nothing comes back in view (Matt's rule stands).
 - A piece that must be used in the crux in a new way is seen working once, safely, before it is required.
 - A "try" in the table = a heart, a fall or a put-back, each counted once.
+
+LEARNED TODAY (for every builder; who found it):
+- No high ledge just before a crossing: from about 120 px up the bots leap for the far side with the leaf and fall, again and again; 75 to 90 px is fine (DIRECT-58).
+- After a steam lift, a broad landing: he sails past a small one (DIRECT-58).
+- On a thin floor (under 50 px deep) he walks up 14 px at most; any higher step and he walks in UNDER it (DIRECT-57; the check catches it from t-eng-walkunder on).
+- A gap up to 165 px is fair to a child who HOLDS the jump; a tap never makes 150 (DIRECT-56).
+- Measure your level: `npx tsx tools/difficulty/levelcost.ts 5-4` (t-eng-watch3 0ce6bb227). 5-4 is the example: 8% straight, kid 4 tries, adult 1, Easy 0.
+- A set-back lands on real ground, never on a piece: no run of pieces over a drop longer than about 15 s without ground (ENG-W5T).
+- Test the thing the player sees, not the call that should cause it (ENG-W5H).
