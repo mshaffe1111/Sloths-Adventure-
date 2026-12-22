@@ -38,7 +38,7 @@ export interface SpireLedge { x: number; y: number; width: number; type?: string
 /** a crumbling ledge's shake while it goes (world px at its worst) and the engine's hold when it names none (s; engine.ts) */
 const CRUMBLE = { shake: 1.6, hold: CRUMBLE_HOLD } as const;
 
-interface Baked { r: number; c: number; rows: number; rock: Pic; shade: Pic; crown: [Pic, Pic] | null; ledges: Pic[] | null }
+interface Baked { r: number; c: number; rows: number; rock: Pic; shade: Pic; crown: Pic | null; ledges: Pic[] | null }
 let baked: Baked | null = null;
 
 /** the painted pictures (the lead's re-cut 12-19, reference/art/hf48v/cut/README-49.md; src/assets/w4-49), at TS (2x):
@@ -60,7 +60,10 @@ export const COURSE = 45, WALL_H = 8 * COURSE;
  *  0.7x as wide as painted; one would stretch them 1.4x, the nearer to the wall's 0.93x) */
 export const CROWN = { foot: 11, tiles: 2, /** drawn to this angle each side, not to the rock's edge: past it the turn squeezes a broken stone
   *  standing up out of the band to a dark sliver a few px wide, a line up the rock's edge into the sky (the lead's send-back 12-19);
-  *  here (cos 0.2) the crown's edge is 2.3% of r from the rock's, under the edge's shading */ limb: Math.acos(0.2) } as const;
+  *  here (cos 0.2) the crown's edge is 2.3% of r from the rock's, under the edge's shading */ limb: Math.acos(0.2),
+  /** its lowest px are its broken stones' ragged feet, with nothing painted between them (16 px: they reach 5 over the wall's top): the wall's
+   *  own stone runs on up behind it this far over the wall's top, so nothing behind the tower shows through at the join (ENG-SPIREFOOT job 4) */
+  behind: 24 } as const;
 /** the wall's tiles round C: as many as keep its width nearest as painted */
 export const wallTiles = (cPx: number, tileW: number): number => Math.max(1, Math.round(cPx / tileW));
 
@@ -116,19 +119,14 @@ function bakeRock(c: number, rows: number): HTMLCanvasElement | null {
   return cv;
 }
 
-/** the crown round C, and its shadow (its own shape, dark: stamped over it at the round shading's darkness, slice by slice) */
-function bakeCrown(c: number): [HTMLCanvasElement, HTMLCanvasElement] | null {
+/** the crown round C */
+function bakeCrown(c: number): HTMLCanvasElement | null {
   const im = paint.crown;
   if (!im) return null;
   const W = Math.round(c * TS), H = im.naturalHeight, cv = canvas(W, H), g = cv.getContext('2d')!;
   g.imageSmoothingQuality = 'high';
   tileAcross(g, im, im.naturalWidth, H, CROWN.tiles, W, 0, H);
-  const sh = canvas(W, H), g2 = sh.getContext('2d')!;
-  g2.drawImage(cv, 0, 0);
-  g2.globalCompositeOperation = 'source-in';
-  g2.fillStyle = 'rgb(6, 10, 14)';
-  g2.fillRect(0, 0, W, H);
-  return [cv, sh];
+  return cv;
 }
 
 /** the ledge lip, its three parts side by side [capL | mid | capR] (LIP gives where), one copy per shade (null until they are in) */
@@ -174,7 +172,7 @@ function bake(s: SpireSpec): Baked | null {
   }
   if (!baked.crown) {
     const cr = bakeCrown(c);
-    if (cr) baked.crown = [pic(cr[0]), pic(cr[1])];
+    if (cr) baked.crown = pic(cr);
   }
   if (!baked.ledges) baked.ledges = bakeLips()?.map(pic) ?? null;
   return baked;
@@ -182,10 +180,10 @@ function bake(s: SpireSpec): Baked | null {
 
 /** let the baked pictures go (the stage is left) */
 export function spireArtRelease(): void {
-  for (const p of baked ? [baked.rock, baked.shade, ...(baked.crown ?? []), ...(baked.ledges ?? [])] : []) drop(p);
+  for (const p of baked ? [baked.rock, baked.shade, ...(baked.crown ? [baked.crown] : []), ...(baked.ledges ?? [])] : []) drop(p);
   baked = null;
-  if (round) round.cv.width = round.cv.height = 0;
-  round = null;
+  for (const t of [round, crownTile]) if (t) t.cv.width = t.cv.height = 0;
+  round = crownTile = null;
 }
 
 /** where the view is: the spire's axis on the screen and the camera (CSS px), and the device px per world px */
@@ -298,14 +296,12 @@ export function clipOutsideRock(ctx: CanvasRenderingContext2D, s: SpireSpec, axi
 /**
  * One picture laid round the rock's face (radius r) over the front half, in slices sheared to the curve's height at their two sides, so its
  * courses and joints run on round, never stair-stepped (the lead's send-back 12-19; ENG-49A's first proof stamped them square). Its rows
- * v0..v0+vh (px) are drawn from `top` (device px, at the front) `H` device px tall. `dark` stamps it at the round shading's darkness, slice by
- * slice (the crown's shadow). Its columns are the strip's (stripU), the picture C round.
+ * v0..v0+vh (px) are drawn from `top` (device px, at the front) `H` device px tall, out to the angle `lim` each side. Its columns are the strip's (stripU), the picture C round.
  */
-function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, top: number, H: number, v0: number, vh: number, dark: boolean, lim = Math.PI / 2, band = 0): void {
+function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, top: number, H: number, v0: number, vh: number, lim = Math.PI / 2, band = 0): void {
   const W = img.width, k = v.k;
   for (let a0 = -lim; a0 < lim - 1e-6; ) {
-    const a1 = Math.min(lim, a0 + Math.min(sliceWidth(a0, s.r, TILT_SIN, k), dark ? SHADOW_STEP : Math.PI));
-    if (dark) ctx.globalAlpha = darkAt(Math.sin((a0 + a1) / 2));
+    const a1 = Math.min(lim, a0 + sliceWidth(a0, s.r, TILT_SIN, k));
     const u0 = (stripU(s, v.centre + a0 * s.r) / circ(s)) * W, uw = ((a1 - a0) * s.r * W) / circ(s), yA = ry(s, v, top, a0), yB = ry(s, v, top, a1);
     if (u0 + uw <= W) bandStamp(ctx, img, u0, uw, vh, rx(s, v, a0), rx(s, v, a1), yA, yB, H, v0, band);
     else {
@@ -316,7 +312,6 @@ function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, i
     }
     a0 = a1;
   }
-  if (dark) ctx.globalAlpha = 1;
 }
 
 /**
@@ -349,7 +344,7 @@ function roundTile(s: SpireSpec, v: SpireView, b: Baked, L: number, w: number): 
   const rows = WALL_H + s.r * TILT_SIN + 2;
   r.g.setTransform(1, 0, 0, 1, 0, 0);
   r.g.imageSmoothingQuality = 'low';
-  stampRound(r.g, s, roundView, b.rock, 0, (rows * h) / WALL_H, 0, rows * TS, false);
+  stampRound(r.g, s, roundView, b.rock, 0, (rows * h) / WALL_H, 0, rows * TS);
   r.g.drawImage(b.shade, 0, 0, b.shade.width, 1, 0, 0, w, h);
   return r;
 }
@@ -374,7 +369,7 @@ function drawWall(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: 
     from = Math.min(end, c0 + Math.ceil((clear - c0) / t.h) * t.h);
     const per = t.h / WALL_H, v0 = ((((s.top - s.ringY) % WALL_H) + WALL_H) % WALL_H), top = c0 + Math.round((topPx - c0 - v0 * per) / t.h) * t.h + v0 * per;
     const tall = from - top + lift * k + 2;
-    stampRound(ctx, s, v, b.rock, top, tall, v0 * TS, (tall / per) * TS, false, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
+    stampRound(ctx, s, v, b.rock, top, tall, v0 * TS, (tall / per) * TS, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
     const S0 = Math.round(topPx - lift * k);
     ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, w, from - S0);
   }
@@ -386,9 +381,41 @@ function drawWall(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: 
   ctx.imageSmoothingEnabled = true;
 }
 
-/** the crown's shadow is stamped in slices this narrow at most (radians): one shade a slice, a step of the shading too small to see (a
- *  chord-wide slice showed bands: the still 12-19) */
-const SHADOW_STEP = 0.05;
+/** the crown as the view sees it now, laid round and shaded once a turn as the wall's tile is, on a clear canvas: the wall's own stone behind
+ *  its ragged foot, then the crown, then one strip of the round shading over both, inside their own shape */
+let crownTile: Omit<RoundTile, 'h'> | null = null;
+function drawCrown(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: Baked, crown: Pic, L: number, w: number): void {
+  const k = v.k, lift = s.r * TILT_SIN, ch = crown.height / TS;
+  // (on the canvas: the wall's top at the front, on a whole px, the crown's foot under it and its lifted sides' top over it)
+  const at = Math.ceil((ch - CROWN.foot + lift) * k) + 1, h = at + Math.ceil(CROWN.foot * k) + 1;
+  if (!crownTile || crownTile.cv.width !== w || crownTile.cv.height !== h) {
+    const cv = crownTile?.cv ?? canvas(w, h);
+    cv.width = w;
+    cv.height = h;
+    crownTile = { cv, g: cv.getContext('2d')!, centre: NaN, k, axis: v.axis, rock: null };
+  }
+  const t = crownTile, g = t.g;
+  if (t.centre !== v.centre || t.k !== k || t.axis !== v.axis || t.rock !== crown) {
+    t.centre = roundView.centre = v.centre;
+    t.k = roundView.k = k;
+    t.axis = v.axis;
+    t.rock = crown;
+    roundView.axis = v.axis - L / k;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, w, h);
+    g.imageSmoothingQuality = 'low';
+    const up = CROWN.behind, tall = up + 2, v0 = ((((s.top - up - s.ringY) % WALL_H) + WALL_H) % WALL_H) * TS;
+    stampRound(g, s, roundView, b.rock, at - up * k, tall * k, v0, tall * TS, CROWN.limb, ROCK_BAND.tiles * WALL_H * TS);
+    stampRound(g, s, roundView, crown, at - (ch - CROWN.foot) * k, ch * k, 0, crown.height, CROWN.limb);
+    g.globalCompositeOperation = 'source-atop';
+    g.drawImage(b.shade, 0, 0, b.shade.width, 1, 0, 0, w, h);
+    g.globalCompositeOperation = 'source-over';
+  }
+  // (on whole px, one to one, as the wall's copies are)
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(t.cv, L, Math.round((s.top - v.camY) * k) - at);
+  ctx.imageSmoothingEnabled = true;
+}
 
 /** the rock's colour while its painting loads (the first frames of a spire stage only) */
 const ROCK_WAIT = 'rgb(62, 78, 72)';
@@ -416,13 +443,10 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
       ctx.fillRect(L, S0, Rr - L, S1 - S0);
     } else drawWall(ctx, s, v, b, L, Rr, yA, yB);
   }
-  // (the crown: its foot CROWN.foot over the wall's top, on its lowest course; its own shadow over it, never a fade into the wall)
+  // (the crown: its foot CROWN.foot over the wall's top, on its lowest course, never a fade into the wall)
   if (b?.crown) {
-    const ch = b.crown[0].height / TS, cTop = s.top + CROWN.foot - ch;
-    if (cTop < v.camY + v.vh && cTop + ch + s.r * TILT_SIN > v.camY) {
-      stampRound(ctx, s, v, b.crown[0], (cTop - v.camY) * k, ch * k, 0, b.crown[0].height, false, CROWN.limb);
-      stampRound(ctx, s, v, b.crown[1], (cTop - v.camY) * k, ch * k, 0, b.crown[1].height, true, CROWN.limb);
-    }
+    const cTop = s.top + CROWN.foot - b.crown.height / TS;
+    if (cTop - lift < v.camY + v.vh && s.top + CROWN.foot > v.camY) drawCrown(ctx, s, v, b, b.crown, Math.round((v.axis - s.r) * k), Math.round((v.axis + s.r) * k) - Math.round((v.axis - s.r) * k));
   }
   if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, false);
   if (s.herLedge) drawHerLedge(ctx, s, v, s.herLedge);

@@ -11,8 +11,10 @@
  * And the wall over it (spireArt.ts drawWall, ENG-SPIREFOOT job 3): one tile of it laid round, copied down the view: every copy on whole px,
  * exactly the tile's height from the next, its rows one to one, from the view's top (or the rock's) to its foot with no px missed or laid
  * twice; a hop or a climb on one spot lays nothing round again, a step round does.
+ * And its crown (drawCrown, job 4): behind the crown's ragged foot stands the wall's own stone, so no sky shows through at the join
+ * (tools/join.mjs looks for it on the real paintings, a full turn).
  * Plants (reference/qa-reports/ENG-SPIREFOOT/logs): the old cut (the rock stopped at the spec's foot); the bank left out; a copy off by
- * 1 px.
+ * 1 px; no stone behind the crown's foot.
  */
 import './headlessDom.ts';
 import test from 'node:test';
@@ -24,11 +26,14 @@ interface Call { what: 'draw' | 'fill'; img?: unknown; /** the picture's own row
 const CLEAR = 170;
 class Cv {
   width = 0; height = 0;
-  /** how many pictures were laid on it */
+  /** how many pictures were laid on it, and each since it was last cleared: the picture, and the rows it fills (at its left side) */
   laid = 0;
+  log: Array<{ img: unknown; y0: number; y1: number }> = [];
+  private ty = 0;
   getContext() {
     const cv = this;
-    return { drawImage() { cv.laid++; }, setTransform() {}, set globalAlpha(_v: number) {}, fillRect() {}, save() {}, restore() {}, scale() {}, createLinearGradient: () => ({ addColorStop() {} }), set fillStyle(_v: unknown) {},
+    return { drawImage(img: unknown, ...a: number[]) { cv.laid++; const d = a.length === 8 ? a.slice(4) : a; cv.log.push({ img, y0: cv.ty + d[1], y1: cv.ty + d[1] + d[3] }); },
+      clearRect() { cv.log = []; }, setTransform(...m: number[]) { cv.ty = m[5]; }, set globalAlpha(_v: number) {}, fillRect() {}, save() {}, restore() {}, scale() {}, createLinearGradient: () => ({ addColorStop() {} }), set fillStyle(_v: unknown) {},
       set globalCompositeOperation(_v: string) {}, set imageSmoothingQuality(_v: string) {},
       getImageData(_x: number, y0: number, w: number, h: number) {
         const d = new Uint8ClampedArray(w * h * 4).fill(240);
@@ -60,7 +65,7 @@ function sheet() {
     save() {}, restore() {}, beginPath() {}, clip() {}, rect: (x: number, y: number, w: number, h: number) => { clip.push([x, y, w, h]); },
     setTransform: (...a: number[]) => { m = a; }, globalAlpha: 1, imageSmoothingQuality: 'low', fillStyle: '',
     fillRect: (x: number, y: number, w: number, h: number) => { calls.push({ what: 'fill', ...box(x, y, w, h) }); },
-    drawImage: (img: unknown, ...a: number[]) => { const d = a.length === 8 ? a.slice(4) : a; calls.push({ what: 'draw', img, sy: a[1], sh: a[3], ...box(d[0], d[1], d[2], d[3]) }); },
+    drawImage: (img: unknown, ...a: number[]) => { const d = a.length === 8 ? a.slice(4) : a.length === 2 ? [...a, (img as Cv).width, (img as Cv).height] : a; calls.push({ what: 'draw', img, sy: a[1], sh: a[3], ...box(d[0], d[1], d[2], d[3]) }); },
   } as unknown as CanvasRenderingContext2D };
 }
 const isBank = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.height === FOOT_MIST.h * FOOT_MIST.px;
@@ -72,7 +77,7 @@ const isRock = (c: Call) => isCopy(c) || isSlice(c);
 
 const s = spire49(), K = 2, C = 2 * Math.PI * s.r;
 const SHAPES = [[440, 952], [1169, 540]] as const;
-const { drawSpire, clipOutsideRock, copyTop, WALL_H } = await import('./spire/spireArt.ts');
+const { drawSpire, clipOutsideRock, copyTop, CROWN, WALL_H } = await import('./spire/spireArt.ts');
 const { solidY, solidRow, FOOT_MIST } = await import('./spire/spireFoot.ts');
 const draw = (centre: number, camY: number, vw: number, vh: number, t = 0) => {
   const sh = sheet();
@@ -173,5 +178,22 @@ test('a hop or a climb on one spot lays nothing round again; a step round does; 
     const top = copyTop(s.ringY, 900 + y, 952, 1.7727, 638, 0), line = s.ringY + Math.round((900 + y + 476 - s.ringY) / WALL_H) * WALL_H, at = (line - 900 - y) * 1.7727;
     const off = (((top - at) % 638) + 638) % 638;
     assert.ok(top <= 0 && top > -638 && Math.min(off, 638 - off) <= 0.5 + 1e-6, `the copies are ${off} px off the wall's line`);
+  }
+});
+
+test("behind the crown's ragged foot stands the wall's own stone, laid first, from the wall's top up past where the crown is whole, at every turn; one strip shades both", () => {
+  // (the painted crown is whole down to its row 395 of 427 at 2x: 16 px over its foot, 5 over the wall's top; measured on w4-49/crown-band.webp)
+  const RAGGED = 16;
+  for (const [vw, vh] of SHAPES) for (let n = 0; n < 24; n++) {
+    const camY = s.top - 260, calls = draw(300 + (n / 24) * C, camY, vw, vh), at = calls.filter((c) => c.img instanceof Cv && c.img.height > 1 && !isRock(c) && !isBank(c));
+    assert.equal(at.length, 1, `the crown is one picture on the view (${at.length})`);
+    const cv = at[0].img as Cv, wallTop = (s.top - camY) * K - at[0].y0, stone = cv.log.filter((q) => q.img instanceof Cv && q.img.height === 5 * 720 + 32), crown = cv.log.filter((q) => q.img instanceof Cv && q.img.height === 427);
+    assert.ok(Number.isInteger(at[0].y0) && stone.length > 5 && crown.length > 5, `turn ${n}: ${stone.length} slices of stone, ${crown.length} of the crown`);
+    assert.ok(cv.log.indexOf(stone[stone.length - 1]) < cv.log.indexOf(crown[0]), 'the stone is behind the crown');
+    // (each slice's own top and foot, its side lifted by the look down on the spire; the front's, the lowest)
+    const low = Math.max(...stone.map((q) => q.y0)), foot = Math.max(...stone.map((q) => q.y1));
+    assert.ok(low <= wallTop - (RAGGED - CROWN.foot + 4) * K + 1.5, `turn ${n}: the stone starts ${(wallTop - low) / K} px over the wall's top; the crown is whole from ${RAGGED - CROWN.foot}`);
+    assert.ok(foot >= wallTop, `turn ${n}: the stone stops ${(wallTop - foot) / K} px over the wall's top`);
+    assert.equal(cv.log.length, stone.length + crown.length + 1, 'and one strip of shade over them');
   }
 });
