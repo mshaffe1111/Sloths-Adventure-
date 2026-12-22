@@ -289,6 +289,8 @@ interface Waiting {
   seq: number;
   /** (the phone) a card cut short mid-read, waiting to be read in full: it is finished even if its lesson has since gone stale */
   back?: boolean;
+  /** it answers another speaker's line of the same moment (GuideLine.moment): it follows that one off the screen too */
+  answers?: true;
   /** a first-time lesson a level's line came in over (ENG-DQ): it comes once more, right after, unless its move is done or it is stale */
   again?: boolean;
   /** ENG-CARDLIFE (3): a card a must or a warning cut short (the cutter urgent), coming back to be read in full: dropped once he is LATE.px
@@ -967,7 +969,7 @@ export class GuideQueue {
     const dt = this.lastTick >= 0 ? Math.max(0, now - this.lastTick) : 0;
     this.lastTick = now;
     this.waiting.forEach((w) => { if (w.line.place) w.place = this.lookPlace(w.line.place, w.place, env); });
-    const mates = new Set(this.cur?.line.moment ? [this.cur.line.moment.id] : []);
+    const mates = new Map(this.cur?.line.moment ? [[this.cur.line.moment.id, this.cur.line.who]] : []);
     this.waiting = this.waiting.filter((w) => {
       if (w.place?.gone) return false;
       // (a word about a fall, cut short: its moment has gone, it never comes back)
@@ -975,9 +977,13 @@ export class GuideQueue {
       // (a line on a moment, GuideLine.moment: its clock stands still behind the other lines of the same moment, and where nothing may start)
       if (w.line.moment && inWindow(w)) {
         const m = w.line.moment;
+        // (an ANSWER, another speaker's line behind one of the same moment, follows that one wherever he is by then, within the same time (the lead,
+        //  12-22). 5-4's end: he climbs on to the door from the bow, and Pokey's "It knows where we're going." was dropped while Dot's "It bowed.
+        //  Why did it bow?" was still up)
+        if (mates.has(m.id) && mates.get(m.id) !== w.line.who) w.answers = true;
         if (mates.has(m.id) || env.hold || env.hush?.(w.line)) w.paused = (w.paused ?? 0) + dt;
-        if (now - w.t0! - (w.paused ?? 0) > LATE.momentMs || env.offView?.(m)) return false;
-        mates.add(m.id);
+        if (now - w.t0! - (w.paused ?? 0) > LATE.momentMs || (!w.answers && env.offView?.(m))) return false;
+        mates.set(m.id, w.line.who);
       } else
       // (ENG-QUEUE ruling 2: a laid line or an aside past its moment, LATE.ms or LATE.px, is dropped unsaid. Its clock stands still while
       //  nothing may start (the stage-start goal card) or a moment the camera shows hushes it: it is said a breath after that moment)
