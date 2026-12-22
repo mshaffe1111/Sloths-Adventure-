@@ -45,8 +45,8 @@ closing run was blocked by this session's auto mode and I did not go round it.
 | lock against 8b4c8a2d0, 16 layouts, both settings | bea1a3c2a | builds 3264, 102/102 unchanged, moved 0 |
 | my five toys, every bot, both settings, seeds 1-12 | bea1a3c2a | runs 540 bad 0 |
 | drawcheck, my five toys | bea1a3c2a | PASS; worst 5.48 screens of images upright (5-80), 5.10 sideways; limit 7.5 |
-| `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | dd72fd28d | pass 63, fail 0; 0 errors; PASS |
-| lock, seeds, drawcheck, all touched test files, contrast with the mist | dd72fd28d | **NOT RUN** (lock, seeds and drawcheck are the join's bar) |
+| `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | 310cc98dc | pass 66, fail 0; 0 errors; PASS |
+| lock, seeds, drawcheck, all touched test files, contrast with the mist | 310cc98dc | **NOT RUN** (lock, seeds and drawcheck are the join's bar) |
 
 **The two reds are OPEN FAULTS, not mine and not inherited:** each is red on my base 8b4c8a2d0 and green on live main db5991b36, run alone.
 `src/audio/sfxGame.test.ts` 3 ("the puzzle event 'roll' has no sound of its own", ENG-W5B's trolley) and `src/game/zones.test.ts` 7 ("4-7: its
@@ -57,7 +57,7 @@ sideways, with a full-screen emulated 'screen' blend; now 6.49 and 6.14, with no
 **The live ten:** they take none of this (no row). At bfb95700c every canvas call of the live gold, dusk and twilight light matched the base's;
 since then `drawW5Light` is the base's own code again. Not compared as pictures.
 
-## The gap mist (the lead's last job, code head dd72fd28d)
+## The gap mist (the lead's last job, code head 310cc98dc)
 **What it is.** Over a gap whose fall costs a heart, everything painted behind the play sinks into soft mist in the mood's own colour, so the
 bright mossy bank no longer reads as a floor. Real ledges, boughs, chairs, pads and petals are drawn after it and stay crisp. Over ground
 nothing changes. `src/game/w5GapMist.ts`, one call in `engine.ts`, the colours in `MOOD_LOOK` (`w5LightLook.ts`), 6 tests in `gapMist.test.ts`.
@@ -67,7 +67,12 @@ nothing changes. `src/game/w5GapMist.ts`, one call in `engine.ts`, the colours i
 **Two departures from the lead's numbers, both from stills:** it starts AT the lip and is near full by 50 px (asked: 20 and 70), because on 5-3
 at x 12020 the moss sits level with the lip; and it is measured from the lip on HIS side, moving to the far lip as he crosses, because under
 the lower lip alone the bank at 5-1's 09-lip stayed.
-**Draw cost, 5-1, 16 spots, the same commit with and without it** (`pics-mist/cost/`), in screens of pictures drawn a frame:
+**It falls off with depth (the lead's look change, 310cc98dc):** as bright at the lip as before (moon and lamps a step darker: the moon read as
+a pool), then in slow leaning billows down into the mood's own dark, all of it by 250 px. Its top begins up to 24 px lower in leaning wisps.
+A gap with water in it ends in the same tone (`stageArt.ts setWaterSinks`), so gold ends in warm brown with or without a pond. It drifts 6 px
+a second, still under reduced motion; **over a gap whose two lips differ by more than 8 px it does not drift**, so its billows run on into the
+soft end with no seam.
+**Draw cost (the same at dd72fd28d and 310cc98dc), 5-1, 16 spots, the same commit with and without it** (`pics-mist/cost/`), in screens of pictures drawn a frame:
 
 | | worst spot without | worst spot with | most it adds at one spot | most extra draw calls |
 |---|---|---|---|---|
@@ -76,7 +81,7 @@ the lower lip alone the bank at 5-1's 09-lip stayed.
 
 Its picture is baked once a mood, so it makes no gradient per frame.
 **Before and after:** `pics-mist/k51-*` (09-bank, 09-lip), `k53-*` (cookie run), `k57-*` (camp: no change, by design), `kmoods-*` (lamps, hall,
-moon, candles toys; the candles BEFORE is on the older backdrop).
+moon, candles toys). The `k57` sheets are dd72fd28d's; the rest are 310cc98dc's.
 **Still rough:** 5-3 x 12020 sideways shows a little moss above the lip line; 09-lip sideways shows the painted bank in the last 60 px or so by
 the far pier. 5-3 and 5-7 had no light row at the commits I shot, so they still show the smeared bars and the trunks that stop upright.
 
