@@ -1,0 +1,86 @@
+# 4-7-kid-easy-sideways on f7452080cdba597e31c1c07e2f42746d87eb8166 (vite dev in /tmp/claude-0/s/286217189609/scratchpad/wt/pg; ENG-47FIX pagebot47.mjs; fresh save; lessons on; PB_TAIL)
+2:56:00 PM
+  SHOT 1-top {"x":200,"y":1000,"g":0.5,"bub":""}
+  SHOT 2-rest-moss-line {"x":2242,"y":1120,"g":6.9,"bub":"DotOn wet moss you slide. You can still jump!Tap here when y"}
+  SHOT 4-lipB-leaf-over-catch {"x":8772,"y":2367,"g":23.6,"bub":""}
+  SHOT 4b-leaf-gap {"x":10767,"y":2689,"g":29,"bub":""}
+  SHOT 6-rest-pool-panel {"x":17090,"y":4000,"g":48.3,"bub":""}
+  SHOT 6b-leaf-fork {"x":18612,"y":4319,"g":52.4,"bub":""}
+  SHOT 7-rock-shadow {"x":21079,"y":5195,"g":59.9,"bub":"DotA shadow means a rock. Jump it!"}
+  SHOT 7-rocks-rest {"x":22180,"y":5490,"g":62.8,"bub":"DotA shadow means a rock. Jump it!"}
+  SHOT 7-spray-lift {"x":26835,"y":6118,"g":76.1,"bub":"Dot+1Warm air off the falls! Open your leaf and ride it up."}
+  SHOT 7b-climb {"x":31576,"y":6975,"g":88.2,"bub":""}
+  SHOT 7c-leaf-chain {"x":33628,"y":6090,"g":99.2,"bub":""}
+  SHOT 8-long-one-fall {"x":37925,"y":4054,"g":122.6,"bub":""}
+  SHOT 8-fork3 {"x":38783,"y":4229,"g":124.4,"bub":""}
+  SHOT 8-pipe {"x":40097,"y":5027,"g":128.2,"bub":""}
+  SHOT 8b-three-rocks {"x":44182,"y":5889,"g":139.1,"bub":""}
+  SHOT 9-lipF-catch {"x":48316,"y":5291,"g":157.3,"bub":""}
+  SHOT 9-lipF-climb {"x":48726,"y":5349,"g":158.5,"bub":""}
+  SHOT 9-shrine-edge {"x":49143,"y":4680,"g":163,"bub":"DotReach the shrine to finish the stage."}
+  TAIL {"g":164.27,"bub":"","reachG":163.77}
+  TAIL {"g":164.4,"bub":"","reachG":163.77}
+  TAIL {"g":164.5,"bub":"","reachG":163.77}
+  TAIL {"g":164.63,"bub":"","reachG":163.77}
+  TAIL {"g":164.77,"bub":"","reachG":163.77}
+  TAIL {"g":164.87,"bub":"","reachG":163.77}
+  TAIL {"g":165,"bub":"","reachG":163.77}
+  TAIL {"g":165.13,"bub":"","reachG":163.77}
+  TAIL {"g":165.27,"bub":"","reachG":163.77}
+  TAIL {"g":165.4,"bub":"","reachG":163.77}
+  TAIL {"g":165.5,"bub":"","reachG":163.77}
+  TAIL {"g":165.6,"bub":"","reachG":163.77}
+  TAIL {"g":165.7,"bub":"","reachG":163.77}
+  TAIL {"g":165.8,"bub":"","reachG":163.77}
+  TAIL {"g":165.9,"bub":"","reachG":163.77}
+  TAIL {"g":166.03,"bub":"","reachG":163.77}
+  TAIL {"g":166.13,"bub":"","reachG":163.77}
+  TAIL {"g":166.23,"bub":"","reachG":163.77}
+  TAIL {"g":166.37,"bub":"","reachG":163.77}
+  TAIL {"g":166.47,"bub":"","reachG":163.77}
+  TAIL {"g":166.57,"bub":"","reachG":163.77}
+  TAIL {"g":166.67,"bub":"","reachG":163.77}
+  TAIL {"g":166.77,"bub":"","reachG":163.77}
+  TAIL {"g":166.9,"bub":"","reachG":163.77}
+  TAIL {"g":167,"bub":"","reachG":163.77}
+  TAIL {"g":167.1,"bub":"","reachG":163.77}
+  TAIL {"g":167.2,"bub":"","reachG":163.77}
+  TAIL {"g":167.3,"bub":"","reachG":163.77}
+  TAIL {"g":167.43,"bub":"","reachG":163.77}
+  TAIL {"g":167.53,"bub":"","reachG":163.77}
+  TAIL {"g":167.63,"bub":"","reachG":163.77}
+  TAIL {"g":167.73,"bub":"","reachG":163.77}
+  TAIL {"g":167.83,"bub":"","reachG":163.77}
+  TAIL {"g":167.97,"bub":"","reachG":163.77}
+  TAIL {"g":168.07,"bub":"","reachG":163.77}
+  TAIL {"g":168.17,"bub":"","reachG":163.77}
+  TAIL {"g":168.27,"bub":"","reachG":163.77}
+  TAIL {"g":168.37,"bub":"","reachG":163.77}
+  TAIL {"g":168.5,"bub":"","reachG":163.77}
+  TAIL {"g":168.6,"bub":"","reachG":163.77}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+VICTORY {"timeSec":164,"stars":3,"score":12250,"g":168.33,"cheerAt":163.76666666665994,"exitHeld":2.63,"reachG":163.77,"cardText":"STAGE CLEARED! Stage 4-7 · Off the Edge Easy NEW MEDALS Flawless! TIME 2:44 SCORE 12,250 BEST New! PETALS 57/57 FOES 0 HITS 0 Meeca's trail: A Green Belly Moss stains all down your front. The mountain"}
+{"stage":"4-7","bot":"kid","setting":"easy","orient":"sideways","wall":189,"end":"shrine","g":164.2,"x":49411,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Easy NEW MEDALS Flawless! TIME 2:44 SCORE 12,250 BEST New! PETALS 57/57 FOES 0 HITS 0 Meeca's trail: A Green Belly Moss ","missedShots":["5-fork-roads-line"]}
+  SAID 2.8s x752: DotFlick up to hop up or over.Skip tips
+  SAID 6.4s x2091: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 25s x9295: DotFlick up into the trunk to grab it.
+  SAID 33.3s x12192: DotA flag! Fall, and you start again here.
+  SAID 35.6s x13053: DotJump at the edge for the high road!
+  SAID 57.3s x20091: DotA shadow means a rock. Jump it!
+  SAID 70.2s x24814: Dot turns her bare patch away so it won't show. It shows.
+  SAID 72.8s x25524: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 73.9s x25844: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID 89.4s x31576: Dot turns her bare patch away so it won't show. It shows.
+  SAID 160.8s x48726: DotReach the shrine to finish the stage.
+EXIT 0
+2:59:17 PM
+== trace.py lines bar
+ok         2080 -> x2091   lag    11 @   6.4s  teach  On wet moss you slide. You can still jum
+ok        13000 -> x13053  lag    53 @  35.6s  teach  Jump at the edge for the high road!
+ok        20000 -> x20091  lag    91 @  57.3s  teach  A shadow means a rock. Jump it!
+ok        25500 -> x25524  lag    24 @  72.8s  teach  Warm air off the falls! Open your leaf a
+ok        24795 -> x24814  lag    19 @  70.2s  Petal  Dot turns her bare patch away so it won'  again x31576
+BAR PASS

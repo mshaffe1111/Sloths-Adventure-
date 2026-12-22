@@ -25,7 +25,7 @@ to the last floor (a third catch-and-vine, ~+7 s, ~+300 px); (b) a third fork wh
 (~+4 s, width from its last dip pair, -900 px); (c) the first rocks' flat widened to a flagged rest (~+3 s, +400 px). Net width ~-200.
 
 Lane DIRECT-47, branch t-direct-47 from 6fce0a655, fast-forwarded to 99e3ca85d (the lead's (g)). Times Eastern, from `date`.
-Started 2:33 PM; plan 2:37 PM; GO 2:41 PM; release FREEZE 2 merged 3:57 PM (af9f5d0d5); t-eng-mossend merged 4:07 PM (bca8adf8a); the
+Started 12-19 2:33 PM; plan 12-19 2:37 PM; GO 12-19 2:41 PM; release FREEZE 2 merged 12-19 3:57 PM (af9f5d0d5); t-eng-mossend merged 12-19 4:07 PM (bca8adf8a); the
 lead's split plan and ruling A laid 4:45 PM (90d2510df); ENG-MOSSBODY 1-3 merged 5:16 PM (a86b45133); the vines back to 1,800 5:47 PM
 (372e8acb3); ENG-MOSSBODY job 4 merged 5:56 PM (58369f72f); the flags fitted to it 6:00 PM (30e6c7027); this report 6:02 PM:
 **3 h 21 m from GO, over the 2 h budget, under the 4 h hard stop (6:41 PM)**. Cost: get_session showed
@@ -108,7 +108,7 @@ the sideways run (the bot was rescued twice: the time looks counted from a rescu
 1,800 vines (the bots' stall).
 
 ## Found, not mine (each to the lead with its log)
-1. A ground end met on a slope froze him (2:44 PM) -> fixed by t-eng-mossend (merged).
+1. A ground end met on a slope froze him (12-19 2:44 PM) -> fixed by t-eng-mossend (merged).
 2. flowerReach.ts and realReach.ts had no moss -> fixed by t-eng-mossend (merged; reach47 and flowerReach green).
 3. A run's body is drawn as rock but not solid: walking left off a catch under a lip he falls through it (castBots, expert s6 x 43073
    y 9239 -> out of the world) -> ENG-MOSSBODY job 1.

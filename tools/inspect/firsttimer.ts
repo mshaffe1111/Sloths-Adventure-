@@ -125,10 +125,14 @@ import { HAND_REACH, ROPE_RISE, ropeSpeed } from '../../src/game/rope.ts';
 import { winchPhase, type Winch } from '../../src/game/pieces/winchPiece.ts';
 import { LINE_HOP } from '../../src/game/lineReach.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
+import { rudeBotStep, treeOf } from './rudeBot.ts'; // ENG-W5G
+import { floorAt, treeRoutePts } from './treePlan.ts'; // ENG-W5G
 import { netBotStep } from './netBot.ts';
 import { padBotStep } from './padBot.ts'; // (ENG-W5E)
+import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
+import { chairParts, CHAIRS, ladderDir, type ChairStretch, type StretchState } from '../../src/game/w5Chairs.ts'; // ENG-W5C
 import { DIVE, bodyMeets, diveBody, underLip, type DivePhase, type DiveRow } from '../../src/game/dive.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
@@ -394,8 +398,22 @@ export const TROLLEY_SKILL = { wait: true };
  * its middle as he comes down, and once it has thrown him steers on for the far bank, holding the leaf open if he would fall short.
  */
 export const BLOOM_SKILL = { cross: true };
+/**
+ * CHAIR_SKILL (ENG-W5C; World 5's polite chairs, w5Chairs.ts, run by w5ChairsPlay.ts; w5ChairsBots.test.ts plants each off -> RED), any
+ * stage's by its data: `look` standing still with a chair of his stretch creeping up behind him, he taps his thumb toward it, as Dot says
+ * ("Look at it and it stops"); so a find stump on a chair's stretch fills too. `ladder` at a ledge too high to jump that a stretch of chairs
+ * ends under: he walks up to it and stands with his back to the chair till it is there, hops onto its wooden back, and double jumps up.
+ */
+export const CHAIR_SKILL = { look: true, ladder: true };
 /** how far before the lip (px, his middle) he leaves it, and how near the cap's middle he steers (px) */
 const BLOOM_HOP = { lip: 14, aim: 8 } as const;
+/**
+ * DROP_SKILL (ENG-W5D; LET IT BREAK: a cookie over a big jelly under a cliff no jump climbs, w5Feast.ts CookieDrop, laid by lay.ts
+ * Beat.cookieDrops; feastRow.test.ts plants it off -> RED), any stage's by its data: on the ledge before one he walks onto the cookie, stops
+ * over its middle and takes his thumb off till it breaks under him; thrown, he steers for the cliff. The cookie already broken (its jelly
+ * heaving), he walks off the ledge onto the jelly.
+ */
+export const DROP_SKILL = { letBreak: true };
 /** how far short of a trolley's side a waiting bot stands (px): past its reach and its seat, with a step to spare */
 const TROLLEY_WAIT = 200;
 /**
@@ -2518,6 +2536,8 @@ export class FirstTimerRun {
   private visited = new Set<number>();
   private puzzleWait: { until: number; room: number } | null = null;
   private stillSpot: { until: number } | null = null;
+  /** ENG-W5G: a rude piece's skill has him until then (rudeBot.ts) */
+  private rudeUntil = -1;
   /** off the way and under it, the way to his wood's way up he last chose standing (offWayUp), kept through a hop */
   private upHold: { x: number; y: number; t: number } | null = null;
   /** the last bud he filled, when, and the height its lift sets him at (a ride: downEnd's off-the-way end reads only that wood) */
@@ -2718,6 +2738,9 @@ export class FirstTimerRun {
     let pts = opts.route;
     const st = this.sim.stage as Stage;
     this.direct = Math.hypot((st.exitTotemX || this.sim.p.x) - this.sim.p.x, (st.exitTotemY ?? this.sim.p.y) - this.sim.p.y);
+    // (a tree whose storeys fold back: the way on by its own nets, vines and floors, treePlan.ts, ENG-W5G)
+    const tree = pts ? null : treeOf(this);
+    if (tree) pts = treeRoutePts((this.treeRead = tree), this.sim.platforms, this.sim.p) ?? undefined;
     if (!pts) {
       let route = findRoute(st, [], { spurs: PAD_SKILL.outBack });
       // (the engine's own copy of a stage with puzzle rooms or Dot's pulley is changed as it loads, and the check cannot follow it: the
@@ -8525,7 +8548,7 @@ export class FirstTimerRun {
     if (!tv?.length || !p.grounded || p.climbing) return null;
     const way = Math.sign(((this.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
     for (const { tr, st } of tv) {
-      if (st.phase === 'home' || Math.abs(p.y - tr.y) > 3) continue;
+      if (st.phase === 'home' || Math.abs(p.y - tr.y) > 3 || (tr as { rail?: unknown }).rail) continue; // (a rail's is ridden, rudeBot.ts: ENG-W5G)
       // (the bark between him and its near side, the way he is going: 96 its body, 19 his half)
       const gap = way > 0 ? st.x - (p.x + 19) : p.x - 19 - (st.x + 96);
       if (gap >= -2 && gap <= TROLLEY_WAIT) return {};
@@ -8577,8 +8600,87 @@ export class FirstTimerRun {
     return { ...toward(land, 10), ...(p.vy > 0 ? { jump: true } : {}) };
   }
 
+  // ── ENG-W5C ── CHAIR_SKILL
+  private chairsNow() {
+    return (this.e.w5 as { chairs?: { view: ReadonlyArray<{ row: ChairStretch; st: Readonly<StretchState> }> } | null } | null | undefined)?.chairs?.view;
+  }
+  /** `ladder`: his jump off a chair's back under way: which stretch's, and when he left it (for the double), or null. One stretch never
+   *  touches another's (two on a stage: DIRECT-52's find) */
+  private ladderAt: { row: ChairStretch; t: number } | null = null;
+  private ladderPad(): Pad | null {
+    if (!CHAIR_SKILL.ladder) return null;
+    const p = this.sim.p, t = this.t;
+    const exit = (this.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x;
+    for (const { row, st } of this.chairsNow() ?? []) {
+      const L = row.ladder;
+      if (!L) continue;
+      const d = ladderDir(row), mine = this.ladderAt?.row === row;
+      // (the ledge is on his way, and he is under it, short of its face, on the stretch itself: the road up to it is his own router's, any
+      //  step on it too)
+      if ((p.x - (d > 0 ? row.x0 : row.x1)) * d < 0 || (L.x - p.x) * d < -4 || (exit - L.x) * d < 0 || p.y < L.y + 4 || p.y > row.y + 6 || p.climbing) { if (mine) this.ladderAt = null; continue; }
+      const go = (way: number): Pad => (way > 0 ? { right: true } : { left: true });
+      const i = st.chairs.findIndex((c) => c.latched);
+      if (i < 0) {
+        // (no chair there yet: up to the ledge's face, and there he stands with his back to the road)
+        if (!p.grounded) return null;
+        if (Math.abs(p.y - row.y) > 4) return go(d);
+        return (L.x - p.x) * d > CHAIRS.half + 14 ? go(d) : {};
+      }
+      const { back } = chairParts(row, st.chairs[i]), mid = (back.x0 + back.x1) / 2;
+      if (p.grounded && Math.abs(p.y - back.y) < 3) {
+        // (on the wood: up for the ledge)
+        this.ladderAt = { row, t };
+        return { ...go(d), jump: true, press: true };
+      }
+      if (mine) {
+        const u = t - this.ladderAt!.t;
+        if (!p.grounded) return { ...go(d), jump: u < 0.26 || u > 0.31, press: u > 0.31 && u < 0.31 + DT * 1.5 };
+        this.ladderAt = null;
+      }
+      // (onto the wood: near enough, a full hop steered onto its middle, from whichever side of it he is)
+      const dx = mid - p.x;
+      if (!p.grounded) return { ...(Math.abs(dx) > 8 ? go(dx) : {}), ...(p.vy < 0 ? { jump: true } : {}) };
+      return Math.abs(dx) < 110 ? { ...go(dx), jump: true, press: true } : go(dx);
+    }
+    return null;
+  }
+  /** `look`: his thumb is off, he stands, and the nearest chair of his stretch is out behind his back: a tap toward it */
+  private chairLook(out: Pad): void {
+    const p = this.sim.p;
+    if (!CHAIR_SKILL.look || !p.grounded || out.left || out.right || out.jump || out.up || out.down || Math.abs(p.vx) > 20) return;
+    for (const { row, st } of this.chairsNow() ?? []) {
+      if (Math.abs(p.y - row.y) > 4 || p.x < row.x0 || p.x > row.x1) continue;
+      const near = st.chairs.filter((c) => !c.latched && Math.abs(c.x - p.x) < CHAIRS.follow).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+      if (!near || (near.x - p.x) * p.facing > 0) continue;
+      if (near.x < p.x) out.left = true;
+      else out.right = true;
+    }
+  }
+
   /** (ENG-W5E) the web skill has him this frame: on the leaves he is on his way, however far under them the route's own floor runs */
   private webOn = false;
+  /** DROP_SKILL.letBreak (ENG-W5D): onto the cookie, still till it breaks, then for the cliff */
+  private dropPad(): Pad | null {
+    if (!DROP_SKILL.letBreak) return null;
+    const drops = (this.e.w5 as { feast?: { row: { drops: ReadonlyArray<{ x0: number; x1: number; y: number; cliff: number; dir: 1 | -1; cookie: number }>; cookies: ReadonlyArray<{ x: number; id: number }> } } } | null | undefined)?.feast?.row.drops;
+    if (!drops?.length) return null;
+    const p = this.sim.p;
+    if (p.climbing || p.hanging || p.isVineSwinging) return null;
+    for (const d of drops) {
+      const u = (p.x - d.x0) * d.dir, w = (d.x1 - d.x0) * d.dir;
+      if (p.y <= d.cliff + 2 && p.grounded) continue;
+      const on = d.dir > 0 ? { right: true } : { left: true }, back = d.dir > 0 ? { left: true } : { right: true };
+      // (over the pair, in the air or on the jelly: down onto it, then on for the cliff)
+      if (!p.grounded) { if (u < -20 || u > w + 120 || p.y > d.y + 200) continue; return p.y > d.cliff - 400 ? on : null; }
+      if (Math.abs(p.y - d.y) > 4 || u < -260 || u > w) continue;
+      const q = this.sim.platforms.find((k) => k.id === d.cookie);
+      if (!q || q.broken) return on;
+      const mid = (q.x + q.width / 2 - p.x) * d.dir;
+      return mid > 12 ? on : mid < -12 ? back : {};
+    }
+    return null;
+  }
+
   private pad(): Pad {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
@@ -8586,8 +8688,13 @@ export class FirstTimerRun {
     if (bloom) return this.thumbOn(bloom);
     const wait = this.trolleyPad();
     if (wait) return this.thumbOn(wait);
+    const up = this.ladderPad(); if (up) { this.webOn = false; return this.thumbOn(up); } // ENG-W5C
     const web = padBotStep(this); this.webOn = !!web; if (web) { if (web.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(web.pad); } // the web skills (padBot.ts, ENG-W5E)
-    const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
+    const drop = this.dropPad(); // (ENG-W5D)
+    if (drop) return this.thumbOn(drop);
+    const dare = dareBotStep(this); if (dare) { if (dare.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(dare.pad); } // [ENG-W5F] 5-5's posts and steam (dareBot.ts)
+    const rude = rudeBotStep(this); if (rude) { this.rudeUntil = this.t + 1; this.stillSpot = { until: this.t + DT }; return this.thumbOn(rude); } // World 5's rude pieces (rudeBot.ts, ENG-W5G)
+    const net = treeOf(this) ? null : netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return this.thumbOn({});
     const hum = HUM_SKILL.keepBeat ? this.humHold() : null;
@@ -8608,6 +8715,7 @@ export class FirstTimerRun {
     this.liftHold(out);
     this.wakeSteer(out);
     this.softSteer(out);
+    this.chairLook(out); // ENG-W5C
     this.wasOnTrunk = !!this.sim.p.climbing;
     // (the leaf as a thumb opens it, "Flick up, keep your thumb on the glass": Jump held only begins with a flick (realPlay.ts jumpHold, the
     //  touch layer's rule on both drivers), so a leaf hold his thumb is not already keeping from a press starts with his press: off a lip
@@ -8926,7 +9034,7 @@ export class FirstTimerRun {
     const p = this.sim.p;
     const w4 = (this.sim as unknown as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null }).w4;
     // (and 4-6's wake while it blows: pieces/divePiece.ts lifts)
-    return !!w4?.inUpdraft?.(p.x, p.y - 32) || !!this.diveSight()?.lifts(p.x, p.y - 32);
+    return !!w4?.inUpdraft?.(p.x, p.y - 32) || !!this.diveSight()?.lifts(p.x, p.y - 32) || inSteamLift(this.sim); // [ENG-W5F: inSteamLift]
   }
 
   // ── THE DIVE PASS (ENG-46A; 4-6 Mid-Dive: pieces/divePiece.ts, dive.ts; DIVE_SKILL) ──
@@ -9415,6 +9523,36 @@ export class FirstTimerRun {
   /** stuck too long: on to the next place to stand along the route, a little further on. `why`: what ended in it, the note it pushed
    *  (a loop's: a pit, a fall back, a set-down) or words (the same death three times); none: the no-progress clock's open note
    *  (ENG-43A-BOTS: each rescue says why, so its note is never taken for one beside it) */
+  /** ENG-W5G: the furthest place he had got to when he last fell on a tree, and how many times he has fallen from it */
+  private treeTop: { x: number; y: number; n: number } | null = null;
+  /** the plan his road was read off (another once a bough has broken) */
+  private treeRead: ReturnType<typeof treeOf> = null;
+  private treeFell(tree: NonNullable<ReturnType<typeof treeOf>>) {
+    const g = this.prog, p = this.sim.p, f = floorAt(this.sim.platforms, p);
+    if (!f || !g.pts.length) return;
+    const same = this.treeRead === tree;
+    this.treeRead = tree;
+    if (same) for (let i = Math.max(0, g.cur - 25); i <= Math.min(g.pts.length - 1, g.cur + 40); i++) if (Math.abs(g.pts[i].y - f.y) < 4 && g.pts[i].x > f.x - 30 && g.pts[i].x < f.x + f.width + 30) return;
+    const road = treeRoutePts(tree, this.sim.platforms, p);
+    if (!road) return;
+    const top = g.pts[g.best], fell = p.y - g.pts[g.cur].y > 100;
+    g.pts.splice(0, g.pts.length, ...road);
+    g.cur = g.hi = g.best = g.floor = 0;
+    this.lastRescue = -1;
+    this.figBest = 0;
+    this.aheadRun = null;
+    if (!fell) return;
+    const again = this.treeTop && Math.hypot(top.x - this.treeTop.x, top.y - this.treeTop.y) < 90;
+    this.treeTop = again ? { ...this.treeTop!, n: this.treeTop!.n + 1 } : { x: top.x, y: top.y, n: 1 };
+    if (this.treeTop.n < this.tries3) return;
+    this.treeTop = null;
+    const d = (q: { x: number; y: number }) => Math.hypot(q.x - top.x, q.y - top.y);
+    g.hi = road.reduce((k, q, i) => (d(q) < d(road[k]) ? i : k), 0);
+    const note = { x: Math.round(top.x), y: Math.round(top.y), t: +this.t.toFixed(1), dur: 0, what: `fell back down from here ${this.tries3} times`, step: null, dip: null, puzzle: false, rescued: true };
+    this.stuck.push(note);
+    if (!this.rescue(note)) this.end = 'stranded';
+  }
+
   private rescue(why?: { what: string; rescued: boolean } | string): boolean {
     const pts = this.prog.pts;
     const p = this.sim.p;
@@ -9588,7 +9726,12 @@ export class FirstTimerRun {
     //  way by its height, and each half second up there was counted a fall back; the slow child dawdling to its end was rescued at the
     //  eighth, 4-7's second shelf, child Normal seed 8, ENG-MOSSBODY)
     const leaving = p.grounded && !!this.mossDrop;
-    if ((far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn) {
+    // (nor while a rude piece has him, ENG-W5G: a way on a flower or a drawer has yet to open is no fall back from it)
+    // (on a tree whose storeys fold back a fall sets him on a floor his way does not pass: his way is read again from that floor, and the
+    //  fall counted once, by the place he had got up to; three from one place are a loop, as below. ENG-W5G)
+    const tree = treeOf(this);
+    if (tree && !held && p.grounded && !this.stillAim) this.treeFell(tree);
+    else if (!tree && (far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn && !(t < this.rudeUntil)) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;

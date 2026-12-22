@@ -15,6 +15,17 @@ export const heroFeet = (p: Pick<HeroBox, 'y'>): number => p.y;
 export const heroLeft = (p: Pick<HeroBox, 'x' | 'width'>): number => p.x - p.width / 2;
 export const heroRight = (p: Pick<HeroBox, 'x' | 'width'>): number => p.x + p.width / 2;
 
+/**
+ * Where the breath watch reads him FROM: half his width right of his middle (x + width / 2), DELIBERATELY. His middle is x (heroMid);
+ * this point is 22 px ahead of it going right. breathAim.ts aims each breathing row at a put-back from here (aimBreaths) and notes his
+ * arrival at a row's mark here (noteArrivals); BREATH_AIM's near (100 px) and lead (0.1 s) were set and proven on this read, and it is
+ * the live game's read (main c5c433d56 engine.ts:2157 and :7285). Moved onto his middle (ENG-W4MID) it aimed every row 22 px / maxRun
+ * later and noted his arrival 22 px later: padRide.test.ts's breath toy went 26/27 (ENG-BREATH, the lead's ruling for readers that
+ * decide play, 12-21: they keep the live read until a design says otherwise, and no breathAim number is re-tuned to rescue a moved read).
+ * Do NOT "fix" this to heroMid: heroMidRead.test.ts pins it and lists the two engine readers by name.
+ */
+export const breathFrom = (p: Pick<HeroBox, 'x' | 'width'>): number => p.x + p.width / 2;
+
 /** the same points from the page's view of him (dotGuideView.ts GuideView and AheadProbe: `px` his middle, `pw` his width; the engine
  *  fills them from his x and width, engine.ts guideView) */
 export interface ViewBox { readonly px: number; readonly pw: number }

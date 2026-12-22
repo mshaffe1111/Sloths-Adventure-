@@ -1,0 +1,28 @@
+  missed 1: 40750,4966
+  missed 1: 40750,4966
+  missed 0: 
+  missed 0: 
+  missed 1: 40750,4966
+  missed 1: 40750,4966
+  missed 0: 
+  missed 0: 
+  missed 1: 40750,4966
+  missed 1: 40750,4966
+  missed 0: 
+  missed 0: 
+  missed 1: 40750,4966
+  missed 1: 40750,4966
+  missed 0: 
+  missed 1: 45650,4826
+  missed 1: 40750,4966
+  missed 1: 40750,4966
+castBots 4-7, seeds 1-2; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 2/2; under the floor 0; time median 144.4 s (min 144); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 2/2; under the floor 0; time median 162.3 s (min 162.2); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 2/2; under the floor 0; time median 144.2 s (min 143.9); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 2/2; under the floor 0; time median 162.2 s (min 161.7); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 2/2; under the floor 0; time median 256.8 s (min 243); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 2/2; under the floor 0; time median 224.7 s (min 218.5); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 2/2; under the floor 0; time median 170.8 s (min 163.7); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 2/2; under the floor 0; time median 183.7 s (min 174.8); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 2/2; under the floor 0; time median 155.7 s (min 153.9); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0

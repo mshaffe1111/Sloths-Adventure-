@@ -83,17 +83,19 @@ class MossPiece implements StagePiece {
 
   constructor(stage: GeneratedStage) {
     this.paths = (stage.moss ?? []).map(mossPath);
-    this.decor = this.paths.flatMap(mossDecor).sort((a, b) => ORDER[a.pic] - ORDER[b.pic]);
+    // (ENG-W5D: a run with a look of its own is drawn by its own piece: its rock, crust and joints are not laid here)
+    const drawn = this.paths.filter((m) => !m.run.look);
+    this.decor = drawn.flatMap(mossDecor).sort((a, b) => ORDER[a.pic] - ORDER[b.pic]);
     warmMossArt();
     warmGorgeArt();
     this.rocks = stage.slideRocks ?? [];
     this.states = this.rocks.map(newSlideRock);
     this.burst = this.rocks.map(() => NaN);
-    this.joins = mossJoins(this.paths, stage.platforms);
+    this.joins = mossJoins(drawn, stage.platforms);
     // (only a floor that is a bank of ground, its soil running on down out of sight: under a thin ledge the drop is open air all along it,
     //  and rock hung under its near end stood as a box with a straight side, 4-7's lip B)
     const banks = groundBanks(stage.platforms);
-    this.slots = mossFaces(this.paths).flatMap((f) => (f.lip ? mossFills([f], stage.platforms).filter(({ floor }) => banks.includes(floor)).map(({ floor }) => ({ face: f, top: floor.y, near: f.out > 0 ? floor.x : floor.x + floor.width })) : []));
+    this.slots = mossFaces(this.paths).flatMap((f) => (f.lip && !this.paths[f.run].run.look ? mossFills([f], stage.platforms).filter(({ floor }) => banks.includes(floor)).map(({ floor }) => ({ face: f, top: floor.y, near: f.out > 0 ? floor.x : floor.x + floor.width })) : []));
     this.layers = [...(this.slots.length ? ['under' as const] : []), 'back', ...(this.rocks.length || this.joins.length ? ['world' as const] : [])];
     // (4-1's painted rock and its grit: their sheets loading from the stage's start)
     if (this.rocks.length) { w4ArtReady(); w4GritReady(); }
@@ -177,7 +179,7 @@ class MossPiece implements StagePiece {
       return;
     }
     for (const m of this.paths) {
-      if (m.x1 < vx0 || m.x0 > vx1) continue;
+      if (m.x1 < vx0 || m.x0 > vx1 || m.run.look) continue;
       // (the rows in view)
       let j0 = 0, j1 = m.x.length - 1;
       while (j0 < j1 && m.x[j0] < vx0) j0++;

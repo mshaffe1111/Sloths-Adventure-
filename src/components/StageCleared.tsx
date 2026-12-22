@@ -61,7 +61,7 @@ function useUpright(): boolean {
 
 /** the chips the upright card has room for (two rows of three), the ones that say most about the run first; a stage's things bar
  *  (a chip with pictures) over them, never one of the six */
-const UPRIGHT_ORDER = ['Time', 'Score', 'Best', 'Your best', 'Petals', 'Petal goal', 'Hits taken', 'Lives lost', 'Foes'];
+const UPRIGHT_ORDER = ['Time', 'Score', 'Best', 'Your best', 'Orchids', 'Petals', 'Petal goal', 'Hits taken', 'Lives lost', 'Foes'];
 const uprightChips = (chips: ChipSpec[]): ChipSpec[] => [
   ...chips.filter((c) => c.icons?.length),
   ...chips.filter((c) => !c.icons?.length).sort((a, b) => UPRIGHT_ORDER.indexOf(a.label) - UPRIGHT_ORDER.indexOf(b.label)).slice(0, 6),
@@ -182,6 +182,8 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
     const icons = (stats.found.things ?? []).flatMap((q) => (q.id ? [{ src: thingUrl(q.id), alt: q.found ? q.name : `${q.name}, not found`, dim: !q.found }] : []));
     extra.push({ label: stats.found.words, value: `${stats.found.got}/${stats.found.of}`, colour: stats.found.got >= stats.found.of ? '#fde68a' : undefined, wrap: true, ...(icons.length ? { icons } : {}) });
   }
+  // [ENG-W5F] (a level with golden orchid posts: how many he carries home for her; never a meter in play)
+  if (stats?.orchids) extra.push({ label: 'Orchids', value: `${stats.orchids.got}/${stats.orchids.of}`, colour: stats.orchids.got >= stats.orchids.of ? '#fde68a' : undefined });
   if (stats) extra.push({ label: 'Foes', value: String(totalKills(stats)) });
   // hits are the hearts knocked off him; a fall into a pit or the water costs a life with no hit, so lives lost get their own chip
   // ("Hits taken 0" after three falls read as a lie, 2026-10-25), and the green "clean run" colour only shows when neither happened

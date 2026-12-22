@@ -1,0 +1,221 @@
+head ab3404595 tools/inspect/padRide.test.ts alone, start 5:17:39 PM
+TAP version 13
+# Subtest: the keep fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 1 - the keep fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+  ---
+  duration_ms: 58.530128
+  type: 'test'
+  ...
+# Subtest: keep: middle, normal crosses the pads and reaches the shrine
+ok 2 - keep: middle, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 3079.87527
+  type: 'test'
+  ...
+# Subtest: keep: middle, easy crosses the pads and reaches the shrine
+ok 3 - keep: middle, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 3168.033156
+  type: 'test'
+  ...
+# Subtest: keep: child, normal crosses the pads and reaches the shrine
+ok 4 - keep: child, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1761.618838
+  type: 'test'
+  ...
+# Subtest: keep: child, easy crosses the pads and reaches the shrine
+ok 5 - keep: child, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 997.761371
+  type: 'test'
+  ...
+# Subtest: planted: with keepHopping off, the keep pond takes a bot the skill carries across
+ok 6 - planted: with keepHopping off, the keep pond takes a bot the skill carries across
+  ---
+  duration_ms: 26923.488422
+  type: 'test'
+  ...
+# Subtest: the rise fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 7 - the rise fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+  ---
+  duration_ms: 33.732464
+  type: 'test'
+  ...
+# Subtest: rise: middle, normal crosses the pads and reaches the shrine
+ok 8 - rise: middle, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 716.159881
+  type: 'test'
+  ...
+# Subtest: rise: middle, easy crosses the pads and reaches the shrine
+ok 9 - rise: middle, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 569.053691
+  type: 'test'
+  ...
+# Subtest: rise: child, normal crosses the pads and reaches the shrine
+ok 10 - rise: child, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1259.167354
+  type: 'test'
+  ...
+# Subtest: rise: child, easy crosses the pads and reaches the shrine
+ok 11 - rise: child, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 883.108553
+  type: 'test'
+  ...
+# Subtest: the breath fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 12 - the breath fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+  ---
+  duration_ms: 40.651347
+  type: 'test'
+  ...
+# Subtest: breath: middle, normal crosses the pads and reaches the shrine
+ok 13 - breath: middle, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 561.284507
+  type: 'test'
+  ...
+# Subtest: breath: middle, easy crosses the pads and reaches the shrine
+ok 14 - breath: middle, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 637.971918
+  type: 'test'
+  ...
+# Subtest: breath: child, normal crosses the pads and reaches the shrine
+ok 15 - breath: child, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1378.921498
+  type: 'test'
+  ...
+# Subtest: breath: child, easy crosses the pads and reaches the shrine
+ok 16 - breath: child, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 815.934802
+  type: 'test'
+  ...
+# Subtest: planted: with breath off, the breath pond takes a bot the skill carries across
+ok 17 - planted: with breath off, the breath pond takes a bot the skill carries across
+  ---
+  duration_ms: 26798.986786
+  type: 'test'
+  ...
+# Subtest: the spur fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 18 - the spur fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+  ---
+  duration_ms: 24.981733
+  type: 'test'
+  ...
+# Subtest: spur: middle, normal crosses the pads and reaches the shrine
+ok 19 - spur: middle, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 861.807567
+  type: 'test'
+  ...
+# Subtest: spur: middle, easy crosses the pads and reaches the shrine
+ok 20 - spur: middle, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 697.089897
+  type: 'test'
+  ...
+# Subtest: spur: child, normal crosses the pads and reaches the shrine
+ok 21 - spur: child, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1341.879887
+  type: 'test'
+  ...
+# Subtest: spur: child, easy crosses the pads and reaches the shrine
+ok 22 - spur: child, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 840.698593
+  type: 'test'
+  ...
+# Subtest: planted: with outBack off, the spur pond takes a bot the skill carries across
+ok 23 - planted: with outBack off, the spur pond takes a bot the skill carries across
+  ---
+  duration_ms: 25143.194266
+  type: 'test'
+  ...
+# Subtest: planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 15, 19, 20, 39: more lives lost without it on each)
+ok 24 - planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 15, 19, 20, 39: more lives lost without it on each)
+  ---
+  duration_ms: 30505.092835
+  type: 'test'
+  ...
+# Subtest: OUT-AND-BACK's pin: he is followed out to the stone first, and once he has stood there never back out to it from the way back (FIX-22: 2-2 Easy seed 12, a middle bot hopped stone to pad and back for 20 s)
+ok 25 - OUT-AND-BACK's pin: he is followed out to the stone first, and once he has stood there never back out to it from the way back (FIX-22: 2-2 Easy seed 12, a middle bot hopped stone to pad and back for 20 s)
+  ---
+  duration_ms: 0.757578
+  type: 'test'
+  ...
+# Subtest: OUT-AND-BACK's pin and a respawn: set down beside the way back he stays on it; set down behind the spur his place is found there and the stone is his to stand at again
+ok 26 - OUT-AND-BACK's pin and a respawn: set down beside the way back he stays on it; set down behind the spur his place is found there and the stone is his to stand at again
+  ---
+  duration_ms: 2.525526
+  type: 'test'
+  ...
+# Subtest: the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+not ok 27 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+  ---
+  duration_ms: 199.258599
+  type: 'test'
+  location: '/tmp/claude-0/s/286217189609/scratchpad/wt/b-ab3404595/tools/inspect/padRide.test.ts:164:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: the row as he comes to it after each put-back
+    + actual - expected
+    
+    + [
+    +   'wait 0.9 try 1: off 1.01 s in',
+    +   'wait 0.9 try 2: off 1.01 s in',
+    +   'wait 0.9 try 3: off 1.01 s in',
+    +   'wait 0.9 try 4: off 1.01 s in',
+    +   'wait 0.9 try 5: off 1.01 s in',
+    +   'wait 1.9 try 0: warn 0.21 s in',
+    +   'wait 1.9 try 1: warn 0.21 s in',
+    +   'wait 1.9 try 2: warn 0.21 s in',
+    +   'wait 1.9 try 3: warn 0.21 s in',
+    +   'wait 1.9 try 4: warn 0.21 s in',
+    +   'wait 1.9 try 5: warn 0.21 s in'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'wait 0.9 try 1: off 1.01 s in'
+    1: 'wait 0.9 try 2: off 1.01 s in'
+    2: 'wait 0.9 try 3: off 1.01 s in'
+    3: 'wait 0.9 try 4: off 1.01 s in'
+    4: 'wait 0.9 try 5: off 1.01 s in'
+    5: 'wait 1.9 try 0: warn 0.21 s in'
+    6: 'wait 1.9 try 1: warn 0.21 s in'
+    7: 'wait 1.9 try 2: warn 0.21 s in'
+    8: 'wait 1.9 try 3: warn 0.21 s in'
+    9: 'wait 1.9 try 4: warn 0.21 s in'
+    10: 'wait 1.9 try 5: warn 0.21 s in'
+  operator: 'deepStrictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/286217189609/scratchpad/wt/b-ab3404595/tools/inspect/padRide.test.ts:191:14)
+    <anonymous> (/tmp/claude-0/s/286217189609/scratchpad/wt/b-ab3404595/tools/inspect/padToys.ts:91:43)
+    withFixtureConfig (/tmp/claude-0/s/286217189609/scratchpad/wt/b-ab3404595/src/game/realPlay.ts:132:16)
+    <anonymous> (/tmp/claude-0/s/286217189609/scratchpad/wt/b-ab3404595/tools/inspect/padToys.ts:91:14)
+    withTestStage (/tmp/claude-0/s/286217189609/scratchpad/wt/b-ab3404595/src/game/gen2/listed.ts:119:12)
+    padPlay (/tmp/claude-0/s/286217189609/scratchpad/wt/b-ab3404595/tools/inspect/padToys.ts:87:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/286217189609/scratchpad/wt/b-ab3404595/tools/inspect/padRide.test.ts:170:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 26
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134602.200158
+EXIT 1

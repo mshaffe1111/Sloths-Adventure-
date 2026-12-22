@@ -150,7 +150,9 @@ export const W5_MANIFEST: WorldManifest = {
   handBuilt: ['5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '5-8', '5-10'],
   // (the stage that first teaches each piece: every one before 5-7 except the teapots, which 5-7 teaches itself: w5-pot-lesson)
   lessons: {
-    chair: '5-1', still: '5-1', spider: '5-1', double: '5-1',
+    // (5-1 is the direct level "Don't Sit" since 12-22: it teaches the soft ground alone; the rest is first met in 5-2)
+    still: '5-1',
+    chair: '5-2', spider: '5-2', double: '5-2',
     cake: '5-2', thread: '5-2', doze: '5-2', butler: '5-2',
     orchid: '5-3',
     sheet: '5-4', silk: '5-4', seamstress: '5-4',

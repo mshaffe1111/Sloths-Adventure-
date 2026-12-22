@@ -4,7 +4,7 @@
 as the lead ruled; job 3 needed no engine change. Item 5 (artUse) is done. The bar is the table under "Bar".
 **NEXT STEP (exact):** the lead reads the bar, the stills (stills/STRIP-*-d0635dab3*, stills/1-1/) and the base-vs-head goal table.
 
-Times are Eastern, pasted from `date`. Started 2:38 PM. Checkpoints: 1 at 2:49, 2 at 3:06, 3 at 3:54. A premature DONE went at 3:36,
+Times are Eastern, pasted from `date`. Started 12-20 2:38 PM. Checkpoints: 1 at 2:49, 2 at 3:06, 3 at 3:54. A premature DONE went at 3:36,
 before I had read the lead's 2:52 / 3:10 / 3:23 messages: my miss (I had not read my queue). Frame numbers and page timings come from
 a software renderer (headless Chromium in a cloud container), not a phone.
 
@@ -116,4 +116,4 @@ wayside card, so the place limit does not touch it. The lead checks WAITHELP's d
 - "Not behind him" written as `x >= px - 40` assumes a run right; read the stage's travel.
 
 ## Hours and cost
-Started 2:38 PM; done 4:49 PM (2 h 11 m: 11 min past the 2 h budget for the lead's 4:23 condition, inside the 2 h 45 hard stop). get_session shows no cost field (REPORTED: none to quote).
+Started 12-20 2:38 PM; done 12-20 4:49 PM (2 h 11 m: 11 min past the 2 h budget for the lead's 4:23 condition, inside the 2 h 45 hard stop). get_session shows no cost field (REPORTED: none to quote).

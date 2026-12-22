@@ -298,6 +298,8 @@ class SoundEngine {
   playLog() { this.c.fx('log'); }
   /** a drifting log slides out from under its bank (river.ts logKnocks): soft on Normal, louder on Easy (sfxRec.ts KNOCK_DB) */
   playLogKnock(easy: boolean) { this.c.fx('knock', easy ? 1 : 0); }
+  /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
+  playPot(step: number) { this.c.fx('kettle', step); }
   /** a war horn far above (World 4: the General's, no words; pieces/hornPiece.ts) */
   playHorn() { this.c.fx('horn'); }
   /** World 3's thorn vines lashing (they used to whoosh) */
