@@ -267,8 +267,10 @@ With ENG-W5D; the test is not to be loosened.
 1. TAKE, not in J6.1: ENG-STEPFOOT 7c8c8ed312c71acc2b0e4fa4b016d35ef2f39629 (cheaper pillars and slid rocks; not looked at here; before anything is timed); ENG-W5E's cure for 5-3's
    and 5-4's lines (no hash was sent; their branch t-eng-w5e stood at 2d75b02d5ea791449b1fc3a5a3990ff084042937, not looked at here); ENG-W5D b7677a477 (iced cakes, four files named in
    their message; wait for their drawcheck and the lead's look).
-2. CURE, blocking: 5-9's draw breach (sent to ENG-LAIRDRAW, with toy 5-49's); the real-reach search must finish 5-5 to 5-9 on both settings, every pickup (ENG-W5D; asked on J6.1's early
-   head it could not finish 5-5 Normal, 5-6, 5-8 and 5-9, and on 5-7 missed only the find at (1790, 2674), which may be a real fault: DIRECT-57's then).
+   ENG-W5D's reach search for 5-5 to 5-9 (came after the stop): reference/qa-reports/ENG-W5D/patches/reach-5-5-to-5-9-on-fda6e2733.patch at ac27a054a9bcd213e8563d5905230989afab8619
+   (t-eng-w5d), `git am`. REPORTED by them, not run here: green on 5-1 to 5-9, both settings, on fda6e2733; no way shut to a player. Over the cakes take
+   w5FeastLook.ts and w5Draw.test.ts's last test from f1529bcc23e1d38cc98f9ad203e58922347d5630 (5-3's hidden boughs).
+2. CURE, blocking: 5-9's draw breach (sent to ENG-LAIRDRAW, with toy 5-49's). The reach search blocks until the patch above is in and green on the joined head.
 3. JOIN with ENG-W5C's line B: line A's 5-2 to 5-4; the old hand-built 5-5 goes with its tests; finds.ts for World 5 reads snail 3 and note 7, and 5-2 lays no note. Red until then:
    finds 3, findsPlaced 1, w5Order 11 and 12, w5Stage55, w5QA5's two cocoon tests.
 4. PROVE the joined head: lock, toys seeds 1 to 12, all of World 5 in drawcheck both ways, ENG-LAIRDRAW's frame time on 5-7 and 5-8, the page, then REL-50's whole suite.
