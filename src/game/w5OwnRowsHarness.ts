@@ -12,6 +12,7 @@ export const W5_ROWS: Readonly<Record<string, { kind: string; built: string; /**
   cookieDrops: { kind: 'cookie drop', built: 'feast' }, beetles: { kind: 'sleeping beetle', built: 'feast' },
   posts: { kind: 'orchid post', built: 'dare' }, steam: { kind: 'teapot steam', built: 'dare' },
   cloths: { kind: 'long cloth', built: 'rude', n: (r: object) => ('floor' in r ? 1 : 0) }, butlers2: { kind: 'rude butler', built: 'rude' },
+  moons: { kind: 'moonflower', built: 'moons' }, rooms: { kind: 'one-screen room', built: 'rooms' },
   thirsty: { kind: 'thirsty flower', built: 'rude' }, tugs: { kind: 'tug', built: 'rude' },
   basketRows: { kind: 'basket', built: 'dare', n: (r: { baskets: unknown[] }) => r.baskets.length },
 };
@@ -21,7 +22,7 @@ export const W5_OTHER = ['light', 'lights', 'stumps', 'props', 'shy', 'carvings'
 /** the feast's built lists (w5Feast.ts FeastRow) that hold World 5's own things, and the rest of them */
 export const W5_FEAST_OWN = ['cream', 'bridges', 'cookies', 'drops', 'beetles'], W5_FEAST_OTHER = ['cubes', 'sniffs', 'ribbons', 'cloths', 'far', 'icing'];
 export type W5Built = {
-  rude?: import('./w5Rude.ts').RudeRows;
+  rude?: import('./w5Rude.ts').RudeRows; moons?: import('./w5Moon.ts').Moon[]; rooms?: import('./w5Rooms.ts').RoomsRow;
   feast?: import('./w5Feast.ts').FeastRow;
   beds?: Array<{ x: number; y: number }>; trolleys?: Array<{ x0: number; x1: number; y: number; rail?: unknown }>; followers?: Array<{ x0: number; x1: number; y: number }>;
   dining?: Array<{ x0: number; x1: number; y: number; up: number; id?: number }>;
@@ -59,6 +60,13 @@ export function w5Laid(s: ReturnType<typeof generateStage>): Array<{ row: string
     ...[...(g?.pourers ?? []).map((q) => ({ x: (q.x0 + q.x1) / 2, y: q.y })), ...(g?.cuppers ?? [])].map((q) => ({ row: 'butlers2', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     ...(g?.thirsty ?? []).map((q) => ({ row: 'thirsty', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     ...(g?.tugs ?? []).map((q) => ({ row: 'tugs', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
+    // (a flower's steps come and go: every one that is there as the stage starts is reached; one with none yet, the dark or the great one, stands within
+    //  a hop of ground he reaches)
+    ...(w.moons ?? []).map((q) => {
+      const ids = q.steps.flatMap((k) => [k.petal, k.bark]).filter((i) => i !== undefined && s.platforms.some((p) => p.id === i && !p.broken));
+      return { row: 'moons', at: `${q.x}`, reached: ids.length ? ids.every((i) => reach.has(i as number)) : q.steps.some((k) => plats.some((p) => k.x > p.x - 260 && k.x < p.x + p.width + 260 && Math.abs(p.y - k.y) < 160)) };
+    }),
+    ...(w.rooms?.rooms ?? []).map((q) => ({ row: 'rooms', at: `${q.x0}..${q.x1}`, reached: floorAt(q.door.x, q.door.floor) && floorAt(q.out.x, q.out.floor) })),
     ...(d?.posts ?? []).map((q) => ({ row: 'posts', at: `${q.x}`, reached: plats.some((p) => Math.abs(p.y - q.y) < 1 && q.x >= p.x && q.x <= p.x + p.width) })),
     ...(d?.steams ?? []).map((q) => ({ row: 'steam', at: `${q.x}`, reached: plats.some((p) => Math.abs(p.y - q.floor) < 1 && q.x >= p.x && q.x <= p.x + p.width) })),
     ...(d?.baskets ?? []).map((q) => ({ row: 'basketRows', at: `${q.x}`, reached: reach.has(q.id) })),

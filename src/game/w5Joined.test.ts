@@ -4,6 +4,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { chairToy } from './direct/chairsToy.ts';
 import { CHAIR_TOY } from './direct/chairsHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -26,4 +27,13 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the feast's cubes, crea
   sim.stand(600, LOW);
   for (let i = 0; i < 30 * 20 && sim.p.x < 4000; i++) sim.frame({ right: true });
   assert.ok(sim.p.x >= 4000, `stopped at x ${sim.p.x.toFixed(0)}`);
+});
+
+test("a room starts the web and the steam in it again, and one he is not in changes nothing of his (ENG-W5H's rooms, ENG-W5E's and ENG-W5F's pieces)", () => {
+  const src = readFileSync(new URL('./w5Play.ts', import.meta.url), 'utf8'), eng = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
+  assert.match(src, /if \(this\.web\) this\.roomPieces\.push\(this\.web\);/);
+  assert.match(eng, /if \(this\.dare && this\.w5\?\.rooms\) this\.w5\.roomPieces\.push\(this\.dare\);/);
+  // (each line above runs after the thing it names is made)
+  assert.ok(src.indexOf('this.web = new W5Pads(') < src.indexOf('this.roomPieces.push(this.web)'));
+  assert.ok(eng.indexOf('this.w5 = this.proto?.w5') < eng.indexOf('this.startPieces();'));
 });
