@@ -105,6 +105,8 @@ export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>,
   let pack: Map<string, { x: number; y: number }> | null = null;
   /** the only frames this stage shows (null: any) */
   let some: Set<string> | null = null;
+  /** which load is the latest */
+  let turn = 0;
   // The sheet, decoded, at the size the screen needs (PERFORMANCE-RULES.md §2.12, §2.13). Drawn straight from the <img>, a
   // 20 MB clip sheet shrunk 2 to 5 times with smoothing 'high' needed mipmaps over the whole texture, rebuilt each time Chrome dropped
   // and re-uploaded it: the snake and eagle stretches stalled 100-170 ms at a time on a Pixel 11, at every picture quality (QA and
@@ -159,14 +161,15 @@ export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>,
   };
   const load = () => {
     if (img || typeof Image === 'undefined') return;
-    const im = new Image();
-    img = im;
+    // (told apart by a number: these calls live as long as the clips do, and one that named the picture kept the whole sheet after its cut)
+    const my = ++turn;
+    img = new Image();
     trackAtlas(
-      im,
+      img,
       url,
       () => {
-        if (img !== im) return;
-        cut(im);
+        if (turn !== my || !img) return;
+        cut(img as HTMLImageElement);
         // (a first guess: half size covers most creatures; the draws then set the real size)
         bake(0.5);
         loaded = true;

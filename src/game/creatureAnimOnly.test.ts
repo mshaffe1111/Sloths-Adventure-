@@ -108,3 +108,15 @@ test('the sleeping soldier: one frame of his sheet is held, and he is drawn from
   assert.equal(pose().length, 90, 'drawn once a frame, from the small picture or its copy');
   assert.ok(cv.drew.every((d) => d[0] !== sheet) && asks() === n);
 });
+
+test('the sheet itself is freed, not only unused: nothing keeps it after its frames are cut (found on the page: 45 MB of it stayed)', async () => {
+  fresh();
+  const { setFlagsFromString } = await import('node:v8'), { runInNewContext } = await import('node:vm');
+  setFlagsFromString('--expose_gc');
+  const gc = runInNewContext('gc') as () => void, a = anim();
+  const ref = (() => { a.only(['sit']); arrive(); return new WeakRef(asked[0]); })();
+  asked.length = 0;
+  for (const c of made) c.drew.length = 0;
+  for (let i = 0; i < 5; i++) { await new Promise((r) => setTimeout(r, 5)); gc(); }
+  assert.ok(a.ready() && ref.deref() === undefined, 'something still holds the whole sheet');
+});
