@@ -6,7 +6,7 @@
  * starting with an animal at hand). And the steps: nothing before the second jump is taught needs more than one plain jump (1-1's
  * stepping-stone numbers), and the stuck-helper still speaks at a step in World 5, over the silk's warning.
  */
-import { w5Where } from './w5FindHarness.ts';
+import { w5Orchids, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -263,7 +263,7 @@ function lessonsOf(id: Id, st: Built): Lesson[] {
   return out;
 }
 
-for (const id of ['5-2', '5-3', '5-4'] as const) {
+for (const id of ['5-2', '5-4'] as const) {
   test(`${id}: holding right from the start, every first-time line comes before its thing is within reach (old look and new)`, () => {
     const problems: string[] = [];
     for (const seed of process.env.W5_ORDER_SEEDS === '16' ? SEEDS : SEEDS.slice(0, 4)) {
@@ -408,8 +408,8 @@ test('World 5: jumping again and again at a step, the stuck-helper speaks, and s
   }
 });
 
-test('5-2 and 5-3: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up', () => {
-  for (const id of ['5-2', '5-3'] as const) {
+test('5-2: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up', () => {
+  for (const id of ['5-2'] as const) {
     for (const s of SEEDS) {
       const st = build(id, s);
       const hearts = st.collectibles.filter((c) => c.type === 'heart');
@@ -859,32 +859,29 @@ function guideViewAt(sim: RealPlay, x: number, y: number, w: number, h: number):
   return e.guideView(emptyGuideView()) as GuideView;
 }
 
-test("5-3: Dot's ring for the first closing orchid's tip is on the orchid, not on Pokey, upright and sideways", () => {
-  const l = engineGuideLine(W5_TEACH.orchid, '5-3', { dot: true })!;
-  assert.equal(l.text, 'Orchids! They close, then open again.');
-  assert.equal(l.topic, 'orchid', 'the tip is about the orchid');
-  assert.equal(l.move, undefined, 'it names the orchid, never the move');
-  for (const seed of [1, 38, 75]) {
-    const st = build('5-3', seed);
-    const first = st.w5info.orchids[0];
-    const cx = (first.x0 + first.x1) / 2;
+test("Dot's ring for the closing orchid's tip is on the orchid, not on Pokey, upright and sideways (5-7 and 5-9 hold them)", () => {
+  for (const q of w5Orchids(3)) {
+    const l = engineGuideLine(W5_TEACH.orchid, q.id, { dot: true })!;
+    assert.equal(l.text, 'Orchids! They close, then open again.');
+    assert.equal(l.topic, 'orchid', 'the tip is about the orchid');
+    assert.equal(l.move, undefined, 'it names the orchid, never the move');
     for (const [w, h] of [[320, 782], [390, 844], [844, 390], [640, 320]] as const) {
       // (where the tip comes: walking up to it, the orchid ahead of him on the screen)
-      const v = guideViewAt(new RealPlay('5-3', seed), first.x0 - 150, G, w, h);
+      const v = guideViewAt(new RealPlay(q.id, q.seed), q.o.x - q.o.w / 2 - 150, q.ground, w, h);
       const t = findTarget(l.topic, v);
-      assert.ok(t, `seed ${seed} ${w}x${h}: nothing rung`);
+      assert.ok(t, `${q.id} layout ${q.seed} ${w}x${h}: nothing rung`);
       // (on the bloom: its ledge is its top petals, its middle a little under them)
-      assert.ok(Math.abs(t.x - cx) < 4 && t.y > first.y - 30 && t.y < first.y + 110, `seed ${seed} ${w}x${h}: the ring at (${Math.round(t.x)}, ${Math.round(t.y)}), the orchid at (${cx}, ${first.y}), Pokey at ${Math.round(v.px)}`);
+      assert.ok(Math.abs(t.x - q.o.x) < 4 && t.y > q.o.y - 30 && t.y < q.o.y + 110, `${q.id} layout ${q.seed} ${w}x${h}: the ring at (${Math.round(t.x)}, ${Math.round(t.y)}), the orchid at (${q.o.x}, ${q.o.y})`);
     }
   }
 });
 
-test("the goal's \"Still {n}\" line says the count as it is when it is read, not as it was when it was sent (5-3, and every goal)", () => {
+test("the goal's \"Still {n}\" line says the count as it is when it is read, not as it was when it was sent (every goal)", () => {
   // (QA, 5-3 on v198: the HUD said 51/116 while Dot said "Still 68 flowers to collect!". The line waits its turn in her queue, and he
   // picks more up meanwhile)
-  const cfg = levelConfig('5-3');
-  const sent = goalLine('late', cfg.worldIndex, cfg.objectiveType ?? 'harvest', 68);
-  const l = engineGuideLine(sent, '5-3', { dot: true })!;
+  const cfg = generateAllLevels().find((c) => c.objectiveType === 'harvest')!; // (a stage that gathers petals, whichever it is)
+  const sent = goalLine('late', cfg.worldIndex, 'harvest', 68);
+  const l = engineGuideLine(sent, cfg.id, { dot: true })!;
   assert.equal(l.text, 'Still 68 petals to collect!');
   assert.equal(l.counted, true);
   assert.equal(countedText(l.text, 116 - 51), 'Still 65 petals to collect!');

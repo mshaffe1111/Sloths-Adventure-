@@ -159,7 +159,8 @@ function lipsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
   return out;
 }
 
-for (const id of ['5-3', '5-4', '5-5']) {
+// (5-3 is a direct level since 12-22: no soft pit on it)
+for (const id of ['5-4', '5-5']) {
   test(`${id} in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way`, () => {
     const bad: string[] = [];
     let n = 0;
