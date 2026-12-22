@@ -4773,7 +4773,10 @@ export class FirstTimerRun {
       // (a late press still to come, lateArmed: his thumb is off the glass until it, or the press is no press and the jump is lost)
       // (a plain step down, the floor his fall lands on carrying the way on: no leaf, he falls onto it (SKILLS.leafStepOff, fallsOntoWay))
       const stepDown = SKILLS.leafStepOff && !this.lateArmed && !this.inLift() && this.fallsOntoWay();
-      if (!stepDown && this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = this.leafWant = true;
+      // (nor while the press he has decided on is still on its way, `pending`: it is the same late press. Run a frame past a stone's end,
+      //  the leaf's own flick took his ground jump and his press, a frame later, his air jump: a single flown as a double, over the next
+      //  stone and off on the leaf into the zone, 4-9's crumbling stones, kid Normal 7 at x 8,512, 12, 14, 16, 24, ENG-BOTS2)
+      if (!stepDown && !this.pending && this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = this.leafWant = true;
       return out;
     }
 

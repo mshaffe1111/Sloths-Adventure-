@@ -14,6 +14,7 @@
  *   8. (ENG-BOTS2) backing out by a climb whose ledge stands on the side he walked back from (the tower's moves toy, 4-9): he leans to that
  *      ledge as he climbs and tops out on it the first time, never off the climb's far side (backOutStep).
  *   9. (ENG-BOTS2) a still spot across a gap (4-9's frond ledge): he jumps the gap to it, never walks at it over the lip (stillPlan, gapTo).
+ *   10. (ENG-BOTS2) a press still on its way as he runs off a stone's end: the leaf never flicks first, so his single stays a single.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -316,6 +317,42 @@ for (const [name, who] of WHO) {
     }
   });
 }
+
+/**
+ * 4-9 ring 2's stones as laid on Normal (110 px stones, 90 px gaps), told of the leaf. The kid's press often comes a frame after he has run
+ * off a stone's end. The leaf's own flick came first and took his ground jump, his press took the air jump: a hop he meant as a single flew
+ * as a double, over the next stone, and the leaf took him down into the zone (kid Normal 7, 12, 14, 16, 24: three times each, rescued).
+ */
+test("told of the leaf, a single pressed late off a crumbling stone is flown as a single: the leaf's flick never comes before it", () => {
+  let late = 0;
+  const bad: string[] = [];
+  for (let seed = 1; seed <= 16; seed++) {
+    const stones = Array.from({ length: 6 }, (_, i) => ({ ...block(10 + i, 1120 + i * 200, Y, 110), type: 'fragile' }) as Platform);
+    const r = new FirstTimerRun('1-1', seed, { ...FT_KID, setting: 'normal' }, { route: Array.from({ length: 200 }, (_, i) => ({ x: 100 + i * 24, y: Y })), cap: 14, rescueAfter: 1000 });
+    r.sim.bare([block(1, 0, Y, 1030), ...stones, block(2, 2320, Y, 2600), block(3, 0, Y + 270, 5000, 300)]);
+    (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+    (r as unknown as { learned: Set<string> }).learned.add('glide');
+    r.sim.stand(600, Y);
+    r.prog.relocate(r.sim.p);
+    const bot = r as unknown as { pending: unknown; jump: { kind: string; t0: number } | null };
+    let seen: unknown = null;
+    const frame = r.sim.frame.bind(r.sim);
+    r.sim.frame = (pad) => {
+      const air = !r.sim.p.grounded, left = (r.sim.p as unknown as { jumpsLeft: number }).jumpsLeft;
+      const j = bot.jump;
+      // (the frame his own press goes in: off the stone already, a single, both jumps still his)
+      if (j && j !== seen && j.kind === 'single' && air) {
+        late++;
+        if (left < 2) bad.push(`seed ${seed}: at x ${Math.round(r.sim.p.x)}, y ${Math.round(r.sim.p.y)} a jump was already spent before his press`);
+      }
+      seen = j ?? seen;
+      frame(pad);
+    };
+    r.play();
+  }
+  assert.ok(late >= 3, `only ${late} late presses seen: the toy no longer shows the case`);
+  assert.deepEqual(bad, []);
+});
 
 /**
  * 4-7's last run, as laid on Easy (x 46,150-48,250, shifted by -45,750, -4,360): moss into a dip, a small rise, down to the lip over a catch
