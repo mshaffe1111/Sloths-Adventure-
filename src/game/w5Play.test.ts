@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { softChair, w5Where, w5Live } from './w5FindHarness.ts';
+import { softChair, W5_LIVE, w5Live, w5Where } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { BUTLER, ORCHID, onScreen, SPIDER5, W5_TEACH, type GateState, type W5Extras } from './w5Kit.ts';
 
@@ -49,25 +49,37 @@ test('walking into a cake makes him sleepy and slow for a few seconds', () => {
 });
 
 test("a thread's hum wakes the sleeping spiders; each in view crouches for its warning before it comes, one off the screen once it is in view", () => {
-  // (two sleepers or more in one thread's hum: one on the screen and one off it)
-  const at = w5Where('a thread with two sleepers in its hum', (q) => (q.proto.w5.threads ?? []).some((t) => (q.proto.w5.spiders ?? []).filter((s) => s.doze && Math.abs(q.enemies.find((e) => e.id === s.id)!.x - (t.x0 + t.x1) / 2) < 680).length >= 2), 40);
-  const sim = new RealPlay(at.id, at.seed);
-  const w5 = w5Of(sim);
-  const sleepers = new Set(w5.spiders!.filter((s) => s.doze).map((s) => s.id));
   type Bug = { id: number; x: number; y: number; width: number; height: number };
-  // the first thread with sleepers in reach of its hum
-  const th = w5.threads!.find((t) => sim.e.enemies.filter((e: Bug) => sleepers.has(e.id) && Math.abs(e.x - (t.x0 + t.x1) / 2) < 680).length >= 2)!;
-  assert.ok(th, 'a thread guards sleeping spiders');
-  const gates = sim.e.w5.gates as Map<number, GateState>;
-  const near: Bug[] = sim.e.enemies.filter((e: Bug) => sleepers.has(e.id) && Math.abs(e.x - (th.x0 + th.x1) / 2) < 680);
-  for (const e of near) assert.equal(gates.get(e.id)!.phase, 'calm');
-  sim.stand(th.x0 - 60, G);
-  for (let i = 0; i < 20 && near.every((e) => gates.get(e.id)!.dozing); i++) sim.frame({ right: true });
-  const cam = sim.e.camera;
-  const view = { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight };
-  const seen = near.filter((e) => onScreen(view, e.x, e.y, e.width, e.height, SPIDER5.edge));
-  const unseen = near.filter((e) => !seen.includes(e));
-  assert.ok(seen.length > 0 && unseen.length > 0, 'the hum reaches spiders on the screen and off it');
+  /** he walks into the thread at `k` of this layout: the sleepers in reach of its hum, on the screen and off it, as it wakes them */
+  const hum = (id: string, seed: number, k: number) => {
+    const sim = new RealPlay(id, seed), w5 = w5Of(sim), th = w5.threads![k];
+    const sleepers = new Set(w5.spiders!.filter((s) => s.doze).map((s) => s.id));
+    const gates = sim.e.w5.gates as Map<number, GateState>;
+    const near: Bug[] = sim.e.enemies.filter((e: Bug) => sleepers.has(e.id) && Math.abs(e.x - (th.x0 + th.x1) / 2) < 680);
+    const calm = near.every((e) => gates.get(e.id)!.phase === 'calm');
+    // (the ground under the thread)
+    const floor = Math.min(...sim.platforms.filter((p) => p.type === 'solid' && !p.broken && p.x <= th.x0 - 60 && p.x + p.width >= th.x0 && p.y >= th.y - 4).map((p) => p.y));
+    sim.stand(th.x0 - 60, floor);
+    for (let i = 0; i < 20 && near.every((e) => gates.get(e.id)!.dozing); i++) sim.frame({ right: true });
+    const cam = sim.e.camera;
+    const view = { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight };
+    const seen = near.filter((e) => onScreen(view, e.x, e.y, e.width, e.height, SPIDER5.edge));
+    return { sim, floor, gates, near, calm, seen, unseen: near.filter((e) => !seen.includes(e)) };
+  };
+  // (found by property in the live stages, as the game builds them: a thread whose hum reaches a sleeper on the screen and one off it; none is
+  //  a failure)
+  let met: ReturnType<typeof hum> | null = null;
+  for (const id of W5_LIVE) for (let seed = 1; seed <= 6 && !met; seed++) {
+    const q = (new RealPlay(id, seed).stage as unknown as { proto?: { w5?: W5Extras } }).proto?.w5;
+    if (!q || (q.spiders ?? []).filter((s) => s.doze).length < 2) continue;
+    for (let k = 0; k < (q.threads ?? []).length && !met; k++) {
+      const h = hum(id, seed, k);
+      if (h.seen.length && h.unseen.length) met = h;
+    }
+  }
+  assert.ok(met, 'the hum reaches spiders on the screen and off it');
+  const { sim, gates, near, calm, seen, unseen } = met;
+  assert.ok(calm, 'asleep till the hum');
   for (const e of near) assert.equal(gates.get(e.id)!.dozing, false, `spider ${e.id} woke`);
   for (const e of seen) assert.equal(gates.get(e.id)!.phase, 'windup', `spider ${e.id}, on the screen, crouches`);
   // (off the screen, behind him: it does not crouch where he cannot see it)
@@ -93,7 +105,7 @@ test("a thread's hum wakes the sleeping spiders; each in view crouches for its w
   for (const e of seen) assert.equal(gates.get(e.id)!.phase, 'go');
   // the one the hum woke off the screen crouches as soon as it is in view (150 px off: a sleeper would wake only at a bump)
   if (gates.get(far.id)!.phase === 'calm') {
-    sim.stand(far.x + 150, G);
+    sim.stand(far.x + 150, met.floor);
     sim.frame();
     assert.equal(gates.get(far.id)!.phase, 'windup', 'the woken spider comes once it is seen');
   }

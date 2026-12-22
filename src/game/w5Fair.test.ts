@@ -11,7 +11,7 @@
  *   4. Hits from behind: a spider's rush went on after he got past it, turning to bite his back with no warning of its own. A rush is
  *      one way now (w5Kit SPIDER5.past): coming back takes a new crouch, in view.
  */
-import { softChair, W5_HAND, w5Where } from './w5FindHarness.ts';
+import { raiseStump, softChair, W5_HAND, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -112,18 +112,19 @@ test('a block that needs the second jump is cleared by a double flick from any r
   assert.ok(JUMP_RISE < 118);
 });
 
-test('in the real engine: every stump only the second jump climbs is cleared by a quick or slow double flick, from against it', () => {
+test('in the real engine: a stump only the second jump climbs (raised in place to its old heights) is cleared by a quick or slow double flick, from against it', () => {
   const bad: string[] = [];
-  // (every hand-built stage that lays one, layouts 1 to 12, found by property; none found is a failure)
+  // (on every hand-built stage, layouts 1 to 3, its first two stumps raised in place: w5FindHarness.ts raiseStump)
   let met = 0;
   for (const id of W5_HAND) {
-    for (const seed of Array.from({ length: 12 }, (_, i) => i + 1)) {
+    for (const seed of [1, 2, 3]) {
       const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as Built;
-      for (const s of st.w5info.stumps.filter((q) => q.h > 100)) {
+      for (const [low, h] of st.w5info.stumps.slice(0, 2).flatMap((q) => [[q, 125], [q, 138]] as const)) {
         met++;
         for (const k of [2, 4, 7, 10]) {
           for (const steer of ['none', 'lift'] as Steer[]) {
             const sim = touch(new RealPlay(id, seed));
+            const s = raiseStump(sim, low, h);
             sim.stand(s.x - 19 - 4, G);
             sim.p.facing = 1;
             sim.frame();
@@ -136,7 +137,7 @@ test('in the real engine: every stump only the second jump climbs is cleared by 
                 break;
               }
             }
-            if (!ok) bad.push(`${id} seed ${seed}: the ${s.h} px stump at ${s.x}, ${steer}, second flick ${k} frames on`);
+            if (!ok) bad.push(`${id} seed ${seed}: the ${h} px stump at ${low.x}, ${steer}, second flick ${k} frames on`);
           }
         }
       }
@@ -357,7 +358,9 @@ test('5-5 and 5-3 upright at 320 x 782: no spider bites him from behind unless i
         e.lives = 9;
         const stuck = r.t - bestAt > 2;
         const k = i % hopEvery;
-        r.frame({ right: true, press: k === 0 || (stuck && k === 9), jump: k < 16 });
+        // (5-5's first cocoon is tied across the path: a punch or two opens it, as Dot says; w5SpiderView.test.ts)
+        const blocked = (w5.cocoons ?? []).some((c, ci) => c.block && !e.w5.cocoons[ci].freed && c.x - p.x > 0 && c.x - p.x < 60 && p.grounded);
+        r.frame({ right: true, press: !blocked && (k === 0 || (stuck && k === 9)), jump: !blocked && k < 16, punch: blocked && i % 14 === 0 });
         if (p.x > best + 20) {
           best = p.x;
           bestAt = r.t;

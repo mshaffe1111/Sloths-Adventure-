@@ -3,7 +3,7 @@
  * awake spiders and second-jump stumps, and its tests named it. The stage and layout that hold such a thing now are looked for here among
  * the world's hand-built stages, in game order; a thing no stage holds THROWS, so a test never passes on nothing.
  */
-import { buildProtoStage, HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage, G, HAND_STAGES } from './protoStage.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
 import type { W5Extras } from './w5Kit.ts';
 import type { W5Info } from './w5Stages.ts';
@@ -28,6 +28,14 @@ export function w5Live(what: string, has: (w5: W5Extras) => boolean, layouts = 8
     if (w5 && has(w5)) return { id, seed };
   }
   throw new Error(`no live World 5 stage holds ${what} (layouts 1 to ${layouts})`);
+}
+/** a stump of a stage raised in place to `h` px (tests only): no live stage lays a stump only the second jump climbs since the old 5-2 went
+ *  (DIRECT-52, 12-22), and what such a wall asks of him, of the jump and of Dot's help is still the engine's */
+export function raiseStump(sim: RealPlay, s: { x: number; h: number }, h: number): { x: number; h: number } {
+  const p = sim.platforms.find((q) => q.type === 'solid' && Math.abs(q.x - s.x) < 2 && Math.abs(q.y - (G - s.h)) < 2);
+  if (!p) throw new Error(`no stump at ${s.x}, ${s.h} px high`);
+  Object.assign(p, { y: G - h, height: p.height + h - s.h });
+  return { x: s.x, h };
 }
 /** a soft chair he can sit in */
 export const softChair = (st: W5Built) => (st.proto.w5.chairs ?? []).find((c) => !c.wrapped);

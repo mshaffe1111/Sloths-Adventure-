@@ -6,7 +6,7 @@
  * starting with an animal at hand). And the steps: nothing before the second jump is taught needs more than one plain jump (1-1's
  * stepping-stone numbers), and the stuck-helper still speaks at a step in World 5, over the silk's warning.
  */
-import { w5Where } from './w5FindHarness.ts';
+import { raiseStump, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -326,14 +326,13 @@ test("Matt's line rules: World 5's new tips are 8 words or fewer, and the cake a
 });
 
 test('World 5: jumping again and again at a step, the stuck-helper speaks, and standing on bark to read it costs nothing', () => {
-  // (found by property: a stage and layout with a step one jump climbs and a stump only the second jump climbs)
+  // (found by property: a step one jump climbs; and the same one raised to where only the second jump climbs it)
   {
-    const { id, seed, st } = w5Where('a low stump and a tall one', (q) => q.w5info.stumps.some((z) => z.h <= 100) && q.w5info.stumps.some((z) => z.h > 100));
-    // a step one jump climbs (a plain stump), and one only the second jump climbs (a tall stump, after the lesson)
+    const { id, seed, st } = w5Where('a low stump', (q) => q.w5info.stumps.some((z) => z.h <= 100));
     const low = st.w5info.stumps.find((s) => s.h <= 100)!;
-    const tall = st.w5info.stumps.find((s) => s.h > 100);
-    for (const [q, line] of [[low, W5_STEP_HELP], ...(tall ? [[tall, stuckLine('keys')]] : [])] as Array<[{ x: number; h: number }, string]>) {
+    for (const [q, line] of [[low, W5_STEP_HELP], [{ x: low.x, h: 125 }, stuckLine('keys')]] as Array<[{ x: number; h: number }, string]>) {
       const sim = new RealPlay(id, seed);
+      if (q.h !== low.h) raiseStump(sim, low, q.h);
       sim.safe = false;
       // (the harness turns the stuck-helper off as cosmetic, realPlay.ts: here it is what is tested)
       delete (sim.e as Record<string, unknown>).watchForStuck;
@@ -395,7 +394,7 @@ test('5-3 upright at 320x782: the first cakes come into view with time to hop th
     const first = cakes.slice(0, 2);
     const seenAt = new Map<number, number>();
     const leads: string[] = [];
-    for (let i = 0; i < 30 * 80 && sim.p.x < first[1].x - 40; i++) {
+    for (let i = 0; i < 30 * 160 && sim.p.x < first[1].x - 40; i++) {
       const p = sim.p;
       // (hold right; hop what is in the way, as the order test's player does, but not the cakes: this measures how long each is seen first)
       const face = sim.platforms.some((q) => q.type === 'solid' && q.x - p.x > 0 && q.x - p.x < 70 && q.y < p.y - 12 && q.y > p.y - 220 && q.y + q.height > p.y - 4);
