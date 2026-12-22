@@ -71,12 +71,20 @@ const SCENES = {
       ['06d-in-the-air', async (n) => { await h.stand(M.boughs[1][0] - 90, at(M.boughs[1][0] - 90, true), 100); await h.page.keyboard.down('ArrowRight'); await h.step(250); await h.page.keyboard.down('ArrowUp'); await h.step(400); await h.shot(n); await letGo(); await h.page.keyboard.up('ArrowUp'); await h.step(1500); }],
       ['06d-the-cup-over-water', (n) => go(n, M.cups[1].x - 170, 0, 700, true)],
       ['06e-two-tables', (n) => go(n, cl('peek').x0 - 100, 0, 600)],
-      ['06e-between', async (n) => { await h.stand(cl('peek').x1 + 110, at(cl('peek').x1 + 110), 0); await phase(2, 'tip'); await h.shot(n); }],
+      ['06e-in-the-open', async (n) => { await h.stand(cl('peek').x1 + 110, at(cl('peek').x1 + 110), 0); await phase(2, 'tip'); await h.shot(n); }],
       ['07-the-flower', (n) => go(n, M.flowers[0].x - 190, 0, 600)],
       ['07-peek', async (n) => { await h.stand(M.flowers[0].x - 10, M.flowers[0].y, 0); await phase(3, 'rest'); await phase(3, 'tip'); await h.shot(n); }],
       ['07-ducked-back', async (n) => { const c = cl('flowercloth'); await h.key('ArrowLeft', 350); await h.page.keyboard.down('ArrowDown'); await h.page.keyboard.down('ArrowLeft'); await phase(3, 'pour'); await h.step(250); await h.shot(n); await letGo(); await h.page.keyboard.up('ArrowLeft'); }],
       ['07-it-stands', async (n) => { await h.read(() => { window.__engine().w5.rude.view.thirsty[0].drunk = 2; }); await h.stand(M.flowers[0].x, M.flowers[0].y, 0); await phase(3, 'rest'); await phase(3, 'tip'); await h.key('ArrowLeft', 300); await phase(3, 'pour'); await h.step(1100); await h.shot(n); }],
       ['07b-second-water', (n) => go(n, M.rides[1].x0 - 130, 0, 900)],
+      ['07b-ducked-under-the-pour', async (n) => {
+        await h.stand(M.rides[1].x0 - 46, M.rides[1].y - 57, 0);
+        const mid = (M.rides[1].x0 + M.rides[1].x1) / 2;
+        await until((x) => window.__engine().player.x > x, mid - 150, 12000);
+        await h.page.keyboard.down('ArrowDown');
+        await until((x) => window.__engine().player.x > x, mid - 12, 6000);
+        await h.shot(n); await h.page.keyboard.up('ArrowDown'); await h.step(1500);
+      }],
       ['07c-open-flower', (n) => go(n, M.flowers[1].x - 170, 0, 600)],
       ['08-the-door', (n) => go(n, beat('8 the door').x0 + 200, 0, 500)],
       ['08-first-table', (n) => go(n, cl('long').x0 - 100, 0, 500)],
