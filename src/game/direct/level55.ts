@@ -28,7 +28,7 @@ import { BASKET, DARE_MOMENTS, DARE_TEACH, leafArc } from '../w5Dare.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
-export const LINE_IDS_55 = { keep: 'say.5-5.keep', take: 'say.5-5.take', gift: 'say.5-5.gift', rattle: 'say.5-5.rattle' } as const;
+export const LINE_IDS_55 = { keep: 'say.5-5.keep', take: 'say.5-5.take', gift: 'say.5-5.gift', rested: 'say.5-5.rested', rattle: 'say.5-5.rattle' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`5-5: no line '${id}' in dotLinesData.ts`);
@@ -90,7 +90,8 @@ export function build55(s: Setting): DirectLayout {
   beat('1 the first post', 0, 1900, {
     floors: [bark(0, 430, Y.start), bark(430, 860, Y.first), bark(860, 1040, 2815), bark(1040, 1400, Y.first), bark(1400, 1610, 2815), bark(1610, 1900, Y.first)],
     shyOrchids: [at(290, Y.start), at(380, Y.start)], posts: [at(X.gold[0], Y.first)],
-    says: [{ x: X.gold[0] - 30, text: LINES_55.keep, story: 'Dot', on: DARE_MOMENTS.kept }, { x: X.gold[0] - 30, text: LINES_55.take, story: 'Dot', on: DARE_MOMENTS.taken },
+    // (rested: put back at a golden post for the first time, wherever it stands: one row, no upper x)
+    says: [{ x: 40, text: LINES_55.rested, story: 'Dot', on: DARE_MOMENTS.rested }, { x: X.gold[0] - 30, text: LINES_55.keep, story: 'Dot', on: DARE_MOMENTS.kept }, { x: X.gold[0] - 30, text: LINES_55.take, story: 'Dot', on: DARE_MOMENTS.taken },
       // (the steam's own card, laid here so Normal hears it too: two cards in 30 s is Tips' most, and the post has had them; the thing is
       //  named, so whichever comes first is the only one)
       { x: 1640, text: DARE_TEACH.warmSteam, teach: true, thing: 'warmSteam' }],

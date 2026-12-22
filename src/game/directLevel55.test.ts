@@ -30,7 +30,7 @@ const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) =
 const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { return f(); } finally { setDifficulty('normal'); } };
 const dare = (sim: RealPlay) => (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dare') as unknown as DarePiece;
 
-const WORDS = { keep: 'Sensible. I like sensible.', take: 'Brave. I hate brave.', gift: "They're for somebody.", rattle: 'The lid rattles first. Then whoosh.' } as const;
+const WORDS = { keep: 'Sensible. I like sensible.', take: 'Brave. I hate brave.', gift: "They're for somebody.", rested: 'Good thing you rested here.', rattle: 'The lid rattles first. Then whoosh.' } as const;
 
 test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place', () => {
   assert.deepEqual([stageSpec(5, 5)?.type, stageSpec(5, 5)?.name, stageSpec(5, 5)?.desc], ['sprint', 'The Golden Dare', 'Gold orchids on the resting places. Take one if you dare.']);
@@ -42,7 +42,7 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? null]), [
-      [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.gift, 'Pokey', DARE_MOMENTS.taken2], [WORDS.rattle, 'Dot', null]]);
+      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.gift, 'Pokey', DARE_MOMENTS.taken2], [WORDS.rattle, 'Dot', null]]);
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
 });
@@ -96,6 +96,28 @@ test('no root wall hangs out of a bank: one with lower ground against its left i
     const walls = P.filter((p) => P.some((q) => q !== p && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y >= 60));
     assert.ok(walls.length > 4, `${walls.length} walls`);
     for (const p of walls) assert.ok(p.width >= 230, `${s}: the bank at ${p.x} is ${p.width} px wide`);
+  });
+});
+
+test('a drop costs one heart on Normal and nothing on Easy: he is back at the golden post he left alone, and Dot says so; picked, at the rest before it (Easy: its bud saves him once more)', () => {
+  for (const s of SETTINGS) for (const picked of [false, true]) played(s, () => {
+    const sim = new RealPlay('5-5', 1);
+    const at = `${s}, ${picked ? 'picked' : 'left alone'}`;
+    sim.stand(X.flags.perch, Y.perch); for (let i = 0; i < 20; i++) sim.frame({});
+    sim.stand(X.gold[2], Y.third); for (let i = 0; i < 20; i++) sim.frame({});
+    if (picked) for (let i = 0; i < 60; i++) sim.frame({ down: true });
+    assert.equal(dare(sim).posts[2].phase, picked ? (s === 'easy' ? 'bud' : 'bare') : 'whole', at);
+    sim.safe = false;
+    const hearts = sim.p.hp, lives = sim.e.lives, cost = s === 'normal' ? 1 : 0;
+    // (Easy's bud, where he picked one, saves him once more; the next drop is the rest before it)
+    const backs = !picked ? [X.gold[2], X.gold[2]] : s === 'easy' ? [X.gold[2], X.flags.perch] : [X.flags.perch, X.flags.perch];
+    backs.forEach((x, n) => {
+      sim.stand(X.gold[2] + 260, Y.height - 200);
+      for (let i = 0; i < 150; i++) sim.frame({});
+      assert.ok(Math.abs(sim.p.x - x) < 60, `${at}, drop ${n + 1}: he is at ${Math.round(sim.p.x)}`);
+      assert.deepEqual([hearts - sim.p.hp, lives - sim.e.lives], [cost * (n + 1), 0], `${at}, drop ${n + 1}`);
+    });
+    assert.equal(sim.said.some((q) => q.text === WORDS.rested), !picked, `${at}: ${sim.said.map((q) => q.text).join(' / ')}`);
   });
 });
 
