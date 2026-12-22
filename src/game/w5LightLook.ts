@@ -30,7 +30,7 @@ interface MoodLook {
   /** the colour laid on a painted trunk that stands in this light (a carving's), so it is of one wood with the backdrop's trees there: the
    *  kit's bark is painted in daylight beige (unset: as painted) */
   bark?: string;
-  /** the mist in a gap that costs, and the dark it sinks into (w5GapMist.ts; r, g, b) */
+  /** the mist in an open drop, and the dark it sinks into (w5GapMist.ts; r, g, b) */
   mist: readonly [number, number, number];
   deep: readonly [number, number, number];
   /** the moon's soft shafts (0 none .. 1) */
