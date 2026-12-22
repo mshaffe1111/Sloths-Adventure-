@@ -29,7 +29,8 @@ export const WEB_ART = {
 export type WebPiece = keyof typeof WEB_ART;
 
 /** the leaves as drawn, each baked once at BAKE px a unit: the painting laid level, a pale rim round it, its light behind it, one picture */
-const BAKE = 3, RIM = 2.4, PAD = 46;
+//  (BAKE: over the most a phone shows of a world px here, 1.7; the margin only as wide as what is in it: a light, or the rim alone)
+const BAKE = 2, RIM = 2.4, marginOf = (f: WebFrame, next: boolean): number => (f.glow && !next ? 46 : 6);
 const baked = new Map<string, HTMLCanvasElement>();
 /** (`next`: his next leaf, its rim gold and wider, its light goldLight's) */
 function bakedLeaf(name: WebPiece, next = false): HTMLCanvasElement | null {
@@ -49,6 +50,7 @@ function bakedLeaf(name: WebPiece, next = false): HTMLCanvasElement | null {
   let x0 = 480, x1 = 0, y0 = 480, y1 = 0;
   for (let y = 0; y < 480; y++) for (let x = 0; x < 480; x++) if (px[(y * 480 + x) * 4 + 3] > 40) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   if (x1 <= x0) return null;
+  const PAD = marginOf(f, next);
   const W = (f.w + PAD * 2) * BAKE, H = (f.h + PAD * 2) * BAKE, layer = () => { const q = document.createElement('canvas'); q.width = W; q.height = H; return q; };
   const shape = layer(), sc = shape.getContext('2d')!, out = layer(), o = out.getContext('2d')!;
   sc.imageSmoothingQuality = 'high';
@@ -92,6 +94,7 @@ export function drawWebPiece(ctx: CanvasRenderingContext2D, name: WebPiece, x: n
   if (o.rot) ctx.rotate(o.rot);
   ctx.scale((o.flip ? -1 : 1) * k, k * (o.sy ?? 1));
   if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
+  const PAD = marginOf(f, !!o.next);
   ctx.drawImage(cv, -f.w / 2 - PAD, -f.h / 2 - PAD, f.w + PAD * 2, f.h + PAD * 2);
   ctx.restore();
   return true;
@@ -190,6 +193,7 @@ export function drawPadsAir(ctx: CanvasRenderingContext2D, web: W5Pads, view: { 
       if (!pic) continue;
       ctx.save();
       ctx.globalAlpha *= a;
+      ctx.imageSmoothingQuality = 'low';
       ctx.drawImage(pic, x0, y0, x1 - x0, y1 - y0);
       ctx.restore();
     }
@@ -246,6 +250,9 @@ function drawFarLantern(ctx: CanvasRenderingContext2D, g: { dir: -1 | 1; to: { b
 export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: number, view: { x0: number; x1: number }, gold = 0) {
   const vis = (x: number, pad = 140) => x > view.x0 - pad && x < view.x1 + pad;
   drawSilkUp(ctx, web, view);
+  // (every picture here is made near the size it is drawn at, or is soft: the plain smoothing is as good, and much cheaper)
+  const quality = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = 'low';
   web.groups.forEach((g, i) => {
     const s = web.st[i], easyNext = web.nextBeat(i), a = g.pads[0], z = g.pads[g.pads.length - 1];
     if (!vis(Math.max(Math.min(a.x, z.x), Math.min(Math.max(a.x, z.x), (view.x0 + view.x1) / 2)), 300)) return;
@@ -361,6 +368,7 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
       if ((easyNext === p.beat && phase === 'shut') || sung) drawFx(ctx, `spark${Math.floor(t * 10 + k) % 6}` as 'spark0', p.x, p.y - 10, sung ? 62 : 48);
     });
   });
+  ctx.imageSmoothingQuality = quality;
 }
 
 /** over Pokey: the ripple running up the web from a touched line, and the spider on its thread */
