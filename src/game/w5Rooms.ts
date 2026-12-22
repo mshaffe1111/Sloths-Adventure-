@@ -17,7 +17,7 @@ import type { Platform, PlayerState } from './types.ts';
 
 export const ROOM = {
   /** the most a room may be (world px): one upright phone screen wide; and no taller than the same phone held sideways shows whole, under
-   *  the HUD, with Pokey still 43 css px tall (620 was tried: whole, but he was 39: bossCamera.ts frameWide at its widest) */
+   *  the HUD, with Pokey still 42 css px tall (620 was tried: whole, but he was 39: bossCamera.ts frameWide at its widest) */
   w: 440, h: 460,
   /** the view keeps this much air over the highest place he stands in it (px) */
   air: 105,
