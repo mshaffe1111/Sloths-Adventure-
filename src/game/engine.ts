@@ -263,6 +263,9 @@ import { maxHearts } from './secret.ts';
 import { drawLeafCover, drawPushLog, drawSeed, markSeedFound, seedFound, waterArt, type ProtoExtras } from './protoStage.ts';
 import { CHEER_SECONDS, footfallsBetween, hasClip, heroClipsEnabled, heroClipsLive, resetHeroClips, warmHeroClips } from './heroClips.ts';
 import { releaseDecorPics } from './envKit.ts';
+import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
+import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
+import { backdropBox } from './backdrop.ts';
 import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
@@ -7671,6 +7674,16 @@ export class GameEngine {
    */
   /** the stage's porch posts (porchPosts.ts), found once a stage from its plank spans and rivers */
   private porchPostsFor: { stage: GeneratedStage; posts: PorchPost[] } | null = null;
+  /** (ENG-W5G) the box of the view a great tree's solid trunk hides, on whole device pixels; null: none is in view */
+  private behindTrunk(v: { x0: number; x1: number; y0: number; y1: number }, k: number): Hidden | null {
+    const b = this.currentStage.backdrops?.find((q) => q.kind === 'greatTree'), h = b && trunkHides(backdropBox(b), v);
+    if (!h) return null;
+    // (the world is drawn snapped to the device pixel: a pixel of slack every way it does not run out of the view)
+    const near = (at: number, edge: number) => (at <= edge ? 0 : Math.ceil((at - edge) * k + 1) / k), far = (at: number, edge: number, all: number) => (at >= edge + all ? all : Math.floor((at - edge) * k - 1) / k);
+    const w = v.x1 - v.x0, tall = v.y1 - v.y0, q = { l: near(h.x0, v.x0), r: far(h.x1, v.x0, w), t: near(h.y0, v.y0), f: far(h.y1, v.y0, tall), w, h: tall };
+    return q.r > q.l && q.f > q.t ? q : null;
+  }
+
   private drawPorchPostsNow(ctx: CanvasRenderingContext2D) {
     const st = this.currentStage;
     if (!st.rivers?.length || !this.paintKit || !protoArtReady()) return;
@@ -9618,9 +9631,13 @@ export class GameEngine {
       // (ENG-LIGHT: the backdrops the light is between, by his x)
       const lit = this.w5?.lightView;
       if (lit) setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.two, lit.s, lightByOf(this.proto!.w5!)));
+      // (behind a great tree's solid trunk nothing of the backdrop or its light can show: they are cut to what is open beside it. Upright the
+      //  trunk is most of the view, and the forest under it was a third of 5-7's frame. Not while the view shakes, as above. ENG-W5G)
+      setBackdropHidden(still ? this.behindTrunk(wallView, dpr * this.zoom) : null);
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       setBackdropStop(Infinity);
       if (lit) this.w5!.drawSky(ctx, vw, vh, this.gameTime); // (ENG-LIGHT)
+      setBackdropHidden(null);
       // the falling petals or leaves drift behind the stage, so the ground and its soil hide them (scenery.ts renderDrift; BUILD-24c)
       setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
       renderDrift(ctx, world.id, this.camera.x, vw, vh, this.gameTime, this.quality > 0);
