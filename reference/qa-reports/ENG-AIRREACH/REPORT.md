@@ -178,8 +178,22 @@ same two lines (its foot, its sides), so it is one rule. A hollow in the room, a
 | 5-9's joints walked in the real engine | rooms 3 and 13 (two), and room 8's petal on Easy: a miss, nothing lost. Room 12: down on the door's own floor |
 | 5-9 with each room's piece taken out | Normal: no exit, but for the cloth and the empty chair, which nobody has to use. Easy: the same, and its two chair ledges a double jump makes too |
 | Build, chunkcheck, tsc, generalitycheck | PASS |
-| Test files | the rooms, the slots and World 5: 37 of 38 green, one still running; the other 150 files that touch the check are running |
+| Test files | 187 of the 188 files that touch the check have run: 186 green, 1 inherited red (tools/validate/validate.test.ts, R-165.139). gen2/darkBots.test.ts still runs |
+
+## A look, no cure: 9 stages build differently without a page (live main a22f556fa873f1709c343a6b73ff4a2903a67a15; the lead, 12-22)
+**The game is right; some of our tests judge a stage nobody plays.** With a page (a browser, or `headlessDom.ts`) the hand-built stage is laid. Without one,
+the old generator's is.
+- **Which:** 91 of 102 the same. 2-8, 5-1 to 5-5, 6-8, 7-4 and 8-4 are another stage altogether; 4-D and 5-M are not in the list without a page.
+- **The real built page** (Chromium) and the headless page gave the same flags, gaps, pieces and size on all 11, one Normal layout each. 2-8 Normal: 7 flags,
+  longest gap 3,067 to 3,455 px by layout.
+- **Cause:** extraStages.ts:20 `newStagesOn()`, `typeof location !== 'undefined'`, through protoStage.ts:73, asked at stageGenerator.ts:3031 and :3039. On
+  purpose, by its own comment; in every tagged release (8-4 since 0.9.0).
+- **Which checks:** the locks, slotcheck, paintcheck and everything on RealPlay have a page. 34 test files build stages without one. Run again with a page: 25
+  green, 9 red. No red shows a broken stage, but four of them stop at 4-D or 5-M and say nothing of the stages after it.
+- **The level check on the nine as played:** 8 pass. 8-4 does not (its lantern run reads as unlit gaps, its flags as out of order).
+- Table and list: logs/page-or-not.txt.
+**Next, if the lead wants it:** those 34 build what players play, 4-D and 5-M get their own line, the old generator's nine go.
 
 ## Hours
 From 9:27 AM ET (start line) to 11:07 AM ET (the last two checks on the hash): 1 h 40 against a budget of 1 h 30. About 45 minutes of it were the 144 test files.
-The walk-under job from 11:05 AM ET. The cheaper air test and the patch review from about 11:46 AM ET to 12:44 PM ET (pushed). 5-9's rooms from 1:53 PM ET. Cost: get_session gives none here.
+The walk-under job from 11:05 AM ET. The cheaper air test and the patch review from about 11:46 AM ET to 12:44 PM ET (pushed). 5-9's rooms from 1:53 PM ET to 2:34 PM ET. The page look from 3:15 PM ET to 3:41 PM ET. Cost: get_session gives none here.

@@ -1,0 +1,72 @@
+Every stage of live main a22f556fa873f1709c343a6b73ff4a2903a67a15 built with a page and without, layouts 1-3, both settings (scripts/page-or-not.ts).
+First number: with a page (what players get). Second: without.
+
+102 of 102 done; 91 the same; 11 differ
+2-8 6 of 6 builds differ
+    ('2-8 normal 1', {'flags': (7, 14), 'gap': (3438, 1750), 'plats': (90, 76), 'foes': (0, 13), 'picks': (68, 89), 'vines': (0, 5), 'w': (19659, 19232), 'H': (900, 900)}, 25, ['checkpoints', 'collectibles', 'config', 'dress', 'easyGoal', 'easyToday', 'enemies', 'exitTotemX', 'exitTotemY', 'kit', 'lanes', 'meta', 'normalGoal', 'platforms', 'proto.beats', 'proto.covers', 'proto.decor', 'proto.dress', 'proto.hints', 'proto
+    ('2-8 easy 1', {'flags': (12, 14), 'gap': (2049, 1750), 'plats': (90, 76), 'foes': (0, 8), 'picks': (80, 96), 'vines': (0, 5), 'w': (19659, 19232), 'H': (900, 900)}, 25, ['checkpoints', 'collectibles', 'config', 'dress', 'easyGoal', 'easyToday', 'enemies', 'exitTotemX', 'exitTotemY', 'kit', 'lanes', 'meta', 'normalGoal', 'platforms', 'proto.beats', 'proto.covers', 'proto.decor', 'proto.dress', 'proto.hints', 'proto.m
+5-M 6 of 6 builds differ
+    ('5-M normal 1', 'ok', "TypeError: Cannot read properties of undefined (reading 'length')")
+    ('5-M easy 1', 'ok', "TypeError: Cannot read properties of undefined (reading 'length')")
+5-1 6 of 6 builds differ
+    ('5-1 normal 1', {'flags': (15, 20), 'gap': (3601, 1599), 'plats': (170, 92), 'foes': (14, 20), 'picks': (199, 101), 'vines': (0, 3), 'w': (38360, 25437), 'H': (900, 900)}, 24, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'proto.w5', 'safeWater', 'trees', 'vines
+    ('5-1 easy 1', {'flags': (27, 20), 'gap': (2380, 1599), 'plats': (170, 92), 'foes': (7, 12), 'picks': (220, 111), 'vines': (0, 3), 'w': (38360, 25437), 'H': (900, 900)}, 24, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'proto.w5', 'safeWater', 'trees', 'vines', 
+5-2 6 of 6 builds differ
+    ('5-2 normal 1', {'flags': (17, 20), 'gap': (3858, 1596), 'plats': (106, 85), 'foes': (22, 18), 'picks': (179, 101), 'vines': (0, 5), 'w': (46779, 25557), 'H': (900, 900)}, 23, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'proto.w5', 'trees', 'vines', 'w5info', 
+    ('5-2 easy 1', {'flags': (30, 20), 'gap': (2979, 1596), 'plats': (106, 85), 'foes': (11, 10), 'picks': (202, 111), 'vines': (0, 5), 'w': (46779, 25557), 'H': (900, 900)}, 23, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'proto.w5', 'trees', 'vines', 'w5info', 'w
+5-3 6 of 6 builds differ
+    ('5-3 normal 1', {'flags': (15, 19), 'gap': (3761, 1717), 'plats': (184, 83), 'foes': (12, 18), 'picks': (104, 89), 'vines': (0, 3), 'w': (38881, 24155), 'H': (900, 900)}, 28, ['checkpoints', 'collectibles', 'config', 'dress', 'easyGoal', 'easyToday', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'normalGoal', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'p
+    ('5-3 easy 1', {'flags': (30, 19), 'gap': (2462, 1717), 'plats': (184, 83), 'foes': (6, 10), 'picks': (129, 99), 'vines': (0, 3), 'w': (38881, 24155), 'H': (900, 900)}, 28, ['checkpoints', 'collectibles', 'config', 'dress', 'easyGoal', 'easyToday', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'normalGoal', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'prot
+5-4 6 of 6 builds differ
+    ('5-4 normal 1', {'flags': (17, 17), 'gap': (3374, 1727), 'plats': (176, 68), 'foes': (7, 17), 'picks': (161, 98), 'vines': (43, 9), 'w': (41440, 22383), 'H': (900, 900)}, 24, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'proto.w5', 'safeWater', 'trees', 'vines'
+    ('5-4 easy 1', {'flags': (33, 17), 'gap': (1854, 1727), 'plats': (176, 68), 'foes': (4, 11), 'picks': (189, 107), 'vines': (43, 9), 'w': (41413, 22383), 'H': (900, 900)}, 24, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'proto.w5', 'safeWater', 'trees', 'vines',
+5-5 6 of 6 builds differ
+    ('5-5 normal 1', {'flags': (13, 17), 'gap': (3559, 1721), 'plats': (71, 82), 'foes': (12, 21), 'picks': (158, 104), 'vines': (1, 7), 'w': (39868, 23048), 'H': (900, 900)}, 26, ['checkpoints', 'collectibles', 'config', 'dress', 'easyGoal', 'easyToday', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'normalGoal', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'p
+    ('5-5 easy 1', {'flags': (20, 17), 'gap': (3220, 1721), 'plats': (71, 82), 'foes': (6, 12), 'picks': (174, 113), 'vines': (1, 7), 'w': (39868, 23048), 'H': (900, 900)}, 26, ['checkpoints', 'collectibles', 'config', 'dress', 'easyGoal', 'easyToday', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'meta', 'normalGoal', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'prot
+8-4 6 of 6 builds differ
+    ('8-4 normal 1', {'flags': (15, 21), 'gap': (3128, 1686), 'plats': (55, 96), 'foes': (0, 19), 'picks': (71, 123), 'vines': (15, 5), 'w': (35753, 28152), 'H': (1800, 900)}, 23, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'lantern84', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.lantern', 'proto.movedPickups', 'spawnX', '
+    ('8-4 easy 1', {'flags': (15, 21), 'gap': (3160, 1686), 'plats': (88, 97), 'foes': (0, 11), 'picks': (79, 134), 'vines': (15, 5), 'w': (35903, 28152), 'H': (1800, 900)}, 23, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'lanes', 'lantern84', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.lantern', 'proto.movedPickups', 'spawnX', 'sp
+4-D 6 of 6 builds differ
+    ('4-D normal 1', 'ok', "TypeError: Cannot read properties of undefined (reading 'length')")
+    ('4-D easy 1', 'ok', "TypeError: Cannot read properties of undefined (reading 'length')")
+6-8 6 of 6 builds differ
+    ('6-8 normal 1', {'flags': (8, 11), 'gap': (494, 1963), 'plats': (59, 91), 'foes': (5, 8), 'picks': (41, 27), 'vines': (38, 13), 'w': (1720, 3700), 'H': (11287, 7700)}, 26, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'proto.reveal', 'proto.stilt', 'proto.stiltLedges', '
+    ('6-8 easy 1', {'flags': (8, 11), 'gap': (492, 1963), 'plats': (59, 91), 'foes': (3, 5), 'picks': (45, 38), 'vines': (38, 13), 'w': (1720, 3700), 'H': (11287, 7700)}, 26, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.movedPickups', 'proto.reveal', 'proto.stilt', 'proto.stiltLedges', 'pr
+7-4 6 of 6 builds differ
+    ('7-4 normal 1', {'flags': (2, 12), 'gap': (2620, 1832), 'plats': (17, 99), 'foes': (0, 7), 'picks': (27, 34), 'vines': (0, 17), 'w': (8200, 3800), 'H': (1100, 9140)}, 20, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'links', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.slide', 'ropes', 'spawnX', 'spawnY', 'trees', 'vines'])
+    ('7-4 easy 1', {'flags': (5, 12), 'gap': (1400, 1832), 'plats': (17, 99), 'foes': (0, 4), 'picks': (32, 46), 'vines': (0, 17), 'w': (8200, 3800), 'H': (1100, 9140)}, 20, ['checkpoints', 'collectibles', 'config', 'dress', 'enemies', 'exitTotemX', 'exitTotemY', 'links', 'meta', 'platforms', 'proto.beats', 'proto.covers', 'proto.dress', 'proto.hints', 'proto.slide', 'ropes', 'spawnX', 'spawnY', 'trees', 'vines'])
+
+The 34 test files that build stages without a page, run again WITH one (exit code, file, counts, time):
+0 src/components/ctestSurvey.test.ts # pass 11 # fail 0  11s
+1 src/game/ascentFair.test.ts # pass 3 # fail 1  46s
+0 src/game/bossAI.test.ts # pass 15 # fail 0  13s
+0 src/game/budArt.test.ts # pass 6 # fail 0  6s
+1 src/game/climbTime.test.ts # pass 3 # fail 2  17s
+0 src/game/dipWayOut.test.ts # pass 1 # fail 0  8s
+1 src/game/easyMode.test.ts # pass 5 # fail 1  299s
+0 src/game/finds.test.ts # pass 7 # fail 0  107s
+0 src/game/findsPlaced.test.ts # pass 1 # fail 0  359s
+0 src/game/flowerReach.test.ts # pass 5 # fail 0  132s
+0 src/game/giantBoss.test.ts # pass 53 # fail 0  4s
+0 src/game/glideStages.test.ts # pass 4 # fail 0  32s
+0 src/game/goalsEasy.test.ts # pass 4 # fail 0  59s
+0 src/game/harpy.test.ts # pass 8 # fail 0  64s
+0 src/game/jumpTrails.test.ts # pass 4 # fail 0  46s
+0 src/game/keepArt.test.ts # pass 4 # fail 0  5s
+0 src/game/layoutMemory.test.ts # pass 11 # fail 0  31s
+1 src/game/levels.test.ts # pass 8 # fail 6  73s
+0 src/game/liftRide.test.ts # pass 2 # fail 0  100s
+0 src/game/petals.test.ts # pass 3 # fail 0  288s
+0 src/game/pickups.test.ts # pass 4 # fail 0  126s
+1 src/game/platformPlan.test.ts # pass 15 # fail 1  10s
+0 src/game/quotaReach.test.ts # pass 1 # fail 0  11s
+0 src/game/reachMemo.test.ts # pass 4 # fail 0  4s
+1 src/game/recipes.test.ts # pass 2 # fail 3  34s
+0 src/game/river.test.ts # pass 7 # fail 0  72s
+1 src/game/safeStart.test.ts # pass 0 # fail 1  64s
+0 src/game/sheetWarm.test.ts # pass 4 # fail 0  55s
+1 src/game/skills.test.ts # pass 7 # fail 1  119s
+0 src/game/sovereign.test.ts # pass 14 # fail 0  9s
+0 src/game/stageManifest.test.ts # pass 6 # fail 0  55s
+0 src/game/stagePlanGoals.test.ts # pass 1 # fail 0  11s
+1 src/game/zones.test.ts # pass 19 # fail 2  76s
