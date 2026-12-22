@@ -1,24 +1,30 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 3:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 6:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
 `ccr-30301e37-pzupmq` (5c0951528). Monday in full: `reference/archive/status/2026-12-21-to-1041pm.md`. Earlier days in the same folder.
 
-## START HERE (written 3:56 PM ET, Tue 12-22)
-Matt 3:45 PM: "Okay, we're down to about 10% left. So let's see what we can get pushed out." So: release A goes out, everything else is stopped and pushed.
-1. **RELEASE A = 0.10.19 (5-1 to 5-4)**: head f0022f0a2d4a3c9551a3fe3bca46dad90fd8b3fe on release-0.10.19 = ENG-W5C's FINAL 225d1abe9af2fe853b3b8a071c932a50b7f1c8a3 on main a22f556fa.
-   CI's full run 51166626632 (queued behind 0.10.18's publish run); REL-51 (session_01FhBbYP7uJg1vyVtaQQLg1w) runs its other checks beside it and writes "all green" or the first red.
-   All green -> the PR (not a draft; his 3:45 words are the go), he merges with "Create a merge commit", then Publish, pages, APK, title. PR text is on REL-51's branch; it must say:
-   "The old 5-5, 5-7 and 5-9 no longer punish standing still, until their new levels come.", 738 of 738 bot runs outside World 5 the same, and the small green gap in w5twi2-near.webp still owed.
-   PLAYED by the lead, all to the door, both ways up: 5-1 (0 hearts), 5-2 (1 and 2), 5-3 (3 and 3), 5-4 on b41c9e3ec, the same 5-4 (Normal kid 200.7 s 1, adult 183.2 s 2; Easy child 265.7 s 0). 5-3's two undrawn boughs cured, stills opened, ENG-W5F's floor check green on it.
-   Open question to ENG-AIRREACH (session_01FhBbYLx3vQTN7viH6xSwKW), due 4:10: did any check that decided A run without a page and so judge the OLD 5-1 to 5-4?
-2. **RELEASE B (5-5 to 5-9) is STOPPED**, not proven. J6.1 = d314d640e880c2631a4feb5b8e4e6c293256ec28 (t-eng-w5join; its REPORT.md has "To finish release B"). Line B with A under it: 37936b9d67abd3d06851270ce2733577ddda5209 (t-eng-w5c).
-   Waiting to join: ENG-STEPFOOT's pace 7c8c8ed312c71acc2b0e4fa4b016d35ef2f39629 (5-1 sideways still to be measured three times), ENG-LIGHT's 953fa9228145d7fcbe42d41809ea185e41456dca (5-7 and 5-8 now near 4-3's speed), ENG-W5E's lines
-   2d75b02d5ea791449b1fc3a5a3990ff084042937, DIRECT-55's f38cba80b64fb2e0e60b48ce1b0197f6af394014 (the last dare's petals), ENG-W5D's reach patch on t-eng-w5d. Blocks: 5-9 x 6,715 sideways draws 36.75 shrunk pictures a frame (limit 32).
-   Too easy still: 5-5 (kid 0, adult 0), 5-7 (crux at 57%). Easy's room 7 in 5-9 to be softened. World 5's rock edge softer and touching banks as one (ENG-STEPFOOT), sheet to the lead first.
-3. **TESTS JUDGE OLD LEVELS** (ENG-AIRREACH, CHECKED by it): 34 test files build stages without a page and get the old generator's 2-8, 5-1 to 5-5, 6-8, 7-4, 8-4. Decided: a test builds what players play; the four files that stop at their first red run to the end first; 8-4's dark stretch to be played.
-4. ENG-W5F's tools/perf/floorsee.mjs (t-eng-w5f 294e6863d5f874c3bd66fbe6b445ba76687577f2) goes into the full set.
-The lane table below is 3:38 PM's; every lane but REL-51 and ENG-AIRREACH has been told to push, write its REPORT.md and stop.
+## START HERE (written 6:14 PM ET, Tue 12-22)
+Matt 5:39 PM: "Why did we stop .. have 10 percent left". 5:56 PM, on the live 4-9, with three stills: "4-9 is just thrown together. This is just AI alop. Dont know where to climb...
+Bridges that atltent drawn right. Even the final stage door looks bad. Unexceptionable dont ever half ass a level like this again". 5:57 PM: "going forward, I expect higher quality. So I hope when I
+play the 1.1 through 1.4, they are much better than this, or we're going to have some big issues." (read as 5-1 to 5-4). The lead had passed 4-9 and all four: the faults were in the lead's own stills.
+**NEW BAR (lead, 6:00 PM): no level goes out until the lead has judged full-size stills of the whole play, one every 3 seconds, both shapes, AND Matt has seen pictures of it.**
+1. **LIVE**: 0.10.18 (4-9) since 4:17 PM. **0.10.19 (5-1 to 5-4) MERGED by Matt 5:41 PM**, PR #96, main 88d80496dd59e30cd42f8ec00318cedcddba80fa; APK v0.10.19-64 on Releases; Publish run 51189090251 in progress,
+   web about 6:50 PM. ASKED since 5:58 PM, no answer: stop the web update until the looks are cured? (lead's advice: yes). Without his word it goes on.
+2. **THE CURES, all cut on main 88d80496d** (nothing joined yet):
+   - 4-9: ENG-SPIREFOOT (session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot fa790b49fb6bc094f16a5d1901a23504e1ef6bd6): cause of "where to climb" = renderSpire never drew a climb once the painted art was in. A braided vine ladder now draws
+     (stills opened, ACCEPTED; its foot wholly on stone and its top meeting the next ledge are sent back). Next: nest, fern bridge, last door, ledge joins.
+   - 5-3: ENG-W5D (session_01FhBbYN5E3qL8hAgHtpMXJk, t-eng-w5d 236e270ae8a8d6a365ecb44ae8cd1b93ceef192e): cakes with edges, no boxes, a far table; stills opened, direction ACCEPTED; plates, cuts at the cloth, bare posts sent back. Not merge-ready.
+   - 5-4: ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e): mist band's hard edge, ground slivers, vines hung on nothing, leaves hard to read.
+   - 5-1, 5-2: ENG-LIGHT (session_01FhBbYNWETZhoKvYo8WhYSz, t-eng-light): evening treetops cut in a line, pits a flat block, a shard near 60%.
+   - Hitches in 5-1 and 5-2 (slow frames 5-1 1.24x upright, 1.33x sideways; 5-2 1.28x, 1.20x; bar 1.2x): ENG-STEPFOOT (session_01FhBbYNLr9hCrjvymVezNSJ, t-eng-stepfoot d62be35364). Cause PROVEN by REL-51: new ground painted 2 to 3 squares in one frame;
+     5-1 sideways has a second, milder one.
+   When all are accepted: one join on main, full set, page plays, pictures to Matt, then a PR on his word.
+3. **RELEASE B (5-5 to 5-9) RESTS**: c57b937d0c2b6cf66a1d7c5c64aa292aefb5b8fa (t-eng-w5join), all nine new levels on 0.10.19, NOT PROVEN (no lock, toys, drawcheck, page). 5-9's drawing breach cured. Waiting to join: DIRECT-55 06acf7911de03af7e3d3d66ec7e15041847ea83d;
+   ENG-LAIRDRAW 3a98c360f7 (5-8 at 0.87x and 0.86x, REPORTED); ENG-LIGHT d6fe8c234c (5-7's frame). In work, not to join: DIRECT-57 2bedc2c5df803dbea33e28ea0bb2e987de402f11 (crux at 82%), DIRECT-59 b8dcd8d79360c10ae9966c2d3fa1e566979b416d (135 to 245 s a play; the 68 s was the
+   test's estimate, which must learn rooms). Easy: 5-5's five flags and 5-9's ten have no heart. Boss lair 1-10 draws 561 pictures a frame, limit 400: ask live main. World 5's old pieces: no stage lays them; their code goes with their tests (to decide in B).
+4. **TESTS JUDGE OLD LEVELS** (ENG-AIRREACH): 34 test files build stages without a page and get the old 2-8, 5-1 to 5-5, 6-8, 7-4, 8-4. A test builds what players play. ENG-W5F's floorsee.mjs 294e6863d5f874c3bd66fbe6b445ba76687577f2 goes into the full set.
+The lane table below is 3:38 PM's; only the five lanes in 2 are working.
 
 ## Live
 - **0.10.17 MERGED by Matt 10:30 PM 12-21** (his word 10:26 PM: "Let's do a push."): PR #94, main db5991b365c2410e8af774c5fe2ec930d96f5807, its files exactly the release
