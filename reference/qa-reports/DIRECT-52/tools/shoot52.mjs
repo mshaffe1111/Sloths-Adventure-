@@ -50,8 +50,9 @@ const SCENES = {
       ['02b-under', async (n) => go(n, b2b.x0 + 420, 870, 250)],
       ['02c-pots', async (n) => go(n, b2c.x0 + 70, 760, 150)],
       ['03-three', async (n) => go(n, b3.x0 + 120, 740, 200)],
-      ['03-queue', async (n) => { await h.stand(b3.x0 + 890, 740, 100); await h.key('ArrowRight', 900); await h.step(2500); await h.shot(n + '-a-behind-him'); await h.key('ArrowLeft', 120); await h.step(300); await h.shot(n + '-b-he-looks'); }],
-      ['03-step', async (n) => { await h.stand(b3.x0 + 890, 740, 100); await h.key('ArrowRight', 900); await h.step(1500); await h.put(M.deadEnd.step.x - 30, 596); await h.key('ArrowRight', 100); await h.step(500); await h.shot(n + '-second'); await h.key('ArrowLeft', 100); await h.step(300); await h.shot(n + '-second-looks-back'); await h.put(M.deadEnd.x0 + 330, M.deadEnd.y); await h.key('ArrowLeft', 100); await h.step(300); await h.shot(n + '-dead-end'); }],
+      // (played by thumb: past the three, still at the stump, then he looks round)
+      ['03-queue', async (n) => { await h.stand(b3.x0 + 890, 740, 100); await h.key('ArrowRight', 720); await h.step(1200); await h.shot(n + '-a-still-for-the-sparkle'); await h.step(2400); await h.shot(n + '-b-behind-him'); await h.key('ArrowLeft', 60); await h.step(500); await h.shot(n + '-c-he-looks'); }],
+      ['03-step', async (n) => { await h.stand(b3.x0 + 890, 740, 100); await h.key('ArrowRight', 720); await h.step(3000); await h.put(M.deadEnd.step.x - 30, 596); await h.key('ArrowRight', 60); await h.step(900); await h.shot(n + '-second'); await h.key('ArrowLeft', 60); await h.step(900); await h.shot(n + '-second-looks-back'); await h.put(M.deadEnd.x0 + 300, M.deadEnd.y); await h.key('ArrowLeft', 100); await h.step(400); await h.shot(n + '-dead-end'); }],
       ['03b-bank', async (n) => go(n, beat('3b').x0 + 330, 650, 200)],
       ['04-fork', async (n) => go(n, beat('3b').x1 - 130, 670, 250)],
       ['04-over', async (n) => go(n, b4.x0 + 300, 680, 200)],
