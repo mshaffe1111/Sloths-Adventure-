@@ -5,7 +5,7 @@
  * The buffered path ignores World 5's webs (WEB_JUMP), World 3's spore clouds (drowsyJump) and every later jump modifier; it also
  * skips the landing step below it, so a crumbling platform landed on with a buffered press never starts to crumble.
  *
- * Proves, on the real 5-6 inside one of its webs: the same jump is weaker pressed on the ground than pressed 2 frames before landing.
+ * Proves, in the real engine inside a web: the same jump is weaker pressed on the ground than pressed 2 frames before landing.
  * Fixed looks like: one take-off function used by both paths (same vy for the same place and state), and the landing effects
  * (crumble timer, bounce) run before a buffered jump leaves.
  *
@@ -14,11 +14,21 @@
 import { makeEngine, standOn, step, type Eng } from './engineCoreHarness.ts';
 import { zoneDrag, inZone } from './zones.ts';
 import { PHYS } from './physics.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { buildStage } from './stageGenerator.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-/** a solid platform of 5-6 whose top is inside a web, and an x on it inside that web */
+/** the stage it is played on: the first ordinary one that holds a web over a solid floor; with none (12-22: the old generated 5-6 held the last webs, and
+ *  its new hand-made level has none), an ordinary stage with the engine's own web zone laid over its widest floor. The rule is the zone's, not a stage's */
+const WEB_STAGE = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret).find((l) => (buildStage(l, 0).zones ?? []).some((z) => z.kind === 'web'))?.id;
+const STAGE = WEB_STAGE ?? '2-1';
+/** a solid platform whose top is inside a web, and an x on it inside that web */
 function webSpot(e: Eng) {
+  if (!WEB_STAGE) {
+    const pl = e.platforms.filter((q: any) => q.type === 'solid' && q.width < 1200).sort((a: any, b: any) => b.width - a.width)[0];
+    e.currentStage.zones = [{ kind: 'web', x: pl.x, y: pl.y - 120, w: pl.width, h: 160 }];
+  }
   const zones = e.currentStage.zones;
   for (const z of zones.filter((q: any) => q.kind === 'web')) {
     for (const pl of e.platforms) {
@@ -28,12 +38,12 @@ function webSpot(e: Eng) {
       }
     }
   }
-  throw new Error('5-6 has no platform inside a web');
+  throw new Error(`${STAGE} has no platform inside a web`);
 }
 
 test('A-04 a jump pressed just before landing in a web is the same jump as one pressed standing in it', () => {
   // pressed standing on the ground
-  const a = makeEngine('5-6');
+  const a = makeEngine(STAGE);
   const sa = webSpot(a.e);
   standOn(a.e, sa.pl, sa.x);
   step(a.e, 3);
@@ -46,7 +56,7 @@ test('A-04 a jump pressed just before landing in a web is the same jump as one p
   }
 
   // pressed in the air just above the same spot, with no second jump left: the press is buffered and fires as he lands
-  const b = makeEngine('5-6');
+  const b = makeEngine(STAGE);
   const sb = webSpot(b.e);
   standOn(b.e, sb.pl, sb.x);
   step(b.e, 3);

@@ -134,9 +134,9 @@ function leap(sim: RealPlay, from: { x: number; y: number }, x: number, gapF: nu
   return { x: sim.p.x, y: sim.p.y };
 }
 /** the same with the trolley kept away every frame */
-function leapWith(sim: RealPlay, from: { x: number; y: number }, x: number, gapF: number, away: () => void): { x: number; y: number } {
+function leapWith(sim: RealPlay, from: { x: number; y: number }, x: number, gapF: number, away: () => void, at: (x: number, y: number) => void): { x: number; y: number } {
   const f = sim.frame.bind(sim);
-  sim.frame = ((pad?: Parameters<typeof f>[0]) => { away(); return f(pad); }) as typeof sim.frame;
+  sim.frame = ((pad?: Parameters<typeof f>[0]) => { away(); const r = f(pad); at(sim.p.x, sim.p.y); return r; }) as typeof sim.frame;
   return leap(sim, from, x, gapF);
 }
 const TRIES = Array.from({ length: 11 }, (_, i) => 6 + i * 2);
@@ -158,14 +158,17 @@ test("the first ride IS the way (the lead, 12-22: red while his glide can cross 
   for (const s of SETTINGS) played(s, () => {
     const g = MARKS_56[s].rides[0];
     const over: string[] = [];
-    for (const lip of [0, 8, 16]) for (const k of TRIES) {
+    let far = 0;
+    // (a full run first; from before the lip to past it, the second jump from early to the last of his fall)
+    for (const lip of [-20, 0, 12]) for (const k of Array.from({ length: 16 }, (_, i) => 8 + i * 4)) {
       const sim = new RealPlay('5-6', 1);
       const w5 = (sim.e as unknown as { w5: { trolleyView: ReadonlyArray<{ tr: { body?: number } }> } }).w5;
       const body = sim.platforms.find((q) => q.id === w5.trolleyView[0].tr.body)!;
-      const end = leapWith(sim, { x: g.x0 - 260, y: g.y }, g.x0 + lip, k, () => { body.y = -9000; });
+      const end = leapWith(sim, { x: g.x0 - 330, y: g.y }, g.x0 + lip, k, () => { body.y = -9000; }, (x, y) => { if (y <= g.y) far = Math.max(far, x - g.x0); });
       if (end.x >= g.x1 - 20 && Math.abs(end.y - g.y) < 4) over.push(`from +${lip}, second jump ${k} frames on`);
     }
     assert.deepEqual(over, [], `${s}: the gap is ${g.x1 - g.x0} px`);
+    assert.ok(far > 520 && far < g.x1 - g.x0 - 19, `${s}: his best flight is ${far.toFixed(0)} px over a gap of ${g.x1 - g.x0}`);
   });
 });
 
