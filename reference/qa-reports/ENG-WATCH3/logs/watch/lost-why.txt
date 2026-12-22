@@ -1,0 +1,13 @@
+1-3:kid:easy:checkpoint: sent 21.6 s, gone after 9.0 s (danger 0.3 s; up: lesson:foe:0 2.5 s; also waiting: engine:Off he glides, no)
+5-6:child:normal:tough: sent 94.6 s, gone after 11.4 s (danger 4.0 s; up: lesson:eagle:0 11.5 s; also waiting: none)
+6-9:kid:easy:heart: sent 23.2 s, gone after 9.0 s (danger 2.4 s; up: engine:A caiman! Too tough 1.4 s, lesson:tough:0 6.5 s; also waiting: engine:A tayra! It's qui, lesson:tough:0, lesson:checkpoint:0)
+8-9:adult:normal:heart: sent 30.6 s, gone after 10.2 s (danger 2.6 s; up: lesson:tough:0 2.1 s, lesson:gap:0 1.5 s, engine:So dark. Follow the 5.2 s; also waiting: lesson:gap:0, engine:So dark. Follow t)
+8-9:child:normal:checkpoint: sent 52.6 s, gone after 9.0 s (danger 2.5 s; up: lesson:climb:1 8.4 s; also waiting: lesson:heart:0, engine:So dark. Follow t, lesson:climb:1)
+8-9:kid:easy:checkpoint: sent 42.0 s, gone after 10.2 s (danger 2.7 s; up: lesson:climb:1 10.2 s; also waiting: none)
+9-3:adult:normal:eagle: sent 71.4 s, gone after 10.2 s (danger 6.4 s; up: lesson:climb:0 10.2 s; also waiting: lesson:swing:1)
+9-3:adult:normal:checkpoint: sent 42.8 s, gone after 12.6 s (danger 10.2 s; up: lesson:swing:0 8.9 s; also waiting: lesson:gap:0, struggle:death:30, lesson:swing:0)
+9-6:kid:easy:climb: sent 65.0 s, gone after 10.2 s (danger 1.3 s; up: lesson:swing:0 10.0 s; also waiting: lesson:swing:0, engine:goal.late)
+10-5:adult:normal:bounce: sent 102.2 s, gone after 9.0 s (danger 0.2 s; up: lesson:eagle:0 9.1 s; also waiting: lesson:tough:0, lesson:checkpoint:0)
+10-6:child:normal:power: sent 92.2 s, gone after 9.0 s (danger 0.9 s; up: lesson:eagle:0 9.0 s; also waiting: lesson:tough:0, engine:Lightning strikes, lesson:eagle:0)
+10-7:child:normal:checkpoint: sent 27.0 s, gone after 10.1 s (danger 4.2 s; up: lesson:foe:0 6.4 s, lesson:eagle:0 3.8 s; also waiting: lesson:eagle:0, struggle:death:32)
+10-8:child:normal:crumble: sent 8.8 s, SAID

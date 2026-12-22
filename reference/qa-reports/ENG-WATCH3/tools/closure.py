@@ -1,6 +1,8 @@
-# every test file that reaches one of the given files by its imports.  python3 closure.py <root> <file> [<file> ...]
+# every test file that reaches one of the given files by its imports.  python3 closure.py <root> [--not-through a.ts,b.ts] <file> [<file> ...]
 import os, re, sys
-root = os.path.abspath(sys.argv[1]); want = {os.path.join(root, f) for f in sys.argv[2:]}
+av = sys.argv[1:]; stop = set()
+if '--not-through' in av: i = av.index('--not-through'); stop = set(av[i + 1].split(',')); del av[i:i + 2]
+root = os.path.abspath(av[0]); want = {os.path.join(root, f) for f in av[1:]}; stop = {os.path.join(root, f) for f in stop}
 files = []
 for d in ('src', 'tools'):
     for dp, dn, fn in os.walk(os.path.join(root, d)):
@@ -25,5 +27,6 @@ for t in sorted(f for f in files if '.test.' in f):
     while st:
         x = st.pop()
         if x in seen: continue
-        seen.add(x); st += g.get(x, ())
+        seen.add(x)
+        if x not in stop: st += g.get(x, ())
     if seen & want: print(os.path.relpath(t, root))

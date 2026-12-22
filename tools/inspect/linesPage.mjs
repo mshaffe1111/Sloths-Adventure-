@@ -5,7 +5,8 @@
 // (three steps in three times their time: the game at a THIRD of its speed; past three steps a frame the engine drops the rest).
 // The bot's thumb runs on the stage's own steps, so the PLAY is the same at every speed and only the cards can differ.
 //   node tools/inspect/linesPage.mjs --port 5199 --stages 4-7,4-8 [--bots adult:normal,kid:easy] [--shape upright|sideways] [--frame 33.34]
-//        [--seed 1] [--layout 1] [--out rows.jsonl] [--shots dir --draw]
+//        [--seed 1] [--layout 1] [--out rows.jsonl] [--why]
+//        [--draw --shots dir --cards story:L,lesson:rope:1] (a still at 2x of each named card, half a second after it lands; the play waits for it)
 // `vite --port N` runs in the tree under test, started AFTER its last checkout (vite serves a file changed since as a second module, and the
 // hook would sit on the wrong one). One line a card, then the bar: each of the stage's own lines and its wayside card ONCE and WHOLE.
 import { createRequire } from 'node:module';
@@ -14,7 +15,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const port = arg('--port', '5199'), stages = arg('--stages', '4-7').split(','), bots = arg('--bots', 'adult:normal,kid:easy').split(',');
 const orient = arg('--shape', 'upright'), frame = +arg('--frame', '33.34'), seed = arg('--seed', '1'), layout = arg('--layout', '1');
-const out = arg('--out', ''), shots = arg('--shots', ''), draw = process.argv.includes('--draw'), why = process.argv.includes('--why');
+const out = arg('--out', ''), shots = arg('--shots', ''), want = arg('--cards', '').split(',').filter(Boolean), draw = process.argv.includes('--draw'), why = process.argv.includes('--why');
 if (out) fs.writeFileSync(out, '');
 const vp = orient === 'upright' ? { width: 390, height: 844 } : { width: 844, height: 390 };
 const b = await chromium.launch();
@@ -61,11 +62,14 @@ function virtualClock([frame, draw, why]) {
 }
 
 /** a reader's hands, on the stage's time: a card that says it waits is tapped after 2 s, a find's card is closed after 2 s */
-function reader() {
+function reader(want) {
   const VC = window.__VC;
+  const shot = new Set();
   let since = -1, find = -1, was = '';
   VC.each = () => {
     const g = window.__E?.gameTime ?? 0;
+    const c = want.length ? window.__CARDS[window.__CARDS.length - 1] : null;
+    if (c?.land && !c.end && !shot.has(c.key) && want.includes(c.key) && g - c.land.g >= 0.5) { shot.add(c.key); window.__SHOT = c.key; VC.hold = true; }
     const bub = document.querySelector('.dg-bub');
     // (each card is read for itself: the tap's lesson can move from a card cut to the next one)
     if (bub?.textContent !== was) { was = bub?.textContent; since = -1; }
@@ -213,10 +217,17 @@ const wall = Date.now();
 await page.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=${stage}&layout=${layout}`, { timeout: 300000 });
 // (the page goes onto its own clock once the stage is up, and stands still while the bot's code loads)
 await page.waitForFunction(() => !!window.__PB?.hooked && !!window.__E, null, { timeout: 60000 });
-await page.evaluate((f) => { new Function(`return (${f})`)()(); window.__VC.start(); }, String(reader));
+await page.evaluate(([f, want]) => { new Function(`return (${f})`)()(want); window.__VC.start(); }, [String(reader), shots ? want : []]);
+if (shots) fs.mkdirSync(shots, { recursive: true });
 let st;
 for (;;) {
   await new Promise((r) => setTimeout(r, 250));
+  const card = shots ? await page.evaluate(() => window.__SHOT ?? null) : null;
+  if (card) {
+    await page.waitForTimeout(400).catch(() => {});
+    await page.screenshot({ path: `${shots}/${stage}-${setting}-${orient}-${card.replace(/[^a-z0-9.]+/gi, '-').slice(0, 40)}.jpg`, type: 'jpeg', quality: 80 });
+    await page.evaluate(() => { window.__SHOT = null; window.__VC.hold = false; });
+  }
   st = await page.evaluate(() => ({ done: window.__PB.done, err: window.__PB.err, g: window.__E.gameTime, x: Math.round(window.__E.player.x), steps: window.__PB.frames, frames: window.__VC.frames }));
   if (st.done || st.g > 1200 || Date.now() - wall > 600000) break;
 }
