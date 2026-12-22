@@ -165,6 +165,32 @@ export function roomFaults(row: RoomsRow, st: { platforms: readonly Floorish[]; 
   return out;
 }
 
+// ───────────────────────────── a fall ─────────────────────────────
+
+/** has a fall at this height left the room by its foot: a miss */
+export const outOfFoot = (r: RoomRow, y: number): boolean => y > r.bottom + ROOM.under;
+/** how far left and right he may be in a room with his feet at y: its sides are walls to him, but for its door out while it is open there */
+export function roomSides(r: RoomRow, y: number): [number, number] {
+  const right = r.out.x >= r.door.x, open = !r.out.up && y <= r.out.floor + 10 && y >= r.out.floor - ROOM.doorHigh;
+  return [!right && open ? -Infinity : r.x0 + ROOM.side, right && open ? Infinity : r.x1 - ROOM.side];
+}
+/**
+ * Does a fall from (x, y) in one of these rooms only put him back at its door? Either it is the room's miss (no heart, no life: he is set
+ * down there), or he comes down on the very floor its door in stands on. He stands in the room there (W5Rooms.roomAt), its sides hold him on
+ * the way down; any other floor under him before its foot is passed, or an open door to fall out by, makes it a fall like any other. For
+ * what judges a fall on the stage as laid (levelCheck.ts). `foot`: how far past a floor's end his middle still stands on it
+ */
+export function fallsToDoor(rooms: readonly RoomRow[], x: number, y: number, floors: ReadonlyArray<Pick<Platform, 'x' | 'y' | 'width'>>, foot: number, from = x): boolean {
+  const r = rooms.find((q) => from >= q.x0 && from < q.x1 && y > q.top && y <= q.bottom);
+  if (!r) return false;
+  // (a door out at his height or under it is open to him somewhere on the way down)
+  const [lo, hi] = roomSides(r, y <= r.out.floor + 10 ? r.out.floor : y), at = Math.max(lo, Math.min(hi, x));
+  if (at < r.x0 || at >= r.x1) return false;
+  let first: Pick<Platform, 'x' | 'y' | 'width'> | null = null;
+  for (const f of floors) if (f.y > y && !outOfFoot(r, f.y) && at > f.x - foot && at < f.x + f.width + foot && (!first || f.y < first.y)) first = f;
+  return !first || (Math.abs(first.y - r.door.floor) < 1 && r.door.x > first.x && r.door.x < first.x + first.width);
+}
+
 // ───────────────────────────── the run ─────────────────────────────
 
 export interface RoomsHost {
@@ -260,10 +286,7 @@ export class W5Rooms {
   /** the room's sides are walls to him, but for its door out: he never drifts out of the picture from up in it, and the door he came in by
    *  has shut behind him */
   private hold(r: RoomRow, p: PlayerState): void {
-    const M = ROOM.side, right = r.out.x >= r.door.x;
-    const atOut = p.y <= r.out.floor + 10 && p.y >= r.out.floor - ROOM.doorHigh;
-    const open = atOut && !r.out.up;
-    const lo = !right && open ? -Infinity : r.x0 + M, hi = right && open ? Infinity : r.x1 - M;
+    const [lo, hi] = roomSides(r, p.y);
     if (p.x < lo) Object.assign(p, { x: lo, vx: Math.max(0, p.vx) });
     if (p.x > hi) Object.assign(p, { x: hi, vx: Math.min(0, p.vx) });
   }
@@ -349,7 +372,7 @@ export class W5Rooms {
     this.record(r, h, dt);
     // THE MISSES
     let why = this.pendingMiss;
-    if (p.y > r.bottom + ROOM.under) why ??= 'fall';
+    if (outOfFoot(r, p.y)) why ??= 'fall';
     if (r.sit === 'wiggle' ? this.wasHeld && !h.held && !h.sat : h.held) why ??= 'sit';
     if (!why && r.touch?.some((b) => p.x + 14 > b.x0 && p.x - 14 < b.x1 && p.y > b.y0 && p.y - 70 < b.y1)) why = 'touch';
     this.wasHeld = h.held || (this.wasHeld && h.sat);
