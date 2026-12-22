@@ -1,0 +1,29 @@
+{"bot":"kid","s":"normal","seed":1,"ok":true,"end":"shrine","time":60.8,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,2],"secs":[2.4,2.9,2.2,2.4,1.5,6.5,5.4,2.2,2.5,7.5,4.3],"why":["11:fall"]}
+{"bot":"kid","s":"normal","seed":2,"ok":true,"end":"shrine","time":60.1,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[2.6,3,2.2,2.9,1.5,4.7,4.8,2.7,2,7.6,2.7],"why":[]}
+{"bot":"kid","s":"normal","seed":3,"ok":false,"end":"shrine","time":60.1,"rescues":1,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,5],"secs":[2.2,2.8,2.5,2.8,1.5,4.4,4.9,2.2,2.4,7.7,6],"why":["11:fall","11:fall","11:fall","11:fall"]}
+{"bot":"kid","s":"easy","seed":1,"ok":true,"end":"shrine","time":62.3,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,2],"secs":[2,2.6,2.2,2.7,1.5,4.1,5.2,2.9,2,5.4,3.6],"why":[]}
+{"bot":"kid","s":"easy","seed":2,"ok":true,"end":"shrine","time":65.5,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,2],"secs":[2,2.8,2.6,2.8,1.5,5.1,5.4,2,2.3,9.5,4.7],"why":["11:fall"]}
+{"bot":"kid","s":"easy","seed":3,"ok":true,"end":"shrine","time":63.5,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,2],"secs":[2,2.5,2.1,2.7,1.5,4.6,5.4,2.3,2,9.4,5.5],"why":["11:fall"]}
+{"bot":"adult","s":"normal","seed":1,"ok":true,"end":"shrine","time":58.7,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[2.4,2.6,2.8,2.9,1.5,4.5,5.3,2.4,2.6,7.6,3.4],"why":[]}
+{"bot":"adult","s":"normal","seed":2,"ok":true,"end":"shrine","time":58.6,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[2.3,2.6,1.9,2.7,1.5,3.2,4.8,2.4,2.7,7.7,3],"why":[]}
+{"bot":"adult","s":"normal","seed":3,"ok":true,"end":"shrine","time":54.6,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[2.4,2.9,2.3,2.9,1.5,3.4,4.8,2.6,2.4,7.7,3.1],"why":[]}
+{"bot":"adult","s":"easy","seed":1,"ok":true,"end":"shrine","time":56.1,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[2.3,2.8,2.3,2.7,1.5,4.8,5.3,3.2,2.4,5.4,3.1],"why":[]}
+{"bot":"adult","s":"easy","seed":2,"ok":true,"end":"shrine","time":56.6,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[2.4,2.6,2.3,2.8,1.5,3.4,5.3,2.7,2.5,9.6,3.2],"why":[]}
+{"bot":"adult","s":"easy","seed":3,"ok":true,"end":"shrine","time":53.8,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,2],"secs":[2.4,2.8,2.6,2.8,1.5,3,5.4,2.4,2.8,5.4,4.8],"why":["11:fall"]}
+COUNTS runs 12 bad 1
+{"bot":"child","s":"normal","seed":1,"ok":true,"end":"shrine","time":110.6,"rescues":0,"lives":0,"tries":[2,1,1,1,1,1,1,1,1,1,5],"secs":[7.4,2.9,2.1,3.5,3.4,6.6,6.2,5.8,2.4,7.7,14.7],"why":["1:fall","11:fall","11:fall","11:fall","11:fall"]}
+{"bot":"child","s":"normal","seed":2,"ok":true,"end":"shrine","time":111.6,"rescues":0,"lives":0,"tries":[1,1,2,1,1,1,1,1,1,1,4],"secs":[3.4,3.6,3.2,2.8,6.2,13.5,5.4,4.4,4.3,8.1,14],"why":["11:fall","11:fall","11:fall"]}
+{"bot":"child","s":"normal","seed":3,"ok":true,"end":"shrine","time":99.6,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,2],"secs":[4.1,3.6,3,2.5,4.5,5.2,5.2,9.3,4.4,7.6,4.8],"why":["11:fall"]}
+{"bot":"child","s":"easy","seed":1,"ok":true,"end":"shrine","time":79.5,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,2,1,1],"secs":[2.9,3.6,4.9,2.7,2.1,4.1,5.4,3.6,5.4,5.8,5.1],"why":["10:fall"]}
+{"bot":"child","s":"easy","seed":2,"ok":true,"end":"shrine","time":77.4,"rescues":0,"lives":0,"tries":[1,2,1,1,1,1,1,1,1,1,1],"secs":[6.4,4.1,4.4,2.4,3.7,2.7,6.1,3.8,3.4,9.5,2.8],"why":["2:fall"]}
+{"bot":"child","s":"easy","seed":3,"ok":true,"end":"shrine","time":82.2,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,2,2,1],"secs":[3,2.7,3,2.8,3.4,3.1,5.4,7.3,6.5,10.4,3.4],"why":["10:fall","8:fall"]}
+{"bot":"middle","s":"normal","seed":1,"ok":true,"end":"shrine","time":58.6,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[1.9,2.8,2.7,2.9,1.9,4.3,5.7,3,2.9,7.6,3.5],"why":[]}
+{"bot":"middle","s":"normal","seed":2,"ok":true,"end":"shrine","time":68.7,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,3],"secs":[2.6,2.6,2.3,2.8,1.5,4.8,5.9,3.8,2.3,8,6.7],"why":["11:fall","11:fall"]}
+{"bot":"middle","s":"normal","seed":3,"ok":true,"end":"shrine","time":68.3,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[4.1,2.8,2.3,2.9,1.5,4.2,5.8,4.6,3.4,7.6,3.5],"why":[]}
+{"bot":"middle","s":"easy","seed":1,"ok":true,"end":"shrine","time":60.9,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[3.7,3.7,2.4,3.2,1.5,2.9,5.3,4.1,2.8,5.4,2.8],"why":[]}
+{"bot":"middle","s":"easy","seed":2,"ok":true,"end":"shrine","time":61.7,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[2.9,2.8,2,3.2,3.3,2.5,5.4,3.6,2.4,6.1,3.7],"why":[]}
+{"bot":"middle","s":"easy","seed":3,"ok":true,"end":"shrine","time":62.8,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,2,1,1,1],"secs":[2.6,2.8,2.2,2.8,1.7,2.3,5.2,3,2.8,9.6,2.9],"why":[]}
+{"bot":"expert","s":"normal","seed":1,"ok":true,"end":"shrine","time":62.1,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[2.8,3.1,2.6,2.8,2.7,2.7,5.4,3.5,2.8,8.4,1.9],"why":[]}
+{"bot":"expert","s":"normal","seed":2,"ok":true,"end":"shrine","time":59.9,"rescues":0,"lives":0,"tries":[1,1,1,1,1,1,1,1,1,1,1],"secs":[3.1,3.1,3,3.1,1.5,2.3,4.8,3,2.8,7.7,4.4],"why":[]}
+{"bot":"expert","s":"normal","seed":3,"ok":true,"end":"shrine","time":64.7,"rescues":0,"lives":0,"tries":[1,1,2,1,1,1,1,1,1,1,1],"secs":[2.5,2.6,2.1,2.8,1.5,2.4,5.3,3,3.2,7.7,3.7],"why":[]}
+COUNTS runs 15 bad 0

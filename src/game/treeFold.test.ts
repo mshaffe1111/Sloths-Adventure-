@@ -11,7 +11,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type Climb, type DirectLayout, type Floor } from './direct/lay.ts';
 import type { NetRow } from './direct/netLay.ts';
 import { TREE_TOY } from './direct/rudeHarness.ts';
-import { withFixtureConfig, type RealPlay } from './realPlay.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
@@ -19,6 +19,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 const { CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
 const { RUDE_SKILL } = await import('../../tools/inspect/rudeBot.ts');
+const { isTree } = await import('../../tools/inspect/treePlan.ts');
 
 const G = 1900, UP = 340, L0 = 300, R0 = 1900;
 const y = (k: number) => G - k * UP;
@@ -82,3 +83,9 @@ test('planted: no plan: the tree is not climbed clean (RED for the proof)', () =
   RUDE_SKILL.ways = false;
   try { for (const seed of [1, 2]) { const { r } = climb('adult', 'normal', seed, 90); assert.ok(r.end !== 'shrine' || r.rescues > 0, `seed ${seed}: ${r.end}, rescues ${r.rescues}`); } } finally { RUDE_SKILL.ways = true; }
 }));
+// (ENG-W5G 12-22: the first plan read every stage that travels up, and took 4-5's nets from the net bot: netFarBots, keepBots and offWay went red)
+test('only a tree is read as one: every other climb in the game is left to the bots as they were', () => {
+  onFold(() => assert.ok(isTree(new RealPlay(TREE_TOY, 1).stage), 'the toy is a tree'));
+  const up = ['1-4', '2-6', '4-1', '4-5', '4-6', '6-8', '7-2', '9-2', '10-2'].map((id) => ({ id, st: new RealPlay(id, 1).stage as { config: { travel?: string } } }));
+  for (const { id, st } of up) { assert.equal(st.config.travel, 'up', `${id} travels up`); assert.ok(!isTree(st), `${id} is no tree`); }
+});

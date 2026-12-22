@@ -1,6 +1,7 @@
 // The toy bar for ENG-W5D's toys (5-65 jelly, 5-66 the cake hill, 5-67 cookies, 5-68 sniffs and the ribbon, 5-69 the big table with LET IT
 // BREAK): every cast bot (castBots.ts castRun), both settings, the seeds given; one JSON line a run, then a COUNTS line. bad = not a clean
-// pass (the shrine, its goal, no rescue, no life lost), or set down in a sit past SOFT.easyUp on Easy, or a fall while the sniff has him.
+// pass (on 5-96, a real drop, a life lost on Normal is the piece at work, not bad;
+// the shrine, its goal, no rescue, no life lost), or set down in a sit past SOFT.easyUp on Easy, or a fall while the sniff has him.
 //   npx tsx tools/engine/w5dtoybar.ts 5-65,5-66,5-67,5-68,5-69 1-12
 import '../../src/game/headlessDom.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
@@ -8,7 +9,7 @@ import { withFixtureConfig, type RealPlay } from '../../src/game/realPlay.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { SOFT } from '../../src/game/w5Kit.ts';
-import { FEAST_TOYS } from '../../src/game/direct/feastHarness.ts';
+import { FEAST_TOYS, RUN_TOY } from '../../src/game/direct/feastHarness.ts';
 import type { DirectLayout, Setting } from '../../src/game/direct/lay.ts';
 const { castRun, CAST_BOTS } = await import('../inspect/castBots.ts');
 const { firstTimer } = await import('../inspect/firsttimer.ts');
@@ -41,7 +42,7 @@ for (const toy of toys) {
         flying = fl;
       } });
       const r = castRun(bot, s, toy, seed);
-      const ok = r.pass && r.rescues === 0 && r.lives === 0 && r.hits === 0 && air === 0 && !(s === 'easy' && most > SOFT.easyUp + 0.1);
+      const ok = r.pass && r.rescues === 0 && (r.lives === 0 || (toy === RUN_TOY && s === 'normal')) && r.hits === 0 && air === 0 && !(s === 'easy' && most > SOFT.easyUp + 0.1);
       runs++;
       if (!ok) { bad++; badBy[toy] = (badBy[toy] ?? 0) + 1; }
       console.log(JSON.stringify({ toy, bot, setting: s, seed, end: r.end, pass: r.pass, rescues: r.rescues, lives: r.lives, hits: r.hits, time: +r.time.toFixed(1), sits, held: +most.toFixed(2), sniffs, air, flung, ok }));

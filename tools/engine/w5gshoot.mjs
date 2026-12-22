@@ -42,6 +42,8 @@ const SCENES = {
     await h.page.keyboard.down('ArrowDown'); await h.page.keyboard.down('ArrowRight');
     await until(h, () => window.__engine().player.x > 690); await h.shot('2-going-under', st);
     await until(h, () => window.__engine().player.x > 830); await h.page.keyboard.up('ArrowDown'); await h.step(200); await h.shot('3-a-bump-under-it', st);
+    // (and under a cup: it rides up on him and hops)
+    await until(h, () => { const e = window.__engine(), c = e.w5.rude.view.w.cloths[0], a = c.x0 + 24, w = c.x1 - c.x0 - 48, n = Math.max(2, Math.floor(w / 130)); return [...Array(n).keys()].some((i) => { const d = a + ((i + 0.5) * w) / n - e.player.x; return d > -4 && d < 8; }); }, 6000); await h.shot('3b-the-cups-hop', st);
     await until(h, () => window.__engine().player.x > 1020); await h.shot('4-coming-out', st);
     await h.page.keyboard.up('ArrowRight');
     await h.stand(850, 828, 500); await h.key('ArrowRight', 100); await h.shot('5-on-the-cloth', st);

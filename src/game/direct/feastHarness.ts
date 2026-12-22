@@ -6,6 +6,7 @@
  * 5-66 (`?fixture=hill`)     sugar cubes up a cake hill, a sleeping beetle with cream both sides of it, a second beetle, down the far side
  * 5-67 (`?fixture=cookies`)  one cookie over a low drop, then four in a row over a long low floor
  * 5-68 (`?fixture=sniff`)    three cakes he sniffs, far apart, then a ledge and a hanging ribbon down
+ * 5-96 (`?fixture=cookierun`)  a run of three over a REAL DROP, dropped onto from a ledge he can't hop back to (Easy: a low floor under it)
  * 5-69 (`?fixture=feast`)    the big table: tablecloth and the far table, LET IT BREAK, an icing slope down, home
  *
  * Read by feastRow.test.ts, feastPlay.test.ts and tools/engine/w5dtoybar.ts.
@@ -13,7 +14,7 @@
 import type { DirectLayout, Setting } from './lay.ts';
 import { COOKIE, CUBE, DROP, JELLY } from '../w5Feast.ts';
 
-export const JELLY_TOY = '5-65', HILL_TOY = '5-66', COOKIE_TOY = '5-67', SNIFF_TOY = '5-68', FEAST_TOY = '5-69';
+export const JELLY_TOY = '5-65', HILL_TOY = '5-66', COOKIE_TOY = '5-67', SNIFF_TOY = '5-68', FEAST_TOY = '5-69', RUN_TOY = '5-96';
 
 const bridgeW = (n: number) => n * JELLY.w + (n - 1) * JELLY.gap;
 /** the air between a bank and an end jelly (px) */
@@ -78,6 +79,23 @@ export function cookieToyLayout(_s: Setting): DirectLayout {
   };
 }
 
+/** the cookie run over a real drop (the lead, 12-22): the near ledge `up` over the cookies, three of them, the far ledge level with them */
+export const RUN_ROW = {
+  width: 3000, height: 1400, spawn: 160, exit: 2750, near: 640, up: 240, edge: 1200, flag: 850, side: 50, n: 3, apart: 60, low: 80,
+} as const;
+export function runToyLayout(s: Setting, o: Partial<{ up: number; side: number; n: number; flag: number; floors: Array<{ x0: number; x1: number; y: number }>; drop: false }> = {}): DirectLayout {
+  const T = { ...RUN_ROW, ...o }, y = T.near + T.up, x0 = T.edge + T.side, b = x0 + T.n * COOKIE.w + (T.n - 1) * T.apart + T.side;
+  const under = o.floors ?? (s === 'easy' ? [{ x0: T.edge, x1: b, y: y + T.low }] : []);
+  return {
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.near }, exit: { x: T.exit, floor: y },
+    beats: [
+      { name: 'A the high ledge', x0: 0, x1: T.edge, cloths: [{ x0: 0, x1: T.edge, y: T.near, cake: true }], flags: [{ x: T.flag, floor: T.near }] },
+      { name: 'B the run', x0: T.edge, x1: b, cloths: under, cookies: [{ x0, y, n: T.n, apart: T.apart, ...(o.drop === false ? {} : { drop: true as const }) }] },
+      { name: 'C home', x0: b, x1: T.width, cloths: [{ x0: b, x1: T.width, y, cake: true }], flags: [{ x: b + 300, floor: y }] },
+    ],
+  };
+}
+
 export const SNIFF_ROW = {
   width: 4000, height: 1700, spawn: 160, exit: 3700, floor: 800, cakes: [600, 1300, 2000], ledge: 2700, ribbon: 24, low: 1240,
 } as const;
@@ -121,5 +139,5 @@ export function feastToyLayout(_s: Setting): DirectLayout {
 }
 
 export const FEAST_TOYS: Record<string, (s: Setting) => DirectLayout> = {
-  [JELLY_TOY]: jellyToyLayout, [HILL_TOY]: hillToyLayout, [COOKIE_TOY]: cookieToyLayout, [SNIFF_TOY]: sniffToyLayout, [FEAST_TOY]: feastToyLayout,
+  [JELLY_TOY]: jellyToyLayout, [HILL_TOY]: hillToyLayout, [COOKIE_TOY]: cookieToyLayout, [SNIFF_TOY]: sniffToyLayout, [FEAST_TOY]: feastToyLayout, [RUN_TOY]: (s) => runToyLayout(s),
 };
