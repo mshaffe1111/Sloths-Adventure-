@@ -60,10 +60,10 @@ const answer: MakeRoom = (a) => ({
   name: '4 and its answer', rise: 200, way: [[302, 50], [214, 100], [126, 150]], top: 305, low: 10, door: 420, left: true,
   beat: { floors: [shelf(a, 350, 440, 0), slab(a, 0, 76, 200)], pads: [{ id: 'answer', echo: 'tune', at: LEAF.left.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }] },
 });
-/** 5 UNDER THE CLOTH: a cupboard stands on it, to 316 px up: there is no over */
+/** 5 UNDER THE CLOTH: a cupboard stands on it, to 316 px up and down to 24 px over the cloth (at 200 deep he crossed on the cloth, lying down in a slot of 44: ENG-W5H): there is no over */
 const cloth: MakeRoom = (a) => ({
   name: '5 under the cloth', rise: 0, way: [[340, 0], [100, 0]], top: 325, low: 10, door: 410, left: true,
-  beat: { floors: [shelf(a, 0, 440, 0), { ...ground(a, 120, 320, 316), thin: 200 }], cloths: [{ x0: a.x(120), x1: a.x(320), floor: a.y(0), low: true, id: 'under' }] },
+  beat: { floors: [shelf(a, 0, 440, 0), { ...ground(a, 120, 320, 316), thin: 220 }], cloths: [{ x0: a.x(120), x1: a.x(320), floor: a.y(0), low: true, id: 'under' }] },
 });
 /** 6 THIRSTY: the butler pours where he was; petals either side of the flower, so each pour is his own run past it. The bloom throws him up to the
  *  ledge, and he goes on up through the floor above */

@@ -1,5 +1,5 @@
 // 5-9's rooms under every cast bot (DIRECT-59): one JSON line a run (misses and seconds by room), then a COUNTS line.
-//   npx tsx tools/engine/d59bar.ts 1-12 [bots|all] [rooms by id]
+//   npx tsx tools/engine/d59bar.ts 1-12 [bots|all] [rooms by id|-] [normal|easy]
 import '../../src/game/headlessDom.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { withFixtureConfig, type RealPlay } from '../../src/game/realPlay.ts';
@@ -15,7 +15,8 @@ const { firstTimer } = await import('../inspect/firsttimer.ts');
 (await import('../inspect/timingEye.ts')).EYE.on = 'all';
 const [a, b] = (process.argv[2] ?? '1-12').split('-').map(Number);
 const bots = !process.argv[3] || process.argv[3] === 'all' ? Object.keys(CAST_BOTS) : process.argv[3].split(',');
-const only = process.argv[4]?.split(',');
+const only = !process.argv[4] || process.argv[4] === '-' ? undefined : process.argv[4].split(',');
+const settings = (bot: string) => (Object.keys(CAST_BOTS[bot]) as Setting[]).filter((q) => !process.argv[5] || q === process.argv[5]);
 // (laid on the rooms toy's id and config until the level has its own row)
 const id = ROOMS_TOY;
 DIRECT_LEVELS[id] = { id, layouts: [{ normal: build59('normal', only).layout, easy: build59('easy', only).layout }] };
@@ -34,16 +35,20 @@ for (const s of ['normal', 'easy'] as const) {
 }
 let runs = 0, bad = 0;
 withFixtureConfig(threadFixtureLevel(id), () => {
-  for (const bot of bots) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) for (let seed = a; seed <= (b ?? a); seed++) {
+  for (const bot of bots) for (const s of settings(bot)) for (let seed = a; seed <= (b ?? a); seed++) {
     setDifficulty(s);
     const names = build59(s, only).rooms.map((r) => r.name.split(' ')[0]);
     const secs = names.map(() => 0);
-    let why: string[] = [], n = 0, tries: number[] = [];
+    let why: string[] = [], n = 0, tries: number[] = [], stood = 0, at = [0];
+    /** a fall between the rooms: down over 100 px from where he last stood (his way only ever climbs there; the bots' own lift past a place is no fall), its x */
+    const falls: number[] = [];
     // (ONE run gives every number of its line; judged as castBots.ts castRun judges it)
     const c = firstTimer(id, seed, CAST_BOTS[bot][s]!, { route: routeOf(s), cap: 420, dotSetting: true, onFrame: (sim: RealPlay) => {
       const r = (sim.e as unknown as { w5: W5Play | null }).w5?.rooms;
       if (!r) return;
       if (r.at >= 0) secs[r.at] += 1 / 30;
+      if (r.at >= 0) stood = 0;
+      else if (sim.p.grounded) { if (stood && sim.p.y - stood > 100 && Math.abs(sim.p.x - at[0]) < 400) falls.push(Math.round(sim.p.x)); at = [sim.p.x]; stood = sim.p.y; }
       if (r.misses > n) { n = r.misses; why.push(`${names[r.at]}:${r.missed?.why}`); }
       tries = [...r.count];
     } });
@@ -52,7 +57,7 @@ withFixtureConfig(threadFixtureLevel(id), () => {
     const ok = c.end === 'shrine' && (!c.goal || c.goal.got >= c.goal.need) && c.rescues === 0 && lives === 0 && tries.length === names.length && tries.every((n) => n > 0);
     runs++;
     if (!ok) bad++;
-    console.log(JSON.stringify({ bot, s, seed, ok, end: c.end, time: +c.time.toFixed(1), rescues: c.rescues, ...(c.rescues ? { at: c.rescueXs, what: c.rescueWhat } : {}), lives, tries, secs: secs.map((q) => +q.toFixed(1)), why }));
+    console.log(JSON.stringify({ bot, s, seed, ok, end: c.end, time: +c.time.toFixed(1), rescues: c.rescues, ...(c.rescues ? { at: c.rescueXs, what: c.rescueWhat } : {}), lives, lost: why.length + falls.length, falls, tries, secs: secs.map((q) => +q.toFixed(1)), why }));
   }
 });
 console.log(`COUNTS runs ${runs} bad ${bad}`);

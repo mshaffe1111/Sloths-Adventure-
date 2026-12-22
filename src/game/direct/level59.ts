@@ -11,6 +11,8 @@ import { ROOM } from '../w5Rooms.ts';
 import { ROOMS_59, type At } from './level59Rooms.ts';
 
 type Pt = { x: number; y: number };
+/** everything past the turn stands this much higher than WELL writes it (px): there his road back must be past any jump from his road out */
+const TURN = 110;
 /** a room's way out stands this far inside its far side (px; the door is drawn on the line between two rooms) */
 const OUT = 40;
 
@@ -28,7 +30,7 @@ export const WELL = {
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
   post: [4080, 2161],
   /** (the foot far enough down that the last table has a whole screen of sky over it: the view stops at the world's top) */
-  foot: 4380, height: 4680, width: 5960, spawn: 160, exit: 5760,
+  foot: 4490, height: 4790, width: 5960, spawn: 160, exit: 5760,
   seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], same: [4210, 2161], view2: [4650, 2381], last: [5090, 2607], answered: [5090, 2943],
 } as const;
 type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
@@ -71,6 +73,8 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   /** a floor with a way under it: `thin` px deep */
   const t = (x0: number, x1: number, up: number, thin = 24): Floor => ({ ...g(x0, x1, up), thin });
   const by = (...q: Array<readonly [number, number]>) => { way.push(...q.map(([x, up]) => ({ x, y: y(up) }))); };
+  /** a gap between two landings, to be judged by eye: over one jump on Normal, well inside two; one easy jump on Easy */
+  const gap = s === 'easy' ? 110 : 190;
   const flag = (x: number, up: number) => ({ x, floor: y(up) });
   const at = (id: RoomId) => {
     const out = put(id, W[id][0], y(W[id][1])).y;
@@ -88,15 +92,24 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   beats.push({ name: 'the first landing', x0: 1880, x1: 2200, floors: [g(1880, 2040, 565), g(2040, 2200, 640)], flags: [flag(1960, 565)] });
   by([1960, 565], [2120, 640]);
   at('tune');
-  // (up two steps at its far end, and back left along the bough over the way he came)
-  beats.push({ name: 'the turn', x0: 2640, x1: 3120, floors: [g(2640, 2800, 840), g(2800, 2900, 900), g(2900, 3060, 960), g(3060, 3120, 1300), t(2640, 2830, 960)], flags: [flag(2980, 960)] });
-  by([2700, 840], [2850, 900], [2960, 960], [2800, 960]);
+  // (room 2's cookie again, two of them: on, and on. Then up and round, and back left over his own head by two gaps: short of one he is down on the
+  //  road under it, and goes round again. The road back is 230 over the road out, past any jump: at 120 he hopped straight up and never went round)
+  const out = { x0: 2640, x1: 3560, floors: [g(2640, 2750, 840), g(2750, 3090, 776), g(3090, 3320, 840), g(3320, 3400, 900), g(3400, 3480, 960), g(3480, 3560, 1020)], cookies: [{ x0: 2790, y: y(840), n: 2 }] };
+  by([2700, 840], [2920, 840], [3200, 840], [3360, 900], [3440, 960], [3520, 1020]);
+  less -= TURN;
+  beats.push({ name: 'the turn', ...out, floors: [...out.floors, g(3560, 3670, 960), g(3670, 3730, 1300), t(3560 - gap - 110, 3560 - gap, 960), t(2640, 3450 - 2 * gap, 960)], x1: 3730, flags: [flag(3620, 960)] });
+  by([3610, 960], [3505 - gap, 960], [2700, 960]);
   at('answer');
   at('cloth');
-  beats.push({ name: 'the vine, and he turns again', x0: 1360, x1: 1760, floors: [t(1400, 1760, 1160, 120), t(1360, 1400, 1800, 760), t(1530, 1760, 1500)], climbs: [{ x: 1500, top: y(1500), bottom: y(1160) }], flags: [flag(1640, 1160)] });
-  by([1640, 1160], [1500, 1160]);
-  way.push({ x: 1500, y: y(1500), rope: true });
-  by([1600, 1500]);
+  // (the cloth of room 5 again, with no lid on it; the vine; and a gap at its top, over the way he came)
+  beats.push({
+    name: 'the vine, and he turns again', x0: 1160, x1: 1760,
+    floors: [t(1200, 1760, 1160, 120), t(1160, 1200, 1800, 760), t(1310, 1420, 1500), t(1420 + gap, 1760, 1500)],
+    cloths: [{ x0: 1400, x1: 1610, floor: y(1160), id: 'landing' }], climbs: [{ x: 1270, top: y(1500), bottom: y(1160) }], flags: [flag(1690, 1160)],
+  });
+  by([1640, 1160], [1270, 1160]);
+  way.push({ x: 1270, y: y(1500), rope: true });
+  by([1390, 1500], [1450 + gap, 1500]);
   at('thirsty');
   // (over the whole of room 6, with a wall at its left end: turned the wrong way he meets it, never the drop back down)
   beats.push({ name: 'the floor above', x0: 1720, x1: 2200, floors: [t(1760, 2200, 1835), t(1720, 1760, 2060, 249)] });
@@ -114,8 +127,9 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   });
   by([2720, 2061], [2785, 2061], [2965, 2200], [3160, 2121]);
   at('empty');
-  beats.push({ name: 'the golden post', x0: 3730, x1: 4210, floors: [g(3730, 3970, 2121), g(3970, 4210, 2161)], flags: [flag(3800, 2121)] }); // (the post at WELL.post, 280 px on: two rests stand 260 apart at least)
-  by([3850, 2121], [4080, 2161]);
+  // (one gap before the post, over a hollow: the last place he can fall before the joke is told)
+  beats.push({ name: 'the golden post', x0: 3730, x1: 4210, floors: [g(3730, 4030 - gap, 2121), g(4030 - gap, 4030, 2051), g(4030, 4210, 2161)], flags: [flag(3790, 2121)] }); // (the post at WELL.post, 280 px on: two rests stand 260 apart at least)
+  by([3780, 2121], [4080, 2161]);
   at('same');
   // (the hard one, late: two flowers, right before the last room)
   at('view2');
