@@ -87,7 +87,7 @@
   },
   {
    "name": "jelly",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one plump wobbly moulded jelly dessert, glossy grape purple, a low broad dome with soft fluted sides and a wide gently rounded top, shiny highlights, bouncy, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one plump wobbly moulded jelly dessert, glossy grape purple, a broad dome a little wider than it is tall with soft fluted sides and a wide gently rounded top, shiny highlights, bouncy, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, plate, dish, spoon, fruit, cream, cake, gelatin cubes, slime, monster",
    "w": 1024,
    "h": 640,
@@ -111,7 +111,7 @@
   },
   {
    "name": "cookie",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one long golden brown biscuit lying flat like a ledge, a straight level top, very dry, brittle and crumbly, ragged crumbling ends, several fine dark hairline cracks running down from its top edge, baked chocolate chips along its side, clearly about to break, four times as wide as it is tall, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one long golden brown biscuit lying flat like a ledge, a straight level top, very dry, brittle and crumbly, ragged crumbling ends, several fine dark hairline cracks running down from its top edge, baked chocolate chips along its side, clearly about to break, a little over three times as wide as it is tall, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, plate, stack, round cookie seen from above, bite, milk, soft, broken in two, wood, log, bread",
    "w": 1280,
    "h": 448,

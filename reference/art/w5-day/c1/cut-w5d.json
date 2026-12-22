@@ -1,0 +1,133 @@
+{
+ "note": "game px; ENG-W5D 12-22 10:56 AM: cut to its code (w5FeastArt.ts FEAST_FRAMES at 24902ea51), not the lead's first list; the SHAPE must match, 2x or more where the paint has it",
+ "exact": {
+  "cubeA": [
+   60,
+   60
+  ],
+  "cubeB": [
+   60,
+   60
+  ],
+  "cream": [
+   240,
+   40
+  ],
+  "jellyA": [
+   96,
+   70
+  ],
+  "jellyB": [
+   96,
+   70
+  ],
+  "jellyC": [
+   96,
+   70
+  ],
+  "jellyBig": [
+   240,
+   96
+  ],
+  "cookie": [
+   130,
+   40
+  ],
+  "cookieCrack1": [
+   130,
+   40
+  ],
+  "cookieCrack2": [
+   130,
+   40
+  ],
+  "crumbA": [
+   14,
+   14
+  ],
+  "crumbB": [
+   14,
+   14
+  ],
+  "crumbC": [
+   14,
+   14
+  ],
+  "icingTop": [
+   240,
+   60
+  ],
+  "beetleA": [
+   120,
+   78
+  ],
+  "beetleB": [
+   120,
+   78
+  ],
+  "cakeA": [
+   72,
+   74
+  ],
+  "cakeB": [
+   72,
+   74
+  ],
+  "cakeC": [
+   72,
+   74
+  ],
+  "ribbonBow": [
+   70,
+   56
+  ],
+  "ribbonMid": [
+   40,
+   128
+  ],
+  "ribbonTail": [
+   44,
+   70
+  ],
+  "clothTop": [
+   256,
+   48
+  ],
+  "clothFace": [
+   1024,
+   960
+  ],
+  "farFork": [
+   90,
+   420
+  ],
+  "farSpoon": [
+   100,
+   420
+  ],
+  "farTeapot": [
+   420,
+   340
+  ],
+  "farCup": [
+   260,
+   200
+  ],
+  "farCakes": [
+   240,
+   320
+  ]
+ },
+ "repeats": {
+  "icingTop": "x",
+  "clothTop": "x",
+  "ribbonMid": "y",
+  "clothFace": "xy"
+ },
+ "plain_ends": [
+  "cream"
+ ],
+ "not_painted": [
+  "icingBody"
+ ]
+}

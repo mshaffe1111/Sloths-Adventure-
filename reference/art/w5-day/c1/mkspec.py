@@ -42,14 +42,14 @@ gen('cube', 'one single big sugar cube, a hard solid square block with crisp str
     'bowl, spoon, two cubes, stack, ice, marshmallow, soft, melting, dice, dots')
 gen('cream', 'one long low bed of whipped cream lying on the ground, thick pillowy ivory swirls with soft pale rose shadows, a nearly level '
     'billowy top, gently rounded ends, ' + SOFT, 1664, 384, 'plate, cake, cherry, fruit, sugar cubes, cloud, snow, ice, bowl')
-gen('jelly', 'one plump wobbly moulded jelly dessert, glossy grape purple, a low broad dome with soft fluted sides and a wide gently '
+gen('jelly', 'one plump wobbly moulded jelly dessert, glossy grape purple, a broad dome a little wider than it is tall with soft fluted sides and a wide gently '
     'rounded top, shiny highlights, bouncy', 1024, 640, 'plate, dish, spoon, fruit, cream, cake, gelatin cubes, slime, monster', seeds=(11, 23, 37, 51))
 gen('jellybig', 'one very big wide wobbly moulded jelly dessert sitting flat on its base, glossy grape purple, two and a half times as wide as it is tall, soft fluted sides, '
     'a very broad smooth nearly level top across almost its whole width with no point, one soft highlight running along the top, bouncy', 1280, 576,
     'plate, dish, spoon, fruit, cream, cake, gelatin cubes, slime, monster, tall dome, peak, two jellies', seeds=(11, 23))
 # (the lead: it must say "I will crack" at a glance, so even the whole one shows hairline cracks)
 gen('cookie', 'one long golden brown biscuit lying flat like a ledge, a straight level top, very dry, brittle and crumbly, ragged crumbling ends, several fine dark '
-    'hairline cracks running down from its top edge, baked chocolate chips along its side, clearly about to break, four times as wide as it is tall', 1280, 448,
+    'hairline cracks running down from its top edge, baked chocolate chips along its side, clearly about to break, a little over three times as wide as it is tall', 1280, 448,
     'plate, stack, round cookie seen from above, bite, milk, soft, broken in two, wood, log, bread', seeds=(11, 23, 37, 51))
 gen('icing', 'one long straight horizontal strip of thick smooth glossy lilac icing seen from the side running the whole width, a perfectly '
     'straight level slippery shining top and short even rounded drips along its lower edge', 1536, 384,
