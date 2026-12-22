@@ -18,7 +18,7 @@ import { validateStage } from './levelCheck.ts';
 import { withGoals } from './goals.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
-import { RealPlay } from './realPlay.ts';
+import { levelConfig, RealPlay } from './realPlay.ts';
 import { BASKET, DARE_MOMENTS, DARE_TEACH, POST } from './w5Dare.ts';
 import { PORTRAIT_VIEW_W, WORLD_VIEW_H } from './cameraFollow.ts';
 import type { DarePiece } from './pieces/darePiece.ts';
@@ -74,10 +74,11 @@ test('what a post costs: the first nothing, each one after it more than the one 
   }
 });
 
-test('no hollow holds him: whoever drops into one of the first gaps, or the one in the basin, climbs out the far side with two jumps', () => {
+test('no hollow holds him: whoever drops into one of the first gaps climbs out the far side with two jumps', () => {
   for (const s of SETTINGS) played(s, () => {
-    const hollows = ['1 ', '2c'].flatMap((n) => { const F = L(s).beats.find((b) => b.name.startsWith(n))!.floors!; return F.filter((f, i) => i > 0 && i < F.length - 1 && F[i - 1].y < f.y - 100 && F[i + 1].y < f.y - 100); });
-    assert.equal(hollows.length, 3);
+    const F = L(s).beats[0].floors!;
+    const hollows = F.filter((f, i) => i > 0 && i < F.length - 1 && F[i - 1].y < f.y - 100 && F[i + 1].y < f.y - 100);
+    assert.equal(hollows.length, 2);
     for (const h of hollows) {
       const sim = new RealPlay('5-5', 1);
       sim.safe = false;
@@ -86,6 +87,15 @@ test('no hollow holds him: whoever drops into one of the first gaps, or the one 
       for (let k = 0; k < 8 && !out; k++) for (let i = 0; i < 40 && !out; i++) { sim.frame({ right: true, press: i === 6 || i === 15, jump: i >= 6 && i < 30 }); out = sim.p.grounded && sim.p.x > h.x1 && sim.p.y < h.y - 100; }
       assert.ok(out, `${s}: the hollow at ${h.x0} holds him`);
     }
+  });
+});
+
+test('no root wall hangs out of a bank: one with lower ground against its left is as wide as the 230 px piece painted down its face', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const P = generateStage(levelConfig('5-5'), s).platforms.filter((p) => p.type === 'solid' && p.height >= 90);
+    const walls = P.filter((p) => P.some((q) => q !== p && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y >= 60));
+    assert.ok(walls.length > 4, `${walls.length} walls`);
+    for (const p of walls) assert.ok(p.width >= 230, `${s}: the bank at ${p.x} is ${p.width} px wide`);
   });
 });
 
