@@ -13,6 +13,7 @@
 import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 import type { DarePiece } from '../../src/game/pieces/darePiece.ts';
 import type { Platform } from '../../src/game/types.ts';
+import { wayOn } from './wayOn.ts'; // ENG-BOTS2
 import { GLIDE } from '../../src/game/glide.ts';
 import { POST, steamAt, steamPeriod, type Steam } from '../../src/game/w5Dare.ts';
 import { eyeOf, type EyeHost, type TimingEye } from './timingEye.ts'; // ENG-BOTS2
@@ -74,7 +75,7 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad, eye:
     }
   }
   if (!p.grounded) return null;
-  const exit = (sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x, dir: -1 | 1 = exit >= p.x ? 1 : -1;
+  const dir = wayOn(sim);
   const here = sim.platforms.find((q: Platform) => !q.broken && Math.abs(q.y - p.y) < 3 && p.x >= q.x - 6 && p.x <= q.x + q.width + 6);
   if (!here) return null;
   const lip = dir > 0 ? here.x + here.width : here.x;

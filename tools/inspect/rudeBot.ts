@@ -19,6 +19,7 @@ import { TROLLEY, type Trolley, type TrolleyState } from '../../src/game/w5Kit.t
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { RudePlay } from '../../src/game/w5RudePlay.ts';
 import { NET, type Net } from '../../src/game/net.ts';
+import { wayOn } from './wayOn.ts'; // ENG-BOTS2
 import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type PadsWay, type TreePlan } from './treePlan.ts';
 import { eyeOf, type EyeHost } from './timingEye.ts'; // ENG-BOTS2
 import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, pourSecs, THIRST, tugOut, type PourerState } from '../../src/game/w5Rude.ts';
@@ -164,7 +165,7 @@ function waysUp(b: Bot): Pad | null {
 function ride(b: Bot): Pad | null {
   const p = b.sim.p, tv = (b.e.w5 as { trolleyView?: ReadonlyArray<{ tr: Trolley; st: TrolleyState }> } | null | undefined)?.trolleyView;
   if (!tv?.length || !p.grounded || p.climbing) return null;
-  const way = Math.sign(((b.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
+  const way = wayOn(b.sim as never);
   const go: Pad = way > 0 ? { right: true } : { left: true };
   for (const { tr, st } of tv) {
     if (!tr.rail) continue;
@@ -200,7 +201,7 @@ export function rudeBotStep(bot: unknown): Pad | null {
   if (RUDE_SKILL.ride) { const over = ride(b); if (over) return over; }
   if (!r) return null;
   const p = b.sim.p, v = r.view, w = v.w, plats = b.sim.platforms;
-  const way = (Math.sign(((b.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1) as -1 | 1;
+  const way = wayOn(b.sim as never);
   const go = (d: -1 | 1): Pad => (d > 0 ? { right: true } : { left: true });
   const to = (x: number, near = 8): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
   if (p.climbing || p.hanging || p.isVineSwinging) return null;
