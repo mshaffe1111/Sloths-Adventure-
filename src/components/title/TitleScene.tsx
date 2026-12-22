@@ -266,8 +266,9 @@ export function letTitleGo(): void {
     w.mid = w.near = null;
     w.away = true;
   }
-  // (and the pair's moments: only the scene's own drawing let them go, so one playing as the title was left, up to 36 MB, stayed for good)
-  for (const live of [pokey, meeca]) if (live) for (const k of Object.keys(live.pics)) if (k !== live.cast.idle) {
+  // (and the pair's sheets, 31 MB of idles and up to 36 more of the moment playing as the title was left: the map and the title ask for
+  //  the idles as they open, loadCasts)
+  for (const live of [pokey, meeca]) if (live) for (const k of Object.keys(live.pics)) {
     const pk = live.pics[k];
     if (pk && 'close' in pk) pk.close();
     live.pics[k] = undefined;
