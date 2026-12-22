@@ -43,7 +43,7 @@ Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane besid
 | Lane | Session | Branch | State at 10:02 AM | Then |
 |---|---|---|---|---|
 | REL-50 (xhigh) | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | M2a 176c13690; four plays of 4-9 to her door (REPORTED); waits for BOTS2 and AIRREACH | lead plays, Matt's "push" |
-| ENG-W5JOIN (was ENG-49REDS, DONE 09946ccd0) | session_01FhBbYNkrGnJgFPBqTa7RGj | t-eng-w5join | the one base for 5-2 to 5-9; J1 (chairs, web, light) due ~10:45 | every level |
+| ENG-W5JOIN (ENG-49REDS is DONE, 09946ccd0) | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | the one base for 5-2 to 5-9; J1 (chairs, web, light) due ~10:50 | every level |
 | ENG-AIRREACH (xhigh) | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | 6 of 96 live builds' pickups move, all taken in flight: ACCEPTED by the lead; the leak + a stable find key = next release | REL-50 |
 | ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | eaten jump built 17170c72a; bar running | REL-50 |
 | DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | laid at 4748d2b0e; SENT BACK 10:00: too flat (roots, a dip, a bough over the trolley, the evening stairs), 45 min; takes the light and the step fix | release after 0.10.18 |
