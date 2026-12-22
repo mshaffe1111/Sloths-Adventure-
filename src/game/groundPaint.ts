@@ -687,18 +687,53 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
 export const END_SOLID = { rim: 95, feather: 16, foot: 36, erode: 5, smooth: 4 };
 
 /**
+ * Which pixels of a bank end piece are the open air round it, not a crack in its rock (`a`, w x h; `top`: each row's highest alpha; `edge`:
+ * each row's rock face, -1 none): the clear pixels (under an eighth of their row's highest) joined to the piece's right border, and a clear
+ * patch shut in by a root or a plant most of which lies out past the face; and, beside either, a pixel under half its row's highest (the
+ * paint's soft edge). Filled as cracks, the gaps between the rock and its hanging roots and between the corner's plants stood as black
+ * slabs in every world, 287 to 2,561 sheet pixels of it, up to 66 wide (ENG-STEPFOOT, 12-22).
+ */
+export function openAir(a: ArrayLike<number>, w: number, h: number, top: ArrayLike<number>, edge: ArrayLike<number>): Uint8Array {
+  const air = new Uint8Array(w * h), seen = new Uint8Array(w * h), stack: number[] = [];
+  const clear = (i: number) => a[i] * 8 < Math.max(1, top[(i / w) | 0]);
+  for (let s = 0; s < w * h; s++) {
+    if (seen[s] || !clear(s)) continue;
+    const patch: number[] = [];
+    let out = false, inside = 0;
+    seen[s] = 1;
+    stack.push(s);
+    while (stack.length) {
+      const i = stack.pop()!, x = i % w, y = (i / w) | 0;
+      patch.push(i);
+      if (x === w - 1) out = true;
+      if (x <= edge[y]) inside++;
+      for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1])
+        if (j >= 0 && !seen[j] && clear(j)) { seen[j] = 1; stack.push(j); }
+    }
+    if (out || inside < patch.length * 0.75) for (const i of patch) air[i] = 1;
+  }
+  for (let i = 0; i < w * h; i++) {
+    if (air[i] || a[i] * 2 >= top[(i / w) | 0]) continue;
+    const x = i % w;
+    if ((x > 0 && air[i - 1] === 1) || (x < w - 1 && air[i + 1] === 1) || (i >= w && air[i - w] === 1) || (i < w * (h - 1) && air[i + w] === 1)) air[i] = 2;
+  }
+  return air;
+}
+
+/**
  * The bank end piece's alpha made solid over its rock (END_SOLID), from its own alpha (`a`, w x h, row by row): per row, the rock's face
  * is the right edge of its body (alpha over half the row's highest, a run at least 2 * erode + 1 wide, so a hanging root does not set it;
  * its median over 2 * smooth + 1 rows), and every pixel within rim + feather of it, from the row's first painted pixel out, is raised, never
- * lowered (a clear one there is a crack in the rock: endSolid paints it). Pure, so groundEnd.test.ts checks it on a made-up piece.
+ * lowered (a clear one there is a crack in the rock: endSolid paints it), save the open air round the piece (openAir). Pure, so groundEnd.test.ts checks it on a made-up piece.
  */
 export function solidEndAlpha(a: Uint8ClampedArray | number[], w: number, h: number, s = END_SOLID): Uint8ClampedArray {
   const out = new Uint8ClampedArray(a.length);
   for (let i = 0; i < a.length; i++) out[i] = a[i];
-  const raw = new Float64Array(h).fill(-1);
+  const raw = new Float64Array(h).fill(-1), top = new Float64Array(h), face = new Float64Array(h).fill(-1);
   for (let y = 0; y < h; y++) {
     let mx = 0;
     for (let x = 0; x < w; x++) mx = Math.max(mx, a[y * w + x]);
+    top[y] = mx;
     if (mx < 8) continue;
     const t = mx / 2;
     let run = 0;
@@ -712,14 +747,19 @@ export function solidEndAlpha(a: Uint8ClampedArray | number[], w: number, h: num
     const near: number[] = [];
     for (let k = Math.max(0, y - s.smooth); k <= Math.min(h - 1, y + s.smooth); k++) if (raw[k] >= 0) near.push(raw[k]);
     near.sort((p, q) => p - q);
-    const edge = near[near.length >> 1];
-    const foot = Math.max(0, Math.min(1, (h - 1 - y) / s.foot));
+    face[y] = near[near.length >> 1];
+  }
+  const air = openAir(a, w, h, top, face);
+  for (let y = 0; y < h; y++) {
+    if (face[y] < 0) continue;
+    const edge = face[y], foot = Math.max(0, Math.min(1, (h - 1 - y) / s.foot));
     // (a clear pixel is raised only between painted ones in its row, a crack in the rock (World 9's columns): endSolid paints it)
     let first = -1;
     for (let x = 0; x <= Math.min(w - 1, edge); x++) if (a[y * w + x]) { first = x; break; }
     if (first < 0) continue;
     for (let x = first; x <= Math.min(w - 1, edge); x++) {
       const i = y * w + x;
+      if (air[i]) continue;
       const keep = Math.max(0, Math.min(1, 1 - (edge - x - s.rim) / s.feather)) * foot;
       out[i] = Math.max(a[i], Math.round(255 * keep));
     }
