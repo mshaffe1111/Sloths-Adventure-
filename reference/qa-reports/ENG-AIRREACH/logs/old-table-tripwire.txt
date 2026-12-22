@@ -1,0 +1,42 @@
+Release A b41c9e3ec5eaeb1761b41342d82f603dd4cf61da: test files run with a tripwire in buildProtoStage. OLD: how often the file built a plan of the old builders' table, by stage (5-1 to 5-4 are empty there; 4-1 to 4-9 are the old levels). 41 of 104 files; the rest not run.
+0 src/game/artDress.test.ts # pass 7 # fail 0  59s OLD {"4-1":4,"4-2":5,"4-3":5,"4-4":5,"4-5":5,"4-6":5,"4-7":5,"4-8":5,"4-9":4,"5-5":2} 
+0 src/game/directLevel32.test.ts # pass 22 # fail 0  41s OLD 
+0 src/game/directLevel51.test.ts # pass 14 # fail 0  7s OLD 
+0 src/game/directLevel52.test.ts # pass 25 # fail 0  15s OLD 
+0 src/game/directLevel53.test.ts # pass 12 # fail 0  10s OLD 
+0 src/game/directLevel54.test.ts # pass 12 # fail 0  10s OLD 
+0 src/game/fallEnds.test.ts # pass 3 # fail 0  64s OLD {"5-5":1} 
+0 src/game/farSky.test.ts # pass 2 # fail 0  5s OLD 
+0 src/game/feastPlay.test.ts # pass 19 # fail 0  16s OLD 
+0 src/game/feastReach.test.ts # pass 9 # fail 0  8s OLD 
+0 src/game/feastRow.test.ts # pass 7 # fail 0  18s OLD {"5-5":12} 
+0 src/game/finds.test.ts # pass 7 # fail 0  109s OLD 
+0 src/game/findsPlaced.test.ts # pass 1 # fail 0  244s OLD {"5-5":9} 
+0 src/game/flagSpan.test.ts # pass 2 # fail 0  20s OLD {"4-2":4,"4-3":4,"4-4":4,"4-7":4,"4-8":4,"4-9":4,"5-1":4,"5-2":4,"5-3":4,"5-4":4,"5-5":4} 
+0 src/game/forgive.test.ts # pass 5 # fail 0  14s OLD 
+0 src/game/gen2/replayAir.test.ts # pass 5 # fail 0  11s OLD 
+0 src/game/goalsEasy.test.ts # pass 4 # fail 0  20s OLD 
+0 src/game/groundwork.test.ts # pass 5 # fail 0  26s OLD {"4-1":1,"4-2":1,"4-3":1,"4-4":1,"4-5":1,"4-6":1,"4-7":1,"4-8":1,"4-9":1} 
+0 src/game/levelWalls.test.ts # pass 1 # fail 0  8s OLD 
+0 src/game/petals.test.ts # pass 3 # fail 0  242s OLD {"5-5":5} 
+0 src/game/pickups.test.ts # pass 4 # fail 0  122s OLD 
+0 src/game/plainWalk.test.ts # pass 4 # fail 0  85s OLD 
+0 src/game/quotaReach.test.ts # pass 1 # fail 0  3s OLD 
+0 src/game/realPlay.test.ts # pass 8 # fail 0  171s OLD {"5-5":32,"4-1":16,"4-2":16,"4-3":16,"4-4":16,"4-5":16,"4-6":16,"4-7":16,"4-8":16,"4-9":16,"5-1":16,"5-2":16,"5-3":16,"5-4":16} 
+0 src/game/ringKillsCounted.test.ts # pass 2 # fail 0  5s OLD 
+0 src/game/sheetWarm.test.ts # pass 4 # fail 0  43s OLD {"4-1":1,"4-2":1,"4-3":1,"4-4":1,"4-5":1,"4-6":1,"4-7":1,"4-8":1,"4-9":1,"5-1":1,"5-2":1,"5-3":1,"5-4":1,"5-5":1} 
+0 src/game/softPop.test.ts # pass 6 # fail 0  25s OLD 
+0 src/game/stageManifest.test.ts # pass 6 # fail 0  57s OLD {"5-5":1} 
+0 src/game/stagePlanGoals.test.ts # pass 1 # fail 0  8s OLD 
+0 src/game/stageSheets.test.ts # pass 9 # fail 0  232s OLD {"5-5":3} 
+0 src/game/w3Puzzles.test.ts # pass 11 # fail 0  39s OLD 
+0 src/game/w4Normal.test.ts # pass 2 # fail 0  35s OLD {"4-2":4,"4-5":4,"4-6":4,"4-9":4} 
+0 src/game/w4RealReach.test.ts # pass 9 # fail 0  165s OLD 
+0 src/game/w4Stages.test.ts # pass 8 # fail 0  28s OLD {"4-1":48,"4-2":52} 
+0 src/game/w5Fair.test.ts # pass 9 # fail 0  54s OLD {"5-5":223} 
+0 src/game/w5Feast.test.ts # pass 15 # fail 0  3s OLD 
+0 src/game/w5Order.test.ts # pass 10 # fail 0  54s OLD {"5-5":44} 
+0 src/game/w5OwnRows.test.ts # pass 3 # fail 0  5s OLD 
+0 src/game/w5Stages.test.ts # pass 3 # fail 0  16s OLD {"5-5":56} 
+0 tools/inspect/dotRooms.test.ts # pass 1 # fail 0  164s OLD {"4-1":4,"4-2":4,"4-3":4,"4-4":4,"4-5":4,"4-6":4,"4-7":4,"4-8":4,"4-9":4,"5-1":4,"5-2":4,"5-3":4,"5-4":4,"5-5":4} 
+0 tools/inspect/routeHumps.test.ts # pass 4 # fail 0  40s OLD 

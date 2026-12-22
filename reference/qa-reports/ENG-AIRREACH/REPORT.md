@@ -4,7 +4,7 @@
 check (branch t-eng-walkunder), the cheaper air test, and one-screen rooms for 5-9.
 Branch t-eng-airreach, base t-eng-bots2 289d0581613e50bb75a51dd003265c54d299ab54. Code head: 86fcc9c0e0b5eab7304b61fda57cf7d25932bc1c (game code last changed at 9d05f3e3d3f391ba12a320c240453e4fe6235499).
 Everything below is CHECKED by me unless it says otherwise.
-**Exact next step:** nothing on this branch; ENG-W5JOIN takes dcf91d15f. Next release: the design under "Known faults" (the leak, the missed opening, `addFinds`), each with its own lock.
+**Exact next step:** "NEXT JOBS" below, number 2 first, on J6.1's hash. Later still: the design under "Known faults" (the leak, the missed opening, `addFinds`), each with its own lock.
 
 ## What changed
 | File | Change |
@@ -91,7 +91,7 @@ by 1 px from that height down. The two memo tests use eight stages' help for the
 
 - My first count of 5-9's rooms with their pieces taken out threw the light rows out too, so every room read "no exit". The empty chair's room gave it away.
   The same mistake stood in my new test, and is fixed there.
-- One message to DIRECT-59 carries 2:15 PM; the clock said 2:14.
+- Two messages carry a time a minute ahead of the clock: 2:15 PM to DIRECT-59 and 3:41 PM to the lead.
 
 ## Learned
 - Run the check and find the one missing link before believing what a brief says is wrong.
@@ -178,7 +178,7 @@ same two lines (its foot, its sides), so it is one rule. A hollow in the room, a
 | 5-9's joints walked in the real engine | rooms 3 and 13 (two), and room 8's petal on Easy: a miss, nothing lost. Room 12: down on the door's own floor |
 | 5-9 with each room's piece taken out | Normal: no exit, but for the cloth and the empty chair, which nobody has to use. Easy: the same, and its two chair ledges a double jump makes too |
 | Build, chunkcheck, tsc, generalitycheck | PASS |
-| Test files | 187 of the 188 files that touch the check have run: 186 green, 1 inherited red (tools/validate/validate.test.ts, R-165.139). gen2/darkBots.test.ts still runs |
+| Test files | all 188 files that touch the check: 187 green, 1 inherited red (tools/validate/validate.test.ts, R-165.139). gen2/darkBots.test.ts, 42 of 42, took 83 minutes on a full machine |
 
 ## A look, no cure: 9 stages build differently without a page (live main a22f556fa873f1709c343a6b73ff4a2903a67a15; the lead, 12-22)
 **The game is right; some of our tests judge a stage nobody plays.** With a page (a browser, or `headlessDom.ts`) the hand-built stage is laid. Without one,
@@ -192,8 +192,24 @@ the old generator's is.
   green, 9 red. No red shows a broken stage, but four of them stop at 4-D or 5-M and say nothing of the stages after it.
 - **The level check on the nine as played:** 8 pass. 8-4 does not (its lantern run reads as unlit gaps, its flags as out of order).
 - Table and list: logs/page-or-not.txt.
-**Next, if the lead wants it:** those 34 build what players play, 4-D and 5-M get their own line, the old generator's nine go.
+
+**Release A (b41c9e3ec5eaeb1761b41342d82f603dd4cf61da), the lead's question: no check judged the old 5-1 to 5-4 for want of a page.** The four are hand-made
+levels, laid before a page is asked for: 24 of 24 builds the same with and without one.
+**A second hole:** the old builders' table (`HAND_STAGES`) still names them, with no plan left, and hands back an empty stage. flagSpan, easyMode, realPlay's
+pit test, sheetWarm and tools/inspect/dotRooms passed on that. Asked of the real four: flags at most 2,192 px apart; Easy sound, no full-hold jump, a heart at
+every flag; no pit that strands him: all green. dotRooms has no room to ask; sheetWarm was not asked again. The same table gives tests the OLD 4-1 to 4-9.
+logs/old-table-tripwire.txt: 41 of 104 files run, the rest stopped for the usage.
+
+## NEXT JOBS (the lead's decisions, 12-22; none begun)
+1. **Release B, on J6.1's hash, this branch: a test builds what players play.** One switch, on by default, so the next test file cannot forget it. The old
+   generator's nine leave the tests only where a hand-built stage took their place; list each assertion that goes and what now holds the same promise. No rule
+   loosened. Include the old table: `buildProtoStage(HAND_STAGES[id])` and tools/inspect/stages.ts `stageList` must hand over the hand-made level where there is
+   one (4-1 to 4-9 and 5-1 to 5-4 today), and an empty stage must be red. `stageList` feeds inspect.ts, dotPace, storyShown and teachFirstScan.
+2. **First of all in that job:** the files that stop at their first red with a page (levels, zones, skills, easyMode; read recipes, ascentFair and platformPlan
+   too) run to the end over all stages; every red shown by stage.
+3. **8-4 on the real page,** child and adult bot, Normal: does a player meet a stretch with no light, or a flag that takes him back? If real, onto World 8's list. No change.
+4. 2-8's 3,438 px between flags stays (the lead).
 
 ## Hours
 From 9:27 AM ET (start line) to 11:07 AM ET (the last two checks on the hash): 1 h 40 against a budget of 1 h 30. About 45 minutes of it were the 144 test files.
-The walk-under job from 11:05 AM ET. The cheaper air test and the patch review from about 11:46 AM ET to 12:44 PM ET (pushed). 5-9's rooms from 1:53 PM ET to 2:34 PM ET. The page look from 3:15 PM ET to 3:41 PM ET. Cost: get_session gives none here.
+The walk-under job from 11:05 AM ET. The cheaper air test and the patch review from about 11:46 AM ET to 12:44 PM ET (pushed). 5-9's rooms from 1:53 PM ET to 2:34 PM ET. The page look and release A's question from 3:15 PM ET to 3:56 PM ET. Cost: get_session gives none here.
