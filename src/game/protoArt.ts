@@ -2277,6 +2277,8 @@ export function underFoot(p: Platform, banks: readonly Platform[], right: boolea
 export function lipUnder(p: Platform, banks: readonly Platform[], right: boolean): number {
   const q = bankOver(p, banks, right);
   if (!q) return 0;
+  // (its face stops at a step standing on p, never down at p itself: stepDownTo)
+  if (stepDownTo(q, banks, right ? 'l' : 'r') !== p.y) return Math.min(LIP_UNDER, q.width);
   // (as far as its face, painted down to p, stands back from its end, and 4 past it: World 1's by 94 at the foot of a 400 step)
   const x = right ? q.x : q.x + q.width, cut = faceCut(q.y, p.y, lipGone(kitWorld));
   let back = 0, above = true;
