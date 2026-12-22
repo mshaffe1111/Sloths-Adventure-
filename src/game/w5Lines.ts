@@ -7,6 +7,8 @@
 import type { DotLineRow } from './dotLinesData.ts';
 import type { GuideWho } from './dotGuide.ts';
 import { W5_TEACH } from './w5Kit.ts';
+import { FEAST_TEACH as F } from './w5Feast.ts'; // (ENG-W5D)
+import { DARE_TEACH } from './w5Dare.ts'; // [ENG-W5F]
 
 /** a stage hint: where it is said, its words for the screen, the pad and the keys (old look), and its new-look line */
 export interface W5Hint {
@@ -119,6 +121,17 @@ const TEACH_ROWS: DotLineRow[] = [
   ['w5.cocoon', '', 'guide', 'info', T.cocoon, 'Somebody\'s in there!', null, null, 'cocoon'],
   ['w5.silk', '', 'guide', 'move', T.silk, 'Flick up into the silk to swing.', 'Then flick up and forward to let go.', 'flick-up', 'vine'],
   ['w5.spider', '', 'guide', 'info', T.spider, 'Spiders! These ones are soft.', null, null, 'spider'],
+  // (ENG-W5D: the feast's; the sniffs' three are said as they happen)
+  ['w5.jelly', '', 'guide', 'info', F.jelly, F.jelly, null, null, 'jelly'],
+  ['w5.cookie', '', 'guide', 'info', F.cookie, F.cookie, null, null, 'cookie'],
+  ['w5.shell', '', 'guide', 'info', F.shell, F.shell, null, null, 'shell'],
+  ['w5.sniff1', '', 'guide', 'story', F.sniff1, F.sniff1, null, null, null],
+  ['w5.sniff2', '', 'guide', 'story', F.sniff2, F.sniff2, null, null, null],
+  ['w5.sniff3', '', 'guide', 'story', F.sniff3, F.sniff3, null, null, null],
+  // [ENG-W5F] (the golden orchid posts and the warm steam, w5Dare.ts)
+  ['w5.post', '', 'guide', 'info', DARE_TEACH.post, DARE_TEACH.post, null, null, 'post'],
+  ['w5.warmSteam', '', 'guide', 'info', DARE_TEACH.warmSteam, DARE_TEACH.warmSteam, null, null, 'teapot'],
+  ['w5.plant', '', 'guide', 'info', DARE_TEACH.plant, DARE_TEACH.plant, null, null, 'post'],
   ['w5.step', '', 'guide', 'help', W5_STEP_HELP, 'Keep sliding forward as you flick up.', null, 'flick-up', 'step'],
 ];
 
@@ -132,6 +145,8 @@ export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   'w5.soft', 'w5.stump', 'w5.trolley', 'w5.bloom',
   'w5.follow', 'w5.back', // ENG-W5C
   'w5.pads', 'w5.silkline', // (ENG-W5E)
+  'w5.jelly', 'w5.cookie', 'w5.shell', // (ENG-W5D)
+  'w5.post', 'w5.warmSteam', 'w5.plant', // [ENG-W5F]
   'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-2.rules', 'hint.5-2.doze', 'hint.5-4.chain',
 ]);
@@ -188,7 +203,7 @@ const sceneId = (l: W5SceneLine) => `scene.5-5.pouch.${l.id}`;
 const POUCH_ROWS: DotLineRow[] = W5_POUCH.map((l) => [sceneId(l), '5-5', 'stage hint', 'story', l.text, l.text, null, null, null]);
 
 /** who says each scene line (dotLines.ts engineGuideLine: the engine hands over only words, and a scene has more than Dot in it) */
-export const W5_SPEAKERS: ReadonlyMap<string, GuideWho> = new Map(W5_POUCH.map((l) => [sceneId(l), l.who]));
+export const W5_SPEAKERS: ReadonlyMap<string, GuideWho> = new Map([...W5_POUCH.map((l) => [sceneId(l), l.who] as const), ['w5.sniff2', 'Pokey'] as const]); // (ENG-W5D: the second sniff's line is his)
 /** the scene's lines follow one another with a breath between, not a story aside's long wait (dotGuide.ts GuideLine.scene) */
 export const W5_SCENE_IDS: ReadonlySet<string> = new Set(W5_POUCH.map(sceneId));
 
