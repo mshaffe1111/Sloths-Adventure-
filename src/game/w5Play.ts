@@ -73,6 +73,8 @@ export interface W5Host {
   easy?: boolean;
   /** what the camera shows (world units): a spider crouches only in full view of it (w5Kit SPIDER5.edge) */
   view?: ViewBox;
+  /** the x of the flag he would come back at (w5LightRow.ts HOLD) */
+  flag?: number;
   platforms: Platform[];
   collectibles: Collectible[];
   enemies: Enemy[];
@@ -374,11 +376,11 @@ export class W5Play {
 
   // ── ENG-LIGHT ──
   /** the light shown now (the two moods, how far between, and which stops' backdrops to hold); null on a stage with no light row */
-  get lightView(): (ReturnType<typeof lightMix> & { s: number; pair: number }) | null {
+  get lightView(): (ReturnType<typeof lightMix> & { s: number; pair: number; two: boolean }) | null {
     const row = this.w5.light;
     if (!row) return null;
-    const { s, pair } = this.lightSt ?? newLight(row, this.player?.x ?? 0);
-    return { ...lightMix(row, s), s, pair };
+    const { s, pair, two } = this.lightSt ?? newLight(row, this.player?.x ?? 0);
+    return { ...lightMix(row, s), s, pair, two };
   }
   /** has this moment come yet ('light:dusk': he has walked into the dusk)? Once come, it stays */
   moment(m: LightMoment): boolean {
@@ -636,8 +638,8 @@ export class W5Play {
     // the firefly: once, the first time he reaches its x (drawn at the screen's left edge: drawLight)
     // (ENG-LIGHT: and its moment has come, where its row waits for one)
     if (w5.light) {
-      const was = this.lightSt;
-      this.lightSt = was ? stepLight(w5.light, was, p.x, dt) : newLight(w5.light, p.x);
+      const was = this.lightSt, at = h.view && { camX: h.view.x0, vw: h.view.x1 - h.view.x0, flag: h.flag };
+      this.lightSt = was ? stepLight(w5.light, was, p.x, dt, at) : newLight(w5.light, p.x, at);
       if (this.lightSt.seen !== was?.seen) for (const m of this.lightSt.seen) h.moment?.(m);
     }
     if (w5.firefly && this.fireflyAt < 0 && p.x >= w5.firefly.x && (!w5.firefly.when || this.moment(w5.firefly.when))) this.fireflyAt = h.t;
