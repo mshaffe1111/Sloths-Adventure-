@@ -1,0 +1,27 @@
+# Every World 5 toy bar, seeds 1-2 (ribbons 1-12), 676cbf9f6 on the join's f80e45f5d; last line of each. Then 5-97 seeds 1-6 and 7-12, its one red (red the same with the leap off)
+tools/engine/w5gtoybar.ts tugs,cloth 1-2 | COUNTS runs 36 bad 0
+tools/engine/w5gtoybar.ts butlers,camp 1-2 | COUNTS runs 36 bad 0
+tools/engine/w5gtoybar.ts tree,tea 1-2 | COUNTS runs 36 bad 0
+tools/engine/w5fbar.ts 5-75,5-76 1-2 none | COUNTS take none runs 36 bad 0 accidents 0 picked 0 planted 0 lives 0
+tools/engine/w5fbar.ts 5-77,5-78 1-2 none | COUNTS take none runs 36 bad 0 accidents 0 picked 0 planted 0 lives 0
+tools/engine/w5fbar.ts 5-79 1-2 none | COUNTS take none runs 18 bad 0 accidents 0 picked 0 planted 0 lives 0
+tools/engine/w5btoybar.ts 5-83,5-84,5-85,5-86 1-2 | COUNTS runs 72 bad 0
+tools/engine/w5btoybar.ts 5-87,5-88,5-89,5-97 1-2 | COUNTS runs 72 bad 0
+tools/engine/w5ctoybar.ts 5-60,5-61,5-62 1-2 | COUNTS runs 54 bad 0
+tools/engine/w5ctoybar.ts 5-63,5-64,5-98,5-99 1-2 | COUNTS runs 72 bad 0
+tools/engine/w5dtoybar.ts 5-65,5-66,5-67 1-2 | COUNTS runs 54 bad 0
+tools/engine/w5dtoybar.ts 5-68,5-69,5-96 1-2 | COUNTS runs 54 bad 0
+tools/engine/w5ebar.ts 5-70,5-71,5-72 1-2 | COUNTS runs 54 bad 0 falls 0 groups crossed 90/90
+tools/engine/w5ebar.ts 5-73,5-74 1-2 | COUNTS runs 36 bad 0 falls 0 groups crossed 53/54
+tools/engine/w5htoybar.ts 5-55,5-56,5-57 1-2 | COUNTS runs 54 bad 0
+tools/engine/w5htoybar.ts 5-58,5-59 1-2 | COUNTS runs 36 bad 0
+tools/engine/lighttoybar.ts 5-80,5-90,5-91 1-2 | COUNTS runs 54 bad 0
+tools/engine/lighttoybar.ts 5-92,5-94 1-2 | COUNTS runs 36 bad 0
+tools/engine/w5gtoybar.ts tugs 7-12 | COUNTS runs 54 bad 0
+jointbar 1 | COUNTS runs 9 bad 0
+jointbar 2 | COUNTS runs 9 bad 0
+COUNTS runs 54 bad 0
+COUNTS runs 54 bad 1 (bad by toy {"5-97":1})
+{"toy":"5-97","bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":false,"rescues":1,"lives":0,"hits":0,"time":34.9,"sits":0,"held":0,"inside":0,"ok":false}
+leap off, seeds 1-12: COUNTS runs 108 bad 1 (bad by toy {"5-97":1})
+{"toy":"5-97","bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":false,"rescues":1,"lives":0,"hits":0,"time":34.9,"sits":0,"held":0,"inside":0,"ok":false}
