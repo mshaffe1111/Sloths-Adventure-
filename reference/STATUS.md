@@ -46,7 +46,9 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
 - 0.10.17 (4-7 "Off the Edge") is FROZEN at bb6206ab33ee8a5e910514957c9c6c1d6b2a98d8. GITHUB'S FULL SET GREEN, CHECKED: run 50928918351, 31 of
   31. THE LEAD PLAYED IT, CHECKED: 4-7 to the shrine, adult Normal upright 146.2 s and kid Easy sideways 164.8 s, 0 hits, 0 lives, 0 rescues,
   0 page errors, all stills looked at. MATT'S TEST LINK EnK5 = bb6206ab3 since 7:33 PM (version 1797899616-4e0b, 433 files, hashes matched;
-  the wrapped page booted at the title, 1-1 and 4-7, 0 problems). Left: REL-49's local list; then "ready to push" is said to Matt.
+  the wrapped page booted at the title, 1-1 and 4-7, 0 problems). REL-49's local list is DONE AND GREEN (REPORTED;
+  report, player words and PR text READ by the lead). READY: told to Matt 7:51 PM. WAITS ON HIS WORD "push": then the PR from release-0.10.17
+  20e14f0a8 (report-only over the freeze, CHECKED; holds main c5c433d56), body = REL-49/PR-BODY.md, not a draft.
   The three reds of the afternoon and their fixes, all in: petals (DIRECT-47C 3adb04f04), the "seam" that was only a test recorder's
   misreading (ENG-STACKSEAM 56f9b77eb), the breathing rows' read (ENG-BREATH ba9799671); and ruling B on the zone count (8e87dbe60).
   ROOT CAUSE: lanes ran only the tests naming their own work and called base reds "inherited". COUNTERMEASURE: INHERITED = red on
@@ -69,9 +71,7 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
 - His handoff doc (artifact Y664eSHsuhSWhwQAq52pVa) still says 0.10.7 under "Where we are today": brought current when 0.10.17 ships.
 
 ## Lanes at 7:31 PM (sessions listed, branches fetched, new work opened by the lead)
-- REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5 (release-0.10.17 bb6206ab3, logs 7cf7f8c59): GITHUB'S FULL SET GREEN, CHECKED: run 50928918351,
-  31 of 31 jobs success on the frozen head. Local set still finishing (drawcheck and buildcheck alone, clipcheck, 4-7 page plays, the suite by
-  name). THE LEAD PLAYS 4-7 on bb6206ab3 now (built page boots clean, 0 problems, CHECKED). No PR, no deploy.
+- REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5 (release-0.10.17 20e14f0a8): DONE, stopped. See above.
 - DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb, t-direct-49b 758b650ce (code 9b8f32205). Lock ACCEPTED (99/102: 4-9, 9-3, 4-7, each
   meant). All 14 flags' respawn sheets OPENED, both shapes: ACCEPTED. FRAMES, quiet box, three interleaved runs: 4-9 upright p95 35.3 ms
   against 4-3's 23.1 = 1.53x (bar 1.2x); the 12-19 head 35.2 = 1.52x: 4-9 WAS ALWAYS OVER, the merges are cleared, and 12-19's own 1.28x was
@@ -162,3 +162,4 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 7:31 PM: LANE LOOK. Five running, none blocked. 0.10.17 green on GitHub; the lead's own play running.
 - 7:34 PM: 0.10.17 on Matt's test link after the lead's two plays. ART-W5SLEEPY stopped, step 1B ready.
 - 7:41 PM: trolley replayed and shown to Matt; 4-9's tower foot and look down accepted and shown to Matt.
+- 7:51 PM: 0.10.17's full set green on GitHub and locally; told to Matt; his "push" awaited.
