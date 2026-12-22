@@ -33,6 +33,11 @@ for (const s of ['normal', 'easy'] as const) {
   const L = build59(s, only).layout, on = (q: { x: number; floor: number }) => L.beats.some((b) => (b.floors ?? []).some((f) => q.x >= f.x0 && q.x <= f.x1 && Math.abs(f.y - q.floor) < 1));
   for (const [what, q] of [['start', L.spawn], ['shrine', L.exit]] as const) if (!on(q)) throw new Error(`${s}: his ${what} (${q.x}, ${q.floor}) stands on no floor`);
 }
+// (nor does his way go through the ground of a floor over it: 12-22, a longer turn was laid inside the bed of the landing above, and every bot stood at its wall)
+for (const s of ['normal', 'easy'] as const) {
+  const F = build59(s, only).layout.beats.flatMap((b) => (b.floors ?? []).map((f) => ({ ...f, foot: f.thin === undefined ? Infinity : f.y + f.thin })));
+  for (const q of routeOf(s)) for (const f of F) if (q.x > f.x0 + 2 && q.x < f.x1 - 2 && q.y > f.y + 60 && q.y < f.foot) throw new Error(`${s}: his way (${Math.round(q.x)}, ${Math.round(q.y)}) is inside the ground of the floor ${f.x0} to ${f.x1} at ${f.y}`);
+}
 let runs = 0, bad = 0;
 withFixtureConfig(threadFixtureLevel(id), () => {
   for (const bot of bots) for (const s of settings(bot)) for (let seed = a; seed <= (b ?? a); seed++) {

@@ -31,11 +31,15 @@ let shots = 0;
 
 /** the whole level (level59.ts); a scene stands him at a place, by its x and its height over the foot, and waits; then holds its keys, if any */
 const state = (h) => () => h.read(() => { const w = window.__engine().w5; return { room: w.rooms?.at, misses: w.rooms?.misses, soft: w.softNow.phase }; });
+/** (everything past the turn stands TURN over what WELL says, level59.ts) */
+const T = 110;
 const SCENES = [
   ['01-foot', 250, 0, 900], ['02-seating', 1035, 105, 900], ['02-seating-the-chair-came', 1348, 105, 6500], ['03-cakes', 1480, 325, 900], ['04-tune', 2222, 640, 2600],
-  ['05-the-turn', 2980, 960, 900], ['06-answer', 2618, 960, 2600], ['07-cloth', 2168, 1160, 900], ['07-cloth-under', 2100, 1160, 300, ['ArrowLeft', 'ArrowDown'], 1500], ['08-the-vine', 1640, 1160, 900],
-  ['09-thirsty', 1795, 1500, 2300], ['09-thirsty-ledge', 2165, 1730, 900], ['10-floor-above', 1900, 1835, 900], ['11-view1', 2232, 1835, 4300], ['12-leap-learned', 2700, 2061, 5000],
-  ['13-empty', 3322, 2121, 900], ['14-golden-post', 4060, 2161, 900], ['15-same', 4242, 2161, 900], ['16-view2', 4682, 2397, 3600], ['17-last', 5114, 2623, 2600], ['17-last-shelf', 5140, 2855, 700], ['18-table', 6150, 3100, 900],
+  ['05-the-turn', 2700, 840, 900], ['05-the-turn-back', 3600, 960 + T, 900], ['06-answer', 2618, 960 + T, 2600], ['07-cloth', 2168, 1160 + T, 900], ['07-cloth-under', 2100, 1160 + T, 300, ['ArrowLeft', 'ArrowDown'], 1500],
+  ['08-the-vine', 1690, 1160 + T, 900], ['08-the-vine-top', 1370, 1500 + T, 900],
+  ['09-thirsty', 1795, 1500 + T, 2300], ['09-thirsty-ledge', 2165, 1730 + T, 900], ['10-floor-above', 1900, 1835 + T, 900], ['11-view1', 2232, 1835 + T, 4300], ['12-leap-learned', 2700, 2061 + T, 5000],
+  ['13-empty', 3322, 2121 + T, 900], ['14-golden-post', 3800, 2121 + T, 900], ['15-same', 4242, 2161 + T, 900], ['16-view2', 4682, 2381 + T, 3600], ['17-last', 5135, 2607 + T, 2600], ['17-last-landing', 5030, 2839 + T, 900],
+  ['18-answered', 5135, 2943 + T, 2600], ['18-answered-the-leap', 5490, 3143 + T, 900], ['19-table', 5000, 3440 + T, 900], ['19-table-end', 5500, 3508 + T, 900],
 ];
 
 try {
@@ -93,7 +97,7 @@ try {
     for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
     const got = await read(() => ({ id: window.__engine()?.currentStage.config.id, rooms: window.__engine()?.w5?.rooms?.row.rooms.length }));
     console.log(orient.id, setting, JSON.stringify(got));
-    if (got.id !== toyId || got.rooms !== 11) throw new Error('not the level');
+    if (got.id !== toyId || got.rooms !== 12) throw new Error('not the level');
     // (the stage's intro card has its few seconds first)
     await step(5500);
     // (the floors as laid: a chair's ledge is lower on Easy, and all after it)

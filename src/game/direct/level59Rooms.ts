@@ -104,7 +104,7 @@ const CARD = 285;
 /** 9 THE EMPTY ROOM: a chair. It never moves */
 const empty: MakeRoom = (a) => ({
   name: '9 the empty room', rise: 0, way: [[120, 0], [260, 0]], top: 341, low: 40, sit: 'wiggle',
-  beat: { floors: [ground(a, 0, 440, 0)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: 'Mr. Pokey' }] },
+  beat: { floors: [slab(a, 0, 440, 0, 260)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: 'Mr. Pokey' }] },
 });
 /** 10 THE SAME ROOM: what 9 taught him (hop over it, it is just a chair) seats him here. The highest ledge the piece was flown at */
 const same: MakeRoom = (a, s) => {
