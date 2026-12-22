@@ -2732,12 +2732,14 @@ export class FirstTimerRun {
         if (!this.rescue(`the same death ${deaths} times`)) this.end = 'stranded';
       }
     };
-    if (typeof proto.softFall === 'function') {
-      e.softFall = () => {
+    // (every put-back that costs no life: Easy's soft fall, a priced drop's ledge (engine.ts pricedFall, through softFall) and its 'rest'
+    //  (restBack: back at his last rest, ENG-W5T))
+    for (const put of ['softFall', 'restBack'] as const) if (typeof proto[put] === 'function') {
+      e[put] = () => {
         const p = this.sim.p;
         const at = { t: this.sim.t, x: p.x, y: p.y };
         const best = this.prog.best;
-        if (!proto.softFall.call(e)) return false;
+        if (proto[put].call(e) === false) return false;
         this.softFalls.push(at);
         const j = this.jump;
         if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });

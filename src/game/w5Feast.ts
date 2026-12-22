@@ -390,7 +390,7 @@ export function layFeast(row: FeastRow, b: FeastBeat, h: FeastLayHost): void {
     h.platforms.push({ id, x, y, width, height: Math.max(h.height - y, 90), type: 'solid', style: 'log', art: 'kit', ...o } as Platform);
     return id;
   };
-  for (const c of b.cloths ?? []) { block(c.x0, c.y, c.x1 - c.x0); row.cloths.push({ ...c, bottom: h.height }); }
+  for (const c of b.cloths ?? []) { block(c.x0, c.y, c.x1 - c.x0, { ground: true }); row.cloths.push({ ...c, bottom: h.height }); }
   for (const c of b.cubes ?? []) { const n = c.n ?? 1; row.cubes.push({ x: c.x, y: c.floor, n, id: block(c.x - CUBE.w / 2, c.floor - n * CUBE.h, CUBE.w) }); }
   for (const c of b.cream ?? []) { block(c.x0, c.floor - CREAM.up, c.x1 - c.x0, { soft: true }); row.cream.push({ x0: c.x0, x1: c.x1, y: c.floor }); }
   for (const j of b.jellies ?? []) {

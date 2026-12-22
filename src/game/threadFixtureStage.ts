@@ -62,6 +62,7 @@ import { SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
 import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayout, SWING_TOY, swingToyLayout, WEB_TOY, webToyLayout } from './direct/webHarness.ts'; // (ENG-W5E)
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
@@ -405,6 +406,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   ring: { id: RING_TOY, layout: ringToyLayout, from: '5-1', cfg: { asides: false } },
   // (ENG-LIGHT: the light by his x)
   dusk: { id: DUSK_TOY, layout: duskToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-W5T: what a fall costs)
+  falls5: { id: FALL_TOY, layout: fallToyLayout, from: '5-1', cfg: { asides: false } },
   // (5-3's feast at bug size, ENG-W5D: on 5-1's config too)
   jelly: { id: JELLY_TOY, layout: jellyToyLayout, from: '5-1', cfg: { asides: false } },
   hill: { id: HILL_TOY, layout: hillToyLayout, from: '5-1', cfg: { asides: false } },

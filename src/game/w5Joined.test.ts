@@ -4,7 +4,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { chairToy } from './direct/chairsToy.ts';
 import { CHAIR_TOY } from './direct/chairsHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -85,4 +85,36 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: in a real room a miss u
   for (let i = 0; i < 40; i++) sim.frame();
   assert.ok(Math.abs(sim.p.x - 1025) < 30 && Math.abs(sim.p.y - 900) < 2, `back at the door (${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)})`);
   assert.equal(JSON.stringify(w5.rude.cloths), fresh, 'the cloth as new');
+});
+
+test('no two toys share an id, whichever lanes made them (5-96 was two toys: the cookie run and what a fall costs)', () => {
+  const at = new Map<string, string>();
+  const dir = new URL('./direct/', import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('Harness.ts'))) for (const m of readFileSync(new URL(f, dir), 'utf8').matchAll(/\b([A-Z][A-Z0-9_]*TOY[A-Z0-9_]*) = '(\d+-\d+)'/g)) {
+    const was = at.get(m[2]);
+    assert.ok(!was, `${m[2]} is ${m[1]} (${f}) and ${was}`);
+    at.set(m[2], `${m[1]} (${f})`);
+  }
+  assert.ok(at.size >= 40, `${at.size} toys read`);
+});
+
+/** two cloths with a drop to the world's bottom between them, his flag far behind */
+const clothDrop = (_s: Setting): DirectLayout => ({
+  width: 3000, height: 1300, spawn: { x: 160, floor: 900 }, exit: { x: 2800, floor: 900 },
+  beats: [
+    { name: 'near', x0: 0, x1: 1500, cloths: [{ x0: 0, x1: 1500, y: 900 }], cookies: [], flags: [{ x: 400, floor: 900 }] },
+    { name: 'far', x0: 1500, x1: 3000, cloths: [{ x0: 1640, x1: 3000, y: 900, cake: true }] },
+  ],
+});
+for (const s of ['normal', 'easy'] as const) test(`${s}: a drop off the feast's own ground sets him back on the cloth he left, not at his flag (ENG-W5T's price, ENG-W5D's ground)`, () => {
+  const sim = chairToy(CHAIR_TOY, clothDrop, s);
+  for (let i = 0; i < 60; i++) sim.frame();
+  sim.stand(420, 900);
+  for (let i = 0; i < 10; i++) sim.frame();
+  sim.stand(1380, 900);
+  for (let i = 0; i < 10; i++) sim.frame();
+  const hp = sim.p.hp;
+  for (let i = 0; i < 30 * 8 && !(i > 40 && sim.p.grounded); i++) sim.frame(i < 30 ? { right: true } : {});
+  assert.ok(sim.p.x > 1200 && sim.p.x < 1500 && Math.abs(sim.p.y - 900) < 2, `set down at ${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)}`);
+  assert.equal(sim.p.hp, s === 'normal' ? hp - 1 : hp);
 });
