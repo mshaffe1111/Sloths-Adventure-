@@ -1,0 +1,16 @@
+import { createRequire } from 'node:module'; import fs from 'node:fs';
+const { chromium } = createRequire(import.meta.url)('playwright'); const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const [bot, orient, delay, port] = process.argv.slice(2), T = JSON.parse(fs.readFileSync(`${process.env.S}/t54-${bot}.json`)), up = orient === 'up', b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const ctx = await b.newContext({ viewport: up ? { width: 390, height: 844 } : { width: 844, height: 390 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+await ctx.route(/script\.google\.com/, (r) => r.abort()); const page = await ctx.newPage();
+await page.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`, { timeout: 100000 });
+for (let i = 0; i < 100; i++) { if (await page.evaluate(() => typeof window.__play === 'function').catch(() => false)) break; await sleep(300); }
+await sleep(1500);
+await page.evaluate(async ([T, D]) => { const E = () => (typeof window.__engine === 'function' ? window.__engine() : window.__engine); for (let k = 0; k < 2400 && E()?.currentStage?.config?.id !== '5-4'; k++) { if (k % 400 === 0) window.__play('5-4'); await new Promise((r) => setTimeout(r, 10)); }
+  const e = E(), U = Object.getPrototypeOf(e).update, G = (window.__c = { g0: e.gameTime, log: [], bub: '', vis: false, i: 0, poked: 0 });
+  e.update = function (dt) { U.call(this, dt); const g = this.gameTime - G.g0 - D, i = Math.max(0, Math.min(T.length - 1, Math.round(g * 30))), q = T[i], p = this.player; G.i = i;
+    if (g >= 0 && g - G.poked >= 0.9) { G.poked = g; window.dispatchEvent(new Event('touchstart')); }
+    if (g >= 0) { p.x = q[0]; p.y = q[1]; p.vx = q[2]; p.vy = q[3]; p.grounded = !!q[4]; const sw = q[6] >= 0; p.isVineSwinging = sw; if (sw) { p.swingVineId = q[6]; p.swingAngle = q[8]; p.swingAngularVelocity = q[9]; p.swingLength = q[10]; } p.climbing = !!q[7]; } p.hp = Math.max(p.hp, 3);
+    const el = document.querySelector('.dg-bub'), t = el?.textContent.trim() ?? '', vis = !!el && t !== '' && +getComputedStyle(el).opacity > 0.6; if (t !== G.bub || vis !== G.vis) { G.bub = t; G.vis = vis; if (vis) G.log.push(`${(this.gameTime - G.g0).toFixed(1)}s x${Math.round(p.x)} ${t.slice(0, 46)}`); } }; }, [T, +delay]);
+for (let k = 0; k < 120; k++) { await sleep(400); if (await page.evaluate((n) => window.__c.i >= n, T.length - 1)) break; }
+console.log(`## ${bot} ${orient} start after ${delay} s, hearts-from start x ${await page.evaluate(() => window.__c.g0.toFixed(2))}\n   ` + (await page.evaluate(() => window.__c.log)).join('\n   ')); await b.close();

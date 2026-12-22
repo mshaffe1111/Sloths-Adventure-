@@ -187,6 +187,8 @@ export interface GeneratedStage {
   fallPrice?: import('./fallPrice.ts').FallPrices;
   /** a hand-made level: put-backs at one piece before Dot says its move (fallPrice.ts WORLD_HELP_AT; direct/lay.ts DirectLayout.helpAt): unset, helpLadder.ts RUNGS.move */
   helpAt?: number;
+  /** ... and what she says of a run of its crumbling pieces he never jumps along (direct/lay.ts DirectLayout.crumbleHelp): unset, dotLinesData 'help.crumbleRun' */
+  crumbleHelp?: string;
   /** a laid chase (any world; chase.ts ChaseLay, run by pieces/chasePiece.ts): its stretches, each ending at a living fork. The sections
    *  that fall are the platforms marked `chase`. (The hand-built 1-8's collapse is proto.chase, stepped by engine.ts until 1-8's build.) */
   chase?: import('./chase.ts').ChaseLay;

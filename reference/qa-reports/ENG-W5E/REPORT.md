@@ -148,3 +148,38 @@ they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flo
 ## Hours
 Started 9:28 AM ET, report closed 12:52 PM ET. The brief's pieces took to about 10:45; after that the lead's added asks: the bow, the liana numbers, the
 room rule, gold light, the spider finishing, the lines after a fall, late lines and late lessons.
+
+
+## The afternoon's late jobs (12-22, written 3:51 PM ET; the lead: stop, write what is open)
+
+### In release A (told ENG-W5C; whether each is in A's last hash is theirs to say)
+- `6f433e44f`: a thing's first lesson goes before every other card. 5-1 by DIRECT-51's own command: 16 of 16 page plays, 48 of 48 lessons (logs/lessons-first).
+  The bar counts a card from when its text exists; it is painted 0.7 s later (once 1.3). So the trolley's was seen too late in 1 play of 16.
+- `a88ef7340`: the reach test's search goes by the leaf pads' tune.
+- `8ae4e6f5e`, `06c87c136`: 5-3's icing line by the door, 5-4's bell line past the fork. `2d75b02d5`: the bell at the first web, "I'm guarding you" 350 px on; I told
+  ENG-W5C "in" at 3:48 PM, both cards seen on the page (pics-late).
+- Not mine, found by the way: 5-3's boughs in the first hollow are not drawn (pics-late/5-3-bough-not-drawn-*.png). ENG-W5D has it.
+
+### On t-eng-w5e for J6 / J6.1, done and tested
+- An answer follows the line it answers off the screen (dotGuide.test). 5-7's journal page.
+- Help at the 2nd put-back on World 5's hand-made levels (helpAt.test, help.md §4); the later rungs keep their counts.
+- 5-3's cookies: the count began again at every fall, because he stood 8 px past the cookie's end. The fix is in the help rung for EVERY world's crumbling, moving and
+  drifting pieces, so Dot may now help on some where she was silent. No jump since the put-back, on a run of crumbling pieces: "Cookies crumble. Jump to the next one!" in
+  5-3, "It won't hold. Jump to the next one!" elsewhere in World 5. Tests: helpAt 5 of 5, helpRung, helpRungFlight, dotLines, levelLines, directLevel53 green. NOT on the page.
+- `be5dba3ce` (for B): 5-3's "It's a whole country of cake." at x 2,398, 8 of 8 read whole. OPEN: look once, upright, when the boughs are drawn again.
+- tools/inspect/linesSaid.ts: `npx tsx tools/inspect/linesSaid.ts 5-4`, which of a level's lines a player can read, over 8 bot plays. Tables: logs/never-said.
+
+### OPEN, in the lead's order
+1. A first lesson may start while he is in the air (dotGuide.ts mayStart: env.danger holds it). Not begun.
+2. The lines bar counts from when the player can read it: linesSaid.ts does; DIRECT-51's and the others' trace.py do not yet.
+3. 5-5's steam (kid seed 2, bc057c4bb, frames 2901 to 5241): Dot silent through six tries. Not begun. A guess, not checked: StruggleWatch counts turns sideways and takes a
+   new height as progress, so up and down on one spot never counts.
+4. "Careful! Webs are sticky." after a fall with no web there (dotLinesData way.5.hurt5): only a web may call it; then the other worlds' hurt lines. Not begun.
+5. The test that goes red when a level's line is never said: a draft in drafts/directLinesSaid.test.ts.txt, never run whole. By the tables 5-2's "You'd be a chair. Forever."
+   (2 of 8; DIRECT-52 has it) is the weakest line left in 5-1 to 5-4.
+6. The same list for 5-5 to 5-9.
+
+### NOT run
+- The lock and drawcheck on anything after J5. The stage data of 5-1, 5-3 and 5-4 changed; `helpAt` is new data on every hand-made World 5 level.
+- The test files that read Dot's queue or use the bots: on 6f433e44f about 90 of 150 were run, all green; I stopped the rest for other work. None on the branch's tip but those named above.
+- 5-7's map card cuts its description sideways ("... is asleep. Climb..."), as 50 of the 100 stages' do at 915x412. Nobody has it yet.

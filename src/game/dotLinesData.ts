@@ -86,6 +86,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["help.swingGrab", "", "guide", "help", null, "Flick up into the vine to grab it.", null, "flick-up", "vine"],
   ["help.swingLeap", "", "guide", "help", null, "Flick up at the front of the swing.", null, "flick-up", "landing"],
   ["help.turnBack", "", "guide", "help", null, "Slide the other way to turn back.", null, "slide", "pokey"],
+  ["help.crumbleRun", "", "guide", "help", null, "It won't hold. Jump to the next one!", null, null, "crumbling branch"],
   ["help.twice.crumble", "", "guide", "help", null, "Shaky branches drop. Keep sliding!", null, null, "crumbling branch"],
   ["help.twice.foe", "", "guide", "help", null, "Tap to punch it before it gets close.", null, "tap", "the foe that hit him"],
   ["help.twice.gap", "", "guide", "help", null, "Flick up a little before the edge.", null, "flick-up", "gap edge"],
@@ -321,6 +322,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-3.beetle", "5-3", "stage hint", "story", "They just had one. Just one.", "They just had one. Just one.", null, null, null],
   ["say.5-3.break", "5-3", "stage hint", "story", "Wait. What if you let it break?", "Wait. What if you let it break?", null, null, null],
   ["say.5-3.fly", "5-3", "stage hint", "story", "Do that again! No, don't! Do it!", "Do that again! No, don't! Do it!", null, null, null],
+  ["say.5-3.cookies", "5-3", "guide", "help", "Cookies crumble. Jump to the next one!", "Cookies crumble. Jump to the next one!", null, null, null],
   ["say.5-3.end", "5-3", "stage hint", "story", "Not one crumb.", "Not one crumb.", null, null, null],
   ["say.5-3.end.dot", "5-3", "stage hint", "story", "There's icing on your nose.", "There's icing on your nose.", null, null, null],
   // (5-4 "The Leaf Song", direct/level54.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-54.txt)

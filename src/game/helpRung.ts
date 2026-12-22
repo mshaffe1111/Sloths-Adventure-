@@ -30,6 +30,9 @@ export interface RungPiece {
   move: PieceMove;
   /** standing at or past this place along the travel (x in a run, y in a climb or drop) is past the piece: its count resets */
   past: number;
+  /** the platform it is, when it is one he stands on (a crumbling, moving or drifting piece): standing on it, out to where half his body is over
+   *  its end, is never past it (5-3's cookies: he ran to the very end each time, 8 px past it, and the count began again at every fall) */
+  on?: number;
 }
 
 /** the words for each move, by control shape: only lines the game already teaches; a missing shape says nothing */
@@ -74,7 +77,7 @@ export interface RungAct {
 }
 
 export class PutBackWatch {
-  private counts = new Map<string, { n: number; past: number }>();
+  private counts = new Map<string, { n: number; past: number; on?: number }>();
   /** the pieces whose line was said this run: never again, whatever the count does */
   private told = new Set<string>();
 
@@ -96,6 +99,7 @@ export class PutBackWatch {
     if (!c) this.counts.set(piece.k, (c = { n: 0, past: piece.past }));
     c.n++;
     c.past = piece.past;
+    c.on = piece.on;
     const say = c.n >= this.at && !this.told.has(piece.k);
     if (say) this.told.add(piece.k);
     return { piece, count: c.n, say };
@@ -106,11 +110,11 @@ export class PutBackWatch {
     this.told.delete(k);
   }
 
-  /** he stands here (a grounded frame): every counted piece he is past along the travel resets */
-  stood(at: Mark): void {
+  /** he stands here (a grounded frame), on platform `on`: every counted piece he is past along the travel resets */
+  stood(at: Mark, on?: number): void {
     if (!this.counts.size) return;
     const v = this.axis === 'y' ? at.y : at.x;
-    for (const [k, c] of this.counts) if (reached(this.mode, v, c.past)) this.counts.delete(k);
+    for (const [k, c] of this.counts) if (reached(this.mode, v, c.past) && (c.on === undefined || c.on !== on)) this.counts.delete(k);
   }
 
   /** the stage ended (cleared, left, restarted): every count and every line said goes */

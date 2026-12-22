@@ -7025,7 +7025,7 @@ export class GameEngine {
       if (a.from?.id !== this.standingOnId) a.from = this.platforms.find((q) => q.id === this.standingOnId) ?? a.from;
       a.vine = -1;
       a.rope = -1;
-      rung.stood(p);
+      rung.stood(p, a.from?.id); // (his last steps over a piece's end stand on nothing by name, standingOnId -1: still that piece)
       this.helpLinePast();
     } else if (p.isVineSwinging && p.swingVineId !== undefined) {
       this.aim.vine = p.swingVineId;
@@ -7063,9 +7063,9 @@ export class GameEngine {
     }
     if (!from) return null;
     const far = (q: Platform) => ax(fwd > 0 ? q.x + q.width + 1 + (q.moveRange ?? 0) : q.x - 1 - (q.moveRange ?? 0), q.y + fwd);
-    if (from.type === 'fragile') return { k: `crumble:${from.id}`, kind: 'crumble', move: 'cross', past: far(from) };
-    if (from.type === 'moving') return { k: `moving:${from.id}`, kind: 'moving', move: 'ride', past: far(from) };
-    if (from.type === 'drift') return { k: `drift:${from.id}`, kind: 'drift', move: 'drift', past: far(from) };
+    if (from.type === 'fragile') return { k: `crumble:${from.id}`, kind: 'crumble', move: 'cross', past: far(from), on: from.id };
+    if (from.type === 'moving') return { k: `moving:${from.id}`, kind: 'moving', move: 'ride', past: far(from), on: from.id };
+    if (from.type === 'drift') return { k: `drift:${from.id}`, kind: 'drift', move: 'drift', past: far(from), on: from.id };
     // (the way he went off it: past its end, or the way he faced when he went up from over it)
     const dir = fx >= from.x + from.width ? 1 : fx <= from.x ? -1 : this.player.facing >= 0 ? 1 : -1;
     const edge = dir > 0 ? from.x + from.width : from.x;
@@ -7095,6 +7095,15 @@ export class GameEngine {
     return { k, kind: 'gap', move: best > g(rise) || (rise > 0 && g(rise) < 0) ? 'double' : 'single', past: landPast };
   }
 
+  /** he has jumped off something since he was last put back (groundJump) */
+  private rungJumped = false;
+  /** this crumbling piece has another one within a hop of its end, the way the stage goes: a run of them */
+  private crumbleRun(piece: RungPiece): boolean {
+    const a = piece.kind === 'crumble' ? this.platforms.find((q) => q.id === piece.on) : undefined;
+    const back = this.mode.travel === 'left';
+    return !!a && this.platforms.some((q) => q !== a && q.type === 'fragile' && Math.abs(q.y - a.y) < 120 && (back ? a.x - (q.x + q.width) : q.x - (a.x + a.width)) >= 0 && (back ? a.x - (q.x + q.width) : q.x - (a.x + a.width)) < 200);
+  }
+
   /** a put-back off 1-1 at world x: counted at its piece; at the 3rd, Dot's taught line for it, once (after a lost life: `later`) */
   private rungPutBack(fx: number, later = false) {
     const rung = this.rung;
@@ -7105,9 +7114,14 @@ export class GameEngine {
     this.aim.rope = -1;
     if (!piece) return;
     const act = rung.putBack(piece);
+    const jumped = this.rungJumped;
+    this.rungJumped = false;
     if (!act.say) return;
     // (a crumbling ledge drawn in the spire's stone look: its own words, spireArt.ts LEDGE_LOOK)
-    const text = piece.move === 'cross' && this.spire ? dotText(LEDGE_LOOK.crumbleTip) : rungLine(piece.move, lessonInputMode());
+    // (a run of crumbling pieces he only ran along, no jump since he was put back: what to do is jump, in the level's own words for its pieces.
+    //  The lead, 12-22: DIRECT-53's thumb that holds right fell off 5-3's cookies till a life was gone, and Dot said nothing)
+    const run = !jumped && this.currentStage.helpAt !== undefined && this.crumbleRun(piece);
+    const text = run ? this.currentStage.crumbleHelp ?? dotText('help.crumbleRun') : piece.move === 'cross' && this.spire ? dotText(LEDGE_LOOK.crumbleTip) : rungLine(piece.move, lessonInputMode());
     // (the recorder, help.md §5: the line given (or none taught), its piece's key, the put-backs there, the setting, the move)
     recorder.event('help', `${text ? 'move' : 'untaught'} ${piece.k} ${act.count} ${this.easy ? 'E' : 'N'} ${piece.move}`);
     if (!text) return;
@@ -9430,6 +9444,7 @@ export class GameEngine {
   /** The one ground take-off: a press on the ground or in coyote time, and a press buffered before landing (audit A-04: the buffered
    *  path had its own copy that left at the full jump, ignoring a web's drag and a spore cloud's drowsiness). */
   private groundJump() {
+    this.rungJumped = true;
     const p = this.player;
     p.flung = undefined;
     // (the fog decides at the take-off, as the run code does for a press on the ground: a buffered jump leaves on the landing frame,

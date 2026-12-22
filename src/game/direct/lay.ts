@@ -737,6 +737,9 @@ export interface DirectLayout {
   /** put-backs at one piece before Dot says the move it asks (helpRung.ts; both settings). Unset: the world's own (fallPrice.ts WORLD_HELP_AT: World 5, 2),
    *  else 3 */
   helpAt?: number;
+  /** what Dot says when he has fallen off a run of the level's crumbling pieces without one jump (at helpAt's put-back): the level's word for them. Unset:
+   *  "It won't hold. Jump to the next one!" */
+  crumbleHelp?: string;
   beats: Beat[];
   /** the words the stage's count is said in (the counter and the end card: "Grandma's things"); unset: the world's own (stagePlan.ts) */
   count?: { one: string; many: string };
@@ -1729,6 +1732,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),
+    ...(L.crumbleHelp ? { crumbleHelp: L.crumbleHelp } : {}),
     direct: true, ...(config.worldIndex === 5 ? { lessonsInTime: true } : {}), proto,
   } as GeneratedStage;
 }

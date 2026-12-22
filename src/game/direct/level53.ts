@@ -10,7 +10,7 @@ import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
 export const LINE_IDS_53 = {
-  tree: 'say.5-3.tree', view: 'say.5-3.view', beetle: 'say.5-3.beetle', break: 'say.5-3.break', fly: 'say.5-3.fly', end: 'say.5-3.end', endDot: 'say.5-3.end.dot',
+  tree: 'say.5-3.tree', view: 'say.5-3.view', beetle: 'say.5-3.beetle', break: 'say.5-3.break', fly: 'say.5-3.fly', end: 'say.5-3.end', endDot: 'say.5-3.end.dot', cookies: 'say.5-3.cookies',
 } as const;
 const line53 = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
@@ -355,6 +355,6 @@ for (const k of [0, 1, 2]) { const z = half && k === 2 ? x : a + Math.floor((x -
   line.push([c.x, c.x + 960, Y53.foot, false]);
   const width = c.x + 960;
   beats[0].farTable = HORIZON.map(([kind, x, floor, h, flip]) => ({ kind, x, floor, h, ...(flip ? { flip: true as const } : {}) }));
-  return { layout: { width, height: Y53.height, spawn: { x: 200, floor: Y53.ground }, exit: { x: width - 260, floor: Y53.foot }, light: [{ x: 0, mood: 'gold' }], beats }, line };
+  return { layout: { crumbleHelp: LINES_53.cookies, width, height: Y53.height, spawn: { x: 200, floor: Y53.ground }, exit: { x: width - 260, floor: Y53.foot }, light: [{ x: 0, mood: 'gold' }], beats }, line };
 }
 export const LEVEL_53: DirectLevel = { id: '5-3', layouts: [{ normal: build53('normal').layout, easy: build53('easy').layout }] };

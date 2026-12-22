@@ -1,0 +1,5 @@
+const R=process.cwd(); await import(R+'/src/game/headlessDom.ts'); const fs=await import('node:fs');
+const { setDifficulty }=await import(R+'/src/game/difficulty.ts'); const { CAST_BOTS }=await import(R+'/tools/inspect/castBots.ts'); const { firstTimer }=await import(R+'/tools/inspect/firsttimer.ts');
+setDifficulty('normal'); const T:any[]=[]; let g:any=null;
+firstTimer('5-4',1,(CAST_BOTS as any)[process.env.BOT!].normal,{ cap:30, dotSetting:true, onFrame:(sim:any)=>{ const p=sim.p; if(!g){ g=1; console.log('w',sim.e.currentStage?.width, 'x',p.x,p.y, 'layout', sim.e.layout ?? ''); } T.push([+p.x.toFixed(1),+p.y.toFixed(1),+p.vx.toFixed(2),+p.vy.toFixed(2),p.grounded?1:0,p.hp,p.isVineSwinging?p.swingVineId:-1,p.climbing?1:0,p.swingAngle??0,p.swingAngularVelocity??0,p.swingLength??0]); } });
+fs.writeFileSync(process.env.OUT!, JSON.stringify(T)); console.log(T.length, T.filter((t,i)=>i%300===0).map((t)=>t[0]).join(' '));
