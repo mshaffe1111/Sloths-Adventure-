@@ -5,6 +5,7 @@
  */
 import './headlessDom.ts';
 import { drawFeastFar, drawFeastGround } from './w5FeastLook.ts';
+import { coatsOf, ICING, JOINS } from './w5FeastIcing.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { layDirect, type Beat, type DirectLayout } from './direct/lay.ts';
@@ -241,6 +242,27 @@ test("a far thing's foot melts away only where one real drop takes most of what 
   for (let x = 700; x < 1900; x += 10) most = Math.max(most, Math.abs(footGone(x + 10, w, wide) - footGone(x, w, wide)));
   assert.ok(most < 0.2, `softly: ${most.toFixed(2)} for 10 px`);
   assert.equal(footGone(1300, w, []), 0);
+});
+
+test('the icing: one coat over cakes and slopes that meet at one height, each end round where the cake ends, whole drips between', () => {
+  const cake = (x0: number, x1: number, y: number, c = true) => ({ x0, x1, y, bottom: 900, ...(c ? { cake: true as const } : {}) });
+  const slope = { pts: [{ x: 430, y: 300 }, { x: 800, y: 700 }, { x: 1000, y: 700 }] };
+  const one = coatsOf({ cloths: [cake(100, 430, 300), cake(1000, 1300, 700), cake(1300, 1500, 700)], icing: [slope] });
+  assert.equal(one.length, 1, 'a cake, the slope off it, the cake it comes down on and the one beside that');
+  assert.deepEqual([one[0].x0, one[0].x1, one[0].parts.length], [100, 1500, 4]);
+  assert.equal(coatsOf({ cloths: [cake(100, 430, 260)], icing: [slope] }).length, 2, 'a step: two coats');
+  // (up against something higher it runs to it, and the higher one's end hangs over: a bare side only as deep as the step)
+  const [hi, lo] = coatsOf({ cloths: [cake(0, 400, 200), cake(400, 800, 300)], icing: [] });
+  assert.deepEqual([hi.right!.drop, lo.left, lo.right!.drop], [100, null, Infinity]);
+  // (every width: both ends in whole, the drips between them never drawn out or in by more than a third, and they meet the ends at an arch)
+  const join = (u: number) => Math.min(...JOINS.map((j) => { const d = (((u - j) % ICING.w) + ICING.w) % ICING.w; return Math.min(d, ICING.w - d); }));
+  for (let w = 60; w <= 1500; w += 7) for (const x of [0, 333, 9100]) {
+    const [c] = coatsOf({ cloths: [cake(x, x + w, 300)], icing: [] }), mid = w - c.left!.reach - c.right!.reach;
+    assert.ok(mid >= 0 && c.left!.reach / ICING.end <= 1.6, `${w}: ends ${c.left!.reach}`);
+    if (mid < 1) continue;
+    assert.ok(c.k > 0.66 && c.k < 1.5, `${w} at ${x}: drips ${c.k.toFixed(2)}`);
+    for (const at of [c.left!.reach, w - c.right!.reach]) assert.ok(join(c.u0 + at * c.k) < 0.01, `${w} at ${x}: no arch where an end joins`);
+  }
 });
 
 test("the ground and the far things are drawn enlarged with 'low' smoothing, and the canvas gets its own back (5-3's frame, 12-22)", () => {
