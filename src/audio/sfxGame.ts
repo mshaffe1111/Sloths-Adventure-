@@ -13,6 +13,7 @@ export const PUZZLE_KIND: Record<string, PuzzleSound> = {
   pick: 'pick', trade: 'pick', munch: 'pick', sip: 'pick', cake: 'pick',
   drop: 'drop', land: 'drop', tray: 'drop', rock: 'drop',
   wrap: 'wrap', knot: 'wrap', unroll: 'wrap',
+  patter: 'wrap', // (tea falling on his leaf: the leafy rustle; ENG-W5G)
   reset: 'reset', lost: 'reset',
   press: 'press', noise: 'press', wiggle: 'press',
   lift: 'lift', bend: 'lift', frond: 'lift',
