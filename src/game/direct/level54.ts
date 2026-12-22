@@ -67,7 +67,7 @@ const petal = (x: number, floor: number, up: number = PETAL): Row => ({ x, floor
 /** petals over a hop: up, over, down */
 const arc = (x: number, floor: number, half = 80): Row[] => [petal(x - half, floor, 66), petal(x, floor, 112), petal(x + half, floor, 66)];
 /** petals round a secret */
-const ring = (x: number, floor: number): Row[] => [petal(x - 104, floor, 66), petal(x - 76, floor, 132), petal(x - 30, floor, 170)];
+const ring = (x: number, floor: number): Row[] => [petal(x - 104, floor, 66), petal(x - 74, floor, 124), petal(x - 26, floor, 160), petal(x + 26, floor, 124), petal(x + 56, floor, 66)];
 /** petals up a climb */
 const up = (x: number, floor: number, ...ups: number[]): Row[] => ups.map((u) => petal(x, floor, u));
 
@@ -221,13 +221,13 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   //   a vine at the web's side: at its top the way on was one step off into the drop, flown 12-22)
   lip('bell', CRUX);
   beat('8 ring the bell', 902, (at) => {
-    const y = CRUX, P = y - RISE, Q = P - 190, R = Q - RISE, R2 = R - 250, T = R2 - 48, W = 602, H = -60, u = under(at, y, 0, W, 110);
+    const y = CRUX, P = y - RISE, Q = P - 190, R = Q - RISE, R2 = R - 250, T = R2 - 48, W = 602, H = -60, u = under(at, y, 0, 902, 110);
     m.again = at(W + 88);
     m.lips.back = { x: at(W), y: Q };
     m.lips.home = { x: at(H), y: R2 };
     m.tower = { P, Q, R, R2, T };
     return {
-      floors: [...(u.floors ?? []), ground(at(W), at(902), P), ground(at(807), at(902), P - 95), bough(at(W), at(787), Q),
+      floors: [...(u.floors ?? []), bough(at(W), at(902), P), { ...bough(at(807), at(902), P - 95), thin: 95 }, bough(at(W), at(787), Q),
         bough(at(-420), at(0), R), { ...bough(at(-420), at(-290), R - 95), thin: 95 }, bough(at(-275), at(-205), R - 192), bough(at(-205), at(H), R2), bough(at(H + 606), at(904), T)],
       climbs: u.climbs,
       silkLines: [{ id: 'again', x: m.again, top: T + 30, bottom: Q - 125 }, { id: 'homebell', x: at(H - 80), top: R2 - 325, bottom: R2 - 125 }],
@@ -237,11 +237,12 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
         { id: 'home', ring: { line: 'homebell' }, at: leaves(at, H + 66, [92, 136, 90, 122], TUNE_54.home, R2 + HOME) },
       ],
       flags: [f(at(W + 38), Q), f(at(H - 40), R2)],
+      figures: [{ name: 'seamstress', x: at(700), floor: P, facing: 1, size: 124 }], // (her back to him, knitting: he creeps past)
       petals: [petal(at(-372), R - 95), petal(at(850), P - 95)],
     };
   });
-  // 8b RING IT AGAIN: nobody needs it, and it is the brave way: a stair of leaves, over a drop, to a hidden
-  //    bough no jump reaches
+  // 8b RING IT AGAIN: nobody needs it, and it is the brave way: a stair of leaves, over a drop, to a hidden bough no jump reaches, with a crown
+  //    of petals and a heart (no stump there: Dot's word on it came over the song). Off its end he sees the last hop coming
   // (off the top of it all: the green one, the last ask of the crux, over the drop)
   lip('off', m.tower.T);
   beat('8a off the top', 455, (at) => {
@@ -257,7 +258,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     return {
       floors: [ground(at(0), at(b), y), ground(at(b), at(b + 210), low - 45), ...(u.floors ?? []), ground(at(b + 370), at(b + 1060), low), ...(u2.floors ?? []), bough(at(b + 500), at(b + 750), top)],
       silkLines: [{ id: 'third', x: m.third, top: y - 420, bottom: y - 105 }], pads: [{ id: 'stair', ring: { line: 'third' }, at: TUNE_54.stair.map((n, k) => ({ x: at(b + 66 + k * 122), y: y - 40 - k * 46, n })) }],
-      stumps: [{ x: m.secret.x, floor: top, id: 'third' }], flags: [f(at(150), y)], hearts: [f(at(b + 712), top)],
+      flags: [f(at(150), y)], hearts: [f(at(b + 712), top)],
       petals: [...ring(m.secret.x, top), petal(at(1230), low)],
     };
   });

@@ -167,7 +167,7 @@ test('RING IT AGAIN, the brave way: the hidden bough is over any jump from the r
     const M = MARKS_54[s], b = beat(s, '8b ring it again'), low = b.floors!.find((q) => !q.thin && q.x0 < M.secret.x && q.x1 > M.secret.x)!.y;
     assert.ok(low - M.secret.y > 190, `${s}: ${low - M.secret.y} px over the road: a double jump reaches it`);
     assert.equal(b.pads![0].ring!.line, 'third');
-    assert.ok(all(s, 'stumps').some((q) => q.x === M.secret.x && q.floor === M.secret.y) && b.hearts!.length >= 1);
+    assert.ok(b.petals!.filter((q) => q.floor < M.secret.y + 30 && Math.abs(q.x - M.secret.x) < 130).length >= 5 && b.hearts!.length >= 1, `${s}: a crown of petals and a heart up there`);
   }
 });
 
@@ -204,7 +204,7 @@ test('flags: at most 2,300 apart, on bark, never on soft ground, one within 900 
 
 test('Easy is never harder: the same leaves, lines, lianas, flags and petals, every floor of Normal and a soft one under each of its drops, and a heart by every flag', () => {
   assert.deepEqual([L('easy').width, L('easy').exit], [L('normal').width, L('normal').exit]);
-  for (const k of ['flags', 'stumps', 'pads', 'silkLines', 'lianas', 'petals', 'says'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
+  for (const k of ['flags', 'pads', 'silkLines', 'lianas', 'petals', 'says'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
   const key = (q: object) => JSON.stringify(q), easyF = all('easy', 'floors').map(key);
   for (const q of all('normal', 'floors')) assert.ok(easyF.includes(key(q)), `a floor of Normal's is not Easy's: ${key(q)}`);
   assert.ok(all('easy', 'floors').filter((q) => !all('normal', 'floors').map(key).includes(key(q))).every((q) => q.soft));
