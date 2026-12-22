@@ -60,7 +60,7 @@ const tune: MakeRoom = (a) => ({
 const dark: MakeRoom = (a) => ({
   name: '4 when the light goes', rise: 226, way: [[190, 60]], top: 331, low: 60, door: 420, left: true,
   beat: {
-    floors: [shelf(a, 338, 440, 0), slab(a, 0, 70, 226)],
+    floors: [shelf(a, 338, 440, 0), shelf(a, 0, 70, 226)],
     moons: [{ x: a.x(30), floor: a.y(226), pool: { x0: a.x(0), x1: a.x(300) }, steps: [{ x: a.x(194), y: a.y(60), w: 72, only: 'shade' as const }] }],
   },
 });
@@ -79,7 +79,7 @@ const cloth: MakeRoom = (a) => ({
 const thirsty: MakeRoom = (a) => ({
   name: '6 thirsty', rise: 230, way: [[270, 0], [270, 64], [320, 290]], top: 334, low: 10, up: true,
   beat: {
-    floors: [shelf(a, 0, 360, 0), slab(a, 360, 440, 230, 254)],
+    floors: [shelf(a, 0, 360, 0), shelf(a, 360, 440, 230)],
     butlers2: [{ kind: 'pour', x0: a.x(170), x1: a.x(310), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'late' }],
     thirsty: [{ x: a.x(270), floor: a.y(0), id: 'thirsty' }],
     petals: [195, 335].map((x) => ({ x: a.x(x), floor: a.y(0), n: 1 })),
@@ -100,7 +100,7 @@ type Petals = { up: readonly number[]; x: readonly number[]; w: number; floor: n
 const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number] }>, P: Petals = VIEW) => (a: At, _s?: Setting, near = true): Made => ({
   name, rise: VIEW.door, way: P.x.map((x, i) => [x, P.up[i]] as const), top: VIEW.door + 105, low: 60,
   beat: {
-    floors: [...(near ? [slab(a, 0, P.floor, 0)] : []), shelf(a, 372, ROOM.w, VIEW.door)],
+    floors: [...(near ? [shelf(a, 0, P.floor, 0)] : []), shelf(a, 372, ROOM.w, VIEW.door)],
     moons: flowers.map((f) => ({
       x: a.x(f.x), floor: a.y(f.up), ...(f.phase ? { phase: f.phase } : {}), pool: { x0: a.x(f.pool[0]), x1: a.x(f.pool[1]) },
       steps: f.petals.map((k) => ({ x: a.x(P.x[k]), y: a.y(P.up[k]), w: P.w, only: 'light' as const })),
