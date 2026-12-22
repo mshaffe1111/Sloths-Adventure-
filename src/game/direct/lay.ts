@@ -76,7 +76,7 @@ import type { Capuchin } from '../capuchin.ts';
 import { mossFaults, mossPath, mossY, type MossRun } from '../mossSlide.ts';
 import { EDGE_EXIT } from '../pieces/edgeExitPiece.ts';
 import { slideRockFaults, type SlideRock } from '../slideRocks.ts';
-import { PHYS } from '../physics.ts';
+import { PHYS, WALL_H } from '../physics.ts';
 const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
@@ -343,10 +343,11 @@ export interface Beat extends FeastBeat {
   firefly?: { x: number; /** (ENG-LIGHT) and not before this moment of the level's light */ when?: LightMoment };
   // ── ENG-W5C ── (5-2; the rules: w5Chairs.ts; checked by its chairFaults, diningFaults and lay.ts's bloomFaults)
   /** THE POLITE CHAIRS on the hard floor at `floor`, their bodies never leaving x0..x1: a chair at each `at` (its middle), beside the path
-   *  till he dawdles past it (`lane`: on the road from the start, its seat opening that way). `ladder`: the stretch ends under a ledge
+   *  till he dawdles past it (`lane`: on the road from the start, its seat opening that way). `still`: it never moves or bows, the same picture as one that does (on
+   *  the road: `lane`, 'left' by default). `ladder`: the stretch ends under a ledge
    *  (its face at `x`, its top at `floor`) and a chair that follows him there stops as a step up to it (`say` after a wait, `thanks` as he
    *  steps up). `card`: the last chair bows and holds out this card */
-  chairs?: Array<{ x0: number; x1: number; floor: number; at: number[]; lane?: 'left' | 'right'; ladder?: { x: number; floor: number; say?: string; thanks?: string }; card?: string; id?: string }>;
+  chairs?: Array<{ x0: number; x1: number; floor: number; at: number[]; lane?: 'left' | 'right'; still?: true; ladder?: { x: number; floor: number; say?: string; thanks?: string }; card?: string; id?: string }>;
   /** THE DINING ROOM: a tabletop x0..x1 or a carved wooden back (its middle `x`), hard, at height 1, 2 or 3 (DINING.tops); a soft trap seat
    *  (its middle `x`) between two backs */
   dining?: Array<{ kind: 'table'; x0: number; x1: number; floor: number; tier: DiningTier } | { kind: 'back'; x: number; floor: number; tier: DiningTier } | { kind: 'seat'; x: number; floor: number }>;
@@ -789,6 +790,22 @@ export function propFaults(props: ReadonlyArray<{ kind: string; x: number; y: nu
   return out;
 }
 
+/**
+ * World 5's standing blocks (a hop prop, a soft bed, the trolley's seat, a chair, a dining piece) are laid from their tops down to the
+ * world's bed, as a floor is. Over a THIN floor (Floor.thin) each stops at that floor's underside instead, so the road under it stays open;
+ * but never shorter than WALL_H, or he would walk through its side. Over a floor to the bed nothing changes. A piece that moves (`x0`..`x1`)
+ * goes by the thinnest floor on its stretch (ENG-W5C, DIRECT-57's find 12-22; w5TwoStorey.test.ts)
+ */
+export function stopAtFloor(rows: ReadonlyArray<{ ids: readonly number[]; y: number; x0?: number; x1?: number }>, platforms: readonly Platform[], floors: readonly Platform[], bed: number): void {
+  for (const r of rows) for (const id of r.ids) {
+    const q = platforms.find((p) => p.id === id);
+    if (!q) continue;
+    const x0 = r.x0 ?? q.x, x1 = r.x1 ?? q.x + q.width;
+    const thin = floors.filter((f) => Math.abs(f.y - r.y) < 1 && f.x < x1 && f.x + f.width > x0 && f.y + f.height < bed - 0.5);
+    if (thin.length) q.height = Math.max(WALL_H, Math.min(...thin.map((f) => f.y + f.height)) - q.y);
+  }
+}
+
 /** a bloom with nothing under it but the stage's water (no floor between its top and the water) */
 export function overWater(b: Platform, platforms: readonly Platform[], waterY: number | undefined): boolean {
   return waterY !== undefined && b.y < waterY && !platforms.some((u) => u !== b && u.type === 'solid' && !u.broken && u.y > b.y && u.y < waterY && u.x < b.x + b.width && u.x + u.width > b.x);
@@ -1161,7 +1178,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       cushions.push({ x: m.x, y: m.y, w });
     }
     for (const r of b.chairs ?? []) {
-      const s: ChairStretch = { x0: r.x0, x1: r.x1, y: r.floor, at: [...r.at], ...(r.lane ? { lane: r.lane } : {}), ...(r.ladder ? { ladder: { x: r.ladder.x, y: r.ladder.floor, ...(r.ladder.say ? { say: r.ladder.say } : {}), ...(r.ladder.thanks ? { thanks: r.ladder.thanks } : {}) } } : {}), ...(r.card ? { card: r.card } : {}), ...(r.id ? { id: r.id } : {}), ids: [] };
+      const s: ChairStretch = { x0: r.x0, x1: r.x1, y: r.floor, at: [...r.at], ...(r.lane || r.still ? { lane: r.lane ?? 'left' } : {}), ...(r.still ? { still: true as const } : {}), ...(r.ladder ? { ladder: { x: r.ladder.x, y: r.ladder.floor, ...(r.ladder.say ? { say: r.ladder.say } : {}), ...(r.ladder.thanks ? { thanks: r.ladder.thanks } : {}) } } : {}), ...(r.card ? { card: r.card } : {}), ...(r.id ? { id: r.id } : {}), ids: [] };
       newStretch(s).chairs.forEach((c, i) => {
         const step = !!s.ladder && i === 0;
         const part = chairParts(s, step ? { x: ladderStop(s), face: s.ladder!.x > ladderStop(s) ? 1 : -1 } : c), off = step ? {} : { broken: true };
@@ -1477,6 +1494,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (faultsB.length) throw new Error(`direct level ${config.id}: blooms: ${faultsB.join('; ')}`);
   // ── ENG-W5C ──
   for (const s of followers) { const on = stumps.filter((q) => Math.abs(q.y - s.y) < 1 && q.x > s.x0 && q.x < s.x1).map((q) => q.x); if (on.length) s.stumps = on; }
+  // (World 5's blocks laid from their tops to the bed: on a THIN floor they stop at it, never in the road under it; DIRECT-57's find)
+  stopAtFloor([...props.map((q) => ({ ids: [q.id], y: q.y })), ...beds.map((q) => ({ ids: [q.id], y: q.y })), ...trolleys.map((q) => ({ ids: [q.seatId!], y: q.y, x0: q.x0 - TROLLEY.seatOut, x1: q.x1 + TROLLEY.seatOut })),
+    ...followers.map((q) => ({ ids: q.ids!.flatMap((k) => [k.seat, k.back]), y: q.y, x0: q.x0, x1: q.x1 })), ...dining.map((q) => ({ ids: [q.id!], y: q.y }))], platforms, floorPlats, L.height);
   const faultsC = [...chairFaults(followers, platforms, [{ x: L.spawn.x, y: L.spawn.floor, what: 'spawn' }, ...checkpoints.map((c) => ({ x: c.x, y: c.y, what: 'flag' }))], setting === 'easy'), ...diningFaults(dining, platforms)];
   if (faultsC.length) throw new Error(`direct level ${config.id}: polite chairs: ${faultsC.join('; ')}`);
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
