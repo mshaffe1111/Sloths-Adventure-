@@ -264,10 +264,21 @@ export class ChairsPlay {
     else if (this.inDining) drawSeatFront(ctx, (this.inDining.x0 + this.inDining.x1) / 2, this.inDining.y, 0, silk);
   }
 
-  /** what Dot's card must leave clear: every chair in view (W5Play.keepOuts) */
+  /** how high the view must reach (y) while he is on the floor under a lip chair's ledge: over its wooden back. Null: he is under none */
+  camTop(view: { x0: number; x1: number }, p: PlayerState): number | null {
+    let top: number | null = null;
+    (this.rows.followers ?? []).forEach((row, s) => {
+      const c = row.lip && this.st[s].chairs[0];
+      if (c && c.x > view.x0 && c.x < view.x1 && p.y > row.y + LIP.under && p.y < row.y + 400 && Math.abs(p.x - lipEdge(row).x) < CHAIRS.follow) top = Math.min(top ?? Infinity, row.y - CHAIRS.backUp - 12);
+    });
+    return top;
+  }
+
+  /** what Dot's card must leave clear: every chair in view (W5Play.keepOuts), and a lip chair's whole way from its place to the edge */
   keepOuts(view: { x0: number; x1: number }, out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
     (this.rows.followers ?? []).forEach((row, s) => {
-      for (const c of this.st[s].chairs) if (c.x + 46 > view.x0 && c.x - 46 < view.x1) out.push({ x0: c.x - 46, y0: row.y - 116, x1: c.x + 46, y1: row.y + 4 });
+      const xs = row.lip ? [row.at[0], lipEdge(row).x + (lipEdge(row).d * CHAIRS.w) / 2] : [];
+      for (const c of this.st[s].chairs) if (c.x + 46 > view.x0 && c.x - 46 < view.x1) out.push({ x0: Math.min(c.x, ...xs) - 46, y0: row.y - 116, x1: Math.max(c.x, ...xs) + 46, y1: row.y + 4 });
     });
   }
 

@@ -14,7 +14,7 @@
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { DINING } from '../w5Chairs.ts';
 
-export const CHAIR_TOY = '5-60', CHAIRS_TOY = '5-61', DINING_TOY = '5-62', CUSHION_TOY = '5-63', LADDER_TOY = '5-64', CARRY_TOY = '5-65', LIP_TOY = '5-66';
+export const CHAIR_TOY = '5-60', CHAIRS_TOY = '5-61', DINING_TOY = '5-62', CUSHION_TOY = '5-63', LADDER_TOY = '5-64', CARRY_TOY = '5-98', LIP_TOY = '5-99';
 const F = 900;
 const bark = (x0: number, x1: number, y = F): Floor => ({ x0, x1, y, style: 'moss_stone' });
 
