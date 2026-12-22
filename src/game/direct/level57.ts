@@ -64,7 +64,7 @@ export const WAYS: readonly WaysRow[] = [
   // 3 one hop up, then choose: the net beside it, or a bough that crumbles
   { rise: 340, from: 96, nets: [[0, 96, 85]], boughs: [[80, 205, 85], [255, 350, 170, 'c'], [125, 235, 255]] },
   // 4 a vine to a perch; from it a net, or two boughs that crumble
-  { rise: 400, from: 0, vines: [[150, 0, 200]], nets: [[-96, 0, 200]], boughs: [[-18, 126, 200], [180, 265, 265, 'c'], [300, 380, 330, 'c']] },
+  { rise: 400, from: 50, vines: [[130, 0, 230]], nets: [[-46, 50, 200]], boughs: [[36, 200, 200], [240, 320, 265, 'c'], [350, 430, 330, 'c']] },
   // 5 a hop to a perch and the vine from it, or a net round the outside from the ground
   { rise: 430, from: 0, nets: [[-110, 0, 0]], vines: [[150, 90, 430]], boughs: [[20, 126, 90]] },
   // 6 THE POT THEY LEFT: its steam lifts his open leaf up through the gap; or the vine past it
@@ -181,7 +181,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 4 THE STAIR: hop by hop to the top of it, along the net over the break, and down
   storey('4 the stair', 2050,
-    [[0, 330, 0], [440, 540, 50], [640, 740, 100], [840, 1000, 144], [1450, 1610, 150], [1685, 1765, 80, 'c'], [1840, 2050 + OUT, 0]],
+    [[50, 330, 0], [440, 540, 50], [640, 740, 100], [840, 1000, 144], [1450, 1610, 150], [1685, 1765, 80, 'c'], [1840, 2050 + OUT, 0]],
     [],
     (q) => ({
       nets: [{ ...span(q.x(970), q.x(1470)), top: q.y(150 + NET_OVER), bottom: q.y(20) }],

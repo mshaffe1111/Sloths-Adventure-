@@ -118,8 +118,11 @@ test('with EVERY crumbling bough gone at once, every floor that holds still has 
   const plats = st.platforms as Array<{ id: number; x: number; y: number; type: string; art?: string }>;
   const gone = new Set(plats.filter((q) => q.type === 'fragile').map((q) => q.id));
   assert.ok(gone.size >= 20, `only ${gone.size} crumble`);
+  // (the singing leaves are a way too, one way: the engine's own groups)
+  const web = (new RealPlay('5-7', 1).e as unknown as { w5: { web: { groups: Parameters<typeof treePlan>[3] } } }).w5.web.groups;
+  assert.equal(web!.length, 2, 'the two groups of leaves');
   for (const seed of [1, 2, 3]) {
-    const plan = treePlan(st, seed, gone);
+    const plan = treePlan(st, seed, gone, web);
     assert.ok(plan, 'no way up the tree');
     const lost = plats.filter((q) => !gone.has(q.id) && q.art !== 'kit' && !plan.cost.has(q.id));
     assert.deepEqual(lost.map((q) => [q.x, TREE57.ground - q.y]), [], `seed ${seed}: floors with no way on`);
