@@ -40,3 +40,19 @@ maker throws. Told ENG-W5E and ENG-LIGHT; their fix comes in a later join.
 - w5Play.ts: git joined it; read for order. The web's front leaves are drawn before the cards; the chairs' cards join the tables' cards.
 - firsttimer.ts: the ladder skill runs before the web skill; when the ladder takes the frame, `webOn` is set false (else it stays on from an
   earlier frame). The only line neither lane wrote.
+
+## The bar at J1 (code ed98b793b; counts from logs/)
+| check | result |
+|---|---|
+| tsc; generalitycheck | EXIT 0; PASS |
+| toys 5-60..5-64, 5-70..5-74, 5-80, 5-83..5-89, every cast bot, both settings, seed 1 | runs 162 bad 0 (logs/J1-gate.txt) |
+| every piece end to end on one stage (tools/jointbar.ts), seeds 1-2 | runs 18 bad 0 (logs/joint.txt) |
+| the 11 new toys on the real page, upright and sideways (tools/toypages.mjs) | toys 11 bad 0 errors 0, twice (logs/page-up.txt, page-side.txt; pics/) |
+| unit files of both sides | 59 files: 684 pass, 1 fail (logs/J1-gate.txt) |
+| picture memory (drawn, w x h x 4) | heaviest toy 216.7 MB (5-80 upright); all pieces on one stage at most about 303 MB upright by adding up (170.3 sheets + 132.5 baked); not measured on a real stage |
+
+**OPEN FAULT, not the join's:** zones.test 7 "5-1 (normal): hand-made, lays none of World 5's kinds (web)". Green on live main, red on the base
+4748d2b0e (logs/zones-main.txt, zones-base.txt). HAND_KINDS (zones.test.ts:133) knows only the old `web` zone for World 5. With the lead.
+
+## Still running at J1's push
+The lock against live main; drawcheck on 5-61, 5-62, 5-70, 5-72, 5-80; seeds 2-12 on the new toys; 239 more test files that import a touched file.
