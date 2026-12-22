@@ -88,7 +88,7 @@ try {
       const proto = CanvasRenderingContext2D.prototype, raw = proto.drawImage;
       const time = (t, on) => {
         run.crowd = { room: 3, t, rate: 1.9, made, others: on ? others : [], secs: 5.2, home: { x: 0, y: 0, facing: 1 }, alone: !on };
-        e.w5.moon.t = t;
+        e.w5.moon.t = t; e.w5.moon.from.clear();
         calls = 0;
         e.render();
         ctx2.getImageData(0, 0, 1, 1);

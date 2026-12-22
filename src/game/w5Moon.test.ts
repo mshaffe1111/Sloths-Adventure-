@@ -289,13 +289,19 @@ test('PLANTED: the walk on with its light held back (no reach ahead, no sure ste
 
 test('a piece in a room starts again the same: restartRoom puts the breath at its first moment and every step where that has it', () => {
   onToy(MOON_TOY, moonToyLayout, 'normal', (sim, w5) => {
-    const m = w5.moon!, snap = () => JSON.stringify([+m.t.toFixed(4), sim.platforms.map((p) => [p.id, !!p.broken, +p.y.toFixed(3)])]);
+    const m = w5.moon!, snap = () => JSON.stringify([m.moons.map((q) => +m.clock(q).toFixed(4)), sim.platforms.map((p) => [p.id, !!p.broken, +p.y.toFixed(3)])]);
     m.restartRoom({ x0: 0, x1: 4000, y0: 0, y1: 2000 });
     const fresh = snap();
     run(sim, 3.7);
     assert.notEqual(snap(), fresh);
     m.restartRoom({ x0: 0, x1: 4000, y0: 0, y1: 2000 });
     assert.equal(snap(), fresh);
+    // (only the flowers in the box: another room's breathes on)
+    run(sim, 1);
+    const [a, b] = m.moons, x = a.steps.map((q) => q.x);
+    m.restartRoom({ x0: Math.min(...x) - 60, x1: Math.max(...x) + 60, y0: 0, y1: 2000 });
+    assert.ok(m.clock(a) === 0 && m.clock(b) > 0.9);
+    m.restartRoom({ x0: 0, x1: 4000, y0: 0, y1: 2000 });
     assert.ok(m.moons.every((q) => q.steps.every((st) => stepThere(st, q.phase, 0, 'normal') === (st.only !== 'light'))));
   });
 });

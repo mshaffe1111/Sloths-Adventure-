@@ -306,6 +306,8 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 export class W5Moon {
   /** the piece's own clock (s) */
   t = 0;
+  /** when a flower's room last started it (the piece's clock) */
+  readonly from = new Map<Moon, number>();
   /** how far the stare has him, 0..1: the view's ease and the music's swell */
   stare = 0;
   readonly dark: Array<DarkState | null>;
@@ -331,15 +333,30 @@ export class W5Moon {
   get setting(): Setting {
     return this.easy ? 'easy' : 'normal';
   }
+  /** how long a flower has breathed (s): since the stage started, or its room did */
+  clock(m: Moon): number {
+    return this.t - (this.from.get(m) ?? 0);
+  }
   breath(m: Moon): Breath {
-    return breathAt(this.t, m.phase, this.setting);
+    return breathAt(this.clock(m), m.phase, this.setting);
   }
 
-  /** a room started again (w5Rooms.ts): the breath from its first moment, and every step where that has it */
-  restartRoom(_box: { x0: number; x1: number; y0: number; y1: number }): void {
-    this.t = 0;
-    this.stare = 0;
-    this.place();
+  /** a room started again, or held still at its first moment while he is outside it (w5Rooms.ts: then every frame): the flowers whose steps
+   *  are in it breathe from the start, a dark one has not been lit, and every step is where that has it */
+  restartRoom(box: { x0: number; x1: number; y0: number; y1: number }): void {
+    let any = false;
+    this.moons.forEach((m, i) => {
+      const n = m.steps.length, x = m.steps.reduce((a, q) => a + q.x, 0) / n, y = m.steps.reduce((a, q) => a + q.y, 0) / n;
+      if (!(x >= box.x0 && x < box.x1 && y > box.y0 && y <= box.y1)) return;
+      any = true;
+      this.from.set(m, this.t);
+      const d = this.dark[i];
+      if (d && d.t >= 0) {
+        Object.assign(d, { t: -1, lit: 0 });
+        for (const q of m.steps) this.plat.get(q.bark!)!.broken = true;
+      }
+    });
+    if (any) this.place();
   }
 
   /** each breathing step's petal and bark where the breath has them now */
@@ -371,11 +388,11 @@ export class W5Moon {
   landing(from: { m: Moon; st: MoonStep }, platforms: readonly Platform[], secs: number): { x: number; y: number } {
     const s = this.setting;
     const lasts = (m: Moon, q: MoonStep) => {
-      for (let u = 0; u <= secs; u += 0.1) if (!stepThere(q, m.phase, this.t + u, s)) return false;
+      for (let u = 0; u <= secs; u += 0.1) if (!stepThere(q, m.phase, this.clock(m) + u, s)) return false;
       return true;
     };
     const yOf = (m: Moon, q: MoonStep) => {
-      const b = breathAt(this.t + secs * 0.5, m.phase, s);
+      const b = breathAt(this.clock(m) + secs * 0.5, m.phase, s);
       return b.petal && q.petal !== undefined ? q.y - MOON5_STEP.rise * b.up : q.y;
     };
     if (lasts(from.m, from.st)) return { x: from.st.x, y: yOf(from.m, from.st) };
