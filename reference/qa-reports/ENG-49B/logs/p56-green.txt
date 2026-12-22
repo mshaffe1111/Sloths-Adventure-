@@ -1,0 +1,135 @@
+TAP version 13
+# Subtest: Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+ok 1 - Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+  ---
+  duration_ms: 2.249848
+  type: 'test'
+  ...
+# Subtest: a memory from the title or the map, or after a guardian falls, still frees the stage
+ok 2 - a memory from the title or the map, or after a guardian falls, still frees the stage
+  ---
+  duration_ms: 0.196374
+  type: 'test'
+  ...
+# Subtest: Resume with the stage let go of starts it again instead of freezing
+ok 3 - Resume with the stage let go of starts it again instead of freezing
+  ---
+  duration_ms: 0.094868
+  type: 'test'
+  ...
+# Subtest: a stage that ends at the next one's door goes straight on into it, by its own story first (4-9 at her door, then 4-10's intro); no other stage does
+ok 4 - a stage that ends at the next one's door goes straight on into it, by its own story first (4-9 at her door, then 4-10's intro); no other stage does
+  ---
+  duration_ms: 0.179239
+  type: 'test'
+  ...
+# \# planted: hold 0 -> framed 0.03333333333333333 s (the check wants 2.5)
+# \# kid normal: her door at 6.3 s
+# \# kid easy: her door at 6.3 s
+# \# adult normal: her door at 6.3 s
+# \# adult easy: her door at 6.3 s
+# \# child normal: her door at 15.9 s
+# \# child easy: her door at 13.8 s
+# \# middle normal: her door at 8 s
+# \# middle easy: her door at 8.5 s
+# \# expert normal: her door at 9.1 s
+# Subtest: the look's rule: still on the spot LOOK.settle s begins it; it holds LOOK.hold s; a move ends it; once
+ok 5 - the look's rule: still on the spot LOOK.settle s begins it; it holds LOOK.hold s; a move ends it; once
+  ---
+  duration_ms: 7.467252
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine the look widens the view down to the white, holds, comes back; a move ends it; the line once
+ok 6 - normal: in the real engine the look widens the view down to the white, holds, comes back; a move ends it; the line once
+  ---
+  duration_ms: 52.620926
+  type: 'test'
+  ...
+# Subtest: normal: her door: the exit is her door's mouth on her ledge, the feather lets go as he steps onto it and lies before her door
+ok 7 - normal: her door: the exit is her door's mouth on her ledge, the feather lets go as he steps onto it and lies before her door
+  ---
+  duration_ms: 1.523773
+  type: 'test'
+  ...
+# Subtest: easy: in the real engine the look widens the view down to the white, holds, comes back; a move ends it; the line once
+ok 8 - easy: in the real engine the look widens the view down to the white, holds, comes back; a move ends it; the line once
+  ---
+  duration_ms: 8.482985
+  type: 'test'
+  ...
+# Subtest: easy: her door: the exit is her door's mouth on her ledge, the feather lets go as he steps onto it and lies before her door
+ok 9 - easy: her door: the exit is her door's mouth on her ledge, the feather lets go as he steps onto it and lies before her door
+  ---
+  duration_ms: 1.297995
+  type: 'test'
+  ...
+# Subtest: PLANT: the look's hold cut to nothing (LOOK.hold 0) in the real engine: the view is framed for no time, so "it holds" goes red
+ok 10 - PLANT: the look's hold cut to nothing (LOOK.hold 0) in the real engine: the view is framed for no time, so "it holds" goes red
+  ---
+  duration_ms: 11.20039
+  type: 'test'
+  ...
+# Subtest: the bots: kid normal climbs to her door, with no rescue
+ok 11 - the bots: kid normal climbs to her door, with no rescue
+  ---
+  duration_ms: 966.978293
+  type: 'test'
+  ...
+# Subtest: the bots: kid easy climbs to her door, with no rescue
+ok 12 - the bots: kid easy climbs to her door, with no rescue
+  ---
+  duration_ms: 433.789841
+  type: 'test'
+  ...
+# Subtest: the bots: adult normal climbs to her door, with no rescue
+ok 13 - the bots: adult normal climbs to her door, with no rescue
+  ---
+  duration_ms: 28.437054
+  type: 'test'
+  ...
+# Subtest: the bots: adult easy climbs to her door, with no rescue
+ok 14 - the bots: adult easy climbs to her door, with no rescue
+  ---
+  duration_ms: 30.656911
+  type: 'test'
+  ...
+# Subtest: the bots: child normal climbs to her door, with no rescue
+ok 15 - the bots: child normal climbs to her door, with no rescue
+  ---
+  duration_ms: 64.033573
+  type: 'test'
+  ...
+# Subtest: the bots: child easy climbs to her door, with no rescue
+ok 16 - the bots: child easy climbs to her door, with no rescue
+  ---
+  duration_ms: 55.938381
+  type: 'test'
+  ...
+# Subtest: the bots: middle normal climbs to her door, with no rescue
+ok 17 - the bots: middle normal climbs to her door, with no rescue
+  ---
+  duration_ms: 27.922036
+  type: 'test'
+  ...
+# Subtest: the bots: middle easy climbs to her door, with no rescue
+ok 18 - the bots: middle easy climbs to her door, with no rescue
+  ---
+  duration_ms: 31.933064
+  type: 'test'
+  ...
+# Subtest: the bots: expert normal climbs to her door, with no rescue
+ok 19 - the bots: expert normal climbs to her door, with no rescue
+  ---
+  duration_ms: 20.477463
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3005.692896
+EXIT 0

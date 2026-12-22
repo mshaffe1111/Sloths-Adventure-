@@ -43,6 +43,7 @@ import type { StagePiece } from './stagePiece.types.ts';
 import { awayLeft, CAP, type Capuchin, type CapState } from './capuchin.ts';
 import type { Waterfall } from './waterfalls.ts';
 import type { FruitTree } from './w4Play.ts';
+import { DOOR, type SpireDoor } from './spire/spireDoor.ts';
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
 /** where a move can start: a stretch of a platform, a trunk, a rope, a liana (as caught), a mushroom (where he bounced), a net (the part of
@@ -193,6 +194,8 @@ export class RealReach {
   private stretches = new Map<number, Array<{ a: number; b: number; n: number }>>();
   private stretchN = 0;
   private failed = new Map<string, Set<string>>();
+  /** the spire doors tried from a reached floor stretch (`<stretch>>door<x>`): each is gone through once (workDoors) */
+  private doorsTried = new Set<string>();
   private queue: string[] = [];
   private pending: Array<{ id: number; x: number; fromId: number; fromX: number }> = [];
   private openArea = new Map<number, Array<[number, number]>>();
@@ -1307,6 +1310,60 @@ export class RealReach {
     return undefined;
   }
 
+  /**
+   * 4-9's spire doors (spire/spireDoor.ts), gone through the way the game asks: from every reached floor stretch that holds a door's
+   * mouth he stands in the mouth and holds Up (the slide up on the glass; engine.ts stepSpireDoor reads the input's up there, never a
+   * jump), lets go once the engine has him inside, and the frames run until he stands again: in the far mouth (a door through) or back
+   * out where he went in (a dead end). Where he stands is reached, by that door from that stretch. True when that found somewhere new.
+   */
+  private workDoors(): boolean {
+    const sim = this.sim;
+    const doors: readonly SpireDoor[] = sim.stage.spire?.doors ?? [];
+    if (!doors.length) return false;
+    const eng = sim.e as unknown as { doorRun: unknown; exitTotemReached: boolean };
+    let found = false;
+    for (const a of [...this.reached.values()]) {
+      if (a.kind !== 'p') continue;
+      for (const d of doors) {
+        // (the mouth on this stretch: his middle within its half width, his feet on its floor; engine doorAt)
+        if (Math.abs(a.y! - d.y) >= 2 || d.x < a.a! - DOOR.half || d.x > a.b! + DOOR.half) continue;
+        const key = `${a.key}>door${Math.round(d.x)}`;
+        if (this.doorsTried.has(key)) continue;
+        this.doorsTried.add(key);
+        eng.exitTotemReached = false;
+        sim.stand(Math.max(a.a!, Math.min(a.b!, d.x)), a.y!);
+        let inside = false, landedFor = 0, end: Anchor | null = null;
+        const limit = Math.ceil((DOOR.inT + Math.max(DOOR.turnT, DOOR.alcoveT) + DOOR.outT) / DT) + 30;
+        for (let f = 0; f < limit && !sim.died; f++) {
+          // (Up held until the engine has him inside the mouth, then let go, as a thumb lifts)
+          sim.frame(inside ? {} : { up: true });
+          this.frames++;
+          if (eng.doorRun) inside = true;
+          else if (inside && sim.p.grounded && sim.standingOn >= 0) {
+            if (++landedFor >= 2) {
+              const pl = this.platformById(sim.standingOn);
+              if (pl) end = this.standAnchor(pl, sim.p.x);
+              break;
+            }
+          }
+        }
+        if (!inside) {
+          this.notes.push(`door at x ${Math.round(d.x)}: Up in its mouth from ${a.key} did not take him in`);
+          continue;
+        }
+        if (sim.died) this.deaths.add(a.key);
+        if (!end) continue;
+        const fresh = !this.reached.has(end.key);
+        this.add(end, a.key);
+        if (fresh) {
+          found = true;
+          this.notes.push(`door at x ${Math.round(d.x)}: from ${a.key} to ${end.key}`);
+        }
+      }
+    }
+    return found;
+  }
+
   /** stand still where Dot picks a knot, and on a frond's spot, wherever those spots have been reached */
   private workPieces(): boolean {
     const sim = this.sim;
@@ -1459,7 +1516,9 @@ export class RealReach {
 
   private explore() {
     this.flushPending();
-    while (this.queue.length) {
+    // (and a spire door gone through from each reached mouth, wherever explore is called: what it opens is explored in turn, workDoors)
+    while (this.queue.length || this.workDoors()) {
+      if (!this.queue.length) continue;
       const a = this.reached.get(this.queue.shift()!)!;
       for (const t of this.openTargets()) {
         const g = t.key;
@@ -1653,6 +1712,8 @@ export class RealReach {
     const { traps, dieOnly } = this.opts.traps ? this.findTraps() : { traps: [], dieOnly: [] };
     const exitPl = this.exitPlatform();
     const platforms = new Set([...[...this.reached.values()].filter((a) => a.kind === 'p' || a.kind === 'b').map((a) => a.id), ...this.budPadsStood()]);
+    // (and a top lying flush under a floor he stood on: stood on with it, coveredTops)
+    for (const id of this.coveredTops(platforms)) platforms.add(id);
     return {
       reached: this.reached,
       platforms,
@@ -1665,6 +1726,26 @@ export class RealReach {
       frames: this.frames,
       notes: this.notes,
     };
+  }
+
+  /**
+   * The tops stood on with the floor over them (ENG-SPIRE2 job 4 (A), the lead's ruling 12-19): a platform whose top lies at the same y
+   * as floors that cover its whole width (4-9's pillars and buttresses, each under the ring floor that runs over it) is stood on when he
+   * stands there, though the engine names the floor; it counts as stood on when every floor covering it was. A crumbling floor covers
+   * nothing: once it gives, the top under it is a floor of its own. `stood`: the platforms stood on; the ids it adds.
+   */
+  private coveredTops(stood: ReadonlySet<number>): number[] {
+    const out: number[] = [];
+    for (const pl of this.sim.platforms) {
+      if (stood.has(pl.id) || pl.broken) continue;
+      const over = this.sim.platforms.filter((q) => q !== pl && !q.broken && Math.abs(q.y - pl.y) < 0.5 && q.x < pl.x + pl.width && q.x + q.width > pl.x);
+      if (!over.length || over.some((q) => q.type === 'fragile' || !stood.has(q.id))) continue;
+      // (the whole width covered: the covering floors' spans, joined, run from the top's left end to its right)
+      let x = pl.x;
+      for (const q of [...over].sort((a, b) => a.x - b.x)) if (q.x <= x + 0.5) x = Math.max(x, q.x + q.width);
+      if (x >= pl.x + pl.width - 0.5) out.push(pl.id);
+    }
+    return out;
   }
 
   /** the platform parts the engine stood on (for comparing with the level check: a platform buried under another counts as nothing) */

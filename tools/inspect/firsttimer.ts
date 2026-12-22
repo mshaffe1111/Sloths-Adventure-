@@ -97,6 +97,7 @@ import { DROWSY_MIN, zoneEffect, zoneState } from '../../src/game/zones.ts';
 import { landingNoise } from '../../src/game/heroNoise.ts';
 import { NOISE } from '../../src/game/noise.ts';
 import { FERN } from '../../src/game/fernPiece.ts';
+import { DOOR, type SpireDoor } from '../../src/game/spire/spireDoor.ts';
 import { findRoute } from './route.ts';
 import { markUp } from './markClimb.ts';
 import { FigPush, type FieldView } from './figPush.ts';
@@ -383,6 +384,12 @@ export const STILL_SKILL = { wait: true };
 export const KEEP_SKILL = { fruit: true, hide: true };
 /** KEEP: how far ahead a gatekeeper is his business (px); how long he tries its tree before he gives up (s) */
 const KEEP_BOT = { ahead: 700, tree: 14, walk: 170, spare: 0.4, before: 160 } as const;
+/**
+ * The spire door skill (ENG-49B; src/game/spire/spireDoor.ts; spireDoors.test.ts plants it off -> RED): a door on his route (route.ts
+ * 'door': the mouth to the far mouth, half a turn round): he walks into its mouth and presses Up (the vine rule there: no jump), and the
+ * spire takes him through. Any spire's doors, by their data.
+ */
+export const DOOR_SKILL = { use: true };
 /** how far ahead a spot is gone to (px, from his middle to its middle), and how far behind him it still counts (he stopped a little past it) */
 const STILL_AHEAD = 220;
 const STILL_BEHIND = 70;
@@ -794,7 +801,8 @@ export class SpotMemory {
 
 export interface Pt { x: number; y: number; /** a point along a shimmy rope (route.ts 'rope'): it lies at the ledges' height, in the air over
  *  whatever lies under the rope, so he is followed onto it only while he hangs from it (FIX-22: a kid on a step under 2-2's rope was
- *  followed onto the rope's line and walked off the step toward it) */ rope?: boolean }
+ *  followed onto the rope's line and walked off the step toward it) */ rope?: boolean;
+  /** a spire door's way through (route.ts 'door'): he goes in at its mouth (DOOR_SKILL) */ door?: boolean }
 
 /**
  * Progress along the route: the route's points every ~24 px, and which one he is nearest (looked for near the last one, so a route
@@ -2712,7 +2720,7 @@ export class FirstTimerRun {
       const tower = takesTowerRoute(st, this.sim.p, route.traced) || legsLaid || down ? towerRoutePts(st, this.sim.p) : null;
       this.onTower = !!tower;
       if (route.traced === 'failed' && !tower) route = findRoute(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy'), [], { spurs: PAD_SKILL.outBack });
-      pts = tower ?? (route.traced === 'failed' ? [] : sampleRoute(route).map((s) => ({ x: s.x, y: s.y, ...(s.seg.kind === 'rope' ? { rope: true } : {}) })));
+      pts = tower ?? (route.traced === 'failed' ? [] : sampleRoute(route).map((s) => ({ x: s.x, y: s.y, ...(s.seg.kind === 'rope' ? { rope: true } : {}), ...(s.seg.kind === 'door' ? { door: true } : {}) })));
       // (no route the inspector can trace: the straight line from the spawn to the shrine gives him a way to head, and the run is marked)
       if (!pts.length && st.exitTotemX) {
         this.noRoute = true;
@@ -4075,6 +4083,20 @@ export class FirstTimerRun {
   }
 
   /** STILL_SKILL: a patience spot ahead at his height, not full and not in shade: onto its middle, then no thumb till it is full */
+  /** DOOR_SKILL: the door the route goes through next (within its next 40 points), walked into and taken with Up; null when none is near */
+  private doorPlan(p: PlayerState, side: (d: -1 | 0 | 1) => Pad): Pad | null {
+    if (!DOOR_SKILL.use || !p.grounded) return null;
+    const doors = (this.sim.stage as { spire?: { doors?: SpireDoor[] } }).spire?.doors;
+    if (!doors?.length) return null;
+    const pts = this.prog.pts;
+    let at: { x: number; y: number } | null = null;
+    for (let i = this.prog.cur; i < Math.min(pts.length, this.prog.cur + 40); i++) if (pts[i].door) { at = pts[i]; break; }
+    if (!at) return null;
+    const d = doors.find((q) => q.to !== null && Math.abs(q.x - at!.x) < 2 && q.y === at!.y);
+    if (!d || Math.abs(p.y - d.y) > 2 || Math.abs(p.x - d.x) > 260) return null;
+    if (Math.abs(p.x - d.x) <= DOOR.half - 8) return { up: true };
+    return side(p.x < d.x ? 1 : -1);
+  }
   private stillPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
     if (!STILL_SKILL.wait) return null;
     const spots: PatienceSpot[] | undefined = this.e.proto?.w4?.patience;
@@ -4428,6 +4450,9 @@ export class FirstTimerRun {
     // a glinting fern ahead (FERN_SKILL): beside it, crouch till its thing is found
     const fn = this.jump ? null : this.fernPlan(p, t, fdir, side);
     if (fn) return fn;
+    // a spire door on his route (DOOR_SKILL): into its mouth, and Up
+    const dp = this.jump ? null : this.doorPlan(p, side);
+    if (dp) return dp;
     // a patience spot ahead (STILL_SKILL): onto it, and still till it is full
     const sp = this.jump ? null : this.stillPlan(p, t, fdir, side);
     if (sp) return sp;

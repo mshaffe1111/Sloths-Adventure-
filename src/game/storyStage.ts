@@ -80,6 +80,14 @@ const CLIFF = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: '
   D('Then we\'re over halfway. I\'m counting that as winning.', 'P:happy@.3 D:perch@.4^.35', { p: { plate: 'w4-day' } }),
 ]);
 
+// ── WORLD 4 · 4-9 Nothing Climbs My Cliffs: the look down near the top of her spire (new lines, the lead's 12-19; Matt 12-15: the story in a
+//    box). The bookend of 4-1's first panel (COST: "I'm looking down." on the gorge plate): the same plate, the gorge, the falls, the white ──
+const SPIRE_LOOK = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'sparkles' } }, [
+  // (no cast over the plate: the gorge plate is painted with him on the vine and Dot, as 4-1's first panel draws it; a cast drew them twice)
+  P('I\'m looking down again.', '', { p: { plate: 'gorge', zoom: 1.08, focusX: 0.5, focusY: 0.3 } }),
+  D('Look at the up! The up is nice!', '', { p: { plate: 'gorge', zoom: 1.05, focusX: 0.48, focusY: 0.4 } }),
+]);
+
 /** every in-stage story panel, by id (the id a stage lays): its lines, each a story panel the story player can draw */
 export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   /** the opening hang, at the vine's knot */
@@ -108,6 +116,8 @@ export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   'slide.rest': SLIDE.slice(0, 2),
   /** 4-8: the rest between floors III and IV of her cliff */
   'cliff.rest': CLIFF,
+  /** 4-9: the look down near the top of her spire, the bookend of 4-1's first panel */
+  'spire.look': SPIRE_LOOK,
 };
 
 /** every line any stage panel plays (for the no-line-twice test and the panel check) */

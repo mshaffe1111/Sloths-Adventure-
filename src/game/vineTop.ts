@@ -60,3 +60,41 @@ export function vaultSide(v: Vine, platforms: readonly Platform[], facing: 1 | -
   const l = ledgeOut(v, platforms, -1), r = ledgeOut(v, platforms, 1);
   return l === r ? facing : r > l ? 1 : -1;
 }
+
+/**
+ * The platforms the straight-up vault off the top of `v` can land on toward `dir`: the wood at the top's height (woodAt) that begins within
+ * VAULT_GAP of the vine, every platform under that wood's samples from where it begins until it ends (at most FAR): what ledgeOut measures.
+ */
+export function vaultWood(v: Vine, platforms: readonly Platform[], dir: 1 | -1): Platform[] {
+  const under = (x: number) => platforms.filter((q) => !q.broken && q.type !== 'bouncy' && x >= q.x && x <= q.x + q.width && q.y >= v.topY - 16 && q.y <= v.topY + 30);
+  let d = STEP;
+  while (d <= VAULT_GAP && !under(v.x + dir * d).length) d += STEP;
+  const out = new Set<Platform>();
+  while (d <= FAR) {
+    const here = under(v.x + dir * d);
+    if (!here.length) break;
+    for (const q of here) out.add(q);
+    d += STEP;
+  }
+  return [...out];
+}
+
+/**
+ * A CLIMBING VINE'S TOP STANDS ON STILL GROUND (ENG-SPIRE2 job 3; the lead's ruling to DIRECT-49, 12-19: 4-9's back-up vine topped out on
+ * a crumbling ledge, which stood him on it each climb, and broke it under him). The kit's check: every climbing vine (`tree_climb`), each
+ * way its top's vault can go (vaultWood: the wood the engine's vault lands on), lands on no fragile platform. The faults, each naming the
+ * vine and the platform (empty: every top is still ground).
+ */
+export function vineTopFaults(vines: readonly Vine[], platforms: readonly Platform[]): string[] {
+  const out: string[] = [];
+  for (const v of vines) {
+    if (v.vineType !== 'tree_climb') continue;
+    for (const dir of [-1, 1] as const) {
+      for (const q of vaultWood(v, platforms, dir)) {
+        if (q.type !== 'fragile') continue;
+        out.push(`the climbing vine at x ${Math.round(v.x)} (top y ${Math.round(v.topY)}) vaults ${dir < 0 ? 'left' : 'right'} onto a crumbling platform (x ${Math.round(q.x)}..${Math.round(q.x + q.width)}, y ${Math.round(q.y)})`);
+      }
+    }
+  }
+  return out;
+}

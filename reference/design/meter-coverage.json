@@ -356,6 +356,12 @@
     "8"
    ]
   },
+  "move:door": {
+   "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.doorPlan",
+   "channel": null,
+   "rows": [],
+   "note": "a spire door (4-9; ENG-49B piece 3, src/game/spire/spireDoor.ts; route.ts 'door': the mouth to the far mouth, half a turn round, dt 1.1 s): he walks into its mouth and slides up, the spire takes him through; a dead end puts him back. Self-paced, no clock and no hurt: no channel (a free move, as walk's door-less twin); World 4 is not in this table's shippedWorlds ([1]). Bot: the first-timer's doorPlan (DOOR_SKILL), planted off in spireDoors.test.ts -> RED"
+  },
   "move:draft": {
    "bot": null,
    "channel": null,
