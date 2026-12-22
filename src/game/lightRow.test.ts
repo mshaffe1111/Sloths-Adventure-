@@ -22,7 +22,7 @@ import { withFixtureConfig, RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
-import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts';
+import { drawLightRow, lightBackdrop, MOOD_LOOK, WASH_ON_HIM } from './w5LightLook.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const DT = 1 / 30;
@@ -160,7 +160,19 @@ test('h. every mood names a backdrop with a seam to begin at, and no wash over t
     assert.ok(seam, `${mood}: no seam measured for its set (python3 tools/art/w5/seams.py)`);
     for (const p of [seam.mid, seam.near]) assert.ok(p.from >= 0 && p.from < 1 && p.cover >= 0 && p.cover < 1 && (p.cover - p.from + 1) % 1 > 0.03);
     // (he stands in the middle of the view: the wash there is the 0.55 stop's; the last stop lies on the earth under him)
-    assert.ok(look.wash[1][3] <= 0.17 && look.wash[2][3] <= 0.3, `${mood}: its wash is ${look.wash[1][3]} over him`);
+    assert.ok(look.wash[1][3] <= WASH_ON_HIM && look.wash[2][3] <= 0.3, `${mood}: its wash is ${look.wash[1][3]} over him`);
+  }
+});
+
+test('h. nothing bright is laid over him: over the finished view a mood lays one wash and no more, the sun and moon behind the world', () => {
+  for (const mood of Object.keys(MOOD_LOOK) as Array<keyof typeof MOOD_LOOK>) {
+    const calls: string[] = [];
+    const ctx = new Proxy({ globalAlpha: 1 } as Record<string, unknown>, {
+      get: (o, k: string) => (k in o ? o[k] : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => { calls.push(k); }),
+      set: (o, k: string, v) => { o[k] = v; if (k === 'globalCompositeOperation' && v !== 'source-over') calls.push(`blend ${String(v)}`); return true; },
+    }) as unknown as CanvasRenderingContext2D;
+    drawLightRow(ctx, 440, 952, { a: mood, b: mood, k: 0 }, 3);
+    assert.deepEqual([calls.filter((c) => c === 'fill').length, calls.filter((c) => c === 'drawImage' || c.startsWith('blend')).length], [1, 0], mood);
   }
 });
 

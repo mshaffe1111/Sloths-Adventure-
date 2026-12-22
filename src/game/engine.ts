@@ -9282,6 +9282,7 @@ export class GameEngine {
       if (lit) setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.s));
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       setBackdropStop(Infinity);
+      if (lit) this.w5!.drawSky(ctx, vw, vh, this.gameTime); // (ENG-LIGHT)
       // the falling petals or leaves drift behind the stage, so the ground and its soil hide them (scenery.ts renderDrift; BUILD-24c)
       setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
       renderDrift(ctx, world.id, this.camera.x, vw, vh, this.gameTime, this.quality > 0);

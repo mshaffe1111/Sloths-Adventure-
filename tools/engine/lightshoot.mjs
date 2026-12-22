@@ -6,6 +6,7 @@
  *   at:<x>,<x>,...     he is set down at each x and the light is the one that x has
  *   contrast:<x>,...  how clearly he, a spider, the bark's top, the soft bed and the cup stand off the picture there: each is drawn and not
  *                      drawn in the same frame, and the colour step (CIELAB delta E, median) across its edge is read, with its own lightness
+ *                      A reading under FLOOR fails the run (exit 1)
  *   walk               he walks the toy from its spawn, a still every 400 px, with the time each frame's draw took
  * A line a shot: his place, the light, the backdrops held. Both shapes run at once.
  */
@@ -30,6 +31,9 @@ vite?.stderr.on('data', (d) => (vout += d));
 for (let i = 0; !served && i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
+/** the least colour step (delta E, median) each may have against the picture behind it, in every mood and both shapes: set from the 12-22
+ *  readings (reference/qa-reports/ENG-LIGHT/logs), under the lowest of them; before the sun went behind him he read 16.9 upright in the gold */
+const FLOOR = { pokey: 18, spider: 21, soft: 22, pad: 23, bark: 18 };
 let shots = 0;
 
 /** (in the page) one frame drawn with and without each thing: its pixels are the ones that changed */
@@ -153,7 +157,12 @@ async function run(orient) {
     } else if (kind === 'at') {
       for (const x of a.split(',').map(Number)) { await stand(x, 4500); await shot(`${toy}-at${x}`); }
     } else if (kind === 'contrast') {
-      for (const x of a.split(',').map(Number)) { await stand(x, 4500); console.log('contrast', toy, orient.id, x, JSON.stringify(await page.evaluate(readContrast))); }
+      for (const x of a.split(',').map(Number)) {
+        await stand(x, 4500);
+        const r = await page.evaluate(readContrast);
+        console.log('contrast', toy, orient.id, x, JSON.stringify(r));
+        for (const [k, v] of Object.entries(r)) if (v.dE !== null && v.dE < FLOOR[k]) errors.push(`${toy} ${orient.id} x ${x}: ${k} reads ${v.dE}, under ${FLOOR[k]}`);
+      }
     } else if (kind === 'walk') {
       await page.keyboard.down('ArrowRight');
       let next = 400;
