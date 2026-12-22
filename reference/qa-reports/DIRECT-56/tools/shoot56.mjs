@@ -64,7 +64,7 @@ const SCENES = {
       ['06-the-china', (n) => go(n, cl('china').x0 - 90, 0, 200)],
       ['06-whipped-off', async (n) => { await until(() => window.__engine().w5.rude.view.cloths[3].off); await h.step(400); await h.shot(n); }],
       ['06b-the-water', (n) => go(n, M.rides[0].x0 - 130, 0, 900)],
-      ['06d-bough-or-road', (n) => go(n, beat('6d').x0 + 10, 0, 300)],
+      ['06d-bough-or-road', (n) => go(n, beat('6d').x0 + 60, 0, 300)],
       ['06d-stump', (n) => go(n, M.stump.x - 40, 0, 1400, true)],
       ['06e-two-tables', (n) => go(n, cl('peek').x0 - 100, 0, 600)],
       ['06e-between', async (n) => { await h.stand(cl('peek').x1 + 110, at(cl('peek').x1 + 110), 0); await phase(1, 'tip'); await h.shot(n); }],
