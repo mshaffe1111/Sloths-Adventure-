@@ -170,7 +170,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
       6: pokey('half', 'I started carving her a reply on a branch. I\'m up to "M." It\'s a good M.'),
       7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
-      8: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
+      // (5-8 "Where She Stopped", direct/level58.ts, carries no aside: its second half is the walk nobody speaks in; the lead's words, 12-22)
     },
     hurt: [
       hDot('Careful! The webs are sticky and the cake is stickier. Don\'t ask how I know.'),
