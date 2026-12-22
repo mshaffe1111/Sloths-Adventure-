@@ -138,3 +138,7 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
   (REPORTED). Paint list: the crown's lowest stone has no outline along its foot at two turns. ENG-SPIREFOOT is on its final lock and tests.
 - 8:55 PM: ENG-SPIREFOOT closed. THE LEAD'S OWN RUN started: 553a168b8 + 4547ea988 joined in a scratch copy (no conflicts, tsc 0), the whole suite as
   GitHub runs it, six shards one after another, to find any red tonight. Not the release's run: that is taken once on the head that ships.
+- 9:04 PM: LANE LOOK. Two lanes running, none blocked. ENG-BOTS2 (40d30b4c5): the vault is in, 0db5cf22f + its petal test 40d30b4c5, READ by the lead (engine.ts,
+  vineTop.ts, touchGestures.ts: general, no level named; catch reach flown on the engine's own air step); two older test files red, the lane is
+  checking them against main. RULED 8:43 PM: a side held AWAY from the ledge does not steer until let go or pressed anew, on the ledge too.
+  ENG-W5B (080f7ba08, code db9332a54): stills and bar logs pushed, REPORT due 9:45 PM. The lead's joined run: 569 tests, 0 new reds so far.
