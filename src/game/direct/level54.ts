@@ -27,6 +27,7 @@
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { TempoSpec } from '../tempo.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
+import { W5_TEACH } from '../w5Kit.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
 export const LINE_IDS_54 = {
@@ -139,6 +140,8 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   beat('3 the bark', 360, (at) => ({
     floors: [bough(at(0), at(360), 795), ground(at(0), at(360), 1000)], flags: [f(at(120), 795)],
     petals: [petal(at(60), 795), petal(at(220), 795), petal(at(180), 1000), petal(at(300), 1000)],
+    // (the piece's own first-time line, laid here: as a tip it waited out Tips' two cards in 30 s and came webs later, or never)
+    says: [{ x: at(20), text: W5_TEACH.pads, story: 'Dot', teach: true }],
   }));
   lip('three', 795);
   beat('3 three notes', 553, (at) => ({

@@ -67,7 +67,9 @@ test("the words, verbatim, each held in one place, by their speaker and their mo
   for (const t of GONE) assert.ok(!rows.some((r) => r[4] === t || r[5] === t), `'${t}' is still a line`);
   assert.equal(W5_TEACH.silkline, 'Shiny ones let go! Green ones hold.');
   assert.equal(W5_TEACH.pads, 'Watch first. They go in order.');
-  for (const s of SETTINGS) assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story, q.on]).sort(), (Object.keys(WORDS) as W[]).map((k) => [WORDS[k], WHO[k], ON[k]]).sort(), `${s}: exactly these lines are laid`);
+  // (the web's own lesson is laid too, once, on the bark before the first web: it comes before the song, never webs later)
+  for (const s of SETTINGS) assert.deepEqual(all(s, 'says').filter((q) => q.teach).map((q) => [q.text, q.story, q.x < MARKS_54[s].lips.three.x && q.x > MARKS_54[s].lips.three.x - 400]), [[W5_TEACH.pads, 'Dot', true]], s);
+  for (const s of SETTINGS) assert.deepEqual(all(s, 'says').filter((q) => !q.teach).map((q) => [q.text, q.story, q.on]).sort(), (Object.keys(WORDS) as W[]).map((k) => [WORDS[k], WHO[k], ON[k]]).sort(), `${s}: exactly these lines are laid`);
 });
 
 test('the tune: three notes, four, five, the echo, the ding dong, the bell and back again, and home only on the last leaf of the crux; every leaf stands as high as its note', () => {
