@@ -272,6 +272,8 @@ With ENG-W5D; the test is not to be loosened.
    w5FeastLook.ts and w5Draw.test.ts's last test from f1529bcc23e1d38cc98f9ad203e58922347d5630 (5-3's hidden boughs).
    DIRECT-55 f38cba80b64fb2e0e60b48ce1b0197f6af394014 (after the stop), 5-5 in place of 2930ac673: the leaps' petals on the flight, the last bough holds 1.4 s. REPORTED: its test 14 of 14.
    Their note, not urgent, no owner yet: levelCheck.ts:1608 asks a petal's reach without the leaf, so from World 5 on a petal in mid full leap reads "out of reach".
+   ENG-W5T 6b391a8620612e8ddef5e3396a0cf22f362fcf00 (after the stop), the third of three; the first two are in J6.1. Without it 5-9's joke still flashes in the next room. REPORTED:
+   looked at on the page both ways up, roomLines 6 pass.
 2. CURE, blocking: 5-9's draw breach (sent to ENG-LAIRDRAW, with toy 5-49's). The reach search blocks until the patch above is in and green on the joined head.
 3. JOIN with ENG-W5C's line B: line A's 5-2 to 5-4; the old hand-built 5-5 goes with its tests; finds.ts for World 5 reads snail 3 and note 7, and 5-2 lays no note. Red until then:
    finds 3, findsPlaced 1, w5Order 11 and 12, w5Stage55, w5QA5's two cocoon tests.
