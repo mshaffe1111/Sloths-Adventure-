@@ -9474,13 +9474,14 @@ export class FirstTimerRun {
    * Progress.step's reach (160, a storey's 230 px and more): the way on read as behind him, and he turned back. A person runs on: the road
    * goes his way, under him. So while he stands on such wood and the way goes on under his feet the way he is going, his place is the
    * point under him, and he goes on to the wood's end. Not where the way uses that wood itself (a storey of a switchback), nor where the
-   * road under him runs the other way, nor on a piece that carries him. `overRoad`: he stands so now: over the way, never fallen off it
+   * road under him runs the other way, nor on a piece that carries him, nor on a tower's way DOWN (landedAhead and downEnd have him there:
+   * the end to step off is the one nearer the way on, not the way he was going). `overRoad`: he stands so now: over the way, never fallen off it
    */
   private overRoad = false;
   private followOver(p: PlayerState): boolean {
     this.overRoad = false;
     const pts = this.prog.pts, cur = this.prog.cur;
-    if (!p.grounded || !pts.length || this.way === 0) return false;
+    if (!p.grounded || !pts.length || this.way === 0 || (this.sim.stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down') return false;
     const on = this.sim.platforms.find((q) => q.id === this.e.standingOnId);
     if (!on || on.type === 'moving' || on.type === 'drift' || (on as { wheel?: unknown }).wheel) return false;
     // (the road's points under him, the nearest in x: the cheap look first, every other frame of a run ends here)
