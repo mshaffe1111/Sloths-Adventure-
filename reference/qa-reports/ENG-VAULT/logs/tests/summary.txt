@@ -39,6 +39,8 @@ src/game/fieldPetals.test.ts # pass 6 # fail 0 EXIT 0
 src/game/firstTimerBot.test.ts # pass 12 # fail 0 EXIT 0
 src/game/follow.test.ts # pass 22 # fail 0 EXIT 0
 src/game/gen2/dark.test.ts # pass 25 # fail 0 EXIT 0
+src/game/gen2/darkBots.test.ts # pass 42 # fail 0 EXIT 0
+src/game/gen2/game.test.ts # pass 12 # fail 0 EXIT 0
 src/game/gen2/legs.test.ts # pass 10 # fail 0 EXIT 0
 src/game/gen2/lineFaults.test.ts # pass 11 # fail 0 EXIT 0
 src/game/gen2/nodeLetters.test.ts # pass 6 # fail 0 EXIT 0
@@ -48,13 +50,82 @@ src/game/gen2/snakeLay.test.ts # pass 4 # fail 0 EXIT 0
 src/game/gen2/stage11gen2.test.ts # pass 6 # fail 0 EXIT 0
 src/game/gen2/tempoToy.test.ts # pass 7 # fail 0 EXIT 0
 src/game/gen2/tower.test.ts # pass 60 # fail 0 EXIT 0
+src/game/gen2/towerBots.test.ts # pass 9 # fail 0 EXIT 0
+src/game/gen2/towerMend.test.ts # pass 14 # fail 0 EXIT 0
+src/game/gen2/verdicts.test.ts # pass 35 # fail 0 EXIT 0
+src/game/gen2/w6Game.test.ts # pass 3 # fail 0 EXIT 0
+src/game/gen2/w6SwingRoute.test.ts # pass 4 # fail 0 EXIT 0
+src/game/gen2/w7Game.test.ts # pass 3 # fail 0 EXIT 0
+src/game/gen2/w7SwingRoute.test.ts # pass 2 # fail 0 EXIT 0
+src/game/gen2/w8Heart.test.ts # pass 2 # fail 0 EXIT 0
+src/game/gen2/worlds/w1Arc14.test.ts # pass 12 # fail 0 EXIT 0
+src/game/gen2/worlds/w2Arc23.test.ts # pass 6 # fail 0 EXIT 0
+src/game/gen2/worlds/w2Arc26.test.ts # pass 5 # fail 0 EXIT 0
+src/game/gen2/worlds/w3.test.ts # pass 13 # fail 0 EXIT 0
+src/game/ghostPress.test.ts # pass 3 # fail 0 EXIT 0
+src/game/giantBoss.test.ts # pass 53 # fail 0 EXIT 0
+src/game/graceFresh.test.ts # pass 3 # fail 0 EXIT 0
+src/game/hangCover.test.ts # pass 1 # fail 0 EXIT 0
+src/game/heldSheet.test.ts # pass 3 # fail 0 EXIT 0
 src/game/heldThumbAtStart.test.ts # pass 3 # fail 0 EXIT 0
+src/game/helpLadder11.test.ts # pass 5 # fail 0 EXIT 0
+src/game/helpOfferCard.test.ts # pass 3 # fail 0 EXIT 0
+src/game/heroClips.test.ts # pass 7 # fail 0 EXIT 0
+src/game/heroClipsCut.test.ts # pass 3 # fail 0 EXIT 0
+src/game/heroEvents.test.ts # pass 11 # fail 0 EXIT 0
+src/game/heroStandard.test.ts # pass 10 # fail 0 EXIT 0
+src/game/hum.test.ts # pass 11 # fail 0 EXIT 0
 src/game/inputBlur.test.ts # pass 4 # fail 0 EXIT 0
 src/game/inputCarry.test.ts # pass 6 # fail 0 EXIT 0
+src/game/judgeFliesEngine.test.ts # pass 4 # fail 0 EXIT 0
+src/game/jumpAssist.test.ts # pass 2 # fail 0 EXIT 0
+src/game/lantern.test.ts # pass 9 # fail 0 EXIT 0
+src/game/lessonResume.test.ts # pass 2 # fail 0 EXIT 0
+src/game/lessons.test.ts # pass 15 # fail 0 EXIT 0
+src/game/letGoCue.test.ts # pass 4 # fail 0 EXIT 0
+src/game/levelCheckAirReach.test.ts # pass 6 # fail 0 EXIT 0
+src/game/levelCheckPocket.test.ts # pass 3 # fail 0 EXIT 0
+src/game/levelWalls.test.ts # pass 1 # fail 0 EXIT 0
+src/game/levels.test.ts # pass 14 # fail 0 EXIT 0
+src/game/lianaClock.test.ts # pass 1 # fail 0 EXIT 0
+src/game/loopToy.test.ts # pass 23 # fail 0 EXIT 0
+src/game/meecaReal.test.ts # pass 16 # fail 0 EXIT 0
+src/game/meecaStage.test.ts # pass 10 # fail 0 EXIT 0
+src/game/modeKeptByRun.test.ts # pass 2 # fail 0 EXIT 0
+src/game/moon.test.ts # pass 13 # fail 0 EXIT 0
+src/game/mossArt.test.ts # pass 7 # fail 0 EXIT 0
+src/game/net.test.ts # pass 7 # fail 0 EXIT 0
+src/game/netFarBots.test.ts # pass 7 # fail 0 EXIT 0
+src/game/netKnotRow.test.ts # pass 5 # fail 0 EXIT 0
+src/game/netRow.test.ts # pass 12 # fail 0 EXIT 0
+src/game/netSlitRow.test.ts # pass 8 # fail 0 EXIT 0
 src/game/netTouch.test.ts # pass 4 # fail 0 EXIT 0
 src/game/padControl.test.ts # pass 6 # fail 0 EXIT 0
+src/game/perchMid.test.ts # pass 4 # fail 0 EXIT 0
+src/game/phrase.test.ts # pass 10 # fail 0 EXIT 0
+src/game/phraseCheck.test.ts # pass 12 # fail 0 EXIT 0
+src/game/plainWalk.test.ts # pass 4 # fail 0 EXIT 0
+src/game/podfall.test.ts # pass 7 # fail 0 EXIT 0
+src/game/puzzleKit.test.ts # pass 18 # fail 0 EXIT 0
+src/game/puzzleStuckWatch.test.ts # pass 3 # fail 0 EXIT 0
+src/game/qaW123.test.ts # pass 6 # fail 0 EXIT 0
 src/game/refinedControls.test.ts # pass 11 # fail 0 EXIT 0
+src/game/respawnClean.test.ts # pass 1 # fail 0 EXIT 0
+src/game/riverTail.test.ts # pass 6 # fail 0 EXIT 0
+src/game/rules.test.ts # pass 11 # fail 0 EXIT 0
+src/game/sheetWarm.test.ts # pass 4 # fail 0 EXIT 0
+src/game/slitCue.test.ts # pass 11 # fail 0 EXIT 0
+src/game/snakeCam.test.ts # pass 10 # fail 0 EXIT 0
+src/game/sovereignEngine.test.ts # pass 5 # fail 0 EXIT 0
 src/game/spireMoves.test.ts # pass 16 # fail 0 EXIT 0
+src/game/stagePanel.test.ts # pass 9 # fail 0 EXIT 0
+src/game/stageStart.test.ts # pass 2 # fail 0 EXIT 0
+src/game/stillness.test.ts # pass 9 # fail 0 EXIT 0
+src/game/swingSlide.test.ts # pass 9 # fail 0 EXIT 0
+src/game/tempo.test.ts # pass 6 # fail 0 EXIT 0
+src/game/tempoResume.test.ts # pass 1 # fail 0 EXIT 0
+src/game/thread.test.ts # pass 18 # fail 0 EXIT 0
+src/game/tipBand.test.ts # pass 6 # fail 0 EXIT 0
 src/game/touchGestures.test.ts # pass 30 # fail 0 EXIT 0
 src/game/touchJumpHelp.test.ts # pass 27 # fail 0 EXIT 0
 src/game/twoThumbs.test.ts # pass 9 # fail 0 EXIT 0
@@ -64,101 +135,31 @@ src/game/vineField.test.ts # pass 8 # fail 0 EXIT 0
 src/game/vineFlickMirror.test.ts # pass 3 # fail 0 EXIT 0
 src/game/vineFollowUps.test.ts # pass 19 # fail 0 EXIT 0
 src/game/vinePair.test.ts # pass 4 # fail 0 EXIT 0
+src/game/vineSelfSwing.test.ts # pass 7 # fail 0 EXIT 0
+src/game/vineSnake.test.ts # pass 15 # fail 0 EXIT 0
 src/game/vineTop.test.ts # pass 5 # fail 0 EXIT 0
 src/game/vineTopStill.test.ts # pass 2 # fail 0 EXIT 0
+src/game/w4Stage49.test.ts # pass 9 # fail 0 EXIT 0
+src/game/w4Stages.test.ts # pass 8 # fail 0 EXIT 0
+src/game/w4Water.test.ts # pass 11 # fail 0 EXIT 0
+src/game/w5Fair.test.ts # pass 9 # fail 0 EXIT 0
+src/game/w5Order.test.ts # pass 26 # fail 0 EXIT 0
+src/game/w5QA6.test.ts # pass 14 # fail 0 EXIT 0
+src/game/w5Stage54.test.ts # pass 13 # fail 0 EXIT 0
+src/game/w6Stages.test.ts # pass 17 # fail 0 EXIT 0
+src/game/wantCamera.test.ts # pass 16 # fail 0 EXIT 0
+src/game/wantLines.test.ts # pass 11 # fail 0 EXIT 0
+src/game/wantRow.test.ts # pass 17 # fail 0 EXIT 0
+src/game/wayDownGoal.test.ts # pass 7 # fail 0 EXIT 0
+tools/difficulty/cageChannel.test.ts # pass 3 # fail 0 EXIT 0
+tools/engine/tipwalk.test.ts # pass 3 # fail 0 EXIT 0
+tools/inspect/cageBot.test.ts # pass 4 # fail 0 EXIT 0
+tools/inspect/castBots.test.ts # pass 30 # fail 0 EXIT 0
+tools/inspect/clip.test.ts # pass 2 # fail 0 EXIT 0
+tools/inspect/firsttimer.test.ts # pass 27 # fail 0 EXIT 0
+tools/inspect/lianaRide.test.ts # pass 6 # fail 0 EXIT 0
+tools/inspect/pitClimb.test.ts # pass 16 # fail 0 EXIT 0
+tools/validate/validate.test.ts # pass 39 # fail 4 EXIT 1
 
 NOT RUN OR NOT FINISHED:
-src/game/gen2/darkBots.test.ts
-src/game/gen2/game.test.ts
-src/game/gen2/towerBots.test.ts
-src/game/gen2/towerMend.test.ts
-src/game/gen2/verdicts.test.ts
-src/game/gen2/w6Game.test.ts
-src/game/gen2/w6SwingRoute.test.ts
-src/game/gen2/w7Game.test.ts
-src/game/gen2/w7SwingRoute.test.ts
-src/game/gen2/w8Heart.test.ts
-src/game/gen2/worlds/w1Arc14.test.ts
-src/game/gen2/worlds/w2Arc23.test.ts
-src/game/gen2/worlds/w2Arc26.test.ts
-src/game/gen2/worlds/w3.test.ts
-src/game/ghostPress.test.ts
-src/game/giantBoss.test.ts
-src/game/graceFresh.test.ts
-src/game/hangCover.test.ts
-src/game/heldSheet.test.ts
-src/game/helpLadder11.test.ts
-src/game/helpOfferCard.test.ts
-src/game/heroClips.test.ts
-src/game/heroClipsCut.test.ts
-src/game/heroEvents.test.ts
-src/game/heroStandard.test.ts
-src/game/hum.test.ts
-src/game/judgeFliesEngine.test.ts
-src/game/jumpAssist.test.ts
-src/game/lantern.test.ts
-src/game/lessonResume.test.ts
-src/game/lessons.test.ts
-src/game/letGoCue.test.ts
-src/game/levelCheckAirReach.test.ts
-src/game/levelCheckPocket.test.ts
-src/game/levelWalls.test.ts
-src/game/levels.test.ts
-src/game/lianaClock.test.ts
-src/game/loopToy.test.ts
-src/game/meecaReal.test.ts
-src/game/meecaStage.test.ts
-src/game/modeKeptByRun.test.ts
-src/game/moon.test.ts
-src/game/mossArt.test.ts
-src/game/net.test.ts
-src/game/netFarBots.test.ts
-src/game/netKnotRow.test.ts
-src/game/netRow.test.ts
-src/game/netSlitRow.test.ts
-src/game/perchMid.test.ts
-src/game/phrase.test.ts
-src/game/phraseCheck.test.ts
-src/game/plainWalk.test.ts
-src/game/podfall.test.ts
-src/game/puzzleKit.test.ts
-src/game/puzzleStuckWatch.test.ts
-src/game/qaW123.test.ts
-src/game/respawnClean.test.ts
-src/game/riverTail.test.ts
-src/game/rules.test.ts
-src/game/sheetWarm.test.ts
-src/game/slitCue.test.ts
-src/game/snakeCam.test.ts
-src/game/sovereignEngine.test.ts
-src/game/stagePanel.test.ts
-src/game/stageStart.test.ts
-src/game/stillness.test.ts
-src/game/swingSlide.test.ts
-src/game/tempo.test.ts
-src/game/tempoResume.test.ts
-src/game/thread.test.ts
-src/game/tipBand.test.ts
-src/game/vineSelfSwing.test.ts
-src/game/vineSnake.test.ts
-src/game/w4Stage49.test.ts
-src/game/w4Stages.test.ts
-src/game/w4Water.test.ts
-src/game/w5Fair.test.ts
-src/game/w5Order.test.ts
-src/game/w5QA6.test.ts
-src/game/w5Stage54.test.ts
-src/game/w6Stages.test.ts
-src/game/wantCamera.test.ts
-src/game/wantLines.test.ts
-src/game/wantRow.test.ts
-src/game/wayDownGoal.test.ts
-tools/difficulty/cageChannel.test.ts
-tools/engine/tipwalk.test.ts
-tools/inspect/cageBot.test.ts
-tools/inspect/castBots.test.ts
-tools/inspect/clip.test.ts
-tools/inspect/firsttimer.test.ts
-tools/inspect/lianaRide.test.ts
-tools/inspect/pitClimb.test.ts
-tools/validate/validate.test.ts
+

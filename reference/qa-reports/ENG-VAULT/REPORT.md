@@ -1,18 +1,17 @@
 # ENG-VAULT: off the top of a climb, he goes to its ledge (REPORT)
 
-**STATUS (9:38 PM ET):** the rule and its tests are DONE and accepted by the lead; the proof is NOT complete. Vault commits, on t-eng-bots2, no bot
+**STATUS (10:08 PM ET):** the rule and its tests are DONE and accepted by the lead; still open: 3-1's stills on the page. Vault commits, on t-eng-bots2, no bot
 file touched: first **0db5cf22f**, code complete at **a8eb035e5** (0db5cf22f, 40d30b4c5, 3d98eda7b, a8eb035e5). The game under them is
 9b8f32205's. Ships with 4-9 at the earliest, never in 0.10.17.
 
 | | Ran | Left for tomorrow |
 |---|---|---|
 | Lock, 102 stages | all 102 unchanged | none |
-| Test files touching climbing or controls (162) | 68 green, 0 red | 94 (named in logs/tests/summary.txt) |
-| Bot sweeps, seeds 1-12 | 1-5, 1-4, 3-1, 3-7, 3-9, 4-2, 4-1, 4-3, 4-6, 4-7, 4-8, 4-9 | 2-6, 3-6, 2-7, 1-6, 1-7, 1-9, 3-2, 3-4 |
+| Test files touching climbing or controls (162) | 161 green, 1 red, INHERITED: tools/validate/validate.test.ts (39 pass, 4 fail), the same four names on main c5c433d56 | none |
+| Bot sweeps, seeds 1-12, all on a8eb035e5 | 1-5, 1-4, 3-1, 2-6, 3-7, 3-9, 4-2, 3-6, 2-7, 1-6, 1-7, 1-9, 3-2, 3-4, 4-1, 4-3, 4-6, 4-7, 4-8, 4-9 | none |
 
-**Exact next step:** run the files under "NOT RUN" in logs/tests/summary.txt on a8eb035e5, each its own process; then the sweeps left above, with
-tools/inspect/firsttimer.ts taken from 9b8f32205, beside the base's. Then the eaten jump (below), its own commits.
-The sweeps of 4-1, 4-2, 4-3, 4-6, 4-7, 4-8, 4-9, 3-9 ran on 40d30b4c5, before the last two end conditions (a door; a respawn or set-back): repeat them on a8eb035e5.
+**Exact next step:** one still pair of one of 3-1's 7 climbs on
+the page, before and after (the lead). Then the eaten jump (below), its own commits.
 
 ## The fault
 At the top of a climb the vault went the way a side was held, with no look at the ledges (engine.ts, Natural Exit A). A child with two
@@ -42,7 +41,7 @@ Found by ENG-BOTS2's trace of the kid bot on the tower's moves toy.
 | 4. Straight up always climbs | tested; the vine and control tests green | logs/tests |
 | The whole file | `# pass 24 # fail 0`; old rule put back (on 40d30b4c5's 22): `# pass 10 # fail 12` | the same |
 | 5. Lock, 102 stages x 16 layouts x both settings | 102 of 102 unchanged, Worlds 1 to 10 | logs/lock |
-| 5. Test files touching climbing or controls (162) | 68 green, 0 red, 94 not run yet | logs/tests/summary.txt |
+| 5. Test files touching climbing or controls (162) | 161 green, 1 red (inherited), 0 not finished | logs/tests/summary.txt |
 | 5. Bots, bot held at 9b8f32205's, seeds 1-12 both | the table below | logs/castbots |
 | 6. 2x strips of case 1 on the real page | before-upright.jpg, before-sideways.jpg, after-upright.jpg, after-sideways.jpg (the tower's moves toy, x 4,141) | logs/strips.txt |
 
@@ -66,9 +65,17 @@ In the after strip he faces left as he lands on the right-hand ledge: the vault 
 | 1-5 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 18 -> 18 | 1 | 0 |
 | 1-4 | 107 -> 107 of 108 | 1 -> 1 | 0 -> 0 | 2 -> 2 | 34 | 0 |
 | 3-1 | 0 -> 0 of 108 | 474 -> 474 | 0 -> 0 | 101 -> 101 | 2 | 0 |
+| 2-6 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 27 | 0 |
 | 3-7 | 104 -> 104 of 108 | 4 -> 4 | 0 -> 0 | 0 -> 0 | 25 | 1 |
 | 3-9 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 3 -> 3 | 32 | 0 |
 | 4-2 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 22 | 0 |
+| 3-6 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 | 0 |
+| 2-7 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 47 -> 47 | 0 | 0 |
+| 1-6 | 105 -> 105 of 108 | 3 -> 3 | 0 -> 0 | 4 -> 4 | 0 | 0 |
+| 1-7 | 107 -> 107 of 108 | 1 -> 1 | 0 -> 0 | 0 -> 0 | 0 | 0 |
+| 1-9 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 3 -> 3 | 0 | 0 |
+| 3-2 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 | 0 |
+| 3-4 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 | 0 |
 | 4-1 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 1 -> 1 | 0 | 0 |
 | 4-3 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 | 0 |
 | 4-6 | 108 -> 108 of 108 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 | 0 |
@@ -78,9 +85,12 @@ In the after strip he faces left as he lands on the right-hand ledge: the vault 
 
 - **3-7's worse row**, kid Easy 2: the rule helped him at x 500, which changed the rest of his run; 48 s later he met the eaten jump below. The
   lead ruled that it does not block the vault. Kid Normal 6 went the other way: rescued before, clean now.
-- **3-1 proves nothing.** The bots cannot finish it at all: 0 of 108 on the base. Kid and adult, seeds 1-2, give the same rescues at the same
-  places on live main c5c433d56. ENG-AIRFAST2 saw 0 of 40 too. Not traced: it may be the tool's build of 3-1 and not the level.
-- The rows that moved are the kid's, the adult's and the child's climbs taken with a side still held. Named one by one in logs/castbots; not each traced.
+- **3-1 is weak evidence.** Every bot reaches 3-1's shrine only with rescues, since 0.10.6 (the lead ran it on the live merges; old, the bot's, its own
+  job). Base beside the rule, by row: all 108 at the shrine on both, the same rescues and the same lives in every row, 2 rows moved in time (-2.3 s and
+  +14.9 s). Its 7 climbs where he can come back from under the ledge are to be covered on the page: one still pair of one of them, tomorrow.
+- 143 rows moved, by bot: kid 120, adult 22, child 1. Each is listed in logs/castbots. Only 3-7 kid Easy 2 was traced; the others were not, and none is worse.
+- Not swept: 1-10, 2-3, 2-10, 3-10 and 4-10 (they have climbs, none with a bare side except 1-10's one, which the rule leaves as it was), and every level of
+  Worlds 5 to 10, which were not checked for climbs with a bare side.
 
 ## The eaten jump (its own job, tomorrow; not built)
 A jump pressed just after running off an edge beside a climb's top is caught by the climb: he gets the small vault and falls. 3-7, the let-down climb
