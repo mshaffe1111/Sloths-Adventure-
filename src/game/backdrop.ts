@@ -14,8 +14,17 @@ import type { Platform } from './types.ts';
 
 /** (ENG-W5C) the GREAT TREE: one huge trunk from its roots (on the floor line) to its top, its boughs out either side, drawn this big; and the
  *  HOLLOW ARCH, a trunk that is SOLID (lay.ts lays it) from its top down `solid` px, over an opening `high` px he walks through */
-export const GREAT_TREE = { w: 1820, h: 4460 } as const;
+export const GREAT_TREE = { w: 1760, h: 4300 } as const;
 export const TREE_ARCH = { w: 170, solid: 565, high: 190 } as const;
+/** the worlds that have crown strips (assets/backdrops/w<world>crown-mid and -near.webp), and what is wrong with a level's `crown` row */
+export const CROWN_WORLDS: readonly number[] = [5];
+export function crownFaults(c: { from: number; over: number } | undefined, world: number): string[] {
+  if (!c) return [];
+  const out: string[] = [];
+  if (!CROWN_WORLDS.includes(world)) out.push(`the crown: world ${world} has no crown strips`);
+  if (!(c.from >= 0 && c.over >= 60)) out.push(`the crown: from ${c.from} over ${c.over} px (it fades from the spawn's height or over it, over 60 px or more)`);
+  return out;
+}
 export type BackdropKind = 'grotto' | 'rootKnot' | 'shaft' | 'greatTree' | 'treeArch';
 /** each kind's world size and the row of its height that stands on the floor line (the shaft has its own box: SHAFT_PLACE, backdropBox) */
 const KINDS: Record<Exclude<BackdropKind, 'shaft'>, { w: number; h: number; foot: number }> = {
