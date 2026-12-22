@@ -116,6 +116,40 @@ for (const s of ['normal', 'easy'] as const) {
     assert.ok(n >= 20, `tossed ${n}, wood ${wood}`);
   });
 }
+test("lip: Dot's `say` comes at the first toss, by her, on Tips and on Help, and never again; on a row that is no lip chair the maker refuses it", () => {
+  const SAY = 'Watch that one. Trust the other one.';
+  const lay = (s: Setting): DirectLayout => { const l = H.lipToyLayout(s); return { ...l, beats: l.beats.map((b, i) => (i ? { ...b, chairs: b.chairs!.map((c) => ({ ...c, say: SAY })) } : b)) }; };
+  for (const s of ['normal', 'easy'] as const) {
+    const sim = chairToy(H.LIP_TOY, lay, s), said = () => sim.said.filter((q) => q.text === SAY);
+    for (let n = 1; n <= 2; n++) {
+      sim.stand(FACE - 60, 1100);
+      sim.frame({ left: true });
+      for (let i = 0; i < 30 * 20 && lipGap(lipOf(sim).row, lipOf(sim).st.chairs[0]) > 0.5; i++) sim.frame();
+      assert.equal(said().length, n - 1, 'not before the toss');
+      upTo(sim, s);
+      Object.assign(sim.p, { x: FACE + 10, y: top(s) - 50, vx: 0, vy: 100, grounded: false });
+      for (let i = 0; i < 60; i++) sim.frame();
+      assert.ok(lipOf(sim).st.tossed >= 1, `toss ${n}`); // (standing him back at the start is a respawn: the count starts again)
+      assert.equal(said().length, 1, `${s}: after toss ${n}`);
+    }
+    assert.equal(said()[0].o?.who, 'Dot');
+    for (const help of ['reminders', 'teach'] as const) assert.ok(sim.shows(said()[0], help), help);
+  }
+  assert.throws(() => chairToy(H.CARRY_TOY, (s) => { const l = H.carryToyLayout(s); return { ...l, beats: l.beats.map((b) => ({ ...b, ...(b.chairs ? { chairs: b.chairs.map((c) => ({ ...c, say: SAY })) } : {}) })) }; }, 'normal'), /is a lip chair's/);
+});
+test('lip over a real drop (a gap between the lower floor and the ledge): tossed, he falls into it as from any edge, a number at every step', () => {
+  const lay = (s: Setting): DirectLayout => { const l = H.lipToyLayout(s); return { ...l, beats: l.beats.map((b, i) => (i ? b : { ...b, floors: [{ ...b.floors![0], x1: FACE - 64 }] })) }; };
+  const sim = chairToy(H.LIP_TOY, lay, 'normal');
+  sim.stand(FACE - 90, 1100);
+  sim.frame({ left: true });
+  for (let i = 0; i < 30 * 14; i++) sim.frame();
+  upTo(sim, 'normal');
+  Object.assign(sim.p, { x: FACE + 10, y: top('normal') - 50, vx: 0, vy: 100, grounded: false });
+  let low = 0, tossed = 0;
+  for (let i = 0; i < 40; i++) { sim.frame(); tossed = Math.max(tossed, lipOf(sim).st.tossed); assert.ok(Number.isFinite(sim.p.x) && Number.isFinite(sim.p.y)); low = Math.max(low, sim.p.y); }
+  assert.equal(tossed, 1);
+  assert.ok(low > 1110, `lowest ${low.toFixed(0)}`);
+});
 test('lip, never stuck: a child who keeps looking back (1 s and 2 s before every jump, from every phase of the beat), and one who finds it already at the edge, is up in a few real jumps off the wooden back', (t) => {
   const out: string[] = [];
   for (const s of ['normal', 'easy'] as const) for (const look of [0, 30, 60]) {

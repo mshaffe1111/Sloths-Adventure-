@@ -108,6 +108,8 @@ export interface ChairStretch {
   carry?: true;
   /** one chair on the ledge over a ladder, its seat (`lane`) toward the edge: he holds it still from below by facing it */
   lip?: true;
+  /** Dot's line the first time a lip chair tosses him (once a stage: rows with the same words share it) */
+  say?: string;
   /** the ledge it ends under: its face's x and its top's y (LADDER) */
   ladder?: { x: number; y: number; say?: string; thanks?: string };
   /** the card the last chair holds out as he nears it (5-2's napkin) */
@@ -532,6 +534,7 @@ export function chairFaults(rows: readonly ChairStretch[], platforms: readonly F
     if (s.carry && (s.still || s.lip)) out.push(`${at}: a chair that carries him must be one that comes for him (no still, no lip)`);
     const side = s.ladder ? ladderDir(s) : 0;
     const lip = s.lip ? lipEdge(s) : null;
+    if (s.say && !s.lip) out.push(`${at}: say on the row itself is a lip chair's (a ladder's goes on its ladder)`);
     if (lip) {
       if (!s.lane || s.at.length !== 1 || s.still || s.ladder || s.card) out.push(`${at}: a lip chair is one chair on the road, its seat (lane) toward the edge; no still, ladder or card`);
       if (!rows.some((o) => o.ladder && Math.abs(o.ladder.x - lip.x) < 1 && Math.abs(o.ladder.y - s.y) < 1 && ladderDir(o) === lip.d)) out.push(`${at}: a lip chair stands on the ledge over a ladder: no ladder's ledge ends at ${lip.x},${s.y}`);

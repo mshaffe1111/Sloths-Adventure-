@@ -125,6 +125,32 @@ const SCENES = {
     await h.step(300);
     await h.shot('4-up');
   },
+  async carry(h) {
+    await h.stand(1460, F, 200);
+    await h.key('ArrowRight', 60); // (a seat takes him only once he has moved)
+    const hop = () => h.read(() => { const w = window.__engine().w5, c = w.chairs.view[0].st.chairs[0]; return w.held && c.phase === 'hop' && c.hop === 'carry' && c.t > 0.12 && c.t < 0.26; });
+    await h.until(hop, 40000);
+    await h.shot('1-it-hops-back-with-him');
+    await h.until(() => h.read(() => { const w = window.__engine().w5; return !w.held; }), 20000);
+    await h.shot('2-tipped-out-where-it-started');
+  },
+  async lip(h) {
+    const at = () => h.st(1, 0);
+    await h.stand(1940, 1100, 200);
+    await h.step(2500);
+    await h.shot('1-he-faces-it-it-stands-still');
+    await h.key('ArrowLeft', 50);
+    await h.until(async () => (await at()).x < 2045 && (await at()).phase === 'stand', 40000);
+    await h.shot('2-his-back-turned-it-is-at-the-edge');
+    await h.read(() => Object.assign(window.__engine().player, { x: 1965, y: 990, vx: 0, vy: 0, grounded: false, facing: 1 }));
+    await h.step(34);
+    await h.read(() => Object.assign(window.__engine().player, { x: 2012, y: 838, vx: 0, vy: 60, grounded: false, facing: 1 }));
+    await h.until(() => h.read(() => window.__engine().w5.chairs.tossing), 4000);
+    await h.step(200);
+    await h.shot('3-its-seat-tosses-him');
+    await h.until(async () => Math.abs((await at()).x - 2149) < 2, 20000);
+    await h.shot('4-back-where-it-started');
+  },
 };
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
