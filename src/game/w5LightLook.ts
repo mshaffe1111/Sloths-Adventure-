@@ -40,12 +40,12 @@ export const MOOD_LOOK: Record<LightMood, MoodLook> = {
   // the last orange going, plum below it, the lamps already lit
   lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', lights: 1 },
   // under the leaves: warm, dim, hushed
-  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(40, 20, 16, 0.7)', lights: 1 },
+  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', lights: 1 },
   // the blue hour
   evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', lights: 1 },
   moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', lights: 1, shafts: 1, snow: 1 },
   // dark wood, wine and honey
-  candles: { wash: [[255, 180, 110, 0.06], [130, 60, 50, 0.1], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(48, 14, 26, 0.62)', lights: 1 },
+  candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', lights: 1 },
 };
 
 type Mix = { a: LightMood; b: LightMood; k: number };
