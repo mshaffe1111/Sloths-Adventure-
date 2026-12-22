@@ -23,9 +23,6 @@ interface MoodLook {
   sun: number;
   /** the colour laid into its backdrop's strips (unset: the look's own, the gold afternoon's) */
   grade?: string;
-  /** and into its middle and near strips, where they want another than the sky's (the gold's cream orchids stand right behind him: one step
-   *  rosier and less white, so his cream face and his brown both read) */
-  trees?: string;
   /** the look its level's ground, water and leaves take when a level opens in it (scenery.ts W5_MOOD_LOOKS) */
   base: W5Mood;
   /** how much of their light the lamps, lanterns and candles give (0 by day, 1 in the dark) */
@@ -38,12 +35,12 @@ interface MoodLook {
 /** the most the wash may weigh where he stands (the wash's middle stop) */
 export const WASH_ON_HIM = 0.1;
 export const MOOD_LOOK: Record<LightMood, MoodLook> = {
-  gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', trees: 'rgba(206, 146, 140, 0.24)', lights: 0.25 },
+  gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', lights: 0.25 },
   dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', lights: 0.6 },
   // the last orange going, plum below it, the lamps already lit
   lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', lights: 1 },
   // under the leaves: warm, dim, hushed
-  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(58, 36, 60, 0.46)', lights: 1 },
+  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', lights: 1 },
   // the blue hour
   evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', lights: 1 },
   moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', lights: 1, shafts: 1, snow: 1 },
@@ -196,5 +193,5 @@ export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: numb
 /** the backdrops to hold for the light shown: `pair` is the stop whose set and the next one's are held, `s` where the light is */
 export function lightBackdrop(row: readonly LightStop[], pair: number, s: number): LightBackdrop {
   const next = Math.min(pair + 1, row.length - 1), a = row[pair].mood, b = row[next].mood;
-  return { a: LIGHT_STEM[a], b: LIGHT_STEM[b], k: Math.min(1, Math.max(0, s - pair)), gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, treesA: MOOD_LOOK[a].trees, treesB: MOOD_LOOK[b].trees, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
+  return { a: LIGHT_STEM[a], b: LIGHT_STEM[b], k: Math.min(1, Math.max(0, s - pair)), gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
 }
