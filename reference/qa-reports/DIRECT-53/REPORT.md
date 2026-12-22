@@ -1,52 +1,81 @@
 # DIRECT-53: 5-3 "Not One Crumb"
 
-**STATE:** laid, played and looked at on ENG-W5JOIN's J3 (d5867ccb2). The lead played it both ways: yes, as a preview for Matt's link. NOT FINAL: three
-faults in the pieces are with ENG-W5D (below), and the bar runs once more, whole, on the head that carries its hash.
-**EXACT NEXT STEP:** merge ENG-W5D's hash into t-direct-53, run w5RealReach and tools/held-thumb.mjs, then the bar, then send the lead the final hash.
+**STATE:** final. t-direct-53 24575068dfae366d791c020a04961198c09dd546 (on ENG-W5JOIN's J3 and ENG-W5D 7b7e22dfe), handed to the lead, ENG-W5C and ENG-WATCH3 at 2:03 PM, 12-22.
+**EXACT NEXT STEP:** see "Checks" for what still ran after the hash; nothing in the level waits on it.
 
-## What he plays (31,007 px, about 2 min 20 s for the grown-up bot)
+## What he plays (31,232 px; the grown-up bot takes about 2 min 20 s)
 1 the carving and the vine. 2 the card, the first sniff, sugar steps, the hill, the snail's hollow. 3 jellies. 4 cookies, and cookies over jelly: the accident that
 throws him up. 5 beetles as steps over a drop, cream at the edge; THE BRAVE WAY over it (a bough, three crumbling shelves, a stump with the best find). 6 the stump
-among crumbs, then jelly stairs. 7 THE TURN: let it break, twice; then three cookies with nothing under them. 8 the climb. 9 the icing slide and the ribbon.
-The first third teaches: a miss lands on a low cloth and costs the climb. From beat 5 a drop is a drop on Normal (one heart, back on the ledge he left). On Easy every
-drop has a floor under it. Gold light all the way.
+among crumbs, the first rest, then jelly stairs. 7 THE TURN: let it break, twice; then three cookies with nothing under them. 8 the platter: shells, cream, cookies,
+the third break, and straight after it THE CRUX. 9 the icing slide and the ribbon.
+
+The first third teaches: a miss lands on a low cloth and costs the climb. From beat 5 a drop is a drop on Normal: one heart, back on the ledge he left. On Easy every drop
+is a dip with a sugar step to climb out by. Gold light all the way, the brief's word.
+
+**The crux** (85 to 93% of the way): a flag; four cookies 240 px down with nothing under them and no way back up; a small ledge with its own flag; three steps up over
+nothing. The middle one stands 142 px up, so it asks for a second jump at its top. A leaf carries him along but never up. Easy goes down by three low steps, over a low cloth.
 
 ## HARDER (Matt, 12-22), before and after
-| | first version | now | asked |
-|---|---|---|---|
-| straight running (levelcost, the adult's cleanest play) | 87 s, 58% | 15 s, 11% | under 15% |
-| tries lost, kid, Normal, median of seeds 1 to 12 | 0 | 2.5 (0 to 5) | 2 to 3 |
-| tries lost, adult, the same | 0 | 1 (0 to 3) | 1 |
-| plays that reached the door with nobody carried | all | 24 of 24 | all |
+The first version had no real drop at all. Bots then played on exact keys; from the crux on they play on the phone's touch layer with the second jump and the leaf in hand.
 
-**Runs over 700 px still there:** 746 px over the bridge of three jellies (every play); 805 px round the second cookies (6 of 12 plays); the slide and the ribbon home
-(2,784 px, the easy way out). The lead has said yes to the first two.
-**Where tries are lost** (kid and adult): the cookie run over nothing, x 20970 to 21315, 72% of the way: 10 tries in 24 plays, 4.7 s after the flag or the ledge he is put back
-on. Then the shells over the drop (x 10359), the platter's shells (x 22259, 23432) and the last edges of the climb (x 27111). No spot holds half of a bot's tries.
-The middle and the expert bot lose most on the climb's two shells and on the cream's edge.
-THE NUMBERS COME FROM levelcost on J3, seeds 1 to 12. Easy is not measured on this layout yet: it is in the final bar.
+| Normal, median of seeds 1 to 12 | first version | before the crux, keys | before the crux, touch | final, touch | asked |
+|---|---|---|---|---|---|
+| kid | 0 (seeds 1 to 8) | 2 (0 to 6) | 0 | 2 (0 to 3) | 2 |
+| adult | 0 (seeds 1 to 8) | 1 (0 to 2) | 0 | 1 (0 to 3) | 1 |
+| slow child | 0 (seeds 1 to 8) | not counted on that head | 1 | 1 (0 to 5) | 8 at most |
+| middle, expert | 0 (seeds 1 to 8) | not counted on that head | 0, 0 | 0.5, 0 | |
+| where the crux is | none | 73% | 37% | 93%, 5.4 s after its flag | 60% or later |
+| straight running | 87 s, 58% | 8 to 12% | 9% | about 12% | under 15% |
+
+The touch figures before the crux are ENG-WATCH3's; the rest are my own runs of their levelcost, or castBots for the first version.
+**Without the leaf, final, touch:** kid 2 (1 to 6; one play put past a spot), adult 3 (1 to 4).
+**Easy, final, touch:** kid and adult lose 0 in 24 plays, nobody put past a spot; 11% straight (it was 78%).
+**Runs over 700 px still there on Normal:** the last touch run listed 1,216 px round the second cookies (11 of 12 plays) and 794 px after them (4 of 12); the slide and
+the ribbon home, 2,851 px, which the lead let stand as the reward.
+**Where tries are lost** (final, kid and adult, 24 plays): the crux 18; the drop from its flag, x 26418, the kid 7; the shells in beat 5, x 10533 to 10719, 2 and 3.
+The adult loses 56% of its tries at the crux: the lead's ruling allows it, the flag being within 10 s and nobody put past.
 
 ## The old 5-3's tests, gone with it (ruling A), and where each rule lives on
 | test | rule | lives on |
 |---|---|---|
 | w5Order "the first orchid is alone on clear grass" | a first orchid is taught | NOWHERE until 5-7's own test: orchids stand first there now |
-| w5Order "a row of orchids crossed with plain jumps" | rows are crossable | w5QA6's single orchid (hop, cup, shut), on 5-7 and 5-9; a ROW is untested |
+| w5Order "a row of orchids crossed with plain jumps" | rows are crossable | one orchid (hop, cup, shut) is tested on 5-7 and 5-9; a ROW is untested |
 | w5Order "waiting at a row its first orchid is in view" | he sees the next one | NOWHERE for a row |
 | w5QA6 "5-3's first row: a running hop" | crossing on the beat | NOWHERE for a row |
 | w5Stages "the closing orchids: a harvest" | closing sooner as it goes on | NOWHERE |
 | w5Sway.test.ts, whole | Matt's swaying orchid (10-31) is crossed by waiting | NOWHERE: that bloom stands in no stage now |
-What a single orchid does (holds him, gives its petals, shivers, shuts; Dot's ring on it; no silk while he waits) is tested on 5-7 and 5-9 now.
+
 **For the lead:** Matt's swaying orchid has left the game with the old 5-3. And gen2/worlds/w5.ts still says 5-3 teaches the orchid; I left it for whoever lays 5-7 and 5-9.
 
-## Found, not mine
-1. **OPEN, ENG-W5D: after a sniff, a thumb still held is lost** (src/game/engine.ts:11842). Pokey stands still until the child lifts and presses again. tools/held-thumb.mjs
-   shows it with a real held touch; logs/held-thumb-after-sniff.log.
-2. **OPEN, ENG-W5D: w5RealReach is red on 5-3**: the reach player cannot stand on a cookie until it breaks (src/game/realReach.ts). logs/w5RealReach-5-3.log. The test stands as it was.
-3. **OPEN, ENG-W5D: a far thing's foot hangs in the air over a real drop** (farFoot, src/game/w5Feast.ts:356). stills/fault-foot-in-a-drop-upright.jpg.
-4. The recesses' back walls are flat boxes with a hard edge (the lead's note, with ENG-W5D).
-5. The bots' rescue could set a bot inside a block: ENG-BOTS2 has cured it, in the next join.
-6. Sugar, cookie, fork and spoon are stand-in pictures: the painter's.
+**Shared tests I changed, and why**
+- artDress: World 5's pair was 5-2 and 5-3; a hand-made level wears no dressing, so it is 5-4 and 5-5. The rule is unchanged. Once those are hand-made too it needs another pair.
+- platformPlan: it needs 20 stages to look at and 5-3 leaving made 19, so it now looks at every stage of a world (30), not the first six. The bar is unchanged.
+- My own test: Easy's sugar need no longer be Normal's, since every Easy dip has its own way out, and that is now asked for; two cookie runs over nothing, not one.
 
-## Moved from the brief, with the lead's yes
-"It's a whole country of cake." on top of the first hill; "They just had one. Just one." at the first shell, so Dot's cream line is in time for the first cream (moved again at 11:52 AM
-after the page showed the cream line late); way.5-3 at 85%, the narrator's; "Not one crumb." as he slides off the cake.
+## Checks
+| check | on | result |
+|---|---|---|
+| tsc; directLevel53; every test that reads the story lines | the final head | clean; all in 305 of 305 |
+| stageQuality, farSky, w5RealReach on 5-3 | afb048688, the same road | 25 of 25; 2 of 2; green |
+| page plays to the door | afb048688: adult Normal, both ways up. The final head: kid Easy upright, kid Normal sideways | 4 of 4, 0 lives, 0 errors, 140 to 154 s |
+| stills | afb048688 for the crux; abe831783 and just before for the rest | looked at, both ways up; Easy's new crux NOT looked at |
+| castBots seeds 1 to 40, keys, both settings | d04d39819, before the crux | 360 of 360 to the door, none under 2:00; 2 kid runs carried (seeds 19, 28) |
+| drawcheck | d04d39819, before the crux | PASS both ways up |
+| lock | d8842ad82 against ENG-W5D 25e352491, 2 layouts | only 5-3 moved in play; 5-9 lost the snail to 5-3 (the brief) and some dressing with it; 5-2 and 5-5 lost three empty lists |
+| about 200 shared test files | d8842ad82 | 3 red, all red on ENG-W5D 25e352491 too: padsRow (toy 5-73), rudeRow and treeFold (toy 5-54). INHERITED |
+| the whole unit suite | | NOT RUN here: the lead's word, once, in ENG-W5JOIN's bar |
+
+## Found, not mine
+1. After a sniff a thumb still held was lost: ENG-W5D cured it; tools/held-thumb.mjs shows it, logs/held-thumb-cured.log.
+2. The reach player could not get past a LET IT BREAK: ENG-W5D taught it.
+3. The far things: their feet hung over the drops, and the first cure emptied the horizon for half the level. ENG-W5D put it back, with farSky.test.ts to keep it.
+4. "Careful! Webs are sticky..." is said here after his first fall, and there is no web in 5-3: ENG-W5E gives 5-3 its own line.
+5. Sugar, cookie, fork and spoon are stand-in pictures: the painter's.
+
+## Learned (for the next builder)
+- Measure on the phone's touch layer with the moves he really has. On exact keys the kid lost 2; by touch the same road cost him nothing.
+- Height beats width. A leaf and a second jump swallow any gap; only up over nothing asks for the jump at its top.
+- The far side of a drop must be level or higher: a lower one reads as a step down, and he walks off.
+- A last gap after a row of steps should be the shortest: he leaps early from the one before.
+- Easy needs things to do as well. A shallow trough under everything made 78% of it straight running.
+- A cure can cost more than the fault. Look at the whole level again after every merge, not at the spot that was cured.
