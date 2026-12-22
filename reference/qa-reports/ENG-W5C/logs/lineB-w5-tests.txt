@@ -1,0 +1,103 @@
+goalLine.test.ts # pass 3 # fail 0 
+fallPrice.test.ts # pass 19 # fail 1 
+not ok 3 - 3 the price: World 5's hand-made levels 'heart' unasked, a level or a beat says its own, a wrong word is refused; Worlds 1 to 4's laid levels carry none
+  error: |-
+jumpTrails.test.ts # pass 4 # fail 0 
+medalStats.test.ts # pass 0 # fail 2 
+not ok 1 - a tray punched away counts as a cake avoided, and on a clear so does every cake left uneaten
+  error: 'no live World 5 stage holds a Butler and a cake left on the way (layouts 1 to 8)'
+not ok 2 - wiggling free of a soft chair's seat counts once for the Silk Shaker (ENG-W5A: a shed is one wiggle-free)
+  error: 'no rolled World 5 stage holds a soft chair (layouts 1 to 8)'
+platformPlan.test.ts # pass 16 # fail 0 
+artDress.test.ts # pass 6 # fail 1 
+not ok 7 - Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added
+  error: '5-5: dressed'
+stagePlanGoals.test.ts # pass 1 # fail 0 
+w5Anims.test.ts # pass 8 # fail 0 
+w5Backdrop.test.ts # pass 3 # fail 0 
+w5Chairs.test.ts # pass 21 # fail 0 
+w5ChairsBots.test.ts # pass 30 # fail 0 
+softPop.test.ts # pass 7 # fail 0 
+fallEnds.test.ts # pass 3 # fail 0 
+w5Dare.test.ts # pass 10 # fail 0 
+w5Draw.test.ts # pass 6 # fail 0 
+w5ChairsReal.test.ts # pass 26 # fail 0 
+w5Feast.test.ts # pass 15 # fail 0 
+w5Fair.test.ts # pass 6 # fail 3 
+not ok 6 - the soft rule is taught the first time his eyes droop on soft (a soft chair's seat; the direct 5-1's rug and bed: directLevel51.test.ts), before he can sit, as a thing tip
+  error: "Cannot read properties of undefined (reading 'find')"
+not ok 7 - held in a soft seat, every wiggle makes him wobble in the silk; free, no wobble however he steers
+  error: 'no rolled World 5 stage holds a soft chair (layouts 1 to 8)'
+not ok 9 - 5-5 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first
+  error: '5-5: the run stopped at 2301'
+w5Joined.test.ts # pass 12 # fail 0 
+w5Kit.test.ts # pass 13 # fail 0 
+w5LightOnce.test.ts # pass 4 # fail 0 
+w5ChairsHard.test.ts # pass 24 # fail 0 
+w5Looks.test.ts # pass 3 # fail 0 
+w5HotTea.test.ts # pass 13 # fail 0 
+w5NightWood.test.ts # pass 4 # fail 0 
+w5Lips.test.ts # pass 3 # fail 1 
+not ok 4 - 5-5 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+  error: '5-5 seed 1: 4 lips'
+w5Order.test.ts # pass 5 # fail 2 
+not ok 4 - World 5 cakes: the touch box is inside the painted cake, and in the real engine a hop or a double jump over each one, taken in time, never eats it
+  error: 'only 0 of 2 cakes on open floor on 5-7 and 5-9, layouts 1 to 16'
+not ok 6 - Dot's ring for the closing orchid's tip is on the orchid, not on Pokey, upright and sideways (5-7 and 5-9 hold them)
+  error: 'only 0 of 3 closing orchids over ground on 5-7 and 5-9, layouts 1 to 12'
+w5Moon.test.ts # pass 19 # fail 0 
+w5OwnRows.test.ts # pass 3 # fail 0 
+w5Pads.test.ts # pass 25 # fail 0 
+w5Play.test.ts # pass 0 # fail 6 
+not ok 1 - a soft chair tugs him toward it while he stands beside it
+  error: 'no rolled World 5 stage holds a soft chair (layouts 1 to 8)'
+not ok 2 - walking into a cake makes him sleepy and slow for a few seconds
+  error: 'only 0 of 1 cakes on open floor on 5-7 and 5-9, layouts 1 to 8'
+not ok 3 - a thread's hum wakes the sleeping spiders; each in view crouches for its warning before it comes, one off the screen once it is in view
+  error: 'the hum reaches spiders on the screen and off it'
+not ok 4 - a punch knocks the Butler's tray away, and then there is no cake to eat
+  error: 'no live World 5 stage holds a Butler (layouts 1 to 8)'
+not ok 5 - walking into the Butler's held-out tray is eating its cake (sleepy), and jumping over him is not
+  error: 'no live World 5 stage holds a Butler (layouts 1 to 8)'
+not ok 6 - a closing orchid (5-7 and 5-9 hold them): open, it holds him and gives up the flowers in its cup; it shivers, then shuts and drops him to the ground; a shut cup gives nothing
+  error: 'only 0 of 3 closing orchids over ground on 5-7 and 5-9, layouts 1 to 12'
+w5QA5.test.ts # pass 2 # fail 3 
+not ok 1 - World 5's jumping spiders: a clean stomp beats one, and a jump over one, crouched or rushing, costs nothing
+  error: '5-5: no spider to test'
+not ok 2 - a crouching spider's "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright
+  error: 'no rolled World 5 stage holds an awake spider (layouts 1 to 8)'
+not ok 4 - the silk he swings on (5-5's, since 5-4 is a direct level) is taught in silk words, and the let-go follows the grab at once, while he swings
+  error: "Cannot read properties of undefined (reading 'x')"
+w5QA6.test.ts # pass 8 # fail 4 
+not ok 3 - a closing orchid over the ground: a plain hop up from the ground lands on it, with its cup's petals, whenever it is open
+  error: 'only 0 of 4 closing orchids over ground on 5-7 and 5-9, layouts 1 to 12'
+not ok 4 - by a closing orchid: standing still on the ground before it and under it, no silk creeps up him
+  error: 'only 0 of 2 closing orchids over ground on 5-7 and 5-9, layouts 1 to 12'
+not ok 5 - an open orchid's cup gives up its petals to a hop that lands anywhere in it, even at the bloom's far end
+  error: 'only 0 of 3 closing orchids over ground on 5-7 and 5-9, layouts 1 to 12'
+not ok 11 - the Seamstress reads as a figure: a head over Pokey, knitting standing up (not on her web disc), her "!" over her raised needles
+  error: "Cannot read properties of undefined (reading '0')"
+w5RespawnStill.test.ts # pass 1 # fail 0 
+w5Rooms.test.ts # pass 21 # fail 0 
+w5Rude.test.ts # pass 39 # fail 0 
+w5RudePlay.test.ts # pass 22 # fail 0 
+w5Sight.test.ts # pass 2 # fail 0 
+w5Soft.test.ts # pass 13 # fail 0 
+w5SpiderView.test.ts # pass 0 # fail 1 
+not ok 1 - 5-5: every spider hit, upright and sideways, comes after a crouch on screen for 0.6 s or more
+  error: '5-5 has no spiders'
+w5Stump.test.ts # pass 8 # fail 0 
+w5Teach.test.ts # pass 0 # fail 1 
+not ok 1 - 5-5: stopped in a soft chair's seat, Dot's wiggle line comes at once, and in the new look it breaks in
+  error: "Cannot read properties of undefined (reading 'find')"
+w5Trolley.test.ts # pass 22 # fail 0 
+w5TrolleySeat.test.ts # pass 14 # fail 0 
+w5TwoStorey.test.ts # pass 5 # fail 0 
+levels.test.ts # pass 13 # fail 1 
+not ok 7 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  error: |-
+zones.test.ts # pass 21 # fail 0 
+w5RealReach.test.ts # pass 5 # fail 1 
+not ok 5 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  error: |-
+w5RealReachEasy.test.ts # pass 6 # fail 0 

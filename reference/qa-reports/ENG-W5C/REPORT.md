@@ -1,10 +1,23 @@
 # ENG-W5C: 5-2's pieces, THE POLITE CHAIRS (branch t-eng-w5c, base 8b4c8a2d0)
 
-**STATE at 1:19 PM ET, 12-22:** the chairs job is DONE; final head a3fe44a68, green (the bar below). This lane has since become THE LEVELS' JOINER.
-**The join, two lines, taken by hash and never by the branch's tip:** LINE A (release A: 5-1 to 5-4 new, 5-5 to 5-9 as live) f5bfec5b6aa65e56895c0f132f2d5ca1e108bc5f;
-LINE B (release B: A under it, plus 5-5 and 5-8, the old hand-built 5-5 gone) 8bddd885448dc72a83dfe3a13e05a21c33c1d33e.
-**EXACT NEXT STEP:** A takes ENG-W5JOIN's closed J5, 5-1's and 5-4's last cures (stageQuality tests 17 and 1), then tsc, the level check, the four
-levels' tests, the bots seeds 1 to 12 on the four; one hash to REL-50 and the lead. B then takes A, 5-6, 5-7 and 5-9, and the old pieces' tests go.
+**STATE at 3:50 PM ET, 12-22:** the chairs job is DONE (a3fe44a68, the bar below). This lane became THE LEVELS' JOINER. Take a line by hash, never the tip.
+- **LINE A, RELEASE A, FINAL: 225d1abe9af2fe853b3b8a071c932a50b7f1c8a3** (5-1 to 5-4 new on J5.2; 5-5 to 5-9 as live). REL-51 carries it as 0.10.19.
+- **LINE B, RELEASE B, RESTING: 37936b9d67abd3d06851270ce2733577ddda5209** (A up to b41c9e3ec, ENG-W5JOIN's J6 so far fda6e2733, all nine new levels).
+
+**EXACT NEXT STEP on B (the lead stopped it for 12-22):**
+1. `git checkout -B lineB 37936b9d6`, merge 225d1abe9, then ENG-W5JOIN's newest J6 (J6.1), then ENG-W5E's be5dba3ce (5-3) and 2d75b02d5 (5-4): one row each.
+2. The reds on B, each with its owner:
+   - petals: 5-5 has 2,960 px bare from x 14,843, 5-9 3,700 px from 3,090 (limit 2,080): DIRECT-55, DIRECT-59.
+   - stageQuality 1: 5-9 is too short, 68 s typical, 125 wanted (REPORTED by DIRECT-52): DIRECT-59, the lead.
+   - stageQuality 21, one species in a row: take six generated stages a world, 157 neighbours (the lead's yes); write it beside the test.
+   - wayside 1 wants four asides: the lead's "My aunt nested in a teapot once. Very warm." on 5-5; DIRECT-55 has it.
+   - w5RealReach on 5-5: first a person gets past x 20,524, then the search player is taught the piece (the lead's order).
+   - levels 7 and fallPrice 3: read, not looked into. artDress 7: no World 5 pair wears a set any more.
+   - w5Play, w5Order 4 and 6, w5QA5, w5QA6, w5Fair, w5Lips, w5Teach, w5SpiderView, medalStats: they play the old pieces (soft chairs, cakes, tray
+     butlers, threads, spiders, closing orchids, silk line). **No World 5 stage lays any of those any more** (CHECKED on ec13db44c over 5-1 to 5-9 and 5-M).
+     The lead: a test moves to a level or fixture that still has the thing; it goes only if the thing has left the game, named to the lead, one line each.
+     If they go, their code goes with them (new replaces old).
+3. For B, small: the vine in 5-4's little pit (x 2,354) nearer the far bank; the shadow on 5-3's cherry cake and the left end of 5-1's rug.
 
 ## For the level builder (each piece, one row of data, its limits, what must never be set)
 All are rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); the maker THROWS on a bad one. Never change a piece's numbers per level.
@@ -98,8 +111,8 @@ hard/ (`carry`, `lip`, and 5-2's tables with the darker edge), tree/ (5-7, six p
 ## Found, not mine
 - `padRide.test.ts` 27 was red on this lane's base 8b4c8a2d0 as well as on a3fe44a68; green on main db5991b36 and on the joined lines.
 - The soft ground's pop (`w5Play.ts`, SOFT.past) can set him down INSIDE a bank that stands higher at the soft's end: on a toy he fell through it and
-  respawned. Told ENG-W5JOIN 12-22; no shipped level has been looked at for it.
-- The pouch scene (release B), held sideways: each close-up on Pokey cuts the top of his head off (pouch/ on line B). Told the lead.
+  respawned. It was in 5-1, 5-2 and, worst, 5-4: 13 of 20 sits on Normal fell out of the world. ENG-W5T cured it (e60ca70f0); softPop.test.ts holds it.
+- The pouch scene (release B), held sideways: each close-up on Pokey cut the top of his head off. ENG-W5F cured it (4b6d10b81, on line B); looked at again, whole.
 
 ## Learned
 - A chair that can block the road must not sit him twice: the bots showed 18 and 22 sits in a row before the rule. Run the slow child bot first.
@@ -109,5 +122,11 @@ hard/ (`carry`, `lip`, and 5-2's tables with the darker edge), tree/ (5-7, six p
 - **My own fault:** a chair's landing sound and dust never played from the day I built it (I compared a frame with itself), and I had told the lead he
   hears it. No test listened. Every sound a rule leans on needs a test that counts it.
 
+## Learned as the joiner
+- Run the files that read EVERY stage (stageQuality, petals, levels, fallEnds, w5RealReach) on each level as it comes, not at the end: each found a real red.
+- Never take a file whole over a merge without reading what ours had in it; and never publish before tsc: I did each once, and cured both.
+- Name a hash only after it is pushed.
+- When a level's bot count drops, ask first whether the bots in that line are the cured ones.
+
 ## Hours
-Start 9:27 AM ET. Chairs, the great tree, `carry` and `lip`: to about noon. The join: from 11:54 AM, still going.
+Start 9:27 AM ET. Chairs, the great tree, `carry` and `lip`: to about noon. The join: from 11:54 AM to 3:50 PM.
