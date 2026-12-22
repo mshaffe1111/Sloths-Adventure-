@@ -414,7 +414,7 @@ test('a line after a fall is not lost behind a lesson that is only waiting out T
   };
   assert.deepEqual(run(wayCard('K')), ['one', 'story:K']);
   assert.ok(stood > 3500 && stood < 3900, `${stood} ms`);
-  assert.deepEqual(run(wayCard('K'), 'teach'), ['one', 'story:K', 'lesson', 'two'], 'a lesson that comes while it is up waits its 4 s, and it does not come back after');
+  assert.deepEqual(run(wayCard('K'), 'teach'), ['one', 'story:K'], 'a lesson that comes while it is up (and has its own gap to wait out) does not cut it short, and it does not come back after');
   assert.ok(stood > 3500 && stood < 3900, `${stood} ms`);
   assert.deepEqual(run(wayCard('K'), 'soon'), ['one', 'story:K', 'lesson', 'two'], 'a hazard about to hit comes in over it, and it does not come back either');
   assert.ok(stood >= 1500 && stood < 3500, `${stood} ms`);
