@@ -161,13 +161,7 @@ export interface CurateResult {
 
 /** World 5's silk keeps him moving (eraRoll.ts silkLight, repeated: it is not exported) */
 function silkLight(st: Stage): ((d: Dead) => number) | undefined {
-  const rest = st.proto?.w5?.rest;
-  if (!st.proto?.w5) return undefined;
-  return (d) => {
-    const lo = Math.min(d.x0, d.x1), hi = Math.max(d.x0, d.x1);
-    const inRest = rest ? Math.max(0, Math.min(hi, rest.x1) - Math.max(lo, rest.x0)) / Math.max(1, hi - lo) : 0;
-    return 0.5 * (1 - inRest) + inRest;
-  };
+  return st.proto?.w5 ? () => 0.5 : undefined;
 }
 
 export function measureSide(st: Gen2Stage, type: string, setting: Setting) {
