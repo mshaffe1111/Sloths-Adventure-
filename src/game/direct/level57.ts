@@ -194,8 +194,8 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     [[0, 460, 0], [580, 960, 20], [1060, 1150, 50, 'c'], [1250, 1340, 60, 'c'], [1440, 1720, -10], [1845, 2200 + OUT, 0]],
     [[855, 945, 155], [1000, 1090, 200], [1190, 1390, 200]],
     (q) => ({
-      props: [{ kind: 'cup', x: q.x(705), floor: q.y(20) }, { kind: 'pot', x: q.x(825), floor: q.y(20) }],
-      sleepers: [{ x: q.x(1610), floor: q.y(-10), face: q.back }],
+      props: [{ kind: 'pot', x: q.x(790), floor: q.y(20) }, { kind: 'cup', x: q.x(1530), floor: q.y(-10) }],
+      sleepers: [{ x: q.x(1645), floor: q.y(-10), face: q.back }],
       steam: [{ x: q.x(2100), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}) }],
       petals: [...q.pet([520], 90), ...q.hi([970], 100), ...q.hi([1140], 100), ...q.hi([1290], 60), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
       flags: q.flag(280, 1480),
