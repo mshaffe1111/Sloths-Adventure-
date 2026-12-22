@@ -66,6 +66,14 @@ test('it runs on behind the ground either side, but never out past a narrow pier
   const [a, b] = openDrops([bank(0, 500, 900), bank(700, 50, 900), bank(950, 500, 900)], 1500);
   assert.deepEqual([a.ul, a.ur, b.ul, b.ur], [GAP_MIST.under, 50, 50, GAP_MIST.under]);
 });
+test('nor out past a narrow bank over the lower ground beyond it, on either side (5-1 x 13280: a straight edge of mist beside the bank)', () => {
+  const [a] = openDrops([bank(0, 500, 900), bank(700, 72, 675, { height: 900 }), bank(772, 500, 915)], 1500);
+  assert.ok(a.ur <= 72 * 0.6 && a.ur >= 30, `runs on ${a.ur}`);
+  const [b] = openDrops([bank(0, 500, 915), bank(500, 72, 675, { height: 900 }), bank(800, 500, 900)], 1500);
+  assert.ok(b.ul <= 72 * 0.6 && b.ul >= 30, `runs on ${b.ul}`);
+  const [c] = openDrops([bank(0, 500, 900), bank(700, 300, 675, { height: 900 }), bank(1000, 500, 915)], 1500);
+  assert.equal(c.ur, GAP_MIST.under, 'a wide bank hides all of it');
+});
 
 test('it lies level with the lip on his side, settles to the other as he crosses, and is near full 50 px down', () => {
   const g = { x0: 1000, x1: 1800, yl: 800, yr: 930 };
