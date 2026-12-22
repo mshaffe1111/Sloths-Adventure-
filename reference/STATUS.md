@@ -175,3 +175,6 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
 - 10:00 PM: THE LEAD'S JOINED RUN (553a168b8 + 4547ea988), so far: first batch (165 files) 1,202 pass, 0 fail, 1 todo; then 280 of the other 823 files, 0
   red. SPEED: 4-9's line does NOT slow the tests: easyMode.test.ts on this machine 246 s on 0.10.17, 257 s joined (1.04x, one run each).
   w3Tower.test.ts is slow everywhere (its longest test 546 s on GitHub, 966 s here). LOADFAST's own two timing runs are still owed.
+- 10:09 PM: ENG-BOTS2 AND ENG-VAULT CLOSED FOR TONIGHT, ACCEPTED (t-eng-bots2 289d05816; bot 4547ea988, vault a8eb035e5). REPORTED: lock 102/102; 161 of 162
+  files green, the one red inherited (validate); 20 levels swept, totals the same as the base, 0 strands, 143 rows moved of which 1 worse and ruled
+  on, the rest listed not traced. NOT COVERED: Worlds 5 to 10 never checked for bare sides. NO HELPER IS RUNNING. The lead's joined run goes on.
