@@ -11,7 +11,6 @@ import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, jellyShape, JELLY, RIBBON, SNIF
 
 export interface FeastView { x0: number; x1: number; y0: number; y1: number }
 
-const TILE = 256;
 /** the cloth's edge and the cake's icing over a floor: drawn this far over the walk line (px), so his feet are in it, not on its rim */
 const EDGE = { cloth: 5, icing: 7 } as const;
 const FAR_FRAME: Record<FarKind, FeastFrame> = { fork: 'farFork', spoon: 'farSpoon', teapot: 'farTeapot', cup: 'farCup', cakes: 'farCakes' };
@@ -28,10 +27,10 @@ export function warmFeast(): void { feastArtReady(); warmDot(); }
 
 /** a face tiled over a box, from its own corner, cut to the view */
 function face(ctx: CanvasRenderingContext2D, n: 'clothFace' | 'icingBody', ox: number, oy: number, x0: number, x1: number, y0: number, y1: number) {
-  for (let i = Math.floor((x0 - ox) / TILE); ox + i * TILE < x1; i++) for (let j = Math.max(0, Math.floor((y0 - oy) / TILE)); oy + j * TILE < y1; j++) {
-    const a = Math.max(x0, ox + i * TILE), b = Math.min(x1, ox + (i + 1) * TILE);
-    const u0 = (a - ox) / TILE - i, u1 = (b - ox) / TILE - i;
-    if (b > a) drawFeast(ctx, n, a, oy + j * TILE, b - a, TILE, { u0, u1 });
+  const [w, h] = FEAST_FRAMES[n];
+  for (let i = Math.floor((x0 - ox) / w); ox + i * w < x1; i++) for (let j = Math.max(0, Math.floor((y0 - oy) / h)); oy + j * h < y1; j++) {
+    const a = Math.max(x0, ox + i * w), b = Math.min(x1, ox + (i + 1) * w), c = Math.max(y0, oy + j * h), d = Math.min(y1, oy + (j + 1) * h);
+    if (b > a && d > c) drawFeast(ctx, n, a, c, b - a, d - c, { u0: (a - ox) / w - i, u1: (b - ox) / w - i, v0: (c - oy) / h - j, v1: (d - oy) / h - j });
   }
 }
 /** a band tiled along a floor's top, cut to x0..x1 */
@@ -59,7 +58,8 @@ export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: 
     const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1, v.x1);
     if (x1 <= x0 || c.y > v.y1) continue;
     const n = c.cake ? 'icingTop' : 'clothTop', up = c.cake ? EDGE.icing : EDGE.cloth;
-    face(ctx, c.cake ? 'icingBody' : 'clothFace', c.x0, c.y, x0, x1, Math.max(c.y, v.y0), Math.min(c.bottom, v.y1));
+    // (cake lies in one set of layers the whole stage over, so a cliff and the slope off it are one cake)
+    face(ctx, c.cake ? 'icingBody' : 'clothFace', c.cake ? 0 : c.x0, c.cake ? 0 : c.y, x0, x1, Math.max(c.y, v.y0), Math.min(c.bottom, v.y1));
     band(ctx, n, c.x0, c.y - up, x0, x1, FEAST_FRAMES[n][1]);
   }
   for (const r of f.row.icing) {
@@ -74,7 +74,7 @@ export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: 
     ctx.lineTo(x1, v.y1);
     ctx.closePath();
     ctx.clip();
-    face(ctx, 'icingBody', m.x0, r.pts[0].y, x0, x1, Math.max(top, v.y0), v.y1);
+    face(ctx, 'icingBody', 0, 0, x0, x1, Math.max(top, v.y0), v.y1);
     ctx.restore();
     // (its icing, a slice at a time, each sheared to the slope across it)
     const [w, h] = FEAST_FRAMES.icingTop, S = 48;
