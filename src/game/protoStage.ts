@@ -131,6 +131,11 @@ export interface StageHint {
   about?: readonly string[];
   /** it waits for this moment too (engine.ts `moments`: a calmed want's `want:<id>:<part>`, wantPlay.ts wantMoments); its x a floor */
   on?: string;
+  /** said only once he has been this long (s) in its place (x to beforeX, its band), and never once the moment `unless` has come; `spent`: how
+   *  long he has been there this run (waitLine.ts; ENG-W5T) */
+  after?: number;
+  unless?: string;
+  spent?: number;
   /**
    * a stage's WARNING before what costs a life (the pipeline's water line before the first deep river): Dot says it as a must, on every
    * help setting (engine.ts GuideOpts `warn`; dotLines.ts engineGuideLine). Without it the words decide, and "This river's deep. Don't
