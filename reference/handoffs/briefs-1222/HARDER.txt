@@ -39,3 +39,12 @@ On EASY: kid 0 to 1. If your piece's own test calls a lost heart "bad", that is 
 WHAT TO DO NOW: list your straight runs over 700 px and your beats that cost nothing (one line each), change the level, run the bots, and write in
 your report: the list before and after, the tries lost per bot and where. Do it in the pass you are in, not as a second pass. If a piece cannot be
 made hard fairly, say which and why the same hour. A level that is ready but easy is not ready.
+
+ADDED 11:03 AM (from DIRECT-53's and ENG-W5D's questions):
+- WHAT A FALL COSTS: a drop in a World 5 level costs ONE HEART of five on Normal and puts him back on the ledge he left; on Easy he is put back and
+  loses nothing. (Not a life. The engine's heartFall, Matt's own words there: "hurt, then cost a life".) ENG-W5T builds it as the default for World 5's
+  hand-made drops; hash about 11:45. Lay real drops at full strength for that price now.
+- A CRUMBLING RUN OVER A REAL DROP: he drops onto it from a ledge more than 218 px up, so he cannot hop back and be stranded: forward or fall, and a
+  fall makes every piece whole again. Nothing comes back in view (Matt's rule stands).
+- A piece that must be used in the crux in a new way is seen working once, safely, before it is required.
+- A "try" in the table = a heart, a fall or a put-back, each counted once.
