@@ -8,16 +8,19 @@
  *   tug     a ribbon ahead: he stands still by it (clear of its drawer) until Dot has pulled it
  *   flower  a wilted flower ahead: he stands by it until the butler tips over it, steps out of the pour, and again till it stands; then into it,
  *           and on for the ledge it throws him to
+ *   ride    a trolley on a rail over a gap: he waits on the bark by its stretch till it has come in to him, hops on its tray, stands still on it to
+ *           the far bank, and walks off
  *   ways    THE TREE WITH THREE WAYS UP: the exit is over him, and the deck he must reach has a net, a vine and boughs up to it: he takes the
  *           one his seed says (a different one on the next storey), so all three are climbed. By the stage's own nets, vines and floors
  */
 import type { Platform } from '../../src/game/types.ts';
+import { TROLLEY, type Trolley, type TrolleyState } from '../../src/game/w5Kit.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { RudePlay } from '../../src/game/w5RudePlay.ts';
 import type { Net } from '../../src/game/net.ts';
 import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, THIRST, tugOut } from '../../src/game/w5Rude.ts';
 
-export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true };
+export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true };
 
 interface Vined { x: number; topY: number; bottomY: number; vineType?: string }
 interface Bot {
@@ -104,12 +107,37 @@ function waysUp(b: Bot): Pad | null {
   }
   return null;
 }
+function ride(b: Bot): Pad | null {
+  const p = b.sim.p, tv = (b.e.w5 as { trolleyView?: ReadonlyArray<{ tr: Trolley; st: TrolleyState }> } | null | undefined)?.trolleyView;
+  if (!tv?.length || !p.grounded || p.climbing) return null;
+  const way = Math.sign(((b.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
+  const go: Pad = way > 0 ? { right: true } : { left: true };
+  for (const { tr, st } of tv) {
+    if (!tr.rail) continue;
+    const top = tr.y - TROLLEY.h;
+    if (Math.abs(p.y - top) < 3 && p.x > st.x - 12 && p.x < st.x + TROLLEY.w + 12) {
+      const there = way > 0 ? st.x > tr.rail.x1 - 6 : st.x + TROLLEY.w < tr.rail.x0 + 6;
+      const mid = st.x + TROLLEY.w / 2;
+      return there ? go : Math.abs(mid - p.x) > 26 ? (mid > p.x ? { right: true } : { left: true }) : {};
+    }
+    if (Math.abs(p.y - tr.y) > 3) continue;
+    const near = way > 0 ? tr.x0 : tr.x1, d = (near - p.x) * way;
+    if (((way > 0 ? tr.rail.x0 : tr.rail.x1) - p.x) * way < 0 || d > 300) continue;
+    // (it is in at his end: onto its tray)
+    const side = way > 0 ? st.x - p.x : p.x - st.x - TROLLEY.w;
+    if (st.phase !== 'home' && st.phase !== 'roll' && side > -30 && side < 120) return hopTo(b, { x: st.x, y: top, width: TROLLEY.w });
+    const stand = near - way * 48;
+    return Math.abs(stand - p.x) > 16 ? (stand > p.x ? { right: true } : { left: true }) : {};
+  }
+  return null;
+}
 export function rudeBotStep(bot: unknown): Pad | null {
   const b = bot as Bot;
   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
   const hop = hopping(b);
   if (hop) return hop;
   if (RUDE_SKILL.ways && b.sim.p.grounded && !b.sim.p.climbing && !b.sim.p.hanging) { const up = waysUp(b); if (up) return up; }
+  if (RUDE_SKILL.ride) { const over = ride(b); if (over) return over; }
   if (!r) return null;
   const p = b.sim.p, v = r.view, w = v.w, plats = b.sim.platforms;
   const way = (Math.sign(((b.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1) as -1 | 1;

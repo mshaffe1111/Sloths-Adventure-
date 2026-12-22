@@ -14,6 +14,7 @@ import { DRESS_URL } from './dressArt.ts';
 import { W4_FALLS_URL } from './w4FallsArt.ts';
 import { FONT_READ } from './fonts.ts';
 import { CLOTH, THIRST, TUG } from './w5Rude.ts';
+import { railSag, TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
 
 /** every frame the pieces ask for (the art lane's list) */
 export type RudeFrame =
@@ -309,6 +310,28 @@ export function boughPic(w: number): HTMLCanvasElement | null {
     c.restore();
   }
   return cv;
+}
+/** A TROLLEY'S RAIL: two silk threads from bank to bank under its wheels (the painted dewy thread), dipping where it is and shivering as it rolls over them */
+export function drawRail(ctx: CanvasRenderingContext2D, tr: Trolley, st: TrolleyState, t: number): void {
+  const g = tr.rail!, a = g.x0 - 16, b = g.x1 + 16, mid = st.x + TROLLEY.w / 2, dip = railSag(tr, mid);
+  const hum = dip > 0 && st.phase === 'roll' ? 1.2 * Math.sin(t * 46) : 0;
+  const run = (x0: number, y0: number, x1: number, y1: number) => {
+    ctx.save();
+    ctx.translate(x0, y0);
+    ctx.rotate(Math.atan2(y1 - y0, x1 - x0));
+    drawW5Box(ctx, 'silkThread', 0, -4, Math.hypot(x1 - x0, y1 - y0), 15);
+    ctx.restore();
+  };
+  for (const [up, side] of [[-7, 1], [1, -1]] as const) {
+    const y = tr.y + up, low = y + dip + hum * side;
+    if (dip <= 0) run(a, y, b, y);
+    else {
+      const l = Math.max(a + 4, mid - TROLLEY.w * 0.32), r = Math.min(b - 4, mid + TROLLEY.w * 0.32);
+      run(a, y, l, low);
+      run(l, low, r, low);
+      run(r, low, b, y);
+    }
+  }
 }
 /** the bump's half width (px) and how far the hem lifts over him */
 export const BUMP = { half: 46, lift: 9, strip: 3 } as const;

@@ -302,7 +302,7 @@ export interface Beat extends RudeBeat { // (ENG-W5G's rows: w5RudeLay.ts)
   /** THE POLITE TEA TROLLEY (World 5, ENG-W5B; w5Kit.ts Trolley/stepTrolley, w5Play.ts): it rolls to and fro on the floor at `floor`, its
    *  body between x0 and x1, and goes HOME into a hedge gap at one end (`home`; default: the end away from the spawn). Checked by
    *  trolleyFaults: bark under it all and beyond each end, long enough, clear over its top, no flag in its way, home away from the spawn */
-  trolleys?: Array<{ x0: number; x1: number; floor: number; home?: 'left' | 'right'; start?: number; id?: string }>;
+  trolleys?: Array<{ x0: number; x1: number; floor: number; home?: 'left' | 'right'; start?: number; id?: string; /** ENG-W5G: its stretch crosses ONE gap on two silk threads, and he rides its tray over */ rail?: true }>;
   /** HOP PROPS (World 5, ENG-W5B; w5Kit.ts HOP_PROP): a fallen orchid pot, a rolled rug (SOFT), a teacup on its side, its middle at x on
    *  the floor at `floor`; each a block to the bed. Checked by propFaults: never higher than a plain hop clears, wholly on one floor, in
    *  no other piece */
@@ -680,10 +680,10 @@ export function stumpFaults(stumps: readonly FindStump[], platforms: readonly Pl
  * home (the hedge gap it parks in, out of his lane) is the end away from the spawn, inside the world, with the whole body on the floor;
  * and two trolleys on one floor never share a stretch
  */
-export function trolleyFaults(trolleys: readonly Trolley[], platforms: readonly Platform[], L: { spawn: { x: number }; width: number }, flags: ReadonlyArray<{ x: number; y: number }>): string[] {
+export function trolleyFaults(trolleys: readonly Trolley[], platforms: readonly Platform[], L: { spawn: { x: number }; width: number }, flags: ReadonlyArray<{ x: number; y: number }>, pools: ReadonlyArray<{ x0: number; x1: number }> = []): string[] {
   const out: string[] = [];
   const T = TROLLEY;
-  const own = new Set(trolleys.flatMap((t) => [t.body, t.seatId]));
+  const own = new Set(trolleys.flatMap((t) => [t.body, t.seatId, t.rail?.plank]));
   for (const [i, t] of trolleys.entries()) {
     const at = `the trolley at ${t.x0}..${t.x1}`;
     if (t.x1 - t.x0 < T.minStretch) out.push(`${at}: its stretch is ${t.x1 - t.x0} px, shorter than ${T.minStretch} (it needs room to come out, offer and go home)`);
@@ -693,7 +693,14 @@ export function trolleyFaults(trolleys: readonly Trolley[], platforms: readonly 
       for (const q of [...under].sort((p, r) => p.x - r.x)) if (q.x <= x + 0.5 && q.x + q.width > x) x = q.x + q.width;
       return x >= b - 0.5;
     };
-    if (!covers(t.x0, t.x1)) out.push(`${at}: its stretch is over a gap (no floor at ${t.y} under all of it)`);
+    if (t.rail) {
+      // (a rail, ENG-W5G: one gap, bank to bank, bark on both; and a miss is never a long walk back: a teaching pool under it all, or a flag close before it)
+      const g = t.rail, before = L.spawn.x <= t.x0;
+      if (!(g.x1 - g.x0 > 60)) out.push(`${at}: a rail with no gap under it`);
+      else if (!covers(t.x0 - T.bark, g.x0) || !covers(g.x1, t.x1 + T.bark)) out.push(`${at}: its rail crosses more than one gap, or there is no bark to wait on at an end (${T.bark} px beyond each end)`);
+      else if (g.x0 - t.x0 < T.w || t.x1 - g.x1 < T.w) out.push(`${at}: its body must stand on a bank at each end (${Math.ceil(T.w)} px of it)`);
+      if (!pools.some((w) => w.x0 <= g.x0 && w.x1 >= g.x1) && !flags.some((f) => Math.abs(f.y - t.y) < 4 && (before ? f.x < t.x0 && g.x0 - f.x <= BLOOM_FLAG : f.x > t.x1 && f.x - g.x1 <= BLOOM_FLAG))) out.push(`${at}: its rail has no teaching pool under it and no flag within ${BLOOM_FLAG} px before it`);
+    } else if (!covers(t.x0, t.x1)) out.push(`${at}: its stretch is over a gap (no floor at ${t.y} under all of it)`);
     else if (!covers(t.x0 - T.bark, t.x0) || !covers(t.x1, t.x1 + T.bark)) out.push(`${at}: no bark to wait on at an end (a floor at ${t.y} must run ${T.bark} px beyond each end)`);
     if (under.some((q) => q.soft && q.x < t.x1 + T.bark && q.x + q.width > t.x0 - T.bark)) out.push(`${at}: its stretch (or the bark at its ends) is on soft ground`);
     const top = t.y - T.h;
@@ -1069,7 +1076,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
     for (const r of b.trolleys ?? []) {
-      const tr: Trolley = { x0: r.x0, x1: r.x1, y: r.floor, home: r.home ? (r.home === 'left' ? -1 : 1) : L.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}) };
+      const tr: Trolley = { x0: r.x0, x1: r.x1, y: r.floor, home: r.home ? (r.home === 'left' ? -1 : 1) : L.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}), ...(r.rail ? { rail: { x0: 0, x1: 0, plank: 0 } } : {}) };
       const hx = trolleyHomeX(tr);
       tr.body = pid++;
       platforms.push({ id: tr.body, x: hx, y: r.floor - TROLLEY.h, width: TROLLEY.w, height: TROLLEY.h, type: 'solid', style: 'log', art: 'kit' } as Platform);
@@ -1374,7 +1381,17 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const updrafts = sprays.map((u) => ({ x0: u.x0, x1: u.x1, top: u.top, bottom: u.bottom }));
   const faultsS = stumpFaults(stumps, platforms);
   if (faultsS.length) throw new Error(`direct level ${config.id}: stumps: ${faultsS.join('; ')}`);
-  const faultsT = trolleyFaults(trolleys, platforms, L, checkpoints);
+  // (ENG-W5G: a rail's gap, found now every floor is laid, and the plank the level check walks over it)
+  for (const t of trolleys) if (t.rail) {
+    let x = t.x0, gap = { x0: t.x0, x1: t.x0 };
+    for (const q of platforms.filter((f) => !f.broken && f.type === 'solid' && Math.abs(f.y - t.y) < 1 && f.x < t.x1 && f.x + f.width > t.x0).sort((a, b) => a.x - b.x)) {
+      if (q.x > x + 0.5 && gap.x1 === gap.x0) gap = { x0: x, x1: q.x };
+      x = Math.max(x, q.x + q.width);
+    }
+    t.rail = { ...gap, plank: pid++ };
+    if (gap.x1 > gap.x0) platforms.push({ id: t.rail.plank, x: gap.x0 - 20, y: t.y - 6, width: gap.x1 - gap.x0 + 40, height: 12, type: 'solid', style: 'log', art: 'kit' } as Platform);
+  }
+  const faultsT = trolleyFaults(trolleys, platforms, L, checkpoints, safeWater);
   if (faultsT.length) throw new Error(`direct level ${config.id}: trolleys: ${faultsT.join('; ')}`);
   const faultsP = propFaults([...props, ...beds.map((d) => ({ kind: d.piece, x: d.x, y: d.y, id: d.id, w: d.w, h: d.up }))], platforms, stumps, trolleys);
   if (faultsP.length) throw new Error(`direct level ${config.id}: props: ${faultsP.join('; ')}`);

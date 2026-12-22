@@ -36,6 +36,8 @@ import { drawAura } from './readable.ts';
 import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from './types.ts';
 import { FONT_UI } from './fonts.ts';
 import { RudePlay } from './w5RudePlay.ts'; // ENG-W5G
+import { railSag } from './w5Kit.ts'; // ENG-W5G
+import { drawRail } from './w5RudeLook.ts'; // ENG-W5G
 
 /** what the engine lends World 5 each frame */
 export interface W5Host {
@@ -233,6 +235,7 @@ export class W5Play {
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
     this.placeTrolleys();
+    for (const tr of w5.trolleys ?? []) { const q = tr.rail && platforms.find((f) => f.id === tr.rail!.plank); if (q) q.broken = true; } // ENG-W5G: the level check's plank
     if (w5.rude) this.rude = new RudePlay(w5.rude, platforms); // ENG-W5G
   }
 
@@ -322,8 +325,10 @@ export class W5Play {
   /** how far down to DRAW him this frame (px; never his body): on a trolley's seat he is drawn into the cushion (w5Kit.ts TROLLEY.seatSink,
    *  the lead 12-21: he floated over it). engine.ts adds it to his drawing's shift with the wobble */
   get drawSink(): number {
-    return this.onTrolleySeat && !!this.player?.grounded ? TROLLEY.seatSink : 0;
+    return (this.onTrolleySeat && !!this.player?.grounded ? TROLLEY.seatSink : 0) + this.trayDip; // (ENG-W5G: and down with the silk on a rail)
   }
+  /** ENG-W5G: how far the silk dips under the trolley he rides */
+  private trayDip = 0;
   /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
   get held(): boolean {
     return this.soft.phase !== 'free';
@@ -411,6 +416,7 @@ export class W5Play {
     // THE POLITE TROLLEYS (w5Kit.ts stepTrolley): rolling to and fro; toward him it stops within reach and offers its seat (soft ground,
     // the rule below), then goes home; on its top it carries him. Its body and seat platforms follow its state (placeTrolleys)
     this.onTrolleySeat = false;
+    this.trayDip = 0;
     (w5.trolleys ?? []).forEach((tr, i) => {
       const st = this.trolleySt[i];
       const mid = heroMid(p), feet = heroFeet(p);
@@ -422,6 +428,12 @@ export class W5Play {
       const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat }, dt);
       this.trolleySt[i] = r.s;
       if (onTop && r.dx) p.x += r.dx;
+      // ENG-W5G: on a rail the silk dips under them both, and hums as it rolls out over the gap
+      if (tr.rail) {
+        const m = (q: TrolleyState) => railSag(tr, q.x + TROLLEY.w / 2);
+        if (onTop) this.trayDip = m(r.s);
+        if (m(st) === 0 && m(r.s) > 0 && Math.abs(r.s.x - p.x) < 700) h.sfx('hum');
+      }
       const seen = Math.abs(r.s.x - p.x) < 700;
       if (r.rolled && seen) h.sfx('roll');
       if (r.offered && seen) h.sfx('ring');
@@ -672,7 +684,7 @@ export class W5Play {
    *  seat's side. Home, it stands back in the hedge gap, a little up the bank, behind the ferns */
   private drawTrolley(ctx: CanvasRenderingContext2D, tr: Trolley, st: TrolleyState, t: number) {
     const home = st.phase === 'home';
-    const b = tr.y + 1 - (home ? TROLLEY_HOME_UP : 0);
+    const b = tr.y + 1 - (home ? TROLLEY_HOME_UP : 0) + railSag(tr, st.x + TROLLEY.w / 2);
     // (a small rock as it rolls: its wheels on the bark)
     const rot = st.phase === 'roll' ? Math.sin(t * 9 + st.x * 0.05) * 0.012 : 0;
     if (st.seat && seatOpen(st) >= 0.5) {
@@ -749,6 +761,7 @@ export class W5Play {
     for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5b(ctx, PROP_PIECE(pr), pr.x, pr.y + (HOP_PROP[pr.kind].soft ? SOFT_SINK : 1), { flip: !!pr.flip });
     for (const d of w5.beds ?? []) if (vis(d.x, 200)) drawW5b(ctx, d.piece as W5BPiece, d.x, d.y + SOFT_SINK);
     (w5.trolleys ?? []).forEach((tr, i) => {
+      if (tr.rail && tr.rail.x1 > view.x0 - 60 && tr.rail.x0 < view.x1 + 60) drawRail(ctx, tr, this.trolleySt[i], t); // ENG-W5G
       if (vis(this.trolleySt[i].x, 200)) this.drawTrolley(ctx, tr, this.trolleySt[i], t);
       // (its home, a gap in the hedge: the painted ferns stand in front of its mouth (behind Pokey, who walks past in front of them), so
       //  the trolley parked there is half seen behind them. STAND-IN for a painted hedge mouth, OWED)

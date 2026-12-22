@@ -8527,7 +8527,7 @@ export class FirstTimerRun {
     if (!tv?.length || !p.grounded || p.climbing) return null;
     const way = Math.sign(((this.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
     for (const { tr, st } of tv) {
-      if (st.phase === 'home' || Math.abs(p.y - tr.y) > 3) continue;
+      if (st.phase === 'home' || Math.abs(p.y - tr.y) > 3 || (tr as { rail?: unknown }).rail) continue; // (a rail's is ridden, rudeBot.ts: ENG-W5G)
       // (the bark between him and its near side, the way he is going: 96 its body, 19 his half)
       const gap = way > 0 ? st.x - (p.x + 19) : p.x - 19 - (st.x + 96);
       if (gap >= -2 && gap <= TROLLEY_WAIT) return {};

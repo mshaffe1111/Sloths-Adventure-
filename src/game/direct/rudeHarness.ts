@@ -6,7 +6,8 @@
  *                            pouring over it
  *   5-51 `?fixture=butlers`  a butler pouring on the open road; one with a cup; TEA FOR THE FLOWER (a cloth, a butler, a wilted flower, a ledge
  *                            too high to jump); the last butler, who bows
- *   5-52 `?fixture=tugs`     a drawer as the step to a high ledge; a cloth whipped off its table, the step to a higher one; a ribbon she won't pull
+ *   5-52 `?fixture=tugs`     a drawer as the step to a high ledge; a cloth whipped off its table, the step to a higher one; a ribbon she won't pull;
+ *                            the trolley on its silk rail, ridden over a gap
  *   5-53 `?fixture=camp`     the pot with his name, four sleepers in a ring and the empty chair with the note under the bell, up a tall bank
  *   5-54 `?fixture=tree`     the tree with three ways up: two storeys, each climbed by a net, a vine or boughs, all three back to the one trunk
  *
@@ -62,7 +63,7 @@ export function butlerToyLayout(_s: Setting): DirectLayout {
 }
 
 export const TUG_TOY = '5-52';
-export const TUG_ROW = { y0: 1100, y1: 885, y2: 690, width: 4700, chest: 960, ledge1: 1155, table: { x0: 2200, x1: 2440 }, ledge2: 2572, no: 3500, exit: 4450 } as const;
+export const TUG_ROW = { y0: 1100, y1: 885, y2: 690, width: 5400, chest: 960, ledge1: 1155, table: { x0: 2200, x1: 2440 }, ledge2: 2572, no: 3500, gap: { x0: 4150, x1: 4490 }, rail: { x0: 4040, x1: 4640 }, exit: 5150 } as const;
 export function tugToyLayout(_s: Setting): DirectLayout {
   const T = TUG_ROW;
   return {
@@ -73,8 +74,11 @@ export function tugToyLayout(_s: Setting): DirectLayout {
         name: 'B the cloth whipped off', x0: T.ledge1, x1: T.ledge2, floors: [floor(T.ledge1, T.ledge2, T.y1)], flags: [{ x: 1300, floor: T.y1 }],
         cloths: [{ ...T.table, floor: T.y1, id: 'china' }], tugs: [{ kind: 'cloth', cloth: 'china', id: 'whip' }],
       },
-      { name: 'C the ribbon she will not pull', x0: T.ledge2, x1: 4000, floors: [floor(T.ledge2, 4000, T.y2)], flags: [{ x: 2760, floor: T.y2 }], tugs: [{ kind: 'drawer', x: T.no, floor: T.y2, refuse: true, id: 'no' }] },
-      { name: 'D home', x0: 4000, x1: T.width, floors: [floor(4000, T.width, T.y2)] },
+      { name: 'C the ribbon she will not pull', x0: T.ledge2, x1: 3650, floors: [floor(T.ledge2, 3650, T.y2)], flags: [{ x: 2760, floor: T.y2 }], tugs: [{ kind: 'drawer', x: T.no, floor: T.y2, refuse: true, id: 'no' }] },
+      {
+        name: 'D driven over the gap', x0: 3650, x1: T.width, floors: [floor(3650, T.gap.x0, T.y2), floor(T.gap.x1, T.width, T.y2)], flags: [{ x: 3720, floor: T.y2 }],
+        trolleys: [{ ...T.rail, floor: T.y2, rail: true, id: 'rail' }],
+      },
     ],
   };
 }
