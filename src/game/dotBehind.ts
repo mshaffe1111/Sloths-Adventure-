@@ -7,14 +7,16 @@
  * there (a tower's tips go by their band, engine.ts passTips). No stage id, world or x: the senders give the thing's place.
  */
 import type { GuideCollectible, GuideView } from './dotGuideView.ts';
+import { viewLeft, viewRight } from './heroPoint.ts';
 
 /** past a thing by this much, it is behind him (STAGE-RULES section 6: "a line that is stale (she has walked on ~500 px) is dropped") */
 export const BEHIND_PX = 500;
 
-/** is a thing at world x behind him now? (x: the thing's middle; the view's px is his left edge, pw his width) */
+/** is a thing at world x behind him now? (x: the thing's middle; his body's back edge BEHIND_PX past it: heroPoint.ts, the view's px
+ *  is his MIDDLE; it read px as his left edge, so going left he was judged past a thing 22 px late and going right 22 px early, ENG-MIDPLAY) */
 export function thingBehind(x: number, v: Pick<GuideView, 'px' | 'pw' | 'travel'>): boolean {
-  if (v.travel === 'right') return v.px > x + BEHIND_PX;
-  if (v.travel === 'left') return v.px + v.pw < x - BEHIND_PX;
+  if (v.travel === 'right') return viewLeft(v) > x + BEHIND_PX;
+  if (v.travel === 'left') return viewRight(v) < x - BEHIND_PX;
   return false;
 }
 

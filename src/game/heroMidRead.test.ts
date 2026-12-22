@@ -84,13 +84,9 @@ test('the breath watch is the one engine reader on breathFrom, and both of its r
   ], 'breathFrom (heroPoint.ts) is read by the breath watch\'s two readers and nothing else: a new reader of him uses heroMid');
 });
 
-test('no engine.ts reader adds half his width to his x or his height to his feet (but the next job\'s three, by name)', () => {
+test('no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)', () => {
   const lines = fs.readFileSync(new URL('./engine.ts', import.meta.url), 'utf8').split('\n');
-  const known = new Map([
-    ['const cx = p.x + p.width / 2, cy = p.y - p.height / 2;', 1], // somethingToKick: the kick reach (next engine job)
-    ['const cx = p.x + p.width / 2;', 1], // heartFall: which gap he fell at (next engine job)
-    ['const feet = p.y + p.height;', 1], // the tip band (next engine job)
-    ['const mid = p.x + p.width / 2;', 1], // the camera's chase lead: 1-8's chase framing rests on it (the lead's call; ENG-W4MID REPORT)
+  const known = new Map<string, number>([
   ]);
   const read = /\b(this\.player|p)\.x \+ (this\.player|p)\.width\b(?!\s*\*)|\b(this\.player|p)\.y \+ (this\.player|p)\.height\b(?!\s*\*)/;
   const found: string[] = [];
@@ -203,4 +199,29 @@ test("every findTarget caller is listed: the ones that decide never ask for gap 
     assert.ok(m, `${f} defines GONE_TOPICS`);
     assert.ok(!/'(gap|water)'/.test(m[1]), `${f} GONE_TOPICS asks for gap or water: ${m[1]}`);
   }
+});
+
+test("the page's readers of him (GuideView px, pw) read his middle as px; the ONE deliberate exception, the danger watch, is listed by name", () => {
+  // heroPoint.ts viewMid / viewLeft / viewRight are his points from the page's view; a reader that adds half his width to px reads a
+  // point 22 px right of his middle. The danger watch does so ON PURPOSE (the lead's ruling B, 12-21: dotGuideWatch.ts dangerFrom; its
+  // reach is a design question of its own). The list must match the code both ways: a new such read fails, and so does this entry
+  // once the watch is moved (then the ruling, midPlay.test.ts and this list change together).
+  const dir = new URL('./', import.meta.url);
+  const known = new Map<string, number>([
+    ['dotGuideWatch.ts export const dangerFrom = (v: Pick<GuideView, \'px\' | \'pw\'>): number => v.px + v.pw / 2;', 1], // ruling B, deliberate
+  ]);
+  const read = /\b([a-z]\w*)\.px \+ \1\.pw\b/;
+  const found: string[] = [];
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.ts') && !n.endsWith('.test.ts') && n !== 'heroPoint.ts').sort()) {
+    fs.readFileSync(new URL(f, dir), 'utf8').split('\n').forEach((l, i) => {
+      const t = l.trim();
+      if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*') || !read.test(t)) return;
+      const key = `${f} ${t}`;
+      const left = known.get(key);
+      if (left) known.set(key, left - 1);
+      else found.push(`${f}:${i + 1} ${t.slice(0, 120)}`);
+    });
+  }
+  assert.deepEqual(found, [], 'read his middle through heroPoint.ts viewMid (or his edges through viewLeft / viewRight)');
+  assert.deepEqual([...known].filter(([, n]) => n !== 0).map(([k]) => k), [], 'a listed exception is gone from the code: change the ruling, midPlay.test.ts and this list together');
 });

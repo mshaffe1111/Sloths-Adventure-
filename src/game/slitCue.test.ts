@@ -19,7 +19,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { NET_SLIT_ROW as T, NET_SLIT_TOY, netSlitToyLayout } from './direct/netSlitHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { engineGuideLine } from './dotLines.ts';
-import { FADE_K, GuideQueue, TIPS_GAP_MS, CALM, type GuideLine } from './dotGuide.ts';
+import { FADE_K, GUIDE, GuideQueue, TIPS_GAP_MS, CALM, type GuideLine } from './dotGuide.ts';
 import { DotSay } from './dotSay.ts';
 import { forgetSent } from './tipMemory.ts';
 import type { Slit } from './w4Net.ts';
@@ -195,6 +195,25 @@ for (const s of ['normal', 'easy'] as const) {
       assert.ok(freedAt >= 0, 'the far knot was freed');
       assert.ok(r.passed.some((q) => q.text === WHERE), `the engine took it down (passed: ${JSON.stringify(r.passed)})`);
       assert.notEqual(cardNow(), WHERE, 'not on the card once the knot is free');
+      for (let i = 0; i < 30 * 3; i++) r.frame({});
+      assert.notEqual(cardNow(), WHERE, 'and it does not come back');
+    });
+  });
+}
+
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: the "Not there!" card comes down the moment he is at the tear, before it opens (ENG-MIDPLAY, the lead 12-20)`, () => {
+    play(s, (r, card, clock) => {
+      toTopRight(r);
+      for (let i = 0; i < 30 * 3 && cardNow() !== WHERE; i++) r.frame({});
+      assert.equal(cardNow(), WHERE, `the line is on the card (shown: ${JSON.stringify(card())})`);
+      const up = clock();
+      toPlace(r);
+      r.frame({});
+      assert.equal(w4(r).knots[0].phase, 'tied', 'the far knot is still tied');
+      assert.ok(r.passed.some((q) => q.text === WHERE), `the engine took it down as he got to the tear (passed: ${JSON.stringify(r.passed)})`);
+      while (cardNow() === WHERE && clock() - up < GUIDE.minShowMs / 1000 + 0.1) r.frame({});
+      assert.notEqual(cardNow(), WHERE, 'not on the card while he is at the tear');
       for (let i = 0; i < 30 * 3; i++) r.frame({});
       assert.notEqual(cardNow(), WHERE, 'and it does not come back');
     });

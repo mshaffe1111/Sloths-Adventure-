@@ -1,0 +1,222 @@
+TAP version 13
+# Subtest: normal: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+ok 1 - normal: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+  ---
+  duration_ms: 68.687683
+  type: 'test'
+  ...
+# Subtest: easy: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+ok 2 - easy: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+  ---
+  duration_ms: 49.494897
+  type: 'test'
+  ...
+# Subtest: normal: the "Not there!" card comes down the moment he is at the tear, before it opens (ENG-MIDPLAY, the lead 12-20)
+not ok 3 - normal: the "Not there!" card comes down the moment he is at the tear, before it opens (ENG-MIDPLAY, the lead 12-20)
+  ---
+  duration_ms: 42.928082
+  type: 'test'
+  location: '/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:205:3'
+  failureType: 'testCodeFailure'
+  error: 'the engine took it down as he got to the tear (passed: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:214:14)
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:71:14)
+    withFixtureConfig (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:42:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:206:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: easy: the "Not there!" card comes down the moment he is at the tear, before it opens (ENG-MIDPLAY, the lead 12-20)
+not ok 4 - easy: the "Not there!" card comes down the moment he is at the tear, before it opens (ENG-MIDPLAY, the lead 12-20)
+  ---
+  duration_ms: 19.671904
+  type: 'test'
+  location: '/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:205:3'
+  failureType: 'testCodeFailure'
+  error: 'the engine took it down as he got to the tear (passed: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:214:14)
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:71:14)
+    withFixtureConfig (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:42:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/slitCue.test.ts:206:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 1, a knot on a net (4-51), normal: the "Not there!" card comes down the moment he is on the place, before the piece is done
+not ok 5 - row 1, a knot on a net (4-51), normal: the "Not there!" card comes down the moment he is on the place, before the piece is done
+  ---
+  duration_ms: 90.543315
+  type: 'test'
+  location: '/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:242:5'
+  failureType: 'testCodeFailure'
+  error: 'the engine took it down as he got on the place (passed: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:251:16)
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:93:14)
+    withFixtureConfig (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:66:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:243:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: the "Not there!" card comes down the moment he is on the place, before the piece is done
+not ok 6 - row 1, a knot on a net (4-51), easy: the "Not there!" card comes down the moment he is on the place, before the piece is done
+  ---
+  duration_ms: 16.196257
+  type: 'test'
+  location: '/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:242:5'
+  failureType: 'testCodeFailure'
+  error: 'the engine took it down as he got on the place (passed: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:251:16)
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:93:14)
+    withFixtureConfig (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:66:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:243:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: the "Not there!" card comes down the moment he is on the place, before the piece is done
+not ok 7 - row 1, a timed knot on a net (4-53), normal: the "Not there!" card comes down the moment he is on the place, before the piece is done
+  ---
+  duration_ms: 30.03647
+  type: 'test'
+  location: '/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:242:5'
+  failureType: 'testCodeFailure'
+  error: 'the engine took it down as he got on the place (passed: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:251:16)
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:93:14)
+    withFixtureConfig (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:66:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:243:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: the "Not there!" card comes down the moment he is on the place, before the piece is done
+not ok 8 - row 1, a timed knot on a net (4-53), easy: the "Not there!" card comes down the moment he is on the place, before the piece is done
+  ---
+  duration_ms: 17.514973
+  type: 'test'
+  location: '/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:242:5'
+  failureType: 'testCodeFailure'
+  error: 'the engine took it down as he got on the place (passed: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:251:16)
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:93:14)
+    withFixtureConfig (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:66:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:243:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 3, a knot over the ground (4-39), normal: the "Not there!" card comes down the moment he is on the place, before the piece is done
+not ok 9 - row 3, a knot over the ground (4-39), normal: the "Not there!" card comes down the moment he is on the place, before the piece is done
+  ---
+  duration_ms: 10.94839
+  type: 'test'
+  location: '/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:242:5'
+  failureType: 'testCodeFailure'
+  error: 'the engine took it down as he got on the place (passed: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:251:16)
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:93:14)
+    withFixtureConfig (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:66:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:243:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: row 3, a knot over the ground (4-39), easy: the "Not there!" card comes down the moment he is on the place, before the piece is done
+not ok 10 - row 3, a knot over the ground (4-39), easy: the "Not there!" card comes down the moment he is on the place, before the piece is done
+  ---
+  duration_ms: 6.053594
+  type: 'test'
+  location: '/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:242:5'
+  failureType: 'testCodeFailure'
+  error: 'the engine took it down as he got on the place (passed: [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:251:16)
+    <anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:93:14)
+    withFixtureConfig (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:66:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/060182239571/scratchpad/wt-base2/src/game/waitHelp.test.ts:243:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 2
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11184.112461
+EXIT 1

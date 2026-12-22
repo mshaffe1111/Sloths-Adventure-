@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+ok 1 - the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  ---
+  duration_ms: 599.097835
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+ok 2 - 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+  ---
+  duration_ms: 230.004781
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+ok 3 - 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+  ---
+  duration_ms: 229.672804
+  type: 'test'
+  ...
+# Subtest: the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+ok 4 - the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+  ---
+  duration_ms: 5.258711
+  type: 'test'
+  ...
+# Subtest: no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)
+ok 5 - no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)
+  ---
+  duration_ms: 14.987164
+  type: 'test'
+  ...
+# Subtest: findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+ok 6 - findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+  ---
+  duration_ms: 3652.778799
+  type: 'test'
+  ...
+# Subtest: every findTarget caller is listed: the ones that decide never ask for gap or water (whose filter reads where he is)
+ok 7 - every findTarget caller is listed: the ones that decide never ask for gap or water (whose filter reads where he is)
+  ---
+  duration_ms: 78.661902
+  type: 'test'
+  ...
+# Subtest: the page's readers of him (GuideView px, pw) read his middle as px; the ONE deliberate exception, the danger watch, is listed by name
+ok 8 - the page's readers of him (GuideView px, pw) read his middle as px; the ONE deliberate exception, the danger watch, is listed by name
+  ---
+  duration_ms: 64.452383
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17826.499631
+EXIT 0

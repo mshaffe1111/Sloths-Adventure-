@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: the kick reach is KICK_NEAR_PX either side of his MIDDLE: an animal 250 px behind him is near, one 270 px ahead is not
+ok 1 - the kick reach is KICK_NEAR_PX either side of his MIDDLE: an animal 250 px behind him is near, one 270 px ahead is not
+  ---
+  duration_ms: 694.690709
+  type: 'test'
+  ...
+# Subtest: a heart-fall gap counts within 160 px of its ends from his MIDDLE: 150 px past its end counts, 170 px before its start does not
+ok 2 - a heart-fall gap counts within 160 px of its ends from his MIDDLE: 150 px past its end counts, 170 px before its start does not
+  ---
+  duration_ms: 910.166792
+  type: 'test'
+  ...
+# Subtest: a tip's band holds his FEET (his y), as the level check's tipReach walks them: a band round his y fires, one 48 px under it does not
+ok 3 - a tip's band holds his FEET (his y), as the level check's tipReach walks them: a band round his y fires, one 48 px under it does not
+  ---
+  duration_ms: 315.463271
+  type: 'test'
+  ...
+# Subtest: Dot's 'behind him' is judged from his body's back edge (his middle less / plus half his width), both ways
+ok 4 - Dot's 'behind him' is judged from his body's back edge (his middle less / plus half his width), both ways
+  ---
+  duration_ms: 8.457046
+  type: 'test'
+  ...
+# Subtest: Dot's danger watch measures from 22 px RIGHT of his middle (px + pw / 2), DELIBERATELY: the lead's ruling B, 12-21
+ok 5 - Dot's danger watch measures from 22 px RIGHT of his middle (px + pw / 2), DELIBERATELY: the lead's ruling B, 12-21
+  ---
+  duration_ms: 0.482497
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14407.072833
+EXIT 0

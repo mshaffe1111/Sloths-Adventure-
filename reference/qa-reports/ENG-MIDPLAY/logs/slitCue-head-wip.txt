@@ -1,0 +1,91 @@
+TAP version 13
+# \# normal: engine said it at [2.1] s after he hung still; on the card at [2.1] s
+# \# easy: engine said it at [2.1] s after he hung still; on the card at [2.1] s
+# Subtest: normal: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+ok 1 - normal: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+  ---
+  duration_ms: 89.61365
+  type: 'test'
+  ...
+# Subtest: normal: in the slit's place it is never said; the tear opens and the far knot is picked
+ok 2 - normal: in the slit's place it is never said; the tear opens and the far knot is picked
+  ---
+  duration_ms: 21.156113
+  type: 'test'
+  ...
+# Subtest: normal: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+ok 3 - normal: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+  ---
+  duration_ms: 5.685241
+  type: 'test'
+  ...
+# Subtest: normal: climbing about on the net (never still 2 s) says nothing
+ok 4 - normal: climbing about on the net (never still 2 s) says nothing
+  ---
+  duration_ms: 18.477078
+  type: 'test'
+  ...
+# Subtest: easy: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+ok 5 - easy: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+  ---
+  duration_ms: 35.420426
+  type: 'test'
+  ...
+# Subtest: easy: in the slit's place it is never said; the tear opens and the far knot is picked
+ok 6 - easy: in the slit's place it is never said; the tear opens and the far knot is picked
+  ---
+  duration_ms: 14.00542
+  type: 'test'
+  ...
+# Subtest: easy: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+ok 7 - easy: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+  ---
+  duration_ms: 12.647627
+  type: 'test'
+  ...
+# Subtest: easy: climbing about on the net (never still 2 s) says nothing
+ok 8 - easy: climbing about on the net (never still 2 s) says nothing
+  ---
+  duration_ms: 6.384315
+  type: 'test'
+  ...
+# Subtest: the line as the page builds it: Dot's, on Tips and on Help (and with the story switch on, Quiet)
+ok 9 - the line as the page builds it: Dot's, on Tips and on Help (and with the story switch on, Quiet)
+  ---
+  duration_ms: 0.703445
+  type: 'test'
+  ...
+# Subtest: normal: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+ok 10 - normal: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+  ---
+  duration_ms: 19.084452
+  type: 'test'
+  ...
+# Subtest: easy: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+ok 11 - easy: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+  ---
+  duration_ms: 14.933099
+  type: 'test'
+  ...
+# Subtest: normal: the "Not there!" card comes down the moment he is at the tear, before it opens (ENG-MIDPLAY, the lead 12-20)
+ok 12 - normal: the "Not there!" card comes down the moment he is at the tear, before it opens (ENG-MIDPLAY, the lead 12-20)
+  ---
+  duration_ms: 6.361615
+  type: 'test'
+  ...
+# Subtest: easy: the "Not there!" card comes down the moment he is at the tear, before it opens (ENG-MIDPLAY, the lead 12-20)
+ok 13 - easy: the "Not there!" card comes down the moment he is at the tear, before it opens (ENG-MIDPLAY, the lead 12-20)
+  ---
+  duration_ms: 10.505414
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1710.010302
+EXIT 0

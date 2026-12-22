@@ -1,0 +1,110 @@
+TAP version 13
+# Subtest: the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+ok 1 - the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  ---
+  duration_ms: 216.355174
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing rows are aimed from his middle: each row's soonest is its mark less his x, at his top run speed
+ok 2 - 2-2's breathing rows are aimed from his middle: each row's soonest is its mark less his x, at his top run speed
+  ---
+  duration_ms: 69.039669
+  type: 'test'
+  ...
+# Subtest: no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)
+ok 3 - no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)
+  ---
+  duration_ms: 8.293114
+  type: 'test'
+  ...
+# Subtest: the page's readers of him (GuideView px, pw) read his middle as px; the ONE deliberate exception, the danger watch, is listed by name
+not ok 4 - the page's readers of him (GuideView px, pw) read his middle as px; the ONE deliberate exception, the danger watch, is listed by name
+  ---
+  duration_ms: 93.084165
+  type: 'test'
+  location: '/tmp/claude-0/s/245656564734/scratchpad/wt/base91/src/game/heroMidRead.test.ts:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a listed exception is gone from the code: change the ruling, midPlay.test.ts and this list together
+    + actual - expected
+    
+    + [
+    +   "dotGuideWatch.ts export const dangerFrom = (v: Pick<GuideView, 'px' | 'pw'>): number => v.px + v.pw / 2;"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "dotGuideWatch.ts export const dangerFrom = (v: Pick<GuideView, 'px' | 'pw'>): number => v.px + v.pw / 2;"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/245656564734/scratchpad/wt/base91/src/game/heroMidRead.test.ts:98:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the kick reach is KICK_NEAR_PX either side of his MIDDLE: an animal 250 px behind him is near, one 270 px ahead is not
+ok 5 - the kick reach is KICK_NEAR_PX either side of his MIDDLE: an animal 250 px behind him is near, one 270 px ahead is not
+  ---
+  duration_ms: 258.331704
+  type: 'test'
+  ...
+# Subtest: a heart-fall gap counts within 160 px of its ends from his MIDDLE: 150 px past its end counts, 170 px before its start does not
+ok 6 - a heart-fall gap counts within 160 px of its ends from his MIDDLE: 150 px past its end counts, 170 px before its start does not
+  ---
+  duration_ms: 359.781339
+  type: 'test'
+  ...
+# Subtest: a tip's band holds his FEET (his y), as the level check's tipReach walks them: a band round his y fires, one 48 px under it does not
+ok 7 - a tip's band holds his FEET (his y), as the level check's tipReach walks them: a band round his y fires, one 48 px under it does not
+  ---
+  duration_ms: 154.912335
+  type: 'test'
+  ...
+# Subtest: Dot's 'behind him' is judged from his body's back edge (his middle less / plus half his width), both ways
+ok 8 - Dot's 'behind him' is judged from his body's back edge (his middle less / plus half his width), both ways
+  ---
+  duration_ms: 0.298003
+  type: 'test'
+  ...
+# Subtest: Dot's danger watch measures from 22 px RIGHT of his middle (px + pw / 2), DELIBERATELY: the lead's ruling B, 12-21
+not ok 9 - Dot's danger watch measures from 22 px RIGHT of his middle (px + pw / 2), DELIBERATELY: the lead's ruling B, 12-21
+  ---
+  duration_ms: 1.118969
+  type: 'test'
+  location: '/tmp/claude-0/s/245656564734/scratchpad/wt/base91/src/game/midPlay.test.ts:94:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    an animal 180 px behind (left of) his middle is 202 px from the watch: not at hand
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/245656564734/scratchpad/wt/base91/src/game/midPlay.test.ts:100:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 7
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2227.582862
+EXIT 1

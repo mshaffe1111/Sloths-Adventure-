@@ -3826,7 +3826,9 @@ export class GameEngine {
       // (several passed in one frame, as when a run starts from a later flag: only the last is said, and only it counts as heard, so a
       // line nobody saw is not lost for good)
       // (a rolled stage's tip waits for his feet inside its section's height band, in the air or not: StageHint.band, R-165.236)
-      const feet = p.y + p.height;
+      // (his feet are the engine's y (heroPoint.ts); the band is built from floor tops, gen2/pipeline.ts tipBand, and the level check's
+      //  tipReach walks his feet as y: adding his height read him 48 px low, ENG-MIDPLAY)
+      const feet = heroFeet(p);
       const due = p.swim ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on))));
       for (const h of due) {
         h.shown = true;
@@ -5139,7 +5141,8 @@ export class GameEngine {
   /** refined controls: is an animal, the boss or a cage close enough that a sideways flick should kick? */
   private somethingToKick(): boolean {
     const p = this.player;
-    const cx = p.x + p.width / 2, cy = p.y - p.height / 2;
+    // (his middle and his body's middle height: heroPoint.ts; x + width / 2 read him 22 px ahead, ENG-MIDPLAY)
+    const cx = heroMid(p), cy = heroFeet(p) - p.height / 2;
     const near = (x: number, y: number) => Math.abs(x - cx) < KICK_NEAR_PX && Math.abs(y - cy) < KICK_NEAR_PX * 0.6;
     for (const e of this.enemies) if (!e.defeated && near(e.x + (e.width ?? 0) / 2, e.y)) return true;
     if (this.boss && near(this.boss.x, this.boss.y)) return true;
@@ -7855,16 +7858,17 @@ export class GameEngine {
     // (a laid chase, or a stage's rolling nuts: over its span the view leads so a hazard's drop and roll are seen a second and more
     // before they reach him at a full run, cameraFollow.ts chaseSpan; the span is the stage's own data, so it holds over every fork)
     const span = this.chaseSpanOf(this.currentStage);
-    // (ENG-W4MID: x + width / 2 is 22 px AHEAD of his middle (heroPoint.ts), and 1-8's chase framing rests on it: read as his middle, his
-    // middle sits CHASE_VIEW.backMin (44 px upright) in from the edge as that constant says, and a dropping nut is seen 0.93 s ahead on an
-    // upright phone, under the 1 s chaseCamera.test.ts holds. Kept as it was until the lead rules: backMin, or the 1 s on upright Normal)
-    const mid = p.x + p.width / 2;
+    // (his middle, heroPoint.ts. ENG-W4MID found 1-8's chase framing rested on reading him 22 px ahead: at a full run the eased camera
+    // trails its aim by what RUN.follow's ease trails a moving aim (34 px at 285 px/s), and the misread's 22 px bought the 1 s a dropping
+    // nut is seen. Read honestly, the chase aim now LEADS by that trail (as the widened swing's does, below), so at a run his middle sits
+    // where the aim puts it, kept no nearer the edge behind than keepHeroX's HERO_KEEP (his whole body in): ENG-MIDPLAY, the lead 12-20)
+    const mid = heroMid(p);
     // (and over a stage's tip the view leans back: the whole branch end falls behind him as he swings off it, cameraFollow.ts TIP_VIEW)
     // (from the moment he is off the ground at it, on its liana or in the air, its swing back over the tip included, until he is
     // TIP_VIEW.after past it; on the run in, the chase lead shows the liana he jumps for)
     const atTip = span?.tip !== undefined && mid <= span.tip + TIP_VIEW.after && (mid > span.tip || (!p.grounded && mid > span.tip - TIP_VIEW.after));
     this.camera.targetX = atTip ? mid - vw * TIP_VIEW.back
-      : span && mid >= span.x0 && mid <= span.x1 ? mid - chaseBack(vw, span.ahead) : eased.x - vw * FRAME.across + this.camLookX + runX;
+      : span && mid >= span.x0 && mid <= span.x1 ? mid - chaseBack(vw, span.ahead) + p.vx / RUN.follow : eased.x - vw * FRAME.across + this.camLookX + runX;
     this.camera.targetY = eased.y - vh * feetAt;
     // 4-6's mist (w4Play.ts): standing still on a mist spot, the view drifts over to the way up the settling mist is showing him
     // (a mist band's look over one stretch is OVER once its hold and ease back are (MIST_LOOK): from then on it is no look at all, so the
@@ -10564,7 +10568,8 @@ export class GameEngine {
   private heartFall(at?: NonNullable<GeneratedStage['heartFalls']>[number]): boolean {
     const zs = this.currentStage.heartFalls;
     const p = this.player;
-    const cx = p.x + p.width / 2;
+    // (his middle, heroPoint.ts: x + width / 2 read him 22 px ahead, ENG-MIDPLAY)
+    const cx = heroMid(p);
     // (the gap he fell at, or the one he jumped for from the ledge before it: a glide carries him on past the gap's end as he sinks)
     const from = this.softAt?.x ?? -Infinity;
     const z = at ?? (!this.softAt ? undefined : zs?.find((h) => (cx > h.x0 - 160 && cx < h.x1 + 160) || (from > h.x0 - 420 && from <= h.x0 + 20 && cx > h.x0 - 160)));

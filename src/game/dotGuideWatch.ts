@@ -85,12 +85,24 @@ export class MoveWatch {
 /** how close is "at hand" (the same distances the lesson cards wait for: lessons.ts CARD_SAFE) */
 export const DANGER = { foeDx: 190, foeDy: 150, hazard: 240, fallVy: 260 } as const;
 
+/**
+ * Where the danger watch measures an animal or a hazard FROM: half his width right of his middle (px + pw / 2), DELIBERATELY.
+ * His middle is px (heroPoint.ts viewMid); this point is 22 px to the RIGHT of it whichever way he faces, so the watch leans 22 px
+ * ahead of him going right (the way a stage runs) and 22 px behind him going left. It is the read the watch always had, kept on
+ * purpose (the lead's ruling B, 12-21): moved onto his middle (ENG-MIDPLAY) it moved the bots' runs, some from pass to fail, because
+ * the bots keep the page's tip queue and hold tips while inDanger is true (tools/inspect/firsttimer.ts). How far the watch should
+ * reach ahead and behind is a design question of its own (ENG-MIDPLAY-B REPORT). Until it is decided, do NOT "fix" this to viewMid:
+ * midPlay.test.ts pins the reach and heroMidRead.test.ts lists this line by name as the one deliberate exception.
+ */
+export const dangerFrom = (v: Pick<GuideView, 'px' | 'pw'>): number => v.px + v.pw / 2;
+
 /** Pokey is in danger: hurt, falling, an animal at hand or something on its way to him. No new line starts then (except a warning). */
 export function inDanger(v: GuideView): boolean {
   if (v.hurt) return true;
   const held = v.climbing || v.swinging || v.hanging;
   if (!v.grounded && !held && !v.gliding && v.vy > DANGER.fallVy) return true;
-  const cx = v.px + v.pw / 2;
+  // (NOT his middle, on purpose: dangerFrom above, ruling B)
+  const cx = dangerFrom(v);
   for (let i = 0; i < v.enemies.length; i++) {
     const e = v.enemies[i];
     if (e.defeated) continue;
