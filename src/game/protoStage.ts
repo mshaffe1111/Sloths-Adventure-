@@ -125,7 +125,7 @@ export interface StageHint {
    * line, on the story switch on every help setting (engine.ts GuideOpts `who`; dotLines.ts engineGuideLine). Without it a plain line
    * is chatter to Tips, Normal's default, and is dropped there (dotGuideHelp.ts helpAllows; ENG-JETTY's scan). The data says so
    */
-  story?: 'Dot' | 'Pokey';
+  story?: import('./speaker.ts').SayWho;
   /** the wants (ids) the line is about, as its level says (direct/lay.ts Say.about): done, up or waiting, when one is calmed
    *  (GuideLine.about) */
   about?: readonly string[];
