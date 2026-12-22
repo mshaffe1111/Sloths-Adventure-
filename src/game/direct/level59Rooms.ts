@@ -1,17 +1,26 @@
 /**
- * 5-9's rooms 1 to 6, 9, 10 and 11 on their own pieces (DIRECT-59; the plan: reference/qa-reports/DIRECT-59/PLAN.md), READY FOR THE JOIN: this
- * branch does not hold those pieces, so nothing uses this file yet but `build59(s, undefined, PIECES_59)`. When the join is merged these take
- * the plain-step stand-ins' place in level59.ts, `Row` becomes Partial<Beat>, and the stand-ins are deleted.
+ * 5-9's rooms (DIRECT-59; the plan: reference/qa-reports/DIRECT-59/PLAN.md), each a function of its left side and its door's floor; level59.ts stands
+ * them in the stairwell.
  *
  * Every door stands where its piece alone brings him: 218 px up is out of his reach on either setting, 200 px up is across 274 (ENG-W5E's
  * skipflight.ts); the chair's ledges on Easy are the one exception, the lead's ruling.
  */
-import type { Floor, Setting } from './lay.ts';
-import { ground, shelf, slab, type At, type Made, type MakeRoom } from './level59.ts';
+import type { Beat, Floor, Setting } from './lay.ts';
+import { ROOM } from '../w5Rooms.ts';
 
-/** rows whose kinds this branch's Beat does not know yet */
-type Row = Made['beat'];
-const row = (r: Record<string, unknown>): Row => r as Row;
+/** a place in a room: `dx` px from its left side, `up` px over its door's floor */
+export type At = { x: (dx: number) => number; y: (up: number) => number };
+export interface Made { name: string; /** how far its door out is over its door in */ rise: number; /** the box over and under the door's floor */ top: number; low: number; door?: number; sit?: 'wiggle'; /** he leaves by the top: up from its last floor through the thin floor over it (both sides stay shut) */ up?: true; /** he comes in at the right and goes out at the left */ left?: true; /** its way-out ledge goes this far on into the next room, as that room's near floor */ over?: number; /** the places he passes between its door in and its door out: [dx, up] */ way?: ReadonlyArray<readonly [number, number]>; beat: Partial<Beat> }
+/** `near`: it lays its own near floor (false: the room before has laid it) */
+export type MakeRoom = (a: At, s: Setting, near: boolean) => Made;
+
+export const ground = (a: At, x0: number, x1: number, up: number): Floor => ({ x0: a.x(x0), x1: a.x(x1), y: a.y(up), style: 'moss_stone' });
+/** a floor of a room with other rooms under it: this deep, never down to the world's bed */
+export const slab = (a: At, x0: number, x1: number, up: number, thin = 150): Floor => ({ ...ground(a, x0, x1, up), thin });
+export const shelf = (a: At, x0: number, x1: number, up: number): Floor => ({ ...ground(a, x0, x1, up), thin: 24 });
+
+/** `only`: just these rooms (a room played on its own while the level is being built) */
+
 const easy = (s: Setting) => s === 'easy';
 
 /** three leaves of one tune, each a hop up from the last: their middles, 50 px apart in height, the third 50 under the bark after it */
@@ -29,61 +38,80 @@ const chairLedge = (a: At, up: number): Floor[] => [ground(a, 0, CHAIR.face, 0),
 const seating: MakeRoom = (a, s) => {
   const up = easy(s) ? 170 : 220;
   return {
-    name: '1 seating', rise: up, top: up + 105, low: 40, over: CHAIR.over,
-    beat: row({ floors: chairLedge(a, up), chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(149)], id: 'seating', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }] }),
+    name: '1 seating', rise: up, way: [[348, 0], [285, 84]], top: up + 105, low: 40, over: CHAIR.over,
+    beat: { floors: chairLedge(a, up), chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(149)], id: 'seating', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }] },
   };
 };
 /** 2 CAKES: the cookie goes nowhere; stood on, it lets him down onto the jelly, and that throws him up the cliff */
 const cakes: MakeRoom = (a, _s, near) => ({
-  name: '2 cakes', rise: 240, top: 345, low: 115, over: 0,
-  beat: row({
+  name: '2 cakes', rise: 240, way: [[170, 0], [190, -90], [270, 290]], top: 345, low: 115, over: 0,
+  beat: {
     floors: [...(near ? [ground(a, -70, 100, 0)] : []), { ...ground(a, 98, 302, -186) }, ground(a, 300, 440, 240)],
     cookieDrops: [{ x0: a.x(100), x1: a.x(300), y: a.y(0), cliff: a.y(240) }],
-  }),
+  },
 });
 /** 3 A TUNE */
 const tune: MakeRoom = (a) => ({
-  name: '3 a tune', rise: 200, top: 305, low: 60, door: 20,
-  beat: row({ floors: [ground(a, 0, 90, 0), ground(a, 364, 440, 200)], pads: [{ id: 'tune', at: leaves(a, LEAF.right) }] }),
+  name: '3 a tune', rise: 200, way: [[138, 50], [226, 100], [314, 150]], top: 305, low: 60, door: 20,
+  beat: { floors: [ground(a, 0, 90, 0), ground(a, 364, 440, 200)], pads: [{ id: 'tune', at: leaves(a, LEAF.right) }] },
 });
 /** 4 AND ITS ANSWER: over the way he came, going left; thin floors, room 3's door is under them */
 const answer: MakeRoom = (a) => ({
-  name: '4 and its answer', rise: 200, top: 305, low: 10, door: 420, left: true,
-  beat: row({ floors: [shelf(a, 350, 440, 0), slab(a, 0, 76, 200)], pads: [{ id: 'answer', echo: 'tune', at: LEAF.left.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }] }),
+  name: '4 and its answer', rise: 200, way: [[302, 50], [214, 100], [126, 150]], top: 305, low: 10, door: 420, left: true,
+  beat: { floors: [shelf(a, 350, 440, 0), slab(a, 0, 76, 200)], pads: [{ id: 'answer', echo: 'tune', at: LEAF.left.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }] },
 });
 /** 5 UNDER THE CLOTH: a cupboard stands on it, to 316 px up: there is no over */
 const cloth: MakeRoom = (a) => ({
-  name: '5 under the cloth', rise: 0, top: 325, low: 10, door: 410, left: true,
-  beat: row({ floors: [shelf(a, 0, 440, 0), { ...ground(a, 120, 320, 316), thin: 200 }], cloths: [{ x0: a.x(120), x1: a.x(320), floor: a.y(0), low: true, id: 'under' }] }),
+  name: '5 under the cloth', rise: 0, way: [[340, 0], [100, 0]], top: 325, low: 10, door: 410, left: true,
+  beat: { floors: [shelf(a, 0, 440, 0), { ...ground(a, 120, 320, 316), thin: 200 }], cloths: [{ x0: a.x(120), x1: a.x(320), floor: a.y(0), low: true, id: 'under' }] },
 });
 /** 6 THIRSTY: the butler pours where he was; petals either side of the flower, so each pour is his own run past it. The bloom throws him up to the
  *  ledge, and he goes on up through the floor above */
 const thirsty: MakeRoom = (a) => ({
-  name: '6 thirsty', rise: 230, top: 334, low: 10, up: true,
-  beat: row({
+  name: '6 thirsty', rise: 230, way: [[270, 0], [270, 64], [320, 290]], top: 334, low: 10, up: true,
+  beat: {
     floors: [shelf(a, 0, 360, 0), slab(a, 360, 440, 230, 254)],
     butlers2: [{ kind: 'pour', x0: a.x(170), x1: a.x(310), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'late' }],
     thirsty: [{ x: a.x(270), floor: a.y(0), id: 'thirsty' }],
     petals: [195, 335].map((x) => ({ x: a.x(x), floor: a.y(0), n: 1 })),
-  }),
+  },
 });
 /** where the chair of 9 and of 10 stands: the same place in both, or the joke is told. At 180 the ground just past it, where he comes down and looks up at
  *  10's door, is where its seat comes from behind (its own rules: seated on 7 of the 19 places past it; at 220 it was 1 of 12) */
 export const SAME_CHAIR = 180;
+/**
+ * THE VIEW: three petals up to a door VIEW.door over the floor, more than his jump, his second jump and the lip's hoist together, and no bark
+ * between to rest on or cheat from: with the light away nothing in the room gets him up there. `phase`: each petal's flower, by its breath
+ */
+const VIEW = { door: 226, floor: 102, up: [56, 112, 168], x: [148, 238, 328], w: 76 } as const;
+const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number] }>) => (a: At, _s?: Setting, near = true): Made => ({
+  name, rise: VIEW.door, way: VIEW.x.map((x, i) => [x, VIEW.up[i]] as const), top: VIEW.door + 105, low: 60,
+  beat: {
+    floors: [...(near ? [slab(a, 0, VIEW.floor, 0)] : []), slab(a, 372, ROOM.w, VIEW.door)],
+    moons: flowers.map((f) => ({
+      x: a.x(f.x), floor: a.y(f.up), ...(f.phase ? { phase: f.phase } : {}), pool: { x0: a.x(f.pool[0]), x1: a.x(f.pool[1]) },
+      steps: f.petals.map((k) => ({ x: a.x(VIEW.x[k]), y: a.y(VIEW.up[k]), w: VIEW.w, only: 'light' as const })),
+    })),
+  },
+});
+/** 7 one flower: up all three on one breath */
+const oneFlower = view('7 the view, one flower', [{ x: 76, up: 0, petals: [0, 1, 2], pool: [90, ROOM.w] }]);
+/** 8 two flowers, the second later than the first: he sets off as the first is already closing on him */
+const twoFlowers = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0, 1], pool: [90, 290] }, { x: 428, up: VIEW.door, phase: 0.5, petals: [2], pool: [280, ROOM.w] }]);
 /** 9 THE EMPTY ROOM: a chair. It never moves */
 const empty: MakeRoom = (a) => ({
-  name: '9 the empty room', rise: 0, top: 341, low: 40, sit: 'wiggle',
-  beat: row({ floors: [ground(a, 0, 440, 0)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', still: true, id: 'empty' }], tagPots: [{ x: a.x(80), floor: a.y(0), tag: 'Mr. Pokey' }] }),
+  name: '9 the empty room', rise: 0, way: [[120, 0], [180, 100], [260, 0]], top: 341, low: 40, sit: 'wiggle',
+  beat: { floors: [ground(a, 0, 440, 0)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', still: true, id: 'empty' }], tagPots: [{ x: a.x(80), floor: a.y(0), tag: 'Mr. Pokey' }] },
 });
 /** 10 THE SAME ROOM: what 9 taught him (hop over it, it is just a chair) seats him here. The highest ledge the piece was flown at */
 const same: MakeRoom = (a, s) => {
   const up = easy(s) ? 170 : 236;
   return {
-    name: '10 the same room', rise: up, top: up + 105, low: 40, over: CHAIR.over,
-    beat: row({
+    name: '10 the same room', rise: up, way: [[120, 0], [180, 100], [348, 0], [285, 84]], top: up + 105, low: 40, over: CHAIR.over,
+    beat: {
       floors: chairLedge(a, up), tagPots: [{ x: a.x(80), floor: a.y(0), tag: 'Mr. Pokey' }],
       chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', bow: false, id: 'same', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }],
-    }),
+    },
   };
 };
 /**
@@ -94,15 +122,16 @@ const same: MakeRoom = (a, s) => {
 const last: MakeRoom = (a, s) => {
   const door = easy(s) ? 256 : 357;
   return {
-    name: '11 the last room', rise: door, top: door + 97, low: 4, door: 22,
-    beat: row({
+    name: '11 the last room', rise: door, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [240, door + 40]], top: door + 97, low: 4, door: 22,
+    beat: {
       floors: [ground(a, 0, 95, 0), ground(a, 95, 360, -60), shelf(a, 364, 446, 36), shelf(a, 10, 90, 232), shelf(a, 364, 446, door)],
       cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
       pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
-    }),
+    },
   };
 };
-export const PIECES_59: Record<string, MakeRoom> = { seating, cakes, tune, answer, cloth, thirsty, empty, same, last };
+/** every room by its id */
+export const ROOMS_59: Record<string, MakeRoom> = { seating, cakes, tune, answer, cloth, thirsty, view1: oneFlower, view2: twoFlowers, empty, same, last };
 
 /**
  * THE GOLDEN POST'S TEETH (ENG-W5F 93992048d, for the join after J3; the lead's ruling): he picks the orchid, and the last three rooms have one door

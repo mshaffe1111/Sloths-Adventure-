@@ -17,6 +17,19 @@ const only = process.argv[4]?.split(',');
 // (laid on the rooms toy's id and config until the level has its own row)
 const id = ROOMS_TOY;
 DIRECT_LEVELS[id] = { id, layouts: [{ normal: build59('normal', only).layout, easy: build59('easy', only).layout }] };
+/** the level's own way (level59.ts `way`), a point every 24 px, as towerRoute.ts samples a tower's: the tracer cannot follow a way a chair or a flower makes */
+const routeOf = (s: Setting) => {
+  const c = build59(s, only).way;
+  return [...c.slice(1).flatMap((b, i) => {
+    const a = c[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24));
+    return Array.from({ length: n }, (_, j) => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n, ...(b.rope ? { rope: true as const } : {}) }));
+  }), { x: c[c.length - 1].x, y: c[c.length - 1].y }];
+};
+// (he starts and ends ON a floor of the level, on both settings: 12-22, Easy's start was 100 px under the ground, and no maker's check says so)
+for (const s of ['normal', 'easy'] as const) {
+  const L = build59(s, only).layout, on = (q: { x: number; floor: number }) => L.beats.some((b) => (b.floors ?? []).some((f) => q.x >= f.x0 && q.x <= f.x1 && Math.abs(f.y - q.floor) < 1));
+  for (const [what, q] of [['start', L.spawn], ['shrine', L.exit]] as const) if (!on(q)) throw new Error(`${s}: his ${what} (${q.x}, ${q.floor}) stands on no floor`);
+}
 let runs = 0, bad = 0;
 withFixtureConfig(threadFixtureLevel(id), () => {
   for (const bot of bots) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) for (let seed = a; seed <= (b ?? a); seed++) {
@@ -25,7 +38,7 @@ withFixtureConfig(threadFixtureLevel(id), () => {
     const secs = names.map(() => 0);
     let why: string[] = [], n = 0, tries: number[] = [];
     // (ONE run gives every number of its line; judged as castBots.ts castRun judges it)
-    const c = firstTimer(id, seed, CAST_BOTS[bot][s]!, { cap: 900, dotSetting: true, onFrame: (sim: RealPlay) => {
+    const c = firstTimer(id, seed, CAST_BOTS[bot][s]!, { route: routeOf(s), cap: 900, dotSetting: true, onFrame: (sim: RealPlay) => {
       const r = (sim.e as unknown as { w5: W5Play | null }).w5?.rooms;
       if (!r) return;
       if (r.at >= 0) secs[r.at] += 1 / 30;
@@ -37,7 +50,7 @@ withFixtureConfig(threadFixtureLevel(id), () => {
     const ok = c.end === 'shrine' && (!c.goal || c.goal.got >= c.goal.need) && c.rescues === 0 && lives === 0 && tries.length === names.length && tries.every((n) => n > 0);
     runs++;
     if (!ok) bad++;
-    console.log(JSON.stringify({ bot, s, seed, ok, end: c.end, time: +c.time.toFixed(1), rescues: c.rescues, lives, tries, secs: secs.map((q) => +q.toFixed(1)), why }));
+    console.log(JSON.stringify({ bot, s, seed, ok, end: c.end, time: +c.time.toFixed(1), rescues: c.rescues, ...(c.rescues ? { at: c.rescueXs, what: c.rescueWhat } : {}), lives, tries, secs: secs.map((q) => +q.toFixed(1)), why }));
   }
 });
 console.log(`COUNTS runs ${runs} bad ${bad}`);
