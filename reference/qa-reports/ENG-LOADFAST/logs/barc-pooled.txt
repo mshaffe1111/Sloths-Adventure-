@@ -1,0 +1,17 @@
+# bar (c) pooled: every interleaved fresh-process load of each version in barc-1-1-first.txt, barc-1-1-first-b.txt, barc-full-5reps.txt, barc-1-1-9-3-11reps.txt, barc-full-5reps-b.txt, barc-rotated-7reps.txt
+| stage | reps each | base median | head median | new median | head/base | new/base |
+| 1-1 easy | 40 | 195.5 | 247.5 | 229.5 | 1.27 | 1.17 |
+| 1-1 normal | 40 | 172.5 | 215.5 | 206.5 | 1.25 | 1.20 |
+| 3-1 easy | 17 | 1153 | 1292 | 1366 | 1.12 | 1.18 |
+| 3-1 normal | 17 | 1075 | 1029 | 982 | 0.96 | 0.91 |
+| 9-3 easy | 28 | 180.0 | 200.5 | 194.5 | 1.11 | 1.08 |
+| 9-3 normal | 28 | 150.0 | 170.0 | 178.0 | 1.13 | 1.19 |
+| 4-5 easy | 17 | 9 | 8 | 8 | 0.89 | 0.89 |
+| 4-5 normal | 17 | 7 | 7 | 8 | 1.00 | 1.14 |
+| 4-9 easy | 17 | 8 | 9 | 8 | 1.12 | 1.00 |
+| 4-9 normal | 17 | 8 | 8 | 9 | 1.00 | 1.12 |
+| 1-6 easy | 17 | 1450 | 1461 | 1518 | 1.01 | 1.05 |
+| 1-6 normal | 17 | 2429 | 2261 | 2558 | 0.93 | 1.05 |
+| 2-1 easy | 17 | 2004 | 1902 | 1891 | 0.95 | 0.94 |
+| 2-1 normal | 17 | 1296 | 1331 | 1328 | 1.03 | 1.02 |
+EXIT 0

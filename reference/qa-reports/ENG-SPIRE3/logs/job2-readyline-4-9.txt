@@ -1,0 +1,17 @@
+base 412x915
+READY 4-9 412x915 rep 1: live at 4823 ms from navigation; ready 4-9: 5 keys, 65 sheets drawn once, backdrop fits 38.8 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2210 ms
+READY 4-9 412x915 rep 2: live at 4773 ms from navigation; ready 4-9: 5 keys, 65 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2030 ms
+READY 4-9 412x915 rep 3: live at 5167 ms from navigation; ready 4-9: 5 keys, 65 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2037 ms
+head 412x915
+READY 4-9 412x915 rep 1: live at 5776 ms from navigation; ready 4-9: 5 keys, 65 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2191 ms
+READY 4-9 412x915 rep 2: live at 5907 ms from navigation; ready 4-9: 5 keys, 6 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 910 ms
+READY 4-9 412x915 rep 3: live at 5867 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1969 ms
+base 915x412
+READY 4-9 915x412 rep 1: live at 5330 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1854 ms
+READY 4-9 915x412 rep 2: live at 6266 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1882 ms
+READY 4-9 915x412 rep 3: live at 6110 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2029 ms
+head 915x412
+READY 4-9 915x412 rep 1: live at 5653 ms from navigation; ready 4-9: 5 keys, 65 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2453 ms
+READY 4-9 915x412 rep 2: live at 5655 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1703 ms
+READY 4-9 915x412 rep 3: live at 5452 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1663 ms
+EXIT 0

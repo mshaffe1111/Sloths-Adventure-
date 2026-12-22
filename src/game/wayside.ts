@@ -158,18 +158,21 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // silk, a table set for two, and a letter in a pouch
-  // 2 Don't Sit · 3 Closing Orchids · 4 Silk Bridges · 5 Caught in Silk · 6 Meeca's Messages · 7 Don't Touch the Silk · 8 Up the Bloom Trees · 9 The Queen's Garden
+  // 2 Don't Sit · 3 Not One Crumb · 4 Silk Bridges · 5 Caught in Silk · 6 Meeca's Messages · 7 Don't Touch the Silk · 8 Up the Bloom Trees · 9 The Queen's Garden
   5: {
     stages: {
-      2: pokey('start', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
-      3: petal('start', 'The orchids fold shut as he passes, one after another, like doors closing down a hall.'),
-      4: dot('half', 'It\'s a bridge. It\'s a lovely bridge. I\'m not admiring it. You\'re not admiring it.'),
-      5: petal('near', 'Tally marks scratched into the silk, row after row. He doesn\'t count them. He cuts the threads.'),
+      // (halfway, the table long behind him: at the start 5-2's own lines came in over it and it was said twice; the lead, 12-22)
+      2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
+      3: petal('near', 'Somebody baked all night for this. Nobody came.'),
+      // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
+      // (5-5 is the golden orchid posts now, direct/level55.ts: no silk, no tally marks; the old stage's line went with it)
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
       //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
       6: pokey('half', 'I started carving her a reply on a branch. I\'m up to "M." It\'s a good M.'),
-      7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
-      8: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
+      // (7: her pouch, the plant for the scene that explains it. It was 5-8's; 5-8 carries no aside now and 5-7's old one was about humming
+      //  threads the new stage hasn't got, so it moved here word for word: the lead's ruling, 12-22)
+      7: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
+      // (5-8 "Where She Stopped", direct/level58.ts, carries no aside: its second half is the walk nobody speaks in; the lead's words, 12-22)
     },
     hurt: [
       hDot('Careful! The webs are sticky and the cake is stickier. Don\'t ask how I know.'),

@@ -1,0 +1,35 @@
+draw check: 5-4 at q0, upright and sideways, 4 spots each
+[land 17:12:48] 5-4 land 47s 4 spots, 32 counted frames, 146 sites 
+[port 17:12:50] 5-4 port 49s 4 spots, 32 counted frames, 136 sites 
+
+✓ 5-4 port
+    gradients 0.13 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.53 (limit 7.5)
+    drawImageCalls 68.00 (limit 400)
+    fillStrokeCalls 378.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 215) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 5-4 land
+    gradients 0.13 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.58 (limit 7.5)
+    drawImageCalls 105.00 (limit 400)
+    fillStrokeCalls 608.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 7.00 (limit 32)
+  note shrunkOver2_5x 7.00 at spot 1 (x 4443) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/protoArt.ts:984 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/w5Art.ts:62 (drawW5) 0.50/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.44/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (71 s; raw results in /tmp/drawcheck-KeP3ay)
+exit 0

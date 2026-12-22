@@ -539,6 +539,12 @@ export function carvingTrunk(c: Carving): { piece: ArtPiece; w: number; h: numbe
   return { piece, w: w5Width(piece, h), h, flip: takeAt(c.x, 2) === 1 };
 }
 
+/** a carving's trunk made in its light before play, and drawn once (its upload too): stageReady.ts */
+export function warmCarving(ctx: CanvasRenderingContext2D, c: Carving, bark: string | null): void {
+  const tr = bark ? carvingTrunk(c) : null;
+  if (tr) drawW5(ctx, tr.piece, 0, 0, 2, { tint: bark });
+}
+
 /** how far each scratched character reaches along the line, as a share of the letter height */
 const carvedAdv = (ch: string) => (ch === ' ' ? 0.5 : ch === '.' || ch === ',' ? 0.42 : ch === "'" ? 0.34 : ch === '!' ? 0.46 : 0.82);
 /** a line of scratched letters' width at letter height `size` */
@@ -559,11 +565,12 @@ export function carvingBox(c: Carving, m = 14): { x0: number; y0: number; x1: nu
  * scratch alphabet (w5Art.ts drawScratch), each letter cut on its own: a dark groove, the pale wood inside it, every letter a little
  * off its line, tilted, bigger or smaller, the lines running downhill, and here and there a stroke gone over twice where the pin
  * slipped. The same words always shake the same way (shakyLetters is seeded), so nothing shimmers. Crisp at any size, no font.
+ * `bark`: the light its trunk stands in (w5LightLook.ts barkAt); the words stay as they are, to be read.
  */
-export function drawCarving(ctx: CanvasRenderingContext2D, c: Carving, seed: number) {
+export function drawCarving(ctx: CanvasRenderingContext2D, c: Carving, seed: number, bark: string | null = null) {
   const size = c.size ?? 34;
   const tr = carvingTrunk(c);
-  if (c.trunk && !(tr && w5ArtReady() && drawW5(ctx, tr.piece, c.x, c.trunk.ground, tr.w, { flip: tr.flip }))) {
+  if (c.trunk && !(tr && w5ArtReady() && drawW5(ctx, tr.piece, c.x, c.trunk.ground, tr.w, { flip: tr.flip, tint: bark }))) {
     const { ground, w, h } = c.trunk;
     ctx.save();
     ctx.beginPath();

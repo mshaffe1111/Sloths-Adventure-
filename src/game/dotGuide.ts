@@ -36,7 +36,7 @@ export type TopicId =
   | 'cocoon' | 'orchid' | 'seamstress'
   // (a puzzle room's active part: GuideView.kit)
   | 'puzzle';
-export type GuideWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker';
+export type GuideWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker' | 'Butler';
 
 export interface GuideLine {
   /** the same key is never queued twice */
@@ -69,11 +69,9 @@ export interface GuideLine {
    * (QA, 5-2, 2026-10-26: the cake, thread and tray tips were dropped unseen because she had already jumped and punched.)
    */
   thing?: boolean;
-  /**
-   * one line of a scene played in a stage (5-5's pouch scene, w5Lines.ts W5_POUCH): a story line, but the next one follows after a
-   * breath, not a story aside's long wait, so the people in it talk to each other
-   */
-  scene?: boolean;
+  /** ENG-CARDLIFE job 4 (the lead 12-19 7:43 PM): the gust lane (zone index) this line is about: the lane's zone line, or a kit tip naming a
+   *  thing of that lane (the chimes'). ONE card per gust: when the tip goes up, that lane's zone line still WAITING is not said (begin) */
+  gustLane?: number;
   /** the wants this line is about (their ids: a want's own point line, the lines its level lays in its beat): when one is calmed the
    *  line is done, up or waiting (GuideQueue.closeAbout; engine.ts GuideOpts `about`, `closes`) */
   about?: readonly string[];
@@ -111,7 +109,7 @@ export interface GuideLine {
    * moment, said once. It is SEEN: it waits as the stage's own teach line does, it goes before the asides and plain information
    * waiting with it, a card up that has had its whole reading time gives way to it (on the phone an unread card stays 3x that:
    * 3-3's reveal waited 9 s behind one and was dropped unseen, ENG-33H), and it follows the line before it after a breath, whatever
-   * the gaps between lines: two laid one after the other are said one after the other, as a scene's are
+   * the gaps between lines: two laid one after the other are said one after the other
    */
   laid?: true;
   /** the stage's own warning before what costs a life (StageHint.warn, a `says` warn entry; dotLines.ts engineGuideLine): a must, and the
@@ -169,9 +167,6 @@ export const GUIDE = {
   historyN: 3,
   /** a story aside has had a fair look (and counts as heard) after this long, and may give way to teaching (ms) */
   storyYieldMs: 2000,
-  /** a line of a scene (GuideLine.scene) has been heard once it has been up this share of its reading time: only then may it give
-   *  way (to teaching that is waiting) or be cut without being said again */
-  sceneHeard: 0.7,
   /** a line sent back by an interruption may wait this long to be said again */
   backMs: 30000,
   /** (the phone, R-165.175) a card cut short mid-read waits this long to be read in full: the cards ahead of it stay till tapped */
@@ -317,6 +312,9 @@ export interface TickEnv {
   danger: boolean;
   /** (job 10) the want a line is about (GuideLine.about) has been out of the camera's view a moment: the line is over */
   away?(l: GuideLine): boolean;
+  /** (ENG-W5T) the line is said by somebody who stands in the stage (the Butler), and none of them is on the screen now: a waiting one is
+   *  dropped unsaid (speaker.ts). A card already up keeps its reading time */
+  voiceless?(l: GuideLine): boolean;
   /** how many times a move has been done in this run of the stage */
   moveCount(m: MoveId): number;
   /** he is swinging on a liana: a tip about a gap in the ground waits (heldBack) */
@@ -373,8 +371,8 @@ export const repeatHoldPx = (speed: number): number => (Math.abs(speed) * (GUIDE
 /** (ENG-47FIX item 3) how far ahead (world px, at `speed` px/s) the level's own line holds a wayside card from starting: Dot's flight and
  *  the card's minimum, so the card is seen whole before that line comes in over it */
 export const wholeHoldPx = (speed: number): number => (Math.abs(speed) * (GUIDE.flyMs + GUIDE.minShowMs)) / 1000;
-/** a WAYSIDE card: a story aside the stage's data says at its spot (a `story:` line), not the level's own laid line, not a scene */
-export const waysideCard = (l: GuideLine): boolean => l.source === 'story' && l.key.startsWith('story:') && !l.laid && !l.scene && !isUrgent(l);
+/** a WAYSIDE card: a story aside the stage's data says at its spot (a `story:` line), not the level's own laid line */
+export const waysideCard = (l: GuideLine): boolean => l.source === 'story' && l.key.startsWith('story:') && !l.laid && !isUrgent(l);
 /** (ENG-QUEUE2) how much longer than its wait a first-time line about a thing still ahead of him may wait (tick): its place is known
  *  (GuideLine.pastX) and it goes the moment the thing is behind him; this bounds it where the stage does not travel sideways */
 export const THING_AHEAD_MS = 60000;
@@ -383,7 +381,7 @@ export const THING_AHEAD_MS = 60000;
  *  stepped aside and comes back once (those are outside the window, and keep the gaps they always had) */
 const inWindow = (w: Waiting): boolean => w.t0 !== undefined && !w.back && lateWindowed(w.line);
 export const lateWindowed = (l: GuideLine): boolean =>
-  !isUrgent(l) && l.kind !== 'teach' && l.kind !== 'goal' && !l.step && !l.scene && !l.stageWarn && (!!l.laid || (l.source === 'story' && l.key.startsWith('story:')));
+  !isUrgent(l) && l.kind !== 'teach' && l.kind !== 'goal' && !l.step && !l.stageWarn && (!!l.laid || (l.source === 'story' && l.key.startsWith('story:')));
 
 /** inside a puzzle room: the lines that may still be said there (the rest wait, or are old news when he leaves). The level's OWN line
  *  (ownLine: laid, its teach and warn) is said too: the level put it there on purpose (ENG-HUSH, 3-8 is one bead room from x 300 to its
@@ -486,10 +484,10 @@ export class GuideQueue {
 
   /**
    * how long the card up stays if it is not tapped: its reading time (its hint's words too) times fadeK, or what its sender asked. A
-   * warning is about this moment and a scene's line is paced by its scene (the next follows it): those keep their reading time.
+   * warning is about this moment: it keeps its reading time.
    */
   holdFor(s: Showing): number {
-    const k = s.line.kind === 'danger' || s.line.scene ? 1 : this.fadeK;
+    const k = s.line.kind === 'danger' ? 1 : this.fadeK;
     return Math.max(readMs(s.hint ? `${s.line.text} ${s.hint}` : s.line.text) * k, s.line.ms ?? 0);
   }
   /**
@@ -685,10 +683,9 @@ export class GuideQueue {
   }
   /** story cards cut short that have come back once (ENG-MUST (3): a second cut does not bring one back again) */
   private storyCut = new Set<string>();
-  /** (ENG-MUST (3)) a story card cut after `up` ms comes back to be read in full: cut before its whole reading time (a scene's line, before
-   *  its heard share, GUIDE.sceneHeard), and the first time it is cut short. Marks it come back */
+  /** (ENG-MUST (3)) a story card cut after `up` ms comes back to be read in full: cut before its whole reading time, and the first time it is cut short. Marks it come back */
   private storyBack(l: GuideLine, up: number): boolean {
-    if (l.kind !== 'story' || this.storyCut.has(l.key) || up >= readMs(l.text) * (l.scene ? GUIDE.sceneHeard : 1)) return false;
+    if (l.kind !== 'story' || this.storyCut.has(l.key) || up >= readMs(l.text)) return false;
     this.storyCut.add(l.key);
     return true;
   }
@@ -735,14 +732,13 @@ export class GuideQueue {
     const forward = lessonCut && this.hazardCuts(line, now);
     if (cur && ((isUrgent(line) && !isUrgent(cur.line) && PRIORITY[line.kind] > PRIORITY[cur.line.kind]) || lessonCut || this.mustOver(line, now))) {
       this.events.push({ type: 'end', show: cur, why: 'cut' });
-      // (it goes back in front of everything of its own priority, to be said again in full; a scene's line that was mostly read
-      // counts as heard, and the scene goes on)
+      // (it goes back in front of everything of its own priority, to be said again in full)
       // (calm: a plain line that a first-time lesson cut after it had been up its minimum time counts as heard, and is not said again)
       // (calm: and any line cut once it has been up its minimum time has been seen: it is not said twice, DOT-6. "The Sky Sovereign is
       // hunting" came again 11 s after a warning cut it)
       const up = now - cur.startedAt;
       const floor = this.readFloor(cur);
-      const heard = (cur.line.scene && up >= readMs(cur.line.text) * GUIDE.sceneHeard) || (lessonCut && up >= floor) || (this.calm && up >= floor && !cur.line.move);
+      const heard = (lessonCut && up >= floor) || (this.calm && up >= floor && !cur.line.move);
       // (on the phone it waits longer: the cards ahead of it stay till tapped, up to 3x their reading time, and it is being finished)
       // (ENG-47FIX: a WAYSIDE card with no place of its own, on screen and cut by anything but a first-time hazard lesson (ENG-QUEUE
       //  ruling 1 keeps that comeback), comes back only near where that showing landed (Waiting.nearX): 4-7's way.4-7, up 4.2 s, cut by
@@ -846,6 +842,12 @@ export class GuideQueue {
   }
 
   private begin(line: GuideLine, now: number, base: number): void {
+    // (ENG-CARDLIFE job 4: ONE card per gust. A tip about a thing of a gust lane (the chimes) going up says what that lane's zone line would:
+    //  a gust is coming. Its zone line still waiting is not said after it (4-6 on the page: the gust line sent first waited behind the chime
+    //  tip and came up after it). The zone line up first keeps the tip after it: they teach two things, the beat and then the chimes)
+    // (the lead's ruling (B), 12-19 7:55 PM: only a gust line that is not a first-time teach: DotSay.say strips the mech of a line whose thing
+    //  is already taught, so one that still carries it teaches how to read the beat, and is said: queueThree.test 1)
+    if (line.gustLane !== undefined && line.named) this.waiting = this.waiting.filter((w) => !(w.line.gustLane === line.gustLane && !w.line.named && !w.line.mech));
     const rep = this.saidAt.has(line.key) || (this.heard.get(norm(line.text))?.n ?? 0) > 0;
     this.cur = { line, startedAt: now, base, n: ++this.n, ...(rep ? { rep } : {}) };
     // (the tap's lesson: on Dot's first card that waits to be read; a move tip closes when its move is done, and Pokey's own thought
@@ -911,6 +913,7 @@ export class GuideQueue {
       if (this.calm && w.line.kind === 'danger' && SAME_TIP.get(w.line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs)) return false;
       // (job 10: a line about a want that has left the view is over, waiting too)
       if (w.line.about?.length && env.away?.(w.line)) return false;
+      if (env.voiceless?.(w.line)) return false;
       // (ENG-DQ: a general tip about a thing behind him is old news, waiting or cut short: dropped, with its next steps)
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
@@ -1038,14 +1041,12 @@ export class GuideQueue {
       //  start; it has been read, and does not come back. It stays its untapped 3x (R-165.175, the slow reader) only while nothing waits:
       //  4-3's note, 27.5 s to read, held the panel and Dot's molting line 82.5 s. A must-know card still stays: storySeen.test)
       else if (this.fadeK > 1 && !isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.handOff(now, env)) why = 'read';
-      else if (l.kind === 'story' && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
+      else if (l.kind === 'story' && age >= (l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
-        // (a line of a scene may give way again: the scene's lines come one after another over a long stretch, and a tip about a thing
-        // coming up waited a whole line of it out behind one that had given way once already. 5-5's soft chairs, v198)
         // (ENG-DQ: a story line the level lays keeps the screen its whole reading time first, and then it has been read: it does not
         //  come back)
         const b = this.best(now, env);
-        if (b && PRIORITY[b.line.kind] > PRIORITY.struggle && (!this.yielded.has(l.key) || l.scene)) why = l.laid ? 'read' : 'yield';
+        if (b && PRIORITY[b.line.kind] > PRIORITY.struggle && !this.yielded.has(l.key)) why = l.laid ? 'read' : 'yield';
       } else if (l.kind === 'info' && age >= GUIDE.thingYieldMs && !this.yielded.has(l.key)) {
         // a plain information line ("A flag! Fall, and you start again here.", the fern's hint) gives way to a tip about a thing that is
         // coming up now, after a fair look, and comes back once, in full: it held the screen while he walked past the first two cocoons
@@ -1068,9 +1069,7 @@ export class GuideQueue {
         this.waiting.push({ line: l, until: now + GUIDE.backMs, seq: ++this.seq, base: cur.base });
       }
       // a move tip that stepped aside comes back after the more important line, if it is still wanted then
-      // (a line of a scene that gives way has been mostly read: it counts as heard and is not said again. "Somebody I'm scared of."
-      // came twice in 5-5's pouch scene, QA v198, once in its turn and again after a tip it had stepped aside for)
-      if (why === 'yield' && (l.kind !== 'story' || (!l.scene && !this.yielded.has(l.key)))) {
+      if (why === 'yield' && (l.kind !== 'story' || !this.yielded.has(l.key))) {
         this.yielded.add(l.key);
         // (ruling 2: a windowed line that steps aside keeps its moment: it comes back only inside its window. 5-2's opening aside stepped
         //  aside at 9.7 s and came back at 66 s, over the soft chairs' line)
@@ -1089,7 +1088,7 @@ export class GuideQueue {
     if (!b) return null;
     // (an `anyway` line skips the breath too: her clock stands still while he blinks, so at a set-back every 2 s the breath never passed)
     // (ruling 2: an aside under the window takes the breath, not the story gap: 8 s of gap would spend its whole window)
-    const gap = b.line.kind === 'story' && !b.line.scene && !b.line.laid && !inWindow(b) ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
+    const gap = b.line.kind === 'story' && !b.line.laid && !inWindow(b) ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
     if (now - this.endedAt < gap) return null;
     if (!this.mayStart(b, now, env)) return null;
     this.waiting.splice(this.waiting.indexOf(b), 1);

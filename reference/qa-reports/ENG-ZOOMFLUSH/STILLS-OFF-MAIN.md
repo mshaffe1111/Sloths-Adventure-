@@ -1,0 +1,23 @@
+# Left off main (report pictures and files over 1 MiB)
+
+## REL-50 (0.10.18), M1a: 4-9's line t-eng-spirefoot, from tip 77bac77b2
+Each file below stays on that line's history (git show 77bac77b2:reference/qa-reports/ENG-ZOOMFLUSH/<path>); it is not on main.
+- stills/crop-yawn-915x412.png (183677 B)
+- stills/look-412x915-10.4-base.png (1960451 B)
+- stills/look-412x915-10.4-head.png (2037316 B)
+- stills/look-412x915-5.0-base.png (1983666 B)
+- stills/look-412x915-5.0-head.png (1974234 B)
+- stills/look-915x412-10.4-base.png (2158289 B)
+- stills/look-915x412-10.4-head.png (2157609 B)
+- stills/look-915x412-5.0-base.png (2165385 B)
+- stills/look-915x412-5.0-head.png (2166734 B)
+- stills/pair-look-412x915-10.4.png (2985221 B)
+- stills/pair-look-412x915-5.0.png (1946071 B)
+- stills/pair-look-915x412-10.4.png (2369661 B)
+- stills/pair-look-915x412-5.0.png (2398447 B)
+- stills/pair-yawn-412x915.png (2915376 B)
+- stills/pair-yawn-915x412.png (2711666 B)
+- stills/yawn-412x915-base.png (1963569 B)
+- stills/yawn-412x915-head.png (1983041 B)
+- stills/yawn-915x412-base.png (2094268 B)
+- stills/yawn-915x412-head.png (2083824 B)

@@ -14,7 +14,7 @@ import type { DirectLayout, Setting } from '../../src/game/direct/lay.ts';
 const { castRun, CAST_BOTS } = await import('../inspect/castBots.ts');
 const { firstTimer } = await import('../inspect/firsttimer.ts');
 
-const LAYOUTS: Record<string, (s: Setting) => DirectLayout> = { [H.CHAIR_TOY]: H.chairToyLayout, [H.CHAIRS_TOY]: H.chairsToyLayout, [H.DINING_TOY]: H.diningToyLayout, [H.CUSHION_TOY]: H.cushionToyLayout, [H.LADDER_TOY]: (s) => H.ladderToyLayout(s) };
+const LAYOUTS: Record<string, (s: Setting) => DirectLayout> = { [H.CHAIR_TOY]: H.chairToyLayout, [H.CHAIRS_TOY]: H.chairsToyLayout, [H.DINING_TOY]: H.diningToyLayout, [H.CUSHION_TOY]: H.cushionToyLayout, [H.LADDER_TOY]: (s) => H.ladderToyLayout(s), [H.CARRY_TOY]: H.carryToyLayout, [H.LIP_TOY]: (s) => H.lipToyLayout(s) };
 const range = (s: string) => s.split(',').flatMap((p) => { const [a, b] = p.split('-').map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); });
 const toys = (process.argv[2] ?? Object.keys(LAYOUTS).join(',')).split(',');
 const seeds = range(process.argv[3] ?? '1-12');

@@ -11,6 +11,7 @@ import { drawsCapsSheet, stageDrawKeys } from './stageDrawKeys.ts';
 import { SPRITES } from './spriteSheets.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
 import { isGen2Stage } from './gen2/game.ts';
+import { farness, type SpireSpec } from './spire/spire.ts';
 import { whenSheetsReady, warmSheets, trackAtlas, releaseWorldArt, enterWorld, sheetReady } from './atlasLoader.ts';
 
 const on = { hand: true, paint: true, ctest: false };
@@ -54,10 +55,16 @@ test('a boss lair and a generated stage get only what they draw', () => {
   assert.deepEqual(stageSheets(lvl('3-10'), on), ['perch', ...everyStage(3)]);
   assert.deepEqual(stageSheets(lvl('1-10'), on), ['foe:goldsnake', 'perch', ...everyStage(1)]);
   // a generated stage: the kit when painting is on, and every creature its world's generator can place (rolled with the stage)
-  // (5-8: 5-1 to 5-4 are hand-built now)
-  const five = stageSheets(lvl('5-8'), on);
-  assert.deepEqual(five, ['kit:1', 'kit:5', ...genFoes(5).map((f) => `foe:${f}`), 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
-  assert.deepEqual(stageSheets(lvl('5-8'), { ...on, paint: false }), [...genFoes(5).map((f) => `foe:${f}`), 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
+  // (found by property, not by id: the first stage of a later world the old generator still rolls whole, its water signs with it; none left THROWS.
+  //  It was 5-8 until 5-8 became the direct level "Where She Stopped", DIRECT-58, 12-22)
+  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('water-signs'));
+  assert.ok(roll, 'no stage is rolled whole by the old generator any more: this part of the test holds nothing');
+  const w = roll.worldIndex;
+  // (World 5's zones bring its own props sheet and Dot's: her silk in the web patches)
+  const own = w === 5 ? ['w5-props', 'dot-props'] : [];
+  const rest = [...genFoes(w).map((f) => `foe:${f}`), ...own, 'water-signs', 'dress', `dress:${w}`, 'perch', ...everyStage(w)];
+  assert.deepEqual(stageSheets(roll, on), ['kit:1', `kit:${w}`, ...rest]);
+  assert.deepEqual(stageSheets(roll, { ...on, paint: false }), rest);
   // (5-6 has webs, 5-8 is a climb with none: World 5's sheet too for its silk bridges, and Dot's pieces for its web patches)
   assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', ...genFoes(5).map((f) => `foe:${f}`), 'w5-props', 'dot-props', 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
   // with the hand-built stages switched off (?proto=0), a hand-built World 3 stage is a generated stage: no World 3 props
@@ -113,6 +120,14 @@ test('every sheet a built stage draws is in its preload list, for every stage an
           // (World 4's falls are the painted waterfall set, w4FallsArt.ts; their stand-in lips are on World 4's sheet)
           if ((st as { proto?: ProtoExtras }).proto?.w4?.falls?.length) {
             hazards.add('w4-props');
+            hazards.add('w4-falls');
+            withFalls.add(l.id);
+          }
+          // (and a spire's far face draws World 4's painted falls behind the spire, read as engine.ts draws them (renderSpire, engine.ts:10109:
+          //  `if (far > 0.02) drawFallBodies(...)`, far = farness(spire, the camera's middle)): a built spire whose far face comes round to the
+          //  front somewhere along the stage. 4-9's falls are there, not in a falls row: #794, the lead's ruling 12-21 5:20 PM)
+          const sp = (st as { spire?: SpireSpec }).spire;
+          if (sp?.far && Array.from({ length: Math.ceil(st.config.levelWidth / 50) + 1 }, (_, i) => i * 50).some((x) => farness(sp, x) > 0.02)) {
             hazards.add('w4-falls');
             withFalls.add(l.id);
           }

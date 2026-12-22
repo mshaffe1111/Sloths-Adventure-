@@ -126,19 +126,25 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     //  the top: nobody to free on it now (a 'rescue' locks the exit behind freed animals), and its time is in the gatekeepers' waits, which
     //  the climb model (climbTime.ts, every World 3-4 'ascent') does not read)
     S('sprint', 'Her Cliff, Floor by Floor', 'Her cliff, five floors. A lookout on every one.'),
-    S('gauntlet', 'The Aerie', "Fight through the Sovereign's aerie and reach the shrine."),
+    // (4-9 is a direct level (direct/level49.ts): her spire turns as he climbs round it. Its goal is her door at the top, as 4-7's and 4-8's
+    //  direct rows: no count (the old gauntlet's guards went with the old stage), and its time is in the spire's turns, which the climb
+    //  model (climbTime.ts, every World 3-4 'ascent') does not read)
+    S('sprint', 'Nothing Climbs My Cliffs', 'Her spire turns as you climb. Round and round, up to her door.'),
   ],
   5: [
     // (5-1 is a direct level (direct/level51.ts): a stroll over bark, soft things beside the way; the shrine alone opens its exit)
     S('sprint', "Don't Sit", 'Meeca cut a rule in the bark. Stroll on, and mind the cushions.'),
-    // (the live 5-2 until its own new level lands: the lead, 12-22)
-    S('stealth', 'Quiet, Please', 'Sleeping spiders and grabby chairs. Stay hidden and keep moving.'),
-    S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
-    S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
-    S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
+    // (5-2 is a direct level (direct/level52.ts): the polite chairs that creep up behind him; the shrine alone opens its exit)
+    S('sprint', 'Manners', "The chairs have lovely manners. Don't turn your back on them."),
+    // (5-3 is a direct level (direct/level53.ts): a feast at bug size; the shrine alone opens its exit)
+    S('sprint', 'Not One Crumb', 'The feast is as big as a forest. Not one crumb.'),
+    // (5-4 is a direct level (direct/level54.ts): leaves that open in a tune; the shrine alone opens its exit)
+    S('sprint', 'The Leaf Song', 'The web has a tune in it. Listen, then walk.'),
+    // (5-5 is a direct level (direct/level55.ts): the golden orchid posts; the shrine alone opens its exit)
+    S('sprint', 'The Golden Dare', 'Gold orchids on the resting places. Take one if you dare.'),
     S('relic_hunt', 'Where She Ran', 'She got away from them here, for one night. Follow where she ran.'),
     S('stealth', "Don't Touch the Silk", 'Every thread hums. Keep out of sight.'),
-    S('ascent', 'Up the Bloom Trees', 'Climb the bloom trees above the webs.'),
+    S('sprint', 'Where She Stopped', 'The prettiest valley on the road. Keep walking.'),
     S('gauntlet', "The Queen's Garden", "Fight through the Queen's garden and reach the shrine."),
   ],
   6: [
@@ -295,8 +301,6 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
     const w = ({ 1: ['mark', 'marks'], 3: ['keepsake', 'keepsakes'], 5: ['message', 'messages'], 9: ['thread', 'threads'] } as Record<number, string[]>)[world] ?? ['relic', 'relics'];
     return { verb: 'Find', one: w[0], many: w[1] };
   }
-  // (4-9 The Aerie counts the capuchin guards, and its counter says "guards": the goal says the same)
-  if (type === 'gauntlet' && world === 4) return { verb: 'Defeat', one: 'guard', many: 'guards' };
   // (World 2's purge, 2-5: nobody is hurt in World 2, the snappers are only chased off (the story keeper's conflict 1, KEEPER-25))
   const own = PURGE_WORDS[world];
   // (and its gauntlet, 2-9's court: the snappers are chased off there too, the story keeper's lines-2-9.md)
@@ -310,8 +314,6 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
 export function countWord(world: number, type: string): string {
   if (type === 'harvest') return world === 1 ? 'petals' : world === 8 ? 'night blooms' : 'flowers';
   if (type === 'relic_hunt') return ({ 1: 'marks', 3: 'keepsakes', 5: 'messages', 9: 'threads' } as Record<number, string>)[world] ?? 'relics';
-  // (4-9 The Aerie: the capuchin guards the wind blows off their ledges)
-  if (type === 'gauntlet' && world === 4) return 'guards';
   // (World 2's gauntlet, 2-9, counts its snappers: the story keeper's countWord, lines-2-9.md)
   if ((type === 'purge' || type === 'gauntlet') && PURGE_WORDS[world]) return PURGE_WORDS[world][1];
   if (type === 'purge' || type === 'gauntlet') return 'predators';
