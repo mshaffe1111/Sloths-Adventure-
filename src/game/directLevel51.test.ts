@@ -282,7 +282,7 @@ test('played: one plain jump at a time takes him from the glide to the shrine on
     assert.ok(at(W5_TEACH.stump) < M.stumps.road.x - 300);
     assert.ok(at(W5_TEACH.bloom) < M.ponds[0].x0 - 100);
     assert.ok(at(W5_TEACH.trolley) < M.trolleys[0].x1 && at(W5_TEACH.trolley) > M.ponds[1].x1);
-    assert.ok(at(WORDS.shy) <= M.shy[0] && at(WORDS.two) < M.trolleys[1].x0 && at(WORDS.two) > M.trolleys[0].x1);
+    assert.ok(at(WORDS.shy) <= M.shy[0] && at(WORDS.two) < M.trolleys[2].x0 && at(WORDS.two) > M.trolleys[1].x1);
     assert.ok(at(WORDS.light) >= M.dusk && at(WORDS.endDot) < M.end[0]);
     // (the bonus things he strolled past cost nothing: nobody sat him)
     assert.equal(sim.e.w5.held, false);

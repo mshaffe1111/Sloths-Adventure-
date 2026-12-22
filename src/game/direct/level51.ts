@@ -335,7 +335,6 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     return {
       floors: [...cut(at, 1300, y, [[1150, 1248]], free), shelf(at(110), at(215), y - 96), shelf(at(285), at(515), top), shelf(at(650), at(890), top)],
       trolleys: trolley(at(400), y, 'two'),
-      says: [{ x: at(200), text: LINES_51.two, story: 'Dot' }],
       petals: [petal(at(162), y - 96), petal(at(400), top), petal(at(582), top, 100), petal(at(770), top), petal(at(960), y), petal(at(1199), y, 100)],
     };
   });
@@ -343,7 +342,9 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   road('7c two of them, the second', 1120, -30, (at, y) => {
     return {
       floors: [ground(at(0), at(785), y), ...drop(at(785), at(1070), y), ground(at(1070), at(1120), y), gives(at(855), at(1000), y)],
-      trolleys: trolley(at(300), y, 'three'), flags: [f(at(110), y)],
+      trolleys: trolley(at(300), y, 'three'),
+      // (here, not at the second: the trolley's lesson needs its whole reading time first, or it is cut and said twice; the page plays, 12-22)
+      says: [{ x: at(40), text: LINES_51.two, story: 'Dot' }], flags: [f(at(110), y)],
       petals: [petal(at(170), y), ...arc(at(453), y, 150).map((q) => ({ ...q, floor: q.floor - 40 })), petal(at(927), y)],
     };
   });
