@@ -41,7 +41,7 @@ export const LIGHT = {
  * strips are painted (reference/art/w5-light/STRIPS-HALL-CANDLES.md: 'w5hall', 'w5candles'): the new set's name goes here and nothing else
  */
 export const LIGHT_STEM: Record<LightMood, string> = {
-  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5twi2', candles: 'w5twi1',
+  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5twi2', candles: 'w5twi2',
 };
 
 /** the light's moments: other rows may wait for one (w5Play.ts moment) */

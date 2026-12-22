@@ -1,0 +1,50 @@
+== rep 1  19:51:20 up 40 min,  0 user,  load average: 0.97, 2.67, 2.64
+base 6de38171b LOAD 1-1 normal ms=212 plats=154
+base 6de38171b LOAD 1-1 easy ms=281 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=225 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=246 plats=154
+new 701819995 LOAD 1-1 normal ms=221 plats=154
+new 701819995 LOAD 1-1 easy ms=230 plats=154
+== rep 2  19:51:28 up 40 min,  0 user,  load average: 0.98, 2.61, 2.62
+base 6de38171b LOAD 1-1 normal ms=160 plats=154
+base 6de38171b LOAD 1-1 easy ms=242 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=213 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=270 plats=154
+new 701819995 LOAD 1-1 normal ms=196 plats=154
+new 701819995 LOAD 1-1 easy ms=245 plats=154
+== rep 3  19:51:35 up 40 min,  0 user,  load average: 1.06, 2.60, 2.62
+base 6de38171b LOAD 1-1 normal ms=173 plats=154
+base 6de38171b LOAD 1-1 easy ms=191 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=187 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=265 plats=154
+new 701819995 LOAD 1-1 normal ms=181 plats=154
+new 701819995 LOAD 1-1 easy ms=242 plats=154
+== rep 4  19:51:42 up 41 min,  0 user,  load average: 1.06, 2.58, 2.61
+base 6de38171b LOAD 1-1 normal ms=193 plats=154
+base 6de38171b LOAD 1-1 easy ms=208 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=227 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=246 plats=154
+new 701819995 LOAD 1-1 normal ms=207 plats=154
+new 701819995 LOAD 1-1 easy ms=260 plats=154
+== rep 5  19:51:49 up 41 min,  0 user,  load average: 1.05, 2.52, 2.59
+base 6de38171b LOAD 1-1 normal ms=187 plats=154
+base 6de38171b LOAD 1-1 easy ms=183 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=237 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=243 plats=154
+new 701819995 LOAD 1-1 normal ms=192 plats=154
+new 701819995 LOAD 1-1 easy ms=218 plats=154
+== rep 6  19:51:56 up 41 min,  0 user,  load average: 1.04, 2.50, 2.58
+base 6de38171b LOAD 1-1 normal ms=159 plats=154
+base 6de38171b LOAD 1-1 easy ms=178 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=188 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=242 plats=154
+new 701819995 LOAD 1-1 normal ms=207 plats=154
+new 701819995 LOAD 1-1 easy ms=212 plats=154
+== rep 7  19:52:02 up 41 min,  0 user,  load average: 1.04, 2.45, 2.56
+base 6de38171b LOAD 1-1 normal ms=158 plats=154
+base 6de38171b LOAD 1-1 easy ms=185 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=191 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=211 plats=154
+new 701819995 LOAD 1-1 normal ms=184 plats=154
+new 701819995 LOAD 1-1 easy ms=205 plats=154
+EXIT 0

@@ -1,0 +1,4 @@
+390x844 crown over ring 6: job4 n 192 p50 20.9 p95 26.2  |  job3 n 192 p50 20.6 p95 25.2  |  base n 192 p50 25.3 p95 31.9
+390x844 crown over her ledge: job4 n 192 p50 25.1 p95 29.0  |  job3 n 192 p50 27.0 p95 31.6  |  base n 192 p50 28.1 p95 37.2
+390x844 crown over ring 6, one frame's calls: job4 drawImage 149 fillRect 0 clip 1 all 399 covered 5.59 screens  |  job3 drawImage 223 fillRect 0 clip 1 all 623 covered 5.90 screens  |  base drawImage 221 fillRect 0 clip 1 all 620 covered 6.38 screens
+390x844 crown over her ledge, one frame's calls: job4 drawImage 108 fillRect 1 clip 2 all 306 covered 8.46 screens  |  job3 drawImage 182 fillRect 1 clip 2 all 530 covered 8.78 screens  |  base drawImage 181 fillRect 1 clip 2 all 528 covered 9.07 screens

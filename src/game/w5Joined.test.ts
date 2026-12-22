@@ -87,6 +87,28 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: in a real room a miss u
   assert.equal(JSON.stringify(w5.rude.cloths), fresh, 'the cloth as new');
 });
 
+type ChairsW5 = { rooms: { at: number }; chairs: { view: ReadonlyArray<{ st: { chairs: Array<{ x: number }> } }> } };
+for (const s of ['normal', 'easy'] as const) test(`${s}: a room he walked out of has its chair that crept up on him back where it began (ENG-W5H's room, ENG-W5C's chair)`, () => {
+  const sim = chairToy(CHAIR_TOY, roomed({ floors: [{ x0: 1100, x1: 1350, y: 900, style: 'moss_stone' }], chairs: [{ x0: 1060, x1: 1390, floor: 900, at: [1130], lane: 'right', bow: false }] }, [1100, 1350]), s);
+  const w5 = sim.e.w5 as unknown as ChairsW5, chairs = () => JSON.stringify(w5.chairs.view[0].st.chairs.map((c) => c.x));
+  for (let i = 0; i < 90; i++) sim.frame();
+  sim.stand(1030, 900);
+  for (let i = 0; i < 10; i++) sim.frame();
+  assert.equal(w5.rooms.at, 0, 'he is in the room');
+  const fresh = chairs();
+  sim.stand(1300, 900);
+  sim.p.facing = 1;
+  for (let i = 0; i < 300 && chairs() === fresh; i++) sim.frame();
+  for (let i = 0; i < 20; i++) sim.frame();
+  assert.notEqual(chairs(), fresh, 'it crept up behind him');
+  // (a miss calms every chair anyway, W5Play.calm, and so does the toy's stand(); out on his own feet is what only the rooms' list puts right)
+  for (let i = 0; i < 90 && sim.p.x < 1600; i++) sim.frame({ right: true });
+  for (let i = 0; i < 30; i++) sim.frame();
+  assert.ok(sim.p.x > 1500, `he ran out by the far door (${sim.p.x.toFixed(0)})`);
+  assert.equal(w5.rooms.at, -1, 'he is out of the room');
+  assert.equal(chairs(), fresh, 'the chair stands where it began');
+});
+
 test('no two toys share an id, whichever lanes made them (5-96 was two toys: the cookie run and what a fall costs)', () => {
   const at = new Map<string, string>();
   const dir = new URL('./direct/', import.meta.url);

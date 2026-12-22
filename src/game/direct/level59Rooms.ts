@@ -102,14 +102,14 @@ const twoFlowers = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0, 
 const CARD = 285;
 /** 9 THE EMPTY ROOM: a chair. It never moves */
 const empty: MakeRoom = (a) => ({
-  name: '9 the empty room', rise: 0, way: [[120, 0], [180, 100], [260, 0]], top: 341, low: 40, sit: 'wiggle',
+  name: '9 the empty room', rise: 0, way: [[120, 0], [260, 0]], top: 341, low: 40, sit: 'wiggle',
   beat: { floors: [ground(a, 0, 440, 0)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: 'Mr. Pokey' }] },
 });
 /** 10 THE SAME ROOM: what 9 taught him (hop over it, it is just a chair) seats him here. The highest ledge the piece was flown at */
 const same: MakeRoom = (a, s) => {
   const up = easy(s) ? 170 : 236;
   return {
-    name: '10 the same room', rise: up, way: [[120, 0], [180, 100], [348, 0], [285, 84]], top: up + 105, low: 40, over: CHAIR.over,
+    name: '10 the same room', rise: up, way: [[120, 0], [348, 0], [285, 84]], top: up + 105, low: 40, over: CHAIR.over,
     beat: {
       floors: chairLedge(a, up), tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: 'Mr. Pokey' }],
       chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', bow: false, id: 'same', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }],
@@ -117,27 +117,38 @@ const same: MakeRoom = (a, s) => {
   };
 };
 /**
- * 11 THE LAST ROOM, the crux: over the cookie to the post, the tune back left, and from the shelf one long leap to the door over everything he has just
- * climbed: 274 px across and 125 up, a run, a second jump and the leaf (Easy: 24 up). The low floor under the cookie is only what the cookie's
- * maker asks for: the room's foot is over it, so a fall is a miss, and his price is the try
+ * 11 THE LAST ROOM, the crux, in two rooms one over the other (one box holds one tune and no more: a web's far bark stands 195 up at least, or it is
+ * flown over). First over the cookie to the post, the tune back left, and up through the ceiling. The low floor under the cookie is only what the
+ * cookie's maker asks for: the room's foot is over it, so a fall is a miss, and his price is the try
  */
-const last: MakeRoom = (a, s) => {
-  const door = easy(s) ? 256 : 357;
+const last: MakeRoom = (a) => ({
+  name: '11 the last room', rise: 232, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [50, 232 + UP_THROUGH]], top: 232 + UP_THROUGH - 2, low: 4, door: 22, left: true, up: true,
+  beat: {
+    floors: [ground(a, 0, 95, 0), ground(a, 95, 360, -60), shelf(a, 364, 446, 36), shelf(a, 10, 90, 232)],
+    cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
+    pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
+  },
+});
+/** from the shelf to the floor over it, a plain hop */
+export const UP_THROUGH = 104;
+/** 12 ITS ANSWER: the same tune mirrored, back over his own head, and from its far bark the one long leap: 274 px across and 125 up, a run, a second jump
+ *  and the leaf (Easy: 24 up) */
+const answered: MakeRoom = (a, s) => {
+  const door = easy(s) ? 224 : 325;
   return {
-    name: '11 the last room', rise: door, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [240, door + 40]], top: door + 97, low: 4, door: 22,
+    name: '12 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], [240, door + 40]], top: door + 97, low: 2, door: 20, left: true,
     beat: {
-      floors: [ground(a, 0, 95, 0), ground(a, 95, 360, -60), shelf(a, 364, 446, 36), shelf(a, 10, 90, 232), shelf(a, 364, 446, door)],
-      cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
-      pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
+      floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 90, door)],
+      pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
     },
   };
 };
 /** every room by its id */
-export const ROOMS_59: Record<string, MakeRoom> = { seating, cakes, tune, answer, cloth, thirsty, view1: oneFlower, view2: twoFlowers, empty, same, last };
+export const ROOMS_59: Record<string, MakeRoom> = { seating, cakes, tune, answer, cloth, thirsty, view1: oneFlower, view2: twoFlowers, empty, same, last, answered };
 
 /**
- * THE GOLDEN POST'S TEETH (ENG-W5F 93992048d, for the join after J3; the lead's ruling): he picks the orchid, and the last three rooms have one door
+ * THE GOLDEN POST'S TEETH (ENG-W5F 93992048d, for the join after J3; the lead's ruling): he picks the orchid, and the last rooms have one door
  * between them, room 10's. The rows for the beat 'the golden post'; its line, the lead's words, hangs on 'orchid:taken'
  */
-export const POST_59 = (at: { x: number; floor: number }) => ({ posts: [at], sharedDoor: { post: at, rooms: ['same', 'view2', 'last'] } });
+export const POST_59 = (at: { x: number; floor: number }) => ({ posts: [at], sharedDoor: { post: at, rooms: ['same', 'view2', 'last', 'answered'] } });
 export const POST_LINE_59 = "No post, no door. It's back to the first one.";

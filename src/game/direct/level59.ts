@@ -21,15 +21,15 @@ export const LINES_59 = {
 } as const;
 
 /** THE STAIRWELL (PLAN.md, plan/stairwell.jpg): where each stretch stands, its left side and its height over the foot. He climbs right to the first
- *  landing, back left over his own head, up the vine, out through a ceiling, and on up to the last table */
+ *  landing, back left over his own head, up the vine, out through a ceiling, on right to the last rooms, and back left over them to the last table */
 export const WELL = {
   /** what each such room's door meets (its height over the foot, as the stretch after it is written) */
-  next: { seating: 325, same: 2381, last: 2863 } as Partial<Record<string, number>>,
+  next: { seating: 325, same: 2381, answered: 3268 } as Partial<Record<string, number>>,
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
   post: [4080, 2161],
   /** (the foot far enough down that the last table has a whole screen of sky over it: the view stops at the world's top) */
-  foot: 3800, height: 4100, width: 6530, spawn: 160, exit: 6350,
-  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], same: [4210, 2161], view2: [4650, 2381], last: [5090, 2607],
+  foot: 4240, height: 4540, width: 5900, spawn: 160, exit: 4270,
+  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], same: [4210, 2161], view2: [4650, 2381], last: [5090, 2607], answered: [5090, 2943],
 } as const;
 type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
 
@@ -120,7 +120,9 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   // (the hard one, late: two flowers, right before the last room)
   at('view2');
   at('last');
-  beats.push({ name: 'the last table', x0: 5530, x1: W.width, floors: [g(5530, 5670, 2863), g(5670, 5800, 2897), g(5800, 5930, 2931), g(5930, W.width, 2963)], flags: [flag(5600, 2863)] });
-  by([5600, 2863], [5730, 2897], [5860, 2931], [W.exit, 2963]);
-  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(2963) }, beats }, rooms, way };
+  at('answered');
+  // (he comes out leftward, over room 10 and 8: the table stands over the way he has just climbed)
+  beats.push({ name: 'the last table', x0: 4090, x1: 5090, floors: [t(4950, 5090, 3268, 150), t(4820, 4950, 3302, 184), t(4690, 4820, 3336, 218), t(4090, 4690, 3368, 250)], flags: [flag(5020, 3268)] });
+  by([5020, 3268], [4890, 3302], [4760, 3336], [W.exit, 3368]);
+  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3368) }, beats }, rooms, way };
 }

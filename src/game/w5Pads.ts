@@ -13,7 +13,7 @@
  * ROOMS (5-9): every row's state comes from one maker (newPads, newSilk, newBow), counts its own clock from 0, and `restartRoom` puts the
  * rows inside a box back to it.
  */
-import { PHYS } from './physics.ts';
+import { PHYS, SWING, TIMED } from './physics.ts';
 import type { HumCue } from './humMusic.ts';
 import type { Platform, PlayerState as Player, Vine } from './types.ts';
 
@@ -164,11 +164,11 @@ export function hopTime(far: number, up: number, room: number): number | null {
  * the far bark is (px). Flown, never reckoned: tools/engine/skipflight.ts; padsRow.test.ts flies it again and holds these numbers to it.
  */
 export const SKIP = {
-  rise: [-200, -160, -120, -80, -40, 0, 40, 80, 120, 160, 200, 240],
-  normal: [1042, 988, 895, 803, 721, 629, 545, 453, 369, 279, 0, 0],
-  easy: [1079, 1034, 951, 868, 776, 693, 601, 518, 426, 334, 251, 0],
-  /** to spare over it (px) */
-  spare: 12,
+  rise: [-200, -160, -120, -80, -40, 0, 40, 80, 120, 160, 200, 210, 214, 218, 240],
+  normal: [1042, 988, 895, 803, 721, 629, 545, 453, 369, 279, 0, 0, 0, 0, 0],
+  easy: [1079, 1034, 951, 868, 776, 693, 601, 518, 426, 334, 251, 214, 177, 0, 0],
+  /** to spare over it (px); and this high he never gets, at any distance */
+  spare: 12, never: 218,
 } as const;
 /** the widest gap he can fly to a bark `rise` px higher, either setting (between two rows of the table, on the line between them) */
 export function skipReach(rise: number): number {
@@ -177,6 +177,47 @@ export function skipReach(rise: number): number {
   const i = R.findIndex((r) => r >= rise);
   if (i < 0) return 0;
   return at(i - 1) + ((at(i) - at(i - 1)) * (rise - R[i - 1])) / (R[i] - R[i - 1]);
+}
+
+/** can he, from the edge of one floor, land on another `rise` px higher and `gap` px across (0: over or under it)? With the spare; over the last
+ *  height he was ever flown to, never */
+const carries = (gap: number, rise: number): boolean => { const x = skipReach(rise); return x > 0 && gap < x + SKIP.spare; };
+
+/** a one-screen room as the pads need it (5-9: w5Rooms.ts RoomRow is one) */
+export interface PadRoom { id?: string; x0: number; x1: number; top: number; bottom: number; door: { x: number; floor: number }; out: { x: number; floor: number } }
+/** from a silk line he falls straight (engine.ts, letting go: no jump left), and the held leaf carries him this far across for each px down, and
+ *  from his grip this far to begin with (px) */
+const FROM_SILK = { across: 2.4, grip: 60 } as const;
+/**
+ * A ROOM IS SHORT (440 px at most), SO ITS WEBS MAY BE FLOWN OVER, BUT NEVER TO ITS DOOR (the lead, 12-22): with every leaf in it shut, the way
+ * he could go from its door in, floor to floor and up every vine and line, until nothing more is in reach (the engine's own best flights,
+ * SKIP; from high on a vine, a leap from its top; what stands in his way is not counted, so it errs on the side of "he gets there").
+ * Out: that way in words where it comes to the door out; null where it never does. Floors, vines, lianas and silk lines only: a steam column,
+ * a soft bed's throw or a seat that carries him is not read.
+ */
+export function shutRoomWay(room: PadRoom, w: { platforms: readonly Platform[]; vines: readonly Vine[]; silk: readonly SilkRow[] }, own: ReadonlySet<number>): string | null {
+  type Spot = { x0: number; x1: number; y: number; name: string; kind: 'floor' | 'vine' | 'silk'; top: number };
+  const inside = (x: number) => x > room.x0 && x < room.x1;
+  const spots: Spot[] = [
+    ...w.platforms.filter((q) => !own.has(q.id) && !q.broken && q.x < room.x1 && q.x + q.width > room.x0 && q.y > room.top && q.y <= room.bottom + 10)
+      .map((q): Spot => ({ x0: Math.max(q.x, room.x0), x1: Math.min(q.x + q.width, room.x1), y: q.y, name: `the floor at ${q.y}`, kind: 'floor', top: q.y })),
+    ...w.vines.filter((v) => !v.slip && !v.off && inside(v.x) && v.bottomY > room.top && v.topY < room.bottom)
+      .map((v): Spot => { const a = v.vineType === 'swing_liana' ? TIMED.grabX + Math.sin(TIMED.amp) * (v.bottomY - v.topY) : TIMED.grabX; return { x0: v.x - a, x1: v.x + a, y: v.bottomY + 30, name: `the vine at ${v.x}`, kind: 'vine', top: v.topY }; }),
+    ...w.silk.filter((l) => inside(l.x) && l.bottom > room.top && l.top < room.bottom)
+      .map((l): Spot => ({ x0: l.x - SILK.grab, x1: l.x + SILK.grab, y: l.bottom + 30, name: `the silk line at ${l.x}`, kind: 'silk', top: l.top + SWING.minLen })),
+  ];
+  const on = (d: { x: number; floor: number }) => spots.filter((q) => q.kind === 'floor' && Math.abs(q.y - d.floor) < 1 && d.x >= q.x0 && d.x <= q.x1);
+  const goal = new Set(on(room.out)), way = new Map<Spot, string>(on(room.door).map((q) => [q, `from (${room.door.x}, ${room.door.floor})`]));
+  for (const [a, how] of way) {
+    if (goal.has(a)) return how;
+    for (const b of spots) {
+      if (way.has(b)) continue;
+      const gap = Math.max(0, b.x0 - a.x1, a.x0 - b.x1);
+      const there = a.kind === 'silk' ? gap <= FROM_SILK.across * (b.y + 30 - a.top) + FROM_SILK.grip && b.y + 30 > a.top : a.kind === 'vine' ? skipReach(a.top - b.y) > 0 : carries(gap, a.y - b.y);
+      if (there) way.set(b, `${how} to ${b.name}`);
+    }
+  }
+  return null;
 }
 
 /** the slowest walker over a group (THE FAIR WALK): why a row is not fair, in words (none: it is). `start`: when he can set off at the
@@ -238,10 +279,11 @@ export const padPlatform = (a: PadAt, id: number): Platform =>
 export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly Platform[]>, w: {
   platforms: readonly Platform[]; vines: readonly Vine[]; silk: readonly SilkRow[]; flags: ReadonlyArray<{ x: number; y: number }>; deadlyBelow(x: number, y: number): boolean;
   /** the level's one-screen rooms (5-9: w5Rooms.ts RoomRow): a miss inside one puts him back at its door at once, so its door is the group's flag */
-  rooms?: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number }>;
+  rooms?: readonly PadRoom[];
 }): { groups: PadGroup[]; faults: string[] } {
   const faults: string[] = [], groups: PadGroup[] = [];
   const own = new Set(plats.flatMap((q) => q.map((p) => p.id)));
+  const roomOf = (at: ReadonlyArray<{ x: number; y: number }>) => w.rooms?.find((q) => at.every((p) => p.x - PADS.w / 2 >= q.x0 && p.x + PADS.w / 2 <= q.x1 && p.y >= q.top && p.y <= q.bottom));
   rows.forEach((r, i) => {
     const bad = (s: string) => faults.push(`pads '${r.id}': ${s}`);
     if (rows.findIndex((q) => q.id === r.id) !== i) return bad('a second group with this id');
@@ -286,8 +328,9 @@ export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly P
       const wide = Math.abs(g.pads[n - 1].x - from.x) + PADS.w / 2 + 10 + 74;
       if (wide > PADS.view) bad(`${Math.round(wide)} px across from the bark: an upright phone shows ${PADS.view} (closer pads, or two groups with bark between)`);
     }
-    // (the song is the way across: shut, the web cannot be flown over from bark to bark)
-    if (from.by === 'bark' && to.by === 'bark') {
+    const room = roomOf(g.pads);
+    // (the song is the way across: shut, the web cannot be flown over from bark to bark; in a room it is its door that is out of reach, below)
+    if (!room && from.by === 'bark' && to.by === 'bark') {
       const gap = Math.abs(to.x - from.x), rise = from.y - to.y;
       if (gap < skipReach(rise) + SKIP.spare) {
         let up = rise;
@@ -309,10 +352,13 @@ export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly P
     for (const easy of [false, true]) for (const f of walkFaults(g, easy, start)) bad(`${f} (the pads open in the tune's order but always fold in walking order, ${PADS.step} s apart, so he who sets off last is never dropped)`);
     // (a miss is never a long walk back: a flag close before it, or the whole group inside one room, whose door it is)
     const mid = g.pads[Math.floor(n / 2)];
-    const room = (w.rooms ?? []).some((q) => g.pads.every((p) => p.x - PADS.w / 2 >= q.x0 && p.x + PADS.w / 2 <= q.x1 && p.y >= q.top && p.y <= q.bottom));
     if (!room && g.pads.some((p) => w.deadlyBelow(p.x, p.y)) && !w.flags.some((f) => (mid.x - f.x) * dir > 0 && Math.abs(mid.x - f.x) <= PADS.flag)) bad(`nothing under it, and no flag within ${PADS.flag} px before it`);
     groups.push(g);
   });
+  for (const room of new Set(rows.map((r) => roomOf(r.at)))) {
+    const way = room && shutRoomWay(room, w, own);
+    if (way) faults.push(`room '${room.id ?? room.x0}': its door out can be reached with every leaf shut: ${way} (a floor ${SKIP.never} px up is out of his reach at any distance)`);
+  }
   return { groups, faults };
 }
 
