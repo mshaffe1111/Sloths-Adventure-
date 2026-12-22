@@ -146,11 +146,18 @@ for (const id of LAIRS) {
     lairFrame(ctx, sim, 0.5, 1, true, (t += 1 / 30), 3);
     const at0 = (n.gradients || 0) - first;
     let after = 0;
+    let worst = 0;
+    const last: number[] = [];
     for (let f = 0; f < 240; f++) {
       const b = n.gradients || 0;
       lairFrame(ctx, sim, 0.5, 1, true, (t += 1 / 30), 3);
       after += (n.gradients || 0) - b;
+      // (the draw check's own reading: the mean of 8 frames)
+      last.push((n.gradients || 0) - b);
+      if (last.length > 8) last.shift();
+      if (last.length === 8) worst = Math.max(worst, last.reduce((x, y) => x + y, 0) / 8);
     }
+    assert.ok(worst <= 2, `${id}: ${worst} gradients a frame at the worst 8 frames of the turn (the draw check's limit is 2)`);
     // (the volcano's crater and eggs breathe, each step of theirs made once: at most their steps)
     assert.ok(after <= at0 + 60, `${id}: ${after} gradients over the 8 s of the turn, after ${at0} at its first frame`);
     const warm = n.gradients || 0;

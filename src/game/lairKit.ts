@@ -80,6 +80,21 @@ export function fillTurnBox(ctx: CanvasRenderingContext2D, owner: object, key: n
   fillTurnRect(ctx, owner, key, k, make, x, (y - y0) / run, w, h / run);
   ctx.transform(1, 0, 0, 1 / run, 0, -y0 / run);
 }
+/** the steps a view-wide gradient turns in: each its own kept gradient, within 2 of 255 of the colour the turn has reached */
+const TURN_STEPS = 16;
+/**
+ * fillTurnBox for a gradient as wide as the view (a sky, a lake, the dark under a floor): laying a second look over the first would paint
+ * the whole screen twice for as long as the turn lasts, so it turns in TURN_STEPS kept looks (`make` is given the share) and is painted once.
+ */
+export function fillTurnView(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: number) => CanvasGradient, x: number, y: number, w: number, h: number, y0: number, y1: number) {
+  const run = y1 - y0;
+  if (!(run > 0)) return;
+  const step = Math.round(Math.max(0, Math.min(1, k)) * TURN_STEPS);
+  ctx.transform(1, 0, 0, run, 0, y0);
+  ctx.fillStyle = keptGradient(owner, key * 64 + step, () => make(step / TURN_STEPS));
+  ctx.fillRect(x, (y - y0) / run, w, h / run);
+  ctx.transform(1, 0, 0, 1 / run, 0, -y0 / run);
+}
 /** fillTurnRect for the current path: its gradients (unitLine) are laid from (x0, y0) to (x1, y1) */
 export function fillTurn(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: 0 | 1) => CanvasGradient, x0: number, y0: number, x1: number, y1: number) {
   const part = k > TURN_EPS && k < 1 - TURN_EPS;
@@ -159,10 +174,14 @@ export function glowLine(ctx: CanvasRenderingContext2D, x0: number, x1: number, 
     if (lineGlows.size > 12) lineGlows.clear();
     lineGlows.set(key, (b = { cv, k, pad }));
   }
+  // (a blur has nothing for the costly smoothing to keep: PERFORMANCE-RULES §2.8)
+  const smooth = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = 'low';
   const p = b.pad / sc;
   const h = b.cv.height / sc;
   const end = b.pad * 2;
   ctx.drawImage(b.cv, 0, 0, end, b.cv.height, x0 - p, y - h / 2, p * 2, h);
   ctx.drawImage(b.cv, end, 0, 2, b.cv.height, x0 + p, y - h / 2, x1 - x0 - p * 2, h);
   ctx.drawImage(b.cv, end + 2, 0, end, b.cv.height, x1 - p, y - h / 2, p * 2, h);
+  ctx.imageSmoothingQuality = smooth;
 }

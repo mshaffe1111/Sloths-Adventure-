@@ -11,9 +11,10 @@
  */
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { lampRgb, mix, reaverWar } from './lairReaver.ts';
-import { fillTurn, fillTurnBox, fillTurnRect, rand, stamp, unitLine } from './lairKit.ts';
+import { fillTurn, fillTurnRect, fillTurnView, rand, stamp, unitLine } from './lairKit.ts';
 
-/** the dock's kept gradients: the peat, the rafts' logs and the crate, laid wherever they stand; and the boards', by board */
+/** the dock's kept gradients: the peat under it, by step of the turn; the rafts' logs and the crate, laid wherever they stand; and the boards', by board */
+const PEAT = {};
 const DOCK = {};
 const BOARDS = {};
 
@@ -40,7 +41,7 @@ function drawDock(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: nu
   const k = reaverWar();
 
   // peat and black water under the boards
-  fillTurnBox(ctx, DOCK, 0, k, (w) => unitLine(ctx, [[0, mix([40, 34, 28], [58, 30, 22], w)], [0.3, mix([22, 20, 18], [30, 16, 12], w)], [1, '#06080a']]), x0, top + 22, x1 - x0, bottom - top, top, bottom);
+  fillTurnView(ctx, PEAT, 0, k, (w) => unitLine(ctx, [[0, mix([40, 34, 28], [58, 30, 22], w)], [0.3, mix([22, 20, 18], [30, 16, 12], w)], [1, '#06080a']]), x0, top + 22, x1 - x0, bottom - top, top, bottom);
   ctx.strokeStyle = 'rgba(120, 130, 110, 0.14)';
   ctx.lineWidth = 1.5;
   for (let y = 54; y < 220; y += 34) {

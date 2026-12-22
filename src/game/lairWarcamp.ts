@@ -9,10 +9,11 @@
  * of the arena) and front (screen space: the vignette, embers, smoke). The floor, scaffolds, posts and chains are in lairWarcampObjects.ts.
  */
 import type { LairArena, LairView } from './lairArt.ts';
-import { fillTurn, fillTurnBox, rand, stamp, unitLine, vignette } from './lairKit.ts';
+import { fillTurn, fillTurnView, rand, stamp, unitLine, vignette } from './lairKit.ts';
 
-/** the palisade's and the sky's kept gradients (one for each look), laid by the view */
+/** the palisade's kept gradients (one for each look) and the sky's (one for each step of the turn), laid by the view */
 const BACK = {};
+const SKY = {};
 
 // ───────────────────────────── the war ─────────────────────────────
 
@@ -159,7 +160,7 @@ export function drawWarcampBack(ctx: CanvasRenderingContext2D, v: LairView, a: L
   ctx.save();
   const baseY = a.floor - v.y;
   // the sky: violet over ember at dusk, blood red over black in the war
-  fillTurnBox(ctx, BACK, 1, k, (w) => unitLine(ctx, [
+  fillTurnView(ctx, SKY, 0, k, (w) => unitLine(ctx, [
     [0, mixc([28, 14, 40], [18, 2, 8], w)],
     [0.45, mixc([88, 28, 54], [86, 10, 18], w)],
     [0.85, mixc([186, 84, 44], [196, 52, 20], w)],

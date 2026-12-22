@@ -11,9 +11,10 @@
  */
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { fireRgb, mixc, warcampWar } from './lairWarcamp.ts';
-import { fillTurn, fillTurnBox, fillTurnRect, rand, stamp, unitLine } from './lairKit.ts';
+import { fillTurn, fillTurnBox, fillTurnRect, fillTurnView, rand, stamp, unitLine } from './lairKit.ts';
 
-/** the camp's kept gradients: the deck's timber, its iron, the scaffolds and the bands, laid wherever they stand; and the boards', by board */
+/** the camp's kept gradients: the dark under the deck, by step of the turn; its iron, the scaffolds and the bands, laid wherever they stand; and the boards', by board */
+const UNDER = {};
 const CAMP = {};
 const BOARDS = {};
 
@@ -35,7 +36,7 @@ function drawDeck(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: nu
   const k = warcampWar();
 
   // the timber under the deck: heavy beams in the dark, a scorch of firelight along the top
-  fillTurnBox(ctx, CAMP, 0, k, (w) => unitLine(ctx, [[0, mixc([44, 24, 22], [56, 18, 14], w)], [0.3, mixc([24, 14, 14], [30, 10, 8], w)], [1, '#070405']]), x0, top + 26, x1 - x0, bottom - top, top, bottom);
+  fillTurnView(ctx, UNDER, 0, k, (w) => unitLine(ctx, [[0, mixc([44, 24, 22], [56, 18, 14], w)], [0.3, mixc([24, 14, 14], [30, 10, 8], w)], [1, '#070405']]), x0, top + 26, x1 - x0, bottom - top, top, bottom);
   ctx.strokeStyle = 'rgba(255, 170, 110, 0.07)';
   ctx.lineWidth = 2;
   for (let y = 54; y < 240; y += 40) {

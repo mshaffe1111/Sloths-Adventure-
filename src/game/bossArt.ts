@@ -28,11 +28,12 @@ import { FONT_UI } from './fonts.ts';
 import { drawFx, drawFxRun, fxFrame } from './bossFx.ts';
 import { glowPic } from './glow.ts';
 import { atkHeight, drawAtk, drawAtkRun } from './bossAtk.ts';
-import { fillAlong, fillAt, keptGradient } from './artKit.ts';
-import { cachedLinearGradient } from './gradCache.ts';
+import { fillAlong, fillAt } from './artKit.ts';
+import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 
-/** the wind-up's red aura and the weak point's gold glow: made once each (PERFORMANCE-RULES §2.3) */
-const FIGHT_GLOWS = {};
+/** the wind-up's red aura and the weak point's gold glow: made once a canvas each (gradCache.ts; PERFORMANCE-RULES §2.3) */
+const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] as const;
+const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
 /** the bosses that have a painted version */
 const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 7: golemSprite, 8: monarchSprite, 9: drakeSprite, 10: ironclawSprite };
@@ -275,13 +276,7 @@ export function drawBossFighter(ctx: CanvasRenderingContext2D, b: BossEntity, de
     ctx.globalAlpha = (0.16 + 0.22 * u) * (0.75 + 0.25 * Math.sin(time * 30));
     const r = def.h * 0.75 + 20 * u;
     // (one glow of radius 1, kept: it grows and moves with him by the transform)
-    const g = keptGradient(FIGHT_GLOWS, 0, () => {
-      const gl = ctx.createRadialGradient(0, 0, 0.03, 0, 0, 1);
-      gl.addColorStop(0, '#fecaca');
-      gl.addColorStop(0.55, '#ef4444');
-      gl.addColorStop(1, 'rgba(239,68,68,0)');
-      return gl;
-    });
+    const g = cachedRadialGradient(ctx, 0, 0, 0.03, 0, 0, 1, AURA_GLOW);
     ctx.beginPath();
     ctx.ellipse(b.x, feetY - def.h * 0.5, r * 1.15, r, 0, 0, Math.PI * 2);
     fillAt(ctx, g, b.x, feetY - def.h * 0.5, r);
@@ -1281,13 +1276,7 @@ function drawWeakPoint(ctx: CanvasRenderingContext2D, b: BossEntity, def: BossDe
   }
   const pulse = 0.5 + 0.5 * Math.sin(time * 14);
   // (kept by its size, which is the boss's own for each of his spots)
-  const g = keptGradient(FIGHT_GLOWS, 16 + Math.round(rad * 4), () => {
-    const gl = ctx.createRadialGradient(0, 0, 2, 0, 0, rad * 1.5);
-    gl.addColorStop(0, 'rgba(255,255,255,0.95)');
-    gl.addColorStop(0.35, 'rgba(253,224,71,0.7)');
-    gl.addColorStop(1, 'rgba(251,146,60,0)');
-    return gl;
-  });
+  const g = cachedRadialGradient(ctx, 0, 0, 2, 0, 0, rad * 1.5, OPEN_GLOW);
   ctx.globalAlpha = 0.75 + 0.25 * pulse;
   ctx.beginPath();
   ctx.arc(cx, cy, rad * 1.5, 0, Math.PI * 2);

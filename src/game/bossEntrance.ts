@@ -120,7 +120,11 @@ function nameGlow(ctx: CanvasRenderingContext2D, text: string, x: number, y: num
   }
   // (laid by the letters' own size, so the glow meets them to the ends of a long name)
   const u = size / namePx(step);
+  // (a blur has nothing for the costly smoothing to keep: PERFORMANCE-RULES §2.8)
+  const smooth = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = 'low';
   ctx.drawImage(cv, x - (cv.width * u) / 2, y - (cv.height * u) / 2, cv.width * u, cv.height * u);
+  ctx.imageSmoothingQuality = smooth;
 }
 
 /** over everything, once the frame is drawn */
