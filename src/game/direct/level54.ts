@@ -81,8 +81,6 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   const beat = (name: string, len: number, make: (at: (dx: number) => number) => Partial<Beat>) => {
     const x0 = x, b = make((dx) => x0 + dx);
     x = x0 + len;
-    // (UNTIL J1b: J1's maker refuses a line that waits on the web's moments; the four are written and join with it)
-    if (b.says) b.says = b.says.filter((q) => !q.on);
     beats.push({ name, x0, x1: x, ...b, hearts: [...(b.hearts ?? []), ...(easy ? (b.flags ?? []).map((q) => f(q.x + 60, q.floor)) : [])] });
   };
   /** a tune's leaves: from `first` past the lip, `dx` from one to the next, over the home note's leaf at `home` */
