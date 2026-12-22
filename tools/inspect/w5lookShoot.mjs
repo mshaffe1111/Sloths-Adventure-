@@ -45,7 +45,7 @@ for (const item of list.split(',')) {
     await page.evaluate(([x, y]) => { const e = window.__engine(); if (e.lives < 5) e.lives = 9; const p = e.platforms.filter((q) => q.x < x - 60 && q.x + q.width > x - 200 && q.type === 'solid' && q.y > y - 700).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y))[0]; if (p) Object.assign(e.player, { x: Math.max(p.x + 20, Math.min(x - 130, p.x + p.width - 60)), y: p.y, vx: 0, vy: 0, grounded: true }); }, [+X, +Y]);
     await sleep(1600);
     await sleep(900);
-    await hold(+X, +Y, `${id}-x${X}`);
+    await hold(+X, +Y, `${id}-x${X}-y${Y}`);
     continue;
   }
   const b = await page.evaluate(([toy, x, y]) => {

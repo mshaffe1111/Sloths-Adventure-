@@ -18,7 +18,7 @@ if (process.argv[2] === '--compare') {
     let c = 0, d = 0;
     for (const q of Object.keys(A.hash)) if (q in B.hash) { c++; if (A.hash[q] !== B.hash[q]) d++; }
     common += c; differ += d;
-    const legs = Object.keys(A.legs).map((l) => { const x = A.legs[l], y = B.legs[l]; if (y.missing > x.missing) worse++; return `${l} missing ${x.missing}>${y.missing} most ${x.most}>${y.most} frame ${x.paint}>${y.paint} ms (quiet ${x.quiet}>${y.quiet})`; });
+    const legs = Object.keys(A.legs).map((l) => { const x = A.legs[l], y = B.legs[l]; if (y.missing > x.missing) worse++; return `${l} missing ${x.missing}>${y.missing} most ${x.most}>${y.most} frame ${x.paint}>${y.paint} ms, worst ${x.peak}>${y.peak} (quiet ${x.quiet}>${y.quiet})`; });
     console.log(`${k}: ${c ? `${c} squares in both, ${d} differ; ` : ''}${legs.join('; ')}`);
   }
   if (!common && Object.values(a).some((q) => Object.keys(q.hash).length)) { console.log('no square in both: nothing was compared'); worse++; }
