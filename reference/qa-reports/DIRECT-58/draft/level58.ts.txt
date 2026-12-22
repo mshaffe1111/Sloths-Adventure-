@@ -41,7 +41,7 @@ export const LINES_58 = Object.fromEntries(Object.entries(LINE_IDS_58).map(([k, 
 /** the world's height, and how far every height below is pushed down in it (so the climb out has sky over it) */
 const HEIGHT = 2150, DOWN = 400;
 /** the height of the ground the great flower stands on */
-const GREAT = 380;
+const GREAT = 428;
 /** a line said right after another is laid this far past it: a runner has read the first by then, and one laid nearer is dropped unsaid once he
  *  is LATE.px (dotGuide.ts, 600) past it (seen on the page, 12-22: both second lines of this level were never said) */
 export const NEXT_LINE = 660;
@@ -67,6 +67,8 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   const beat = (name: string) => { b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], moons: [], says: [], hearts: [] }; beats.push(b); marks.beats[name.split(' ')[0]] = x; };
   const floor = (x0: number, x1: number, y: number, o: Partial<Floor> = {}) => b.floors!.push({ x0, x1, y: Y(y), style: 'moss_stone', ...o });
   const shelf = (x0: number, x1: number, y: number) => floor(x0, x1, y, { style: 'branch', thin: 26 });
+  /** a crumbling shelf (breaks under him, grows back) */
+  const crumb = (x0: number, x1: number, y: number) => floor(x0, x1, y, { style: 'branch', thin: 26, crumble: true });
   const flag = (at: number, y: number) => { b.flags!.push({ x: at, floor: Y(y) }); if (easy) b.hearts!.push({ x: at + 60, floor: Y(y) }); };
   /** a stretch of road `len` long at `y`; a flag `f` px into it */
   const road = (len: number, y: number, f?: number) => { floor(x, x + len, y); if (f !== undefined) flag(x + f, y); x += len; b.x1 = x; };
@@ -76,10 +78,10 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   const step = (at: number, y: number, k: string): MoonStepRow => ({ x: at, y: Y(y), ...(k === 'l' ? { only: 'light' as const } : k === 's' ? { only: 'shade' as const } : {}) });
   /** a run of steps from here, one a letter (b both, l light only, s shade only) at the heights given; petals over them, a hop's height up, every
    *  other step (the good line) */
-  const run = (kinds: string, ys: number[]): MoonStepRow[] => {
-    const st = [...kinds].map((k, i) => step(x + OFF + W / 2 + i * APART, ys[i], k));
-    ys.forEach((y, i) => petal(x + OFF + W / 2 + i * APART + (i % 2 ? APART / 2 : 0), y, i % 2 ? 128 : 78));
-    x += OFF + kinds.length * APART;
+  const run = (kinds: string, ys: number[], apart = APART): MoonStepRow[] => {
+    const st = [...kinds].map((k, i) => step(x + OFF + W / 2 + i * apart, ys[i], k));
+    ys.forEach((y, i) => petal(x + OFF + W / 2 + i * apart + (i % 2 ? apart / 2 : 0), y, i % 2 ? 128 : 78));
+    x += OFF + kinds.length * apart;
     b.x1 = x;
     return st;
   };
@@ -114,10 +116,10 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   beat('3 one flower');
   road(300, 880); petal(5700, 880);
   let foot = x - 60;
-  flower(foot, 880, run('blblb', [850, 805, 780, 805, 845]), { pool: { x0: foot - 80, x1: x } });
+  flower(foot, 880, run(easy ? 'blblb' : 'bbllb', [850, 805, 780, 805, 845]), { pool: { x0: foot - 80, x1: x } });
   road(340, 820, 170); petal(x - 290, 820); petal(x - 60, 820, 80); road(300, 890); shelf(x - 330, x - 70, 742); petal(x - 200, 742); petal(x - 380, 742, 60);
   foot = x - 60;
-  flower(foot, 890, run(easy ? 'sbblb' : 'ssblb', [925, 970, 1010, 985, 945]), { pool: { x0: foot - 80, x1: x } });
+  flower(foot, 890, run(easy ? 'sbblb' : 'ssbll', [925, 970, 1010, 985, 945]), { pool: { x0: foot - 80, x1: x } });
   road(320, 930, 160); petal(x - 60, 930);
 
   // 4 THE STARE: the bark road low, the petal road high; they meet once, at the flower in the middle
@@ -125,62 +127,74 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   {
     const x0 = x, at = (dx: number) => x0 + dx;
     floor(at(0), at(320), 1010); flag(at(260), 1010);
-    floor(at(320), at(930), 1130); floor(at(930), at(1010), 1088); floor(at(1010), at(1390), 1040); floor(at(1390), at(2170), 1140); floor(at(2170), at(2440), 1080); floor(at(2440), at(2710), 1140); flag(at(2540), 1140);
+    floor(at(1010), at(1390), 1040); floor(at(2170), at(2440), 1080); flag(at(2380), 1080);
+    if (easy) { floor(at(320), at(930), 1130); floor(at(930), at(1010), 1088); floor(at(1390), at(2170), 1140); }
+    else {
+      // (Normal: open valley under both roads. The petal road is a timing; the bark road under it crumbles, but for the flowers' own feet)
+      crumb(at(410), at(500), 1115); shelf(at(570), at(670), 1130); crumb(at(745), at(835), 1118); crumb(at(905), at(975), 1090);
+      crumb(at(1475), at(1565), 1105); crumb(at(1640), at(1720), 1125); shelf(at(1790), at(1890), 1140); crumb(at(1965), at(2055), 1122);
+    }
     const up: Array<[number, number]> = [[410, 985], [585, 955], [760, 960], [925, 1000], [1480, 1005], [1650, 960], [1830, 950], [2010, 985]];
-    const st = up.map(([dx, y]) => step(at(dx), y, 'b'));
+    const k4 = easy ? 'bbbbbbbb' : 'bllbbllb';
+    const st = up.map(([dx, y], i) => step(at(dx), y, k4[i]));
     flower(at(620), 1130, st.slice(0, 3), { pool: { x0: at(300), x1: at(850) } });
     marks.middle = at(1200);
     flower(marks.middle, 1040, st.slice(3, 5), { phase: paced(550), pool: { x0: at(850), x1: at(1560) } });
     flower(at(1840), 1140, st.slice(5), { phase: paced(1260), pool: { x0: at(1560), x1: at(2170) } });
     up.forEach(([dx, y], i) => petal(at(dx), y, i % 2 ? 100 : 74));
-    petal(at(120), 1010); petal(at(700), 1130); petal(at(1120), 1040, 60); petal(at(1280), 1040, 60); petal(at(1750), 1140); petal(at(2240), 1080); petal(at(2660), 1140);
+    petal(at(120), 1010); petal(at(700), 1130); petal(at(1120), 1040, 60); petal(at(1280), 1040, 60); petal(at(1750), 1140); petal(at(2280), 1080);
     say(at(420), LINES_58.stare, 'Dot'); say(at(1920), LINES_58.stare2, 'Dot');
-    x = at(2710); b.x1 = x;
+    x = at(2440); b.x1 = x;
   }
 
   // 5 TWO FLOWERS breathe against each other; the shade under them
   beat('5 two flowers');
   {
-    road(360, 1200, 220); petal(x - 80, 1200);
-    const lip = x, low = 1400;
+    road(300, 1150, 245); petal(x - 80, 1150);
+    const lip = x, low = 1330;
     foot = x - 60;
-    const down = run('bllb', [1190, 1208, 1228, 1240]);
-    shelf(x, x + 90, 1250); x += 90;
-    flower(foot, 1200, down, { pool: { x0: foot - 80, x1: x } });
+    const down = run('bllb', [1138, 1122, 1112, 1104]);
+    shelf(x, x + 90, 1100); x += 90;
+    flower(foot, 1150, down, { pool: { x0: foot - 80, x1: x } });
     // (the longest gap: the steam under it)
-    marks.steam = x + 150;
-    b.steam = [{ x: marks.steam, floor: Y(low), top: Y(1040) }];
-    petal(marks.steam, 1250, 110); petal(marks.steam, 1250, 180); petal(marks.steam, 1400, 60);
-    x += 300;
+    marks.steam = x + 131;
+    b.steam = [{ x: marks.steam, floor: Y(low), top: Y(920) }];
+    petal(marks.steam, 1100, 110); petal(marks.steam, 1100, 180); petal(marks.steam, low, 60);
+    x += 262;
     const at = x;
-    shelf(x, x + 120, 1180); x += 120;
-    flower(at + 60, 1180, run('sblb', [1168, 1115, 1105, 1052]), { phase: 0.5, pool: { x0: at, x1: x } });
-    // (the shade: steps out at both ends; the stump the light can't reach, the album in the fern beside it)
-    floor(lip, lip + 80, 1270); floor(lip + 80, lip + 160, 1335); floor(lip + 160, x - 220, low); floor(x - 220, x - 145, 1310); floor(x - 145, x - 72, 1220); floor(x - 72, x, 1135);
-    marks.stump = lip + 300;
+    // (a broad ledge, higher: the steam carries an open leaf up and over onto it; a small one he would sail past)
+    floor(x, x + 340, 1060, { thin: 40 }); petal(x + 150, 1060); x += 340;
+    flower(at + 280, 1060, run(easy ? 'sblb' : 'ssbl', [1048, 1010, 975, 938]), { phase: 0.5, pool: { x0: at, x1: x } });
+    // THE SHADE, the brave way: down beside the steam, over crumbling bark under the light's own steps, to the stump the light can't reach and
+    // the album in the fern by it; the same way back, and the steam up. (Easy: one floor under it all, steps out at both ends)
+    if (easy) { floor(lip, lip + 80, 1240); floor(lip + 80, x - 288, low); floor(x - 288, x - 216, 1245); floor(x - 216, x - 144, 1160); floor(x - 144, x - 72, 1080); floor(x - 72, x, 1003); }
+    else { floor(lip, lip + 240, low); crumb(lip + 330, lip + 410, low - 5); crumb(lip + 490, lip + 570, low - 15); crumb(lip + 655, lip + 735, low - 5); floor(marks.steam - 145, marks.steam + 145, low); }
+    marks.stump = lip + (easy ? 300 : 60);
+    const fern = lip + (easy ? 480 : 165);
     b.stumps = [{ x: marks.stump, floor: Y(low), id: 'shade' }];
-    b.ferns = [{ x: lip + 480, floor: Y(low) }];
-    b.finds = [{ id: 'w5_book', x: lip + 480, floor: Y(low) }];
-    petal(lip + 40, 1270, 50); petal(lip + 120, 1335, 50); petal(lip + 1500, low); petal(lip + 1680, low);
+    b.ferns = [{ x: fern, floor: Y(low) }];
+    b.finds = [{ id: 'w5_book', x: fern, floor: Y(low) }];
+    if (easy) { petal(lip + 40, 1240, 50); petal(lip + 1500, low); petal(lip + 1680, low); }
+    else { petal(lip + 370, low, 60); petal(lip + 530, low, 80); petal(lip + 695, low, 60); }
     b.x1 = x;
   }
-  road(280, 1050, 120); petal(x - 60, 1050);
+  road(200, 930, 40); petal(x - 60, 930);
   {
     // two steps down; then the leaves again, over moss, up to a bank no leap with the leaf held reaches while they are shut
-    road(200, 1120); road(240, 1190); petal(x - 330, 1120); petal(x - 100, 1190);
+    road(160, 1070); road(240, 1190, 60); petal(x - 330, 1070); petal(x - 100, 1190);
     const lip = x, far = lip + 584;
     const tune: Array<[number, number]> = [[1184, 0], [1152, 2], [1122, 4], [1134, 3]];
     b.pads = [{ id: 'three', at: tune.map(([y, n], i) => ({ x: lip + 72 + 144 * i, y: Y(y), n })) }];
-    floor(lip, far, 1430, { soft: true }); floor(lip, lip + 65, 1270); floor(lip + 65, lip + 130, 1350);
+    if (easy) { floor(lip, far, 1430, { soft: true }); floor(lip, lip + 65, 1270); floor(lip + 65, lip + 130, 1350); }
     tune.forEach(([y], i) => petal(lip + 72 + 144 * i, y, i % 2 ? 100 : 74));
     x = far;
-    road(260, 1104, 150); petal(x - 60, 1104); road(200, 1200);
+    road(200, 1104, 120); petal(x - 60, 1104); road(140, 1200);
   }
 
   // 6 THE DARK FLOWER, the lowest place
   beat('6 the dark flower');
   {
-    road(420, 1290); petal(x - 300, 1290);
+    road(360, 1290); petal(x - 300, 1290);
     marks.dark = x - 240;
     const ys = [1285, 1250, 1212];
     flower(marks.dark, 1290, ys.map((y, i) => ({ x: x + OFF + W / 2 + i * APART, y: Y(y) })), { dark: true });
@@ -189,21 +203,25 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     say(x + 60, LINES_58.light, 'Pokey'); say(x + 60 + NEXT_LINE, LINES_58.light2, 'Dot');
     road(340, 1200, 220);
     const x0 = x;
-    floor(x0, x0 + 820, 1290); floor(x0 + 820, x0 + 1100, 1210); shelf(x0 + 80, x0 + 430, 1150); shelf(x0 + 520, x0 + 1000, 1082);
-    petal(x0 + 40, 1200, 90); petal(x0 + 180, 1150); petal(x0 + 340, 1150); petal(x0 + 475, 1120, 100); petal(x0 + 640, 1082); petal(x0 + 800, 1082); petal(x0 + 960, 1082);
-    petal(x0 + 300, 1290); petal(x0 + 560, 1290);
+    if (easy) { floor(x0, x0 + 820, 1290); floor(x0 + 820, x0 + 1100, 1210); shelf(x0 + 80, x0 + 430, 1150); shelf(x0 + 520, x0 + 1000, 1082); }
+    else {
+      // (Normal: out of the dark over open valley, on boughs that crumble; one that holds, halfway)
+      crumb(x0 + 90, x0 + 200, 1190); crumb(x0 + 285, x0 + 395, 1150); shelf(x0 + 490, x0 + 640, 1125); crumb(x0 + 725, x0 + 825, 1085); crumb(x0 + 910, x0 + 1010, 1098);
+    }
+    petal(x0 + 40, 1200, 90); petal(x0 + 150, 1150, 60); petal(x0 + 345, 1130, 60); petal(x0 + 550, 1100); petal(x0 + 760, 1062, 60); petal(x0 + 942, 1082, 60);
+    if (easy) { petal(x0 + 300, 1290); petal(x0 + 560, 1290); }
     x = x0 + 1100; b.x1 = x;
   }
 
   // 7 THE FULL ASK
   beat('7 the full ask');
   /** flowers one after another, each on the bark before its steps, each lit as he comes to it */
-  const wave = (groups: Array<[kinds: string, ys: number[], isle?: number]>, y0: number) => {
+  const wave = (groups: Array<[kinds: string, ys: number[], isle?: number]>, y0: number, apart = APART) => {
     const x0 = x;
     let on = y0;
     for (const [kinds, ys, isle] of groups) {
       const f = x - ISLE / 2, y = on, from = x;
-      const st = run(kinds, ys);
+      const st = run(kinds, ys, apart);
       flower(f, y, st, { phase: paced(from - x0), pool: { x0: f - 80, x1: x } });
       if (isle !== undefined) { shelf(x, x + ISLE, isle); x += ISLE; on = isle; }
     }
@@ -211,28 +229,31 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   };
   road(340, 1120, 220); petal(x - 200, 1120);
   wave([['bllb', [1095, 1048, 1060, 1010], 1008], ['llb', [1015, 965, 940], 944], ['llb', [952, 900, 878]]], 1120);
-  road(340, 878, 60); petal(x - 180, 878); road(280, 890); petal(x - 150, 890);
+  road(340, 878, 60); petal(x - 180, 878); road(280, 890, 170); petal(x - 60, 890);
   {
     const lip = x;
     b.pads = [{ id: 'five', at: ([[884, 0], [834, 4], [876, 1, true], [812, 6], [846, 2]] as Array<[number, number, true?]>).map(([y, n, w], i) => ({ x: lip + 66 + 110 * i, y: Y(y), n, ...(w ? { with: true as const } : {}) })) }];
     petal(lip + 66, 884, 74); petal(lip + 180, 834, 90); petal(lip + 396, 812, 90); petal(lip + 530, 846, 90);
-    x = lip + 584; b.x1 = x;
+    // THE CRUX (the leaves, then the wave, no bark to wait on but two islets): the flag is right before the leaves
+    x = lip + 584;
+    shelf(x, x + ISLE, 804); x += ISLE; b.x1 = x;
   }
-  road(320, 804, 160); petal(x - 60, 804); road(280, 740, 150); petal(x - 210, 740);
-  wave([['bllb', [730, 675, 672, 617], 612], ['llb', [602, 598, 543], 538], [easy ? 'sbb' : 'ssb', [530, 526, 471]]], 740);
-  road(340, 460, 60); petal(x - 180, 460);
+  wave([['llb', [762, 708, 654], 648], [easy ? 'sbb' : 'ssb', [602, 550, 504]]], 804, easy ? APART : 200);
+  // (Easy's hops are shorter: its bank begins where Normal's does)
+  if (easy) { floor(x, x + 180, 508); x += 180; }
+  road(340, 508, 60); petal(x - 180, 508);
 
   // 8 WHERE SHE STOPPED
   beat('8 where she stopped');
-  road(320, 395, 300); petal(x - 200, 395);
+  road(320, 443, 300); petal(x - 200, 443);
   marks.carving = x + 170;
-  b.carvings = [{ x: marks.carving, floor: Y(435), warn: 'look' }];
-  // (both said well before the walk: nothing is on the screen when he turns away)
-  say(marks.carving + 20, LINES_58.here, 'Pokey'); say(marks.carving + 20 + NEXT_LINE, LINES_58.here2, 'Dot');
-  road(700, 435); road(320, 407); road(760, GREAT);
+  b.carvings = [{ x: marks.carving, floor: Y(483), warn: 'look' }];
+  road(700, 483); road(320, 455); road(760, GREAT);
   // (the last petal before the walk, far enough back that its +100 is gone by his first step: nothing shows in the walk)
   petal(x - 200, GREAT);
   marks.flower = x - 330; marks.lip = x;
+  // (past the tree, then before the great flower: the piece closes any card 260 px before it, and nothing shows from the lip on, w5Moon.ts)
+  say(marks.flower - 250 - NEXT_LINE, LINES_58.here, 'Pokey'); say(marks.flower - 250, LINES_58.here2, 'Dot');
   // (THE QUIET PLACE goes here when the join brings ENG-W5E's row: beat.quiet, from marks.carving - 300 to marks.lip + 1800, at marks.flower)
 
   // 9 HE WALKS ON

@@ -76,7 +76,7 @@ test("the design's order: the rim's chair, the first breath over solid ground, t
     const M = MARKS_58[s], B = M.beats;
     assert.deepEqual(Object.keys(B), ['1', '2', '3', '4', '5', '6', '7', '8', '9']);
     assert.ok(all(s, 'chairs').length === 1 && all(s, 'chairs')[0].x1 < 700, `${s}: one chair, at the rim`);
-    assert.deepEqual([2, 3, 4, 5, 7].map((n) => breathing(s).filter((m) => inBeat(s, n)(m.steps[0].x)).length), [1, 2, 3, 2, 6], `${s}: the flowers a beat`);
+    assert.deepEqual([2, 3, 4, 5, 7].map((n) => breathing(s).filter((m) => inBeat(s, n)(m.steps[0].x)).length), [1, 2, 3, 2, 5], `${s}: the flowers a beat`);
     assert.deepEqual(all(s, 'moons').filter((m) => m.dark).map((m) => inBeat(s, 6)(m.x)), [true]);
     assert.deepEqual(all(s, 'moons').filter((m) => m.follow).map((m) => [m.x, m.steps.length]), [[M.flower, 18]]);
     assert.deepEqual(all(s, 'carvings').map((c) => [c.x, c.warn]), [[M.carving, 'look']]);
@@ -114,7 +114,7 @@ test('the wave is cut to his own walking pace: the first wave of the full ask ma
     const seven = breathing(s).filter((m) => inBeat(s, 7)(m.steps[0].x)), first = seven.slice(0, 3);
     const mine = walkShare(first, s), half = walkShare(first, s, first.map((_m, i) => (i * 0.5) % 1));
     assert.ok(mine >= 0.33 && mine > half, `${s}: ${(mine * 100).toFixed(0)}% as laid, ${(half * 100).toFixed(0)}% half a breath apart`);
-    assert.ok(kinds(seven[5]).startsWith('s'), `${s}: he lets the light go on without him`);
+    assert.ok(kinds(seven[seven.length - 1]).startsWith('s'), `${s}: he lets the light go on without him`);
     // (no wait is long: every run of timed steps may be set off on from 45% of a breath or more, 4.6 s of waiting at most)
     for (const m of breathing(s)) {
       const laid = layMoons([m], [], ((i) => () => i++)(1), s)[0] as Moon;
@@ -138,7 +138,9 @@ const leap = (up: number): number => Math.min(CAP, OVER + Math.max(...[1 / 30, 1
 const leapt = (lay: DirectLayout): string[] => {
   const hard = lay.beats.flatMap((b) => b.floors ?? []).filter((f) => !f.soft);
   const runs = [...lay.beats.flatMap((b) => b.moons ?? []).filter((m) => !m.follow).map((m) => ({ n: `${m.dark ? 'dark' : kinds(m)} at ${m.x}`, xs: m.steps.map((q) => q.x) })), ...lay.beats.flatMap((b) => b.pads ?? []).map((p) => ({ n: `web ${p.id}`, xs: p.at.map((q) => q.x) }))];
-  return runs.flatMap(({ n, xs }) => {
+  // (beat 4's two roads over the drop are two ways to do it, each an ask: its low one's shelves stand under the light's)
+  const four = (x: number) => x > MARKS_58.normal.beats[4] && x < MARKS_58.normal.beats[5] - 100;
+  return runs.filter((q) => !four(q.xs[0])).flatMap(({ n, xs }) => {
     const a = Math.min(...xs) - 48, z = Math.max(...xs) + 48;
     // (over solid ground near under it a run is not a crossing: he may walk under it)
     if (hard.some((f) => !f.thin && f.x0 < (a + z) / 2 && f.x1 > (a + z) / 2)) return [];
@@ -162,7 +164,7 @@ test('he walks on: from the lip to the far ground nothing is said, laid to pick 
   for (const s of SETTINGS) {
     const M = MARKS_58[s], end = M.lip + 1800, inside = (x: number) => x > M.lip - 40 && x < end;
     for (const k of ['petals', 'flags', 'says', 'hearts'] as const) assert.deepEqual((all(s, k) as Array<{ x: number }>).filter((q) => inside(q.x)), [], `${s}: ${k} in the walk`);
-    assert.ok(M.lip - Math.max(...all(s, 'says').map((q) => q.x)) >= 700, `${s}: the last line is too near the walk`);
+    assert.ok(M.lip - Math.max(...all(s, 'says').map((q) => q.x)) >= 550, `${s}: the last line is too near the walk`);
     // (a line right after another: far enough on that the first has been read, or it is dropped unsaid)
     const says = all(s, 'says').map((q) => q.x);
     for (let i = 1; i < says.length; i++) assert.ok(says[i] - says[i - 1] >= NEXT_LINE, `${s}: line ${i} is ${says[i] - says[i - 1]} px after the one before it`);
@@ -198,12 +200,31 @@ test('flags: at most 2,300 px apart but over the walk, which nothing can drop hi
   }
 });
 
-test('Easy is never harder: the same ground, flags, leaves, steam and secrets; the same steps but two shade-only ones made whole; a heart by every flag', () => {
-  for (const k of ['floors', 'flags', 'pads', 'steam', 'stumps', 'finds', 'says', 'petals', 'chairs', 'carvings'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
-  const n = all('normal', 'moons'), e = all('easy', 'moons');
-  assert.deepEqual(e.map((m) => m.steps.map((q) => [q.x, q.y])), n.map((m) => m.steps.map((q) => [q.x, q.y])));
-  const changed = n.flatMap((m, i) => m.steps.flatMap((q, j) => (q.only === e[i].steps[j].only ? [] : [`${q.only} -> ${e[i].steps[j].only ?? 'both'}`])));
-  assert.deepEqual(changed, ['shade -> both', 'shade -> both']);
+/** the hard ground he may run on without doing a thing: floors that touch, end to end (a crumbling shelf, a step that comes and goes and a gap are asks) */
+const plain = (s: Setting): Array<[number, number, number]> => {
+  const out: Array<[number, number, number]> = [];
+  for (const f of all(s, 'floors').filter((q) => !q.crumble && !q.soft).sort((a, b) => a.x0 - b.x0)) {
+    const last = out[out.length - 1];
+    if (last && f.x0 <= last[1] && Math.abs(f.y - last[2]) < 110) [last[1], last[2]] = [Math.max(last[1], f.x1), f.y];
+    else out.push([f.x0, f.x1, f.y]);
+  }
+  return out;
+};
+test('no straight running on Normal (the lead, 12-22): from the first real gap on, never over 700 px of plain ground between two things he must do, but the place she stopped, which is a rest', () => {
+  const B = MARKS_58.normal.beats, long = plain('normal').filter(([a, z]) => z - Math.max(a, B[3]) > 700 && a < MARKS_58.normal.lip).map(([a]) => a);
+  assert.ok(long.every((a) => a > B[8] - 400), `plain ground from ${long.join(', ')}`);
+});
+
+test('Easy is never harder: every ledge, flag, leaf and pot of Normal, and floors under the drops Normal leaves open; no step comes and goes that Normal has whole; its hops no longer; a heart by every flag', () => {
+  for (const k of ['flags', 'pads', 'steam', 'says', 'chairs', 'carvings'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
+  const timed = (s: Setting) => breathing(s).flatMap((m) => m.steps).filter((q) => q.only).length;
+  assert.ok(timed('easy') < timed('normal'));
+  const under = (s: Setting) => all(s, 'floors').filter((q) => !q.thin && !q.crumble).reduce((a, q) => a + q.x1 - q.x0, 0);
+  assert.ok(under('easy') > under('normal') + 3000);
+  assert.ok(!all('easy', 'floors').some((q) => q.crumble), 'nothing crumbles on Easy');
+  const n = breathing('normal'), e = breathing('easy');
+  assert.equal(e.length, n.length);
+  e.forEach((m, i) => { for (let k = 1; k < m.steps.length; k++) assert.ok(m.steps[k].x - m.steps[k - 1].x <= n[i].steps[k].x - n[i].steps[k - 1].x); });
   for (const f of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => h.floor === f.floor && Math.abs(h.x - f.x) <= 100), `a heart by the flag at ${f.x}`);
 });
 

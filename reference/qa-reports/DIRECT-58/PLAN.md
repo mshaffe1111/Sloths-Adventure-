@@ -6,12 +6,19 @@ base is the join. Until it comes: `draft/level58.ts.txt` (the level), `draft/wor
 **Next step, when J3 of the join is on origin (t-eng-w5join), in one pass:**
 1. Merge it into t-direct-58. Put `draft/level58.ts.txt` at src/game/direct/level58.ts, `draft/directLevel58.test.ts.txt` at src/game/, apply
    `draft/words.diff`, add the line in direct/registry.ts.
-2. Add the rows the pieces now have: `light: [{ x: 0, mood: 'moon' }]`; the middle flower of beat 4 `size: 1.5`; `s58light` on `'moon:light-gone'`
-   (its x and `s58light2`'s stay NEXT_LINE apart); the trampled ground and grey thread in beat 8; the quiet place on beat 8:
-   `quiet: [{ x0: marks.carving - 300, x1: marks.lip + 1800, line: 'lullaby.thorn', at: marks.flower, once: true }]`.
+2. Add the rows the pieces now have: `light: [{ x: 0, mood: 'moon' }]`; beat 4's middle flower `size: 1.5`; `s58light` on `'moon:light-gone'`; on the great
+   flower's row `waited: { worn: marks.flower + 120, strand: marks.flower - 210 }`; the quiet place on beat 8 (`quiet: [{ x0: marks.carving - 300,
+   x1: marks.lip + 1800, line: 'lullaby.thorn', at: marks.flower, once: true }]`; the walk's own silence is built into the piece, 68c87905e1). A fall
+   costs one heart and puts him back on his ledge (ENG-W5T, in J3).
 3. Ask ENG-LIGHT for one look at 3a, 7a and 9c under the moon. Upright, one petal toward the shade must show from the road in 5.
 4. Tests that name the old 5-8: castEngine:47, stageSheets:58, dipWayOut:14 (and stageGenerator.ts:3105). Then the bar, once.
 **Waiting on ENG-W5H:** nothing on screen during the walk; validateStage crossing the dark flower's steps (test 11 is red until then, 10 of 11 pass).
+**HARDER (Matt, 12-22; the draft now).** Cost nothing before: every beat but the drops of 3 and 7. Now, on Normal: 3 and 4 over open valley, 4's low road
+crumbles; 5 over a drop, the steam the way up to a broad ledge; THE BRAVE WAY down beside the steam, over crumbling bark, to the stump and the album; the
+leaves over a drop; 6's way out on crumbling boughs; THE CRUX in 7: five leaves straight into the wave, longer and steeper hops, the flag right before
+it. No plain ground over 700 px from beat 3 to the place she stopped (test 10). Easy keeps a floor under all of it but 3 and 7.
+**Owed:** the tries lost are under the table (kid 0 to 1, adult 0; `draft/bots-harder.txt`): the bots read the light's timing perfectly.
+
 **Proved on the page** (`draft/lines-*-after.txt`): all six lines said once, in order, adult Normal upright and kid Easy sideways. For a player who
 never stops, the last one comes up about a second before the walk.
 
