@@ -60,12 +60,8 @@ export function w5Laid(s: ReturnType<typeof generateStage>): Array<{ row: string
     ...[...(g?.pourers ?? []).map((q) => ({ x: (q.x0 + q.x1) / 2, y: q.y })), ...(g?.cuppers ?? [])].map((q) => ({ row: 'butlers2', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     ...(g?.thirsty ?? []).map((q) => ({ row: 'thirsty', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     ...(g?.tugs ?? []).map((q) => ({ row: 'tugs', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
-    // (a flower's steps come and go: every one that is there as the stage starts is reached; one with none yet, the dark or the great one, stands within
-    //  a hop of ground he reaches)
-    ...(w.moons ?? []).map((q) => {
-      const ids = q.steps.flatMap((k) => [k.petal, k.bark]).filter((i) => i !== undefined && s.platforms.some((p) => p.id === i && !p.broken));
-      return { row: 'moons', at: `${q.x}`, reached: ids.length ? ids.every((i) => reach.has(i as number)) : q.steps.some((k) => plats.some((p) => k.x > p.x - 260 && k.x < p.x + p.width + 260 && Math.abs(p.y - k.y) < 160)) };
-    }),
+    // (a flower's steps come and go; the level check counts each as there, one place a step: comesAndGoes.ts asIfThere)
+    ...(w.moons ?? []).map((q) => ({ row: 'moons', at: `${q.x}`, reached: q.steps.every((k) => reach.has((k.bark ?? k.petal) as number)) })),
     ...(w.rooms?.rooms ?? []).map((q) => ({ row: 'rooms', at: `${q.x0}..${q.x1}`, reached: floorAt(q.door.x, q.door.floor) && floorAt(q.out.x, q.out.floor) })),
     ...(d?.posts ?? []).map((q) => ({ row: 'posts', at: `${q.x}`, reached: plats.some((p) => Math.abs(p.y - q.y) < 1 && q.x >= p.x && q.x <= p.x + p.width) })),
     ...(d?.steams ?? []).map((q) => ({ row: 'steam', at: `${q.x}`, reached: plats.some((p) => Math.abs(p.y - q.floor) < 1 && q.x >= p.x && q.x <= p.x + p.width) })),
