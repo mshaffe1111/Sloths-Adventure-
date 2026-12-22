@@ -23,7 +23,7 @@ import { BUBBLE_TAG_H, fallbackSafeArea, placeBubble, type Rect } from './dotGui
 import { SEAMSTRESS } from './w5Kit.ts';
 import { SEAM_STILL, seamTop } from './w5Creatures.ts';
 import { SEAMSTRESS_FRAMES } from './seamstressAtlasData.ts';
-import { W5_LESSON_ORCHID } from './w5Stages.ts';
+import { W5_LESSON_ORCHID } from './gen2/worlds/w5.ts';
 import { MEECA_CARD, MEECA_SAY } from './meecaLines.ts';
 import { LEVEL_54 } from './direct/level54.ts';
 import type { Platform } from './types.ts';

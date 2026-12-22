@@ -105,7 +105,8 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
 test('plants and payoffs are where the story needs them', () => {
   // Dot's pouch is seen before the scene that explains it (world 5 halfway), and again after
   assert.match(stageLine(3, 3)!.text, /pouch/);
-  assert.match(stageLine(5, 8)!.text, /still there/);
+  // (said on 5-7, not 5-8, since the lead's ruling of 12-22: the plant is kept word for word, only its place moved)
+  assert.match(stageLine(5, 7)!.text, /still there/);
   assert.match(stageLine(9, 6)!.text, /pouch/);
   // his tail: denial before the halfway scene in world 4, the bare patch after it
   assert.match(stageLine(4, 3)!.text, /tail/);

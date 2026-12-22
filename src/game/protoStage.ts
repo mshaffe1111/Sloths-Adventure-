@@ -34,7 +34,6 @@ import { buildStiltClimb } from './w6Stages.ts';
 import { buildSlideStage } from './w7Slide.ts';
 import { buildLanternRun } from './w8Lantern.ts';
 import { buildAerie } from './w4Stage49.ts';
-import { buildW5Stage } from './w5Stages.ts';
 import type { FruitTree, W4Extras } from './w4Play.ts';
 import type { Waterfall } from './waterfalls.ts';
 import type { Capuchin } from './capuchin.ts';
@@ -56,8 +55,7 @@ import { addKitPlatforms, roomBox, type Anchor, type KitExtras, type RoomSpec, t
 /** every stage built the new way so far (behind the New stages switch): stage id -> its plan */
 export type StagePlan = '1-1' | '1-9' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9' | '4-1' | '4-2' | '4-3' | '4-4' | '4-5' | '4-6' | '4-7' | '4-8' | '4-9' | '5-1' | '5-2' | '5-3' | '5-4' | '5-5' | '6-8' | '7-4' | '8-4' | '5-8';
 export const HAND_STAGES: Record<string, StagePlan> = { '1-1': '1-1', '3-2': '3-2', '3-3': '3-3', '3-4': '3-4', '3-5': '3-5', '3-6': '3-6', '3-7': '3-7', '3-8': '3-8', '3-9': '3-9', '4-1': '4-1', '4-2': '4-2', '4-3': '4-3', '4-4': '4-4', '4-5': '4-5', '4-6': '4-6', '4-7': '4-7', '4-8': '4-8', '4-9': '4-9', '5-1': '5-1', '5-2': '5-2', '5-3': '5-3', '5-4': '5-4', '6-8': '6-8' };
-// 5-5 Caught in Silk (w5Stages.ts): the cocoons and the pouch scene
-HAND_STAGES['5-5'] = '5-5';
+HAND_STAGES['5-5'] = '5-5'; // (the direct level direct/level55.ts)
 HAND_STAGES['5-8'] = '5-8'; // (the direct level direct/level58.ts)
 // 7-4 The Way Down (Matt, 2026-10-29: not a climb; the floor crumbles into a slide seen from behind: w7Slide.ts)
 HAND_STAGES['7-4'] = '7-4';
@@ -526,7 +524,6 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
   if (plan === '7-4') return buildSlideStage(config, seed);
   if (plan === '8-4') return buildLanternRun(config, seed);
   if (plan === '4-9') return buildAerie(config, seed);
-  if (plan === '5-5') return buildW5Stage(config, seed, plan);
   if (plan === '6-8') return buildStiltClimb(config, seed);
   const R = stream(seed);
   const P: Platform[] = [];

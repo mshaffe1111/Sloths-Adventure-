@@ -539,7 +539,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.5-2", "5-2", "wayside", "story", "I keep thinking about that table, set for two. A trap only needs one cup.", "That table was set for two. A trap only needs one cup.", null, null, null],
   ["way.5-3", "5-3", "wayside", "story", "Somebody baked all night for this. Nobody came.", "Somebody baked all night for this. Nobody came.", null, null, null],
   ["way.5-6", "5-6", "wayside", "story", "I started carving her a reply on a branch. I'm up to \"M.\" It's a good M.", "Carving her a reply. I'm up to \"M.\" It's a good M.", null, null, null],
-  ["way.5-7", "5-7", "wayside", "story", "Every thread here hums when you step on it. Walk like you owe the place money.", "Every thread hums. Walk like you owe the place money.", null, null, null],
+  ["way.5-7", "5-7", "wayside", "story", "I'm just checking it's still there. It's still there... I'm going to check again.", "Just checking it's still there, it's there, it's there, I'll check again.", null, null, null],
   ["way.6.hurt0", "", "wayside", "story", "The water's watching. Don't give it anything to talk about.", "The water's watching. Don't give it anything to talk about.", null, null, null],
   ["way.6.hurt1", "", "wayside", "story", "Up, up, before the mangrove gets ideas.", "Up, up, before the mangrove gets ideas.", null, null, null],
   ["way.6.hurt2", "", "wayside", "story", "The petal warms against his wrist until he is on his feet again.", "The petal warms on his wrist until he's back on his feet.", null, null, null],

@@ -11,7 +11,7 @@
  *   4. Hits from behind: a spider's rush went on after he got past it, turning to bite his back with no warning of its own. A rush is
  *      one way now (w5Kit SPIDER5.past): coming back takes a new crouch, in view.
  */
-import { stepToy, softChair, W5_HAND, w5Where } from './w5FindHarness.ts';
+import { dipToy, stepToy, softChair, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -21,13 +21,11 @@ import { DOUBLE_RISE, JUMP_RISE, PHYS, secondJumpV } from './physics.ts';
 import { SOFT, SPIDER5, W5_TEACH, newGate, stepGate, type W5Extras } from './w5Kit.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_DOT_LINES } from './w5Lines.ts';
-import type { W5Info } from './w5Stages.ts';
 import type { Enemy, Platform } from './types.ts';
 
 const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
 /** behind the spider (px past its middle, the far side from where it crouched facing him): bitten there, it came at his back */
 const BEHIND = 8;
-type Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info; proto: { w5: W5Extras } };
 
 /** a thumb on the glass: the touch jump help (jumpHelp.ts) is the game's own */
 function touch(sim: RealPlay) {
@@ -138,17 +136,12 @@ test('in the real engine: a step only the second jump climbs (125 and 138 px, th
 
 // ───────────────────────────── 2. dips ─────────────────────────────
 
-/** every soft pit in a stage: its near edge and far bank */
-function pitsOf(st: Built): Array<{ edge: number; far: number }> {
-  return [...st.w5info.gaps];
-}
-
 /**
  * dropped into the dip at its near side, a one-thumb player: he steers to the next face, lifts his thumb and flicks straight up, and
  * does it again at each face. How many flicks it took to stand on the ground past the dip (-1: never)
  */
-function leaveDip(id: string, seed: number, pit: { edge: number; far: number }, stillFirst = 0): { flicks: number; steps: number } {
-  const sim = touch(new RealPlay(id, seed));
+function leaveDip(base: RealPlay, pit: { edge: number; far: number }, stillFirst = 0): { flicks: number; steps: number } {
+  const sim = touch(base);
   const x0 = pit.edge + 24;
   const under = sim.platforms.filter((q) => q.y > G && q.x <= x0 && q.x + q.width >= x0);
   const floorY = Math.min(...under.map((q) => q.y));
@@ -180,22 +173,12 @@ function leaveDip(id: string, seed: number, pit: { edge: number; far: number }, 
   return { flicks: -1, steps };
 }
 
-test('World 5\'s dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-5)', () => {
+test('World 5\'s dips (a dip toy: a 110 px pit with one step and with two): with the thumb lifted, one plain flick climbs each step out, with silk on him or not', () => {
   const bad: string[] = [];
-  let dips = 0;
-  for (const id of ['5-5']) {
-    for (const seed of SEEDS.slice(0, 4)) {
-      const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as Built;
-      for (const pit of pitsOf(st)) {
-        dips++;
-        for (const still of [0, 4]) {
-          const r = leaveDip(id, seed, pit, still);
-          if (r.flicks !== r.steps) bad.push(`${id} seed ${seed}: the dip ${pit.edge}..${pit.far}${still ? ', silk on him' : ''}: ${r.flicks < 0 ? 'never out' : `${r.flicks} flicks`} for ${r.steps} steps`);
-        }
-      }
-    }
+  for (const ups of [[55], [40, 75]]) for (const still of [0, 4]) {
+    const toy = dipToy(ups), r = leaveDip(toy.sim, toy.pit, still);
+    if (r.flicks !== r.steps || r.steps !== ups.length + 1) bad.push(`steps ${ups.join(', ')}${still ? ', silk on him' : ''}: ${r.flicks < 0 ? 'never out' : `out in ${r.flicks} flicks`} for ${r.steps} steps`);
   }
-  assert.ok(dips > 40, `${dips} dips`);
   assert.deepEqual(bad, []);
 });
 
