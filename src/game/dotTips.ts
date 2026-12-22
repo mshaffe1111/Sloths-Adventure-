@@ -82,6 +82,11 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   // (ENG-W5E)
   'w5.pads': 'leafPad',
   'w5.silkline': 'silkLine',
+  'w5.jelly': 'jelly', 'w5.cookie': 'cookie', 'w5.shell': 'shell', // (ENG-W5D)
+  // [ENG-W5F]
+  'w5.post': 'orchidPost',
+  'w5.warmSteam': 'warmSteam',
+  'w5.plant': 'orchidPlant',
   'w5.chair': 'chair',
   'w5.cake': 'cake',
   'w5.ate': 'cake',

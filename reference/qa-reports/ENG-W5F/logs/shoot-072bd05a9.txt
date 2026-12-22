@@ -1,0 +1,52 @@
+shot pics-steam/1-steady-teapot-from-the-bank-sideways.png {"x":880,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-posts/1-golden-post-ahead-sideways.png {"x":290,"y":900,"g":true} {"posts":["whole 0.00","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":160}
+shot pics-posts/1-golden-post-ahead-upright.png {"x":290,"y":900,"g":true} {"posts":["whole 0.00","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":160}
+shot pics-steam/1-steady-teapot-from-the-bank-upright.png {"x":880,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-steam/2-him-beside-the-pot-sideways.png {"x":1130,"y":1080,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-posts/2-standing-at-it-saved-sideways.png {"x":606,"y":900,"g":true} {"posts":["whole 0.00","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":620}
+shot pics-steam/2-him-beside-the-pot-upright.png {"x":1130,"y":1080,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-steam/3-riding-up-sideways.png {"x":1235,"y":702,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-posts/2-standing-at-it-saved-upright.png {"x":606,"y":900,"g":true} {"posts":["whole 0.00","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":620}
+shot pics-steam/3-riding-up-upright.png {"x":1235,"y":710,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-posts/3-holding-the-crouch-sideways.png {"x":606,"y":900,"g":true} {"posts":["whole 0.63","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":620}
+shot pics-posts/3-holding-the-crouch-upright.png {"x":606,"y":900,"g":true} {"posts":["whole 0.63","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":620}
+shot pics-steam/4-at-the-top-sideways.png {"x":1250,"y":496,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-posts/4-the-orchid-to-his-satchel-upright.png {"x":606,"y":900,"g":true} {"posts":["bare 0.00","whole 0.00"],"picked":1,"carries":1,"of":2,"cp":160}
+shot pics-posts/4-the-orchid-to-his-satchel-sideways.png {"x":606,"y":900,"g":true} {"posts":["bare 0.00","whole 0.00"],"picked":1,"carries":1,"of":2,"cp":160}
+shot pics-steam/4-at-the-top-upright.png {"x":1250,"y":496,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-steam/5-drifting-off-onto-the-ledge-sideways.png {"x":1380,"y":526,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-steam/5-drifting-off-onto-the-ledge-upright.png {"x":1370,"y":520,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-posts/5-the-post-after-upright.png {"x":606,"y":900,"g":true} {"posts":["bare 0.00","whole 0.00"],"picked":1,"carries":1,"of":2,"cp":160}
+shot pics-posts/5-the-post-after-sideways.png {"x":606,"y":900,"g":true} {"posts":["bare 0.00","whole 0.00"],"picked":1,"carries":1,"of":2,"cp":160}
+shot pics-baskets/1-the-row-from-the-lip-upright.png {"x":930,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-baskets/1-the-row-from-the-lip-sideways.png {"x":930,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/1-resting-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-baskets/2-him-on-a-basket-upright.png {"x":1200,"y":880,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-baskets/3-gliding-to-the-next-upright.png {"x":1467,"y":760,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-baskets/2-him-on-a-basket-sideways.png {"x":1200,"y":880,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2-lid-rattling-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-baskets/3-gliding-to-the-next-sideways.png {"x":1458,"y":766,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/1-resting-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-baskets/4-him-on-the-low-basket-upright.png {"x":1620,"y":960,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-baskets/4-him-on-the-low-basket-sideways.png {"x":1620,"y":960,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/3-pouring-high-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2-lid-rattling-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/4-pouring-low-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/3-pouring-high-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/5-thinning-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/4-pouring-low-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/6-riding-the-high-steam-upright.png {"x":1140,"y":597,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/5-thinning-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/6-riding-the-high-steam-sideways.png {"x":1140,"y":602,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+card upright 0.8 "DotDuck to plant one. It'll wake up."
+shot pics-dare/1-the-wilted-post-he-carries-one-upright.png {"x":4329,"y":1010,"g":true} {"posts":["bare 0.00","whole 0.00","bare 0.00"],"picked":1,"carries":1,"of":2,"cp":4000}
+shot pics-dare/2-planting-upright.png {"x":4772,"y":1010,"g":true} {"posts":["bare 0.00","whole 0.00","bare 0.63"],"picked":1,"carries":1,"of":2,"cp":4000}
+shot pics-dare/3-the-orchid-to-the-post-upright.png {"x":4772,"y":1010,"g":true} {"posts":["bare 0.00","whole 0.00","planted 0.00"],"picked":1,"carries":0,"of":2,"cp":4760}
+card sideways 0.8 "DotDuck to plant one. It'll wake up."
+shot pics-dare/1-the-wilted-post-he-carries-one-sideways.png {"x":4329,"y":1010,"g":true} {"posts":["bare 0.00","whole 0.00","bare 0.00"],"picked":1,"carries":1,"of":2,"cp":4000}
+shot pics-dare/4-awake-it-saves-him-upright.png {"x":4772,"y":1010,"g":true} {"posts":["bare 0.00","whole 0.00","planted 0.00"],"picked":1,"carries":0,"of":2,"cp":4760}
+shot pics-dare/2-planting-sideways.png {"x":4772,"y":1010,"g":true} {"posts":["bare 0.00","whole 0.00","bare 0.67"],"picked":1,"carries":1,"of":2,"cp":4000}
+shot pics-dare/3-the-orchid-to-the-post-sideways.png {"x":4772,"y":1010,"g":true} {"posts":["bare 0.00","whole 0.00","planted 0.00"],"picked":1,"carries":0,"of":2,"cp":4760}
+shot pics-dare/4-awake-it-saves-him-sideways.png {"x":4772,"y":1010,"g":true} {"posts":["bare 0.00","whole 0.00","planted 0.00"],"picked":1,"carries":0,"of":2,"cp":4760}
+shots 48
+no page errors

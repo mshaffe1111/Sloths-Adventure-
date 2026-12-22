@@ -28,7 +28,7 @@ export interface ChairRows { followers?: ChairStretch[]; dining?: DiningPiece[];
 const BACK_SEE = 420, BACK_AFTER = 4.5;
 const EDGE = 4;
 /** it has been out of his sight long enough to hop on the next beat (for its crouch) */
-const ready = (c: ChairState, easy: boolean): boolean => c.phase !== 'beside' && !c.latched && c.away >= CHAIRS.after[easy ? 'easy' : 'normal'];
+const ready = (row: ChairStretch, c: ChairState, easy: boolean): boolean => !row.still && c.phase !== 'beside' && !c.latched && c.away >= CHAIRS.after[easy ? 'easy' : 'normal'];
 /** a landing this near him (px, middles) is the louder thup */
 const THUP_NEAR = 170;
 
@@ -123,7 +123,7 @@ export class ChairsPlay {
       if (down.length) h.thup?.(down.some((c) => Math.abs(c.x - mid) < THUP_NEAR));
       if (r.ev.told) h.sfx('ring');
       // (the room's beat, heard: a small tap while one is behind his back and does not hop on this beat)
-      else if (!r.ev.landed && beatAt(r.st.t).n !== beatAt(r.st.t - dt).n && r.st.chairs.some((c) => c.phase === 'stand' && c.away > 0 && !c.latched && Math.abs(c.x - mid) < 420)) h.sfx('wiggle');
+      else if (!row.still && !r.ev.landed && beatAt(r.st.t).n !== beatAt(r.st.t - dt).n && r.st.chairs.some((c) => c.phase === 'stand' && c.away > 0 && !c.latched && Math.abs(c.x - mid) < 420)) h.sfx('wiggle');
       if (r.ev.crept && this.saidFollow < 0 && r.st.chairs.some((c) => c.phase === 'stand' && (h.view ? c.x > h.view.x0 && c.x < h.view.x1 : Math.abs(c.x - mid) < 560))) {
         this.saidFollow = h.t;
         h.tip(`tip:${W5_TEACH.follow}`, W5_TEACH.follow, 4);
@@ -147,7 +147,7 @@ export class ChairsPlay {
     const mid = heroMid(p);
     const near = (this.rows.dining ?? []).some((d) => d.kind === 'back' && Math.abs(d.x0 - mid) < BACK_SEE && Math.abs(d.y - p.y) < 260)
       || rows.some((row, s) => Math.abs(row.y - p.y) < 260 && this.st[s].chairs.some((c, i) => this.solid(s, i) && Math.abs(c.x - mid) < BACK_SEE));
-    if (near && !held && (this.saidFollow < 0 ? !rows.some((row) => mid > row.x0 - CHAIRS.follow && mid < row.x1 + CHAIRS.follow) : h.t - this.saidFollow > BACK_AFTER)) h.tip(`tip:${W5_TEACH.back}`, W5_TEACH.back, 4);
+    if (near && !held && (this.saidFollow < 0 ? !rows.some((row) => !row.still && mid > row.x0 - CHAIRS.follow && mid < row.x1 + CHAIRS.follow) : h.t - this.saidFollow > BACK_AFTER)) h.tip(`tip:${W5_TEACH.back}`, W5_TEACH.back, 4);
     (this.rows.cushions ?? []).forEach((c, i) => {
       this.thrown[i] = Math.abs(p.x - c.x) < c.w / 2 + 12 && Math.abs(p.y - c.y) < 40 && p.vy < -300 ? 0 : this.thrown[i] + dt;
     });
@@ -172,6 +172,8 @@ export class ChairsPlay {
       const seat = chairParts(row, c).seat;
       if (!this.solid(s, i) || Math.abs(seat.y - span.y) > 1 || Math.abs(seat.x0 - span.x0) > 1) continue;
       this.sat = { s, i };
+      // (one that never moves cannot go out of his way: every second time he is set down on its wooden back, the way on)
+      if (c.sits++ % 2 === 1 && row.still) { const { back: w } = chairParts(row, c); return { back: -c.face as -1 | 1, x: (w.x0 + w.x1) / 2, y: w.y }; }
       return { back: c.face, x: popLanding(span, c.face), y: row.y };
     }
     const all = this.rows.dining ?? [], k = all.findIndex((q) => q.kind === 'seat' && Math.abs(q.x0 - span.x0) < 1 && Math.abs(q.y - q.up - span.y) < 1);
@@ -202,7 +204,7 @@ export class ChairsPlay {
     for (const d of this.rows.dining ?? []) if (vis((d.x0 + d.x1) / 2, (d.x1 - d.x0) / 2 + 40)) drawDining(ctx, d);
     (this.rows.cushions ?? []).forEach((c, i) => { if (vis(c.x, 80)) drawCushion(ctx, c.x, c.y, this.thrown[i]); });
     (this.rows.followers ?? []).forEach((row, s) => this.st[s].chairs.forEach((c, i) => {
-      if (vis(c.x, 80)) drawFollower(ctx, c, row.y, this.st[s].t, { card: !!row.card && i === row.at.length - 1, hops: this.st[s].easy ? beatAt(this.st[s].t).n % CHAIRS.every.easy === CHAIRS.every.easy - 1 && ready(c, true) : ready(c, false) });
+      if (vis(c.x, 80)) drawFollower(ctx, c, row.y, this.st[s].t, { card: !!row.card && i === row.at.length - 1, hops: this.st[s].easy ? beatAt(this.st[s].t).n % CHAIRS.every.easy === CHAIRS.every.easy - 1 && ready(row, c, true) : ready(row, c, false) });
     }));
   }
 

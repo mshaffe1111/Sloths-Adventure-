@@ -1058,7 +1058,8 @@ export default function App() {
       // (each best is kept with the mode it was set on: stageBest.ts, LV-1)
       // (a stage with a hum keeps each phrase's best too: the run's tally, filed a moment ago with its stats, ENG-34D)
       const hum = pendingStats.current?.id === id ? pendingStats.current.hum : undefined;
-      const saved = mergeBest(prevStored, { stars, score: lvlScore, time: bestTime, ...(hum ? { hum } : {}) }, runDifficulty());
+      const orchids = pendingStats.current?.id === id ? pendingStats.current.orchids : undefined; // [ENG-W5F] (the golden orchids he carried home)
+      const saved = mergeBest(prevStored, { stars, score: lvlScore, time: bestTime, ...(hum ? { hum } : {}), ...(orchids ? { orchids: orchids.got } : {}) }, runDifficulty());
       localStorage.setItem(`sloth_lvl_${id}`, JSON.stringify(saved));
       askToKeepStorage();
       setNewSkills(newlyLearned(id, skillsBefore));

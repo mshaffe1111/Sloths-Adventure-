@@ -1,7 +1,7 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE:** J1 joined (chairs, singing web, the light row, on 5-1's head). NEXT STEP: see "Still running"; then J2 (ENG-W5D, ENG-STEPFOOT,
-ENG-LIGHT's final) as the lead sends each hash. A pushed join is never rewritten: later work is a new commit on top.
+**STATE:** J1, J1b and J2 are pushed. NEXT STEP: J3a (ENG-W5G at 95ab62534), then ENG-W5H and every lane's final head. Owed on J2: see "Still running
+at J2's push". A pushed join is never rewritten: later work is a new commit on top.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
 1. **Polite chairs** `chairs: [{ x0, x1, floor, at: [x, ...], id }]`: one hard floor with 110 px of bark past both ends; no soft, flag or
@@ -23,7 +23,14 @@ ENG-LIGHT's final) as the lead sends each hash. A pushed join is never rewritten
 him, its thread lights before it opens, and its edge plucks its note once. The ladder bot manages two ladders in a stage.
 **Every hand-made World 5 level** must lay at least one of the world's own things (soft bed, trolley, chair, dining piece, leaf pads, silk
 line), and every one its data lays must be built and reachable: zones.test 7, w5OwnRows.test.
-**Not yet possible:** a line that waits on `'light:dusk'` (told ENG-LIGHT).
+**J2 adds** (each lane's own guide has every limit: reference/qa-reports/ENG-W5D, ENG-W5F, ENG-LIGHT REPORT.md):
+6. **The feast at bug size** (5-3): `cloths`, `cubes`, `cream` (soft), `jellies`, `cookies`, `cookieDrops` (LET IT BREAK), `beetles`, `sniffs`, `ribbons`, `icing`,
+   `farTable`. Toys 5-65 to 5-69.
+7. **Orchid posts, teapot steam, basket rows** (5-5): `posts: [{ x, floor }]` (`wilted: true` sleeps till he plants one), `steam: [{ x, floor, top }]`
+   (`breath` breathes it), `basketRows: [{ from, baskets, to }]`. Lines may wait on 'orchid:taken', ':taken2', ':kept', ':planted', ':carried'. Toys 5-75 to 5-79.
+8. **More light** (ENG-LIGHT): moods lamps, hall, evening, moon and candles beside gold and dusk; `lights: [{ kind: 'lamp' | 'lantern' | 'candle', x, floor, up }]`
+   on a level with a `light` row; a line may wait on `'light:dusk'` and every mood of the level's own row. Toys 5-80, 5-90 to 5-92, 5-94.
+9. The stricter zones rule counts these too: cream, jelly bridges, cookies, cookie drops, beetles, posts, steam, baskets.
 
 ## The joins
 | join | commit | what |
@@ -36,6 +43,13 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 | J1b.1 | 1eb0a8f9b, fdd543220 joined after it | ENG-W5E 4ccf867352d79f4552839d787f7ec7e16f86dd72, then fdd54322099241294b291f598236ad4f4eb2ece6 |
 | J1b.2 | fdc857049, a05fbaca3 joined after it | ENG-W5C 939803723da8437f7dca7fd5d2c2ccb999851de0, then a05fbaca3b13fdd042450830bbd0a7b15f3dbeb1 |
 | J1b | 6429270ceaec6ba46e6978953aa89c3aeab36fab | zones.test asks for World 5's own rows (w5OwnRowsHarness.ts), planted ones red |
+| J2.1 | in the merge of J2's line | ENG-W5D 622946220890ce0832b7b7c42477e14644eba531 (code f4422f2f7) |
+| J2.2 | the same | ENG-W5F 2e82b3801a5ef36ef81dbc9b2723d607ff270cb1 |
+| J2.3 | the same | ENG-LIGHT 02a8a4433, then a302010df1827b869db1b5fa387a9a7944b6574a (the sun behind the world) |
+| J2.4 | the same | ENG-W5C 32188c068fdfb87306a15f6cdabf662ec649d8e3 (thin floors, still chairs) |
+| J2.5 | the same | ENG-W5T 8e8812e18ddc89a38d76f10c6cff177b10128d85 (a parked trolley sets out when he first sees it) |
+| J2.6 | the same | ENG-W5E's one commit 46e2c988df97a6f07805388bb02267c4dce38feb (cherry-picked: the web's thread without gradients) |
+| J2 | a4f85d3e939e217753cafb6a0f5342d657600bab | the merge of the line above; its source is the checked head aacb281fe's, file for file |
 
 ## Settlements (worked out first by ENG-49REDS; replayed here to the same tree f986a6a00cc636121ca169ace55ee2c106d9403b, then each read)
 - w5Kit.ts W5_TEACH: 5-1's newer words for `bloom` and `trolley` kept; both lanes still had the old ones beside their new lines, which are added.
@@ -48,6 +62,14 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 - firsttimer.ts: the ladder skill runs before the web skill; when the ladder takes the frame, `webOn` is set false (else it stays on from an
   earlier frame). The only line neither lane wrote.
 - J1b, w5Play.ts `drawSink`: the chair's sink, then the trolley's cushion, then W5C's bed sink while he sinks or is held, then W5E's leaf dip.
+- J2, lay.ts: the feast's faults, then the posts' laying (last, so a wilted post is never taken for a flag by the web or the feast); all three lanes' rows.
+- J2, lay.ts moments: the posts' names are one line in MOMENT_NAMERS; the light's follow the Set (they come from the layout, not a beat).
+- J2, w5Play.ts and engine.ts: ENG-W5E and ENG-LIGHT had each added the same `moment` hook; one is kept.
+- J2, w5Play.ts: W5D's feast front is drawn, then W5C's seat front and lap threads; W5D's call to the deleted silk wrap (drawSilkOnPokey) is dropped.
+- J2, firsttimer.ts: ladder, web, W5D's drop, W5F's posts and steam, then the nets.
+- J2, lay.ts stopAtFloor (ENG-W5C's rule: blocks stop at a thin floor): the feast's cubes, cream, beetles and sniff cakes walled off the road under a thin
+  floor (he stopped at x 951); they have rows in that call now. w5Joined.test: red before, green after, both settings.
+- J2, lay.ts `checkpoints` takes the stage's own type (W5F: a post is a checkpoint).
 
 ## The bar at J1 (code ed98b793b; counts from logs/)
 | check | result |
@@ -74,3 +96,33 @@ the join, and the new 5-2 replaces it.
 tsc EXIT 0; generalitycheck PASS; 18 toys, every cast bot, both settings, seed 1: runs 162 bad 0; all pieces on one stage: runs 18 bad 0; unit files of both
 sides: 45 files, 551 pass, 0 fail (zones.test 21 of 21 with the stricter rule). The real page on eight toys was still being shot at the push, 0 errors on
 the toys done. Not run on J1b: the lock (J1's stands: J1b lays no stage anew by its diff, to be proved at J2), drawcheck, seeds 2-12.
+
+## The bar at J2
+| check | on | result |
+|---|---|---|
+| tsc | a4f85d3e9 | EXIT 0 |
+| 30 toys (every lane's), every cast bot, both settings, seed 1 | d76fa79ae | runs 288 bad 0 (logs/J2-gate-d76fa79ae.txt) |
+| unit files of every joined side | d76fa79ae | 61 files, 802 pass, 0 fail |
+| the lock against live main | d76fa79ae | builds 3264, stages 102, unchanged 100: 5-1 (the new level) and one word in 5-2's old hint (logs/J2-lock.txt) |
+| the trolley's, the web's and World 5's own-rows tests; toy 5-83 seeds 1-3; all pieces on one stage | aacb281fe | 117 pass 0 fail; runs 27 bad 0; runs 9 bad 0 |
+aacb281fe is d76fa79ae plus ENG-LIGHT a302010df (draws only), ENG-W5T and ENG-W5E's gradient fix (draws only).
+
+### Still running at J2's push (any red comes back as a commit)
+On aacb281fe: World 5's eleven stages of the lock again, the real page on 16 toys, drawcheck on ten toys, 12 drawing test files, generalitycheck. Owed after
+them: seeds 2-12, and the test files that import a touched file, the gen2 bot files among them.
+
+## Picture memory: how it is measured, so another lane can repeat it
+`TOYPAGES_N=12 node reference/qa-reports/ENG-W5JOIN/tools/toypages.mjs <out dir> <stage or toy id> <free port> upright 2` (about 3 minutes; run nothing else
+heavy; `git worktree` of the head to measure, `node_modules` linked). The real page in Chromium at 390x844, 2x; he is stood at 12 places along the level.
+- DRAWN: every picture passed to drawImage on the level, once each, width x height x 4. Baked canvases of places far behind count too, so it is a ceiling.
+- HELD: a WeakRef is kept to every picture ever drawn since the page opened; at each place the collector is run three times (`--expose-gc`), and what is still
+  alive is added up. The most over the 12 places is printed with its x, split into sheets and baked, the 26 largest named. It counts the menus'
+  pictures too ("before any stage" says how much). It does not count pictures loaded but never drawn, nor the graphics card's own copies.
+
+| upright, 12 places | drawn: sheets + baked | HELD at most | held: sheets / baked |
+|---|---|---|---|
+| 5-4 draft 0891ed9e2 | 105.5 + 180.8 = 286 MB | 632 MB | 423.7 (87) / 208.4 (181) |
+| 4-8 on live main | 137.9 + 164.6 = 302 MB | 460 MB | 372.2 (104) / 87.6 (116) |
+| 1-1 on live main | 116.7 + 149.4 = 266 MB | 439 MB | logs/memory/1-1-upright.txt |
+One run each. What 5-4 keeps and 4-8 does not (logs/memory/): both light sets' strips (w5 and w5dusk1, near, mid and far) and 120 MB more of baked canvases. Why they
+stay is not looked into here (the lead gave it to ENG-LAIRDRAW). Both levels hold World 1's three backdrop strips, from the menus.

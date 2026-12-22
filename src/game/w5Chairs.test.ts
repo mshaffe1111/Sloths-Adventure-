@@ -191,6 +191,7 @@ for (const [what, L, re] of [
   ['a chair outside its stretch', with1({ at: [910] }), /outside its stretch/],
   ['two chairs on one spot', with1({ at: [1100, 1150] }), /too close/],
   ['no chair', with1({ at: [] }), /no chair/],
+  ['a still chair with a card', with1({ still: true, card: 'No.' }), /still chairs/],
   ['a flag on it', with1({}, { flags: [{ x: 1500, floor: Y }] }), /flag at 1500/],
   ['a ledge low over it', with1({}, { floors: [{ x0: 0, x1: 2300, y: Y }, { x0: 1300, x1: 1500, y: Y - 150, thin: 24 }] }), /low over it/],
   ['a prop on it', with1({}, { props: [{ kind: 'pot', x: 1500, floor: Y }] }), /stands on it/],

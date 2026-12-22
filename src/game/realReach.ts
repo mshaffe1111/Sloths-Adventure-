@@ -32,6 +32,7 @@ import type { Collectible, Platform, Vine } from './types.ts';
 import { ORCHID, orchidAt, type Orchid } from './w5Kit.ts';
 import { PATIENCE, spotY, type PatienceSpot } from './patience.ts';
 import { nextWakeStart, type DiveRow } from './dive.ts';
+import { newSteam, steamDraft, steamPeriod, type Steam } from './w5Dare.ts'; // [ENG-W5F]
 import { mossPath, mossAt, mossS, mossStep, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossOutcomes, type ReachFloor } from './mossReach.ts';
 import { isEasy } from './difficulty.ts';
@@ -200,6 +201,9 @@ export class RealReach {
   /** each draft's dive row (dive.ts: her wake is a lift while it blows), or -1 for World 4's warm air */
   private wakeRow: number[] = [];
   private diveRows: readonly DiveRow[] = [];
+  /** the stage's teapot steam, and the first of its drafts in the list [ENG-W5F] */
+  private steams: readonly Steam[] = [];
+  private steamFrom = 0;
   /** the puzzle kit's lift planks, stood aside (see the constructor) */
   private liftPlanks = new Set<number>();
   trials = 0;
@@ -225,6 +229,10 @@ export class RealReach {
       this.drafts.push({ x0: d.wake.x0, x1: d.wake.x1, top: d.wake.top, bottom: d.wake.bottom });
       this.wakeRow.push(i);
     });
+    // [ENG-W5F] (teapot steam: ridden as warm air is, a breathing pot from the start of a pour; pieces/darePiece.ts)
+    this.steams = this.sim.stage.dare?.steams ?? [];
+    this.steamFrom = this.drafts.length;
+    for (const s of this.steams) { this.drafts.push(steamDraft(s)); this.wakeRow.push(-1); }
     this.mossPaths = (this.sim.stage.moss ?? []).map(mossPath);
     // a heart stays put while he is at full health (engine.ts), so he plays a heart short: every heart can then be picked up
     const frame = this.sim.frame.bind(this.sim);
@@ -676,6 +684,10 @@ export class RealReach {
     const dive = wake >= 0 ? (sim.e as unknown as { pieces?: Array<{ kind: string; lifts?: (x: number, y: number) => boolean }> }).pieces?.find((q) => q.kind === 'dive') : undefined;
     // (her great dive needs no clock set: the move walks him on past its mark, and its wake blows within the move, MAX_FRAMES_VIA)
     if (wake >= 0 && !this.diveRows[wake].once) sim.t = nextWakeStart(this.diveRows[wake], sim.t);
+    // [ENG-W5F] (by way of a pot: he goes as it starts to pour)
+    const pot = m.via !== undefined ? this.steams[m.via - this.steamFrom] : undefined;
+    const dare = pot ? ((sim.e as unknown as { pieces?: Array<{ kind: string }> }).pieces?.find((q) => q.kind === 'dare') as import('./pieces/darePiece.ts').DarePiece | undefined) : undefined;
+    if (pot?.breath && dare) { const b = pot.breath; dare.steams[m.via! - this.steamFrom] = { ...newSteam(pot), t: b.rest + b.rattle + b.rise + steamPeriod(pot) - b.offset }; }
     const p = sim.p;
     const startVine = from.kind === 'v' || from.kind === 'l' ? from.id : -1;
     const startY = p.y;
@@ -819,7 +831,7 @@ export class RealReach {
       if (air < 0 && !p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging) air = 0;
       else if (air >= 0) air++;
       if (u && ride < 2) {
-        const inside = wake >= 0 ? !!dive?.lifts?.(p.x, p.y - 32) : sim.w4!.inUpdraft(p.x, p.y - 32);
+        const inside = dare ? dare.lifts(p.x, p.y - 32) : wake >= 0 ? !!dive?.lifts?.(p.x, p.y - 32) : sim.w4!.inUpdraft(p.x, p.y - 32);
         if (ride === 0 && inside) ride = 1;
         if (ride === 1) {
           slow = inside && p.vy > -25 ? slow + 1 : 0;
