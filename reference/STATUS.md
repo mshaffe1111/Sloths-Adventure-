@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 6:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 7:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -42,21 +42,16 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 Matt chose this session at 3:03 PM 12-21 (read in the other session's record). The 12-20 lead (session_01FhBbYNaMzqjyr4Y3Ldjhke) is closed.
 
 ## What reaches Matt today
-- 0.10.17 (4-7 "Off the Edge") is STOPPED: NOT tonight unless all of this lands; told to Matt 5:04 PM. REL-49's whole suite on 86afcd6a7
-  (6,353 tests: 6,349 pass, 3 fail + the wind count's line, 1 todo; REPORTED) found THREE reds, all green on 0.10.16 and red on the
-  union, each bisected by REL-49 (logs/phase1/reds/ at 7e4195c41), each now in its own fix lane (below):
-  1. petals.test test 3: 4-7 has three stretches over 2,080 px with no petal (2,640 from 46,750; 2,600 from 23,300; 2,500 from 26,300).
-     4-7's own data, first red on its level head edbc43824. -> DIRECT-47C.
-  2. groundStack.test test 6: a hard seam at six banks of the out-and-back toy, first red in ENG-SOILSEAM. -> ENG-STACKSEAM.
-     FALLBACK the lead holds: 0.10.17 without SOILSEAM (4-7's moss joins and lip then look as before that lane).
-  3. tools/inspect/padRide.test #27 (CI's 'rolled' job): ENG-W4MID moved the two breath readers (engine.ts:2196, :7366) from x + 22
-     to his true middle (CHECKED by the lead against main :2157, :7285). -> ENG-BREATH, which also audits every reader W4MID moved.
-  ROOT CAUSE (the lead's): lanes ran only the tests naming their own work, and later lanes called a red "inherited" because their base
-  had it. COUNTERMEASURE, in every brief from 5:24 PM: INHERITED = red on main c5c433d56, run alone, same name; red on the base but
-  green on main is an OPEN FAULT named to the lead. The level card already says to run the whole suite once; 4-7's line did not.
-  At 4:22 and 4:51 PM the lead passed "nothing else red" to Matt from a run one third done: corrected to him at 5:04 PM.
-- THEN: REL-49 joins the three heads as the lead names them, runs the whole suite and the full set again (nothing run on 86afcd6a7
-  counts), the lead plays the page to the shrine, the test link EnK5 is rebuilt, Matt says "push". Most likely tomorrow morning.
+- 0.10.17 (4-7 "Off the Edge") is FROZEN at bb6206ab33ee8a5e910514957c9c6c1d6b2a98d8 (6:49 PM; its tree outside reference/ = the
+  joined head 69ad4d9d2, CHECKED). GitHub's full set runs on it: run 50928918351 (31 jobs at 7:01 PM: 11 green, 20 running, none red);
+  the local set runs beside it. Hard stop 9:30 PM: green, or "not tonight" with the next step. THEN the lead plays the built page to the
+  shrine, EnK5 is rebuilt, Matt says "push". Told to Matt: most likely tomorrow morning.
+  The three reds of the afternoon and their fixes, all in: petals (DIRECT-47C 3adb04f04), the "seam" that was only a test recorder's
+  misreading (ENG-STACKSEAM 56f9b77eb), the breathing rows' read (ENG-BREATH ba9799671); and ruling B on the zone count (8e87dbe60).
+  ROOT CAUSE: lanes ran only the tests naming their own work and called base reds "inherited". COUNTERMEASURE: INHERITED = red on
+  main c5c433d56, run alone, same name; anything else is an OPEN FAULT named to the lead (in every brief since 5:24 PM; owed on the cards).
+  THE 4-5 QUESTION, CLOSED 6:34 PM: 3 of 360 bot rows moved because the BOT changed (ENG-BOTS1 job 6, firsttimer.ts only: CHECKED), not
+  the game. METHOD: a castBots comparison across branches holds the bot fixed on both sides.
 - KNOWN AND ACCEPTED in 0.10.17: Dot's wayside line in 4-7 can be cut by the first-time climb tip and come back whole (root on the
   engine queue).
 - QUESTIONS TO MATT:
@@ -72,47 +67,27 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
 - SHOWN TO MATT 4:22 PM: ART-W5PROPS's first sheet (reference/art/w5-props2/step1/sheet-phone.jpg at d874ee574), with the lead's read.
 - His handoff doc (artifact Y664eSHsuhSWhwQAq52pVa) still says 0.10.7 under "Where we are today": brought current when 0.10.17 ships.
 
-## Lanes at 6:29 PM (sessions listed, branches fetched, new work opened by the lead)
-0.10.17: release-0.10.17 f082addfe. IN: J1 22cac686d = t-eng-stackseam 56f9b77eb (groundStack 17/17, towerGround 3/3 after the
-merge); ruling B 8e87dbe60 (zones.test 21/21, five plants; HAND_KINDS: World 3 dark or spores, World 4 wind; World 5 still the old
-'web': the lead rules World 5's set, SOFT, before 5-1 meets it). NAMED 6:29 PM: t-eng-breath ba9799671. TO COME: t-direct-47c.
-NO FREEZE until the lead has ruled on the 4-5 question below. Then the whole suite and the full set on the joined head.
-- THE 4-5 QUESTION (found 6:10 PM by ENG-BREATH, traced 6:17 PM): castBots 4-5 seeds 1-40, main c5c433d56 against the release
-  line: 3 of 360 rows moved, Easy, time only, all PASS (child easy 37 151.8 -> 158.8 s; middle easy 4, 34 under a second). By
-  controls: NOT the breath fix, NOT W4MID, NOT the trip box; it comes in with M1, the 4-7 line. A LIVE stage's play moved by the
-  release line and no lane saw it. First suspect (unchecked): ENG-FALLFRAME, whose final bar DROPPED castBots 4-1..4-6 on 12-20.
-  ENG-BREATH is bisecting the 4-7 line (budget 7:15 PM, hard stop 7:40 PM), changes nothing; the lead rules with the cause.
-- ENG-BREATH session_01FhBbYJtWXyfR86R6Y2uErp, t-eng-breath 931cb60d6 (code ba9799671): the fix READ by the lead (breathFrom in
-  heroPoint.ts, both engine readers, 7 pinning tests). padRide 27/27; castBots 2-2 main = head 360/360 (only 2-2 has breathing
-  rows live). RULED A (live read; the true middle is a design question for ENG-WATCH, its diagnostic in the REPORT's Found).
-  findTarget: it named it as deciding play, then corrected itself (decisions read found-or-not only); pinned by a test.
-- ENG-STACKSEAM: FINAL 6:10 PM, stopped. t-eng-stackseam 60127c256 (code 56f9b77eb): test recorders only; lock 102/102; five
-  plants red. QUEUE from it: ENG-RECORDER (one shared recording context; veilVignette first); a lidded pool's soil draws darker
-  than the bank beside it (toy 2-97 only; 2-7's shape); soilseam.cjs is in no check and reads RED 1 (1-1 zoom 1, 0.51 over 0.5).
-- DIRECT-47C session_01FhBbYNjtEreTkWpjneKKJs, t-direct-47c 3adb04f04: SEVEN gaps (not three), nine petals, 66 in all, longest
-  gap 1,900. The lead OPENED all 28 stills: eight accepted; F (the last climb) sent back: sideways it first showed under the
-  progress bar. At y 5,910 it sat on his hands; now y 5,850. Re-running petals, reach47, FT_MISSED, castBots fake, F's stills.
-  castBots fake and touch on c157f3070 were 360/360 identical to REL-49's, none under 2:00 (REPORTED).
-THE REST
-- DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb, t-direct-49b 4a03475a3: rulings laid (levels.test's spire proof 14/14, three
-  plants; move:door; dotTips.test:263's slice, second choice). castBots 4-9 fake and touch: 360 runs each, 0 strands, all to the
-  shrine, fastest 171.3 s; kid NORMAL 28/40 without a rescue (the frond-3 stone in ring 1, run B's end in ring 2, ring 5 glides).
-  The lead does NOT take the 12-19 "bot item" ruling unseen: page stills of the stone hop and a run-B miss, and what a miss costs,
-  asked for. drawcheck 4-9 PASS both shapes. Suite, page plays, stills, frame pass running. Budget 7:30 PM, hard stop 8:30 PM.
-  Two typed times sent back and owned.
-- ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base 914c17ac0 pushed (code head 31376b8ab local): jobs 1-6 built (job 6: the
-  bloom-over-water bot skill; the maker refuses a bloom over water with neither a teaching pool nor a flag 700 px before it).
-  RULED: 5-1's first bloom is over a TEACHING pool. JOB 7 running: wire the painted props (the trolley 91x72, its seat a SOFT STEP
-  42.2 wide 35.6 up that he must hop onto, the frame flips so the seat leads). Bar once on job 7's head, lock included; overrun
-  to the hard stop 9:03 PM accepted. The lead has a play copy ready (scratch worktree, packages installed) for toy 5-83.
-- ART-W5PROPS: FINAL 6:08 PM, stopped. t-art-w5props 075224679: src/assets/props/w5-props2.webp, 12 pieces (bolster x2, moss
-  bed x2, rug x2, trolley folded + offered, pot, cup, stump x2), ~$2.75 of $8. Matt was sent the step-2 sheet (5:58 PM) and the
-  cut sheet on 5-1's ground (6:05 PM). NEXT PAINT BATCH owes: the flat cushion (A1), painted soft ground, the hedge mouth, a pink
-  orchid half frame, Dot's wing-to-pouch frame, a wheel with clear gaps if wanted.
-- ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC, t-art-w5sleepy eeff7eec3: AT ITS CREATE PROMPT since 6:15 PM (the retry: no
-  bucket, 35 min, ~$1.60). NEEDS MATT'S TAP. Never terminate, never status: the limit is the stop.
-DONE EARLIER TODAY (stopped): ENG-LOADFAST b4fa0963f (OWED in 4-9's release: barc2 rotated on 1-1, the CI shard like for like;
-check-7 arcs NOT RUN); ENG-MIDPLAY-B c80f5c563 and ENG-MIDCAST-B 4b3c39eb7; ENG-W5A c1bf8c4de.
+## Lanes at 7:01 PM (sessions listed, branches fetched, new work opened by the lead)
+- REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5 (release-0.10.17 bb6206ab3): the freeze above; reds to the lead at once. No PR, no deploy.
+- DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb, t-direct-49b 06aa84922. 14 flags moved to 80-130 px before the move they precede (the spire
+  is round: the mouth was off the edge); the diff READ by the lead; the respawn stills to come. The kid's misses on Normal: the lead OPENED
+  the run-B sheets: 8 s, no heart, back to a flag, crosses next try: the bot's thumb, level unchanged. Four page plays to the shrine, 0
+  lives, 0 errors (REPORTED). OPEN, FIRST ON ITS LIST: THE FRAME PASS IS RED UPRIGHT: 4-9 p95 45-48 ms against 4-3's 27-28 (1.6-1.8x, the
+  bar 1.2x), measured under load; 32.0 on 12-19. Sideways passes. Told 7:00 PM: stop its old suite, measure on a quiet box with the
+  12-19 head as the control, bisect its merges if they did it. The bar stays. The join with 69ad4d9d2 waits. Hard stop 9:30 PM.
+- ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base b024845e5 (painted props wired). THE LEAD PLAYED toy 5-83, keys only, four runs:
+  hop, ride, seat, wiggle all work. TWO FAULTS sent back: he floats 10 px over the cushion (the art's seat number was empty air: seat top
+  to 28 px, drawn sunk 3, every other top measured); the trolley turns away from a child waiting 121-300 px off and comes back 18 s later
+  (it must offer at its far end). Then the whole bar once, lock included. Hard stop 9:45 PM.
+- ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC, t-art-w5sleepy eeff7eec3: AT ITS CREATE PROMPT since 6:15 PM (no bucket, 35 min,
+  ~$1.60). NEEDS MATT'S TAP. No create after 8:00 PM. Never terminate, never status: the limit is the stop.
+STOPPED TODAY: DIRECT-47C b663239c1; ENG-BREATH 97d7de752; ENG-STACKSEAM 60127c256; ART-W5PROPS 075224679 (12 pieces, ~$2.75 of $8);
+ENG-LOADFAST b4fa0963f (OWED in 4-9's release: barc2 rotated on 1-1, the CI shard like for like; check-7 arcs NOT RUN); ENG-MIDPLAY-B
+c80f5c563; ENG-MIDCAST-B 4b3c39eb7; ENG-W5A c1bf8c4de.
+QUEUE THEY LEFT: ENG-RECORDER (one shared recording context; veilVignette first); a lidded pool's soil darker than the bank (toy 2-97);
+soilseam.cjs in no check, 1-1 reads 0.51 over 0.5; the breath read's true middle (ENG-WATCH, design); a behaviour check for Dot's
+first-time lines; the bots: hopping back off a goal ledge (4-5), headless and page disagreeing at 4-9's frond-3 stone. NEXT PAINT BATCH:
+the flat cushion, painted soft ground, the hedge mouth, a pink orchid half frame, Dot's wing-to-pouch frame, a wheel with clear gaps.
 - Lane look: every 30 minutes while a lane runs.
 
 ## Next, in order
@@ -171,4 +146,7 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   COUNTERMEASURE to write into the engine card: an engine change is compared with the LIVE game on every stage that has the thing
   it touches, and that run is never the part cut.
 - 6:29 PM: LANE LOOK. Six running, one at Matt's prompt (ART-W5SLEEPY). Breath fix and ruling B read by the lead; breath named.
+- 6:32 PM: DIRECT-47C's petal F opened and accepted. 6:49 PM: 0.10.17 frozen. 6:41 PM: 4-9's flags ordered moved.
+- 7:01 PM: LANE LOOK. Four running, one of them at Matt's prompt. The lead's miss: it took the art lane's seat number unmeasured at 6:05 PM;
+  found by playing the toy. COUNTERMEASURE: a painted piece he stands on is measured, painted top against solid top, before it is accepted.
 
