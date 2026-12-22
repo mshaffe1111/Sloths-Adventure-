@@ -392,10 +392,11 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   m.crux = [c.x, 0];
   pond('9 the last pond', 340, 175, easy);
   road('9 the island', 670, 0, (at, y) => ({ trolleys: trolley(at(185), y, 'last'), shyOrchids: shy([at(630), y]), petals: [petal(at(335), y, 156)] }));
-  road('9 the boughs that give', 560, -225, (at, y) => {
-    m.drops.push({ x0: at(0), x1: at(560), y });
-    m.crumbles.push([at(115), at(253), y], [at(340), at(458), y]);
-    return { floors: [...under(at(0), at(560), y), crumbly(at(115), at(253), y), crumbly(at(340), at(458), y)], petals: [petal(at(185), y), petal(at(397), y)] };
+  // (18 px kinder at the pier: the kid bot, leaping from the middle of the second bough, came down 19 short of it; and between the boughs; 12-22)
+  road('9 the boughs that give', 542, -225, (at, y) => {
+    m.drops.push({ x0: at(0), x1: at(542), y });
+    m.crumbles.push([at(115), at(253), y], [at(322), at(458), y]);
+    return { floors: [...under(at(0), at(542), y), crumbly(at(115), at(253), y), crumbly(at(322), at(458), y)], petals: [petal(at(185), y), petal(at(388), y)] };
   });
   road('9 the pier', 480, 0, (at, y) => {
     m.pier = { x: at(170), y };
