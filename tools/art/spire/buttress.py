@@ -1,21 +1,31 @@
-# ENG-SPIREFOOT 2: a buttress of the turning spire: whole blocks of the wall's own painting (w4-49/spire-wall.webp), one a course, long and
-# short in turn, paler and greyer than the wall so it reads as stone standing out of it. Seamless top to bottom, its courses on the wall's own.
-#   python3 tools/art/spire/buttress.py      -> src/assets/w4-49/buttress.webp (150 x 720 at 2x: 75 x 360 world px; its shaft 140 wide)
+# ENG-SPIREFOOT 2: a buttress of the turning spire: what stops him, so it must stand out of the tower at a glance (the lead, 12-22): squared blocks
+# of her ledge's own pale stone (reference/art/spire49/her-ledge-as-painted.webp), not the tower's, lower than its courses, a lit left edge, a
+# capstone and a foot. One sheet at 2x: the SHAFT 0..150 x 720 (seamless top to bottom), the CAP at (160, 0) 196 x 60, the FOOT at (160, 70) 180 x 48.
+#   python3 tools/art/spire/buttress.py      -> src/assets/w4-49/buttress.webp
 from PIL import Image, ImageDraw, ImageEnhance
-wall = Image.open('src/assets/w4-49/spire-wall.webp').convert('RGB')
-STONES = [(222, 6, 394, 88), (128, 275, 329, 358), (278, 184, 457, 269), (400, 6, 590, 88), (331, 92, 519, 179), (410, 546, 630, 629), (333, 278, 519, 358), (491, 636, 687, 716)]
-W, H, C = 150, 720, 90
-out = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
-d.rectangle([11, 0, W - 12, H], fill=(22, 32, 33, 255))
-for i, box in enumerate(STONES):
-    inset = 2 if i % 2 == 0 else 9
-    w, h, y = W - 2 * inset, C - 5, i * C + 3
-    s = wall.crop(box).resize((w, h), Image.LANCZOS)
-    s = ImageEnhance.Contrast(ImageEnhance.Brightness(ImageEnhance.Color(s).enhance(.55)).enhance(1.22)).enhance(1.12)
-    m = Image.new('L', (w * 4, h * 4)); ImageDraw.Draw(m).rounded_rectangle([0, 0, w * 4 - 1, h * 4 - 1], 44, fill=255); m = m.resize((w, h), Image.LANCZOS)
-    out.paste(s.convert('RGBA'), (inset, y), m)
-    # (a dark line round it, a light along its top and left)
+her = Image.open('reference/art/spire49/her-ledge-as-painted.webp').convert('RGB')
+FACES = [(372, 226, 520, 262), (560, 228, 690, 246), (740, 238, 850, 262), (230, 232, 318, 260)]
+def block(w, h, src, flip=False, top=0, lit=True, r=9):
+    s = her.crop(FACES[src]).resize((w, h), Image.LANCZOS)
+    if flip: s = s.transpose(Image.FLIP_LEFT_RIGHT)
+    s = ImageEnhance.Contrast(ImageEnhance.Brightness(s).enhance(1.2)).enhance(1.06).convert('RGBA')
     big = Image.new('RGBA', (w * 4, h * 4)); q = ImageDraw.Draw(big)
-    q.rounded_rectangle([14, 14, w * 4 - 6, h * 4 - 6], 36, outline=(214, 232, 226, 120), width=8); q.rounded_rectangle([0, 0, w * 4 - 1, h * 4 - 1], 44, outline=(18, 26, 27, 255), width=14)
-    big = big.resize((w, h), Image.LANCZOS); out.alpha_composite(big, (inset, y))
-out.save('src/assets/w4-49/buttress.webp', quality=92, method=6); print(out.size)
+    if top: q.rectangle([0, 0, w * 4, top * 4], fill=(232, 222, 208, 235)); q.line([(0, top * 4), (w * 4, top * 4)], fill=(120, 112, 112, 255), width=6)
+    q.rectangle([0, 0, w * 4, 20], fill=(238, 232, 222, 150))                       # light along its top
+    if lit: q.rectangle([0, 0, 44, h * 4], fill=(244, 238, 228, 165))              # and down its left
+    q.rectangle([w * 4 - 72, 0, w * 4, h * 4], fill=(40, 38, 48, 70)); q.rectangle([0, h * 4 - 26, w * 4, h * 4], fill=(40, 38, 48, 80))
+    q.rounded_rectangle([5, 5, w * 4 - 6, h * 4 - 6], r * 4, outline=(30, 28, 34, 255), width=13)
+    s.alpha_composite(big.resize((w, h), Image.LANCZOS))
+    m = Image.new('L', (w * 4, h * 4)); ImageDraw.Draw(m).rounded_rectangle([0, 0, w * 4 - 1, h * 4 - 1], r * 4, fill=255)
+    out = Image.new('RGBA', (w, h)); out.paste(s, (0, 0), m.resize((w, h), Image.LANCZOS)); return out
+sheet = Image.new('RGBA', (360, 720)); d = ImageDraw.Draw(sheet)
+d.rectangle([9, 0, 140, 720], fill=(38, 36, 42, 255))
+H = 72                                                                             # (the tower's courses are 90: never the same height)
+for i in range(720 // H):
+    y = i * H + 1
+    if i % 2 == 0: sheet.alpha_composite(block(148, H - 2, [0, 3, 1, 0, 3][i // 2], flip=i % 4 > 1), (1, y))
+    else:                                                                          # (every second course is two stones, the joint left, then right)
+        w = 62 if i % 4 == 1 else 84
+        sheet.alpha_composite(block(w, H - 2, [3, 0][i % 4 == 1]), (3, y)); sheet.alpha_composite(block(144 - w - 1, H - 2, [0, 3][i % 4 == 1], flip=True, lit=False), (3 + w + 1, y))
+sheet.alpha_composite(block(196, 60, 1, top=16, r=12), (160, 0)); sheet.alpha_composite(block(180, 48, 0, top=9, r=8), (160, 70))
+sheet.save('src/assets/w4-49/buttress.webp', quality=93, method=6); print(sheet.size)

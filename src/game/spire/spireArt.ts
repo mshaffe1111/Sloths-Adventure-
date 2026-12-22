@@ -38,7 +38,7 @@ export interface SpireLedge { x: number; y: number; width: number; height?: numb
 /** a crumbling ledge's shake while it goes (world px at its worst) and the engine's hold when it names none (s; engine.ts) */
 const CRUMBLE = { shake: 1.6, hold: CRUMBLE_HOLD } as const;
 
-interface Baked { r: number; c: number; rows: number; rock: Pic; shade: Pic; crown: Pic | null; ledges: Pic[] | null; lipShade: Pic; column: Pic | null }
+interface Baked { r: number; c: number; rows: number; rock: Pic; shade: Pic; crown: Pic | null; ledges: Pic[] | null; lipShade: Pic; column: ColumnPics | null }
 let baked: Baked | null = null;
 
 /** the painted pictures (the lead's re-cut 12-19, reference/art/hf48v/cut/README-49.md; src/assets/w4-49), at TS (2x):
@@ -185,14 +185,14 @@ function bake(s: SpireSpec): Baked | null {
     const cr = bakeCrown(c);
     if (cr) baked.crown = pic(cr);
   }
-  if (!baked.column) { const cb = bakeColumn(); if (cb) baked.column = pic(cb); }
+  if (!baked.column) baked.column = bakeColumn();
   if (!baked.ledges) baked.ledges = bakeLips()?.map(pic) ?? null;
   return baked;
 }
 
 /** let the baked pictures go (the stage is left) */
 export function spireArtRelease(): void {
-  for (const p of baked ? [baked.rock, baked.shade, baked.lipShade, ...(baked.column ? [baked.column] : []), ...(baked.crown ? [baked.crown] : []), ...(baked.ledges ?? [])] : []) drop(p);
+  for (const p of baked ? [baked.rock, baked.shade, baked.lipShade, ...(baked.column ? Object.values(baked.column) as Pic[] : []), ...(baked.crown ? [baked.crown] : []), ...(baked.ledges ?? [])] : []) drop(p);
   baked = null;
   for (const t of [round, crownTile]) if (t) t.cv.width = t.cv.height = 0;
   round = crownTile = null;
@@ -267,41 +267,89 @@ const lipOut = { u: 0, per: TS as number, end: 0 };
 /**
  * THE WALL'S BUTTRESSES (ENG-SPIREFOOT 2): a narrow block a level stands on the spire (a pillar where a ring starts, the two beside a door) is
  * solid rock down to the bed, and only its top was drawn: he stopped against nothing, and by a door a slab hung in the air. Each is drawn as
- * the column of stone it is, out to the ledges' fronts, from its top down into the cloud, behind the ledges that cross it.
+ * what blocks him: a buttress of her ledge's pale stone, never the tower's, standing ON the ledge he walks with its foot stone and its shadow
+ * there, its one side toward him dark, and a capstone at its top (free by a door; under the ledge it carries where a ring starts).
  */
-const COLUMN = { /** no wider than this (world px); taller than this */ wide: 100, tall: 120, /** the painting's shaft: its blocks stand a little past it each side
-  *  (shares of the painting's width) */ side: 1 / 30, dark: 0.5, /** its shadow on the wall beside it (world px) */ cast: 26 } as const;
-/** the column: its painting (tools/art/spire/buttress.py: whole blocks of the wall's own stone, paler), one wall tile and the band's overlap
- *  down, its right side in shade */
-function bakeColumn(): HTMLCanvasElement | null {
+const COLUMN = { /** no wider than this (world px); taller than this */ wide: 100, tall: 120, /** its blocks stand a little past it each side (shares of its
+  *  width) */ side: 1 / 30, /** how dark the round's shade gets on it (less than the tower: it stands out), its side's stone and its line */ shade: 0.34,
+  flank: 'rgb(70, 66, 76)', flankTop: 'rgb(92, 87, 96)', /** its cap and its foot stone stand this far past its face (world px) */ lip: 4, line: 'rgb(30, 28, 34)', /** its shadow on the wall beside it (world px) */ cast: 26, /** its parts in the painting
+  *  (tools/art/spire/buttress.py), px: x, y, w, h */ shaft: [0, 0, 150, 720], cap: [160, 0, 196, 60], foot: [160, 70, 180, 48], /** its foot stone's
+  *  bottom under the walking line, a cap's top under a ledge it carries (world px) */ sunk: 6, under: 26, /** the shadow on the ledge: past its foot
+  *  each side, how tall (world px) */ pool: 44, poolH: 24, /** its blocks' height, as its side's joints are (world px) */ course: 36, /** its side's joints are drawn from this wide */ seen: 12 } as const;
+interface ColumnPics { shaft: Pic; cap: Pic; foot: Pic; pool: Pic }
+/** its pictures: the shaft one wall tile and the band's overlap down, the cap and the foot stone, and the soft shadow at its foot */
+function bakeColumn(): ColumnPics | null {
   const im = paint.buttress;
   if (!im) return null;
-  const w = im.naturalWidth, H = WALL_H * TS, cv = canvas(w, H + ROCK_BAND.over), g = cv.getContext('2d')!;
-  for (const y of [0, H]) g.drawImage(im, 0, 0, w, im.naturalHeight, 0, y, w, H);
-  const sh = g.createLinearGradient(0, 0, w, 0);
-  sh.addColorStop(0.5, 'rgba(6, 10, 14, 0)');
-  sh.addColorStop(1, `rgba(6, 10, 14, ${COLUMN.dark})`);
-  g.globalCompositeOperation = 'source-atop';
-  g.fillStyle = sh;
-  g.fillRect(0, 0, w, cv.height);
-  return cv;
+  const part = ([x, y, w, h]: readonly [number, number, number, number]) => { const cv = canvas(w, h); cv.getContext('2d')!.drawImage(im, x, y, w, h, 0, 0, w, h); return cv; };
+  const [x, y, w, h] = COLUMN.shaft, H = WALL_H * TS, cv = canvas(w, H + ROCK_BAND.over), g = cv.getContext('2d')!;
+  for (const at of [0, H]) g.drawImage(im, x, y, w, h, 0, at, w, H);
+  const pool = canvas(128, 32), p = pool.getContext('2d')!;
+  p.scale(1, 0.25);
+  const soft = p.createRadialGradient(64, 64, 44, 64, 64, 64);
+  soft.addColorStop(0, 'rgba(6, 10, 14, 0.8)');
+  soft.addColorStop(1, 'rgba(6, 10, 14, 0)');
+  p.fillStyle = soft;
+  p.fillRect(0, 0, 128, 128);
+  return { shaft: pic(cv), cap: pic(part(COLUMN.cap)), foot: pic(part(COLUMN.foot)), pool: pic(pool) };
 }
-let columnsOf: readonly SpireLedge[] | null = null, columnsN = -1, columns: SpireLedge[] = [];
-/** the blocks drawn as columns */
-export function spireColumns(ledges: readonly SpireLedge[]): readonly SpireLedge[] {
+/** a buttress: the block, the floor its foot stands on (null: none, it goes down into the cloud), and is its top free (no ledge over it) */
+export interface SpireColumn { x: number; width: number; y: number; floor: number | null; free: boolean }
+let columnsOf: readonly SpireLedge[] | null = null, columnsN = -1, columns: SpireColumn[] = [];
+const isColumn = (p: SpireLedge) => p.type !== 'fragile' && !p.art && p.width <= COLUMN.wide && (p.height ?? 0) > COLUMN.tall;
+/** the blocks drawn as buttresses */
+export function spireColumns(ledges: readonly SpireLedge[]): readonly SpireColumn[] {
   if (columnsOf === ledges && columnsN === ledges.length) return columns;
   columnsOf = ledges;
   columnsN = ledges.length;
-  return (columns = ledges.filter((p) => p.type !== 'fragile' && !p.art && p.width <= COLUMN.wide && (p.height ?? 0) > COLUMN.tall));
+  const floors = ledges.filter((p) => p.type !== 'fragile' && !p.art && !isColumn(p)), meets = (p: SpireLedge, q: SpireLedge) => p.x <= q.x + q.width + 2 && p.x + p.width >= q.x - 2;
+  return (columns = ledges.filter(isColumn).map((q) => {
+    const under = floors.filter((p) => p.y > q.y + COLUMN.tall && meets(p, q)).map((p) => p.y);
+    return { x: q.x, width: q.width, y: q.y, floor: under.length ? Math.min(...under) : null, free: !floors.some((p) => p.y === q.y && meets(p, q)) };
+  }));
 }
-function drawColumns(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, col: Pic, ledges: readonly SpireLedge[]): void {
-  const R = s.r + s.depth, k = v.k, half = Math.PI / 2, W = col.width, end = Math.min(v.camY + v.vh, solidY(s)) + rise(R, half);
+/** one of its stones (or its shadow) laid round the spire: `w` x `h` world px, its middle at flat x `mid`, its top at world y `top` */
+function layStone(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, im: Pic, mid: number, w: number, top: number, h: number): void {
+  const R = s.r + s.depth, k = v.k, half = Math.PI / 2, x0 = mid - w / 2, a1 = Math.min(half, (x0 + w - v.centre) / s.r);
+  for (let a = Math.max(-half, (x0 - v.centre) / s.r); a < a1 - 1e-6; ) {
+    const b = Math.min(a1, a + sliceWidth(a, R, TILT_SIN, k)), u = ((v.centre + a * s.r - x0) / w) * im.width;
+    shearStamp(ctx, im, u, Math.max(0.5, Math.min(im.width - u, ((b - a) * s.r * im.width) / w)), im.height, (v.axis + R * Math.sin(a)) * k, (v.axis + R * Math.sin(b)) * k, (top - v.camY - rise(R, a)) * k, (top - v.camY - rise(R, b)) * k, h * k);
+    a = b;
+  }
+}
+/** the side of its cap or foot stone at the turn `a`, from the wall out to a little past its face, `h` tall from world y `top` */
+function sideStone(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, a: number, top: number, h: number): void {
+  const R = s.r + s.depth + COLUMN.lip, k = v.k, xw = (v.axis + s.r * Math.sin(a)) * k, xf = (v.axis + R * Math.sin(a)) * k, yw = (top - v.camY - rise(s.r, a)) * k, yf = (top - v.camY - rise(R, a)) * k;
+  const L = Math.round(Math.min(xw, xf)), w = Math.round(Math.max(xw, xf)) - L, e = 1.5 * k;
+  if (w < COLUMN.seen * k) return;
+  ctx.setTransform(1, ((xw < xf ? yf - yw : yw - yf)) / w, 0, 1, L, xw < xf ? yw : yf);
+  ctx.fillStyle = COLUMN.line;
+  ctx.fillRect(0, 0, w, h * k);
+  ctx.fillStyle = COLUMN.flankTop;
+  ctx.fillRect(e, e, w - 2 * e, h * k - 2 * e);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+/** the buttresses: `feet` false the shafts and caps behind the ledges' fronts, true the foot stones, standing on them, and the free caps */
+function drawColumns(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, pics: ColumnPics, ledges: readonly SpireLedge[], feet: boolean): void {
+  const R = s.r + s.depth, k = v.k, half = Math.PI / 2, bed = Math.min(v.camY + v.vh, solidY(s)) + rise(R, half), col = pics.shaft, W = col.width;
+  const capW = COLUMN.cap[2] / COLUMN.shaft[2], capH = COLUMN.cap[3] / TS, footW = COLUMN.foot[2] / COLUMN.shaft[2], footH = COLUMN.foot[3] / TS;
   for (const q of spireColumns(ledges)) {
-    const p = { x: q.x - q.width * COLUMN.side, y: q.y, width: q.width * (1 + 2 * COLUMN.side) };
-    const a0 = Math.max(-half, (p.x - v.centre) / s.r), a1 = Math.min(half, (p.x + p.width - v.centre) / s.r), y0 = Math.max(p.y + LEDGE_FACE.top, v.camY);
+    const p = { x: q.x - q.width * COLUMN.side, width: q.width * (1 + 2 * COLUMN.side) }, mid = q.x + q.width / 2;
+    if (mid + q.width < v.centre - half * s.r || mid - q.width > v.centre + half * s.r) continue;
+    const capTop = q.free ? q.y : q.y + COLUMN.under, end = q.floor === null ? bed : Math.min(bed, q.floor), y0 = Math.max(capTop + 4, v.camY), dark = COLUMN.shade * Math.min(1, Math.abs((mid - v.centre) / s.r) / half);
+    const a0 = Math.max(-half, (p.x - v.centre) / s.r), a1 = Math.min(half, (p.x + p.width - v.centre) / s.r);
+    const X = (a: number, r: number) => (v.axis + r * Math.sin(a)) * k;
+    if (feet) {
+      if (q.floor !== null && q.floor > v.camY - footH && q.floor - footH - rise(R, half) < v.camY + v.vh) {
+        layStone(ctx, s, v, pics.pool, mid, p.width + 2 * COLUMN.pool, q.floor + 3 - COLUMN.poolH / 2, COLUMN.poolH);
+        if (a0 > 0 || a1 < 0) sideStone(ctx, s, v, a0 > 0 ? a0 : a1, q.floor + COLUMN.sunk - footH, footH);
+        layStone(ctx, s, v, pics.foot, mid, p.width * footW, q.floor + COLUMN.sunk - footH, footH);
+      }
+      continue;
+    }
     if (a1 <= a0 || y0 >= end) continue;
     const top = (y0 - v.camY) * k, h = (end - y0) * k, v0 = ((((y0 - s.ringY) % WALL_H) + WALL_H) % WALL_H) * TS, vh = (end - y0) * TS, band = WALL_H * TS;
-    const u = (a: number) => (((v.centre + a * s.r - p.x) / p.width) * W), X = (a: number, r: number) => (v.axis + r * Math.sin(a)) * k, Y = (a: number, r: number) => top - rise(r, a) * k;
+    const u = (a: number) => (((v.centre + a * s.r - p.x) / p.width) * W), Y = (a: number, r: number) => top - rise(r, a) * k;
     // (its shadow on the wall to its right: the light is from the upper left)
     const c1 = Math.min(half, a1 + COLUMN.cast / s.r);
     for (let i = 0; i < 4 && a1 < half; i++) {
@@ -309,22 +357,31 @@ function drawColumns(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, 
       ctx.fillStyle = 'rgba(6, 10, 14, 0.14)';
       if (x1 > x0) ctx.fillRect(x0, top - rise(s.r, a1) * k, x1 - x0, h);
     }
-    // (its side toward him, from the wall out to its face, in shade)
+    // (its side toward him, from the wall out to its face: one plain dark face)
     const near = a0 > 0 ? a0 : a1 < 0 ? a1 : null;
     if (near !== null) {
-      bandStamp(ctx, col, W * 0.3, W * 0.25, vh, X(near, s.r), X(near, R), Y(near, s.r), Y(near, R), h, v0, band);
-      const L = Math.round(Math.min(X(near, s.r), X(near, R))), r1 = Math.round(Math.max(X(near, s.r), X(near, R)));
-      ctx.fillStyle = `rgba(6, 10, 14, ${COLUMN.dark})`;
-      ctx.fillRect(L, top - rise(R, near) * k, r1 - L, h);
+      const xw = X(near, s.r), xf = X(near, R), L = Math.round(Math.min(xw, xf)), r1 = Math.round(Math.max(xw, xf)), yL = xw < xf ? Y(near, s.r) : Y(near, R), yR = xw < xf ? Y(near, R) : Y(near, s.r);
+      if (r1 > L) {
+        ctx.setTransform(1, (yR - yL) / (r1 - L), 0, 1, L, yL);
+        ctx.fillStyle = COLUMN.flank;
+        ctx.fillRect(0, 0, r1 - L, h);
+        ctx.fillStyle = COLUMN.line;
+        // (its joints, on the face's own, once it is wide enough to be seen as stone and not as a ribbon of dashes)
+        if (r1 - L > COLUMN.seen * k) for (let y = (COLUMN.course - ((((y0 - s.ringY) % COLUMN.course) + COLUMN.course) % COLUMN.course)) * k; y < h; y += COLUMN.course * k) ctx.fillRect(0, y - k * 0.75, r1 - L, 1.5 * k);
+        ctx.fillRect(xw < xf ? 0 : r1 - L - 1.5 * k, 0, 1.5 * k, h);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+      }
     }
     for (let q0 = a0; q0 < a1 - 1e-6; ) {
       const q1 = Math.min(a1, q0 + sliceWidth(q0, R, TILT_SIN, k));
       bandStamp(ctx, col, u(q0), Math.max(0.5, u(q1) - u(q0)), vh, X(q0, R), X(q1, R), Y(q0, R), Y(q1, R), h, v0, band);
       q0 = q1;
     }
-    // (and the round's own shade over it, by its angle)
-    const dark = LEDGE_DARK * Math.abs((a0 + a1) / 2) / half, L = Math.round(X(a0, R)), r1 = Math.round(X(a1, R));
+    // (the round's own shade over it, by its angle, then its capstone)
+    const L = Math.round(X(a0, R)), r1 = Math.round(X(a1, R));
     if (dark > 0.03) { ctx.fillStyle = `rgba(6, 10, 14, ${dark.toFixed(3)})`; ctx.fillRect(L, top - rise(R, Math.min(Math.abs(a0), Math.abs(a1))) * k, r1 - L, h); }
+    if (near !== null && capTop + capH > v.camY) sideStone(ctx, s, v, near, capTop, capH);
+    if (capTop + capH > v.camY) layStone(ctx, s, v, pics.cap, mid, p.width * capW, capTop, capH);
   }
 }
 
@@ -335,10 +392,12 @@ let ringsOf: readonly SpireLedge[] | null = null, ringsN = -1, rings: SpireLedge
 export function drawnLedges(ledges: readonly SpireLedge[], hl?: SpireSpec['herLedge']): readonly SpireLedge[] {
   if (ringsOf === ledges && ringsN === ledges.length) return rings;
   // (her ledge is drawn from its painting, drawHerLedge; a piece with its own picture, a fern's bridge, by its own draw)
-  const mine = ledges.filter((p) => !p.art && !(hl && p.y === hl.y && p.x >= hl.x0 - 1 && p.x + p.width <= hl.x1 + 1)), solid = mine.filter((p) => p.type !== 'fragile');
+  const mine = ledges.filter((p) => !p.art && !(hl && p.y === hl.y && p.x >= hl.x0 - 1 && p.x + p.width <= hl.x1 + 1)), solid = mine.filter((p) => p.type !== 'fragile' && !isColumn(p));
   ringsOf = ledges;
   ringsN = ledges.length;
-  rings = [...joinLedges(solid.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y }))).map((l) => ({ x: l.x0, y: l.y, width: l.x1 - l.x0 })), ...mine.filter((p) => p.type === 'fragile')];
+  // (a buttress is no ledge; the ledge it stands on goes on under it, and the one it carries over it)
+  const under = spireColumns(ledges).flatMap((c) => [...(c.free ? [] : [{ x0: c.x, x1: c.x + c.width, y: c.y }]), ...(c.floor === null ? [] : [{ x0: c.x, x1: c.x + c.width, y: c.floor }])]);
+  rings = [...joinLedges([...solid.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y })), ...under]).map((l) => ({ x: l.x0, y: l.y, width: l.x1 - l.x0 })), ...mine.filter((p) => p.type === 'fragile')];
   return rings;
 }
 
@@ -590,8 +649,9 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
     const cTop = s.top + CROWN.foot - b.crown.height / TS;
     if (cTop - lift < v.camY + v.vh && s.top + CROWN.foot > v.camY) drawCrown(ctx, s, v, b, b.crown, Math.round((v.axis - s.r) * k), Math.round((v.axis + s.r) * k) - Math.round((v.axis - s.r) * k));
   }
-  if (b?.column) drawColumns(ctx, s, v, b.column, ledges);
+  if (b?.column) drawColumns(ctx, s, v, b.column, ledges, false);
   if (b?.ledges) drawLedges(ctx, s, v, b, b.ledges, drawn, false);
+  if (b?.column) drawColumns(ctx, s, v, b.column, ledges, true);
   if (s.herLedge) drawHerLedge(ctx, s, v, s.herLedge);
   // (the bank of cloud its foot stands in, in front of the rock and its lowest ring's face: spireFoot.ts)
   ctx.setTransform(k, 0, 0, k, 0, 0);
@@ -599,7 +659,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   ctx.restore();
 }
 
-/** her ledge's painting (at 2x: 1078 x 390, its walking line 202 px from its top), loaded once */
+/** her ledge's painting (at 2x: 1077 x 390, its walking line 202 px from its top), loaded once */
 const HER = { url: new URL('../../assets/w4-49/her-ledge.webp', import.meta.url).href, w: 539, h: 195, walk: 101 } as const;
 let herPic: HTMLImageElement | null = null, herStarted = false;
 function herLedgePic(): HTMLImageElement | null {

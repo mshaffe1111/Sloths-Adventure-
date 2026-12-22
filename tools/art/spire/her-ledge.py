@@ -1,7 +1,7 @@
 # ENG-SPIREFOOT 2: her ledge without the wall it was painted against. The painting (reference/art/spire49/her-ledge-as-painted.webp) is a scene
 # cut square at its left: half an arch, a wall and a corbel, sawn off in a straight line; round the tower that line and the grey slab showed.
 # Here the nest is lifted off the arch, the shelf's left end is its own right end stone turned round, and the little corbel under that end stands
-# under this one too. 1079 x 390, its walking line on row 202.
+# under this one too. 1077 x 390, its walking line on row 202.
 #   python3 tools/art/spire/her-ledge.py      -> src/assets/w4-49/her-ledge.webp
 from PIL import Image, ImageDraw
 import numpy as np
@@ -30,7 +30,14 @@ END = 722
 stone = im.crop((END, 196, W, H)).transpose(Image.FLIP_LEFT_RIGHT)
 stone = stone.resize((JOINT + 2, stone.height), Image.LANCZOS); out.alpha_composite(stone, (0, 196))
 out.alpha_composite(layer(stay)); out.alpha_composite(layer(nest))
-# (one more of its stones, 355..533, so the shelf is long enough to stand under the ladder that leads up to it, nothing stretched)
-L, R = 355, 533
-long = Image.new('RGBA', (W + R - L, H)); long.paste(out.crop((0, 0, R, H)), (0, 0)); long.paste(out.crop((L, 0, W, H)), (R, 0)); out = long
+# (one more of its stones, the one at 356..533, set in at the joint after it, so the shelf is long enough to stand under the ladder that leads
+#  up to it, nothing stretched. Cut along the painted joint, up its slant; where the bone lies on that stone, the next stone's own top corner)
+D = 177; o = np.array(out).astype(float)
+copy = o.copy(); by = np.arange(W)
+seam = np.clip((394 - by) / 8, 0, 1)[None, :, None]; ys = slice(150, 216); src = np.roll(o, -D, axis=1)
+copy[ys] = src[ys] * seam + o[ys] * (1 - seam)
+long = np.zeros((H, W + D, 4)); long[:, D:] = copy
+line = np.interp(np.arange(H), [207, 223], [553, 534.5])            # the joint's right side at each row
+for y in range(H): x = int(round(line[y])); long[y, :x] = o[y, :x]
+out = Image.fromarray(long.clip(0, 255).astype('uint8'), 'RGBA')
 out.save('src/assets/w4-49/her-ledge.webp', quality=94, method=6); print(out.size)
