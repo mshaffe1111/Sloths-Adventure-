@@ -4,7 +4,7 @@
 check (branch t-eng-walkunder) and the cheaper air test.
 Branch t-eng-airreach, base t-eng-bots2 289d0581613e50bb75a51dd003265c54d299ab54. Code head: 86fcc9c0e0b5eab7304b61fda57cf7d25932bc1c (game code last changed at 9d05f3e3d3f391ba12a320c240453e4fe6235499).
 Everything below is CHECKED by me unless it says otherwise.
-**Exact next step:** nothing on this branch. Next release: the design under "Known faults" (the leak, the missed opening, `addFinds`), each with its own lock.
+**Exact next step:** nothing on this branch; ENG-W5JOIN takes dcf91d15f. Next release: the design under "Known faults" (the leak, the missed opening, `addFinds`), each with its own lock.
 
 ## What changed
 | File | Change |
@@ -121,7 +121,7 @@ floor is deep. Now it knows every one, on hand-made levels **from World 5 on** (
 
 ## Third job: a cheaper air test, the same answers (dcf91d15f4ff2c1939b7567c82c8b5aa7985fa88, parent 58cda3ab398154cc26c617599cd0f2a467ccd3bd)
 0.10.18's first freeze went over the 1-1 build budget (buildcheck, p95 173 ms on CI against 150; REPORTED by REL-50): the air test had become about a
-quarter of a build. 0.10.18 ships REL-50's way round it (a listed plan's replay leaves the test out; I read it and called it sound). This cut is for the
+quarter of a build. 0.10.18 ships REL-50's way round it (a listed plan's replay leaves the test out; I read it and called it sound: every listed plan and both stand-ins replayed with and without it, both settings, 3,830 builds, 0 differ). This cut is for the
 next release. **Take the one commit, never the branch:** the tip also carries this line's reports.
 **What changed:** 99.7% of 1-1's questions are a yes, and each was answered by flooding the air.
 - `airPath.ts` plainWay: before a flood, look for one plain way (up, across on one of the flood's own rows, down; or round the ledge's end to under it).
@@ -136,7 +136,7 @@ next release. **Take the one commit, never the branch:** the tip also carries th
 | Planted faults | 7 of 7 red, the control green |
 | seedlist 1-1 --check | PASS, all 161 seeds, both settings: each search finds its listed plan with the cheaper test |
 | tsc, generalitycheck, knowncheck | clean, PASS, PASS |
-| Test files that touch the code | 161 files, still running at this commit (12:49 PM ET) |
+| Test files that touch the code | 161 files, each its own process: 160 green, `pass 1562 fail 4` (logs/testfiles-quick.txt). The red one, tools/validate/validate.test.ts, is inherited: the same 4 tests fail on live main db5991b36 run alone and on 58cda3ab3 (R-165.139; no workflow runs it) |
 
 **Speed** (1-1's whole build, five versions in turn in one process, 16 layouts, best of 5, ms):
 | | Normal | Easy |
