@@ -80,7 +80,7 @@ test("the words, verbatim, each held in one place; the pieces' three lessons and
 test("the design's order; a sniff before each new thing and none on the platter; the first jelly, cookie and shell where a miss is free", () => {
   for (const s of SETTINGS) {
     const j = all(s, 'jellies'), c = all(s, 'cookies'), b = all(s, 'beetles'), d = all(s, 'cookieDrops'), k = all(s, 'cream'), q = all(s, 'sniffs');
-    const way = [all(s, 'carvings')[0].x, all(s, 'tables')[0].x, q[0].x, all(s, 'cubes')[0].x, j[0].x0, q[1].x, c[0].x0, q[2].x, b[0].x, k[0].x0, all(s, 'stumps')[0].x, d[0].x0, d[1].x0, d[2].x0, all(s, 'icing')[0].pts[0].x, all(s, 'ribbons')[0].x, L(s).exit.x];
+    const way = [all(s, 'carvings')[0].x, all(s, 'tables')[0].x, q[0].x, beat(s, '2b').cubes![0].x, j[0].x0, q[1].x, c[0].x0, q[2].x, b[0].x, k[0].x0, all(s, 'stumps')[0].x, d[0].x0, d[1].x0, d[2].x0, all(s, 'icing')[0].pts[0].x, all(s, 'ribbons')[0].x, L(s).exit.x];
     for (let i = 1; i < way.length; i++) assert.ok(way[i] > way[i - 1], `${s}: place ${i} at ${way[i]} is not past ${way[i - 1]}`);
     assert.equal(q.length, 3);
     assert.ok(q.length <= SNIFF.most && q.every((z) => z.x < d[0].x0), `${s}: a sniff at the turn or on the platter`);
@@ -141,17 +141,19 @@ test('the turn cannot be skipped: with the cookie and the jelly gone, no jump, s
 });
 
 /** the drops with nothing under them: every hole in the ground (cloths, cake, slides), left to right */
-function holes(s: Setting): Array<{ x0: number; x1: number }> {
+function holes(s: Setting, runs = false): Array<{ x0: number; x1: number }> {
   const ground = [...all(s, 'cloths'), ...all(s, 'floors').filter((q) => !q.thin), ...all(s, 'icing').map((m) => ({ x0: m.pts[0].x, x1: m.pts[m.pts.length - 1].x }))].sort((a, b) => a.x0 - b.x0);
   const out: Array<{ x0: number; x1: number }> = [];
   let x = 0;
   for (const q of ground) { if (q.x0 > x) out.push({ x0: x, x1: q.x0 }); x = Math.max(x, q.x1); }
   assert.equal(x, L(s).width);
-  return out;
+  // (the cookie run is its own piece, its fairness ENG-W5D's: feastFaults; its lengths are not a jump's)
+  return runs ? out : out.filter((h) => !all(s, 'cookies').some((c) => c.drop && c.x0 > h.x0 && c.x0 < h.x1));
 }
 test('harder as it goes (the lead, 12-22): Normal has no real drop in the first third, twenty or more after it, no two in one beat alike; Easy has a floor under every one', () => {
-  assert.deepEqual(holes('easy'), []);
+  assert.deepEqual(holes('easy', true), []);
   const h = holes('normal');
+  assert.equal(holes('normal', true).length, h.length + 1, 'one cookie run over nothing');
   assert.ok(h.length >= 20, `${h.length} drops`);
   assert.ok(h[0].x0 > L('normal').width / 3 - 400, `the first drop at ${h[0].x0}`);
   // (each inside his reach with room: one jump flies 163 px, two 292; a wider one asks for the second jump and is never near its end)
@@ -197,10 +199,12 @@ test('flags: at most 2,300 px apart, never on soft or on a piece, the last withi
 
 test('Easy is never harder: the same road, flags, sugar, jellies, breaks, stump and words; shorter cream, narrower gaps, a heart by every flag', () => {
   assert.deepEqual([L('easy').width, L('easy').exit], [L('normal').width, L('normal').exit]);
-  for (const k of ['flags', 'climbs', 'stumps', 'jellies', 'cubes', 'cookieDrops', 'sniffs', 'says', 'icing', 'ribbons', 'finds', 'floors'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
+  for (const k of ['flags', 'climbs', 'stumps', 'jellies', 'cookieDrops', 'sniffs', 'says', 'icing', 'ribbons', 'finds', 'floors'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
   const n = all('normal', 'cream'), e = all('easy', 'cream');
   assert.equal(e.length, n.length);
   n.forEach((c, i) => assert.ok(e[i].x0 >= c.x0 && e[i].x1 <= c.x1));
+  // (Normal's learning dips hold a lump of sugar more, to climb out by: Easy's are shallow and need none)
+  for (const q of all('easy', 'cubes')) assert.ok(all('normal', 'cubes').some((z) => z.x === q.x && z.floor === q.floor && z.n === q.n), `Easy's own sugar at ${q.x}`);
   assert.deepEqual(all('easy', 'beetles').map((b) => b.x), all('normal', 'beetles').map((b) => b.x), 'the same shells');
   const gaps = (s: Setting) => { const c = all(s, 'cookies'); return c.slice(1).map((q, i) => q.x0 - c[i].x0 - COOKIE.w); };
   const ng = gaps('normal'), eg = gaps('easy');
