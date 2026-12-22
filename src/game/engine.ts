@@ -88,6 +88,7 @@ import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, set
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { LIGHT_STEM } from './w5LightRow.ts';
+import { deepTone, drawGapMist, gapLight } from './w5GapMist.ts';
 import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShadow, drawBackGlow, drawLit, drawBloom, type Rig } from './polish.ts';
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
 import { drawEagleSprite } from './eagleSprite.ts';
@@ -1621,7 +1622,6 @@ export class GameEngine {
     setBackdropStage(config.id);
     // (ENG-LIGHT: a level whose light passes by his x opens in its first stop's)
     const lightRow = this.proto?.w5?.light;
-    setWaterSinks(!!lightRow);
     startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? LIGHT_STEM[lightRow[0].mood] : undefined);
     // a stage that hangs its vines from painted boughs (2-4) draws no leafy clump at each liana's top
     setLianaTops(!this.proto?.decor?.some((d) => d.n === 'canopy' || d.n === 'swingFrame'));
@@ -9595,6 +9595,10 @@ export class GameEngine {
     const snap = dpr * this.zoom;
     ctx.translate(-snapCam(this.camera.x, snap) + shakeX, -snapCam(this.camera.y, snap) + shakeY);
 
+    // (ENG-LIGHT: on World 5's direct levels, what is painted behind a gap that costs sinks into mist)
+    const lightNow = gapLight(this.currentStage, this.w5?.lightView);
+    setWaterSinks(lightNow && this.w5?.lightView ? deepTone(lightNow) : null);
+    if (lightNow) drawGapMist(ctx, this.platforms, { waterY: this.currentStage.waterY, safeWater: this.currentStage.safeWater, softLand: this.softOn }, { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime);
     this.drawWaterAndFlags(ctx, world);
     // 6-8: the root wall and the hides and arches behind the climb
     if (this.proto?.stilt) drawStiltDecor(ctx, this.proto.stilt, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });

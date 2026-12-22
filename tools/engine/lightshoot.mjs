@@ -8,6 +8,7 @@
  *                      drawn in the same frame, and the colour step (CIELAB delta E, median) across its edge is read, with its own lightness
  *                      A reading under FLOOR fails the run (exit 1)
  *   walk               he walks the toy from its spawn, a still every 400 px, with the time each frame's draw took
+ * LIGHTSHOOT_MIST=off: the mist in the gaps left out, for a before.
  * A line a shot: his place, the light, the backdrops held. Both shapes run at once.
  */
 import fs from 'node:fs';
@@ -115,6 +116,7 @@ async function run(orient) {
     }
     await step(Math.min(ms, DRAWN));
   };
+  if (process.env.LIGHTSHOOT_MIST === 'off') await page.evaluate(async () => { (await import('/src/game/w5GapMist.ts')).GAP_MIST.a = 0; });
   let toy = '';
   const floorAt = (x) => page.evaluate((x) => Math.min(...window.__engine().platforms.filter((q) => q.type === 'solid' && !q.broken && x >= q.x && x <= q.x + q.width).map((q) => q.y)), x);
   const stand = async (x, settle, up) => {
@@ -128,7 +130,7 @@ async function run(orient) {
     shots++;
     const st = await page.evaluate(async () => {
       const e = window.__engine(), l = e.w5.lightView, S = await import('/src/game/scenery.ts'), P = await import('/src/game/paintedBackdrops.ts');
-      return { x: Math.round(e.player.x), light: l && { a: l.a, b: l.b, k: +l.k.toFixed(3) }, back: S.lightBackdropNow(), sets: P.decodedSets(), quality: e.quality };
+      return { x: Math.round(e.player.x), light: l && l.a && { a: l.a, b: l.b, k: +l.k.toFixed(3) }, back: S.lightBackdropNow(), sets: P.decodedSets(), quality: e.quality };
     });
     console.log('shot', path.basename(file), JSON.stringify(st));
   };

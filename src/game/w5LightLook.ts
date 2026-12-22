@@ -27,6 +27,9 @@ interface MoodLook {
   base: W5Mood;
   /** how much of their light the lamps, lanterns and candles give (0 by day, 1 in the dark) */
   lights: number;
+  /** the mist in a gap that costs, and the dark it sinks into (w5GapMist.ts; r, g, b) */
+  mist: readonly [number, number, number];
+  deep: readonly [number, number, number];
   /** the moon's soft shafts (0 none .. 1) */
   shafts?: number;
   /** petals coming down slow as snow (0 none .. 1) */
@@ -35,17 +38,17 @@ interface MoodLook {
 /** the most the wash may weigh where he stands (the wash's middle stop) */
 export const WASH_ON_HIM = 0.1;
 export const MOOD_LOOK: Record<LightMood, MoodLook> = {
-  gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', lights: 0.25 },
-  dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', lights: 0.6 },
+  gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', mist: [226, 184, 148], deep: [60, 38, 26], lights: 0.25 },
+  dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', mist: [186, 146, 176], deep: [48, 32, 42], lights: 0.6 },
   // the last orange going, plum below it, the lamps already lit
-  lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', lights: 1 },
+  lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', mist: [112, 70, 114], deep: [26, 11, 22], lights: 1 },
   // under the leaves: warm, dim, hushed
-  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', lights: 1 },
+  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', mist: [128, 100, 110], deep: [27, 20, 26], lights: 1 },
   // the blue hour
-  evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', lights: 1 },
-  moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', lights: 1, shafts: 1, snow: 1 },
+  evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
+  moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
   // dark wood, wine and honey
-  candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', lights: 1 },
+  candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', mist: [128, 94, 136], deep: [24, 15, 24], lights: 1 },
 };
 
 type Mix = { a: LightMood; b: LightMood; k: number };
@@ -117,7 +120,7 @@ function pic(name: Pic): HTMLCanvasElement | null {
 
 /** the player asked the phone for less motion: no flame breathes, no shaft drifts */
 let calm: boolean | null = null;
-const lessMotion = (): boolean => (calm ??= typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+export const lessMotion = (): boolean => (calm ??= typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
 
 /** a flame's breath at time t: a slow swell for a lamp, a quicker small one for a candle (1 at rest) */
 export function lightBreath(kind: LightKind, x: number, t: number): number {
