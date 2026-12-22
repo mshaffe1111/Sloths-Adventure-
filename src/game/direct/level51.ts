@@ -347,8 +347,8 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   road('9 the set table', 1560, -35, (at, y) => {
     m.end = [at(620), at(980), y - 55];
     m.exit = { x: at(868), y: y - 55 };
-    // (180 past the shrine: its card clear of the shrine's own words, and both on an upright screen from where he touches it)
-    m.table = { x: at(1048), y };
+    // (150 past the shrine: its card clear of the shrine's own words, and both on an upright screen from where he touches it)
+    m.table = { x: at(1018), y };
     return {
       floors: [ground(at(0), at(620), y), ground(at(620), at(980), y - 55), ground(at(980), at(1560), y)],
       tables: [{ x: m.table.x, floor: y, card: CARD_51 }],
