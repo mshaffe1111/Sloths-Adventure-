@@ -18,11 +18,18 @@ DRAFT, written before line A's final hash. Every OPEN is filled from the frozen 
   She says that's not true."
 
 ## What else changes
+- **Outside World 5 the game plays the same**: the layout lock has every stage outside World 5 identical (OPEN on the final head), and
+  0.10.18's own bots over all 82 ordinary stages outside World 5, both settings, every tier, ended the same on both versions: **738 of 738
+  runs identical, row for row** (on line A 328ba11c9; OPEN on the final head).
 - **The old 5-5, 5-7 and 5-9 no longer punish standing still, until their new levels come.** On 0.10.18 the silk wrapped him there and
   cost hearts; the new soft-ground rule replaces it. Their layouts are the same. 5-5's old line about it stays. (The lead's ruling.)
 - **World 5's hidden snail moves from the old 5-9 to the new 5-3.** A save that already has it keeps it, and it is not counted twice (played
   on such a save). On some layouts of 5-9 a few petals shift with it. (The lead's ruling.)
-- Every stage outside World 5 is identical in the lock: OPEN on the final head (96 of 102 on line A's earlier tip, the rest World 5).
+- **The Butler is met in 5-M alone now** (the new 5-2 has none), so the journal and its "all creatures" badge ask for him there. A save that
+  has met him keeps him. The silk badge reads "Wiggle free of the silk".
+- **In every world:** the foot of a step no longer shows the sky behind it: the floor's earth runs on under the bank; a thumb held through a
+  scripted moment (Meeca's trunk, 7-4's slide) is still held after it; the menus' big pictures are let go while a stage plays and fade back
+  in on the way out, so play holds less memory.
 
 ## Known, and left for later
 - The test page stands at 437 of the 440 files it may hold: packing is an engine job before the next levels.
