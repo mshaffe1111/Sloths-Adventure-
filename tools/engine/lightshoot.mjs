@@ -87,6 +87,9 @@ function readContrast() {
   return out;
 }
 
+// (a page that never answers ends the run, named, instead of hanging it)
+const LIMIT = Number(process.env.LIGHTSHOOT_LIMIT_S || 240);
+setTimeout(() => { console.log(`shots ${shots}`); console.log(`page errors: no answer in ${LIMIT} s`); try { if (vite) process.kill(-vite.pid); } catch { /* */ } browser.close().finally(() => process.exit(1)); }, LIMIT * 1000).unref();
 async function run(orient) {
   const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());

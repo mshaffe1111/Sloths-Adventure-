@@ -2051,9 +2051,48 @@ function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, at: readonl
   }
 }
 
+/** (ENG-LIGHT) a near strip whose painted earth goes on down into the dark: over a gap the strip ended in a hard straight line, its last row
+ *  smeared below it in bars of colour. Its own earth sinks, unevenly, into one dark tone by its last row (roots and moss fading into it),
+ *  and its foot is that tone going on. Baked into its fit: no draw more */
+let stripDeep = false;
+const DEEP_SHARE = 0.27;
+let deepMask: HTMLCanvasElement | null = null;
+function sinkInDark(c: CanvasRenderingContext2D, cv: HTMLCanvasElement, bw: number): void {
+  const h = Math.round(cv.height * DEEP_SHARE), n = Math.max(2, Math.round(cv.height * 0.03));
+  if (!deepMask) {
+    // (how dark, by column and row: soft tongues of three lengths, meeting themselves at the repeat)
+    deepMask = document.createElement('canvas');
+    deepMask.width = 96;
+    deepMask.height = 32;
+    const g = deepMask.getContext('2d')!, px = g.createImageData(96, 32);
+    for (let x = 0; x < 96; x++) {
+      const w = (x / 96) * Math.PI * 2, from = 0.24 + 0.1 * Math.sin(w * 3 + 0.6) + 0.07 * Math.sin(w * 7 + 2.1) + 0.05 * Math.sin(w * 13 + 4);
+      for (let y = 0; y < 32; y++) {
+        const u = Math.min(1, Math.max(0, (y / 31 - from) / (0.86 - from)));
+        px.data[(y * 96 + x) * 4 + 3] = Math.round(255 * u * u * (3 - 2 * u));
+      }
+    }
+    g.putImageData(px, 0, 0);
+  }
+  // (the tone: the strip's own last rows as one colour, three quarters into black)
+  const t = document.createElement('canvas');
+  t.width = 96;
+  t.height = 32;
+  const g = t.getContext('2d')!;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(cv, 0, cv.height - n, bw, n, 0, 0, 1, 1);
+  g.drawImage(t, 0, 0, 1, 1, 0, 0, 96, 32);
+  g.fillStyle = 'rgba(8, 5, 12, 0.72)';
+  g.fillRect(0, 0, 96, 32);
+  g.globalCompositeOperation = 'destination-in';
+  g.drawImage(deepMask, 0, 0);
+  c.globalCompositeOperation = 'source-atop';
+  c.drawImage(t, 0, 0, 96, 32, 0, cv.height - h, bw, h);
+}
+
 function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: number): string {
   const sh = sky ? skyRows(sky, img, dh) * k : 0;
-  return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}` : ''}`;
+  return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}` : ''}${stripDeep ? '|deep' : ''}`;
 }
 
 function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: number, k: number, key: string): Fitted {
@@ -2078,6 +2117,7 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   c.globalCompositeOperation = 'source-atop';
   c.fillStyle = fitGrade;
   c.fillRect(0, 0, cv.width, cv.height);
+  if (stripDeep) sinkInDark(c, cv, bw);
   const f: Fitted = { key, cv, foot: stripFoot(cv, 0, Math.max(0, cv.height - Math.max(2, Math.round(d * 0.03))), bw, Math.max(2, Math.round(d * 0.03))), grade: fitGrade, sky: !!sky, oy, d, sky0: sky ? Math.ceil(oy + skyY) : 0 };
   // (the oldest size goes: its pixels are freed now, not whenever the collector gets to them)
   // (three: this quality step's and the two lighter ones', all fitted under the title card, so a step down mid-play is a swap)
@@ -2484,7 +2524,11 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         stripUp = up && room > 0 ? { at: up, room } : null;
         drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
         stripUp = null;
-      } else drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+      } else {
+        stripDeep = true;
+        drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        stripDeep = false;
+      }
       ctx.globalAlpha = 1;
     };
     if (lt && (ltA || ltB)) {
