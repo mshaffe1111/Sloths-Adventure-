@@ -48,9 +48,11 @@ function posts(d: DarePiece, sim: RealPlay, m: Mem, seed: number, go: (x: number
   if (m.post !== i) { m.post = i; m.since = sim.t; }
   if (sim.t - m.since > BOT.give) { m.done.add(i); return null; }
   const dx = d.laid.posts[i].x - p.x;
+  // (holding: he shuffles beside the post by himself, POST.beside, and the thumb stays down)
+  if (d.posts[i].hold > 0 && d.posts[i].armed) return { pad: { down: true }, wait: true };
   if (Math.abs(dx) > BOT.at) return { pad: go(dx), wait: true };
   // (stand a moment, then the crouch, held till it is done)
-  return { pad: d.posts[i].armed && d.posts[i].stood > POST.settle + 0.1 ? { down: true } : d.posts[i].hold > 0 && d.posts[i].armed ? { down: true } : {}, wait: true };
+  return { pad: d.posts[i].armed && d.posts[i].stood > POST.settle + 0.1 ? { down: true } : {}, wait: true };
 }
 
 function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad): DareBotPad | null {

@@ -13,7 +13,7 @@ import { sound } from '../audio.ts';
 import { heroFeet, heroMid } from '../heroPoint.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { DARE_MOMENTS, DARE_TEACH, newPost, newSteam, orchidCount, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
+import { DARE_MOMENTS, DARE_TEACH, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
 import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
 
 /** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past) */
@@ -68,6 +68,13 @@ export class DarePiece implements StagePiece {
       const free = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging && !p.sleepy?.seat;
       const r = stepPost(post, this.posts[i], { dx: mid - post.x, dy: feet - post.y, free, duck: !!p.ducking, vx: p.vx, saved, carries, easy: h.easy }, dt);
       this.posts[i] = r.s;
+      // (picking or planting, he shuffles to the side he stands on (dead centre: the left), facing it: his hand goes to the flower, and the post
+      //  is seen beside him, not behind him)
+      if (r.s.hold > 0 && p.ducking && free) {
+        const side = mid - post.x > 6 ? 1 : -1, to = post.x + side * POST.beside;
+        p.x += (to - p.x) * Math.min(1, dt * 9);
+        p.facing = -side as 1 | -1;
+      }
       if (ahead(post.x, post.y)) {
         if (!post.wilted && r.s.phase === 'whole') h.tip?.('tip:w5.post', DARE_TEACH.post, SAY_S);
         if (post.wilted && r.s.phase === 'bare' && carries > 0) h.tip?.('tip:w5.plant', DARE_TEACH.plant, SAY_S);

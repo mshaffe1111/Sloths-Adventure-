@@ -43,9 +43,10 @@ export interface PostState {
  * the post's numbers: how near its foot (px, his middle) he must stand; how long he stands there first with no crouch (`settle` s), and how
  * long he then holds the crouch (`hold` s, the hidden ferns' own search); how fast a let-go hold drains (per s); at most `run` golden posts
  * in a row with no plain flag between; a wilted post has a real rest within `back` px before it; `flat` hard floor each side of its foot;
+ * `beside`: as he holds the crouch he shuffles this far to the post's side (px), so the bloom is before him and not over his head;
  * `apart`: this clear of a thing the same stand or crouch would set off (a stump, a hidden find)
  */
-export const POST = { reach: 40, settle: 0.35, hold: 0.9, drain: 1.6, run: 2, back: 1500, flat: 70, apart: 130 } as const;
+export const POST = { reach: 40, settle: 0.35, hold: 0.9, drain: 1.6, run: 2, back: 1500, flat: 70, apart: 130, beside: 27 } as const;
 
 export const newPost = (p: Pick<Post, 'wilted'>): PostState => ({ phase: p.wilted ? 'bare' : 'whole', hold: 0, stood: 0, armed: false });
 

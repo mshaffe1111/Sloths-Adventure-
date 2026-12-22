@@ -93,6 +93,20 @@ test('waking at a post, or coming down on it, with a finger held down takes noth
   assert.equal(eng(r).checkpoint.x, POSTS_ROW.a);
 });
 
+test('picking, he stands beside the post, facing it, from whichever side he came; standing there or walking by, nobody is moved', () => {
+  for (const [from, side] of [[0, -1], [-14, -1], [20, 1]] as const) {
+    const r = play(POSTS_TOY, 'normal');
+    r.stand(POSTS_ROW.a + from, G); run(r, 0.8);
+    assert.equal(Math.round(r.p.x), POSTS_ROW.a + from, 'standing');
+    run(r, 0.7, { down: true });
+    assert.equal(dare(r).count.picked, 0);
+    assert.ok(Math.abs(r.p.x - POSTS_ROW.a - side * 27) < 3, `from ${from}: at ${Math.round(r.p.x - POSTS_ROW.a)}`);
+    assert.equal(r.p.facing, -side);
+    run(r, 0.5, { down: true });
+    assert.equal(dare(r).count.picked, 1);
+  }
+});
+
 test('Easy: a taken post saves him once more, then no more', () => {
   const r = play(POSTS_TOY, 'easy');
   r.stand(POSTS_ROW.a, G); run(r, 0.4);
