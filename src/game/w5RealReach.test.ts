@@ -3,15 +3,12 @@
  * itself, the shrine is reached, every ledge the level check counts on is stood on, and from every place he gets to there is a way on
  * (no trap). The silk, the chairs' tug, the cakes and the spiders all run as they do in play (the harness keeps him from being hurt).
  *
- * By default each stage is played on its first layout roll (w5RealReachHarness.ts: the checker, and how to pick stages and rolls).
- * This file plays Normal; w5RealReachEasy.test.ts plays Easy.
+ * By default each stage is played on its first layout roll. `REAL_REACH_SEEDS=16` plays the 16 rolls the stage tests use (1 + 37 i),
+ * which takes a long while; `REAL_REACH_STAGES=5-2` picks stages.
  */
+import { RealReach } from './realReach.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-<<<<<<< HEAD
-import { problemsOf, SEEDS, STAGES } from './w5RealReachHarness.ts';
-
-=======
 import { RealPlay } from './realPlay.ts';
 import type { FindStump } from './w5Kit.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -68,7 +65,6 @@ function problemsOf(id: string, seeds: readonly number[], plant?: (st: Generated
     return problems;
 }
 
->>>>>>> 88d80496dd59e30cd42f8ec00318cedcddba80fa
 for (const id of STAGES) {
   test(`${id} in the real engine: everything picked up, the shrine reached, nowhere he is stranded`, () => {
     assert.deepEqual(problemsOf(id, SEEDS), []);
