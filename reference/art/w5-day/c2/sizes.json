@@ -1,0 +1,7 @@
+{"pad": {"box": [110, 60]}, "padbud": {"like": "pad"}, "padhalf": {"like": "pad"}, "padclose": {"like": "pad"},
+ "post": {"box": [70, 120]}, "posttaken": {"like": "post"}, "basket": {"box": [110, 150], "sit": "hang"}, "steampot": {"box": [170, 150]},
+ "lid": {"box": [60, 30]}, "longcloth": {"box": [360, 90]}, "clothbump": {"like": "longcloth"}, "clothoff": {"like": "longcloth"},
+ "drawer": {"box": [90, 90]}, "drawerout": {"like": "drawer"}, "butlerlift": {"box": [130, 110]}, "butlertip": {"box": [130, 110]},
+ "butlerpour": {"box": [130, 110]}, "butlerbow": {"box": [130, 100]}, "sleeper": {"box": [110, 110]}, "moon": {"box": [180, 230]},
+ "moonhalf": {"like": "moon"}, "moonshut": {"like": "moon"}, "petalstep": {"box": [96, 36]}, "barkstep": {"box": [96, 36]},
+ "door": {"box": [80, 130]}, "orchid": {"box": [50, 90]}, "hedge": {"box": [200, 150]}, "dotpouch": {"box": [50, 40]}}

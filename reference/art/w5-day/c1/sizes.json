@@ -1,0 +1,5 @@
+{"chair": {"box": [100, 98]}, "chairbow": {"like": "chair"}, "chairhop": {"like": "chair", "sit": "air"}, "chairsilly": {"like": "chair"},
+ "table": {"box": [360, 90]}, "cushion": {"box": [150, 44]}, "sugar": {"box": [62, 58]}, "jelly": {"box": [96, 72]},
+ "cookie": {"box": [130, 44]}, "cookiecrack": {"like": "cookie"}, "crumbs": {"box": [120, 30]}, "cream": {"box": [240, 44]},
+ "icing": {"box": [360, 64]}, "cloth": {"box": [360, 80]}, "hill": {"box": [360, 220]}, "fork": {"box": [120, 320]}, "spoon": {"box": [120, 320]},
+ "teapot": {"box": [240, 260]}, "ribbon": {"box": [44, 300], "sit": "hang"}, "beetle": {"box": [120, 78]}}
