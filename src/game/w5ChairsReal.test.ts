@@ -195,6 +195,29 @@ for (const s of SETTINGS) {
   });
 }
 
+test("5-64: the level's two lines REACH the card on Tips (Normal's default) and on Help: his hint by Dot, the thanks by Pokey, each once; planted: sent bare (as they were), Tips drops them (RED; DIRECT-52's find)", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const sim = toy(H.LADDER_TOY, s), T = H.LADDER_ROW, row = w5Of(sim).chairs.view[0].row;
+    sim.stand(T.face - 40, 1100);
+    sim.frame({ right: true });
+    sim.frame({ left: true });
+    for (let i = 0; i < 30 * 40 && !chair(sim).latched; i++) sim.frame();
+    const { back } = chairParts(row, chair(sim) as never);
+    // (put up there without stand(), which starts the stretch afresh)
+    Object.assign(sim.p, { x: (back.x0 + back.x1) / 2, y: back.y, vx: 0, vy: 0, grounded: true });
+    sim.frame();
+    for (let i = 0; i < 90 && !(sim.p.grounded && i > 5 && sim.p.y === row.ladder!.y); i++) sim.frame({ right: true, ...(i !== 9 ? { jump: true, press: i === 0 || i === 10 } : {}) });
+    for (let i = 0; i < 10; i++) sim.frame();
+    for (const [text, who] of [[T.say, 'Dot'], [T.thanks, 'Pokey']] as const) {
+      const lines = sim.said.filter((q) => q.text === text);
+      assert.equal(lines.length, 1, `${s}: "${text}" said ${lines.length} times`);
+      assert.equal(lines[0].o?.who, who);
+      for (const help of ['reminders', 'teach'] as const) assert.ok(sim.shows(lines[0], help), `${s}: "${text}" shown on ${help}`);
+      assert.equal(sim.shows({ text, s: lines[0].s }, 'reminders'), false, 'planted: sent bare');
+    }
+  }
+});
+
 test('held in a seat he SITS (his low crouch, eyes shut), never stands in front of it; standing heavy-eyed on soft he still stands; and every chair in view is kept clear of Dot\'s card', () => {
   const p = { sleepy: { droop: 3, seat: 'held' }, vx: 0, grounded: true } as unknown as PlayerState;
   const ev = { isHurt: () => false, isLanding: () => false, hurtUntil: 0 };

@@ -16,7 +16,8 @@ export interface ChairsHost {
   steer: -1 | 0 | 1;
   easy?: boolean;
   view?: { x0: number; x1: number };
-  tip(key: string, text: string, seconds: number): void;
+  /** `who`: the level's own laid line, by its speaker (engine.ts sayLaid); left out: Dot's teach line */
+  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey'): void;
   sfx(kind: 'ring' | 'wiggle'): void;
   dust?(x: number, y: number): void;
   thup?(near: boolean): void;
@@ -153,15 +154,16 @@ export class ChairsPlay {
     });
   }
 
-  /** the ladder's two lines, if the level gave them: after LADDER.hint s with no chair under the ledge, and once as he steps up off its back */
+  /** the ladder's two lines, if the level gave them, said as the level's laid lines (sent bare, Tips, Normal's default, dropped them as story
+   *  chatter: DIRECT-52's find): `say` by Dot after LADDER.hint s with no chair under the ledge, and `thanks` by Pokey once, as he steps up off its back */
   private stepLadder(row: ChairStretch, st: StretchState, h: ChairsHost) {
     const L = row.ladder!, p = h.player;
-    if (L.say && st.wait >= LADDER.hint && !st.chairs.some((c) => c.latched)) h.tip(`ladder:${L.say}`, L.say, 4);
+    if (L.say && st.wait >= LADDER.hint && !st.chairs.some((c) => c.latched)) h.tip(`ladder:${L.say}`, L.say, 4, 'Dot');
     if (!p.grounded) return;
     if (Math.abs(p.y - (row.y - CHAIRS.backUp)) < 3 && st.chairs.some((c) => c.latched && Math.abs(c.x - p.x) < CHAIRS.w)) st.onBack = st.t;
     else if (Math.abs(p.y - L.y) < 3 && (p.x - L.x) * ladderDir(row) > -20 && st.t - st.onBack < 3 && !st.thanked) {
       st.thanked = true;
-      if (L.thanks) h.tip(`ladder:${L.thanks}`, L.thanks, 3.6);
+      if (L.thanks) h.tip(`ladder:${L.thanks}`, L.thanks, 3.6, 'Pokey');
     }
   }
 
