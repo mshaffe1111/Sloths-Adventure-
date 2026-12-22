@@ -3876,7 +3876,7 @@ export class GameEngine {
       for (let i = this.passTips.length - 1; i >= 0; i--) {
         const pt = this.passTips[i];
         const past = pt.band ? (this.mode.travel === 'down' ? feet > pt.band[1] : feet < pt.band[0]) : p.x >= pt.x;
-        if (!past || !p.grounded) continue;
+        if (!past || (!p.grounded && !p.swim?.open)) continue;
         this.passTips.splice(i, 1);
         if (this.stageHint?.text === pt.text) this.stageHint = null;
         this.callbacks.onGuide?.(pt.text, 0, true);
@@ -8576,7 +8576,7 @@ export class GameEngine {
     out.vx = p.vx;
     out.vy = p.vy;
     out.facing = p.facing;
-    out.grounded = p.grounded;
+    out.grounded = p.grounded || !!p.swim?.open; // (ENG-SWIM: at ease in open water, as on his feet: a line may start)
     out.climbing = p.climbing;
     out.swinging = !!p.isVineSwinging;
     out.hanging = !!p.hanging;

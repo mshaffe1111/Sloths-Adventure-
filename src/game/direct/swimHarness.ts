@@ -62,7 +62,7 @@ export function swimToyLayout(_setting: Setting): DirectLayout {
       },
       {
         name: 'B the gift', x0: T.deep[0], x1: T.far,
-        says: [{ x: 1330, text: SWIM_WORDS.dive, teach: true, does: 'dive' }, { x: 2230, text: SWIM_WORDS.leap, teach: true, does: 'leap' }],
+        says: [{ x: 1170, text: SWIM_WORDS.dive, teach: true, does: 'dive', gone: 2100 }, { x: 2150, text: SWIM_WORDS.leap, teach: true, does: 'leap', gone: 3300 }],
         floors: [{ x0: T.deep[0], x1: T.far, y: T.bed }, ...T.arches.flatMap(bars)],
         water: [{
           kind: 'clear', x0: T.shelf[0], x1: T.far, y: TOP, bed: T.bed, fish: 9, roots: [...T.roots],

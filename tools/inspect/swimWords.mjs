@@ -33,7 +33,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
     const key = now?.card?.s ?? now?.hint;
     if (key && !seen.has(key)) {
       seen.add(key);
-      await page.waitForTimeout(350);
+      await page.waitForTimeout(1100);
       await page.screenshot({ path: path.join(out, `${o.id}-${String(n++).padStart(2, '0')}-line.png`) });
       console.log(o.id, JSON.stringify(now));
     }
