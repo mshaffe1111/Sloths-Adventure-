@@ -7,6 +7,7 @@ import { KIT_ART } from './puzzleAtlasData.ts';
 import { kitSheet } from './puzzleArt.ts';
 import { w5Sheet } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
+import { bakeIcing, bakeIcingEnd, bakeSide, ICING } from './w5FeastIcing.ts';
 import { peekPainted, shownStem } from './paintedBackdrops.ts';
 
 /** the world whose sheets these are cut from, and whose sky stands behind them */
@@ -16,7 +17,7 @@ const WORLD = 5;
 export const FEAST_FRAMES = {
   cubeA: [60, 60], cubeB: [60, 60], cream: [240, 40], jellyA: [96, 70], jellyB: [96, 70], jellyC: [96, 70], jellyBig: [240, 96],
   cookie: [130, 40], cookieCrack1: [130, 40], cookieCrack2: [130, 40], crumbA: [14, 14], crumbB: [14, 14], crumbC: [14, 14],
-  icingTop: [240, 60], icingBody: [1024, 960], beetleA: [120, 78], beetleB: [120, 78], cakeA: [72, 74], cakeB: [72, 74], cakeC: [72, 74],
+  icingTop: [ICING.w, ICING.h], icingEnd: [64, 108], icingEndLong: [64, 108], cakeSide: [26, 240], icingBody: [1024, 960], beetleA: [120, 78], beetleB: [120, 78], cakeA: [72, 74], cakeB: [72, 74], cakeC: [72, 74],
   ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [44, 70], clothTop: [256, 48], clothFace: [256, 256],
   farFork: [90, 420], farSpoon: [100, 420], farTeapot: [420, 340], farCup: [260, 200], farCakes: [240, 320],
 } as const;
@@ -78,14 +79,15 @@ function bakeCake(g: CanvasRenderingContext2D, img: HTMLImageElement): void {
 /** STAND-INS (OWED: each of these painted): where each is cut from. `tile`: laid this many times across and down, every other one across mirrored,
  *  baked once into one picture (a face the game tiles). `haze`: sunk toward the played sky's colour, solid (a thing far off; its
  *  painting too, so paint it in its own plain colours, never misted or blue) */
-const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, number]; haze?: true; bake?: (g: CanvasRenderingContext2D, img: HTMLImageElement) => void }> = {
+const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, number]; haze?: true; bake?: (g: CanvasRenderingContext2D, img: HTMLImageElement) => void; /** a baked one's pixels a game px (1) */ res?: number }> = {
   cubeA: { from: in5('cakeSponge', at(4, 60, 144, 92)) }, cubeB: { from: in5('cakeCherry', at(8, 66, 114, 92)) },
   cream: { from: in5('silkLump'), tile: [3, 1] },
   jellyA: { from: inKit('mushroom', at(0, 0, 69, 43)) }, jellyB: { from: inKit('mushroom', at(0, 0, 69, 43)) }, jellyC: { from: inKit('mushroom', at(0, 0, 69, 43)) },
   jellyBig: { from: inKit('mushroom', at(0, 0, 69, 43)) },
   cookie: { from: in5('doilyStool', at(0, 0, 224, 90)) }, cookieCrack1: { from: in5('doilyStool', at(0, 0, 224, 90)) }, cookieCrack2: { from: in5('doilyStool', at(0, 0, 224, 90)) },
   crumbA: { from: inKit('pebble') }, crumbB: { from: inKit('pebble') }, crumbC: { from: inKit('pebble') },
-  icingTop: { from: in5('cakeSponge', at(8, 58, 136, 42)), tile: [2, 1] }, icingBody: { from: in5('cakeSponge'), bake: bakeCake },
+  icingTop: { from: in5('cakeSponge'), bake: bakeIcing, res: 1.5 }, icingEnd: { from: in5('cakeSponge'), bake: (g) => bakeIcingEnd(g, false), res: 1.5 },
+  icingEndLong: { from: in5('cakeSponge'), bake: (g) => bakeIcingEnd(g, true), res: 1.5 }, cakeSide: { from: in5('cakeSponge'), bake: (g) => bakeSide(g, 26, 240), res: 1.5 }, icingBody: { from: in5('cakeSponge'), bake: bakeCake },
   beetleA: { from: inKit('b15') }, beetleB: { from: inKit('b16') },
   cakeA: { from: in5('cakeSponge') }, cakeB: { from: in5('cakeCherry') }, cakeC: { from: in5('cupcake2') },
   ribbonBow: { from: in5('orchidPink') }, ribbonMid: { from: in5('silkSheet', at(58, 60, 70, 130)) }, ribbonTail: { from: in5('silkSheet', at(48, 170, 70, 90)) },
@@ -158,10 +160,11 @@ export function feastPic(n: FeastFrame): Pic | null {
   if (had) return had;
   if (typeof document === 'undefined') return null;
   const [cols, rows] = s.tile ?? [1, 1], cv = document.createElement('canvas');
-  [cv.width, cv.height] = s.bake ? FEAST_FRAMES[n] : [c.w * cols, c.h * rows];
+  const res = s.res ?? 1;
+  [cv.width, cv.height] = s.bake ? [FEAST_FRAMES[n][0] * res, FEAST_FRAMES[n][1] * res] : [c.w * cols, c.h * rows];
   const g = cv.getContext('2d');
   if (!g) return null;
-  if (s.bake) s.bake(g, img);
+  if (s.bake) { g.scale(res, res); s.bake(g, img); }
   else for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
     g.save();
     g.translate((i + 0.5) * c.w, (j + 0.5) * c.h);
