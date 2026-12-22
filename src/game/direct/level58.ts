@@ -196,13 +196,14 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     if (easy) { floor(lip, far, 1310, { soft: true }); floor(lip, lip + 65, 1150); floor(lip + 65, lip + 130, 1230); }
     tune.forEach(([y], i) => petal(lip + 72 + 144 * i, y, i % 2 ? 100 : 74));
     x = far;
-    road(200, 984, 120); road(140, 1215);
+    road(200, 984, 120); road(70, 1100); road(70, 1215);
   }
 
   // 6 THE DARK FLOWER, the lowest place
   beat('6 the dark flower');
   {
-    road(360, 1290); petal(x - 300, 1290);
+    // (long enough that a full leap off the high bank before it lands on it, not past the flower in the gap: the bots flew it, 12-22)
+    road(555, 1290); petal(x - 300, 1290);
     marks.dark = x - 240;
     const ys = [1285, 1250, 1212];
     flower(marks.dark, 1290, ys.map((y, i) => ({ x: x + OFF + W / 2 + i * APART, y: Y(y) })), { dark: true });
