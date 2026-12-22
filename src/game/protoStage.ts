@@ -394,6 +394,7 @@ export const STAGE_SECONDS: Record<string, number> = {
   '5-5': 190, // caught in silk: the cocoons, the pouch scene at the rest branch, the silk line up to the high web
   '5-6': 185, // the direct level direct/level56.ts: a hushed hall, the tables and the butlers (castBots' quick median)
   '5-8': 155, // where she stopped: the direct level direct/level58.ts (castBots' quick median)
+  '5-9': 145, // table for one: the direct level direct/level59.ts, thirteen rooms (castBots' quick median)
 };
 export const stageSeconds = (id: string): number => STAGE_SECONDS[id] ?? EXPERT_SECONDS;
 /** 4-8's length (STAGE_SECONDS: about three minutes for a quick player) */

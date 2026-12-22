@@ -14,7 +14,7 @@
  *                  blanket, and the night sheet of her new poses and the stage's props, meecaNightArt.ts), and Pell's and the soldiers'
  *                  clip sheets, and Flicker's (meecaArt.ts)
  *   kit-pieces     the puzzle kit's pieces and Pokey's carry poses (puzzleArt.ts), for a stage with puzzle rooms (the test room, 'kit',
- *                  World 1's rooms, World 2's W2_PUZZLES, World 3's W3_PUZZLES, gen2's 5-9), every World 3 and 4 stage (its dressing,
+ *                  World 1's rooms, World 2's W2_PUZZLES, World 3's W3_PUZZLES), every World 3 and 4 stage (its dressing,
  *                  artDress.ts)
  *   foe:<name>     a creature's sheets: its clip sheet if it has one (creatureAnim.ts) and its painted poses (spriteSheets.ts), by the
  *                  name sheetWarm.ts animOf gives it (a snake is 'goldsnake', a royal turtle 'guard'). A hand-built stage's are listed in
@@ -173,7 +173,7 @@ export function genFoes(world: number): string[] {
 /** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion) */
 const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
 
-/** the gen2 stages that hold puzzle rooms (5-9's arena gates: the cake room, the tea room; 6-3, 6-6 and 6-7's rooms; 7-3 and 7-7's; 8-1,
+/** the gen2 stages that hold puzzle rooms (6-3, 6-6 and 6-7's rooms; 7-3 and 7-7's; 8-1,
  *  8-2 and 8-5's) */
 const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W5_ROOM_STAGES, ...W6_ROOM_STAGES, ...W7_ROOM_STAGES, ...W8_ROOM_STAGES]);
 
