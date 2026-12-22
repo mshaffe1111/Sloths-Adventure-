@@ -1655,7 +1655,7 @@ export function isPocket(p: Platform, banks: readonly Platform[]): boolean {
 /**
  * The worlds whose gaps are mended: the shade in a gap's sides comes in and goes out softly (its three flat bands drew faint level lines
  * across the gap), and a narrow bank's two end pieces each keep to their own half (each is some 170 long: on a bank narrower than that
- * the far part of its turf hung in the air past the bank's other side). World 5 alone for now: Worlds 6 to 10 join as they are rebuilt,
+ * the far part of its turf hung in the air past the bank's other side), and a step set into a floor ends at it (floorThrough). World 5 alone for now: Worlds 6 to 10 join as they are rebuilt,
  * no live stage changes its look before (the lead, 12-22; both seen at 5-1 x 5220).
  */
 export const GAPS_MENDED: ReadonlySet<number> = new Set([5]);
@@ -2228,7 +2228,10 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // (a side whose neighbour is lower is a step down to it, not a drop)
   // (a low step standing on a pit's floor steps down to the floor it stands on, its end faded out into the floor's soil)
   const floor = p.soil ? banks.find((q) => q !== p && Math.abs(q.y - (p.y + p.height)) < 3 && q.x <= p.x + 2 && q.x + q.width >= p.x + p.width - 2)?.y : undefined;
-  const lower = (side: 'l' | 'r') => stepDownTo(p, banks, side) ?? floor;
+  const lower = (side: 'l' | 'r') => {
+    const step = stepDownTo(p, banks, side), under = GAPS_MENDED.has(kitWorld) ? floorThrough(p, banks, side) : undefined;
+    return (step !== undefined && under !== undefined ? Math.min(step, under) : step ?? under) ?? floor;
+  };
   // (a side over a hollow's hurt floor (gen2 pit 'hurt') is closed: its soil runs straight down to the floor, and the hollow's inside,
   // its torn lips and its thorn bed are drawn over it by World 1's pit painter, w1Pits.ts. Open, its end's face was cut back under the
   // end piece down to the floor and the pit showed a box-shaped cave there and a grey-green sliver, EN-W's Roughs 1-3, 11-11)
@@ -2278,6 +2281,19 @@ export function groundSoil(banks: readonly Platform[], deep = Math.max(0, ...ban
  *  (5-9's jelly floor, 1538 under a bank ending at 1540). At "less than 2" the bank did not see it, and its undercut face ran on down
  *  beside the floor's straight side: a dark slit to the bottom of the view (ENG-STEPFOOT; the same at one foot of 4-5) */
 export const STEP_MEET = 2.01;
+/**
+ * The top of the floor that runs on under p past its end on that side: a low step set into a floor laid right through under it (5-4, x 2130
+ * on the pit floor 1700 to 2200). No bank ENDS there, so stepDownTo sees none, and the step's rock ran on down through the floor's soil
+ * as a grey strip, 150 and more under the grass. GAPS_MENDED's worlds only (bankOpen); a floor past p's own bottom is not under it but far
+ * below, with open space between.
+ */
+export function floorThrough(p: Platform, banks: readonly Platform[], side: 'l' | 'r'): number | undefined {
+  const end = side === 'l' ? p.x : p.x + p.width;
+  let y: number | undefined;
+  for (const q of banks) if (q !== p && q.y > p.y + 2 && q.y <= p.y + p.height && q.x < end - STEP_MEET && q.x + q.width > end + STEP_MEET && (y === undefined || q.y < y)) y = q.y;
+  // (never as a plinth's short step, cut clean at its neighbour's top: here the floor's soil goes on under the face, which fades into it)
+  return y === undefined ? undefined : Math.max(y, p.y + SHORT_STEP);
+}
 /**
  * The top of the bank p's end steps down to on that side: of the lower banks that meet the end, the HIGHEST, the one that stands against
  * its face (R-165.344, FIX-TAB). The first one in the list was taken: where a step stands on the floor at a wall's foot (1-6's stair of
