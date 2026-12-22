@@ -307,6 +307,13 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-9.fern", "4-9", "stage hint", "info", "A fern! Stand still beside it, and it grows.", "A fern! Stand still beside it, and it grows.", null, null, "the curled fern"],
   ["say.4-9.door", "4-9", "stage hint", "info", "A door! Slide your thumb up to go through.", "A door! Slide your thumb up to go through.", null, null, "the door"],
   ["say.4-9.glide", "4-9", "stage hint", "info", "Jump, jump, then hold the leaf.", "Jump, jump, then hold the leaf.", null, null, "the far ledge"],
+  // (5-8 "Where She Stopped", direct/level58.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-58.txt)
+  ["say.5-8.stare", "5-8", "stage hint", "story", "Anyway! Did I tell you about my cousin's nest?", "Anyway! Did I tell you about my cousin's nest?", null, null, null],
+  ["say.5-8.stare2", "5-8", "stage hint", "story", "It's a very bad nest. Keep walking.", "It's a very bad nest. Keep walking.", null, null, null],
+  ["say.5-8.light", "5-8", "stage hint", "story", "Dot, did you see that?", "Dot, did you see that?", null, null, null],
+  ["say.5-8.light2", "5-8", "stage hint", "story", "See what?", "See what?", null, null, null],
+  ["say.5-8.here", "5-8", "stage hint", "story", "She stopped here.", "She stopped here.", null, null, null],
+  ["say.5-8.here2", "5-8", "stage hint", "story", "And you're not going to.", "And you're not going to.", null, null, null],
   // (5-1 "Don't Sit", direct/level51.ts: the lead's words, 12-22, reference/design/v2/w5-words-51.md)
   ["say.5-1.land", "5-1", "stage hint", "story", "Bark is safe. Soft isn't. That's the rule.", "Bark is safe. Soft isn't. That's the rule.", null, null, null],
   ["say.5-1.tree", "5-1", "stage hint", "story", "Don't sit. All right, Meeca.", "Don't sit. All right, Meeca.", null, null, null],
@@ -522,7 +529,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-7.note", "5-7", "stage hint", "story", "Dot? You've gone quiet.", "Dot? You've gone quiet.", null, null, null],
   ["say.5-7.note2", "5-7", "stage hint", "story", "I'm fine. Keep climbing.", "I'm fine. Keep climbing.", null, null, null],
   ["say.5-7.top", "5-7", "stage hint", "story", "That's where she was going.", "That's where she was going.", null, null, null],
-  ["way.5-8", "5-8", "wayside", "story", "I'm just checking it's still there. It's still there... I'm going to check again.", "Just checking it's still there, it's there, it's there, I'll check again.", null, null, null],
   ["way.6.hurt0", "", "wayside", "story", "The water's watching. Don't give it anything to talk about.", "The water's watching. Don't give it anything to talk about.", null, null, null],
   ["way.6.hurt1", "", "wayside", "story", "Up, up, before the mangrove gets ideas.", "Up, up, before the mangrove gets ideas.", null, null, null],
   ["way.6.hurt2", "", "wayside", "story", "The petal warms against his wrist until he is on his feet again.", "The petal warms on his wrist until he's back on his feet.", null, null, null],

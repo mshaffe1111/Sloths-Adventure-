@@ -68,7 +68,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '5-M': C('One Night Out', 'She learned every warning the hard way first, and cut it into a tree for you.'),
   '5-6': C('A Tag With His Name', 'MR. POKEY, TABLE 1. The ink is old and dry.'),
   '5-7': C('A Blanket, Folded', 'Folded in a hurry. Somebody got up in time.'),
-  '5-8': C('The Last Carving', 'High in a bloom tree: DON\'T STOP TO LOOK. LOVE, M.'),
+  '5-8': C('One Grey Thread', 'Fine, strong and grey. Nothing in the valley is grey.'),
   '5-9': C('A Set Table', 'A table set for two, the pot still warm. It is always warm.'),
   '5-10': C('A Full Cup', 'The cup at the head of the Queen\'s table is full. It always is.'),
   // ── World 6 · Deep Mangrove

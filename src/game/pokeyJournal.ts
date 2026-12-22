@@ -100,7 +100,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-5': 'Creatures wrapped up in silk like parcels. I unwrapped every one. None of them were for me.',
   '5-6': 'I said no thank you to a butler. My ears were hot for an hour.',
   '5-7': "They all sat down for just a minute. There's moss on them. I went up on my toes. I did not sit.",
-  '5-8': "Climbed the bloom trees up over the webs. From up there the webs look pretty. That's how they get you.",
+  '5-8': "She told me not to stop, and it was the only place she did.",
   '5-9': "Fought through the Queen's garden. Everybody was terribly polite about it, including me.",
   '5-10': "Fifty years of her webs, and I walked straight through them. I still didn't eat the cake.",
   // World 6 · Deep Mangrove

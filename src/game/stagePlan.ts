@@ -142,7 +142,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'No Tea, Thank You', "Nobody can offer you tea if you're under the table."),
     // (5-7 is a direct level (direct/level57.ts): one big tree, three ways up at every storey; the road leads up)
     S('ascent', 'Just for a Minute', 'One big tree, and everyone in it is asleep. Climb quietly.'),
-    S('ascent', 'Up the Bloom Trees', 'Climb the bloom trees above the webs.'),
+    S('sprint', 'Where She Stopped', 'The prettiest valley on the road. Keep walking.'),
     S('gauntlet', "The Queen's Garden", "Fight through the Queen's garden and reach the shrine."),
   ],
   6: [
