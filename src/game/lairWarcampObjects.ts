@@ -11,7 +11,7 @@
  */
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { fireRgb, mixc, warcampWar } from './lairWarcamp.ts';
-import { fillTurn, fillTurnRect, rand, stamp, unitLine } from './lairKit.ts';
+import { fillTurn, fillTurnBox, fillTurnRect, rand, stamp, unitLine } from './lairKit.ts';
 
 /** the camp's kept gradients: the deck's timber, its iron, the scaffolds and the bands, laid wherever they stand; and the boards', by board */
 const CAMP = {};
@@ -35,12 +35,7 @@ function drawDeck(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: nu
   const k = warcampWar();
 
   // the timber under the deck: heavy beams in the dark, a scorch of firelight along the top
-  const deep = bottom - top;
-  ctx.save();
-  ctx.translate(0, top);
-  ctx.scale(1, deep);
-  fillTurnRect(ctx, CAMP, 0, k, (w) => unitLine(ctx, [[0, mixc([44, 24, 22], [56, 18, 14], w)], [0.3, mixc([24, 14, 14], [30, 10, 8], w)], [1, '#070405']]), x0, 26 / deep, x1 - x0, 1);
-  ctx.restore();
+  fillTurnBox(ctx, CAMP, 0, k, (w) => unitLine(ctx, [[0, mixc([44, 24, 22], [56, 18, 14], w)], [0.3, mixc([24, 14, 14], [30, 10, 8], w)], [1, '#070405']]), x0, top + 26, x1 - x0, bottom - top, top, bottom);
   ctx.strokeStyle = 'rgba(255, 170, 110, 0.07)';
   ctx.lineWidth = 2;
   for (let y = 54; y < 240; y += 40) {
@@ -95,9 +90,7 @@ function drawDeck(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: nu
     if (px < x0 - 30 || px > x1) continue;
     ctx.strokeStyle = '#0a0606';
     ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.rect(px, top - 1, 70, plankH + 1);
-    fillTurn(ctx, CAMP, 1, k, (w) => unitLine(ctx, [[0, mixc([120, 122, 132], [160, 98, 84], w)], [1, mixc([52, 54, 62], [84, 44, 38], w)]]), 0, top, 0, top + plankH);
+    fillTurnBox(ctx, CAMP, 1, k, (w) => unitLine(ctx, [[0, mixc([120, 122, 132], [160, 98, 84], w)], [1, mixc([52, 54, 62], [84, 44, 38], w)]]), px, top - 1, 70, plankH + 1, top, top + plankH);
     ctx.strokeRect(px, top - 1, 70, plankH + 1);
     ctx.fillStyle = '#d6d6de';
     for (const rx of [px + 7, px + 63]) for (const ry of [top + 6, top + plankH - 6]) {
@@ -173,9 +166,7 @@ function drawScaffold(ctx: CanvasRenderingContext2D, p: Platform, time: number) 
     ctx.lineTo(x + 3, bot - 3);
     ctx.stroke();
   }
-  ctx.beginPath();
-  ctx.rect(x0 - 2, top - 1, p.width + 4, 8);
-  fillTurn(ctx, CAMP, 3, k, (w) => unitLine(ctx, [[0, mixc([142, 146, 158], [190, 110, 90], w)], [1, mixc([66, 68, 78], [96, 46, 40], w)]]), 0, top, 0, top + 8);
+  fillTurnBox(ctx, CAMP, 3, k, (w) => unitLine(ctx, [[0, mixc([142, 146, 158], [190, 110, 90], w)], [1, mixc([66, 68, 78], [96, 46, 40], w)]]), x0 - 2, top - 1, p.width + 4, 8, top, top + 8);
   ctx.fillStyle = '#e5e7eb';
   for (let x = x0 + 12; x < x1 - 8; x += 36) {
     ctx.beginPath();
@@ -306,9 +297,7 @@ function drawWarPost(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Cam, 
   }
   // iron bands every 110 px with a rivet at each end
   for (let y = Math.floor(top / 110) * 110 + 40; y < bottom - 20; y += 110) {
-    ctx.beginPath();
-    ctx.rect(t.x - half - 3, y, half * 2 + 6, 16);
-    fillTurn(ctx, CAMP, 5, k, (w) => unitLine(ctx, [[0, mixc([128, 132, 144], [180, 100, 84], w)], [1, mixc([54, 56, 66], [90, 44, 38], w)]]), 0, y, 0, y + 16);
+    fillTurnBox(ctx, CAMP, 5, k, (w) => unitLine(ctx, [[0, mixc([128, 132, 144], [180, 100, 84], w)], [1, mixc([54, 56, 66], [90, 44, 38], w)]]), t.x - half - 3, y, half * 2 + 6, 16, y, y + 16);
     ctx.strokeStyle = '#0a0606';
     ctx.lineWidth = 1.6;
     ctx.strokeRect(t.x - half - 3, y, half * 2 + 6, 16);

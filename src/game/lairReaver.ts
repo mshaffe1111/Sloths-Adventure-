@@ -9,7 +9,7 @@
  * (screen space: vignette, mist, the war-glow). The dock, rafts, totems and ropes are in lairReaverObjects.ts.
  */
 import type { LairArena, LairView } from './lairArt.ts';
-import { fillTurnRect, rand, stamp, unitLine, vignette } from './lairKit.ts';
+import { fillTurnBox, rand, stamp, unitLine, vignette } from './lairKit.ts';
 
 /** the sky's and the water's kept gradients (one for each look), laid over the view by its size */
 const BACK = {};
@@ -79,10 +79,7 @@ export function drawReaverBack(ctx: CanvasRenderingContext2D, v: LairView, a: La
   const horizon = Math.min(v.vh * 0.72, Math.max(v.vh * 0.3, baseY - 110));
 
   // sky
-  ctx.save();
-  ctx.scale(1, horizon);
-  fillTurnRect(ctx, BACK, 0, k, (w) => unitLine(ctx, [[0, mix([26, 38, 40], [44, 20, 16], w)], [0.6, mix([66, 86, 80], [112, 50, 30], w)], [1, mix([140, 152, 126], [206, 112, 54], w)]]), 0, 0, v.vw, (horizon + 2) / horizon);
-  ctx.restore();
+  fillTurnBox(ctx, BACK, 0, k, (w) => unitLine(ctx, [[0, mix([26, 38, 40], [44, 20, 16], w)], [0.6, mix([66, 86, 80], [112, 50, 30], w)], [1, mix([140, 152, 126], [206, 112, 54], w)]]), 0, 0, v.vw, horizon + 2, 0, horizon);
 
   // a pale sun through the haze (a smouldering one in the war)
   const sx = v.vw * 0.7 - (v.x * 0.03);
@@ -125,11 +122,7 @@ export function drawReaverBack(ctx: CanvasRenderingContext2D, v: LairView, a: La
   for (const dx of [-30, 0, 30]) stamp(ctx, lampRgb(k), hx + dx, hy - 22, 26 + 10 * k, 26 + 10 * k, 0.7 + 0.2 * Math.sin(time * 3 + dx));
 
   // the water: dark, with long reflections of the lights and slow ripples
-  ctx.save();
-  ctx.translate(0, horizon);
-  ctx.scale(1, v.vh - horizon);
-  fillTurnRect(ctx, BACK, 1, k, (w) => unitLine(ctx, [[0, mix([72, 82, 70], [96, 52, 34], w)], [0.25, mix([36, 44, 38], [50, 26, 20], w)], [1, mix([14, 18, 16], [20, 10, 8], w)]]), 0, 0, v.vw, 1);
-  ctx.restore();
+  fillTurnBox(ctx, BACK, 1, k, (w) => unitLine(ctx, [[0, mix([72, 82, 70], [96, 52, 34], w)], [0.25, mix([36, 44, 38], [50, 26, 20], w)], [1, mix([14, 18, 16], [20, 10, 8], w)]]), 0, horizon, v.vw, v.vh - horizon, horizon, v.vh);
   for (const dx of [-30, 0, 30]) stamp(ctx, lampRgb(k), hx + dx, horizon + 40, 14, 90, 0.35 + 0.1 * Math.sin(time * 2 + dx));
   stamp(ctx, k > 0.5 ? '255,150,80' : '235,238,205', sx, horizon + 60, 90, 150, 0.35);
   ctx.strokeStyle = k > 0.5 ? 'rgba(255, 170, 110, 0.14)' : 'rgba(200, 220, 200, 0.12)';

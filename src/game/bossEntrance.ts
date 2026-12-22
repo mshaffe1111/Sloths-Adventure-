@@ -77,6 +77,8 @@ const NAME_BLUR = 24;
 const NAME_PIC = 0.5;
 /** the name's glow pictures: this boss's lines only (a new name lets the last one's go) */
 const nameGlows = new Map<string, HTMLCanvasElement>();
+/** the letters' px in those pictures */
+const namePx = (step: number) => 2 ** (step / 32) * NAME_PIC;
 let nameGlowFor = '';
 /**
  * The name's glow, stamped from a picture made once a line (PERFORMANCE-RULES §2.2: no shadowBlur on a frame). The picture is made at half
@@ -97,7 +99,7 @@ function nameGlow(ctx: CanvasRenderingContext2D, text: string, x: number, y: num
   }
   let cv = nameGlows.get(text);
   if (!cv || canvasLost(cv, 'boss name glow')) {
-    const px = 2 ** (step / 32) * NAME_PIC;
+    const px = namePx(step);
     const pad = Math.ceil(NAME_BLUR * NAME_PIC * 1.8) + 2;
     cv = document.createElement('canvas');
     const g = cv.getContext('2d');
@@ -116,7 +118,8 @@ function nameGlow(ctx: CanvasRenderingContext2D, text: string, x: number, y: num
     g.fillText(text, cv.width / 2 - cv.width * 2, cv.height / 2);
     nameGlows.set(text, cv);
   }
-  const u = 1 / (sc * NAME_PIC);
+  // (laid by the letters' own size, so the glow meets them to the ends of a long name)
+  const u = size / namePx(step);
   ctx.drawImage(cv, x - (cv.width * u) / 2, y - (cv.height * u) / 2, cv.width * u, cv.height * u);
 }
 

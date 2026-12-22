@@ -57,8 +57,7 @@ const TURN_EPS = 0.0019;
 /**
  * Fill with a lair's gradient while the lair turns from its calm look (k = 0) to its rage (k = 1). Both looks are made once and kept
  * (`make(0)`, `make(1)`, under `key` of `owner`), and part way the rage is laid over the calm at `k`: the colours that blending each
- * stop by `k` gave, with no gradient made on any frame of the turn. A box (w > 0) is filled as it stands; without one, the current path
- * is filled along the line (x, y) to (x1, y1).
+ * stop by `k` gave, with no gradient made on any frame of the turn. This one fills a box with gradients made where the box stands.
  */
 export function fillTurnRect(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: 0 | 1) => CanvasGradient, x: number, y: number, w: number, h: number) {
   const part = k > TURN_EPS && k < 1 - TURN_EPS;
@@ -72,6 +71,14 @@ export function fillTurnRect(ctx: CanvasRenderingContext2D, owner: object, key: 
   ctx.fillStyle = keptGradient(owner, key * 2 + 1, () => make(1));
   ctx.fillRect(x, y, w, h);
   if (part) ctx.globalAlpha = was;
+}
+/** fillTurnRect for a box whose gradients (unitLine) run straight down from y0 to y1, wherever the box is and however far they run */
+export function fillTurnBox(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: 0 | 1) => CanvasGradient, x: number, y: number, w: number, h: number, y0: number, y1: number) {
+  const run = y1 - y0;
+  if (!(run > 0)) return;
+  ctx.transform(1, 0, 0, run, 0, y0);
+  fillTurnRect(ctx, owner, key, k, make, x, (y - y0) / run, w, h / run);
+  ctx.transform(1, 0, 0, 1 / run, 0, -y0 / run);
 }
 /** fillTurnRect for the current path: its gradients (unitLine) are laid from (x0, y0) to (x1, y1) */
 export function fillTurn(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: 0 | 1) => CanvasGradient, x0: number, y0: number, x1: number, y1: number) {
