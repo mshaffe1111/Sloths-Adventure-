@@ -1,5 +1,5 @@
 """ART-W5C's edit half: gen789.py's edit path plus a second picture (src2) and a LoRA by repo (repo, with lora or one weight a take in loras).
-python gen2.py <spec.json> <out dir>. Prints DONE per take, ALL_DONE at the end. The token reaches it only as HF_TOKEN."""
+python gen2.py <spec.json> <out dir> [item:takes]. A take already on disk is skipped. Prints DONE per take, ALL_DONE at the end. The token reaches it only as HF_TOKEN."""
 import json, os, sys, time
 sys.argv, ARGS = [sys.argv[0], sys.argv[1], sys.argv[2], 'none'], sys.argv[1:]
 import gen789 as g  # MODE 'none': only its functions, nothing painted on import
@@ -11,6 +11,9 @@ pipe = QwenImageEditPlusPipeline.from_pretrained('Qwen/Qwen-Image-Edit-2511', to
 pipe.set_progress_bar_config(disable=True)
 print('EDIT LOADED', round(time.time() - g.t0), flush=True)
 E = [it for it in g.SPEC['items'] if 'src' in it]
+if len(ARGS) > 2:  # "sniffa:1": only that item, that many takes (the smoke edit, run first)
+    n, k = ARGS[2].split(':')
+    E = [{**it, 'seeds': it['seeds'][:int(k)]} for it in E if it['name'] == n]
 names = {}
 for r in {it['repo'] for it in E if it.get('repo')}:
     try:
@@ -31,6 +34,8 @@ for it in E:
         print('FAILED', it['name'], 'source', repr(x)[:200], flush=True)
         continue
     for i, s in enumerate(it['seeds']):
+        if os.path.exists(os.path.join(g.OUT, f"{it['name']}-s{s}.png")):
+            continue
         t1 = time.time()
         w = it['loras'][i] if it.get('loras') else it.get('lora', 0.0)
         try:

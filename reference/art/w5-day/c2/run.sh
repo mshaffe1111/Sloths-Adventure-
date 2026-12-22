@@ -3,7 +3,7 @@
 # In /sbx/home/w after fetch.sh: nohup sh run.sh > run.log 2>&1 &
 python gen789.py spec-web.json out gen || echo GEN_FAILED
 echo GEN_DONE
-for p in pad post longcloth drawer moon; do
+for p in pad post longcloth moon petalstep walkstep door bloom; do
   s=$(sed -n "s/^$p //p" picks.txt 2>/dev/null | tail -1); s=${s:-23}
   cp out/$p-s$s.png out/pick-$p.png && echo PICK $p $s
 done

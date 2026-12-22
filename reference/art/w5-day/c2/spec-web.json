@@ -1,11 +1,12 @@
 {
  "items": [
   {
+   "tier": 1,
    "name": "pad",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one broad flat sturdy green leaf held level like a small platform, firm and thick with a straight nearly flat top, pale rib veins along its side, tied at both ends by two thin shining white silk threads going straight up, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, flower, tree, branch, lily pond, water, drooping, spider",
-   "w": 1280,
-   "h": 768,
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one single long wide sturdy green leaf held out perfectly level like a small platform, three and a half times as wide as it is tall, firm and thick with a STRAIGHT FLAT top edge, pale rib veins along its side, a short stem tied with shining white silk thread at its middle underneath, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, flower, tree, branch, lily pond, water, drooping, spider, many leaves",
+   "w": 1024,
+   "h": 448,
    "seeds": [
     11,
     23,
@@ -13,79 +14,92 @@
    ]
   },
   {
+   "tier": 1,
    "name": "padbud",
    "src": "file:out/pick-pad.png",
-   "prompt": "Keep exactly the same two silk threads in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the leaf is now shut tight as a small plump rolled up green bud hanging in the middle between the threads, about a third as wide, a pale pink glow at its tip.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, flat leaf, open leaf",
-   "w": 1280,
-   "h": 768,
-   "margin": 0,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
-   "name": "padhalf",
-   "src": "file:out/pick-pad.png",
-   "prompt": "Keep exactly the same leaf and two silk threads in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the leaf is only half open, its two sides curled steeply upward like a deep cup.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background",
-   "w": 1280,
-   "h": 768,
-   "margin": 0,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
-   "name": "padclose",
-   "src": "file:out/pick-pad.png",
-   "prompt": "Keep exactly the same leaf and two silk threads in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the leaf is starting to fold shut: its two ends curl up and inward and its rim has turned warm golden yellow as a warning.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background",
-   "w": 1280,
-   "h": 768,
-   "margin": 0,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
-   "name": "post",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one old brown bark stump post as a resting place, plain rough bark, and growing on its top one single big glowing GOLDEN orchid flower on a short green stem with two leaves, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, pink flower, many flowers, lantern, flag, door",
-   "w": 768,
-   "h": 1152,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
-   "name": "posttaken",
-   "src": "file:out/pick-post.png",
-   "prompt": "Keep exactly the same bark stump post in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the golden flower has been picked and is gone. Only a short bare cut green stem is left and the two leaves hang down limp and faded.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, flower, orchid, gold, glow",
-   "w": 768,
-   "h": 1152,
-   "margin": 0,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
-   "name": "basket",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one wide shallow round woven brown basket hanging level from three ropes that meet far above it, packed full to the brim with firm moss so its top is flat and level, small pink orchids trailing over its rim at both sides only, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, tall handle, bowl of fruit, flowers standing up in the middle, tree, hook",
+   "prompt": "Keep exactly the same stem and silk thread in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the leaf is now rolled up into one fat plump pale green bud, about as tall as it is wide, in the middle, swollen and about to burst open.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, flat leaf, open leaf, flower",
    "w": 1024,
-   "h": 1152,
+   "h": 640,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "padshut",
+   "src": "file:out/pick-pad.png",
+   "prompt": "Keep exactly the same stem and silk thread in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the leaf is now rolled up tight into one small slim green rolled leaf in the middle, standing upright.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, flat leaf, open leaf, flower",
+   "w": 1024,
+   "h": 640,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "padfold1",
+   "src": "file:out/pick-pad.png",
+   "prompt": "Keep exactly the same leaf in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: its left and right tips are starting to curl up and its rim is turning yellow. The top edge in the middle stays straight and flat.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background",
+   "w": 1024,
+   "h": 640,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "padfold2",
+   "src": "file:out/pick-pad.png",
+   "prompt": "Keep exactly the same leaf in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the leaf is now half folded shut, both sides curled up steeply like a cup, and it has turned warm golden yellow all over.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background",
+   "w": 1024,
+   "h": 640,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "silkend",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one thick shining white silk thread hanging straight down from the top of the picture and ending in a big glossy round teardrop-shaped knot, pearly and bright, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, spider, web, bead necklace, water drop, two threads",
+   "w": 448,
+   "h": 640,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "bellpull",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one thick shining white silk thread hanging straight down from the top of the picture and ending in a glossy round pearly knot with a fine rose and gold silk tassel under it, like a grand old bell pull, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, spider, web, bell, two threads",
+   "w": 448,
+   "h": 640,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "post",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one slim old brown bark post with a little moss, and growing from its top one single big GOLDEN orchid flower, only half open, on a short green stem with two leaves, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, pink flower, many flowers, lantern, flag, door, ribbon",
+   "w": 640,
+   "h": 896,
    "seeds": [
     11,
     23,
@@ -93,11 +107,68 @@
    ]
   },
   {
+   "tier": 1,
+   "name": "postlit",
+   "src": "file:out/pick-post.png",
+   "prompt": "Keep exactly the same mossy bark post in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the golden orchid is now wide open, big and glowing softly, and a cream lace ribbon is tied in a bow round the post.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background",
+   "w": 640,
+   "h": 896,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "postbud",
+   "src": "file:out/pick-post.png",
+   "prompt": "Keep exactly the same mossy bark post in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower is only one small tight round golden bud.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, open flower, petals",
+   "w": 640,
+   "h": 896,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "postwilt",
+   "src": "file:out/pick-post.png",
+   "prompt": "Keep exactly the same mossy bark post in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower has been picked and is gone. Only a bare green stalk is left, drooping over sadly, its two leaves limp and faded.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, flower, orchid, gold, glow, bud",
+   "w": 640,
+   "h": 896,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "basket",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one wide shallow woven brown basket seen exactly side-on, hanging level from two ropes, with a thick hard flat straight wooden rim along its top, pink and lilac orchid blooms hanging down in trails from under it, nothing standing above the rim, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, tall handle, bowl of fruit, flowers above the rim, tree, hook",
+   "w": 896,
+   "h": 896,
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
+   "tier": 1,
    "name": "steampot",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant round china teapot sitting on the ground, cream with painted lilac orchids and a gold rim, its short thick spout standing straight up from the middle of its top like a chimney, a curved handle at one side, no lid, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant round porcelain teapot sitting on a flat round brown cork mat, cream with painted lilac orchids and a gold rim, its short thick spout standing STRAIGHT UP from the middle of its top like a chimney, a curved handle at one side, no lid, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, steam, smoke, cups, table, lid, side spout",
-   "w": 1152,
-   "h": 1024,
+   "w": 960,
+   "h": 768,
    "seeds": [
     11,
     23,
@@ -105,23 +176,61 @@
    ]
   },
   {
-   "name": "lid",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one single round china teapot lid, cream with painted lilac orchids, a gold rim and a small round gold knob on top, seen exactly side-on, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "tier": 1,
+   "name": "potlid",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one single round porcelain teapot lid, cream with painted lilac orchids, a gold rim and a small round gold knob on top, seen exactly side-on, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, teapot, cup, plate, bowl",
-   "w": 768,
+   "w": 640,
+   "h": 448,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "wisp",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one soft curling wisp of warm white steam rising straight up, thin and airy with feathery fading edges, a hint of warm rose, centred, isolated on a pure solid black background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, teapot, cup, fire, flame, glass, pillar, tube, ghost",
+   "w": 576,
+   "h": 768,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "goldbloom",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one single picked golden orchid flower, wide open, softly shimmering, seen straight from the front, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, stem, leaves, pot, many flowers",
+   "w": 512,
    "h": 512,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   },
   {
+   "tier": 1,
+   "name": "rope",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one single straight thick twisted brown rope hanging straight down through the whole height of the picture, even all along, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, knot, frayed end, two ropes, hook",
+   "w": 256,
+   "h": 1024,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
    "name": "longcloth",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one very long low dining table covered by a cream linen tablecloth hanging in even folds all the way down to the ground, running the whole width, a perfectly straight flat level table top, an even scalloped lace hem along the ground, small rose and lilac orchid embroidery, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, table legs, chairs, plates, cups, food, curtain",
-   "w": 1792,
-   "h": 640,
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one very long low dining table covered by a thick quilted soft cream tablecloth hanging in even plain straight folds almost down to the ground, running the whole width, a perfectly straight level puffy soft top, an even scalloped lace hem along the bottom, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, chairs, plates, cups, food, curtain, wood",
+   "w": 1536,
+   "h": 448,
    "seeds": [
     11,
     23,
@@ -129,26 +238,13 @@
    ]
   },
   {
-   "name": "clothbump",
-   "src": "file:out/pick-longcloth.png",
-   "prompt": "Keep exactly the same long table and tablecloth in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: someone small is creeping along under the tablecloth, so one soft rounded bump pushes the cloth outward low down in the middle, and the hem is lifted a little there.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, person, animal, face, paws, bump on top of the table",
-   "w": 1792,
-   "h": 640,
-   "margin": 0,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
+   "tier": 1,
    "name": "clothoff",
    "src": "file:out/pick-longcloth.png",
-   "prompt": "Keep exactly the same long low table in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the tablecloth has been pulled right off. It is a bare solid brown wooden table: a thick flat plank top in the same place, and sturdy evenly spaced carved wooden legs with empty background between them.",
+   "prompt": "Keep exactly the same long low table in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the tablecloth has been pulled right off. It is a bare solid brown wooden table: a thick flat straight plank top in the same place, and sturdy evenly spaced carved wooden legs with empty background between them.",
    "neg": "text, watermark, black outline, scenery, floor, shadow, different background, cloth, tablecloth, lace",
-   "w": 1792,
-   "h": 640,
+   "w": 1536,
+   "h": 448,
    "margin": 0,
    "seeds": [
     11,
@@ -157,11 +253,12 @@
    ]
   },
   {
-   "name": "drawer",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one small old brown wooden cabinet seen straight from the side, one wide shut drawer across its middle with a rose satin ribbon bow tied on its round knob, carved bark brown wood, a flat top, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, open drawer, many drawers, mirror, legs of a person",
-   "w": 1024,
-   "h": 1024,
+   "tier": 1,
+   "name": "chest",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one tall narrow old bark brown wooden chest of drawers seen straight from the side, a flat top, one big shut drawer low down with a rose satin ribbon bow tied on its round knob, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, open drawer, mirror, person",
+   "w": 640,
+   "h": 960,
    "seeds": [
     11,
     23,
@@ -169,13 +266,36 @@
    ]
   },
   {
+   "tier": 1,
    "name": "drawerout",
-   "src": "file:out/pick-drawer.png",
-   "prompt": "Keep exactly the same wooden cabinet in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the drawer is pulled a long way out to the left side, sticking straight out sideways from the cabinet as a solid flat brown wooden step, the ribbon bow on its front end.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background",
-   "w": 1280,
-   "h": 1024,
-   "margin": 0,
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one single long shallow bark brown wooden drawer pulled out on its own, seen exactly side-on, a thick hard flat straight top edge, a round knob with a rose satin ribbon bow at its left end, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, cabinet, chest, clothes, two drawers",
+   "w": 832,
+   "h": 448,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "tagpot",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one round warm china teapot with a big blank cream paper luggage tag hanging on a string in front of its belly, the tag completely empty and plain, a painted lilac flower on the lid, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, writing, cups, table, steam",
+   "w": 832,
+   "h": 704,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "moon",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one tall moonflower wide open, facing us, broad smooth pale blue-white petals with a softly glowing golden heart, on a curved dark green stem with two leaves at its foot, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, moon, sky, stars, small flowers, bud, vase, pink",
+   "w": 768,
+   "h": 1088,
    "seeds": [
     11,
     23,
@@ -183,74 +303,244 @@
    ]
   },
   {
+   "tier": 1,
+   "name": "moonhalf",
+   "src": "file:out/pick-moon.png",
+   "prompt": "Keep exactly the same stem and leaves in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower is only half open, its petals raised into a deep cup, just a little golden glow showing inside.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background",
+   "w": 768,
+   "h": 1088,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "moonbud",
+   "src": "file:out/pick-moon.png",
+   "prompt": "Keep exactly the same stem and leaves in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower is completely shut into a slim pointed twisted bud, no glow at all.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, open petals, glow",
+   "w": 768,
+   "h": 1088,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "petalstep",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one wide flat open flower lying level like a stepping stone, seen from the side and very slightly from above, broad thick petals spread out sideways, pale glowing blue-white with a soft rose edge, a gently dipped middle, squashy, plump, soft enough to sink into, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, stem, leaf, water, boat, wood",
+   "w": 896,
+   "h": 448,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "petalhalf",
+   "src": "file:out/pick-petalstep.png",
+   "prompt": "Keep exactly the same flower in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower is only half open, its petals curled up and inward, its glow faint.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background",
+   "w": 896,
+   "h": 448,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "barkstep",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one tall straight brown tree trunk post cut off flat at the top, a wide level hard flat cut top, rough deep vertical bark grooves, plain and sturdy, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, branches, leaves, moss, flowers, roots, face, door",
+   "w": 448,
+   "h": 1152,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "walkstep",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one long straight level strip of brown tree bark running the whole width, a hard flat straight top, and all along its side small pale blue flowers glowing brightly, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, log end, tree, big flowers, gaps",
+   "w": 1024,
+   "h": 384,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "walkdark",
+   "src": "file:out/pick-walkstep.png",
+   "prompt": "Keep exactly the same strip of bark in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the small flowers are all shut and dark grey-blue, with no glow at all.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, light, glow",
+   "w": 1024,
+   "h": 384,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "door",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one narrow arched door of dark bark brown wood in a carved wooden arch frame hung with cream lace, a small round gold knob, straight front view, shut, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, open door, window, number, sign, stairs",
+   "w": 704,
+   "h": 1024,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "tier": 1,
+   "name": "dooropen",
+   "src": "file:out/pick-door.png",
+   "prompt": "Keep exactly the same carved arch frame and lace in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the door stands wide open, swung inward, and warm soft golden light fills the empty doorway.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, person, room, furniture",
+   "w": 704,
+   "h": 1024,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 2,
    "name": "butlerlift",
    "src": "file:refs/butler.png",
    "prompt": "The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. No tray and no cake. He lifts a cream china teapot high up in one hand, held level, politely looking down past it.",
    "neg": "text, watermark, black outline, scenery, floor, shadow, different background, tray, cake, angry, teeth, second character, tea stream",
-   "w": 1024,
-   "h": 1024,
+   "w": 832,
+   "h": 832,
    "margin": 0.16,
    "seeds": [
     11,
-    23,
-    37
+    23
    ],
    "repo": "mshaffe111/butler-qwen-lora",
    "lora": 0.4
   },
   {
+   "tier": 2,
    "name": "butlertip",
    "src": "file:refs/butler.png",
    "prompt": "The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. No tray and no cake. He holds a cream china teapot out in front of him in one hand, tipped halfway forward, just about to pour, nothing coming out yet.",
    "neg": "text, watermark, black outline, scenery, floor, shadow, different background, tray, cake, angry, teeth, second character, tea stream",
-   "w": 1024,
-   "h": 1024,
+   "w": 832,
+   "h": 832,
    "margin": 0.16,
    "seeds": [
     11,
-    23,
-    37
+    23
    ],
    "repo": "mshaffe111/butler-qwen-lora",
    "lora": 0.4
   },
   {
+   "tier": 2,
    "name": "butlerpour",
    "src": "file:refs/butler.png",
    "prompt": "The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. No tray and no cake. He holds a cream china teapot out in front of him, tipped steeply forward, its spout pointing straight down, nothing coming out.",
    "neg": "text, watermark, black outline, scenery, floor, shadow, different background, tray, cake, angry, teeth, second character, tea stream",
-   "w": 1024,
-   "h": 1024,
+   "w": 832,
+   "h": 832,
    "margin": 0.16,
    "seeds": [
     11,
-    23,
-    37
+    23
    ],
    "repo": "mshaffe111/butler-qwen-lora",
    "lora": 0.4
   },
   {
+   "tier": 2,
+   "name": "butlerrest",
+   "src": "file:refs/butler.png",
+   "prompt": "The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. No tray and no cake. He stands straight and still and holds a cream china teapot level against his waistcoat in both hands, waiting patiently.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, tray, cake, angry, teeth, second character, tea stream",
+   "w": 832,
+   "h": 832,
+   "margin": 0.16,
+   "seeds": [
+    11,
+    23
+   ],
+   "repo": "mshaffe111/butler-qwen-lora",
+   "lora": 0.4
+  },
+  {
+   "tier": 2,
+   "name": "butlercup",
+   "src": "file:refs/butler.png",
+   "prompt": "The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. No tray and no cake. He holds out a small full teacup on a saucer in front of him, offering it kindly with a little smile.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, tray, cake, angry, teeth, second character, tea stream, teapot",
+   "w": 832,
+   "h": 832,
+   "margin": 0.16,
+   "seeds": [
+    11,
+    23
+   ],
+   "repo": "mshaffe111/butler-qwen-lora",
+   "lora": 0.4
+  },
+  {
+   "tier": 2,
+   "name": "butlertuck",
+   "src": "file:refs/butler.png",
+   "prompt": "The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. No tray and no cake. He stands straight, tucking a small teacup away behind his back with one hand, his other hand on his waistcoat.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, tray, cake, angry, teeth, second character, tea stream, teapot",
+   "w": 832,
+   "h": 832,
+   "margin": 0.16,
+   "seeds": [
+    11,
+    23
+   ],
+   "repo": "mshaffe111/butler-qwen-lora",
+   "lora": 0.4
+  },
+  {
+   "tier": 2,
    "name": "butlerbow",
    "src": "file:refs/butler.png",
-   "prompt": "The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. No tray and no cake. He makes a deep polite bow, bent far forward from the waist, eyes shut, one hand on his chest, the other arm behind him, no teapot.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, tray, cake, angry, teeth, second character, tea stream, teapot",
-   "w": 1024,
-   "h": 1024,
+   "prompt": "The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. No tray and no cake. He makes a deep polite bow, bent far forward from the waist, eyes shut, one hand on his chest, nothing in his hands.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, tray, cake, angry, teeth, second character, tea stream, teapot, cup",
+   "w": 832,
+   "h": 832,
    "margin": 0.16,
    "seeds": [
     11,
-    23,
-    37
+    23
    ],
    "repo": "mshaffe111/butler-qwen-lora",
    "lora": 0.4
   },
   {
+   "tier": 2,
    "name": "sleeper",
    "src": "file:refs/soldier.png",
-   "prompt": "Picture 1 is a sloth soldier in an olive uniform and cap. Picture 2 is a soft rose armchair. Draw the soldier from picture 1 fast asleep sitting deep in the armchair from picture 2, eyes shut, his head dropped to one side, his cap tipped over his brow, a small teacup held halfway up in one hand, his boots off the ground, calm and cosy. No backpack, no lantern. The same painted style, soft thin warm dark brown outline, on the same flat plain grey background.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, open eyes, lantern, backpack, sad, hurt, two sloths",
+   "prompt": "Picture 1 is a sloth soldier in an olive uniform and cap. Picture 2 is a soft rose armchair. Draw the soldier from picture 1 fast asleep sitting deep in the armchair from picture 2, eyes shut, breathing softly, his cheek resting on his own shoulder, his cap tipped over his brow, a small teacup held halfway up in one hand, sweet, cosy and a little sad. No backpack, no lantern. The same painted style, soft thin warm dark brown outline, on the same flat plain grey background.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, open eyes, lantern, backpack, crying, hurt, dead, limp, crossed eyes, two sloths",
    "w": 1024,
    "h": 1024,
    "margin": 0.14,
@@ -262,117 +552,169 @@
    "src2": "file:refs/armchair.png"
   },
   {
-   "name": "moon",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one huge moonflower wide open, facing us and slightly down, broad smooth pale blue-white petals with a softly glowing golden heart, on a thick curved dark green stem with two leaves, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
+   "tier": 2,
+   "name": "spiderbow1",
+   "src": "file:refs/spider.png",
+   "prompt": "The same spider as in the picture: the same teal and orange striped fuzzy body, the same big round dark friendly eyes, cream furry cheeks and striped legs, facing right, the same painted style, on the same flat plain grey background. It hangs in the air by one thin white silk thread from above, legs loosely tucked. It looks forward politely, head just starting to dip, one front leg folded across its chest.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, fangs, teeth, angry, web, second spider, ground, extra eyes",
+   "w": 832,
+   "h": 832,
+   "margin": 0.2,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 2,
+   "name": "spiderbow2",
+   "src": "file:refs/spider.png",
+   "prompt": "The same spider as in the picture: the same teal and orange striped fuzzy body, the same big round dark friendly eyes, cream furry cheeks and striped legs, facing right, the same painted style, on the same flat plain grey background. It hangs in the air by one thin white silk thread from above, legs loosely tucked. It makes a deep polite bow in the air, head dipped right down, eyes shut, one front leg folded across its chest.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, fangs, teeth, angry, web, second spider, ground, extra eyes",
+   "w": 832,
+   "h": 832,
+   "margin": 0.2,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 3,
+   "name": "web",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one large pale quiet spider web of fine soft white threads, wide and gently sagging, faint and delicate, a few tiny dew drops, centred, isolated on a pure solid black background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, spider, insect, leaves, branches, frame, bright, thick ropes",
+   "w": 960,
+   "h": 832,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 3,
+   "name": "greatmoon",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one enormous magnificent moonflower in full bloom, facing us, layer upon layer of broad smooth luminous pale blue-white petals with lilac shadows and a deep softly glowing golden heart with fine long stamens, drifting specks of golden pollen, on a thick curved dark green stem with large leaves, breathtaking and gentle, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, moon, sky, stars, small flowers, bud, vase, pink",
-   "w": 1024,
+   "w": 896,
    "h": 1152,
    "seeds": [
     11,
     23,
-    37
+    37,
+    51
    ]
   },
   {
-   "name": "moonhalf",
-   "src": "file:out/pick-moon.png",
-   "prompt": "Keep exactly the same stem and leaves in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower is only half open, its petals raised into a deep cup, just a little golden glow showing inside.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background",
-   "w": 1024,
-   "h": 1152,
+   "tier": 3,
+   "name": "bloom",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one plump round terracotta flower pot with one wide open pink orchid flower standing up proudly on a thick green stem, two leaves, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, many flowers, table",
+   "w": 640,
+   "h": 832,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 3,
+   "name": "bloomwilt",
+   "src": "file:out/pick-bloom.png",
+   "prompt": "Keep exactly the same terracotta pot in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower is thirsty and wilted, its stem bent right over, the faded pink petals hanging down limp beside the pot, the leaves drooping.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, standing flower",
+   "w": 640,
+   "h": 832,
    "margin": 0,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   },
   {
-   "name": "moonshut",
-   "src": "file:out/pick-moon.png",
-   "prompt": "Keep exactly the same stem and leaves in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower is completely shut into a slim pointed twisted bud hanging its head, no glow at all.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, open petals, glow",
-   "w": 1024,
-   "h": 1152,
-   "margin": 0,
+   "tier": 3,
+   "name": "heap",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one low crumpled heap of cream linen tablecloth with a lace edge lying on the ground, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, table, person, basket",
+   "w": 832,
+   "h": 384,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   },
   {
-   "name": "petalstep",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one single large thick curved flower petal floating flat like a stepping stone, pale glowing blue-white with a soft rose edge, a gently dipped top, squashy, plump, soft enough to sink into, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, whole flower, stem, leaf, feather, boat, wood",
-   "w": 1024,
+   "tier": 3,
+   "name": "stream",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one thin straight stream of warm amber tea falling straight down through the whole height of the picture, even all along, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, teapot, cup, splash, drops, glass",
+   "w": 256,
+   "h": 768,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 3,
+   "name": "splash",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one small low wide splash of warm amber tea with a few round drops, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, cup, saucer, teapot, puddle seen from above",
+   "w": 640,
+   "h": 320,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 3,
+   "name": "bow",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one small neat rose satin ribbon bow with two short tails, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, gift box, long ribbon, flower",
+   "w": 448,
    "h": 512,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   },
   {
-   "name": "barkstep",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one short thick slab of rough brown tree bark lying flat like a stepping stone, a straight level top, hard and solid, deep grooves along its side, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, moss, leaves, flowers, whole tree, log end",
-   "w": 1024,
-   "h": 512,
+   "tier": 3,
+   "name": "lightpool",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one soft wide shaft of pale blue-white moonlight falling straight down and spreading into a gentle pool of light, very soft feathered edges, tiny drifting specks, centred, isolated on a pure solid black background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, moon, window, spotlight lamp, stage, flower, tree, hard edges",
+   "w": 896,
+   "h": 784,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   },
   {
-   "name": "door",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one narrow old arched door of dark bark brown wood in a carved bark frame, a small round gold knob, a lace trim across its top, straight front view, shut, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, open door, window, number, sign, stairs",
-   "w": 768,
-   "h": 1152,
+   "tier": 3,
+   "name": "dotpouch",
+   "src": "file:refs/dot.png",
+   "prompt": "The same small emerald green and magenta hummingbird, exactly the same bird, perched, facing left, the same painted style. Change only this: she wears a tiny brown leather pouch on a thin strap across her chest and rests the tip of one folded wing gently on it, her eyes lowered, quiet and thoughtful. On the same flat plain grey background.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, open beak, flying, spread wings, tears, two birds",
+   "w": 896,
+   "h": 896,
+   "margin": 0.18,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   },
   {
-   "name": "orchid",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one pink orchid flower half closed, its petals folded gently inward, on one slim curved green stem with two leaves at its foot, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, pot, vase, many flowers, wide open flower",
-   "w": 768,
-   "h": 1152,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
+   "tier": 3,
    "name": "hedge",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one thick clipped dark green hedge with a round low archway tunnel mouth cut through its middle, solid black-green shade inside, small pink orchids round the arch, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, gate, door, path, tree trunk, person",
-   "w": 1280,
-   "h": 1024,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
-   "name": "dotpouch",
-   "src": "file:refs/dot.png",
-   "prompt": "The same small emerald and magenta hummingbird, perched, facing left, the same painted style. Change only this: she wears a tiny brown leather pouch on a thin strap across her chest and rests the tip of one folded wing gently on it, her eyes lowered, quiet and thoughtful. On the same flat plain grey background.",
-   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, open beak, flying, spread wings, tears, two birds",
    "w": 1024,
-   "h": 896,
-   "margin": 0.16,
+   "h": 832,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   }
  ]

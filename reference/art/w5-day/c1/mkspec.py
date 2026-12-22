@@ -107,6 +107,7 @@ edit('cookiecrack', 'file:out/pick-cookie.png', 'Keep exactly the same biscuit i
      'the same plain background. Change only this: the biscuit is now badly cracked, with three deep dark jagged cracks running from top to '
      'bottom through it, one at the left, one in the middle, one at the right, still in one piece with a level top.', 'text, watermark, plate, '
      'bite, black outline, different background, face, crumbs', 1280, 448)
-json.dump({'items': items}, open(os.path.join(H, 'spec-feast.json'), 'w'), indent=1)
-g = [i for i in items if 'src' not in i]; e = [i for i in items if 'src' in i]
-print(len(g), 'gens', sum(len(i['seeds']) for i in g), 'takes;', len(e), 'edits', sum(len(i['seeds']) for i in e), 'takes')
+if __name__ == '__main__':
+    json.dump({'items': items}, open(os.path.join(H, 'spec-feast.json'), 'w'), indent=1)
+    g = [i for i in items if 'src' not in i]; e = [i for i in items if 'src' in i]
+    print(len(g), 'gens', sum(len(i['seeds']) for i in g), 'takes;', len(e), 'edits', sum(len(i['seeds']) for i in e), 'takes')

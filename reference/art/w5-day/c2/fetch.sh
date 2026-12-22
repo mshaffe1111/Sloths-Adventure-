@@ -6,5 +6,5 @@ mkdir -p refs out
 curl -fsSO $G/hf789/gen789.py
 for f in peek.py grab.py gamesheet.py gen2.py; do curl -fsSO $G/w5-day/c1/$f; done
 for f in spec-web.json sizes.json run.sh; do curl -fsSO $G/w5-day/c2/$f; done
-for f in butler soldier armchair dot; do curl -fsS -o refs/$f.png $G/w5-day/c2/refs/$f.png; done
+for f in butler soldier armchair dot spider; do curl -fsS -o refs/$f.png $G/w5-day/c2/refs/$f.png; done
 for f in ground51 pokey-idle; do curl -fsS -o refs/$f.png $G/w5-day/c1/refs/$f.png; done
