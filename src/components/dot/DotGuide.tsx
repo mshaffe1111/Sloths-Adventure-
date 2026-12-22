@@ -10,7 +10,7 @@ import { lessonDotLine, lessonOfLine, lessonSaidBy, goalNear, goalTooNear, lesso
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
-import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
+import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
@@ -109,7 +109,9 @@ export interface GuideFeed {
   thing?: string;
   /** the moment of play the line waited on, and where that was (engine.ts GuideOpts `moment`): GuideLine.moment */
   moment?: LineMoment;
-  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number; lost?: LostLine; about?: readonly string[]; closes?: string; thing?: string; moment?: LineMoment }>;
+  /** the thing a lesson is about (engine.ts GuideOpts `place`): GuideLine.place */
+  place?: LessonPlace;
+  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number; lost?: LostLine; about?: readonly string[]; closes?: string; thing?: string; moment?: LineMoment; place?: LessonPlace }>;
 }
 /** a first-time lesson from the engine (App.tsx onLesson), numbered so each is said once, as the engine's lines are */
 export interface LessonFeed {
@@ -406,7 +408,7 @@ class GuideRun {
    * A line from the engine, in its old words: what it is comes from those words (a warning, the locked exit, a tip and the move that
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
-  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, moment?: LineMoment): void {
+  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, moment?: LineMoment, place?: LessonPlace): void {
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -422,7 +424,7 @@ class GuideRun {
       this.queue.closeAbout(closes, l0 && this.dotSay.allows(l0) ? { ...l0, about: [closes] } : null, this.clock, this.view.px);
       return;
     }
-    const l = l0 && { ...l0, ...(about?.length ? { about } : {}), ...(moment ? { moment } : {}) };
+    const l = l0 && { ...l0, ...(about?.length ? { about } : {}), ...(moment ? { moment } : {}), ...(place ? { place } : {}) };
     if (!l) return;
     // (a replay of a stage already cleared, its goal met in full: no "Still N to collect!", DOT-17)
     if (l.counted && this.replay) return;
@@ -661,7 +663,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       else if (!g.text && g.closes) run.queue.closeAbout(g.closes, null, run.clock);
       // (in a boss fight every line of hers belongs to an attack: its end takes it down)
       else if (!g.text) run.queue.clear((l) => l.source === 'engine' && (l.kind === 'danger' || run.view.boss), run.clock);
-      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost, g.about, g.closes, g.thing, g.moment);
+      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost, g.about, g.closes, g.thing, g.moment, g.place);
     }
     run.lastGuide = guide.n;
   }, [guide?.n]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -1193,6 +1195,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // (a lesson the queue dropped before it was ever shown (he went past its thing, its move done, its moment gone) was not taught:
       //  the engine is told, and the next thing of its kind teaches it; one shown on this phone stays taught. ENG-CAM39 job 8)
       for (const l of run.queue.takeDropped()) {
+        if (l.place?.key) latest.current.engine()?.tipUntaught(l.place.key);
         const id = lessonOfLine(l);
         if (id && !lessonsSeen().has(id)) latest.current.engine()?.lessonUntaught(id);
       }

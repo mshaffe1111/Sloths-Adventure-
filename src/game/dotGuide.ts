@@ -56,6 +56,10 @@ export interface GuideLine {
   gesture?: string;
   /** said after this one, once it is done or read (the next step of a lesson, a boss line's second half) */
   next?: GuideLine;
+  /** a lesson and the thing it is about (world px, `x0` to `x1` at `y`): still waiting its turn once he is past the thing, or it has been on the screen and
+   *  is no more, it is dropped unsaid (and stays untaught: the engine forgets `key`, tipMemory.ts unsend), so the next one teaches it; up, it goes once read (the
+   *  lead, 12-22: "Watch first. They go in order." stood over the baskets, a screen past the web) */
+  place?: LessonPlace;
   /** the moment of play it waited on (StageHint.on) and where that was (world px): waiting its turn it is dropped, unsaid, LATE.momentMs after its
    *  moment, or as soon as that place is off the screen; the lines of one moment follow each other (the lead, 12-22: late is worse than lost) */
   moment?: LineMoment;
@@ -269,6 +273,8 @@ export function showFor(l: GuideLine): number {
 
 interface Waiting {
   line: GuideLine;
+  /** a lesson about a thing in one place (GuideLine.place): the side of him it was on as it came, and whether it has been on the screen */
+  place?: PlaceSeen;
   /** a move tip: the move counter when it was queued (it waits until the move is done, not for a time); -1 until the first tick */
   base?: number;
   /** old news after this (a line sent back by an interruption gets a longer wait: it was already said once) */
@@ -296,6 +302,8 @@ interface Waiting {
   at?: number;
 }
 export interface Showing {
+  /** a lesson's thing, as it is to him (GuideLine.place) */
+  place?: PlaceSeen;
   line: GuideLine;
   startedAt: number;
   /** the move counter when it started (done once it goes past) */
@@ -315,6 +323,10 @@ export interface Showing {
   rep?: boolean;
 }
 
+export interface LessonPlace { x0: number; x1: number; y: number; /** the engine's name for the tip (tipMemory.ts) */ key?: string }
+interface PlaceSeen { side: 1 | -1; seen: boolean; gone: boolean }
+/** he is this far past a lesson's thing when it is behind him (px) */
+const PLACE_PAST = 40;
 export interface LineMoment { id: string; x: number; y: number }
 export interface TickEnv {
   /** this place is off the screen (GuideLine.moment) */
@@ -872,6 +884,14 @@ export class GuideQueue {
   }
 
   /** run the clock: ends the line on screen when it is done, and starts the next one when it may */
+  /** where a lesson's thing is to him now (GuideLine.place) */
+  private lookPlace(at: LessonPlace, was: PlaceSeen | undefined, env: TickEnv): PlaceSeen | undefined {
+    if (env.px === undefined) return was;
+    const px = env.px, side = was?.side ?? ((at.x0 + at.x1) / 2 >= px ? 1 : -1);
+    const on = !env.offView?.({ x: Math.max(at.x0, Math.min(at.x1, px)), y: at.y });
+    return { side, seen: on || !!was?.seen, gone: (side > 0 ? px > at.x1 + PLACE_PAST : px < at.x0 - PLACE_PAST) || (!!was?.seen && !on) };
+  }
+
   tick(now: number, env: TickEnv): Showing | null {
     // old news goes first (a tip for a spot he has long run past). A move tip is not old news until its move is done: it waits for
     // that, however long, so it is never dropped unseen
@@ -884,8 +904,10 @@ export class GuideQueue {
     const before = this.waiting;
     const dt = this.lastTick >= 0 ? Math.max(0, now - this.lastTick) : 0;
     this.lastTick = now;
+    this.waiting.forEach((w) => { if (w.line.place) w.place = this.lookPlace(w.line.place, w.place, env); });
     const mates = new Set(this.cur?.line.moment ? [this.cur.line.moment.id] : []);
     this.waiting = this.waiting.filter((w) => {
+      if (w.place?.gone) return false;
       // (a line on a moment, GuideLine.moment: its clock stands still behind the other lines of the same moment, and where nothing may start)
       if (w.line.moment && inWindow(w)) {
         const m = w.line.moment;
@@ -1001,11 +1023,15 @@ export class GuideQueue {
     if (cur) {
       const age = now - cur.startedAt;
       const l = cur.line;
+      if (l.place) cur.place = this.lookPlace(l.place, cur.place, env);
       let why: 'done' | 'read' | 'cap' | 'yield' | 'cleared' | null = null;
       const shown = age >= GUIDE.minShowMs;
       if (this.clearCur) {
         if (shown) why = 'cleared';
       } else if (l.capMs !== undefined && age >= Math.max(GUIDE.minShowMs, l.capMs)) {
+        why = 'read';
+      } else if (cur.place?.gone && age >= Math.max(GUIDE.minShowMs, readMs(l.text))) {
+        // (a lesson read, its thing gone by: GuideLine.place)
         why = 'read';
       } else if (general(l) && env.behind?.(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text))) {
         // (ENG-DQ: a general card about a thing behind him goes once read: not its unread 3x, nor a move tip's cap. It does not come back)

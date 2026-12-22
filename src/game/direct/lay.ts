@@ -702,6 +702,8 @@ export interface DirectLayout {
   /** the stage's tempo (tempo.ts; the ONE CLOCK): its bar and its ONE. With it the drum plays (engine.ts drumStep), every liana swings the
    *  bar, every clock is held to it, and the phrases count in it (phrase.ts) and its HUM threads are judged by it (thread.ts). A layout with none plays as it always did */
   tempo?: TempoSpec;
+  /** a level players already have, whose lessons keep their old rule: said even after their thing has gone by (GeneratedStage.lessonsInTime) */
+  lateLessons?: true;
   /** the BORDER of the hunted ground (hush.ts): past this x (the way `dir` says, +1 by default) the hum and the glowworm light fade out
    *  and the picture cools; back over it, warm again */
   border?: { x: number; dir?: 1 | -1 };
@@ -1655,7 +1657,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
-    direct: true, proto,
+    direct: true, ...(config.worldIndex === 5 && !L.lateLessons ? { lessonsInTime: true } : {}), proto,
   } as GeneratedStage;
 }
 

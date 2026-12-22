@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GUIDE, GuideQueue, classifyLine, readMs, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
+import { FADE_K, GUIDE, GuideQueue, classifyLine, readMs, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
 import { StruggleWatch, STRUGGLE, STRUGGLE_LINES, MoveWatch, inDanger } from './dotGuideWatch.ts';
 import { helpAllows } from './dotGuideHelp.ts';
 import { emptyGuideView } from './dotGuideView.ts';
@@ -739,4 +739,30 @@ test('a line on a moment: waiting its turn it is dropped 4 s after its moment, o
   assert.deepEqual(run({ busy: 9000 }), [], 'another card up past 4 s: both are old news');
   assert.deepEqual(run({ off: () => true }), [], 'its place is off the screen');
   assert.deepEqual(run({ off: (t) => t > 4000 }), ['one'], 'he has gone on by the time the second could come');
+});
+
+// ── the lead, 12-22, from 5-5: "Watch first. They go in order." stood over the baskets, a screen past the web ──
+test('a lesson about a thing in one place: still waiting once he is past it, or once it has been on the screen and is no more, it is dropped unsaid; the next one teaches it; planted (no place): said late', () => {
+  // (a runner at 285 px/s, the web 400 to 700 ahead, its lesson sent 520 px before it, a card up over it for `busy` s; the view 280 either side)
+  const run = (o: { busy: number; place: boolean; turn?: boolean; seen?: boolean }) => {
+    const q = new GuideQueue(true), said: Array<{ x: number; s: number }> = [], dropped: string[] = [];
+    q.fadeK = FADE_K;
+    q.readDone = true;
+    let x = 0, last = '';
+    const place = { x0: 400, x1: 700, y: 0, key: 'tip:pads' };
+    q.push({ key: 'must', text: 'w '.repeat(o.busy * 2 - 3).trim(), kind: 'must', who: 'Dot', source: 'engine' }, 0);
+    for (let t = 0; t < 30000; t += 33) {
+      if (t === 330) q.push({ key: 'pads', text: 'Watch first. They go in order.', kind: 'info', who: 'Dot', source: 'engine', waitMs: 20000, ...(o.place ? { place } : {}) }, t);
+      x = o.turn && t > 1000 ? Math.max(-900, x - 285 * 0.033) : x + 285 * 0.033;
+      const s = q.tick(t, { danger: false, moveCount: () => 0, px: x, offView: (at) => Math.abs(at.x - x) > 280 });
+      if (s && s.line.key === 'pads' && last !== 'pads') said.push({ x: Math.round(x), s: t / 1000 });
+      last = s?.line.key ?? '';
+      dropped.push(...q.takeDropped().map((l) => l.place?.key ?? l.key));
+    }
+    return { said: said.length, x: said[0]?.x, dropped };
+  };
+  const late = run({ busy: 6, place: false });
+  assert.ok(late.said === 1 && late.x! > 1200, `planted, no place: said ${late.x} px on, past the web`);
+  assert.deepEqual(run({ busy: 6, place: true }), { said: 0, x: undefined, dropped: ['tip:pads'] }, 'dropped unsaid, and handed back as untaught');
+  assert.deepEqual(run({ busy: 6, place: true, turn: true }).said, 0, 'he turned back: it was on the screen and is no more');
 });

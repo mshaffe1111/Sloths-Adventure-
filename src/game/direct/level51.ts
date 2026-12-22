@@ -288,7 +288,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
 
   m.flags = beats.flatMap((b) => b.flags ?? []).map((q) => ({ x: q.x, y: q.floor })).sort((a, b) => a.x - b.x);
   return {
-    layout: { arrive: 'glide', width: c.x, height: Y51.height, spawn: f(arriveLand(), Y51.land), exit: f(m.exit.x, m.exit.y), waterY: Y51.water, beats },
+    layout: { arrive: 'glide', lateLessons: true, width: c.x, height: Y51.height, spawn: f(arriveLand(), Y51.land), exit: f(m.exit.x, m.exit.y), waterY: Y51.water, beats },
     marks: m,
   };
 }
