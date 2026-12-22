@@ -119,7 +119,6 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     m.line = at(350);
     return {
       floors: [moss(at(0), at(500), 1100)], lianas: [{ x: at(188), top: 575, bottom: 985 }], silkLines: [{ x: m.line, top: 575, bottom: 985 }],
-      says: [{ x: at(0), text: LINES_54.bell, story: 'Dot', on: 'bell' }],
       petals: [petal(at(312), 1005, 110), petal(at(388), 1005, 110), petal(at(350), 1005, 180)],
     };
   });
@@ -135,6 +134,8 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   //    than the green: it only sets him down where he stood (in the gap itself it caught every short jump, and the way back up led to it again)
   beat('2b the fork', 460, (at) => ({
     floors: [ground(at(0), at(130), 865), moss(at(130), at(236), 1120), ground(at(236), at(460), 915), bough(at(236), at(620), 795)], climbs: [{ x: at(154), top: 865, bottom: 1120 }], flags: [f(at(60), 865)], shyOrchids: [f(at(345), 915)],
+    // (the bell he brushed at the first silk: said here, where the voice is free. There the silk's and the soft's first lessons had its time, 0 plays of 8)
+    says: [{ x: at(200), text: LINES_54.bell, story: 'Dot', on: 'bell' }],
     petals: [petal(at(180), 795)],
   }));
   lip('fork', 915);
