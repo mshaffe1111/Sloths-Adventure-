@@ -213,7 +213,7 @@ export function drawBunch(ctx: CanvasRenderingContext2D, x: number, y: number, n
     // (two, then a third over them, and so on: a bunch, never a row)
     const row = Math.floor(i / 2), side = i % 2 ? 1 : -1, one = n % 2 === 1 && i === n - 1;
     const nod = Math.sin(t * (Math.abs(vx) > 40 ? 13 : 2.2) + i * 1.3) * (Math.abs(vx) > 40 ? 0.16 : 0.06);
-    drawDare(ctx, 'goldBloom', x - facing * (2 + 1.5 * row) + (one ? 0 : side * 7), y - 6 - row * 9 - (i % 2) * 2, { k: 0.42, rot: nod + (one ? 0 : side * 0.3) });
+    drawDare(ctx, 'goldBloom', x - facing * (2 + 1.5 * row) + (one ? 0 : side * 7), y - 1 - row * 9 - (i % 2) * 2, { k: 0.42, rot: nod + (one ? 0 : side * 0.3) });
   }
 }
 
