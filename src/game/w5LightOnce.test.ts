@@ -22,6 +22,7 @@ function canvas(): Cv {
 }
 (globalThis as unknown as { document: { createElement: () => Cv; addEventListener(): void } }).document = { createElement: canvas, addEventListener() {} };
 const { drawLightBehind, drawLightRow } = await import('./w5LightLook.ts');
+const { drawW5Light } = await import('./w5Look.ts');
 
 const VW = 440, VH = 952, mix = (k = 0, a = 'gold', b = 'dusk') => ({ a, b, k }) as Parameters<typeof drawLightBehind>[3];
 const screen = () => { const cv = canvas(); return { cv, ctx: cv.getContext() as CanvasRenderingContext2D, draws: () => cv.calls.filter((c) => c === 'fill' || c === 'fillRect' || c.startsWith('drawImage')) }; };
@@ -83,4 +84,20 @@ test('by height (lightBy): the wash changes as he climbs and is still one pictur
   const d = screen();
   drawLightBehind(d.ctx, VW, VH, up(0.7), 10);
   assert.deepEqual(d.draws(), []);
+});
+
+test("the older light (5-2 to 5-4): vignette, glow and wash are two pictures in the gold, one at dusk, made again only when the view or the light changes", () => {
+  const vig = { pic: canvas() as unknown as HTMLCanvasElement, key: 'v1' };
+  const pics = (mood: 'gold' | 'dusk' | 'twilight', u: typeof vig | null) => { const s = screen(); drawW5Light(s.ctx, VW, VH, mood, 1, u); return s.draws().map((c) => c.split(':')[0]); };
+  // (three beams in the gold, drifting, stay live: small)
+  assert.deepEqual(pics('gold', vig), ['drawImage', 'drawImage', 'fill', 'fill', 'fill']);
+  const only = (f: () => void) => bakes(f) - 1; // (the screen itself)
+  assert.equal(only(() => pics('gold', vig)), 0, 'kept');
+  assert.ok(only(() => pics('gold', { ...vig, key: 'v2' })) > 0, 'the view or its vignette changes: made again');
+  assert.deepEqual(pics('dusk', vig), ['drawImage']);
+  assert.deepEqual(pics('twilight', vig), ['drawImage']);
+  assert.equal(only(() => pics('twilight', vig)), 0, 'kept');
+  // (no vignette given: the layers alone, as before)
+  assert.deepEqual(pics('gold', null), ['fill', 'fill', 'fill', 'fill', 'fill']);
+  assert.deepEqual(pics('dusk', null), ['fill']);
 });
