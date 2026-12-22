@@ -7,11 +7,13 @@
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
 import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, type FeastFrame } from './w5FeastArt.ts';
-import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, jellyShape, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
+import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
 
 export interface FeastView { x0: number; x1: number; y0: number; y1: number }
 
 /** the cloth's edge and the cake's icing over a floor: drawn this far over the walk line (px), so his feet are in it, not on its rim */
+/** a notch's back wall is in this shadow */
+const NOTCH = 'rgba(38, 20, 44, 0.52)';
 const EDGE = { cloth: 5, icing: 7 } as const;
 const FAR_FRAME: Record<FarKind, FeastFrame> = { fork: 'farFork', spoon: 'farSpoon', teapot: 'farTeapot', cup: 'farCup', cakes: 'farCakes' };
 const JELLIES = ['jellyA', 'jellyB', 'jellyC'] as const, CAKES = ['cakeA', 'cakeB', 'cakeC'] as const, CRUMBS = ['crumbA', 'crumbB', 'crumbC'] as const;
@@ -48,7 +50,7 @@ export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fea
   for (const t of f.row.far) {
     const n = FAR_FRAME[t.kind], [fw, fh] = FEAST_FRAMES[n], w = (t.h * fw) / fh, x = cx + (t.x - cx) * FAR.par;
     if (x + w / 2 < v.x0 || x - w / 2 > v.x1) continue;
-    drawFeast(ctx, n, x - w / 2, t.y - t.h, w, t.h, { flip: !!t.flip });
+    drawFeast(ctx, n, x - w / 2, farFoot(f.row, x, w, t.y) - t.h, w, t.h, { flip: !!t.flip });
   }
 }
 
@@ -56,7 +58,16 @@ export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fea
 export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   for (const c of f.row.cloths) {
     const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1, v.x1);
-    if (x1 <= x0 || c.y > v.y1) continue;
+    if (x1 <= x0) continue;
+    // (a notch's back wall, in shadow: what stands far off is never seen through a hole in the table)
+    const wall = notchOf(c, f.row.cloths);
+    if (wall && wall.top < v.y1) {
+      const y0 = Math.max(wall.top, v.y0), y1 = Math.min(c.y, v.y1);
+      face(ctx, wall.cake ? 'icingBody' : 'clothFace', wall.cake ? 0 : c.x0, wall.cake ? 0 : wall.top, x0, x1, y0, y1);
+      ctx.fillStyle = NOTCH;
+      ctx.fillRect(x0, y0, x1 - x0, Math.max(0, y1 - y0));
+    }
+    if (c.y > v.y1) continue;
     const n = c.cake ? 'icingTop' : 'clothTop', up = c.cake ? EDGE.icing : EDGE.cloth;
     // (cake lies in one set of layers the whole stage over, so a cliff and the slope off it are one cake)
     face(ctx, c.cake ? 'icingBody' : 'clothFace', c.cake ? 0 : c.x0, c.cake ? 0 : c.y, x0, x1, Math.max(c.y, v.y0), Math.min(c.bottom, v.y1));

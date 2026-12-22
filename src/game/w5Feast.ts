@@ -107,7 +107,12 @@ export const SNIFF = {
 } as const;
 
 export const RIBBON = { w: 40, ledge: 40, foot: 100, speed: 220 } as const;
-export const FAR = { par: 0.22 } as const;
+export const FAR = {
+  par: 0.22,
+  /** its foot is sunk this far under the ground's line in front of it (px); the ground is read over this width at the least, and a
+   *  step in it moves the foot over this share of that width (all the way by the time its middle is past the step) */
+  sink: 14, span: 360, ease: 0.5,
+} as const;
 export type FarKind = 'fork' | 'spoon' | 'teapot' | 'cup' | 'cakes';
 
 // ───────────────────────────── what a stage holds (W5Extras.feast) ─────────────────────────────
@@ -151,8 +156,8 @@ export interface FeastBeat {
   ribbons?: Array<{ x: number; top: number; bottom: number }>;
   /** TABLECLOTH ground: a hard floor x0..x1 at `y`, drawn as the table's cloth; `cake`: drawn as cake with icing on (a cake hill, a cliff) */
   cloths?: Array<{ x0: number; x1: number; y: number; cake?: true }>;
-  /** THE FAR TABLE: things standing far off on it like towers (never a floor): `x` where the camera has them in its middle, `floor` the
-   *  table's line there, `h` how tall */
+  /** THE FAR TABLE: things standing far off on it like towers (never a floor): `x` where the camera has them in its middle, `h` how
+   *  tall. Each stands on the feast's own ground in front of it (farFoot); `floor`: where, over ground the feast did not lay */
   farTable?: Array<{ kind: FarKind; x: number; floor: number; h?: number; flip?: true }>;
   /** AN ICING SLOPE: a slide (mossSlide.ts) along `pts` (x rising), a floor meeting it at both ends */
   icing?: Array<{ pts: Array<{ x: number; y: number }> }>;
@@ -201,6 +206,7 @@ export const shellTop = (b: { y: number }, t: number): number => b.y - BEETLE.up
 
 // ───────────────────────────── the sniff ─────────────────────────────
 
+/** `n`: how many times he was tugged back (the line to say; a sniff he jumps out of first is not one) */
 export interface SniffState { done: boolean[]; on: { i: number; t: number; x: number; dir: 1 | -1 } | null; since: number; n: number }
 export const newSniff = (n: number): SniffState => ({ done: Array.from({ length: n }, () => false), on: null, since: Infinity, n: 0 });
 /** which cake he bumps this frame: walking on the ground into its side at its floor, or -1 */
@@ -214,13 +220,14 @@ export function stepSniff(s: SniffState, cakes: readonly SniffCake[], p: { x: nu
     const since = s.since + dt, i = since >= SNIFF.again ? bumped(cakes, p, steer) : -1;
     if (i < 0 || s.done[i]) return { s: { ...s, since } };
     const done = s.done.map((d, j) => d || j === i);
-    return { s: { done, on: { i, t: 0, x: p.x, dir: steer as 1 | -1 }, since: 0, n: s.n + 1 }, x: p.x, began: true };
+    return { s: { done, on: { i, t: 0, x: p.x, dir: steer as 1 | -1 }, since: 0, n: s.n }, x: p.x, began: true };
   }
   const t = s.on.t + dt, end = SNIFF.lean + SNIFF.tug;
   const u = Math.max(0, Math.min(1, (t - SNIFF.lean) / SNIFF.tug));
   const x = s.on.x - s.on.dir * SNIFF.back * (1 - (1 - u) * (1 - u));
   if (t >= end) return { s: { ...s, on: null, since: 0 }, x, ended: true };
-  return { s: { ...s, on: { ...s.on, t }, since: 0 }, x, ...(s.on.t < SNIFF.lean && t >= SNIFF.lean ? { tugged: true as const } : {}) };
+  const tugged = s.on.t < SNIFF.lean && t >= SNIFF.lean;
+  return { s: { ...s, on: { ...s.on, t }, since: 0, n: s.n + (tugged ? 1 : 0) }, x, ...(tugged ? { tugged: true as const } : {}) };
 }
 
 // ───────────────────────────── LET IT BREAK: the flight ─────────────────────────────
@@ -309,6 +316,34 @@ export function dropFaults(d: Pick<CookieDrop, 'x0' | 'x1' | 'y' | 'cliff' | 'di
     if (riseOf(PHYS.jumpV) + riseOf(PHYS.doubleV) + FORGIVE[easy ? 'easy' : 'normal'].mantle >= r) out.push(`${at}: a double jump reaches its cliff`);
   }
   return out;
+}
+
+// ───────────────────────────── the far table's foot, and the notches ─────────────────────────────
+
+/** a low cloth with a higher one right against each side (a drop's pit, the floor under a row of cookies): the lower neighbour's top, and
+ *  whether that wall is cake; null when it is no notch */
+export function notchOf(c: Cloth, all: readonly Cloth[]): { top: number; cake: boolean } | null {
+  const l = all.find((q) => q !== c && Math.abs(q.x1 - c.x0) < 2 && q.y < c.y - 20), r = all.find((q) => q !== c && Math.abs(q.x0 - c.x1) < 2 && q.y < c.y - 20);
+  return l && r && c.x1 - c.x0 < 1400 ? { top: Math.max(l.y, r.y), cake: !!l.cake || !!r.cake } : null;
+}
+/**
+ * where a far thing's foot stands while it is drawn `w` wide with its middle at x (world px): on the lowest ground in front of it, so it never hangs in the
+ * air over a slope or a lower floor (the lead, 12-22: the far cake hung over 5-69's icing). It reads the ground the feast laid: cloths (a
+ * notch as its wall's top, since the wall hides what is behind it) and icing; a step comes in as the thing passes over it, never at once.
+ * `y` where there is none
+ */
+export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing'>, x: number, w: number, y: number): number {
+  const half = Math.max(w, FAR.span) / 2, x0 = x - half, x1 = x + half;
+  const over: Array<{ y: number; w: number }> = [];
+  const add = (a: number, b: number, at: number) => { const w = Math.min(b, x1) - Math.max(a, x0); if (w > 0) over.push({ y: at, w }); };
+  for (const c of row.cloths) add(c.x0, c.x1, notchOf(c, row.cloths)?.top ?? c.y);
+  for (const m of row.icing) for (let i = 1; i < m.pts.length; i++) {
+    const a = m.pts[i - 1], b = m.pts[i], at = (x: number) => a.y + ((b.y - a.y) * (Math.max(a.x, Math.min(b.x, x)) - a.x)) / (b.x - a.x);
+    add(a.x, b.x, Math.max(at(x0), at(x1)));
+  }
+  if (!over.length) return y;
+  const high = Math.min(...over.map((o) => o.y));
+  return Math.max(...over.map((o) => high + (o.y - high) * Math.min(1, o.w / ((x1 - x0) * FAR.ease)))) + FAR.sink;
 }
 
 // ───────────────────────────── the maker (direct/lay.ts) ─────────────────────────────

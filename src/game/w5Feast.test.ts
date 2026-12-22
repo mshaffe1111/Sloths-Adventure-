@@ -13,6 +13,7 @@ import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PHYS } from './physics.ts';
 import {
+  FAR, farFoot, type FeastRow, notchOf,
   BEETLE, COOKIE, CREAM, CUBE, DROP, DROP_STEERS, DROP_V, dropFaults, FEAST_TEACH, flyDrop, hopTime, JELLY, landJelly, newFeast, newJelly, PETAL_OVER, riseOf, shellTop, SNIFF, newSniff,
   stepJelly, stepSniff, swelling, throwFor, type SniffCake,
 } from './w5Feast.ts';
@@ -94,6 +95,34 @@ test('LET IT BREAK: every fall, from every spot on the cookie, clears the cliff 
   assert.match(dropFaults({ ...d, cliff: 1000 - 180 }).join(), /in reach of a jump/);
   assert.match(dropFaults({ ...d, cliff: 1000 - 300 }).join(), /over the throw/);
   assert.match(dropFaults({ ...d, x1: d.x0 + 320 }).join(), /px from its ledge to the cliff/);
+});
+
+test('a far thing never hangs in the air: its foot is under the ground in front of it, everywhere the camera goes, and never jumps', () => {
+  const st = layDirect(threadFixtureLevel(FEAST_TOY), feastToyLayout('normal'), 'normal') as unknown as { proto: { w5: { feast: FeastRow } } };
+  const row = st.proto.w5.feast;
+  const ground = (x: number): number => {
+    const c = row.cloths.find((q) => x >= q.x0 && x <= q.x1);
+    if (c) return notchOf(c, row.cloths)?.top ?? c.y;
+    const p = row.icing[0].pts, i = p.findIndex((q) => q.x >= x);
+    return p[i - 1].y + ((p[i].y - p[i - 1].y) * (x - p[i - 1].x)) / (p[i].x - p[i - 1].x);
+  };
+  let most = 0, seen = 0;
+  for (const t of row.far) {
+    const w = t.h * (t.kind === 'teapot' ? 1.24 : t.kind === 'cakes' ? 0.75 : 0.24);
+    let was = NaN;
+    for (let cx = 300; cx < FEAST_ROW.width - 300; cx += 10) {
+      const x = cx + (t.x - cx) * FAR.par, y = farFoot(row, x, w, t.y);
+      // (its middle is where its foot is)
+      assert.ok(y > ground(x), `the ${t.kind} at camera ${cx}: its foot at ${y.toFixed(0)}, the ground in front of it at ${ground(x).toFixed(0)}`);
+      if (!Number.isNaN(was)) most = Math.max(most, Math.abs(y - was));
+      was = y;
+      seen++;
+    }
+  }
+  assert.ok(most < 14 && seen > 1000, `at most ${most.toFixed(1)} px for 10 px of the way`);
+  // planted: stood where the row says, the cake hangs over the slope
+  const t = row.far.find((q) => q.kind === 'cakes')!, x = 3300 + (t.x - 3300) * FAR.par;
+  assert.ok(t.y < ground(x + 150), 'planted (its own floor): in the air over the slope');
 });
 
 test('the level check passes all five toys, both settings', () => {

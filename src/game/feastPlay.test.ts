@@ -215,7 +215,7 @@ for (const s of BOTH) {
     F().st.sniff = newFeast(F().row).sniff;
     sim.stand(SNIFF_ROW.cakes[0] - 120, SNIFF_ROW.floor);
     for (let k = 0; k < 40; k++) { sim.frame({ right: true, jump: true, ...(k === 2 ? { press: true } : {}) }); assert.ok(!(F().held && !sim.p.grounded)); }
-    assert.equal(F().st.sniff.n, 0, 'hopped over: no sniff');
+    assert.ok(F().st.sniff.n === 0 && !F().st.sniff.done.some(Boolean), 'hopped over: no sniff');
     // a Jump during it is his at once
     sim.stand(SNIFF_ROW.cakes[1] - 100, SNIFF_ROW.floor);
     for (let k = 0; k < 60 && !F().held; k++) sim.frame({ right: true });
@@ -244,6 +244,18 @@ for (const s of BOTH) {
     F().st.sniff = newFeast(F().row).sniff;
     for (const x of SNIFF_ROW.cakes) { F().st.sniff.since = 99; sim.stand(x - 100, SNIFF_ROW.floor); for (let k = 0; k < 90; k++) sim.frame({ right: true }); }
     assert.deepEqual([...new Set(sim.said.map((l) => l.text))].filter((l) => l.includes('smell') || l.startsWith('Pokey. No')), [FEAST_TEACH.sniff1, FEAST_TEACH.sniff2, FEAST_TEACH.sniff3]);
+    // the lines count the tugs, not the sniffs begun: a Jump before the first cake's tug says nothing, and the next cake still opens with line
+    // one (DIRECT-53, a kid's play of 5-3). A fresh game: a line is said once a game
+    const kid = toy(SNIFF_TOY, s), K = () => w5(kid).feast;
+    const said = () => kid.said.map((l) => l.text).filter((l) => ([FEAST_TEACH.sniff1, FEAST_TEACH.sniff2, FEAST_TEACH.sniff3] as string[]).includes(l));
+    kid.stand(SNIFF_ROW.cakes[0] - 100, SNIFF_ROW.floor);
+    for (let k = 0; k < 120 && !K().held; k++) kid.frame({ right: true });
+    assert.ok(K().held);
+    for (let k = 0; k < 14; k++) kid.frame({ right: true, jump: true, ...(k === 0 ? { press: true } : {}) });
+    assert.ok(!K().held && K().st.sniff.done[0]);
+    assert.deepEqual(said(), [], 'jumped out before the tug: no line');
+    for (const x of SNIFF_ROW.cakes.slice(1)) { K().st.sniff.since = 99; kid.stand(x - 100, SNIFF_ROW.floor); for (let k = 0; k < 90; k++) kid.frame({ right: true }); }
+    assert.deepEqual(said(), [FEAST_TEACH.sniff1, FEAST_TEACH.sniff2]);
     t.diagnostic(`COUNTS ${s}: sniffs ${sniffs} in the air ${air} falls 0; the longest ${longest.toFixed(2)} s`);
   });
 
