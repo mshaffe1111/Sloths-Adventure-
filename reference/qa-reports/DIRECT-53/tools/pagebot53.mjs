@@ -11,7 +11,7 @@ const [stage, bot, setting, orient = 'upright', out, port = '5199', layout = '1'
 fs.mkdirSync(out, { recursive: true });
 const vp = orient === 'upright' ? { width: 390, height: 844 } : { width: 844, height: 390 };
 const b = await chromium.launch();
-const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: Number(process.env.PB_DSF ?? 1), isMobile: true, hasTouch: true });
 await ctx.route(/script\.google\.com/, (r) => r.abort());
 await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
   try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); localStorage.setItem('sloth_story_w5', '1'); localStorage.setItem('sloth_lessons', '["foe","nostomp","eagle","tough","gap","climb","climbdown","swing","rope","bounce","crumble","moving","water","fruit","heart","cage","idol","power","checkpoint","shrine"]'); } catch {}
@@ -94,12 +94,15 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           inBot = true;
           try { step(this); } catch (e) { PB.err = String(e?.stack ?? e).slice(0, 600); PB.done = 'error'; } finally { inBot = false; }
         };
+        // (PB_FRAMES=1: every frame's ms, render and a one-pixel readback on the real clock, at q0: [x, ms, the game's time])
+        if (window.__FR) { const R = em.GameEngine.prototype.render; em.GameEngine.prototype.render = function (...a) { this.quality = 0; const t = performance.now(), v = R.apply(this, a); const c = document.querySelector('canvas'); c?.getContext('2d')?.getImageData(0, 0, 1, 1); (PB.fr ??= []).push([Math.round(this.player.x), +(performance.now() - t).toFixed(2), +(this.gameTime ?? 0).toFixed(2)]); return v; }; }
         PB.hooked = true;
       } catch (e) { await new Promise((r) => setTimeout(r, 50)); }
     }
   })();
 }, [setting, stage, bot, setting, seed]);
 if (process.env.PB_TRACE) await ctx.addInitScript((q) => { window.__TR = q; }, process.env.PB_TRACE.split(',').map(Number));
+if (process.env.PB_FRAMES) await ctx.addInitScript(() => { window.__FR = true; localStorage.setItem('sloth_story_w4', '1'); });
 const page = await ctx.newPage();
 const errs = [];
 page.on('pageerror', (e) => { errs.push(e.message.slice(0, 200)); console.log('PAGEERROR', e.message.slice(0, 200)); });
@@ -109,7 +112,7 @@ await page.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=${stage}&
 const t0 = Date.now();
 let shot = 0, said = [], lastBub = '', bubSince = 0, taps = 0, findSince = 0;
 const log = [];
-while (Date.now() - t0 < 600 * 1000) {
+while (Date.now() - t0 < Number(process.env.PB_SECS ?? 600) * 1000) {
   await sleep(500);
   const st = await page.evaluate(() => {
     const e = window.__E, PB = window.__PB;
@@ -125,12 +128,12 @@ while (Date.now() - t0 < 600 * 1000) {
   { const close = page.getByRole('button', { name: /^Close$/ });
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }
   log.push(st);
-  if (Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
+  if (!process.env.PB_FRAMES && Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
   if (st.done) { await sleep(4000); break; }
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
-const det = await page.evaluate(() => ({ lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, tr: window.__PB.tr, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
+const det = await page.evaluate(() => ({ lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, tr: window.__PB.tr, fr: window.__PB.fr, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
 const lastSt = log[log.length - 1];
 fs.writeFileSync(`${out}/log.json`, JSON.stringify({ log, said, errs, cerrs, det }, null, 1));
 console.log(JSON.stringify({ stage, bot, setting, orient, wall: Math.round((Date.now() - t0) / 1000), end: lastSt?.done, g: lastSt?.g, x: lastSt?.x, exitX: lastSt?.exitX, lost: det.lives, hits: det.hits?.length, rescues: lastSt?.rescues, rescueWhy: det.rescueWhy, taps, pageErrors: errs.length, consoleErrors: cerrs.length, err: lastSt?.err, plats: lastSt?.plats, endText: (det.text || '').replace(/\s+/g, ' ').slice(0, 160) }));
