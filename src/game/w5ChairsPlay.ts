@@ -3,11 +3,13 @@
  * them and calls it: `step` before its soft-ground rule each frame, `popOf` when a seat takes him, `drawBack` behind Pokey. It moves the
  * chairs' platforms (a soft seat, a hard back), carries nothing and hurts nothing.
  */
+import { notBehind } from './dotGuide.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
 import { beatAt, chairParts, CHAIRS, DINING, LADDER, ladderDir, LIP, lipCatches, lipEdge, lipToss, newStretch, stepChairs, stumpWatched, type ChairState, type ChairStretch, type Cushion, type DiningPiece, type StretchState } from './w5Chairs.ts';
 import { drawCushion, drawDining, drawFollower, drawSeatFront } from './w5ChairsLook.ts';
 import { popLanding, W5_TEACH, type SoftPhase, type SoftSpan } from './w5Kit.ts';
 import type { Platform, PlayerState } from './types.ts';
+import { onHisLevel } from './w5Sight.ts';
 
 /** what World 5's play lends the chairs each frame (W5Host's own, w5Play.ts) */
 export interface ChairsHost {
@@ -17,7 +19,7 @@ export interface ChairsHost {
   easy?: boolean;
   view?: { x0: number; x1: number };
   /** `who`: the level's own laid line, by its speaker (engine.ts sayLaid); left out: Dot's teach line */
-  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey'): void;
+  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey', at?: { x0: number; x1: number; y: number }): void;
   sfx(kind: 'ring' | 'wiggle' | 'pop'): void;
   dust?(x: number, y: number): void;
   thup?(near: boolean): void;
@@ -163,7 +165,7 @@ export class ChairsPlay {
       else if (!row.still && !r.ev.landed && beatAt(r.st.t).n !== beatAt(r.st.t - dt).n && r.st.chairs.some((c) => c.phase === 'stand' && c.away > 0 && !c.latched && Math.abs(c.x - mid) < 420)) h.sfx('wiggle');
       if (r.ev.crept && this.saidFollow < 0 && r.st.chairs.some((c) => c.phase === 'stand' && (h.view ? c.x > h.view.x0 && c.x < h.view.x1 : Math.abs(c.x - mid) < 560))) {
         this.saidFollow = h.t;
-        h.tip(`tip:${W5_TEACH.follow}`, W5_TEACH.follow, 4);
+        h.tip(`tip:${W5_TEACH.follow}`, W5_TEACH.follow, 4, undefined, { x0: row.x0, x1: row.x1, y: row.y }); // (its place: the stretch the chairs follow him over)
       }
       if (r.ev.seated >= 0) {
         // (the seat is under his feet: up onto its cushion where he stands, still free to walk off: SOFT.settle)
@@ -192,9 +194,10 @@ export class ChairsPlay {
     this.place();
     // Dot's line about the wood: the first back he can stand on, once her line about looking has had its time
     const mid = heroMid(p);
-    const near = (this.rows.dining ?? []).some((d) => d.kind === 'back' && Math.abs(d.x0 - mid) < BACK_SEE && Math.abs(d.y - p.y) < 260)
-      || rows.some((row, s) => Math.abs(row.y - p.y) < 260 && this.st[s].chairs.some((c, i) => this.solid(s, i) && Math.abs(c.x - mid) < BACK_SEE));
-    if (near && !held && (this.saidFollow < 0 ? !rows.some((row) => !row.still && mid > row.x0 - CHAIRS.follow && mid < row.x1 + CHAIRS.follow) : h.t - this.saidFollow > BACK_AFTER)) h.tip(`tip:${W5_TEACH.back}`, W5_TEACH.back, 4);
+    const back = (this.rows.dining ?? []).find((d) => d.kind === 'back' && Math.abs(d.x0 - mid) < BACK_SEE && onHisLevel(p.y, d.y) && notBehind(d.x0, d.x1, p));
+    const seat = back ? undefined : rows.flatMap((row, s) => (onHisLevel(p.y, row.y) ? this.st[s].chairs.filter((c, i) => this.solid(s, i) && Math.abs(c.x - mid) < BACK_SEE && notBehind(c.x, c.x, p)).map((c) => ({ x0: c.x, x1: c.x, y: row.y })) : []))[0];
+    const near = back ? { x0: back.x0, x1: back.x1, y: back.y } : seat;
+    if (near && !held && (this.saidFollow < 0 ? !rows.some((row) => !row.still && mid > row.x0 - CHAIRS.follow && mid < row.x1 + CHAIRS.follow) : h.t - this.saidFollow > BACK_AFTER)) h.tip(`tip:${W5_TEACH.back}`, W5_TEACH.back, 4, undefined, near);
     (this.rows.cushions ?? []).forEach((c, i) => {
       this.thrown[i] = Math.abs(p.x - c.x) < c.w / 2 + 12 && Math.abs(p.y - c.y) < 40 && p.vy < -300 ? 0 : this.thrown[i] + dt;
     });

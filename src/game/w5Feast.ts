@@ -20,9 +20,11 @@
  * clock, and restartRoom puts a room's rows back to it. Nothing here costs a heart; falls cost what falls cost. No stage id, world
  * number, seed or x of its own.
  */
+import { notBehind } from './dotGuide.ts';
 import { airStep, FORGIVE, PHYS } from './physics.ts';
 import type { MossRun } from './mossSlide.ts';
 import type { Platform, PlayerState, Vine } from './types.ts';
+import { inSight } from './w5Sight.ts';
 
 // ───────────────────────────── the words (the lead's, 12-22: briefs-1222/direct-53.txt) ─────────────────────────────
 
@@ -130,6 +132,8 @@ export const FAR = {
   /** its foot is sunk this far under the ground's line in front of it (px); the ground is read over this width at the least, and a
    *  step in it moves the foot over this share of that width (all the way by the time its middle is past the step) */
   sink: 14, span: 360, ease: 0.5,
+  /** it stands while no one real drop takes more than this share of its width (footGone) */
+  stands: 0.62,
 } as const;
 export type FarKind = 'fork' | 'spoon' | 'teapot' | 'cup' | 'cakes';
 
@@ -362,9 +366,25 @@ export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing'>, x: number, w: n
     const a = m.pts[i - 1], b = m.pts[i], at = (x: number) => a.y + ((b.y - a.y) * (Math.max(a.x, Math.min(b.x, x)) - a.x)) / (b.x - a.x);
     add(a.x, b.x, Math.max(at(x0), at(x1)));
   }
-  if (!over.length) return y;
   const high = Math.min(...over.map((o) => o.y));
+  if (!over.length) return y;
   return Math.max(...over.map((o) => high + (o.y - high) * Math.min(1, o.w / ((x1 - x0) * FAR.ease)))) + FAR.sink;
+}
+/** a far thing over a WIDE real drop has no ground to stand on: how far its foot is gone into the haze there (0..1), by the share of its width
+ *  one hole takes. A narrow one takes too little: the thing stands crisp on the ledges both sides (5-3 has 29 drops, one of them wide) */
+export function footGone(x: number, w: number, holes: ReadonlyArray<{ x0: number; x1: number }>): number {
+  let share = 0;
+  for (const h of holes) share = Math.max(share, (Math.min(h.x1, x + w / 2) - Math.max(h.x0, x - w / 2)) / w);
+  const u = Math.max(0, Math.min(1, (share - FAR.stands) / (1 - FAR.stands) * 1.4));
+  return u * u * (3 - 2 * u);
+}
+/** the REAL drops of a laid level (nothing solid and no slide at any depth, between its first ground and its last), for the far things to keep
+ *  out of */
+export function holesOf(platforms: readonly Platform[], slides: ReadonlyArray<{ pts: ReadonlyArray<{ x: number }> }>): Array<{ x0: number; x1: number }> {
+  const ps = [...platforms.filter((q) => q.type === 'solid' && !q.broken), ...slides.map((m) => ({ x: m.pts[0].x, width: m.pts[m.pts.length - 1].x - m.pts[0].x }))].sort((a, b) => a.x - b.x), out: Array<{ x0: number; x1: number }> = [];
+  let to = ps[0]?.x ?? 0;
+  for (const q of ps) { if (q.x > to + 8) out.push({ x0: to, x1: q.x }); to = Math.max(to, q.x + q.width); }
+  return out;
 }
 
 // ───────────────────────────── the maker (direct/lay.ts) ─────────────────────────────
@@ -663,7 +683,7 @@ export interface FeastHost {
   passTip?(text: string): void;
   /** a fresh tap or flick this frame (a Jump pressed as he touches a cake is his: no sniff begins) */
   poke?: boolean;
-  tip(key: string, text: string, seconds: number): void;
+  tip(key: string, text: string, seconds: number, who?: undefined, at?: { x0: number; x1: number; y: number }): void;
   /** a story line for this very moment, by its speaker (the sniffs, LET IT BREAK's two): once a stage, as tip. `again`: said each time it is
    *  asked till it has been shown (true back: it was, in an earlier play, and is not said) */
   say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number, again?: true): boolean | void;
@@ -677,9 +697,12 @@ export class FeastPlay {
   st: FeastState;
   private readonly pl = new Map<number, Platform>();
   private readonly tops: number[];
+  /** the level's real drops, for the far things to keep out of (none looked for where it has none) */
+  readonly holes: ReadonlyArray<{ x0: number; x1: number }>;
 
   constructor(readonly row: FeastRow, platforms: readonly Platform[]) {
     this.st = newFeast(row);
+    this.holes = row.far.length ? holesOf(platforms, row.icing) : [];
     const ids = new Set([...row.bridges.flatMap((b) => b.ids), ...row.cookies.map((c) => c.id), ...row.drops.map((d) => d.jelly), ...row.beetles.map((b) => b.id)]);
     for (const q of platforms) if (ids.has(q.id)) this.pl.set(q.id, q);
     this.tops = row.beetles.map((b) => shellTop(b, 0));
@@ -769,7 +792,7 @@ export class FeastPlay {
 
   step(dt: number, h: FeastHost): void {
     const p = h.player, R = this.row, s = this.st;
-    const ahead = (x: number, y: number) => Math.abs(x - p.x) < SEE && Math.abs(y - p.y) < 260;
+    const ahead = (x: number, y: number) => inSight(p, x, y, SEE);
     s.t += dt;
     s.breath = s.breath.map((b) => b + dt);
     s.jellies = s.jellies.map((b) => b.map((j) => stepJelly(j, dt)));
@@ -799,9 +822,11 @@ export class FeastPlay {
     });
 
     // the first of each as it comes into view
-    if (R.bridges.some((b) => ahead(b.x0, b.y))) h.tip('tip:' + FEAST_TEACH.jelly, FEAST_TEACH.jelly, 3.6);
-    if (R.cookies.some((c) => ahead(c.x, c.y))) h.tip('tip:' + FEAST_TEACH.cookie, FEAST_TEACH.cookie, 3.6);
-    if (R.beetles.some((b) => ahead(b.x, b.y))) h.tip('tip:' + FEAST_TEACH.shell, FEAST_TEACH.shell, 3.6);
+    const teach = (q: { x: number; x1?: number; y: number } | undefined, text: string) => { if (q) h.tip('tip:' + text, text, 3.6, undefined, { x0: q.x, x1: q.x1 ?? q.x, y: q.y }); };
+    const jb = R.bridges.find((b) => ahead(b.x0, b.y) && notBehind(b.x0, b.x0 + b.n * (JELLY.w + b.gap), p));
+    teach(jb && { x: jb.x0, x1: jb.x0 + jb.n * (JELLY.w + jb.gap), y: jb.y }, FEAST_TEACH.jelly);
+    teach(R.cookies.find((c) => ahead(c.x, c.y) && notBehind(c.x, c.x, p)), FEAST_TEACH.cookie);
+    teach(R.beetles.find((b) => ahead(b.x, b.y) && notBehind(b.x, b.x, p)), FEAST_TEACH.shell);
 
     // LET IT BREAK: the throw carries him on over the cliff unless he steers away; the level's hint and its line as he sails over
     if (s.fling) {

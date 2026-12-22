@@ -26,6 +26,7 @@ import type { PatienceSpot } from './patience.ts';
 import type { Vine } from './types.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import type { ChairStretch, Cushion, DiningPiece } from './w5Chairs.ts'; // ENG-W5C
+import { POUR } from './w5Rude.ts'; // ENG-W5T
 
 // ───────────────────────────── soft ground (the world's one rule) ─────────────────────────────
 //
@@ -57,6 +58,10 @@ export const SOFT = {
   pop: 0.5,
   arc: 46,
   past: 34,
+  /** the farthest a pop may set him down from where he sat (px: over the widest bed's own, 280 and `past`); farther, or into a block, or over a drop,
+   *  he stands up where he sat, and that ground takes him again only once he has gone `spare` from there (px) */
+  fling: 320,
+  spare: 120,
 } as const;
 
 export type SoftPhase = 'free' | 'sink' | 'held' | 'pop';
@@ -287,7 +292,8 @@ export const TROLLEY = {
   /** parked at home at least this long (s) before it comes out again */
   park: 4,
   /** but the FIRST time a parked one is this near ahead of him (px; w5Play.ts SEE, where its lesson is said) it sets out at once, so it is
-   *  never passed unseen behind its ferns with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round */
+   *  never passed parked with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round. Only on its own road: from a bough below
+   *  or above its one eager outing would be over, and it parked again, by the time he is there (w5Sight.ts; DIRECT-57's tree) */
   meet: 560,
   /** the shortest stretch (px): three bodies, so it rolls out, offers and goes home with room */
   minStretch: 288,
@@ -563,7 +569,15 @@ export interface HopProp {
   x: number;
   y: number;
   flip?: boolean;
+  /** a cup only: it rocks once under him as he lands on it, and settles (cupRock; ENG-W5T): the drawing's alone, his footing never moves */
+  rocks?: true;
 }
+/** the cup's one rock (DIRECT-51, 12-22): how far it tips at most (radians: at his feet, 10 px off its middle, under 1 px), and for how long (s) */
+export const CUP_ROCK = { tip: 0.085, secs: 0.7 } as const;
+/** its lean (radians, + clockwise) `t` seconds after he landed on the side `side` (-1 its left, 1 its right): over that way, back past the middle,
+ *  and still. 0 before, after, and at the moment itself */
+export const cupRock = (t: number, side: -1 | 1): number =>
+  t <= 0 || t >= CUP_ROCK.secs ? 0 : side * CUP_ROCK.tip * 1.305 * Math.sin((t / CUP_ROCK.secs) * Math.PI * 2) * (1 - t / CUP_ROCK.secs);
 /** a soft bed lying on the floor at (x, y), its middle at x: which painted take, and its walking top over the floor */
 export interface SoftBed {
   piece: string;
@@ -719,7 +733,18 @@ export const BUTLER = {
   trayUp: 34,
   /** a punch this close to the tray knocks it away */
   punch: 80,
+  /** his face, over his feet (px; he stands 104, w5Creatures.ts BUTLER_H): where the card of a line of his points (speaker.ts) */
+  face: 82,
 } as const;
+
+/** every butler's FACE in a stage's World 5 rows, as it starts: whose line a level may lay (lay.ts), and where his card points (W5Play.guideThings).
+ *  A new kind of butler adds his own here */
+export const butlerFaces = (w5: Pick<W5Extras, 'butlers' | 'rude'>): Array<{ x: number; y: number }> => [
+  ...[...(w5.butlers ?? []), ...(w5.rude?.cuppers ?? [])].map((b) => ({ x: b.x, y: b.y - BUTLER.face })),
+  ...(w5.rude?.pourers ?? []).map((b) => pourerFace(b, (b.x0 + b.x1) / 2)),
+];
+/** a pouring butler's face, on his bough beside his spout (at `px`, its x): he walks it as he follows Pokey */
+export const pourerFace = (b: { perch: number; side: -1 | 1 }, px: number): { x: number; y: number } => ({ x: px + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
 
 export type ButlerPhase = 'idle' | 'offer' | 'knocked' | 'refill';
 export interface ButlerState {
@@ -1239,6 +1264,8 @@ export interface W5Decor {
 
 /** what a World 5 stage adds (ProtoExtras.w5), read by w5Play.ts */
 export interface W5Extras {
+  /** first-time lessons this level takes as known (W5_TEACH's names): Dot never says them here (DirectLayout.known; ENG-W5D) */
+  known?: string[];
   /** the light: golden afternoon (5-1 to 5-3), dusk, misty violet twilight (never night: World 8 is the night) */
   mood?: 'gold' | 'dusk' | 'twilight';
   chairs?: Chair[];
@@ -1254,13 +1281,13 @@ export interface W5Extras {
   cocoons?: Cocoon[];
   carvings?: Carving[];
   spiders?: W5Spider[];
+  /** figures in the scene: painted, scenery only (figures.ts; laid by data: lay.ts Beat.figures; ENG-W5T) */
+  figures?: import('./figures.ts').Figure[];
   /** the Seamstress, knitting a sheet (5-4) */
   seamstresses?: Seamstress[];
   decor?: W5Decor[];
   /** petals drifting down through the light (a lovely stage) */
   petals?: boolean;
-  /** 5-5: the rest branch where the orchids hang in rows, and the pouch scene played on it (w5Play.ts, w5Lines.ts W5_POUCH) */
-  rest?: RestBranch;
   /** stand-to-find: bare stumps with a sparkle, each hiding a petal (laid by data: lay.ts Beat.stumps) */
   stumps?: FindStump[];
   /** the polite tea trolleys (laid by data: lay.ts Beat.trolleys) */
@@ -1275,6 +1302,8 @@ export interface W5Extras {
   firefly?: { x: number; when?: import('./w5LightRow.ts').LightMoment };
   /** (ENG-LIGHT) the light by his x, in place of `mood` (laid by data: lay.ts DirectLayout.light; w5LightRow.ts) */
   light?: import('./w5LightRow.ts').LightStop[];
+  /** the light goes by height: the spawn's floor its stops are measured from (lay.ts lightBy) */
+  lightFoot?: number;
   /** (ENG-LIGHT) the lamps, lanterns and candles, lit by the light row's mood (laid by data: lay.ts Beat.lights) */
   lights?: import('./w5LightRow.ts').LightSource[];
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
@@ -1297,20 +1326,6 @@ export interface W5Extras {
   rooms?: import('./w5Rooms.ts').RoomsRow;
   // ── /ENG-W5H ──
 }
-
-// ───────────────────────────── 5-5: the rest branch ─────────────────────────────
-
-/** a branch to rest on, [x0, x1] at height y: a story beat plays when he comes to it, and standing on it then is no danger */
-export interface RestBranch {
-  x0: number;
-  x1: number;
-  y: number;
-  /** where its calm stretch ends (the flag after the quiet garden past it): the pouch scene plays only up to here */
-  calm?: number;
-}
-
-/** is he standing on the rest branch? */
-export const onRest = (r: RestBranch, px: number, py: number, grounded: boolean): boolean => grounded && px >= r.x0 && px <= r.x1 && Math.abs(py - r.y) < 3;
 
 // ───────────────────────────── what Dot says the first time ─────────────────────────────
 

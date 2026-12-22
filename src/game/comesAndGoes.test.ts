@@ -4,7 +4,7 @@
  *   - as the stage stands at 0 s the tracer finds no way (RED before); with the steps counted as there it does, over the steps, and every
  *     bot is home, no rescue (before: some are rescued)
  *   - PLANTED: the same steps really gone, and a step out of any hop's reach: still 'failed'
- *   - leaf pads by their own rows; a stage with neither is handed back itself, on every shipped direct level
+ *   - leaf pads by their own rows; on every shipped direct level: a stage with neither is handed back itself, one with them changes in them alone
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -81,18 +81,33 @@ test('two roads: every bot, both settings: home by the high road, no rescue; the
   }
 });
 
-test('leaf pads by their rows; a stage with no such row is itself, on every shipped direct level', () => {
+test('leaf pads by their rows; on every shipped direct level: one with no such row is itself, and one with them changes in those pieces alone', () => {
   const st = { platforms: [{ id: 1, broken: true }, { id: 2, broken: true }], proto: { w5: { web: { groups: [{ pads: [{ plat: 1 }] }] } } } } as unknown as Stage;
   assert.deepEqual(asIfThere(st).platforms.map((p) => p.broken), [false, true]);
-  let n = 0;
+  let n = 0, shut = 0;
   for (const id of Object.keys(DIRECT_LEVELS)) for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s);
     const live = new RealPlay(id, 1).stage as Stage;
-    assert.equal(asIfThere(live), live, id);
     n++;
+    const w5 = (live as unknown as { proto?: { w5?: { moons?: Array<{ steps: Array<{ petal?: number; bark?: number }> }>; web?: { groups?: Array<{ pads: Array<{ plat: number }> }> } } } }).proto?.w5;
+    const pads = new Set((w5?.web?.groups ?? []).flatMap((g) => g.pads.map((p) => p.plat))), moonSteps = (w5?.moons ?? []).flatMap((m) => m.steps), steps = new Set(moonSteps.flatMap((q) => [q.bark, q.petal]));
+    // (5-9 is the first with moon steps: a step with both a petal and a bark is one place, its bark)
+    const barked = new Set(moonSteps.flatMap((q) => (q.bark !== undefined && q.petal !== undefined ? [q.petal] : [])));
+    const there = asIfThere(live);
+    if (!pads.size && !steps.size) { assert.equal(there, live, id); continue; }
+    // (5-4 is the first with leaves, 12-22: the rest of the stage is the very same, every leaf is there and nothing else about it has changed)
+    for (const k of Object.keys(live) as Array<keyof Stage>) if (k !== 'platforms') assert.equal(there[k], live[k], `${id} ${s}: its ${String(k)}`);
+    assert.equal(there.platforms.length, live.platforms.length, id);
+    live.platforms.forEach((p, i) => {
+      const q = there.platforms[i];
+      if (pads.has(p.id)) { assert.deepEqual(q, { ...p, broken: false }, `${id} ${s}: the leaf ${p.id}`); if (p.broken) shut++; }
+      else if (steps.has(p.id)) assert.deepEqual(q, { ...p, broken: barked.has(p.id) }, `${id} ${s}: the step ${p.id}`);
+      else assert.equal(q, p, `${id} ${s}: the platform at ${p.x},${p.y} is no leaf and no step`);
+    });
   }
   setDifficulty('normal');
   assert.ok(n > 0);
+  assert.ok(shut > 0, 'no leaf was shut as its level stood: this half saw nothing');
 });
 
 test('THE LEVEL CHECK reads them too: the two roads, the dark flower and the walk on have no errors; as they stand at 0 s, and with the steps really gone, it says the shrine cannot be reached', () => {

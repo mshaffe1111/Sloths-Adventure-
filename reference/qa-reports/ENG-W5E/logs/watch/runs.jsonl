@@ -1,0 +1,324 @@
+{"id":"1-6","who":"adult:normal","seed":1,"end":"shrine","flags":20,"lost":false,"old":["163s@33321,795"],"neu":["163s@33321,795"],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":2,"end":"shrine","flags":21,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":3,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":4,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":5,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":6,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":7,"end":"shrine","flags":20,"lost":false,"old":["212s@44496,657"],"neu":["212s@44496,657"],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":8,"end":"shrine","flags":20,"lost":false,"old":["75s@12461,765"],"neu":["75s@12461,765"],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":9,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":10,"end":"shrine","flags":21,"lost":false,"old":["207s@44898,796"],"neu":["207s@44898,796"],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":11,"end":"shrine","flags":21,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"adult:normal","seed":12,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":1,"end":"shrine","flags":28,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":2,"end":"shrine","flags":28,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":3,"end":"shrine","flags":29,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":4,"end":"shrine","flags":29,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":5,"end":"shrine","flags":28,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":6,"end":"shrine","flags":29,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":7,"end":"shrine","flags":29,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":8,"end":"shrine","flags":29,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":9,"end":"shrine","flags":29,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":10,"end":"shrine","flags":29,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":11,"end":"shrine","flags":29,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:easy","seed":12,"end":"shrine","flags":28,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":1,"end":"shrine","flags":20,"lost":false,"old":["224s@44957,571"],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":2,"end":"shrine","flags":21,"lost":false,"old":["214s@43660,799"],"neu":["214s@43660,799"],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":3,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":4,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":5,"end":"shrine","flags":20,"lost":false,"old":["146s@31988,820"],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":6,"end":"shrine","flags":20,"lost":false,"old":["214s@43296,821"],"neu":["214s@43296,821"],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":7,"end":"shrine","flags":20,"lost":false,"old":["209s@44468,769"],"neu":["207s@44582,776"],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":8,"end":"shrine","flags":20,"lost":false,"old":["75s@12173,805","244s@44537,858"],"neu":["75s@12173,805"],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":9,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":10,"end":"shrine","flags":21,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":11,"end":"shrine","flags":21,"lost":false,"old":["163s@32499,841"],"neu":[],"n2":[],"more":false}
+{"id":"1-6","who":"kid:normal","seed":12,"end":"shrine","flags":20,"lost":false,"old":["208s@43179,779"],"neu":["208s@43179,779"],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":1,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":2,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":3,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":4,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":5,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":6,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":7,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":8,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":9,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":10,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":11,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"adult:normal","seed":12,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":1,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":2,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":3,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":4,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":5,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":6,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":7,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":8,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":9,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":10,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":11,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:easy","seed":12,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":1,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":2,"end":"shrine","flags":11,"lost":false,"old":["51s@11342,714"],"neu":["51s@11342,714"],"n2":["51s@11342,714"],"more":false}
+{"id":"2-7","who":"kid:normal","seed":3,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":4,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":5,"end":"shrine","flags":11,"lost":false,"old":["44s@9008,689"],"neu":["44s@9008,689"],"n2":["44s@9008,689"],"more":false}
+{"id":"2-7","who":"kid:normal","seed":6,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":7,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":8,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":9,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":10,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":11,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"2-7","who":"kid:normal","seed":12,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":1,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":2,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":3,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":4,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":5,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":6,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":7,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":8,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":9,"end":"shrine","flags":13,"lost":true,"old":["44s@4204,1525"],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":10,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":11,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"adult:normal","seed":12,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":1,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":2,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":3,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":4,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":5,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":6,"end":"shrine","flags":13,"lost":true,"old":["64s@2404,1600"],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":7,"end":"shrine","flags":13,"lost":true,"old":["54s@3302,1581"],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":8,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":9,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":10,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":11,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:easy","seed":12,"end":"shrine","flags":12,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":1,"end":"shrine","flags":13,"lost":true,"old":["63s@2403,1526"],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":2,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":3,"end":"shrine","flags":13,"lost":true,"old":["52s@3309,1600"],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":4,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":5,"end":"shrine","flags":13,"lost":true,"old":["35s@5104,1564"],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":6,"end":"shrine","flags":13,"lost":true,"old":["45s@4209,1498"],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":7,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":8,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":9,"end":"shrine","flags":13,"lost":true,"old":["34s@5110,1509"],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":10,"end":"shrine","flags":13,"lost":true,"old":["54s@3308,1564"],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":11,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"3-7","who":"kid:normal","seed":12,"end":"shrine","flags":13,"lost":true,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":1,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":2,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":3,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":4,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":5,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":6,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":7,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":8,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":9,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":10,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":11,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"adult:normal","seed":12,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":1,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":2,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":3,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":4,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":5,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":6,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":7,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":8,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":9,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":10,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":11,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:easy","seed":12,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":1,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":2,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":3,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":4,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":5,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":6,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":7,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":8,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":9,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":10,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":11,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"4-9","who":"kid:normal","seed":12,"end":"shrine","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":1,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":2,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":3,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":4,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":5,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":6,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":7,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":8,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":9,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":10,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":11,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"adult:normal","seed":12,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":1,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":2,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":3,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":4,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":5,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":6,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":7,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":8,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":9,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":10,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":11,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:easy","seed":12,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":1,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":2,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":3,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":4,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":5,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":6,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":7,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":8,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":9,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":10,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":11,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-1","who":"kid:normal","seed":12,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":1,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":2,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":3,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":4,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":5,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":6,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":7,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":8,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":9,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":10,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":11,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"adult:normal","seed":12,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":1,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":2,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":3,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":4,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":5,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":6,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":7,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":8,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":9,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":10,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":11,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:easy","seed":12,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":1,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":2,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":3,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":4,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":5,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":6,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":7,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":8,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":9,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":10,"end":"shrine","flags":16,"lost":false,"old":["57s@8829,628"],"neu":["57s@8829,628"],"n2":["57s@8829,628"],"more":false}
+{"id":"5-2","who":"kid:normal","seed":11,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-2","who":"kid:normal","seed":12,"end":"shrine","flags":16,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":1,"end":"sealed door","flags":22,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":2,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":3,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":4,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":5,"end":"sealed door","flags":22,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":6,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":7,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":8,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":9,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":10,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":11,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"adult:normal","seed":12,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":1,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":2,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":3,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":4,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":5,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":6,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":7,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":8,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":9,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":10,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":11,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:easy","seed":12,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:normal","seed":1,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:normal","seed":2,"end":"sealed door","flags":22,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:normal","seed":3,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:normal","seed":4,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:normal","seed":5,"end":"sealed door","flags":23,"lost":false,"old":["119s@23205,702"],"neu":["119s@23205,702"],"n2":["119s@23205,702"],"more":false}
+{"id":"5-3","who":"kid:normal","seed":6,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:normal","seed":7,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:normal","seed":8,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:normal","seed":9,"end":"sealed door","flags":23,"lost":false,"old":["127s@24479,677"],"neu":["127s@24479,677"],"n2":["127s@24479,677"],"more":false}
+{"id":"5-3","who":"kid:normal","seed":10,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-3","who":"kid:normal","seed":11,"end":"sealed door","flags":23,"lost":false,"old":["128s@24225,704"],"neu":["128s@24225,704"],"n2":["128s@24225,704"],"more":false}
+{"id":"5-3","who":"kid:normal","seed":12,"end":"sealed door","flags":23,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":1,"end":"shrine","flags":19,"lost":false,"old":["134s@12632,500"],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":2,"end":"shrine","flags":20,"lost":false,"old":["139s@12643,489"],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":3,"end":"shrine","flags":19,"lost":false,"old":["125s@12639,490"],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":4,"end":"shrine","flags":20,"lost":false,"old":["131s@12638,492"],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":5,"end":"shrine","flags":20,"lost":false,"old":["125s@12639,490"],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":6,"end":"shrine","flags":20,"lost":false,"old":["131s@12640,484"],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":7,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":8,"end":"shrine","flags":20,"lost":false,"old":["128s@12644,486"],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":9,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":10,"end":"shrine","flags":20,"lost":false,"old":["125s@12637,494"],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":11,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"adult:normal","seed":12,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":1,"end":"shrine","flags":20,"lost":false,"old":["115s@10289,494","175s@12628,513"],"neu":["115s@10289,494"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":2,"end":"shrine","flags":20,"lost":false,"old":["122s@10277,515"],"neu":["122s@10277,515"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":3,"end":"shrine","flags":20,"lost":false,"old":["105s@10236,600","160s@12058,556"],"neu":["105s@10236,600"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":4,"end":"shrine","flags":19,"lost":false,"old":["168s@12637,486"],"neu":[],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":5,"end":"shrine","flags":19,"lost":false,"old":["43s@5684,686","115s@10256,562"],"neu":["43s@5684,686","115s@10256,562"],"n2":["43s@5684,686"],"more":false}
+{"id":"5-4","who":"kid:easy","seed":6,"end":"shrine","flags":20,"lost":false,"old":["109s@10294,476"],"neu":["109s@10294,476"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":7,"end":"shrine","flags":20,"lost":false,"old":["112s@10294,475"],"neu":["112s@10294,475"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":8,"end":"shrine","flags":20,"lost":false,"old":["108s@10236,600","168s@12632,501"],"neu":["108s@10236,600"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":9,"end":"shrine","flags":20,"lost":false,"old":["115s@10237,595","168s@12057,590"],"neu":["115s@10237,595"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":10,"end":"shrine","flags":20,"lost":false,"old":["112s@10302,469","166s@12036,590"],"neu":["112s@10302,469"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":11,"end":"shrine","flags":20,"lost":false,"old":["112s@10256,562"],"neu":["112s@10256,562"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:easy","seed":12,"end":"shrine","flags":20,"lost":false,"old":["102s@10236,600"],"neu":["102s@10236,600"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":1,"end":"shrine","flags":19,"lost":false,"old":["128s@10243,597","177s@12059,590"],"neu":["128s@10243,597"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":2,"end":"shrine","flags":20,"lost":false,"old":["114s@10239,596"],"neu":["114s@10239,596"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":3,"end":"shrine","flags":20,"lost":false,"old":["111s@10243,599"],"neu":["111s@10243,599"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":4,"end":"shrine","flags":19,"lost":false,"old":["119s@10238,601"],"neu":["119s@10238,601"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":5,"end":"shrine","flags":19,"lost":false,"old":["119s@10238,601"],"neu":["119s@10238,601"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":6,"end":"shrine","flags":20,"lost":false,"old":["128s@10242,602","188s@12634,506"],"neu":["128s@10242,602"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":7,"end":"shrine","flags":19,"lost":false,"old":["105s@10243,597"],"neu":["105s@10243,597"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":8,"end":"shrine","flags":20,"lost":false,"old":["99s@10242,602","148s@11921,648"],"neu":["99s@10242,602"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":9,"end":"shrine","flags":19,"lost":false,"old":["117s@10242,602"],"neu":["117s@10242,602"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":10,"end":"shrine","flags":20,"lost":false,"old":["122s@10242,602"],"neu":["122s@10242,602"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":11,"end":"shrine","flags":19,"lost":false,"old":["128s@10243,597"],"neu":["128s@10243,597"],"n2":[],"more":false}
+{"id":"5-4","who":"kid:normal","seed":12,"end":"shrine","flags":19,"lost":false,"old":["119s@10239,596","167s@12061,590"],"neu":["119s@10239,596"],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":1,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":2,"end":"shrine","flags":10,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":3,"end":"shrine","flags":12,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":4,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":5,"end":"shrine","flags":12,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":6,"end":"shrine","flags":12,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":7,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":8,"end":"shrine","flags":12,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":9,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":10,"end":"shrine","flags":10,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":11,"end":"shrine","flags":13,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"adult:normal","seed":12,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":1,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":2,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":3,"end":"shrine","flags":21,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":4,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":5,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":6,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":7,"end":"shrine","flags":20,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":8,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":9,"end":"shrine","flags":19,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":10,"end":"shrine","flags":17,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":11,"end":"shrine","flags":21,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:easy","seed":12,"end":"shrine","flags":18,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":1,"end":"shrine","flags":10,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":2,"end":"shrine","flags":10,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":3,"end":"shrine","flags":12,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":4,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":5,"end":"shrine","flags":12,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":6,"end":"shrine","flags":12,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":7,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":8,"end":"shrine","flags":12,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":9,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":10,"end":"shrine","flags":10,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":11,"end":"shrine","flags":13,"lost":false,"old":[],"neu":[],"n2":[],"more":false}
+{"id":"5-7","who":"kid:normal","seed":12,"end":"shrine","flags":11,"lost":false,"old":[],"neu":[],"n2":[],"more":false}

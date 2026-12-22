@@ -6,12 +6,13 @@
  * when it says a line and shows the new ones; a cut line is not said at all.
  */
 import { DOT_LINES, type DotLineKind, type DotLineRow } from './dotLinesData.ts';
-import { W5_DOT_LINES, W5_SCENE_IDS, W5_SPEAKERS, W5_THING_TIPS } from './w5Lines.ts';
+import { W5_DOT_LINES, W5_SPEAKERS, W5_THING_TIPS } from './w5Lines.ts';
 import type { GuideKind, GuideLine, GuideWho, MoveId, TopicId } from './dotGuide.ts';
 import { GUIDE, classifyLine, topicOf } from './dotGuide.ts';
 import { firstOf, PUZZLE_LATER, PUZZLE_STEPS, roomLineOf } from './dotTips.ts';
 import { ctestEnabled } from './playRecorder.ts';
 import { goalLateCount } from './stagePlan.ts';
+import type { SayWho } from './speaker.ts';
 
 /** first-time control tips that may not wait (GuideLine.soon) */
 const SOON_TIPS: ReadonlySet<string> = new Set(['w5.silk']);
@@ -178,8 +179,6 @@ export function gestureMove(gesture: string | null, topic: TopicId | undefined):
 
 /** how long a puzzle's first line may wait its turn (ms) */
 export const PUZZLE_NAME_WAIT_MS = 45000;
-/** how long a line of a scene played in a stage (5-5's pouch scene) may wait its turn (ms) */
-export const SCENE_WAIT_MS = 150000;
 /** a stage's own story moment from the engine (a race's end, GuideOpts `who`): news for seconds, not a minute; a line up may hold it this long */
 export const RACE_END_WAIT_MS = 9000;
 /** how long Dot's help when he is lost may wait its turn (ms): he is lost until he finds new ground, so it keeps a while (lostWatch.ts) */
@@ -196,7 +195,7 @@ export const isThingTip = (id: string): boolean => W5_THING_TIPS.has(id);
  */
 /** how long a stage's own teach line (StageHint.teach) may wait for a clear moment: it is the lesson for its beat, never old news */
 export const TEACH_WAIT_MS = 60000;
-export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: 'Dot' | 'Pokey'; warn?: boolean; laid?: boolean; pastX?: number; lost?: { key: string; at?: { x: number; y: number } }; thing?: string; gustLane?: number } = {}): GuideLine | null {
+export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: SayWho; warn?: boolean; laid?: boolean; pastX?: number; lost?: { key: string; at?: { x: number; y: number } }; thing?: string; gustLane?: number } = {}): GuideLine | null {
   // (a stage's own story moment, its speaker named by its data (engine.ts GuideOpts `who`: a race's end): a story line in those words,
   // on the story switch on every help setting, as the wayside's beats are (dotGuideHelp.ts helpAllows). Dot's words are never put in
   // Pokey's mouth: with her away, her line is not said)
@@ -257,9 +256,8 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
     kind = 'info';
     move = undefined;
   }
-  // (a scene's line says who speaks it: 5-5's pouch scene is Pokey, Dot and the narrator in turn, w5Lines.ts)
+  // (a line that is not hers says who speaks it: w5Lines.ts W5_SPEAKERS)
   const who: GuideWho = (sw && W5_SPEAKERS.get(sw.line.id)) ?? (o.dot === false ? 'Pokey' : 'Dot');
-  const scene = !!sw && W5_SCENE_IDS.has(sw.line.id);
   const key = `engine:${late ? 'goal.late' : sw?.line.id ?? text}`;
   // (what Tips says, dotTips.ts: the first line about a new thing, and a puzzle's steps)
   const room = roomLineOf(text);
@@ -294,8 +292,6 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
     // (a thing's tip is taught once per thing, whatever moves this phone has seen: "Just reminders" still says it the first time)
     skill: thing ? sw!.line.id : kind === 'teach' && move ? `move:${move}` : c.skill,
     ...(thing ? { thing: true } : {}),
-    // (a scene's lines are sent one after another, and may wait behind tips and the moments a spider is near: they keep their place)
-    ...(scene ? { scene: true, waitMs: SCENE_WAIT_MS } : {}),
     // (the goal's "Still {n}" line, whoever owns its words: its number as it is when read, dotGuide.ts countedText)
     ...(late ? { counted: true } : {}),
     // (the engine's own time is for its old, longer words: the reading time of the new ones is the floor)

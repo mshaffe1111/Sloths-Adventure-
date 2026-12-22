@@ -9,9 +9,7 @@ import fs from 'node:fs';
 import { RealPlay, levelConfig } from './realPlay.ts';
 import { G, buildProtoStage, HAND_STAGES } from './protoStage.ts';
 import { COCOON, W5_TEACH, type W5Extras } from './w5Kit.ts';
-import { W5_CLEAR_OF_COCOON } from './w5Stages.ts';
 import { PAINTED } from './w5Look.ts';
-import { W5_POUCH } from './w5Lines.ts';
 import { cardScale } from './w5Play.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { GuideQueue, readMs, type MoveId } from './dotGuide.ts';
@@ -28,55 +26,6 @@ const touch = (sim: RealPlay) => {
 
 // ───────────────────────────── 2. cocoons ─────────────────────────────
 
-test('5-5: every cocoon opens to three taps from the ground (or the branch) it hangs over, standing anywhere a fist reaches it', () => {
-  const bad: string[] = [];
-  for (const seed of [1, 38]) {
-    const base = new RealPlay('5-5', seed);
-    const cocoons = w5Of(base).cocoons!;
-    cocoons.forEach((c, i) => {
-      // (the floor under it: the ground, a high road, or the web's branch)
-      const floor = base.platforms.filter((q) => q.x <= c.x && q.x + q.width >= c.x && q.y >= c.y && q.y - c.y < 60).sort((a, b) => a.y - b.y)[0];
-      if (!floor) {
-        bad.push(`seed ${seed}: cocoon ${i} at (${c.x}, ${c.y}) hangs over nothing`);
-        return;
-      }
-      // standing short of it facing it, from 100 px off to right under it (a tied one holds him where his punch lands)
-      for (const dx of [-100, -70, -45, -20, 0]) {
-        const sim = new RealPlay('5-5', seed);
-        const before = sim.p.crittersRescued;
-        sim.stand(c.x + dx, floor.y);
-        sim.p.facing = 1;
-        for (let k = 0; k < 3; k++) {
-          sim.frame({ punch: true });
-          for (let j = 0; j < 14; j++) sim.frame();
-        }
-        if (sim.p.crittersRescued !== before + 1) bad.push(`seed ${seed}: cocoon ${i} at (${c.x}, ${c.y}), standing ${dx} px off: not freed`);
-      }
-    });
-  }
-  assert.deepEqual(bad, []);
-  // (so no jump-punch is ever needed. Dot's first line names what is inside, not the move: the lead's line bar, 2026-10-29)
-  assert.equal(engineGuideLine(W5_TEACH.cocoon, '5-5')!.move, undefined);
-});
-
-test('5-5: the wrapped chairs read as furniture (wood and cloth showing) and stand well away from the cocoons; none lies there shut', () => {
-  // (only the takes with the wooden frame and the tan cloth showing: the all-white ones were punched as cocoons, QA v198)
-  assert.deepEqual([...PAINTED.wrappedChair!], ['wrappedArmchair2', 'wrappedChair2']);
-  for (const seed of [1, 38, 75, 112]) {
-    const st = buildProtoStage(levelConfig('5-5'), seed, HAND_STAGES['5-5']) as unknown as { proto: { w5: W5Extras } };
-    const w5 = st.proto.w5;
-    const cocoons = w5.cocoons!;
-    for (const ch of (w5.chairs ?? []).filter((q) => q.wrapped)) {
-      const near = cocoons.find((c) => Math.abs(c.x - ch.x) < W5_CLEAR_OF_COCOON);
-      assert.ok(!near, `seed ${seed}: a wrapped chair at ${ch.x}, a cocoon at ${near?.x}`);
-    }
-    for (const d of w5.decor ?? []) {
-      assert.notEqual(d.n, 'cocoon', `seed ${seed}: a shut cocoon lying in the grass at ${d.x} (it cannot be punched)`);
-      if (['wrappedChair', 'wrappedStool', 'silkLump'].includes(d.n)) assert.ok(!cocoons.some((c) => Math.abs(c.x - d.x) < W5_CLEAR_OF_COCOON), `seed ${seed}: ${d.n} at ${d.x}`);
-    }
-  }
-});
-
 // ───────────────────────────── 3. spiders ─────────────────────────────
 
 test('World 5\'s jumping spiders: a clean stomp beats one, and a jump over one, crouched or rushing, costs nothing', () => {
@@ -85,7 +34,7 @@ test('World 5\'s jumping spiders: a clean stomp beats one, and a jump over one, 
   assert.equal(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, sp), null, 'a spider elsewhere');
   assert.deepEqual(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, { ...sp, stompable: true }), { kind: 'stomp', damage: 1 });
   let runs = 0, hits = 0, beaten = 0;
-  for (const id of ['5-5', '5-3'] as const) {
+  for (const id of ['5-5'] as const) {
     const base = new RealPlay(id, 1);
     const spiders = (base.e.enemies as Enemy[]).filter((e) => e.type === 'spider');
     assert.ok(spiders.length > 0, `${id}: no spider to test`);
@@ -173,44 +122,9 @@ test('a crouching spider\'s "!" is drawn over the light and the pop-up words, as
 
 // ───────────────────────────── 5. the pouch scene ─────────────────────────────
 
-test('the pouch scene\'s lines are said once: a line that gives way or is cut after it has been mostly read is not said again', () => {
-  const line = engineGuideLine(W5_POUCH.find((l) => l.id === 'd2')!.text, '5-5', { dot: true })!;
-  assert.equal(line.scene, true);
-  const tip = engineGuideLine(W5_TEACH.chair, '5-5', { dot: true })!;
-  const env = { danger: false, moveCount: (_m: MoveId) => 0 };
-  const q = new GuideQueue();
-  q.push(line, 0);
-  q.tick(700, env);
-  assert.equal(q.cur?.line.key, line.key);
-  // a tip about a thing comes: the scene's line keeps the screen until it is mostly read, then gives way, and is not said again
-  q.push(tip, 900);
-  q.tick(1200, env);
-  assert.equal(q.cur?.line.key, line.key, 'not cut short for a tip');
-  let shows = 1;
-  let was = q.cur?.line.key;
-  for (let t = 1300; t < 30000; t += 100) {
-    q.tick(t, env);
-    const k = q.cur?.line.key;
-    if (k !== was && k === line.key) shows++;
-    was = k;
-  }
-  assert.equal(shows, 1, 'said once');
-  // and a warning that cuts in after it has been mostly read: not said again either
-  const q2 = new GuideQueue();
-  q2.push(line, 0);
-  q2.tick(700, env);
-  const warn = engineGuideLine(W5_TEACH.sat, '5-5', { dot: true })!;
-  q2.push(warn, 700 + readMs(line.text) * 0.8);
-  assert.equal(q2.cur?.line.key, warn.key);
-  let again = false;
-  for (let t = 800 + readMs(line.text); t < 30000; t += 100) if (q2.tick(t, env)?.line.key === line.key) again = true;
-  assert.ok(!again);
-});
-
-test('5-5: no picture sequence of the pouch follows 5-5 (it plays in the stage); the other worlds keep theirs, World 4 after 4-D', () => {
+test('the pouch\'s picture sequence follows 5-5 as every world\'s halfway scene follows its fifth stage (it went out of the level with the old 5-5: the lead, 12-22); World 4\'s comes after 4-D', () => {
   const o = { dotStageId: '4-D', newStages: true };
-  assert.equal(midSceneAfter({ id: '5-5', worldIndex: 5, miniIndex: 5 }, o), false);
-  for (const w of [1, 2, 3, 6, 7, 8, 9, 10]) assert.equal(midSceneAfter({ id: `${w}-5`, worldIndex: w, miniIndex: 5 }, o), true, `world ${w}`);
+  for (const w of [1, 2, 3, 5, 6, 7, 8, 9, 10]) assert.equal(midSceneAfter({ id: `${w}-5`, worldIndex: w, miniIndex: 5 }, o), true, `world ${w}`);
   assert.equal(midSceneAfter({ id: '4-5', worldIndex: 4, miniIndex: 5 }, o), false);
   assert.equal(midSceneAfter({ id: '4-D', worldIndex: 4, miniIndex: 11 }, o), true);
   assert.equal(midSceneAfter({ id: '4-5', worldIndex: 4, miniIndex: 5 }, { ...o, newStages: false }), true);
@@ -220,32 +134,16 @@ test('5-5: no picture sequence of the pouch follows 5-5 (it plays in the stage);
   assert.equal((app.match(/setScreen\('world_mid'\)/g) ?? []).length, 1);
 });
 
-test('5-5: while the pouch scene plays, Dot\'s bubble keeps off Pokey and off every cocoon still shut', () => {
-  const sim = new RealPlay('5-5', 1);
-  const w5 = w5Of(sim);
-  const rest = w5.rest!;
-  sim.stand(rest.x0 + 200, rest.y);
-  for (let i = 0; i < 30; i++) sim.frame();
-  assert.ok(sim.e.w5.restPlaying(sim.t));
-  const out: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
-  sim.e.w5.keepOuts({ x0: rest.x0 - 400, x1: rest.calm! }, out);
-  const p = sim.p;
-  assert.ok(out.some((b) => b.x0 <= p.x - 20 && b.x1 >= p.x + 20 && b.y0 <= p.y - 60 && b.y1 >= p.y), 'Pokey kept clear');
-  for (const c of w5.cocoons!.filter((q) => q.x > rest.x0 - 400 && q.x < rest.calm!)) {
-    assert.ok(out.some((b) => b.x0 <= c.x - 20 && b.x1 >= c.x + 20 && b.y0 <= c.y - COCOON.mid - 30 && b.y1 >= c.y), `the cocoon at ${c.x} kept clear`);
-  }
-});
+// ───────────────────────────── 6. the silk's words ─────────────────────────────
 
-// ───────────────────────────── 6. 5-4's words ─────────────────────────────
-
-test('5-4: the silk is taught in silk words, and the let-go follows the grab at once, while he swings', () => {
-  const l = engineGuideLine(W5_TEACH.silk, '5-4', { dot: true })!;
+test('the silk he swings on (5-5\'s, since 5-4 is a direct level) is taught in silk words, and the let-go follows the grab at once, while he swings', () => {
+  const l = engineGuideLine(W5_TEACH.silk, '5-5', { dot: true })!;
   assert.ok(/silk/i.test(l.text) && !/vine/i.test(l.text), l.text);
   assert.ok(l.next && l.next.text.split(/\s+/).length <= 8, l.next?.text);
   // (urgent: no breath before it; QA v198 let go in the first sweet spot and the line came after)
   assert.equal(l.next!.kind, 'must');
   // the vine lesson ("Flick up into the vine to grab it") never comes at a silk line
-  const sim = new RealPlay('5-4', 1);
+  const sim = new RealPlay('5-5', 1);
   const first = sim.vines.filter((v) => v.silk).sort((a, b) => a.x - b.x)[0];
   const lessons: string[] = [];
   sim.e.callbacks.onLesson = (id: string) => lessons.push(id);

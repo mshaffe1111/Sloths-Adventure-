@@ -8,8 +8,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, DT } from './realPlay.ts';
 
-test('5-3: back at a flag after a lost life, standing untouched costs no heart (as at the stage start)', () => {
-  const rp = new RealPlay('5-3', 1);
+test('5-5: back at a flag after a lost life, standing untouched costs no heart (as at the stage start)', () => {
+  const rp = new RealPlay('5-5', 1);
   const e = rp.e;
   delete e.loseLife;
   rp.safe = false;

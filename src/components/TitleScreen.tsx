@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { TitleScene, type TitleSceneHandle } from './title/TitleScene.tsx';
+import { TITLE_WORLDS, TitleScene, type TitleSceneHandle } from './title/TitleScene.tsx';
 import { CarvedLogo, carvedLogoReady } from './title/CarvedLogo.tsx';
 import { homeScreenTipDue, markHomeScreenTip } from '../game/fullscreen.ts';
 import { SaveLoadDialog } from './SaveLoadDialog.tsx';
@@ -36,8 +36,6 @@ const decodeArt = (url: string): Promise<void> => {
   return im.decode().catch(() => undefined);
 };
 
-/** every biome takes a turn behind the logo */
-const SHOWCASE = [1, 2, 4, 6, 3, 8, 5, 7, 9, 10];
 
 export interface ResumeInfo {
   /** "World 2 · Sunlit Riverbank" */
@@ -212,7 +210,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
   return (
     <div className={`gx2 select-none gx2-${phase}${cold ? '' : ' gx2-back'}${named ? ' gx2-named' : ''}${covered ? ' gx2-covered' : ''}`}>
-      <TitleScene ref={scene} worlds={SHOWCASE} hold={13} stageSelector=".gx2-stage" floorSelector=".ttl-ver-side .ttl-ver" dim={covered} />
+      <TitleScene ref={scene} worlds={TITLE_WORLDS} hold={13} stageSelector=".gx2-stage" floorSelector=".ttl-ver-side .ttl-ver" dim={covered} />
 
       <div className="gx2-ui">
         {/* the corner: sound and Settings, small and out of the way (layout B, Matt 2026-10-30) */}

@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { softChair, W5_LIVE, w5Live, w5Where } from './w5FindHarness.ts';
+import { softChair, W5_LIVE, w5Live, w5OpenCakes, w5Orchids, w5Where } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { BUTLER, ORCHID, onScreen, SPIDER5, W5_TEACH, type GateState, type W5Extras } from './w5Kit.ts';
 
@@ -29,17 +29,15 @@ test('a soft chair tugs him toward it while he stands beside it', () => {
 });
 
 test('walking into a cake makes him sleepy and slow for a few seconds', () => {
-  const at = w5Where('a cake on the path', (q) => (q.proto.w5.cakes ?? []).some((c) => c.y > G - 60));
-  const sim = new RealPlay(at.id, at.seed);
-  const cake = w5Of(sim).cakes!.find((c) => c.y > G - 60)!;
+  const cake = w5OpenCakes(1)[0], sim = new RealPlay(cake.id, cake.seed);
   const walk = (secs: number) => {
     const x = sim.p.x;
     for (let i = 0; i < Math.round(secs * 30); i++) sim.frame({ right: true });
     return sim.p.x - x;
   };
-  sim.stand(cake.x - 300, G);
+  sim.stand(cake.x - 300, cake.floor);
   const awake = walk(0.6);
-  sim.stand(cake.x - 40, G);
+  sim.stand(cake.x - 40, cake.floor);
   for (let i = 0; i < 10 && sim.e.w5.asleep <= 0; i++) sim.frame({ right: true });
   assert.ok(sim.e.w5.asleep > 0, 'he ate it');
   // (the harness's stand clears the sleep: walk on from where he is)
@@ -146,9 +144,10 @@ test("walking into the Butler's held-out tray is eating its cake (sleepy), and j
   assert.equal(sim2.e.w5.asleep, 0, 'jumped clean over the tray');
 });
 
-test('5-3: an open orchid holds him and gives up the flowers in its cup; it shivers, then shuts and drops him to the grass; a shut cup gives nothing', () => {
-  const sim = new RealPlay('5-3', 1);
-  const o = w5Of(sim).orchids![0];
+test('a closing orchid (5-7 and 5-9 hold them): open, it holds him and gives up the flowers in its cup; it shivers, then shuts and drops him to the ground; a shut cup gives nothing', () => {
+  for (const at0 of w5Orchids(3)) {
+  const sim = new RealPlay(at0.id, at0.seed), G = at0.ground;
+  const o = w5Of(sim).orchids![at0.k];
   // (a whole number of its beats in: the lesson's beat is its own, 8 s, W5_LESSON_ORCHID)
   const at = (s: number) => o.period * 10 + ((((s - o.offset) % o.period) + o.period) % o.period);
   const cup = () => sim.collectibles.filter((c) => o.petalIds!.includes(c.id));
@@ -165,10 +164,11 @@ test('5-3: an open orchid holds him and gives up the flowers in its cup; it shiv
   for (let i = 0; i < 36; i++) sim.frame();
   assert.ok(Math.abs(sim.p.y - G) < 2, `shut, it dropped him to the grass (y ${Math.round(sim.p.y)})`);
   // a shut cup: passing through where it was picks nothing
-  const sim2 = new RealPlay('5-3', 1);
-  const o2 = w5Of(sim2).orchids![0];
+  const sim2 = new RealPlay(at0.id, at0.seed);
+  const o2 = w5Of(sim2).orchids![at0.k];
   sim2.t = o2.period * 10 + ((((o2.open + ORCHID.tell + 0.2 - o2.offset) % o2.period) + o2.period) % o2.period);
   sim2.fly(o2.x - 40, o2.y - 10, 0, 0, 0);
   for (let i = 0; i < 6; i++) sim2.frame({ right: true });
   assert.ok(sim2.collectibles.filter((c) => o2.petalIds!.includes(c.id)).every((c) => !c.collected), 'nothing from a shut cup');
+  }
 });

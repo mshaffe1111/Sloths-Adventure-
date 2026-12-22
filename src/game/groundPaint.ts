@@ -642,6 +642,16 @@ export function lipSrc(l: { x: number; y: number; w: number; h: number }): [numb
   return [l.x, l.y + LIP_INSET, l.w, l.h - 2 * LIP_INSET];
 }
 
+/** how far under the walking line an end piece's turf goes, the part of it that runs far in; under it the rock keeps close to its face */
+export const END_TURF = 47;
+/** how far in from the bank's end at x its end piece runs (world units) */
+export function endPieceIn(w: number, x: number): number {
+  const g = GROUND_FRAMES[w];
+  if (!g) return 0;
+  const e = endFrame(g, x);
+  return (e.cx * e.w * END_H) / e.h;
+}
+
 /** how far the wobble's centre keeps out from the bank's other side (its swing is at most 19), and the depth it eases out over */
 export const FACE_CLEAR = 28, FACE_EASE = 120;
 
@@ -649,7 +659,7 @@ export const FACE_CLEAR = 28, FACE_EASE = 120;
  * The bank end's shape for a right end at x (the walkable end) with the walking line at y: where the face runs at each height, down to
  * `bottom` (below the painted piece the edge carries on down with a wobble). For a left end, mirrored about x.
  */
-export function endFace(w: number, x: number, y: number, bottom: number, right: boolean, inner?: number): Array<[number, number]> {
+export function endFace(w: number, x: number, y: number, bottom: number, right: boolean, inner?: number, hold?: number): Array<[number, number]> {
   const g = GROUND_FRAMES[w];
   if (!g) return [[x, y], [x, bottom]];
   const e = endFrame(g, x);
@@ -660,9 +670,15 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
   const px = (u: number) => x + dir * (u - e.cx) * ew;
   const top = y - e.surf * END_H;
   const pts: Array<[number, number]> = [];
-  for (let i = 0; i < e.face.length; i++) pts.push([px(e.face[i]), top + (END_H * i) / (e.face.length - 1)]);
+  const seed = Math.round(x), rough = hold === undefined ? 1 : 0.4 * Math.min(1, hold / 28);
+  if (hold === undefined) for (let i = 0; i < e.face.length; i++) pts.push([px(e.face[i]), top + (END_H * i) / (e.face.length - 1)]);
+  // (held: a hair behind the rock's own held edge; past where the rock has gone out into the soil a little uneven, never ruled straight)
+  else for (let yy = top; yy <= top + END_H; yy += HELD_STEP) {
+    const low = Math.max(0, Math.min(1, (yy - y - 240) / 30));
+    const back = paintedBack(w, e, yy - y);
+    pts.push([x - dir * ((yy - y < HELD_TOP - 2 * HELD_STEP ? back : heldBack(back, hold)) + 1.2 + low * rough * (3 + 6 * Math.sin(yy / 13 + x))), yy]);
+  }
   const [lx, ly] = pts[pts.length - 1];
-  const seed = Math.round(x);
   // (`inner`: the bank's other side. On a bank narrower than the piece's foot comes in (a 60-wide wall), the wobble swung back in past
   // that side, the soil's outline crossed itself, and past the floor's end nothing was painted from about 240 under the wall's foot down:
   // the lead's corner still, ENG-GROUND-e. Its centre keeps FACE_CLEAR out from that side, eased in over FACE_EASE, the wobble kept)
@@ -671,9 +687,53 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
     const t = yy - ly;
     const wob = 10 * Math.sin(t / 41 + lookHash(seed, 3) * 6) + 6 * Math.sin(t / 17 + lookHash(seed, 5) * 6) + (lookHash(seed + yy, 9) - 0.5) * 6;
     const u = Math.min(1, t / FACE_EASE), at = lx + (base - lx) * u * u * (3 - 2 * u);
-    pts.push([at + dir * wob, yy]);
+    // (held: the edge keeps where the held face ends, its wobble smaller)
+    pts.push([hold === undefined ? at + dir * wob : lx + dir * wob * rough, yy]);
   }
   return pts;
+}
+/**
+ * How far back from its end a held face stands (a narrow bank's, protoArt.ts pillarHold) where the painted one stands `back`: the same near
+ * the top, never as much as `hold` however far the painted one goes, and never out again where that goes on in.
+ */
+export function heldBack(back: number, hold: number): number {
+  return back <= 0 ? back : hold * (1 - Math.exp(-back / hold));
+}
+/**
+ * Where a world's end piece really has its rock's edge, back from its end, every HELD_STEP from HELD_TOP under the walking line (its roots
+ * left out; measured from its paint). GROUND_FRAMES' `face` runs up to 10 inside it, tucked behind solid rock: laid by that, a held piece's
+ * rock stood past its soil where it goes out into it, a pale flare in the air. A world without a row here is laid by its `face`.
+ */
+const HELD_TOP = 46.35, HELD_STEP = 6.25;
+const HELD_EDGE: Readonly<Record<number, readonly number[]>> = {
+  5: [3.1, 8.9, 14.1, 18.8, 20.8, 20.8, 24, 27.6, 28.7, 28.7, 27.1, 25, 25, 23.4, 21.9, 21.9, 24.5, 28.7, 30.7, 37, 38, 39.1, 41.7, 42.2, 40.6, 38, 36.5, 37.5, 40.1, 38.5, 38.5, 39.9],
+};
+/** how far back from its end the painted face of piece `e` stands, `d` under the walking line */
+function paintedBack(w: number, e: GroundSheet['end'], d: number): number {
+  const fine = HELD_EDGE[w], line = (t: readonly number[], f: number) => { const i = Math.max(0, Math.min(t.length - 1, Math.floor(f))), n = Math.min(t.length - 1, i + 1); return t[i] + (t[n] - t[i]) * Math.max(0, Math.min(1, f - i)); };
+  if (fine && d >= HELD_TOP) return line(fine, (d - HELD_TOP) / HELD_STEP);
+  return (e.cx - line(e.face, ((d + e.surf * END_H) / END_H) * (e.face.length - 1))) * ((e.w * END_H) / e.h);
+}
+/** the room a held piece needs outside its frame, in sheet pixels: its rows are slid out toward its end, the roots on its face with them */
+const HELD_ROOM = 110;
+const heldPics = new Map<string, HTMLCanvasElement>();
+/** an end piece with each row slid out by what holding its face takes (heldBack), so the rock keeps its shape and its ink; kept, a few */
+function heldEnd(pic: CanvasImageSource, own: boolean, w: number, e: GroundSheet['end'], key: string, hold: number): HTMLCanvasElement | null {
+  const got = heldPics.get(key);
+  if (got && !canvasLost(got, 'held bank end')) return got;
+  const cv = document.createElement('canvas'), k = END_H / e.h;
+  cv.width = e.w + HELD_ROOM;
+  cv.height = e.h;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  for (let r = 0; r < e.h; r++) {
+    // (its turf is not slid: from HELD_TOP down the face stands no nearer its end than the turf's foot, so nothing parts there)
+    const d = (r + 0.5) * k - e.surf * END_H, back = d < HELD_TOP ? 0 : paintedBack(w, e, d);
+    g.drawImage(pic, own ? 0 : e.x, (own ? 0 : e.y) + r, e.w, 1, (back - heldBack(back, hold)) / k, r, e.w, 1);
+  }
+  if (heldPics.size >= 8) heldPics.delete(heldPics.keys().next().value!);
+  heldPics.set(key, cv);
+  return cv;
 }
 
 /**
@@ -919,16 +979,24 @@ function shadeEnd(
  * `fade` px (0: cut clean, a short step); `depth`: the bank's view (the top and bottom shadeSoil darkens its soil by), and the rock is
  * darkened with depth alike (shadeEnd)
  */
-export function drawEnd(ctx: C, w: number, x: number, y: number, right: boolean, cutAt?: number, fade?: number, depth?: [number, number]): boolean {
+export function drawEnd(ctx: C, w: number, x: number, y: number, right: boolean, cutAt?: number, fade?: number, depth?: [number, number], hold?: number): boolean {
   const s = sheet(w);
   if (!s) return false;
-  const e = endFrame(s.g, x);
+  let e = endFrame(s.g, x);
   const k = END_H / e.h;
-  const ew = e.w * k;
+  let ew = e.w * k;
   const top = y - e.surf * END_H;
   const faded = cutAt !== undefined ? endFaded(s.img, e, w, cutAt - top, fade) : null;
   if (cutAt !== undefined && !faded) return true;
-  const own = faded ?? endSolid(s.img, e, w);
+  let own = faded ?? endSolid(s.img, e, w);
+  if (hold !== undefined) {
+    const held = heldEnd(own ?? s.img, !!own, w, e, `${w}|${e.x},${e.y}|${hold}|${cutAt === undefined ? '' : Math.round(cutAt - top)}|${fade ?? ''}`, hold);
+    if (held) {
+      own = held;
+      e = { ...e, w: e.w + HELD_ROOM, cx: (e.cx * e.w) / (e.w + HELD_ROOM) };
+      ew = e.w * k;
+    }
+  }
   const pic = own && depth ? shadeEnd(own, e.w, e.h, top, s.g.deep, depth, { w, x, y, right, left: -e.cx * ew, ew }) : own;
   ctx.save();
   ctx.translate(x, 0);

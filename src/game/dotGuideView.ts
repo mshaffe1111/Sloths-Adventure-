@@ -52,7 +52,8 @@ export interface GuideBush extends GuideThing {
 }
 /** one of World 5's pieces Dot can point at (w5Play.ts guideThings): a cocoon's middle, a closing orchid's cup, or the Seamstress */
 export interface GuideW5 extends GuideThing {
-  kind: 'cocoon' | 'orchid' | 'seamstress';
+  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts) */
+  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler';
   /** a cocoon already punched open: nothing to point at */
   done?: boolean;
 }
@@ -100,16 +101,22 @@ export interface GuideView {
   /** still blinking from a hit (not the sun power-up) */
   hurt: boolean;
   hp: number;
+  /** what took his last heart, where a line names it (wayside.ts HurtThing) */
+  hurtBy?: import('./wayside.ts').HurtThing | null;
+  /** what the stage lays that a line after a fall may name */
+  things?: readonly import('./wayside.ts').LaidThing[];
   /** the most hearts he can hold (the heart's lesson only while hp is below it) */
   maxHp: number;
   lives: number;
+  /** the flags he has reached in this run (StruggleWatch: a new one is progress, whichever way the level went to get there) */
+  flags: number;
   /** what the last life was lost to (engine.ts loseLife): water, a pit or a hit; '' before any */
   lostTo: '' | 'water' | 'pit' | 'hurt';
   /** something is close enough to kick (the engine works it out for the touch rules) */
   kickNear: boolean;
   /** ENG-DOTQ: the stage's own lines (proto.hints: each one's place, words, the thing it names, shown yet): a kit line about a thing that one of
    *  them names just ahead of him waits behind it (DotGuide.tsx TickEnv.laidAhead, dotTips.ts laidAhead) */
-  hints: ReadonlyArray<{ x?: number; text: string; thing?: string; teach?: true; story?: string; shown?: boolean; beforeX?: number }>;
+  hints: ReadonlyArray<{ x?: number; text: string; thing?: string; teach?: true; story?: string; shown?: boolean; beforeX?: number; after?: number }>;
   boss: boolean;
   chase: boolean;
   /** the camera is showing something (a puzzle room's far gate, a boss's entrance, a stage's reveal): lines that can wait, wait */
@@ -195,6 +202,7 @@ export function emptyGuideView(): GuideView {
     hp: 1,
     maxHp: 1,
     lives: 1,
+    flags: 0,
     lostTo: '',
     kickNear: false,
     hints: [],
@@ -226,9 +234,16 @@ export function emptyGuideView(): GuideView {
   };
 }
 
+/** the stretch of the world on the screen now (world px) */
+export const viewNow = (v: Pick<GuideView, 'camX' | 'camY' | 'cssW' | 'cssH' | 'zoom'>): { x0: number; x1: number; y0: number; y1: number } => ({ x0: v.camX, x1: v.camX + v.cssW / v.zoom, y0: v.camY, y1: v.camY + v.cssH / v.zoom });
 /** world to screen (css px) */
 export const toScreenX = (v: GuideView, x: number) => (x - v.camX) * v.zoom;
 export const toScreenY = (v: GuideView, y: number) => (y - v.camY) * v.zoom;
+/** this place (world px) is not on the screen */
+export const offScreen = (v: GuideView, at: { x: number; y: number }): boolean => {
+  const x = toScreenX(v, at.x), y = toScreenY(v, at.y);
+  return x < 0 || x > v.cssW || y < 0 || y > v.cssH;
+};
 
 /** Is Dot away from the guide's place by him: flying her own stage (GuideView.flight), or out in the stage itself (World 4's nets and knots,
  *  GuideView.dotOut)? A line begun then is said from the band under the top HUD with no Dot by him (DotGuide.tsx planFor); while she is

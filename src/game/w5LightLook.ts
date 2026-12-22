@@ -10,8 +10,9 @@
  * (PASS.sun) before the next sky comes in; the two moods' washes are one fill, of a gradient mixed in WASH_STEPS steps, each made once
  * and kept (PERFORMANCE-RULES 2.3); a dark mood is dark in its backdrop's own strips (`grade`, baked in, free).
  */
+import { canvasLost } from './canvasLost.ts';
 import type { LightBackdrop } from './scenery.ts';
-import { LIGHT_KIND, LIGHT_STEM, passPart, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
+import { LIGHT_KIND, lightStem, moodAt, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
 import type { W5Mood } from './w5Backdrop.ts';
 import { fillView } from './w5Look.ts';
 
@@ -27,6 +28,18 @@ interface MoodLook {
   base: W5Mood;
   /** how much of their light the lamps, lanterns and candles give (0 by day, 1 in the dark) */
   lights: number;
+  /** the colour laid on a painted trunk that stands in this light (a carving's), so it is of one wood with the backdrop's trees there: the
+   *  kit's bark is painted in daylight beige (unset: as painted) */
+  bark?: string;
+  /** the night laid on the great tree, whose wood is painted violet already (w5NightWood.ts; unset: as painted), and how much moonlit moss
+   *  its thin boughs carry (0 none .. 1) */
+  wood?: string;
+  rim?: number;
+  /** how bright the moon lies along the great tree's top edges (0 none .. 1) */
+  edgeLight?: number;
+  /** the mist in an open drop, and the dark it sinks into (w5GapMist.ts; r, g, b) */
+  mist: readonly [number, number, number];
+  deep: readonly [number, number, number];
   /** the moon's soft shafts (0 none .. 1) */
   shafts?: number;
   /** petals coming down slow as snow (0 none .. 1) */
@@ -35,20 +48,20 @@ interface MoodLook {
 /** the most the wash may weigh where he stands (the wash's middle stop) */
 export const WASH_ON_HIM = 0.1;
 export const MOOD_LOOK: Record<LightMood, MoodLook> = {
-  gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', lights: 0.25 },
-  dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', lights: 0.6 },
+  gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', mist: [232, 198, 184], deep: [46, 28, 22], lights: 0.25 },
+  dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', bark: 'rgba(96, 48, 138, 0.5)', wood: 'rgba(110, 60, 80, 0.4)', mist: [186, 146, 176], deep: [48, 32, 42], lights: 0.6 },
   // the last orange going, plum below it, the lamps already lit
-  lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', lights: 1 },
+  lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', bark: 'rgba(80, 28, 108, 0.6)', wood: 'rgba(90, 40, 70, 0.45)', mist: [112, 70, 114], deep: [26, 11, 22], lights: 1 },
   // under the leaves: warm, dim, hushed
-  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', lights: 1 },
+  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', bark: 'rgba(47, 33, 84, 0.55)', wood: 'rgba(66, 48, 50, 0.5)', mist: [128, 100, 110], deep: [27, 20, 26], lights: 1 },
   // the blue hour
-  evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', lights: 1 },
-  moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', lights: 1, shafts: 1, snow: 1 },
+  evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', bark: 'rgba(20, 35, 110, 0.55)', wood: 'rgba(0, 14, 58, 0.45)', rim: 0.85, edgeLight: 0.2, mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
+  moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', bark: 'rgba(20, 40, 150, 0.55)', wood: 'rgba(0, 26, 104, 0.45)', rim: 0.8, edgeLight: 0.85, mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
   // dark wood, wine and honey
-  candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', lights: 1 },
+  candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', bark: 'rgba(64, 36, 86, 0.5)', wood: 'rgba(90, 56, 46, 0.5)', mist: [128, 94, 136], deep: [24, 15, 24], lights: 1 },
 };
 
-type Mix = { a: LightMood; b: LightMood; k: number };
+export type Mix = { a: LightMood; b: LightMood; k: number; /** by height (w5LightRow.ts RISE) */ rise?: boolean };
 const mixed = (m: Mix, of: 'lights' | 'shafts' | 'snow'): number => {
   const A = MOOD_LOOK[m.a][of] ?? 0, B = MOOD_LOOK[m.b][of] ?? 0;
   return A + (B - A) * m.k;
@@ -74,6 +87,28 @@ function wash(ctx: CanvasRenderingContext2D, a: LightMood, b: LightMood, k: numb
     m.set(key, g);
   }
   return g;
+}
+
+/** the wash over the view, from its top left corner to (0.4 vw, vh) */
+const layWash = (ctx: CanvasRenderingContext2D, mix: Mix, vw: number, vh: number): void =>
+  fillView(ctx, wash(ctx, mix.a, mix.b, mix.k), vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
+/** the view's edge vignette, left out of this frame for the wash to carry (scenery.ts takeVignetteUnder) */
+interface Under { pic: HTMLCanvasElement; key: string }
+let over: { cv: HTMLCanvasElement; key: string } | null = null;
+/** the wash laid over it in its own small canvas (both are smooth), made again only when either changes: two full-screen draws in one */
+function washOver(under: Under, mix: Mix, vw: number, vh: number): HTMLCanvasElement | null {
+  const { width: w, height: h } = under.pic, key = `${under.key}|${mix.a}>${mix.b}:${Math.round(mix.k * WASH_STEPS)}`;
+  if (over && over.key === key && !canvasLost(over.cv, 'wash')) return over.cv;
+  const cv = over && !canvasLost(over.cv, 'wash') ? over.cv : document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.drawImage(under.pic, 0, 0);
+  g.scale(w / vw, h / vh);
+  layWash(g, mix, vw, vh);
+  over = { cv, key };
+  return cv;
 }
 
 /** a small picture made once and stretched where it is wanted: a lamp's round warm light, the low sun's glow, a sunbeam or a moon shaft
@@ -117,7 +152,7 @@ function pic(name: Pic): HTMLCanvasElement | null {
 
 /** the player asked the phone for less motion: no flame breathes, no shaft drifts */
 let calm: boolean | null = null;
-const lessMotion = (): boolean => (calm ??= typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+export const lessMotion = (): boolean => (calm ??= typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
 
 /** a flame's breath at time t: a slow swell for a lamp, a quicker small one for a candle (1 at rest) */
 export function lightBreath(kind: LightKind, x: number, t: number): number {
@@ -135,43 +170,83 @@ const SHAFTS = [{ at: 0.24, w: 0.24, a: 1 }, { at: 0.56, w: 0.12, a: 0.75 }, { a
 export function drawLightBehind(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number): void {
   const { a, b, k } = mix;
   // (the sun goes in the passage's first part, and comes back in its last)
-  const sun = MOOD_LOOK[a].sun * (1 - passPart('sun', k)) + MOOD_LOOK[b].sun * (1 - passPart('sun', 1 - k)), moon = mixed(mix, 'shafts');
+  const sun = MOOD_LOOK[a].sun * (1 - passPart('sun', k)) + MOOD_LOOK[b].sun * (1 - passPart('sun', 1 - k)), moon = mix.rise ? Math.round(mixed({ a, b, k: risePart('shaft', k) }, 'shafts') * WASH_STEPS) / WASH_STEPS : mixed(mix, 'shafts'); // (in steps: a climb would compose it every frame)
   if (sun <= 0.01 && moon <= 0.01) return;
-  const ground = vh * GROUND_LINE, quality = ctx.imageSmoothingQuality;
+  // (each composed small, then stretched once: the glow and the three beams lie over one another, four soft pictures over the same half screen,
+  //  and cost a gold frame a quarter of its drawing. They move a pixel a second: composed again SKY_HZ times a second)
+  const ground = vh * GROUND_LINE, tick = Math.floor(t * SKY_HZ) / SKY_HZ;
+  if (sun > 0.01) staySky(ctx, 'sun', vw, ground, sun, tick, 'source-over');
+  if (moon > 0.025) staySky(ctx, 'moon', vw, ground, moon, tick, 'lighter');
+}
+
+const SKY_HZ = 6;
+/** view px a pixel of the composed sky stands for */
+const SKY_PX = 2;
+/** how far under the ground line a slanting beam's faded end reaches (a share of the ground line) */
+const SKY_DOWN = 1.06;
+const skies = new Map<'sun' | 'moon', { cv: HTMLCanvasElement; key: string }>();
+function staySky(ctx: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number, ground: number, strong: number, t: number, how: GlobalCompositeOperation): void {
+  if (typeof document === 'undefined') return;
+  const w = Math.ceil(vw / SKY_PX), h = Math.ceil((ground * SKY_DOWN) / SKY_PX), key = `${w}x${h}|${strong.toFixed(3)}|${lessMotion() ? 0 : t}`;
+  let s = skies.get(which);
+  if (!s || canvasLost(s.cv, 'sky light')) skies.set(which, (s = { cv: document.createElement('canvas'), key: '' }));
+  if (s.key !== key) {
+    if (s.cv.width !== w || s.cv.height !== h) {
+      s.cv.width = w;
+      s.cv.height = h;
+    }
+    const g = s.cv.getContext('2d');
+    if (!g) return;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, w, h);
+    g.scale(1 / SKY_PX, 1 / SKY_PX);
+    g.imageSmoothingQuality = 'low';
+    paintSky(g, which, vw, ground, strong, t);
+    s.key = key;
+  }
+  const quality = ctx.imageSmoothingQuality;
   ctx.save();
   ctx.imageSmoothingQuality = 'low';
-  const glow = sun > 0.01 ? pic('sun') : null;
+  ctx.globalCompositeOperation = how;
+  ctx.drawImage(s.cv, 0, 0, w, h, 0, 0, w * SKY_PX, h * SKY_PX);
+  ctx.restore();
+  ctx.imageSmoothingQuality = quality;
+}
+function paintSky(g: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number, ground: number, strong: number, t: number): void {
+  const glow = which === 'sun' ? pic('sun') : null, bar = pic(which === 'sun' ? 'beam' : 'shaft');
   if (glow) {
     // (low in the upper left; only the quarter of it that is in the view, down to the ground line)
     const r = Math.min(ground * 1.05, vw * 1.1);
-    ctx.globalAlpha = sun * 0.8;
-    ctx.drawImage(glow, 56, 56, 72, 72, -r / 8, -r / 8, (r * 9) / 8, (r * 9) / 8);
+    g.globalAlpha = strong * 0.8;
+    g.drawImage(glow, 56, 56, 72, 72, -r / 8, -r / 8, (r * 9) / 8, (r * 9) / 8);
   }
-  for (const [name, strong] of [['beam', sun * 0.72], ['shaft', moon * 0.2]] as const) {
-    const bar = strong > 0.005 ? pic(name) : null;
-    if (!bar) continue;
-    if (name === 'shaft') ctx.globalCompositeOperation = 'lighter';
-    SHAFTS.forEach((q, i) => {
-      const w = ground * q.w, drift = lessMotion() ? 0 : 0.03 * Math.sin(t * 0.06 + i * 2.1);
-      ctx.save();
-      ctx.globalAlpha = strong * q.a * (lessMotion() ? 1 : 0.85 + 0.15 * Math.sin(t * 0.21 + i * 1.7));
-      ctx.translate((q.at + drift) * vw, 0);
-      ctx.rotate(-0.3);
-      ctx.drawImage(bar, -w / 2, -ground * 0.06, w, ground * 1.08);
-      ctx.restore();
-    });
-  }
-  ctx.imageSmoothingQuality = quality;
-  ctx.restore();
+  if (!bar) return;
+  if (which === 'moon') g.globalCompositeOperation = 'lighter';
+  SHAFTS.forEach((q, i) => {
+    const w = ground * q.w, drift = lessMotion() ? 0 : 0.03 * Math.sin(t * 0.06 + i * 2.1);
+    g.save();
+    g.globalAlpha = strong * (which === 'sun' ? 0.72 : 0.2) * q.a * (lessMotion() ? 1 : 0.85 + 0.15 * Math.sin(t * 0.21 + i * 1.7));
+    g.translate((q.at + drift) * vw, 0);
+    g.rotate(-0.3);
+    g.drawImage(bar, -w / 2, -ground * 0.06, w, ground * 1.08);
+    g.restore();
+  });
 }
 
 /**
  * The light of the row over the finished view (screen space), `k` of the way from mood `a` to mood `b`: its wash; then the lamps', lanterns'
  * and candles' own light on what is near them (`cam`: the view's left top in the world)
  */
-export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number, sources: readonly LightSource[] = [], cam = { x: 0, y: 0 }): void {
-  // (the wash runs from the top left corner to (0.4 vw, vh))
-  fillView(ctx, wash(ctx, mix.a, mix.b, mix.k), vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
+export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number, sources: readonly LightSource[] = [], cam = { x: 0, y: 0 }, under: Under | null = null): void {
+  const both = under && washOver(under, mix, vw, vh);
+  if (both) {
+    const q = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
+    ctx.drawImage(both, 0, 0, both.width, both.height, 0, 0, vw, vh);
+    ctx.imageSmoothingQuality = q;
+  } else layWash(ctx, mix, vw, vh);
   const lit = mixed(mix, 'lights');
   if (!sources.length || lit <= 0.01) return;
   ctx.save();
@@ -190,8 +265,11 @@ export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: numb
   ctx.restore();
 }
 
-/** the backdrops to hold for the light shown: `pair` is the stop whose set and the next one's are held, `s` where the light is */
-export function lightBackdrop(row: readonly LightStop[], pair: number, s: number): LightBackdrop {
-  const next = Math.min(pair + 1, row.length - 1), a = row[pair].mood, b = row[next].mood;
-  return { a: LIGHT_STEM[a], b: LIGHT_STEM[b], k: Math.min(1, Math.max(0, s - pair)), gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
+/** the colour of the light a painted trunk at `x` stands in; null in daylight, and on a level with no light row */
+export const barkAt = (row: readonly LightStop[] | undefined, x: number): string | null => (row?.length ? MOOD_LOOK[moodAt(row, x)].bark ?? null : null);
+
+/** the backdrops to hold for the light shown: `pair` is the stop whose set is held, `two` the next one's with it, `s` where the light is */
+export function lightBackdrop(row: readonly LightStop[], pair: number, two: boolean, s: number, by?: LightBy): LightBackdrop {
+  const next = two ? Math.min(pair + 1, row.length - 1) : pair, a = row[pair].mood, b = row[next].mood;
+  return { a: lightStem(a, by), b: lightStem(b, by), k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null, ...(by ? { rise: true as const } : {}) };
 }

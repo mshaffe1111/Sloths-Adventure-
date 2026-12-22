@@ -21,7 +21,8 @@ import { setDifficulty } from '../difficulty.ts';
 import type { Gen2Stage, WorldKit } from './types.ts';
 import type { Drop } from './verdicts.types.ts';
 
-const STAGE = '5-7';
+// (5-7 until it went direct, 12-22: any stage World 5's kit builds will do)
+const STAGE = '5-9';
 const ROW = { lesson: 'spikes', art: 'stub-spike', depth: [120, 130] as [number, number], clearStart: 900 };
 const cfg = { ...generateAllLevels().find((l) => l.id === STAGE)!, unlocked: true };
 

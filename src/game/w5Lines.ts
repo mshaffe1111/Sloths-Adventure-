@@ -1,6 +1,6 @@
 /**
  * World 5's lines for Dot: the first-time teaching tips for each piece of play (w5Kit W5_TEACH, said by w5Play.ts where the piece first
- * comes into view) and the stage hints of 5-3 and 5-4 (w5Stages.ts, w5Stage54.ts), each in the old look's words and in Matt's new-look style
+ * comes into view) each in the old look's words and in Matt's new-look style
  * (tips 8 words or fewer that name the thumb move, story lines 12 or fewer, touch words only). dotLines.ts adds these rows to the
  * approved set, so the new look swaps them in the same way; the old look keeps the old words.
  */
@@ -10,57 +10,6 @@ import type { GuideWho } from './dotGuide.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import { FEAST_TEACH as F } from './w5Feast.ts'; // (ENG-W5D)
 import { DARE_TEACH } from './w5Dare.ts'; // [ENG-W5F]
-
-/** a stage hint: where it is said, its words for the screen, the pad and the keys (old look), and its new-look line */
-export interface W5Hint {
-  stage: '5-3' | '5-4' | '5-5';
-  kind: DotLineRow[3];
-  old: string;
-  pad?: string;
-  keys?: string;
-  text: string | null;
-  then?: string | null;
-  gesture?: string | null;
-  target?: string | null;
-}
-
-export const W5_HINTS = {
-  // (5-1 and 5-2 are direct levels: their lines are dotLinesData.ts's say.5-1.* and say.5-2.* rows, laid by direct/level51.ts and level52.ts)
-  // ── 5-3 Closing Orchids ──
-  // (the story's "barely afternoon, and the orchids were already closing": said at the start, before the first orchid)
-  s53start: {
-    stage: '5-3', kind: 'info', old: 'It\'s barely afternoon, Pokey, and the orchids are closing already. Get the flowers before they shut',
-    text: 'Barely afternoon, and they\'re closing already.',
-  },
-  // (halfway on: the orchids stay open for less of their beat from here, the stage's "closing early")
-  s53sooner: {
-    stage: '5-3', kind: 'info', old: 'They\'re shutting sooner and sooner. Go the moment one opens, and don\'t stand there waiting',
-    text: 'They shut sooner now.',
-  },
-  s53end: { stage: '5-3', kind: 'info', old: 'The last of the orchids. Nearly through, Pokey', text: 'The last orchids. Nearly through.' },
-  // ── 5-4 Silk Bridges (dusk: the light going as the orchids close) ──
-  s54start: {
-    stage: '5-4', kind: 'info', old: 'It\'s getting late, Pokey, and the orchids are closing. Swing across on the silk, and don\'t stop',
-    text: 'Getting late. Silk lines ahead.',
-  },
-  // (Dot's fifth rule, before the first silk sheet: the sheet's own tip, "Slide straight past the silk", follows as it comes into view.
-  // It names the silk: QA found "And don't admire it" unclear, the "it" naming nothing)
-  s54admire: {
-    stage: '5-4', kind: 'info', old: 'Rule five. Don\'t admire the silk. It takes it as a compliment, and then it keeps you',
-    text: null,
-  },
-  // (before the first chain of two: let go at the front of the swing, and the next line is there to catch)
-  s54chain: {
-    stage: '5-4', kind: 'move', old: 'Two silk lines in a row. Flick up at the front of the swing, and catch the next one',
-    text: null, gesture: 'flick-up', target: 'vine',
-  },
-  // (before the first high bridge: the branches up, and the branch under it that catches a miss)
-  s54high: {
-    stage: '5-4', kind: 'info', old: 'A silk bridge, way up high. Hop up the branches. If you miss a line, there\'s a branch below to catch you',
-    text: 'Silk way up high. A branch catches misses.',
-  },
-  s54end: { stage: '5-4', kind: 'info', old: 'Nearly across. Don\'t look back at the silk', text: 'Nearly across.' },
-} as const satisfies Record<string, W5Hint>;
 
 /**
  * World 5's help at a step one jump climbs, when he keeps hopping straight up beside it and landing back where he was (engine.ts, the
@@ -87,9 +36,11 @@ const TEACH_ROWS: DotLineRow[] = [
   // ENG-W5G (the words: w5Rude.ts RUDE_LINES)
   ['w5.rail', '', 'guide', 'info', T.rail, T.rail, null, null, 'trolley'],
   ['w5.cloth', '', 'guide', 'info', RUDE_LINES.cloth, RUDE_LINES.cloth, null, null, 'cloth'],
-  ['w5.tug', '', 'guide', 'info', RUDE_LINES.tug, RUDE_LINES.tug, null, null, 'ribbon'],
+  // (a MUST, kind lock: the ribbon can be the only way up, and on Tips only two tips start in any 30 s; the lead's yes to DIRECT-56, 12-22)
+  ['w5.tug', '', 'guide', 'lock', RUDE_LINES.tug, RUDE_LINES.tug, null, null, 'ribbon'],
   ['w5.pour', '', 'guide', 'info', RUDE_LINES.pour, RUDE_LINES.pour, null, null, 'tea'],
   ['w5.cup', '', 'guide', 'info', RUDE_LINES.cup, RUDE_LINES.cup, null, null, 'cup'],
+  ['w5.duck', '', 'guide', 'info', RUDE_LINES.duck, RUDE_LINES.duck, null, null, 'tea'],
   // ── ENG-W5H ──
   ['w5.moon', '', 'guide', 'info', T.moon, T.moon, null, null, 'moonflower'],
   ['w5.room', '', 'guide', 'info', T.room, T.room, null, null, 'door'],
@@ -133,67 +84,13 @@ export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   'w5.pads', 'w5.silkline', // (ENG-W5E)
   'w5.jelly', 'w5.cookie', 'w5.shell', // (ENG-W5D)
   'w5.post', 'w5.warmSteam', 'w5.plant', // [ENG-W5F]
-  'w5.cloth', 'w5.tug', 'w5.pour', 'w5.cup', 'w5.rail', // ENG-W5G
+  'w5.cloth', 'w5.pour', 'w5.cup', 'w5.rail', 'w5.duck', // ENG-W5G
   'w5.moon', 'w5.room', // ENG-W5H
   'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-4.chain',
 ]);
 
-const HINT_ROWS: DotLineRow[] = Object.entries(W5_HINTS).map(([id, h]) => {
-  const w = h as W5Hint;
-  return [`hint.${w.stage}.${id.slice(3)}`, w.stage, 'stage hint', w.kind, w.old, w.text, w.then ?? null, w.gesture ?? null, w.target ?? null];
-});
-
-// ───────────────────────────── 5-5 Caught in Silk: the pouch scene ─────────────────────────────
-
-/** one line of a scene played in a stage: who says it, and the words (each its own bubble, 12 words or fewer) */
-export interface W5SceneLine {
-  id: string;
-  who: GuideWho;
-  text: string;
-  /** seconds after the line before it was said (default: its reading time and a breath); "A minute later" waits longer */
-  after?: number;
-}
-
-/**
- * The pouch (reference/STORY-REWRITE.md, World 5, "The pouch (halfway through the world)"), played in 5-5 at the rest branch where the
- * orchids hang in rows: a short beat in play, not a cutscene. The script's lines as written, the narration in the past tense as the
- * petal's (wayside.ts "Petal", the narrator). Changed only where the 12-word line rule forces it:
- *   - "They stopped to rest on a branch where the orchids hung in rows" (13 words) loses "on a branch" (the branch is the picture);
- *   - Dot's long line (26 words) is said in three bubbles, every word kept, the last trailing off as she stops;
- *   - "Dot let go of the pouch. A minute later her wing was back on it." (14) is two, the second a while after the first.
- * Meeca's own stage, "On the March North", comes first in World 5, before 5-1 (Matt, 2026-10-27/28; meecaStage.ts, extraStages.ts).
- */
-export const W5_POUCH: readonly W5SceneLine[] = [
-  { id: 'n1', who: 'Petal', text: 'They stopped to rest where the orchids hung in rows.' },
-  { id: 'n2', who: 'Petal', text: 'Pokey stood, because the note said so.' },
-  { id: 'n3', who: 'Petal', text: 'Dot touched the pouch at her side. Then she touched it again.' },
-  { id: 'p1', who: 'Pokey', text: 'You keep checking that pouch.' },
-  { id: 'd1', who: 'Dot', text: 'It\'s a thing. It isn\'t for you.' },
-  { id: 'p2', who: 'Pokey', text: 'Who\'s it for?' },
-  { id: 'd2', who: 'Dot', text: 'Somebody I\'m scared of.' },
-  { id: 'p3', who: 'Pokey', text: 'The General?' },
-  { id: 'd3', who: 'Dot', text: 'It\'s not him I\'m scared of.' },
-  { id: 'd4', who: 'Dot', text: 'It\'s what it says, and what he does when he reads it,' },
-  { id: 'd5', who: 'Dot', text: 'and that I... that I took so—' },
-  { id: 'n4', who: 'Petal', text: 'She stopped.' },
-  { id: 'p4', who: 'Pokey', text: 'Then give it to him when you\'re ready. Not before.' },
-  { id: 'd6', who: 'Dot', text: 'And what if it\'s too late by then?' },
-  { id: 'p5', who: 'Pokey', text: 'Slow isn\'t stopped.' },
-  { id: 'd7', who: 'Dot', text: 'Is that true, or is that just something you say?' },
-  { id: 'p6', who: 'Pokey', text: 'I don\'t know yet. It hasn\'t been wrong.' },
-  { id: 'n5', who: 'Petal', text: 'Dot let go of the pouch.' },
-  { id: 'n6', who: 'Petal', text: 'A minute later her wing was back on it.', after: 15 },
-];
-
-const sceneId = (l: W5SceneLine) => `scene.5-5.pouch.${l.id}`;
-// (a stage hint's surface, so the guide swaps them by their words as it does every engine line; the old words are the new ones)
-const POUCH_ROWS: DotLineRow[] = W5_POUCH.map((l) => [sceneId(l), '5-5', 'stage hint', 'story', l.text, l.text, null, null, null]);
-
-/** who says each scene line (dotLines.ts engineGuideLine: the engine hands over only words, and a scene has more than Dot in it) */
-export const W5_SPEAKERS: ReadonlyMap<string, GuideWho> = new Map([...W5_POUCH.map((l) => [sceneId(l), l.who] as const), ['w5.sniff2', 'Pokey'] as const]); // (ENG-W5D: the second sniff's line is his)
-/** the scene's lines follow one another with a breath between, not a story aside's long wait (dotGuide.ts GuideLine.scene) */
-export const W5_SCENE_IDS: ReadonlySet<string> = new Set(W5_POUCH.map(sceneId));
-
+/** who says a World 5 line that is not Dot's (dotLines.ts engineGuideLine: the engine hands over only words) */
+export const W5_SPEAKERS: ReadonlyMap<string, GuideWho> = new Map([['w5.sniff2', 'Pokey'] as const]); // (ENG-W5D: the second sniff's line is his)
 /** every World 5 row, for dotLines.ts */
-export const W5_DOT_LINES: readonly DotLineRow[] = [...TEACH_ROWS, ...HINT_ROWS, ...POUCH_ROWS];
+export const W5_DOT_LINES: readonly DotLineRow[] = TEACH_ROWS;
