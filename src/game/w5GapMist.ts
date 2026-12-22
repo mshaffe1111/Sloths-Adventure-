@@ -16,8 +16,9 @@ import { w5Mood } from './w5Backdrop.ts';
 import type { Platform } from './types.ts';
 
 export const GAP_MIST = {
-  /** px under the lip's line where it begins, and where it is near full */
-  from: 20, full: 70,
+  /** px under the lip where it begins, and where it is near full (the lead asked for about 20 and 70; on 5-3 the painted moss lay level with the
+   *  lip and bridged the gap like a floor, so it begins at the lip) */
+  from: 0, full: 50,
   /** how much of what is behind it a full mist hides */
   a: 0.97,
   /** the soft end's width, toward ground that is lower than the mist lies */

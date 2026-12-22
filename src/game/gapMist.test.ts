@@ -44,12 +44,12 @@ test('it runs on behind the ground either side, but never out past a narrow pier
   assert.deepEqual([a.ul, a.ur, b.ul, b.ur], [GAP_MIST.under, 50, 50, GAP_MIST.under]);
 });
 
-test('it lies level with the lip on his side, settles to the other as he crosses, and is near full 70 px down', () => {
+test('it lies level with the lip on his side, settles to the other as he crosses, and is near full 50 px down', () => {
   const g = { x0: 1000, x1: 1800, yl: 800, yr: 930 };
   assert.deepEqual([400, 1000, 1400, 1800, 2500].map((x) => mistLevel(g, x)), [800, 800, 865, 930, 930]);
   assert.equal(mistLevel({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0), 1200 - GAP_MIST.rise, 'a cliff over a low bank: no wall of mist');
   assert.equal(mistAt(GAP_MIST.from), 0);
-  assert.ok(mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
+  assert.ok(GAP_MIST.full <= 70 && mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
   assert.equal(mistAt(GAP_MIST.full), GAP_MIST.a);
 });
 
