@@ -152,3 +152,6 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
 - 9:16 PM: ENG-W5B FINAL, STOPPED (8b4c8a2d0, code db9332a54). REPORT read by the lead: its "For the level builder" covers all nine pieces. 5-1's PIECES ARE
   FROZEN. INCOMPLETE: its touched run, 169 of 571 files finished, 0 failed; the 402 unreached are named in logs/touched-unreached-db9332a54.txt and
   run when 5-1's base is joined. Before World 5 goes toward main: Pokey's painted sleepy frames (step 1B). Next for the lead: 5-1's level brief.
+- 9:17 PM: 5-1's level brief WRITTEN, not sent: reference/handoffs/briefs-1221/direct-51.txt. Its base joins with 0 conflicts (release-0.10.17 +
+  t-eng-w5base, read-only trial). Watch: the live 5-1 first teaches chair, still, spider and double, and 5-2 to 5-5 lean on that; the lane
+  answers it at checkpoint (a). The 4-9 lines meet the w5 line later: 2 conflicts (CATALOG-MASTER.csv, lay.ts).
