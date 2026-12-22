@@ -4,11 +4,11 @@
  "post": {"box": [96, 128]}, "postlit": {"like": "post"}, "postbud": {"like": "post"}, "postwilt": {"like": "post"}, "postasleep": {"like": "post"},
  "basket": {"box": [120, 130], "sit": "hang"}, "steampot": {"box": [220, 170]}, "potlid": {"box": [90, 44]}, "wisp": {"box": [120, 160], "full": true},
  "goldbloom": {"box": [44, 44]}, "rope": {"box": [16, 128], "sit": "hang"}, "longcloth": {"box": [360, 66]}, "clothoff": {"like": "longcloth"},
- "chest": {"box": [96, 150]}, "drawerout": {"box": [64, 26], "sit": "air"}, "tagpot": {"box": [56, 46]}, "moon": {"box": [150, 210]},
+ "bough": {"box": [360, 34]}, "chest": {"box": [96, 150]}, "drawerout": {"box": [64, 26], "sit": "air"}, "tagpot": {"box": [56, 46]}, "moon": {"box": [150, 210]},
  "moonhalf": {"like": "moon"}, "moonbud": {"like": "moon"}, "petalstep": {"box": [120, 56]}, "petalhalf": {"like": "petalstep"},
  "barkstep": {"box": [110, 300]}, "walkstep": {"box": [124, 44]}, "walkdark": {"like": "walkstep"}, "door": {"box": [90, 130]},
  "dooropen": {"like": "door"}, "butlerlift": {"box": [130, 104]}, "butlertip": {"box": [130, 104]}, "butlerpour": {"box": [130, 104]},
  "butlerrest": {"box": [130, 104]}, "butlercup": {"box": [130, 104]}, "butlertuck": {"box": [130, 104]}, "butlerbow": {"box": [130, 90]},
- "sleeper": {"box": [96, 104]}, "greatmoon": {"box": [320, 420]}, "bloom": {"box": [70, 90]}, "bloomwilt": {"like": "bloom"},
+ "sleeper": {"box": [96, 104]}, "greatmoon": {"box": [320, 420]}, "bloom": {"box": [70, 64]}, "bloomwilt": {"like": "bloom"},
  "heap": {"box": [70, 24]}, "stream": {"box": [22, 128], "sit": "hang"}, "splash": {"box": [56, 24]}, "bow": {"box": [24, 28]},
  "lightpool": {"box": [480, 420], "full": true}, "dotpouch": {"box": [60, 40]}, "hedge": {"box": [200, 150]}}

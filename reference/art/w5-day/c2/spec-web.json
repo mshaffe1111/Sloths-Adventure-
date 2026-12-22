@@ -268,6 +268,19 @@
   },
   {
    "tier": 1,
+   "name": "bough",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one very long thick level brown tree bough in exact side view running the whole width, warm brown bark with deep grooves, a perfectly straight flat hard top edge to walk along, and a delicate cream lace runner draped along its front edge in small even scallops hanging just below the top, both ends rounded off with short broken twig stubs, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, leaves, flowers, moss, trunk, table, legs, curved branch",
+   "w": 1536,
+   "h": 384,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "tier": 1,
    "name": "chest",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one tall narrow old bark brown wooden chest of drawers seen straight from the side, a flat top, one big shut drawer low down with a rose satin ribbon bow tied on its round knob, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, open drawer, mirror, person",
@@ -622,7 +635,7 @@
   {
    "tier": 3,
    "name": "bloom",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one plump round terracotta flower pot with one wide open pink orchid flower standing up proudly on a thick green stem, two leaves, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one small round china flower pot, cream with painted lilac flowers and a gold rim, and in it one very wide open pink orchid flower standing up on a short thick green stem, its broad petals spread out level like a landing cushion, two leaves, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, many flowers, table",
    "w": 640,
    "h": 832,
@@ -635,7 +648,7 @@
    "tier": 3,
    "name": "bloomwilt",
    "src": "file:out/pick-bloom.png",
-   "prompt": "Keep exactly the same terracotta pot in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower is thirsty and wilted, its stem bent right over, the faded pink petals hanging down limp beside the pot, the leaves drooping.",
+   "prompt": "Keep exactly the same china pot in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the flower is thirsty and wilted, its stem bent right over, the faded pink petals hanging down limp over the rim of the pot, the leaves drooping.",
    "neg": "text, watermark, black outline, scenery, floor, shadow, different background, standing flower",
    "w": 640,
    "h": 832,

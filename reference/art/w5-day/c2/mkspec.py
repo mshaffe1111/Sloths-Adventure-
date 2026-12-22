@@ -73,6 +73,9 @@ gen(1, 'longcloth', 'one very long low dining table covered by a thick quilted s
 L = 'file:out/pick-longcloth.png'
 edit(1, 'clothoff', L, same('long low table') + 'the tablecloth has been pulled right off. It is a bare solid brown wooden table: a thick flat straight '
      'plank top in the same place, and sturdy evenly spaced carved wooden legs with empty background between them.', 1536, 448, 'cloth, tablecloth, lace', seeds=S3)
+gen(1, 'bough', 'one very long thick level brown tree bough in exact side view running the whole width, warm brown bark with deep grooves, a perfectly straight '
+    'flat hard top edge to walk along, and a delicate cream lace runner draped along its front edge in small even scallops hanging just below the top, both '
+    'ends rounded off with short broken twig stubs', 1536, 384, 'leaves, flowers, moss, trunk, table, legs, curved branch')
 gen(1, 'chest', 'one tall narrow old bark brown wooden chest of drawers seen straight from the side, a flat top, one big shut drawer low down with a '
     'rose satin ribbon bow tied on its round knob', 640, 960, 'open drawer, mirror, person')
 gen(1, 'drawerout', 'one single long shallow bark brown wooden drawer pulled out on its own, seen exactly side-on, a thick hard flat straight top edge, a '
@@ -129,10 +132,11 @@ for n, p in (('spiderbow1', 'It looks forward politely, head just starting to di
 # dressing
 gen(3, 'web', 'one large pale quiet spider web of fine soft white threads, wide and gently sagging, faint and delicate, a few tiny dew drops', 960, 832,
     'spider, insect, leaves, branches, frame, bright, thick ropes', BLACK, seeds=S2)
-gen(3, 'bloom', 'one plump round terracotta flower pot with one wide open pink orchid flower standing up proudly on a thick green stem, two leaves', 640, 832,
+gen(3, 'bloom', 'one small round china flower pot, cream with painted lilac flowers and a gold rim, and in it one very wide open pink orchid flower standing up '
+    'on a short thick green stem, its broad petals spread out level like a landing cushion, two leaves', 640, 832,
     'many flowers, table', seeds=S2)
-edit(3, 'bloomwilt', 'file:out/pick-bloom.png', same('terracotta pot') + 'the flower is thirsty and wilted, its stem bent right over, the faded pink '
-     'petals hanging down limp beside the pot, the leaves drooping.', 640, 832, 'standing flower')
+edit(3, 'bloomwilt', 'file:out/pick-bloom.png', same('china pot') + 'the flower is thirsty and wilted, its stem bent right over, the faded pink '
+     'petals hanging down limp over the rim of the pot, the leaves drooping.', 640, 832, 'standing flower')
 gen(3, 'heap', 'one low crumpled heap of cream linen tablecloth with a lace edge lying on the ground', 832, 384, 'table, person, basket', seeds=S2)
 gen(3, 'stream', 'one thin straight stream of warm amber tea falling straight down through the whole height of the picture, even all along', 256, 768,
     'teapot, cup, splash, drops, glass', seeds=S2)
