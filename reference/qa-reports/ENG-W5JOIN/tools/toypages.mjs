@@ -77,7 +77,9 @@ try {
     let peak = 0, held = 0, heldAt = 0, heldList = [];
     for (const f of PLACES) {
       at.push(await page.evaluate((x) => {
-        const e = window.__engine(), hard = e.platforms.filter((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && !q.soft && q.width > 60);
+        const e = window.__engine(), solid = e.platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && q.width > 60);
+        // (the level's own floors; where all its ground is a piece's, as the feast's tablecloth is, those)
+        const own = solid.filter((q) => q.art !== 'kit'), hard = own.length ? own : solid;
         const near = hard.map((q) => ({ x: Math.max(q.x + 30, Math.min(q.x + q.width - 30, x)), y: q.y })).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
         Object.assign(e.player, { x: near.x, y: near.y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 0 });
         e.lives = 9;

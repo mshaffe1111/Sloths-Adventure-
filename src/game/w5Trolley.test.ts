@@ -206,8 +206,23 @@ test('parked, it sets out the first time he sees it, whatever its clock says; ne
     // (dropped in at its mouth: it stays, and comes out once he is clear)
     assert.equal(setsOutAt(st, trolleyHomeX(TR) + TROLLEY.w / 2, true), Infinity, 'never out onto him');
   }
-  // (a rail trolley, ENG-W5G's, keeps its own clock: this rule is the walking one's)
-  assert.ok(Math.abs(setsOutAt({ ...newTrolley(TR), t: 0 }, mid, true, { ...TR, rail: { x0: 1200, x1: 1400, plank: 1 } } as Trolley) - TROLLEY.park) < 0.1, 'on a rail: its clock runs as before');
+  // (a rail trolley waits for its guest, ENG-W5G, the lead's ruling 12-22: this rule is the walking one's. Seen or not, it does the very same thing,
+  //  frame by frame, and it never leaves his bank without him; trolleyRail.test.ts holds its own rule. ENG-W5JOIN: it had its own clock before)
+  const RAIL_TR = { ...TR, rail: { x0: 1200, x1: 1400, plank: 1 } } as Trolley;
+  for (const him of [RAIL_TR.rail!.x0 - 300, RAIL_TR.rail!.x1 + 300]) {
+    const run = (seen: boolean) => {
+      const at: string[] = [];
+      let q: TrolleyState = { ...newTrolley(RAIL_TR), t: 0 };
+      for (let t = 0; t < TROLLEY.park * 4; t += DT) {
+        q = stepTrolley(RAIL_TR, q, { mid: him, feet: TR.y, onTop: false, onSeat: false, seen }, DT).s;
+        at.push(`${q.x.toFixed(3)} ${q.phase}`);
+      }
+      return at;
+    };
+    const seen = run(true);
+    assert.deepEqual(seen, run(false), 'on a rail: being seen changes nothing');
+    assert.equal(new Set(seen.slice(1)).size, 1, 'on a rail: it stands at his bank and never sets out without him');
+  }
   // (it has come out for him, or been out near him: home again, it parks its whole time, seen or not)
   let st: TrolleyState = { ...newTrolley(TR), t: 0 };
   let homeAt = -1, outAgain = -1;

@@ -158,6 +158,27 @@ export function hopTime(far: number, up: number, room: number): number | null {
   return walk > room ? null : air + walk / PADS.calm;
 }
 
+/**
+ * THE SHUT WEB CANNOT BE FLOWN OVER (DIRECT-54, 12-22: a double jump and the held leaf crossed 5-4's songs with every pad shut). The widest gap
+ * the ENGINE carries him across from a full run, the second jump at the best moment and the leaf held all the way, by how much higher
+ * the far bark is (px). Flown, never reckoned: tools/engine/skipflight.ts; padsRow.test.ts flies it again and holds these numbers to it.
+ */
+export const SKIP = {
+  rise: [-200, -160, -120, -80, -40, 0, 40, 80, 120, 160, 200, 240],
+  normal: [1042, 988, 895, 803, 721, 629, 545, 453, 369, 279, 0, 0],
+  easy: [1079, 1034, 951, 868, 776, 693, 601, 518, 426, 334, 251, 0],
+  /** to spare over it (px) */
+  spare: 12,
+} as const;
+/** the widest gap he can fly to a bark `rise` px higher, either setting (between two rows of the table, on the line between them) */
+export function skipReach(rise: number): number {
+  const R = SKIP.rise, at = (i: number) => Math.max(SKIP.normal[i], SKIP.easy[i]);
+  if (rise <= R[0]) return at(0);
+  const i = R.findIndex((r) => r >= rise);
+  if (i < 0) return 0;
+  return at(i - 1) + ((at(i) - at(i - 1)) * (rise - R[i - 1])) / (R[i] - R[i - 1]);
+}
+
 /** the slowest walker over a group (THE FAIR WALK): why a row is not fair, in words (none: it is). `start`: when he can set off at the
  *  earliest (s into the round: a rung group's walk from its line) */
 export function walkFaults(g: PadGroup, easy: boolean, start = 0): string[] {
@@ -216,6 +237,8 @@ export const padPlatform = (a: PadAt, id: number): Platform =>
 /** the rows as groups, their platforms laid (`plats`: each row's platforms, in its order), and every fault, in words (none: they may be laid) */
 export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly Platform[]>, w: {
   platforms: readonly Platform[]; vines: readonly Vine[]; silk: readonly SilkRow[]; flags: ReadonlyArray<{ x: number; y: number }>; deadlyBelow(x: number, y: number): boolean;
+  /** the level's one-screen rooms (5-9: w5Rooms.ts RoomRow): a miss inside one puts him back at its door at once, so its door is the group's flag */
+  rooms?: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number }>;
 }): { groups: PadGroup[]; faults: string[] } {
   const faults: string[] = [], groups: PadGroup[] = [];
   const own = new Set(plats.flatMap((q) => q.map((p) => p.id)));
@@ -263,6 +286,15 @@ export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly P
       const wide = Math.abs(g.pads[n - 1].x - from.x) + PADS.w / 2 + 10 + 74;
       if (wide > PADS.view) bad(`${Math.round(wide)} px across from the bark: an upright phone shows ${PADS.view} (closer pads, or two groups with bark between)`);
     }
+    // (the song is the way across: shut, the web cannot be flown over from bark to bark)
+    if (from.by === 'bark' && to.by === 'bark') {
+      const gap = Math.abs(to.x - from.x), rise = from.y - to.y;
+      if (gap < skipReach(rise) + SKIP.spare) {
+        let up = rise;
+        while (gap < skipReach(up) + SKIP.spare) up++;
+        bad(`shut, it can be flown over: a double jump and the held leaf carry him ${Math.round(skipReach(rise))} px to a bark ${rise} px higher, and it is ${gap} px across (its far bark at least ${up} px over the near one)`);
+      }
+    }
     let start = 0;
     if (g.ring) {
       const line = w.silk.find((l) => l.id === g.ring!.line);
@@ -275,9 +307,10 @@ export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly P
       start = 0.35 + PADS.react + Math.max(0, Math.abs(from.x - line.x) - 20) / PADS.calm;
     }
     for (const easy of [false, true]) for (const f of walkFaults(g, easy, start)) bad(`${f} (the pads open in the tune's order but always fold in walking order, ${PADS.step} s apart, so he who sets off last is never dropped)`);
-    // (a miss is never a long walk back)
+    // (a miss is never a long walk back: a flag close before it, or the whole group inside one room, whose door it is)
     const mid = g.pads[Math.floor(n / 2)];
-    if (g.pads.some((p) => w.deadlyBelow(p.x, p.y)) && !w.flags.some((f) => (mid.x - f.x) * dir > 0 && Math.abs(mid.x - f.x) <= PADS.flag)) bad(`nothing under it, and no flag within ${PADS.flag} px before it`);
+    const room = (w.rooms ?? []).some((q) => g.pads.every((p) => p.x - PADS.w / 2 >= q.x0 && p.x + PADS.w / 2 <= q.x1 && p.y >= q.top && p.y <= q.bottom));
+    if (!room && g.pads.some((p) => w.deadlyBelow(p.x, p.y)) && !w.flags.some((f) => (mid.x - f.x) * dir > 0 && Math.abs(mid.x - f.x) <= PADS.flag)) bad(`nothing under it, and no flag within ${PADS.flag} px before it`);
     groups.push(g);
   });
   return { groups, faults };
@@ -359,8 +392,15 @@ export const BELL = {
 // ───────────────────────────── the spider who bows ─────────────────────────────
 
 export const BOW = {
-  /** it comes when he is this near its thread (px), and always hangs at least this far from him: nearer, it goes up at once */
-  near: 240, shy: 110,
+  /** it starts down when he is this near its thread (px): by the time a run brings him to `near` it is almost there */
+  sees: 610,
+  /** here he stops by himself to look, the first time (px), and its look, its bow and its way up begin; it always hangs at least `shy` from
+   *  him: nearer than `start` it goes up at once */
+  near: 240, start: 150, shy: 110,
+  /** he stops only in quiet: no creature this near the place (px, across; up or down). The maker holds the rows to it too (bowFaults) */
+  alone: 640, level: 400,
+  /** he came at it from nearer than `sees` (a drop, a door): it comes down this many times as fast while he waits */
+  hurry: 2,
   /** its feet this far over the floor when it stops (px) */
   over: 74,
   /** the scene (s): down, a look, the bow, held, up straight, and away */
@@ -373,15 +413,17 @@ export interface BowState { phase: 'wait' | 'down' | 'look' | 'bow' | 'held' | '
 export const newBow = (_r?: BowRow): BowState => ({ phase: 'wait', t: 0, h: 1 });
 const BOW_NEXT = { down: 'look', look: 'bow', bow: 'held', held: 'rise', rise: 'up', up: 'gone' } as const;
 /** one frame: `h` its height (0 at its place, 1 out of sight). Out: whether it has just finished its bow */
-export function stepBow(r: BowRow, s: BowState, him: { x: number; y: number }, dt: number): boolean {
+export function stepBow(r: BowRow, s: BowState, him: { x: number; y: number }, dt: number, waiting = false): boolean {
   if (s.phase === 'gone') return false;
   const d = Math.abs(him.x - r.x);
   if (s.phase === 'wait') {
-    if (d < BOW.near && d > BOW.shy && Math.abs(him.y - r.floor) < 120) Object.assign(s, { phase: 'down', t: 0 });
+    if (d < BOW.sees && d > BOW.start && Math.abs(him.y - r.floor) < 120) Object.assign(s, { phase: 'down', t: 0 });
     return false;
   }
-  if (d < BOW.shy && s.phase !== 'up') { Object.assign(s, { phase: 'up', t: BOW.up * Math.sqrt(s.h) }); }
-  s.t += dt;
+  if (d < BOW.start && s.phase !== 'up') { Object.assign(s, { phase: 'up', t: BOW.up * Math.sqrt(s.h) }); }
+  s.t += s.phase === 'down' && waiting ? dt * BOW.hurry : dt;
+  // (down, it waits for him to come near enough to look: it never bows to nobody)
+  if (s.phase === 'look' && d > BOW.near) s.t = 0;
   const u = Math.min(1, s.t / BOW[s.phase as keyof typeof BOW_NEXT]);
   if (s.phase === 'down') s.h = (1 - u) * (1 - u);
   if (s.phase === 'up') s.h = u * u;
@@ -392,7 +434,14 @@ export function stepBow(r: BowRow, s: BowState, him: { x: number; y: number }, d
 }
 /** how deep it bows now (0..1) */
 export const bowDepth = (s: BowState): number => (s.phase === 'bow' ? s.t / BOW.bow : s.phase === 'held' ? 1 : s.phase === 'rise' ? 1 - s.t / BOW.rise : 0);
-export function bowFaults(r: BowRow, platforms: readonly Platform[]): string[] {
+/** HE STOPS TO LOOK (the lead, 12-22: running, he was past it in half a second): once, by himself, where the bow is seen whole; the same
+ *  direction held carries on by itself after it, and a jump, or any other direction from the thumb, ends it that frame */
+export interface LookState { is: 'no' | 'on' | 'over'; dir: -1 | 0 | 1 }
+export const newLook = (): LookState => ({ is: 'no', dir: 0 });
+const besideBow = (r: BowRow, c: { x: number; y: number }): boolean => Math.abs(c.x - r.x) < BOW.alone && Math.abs(c.y - r.floor) < BOW.level;
+export function bowFaults(r: BowRow, platforms: readonly Platform[], creatures: ReadonlyArray<{ x: number; y: number }> = []): string[] {
+  const near = creatures.find((c) => besideBow(r, c));
+  if (near) return [`the bowing spider at ${r.x}: a creature at ${near.x}, ${Math.abs(near.x - r.x)} px from it (none within ${BOW.alone}: he stands still there to look)`];
   const q = platforms.find((z) => z.type === 'solid' && !z.soft && Math.abs(z.y - r.floor) < 1 && r.x - BOW.near >= z.x && r.x + 60 <= z.x + z.width);
   return q ? [] : [`the bowing spider at ${r.x}: no quiet bark under it and ${BOW.near} px before it`];
 }
@@ -417,6 +466,8 @@ export interface PadsHost {
   t: number;
   player: Player;
   easy?: boolean;
+  /** the stage's creatures: he stops to look only with none near (BOW.alone) */
+  enemies?: ReadonlyArray<{ x: number; y: number; hp: number }>;
   tip(key: string, text: string, seconds: number): void;
   /** notes for the hum's live voices (audio.ts humTick), handed over every step: with none, only the clocks are kept together */
   notes?(cues: readonly HumCue[]): void;
@@ -434,6 +485,7 @@ export class W5Pads {
   readonly st: PadState[];
   readonly silkSt: SilkState[];
   bowSt: BowState;
+  look: LookState = newLook();
   ripples: Ripple[] = [];
   /** which way the spider faces: him, as it came down */
   bowFace: -1 | 1 = -1;
@@ -511,21 +563,31 @@ export class W5Pads {
   }
 
   /** ROOM-RESTART: every row inside the box as new, its platforms with it, and him off any line of it */
-  restartRoom(box: { x0: number; x1: number; y0: number; y1: number }, _t: number, player?: Player): void {
+  restartRoom(box: { x0: number; x1: number; y0: number; y1: number }, _t: number): void {
     const inside = (x: number, y: number) => x >= box.x0 && x <= box.x1 && y >= box.y0 && y <= box.y1;
-    this.groups.forEach((g, i) => { if (g.pads.some((p) => inside(p.x, p.y))) Object.assign(this.st[i], newPads(g)); });
+    let any = false;
+    this.groups.forEach((g, i) => { if (g.pads.some((p) => inside(p.x, p.y))) { Object.assign(this.st[i], newPads(g)); any = true; } });
+    const him = this.him;
     this.silk.forEach((r, i) => {
       if (!inside(r.x, r.bottom)) return;
       Object.assign(this.silkSt[i], newSilk(r));
-      if (player?.isVineSwinging && player.swingVineId === this.vines[i].id) player.isVineSwinging = false;
+      any = true;
+      if (him?.isVineSwinging && him.swingVineId === this.vines[i].id) him.isVineSwinging = false;
     });
-    if (this.bow && inside(this.bow.x, this.bow.floor)) this.bowSt = newBow(this.bow);
-    this.ripples = this.ripples.filter((r) => !inside(r.x, r.y));
-    this.bellWait = 0;
-    this.dropping = false;
-    this.wasDown = false;
+    if (this.bow && inside(this.bow.x, this.bow.floor)) { this.bowSt = newBow(this.bow); this.look = newLook(); any = true; }
+    if (!any) return;
+    if (this.ripples.length) this.ripples = this.ripples.filter((r) => !inside(r.x, r.y));
+    // (what is HIS, the drop he is in, the landing just heard, the bell's rest, only when this is the room he is in: a room he is not in may be held at
+    //  its first moment by a restart every frame, and nothing of his may change for it)
+    if (!him || (him.x >= box.x0 && him.x <= box.x1)) {
+      this.bellWait = 0;
+      this.dropping = false;
+      this.wasDown = false;
+    }
     this.place();
   }
+  /** him, as of the last step */
+  private him: Player | null = null;
 
   /** the engine asks while he holds silk: does it let him go now? Its time is up, or he flicked (silk never throws him: a flick only lets go) */
   letsGo(v: Vine, flick: boolean): boolean {
@@ -554,7 +616,7 @@ export class W5Pads {
   }
 
   step(h: PadsHost, dt: number) {
-    const p = h.player;
+    const p = (this.him = h.player);
     this.setEasy(!!h.easy);
     this.out.length = 0;
     this.bellWait = Math.max(0, this.bellWait - dt);
@@ -626,9 +688,25 @@ export class W5Pads {
     this.wasDown = down;
 
     if (this.bow && this.bowSt.phase === 'wait') this.bowFace = p.x < this.bow.x ? -1 : 1;
-    if (this.bow && stepBow(this.bow, this.bowSt, p, dt)) h.moment?.('bow');
+    if (this.bow && stepBow(this.bow, this.bowSt, p, dt, this.look.is === 'on')) h.moment?.('bow');
+    if (this.bow) this.stepLook(h, this.bow);
     this.place();
     h.notes?.(this.out);
+  }
+
+  /** he stops where the spider is seen whole, once; it is over when the bow is done, or he is off his feet */
+  private stepLook(h: PadsHost, r: BowRow) {
+    const p = h.player, s = this.bowSt.phase, d = Math.abs(p.x - r.x), scene = s === 'down' || s === 'look' || s === 'bow' || s === 'held' || s === 'rise';
+    if (this.look.is === 'on') { if (!scene || !p.grounded) this.look.is = 'over'; return; }
+    if (this.look.is === 'no' && scene && p.grounded && d <= BOW.near && d > BOW.start && Math.abs(p.y - r.floor) < 4 && !h.enemies?.some((e) => e.hp > 0 && besideBow(r, e))) this.look = { is: 'on', dir: Math.sign(r.x - p.x) as -1 | 1 };
+  }
+  /** the engine asks each frame, with his thumb: is he standing to look (his steering waits)? A jump, a thumb the other way, or one put down
+   *  afresh is his answer: he is free that frame */
+  looking(thumb: -1 | 0 | 1, jump: boolean): boolean {
+    if (this.look.is !== 'on') return false;
+    if (jump || (thumb !== 0 && thumb !== this.look.dir)) { this.look.is = 'over'; return false; }
+    if (thumb === 0) this.look.dir = 0;
+    return true;
   }
 
   /** the group he is watching or crossing, framed with him (engine.ts camFrame): the whole tune in view from the bark, and held while he crosses */
