@@ -125,6 +125,8 @@ import { HAND_REACH, ROPE_RISE, ropeSpeed } from '../../src/game/rope.ts';
 import { winchPhase, type Winch } from '../../src/game/pieces/winchPiece.ts';
 import { LINE_HOP } from '../../src/game/lineReach.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
+import { rudeBotStep, treeOf } from './rudeBot.ts'; // ENG-W5G
+import { floorAt, treeRoutePts } from './treePlan.ts'; // ENG-W5G
 import { netBotStep } from './netBot.ts';
 import { padBotStep } from './padBot.ts'; // (ENG-W5E)
 import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
@@ -2536,6 +2538,8 @@ export class FirstTimerRun {
   private stillSpot: { until: number } | null = null;
   /** he waits on purpose at one of 5-5's pieces: on a pot's own bark, far under the way, or at a post (dareBot.ts) [ENG-W5F] */
   private dareWait = false;
+  /** ENG-W5G: a rude piece's skill has him until then (rudeBot.ts) */
+  private rudeUntil = -1;
   /** off the way and under it, the way to his wood's way up he last chose standing (offWayUp), kept through a hop */
   private upHold: { x: number; y: number; t: number } | null = null;
   /** the last bud he filled, when, and the height its lift sets him at (a ride: downEnd's off-the-way end reads only that wood) */
@@ -2714,12 +2718,14 @@ export class FirstTimerRun {
         if (!this.rescue(`the same death ${deaths} times`)) this.end = 'stranded';
       }
     };
-    if (typeof proto.softFall === 'function') {
-      e.softFall = () => {
+    // (every put-back that costs no life: Easy's soft fall, a priced drop's ledge (engine.ts pricedFall, through softFall) and its 'rest'
+    //  (restBack: back at his last rest, ENG-W5T))
+    for (const put of ['softFall', 'restBack'] as const) if (typeof proto[put] === 'function') {
+      e[put] = () => {
         const p = this.sim.p;
         const at = { t: this.sim.t, x: p.x, y: p.y };
         const best = this.prog.best;
-        if (!proto.softFall.call(e)) return false;
+        if (proto[put].call(e) === false) return false;
         this.softFalls.push(at);
         const j = this.jump;
         if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
@@ -2736,6 +2742,9 @@ export class FirstTimerRun {
     let pts = opts.route;
     const st = this.sim.stage as Stage;
     this.direct = Math.hypot((st.exitTotemX || this.sim.p.x) - this.sim.p.x, (st.exitTotemY ?? this.sim.p.y) - this.sim.p.y);
+    // (a tree whose storeys fold back: the way on by its own nets, vines and floors, treePlan.ts, ENG-W5G)
+    const tree = pts ? null : treeOf(this);
+    if (tree) pts = treeRoutePts((this.treeRead = tree), this.sim.platforms, this.sim.p) ?? undefined;
     if (!pts) {
       let route = findRoute(st, [], { spurs: PAD_SKILL.outBack });
       // (the engine's own copy of a stage with puzzle rooms or Dot's pulley is changed as it loads, and the check cannot follow it: the
@@ -8543,7 +8552,7 @@ export class FirstTimerRun {
     if (!tv?.length || !p.grounded || p.climbing) return null;
     const way = Math.sign(((this.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
     for (const { tr, st } of tv) {
-      if (st.phase === 'home' || Math.abs(p.y - tr.y) > 3) continue;
+      if (st.phase === 'home' || Math.abs(p.y - tr.y) > 3 || (tr as { rail?: unknown }).rail) continue; // (a rail's is ridden, rudeBot.ts: ENG-W5G)
       // (the bark between him and its near side, the way he is going: 96 its body, 19 his half)
       const gap = way > 0 ? st.x - (p.x + 19) : p.x - 19 - (st.x + 96);
       if (gap >= -2 && gap <= TROLLEY_WAIT) return {};
@@ -8688,7 +8697,8 @@ export class FirstTimerRun {
     const drop = this.dropPad(); // (ENG-W5D)
     if (drop) return this.thumbOn(drop);
     const dare = dareBotStep(this); this.dareWait = !!dare?.wait; if (dare) { if (dare.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(dare.pad); } // [ENG-W5F] 5-5's posts and steam (dareBot.ts)
-    const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
+    const rude = rudeBotStep(this); if (rude) { this.rudeUntil = this.t + 1; this.stillSpot = { until: this.t + DT }; return this.thumbOn(rude); } // World 5's rude pieces (rudeBot.ts, ENG-W5G)
+    const net = treeOf(this) ? null : netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return this.thumbOn({});
     const hum = HUM_SKILL.keepBeat ? this.humHold() : null;
@@ -9517,6 +9527,36 @@ export class FirstTimerRun {
   /** stuck too long: on to the next place to stand along the route, a little further on. `why`: what ended in it, the note it pushed
    *  (a loop's: a pit, a fall back, a set-down) or words (the same death three times); none: the no-progress clock's open note
    *  (ENG-43A-BOTS: each rescue says why, so its note is never taken for one beside it) */
+  /** ENG-W5G: the furthest place he had got to when he last fell on a tree, and how many times he has fallen from it */
+  private treeTop: { x: number; y: number; n: number } | null = null;
+  /** the plan his road was read off (another once a bough has broken) */
+  private treeRead: ReturnType<typeof treeOf> = null;
+  private treeFell(tree: NonNullable<ReturnType<typeof treeOf>>) {
+    const g = this.prog, p = this.sim.p, f = floorAt(this.sim.platforms, p);
+    if (!f || !g.pts.length) return;
+    const same = this.treeRead === tree;
+    this.treeRead = tree;
+    if (same) for (let i = Math.max(0, g.cur - 25); i <= Math.min(g.pts.length - 1, g.cur + 40); i++) if (Math.abs(g.pts[i].y - f.y) < 4 && g.pts[i].x > f.x - 30 && g.pts[i].x < f.x + f.width + 30) return;
+    const road = treeRoutePts(tree, this.sim.platforms, p);
+    if (!road) return;
+    const top = g.pts[g.best], fell = p.y - g.pts[g.cur].y > 100;
+    g.pts.splice(0, g.pts.length, ...road);
+    g.cur = g.hi = g.best = g.floor = 0;
+    this.lastRescue = -1;
+    this.figBest = 0;
+    this.aheadRun = null;
+    if (!fell) return;
+    const again = this.treeTop && Math.hypot(top.x - this.treeTop.x, top.y - this.treeTop.y) < 90;
+    this.treeTop = again ? { ...this.treeTop!, n: this.treeTop!.n + 1 } : { x: top.x, y: top.y, n: 1 };
+    if (this.treeTop.n < this.tries3) return;
+    this.treeTop = null;
+    const d = (q: { x: number; y: number }) => Math.hypot(q.x - top.x, q.y - top.y);
+    g.hi = road.reduce((k, q, i) => (d(q) < d(road[k]) ? i : k), 0);
+    const note = { x: Math.round(top.x), y: Math.round(top.y), t: +this.t.toFixed(1), dur: 0, what: `fell back down from here ${this.tries3} times`, step: null, dip: null, puzzle: false, rescued: true };
+    this.stuck.push(note);
+    if (!this.rescue(note)) this.end = 'stranded';
+  }
+
   private rescue(why?: { what: string; rescued: boolean } | string): boolean {
     const pts = this.prog.pts;
     const p = this.sim.p;
@@ -9692,7 +9732,12 @@ export class FirstTimerRun {
     const leaving = p.grounded && !!this.mossDrop;
     // [ENG-W5F] (nor while he waits on a pot's own bark for its next pour: the way on is far over him, and each half second there was
     //  counted a fall back, a rescue after 1.5 s; DIRECT-55's last crossing, kid and adult Easy seed 2)
-    if ((far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn && !this.dareWait) {
+    // (nor while a rude piece has him, ENG-W5G: a way on a flower or a drawer has yet to open is no fall back from it)
+    // (on a tree whose storeys fold back a fall sets him on a floor his way does not pass: his way is read again from that floor, and the
+    //  fall counted once, by the place he had got up to; three from one place are a loop, as below. ENG-W5G)
+    const tree = treeOf(this);
+    if (tree && !held && p.grounded && !this.stillAim) this.treeFell(tree);
+    else if (!tree && (far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn && !(t < this.rudeUntil) && !this.dareWait) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;

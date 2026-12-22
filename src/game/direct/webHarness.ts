@@ -6,7 +6,8 @@
  * 5-71 (`?fixture=silkline`)  a green liana and a shiny line side by side over a low gap with moss under it, then a liana alone over the same
  * 5-72 (`?fixture=web`)       FIVE over a real gap, two together; bark; a call of three; its ECHO across the next gap; bark; the zigzag of six
  * 5-73 (`?fixture=swingpad`)  a liana that lands on a leaf; then leaves that end at a liana (a lower road under both, up the far side)
- * 5-74 (`?fixture=ring`)      RING THE BELL: three leaves shut until the line beside the bark is pulled, over a real gap; then the spider who bows
+ * 5-74 (`?fixture=ring`)      RING THE BELL: three leaves shut until the line beside the bark is pulled, over a real gap; then the spider who bows, in a quiet place
+ *      (lay.ts Beat.quiet: the music sinks away, and once it has bowed one line of Meeca's song plays alone)
  *
  * Read by padsRow.test.ts and tools/engine/w5ebar.ts.
  */
@@ -16,7 +17,7 @@ import type { TempoSpec } from '../tempo.ts';
 export const PADS_TOY = '5-70', SILK_TOY = '5-71', WEB_TOY = '5-72', SWING_TOY = '5-73', RING_TOY = '5-74';
 const Y = 900, H = 1500;
 /** a liana's swing a bar of four, Easy its own (as lianaHarness.ts LIANA_TEMPO; its own copy: that import makes a cycle) */
-const TEMPO: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0 };
+const TEMPO: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0, silent: true };
 const bark = (x0: number, x1: number, y = Y) => ({ x0, x1, y, style: 'moss_stone' as const });
 /** a moss bed under a gap from x0, `deep` under the bark, and the steps back up its near side */
 const moss = (x0: number, x1: number, deep: number) => [
@@ -29,7 +30,7 @@ const moss = (x0: number, x1: number, deep: number) => [
 const low = (x0: number, x1: number, deep: number) => [{ ...bark(x0, x1, Y + deep), soft: true as const }, bark(x1 - 130, x1 - 65, Y + deep - 85), bark(x1 - 65, x1, Y + deep - 170)];
 
 /** 5-70's group: the lip, the pads, the far bark */
-export const THREE = { lip: 1000, pads: [{ x: 1078, y: 895, n: 0 }, { x: 1228, y: 860, n: 2 }, { x: 1378, y: 825, n: 4 }], far: { x: 1452, y: 830 } };
+export const THREE = { lip: 1000, pads: [{ x: 1078, y: 850, n: 0 }, { x: 1228, y: 795, n: 2 }, { x: 1378, y: 740, n: 4 }], far: { x: 1452, y: 730 } };
 
 export function padsToyLayout(_s: Setting): DirectLayout {
   return {
@@ -60,20 +61,21 @@ export function silkToyLayout(_s: Setting): DirectLayout {
 /** `n` pads from a lip, `dx` apart: their tops and notes */
 const row = (lip: number, dx: number, at: Array<[y: number, n: number | undefined, w?: true]>) => at.map(([y, n, w], k) => ({ x: lip + 66 + k * dx, y, ...(n === undefined ? {} : { n }), ...(w ? { with: true as const } : {}) }));
 const after = (lip: number, dx: number, n: number) => lip + 66 + (n - 1) * dx + 48 + 20;
+/** every song climbs: its far bark stands high enough that the shut web cannot be flown over (w5Pads.ts SKIP) */
 export function webToyLayout(_s: Setting): DirectLayout {
   const a = 700, a1 = after(a, 108, 5), b = a1 + 420, b1 = after(b, 150, 3), c = b1 + 420, c1 = after(c, 150, 3), d = c1 + 420, d1 = after(d, 88, 6), w = d1 + 700;
   const beats: Beat[] = [
     { name: 'A the bark', x0: 0, x1: a, floors: [bark(0, a)], flags: [{ x: a - 260, floor: Y }] },
-    { name: 'B five notes', x0: a, x1: a1, pads: [{ id: 'five', at: row(a, 108, [[888, 0], [838, 4], [880, 1, true], [828, 5], [872, 2]]) }] },
-    { name: 'C bark', x0: a1, x1: b, floors: [bark(a1, b)], flags: [{ x: a1 + 160, floor: Y }] },
-    { name: 'D the call', x0: b, x1: b1, pads: [{ id: 'call', at: row(b, 150, [[890, 0], [850, 2], [890, 0]]) }] },
-    { name: 'E bark', x0: b1, x1: c, floors: [bark(b1, c)], flags: [{ x: b1 + 160, floor: Y }] },
-    { name: 'F the echo', x0: c, x1: c1, pads: [{ id: 'answer', echo: 'call', at: row(c, 150, [[890, undefined], [850, undefined], [890, undefined]]) }] },
-    { name: 'G bark', x0: c1, x1: d, floors: [bark(c1, d)], flags: [{ x: c1 + 160, floor: Y }] },
-    { name: 'H the zigzag', x0: d, x1: d1, pads: [{ id: 'six', at: row(d, 88, [[890, 1], [834, 5], [880, 2], [826, 6, true], [872, 3], [850, 4]]) }] },
-    { name: 'I home', x0: d1, x1: w, floors: [bark(d1, w)] },
+    { name: 'B five notes', x0: a, x1: a1, pads: [{ id: 'five', at: row(a, 108, [[880, 0], [820, 3], [850, 1, true], [800, 4], [835, 2]]) }] },
+    { name: 'C bark', x0: a1, x1: b, floors: [bark(a1, b, 790)], flags: [{ x: a1 + 160, floor: 790 }] },
+    { name: 'D the call', x0: b, x1: b1, pads: [{ id: 'call', at: row(b, 150, [[745, 0], [690, 2], [640, 4]]) }] },
+    { name: 'E bark', x0: b1, x1: c, floors: [bark(b1, c, 630)], flags: [{ x: b1 + 160, floor: 630 }] },
+    { name: 'F the echo', x0: c, x1: c1, pads: [{ id: 'answer', echo: 'call', at: row(c, 150, [[585, undefined], [530, undefined], [480, undefined]]) }] },
+    { name: 'G bark', x0: c1, x1: d, floors: [bark(c1, d, 470)], flags: [{ x: c1 + 160, floor: 470 }] },
+    { name: 'H the zigzag', x0: d, x1: d1, pads: [{ id: 'six', at: row(d, 88, [[455, 1], [400, 5], [435, 2], [385, 6, true], [420, 3], [402, 4]]) }] },
+    { name: 'I home', x0: d1, x1: w, floors: [bark(d1, w, 370)] },
   ];
-  return { width: w, height: H, spawn: { x: 160, floor: Y }, exit: { x: w - 220, floor: Y }, beats };
+  return { width: w, height: H, spawn: { x: 160, floor: Y }, exit: { x: w - 220, floor: 370 }, beats };
 }
 
 export const SWING_ROW = { lip: 800, liana: 988, pad: 1230, far: 1452, lip2: 1950, pad2: 2016, liana2: 2404, bank2: 2620 } as const;
@@ -91,15 +93,15 @@ export function swingToyLayout(_s: Setting): DirectLayout {
   };
 }
 
-export const RING_ROW = { lip: 900, line: 790, far: 1334, bow: 2050, width: 2700 } as const;
+export const RING_ROW = { up: 730, lip: 900, line: 790, far: 1334, bow: 2050, width: 2700, quiet: { x0: 1700, x1: 2360, line: 'lullaby.thorn', on: 'bow', once: true } } as const;
 export function ringToyLayout(_s: Setting): DirectLayout {
   const T = RING_ROW;
   return {
-    width: T.width, height: H, spawn: { x: 160, floor: Y }, exit: { x: 2480, floor: 850 },
+    width: T.width, height: H, spawn: { x: 160, floor: Y }, exit: { x: 2480, floor: T.up },
     beats: [
       { name: 'A the bark', x0: 0, x1: T.lip, floors: [bark(0, T.lip)], flags: [{ x: 420, floor: Y }], silkLines: [{ id: 'doorbell', x: T.line, top: 420, bottom: 795 }] },
-      { name: 'B ring the bell', x0: T.lip, x1: T.far, pads: [{ id: 'gate', ring: { line: 'doorbell' }, at: row(T.lip, 150, [[890, 0], [850, 2], [812, 4]]) }] },
-      { name: 'C quiet bark', x0: T.far, x1: T.width, floors: [bark(T.far, T.width, 850)], flags: [{ x: 1560, floor: 850 }], bow: { x: T.bow, floor: 850 } },
+      { name: 'B ring the bell', x0: T.lip, x1: T.far, pads: [{ id: 'gate', ring: { line: 'doorbell' }, at: row(T.lip, 150, [[850, 0], [795, 2], [740, 4]]) }] },
+      { name: 'C quiet bark', x0: T.far, x1: T.width, floors: [bark(T.far, T.width, T.up)], flags: [{ x: 1560, floor: T.up }], bow: { x: T.bow, floor: T.up }, quiet: [{ ...T.quiet }] },
     ],
   };
 }

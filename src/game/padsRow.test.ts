@@ -13,7 +13,8 @@ import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { RING_ROW, RING_TOY, SILK_ROW, SILK_TOY, SWING_ROW, SWING_TOY, WEB_TOY, WEB_TOYS } from './direct/webHarness.ts';
-import { hopTime, PADS, SILK, silkHold, type W5Pads } from './w5Pads.ts';
+import { BOW, bowFaults, hopTime, PADS, SILK, silkHold, SKIP, skipReach, type W5Pads } from './w5Pads.ts';
+import { fly, onBare, skipTable } from '../../tools/engine/skipflight.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_TEACH } from './w5Kit.ts';
 
@@ -119,6 +120,26 @@ test('the rule\'s hop is the engine\'s: from a stand, every step the maker allow
       assert.ok(air + walk <= t + 0.07, `${dx}, ${up}: ${(air + walk).toFixed(2)} s, counted ${t.toFixed(2)}`);
     }
   });
+});
+
+for (const s of SETTINGS) test(`A SHUT WEB CANNOT BE FLOWN OVER (${s}): the maker\'s table is the engine\'s own best flight, and between its rows the maker is never short of it`, () => {
+  const flown = skipTable(s, SKIP.rise);
+  SKIP.rise.forEach((r, i) => assert.ok(Math.abs(flown[i] - SKIP[s][i]) <= 4, `${r} up: flown ${flown[i]}, the table ${SKIP[s][i]}`));
+  const mid = [-20, 20, 60, 100, 140, 180];
+  skipTable(s, mid).forEach((x, i) => assert.ok(x < skipReach(mid[i]) + SKIP.spare, `${mid[i]} up: flown ${x}, the maker allows for ${(skipReach(mid[i]) + SKIP.spare).toFixed(0)}`));
+});
+test('and on every toy\'s own web, shut, the best flight never lands on its far bark; planted (the far bark level): it does, RED', () => {
+  const flights = [0, 2, 4, 6].flatMap((late) => Array.from({ length: 40 }, (_, k) => ({ late, second: 4 + k * 2, off: 1 })));
+  let webs = 0;
+  for (const s of SETTINGS) {
+    const at = Object.keys(WEB_TOYS).flatMap((id) => onToy(id, s, () => web(new RealPlay(id, 1)).groups.filter((g) => g.from.by === 'bark' && g.to.by === 'bark').map((g) => ({ name: `${id} ${g.id}`, gap: Math.abs(g.to.x - g.from.x), rise: g.from.y - g.to.y }))));
+    webs += at.length;
+    onBare(s, (sim) => {
+      for (const w of at) assert.ok(!flights.some((f) => fly(sim, f, w).landed), `${w.name} (${s}): ${w.gap} across, ${w.rise} up`);
+      assert.ok(flights.some((f) => fly(sim, f, { gap: 566, rise: 0 }).landed), 'RED as planted');
+    });
+  }
+  assert.ok(webs >= 12, `${webs} webs`);
 });
 
 test('THE SOUND OFF: with no note handed to any voice the crossing is the same, frame by frame', () => {
@@ -288,7 +309,7 @@ for (const q of LINES) test(`A LINE ON A MOMENT: ${q.name} waits on '${q.on}' ($
     withFixtureConfig(threadFixtureLevel(q.toy), () => {
       const sim = new RealPlay(q.toy, 1), step = walker(sim);
       if (q.at === 'silk') sim.fly(SILK_ROW.silk - 20, 800, 60, 40);
-      else if (q.at === 'bow') sim.stand(RING_ROW.bow - 200, 850);
+      else if (q.at === 'bow') sim.stand(RING_ROW.bow - 200, RING_ROW.up);
       else sim.stand(q.at === 'line' ? RING_ROW.line : 960, 900);
       const said = () => sim.said.some((l) => l.text === q.text), has = () => (sim.e.moments as string[]).includes(q.on);
       assert.ok(!has());
@@ -296,6 +317,70 @@ for (const q of LINES) test(`A LINE ON A MOMENT: ${q.name} waits on '${q.on}' ($
       assert.ok(has() && said(), `said (published: ${(sim.e.moments as string[]).join(', ')})`);
     });
   } finally { delete DIRECT_LEVELS[q.toy]; }
+});
+
+// ───────────── HE STOPS TO LOOK (the lead, 12-22: running, he was past the bowing spider in under half a second, and its scene takes nearly four) ─────────────
+
+/** quiet bark on the real page's own input (InputEngine): a thumb held right from 750 px before the spider, with Dot's line on the bow */
+function toTheBow(set: 'normal' | 'easy', f: (sim: RealPlay) => void) {
+  setDifficulty(set);
+  const L = structuredClone(WEB_TOYS['5-74'](set));
+  (L.beats[0].says ??= []).push({ x: 0, text: 'It bowed. Why did it bow?', story: 'Dot', on: 'bow' });
+  DIRECT_LEVELS['5-74'] = { id: '5-74', layouts: [{ normal: L, easy: L }] };
+  try { withFixtureConfig(threadFixtureLevel('5-74'), () => { const sim = new RealPlay('5-74', 1); sim.useRealInput(); sim.stand(RING_ROW.bow - 700, RING_ROW.up); f(sim); }); } finally { delete DIRECT_LEVELS['5-74']; setDifficulty('normal'); }
+}
+/** run right until he has stopped by himself; frames it took */
+const untilStop = (sim: RealPlay) => { let f = 0; while (!(web(sim).look.is === 'on' && Math.abs(sim.p.vx) < 1) && f++ < 200) sim.frame({ right: true }); assert.ok(f < 200, 'he stops by himself'); return f; };
+
+for (const set of ['normal', 'easy'] as const) {
+  test(`THE BOW IS SEEN (${set}): he who holds right the whole way stops by himself, sees all of it, hears the line, and runs on with the thumb never lifted`, () => toTheBow(set, (sim) => {
+    const seen = new Set<string>(), still: string[] = [];
+    let t = 0, stopped = 0, bowedAt = 0, past = 0, least = Infinity;
+    for (; t < 30 * 20 && !past; t++) {
+      sim.frame({ right: true });
+      const w = web(sim), d = RING_ROW.bow - sim.p.x;
+      if (w.bowSt.phase !== 'gone' && w.bowSt.phase !== 'wait' && w.bowSt.phase !== 'up') least = Math.min(least, d);
+      if (w.look.is === 'on') {
+        stopped++;
+        seen.add(w.bowSt.phase);
+        if (Math.abs(sim.p.vx) < 1) still.push(w.bowSt.phase);
+        const c = sim.e.camera;
+        if (w.bowSt.phase === 'bow') assert.ok(RING_ROW.bow + 40 < c.x + c.viewportWidth && RING_ROW.bow - 40 > c.x && sim.p.x > c.x, 'the spider and he are both on the screen as it bows');
+      }
+      if (!bowedAt && (sim.e.moments as string[]).includes('bow')) bowedAt = t;
+      if (d < -300) past = t;
+    }
+    assert.deepEqual(['look', 'bow', 'held', 'rise'].filter((q) => !still.includes(q)), [], `seen standing still: ${[...new Set(still)].join(', ')}`);
+    assert.ok(stopped / 30 > 2 && stopped / 30 < 3, `he stands to look ${(stopped / 30).toFixed(2)} s`);
+    assert.ok(least >= BOW.shy, `never nearer than ${Math.round(least)} px while it is down`);
+    assert.ok(past && past - bowedAt < 30 * 3, `on by himself, ${((past - bowedAt) / 30).toFixed(2)} s from the bow's end to 300 px past it`);
+    assert.ok(sim.said.some((l) => l.text === 'It bowed. Why did it bow?'), 'Dot says it');
+    // (once only: back the other way and past the place again, he is never stopped)
+    for (let f = 0; f < 200; f++) { sim.frame({ left: true }); assert.notEqual(web(sim).look.is, 'on'); }
+  }));
+
+  test(`THE BOW, a thumb that wants out (${set}): a jump, the other way, or a thumb lifted and put down again has him moving within 0.2 s, at every moment of it`, () => {
+    for (const after of [0, 8, 20, 40, 60]) for (const way of ['jump', 'back', 'again'] as const) toTheBow(set, (sim) => {
+      untilStop(sim);
+      for (let f = 0; f < after; f++) sim.frame({ right: true });
+      assert.equal(web(sim).look.is, 'on', `still looking ${after} frames on`);
+      if (way === 'again') { for (let f = 0; f < 3; f++) sim.frame({}); assert.equal(web(sim).look.is, 'on', 'a lifted thumb leaves him looking'); }
+      const x = sim.p.x, y = sim.p.y;
+      let f = 0;
+      do { sim.frame(way === 'jump' ? { right: true, press: f === 0, jump: true } : way === 'back' ? { left: true } : { right: true }); f++; } while (f < 30 && !(way === 'jump' ? sim.p.y < y - 8 : way === 'back' ? sim.p.x < x - 4 : sim.p.x > x + 4));
+      assert.ok(f <= 6, `${way}, ${after} frames in: moving after ${f} frames`);
+      for (let k = 0; k < 60; k++) { sim.frame(way === 'back' ? { left: true } : { right: true }); assert.notEqual(web(sim).look.is, 'on', 'once only'); }
+    });
+  });
+}
+
+test('the bow: he stops only in quiet: a creature near it, and he runs by; the maker refuses one laid there', () => {
+  toTheBow('normal', (sim) => {
+    sim.e.enemies.push({ id: 1, type: 'beetle', x: RING_ROW.bow + 300, y: RING_ROW.up, vx: 0, vy: 0, width: 40, height: 40, hp: 1, maxHp: 1 } as never);
+    for (let f = 0; f < 60; f++) { sim.frame({ right: true }); assert.notEqual(web(sim).look.is, 'on'); }
+  });
+  assert.match(bowFaults({ x: 2000, floor: 700 }, [{ id: 1, x: 0, y: 700, width: 3000, height: 100, type: 'solid' } as never], [{ x: 2400, y: 690 }])[0], /a creature at 2400, 400 px from it/);
+  assert.deepEqual(bowFaults({ x: 2000, floor: 700 }, [{ id: 1, x: 0, y: 700, width: 3000, height: 100, type: 'solid' } as never], [{ x: 2700, y: 690 }, { x: 2100, y: 1200 }]), []);
 });
 
 test('a line on a moment no row of the level publishes is refused, and the maker names it', () => {
