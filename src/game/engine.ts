@@ -14,7 +14,7 @@ import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
-import { FERN_HMM, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { FERN_HMM, hintHere, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -70,8 +70,9 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
-import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
+import { ropesToTeach, lessonAhead, cutsStory, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId, type LessonScene } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
+import { tickPlay } from './playTimers.ts';
 import { gameSpeed, startingLives } from './assist.ts';
 import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, SIM_DTS, DOWN_SECS } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
@@ -1968,6 +1969,8 @@ export class GameEngine {
           this.update(sdt);
           if (timed) tUpd += performance.now() - u0;
         }
+        // (the stage's own clock for the cards over it: playTimers.ts)
+        tickPlay(dt * 1000);
       }
       if (!this.isPaused && this.hitstopTimer <= 0 && recorder.on) this.watchGlitches(now);
       // paused (the menu, a find's note, the help offer): the stage is drawn once, still, and then left alone until play resumes or it must
@@ -3824,8 +3827,9 @@ export class GameEngine {
       // the lines meant for them)
       // (none while he swims in calm water: 6-7's warning about the dirty pit past the well came while he swam in the clean water, and
       // talked over his first-swim lines; it waits until he is out, still before the pit)
-      // (several passed in one frame, as when a run starts from a later flag: only the last is said, and only it counts as heard, so a
-      // line nobody saw is not lost for good)
+      // (several due in one frame: each is said, in the stage's order, and Dot's queue takes them one after another; ENG-WATCH3. A run that
+      // starts from a later flag passes every line before it at once: of those, whose place is far behind him (hintHere), only the last is
+      // said, and only what is said counts as heard, so a line nobody saw is not lost for good)
       // (a rolled stage's tip waits for his feet inside its section's height band, in the air or not: StageHint.band, R-165.236)
       // (his feet are the engine's y (heroPoint.ts); the band is built from floor tops, gen2/pipeline.ts tipBand, and the level check's
       //  tipReach walks his feet as y: adding his height read him 48 px low, ENG-MIDPLAY)
@@ -3833,7 +3837,7 @@ export class GameEngine {
       const due = p.swim ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on))));
       for (const h of due) {
         h.shown = true;
-        if (h !== due[due.length - 1]) continue;
+        if (h !== due[due.length - 1] && !hintHere(h, p.x, feet)) continue;
         // said once per stage on this device: not again on a replay or a retry (tipMemory.ts)
         const id = `tip:${h.text}`;
         if (tipHeard(this.currentStage.config.id, id)) continue;
@@ -8314,6 +8318,43 @@ export class GameEngine {
     } else this.panelShow(h.line === was);
   }
 
+  /** what the lessons are picked from: where he is, what is on screen and the stage's things (lessons.ts pickLesson, lessonAhead) */
+  private lessonScene(): LessonScene {
+    const p = this.player, cam = this.camera, st = this.currentStage;
+    return {
+      px: p.x,
+      py: p.y,
+      view: { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight },
+      enemies: this.enemies,
+      collectibles: this.collectibles,
+      // (World 5's silk lines are taught by its own tip, in silk words, with the let-go said while he swings: w5Lines.ts w5.silk. The
+      // vine lesson's "Flick up into the vine to grab it" came at 5-4's first silk line, QA v198)
+      vines: this.w5 ? (this.lessonVines ??= this.vines.filter((v) => !v.silk)) : this.vines,
+      platforms: this.platforms,
+      checkpoints: st.checkpoints ?? [],
+      rivers: st.rivers ?? [],
+      ropes: this.skills.has('shimmy') ? (this.ropesTaught ??= ropesToTeach(this.ropes, this.ropesHung)) : [],
+      hanging: !!p.hanging,
+      hp: p.hp,
+      maxHp: p.maxHp,
+      rooms: this.kit?.roomSpans,
+      ownTeach: this.cast?.traps.length ? this.underTrap : undefined,
+      travel: this.mode.travel,
+    };
+  }
+
+  /**
+   * ENG-WATCH3: is a first-time lesson he has not had due within `px` of his way on (lessons.ts lessonAhead), or waiting for him to be safe?
+   * Dot's guide asks it before a wayside story card starts (it reads the stage only then, a few times a second at most: DotGuide.tsx)
+   */
+  public lessonSoon(px: number): boolean {
+    const st = this.currentStage;
+    if (this.isGameOver || this.mc || this.exitTotemReached || st.arena || st.config.secret || this.boss || !lessonsOn()) return false;
+    const seen = (this.lessonSeen ??= lessonsSeen());
+    if (this.lessonWaiting && !seen.has(this.lessonWaiting.id) && cutsStory(this.lessonWaiting.id)) return true;
+    return !!lessonAhead(this.lessonScene(), seen, px);
+  }
+
   /** look for the first of something new ahead of the hero a few times a second; when one is there, stop and let the app explain it */
   private lessonTick() {
     // (Meeca's stage has no Dot and no lesson cards: her own thoughts teach it, meecaPlay.ts)
@@ -8356,30 +8397,7 @@ export class GameEngine {
       }
     }
     if (this.lessonWaiting && (seen.has(this.lessonWaiting.id) || lessonStale(this.lessonWaiting.id, state) || this.gameTime - this.lessonWaiting.at > 8)) this.lessonWaiting = null;
-    const cam = this.camera;
-    const picked = pickLesson(
-      {
-        px: p.x,
-        py: p.y,
-        view: { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight },
-        enemies: this.enemies,
-        collectibles: this.collectibles,
-        // (World 5's silk lines are taught by its own tip, in silk words, with the let-go said while he swings: w5Lines.ts w5.silk. The
-        // vine lesson's "Flick up into the vine to grab it" came at 5-4's first silk line, QA v198)
-        vines: this.w5 ? (this.lessonVines ??= this.vines.filter((v) => !v.silk)) : this.vines,
-        platforms: this.platforms,
-        checkpoints: st.checkpoints ?? [],
-        rivers: st.rivers ?? [],
-        ropes: this.skills.has('shimmy') ? (this.ropesTaught ??= ropesToTeach(this.ropes, this.ropesHung)) : [],
-        hanging: !!p.hanging,
-        hp: p.hp,
-        maxHp: p.maxHp,
-        rooms: this.kit?.roomSpans,
-        ownTeach: this.cast?.traps.length ? this.underTrap : undefined,
-        travel: this.mode.travel,
-      },
-      seen,
-    );
+    const picked = pickLesson(this.lessonScene(), seen);
     // a swinging vine within reach is taught now, ahead of a card still waiting and after only a short breather from the last lesson:
     // grabbing, pumping and letting go are all needed the moment he jumps for it (QA, 1-6, 2026-10-26: a gap card just before the vine
     // left the swing's lesson waiting until after his first let-go)

@@ -1,0 +1,137 @@
+/**
+ * ENG-WATCH3 job 2 (0.10.17's known fault, REL-49): DOT'S CARDS TAKE TURNS.
+ *   1. A wayside story card does not start with a first-time lesson due ahead inside its reading time: it waits, then shows once, whole.
+ *      4-7 on the page: way.4-7 up at x 29,509, cut 4.1 s into its 7.5 s by the first climb's lesson at 31,576, back whole at 34,526.
+ *   2. Card timers run on the game's clock, never the wall's (DotGuide.tsx, GoalCard.tsx): on a phone at a third of the speed the same
+ *      play says the same lines in the same places. (The play itself, on the page: tools/inspect/linesPage.mjs.)
+ *   3. Several stage lines due in one frame are each said, in order; only the ones whose place is behind him are not.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import './headlessDom.ts';
+import { RealPlay } from './realPlay.ts';
+import { GuideQueue, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
+import { LESSONS, lessonDotLine, type LessonId } from './lessons.ts';
+import type { StageHint } from './protoStage.ts';
+
+const WAY: GuideLine = { key: 'story:half', text: "Dot turns her bare patch away so it won't show. It shows.", kind: 'story', who: 'Petal', source: 'story', waitMs: 60000 };
+type Eng = {
+  player: { x: number; y: number; vx: number; vy: number; grounded: boolean };
+  camera: { x: number; y: number; viewportWidth: number; viewportHeight: number };
+  proto: { hints: StageHint[] };
+  platforms: Array<{ x: number; y: number; width: number }>;
+  lessonSeen: Set<LessonId> | null;
+  lessonSoon?(px: number): boolean;
+  callbacks: { onGuide: (text: string, s: number, passed?: boolean) => void };
+};
+
+/** the page's queue, the wayside card due at x `wayX`, a lesson fired at `lessonX`, he runs on at `speed`; what was up, and for how long */
+function play(o: { wayX: number; lessonX: number; speed: number; frame: number }) {
+  const q = new GuideQueue(true, 30000);
+  q.readDone = true;
+  q.fadeK = 3;
+  q.seesScreen = true;
+  const climb = lessonDotLine('climb', 'screen')!;
+  const shows: Array<{ key: string; x: number; up?: number }> = [];
+  let sent = false, way = false;
+  for (let t = 0; t <= 120000; t += o.frame) {
+    // (due 5 s in: past the stage's calm first seconds, CALM.startMs)
+    const x = o.wayX - 5 * o.speed + (o.speed * t) / 1000;
+    if (!way && x >= o.wayX) { way = true; q.push(WAY, t); }
+    if (!sent && x >= o.lessonX) { sent = true; q.push(climb, t); }
+    const env: TickEnv = { danger: false, moveCount: () => (x > o.lessonX + 1500 ? 1 : 0), px: x, lessonSoon: (l) => !sent && o.lessonX - x <= (o.speed * (600 + readMs(l.text))) / 1000 };
+    q.tick(t, env);
+    for (const e of q.drain()) {
+      if (e.type === 'start') shows.push({ key: e.show.line.key, x: Math.round(x) });
+      else { const s = [...shows].reverse().find((r) => r.key === e.show.line.key)!; s.up = Math.round(t - e.show.startedAt); }
+    }
+    if (q.cur && !q.cur.onScreen) q.onScreen(t);
+  }
+  return shows;
+}
+
+test("1. 4-7's shape: the wayside card waits for the climb lesson due 4 s ahead, then shows once, whole", () => {
+  const shows = play({ wayX: 29509, lessonX: 31576, speed: 504, frame: 1000 / 30 });
+  const way = shows.filter((s) => s.key === WAY.key);
+  assert.equal(way.length, 1, `once: ${JSON.stringify(shows)}`);
+  assert.ok(shows.findIndex((s) => s.key === WAY.key) > shows.findIndex((s) => s.key.startsWith('lesson:climb')), 'after the lesson');
+  assert.ok(way[0].up === undefined || way[0].up >= readMs(WAY.text), `whole: up ${way[0].up} ms of ${readMs(WAY.text)}`);
+});
+
+test('1. pin: with no lesson due inside its reading time it starts at once, as before', () => {
+  const shows = play({ wayX: 29509, lessonX: 29509 + 6000, speed: 504, frame: 1000 / 30 });
+  assert.equal(shows[0].key, WAY.key);
+  assert.ok(shows[0].x - 29509 < 60, `at x ${shows[0].x}`);
+});
+
+test("1. the engine sees 4-7's climb lesson coming from where way.4-7 is due, and not once he has had it", () => {
+  const e = new RealPlay('4-7', 1).e as unknown as Eng;
+  const p = e.player;
+  const ask = (from: number, had: LessonId[]) => {
+    // (the page's x was in a leap: the last ground he left before it)
+    const under = e.platforms.filter((q) => q.x <= from && q.width >= 60).sort((a, b) => b.x + b.width - (a.x + a.width)).find((q) => q.x + q.width <= from + 400)!;
+    const x = Math.min(from, under.x + under.width - 20);
+    Object.assign(p, { x, y: under.y, vx: 0, vy: 0, grounded: true });
+    e.camera.x = x - e.camera.viewportWidth / 2;
+    e.camera.y = under.y - e.camera.viewportHeight / 2;
+    e.lessonSeen = new Set(had);
+    return e.lessonSoon?.((504 * (600 + readMs(WAY.text))) / 1000);
+  };
+  assert.equal(ask(29509, ['checkpoint', 'fruit']), true, 'the first climb is ahead');
+  const all = (Object.keys(LESSONS) as LessonId[]);
+  assert.equal(ask(29509, all), false, 'every lesson had: nothing holds the card');
+});
+
+test("2. a card's life is on the game's clock: DotGuide.tsx and GoalCard.tsx keep no card timer on the wall's", () => {
+  // (what may read the wall clock: how often the page is MEASURED (safeNow, the HUD's pieces), the finger's trail over a card, the one-time
+  //  Skip tips button's guard against a stray thumb and its note, and the browser's own frame call. None of them decides what is said, when)
+  const may = /skipAt\.current|setSkipArmed|setToast|const t = performance\.now\(\);|publishRoom\(|raf = requestAnimationFrame\(tick\)/;
+  const wall = /performance\.now|Date\.now|setTimeout|setInterval/;
+  const found: string[] = [];
+  for (const f of ['../components/dot/DotGuide.tsx', '../components/hud/GoalCard.tsx']) {
+    fs.readFileSync(new URL(f, import.meta.url), 'utf8').split('\n').forEach((l, i) => {
+      const t = l.trim();
+      if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*') || !wall.test(t) || may.test(t)) return;
+      found.push(`${f.split('/').pop()}:${i + 1} ${t.slice(0, 110)}`);
+    });
+  }
+  assert.deepEqual(found, [], "a card's timer on the wall clock: use run.play (the stage's time) or playTimers.ts");
+  // (and her flight is not read against the frame's own time)
+  const src = fs.readFileSync(new URL('../components/dot/DotGuide.tsx', import.meta.url), 'utf8');
+  assert.ok(!/\(now - run\.flyT0\)/.test(src), "her flight runs on the stage's time");
+});
+
+test('2. the play timers: they count the stage played, whatever the frames, in order, and a cleared one never fires', async () => {
+  const { clearPlayTimer, setPlayTimer, tickPlay } = await import('./playTimers.ts');
+  for (const steps of [1, 3]) {
+    const fired: string[] = [];
+    let n = 0;
+    setPlayTimer(() => fired.push(`b@${n}`), 1000);
+    setPlayTimer(() => { fired.push(`a@${n}`); setPlayTimer(() => fired.push(`c@${n}`), 500); }, 100);
+    const gone = setPlayTimer(() => fired.push('gone'), 200);
+    clearPlayTimer(gone);
+    // (one or three steps a page frame: the engine tells the time a step at a time)
+    for (let f = 0; f < 60 / steps; f++) for (let k = 0; k < steps; k++) { n++; tickPlay(1000 / 30); }
+    assert.deepEqual(fired, ['a@3', 'c@18', 'b@30'], `${steps} step(s) a frame`);
+  }
+});
+
+test('3. two stage lines due in one frame are both said, in order; one laid far behind him is not', () => {
+  const r = new RealPlay('1-1', 1);
+  for (let i = 0; i < 30; i++) r.frame();
+  const e = r.e as unknown as Eng;
+  const said: string[] = [];
+  const was = e.callbacks.onGuide;
+  e.callbacks.onGuide = (text, s, passed) => { if (!passed) said.push(text); was(text, s, passed); };
+  const x = e.player.x;
+  const h = (text: string, at: number): StageHint => ({ x: at, text, pad: text, keys: text });
+  e.proto.hints.push(h('WATCH3 far behind', x - 5000), h('WATCH3 one', x - 40), h('WATCH3 two', x - 20));
+  for (let i = 0; i < 5; i++) r.frame();
+  assert.deepEqual(said.filter((t) => t.startsWith('WATCH3')), ['WATCH3 one', 'WATCH3 two']);
+  // (a run from a later flag: every line laid before it comes due at once; only the last is said, as ever)
+  said.length = 0;
+  e.proto.hints.push(h('WATCH3 far one', x - 9000), h('WATCH3 far two', x - 7000));
+  for (let i = 0; i < 5; i++) r.frame();
+  assert.deepEqual(said.filter((t) => t.startsWith('WATCH3')), ['WATCH3 far two']);
+});

@@ -64,10 +64,10 @@ test('pin: cut near its spot (he stands while the teach line is read), it still 
 });
 
 // Item 3 (the lead 3:38 PM): a 1 s showing that is then cut is not "seen". A wayside card does not START when the level's own line is laid
-// within a whole card's reach ahead of him (Dot's flight + the card's minimum at his speed, wholeHoldPx); it waits, its moment held,
+// within a whole card's reach ahead of him (Dot's flight + the card's reading time at his speed, storyHoldPx; ENG-WATCH3, it was the card's minimum); it waits, its moment held,
 // until that line is done, then shows once, whole. 4-7's shape: way.4-7 due at x 25,200, the warm-air teach laid at 25,500, he runs 285 px/s.
 test("item 3: the wayside card waits for the level's teach line laid just ahead, then shows once, whole, after it", async () => {
-  const { wholeHoldPx } = await import('./dotGuide.ts');
+  const { storyHoldPx } = await import('./dotGuide.ts');
   const q = new GuideQueue(true, 30000);
   q.readDone = true;
   q.fadeK = 3;
@@ -81,7 +81,7 @@ test("item 3: the wayside card waits for the level's teach line laid just ahead,
     const x = xAt(t);
     if (Math.abs(t - 5000) < 17) q.push(WAY, t);
     if (!warmPushed && x >= laidAt) { warmPushed = true; q.push(WARM, t); }
-    q.tick(t, { danger: false, moveCount: () => 0, px: x, laidWhole: () => !warmPushed && laidAt - x >= 0 && laidAt - x <= wholeHoldPx(speed) });
+    q.tick(t, { danger: false, moveCount: () => 0, px: x, laidWhole: () => !warmPushed && laidAt - x >= 0 && laidAt - x <= storyHoldPx(WAY, speed, speed) });
     for (const e of q.drain()) ev.push({ key: e.show.line.key, type: e.type, t, x, ...(e.type === 'end' ? { why: e.why } : {}) });
     if (q.cur && !q.cur.onScreen) q.onScreen(t);
   }
@@ -100,7 +100,7 @@ test('item 3 pin: with no level line laid ahead, the wayside card starts at once
 });
 
 test('item 3 guard (the lead 3:57 PM): a held wayside card never starts within the goal lesson\'s ask distance of the door', async () => {
-  const { wholeHoldPx } = await import('./dotGuide.ts');
+  const { storyHoldPx } = await import('./dotGuide.ts');
   const { GOAL_ASK_PX } = await import('./lessons.ts');
   const q = new GuideQueue(true, 30000);
   q.readDone = true;
@@ -115,7 +115,7 @@ test('item 3 guard (the lead 3:57 PM): a held wayside card never starts within t
     const x = xAt(t);
     if (Math.abs(t - 5000) < 17) q.push(WAY, t);
     if (!warmPushed && x >= laidAt) { warmPushed = true; q.push(WARM, t); }
-    q.tick(t, { danger: false, moveCount: () => 0, px: x, laidWhole: () => !warmPushed && laidAt - x >= 0 && laidAt - x <= wholeHoldPx(speed), nearGoal: () => door - x <= GOAL_ASK_PX });
+    q.tick(t, { danger: false, moveCount: () => 0, px: x, laidWhole: () => !warmPushed && laidAt - x >= 0 && laidAt - x <= storyHoldPx(WAY, speed, speed), nearGoal: () => door - x <= GOAL_ASK_PX });
     for (const e of q.drain()) if (e.type === 'start' && e.show.line.key === WAY.key) starts.push(x);
     if (q.cur && !q.cur.onScreen) q.onScreen(t);
   }

@@ -10,7 +10,7 @@ import { lessonDotLine, lessonOfLine, lessonSaidBy, goalNear, goalTooNear, lesso
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
-import { countedText, FADE_K, GUIDE, GuideQueue, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
+import { countedText, FADE_K, GUIDE, GuideQueue, isUrgent, repeatHoldPx, storyHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
@@ -19,6 +19,7 @@ import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine
 import { dotAwayFromGuide, emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
 import { viewMid } from '../../game/heroPoint.ts';
 import { foeMid } from '../../game/watchReach.ts';
+import { PHYS } from '../../game/physics.ts';
 import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
   aheadRect,
@@ -155,6 +156,8 @@ function frameStyles(dotW: number): Record<string, FrameStyle> {
 }
 
 const FLY_MS = GUIDE.flyMs;
+/** the engine is asked whether a lesson is due ahead at most this often (ms of play): it looks at the stage as often itself (lessonTick) */
+const LESSON_ASK_MS = 200;
 const LEAVE_AFTER_MS = 1600;
 /** with another line waiting, she stays this long before flying off */
 const LINGER_MS = 4000;
@@ -226,8 +229,10 @@ class GuideRun {
   replay = false;
   /** when her bubble last moved off Pokey (performance.now ms) */
   awayAt = -1e9;
-  /** the bubble of the line that just ended fades until then (performance.now ms) */
+  /** the bubble of the line that just ended fades until then (run.play ms) */
   fadeUntil = 0;
+  /** the line (its n) fading out: its bubble is taken down once run.play passes fadeUntil (-1: none) */
+  fadeN = -1;
   /** how long he has been in the air (ms of play), not holding on */
   airMs = 0;
   /** the camera was showing something last frame */
@@ -276,6 +281,10 @@ class GuideRun {
   state: 'away' | 'flying' | 'there' | 'leaving' = 'away';
   fromX = 0;
   fromY = 0;
+  /** milliseconds of the stage played (v.t), whatever holds her reading clock (`clock`: he is hurt, a story panel): her flight and a
+   *  card's fade run on it */
+  play = 0;
+  /** when she set off (run.play) */
   flyT0 = 0;
   endedAt = -1e9;
   dsx = -100;
@@ -314,6 +323,18 @@ class GuideRun {
   };
   /** the goal's lesson waiting with him already inside its floor: it may not start (lessons.ts goalTooNear; ENG-47FIX job 2) */
   late = (l: GuideLine): boolean => lessonOfLine(l) === 'shrine' && goalTooNear(this.view);
+  /** (ENG-WATCH3) the level's own line is laid ahead inside this card's reading time: a wayside card waits for it */
+  laidWhole = (l: GuideLine): boolean => laidSoon(this.view.hints, this.view.px, this.view.travel === 'right' ? 1 : this.view.travel === 'left' ? -1 : 0, storyHoldPx(l, this.view.vx, PHYS.maxRun));
+  /** (ENG-WATCH3) and a first-time lesson due there: asked of the engine only while a wayside card waits, at most LESSON_ASK_MS apart */
+  private lessonAt = -1e9;
+  private lessonWas = false;
+  lessonSoon = (l: GuideLine): boolean => {
+    if (this.play - this.lessonAt >= LESSON_ASK_MS || this.play < this.lessonAt) {
+      this.lessonAt = this.play;
+      this.lessonWas = !!this.engineNow?.()?.lessonSoon(storyHoldPx(l, this.view.vx, PHYS.maxRun));
+    }
+    return this.lessonWas;
+  };
   /** he is within the goal lesson's ask distance of the door: a held wayside card does not start (lessons.ts goalNear; ENG-47FIX) */
   nearGoal = (): boolean => goalNear(this.view);
   gone = (l: GuideLine): boolean => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, this.view);
@@ -324,7 +345,7 @@ class GuideRun {
   /** since when (her clock, ms) each want a line is about has been out of the camera's view (engine.ts wantInView) */
   private readonly wantOutSince = new Map<string, number>();
   /** the engine, for wantInView (DotGuide sets it each frame) */
-  engineNow: (() => { wantInView(id: string): boolean } | null) | null = null;
+  engineNow: (() => { wantInView(id: string): boolean; lessonSoon(px: number): boolean } | null) | null = null;
   /** (job 10) every want this line is about has been out of the view WANT_AWAY_MS: the line is over (TickEnv.away) */
   away = (l: GuideLine): boolean => {
     if (!l.about?.length) return false;
@@ -1036,7 +1057,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
         p.bub = null;
         run.state = 'flying';
-        run.flyT0 = performance.now();
+        run.flyT0 = run.play;
         run.fromX = run.dsx;
         run.fromY = run.dsy - (frame ? frame.h / 2 : 0);
         run.lastReplan = run.clock;
@@ -1056,7 +1077,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (3-4's hum: she stays in the light he makes while he thinks, dotLight.ts)
         if (v.light?.on && !v.flight) return;
         run.state = run.state === 'away' ? 'away' : 'leaving';
-        run.flyT0 = performance.now();
+        run.flyT0 = run.play;
         run.fromX = run.dsx;
         run.fromY = run.dsy;
         return;
@@ -1070,7 +1091,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.fromY = run.dsy;
       }
       run.state = 'flying';
-      run.flyT0 = performance.now();
+      run.flyT0 = run.play;
       run.sparkFade = 1;
     };
 
@@ -1118,6 +1139,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // the guide's clock: milliseconds of play (it stands still while paused, and holds while he is hurt)
       const dt = run.lastT < 0 ? 0 : Math.max(0, Math.min(100, (v.t - run.lastT) * 1000));
       run.lastT = v.t;
+      // (ENG-WATCH3: her flight with a card and its fade run on the stage's time too, never the wall's: on a slow phone a card landed after
+      //  less of the stage, so what came next, and where, was another play's)
+      run.play += dt;
+      if (run.fadeN >= 0 && run.play >= run.fadeUntil) {
+        const n = run.fadeN;
+        run.fadeN = -1;
+        setShow((s) => (s && s.n === n ? null : s));
+      }
       if (dt > 0) {
         // (and while a story panel holds play, and a breath after it: a card waiting keeps its time, ENG-CAM39 jobs 15 and 15b)
         if (!v.hurt && !storyWait) run.clock += dt;
@@ -1167,8 +1196,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and
         //  1:09 PM: dotTips laidSoon, dotGuide repeatHoldPx)
         laidSoon: () => laidSoon(v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0, repeatHoldPx(v.vx)),
-        // (ENG-47FIX item 3: a wayside card waits for the level's own line laid within a whole card's reach, dotGuide wholeHoldPx)
-        laidWhole: () => laidSoon(v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0, wholeHoldPx(v.vx)) };
+        // (ENG-47FIX item 3: a wayside card waits for the level's own line laid ahead; ENG-WATCH3: within its whole reading time, and for a
+        //  first-time lesson due there too: dotGuide storyHoldPx, engine.ts lessonSoon)
+        laidWhole: run.laidWhole, lessonSoon: run.lessonSoon };
       run.queue.tick(run.clock, run.lastEnv);
       // (a line up its minimum time is heard: its tip, its lesson and its thing are kept, DOT-1)
       run.dotSay.keep(run.clock);
@@ -1211,8 +1241,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
             run.endedAt = run.clock;
             // (its bubble fades out over 0.3 s, a move tip's too, rather than vanishing: DOT-17; a new line replaces it at once)
             const n = ev.show.n;
-            run.fadeUntil = now + BUBBLE_FADE_MS;
-            window.setTimeout(() => setShow((s) => (s && s.n === n ? null : s)), BUBBLE_FADE_MS);
+            run.fadeUntil = run.play + BUBBLE_FADE_MS;
+            run.fadeN = n;
           }
         }
       }
@@ -1249,7 +1279,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // (she stays on her perch a little longer when another line is waiting: not away and back again, DOT-17)
       if (!lit && !cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
         run.state = 'leaving';
-        run.flyT0 = now;
+        run.flyT0 = run.play;
         run.fromX = run.dsx;
         run.fromY = run.dsy - (p?.mode === 'perch' && frame ? frame.h / 2 : 0);
       }
@@ -1260,7 +1290,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       dotCut = toggle(dotRef.current, 'cut', away, dotCut);
       dotOn = toggle(dotRef.current, 'on', vis && !perched && !v.light?.held, dotOn);
       if (run.state === 'flying' && p) {
-        const u = Math.min(1, (now - run.flyT0) / FLY_MS);
+        const u = Math.min(1, (run.play - run.flyT0) / FLY_MS);
         const k = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
         spotNow(p, spot);
         // (a perch is her feet; in flight she is drawn from her middle)
@@ -1275,7 +1305,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           else placeBub(p);
         }
       } else if (run.state === 'leaving') {
-        const u = Math.min(1, (now - run.flyT0) / FLY_MS);
+        const u = Math.min(1, (run.play - run.flyT0) / FLY_MS);
         const ex = v.facing > 0 ? -60 : v.cssW + 60;
         run.dsx = run.fromX + (ex - run.fromX) * u;
         run.dsy = run.fromY - 140 * u * u;
@@ -1354,7 +1384,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
               p.wx = perch.x;
               p.wy = perch.y;
               run.state = 'flying';
-              run.flyT0 = now;
+              run.flyT0 = run.play;
               run.fromX = run.dsx;
               run.fromY = run.dsy;
             } else if (covered) {
@@ -1375,7 +1405,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           // (her bubble stays up while she flies to him: it went down and came up again, a blink in the reading, 8-2 at the rope post)
           p.follow = true;
           run.state = 'flying';
-          run.flyT0 = now;
+          run.flyT0 = run.play;
           run.fromX = run.dsx;
           run.fromY = run.dsy;
         }
@@ -1610,7 +1640,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
           tail.style.display = p.mode === 'pokey' ? 'none' : '';
         }
-      } else if (bub && bubIn && !cur && now < run.fadeUntil) {
+      } else if (bub && bubIn && !cur && run.play < run.fadeUntil) {
         bubOut = toggle(bub, 'out', true, bubOut);
         // (still on screen while it fades where it last stood: a finger aimed at it is its, not a punch; dotCardHit.ts)
         cardTrail.note(run.lastBx, run.lastBy, run.bw, run.bh, now, run.trailN);

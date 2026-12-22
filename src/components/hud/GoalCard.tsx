@@ -15,6 +15,7 @@ import { ModeChip } from '../ModeChip.tsx';
 import { easeInLine } from '../../game/difficulty.ts';
 import { startGoalCard, type CardPhase } from './goalCardClock.ts';
 import { setIntroCardUp } from '../../game/introCard.ts';
+import { clearPlayTimer, setPlayTimer } from '../../game/playTimers.ts';
 
 /** stages whose full card has been shown this session (a retry gets the short one) */
 const SEEN = new Set<string>();
@@ -65,7 +66,8 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
       quick,
       holdMs,
       reducedMotion: reduced,
-      timers: { set: (fn, ms) => window.setTimeout(fn, ms), clear: (id) => window.clearTimeout(id) },
+      // (on the game's clock: Dot's lines wait for this card, so on a slow phone they wait as much of the stage; playTimers.ts, ENG-WATCH3)
+      timers: { set: setPlayTimer, clear: clearPlayTimer },
       // (where the counter is, so it shrinks into it)
       onShrink: () => {
         const me = ref.current?.getBoundingClientRect();

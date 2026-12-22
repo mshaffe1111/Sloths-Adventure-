@@ -14,7 +14,7 @@
  * Puzzles never give the answer on entry (polish report DOT-2): a puzzle's first line names the problem, and only struggle brings the
  * next one: a nudge that points at the piece, then (Help only, after more struggle) the move.
  */
-import type { TopicId } from './dotGuide.ts';
+import { LATE, type TopicId } from './dotGuide.ts';
 
 /**
  * The stage lines (dotLinesData ids) that introduce a mechanic, a creature or a hazard, by the thing they introduce. Tips says the
@@ -308,6 +308,15 @@ export function laidSoon(hints: readonly { x?: number; text: string; teach?: tru
     const ahead = dir === 0 ? Math.abs(h.x - x) : (h.x - x) * dir;
     return ahead >= 0 && ahead <= dist;
   });
+}
+
+/**
+ * ENG-WATCH3: is a stage line that has just come due still about HERE? Within LATE.px (a line's moment, dotGuide.ts) of where the stage lays
+ * it: its x, and its height where it waits for one. Several lines can come due in one frame: he fell past two, or a run starts from a later
+ * flag and passes every line before it at once. The ones that are here are each said (Dot's queue takes them in turn); the others are not.
+ */
+export function hintHere(h: { x: number; belowY?: number; aboveY?: number }, x: number, feet: number): boolean {
+  return Math.abs(x - h.x) <= LATE.px && (h.belowY === undefined || feet - h.belowY <= LATE.px) && (h.aboveY === undefined || h.aboveY - feet <= LATE.px);
 }
 
 /**

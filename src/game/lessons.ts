@@ -554,6 +554,67 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   return null;
 }
 
+/** the lessons that come in over a story card before it is read (their line is `soon`, or the goal's: lessonStep): a harmless one waits
+ *  for the card to be read, so it holds nothing back */
+export const cutsStory = (id: LessonId): boolean => !HARMLESS_LESSONS.has(id) || GOAL_LESSONS.has(id);
+/** lessonAhead's steps along his way (px): under the narrowest place a lesson is picked in (the goal's ask band, GOAL_ASK_PX - GOAL_FLOOR_PX) */
+const AHEAD_STEP = 120;
+/** how far round a spot pickLesson can see a thing (px): the far edge of its reaches, for lessonAhead's window */
+const AHEAD_SEES = 900;
+/**
+ * ENG-WATCH3: the first lesson he has not had that comes due within `reach` px of his way on (0: none), and would come in over a story card
+ * (cutsStory). It asks pickLesson itself, stood on the ground at each step ahead of him, so what is due ahead is what the game will really
+ * pick there: no second list of places. His way on is the way the stage travels (left: the other way; up or down: the floors above or below
+ * him, a climb being about half his run's speed). The ground ahead may rise or fall as fast as it runs (a slope). A wayside story card asks
+ * it before it starts (dotGuide.ts TickEnv.lessonSoon): 4-7's was cut 4.1 s into its 7.5 s by the first climb's lesson.
+ */
+export function lessonAhead(s: LessonScene, seen: ReadonlySet<LessonId>, reach: number): LessonId | null {
+  if (!(reach > 0)) return null;
+  const skip = new Set(seen);
+  for (const id of HARMLESS_LESSONS) if (!GOAL_LESSONS.has(id)) skip.add(id);
+  const tower = s.travel === 'up' || s.travel === 'down';
+  const dir = s.travel === 'left' ? -1 : 1;
+  const vdir = s.travel === 'up' ? -1 : 1;
+  const x0 = tower ? s.px - AHEAD_SEES : Math.min(s.px, s.px + dir * reach) - AHEAD_SEES;
+  const x1 = tower ? s.px + AHEAD_SEES : Math.max(s.px, s.px + dir * reach) + AHEAD_SEES;
+  const at = (x: number) => x >= x0 && x <= x1;
+  const w: LessonScene = {
+    ...s,
+    hanging: false,
+    enemies: s.enemies.filter((e) => !e.defeated && at(e.x)),
+    collectibles: s.collectibles.filter((c) => at(c.x) || c.collected),
+    vines: s.vines.filter((v) => at(v.x)),
+    platforms: s.platforms.filter((p) => !p.broken && p.x <= x1 && p.x + p.width >= x0),
+    rivers: s.rivers.filter((r) => r.x0 <= x1 && r.x1 >= x0),
+  };
+  const due = (x: number, y: number): LessonId | null => {
+    const dx = x - s.px, dy = y - s.py;
+    const id = pickLesson({ ...w, px: x, py: y, view: { x0: s.view.x0 + dx, x1: s.view.x1 + dx, y0: s.view.y0 + dy, y1: s.view.y1 + dy } }, skip);
+    return id && cutsStory(id) ? id : null;
+  };
+  const here = due(s.px, s.py);
+  if (here) return here;
+  if (tower) {
+    for (const p of w.platforms) {
+      const d = (p.y - s.py) * vdir;
+      if (d < 0 || d > reach / 2) continue;
+      const id = due(Math.max(p.x, Math.min(p.x + p.width, s.px)), p.y);
+      if (id) return id;
+    }
+    return null;
+  }
+  for (let d = AHEAD_STEP; d < reach + AHEAD_STEP; d += AHEAD_STEP) {
+    const far = Math.min(d, reach);
+    const x = s.px + dir * far;
+    for (const p of w.platforms) {
+      if (p.x > x || p.x + p.width < x || Math.abs(p.y - s.py) > NEAR.dy + far) continue;
+      const id = due(x, p.y);
+      if (id) return id;
+    }
+  }
+  return null;
+}
+
 // ───────────────────────────── when a card may open ─────────────────────────────
 
 /**
