@@ -120,6 +120,18 @@ test("Meeca's trunk: a slide held at a carving spot waits a moment, then walks h
   assert.ok(x - sim.p.x > 80, `she walked ${(x - sim.p.x).toFixed(0)} px`);
 });
 
+test("7-4: the floor goes from under him with his thumb held, and on the slide the thumb still steers", () => {
+  setDifficulty('normal');
+  const sim = new RealPlay('7-4', 1), inp = sim.useRealInput();
+  const run = (sim.e as unknown as { slideRun: { phase: string; st: { crumbleX: number }; sim: { x: number } } }).slideRun;
+  sim.stand(run.st.crumbleX - 160, sim.p.y);
+  let k = 0;
+  for (; k < 30 * 8 && run.phase !== 'slide'; k++) sim.frame({ right: true });
+  assert.equal(run.phase, 'slide');
+  for (let i = 0; i < 6; i++) sim.frame({ right: true });
+  assert.ok(inp.state.right, 'the finger never lifted: the slide is steered right');
+});
+
 // EVERY WORLD 5 TOY, every lane's beats (a cloth he ducks under, a pour he dozes by, a chair that follows, a trolley, a spider's bow, rooms,
 // webs, moon steps ...): a thumb on the glass, right or slid down, hops now and then. After every frame the input still says what is held
 test('every World 5 toy, both settings: whatever a beat takes of a held thumb is given back the same frame', (t) => {
