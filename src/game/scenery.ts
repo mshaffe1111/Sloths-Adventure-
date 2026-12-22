@@ -5,6 +5,7 @@
  * parallax each frame. That lets the layers carry far more detail than we could afford to
  * draw live, which is what gives the scenes their depth and richness.
  */
+import { dropSoft, stampSoft } from './softStamp.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
 import { fitInkRow, inkTop } from './stripInk.ts';
@@ -1509,7 +1510,8 @@ function mistDrift(ctx: CanvasRenderingContext2D, look: Look, vw: number, vh: nu
   ctx.restore();
 }
 
-function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: number, vh: number) {
+/** `kept`: stamped at the screen's own pixels (softStamp.ts), on a level with a light row */
+function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: number, vh: number, kept = false) {
   const hs = heroScreen();
   if (!hs) return;
   const { col, a } = poolFor(look, world);
@@ -1519,7 +1521,8 @@ function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: 
   const q = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   const pic = poolSprite(col, a), y = hs.y - 36 - ry, rows = rowsToStop(y, ry * 2, pic.height);
-  if (rows === pic.height) ctx.drawImage(pic, hs.x - rx, y, rx * 2, ry * 2);
+  if (kept) stampSoft(ctx, 'pool', `${col}|${a}`, pic, hs.x - rx, y, rx * 2, ry * 2, (ry * 2 * rows) / pic.height);
+  else if (rows === pic.height) ctx.drawImage(pic, hs.x - rx, y, rx * 2, ry * 2);
   else if (rows > 0) ctx.drawImage(pic, 0, 0, pic.width, rows, hs.x - rx, y, rx * 2, (ry * 2 * rows) / pic.height);
   ctx.imageSmoothingQuality = q;
 }
@@ -2426,6 +2429,7 @@ function holdOnly(world: number, stems: string[]): void {
 export function startLightBackdrop(world: number, base: W5Mood | null, first?: string): void {
   lightBase = base;
   light = null;
+  dropSoft();
   dropGoing();
   if (base && first) showNamed(world, first);
 }
@@ -2655,7 +2659,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
           ctx.fillRect(0, 0, vw, vh);
         }
         mistDrift(ctx, look, vw, vh, time);
-        lanePool(ctx, look, world, vw, vh);
+        lanePool(ctx, look, world, vw, vh, true);
         return;
       }
       // (a set with no fit yet is not passed to: setLightBackdrop holds the passage; alone on screen it is drawn the raw way, as below)
@@ -2702,7 +2706,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         ctx.fillRect(0, 0, vw, vh);
       }
       mistDrift(ctx, look, vw, vh, time);
-      lanePool(ctx, look, world, vw, vh);
+      lanePool(ctx, look, world, vw, vh, true);
       return;
     }
     // In gameplay the strips are stamped from fits with the grade baked in (stripMode). Not while the set fades in over the stand-in sky
