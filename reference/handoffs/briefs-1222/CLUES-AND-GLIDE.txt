@@ -1,0 +1,17 @@
+FROM THE LEAD to every World 5 level (12-22). Two things.
+1. THE CLUE'S TEXT on the end card, under the title your page gave you. Final words; if one says something the story has not told yet at your
+   level (read the note pages and the clue before yours), do not change it, tell the lead.
+ 5-2 A Napkin: "Folded into a tiny sloth. Somebody practiced."
+ 5-3 A Napkin, Blown Away: "A list in neat writing: flour, sugar, one guest."
+ 5-4 A Bell Far Off: "One small ring, far ahead. It didn't sound like a spider's."
+ 5-5 An Orchid, Pressed Flat: "On the back, in small letters: FOR LATER. M."
+ 5-6 A Tag With His Name: "MR. POKEY, TABLE 1. The ink is old and dry."
+ 5-7 A Blanket, Folded: "Folded in a hurry. Somebody got up in time."
+ 5-8 One Grey Thread: "Fine, strong and grey. Nothing in the valley is grey."
+ 5-9 A Place Card: "MR. POKEY, in careful writing. It took someone several tries."
+2. FOUND BY DIRECT-54: with every leaf pad SHUT, a second jump and his own held leaf carry him over a web whose far bark is level with the near
+   one (452, 434 and 566 px in the draft), so the piece, even the turn, can be skipped by gliding. Their cure: far bark about 85 px higher
+   and a gap of 553 to 602 px; then 0 of 10 flights landed over. The same can happen to any thing that comes and goes or must be used:
+   light steps, half-breath bark, breathing steam, a chair as the step, the rail over the pool. EVERY LEVEL proves its own: the thing taken
+   away or shut, his best jump + second jump + held leaf from the best spot must NOT cross, both settings, in directLevel5N.test.ts.
+   Two roads one over the other: keep them within 215 px, so each is in sight from the other and the bots do not lose theirs.
