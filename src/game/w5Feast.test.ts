@@ -135,7 +135,7 @@ test('planted: a bad row of each piece, and the maker throws', () => {
   bad(JELLY_TOY, changed(J, 1, (b) => ({ jellies: [{ ...b.jellies![0], y: JELLY_ROW.top - 60 }] })), /no floor under its jellies/);
   // cookies: nothing under them; a low floor too deep to climb out of; a gap too wide
   bad(COOKIE_TOY, changed(C, 1, () => ({ cloths: [] })), /with it gone he could not go on/);
-  bad(COOKIE_TOY, changed(C, 3, (b) => ({ cloths: [{ ...b.cloths![0], y: b.cloths![0].y + 60 }] })), /he cannot climb out/);
+  bad(COOKIE_TOY, changed(C, 3, (b) => ({ cloths: [{ ...b.cloths![0], y: (b.cloths![0] as { y: number }).y + 60 }] })), /he cannot climb out/);
   bad(COOKIE_TOY, changed(C, 3, (b) => ({ cookies: [{ ...b.cookies![0], n: 2 }] })), /a gap of \d+ px in its row/);
   // the drop: no ledge, no cliff, the cliff the wrong way
   bad(FEAST_TOY, changed(F, 1, (b) => ({ cookieDrops: [{ ...b.cookieDrops![0], cliff: 860 }] })), /in reach of a jump/);

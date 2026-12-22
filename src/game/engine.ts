@@ -178,6 +178,7 @@ const STACK_FEET_MAX = 0.85;
 import { setGuideKeepOuts, type KeepOutBox } from './guideKeepOut.ts';
 import { recordCake } from './w5Kit.ts';
 import { SILK } from './w5Pads.ts'; // (ENG-W5E)
+import { newQuiet, stepQuiet, type QuietState } from './quietPlace.ts';
 import { DotRun } from './dotFlightRun.ts';
 import { SlideRun } from './w7SlideRun.ts';
 import { drawJarMeter, jarFrame, jarHeroImage, LanternRun } from './w8LanternRun.ts';
@@ -756,7 +757,8 @@ export class GameEngine {
   private drumStep() {
     const t = this.currentStage.tempo;
     // (a hum stage is drumless: its music is his notes and the band, humMusic.ts; the lead's ruling, 12-08)
-    if (!t || this.humMusic) return;
+    // (nor one that keeps its bar for its lianas alone: TempoSpec.silent)
+    if (!t || t.silent || this.humMusic) return;
     if (this.drumBeat?.t !== t) this.drumBeat = { t, b: { beats: t.beats, beat: tempoBeat(t, this.easy) } };
     // (the twist, ENG-29-e G1: doubled while his middle is inside a span the brief's mark laid, tempo.ts drumDoubled, on both settings)
     sound.drumTick(this.drumBeat.b, this.gameTime, drumDoubled(t, heroMid(this.player)));
@@ -1488,6 +1490,9 @@ export class GameEngine {
     this.passTips = [];
     this.pushLogs = this.platforms.filter((pl) => !!pl.push && !pl.art); // (a pushed boulder is World 4's to paint: w4Play.ts)
     this.w4 = this.proto?.w4 ? new W4Play(this.proto.w4, this.platforms, this.vines) : null;
+    // (a stage's quiet places, quietPlace.ts; ENG-W5E: the line's recording is fetched as the stage starts)
+    this.quietPlaces = this.currentStage.quiet?.length ? newQuiet(this.currentStage.quiet) : null;
+    if (this.quietPlaces) sound.warmQuiet();
     // (World 5's pieces, and soft ground wherever a stage lays it: w5Kit.ts SOFT)
     this.w5 = this.proto?.w5 || this.platforms.some((q) => q.soft) ? new W5Play(this.proto?.w5 ?? {}, this.platforms, this.vines) : null;
     // (ENG-W5E: the silk lines that let go are the engine's to catch, and never in the stage's own list of lianas, w5Pads.ts)
@@ -1906,6 +1911,7 @@ export class GameEngine {
     if (this.isRunning && (!this.isGameOver || this.down?.last)) this.report(false, 0, true);
     // the stage ended the normal way (cleared, restarted, left): nothing to come back to
     clearFlag();
+    if (this.quietPlaces) sound.quietPlace(false);
     // (the help ladder's counts and its grown steps go with the stage)
     if (this.grown.length) {
       const gone = (q: Platform) => !this.grown.includes(q);
@@ -2284,7 +2290,7 @@ export class GameEngine {
     // only in Meeca's stage it stayed true after leaving her stage on a carving spot, and later stages read curved swipes as circles, CT-20)
     (this.input as { carveSpot?: boolean }).carveSpot = !!this.mc?.carveSpot;
     // inside a bush a watcher's stretch hides him in: a slide down there hides him even mid-run (touchGestures.ts inCover)
-    this.input.inCover = !!this.proto?.watch && p.grounded && (this.proto.bushes ?? []).some((b) => !b.secret && !b.hanging && p.x > b.x + 10 && p.x < b.x + b.w - 10 && Math.abs(p.y - b.y) < 10);
+    this.input.inCover = !!this.w5?.rude?.cover || (!!this.proto?.watch && p.grounded && (this.proto.bushes ?? []).some((b) => !b.secret && !b.hanging && p.x > b.x + 10 && p.x < b.x + b.w - 10 && Math.abs(p.y - b.y) < 10)); // (ENG-W5G: or at a World 5 cloth's mouth)
     // on a trunk, a liana or a rope nothing carries him: what he does when he lets go is his own
     if (p.climbing || p.isVineSwinging || p.hanging) this.airDrive = newAirDrive();
     // the glide leaf is gone the moment he lands or grabs anything
@@ -2340,6 +2346,7 @@ export class GameEngine {
     if (this.arriving) this.frameArrive();
     // (ENG-W5E: a leaf-pad tune is watched whole from its bark, and while he crosses it)
     if (this.w5?.web && !this.camFrame) this.camFrame = this.w5.web.frame(this.player);
+    if (this.quietPlaces) this.stepQuietPlace(dt);
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
       this.humStep();
@@ -3124,12 +3131,12 @@ export class GameEngine {
         if (this.mossRide) this.mossFrame(dt);
         else {
         // --- Standard Ground / Aerial Movement ---
-        if (this.input.state.down && p.grounded) {
+        if (this.input.state.down && p.grounded && !this.w5?.rude?.ownDuck) {
           p.ducking = true;
           if (Math.abs(p.vx) <= PHYS.groundDec * dt) p.vx = 0;
           else p.vx -= Math.sign(p.vx) * PHYS.groundDec * dt;
         } else {
-          p.ducking = false;
+          p.ducking = !!this.w5?.rude?.creeping; // (ENG-W5G: under a World 5 cloth he creeps, low: the only floor creep there is)
 
           // the fog only decides the take-off: awake when he leaves the ground means the whole flight is awake (so a cloud that wakes
           // mid-jump can never drop him into the gap; it only weighs on jumps that start inside it)
@@ -3137,7 +3144,7 @@ export class GameEngine {
           const sleepy = this.drowsy > 0 && !(this.flightClear && !p.grounded);
           const speedMult = (p.activePowerUp === 'speed' ? 1.4 : 1.0) * (this.slowTimer > 0 ? 0.45 : 1) * (sleepy ? drowsySpeed(this.drowsy) : 1) * this.dragSpeed;
           let maxSpeed = PHYS.maxRun * speedMult * this.attackMoveMul();
-          const steer = this.inputGrace > 0 ? 0 : this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
+          const steer = this.inputGrace > 0 || this.w5Looks ? 0 : this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
           // touch jump help: a second jump taken with nothing steering pushes him forward until he lands or the thumb takes over
           let dir: -1 | 0 | 1 = steer;
           let leaning = false;
@@ -8610,7 +8617,7 @@ export class GameEngine {
     const cfg = this.currentStage.config;
     out.live = !this.isGameOver;
     out.flight = !!this.dotRun;
-    out.dotOut = !!this.w4?.dotOut();
+    out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut(); // (ENG-W5G: or at a ribbon)
     out.slide = !!this.slideRun?.sliding;
     out.lostWatch = !!this.currentStage.lostPlaces?.length;
     out.stageId = cfg.id;
@@ -9570,7 +9577,7 @@ export class GameEngine {
       if (under < Infinity) drawLandingShadow(ctx, p.x, p.y, under);
     }
     this.w4?.drawBack(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight }, this.currentStage.zones ?? [], this.platforms);
-    this.w5?.drawBack(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+    this.w5?.drawBack(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });
     this.drawCalmWater(ctx, false);
     this.lanternRun?.drawBack(ctx, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime);
     // (a pocket room's painted back wall, behind him, its things and the kit's pieces (a fern door's painted mouth): fernArt.ts)
@@ -11726,6 +11733,8 @@ export class GameEngine {
   private w5Steer: -1 | 0 | 1 = 0;
   private w5Poke = false;
   private w5PokeWas = false;
+  /** he has stopped by himself to look (w5Pads.ts looking, ENG-W5E): his thumb is read and left alone, so one still held carries him on */
+  private w5Looks = false;
   /**
    * World 5's soft seats (w5Play.ts, w5Kit.ts SOFT): the wiggle is read from his thumb first; while a seat holds him (sinking in, held,
    * popping off) his steering, jumping and attacks are not his, as in the puzzle kit's trap chair (kitControls)
@@ -11736,15 +11745,29 @@ export class GameEngine {
     const poke = inp.punchPressed || inp.jumpPressed || inp.kickPressed;
     this.w5Poke = poke && !this.w5PokeWas;
     this.w5PokeWas = poke;
+    this.w5Looks = !!this.w5!.web?.looking(this.w5Steer, inp.jumpPressed); // (ENG-W5E: he stops, once, to watch the spider bow)
     // (ENG-W5D: sniffing a cake he is held a moment; a Jump ends it there and then, and is his)
     const feast = this.w5!.feast;
     if (feast?.held && inp.jumpPressed) feast.breakOff();
-    if (!this.w5!.held && !feast?.held) return;
+    if (!this.w5!.held && !feast?.held) {
+      this.w5!.rude?.controls(inp, this.player); // ENG-W5G: under a cloth, or sat by a pour
+      return;
+    }
     Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
     this.jumpBufferTimer = 0;
     this.upIntent = 0;
     this.climbAssist = 0;
     this.atkQueue = null;
+  }
+
+  /** THE QUIET PLACES (quietPlace.ts; ENG-W5E): where he is says whether the music is away, asked again every step; a lost life inside one leaves
+   *  it as his place at the flag has it */
+  private quietPlaces: QuietState | null = null;
+  private stepQuietPlace(dt: number) {
+    const s = this.quietPlaces!, was = s.inside, r = stepQuiet(this.currentStage.quiet!, s, { x: this.player.x, moments: this.moments }, dt);
+    if (r.quiet && was < 0) sound.warmQuiet();
+    sound.quietPlace(r.quiet);
+    if (r.line) sound.quietLine(r.line);
   }
 
   private stepW5(dt: number) {
