@@ -163,17 +163,18 @@ test('HARDER, 1 and 3 (the lead, 12-22): never over 700 px from one thing he mus
   }
 });
 
-test('HARDER, 2 and 4: a miss is free in the first third and real from the first stump on, open water under it; on Easy bark one hop down; no creature, no wind, no rock; no floor under the water line; no soft ground on the road but what he hops or lands on', () => {
+test('HARDER, 2 and 4: a miss is free up to the third trolley (only the pond that lifts is open water) and a real drop from there on (the lead, 12-22); on Easy bark one hop down; no creature, no wind, no rock; no floor under the water line; no soft ground on the road but what he hops or lands on', () => {
   for (const s of SETTINGS) {
-    const st = generateStage(cfg(), s) as unknown as { enemies: unknown[]; zones?: unknown[]; proto: { w4?: unknown; cast?: unknown } };
+    const st = generateStage(cfg(), s) as unknown as { enemies: unknown[]; zones?: unknown[]; fallPrice?: unknown; proto: { w4?: unknown; cast?: unknown } };
     assert.equal(st.enemies.length, 0);
     assert.equal((st.zones ?? []).length, 0);
     assert.ok(!st.proto.w4 && !st.proto.cast);
     const M = MARKS_51[s], easy = s === 'easy';
     const ground = all(s, 'floors').filter((q) => !q.thin);
     const free = all(s, 'softWater');
-    assert.ok(Math.min(...M.drops.map((d) => d.x0)) > M.stumps.road.x && Math.min(...M.drops.map((d) => d.x0)) < 0.34 * M.exit.x, `${s}: the first real drop`);
-    assert.ok(M.drops.length >= 20, `${s}: ${M.drops.length} real drops`);
+    assert.ok(Math.min(...M.drops.map((d) => d.x0)) > M.trolleys[2].x1 && Math.min(...M.drops.map((d) => d.x0)) < M.trolleys[2].x1 + 300, `${s}: the first real drop`);
+    assert.ok(M.dips.length >= 20 && M.drops.length >= 8, `${s}: ${M.dips.length} free, ${M.drops.length} real`);
+    assert.ok(st.fallPrice, `${s}: a drop has no price (one heart and back on the ledge he left)`);
     for (const d of M.drops) {
       const under = ground.filter((q) => q.x0 < d.x1 && q.x1 > d.x0);
       if (!easy) { assert.deepEqual(under, [], `a real drop at ${d.x0} with a floor`); assert.ok(!free.some((w) => w.x0 < d.x1 && w.x1 > d.x0), `a real drop at ${d.x0} over a free pool`); }
@@ -221,7 +222,7 @@ test('a bough that gives: met first over bark, then over a real drop, two of the
   const M = MARKS_51.normal, beats = L('normal').beats;
   const real = M.crumbles.filter(([a, , y]) => M.drops.some((d) => a > d.x0 && a < d.x1 && Math.abs(d.y - y) < 2));
   assert.ok(M.crumbles.length - real.length >= 3 && M.crumbles.indexOf(real[0]) >= 3, 'taught over bark first');
-  assert.ok(real.length >= 5 && real.filter(([a]) => a > M.crux[0] && a < M.crux[1]).length === 2, `${real.length} over a real drop`);
+  assert.ok(real.length >= 4 && real.filter(([a]) => a > M.crux[0] && a < M.crux[1]).length === 2, `${real.length} over a real drop`);
   assert.deepEqual(stranded(beats, M.drops), []);
   // (the plant: the trolley's drop 60 px wider)
   const d = M.drops.find((q) => q.x0 > M.trolleys[2].x1 && q.x0 < M.trolleys[2].x1 + 300)!;
