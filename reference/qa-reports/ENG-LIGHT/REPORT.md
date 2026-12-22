@@ -1,6 +1,6 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
-**STATE, 12-22, 11:30 AM ET: built and pushed. Final code head 7b1fc0ca6c8546758a080f2d2377579533577000 on t-eng-light** (later commits hold only
+**STATE, 12-22, 11:27 AM ET: built and pushed. Final code head 7b1fc0ca6c8546758a080f2d2377579533577000 on t-eng-light** (later commits hold only
 stills, logs and this page).
 **EXACT NEXT STEP:** run the lock, seeds 1-12 and drawcheck once on 7b1fc0ca6 (or on J3). They were run on bea1a3c2a, one drawing change
 earlier (the pond: `stageArt.ts` and one line of `engine.ts`). My closing run on the last head was blocked by this session's auto mode, and I
@@ -91,5 +91,5 @@ call). The unit test holds the cause instead: over the finished view a mood lays
 - Two dev servers on one tree, or a poll that calls `window.__engine()` while a stage is being built, each made my shooter drop shots.
 
 ## Hours and cost
-Start line 9:48 AM ET, this page 11:30 AM ET: about 1 h 45 min of a 3 h budget. Cost not known to me: I did not look it up. The time went on
+Start line 9:48 AM ET, this page 11:27 AM ET: about 1 h 40 min of a 3 h budget. Cost not known to me: I did not look it up. The time went on
 gold to dusk (first delivery 9:59 AM), the walk-in forest, then the lead's faults from playing: beams, trunks, gaps, pond.
