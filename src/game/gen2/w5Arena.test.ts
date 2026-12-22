@@ -18,7 +18,7 @@ import { G } from '../protoStage.ts';
 import { RealPlay } from '../realPlay.ts';
 import { setDifficulty } from '../difficulty.ts';
 import { fastFloor, MODEL_FAST, modelStage } from '../stageTime.ts';
-import { generateAllLevels } from '../worldsData.ts';
+import { GARDEN_CONFIG } from '../../../tools/inspect/gardenToy.ts';
 import { findRoute } from '../../../tools/inspect/route.ts';
 import { findBeats, sampleRoute } from '../../../tools/inspect/beats.ts';
 import { actionTokens, cosine, deadTime, EASY_GAP, NORMAL_GAP, profile } from '../../../tools/inspect/analyze.ts';
@@ -32,7 +32,8 @@ import type { SectionTemplate } from './types.ts';
 import { W5_MANIFEST } from './worlds/w5.ts';
 import { ARENA, cakeRoom, GARDEN_GATES, teaRoom, TEA_RISE, W5_ARENA_SECTIONS, W5_ROOM_SECTIONS, W5A_ROOM_HINTS, W5A_TIPS, w5ArenaKit } from './worlds/w5Arena.ts';
 
-const LEVEL = generateAllLevels().find((l) => l.id === '5-9')!;
+/** (the old 5-9, under an id no level has since the direct level took its place) */
+const LEVEL = GARDEN_CONFIG;
 /** 5-9's own config: the gauntlet's designed goal (worldsData: 26), which the pipeline's top-up lays for; Easy is held to easyMode's 60% */
 const cfg = (_d?: Difficulty): LevelConfig => ({ ...LEVEL, unlocked: true });
 const SEEDS = Array.from({ length: 20 }, (_, i) => i + 1);
@@ -157,7 +158,7 @@ test("the arena's sections: every beat is ground the route crosses, each ends le
       const L = layLocal(t, planBudget(cfg(d), W5_MANIFEST, d), rngFor(3), false);
       assert.equal(L.exit.y, t.exitDy, `${t.id} ${d}: ends ${L.exit.y} px from where it began`);
     }
-    assert.ok(t.archetypes !== 'any' && t.archetypes.every((a) => a === 'gauntlet'), `${t.id}: 5-9's own (W5_ROOM_STAGES)`);
+    assert.ok(t.archetypes !== 'any' && t.archetypes.every((a) => a === 'gauntlet'), `${t.id}: the arena's own (a gauntlet)`);
   }
   for (const line of Object.values(W5A_TIPS)) assert.ok(words(line) < 10, line);
   for (const r of [cakeRoom, teaRoom]) for (const l of Object.values(r.room!.tips ?? {})) assert.ok(words(String(l)) < 10, String(l));

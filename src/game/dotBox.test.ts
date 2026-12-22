@@ -191,8 +191,8 @@ const MOMENTS: readonly Moment[] = [
   // (World 1's eagle: the bush to hide in is the spot he acts on; 1-7's own teach for it since the hand-built 1-7 was deleted, BUILD-17:
   // w1Arc17.ts LINES_17.bush)
   { stage: '1-7', layout: 0, hint: 'When the eagle screams, get in the green', at: 40 },
-  // (World 5: Dot's rules at the start of 5-2's full ask, the tables ahead; the old 5-2's wide gap went with it, DIRECT-52 12-22)
-  { stage: '5-2', layout: 0, hint: "Don't sit, don't eat", at: 200 },
+  // (World 5: the wide gap he must double-jump: 5-2's, its first since the direct 5-1)
+  { stage: '5-2', layout: 0, hint: 'A wide gap', at: 'lip' },
   // (the glide moment, World 4: the leaf's first glide, off the branch; its way ahead is the cone down and forward)
   { stage: '4-2', layout: 0, hint: 'Your leaf!', at: 'lip' },
   // (the ride moment, World 2: 2-6's teach on the millpond bank (w2Arc26.ts LINES_26.ride), where he stands when it goes up: the bank's

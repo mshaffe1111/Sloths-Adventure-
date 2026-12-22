@@ -14,7 +14,7 @@
  *                  blanket, and the night sheet of her new poses and the stage's props, meecaNightArt.ts), and Pell's and the soldiers'
  *                  clip sheets, and Flicker's (meecaArt.ts)
  *   kit-pieces     the puzzle kit's pieces and Pokey's carry poses (puzzleArt.ts), for a stage with puzzle rooms (the test room, 'kit',
- *                  World 1's rooms, World 2's W2_PUZZLES, World 3's W3_PUZZLES, gen2's 5-9), every World 3 and 4 stage (its dressing,
+ *                  World 1's rooms, World 2's W2_PUZZLES, World 3's W3_PUZZLES), every World 3 and 4 stage (its dressing,
  *                  artDress.ts)
  *   foe:<name>     a creature's sheets: its clip sheet if it has one (creatureAnim.ts) and its painted poses (spriteSheets.ts), by the
  *                  name sheetWarm.ts animOf gives it (a snake is 'goldsnake', a royal turtle 'guard'). A hand-built stage's are listed in
@@ -64,6 +64,7 @@
  */
 import { DRESS_NEW_URLS } from './dressNewData.ts';
 import { HAND_STAGES, W3_PUZZLES } from './protoStage.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { W2_PUZZLES, W2_STAGES } from './w2Stages.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
 import { SLIDE_STAGE_ID } from './w7Slide.ts';
@@ -127,6 +128,9 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  5), the pup and the salamanders draw from w39Art.ts's pictures ('w39': no sprite sheet), and its parades, chimney and hall mouth
   //  from friendsArt.ts's ('friends'); ENG-CAM39 job 11e: neither was preloaded, so the code stand-ins could show at the spawn)
   '3-9': ['foe:jaguar', 'w39', 'friends'],
+  // (5-8 the direct level, direct/level58.ts: the fern its album hides by (props2: a fern is a bush); no animal, its flowers, leaves, chair and pot
+  //  draw from World 5's own sheets)
+  '5-8': ['props2'],
   // (4-1 the direct level, direct/level41.ts: no animal, no bush; its gorge, lips, caps, mist, rocks, claw and panels draw from their own
   //  pictures, asked for by their pieces (gorgeArt.ts, w4Grit.ts, clawPiece.ts, StagePanel). The old 4-1's snake and bushes are gone)
   // (4-5 the direct level, direct/level45.ts: no animal, no prop sheet; its nets, knots and slit draw from their own pictures (netArt.ts,
@@ -134,13 +138,13 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (4-6 the direct level, direct/level46.ts: no animal, no prop sheet; her dives, wakes and tall falls draw from their own pictures
   //  (stageManifest 'dive-art'), its falls and gusts from World 4's kit. The old 4-6's snakes, eaglets and props are gone)
   // (5-1 the direct level, direct/level51.ts: no animal; its pieces draw from World 5's own sheets. The old 5-1's spiders are gone)
-  // (5-2 the direct level, direct/level52.ts: no animal. The old 5-2's spiders are gone)
-  // (5-3 the direct level, direct/level53.ts: no animal that hurts; the feast draws from its own pictures. The old 5-3's spiders are gone)
-  // (5-4 the direct level, direct/level54.ts: no animal that hurts; its web draws from World 5's own sheets)
-  '5-5': ['foe:spider'],
+  '5-2': ['foe:spider'],
+  '5-3': ['foe:spider'],
+  '5-4': ['foe:spider'],
+  // (5-5 the direct level, direct/level55.ts: no animal; its pieces draw from World 5's own sheets. The old 5-5's spiders are gone)
   '6-8': ['foe:frog', 'foe:tayra'], // Stilt Climb (w6Stages.ts): its animals
-  '5-7': ['foe:spider'],
-  '5-9': ['foe:spider'],
+  // (5-7 the direct level, direct/level57.ts: no animal; its pieces draw from World 5's own sheets. The old 5-7's spiders are gone)
+  // (5-9 the direct level, direct/level59.ts: no animal; its pieces draw from World 5's own sheets)
 };
 
 /**
@@ -170,7 +174,7 @@ export function genFoes(world: number): string[] {
 /** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion) */
 const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
 
-/** the gen2 stages that hold puzzle rooms (5-9's arena gates: the cake room, the tea room; 6-3, 6-6 and 6-7's rooms; 7-3 and 7-7's; 8-1,
+/** the gen2 stages that hold puzzle rooms (6-3, 6-6 and 6-7's rooms; 7-3 and 7-7's; 8-1,
  *  8-2 and 8-5's) */
 const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W5_ROOM_STAGES, ...W6_ROOM_STAGES, ...W7_ROOM_STAGES, ...W8_ROOM_STAGES]);
 
@@ -211,7 +215,11 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // with no hand-built plan left, rolled from its world's kit whatever the switch (stageGenerator.ts listedRoll, the same test): it
   // draws its STAGE_DRAWS row, never the old generator's whole set (1-7's bushes, props2, were never asked for, BUILD-17))
   const listed = !cfg.secret && !HAND_STAGES[cfg.id] && !!listedStage(cfg.id);
-  const built = !cfg.secret && ((sw.hand && (!!HAND_STAGES[cfg.id] || !!W2_STAGES[cfg.id])) || isGen2Stage(cfg) || listed);
+  // (a DIRECT level is one because the registry the game builds it from holds it, and needs no second list to be known here: 5-7 was in the
+  //  registry and not in HAND_STAGES, and got every animal the old generator could roll in World 5, sheets it can never show, about 100 MB
+  //  with their copies, and its own world's props late; ENG-LIGHT, 12-22)
+  const made = !!HAND_STAGES[cfg.id] || !!W2_STAGES[cfg.id] || !!DIRECT_LEVELS[cfg.id];
+  const built = !cfg.secret && ((sw.hand && made) || isGen2Stage(cfg) || listed);
   const hasKit = w === 1 || !!KIT_FRAMES[w];
   const out: string[] = [];
   // (as engine.ts decides paintKit: a hand-built stage always, any other with a kit of its own when painting is on, never a boss lair)

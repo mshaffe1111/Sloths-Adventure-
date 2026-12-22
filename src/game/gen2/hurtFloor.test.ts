@@ -14,16 +14,18 @@ import { PROMISES_11 } from './promises11.ts';
 import { GEN2_STAGES } from './game.ts';
 import { w5Kit } from './worlds/w5.ts';
 import { w1World } from './worlds/w1.ts';
-import { generateAllLevels } from '../worldsData.ts';
+import { GARDEN, GARDEN_CONFIG, plantGarden } from '../../../tools/inspect/gardenToy.ts';
 import { validateStage } from '../levelCheck.ts';
 import { RealPlay } from '../realPlay.ts';
 import { setDifficulty } from '../difficulty.ts';
 import type { Gen2Stage, WorldKit } from './types.ts';
 import type { Drop } from './verdicts.types.ts';
 
-const STAGE = '5-7';
+// (5-7, then 5-9, until each went direct, 12-22: any stage World 5's kit builds will do, so the garden toy)
+const STAGE = GARDEN;
+plantGarden();
 const ROW = { lesson: 'spikes', art: 'stub-spike', depth: [120, 130] as [number, number], clearStart: 900 };
-const cfg = { ...generateAllLevels().find((l) => l.id === STAGE)!, unlocked: true };
+const cfg = GARDEN_CONFIG;
 
 /** World 5's kit with every `pit` place marked `hurt`, and (unless `row` is false) its own hurtFloor row */
 function stubKit(row = true): WorldKit {
@@ -184,7 +186,7 @@ function play(setting: 'normal' | 'easy'): RealPlay {
   entry.kit = () => stubKit();
   try {
     // (the stage's shipped roll 1: on the stub kit it holds hollows; roll 0 lays no pit place)
-    const r = new RealPlay(STAGE, 1);
+    const r = new RealPlay(STAGE, 1, cfg);
     // (RealPlay stubs loseLife: the engine's own is put back, so a last heart is a real life lost)
     r.e.loseLife = Object.getPrototypeOf(r.e).loseLife;
     return r;

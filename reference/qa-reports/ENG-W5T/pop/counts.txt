@@ -1,0 +1,100 @@
+-- 5-1 normal trolley seat: sits 112, bad 0, never sat 0, stood in a block by the script 0
+-- 5-1 easy trolley seat: sits 112, bad 0, never sat 0, stood in a block by the script 0
+COUNTS 5-1 sits 224 bad 0
+-- 5-2 normal chair: sits 904, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 normal chair (carry): sits 256, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 normal chair (lip): sits 4, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 normal dining seat: sits 48, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 easy chair: sits 904, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 easy chair (carry): sits 128, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 easy chair (lip): sits 4, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 easy dining seat: sits 48, bad 0, never sat 0, stood in a block by the script 0
+COUNTS 5-2 sits 2296 bad 0
+after the cure, soft floors and beds, line A:
+-- 5-1 normal: soft 11, sits 42, bad 0
+-- 5-1 easy: soft 11, sits 42, bad 0
+COUNTS sits 84 bad 0 thrown over 300 px 0 skipped 0
+-- 5-2 normal: soft 37, sits 168, bad 0
+-- 5-2 easy: soft 34, sits 150, bad 0
+COUNTS sits 318 bad 0 thrown over 300 px 0 skipped 0
+-- 5-3 normal: soft 5, sits 30, bad 0
+-- 5-3 easy: soft 5, sits 30, bad 0
+COUNTS sits 60 bad 0 thrown over 300 px 0 skipped 0
+-- 5-4 normal: soft 5, sits 28, bad 0
+-- 5-4 easy: soft 18, sits 102, bad 0
+COUNTS sits 130 bad 0 thrown over 300 px 8 skipped 8
+before the cure, line A:
+-- 5-1 normal: soft 11, sits 42, bad 9
+-- 5-1 easy: soft 11, sits 42, bad 9
+COUNTS sits 84 bad 18 thrown over 300 px 0 skipped 0
+-- 5-2 normal: soft 37, sits 168, bad 3
+-- 5-2 easy: soft 34, sits 150, bad 3
+COUNTS sits 318 bad 6 thrown over 300 px 0 skipped 0
+-- 5-3 normal: soft 5, sits 30, bad 0
+-- 5-3 easy: soft 5, sits 30, bad 0
+COUNTS sits 60 bad 0 thrown over 300 px 0
+-- 5-4 normal: soft 5, sits 28, bad 19
+-- 5-4 easy: soft 18, sits 102, bad 84
+COUNTS sits 130 bad 103 thrown over 300 px 48 skipped 8
+
+J6, 5-5 to 5-9 (5-5 and 5-8 on line B 8bddd8854, 5-6 on df8ff2315, 5-7 on b47903001, 5-9 on d2731334f), before the cure and the shared check where it was not in yet:
+d56_5-6_pop_before.txt:-- 5-6 normal: soft 19, sits 102, bad 0
+d56_5-6_pop_before.txt:-- 5-6 easy: soft 19, sits 102, bad 0
+d56_5-6_pop_before.txt:COUNTS sits 204 bad 0 thrown over 300 px 8 skipped 0
+d56_5-6_seat_before.txt:-- 5-6 normal trolley seat: sits 0, bad 0, never sat 224, stood in a block by the script 0
+d56_5-6_seat_before.txt:-- 5-6 easy trolley seat: sits 0, bad 0, never sat 224, stood in a block by the script 0
+d56_5-6_seat_before.txt:COUNTS 5-6 sits 0 bad 0
+d57_5-7_pop_before.txt:-- 5-7 normal: soft 1, sits 0, bad 0
+d57_5-7_pop_before.txt:-- 5-7 easy: soft 1, sits 0, bad 0
+d57_5-7_pop_before.txt:COUNTS sits 0 bad 0 thrown over 300 px 0 skipped 0
+d57_5-7_seat_before.txt:-- 5-7 normal trolley seat: sits 28, bad 0, never sat 0, stood in a block by the script 0
+d57_5-7_seat_before.txt:-- 5-7 easy trolley seat: sits 28, bad 0, never sat 0, stood in a block by the script 0
+d57_5-7_seat_before.txt:COUNTS 5-7 sits 56 bad 0
+lineB_5-5_pop_before.txt:-- 5-5 normal: soft 1, sits 6, bad 3
+lineB_5-5_pop_before.txt:-- 5-5 easy: soft 1, sits 6, bad 3
+lineB_5-5_pop_before.txt:COUNTS sits 12 bad 6 thrown over 300 px 0 skipped 0
+lineB_5-5_seat_before.txt:COUNTS 5-5 sits 0 bad 0
+lineB_5-8_pop_before.txt:-- 5-8 normal: soft 43, sits 66, bad 48
+lineB_5-8_pop_before.txt:-- 5-8 easy: soft 48, sits 100, bad 82
+lineB_5-8_pop_before.txt:COUNTS sits 166 bad 130 thrown over 300 px 3 skipped 2
+lineB_5-8_seat_before.txt:-- 5-8 normal chair: sits 20, bad 0, never sat 0, stood in a block by the script 0
+lineB_5-8_seat_before.txt:-- 5-8 normal petal: sits 250, bad 4, never sat 2, stood in a block by the script 0
+lineB_5-8_seat_before.txt:-- 5-8 easy chair: sits 20, bad 0, never sat 0, stood in a block by the script 0
+lineB_5-8_seat_before.txt:-- 5-8 easy petal: sits 274, bad 4, never sat 2, stood in a block by the script 0
+lineB_5-8_seat_before.txt:COUNTS 5-8 sits 564 bad 8
+after:
+d56_5-6_pop_after.txt:-- 5-6 normal: soft 19, sits 102, bad 0
+d56_5-6_pop_after.txt:-- 5-6 easy: soft 19, sits 102, bad 0
+d56_5-6_pop_after.txt:COUNTS sits 204 bad 0 thrown over 300 px 8 skipped 0
+d56_5-6_seat_after.txt:-- 5-6 normal trolley seat: sits 0, bad 0, never sat 224, stood in a block by the script 0
+d56_5-6_seat_after.txt:-- 5-6 easy trolley seat: sits 0, bad 0, never sat 224, stood in a block by the script 0
+d56_5-6_seat_after.txt:COUNTS 5-6 sits 0 bad 0
+d57_5-7_pop_after.txt:-- 5-7 normal: soft 1, sits 0, bad 0
+d57_5-7_pop_after.txt:-- 5-7 easy: soft 1, sits 0, bad 0
+d57_5-7_pop_after.txt:COUNTS sits 0 bad 0 thrown over 300 px 0 skipped 0
+d57_5-7_seat_after.txt:-- 5-7 normal trolley seat: sits 28, bad 0, never sat 0, stood in a block by the script 0
+d57_5-7_seat_after.txt:-- 5-7 easy trolley seat: sits 28, bad 0, never sat 0, stood in a block by the script 0
+d57_5-7_seat_after.txt:COUNTS 5-7 sits 56 bad 0
+d59_5-9_pop_after.txt:-- 5-9 normal: soft 10, sits 30, bad 0
+d59_5-9_pop_after.txt:-- 5-9 easy: soft 11, sits 30, bad 0
+d59_5-9_pop_after.txt:COUNTS sits 60 bad 0 thrown over 300 px 2 skipped 0
+d59_5-9_seat_after.txt:-- 5-9 normal chair: sits 40, bad 0, never sat 0, stood in a block by the script 0
+d59_5-9_seat_after.txt:-- 5-9 normal chair (still): sits 2, bad 0, never sat 0, stood in a block by the script 0
+d59_5-9_seat_after.txt:-- 5-9 normal petal: sits 30, bad 0, never sat 0, stood in a block by the script 0
+d59_5-9_seat_after.txt:-- 5-9 easy chair: sits 40, bad 0, never sat 0, stood in a block by the script 0
+d59_5-9_seat_after.txt:-- 5-9 easy chair (still): sits 2, bad 0, never sat 0, stood in a block by the script 0
+d59_5-9_seat_after.txt:-- 5-9 easy petal: sits 36, bad 0, never sat 0, stood in a block by the script 0
+d59_5-9_seat_after.txt:COUNTS 5-9 sits 150 bad 0
+lineB_5-5_pop_after.txt:-- 5-5 normal: soft 1, sits 6, bad 0
+lineB_5-5_pop_after.txt:-- 5-5 easy: soft 1, sits 6, bad 0
+lineB_5-5_pop_after.txt:COUNTS sits 12 bad 0 thrown over 300 px 0 skipped 0
+lineB_5-5_seat_after.txt:COUNTS 5-5 sits 0 bad 0
+lineB_5-8_pop_after.txt:-- 5-8 normal: soft 43, sits 66, bad 48
+lineB_5-8_pop_after.txt:-- 5-8 easy: soft 48, sits 100, bad 78
+lineB_5-8_pop_after.txt:COUNTS sits 166 bad 126 thrown over 300 px 0 skipped 2
+lineB_5-8_seat_after.txt:-- 5-8 normal chair: sits 20, bad 0, never sat 0, stood in a block by the script 0
+lineB_5-8_seat_after.txt:-- 5-8 normal petal: sits 250, bad 4, never sat 2, stood in a block by the script 0
+lineB_5-8_seat_after.txt:-- 5-8 easy chair: sits 20, bad 0, never sat 0, stood in a block by the script 0
+lineB_5-8_seat_after.txt:-- 5-8 easy petal: sits 274, bad 4, never sat 2, stood in a block by the script 0
+lineB_5-8_seat_after.txt:COUNTS 5-8 sits 564 bad 8
+(5-8's petals: 'again' is ENG-W5H's own rule, he is sat again while he stays on one)

@@ -60,6 +60,8 @@ const ROWS_0107: Record<string, StageSpec> = {
   '3-8': { type: 'vine_runner', name: 'Thorn Vine Swing', desc: 'Swing past the thorn vines without touching the thorns.', goal: undefined },
   // (DIRECT-45, 12-17: 4-5 went direct as an ascent ('Together'); at 0.10.7 it was this stealth row, main bdd0b7720 stagePlan.ts World 4 row 5)
   '4-5': { type: 'stealth', name: "The Sovereign's Dive", desc: 'The Sky Sovereign is hunting. Stay under cover.', goal: undefined },
+  // (DIRECT-56, 12-22: 5-6 went direct as a sprint ('No Tea, Thank You'); at 0.10.7 it was this row)
+  '5-6': { type: 'relic_hunt', name: 'Where She Ran', desc: 'She got away from them here, for one night. Follow where she ran.', goal: undefined },
 };
 // (an id whose row changed type going direct (4-5: a stealth stage then, an ascent now) is found among every stage, and built from its
 //  0.10.7 row below (ROWS_0107); a missing id throws)

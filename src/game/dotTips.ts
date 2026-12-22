@@ -93,11 +93,13 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'w5.room': 'room',
   // ── /ENG-W5H ──
   'w5.chair': 'chair',
+  'hint.5-2.rules': 'chair',
   'w5.cake': 'cake',
   'w5.ate': 'cake',
   'w5.butler': 'butler',
   'w5.pot': 'pot',
   'w5.thread': 'thread',
+  'hint.5-2.doze': 'dozing',
   'w5.orchid': 'orchid',
   'w5.sway': 'orchid',
   'w5.cocoon': 'cocoon',

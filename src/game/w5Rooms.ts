@@ -18,6 +18,8 @@
 import type { Platform, PlayerState } from './types.ts';
 
 export const ROOM = {
+  /** no card goes up when he is this long or less from the next door at the speed he has (s) */
+  cardTime: 0.9,
   /** the most a room may be (world px): one upright phone screen wide; and no taller than the same phone held sideways shows whole, under
    *  the HUD, with Pokey still 42 css px tall (620 was tried: whole, but he was 39: bossCamera.ts frameWide at its widest) */
   w: 440, h: 460,
@@ -165,6 +167,32 @@ export function roomFaults(row: RoomsRow, st: { platforms: readonly Floorish[]; 
   return out;
 }
 
+// ───────────────────────────── a fall ─────────────────────────────
+
+/** has a fall at this height left the room by its foot: a miss */
+export const outOfFoot = (r: RoomRow, y: number): boolean => y > r.bottom + ROOM.under;
+/** how far left and right he may be in a room with his feet at y: its sides are walls to him, but for its door out while it is open there */
+export function roomSides(r: RoomRow, y: number): [number, number] {
+  const right = r.out.x >= r.door.x, open = !r.out.up && y <= r.out.floor + 10 && y >= r.out.floor - ROOM.doorHigh;
+  return [!right && open ? -Infinity : r.x0 + ROOM.side, right && open ? Infinity : r.x1 - ROOM.side];
+}
+/**
+ * Does a fall from (x, y) in one of these rooms only put him back at its door? Either it is the room's miss (no heart, no life: he is set
+ * down there), or he comes down on the very floor its door in stands on. He stands in the room there (W5Rooms.roomAt), its sides hold him on
+ * the way down; any other floor under him before its foot is passed, or an open door to fall out by, makes it a fall like any other. For
+ * what judges a fall on the stage as laid (levelCheck.ts). `foot`: how far past a floor's end his middle still stands on it
+ */
+export function fallsToDoor(rooms: readonly RoomRow[], x: number, y: number, floors: ReadonlyArray<Pick<Platform, 'x' | 'y' | 'width'>>, foot: number, from = x): boolean {
+  const r = rooms.find((q) => from >= q.x0 && from < q.x1 && y > q.top && y <= q.bottom);
+  if (!r) return false;
+  // (a door out at his height or under it is open to him somewhere on the way down)
+  const [lo, hi] = roomSides(r, y <= r.out.floor + 10 ? r.out.floor : y), at = Math.max(lo, Math.min(hi, x));
+  if (at < r.x0 || at >= r.x1) return false;
+  let first: Pick<Platform, 'x' | 'y' | 'width'> | null = null;
+  for (const f of floors) if (f.y > y && !outOfFoot(r, f.y) && at > f.x - foot && at < f.x + f.width + foot && (!first || f.y < first.y)) first = f;
+  return !first || (Math.abs(first.y - r.door.floor) < 1 && r.door.x > first.x && r.door.x < first.x + first.width);
+}
+
 // ───────────────────────────── the run ─────────────────────────────
 
 export interface RoomsHost {
@@ -219,6 +247,31 @@ export class W5Rooms {
   private crowdDone = false;
   /** the room he left last, and how long ago (s) */
   private left = { room: -1, t: 0 };
+  /** WHERE A LINE IS SAID (GuideLine.room, ENG-W5T): the room he is in, or the way between two rooms (-1, then -2, ...: each its own place) */
+  private here = -1;
+  private halls = 1;
+  /** the place he has just gone out of, till the engine takes it: its lines go with it, up or waiting */
+  private gone: number | undefined = undefined;
+  takeGone(): number | undefined {
+    const g = this.gone;
+    this.gone = undefined;
+    return g;
+  }
+  /** he will be through the next door before a card could be read: her flight in alone takes over half a second, and a card up for five frames
+   *  is a flicker. By his speed, so one who stands and thinks near a door still hears it */
+  atDoor(p: { x: number; y: number; vx: number }): boolean {
+    const r = this.row.rooms[this.at], soon = Math.abs(p.vx) * ROOM.cardTime;
+    // (`to`: how far on it is, the way out; past it is there. A hop at the door is at the door)
+    const near = (to: number, way: number, floor: number, still: number) => p.y < floor + 90 && p.y > floor - 200 && (to < still || (p.vx * way > 0 && to < soon));
+    if (r) { const way = r.out.x >= r.door.x ? 1 : -1; return near((r.out.x - p.x) * way, way, r.out.floor, 40); }
+    return this.row.rooms.some((q) => { const way = q.out.x >= q.door.x ? 1 : -1, to = (q.door.x - p.x) * way; return to > 0 && near(to, way, q.door.floor, 0); });
+  }
+  /** the place a line belongs to: where he is. Null: its thing stands in another room, so it is not said here (a room is one screen: the next one's
+   *  butler took the empty room's joke's turn, a door early); it is said once he is in that room */
+  lineRoom(thing?: { x0: number; x1: number; y: number }): number | null {
+    const i = thing ? this.roomAt((thing.x0 + thing.x1) / 2, thing.y) : -1;
+    return i < 0 || i === this.here ? this.here : null;
+  }
 
   constructor(readonly row: RoomsRow, platforms: readonly Platform[]) {
     this.count = row.rooms.map(() => 0);
@@ -260,10 +313,7 @@ export class W5Rooms {
   /** the room's sides are walls to him, but for its door out: he never drifts out of the picture from up in it, and the door he came in by
    *  has shut behind him */
   private hold(r: RoomRow, p: PlayerState): void {
-    const M = ROOM.side, right = r.out.x >= r.door.x;
-    const atOut = p.y <= r.out.floor + 10 && p.y >= r.out.floor - ROOM.doorHigh;
-    const open = atOut && !r.out.up;
-    const lo = !right && open ? -Infinity : r.x0 + M, hi = right && open ? Infinity : r.x1 - M;
+    const [lo, hi] = roomSides(r, p.y);
     if (p.x < lo) Object.assign(p, { x: lo, vx: Math.max(0, p.vx) });
     if (p.x > hi) Object.assign(p, { x: hi, vx: Math.min(0, p.vx) });
   }
@@ -329,6 +379,8 @@ export class W5Rooms {
         this.left = { room: this.at, t: 0 };
       }
       this.at = now;
+      this.gone = this.here;
+      this.here = now >= 0 ? now : -++this.halls;
       this.pendingMiss = null;
       if (now >= 0) {
         this.restart(now, h);
@@ -349,7 +401,7 @@ export class W5Rooms {
     this.record(r, h, dt);
     // THE MISSES
     let why = this.pendingMiss;
-    if (p.y > r.bottom + ROOM.under) why ??= 'fall';
+    if (outOfFoot(r, p.y)) why ??= 'fall';
     if (r.sit === 'wiggle' ? this.wasHeld && !h.held && !h.sat : h.held) why ??= 'sit';
     if (!why && r.touch?.some((b) => p.x + 14 > b.x0 && p.x - 14 < b.x1 && p.y > b.y0 && p.y - 70 < b.y1)) why = 'touch';
     this.wasHeld = h.held || (this.wasHeld && h.sat);
@@ -377,7 +429,7 @@ export class W5Rooms {
     for (const k of back) this.restart(k, h);
     // [ENG-W5F] (rooms back: the view goes there with him at once, as the crowd's does, never a slide past two rooms while his thumb is live)
     h.place(r.door.x, r.door.floor, { ...(to !== i ? { cut: true } : {}), facing: r.out.x >= r.door.x ? 1 : -1 });
-    if (to !== i) { this.at = to; this.left = { room: -1, t: 0 }; }
+    if (to !== i) { this.at = this.here = to; this.left = { room: -1, t: 0 }; }
     h.sfx('pop');
     this.begin(to);
   }

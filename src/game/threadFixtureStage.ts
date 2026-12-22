@@ -442,8 +442,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   candles: { id: CANDLES_TOY, layout: candlesToyLayout, from: '5-1', cfg: { asides: false } },
   // (ENG-W5G: 5-6's and 5-7's rude pieces, 5-50 to 5-54)
   ...Object.fromEntries(Object.entries(RUDE_TOYS).map(([k, t]) => [k, { id: t.id, layout: t.layout, from: '5-1', cfg: { asides: false, ...('travel' in t ? { travel: t.travel } : {}) } }])),
-  carry: { id: CH.CARRY_TOY, layout: (s) => CH.carryToyLayout(s), from: '5-1', cfg: { asides: false } },
-  lip: { id: CH.LIP_TOY, layout: (s) => CH.lipToyLayout(s), from: '5-1', cfg: { asides: false } },
+  // (ENG-W5T: a line said by the Butler who stands there)
+  voice: { id: VOICE_TOY, layout: voiceToyLayout, from: '5-1', cfg: { asides: false } },
   // ── ENG-W5H ── (5-8's moon steps and 5-9's rooms, on 5-1's config too)
   moon: { id: BREATH_MOON_TOY, layout: breathMoonToyLayout, from: '5-1', cfg: { asides: false } },
   wave: { id: WAVE_TOY, layout: waveToyLayout, from: '5-1', cfg: { asides: false } },
@@ -452,8 +452,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   crowd: { id: CROWD_TOY, layout: crowdToyLayout, from: '5-1', cfg: { asides: false } },
   // ── /ENG-W5H ──
   cookierun: { id: RUN_TOY, layout: (s) => runToyLayout(s), from: '5-1', cfg: { asides: false } },
-  // (ENG-W5T: a line said by the Butler who stands there)
-  voice: { id: VOICE_TOY, layout: voiceToyLayout, from: '5-1', cfg: { asides: false } },
+  carry: { id: CH.CARRY_TOY, layout: (s) => CH.carryToyLayout(s), from: '5-1', cfg: { asides: false } },
+  lip: { id: CH.LIP_TOY, layout: (s) => CH.lipToyLayout(s), from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 /** a toy's layout by its id, or null (heldThumb.test.ts plays every one; ENG-W5D) */

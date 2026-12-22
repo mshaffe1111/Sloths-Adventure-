@@ -25,7 +25,7 @@ test("World 5's own rows are every World 5 piece lay.ts builds: a new one is cou
   const src = readFileSync(new URL('./direct/lay.ts', import.meta.url), 'utf8');
   const line = src.split('\n').find((l) => l.includes('const w5Rows = '));
   assert.ok(line, 'lay.ts builds its World 5 lists in w5Rows');
-  const lists = [...line!.matchAll(/\.\.\.\((?:[^?]|\?\.)*\? (?:\{\} : )?\{ (\w+)/g)].map((m) => m[1]).sort();
+  const lists = [...line!.matchAll(/\.\.\.\([^?]*\? (?:\{\} : )?\{ (\w+)/g)].map((m) => m[1]).sort();
   assert.equal(lists.length, line!.split('...(').length - 1, `every list is read: ${lists.join(', ')}`);
   // (a list laid after that line, ENG-W5T's butlers and figures: `Object.assign(w5Rows, { name`; a new way of adding one is caught by the count)
   const after = [...src.matchAll(/Object\.assign\(w5Rows, \{ (\w+)/g)].map((m) => m[1]);
