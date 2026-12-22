@@ -443,7 +443,9 @@ test('two jumps: the first gap that wants them, said on the way to it as the mov
   assert.equal(gestureMove(DOT_LINES.find((r) => r[0] === LINE_IDS_52.two)![7], undefined), 'double');
   for (const s of SETTINGS) played(s, () => {
     const g = MARKS_52[s].two, say = all(s, 'says').find((q) => q.text === WORDS.two)!;
-    assert.ok(say.teach && g.x0 - say.x >= 500 && g.x0 - say.x <= 900, `${s}: said ${g.x0 - say.x} px before it`);
+    // (as he lands on the tabletop he leaves by: the lead's word)
+    const top = all(s, 'dining').find((d) => d.kind === 'table' && d.x1 === g.x0) as { x0: number };
+    assert.ok(say.teach && say.x === top.x0, `${s}: said at ${say.x}, the tabletop from ${top.x0}`);
     for (const two of [false, true]) {
       const sim = play();
       sim.stand(g.x0 - 150, g.y);

@@ -178,10 +178,10 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   }));
 
   // 4 THE STUMP AND THE CHAIR, down in the hollow; the road goes over it
-  beat('4 the stump and the chair', 1080, (at) => {
+  beat('4 the stump and the chair', 1110, (at) => {
     m.find = { x: at(620), y: 900 };
     return {
-      floors: [...fork('4', 900, [bough(at(110), at(345), 680), bough(at(450), at(700), 680), bough(at(805), at(990), 680)]), ground(at(0), at(910), 900), ground(at(910), at(990), 830), ground(at(990), at(1080), 760)],
+      floors: [...fork('4', 900, [bough(at(110), at(345), 680), bough(at(450), at(700), 680), bough(at(805), at(920), 680)]), ground(at(0), at(975), 900), ground(at(975), at(1040), 830), ground(at(1040), at(1110), 760)],
       chairs: [{ x0: at(110), x1: at(800), floor: 900, at: [at(260)], id: 'stump' }], stumps: [{ x: m.find.x, floor: 900, id: 'watched' }],
       petals: [petal(at(397), 680, 125), petal(at(752), 680, 125), petal(m.find.x - 92, 900, 66), petal(m.find.x + 92, 900, 66)],
     };
@@ -206,8 +206,8 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     const y = 420, far = at(1110), chain = [...backs(at(500), y, 1, 2), table(at(690), 190, y, 1), ...backs(at(1195), y, 2, 3, 1)], end = at(1195) + 2 * NEXT + DINING.backW / 2;
     m.two = { x0: at(880), x1: far, y: y - DINING.tops[0], bed: 530 };
     return {
-      floors: [ground(at(0), at(880), y), ground(at(880), far, m.two.bed), easy ? ground(far, at(1540), y) : bough(far, end, y), ...hard(ground(end + 95, at(1540), y)), ground(at(1540), at(1630), 360)],
-      softBeds: [{ kind: 'mossBed', x: at(995), floor: m.two.bed, take: 'A' }], says: [{ x: at(330), text: LINES_52.two, teach: true }],
+      floors: [ground(at(0), at(880), y), ground(at(880), far, m.two.bed), easy ? ground(far, at(1540), y) : ground(far, far + 60, y), ...hard(bough(far + 60, end, y), ground(end + 95, at(1540), y)), ground(at(1540), at(1630), 360)],
+      softBeds: [{ kind: 'mossBed', x: at(995), floor: m.two.bed, take: 'A' }], says: [{ x: at(690), text: LINES_52.two, teach: true }],
       dining: [table(at(140), 250, y, 1), ...chain],
       petals: [petal(at(265), y - 56), ...overBacks(at(500), y, 1, 2), petal(at(935), y - 56, 120), petal(at(1020), y - 56, 150), ...overBacks(at(1195), y, 2, 3, 1)],
     };
@@ -236,7 +236,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
 
   // 5d RED LIGHT, GREEN LIGHT, for real: chairs on the boughs, the drop at each end
   beat('5d chairs on the boughs', 1450, (at) => ({
-    floors: [...pit(at(0), at(90), 615), over(at(90), at(685), 615), ...pit(at(685), at(800), 600), over(at(800), at(1450), 600)],
+    floors: [...pit(at(0), at(90), 615), over(at(90), at(685), 615), ...pit(at(685), at(800), 600), over(at(800), at(1390), 600), ground(at(1390), at(1450), 600)],
     chairs: [{ x0: at(220), x1: at(570), floor: 615, at: [at(370)], lane: 'right', id: 'bough' }, { x0: at(910), x1: at(1330), floor: 600, at: [at(1020), ...hard(at(1220))], lane: 'left', carry: true, id: 'boughs' }],
     petals: [petal(at(45), 615, 110), petal(at(370), 615, 150), petal(at(740), 610, 115), petal(at(1020), 600, 150), petal(at(1220), 600, 150)],
   }));
@@ -279,7 +279,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   });
   // 7b THE LONG WAY DOWN: no road under it any more
   beat('7b the long way down', 1390, (at) => ({
-    floors: [...pit(at(0), at(95), easy ? 715 : 665), over(at(95), at(420), easy ? 715 : 665), ...pit(at(420), at(535), 655), over(at(535), at(1165), 655), ground(at(1165), at(1390), 700)],
+    floors: [...pit(at(0), at(95), easy ? 715 : 665), over(at(95), at(420), easy ? 715 : 665), ...pit(at(420), at(535), 655), over(at(535), at(1105), 655), ground(at(1105), at(1165), 655), ground(at(1165), at(1390), 700)],
     chairs: [{ x0: at(645), x1: at(1045), floor: 655, at: [at(745), ...hard(at(945))], lane: 'right', carry: true, id: 'down' }],
     petals: [petal(at(47), 665, 110), petal(at(270), easy ? 715 : 665), petal(at(482), 660, 110), petal(at(745), 655, 150), ...hard(petal(at(945), 655, 150))],
   }));
