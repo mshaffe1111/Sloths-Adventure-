@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 11:00 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 11:28 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -45,31 +45,31 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane beside it. Briefs' commit b701f4950. All started 9:22 AM, Opus 5.6.
 | Lane | Session | Branch | State | Then |
 |---|---|---|---|---|
-| REL-50 | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | 409e875ba PLAYED BY THE LEAD both ways, good; load time 1.23x/1.21x on 60 reps ACCEPTED (line 1.25x); takes AIRREACH 86fcc9c0e + STEPFOOT 5eca5adf1, then closed | full set green ~1:30 PM, Matt's "push" |
-| ENG-W5JOIN | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | J2 2e1dd3fc6172fa1d49a59cd736a7045c99751304; J2+W5G+W5T 73b573545deae4ae0534d4af5b35195cf25c7634 (5-6, 5-7) | J3 ~12:30 |
-| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | NEW JOB: levelcost.ts (straight runs, tries lost, the crux) | 11:35, to all nine levels |
-| ENG-AIRREACH | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | 86fcc9c0e final; then the thin-bough trap in the level check | 11:45 |
-| ENG-STEPFOOT | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | 5eca5adf1 final; black slabs cure | hash, then rest |
-| ENG-W5T | session_01FhBbYNPXPHK3rPFZSTBsJV | t-eng-w5t | e9d618b04; Butler speaks, line after N s, figure row, rocking cup | J3 |
-| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | bough bot, rescue spot; sweep running | JOIN |
-| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | on J2; HARDER pass | preview ~12:15 |
-| DIRECT-52 | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | whole level 909671279; HARDER pass | list 11:35 |
-| DIRECT-53 | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | whole level on J2 e092e869a; old 5-3 goes (ruling A); HARDER pass | list 11:35 |
-| DIRECT-54 | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | played by the lead both ways, YES + notes, but nothing at stake; HARDER pass | list 11:35; first for Matt's link |
-| DIRECT-55 | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | laying, hard from the start | 11:45 |
-| DIRECT-56 | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | whole level 9400002c9; HARDER pass on 73b573545 | list 11:35 |
-| DIRECT-57 | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | whole tree plays b05bc704f, eleven storeys; HARDER pass | 11:45 |
-| DIRECT-58 | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | whole level bdbe34a37; HARDER in data, then J3 | J3 |
-| DIRECT-59 | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | stairwell plan e06da199d GO; HARDER from room 6 on | foot and top now, rooms on J3 |
-| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | the tree with its own paint, 4 rough spots | 5-7, 5-9 |
-| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | 24902ea51 first laugh + sky tint, bar running | J3 |
-| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 830ebd9b he stops to see the bow, bar running | J3, then rest |
-| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | ff6e84ff7 | bar, then 5-9's shared door |
-| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | 096de8c0c rail waits for its guest | look commit, bar |
-| ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | 36f945f2e; quiet walk closes the card; validateStage | freeze by noon |
-| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | a302010df ACCEPTED; upright strip top and foot, webs, candles | J3 |
+| REL-50 | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | FROZEN d980947425313604d8d095ad8a5208c1b762943c, PLAYED BY THE LEAD both ways on the built page (adult Normal upright 200.5 s, kid Easy sideways 192.9 s, 0 hearts); full set running; PR text drafted 735544bb8 | all green ~12:05 PM, then Matt's "push" |
+| ENG-W5JOIN | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | J3 be2394940642d4145ddc046413bc69a1db321b66 (not pushed), bar running; one known red (w5Pads 10, cured by W5E 873946f19 in the next) | J3 ~12:30, then J4 |
+| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | levelcost.ts out 0ce6bb227, rooms counted 6e225f4b0 | table of nine levels 12:45 |
+| ENG-AIRREACH | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | walk-under check: real live fault found at 3-9 x 19250 (OPEN, later release); scope World 5 on | hash, then rest |
+| ENG-STEPFOOT | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | 44e8265f7 final (black slabs) | rest |
+| ENG-W5T | session_01FhBbYNPXPHK3rPFZSTBsJV | t-eng-w5t | 71d5dc0db a fall costs a heart / a life / back to the last rest | Butler's voice, timed line, rocking cup, roll sound |
+| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | 4f146e915 bough + rescue; human eye built, pieces alone forgive nearly all | eye's hash 12:15, jump let go too early, rest |
+| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | dc8799d0b HARDER in, last pond the crux | preview ~12:15 |
+| DIRECT-52 | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | 8f53a7792 kid 2, adult 0, Easy 0, crux at 79%; child 11 too many, expert 6 being traced | J3, stills, lead plays |
+| DIRECT-53 | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | ba4eec400 26 real drops, kid 3, adult 1.5, Easy 0; still 59 s straight | J3, under 15% straight, stills |
+| DIRECT-54 | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | b72484575 kid 3.5, adult 1, Easy 0, 8% straight; last polish; LEAD PLAYING IT NOW | first for Matt's link |
+| DIRECT-55 | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | 74204ffd2 adult 2, kid 1.5 (too easy), crux 82%; third leap onto a crumbling bough allowed | re-count with fall: rest |
+| DIRECT-56 | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | 37b47a16c hot tea + rail pour laid; ribbon's line a must; opening re-laid | tea look, bar |
+| DIRECT-57 | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | e82beaae7; great tree accepted, hard storeys | stills 1, 4, 7 by 11:50 |
+| DIRECT-58 | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | b96136a1b opening and ending tightened | J3, then the lead plays it |
+| DIRECT-59 | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | ccf8841d6 all rooms written, bots cured, room 10 against him | J3 |
+| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | 2ce0003f1 carry, lip, room reset | seeds, stills, bar |
+| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | 3ad3d6aaf cookie run over a drop; drawcheck, 648 toy runs, lock green (REPORTED) | 422 files ~11:55, then rest |
+| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 873946f19 rooms rule, web in gold (seen) | bar tail, then rest |
+| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | 93992048d shared door | bar, then rest |
+| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | f549dd397 hot tea + butler over the rail; SENT BACK: tea amber not red, leaf over his head | look, bar, more ways up for 5-7 to 1:27 |
+| ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | 384cf5b1a bots in 5-9's rooms, 26 of 27 | bar tail, then rest |
+| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | 7b1fc0ca6 pond seen, good; lock/seeds/drawcheck NOT RUN on it (its session refused the run), J4's bar covers | candles' far strip, then rest |
 | ENG-SWIM | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | 7e945a0ce, bar once, then rest | Matt feels it |
-| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | 0b3987507 ten lairs parked; now World 5's picture memory (5-4 632 MB, 4-8 460) | cause 11:30, numbers 12:15 |
+| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | cures for World 5's picture memory (5-4 605 MB vs 4-8 495) | numbers ~12:15 |
 | ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | both creates ready cfe2703297ceb2c31d43dfebc9274c89a76bb2ba, at most $8.94 | WAITS FOR MATT'S "ready" |
 SCOUT-W6 DONE: Matt's page https://claude.ai/artifact/E3Ha64rC2nVs6M8xRPLJBY waits for his picks.
 THE LEAD: a look at every lane every 30 minutes; the 5-6 plan due; plays each build before Matt sees it (tools/testlink/botTape.ts + tapeplay.mjs on the built page).
