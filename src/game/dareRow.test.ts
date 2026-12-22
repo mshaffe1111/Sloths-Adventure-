@@ -17,6 +17,7 @@ import { playedRoute } from './stageTime.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { clearFlag, flagFor } from './flagResume.ts';
 import { mergeBest } from './stageBest.ts';
+import { confirmHeard, forgetSent, tipKept } from './tipMemory.ts';
 import { DARE_TEACH, steamPeriod } from './w5Dare.ts';
 import { W5_DOT_LINES, W5_THING_TIPS } from './w5Lines.ts';
 import { FIRST_OF } from './dotTips.ts';
@@ -120,6 +121,42 @@ test('Easy: a taken post saves him once more, then no more', () => {
   assert.equal(dare(r).count.carries, 1);
 });
 
+test('put back at a post that is his rest, its moment comes once he stands there: never at a flag, a picked post or the bud; its line once a save', () => {
+  const RESTED = 'orchid:rested', SAY = 'A line of the level.';
+  const has = (r: RealPlay) => eng(r).moments.includes(RESTED);
+  const back = (r: RealPlay) => { eng(r).respawnAtCheckpoint('pit'); assert.ok(!has(r), 'not in the put-back itself'); run(r, 0.4); assert.ok(!has(r), 'nor before he has stood there'); run(r, 0.6); };
+  const toy = (id: string, s: S) => { const L = DARE_TOYS[id](s); L.beats[0].says = [...(L.beats[0].says ?? []), { x: 40, text: SAY, story: 'Pokey', on: RESTED }]; return L; };
+  const start = (id: string, s: S): RealPlay => {
+    setDifficulty(s);
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: toy(id, 'normal'), easy: toy(id, 'easy') }] };
+    try { return withFixtureConfig(threadFixtureLevel(id), () => new RealPlay(id, 1)); } finally { delete DIRECT_LEVELS[id]; }
+  };
+  const said = (r: RealPlay): number => { let n = 0; const e = r.e as unknown as { sayLaid(t: string, ...a: unknown[]): unknown }, was = e.sayLaid.bind(e); e.sayLaid = (t, ...a) => { if (t === SAY) n++; return was(t, ...a); }; (r as unknown as { saidN: () => number }).saidN = () => n; return n; };
+  const count = (r: RealPlay) => (r as unknown as { saidN: () => number }).saidN();
+  forgetSent();
+  // (the start, then a kept post: only the post; and the line is said there, once, though he is put back twice)
+  let r = start(POSTS_TOY, 'normal'); said(r);
+  back(r); assert.ok(!has(r), 'the start is no post');
+  r.stand(POSTS_ROW.b, G); run(r, 0.4); back(r);
+  assert.ok(has(r) && Math.abs(r.p.x - POSTS_ROW.b) < 1, 'put back at the post');
+  eng(r).respawnAtCheckpoint('pit'); run(r, 1.2);
+  assert.equal(count(r), 1);
+  confirmHeard(SAY); // (as the page does once its bubble has been up: dotSay.ts)
+  assert.ok(tipKept(POSTS_TOY, `tip:${SAY}`));
+  // (a second play of the stage in the same save: the moment comes, the line does not)
+  r = start(POSTS_TOY, 'normal'); said(r); r.stand(POSTS_ROW.a, G); run(r, 0.4); back(r);
+  assert.ok(has(r)); assert.equal(count(r), 0, 'once a save');
+  // (a plain flag; a picked post)
+  r = start(POSTS_TOY, 'normal'); r.stand(POSTS_ROW.flag, G); run(r, 0.4); back(r); assert.ok(!has(r), 'a flag is no post');
+  r = start(POSTS_TOY, 'normal'); takeAt(r, POSTS_ROW.a); back(r); assert.ok(!has(r), 'picked, it is no rest');
+  // (Easy: the bud saves him, and says nothing)
+  r = start(POSTS_TOY, 'easy'); takeAt(r, POSTS_ROW.a); back(r); assert.ok(Math.abs(r.p.x - POSTS_ROW.a) < 1 && !has(r), 'the bud');
+  // (a woken wilted post is a rest)
+  r = start(DARE_TOY, 'normal'); takeAt(r, DARE_ROW.a); takeAt(r, DARE_ROW.wilted, 1010); back(r);
+  assert.ok(Math.abs(r.p.x - DARE_ROW.wilted) < 1 && has(r), 'the woken post');
+  forgetSent();
+});
+
 test('GIVE ONE BACK: a wilted post sleeps for who carries none; planted it saves him, and that orchid leaves his count', () => {
   const r = play(DARE_TOY, 'normal');
   const y = DARE_ROW.farY;
@@ -160,6 +197,8 @@ test('the phone app killed and opened again: the rest, the orchids and the plant
     b = again();
     assert.ok(Math.abs(b.p.x - DARE_ROW.wilted) < 3);
     assert.deepEqual(dare(b).count, { picked: 1, carries: 0, of: 2 });
+    run(b, 1.2);
+    assert.ok(!eng(b).moments.includes('orchid:rested'), 'opened again at his post, he was not put back by a fall');
     // (Easy's bud is not spent by the phone)
     clearFlag();
     a = play(DARE_TOY, 'easy'); a.stand(DARE_ROW.flag, G); run(a, 0.4); takeAt(a, DARE_ROW.b);
