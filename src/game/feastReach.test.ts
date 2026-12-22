@@ -54,3 +54,15 @@ test('a petal by a stump is his when he stops there, and the search stops', () =
     assert.deepEqual(r.missed.map((c) => `${c.type} ${Math.round(c.x)},${Math.round(c.y)}`), [], s);
   }
 });
+
+test('the floor under a bridge of jellies counts as buried, and a floor beside one does not', () => {
+  setDifficulty('normal');
+  DIRECT_LEVELS[JELLY_TOY] = { id: JELLY_TOY, layouts: [{ normal: FEAST_TOYS[JELLY_TOY]('normal'), easy: FEAST_TOYS[JELLY_TOY]('easy') }] };
+  try {
+    const rr = withFixtureConfig(threadFixtureLevel(JELLY_TOY), () => new RealReach(JELLY_TOY, 1, { traps: false }));
+    const floors = rr.sim.platforms.filter((q) => q.type === 'solid');
+    const under = floors.filter((f) => rr.sim.platforms.some((q) => q.type === 'bouncy' && Math.abs(q.y + q.height - f.y) < 1));
+    assert.equal(under.length, 2);
+    assert.ok(under.every((f) => rr.buried(f.id)) && floors.filter((f) => !under.includes(f)).every((f) => !rr.buried(f.id)));
+  } finally { delete DIRECT_LEVELS[JELLY_TOY]; }
+});

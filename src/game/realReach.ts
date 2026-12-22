@@ -403,7 +403,8 @@ export class RealReach {
     let parts: Array<[number, number]> = [[pl.x - 11, pl.x + pl.width + 11]];
     for (const q of this.sim.platforms) {
       // (a block 50 or more tall is a wall: he is pushed out of it, his middle half his body clear of its sides)
-      if (q === pl || q.type !== 'solid' || q.broken || q.height < 50) continue;
+      // (nor under a bouncy one as tall, a jelly standing on it: the floor under a bridge of jellies is nowhere to stand, ENG-W5D)
+      if (q === pl || (q.type !== 'solid' && q.type !== 'bouncy') || q.broken || q.height < 50) continue;
       // (a block whose body is beside him standing there: above his feet, below his head)
       if (!(q.y < pl.y - 6 && q.y + q.height > pl.y - 48)) continue;
       const c0 = q.x - 19, c1 = q.x + q.width + 19;
