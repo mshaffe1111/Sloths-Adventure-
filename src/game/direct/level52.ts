@@ -206,7 +206,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     const y = 420, far = at(1110), chain = [...backs(at(500), y, 1, 2), table(at(690), 190, y, 1), ...backs(at(1195), y, 2, 3, 1)], end = at(1195) + 2 * NEXT + DINING.backW / 2;
     m.two = { x0: at(880), x1: far, y: y - DINING.tops[0], bed: 530 };
     return {
-      floors: [ground(at(0), at(880), y), ground(at(880), far, m.two.bed), easy ? ground(far, at(1540), y) : ground(far, far + 60, y), ...hard(bough(far + 60, end, y), ground(end + 95, at(1540), y)), ground(at(1540), at(1630), 360)],
+      floors: [ground(at(0), at(880), y), ground(at(880), far, m.two.bed), easy ? ground(far, at(1540), y) : ground(far, end, y), ...hard(ground(end + 95, at(1540), y)), ground(at(1540), at(1630), 360)],
       softBeds: [{ kind: 'mossBed', x: at(995), floor: m.two.bed, take: 'A' }], says: [{ x: at(690), text: LINES_52.two, teach: true }],
       dining: [table(at(140), 250, y, 1), ...chain],
       petals: [petal(at(265), y - 56), ...overBacks(at(500), y, 1, 2), petal(at(935), y - 56, 120), petal(at(1020), y - 56, 150), ...overBacks(at(1195), y, 2, 3, 1)],
