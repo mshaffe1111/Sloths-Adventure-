@@ -1,7 +1,8 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE:** World 5 ships in two releases. **A = 5-1 to 5-4, on J5.2 `b18108b2b5add355186e19d3e224a6bdc0055de3`.** **B = 5-5 to 5-9, on J6**, whose base J6a is
-`0679af911ad69f8c1a9345f6b33d8c15b9610e4a` (quick checks only). NEXT STEP: J6 closes, then its whole bar: see "For J6". A pushed join is never rewritten.
+**STATE:** World 5 ships in two releases. **A = 5-1 to 5-4, on J5.2 `b18108b2b5add355186e19d3e224a6bdc0055de3`.** **B = 5-5 to 5-9, on J6
+`edf699622ed17a8c368023d8de3fe1a5b0123ff6`**, closed 3:01 PM ET 12-22: the pieces and the five levels, NOT line A's 5-2 to 5-4 (ENG-W5C's line B on top is the whole world).
+J6's bar is RUNNING. NEXT STEP: fill "The bar at J6", take the lanes' cures of its open reds as commits on top. A pushed join is never rewritten.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
 1. **Polite chairs** `chairs: [{ x0, x1, floor, at: [x, ...], id }]`: one hard floor with 110 px of bark past both ends; no soft, flag or
@@ -70,6 +71,7 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 | J5.1 | 92ee28f93498ea2d0b5155ce8e6e15cad86922ed (the code) | the narrow bank's own grass 2e7913a03 (STEPFOOT), W5T e60ca70f0 (a pop off soft ground sets him on a floor) |
 | J5.2 | cc717e2bc3c87cec75afec90a594cdf05bf03f7c (the code) | W5E 69c409be9, 5be17b7ea, f576e62e1 (picked): a flag is progress, a liana is not wandering, the trolley's first line is said |
 | J6a | 2f0f9f7c8b9fe67b17425b941a7febc84f27f9be (the code) | W5G 4cf3cf275, W5D c32405f32, W5E 052469904, BOTS2 c1c2086ae, LAIRDRAW 4334504db (picked) |
+| J6 | edf699622ed17a8c368023d8de3fe1a5b0123ff6 | LIGHT 50f8f5cea; LAIRDRAW e41333b3d (ten lairs, the lead's yes); W5E f4ab007fd; W5T 7b3b4b43e, f9efd3224, bf47a6e1a; W5H 05a89b775, 0d04ee252; W5D 7e2d01fa1's search and 92f314797; AIRREACH b4c3e5fb1; W5F 4b6d10b81, 01f3adcef; STEPFOOT 06775b5be, a5e7decd5, 2f246664c, 44142d2c4; BOTS2 1-air-and-ways (with 5-9), 2-step-down; 5-5 bc057c4bb, 5-6 df8ff2315, 5-7 af2672a8e, 5-8 32f0215b3, 5-9 7808671b6 |
 
 ## Settlements (worked out first by ENG-49REDS; replayed here to the same tree f986a6a00cc636121ca169ace55ee2c106d9403b, then each read)
 - w5Kit.ts W5_TEACH: 5-1's newer words for `bloom` and `trolley` kept; both lanes still had the old ones beside their new lines, which are added.
@@ -236,6 +238,22 @@ the page: Dot's three new lines after a fall and the word "bloom", which these l
 w5RealReach.test is red for 5-2 (stops at the chair ladder, x 14390) and 5-4 (stops at the first singing web, x 3580 to 4133). The bots finish both stages (9 of 9 each).
 With ENG-W5D; the test is not to be loosened.
 
-## For J6
-Closes 3:00 PM ET. ENG-W5F's story pictures 4b6d10b81 (accepted by the lead; a merged hash is coming); ENG-LIGHT's light, joined by them on J5.2 with ENG-LAIRDRAW's holds;
-ENG-STEPFOOT's ground pacing, one final hash; ENG-LAIRDRAW's ten lairs only on the lead's yes; ENG-W5D's reach search; what the levels find.
+## J6: what each clash settled
+- Words and rows of a level (card, journal, clue, find's hint, Dot's lines, loading list): each level's own, never another branch's older copy. 5-7's card and journal page are
+  ENG-W5E's (the lead's words), its wayside line ENG-W5C's (line B); directLevel57.test and wayside.test ask for those.
+- 5-7 and 5-9 are listed in HAND_STAGES: unlisted, the loading screen took them for the old generator's (five animals fetched, World 5's props not).
+- stageSheets.test: World 5 has no generated stage left, so the generator's rule is asked of 5-8's row under an id no plan names, as a climb and as a road.
+- The lairs' branch holds older copies of the light's memory work: only what it adds over ENG-LAIRDRAW's bf46a49f1 went in; the light's files are ENG-LIGHT's.
+- comesAndGoes.test: DIRECT-59's (leaf pads and moon steps). levelcost.ts: DIRECT-57's, the newest. realReach.ts: ENG-W5D's, which holds all three lanes' moves.
+- The trolley's height rule is ENG-W5T's SIGHT.level; ENG-W5G's TROLLEY.level, the same number, is gone. generality's known list is one shorter (gen2's 5-9 row).
+
+## J6: open reds, each with its owner
+| test | what | owner |
+|---|---|---|
+| botsRoomSkills 6 | two Easy bots cannot climb the flowers' room since the old 5-5 went (pinned to 5-5's join) | ENG-BOTS2 |
+| finds 3 | 5-9 has no find in it | DIRECT-59 |
+| gen2/gameReal 2, 3; gen2/hurtFloor 10-14 | they play the old 5-9 | DIRECT-59 |
+| fallEnds 1 | 5-7 has no hole, so nothing is proved | DIRECT-57, DIRECT-55 |
+
+## The bar at J6
+(running)
