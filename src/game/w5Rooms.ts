@@ -16,8 +16,11 @@
 import type { Platform, PlayerState } from './types.ts';
 
 export const ROOM = {
-  /** the most a room may be (world px): one upright phone screen, and whole on the same phone held sideways */
-  w: 440, h: 620,
+  /** the most a room may be (world px): one upright phone screen wide; and no taller than the same phone held sideways shows whole, under
+   *  the HUD, with Pokey still 43 css px tall (620 was tried: whole, but he was 39: bossCamera.ts frameWide at its widest) */
+  w: 440, h: 460,
+  /** the view keeps this much air over the highest place he stands in it (px) */
+  air: 105,
   /** how far under its foot he falls before it is a miss (px), and how far under that any water or the world's foot must be */
   under: 34, clear: 110,
   /** nothing stands this near the door he comes back to (px), and its floor runs at least this far on (px) */
@@ -146,6 +149,8 @@ export interface RoomsHost {
 
 interface Kept { q: Platform; x: number; y: number; width: number; height: number; type: Platform['type']; broken: boolean }
 const boxOf = (r: RoomRow): RoomBox => ({ x0: r.x0, x1: r.x1, y0: r.top, y1: r.bottom });
+/** the part of a room the view keeps: from the air over its highest floor to its foot (its box's empty top asks no view) */
+export const roomFrame = (r: RoomRow, tops: readonly number[]): RoomBox => ({ x0: r.x0, x1: r.x1, y0: Math.max(r.top, Math.min(r.door.floor, r.out.floor, ...tops) - ROOM.air), y1: Math.min(r.bottom, Math.max(r.door.floor, r.out.floor, ...tops) + 30) });
 
 export class W5Rooms {
   /** the room he is in (-1 none) */
@@ -160,6 +165,8 @@ export class W5Rooms {
   /** misses in all */
   misses = 0;
   private readonly kept: Kept[][];
+  /** what the view keeps of each room */
+  readonly frames: RoomBox[];
   private rec: { xy: number[]; doing: number[]; next: number } | null = null;
   private wasHeld = false;
   private pendingMiss: MissWhy | null = null;
@@ -173,6 +180,7 @@ export class W5Rooms {
     this.kept = row.rooms.map((r) => platforms
       .filter((q) => q.x + q.width > r.x0 && q.x < r.x1 && q.y < r.bottom + ROOM.under && q.y > r.top - 40)
       .map((q) => ({ q, x: q.x, y: q.y, width: q.width, height: q.height, type: q.type, broken: !!q.broken })));
+    this.frames = row.rooms.map((r, i) => roomFrame(r, this.kept[i].filter((k) => k.y > r.top && k.y <= r.bottom && k.x < r.x1 && k.x + k.width > r.x0).map((k) => k.y)));
   }
 
   /** the crowd is on: his thumb is not his (engine.ts w5Controls) */
@@ -276,7 +284,7 @@ export class W5Rooms {
     }
     const r = rooms[this.at];
     this.hold(r, p);
-    h.frame(boxOf(r));
+    h.frame(this.frames[this.at]);
     this.record(r, h, dt);
     // THE MISSES
     let why = this.pendingMiss;
@@ -343,7 +351,7 @@ export class W5Rooms {
       this.at = this.roomAt(c.home.x, c.home.y);
       return;
     }
-    h.frame(boxOf(r));
+    h.frame(this.frames[c.room]);
     // (he runs the one that made it himself: his place, his way and his speed as they were, at the crowd's pace)
     const a = tryAt(c.made, c.t * c.rate), over = c.t >= c.secs;
     const vx = over ? 0 : a.vx;

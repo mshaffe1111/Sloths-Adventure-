@@ -19,8 +19,8 @@ export const CROWD_TOY = '5-59';
 const moss = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
 const shelf = (x0: number, x1: number, y: number, o: Partial<Floor> = {}): Floor => ({ x0, x1, y, style: 'branch', thin: 26, ...o });
 
-export const ROOMS_ROW = { width: 3500, height: 1400, spawn: 160, exit: 3250, floor: 900, top: 245, crowd: 2760 } as const;
-const R1 = { x0: 600, x1: 1040, top: 520, bottom: 940 }, R2 = { x0: 1040, x1: 1480, top: 440, bottom: 900 }, R3 = { x0: 1480, x1: 1920, top: 330, bottom: 790 }, R4 = { x0: 1920, x1: 2360, top: 100, bottom: 700 };
+export const ROOMS_ROW = { width: 3500, height: 1400, spawn: 160, exit: 3250, floor: 900, top: 335, crowd: 2760 } as const;
+const R1 = { x0: 600, x1: 1040, top: 520, bottom: 940 }, R2 = { x0: 1040, x1: 1480, top: 440, bottom: 900 }, R3 = { x0: 1480, x1: 1920, top: 330, bottom: 790 }, R4 = { x0: 1920, x1: 2360, top: 230, bottom: 690 };
 
 export function roomsToyLayout(_s: Setting, crowd = false): DirectLayout {
   const T = ROOMS_ROW;
@@ -47,10 +47,10 @@ export function roomsToyLayout(_s: Setting, crowd = false): DirectLayout {
       {
         name: '4 the climb', x0: R4.x0, x1: R4.x1,
         floors: [
-          moss(R4.x0, 2070, 660), shelf(2100, 2200, 605, { crumble: true }), shelf(2235, 2345, 550), shelf(2095, 2190, 495),
+          moss(R4.x0, 2070, 660), shelf(2100, 2200, 605, { crumble: true }), shelf(2235, 2345, 550), shelf(2095, 2190, 500),
           shelf(2280, R4.x1, T.top),
         ],
-        moons: [{ x: 2040, floor: 660, pool: { x0: 1925, x1: 2355 }, steps: [{ x: 2020, y: 450, w: 84 }, { x: 2130, y: 393, w: 84 }, { x: 2225, y: 335, w: 84, only: 'light' }] }],
+        moons: [{ x: 2040, floor: 660, pool: { x0: 1925, x1: 2355 }, steps: [{ x: 2020, y: 462, w: 84 }, { x: 2130, y: 427, w: 84 }, { x: 2225, y: 392, w: 84, only: 'light' }] }],
         rooms: [{ id: 'climb', ...R4, door: { x: 1980, floor: 660 }, out: { x: 2320, floor: T.top } }],
       },
       { name: 'B the top', x0: R4.x1, x1: T.width, floors: [moss(R4.x1, T.width, T.top)], flags: [{ x: 2500, floor: T.top }], ...(crowd ? { crowd: { x: T.crowd, floor: T.top, say: 'Look at them all. Look at you.' } } : {}) },

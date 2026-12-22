@@ -11728,7 +11728,7 @@ export class GameEngine {
   private roomPlace(x: number, y: number, o: { cut?: boolean; facing: 1 | -1 }) {
     const p = this.player;
     Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, isVineSwinging: false, hanging: false, ducking: false, diving: false, facing: o.facing, jumpsLeft: 2, isDoubleJumping: false, somersaultAngle: 0, punching: false, kicking: false, bounce: undefined, swim: undefined, squashX: 0.8, squashY: 1.24 });
-    p.invincibleTimer = Math.max(p.invincibleTimer, 0.4);
+    p.invincibleTimer = 0; // (no blinking: he is simply there)
     this.letGoOfRope(0.2);
     this.airDrive = newAirDrive();
     this.glide.on = false;

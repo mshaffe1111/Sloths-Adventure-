@@ -29,7 +29,7 @@
  */
 import { FRIENDS } from '../../src/game/friends.ts';
 // ── ENG-W5H ──
-import { stepThere, type Moon, type MoonStep, type W5Moon } from '../../src/game/w5Moon.ts';
+import { MOON5_STEP, stepThere, type Moon, type MoonStep, type W5Moon } from '../../src/game/w5Moon.ts';
 // ── /ENG-W5H ──
 import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
 import { phonePointer } from '../../src/game/phonePointer.ts';
@@ -8615,7 +8615,9 @@ export class FirstTimerRun {
       const r = this.moonRun;
       if (!r) return null;
       r.air = true;
-      return { ...toward(r.to.x, MOON_HOP.aim), ...(p.vy < 0 && Math.abs(r.to.x - p.x) > 46 ? { jump: true } : {}) };
+      // (held while he has the way to go, or the height: a petal comes up as he comes)
+      const top = r.to.st && r.to.m ? r.to.y - (r.to.st.petal !== undefined ? MOON5_STEP.rise * run.breath(r.to.m).up : 0) : r.to.y;
+      return { ...toward(r.to.x, MOON_HOP.aim), ...(p.vy < 0 && (Math.abs(r.to.x - p.x) > 46 || p.y > top - 22) ? { jump: true } : {}) };
     }
     // (where he stands: a moon step or a floor, and the next place the way he goes)
     const here = plats.find((q) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - p.y) < 4 && p.x >= q.x - 12 && p.x <= q.x + q.width + 12);

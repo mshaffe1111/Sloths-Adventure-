@@ -135,7 +135,7 @@ const SCENES = {
     await h.read(async () => {
       const R = await import('/src/game/w5Rooms.ts');
       const run = window.__engine().w5.rooms, r = run.row.rooms[3];
-      const path = [[1980, 660], [2060, 655], [2110, 570], [2150, 605], [2200, 590], [2260, 520], [2290, 550], [2250, 540], [2200, 450], [2150, 495], [2110, 490], [2070, 400], [2020, 430], [2060, 410], [2095, 350], [2130, 370], [2170, 330], [2200, 270], [2225, 305], [2260, 250], [2300, 245], [2340, 245]];
+      const path = [[1980, 660], [2060, 655], [2110, 570], [2150, 605], [2200, 590], [2260, 520], [2290, 550], [2250, 540], [2200, 450], [2150, 495], [2110, 490], [2070, 400], [2020, 430], [2060, 410], [2095, 375], [2130, 397], [2170, 350], [2200, 335], [2225, 362], [2260, 310], [2300, 335], [2340, 335]];
       const mk = (n, len, end, jit) => {
         const pts = [];
         for (let k = 0; k < (len - 1) * 4 + 1; k++) { const i = Math.floor(k / 4), f = (k % 4) / 4, a = path[i], b = path[Math.min(path.length - 1, i + 1)]; pts.push([a[0] + (b[0] - a[0]) * f + jit, a[1] + (b[1] - a[1]) * f]); }
@@ -146,7 +146,7 @@ const SCENES = {
       run.count[3] = 14;
       run.misses = 13;
     });
-    await h.stand(2700, 245, 600);
+    await h.stand(2700, 335, 600);
     await h.page.keyboard.down('ArrowRight');
     for (let i = 0; i < 40 && !(await h.read(() => !!window.__engine().w5.rooms.crowd)); i++) await h.step(50);
     await h.page.keyboard.up('ArrowRight');
@@ -206,8 +206,8 @@ try {
       },
       async key(k, ms) { await page.keyboard.down(k); await step(ms); await page.keyboard.up(k); },
       async shot(name, state) {
-        const file = path.join(outDir, `${name}-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`);
-        await page.screenshot({ path: file });
+        const file = path.join(outDir, `${name}-${orient.id}${setting === 'easy' ? '-easy' : ''}.jpg`);
+        await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
         shots++;
         const p = await read(() => { const p = window.__engine().player; return { x: Math.round(p.x), y: Math.round(p.y), g: p.grounded }; });
         console.log('shot', path.basename(file), JSON.stringify(p), state ? JSON.stringify(await state()) : '');

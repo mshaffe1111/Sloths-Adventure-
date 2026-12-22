@@ -12,8 +12,8 @@ import { CROWD, DOING, tryAt, type Try, type W5Rooms } from './w5Rooms.ts';
 
 /** the painted door: which piece, how wide, how far its foot is drawn into the floor (px) */
 export const ROOM_ART: Readonly<Record<'in' | 'out', { piece: W5Piece; w: number; sink: number }>> = {
-  in: { piece: 'arch2', w: 104, sink: 5 },
-  out: { piece: 'arch', w: 104, sink: 5 },
+  in: { piece: 'arch2', w: 128, sink: 6 },
+  out: { piece: 'arch', w: 128, sink: 6 },
 };
 /** the sheet's px to the game's (he stands 89 tall) */
 const GHOST_K = 89 / 205;

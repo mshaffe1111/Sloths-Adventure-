@@ -94,7 +94,7 @@ export const MOON_ART = {
   great: { w: 370, h: 420, ax: 170, ay: 414, ready: () => nightReady, make: (c, w, h) => nightPic(c, 'moonOpen', w, h) },
   petal: { w: 128, h: 74, ax: 64, ay: 24, ready: () => lotusReady, make: (c, w, h) => { c.drawImage(lotus!, 0, 0, 360, 262, 0, 0, w, h); tone(c, w, h, 'rgba(176, 200, 255, 0.34)'); } },
   bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); footFade(c, w, h, h * 0.4); } },
-  barkLit: { w: 104, h: 190, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); tone(c, w, h, 'rgba(196, 214, 255, 0.24)'); footFade(c, w, h, h * 0.3); } },
+  barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
   /** the light: one soft disc, stretched where it falls (cool moonlight; and Flicker's small warm one) */
   light: { w: 256, h: 256, ax: 128, ay: 128, ready: () => true, make: (c, w, h) => glowDisc(c, w, h, '206, 222, 255', 0.62) },
   warm: { w: 128, h: 128, ax: 64, ay: 64, ready: () => true, make: (c, w, h) => glowDisc(c, w, h, '255, 226, 140', 0.8) },
@@ -128,13 +128,15 @@ function art(n: MoonArt): HTMLCanvasElement | null {
   return cv;
 }
 /** draw a picture with its anchor at (x, y), `kx` and `ky` times its size about it, `alpha` shown */
-function put(ctx: Ctx, n: MoonArt, x: number, y: number, alpha = 1, kx = 1, ky = kx): void {
+function put(ctx: Ctx, n: MoonArt, x: number, y: number, alpha = 1, kx = 1, ky = kx, foot?: number): void {
   if (alpha <= 0.01) return;
   const cv = art(n);
   if (!cv) return;
   const a = MOON_ART[n], was = ctx.globalAlpha;
   ctx.globalAlpha = was * Math.min(1, alpha);
-  ctx.drawImage(cv, x - a.ax * kx, y - a.ay * ky, a.w * kx, a.h * ky);
+  // (`foot`: nothing of it is drawn under this height: it stands on the ground there)
+  const top = y - a.ay * ky, k = foot === undefined ? 1 : Math.max(0, Math.min(1, (foot - top) / (a.h * ky)));
+  if (k > 0) ctx.drawImage(cv, 0, 0, cv.width, cv.height * k, x - a.ax * kx, top, a.w * kx, a.h * ky * k);
   ctx.globalAlpha = was;
 }
 
@@ -159,8 +161,9 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
         ctx.save();
         ctx.translate(m.x, m.y + 3);
         ctx.rotate(sway);
-        if (lit < 1) put(ctx, 'bud', 0, 0, lit < 0.5 ? 1 : 2 - 2 * lit, 1 + 0.05 * lit);
-        if (lit > 0.12) put(ctx, 'open', 0, 0, Math.min(1, (lit - 0.12) * 2.4), 0.62 + 0.38 * lit);
+        // (the bud swells, then the bloom springs open out of it: never the two over each other for long, which reads as a ghost)
+        if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit, 1 + 0.05 * lit);
+        if (lit > 0.3) put(ctx, 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), 0.5 + 0.5 * lit, 0.8 + 0.2 * lit);
         ctx.restore();
       }
     }
@@ -178,7 +181,7 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
       if (q.bark !== undefined) {
         // (in the shade it stands; as the light has it, it sinks back into the dark of the valley)
         const a = b.phase === 'light' ? 0 : b.phase === 'coming' ? 1 - 0.55 * b.u : b.phase === 'going' ? 0.45 + 0.55 * b.u : 1;
-        if (b.bark) put(ctx, 'bark', q.x, q.y, a, kx, 1);
+        if (b.bark) put(ctx, 'bark', q.x, q.y, a, kx, 1, run.ground.has(q) ? run.ground.get(q)! + 6 : undefined);
       }
       if (q.petal !== undefined && b.petal) {
         const y = q.y - MOON5_STEP.rise * b.up;
@@ -218,6 +221,11 @@ function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: V
     const u = Math.min(1, (run.t - f.opened[k]) / FOLLOW5.bloom), e = springy(u);
     put(ctx, 'light', q.x, q.y + 4, 0.5 * Math.min(1, u * 2), 0.62 * e + 0.1, 0.34);
     put(ctx, 'barkLit', q.x, q.y + (1 - u) * (1 - u) * 26, Math.min(1, u * 2.2), q.w / 92, 1);
+    // (small night flowers open along its back edge as the light comes, one after the other: the painted step carries its own, OWED)
+    for (const [j, [dx, w]] of [[-0.3, 20], [0.34, 24]].entries()) {
+      const v = springy(Math.max(0, Math.min(1, (run.t - f.opened[k] - 0.22 - j * 0.2) / 0.6)));
+      if (v > 0.02) drawW5(ctx, 'orchidOpen2', q.x + dx * q.w, q.y + 3, w * v, { rot: Math.sin(t * 1.3 + q.x + j) * 0.06 });
+    }
     // (three sparks go up as it opens, and are gone)
     if (u < 1) for (let j = 0; j < 3; j++) drawFx(ctx, `spark${(Math.floor(run.t * 10) + j * 2) % 6}` as 'spark0', q.x + (j - 1) * 26, q.y - 8 - u * (34 + j * 9), 24, { alpha: (1 - u) * 0.9 });
   });
@@ -236,12 +244,12 @@ export function drawMoonFront(ctx: Ctx, run: W5Moon, t: number, view: View, him:
       const f = run.follow[i]!, dir = followDir(m), last = m.steps[dir > 0 ? m.steps.length - 1 : 0];
       const far = m.steps.reduce((a, q) => (dir > 0 ? Math.max(a, q.x + q.w / 2) : Math.min(a, q.x - q.w / 2)), last.x);
       // (it starts well past where he stands to look, and lifts as the light reaches the far side)
-      const edge = dir > 0 ? Math.max(f.front, m.x + 190) : Math.min(f.front, m.x - 190);
+      const edge = dir > 0 ? Math.max(f.front, m.x + 150) : Math.min(f.front, m.x - 150);
       const left = Math.max(0, Math.min(1, (far - edge) * dir / 420));
       const near = Math.max(0, Math.min(1, 1 - (Math.abs(him.x - m.x) - 1500) / 300)), end = dir > 0 ? view.x1 : view.x0;
       const cv = left * near > 0.01 && (end - edge) * dir > 0 && him.x * dir > (m.x - dir * 900) * dir ? art('night') : null;
       if (cv) {
-        const h = view.y1 - view.y0, was = ctx.globalAlpha, soft = 330, x1 = edge + dir * soft;
+        const h = view.y1 - view.y0, was = ctx.globalAlpha, soft = Math.min(330, (view.x1 - view.x0) * 0.42), x1 = edge + dir * soft;
         ctx.globalAlpha = was * left * near;
         if (dir > 0) {
           ctx.drawImage(cv, edge, view.y0, soft, h);

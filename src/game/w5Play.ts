@@ -313,7 +313,7 @@ export class W5Play {
     // (THE STARE: the view opens a little about him, eased with it; a room holds its own view)
     if (moon.stare > 0 && !(rooms && (rooms.at >= 0 || rooms.playing))) {
       const k = moon.stare * moon.stare * (3 - 2 * moon.stare);
-      h.frame?.({ x0: p.x - 30 - 194 * k, x1: p.x + 30 + 194 * k, y0: p.y - 95 - 385 * k, y1: p.y + 12 });
+      h.frame?.({ x0: p.x - 30 - 194 * k, x1: p.x + 30 + 194 * k, y0: p.y - 95 - 215 * k, y1: p.y + 12 });
     }
   }
 
