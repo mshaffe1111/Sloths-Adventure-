@@ -8,12 +8,12 @@ import { groundShadow } from './creatures.ts';
 import { drawW5Part } from './w5Art.ts';
 import { beatAt, CHAIRS, DINING, type ChairState, type DiningPiece } from './w5Chairs.ts';
 
-/** a part: which sheet (0 w5-props, 1 w5-props2), its rect there, and its box [left, top over the floor, width, height] */
-type Part = readonly [0 | 1, readonly [number, number, number, number], readonly [number, number, number, number]];
+/** a part: which sheet (0 w5-props, 1 w5-props2, 2 the table's top, w5-tabletop), its rect there, and its box [left, top over the floor, width, height] */
+type Part = readonly [0 | 1 | 2, readonly [number, number, number, number], readonly [number, number, number, number]];
 const ARMCHAIR = [1776, 586, 210, 228] as const; // armchairRose2: faces right, the cushion's top about 34 px up at this size
 const BOLE = [680, 934, 84, 170] as const; // trunkShort's bole: cut wood with a flat top
 const PAD = [741, 134, 88, 40] as const; // the trolley's painted seat cushion
-const BOARD = [1708, 1235, 224, 90] as const; // doilyStool's wooden board with its lace
+const BOARD = [0, 0, 448, 196] as const; // doilyStool's wooden board with its lace, its wood deepened and a shadow under its lip (tools/art/w5/tabletop.py)
 
 const W = CHAIRS.w, CHAIR: readonly Part[] = [[0, ARMCHAIR, [-W / 2, 85, W, 85]], [0, BOLE, [-W / 2, CHAIRS.backUp + 1, CHAIRS.backW, CHAIRS.backUp - 6]]];
 export type ChairFrame = 'followStand' | 'followBow' | 'followHop' | 'followFreezeA' | 'followFreezeB' | 'followFreezeC' | 'followCard' | 'back' | 'trapSeat' | 'bounceCushion' | 'bounceCushionSquash' | 'tableTop' | 'tableLeg' | 'followSeatFront' | 'trapSeatFront' | 'lapThread';
@@ -31,7 +31,7 @@ export const FRAMES: Record<ChairFrame, Frame> = {
   trapSeat: { parts: [[1, PAD, [-DINING.seatW / 2 - 2, DINING.seatUp + 3, DINING.seatW + 4, DINING.seatUp + 3]]], owed: true },
   bounceCushion: { parts: [[1, PAD, [-46, 4, 92, 44]]], owed: true },
   bounceCushionSquash: { parts: [[1, PAD, [-52, -8, 104, 32]]], owed: true },
-  tableTop: { parts: [[0, BOARD, [-0.5, 10, 1, 40]]], owed: true },
+  tableTop: { parts: [[2, BOARD, [-0.5, 10, 1, 43.6]]], owed: true },
   // (the part of a seat drawn over his feet: the armchair's own cushion and near arm, the pad's front edge; and one silk thread)
   followSeatFront: { parts: [[0, [1776 + 104, 586 + 142, 100, 74], [-W / 2 + (104 * W) / 210, 85 - (142 * 85) / 228, (100 * W) / 210, (74 * 85) / 228]]], owed: true },
   trapSeatFront: { parts: [[1, [741, 153, 88, 21], [-DINING.seatW / 2 - 2, 20, DINING.seatW + 4, 20]]], owed: true },
