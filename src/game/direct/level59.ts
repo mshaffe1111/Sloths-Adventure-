@@ -2,8 +2,8 @@
  * 5-9 "Table for One" (World 5's last stage before the Queen; the lead's page, direct-59.txt of 12-22; the drawn plan:
  * reference/qa-reports/DIRECT-59/PLAN.md): tiny rooms up the parlour stairs, one rule each. A miss puts him back at the room's door at once.
  *
- * BEING BUILT: only the rooms whose pieces this branch holds are laid (the two moonflower rooms and the empty one, between the foot and the top). The rest
- * come with the World 5 join. Not in the registry yet: nothing in the game reads this file.
+ * BEING BUILT: the whole stairwell is laid (WELL), rooms 7 and 9 with their own pieces (9's chair a stand-in); every other room is plain steps
+ * until the World 5 join brings its piece. Not in the registry yet: nothing in the game reads this file.
  *
  * Each room is a function of its left side and its door's floor; `up` px over that floor is the way every height below is written.
  */
@@ -13,7 +13,7 @@ import { ROOM } from '../w5Rooms.ts';
 type Pt = { x: number; y: number };
 /** a place in a room: `dx` px from its left side, `up` px over its door's floor */
 type At = { x: (dx: number) => number; y: (up: number) => number };
-interface Made { name: string; /** how far its door out is over its door in */ rise: number; /** the box over and under the door's floor */ top: number; low: number; door?: number; sit?: 'wiggle'; beat: Partial<Beat> }
+interface Made { name: string; /** how far its door out is over its door in */ rise: number; /** the box over and under the door's floor */ top: number; low: number; door?: number; sit?: 'wiggle'; /** he comes in at the right and goes out at the left */ left?: true; beat: Partial<Beat> }
 
 /** a room's way out stands this far inside its far side (px; the door is drawn on the line between two rooms) */
 const OUT = 40;
@@ -26,7 +26,7 @@ const VIEW = { door: 226, floor: 102, up: [56, 112, 168], x: [148, 238, 328], w:
 const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number] }>) => (a: At): Made => ({
   name, rise: VIEW.door, top: VIEW.door + 105, low: 60,
   beat: {
-    floors: [ground(a, 0, VIEW.floor, 0), ground(a, 372, ROOM.w, VIEW.door)],
+    floors: [slab(a, 0, VIEW.floor, 0), slab(a, 372, ROOM.w, VIEW.door)],
     moons: flowers.map((f) => ({
       x: a.x(f.x), floor: a.y(f.up), ...(f.phase ? { phase: f.phase } : {}), pool: { x0: a.x(f.pool[0]), x1: a.x(f.pool[1]) },
       steps: f.petals.map((k) => ({ x: a.x(VIEW.x[k]), y: a.y(VIEW.up[k]), w: VIEW.w, only: 'light' as const })),
@@ -45,33 +45,86 @@ const empty = (a: At): Made => ({
 });
 
 const ground = (a: At, x0: number, x1: number, up: number): Floor => ({ x0: a.x(x0), x1: a.x(x1), y: a.y(up), style: 'moss_stone' });
+/** a floor of a room with other rooms under it: this deep, never down to the world's bed */
+const slab = (a: At, x0: number, x1: number, up: number, thin = 150): Floor => ({ ...ground(a, x0, x1, up), thin });
 const shelf = (a: At, x0: number, x1: number, up: number): Floor => ({ ...ground(a, x0, x1, up), thin: 24 });
 
 /** `only`: just these rooms (a room played on its own while the level is being built) */
+/** STAND-IN until the join (a left room stands over another room's way out: its floor is thin, or it would hang down into that door): plain steps up to the door where the room's own piece will be (`steps`: [x, up]), its door `door` px up */
+const standIn = (name: string, door: number, steps: ReadonlyArray<[number, number]>, o: { left?: true; floor?: number; from?: number } = {}) => (a: At): Made => ({
+  name: `${name} (plain steps stand in)`, rise: door, top: Math.max(200, door + 105), low: 10, ...(o.left ? { left: true as const, door: ROOM.w - 30 } : {}),
+  beat: {
+    floors: o.left
+      ? [shelf(a, o.from ?? 330, ROOM.w, 0), ...steps.map(([x, up]) => shelf(a, x, x + 90, up)), ...(door ? [slab(a, 0, 76, door)] : [])]
+      : [slab(a, 0, o.floor ?? 110, 0), ...steps.map(([x, up]) => shelf(a, x, x + 90, up)), ...(door ? [slab(a, 364, ROOM.w, door)] : [])],
+  },
+});
+
+/** THE STAIRWELL (PLAN.md, plan/stairwell.jpg): where each stretch stands, its left side and its height over the foot. He climbs right to the first
+ *  landing, back left over his own head, up the vine, out through a ceiling, and on up to the last table */
+export const WELL = {
+  foot: 3300, height: 3600, width: 5740, spawn: 160, exit: 5560,
+  seating: [1000, 135], cakes: [1440, 355], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [2940, 2100], same: [3860, 2140], last: [4300, 2360],
+} as const;
+
 export function build59(_s: Setting, only?: readonly string[]): { layout: DirectLayout; rooms: Array<{ name: string; x0: number; x1: number }> } {
   const beats: Beat[] = [], rooms: Array<{ name: string; x0: number; x1: number }> = [];
-  const FOOT = 1400, HEIGHT = FOOT + 300;
-  let c: Pt = { x: 0, y: FOOT };
-  const at = (): At => { const o = c; return { x: (dx) => o.x + dx, y: (up) => o.y - up }; };
-  const road = (name: string, len: number, flag?: number) => {
-    const a = at();
-    beats.push({ name, x0: c.x, x1: c.x + len, floors: [ground(a, 0, len, 0)], flags: flag === undefined ? [] : [{ x: a.x(flag), floor: c.y }] });
-    c = { x: c.x + len, y: c.y };
-  };
-  const room = (id: string, make: (a: At) => Made) => {
-    if (only && !only.includes(id)) return;
-    const a = at(), r = make(a), x1 = c.x + ROOM.w;
+  const W = WELL;
+  const put = (id: string, x0: number, floorY: number, make: (a: At) => Made) => {
+    const a: At = { x: (dx) => x0 + dx, y: (up) => floorY - up }, r = make(a), x1 = x0 + ROOM.w;
     beats.push({
-      name: r.name, x0: c.x, x1, ...r.beat,
-      rooms: [{ id, x0: c.x, x1, top: a.y(r.top), bottom: a.y(-r.low), door: { x: a.x(r.door ?? 30), floor: c.y }, out: { x: x1 - OUT, floor: a.y(r.rise) }, ...(r.sit ? { sit: r.sit } : {}) }],
+      name: r.name, x0, x1, ...r.beat,
+      rooms: [{ id, x0, x1, top: a.y(r.top), bottom: a.y(-r.low), door: { x: a.x(r.door ?? 30), floor: floorY }, out: { x: r.left ? x0 + OUT : x1 - OUT, floor: a.y(r.rise) }, ...(r.sit ? { sit: r.sit } : {}) }],
     });
-    rooms.push({ name: r.name, x0: c.x, x1 });
-    c = { x: x1, y: a.y(r.rise) };
+    rooms.push({ name: r.name, x0, x1 });
+    return { x: x1, y: a.y(r.rise) };
   };
-  road('the foot of the stairs', 700, 500);
-  room('view1', oneFlower);
-  room('view2', twoFlowers);
-  room('empty', empty);
-  road('the top', 900, 200);
-  return { layout: { width: c.x, height: HEIGHT, spawn: { x: 160, floor: FOOT }, exit: { x: c.x - 250, floor: c.y }, beats }, rooms };
+  // (rooms on their own, between a plain foot and a plain top: how they are played while they are built)
+  if (only) {
+    let c: Pt = { x: 700, y: 1400 };
+    beats.push({ name: 'the foot', x0: 0, x1: c.x, floors: [{ x0: 0, x1: c.x, y: c.y, style: 'moss_stone' }], flags: [{ x: 500, floor: c.y }] });
+    for (const id of only) c = put(id, c.x, c.y, ROOMS_59[id]);
+    beats.push({ name: 'the top', x0: c.x, x1: c.x + 900, floors: [{ x0: c.x, x1: c.x + 900, y: c.y, style: 'moss_stone' }], flags: [{ x: c.x + 200, floor: c.y }] });
+    return { layout: { width: c.x + 900, height: 1700, spawn: { x: 160, floor: 1400 }, exit: { x: c.x + 650, floor: c.y }, beats }, rooms };
+  }
+  const y = (up: number) => W.foot - up;
+  const g = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: y(up), style: 'moss_stone' });
+  /** a floor with a way under it: `thin` px deep */
+  const t = (x0: number, x1: number, up: number, thin = 24): Floor => ({ ...g(x0, x1, up), thin });
+  const flag = (x: number, up: number) => ({ x, floor: y(up) });
+  const at = (id: Exclude<keyof typeof WELL, 'foot' | 'height' | 'width' | 'spawn' | 'exit'>) => put(id, W[id][0], y(W[id][1]), ROOMS_59[id]);
+
+  beats.push({ name: 'the foot of the stairs, and the bough over them', x0: 0, x1: 1000, floors: [g(0, 400, 0), g(400, 600, 45), g(600, 800, 90), g(800, 1000, 135), t(450, 760, 210)], flags: [flag(900, 135)] });
+  at('seating');
+  at('cakes');
+  beats.push({ name: 'the first landing', x0: 1880, x1: 2200, floors: [g(1880, 2040, 595), g(2040, 2200, 640)], flags: [flag(1960, 595)] });
+  at('tune');
+  // (up two steps at its far end, and back left along the bough over the way he came)
+  beats.push({ name: 'the turn', x0: 2640, x1: 3120, floors: [g(2640, 2800, 840), g(2800, 2900, 900), g(2900, 3060, 960), g(3060, 3120, 1300), t(2640, 2830, 960)], flags: [flag(2980, 960)] });
+  at('answer');
+  at('cloth');
+  beats.push({ name: 'the vine, and he turns again', x0: 1360, x1: 1760, floors: [t(1400, 1760, 1160, 120), t(1360, 1400, 1800, 760), t(1530, 1760, 1500)], climbs: [{ x: 1500, top: y(1500), bottom: y(1160) }], flags: [flag(1640, 1160)] });
+  at('thirsty');
+  beats.push({ name: 'the floor above', x0: 1880, x1: 2200, floors: [t(1880, 2200, 1835)] });
+  at('view1');
+  beats.push({ name: 'the way to the empty room', x0: 2640, x1: 2940, floors: [t(2640, 2790, 2061, 160), t(2790, 2940, 2100, 200)], flags: [flag(2860, 2100)] });
+  at('empty');
+  beats.push({ name: 'the golden post', x0: 3380, x1: 3860, floors: [g(3380, 3620, 2100), g(3620, 3860, 2140)], flags: [flag(3480, 2100)] });
+  at('same');
+  at('last');
+  beats.push({ name: 'the last table', x0: 4740, x1: W.width, floors: [g(4740, 4880, 2616), g(4880, 5010, 2650), g(5010, 5140, 2684), g(5140, W.width, 2716)], flags: [flag(4810, 2616)] });
+  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: y(0) }, exit: { x: W.exit, floor: y(2716) }, beats }, rooms };
 }
+
+/** every room by its id */
+export const ROOMS_59: Record<string, (a: At) => Made> = {
+  seating: standIn('1 seating', 220, [[140, 70], [250, 145]]),
+  cakes: standIn('2 cakes', 240, [[140, 75], [250, 155]]),
+  tune: standIn('3 a tune', 200, [[140, 65], [250, 130]]),
+  answer: standIn('4 and its answer', 200, [[210, 65], [100, 130]], { left: true }),
+  cloth: standIn('5 under the cloth', 0, [], { left: true, from: 0 }),
+  thirsty: (a) => ({ name: '6 thirsty (plain steps stand in)', rise: 230, top: 334, low: 10, beat: { floors: [shelf(a, 0, 160, 0), slab(a, 160, 260, 75, 99), slab(a, 260, 360, 150, 174), slab(a, 360, ROOM.w, 230, 254)] } }),
+  view1: oneFlower, view2: twoFlowers, empty,
+  same: standIn('10 the same room', 220, [[140, 70], [250, 145]]),
+  last: standIn('11 the last room', 256, [[140, 80], [250, 165]]),
+};

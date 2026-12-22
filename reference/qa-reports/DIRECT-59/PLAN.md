@@ -33,7 +33,8 @@ is by the lead's ruling: the chair rooms on Easy (ledge 170).
    Fair by noon: it goes in as the hard one, late. Not fair: it stays out.
 2. **Length:** about 1:45 on paper for someone who knows it, UNDER 2:00. Cure without a filler room: the foot, both landings, the way to 9 and the top become real flights of
    stairs with two roads (a bough over, a hollow under), about 4 s each, about 20 s in all, plus the butler's cup at the foot. Still tight: the bots decide.
-3. **The turn back left:** in the plain-floor trial all 18 runs got out, 9 needed a rescue, mostly the two simplest bots (logs/stairwell-trial.txt). To be played with room 4.
+3. **The turn back left:** the whole stairwell is laid (src/game/direct/level59.ts, plain steps where a piece is missing). 18 of 18 runs reach the table through every room;
+   child, middle and expert 10 of 10 with no rescue, kid and adult 8 of 8 rescued (logs/stairwell-whole.txt). With ENG-W5H.
 4. **The ceiling:** a door out must stand on a floor, so room 6's door is its ledge, and he hops up through the floor above.
 5. **The golden post's teeth:** take it and rooms 10 and 11 become one (ENG-W5F's row). Its card must say so.
 
