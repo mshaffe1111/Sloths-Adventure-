@@ -1,36 +1,39 @@
-# DIRECT-58 (a): 5-8 "Where She Stopped", the drawn row (12-22, 10:21 AM ET)
+# DIRECT-58 (a): 5-8 "Where She Stopped", the drawn row (12-22, 10:22 AM ET)
 
 A first draft, computed and not yet played. `row.png` is the picture; `tools/plan.mts.txt` is the script that made every number here.
 CHECKED by that script, both settings: `moonFaults` 0 (ENG-W5H 4730dddee) and `steamFaults` 0 (ENG-W5F's w5Dare.ts). NOT checked yet: the
-pads' own faults, the maker as a whole, any bot. Width 29,074 px. The seconds are my estimates (about 250 px/s plus waits).
+pads' own faults, the maker as a whole, any bot. Width 29,244 px. The seconds are my estimates (about 250 px/s plus waits).
 
 ## The row (Normal)
 | beat | x | floor y | what he does | flags | s |
 |---|---|---|---|---|---|
 | 1 The valley | 0-3700 | 620 down to 960, up to 860 | comes over the rim and down. A bough or the hollow under it; then five bark steps over a gentle dip (a miss is the low road) | 1090, 2310, 3530 | 15 |
 | 2 The first breath | 3700-5580 | 920, 980, 930 | six petal-over-bark steps in a low arch over solid ground; he may walk under them. w5.moon | 5420 | 8 |
-| 3 One flower | 5580-8518 | 880 up to 820, down to 980 | two real gaps, b l b s b going up, then b s l b going down | 6974, 8358 | 14 |
-| 4 The stare | 8518-11228 | 1050, 1110, 1060, 1130 | three flowers, bark road below, petal road above it with the pickups. s58stare at the first, s58stare2 about 6 s on | 8778, 11058 | 11 |
-| 5 Two flowers | 11228-15166 | 1200 up to 1120, down to 1260; hollow 1500 | b l s b, a bark islet, THE LONGEST GAP (300 px) over the steam, an islet, b s l b. Under it all, the shade: the stump and the album. Then three leaf pads over moss, a reminder | 11488, 13766, 15006 | 20 |
-| 6 The dark flower | 15166-17610 | 1320, the lowest and darkest place; up to 1220 | he waits; the small light comes, once; three steps. s58light. A bough or the low road out | 16340 | 14 |
-| 7 The full ask | 17610-24554 | 1150 climbing to 600 | the wave (b l l b, l l b, l l b, bark islets between), five pads in tune, the wave again, its last flower b s b; all over a real drop | 17870, 20152, 21632, 21992, 24274 | 38 |
-| 8 Where she stopped | 24554-25694 | 570, 540, 520 | the great flower, the carving, s58here | 24794 | 9 |
-| 9 He walks on | 25694-29074 | 520 climbing to 331; stairs 270, 205 | 22 steps, 2200 px, about 9 s of walking with nothing said; then the parlour stairs | 28094 | 14 |
+| 3 One flower | 5580-8688 | 880 up to 820, down to 980 | two real gaps: b l b l b going up; then s s b l b going down, his first wait for the dark | 6974, 8528 | 15 |
+| 4 The stare | 8688-11398 | 1050, 1110, 1060, 1130 | three flowers, bark road below, petal road above it with the pickups. s58stare at the first, s58stare2 about 6 s on | 8948, 11228 | 11 |
+| 5 Two flowers | 11398-15336 | 1200 up to 1120, down to 1260; hollow 1500 | b l l b, a bark islet, THE LONGEST GAP (300 px) over the steam, an islet, s b l b. Under it all, the shade: the stump and the album. Then three leaf pads over moss, a reminder | 11658, 13936, 15176 | 20 |
+| 6 The dark flower | 15336-17780 | 1320, the lowest and darkest place; up to 1220 | he waits; the small light comes, once; three steps. s58light. A bough or the low road out | 16510 | 14 |
+| 7 The full ask | 17780-24724 | 1150 climbing to 600 | the wave (b l l b, l l b, l l b, bark islets between), five pads in tune, the wave again, its last flower s s b; all over a real drop | 18040, 20322, 21802, 22162, 24444 | 38 |
+| 8 Where she stopped | 24724-25864 | 570, 540, 520 | the great flower, the carving, s58here | 24964 | 9 |
+| 9 He walks on | 25864-29244 | 520 climbing to 331; stairs 270, 205 | 22 steps, 2200 px, about 9 s of walking with nothing said; then the parlour stairs | 28264 | 14 |
 
 b = petal over bark, l = light only, s = shade only.
-Easy: the same ground and steps; the pieces' own slower breath and wider steam, and each flower's phase re-cut to that slower breath.
+**He only ever waits on bark.** A shade-only step is waited for while the flower is open, when a b step is a petal and would sit him, so every one
+of them comes straight off a bank or an islet. The maker does not check this; the script does. A light step and a shade step never touch (no 6.9 s wait).
+Longest wait for a step, by ENG-W5H's own mix tool: 4.4 s on Normal, 4.6 s on Easy, anywhere in the level.
+Easy: the same ground; two shade-only steps become b (the second of beat 3's s s, the second of beat 7's last); the pieces' own slower breath and wider steam, and each flower's phase re-cut to that slower breath.
 
 ## The height line (x:y; > climbs or falls across the stretch; * two roads)
-`0:620  620:690  920:760  1260:860*  2160:820*  2460:960*  3360:860  3700:920  4000:980*  5240:930  5580:880  5880:875>827  6804:820  7144:890  7444:900>966  8198:980  8518:1050  8838:1050*  9528:1110*  10218:1060*  10908:1130  11228:1200  11588:1190>1166*  12342:1160*  12452:1160*  12752:1150*  12892:1145>1127*  13646:1120  13986:1210*  14286:1190*  14846:1260  15166:1320  15586:1310>1270  16170:1260  16510:1300*  17330:1220*  17610:1150  17950:1140>1098  18704:1084  18814:1084>1056  19398:1042  19508:1042>1014  20092:970  20432:930  20712:920>860  21472:850  21792:790  22072:780>738  22826:724  22936:724>696  23520:682  23630:682>654  24214:600  24554:570  24874:540  25174:520  25694:520>331  27894:331  28314:270  28574:205`
+`0:620  620:690  920:760  1260:860*  2160:820*  2460:960*  3360:860  3700:920  4000:980*  5240:930  5580:880  5880:875>827  6804:820  7144:890  7444:900>972  8368:980  8688:1050  9008:1050*  9698:1110*  10388:1060*  11078:1130  11398:1200  11758:1190>1166*  12512:1160*  12622:1160*  12922:1150*  13062:1145>1127*  13816:1120  14156:1210*  14456:1190*  15016:1260  15336:1320  15756:1310>1270  16340:1260  16680:1300*  17500:1220*  17780:1150  18120:1140>1098  18874:1084  18984:1084>1056  19568:1042  19678:1042>1014  20262:970  20602:930  20882:920>860  21642:850  21962:790  22242:780>738  22996:724  23106:724>696  23690:682  23800:682>654  24384:600  24724:570  25044:540  25344:520  25864:520>331  28064:331  28484:270  28744:205`
 
-- Flat single road (one height, one way, any length): **34.9%** of the length. Bark islets inside a wave are not counted in it.
-- Longest single flat stretch 620 px. Two roads: 32.4% of the length, in more than four places (1 twice, 2, 4, 5, 6).
+- Flat single road (one height, one way, any length): **34.7%** of the length. Bark islets inside a wave are not counted in it.
+- Longest single flat stretch 620 px. Two roads: 32.2% of the length, in more than four places (1 twice, 2, 4, 5, 6).
 
 ## My idea, for beat 7
 **The wave is cut to his own walking pace.** The flowers stand so that the light reaches each one just as he does: if he sets off as the first
 opens and simply keeps walking, all ten steps open under him. The script: he may set off in 42% of a breath on Normal and 50% on Easy and never
 stop; the same ten steps with the flowers half a breath apart give 27% and 15%. If he hesitates, bark holds him.
-**Then the last flower is shade only in its middle: he has to stand on bark and let the light go on without him.** So in 7 he follows the light,
+**Then the last flower begins with shade-only steps: he has to stand on bark and let the light go on without him.** So in 7 he follows the light,
 at its end he lets it go, and in 9 it follows him.
 
 ## What the old 5-8 carried
