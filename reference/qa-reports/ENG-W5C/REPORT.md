@@ -16,10 +16,10 @@ Play them (DEV): `?fixture=chair | chairs | dining | cushion | ladder` or `windo
   floor: Normal 206 to 236 (use 220), Easy 130 to 188 (use 170).** End the stretch 64 px short of the face. `say` comes after 8 s at the ledge with
   no chair under it, `thanks` as he steps up off its back; at 12 s the chair comes even while watched. Start the chair 400 to 900 px from the
   ledge (it arrived in 7 to 15 s with him at the face). Both reach the card on Tips too: `say` is said by Dot, `thanks` by Pokey.
-- **`carry: true`** (harder, Normal; toy 5-65): once the silk is on him the chair hops back with him, 96 px a hop, the first at once and then one a
+- **`carry: true`** (harder, Normal; toy 5-98): once the silk is on him the chair hops back with him, 96 px a hop, the first at once and then one a
   beat, to its `at`, and tips him out there. Free fast costs one hop, doing nothing costs it all; no heart. Give it a long way: `at` far behind where it
   catches him. Keep pots and threads off that stretch (the maker checks floor, flags, spawn and other solids, not those). Easy: it stays put.
-- **`lip: true`** (harder; toy 5-66), on the ledge a ladder ends at: `{ x0: 2000, x1: 2600, floor: 880, at: [2149], lane: 'left', lip: true, say: '...' }`.
+- **`lip: true`** (harder; toy 5-99), on the ledge a ladder ends at: `{ x0: 2000, x1: 2600, floor: 880, at: [2149], lane: 'left', lip: true, say: '...' }`.
   `x0` = the ledge's face; its front starts 60 px from it at least (`at` = x0 + 39 + gap). From below he keeps it still by facing it; his back turned,
   it creeps to the edge, and its seat tosses him down; then it hops all the way back. `say` = Dot's line the first time. Over a real drop: end the ladder's
   floor at its stretch's end. **It asks little of a player who just faces the ledge** (bots: tossed once in 54 runs); it bites whoever looks back.

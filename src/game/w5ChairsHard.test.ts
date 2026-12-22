@@ -161,6 +161,11 @@ test('lip, seen: both ways of holding the phone, from the floor below and up on 
   assert.ok(look(390, 844, false) > 120, `upright ${look(390, 844, false).toFixed(0)}`);
   assert.ok(look(844, 390, true) < 66, `planted: ${look(844, 390, true).toFixed(0)}`);
 });
+test("lip: Dot's card keeps clear of its whole way to the edge, wherever it stands on it", () => {
+  const sim = chairToy(H.LIP_TOY, H.lipToyLayout, 'normal'), at = lipOf(sim).row.at[0], out: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
+  (w5Of(sim).chairs as unknown as { keepOuts: (v: object, o: object[]) => void }).keepOuts({ x0: FACE - 500, x1: FACE + 500 }, out);
+  assert.ok(out.some((q) => q.x0 <= FACE && q.x1 >= at + CHAIRS.w / 2 && q.y0 < top('normal') - CHAIRS.backUp && q.y1 >= top('normal')));
+});
 test('lip over a real drop (a gap between the lower floor and the ledge): tossed, he falls into it as from any edge, a number at every step', () => {
   const lay = (s: Setting): DirectLayout => { const l = H.lipToyLayout(s); return { ...l, beats: l.beats.map((b, i) => (i ? b : { ...b, floors: [{ ...b.floors![0], x1: FACE - 64 }] })) }; };
   const sim = chairToy(H.LIP_TOY, lay, 'normal');
