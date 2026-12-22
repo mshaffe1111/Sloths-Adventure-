@@ -47,6 +47,8 @@ export const CLOTH = {
   creep: 95,
   /** a duck this close to an end (px, his side to the cloth's) creeps, and goes in under it: a child who ducks early or late gets in */
   mouth: 110,
+  /** and one ducked further off who steers toward it creeps up to it from here (px): he never sits ducked in the road, a step short */
+  early: 340,
   /** clear over its top (px): Pokey standing on it. A lower ceiling is allowed where the level means him to go under (`Cloth` rows' `low`) */
   headroom: 110,
   /** the shortest (three of him) and the bark clear beyond each end, where he ducks and stands up again */
@@ -70,6 +72,8 @@ export interface ClothInput {
   grounded: boolean;
   /** the duck held (a slide down, the down key) */
   down: boolean;
+  /** the way he steers */
+  steer?: -1 | 0 | 1;
 }
 /** his body overlaps the table's span */
 export const inSpan = (c: Pick<Cloth, 'x0' | 'x1'>, x: number): boolean => x + HALF > c.x0 + 1 && x - HALF < c.x1 - 1;
@@ -78,7 +82,7 @@ export const atMouth = (c: Cloth, p: Pick<ClothInput, 'x' | 'feet' | 'grounded'>
   p.grounded && Math.abs(p.feet - c.y) <= 4 && p.x + HALF > c.x0 - CLOTH.mouth && p.x - HALF < c.x1 + CLOTH.mouth;
 /** one frame: under it stays under it until he is out past an end; outside, only while the duck is held */
 export function stepCloth(c: Cloth, s: ClothState, p: ClothInput): ClothState {
-  const near = atMouth(c, p);
+  const near = atMouth(c, p) || (!!p.steer && p.grounded && Math.abs(p.feet - c.y) <= 4 && (p.steer > 0 ? c.x0 - p.x > 0 && c.x0 - p.x < CLOTH.early : p.x - c.x1 > 0 && p.x - c.x1 < CLOTH.early));
   return { ...s, under: near && ((s.under && inSpan(c, p.x)) || p.down) };
 }
 
@@ -107,6 +111,8 @@ export const POUR = {
   pour: [0.9, 0.8],
   /** he aims where Pokey was this long ago (s) */
   late: 0.8,
+  /** and he never tips till the spout is this far behind one who is going on (px): clear of the pour already, and only further as he goes */
+  behind: 31,
   /** how fast he walks his perch (px/s): under his own run, and quicker when Pokey is up on the cloth in front of him */
   speed: 170,
   keen: 300,
@@ -114,14 +120,15 @@ export const POUR = {
   half: 11,
   body: 14,
   /** the spout over his feet, and how far in front of his middle it is (px) */
-  spoutUp: 44,
-  spoutOut: 40,
+  spoutUp: 42,
+  spoutOut: 64,
   /** poured on: he sits this long, then wakes by himself (s), and no pour takes him again for a while after */
   sit: 1.2,
   spare: 1.6,
-  /** the shortest range, and how much bark past each end of it no pour ever reaches (px) */
+  /** the shortest range; the bark before it to wait on, and past it to stand clear on, where no pour ever reaches (px) */
   min: 120,
   bark: 90,
+  clear: 48,
   /** the perch over the floor (px): clear of a hop off the cloth's top, near enough to be on the same screen upright and sideways */
   high: [190, 300],
 } as const;
@@ -159,17 +166,20 @@ export function stepPourer(b: Pourer, s0: PourerState, p: PourInput, dt: number)
   const s: PourerState = { ...s0, t: s0.t + dt, clock: s0.clock + dt, trail: [...s0.trail, [s0.clock + dt, p.x] as const] };
   while (s.trail.length > 1 && s.trail[1][0] <= s.clock - POUR.late) s.trail.shift();
   let poured = false, tipped = false;
-  if (s.t >= pourSecs(s.phase, p.easy)) {
+  const up = upInFront(b, p.feet);
+  // (he never tips AHEAD of one who is going on: not till the spout is behind him; nor beside the place he means. Late, always)
+  const from = s.trail[0][1], want = Math.max(b.x0, Math.min(b.x1, s.aim ?? (up ? p.x : from)));
+  const going = Math.sign(p.x - from) * +(Math.abs(p.x - from) > 6);
+  const ready = up || s.aim !== null ? Math.abs(s.x - want) < 14 : going ? (p.x - s.x) * going > POUR.behind || p.x < b.x0 - POUR.half - POUR.body || p.x > b.x1 + POUR.half + POUR.body : Math.abs(s.x - want) < 14;
+  if (s.t >= pourSecs(s.phase, p.easy) && (s.phase !== 'lift' || ready)) {
     s.t = 0;
     s.phase = NEXT[s.phase];
     poured = s.phase === 'pour';
     tipped = s.phase === 'tip';
     s.hit = false;
   }
-  const up = upInFront(b, p.feet);
   // (tipped or pouring he stands where he is, except for one who is up on the cloth in front of him: then only the pour itself is still)
   if (s.phase === 'rest' || s.phase === 'lift' || (up && s.phase === 'tip')) {
-    const want = Math.max(b.x0, Math.min(b.x1, s.aim ?? (up ? p.x : s.trail[0][1])));
     const step = (up ? POUR.keen : POUR.speed) * dt;
     s.x += Math.max(-step, Math.min(step, want - s.x));
   }
@@ -435,7 +445,7 @@ export const CAMP = {
   lift: 0.7,
   bring: 0.8,
   /** the bell is seen, small, from this far off (px), fading in over the last `fade` */
-  far: 2600,
+  far: 4200,
   fade: 500,
 } as const;
 export interface CampState {
@@ -457,7 +467,7 @@ export function stepCamp(c: NoteChair, s0: CampState, p: { x: number; feet: numb
 
 /**
  * where the bell is DRAWN for a view (its middle and half size, world px): at its own place when that is on the screen; further off it is
- * seen small through the leaves toward it, inside the view, sliding smoothly to its true place as he nears. `size` 1 near .. 0.45 far
+ * seen small through the leaves toward it, inside the view, sliding smoothly to its true place as he nears. `size` 1 near .. 0.6 far
  */
 export function bellSeen(bell: { x: number; y: number }, view: { x: number; y: number; hw: number; hh: number }): { x: number; y: number; size: number; alpha: number } | null {
   const dx = bell.x - view.x, dy = bell.y - view.y;
@@ -469,7 +479,7 @@ export function bellSeen(bell: { x: number; y: number }, view: { x: number; y: n
     return a <= k ? v : Math.sign(v) * (k + m * (1 - Math.exp(-(a - k) / (m * 6))));
   };
   const out = Math.max(Math.abs(dx) - view.hw, Math.abs(dy) - view.hh, 0);
-  return { x: view.x + soft(dx, view.hw), y: view.y + soft(dy, view.hh), size: Math.max(0.45, 1 - out / 900), alpha: Math.min(1, (CAMP.far - d) / CAMP.fade) };
+  return { x: view.x + soft(dx, view.hw), y: view.y + soft(dy, view.hh), size: Math.max(0.6, 1 - out / 1500), alpha: Math.min(1, (CAMP.far - d) / CAMP.fade) };
 }
 
 /** everything of this file's a stage lays (W5Extras.rude: laid by data, w5RudeLay.ts) */

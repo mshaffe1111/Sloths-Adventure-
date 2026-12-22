@@ -41,7 +41,7 @@ export function clothToyLayout(_s: Setting): DirectLayout {
 export const BUTLER_TOY = '5-51';
 export const BUTLER_ROW = {
   y: 900, high: 670, width: 5300, open: { x0: 800, x1: 1250 }, perch: 660, cup: 1950,
-  cloth: { x0: 2700, x1: 3040 }, range: { x0: 2760, x1: 3400 }, flower: 3340, ledge: 3500, last: 4350, exit: 5000,
+  cloth: { x0: 2700, x1: 3040 }, range: { x0: 2760, x1: 3396 }, flower: 3355, ledge: 3446, last: 4350, exit: 5000,
 } as const;
 export function butlerToyLayout(_s: Setting): DirectLayout {
   const T = BUTLER_ROW, y = T.y;
@@ -51,7 +51,7 @@ export function butlerToyLayout(_s: Setting): DirectLayout {
       { name: 'A he pours on the road', x0: 0, x1: 1500, floors: [floor(0, 1500, y), { ...floor(T.open.x0 - 60, T.open.x1 + 120, T.perch), thin: 34 }], butlers2: [{ kind: 'pour', ...T.open, floor: y, perch: T.perch }] },
       { name: 'B the cup', x0: 1500, x1: 2350, floors: [floor(1500, 2350, y)], flags: [{ x: 1560, floor: y }], butlers2: [{ kind: 'cup', x: T.cup, floor: y }] },
       {
-        name: 'C tea for the flower', x0: 2350, x1: T.ledge, floors: [floor(2350, T.ledge, y), { ...floor(T.range.x0 - 60, T.range.x1 + 90, 620), thin: 34 }],
+        name: 'C tea for the flower', x0: 2350, x1: T.ledge, floors: [floor(2350, T.ledge, y), { ...floor(T.range.x0 - 60, T.range.x1 + 96, 620), thin: 34 }],
         flags: [{ x: 2420, floor: y }], cloths: [{ ...T.cloth, floor: y, id: 'flower' }], butlers2: [{ kind: 'pour', ...T.range, floor: y, perch: 620 }], thirsty: [{ x: T.flower, floor: y }],
       },
       { name: 'D the last butler bows', x0: T.ledge, x1: T.width, floors: [floor(T.ledge, T.width, T.high)], flags: [{ x: 3700, floor: T.high }], butlers2: [{ kind: 'cup', x: T.last, floor: T.high, bow: true }] },

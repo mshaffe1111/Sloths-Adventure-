@@ -26,9 +26,9 @@ interface Bot {
   seed: number;
 }
 /** thrown by a flower: the ledge he steers for, till he is down */
-const thrown = new WeakMap<object, { x: number; y: number }>();
+const thrown = new WeakMap<object, { x: number; y: number; second: boolean }>();
 /** a hop under way to a floor he chose: his thumb steers for its near part, holds the jump, and jumps again at the top if he needs it */
-interface Hop { x0: number; x1: number; y: number; second: boolean; air: boolean }
+interface Hop { x0: number; x1: number; y: number; second: boolean; air: boolean; n: number }
 const hops = new WeakMap<object, Hop>();
 /** the way up he has chosen on this storey (its foot's y), and its kind */
 const chosen = new WeakMap<object, { y: number; way: 0 | 1 | 2 }>();
@@ -37,7 +37,7 @@ const chosen = new WeakMap<object, { y: number; way: 0 | 1 | 2 }>();
 function hopTo(b: Bot, q: { x: number; y: number; width: number }): Pad {
   const p = b.sim.p;
   const m = Math.min(24, q.width / 3);
-  hops.set(b, { x0: q.x + m, x1: q.x + q.width - m, y: q.y, second: false, air: false });
+  hops.set(b, { x0: q.x + m, x1: q.x + q.width - m, y: q.y, second: false, air: false, n: 0 });
   const tx = Math.max(q.x + m, Math.min(q.x + q.width - m, p.x));
   return { ...(tx > p.x + 6 ? { right: true } : tx < p.x - 6 ? { left: true } : {}), jump: true, press: true };
 }
@@ -46,6 +46,8 @@ function hopping(b: Bot): Pad | null {
   if (!h) return null;
   if (p.grounded && h.air) { hops.delete(b); return null; }
   if (!p.grounded) h.air = true;
+  // (the press did not take on his landing frame: again, standing, never walked off the edge without it)
+  if (!h.air) return ++h.n % 4 === 0 ? { jump: true, press: true } : { jump: true };
   const tx = Math.max(h.x0, Math.min(h.x1, p.x));
   // (short of its height at the top of the first jump: the second)
   const press = !h.second && h.air && p.vy > -90 && p.y > h.y - 24;
@@ -69,7 +71,7 @@ function boughsUp(plats: readonly Platform[], from: Platform, deck: Platform): P
 /** the tree: up to the next deck by the way his seed says */
 function waysUp(b: Bot): Pad | null {
   const p = b.sim.p, st = b.sim.stage as { exitTotemX?: number; exitTotemY?: number; config?: { travel?: string } }, plats = b.sim.platforms;
-  if (st.config?.travel !== 'up' || st.exitTotemY === undefined || p.y - st.exitTotemY < 150) return null;
+  if (st.config?.travel !== 'up' || st.exitTotemY === undefined || p.y - st.exitTotemY < (chosen.has(b) ? 20 : 150)) return null;
   const under = (q: Platform) => q.type === 'solid' && !q.broken && Math.abs(q.y - p.y) < 4 && p.x >= q.x - 12 && p.x <= q.x + q.width + 12;
   const here = plats.find(under);
   if (!here) return null;
@@ -118,7 +120,12 @@ export function rudeBotStep(bot: unknown): Pad | null {
   const t = thrown.get(b);
   if (t) {
     if (p.grounded && p.vy >= 0) thrown.delete(b);
-    else return { ...go(way), ...(p.y < t.y - 20 && p.vy > 0 ? { jump: true } : {}) };
+    else {
+      // (at the top of the throw, short of the ledge: the second jump)
+      const press = !t.second && !p.grounded && p.vy > -120 && (t.x - p.x) * way > -20;
+      if (press) t.second = true;
+      return { ...go(way), ...(press || t.second ? { jump: true } : {}), ...(press ? { press: true } : {}) };
+    }
   }
   if (r.dozing) return go(way);
   if (!p.grounded) return null;
@@ -138,12 +145,12 @@ export function rudeBotStep(bot: unknown): Pad | null {
   // a flower to water comes before the way on past it
   if (RUDE_SKILL.flower) for (const [i, f] of (w.thirsty ?? []).entries()) {
     const s = v.thirsty[i];
-    if (!on(f.y) || v.under >= 0 || dist(f.x) < -THIRST.w || dist(f.x) > 330) continue;
+    if (!on(f.y) || v.under >= 0 || dist(f.x) < -THIRST.w * 2 || dist(f.x) > 330) continue;
     if (bloomUp(s)) {
       // (into it: it tosses him; the ledge is the wood past it, too high to jump)
       const led = plats.filter((q) => q.type === 'solid' && !q.broken && q.y < f.y - 150 && dist(way > 0 ? q.x : q.x + q.width) > 0).sort((a, c) => Math.abs(a.x - f.x) - Math.abs(c.x - f.x))[0];
       if (led) {
-        if (Math.abs(p.x - f.x) < THIRST.w / 2 + 40) thrown.set(b, { x: led.x, y: led.y });
+        if (Math.abs(p.x - f.x) < THIRST.w / 2 + 40) thrown.set(b, { x: led.x, y: led.y, second: false });
         return go(way);
       }
       continue;

@@ -8,12 +8,12 @@ import { drawSheet } from './sheetBake.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { drawW5, drawW5Box, steamPuff, w5ArtReady, w5Height } from './w5Art.ts';
 import { drawButlerPose, type ButlerPose } from './w5Creatures.ts';
-import { drawFx } from './bossFx.ts';
 import { SOLDIER_CLIPS } from './soldierClips.ts';
 import { DRESS_FRAMES } from './dressAtlasData.ts';
 import { DRESS_URL } from './dressArt.ts';
+import { W4_FALLS_URL } from './w4FallsArt.ts';
 import { FONT_READ } from './fonts.ts';
-import { CLOTH, POUR, THIRST, TUG } from './w5Rude.ts';
+import { CLOTH, THIRST, TUG } from './w5Rude.ts';
 
 /** every frame the pieces ask for (the art lane's list) */
 export type RudeFrame =
@@ -41,8 +41,43 @@ function sheet(url: string) {
 }
 const painted = RUDE_URL ? sheet(RUDE_URL) : null;
 const crate = sheet(DRESS_URL);
+const falls = sheet(W4_FALLS_URL);
 const ribbon = sheet(new URL('../assets/items/ribbon.webp', import.meta.url).href);
 const scroll = sheet(new URL('../assets/items/scroll.webp', import.meta.url).href);
+
+/** a painted item off its card: the card's own colour, wherever it touches the picture's edge, taken away once (the ribbon and the scroll are painted on
+ *  parchment cards for the satchel) */
+function offCard(get: () => HTMLImageElement | null) {
+  let cv: HTMLCanvasElement | null = null;
+  return (): HTMLCanvasElement | null => {
+    if (cv) return cv;
+    const im = get();
+    if (!im || typeof document === 'undefined') return null;
+    const w = 178, h = Math.round((w * im.naturalHeight) / im.naturalWidth), c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    if (!x) return null;
+    x.drawImage(im, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h), px = d.data, seen = new Uint8Array(w * h), todo: number[] = [];
+    // (parchment: light and yellowish. Reached from the edge inward, so a pale patch inside the thing itself stays)
+    const card = (i: number) => px[i * 4 + 3] < 40 || (px[i * 4] > 150 && px[i * 4 + 1] > 120 && px[i * 4] - px[i * 4 + 1] < 60);
+    for (let i = 0; i < w * h; i++) if (i < w || i >= w * (h - 1) || i % w === 0 || i % w === w - 1) todo.push(i);
+    for (let i = 0; i < w * h; i++) if (px[i * 4 + 3] < 40) todo.push(i);
+    while (todo.length) {
+      const i = todo.pop()!;
+      if (seen[i]) continue;
+      seen[i] = 1;
+      const edge = i < w || i >= w * (h - 1) || i % w === 0 || i % w === w - 1;
+      if (!edge && !card(i)) continue;
+      px[i * 4 + 3] = 0;
+      if (!edge || card(i)) for (const j of [i - 1, i + 1, i - w, i + w]) if (j >= 0 && j < w * h && !seen[j]) todo.push(j);
+    }
+    x.putImageData(d, 0, 0);
+    return (cv = c);
+  };
+}
+const ribbonCut = offCard(ribbon), scrollCut = offCard(scroll);
 
 type Rect = { x: number; y: number; w: number; h: number };
 /** a rect of a sheet, its bottom middle at 0,0, w x h */
@@ -73,41 +108,41 @@ const cupInHand = (out: number) => (ctx: CanvasRenderingContext2D, o: RudeDraw):
 /** STAND-INS: each from art already in the game, named; the bottom middle at (0, 0), facing left */
 const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) => boolean> = {
   clothHeap: (c) => drawW5Box(c, 'silkLump', -36, -24, 72, 26),
-  butlerRest: butler('idle', { x: 34, y: 34, rot: 0 }),
-  butlerLift: butler('tell', { x: 34, y: 66, rot: 0.08 }),
-  butlerTip: butler('attack', { x: 36, y: 58, rot: -0.4 }),
-  butlerPour: butler('attack', { x: 36, y: 60, rot: -0.75 }),
+  butlerRest: butler('idle', { x: 46, y: 38, rot: 0 }),
+  butlerLift: butler('tell', { x: 46, y: 70, rot: 0.06 }),
+  butlerTip: butler('attack', { x: 48, y: 52, rot: -0.35 }),
+  butlerPour: butler('attack', { x: 47, y: 56, rot: -0.7 }),
   butlerStand: (c, o) => drawButlerPose(c, 0, 0, -1, 'idle', o.t ?? 0, 0),
   butlerCup: cupInHand(1),
   butlerTuck: cupInHand(0),
   butlerBow1: (c, o) => drawButlerPose(c, 0, 0, -1, 'hurt', o.t ?? 0, 0.6),
   butlerBow2: (c, o) => drawButlerPose(c, 0, 0, -1, 'hurt', o.t ?? 0, 1.4),
-  // (the dewy silk thread, stood on end and stretched to the fall `h`, in tea's amber: tinted once, teaPic)
+  // (World 4's painted narrow fall in tea's amber, running: the strip tiled down the fall `h`, sliding)
   teaStream: (c, o) => {
-    const pic = teaPic(), h = o.h ?? 64;
+    const pic = teaPic('fall'), h = o.h ?? 64;
     if (!pic) return false;
-    const v = ((o.t ?? 0) * 1.6) % 1;
-    // (it runs: the same strip drawn twice, sliding down, cut to the fall)
+    const w = 34, tile = (w * pic.height) / pic.width, v = ((o.t ?? 0) * 420) % tile;
     c.save();
     c.beginPath();
-    c.rect(-16, -h, 32, h);
+    c.rect(-w / 2, -h, w, h);
     c.clip();
-    for (const k of [v - 1, v]) c.drawImage(pic, -POUR.half - 3, -h + k * h, (POUR.half + 3) * 2, h + 1);
+    for (let y = -h + v - tile; y < 0; y += tile) c.drawImage(pic, -w / 2, y, w, tile + 0.5);
     c.restore();
     return true;
   },
   teaSplash: (c, o) => {
-    steamPuff(c, 0, -6, 0.8, o.t ?? 0, 0.7, 0.3);
-    drawFx(c, `spark${Math.floor((o.t ?? 0) * 14) % 6}`, 0, -8, 40, { alpha: 0.8 });
-    return true;
+    const pic = teaPic('splash');
+    if (pic) c.drawImage(pic, -30, -30 - 3 * Math.abs(Math.sin((o.t ?? 0) * 16)), 60, 34);
+    steamPuff(c, 0, -10, 0.5, o.t ?? 0, 0.6, 0);
+    return !!pic;
   },
   chest: (c) => part(c, crate(), DRESS_FRAMES.w10Crate, TUG.chestW, TUG.chestH),
   drawerOut: (c) => part(c, crate(), DRESS_FRAMES.w10Crate, TUG.w, TUG.h),
   ribbon: (c, o) => {
-    const im = ribbon();
+    const im = ribbonCut();
     if (!im) return false;
     c.rotate(Math.sin((o.t ?? 0) * 2.4) * 0.08);
-    drawSheet(c, im, 0, 0, 534, 450, -19, -16, 38, 32);
+    c.drawImage(im, -26, -20, 52, 44);
     return true;
   },
   tagPot: (c) => drawW5(c, 'doilyStool', 0, 2, 78) && drawW5(c, 'teapot2', 0, -34, 56),
@@ -115,9 +150,9 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
   sleeperOut: (c) => sleeper(c, 0),
   emptyChair: (c) => drawW5(c, 'armchairRose', 0, 2, 84),
   note: (c) => {
-    const im = scroll();
+    const im = scrollCut();
     if (!im) return false;
-    drawSheet(c, im, 0, 0, 534, 453, -18, -15, 36, 30);
+    c.drawImage(im, -24, -20, 48, 40);
     return true;
   },
   bell: (c) => drawW5(c, 'bell', 0, 0, 46),
@@ -149,26 +184,29 @@ function sleeper(ctx: CanvasRenderingContext2D, u: number): boolean {
   drawW5(ctx, 'teacup', -26, -34 - 2 * u, 26);
   return ok;
 }
-const SLEEP_FRAME = 'march_a_14', SLEEP_K = 0.36;
+const SLEEP_FRAME = 'march_a_14', SLEEP_K = 0.62;
 
-/** the tea's strip: the painted silk thread stood on end and tinted amber, made once */
-let tea: HTMLCanvasElement | null = null;
-function teaPic(): HTMLCanvasElement | null {
-  if (tea) return tea;
-  if (typeof document === 'undefined' || !w5ArtReady()) return null;
+/** the tea: World 4's painted narrow fall and its splash, tinted amber, each made once (never a silk thread: it read as a rope to climb) */
+const teaPics = new Map<string, HTMLCanvasElement>();
+function teaPic(n: 'fall' | 'splash'): HTMLCanvasElement | null {
+  const had = teaPics.get(n);
+  if (had) return had;
+  const im = falls();
+  if (!im || typeof document === 'undefined') return null;
+  const f = n === 'fall' ? { x: 0, y: 0, w: 168, h: 598 } : { x: 470, y: 622, w: 300, h: 185 };
   const cv = document.createElement('canvas');
-  cv.width = 56;
-  cv.height = 256;
+  cv.width = n === 'fall' ? 84 : 150;
+  cv.height = n === 'fall' ? 299 : 92;
   const c = cv.getContext('2d');
   if (!c) return null;
-  c.translate(28, 0);
-  c.rotate(Math.PI / 2);
-  drawW5Box(c, 'silkThread', 0, -28, 256, 56);
-  c.setTransform(1, 0, 0, 1, 0, 0);
-  c.globalCompositeOperation = 'source-atop';
-  c.fillStyle = 'rgba(196, 112, 38, 0.72)';
-  c.fillRect(0, 0, 56, 256);
-  return (tea = cv);
+  c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
+  c.globalCompositeOperation = 'multiply';
+  c.fillStyle = '#d58a3a';
+  c.fillRect(0, 0, cv.width, cv.height);
+  c.globalCompositeOperation = 'destination-in';
+  c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
+  teaPics.set(n, cv);
+  return cv;
 }
 
 /** draw a frame with its bottom middle at (x, y), facing left unless `flip`. False while its sheet loads */
@@ -190,10 +228,11 @@ export function drawRude(ctx: CanvasRenderingContext2D, n: RudeFrame, x: number,
   return ok;
 }
 /** start the sheets a stage's rude pieces need (its start), so none pops in */
-export function warmRude(need: { guard?: boolean; crate?: boolean; note?: boolean; ribbon?: boolean }): void {
+export function warmRude(need: { tea?: boolean; guard?: boolean; crate?: boolean; note?: boolean; ribbon?: boolean }): void {
   w5ArtReady();
   painted?.();
   if (need.guard) SOLDIER_CLIPS.ready();
+  if (need.tea) falls();
   if (need.crate) crate();
   if (need.note) scroll();
   if (need.ribbon) ribbon();

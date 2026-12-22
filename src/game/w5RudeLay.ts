@@ -110,7 +110,7 @@ const BODY_H = 48;
 export const TAG_MAX = 12;
 
 /** what is wrong with where the rude pieces stand (none: they may be laid) */
-export function rudeFaults(rows: RudeRows & { low?: Set<number> }, platforms: readonly Platform[], flags: ReadonlyArray<{ x: number; y: number }>, others: { trolleys?: ReadonlyArray<{ x0: number; x1: number; y: number }>; width: number }): string[] {
+export function rudeFaults(rows: RudeRows & { low?: Set<number>; way?: -1 | 1 }, platforms: readonly Platform[], flags: ReadonlyArray<{ x: number; y: number }>, others: { trolleys?: ReadonlyArray<{ x0: number; x1: number; y: number }>; width: number }): string[] {
   const out: string[] = [];
   const { cloths = [], pourers = [], thirsty = [], cuppers = [], tugs = [], tagPots = [], sleepers = [], noteChairs = [] } = rows;
   const own = new Set<number | undefined>([...cloths.flatMap((c) => [c.soft, c.bare]), ...thirsty.map((f) => f.bloom), ...tugs.map((g) => g.step)]);
@@ -150,7 +150,9 @@ export function rudeFaults(rows: RudeRows & { low?: Set<number> }, platforms: re
   for (const b of pourers) {
     const at = `the pouring butler at ${b.x0}..${b.x1}`;
     if (b.x1 - b.x0 < POUR.min) out.push(`${at}: his range is ${b.x1 - b.x0} px, shorter than ${POUR.min} (he could not be late)`);
-    bark(at, b.x0 - POUR.bark, b.x1 + POUR.bark, b.y, `his range and ${POUR.bark} px past each end, where no pour reaches`);
+    // (the side Pokey comes from: room to wait; the far side: room to stand clear, a ledge may stand there)
+    const [l, m] = (rows.way ?? 1) > 0 ? [POUR.bark, POUR.clear] : [POUR.clear, POUR.bark];
+    bark(at, b.x0 - l, b.x1 + m, b.y, `his range, ${POUR.bark} px before it and ${POUR.clear} past it, where no pour reaches`);
     const up = b.y - b.perch;
     if (up < POUR.high[0] || up > POUR.high[1]) out.push(`${at}: his perch is ${up} px over the road (${POUR.high[0]} to ${POUR.high[1]})`);
     if (cloths.some((c) => Math.abs(c.y - b.y) < 1 && c.x0 < b.x1 + 160 && c.x1 > b.x0 - 160) && up < CLOTH.up + DOUBLE_RISE + 8) out.push(`${at}: his perch is ${up} px over the road, a double jump off the cloth's top (${Math.ceil(CLOTH.up + DOUBLE_RISE + 8)} at least)`);

@@ -28,6 +28,14 @@ export type RudeStage = RudeRows & { way?: -1 | 1 };
 const SEE = 560;
 /** Dot, by him, on her errands: beside his head, on the side away from where he faces */
 const DOT = { side: 44, up: 74, k: 0.6 } as const;
+/** the bell's own soft pink light, so it is found among the leaves at dusk */
+function glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number): void {
+  const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+  g.addColorStop(0, `rgba(255, 190, 220, ${0.55 * a})`);
+  g.addColorStop(1, 'rgba(255, 190, 220, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
 const smooth = (u: number): number => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
 
 export class RudePlay {
@@ -63,7 +71,7 @@ export class RudePlay {
     for (const q of platforms) this.plats.set(q.id, q);
     (w.noteChairs ?? []).forEach((c, i) => { if (c.note !== undefined) this.noteOf.set(c.note, i); });
     this.place();
-    warmRude({ guard: !!w.sleepers?.length, crate: !!w.tugs?.some((g) => g.kind === 'drawer'), note: !!w.noteChairs?.length, ribbon: !!w.tugs?.length });
+    warmRude({ tea: !!w.pourers?.length, guard: !!w.sleepers?.length, crate: !!w.tugs?.some((g) => g.kind === 'drawer'), note: !!w.noteChairs?.length, ribbon: !!w.tugs?.length });
     if (w.pourers?.length || w.cuppers?.length) warmW5Butler();
   }
 
@@ -96,6 +104,7 @@ export class RudePlay {
   /** near enough a cloth's mouth, or in it, for a slide down to creep even while the thumb steers (touchGestures.ts inCover) */
   get cover(): boolean {
     const p = this.player;
+    // (and all along the creep up to it: the same slide down that ducks him early keeps creeping him)
     return !!p && (this.under >= 0 || (this.w.cloths ?? []).some((c) => atMouth(c, { x: heroMid(p), feet: heroFeet(p), grounded: p.grounded })));
   }
   /** sat by a pour or a cup: his thumb is not his for this moment */
@@ -132,7 +141,7 @@ export class RudePlay {
       const back = steer !== 0 && ((c.x0 + c.x1) / 2 - x) * steer > 0;
       const down = inp.down && (!this.rise || back);
       const free = !p.climbing && !p.hanging && !p.isVineSwinging;
-      const s = stepCloth(c, this.cloths[i], { x, feet: heroFeet(p), grounded: p.grounded && free, down });
+      const s = stepCloth(c, this.cloths[i], { x, feet: heroFeet(p), grounded: p.grounded && free, down, steer });
       // (he has just come out past an end: up he gets, the duck held or not)
       if (this.cloths[i].under && was === i && inp.down && !inSpan(c, x) && !back && steer !== 0) { this.rise = true; s.under = false; }
       this.cloths[i] = s;
@@ -368,6 +377,7 @@ export class RudePlay {
       const s = this.camps[i];
       if (s.phase === 'lie' && view.y0 !== undefined && view.y1 !== undefined) {
         const b = bellSeen({ x: c.x, y: c.y - CAMP.bell }, { x: (view.x0 + view.x1) / 2, y: (view.y0 + view.y1) / 2, hw: (view.x1 - view.x0) / 2, hh: (view.y1 - view.y0) / 2 });
+        if (b) glow(ctx, b.x, b.y, 44 * b.size, b.alpha);
         if (b) drawRude(ctx, 'bell', b.x, b.y + 24 * b.size, { rot: Math.sin(t * 1.8) * 0.1, alpha: b.alpha, scale: b.size });
       } else if (vis(c.x)) drawRude(ctx, 'bell', c.x, c.y - CAMP.bell + 24, { rot: Math.sin(t * 1.8) * 0.1 });
       if (!vis(c.x)) return;
@@ -391,7 +401,7 @@ export class RudePlay {
     for (const q of w.tagPots ?? []) if (vis(q.x)) {
       drawRude(ctx, 'tagPot', q.x, q.y);
       drawSteam(ctx, q.x + 30, q.y - 74, 34, 0.24, t, 0.4);
-      drawTag(ctx, q.x - 34, q.y - 44, q.tag, p ? Math.max(0, 1 - Math.abs(p.x - q.x) / 200) : 0, 0.87);
+      drawTag(ctx, q.x + 2, q.y - 34, q.tag, p ? Math.max(0, 1 - Math.abs(p.x - q.x) / 200) : 0, 0.87);
     }
     (w.tugs ?? []).forEach((g, i) => {
       if (g.kind !== 'drawer' || !vis(g.x)) return;
