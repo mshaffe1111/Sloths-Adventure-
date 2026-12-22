@@ -77,11 +77,12 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
   against 4-3's 23.1 = 1.53x (bar 1.2x); the 12-19 head 35.2 = 1.52x: 4-9 WAS ALWAYS OVER, the merges are cleared, and 12-19's own 1.28x was
   already red. 7.6 ms to lose. Last job: take one layer away at a time and measure. Then REPORT and stop, 9:00 PM. The whole suite runs ONCE, after
   the foot, the look down and the frame fix.
-- ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f (Opus 5.6), t-eng-spirefoot 1935705a8: the tower's foot stands in 4-1's painted white
-  (rough sheets OPENED: right picture). Sent back: both lower corners always under cloud; the cloud rows repeat; the white darkens toward the view's
-  foot; drawcheck beside the base. The look down pans 1.2 s down, 0.6 s, 1.2 s back, for everyone. Hard stop 9:45 PM.
-- ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base b024845e5: on the two trolley faults (he floats 10 px over the cushion; it turns away
-  from a child 121-300 px off). Nothing new pushed since 7:01 PM. Hard stop 9:45 PM.
+- ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f (Opus 5.6), t-eng-spirefoot 83c867d9f: BOTH PICTURES ACCEPTED (opened, both shapes): the tower stands in
+  4-1's painted white, one baked picture; the look down pans to it and back, 3.0 s, for a child who never stops walking. Left: drawcheck, frames
+  beside 9b8f32205 and 4-3, plants, lock, tests. Hard stop 9:45 PM. May take the frame fix next.
+- ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base c5d3d35f6: THE LEAD PLAYED IT, four keys-only runs, no page errors: he sits IN the cushion,
+  sink, hold, wiggle free, both shapes; a waiting child is offered at once. Found in play: it leaves after 3.0 s from under a child standing against
+  the seat; RULED: it holds while he stands within 60 px, 10 s cap. Then the whole bar once. Hard stop 9:45 PM. The grey cocoon is the old stand-in.
 - ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC, t-art-w5sleepy bb58c8024, STOPPED 7:33 PM: step 1 back (21 takes, ~$1.60), both sheets OPENED, sent to Matt with
   the lead's read. NOT accepted: the droop reads sad, the wiggle too fierce and wrapped like a mummy, the silk comes off his own wrist wraps, the line is
   black where his is soft. Step 1B's script is READY (not run). MEASURED: his line's luminance is 79, the takes' 6-47; bar for 1B: 70 or more, band 0-1 px. TOMORROW: one create (Matt's tap), ~$1.60.
@@ -160,3 +161,4 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   COUNTERMEASURE: a frame result is written as its ratio, the bar and the word PASS or RED, never as milliseconds alone.
 - 7:31 PM: LANE LOOK. Five running, none blocked. 0.10.17 green on GitHub; the lead's own play running.
 - 7:34 PM: 0.10.17 on Matt's test link after the lead's two plays. ART-W5SLEEPY stopped, step 1B ready.
+- 7:41 PM: trolley replayed and shown to Matt; 4-9's tower foot and look down accepted and shown to Matt.
