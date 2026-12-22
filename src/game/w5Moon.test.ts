@@ -132,11 +132,12 @@ for (const s of BOTH) {
 
 test('the maker refuses a bad row: each fault, planted', () => {
   const F = 900;
-  const lay = (rows: MoonRow[], gap?: [number, number]) => {
+  const lay = (rows: MoonRow[], gap?: [number, number], bark: Array<[number, number, string?]> = [], roomOf?: (x: number, y: number) => number) => {
     let id = 1;
     const block = (x0: number, x1: number) => ({ id: id++, x: x0, y: F, width: x1 - x0, height: 400, type: 'solid', style: 'log' }) as Platform;
     const platforms = gap ? [block(0, gap[0]), block(gap[1], 4000)] : [block(0, 4000)];
-    return moonFaults(layMoons(rows, platforms, () => id++, 'normal'), platforms, { width: 4000 }, 'normal').join('; ');
+    platforms.push(...bark.map(([x0, x1, kind]) => ({ id: id++, x: x0, y: F, width: x1 - x0, height: 24, type: kind === 'crumble' ? 'fragile' : 'solid', style: 'branch', ...(kind === 'soft' ? { soft: true } : {}) }) as Platform));
+    return moonFaults(layMoons(rows, platforms, () => id++, 'normal'), platforms, { width: 4000 }, 'normal', roomOf).join('; ');
   };
   const steps = (kinds: string, x = 600, y = 842, apart = 170) => [...kinds].map((k, i) => ({ x: x + i * apart, y, ...(k === 'l' ? { only: 'light' as const } : k === 's' ? { only: 'shade' as const } : {}) }));
   assert.equal(lay([{ x: 500, floor: F, steps: steps('bbb') }]), '');
@@ -153,6 +154,15 @@ test('the maker refuses a bad row: each fault, planted', () => {
   assert.match(lay([{ x: 100, floor: F, steps: steps('b', 200) }, { x: 700, floor: F, steps: steps('bllllb', 890, 895) }], [800, 1840]), /nowhere within a hop that stays/);
   // (light, shade, light: each has a neighbour that stays, but no moment to set off that crosses all three)
   assert.match(lay([{ x: 100, floor: F, steps: steps('b', 200) }, { x: 700, floor: F, steps: steps('blslb', 890, 895) }], [800, 1670]), /he may set off to cross them in 0% of a breath/);
+  // (bark long enough to stand on between them ends the run, and so does a room's door; too short, soft or crumbling it does not)
+  const lsl = [{ x: 100, floor: F, steps: steps('b', 200) }, { x: 700, floor: F, steps: [{ x: 858, y: 895, only: 'light' as const }, { x: 1066, y: 895, only: 'shade' as const }, { x: 1274, y: 895, only: 'light' as const }] }];
+  const uncrossed = /he may set off to cross them in 0% of a breath/;
+  assert.equal(lay(lsl, [800, 1332], [[918, 1006], [1126, 1214]]), '');
+  assert.match(lay(lsl, [800, 1332]), uncrossed, 'no bark');
+  assert.match(lay(lsl, [800, 1332], [[927, 997], [1135, 1205]]), uncrossed, 'a sliver of 70 px');
+  assert.match(lay(lsl, [800, 1332], [[918, 1006, 'soft'], [1126, 1214, 'soft']]), uncrossed, 'soft: he would sit');
+  assert.match(lay(lsl, [800, 1332], [[918, 1006, 'crumble'], [1126, 1214, 'crumble']]), uncrossed, 'crumbling');
+  assert.doesNotMatch(lay(lsl, [800, 1332], [], (x) => (x > 1160 ? 2 : x > 960 ? 1 : 0)), uncrossed, 'a door between each');
   assert.match(lay([{ x: 500, floor: F, dark: true, steps: steps('ss') }]), /2 steps, not 3/);
   assert.match(lay([{ x: 500, floor: F, dark: true, steps: steps('sss') }, { x: 1500, floor: F, dark: true, steps: steps('sss', 1600) }]), /2 dark flowers/);
   const on = (o: Partial<{ x: number; w: number; n: number; up: number }>, gap: [number, number] = [1000, 1500]) => {

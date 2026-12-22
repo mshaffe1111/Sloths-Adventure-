@@ -42,8 +42,8 @@ export const MOON5_STEP = {
 /** what a careful child needs (moonHolds): how long he takes to see the change, and to run to the edge and be off (s), how far he hops (edge to edge, px) and how high, how far
  *  down a landing may be, and how long the place he hops to must still stand after his own has gone (s). And of a run of timed steps he crosses
  *  without stopping (crossShare): each hop, landing to landing, and the first with its run-up (s), how long a step must be there before and
- *  after he comes to it (s), and the least share of a breath in which he may set off */
-export const MOON5_CHILD = { see: 0.4, go: 0.3, hop: 110, up: 62, down: 170, after: 1.0, beat: 0.78, first: 0.75, before: 0.2, stay: 0.5, share: 0.15 } as const;
+ *  after he comes to it (s), and the least share of a breath in which he may set off. Bark this long (px) between two steps is a rest: the run ends on it */
+export const MOON5_CHILD = { see: 0.4, go: 0.3, hop: 110, up: 62, down: 170, after: 1.0, beat: 0.78, first: 0.75, before: 0.2, stay: 0.5, share: 0.15, rest: 80 } as const;
 
 export const DARK5 = {
   /** exactly this many steps under a dark flower */
@@ -201,9 +201,29 @@ export function crossShare(run: ReadonlyArray<{ st: MoonStep; phase: number }>, 
   return ok / N;
 }
 
-/** the rows' faults (none: they may be laid). `roomed`: every row stands in a room, where a miss costs nothing and the lesson is the door's */
-export function moonFaults(moons: readonly Moon[], platforms: readonly Floorish[], world: { width: number }, s: Setting, inRoom: (x: number, y: number) => boolean = () => false): string[] {
-  const out: string[] = [];
+/** THE RUNS OF TIMED STEPS (light only or shade only), left to right, each the ones he crosses between two rests: a step with both a petal and
+ *  a bark, hard floor MOON5_CHILD.rest px long between two steps and a plain hop from both, or the door of a room (it starts again as he
+ *  comes in) ends one. `floors`: the hard floors that are no step of the breath's */
+export function timedRuns(moons: readonly Moon[], floors: readonly Floorish[], roomOf: (x: number, y: number) => number = () => -1): Array<Array<{ st: MoonStep; phase: number }>> {
+  const C = MOON5_CHILD, span = (q: MoonStep) => ({ x0: q.x - q.w / 2, x1: q.x + q.w / 2 });
+  const near = (f: Floorish, q: MoonStep) => edgeGap(span(q), { x0: f.x, x1: f.x + f.width }) <= C.hop && Math.abs(q.y - f.y) <= C.up;
+  const rest = (a: MoonStep, b: MoonStep) => roomOf(a.x, a.y) !== roomOf(b.x, b.y)
+    || floors.some((f) => f.type === 'solid' && !f.soft && !f.broken && Math.min(f.x + f.width, b.x) - Math.max(f.x, a.x) >= C.rest && near(f, a) && near(f, b));
+  const out: Array<Array<{ st: MoonStep; phase: number }>> = [];
+  let run: Array<{ st: MoonStep; phase: number }> = [];
+  const end = () => { if (run.length) out.push(run); run = []; };
+  for (const q of moons.filter((m) => !m.dark && !m.follow).flatMap((m) => m.steps.map((st) => ({ st, phase: m.phase }))).sort((a, b) => a.st.x - b.st.x)) {
+    if (q.st.petal !== undefined && q.st.bark !== undefined) { end(); continue; }
+    if (run.length && rest(run[run.length - 1].st, q.st)) end();
+    run.push(q);
+  }
+  end();
+  return out;
+}
+
+/** the rows' faults (none: they may be laid). `roomOf`: the room a place is in (-1 none), where a miss costs nothing and the lesson is the door's */
+export function moonFaults(moons: readonly Moon[], platforms: readonly Floorish[], world: { width: number }, s: Setting, roomOf: (x: number, y: number) => number = () => -1): string[] {
+  const out: string[] = [], inRoom = (x: number, y: number) => roomOf(x, y) >= 0;
   const own = new Set(moons.flatMap((m) => m.steps.flatMap((q) => [q.petal, q.bark])));
   const floors = platforms.filter((q) => !own.has(q.id) && !q.broken && q.type === 'solid');
   const C = MOON5_CHILD;
@@ -240,16 +260,9 @@ export function moonFaults(moons: readonly Moon[], platforms: readonly Floorish[
   }
   out.push(...moonHolds(moons, platforms, s));
   // (and every run of timed steps between two rests can be crossed without stopping, either way, from a fair share of the breath)
-  const inLine = breathing.flatMap((m) => m.steps.map((st) => ({ st, phase: m.phase }))).sort((a, b) => a.st.x - b.st.x);
-  for (let i = 0; i < inLine.length; i++) {
-    const timed = (o: { st: MoonStep }) => o.st.petal === undefined || o.st.bark === undefined;
-    if (!timed(inLine[i]) || (i > 0 && timed(inLine[i - 1]))) continue;
-    const run = [inLine[i]];
-    while (i + 1 < inLine.length && timed(inLine[i + 1])) run.push(inLine[++i]);
-    for (const way of [run, [...run].reverse()]) {
-      const share = crossShare(way, s);
-      if (share < C.share) { out.push(`the ${run.length} timed steps from ${run[0].st.x} to ${run[run.length - 1].st.x} (${s}): he may set off to cross them in ${(share * 100).toFixed(0)}% of a breath, under ${C.share * 100}% (put a step with both a petal and a bark among them)`); break; }
-    }
+  for (const run of timedRuns(moons, floors, roomOf)) for (const way of [run, [...run].reverse()]) {
+    const share = crossShare(way, s);
+    if (share < C.share) { out.push(`the ${run.length} timed steps from ${run[0].st.x} to ${run[run.length - 1].st.x} (${s}): he may set off to cross them in ${(share * 100).toFixed(0)}% of a breath, under ${C.share * 100}% (put a step with both a petal and a bark, or bark ${C.rest} px long, between them)`); break; }
   }
   const darks = moons.filter((m) => m.dark), follows = moons.filter((m) => m.follow);
   if (darks.length > 1) out.push(`${darks.length} dark flowers: one a level`);

@@ -1411,8 +1411,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // ── ENG-W5H ── (the moon steps' platforms last, so every row before them keeps its ids; then the rooms, over everything laid)
   const moonSet: Setting = setting === 'easy' ? 'easy' : 'normal';
   const moons: Moon[] = moonRows.length ? layMoons(moonRows, platforms, () => pid++, moonSet) : [];
-  const inRoom = (x: number, y: number) => roomRows.some((r) => x >= r.x0 && x <= r.x1 && y >= r.top && y <= r.bottom);
-  const faultsM = moons.length ? moonFaults(moons, platforms, { width: L.width }, moonSet, inRoom) : [];
+  const roomOf = (x: number, y: number) => roomRows.findIndex((r) => x >= r.x0 && x <= r.x1 && y >= r.top && y <= r.bottom);
+  const faultsM = moons.length ? moonFaults(moons, platforms, { width: L.width }, moonSet, roomOf) : [];
   if (faultsM.length) throw new Error(`direct level ${config.id}: moons: ${faultsM.join('; ')}`);
   const rooms: RoomsRow | undefined = roomRows.length || crowd ? { rooms: roomRows, ...(crowd ? { crowd } : {}) } : undefined;
   const faultsR = rooms ? roomFaults(rooms, { platforms, enemies, flags: checkpoints, waterY: L.waterY }, { width: L.width, height: L.height }) : [];
