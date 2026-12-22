@@ -30,3 +30,11 @@ STILLS-OFF-MAIN.md, 0 differences outside reference/qa-reports.
 Stopped and thrown away: a first pair of page plays, two at once beside three tests (the box had no idle time left).
 Named, not a blocker (the lead agreed; it goes to ENG-WATCH3): Dot's door line keeps its read time, so it is still up for a moment after he
 is through the door, both shapes.
+
+## M2a's checks (CHECKED, on 176c13690)
+- The 29 test files that read what it changed: 29 of 29 EXIT 0 (logs/m2a/tests/results.txt); petals 3/3, netKnotTeach 6/6, pieceHook 9/9, the
+  three red on the lead's join, among them.
+- The lock against live main db5991b36, 16 layouts x both settings, 3264 builds each side: "lock: 98/102 stages unchanged". 4-9 is new. **9-3, 9-5
+  and 10-3 move in 9 of their 96 builds: pickups (petals, the find; 9-3 Normal 1 also dress 18 to 15), no platform.** Cause: the level check's
+  air rule: 0 builds on 6de38171b (its parent), 4 on 1726d31af, 9 here, 6 on ENG-AIRREACH's 56cbc969c. With the lead for a ruling.
+
