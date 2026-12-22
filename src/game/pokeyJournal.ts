@@ -99,7 +99,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-4': "Swung across on the silk and didn't admire it once. Not out loud, anyway.",
   '5-5': 'Creatures wrapped up in silk like parcels. I unwrapped every one. None of them were for me.',
   '5-6': "She got away from them here, for one night. I followed where she ran. I didn't know she could do that.",
-  '5-7': "Every thread hums if you touch it. I didn't touch one. The spiders slept through the whole thing.",
+  '5-7': "They only sat down for a minute. I keep thinking about how long a minute is.",
   '5-8': "Climbed the bloom trees up over the webs. From up there the webs look pretty. That's how they get you.",
   '5-9': "Fought through the Queen's garden. Everybody was terribly polite about it, including me.",
   '5-10': "Fifty years of her webs, and I walked straight through them. I still didn't eat the cake.",

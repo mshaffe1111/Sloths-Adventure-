@@ -88,7 +88,10 @@ test('leaf pads by their rows; a stage with no such row is itself, on every ship
   for (const id of Object.keys(DIRECT_LEVELS)) for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s);
     const live = new RealPlay(id, 1).stage as Stage;
-    assert.equal(asIfThere(live), live, id);
+    // (5-7 is the first shipped level with leaf pads: there the pads, and nothing else, are read as there)
+    const pads = new Set((live as unknown as { proto?: { w5?: { web?: { groups?: Array<{ pads: Array<{ plat: number }> }> } } } }).proto?.w5?.web?.groups?.flatMap((g) => g.pads.map((q) => q.plat)) ?? []);
+    if (!pads.size) assert.equal(asIfThere(live), live, id);
+    else assert.deepEqual(asIfThere(live).platforms, live.platforms.map((p) => (pads.has(p.id) ? { ...p, broken: false } : p)), id);
     n++;
   }
   setDifficulty('normal');
