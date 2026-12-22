@@ -4,6 +4,13 @@ Level head: `f38cba80b64fb2e0e60b48ce1b0197f6af394014` on `t-direct-55` (J6 `edf
 its test `directLevel55.test.ts`, `fallEnds.test.ts`, its rows and words. Accepted as a level by the lead (12:39 PM), then the last dare added at
 the lead's yes (2:43 PM). Times are ET, 12-22.
 
+## Added after the stop (5:49 PM on, base `4cda5837c`): level head `bda281b0b39a72970343ffe98b6084dde69a0c5b`
+Petals over the bare stretch from x 14843: one off the lookout's lip, two up each pot's steam at the height he flies. The bare tree stays bare.
+The third pot's and the lift's petals were moved to that height too. 73 petals in all.
+- petals.test: 5-5 is no longer named (still red on 5-9, not mine). zones.test green, my test 14 of 14, tsc clean.
+- drawcheck 5-5, both ways up: PASS. The real page, Normal: adult sideways 153 s, kid upright 232 s, both to the shrine, no life lost, no page error.
+- Not run on it: the lock, frame time, castBots, a full set of stills. The tables below are from `f38cba80b`.
+
 ## The level
 Pick the golden orchid and that resting place is gone. What he took he can plant again at two wilted posts, where it is worth more.
 1. First post on flat bark, two hollows. 2. Pot, baskets over a basin. 3. Second post, two breathing pots, the full leap.
