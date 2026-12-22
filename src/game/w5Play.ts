@@ -313,9 +313,9 @@ export class W5Play {
       warmMoonArt();
     }
     // (ENG-W5JOIN: a room restarts every piece in it, and holds the rooms near him at their first moment by a restart every frame, so a piece joins this list
-    //  only once its restartRoom touches nothing of HIS while he is outside the box. ENG-W5E's web does; ENG-W5F's posts and steam join in engine.ts.
-    //  Not yet: the chairs, whose restart forgets he is in the dining room wherever he is)
+    //  only once its restartRoom touches nothing of HIS while he is outside the box. ENG-W5F's posts and steam join in engine.ts)
     if (this.web) this.roomPieces.push(this.web);
+    if (this.chairs) this.roomPieces.push(this.chairs);
     if (this.feast) this.roomPieces.push(this.feast);
     if (this.rude) this.roomPieces.push(this.rude);
     // ── /ENG-W5H ──
@@ -510,7 +510,7 @@ export class W5Play {
   /** how far down to DRAW him this frame (px; never his body): on a trolley's seat he is drawn into the cushion (w5Kit.ts TROLLEY.seatSink,
    *  the lead 12-21: he floated over it). engine.ts adds it to his drawing's shift with the wobble */
   get drawSink(): number {
-    if (this.chairs?.sitting && this.soft.phase !== 'pop') return SEAT_SINK * this.silk; // ENG-W5C: down into the cushion as he sinks
+    if (this.chairs?.sitting && this.soft.phase !== 'pop') return SEAT_SINK * this.silk - this.chairs.lift; // ENG-W5C: down into the cushion as he sinks
     if (this.onTrolleySeat && !!this.player?.grounded) return TROLLEY.seatSink + this.trayDip; // (ENG-W5G: and down with the silk on a rail)
     // (sat on any other soft ground, a moss bed, a bolster, a rug: down into it as it takes him; ENG-W5C)
     if (this.soft.phase === 'sink' || this.soft.phase === 'held') return BED_SINK * this.silk;
@@ -520,7 +520,7 @@ export class W5Play {
   private trayDip = 0;
   /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
   get held(): boolean {
-    return this.soft.phase !== 'free' || !!this.rooms?.playing; // (ENG-W5H: nor while every try runs at once)
+    return this.soft.phase !== 'free' || !!this.rooms?.playing || !!this.chairs?.tossing; // (ENG-W5H: nor while every try runs at once; ENG-W5C: or a lip chair has just tossed him back down)
   }
   /** the soft rule's state, for the tests, the bots and his sleepy frames (heroSprite.ts): his droop, and the seat's phase and time */
   get softNow(): Readonly<SoftState> {
@@ -637,7 +637,7 @@ export class W5Play {
     });
     this.placeTrolleys();
 
-    this.chairs?.step(dt, h, this.soft.phase !== 'free'); // ENG-W5C: the chairs move, their seats and backs with them
+    this.chairs?.step(dt, h, this.soft.phase !== 'free', this.soft.phase === 'held'); // ENG-W5C: the chairs move, their seats and backs with them
     if (this.moon || this.rooms) this.stepW5H(dt, h); // ENG-W5H (before the soft rule: the petals are where the breath has them)
 
     // SOFT GROUND (the world's rule, w5Kit.ts SOFT): soft droops his eyes; stopped on it, he sits, held in silk until he wiggles free
@@ -650,6 +650,10 @@ export class W5Play {
     const stopped = (p.grounded && Math.abs(p.vx) < SOFT.still && h.steer === 0) || !!this.chairs?.against(p, h.steer); // (ENG-W5C: or up against a seat's wood)
     const r = stepSoft(this.soft, { onSoft: !!span || this.soft.phase !== 'free', stopped, steer: h.steer, poke: !!h.poke }, dt, !!h.easy);
     this.soft = r.s;
+    // (ENG-W5C: a chair that carries him takes him along; back where it started it tips him out; and a pop is off it where it stands now)
+    if (this.seat && this.chairs?.carried) this.seat.x += this.chairs.carried;
+    if (this.chairs?.tips && r.s.phase === 'held') { Object.assign(r.s, { phase: 'pop', t: 0 }); h.sfx('pop'); }
+    if (this.seat && r.s.phase === 'pop' && r.s.t === 0) { const l = this.chairs?.landNow(); if (l) this.seat.land = l; }
     if (span && r.s.droop >= 0.3) h.tip(said(W5_TEACH.soft), W5_TEACH.soft, 3.6);
     if (r.sat && span) {
       // (the way he came: from behind him as he faces; the pop sets him down past the soft's end on that side, on its floor there)

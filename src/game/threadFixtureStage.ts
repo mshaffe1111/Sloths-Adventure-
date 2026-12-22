@@ -434,6 +434,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   crowd: { id: CROWD_TOY, layout: crowdToyLayout, from: '5-1', cfg: { asides: false } },
   // ── /ENG-W5H ──
   cookierun: { id: RUN_TOY, layout: (s) => runToyLayout(s), from: '5-1', cfg: { asides: false } },
+  carry: { id: CH.CARRY_TOY, layout: (s) => CH.carryToyLayout(s), from: '5-1', cfg: { asides: false } },
+  lip: { id: CH.LIP_TOY, layout: (s) => CH.lipToyLayout(s), from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

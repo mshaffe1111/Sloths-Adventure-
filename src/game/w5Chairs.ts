@@ -13,6 +13,10 @@
  *   the back  hard carved wood: its top is a safe step for as long as he likes
  *   fair      it moves only behind his back; never while he is in the air near it, on it, or sat; never past its stretch; never so near
  *             that a chair on his other side would shut him in (CHAIRS.pocket)
+ *   carry     (a row's `carry`, Normal only) once he is sat it politely hops BACK with him, a hop a beat, to where it started, and tips him out
+ *             there: free fast, he loses a hop; slowly, all of it. Never off its stretch, so never off an edge or past a flag
+ *   lip       (a row's `lip`) a chair on the ledge OVER a ladder: he keeps it still from below by facing it; his back turned, it creeps to the
+ *             edge, its seat where he must land. That seat tosses him back down, and it hops back to where it started: the next try is open
  *   ladder    a stretch may end under a ledge too high to jump (5-2's "bring a chair"): a chair that follows him there always stops where
  *             its wooden back is a good step up to it, and stays for good; if he waits long enough it comes even while watched
  *
@@ -79,8 +83,13 @@ export const LADDER = {
   ledge: { normal: [206, 236], easy: [130, 188] },
 } as const;
 
+/** the chair on the ledge over a ladder: with its front nearer the edge than this (px) there is no room to stand before it, and whoever comes up
+ *  is tossed; how high under the ledge's top his feet may be and still have come up (px; the lip's hoist is 26); the toss's time (s) and arc
+ *  (px), and how far out from the ledge's face it sets him down (px: into LADDER.clear, clear of a chair under the ledge) */
+export const LIP = { room: 54, under: 30, toss: 0.55, arc: 40, out: 32 } as const;
+
 export type ChairPhase = 'beside' | 'stand' | 'tell' | 'hop';
-export type HopKind = 'out' | 'creep' | 'turn' | 'seat' | 'sorry' | 'sheepish';
+export type HopKind = 'out' | 'creep' | 'turn' | 'seat' | 'sorry' | 'sheepish' | 'carry' | 'home';
 
 /** a stretch of chairs on one hard floor (its top at `y`): their bodies never leave x0..x1 */
 export interface ChairStretch {
@@ -95,6 +104,10 @@ export interface ChairStretch {
   still?: true;
   /** false: they never bow as he passes (they still move): beside a `still` one nothing gives them away (5-9) */
   bow?: false;
+  /** once he is sat it hops back with him to where it started, and tips him out (Normal; on Easy it stays where it is) */
+  carry?: true;
+  /** one chair on the ledge over a ladder, its seat (`lane`) toward the edge: he holds it still from below by facing it */
+  lip?: true;
   /** the ledge it ends under: its face's x and its top's y (LADDER) */
   ladder?: { x: number; y: number; say?: string; thanks?: string };
   /** the card the last chair holds out as he nears it (5-2's napkin) */
@@ -152,6 +165,9 @@ export interface StretchState {
   dawdle: number;
   still: number;
   wait: number;
+  /** a lip chair on its way back to where it started, and how many times it has tossed him down */
+  back: boolean;
+  tossed: number;
 }
 
 export interface ChairInput {
@@ -166,6 +182,8 @@ export interface ChairInput {
   held: boolean;
   seat: number;
   easy: boolean;
+  /** the silk is on him to the full: not sinking in, not popping off (a `carry` chair may go) */
+  sat?: boolean;
 }
 
 export interface ChairEvents {
@@ -176,6 +194,8 @@ export interface ChairEvents {
   seated: number;
   /** a chair began its warning bow behind him */
   told: boolean;
+  /** the chair that has carried him all the way back: it tips him out (-1 none) */
+  tipped: number;
 }
 
 /** the ladder's side (1: the ledge is at the right end) and the middle a chair stops at under it */
@@ -187,8 +207,12 @@ export const newStretch = (s: ChairStretch): StretchState => ({
   chairs: s.at.map((x) => ({
     x, face: s.lane === 'right' ? 1 : -1, phase: s.lane ? 'stand' : 'beside', t: 0, hop: 'creep', from: x, to: x, startled: false, away: 0, pose: 0, bow: 0, met: false, latched: false, had: false, sorry: false, sits: 0,
   })),
-  caught: false, dawdle: 0, still: 0, wait: 0,
+  caught: false, dawdle: 0, still: 0, wait: 0, back: false, tossed: 0,
 });
+
+/** a lip chair's edge: its x, the way into the ledge from it, and how far its seat's front stands from it (px) */
+export const lipEdge = (s: ChairStretch): { x: number; d: -1 | 1 } => (s.lane === 'right' ? { x: s.x1, d: -1 } : { x: s.x0, d: 1 });
+export const lipGap = (s: ChairStretch, c: Pick<ChairState, 'x'>): number => { const e = lipEdge(s); return (c.x - e.x) * e.d - W / 2; };
 
 /** a chair's seat and wooden back where it stands: [x0, x1] and their tops */
 export function chairParts(s: Pick<ChairStretch, 'y'>, c: Pick<ChairState, 'x' | 'face'>): { seat: { x0: number; x1: number; y: number }; back: { x0: number; x1: number; y: number } } {
@@ -247,7 +271,7 @@ const start = (c: ChairState, hop: HopKind, to: number) => Object.assign(c, { ph
 /** one frame of a stretch (pure) */
 export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, dt: number): { st: StretchState; ev: ChairEvents } {
   const st: StretchState = { ...st0, t: st0.t + dt, easy: inp.easy, ghost: [...st0.ghost], chairs: st0.chairs.map((c) => ({ ...c, t: c.t + dt })) };
-  const ev: ChairEvents = { landed: 0, crept: false, seated: -1, told: false };
+  const ev: ChairEvents = { landed: 0, crept: false, seated: -1, told: false, tipped: -1 };
   const C = CHAIRS;
   const mode = inp.easy ? 'easy' : 'normal';
   const onFloor = inp.grounded && Math.abs(inp.feet - s.y) < 4;
@@ -265,6 +289,7 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
   // (by the ledge it is wanted, not feared: it comes a hop every beat, on Easy too)
   const hopBeat = beat && (atLedge || b.n % C.every[mode] === 0);
 
+  if (s.lip) return { st: stepLip(s, st, inp, dt, beat && b.n % C.every[mode] === 0, ev), ev };
   if (s.still) {
     // (furniture, for good: it only bobs on the beat as the others do while his back is turned)
     for (const c of st.chairs) c.away = watched(s, c, inp) ? 0 : c.away + dt;
@@ -295,7 +320,7 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     }
     // in the air
     const d = Math.sign(c.to - c.x) as -1 | 0 | 1;
-    if (looked && !c.startled && c.hop !== 'sorry' && c.hop !== 'sheepish') {
+    if (looked && !c.startled && c.hop !== 'sorry' && c.hop !== 'sheepish' && c.hop !== 'carry') {
       c.startled = true;
       // (caught sliding its seat under him: it comes down where it started instead)
       if (c.hop === 'seat') c.to = c.from;
@@ -305,10 +330,10 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     const u = Math.min(1, c.t / C.hopT);
     let nx = c.hop === 'seat' && c.to === c.from ? c.x + (c.from - c.x) * u : c.from + (c.to - c.from) * u;
     // (he has come down on it: it holds where it is, under him)
-    if (inp.grounded && inp.feet < s.y - 4 && inp.feet > s.y - BACK_UP - 6 && Math.abs(inp.mid - c.x) < W / 2 + 12) nx = c.x;
+    if (c.hop !== 'carry' && inp.grounded && inp.feet < s.y - 4 && inp.feet > s.y - BACK_UP - 6 && Math.abs(inp.mid - c.x) < W / 2 + 12) nx = c.x;
     // (never pushes him, never comes under a landing: toward him on its floor it keeps off him, and with him in the air near it, it
     //  comes straight down. The seat's own slide goes under him: he is on the floor, stopped, his back turned)
-    if (d !== 0 && c.hop !== 'seat' && (inp.mid - c.x) * d > 0) {
+    if (d !== 0 && c.hop !== 'seat' && c.hop !== 'carry' && (inp.mid - c.x) * d > 0) {
       if (!inp.grounded && Math.abs(inp.mid - c.x) < C.air) nx = c.x;
       else if (chairGap(nx, inp.mid) < 2 && chairGap(nx, inp.mid) < chairGap(c.x, inp.mid)) nx = c.x;
     }
@@ -323,11 +348,22 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     const at = s.ladder && Math.abs(c.x - ladderStop(s)) < 0.5;
     if (at) c.latched = true;
     // (startled, or looked at as it lands: the pose it is caught in)
-    const pose = c.startled || looked ? 1 + ((b.n + i) % C.poses) : 0;
+    const pose = c.hop !== 'carry' && (c.startled || looked) ? 1 + ((b.n + i) % C.poses) : 0;
     ev.landed++;
     if (c.hop === 'out' || c.hop === 'creep') ev.crept = true;
     Object.assign(c, { phase: c.hop === 'sorry' ? 'beside' : 'stand', t: 0, pose: c.hop === 'sorry' ? 0 : pose });
   });
+
+  // CARRY: he sits in it, and on the beat it hops back with him (its back goes first) toward where it started; there, or up against another
+  // chair, it tips him out. One that has not left its place has nowhere to take him
+  const own = s.carry && !inp.easy && inp.held && inp.sat ? st.chairs[inp.seat] : undefined;
+  // (the first the moment the silk is on him, so even the quickest wiggle costs a hop; then on the beat)
+  if (own && !own.latched && own.phase !== 'hop' && (own.hop !== 'carry' || (beat && own.t > 0.3))) {
+    const back = -own.face as -1 | 1;
+    const go = Math.min((s.at[inp.seat] - own.x) * back, C.farHop, room(s, st, inp.seat, back));
+    if (go >= 1) start(own, 'carry', own.x + back * go);
+    else if (own.hop === 'carry') ev.tipped = inp.seat;
+  }
 
   // on the beat, the chairs behind his back: the nearest first, so each sees where the one before it went
   if (!hopBeat || inp.held || ev.seated >= 0 || !here) return { st, ev };
@@ -386,6 +422,48 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     }
   }
   return { st, ev };
+}
+
+/** one frame of a LIP chair (stepChairs has moved the clock): it creeps to the edge while he is on the floor below with his back to it, holds still
+ *  while he faces it, and once it has tossed him hops all the way back before it comes again */
+function stepLip(s: ChairStretch, st: StretchState, inp: ChairInput, dt: number, hopBeat: boolean, ev: ChairEvents): StretchState {
+  const c = st.chairs[0], C = CHAIRS, e = lipEdge(s), looked = watched(s, c, inp);
+  c.away = looked ? 0 : c.away + dt;
+  if (c.phase === 'hop') {
+    if (looked && c.hop === 'creep') c.startled = true;
+    const u = Math.min(1, c.t / C.hopT);
+    c.x = c.from + (c.to - c.from) * u;
+    if (u < 1) return st;
+    ev.landed++;
+    if (c.hop === 'creep') ev.crept = true;
+    Object.assign(c, { phase: 'stand', t: 0, pose: c.hop === 'creep' && (c.startled || looked) ? 1 + (beatAt(st.t).n % C.poses) : 0 });
+  }
+  if (!hopBeat) return st;
+  if (st.back) {
+    const go = Math.min((s.at[0] - c.x) * e.d, C.farHop);
+    if (go >= 1) start(c, 'home', c.x + e.d * go);
+    else st.back = false;
+    return st;
+  }
+  const below = inp.grounded && !inp.held && inp.feet > s.y + LIP.under && inp.feet < s.y + 400 && Math.abs(inp.mid - e.x) < C.follow;
+  const go = Math.min(lipGap(s, c), C.hop);
+  if (below && c.away >= C.after[inp.easy ? 'easy' : 'normal'] && go >= 1) start(c, 'creep', c.x - e.d * go);
+  return st;
+}
+/** he has come up onto a lip chair's ledge where its seat is: onto the seat, against its front, or up on the edge with no room before it. He comes
+ *  down on it or is stopped by it (`vy` >= 0); past it onto its wooden back he is safe */
+export function lipCatches(s: ChairStretch, st: StretchState, inp: Pick<ChairInput, 'mid' | 'feet'> & { vy: number }): boolean {
+  const c = st.chairs[0], e = lipEdge(s), gap = lipGap(s, c);
+  if (!s.lip || st.back || gap >= LIP.room || inp.vy < 0 || inp.feet < s.y - SEAT_UP - 3 || inp.feet > s.y + LIP.under) return false;
+  const into = (inp.mid - e.x) * e.d;
+  return into > Math.min(gap, 0) - CHAIRS.half - 4 && into < gap + W - BACK_W;
+}
+/** ... and is tossed: it hops back at once, all the way before it comes again */
+export function lipToss(s: ChairStretch, st: StretchState): void {
+  const c = st.chairs[0], e = lipEdge(s);
+  st.back = true;
+  st.tossed++;
+  start(c, 'home', c.x + e.d * Math.min((s.at[0] - c.x) * e.d, CHAIRS.farHop));
 }
 
 /** a find stump on a stretch fills only while he FACES the nearest chair of it (5-2 beat 4: still and looking, both at once) */
@@ -451,8 +529,15 @@ export function chairFaults(rows: readonly ChairStretch[], platforms: readonly F
     const at = `the chairs at ${s.x0}..${s.x1}`;
     if (!s.at.length) out.push(`${at}: no chair on it`);
     if (s.still && (!s.lane || s.ladder || s.card)) out.push(`${at}: still chairs stand on the road (lane) and never come to a ledge or hold out a card`);
+    if (s.carry && (s.still || s.lip)) out.push(`${at}: a chair that carries him must be one that comes for him (no still, no lip)`);
     const side = s.ladder ? ladderDir(s) : 0;
-    const a = s.x0 - (side < 0 ? 0 : C.bark), b = s.x1 + (side > 0 ? 0 : C.bark);
+    const lip = s.lip ? lipEdge(s) : null;
+    if (lip) {
+      if (!s.lane || s.at.length !== 1 || s.still || s.ladder || s.card) out.push(`${at}: a lip chair is one chair on the road, its seat (lane) toward the edge; no still, ladder or card`);
+      if (!rows.some((o) => o.ladder && Math.abs(o.ladder.x - lip.x) < 1 && Math.abs(o.ladder.y - s.y) < 1 && ladderDir(o) === lip.d)) out.push(`${at}: a lip chair stands on the ledge over a ladder: no ladder's ledge ends at ${lip.x},${s.y}`);
+      if (s.at.length && lipGap(s, { x: s.at[0] }) < LIP.room + 6) out.push(`${at}: its front starts ${lipGap(s, { x: s.at[0] })} px from the edge; ${LIP.room + 6} at least, so the ledge is open to begin with`);
+    }
+    const a = s.x0 - (side < 0 || lip?.d === 1 ? 0 : C.bark), b = s.x1 + (side > 0 || lip?.d === -1 ? 0 : C.bark);
     const floors = live.filter((q) => q.type === 'solid' && Math.abs(q.y - s.y) < 1);
     if (!covered(floors, a, b)) out.push(`${at}: not one hard floor at ${s.y} from ${a} to ${b} (a gap or an edge)`);
     if (floors.some((q) => q.soft && q.x < b && q.x + q.width > a)) out.push(`${at}: soft ground on it`);
