@@ -135,6 +135,8 @@ import { netBotStep } from './netBot.ts';
 import { padBotStep } from './padBot.ts'; // (ENG-W5E)
 import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
 import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts'; // (ENG-W5H)
+import { leapable } from './leap.ts'; // (ENG-W5H)
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 import { chairParts, CHAIRS, ladderDir, type ChairStretch, type StretchState } from '../../src/game/w5Chairs.ts'; // ENG-W5C
@@ -420,6 +422,18 @@ export const CHAIR_SKILL = { look: true, ladder: true };
 export const MOON_SKILL = { walk: true, /** a ledge's side that stops him short of the lip: he hops from there */ wall: true, /** in a room, small steps before one tall jump (roomPad) */ steps: true };
 /** the time he gives each hop, landing to landing (s), how long a step must be there round it, and where he leaves a lip (px before it) */
 const MOON_HOP = { beat: 0.78, quick: 0.6, before: 0.2, after: 0.5, lip: 12, aim: 9 } as const;
+/**
+ * LEAP_SKILL (ENG-W5H 12-22; leap.test.ts plants it off -> RED): THE FULL LEAP. A gap the route's tracer finds no jump for, nor a second
+ * jump, only the leaf (route.ts kind 'glide'; nothing easier leads over, or it would have traced that): he takes a few steps back if he
+ * stands at the lip, runs, jumps, jumps again at the top of the first jump and holds Jump to the far side. FLOWN (REPORT, tools/engine
+ * /w5hleap.ts): 274 px across and 125 up wants the second press 0.20 to 0.53 s after the first; the top is at about 0.4. Each bot's thumb has its
+ * own error: the child, middle and expert press as the testers of their tier did (dbl2Q, measured); the kid and the adult miss the top by `err` (s, one
+ * standard deviation: a GUESS, no tester stands behind it), the kid sometimes too much, the adult seldom. A leap missed once is timed better.
+ * ON ONLY for hand-laid levels from World 5 on (`from`): shipped levels have gaps of this shape too, and their bots' runs are calibrated without
+ * it (the lead: it changes no live run). `most`: the widest it tries (px); `least`: a shorter gap is a jump's business
+ */
+export const LEAP_SKILL = { on: true, from: 5 };
+const LEAP = { least: 200, most: 720, top: 0.4, hold: 0.3, run: 120, lip: 10, err: { KID: 0.12, ADULT: 0.05 } } as const;
 /** roomPad: a next place this far up (px) is a tall jump; a plain hop's height, drop and gap (px; flown: logs/rise.txt) */
 const ROOM_HOP = { step: 16, tall: 105, up: 102, down: 170, gap: 90, /** how far round him he looks for steps (px) */ near: 460 } as const;
 // ── /ENG-W5H ──
@@ -2762,7 +2776,7 @@ export class FirstTimerRun {
     const tree = pts ? null : treeOf(this);
     if (tree) pts = treeRoutePts((this.treeRead = tree), this.sim.platforms, this.sim.p) ?? undefined;
     if (!pts) {
-      let route = findRoute(asIfThere(st), [], { spurs: PAD_SKILL.outBack }); // (asIfThere: steps and pads that come and go are a way on, ENG-W5H)
+      let route = findRoute(asIfThere(st), [], { spurs: PAD_SKILL.outBack, ...(this.leapsHere() ? { leaps: true } : {}) }); // (asIfThere: steps and pads that come and go are a way on, ENG-W5H)
       // (the engine's own copy of a stage with puzzle rooms or Dot's pulley is changed as it loads, and the check cannot follow it: the
       // route is then traced on the stage as built, the same roll and setting, as the inspector traces it, round 5 2026-10-29)
       // (a tower the inspector cannot trace: the stage's own laid route, each turn's climb where its vine stands (towerRoute.ts), before
@@ -2781,7 +2795,7 @@ export class FirstTimerRun {
       const legsLaid = (st as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'legs';
       const tower = takesTowerRoute(st, this.sim.p, route.traced) || legsLaid || down ? towerRoutePts(st, this.sim.p) : null;
       this.onTower = !!tower;
-      if (route.traced === 'failed' && !tower) route = findRoute(asIfThere(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy')), [], { spurs: PAD_SKILL.outBack });
+      if (route.traced === 'failed' && !tower) route = findRoute(asIfThere(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy')), [], { spurs: PAD_SKILL.outBack, ...(this.leapsHere() ? { leaps: true } : {}) });
       pts = tower ?? (route.traced === 'failed' ? [] : sampleRoute(route).map((s) => ({ x: s.x, y: s.y, ...(s.seg.kind === 'rope' ? { rope: true } : {}) })));
       // (no route the inspector can trace: the straight line from the spawn to the shrine gives him a way to head, and the run is marked)
       if (!pts.length && st.exitTotemX) {
@@ -2790,6 +2804,7 @@ export class FirstTimerRun {
         const n = Math.max(2, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24));
         pts = Array.from({ length: n + 1 }, (_, i) => ({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n }));
       }
+      this.leapsOf(route.traced === 'failed' || tower ? [] : route.segs); // ENG-W5H
       if (route.traced !== 'failed' && this.direct > 0) this.routeRatio = +(route.segs.reduce((a, g) => a + Math.hypot(g.x1 - g.x0, g.y1 - g.y0), 0) / this.direct).toFixed(2);
     }
     this.prog = new Progress(pts);
@@ -8781,7 +8796,7 @@ export class FirstTimerRun {
   }
   /**
    * AMONG ROOMS HE TAKES THE SMALL STEPS (MOON_SKILL.steps; moonRow.test.ts 'a room up and back left' plants it off -> RED), on a stage that has
-   * one-screen rooms. The traced way goes straight up where a second jump reaches: 150 px beside three ledges 70 px apart, or 120 px through a
+   * one-screen rooms, or a full leap on its way (a miss is a climb back out of the hollow under it). The traced way goes straight up where a second jump reaches: 150 px beside three ledges 70 px apart, or 120 px through a
    * bough at a landing whose steps lead round to it; and a child who does not trust that jump stood under it for good. Where the next floor on
    * his way is over a plain hop up (or the room turns back on itself: any step up) and plain hops lead to it by other floors, he goes by those;
    * where none do (he fell into a hollow), back by them to the last floor of his way. Under a thin one he hops up through it, a thick one from
@@ -8791,14 +8806,14 @@ export class FirstTimerRun {
   private roomPad(): Pad | null {
     const rooms = (this.e.w5 as { rooms?: W5Rooms | null } | null | undefined)?.rooms;
     const p = this.sim.p;
-    if (!MOON_SKILL.steps || !rooms || rooms.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
-    const r = rooms.row.rooms[rooms.at];
+    if (!MOON_SKILL.steps || (!rooms && !this.leaps.length) || rooms?.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
+    const r = rooms?.row.rooms[rooms.at];
     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
     const run = this.roomSteps;
     if (!p.grounded) return run?.up ? { ...toward(run.aim, 8), ...(p.vy < 0 ? { jump: true } : {}) } : null;
     const F = ROOM_HOP, P = this.prog.pts;
     // (a step that comes and goes is no plain floor: moonPad times those, and where his way goes on by one, this leaves him to it)
-    const steps = ((this.e.w5 as { moon?: W5Moon | null }).moon?.moons ?? []).flatMap((m) => m.steps), timed = new Set(steps.flatMap((q) => [q.petal, q.bark]));
+    const steps = ((this.e.w5 as { moon?: W5Moon | null } | null | undefined)?.moon?.moons ?? []).flatMap((m) => m.steps), timed = new Set(steps.flatMap((q) => [q.petal, q.bark]));
     const stays = new Set(steps.flatMap((q) => (q.petal !== undefined && q.bark !== undefined ? [q.petal, q.bark] : [])));
     const onStep = (q: { x: number; y: number }) => steps.some((st) => Math.abs(q.x - st.x) <= st.w / 2 + 4 && Math.abs(q.y - st.y) < MOON5_STEP.rise + 4);
     const plats = this.sim.platforms.filter((q) => !q.broken && (stays.has(q.id) || (!q.soft && !timed.has(q.id))) && q.type === 'solid' && q.x < p.x + F.near && q.x + q.width > p.x - F.near && q.y > p.y - F.near && q.y < p.y + F.down);
@@ -8865,6 +8880,60 @@ export class FirstTimerRun {
     this.roomSteps = { ...this.roomSteps!, aim: dir > 0 ? Math.max(aim, to.x + 30) : Math.min(aim, to.x + to.width - 30), up: true };
     return { ...on, jump: true, press: true };
   }
+  /** LEAP_SKILL: the leaps on his traced way (from a lip to where it lands), and the one he is on: when he left (his clock), when his second
+   *  press comes (s after), whether it has, and the way */
+  private leaps: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
+  private leap: { q: { x0: number; y0: number; x1: number; y1: number }; dir: -1 | 1; at: number; second: number; two: boolean; back: boolean } | null = null;
+  private leapFrom: object | null = null;
+  private leapTries = 0;
+  /** LEAP_SKILL is on for this stage: a hand-laid one, from World 5 on */
+  private leapsHere(): boolean {
+    return LEAP_SKILL.on && !!(DIRECT_LEVELS as Record<string, unknown>)[this.id] && (this.sim.stage.config as { worldIndex: number }).worldIndex >= LEAP_SKILL.from;
+  }
+  private leapsOf(segs: ReadonlyArray<{ kind: string; x0: number; y0: number; x1: number; y1: number }>): void {
+    this.leaps = this.leapsHere()
+      ? segs.filter((s) => (s.kind === 'glide' || s.kind === 'presumed') && Math.abs(s.x1 - s.x0) >= LEAP.least && Math.abs(s.x1 - s.x0) <= LEAP.most).map(({ x0, y0, x1, y1 }) => ({ x0, y0, x1, y1 }))
+      : [];
+  }
+  private leapPad(): Pad | null {
+    if (!this.leaps.length) return null;
+    const p = this.sim.p, L = this.leap;
+    // (the leaf is his by now, taught worlds ago: no line on this stage need name it first, as leafKnown asks)
+    if (p.climbing || p.hanging || p.isVineSwinging || !this.e.skills?.has('glide')) { this.leap = null; return null; }
+    const on = (d: -1 | 1): Pad => (d > 0 ? { right: true } : { left: true });
+    if (!p.grounded) {
+      if (!L || L.at < 0) return null;
+      const age = this.t - L.at, over = (p.x - L.q.x1) * L.dir;
+      const steer: Pad = over < 30 ? on(L.dir) : over > 60 ? on(-L.dir as -1 | 1) : {};
+      if (!L.two && age >= L.second) { L.two = true; return { ...steer, jump: true, press: true }; }
+      return { ...steer, ...(L.two || age < Math.min(LEAP.hold, L.second - 2 * DT) ? { jump: true } : {}) };
+    }
+    // (down again, or set back at a door: whatever that was is over)
+    if (L && L.at >= 0) { if (this.t - L.at < 3 * DT) return { ...on(L.dir), jump: true }; this.leap = null; }
+    const here = this.sim.platforms.find((q) => q.id === this.sim.standingOn);
+    if (!here) return null;
+    const q = this.leaps.find((s) => Math.abs(here.y - s.y0) < 4 && s.x0 >= here.x - 4 && s.x0 <= here.x + here.width + 4);
+    if (!q) return null;
+    const dir: -1 | 1 = q.x1 > q.x0 ? 1 : -1, end = (f: Platform) => (dir > 0 ? f.x + f.width : f.x);
+    // (from the lip of the floor he stands on, over any floor that goes on level from it: the traced leap starts where he came onto the ledge)
+    let lip = end(here), more: Platform | undefined;
+    while ((more = this.sim.platforms.find((f) => !f.broken && f.type === 'solid' && Math.abs(f.y - here.y) < 2 && f.x <= lip + 1 && f.x + f.width >= lip - 1 && (end(f) - lip) * dir > 1))) lip = end(more);
+    const left = (lip - p.x) * dir;
+    if (left > 300 || !leapable(Math.abs(q.x1 - lip), q.y0 - q.y1)) return null;
+    // (a few steps back, as far as the ledge and a room's side let him)
+    const run = Math.min(LEAP.run, here.width - 44);
+    this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200 };
+    const me = this.leap;
+    if (me.back) { if (left < run) return on(-dir as -1 | 1); me.back = false; }
+    if (left > LEAP.lip) return on(dir);
+    // (a tier bot presses as the testers of its tier did, dbl2Q, their own spread; the kid and the adult miss the top by `err`. A leap he has missed he
+    //  times better: each miss halves the error)
+    const slip = this.who.dbl2Q ? drawQ(this.r, this.who.dbl2Q, 3 * DT) - LEAP.top : (this.r() + this.r() + this.r() + this.r() - 2) * Math.sqrt(3) * (this.who.name === 'KID' ? LEAP.err.KID : LEAP.err.ADULT);
+    this.leapTries = this.leapFrom === q ? this.leapTries + 1 : 0;
+    this.leapFrom = q;
+    Object.assign(me, { at: this.t, second: Math.max(3 * DT, LEAP.top + slip * 0.5 ** this.leapTries) });
+    return { ...on(dir), jump: true, press: true };
+  }
   // ── /ENG-W5H ──
 
   private pad(): Pad {
@@ -8874,6 +8943,8 @@ export class FirstTimerRun {
     if (moon) return this.thumbOn(moon); // ENG-W5H
     const step = this.roomPad(); // ENG-W5H
     if (step) return this.thumbOn(step); // ENG-W5H
+    const leap = this.leapPad(); // ENG-W5H
+    if (leap) return this.thumbOn(leap); // ENG-W5H
     const bloom = this.bloomPad();
     if (bloom) return this.thumbOn(bloom);
     const wait = this.trolleyPad();
