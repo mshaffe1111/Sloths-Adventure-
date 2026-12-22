@@ -1,0 +1,4 @@
+start screen upright pause|menu:true start screen:true ^\W*yes:true | there after 40 ms | problems 0 []
+world map upright pause|menu:true world map:true ^\W*yes:true | there after 104 ms | problems 0 []
+start screen sideways pause|menu:true start screen:true ^\W*yes:true | there after 412 ms | problems 0 []
+world map sideways pause|menu:true world map:true ^\W*yes:true | there after 52 ms | problems 0 []

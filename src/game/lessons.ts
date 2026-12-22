@@ -589,7 +589,7 @@ export function cardSafe(s: CardSafety): boolean {
  * and the next line of the lesson follows it (grab the vine, then leap off it). The fuller wording stays in Pokey's Journal. The approved
  * lines are for a touch screen; a pad or a keyboard gets a short line of its own.
  */
-export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?: string; keys?: string; padHeld?: string; keysHeld?: string; waitMs?: number }> = {
+export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?: string; keys?: string; padHeld?: string; keysHeld?: string; waitMs?: number; /** a world whose thing is called something else: its own lines */ inWorld?: Readonly<Record<number, string[]>> }> = {
   foe: { ids: ['lesson.foe.punch'], topic: 'foe', pad: 'Press Punch when it\'s close.', keys: 'Press J to punch it when it\'s close.' },
   nostomp: { ids: ['lesson.nostomp'], topic: 'foe', pad: 'Punch this one. Don\'t stomp it.', keys: 'Press J. Don\'t stomp this one.' },
   eagle: { ids: ['lesson.eagle.duck'], topic: 'foe', pad: 'Pad down to duck its dive.', keys: 'Press S to duck its dive.' },
@@ -605,7 +605,8 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
     padHeld: 'Press Jump as you swing forward.', keysHeld: 'Press Space as you swing forward.',
   },
   rope: { ids: ['lesson.rope.grab', 'lesson.rope.creep'], topic: 'rope', pad: 'Jump by the post to grab on.', keys: 'Jump by the post to grab on.' },
-  bounce: { ids: ['lesson.bounce'], topic: 'mushroom' },
+  // (World 5's bounce is a flower: the lead, 12-22)
+  bounce: { ids: ['lesson.bounce'], topic: 'mushroom', inWorld: { 5: ['lesson.bounce.bloom'] } },
   // (a crumbling piece in a look that names its own tip says that instead: the turning spire's stone ledges, spire/spireArt.ts LEDGE_LOOK)
   crumble: { ids: ['lesson.crumble'], topic: 'crumble' },
   moving: { ids: ['lesson.moving'], topic: 'moving' },
@@ -663,9 +664,9 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
 /**
  * the lesson as Dot's line(s), for the way this player is controlling the game. `holding`: he already has hold of the thing (the swing's
  * lesson can come once he is on the vine, engine.ts lessonTick), so a first "grab it" step is skipped: it would wait for a grab that has
- * happened already
+ * happened already. `world`: the stage's (LESSON_DOT.inWorld)
  */
-export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(), holding = false): GuideLine | undefined {
+export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(), holding = false, world = 0): GuideLine | undefined {
   const d = LESSON_DOT[id];
   if (holding && /\.grab$/.test(d.ids[0]) && d.ids.length > 1) {
     if (mode === 'screen') return lessonStep(id, d.ids, 1, mode);
@@ -674,7 +675,7 @@ export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(),
     if (own && l) return { ...l, text: own, next: undefined };
   }
   const tip = lookTips.get(id);
-  return lessonStep(id, tip ? [tip] : d.ids, 0, mode);
+  return lessonStep(id, tip ? [tip] : d.inWorld?.[world] ?? d.ids, 0, mode);
 }
 
 /**

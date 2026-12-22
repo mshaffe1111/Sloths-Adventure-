@@ -1,0 +1,450 @@
+/**
+ * w5Rooms — ONE-SCREEN ROOMS (World 5, ENG-W5H; 5-9 "Table for one"; w5-plan pieces 18 and 19). The rules and the run, no canvas (its look:
+ * w5RoomsLook.ts). Laid by data: lay.ts Beat.rooms and Beat.crowd (roomFaults below).
+ *
+ *   A ROOM       a short room that fits one upright phone screen (ROOM.w x ROOM.h at most), a door he comes in by and a door out. The view
+ *                holds still on it. Rooms follow each other: out of one he is in the next, nothing loads.
+ *   A MISS       a fall out of its foot, a sit that takes hold, a touch of what the room names (`touch`), or a miss a piece reports
+ *                (W5Play.miss): he is back at that room's door the same frame, on his feet. No heart, no life, no card, no fade.
+ *   THE RESTART  every miss, and every time he comes in, the room starts again the same way: its platforms as they were laid (place, size,
+ *                broken, crumble), then every piece in it by its own `restartRoom(box, t)` (RoomPiece; the contract: ENG-W5H REPORT).
+ *   HOLDS STILL  a room he is not in stands at its first moment (light, leaves, chairs, all of it) and goes only once he is in it: what he
+ *                sees from the door is what he gets.
+ *   HIS TRIES    each try's path is kept, small (TRY: a place TRY.rate times a second, the last TRY.keep a room, TRY.secs long at most).
+ *   ALL AT ONCE  at the crowd's spot the room that took him the most tries starts once more and every try of it runs together, tumbling and
+ *                nodding off, while he himself runs the one that made it: about CROWD.secs, a tap ends it. The room's pieces run at the
+ *                crowd's own pace, so what each of them met is there when they meet it.
+ */
+import type { Platform, PlayerState } from './types.ts';
+
+export const ROOM = {
+  /** the most a room may be (world px): one upright phone screen wide; and no taller than the same phone held sideways shows whole, under
+   *  the HUD, with Pokey still 42 css px tall (620 was tried: whole, but he was 39: bossCamera.ts frameWide at its widest) */
+  w: 440, h: 460,
+  /** the view keeps this much air over the highest place he stands in it (px) */
+  air: 105,
+  /** how far under its foot he falls before it is a miss (px), and how far under that any water or the world's foot must be */
+  under: 34, clear: 110,
+  /** nothing stands this near the door he comes back to (px), and its floor runs at least this far on (px) */
+  doorClear: 90, doorFloor: 70,
+  /** how near a side he comes (px, his middle), and how high over its floor the door out is open (px) */
+  side: 18, doorHigh: 170,
+  /** a way out by the top is at most this far over the last floor (px): a plain hop */
+  upMost: 110,
+  /** a room he is not in stands at its first moment, from this near him (px); the one he has just left goes on this long first (s), out of the picture */
+  still: 1500, leave: 0.6,
+  /** his thumb is his again this long after a miss (s): long enough not to run straight off on the thumb that missed */
+  grace: 0.12,
+} as const;
+
+export const TRY = {
+  /** places kept a second, how many tries a room keeps (its latest, the one that made it always), and how long a try is kept (s) */
+  rate: 6, keep: 24, secs: 20,
+  /** the try that made it is kept whole up to this long (s) */
+  madeSecs: 120,
+  /** bytes a place: x and y (2 each), and what he was doing (1) */
+  bytes: 5,
+} as const;
+
+export const CROWD = {
+  /** how long the run takes (s), a room he cleared first time, and the look at him at the far door after */
+  secs: 5.2, alone: 3.2, end: 0.8,
+  /** never faster than this many times as it was: past it (a long try that made it) only its last part runs, or he would flicker about */
+  pace: 2.2,
+  /** the most Pokeys drawn beside him */
+  most: 14,
+  /** a tap ends it once it has run this long (s) */
+  tap: 0.35,
+} as const;
+
+export interface RoomBox { x0: number; x1: number; y0: number; y1: number }
+/** what a piece offers so a room can start it again (the contract, 12-22: ENG-W5H REPORT "What a piece must offer") */
+// (called when he comes in and after a miss, and every frame while he is NOT in that room, which holds it at its first moment: so cheap, silent,
+// and only the piece's own things inside the box)
+export interface RoomPiece {
+  restartRoom(box: RoomBox, t: number): void;
+  /** (if it can: its room `secs` on from its first moment, for the crowd that begins part way through a long try) */
+  roomOn?(box: RoomBox, secs: number): void;
+}
+
+/** one room (lay.ts Beat.rooms): its box, the door in (where he comes back to, its middle on its floor) and the door out */
+export interface RoomRow {
+  id?: string;
+  x0: number;
+  x1: number;
+  top: number;
+  bottom: number;
+  door: { x: number; floor: number };
+  /** (`up`: he leaves by the top, from this floor: both sides stay shut) */
+  out: { x: number; floor: number; up?: true };
+  /** the empty chair's room: a sit holds him till he wiggles, and only then is he back at the door */
+  sit?: 'wiggle';
+  /** what may not be touched here (world px boxes) */
+  touch?: Array<{ x0: number; x1: number; y0: number; y1: number }>;
+}
+/** where every try plays at once (lay.ts Beat.crowd): when he first reaches x on its floor; `say` Dot's words as they run (never said
+ *  when he cleared every room the first time) */
+export interface CrowdRow { x: number; floor: number; say?: string }
+/** [ENG-W5F] ONE DOOR FOR SEVERAL ROOMS (lay.ts Beat.sharedDoor): the golden orchid post standing before them (w5Dare.ts), and the rooms by
+ *  id, in the order he comes to them. While that post is a rest each keeps its own door; once he has picked its orchid a miss in any of
+ *  them sets him at the first one's door, every one of them started again. (Easy: the picked post's bud keeps his door for one miss more) */
+export interface SharedDoorRow { post: { x: number; floor: number }; rooms: string[] }
+export interface RoomsRow { rooms: RoomRow[]; crowd?: CrowdRow; shared?: SharedDoorRow[] }
+
+export type MissWhy = 'fall' | 'sit' | 'touch' | string;
+/** what he was doing at a place of a try: on his feet, in the air, holding on (a climb, a hang) or sat */
+export const DOING = { ground: 0, air: 1, hold: 2, sat: 3 } as const;
+/** a try of a room: its places (x, y in px from the room's left and top), what he did at each, how it ended */
+export interface Try { n: number; xy: Int16Array; doing: Uint8Array; end: MissWhy | 'made'; secs: number }
+export const tryBytes = (t: Try): number => t.xy.byteLength + t.doing.byteLength;
+
+// ───────────────────────────── the faults ─────────────────────────────
+
+type Floorish = Pick<Platform, 'x' | 'y' | 'width' | 'type' | 'broken' | 'soft'> & Partial<Pick<Platform, 'height'>>;
+/**
+ * The rooms' faults (none: they may be laid): each fits the screen; both its doors stand on hard floor inside it, the door in with room to
+ * stand and run; nothing under its foot costs a life before the miss is seen (water, the world's foot); rooms never overlap, and each
+ * door out leads into the next room or onto a floor; no flag and no walking animal inside one; the crowd's spot is after them, on a floor
+ */
+export function roomFaults(row: RoomsRow, st: { platforms: readonly Floorish[]; enemies?: ReadonlyArray<{ x: number; y: number }>; flags?: ReadonlyArray<{ x: number; y: number }>; waterY?: number; spawn?: { x: number; y: number }; posts?: ReadonlyArray<{ x: number; y: number; wilted?: true }> }, world: { width: number; height: number }): string[] {
+  const out: string[] = [];
+  const R = ROOM;
+  const hard = (x: number, y: number, run = 0, dir = 1) => {
+    const a = Math.min(x, x + dir * run), b = Math.max(x, x + dir * run);
+    let at = a;
+    for (const q of [...st.platforms].filter((f) => !f.broken && !f.soft && f.type === 'solid' && Math.abs(f.y - y) < 1).sort((p, q2) => p.x - q2.x)) if (q.x <= at + 0.5 && q.x + q.width > at) at = q.x + q.width;
+    return at >= b - 0.5 && at > a;
+  };
+  const inside = (r: RoomRow, x: number, y: number) => x > r.x0 && x < r.x1 && y > r.top && y < r.bottom + R.under;
+  row.rooms.forEach((r, i) => {
+    const at = `room ${r.id ?? i + 1}`;
+    const w = r.x1 - r.x0, h = r.bottom - r.top;
+    if (w > R.w || h > R.h) out.push(`${at}: ${w} x ${h} px, over one screen's ${R.w} x ${R.h}`);
+    if (w < 200 || h < 160) out.push(`${at}: ${w} x ${h} px, too small to be a room`);
+    if (r.x0 < 0 || r.x1 > world.width || r.top < 0) out.push(`${at}: outside the world`);
+    for (const [name, d] of [['door in', r.door], ['door out', r.out]] as const) {
+      if (d.x < r.x0 || d.x > r.x1 || d.floor > r.bottom || d.floor - 96 < r.top) out.push(`${at}: its ${name} (${d.x}, ${d.floor}) is not in it`);
+      if (!hard(d.x, d.floor)) out.push(`${at}: its ${name} stands on no hard floor`);
+    }
+    const dir = r.out.x >= r.door.x ? 1 : -1;
+    if (!hard(r.door.x, r.door.floor, R.doorFloor, dir)) out.push(`${at}: its door in has no ${R.doorFloor} px of hard floor before it (a miss sets him down there)`);
+    if (st.waterY !== undefined && st.waterY < r.bottom + R.clear) out.push(`${at}: water ${st.waterY - r.bottom} px under its foot, under ${R.clear}: a miss would cost a life first`);
+    if (world.height + 120 < r.bottom + R.clear) out.push(`${at}: the world ends ${world.height - r.bottom} px under its foot: a miss would cost a life first`);
+    // (a way out by the top: a plain hop from its last floor clears the room's top, and there is a floor up there to land on)
+    if (r.out.up) {
+      if (r.out.floor - r.top > R.upMost) out.push(`${at}: its way out by the top is ${r.out.floor - r.top} px over its last floor, over ${R.upMost}`);
+      if (!st.platforms.some((q) => !q.broken && q.type === 'solid' && (q.height ?? 0) < 50 && q.y <= r.top + 4 && q.y > r.out.floor - R.upMost - 4 && q.x < r.out.x + 60 && q.x + q.width > r.out.x - 60)) out.push(`${at}: its way out by the top has no thin floor over it to come up through`);
+    }
+    const flag = st.flags?.find((f) => inside(r, f.x, f.y));
+    if (flag) out.push(`${at}: a flag stands in it (${flag.x}): the door is where he comes back to`);
+    const foe = st.enemies?.find((e) => inside(r, e.x, e.y));
+    if (foe) out.push(`${at}: a walking animal in it (${Math.round(foe.x)}): it could not start again the same`);
+    for (const o of row.rooms.slice(i + 1)) if (o.x0 < r.x1 - 1 && o.x1 > r.x0 + 1 && o.top < r.bottom - 1 && o.bottom > r.top + 1) out.push(`${at}: it overlaps room ${o.id ?? row.rooms.indexOf(o) + 1}`);
+  });
+  // [ENG-W5F] (a shared door: its rooms are there, two or more, one after the other, in no other's; its post golden, and before the first)
+  const taken = new Set<string>();
+  for (const g of row.shared ?? []) {
+    const at = `the shared door of ${g.rooms.join(', ') || 'no room'}`;
+    const ks = g.rooms.map((id) => row.rooms.findIndex((r) => r.id === id));
+    ks.forEach((k, n) => { if (k < 0) out.push(`${at}: no room '${g.rooms[n]}'`); });
+    if (g.rooms.length < 2) out.push(`${at}: it takes two rooms or more to share one`);
+    if (ks.every((k) => k >= 0) && ks.some((k, n) => n > 0 && k !== ks[n - 1] + 1)) out.push(`${at}: its rooms do not follow each other in the level's order`);
+    for (const id of g.rooms) { if (taken.has(id)) out.push(`${at}: room ${id} shares a door already`); taken.add(id); }
+    const post = st.posts?.find((q) => q.x === g.post.x && Math.abs(q.y - g.post.floor) < 1);
+    if (!post) out.push(`${at}: no orchid post at (${g.post.x}, ${g.post.floor})`);
+    else if (post.wilted) out.push(`${at}: its post is a wilted one: he could not pick it`);
+    const first = row.rooms[ks[0]];
+    const from = (d: { x: number; floor: number }) => Math.hypot(d.x - g.post.x, d.floor - g.post.floor);
+    if (first && from(first.door) >= from(first.out)) out.push(`${at}: its post stands past room ${first.id}'s door, not before it`);
+  }
+  if (row.crowd) {
+    if (!row.rooms.length) out.push('the crowd: no rooms to remember');
+    if (!hard(row.crowd.x, row.crowd.floor)) out.push(`the crowd: its spot (${row.crowd.x}) is on no hard floor`);
+    if (row.rooms.some((r) => inside(r, row.crowd!.x, row.crowd!.floor))) out.push('the crowd: its spot is inside a room');
+  }
+  return out;
+}
+
+// ───────────────────────────── the run ─────────────────────────────
+
+export interface RoomsHost {
+  player: PlayerState;
+  t: number;
+  platforms: readonly Platform[];
+  /** a soft seat has hold of him (w5Kit.ts SOFT phase 'held'), and has just let him go */
+  held: boolean;
+  /** he sits or sinks in (his doing, for the try's path) */
+  sat: boolean;
+  /** a fresh tap or flick */
+  poke: boolean;
+  /** set him on his feet at (x, y), everything a try leaves behind gone; `cut` the view goes there at once */
+  place(x: number, y: number, o: { cut?: boolean; facing: 1 | -1 }): void;
+  /** keep this box in the view */
+  frame(box: RoomBox): void;
+  /** every piece in the box from its start */
+  restart(box: RoomBox): void;
+  /** the pieces of a room `secs` on from their first moment (those that can) */
+  on?(box: RoomBox, secs: number): void;
+  /** [ENG-W5F] is the golden orchid post at (x, floor) still a rest for this miss (asked once a miss: an Easy bud is spent by it) */
+  rest?(x: number, floor: number): boolean;
+  say(text: string): void;
+  sfx(kind: 'pop' | 'ring' | 'free'): void;
+}
+
+interface Kept { q: Platform; x: number; y: number; width: number; height: number; type: Platform['type']; broken: boolean }
+const boxOf = (r: RoomRow): RoomBox => ({ x0: r.x0, x1: r.x1, y0: r.top, y1: r.bottom });
+/** the part of a room the view keeps: from the air over its highest floor to its foot (its box's empty top asks no view) */
+export const roomFrame = (r: RoomRow, tops: readonly number[]): RoomBox => ({ x0: r.x0, x1: r.x1, y0: Math.max(r.top, Math.min(r.door.floor, r.out.floor, ...tops) - ROOM.air), y1: Math.min(r.bottom, Math.max(r.door.floor, r.out.floor, ...tops) + 30) });
+
+export class W5Rooms {
+  /** the room he is in (-1 none) */
+  at = -1;
+  /** seconds since this try began */
+  tryT = 0;
+  /** tries begun, by room, and the ones kept */
+  readonly count: number[];
+  readonly tries: Try[][];
+  /** the last miss, for its look: where, why, when (game time), and from which door he goes on */
+  missed: { x: number; y: number; why: MissWhy; t: number; door: { x: number; y: number } } | null = null;
+  /** misses in all */
+  misses = 0;
+  private readonly kept: Kept[][];
+  /** what the view keeps of each room */
+  readonly frames: RoomBox[];
+  private rec: { xy: number[]; doing: number[]; next: number } | null = null;
+  private wasHeld = false;
+  private pendingMiss: MissWhy | null = null;
+  /** every try at once, while it runs */
+  crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; /** where in the try that made it he begins (s) */ from: number; home: { x: number; y: number; facing: 1 | -1 }; alone: boolean } | null = null;
+  private crowdDone = false;
+  /** the room he left last, and how long ago (s) */
+  private left = { room: -1, t: 0 };
+
+  constructor(readonly row: RoomsRow, platforms: readonly Platform[]) {
+    this.count = row.rooms.map(() => 0);
+    this.tries = row.rooms.map(() => []);
+    this.kept = row.rooms.map((r) => platforms
+      .filter((q) => q.x + q.width > r.x0 && q.x < r.x1 && q.y < r.bottom + ROOM.under && q.y > r.top - 40)
+      .map((q) => ({ q, x: q.x, y: q.y, width: q.width, height: q.height, type: q.type, broken: !!q.broken })));
+    this.frames = row.rooms.map((r, i) => roomFrame(r, this.kept[i].filter((k) => k.y > r.top && k.y <= r.bottom && k.x < r.x1 && k.x + k.width > r.x0).map((k) => k.y)));
+  }
+
+  /** the crowd is on: his thumb is not his (engine.ts w5Controls) */
+  get playing(): boolean {
+    return !!this.crowd;
+  }
+  /** the pace the room's pieces run at (1, or the crowd's own) */
+  get rate(): number {
+    return this.crowd ? this.crowd.rate : 1;
+  }
+  /** the room (x, y) is in: from its left to its right, over its foot (two stacked rooms share a line: his feet on it are in the upper one) */
+  roomAt(x: number, y: number): number {
+    return this.row.rooms.findIndex((r) => x >= r.x0 && x < r.x1 && y > r.top && y <= r.bottom);
+  }
+  /** the room he is in now: in the air he is still in the one he left the ground in while he is within its sides (a hop over its top, a
+   *  fall past its foot: that is its miss), on his feet the one he stands in */
+  private roomNow(p: PlayerState): number {
+    const r = this.row.rooms[this.at];
+    if (r && !p.grounded && p.x >= r.x0 && p.x < r.x1 && p.y > r.top - 90) return this.at;
+    return this.roomAt(p.x, p.y);
+  }
+
+  /** a piece (or a hurt) that would cost him, while he is in a room: taken as a miss. False outside every room */
+  miss(why: MissWhy): boolean {
+    if (this.crowd) return true;
+    if (this.at < 0) return false;
+    this.pendingMiss ??= why;
+    return true;
+  }
+
+  /** the room's sides are walls to him, but for its door out: he never drifts out of the picture from up in it, and the door he came in by
+   *  has shut behind him */
+  private hold(r: RoomRow, p: PlayerState): void {
+    const M = ROOM.side, right = r.out.x >= r.door.x;
+    const atOut = p.y <= r.out.floor + 10 && p.y >= r.out.floor - ROOM.doorHigh;
+    const open = atOut && !r.out.up;
+    const lo = !right && open ? -Infinity : r.x0 + M, hi = right && open ? Infinity : r.x1 - M;
+    if (p.x < lo) Object.assign(p, { x: lo, vx: Math.max(0, p.vx) });
+    if (p.x > hi) Object.assign(p, { x: hi, vx: Math.min(0, p.vx) });
+  }
+
+  private restart(i: number, h: RoomsHost, but?: ReadonlySet<Platform>): void {
+    for (const k of this.kept[i]) if (!but?.has(k.q)) Object.assign(k.q, { x: k.x, y: k.y, width: k.width, height: k.height, type: k.type, broken: k.broken, fragileTimer: undefined, regrowAt: undefined });
+    h.restart(boxOf(this.row.rooms[i]));
+  }
+
+  /** A ROOM HOLDS STILL UNTIL HE IS IN IT: every room near him but the one he is in stands at its first moment, so what he sees from the door
+   *  is what he gets (and never a place of the room he is in, where two boxes share one) */
+  private holdOthers(dt: number, h: RoomsHost, mine: number): void {
+    const p = h.player, own = new Set(mine < 0 ? [] : this.kept[mine].map((k) => k.q));
+    this.left.t += dt;
+    this.row.rooms.forEach((r, i) => {
+      if (i === mine || (i === this.left.room && this.left.t < ROOM.leave)) return;
+      if (p.x < r.x0 - ROOM.still || p.x > r.x1 + ROOM.still) return;
+      this.restart(i, h, own);
+    });
+  }
+
+  private begin(i: number): void {
+    this.count[i]++;
+    this.tryT = 0;
+    this.rec = { xy: [], doing: [], next: 0 };
+  }
+
+  private end(i: number, end: Try['end']): void {
+    const rec = this.rec;
+    this.rec = null;
+    if (!rec || rec.doing.length < 2) return;
+    const t: Try = { n: this.count[i], xy: Int16Array.from(rec.xy), doing: Uint8Array.from(rec.doing), end, secs: (rec.doing.length - 1) / TRY.rate };
+    const list = this.tries[i];
+    list.push(t);
+    // (its latest are kept, and the latest that made it always)
+    while (list.length > TRY.keep) {
+      const made = list.map((q) => q.end).lastIndexOf('made');
+      list.splice(made === 0 ? 1 : 0, 1);
+    }
+  }
+
+  private record(r: RoomRow, h: RoomsHost, dt: number): void {
+    const rec = this.rec, p = h.player;
+    if (!rec) return;
+    this.tryT += dt;
+    // (every try whole up to TRY.secs; past that only a try that may yet make it needs its places, up to TRY.madeSecs)
+    if (this.tryT + 1e-6 < rec.next || rec.doing.length > TRY.madeSecs * TRY.rate) return;
+    rec.next += 1 / TRY.rate;
+    rec.xy.push(Math.round(p.x - r.x0), Math.round(p.y - r.top));
+    rec.doing.push(h.sat ? DOING.sat : p.climbing || p.hanging || p.isVineSwinging ? DOING.hold : p.grounded ? DOING.ground : DOING.air);
+  }
+
+  step(dt: number, h: RoomsHost): void {
+    if (this.crowd) return this.stepCrowd(dt, h);
+    const p = h.player, rooms = this.row.rooms;
+    const now = this.roomNow(p);
+    if (now !== this.at) {
+      // (out of its door into the next room, or onto the floor past it: he made it. Back out the way he came in: that try is let go)
+      if (this.at >= 0) {
+        const r = rooms[this.at], out = Math.abs(p.x - r.out.x) < Math.abs(p.x - r.door.x) || now > this.at;
+        if (out) this.end(this.at, 'made');
+        else this.rec = null;
+        this.left = { room: this.at, t: 0 };
+      }
+      this.at = now;
+      this.pendingMiss = null;
+      if (now >= 0) {
+        this.restart(now, h);
+        this.begin(now);
+      }
+    }
+    this.holdOthers(dt, h, this.at);
+    if (this.at < 0) {
+      this.pendingMiss = null;
+      this.wasHeld = h.held;
+      const c = this.row.crowd;
+      if (c && !this.crowdDone && p.grounded && p.x >= c.x && Math.abs(p.y - c.floor) < 6) this.startCrowd(h);
+      return;
+    }
+    const r = rooms[this.at];
+    this.hold(r, p);
+    h.frame(this.frames[this.at]);
+    this.record(r, h, dt);
+    // THE MISSES
+    let why = this.pendingMiss;
+    if (p.y > r.bottom + ROOM.under) why ??= 'fall';
+    if (r.sit === 'wiggle' ? this.wasHeld && !h.held && !h.sat : h.held) why ??= 'sit';
+    if (!why && r.touch?.some((b) => p.x + 14 > b.x0 && p.x - 14 < b.x1 && p.y > b.y0 && p.y - 70 < b.y1)) why = 'touch';
+    this.wasHeld = h.held || (this.wasHeld && h.sat);
+    if (why) this.sendBack(why, h);
+  }
+
+  /** [ENG-W5F] the rooms a miss in room i starts again, the one whose door he comes back to first: its own, or all that share its door */
+  private sentTo(i: number, h: RoomsHost): number[] {
+    const g = this.row.shared?.find((q) => q.rooms.includes(this.row.rooms[i].id ?? ''));
+    const ks = g ? g.rooms.map((id) => this.row.rooms.findIndex((r) => r.id === id)) : [];
+    return !g || ks[0] === i || (h.rest?.(g.post.x, g.post.floor) ?? true) ? [i] : ks;
+  }
+
+  private sendBack(why: MissWhy, h: RoomsHost): void {
+    const i = this.at, p = h.player, back = this.sentTo(i, h), to = back[0], r = this.row.rooms[to]; // [ENG-W5F: r is the door's room]
+    this.pendingMiss = null;
+    this.wasHeld = false;
+    this.misses++;
+    this.missed = { x: p.x, y: Math.min(p.y, this.row.rooms[i].bottom + 10), why, t: h.t, door: { x: r.door.x, y: r.door.floor } };
+    if (this.rec && this.rec.doing.length > TRY.secs * TRY.rate) {
+      this.rec.doing.length = TRY.secs * TRY.rate;
+      this.rec.xy.length = 2 * TRY.secs * TRY.rate;
+    }
+    this.end(i, why);
+    for (const k of back) this.restart(k, h);
+    // [ENG-W5F] (rooms back: the view goes there with him at once, as the crowd's does, never a slide past two rooms while his thumb is live)
+    h.place(r.door.x, r.door.floor, { ...(to !== i ? { cut: true } : {}), facing: r.out.x >= r.door.x ? 1 : -1 });
+    if (to !== i) { this.at = to; this.left = { room: -1, t: 0 }; }
+    h.sfx('pop');
+    this.begin(to);
+  }
+
+  // ───────────────────────────── every try at once ─────────────────────────────
+
+  /** the room it plays in: the one that took him the most tries (the later of two alike), of those he made it through; -1 none */
+  crowdRoom(): number {
+    let best = -1;
+    this.count.forEach((n, i) => {
+      if (this.tries[i].some((t) => t.end === 'made') && (best < 0 || n >= this.count[best])) best = i;
+    });
+    return best;
+  }
+
+  private startCrowd(h: RoomsHost): void {
+    this.crowdDone = true;
+    const i = this.crowdRoom();
+    if (i < 0) return;
+    const list = this.tries[i];
+    const made = list[list.map((t) => t.end).lastIndexOf('made')];
+    const lost = list.filter((t) => t.end !== 'made');
+    // (over the most drawn: spread over all he kept, the first and the last among them)
+    const others = lost.length <= CROWD.most ? lost : Array.from({ length: CROWD.most }, (_, k) => lost[Math.round((k * (lost.length - 1)) / (CROWD.most - 1))]);
+    const alone = this.misses === 0;
+    const secs = alone ? CROWD.alone : CROWD.secs;
+    const p = h.player, r = this.row.rooms[i];
+    const rate = Math.min(CROWD.pace, Math.max(0.6, made.secs / secs)), from = Math.max(0, made.secs - rate * secs);
+    this.crowd = { room: i, t: 0, rate, made, others, secs, from, home: { x: p.x, y: p.y, facing: p.facing < 0 ? -1 : 1 }, alone };
+    this.restart(i, h);
+    if (from > 0) h.on?.(boxOf(r), from);
+    h.place(r.door.x, r.door.floor, { cut: true, facing: r.out.x >= r.door.x ? 1 : -1 });
+    if (this.row.crowd?.say && !alone) h.say(this.row.crowd.say);
+  }
+
+  private stepCrowd(dt: number, h: RoomsHost): void {
+    const c = this.crowd!, r = this.row.rooms[c.room], p = h.player;
+    c.t += dt;
+    if (c.t > c.secs + CROWD.end || (h.poke && c.t > CROWD.tap)) {
+      this.crowd = null;
+      this.restart(c.room, h);
+      h.place(c.home.x, c.home.y, { cut: true, facing: c.home.facing });
+      this.at = this.roomAt(c.home.x, c.home.y);
+      return;
+    }
+    h.frame(this.frames[c.room]);
+    this.holdOthers(dt, h, c.room);
+    // (he runs the one that made it himself: his place, his way and his speed as they were, at the crowd's pace)
+    const a = tryAt(c.made, c.from + c.t * c.rate), over = c.t >= c.secs;
+    const vx = over ? 0 : a.vx;
+    Object.assign(p, { x: r.x0 + a.x, y: r.top + a.y, vx: Math.max(-285, Math.min(285, vx)), vy: 0, grounded: a.doing !== DOING.air, climbing: false, hanging: false, isVineSwinging: false, ducking: false });
+    if (Math.abs(a.vx) > 20 && !over) p.facing = a.vx > 0 ? 1 : -1;
+  }
+
+  /** how much its tries hold now (bytes), and the most they ever can */
+  get bytes(): number {
+    return this.tries.reduce((s, l) => s + l.reduce((q, t) => q + tryBytes(t), 0), 0);
+  }
+  get mostBytes(): number {
+    return this.row.rooms.length * TRY.bytes * ((TRY.keep - 1) * TRY.secs * TRY.rate + TRY.madeSecs * TRY.rate + 1);
+  }
+}
+
+/** where a try was `t` s in (px from its room's left and top), how fast it went (px/s), what it was doing, and how long ago it ended (s) */
+export function tryAt(t: Try, at: number): { x: number; y: number; vx: number; vy: number; doing: number; over: number } {
+  const n = t.doing.length, k = Math.max(0, at * TRY.rate), i = Math.min(n - 1, Math.floor(k)), j = Math.min(n - 1, i + 1), f = Math.min(1, k - i);
+  const x0 = t.xy[2 * i], y0 = t.xy[2 * i + 1], x1 = t.xy[2 * j], y1 = t.xy[2 * j + 1];
+  const e = i === j ? 0 : f;
+  return { x: x0 + (x1 - x0) * e, y: y0 + (y1 - y0) * e, vx: (x1 - x0) * TRY.rate, vy: (y1 - y0) * TRY.rate, doing: t.doing[f > 0.5 ? j : i], over: Math.max(0, at - t.secs) };
+}

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, listedRoll } from './stageGenerator.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { W5_ROWS, w5Faults } from './w5OwnRowsHarness.ts';
 import { DARK_PROP } from './gen2/dark.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { validateStage } from './levelCheck.ts';
@@ -129,8 +130,9 @@ const WORLD_KIND: Record<number, string> = { 3: 'spore', 4: 'wind', 5: 'web', 6:
 /** the kinds that count as a world's own thing for a HAND-MADE level (the lead's ruling B, 12-21): World 3's grotto is the dark or its
  *  spores (its hand-made 3-2..3-8 lay the dark, 3-9 spores and the dark); World 4's is wind, a gust zone or a spray lift (direct/lay.ts:1136,
  *  "a spray is World 4's warm air"). A kind not in its world's set does not count (a World 4 level laying only the dark lays none of its
- *  world's thing). Worlds 5-10 have no hand-made level asked here yet: their old generator's kind (WORLD_KIND) until one is ruled */
-const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 5: ['web'], 6: ['tide'], 7: ['crumble'], 8: ['dark'], 9: ['geyser'], 10: ['bolt'] };
+ *  world's thing). World 5's own rows are asked one by one (w5OwnRowsHarness.ts). Worlds 6-10 have
+ *  no hand-made level asked here yet: their old generator's kind (WORLD_KIND) until one is ruled */
+const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 6: ['tide'], 7: ['crumble'], 8: ['dark'], 9: ['geyser'], 10: ['bolt'] };
 
 test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none', () => {
   const ownKind: string[] = [];
@@ -169,7 +171,7 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
       if (row) for (const t of row.kit().manifest.sections) {
         for (const z of t.zones ?? []) declared.add(z.kind);
         if ((t.sockets ?? []).some((k) => (k.allow ?? []).includes(DARK_PROP.darkFrom))) declared.add('dark');
-      } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) for (const b of lay[d].beats) for (const [row, kind] of [...Object.entries(DIRECT_ZONE_ROWS), ...Object.entries(DIRECT_PIECE_ROWS)]) if ((b as unknown as Record<string, unknown[] | undefined>)[row]?.length) declared.add(kind);
+      } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) for (const b of lay[d].beats) for (const [row, kind] of [...Object.entries(DIRECT_ZONE_ROWS), ...Object.entries(DIRECT_PIECE_ROWS), ...(l.worldIndex === 5 ? Object.entries(W5_ROWS).map(([r, q]): [string, string] => [r, q.kind]) : [])]) if ((b as unknown as Record<string, unknown[] | undefined>)[row]?.length) declared.add(kind);
       // (a GENERATED level (a listed roll off its world's kit) keeps the generator's own count: as many zones as its world's recipe asks.
       //  A HAND-MADE level (the registry's own mark: direct/registry.ts DIRECT_LEVELS) is asked a different question, the lead's ruling B
       //  of 12-21 (Matt, 5:48 PM ET: "Hey, I'll let you decide things like this."): a hand-made level is designed beat by beat, and the
@@ -177,6 +179,10 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
       //  never from a count). So, on BOTH settings, it lays at least one zone or piece of its world's kinds (HAND_KINDS), BUILT and
       //  REACHABLE (handLaid); one that lays none, or declares one and builds none, is red here, never passed as "whatever it declares")
       if (!row) for (const d of ['normal', 'easy'] as const) {
+        if (l.worldIndex === 5) {
+          assert.deepEqual(w5Faults(`${l.id} (${d})`, DIRECT_LEVELS[l.id].layouts[0][d].beats, d === 'normal' ? s : generateStage(l, 'easy')), []);
+          continue;
+        }
         const kinds = HAND_KINDS[l.worldIndex];
         const got = handLaid(d === 'normal' ? s : generateStage(l, 'easy')).filter((q) => kinds.includes(q.kind));
         assert.ok(got.length >= 1, `${l.id} (${d}): hand-made, lays none of World ${l.worldIndex}'s kinds (${kinds.join(', ')}) built and reachable`);

@@ -7,6 +7,7 @@
  * holding right and hopping every 1.5 s, from the start to the shrine (a fall goes back to the flag, as in the game). Every heart a spider
  * takes must come after a crouch that was fully on the screen for at least 0.6 s.
  */
+import { awakeSpiders, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, RealPlay } from './realPlay.ts';
@@ -95,7 +96,7 @@ function playThrough(id: string, w: number, h: number, every = 1.5, phase = 0.5)
   return { hits, rushes, reached: p.x >= end - 60, x: Math.round(p.x), end };
 }
 
-for (const id of ['5-1', '5-2', '5-3']) {
+for (const id of ['5-5']) {
   test(`${id}: every spider hit, upright and sideways, comes after a crouch on screen for ${WARN} s or more`, () => {
     assert.ok(SPIDER5.tell >= WARN);
     let all = 0;
@@ -106,9 +107,7 @@ for (const id of ['5-1', '5-2', '5-3']) {
         const run = playThrough(id, w, h, every, 0.5);
         assert.ok(run.reached, `${id} ${w}x${h}: the run stopped at x ${run.x} of ${Math.round(run.end)}`);
         // (still a threat at every size: they come, and a player who never fights them back is caught)
-        // (5-3's spiders are a reminder among the orchids, a few of them: they come, but a quick hop can clear every one)
-        if (id === '5-3') assert.ok(run.rushes >= 2, `${id} ${w}x${h}: ${run.rushes} rushes`);
-        else assert.ok(run.rushes > 5 && run.hits.length > 0, `${id} ${w}x${h}: ${run.rushes} rushes, ${run.hits.length} hits`);
+        assert.ok(run.rushes > 5 && run.hits.length > 0, `${id} ${w}x${h}: ${run.rushes} rushes, ${run.hits.length} hits`);
         all += run.hits.length;
         for (const hit of run.hits) {
           if (hit.warned < WARN) bad.push(`${w}x${h} hop ${every} s: spider ${hit.id} at ${hit.t.toFixed(1)} s (dx ${hit.dx}) warned ${hit.warned.toFixed(2)} s`);
@@ -119,14 +118,17 @@ for (const id of ['5-1', '5-2', '5-3']) {
   });
 }
 
+/** a stage with four awake spiders or more, found by property (the old 5-1's were these tests' until 12-22) */
+const PACK = w5Where('four awake spiders', (q) => awakeSpiders(q).length >= 4);
+
 /**
  * QA: "kicks (flick left) at a spider still cost a heart; taps were more reliable". Running right (the steering thumb holding right), a
  * spider rushing from just behind, and the other thumb flicks left to kick it: the kick used to go the way he was steering, away from
  * the spider (a held steer outranked the flick), so it whiffed and the spider bit. A flicked kick goes the way it was flicked.
  */
-test('5-1: holding right, a kick flicked left at a spider rushing from just behind knocks it out', () => {
+test('holding right, a kick flicked left at a spider rushing from just behind knocks it out', () => {
   for (const gap of [50, 70, 90]) {
-    const r = new RealPlay('5-1', 1);
+    const r = new RealPlay(PACK.id, PACK.seed);
     r.safe = false;
     const w5: W5Extras = (r.stage as unknown as { proto: { w5: W5Extras } }).proto.w5;
     const sid = w5.spiders!.find((s) => !s.doze)!.id;
@@ -145,9 +147,9 @@ test('5-1: holding right, a kick flicked left at a spider rushing from just behi
   }
 });
 
-/** 5-1 sideways (844 x 390), only its `n`th awake spider left, Pokey standing `gap` px to its left facing it */
+/** sideways (844 x 390), only its `n`th awake spider left, Pokey standing `gap` px to its left facing it */
 function faceSpider(n: number, gap: number) {
-  const r = new RealPlay('5-1', 1);
+  const r = new RealPlay(PACK.id, PACK.seed);
   const e = r.e;
   e.viewCssW = 844;
   e.viewCssH = 390;
@@ -169,7 +171,7 @@ function faceSpider(n: number, gap: number) {
  * second killed it as it rushed in. Its body was 34 px wide while its painted legs reach about 30 px out from its middle, so a jab whose
  * fist was on its legs whiffed. A crouching spider can be punched or kicked: reading the tell is rewarded.
  */
-test('5-1 sideways: a tap or kick at a crouching spider lands while it crouches, as far off as the fist reaches its legs', () => {
+test('sideways: a tap or kick at a crouching spider lands while it crouches, as far off as the fist reaches its legs', () => {
   for (let n = 0; n < 4; n++) {
     for (const gapPx of [60, 66]) {
       for (const kick of [false, true]) {
@@ -191,7 +193,7 @@ test('5-1 sideways: a tap or kick at a crouching spider lands while it crouches,
  * one thrown before it bit (his hearts full as he threw it) that beats it never costs a heart as well, and nothing hurts him once it is
  * beaten.
  */
-test('5-1: a punch or kick thrown at a rushing spider before it bites wins, never a trade', () => {
+test('a punch or kick thrown at a rushing spider before it bites wins, never a trade', () => {
   const trades: string[] = [];
   let wins = 0;
   for (const kick of [false, true]) {

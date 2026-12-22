@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { lipShadeRows } from './groundPaint.ts';
-import { LIP_UNDER, bankOpen, setKitWorld, soilOutline, type BankOpen } from './protoArt.ts';
+import { LIP_UNDER, bankOpen, insideOutline, setKitWorld, soilOutline, type BankOpen } from './protoArt.ts';
 import { stepFeet } from '../../tools/engine/stepFoot.ts';
 import type { Platform } from './types.ts';
 
@@ -68,4 +68,16 @@ test('beside a bank hung over open space (3-1, 4-2) a floor\'s earth does not ru
   // (the same bank down to its floor: the earth runs on, as far as its face stands back)
   const w = at(wall, [floor, wall]);
   assert.ok(w.p.footR! > floor.y + 24 && w.p.underR! > LIP_UNDER, `earth to ${w.p.footR}, ${w.p.underR} in`);
+});
+
+test('a floor laid 2 in under the banks beside it is their step down: no slit between its straight side and their faces (5-9\'s jelly floor)', () => {
+  for (const w of WORLDS) for (const under of [0, 2]) {
+    const [L, R, f] = [P(0, 540, 700), P(740, 1400, 460), P(540 - under, 740 + under, 890)].map((q) => ({ ...q, height: 1500 - q.y }));
+    const feet = stepFeet(w, [L, R, f], 60);
+    assert.equal(bankOpen(L, [L, R, f])!.open.rightStep, 890, `world ${w}, ${under} under: the bank on its left steps down to it`);
+    assert.ok(feet.length >= 1 && feet.every((q) => q.open === 0), `world ${w}, ${under} under: ${JSON.stringify(feet)}`);
+    // (from the floor's top down the two soils leave nothing between them)
+    const deep = 1500, a = soilOutline(w, L, bankOpen(L, [L, R, f])!.open, deep).pts, b = soilOutline(w, f, bankOpen(f, [L, R, f])!.open, deep).pts;
+    for (let y = 900; y < 1480; y += 20) for (let x = 440; x < 560; x += 2) assert.ok(insideOutline(a, x, y) || insideOutline(b, x, y) || y < 940, `world ${w}, ${under} under: a slit at ${x},${y}`);
+  }
 });

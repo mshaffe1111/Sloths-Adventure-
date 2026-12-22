@@ -1,60 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  admiring, anyCakeEaten, BUTLER, CAKE, CAKE_KEY, chairPull, CHAIR, COCOON, hitCocoon, humReaches, inSteam, loadCakes, newButler, newCocoon,
-  newGate, newSit, newTeapot, onScreen, orchidAt, orchidFair, orchidTiming, ORCHID, parseCakes, potAt, potFair, punchReachesCocoon, queenCakeLine,
-  recordCake, seatedIn, shakyLetters, silkLine, silkSpeed, SIT, sitDrowsy, sleepySpeed, SPIDER5, spoutOf, stepButler, stepGate, stepSit,
-  TEAPOT, threadTouched, touchesCake, trayAt, W5_TEACH, type GateState, type Orchid, type SitInput, type SitState,
+  anyCakeEaten, BUTLER, CAKE, CAKE_KEY, chairPull, CHAIR, COCOON, hitCocoon, humReaches, inSteam, loadCakes, newButler, newCocoon,
+  newGate, newTeapot, onScreen, orchidAt, orchidFair, orchidTiming, ORCHID, parseCakes, potAt, potFair, punchReachesCocoon, queenCakeLine,
+  recordCake, seatedIn, shakyLetters, silkLine, sleepySpeed, SPIDER5, spoutOf, stepButler, stepGate,
+  TEAPOT, threadTouched, touchesCake, trayAt, W5_TEACH, type GateState, type Orchid,
 } from './w5Kit.ts';
 import { swapLine } from './dotLines.ts';
-import { W5_HINTS } from './w5Lines.ts';
+import { W5_HINTS, type W5Hint } from './w5Lines.ts';
 
 const DT = 1 / 30;
-const still = { still: true, steer: 0 as const, seated: false, admiring: false };
-const moving = { still: false, steer: 1 as const, seated: false, admiring: false };
-/** stand (or move) for `secs`: the state, and the moment (s) he was wrapped, if he was */
-function hold(s: SitState, secs: number, inp: SitInput = still, gentle = false): { s: SitState; wrappedAt: number | null; beganAt: number | null } {
-  let wrappedAt: number | null = null;
-  let beganAt: number | null = null;
-  for (let i = 0; i < Math.round(secs / DT); i++) {
-    const r = stepSit(s, inp, DT, gentle);
-    s = r.s;
-    if (r.began && beganAt === null) beganAt = (i + 1) * DT;
-    if (r.wrapped && wrappedAt === null) wrappedAt = (i + 1) * DT;
-  }
-  return { s, wrappedAt, beganAt };
-}
 
-test("don't sit: standing still, the silk starts after a while and wraps him after a while more; gently slower in 5-1", () => {
-  const r = hold(newSit(), 12);
-  assert.ok(r.beganAt !== null && Math.abs(r.beganAt - SIT.drowse) < 0.1, `began at ${r.beganAt}`);
-  assert.ok(r.wrappedAt !== null && Math.abs(r.wrappedAt - (SIT.drowse + SIT.creep)) < 0.15, `wrapped at ${r.wrappedAt}`);
-  const g = hold(newSit(), 12, still, true);
-  assert.ok(g.wrappedAt! > r.wrappedAt! + 1, 'the gentle lesson gives more time');
-  // standing still for a breath (reading, aiming a jump) is never a danger
-  assert.equal(hold(newSit(), SIT.drowse - 0.2).s.silk, 0);
-});
-
-test("don't sit: moving shakes the silk off, a wiggle sheds a chunk at once, and the wrap clears it with a moment's grace", () => {
-  const half = hold(newSit(), SIT.drowse + SIT.creep * 0.6).s;
-  assert.ok(half.silk > 0.5);
-  const after = hold(half, 0.5, moving).s;
-  assert.equal(after.silk, 0, 'half a second of moving shakes it all off');
-  assert.equal(after.still, 0);
-  // a wiggle: a new push one way sheds SIT.wiggle on the spot
-  const w = stepSit({ ...half, steer: 0 }, { still: false, steer: -1, seated: false, admiring: false }, 0, false);
-  assert.ok(Math.abs(half.silk - w.s.silk - SIT.wiggle) < 1e-9);
-  // wrapped: the silk is gone, and stillness does not count again straight away
-  const wr = hold(newSit(), SIT.drowse + SIT.creep + 0.2);
-  assert.equal(wr.s.silk, 0);
-  assert.ok(wr.s.cool > 0);
-  // sticky: thick silk slows him, none does not
-  assert.equal(silkSpeed(0), 1);
-  assert.ok(silkSpeed(1) < 0.7 && silkSpeed(1) > 0.5);
-  assert.ok(sitDrowsy(half) > 0.5 && sitDrowsy(newSit()) === 0);
-});
-
-test('a soft chair tugs him toward it on the ground beside it, harder close up, and sitting in it brings the silk on faster', () => {
+test('a soft chair tugs him toward its seat on the ground beside it, harder close up (its seat is soft ground: w5Soft.test.ts)', () => {
   const c = { x: 1000, y: 580, face: 1 as const };
   assert.ok(chairPull(c, 900, 580, true) > 0, 'pulled right, toward it');
   assert.ok(chairPull(c, 1100, 580, true) < 0, 'pulled left, toward it');
@@ -66,18 +23,6 @@ test('a soft chair tugs him toward it on the ground beside it, harder close up, 
   // never strong enough to hold back a walk (285 px/s)
   assert.ok(Math.abs(chairPull(c, 990, 580, true)) < 100);
   assert.ok(seatedIn(c, 1010, 580) && !seatedIn(c, 1060, 580));
-  const sat = hold(newSit(), 12, { ...still, seated: true });
-  assert.ok(sat.wrappedAt! < (SIT.drowse + SIT.creep) / 1.8, `wrapped at ${sat.wrappedAt} in the chair`);
-});
-
-test("don't admire the silk: dawdling on the ground in front of a sheet is admiring it, and it counts faster than standing", () => {
-  const s = { x0: 100, x1: 400, top: 300, bottom: 580 };
-  assert.ok(admiring(s, 200, 580, 40, true));
-  assert.ok(!admiring(s, 200, 580, 280, true), 'running past is fine');
-  assert.ok(!admiring(s, 500, 580, 0, true), 'away from it is fine');
-  assert.ok(!admiring(s, 200, 500, 0, false), 'not in the air');
-  const a = hold(newSit(), 12, { ...still, admiring: true });
-  assert.ok(a.wrappedAt! < (SIT.drowse + SIT.creep) / 1.5);
 });
 
 test("don't eat: a cake touches his body as he walks into it, not as he jumps over, and its sleep wears off", () => {
@@ -291,7 +236,7 @@ test('every World 5 line has its new-look words: a move tip of 8 words or fewer 
     // the old look's words name the touch move too
     if (sw.line.kind === 'move') assert.ok(THUMB.test(old), `${k} (old): ${old}`);
   }
-  for (const [k, h] of Object.entries(W5_HINTS)) {
+  for (const [k, h] of Object.entries(W5_HINTS) as Array<[string, W5Hint]>) {
     const sw = swapLine(h.old, h.stage);
     // (a hint the line sweep cut, said in the old look only: 5-4's "flick up at the front" said when to let go)
     if (h.text === null) continue;
