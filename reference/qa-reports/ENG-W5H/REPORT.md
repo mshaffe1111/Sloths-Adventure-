@@ -1,6 +1,6 @@
 # ENG-W5H: the breathing valley (5-8) and the one-screen rooms (5-9)
 
-**State:** built, code head `05a89b7750f55c069cac350875d2879e3cca0258` (cut on the join's J5.2 b18108b2b, merged here); before it 676cbf9f6 on `t-eng-w5h` (base `8b4c8a2d0`, t-eng-w5base). ENG-W5JOIN has it for J5; J3 holds 384cf5b1a.
+**State:** built, code head `0d04ee2524e60765a12611fd5071048b0265729b` (on ENG-W5T's bf47a6e1a and 05a89b775, merged here); before it 05a89b775 and 676cbf9f6 on `t-eng-w5h` (base `8b4c8a2d0`, t-eng-w5base). ENG-W5JOIN has it for J5; J3 holds 384cf5b1a.
 **Next step (whoever picks this up):** 1. After J5, the one-room and whole-level bars of 5-9 again: at 8f69a9746 most bots turn back for good at room 5's table (Found, not mine). 2. After J5, look at a step's post over a stack of rooms (5-9's stairwell): it must end on the first floor under it. 3. 5-97 kid Normal seed 9: the bot, ENG-BOTS2's to commit (Found, not mine). 4. The difficulty meter's timed steps (dropped for 12-22 by the lead).
 
 ## For the level builder
@@ -85,6 +85,9 @@ The waits are worked out at the slow hop only.
 | the posts in their place's light: stills of the real 5-8, both ways up (pics-posts/) | 05a89b775 on t-direct-58 32f0215b3 | looked at: the posts sit with the moonlit trunks, their tops the lighter; the walk-on steps too, more softly |
 | w5Moon, w5Rooms, lightRow; tsc, generalitycheck; 5-55 and 5-57 seed 1 | 05a89b775 | 98 of 98; PASS; 18 runs bad 0 |
 | drawcheck, the real 5-8 | 05a89b775 on t-direct-58 32f0215b3 | PASS (logs/drawcheck-5-8-posts-in-light.txt) |
+| ENG-W5T's petal sweep on 5-8 (t-direct-58 f7c547520 with it on): he sits, wiggles free, thumb still | 0d04ee252 | 524 sits, none dropped (8 before) |
+| 5-8, every bot, seeds 1-2, the same tree | 0d04ee252 | 18 runs home, 1 rescue (kid Easy 1, the same without it: DIRECT-58's x 13220) |
+| w5Moon, w5Rooms, lightRow, softPop, moonRow; w5h toys seeds 1-2 | 0d04ee252 | all pass; 90 runs bad 0 |
 | every other World 5 toy bar, seeds 3-12 | 676cbf9f6 | bad 0 in every one (logs/leap-bars-seeds-3-12.txt) |
 | 5-97, seeds 1-12 | 676cbf9f6 | 108 runs, 1 bad: kid Normal seed 9, the same with the leap off |
 | fallPrice, rudeRow; leap.test; 5-5 seed 1; 5-9 (8ffc061e9's) seeds 1-2 | 676cbf9f6 | 62 of 62; 8 of 8; 9 of 9; 18 of 18 |
@@ -117,4 +120,4 @@ Older, on earlier heads, not re-run: crowd cost at CPU x6, just before fa628f0f8
 - A bot's route that says "failed" looks like a hard level. Check the trace before the layout.
 
 ## Hours
-Start 9:26 AM ET. This page brought up to date 2:21 PM ET.
+Start 9:26 AM ET. This page brought up to date 2:39 PM ET.
