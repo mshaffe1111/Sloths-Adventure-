@@ -1,0 +1,311 @@
+diff --git a/src/game/botsBough.test.ts b/src/game/botsBough.test.ts
+index b53832556..fcb606af4 100644
+--- a/src/game/botsBough.test.ts
++++ b/src/game/botsBough.test.ts
+@@ -62,3 +62,20 @@ for (const setting of ['normal', 'easy'] as const) for (const bot of ['kid', 'ad
+     assert.deepEqual(bad, []);
+   });
+ }
++
++test('a solid bank the way\'s line runs through is no bough: he does not take the road under it for his (DIRECT-58, 5-8 Easy)', () => {
++  for (const [deep, over] of [[46, true], [900, false]] as const) {
++    const T = toy(230, false);
++    T.platforms[2] = block(3, 950, Y - 230, 900, deep);
++    const r = new FirstTimerRun('1-1', 1, CAST_BOTS.adult.normal!, { route: T.route, cap: 25, rescueAfter: 1000 });
++    r.sim.bare(T.platforms, []);
++    r.sim.stand(T.at.x, T.at.y);
++    r.prog.relocate(r.sim.p);
++    let met = 0, said = 0;
++    const frame = r.sim.frame.bind(r.sim);
++    r.sim.frame = (pad) => { frame(pad); if (r.sim.p.grounded && Math.abs(r.sim.p.y - (Y - 230)) < 4) { met++; if ((r as unknown as { overRoad: boolean }).overRoad) said++; } };
++    r.play();
++    assert.ok(met > 10, `${deep} px deep: on it ${met} frames`);
++    assert.equal(said > 0, over, `${deep} px deep: over the road ${said} of ${met} frames`);
++  }
++});
+diff --git a/src/game/botsRoomSkills.test.ts b/src/game/botsRoomSkills.test.ts
+new file mode 100644
+index 000000000..8e880e281
+--- /dev/null
++++ b/src/game/botsRoomSkills.test.ts
+@@ -0,0 +1,137 @@
++/**
++ * THE BOTS IN ROOMS THAT TURN BACK ON THEMSELVES (ENG-BOTS2, 12-22; found on DIRECT-59's 5-9). Three rooms of its kind, in the real engine:
++ *   flowers  three petals up to a door past any jump, the last on a second flower half a breath later
++ *   last     over a cookie to a post, a web's three leaves back left, up; the cookie's low floor is UNDER the room's foot, a miss
++ *   leap     the same leaves the other way, then the one leap only the leaf crosses, 274 across and 125 up
++ * What went wrong, one test each: he watched one flower and then the other till he was put past them; he walked down onto the floor under the
++ * foot, every try; he hopped at shut leaves as at steps; and on a way that is LAID he knew of no leap, and flew it short, 158 s, not one miss.
++ */
++import './headlessDom.ts';
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { DIRECT_LEVELS } from './direct/registry.ts';
++import { withFixtureConfig, type RealPlay } from './realPlay.ts';
++import { threadFixtureLevel } from './threadFixtureStage.ts';
++import { setDifficulty } from './difficulty.ts';
++import type { DirectLayout, Floor, Setting } from './direct/lay.ts';
++import type { W5Play } from './w5Play.ts';
++import { EYE } from '../../tools/inspect/timingEye.ts';
++
++const { CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
++const { firstTimer, FirstTimerRun } = await import('../../tools/inspect/firsttimer.ts');
++const ID = '5-98', W = 440, FOOT = 1700;
++type P = [number, number];
++const f = (x: number, y: number) => (x0: number, x1: number, up: number, thin = 24): Floor => ({ x0: x + x0, x1: x + x1, y: y - up, style: 'moss_stone', thin });
++
++/** the foot, then the rooms, then the way home; `way`: the way up, laid by hand as 5-9 lays its own */
++function level(): { layout: DirectLayout; way: Array<{ x: number; y: number }> } {
++  const X1 = 700, X2 = X1 + W, y1 = FOOT, y2 = FOOT - 226, y3 = y2 - 336, out = y3 - 325;
++  const a = f(X1, y1), b = f(X2, y2), c = f(X2, y3), up = (x: number, y: number, q: P[]) => q.map(([dx, u]) => ({ x: x + dx, y: y - u }));
++  const box = (id: string, x: number, y: number, top: number, low: number, door: number, o: P) => [{ id, x0: x, x1: x + W, top: y - top, bottom: y + low, door: { x: x + door, floor: y }, out: { x: x + o[0], floor: y - o[1] } }];
++  return {
++    layout: {
++      width: 2700, height: 2000, spawn: { x: 160, floor: FOOT }, exit: { x: 2400, floor: out - 120 },
++      beats: [
++        { name: 'the foot', x0: 0, x1: X1, floors: [{ x0: 0, x1: X1, y: FOOT, style: 'moss_stone' }], flags: [{ x: 500, floor: FOOT }] },
++        {
++          name: 'flowers', x0: X1, x1: X2, floors: [a(0, 102, 0, 150), a(372, W, 226, 150)], rooms: box('flowers', X1, y1, 331, 60, 30, [400, 226]),
++          moons: [
++            { x: X1 + 76, floor: y1, pool: { x0: X1 + 90, x1: X1 + 290 }, steps: [{ x: X1 + 148, y: y1 - 56, w: 76, only: 'light' }, { x: X1 + 238, y: y1 - 112, w: 76, only: 'light' }] },
++            { x: X1 + 428, floor: y2, phase: 0.5, pool: { x0: X1 + 280, x1: X2 }, steps: [{ x: X1 + 328, y: y1 - 168, w: 76, only: 'light' }] },
++          ],
++        },
++        {
++          name: 'last', x0: X2, x1: X2 + W, floors: [b(0, 95, 0), b(95, 360, -60), b(364, 446, 36), b(0, 90, 232)], rooms: box('last', X2, y2, 329, 4, 45, [40, 232]),
++          cookies: [{ x0: X2 + 150, y: y2, n: 1 }], pads: [{ id: 'last', at: [314, 226, 138].map((x, i) => ({ x: X2 + x, y: y2 - 86 - 50 * i, n: [2, 4, 5][i] })) }],
++        },
++        { name: 'round', x0: X2 - 290, x1: X2, floors: [f(X2, y2)(-150, 0, 232), f(X2, y2)(-250, -150, 284, 76), f(X2, y2)(-140, 0, 336)], flags: [{ x: X2 - 60, floor: y2 - 232 }] },
++        {
++          name: 'leap', x0: X2, x1: X2 + W, floors: [c(0, 90, 0), c(364, 446, 200), c(0, 90, 325)], rooms: box('leap', X2, y3, 422, 2, 45, [40, 325]),
++          pads: [{ id: 'mirror', echo: 'last', at: [138, 226, 314].map((x, i) => ({ x: X2 + x, y: y3 - 50 * (i + 1) })) }],
++        },
++        { name: 'home', x0: X2 - 290, x1: 2700, floors: [f(X2, out)(-140, 0, 0), f(X2, out)(-250, -140, 60), f(X2, out)(-60, 1560, 120)], flags: [{ x: X2 - 60, floor: out }] },
++      ],
++    },
++    way: [
++      { x: 160, y: FOOT }, ...up(X1, y1, [[30, 0], [148, 56], [238, 112], [328, 168], [400, 226]]),
++      ...up(X2, y2, [[45, 0], [215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [-60, 232], [-200, 284], [-90, 336]]),
++      ...up(X2, y3, [[45, 0], [138, 50], [226, 100], [314, 150], [405, 200], [240, 365], [40, 325], [-60, 325], [-190, 385], [0, 445]]), { x: 2400, y: out - 120 },
++    ],
++  };
++}
++interface Run { who: string; end: string; rescues: string; tries: number[]; secs: number[] }
++/** every bot, both settings, two seeds: his tries and seconds room by room, as d59bar.ts counts them, judging the timed pieces as a person does */
++let runs: Run[] | null = null;
++function played(): Run[] {
++  if (runs) return runs;
++  const L = level(), out: Run[] = [], eye = EYE.on;
++  const route = L.way.slice(1).flatMap((b, i) => { const a = L.way[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24)); return Array.from({ length: n }, (_, j) => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n })); });
++  DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: L.layout, easy: L.layout }] };
++  EYE.on = 'all';
++  try {
++    withFixtureConfig(threadFixtureLevel(ID), () => {
++      for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) for (const seed of [1, 2, 3, 4]) {
++        setDifficulty(s);
++        const secs = [0, 0, 0];
++        let tries: number[] = [];
++        const r = firstTimer(ID, seed, CAST_BOTS[bot][s]!, { route, cap: 240, dotSetting: true, onFrame: (sim: RealPlay) => {
++          const q = (sim.e as unknown as { w5: W5Play | null }).w5?.rooms;
++          if (!q) return;
++          if (q.at >= 0) secs[q.at] += 1 / 30;
++          tries = [...q.count];
++        } });
++        out.push({ who: `${bot} ${s} ${seed}`, end: r.end, rescues: r.rescueXs.join(' '), tries, secs: secs.map(Math.round) });
++      }
++    });
++  } finally { delete DIRECT_LEVELS[ID]; EYE.on = eye; setDifficulty('normal'); }
++  return (runs = out);
++}
++const bad = (f: (r: Run) => boolean) => played().filter((r) => !f(r)).map((r) => `${r.who}: ${r.end}, put past at [${r.rescues}], tries ${r.tries}, seconds ${r.secs}`);
++
++test('every bot, both settings, seeds 1 to 4: up through all three to the shrine, put past nothing', () => assert.deepEqual(bad((r) => r.end === 'shrine' && !r.rescues && r.tries.length === 3 && r.tries.every((n) => n > 0)), []));
++test('two flowers on one crossing: watched together, and a miss teaches him both (four tries at most)', () => assert.deepEqual(bad((r) => r.tries[0] <= 4), []));
++test('the low floor under the room\'s foot is no step of his: the adult never walks down onto it', () => assert.deepEqual(bad((r) => !r.who.startsWith('adult') || r.tries[1] <= 2), []));
++test('a web\'s leaves are no plain steps, and a laid leap is a leap: nobody is in the last room 45 s', () => assert.deepEqual(bad((r) => r.secs[2] < 45), []));
++
++test('a laid way names its leap, and only that: not the cookie\'s room, not the leaves', () => {
++  const L = level();
++  DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: L.layout, easy: L.layout }] };
++  setDifficulty('normal');
++  try {
++    withFixtureConfig(threadFixtureLevel(ID), () => {
++      const r = new FirstTimerRun(ID, 1, CAST_BOTS.adult.normal!, { route: L.way, cap: 1, dotSetting: true }) as unknown as { leaps: Array<{ x0: number; x1: number; y0: number; y1: number }> };
++      assert.deepEqual(r.leaps.map((q) => [q.x0 - q.x1, q.y0 - q.y1]), [[274, 125]]);
++    });
++  } finally { delete DIRECT_LEVELS[ID]; }
++});
++
++test('a flowers\' room that goes back left, the shrine to the right of it: every bot gets up it (his way on is the room\'s, not the shrine\'s)', () => {
++  const X = 700, y = FOOT, m = (dx: number) => X + W - dx, fl = (d0: number, d1: number, up: number, thin?: number): Floor => ({ x0: m(d1), x1: m(d0), y: y - up, style: 'moss_stone', ...(thin ? { thin } : {}) });
++  const layout: DirectLayout = {
++    width: 2600, height: 2000, spawn: { x: 1500, floor: y }, exit: { x: 2300, floor: y - 346 },
++    beats: [
++      { name: 'the steps round', x0: 0, x1: X, floors: [{ x0: 0, x1: 380, y, style: 'moss_stone' }, fl(W, W + 260, 226, 24), fl(W + 270, W + 400, 286, 24), fl(200, W + 240, 346, 24)] },
++      {
++        name: 'flowers', x0: X, x1: X + W, floors: [fl(0, 102, 0), fl(372, W, 226, 24)],
++        rooms: [{ id: 'back', x0: X, x1: X + W, top: y - 331, bottom: y + 60, door: { x: m(30), floor: y }, out: { x: X + 40, floor: y - 226 } }],
++        moons: [{ x: m(76), floor: y, pool: { x0: m(400), x1: m(90) }, steps: [[148, 56], [238, 112], [328, 168]].map(([dx, up]) => ({ x: m(dx), y: y - up, w: 76, only: 'light' as const })) }],
++      },
++      { name: 'the start', x0: X + W, x1: 1900, floors: [{ x0: X + W, x1: 1900, y, style: 'moss_stone' }], flags: [{ x: 1650, floor: y }] },
++      { name: 'home, over it all', x0: 900, x1: 2600, floors: [{ x0: m(200), x1: 2600, y: y - 346, style: 'moss_stone', thin: 24 }] },
++    ],
++  };
++  const way = [{ x: 1500, y }, { x: m(30), y }, { x: m(148), y: y - 56 }, { x: m(238), y: y - 112 }, { x: m(328), y: y - 168 }, { x: X + 40, y: y - 226 }, { x: X - 150, y: y - 226 }, { x: X - 330, y: y - 286 }, { x: X - 180, y: y - 346 }, { x: 2300, y: y - 346 }];
++  const route = way.slice(1).flatMap((b, i) => { const a = way[i], n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24); return Array.from({ length: n }, (_, j) => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n })); });
++  const out: string[] = [];
++  DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout, easy: layout }] };
++  try {
++    withFixtureConfig(threadFixtureLevel(ID), () => {
++      for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) for (const seed of [1, 2]) {
++        setDifficulty(s);
++        const r = firstTimer(ID, seed, CAST_BOTS[bot][s]!, { route, cap: 120, dotSetting: true });
++        if (r.end !== 'shrine' || r.rescues) out.push(`${bot} ${s} ${seed}: ${r.end}, put past at [${r.rescueXs.join(' ')}] ${r.rescueWhat.join('; ')}`);
++      }
++    });
++  } finally { delete DIRECT_LEVELS[ID]; setDifficulty('normal'); }
++  assert.deepEqual(out, []);
++});
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 2c63171d6..4312a55f8 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -134,6 +134,7 @@ import { rudeBotStep, treeOf } from './rudeBot.ts'; // ENG-W5G
+ import { floorAt, treeRoutePts } from './treePlan.ts'; // ENG-W5G
+ import { netBotStep } from './netBot.ts';
+ import { padBotStep } from './padBot.ts'; // (ENG-W5E)
++import { wayOn } from './wayOn.ts'; // ENG-BOTS2
+ import { eyeOf } from './timingEye.ts'; // a human eye on World 5's timed pieces (ENG-BOTS2)
+ import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
+ import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
+@@ -2821,6 +2822,7 @@ export class FirstTimerRun {
+       this.leapsOf(route.traced === 'failed' || tower ? [] : route.segs); // ENG-W5H
+       if (route.traced !== 'failed' && this.direct > 0) this.routeRatio = +(route.segs.reduce((a, g) => a + Math.hypot(g.x1 - g.x0, g.y1 - g.y0), 0) / this.direct).toFixed(2);
+     }
++    if (opts.route) this.leapsOf(this.laidLeaps(opts.route)); // ENG-BOTS2
+     this.prog = new Progress(pts);
+     // (each spur's dead-end stone on his way is a pin: he stands at it before the way back counts, OUT-AND-BACK)
+     if (PAD_SKILL.outBack) {
+@@ -8842,7 +8844,7 @@ export class FirstTimerRun {
+     const p = this.sim.p;
+     if (!run || p.climbing || p.hanging || p.isVineSwinging) { this.moonRun = null; return null; }
+     const plats = this.sim.platforms;
+-    const way = Math.sign(((this.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
++    const way = wayOn(this.sim); // ENG-BOTS2: in a room, from its door in to its door out
+     const all = run.moons.flatMap((m, i) => (m.follow ? [] : m.steps.map((st, k) => ({ m, st, k, dark: run.dark[i] }))));
+     // (a room he is not in holds still: there is nothing to time from outside it, so he goes in first)
+     const rooms = (this.e.w5 as { rooms?: W5Rooms | null }).rooms;
+@@ -8892,7 +8894,7 @@ export class FirstTimerRun {
+     if ((lip - p.x) * way > 420) return null;
+     const run0 = Math.max(0, (lip - p.x) * way) / 285;
+     // (a moment that carries him at a quick hop and at a slow one: his own varies)
+-    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + 0.55 + k * beat))) && (!eye || chain.every((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))));
++    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + 0.55 + k * beat))) && (!eye || chain.map((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))).every(Boolean)); // (every flower before him watched at once: one after another, he stood a whole breath for each. ENG-BOTS2)
+     const onTimed = !!mine && !stays(mine);
+     if (!ready && !onTimed) {
+       // (he waits a step back from the lip: still on bark, to and fro on a petal)
+@@ -8911,7 +8913,7 @@ export class FirstTimerRun {
+     // (a wall just past the step, the side of the ledge it leads to, stops his body short of the lip: from there he hops too)
+     const wall = MOON_SKILL.wall && plats.some((q) => q !== here && !q.broken && q.type === 'solid' && !own.has(q.id) && q.y < p.y - 14 && q.y + q.height > p.y - 60 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) >= 0 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) < 24);
+     if ((lip - p.x) * way > MOON_HOP.lip && !wall) return on;
+-    if (n && !onTimed && !n.dark && !stays(n)) eye?.went(flower(n.m));
++    if (n && !onTimed && !n.dark && !stays(n)) eye?.went([...new Set(chain.filter((q) => !q.dark && !stays(q)).map((q) => flower(q.m)))]); // (every flower he counted on: ENG-BOTS2)
+     return { ...on, jump: true, press: true };
+   }
+   /**
+@@ -8939,7 +8941,10 @@ export class FirstTimerRun {
+     const steps = ((this.e.w5 as { moon?: W5Moon | null } | null | undefined)?.moon?.moons ?? []).flatMap((m) => m.steps), timed = new Set(steps.flatMap((q) => [q.petal, q.bark]));
+     const stays = new Set(steps.flatMap((q) => (q.petal !== undefined && q.bark !== undefined ? [q.petal, q.bark] : [])));
+     const onStep = (q: { x: number; y: number }) => steps.some((st) => Math.abs(q.x - st.x) <= st.w / 2 + 4 && Math.abs(q.y - st.y) < MOON5_STEP.rise + 4);
+-    const plats = this.sim.platforms.filter((q) => !q.broken && (stays.has(q.id) || (!q.soft && !timed.has(q.id))) && q.type === 'solid' && q.x < p.x + F.near && q.x + q.width > p.x - F.near && q.y > p.y - F.near && q.y < p.y + F.down);
++    // (a floor under the room's own foot is no floor of his: down on it is a miss, and back to the door. Nor is a web's leaf: it folds, and padBot
++    //  times it. Taken for a step, he hopped at a shut one eight times running. ENG-BOTS2, for DIRECT-59's rooms 11 and 12)
++    const leaves = new Set(((this.e.w5 as { web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ plat: number }> }> } | null } | null | undefined)?.web?.groups ?? []).flatMap((g) => g.pads.map((q) => q.plat)));
++    const plats = this.sim.platforms.filter((q) => !q.broken && !(r && q.y > r.bottom) && !leaves.has(q.id) && (stays.has(q.id) || (!q.soft && !timed.has(q.id))) && q.type === 'solid' && q.x < p.x + F.near && q.x + q.width > p.x - F.near && q.y > p.y - F.near && q.y < p.y + F.down);
+     const here = plats.find((q) => q.id === this.sim.standingOn);
+     if (!here) return null;
+     const hosts = (f: Platform, q: { x: number; y: number }) => Math.abs(f.y - q.y) < 3 && q.x >= f.x && q.x <= f.x + f.width;
+@@ -9018,6 +9023,33 @@ export class FirstTimerRun {
+       ? segs.filter((s) => (s.kind === 'glide' || s.kind === 'presumed') && Math.abs(s.x1 - s.x0) >= LEAP.least && Math.abs(s.x1 - s.x0) <= LEAP.most).map(({ x0, y0, x1, y1 }) => ({ x0, y0, x1, y1 }))
+       : [];
+   }
++  /**
++   * THE LEAPS ON A WAY THAT IS LAID, not traced (a level of rooms gives its own: 5-9). The tracer names them; a laid way is only points, so he knew
++   * of none, and took 5-9's last leap as any second jump: short, down to the foot of the room, the whole tune again, 158 s and not one miss to
++   * show for it. A leap is where the way leaves one floor and next comes to another across a gap only the leaf crosses, with nothing laid in it to
++   * carry him (a web's leaf, a moonflower's step, a cookie). ENG-BOTS2
++   */
++  private laidLeaps(way: ReadonlyArray<{ x: number; y: number }>): Array<{ kind: string; x0: number; y0: number; x1: number; y1: number }> {
++    if (!this.leapsHere()) return [];
++    const w5 = this.e.w5 as { moon?: W5Moon | null; web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ x: number; y: number; plat: number }> }> } | null } | null | undefined;
++    const steps = (w5?.moon?.moons ?? []).flatMap((m) => m.steps), pads = (w5?.web?.groups ?? []).flatMap((g) => g.pads);
++    const come = new Set([...steps.flatMap((q) => [q.petal, q.bark]), ...pads.map((q) => q.plat)]), there = [...steps, ...pads];
++    const floors = this.sim.platforms.filter((q) => q.type === 'solid' && !come.has(q.id));
++    const out: Array<{ kind: string; x0: number; y0: number; x1: number; y1: number }> = [];
++    let from: Platform | null = null, over = false;
++    for (const q of way) {
++      const f = floors.find((o) => Math.abs(o.y - q.y) < 3 && q.x >= o.x && q.x <= o.x + o.width);
++      if (!f) { over ||= there.some((o) => Math.hypot(o.x - q.x, o.y - q.y) < 40); continue; }
++      if (from && f !== from && !over) {
++        const d = f.x > from.x ? 1 : -1, x0 = d > 0 ? from.x + from.width : from.x, x1 = d > 0 ? f.x : f.x + f.width;
++        // (a cookie, a crumbling step or a cap in the gap is there to carry him: that is the easy way, and he takes it)
++        const carried = this.sim.platforms.some((o) => o.type !== 'solid' && o.x < Math.max(x0, x1) && o.x + o.width > Math.min(x0, x1) && o.y > Math.min(from!.y, f.y) - 60 && o.y < Math.max(from!.y, f.y) + 100);
++        if (!carried && (x1 - x0) * d >= LEAP.least && leapable((x1 - x0) * d, from.y - f.y)) out.push({ kind: 'glide', x0, y0: from.y, x1, y1: f.y });
++      }
++      from = f; over = false;
++    }
++    return out;
++  }
+   private leapPad(): Pad | null {
+     if (!this.leaps.length) return null;
+     const p = this.sim.p, L = this.leap;
+@@ -10068,6 +10100,8 @@ export class FirstTimerRun {
+       else break;
+     }
+     if (k < 0 || this.prog.runsFrom(pts[k]) !== this.way) return false;
++    // (the road runs UNDER the wood. A bank whose own earth the traced line runs through is no bough: DIRECT-58, 5-8 Easy at x 15,014)
++    if (on.y + on.height > pts[k].y) return false;
+     const r = this.ledgeEnds(p, 1), l = this.ledgeEnds(p, -1);
+     if (!r || !l) return false;
+     for (let i = Math.max(0, cur - OVER_ROAD.look); i < Math.min(pts.length, k + OVER_ROAD.look); i++) if (Math.abs(pts[i].y - p.y) <= 8 && pts[i].x >= l.run && pts[i].x <= r.run) return false;
+diff --git a/tools/inspect/timingEye.ts b/tools/inspect/timingEye.ts
+index 81c98d771..85780a5a5 100644
+--- a/tools/inspect/timingEye.ts
++++ b/tools/inspect/timingEye.ts
+@@ -35,7 +35,7 @@ export class TimingEye {
+   private looks = new Map<string, Look>();
+   private kinds = new Set<string>();
+   /** `land`: he means to come down at `y`; `at`: where he did (x). Down there and moved on from it, that set-off is over */
+-  private last: { piece: string; t: number; y: number; harms: number; land: boolean; at?: number } | null = null;
++  private last: { piece: string[]; t: number; y: number; harms: number; land: boolean; at?: number } | null = null;
+   private was: { x: number; y: number } | null = null;
+   constructor(tier: string, readonly seed: number) {
+     this.tier = tier.toLowerCase();
+@@ -66,20 +66,20 @@ export class TimingEye {
+     return l.watched;
+   }
+   /** he sets off for it now, to come down at height `to` (none: a run past it, or a ride): the next time he judges it, he judges it afresh */
+-  went(piece: string, to?: number): void {
+-    const l = this.at(piece);
+-    l.n++;
+-    l.err = null;
+-    this.last = { piece, t: this.now, y: to ?? this.here.y, harms: this.here.harms, land: to !== undefined };
++  went(piece: string | string[], to?: number): void {
++    // (more than one: two flowers on one crossing. Only the first was judged afresh and learned from; his mistake at the second stood for good)
++    const all = [piece].flat();
++    for (const q of all) { const l = this.at(q); l.n++; l.err = null; }
++    this.last = { piece: all, t: this.now, y: to ?? this.here.y, harms: this.here.harms, land: to !== undefined };
+   }
+   /** he has set off for it within `secs`: on his way, not choosing again */
+   going(piece: string, secs: number): boolean {
+-    return this.last?.piece === piece && this.now - this.last.t < secs;
++    return !!this.last?.piece.includes(piece) && this.now - this.last.t < secs;
+   }
+   /** he was caught by it (a pour): its miss, once */
+   miss(): void {
+     if (!this.last) return;
+-    this.at(this.last.piece).misses++;
++    for (const q of this.last.piece) this.at(q).misses++;
+     this.last = null;
+   }
+   /** the misses so far, at one piece or at all of them, and how often he has set off */

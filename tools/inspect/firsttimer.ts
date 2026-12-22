@@ -9536,6 +9536,8 @@ export class FirstTimerRun {
       else break;
     }
     if (k < 0 || this.prog.runsFrom(pts[k]) !== this.way) return false;
+    // (the road runs UNDER the wood. A bank whose own earth the traced line runs through is no bough: DIRECT-58, 5-8 Easy at x 15,014)
+    if (on.y + on.height > pts[k].y) return false;
     const r = this.ledgeEnds(p, 1), l = this.ledgeEnds(p, -1);
     if (!r || !l) return false;
     for (let i = Math.max(0, cur - OVER_ROAD.look); i < Math.min(pts.length, k + OVER_ROAD.look); i++) if (Math.abs(pts[i].y - p.y) <= 8 && pts[i].x >= l.run && pts[i].x <= r.run) return false;
