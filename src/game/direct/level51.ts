@@ -216,13 +216,13 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.stumps.road = { x: at(620), y };
     return { floors: cut(at, 860, y, [[230, 380]], 70), stumps: [{ x: m.stumps.road.x, floor: y, id: 'road' }], petals: [petal(at(305), y, 100), ...ring(m.stumps.road.x, y)] };
   });
-  road('4 a step on', 560, 45, (at, y) => ({ floors: cut(at, 560, y, [[206, 304]]), petals: [petal(at(255), y, 100), petal(at(470), y)], flags: [f(at(110), y)] }));
+  road('4 a step on', 560, 45, (at, y) => ({ floors: cut(at, 560, y, [[215, 295]]), petals: [petal(at(255), y, 100), petal(at(470), y)], flags: [f(at(110), y)] }));
   // 4b UP THE VINE: a ledge over the road, the second stump on it (off the road)
   road('4b up the vine', 1120, 40, (at, y) => {
     const top = y - 290;
     m.stumps.vine = { x: at(860), y: top };
     return {
-      floors: [...cut(at, 1120, y, [[363, 471], [931, 1033]]), bough(at(660), at(1040), top)],
+      floors: [...cut(at, 1120, y, [[372, 462], [940, 1024]]), bough(at(660), at(1040), top)],
       climbs: [{ x: at(636), top, bottom: y }],
       stumps: [{ x: m.stumps.vine.x, floor: top, id: 'vine' }],
       shyOrchids: shy([at(270), y]),
@@ -233,7 +233,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   road('4c the old tree', 860, -85, (at, y) => {
     m.hops.push(at(620));
     return {
-      floors: cut(at, 860, y, [[320, 434]]),
+      floors: cut(at, 860, y, [[329, 425]]),
       props: [prop('cup', at(620), y)], climbs: [{ x: at(836), top: y - 320, bottom: y }], flags: [f(at(120), y)],
       petals: [petal(at(377), y, 100), petal(at(620), y, 116), petal(at(836), y, 150), petal(at(836), y, 260)],
     };
@@ -250,7 +250,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   });
   road('4d and down it', 700, -45, (at, y) => {
     m.hops.push(at(250));
-    return { floors: cut(at, 700, y, [[458, 556]]), props: [prop('pot', at(250), y)], petals: [petal(at(250), y, 116), petal(at(507), y, 100)] };
+    return { floors: cut(at, 700, y, [[467, 547]]), props: [prop('pot', at(250), y)], petals: [petal(at(250), y, 116), petal(at(507), y, 100)] };
   });
 
   // 5 THE SOFT BED, beside the way: the road is a bough over the hollow, its middle a bough that gives, right over the bolster. The
@@ -261,7 +261,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.bed = { x: at(870), y: low };
     m.crumbles.push([at(860), at(975), y]);
     return {
-      floors: [...cut(at, 600, y, [[276, 378]]), bough(at(710), at(790), y), crumbly(at(860), at(975), y), bough(at(1045), at(1130), y), ground(at(600), at(1090), low), ground(at(1090), at(1200), low - 65), ground(at(1200), at(1350), low - 130), ...cut((dx) => at(1350 + dx), 600, y, [[233, 347]])],
+      floors: [...cut(at, 600, y, [[285, 369]]), bough(at(710), at(790), y), crumbly(at(860), at(975), y), bough(at(1045), at(1130), y), ground(at(600), at(1090), low), ground(at(1090), at(1200), low - 65), ground(at(1200), at(1350), low - 130), ...cut((dx) => at(1350 + dx), 600, y, [[242, 338]])],
       softBeds: [{ kind: 'bolster', x: m.bed.x, floor: low }],
       petals: [petal(at(327), y, 100), petal(at(655), y, 90), petal(at(800), low, 80), petal(at(960), low, 80), petal(at(917), y), petal(at(1640), y, 100), petal(at(1880), y)],
       flags: [f(at(100), y), f(at(1790), y)],
@@ -275,18 +275,18 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.ponds.push({ x0, x1, y: c.y, far: c.y, free });
     c = { x: x1, y: c.y };
   };
-  road('6 down to the water', 480, -90, (at, y) => { m.hops.push(at(400)); return { floors: cut(at, 480, y, [[190, 288]]), props: [prop('pot', at(400), y)], petals: [petal(at(239), y, 100), petal(at(400), y, 116)], flags: [f(at(90), y)] }; });
+  road('6 down to the water', 480, -90, (at, y) => { m.hops.push(at(400)); return { floors: cut(at, 480, y, [[199, 279]]), props: [prop('pot', at(400), y)], petals: [petal(at(239), y, 100), petal(at(400), y, 116)], flags: [f(at(90), y)] }; });
   road('6 the bank', 500, -45, (at, y) => ({ shyOrchids: shy([at(150), y]), petals: [petal(at(260), y)], flags: [f(at(380), y)] }));
   pond('6 the pond', 380, 190, true);
-  road('6b a step up', 700, 40, (at, y) => ({ floors: cut(at, 700, y, [[363, 477]]), petals: [petal(at(420), y, 100)], hearts: [f(at(90), y)], flags: [f(at(200), y)] }));
+  road('6b a step up', 700, 40, (at, y) => ({ floors: cut(at, 700, y, [[372, 468]]), petals: [petal(at(420), y, 100)], hearts: [f(at(90), y)], flags: [f(at(200), y)] }));
   // 6c THE POND THAT LIFTS (a turn): narrower, open water, and the bloom throws him up onto a bank a hop could not climb onto from there
   pond('6c the pond that lifts', 320, 170, easy);
   road('6d the high bank', 640, 95, (at, y) => {
     m.ponds[1].far = y;
     m.hops.push(at(270));
-    return { floors: cut(at, 640, y, [[431, 529]]), props: [prop('cup', at(270), y)], petals: [petal(at(110), y), petal(at(270), y, 116), petal(at(480), y, 100)] };
+    return { floors: cut(at, 640, y, [[440, 520]]), props: [prop('cup', at(270), y)], petals: [petal(at(110), y), petal(at(270), y, 116), petal(at(480), y, 100)] };
   });
-  road('6d and up', 560, 65, (at, y) => ({ floors: cut(at, 560, y, [[303, 411]]), petals: [petal(at(357), y, 100)], flags: [f(at(130), y)] }));
+  road('6d and up', 560, 65, (at, y) => ({ floors: cut(at, 560, y, [[312, 402]]), petals: [petal(at(357), y, 100)], flags: [f(at(130), y)] }));
 
   // 7 THE POLITE TROLLEY: its stretch short enough that an upright screen holds it whole from the bark he waits on (home included): a
   //   child who waits always sees it. Easy leaves more bark at each end
@@ -380,8 +380,8 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   road('9 the island', 670, 0, (at, y) => ({ trolleys: trolley(at(185), y, 'last'), shyOrchids: shy([at(630), y]), petals: [petal(at(335), y, 156)] }));
   road('9 the boughs that give', 560, -225, (at, y) => {
     m.drops.push({ x0: at(0), x1: at(560), y });
-    m.crumbles.push([at(120), at(245), y], [at(340), at(445), y]);
-    return { floors: [...under(at(0), at(560), y), crumbly(at(120), at(245), y), crumbly(at(340), at(445), y)], petals: [petal(at(185), y), petal(at(392), y)] };
+    m.crumbles.push([at(120), at(245), y], [at(338), at(456), y]);
+    return { floors: [...under(at(0), at(560), y), crumbly(at(120), at(245), y), crumbly(at(338), at(456), y)], petals: [petal(at(185), y), petal(at(397), y)] };
   });
   road('9 the pier', 480, 0, (at, y) => {
     m.pier = { x: at(170), y };
