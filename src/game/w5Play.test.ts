@@ -6,6 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
+import { softChair, w5Where } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { BUTLER, ORCHID, onScreen, SPIDER5, W5_TEACH, type GateState, type W5Extras } from './w5Kit.ts';
 
@@ -17,9 +18,10 @@ function standAt(sim: RealPlay, x: number) {
   for (let i = 0; i < 6; i++) sim.frame();
 }
 
-test("5-1: the table's soft chairs tug him toward them while he stands beside one", () => {
-  const sim = new RealPlay('5-1', 1);
-  const chair = w5Of(sim).chairs!.find((c) => !c.wrapped)!;
+test('a soft chair tugs him toward it while he stands beside it', () => {
+  const at = w5Where('a soft chair', (q) => !!softChair(q));
+  const sim = new RealPlay(at.id, at.seed);
+  const chair = softChair(at.st)!;
   standAt(sim, chair.x - 90);
   const x0 = sim.p.x;
   sim.wait(1);

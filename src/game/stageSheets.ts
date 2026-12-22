@@ -133,7 +133,7 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  plainSheets 'nets'). The old 4-5's eagle and props are gone; REL-45)
   // (4-6 the direct level, direct/level46.ts: no animal, no prop sheet; her dives, wakes and tall falls draw from their own pictures
   //  (stageManifest 'dive-art'), its falls and gusts from World 4's kit. The old 4-6's snakes, eaglets and props are gone)
-  '5-1': ['foe:spider'],
+  // (5-1 the direct level, direct/level51.ts: no animal; its pieces draw from World 5's own sheets. The old 5-1's spiders are gone)
   '5-2': ['foe:spider'],
   // (5-3 the direct level, direct/level53.ts: no animal that hurts; the feast draws from its own pictures. The old 5-3's spiders are gone)
   '5-4': ['foe:spider'],
