@@ -117,6 +117,19 @@ Meeca's carved trunk stood in daylight beige under the moon. It now takes the li
 painted. `pics-carving/5-8-*` before and after, on t-direct-58 d33b53e04; `moods-upright-first-moon-colour.jpg` has the lamps, hall and
 candles as they are and the moon before it was eased. **Not looked at:** a trunk in the dusk or evening mood (the test holds their colour).
 
+## 5-7: the great tree, its boughs, and the light by height (built on ENG-W5JOIN's J4)
+**The tree and the boughs** (a2cf466c1, `w5NightWood.ts`): the level sets nothing; both follow its light row. The tree's picture is laid over once
+as it loads, darker toward every edge (`greatTreeArt.ts`); every thin bough carries pale moss in the evening and moon moods (`MoodLook.rim`), so 5-8's
+do too; one that shakes or is gone has none. Him on the trunk 38.3 to 42.1 upright, the boughs' tops 32.1 to 36.2 (`logs/contrast-5-7-tree.txt`).
+**The light by height.** For the level builder: `lightBy: 'height'` beside `light`; each stop's `x` is then px climbed over the spawn's floor. Only
+`dusk`, `evening`, `moon`, each once; a passage takes at least 700 px of climbing with 300 steady before it. The stills use
+`light: [{ x: 0, mood: 'dusk' }, { x: 1560, mood: 'evening' }, { x: 5000, mood: 'moon' }], lightBy: 'height'`. The lamp budget then counts only
+lights within one upright view of each other. The great tree is coloured along its height to match.
+Why only those moods: climbing, no tree passes him where one forest could end, so all three stand in the same trees (`w5night` is `w5twi1` repainted:
+their outlines match), and each strip passes into its other painting with no ghost. A hop does not move the light; over 1.2 s in the air does.
+**Without `lightBy` nothing changes:** the new path is entered only by it. **Cost** on 5-7, 24 spots: worst 6.93 screens upright, 7.00 sideways,
+limit 7.5 (its first build read 7.88: the moon's shafts now come last). `pics-57/` has the sheets; the steps sheet is from before that last change.
+
 ## Contrast, him against what is behind him (colour step, delta E, median; `lightshoot.mjs` contrast)
 Floors: him 18, a spider 21, soft 22, a hop prop 23, the bark's top 17. I set them under my own readings; bark was drafted at 18 and set to 17
 before it was pinned, because 5-1's lowest spot reads 17.9.

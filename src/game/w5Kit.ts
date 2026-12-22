@@ -1275,6 +1275,8 @@ export interface W5Extras {
   firefly?: { x: number; when?: import('./w5LightRow.ts').LightMoment };
   /** (ENG-LIGHT) the light by his x, in place of `mood` (laid by data: lay.ts DirectLayout.light; w5LightRow.ts) */
   light?: import('./w5LightRow.ts').LightStop[];
+  /** the light goes by height: the spawn's floor its stops are measured from (lay.ts lightBy) */
+  lightFoot?: number;
   /** (ENG-LIGHT) the lamps, lanterns and candles, lit by the light row's mood (laid by data: lay.ts Beat.lights) */
   lights?: import('./w5LightRow.ts').LightSource[];
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the

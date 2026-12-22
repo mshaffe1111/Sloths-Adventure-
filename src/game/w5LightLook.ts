@@ -11,7 +11,7 @@
  * and kept (PERFORMANCE-RULES 2.3); a dark mood is dark in its backdrop's own strips (`grade`, baked in, free).
  */
 import type { LightBackdrop } from './scenery.ts';
-import { LIGHT_KIND, LIGHT_STEM, moodAt, passPart, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
+import { LIGHT_KIND, lightStem, moodAt, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
 import type { W5Mood } from './w5Backdrop.ts';
 import { fillView } from './w5Look.ts';
 
@@ -58,7 +58,7 @@ export const MOOD_LOOK: Record<LightMood, MoodLook> = {
   candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', bark: 'rgba(64, 36, 86, 0.5)', wood: 'rgba(90, 56, 46, 0.5)', mist: [128, 94, 136], deep: [24, 15, 24], lights: 1 },
 };
 
-export type Mix = { a: LightMood; b: LightMood; k: number };
+export type Mix = { a: LightMood; b: LightMood; k: number; /** by height (w5LightRow.ts RISE) */ rise?: boolean };
 const mixed = (m: Mix, of: 'lights' | 'shafts' | 'snow'): number => {
   const A = MOOD_LOOK[m.a][of] ?? 0, B = MOOD_LOOK[m.b][of] ?? 0;
   return A + (B - A) * m.k;
@@ -145,7 +145,7 @@ const SHAFTS = [{ at: 0.24, w: 0.24, a: 1 }, { at: 0.56, w: 0.12, a: 0.75 }, { a
 export function drawLightBehind(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number): void {
   const { a, b, k } = mix;
   // (the sun goes in the passage's first part, and comes back in its last)
-  const sun = MOOD_LOOK[a].sun * (1 - passPart('sun', k)) + MOOD_LOOK[b].sun * (1 - passPart('sun', 1 - k)), moon = mixed(mix, 'shafts');
+  const sun = MOOD_LOOK[a].sun * (1 - passPart('sun', k)) + MOOD_LOOK[b].sun * (1 - passPart('sun', 1 - k)), moon = mixed(mix.rise ? { a, b, k: risePart('shaft', k) } : mix, 'shafts');
   if (sun <= 0.01 && moon <= 0.01) return;
   const ground = vh * GROUND_LINE, quality = ctx.imageSmoothingQuality;
   ctx.save();
@@ -204,7 +204,8 @@ export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: numb
 export const barkAt = (row: readonly LightStop[] | undefined, x: number): string | null => (row?.length ? MOOD_LOOK[moodAt(row, x)].bark ?? null : null);
 
 /** the backdrops to hold for the light shown: `pair` is the stop whose set and the next one's are held, `s` where the light is */
-export function lightBackdrop(row: readonly LightStop[], pair: number, s: number): LightBackdrop {
+export function lightBackdrop(row: readonly LightStop[], pair: number, s: number, by?: LightBy): LightBackdrop {
   const next = Math.min(pair + 1, row.length - 1), a = row[pair].mood, b = row[next].mood;
-  return { a: LIGHT_STEM[a], b: LIGHT_STEM[b], k: Math.min(1, Math.max(0, s - pair)), gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
+  if (by) return { a: lightStem(a, by), b: lightStem(b, by), k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: null, xB: null, rise: true };
+  return { a: lightStem(a), b: lightStem(b), k: Math.min(1, Math.max(0, s - pair)), gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
 }
