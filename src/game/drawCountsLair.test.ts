@@ -11,6 +11,7 @@ import { drawEntrance, entranceBeat } from './bossEntrance.ts';
 import { drawCrown, drawFrond, fillAlong, fillAt, tone } from './artKit.ts';
 import { breath, fillTurn, fillTurnBox, glowLine, unitLine, vignette } from './lairKit.ts';
 import { renderWorldObjects } from './terrain.ts';
+import { drawBossFighter, drawHazards } from './bossArt.ts';
 
 type M = [number, number, number, number, number, number];
 const mul = (m: M, n: M): M => [
@@ -157,6 +158,36 @@ for (const id of LAIRS) {
     assert.equal((n.gradients || 0) - warm, 0, `${id}: ${(n.gradients || 0) - warm} gradients in the 3 s after the turn`);
   }));
 }
+
+test('a boss winding up, his open weak point and his columns of fire, crystal and light: no gradient made on a warm frame', () => withPage(() => {
+  const sim = new BossPlay('9-10');
+  const { ctx, n, paints } = recorder();
+  const floor = sim.arena.floor;
+  const made = (state: string, move: string | null, t: number) => {
+    const b = { ...sim.boss, ai: { ...sim.boss.ai!, state, move, t, hold: 9, d: {} } } as never;
+    const g = n.gradients || 0;
+    drawBossFighter(ctx, b, sim.def, 30 + t, 9, floor);
+    return (n.gradients || 0) - g;
+  };
+  const move = sim.def.openAfter?.[0] ?? Object.keys(sim.def.moves)[0];
+  const tell = sim.def.moves[move].tell;
+  // (before his sheet loads he is drawn in code, with gradients of its own: what the wind-up and the glow add to that is what counts)
+  const idle = made('idle', null, 0.5);
+  made('tell', move, 0.01);
+  made('stun', move, 0.2);
+  for (let f = 1; f < 20; f++) {
+    assert.equal(made('tell', move, (tell * f) / 20), idle, `the aura, ${f} of 20 through the wind-up`);
+    assert.equal(made('stun', move, 0.2 + f / 30), idle, `the open weak point, frame ${f}`);
+  }
+  assert.ok([...gradsOf(paints)].some((g) => g.stops[1]?.[1] === 'rgba(253,224,71,0.7)'), 'the weak point\'s glow was painted');
+  for (const look of ['lava', 'crystal', '']) {
+    const col = (x: number) => ({ id: 1, kind: 'column', x, y: floor - 60, floorY: floor, w: 60, h: 120, vx: 0, vy: 0, warn: 0, warnMax: 1, life: 0.5, maxLife: 1, dmg: 1, dir: 1, color: '#f97316', color2: '#7c2d12', look, seed: 1 }) as never;
+    drawHazards(ctx, [col(200)], 40);
+    const g = n.gradients || 0;
+    for (let f = 0; f < 20; f++) drawHazards(ctx, [col(100 + f * 9), col(500), col(900)], 40 + f / 30);
+    assert.equal((n.gradients || 0) - g, 0, `columns (${look || 'plain'})`);
+  }
+}));
 
 /** the gradients a frame was painted with */
 const gradsOf = (paints: Paint[]) => new Set(paints.map((p) => p.style).filter((q): q is Grad => typeof q === 'object' && q !== null && Array.isArray((q as Grad).stops)));
