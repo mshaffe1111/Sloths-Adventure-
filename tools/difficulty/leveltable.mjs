@@ -1,0 +1,59 @@
+// THE NINE LEVELS SIDE BY SIDE (the lead, 12-22): what each World 5 lane's newest head costs, beside HARDER.txt's targets.
+//   node tools/difficulty/leveltable.mjs --dir <a scratch folder> [--levels 5-1,5-4] [--seeds 1-12] [--patch a.patch,b.patch] [--at 5-4=<commit>] [--out table.md]
+// Each level is checked out (src and tools) from origin/t-direct-NN into a work tree of its own under --dir (kept, so the next table is quick), this
+// tree's levelcost.ts is put in it, and any --patch (a fix to the bots not joined yet) laid on if it still applies. A lane whose level is not
+// in registry.ts yet is named and not measured: there the old rolled stage would run. Read-only for every branch: nothing is pushed.
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const dir = arg('--dir'), seeds = arg('--seeds', '1-12'), levels = arg('--levels', '5-1,5-2,5-3,5-4,5-5,5-6,5-7,5-8,5-9').split(',');
+if (!dir) throw new Error('--dir <a scratch folder>');
+const patches = arg('--patch', '').split(',').filter(Boolean).map((p) => path.resolve(p));
+const at = Object.fromEntries(arg('--at', '').split(',').filter(Boolean).map((p) => p.split('=')));
+const root = process.cwd(), git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const rows = [], notes = [];
+fs.mkdirSync(dir, { recursive: true });
+for (const lv of levels) {
+  const n = lv.replace('-', ''), wt = path.resolve(dir, `lane${n}`);
+  git(root, 'fetch', '-q', 'origin', `t-direct-${n}`);
+  const head = at[lv] ?? git(root, 'rev-parse', 'FETCH_HEAD');
+  // (the game and the tools only: a whole tree is 5 GB of old stills)
+  if (!fs.existsSync(wt)) { git(root, 'worktree', 'add', '-q', '--no-checkout', '--detach', wt, head); git(wt, 'sparse-checkout', 'set', 'src', 'tools'); }
+  git(wt, 'checkout', '-q', '-f', '--detach', head);
+  if (!fs.existsSync(path.join(wt, 'node_modules'))) fs.symlinkSync(path.join(root, 'node_modules'), path.join(wt, 'node_modules'));
+  const reg = fs.readFileSync(path.join(wt, 'src/game/direct/registry.ts'), 'utf8');
+  if (!reg.includes(`level${n}.ts`)) { rows.push({ stage: lv, head, none: true }); continue; }
+  fs.copyFileSync(path.join(root, 'tools/difficulty/levelcost.ts'), path.join(wt, 'tools/difficulty/levelcost.ts'));
+  for (const p of patches) {
+    const ok = spawnSync('git', ['apply', p], { cwd: wt, encoding: 'utf8' });
+    if (ok.status) notes.push(`${lv}: ${path.basename(p)} NOT laid on (${spawnSync('git', ['apply', '-R', '--check', p], { cwd: wt }).status ? 'it does not apply' : 'it is in already'})`);
+  }
+  const f = path.join(wt, 'row.tmp.jsonl'), t0 = Date.now();
+  fs.rmSync(f, { force: true });
+  const run = spawnSync(process.execPath, ['--import', 'tsx', 'tools/difficulty/levelcost.ts', lv, '--seeds', seeds, '--row', f], { cwd: wt, encoding: 'utf8', maxBuffer: 1 << 26 });
+  fs.writeFileSync(path.resolve(dir, `${lv}.txt`), `${head}\n${run.stdout}${run.stderr}\nEXIT ${run.status}\n`);
+  if (run.status) { rows.push({ stage: lv, head, broke: run.stderr.trim().split('\n').slice(-1)[0] }); continue; }
+  for (const l of fs.readFileSync(f, 'utf8').trim().split('\n')) rows.push({ ...JSON.parse(l), head });
+  fs.rmSync(f, { force: true });
+  console.error(`${lv} ${head.slice(0, 9)} ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+}
+const tt = (t) => (t[0] === t[1] ? `${t[0]}` : `${t[0]}-${t[1]}`);
+const cell = (q) => { if (!q) return '-'; const T = q.target; return `${q.m}${T ? ` [${tt(T)}]${q.m < T[0] - 0.5 ? ' LOW' : q.m > T[1] + 0.5 ? ' HIGH' : ''}` : ''}${q.clean < q.of ? ` (${q.of - q.clean} stuck)` : ''}`; };
+const out = [];
+for (const s of ['normal', 'easy']) {
+  out.push(`${s.toUpperCase()}, seeds ${seeds}: tries lost a play are medians, the target in [ ]; "stuck" = plays where the bot had to be put past a spot`, '',
+    `| level | head | straight | longest | kid | adult | child | middle |${s === 'normal' ? ' expert |' : ''} crux at | from its flag | share |`, `|---|---|---|---|---|---|---|---|${s === 'normal' ? '---|' : ''}---|---|---|`);
+  for (const lv of levels) {
+    const r = rows.find((q) => q.stage === lv && (q.none || q.broke || q.setting === s));
+    if (!r) continue;
+    const h = r.head.slice(0, 9);
+    if (r.none || r.broke) { out.push(`| ${lv} | ${h} | ${r.none ? 'not registered yet: nothing to measure' : `BROKE: ${r.broke}`} |${' |'.repeat(s === 'normal' ? 9 : 8)}`); continue; }
+    const c = r.crux;
+    out.push(`| ${lv} | ${h} | ${r.straight}% (${r.runs}) | ${r.longest ? `${r.longest.s} s, x ${r.longest.x0}-${r.longest.x1}` : 'none'} | ${['kid', 'adult', 'child', 'middle', ...(s === 'normal' ? ['expert'] : [])].map((b) => cell(r.tries[b])).join(' | ')} | ${c ? `${c.at}%${s === 'normal' && c.at < 66 ? ' EARLY' : ''}, ${c.room ? `room ${c.room}` : `x ${c.x0}`}` : 'none'} | ${c ? `${c.since} s` : '-'} | ${c ? `${c.share}%${c.share > 50 && c.n > 3 ? ' OVER HALF' : ''}` : '-'} |`);
+  }
+  out.push('');
+}
+if (notes.length) out.push(...notes);
+console.log(out.join('\n'));
+if (arg('--out')) fs.writeFileSync(arg('--out'), out.join('\n') + '\n');

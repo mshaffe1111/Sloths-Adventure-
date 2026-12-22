@@ -3,6 +3,7 @@
  *
  *   npx tsx tools/difficulty/levelcost.ts 5-4                 Normal and Easy, every bot, seeds 1-12 (about a minute on 4 cores)
  *     [--seeds 1-12] [--bots kid,adult] [--setting normal|easy] [--par 4] [--asks] (--asks: every ask on the way, in order) [--json file]
+ *     [--row file] (one JSON line a setting: what leveltable.mjs lays side by side)
  *
  * It plays the level with castBots' own bots in the real engine, frame by frame, and prints for each setting:
  *   1. STRAIGHT RUNS: every stretch over 700 px (2.5 s at a run) with nothing in it that can fail, from the grown-up's cleanest run, and in how
@@ -11,7 +12,7 @@
  *      a fern bridge, an animal within 260 px, a thing thrown or falling, wind and the like, a chase, World 5's own pieces that act.
  *      Not one: soft beds and cream (only stopping costs), props, stumps, bounce blooms and cushions over a near floor.
  *      A NEW PIECE THIS DOES NOT KNOW reads as nothing: add its row to w5Pieces (or askNow) and say so.
- *   2. TRIES LOST: hearts + falls + put-backs (a room's, too: 5-9) a run, the median over the seeds, beside the level's target; and where they are lost.
+ *   2. TRIES LOST: hearts + falls + put-backs (a room's, too: 5-9) + storeys lost and climbed again (STOREY: 5-7, 4-9) a run, the median over the seeds, beside the level's target; and where they are lost.
  *   3. THE CRUX: the 600 px (or the room) where the most tries are lost, how far through the level it is, and the seconds from the flag (or the put-back) to it.
  * Read-only: nothing in src/ imports it. No level is named here but in TARGET, the lead's table.
  */
@@ -30,6 +31,11 @@ const STRAIGHT = 700;
 /** a fall under a flight is a miss that costs when the floor there lies this much lower than both where he left and where he lands (px): less is
  *  a step he hops back up */
 const DROP = 160;
+/** A STOREY LOST (the lead's word, 12-22: "height lost is the price"): he lands this much lower than he left (px), and has to come back up to
+ *  that height: a try lost when it took him this long (s; less is a stroll back up). He comes back by the same place (px across); on a level
+ *  whose way is UP (it rises more than half its width) by any way. A drop that IS the way on does not come back up there, or has a new flag
+ *  at its foot; one he chose and comes back from (a step off the wrong end) is a try lost like any other */
+const STOREY = { down: 230, back: 40, across: 400, cost: 5 } as const;
 /** an animal this near, or a timed piece, is within his reach (px across, px up or down) */
 const NEAR = { foe: 260, foeY: 150, piece: 120, pieceY: 220, hazard: 240, rock: 150 } as const;
 /** tries lost close together are one spot (px), and two at the same moment are one try (s): the hit that takes the last heart is not two */
@@ -102,7 +108,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
   let s = { x: 0, y: 0, t: 0, x0: 0, x1: 0, y0: 0, y1: 0, from: 'the start' };
   // (`run`: the stretch as it stood when he left the ground: a jump that can miss ends it there, not where he lands)
   let air: { x: number; y: number; t: number; deep: number; run: typeof s } | null = null;
-  let safeAt = 0, reached = 0, time = 0, px = 0, py = 0;
+  let how = '', safeAt = 0, reached = 0, time = 0, px = 0, py = 0;
   const open = (x: number, y: number, t: number, from: string) => { s = { x, y, t, x0: x, x1: x, y0: y, y1: y, from }; };
   const close = (x: number, y: number, t: number, to: string) => {
     const len = s.x1 - s.x0 + (s.y1 - s.y0);
@@ -113,6 +119,8 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     if (asks[asks.length - 1]?.what !== what || t - asks[asks.length - 1].t > 3) asks.push({ what, x: Math.round(x), t: +t.toFixed(1) });
     open(x, y, t, what);
   };
+  let downs: Array<{ x: number; y: number; t: number; how: string }> = [], up = false, seenR = 0, wasOn: P | undefined, wasHeld = false;
+  const had = new Set<Any>();
   let nh = 0, ns = 0, nr = 0, nm = 0, room: string | undefined, roomWas: string | undefined;
   const add = (t: number, x: number, y: number, why: string) => {
     const w = lost.find((q) => Math.abs(q.t - t) < SAME);
@@ -126,7 +134,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     if (!pieces) for (const g of e.proto?.w5?.web?.groups ?? []) for (const q of g.pads) timed.add(q.plat);
     // (5-8's and 5-9's light and shade steps: a petal, and the bark that is only there in the one or the other)
     if (!pieces) for (const m of e.proto?.w5?.moons ?? []) for (const q of m.steps ?? []) { if (q.petal !== undefined) timed.add(q.petal); if (q.only && q.bark !== undefined) timed.add(q.bark); }
-    if (!pieces) { pieces = w5Pieces(e.proto?.w5 ?? {}); open(p.x, p.y, t, 'the start'); }
+    if (!pieces) { pieces = w5Pieces(e.proto?.w5 ?? {}); open(p.x, p.y, t, 'the start'); up = p.y - e.currentStage.exitTotemY > (Math.max(...plats.map((q) => q.x + q.width)) - Math.min(...plats.map((q) => q.x))) / 2; }
     // (a try lost: a heart, a fall, a put-back; two at one moment are one)
     // (a miss in a room, 5-9: no heart and no fall, the room puts him back at its own door: w5Rooms.ts `misses`, `missed`)
     const rooms = e.w5?.rooms;
@@ -139,7 +147,13 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     if (nr < bot.rescueXs.length) room = roomWas;
     for (; nr < bot.rescueXs.length; nr++) add(t, bot.rescueXs[nr], py, 'PUT PAST: the bot could not do it');
     roomWas = rooms && rooms.at >= 0 ? String(rooms.row.rooms[rooms.at].id) : undefined;
-    const flags = (e.currentStage.checkpoints ?? []).filter((c: Any) => c.reached).length;
+    if (nr !== seenR) { seenR = nr; downs = []; }
+    const got = (e.currentStage.checkpoints ?? []).filter((c: Any) => c.reached), flags = got.length;
+    if (sent) downs = [];
+    // (past a new flag he is on his way, and a miss before it is over; where the way is up, only a flag lower than he left says so: the way
+    //  on goes down there)
+    if (flags > reached) downs = downs.filter((d) => up && !got.some((c: Any) => !had.has(c) && c.y > d.y + STOREY.down));
+    for (const c of got) had.add(c);
     // (a flag, or a put-back: he starts again from here)
     if (sent || flags !== reached || Math.abs(p.x - px) + Math.abs(p.y - py) > 200) safeAt = t;
     reached = flags;
@@ -149,6 +163,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     const held = p.climbing || p.hanging || p.isVineSwinging;
     // a flight: from leaving the ground (or his hold) to standing or holding again
     if (!p.grounded && !held) {
+      if (!air) how = wasHeld ? 'let go' : wasOn && (wasOn.broken || !plats.includes(wasOn)) ? 'the floor went' : p.vy < -60 ? 'jumped' : 'stepped off';
       air ??= { x: p.x, y: p.y, t, deep: -Infinity, run: { ...s } };
       let floor = Infinity;
       for (const q of plats) if (!q.broken && q.pit !== 'hurt' && p.x >= q.x - 8 && p.x <= q.x + q.width + 8 && q.y >= p.y - 6 && q.y < floor) floor = q.y;
@@ -160,7 +175,17 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
         ask('jump over a drop', air.x, air.y, air.t);
         open(p.x, p.y, t, 'jump over a drop');
       }
+      if (p.y - air.y > STOREY.down && (up || how !== 'stepped off')) downs.push({ x: air.x, y: air.y, t: air.t, how });
       air = null;
+    }
+    // (back up where he missed: what it cost him)
+    if (p.grounded || held) {
+      wasOn = on; wasHeld = held;
+      downs = downs.filter((d) => {
+        if (p.y > d.y + STOREY.back || (!up && Math.abs(p.x - d.x) > STOREY.across)) return true;
+        if (t - d.t >= STOREY.cost) add(d.t, d.x, d.y, `a storey lost, climbed again (${d.how})`);
+        return false;
+      });
     }
     const a = askNow(e, pieces, moved, on, timed);
     if (a) ask(a, p.x, p.y, t);
@@ -203,7 +228,7 @@ function spots(rs: Run[]): Array<{ x0: number; x1: number; n: number; why: strin
   const out: ReturnType<typeof spots> = [];
   while (left.length) {
     let best: Lost[] = [];
-    for (const a of left) { const g = left.filter((b) => (a.room !== undefined || b.room !== undefined ? a.room === b.room : b.x >= a.x && b.x <= a.x + SPOT && Math.abs(b.y - a.y) < 500)); if (g.length > best.length) best = g; }
+    for (const a of left) { const g = left.filter((b) => (a.room !== undefined || b.room !== undefined ? a.room === b.room : b.x >= a.x && b.x <= a.x + SPOT && Math.abs(b.y - a.y) < STOREY.down)); if (g.length > best.length) best = g; }
     const why = new Map<string, number>();
     for (const g of best) why.set(g.why, (why.get(g.why) ?? 0) + 1);
     out.push({ x0: Math.min(...best.map((g) => g.x)), x1: Math.max(...best.map((g) => g.x)), n: best.length, since: +median(best.map((g) => g.since)).toFixed(1), y: median(best.map((g) => g.y)), room: best[0].room, why: [...why].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([w, n]) => `${w} ${n}`).join(', ') });
@@ -211,6 +236,9 @@ function spots(rs: Run[]): Array<{ x0: number; x1: number; n: number; why: strin
   }
   return out;
 }
+/** how many of the tries lost were a storey to climb again */
+const storeys = (R: Run[]): string => { const n = R.reduce((a, r) => a + r.lost.filter((q) => q.why.startsWith('a storey')).length, 0); return n ? `, of ${R.reduce((a, r) => a + r.lost.length, 0)} in all ${n} a storey climbed again` : ''; };
+const rows: Any[] = [];
 console.log(`WHAT ${stage} COSTS: ${runs.length} plays, seeds ${arg('--seeds', '1-12')}, castBots' bots in the real engine`);
 if (!DIRECT_LEVELS[stage]) console.log(`!! ${stage} IS NOT IN src/game/direct/registry.ts HERE: this is the OLD rolled stage, not your hand-made one`);
 for (const setting of ['normal', 'easy']) {
@@ -225,8 +253,11 @@ for (const setting of ['normal', 'easy']) {
   console.log(`1. STRAIGHT RUNS over ${STRAIGHT} px (${by}'s cleanest play, seed ${clean.seed}, ${clean.time} s): ${clean.straight.length}, ${total.toFixed(0)} s in all, ${Math.round((100 * total) / clean.time)}% of the level${setting === 'normal' ? (clean.straight.length <= 2 ? '' : '  <- the rule: none but two named rests') : ''}`);
   for (const q of clean.straight) console.log(`   x ${q.x0} -> ${q.x1}${Math.abs(q.y1 - q.y0) > 200 ? ` (y ${q.y0} -> ${q.y1})` : ''}: ${q.px} px, ${q.s} s; from ${q.from} to ${q.to}; in ${inRuns(q)} of ${A.length} plays`);
   if (process.argv.includes('--asks')) console.log(`   the asks: ${clean.asks.map((q) => `${q.what} x${q.x}`).join(' | ')}`);
+  const long = [...clean.straight].sort((a, b) => b.s - a.s)[0];
+  const row: Any = { stage, setting, direct: !!DIRECT_LEVELS[stage], straight: Math.round((100 * total) / clean.time), runs: clean.straight.length, longest: long ? { s: long.s, px: long.px, x0: long.x0, x1: long.x1 } : null, tries: {}, crux: null };
+  rows.push(row);
   // 2. the tries lost
-  console.log('2. TRIES LOST a play (hearts + falls + put-backs), the median');
+  console.log('2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median');
   const T = setting === 'normal' ? TARGET[stage] : undefined;
   for (const b of bots) {
     const R = S.filter((r) => r.bot === b);
@@ -234,15 +265,18 @@ for (const setting of ['normal', 'easy']) {
     const n = R.map((r) => r.lost.length), m = median(n), t = T?.[b as 'kid' | 'adult'] ?? (setting === 'easy' && b === 'kid' && TARGET[stage] ? [0, 1] as [number, number] : undefined);
     // (a median of 12 plays can fall on a half: half a try either side of the table is in it)
     const verdict = !t ? '' : `  target ${t[0] === t[1] ? t[0] : `${t[0]} to ${t[1]}`}: ${m < t[0] - 0.5 ? 'TOO EASY' : m > t[1] + 0.5 ? 'TOO HARD' : 'OK'}`;
+    row.tries[b] = { m, target: t ?? null, clean: R.filter((q) => q.pass).length, of: R.length };
     const top = spots(R).slice(0, 3), all = n.reduce((a, c) => a + c, 0);
     const worst = Math.max(0, ...R.map((r) => Math.max(0, ...spots([r]).map((q) => q.n))));
-    console.log(`   ${b.padEnd(6)} ${String(m).padStart(4)} (${Math.min(...n)}-${Math.max(...n)})${verdict}; got there with no put-past ${R.filter((r) => r.pass).length}/${R.length}${all ? `; where: ${top.map((q) => `${q.room !== undefined ? `room ${q.room}, ` : ''}x ${q.x0}-${q.x1} ${Math.round((100 * q.n) / all)}% (${q.why})`).join('; ')}` : ''}${worst > 5 ? `  <- ${worst} tries at one spot in one play (5 at most)` : ''}${all >= R.length && top[0].n > all / 2 ? '  <- one spot takes more than half' : ''}`);
+    console.log(`   ${b.padEnd(6)} ${String(m).padStart(4)} (${Math.min(...n)}-${Math.max(...n)})${verdict}${storeys(R)}; got there with no put-past ${R.filter((r) => r.pass).length}/${R.length}${all ? `; where: ${top.map((q) => `${q.room !== undefined ? `room ${q.room}, ` : ''}x ${q.x0}-${q.x1} ${Math.round((100 * q.n) / all)}% (${q.why})`).join('; ')}` : ''}${worst > 5 ? `  <- ${worst} tries at one spot in one play (5 at most)` : ''}${all >= R.length && top[0].n > all / 2 ? '  <- one spot takes more than half' : ''}`);
   }
   // 3. the crux
   const K = S.filter((r) => r.bot === 'kid' || r.bot === 'adult'), Q = (K.some((r) => r.lost.length) ? K : S), sp = spots(Q)[0];
   if (!sp) { console.log('3. THE CRUX: none. Nobody loses a try anywhere.'); continue; }
   // (how far through: where the cleanest play first comes nearest that spot, so a bot that is stuck a while does not move it)
-  const mid = (sp.x0 + sp.x1) / 2, off = (w: [number, number, number]) => Math.abs(w[0] - mid) + Math.min(400, Math.abs(w[1] - sp.y)) / 2;
+  const mid = (sp.x0 + sp.x1) / 2, off = (w: [number, number, number]) => Math.abs(w[0] - mid) + Math.min(600, Math.abs(w[1] - sp.y));
   const near = Math.min(...clean.way.map(off)), at = clean.way.find((w) => off(w) <= near + 60)![2] / clean.time;
+  row.crux = { at: Math.round(100 * at), since: sp.since, x0: sp.x0, x1: sp.x1, room: sp.room, share: Math.round((100 * sp.n) / Q.reduce((a, q) => a + q.lost.length, 0)), n: sp.n, plays: Q.length, why: sp.why };
   console.log(`3. THE CRUX (${Q === K ? 'kid and adult' : 'every bot'}): ${sp.room !== undefined ? `room ${sp.room}, ` : ''}x ${sp.x0}-${sp.x1}, ${sp.n} tries in ${Q.length} plays (${sp.why}); ${Math.round(100 * at)}% through the level${setting === 'normal' && at < 0.66 ? '  <- not in the last third' : ''}; ${sp.since} s after the flag or the put-back`);
 }
+if (arg('--row')) fs.writeFileSync(arg('--row')!, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
