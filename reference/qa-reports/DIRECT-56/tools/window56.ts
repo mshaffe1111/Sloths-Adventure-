@@ -3,7 +3,7 @@ import '../../../../src/game/headlessDom.ts';
 import { RealPlay } from '../../../../src/game/realPlay.ts';
 import { setDifficulty } from '../../../../src/game/difficulty.ts';
 import { MARKS_56 } from '../../../../src/game/direct/level56.ts';
-for (const s of ['normal', 'easy'] as const) for (const [a, b] of [['pair', 'pair2'], ['peek', 'peek2'], ['long', 'long2']].filter((d) => !process.argv[2] || d[0] === process.argv[2])) {
+for (const s of ['normal', 'easy'] as const) for (const [a, b] of [['pair', 'pair2'], ['peek', 'peek2'], ['long', 'long2'], ['end', 'end2']].filter((d) => !process.argv[2] || d[0] === process.argv[2])) {
   if (process.argv[3] && s !== process.argv[3]) continue;
   setDifficulty(s);
   const A = MARKS_56[s].cloths.find((c) => c.id === a)!, B = MARKS_56[s].cloths.find((c) => c.id === b)!;
