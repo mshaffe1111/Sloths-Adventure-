@@ -56,6 +56,10 @@ export const PADS = {
   ladder: [0, 1, 2, 4, 5, 7, 8, 9, 11, 12],
   /** a note played shows on the web: a ripple runs out along it for this long (s): the tune is read whole with the sound off */
   ringOut: 0.7,
+  /** he still stands on a leaf with his middle this far past its edge (px: half his body, and a little; padsRow.test.ts) */
+  edge: 26,
+  /** a leaf gives under him as he lands, and comes back (px, s): drawn only, his body and the floor never move */
+  dip: 9, dipFor: 0.34,
   /** the web hums the tune back when he has crossed: from one note to the next (s) */
   hum: 0.21,
 } as const;
@@ -113,8 +117,8 @@ export function padAt(T: PadTimes, k: number, t: number): { phase: PadPhase; u: 
 export const padFloor = (ph: PadPhase): boolean => ph === 'open' || ph === 'fold';
 
 /** a group's state: awake and how far into its round, the rounds left (a rung group), the pads he has trodden this crossing, and the hum back */
-export interface PadState { on: boolean; t: number; left: number; trod: number; sang: number; heard: boolean; /** seconds since each pad's note last played (its ripple on the web) */ rang: number[] }
-export const newPads = (g?: PadGroup): PadState => ({ on: false, t: 0, left: 0, trod: -1, sang: -1, heard: false, rang: (g?.pads ?? []).map(() => 9) });
+export interface PadState { on: boolean; t: number; left: number; trod: number; sang: number; heard: boolean; /** seconds since each pad's note last played (its ripple on the web) */ rang: number[]; /** seconds since he landed on a leaf */ landed: number }
+export const newPads = (g?: PadGroup): PadState => ({ on: false, t: 0, left: 0, trod: -1, sang: -1, heard: false, rang: (g?.pads ?? []).map(() => 9), landed: 9 });
 
 /** one frame of a group's clock. `near`/`far`: he is near enough to wake it, or gone so far it sleeps; `rung`: its line let him go this
  *  frame. Out: the pads that opened this frame (their notes), and whether its last note has now been played */
@@ -398,6 +402,17 @@ export function bowFaults(r: BowRow, platforms: readonly Platform[]): string[] {
 /** what a stage lays (W5Extras.web) */
 export interface W5Web { groups?: PadGroup[]; silk?: SilkRow[]; bow?: BowRow }
 
+/** the moments a level's web publishes, by its own rows (W5Pads.step), so a story line may wait on one (direct/lay.ts Say.on) and on no other */
+export function webMomentNames(beats: ReadonlyArray<{ pads?: readonly PadRow[]; silkLines?: readonly SilkRow[]; bow?: BowRow }>): string[] {
+  const silk = beats.flatMap((b) => b.silkLines ?? []);
+  return [
+    ...beats.flatMap((b) => b.pads ?? []).flatMap((r) => [`pads:${r.id}:heard`, `pads:${r.id}:crossed`]),
+    ...silk.map(silkMoment), ...(silk.length ? ['bell'] : []), ...(beats.some((b) => b.bow) ? ['bow'] : []),
+  ];
+}
+/** the moment he takes hold of a silk line: by its id, or where it comes in the level's own order (0 the first) */
+const silkMoment = (r: SilkRow, i: number): string => `silk:${r.id ?? i}`;
+
 export interface PadsHost {
   t: number;
   player: Player;
@@ -453,6 +468,17 @@ export class W5Pads {
   /** what pad k of group i shows now (all shut while it sleeps) */
   at(i: number, k: number): { phase: PadPhase; u: number } {
     return this.st[i].on ? padAt(this.times[i], k, this.st[i].t) : { phase: 'shut', u: 0 };
+  }
+  /** how far pad k of group i gives under him now (px, down) */
+  dipOf(i: number, k: number): number {
+    const s = this.st[i], u = s.landed / PADS.dipFor;
+    return s.trod === k && u < 1 ? PADS.dip * Math.sin(Math.PI * u) * (1 - 0.35 * u) : 0;
+  }
+  /** and he is drawn down with it (w5Play.ts drawSink) */
+  get dip(): number {
+    let d = 0;
+    this.st.forEach((s, i) => { if (s.trod >= 0) d = Math.max(d, this.dipOf(i, s.trod)); });
+    return d;
   }
   /** Easy's sparkle: the pads due to open next (-1: none) */
   nextBeat(i: number): number {
@@ -545,7 +571,7 @@ export class W5Pads {
         if (s.phase !== 'held') {
           Object.assign(s, { phase: 'held', t: 0 });
           this.bell(h, r.x, p.y - 70);
-          h.moment?.(`silk:${r.id ?? i}`);
+          h.moment?.(silkMoment(r, i));
         } else s.t += dt;
         p.swingLength = (p.swingLength ?? 100) + Math.max(0, silkStretch(s, !!h.easy) - was);
       } else if (s.phase === 'held') {
@@ -566,6 +592,7 @@ export class W5Pads {
       const s = this.st[i], T = this.times[i], a = g.pads[0], z = g.pads[g.pads.length - 1];
       const dx = Math.max(0, Math.min(a.x, z.x) - p.x, p.x - Math.max(a.x, z.x)), dy = Math.abs(p.y - a.y);
       const r = stepPads(g, T, s, { near: dx < PADS.near && dy < 420, far: dx > PADS.far, rung: !!g.ring && rung.has(g.ring.line) }, dt);
+      s.landed = Math.min(9, s.landed + dt);
       s.rang.forEach((v, k) => { s.rang[k] = Math.min(9, v + dt); });
       for (const k of r.opened) {
         s.rang[k] = 0;
@@ -576,11 +603,14 @@ export class W5Pads {
       // (he plays it himself: a leaf plucks its note again as he lands on it; across, the web hums the tune back, quick)
       if (s.sang >= 0 && (s.sang += dt) > 3) s.sang = -1;
       if (down) {
-        const k = this.plats[i].findIndex((q) => !q.broken && Math.abs(p.y - q.y) < 2 && p.x >= q.x - 12 && p.x <= q.x + q.width + 12);
+        // (the leaf under him: the nearest whose top his feet are on, out to where the engine still holds him up at its edge, half his body out)
+        let k = -1, near: number = PADS.w / 2 + PADS.edge;
+        this.plats[i].forEach((q, j) => { const d = Math.abs(p.x - g.pads[j].x); if (!q.broken && Math.abs(p.y - q.y) < 2 && d <= near) { k = j; near = d; } });
         if (k >= 0) {
           if (k !== s.trod || !this.wasDown) {
             this.note(h.t, 'true', g.pads[k].n);
             s.rang[k] = 0;
+            s.landed = 0;
           }
           s.trod = k;
         } else {

@@ -133,6 +133,41 @@ test('THE SOUND OFF: with no note handed to any voice the crossing is the same, 
   assert.deepEqual(trace(true), trace(false));
 });
 
+test('the leaf gives under him as he lands, him with it, and comes back; his body and the floor never move', () => {
+  onToy(WEB_TOY, 'normal', () => {
+    const sim = new RealPlay(WEB_TOY, 1), w = web(sim), g = w.groups[0], step = walker(sim), dips: number[] = [];
+    sim.stand(g.from.x - 40, 900);
+    for (let f = 0; f < 30 * 14; f++) {
+      sim.frame(step());
+      dips.push(sim.e.w5.drawSink);
+      if (w.st[0].trod >= 0 && sim.p.grounded) assert.ok([...g.pads, g.to].some((q) => Math.abs(sim.p.y - q.y) < 0.01), 'his feet on the floor of it');
+    }
+    assert.ok(Math.max(...dips) > PADS.dip * 0.6, `${Math.max(...dips).toFixed(1)} px`);
+    assert.equal(dips.filter((d, i) => d > 0 && !(dips[i - 1] > 0)).length, g.pads.length, 'once a leaf');
+    assert.equal(dips[dips.length - 1], 0);
+  });
+});
+
+test('one landing, one pluck: wherever on a leaf he stands, to the last pixel the engine holds him up, it is the leaf he is on, and the web never hums back early', () => {
+  onToy('5-70', 'easy', () => {
+    let out = 0;
+    for (let d = -80; d <= 80; d += 2) {
+      const sim = new RealPlay('5-70', 1), w = web(sim), g = w.groups[0], q = g.pads[2], was = w.step.bind(w);
+      let plucks = 0;
+      w.step = (h, dt) => was({ ...h, notes: (c) => { plucks += c.filter((n) => n.kind === 'true').length; h.notes?.(c); } }, dt);
+      sim.stand(970, 900);
+      for (let f = 0; f < 30 * 20 && w.at(0, 2).phase !== 'open'; f++) sim.frame({});
+      Object.assign((sim.e.w5 as { last: object }).last, { x: q.x + d, y: q.y });
+      Object.assign(sim.p, { x: q.x + d, y: q.y - 24, vx: 0, vy: 60, grounded: false });
+      for (let f = 0; f < 30; f++) sim.frame({});
+      if (!sim.p.grounded || Math.abs(sim.p.y - q.y) > 1) continue;
+      out = Math.max(out, Math.abs(d) - PADS.w / 2);
+      assert.deepEqual([plucks, w.st[0].trod, w.st[0].sang], [1, 2, -1], `${d} px from its middle`);
+    }
+    assert.ok(out > 0 && out <= PADS.edge, `the engine holds him up to ${out} px past the edge`);
+  });
+});
+
 test('HE PLAYS IT HIMSELF: each leaf he lands on plucks its own note, and once across the web hums the tune back in its order', () => {
   onToy(WEB_TOY, 'normal', () => {
     const sim = new RealPlay(WEB_TOY, 1), w = web(sim), g = w.groups[0], own: number[] = [], back: number[] = [], step = walker(sim), was = w.step.bind(w);
@@ -231,6 +266,42 @@ for (const s of SETTINGS) test(`RING THE BELL (${s}): shut and silent until he p
     while (web(b).st[0].on && left++ < 30 * 60) b.frame({});
     assert.ok(left * DT > T.round, `and another whole round follows it (${(left * DT).toFixed(1)} s more)`);
   });
+});
+
+/** 5-4's own four lines (the lead's words, direct-54.txt), and one on every other moment the web publishes */
+const LINES = [
+  { name: 's54bell', on: 'bell', who: 'Dot', text: 'Did you hear that? Something heard that.', toy: '5-71', at: 'silk', plays: 'wait' },
+  { name: 's54hum', on: 'pads:three:heard', who: 'Pokey', text: 'Hm, hm, hmm.', toy: '5-70', at: 'lip', plays: 'wait' },
+  { name: 's54ring', on: 'silk:doorbell', who: 'Pokey', text: 'Just one little ring.', toy: '5-74', at: 'line', plays: 'cross' },
+  { name: 's54end', on: 'bow', who: 'Dot', text: 'It bowed. Why did it bow?', toy: '5-74', at: 'bow', plays: 'wait' },
+  { name: 'across', on: 'pads:three:crossed', who: 'Dot', text: 'It bowed. Why did it bow?', toy: '5-70', at: 'lip', plays: 'cross' },
+  { name: 'across the rung one', on: 'pads:gate:crossed', who: 'Dot', text: 'It bowed. Why did it bow?', toy: '5-74', at: 'line', plays: 'cross' },
+  { name: 'a line with no id', on: 'silk:0', who: 'Dot', text: 'It bowed. Why did it bow?', toy: '5-71', at: 'silk', plays: 'wait' },
+] as const;
+const withLine = (toy: string, on: string, text: string, story: 'Dot' | 'Pokey') => { const L = structuredClone(WEB_TOYS[toy]('normal')); (L.beats[0].says ??= []).push({ x: 0, text, story, on }); return L; };
+
+for (const q of LINES) test(`A LINE ON A MOMENT: ${q.name} waits on '${q.on}' (${q.toy}): laid, silent until it comes, then said`, () => {
+  setDifficulty('normal');
+  const layout = withLine(q.toy, q.on, q.text, q.who);
+  DIRECT_LEVELS[q.toy] = { id: q.toy, layouts: [{ normal: layout, easy: layout }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(q.toy), () => {
+      const sim = new RealPlay(q.toy, 1), step = walker(sim);
+      if (q.at === 'silk') sim.fly(SILK_ROW.silk - 20, 800, 60, 40);
+      else if (q.at === 'bow') sim.stand(RING_ROW.bow - 200, 850);
+      else sim.stand(q.at === 'line' ? RING_ROW.line : 960, 900);
+      const said = () => sim.said.some((l) => l.text === q.text), has = () => (sim.e.moments as string[]).includes(q.on);
+      assert.ok(!has());
+      for (let f = 0; f < 30 * 25 && !said(); f++) { sim.frame(q.plays === 'cross' ? step() : {}); assert.ok(!said() || has(), 'never before its moment'); }
+      assert.ok(has() && said(), `said (published: ${(sim.e.moments as string[]).join(', ')})`);
+    });
+  } finally { delete DIRECT_LEVELS[q.toy]; }
+});
+
+test('a line on a moment no row of the level publishes is refused, and the maker names it', () => {
+  for (const [toy, on] of [['5-70', 'bow'], ['5-70', 'bell'], ['5-74', 'pads:three:crossed'], ['5-71', 'silk:doorbell'], ['5-74', 'pads:gate:herd']]) {
+    assert.throws(() => layDirect(threadFixtureLevel(toy), withLine(toy, on, 'It bowed. Why did it bow?', 'Dot'), 'normal'), new RegExp(`waits on '${on}', no moment this level's`), `${on} on ${toy}`);
+  }
 });
 
 test('the lead\'s words, verbatim, on their rows', () => {
