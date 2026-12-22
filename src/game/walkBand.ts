@@ -38,6 +38,13 @@ export const THIN_STEP = {
   /** the highest thin floor one jump puts him on (px; Easy's, Normal's is 111): a floor higher than that is another storey over his head,
    *  not a step in his road */
   hop: 117,
+  /** the highest one jump brings him back up (px; Normal's, the lower): walked in under a step onto a floor no further down than this, he
+   *  hops back (a stair of boughs), and it is no fault */
+  back: 111,
+  /** ... if that floor lies under all of where he comes down (px past the joint): from a step off its end to a run's fall of `back` */
+  under: [12, 106],
+  /** how far past a floor's end his middle still stands on it (px; engine.ts onFloor: STAND_SIDE of his 44, no early help) */
+  foot: 11,
   /** a floor under the thin one holds him if it starts this near past the joint (px): level with his or up to STEP_WALK lower (Normal with
    *  no early help, the narrower; SLOT.walk's 60 was measured on 1-1, with it) */
   hold: 40,

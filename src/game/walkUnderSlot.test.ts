@@ -116,7 +116,8 @@ const FORK = [[96, 330, 0], [330, 600, 30], [600, 880, 60], [880, 1180, 5], [118
 /** each joint, and the way he walks to meet the higher floor's side */
 const FORK_JOINTS = ['x330 right', 'x600 right', 'x880 left', 'x1180 left', 'x2080 right', 'x2300 right', 'x2540 left'];
 const joints = (st: GeneratedStage) => walkUnderSlotsAll(st).map((q) => q.id.split('|').slice(1, 3).join(' '));
-/** a bare world of these floors over a floor 1,000 px down, walked by the engine from the lower side of a joint, no jump: does he fall past it? */
+/** a bare world of these floors over a floor far down, walked by the engine from the lower side of a joint, no jump: does he fall further
+ *  than one jump brings him back up? */
 function falls(r: RealPlay, plats: Platform[], x: number, way: 'left' | 'right'): boolean {
   const dir = way === 'right' ? 1 : -1, p = r.p;
   const low = plats.filter((q) => (dir > 0 ? Math.abs(q.x + q.width - x) : Math.abs(q.x - x)) <= 6).sort((a, b) => b.y - a.y)[0];
@@ -124,7 +125,7 @@ function falls(r: RealPlay, plats: Platform[], x: number, way: 'left' | 'right')
   r.stand(x - dir * Math.min(60, low.width / 2), low.y);
   for (let f = 0; f < 60; f++) {
     r.frame(dir > 0 ? { right: true } : { left: true });
-    if (p.y > low.y + 60) return true;
+    if (p.y > low.y + THIN_STEP.back) return true;
     // (on the next piece, up a step or on a floor under it: held)
     if (p.grounded && r.standingOn !== low.id) return false;
   }
@@ -134,7 +135,7 @@ function falls(r: RealPlay, plats: Platform[], x: number, way: 'left' | 'right')
 test('a hand-made level: 5-7\'s old fork is RED at all 7 of its steps, each with its x and both heights; the engine drops him at every one', () => {
   const plats = road(FORK), got = walkUnderSlots(direct('5-7', plats));
   assert.deepEqual(joints(direct('5-7', plats)).sort(), [...FORK_JOINTS].sort());
-  assert.match(got.find((q) => q.includes('x=330:'))!, /^5-7: walk-under slot at x=330: walking right on the floor x96-330 y4000, the next floor x330-600 y3970 is 30 px higher \(he walks up 14 at most\) and only 34 deep \(no wall under 50\): he walks in under it and falls$/);
+  assert.match(got.find((q) => q.includes('x=330:'))!, /^5-7: walk-under slot at x=330: walking right on the floor x96-330 y4000, the next floor x330-600 y3970 is 30 px higher \(he walks up 14 at most\) and only 34 deep \(no wall under 50\): he walks in under it and falls further than he can hop back$/);
   setDifficulty('normal');
   const r = new RealPlay('5-2', 1);
   for (const j of FORK_JOINTS) { const [x, way] = j.slice(1).split(' '); assert.equal(falls(r, plats, Number(x), way as 'left' | 'right'), true, `the engine, ${j}`); }
@@ -157,6 +158,9 @@ test('a hand-made level, the edges of the rule: 15 to 117 px up, under 50 deep o
     ['49 deep', two(30, WALL_H - 1), 1], ['50 deep: his wall', two(30, WALL_H), 0],
     ['crumbling, 60 deep', [P(0, 500, 4000, 34), { ...P(500, 900, 3970, 60), type: 'fragile' } as Platform], 1],
     ['a floor under it, 40 px on', two(30, 24, [P(500 + THIN_STEP.hold, 900, 4000, 34)]), 0], ['a floor under it, 14 lower', two(30, 24, [P(500, 900, 4014, 34)]), 0],
+    ['a stair of boughs 85 apart, zigzag: he drops one bough and hops back', [P(0, 500, 4000, 30), P(500, 610, 3915, 30), P(495, 620, 4085, 30), P(-200, 1200, 4170, 200)], 0],
+    ['the same with no bough under it', [P(0, 500, 4000, 30), P(500, 610, 3915, 30)], 1], ['the ground a hop under it', two(30, 24, [P(-200, 1200, 4000 + THIN_STEP.back, 200)]), 0],
+    ['the ground more than a hop under it', two(30, 24, [P(-200, 1200, 4001 + THIN_STEP.back, 200)]), 1], ['only a crumb of a floor under it', two(30, 24, [P(515, 555, 4080, 24)]), 1],
     ['a floor under it, 70 px on', two(30, 24, [P(570, 900, 4000, 34)]), 1], ['a floor under it, 14 higher', two(60, 24, [P(500, 900, 3986, 34)]), 0],
   ] as Array<[string, Platform[], number]>) {
     assert.equal(n(plats), want, what);
