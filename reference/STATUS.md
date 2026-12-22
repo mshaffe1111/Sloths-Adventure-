@@ -142,3 +142,7 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
   vineTop.ts, touchGestures.ts: general, no level named; catch reach flown on the engine's own air step); two older test files red, the lane is
   checking them against main. RULED 8:43 PM: a side held AWAY from the ledge does not steer until let go or pressed anew, on the ledge too.
   ENG-W5B (080f7ba08, code db9332a54): stills and bar logs pushed, REPORT due 9:45 PM. The lead's joined run: 569 tests, 0 new reds so far.
+- 9:07 PM: ENG-W5B's bar ACCEPTED (52aad8b79, code db9332a54; logs opened by the lead). Its one red (zones, 4-7) is fixed in 0.10.17 already. OWED when
+  5-1's base is joined on 0.10.17's line: the touched files it could not reach (listed in its REPORT). ENG-VAULT: 22 of 22 own tests, 12 RED with the
+  old rule; the bot's two reds are inherited (validate, world1: on the known list); a door test asked for. Bites mostly when he comes back from under
+  a ledge (4-9), less on the way in (4-1, 4-3).
