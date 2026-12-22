@@ -75,12 +75,16 @@ test('nor out past a narrow bank over the lower ground beyond it, on either side
   assert.equal(c.ur, GAP_MIST.under, 'a wide bank hides all of it');
 });
 
-test('it lies level with the higher lip, comes down aslant to the lower, and is near full 50 px down', () => {
-  assert.deepEqual(mistLine({ x0: 1000, x1: 1800, yl: 800, yr: 800 }), [[1000, 800], [1800, 800]]);
-  assert.deepEqual(mistLine({ x0: 1000, x1: 1800, yl: 800, yr: 930 }), [[1000, 800], [1670, 800], [1800, 930]]);
-  assert.deepEqual(mistLine({ x0: 1000, x1: 1800, yl: 850, yr: 800 }), [[1000, 850], [1120, 800], [1800, 800]]);
-  assert.deepEqual(mistLine({ x0: 1000, x1: 1150, yl: 800, yr: 1030 }), [[1000, 800], [1150, 1030]], 'a narrow gap: aslant all the way');
-  assert.equal(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 })[0][1], 1200 - GAP_MIST.rise, 'a cliff over a low bank: no wall of mist');
+test('it lies level with the lip on his side, settles to the other as he crosses, comes to each lip aslant, and is near full 50 px down', () => {
+  const g = { x0: 1000, x1: 1800, yl: 800, yr: 930 };
+  // (level between the slants: the longest stretch's height)
+  assert.deepEqual([400, 1000, 1400, 1800, 2500].map((x) => { const l = mistLine(g, x); return l.slice(1).map((q, i) => [q[0] - l[i][0], q[1], l[i][1]]).filter((q) => q[1] === q[2]).sort((a, b) => b[0] - a[0])[0][1]; }), [800, 800, 865, 930, 930]);
+  assert.deepEqual(mistLine({ ...g, yr: 800 }, 1400), [[1000, 800], [1800, 800]]);
+  assert.deepEqual(mistLine(g, 900), [[1000, 800], [1670, 800], [1800, 930]]);
+  assert.deepEqual(mistLine(g, 1400), [[1000, 800], [1120, 865], [1680, 865], [1800, 930]]);
+  assert.deepEqual(mistLine(g, 1900), [[1000, 800], [1130, 930], [1800, 930]]);
+  assert.deepEqual(mistLine({ x0: 1000, x1: 1150, yl: 800, yr: 1030 }, 900), [[1000, 800], [1150, 1030]], 'a narrow gap: aslant all the way');
+  assert.equal(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0)[0][1], 1200 - GAP_MIST.rise, 'a cliff over a low bank: no wall of mist');
   assert.equal(mistAt(GAP_MIST.from), 0);
   assert.ok(GAP_MIST.full <= 70 && mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
   assert.equal(mistAt(GAP_MIST.full), GAP_MIST.a);
@@ -110,7 +114,7 @@ test('it falls off with depth: as it was at the lip, near its darkest 250 px dow
 });
 
 /** what drawGapMist lays: each picture's top line in the world, [x, y, x, y, its first column, its last], the mist's sheets only */
-function laid(plats: Platform[], t: number, under?: Array<{ x0: number; x1: number }>): number[][] {
+function laid(plats: Platform[], t: number, under?: Array<{ x0: number; x1: number }>, his = 900): number[][] {
   const out: number[][] = [];
   let m = [1, 0, 0, 1, 0, 0];
   const ctx = {
@@ -121,12 +125,12 @@ function laid(plats: Platform[], t: number, under?: Array<{ x0: number; x1: numb
       out.push([n[4], y(n[4]), n[4] + n[6], y(n[4] + n[6]), n[0], n[0] + n[2]]);
     },
   } as unknown as CanvasRenderingContext2D;
-  drawGapMist(ctx, plats, 1400, { x0: 700, x1: 2100, y0: 400, y1: 1900 }, { a: 'gold', b: 'gold', k: 0 }, t, under);
+  drawGapMist(ctx, plats, 1400, { x0: 700, x1: 2100, y0: 400, y1: 1900 }, { a: 'gold', b: 'gold', k: 0 }, his, t, under);
   return out.sort((a, b) => a[0] - b[0]);
 }
 test('from lip to lip it is one sheet: no step in its line and no seam in its billows, at any moment, a lower lip on either side', () => {
-  for (const [yl, yr] of [[800, 800], [800, 930], [930, 800], [800, 1050]]) for (const t of [0, 7.3, 41]) {
-    const q = laid([bank(0, 1000, yl), bank(1800, 900, yr)], t);
+  for (const [yl, yr] of [[800, 800], [800, 930], [930, 800], [800, 1050]]) for (const t of [0, 7.3, 41]) for (const his of [900, 1001, 1300, 1700, 1900]) {
+    const q = laid([bank(0, 1000, yl), bank(1800, 900, yr)], t, undefined, his);
     assert.ok(q.length >= 2 && q[0][0] < 1000 && q[q.length - 1][2] > 1800);
     assert.deepEqual([q[0][1], q[q.length - 1][3]], [yl, yr], 'at each lip, that lip\'s height');
     for (let i = 1; i < q.length; i++) {
@@ -142,6 +146,8 @@ test('under a web it lies lower, over that gap alone', () => {
   const tops = (under?: Array<{ x0: number; x1: number }>) => laid(plats, 0, under).map((q) => [q[0] < 1300 ? 'first' : 'second', q[1]]).filter((v, i, a) => !i || a[i - 1].join() !== v.join());
   assert.deepEqual(tops(), [['first', 800], ['second', 800]]);
   assert.deepEqual(tops([{ x0: 1010, x1: 1290 }]), [['first', 800 + LOW.down], ['second', 800]]);
+  // (and level, under the lower of two lips: aslant over a web's wide gap it was a pale slab with a sloping edge)
+  for (const [yl, yr] of [[690, 605], [605, 690]]) for (const q of laid([bank(0, 1000, yl), bank(1800, 900, yr)], 3, [{ x0: 1000, x1: 1800 }])) assert.deepEqual([q[1], q[3]], [690 + LOW.down, 690 + LOW.down]);
 });
 
 test("whose light: the row's; a direct level with none, its number's; a live stage and another world, no mist at all", () => {
