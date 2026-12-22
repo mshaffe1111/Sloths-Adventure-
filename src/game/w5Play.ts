@@ -29,7 +29,7 @@ import {
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
 import { LIGHT_KIND, lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
-import { drawLightRow, lightSnow } from './w5LightLook.ts';
+import { drawLightBehind, drawLightRow, lightSnow } from './w5LightLook.ts';
 import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, w5Width, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import { ChairsPlay } from './w5ChairsPlay.ts'; // ENG-W5C
@@ -1015,6 +1015,12 @@ export class W5Play {
     }
     ctx.restore();
     void t;
+  }
+
+  /** (ENG-LIGHT) a light row's sun or moon in the sky (screen space, after the backdrop, before the world) */
+  drawSky(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
+    const row = this.lightView;
+    if (row) drawLightBehind(ctx, vw, vh, row, t);
   }
 
   /** the light of the stage (screen space, after the world is drawn) */

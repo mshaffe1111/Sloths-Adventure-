@@ -3,9 +3,10 @@
  *   node tools/engine/lightshoot.mjs <out dir> <toy id>=<mode>[;<toy id>=<mode>...] [port]
  *   (LIGHTSHOOT_SERVED=1: a dev server is already up on that port; two shooters may share it, never two servers one tree)
  *   steps:<x>:<pair>   one place (he stands at x), the light set by hand to six steps of the passage from stop <pair> to the next
- *   at:<x>,<x>,...     he is set down at each x and the light is the one that x has
+ *   at:<x>,<x>@<y>,... he is set down at each x (on the highest floor there, or at y) and the light is the one that x has
  *   contrast:<x>,...  how clearly he, a spider, the bark's top, the soft bed and the cup stand off the picture there: each is drawn and not
  *                      drawn in the same frame, and the colour step (CIELAB delta E, median) across its edge is read, with its own lightness
+ *                      A reading under FLOOR fails the run (exit 1)
  *   walk               he walks the toy from its spawn, a still every 400 px, with the time each frame's draw took
  * A line a shot: his place, the light, the backdrops held. Both shapes run at once.
  */
@@ -30,6 +31,9 @@ vite?.stderr.on('data', (d) => (vout += d));
 for (let i = 0; !served && i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
+/** the least colour step (delta E, median) each may have against the picture behind it, in every mood and both shapes: set from the 12-22
+ *  readings (reference/qa-reports/ENG-LIGHT/logs), under the lowest of them; before the sun went behind him he read 16.9 upright in the gold */
+const FLOOR = { pokey: 18, spider: 21, soft: 22, pad: 23, bark: 17 };
 let shots = 0;
 
 /** (in the page) one frame drawn with and without each thing: its pixels are the ones that changed */
@@ -70,9 +74,9 @@ function readContrast() {
     w5[k].sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x));
     const was = w5[k], q = was[0]; w5[k] = []; const r = step(grab(), k === 'beds' ? [q.x - 110, q.x + 110, q.y - q.up, q.y] : [q.x - 35, q.x + 35, q.y - 40, q.y]); w5[k] = was; if (r.px > 200) out[k === 'beds' ? 'soft' : 'pad'] = r; }
   // (the bark's top: the moss line against the picture just over it)
-  const k = W / e.camera.viewportWidth, pl = e.platforms.filter((q) => q.type === 'solid' && !q.soft && q.width > 600 && p.x >= q.x && p.x <= q.x + q.width)[0];
+  const k = W / e.camera.viewportWidth, pl = e.platforms.filter((q) => q.type === 'solid' && !q.soft && !q.broken && p.x >= q.x && p.x <= q.x + q.width).sort((a, b) => Math.abs(a.y - p.y) - Math.abs(b.y - p.y))[0];
   const fy = Math.round((pl.y - e.camera.y) * k), de = [];
-  for (let x = 4; x < W; x += 5) { const up = (Math.max(0, fy - Math.round(26 * k)) * W + x) * 4, on = (Math.min(H - 1, fy + Math.round(5 * k)) * W + x) * 4; const a = lab(base, on), b = lab(base, up); de.push(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])); }
+  for (let x = Math.max(4, Math.round((pl.x - e.camera.x) * k)); x < Math.min(W, (pl.x + pl.width - e.camera.x) * k); x += 5) { const up = (Math.max(0, fy - Math.round(26 * k)) * W + x) * 4, on = (Math.min(H - 1, fy + Math.round(5 * k)) * W + x) * 4; const a = lab(base, on), b = lab(base, up); de.push(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])); }
   out.bark = { dE: med(de) };
   // (a spider set down beside him for this one reading, then taken away)
   const foe = { ...(e.enemies[0] ?? {}), id: 99999, type: 'spider', x: p.x + 150, y: p.y - 12, vx: 0, vy: 0, width: 34, height: 22, hp: 1, maxHp: 1, facing: -1, patrolMinX: p.x, patrolMaxX: p.x + 300, attackCooldown: 1, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0 };
@@ -112,8 +116,8 @@ async function run(orient) {
   };
   let toy = '';
   const floorAt = (x) => page.evaluate((x) => Math.min(...window.__engine().platforms.filter((q) => q.type === 'solid' && !q.broken && x >= q.x && x <= q.x + q.width).map((q) => q.y)), x);
-  const stand = async (x, settle) => {
-    const y = await floorAt(x);
+  const stand = async (x, settle, up) => {
+    const y = up ?? (await floorAt(x));
     await page.evaluate(([x, y]) => { const e = window.__engine(); Object.assign(e.player, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; }, [x, y]);
     await quiet(settle);
   };
@@ -151,9 +155,14 @@ async function run(orient) {
         await shot(`${toy}-x${x}-step${i}of5`);
       }
     } else if (kind === 'at') {
-      for (const x of a.split(',').map(Number)) { await stand(x, 4500); await shot(`${toy}-at${x}`); }
+      for (const [x, y] of a.split(',').map((q) => q.split('@').map(Number))) { await stand(x, 4500, y); await shot(`${toy}-at${String(x).padStart(5, '0')}`); }
     } else if (kind === 'contrast') {
-      for (const x of a.split(',').map(Number)) { await stand(x, 4500); console.log('contrast', toy, orient.id, x, JSON.stringify(await page.evaluate(readContrast))); }
+      for (const [x, y] of a.split(',').map((q) => q.split('@').map(Number))) {
+        await stand(x, 4500, y);
+        const r = await page.evaluate(readContrast);
+        console.log('contrast', toy, orient.id, x, JSON.stringify(r));
+        for (const [k, v] of Object.entries(r)) if (v.dE !== null && v.dE < FLOOR[k]) errors.push(`${toy} ${orient.id} x ${x}: ${k} reads ${v.dE}, under ${FLOOR[k]}`);
+      }
     } else if (kind === 'walk') {
       await page.keyboard.down('ArrowRight');
       let next = 400;
