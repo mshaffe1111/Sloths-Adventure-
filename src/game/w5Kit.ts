@@ -1200,10 +1200,10 @@ export const W5_TEACH = {
   sat: 'Wiggle! Left, right, left, right!',
   /** the first stump with a sparkle (the lead's words, 12-21) */
   stump: 'A sparkle on bare bark. Stand by it a moment.',
-  /** the first bounce bloom over water (a STAND-IN line, the lead's 12-21, until the lead sends the words; rowsRow.test.ts holds it) */
-  bloom: 'A bouncy bloom. Hop on it and it tosses you over.',
-  /** the first polite trolley (the lead's words, 12-21; w5Trolley.test.ts holds them verbatim) */
-  trolley: 'A polite trolley. Hop over it, or wait on the bark.',
+  /** the first bounce bloom over water (the lead's words, 12-22; rowsRow.test.ts holds them) */
+  bloom: 'A bouncy bloom! Land on it to cross.',
+  /** the first polite trolley (the lead's words, 12-22; w5Trolley.test.ts holds them verbatim) */
+  trolley: 'How polite. Flick up and hop over it.',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',

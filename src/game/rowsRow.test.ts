@@ -216,5 +216,5 @@ for (const setting of ['normal', 'easy'] as const) {
 }
 
 test("the bloom's line, the stand-in until the lead's words, verbatim", () => {
-  assert.equal(W5_TEACH.bloom, 'A bouncy bloom. Hop on it and it tosses you over.');
+  assert.equal(W5_TEACH.bloom, 'A bouncy bloom! Land on it to cross.');
 });

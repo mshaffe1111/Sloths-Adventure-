@@ -9,8 +9,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { G, buildProtoStage, HAND_STAGES } from './protoStage.ts';
-import { levelConfig } from './realPlay.ts';
+import { G } from './protoStage.ts';
+import { w5Where } from './w5FindHarness.ts';
 import { recorder } from './playRecorder.ts';
 import { stuckLine } from './stuckHelper.ts';
 import { W5_STEP_HELP, W5_STEP_HELP_KEYS, W5_STEP_HELP_PAD } from './w5Lines.ts';
@@ -19,19 +19,18 @@ import { GuideQueue, GUIDE } from './dotGuide.ts';
 import { DotSay } from './dotSay.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { takeGuideShown } from './guideShown.ts';
-import type { W5Info } from './w5Stages.ts';
 
 const STEP_LINES = [W5_STEP_HELP, W5_STEP_HELP_PAD, W5_STEP_HELP_KEYS];
 const WALL_LINES = [stuckLine('screen'), stuckLine('pad'), stuckLine('keys')];
 
 type Eng = { w5: unknown; guide: (text: string, s: number) => void; gameTime: number; stop(): void };
 
-/** 5-1, a player hopping at `q` again and again; Dot's guide never reports the line shown unless the test does (her setting dropped it) */
+/** a World 5 stage with such a step (w5FindHarness.ts), a player hopping at `q` again and again; Dot's guide never reports the line shown unless the test does (her setting dropped it) */
 function atStep(kind: 'step' | 'wall') {
-  const st = buildProtoStage(levelConfig('5-1'), 1, HAND_STAGES['5-1']) as unknown as { w5info: W5Info };
-  const q = kind === 'step' ? st.w5info.stumps.find((s) => s.h <= 100)! : st.w5info.stumps.find((s) => s.h > 100)!;
-  assert.ok(q, `5-1 seed 1 has a ${kind} stump`);
-  const sim = new RealPlay('5-1', 1);
+  const fits = (h: number) => (kind === 'step' ? h <= 100 : h > 100);
+  const at = w5Where(`a ${kind} stump`, (z) => z.w5info.stumps.some((s) => fits(s.h)));
+  const q = at.st.w5info.stumps.find((s) => fits(s.h))!;
+  const sim = new RealPlay(at.id, at.seed);
   sim.safe = false;
   const e = sim.e as unknown as Eng;
   // (the harness turns the stuck-helper off as cosmetic, realPlay.ts: here it is what is tested)
@@ -75,7 +74,7 @@ function atStep(kind: 'step' | 'wall') {
 }
 
 for (const kind of ['step', 'wall'] as const) {
-  test(`C-03 (5-1, the ${kind} watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once`, () => {
+  test(`C-03 (the ${kind} watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once`, () => {
     takeGuideShown();
     const f = atStep(kind);
     const ev = kind === 'step' ? 'stuckStepHelp' : 'stuckHelp';

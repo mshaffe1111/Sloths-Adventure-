@@ -1,6 +1,6 @@
 /**
  * World 5's lines for Dot: the first-time teaching tips for each piece of play (w5Kit W5_TEACH, said by w5Play.ts where the piece first
- * comes into view) and the stage hints of 5-1, 5-2 and 5-3 (w5Stages.ts), each in the old look's words and in Matt's new-look style
+ * comes into view) and the stage hints of 5-2 to 5-4 (w5Stages.ts, w5Stage54.ts), each in the old look's words and in Matt's new-look style
  * (tips 8 words or fewer that name the thumb move, story lines 12 or fewer, touch words only). dotLines.ts adds these rows to the
  * approved set, so the new look swaps them in the same way; the old look keeps the old words.
  */
@@ -10,7 +10,7 @@ import { W5_TEACH } from './w5Kit.ts';
 
 /** a stage hint: where it is said, its words for the screen, the pad and the keys (old look), and its new-look line */
 export interface W5Hint {
-  stage: '5-1' | '5-2' | '5-3' | '5-4' | '5-5';
+  stage: '5-2' | '5-3' | '5-4' | '5-5';
   kind: DotLineRow[3];
   old: string;
   pad?: string;
@@ -22,18 +22,7 @@ export interface W5Hint {
 }
 
 export const W5_HINTS = {
-  // ── 5-1 The Loveliest Place ──
-  s51start: { stage: '5-1', kind: 'info', old: 'The loveliest place on the whole road. Keep running, Pokey, and don\'t stop', text: 'The loveliest place on the road.' },
-  s51carving: { stage: '5-1', kind: 'story', old: 'Meeca carved that. With a hairpin, on the move. She\'s so resourceful', text: 'She carved it with a hairpin. So resourceful.' },
-  s51table: { stage: '5-1', kind: 'story', old: 'A table set for two. That\'s very polite. That\'s what makes it scary', text: 'Very polite. That\'s what makes it scary.' },
-  s51petals: { stage: '5-1', kind: 'info', old: 'Petals all along the high branches. Take them on the run', text: 'Petals up high. Take them on the run.' },
-  // (the second jump, taught where it is first needed: the first gap one jump cannot cross. Everything before it is one jump high)
-  s51double: {
-    stage: '5-1', kind: 'move', old: 'A wide gap. Flick up again in the air to jump twice', pad: 'A wide gap. Press Jump again in the air',
-    keys: 'A wide gap. Press Space again in the air', text: 'Wide gap! Flick up again midair.', gesture: 'double-jump', target: 'far side of the gap',
-  },
-  s51guests: { stage: '5-1', kind: 'story', old: 'All those wrapped-up chairs. Those were guests. They sat down', text: 'Those were guests. They sat down.' },
-  s51end: { stage: '5-1', kind: 'info', old: 'Nearly through the garden. Don\'t slow down now', text: 'Nearly through the garden.' },
+  // (5-1 is a direct level: its lines are dotLinesData.ts's say.5-1.* rows, laid by direct/level51.ts)
   // ── 5-2 Don't Sit ──
   // (the rules are the stage's mechanics, not a story aside: said at once, not after a story line's wait. QA, 2026-10-26)
   s52rules: {
@@ -47,18 +36,14 @@ export const W5_HINTS = {
     text: 'Sleeping spiders. Shh.', target: 'spider',
   },
   // (before the first stump only the second jump climbs, in each stage)
-  s51tall: {
-    stage: '5-1', kind: 'move', old: 'A tall stump. Flick up, then flick up again in the air to climb it', pad: 'A tall stump. Jump, then press Jump again in the air',
-    keys: 'A tall stump. Jump, then press Space again in the air', text: 'Tall stump! Flick up again midair.', gesture: 'double-jump', target: 'top of the stump',
-  },
   s52tall: {
-    stage: '5-2', kind: 'move', old: 'Tall stumps again. Flick up, then flick up again in the air to climb them', pad: 'Tall stumps again. Jump, then press Jump again in the air',
-    keys: 'Tall stumps again. Jump, then press Space again in the air', text: 'Tall stumps. Flick up again midair.', gesture: 'double-jump', target: 'top of the stump',
+    stage: '5-2', kind: 'move', old: 'Tall stumps. Flick up, then flick up again in the air to climb them', pad: 'Tall stumps. Jump, then press Jump again in the air',
+    keys: 'Tall stumps. Jump, then press Space again in the air', text: 'Tall stumps. Flick up again midair.', gesture: 'double-jump', target: 'top of the stump',
   },
-  // (5-2's first wide gap: the second jump again, a reminder)
+  // (5-2's first wide gap, the first in World 5: the second jump, a reminder of World 1's)
   s52double: {
-    stage: '5-2', kind: 'move', old: 'Another wide gap. Flick up again in the air to jump twice', pad: 'Another wide gap. Press Jump again in the air',
-    keys: 'Another wide gap. Press Space again in the air', text: 'Another wide one. Flick up again midair.', gesture: 'double-jump', target: 'far side of the gap',
+    stage: '5-2', kind: 'move', old: 'A wide gap. Flick up again in the air to jump twice', pad: 'A wide gap. Press Jump again in the air',
+    keys: 'A wide gap. Press Space again in the air', text: 'A wide gap. Flick up again midair.', gesture: 'double-jump', target: 'far side of the gap',
   },
   s52chair: { stage: '5-2', kind: 'story', old: 'Don\'t even think about sitting. You\'d be a chair, Pokey. You\'d be, forever, a very still chair', text: 'You\'d be a chair. Forever, a very still chair.' },
   s52all: { stage: '5-2', kind: 'info', old: 'Threads, cakes and chairs, all at once. Slow and steady, but never still', text: 'Keep going. Don\'t stop anywhere soft.' },

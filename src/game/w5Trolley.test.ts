@@ -41,7 +41,7 @@ const planted = <X>(k: keyof typeof TROLLEY, v: number, fn: () => X): X => {
 };
 
 test("the lead's words, verbatim", () => {
-  assert.equal(W5_TEACH.trolley, 'A polite trolley. Hop over it, or wait on the bark.');
+  assert.equal(W5_TEACH.trolley, 'How polite. Flick up and hop over it.');
 });
 
 test('its numbers against Pokey and the physics (the art sets them): slow, solid from the sides, never hoisted onto, one plain hop lands on its tray; the seat a step', () => {
