@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
   set src(_u: string) { this.onload?.(); }
   decode() { return { then: (ok: () => void) => ok() }; }
 };
-const { drawBankArt, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED } = await import('./protoArt.ts');
+const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED } = await import('./protoArt.ts');
 const { END_H, END_TURF, endPieceIn, warmGround } = await import('./groundPaint.ts');
 type Platform = import('./types.ts').Platform;
 type Box = [number, number, number, number];
@@ -112,4 +112,24 @@ test("a gap's shade comes in and goes out with no level line, and is whole betwe
     if (deep > 150) assert.ok(rows.some((r) => r[2] === 1), 'whole between');
     assert.ok(rows.length <= 80, `${rows.length} rows`);
   }
+});
+
+test("World 5: a step set into a floor laid right through under it ends at that floor, on either side (5-4, the pit at x 1700 to 2200)", () => {
+  // (5-4's own banks there, and their mirror)
+  const pit = [[1550, 150, 865], [1700, 500, 1035], [2130, 70, 950], [2200, 130, 865]].map(([x, width, y]) => ({ x, y, width, height: 1750 - y }) as Platform);
+  const turned = pit.map((q) => ({ ...q, x: 4000 - q.x - q.width }));
+  setKitWorld(5);
+  assert.equal(bankOpen(pit[2], pit)!.open.leftStep, 1035);
+  assert.equal(bankOpen(turned[2], turned)!.open.rightStep, 1035);
+  // (a floor far under p's own bottom, open space between; one that ends at p; p's own floor: none is a floor run through under it)
+  const low = [{ x: 2130, y: 950, width: 70, height: 60 }, { x: 1700, y: 1200, width: 500, height: 400 }] as Platform[];
+  assert.equal(floorThrough(low[0], low, 'l'), undefined, 'open space under it');
+  assert.equal(floorThrough(pit[1], pit, 'l'), undefined);
+  // (a higher step against the same side is the one its face ends at)
+  assert.equal(bankOpen(pit[2], [...pit, { x: 2100, y: 1000, width: 30, height: 750 } as Platform])!.open.leftStep, 1000);
+  // (one standing under SHORT_STEP on its floor is no plinth: cut clean at the floor's top it stood on a straight-edged box of soil)
+  const pot = [{ x: 12168, y: 1310, width: 902, height: 440 }, { x: 12396, y: 1255, width: 90, height: 495 }] as Platform[];
+  assert.deepEqual([bankOpen(pot[1], pot)!.open.leftStep, bankOpen(pot[1], pot)!.open.rightStep], [1315, 1315]);
+  setKitWorld(1);
+  assert.equal(bankOpen(pit[2], pit)!.open.leftStep, undefined, 'World 1 as it was');
 });
