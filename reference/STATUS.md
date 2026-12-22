@@ -37,17 +37,16 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 ## Live
 - 0.10.16 (4-8 Her Cliff, Floor by Floor): main c5c433d56 (PR #93, merged 8:22 PM 12-20), APK v0.10.16-61, site live (the old lead CHECKED).
 - World 3: 9 of 9 live. World 4: 7 of 9 live (4-1..4-6, 4-8). 4-7 is built and accepted, in today's release. 4-9 waits on ENG-LOADFAST.
-- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.16 FREEZE 2 311950c38. CHECKED 12-21: main c5c433d56
-  differs from 311950c38 only in reference/qa-reports/REL-48 files, so the link already IS the live game; no rebuild needed.
+- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = the 0.10.17 candidate bb6206ab3 (7:33 PM 12-21).
 
 ## One lead
 Matt chose this session at 3:03 PM 12-21 (read in the other session's record). The 12-20 lead (session_01FhBbYNaMzqjyr4Y3Ldjhke) is closed.
 
 ## What reaches Matt today
-- 0.10.17 (4-7 "Off the Edge") is FROZEN at bb6206ab33ee8a5e910514957c9c6c1d6b2a98d8 (6:49 PM; its tree outside reference/ = the
-  joined head 69ad4d9d2, CHECKED). GitHub's full set runs on it: run 50928918351 (31 jobs at 7:01 PM: 11 green, 20 running, none red);
-  the local set runs beside it. Hard stop 9:30 PM: green, or "not tonight" with the next step. THEN the lead plays the built page to the
-  shrine, EnK5 is rebuilt, Matt says "push". Told to Matt: most likely tomorrow morning.
+- 0.10.17 (4-7 "Off the Edge") is FROZEN at bb6206ab33ee8a5e910514957c9c6c1d6b2a98d8. GITHUB'S FULL SET GREEN, CHECKED: run 50928918351, 31 of
+  31. THE LEAD PLAYED IT, CHECKED: 4-7 to the shrine, adult Normal upright 146.2 s and kid Easy sideways 164.8 s, 0 hits, 0 lives, 0 rescues,
+  0 page errors, all stills looked at. MATT'S TEST LINK EnK5 = bb6206ab3 since 7:33 PM (version 1797899616-4e0b, 433 files, hashes matched;
+  the wrapped page booted at the title, 1-1 and 4-7, 0 problems). Left: REL-49's local list; then "ready to push" is said to Matt.
   The three reds of the afternoon and their fixes, all in: petals (DIRECT-47C 3adb04f04), the "seam" that was only a test recorder's
   misreading (ENG-STACKSEAM 56f9b77eb), the breathing rows' read (ENG-BREATH ba9799671); and ruling B on the zone count (8e87dbe60).
   ROOT CAUSE: lanes ran only the tests naming their own work and called base reds "inherited". COUNTERMEASURE: INHERITED = red on
@@ -83,9 +82,9 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
   foot; drawcheck beside the base. The look down pans 1.2 s down, 0.6 s, 1.2 s back, for everyone. Hard stop 9:45 PM.
 - ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base b024845e5: on the two trolley faults (he floats 10 px over the cushion; it turns away
   from a child 121-300 px off). Nothing new pushed since 7:01 PM. Hard stop 9:45 PM.
-- ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC, t-art-w5sleepy cc0bc699b: step 1 back (21 takes, ~$1.60), both sheets OPENED, sent to Matt with
+- ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC, t-art-w5sleepy bb58c8024, STOPPED 7:33 PM: step 1 back (21 takes, ~$1.60), both sheets OPENED, sent to Matt with
   the lead's read. NOT accepted: the droop reads sad, the wiggle too fierce and wrapped like a mummy, the silk comes off his own wrist wraps, the line is
-  black where his is soft. Tonight at $0: step 1B's script and an outline measure, stop 8:30 PM. TOMORROW: one create (Matt's tap), ~$1.60.
+  black where his is soft. Step 1B's script is READY (not run). MEASURED: his line's luminance is 79, the takes' 6-47; bar for 1B: 70 or more, band 0-1 px. TOMORROW: one create (Matt's tap), ~$1.60.
 STOPPED TODAY: DIRECT-47C b663239c1; ENG-BREATH 97d7de752; ENG-STACKSEAM 60127c256; ART-W5PROPS 075224679 (12 pieces, ~$2.75 of $8);
 ENG-LOADFAST b4fa0963f (OWED in 4-9's release: barc2 rotated on 1-1, the CI shard like for like; check-7 arcs NOT RUN); ENG-MIDPLAY-B
 c80f5c563; ENG-MIDCAST-B 4b3c39eb7; ENG-W5A c1bf8c4de.
@@ -160,3 +159,4 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 7:28 PM: 4-9's quiet frame table: over the bar, always was. ROOT: 12-19's 1.28x was reported beside a 1.2x bar and not called red.
   COUNTERMEASURE: a frame result is written as its ratio, the bar and the word PASS or RED, never as milliseconds alone.
 - 7:31 PM: LANE LOOK. Five running, none blocked. 0.10.17 green on GitHub; the lead's own play running.
+- 7:34 PM: 0.10.17 on Matt's test link after the lead's two plays. ART-W5SLEEPY stopped, step 1B ready.
