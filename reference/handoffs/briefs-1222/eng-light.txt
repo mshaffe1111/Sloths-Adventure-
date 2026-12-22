@@ -1,0 +1,22 @@
+ENG-LIGHT: THE LIGHT OF WORLD 5 AS A DATA ROW, GOLD TO DUSK TO MOON, BY X. Role engine (tag engine), Opus 5.6 high.
+BASE t-eng-w5base 8b4c8a2d01f2ab560a66e9d531752d6c837e1c88 (0.10.17 is NOT under it: DIRECT-51 joined it with main at t-direct-51, 0 conflicts; you stay
+on 8b4c8a2d0). Branch t-eng-light. COMMON.txt holds. Read ROOM-RESTART.txt only to know a room never restarts the light.
+WHY: DIRECT-51 found (12-22) that a direct level has no light: lay.ts never sets w5.mood, so w5Play.ts drawLight draws no gold at all, and the backdrop is
+one per stage. Every World 5 level leans on its light: it is the clock of the story. She walked this road in one evening and so does he.
+BUILD: a row on a direct level, `light: [{ x, mood }]`, first stop at the start; between two stops the light passes from one to the next over a stretch of
+at least 1200 px of walking (so nobody sees a switch), tied to HIS x (walking back brings the afternoon back), eased so a hop does not flicker it.
+MOODS, each a look of its own, not a tint of the last: 'gold' (today's afternoon: sun, beams) | 'dusk' | 'lamps' (5-5: dusk with warm pools at gold lamps) |
+'hall' (5-6: dim, warm, hushed; long tables under leaves) | 'evening' (5-7: blue hour, one lantern's circle) | 'moon' (5-8: moonlight, soft shafts, petals
+falling slow like snow) | 'candles' (5-9: dark wood warm, small flames). Which backdrop belongs to each: list the ones World 5 has now (5-1 to 5-10's), pick
+the best existing one per mood, crossfade when a level crosses two; never more than two in memory; let go of the one behind him.
+Lamps, lantern and candles as small rows (x, y or a post) that glow, breathe a little and light what is near; painted props where the game has them.
+THE RULES IT MUST KEEP: Pokey, enemies, soft and bark must read as clearly in the darkest mood as in gold: measure the contrast of Pokey, bark top, soft top
+and a pad's stand-in against the picture in every mood, both shapes, phone brightness in mind; the danger colours stay the danger colours. Gradients made
+once and kept (PERFORMANCE-RULES 2.3); no full-screen layer more than today's; frame cost named beside the base, one build beside another. Less motion:
+no breathing flames. The live 5-1 to 5-10 look exactly as today (lock and pictures) unless they carry the row.
+A MOMENT other rows can wait for: 'light:dusk' and so on, when he first walks into a mood (5-1's firefly beat waits on it).
+TOYS 5-80 to 5-84 (free numbers; check): 5-80 gold to dusk, 5-81 dusk with lamps to evening with a lantern, 5-82 hall, 5-83 moon, 5-84 candles.
+FIRST DELIVERY, WITHIN THE HOUR: gold to dusk alone, pushed, so DIRECT-51 can join it today. Send me that hash and stills (one place in six steps of the
+change, both shapes). Then the other moods one at a time, stills of each at game size on a phone-size sheet with Pokey standing in it: I choose the look and
+show Matt. If a mood needs a painted backdrop to be beautiful, say so plainly with its frame list and I decide; do not fake it with a wash.
+CHECKPOINTS: start; plan by 25 minutes after your start; first delivery; each mood; final. BAR as COMMON. BUDGET 3 h.
