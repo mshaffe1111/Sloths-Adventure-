@@ -108,6 +108,8 @@ export interface GuideView {
   /** the most hearts he can hold (the heart's lesson only while hp is below it) */
   maxHp: number;
   lives: number;
+  /** the flags he has reached in this run (StruggleWatch: a new one is progress, whichever way the level went to get there) */
+  flags: number;
   /** what the last life was lost to (engine.ts loseLife): water, a pit or a hit; '' before any */
   lostTo: '' | 'water' | 'pit' | 'hurt';
   /** something is close enough to kick (the engine works it out for the touch rules) */
@@ -200,6 +202,7 @@ export function emptyGuideView(): GuideView {
     hp: 1,
     maxHp: 1,
     lives: 1,
+    flags: 0,
     lostTo: '',
     kickNear: false,
     hints: [],
