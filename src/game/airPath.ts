@@ -151,6 +151,147 @@ export const airPrintsHeld = (): { prints: number; chars: number } => {
   return { prints: PRINTS.size, chars };
 };
 
+/**
+ * ENG-AIRQUICK: is there a plain way from a ledge to a landing, one the flood below finds too? Nearly every question a check asks is a yes
+ * (1-1: 99.7%), and a flood is dear (gathered, keyed and walked: it made 1-1's build half as long again). This looks for a way of straight
+ * pieces and answers true only when every piece of it is a step the flood takes, so a true here IS the flood's yes; a false says nothing
+ * (ask airFrom). airQuick.test.ts holds the two together.
+ *
+ * The way: straight up from a place on the ledge to a row, across on that row, straight down (or on up) to the landing's top; or, for a
+ * landing under the ledge, down past the ledge's end to the last row over the landing, across, and down onto it. In the flood's terms:
+ *  - a column or a stretch is STRIP wide or more, inside the strip he is kept in and inside his reach at the way's highest row. Reach never
+ *    grows with height (airBound.ts: a flight at one height goes on to every lower one, at least as far), so every row's window holds it;
+ *  - no wall stands beside him (blockBeside) on any height of a column, or anywhere along a stretch on its row, so on each row the piece
+ *    lies in one free span, and each row's span meets the next one's;
+ *  - going down, no lid's top lies in the column from its first row to just over its last (going up only a wall stops him);
+ *  - it goes across only on rows the flood has: the take-off's own height, and the steps of ROW from the top;
+ *  - the landing's top is a row (it lies in the flood's window), and the last column comes onto it within `land` of the piece.
+ */
+export function plainWay(from: AirStart, p: Platform, world: AirWorld, rise: number, reach: ReachAt): boolean {
+  const near = world.near, y0 = from.y0, top = y0 - rise, py = p.y, half = world.half;
+  if (!near || from.y1 !== y0 || py < top || !(from.x1 - from.x0 > STRIP)) return false;
+  const r0 = reach(0);
+  if (!(r0 >= 0) || !(p.x < Math.min(world.hi, from.x1 + r0) && p.x + p.width > Math.max(world.lo, from.x0 - r0))) return false;
+  const t0 = p.x - world.land, t1 = p.x + p.width + world.land;
+  // the walls that could stand beside him on any of it: those near by x whose tops are over the way's lowest row
+  const low = Math.max(y0, py), x0 = Math.min(from.x0, t0) - 2 * half, x1 = Math.max(from.x1, t1) + 2 * half;
+  const W = WAY;
+  W.n = 0;
+  W.height = world.height;
+  W.from = from; W.p = p; W.world = world; W.top = top; W.reach = reach;
+  const idx = near.walls.near(x0 - half - 1, x1 + half + 1, WAY_IDX, false), items = near.walls.items;
+  for (let q = 0; q < idx.length; q++) {
+    const c = items[idx[q]];
+    if (!(low > c.y + 6)) continue;
+    const n = W.n++;
+    W.a[n] = c.x - half; W.b[n] = c.x + c.width + half; W.over[n] = c.y + 6; W.under[n] = c.y + c.height;
+  }
+  const dir = p.x + p.width / 2 >= (from.x0 + from.x1) / 2 ? 1 : -1;
+  if (py <= y0) return onto(dir, t0, t1, y0, py);
+  // a landing under him: by its side away from the ledge first, past the ledge's end; then round the ledge's ends to under it
+  return onto(dir, t0, t1, y0, py) || onto(-dir, t0, t1, y0, py) || round(dir, t0, t1, y0, py) || round(-dir, t0, t1, y0, py);
+}
+/** the narrowest column or stretch a way is made of (any width at all is a way to the flood), and a hair clear of an edge */
+const STRIP = 0.5, HAIR = 0.1;
+const WAY_IDX: number[] = [];
+/** the question being asked (plainWay never runs inside itself) */
+const WAY = {
+  n: 0, a: [] as number[], b: [] as number[], over: [] as number[], under: [] as number[], height: 0, top: 0,
+  from: null as unknown as AirStart, p: null as unknown as Platform, world: null as unknown as AirWorld, reach: null as unknown as ReachAt,
+};
+/** no wall beside him on any row from y0 down to y1, anywhere in x0..x1 */
+function clear(x0: number, x1: number, y0: number, y1: number): boolean {
+  const W = WAY;
+  for (let q = 0; q < W.n; q++) if (y1 > W.over[q] && y0 - W.height < W.under[q] && W.a[q] < x1 && W.b[q] > x0) return false;
+  return true;
+}
+/** no lid's top in x0..x1 from y0 to just over y1 */
+function lidless(x0: number, x1: number, y0: number, y1: number): boolean {
+  const lids = WAY.world.near!.lids, idx = lids.near(x0 - 1, x1 + 1, WAY_IDX, false), items = lids.items;
+  for (let q = 0; q < idx.length; q++) { const c = items[idx[q]]; if (c.y >= y0 && c.y < y1 && c.x < x1 && c.x + c.width > x0) return false; }
+  return true;
+}
+/** the flood's lowest step no lower than y (NaN: none, or one whose rounding hangs on a float's last bits) */
+function stepOver(y: number): number {
+  const top = WAY.top;
+  for (let k = Math.floor((y - top) / ROW) + 1; k >= 0; k--) {
+    const s = top + ROW * k, g = Math.round(s);
+    if (g > y) continue;
+    return g < top || Math.abs(s - Math.floor(s) - 0.5) < 1e-6 ? NaN : g;
+  }
+  return NaN;
+}
+/** the row he crosses on from a place on the ledge (its left end `e`) to a column at `s`, no wall in the way of the climb to it: the
+ *  ledge's own, or the first step over the walls between (NaN: none) */
+function crossing(e: number, s: number, y0: number): number {
+  const W = WAY, x0 = Math.min(e, s), x1 = Math.max(e, s) + STRIP;
+  if (x0 < W.world.lo || x1 > W.world.hi) return NaN;
+  let y = y0;
+  for (let k = 0; k < 6; k++) {
+    let over = Infinity;
+    for (let q = 0; q < W.n; q++) if (y > W.over[q] && y - W.height < W.under[q] && W.a[q] < x1 && W.b[q] > x0 && W.over[q] < over) over = W.over[q];
+    if (over === Infinity) return clear(e, e + STRIP, y, y0) ? y : NaN;
+    y = stepOver(over);
+    if (!(y >= W.top)) return NaN;
+  }
+  return NaN;
+}
+/** may he be at a column `s` on a row y, and on every lower one? */
+function within(s: number, y: number, y0: number): boolean {
+  const W = WAY, r = W.reach(y0 - y);
+  return r >= 0 && s >= W.from.x0 - r + HAIR && s + STRIP <= W.from.x1 + r - HAIR;
+}
+/** where he leaves the ledge for a column at `s`: over against it, a body's width in from there, the ledge's middle */
+function leave(k: number, s: number): number {
+  const f = WAY.from, last = f.x1 - STRIP, half = WAY.world.half;
+  const e = Math.max(f.x0, Math.min(last, s));
+  if (k === 0) return e;
+  if (k === 1) return e > (f.x0 + last) / 2 ? Math.max(f.x0, e - half - 1) : Math.min(last, e + half + 1);
+  return (f.x0 + last) / 2;
+}
+/** up, across, and down (or on up) to the landing, coming at it the way `dir` */
+function onto(dir: number, t0: number, t1: number, y0: number, py: number): boolean {
+  const W = WAY, f = W.from, p = W.p, half = W.world.half, drop = py > y0;
+  let was = NaN;
+  for (let k = 0; k < 5; k++) {
+    // the column: beside the landing's near end, a body's width in over it, its middle, and its far end the same
+    let s = k === 0 ? t0 + HAIR : k === 1 ? p.x + half + 1 : k === 2 ? p.x + (p.width - STRIP) / 2 : k === 3 ? p.x + p.width - half - 1 - STRIP : t1 - HAIR - STRIP;
+    if (dir < 0) s = t0 + t1 - STRIP - s;
+    // (going down it is past the ledge's own end, and half his body past its face if it is a wall)
+    if (drop) s = dir > 0 ? Math.max(s, f.x1 + half + HAIR) : Math.min(s, f.x0 - half - HAIR - STRIP);
+    if (s === was || !(s < t1 && s + STRIP > t0)) continue;
+    was = s;
+    for (let j = 0; j < 3; j++) {
+      const y = crossing(leave(j, s), s, y0);
+      if (!(y <= y0)) continue;
+      if (within(s, Math.min(y, py), y0) && clear(s, s + STRIP, Math.min(y, py), Math.max(y, py)) && (py <= y || lidless(s, s + STRIP, y, py))) return true;
+      break;
+    }
+  }
+  return false;
+}
+/** past the ledge's end, down to the last step over the landing, across under the ledge, and down onto it */
+function round(dir: number, t0: number, t1: number, y0: number, py: number): boolean {
+  const W = WAY, f = W.from, p = W.p, half = W.world.half;
+  const s = dir > 0 ? f.x1 + half + HAIR : f.x0 - half - HAIR - STRIP;
+  let last = stepOver(py);
+  if (last === py) last = stepOver(py - 1);
+  if (!(last > y0 && last < py)) return false;
+  for (let j = 0; j < 3; j++) {
+    const y = crossing(leave(j, s), s, y0);
+    if (!(y <= y0)) continue;
+    if (!within(s, y, y0) || !clear(s, s + STRIP, y, last) || !lidless(s, s + STRIP, y, last)) return false;
+    for (let k = 0; k < 3; k++) {
+      const u = k === 0 ? Math.max(t0 + HAIR, Math.min(t1 - HAIR - STRIP, s)) : k === 1 ? (dir > 0 ? p.x + p.width - half - 1 - STRIP : p.x + half + 1) : p.x + (p.width - STRIP) / 2;
+      const a = Math.min(s, u), b = Math.max(s, u) + STRIP;
+      if (u < t1 && u + STRIP > t0 && a >= W.world.lo && b <= W.world.hi && within(u, y, y0) && clear(a, b, last, last) && clear(u, u + STRIP, last, py)
+        && lidless(u, u + STRIP, last, py)) return true;
+    }
+    return false;
+  }
+  return false;
+}
+
 /** the furthest he gets from the take-off at a height dy over it (negative: under it), -1: never that high */
 export type ReachAt = (dy: number) => number;
 

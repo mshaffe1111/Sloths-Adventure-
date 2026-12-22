@@ -1,0 +1,10 @@
+{"take":"all","bot":"kid","s":"normal","seed":3,"end":"shrine","rescues":0,"picked":1,"misses":1,"back":1,"ok":true,"time":29,"why":[]}
+{"take":"all","bot":"adult","s":"normal","seed":5,"end":"shrine","rescues":0,"picked":1,"misses":2,"back":1,"ok":true,"time":53,"why":[]}
+{"take":"all","bot":"child","s":"normal","seed":3,"end":"shrine","rescues":0,"picked":1,"misses":1,"back":1,"ok":true,"time":80,"why":[]}
+{"take":"all","bot":"middle","s":"normal","seed":1,"end":"shrine","rescues":0,"picked":1,"misses":1,"back":1,"ok":true,"time":35,"why":[]}
+COUNTS part 1/2 runs 54 bad 0 misses 21 sent to the shared door 4
+{"take":"all","bot":"kid","s":"easy","seed":4,"end":"shrine","rescues":1,"picked":1,"misses":1,"back":0,"ok":false,"time":72,"why":["fell into this pit 3 times (its far wall 50 px up)"]}
+{"take":"all","bot":"adult","s":"normal","seed":4,"end":"shrine","rescues":0,"picked":1,"misses":1,"back":1,"ok":true,"time":32,"why":[]}
+{"take":"all","bot":"child","s":"normal","seed":6,"end":"shrine","rescues":0,"picked":1,"misses":2,"back":1,"ok":true,"time":58,"why":[]}
+{"take":"all","bot":"expert","s":"normal","seed":6,"end":"shrine","rescues":0,"picked":1,"misses":3,"back":2,"ok":true,"time":39,"why":[]}
+COUNTS part 2/2 runs 54 bad 1 misses 30 sent to the shared door 4
