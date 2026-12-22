@@ -1,0 +1,25 @@
+LEVEL-COMMON: for the World 5 level builders, DIRECT-52 to DIRECT-59 (12-22). Read COMMON.txt, this page, then your level's page. Role level, high.
+YOUR LEVEL IS DATA ONLY: src/game/direct/level5N.ts, its line in direct/registry.ts, directLevel5N.test.ts, its rows (stagePlan, journal, clue, finds,
+sheets). The pieces are FROZEN: never change a piece's number for a level. A piece or engine fault STOPS you: one message to me, the log, file:line.
+READ: the World 5 pieces' guides ("For the level builder") named on your page; src/game/direct/level51.ts and level47.ts for how a direct level is
+written; reference/design/v2/w5-plan.md (the rulings; your level). Your level's page wins over the plan where they differ.
+SHAPE: one idea a child can say, taught where a miss is free, used, TURNED (the idea used in a way he did not expect), then asked for in full. Rest on
+bark between groups. Never the same beat twice without a twist. The turn is the heart of the level: give it the best spot and the most care.
+LENGTH: quick median 2:30 to 3:15, NO RUN UNDER 2:00. A flag about every 1500 px, never more than 2300 apart, on bark, never on soft or on a piece's stretch.
+EASY is never harder in any number: longer bark, slower pieces, nothing removed that carries the idea.
+UPRIGHT AND SIDEWAYS: each beat's whole question on one upright screen; nothing he must read behind the HUD sideways.
+WORDS: your page's, verbatim, each held in ONE place and pinned in your test. A piece's stand-in line gives way to yours, with its test. One card per moment;
+a story line never lands within a lesson's reading time. Invent no line: if a beat needs one, ask. The live level's old lines go.
+FIRST, by 30 minutes, tell me (a) and wait for GO: the drawn row (every beat: x, floor, what he does, flag, seconds, Easy's change); which first lessons, finds,
+petals, medals and badges the OLD level carried and where each goes (a save keeps what it has); which tests pin the old level by id. Re-find those by property,
+or move them to the stage that now holds the thing; none is deleted to get green. And your own best idea to make the turn better, in two lines.
+THE BAR on ONE final head:
+ - the whole unit suite started right after the level is laid, sliced over your cores, slow files first; every red named OPEN or INHERITED;
+ - tsc; generalitycheck; layDirect's checks both settings; registrycheck --stage; seedlist --check both; your level's test;
+ - castBots seeds 1-40, both settings, fake then touch: every tier to the exit, 0 lives lost to anything unread, 0 strands, none under 2:00, each miss named;
+ - pickupCheck both; the lock against your base: ONLY your stage moved, else STOP;
+ - drawcheck for your stage, both shapes; its frame time against 4-3 in the same minutes: ratio, bar 1.2x, PASS or RED;
+ - the lines trace, adult Normal and kid Easy, both shapes: each line once, whole, in order;
+ - stills of every beat, 390x844 and 844x390 at 2x, as contact sheets. Look at each first; say what looks rough. I open every one, then I play it to the exit.
+CHECKPOINTS: start line; (a) by 30 min; (b) playable, first bot counts and stills by 1 h 45; (c) final. BUDGET 2 h from GO, hard stop 4 h.
+NOT YOURS: the words, the art, the pieces, the release. Art still being painted shows as the pieces' named stand-ins; that is known.

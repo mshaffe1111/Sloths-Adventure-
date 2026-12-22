@@ -1,0 +1,27 @@
+DIRECT-52: 5-2 "MANNERS". Branch t-direct-52. Pieces: ENG-W5C (following chairs, chair backs, tables, cushion bounce); W5A/W5B (soft, stump, trolley, table).
+A child says: "The chairs creep up when you're not looking. Never sit down!" Normal 42 on the meter.
+ 1. OPENS ON THE STUMP in front of 5-1's table for two. The card: "Do sit. The pot is warm. It is always warm." A chair slides out an inch. Standing is safe.
+ 2. ONE CHAIR on a long flat. It bows. If he walks into it he sits, wiggles, is popped off: the lesson, and it costs nothing.
+ 3. RED LIGHT, GREEN LIGHT: a long bough, three chairs behind him in turn. They creep while his back is turned; he looks, they are furniture. Room to play with
+    it: a dead end of two steps where turning round and catching them mid-hop is simply funny.
+ 4. THE STUMP AND THE CHAIR: a sparkling stump needs him to stand still, and a chair is behind him. He can have the petal only by standing there FACING the
+    chair. Still and looking, both at once. Optional, beside the road.
+ 5. THE DINING ROOM: over tabletops and wooden backs at three heights, a seat waiting in each gap between. The high road (backs) holds the petals.
+ 6. CUSHION HOPS over two gaps, the second with a chair waiting politely on the far bank: land, look, walk round.
+ 7. THE TURN, BRING A CHAIR: a ledge just too high to jump, bark below, one lone chair on the flat before it. He walks to the ledge, turns his back, and lets it
+    creep up behind him; he turns round, it freezes under the ledge, and its hard wooden back is the step he needs. The chair that hunts him becomes his
+    ladder. Dot hints after a wait; if he is still there, the chair comes anyway. It can never be put where it cannot be used. On Easy the ledge is lower:
+    a good jump makes it too.
+ 8. THE FULL ASK: tables, two creeping chairs, a cushion hop, and one more "bring a chair" done quickly, while Dot says Meeca's rules.
+ 9. THE NAPKIN: the last chair bows and holds out a card. "The cakes are fresh."
+WORDS (id | who | words | when)
+ w5.chair | Dot | It moved! Look at it and it stops. | the first creeping chair in view
+ w5.back | Dot | The wooden back is safe. The seat isn't. | the first chair back he can stand on
+ s52start | Pokey | I'd only sit for a minute. | on the stump; s52start2 | Dot | You'd be a chair. Forever. | right after
+ s52look | Pokey | They're very quiet, for chairs. | after beat 3, on bark
+ s52wait | Dot | Don't look at it. Let it come. | beat 7, after 8 s without the chair under the ledge
+ s52ladder | Pokey | Thank you. I'll stand. | as he steps off the chair's back onto the ledge, once
+ s52rules | Dot | Don't sit, don't eat, hands off, be rude! | the full ask begins
+ s52card | Dot | "The cakes are fresh." Oh no. | at the napkin
+Journal 5-2: "One of them held out a napkin for me. I said thank you. You have to say thank you." Clue on the end card: "A Napkin".
+Stage line: "The chairs have lovely manners. Don't turn your back on them."

@@ -1,0 +1,25 @@
+DIRECT-54: 5-4 "THE LEAF SONG". Branch t-direct-54. Pieces: ENG-W5E (leaf pads in a tune, silk line, far bell, the bowing spider, swing to pad).
+A child says: "The leaves pop open in a tune. Learn the tune and walk across the sky." Normal 45 on the meter. Late gold light going to dusk.
+ 1. THE CARVING "HANDS OFF THE SILK. M."; a liana and a shining silk line side by side over a low gap, soft moss under. Silk holds, stretches, lets go. A small bell rings,
+    far off, and something runs up the web.
+ 2. LIANAS over two gaps with silk between that looks almost the same: green and rough, or bright and smooth. A wrong grab drops him to a lower road that climbs back.
+ 3. THREE NOTES: three pads over a net. Stand on the bark, hear and see it once, walk across. The tune is short enough to hum.
+ 4. FIVE NOTES over a real gap, two pads opening together, a bark post halfway.
+ 5. THE ECHO: across a gap a second web answers the first: the same three notes, the other way round. He walks it from the far end's logic: watch again.
+ 6. A SWING THAT LANDS ON A NOTE: let go of the liana as the pad opens.
+ 7. THE TURN, RING THE BELL: a web whose pads are all shut and silent. Nothing opens. A single silk line hangs beside the bark. Everything so far said hands off; here he
+    must pull the silk: the far bell rings, and the tune begins, once through, just long enough. He used the Queen's own doorbell. Dot hates it. After a
+    wait she says so. It can be rung again and again; ringing never costs anything.
+ 8. THE WIDEST GAP, the full ask: the three notes, then the five, zigzag up and down with one liana between; the last note leaves him on bark.
+ 9. QUIET BARK. A spider comes down, looks at Pokey, bows, goes up. They know he is coming. A vine climb out to the orchid rows.
+WORDS
+ w5.silkline | Dot | Shiny ones let go! Green ones hold. | first silk line in view
+ w5.pads | Dot | Watch first. They go in order. | first pads in view
+ s54tree | Pokey | Hands off the silk. | at the carving; s54tree2 | Dot | Don't admire it, either. | right after
+ s54bell | Dot | Did you hear that? Something heard that. | first far bell
+ s54hum | Pokey | Hm, hm, hmm. | on the bark after the first tune has played through, once (if he waits); no line if he does not
+ s54admire | Pokey | You're admiring it. | on the lower or upper road after beat 4; s54admire2 | Dot | I'm guarding you from it. | right after
+ s54shut | Dot | They won't open. Don't look at that silk. | beat 7, first sight; s54ring | Pokey | Just one little ring. | as he grabs it, once
+ s54end | Dot | It bowed. Why did it bow? | after the spider; s54end2 | Pokey | It knows where we're going. | right after
+Journal 5-4: "I rang the Queen's bell. It seemed rude to come without ringing." Clue: "A Bell Far Off". Stage line: "The web has a tune in it. Listen, then walk."
+ASK OF ENG-W5E's PIECES: a pad group that starts only when its bell line is pulled (`ring: true`), plays a set number of rounds, then sleeps again.

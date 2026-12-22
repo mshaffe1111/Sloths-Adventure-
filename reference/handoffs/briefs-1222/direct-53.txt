@@ -1,0 +1,26 @@
+DIRECT-53: 5-3 "NOT ONE CRUMB". Branch t-direct-53. Pieces: ENG-W5D (sugar, cream, jelly bridge, cookies, icing slide, beetles, sniff, ribbon, the big table).
+A child says: "I'm as small as a bug on a giant tea table, and I mustn't eat anything." Normal 43 on the meter.
+ 1. THE CARVING "DON'T EAT. M." by a tablecloth that runs off into the distance. A vine up onto the table. The first look across: a fork and a spoon like towers.
+ 2. SUGAR STEPS up the first cake hill. Hard, white, safe. The first plate has a card: "For the traveller. Do help yourself." The first SNIFF: he leans in, Dot tugs.
+ 3. JELLY, taught over a low gap with table under it. Then a bridge of three; a petal over the second for whoever rides the wobble.
+ 4. COOKIES, taught over a low drop: they crack where he stands. Then four over a real gap.
+ 5. SLEEPING BEETLES among cream: a shell is a step that breathes; the cream beside it is the trap. The snoring is the only sound.
+ 6. A STUMP among the crumbs: a petal for the patient (off the road).
+ 7. THE TURN, LET IT BREAK: a cake cliff too high for any jump, a single cookie ledge out over a big jelly. Everything so far said "don't stand on a cookie". Here he
+    stands still, it breaks under him, he drops onto the jelly and is thrown up over the cliff. A line of petals shows the arc. A miss lands on the
+    table, a short walk back, never a life. Dot is horrified, then thrilled.
+ 8. THE PLATTER, the full ask: jelly, cookie, shell, jelly, and one more "let it break" in the middle of the run.
+ 9. THE ICING SLIDE down the last cake to the table's edge; the HANGING RIBBON down; a silk napkin blows up into the trees, the first glint of 5-4.
+SNIFFS: at most four in the level, one before anything new, never on the platter.
+WORDS
+ w5.jelly | Dot | Jelly! Land on it and bounce. | first jelly in view
+ w5.cookie | Dot | Cookies crack. Don't stand about. | first cookie in view
+ w5.shell | Dot | Shells, yes. Cream, no. | first beetle in view
+ s53tree | Pokey | Don't eat. That one's going to hurt. | at the carving
+ s53view | Dot | It's a whole country of cake. | the first look across
+ s53sniff1 | Dot | Pokey. No. | first sniff; s53sniff2 | Pokey | I was only smelling it. | second; s53sniff3 | Dot | No smelling either. | third
+ s53beetle | Dot | They just had one. Just one. | the second beetle
+ s53break | Dot | Wait. What if you let it break? | beat 7, after 8 s, or once he has stood and looked up
+ s53fly | Dot | Do that again! No, don't! Do it! | in the air over the cliff, once
+ s53end | Pokey | Not one crumb. | at the ribbon's foot; s53end2 | Dot | There's icing on your nose. | right after
+Journal 5-3: "I did not eat one crumb. I would like that written down." Clue: "A Napkin, Blown Away". Stage line: "The feast is as big as a forest. Not one crumb."
