@@ -1,0 +1,57 @@
+head f984986d1
+draw check: 5-1, 9-1 at q0, upright and sideways, 4 spots each
+[land 01:37:57] 5-1 land 46s 4 spots, 32 counted frames, 143 sites 
+[port 01:37:58] 5-1 port 46s 4 spots, 34 counted frames, 146 sites 
+[port 01:38:42] 9-1 port 44s 4 spots, 32 counted frames, 111 sites 
+[land 01:38:42] 9-1 land 45s 4 spots, 32 counted frames, 124 sites 
+
+✓ 5-1 port
+    gradients 0.13 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.95 (limit 7.5)
+    drawImageCalls 71.00 (limit 400)
+    fillStrokeCalls 392.00 (limit 1800)
+    clips 0.38 (limit 19)
+    shrunkOver2_5x 0.13 (limit 32)
+  note shrunkOver2_5x 0.13 at spot 2 (x 31333) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.03/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 9-1 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.26 (limit 7.5)
+    drawImageCalls 159.50 (limit 400)
+    fillStrokeCalls 456.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-1 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.56 (limit 7.5)
+    drawImageCalls 119.00 (limit 400)
+    fillStrokeCalls 641.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 8.00 (limit 32)
+  note shrunkOver2_5x 8.00 at spot 2 (x 31333) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 3.09/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 1.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 9-1 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.96 (limit 7.5)
+    drawImageCalls 226.75 (limit 400)
+    fillStrokeCalls 836.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 5.00 (limit 32)
+  note shrunkOver2_5x 5.00 at spot 1 (x 10323) (reported; fails over 32)
+      src/game/protoArt.ts:983 (drawBranchArt) 3.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (117 s; raw results in /tmp/drawcheck-nUVzwi)
+EXIT 0

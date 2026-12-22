@@ -2,8 +2,9 @@
  * lipShelf — a thin shelf cut from its world's own painted ground (ENG-SHELF, the lead 12-15: World 4's shelves were the kit's flat
  * blue-grey plank, a placeholder beside its painted banks). For a world in LIP_SHELF_WORLDS, every thin shelf the painted kit draws
  * (protoArt.ts drawBranchArt) is drawn from that world's ground sheet (groundAtlasData.ts), the same rock as its banks:
- *   - a body of the banks' own soil under it, cut to the bank end's face at each end and faded out at its foot (an opaque rock, not
- *     the lip's see-through roots over the backdrop);
+ *   - a body of the banks' own soil under it, cut to the bank end's face at each end, OPAQUE to its foot (BODY_EDGE: only its last few
+ *     px soften, against aliasing) and darkening toward it (FOOT_SHADE: its underside in shadow). Faded out over its lower half, as it
+ *     first was, it read see-through over the mist: a floor must read solid (the lead, 12-19, ENG-47B's still of 4-40's flower shelf);
  *   - the lip strips along its length, laid as drawLip lays a bank's (repeats from the world's origin, picked in turn by x, so no two
  *     shelves repeat in step), the lip's `surf` line on the collision top (where his feet are drawn);
  *   - each end the bank end's top corner (the lip turning down), its corner `cx` on the piece's end, mirrored for the left end, kept to
@@ -14,7 +15,7 @@
  */
 import type { Platform } from './types.ts';
 import { GROUND_FRAMES, type GroundSheet } from './groundAtlasData.ts';
-import { END_H, LIP_W, fillSrc, groundSheetImage, lipSrc, soilCells, SOIL_TILE, LIP_INSET } from './groundPaint.ts';
+import { END_H, LIP_W, fillTile, groundSheetImage, lipSrc, lipTile, soilCells, SOIL_TILE, LIP_INSET } from './groundPaint.ts';
 import { lookHash } from './artRoll.ts';
 import { bakeSprite, blit } from './platformSprites.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -24,8 +25,14 @@ export const LIP_SHELF_WORLDS: ReadonlySet<number> = new Set([4]);
 
 /** how far under the walk line each end's corner is kept, and the depth it fades out over (world units) */
 export const CORNER_CUT = 70, CORNER_FADE = 34;
-/** the soil body under the lip: its depth under the walk line, and the depth it fades out over (the lip itself runs about as far) */
-export const BODY_DEPTH = 62, BODY_FADE = 30;
+/** the soil body under the lip: its depth under the walk line (the lip itself runs about as far); the last px of it that soften (an
+ *  edge, never a see-through fade); and its underside's shade: black laid over it from `from` px under the walk line to `max` at its foot */
+export const BODY_DEPTH = 62, BODY_EDGE = 4;
+export const FOOT_SHADE = { from: 30, max: 0.45 } as const;
+/** the body's alpha at `y` px under the walk line: whole down to BODY_EDGE above its foot, then to 0 at the foot */
+export function bodyAlpha(y: number): number {
+  return y <= BODY_DEPTH - BODY_EDGE ? 1 : Math.max(0, (BODY_DEPTH - y) / BODY_EDGE);
+}
 /** how far in from each end the lip strip stops (inside the corners' solid moss band, so its cut end never shows) */
 const LIP_IN = 24;
 
@@ -77,7 +84,7 @@ export function shelfPad(g: GroundSheet, height: number): { x: number; top: numb
 }
 
 /** paint the shelf into box space (its collision box's top-left at 0,0; `X0`, `Y0`: where that sits in the world, for the lip's phase) */
-function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: GroundSheet, w: number, width: number, X0: number, Y0: number) {
+function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: GroundSheet, w: number, width: number, X0: number, Y0: number, lipOnly = false) {
   const es = g.ends ?? [g.end];
   const endAt = (x: number) => es[Math.floor(lookHash(Math.round(x), 71) * es.length) % es.length];
   const mid = width / 2;
@@ -95,28 +102,38 @@ function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: Groun
     return pts;
   };
   const R = face(eR, true), L = face(eL, false);
-  c.save();
-  c.beginPath();
-  c.moveTo(Math.min(mid, L[0][0]), 0);
-  c.lineTo(Math.max(mid, R[0][0]), 0);
-  for (const [x, y] of R) if (y > 0) c.lineTo(Math.max(mid, x), y);
-  for (let i = L.length - 1; i >= 0; i--) if (L[i][1] > 0) c.lineTo(Math.min(mid, L[i][0]), L[i][1]);
-  c.closePath();
-  c.clip();
-  for (const cell of soilCells(X0 - 40, X0 + width + 40, Y0, Y0 + BODY_DEPTH, SOIL_TILE, g.fills.length)) {
-    const [sx, sy, sw, sh] = fillSrc(g.fills[cell.v]);
-    c.drawImage(img, sx, sy, sw, sh, cell.x - X0, cell.y - Y0, SOIL_TILE, SOIL_TILE);
+  // (a piece paints the rock under this shelf itself (Platform.lipOnly: the rest nook under its roof): no body, the lip and corners only)
+  if (!lipOnly) {
+    c.save();
+    c.beginPath();
+    c.moveTo(Math.min(mid, L[0][0]), 0);
+    c.lineTo(Math.max(mid, R[0][0]), 0);
+    for (const [x, y] of R) if (y > 0) c.lineTo(Math.max(mid, x), y);
+    for (let i = L.length - 1; i >= 0; i--) if (L[i][1] > 0) c.lineTo(Math.min(mid, L[i][0]), L[i][1]);
+    c.closePath();
+    c.clip();
+    for (const cell of soilCells(X0 - 40, X0 + width + 40, Y0, Y0 + BODY_DEPTH, SOIL_TILE, g.fills.length)) {
+      const [src, sx, sy, sw, sh] = fillTile(w, cell.v, img);
+      c.drawImage(src, sx, sy, sw, sh, cell.x - X0, cell.y - Y0, SOIL_TILE, SOIL_TILE);
+    }
+    c.restore();
+    // (its underside darkened toward its foot, then only its last BODY_EDGE px softened: only the body is in the sprite yet, so neither
+    //  touches anything else; baked once a piece)
+    c.save();
+    c.globalCompositeOperation = 'source-atop';
+    const sh = c.createLinearGradient(0, FOOT_SHADE.from, 0, BODY_DEPTH);
+    sh.addColorStop(0, 'rgba(0,0,0,0)');
+    sh.addColorStop(1, `rgba(0,0,0,${FOOT_SHADE.max})`);
+    c.fillStyle = sh;
+    c.fillRect(-200, FOOT_SHADE.from, width + 400, BODY_DEPTH - FOOT_SHADE.from + 200);
+    c.globalCompositeOperation = 'destination-in';
+    const gr = c.createLinearGradient(0, BODY_DEPTH - BODY_EDGE, 0, BODY_DEPTH);
+    gr.addColorStop(0, `rgba(0,0,0,${bodyAlpha(BODY_DEPTH - BODY_EDGE)})`);
+    gr.addColorStop(1, `rgba(0,0,0,${bodyAlpha(BODY_DEPTH)})`);
+    c.fillStyle = gr;
+    c.fillRect(-200, -200, width + 400, BODY_DEPTH + 400);
+    c.restore();
   }
-  c.restore();
-  // (faded out at its foot: only the body is in the sprite yet, so the fade touches nothing else)
-  c.save();
-  c.globalCompositeOperation = 'destination-in';
-  const gr = c.createLinearGradient(0, BODY_DEPTH - BODY_FADE, 0, BODY_DEPTH);
-  gr.addColorStop(0, 'rgba(0,0,0,1)');
-  gr.addColorStop(1, 'rgba(0,0,0,0)');
-  c.fillStyle = gr;
-  c.fillRect(-200, -200, width + 400, BODY_DEPTH + 400);
-  c.restore();
   // 2. the lip strips along it, laid from the world's origin as a bank's are (groundPaint.ts drawLip)
   const ls = g.lips ?? [g.lip];
   const lipH = (LIP_W * g.lip.h) / g.lip.w;
@@ -130,7 +147,8 @@ function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: Groun
       const l = ls[((Math.round(x / LIP_W) % ls.length) + ls.length) % ls.length];
       const [sx, sy, sw, sh] = lipSrc(l);
       const k = lipH / l.h;
-      c.drawImage(img, sx, sy, sw, sh, x - X0, top + LIP_INSET * k, LIP_W + 0.6, sh * k);
+      const [src, bx, by] = lipTile(w, l, img);
+      c.drawImage(src, sx - l.x + bx, sy - l.y + by, sw, sh, x - X0, top + LIP_INSET * k, LIP_W + 0.6, sh * k);
     }
     c.restore();
   }
@@ -167,7 +185,7 @@ export function drawLipShelf(ctx: CanvasRenderingContext2D, world: number, p: Pl
   // (the lip's phase from where the piece is laid, not where it is this frame: a moving piece keeps one picture)
   const X0 = Math.round(p.baseX ?? p.x), Y0 = Math.round(p.y);
   const pad = shelfPad(g, p.height);
-  const sp = bakeSprite(`lipShelf:${world}:${p.id}:${width}:${Math.round(p.height)}:${X0}`, width, p.height, pad, (c) => paintShelf(c, img, g, world, width, X0, Y0));
+  const sp = bakeSprite(`lipShelf:${world}:${p.id}:${width}:${Math.round(p.height)}:${X0}${p.lipOnly ? ':lip' : ''}`, width, p.height, pad, (c) => paintShelf(c, img, g, world, width, X0, Y0, !!p.lipOnly));
   const cut = p.bare || p.drawX0 !== undefined || p.drawX1 !== undefined;
   if (cut) {
     const cx0 = p.drawX0 ?? p.x - pad.x, cx1 = p.drawX1 ?? p.x + p.width + pad.x;

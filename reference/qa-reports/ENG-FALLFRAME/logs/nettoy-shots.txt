@@ -1,0 +1,5 @@
+SPIREPROF net-412x915-x1-q0-at850_700-nocard card=false frames=91 fps=30 work p50=5.4 p95=7.3 max=9 draw p95=7.1 gaps>50=0 worstGap=35.7 quality=0 hero={"x":850,"y":700,"zoom":0.9363636363636364}
+SPIREPROF net-915x412-x1-q0-at850_700-nocard card=false frames=85 fps=28.23 work p50=25.8 p95=33.6 max=52 draw p95=33.3 gaps>50=3 worstGap=66.2 quality=0 hero={"x":850,"y":700,"zoom":0.762962962962963}
+SPIREPROF net-412x915-x1-q0-at850_700-nocard card=false frames=90 fps=30 work p50=6.4 p95=7.6 max=12.2 draw p95=7.3 gaps>50=0 worstGap=35 quality=0 hero={"x":850,"y":700,"zoom":0.9363636363636364}
+SPIREPROF net-915x412-x1-q0-at850_700-nocard card=false frames=90 fps=30 work p50=18.9 p95=21.1 max=27.1 draw p95=21 gaps>50=0 worstGap=38 quality=0 hero={"x":850,"y":700,"zoom":0.762962962962963}
+EXIT 0

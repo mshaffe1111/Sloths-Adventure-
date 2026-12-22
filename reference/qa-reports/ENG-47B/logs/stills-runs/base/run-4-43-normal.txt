@@ -1,0 +1,23 @@
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-normal-at-shrine-upright.jpg {"x":2509,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-normal-sailing-upright.jpg {"x":2672,"y":1154,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-normal-into-white-upright.jpg {"x":2787,"y":1522,"vx":70,"rocks":[]}
+run 4-43 normal upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 699 median 17 p95 17 max 100 ms, over 50 ms 2 (stills' captures included)
+  gap over 50 ms {"ms":100,"at":7.48,"x":2521,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":7.53,"x":2525,"moss":false,"rocks":""}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-normal-at-shrine-sideways.jpg {"x":2509,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-normal-sailing-sideways.jpg {"x":2672,"y":1154,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-43-normal-into-white-sideways.jpg {"x":2787,"y":1522,"vx":70,"rocks":[]}
+run 4-43 normal sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 473 median 17 p95 50 max 150 ms, over 50 ms 11 (stills' captures included)
+  gap over 50 ms {"ms":50,"at":1.75,"x":739,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":3.37,"x":1633,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":3.52,"x":1694,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":67,"at":4.02,"x":1841,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":67,"at":4.08,"x":1850,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":4.6,"x":1894,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":67,"at":6.17,"x":2288,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":6.23,"x":2307,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":117,"at":7.1,"x":2521,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":150,"at":7.5,"x":2561,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":10.73,"x":2807,"moss":false,"rocks":""}
+EXIT 0
+EXIT 0

@@ -1,0 +1,34 @@
+  SHOT 1-top {"x":200,"y":1000,"g":0.5,"bub":""}
+  SHOT 2-rest-moss-line {"x":2318,"y":1120,"g":7.1,"bub":"DotOn wet moss you slide. You can still jump!Tap here when y"}
+  SHOT 4-lipB-leaf-over-catch {"x":8696,"y":2319,"g":20.7,"bub":""}
+  SHOT 4b-leaf-gap {"x":10864,"y":2675,"g":25.3,"bub":""}
+  SHOT 5-fork-roads-line {"x":14180,"y":3533,"g":33.7,"bub":"DotJump at the edge for the high road!"}
+  SHOT 6-rest-pool-panel {"x":17090,"y":4000,"g":42.9,"bub":""}
+  SHOT 7-rocks-rest {"x":22130,"y":5490,"g":55.8,"bub":"Dot+1A shadow means a rock. Jump it!"}
+  SHOT 7-spray-lift {"x":26949,"y":6088,"g":68.5,"bub":"DotWarm air off the falls! Open your leaf and ride it up."}
+  SHOT 7b-climb {"x":31576,"y":6902,"g":78.7,"bub":"DotSlide your thumb up to climb."}
+  SHOT 7c-leaf-chain {"x":33762,"y":6046,"g":89.1,"bub":""}
+  SHOT 8-long-one-fall {"x":37892,"y":4042,"g":110.6,"bub":""}
+  SHOT 8-fork3 {"x":38585,"y":4284,"g":111.9,"bub":""}
+  SHOT 8-pipe {"x":40125,"y":5041,"g":115.6,"bub":""}
+  SHOT 9-lipF-catch {"x":48318,"y":5265,"g":139.8,"bub":""}
+  SHOT 9-lipF-climb {"x":48726,"y":5268,"g":140.9,"bub":""}
+  SHOT 9-shrine-edge {"x":49189,"y":4680,"g":145.2,"bub":"DotReach the shrine to finish the stage."}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+VICTORY {"timeSec":146,"stars":3,"score":12700,"g":150.4,"cheerAt":145.83333333332763,"exitHeld":2.63,"reachG":145.83,"cardText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! TIME 2:26 SCORE 12,700 BEST New! PETALS 57/57 FOES 0 HITS 0 Meeca's trail: Soft Landing Moss at the bottom of the long drop, thick a"}
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"sideways","wall":169,"end":"shrine","g":146,"x":49374,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! TIME 2:26 SCORE 12,700 BEST New! PETALS 57/57 FOES 0 HITS 0 Meeca's trail: Soft Landing Moss","missedShots":["6b-leaf-fork","7-rock-shadow","8b-three-rocks"]}
+  SAID 3s x761: DotFlick up to hop up or over.Skip tips
+  SAID 6.5s x2152: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 31s x13117: DotJump at the edge for the high road!
+  SAID 51s x20017: DotA shadow means a rock. Jump it!
+  SAID 55.8s x22130: Dot+1A shadow means a rock. Jump it!
+  SAID 57.4s x22564: DotA flag! Fall, and you start again here.
+  SAID 62.7s x24759: Dot+1A flag! Fall, and you start again here.
+  SAID 64.3s x25192: Dot turns her bare patch away so it won't show. It shows.
+  SAID 65.8s x25625: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 78.7s x31576: DotSlide your thumb up to climb.
+  SAID 142.5s x48726: DotReach the shrine to finish the stage.
+EXIT 0

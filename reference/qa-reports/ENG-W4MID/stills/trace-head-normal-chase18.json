@@ -1,0 +1,34 @@
+[
+ {
+  "shot": "chase18",
+  "label": "head",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "chase18-head-normal-upright.png",
+  "x": 6000,
+  "y": 804,
+  "place": null,
+  "counts": null,
+  "cam": [
+   5725,
+   94.81553398058259
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "chase18",
+  "label": "head",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "chase18-head-normal-sideways.png",
+  "x": 6000,
+  "y": 804,
+  "place": null,
+  "counts": null,
+  "cam": [
+   5605.007429283842,
+   504.22436321641237
+  ],
+  "zoom": 0.762962962962963
+ }
+]

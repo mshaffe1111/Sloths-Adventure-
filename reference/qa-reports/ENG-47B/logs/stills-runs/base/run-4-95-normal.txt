@@ -1,0 +1,14 @@
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-mid-slide-upright.jpg {"hit":true,"x":826,"y":711,"vx":538,"vy":266,"onMoss":true,"v":600,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-rise-upright.jpg {"hit":true,"x":1373,"y":899,"vx":547,"vy":-94,"onMoss":true,"v":555,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-rest-upright.jpg {"hit":true,"x":1785,"y":860,"vx":0,"vy":0,"onMoss":true,"v":0,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-at-lip-upright.jpg {"hit":true,"x":2725,"y":1097,"vx":528,"vy":-159,"onMoss":true,"v":552,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-off-lip-upright.jpg {"hit":true,"x":2892,"y":1039,"vx":425,"vy":-577,"onMoss":false,"v":null,"lipX":2850,"restX":2000}
+frame gaps upright normal: n 506 over 8.9 s, median 17 ms p95 17 ms max 50 ms, over 50 ms 0
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-mid-slide-sideways.jpg {"hit":true,"x":826,"y":711,"vx":538,"vy":266,"onMoss":true,"v":600,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-rise-sideways.jpg {"hit":true,"x":1373,"y":899,"vx":547,"vy":-94,"onMoss":true,"v":555,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-rest-sideways.jpg {"hit":true,"x":1785,"y":860,"vx":0,"vy":0,"onMoss":true,"v":0,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-at-lip-sideways.jpg {"hit":true,"x":2725,"y":1097,"vx":528,"vy":-159,"onMoss":true,"v":552,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-normal-off-lip-sideways.jpg {"hit":true,"x":2935,"y":983,"vx":425,"vy":-323,"onMoss":false,"v":null,"lipX":2850,"restX":2000}
+frame gaps sideways normal: n 471 over 8.9 s, median 17 ms p95 33 ms max 117 ms, over 50 ms 1
+EXIT 0
+EXIT 0

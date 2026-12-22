@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: the words are the lead's, in one row of dotLinesData.ts
+ok 1 - the words are the lead's, in one row of dotLinesData.ts
+  ---
+  duration_ms: 0.685222
+  type: 'test'
+  ...
+# Subtest: a shut slit's hold place shows the knot spot's glowing mark; once she is through it fades as a freed knot's does
+ok 2 - a shut slit's hold place shows the knot spot's glowing mark; once she is through it fades as a freed knot's does
+  ---
+  duration_ms: 0.643859
+  type: 'test'
+  ...
+# Subtest: a knot's spot is drawn as before (the mark now one function both use)
+ok 3 - a knot's spot is drawn as before (the mark now one function both use)
+  ---
+  duration_ms: 0.390849
+  type: 'test'
+  ...
+# Subtest: Dot waits at the tear's near edge, at its middle's height, facing him, while he is on its net; glides to its middle as he holds it
+ok 4 - Dot waits at the tear's near edge, at its middle's height, facing him, while he is on its net; glides to its middle as he holds it
+  ---
+  duration_ms: 0.376489
+  type: 'test'
+  ...
+# Subtest: the cue: said after 2 s still in the wrong place, not before, and only once (never again, however long, however often he stops)
+ok 5 - the cue: said after 2 s still in the wrong place, not before, and only once (never again, however long, however often he stops)
+  ---
+  duration_ms: 0.803078
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 560.665041

@@ -1,0 +1,39 @@
+draw check: 1-8 at q0, upright and sideways, 4 spots each
+[land 20:54:45] uncut spots: 1-8 land spot 0 (x 320): cut vs uncut 25 channel values differ (largest 1), 7 draws put back; control 0
+[port 20:54:49] uncut spots: 1-8 port spot 0 (x 320): cut vs uncut 9 channel values differ (largest 1), 4 draws put back; control 0
+[land 20:54:51] uncut spots: 1-8 land spot 1 (x 12531): cut vs uncut 54 channel values differ (largest 1), 2 draws put back; control 0
+[port 20:54:54] uncut spots: 1-8 port spot 1 (x 12531): cut vs uncut 0 channel values differ (largest 0), 1 draws put back; control 0
+[land 20:54:56] uncut spots: 1-8 land spot 2 (x 23923): cut vs uncut 10 channel values differ (largest 1), 1 draws put back; control 0
+[port 20:54:59] uncut spots: 1-8 port spot 2 (x 23923): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 20:55:02] uncut spots: 1-8 land spot 3 (x 37040): cut vs uncut 172 channel values differ (largest 1), 6 draws put back; control 0
+[land 20:55:02] 1-8 land 66s 4 spots, 32 counted frames, 78 sites 
+[port 20:55:05] uncut spots: 1-8 port spot 3 (x 37040): cut vs uncut 13265 channel values differ (largest 3), 3 draws put back; control 0
+[port 20:55:05] 1-8 port 68s 4 spots, 32 counted frames, 71 sites 
+
+✓ 1-8 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.79 (limit 7.5)
+    drawImageCalls 115.50 (limit 400)
+    fillStrokeCalls 6.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 1-8 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.31 (limit 7.5)
+    drawImageCalls 165.50 (limit 400)
+    fillStrokeCalls 6.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:124 (drawSheet) 2.16/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/pieces/rollingPiece.ts:315 (draw) 0.03/frame  | ctx.drawImage(sh, h.x - w / 2, h.ground - w * 0.125, w, w * 0.25);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (107 s; raw results in /tmp/drawcheck-l81ELU)
+EXIT 0

@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: no line a stage panel plays is also said in any scene the game plays
+ok 1 - no line a stage panel plays is also said in any scene the game plays
+  ---
+  duration_ms: 9.106475
+  type: 'test'
+  ...
+# Subtest: a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+ok 2 - a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+  ---
+  duration_ms: 1.590673
+  type: 'test'
+  ...
+# Subtest: the panels are the act card lines, in its order, with the pictures it gave them
+ok 3 - the panels are the act card lines, in its order, with the pictures it gave them
+  ---
+  duration_ms: 0.340386
+  type: 'test'
+  ...
+# Subtest: the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+ok 4 - the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+  ---
+  duration_ms: 0.117125
+  type: 'test'
+  ...
+# Subtest: the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card
+ok 5 - the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card
+  ---
+  duration_ms: 0.269916
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 356.35513
+EXIT 0

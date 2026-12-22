@@ -1,0 +1,20 @@
+import '/tmp/claude-0/s/475497287281/scratchpad/wt/q/src/game/headlessDom.ts';
+import { RealReach } from '/tmp/claude-0/s/475497287281/scratchpad/wt/q/src/game/realReach.ts';
+import { generateStage } from '/tmp/claude-0/s/475497287281/scratchpad/wt/q/src/game/stageGenerator.ts';
+import { generateAllLevels } from '/tmp/claude-0/s/475497287281/scratchpad/wt/q/src/game/worldsData.ts';
+import { validateStage } from '/tmp/claude-0/s/475497287281/scratchpad/wt/q/src/game/levelCheck.ts';
+import { setDifficulty } from '/tmp/claude-0/s/475497287281/scratchpad/wt/q/src/game/difficulty.ts';
+for (const id of ['3-8', '3-9', '4-4']) {
+  const cfg = { ...generateAllLevels().find((l) => l.id === id)!, unlocked: true };
+  for (const s of ['normal', 'easy'] as const) {
+    setDifficulty(s);
+    const st = generateStage(cfg as never, s);
+    const v = validateStage(st as never, { slots: false } as never) as { ok: boolean; reachableIds: number[] };
+    const claimed = new Set(v.ok ? v.reachableIds : st.platforms.map((p) => p.id));
+    const rr = new RealReach(id, 1, { claimed, traps: true });
+    const r = rr.search();
+    const lost = v.ok ? [...claimed].filter((pid) => !r.platforms.has(pid) && !rr.buried(pid)) : [];
+    console.log(id, s, 'exit', r.exitReached, 'missed', r.missed.length, JSON.stringify(r.missed.map((c) => [c.type, Math.round(c.x), Math.round(c.y)])), 'traps', JSON.stringify(r.traps.map((a) => a.key)), 'dieOnly', JSON.stringify(r.dieOnly.map((a) => a.key)), 'lost', JSON.stringify(lost), 'trials', r.trials);
+  }
+}
+setDifficulty('normal');

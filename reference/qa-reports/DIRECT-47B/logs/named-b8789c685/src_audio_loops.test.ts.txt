@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: calm: the piece plays whole and no layer does
+ok 1 - calm: the piece plays whole and no layer does
+  ---
+  duration_ms: 1.000461
+  type: 'test'
+  ...
+# Subtest: each state moves the stems as it moved the parts
+ok 2 - each state moves the stems as it moved the parts
+  ---
+  duration_ms: 0.230316
+  type: 'test'
+  ...
+# Subtest: every role is in exactly one of the stems a stage records, and the mix holds every non-layer role
+ok 3 - every role is in exactly one of the stems a stage records, and the mix holds every non-layer role
+  ---
+  duration_ms: 0.610534
+  type: 'test'
+  ...
+# Subtest: a stage piece is known by its world and pace
+ok 4 - a stage piece is known by its world and pace
+  ---
+  duration_ms: 0.309885
+  type: 'test'
+  ...
+# Subtest: a piece plays its own recording; a stage's composition its world's, whatever its pace
+ok 5 - a piece plays its own recording; a stage's composition its world's, whatever its pace
+  ---
+  duration_ms: 0.206592
+  type: 'test'
+  ...
+# Subtest: every piece the game can ask for has a recording (the screens, every stage at any roll, every boss, the story)
+ok 6 - every piece the game can ask for has a recording (the screens, every stage at any roll, every boss, the story)
+  ---
+  duration_ms: 5.723468
+  type: 'test'
+  ...
+# Subtest: every world has its stage piece, and each piece fits the phones' memory (35 MB decoded)
+ok 7 - every world has its stage piece, and each piece fits the phones' memory (35 MB decoded)
+  ---
+  duration_ms: 0.340847
+  type: 'test'
+  ...
+# Subtest: the manifest is whole: every stem file it names exists, and every loop is longer than a few bars
+ok 8 - the manifest is whole: every stem file it names exists, and every loop is longer than a few bars
+  ---
+  duration_ms: 1.783122
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 385.160452
+EXIT 0

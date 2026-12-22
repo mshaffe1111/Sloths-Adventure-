@@ -99,7 +99,23 @@ if (process.env.SPIREPROF_CPUPROF) {
     const k = `${f.functionName || '(anon)'} ${file || '(native)'}`;
     self.set(k, (self.get(k) || 0) + dt);
   }
-  prof = { totalMs: +total.toFixed(1), self: [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([k, v]) => [k, +v.toFixed(1), +((100 * v) / total).toFixed(1)]) };
+  // (a native call's time (a canvas call: the raster work lands on the call that flushes it) by its JS caller: function, file and the
+  //  generated line:column, mapped to the source below)
+  const parent = new Map();
+  for (const n of profile.nodes) for (const c of n.children || []) parent.set(c, n.id);
+  const byCaller = new Map();
+  for (let i = 0; i < profile.samples.length; i++) {
+    const n = byId.get(profile.samples[i]);
+    if (n.callFrame.url) continue;
+    const name = n.callFrame.functionName;
+    if (!/^(save|restore|drawImage|fill|stroke|clip|fillRect|getImageData)$/.test(name)) continue;
+    const pn = byId.get(parent.get(n.id));
+    const f = pn ? pn.callFrame : null;
+    const k = f ? `${name} <- ${f.functionName || '(anon)'} ${f.url.replace(/^https?:\/\/[^/]+/, '').replace(/\?.*$/, '')}:${f.lineNumber + 1}:${f.columnNumber + 1}` : `${name} <- ?`;
+    byCaller.set(k, (byCaller.get(k) || 0) + (profile.timeDeltas[i] || 0) / 1000);
+  }
+  prof = { totalMs: +total.toFixed(1), self: [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([k, v]) => [k, +v.toFixed(1), +((100 * v) / total).toFixed(1)]),
+    natives: [...byCaller.entries()].sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, v]) => [k, +v.toFixed(1), +((100 * v) / total).toFixed(1)]) };
 }
 if (!rows.length) console.log('NO FRAMES: the timing hook never ran (the page loaded another copy of engine.ts?)');
 const hero = await pg.evaluate(() => { const e = window.__st.eng; return e ? { x: Math.round(e.player.x), y: Math.round(e.player.y), zoom: e.zoom } : null; });
@@ -118,5 +134,20 @@ const sum = {
   quality: [...new Set(rows.map((r) => r[3]))], hero, card,
 };
 fs.writeFileSync(path.join(outdir, `${tag}.json`), JSON.stringify({ sum, rows, prof }, null, 0));
-if (prof) { console.log(`CPU profile over ${prof.totalMs} ms (self time, top 40: ms, %):`); for (const [k, v, pc] of prof.self) console.log(`  ${String(v).padStart(8)} ${String(pc).padStart(5)}%  ${k}`); }
+if (prof) {
+  console.log(`CPU profile over ${prof.totalMs} ms (self time, top 40: ms, %):`); for (const [k, v, pc] of prof.self) console.log(`  ${String(v).padStart(8)} ${String(pc).padStart(5)}%  ${k}`);
+  // (the callers' generated lines mapped to the .ts source through the dev server's inline source maps)
+  const { SourceMapConsumer } = createRequire(import.meta.url)('source-map-js');
+  const maps = {};
+  const mapLine = async (file, line, col) => {
+    if (!(file in maps)) { try { const code = await (await fetch(new URL(file, base))).text(); const m = code.match(/sourceMappingURL=data:application\/json;(?:charset=utf-8;)?base64,([A-Za-z0-9+/=]+)/); maps[file] = m ? new SourceMapConsumer(JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'))) : null; } catch { maps[file] = null; } }
+    const o = maps[file] && maps[file].originalPositionFor({ line, column: col - 1 });
+    return o && o.line ? `${file.slice(1)}:${o.line}` : `${file}:${line}`;
+  };
+  console.log('native canvas calls by their caller (ms, %):');
+  for (const [k, v, pc] of prof.natives) {
+    const m = k.match(/^(.*) (\/src\/[^ ]*):(\d+):(\d+)$/);
+    console.log(`  ${String(v).padStart(8)} ${String(pc).padStart(5)}%  ${m ? `${m[1]} ${await mapLine(m[2], Number(m[3]), Number(m[4]))}` : k}`);
+  }
+}
 console.log(`SPIREPROF ${tag} card=${card} frames=${sum.frames} fps=${sum.fps} work p50=${sum.work.p50} p95=${sum.work.p95} max=${sum.work.max} draw p95=${sum.draw.p95} gaps>50=${sum.gapsOver50} worstGap=${sum.worstGap} quality=${sum.quality.join('/')} hero=${JSON.stringify(hero)}`);

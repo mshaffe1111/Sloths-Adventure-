@@ -29,7 +29,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, endFace, warmGround, type DepthAt } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, type DepthAt } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -66,6 +66,7 @@ import { drawDrapedPair } from './pairArt.ts';
 import { drawFieldVine } from './vineFieldArt.ts';
 import { cachedLinearGradient } from './gradCache.ts';
 import { DRESS_FOOT, cachedBake, footCut, type DressFoot } from './columnDress.ts';
+import { inkContext, type InkBox } from './inkBox.ts';
 export { fitTrunks };
 type DecoLeaves = { x: number; y: number; w: number; flip?: boolean; kind?: 'bushWide' | 'fernClump' | 'bushTall' };
 let decoTrunks: ReadonlyArray<DecoTrunk> = [];
@@ -1349,6 +1350,8 @@ export function drawBankArt(
     ctx.rect(la, p.y - 120, lb - la, 260);
     ctx.clip();
     drawLip(ctx, w, la, lb, p.y, view);
+    // (its band takes the soil's darkening, so the band's straight bottom does not stand lighter than the soil under it: shadeLip)
+    shadeLip(ctx, w, view ? Math.max(la, view.x0 - 20) : la, view ? Math.min(lb, view.x1 + 20) : lb, p.y, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, groundDepth ?? undefined);
     ctx.restore();
   }
   const end = (right: boolean, step?: number) => {
@@ -2044,6 +2047,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     ctx.rect(p.x - 1, p.y - 120, p.width + 2, 260);
     ctx.clip();
     drawLip(ctx, kitWorld, p.x - 1, p.x + p.width + 1, p.y, view);
+    shadeLip(ctx, kitWorld, Math.max(p.x - 1, view.x0 - 20), Math.min(p.x + p.width + 1, view.x1 + 20), p.y, view.y1 ?? 0, view.y0, groundDepth ?? undefined);
     ctx.restore();
   }
   // the floor's lip runs on under a short raised bank (stepFootLips), over the foot of its end pieces, cut clean at the floor's top
@@ -2057,6 +2061,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     ctx.rect(f.x0 - 2, f.y - 1, f.x1 - f.x0 + 4, 141);
     ctx.clip();
     drawLip(ctx, kitWorld, f.x0 - 2, f.x1 + 2, f.y, view);
+    shadeLip(ctx, kitWorld, Math.max(f.x0 - 2, view.x0 - 20), Math.min(f.x1 + 2, view.x1 + 20), f.y, f.y + DEPTH_BELOW * depthView, f.y - DEPTH_ABOVE * depthView, groundDepth ?? undefined);
     ctx.restore();
   }
   shadeUpTo(-Infinity);
@@ -2498,6 +2503,11 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
+      // (a square its paint never reached is not drawn: it holds no pixel (inkContext's box, null). Where a bank's end or top crosses
+      //  the view, the squares over the open air beside it are painted and were stamped whole every frame: 4-42's basin, 6 of its 15
+      //  squares, half a screen a frame for nothing (drawcheck's drawImageScreens, ENG-PERF47). A square with paint is stamped whole as
+      //  ever: cut to its box, the GPU sampled the cut square differently, up to 6 of 255 inside the soil, the uncut A/B)
+      if (squareInk.get(cv) === null) continue;
       ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   return true;
@@ -2514,8 +2524,11 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   const size = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const cv = document.createElement('canvas');
   cv.width = cv.height = size;
-  const g = cv.getContext('2d');
-  if (!g) return null;
+  const g0 = cv.getContext('2d');
+  if (!g0) return null;
+  // (painted through inkContext: the square keeps the box its paint reaches, squareInk; one whose paint reached nothing is never stamped)
+  const ink = inkContext(g0);
+  const g = ink.ctx;
   g.imageSmoothingEnabled = true;
   g.imageSmoothingQuality = 'high';
   g.setTransform(scale, 0, 0, scale, -(x - CHUNK_PAD) * scale, -(y - CHUNK_PAD) * scale);
@@ -2523,13 +2536,26 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   // all painted yet keeps one gradient a bank, PERFORMANCE-RULES §8's per-frame limit)
   if (groundLook === 'bough') {
     drawBoughGround(g, banks, boughJoins, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300 }, true);
-    return cv;
+  } else {
+    groundDepth = groundLine(banks, groundCeilings(platforms, banks));
+    drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
+    groundDepth = null;
   }
-  groundDepth = groundLine(banks, groundCeilings(platforms, banks));
-  drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
-  groundDepth = null;
+  squareInk.set(cv, ink.box(INK_MARGIN));
   return cv;
 }
+/** (TEST, tools: the painted squares with their scale and ink box, to read that every pixel left undrawn is clear) */
+export function groundSquaresInk(): Array<{ k: string; cv: HTMLCanvasElement; s: number; box: InkBox | null | undefined; pad: number; chunk: number }> {
+  const c = chunks;
+  if (!c) return [];
+  const out = [];
+  for (const [k, cv] of c.tiles) if (cv) out.push({ k, cv, s: c.at.get(k) ?? 0, box: squareInk.get(cv), pad: CHUNK_PAD, chunk: CHUNK });
+  return out;
+}
+/** each painted square's ink box (inkContext, its own pixels), or null where its paint reached nothing: that square is not stamped */
+const squareInk = new WeakMap<HTMLCanvasElement, InkBox | null>();
+/** clear pixels kept round a square's ink box (the pixel check reads that no paint lies outside it: inkverify.cjs) */
+const INK_MARGIN = 4;
 
 /** a platform the branch loop may draw as a PERCH (drawPerchArt) over a climb's top: its own filter (R-165.687) */
 function perchable(p: Platform): boolean {

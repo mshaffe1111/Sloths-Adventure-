@@ -54,7 +54,7 @@ export async function climbDownWait(id: string, layout: number, setting: 'normal
   // (the first way-down trunk with a floor at its top, the floor nearest it; he stands 30 px from the trunk, on the floor's side:
   // climbDownLesson.test's and shots31.mjs's pick)
   const P = sim.platforms.filter((p) => !p.broken);
-  const v = (e.vines as Array<{ x: number; topY: number }>).filter((q) => wayDownTrunk(q as never, P)).sort((a, b) => a.topY - b.topY)[0];
+  const v = (e.vines as Array<{ x: number; topY: number }>).filter((q) => wayDownTrunk(q as never, P, e.mode.travel)).sort((a, b) => a.topY - b.topY)[0];
   if (!v) return null;
   const off = (p: { x: number; width: number }) => Math.max(0, p.x - v.x, v.x - (p.x + p.width));
   const floor = P.filter((p) => Math.abs(p.y - v.topY) <= 14).sort((a, b) => off(a) - off(b))[0];

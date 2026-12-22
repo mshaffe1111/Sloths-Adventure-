@@ -1,0 +1,237 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 200,
+   "y": 6400,
+   "g": 0.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 200,
+   "y": 6400,
+   "g": 1.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 200,
+   "y": 6400,
+   "g": 1.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 309,
+   "y": 6400,
+   "g": 2.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 13,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 457,
+   "y": 6400,
+   "g": 2.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 29,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 595,
+   "y": 6400,
+   "g": 3.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 44,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 733,
+   "y": 6400,
+   "g": 3.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 59,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 872,
+   "y": 6400,
+   "g": 4.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 74,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 1019,
+   "y": 6400,
+   "g": 4.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 90,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 1157,
+   "y": 6400,
+   "g": 5.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 105,
+   "done": "PB_STOP",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  }
+ ],
+ "said": [
+  "2.6s x457: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!"
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "lives": [],
+  "hits": [],
+  "respawns": 0,
+  "beads": {
+   "fetch": 0,
+   "refetch": 0,
+   "set": 0,
+   "toss": 0,
+   "throw": 0,
+   "cradle": 0
+  },
+  "t0": 1.6666666666666685,
+  "text": "×3\n300"
+ }
+}

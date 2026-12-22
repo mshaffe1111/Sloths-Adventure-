@@ -1,0 +1,25 @@
+castBots 4-7, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 142.2 s (min 141.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 0; time median 159.6 s (min 158.7); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/40; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: shrine rescued x2  (seeds 2,5,8,11,14,17,20,23,26,29,32,35,38,3,6,9,12,15,18,21,24,27,30,33,36,39,1,4,7,10,13,16,19,22,25,28,31,34,37,40)
+        rescued at: x 30253 (fell back down from here 3 times) 40; x 44816 (fell back down from here 3 times) 40
+adult  easy   PASS 0/40; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 40: shrine rescued x1  (seeds 2,5,8,11,14,17,20,23,26,29,32,35,38,3,6,9,12,15,18,21,24,27,30,33,36,39,1,4,7,10,13,16,19,22,25,28,31,34,37,40)
+        rescued at: x 30255 (fell back down from here 3 times) 23; x 30262 (fell back down from here 3 times) 17
+child  normal PASS 29/40; under the floor 0; time median 267.4 s (min 243.3); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 11: shrine rescued x1  (seeds 11,14,20,23,6,36,1,10,19,22,40)
+        rescued at: x 45877 (on a vine at 45926,5606 with no way on) 2; x 45811 (on a vine at 45926,5654 with no way on) 1; x 45773 (on a vine at 45926,5687 with no way on) 1; x 45811 (on a vine at 45926,5658 with no way on) 1; x 45858 (on a vine at 45926,5618 with no way on) 1; x 45801 (on a vine at 45926,5661 with no way on) 1; x 45744 (on a vine at 45926,5705 with no way on) 1; x 45801 (on a vine at 45926,5666 with no way on) 1; x 45735 (on a vine at 45926,5717 with no way on) 1; x 45792 (on a vine at 45926,5673 with no way on) 1
+child  easy   PASS 38/40; under the floor 0; time median 227.9 s (min 198.1); hits 1 lives 0 (other 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 33,22)
+        rescued at: x 31256 (on a vine at 31426,6212 with no way on) 1; x 31228 (on a vine at 31426,6212 with no way on) 1
+middle normal PASS 35/40; under the floor 0; time median 195.1 s (min 175.6); hits 1 lives 0 (other 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 5: shrine rescued x1  (seeds 23,29,15,36,31)
+        rescued at: x 45830 (on a vine at 45926,5643 with no way on) 1; x 45877 (on a vine at 45926,5607 with no way on) 1; x 45868 (on a vine at 45926,5613 with no way on) 1; x 45811 (on a vine at 45926,5390 with no way on) 1; x 45868 (on a vine at 45926,5614 with no way on) 1
+middle easy   PASS 39/40; under the floor 0; time median 194.3 s (min 172.8); hits 10 lives 0 (other 10); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 19)
+        rescued at: x 45293 (on a vine at 45926,6036 with no way on) 1
+expert normal PASS 39/40; under the floor 0; time median 185.3 s (min 153.4); hits 1 lives 0 (other 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 18)
+        rescued at: x 45820 (on a vine at 45926,5386 with no way on) 1
+EXIT 0

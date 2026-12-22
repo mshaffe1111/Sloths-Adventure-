@@ -1,0 +1,5 @@
+3-4: reach 100.5 s; onVictory {"timeSec":100,"gameTime":100.5,"exitHeld":0}; frames a piece held the exit 0; CARD = REACH (+-0.5 s, the round)
+3-3: reach 100.5 s; onVictory {"timeSec":100,"gameTime":100.5,"exitHeld":0}; frames a piece held the exit 0; CARD = REACH (+-0.5 s, the round)
+3-7: reach 100.5 s; onVictory {"timeSec":100,"gameTime":100.5,"exitHeld":0}; frames a piece held the exit 0; CARD = REACH (+-0.5 s, the round)
+4-7: reach 100.5 s; onVictory {"timeSec":100,"gameTime":105.07,"exitHeld":4.57}; frames a piece held the exit 136; CARD = REACH (+-0.5 s, the round)
+EXIT 0

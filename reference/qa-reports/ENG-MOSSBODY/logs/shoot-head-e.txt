@@ -1,0 +1,3 @@
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-head/4-7-easy-lipE-catch-upright.jpg {"x":43080,"y":9380,"grounded":true}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-head/4-7-easy-lipE-catch-sideways.jpg {"x":43080,"y":9380,"grounded":true}
+EXIT 0

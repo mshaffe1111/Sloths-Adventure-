@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: a boulder in the channel dries the fall; rolled back out, the fall pours again
+ok 1 - a boulder in the channel dries the fall; rolled back out, the fall pours again
+  ---
+  duration_ms: 0.63363
+  type: 'test'
+  ...
+# Subtest: a surge fall pours, eases (the warning), then goes quiet, on its own rhythm
+ok 2 - a surge fall pours, eases (the warning), then goes quiet, on its own rhythm
+  ---
+  duration_ms: 0.171797
+  type: 'test'
+  ...
+# Subtest: the pool drains slowly after its fall is plugged, and its log sinks with it
+ok 3 - the pool drains slowly after its fall is plugged, and its log sinks with it
+  ---
+  duration_ms: 0.129666
+  type: 'test'
+  ...
+# Subtest: pouring water pushes him down in the air and slows his walk; a trickle does nothing
+ok 4 - pouring water pushes him down in the air and slows his walk; a trickle does nothing
+  ---
+  duration_ms: 0.473096
+  type: 'test'
+  ...
+# Subtest: inside a fall means between its edges and overlapping its height
+ok 5 - inside a fall means between its edges and overlapping its height
+  ---
+  duration_ms: 0.077861
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 151.570143
+EXIT 0

@@ -8,6 +8,7 @@
  * on screen, with no allocations.
  */
 import type { GuideView } from '../../game/dotGuideView.ts';
+import { viewLeft, viewRight } from '../../game/heroPoint.ts';
 
 /** how see-through a faded piece is (hud.css .vh-see), and the goal counter's floor: it is read at a glance, so it never fades past
  *  this (hud.css .vh-goal.vh-see; QA v198, 5-5 sideways: faded over a log the counter was nearly unreadable) */
@@ -38,8 +39,8 @@ export function needsUnder(v: GuideView, x0: number, y0: number, x1: number, y1:
   const wy0 = v.camY + y0 / z;
   const wx1 = v.camX + x1 / z;
   const wy1 = v.camY + y1 / z;
-  // Pokey (x is his left edge, y his feet)
-  if (over(v.px, v.py - v.ph, v.px + v.pw, v.py, wx0, wy0, wx1, wy1)) return true;
+  // Pokey (px his middle, py his feet: heroPoint.ts)
+  if (over(viewLeft(v), v.py - v.ph, viewRight(v), v.py, wx0, wy0, wx1, wy1)) return true;
   for (let i = 0; i < v.collectibles.length; i++) {
     const c = v.collectibles[i];
     if (c.collected || c.hidden) continue;

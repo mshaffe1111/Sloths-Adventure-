@@ -54,7 +54,7 @@ export function ownPetals(st: GeneratedStage & { proto: ProtoExtras }): void {
     }
   }
   // (none the level check cannot reach)
-  const bad = new Set(badPickups({ platforms: st.platforms, vines: st.vines, waterY: st.waterY }, st.collectibles).filter(isPet));
+  const bad = new Set(badPickups({ platforms: st.platforms, vines: st.vines, waterY: st.waterY, moss: st.moss }, st.collectibles).filter(isPet));
   st.collectibles = st.collectibles.filter((c) => !bad.has(c));
 }
 

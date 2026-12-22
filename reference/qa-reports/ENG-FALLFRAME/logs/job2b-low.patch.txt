@@ -1,0 +1,12 @@
+diff --git a/src/game/w4FallsArt.ts b/src/game/w4FallsArt.ts
+index 89ea81916..9b3cd12e5 100644
+--- a/src/game/w4FallsArt.ts
++++ b/src/game/w4FallsArt.ts
+@@ -209,6 +209,7 @@ export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow:
+   ctx.rect(w.x - 80, w.top, w.width + 160, w.bottom - w.top);
+   ctx.clip();
+   ctx.globalAlpha = alpha * Math.min(1, flow * 1.4);
++  ctx.imageSmoothingQuality = 'low';
+   const all = bodies(w.x, w.width);
+   for (const b of all) {
+     const f = FALL_FRAMES[b.n];

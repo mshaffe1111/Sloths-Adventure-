@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: 4-7's shape: the wayside card cut by the level's teach line, he runs on 9,000 px: it is not said again
+ok 1 - 4-7's shape: the wayside card cut by the level's teach line, he runs on 9,000 px: it is not said again
+  ---
+  duration_ms: 30.76984
+  type: 'test'
+  ...
+# Subtest: pin: a wayside card cut before Dot has landed with it (never on screen) still comes next, wherever he is (queueThree 4c)
+ok 2 - pin: a wayside card cut before Dot has landed with it (never on screen) still comes next, wherever he is (queueThree 4c)
+  ---
+  duration_ms: 22.990288
+  type: 'test'
+  ...
+# Subtest: pin: cut near its spot (he stands while the teach line is read), it still comes back once, within LATE.px of where it went up
+ok 3 - pin: cut near its spot (he stands while the teach line is read), it still comes back once, within LATE.px of where it went up
+  ---
+  duration_ms: 15.830498
+  type: 'test'
+  ...
+# Subtest: item 3: the wayside card waits for the level's teach line laid just ahead, then shows once, whole, after it
+ok 4 - item 3: the wayside card waits for the level's teach line laid just ahead, then shows once, whole, after it
+  ---
+  duration_ms: 11.466889
+  type: 'test'
+  ...
+# Subtest: item 3 pin: with no level line laid ahead, the wayside card starts at once, as before
+ok 5 - item 3 pin: with no level line laid ahead, the wayside card starts at once, as before
+  ---
+  duration_ms: 14.546282
+  type: 'test'
+  ...
+# Subtest: item 3 guard (the lead 3:57 PM): a held wayside card never starts within the goal lesson's ask distance of the door
+ok 6 - item 3 guard (the lead 3:57 PM): a held wayside card never starts within the goal lesson's ask distance of the door
+  ---
+  duration_ms: 21.437114
+  type: 'test'
+  ...
+# Subtest: the lead 3:38 (whole, exactly once): a wayside card on screen 4 s, cut by a first-time lesson that is not a hazard (4-7's climb tip), is not said again 5,000 px on
+ok 7 - the lead 3:38 (whole, exactly once): a wayside card on screen 4 s, cut by a first-time lesson that is not a hazard (4-7's climb tip), is not said again 5,000 px on
+  ---
+  duration_ms: 7.262311
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 502.435267
+EXIT 0

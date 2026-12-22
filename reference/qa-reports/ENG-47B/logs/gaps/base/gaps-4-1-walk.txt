@@ -1,0 +1,4 @@
+frame gaps upright normal: n 1135 over 19.1 s, median 17 ms p95 17 ms max 83 ms, over 50 ms 1
+frame gaps sideways normal: n 1145 over 19.1 s, median 17 ms p95 17 ms max 33 ms, over 50 ms 0
+EXIT 0
+EXIT 0

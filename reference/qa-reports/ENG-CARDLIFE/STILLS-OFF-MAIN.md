@@ -12,3 +12,14 @@ These report files were left out when ENG-CARDLIFE (`7d24f2618`) was squashed in
 - `stills/up-head-1-way-up-x15626.jpg` (113448 B)
 - `stills/up-head-2-way-left-read-x16820.jpg` (107373 B)
 - `stills/up-head-3-rock-card-x20576.jpg` (125001 B)
+
+## REL-49 (0.10.17), M1: the 4-7 line, from t-eng-soilseam tip ef891f607
+Each file below stays on that line's history (git show ef891f607:reference/qa-reports/ENG-CARDLIFE/<path>); it is not on main.
+- stills/side-base-way-still-up-x18595.jpg (160924 B)
+- stills/side-head-1-way-up-x15524.jpg (150472 B)
+- stills/side-head-2-way-left-read-x16617.jpg (134576 B)
+- stills/side-head-3-rock-card-x20530.jpg (156797 B)
+- stills/up-base-way-still-up-x18572.jpg (130077 B)
+- stills/up-head-1-way-up-x15626.jpg (113448 B)
+- stills/up-head-2-way-left-read-x16820.jpg (107373 B)
+- stills/up-head-3-rock-card-x20576.jpg (125001 B)

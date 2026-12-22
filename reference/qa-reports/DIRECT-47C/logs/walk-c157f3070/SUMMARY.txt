@@ -1,0 +1,23 @@
+start 5:51 PM head c157f3070cf96e1ae85db7826c71492e7294c39b
+src/audio/loops.test.ts EXIT 0 1s tests=8 pass=8 fail=0  
+src/audio/scoreDrama.test.ts EXIT 0 2s tests=13 pass=13 fail=0  
+src/components/bossCards.test.ts EXIT 0 2s tests=2 pass=2 fail=0  
+src/components/mapStars.test.ts EXIT 0 1s tests=1 pass=1 fail=0  
+src/components/hud/purgeCard.test.ts EXIT 0 4s tests=5 pass=5 fail=0  
+src/game/artDress.test.ts EXIT 0 32s tests=7 pass=7 fail=0  
+src/game/ascentFair.test.ts EXIT 0 38s tests=4 pass=4 fail=0  
+src/game/botsLikePerson.test.ts EXIT 0 13s tests=10 pass=10 fail=0  
+src/game/brokenRow.test.ts EXIT 0 5s tests=5 pass=5 fail=0  
+src/game/cameraFollow.test.ts EXIT 0 1s tests=14 pass=14 fail=0  
+src/game/cardLife.test.ts EXIT 0 2s tests=6 pass=6 fail=0  
+src/game/cameraBounce.test.ts EXIT 0 5s tests=2 pass=2 fail=0  
+src/game/climbTime.test.ts EXIT 0 7s tests=5 pass=5 fail=0  
+src/game/directLevel47.test.ts EXIT 0 5s tests=12 pass=12 fail=0  
+src/game/dotGuide.test.ts EXIT 0 2s tests=28 pass=28 fail=0  
+src/game/directLevel32.test.ts EXIT 0 17s tests=22 pass=22 fail=0  
+src/game/dotOutKnot.test.ts EXIT 0 30s tests=1 pass=1 fail=0  
+src/game/dotTips.test.ts EXIT 0 37s tests=14 pass=14 fail=0  
+src/game/easyMode.test.ts EXIT 0 330s tests=6 pass=6 fail=0  
+src/game/engineClock.test.ts EXIT 0 3s tests=2 pass=2 fail=0  
+src/game/finds.test.ts EXIT 0 89s tests=7 pass=7 fail=0  
+tools/inspect/rescueWait.test.ts EXIT 0 22s tests=1 pass=1 fail=0  

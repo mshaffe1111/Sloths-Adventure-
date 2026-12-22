@@ -1,0 +1,18 @@
+  2.77 single from 779,1000 hold 0.21 up 0.00 -> 954,1019 ok
+  8.47 single from 2696,1120 hold 0.26 up 0.09 -> 2888,1184 FELL BACK
+  20.70 single from 7680,2240 hold 0.21 up 0.00 -> 7874,2309 FELL BACK
+  25.73 single from 9590,2480 hold 0.07 up 0.20 -> 9717,2535 ok
+  32.17 single from 11832,2830 hold 0.40 up 0.00 -> 12044,2931 FELL BACK
+  36.53 single from 13299,3170 hold 0.14 up 0.12 -> 13473,3231 FELL BACK
+  48.03 single from 17104,4000 hold 0.09 up 0.00 -> 17224,4000 ok
+  56.30 single from 19950,4830 hold 0.13 up 0.19 -> 20088,4830 ok
+  58.07 single from 20429,4830 hold 0.07 up 0.00 -> 20576,4886 ok
+  64.53 single from 22813,5490 hold 0.11 up 0.16 -> 22971,5538 ok
+  73.20 single from 25750,5880 hold 0.28 up 0.10 -> 25880,5915 ok
+  95.30 single from 32266,5790 hold 0.11 up 0.00 -> 32422,5848 ok
+  116.07 single from 35497,3430 hold 0.10 up 0.00 -> 35635,3463 ok
+  131.33 single from 41292,5000 hold 0.10 up 0.12 -> 41438,5061 FELL BACK
+castBots 4-7, seeds 1; the floor 120 s (STAGE-RULES.md:77)
+kid    easy   PASS 0/1; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 1)
+        rescued at: x 47853 (fell back down from here 3 times) 1

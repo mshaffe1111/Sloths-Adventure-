@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
+ok 1 - a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
+  ---
+  duration_ms: 137.127078
+  type: 'test'
+  ...
+# Subtest: a World 4 thin shelf's soil body is opaque to its foot: its only fade is its last few px, its underside shaded
+not ok 2 - a World 4 thin shelf's soil body is opaque to its foot: its only fade is its last few px, its underside shaded
+  ---
+  duration_ms: 2.192768
+  type: 'test'
+  location: '/tmp/claude-0/s/416289399975/wt1/src/game/lipShelf.test.ts:111:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    shelf 9401: its alpha fades from 32 px under the walk line (to 62): see-through over the mist
+    shelf 9402: its alpha fades from 32 px under the walk line (to 62): see-through over the mist
+    + actual - expected
+    
+    + [
+    +   'shelf 9401: its alpha fades from 32 px under the walk line (to 62): see-through over the mist',
+    +   'shelf 9402: its alpha fades from 32 px under the walk line (to 62): see-through over the mist'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'shelf 9401: its alpha fades from 32 px under the walk line (to 62): see-through over the mist'
+    1: 'shelf 9402: its alpha fades from 32 px under the walk line (to 62): see-through over the mist'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/416289399975/wt1/src/game/lipShelf.test.ts:162:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 262.103672

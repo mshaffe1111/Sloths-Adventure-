@@ -75,6 +75,8 @@ import { inFall, type Waterfall } from '../../src/game/waterfalls.ts';
 import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
+import { MOSS, mossAt, mossJump, mossS, mossStep, type MossPath, type MossRide } from '../../src/game/mossSlide.ts';
+import { mossFlight } from '../../src/game/mossReach.ts';
 import { CRADLE, KIT, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
@@ -1696,6 +1698,8 @@ export const LEAF_HOLD = { vy: 150, age: 0.4 } as const;
  *  the rule alone let go, folded it, and opened it again, frame after frame: 4-85's kid fluttered down short into the moss, ENG-42A P8) */
 /** a far side at most this far under his ledge (px) is read for a double by a bot that knows the leaf (jumpFor) */
 const LEAF_LOW = 200;
+/** riding moss (mossRide): faster than this (px/s) along the route's way is a ride, never a fall back */
+const MOSS_RIDE_MOVING = 60;
 /** a crumble keeps the pad pause (padPause) only when it still has this long (s) past the beat before it gives */
 const CRUMBLE_BEAT = 0.4;
 /** a vine he holds (followVine): a route point within `across` px of its x is on it; one at most `below` px under his feet is not behind
@@ -1708,6 +1712,10 @@ const VINE_FOLLOW = { across: 40, below: 40, look: 200, topBand: 80 } as const;
 const BACK_OUT = { deep: 200, ledge: 40, at: 8, give: 12 } as const;
 /** a drop under him this deep or more (px) is one a bot that knows the leaf keeps Jump held over (overDeep) */
 const LEAF_DEEP = 180;
+/** a rock across a slope is jumped when he is this many seconds from it at his speed (the window that clears it on both settings, 4-41: 0.15-0.35 s Normal, 0.2-0.35 Easy; aimed at its far end, so a thumb a frame or two late still clears it: child Easy seed 12 pressed at 0.22 and was late) */
+const MOSS_ROCK_JUMP = [0.26, 0.32] as const;
+/** … and Jump held that long (s): a full jump's rise */
+const MOSS_ROCK_HOLD = 0.3;
 /** a walk-off's floor carries his way on when a route point within this far of him (px, along x) lies on its top (fallsOntoWay) */
 const LEAF_STEP = 400;
 /** riding a lift, a rise faster than this (px/s) is still rising: he keeps off a ledge still over him (liftHold) */
@@ -4218,6 +4226,9 @@ export class FirstTimerRun {
   /** what he means to do this frame (before the thumb's own fumbles) */
   private intend(): Pad {
     const sim = this.sim, p = sim.p, e = this.e, t = this.t, who = this.who;
+    // (the moss: a rock coming while he is still in the air, mossAirRock)
+    const airRock = this.mossAirRock();
+    if (airRock) return airRock;
     // (SKILLS.reAim's honest aim, the child only: the log he stands on and his reaction, read by every wait's draw (WaitAim.fresh))
     {
       const on = p.grounded ? sim.platforms.find((q) => q.id === e.standingOnId) : undefined;
@@ -4324,6 +4335,9 @@ export class FirstTimerRun {
     const fdir: -1 | 1 = dir === 0 ? (p.facing >= 0 ? 1 : -1) : dir;
     const side = (d: -1 | 0 | 1): Pad => (d > 0 ? { right: true } : d < 0 ? { left: true } : {});
     this.takeIn();
+    // THE MOSS SLIDE (ENG-47A; mossSlide.ts): on a moss run the slide is the ground's; thrown off a lip over a gap, the leaf (rideMoss)
+    const rm = this.rideMoss(fdir) ?? this.dropToMoss(tgt, fdir);
+    if (rm) return rm;
     this.hiding = false;
     this.fetching = false;
     this.helpWorking = false;
@@ -4560,6 +4574,11 @@ export class FirstTimerRun {
         j.hold = age + (j.hold2 !== undefined && !j.bounced ? j.hold2 : h2);
       }
       if (this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && ((p.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || this.leafOpen() || this.overDeep())) out.jump = this.leafWant = true;
+      // (the jump's own hold over, the leaf is let go over the floor he means to land on: a short drop under him (not overDeep) on the
+      //  way on (fallsOntoWay). Kept open to the ground, it floated him on over 4-9 ring 2's 130 px crumbling stones at a run (kid Easy 7:
+      //  x 10,162 still 11 px over the first stone's top past its end at 10,150) into the zone, three times, rescued. A person hopping
+      //  stones lets go over the stone; DIRECT-49's scripted thumb (runC-thumb.txt: hold right, jump at each edge) crosses them. ENG-BOTS1 job 6)
+      if (this.leafWant && age >= j.hold && this.leafDrop()) out.jump = this.leafWant = false;
       return out;
     }
 
@@ -8600,7 +8619,20 @@ export class FirstTimerRun {
     const p = this.sim.p;
     let below = Infinity;
     for (const q of this.sim.platforms) if (!q.broken && q.x <= p.x && q.x + q.width >= p.x && q.y >= p.y - 1) below = Math.min(below, q.y - p.y);
+    // (a moss run's surface under him is ground he comes down on, as a floor is: over a slope he is not over a drop. Read as a drop, the
+    //  leaf's flick off the moss's run-up was spent as his second jump and set him down a rock's window late: 4-41 middle Easy seed 1, once
+    //  the leaf was his from the start (taughtBefore), ENG-47B)
+    for (const m of (this.e as unknown as { mossPaths?: MossPath[] }).mossPaths ?? []) {
+      if (p.x < m.x0 || p.x > m.x1) continue;
+      const y = mossAt(m, mossS(m, p.x)).y;
+      if (y >= p.y - 1) below = Math.min(below, y - p.y);
+    }
     return below >= LEAF_DEEP;
+  }
+
+  /** over the floor he means to land on (job 6): no deep drop under him, and that floor carries his way on */
+  private leafDrop(): boolean {
+    return !this.overDeep() && this.fallsOntoWay();
   }
 
   /** a plain fall from here lands him on his way on (SKILLS.leafStepOff): the nearest floor under him, and the route's next points (within
@@ -8620,6 +8652,157 @@ export class FirstTimerRun {
   }
 
   /** his leaf is open now (engine.ts glide: held Jump on a fall): he keeps it held to the ground (LEAF_HOLD) */
+  /** pressed and held at a lip over a gap (rideMoss): kept held to the ground, the leaf open over the gap */
+  private mossLeaf = false;
+  /** a rock's jump held until (game time, s): rideMoss */
+  private mossHoldTill = -1;
+
+  /**
+   * RIDING THE MOSS (ENG-47A piece 1's bot skill). On a slope he presses nothing (left and right do nothing there; the slope is his
+   * speed). Stopped, or at walking pace, on level moss (a rest pool) he walks the way on. At a LIP (the step that throws him off the run)
+   * with a drop under the throw deeper than LEAF_DEEP, a bot told of the leaf presses Jump there and keeps it held to the ground, as the
+   * lesson says ("flick up, then keep your thumb on the glass"); one not told rides off. At a lip where a jump comes down on a ledge with
+   * pickups still lying on it (the HIGH ROAD, ENG-47A piece 2: he sees the petals up there), he presses Jump at the lip and holds it.
+   * Null off the moss and not in a lip's flight.
+   */
+  private rideMoss(fdir: -1 | 1): Pad | null {
+    const e = this.e as unknown as { mossRide?: MossRide | null; mossPaths?: MossPath[]; easy?: boolean };
+    const p = this.sim.p;
+    // (a rock's jump: the thumb kept on the glass a moment, a full jump: a tap's short hop does not clear a rock lying on the slope)
+    if (this.t < this.mossHoldTill && !p.grounded && !p.climbing && !p.hanging) return { jump: true };
+    if (this.mossLeaf) {
+      if (p.grounded || p.climbing || p.hanging) this.mossLeaf = false;
+      else return { jump: true, ...(p.vx > 20 ? { right: true } : p.vx < -20 ? { left: true } : {}) };
+    }
+    const r = e.mossRide, paths = e.mossPaths;
+    if (!r || !paths) return null;
+    this.jump = null;
+    // (a rock across the slope ahead, its shadow seen or the rock down: a tap as it comes within MOSS_ROCK_JUMP of him, ENG-47A piece 4)
+    const rocks = (this.e as unknown as { pieces?: Array<{ kind: string; rocksNow?: (t: number, easy: boolean) => Array<{ x: number; phase: string; hit: boolean }> }> }).pieces?.find((k) => k.kind === 'moss')?.rocksNow?.(this.sim.t, !!e.easy) ?? [];
+    for (const k of rocks) {
+      if (k.hit || !(k.phase === 'warn' || k.phase === 'fall' || k.phase === 'lie')) continue;
+      const tta = (k.x - p.x) / (p.vx || 1e-9);
+      if (tta >= MOSS_ROCK_JUMP[0] && tta <= MOSS_ROCK_JUMP[1]) { this.mossHoldTill = this.t + MOSS_ROCK_HOLD; return { press: true, jump: true }; }
+    }
+    const here = mossAt(paths[r.run], r.s);
+    // (the next step on a copy: does it throw him?)
+    const next = mossStep(paths, { ...r }, { dir: 0, easy: !!e.easy }, DT);
+    // (the high road: a lip a few steps ahead, and a jump from here comes down on the ledge: pressed on the run-up, where the jump is
+    //  still a full one; from the crest's own arc it falls short)
+    let soon = false;
+    { const c = { ...r }; for (let k = 0; k < 4 && !soon; k++) soon = mossStep(paths, c, { dir: 0, easy: !!e.easy }, DT).kind === 'air'; }
+    if (soon && this.highRoad(paths, r, !!e.easy)) {
+      this.mossLeaf = true;
+      this.lastPress = this.t;
+      return { press: true, jump: true };
+    }
+    if (next.kind === 'air' && this.leafKnown()) {
+      const lx = next.x + Math.sign(next.vx) * 60;
+      let below = Infinity;
+      for (const q of this.sim.platforms) if (!q.broken && q.x <= lx && q.x + q.width >= lx && q.y >= next.y - 1) below = Math.min(below, q.y - next.y);
+      // (a moss run under the throw is ground he comes down on, as a floor is: a fork's inner lip, the run carrying on below it, is no lip
+      //  over a drop. Read as one, the leaf was pressed and held there and carried him over the low road, ENG-MOSSBODY; overDeep's rule)
+      for (const m of paths) if (lx >= m.x0 && lx <= m.x1) { const y = mossAt(m, mossS(m, lx)).y; if (y >= next.y - 1) below = Math.min(below, y - next.y); }
+      if (below >= LEAF_DEEP) {
+        this.mossLeaf = true;
+        this.lastPress = this.t;
+        return { press: true, jump: true };
+      }
+    }
+    if (Math.abs(Math.sin(here.a)) < MOSS.flat && Math.abs(r.v) < PHYS.maxRun) return fdir > 0 ? { right: true } : { left: true };
+    return {};
+  }
+
+  /**
+   * OFF A LEDGE ONTO THE MOSS (ENG-47A piece 2: the high road's ledge drops back onto the slide): standing on a ledge with the way on
+   * under it, he walks off the end that has a moss run under it nearer the way on, as a player does onto ground he can see. (The moss is
+   * no platform, so the bot's own drop rules saw an open drop there and hopped at its end; and the way on's point, on the route's line
+   * through the slope's rock under the ledge, turned him to and fro over it till he was rescued: 4-40's child, middle and expert bots.)
+   */
+  private dropToMoss(tgt: Pt | null, _fdir: -1 | 1): Pad | null {
+    const e = this.e as unknown as { mossRide?: unknown; mossPaths?: MossPath[] };
+    const p = this.sim.p, paths = e.mossPaths;
+    if (!paths?.length || e.mossRide || !p.grounded || !tgt || tgt.y < p.y + 60) return null;
+    const q = this.sim.platforms.find((r) => r.id === this.e.standingOnId);
+    if (!q) return null;
+    const ends = ([1, -1] as const).filter((d) => {
+      const past = (d > 0 ? q.x + q.width : q.x) + d * 30;
+      return paths.some((m) => past >= m.x0 && past <= m.x1 && mossAt(m, mossS(m, past)).y > q.y + 20);
+    });
+    if (!ends.length) return null;
+    // (the end his route LEADS to: the way it goes on from its point under him, past the ledge's length. The end nearest the route's point
+    //  under the ledge was the wrong one where the route runs on under it: 4-7's high shelf over the fork's low road, the point under its
+    //  left end; he walked off the left end, came down by the slope's foot under the shelf, and was flung back up onto it, 20 s a loop
+    //  till rescued, every bot (DIRECT-47, ENG-MOSSBODY))
+    const lead = this.routeLeads(q.width);
+    const near = (d: 1 | -1) => Math.abs((d > 0 ? q.x + q.width : q.x) - tgt.x);
+    const d = lead !== 0 && ends.includes(lead) ? lead : ends.reduce((a, b) => (near(b) < near(a) ? b : a));
+    // (and once off that end he goes on down to the moss: no jump back up to the ledge in the air, mossAirRock)
+    this.mossDrop = { dir: d, end: d > 0 ? q.x + q.width : q.x };
+    return d > 0 ? { right: true } : { left: true };
+  }
+  /** walked off a ledge's end down onto the moss (dropToMoss): the way he went and the end's x; cleared on the ground */
+  private mossDrop: { dir: 1 | -1; end: number } | null = null;
+
+  /** which way his route goes on from its point now: the first point after it more than `past` px away across (0: none that far) */
+  private routeLeads(past: number): -1 | 0 | 1 {
+    const pts = this.prog.pts, at = pts[this.prog.cur];
+    if (!at) return 0;
+    for (let i = this.prog.cur + 1; i < pts.length; i++) if (Math.abs(pts[i].x - at.x) > past) return pts[i].x > at.x ? 1 : -1;
+    return 0;
+  }
+
+  /**
+   * A ROCK COMING WHILE HE IS STILL IN THE AIR off the last one (rideMoss's rock skill, the second jump): low over the moss with the next
+   * rock lying in his way, the thumb off the glass a frame, then the second jump in the same window. (A long leaf off one rock set him
+   * down just short of the next, too late to jump it from the ground: 4-41 child Easy seed 12.) Asked first in intend: the air's own
+   * rules return before rideMoss is asked
+   */
+  private mossAirRock(): Pad | null {
+    const e = this.e as unknown as { mossPaths?: MossPath[]; easy?: boolean };
+    const p = this.sim.p;
+    if (!e.mossPaths?.length) return null;
+    // (off a ledge's end down to the moss, dropToMoss: on down, the way he walked off until he is clear of the end, then nothing pressed;
+    //  never the second jump back up onto the ledge toward the route's point under it: 4-7's high shelves, ENG-MOSSBODY)
+    if (this.mossDrop) {
+      const on = !!(this.e as unknown as { mossRide?: unknown }).mossRide;
+      if (p.grounded || p.climbing || p.hanging || on) this.mossDrop = null;
+      else {
+        const clear = (p.x - this.mossDrop.end) * this.mossDrop.dir > 30;
+        return clear ? {} : this.mossDrop.dir > 0 ? { right: true } : { left: true };
+      }
+    }
+    // (a rock's jump, held a moment from its press, in the air too)
+    if (this.t < this.mossHoldTill && !p.grounded && !p.climbing && !p.hanging) return { jump: true };
+    if (!p.grounded && !p.climbing && !p.hanging && p.jumpsLeft > 0) {
+      const rocks = (this.e as unknown as { pieces?: Array<{ kind: string; rocksNow?: (t: number, easy: boolean) => Array<{ x: number; land: number; phase: string; hit: boolean }> }> }).pieces?.find((k) => k.kind === 'moss')?.rocksNow?.(this.sim.t, !!e.easy) ?? [];
+      for (const k of rocks) {
+        const tta = (k.x - p.x) / (p.vx || 1e-9);
+        if (k.hit || !['warn', 'fall', 'lie'].includes(k.phase) || k.land - p.y >= 90) continue;
+        // (the thumb off the glass first, a frame before: a press is a new touch, never one held on from the leaf)
+        if (tta > MOSS_ROCK_JUMP[1] && tta <= MOSS_ROCK_JUMP[1] + 0.06) { this.mossLeaf = false; return {}; }
+        if (tta >= MOSS_ROCK_JUMP[0] - 0.04 && tta <= MOSS_ROCK_JUMP[1]) { this.mossHoldTill = this.t + MOSS_ROCK_HOLD; this.mossLeaf = false; return { press: true, jump: true }; }
+      }
+    }
+    // (in the air low over a slope, off a rock's jump: the thumb off the glass, he comes down on the moss; no second jump, no leaf: over
+    //  a slope they only carry him past the next rock's window, in the air with nothing left: 4-41 child Easy seed 12)
+    if (!p.grounded && !p.climbing && !p.hanging && !this.mossLeaf && p.vy > 0) {
+      const under = (e.mossPaths ?? []).some((m) => p.x >= m.x0 && p.x <= m.x1 && mossAt(m, mossS(m, p.x)).y - p.y < 160);
+      if (under) return p.vx > 20 ? { right: true } : p.vx < -20 ? { left: true } : {};
+    }
+    return null;
+  }
+
+  /** a jump off the moss here comes down on a ledge with a pickup still on it (rideMoss: the high road at a lip) */
+  private highRoad(paths: MossPath[], r: MossRide, easy: boolean): boolean {
+    const sim = this.sim, here = mossAt(paths[r.run], r.s), j = mossJump(paths, r, PHYS.jumpV);
+    const floors = sim.platforms.filter((q) => !q.broken && q.type !== 'bouncy').map((q) => ({ key: String(q.id), x: q.x, y: q.y, width: q.width }));
+    const f = mossFlight(paths, floors, here.x, here.y, j.vx, j.vy, true, -PHYS.cutV + Math.min(0, j.vy), { easy, leaf: this.leafKnown(), bodyW: sim.p.width, foot: sim.stage.config.levelHeight + 100, deep: Infinity });
+    if (!f || !('floor' in f)) return false;
+    const q = sim.platforms.find((p) => String(p.id) === f.floor)!;
+    return sim.collectibles.some((c) => !c.collected && c.type !== 'exit_totem' && c.x >= q.x && c.x <= q.x + q.width && q.y - c.y >= -10 && q.y - c.y <= 120);
+  }
+
   private leafOpen(): boolean {
     return !!(this.e as unknown as { glide?: { on?: boolean } }).glide?.on;
   }
@@ -9157,6 +9340,25 @@ export class FirstTimerRun {
   }
 
   /**
+   * RIDING MOSS FORWARD (ENG-BOTS1 job 7): grounded on a moss run (the engine's mossPaths, World 4's slide), still moving the way the route
+   * runs from his place on it. The off-route rewind read the ride through a dip as falls back where the route's next point past the dip
+   * sits lower (4-7's last run, ending on lip F over a catch: kid and adult Easy 0/40, 'fell back down from here 3 times' at x ~47,074,
+   * rescued at 47,853, riding at vx 509 -> 476 with no input). A person just rides it. Only the COUNT is skipped: the rewind still finds his
+   * place again (holding the rewind itself left his place behind a lip on Normal: every bot rescued at x ~40,355, 'an open drop ahead').
+   * Read structurally: a stage with no moss never has it
+   */
+  private mossRiding = false;
+  private mossRide(p: PlayerState): boolean {
+    if (!p.grounded || Math.abs(p.vx) < MOSS_RIDE_MOVING) return false;
+    const runs = (this.e as unknown as { mossPaths?: ReadonlyArray<{ x0: number; x1: number }> }).mossPaths ?? [];
+    if (!runs.some((m) => p.x >= m.x0 && p.x <= m.x1)) return false;
+    const pts = this.prog.pts, i = this.prog.cur;
+    if (!pts.length) return false;
+    const run = pts[Math.min(i + 10, pts.length - 1)].x - pts[Math.max(i - 10, 0)].x;
+    return run !== 0 && Math.sign(run) === Math.sign(p.vx);
+  }
+
+  /**
    * HIS PLACE FOLLOWS HIM UP A VINE (ENG-BOTS1 jobs 2-4). Progress.step follows him only VINE_FOLLOW.window points on, so a vine caught in
    * the AIR past that (4-7's 1,800 px catch vines: thrown off a lip, caught 46+ points on, cur 1310 at the lip x 30445 while he climbed at
    * 31426) or a vine the route does not run up (it arcs from the vine's foot to the ledge beside: 4-9's x 6000) left his place behind:
@@ -9195,6 +9397,8 @@ export class FirstTimerRun {
     const onLine = p.isVineSwinging && !!sim.vines.find((q) => q.id === p.swingVineId)?.line;
     let more = this.prog.step(onLine ? { x: p.x, y: p.y, hanging: true } : p);
     if (this.followVine(p)) more = true;
+    // (riding moss forward is never a fall back: job 7, mossRide. His place is still found again (the rewind), it is only not counted)
+    this.mossRiding = this.mossRide(p);
     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
     // landings: did the jump get him on?
     const held = p.climbing || p.isVineSwinging || p.hanging;
@@ -9256,7 +9460,11 @@ export class FirstTimerRun {
     const rides = this.sim.platforms.find((q) => q.id === this.e.standingOnId);
     const under = !(p.grounded && rides && (rides.type === 'moving' || rides.type === 'drift' || (rides as { wheel?: unknown }).wheel)) && this.prog.under(p);
     // (nor while he stands on a patience spot waiting for it, STILL_SKILL: a bud's pad lifts him onto the way, from under it)
-    if ((far || under) && !held && !onRun && !this.stillAim) {
+    // (nor on a ledge over the route he is walking off down onto the moss, dropToMoss: a high road's shelf over the low road is off the
+    //  way by its height, and each half second up there was counted a fall back; the slow child dawdling to its end was rescued at the
+    //  eighth, 4-7's second shelf, child Normal seed 8, ENG-MOSSBODY)
+    const leaving = p.grounded && !!this.mossDrop;
+    if ((far || under) && !held && !onRun && !this.stillAim && !leaving) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;
@@ -9265,7 +9473,7 @@ export class FirstTimerRun {
         // (a rewind by `under` alone is never counted as a fall-back: a hop's top pulls his place back up onto the leg over him
         //  (Progress.step), and counted, three hops were 'fell back down from here 3 times' and a rescue (2-6 adult N 33 -> 23); counted
         //  after a takeoff over 175 px up, falls the old rewind never saw (off under 260) became rescues (kid E 15 rows moved). BUILD-26f)
-        const fell = far;
+        const fell = far && !this.mossRiding;
         // (the same fall three times, never getting higher: noted as a loop and he is put past it, as the same death three times is.
         // bot-fix 2026-11-01: each fall moved his place back down the way, so the climb back up counted as progress and the 20 s clock
         // never ran out: on 1-4 he climbed and fell from the same branch every 24 s until the cap, and the run read "time")

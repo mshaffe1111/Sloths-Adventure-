@@ -32,9 +32,14 @@ import type { Collectible, Platform, Vine } from './types.ts';
 import { ORCHID, orchidAt, type Orchid } from './w5Kit.ts';
 import { PATIENCE, spotY, type PatienceSpot } from './patience.ts';
 import { nextWakeStart, type DiveRow } from './dive.ts';
+import { mossPath, mossAt, mossS, mossStep, type MossPath, type MossRide } from './mossSlide.ts';
+import { mossOutcomes, type ReachFloor } from './mossReach.ts';
+import { isEasy } from './difficulty.ts';
 import { NET, holdable, type Net } from './net.ts';
 import type { Slit } from './w4Net.ts';
 import { CAUGHT, caughtAt, knotSpotX, type DotKnot } from './w4Kit.ts';
+import { skipPieces } from './pieces/index.ts';
+import type { StagePiece } from './stagePiece.types.ts';
 import { awayLeft, CAP, type Capuchin, type CapState } from './capuchin.ts';
 import type { Waterfall } from './waterfalls.ts';
 import type { FruitTree } from './w4Play.ts';
@@ -129,6 +134,12 @@ interface MoveSpec {
   glide: boolean;
   /** steer toward this x in the air */
   aim: number;
+  /** a slide down the moss (viaMoss): the move goes on while he rides, and at a lip a gliding move presses Jump and holds it */
+  moss?: boolean;
+  /** how a gliding move on the moss takes its lip: 'press', Jump pressed the frame the slide throws him (a jump off the lip's own face,
+   *  mossJump: the slide's upward speed kept, as the ride bot presses); 'thrown', pressed the frame after (a jump in coyote time: the
+   *  better one off a crest on a down-slope, where the slide's speed is downward) */
+  lip?: 'press' | 'thrown';
   dir: -1 | 0 | 1;
   /** hold up in the air (to catch a trunk or a rope) */
   up?: boolean;
@@ -149,6 +160,8 @@ const SWING_MOMENTS = 6;
 
 const MAX_FRAMES = 150;
 const MAX_FRAMES_VIA = 330;
+/** a move that rides the moss may run this many frames more (a long slide, a stop on a rest pool and the walk on) */
+const MOSS_FRAMES = 900;
 /** a platform's top this much of whose width is under another solid block is not somewhere to stand */
 const STAND_MIN = 24;
 
@@ -212,6 +225,7 @@ export class RealReach {
       this.drafts.push({ x0: d.wake.x0, x1: d.wake.x1, top: d.wake.top, bottom: d.wake.bottom });
       this.wakeRow.push(i);
     });
+    this.mossPaths = (this.sim.stage.moss ?? []).map(mossPath);
     // a heart stays put while he is at full health (engine.ts), so he plays a heart short: every heart can then be picked up
     const frame = this.sim.frame.bind(this.sim);
     this.sim.frame = (pad?: Pad) => {
@@ -397,6 +411,10 @@ export class RealReach {
         sim.frame(hold ? {} : dir < 0 ? { left: true } : { right: true });
         this.frames++;
         const p = sim.p;
+        // (walked off the floor onto the moss at a run's ground end: the moss is the slide's, not this floor's stretch (viaMoss rides it).
+        //  Counted in, a floor's stretch took in a rest pool's level moss up to the slope, and a move aimed into it stopped him there on
+        //  the moss, short of the floor: 4-7's high-road shelves read as traps, ENG-MOSSEND)
+        if ((sim.e as unknown as { mossRide?: unknown }).mossRide) break;
         if (sim.died || !p.grounded || (sim.standingOn !== pl.id && sim.standingOn !== -1)) {
           // walked straight onto the next platform: it is found once this stretch is done
           if (p.grounded && !sim.died && sim.standingOn !== pl.id) this.pending.push({ id: sim.standingOn, x: p.x, fromId: pl.id, fromX: x });
@@ -594,7 +612,14 @@ export class RealReach {
     // (every move is played from a place on the way, before the shrine: the engine latches the exit once an earlier move reached it, and
     // with it latched every frame is the win again (isGameOver), which refuses every rope grab (engine updateRope). The trap search runs
     // after the shrine is reached, so a jump from a hung deck to the line over it was never caught there, though the engine allows it)
-    (sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached = false;
+    const latched = sim.e as unknown as { exitTotemReached: boolean; exitOn: boolean; pieces: StagePiece[] };
+    latched.exitTotemReached = false;
+    // (and a piece's played ending is over, as a tap ends it: latched, 4-7's last lip's sail into the white (edgeExitPiece) carried him on
+    //  every later move, from wherever he was put: every pickup tried after the shrine was reached read as missed, ENG-MOSSEND)
+    if (latched.exitOn) {
+      skipPieces(latched.pieces);
+      latched.exitOn = false;
+    }
     const pool = a.kind === 'p' ? (sim.w4?.w4?.pools ?? []).find((q: { platformId: number }) => q.platformId === a.id) : undefined;
     if (pool) {
       // a log on a pool rides the water: he stands on it and waits for it to lift him as high as it goes (4-3's tide pool)
@@ -663,11 +688,61 @@ export class RealReach {
     const u = m.via !== undefined ? this.drafts[m.via] : undefined;
     let ride = u ? 0 : 2;
     let slow = 0;
-    const limit = u ? MAX_FRAMES_VIA : MAX_FRAMES;
+    let limit = u ? MAX_FRAMES_VIA : MAX_FRAMES;
+    const eng = sim.e as unknown as { mossRide?: MossRide | null };
+    let rodeLast = false;
+    let lipPressed = false;
+    /** left the moss in this move (thrown, or jumped off it) and not down yet */
+    let offMoss = false;
     for (let f = 0; f < limit; f++) {
+      // (on the moss: the slide plays itself, left and right do nothing on a slope; stopped on level moss he walks for the aim. The move
+      //  goes on while he rides (MOSS_FRAMES more at most), and thrown off a lip a gliding move presses then and holds)
+      const riding = !!eng.mossRide;
+      if (riding) {
+        if (limit < MAX_FRAMES + MOSS_FRAMES) limit = MAX_FRAMES + MOSS_FRAMES;
+        const pad: Pad = {};
+        const want = Math.max(-PHYS.maxRun, Math.min(PHYS.maxRun, (m.aim - p.x) * 4));
+        if (want - p.vx > 30) pad.right = true;
+        else if (want - p.vx < -30) pad.left = true;
+        // (a gliding move that presses at the lip: the next step, on a copy, throws him; Jump pressed now, held from here)
+        if (m.glide && m.lip === 'press' && !lipPressed && mossStep(this.mossPaths, { ...eng.mossRide! }, { dir: pad.right ? 1 : pad.left ? -1 : 0, easy: isEasy() }, DT).kind === 'air') {
+          pad.press = true;
+          pad.jump = true;
+          lipPressed = true;
+        }
+        sim.frame(pad);
+        this.frames++;
+        if (air < 0) air = 0;
+        landedFor = 0;
+        rodeLast = !lipPressed;
+        offMoss = !eng.mossRide && !p.grounded;
+        if (c && c.collected) return { end: null, hit: true, died: false };
+        if (sim.died) return { end: null, hit: false, died: true };
+        if (p.grounded && !eng.mossRide && sim.standingOn >= 0) {
+          const pl = this.platformById(sim.standingOn);
+          if (pl) { end = this.standAnchor(pl, p.x); break; }
+        }
+        continue;
+      }
+      if (rodeLast && m.glide && m.lip !== 'press' && !p.grounded) {
+        // (thrown off the moss: the press at the lip, held from here)
+        rodeLast = false;
+        sim.frame({ press: true, jump: true });
+        this.frames++;
+        air = 1;
+        continue;
+      }
+      rodeLast = false;
+      if (p.grounded) offMoss = false;
       const pad: Pad = {};
       const steer = (aim: number) => {
-        const want = Math.max(-PHYS.maxRun, Math.min(PHYS.maxRun, (aim - p.x) * 4));
+        // (flung off the moss: the engine keeps a moss throw's speed unless pressed against (engine.ts mossCarry). Short of a floor he is
+        //  going to, nothing is pressed; past its edge, or for a pickup, his own speed is the cap, not his run's, so he brakes only where
+        //  he would overshoot. Capped at run speed, the way back was pressed against the throw and he fell short of a gap the engine
+        //  crosses: 4-7's 680 px leaf gap, ENG-MOSSEND)
+        if (offMoss && target.kind !== 'c' && (aim - p.x) * p.vx > 0 && (p.vx > 0 ? p.x < target.x0 : p.x > target.x1)) return;
+        const cap = offMoss ? Math.max(PHYS.maxRun, Math.abs(p.vx)) : PHYS.maxRun;
+        const want = Math.max(-cap, Math.min(cap, (aim - p.x) * 4));
         const d = want - p.vx;
         if (d > 30) pad.right = true;
         else if (d < -30) pad.left = true;
@@ -892,6 +967,39 @@ export class RealReach {
     return out;
   }
 
+  /** THE MOSS SLIDE (mossSlide.ts): the stage's runs, and per standing place the platforms a slide from it can bring him to (mossReach.ts
+   *  mossOutcomes, the level check's own flight of the slide: the engine then plays each move, this only says which are worth trying) */
+  private readonly mossPaths: MossPath[];
+  private readonly mossTo = new Map<string, Set<number>>();
+  private viaMoss(a: Anchor, t: Target): boolean {
+    if (!this.mossPaths.length || a.kind !== 'p') return false;
+    let to = this.mossTo.get(a.key);
+    if (!to) {
+      const sim = this.sim, A = a.a!, B = a.b!, y = a.y!;
+      const floors: ReachFloor[] = sim.platforms.filter((q) => !q.broken && q.type !== 'bouncy').map((q) => ({ key: String(q.id), x: q.x, y: q.y, width: q.width }));
+      const entries = [];
+      for (const [i, m] of this.mossPaths.entries()) {
+        const P = m.run.pts;
+        if (Math.abs(P[0].x - B) < 3 && Math.abs(P[0].y - y) < 1) entries.push({ run: i, s: 0.5, v: PHYS.maxRun * Math.cos(mossAt(m, 0.5).a) });
+        if (Math.abs(P[P.length - 1].x - A) < 3 && Math.abs(P[P.length - 1].y - y) < 1) entries.push({ run: i, s: m.len - 0.5, v: -PHYS.maxRun * Math.cos(mossAt(m, m.len - 0.5).a) });
+        // (off either end onto a run under it: on where the surface is under the end)
+        for (const ex of [A, B]) if (ex > m.x0 && ex < m.x1 && mossAt(m, mossS(m, ex)).y > y) entries.push({ run: i, s: mossS(m, ex), v: (ex === B ? 1 : -1) * PHYS.maxRun * 0.8 });
+      }
+      const atEnd = (run: number, end: 0 | 1) => {
+        const P = this.mossPaths[run].run.pts, q = end === 0 ? P[0] : P[P.length - 1];
+        const f = sim.platforms.find((p) => !p.broken && Math.abs(p.y - q.y) < 1 && q.x >= p.x - 1 && q.x <= p.x + p.width + 1);
+        return f ? String(f.id) : null;
+      };
+      const out = entries.length ? mossOutcomes(this.mossPaths, floors, entries, atEnd, { easy: isEasy(), leaf: this.hasGlide, bodyW: sim.p.width, foot: sim.stage.config.levelHeight + 100, deep: sim.stage.deepFall ?? Infinity, lift: (x, yy) => !!sim.w4?.inUpdraft(x, yy) }) : new Set<string>();
+      this.mossTo.set(a.key, (to = new Set([...out].map(Number))));
+    }
+    if (!to.size) return false;
+    if (t.kind === 'p') return t.id !== undefined && to.has(t.id);
+    // (a pickup: near a platform the slide reaches, or over a run he can come onto from here)
+    return [...to].some((id) => { const q = this.platformById(id); return !!q && t.x0 <= q.x + q.width + 150 && t.x1 >= q.x - 150 && q.y - t.y >= -14 && q.y - t.y <= 190; })
+      || this.mossPaths.some((m) => t.x0 >= m.x0 && t.x0 <= m.x1 && mossAt(m, mossS(m, t.x0)).y - t.y <= 130);
+  }
+
   private bound(a: Anchor, t: Target): boolean {
     // (a target deeper under him than the stage's deep fall is past a fall into the mist (w4Play deepFall: measured from the ground he
     // last stood on, and riding warm air touches no ground), never a way down: without this, 4-7's ledges a tier or two above counted
@@ -901,7 +1009,7 @@ export class RealReach {
       const { fy } = this.from(a, t);
       if (this.targetTop(t, fy) - fy > deep) return false;
     }
-    return this.boundPlain(a, t) || this.viaDrafts(a, t).length > 0;
+    return this.boundPlain(a, t) || this.viaDrafts(a, t).length > 0 || this.viaMoss(a, t);
   }
 
   /**
@@ -980,8 +1088,16 @@ export class RealReach {
         for (const k of [2, 30, 80]) for (const db of [undefined, 10]) viaMoves.push({ start: clampAB(edge - d * (k + 40)), takeoff: clampAB(edge - d * k), dir: d, dbl: db, glide: true, aim: aimFor(ux), via: i });
         viaMoves.push({ start: clampAB(edge - d * 60), takeoff: null, dir: d, glide: true, aim: aimFor(ux), via: i });
       }
+      // by way of the moss: walked off either end onto the slide, the leaf held or not (the slide plays itself; at a lip a held move
+      // presses as it is thrown: run())
+      const mossMoves: MoveSpec[] = [];
+      if (this.viaMoss(a, t)) {
+        for (const d of [1, -1] as const) for (const g of glides) for (const lip of g ? (['press', 'thrown'] as const) : [undefined]) {
+          mossMoves.push({ start: clampAB((d > 0 ? B : A) - d * 60), takeoff: null, dir: d, glide: g, aim: aimFor(d > 0 ? B : A), moss: true, lip });
+        }
+      }
       // (warm air first when nothing plain reaches it in the model)
-      return plain ? [...out.slice(0, 8), ...viaMoves, ...out.slice(8)] : viaMoves;
+      return plain ? [...out.slice(0, 8), ...viaMoves, ...mossMoves, ...out.slice(8)] : [...viaMoves, ...mossMoves];
     }
     if (a.kind === 'v') {
       const v = sim.vines.find((q) => q.id === a.id)!;
