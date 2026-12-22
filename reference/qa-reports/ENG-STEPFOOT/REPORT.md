@@ -47,7 +47,7 @@ rock's own paint. In World 9 the gap by a thick root bundle stays filled, as a c
 | drawcheck on 1-6, 9-6, 10-9, alone | `PASS (155 s)` | logs/drawcheck-44e8265f.txt |
 STILLS: stills/slabs-corners.jpg (live), slabs-pieces-before-top-after-bottom.jpg (the pieces).
 
-HOURS: 10:01 to 11:17 AM, 1 h 16 of 1 h 45. Dollars not read.
+HOURS: 10:01 to 11:15 AM, 1 h 14 of 1 h 45. Dollars not read.
 
 ## Owed
 - The lip poking into the air in 3-1 and 2-7. Lead: bankOpen's `touches` counts a bank hanging far overhead as meeting the floor's end, so
