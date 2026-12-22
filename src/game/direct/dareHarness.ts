@@ -12,6 +12,7 @@
  * Read by the dare tests, the toy bar and the stills.
  */
 import type { DirectLayout, Setting } from './lay.ts';
+import { LEAF_TEACH } from './leafHarness.ts';
 
 export const POSTS_TOY = '5-75', STEAM_TOY = '5-76', BREATH_TOY = '5-77', BASKET_TOY = '5-78', DARE_TOY = '5-79';
 const G = 900;
@@ -67,21 +68,22 @@ export function breathToyLayout(_s: Setting): DirectLayout {
   };
 }
 
-export const BASKET_ROW = { lip: 1000, baskets: [{ x: 1200, y: 880 }, { x: 1620, y: 960 }, { x: 1870, y: 930 }], far: 2180, farY: 980, exit: 2700, width: 2950 } as const;
+export const BASKET_ROW = { lip: 1000, baskets: [{ x: 1200, y: 880 }, { x: 1620, y: 960 }, { x: 1870, y: 930 }], far: 2180, farY: 1010, exit: 2700, width: 2950 } as const;
 const row = (dx: number) => ({ from: { x: BASKET_ROW.lip + dx, floor: G }, baskets: BASKET_ROW.baskets.map((b) => ({ x: b.x + dx, y: b.y })), to: { x: BASKET_ROW.far + dx, floor: BASKET_ROW.farY } });
 export function basketToyLayout(_s: Setting): DirectLayout {
   const T = BASKET_ROW;
   return {
     width: T.width, height: 1400, spawn: { x: 160, floor: G }, exit: { x: T.exit, floor: T.farY },
     beats: [
-      { name: 'A the bank', x0: 0, x1: T.lip, floors: [bank(0, T.lip)], flags: [{ x: 620, floor: G }] },
+      // (the leaf's own line: a first-timer bot opens the leaf only once a stage has told it to; in 5-5 the steam's line has, before the row)
+      { name: 'A the bank', x0: 0, x1: T.lip, floors: [bank(0, T.lip)], flags: [{ x: 620, floor: G }], says: [{ x: 300, text: LEAF_TEACH, teach: true }] },
       { name: 'B the baskets', x0: T.lip, x1: T.far, basketRows: [row(0)] },
       { name: 'C home', x0: T.far, x1: T.width, floors: [bank(T.far, T.width, T.farY)], flags: [{ x: T.far + 200, floor: T.farY }] },
     ],
   };
 }
 
-export const DARE_ROW = { a: 520, pit1: 1000, flag: 1700, b: 2300, baskets: 1700, farY: 980, wilted: 4400, pit2: 4700, exit: 5700, width: 6000 } as const;
+export const DARE_ROW = { a: 520, pit1: 1000, flag: 1700, b: 2300, baskets: 1700, farY: 1010, wilted: 4760, pit2: 5060, exit: 6060, width: 6360 } as const;
 export function dareToyLayout(_s: Setting): DirectLayout {
   const T = DARE_ROW, lip = BASKET_ROW.lip + T.baskets, far = BASKET_ROW.far + T.baskets, y2 = T.farY;
   const last = { x: T.pit2 + PIT.w / 2, floor: y2 + PIT.down, top: y2 - PIT.top, breath: { rest: 1.6, offset: 3 } };

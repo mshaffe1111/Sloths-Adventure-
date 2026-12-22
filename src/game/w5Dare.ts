@@ -103,7 +103,7 @@ export function orchidCount(posts: readonly Post[], st: readonly PostState[]): {
 }
 
 /** THE STORY'S HOOK: did he end this level carrying an orchid (the stage report's `orchids`, badges.ts StageStats) */
-export const carriesOrchid = (s: { orchids?: { got: number } } | null | undefined): boolean => (s?.orchids?.got ?? 0) > 0;
+export const carriesOrchid = (s: { orchids?: { got: number; of?: number } } | null | undefined): boolean => (s?.orchids?.got ?? 0) > 0;
 
 type Flag = { x: number; y: number; order?: number };
 type Floorish = Pick<Platform, 'x' | 'y' | 'width' | 'height' | 'type'> & { soft?: boolean; broken?: boolean; id?: number };
@@ -161,10 +161,11 @@ export interface Steam {
 }
 /**
  * the steam's numbers: the column's width (Easy wider), the least rise worth a leaf, the least rest, the lid's rattle (Easy longer), the
- * pour's rise, its ease from high to low, how long it stays low, its sink, and the spare on every ride (s). The LIFT is the warm air's own
+ * pour's rise, its ease from high to low, how long it stays low, its sink, and the spare on every ride (s: a falling leaf takes about 1.4 s more than its
+ * height at full speed to be turned and carried, measured in the engine). The LIFT is the warm air's own
  * (glide.ts GLIDE.lift, liftMax). `clear`: a high road is at least this far over the low one; `hover` and `slack`: the level check's (px)
  */
-export const STEAM = { w: 200, wEasy: 250, riseMin: 160, restMin: 1, rattle: 1.2, rattleEasy: 1.8, rise: 0.5, ease: 1, low: 1, sink: 0.6, spare: 0.6, clear: 80, hover: 36, slack: 30 } as const;
+export const STEAM = { w: 200, wEasy: 250, riseMin: 160, restMin: 1, rattle: 1.2, rattleEasy: 1.8, rise: 0.5, ease: 1, low: 1, sink: 0.6, spare: 1.7, clear: 80, hover: 36, slack: 30 } as const;
 /** how long an open leaf takes from the pot's floor up to y (s), with the spare */
 const ride = (floor: number, y: number) => (floor - y) / GLIDE.liftMax + STEAM.spare;
 
@@ -221,8 +222,9 @@ export function steamLifts(s: Steam, t: number, x: number, y: number): boolean {
   const at = steamAt(s, t);
   return at.phase !== 'rest' && at.phase !== 'rattle' && y >= at.top;
 }
-/** the steam as warm air for the level checks (levelCheck.ts drafts): only the height every pour reaches is ever counted on */
-export const steamDraft = (s: Steam) => ({ x0: s.x0, x1: s.x1, top: s.top, bottom: s.floor });
+/** the steam as warm air for the level checks (levelCheck.ts drafts): up to `high`, which every pour holds for a whole ride from the pot's
+ *  own floor (steamOf), so whoever waits for a pour can always get there */
+export const steamDraft = (s: Steam) => ({ x0: s.x0, x1: s.x1, top: s.high, bottom: s.floor });
 
 /** how far an open leaf drifts out of the steam's top onto a floor `drop` px under where he hangs (px; the level check's own flight) */
 const drift = (drop: number): number => Math.min(...SIM_DTS.map((dt) => flightReach(-drop, { v0: 0, vx: PHYS.maxRun, dbl: false, dt, glide: true })));

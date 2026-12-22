@@ -44,7 +44,7 @@ export function warmDareArt(): void {
 
 const baked = new Map<string, HTMLCanvasElement>();
 /** a World 5 piece baked at its own size: re-coloured to `tint` (its own light and dark kept), or a cut of it (rows y0..y1, columns x0..x1) */
-function bake(key: string, n: W5Piece, o: { tint?: string; cut?: [number, number, number, number]; fade?: number }): HTMLCanvasElement | null {
+function bake(key: string, n: W5Piece, o: { tint?: string; cut?: [number, number, number, number]; fade?: number; hole?: [number, number, number, number] }): HTMLCanvasElement | null {
   const had = baked.get(key);
   if (had) return had;
   if (typeof document === 'undefined' || !w5ArtReady()) return null;
@@ -65,6 +65,7 @@ function bake(key: string, n: W5Piece, o: { tint?: string; cut?: [number, number
     g.globalCompositeOperation = 'destination-in';
     put();
   }
+  if (o.hole) g.clearRect(o.hole[0] - x0, o.hole[1] - y0, o.hole[2] - o.hole[0], o.hole[3] - o.hole[1]);
   baked.set(key, c);
   return c;
 }
@@ -84,6 +85,24 @@ function glow(): HTMLCanvasElement | null {
   g.fillStyle = r;
   g.fillRect(0, 0, 96, 96);
   baked.set('glow', c);
+  return c;
+}
+/** a soft round breath of steam, baked once: no edge anywhere */
+function breathPuff(): HTMLCanvasElement | null {
+  const had = baked.get('breath');
+  if (had) return had;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  const r = g.createRadialGradient(48, 48, 2, 48, 48, 48);
+  r.addColorStop(0, 'rgba(255,250,244,0.95)');
+  r.addColorStop(0.45, 'rgba(255,244,238,0.5)');
+  r.addColorStop(1, 'rgba(255,240,240,0)');
+  g.fillStyle = r;
+  g.fillRect(0, 0, 96, 96);
+  baked.set('breath', c);
   return c;
 }
 /** the kit's painted rope, ten tiles in one strip, so a long rope is one or two draws */
@@ -113,6 +132,8 @@ function stamp(ctx: CanvasRenderingContext2D, im: HTMLCanvasElement | null, x: n
   return true;
 }
 
+/** the painted pot's lid in its own px (columns, rows): left out of the pot, drawn on its own */
+const LID: [number, number, number, number] = [46, 0, 126, 35];
 const GOLD = '#f2a81d', ASLEEP = '#8b8778';
 const POST_H = 82, POST_W = 46;
 const gold = () => bake('gold', 'orchidPink', { tint: GOLD });
@@ -124,8 +145,8 @@ const STAND_IN: Record<DareFrame, (ctx: CanvasRenderingContext2D, x: number, y: 
   orchidPostWilt: (ctx, x, y) => post(ctx, x, y) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 8, y - POST_H + 6, 17, { rot: 1.9 }),
   orchidPostAsleep: (ctx, x, y) => stamp(ctx, bake('postAsleep', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x, y + 3, POST_W) && stamp(ctx, bake('sprout', 'orchidClosed', { tint: ASLEEP }), x - 7, y - POST_H + 6, 20, { rot: -1.7 }),
   goldBloom: (ctx, x, y, o) => stamp(ctx, gold(), x, y, 44 * o.k, { rot: o.rot, mid: true }),
-  steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 33, 178, 135], x, y, o.flip, 0, 0),
-  steamPotLid: (ctx, x, y, o) => cutPot(ctx, 'lid', [46, 0, 126, 38], x, y, o.flip, o.rot, 1),
+  steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 0, 178, 135], x, y, o.flip, 0, 0),
+  steamPotLid: (ctx, x, y, o) => cutPot(ctx, 'lid', LID, x, y, o.flip, o.rot, 1),
   orchidBasket: (ctx, x, y, o) => {
     // (the kit's hanging basket: its front rim is 113 of its 174 rows down, and he stands on it)
     const w = BASKET.w * o.k, h = (w * 174) / 102;
@@ -137,7 +158,7 @@ const STAND_IN: Record<DareFrame, (ctx: CanvasRenderingContext2D, x: number, y: 
 const post = (ctx: CanvasRenderingContext2D, x: number, y: number) => drawW5(ctx, 'trunkShort', x, y + 3, POST_W);
 /** the teapot's body, or its lid (cut from the same painting, so the lid can rattle on its own) */
 function cutPot(ctx: CanvasRenderingContext2D, key: string, cut: [number, number, number, number], x: number, y: number, flip: boolean, rot: number, lid: 0 | 1): boolean {
-  const im = bake(key, 'teapot2', { cut });
+  const im = bake(key, 'teapot2', { cut, ...(lid ? {} : { hole: LID }) });
   if (!im) return false;
   ctx.save();
   ctx.translate(x, y);
@@ -194,16 +215,23 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
   const px = s.x - dir * POT_FIT.tipX, tip = s.floor - POT_FIT.tipY;
   const shake = a.phase === 'rattle' ? 0.35 + 0.65 * a.u : a.phase === 'pour' || a.phase === 'steady' ? 0.16 : a.phase === 'thin' ? 0.3 * a.u : 0;
   if (a.k > 0.02) {
-    // (the column: soft air its whole width, painted puffs climbing it, and a billow rolling at its very top: how high it carries him)
+    // (soft air, never a cloud with an edge: an edged puff reads as something to stand on. The column its whole width, soft breaths
+    //  climbing it, five rolling at its very top: how high it carries him; and by the spout only, small
+    //  painted puffs, gone before they are up where he rides)
     const w = s.x1 - s.x0, top = Math.min(a.top - 14 * st.puff, tip - 20), span = tip - top;
-    drawSoftColumn(ctx, s.x0 - 10, top - 10, w + 20, span + 40, 0.5 * a.k);
-    const n = a.phase === 'thin' ? 5 : 8;
+    drawSoftColumn(ctx, s.x0 - 14, top - 6, w + 28, span + 44, 0.55 * a.k);
+    const puff = breathPuff(), n = a.phase === 'thin' || a.phase === 'sink' ? 6 : 10;
     for (let i = 0; i < n; i++) {
-      const v = (t * 0.42 + i / n) % 1, wide = Math.min(1, 0.16 + v * 2.2) * (w * 0.34);
-      const size = 46 + 70 * Math.min(1, v * 1.8);
-      drawFx(ctx, fxFrame('dust', 0.15 + 0.6 * v), s.x + Math.sin(i * 2.4 + t * 0.8) * wide, tip - span * v, size, { alpha: a.k * Math.min(1, v * 8) * (1 - 0.45 * v), flipX: i % 2 === 1, recolor: PUFF[i % 2] });
+      const v = (t * 0.5 + i / n) % 1, wide = Math.min(1, 0.1 + v * 2.2) * w * 0.36;
+      const lane = (((i * 5) % 9) - 4) / 4;
+      stamp(ctx, puff, s.x + lane * wide + Math.sin(t * 1.7 + i) * 9, tip - span * v, 44 + 66 * Math.min(1, v * 2), { mid: true, alpha: a.k * 0.62 * Math.min(1, v * 7, (1 - v) * 5 + 0.3) });
     }
-    for (let i = 0; i < 3; i++) drawFx(ctx, fxFrame('dust', 0.3 + 0.08 * Math.sin(t * 1.3 + i)), s.x + (i - 1) * w * 0.3, top + 8 + 6 * Math.sin(t * 2 + i * 2), 96, { alpha: 0.95 * a.k, flipX: i === 1, recolor: PUFF[(i + 1) % 2] });
+    // (its top: five breaths rolling side by side, the brightest of it)
+    for (let i = 0; i < 5; i++) stamp(ctx, puff, s.x + (i - 2) * w * 0.21, top + 20 + 7 * Math.sin(t * 2 + i * 1.9), 104 + 10 * Math.sin(t * 1.3 + i), { mid: true, alpha: 0.85 * a.k });
+    for (let i = 0; i < 3; i++) {
+      const v = (t * 0.9 + i / 3) % 1;
+      drawFx(ctx, fxFrame('dust', 0.1 + 0.4 * v), s.x + (i - 1) * 16 * v, tip - 6 - 84 * v, 26 + 34 * v, { alpha: 0.7 * a.k * (1 - v), flipX: i === 1, recolor: PUFF[i % 2] });
+    }
   }
   drawDare(ctx, 'steamPot', px, s.floor, { flip: dir < 0 });
   const hop = Math.abs(Math.sin(t * 26)) * 12 * shake;
