@@ -1,0 +1,55 @@
+TAP version 13
+# \# normal: shrine false, missed 0, traps p2.0 v1 p1.1; no door gone through
+# \# easy: shrine false, missed 0, traps p2.0 v1 p1.1; no door gone through
+# Subtest: normal: on the door toy RealReach goes through the door (Up in its mouth) and reaches the shrine; nothing missed, no trap
+not ok 1 - normal: on the door toy RealReach goes through the door (Up in its mouth) and reaches the shrine; nothing missed, no trap
+  ---
+  duration_ms: 183.307828
+  type: 'test'
+  location: '/tmp/claude-0/s/076807363589/scratchpad/base/src/game/realReachDoor.test.ts:20:3'
+  failureType: 'testCodeFailure'
+  error: 'normal: the door at x 1825 is gone through'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/076807363589/scratchpad/base/src/game/realReachDoor.test.ts:27:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: easy: on the door toy RealReach goes through the door (Up in its mouth) and reaches the shrine; nothing missed, no trap
+not ok 2 - easy: on the door toy RealReach goes through the door (Up in its mouth) and reaches the shrine; nothing missed, no trap
+  ---
+  duration_ms: 86.71877
+  type: 'test'
+  location: '/tmp/claude-0/s/076807363589/scratchpad/base/src/game/realReachDoor.test.ts:20:3'
+  failureType: 'testCodeFailure'
+  error: 'easy: the door at x 1825 is gone through'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/076807363589/scratchpad/base/src/game/realReachDoor.test.ts:27:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1383.71715
+EXIT 1

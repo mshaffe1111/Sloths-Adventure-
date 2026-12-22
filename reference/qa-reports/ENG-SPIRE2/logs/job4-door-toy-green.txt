@@ -1,0 +1,25 @@
+TAP version 13
+# \# normal: shrine true, missed 0, traps none; door at x 1825: from p2.0 to p3.2
+# \# easy: shrine true, missed 0, traps none; door at x 1825: from p2.0 to p3.2
+# Subtest: normal: on the door toy RealReach goes through the door (Up in its mouth) and reaches the shrine; nothing missed, no trap
+ok 1 - normal: on the door toy RealReach goes through the door (Up in its mouth) and reaches the shrine; nothing missed, no trap
+  ---
+  duration_ms: 164.827653
+  type: 'test'
+  ...
+# Subtest: easy: on the door toy RealReach goes through the door (Up in its mouth) and reaches the shrine; nothing missed, no trap
+ok 2 - easy: on the door toy RealReach goes through the door (Up in its mouth) and reaches the shrine; nothing missed, no trap
+  ---
+  duration_ms: 90.5208
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1317.980232
+EXIT 0

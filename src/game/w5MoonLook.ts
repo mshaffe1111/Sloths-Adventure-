@@ -13,7 +13,7 @@ import { NIGHT_ART } from './meecaNightData.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { w5ArtReady, drawW5, drawW5Box } from './w5Art.ts';
 import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint.ts';
-import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type W5Moon } from './w5Moon.ts';
+import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
 let lotus: HTMLImageElement | null = null, lotusReady = false;
@@ -91,6 +91,31 @@ const trunkTop = (c: Ctx, w: number, h: number) => {
     c.restore();
   }
 };
+/** a trunk that goes on down as far as it must: its top, then its body's own bark over and over, every other piece turned over so no seam shows */
+const trunkLong = (c: Ctx, w: number, h: number) => {
+  // (its body's right edge is col 117: past it a branch stub sticks out, which came back as a notch at every piece)
+  const k = w / 106, piece = 64 * k, body = (117.5 - 16) * k;
+  trunkTop(c, w, 62);
+  for (let y = 62, i = 0; y < h; y += piece - 1, i++) {
+    c.save();
+    c.beginPath();
+    c.rect(0, y, body, Math.min(piece, h - y));
+    c.clip();
+    if (i % 2) { c.translate(0, 2 * y + piece); c.scale(1, -1); }
+    c.translate(-16 * k + 70 * k, y - 64 * k);
+    drawW5(c, 'trunkB', 0, 214 * k, 140 * k);
+    c.restore();
+  }
+};
+/** into the pit's own dark: the bark as it is near his feet, the night's blue by `to` px down */
+const intoDark = (c: Ctx, w: number, h: number, from: number, to: number) => {
+  const g = c.createLinearGradient(0, from, 0, to);
+  for (const [t, a] of [[0, 0], [0.35, 0.42], [0.7, 0.82], [1, 0.97]] as const) g.addColorStop(t, `rgba(20, 22, 62, ${a})`);
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = g;
+  c.fillRect(0, from, w, h - from);
+  c.globalCompositeOperation = 'source-over';
+};
 const glowDisc = (c: Ctx, w: number, h: number, rgb: string, a: number) => {
   c.save();
   c.translate(w / 2, h / 2);
@@ -110,7 +135,9 @@ export const MOON_ART = {
   dark: { w: 72, h: 210, ax: 28, ay: 207, ready: () => nightReady, make: (c, w, h) => { nightPic(c, 'moonBud', w, h); tone(c, w, h, 'rgba(38, 40, 66, 0.62)'); } },
   great: { w: 370, h: 420, ax: 170, ay: 414, ready: () => nightReady, make: (c, w, h) => { nightPic(c, 'moonOpen', w, h); softRim(c, w, h); } },
   petal: { w: 128, h: 74, ax: 64, ay: 24, ready: () => lotusReady, make: (c, w, h) => { c.drawImage(lotus!, 0, 0, 360, 262, 0, 0, w, h); tone(c, w, h, 'rgba(176, 200, 255, 0.34)'); } },
-  bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); footFade(c, w, h, h * 0.4); } },
+  bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => trunkLong(c, w, h) },
+  /** the same over a drop: it never ends in mid-air (ENG-W5JOIN's note, 12-22), it goes down past the screen's bottom, into the pit's dark */
+  barkDeep: { w: 104, h: 1100, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkLong(c, w, h); intoDark(c, w, h, 130, 560); } },
   barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
   /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
   worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
@@ -211,6 +238,11 @@ function stepOrder(m: Moon): number[] {
   }
   return o;
 }
+/** a step's post: standing on the floor under it, or, with none, down into the dark */
+function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number): void {
+  const foot = run.ground.get(q);
+  put(ctx, foot !== undefined && foot - q.y < MOON_ART.bark.h - 30 ? 'bark' : 'barkDeep', q.x, q.y, a, kx, 1, foot === undefined ? undefined : foot + 6);
+}
 const springy = (u: number) => (u >= 1 ? 1 : 1 - Math.pow(1 - u, 3) * Math.cos(u * 5.2));
 
 /** behind him: the light, the flowers, the steps */
@@ -254,14 +286,14 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
         const d = run.dark[i]!;
         if (k >= d.lit) return;
         const u = Math.min(1, (d.t - 2.1 - (k + 1) * 0.7) / 0.5 + 0.2);
-        put(ctx, 'bark', q.x, q.y, u, kx, 1);
+        post(ctx, run, q, u, kx);
         put(ctx, 'warm', q.x, q.y - 6, 0.55 * u, 1.3, 0.8);
         return;
       }
       if (q.bark !== undefined) {
         // (in the shade it stands; as the light has it, it sinks back into the dark of the valley)
         const a = b.phase === 'light' ? 0 : b.phase === 'coming' ? 1 - 0.55 * b.u : b.phase === 'going' ? 0.45 + 0.55 * b.u : 1;
-        if (b.bark) put(ctx, 'bark', q.x, q.y, a, kx, 1, run.ground.has(q) ? run.ground.get(q)! + 6 : undefined);
+        if (b.bark) post(ctx, run, q, a, kx);
       }
       if (q.petal !== undefined && b.petal) {
         const y = q.y - MOON5_STEP.rise * b.up;

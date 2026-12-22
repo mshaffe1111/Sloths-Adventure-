@@ -14,9 +14,16 @@ Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and fau
   last leaf's edges and within 64 up or down (or a liana 110 to 340 away: found by itself, and the times grow to suit its swing); at most
   638 px from him at the lip to the far edge, so an upright phone shows it whole (five leaves about 108 apart, six about 88); a flag within
   900 before it over a deadly drop, or the whole group inside one room (its door is the flag). Nothing else in a leaf's space or on his head there.
+- **A low road under a web or a swing needs a way up at BOTH ends** (`climbs: [{ x: lip + 24, top, bottom }]`): he who falls short turns round to try again,
+  and with only a wall there he stands hopping at it (toy 5-73, a child bot on release 0.10.18's engine: 9.9 s, set on). The maker does not check it.
 - **Every song climbs.** With every leaf shut, a double jump and the held leaf carry him 693 px over a level gap (Easy; 629 Normal), so the maker
   refuses a web from bark to bark that can be flown over. Across, and how much higher its far bark must stand: 350, 159; 434, 122; 452, 114;
-  500, 94; 553, 69; 602, 46; 638, 30. NOT checked: a web with a liana at one end; fly that one yourself.
+  500, 94; 553, 69; 602, 46; 638, 30.
+- **A web beside a liana can be passed with its leaves shut, and the maker does NOT check it** (flown: `logs/swingflight.txt`, `tools/engine/swingflight.ts`).
+  LEAVING by a swing he carries about 1,290 px past the liana to bark 160 under its foot, 1,157 to bark level with it: no web is wide enough,
+  so make it the pretty way and hang nothing the level needs on it. COMING to a swing: the farthest the liana's middle can be from the bark's lip
+  and be caught, by its foot over that bark, Normal / Easy: 0, 720 / 780; 40, 636 / 692; 80, 544 / 604; 120, 452 / 512; 160, 356 / 432; 200, never / 308;
+  240, never / never. Bark a little past the leaves (over 90 px) counts as a liana's web too: hold it to the bark numbers above yourself.
 - **Echo** `{ id: 'answer', echo: 'call', at: [{ x, y }, ...] }`: as many leaves as its source, no notes of its own, same height order. The
   FAR leaf opens first; the song comes toward him; all stand open together at its last note.
 - **Ring the bell** `ring: { line: 'doorbell', rounds: 1 }` on a group, and `silkLines: [{ id: 'doorbell', x: 790, top: 420, bottom: 795 }]` over the
@@ -26,8 +33,11 @@ Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and fau
   go. Limits: at least 160 long, 120 px from any liana or other line, a floor within 320 under its foot. It is not in the stage's own
   lianas, so no reach check counts it. Never: as the way across.
 - **Far bell**: no row. Any silk line touched or brushed rings it, at most once in 2 s, with a ripple up the web. Costs nothing.
-- **The spider who bows** `bow: { x: 2050, floor: 850 }`, one a level, hard bark from 240 before it to 60 past it. Comes when he is within
-  240; hangs still, bows, goes up; if he comes within 110 it goes at once.
+- **The spider who bows** `bow: { x: 2050, floor: 850 }`, one a level, hard bark from 240 before it to 60 past it, 610 is better.
+  It starts down when he is within 610. The first time he is within 240 on that bark HE STOPS BY HIMSELF, about 2.5 s, until the bow is done; a
+  thumb still held carries him on; a jump, the other way or a fresh press frees him that frame; once only. No creature within 640 across and 400
+  up or down (the maker throws). Once he has stopped it ALWAYS finishes, wherever he goes (it draws up over his head as he passes), unless he is more
+  than a screen off; `bow` comes about 2.5 s after he stops. He who never touches the ground in the stopping place scares it up, and `bow` never comes.
 - **A quiet place** `quiet: [{ x0: 5200, x1: 6400, line: 'lullaby.thorn', at: 5800, once: true }]`, any level: the music sinks over 2 s, the forest stays, one line
   plays alone, once, when he is within 220 of `at` (default the middle) or once the moment `on` has come; walking out brings the music back.
   At least 640 across, clear of any other. The line waits till he has been inside 2.25 s (640 px at a run). Lines: `lullaby.rain`, `.thunder`,
@@ -36,16 +46,20 @@ Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and fau
 - **Story lines** can wait `on` these moments: `pads:<id>:heard` (a round played through while he waits), `pads:<id>:crossed`, `bell`,
   `silk:<id>` (as he grabs it; a line with no id: `silk:0`, `silk:1` in the level's order), `bow`. `says: [{ x, text, story: 'Dot', on: 'bow' }]`; the maker
   refuses a moment the level's own rows do not publish (`webMomentNames`).
+- **Webs in a one-screen room** (`rooms`, 440 x 460 at most) may be flown over, but never to the DOOR: with every leaf shut the maker follows his best
+  flights from the door in, floor to floor and up every vine and line, and throws, naming the way, if the door out is reached. Out of reach: 218 px up
+  at any distance; 196 up across 272; 204 across 250; 210 across 226. It does NOT read a steam column, a soft bed's throw or a seat that carries him.
+  It does not ask that EACH web is needed: with two on two storeys, look yourself that he can't hop from below onto the upper one's leaves.
 - **Rooms (5-9)**: `w5.web.restartRoom(box, t, player)`; a tune begins again at its first note.
 
 **The times** (s): bud 0.6, a note every 1.35, open and still 1.2, then a 1.4 yellow fold he can still stand on; Easy the same tune, each leaf
 twice as long, and the next leaf sparkles. Leaves open in the tune's order but always FOLD in walking order.
 
 ## What changed (new files, and hook lines marked ENG-W5E in the shared ones)
-- `src/game/w5Pads.ts`: `PADS` :22, `padTimes` :92, `stepPads` :125, `walkFaults` (the fair walk) :163, `layPads` :217, `SILK` :288, `silkFaults` :323,
-  `BELL` :346, `BOW` :361, the runner `W5Pads` (state, restart, bell, frame). `src/game/w5PadsLook.ts`: the look, one lookup `WEB_ART`.
-- Hooks: `lay.ts` :328 rows, :882, :1105, :1402; `engine.ts` :1474 (silk vines), the catch, :2318 (framing), :2996 (letting go), :11712 (notes,
-  moments); `w5Play.ts` :188, :271, :329, :644, :749, :861; `w5Kit.ts` :1175, :1209; `types.ts` :518 `Vine.slip`; a few lines in `w5Look.ts` (thinning),
+- `src/game/w5Pads.ts`: `PADS` :22, `padTimes` :92, `stepPads` :125, `walkFaults` (the fair walk) :184, `layPads` :238, `SILK` :321, `silkFaults` :356,
+  `BELL` :379, `BOW` :394, the runner `W5Pads` (state, restart, bell, frame). `src/game/w5PadsLook.ts`: the look, one lookup `WEB_ART`.
+- Hooks: `lay.ts` :339 rows, :896, :1119, :1420; `engine.ts` :1480 (silk vines), the catch, :2325 (framing), :3004 (letting go), :3124 and :11676 (he
+  stops to look), :11732 (notes, moments); `w5Play.ts` :188, :271, :329, :644, :749, :861; `w5Kit.ts` :1175, :1209; `types.ts` :518 `Vine.slip`; a few lines in `w5Look.ts` (thinning),
   `w5Creatures.ts` (the hanging spider), `leafSprites.ts` (one leaf by name), `w5Lines.ts`, `dotTips.ts`, `threadFixtureStage.ts`.
 - Bots: `tools/inspect/padBot.ts` (cross, swing, ring), its hook in `firsttimer.ts`; no bot plans by a silk line. Tools: `w5ebar.ts`, `w5eshoot.mjs`.
 - Sound: the hum piece's own live voices (`sound.humTick`): kalimba as a leaf opens, bell as he lands, the pale bell far off. No sound files.
@@ -54,7 +68,8 @@ twice as long, and the next leaf sparkles. Leaves open in the tune's order but a
 
 - After the first head, asked for by the lead: `MOMENT_NAMERS` (lay.ts: one line a piece), the room's door as a flag, the quiet place
   (`src/game/quietPlace.ts`, `src/audio/quietBus.ts`, `src/audio/phrases.ts`; the loops play through one gain in `conductor.ts`), the shut-web check (`SKIP`
-  in w5Pads.ts, flown by `tools/engine/skipflight.ts`), `TempoSpec.silent`.
+  in w5Pads.ts, flown by `tools/engine/skipflight.ts`), `TempoSpec.silent`, he stops to look at the bow (`looking`, `stepLook`; engine.ts `w5Looks`),
+  `shutRoomWay` (a room's door), `GOLD_WEB`, and outside the web: wayside.ts `each`, `HURT_APART_MS`, `HURT_SHOW_MS`; lessons.ts `inWorld`; engine.ts, the stage's hints.
 
 ## The proof, all at @@HEAD@@
 @@TABLE@@
@@ -63,22 +78,48 @@ twice as long, and the next leaf sparkles. Leaves open in the tune's order but a
 (padsRow.test). No leaf he was just told to use closes under him: the slowest walker sets off as the first leaf's stillness ends and takes
 0.64 s on every leaf (every bot tier is quicker), on every bark-to-bark group, both settings, real engine; planted with a short fold he is
 dropped (RED). Swing onto a leaf, 60 let-gos over a whole round: Normal 21 on a leaf and 39 on bark or the low road, Easy 35 and 25; none
-costs a heart. Room restart equals a fresh start for 10 s (w5Pads.test), planted RED. @@COST@@
+costs a heart. Room restart equals a fresh start for 10 s (w5Pads.test), planted RED. What the web alone adds a frame (5-72, a whole round, the real
+page): sideways 10.9 pictures (15 at most), upright 13.5, and no gradients. (Upright the page also bakes about ten new ground tiles, once, as the view
+moves on: 81 gradients on those frames, all from the ground's own painter, traced by its call sites.)
 
 **The quiet place, measured** (`quiet/quiet-5-74.png`, the real page): what he hears: music -17.2 dB; 2 s after he walks in it is gone and the quiet
 is -31.8; the line -24.9, 7.7 under the music; back to -17.0 within 2 s of leaving. Bars 5 and 6 of Meeca's lullaby, "slow the thorn that...": the
 highest note of her tune, and it stops before "holds you under".
 
+**He goes on and it bows all the same** (padsRow.test "THE SPIDER FINISHES"; on 5-4, DIRECT-54 at 87af6762c, in a scratch copy): a jump 0.4 s in, at once, a jump on the
+spot, a turn back, both settings. And "two lines on one moment": the engine said only the last of several lines due in one frame, so 5-4's
+"It bowed" was lost; lines that wait on a moment are all said now (planted: the old line, RED).
+
+**After a fall** (wayside.test): World 5 says the lead's three, once each a stage, 60 s apart, "one heart" only when it was one; in every world such
+a line stands 4 s at most. World 5's first bounce lesson says "bloom".
+
+**Nothing is said late.** A story line on a moment waits 4 s at most, and goes at once if its place leaves the screen; two on one moment follow each
+other (dotGuide.test). No live stage has two; 3-9's one was watched on the page, both settings: on the card 0.3 s after it was sent
+(`logs/cub-line-3-9.txt`). On World 5's hand-laid levels a LESSON still waiting when its thing is behind him, or has left the screen, is dropped and stays
+untaught, so the next one teaches it (dotGuide.test, padsRow.test; planted with no place: said past the web). A new World 5 tip gets it by saying where
+its thing is: `h.tip(key, text, s, undefined, { x0, x1, y })`, and sends it only while the thing is not behind him (`notBehind`).
+
+**The bow, measured** (padsRow.test "THE BOW IS SEEN", the page's own input class): right held from 700 px off, he stops 216 px from it for 2.4 s, the look, the
+bow and the rise all while he stands still, then runs on; on 5-4 itself (DIRECT-54 at 0891ed9e2, merged in a scratch copy) 223 px and 2.5 s. With
+the stop switched off the same run scares it up before it bows. Out within 0.2 s: a jump, the other way, a fresh press, at five moments, both settings.
+
 ## Pictures
-`pics-pads` 5-70 (and Easy's sparkle), `pics-silkline` 5-71, `pics-web` 5-72, `pics-swingpad` 5-73, `pics-ring` 5-74, upright 390x844 and sideways 844x390
+`pics-pads` 5-70 (and Easy's sparkle), `pics-silkline` 5-71, `pics-web` 5-72, `pics-swingpad` 5-73, `pics-ring` 5-74, `pics-bowrun` a runner at the spider, upright 390x844 and sideways 844x390
 at 2x. For stills he is PLACED on a leaf or a line; the tests and bots are what play it.
-**What looks rough:** @@ROUGH@@
+`pics-gold`: 5-4 itself (DIRECT-54 at 1ee85a909) in the gold light: the lace turns rose there (`GOLD_WEB`, w5PadsLook.ts; ENG-LIGHT's tone, at 0.34, not 0.7: this
+web is a whole doily, and at 0.7 it would outweigh the leaves), and the lit thread and the note's ring get a rose edge, or neither was seen on cream.
+Dusk draws exactly as before.
+**What looks rough:** (1) the webs are lace doilies, a stand-in, and read as cloth up close; (2) the leaves are small paintings blown up, so
+they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flower to a banana leaf: two paintings, no frame between;
+(4) upright, the spider's scene leaves half the screen as bare ground, because the toy's bark is deep: a level should put something under it.
 
 ## Owed
 - **Art (ART-W5C):** padShut, padBud, padOpenA/B, padFold1/2, webPanel, silkEnd, bellPull, spiderBow1/2. Stand-ins: a small leaf, the closed orchid,
   the banana leaf, the yellow leaf, the web doily, today's silk strand, the live spider's crouch. Swap them in `WEB_ART` (w5PadsLook.ts).
 - **By ear:** nobody has heard it on a phone. The notes and when they play are tested; how loud they sit under the music is not judged.
-- @@OWED@@
+- **Late lessons:** Worlds 1 to 4 keep their old rule. With no place yet, so still able to come late: the moonflower's line (its piece remembers it
+  told it, `moonTold`), the room's and the hum's.
+- **ENG-LIGHT's own `lightMoment` line** stays beside `MOMENT_NAMERS` at the join.
 
 ## Found, not mine
 - A body coming down beside a step's side, where two floors only MEET, sank between them and fell out of the world (toy 5-73, kid Normal 4, at
@@ -87,6 +128,8 @@ at 2x. For stills he is PLACED on a leaf or a line; the tests and bots are what 
 ## Learned
 - Run drawcheck when the look changes, not only at the end: a gradient a leaf a frame rode three commits before my bar caught it.
 - Test the whole way a feature is used: my moments fired, but the maker refused a line that waited on one (ENG-W5JOIN found it by reading).
+- A scene tested on a player who stands and waits was never tested: the bow passed every test and no runner could see it (DIRECT-54 found it).
+- Play the ending on the LEVEL, not the toy: my toy had one end line and 5-4 has two, and the lost line was only there.
 - Reading a bar's odd counts, not just `bad 0`, found my edge fault (one landing plucking twice).
 - Two pieces both able to catch him must not hand him back and forth: silk dropped him, the liana beside it caught him, round and round.
 

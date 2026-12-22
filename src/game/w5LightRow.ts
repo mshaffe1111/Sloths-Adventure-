@@ -41,7 +41,7 @@ export const LIGHT = {
  * strips are painted (reference/art/w5-light/STRIPS-HALL-CANDLES.md: 'w5hall', 'w5candles'): the new set's name goes here and nothing else
  */
 export const LIGHT_STEM: Record<LightMood, string> = {
-  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5twi2', candles: 'w5twi1',
+  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5twi2', candles: 'w5twi2',
 };
 
 /** the light's moments: other rows may wait for one (w5Play.ts moment) */
@@ -52,6 +52,13 @@ export const lightMoment = (m: LightMood): LightMoment => `light:${m}`;
 export function passOver(row: readonly LightStop[], i: number): number {
   if (i <= 0) return 0;
   return row[i].over ?? Math.min(LIGHT.over, row[i].x - row[i - 1].x - LIGHT.settle);
+}
+
+/** the light a tree at `x` stands in: its place's own, as the painted trees' is (a set's trees begin at its stop), wherever he is */
+export function moodAt(row: readonly LightStop[], x: number): LightMood {
+  let m = row[0].mood;
+  for (const q of row) if (q.x <= x) m = q.mood;
+  return m;
 }
 
 /** where the light is for a place x: the stop, plus how far into the passage to the next */

@@ -274,7 +274,11 @@ test("one line for one lesson: zoneLineWaits holds a zone's fallback while the s
   assert.equal(zoneLineWaits({ kind: 'nothing' }, [{ text: still, teach: true }], 140), false, 'a zone kind with no line: no wait');
   const fs = await import('node:fs');
   const engine = fs.readFileSync('src/game/engine.ts', 'utf8');
-  const loop = engine.slice(engine.indexOf('zoneLineWaits(z, '), engine.indexOf('zoneLine(z, '));
+  // (from the wait to the kind's OWN first-time line, `const zl = zoneLine(z, `: ENG-CARDLIFE job 4's one-card-per-gust skip asks zoneLine
+  //  too, for the card's thing (`const zt = zoneLine(z, `), between the two, so a slice to the first `zoneLine(z, ` ended at job 4's call and
+  //  missed the mark (DIRECT-49B, the lead's ruling 12-21 6:13 PM; a behaviour check on the real engine is on the engine queue))
+  const loop = engine.slice(engine.indexOf('zoneLineWaits(z, '), engine.indexOf('const zl = zoneLine(z, '));
+  assert.ok(engine.indexOf('zoneLineWaits(z, ') >= 0 && engine.indexOf('const zl = zoneLine(z, ') > engine.indexOf('zoneLineWaits(z, '), 'the wait, then the kind\'s own line');
   assert.ok(loop.includes('this.zoneHinted[z.kind] = true'), 'the engine asks zoneLineWaits BEFORE it marks the kind hinted (a wait tries again next frame)');
 });
 

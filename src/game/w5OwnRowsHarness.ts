@@ -57,7 +57,9 @@ export function w5Laid(s: ReturnType<typeof generateStage>): Array<{ row: string
     ...(f?.drops ?? []).map((q) => ({ row: 'cookieDrops', at: `${q.x0}..${q.x1}`, reached: reach.has(q.cookie) && reach.has(q.jelly) })),
     ...(f?.beetles ?? []).map((q) => ({ row: 'beetles', at: `${q.x}`, reached: reach.has(q.id) })),
     ...(g?.cloths ?? []).map((q) => ({ row: 'cloths', at: `${q.x0}..${q.x1}`, reached: along(q) })),
-    ...[...(g?.pourers ?? []).map((q) => ({ x: (q.x0 + q.x1) / 2, y: q.y })), ...(g?.cuppers ?? [])].map((q) => ({ row: 'butlers2', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
+    // (a butler over a trolley's rail pours on the ride, over the gap: reached by a rail on his height that runs under him, both its banks reached)
+    ...(g?.pourers ?? []).map((q) => { const x = (q.x0 + q.x1) / 2, r = (w.trolleys ?? []).filter((k) => k.rail && Math.abs(k.y - q.y) < 1 && k.x0 < x && k.x1 > x); return { row: 'butlers2', at: `${x}`, reached: q.rail ? r.some((k) => floorAt(k.x0, k.y) && floorAt(k.x1, k.y)) : floorAt(x, q.y) }; }),
+    ...(g?.cuppers ?? []).map((q) => ({ row: 'butlers2', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     ...(g?.thirsty ?? []).map((q) => ({ row: 'thirsty', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     ...(g?.tugs ?? []).map((q) => ({ row: 'tugs', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     // (a flower's steps come and go; the level check counts each as there, one place a step: comesAndGoes.ts asIfThere)

@@ -229,6 +229,10 @@ export interface GeneratedStage {
   deepFall?: number;
   /** Dot's netting flight (dotFlightStage.ts): she flies it, there is no ground, and the engine hands the stage to dotFlightRun.ts */
   dot?: import('./dotFlightStage.ts').DotStage;
+  /** the stage is laid round a turning spire (spire/spire.ts): flat in play, drawn round by the engine (4-9, ENG-49A) */
+  spire?: import('./spire/spire.ts').SpireSpec;
+  /** THE LOOK DOWN spots (pieces/lookDownPiece.ts; direct/lay.ts Beat.looks) */
+  looks?: import('./pieces/lookDownPiece.ts').LookRow[];
   /** one-way ways on that are no jump or climb, for the level check: from a platform to a platform (7-4: the crumble and the slide) */
   links?: Array<{ from: number; to: number }>;
   /** puzzle rooms (puzzleKit.ts, run by puzzlePlay.ts): their pieces and wires, for a hand-built stage or the generator alike */
@@ -241,6 +245,8 @@ export interface GeneratedStage {
   easyToday?: number;
   /** a DIRECT level (direct/lay.ts): hand-made and laid for its setting by its own file, so no later pass softens or moves it (easyMode.ts) */
   direct?: true;
+  /** a lesson whose thing has gone by is not said, and stays untaught (dotGuide.ts GuideLine.place): World 5's hand-laid levels (lay.ts) */
+  lessonsInTime?: true;
   /** THE FERNS (fernPiece.ts, ENG-36F): the search ferns (right, wrong, rude), the hollows and their covers, and the words the stage's
    *  count is said in ("Grandma's things": the counter and the end card) */
   searchFerns?: import('./fernPiece.ts').SearchFern[];
