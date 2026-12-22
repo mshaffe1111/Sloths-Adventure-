@@ -1,7 +1,7 @@
 # DIRECT-56 (a): 5-6 "No Tea, Thank You", the drawn row, the height line, the turn
 
 A first draft is laid (src/game/direct/level56.ts, on ENG-W5G 28e1a4fef) so these numbers are measured, not guessed. The maker takes every piece
-on both settings. Bots, seeds 1 to 4, both settings: 37 of 40 runs clean, 0 hits, 0 lives; the 3 misses are the kid on Easy, helped up at the last table
+on both settings. Bots, seeds 1 to 4, both settings: 33 of 36 runs clean, 0 hits, 0 lives; the 3 misses are the kid on Easy, helped up at the last table
 (x 23,571; not traced yet). No line is laid yet and no still is shot yet.
 
 ## My best idea for the turn (beat 7)
