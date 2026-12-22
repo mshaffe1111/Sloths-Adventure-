@@ -118,7 +118,7 @@ const SCENES = {
   async bowjump(h) {
     const b = await h.read(() => window.__engine().w5.web.bow);
     const now = () => h.read(() => { const e = window.__engine(), w = e.w5.web; return { spider: w.bowSt.phase, look: w.look.is, from: Math.round(w.bow.x - e.player.x), y: Math.round(e.player.y), said: e.moments.includes('bow') }; });
-    await h.stand(b.x - 560, b.floor, 900);
+    await h.stand(b.x - 420, b.floor, 300);
     await h.page.keyboard.down('ArrowRight');
     const until = async (f, what) => { for (let i = 0; i < 160; i++) { if (f(await now())) return; await h.step(33); } throw new Error('never: ' + what); };
     await until((q) => q.look === 'on', 'he stops');
