@@ -3,6 +3,7 @@
 STATE: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
 1. **5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7**: the step feet. FINAL, taken for 0.10.18 and J3.
 2. **44e8265f7ffc69e8063dd9db368138a2d8b3f624**: the black slabs, on top of 1. For the release after. FINAL.
+3. **5b8509b999c1ba5d259eb61f5c741dcd49de2376**: World 5's two looks (section 3), on J3 d5867ccb with 2 merged in. Bar running.
 NEXT STEP: the lip that pokes about 60 px into the air beside a hanging bank (3-1) or a narrow post (2-7): not started, see Owed.
 
 ## 1. The step feet
@@ -48,6 +49,22 @@ rock's own paint. In World 9 the gap by a thick root bundle stays filled, as a c
 STILLS: stills/slabs-corners.jpg (live), slabs-pieces-before-top-after-bottom.jpg (the pieces).
 
 HOURS: 10:01 to 11:15 AM, 1 h 14 of 1 h 45. Dollars not read.
+
+## 3. World 5's two looks (the lead's message of 11:53 AM)
+**The pale slab.** drawWallArt's trunk picture is always 230 wide: on a narrower bank it stood out past the far end, pale and cut flat (5-4's
+130 and 200, 5-1's 253). protoArt.ts EARTH_FACED: World 5's high banks keep their own earth end; the old World 5 clip in drawGround is gone.
+**The breaking bough.** Drawn by protoArt.ts drawBranchArt (not terrain.ts). src/game/dryBough.ts and src/assets/w5/dry-bough.webp (31 KB,
+made by tools/art/w5/dry_bough.py from World 1's painted creaking log and broken halves): shown at rest in a world that borrows World 1's
+log; a later world shows its own painted cracked piece from the start (SHOWS_BREAK). Loaded with the stage (stageManifest 'dry-bough').
+
+| bar on 5b8509b9 | result | log |
+|---|---|---|
+| src/game/w5Looks.test.ts | 3/3; both planted faults caught | |
+| the other nine worlds' walls, toy bank, painted pixels | identical | |
+| generalitycheck; tsc; art tests; stageManifest.test | PASS; EXIT 0; EXIT 0; EXIT 0 | |
+| importing test files, lock against J3, drawcheck 5-1 5-8 10-9 | RUNNING | |
+STILLS: stills/w5-pale-slab.jpg, w5-boughs-*.jpg, later-worlds-crack-at-rest.jpg. 5-5 lays no breaking bough here: three were set on the page.
+Not done: a row for dry-bough.webp in the master catalog (reference/art/CATALOG-MASTER.csv).
 
 ## Owed
 - The lip poking into the air in 3-1 and 2-7. Lead: bankOpen's `touches` counts a bank hanging far overhead as meeting the floor's end, so
