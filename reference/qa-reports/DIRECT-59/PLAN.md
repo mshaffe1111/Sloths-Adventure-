@@ -54,6 +54,10 @@ Now, with the eight stand-ins: no room asks for much, so no number here means an
 named story rest one. The top, 1,000 px: story rest two, cut to 5 s.
 **The brave way:** the golden post: take it, and 10 and 11 are one room.
 
+**Ruled by the lead, 12-22 11:02 AM:** the difficulty plan and the 125 px last leap: yes. The two flowers stand right before room 11, if fair. In a room a miss costs the try and
+never a heart; its own door is the set-back. The kid and adult bots' trouble at the turn back left is their route, not the level (ENG-W5H, ENG-BOTS2): until it is cured
+no count from those two is written down as a result.
+
 ## The old 5-9
 - w5_snail leaves for 5-3, which ships before or with this level (the lead). The defeat-the-spiders goal and Easy's 5 (EASY_GOAL_59) retire with the old level.
 - Tests naming it: goalsEasy, firstTimerBot, quotaReach; in gen2 gameReal, game, feel, doubleTaught, pipeline, w5Arena. Also stageSheets, stageClue, pokeyJournal,
