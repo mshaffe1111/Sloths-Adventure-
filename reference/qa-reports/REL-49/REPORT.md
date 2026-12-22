@@ -1,11 +1,12 @@
 # REL-49: the 0.10.17 candidate (4-7 "Off the Edge" + ENG-47FIX + World 4's wait help)
 
-**STATE (7:49 PM ET 12-21, from `date`): FROZEN at `bb6206ab3` and the FULL SET IS DONE AND GREEN on it.** Candidate run
-50928918351 "completed success", 31 of 31 jobs; every local check PASS (the table below). The test page is BUILT from the pushed freeze
-and NOT published.
-**The exact next step:** the lead plays the built test page to the shrine (in this container: scratchpad/wt/fz/tools/testlink/dist,
-its map tools/testlink/filesmap.json; a fresh machine, so the publisher nulls live paths not in dist first), publishes it, then Matt's
-link; the PR (PR-BODY.md) opens only on Matt's word "push". Nothing else is owed by this lane.
+**STATE (7:51 PM ET 12-21, from `date`): DONE. FROZEN at `bb6206ab3`; the FULL SET IS DONE AND GREEN on it.** Candidate run
+50928918351 "completed success", 31 of 31 jobs; every local check PASS (the table below). The lead (his message queued 7:34 PM) CHECKED
+the run, played 4-7 on bb6206ab3 to the shrine (adult Normal upright 146 s, kid Easy sideways 165 s: 0 hits, 0 lives, 0 rescues, 0
+page errors) and published Matt's test link from bb6206ab3's build (433 files, hashes matched). My own build of the page (same head,
+same 433 files) was NOT published.
+**The exact next step (not this lane's):** Matt plays the link; on his word "push" the lead opens the PR with PR-BODY.md. This lane
+owes nothing more; every program it started has ended, its worktrees are removed (but the one holding the built page, scratchpad/wt/fz).
 
 ## THE FULL SET on the freeze `bb6206ab3` (its tree outside reference/ = the joined head `69ad4d9d2`: `git diff --stat 69ad4d9d2 bb6206ab3 -- . ':!reference'` is empty; logs/fz/, ci-50928918351/)
 | Check | Counts line | Result |
@@ -222,6 +223,8 @@ ENG-PERF47:71 = 12-20. Only the day was added.
   then the trailer is pasted from a file.
 - At 7:09 PM I told the lead I had read soilseam.cjs "on the page with the plays" before I had; I ran it at 7:39 PM (its reading
   below, the known 0.51) and say so here.
+- The lead's message queued 7:34 PM reached me at 7:50 PM: I stopped calling the queue while judging the stills and writing the
+  report. It changed no step (it asked for what I was doing). Countermeasure: a queue read in the same step as every still sheet.
 - A heredoc path typo (a missing "scratchpad") made one freeze attempt commit nothing; found at once, the freeze made correctly.
 - npm's install touched package-lock.json in the main checkout's working tree; restored before any commit, never committed.
 - My first rows comparer counted runs found on one side only as "differ" (the 4-3 bisect read "identical 0"); fixed, re-run.
