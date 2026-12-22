@@ -424,13 +424,23 @@ export type HopPropKind = 'pot' | 'rug' | 'cup';
 export const HOP_PROP: Record<HopPropKind, { w: number; h: number; soft: boolean }> = {
   // (the art sets the sizes: w5-props2.webp's pot 62x35.7 and cup 41.3x34, drawn 1 px into the ground line; the rolled rug 92x39.9 drawn
   //  sunk SOFT_SINK. Each top is where his feet read on the painting at his middle (the art's standTop, MEASURED: w5Props2Data.ts): the pot
-  //  32.7 over the floor, the cup 28, the rug 30.9 (its two takes' 7 and 5, met at 6))
+  //  32.7 over the floor, the cup 29.5, the rug 30.9 (its two takes' 7 and 5, met at 6); solid only over its `stand` span: propSpan)
   pot: { w: W5B_FRAMES.pot.drawW, h: W5B_FRAMES.pot.drawH - 1 - W5B_FRAMES.pot.standTop, soft: false },
   rug: { w: W5B_FRAMES.rugA.drawW, h: W5B_FRAMES.rugA.drawH - 3 - (W5B_FRAMES.rugA.standTop + W5B_FRAMES.rugB.standTop) / 2, soft: true },
   cup: { w: W5B_FRAMES.cup.drawW, h: W5B_FRAMES.cup.drawH - 1 - W5B_FRAMES.cup.standTop, soft: false },
 };
 /** soft pieces are drawn this far INTO the ground line (px; the art's sinkPx) */
 export const SOFT_SINK = 3;
+/** which painted take a prop is drawn with (the rug has two, by its x) */
+export const propPiece = (p: { kind: HopPropKind; x: number }): 'pot' | 'cup' | 'rugA' | 'rugB' => (p.kind === 'rug' ? (Math.round(p.x / 97) % 2 ? 'rugB' : 'rugA') : p.kind);
+/** a prop's SOLID span (world x): the part of its painting at its top's height (the art's `stand`, mirrored when flipped), drawn centred on
+ *  its x. Past it the painting falls away, so he never stands floating over spilled soil, a saucer or a rug's rolled end */
+export function propSpan(p: { kind: HopPropKind; x: number; flip?: boolean }): { x0: number; x1: number } {
+  const f = W5B_FRAMES[propPiece(p)];
+  const [a, b] = f.stand;
+  const left = p.x - f.drawW / 2;
+  return p.flip ? { x0: left + f.drawW - b, x1: left + f.drawW - a } : { x0: left + a, x1: left + b };
+}
 
 /** SOFT BEDS (World 5's painted soft ground, ART-W5PROPS): a bolster or a moss bed lying on the floor, soft (the one rule): its two
  *  painted takes, and where his feet go on it (the art's walkTopY from its top, drawn SOFT_SINK into the ground) */

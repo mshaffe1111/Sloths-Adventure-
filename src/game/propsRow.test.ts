@@ -19,7 +19,7 @@ import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { JUMP_RISE, WALL_H } from './physics.ts';
-import { HOP_PROP, HOP_PROP_MAX, SOFT_SINK, type W5Extras } from './w5Kit.ts';
+import { HOP_PROP, HOP_PROP_MAX, propSpan, SOFT_SINK, TROLLEY, type W5Extras } from './w5Kit.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import { PROPS_ROW as R, PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
 import type { Platform } from './types.ts';
@@ -46,8 +46,8 @@ const plats = (sim: RealPlay) => (sim.e as unknown as { platforms: Platform[] })
 test("the props' sizes, the one rule (pot and cup hard, the rug soft), and every one under a plain hop", () => {
   // (the art sets the sizes, ART-W5PROPS: the pot 62x35.7 and the cup 41.3x34 drawn 1 px into the ground, the rolled rug 92x39.9 drawn 3;
   //  each top where his feet read on the painting at his middle, measured (w5Props2Data.ts standTop, ENG-W5B 12-21: the pot 2 under its
-  //  frame's top, the cup 5, the rug's takes 7 and 5): the old tops (35.7, 34, 36.9) were the frames' tops, and he stood over the paint)
-  assert.deepEqual(HOP_PROP, { pot: { w: 62, h: 32.7, soft: false }, rug: { w: 92, h: 30.9, soft: true }, cup: { w: 41.3, h: 28, soft: false } });
+  //  frame's top, the cup 3.5, the rug's takes 7 and 5): the old tops (35.7, 34, 36.9) were the frames' tops, and he stood over the paint)
+  assert.deepEqual(HOP_PROP, { pot: { w: 62, h: 32.7, soft: false }, rug: { w: 92, h: 30.9, soft: true }, cup: { w: 41.3, h: 29.5, soft: false } });
   assert.ok(HOP_PROP_MAX < JUMP_RISE - 30, 'a plain hop clears the tallest a prop may be, with room');
   for (const d of Object.values(HOP_PROP)) assert.ok(d.h <= HOP_PROP_MAX);
 });
@@ -62,17 +62,31 @@ test('the level check passes the props toy, both settings; each prop is laid as 
     assert.equal(props.length, R.props.length);
     for (const p of props) {
       const d = HOP_PROP[p.kind];
-      const q = st.platforms.find((r) => r.art === 'kit' && Math.abs(r.x + r.width / 2 - p.x) < 1 && Math.abs(r.y - (p.y - d.h)) < 1)!;
+      // (solid over its measured span only: propSpan, ENG-W5B 12-21: past it the painting falls away)
+      const sp = propSpan(p);
+      const q = st.platforms.find((r) => r.art === 'kit' && Math.abs(r.x - sp.x0) < 1 && Math.abs(r.x + r.width - sp.x1) < 1 && Math.abs(r.y - (p.y - d.h)) < 1)!;
       assert.ok(q && q.height >= WALL_H && !!q.soft === d.soft, `the ${p.kind} at ${p.x}: a block ${q?.height} tall, soft ${!!q?.soft}`);
     }
   }
   setDifficulty('normal');
 });
 
-/** walk into a prop from its left for 2 s: how far past its near side his middle got */
+test("each prop's solid is its measured span (w5Props2Data.ts stand): inside its picture, mirrored when flipped, wide enough to land on", () => {
+  for (const kind of ['pot', 'cup', 'rug'] as const) {
+    for (const x of [500, 597]) {
+      const f = W5B_FRAMES[kind === 'rug' ? (Math.round(x / 97) % 2 ? 'rugB' : 'rugA') : kind];
+      const a = propSpan({ kind, x }), b = propSpan({ kind, x, flip: true });
+      assert.ok(a.x0 >= x - f.drawW / 2 - 0.01 && a.x1 <= x + f.drawW / 2 + 0.01, `${kind} at ${x}: inside its picture`);
+      assert.ok(Math.abs(a.x0 - x - (x - b.x1)) < 0.01 && Math.abs(a.x1 - x - (x - b.x0)) < 0.01, `${kind} at ${x}: flipped, mirrored`);
+      assert.ok(a.x1 - a.x0 >= 2 * TROLLEY.half * 0.7, `${kind} at ${x}: ${(a.x1 - a.x0).toFixed(1)} wide, most of his body (38) has footing`);
+    }
+  }
+});
+
+/** walk into a prop from its left for 2 s: how far past its solid's near side his middle got */
 function walkInto(sim: RealPlay, i: number): number {
   const p = w5Of(sim).props![i];
-  const near = p.x - HOP_PROP[p.kind].w / 2;
+  const near = propSpan(p).x0;
   sim.stand(near - 150, p.y);
   for (let k = 0; k < 60; k++) sim.frame({ right: true });
   return sim.p.x - near;
@@ -91,7 +105,8 @@ for (const setting of ['normal', 'easy'] as const) {
     const sim = toy(setting);
     for (const [i, p] of w5Of(sim).props!.entries()) {
       const d = HOP_PROP[p.kind];
-      sim.stand(p.x - 30, p.y - d.h);
+      const sp = propSpan(p);
+      sim.stand((sp.x0 + sp.x1) / 2 - 10, p.y - d.h);
       sim.frame({ right: true });
       let sat = false;
       for (let k = 0; k < 30 * 3; k++) {
@@ -139,10 +154,11 @@ test('the maker refuses a prop too high, in a gap, over an edge, inside another 
 test('planted: a cup laid as a lone block its own height (not to the bed): he walks straight through it (RED)', () => {
   const sim = toy('normal');
   const p = w5Of(sim).props![1];
-  const q = plats(sim).find((r) => r.art === 'kit' && Math.abs(r.x + r.width / 2 - p.x) < 1)!;
+  const sp = propSpan(p);
+  const q = plats(sim).find((r) => r.art === 'kit' && Math.abs(r.x - sp.x0) < 1)!;
   q.height = HOP_PROP.cup.h;
   const past = walkInto(sim, 1);
-  assert.ok(past > HOP_PROP.cup.w / 2, `planted: he walked ${past.toFixed(0)} px into the cup`);
+  assert.ok(past > (sp.x1 - sp.x0) / 2, `planted: he walked ${past.toFixed(0)} px into the cup`);
   setDifficulty('normal');
 });
 

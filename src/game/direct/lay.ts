@@ -49,7 +49,7 @@ import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import { MEECA_WARNINGS } from '../meecaLines.ts';
-import { HOP_PROP, HOP_PROP_MAX, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
+import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
@@ -1103,7 +1103,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const r of b.props ?? []) {
       const d = HOP_PROP[r.kind];
       const id = pid++;
-      platforms.push({ id, x: r.x - d.w / 2, y: r.floor - d.h, width: d.w, height: Math.max(L.height - (r.floor - d.h), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...(d.soft ? { soft: true } : {}) } as Platform);
+      // (solid only where the painting stands at its top's height: w5Kit.ts propSpan)
+      const sp = propSpan({ kind: r.kind, x: r.x, flip: !!r.flip });
+      platforms.push({ id, x: sp.x0, y: r.floor - d.h, width: sp.x1 - sp.x0, height: Math.max(L.height - (r.floor - d.h), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...(d.soft ? { soft: true } : {}) } as Platform);
       props.push({ kind: r.kind, x: r.x, y: r.floor, ...(r.flip ? { flip: true } : {}), id });
     }
     for (const s of b.stumps ?? []) {

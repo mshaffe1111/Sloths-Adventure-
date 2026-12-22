@@ -14,7 +14,7 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { WALL_H } from './physics.ts';
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -72,7 +72,7 @@ export interface W5Host {
 }
 
 /** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */
-const PROP_PIECE = (p: { kind: HopPropKind; x: number }): W5BPiece => (p.kind === 'rug' ? (Math.round(p.x / 97) % 2 ? 'rugB' : 'rugA') : p.kind);
+const PROP_PIECE = (p: { kind: HopPropKind; x: number }): W5BPiece => propPiece(p);
 /** home, it stands back in the hedge gap: drawn this far up the bank, behind the ferns, so its top (cup and napkin) shows over them */
 const TROLLEY_HOME_UP = 18;
 /** the ferns in front of a trolley's home (off its middle, toward the world's end its home is at; and wide): low enough (fern art
