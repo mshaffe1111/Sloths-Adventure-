@@ -123,9 +123,10 @@ function steamBody(): HTMLCanvasElement | null {
   for (const [at, a] of [[0, 0], [0.05, 0.3], [0.09, 0.52], [0.16, 0.4], [0.32, 0.5], [0.5, 0.78], [0.68, 0.5], [0.84, 0.4], [0.91, 0.52], [0.95, 0.3], [1, 0]] as const) r.addColorStop(at, `rgba(255,248,240,${a})`);
   g.fillStyle = r;
   g.fillRect(0, 0, 128, 96);
-  // (its foot thins away over the spout: never a flat cut)
+  // (its foot thins away over the spout and its top under the crown: never a flat cut)
   const f = g.createLinearGradient(0, 0, 0, 96);
-  f.addColorStop(0, '#000');
+  f.addColorStop(0, 'rgba(0,0,0,0.25)');
+  f.addColorStop(0.09, '#000');
   f.addColorStop(0.62, '#000');
   f.addColorStop(1, 'rgba(0,0,0,0)');
   g.globalCompositeOperation = 'destination-in';
@@ -145,9 +146,10 @@ function steamCrown(): HTMLCanvasElement | null {
   if (!g) return null;
   for (const [x, y, rad] of [[44, 58, 36], [94, 44, 42], [146, 40, 40], [198, 46, 42], [246, 60, 36], [120, 66, 36], [172, 66, 36]] as const) {
     const r = g.createRadialGradient(x, y, 2, x, y, rad);
-    r.addColorStop(0, 'rgba(255,252,247,0.9)');
-    r.addColorStop(0.72, 'rgba(255,249,242,0.78)');
-    r.addColorStop(0.9, 'rgba(255,244,238,0.35)');
+    // (thin, and gone well before its rim: a crown as solid as a cloud would be stood on by a child, the lead 12-22 10:48 AM)
+    r.addColorStop(0, 'rgba(255,252,247,0.42)');
+    r.addColorStop(0.4, 'rgba(255,249,242,0.34)');
+    r.addColorStop(0.75, 'rgba(255,244,238,0.13)');
     r.addColorStop(1, 'rgba(255,240,236,0)');
     g.fillStyle = r;
     g.beginPath();
@@ -298,6 +300,11 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
     }
     // (its top: the crown, its upper edge at the height that carries him, breathing a little; the brightest thing in the column)
     stamp(ctx, steamCrown(), s.x + 5 * Math.sin(t * 1.3), top + 74 + 3 * Math.sin(t * 2.1), w * 1.22, { rot: 0.02 * Math.sin(t * 1.7), alpha: Math.min(1, 1.05 * a.k) });
+    // (and off it, wisps curling up and away to nothing: it is air, it holds nobody by itself)
+    for (let i = 0; i < 4; i++) {
+      const v = (t * 0.7 + i / 4) % 1;
+      drawSoftColumn(ctx, s.x + (i - 1.5) * w * 0.26 + 14 * Math.sin(t * 1.5 + i * 2) * v - 9, top - 22 - 44 * v, 18, 62, 0.55 * a.k * (1 - v) * Math.min(1, v * 5));
+    }
     for (let i = 0; i < 3; i++) {
       const v = (t * 0.9 + i / 3) % 1;
       drawFx(ctx, fxFrame('dust', 0.1 + 0.4 * v), s.x + (i - 1) * 16 * v, tip - 6 - 84 * v, 26 + 34 * v, { alpha: 0.7 * a.k * (1 - v), flipX: i === 1, recolor: PUFF[i % 2] });
