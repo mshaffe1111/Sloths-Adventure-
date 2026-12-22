@@ -113,14 +113,14 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   // 1 THE SET TABLE
   beat('1 the set table', 1400, (at) => {
     m.stump = { x0: at(240), x1: at(600), y: 845 };
-    m.table = { x: at(855), y: 900 };
+    m.table = { x: at(1010), y: 900 };
     return {
       floors: [ground(at(0), at(240), 900), ground(m.stump.x0, m.stump.x1, m.stump.y), ground(at(600), at(1290), 900), ground(at(1290), at(1400), 870)],
       tables: [{ x: m.table.x, floor: 900, card: CARD_52 }],
       chairs: [{ x0: at(712), x1: at(1170), floor: 900, at: [at(755)], id: 'table' }],
       // (the table's own card first: it shows within TABLE_CARD of the table; their two lines once it has gone, hers as he passes the one chair)
       says: [{ x: m.table.x + TABLE_CARD + 10, text: LINES_52.start, story: 'Pokey' }, { x: m.table.x + TABLE_CARD + 10 + PAIR, text: LINES_52.start2, story: 'Dot' }],
-      petals: [petal(at(1060), 900), petal(at(1340), 870, 60)],
+      petals: [petal(at(680), 900, 66), petal(at(1340), 870, 60)],
     };
   });
 
