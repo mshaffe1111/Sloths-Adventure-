@@ -25,7 +25,7 @@ STILLS-OFF-MAIN.md, 0 differences outside reference/qa-reports.
 | What's New line 2 on the page (lookwalk.mjs, both shapes) | view's foot 1208 -> 2790 -> 1208 upright, 1023 -> 2708 -> 1023 sideways, "ERRORS 0" | true |
 | the 9 walkers outside CI's suite | 84 tests, 84 pass, 0 fail (logs/m1/walkers/results.txt) | 9 of 9 EXIT 0 |
 | 4-9's page plays, fresh saves, lessons off (logs/m1/plays/) | adult Normal 201.0 s upright, 201.2 s sideways; kid Easy 188.1 s upright, 192.3 s sideways: 0 hits, 0 lives, 0 rescues, 0 page / 0 console errors; "BAR PASS" x4 | SHRINE x4 |
-| darkBots, live main's lock record | running | - |
+| gen2/darkBots.test.ts, its own process, 2,661 s (logs/m1/darkBots.txt) | "# tests 42 # pass 42 # fail 0" | EXIT 0 |
 
 Stopped and thrown away: a first pair of page plays, two at once beside three tests (the box had no idle time left).
 Named, not a blocker (the lead agreed; it goes to ENG-WATCH3): Dot's door line keeps its read time, so it is still up for a moment after he
@@ -49,4 +49,13 @@ is through the door, both shapes.
 - Past 1:26 PM is OK. ENG-STEPFOOT (drawing only) joins last; the full set runs once on the exact head that ships.
 - LOADFAST's two runs go on the first full join and stand for the final head only if STEPFOOT's diff touches no level check, generator or
   load code, its file list written here.
+
+## Early warnings on M2a's code (the final head's readings are the ones that count)
+- LOADFAST owed run 1 (barc2.sh 20, order rotated, quiet box): 1-1 Easy new/base 259.5 / 226.0 ms = **1.15**, Normal 234.0 / 197.5 = **1.18**
+  (stop line 1.25). ENG-AIRREACH changes this code, so it runs again on the first full join.
+- drawcheck 4-9 alone: "played 2 of 2 asked", PASS (62 s).
+- Frames, 4-9 beside 4-3 on one build, a readback closing each timed render, 3 runs a shape, order swapped (a software renderer's numbers):
+  p95 medians 24.6 / 40.6 ms upright = **0.61**, 27.3 / 43.5 sideways = **0.63** (bar 1.2x): PASS. The 25 s walk covers the foot and ring 1's start only.
+- The lock on a scratch join (this head + 1515cb701 + 9d05f3e3d, never pushed) against live main: 98/102; 4-9 new, and exactly the six
+  accepted builds: 9-3 two, 9-5 one, 10-3 three, pickups only.
 
