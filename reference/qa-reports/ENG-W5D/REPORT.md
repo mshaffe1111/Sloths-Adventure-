@@ -42,7 +42,7 @@ Lessons (jelly, cookie, shell) come by themselves as the first of each comes int
 ## The bar, all at c32405f32 unless it says so (counts copied from logs/)
 | bar line | result | log |
 |---|---|---|
-| toys 5-65..5-69 and 5-96 x every bot x both settings x seeds 1-12 | `COUNTS` summed over 24 slices: runs 648 bad 0 (bad = no clean shrine, a life, a heart, a rescue, or a sniff in the air; on 5-96 Normal a fall into the drop is counted, not bad: hearts over 12 runs each: kid 4, child 14, middle 10, adult 0, expert 0; no life; Easy 0) | toybar-seeds1-12 |
+| toys 5-65..5-69 and 5-96 x every bot x both settings x seeds 1-12 | `COUNTS` summed over 24 slices: runs 648 bad 0 (bad = no clean shrine, a life, a heart, a rescue, or a sniff in the air; on 5-96 Normal a fall into the drop is counted, not bad: `hearts` over 12 runs each: kid 4, child 14, middle 10, adult 0, expert 0; no life; Easy 0) | toybar-seeds1-12 |
 | the lock against J4 262b76e18 | `COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0` | lock-diff |
 | drawcheck, six toys, both ways | `played 12 of 12 asked`, `PASS (246 s)`; the whole frame: 31 to 59 pictures (limit 400); 3.5 to 5.5 screens (limit 7.5); 0 gradients | drawcheck-toys |
 | tsc, generalitycheck | `tsc EXIT 0`; `26 literals, 26 known`, `PASS` | tsc-generality |
