@@ -126,10 +126,15 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
     const pic = teaPic('fall'), h = o.h ?? 64;
     if (!pic) return false;
     const tile = 116, run = ((o.t ?? 0) * 420) % tile, step = 9;
+    const at = (d: number) => { const b = Math.max(0, 1 - d / TEA.over); return TEA.bend * b * b; };
     for (let d = 0; d < h; d += step) {
-      const k = Math.min(step, h - d), bend = Math.max(0, 1 - d / TEA.over), w = TEA.w0 + (TEA.w1 - TEA.w0) * Math.sqrt(Math.min(1, d / 190));
+      const k = Math.min(step, h - d), w = TEA.w0 + (TEA.w1 - TEA.w0) * Math.sqrt(Math.min(1, d / 190));
       const v = (((d - run) % tile) + tile) % tile;
-      c.drawImage(pic, 0, (v / tile) * (pic.height - (step * pic.height) / tile), pic.width, (k * pic.height) / tile, TEA.bend * bend * bend - w / 2, -h + d, w, k + 0.6);
+      // (each slice slanted along the curve, so it runs smooth)
+      c.save();
+      c.transform(1, 0, (at(d + k) - at(d)) / k, 1, at(d), -h + d);
+      c.drawImage(pic, 0, (v / tile) * (pic.height - (step * pic.height) / tile), pic.width, (k * pic.height) / tile, -w / 2, 0, w, k + 0.6);
+      c.restore();
     }
     steamPuff(c, 6, -h * 0.55, 0.4, o.t ?? 0, 0.6, 0);
     return true;
