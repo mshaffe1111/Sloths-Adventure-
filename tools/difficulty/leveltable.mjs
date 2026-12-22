@@ -10,8 +10,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const dir = arg('--dir'), seeds = arg('--seeds', '1-12'), levels = arg('--levels', '5-1,5-2,5-3,5-4,5-5,5-6,5-7,5-8,5-9').split(',');
 if (!dir) throw new Error('--dir <a scratch folder>');
 const list = (v) => v.split(',').filter(Boolean).map((p) => path.resolve(p));
-// (`--patch-on <commit>:a.patch,b.patch`: these instead, on a head that has that commit in it: a newer join has its own cut of the same fixes)
-const newer = arg('--patch-on', ''), since = newer.split(':')[0], bots = arg('--bots-are', '');
+// (`--patch-new c.patch,d.patch`: a newer join's own cut of the same fixes, tried first on every head)
+const bots = arg('--bots-are', '');
 const at = Object.fromEntries(arg('--at', '').split(',').filter(Boolean).map((p) => p.split('=')));
 const root = process.cwd(), git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const rows = [], notes = [];
@@ -32,15 +32,23 @@ for (const lv of levels) {
   if (!reg.includes(`level${n}.ts`) && !own) { rows.push({ stage: lv, head, none: true }); continue; }
   // (each patch by a three-way merge, in the order given; `name.5-6.patch` beside `name.patch` is that patch merged by hand for that lane, an
   //  empty one means it is inside the one before. One that does not go on is left out whole, and the table says so)
-  const joined = !!since && spawnSync('git', ['merge-base', '--is-ancestor', since, head], { cwd: root }).status === 0;
-  const patches = list(joined ? newer.slice(since.length + 1) : arg('--patch', '')), on = [];
   const lay = (p) => fs.statSync(p).size === 0 || (spawnSync('git', ['apply', '--3way', p], { cwd: wt }).status === 0 && !spawnSync('git', ['diff', '--name-only', '--diff-filter=U'], { cwd: wt, encoding: 'utf8' }).stdout.trim());
   const clear = () => { git(wt, 'reset', '-q', '--hard', head); git(wt, 'clean', '-fdq', 'src', 'tools'); };
-  for (const base of patches) {
-    if (/moon/.test(base) && !fs.existsSync(path.join(wt, 'src/game/w5Moon.ts'))) continue;
-    const hand = base.replace(/\.patch$/, `.${lv}.patch`), p = fs.existsSync(hand) ? hand : base;
-    if (lay(p)) { on.push(p); git(wt, 'add', '-A', 'src', 'tools'); } else { clear(); for (const q of on) { lay(q); git(wt, 'add', '-A', 'src', 'tools'); } notes.push(`- ${lv}: ${path.basename(p)} does not go on this head: measured without it`); }
-  }
+  /** lays a set on; the names of those that would not go */
+  const layAll = (set) => {
+    const on = [], off = [];
+    clear();
+    for (const base of set) {
+      if (/moon/.test(base) && !fs.existsSync(path.join(wt, 'src/game/w5Moon.ts'))) continue;
+      const hand = base.replace(/\.patch$/, `.${lv}.patch`), p = fs.existsSync(hand) ? hand : base;
+      if (lay(p)) { on.push(p); git(wt, 'add', '-A', 'src', 'tools'); } else { off.push(path.basename(p)); clear(); for (const q of on) { lay(q); git(wt, 'add', '-A', 'src', 'tools'); } }
+    }
+    return off;
+  };
+  // (the newer cut first; the older one only where the newer does not go on whole and the older does better)
+  const sets = [list(arg('--patch-new', '')), list(arg('--patch', ''))].filter((q) => q.length);
+  const offs = sets.map((q) => (layAll(q))), best = offs.findIndex((q) => q.length === Math.min(...offs.map((o) => o.length)));
+  if (sets.length) for (const n of layAll(sets[best])) notes.push(`- ${lv}: ${n} does not go on this head: measured without it`);
   fs.copyFileSync(path.join(root, 'tools/difficulty/levelcost.ts'), path.join(wt, 'tools/difficulty/levelcost.ts'));
   const f = path.join(wt, 'row.tmp.jsonl'), t0 = Date.now();
   fs.rmSync(f, { force: true });
