@@ -12,8 +12,8 @@ report and one more tape only. Easy is still too hard, and the open list below i
    - The door cannot come down: under 218 px over the floor his own jumps reach it with no light at all.
    - Tried and refused by the maker: a second petal at 312 across, 120 up ("as it goes there is nowhere within a hop that stays"). It needs its last petal
      within a hop (110 across, 62 up) of the door's ledge, as room 8's Easy stairs do (petals 56, 112, 168 up). Those three are the first thing to try.
-   - Of the 8 extra tries counted in 6 Easy runs, only 3 were falls. The other 5 were him leaving the room and coming in again, two of them seen flying past the door
-     and back. ENG-BOTS2's table counts those; my bar's "lost" does not.
+   - Of the 8 extra tries counted in 6 Easy runs, only 3 were falls. The other 5 were him leaving the room and coming in again; in a trace of room 7 alone, 2 kids of 7 flew
+     past the door and back. ENG-BOTS2's table counts those; my bar's "lost" does not.
 2. **Room 13 on Easy** (found today, needed for the 0 to 1): it takes the kid one fall in **every** run, 6 of 6. He stands on the third leaf waiting for the petal's light,
    and the leaf folds under him: on Easy the petal (186 across, 214 up) can be reached from the leaf, so the bark after it is skipped.
    - A trial with the petal at 140 across, 240 up, 96 wide: 0 falls in 12. NOT proof: rooms 12 and 13 alone, and none of those runs passed the bar as whole runs
@@ -69,7 +69,7 @@ A flown room is perfect thumbs at every moment. Room 7 flies better on Easy than
 1. A wall under 44 px wide is painted as a bark post only when its foot stands on a floor. Hung in the air it is a sliver of torn earth.
 2. Two floors with the same top that touch are painted as two banks with a straight seam. Lay them as one floor.
 3. On Easy, a timed step that is nearer can be worse: he takes it from the wrong place. Trace the kid on Easy in every timed room, not only the hand-flown count.
-4. Before replacing a stage, list what else lived in it: its find, its tests, its seeds, its sheets. 5-9's came back as eight red tests after the join.
+4. Before replacing a stage, list what else lived in it: its find, its tests, its seeds, its sheets. 5-9's came back as red tests in seven files after the join.
 5. "Tries" and "lost" are two counts. A table must say which one it holds.
 
 ## Tools left here
