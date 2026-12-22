@@ -2,13 +2,13 @@
  * ENG-STEPFOOT: the foot of a tall step on the real page (vite dev), one live stage a world: the stage is played, the view held still on
  * the foot, upright 390x844 and sideways 844x390 at 2x, and a 4x crop of the foot. The place is found from the stage's own platforms by one
  * rule, so two trees with the same layouts are shot at the same place.
- *   node tools/inspect/stepfootShoot.mjs <port> <out dir> <tag> 1-6,5-9:220[,<stage>[:<step wanted>][@<nth>]...] [both|upright|sideways]
+ *   node tools/inspect/stepfootShoot.mjs <port> <out dir> <tag> 1-6,5-9:220[,<stage>[:<step wanted>][@<nth>]...] [both|upright|sideways] [foot|corner: the bank's top corner, its plants and hanging roots]
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [port, outDir, tag, list, how = 'both'] = process.argv.slice(2);
+const [port, outDir, tag, list, how = 'both', aim = 'foot'] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch();
@@ -47,6 +47,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     // (he stands on the floor beside it; then the frame is held with the foot at 60% down)
     await page.evaluate(({ x, y, s }) => { const e = window.__engine(); Object.assign(e.player, { x: x + (s === 'r' ? 130 : -130), y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false }); e.clearGuide?.(); }, at);
     await sleep(1500);
+    if (aim === 'corner') at.y -= at.h - 40;
     const css = await page.evaluate(({ x, y }) => {
       const e = window.__engine(), c = e.camera, cv = document.querySelector('canvas');
       e.clearGuide?.(); e.isPaused = true; c.x = x - c.viewportWidth / 2; c.y = y - c.viewportHeight * 0.6; e.stillDrawn = false;
