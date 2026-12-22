@@ -35,15 +35,15 @@ function face(ctx: CanvasRenderingContext2D, n: 'clothFace' | 'icingBody', ox: n
   }
 }
 /** a band tiled along a floor's top, cut to x0..x1 */
-function band(ctx: CanvasRenderingContext2D, n: 'clothTop' | 'icingTop' | 'clothFar', ox: number, y: number, x0: number, x1: number, h: number, alpha?: number) {
+function band(ctx: CanvasRenderingContext2D, n: 'clothTop' | 'icingTop', ox: number, y: number, x0: number, x1: number, h: number) {
   const w = FEAST_FRAMES[n][0];
   for (let i = Math.floor((x0 - ox) / w); ox + i * w < x1; i++) {
     const a = Math.max(x0, ox + i * w), b = Math.min(x1, ox + (i + 1) * w);
-    if (b > a) drawFeast(ctx, n, a, y, b - a, h, { u0: (a - ox) / w - i, u1: (b - ox) / w - i, ...(alpha !== undefined ? { alpha } : {}) });
+    if (b > a) drawFeast(ctx, n, a, y, b - a, h, { u0: (a - ox) / w - i, u1: (b - ox) / w - i });
   }
 }
 
-/** THE FAR TABLE: behind the whole stage, slow (FAR.par) and dim, so nobody jumps at it; and the cloth's own back edge behind each cloth */
+/** THE FAR TABLE: behind the whole stage, slow (FAR.par) and dim, so nobody jumps at it */
 export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   const cx = (v.x0 + v.x1) / 2;
   for (const t of f.row.far) {
@@ -51,7 +51,6 @@ export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fea
     if (x + w / 2 < v.x0 || x - w / 2 > v.x1) continue;
     drawFeast(ctx, n, x - w / 2, t.y - t.h, w, t.h, { alpha: FAR.dim, flip: !!t.flip });
   }
-  for (const c of f.row.cloths) if (!c.cake && c.x1 > v.x0 && c.x0 < v.x1) band(ctx, 'clothFar', c.x0, c.y - 30, Math.max(c.x0, v.x0), Math.min(c.x1, v.x1), 34, 0.75);
 }
 
 /** the ground the feast lays: tablecloth, cake, and the icing slopes (before every other piece) */
@@ -164,10 +163,10 @@ export function drawFeastBack(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fe
     const q = f.plat(c.id);
     if (q && vis(c.x, 120)) drawCookie(ctx, c, st.cookies[i], q.fragileTimer, !!q.broken, t);
   });
-  R.beetles.forEach((b) => {
+  R.beetles.forEach((b, i) => {
     if (!vis(b.x, 90)) return;
     // (it swells with the breath its shell rises on; the bubble grows and shrinks with it)
-    const u = Math.sin((t * 2 * Math.PI) / BEETLE.period);
+    const u = Math.sin((st.breath[i] * 2 * Math.PI) / BEETLE.period);
     stood(ctx, u > 0 ? 'beetleB' : 'beetleA', b.x, b.y + 3, BEETLE.w, BEETLE.h + BEETLE.amp * u, { flip: !!b.flip });
   });
   const sn = f.sniffing;

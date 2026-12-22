@@ -42,8 +42,9 @@ export const FEAST_TEACH = {
 const HALF = 19, STAND = 11;
 
 export const CUBE = { w: 60, h: 56, most: 3 } as const;
-/** cream: its walking height over the floor (under the lip's hoist, FORGIVE.mantle 26: he walks onto it), its shortest and longest */
-export const CREAM = { up: 24, min: 90, max: 480, h: 40, sink: 3 } as const;
+/** cream: its walking height over the floor (the lip's hoist, FORGIVE.mantle 26 less the frame's own 3 px of fall, walks him onto it), its
+ *  shortest and longest */
+export const CREAM = { up: 20, min: 90, max: 480, h: 40, sink: 3 } as const;
 
 export const JELLY = {
   w: 96, h: 70,
@@ -336,7 +337,7 @@ export function layFeast(row: FeastRow, b: FeastBeat, h: FeastLayHost): void {
   for (const c of b.cream ?? []) { block(c.x0, c.floor - CREAM.up, c.x1 - c.x0, { soft: true }); row.cream.push({ x0: c.x0, x1: c.x1, y: c.floor }); }
   for (const j of b.jellies ?? []) {
     const gap = j.gap ?? JELLY.gap, ids: number[] = [];
-    for (let i = 0; i < j.n; i++) ids.push(block(j.x0 + i * (JELLY.w + gap), j.y, JELLY.w, { type: 'bouncy', height: JELLY.h }));
+    for (let i = 0; i < j.n; i++) ids.push(block(j.x0 + i * (JELLY.w + gap), j.y, JELLY.w, { type: 'bouncy', height: JELLY.h, swellV: PHYS.bounceV * JELLY.swell }));
     row.bridges.push({ x0: j.x0, y: j.y, n: j.n, gap, ids, foot: j.y + JELLY.h });
     if (j.petalOver !== undefined) h.petal(j.x0 + j.petalOver * (JELLY.w + gap) + JELLY.w / 2, j.y - PETAL_OVER);
   }
@@ -347,7 +348,7 @@ export function layFeast(row: FeastRow, b: FeastBeat, h: FeastLayHost): void {
   }
   for (const d of b.cookieDrops ?? []) {
     const dir = d.x1 > d.x0 ? 1 : -1, x = d.x0 + dir * (DROP.gap + COOKIE.w / 2), top = d.y + DROP.fall;
-    const jelly = block(Math.min(d.x0, d.x1) + 2, top, Math.abs(d.x1 - d.x0) - 4, { type: 'bouncy', height: DROP.h });
+    const jelly = block(Math.min(d.x0, d.x1) + 2, top, Math.abs(d.x1 - d.x0) - 4, { type: 'bouncy', height: DROP.h, throwV: DROP_V });
     const id = cookie(x - COOKIE.w / 2, d.y);
     row.cookies.push({ x, y: d.y, id });
     row.drops.push({ x0: d.x0, x1: d.x1, y: d.y, cliff: d.cliff, cookie: id, jelly, foot: top + DROP.h, dir, ...(d.hint ? { hint: d.hint } : {}), ...(d.fly ? { fly: d.fly } : {}) });
@@ -412,6 +413,8 @@ export function feastFaults(row: FeastRow, platforms: readonly Platform[], o: { 
     const x1 = b.x0 + b.n * JELLY.w + (b.n - 1) * b.gap, at = `the jelly bridge at ${b.x0}..${x1}`;
     if (b.n < 2 || b.n > 4) out.push(`${at}: ${b.n} jellies (2 to 4)`);
     if (b.gap < 4 || b.gap > JELLY.most) out.push(`${at}: ${b.gap} px between its jellies (4 to ${JELLY.most}: he must never fall between them)`);
+    // (each stands on the low floor under it: never hung in the air)
+    if (!covers(platforms.filter((q) => q.type === 'solid' && !q.broken), b.foot, b.x0, x1)) out.push(`${at}: no floor under its jellies at ${b.foot} (${JELLY.h} px under their tops)`);
     // (its two banks: right up to it, level or a little over it, the far one long and hard)
     const bank = (e: number, d: 1 | -1, len: number, name: string) => {
       const q = hard.find((k) => { const near = d < 0 ? e - (k.x + k.width) : k.x - e; return near >= -0.5 && near <= JELLY.most && k.y <= b.y + 40 && k.y >= b.y - 110; });
@@ -444,6 +447,7 @@ export function feastFaults(row: FeastRow, platforms: readonly Platform[], o: { 
     if (!ends(d.x1, d.cliff, d.dir, 260)) out.push(`${at}: no hard cliff top 260 px long from ${d.x1}`);
     const face = hard.some((q) => (d.dir > 0 ? Math.abs(q.x - d.x1) < 1 : Math.abs(q.x + q.width - d.x1) < 1) && q.y <= d.cliff + 1 && q.y + q.height >= d.y + DROP.fall + 40);
     if (!face) out.push(`${at}: the cliff's face does not run down to the jelly`);
+    if (!covers(platforms.filter((q) => q.type === 'solid' && !q.broken), d.foot, lo, hi)) out.push(`${at}: no floor under its jelly at ${d.foot} (${DROP.fall + DROP.h} px under the ledge)`);
     if (!clear(lo + 1, hi - 1, d.cliff - 160, d.y - 1, [d.cookie, d.jelly])) out.push(`${at}: something solid in the way of the throw`);
     out.push(...dropFaults(d));
   }
@@ -511,7 +515,10 @@ function hopsOut(from: Platform, lip: number, e: number, d: 1 | -1, easy: boolea
 
 /** everything the feast remembers in a run: one object, made by newFeast(row), its own clock in it */
 export interface FeastState {
+  /** the look's clock (the jellies' slow quiver) */
   t: number;
+  /** each beetle's own breath (s) */
+  breath: number[];
   jellies: JellyState[][];
   /** each drop's big jelly, how long he has been by it, and stood still by it */
   big: JellyState[];
@@ -524,6 +531,7 @@ export interface FeastState {
 }
 export const newFeast = (r: FeastRow): FeastState => ({
   t: 0,
+  breath: r.beetles.map(() => 0),
   jellies: r.bridges.map((b) => Array.from({ length: b.n }, newJelly)),
   big: r.drops.map(newJelly),
   by: r.drops.map(() => ({ t: 0, still: 0 })),
@@ -560,7 +568,7 @@ export class FeastPlay {
   /** the shells where their breath has them */
   private place() {
     this.row.beetles.forEach((b, i) => {
-      this.tops[i] = shellTop(b, this.st.t);
+      this.tops[i] = shellTop(b, this.st.breath[i]);
       const q = this.pl.get(b.id);
       if (q) q.y = this.tops[i];
     });
@@ -607,8 +615,7 @@ export class FeastPlay {
     this.st.by = this.row.drops.map(() => ({ t: 0, still: 0 }));
   }
 
-  /** ROOM-RESTART (5-9's one-screen rooms): every row wholly or partly in the box as a fresh stage has it, and he is let go. The breath is one
-   *  clock for the stage: a room holds the beetles it has, so a box with a beetle in it starts the breath again */
+  /** ROOM-RESTART (5-9's one-screen rooms): every row wholly or partly in the box as a fresh stage has it, and he is let go */
   restartRoom(box: RoomBox, _t: number): void {
     const f = newFeast(this.row), R = this.row;
     const inBox = (x0: number, x1: number, y: number) => x1 > box.x0 && x0 < box.x1 && y >= box.y0 && y <= box.y1;
@@ -619,7 +626,8 @@ export class FeastPlay {
     if (cakes.some(Boolean)) this.st.sniff = { ...this.st.sniff, done: this.st.sniff.done.map((d, i) => d && !cakes[i]), since: Infinity, n: cakes.every(Boolean) ? 0 : this.st.sniff.n };
     this.st.sniff = { ...this.st.sniff, on: null };
     this.st.fling = null;
-    if (R.beetles.some((b) => inBox(b.x - BEETLE.w / 2, b.x + BEETLE.w / 2, b.y))) this.st.t = 0;
+    R.beetles.forEach((b, i) => { if (inBox(b.x - BEETLE.w / 2, b.x + BEETLE.w / 2, b.y)) this.st.breath[i] = 0; });
+    this.st.t = 0;
     this.place();
   }
 
@@ -627,6 +635,7 @@ export class FeastPlay {
     const p = h.player, R = this.row, s = this.st;
     const ahead = (x: number, y: number) => Math.abs(x - p.x) < SEE && Math.abs(y - p.y) < 260;
     s.t += dt;
+    s.breath = s.breath.map((b) => b + dt);
     s.jellies = s.jellies.map((b) => b.map((j) => stepJelly(j, dt)));
     s.big = s.big.map((j) => stepJelly(j, dt));
 

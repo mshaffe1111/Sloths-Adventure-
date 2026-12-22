@@ -342,6 +342,11 @@ export interface Platform {
   height: number;
   type: 'solid' | 'fragile' | 'bouncy' | 'moving' | 'drift';
   fragileTimer?: number;
+  /** ENG-W5D: a bouncy platform's own throw (px/s up), where it is not the plain bounce: `throwV` one its piece proves every player gets
+   *  (LET IT BREAK's big jelly, w5Feast.ts dropFaults: the level check climbs by it); `swellV` one only a well-timed hop gets (a jelly's
+   *  swell: it may take a pickup, never the way on) */
+  throwV?: number;
+  swellV?: number;
   /** World 7 ruin tiles: seconds the tile holds once stepped on (instead of the usual 1.1) */
   crumbleAfter?: number;
   /** a creaking limb (1-4 on, the mixer's creaky boughs; World 1's own branch art): seconds it holds once stepped on (instead of the usual

@@ -13,7 +13,7 @@ export const FEAST_FRAMES = {
   cubeA: [60, 60], cubeB: [60, 60], cream: [240, 40], jellyA: [96, 70], jellyB: [96, 70], jellyC: [96, 70], jellyBig: [240, 96],
   cookie: [130, 40], cookieCrack1: [130, 40], cookieCrack2: [130, 40], crumbA: [14, 14], crumbB: [14, 14], crumbC: [14, 14],
   icingTop: [240, 60], icingBody: [256, 256], beetleA: [120, 78], beetleB: [120, 78], cakeA: [72, 74], cakeB: [72, 74], cakeC: [72, 74],
-  ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [44, 70], clothTop: [256, 48], clothFace: [256, 256], clothFar: [256, 48],
+  ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [44, 70], clothTop: [256, 48], clothFace: [256, 256],
   farFork: [90, 420], farSpoon: [100, 420], farTeapot: [420, 340], farCup: [260, 200], farCakes: [240, 320],
 } as const;
 export type FeastFrame = keyof typeof FEAST_FRAMES;
@@ -26,7 +26,7 @@ const in5 = (n: keyof typeof W5_FRAMES, c?: Cut): ['w5', Cut] => { const f = W5_
 const inKit = (n: keyof typeof KIT_ART, c?: Cut): ['kit', Cut] => { const f = KIT_ART[n]; return ['kit', c ? { x: f.x + c.x, y: f.y + c.y, w: c.w, h: c.h } : f]; };
 const at = (x: number, y: number, w: number, h: number): Cut => ({ x, y, w, h });
 
-/** STAND-INS (OWED: each of these painted): where each is cut from. `tile`: laid this many times across and down, every other one mirrored,
+/** STAND-INS (OWED: each of these painted): where each is cut from. `tile`: laid this many times across and down, every other one across mirrored,
  *  baked once into one picture (a face the game tiles) */
 const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, number] }> = {
   cubeA: { from: in5('cakeSponge', at(4, 60, 144, 92)) }, cubeB: { from: in5('cakeCherry', at(8, 66, 114, 92)) },
@@ -35,12 +35,11 @@ const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, 
   jellyBig: { from: inKit('mushroom', at(0, 0, 69, 43)) },
   cookie: { from: in5('doilyStool', at(0, 0, 224, 90)) }, cookieCrack1: { from: in5('doilyStool', at(0, 0, 224, 90)) }, cookieCrack2: { from: in5('doilyStool', at(0, 0, 224, 90)) },
   crumbA: { from: inKit('pebble') }, crumbB: { from: inKit('pebble') }, crumbC: { from: inKit('pebble') },
-  icingTop: { from: in5('cakeSponge', at(8, 58, 136, 42)), tile: [2, 1] }, icingBody: { from: in5('cakeSponge', at(20, 96, 112, 50)), tile: [2, 4] },
+  icingTop: { from: in5('cakeSponge', at(8, 58, 136, 42)), tile: [2, 1] }, icingBody: { from: in5('cakeSponge', at(22, 110, 108, 38)), tile: [2, 6] },
   beetleA: { from: inKit('b15') }, beetleB: { from: inKit('b16') },
   cakeA: { from: in5('cakeSponge') }, cakeB: { from: in5('cakeCherry') }, cakeC: { from: in5('cupcake2') },
   ribbonBow: { from: in5('orchidPink') }, ribbonMid: { from: in5('silkSheet', at(58, 60, 70, 130)) }, ribbonTail: { from: in5('silkSheet', at(48, 170, 70, 90)) },
-  clothTop: { from: in5('doilyLong', at(150, 0, 317, 100)) }, clothFace: { from: in5('silkSheet', at(60, 62, 96, 130)), tile: [2, 2] },
-  clothFar: { from: in5('silkSheet', at(60, 62, 96, 130)), tile: [2, 1] },
+  clothTop: { from: in5('doilyLong', at(150, 0, 317, 100)) }, clothFace: { from: in5('silkSheet', at(64, 120, 90, 60)), tile: [2, 3] },
   farFork: { from: in5('lantern2') }, farSpoon: { from: in5('lantern') }, farTeapot: { from: in5('teapot2') }, farCup: { from: in5('teacup2') }, farCakes: { from: in5('cakeTier2') },
 };
 
@@ -69,7 +68,7 @@ export function feastPic(n: FeastFrame): Pic | null {
     g.save();
     g.translate((i + 0.5) * c.w, (j + 0.5) * c.h);
     // (mirrored turn about, so a face's tiles meet edge to edge; a row of dollops is not)
-    g.scale(i % 2 ? -1 : 1, rows > 1 && j % 2 ? -1 : 1);
+    g.scale(i % 2 ? -1 : 1, 1);
     g.drawImage(img, c.x, c.y, c.w, c.h, -c.w / 2, -c.h / 2, c.w, c.h);
     g.restore();
   }
