@@ -17,6 +17,7 @@ import { BOW, bowFaults, hopTime, newBow, stepBow, PADS, SILK, silkHold, SKIP, s
 import { fly, onBare, skipTable } from '../../tools/engine/skipflight.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_TEACH } from './w5Kit.ts';
+import { forgetSent } from './tipMemory.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { padBotStep, WEB_SKILL } = await import('../../tools/inspect/padBot.ts');
@@ -413,6 +414,29 @@ test('two lines on one moment, both their spots behind him as it comes (5-4\'s e
       assert.deepEqual(at, Array(2).fill({ id: 'bow', x: RING_ROW.bow, y: RING_ROW.up }), 'and each goes to Dot with its moment and the spider\'s own place');
     });
   } finally { delete DIRECT_LEVELS['5-74']; }
+});
+test('a lesson of World 5\'s own levels goes to Dot with its thing\'s place; dropped unshown, the next web teaches it; a level players already have keeps the old rule', () => {
+  for (const late of [false, true]) {
+    const L = structuredClone(WEB_TOYS['5-70']('normal'));
+    if (late) L.lateLessons = true;
+    DIRECT_LEVELS['5-70'] = { id: '5-70', layouts: [{ normal: L, easy: L }] };
+    forgetSent();
+    try {
+      withFixtureConfig(threadFixtureLevel('5-70'), () => {
+        const sim = new RealPlay('5-70', 1), g = web(sim).groups[0], got: unknown[] = [], guide = sim.e.callbacks.onGuide;
+        sim.e.callbacks.onGuide = (text: string, s: number, passed: boolean | undefined, o?: { place?: unknown }) => { if (text === W5_TEACH.pads) got.push(o?.place ?? null); guide(text, s, passed, o); };
+        const near = () => { sim.stand(g.from.x - 60, g.from.y); for (let f = 0; f < 10; f++) sim.frame({}); };
+        near();
+        const place = late ? null : { x0: g.pads[0].x, x1: g.pads[g.pads.length - 1].x, y: g.pads[0].y, key: `tip:${W5_TEACH.pads}` };
+        assert.deepEqual(got, [place]);
+        near();
+        assert.equal(got.length, 1, 'sent once');
+        sim.e.tipUntaught(`tip:${W5_TEACH.pads}`);
+        near();
+        assert.deepEqual(got, [place, place], 'dropped before it was shown: it is taught again');
+      });
+    } finally { delete DIRECT_LEVELS['5-70']; forgetSent(); }
+  }
 });
 test('the spider leaves early only for one who is more than a screen away', () => {
   const r = { x: 2050, floor: 850 };

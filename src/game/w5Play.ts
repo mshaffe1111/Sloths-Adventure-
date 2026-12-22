@@ -51,6 +51,7 @@ import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
 import { W5Pads, type PadsHost } from './w5Pads.ts';
 import { drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
+import type { LessonPlace } from './dotGuide.ts';
 // (ENG-W5D: the feast at bug size)
 import { FeastPlay } from './w5Feast.ts';
 import { drawFeastBack, drawFeastFar, drawFeastFront, drawFeastGround, warmFeast } from './w5FeastLook.ts';
@@ -79,7 +80,8 @@ export interface W5Host {
   punch: { x: number; y: number } | null;
   swing: number;
   /** a Dot line, once per stage (`key` remembers it) */
-  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey'): void; // (`who`: a laid line, w5ChairsPlay.ts, ENG-W5C)
+  /** (`at`: the thing it is about: a lesson is not said once that has gone by, dotGuide.ts GuideLine.place) */
+  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey', at?: LessonPlace): void; // (`who`: a laid line, w5ChairsPlay.ts, ENG-W5C)
   /** (ENG-W5D) a story line for this very moment, by its speaker, once per stage; `again`: till Dot has shown it (w5Feast.ts FeastHost) */
   say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number, again?: true): boolean | void;
   /** the warning on screen has had its moment (the wrap came): take it down, so the next line need not wait behind it */
@@ -596,11 +598,11 @@ export class W5Play {
       const s = orchidAt(o, h.t);
       const pl = this.orchidPlat.get(i);
       if (pl) pl.broken = !s.solid;
-      if (ahead(o.x, o.y)) h.tip(said(W5_TEACH.orchid), W5_TEACH.orchid, 4);
+      if (ahead(o.x, o.y)) h.tip(said(W5_TEACH.orchid), W5_TEACH.orchid, 4, undefined, spot(o.x, o.y));
     });
 
     // the swaying orchids: Dot's line as the first comes into view (they never close: the timing is the jump)
-    for (const { pl } of this.swayPlat) if (ahead(pl.x + pl.width / 2, pl.y)) h.tip(said(W5_TEACH.sway), W5_TEACH.sway, 4);
+    for (const { pl } of this.swayPlat) if (ahead(pl.x + pl.width / 2, pl.y)) h.tip(said(W5_TEACH.sway), W5_TEACH.sway, 4, undefined, spot(pl.x + pl.width / 2, pl.y));
 
     // the soft chairs tug him toward their seats as he passes (a seat is soft ground: stop in it and he sits)
     let pull = 0;
@@ -611,7 +613,7 @@ export class W5Play {
       chairSeats.push({ x0: c.x - CHAIR.seat, x1: c.x + CHAIR.seat, y: c.y, tol: CHAIR.level });
       pull += chairPull(c, p.x, p.y, p.grounded);
       if (seatedIn(c, p.x, p.y) && p.grounded) seated = i;
-      if (ahead(c.x, c.y, 480)) h.tip(said(W5_TEACH.chair), W5_TEACH.chair, 3.6);
+      if (ahead(c.x, c.y, 480)) h.tip(said(W5_TEACH.chair), W5_TEACH.chair, 3.6, undefined, spot(c.x, c.y));
     });
     this.seated = seated;
 
@@ -620,14 +622,14 @@ export class W5Play {
     // the silk lines: Dot's line as the first comes into view (they swing like lianas: the engine's vine rules)
     for (const v of this.silkLines) {
       if (!ahead(v.x, v.bottomY)) continue;
-      h.tip(said(W5_TEACH.silk), W5_TEACH.silk, 4);
+      h.tip(said(W5_TEACH.silk), W5_TEACH.silk, 4, undefined, spot(v.x, v.bottomY));
       break;
     }
 
     // the first bounce bloom over water: Dot's line as it comes into view
     for (const b of w5.blooms ?? []) {
       if (!b.wet || !ahead(b.x, b.y, 700)) continue;
-      h.tip(said(W5_TEACH.bloom), W5_TEACH.bloom, 4);
+      h.tip(said(W5_TEACH.bloom), W5_TEACH.bloom, 4, undefined, spot(b.x, b.y));
       break;
     }
 
@@ -668,7 +670,7 @@ export class W5Play {
       if (r.rolled && seen) h.sfx('roll');
       if (r.offered && seen) h.sfx('ring');
       const words = tr.rail ? W5_TEACH.rail : W5_TEACH.trolley;
-      if (r.s.phase !== 'home' && ahead(r.s.x + TROLLEY.w / 2, tr.y)) h.tip(said(words), words, 4);
+      if (r.s.phase !== 'home' && ahead(r.s.x + TROLLEY.w / 2, tr.y)) h.tip(said(words), words, 4, undefined, spot(r.s.x + TROLLEY.w / 2, tr.y));
     });
     this.placeTrolleys();
     this.stepCups(); // ENG-W5T
@@ -739,7 +741,7 @@ export class W5Play {
     //  4's frond has one, w4Play.ts frondCue): the lead's ruling 12-21, the others are secrets and stay secrets)
     const still = isStill(p) && h.steer === 0 && !p.climbing && !this.onSoftNow && this.soft.phase === 'free';
     (w5.stumps ?? []).forEach((s, i) => {
-      if (this.stumpOutAt[i] < 0 && ahead(s.x, s.y)) h.tip(said(W5_TEACH.stump), W5_TEACH.stump, 4);
+      if (this.stumpOutAt[i] < 0 && ahead(s.x, s.y)) h.tip(said(W5_TEACH.stump), W5_TEACH.stump, 4, undefined, spot(s.x, s.y));
       const here = onSpot(this.stumpSpots[i], heroMid(p), heroFeet(p));
       const was = this.stumpSt[i];
       const now = stepPatience(this.stumpSpots[i], was, here && !this.onSoftNow, still && (this.chairs?.stumpOk(s.x, s.y, p) ?? true), dt); // (ENG-W5C: never behind a chair's back)
@@ -761,7 +763,7 @@ export class W5Play {
     // the cakes: they look like pickups; touched, he eats one and goes sleepy
     (w5.cakes ?? []).forEach((c, i) => {
       if (this.eaten[i]) return;
-      if (ahead(c.x, c.y)) h.tip(said(W5_TEACH.cake), W5_TEACH.cake, 3.8);
+      if (ahead(c.x, c.y)) h.tip(said(W5_TEACH.cake), W5_TEACH.cake, 3.8, undefined, spot(c.x, c.y));
       if (!touchesCake(c, p.x, p.y, !!p.ducking)) return;
       this.eaten[i] = true;
       this.ateCake(h, doze);
@@ -775,7 +777,7 @@ export class W5Play {
       const punched = !!h.punch && Math.hypot(h.punch.x - tray.x, h.punch.y - tray.y) < BUTLER.punch;
       const touch = Math.abs(p.x - tray.x) < 13 + 20 && tray.y > p.y - 38 && tray.y < p.y + 4;
       // (his line as he comes into view, as every first-time tip is: by the time he holds the tray out it is too late to read it)
-      if (near || ahead(b.x, b.y, BUTLER_SEE)) h.tip(said(W5_TEACH.butler), W5_TEACH.butler, 3.8);
+      if (near || ahead(b.x, b.y, BUTLER_SEE)) h.tip(said(W5_TEACH.butler), W5_TEACH.butler, 3.8, undefined, spot(b.x, b.y));
       const out = stepButler(st, { near, punched, touch }, dt);
       this.butlers[i] = out.st;
       if (out.knocked) {
@@ -790,7 +792,7 @@ export class W5Play {
 
     // the teapots: a rattle, then a puff of sleepy steam; breathe it and he goes sleepy for a moment
     (w5.pots ?? []).forEach((pot) => {
-      if (ahead(pot.x, pot.y)) h.tip(said(W5_TEACH.pot), W5_TEACH.pot, 3.8);
+      if (ahead(pot.x, pot.y)) h.tip(said(W5_TEACH.pot), W5_TEACH.pot, 3.8, undefined, spot(pot.x, pot.y));
       const ph = potAt(pot, h.t);
       if (ph.phase === 'puff' && ph.u < dt / pot.puff + 1e-6 && Math.abs(pot.x - p.x) < 700) h.sfx('puff');
       if (inSteam(pot, h.t, p.x, p.y)) {
@@ -805,7 +807,7 @@ export class W5Play {
     // over a fight. QA, v198: he took two or three hits reading it as he went on)
     const hush = this.restPlaying(h.t);
     (w5.threads ?? []).forEach((th, i) => {
-      if (ahead(th.x0, th.y, 520)) h.tip(said(W5_TEACH.thread), W5_TEACH.thread, 3.8);
+      if (ahead(th.x0, th.y, 520)) h.tip(said(W5_TEACH.thread), W5_TEACH.thread, 3.8, undefined, { x0: Math.min(th.x0, th.x1), x1: Math.max(th.x0, th.x1), y: th.y });
       if (h.t - this.threadAt[i] < THREAD.cool || !threadTouched(th, p.x, p.y, !!p.ducking)) return;
       this.threadAt[i] = h.t;
       h.sfx('hum');
@@ -830,7 +832,7 @@ export class W5Play {
       const dx = p.x - e.x;
       const dy = p.y - (e.y + 12);
       // (its line well before it can see him and crouch: QA, 2026-10-26, the tip came on the frame of the first bite)
-      if (!g.dozing && ahead(e.x, e.y, SPIDER_SEE)) h.tip(said(W5_TEACH.spider), W5_TEACH.spider, 3.6);
+      if (!g.dozing && ahead(e.x, e.y, SPIDER_SEE)) h.tip(said(W5_TEACH.spider), W5_TEACH.spider, 3.6, undefined, spot(e.x, e.y));
       // (the scene's hush: a spider still calm stays so, held where it stands, harmless)
       if (hush && g.phase === 'calm') continue;
       const v = h.view;
@@ -855,7 +857,7 @@ export class W5Play {
       const st = this.cocoons[i];
       st.since += dt;
       if (st.freed) return;
-      if (ahead(c.x, c.y, COCOON_SEE)) h.tip(said(W5_TEACH.cocoon), W5_TEACH.cocoon, 3.8);
+      if (ahead(c.x, c.y, COCOON_SEE)) h.tip(said(W5_TEACH.cocoon), W5_TEACH.cocoon, 3.8, undefined, spot(c.x, c.y));
       // (one tied across the path holds him where his punch lands on it, until it is open)
       const stop = cocoonStop(c, st.freed, p.x, p.y);
       if (stop !== null) {
@@ -1387,7 +1389,7 @@ export class W5Play {
   private stepSilks(h: W5Host) {
     const p = h.player;
     for (const v of this.silks) {
-      if (v.x > p.x - 40 && v.x - p.x < SEE && Math.abs((v.topY + v.bottomY) / 2 - p.y) < 400) h.tip(said(W5_TEACH.silk), W5_TEACH.silk, 3.6);
+      if (v.x > p.x - 40 && v.x - p.x < SEE && Math.abs((v.topY + v.bottomY) / 2 - p.y) < 400) h.tip(said(W5_TEACH.silk), W5_TEACH.silk, 3.6, undefined, spot(v.x, v.bottomY));
     }
   }
 
@@ -1410,6 +1412,8 @@ export class W5Play {
 
 /** a breath between one line of a scene and the next (a little over dotGuide.ts GUIDE.breathMs) */
 const SCENE_BREATH = 0.8;
+/** a lesson's thing in one place (W5Host.tip `at`) */
+const spot = (x: number, y: number): LessonPlace => ({ x0: x, x1: x, y });
 
 /** World 5's cocoon reach, for the stage builder (a cocoon must hang where a standing punch lands: COCOON.mid above his fist) */
 export const COCOON_HANG = COCOON.mid;
