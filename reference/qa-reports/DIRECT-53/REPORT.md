@@ -1,7 +1,7 @@
 # DIRECT-53: 5-3 "Not One Crumb"
 
 **STATE:** final. t-direct-53 24575068dfae366d791c020a04961198c09dd546 (on ENG-W5JOIN's J3 and ENG-W5D 7b7e22dfe), handed to the lead, ENG-W5C and ENG-WATCH3 at 2:03 PM, 12-22.
-**EXACT NEXT STEP:** none here. For the lead: the two misses under "Checks" (11 carried runs by touch without the second jump; the frame time, World 5's own).
+**EXACT NEXT STEP:** none here. For the lead: the two misses under "Checks" (11 carried runs by touch without the second jump; the frame time, with ENG-W5D).
 
 ## What he plays (31,232 px; the grown-up bot takes about 2 min 20 s)
 1 the carving and the vine. 2 the card, the first sniff, sugar steps, the hill, the snail's hollow. 3 jellies. 4 cookies, and cookies over jelly: the accident that
@@ -72,9 +72,12 @@ The adult loses 56% of its tries at the crux: the lead's ruling allows it, the f
 38 and 40, kid 28; the crux's steps: kid 33, 35 and 6; the slices in beat 5: adult 40. castBots does not hand its bots the second jump and the leaf, as levelcost
 does; with them nobody was carried in 60 plays. So a child who has forgotten the second jump can stand in front of this crux for a long time.
 
-**The frame time** is mostly World 5's look, not the feast: upright 5-3 paints 8.6 million pixels a frame against 4-3's 5.3, and the backdrop, the wash and the light rows
-(scenery.ts:2191, w5Look.ts:1549, w5LightLook.ts:148 and 160) are 5.7 of them; the cakes, cloths and far things 0.9. 5-1 and 5-4 miss the same bar the same way, and
-ENG-LAIRDRAW has it.
+**The frame time, again on line A** 54dae073a (World 5's light in two pictures), two rounds, 5-2 beside it (logs/frametime-lineA-54dae073a.txt): 5-3 upright 1.19 and 1.34, sideways
+1.39 and 1.44: **MISSED**. 5-2 passes, 1.07 to 1.19. So what is left is 5-3's OWN cost, not World 5's look as this report first said. Beside 5-2 sideways it paints about 1.0
+million pixels a frame more in drawFeast (49 more draws) and 0.9 million more in staySky. ENG-W5D has both. tools/time53.sh measures it.
+
+**A child who jumps only once** (tools/one-jump.mjs, the real page): the four cookies need no second jump, he crosses with no fall. At the middle step he falls every 2.9 s, and Dot says
+"Jump, then flick up again in the air!" after the THIRD fall (ENG-W5E has it for J6). A child who does not jump at the cookies at all falls five times, loses a life, and Dot says nothing of it.
 
 ## Found, not mine
 1. After a sniff a thumb still held was lost: ENG-W5D cured it; tools/held-thumb.mjs shows it, logs/held-thumb-cured.log.

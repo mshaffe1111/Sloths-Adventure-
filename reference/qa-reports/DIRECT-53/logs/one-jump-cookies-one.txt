@@ -1,0 +1,14 @@
+upright seen {"bank":{"x0":25847,"x1":26177,"y":429,"cake":true},"cookies":[{"x0":26265,"x1":26395,"y":669,"cookie":true},{"x0":26475,"x1":26605,"y":669,"cookie":true},{"x0":26685,"x1":26815,"y":669,"cookie":true},{"x0":26895,"x1":27025,"y":669,"cookie":true}],"ledge":{"x0":27095,"x1":27285,"y":653,"cake":true},"s1":{"x0":27377,"x1":27487,"y":583,"cake":true},"s2":{"x0":27597,"x1":27707,"y":441,"cake":true},"top":{"x0":27811,"x1":28061,"y":323,"cake":true}}
+  DOT before any fall: Dot +2 They just had one. Just one. Tap here when you've read it. I'll wait!
+  DOT before any fall: Dot +1 They just had one. Just one. Tap here when you've read it. I'll wait!
+  DOT before any fall: Dot They just had one. Just one. Tap here when you've read it. I'll wait!
+he is over the cookies at 11.1 s, falls so far 0
+FALL 1 at 14.4 s, back at x 27432 y 583, hearts 4, lives 3
+  DOT 2.5 s after fall 1, falls so far 1: Dot +1 They just had one. Just one. Tap here when you've read it. I'll wait!
+FALL 2 at 17.2 s, back at x 27432 y 583, hearts 3, lives 3
+FALL 3 at 20.0 s, back at x 27432 y 583, hearts 2, lives 3
+  DOT 6.6 s after fall 1, falls so far 3: Dot +1 Jump, then flick up again in the air! Skip tips
+FALL 4 at 22.8 s, back at x 27432 y 583, hearts 1, lives 3
+FALL 5 at 25.6 s, back at x 27589 y 2084, hearts 1, lives 2
+FALL 6 at 29.1 s, back at x 27432 y 583, hearts 4, lives 2
+  DOT 17.2 s after fall 1 (he stands still): Dot Careful! Webs are sticky. The cake's stickier. Don't ask how I know.

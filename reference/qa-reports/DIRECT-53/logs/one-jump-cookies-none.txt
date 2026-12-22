@@ -1,0 +1,10 @@
+upright seen {"bank":{"x0":25847,"x1":26177,"y":429,"cake":true},"cookies":[{"x0":26265,"x1":26395,"y":669,"cookie":true},{"x0":26475,"x1":26605,"y":669,"cookie":true},{"x0":26685,"x1":26815,"y":669,"cookie":true},{"x0":26895,"x1":27025,"y":669,"cookie":true}],"ledge":{"x0":27095,"x1":27285,"y":653,"cake":true},"s1":{"x0":27377,"x1":27487,"y":583,"cake":true},"s2":{"x0":27597,"x1":27707,"y":441,"cake":true},"top":{"x0":27811,"x1":28061,"y":323,"cake":true}}
+  DOT before any fall: Dot +2 They just had one. Just one. Tap here when you've read it. I'll wait!
+  DOT before any fall: Dot +1 They just had one. Just one. Tap here when you've read it. I'll wait!
+FALL 1 at 10.0 s, back at x 26027 y 429, hearts 4, lives 3
+  DOT 2.4 s after fall 1, falls so far 1: Dot +2 They just had one. Just one. Tap here when you've read it. I'll wait!
+FALL 2 at 13.6 s, back at x 26027 y 429, hearts 3, lives 3
+FALL 3 at 17.2 s, back at x 26027 y 429, hearts 2, lives 3
+FALL 4 at 20.8 s, back at x 26027 y 429, hearts 1, lives 3
+FALL 5 at 24.4 s, back at x 26864 y 2087, hearts 1, lives 2
+  DOT 21.9 s after fall 1 (he stands still): Somebody baked all night for this. Nobody came.
