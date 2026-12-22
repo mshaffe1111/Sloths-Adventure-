@@ -279,9 +279,10 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
 
   // 9 THE CURTAIN CALL: four of them beside the path bow one after another as he goes by; then the napkin
   beat('9 the curtain call', 1000, (at) => ({
-    floors: [ground(at(0), at(200), 780), ground(at(200), at(1000), 830)], flags: [f(at(90), 780)],
-    chairs: [{ x0: at(320), x1: at(880), floor: 830, at: [at(370), at(530), at(670), at(830)], id: 'bows' }],
-    petals: [petal(at(450), 830, 60), petal(at(600), 830, 90), petal(at(750), 830, 60)],
+    floors: [ground(at(0), at(200), 780), ground(at(200), at(870), 830), ground(at(870), at(1000), 800)], flags: [f(at(90), 780)],
+    // (evenly spaced: the bows come in a rhythm)
+    chairs: [{ x0: at(315), x1: at(755), floor: 830, at: [at(355), at(475), at(595), at(715)], id: 'bows' }],
+    petals: [petal(at(415), 830, 66), petal(at(655), 830, 66), petal(at(935), 800)],
   }));
   beat('9 the napkin', 1700, (at) => {
     m.napkin = at(820);

@@ -261,6 +261,8 @@ test('the curtain call: four chairs bow one after another as he walks by, each a
       chairsOf(sim, 'bows').st.chairs.forEach((c, k) => { if (!at[k] && c.bow > 0) at[k] = sim.t; });
     }
     assert.ok(at.every((t, i) => t > 0 && (i === 0 || t > at[i - 1])), `${s}: ${at.map((t) => t.toFixed(1))}`);
+    const gaps = at.slice(1).map((t, i) => t - at[i]);
+    assert.ok(Math.max(...gaps) - Math.min(...gaps) < 0.1, `${s}: in a rhythm (${gaps.map((g) => g.toFixed(2))} s apart)`);
     assert.deepEqual(chairsOf(sim, 'bows').st.chairs.map((c) => c.x), r.at);
   });
 });
