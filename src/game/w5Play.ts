@@ -17,6 +17,7 @@ import {
 import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { butlerFaces, pourerFace, type ShyState } from './w5Kit.ts'; // ENG-W5T
 import type { GuideW5 } from './dotGuideView.ts'; // ENG-W5T
+import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -268,6 +269,7 @@ export class W5Play {
     if (w5.spiders?.length) warmW5Spider();
     if (w5.butlers?.length) warmW5Butler();
     if (w5.seamstresses?.length) warmW5Seamstress();
+    for (const f of w5.figures ?? []) warmFigure(f.name); // ENG-W5T
     this.silks = vines.filter((v) => v.silk);
     this.softPlats = platforms.filter((q) => q.soft);
     this.stumpSpots = (w5.stumps ?? []).map(stumpSpot);
@@ -877,6 +879,7 @@ export class W5Play {
       // her pose: knitting, her lace spread on the ground before her (she never looks up or casts: ENG-W5A, the lead's ruling 12-21)
       drawSeamstress(ctx, sm.x, sm.y, sm.dir, 'idle', t, 0);
     });
+    for (const f of w5.figures ?? []) if (vis(f.x, 200)) drawFigure(ctx, f, t); // ENG-W5T: scenery, behind him
     for (const tb of w5.tables ?? []) if (vis(tb.x)) drawTeaTable(ctx, tb.x, tb.y, t);
     (w5.chairs ?? []).forEach((c, i) => {
       if (!vis(c.x)) return;

@@ -48,6 +48,7 @@ import type { Gate } from '../pieces/gatePiece.ts';
 import { FALL_PRICES, WORLD_FALL, type FallPrice, type FallPrices } from '../fallPrice.ts'; // ENG-W5T
 import { speakerFault, type SayWho } from '../speaker.ts'; // ENG-W5T
 import { waitFault } from '../waitLine.ts'; // ENG-W5T
+import { FIGURE_H, figureFaults, type Figure, type FigureRow } from '../figures.ts'; // ENG-W5T
 import { butlerFaces } from '../w5Kit.ts'; // ENG-W5T
 import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
@@ -354,6 +355,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** THE BUTLER WITH HIS TRAY (World 5; w5Kit.ts Butler/stepButler, the live stages' own): he stands on `floor` at x and holds it out `dir` (toward
    *  the spawn unless said). ENG-W5T */
   trayButlers?: Array<{ x: number; floor: number; dir?: 'left' | 'right' }>;
+  /** A FIGURE IN THE SCENE (figures.ts, ENG-W5T): somebody painted, standing on `floor` at x, scenery only: nothing to touch, behind Pokey */
+  figures?: FigureRow[];
   /** THE SET TABLE with its card (World 5, ENG-W5B; w5Kit.ts TeaTable): the card says this row's line when he comes near (w5Play.ts) */
   tables?: Array<{ x: number; floor: number; card: string }>;
   /** A BOUNCE BLOOM (ENG-W5B): the engine's bouncy platform (drawn as its world's bounce cap: World 5's cap-w5), its middle at x, its top
@@ -975,6 +978,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const beds: Array<SoftBed & { id: number; w: number }> = [];
   const shy: ShyOrchid[] = [];
   const trayButlers: Array<{ x: number; y: number; dir: 1 | -1 }> = [];
+  const figures: Figure[] = [];
   const carved: Carving[] = [], tables: TeaTable[] = [];
   const bloomPlats: Platform[] = [];
   let firefly: Beat['firefly'];
@@ -1193,6 +1197,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       trolleys.push(tr);
     }
     for (const o of b.trayButlers ?? []) trayButlers.push({ x: o.x, y: o.floor, dir: o.dir ? (o.dir === 'left' ? -1 : 1) : L.spawn.x <= o.x ? -1 : 1 });
+    for (const f of b.figures ?? []) figures.push({ name: f.name, x: f.x, y: f.floor, dir: f.facing ?? (L.spawn.x <= f.x ? -1 : 1), size: f.size ?? FIGURE_H[f.name] });
     for (const o of b.shyOrchids ?? []) shy.push({ x: o.x, y: o.floor, w: o.w ?? SHY.w, ...(o.opens !== undefined ? { opens: o.opens } : {}) });
     for (const c of b.carvings ?? []) {
       const w = MEECA_WARNINGS.find((m) => m.id === c.warn);
@@ -1587,6 +1592,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const w5Rows = { ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   // (ENG-W5T: the Butler with his tray stands on a floor; and a line laid as a stage speaker's (the Butler's) has him near enough to be on the screen)
   if (trayButlers.length) Object.assign(w5Rows, { butlers: trayButlers });
+  const faultsG = figureFaults(figures, platforms);
+  if (faultsG.length) throw new Error(`direct level ${config.id}: figures: ${faultsG.join('; ')}`);
+  if (figures.length) Object.assign(w5Rows, { figures });
   const offFloor = trayButlers.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x + 30 && o.x <= q.x + q.width - 30));
   if (offFloor.length) throw new Error(`direct level ${config.id}: tray butlers: ${offFloor.map((o) => `the butler at ${o.x} has no floor under him`).join('; ')}`);
   for (const h of hints) {

@@ -1261,6 +1261,8 @@ export interface W5Extras {
   cocoons?: Cocoon[];
   carvings?: Carving[];
   spiders?: W5Spider[];
+  /** figures in the scene: painted, scenery only (figures.ts; laid by data: lay.ts Beat.figures; ENG-W5T) */
+  figures?: import('./figures.ts').Figure[];
   /** the Seamstress, knitting a sheet (5-4) */
   seamstresses?: Seamstress[];
   decor?: W5Decor[];

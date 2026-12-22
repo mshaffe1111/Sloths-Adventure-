@@ -1,7 +1,7 @@
 /**
  * THE BUTLER SPEAKS (ENG-W5T; the lead, 12-22; speaker.ts): a level's line said by somebody who stands in the stage. Proved here:
  *   - who is nearest on the screen; a line of his waits for him to come on it, and is given up SPEAKER_WAIT past its place;
- *   - in the REAL engine on 5-97, both settings: each Butler's line said once, as his, with him on the screen; Pokey's own line as before;
+ *   - in the REAL engine on 5-98, both settings: each Butler's line said once, as his, with him on the screen; Pokey's own line as before;
  *     with no Butler there (planted): his lines are never said, Pokey's still is;
  *   - as the guide queues it: a story line of the level's own (laid), under the same rules as Dot's and Pokey's; shown on every help setting;
  *     one waiting behind another card is dropped unsaid once no Butler is on the screen, one already up keeps its reading time;
@@ -70,7 +70,7 @@ function walk(sim: RealPlay): Array<{ text: string; who?: string; laid?: true; x
 }
 
 for (const setting of ['normal', 'easy'] as const) {
-  test(`5-97 (${setting}): each Butler's line once, as his, with him on the screen; Pokey's between; planted: no Butler there, his lines are never said`, () => {
+  test(`5-98 (${setting}): each Butler's line once, as his, with him on the screen; Pokey's between; planted: no Butler there, his lines are never said`, () => {
     const said = walk(toy(setting));
     const own = said.filter((l) => [R.first.text, R.pokey.text, R.second.text].includes(l.text as never));
     assert.deepEqual(own.map((l) => [l.text, l.who, l.laid]), [[R.first.text, 'Butler', true], [R.pokey.text, 'Pokey', true], [R.second.text, 'Butler', true]]);
