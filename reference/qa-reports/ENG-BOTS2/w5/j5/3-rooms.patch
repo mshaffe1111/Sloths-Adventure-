@@ -1,5 +1,5 @@
 diff --git a/src/game/botsBough.test.ts b/src/game/botsBough.test.ts
-index b53832556..fcb606af4 100644
+index b53832556f..fcb606af4e 100644
 --- a/src/game/botsBough.test.ts
 +++ b/src/game/botsBough.test.ts
 @@ -62,3 +62,20 @@ for (const setting of ['normal', 'easy'] as const) for (const bot of ['kid', 'ad
@@ -25,10 +25,10 @@ index b53832556..fcb606af4 100644
 +});
 diff --git a/src/game/botsRoomSkills.test.ts b/src/game/botsRoomSkills.test.ts
 new file mode 100644
-index 000000000..8e880e281
+index 0000000000..38f2c3ef6f
 --- /dev/null
 +++ b/src/game/botsRoomSkills.test.ts
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,189 @@
 +/**
 + * THE BOTS IN ROOMS THAT TURN BACK ON THEMSELVES (ENG-BOTS2, 12-22; found on DIRECT-59's 5-9). Three rooms of its kind, in the real engine:
 + *   flowers  three petals up to a door past any jump, the last on a second flower half a breath later
@@ -75,12 +75,12 @@ index 000000000..8e880e281
 +          name: 'last', x0: X2, x1: X2 + W, floors: [b(0, 95, 0), b(95, 360, -60), b(364, 446, 36), b(0, 90, 232)], rooms: box('last', X2, y2, 329, 4, 45, [40, 232]),
 +          cookies: [{ x0: X2 + 150, y: y2, n: 1 }], pads: [{ id: 'last', at: [314, 226, 138].map((x, i) => ({ x: X2 + x, y: y2 - 86 - 50 * i, n: [2, 4, 5][i] })) }],
 +        },
-+        { name: 'round', x0: X2 - 290, x1: X2, floors: [f(X2, y2)(-150, 0, 232), f(X2, y2)(-250, -150, 284, 76), f(X2, y2)(-140, 0, 336)], flags: [{ x: X2 - 60, floor: y2 - 232 }] },
++        { name: 'round', x0: X2 - 290, x1: X2, floors: [f(X2, y2)(-150, 0, 232), f(X2, y2)(-250, -150, 284, 76), f(X2, y2)(-140, 0, 336), f(X2, y2)(-290, -250, 520, 288)], flags: [{ x: X2 - 60, floor: y2 - 232 }] },
 +        {
 +          name: 'leap', x0: X2, x1: X2 + W, floors: [c(0, 90, 0), c(364, 446, 200), c(0, 90, 325)], rooms: box('leap', X2, y3, 422, 2, 45, [40, 325]),
 +          pads: [{ id: 'mirror', echo: 'last', at: [138, 226, 314].map((x, i) => ({ x: X2 + x, y: y3 - 50 * (i + 1) })) }],
 +        },
-+        { name: 'home', x0: X2 - 290, x1: 2700, floors: [f(X2, out)(-140, 0, 0), f(X2, out)(-250, -140, 60), f(X2, out)(-60, 1560, 120)], flags: [{ x: X2 - 60, floor: out }] },
++        { name: 'home', x0: X2 - 290, x1: 2700, floors: [f(X2, out)(-140, 0, 0), f(X2, out)(-250, -140, 60), f(X2, out)(-60, 1560, 120), f(X2, out)(-290, -250, 300, 300)], flags: [{ x: X2 - 60, floor: out }] },
 +      ],
 +    },
 +    way: [
@@ -93,9 +93,9 @@ index 000000000..8e880e281
 +interface Run { who: string; end: string; rescues: string; tries: number[]; secs: number[] }
 +/** every bot, both settings, two seeds: his tries and seconds room by room, as d59bar.ts counts them, judging the timed pieces as a person does */
 +let runs: Run[] | null = null;
-+function played(): Run[] {
-+  if (runs) return runs;
-+  const L = level(), out: Run[] = [], eye = EYE.on;
++const played = (): Run[] => (runs ??= playThem(level()));
++function playThem(L: ReturnType<typeof level>): Run[] {
++  const out: Run[] = [], eye = EYE.on;
 +  const route = L.way.slice(1).flatMap((b, i) => { const a = L.way[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24)); return Array.from({ length: n }, (_, j) => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n })); });
 +  DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: L.layout, easy: L.layout }] };
 +  EYE.on = 'all';
@@ -105,7 +105,7 @@ index 000000000..8e880e281
 +        setDifficulty(s);
 +        const secs = [0, 0, 0];
 +        let tries: number[] = [];
-+        const r = firstTimer(ID, seed, CAST_BOTS[bot][s]!, { route, cap: 240, dotSetting: true, onFrame: (sim: RealPlay) => {
++        const r = firstTimer(ID, seed, CAST_BOTS[bot][s]!, { route, cap: 240, dotSetting: true, knows: ['double', 'jump', 'glide'], onFrame: (sim: RealPlay) => {
 +          const q = (sim.e as unknown as { w5: W5Play | null }).w5?.rooms;
 +          if (!q) return;
 +          if (q.at >= 0) secs[q.at] += 1 / 30;
@@ -115,7 +115,7 @@ index 000000000..8e880e281
 +      }
 +    });
 +  } finally { delete DIRECT_LEVELS[ID]; EYE.on = eye; setDifficulty('normal'); }
-+  return (runs = out);
++  return out;
 +}
 +const bad = (f: (r: Run) => boolean) => played().filter((r) => !f(r)).map((r) => `${r.who}: ${r.end}, put past at [${r.rescues}], tries ${r.tries}, seconds ${r.secs}`);
 +
@@ -166,8 +166,60 @@ index 000000000..8e880e281
 +  } finally { delete DIRECT_LEVELS[ID]; setDifficulty('normal'); }
 +  assert.deepEqual(out, []);
 +});
++
++/** three more of 5-9's: OFF one petal by two jumps to a door 166 over it; two pourers turn about over one table; the long leap ONTO a petal, and a hop off it */
++function second(): { layout: DirectLayout; way: Array<{ x: number; y: number }> } {
++  const X = [700, 1140, 1580].map((x, i) => ({ x, y: [FOOT, FOOT - 226, FOOT - 226][i] })), [a, b, c] = X.map((q) => f(q.x, q.y)), end = FOOT - 226 - 150;
++  const box = (id: string, i: number, top: number, low: number, up: number) => [{ id, x0: X[i].x, x1: X[i].x + W, top: X[i].y - top, bottom: X[i].y + low, door: { x: X[i].x + 30, floor: X[i].y }, out: { x: X[i].x + 400, floor: X[i].y - up } }];
++  return {
++    layout: {
++      width: 2900, height: 2000, spawn: { x: 160, floor: FOOT }, exit: { x: 2600, floor: end },
++      beats: [
++        { name: 'the foot', x0: 0, x1: 700, floors: [{ x0: 0, x1: 700, y: FOOT, style: 'moss_stone' }], flags: [{ x: 500, floor: FOOT }] },
++        { name: 'off', x0: X[0].x, x1: X[1].x, floors: [a(0, 102, 0, 150), a(372, W, 226, 150)], rooms: box('off', 0, 331, 60, 226), moons: [{ x: X[0].x + 60, floor: FOOT, pool: { x0: X[0].x + 90, x1: X[1].x }, steps: [{ x: X[0].x + 246, y: FOOT - 60, w: 72, only: 'light' }] }] },
++        {
++          name: 'pair', x0: X[1].x, x1: X[2].x, floors: [b(0, W, 0)], rooms: box('pair', 1, 325, 10, 0), cloths: [{ x0: X[1].x + 110, x1: X[1].x + 330, floor: X[1].y, id: 'under' }],
++          butlers2: (['left', 'right'] as const).map((stands, i) => ({ kind: 'pour' as const, x0: X[1].x + 110, x1: X[1].x + 330, floor: X[1].y, perch: X[1].y - 200, stands, start: 1.65 * i, id: `over${i}` })),
++        },
++        { name: 'onto', x0: X[2].x, x1: X[2].x + W, floors: [c(0, 102, 0), c(394, W, 150)], rooms: box('onto', 2, 300, 60, 150), moons: [{ x: X[2].x + 420, floor: end, pool: { x0: X[2].x + 262, x1: X[2].x + W }, steps: [{ x: X[2].x + 342, y: X[2].y - 90, w: 72, only: 'light' }] }] },
++        { name: 'home', x0: X[2].x + W, x1: 2900, floors: [f(0, end)(X[2].x + W, 2900, 0)], flags: [{ x: 2200, floor: end }] },
++      ],
++    },
++    way: [{ x: 160, y: FOOT }, { x: 730, y: FOOT }, { x: 946, y: FOOT - 60 }, { x: 1100, y: FOOT - 226 }, { x: 1610, y: FOOT - 226 }, { x: 1922, y: FOOT - 316 }, { x: 1980, y: end }, { x: 2600, y: end }],
++  };
++}
++let more: Run[] | null = null;
++const bad2 = (g: (r: Run) => boolean) => (more ??= playThem(second())).filter((r) => !g(r)).map((r) => `${r.who}: ${r.end}, put past at [${r.rescues}], tries ${r.tries}, seconds ${r.secs}`);
++
++test('off a petal by two jumps, over a table two of them pour on, and the long leap onto a petal: every bot, both settings, seeds 1 to 4, put past nothing', () => assert.deepEqual(bad2((r) => r.end === 'shrine' && !r.rescues && r.tries.length === 3 && r.tries.every((n) => n > 0)), []));
++test('two pourers turn about: he looks for a moment clear of BOTH (the expert, who never waits to watch, is through in two)', () => assert.deepEqual(bad2((r) => r.tries[1] <= (r.who.startsWith('expert') ? 2 : 3)), []));
++test('the leap onto the petal: he waits for it, and knows it for a leap (nobody is in that room 45 s)', () => assert.deepEqual(bad2((r) => r.secs[2] < 45), []));
++
++/** the web's three leaves up to a far bark, and off it the long leap back onto a petal, a hop from the door (5-9's room 13) */
++function third(): { layout: DirectLayout; way: Array<{ x: number; y: number }> } {
++  const X = 700, a = f(X, FOOT), top = FOOT - 350;
++  return {
++    layout: {
++      width: 2400, height: 2000, spawn: { x: 160, floor: FOOT }, exit: { x: 2100, floor: top - 120 },
++      beats: [
++        { name: 'the foot', x0: 0, x1: X, floors: [{ x0: 0, x1: X, y: FOOT, style: 'moss_stone' }], flags: [{ x: 500, floor: FOOT }] },
++        {
++          name: 'web', x0: X, x1: X + W, floors: [a(0, 90, 0), a(364, 446, 200), a(0, 58, 350)], pads: [{ id: 'up', at: [138, 226, 314].map((x, i) => ({ x: X + x, y: FOOT - 50 * (i + 1), n: i })) }],
++          rooms: [{ id: 'web', x0: X, x1: X + W, top: FOOT - 447, bottom: FOOT + 2, door: { x: X + 45, floor: FOOT }, out: { x: X + 40, floor: top } }],
++          moons: [{ x: X + 20, floor: top, pool: { x0: X, x1: X + 184 }, steps: [{ x: X + 124, y: FOOT - 290, w: 72, only: 'light' }] }],
++        },
++        { name: 'home', x0: X - 290, x1: 2400, floors: [a(-140, 0, 350), a(-250, -140, 410), a(-290, -250, 650, 300), a(-60, 1700, 470)], flags: [{ x: X - 60, floor: top }] },
++      ],
++    },
++    way: [{ x: 160, y: FOOT }, { x: X + 45, y: FOOT }, { x: X + 138, y: FOOT - 50 }, { x: X + 226, y: FOOT - 100 }, { x: X + 314, y: FOOT - 150 }, { x: X + 405, y: FOOT - 200 }, { x: X + 240, y: top }, { x: X + 124, y: FOOT - 290 }, { x: X + 40, y: top }, { x: X - 60, y: top }, { x: X - 190, y: top - 60 }, { x: X, y: top - 120 }, { x: 2100, y: top - 120 }],
++  };
++}
++test('off the web\'s far bark onto a petal: the leaf he came by is no way on, and he leaps for the petal in its light (nobody is in the room 45 s)', () => {
++  const slow = playThem(third()).filter((r) => r.end !== 'shrine' || r.rescues || r.secs[0] >= 45).map((r) => `${r.who}: ${r.end}, put past at [${r.rescues}], tries ${r.tries}, seconds ${r.secs}`);
++  assert.deepEqual(slow, []);
++});
 diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
-index 2c63171d6..4312a55f8 100644
+index 1aae52f296..fadef75b4a 100644
 --- a/tools/inspect/firsttimer.ts
 +++ b/tools/inspect/firsttimer.ts
 @@ -134,6 +134,7 @@ import { rudeBotStep, treeOf } from './rudeBot.ts'; // ENG-W5G
@@ -178,7 +230,20 @@ index 2c63171d6..4312a55f8 100644
  import { eyeOf } from './timingEye.ts'; // a human eye on World 5's timed pieces (ENG-BOTS2)
  import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
  import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
-@@ -2821,6 +2822,7 @@ export class FirstTimerRun {
+@@ -421,9 +422,11 @@ export const CHAIR_SKILL = { look: true, ladder: true };
+  * times it: at the last place that stays he waits (on a petal he walks to and fro, never still) until every step from here to the next place
+  * that stays will be there when he comes to it, then hops across without stopping. Onto and between steps with both a petal and a bark he hops without waiting.
+  */
+-export const MOON_SKILL = { walk: true, /** a ledge's side that stops him short of the lip: he hops from there */ wall: true, /** in a room, small steps before one tall jump (roomPad) */ steps: true };
++export const MOON_SKILL = { off: true, walk: true, /** a ledge's side that stops him short of the lip: he hops from there */ wall: true, /** in a room, small steps before one tall jump (roomPad) */ steps: true };
+ /** the time he gives each hop, landing to landing (s), how long a step must be there round it, and where he leaves a lip (px before it) */
+ const MOON_HOP = { beat: 0.78, quick: 0.6, before: 0.2, after: 0.5, lip: 12, aim: 9 } as const;
++/** stepOff: a floor up to this far past a moon step (px, edge to edge) and this high over it, by two jumps */
++const MOON_OFF = { gap: 150, up: 175 } as const;
+ /**
+  * LEAP_SKILL (ENG-W5H 12-22; leap.test.ts plants it off -> RED): THE FULL LEAP. A gap the route's tracer finds no jump for, nor a second
+  * jump, only the leaf (route.ts kind 'glide'; nothing easier leads over, or it would have traced that): he takes a few steps back if he
+@@ -2852,6 +2855,7 @@ export class FirstTimerRun {
        this.leapsOf(route.traced === 'failed' || tower ? [] : route.segs); // ENG-W5H
        if (route.traced !== 'failed' && this.direct > 0) this.routeRatio = +(route.segs.reduce((a, g) => a + Math.hypot(g.x1 - g.x0, g.y1 - g.y0), 0) / this.direct).toFixed(2);
      }
@@ -186,7 +251,27 @@ index 2c63171d6..4312a55f8 100644
      this.prog = new Progress(pts);
      // (each spur's dead-end stone on his way is a pin: he stands at it before the way back counts, OUT-AND-BACK)
      if (PAD_SKILL.outBack) {
-@@ -8842,7 +8844,7 @@ export class FirstTimerRun {
+@@ -2969,7 +2973,8 @@ export class FirstTimerRun {
+     const g = this.ground, from = this.sim.platforms.find((q) => Math.abs(q.y - g.y) <= 8 && g.x >= q.x - LAND_HALF && g.x <= q.x + q.width + LAND_HALF);
+     if (!from) return;
+     const gap = this.gapPast(from, j.dir), lip = j.dir > 0 ? from.x + from.width : from.x;
+-    if (gap <= reachJump(0, false) && (x - lip) * j.dir < gap + LAND_HALF) this.shortGap = Math.min(this.shortGap, gap);
++    // (a narrow gap missed is a weak tap from a stand, not a width: he doubled at every 60 px gap after it, over the shelf past it. ENG-W5H's find and cure)
++    if (gap >= reachJump(0, false) / 2 && gap <= reachJump(0, false) && (x - lip) * j.dir < gap + LAND_HALF) this.shortGap = Math.min(this.shortGap, gap);
+   }
+   /** a jump over a gap ended under it, at `p`: short of the far floor's far end (into the gap or under that floor), or over it (missed) */
+   private missSide(dir: -1 | 0 | 1, p: { x: number; y: number }): void {
+@@ -8866,14 +8871,16 @@ export class FirstTimerRun {
+   }
+   // ── ENG-W5H ──
+   /** MOON_SKILL: the crossing under way: the steps still to come (by their middles and tops), and when he may set off (his own beat) */
+-  private moonRun: { to: { x: number; y: number; w: number; st: MoonStep | null; m: Moon | null }; go: number; air: boolean } | null = null;
++  private moonRun: { to: { x: number; y: number; w: number; st: MoonStep | null; m: Moon | null }; go: number; air: boolean; /** two jumps (stepOff): when he left, when his second press comes (s after), whether it has */ two?: { at: number; second: number; done: boolean } } | null = null;
++  /** his tries at each two-jump crossing by a moon step, by where it leads: his second press is better timed each time, as leapPad's */
++  private offTries = new Map<string, number>();
+   private moonPad(): Pad | null {
+     if (!MOON_SKILL.walk) return null;
+     const run = (this.e.w5 as { moon?: W5Moon | null } | null | undefined)?.moon;
      const p = this.sim.p;
      if (!run || p.climbing || p.hanging || p.isVineSwinging) { this.moonRun = null; return null; }
      const plats = this.sim.platforms;
@@ -195,25 +280,69 @@ index 2c63171d6..4312a55f8 100644
      const all = run.moons.flatMap((m, i) => (m.follow ? [] : m.steps.map((st, k) => ({ m, st, k, dark: run.dark[i] }))));
      // (a room he is not in holds still: there is nothing to time from outside it, so he goes in first)
      const rooms = (this.e.w5 as { rooms?: W5Rooms | null }).rooms;
-@@ -8892,7 +8894,7 @@ export class FirstTimerRun {
+@@ -8894,6 +8901,12 @@ export class FirstTimerRun {
+       const r = this.moonRun;
+       if (!r) return null;
+       r.air = true;
++      if (r.two) {
++        // (up, again at the top of it, and the leaf held to where he is going: leapPad's thumb)
++        const age = this.t - r.two.at, steer = toward(r.to.x, MOON_HOP.aim);
++        if (!r.two.done && age >= r.two.second) { r.two.done = true; return { ...steer, jump: true, press: true }; }
++        return { ...steer, ...(r.two.done || age < Math.min(LEAP.hold, r.two.second - 2 * DT) ? { jump: true } : {}) };
++      }
+       // (held while he has the way to go, or the height: a petal comes up as he comes)
+       const top = r.to.st && r.to.m ? r.to.y - (r.to.st.petal !== undefined ? MOON5_STEP.rise * run.breath(r.to.m).up : 0) : r.to.y;
+       return { ...toward(r.to.x, MOON_HOP.aim), ...(p.vy < 0 && (Math.abs(r.to.x - p.x) > 46 || p.y > top - 22) ? { jump: true } : {}) };
+@@ -8918,12 +8931,25 @@ export class FirstTimerRun {
+       from = { lip: n.st.x + (way * n.st.w) / 2, y: n.st.y };
+       last = n.st;
+     }
++    // (STEP OFF, ENG-BOTS2 for DIRECT-59's rooms 4, 7 and 13: the last step leads to a floor over a plain hop, two jumps up, and he takes them off it
++    //  at once, before it goes; or from a floor the only thing within the long leap is a step, and he leaps when it will be there)
++    const long = MOON_SKILL.off && this.leapsHere() && !!this.e.skills?.has('glide');
++    let high: Platform | undefined, leapTo: (typeof steps)[number] | undefined;
++    if (long && !chain.length && far && this.webLeaf(far)) far = undefined; // (the web's leaf he has just come off is no way on)
++    if (long && !far && (mine || chain.length) && !(chain.length && stays(chain[chain.length - 1]))) {
++      const gapTo = (q: Platform) => ((way > 0 ? q.x : q.x + q.width) - from.lip) * way;
++      high = plats.filter((q) => !q.broken && !q.soft && q.type === 'solid' && !own.has(q.id) && q !== here && gapTo(q) > -4 && gapTo(q) < MOON_OFF.gap && from.y - q.y >= 100 && from.y - q.y <= MOON_OFF.up).sort((a, b) => gapTo(a) - gapTo(b))[0];
++    }
++    if (long && !far && !mine && !chain.length && here.type === 'solid' && !here.soft && !this.webLeaf(here)) {
++      leapTo = steps.filter((q) => { const g = (q.st.x - (way * q.st.w) / 2 - lip) * way; return !stays(q) && g >= 125 && leapable(g, here.y - q.st.y); }).sort((a, b) => (a.st.x - b.st.x) * way)[0];
++      if (leapTo) chain.push(leapTo);
++    }
+     // (no moon step under him or next to come: his own way of hopping does it)
+     if (!mine && !chain.length) { this.moonRun = null; return null; }
      if ((lip - p.x) * way > 420) return null;
      const run0 = Math.max(0, (lip - p.x) * way) / 285;
      // (a moment that carries him at a quick hop and at a slow one: his own varies)
 -    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + 0.55 + k * beat))) && (!eye || chain.every((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))));
-+    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + 0.55 + k * beat))) && (!eye || chain.map((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))).every(Boolean)); // (every flower before him watched at once: one after another, he stood a whole breath for each. ENG-BOTS2)
++    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + (leapTo ? Math.abs(q.st.x - lip) / 285 : 0.55) + k * beat))) && (!eye || chain.map((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))).every(Boolean)); // (every flower before him watched at once: one after another, he stood a whole breath for each. ENG-BOTS2)
      const onTimed = !!mine && !stays(mine);
      if (!ready && !onTimed) {
        // (he waits a step back from the lip: still on bark, to and fro on a petal)
-@@ -8911,7 +8913,7 @@ export class FirstTimerRun {
+@@ -8935,14 +8961,19 @@ export class FirstTimerRun {
+     if (ready && !onTimed && !this.moonRun) this.moonRun = { to: { x: 0, y: 0, w: 0, st: null, m: null }, go: this.t + between(this.r, [0.02, 0.12]), air: false };
+     if (this.moonRun && this.t < this.moonRun.go && !here.soft) return {};
+     const n = chain[0];
+-    const to = n ? { x: n.st.x, y: n.st.y, w: n.st.w, st: n.st, m: n.m } : far ? { x: way > 0 ? far.x + 45 : far.x + far.width - 45, y: far.y, w: far.width, st: null, m: null } : null;
++    const to = n ? { x: n.st.x, y: n.st.y, w: n.st.w, st: n.st, m: n.m } : (far ??= high) ? { x: way > 0 ? far.x + 45 : far.x + far.width - 45, y: far.y, w: far.width, st: null, m: null } : null;
+     if (!to) return null;
+     this.moonRun = { to, go: this.moonRun?.go ?? this.t, air: false };
+     const on: Pad = way > 0 ? { right: true } : { left: true };
      // (a wall just past the step, the side of the ledge it leads to, stops his body short of the lip: from there he hops too)
      const wall = MOON_SKILL.wall && plats.some((q) => q !== here && !q.broken && q.type === 'solid' && !own.has(q.id) && q.y < p.y - 14 && q.y + q.height > p.y - 60 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) >= 0 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) < 24);
      if ((lip - p.x) * way > MOON_HOP.lip && !wall) return on;
 -    if (n && !onTimed && !n.dark && !stays(n)) eye?.went(flower(n.m));
++    if ((!n && high) || leapTo) {
++      const key = `${Math.round(to.x)},${Math.round(to.y)}`, tries = this.offTries.get(key) ?? 0;
++      this.offTries.set(key, tries + 1);
++      this.moonRun.two = { at: this.t, second: this.secondPress(tries), done: false };
++    }
 +    if (n && !onTimed && !n.dark && !stays(n)) eye?.went([...new Set(chain.filter((q) => !q.dark && !stays(q)).map((q) => flower(q.m)))]); // (every flower he counted on: ENG-BOTS2)
      return { ...on, jump: true, press: true };
    }
    /**
-@@ -8939,7 +8941,10 @@ export class FirstTimerRun {
+@@ -8970,7 +9001,10 @@ export class FirstTimerRun {
      const steps = ((this.e.w5 as { moon?: W5Moon | null } | null | undefined)?.moon?.moons ?? []).flatMap((m) => m.steps), timed = new Set(steps.flatMap((q) => [q.petal, q.bark]));
      const stays = new Set(steps.flatMap((q) => (q.petal !== undefined && q.bark !== undefined ? [q.petal, q.bark] : [])));
      const onStep = (q: { x: number; y: number }) => steps.some((st) => Math.abs(q.x - st.x) <= st.w / 2 + 4 && Math.abs(q.y - st.y) < MOON5_STEP.rise + 4);
@@ -225,9 +354,9 @@ index 2c63171d6..4312a55f8 100644
      const here = plats.find((q) => q.id === this.sim.standingOn);
      if (!here) return null;
      const hosts = (f: Platform, q: { x: number; y: number }) => Math.abs(f.y - q.y) < 3 && q.x >= f.x && q.x <= f.x + f.width;
-@@ -9018,6 +9023,33 @@ export class FirstTimerRun {
-       ? segs.filter((s) => (s.kind === 'glide' || s.kind === 'presumed') && Math.abs(s.x1 - s.x0) >= LEAP.least && Math.abs(s.x1 - s.x0) <= LEAP.most).map(({ x0, y0, x1, y1 }) => ({ x0, y0, x1, y1 }))
-       : [];
+@@ -9062,6 +9096,42 @@ export class FirstTimerRun {
+     const a = { x: lip, y: q.y0 }, b = { x: q.x1, y: q.y1 };
+     return leapable(Math.abs(b.x - a.x), a.y - b.y) && !tallBetween(this.sim.platforms, a, b) && !carriedOver(this.sim.stage, a, b);
    }
 +  /**
 +   * THE LEAPS ON A WAY THAT IS LAID, not traced (a level of rooms gives its own: 5-9). The tracer names them; a laid way is only points, so he knew
@@ -256,10 +385,31 @@ index 2c63171d6..4312a55f8 100644
 +    }
 +    return out;
 +  }
++  /** when his second press comes in a leap (s after the first), the `tries`th time he makes it */
++  private secondPress(tries: number): number {
++    const slip = this.who.dbl2Q ? drawQ(this.r, this.who.dbl2Q, 3 * DT) - LEAP.top : (this.r() + this.r() + this.r() + this.r() - 2) * Math.sqrt(3) * (this.who.name === 'KID' ? LEAP.err.KID : LEAP.err.ADULT);
++    return Math.max(3 * DT, LEAP.top + slip * 0.5 ** tries);
++  }
++  /** this floor is a leaf of a web (it folds: padBot's) */
++  private webLeaf(q: Platform): boolean {
++    return !!(this.e.w5 as { web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ plat: number }> }> } | null } | null | undefined)?.web?.groups.some((g) => g.pads.some((o) => o.plat === q.id));
++  }
    private leapPad(): Pad | null {
      if (!this.leaps.length) return null;
      const p = this.sim.p, L = this.leap;
-@@ -10068,6 +10100,8 @@ export class FirstTimerRun {
+@@ -9092,10 +9162,9 @@ export class FirstTimerRun {
+     if (left > LEAP.lip) return on(dir);
+     // (a tier bot presses as the testers of its tier did, dbl2Q, their own spread; the kid and the adult miss the top by `err`. A leap he has missed he
+     //  times better: each miss halves the error)
+-    const slip = this.who.dbl2Q ? drawQ(this.r, this.who.dbl2Q, 3 * DT) - LEAP.top : (this.r() + this.r() + this.r() + this.r() - 2) * Math.sqrt(3) * (this.who.name === 'KID' ? LEAP.err.KID : LEAP.err.ADULT);
+     this.leapTries = this.leapFrom === q ? this.leapTries + 1 : 0;
+     this.leapFrom = q;
+-    Object.assign(me, { at: this.t, second: Math.max(3 * DT, LEAP.top + slip * 0.5 ** this.leapTries) });
++    Object.assign(me, { at: this.t, second: this.secondPress(this.leapTries) });
+     return { ...on(dir), jump: true, press: true };
+   }
+   // ── /ENG-W5H ──
+@@ -10109,6 +10178,8 @@ export class FirstTimerRun {
        else break;
      }
      if (k < 0 || this.prog.runsFrom(pts[k]) !== this.way) return false;
@@ -268,8 +418,49 @@ index 2c63171d6..4312a55f8 100644
      const r = this.ledgeEnds(p, 1), l = this.ledgeEnds(p, -1);
      if (!r || !l) return false;
      for (let i = Math.max(0, cur - OVER_ROAD.look); i < Math.min(pts.length, k + OVER_ROAD.look); i++) if (Math.abs(pts[i].y - p.y) <= 8 && pts[i].x >= l.run && pts[i].x <= r.run) return false;
+diff --git a/tools/inspect/rudeBot.ts b/tools/inspect/rudeBot.ts
+index e19ce6f789..d101c848d9 100644
+--- a/tools/inspect/rudeBot.ts
++++ b/tools/inspect/rudeBot.ts
+@@ -201,6 +201,14 @@ function ride(b: Bot): Pad | null {
+ }
+ /** s since his pour last ended (minus: till this one ends); far off in the rest of his count */
+ const sinceRest = (s: PourerState, easy: boolean): number => (s.phase === 'rest' ? s.t : s.phase === 'pour' ? s.t - pourSecs('pour', easy) : -99);
++/** s till he pours next (0 while he pours), by a count `err` s off the true one: the whole round is off, so a clear moment never goes missing */
++function tillPour(s: PourerState, easy: boolean, err: number): number {
++  const K = ['rest', 'lift', 'tip', 'pour'] as const, len = K.map((k) => pourSecs(k, easy)), round = len.reduce((a, b) => a + b, 0), tip = round - len[3];
++  const at = (((len.slice(0, K.indexOf(s.phase)).reduce((a, b) => a + b, 0) + s.t + err) % round) + round) % round;
++  return Math.max(0, tip - at);
++}
++/** (ENG-BOTS2, for DIRECT-59's room 5) two of them turn about over one stretch: he goes when neither pours nor will for this long (s) */
++const PAIR = { clear: 1.15 } as const;
+ export function rudeBotStep(bot: unknown): Pad | null {
+   const b = bot as Bot;
+   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
+@@ -300,10 +308,20 @@ export function rudeBotStep(bot: unknown): Pad | null {
+       // (he has watched the count round; then he goes as the pour ends on his own count of it)
+       const spout = `pour ${q.x0}`, easy = !!(b.e as { easy?: boolean }).easy, round = (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, k) => n + pourSecs(k, easy), 0);
+       if (d > 0 && d < 40 && !eye.going(spout, 1)) {
++        const pair = (w.pourers ?? []).map((o, k) => ({ o, s: v.pourers[k] })).filter(({ o }) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y));
+         const ended = sinceRest(s, easy) + eye.err(spout);
+-        if (!eye.watched('pour', spout, round) || !(ended >= 0 && ended < 0.5)) return {};
++        const now = pair.length > 1 ? pair.every((o) => tillPour(o.s, easy, eye.err(spout)) >= PAIR.clear) : ended >= 0 && ended < 0.5;
++        // (by a pair he waits right at the end of their reach: every step of the clear time counts)
++        if (pair.length > 1 && d > 10) return go(way);
++        if (!eye.watched('pour', spout, round) || !now) return {};
+         eye.went(spout);
+       }
++      // (past a pair he has no time to stop at the table and look: up onto it out of his run)
++      const c = (w.cloths ?? []).findIndex((o) => on(o.y) && dist(way > 0 ? o.x0 : o.x1) - HALF >= -2 && dist(way > 0 ? o.x0 : o.x1) - HALF < 60);
++      if (d > -80 && c >= 0 && !v.cloths[c].off && eye.going(spout, 1) && (w.pourers ?? []).filter((o) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y)).length > 1) {
++        const o = w.cloths![c], edge = dist(way > 0 ? o.x0 : o.x1) - HALF;
++        return edge > 45 ? go(way) : hopTo(b, { x: o.x0, y: o.y - CLOTH.up, width: o.x1 - o.x0 });
++      }
+     } else if (d > 0 && d < 40 && !(s.phase === 'rest' && s.t < 0.5)) return {};
+     if (d <= 0 && dist(far) > 0) {
+       const inIt = (w.cloths ?? []).some((c) => on(c.y) && dist(way > 0 ? c.x0 : c.x1) > -CLOTH.bark && inSpan(c, p.x + way * CLOTH.bark));
 diff --git a/tools/inspect/timingEye.ts b/tools/inspect/timingEye.ts
-index 81c98d771..85780a5a5 100644
+index 81c98d771d..85780a5a5b 100644
 --- a/tools/inspect/timingEye.ts
 +++ b/tools/inspect/timingEye.ts
 @@ -35,7 +35,7 @@ export class TimingEye {
