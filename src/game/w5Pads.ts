@@ -544,21 +544,31 @@ export class W5Pads {
   }
 
   /** ROOM-RESTART: every row inside the box as new, its platforms with it, and him off any line of it */
-  restartRoom(box: { x0: number; x1: number; y0: number; y1: number }, _t: number, player?: Player): void {
+  restartRoom(box: { x0: number; x1: number; y0: number; y1: number }, _t: number): void {
     const inside = (x: number, y: number) => x >= box.x0 && x <= box.x1 && y >= box.y0 && y <= box.y1;
-    this.groups.forEach((g, i) => { if (g.pads.some((p) => inside(p.x, p.y))) Object.assign(this.st[i], newPads(g)); });
+    let any = false;
+    this.groups.forEach((g, i) => { if (g.pads.some((p) => inside(p.x, p.y))) { Object.assign(this.st[i], newPads(g)); any = true; } });
+    const him = this.him;
     this.silk.forEach((r, i) => {
       if (!inside(r.x, r.bottom)) return;
       Object.assign(this.silkSt[i], newSilk(r));
-      if (player?.isVineSwinging && player.swingVineId === this.vines[i].id) player.isVineSwinging = false;
+      any = true;
+      if (him?.isVineSwinging && him.swingVineId === this.vines[i].id) him.isVineSwinging = false;
     });
-    if (this.bow && inside(this.bow.x, this.bow.floor)) this.bowSt = newBow(this.bow);
-    this.ripples = this.ripples.filter((r) => !inside(r.x, r.y));
-    this.bellWait = 0;
-    this.dropping = false;
-    this.wasDown = false;
+    if (this.bow && inside(this.bow.x, this.bow.floor)) { this.bowSt = newBow(this.bow); any = true; }
+    if (!any) return;
+    if (this.ripples.length) this.ripples = this.ripples.filter((r) => !inside(r.x, r.y));
+    // (what is HIS, the drop he is in, the landing just heard, the bell's rest, only when this is the room he is in: a room he is not in may be held at
+    //  its first moment by a restart every frame, and nothing of his may change for it)
+    if (!him || (him.x >= box.x0 && him.x <= box.x1)) {
+      this.bellWait = 0;
+      this.dropping = false;
+      this.wasDown = false;
+    }
     this.place();
   }
+  /** him, as of the last step */
+  private him: Player | null = null;
 
   /** the engine asks while he holds silk: does it let him go now? Its time is up, or he flicked (silk never throws him: a flick only lets go) */
   letsGo(v: Vine, flick: boolean): boolean {
@@ -587,7 +597,7 @@ export class W5Pads {
   }
 
   step(h: PadsHost, dt: number) {
-    const p = h.player;
+    const p = (this.him = h.player);
     this.setEasy(!!h.easy);
     this.out.length = 0;
     this.bellWait = Math.max(0, this.bellWait - dt);

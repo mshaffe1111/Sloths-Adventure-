@@ -209,7 +209,7 @@ for (const [id, x, y, bow] of [[PADS_TOY, THREE.lip - 24, 900, false], [RING_TOY
     const fresh = rig(id, easy), again = rig(id, easy), a: string[] = [], b: string[] = [];
     play(fresh, 300, a);
     play(again, 97, null);
-    again.w.restartRoom({ x0: 0, x1: 4000, y0: 0, y1: 2000 }, again.h.t, again.him as never);
+    again.w.restartRoom({ x0: 0, x1: 4000, y0: 0, y1: 2000 }, again.h.t);
     assert.ok(!again.him.isVineSwinging, 'and it lets go of him');
     again.notes.length = 0;
     play(again, 300, b);
@@ -231,6 +231,27 @@ test('a restart leaves alone what is outside its box', () => {
   r.w.restartRoom({ x0: 5000, x1: 6000, y0: 0, y1: 2000 }, r.h.t);
   assert.equal(r.shows(), was);
   assert.ok(r.w.st[0].on && r.w.st[0].t > 1);
+});
+
+test('a room he is not in, held at its first moment by a restart every frame: it stands still, and nothing of his changes, frame by frame; planted (his own things reset with it): RED', () => {
+  const trace = (hold: 'none' | 'held' | 'planted') => {
+    const r = rig('5-72'), g = r.web.groups![0], out: string[] = [], T = r.w.timesOf(0);
+    const far = r.web.groups![3].pads, box = { x0: far[0].x - 200, x1: far[5].x + 200, y0: 0, y1: 1500 };
+    for (let i = 0; i < 300; i++) {
+      // (he stands on the first group's leaves, one after another, as they open)
+      const k = r.w.st[0].on ? g.pads.findIndex((_p, q) => r.w.st[0].t >= T.open[q] + 0.3 && r.w.st[0].t < T.fold[q]) : -1;
+      Object.assign(r.him, k < 0 ? { x: 676, y: 900 } : { x: g.pads[k].x, y: g.pads[k].y });
+      if (hold !== 'none') r.w.restartRoom(box, r.h.t);
+      if (hold === 'planted') (r.w as unknown as { wasDown: boolean }).wasDown = false;
+      r.notes.length = 0;
+      r.frame();
+      if (hold !== 'none') assert.ok(!r.w.st[3].on || r.w.st[3].t <= DT + 1e-9, 'at its first moment');
+      out.push(JSON.stringify([r.w.st[0], r.w.st[1], r.w.st[2], r.notes.filter((n) => n.includes('true'))]));
+    }
+    return out;
+  };
+  assert.deepEqual(trace('held'), trace('none'));
+  assert.notDeepEqual(trace('planted'), trace('none'), 'RED as planted');
 });
 
 test('THE FAR BELL: any touch of silk rings it, twice softly, a ripple with it, and never again within 2 s however much he brushes it', () => {
