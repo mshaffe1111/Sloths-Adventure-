@@ -32,7 +32,7 @@ export function figureFaults(figures: readonly Figure[], platforms: readonly Pla
     if (f.dir !== 1 && f.dir !== -1) out.push(`${at}: she faces 1 (right) or -1 (left), not ${f.dir}`);
     const max = Math.floor(FIGURE_H[f.name] * FIGURE_MAX);
     if (!(f.size >= FIGURE_MIN[f.name] && f.size <= max)) out.push(`${at}: ${f.size} px tall (${FIGURE_MIN[f.name]} to ${max})`);
-    if (!platforms.some((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && Math.abs(q.y - f.y) < 1 && f.x - FEET >= q.x && f.x + FEET <= q.x + q.width)) out.push(`${at}: no floor under her at ${f.y}`);
+    if (!platforms.some((q) => q.type === 'solid' && !q.broken && (q.art !== 'kit' || q.ground) && Math.abs(q.y - f.y) < 1 && f.x - FEET >= q.x && f.x + FEET <= q.x + q.width)) out.push(`${at}: no floor under her at ${f.y}`);
   }
   return out;
 }

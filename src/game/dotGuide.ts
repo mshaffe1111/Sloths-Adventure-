@@ -434,6 +434,11 @@ export const TAP_MIN_MS = 400;
  *  herself). Said once a stage until he has cleared a card with a tap on this phone (dotGuideHelp.ts tapLearned). */
 export const TAP_HINT = "Tap here when you've read it. I'll wait!";
 
+/** (ENG-W5H) the view asks for quiet (GuideView.hushAll): what is up closes at once and what waits is let go, on every frame it asks */
+export function hushAll(queue: GuideQueue, v: { hushAll?: boolean }, now: number): void {
+  if (v.hushAll) queue.clear(() => true, now, true);
+}
+
 export class GuideQueue {
   /** `calm`: Dot toned down (CALM); `gapMs`: the least time from one line's start to the next's (Tips: TIPS_GAP_MS) */
   constructor(readonly calm = false, public gapMs: number = CALM.gapMs) {}

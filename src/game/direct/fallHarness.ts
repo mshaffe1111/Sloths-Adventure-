@@ -1,5 +1,5 @@
 /**
- * WHAT A FALL COSTS on one toy row (ENG-W5T; fallPrice.ts): `window.__play('5-96')` or `?fixture=falls5`, DEV only; in no world's list. A
+ * WHAT A FALL COSTS on one toy row (ENG-W5T; fallPrice.ts): `window.__play('5-97')` or `?fixture=falls5`, DEV only; in no world's list. A
  * toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. On World 5's own config (5-1's look), so its drops cost World 5's
  * price without a word: one heart, back on the ledge he left.
  *
@@ -13,7 +13,7 @@
  */
 import type { DirectLayout, Setting } from './lay.ts';
 
-export const FALL_TOY = '5-96';
+export const FALL_TOY = '5-97';
 export const FALL_ROW = {
   width: 5600, height: 1400, spawn: 160, exit: 5300, y: 900,
   gaps: { one: [900, 1060], crumble: [1700, 2300], rail: [3040, 3400], rest: [4500, 4660] },

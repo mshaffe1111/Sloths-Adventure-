@@ -93,6 +93,8 @@ export interface ChairStretch {
   lane?: 'left' | 'right';
   /** chairs that NEVER move and never bow: the very same picture as one that creeps, to look at (5-9); hopped over, stood on and sat in alike */
   still?: true;
+  /** false: they never bow as he passes (they still move): beside a `still` one nothing gives them away (5-9) */
+  bow?: false;
   /** the ledge it ends under: its face's x and its top's y (LADDER) */
   ladder?: { x: number; y: number; say?: string; thanks?: string };
   /** the card the last chair holds out as he nears it (5-2's napkin) */
@@ -275,7 +277,7 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     c.away = looked ? 0 : c.away + dt;
     c.bow = Math.max(0, c.bow - dt);
     const by = Math.abs(inp.mid - c.x) < C.bowAt && Math.abs(inp.feet - s.y) < 200;
-    if (by && !c.met && c.phase !== 'hop' && !inp.held) c.bow = C.bow;
+    if (s.bow !== false && by && !c.met && c.phase !== 'hop' && !inp.held) c.bow = C.bow;
     c.met = by;
     const mine = inp.seat === i;
     // (it has sat him: once he is off, an embarrassed hop back, looked at or not; it goes the way its back is)
