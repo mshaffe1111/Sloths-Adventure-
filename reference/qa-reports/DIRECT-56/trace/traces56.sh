@@ -3,7 +3,7 @@
 T=$(cd "$(dirname "$0")" && pwd); L=$1; PORT=${2:-5256}; ROOT=$(cd "$T/../../../.." && pwd)
 mkdir -p $L; cd $ROOT || exit 2
 H=$(git rev-parse --short HEAD)
-npx vite --port $PORT --strictPort --host 127.0.0.1 > $L/vite.txt 2>&1 & V=$!
+setsid npx vite --port $PORT --strictPort --host 127.0.0.1 > $L/vite.txt 2>&1 & V=$!
 for i in $(seq 1 120); do grep -q -E "Local:|ready in" $L/vite.txt && break; sleep 1; done
 npx tsx $T/spots56.mts > $L/spots-5-6.json
 one() { local name="5-6-$1-$2-$3"
@@ -13,5 +13,5 @@ if [ -n "$3" ]; then one $3; else
 one adult normal upright & A=$!; one kid easy sideways & B=$!; wait $A $B
 one adult normal sideways & A=$!; one kid easy upright & B=$!; wait $A $B
 fi
-pkill -P $V; kill $V 2>/dev/null
+kill -- -$V 2>/dev/null; pkill -g $V 2>/dev/null
 echo "TRACES DONE on $H" > $L/traces-done.txt

@@ -110,7 +110,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   };
 
   // 1 THE CARVING (story rest 1): read from the step over it; then the first hop, over a dip
-  road('1 the way in', 240, 905);
+  road('1 the way in', 320, 905);
   road('1 where he reads it', 250, 860, (at, y) => { m.read = { x: at(220), y }; return { petals: [petal(at(90), y)] }; });
   road('1 the carving', 250, 950, (at, y) => { m.tree = { x: at(125), y }; return { says: [{ x: at(195), text: LINES_56.tree, story: 'Pokey' }], carvings: [{ x: at(125), floor: y, warn: 'tea' }], petals: [petal(at(215), y)] }; });
   road('1 the missing step', 560, 1005, (at, y) => (m.gaps.push([at(0), at(170)]), {
@@ -229,7 +229,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   road('9 home', 900, 635, (at, y) => { m.exit = { x: at(380), y }; return { petals: [petal(at(100), y), petal(at(190), y, 60), petal(at(280), y)] }; });
 
   m.flags = beats.flatMap((b) => b.flags ?? []).map((q) => ({ x: q.x, y: q.floor })).sort((a, b) => a.x - b.x);
-  return { layout: { width: c.x, height: Y56.height, spawn: f(160, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, light: [{ x: 0, mood: 'hall' }], beats }, marks: m };
+  return { layout: { width: c.x, height: Y56.height, spawn: f(240, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, light: [{ x: 0, mood: 'hall' }], beats }, marks: m };
 }
 const N = build56('normal'), E = build56('easy');
 export const MARKS_56: Record<Setting, Marks56> = { normal: N.marks, easy: E.marks };
