@@ -4,7 +4,8 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { drawBoughMoss, mossy, rimOf, woodKey } from './w5NightWood.ts';
+import { readFileSync } from 'node:fs';
+import { drawBoughMoss, mossy, NIGHT_WOOD, rimOf, woodKey } from './w5NightWood.ts';
 import { drawTreeArt, warmTreeArt } from './greatTreeArt.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
 import type { LightMood } from './w5LightRow.ts';
@@ -28,6 +29,14 @@ test('in every mood but daylight the great tree goes back into the dark, its gra
     if (MOOD_LOOK[mood].rim) assert.ok(light([142, 186, 140]) - light(now) > 80, `${mood}: the moss stands off the wood`);
   }
   assert.ok(MOOD_LOOK.evening.rim && MOOD_LOOK.moon.rim, 'the two night moods have it');
+});
+
+test("the moon lies along the great tree's top edges only where the light is the moon's (a trace in the evening), and never on the hollow's flat top", () => {
+  for (const mood of MOODS) assert.ok((MOOD_LOOK[mood].edgeLight ?? 0) <= (mood === 'moon' ? 1 : mood === 'evening' ? 0.25 : 0), mood);
+  assert.ok(MOOD_LOOK.moon.edgeLight! > 0.6);
+  assert.ok(NIGHT_WOOD.rim <= 10, 'a thin line: thicker, it read as snow');
+  // (the hollow's picture is made with no sky over it: lit, its flat top read as a ledge to stand on)
+  assert.match(readFileSync(new URL('./greatTreeArt.ts', import.meta.url), 'utf8'), /nightWood\([^;]*, n === 'greatTree'\)/);
 });
 
 test('moss on every thin bough that will hold him, whatever its width; none on one that shakes or is gone, on the ground, or by day', () => {

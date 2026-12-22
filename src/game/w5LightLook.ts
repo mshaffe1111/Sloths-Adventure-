@@ -34,6 +34,8 @@ interface MoodLook {
    *  its thin boughs carry (0 none .. 1) */
   wood?: string;
   rim?: number;
+  /** how bright the moon lies along the great tree's top edges (0 none .. 1) */
+  edgeLight?: number;
   /** the mist in an open drop, and the dark it sinks into (w5GapMist.ts; r, g, b) */
   mist: readonly [number, number, number];
   deep: readonly [number, number, number];
@@ -52,8 +54,8 @@ export const MOOD_LOOK: Record<LightMood, MoodLook> = {
   // under the leaves: warm, dim, hushed
   hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', bark: 'rgba(47, 33, 84, 0.55)', wood: 'rgba(66, 48, 50, 0.5)', mist: [128, 100, 110], deep: [27, 20, 26], lights: 1 },
   // the blue hour
-  evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', bark: 'rgba(20, 35, 110, 0.55)', wood: 'rgba(0, 14, 58, 0.45)', rim: 0.85, mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
-  moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', bark: 'rgba(20, 40, 150, 0.55)', wood: 'rgba(0, 26, 104, 0.45)', rim: 0.8, mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
+  evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', bark: 'rgba(20, 35, 110, 0.55)', wood: 'rgba(0, 14, 58, 0.45)', rim: 0.85, edgeLight: 0.2, mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
+  moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', bark: 'rgba(20, 40, 150, 0.55)', wood: 'rgba(0, 26, 104, 0.45)', rim: 0.8, edgeLight: 0.85, mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
   // dark wood, wine and honey
   candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', bark: 'rgba(64, 36, 86, 0.5)', wood: 'rgba(90, 56, 46, 0.5)', mist: [128, 94, 136], deep: [24, 15, 24], lights: 1 },
 };

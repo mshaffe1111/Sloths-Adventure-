@@ -15,6 +15,8 @@ export type WoodLight = ReadonlyArray<{ at: number; mood: LightMood }>;
 export const NIGHT_WOOD = {
   /** how far in from an edge the dark reaches (px of the picture), and how much of it lies at the edge */
   edge: 84, a: 0.9,
+  /** the moonlight along the top edges of crown and bough: how deep (px of the picture), and its colour */
+  rim: 9, rimTone: [176, 204, 246],
   /** the moss: how thick at most over the bough's top and down its face (px), and the widest step between two baked widths */
   up: 3, down: 11, step: 4,
 } as const;
@@ -22,8 +24,9 @@ export const NIGHT_WOOD = {
 /** whether this light changes the wood at all (daylight: as painted) */
 export const woodKey = (light: WoodLight | null): string => (light?.some((q) => MOOD_LOOK[q.mood].wood) ? light.map((q) => `${q.mood}@${q.at.toFixed(3)}`).join('|') : '');
 
-/** the picture in that light, as a canvas of its own size; null with no canvas to draw on */
-export function nightWood(im: CanvasImageSource, w: number, h: number, light: WoodLight): HTMLCanvasElement | null {
+/** the picture in that light, as a canvas of its own size; null with no canvas to draw on. `sky`: its top edges are open to the moon (the
+ *  hollow's flat top is not an edge: lit, it read as a ledge) */
+export function nightWood(im: CanvasImageSource, w: number, h: number, light: WoodLight, sky = true): HTMLCanvasElement | null {
   const make = (cw: number, ch: number) => { const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; return cv; };
   if (typeof document === 'undefined') return null;
   const cv = make(w, h), c = cv.getContext('2d');
@@ -53,6 +56,24 @@ export function nightWood(im: CanvasImageSource, w: number, h: number, light: Wo
   c.imageSmoothingQuality = 'high';
   c.drawImage(small, 1, 1, sw - 2, sh - 2, 0, 0, w, h);
   mid.width = small.width = 0;
+  // (the moon on the top edge of every crown and bough, where the light is the moon's: the wood less itself a little lower, thin over deep, so
+  //  it is brightest at the very edge; an upright side has none)
+  if (sky && light.some((q) => MOOD_LOOK[q.mood].edgeLight)) {
+    const top = make(w, h), r = top.getContext('2d')!, glow = r.createLinearGradient(0, 0, 0, h);
+    for (const q of light) glow.addColorStop(q.at, `rgba(${NIGHT_WOOD.rimTone.join(', ')}, ${MOOD_LOOK[q.mood].edgeLight ?? 0})`);
+    c.globalAlpha = 0.26;
+    for (const deep of [1, 0.72, 0.46, 0.22].map((q) => q * NIGHT_WOOD.rim)) {
+      r.globalCompositeOperation = 'copy';
+      r.drawImage(im, 0, 0, w, h);
+      r.globalCompositeOperation = 'destination-out';
+      r.drawImage(im, 0, deep, w, h);
+      r.globalCompositeOperation = 'source-in';
+      r.fillStyle = glow;
+      r.fillRect(0, 0, w, h);
+      c.drawImage(top, 0, 0);
+    }
+    top.width = 0;
+  }
   return cv;
 }
 

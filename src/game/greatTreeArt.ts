@@ -25,7 +25,7 @@ export function warmTreeArt(n: TreeArt, light: WoodLight | null = null): void {
   im.decoding = 'async';
   im.onload = () => {
     if (pics[n] !== im) return; // (another light was asked for meanwhile)
-    if (key) lit[n]!.cv = nightWood(im, im.naturalWidth, im.naturalHeight, light!);
+    if (key) lit[n]!.cv = nightWood(im, im.naturalWidth, im.naturalHeight, light!, n === 'greatTree');
     ready[n] = true;
   };
   im.onerror = () => { if (pics[n] === im) delete pics[n]; };

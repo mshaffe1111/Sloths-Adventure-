@@ -130,6 +130,14 @@ their outlines match), and each strip passes into its other painting with no gho
 **Without `lightBy` nothing changes:** the new path is entered only by it. **Cost** on 5-7, 24 spots: worst 6.93 screens upright, 7.00 sideways,
 limit 7.5 (its first build read 7.88: the moon's shafts now come last). `pics-57/` has the sheets; the steps sheet is from before that last change.
 
+**Moonlight on the crowns** (the lead): a thin line along the tree's top edges, in the tree's own picture, no draw more; full in the moon's light, a
+trace in the evening's (`MoodLook.edgeLight`). Not on the hollow: lit, its flat top read as a ledge. `pics-57/crown-moonlight-*`.
+**Tests:** 185 files that import the light, tree and scenery code, on 88161ebe9: pass 1878, fail 4 (`logs/touched-88161ebe9.txt`). One was mine and is
+cured: `w5OwnRows` 1, the new field `lightFoot` was not named. Three are J4's, red on 262b76e18 without me: `rudeRow` 25 and `treeFold` 1 (the
+walk-under check on toy 5-54), `padsRow` 5 (toy 5-73, the child on Normal is rescued once). Not run: `generality`, `hurtFloor`, `w3Teach32` in gen2.
+**Lock, seeds 1-12 and drawcheck on this head: NOT RUN.** The lead asked for them before hand-over; this session's permission check refused that bar
+at 7b1fc0ca6 and leaves it to the user to allow.
+
 ## Contrast, him against what is behind him (colour step, delta E, median; `lightshoot.mjs` contrast)
 Floors: him 18, a spider 21, soft 22, a hop prop 23, the bark's top 17. I set them under my own readings; bark was drafted at 18 and set to 17
 before it was pinned, because 5-1's lowest spot reads 17.9.
