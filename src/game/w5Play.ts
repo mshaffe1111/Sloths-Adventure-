@@ -35,6 +35,9 @@ import { W5_FRAMES } from './w5PropsData.ts';
 import { drawAura } from './readable.ts';
 import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from './types.ts';
 import { FONT_UI } from './fonts.ts';
+// (ENG-W5E: the musical web)
+import { W5Pads, type PadsHost } from './w5Pads.ts';
+import { drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
 
 /** what the engine lends World 5 each frame */
 export interface W5Host {
@@ -69,6 +72,9 @@ export interface W5Host {
   rescue?(): void;
   /** a cake was eaten (World 5's cake record) */
   ate?(): void;
+  /** (ENG-W5E) the web's notes for the hum's voices, and a moment of play a story line can wait on (w5Pads.ts PadsHost) */
+  notes?: PadsHost['notes'];
+  moment?: PadsHost['moment'];
 }
 
 /** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */
@@ -179,7 +185,12 @@ export class W5Play {
   /** 5-3's swaying orchids and their ledges (moved by engine.ts each frame) */
   private readonly swayPlat: Array<{ b: SwayBloom; pl: Platform }> = [];
 
+  /** (ENG-W5E) 5-4's musical web: its leaves, silk lines, far bell and the spider who bows (w5Pads.ts); null where none is laid */
+  readonly web: W5Pads | null = null;
+
   constructor(private readonly w5: W5Extras, platforms: Platform[], vines: Vine[]) {
+    if (w5.web) this.web = new W5Pads(w5.web, platforms, vines.reduce((m, v) => Math.max(m, v.id), 0) + 1, W5_TEACH);
+    if (w5.web?.bow) warmW5Spider();
     this.silkLines = vines.filter((v) => v.silk);
     this.eaten = (w5.cakes ?? []).map(() => false);
     this.butlers = (w5.butlers ?? []).map(() => newButler());
@@ -257,6 +268,7 @@ export class W5Play {
 
   /** everything about him back to fresh (a respawn, or the test harness placing him somewhere new) */
   calm() {
+    this.web?.calm(); // (ENG-W5E)
     this.soft = newSoft();
     this.seat = null;
     if (this.player) this.player.sleepy = undefined;
@@ -629,6 +641,7 @@ export class W5Play {
       }
     }
     this.stepSilks(h);
+    this.web?.step(h, dt); // (ENG-W5E)
     this.veil = this.sleepy > 0 ? 0.55 * Math.min(1, this.sleepy) : 0;
     return { speed: sleepySpeed(this.sleepy), pull: this.pull };
   }
@@ -733,6 +746,7 @@ export class W5Play {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
     });
     this.drawShy(ctx, vis);
+    if (this.web) drawPadsBack(ctx, this.web, t, view); // (ENG-W5E)
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
     for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5b(ctx, PROP_PIECE(pr), pr.x, pr.y + (HOP_PROP[pr.kind].soft ? SOFT_SINK : 1), { flip: !!pr.flip });
     for (const d of w5.beds ?? []) if (vis(d.x, 200)) drawW5b(ctx, d.piece as W5BPiece, d.x, d.y + SOFT_SINK);
@@ -844,6 +858,7 @@ export class W5Play {
       }
       ctx.restore();
     }
+    if (this.web) drawPadsFront(ctx, this.web, t, view); // (ENG-W5E)
     let card: W5Box | null = null;
     if (p) {
       for (const tb of w5.tables ?? []) {

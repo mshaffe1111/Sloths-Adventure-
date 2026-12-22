@@ -132,3 +132,18 @@ export function drawLeafBit(ctx: CanvasRenderingContext2D, set: 'green' | 'warm'
   ctx.restore();
   return true;
 }
+
+/** (ENG-W5E) one painted leaf of the sheet by its name, its middle at (x, y), drawn w x h; false until the sheet has loaded */
+export function drawLeafPiece(ctx: CanvasRenderingContext2D, key: string, x: number, y: number, w: number, h: number, o: { rot?: number; alpha?: number; flip?: boolean } = {}): boolean {
+  load();
+  const f = LEAF_FRAMES[key];
+  if (!ready || !atlas || !f) return false;
+  ctx.save();
+  ctx.translate(x, y);
+  if (o.rot) ctx.rotate(o.rot);
+  if (o.flip) ctx.scale(-1, 1);
+  if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
+  drawSheet(ctx, atlas, f.x, f.y, f.w, f.h, -w / 2, -h / 2, w, h);
+  ctx.restore();
+  return true;
+}

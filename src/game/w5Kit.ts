@@ -1172,6 +1172,8 @@ export interface W5Extras {
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
    *  first over water in view brings Dot's line (W5_TEACH.bloom) */
   blooms?: Array<{ x: number; y: number; wet: boolean }>;
+  /** (ENG-W5E) 5-4's musical web: the leaf pads in a tune, the silk lines that let go, the spider who bows (w5Pads.ts) */
+  web?: import('./w5Pads.ts').W5Web;
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -1204,6 +1206,9 @@ export const W5_TEACH = {
   bloom: 'A bouncy bloom. Hop on it and it tosses you over.',
   /** the first polite trolley (the lead's words, 12-21; w5Trolley.test.ts holds them verbatim) */
   trolley: 'A polite trolley. Hop over it, or wait on the bark.',
+  // (ENG-W5E: the lead's words, direct-54.txt 12-22; padsRow.test.ts holds them verbatim)
+  pads: 'Watch first. They go in order.',
+  silkline: 'Shiny ones let go! Green ones hold.',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',

@@ -68,6 +68,29 @@ export function drawW5Spider(ctx: CanvasRenderingContext2D, e: Enemy, t: number,
   return ok;
 }
 
+/**
+ * (ENG-W5E) the spider on its thread, its feet at (x, y), facing `face`; `bow` 0..1: it dips, head down (the crouch clip, tipped forward).
+ * No shadow (it hangs), no touch. The thread runs up to `top`. STAND-IN for the painted bow (spiderBow1, spiderBow2)
+ */
+export function drawHangingSpider(ctx: CanvasRenderingContext2D, x: number, y: number, face: -1 | 1, bow: number, t: number, top: number): boolean {
+  if (!spiderAnim.ready()) return false;
+  const sway = Math.sin(t * 1.4) * 3;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(250, 246, 255, 0.9)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(x, top);
+  ctx.lineTo(x + sway, y - 34);
+  ctx.stroke();
+  ctx.translate(x + sway, y - 20);
+  ctx.scale(face, 1);
+  ctx.rotate(bow * 0.5);
+  ctx.translate(0, 20);
+  const ok = spiderAnim.draw(ctx, bow > 0.02 ? spiderAnim.at('crouch', bow) : spiderAnim.ping('idle', t, 10), SPIDER_K);
+  ctx.restore();
+  return ok;
+}
+
 // ───────────────────────────── the Butler ─────────────────────────────
 
 let butlerImg: HTMLImageElement | null = null;
