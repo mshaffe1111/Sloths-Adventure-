@@ -53,6 +53,10 @@ The brave way: two small boughs up off the backs to the last tabletop, where Pel
   showed Dot's "You'd be a chair. Forever." dropped when he sits in the first chair; moved on, and heard in a fifth play (kid Easy sideways, 14.5 s).
   The price in that play: "Soft makes you sleepy, Pokey." at the moss dell did not come (he had sat and wiggled free by then).
 - The built page's stills, shot once nothing was loading and opened one by one: pics/I-*.jpg (tools/built52.mjs).
+AFTER THE JOIN'S FIND (beccb4e22): stageQuality test 17 was red on 5-2, two landings 47 and 50 px wide where 64 is asked. Now 72 and 75. CHECKED on
+it: stageQuality 25 of 25, directLevel52 24 of 24, the stage and petal checks; levelcost seeds 1-24, Normal: kid 2, adult 0.5, child 7, middle 6,
+expert 3.5, 3 of 120 put past a spot (the log named above is this run's). The cast, page plays, lock and drawcheck were not run again for it.
+
 NOT RUN: the whole unit suite (the lead: once, in the join) and the frame time against 4-3 (not on the lead's last list).
 
 ## Owed, and found that is not mine
