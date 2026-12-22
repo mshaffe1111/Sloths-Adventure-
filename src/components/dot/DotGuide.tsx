@@ -1717,7 +1717,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (not in 1-1 while its help ladder is on: the ladder is the one place that decides help there, helpLadder.ts; "This way,
         // Pokey!" came 2.5 s after the steps grew, before her step line, the Critic's delta 2)
         // (nor where the stage's lost watch helps, lostWatch.ts: on a loop going back is the way, and Dot names the places there)
-        const s = v.kit.length || helpLadderOn() || v.lostWatch ? null : run.struggle.step(dt, v.px, v.py, v.flags);
+        const s = v.kit.length || helpLadderOn() || v.lostWatch ? null : run.struggle.step(dt, v.px, v.py, v.flags, v.swinging);
         if (s && !run.puzzleHelp()) {
           // (she flies to the way on: the next trunk, vine or ledge ahead; with none in view she says nothing, no promise of an arrow)
           const tp: TopicId | undefined = findTarget('trunk', v) ? 'trunk' : findTarget('vine', v) ? 'vine' : findTarget('ledge', v) ? 'ledge' : undefined;
