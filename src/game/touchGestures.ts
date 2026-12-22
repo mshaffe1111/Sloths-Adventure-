@@ -815,6 +815,13 @@ export class TouchGestures {
     this.duckOn = false;
   }
 
+  /** he vaulted off a climb's top whose side `bare` has no ledge (InputEngine.onBareTop): on a trunk a lean does not steer (trunkSide), and
+   *  the lean the climb left is no push once he is off it. The steering anchor comes to the thumb, so only a slide from here on runs him */
+  bareTop(bare: -1 | 0 | 1) {
+    const m = this.mover();
+    if (m && bare && this.heldDir === 'none' && (m.x - m.ax) * bare > 0) m.ax = m.x;
+  }
+
   cancelAll() {
     this.flickClimbUntil = NaN;
     this.setClimb(0);

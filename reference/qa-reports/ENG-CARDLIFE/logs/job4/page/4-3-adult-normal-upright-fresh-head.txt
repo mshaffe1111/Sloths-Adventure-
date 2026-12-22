@@ -1,0 +1,29 @@
+# 4-3-adult-normal-upright-fresh-head on 946b28278 clean 7:34 PM
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":157,"end":"shrine","g":144.8,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:24 SCORE 5,150 BEST New! PETALS 29/33"}
+  SAID 3s x659: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4.1s x945: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.7s x1531: DotFlick up to hop up or over.Skip tips
+  SAID 12.2s x1954: Dot+1Flick up to hop up or over.Skip tips
+  SAID 12.7s x2093: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 13.2s x2231: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 14.2s x2517: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 18.8s x3565: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 19.3s x3703: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 20.3s x3840: DotSlide your thumb down to climb down.
+  SAID 20.8s x3840: Dot+1Slide your thumb down to climb down.
+  SAID 25.6s x4207: DotSlide your thumb down to climb down.
+  SAID 54s x7325: DotA flag! Fall, and you start again here.
+  SAID 54.5s x7473: Dot+1A flag! Fall, and you start again here.
+  SAID 55s x7610: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 55.5s x7749: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 56s x7887: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 75.3s x11025: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 100.8s x14509: DotShaky branches drop. Don't stop on them!
+  SAID 113.4s x15702: DotDon't look at my tail. Molting season. A real season.
+  SAID 139.2s x20494: DotReach the shrine to finish the stage.
+  SAID 139.7s x20622: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 140.2s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+  SAID 144.8s x20667: DotReach the shrine to finish the stage.
+EXIT 0

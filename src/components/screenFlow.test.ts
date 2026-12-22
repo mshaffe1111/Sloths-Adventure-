@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { releasesStage, resumeAction, type StageHold } from './screenFlow.ts';
+import { releasesStage, resumeAction, storyBefore, straightOnTo, type StageHold } from './screenFlow.ts';
 import type { GameScreen } from '../game/types.ts';
 
 /** walks the screens as App.tsx would, and says whether the stage's engine is still there at the end */
@@ -43,4 +43,13 @@ test('Resume with the stage let go of starts it again instead of freezing', () =
   assert.equal(resumeAction(false, true), 'restart');
   // still loading (the engine is on its way, nothing was let go of): wait for it
   assert.equal(resumeAction(false, false), 'resume');
+});
+
+test('a stage that ends at the next one\'s door goes straight on into it, by its own story first (4-9 at her door, then 4-10\'s intro); no other stage does', () => {
+  const L = [{ id: 'a-8', miniIndex: 8 }, { id: 'a-9', miniIndex: 9, straightOn: true as const }, { id: 'a-10', miniIndex: 10, objectiveType: 'boss_lair' }];
+  const next = straightOnTo(L[1], L);
+  assert.equal(next?.id, 'a-10');
+  assert.equal(storyBefore(next!, { firstStage: false, worldSeen: true }), 'boss_intro', 'the next stage\'s own story plays first: the guardian\'s intro');
+  assert.equal(straightOnTo(L[0], L), null);
+  assert.equal(straightOnTo({ id: 'z', straightOn: true as const }, [{ id: 'z', straightOn: true as const }]), null, 'the last stage goes nowhere');
 });

@@ -1,0 +1,16 @@
+normal run (jump held 0.25 s): 4 ledges 10050..10940, hops 150/150/150: ACROSS in 5.43 s
+normal run (jump held 0.45 s): 4 ledges 10050..10940, hops 150/150/150: ACROSS in 5.43 s
+normal beat (jump held 0.25 s, a 0.3 s beat on each ledge): 4 ledges 10050..10940, hops 150/150/150: ACROSS in 6.83 s
+normal beat (jump held 0.45 s, a 0.3 s beat on each ledge): 4 ledges 10050..10940, hops 150/150/150: ACROSS in 6.83 s
+easy run (jump held 0.25 s): 4 ledges 10020..10900, hops 120/120/120: ACROSS in 5.20 s
+easy run (jump held 0.45 s): 4 ledges 10020..10900, hops 120/120/120: ACROSS in 5.27 s
+easy beat (jump held 0.25 s, a 0.3 s beat on each ledge): 4 ledges 10020..10900, hops 120/120/120: ACROSS in 6.57 s
+easy beat (jump held 0.45 s, a 0.3 s beat on each ledge): 4 ledges 10020..10900, hops 120/120/120: ACROSS in 6.63 s
+normal beat (jump held 0.25 s, a 0.6 s beat on each ledge): 4 ledges 10050..10940, hops 150/150/150: ACROSS in 8.03 s
+normal beat (jump held 0.45 s, a 0.6 s beat on each ledge): 4 ledges 10050..10940, hops 150/150/150: ACROSS in 8.03 s
+easy beat (jump held 0.25 s, a 0.6 s beat on each ledge): 4 ledges 10020..10900, hops 120/120/120: ACROSS in 7.77 s
+easy beat (jump held 0.45 s, a 0.6 s beat on each ledge): 4 ledges 10020..10900, hops 120/120/120: ACROSS in 7.83 s
+normal beat (jump held 0.25 s, a 0.8 s beat on each ledge): 4 ledges 10050..10940, hops 150/150/150: FELL to the zone at x 10262 (on ledge 1)
+normal beat (jump held 0.45 s, a 0.8 s beat on each ledge): 4 ledges 10050..10940, hops 150/150/150: FELL to the zone at x 10280 (on ledge 1)
+easy beat (jump held 0.25 s, a 0.8 s beat on each ledge): 4 ledges 10020..10900, hops 120/120/120: ACROSS in 8.57 s
+easy beat (jump held 0.45 s, a 0.8 s beat on each ledge): 4 ledges 10020..10900, hops 120/120/120: ACROSS in 8.63 s

@@ -1,0 +1,6 @@
+HEAD 176c13690d0c73cc6e584039cef48cb5b920e9d6
+seedlist 1-7: the verdicts refuse 0 of 100 listed seeds
+seedlist 1-7: FAIL
+  1-7 seed 8 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 8 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+EXIT 1
