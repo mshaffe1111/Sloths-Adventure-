@@ -109,6 +109,7 @@ import { drawCaimanSprite } from './caimanSprite.ts';
 import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
+import { heldBits, lookAtPanel, PANEL_LOOK, panelLookU, startPanelLook, stepPanelLook, type PanelLook } from './pieces/lookDownPiece.ts';
 import { drawFootBehind } from './spire/spireFoot.ts';
 import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, warmSpireArt } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
@@ -1452,6 +1453,7 @@ export class GameEngine {
     this.landedOn.t = -1;
     this.skyWoke.clear();
     this.skyZ = 1;
+    this.panelLook = null;
     this.frameWide = 1;
     this.camFrame = null;
     this.lookFrame = null;
@@ -2182,6 +2184,13 @@ export class GameEngine {
     // (a story panel: the world holds while its lines show, on the engine's own steps: stagePanel.ts)
     if (this.panelHold) {
       this.stepPanel(dt);
+      this.drumStep();
+      this.humStep();
+      return;
+    }
+    // (and the look down it closes on: held as it was, the view alone moves: pieces/lookDownPiece.ts PANEL_LOOK)
+    if (this.panelLook) {
+      this.stepPanelLook(dt);
       this.drumStep();
       this.humStep();
       return;
@@ -8340,15 +8349,43 @@ export class GameEngine {
   private stepPanel(dt: number) {
     const h = this.panelHold!;
     const was = h.line;
-    if (!stepHold(h, dt)) {
-      this.panelHold = null;
-      this.panelShow(false);
-    } else if (h.line !== was) this.panelShow(false);
+    if (!stepHold(h, dt)) this.panelDone();
+    else if (h.line !== was) this.panelShow(false);
   }
 
-  /** a story panel is holding play (the bots and the app read it) */
+  /** the panel's last line is done: its card goes, and play goes on, or the look down it closes on begins */
+  private panelDone() {
+    const id = this.panelHold!.id;
+    this.panelHold = null;
+    this.panelShow(false);
+    const spot = this.currentStage.panels!.find((s) => s.id === id)!, row = lookAtPanel(this.currentStage.looks, spot);
+    if (!row) return;
+    if (row.say) this.pieceHost.say?.(row.say);
+    // (the view goes down until the row's `down` stands PANEL_LOOK.foot down it, never past the level's foot; and never up)
+    const c = this.camera, vh = c.viewportHeight;
+    const to = Math.max(c.y, Math.min(row.down - vh * PANEL_LOOK.foot, this.currentStage.config.levelHeight - vh));
+    this.panelLook = { ...startPanelLook(stillMarks()), id, from: c.y, to, held: heldBits(this.input.state) };
+  }
+
+  /** the look down a panel closes on, under way (pieces/lookDownPiece.ts): the view's top when it began and at its lowest, and what was held
+   *  down the step before */
+  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number }) | null = null;
+  private stepPanelLook(dt: number) {
+    const l = this.panelLook!;
+    this.input.update(dt);
+    const now = heldBits(this.input.state), press = (now & ~l.held) !== 0;
+    l.held = now;
+    const on = stepPanelLook(l, press, dt);
+    this.camera.y = l.from + (l.to - l.from) * (on ? panelLookU(l) : 0);
+    if (on) return;
+    this.panelLook = null;
+    // (the press that ended it is spent; a direction still held walks him on)
+    this.input.dropPresses();
+  }
+
+  /** a story panel is holding play, its look down with it (the bots and the app read it) */
   public get panelHolding(): string | null {
-    return this.panelHold?.id ?? null;
+    return this.panelHold?.id ?? this.panelLook?.id ?? null;
   }
 
   /** a tap on a story panel: still typing, its line shows whole; shown whole, the next line (the last one done, play goes on) */
@@ -8356,10 +8393,8 @@ export class GameEngine {
     const h = this.panelHold;
     if (!h) return;
     const was = h.line;
-    if (!hurryHold(h)) {
-      this.panelHold = null;
-      this.panelShow(false);
-    } else this.panelShow(h.line === was);
+    if (!hurryHold(h)) this.panelDone();
+    else this.panelShow(h.line === was);
   }
 
   /** look for the first of something new ahead of the hero a few times a second; when one is there, stop and let the app explain it */
@@ -8641,7 +8676,7 @@ export class GameEngine {
       out.wants = keep;
     } else out.wants = wantsOut;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
-    out.storyPanel = !!this.panelHold;
+    out.storyPanel = !!this.panelHolding;
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;
@@ -8651,7 +8686,7 @@ export class GameEngine {
     // (a story panel holding play: the guide's Dot is not drawn while its card is up, so she is never over the card, whatever side it
     //  takes or wherever she was. She is in the card's own picture, as the chapter drew her: ENG-42A P11, 4-84 'fall', where she flew
     //  ahead of him and the card came up over her. Her words come from her place, and she says none in a hold)
-    if (this.panelHold) { out.light.on = true; out.light.held = true; }
+    if (this.panelHolding) { out.light.on = true; out.light.held = true; }
     // (3-5's lanterns: Dot will not come into the dark, she waits at the last lantern behind him, by the hum's own place rule)
     if (!out.light.on && this.lanternLit.length) {
       const at = placeOf(this.lanternLit, this.player.x, this.mode.travel === 'left' ? -1 : 1);
