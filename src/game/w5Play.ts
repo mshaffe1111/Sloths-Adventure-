@@ -88,6 +88,8 @@ export interface W5Host {
    *  nothing more: he is back at the door); false outside one (the contract, ENG-W5H REPORT "What a piece must offer") */
   miss?(why: string): boolean;
   // ── /ENG-W5H ──
+  /** [ENG-W5F] a golden orchid post still a rest for this miss (w5Rooms.ts SharedDoorRow; pieces/darePiece.ts rest) */
+  rest?(x: number, floor: number): boolean;
 }
 
 /** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */
@@ -303,6 +305,7 @@ export class W5Play {
         frame: (b) => h.frame?.(b),
         restart: (b: RoomBox) => { for (const q of this.roomPieces) q.restartRoom(b, h.t); },
         on: (b: RoomBox, secs: number) => { for (const q of this.roomPieces) q.roomOn?.(b, secs); },
+        rest: (x, floor) => h.rest?.(x, floor) ?? true, // [ENG-W5F]
         say: (text) => h.say?.(text),
         sfx: (k) => h.sfx(k),
       });

@@ -82,7 +82,11 @@ export interface RoomRow {
 /** where every try plays at once (lay.ts Beat.crowd): when he first reaches x on its floor; `say` Dot's words as they run (never said
  *  when he cleared every room the first time) */
 export interface CrowdRow { x: number; floor: number; say?: string }
-export interface RoomsRow { rooms: RoomRow[]; crowd?: CrowdRow }
+/** [ENG-W5F] ONE DOOR FOR SEVERAL ROOMS (lay.ts Beat.sharedDoor): the golden orchid post standing before them (w5Dare.ts), and the rooms by
+ *  id, in the order he comes to them. While that post is a rest each keeps its own door; once he has picked its orchid a miss in any of
+ *  them sets him at the first one's door, every one of them started again. (Easy: the picked post's bud keeps his door for one miss more) */
+export interface SharedDoorRow { post: { x: number; floor: number }; rooms: string[] }
+export interface RoomsRow { rooms: RoomRow[]; crowd?: CrowdRow; shared?: SharedDoorRow[] }
 
 export type MissWhy = 'fall' | 'sit' | 'touch' | string;
 /** what he was doing at a place of a try: on his feet, in the air, holding on (a climb, a hang) or sat */
@@ -99,7 +103,7 @@ type Floorish = Pick<Platform, 'x' | 'y' | 'width' | 'type' | 'broken' | 'soft'>
  * stand and run; nothing under its foot costs a life before the miss is seen (water, the world's foot); rooms never overlap, and each
  * door out leads into the next room or onto a floor; no flag and no walking animal inside one; the crowd's spot is after them, on a floor
  */
-export function roomFaults(row: RoomsRow, st: { platforms: readonly Floorish[]; enemies?: ReadonlyArray<{ x: number; y: number }>; flags?: ReadonlyArray<{ x: number; y: number }>; waterY?: number; spawn?: { x: number; y: number } }, world: { width: number; height: number }): string[] {
+export function roomFaults(row: RoomsRow, st: { platforms: readonly Floorish[]; enemies?: ReadonlyArray<{ x: number; y: number }>; flags?: ReadonlyArray<{ x: number; y: number }>; waterY?: number; spawn?: { x: number; y: number }; posts?: ReadonlyArray<{ x: number; y: number; wilted?: true }> }, world: { width: number; height: number }): string[] {
   const out: string[] = [];
   const R = ROOM;
   const hard = (x: number, y: number, run = 0, dir = 1) => {
@@ -129,6 +133,22 @@ export function roomFaults(row: RoomsRow, st: { platforms: readonly Floorish[]; 
     if (foe) out.push(`${at}: a walking animal in it (${Math.round(foe.x)}): it could not start again the same`);
     for (const o of row.rooms.slice(i + 1)) if (o.x0 < r.x1 - 1 && o.x1 > r.x0 + 1 && o.top < r.bottom - 1 && o.bottom > r.top + 1) out.push(`${at}: it overlaps room ${o.id ?? row.rooms.indexOf(o) + 1}`);
   });
+  // [ENG-W5F] (a shared door: its rooms are there, two or more, one after the other, in no other's; its post golden, and before the first)
+  const taken = new Set<string>();
+  for (const g of row.shared ?? []) {
+    const at = `the shared door of ${g.rooms.join(', ') || 'no room'}`;
+    const ks = g.rooms.map((id) => row.rooms.findIndex((r) => r.id === id));
+    ks.forEach((k, n) => { if (k < 0) out.push(`${at}: no room '${g.rooms[n]}'`); });
+    if (g.rooms.length < 2) out.push(`${at}: it takes two rooms or more to share one`);
+    if (ks.every((k) => k >= 0) && ks.some((k, n) => n > 0 && k !== ks[n - 1] + 1)) out.push(`${at}: its rooms do not follow each other in the level's order`);
+    for (const id of g.rooms) { if (taken.has(id)) out.push(`${at}: room ${id} shares a door already`); taken.add(id); }
+    const post = st.posts?.find((q) => q.x === g.post.x && Math.abs(q.y - g.post.floor) < 1);
+    if (!post) out.push(`${at}: no orchid post at (${g.post.x}, ${g.post.floor})`);
+    else if (post.wilted) out.push(`${at}: its post is a wilted one: he could not pick it`);
+    const first = row.rooms[ks[0]];
+    const from = (d: { x: number; floor: number }) => Math.hypot(d.x - g.post.x, d.floor - g.post.floor);
+    if (first && from(first.door) >= from(first.out)) out.push(`${at}: its post stands past room ${first.id}'s door, not before it`);
+  }
   if (row.crowd) {
     if (!row.rooms.length) out.push('the crowd: no rooms to remember');
     if (!hard(row.crowd.x, row.crowd.floor)) out.push(`the crowd: its spot (${row.crowd.x}) is on no hard floor`);
@@ -157,6 +177,8 @@ export interface RoomsHost {
   restart(box: RoomBox): void;
   /** the pieces of a room `secs` on from their first moment (those that can) */
   on?(box: RoomBox, secs: number): void;
+  /** [ENG-W5F] is the golden orchid post at (x, floor) still a rest for this miss (asked once a miss: an Easy bud is spent by it) */
+  rest?(x: number, floor: number): boolean;
   say(text: string): void;
   sfx(kind: 'pop' | 'ring' | 'free'): void;
 }
@@ -325,21 +347,30 @@ export class W5Rooms {
     if (why) this.sendBack(why, h);
   }
 
+  /** [ENG-W5F] the rooms a miss in room i starts again, the one whose door he comes back to first: its own, or all that share its door */
+  private sentTo(i: number, h: RoomsHost): number[] {
+    const g = this.row.shared?.find((q) => q.rooms.includes(this.row.rooms[i].id ?? ''));
+    const ks = g ? g.rooms.map((id) => this.row.rooms.findIndex((r) => r.id === id)) : [];
+    return !g || ks[0] === i || (h.rest?.(g.post.x, g.post.floor) ?? true) ? [i] : ks;
+  }
+
   private sendBack(why: MissWhy, h: RoomsHost): void {
-    const i = this.at, r = this.row.rooms[i], p = h.player;
+    const i = this.at, p = h.player, back = this.sentTo(i, h), to = back[0], r = this.row.rooms[to]; // [ENG-W5F: r is the door's room]
     this.pendingMiss = null;
     this.wasHeld = false;
     this.misses++;
-    this.missed = { x: p.x, y: Math.min(p.y, r.bottom + 10), why, t: h.t, door: { x: r.door.x, y: r.door.floor } };
+    this.missed = { x: p.x, y: Math.min(p.y, this.row.rooms[i].bottom + 10), why, t: h.t, door: { x: r.door.x, y: r.door.floor } };
     if (this.rec && this.rec.doing.length > TRY.secs * TRY.rate) {
       this.rec.doing.length = TRY.secs * TRY.rate;
       this.rec.xy.length = 2 * TRY.secs * TRY.rate;
     }
     this.end(i, why);
-    this.restart(i, h);
-    h.place(r.door.x, r.door.floor, { facing: r.out.x >= r.door.x ? 1 : -1 });
+    for (const k of back) this.restart(k, h);
+    // [ENG-W5F] (rooms back: the view goes there with him at once, as the crowd's does, never a slide past two rooms while his thumb is live)
+    h.place(r.door.x, r.door.floor, { ...(to !== i ? { cut: true } : {}), facing: r.out.x >= r.door.x ? 1 : -1 });
+    if (to !== i) { this.at = to; this.left = { room: -1, t: 0 }; }
     h.sfx('pop');
-    this.begin(i);
+    this.begin(to);
   }
 
   // ───────────────────────────── every try at once ─────────────────────────────
