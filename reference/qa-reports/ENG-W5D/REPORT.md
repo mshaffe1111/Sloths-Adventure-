@@ -63,7 +63,7 @@ first); the gold sparks of bounce after bounce held four gradients a frame (draw
 ## Pictures (68, 390x844 and 844x390 at 2x, `no page errors` on all ten runs), looked at one by one
 pics-jelly, pics-hill, pics-cookies, pics-sniff, pics-feast. To play: `npx vite`, then `?fixture=jelly`, `hill`, `cookies`, `sniff`, `feast`.
 **What looks rough:** every look but the beetle and the sniff cakes is a stand-in. Sugar is little cakes, the cookie a lace plate, jelly the glow mushroom's cap, the ribbon a strip of
-cloth. The far things are see-through ghosts. Dot is dark while she tugs (the night tints her there; the guide's own Dot glows). The dark squares at a pit's
+cloth. The far things are see-through: the trees show through a huge teapot. Painted solid and misty, with `FAR.dim` (w5Feast.ts:110) set from 0.5 to 1 as the atlas is wired, that goes. Dot is dark while she tugs (the night tints her there; the guide's own Dot glows). The dark squares at a pit's
 corners are ENG-STEPFOOT's.
 
 ## OWED
