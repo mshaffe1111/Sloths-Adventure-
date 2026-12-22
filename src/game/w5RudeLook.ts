@@ -26,7 +26,7 @@ export type RudeFrame =
 export const RUDE_FRAMES: Partial<Record<RudeFrame, { x: number; y: number; w: number; h: number; drawW: number; drawH: number }>> = {};
 export const RUDE_URL: string | null = null;
 
-export interface RudeDraw { flip?: boolean; rot?: number; alpha?: number; t?: number; h?: number; scale?: number }
+export interface RudeDraw { hot?: boolean; flip?: boolean; rot?: number; alpha?: number; t?: number; h?: number; scale?: number }
 
 /** one sheet loaded on its first ask */
 function sheet(url: string) {
@@ -123,7 +123,7 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
   // (World 4's painted narrow fall in tea's amber, running: out of the spout in a curve (from TEA.bend toward the butler, on the right unless flipped), thinner
   //  as it falls, a wisp of steam off it. In short slices, only while he pours)
   teaStream: (c, o) => {
-    const pic = teaPic('fall'), h = o.h ?? 64;
+    const pic = teaPic('fall', o.hot), h = o.h ?? 64;
     if (!pic) return false;
     const tile = 116, run = ((o.t ?? 0) * 420) % tile, step = 9;
     const at = (d: number) => { const b = Math.max(0, 1 - d / TEA.over); return TEA.bend * b * b; };
@@ -140,7 +140,7 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
     return true;
   },
   teaSplash: (c, o) => {
-    const pic = teaPic('splash');
+    const pic = teaPic('splash', o.hot);
     if (pic) c.drawImage(pic, 0, 0, pic.width, pic.height * 0.8, -19, -16 - 2 * Math.abs(Math.sin((o.t ?? 0) * 16)), 38, 17);
     steamPuff(c, 0, -10, 0.45, o.t ?? 0, 0.5, 0);
     return !!pic;
@@ -204,8 +204,9 @@ const SLEEP_FRAME = 'turn_a_06', SLEEP_K = 0.62;
 
 /** the tea: World 4's painted narrow fall and its splash, tinted amber, each made once (never a silk thread: it read as a rope to climb) */
 const teaPics = new Map<string, HTMLCanvasElement>();
-function teaPic(n: 'fall' | 'splash'): HTMLCanvasElement | null {
-  const had = teaPics.get(n);
+/** (`hot`: hotter tea, near red: it bites) */
+function teaPic(n: 'fall' | 'splash', hot = false): HTMLCanvasElement | null {
+  const key = hot ? `${n}!` : n, had = teaPics.get(key);
   if (had) return had;
   const im = falls();
   if (!im || typeof document === 'undefined') return null;
@@ -217,11 +218,11 @@ function teaPic(n: 'fall' | 'splash'): HTMLCanvasElement | null {
   if (!c) return null;
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'multiply';
-  c.fillStyle = '#ffb648';
+  c.fillStyle = hot ? '#ff5a24' : '#ffb648';
   c.fillRect(0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'destination-in';
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
-  teaPics.set(n, cv);
+  teaPics.set(key, cv);
   return cv;
 }
 
@@ -341,9 +342,42 @@ export function drawRail(ctx: CanvasRenderingContext2D, tr: Trolley, st: Trolley
     }
   }
 }
-/** the bump's half width (px), how far the top swells over him and the hem lifts (px), and how high the cups on it hop (px): big enough to laugh at on an
+/** hot tea swelling at the spout's lip as he tips (`k` 0..1), glowing: a drop about to fall (a small code-drawn touch) */
+export function drawHotDrop(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, t: number): void {
+  const r = 6.5 * k * (1 + 0.08 * Math.sin(t * 14));
+  if (r < 0.5) return;
+  const g = ctx.createRadialGradient(x, y + r, 1, x, y + r, r * 3.4);
+  g.addColorStop(0, 'rgba(255, 120, 40, 0.55)');
+  g.addColorStop(1, 'rgba(255, 90, 30, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(x - r * 3.4, y - r * 2.4, r * 6.8, r * 6.8);
+  ctx.beginPath();
+  ctx.moveTo(x, y - r * 0.9);
+  ctx.bezierCurveTo(x + r * 0.5, y, x + r, y + r * 0.6, x + r, y + r * 1.3);
+  ctx.arc(x, y + r * 1.3, r, 0, Math.PI);
+  ctx.bezierCurveTo(x - r, y + r * 0.6, x - r * 0.5, y, x, y - r * 0.9);
+  ctx.fillStyle = '#e2521e';
+  ctx.strokeStyle = '#7a2408';
+  ctx.lineWidth = 1.4;
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255, 226, 170, 0.85)';
+  ctx.beginPath();
+  ctx.arc(x - r * 0.35, y + r * 1.1, r * 0.26, 0, Math.PI * 2);
+  ctx.fill();
+}
+/** a silk thread hung straight up from (x, y), `h` long */
+export function drawHang(ctx: CanvasRenderingContext2D, x: number, y: number, h: number): void {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(-Math.PI / 2);
+  drawW5Box(ctx, 'silkThread', 0, -4, h, 9);
+  ctx.restore();
+}
+/** the bump's half width (px), how far the top swells over him and the hem lifts (px; under 0 it hangs lower, so only his paws and
+ *  his tail peep out: the lead's note, 12-22), and how high the cups on it hop (px): big enough to laugh at on an
  *  upright phone (the lead's note, 12-22) */
-export const BUMP = { half: 64, lift: 15, up: 24, strip: 5, hop: 13 } as const;
+export const BUMP = { half: 64, lift: -5, up: 24, strip: 2.5, hop: 13 } as const;
 /** how much it swells at x with him at `bump` (0..1), rolling a little as he goes */
 const swell = (x: number, bump: number, t: number): number => {
   // (a round back, not a tent: level over his middle, then down to the flat cloth)
@@ -366,7 +400,7 @@ export function drawCloth(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement,
     if (q - p < 0.5) return;
     const sx = (p - x0) * RES, sw = Math.min(pic.width - sx, (q - p) * RES);
     // (swollen: its top up, its hem lifted)
-    const k = (k0 + k1) / 2, lean = ((BUMP.up + BUMP.lift) / 2) * (k0 - k1) / (q - p);
+    const k = (k0 + k1) / 2, lean = (BUMP.up * 0.7 + BUMP.lift * 0.3) * (k0 - k1) / (q - p); // (nearer the top's slope than the lace's)
     if (lean) { ctx.save(); ctx.transform(1, lean, 0, 1, 0, -lean * ((p + q) / 2)); }
     ctx.drawImage(pic, sx, 0, sw, pic.height, p, top - BUMP.up * k, q - p + 0.4, h + (BUMP.up - BUMP.lift) * k);
     if (lean) ctx.restore();
@@ -383,7 +417,7 @@ export function drawCloth(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement,
   g.addColorStop(0.6, 'rgba(120, 92, 130, 0.16)');
   g.addColorStop(1, 'rgba(120, 92, 130, 0)');
   ctx.fillStyle = g;
-  ctx.fillRect(a, y - CLOTH.up, b - a, CLOTH.up - CLOTH.hem - BUMP.lift);
+  ctx.fillRect(a, y - CLOTH.up, b - a, CLOTH.up - CLOTH.hem - Math.max(0, BUMP.lift));
 }
 /** the tip of his tail behind the hem, wagging a little as he creeps: always out, so where he is and which way he goes is never lost (a small code-drawn touch,
  *  in his own browns) */

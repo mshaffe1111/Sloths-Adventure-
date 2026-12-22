@@ -20,8 +20,9 @@ const DT = 1 / 30;
 test("the lead's words, verbatim, each held once and known to Dot's lines", () => {
   assert.deepEqual({ ...RUDE_LINES }, {
     cloth: 'Slide down and creep under the cloth.', tug: "Stand by the ribbon. I'll do it.", pour: 'He pours, then he rests. Go then.', cup: "Stand still. He'll take the hint.", refuse: "Not here. They'd wake.",
+    duck: 'Duck low on the tray when he pours.', // (a STAND-IN till the lead's words)
   });
-  for (const [id, text] of [['w5.cloth', RUDE_LINES.cloth], ['w5.tug', RUDE_LINES.tug], ['w5.pour', RUDE_LINES.pour], ['w5.cup', RUDE_LINES.cup]]) {
+  for (const [id, text] of [['w5.cloth', RUDE_LINES.cloth], ['w5.tug', RUDE_LINES.tug], ['w5.pour', RUDE_LINES.pour], ['w5.cup', RUDE_LINES.cup], ['w5.duck', RUDE_LINES.duck]]) {
     assert.equal(W5_DOT_LINES.find((r) => r[0] === id)?.[5], text, id);
   }
 });

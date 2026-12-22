@@ -48,8 +48,8 @@ export const Y56 = { low: 1150, water: 1200, height: 1330, bough: 175, bank: 111
 export const NEED = { tug: 217, table: 172, flower: 220, ride: 720 } as const;
 /** a table's road: before its cloth, and past it to the ledge (px) */
 const TABLE = { in: 380, out: 132 } as const;
-/** HOT TEA, from the second third on: a pour that catches him costs a heart on Normal. ENG-W5G's row field, laid as it lands: {} until then */
-const HOT = {} as const;
+/** HOT TEA, from the second third on: a pour that catches him in the open costs a heart on Normal (on Easy he only sits); under a cloth never */
+const HOT = { hot: true } as const;
 /** the crux's second butler starts this far into his count (s), so the two pour out of step: measured (reference/qa-reports/DIRECT-56/tools/window56.ts) */
 const CRUX_START = 1.5;
 const PETAL = 34;
@@ -103,7 +103,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     beats.push({
       name, x0, x1, ...b, floors: [ground(x0, g0, y), ground(g1, x1, y)], trolleys: [{ x0: g0 - 92, x1: g1 + 92, floor: y, rail: 'only', id }],
       ...(easy ? { softWater: [{ x0: g0, x1: g1, back: f(g0 - 240, y) }] } : {}), hearts: easy ? heartsBy(b.flags ?? [], b.petals ?? [], x1) : [],
-      petals: [...(b.petals ?? []), petal(g0 + NEED.ride * 0.3, y, 140), petal(g0 + NEED.ride * 0.5, y, 175), petal(g0 + NEED.ride * 0.7, y, 140)],
+      petals: [...(b.petals ?? []), petal(g0 + NEED.ride * 0.25, y, 140), ...(b.butlers2 ? [] : [petal(g0 + NEED.ride * 0.5, y, 175)]), petal(g0 + NEED.ride * 0.75, y, 140)],
     });
     m.at.push({ name, x: x0, y });
     c = { x: x1, y };
@@ -201,9 +201,11 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     };
   });
   flower('7 tea for the flower', 660, [260, 660], 'flower', [{ x: c.x + 200, text: LINES_56.flower, story: 'Pokey' }, { x: c.x + 820, text: LINES_56.flowerDot, story: 'Dot' }]);
-  // 7b THE SECOND RIDE, open water (a pour halfway joins it: ENG-W5G)
+  // 7b THE SECOND RIDE, open water, and a butler halfway over it who pours on his own beat: duck low on the tray
   toWater('7b down to the second water', Y56.low - NEED.flower);
-  ride('7b driven again', 275, 275, 'ride2', (at, y) => ({ flags: [f(at(60), y), f(at(275 + NEED.ride + 215), y)] }));
+  ride('7b driven under the pour', 275, 275, 'ride2', (at, y) => ({
+    flags: [f(at(60), y), f(at(275 + NEED.ride + 215), y)], butlers2: [{ kind: 'railpour', x: at(275 + NEED.ride / 2), floor: y, perch: y - Y56.bough, hot: true }],
+  }));
   flower('7c a flower in the open', 400, null, 'flower2');
   // 8 THE CRUX: its flag at the door; two tables, two butlers out of step, and the drawer to pull between their pours
   road('8 the door of the long room', 230, Y56.low - NEED.flower, (at, y) => ({ flags: [f(at(110), y)] }));

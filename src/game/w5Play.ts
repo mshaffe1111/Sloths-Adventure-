@@ -93,6 +93,8 @@ export interface W5Host {
   /** (ENG-W5E) the web's notes for the hum's voices, and a moment of play a story line can wait on (w5Pads.ts PadsHost; ENG-LIGHT's and ENG-W5G's too) */
   notes?: PadsHost['notes'];
   moment?: PadsHost['moment'];
+  /** hot tea has caught him: one heart, and the usual safe moment (ENG-W5G) */
+  hurt?(): void;
 }
 
 /** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */

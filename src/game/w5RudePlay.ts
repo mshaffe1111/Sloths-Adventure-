@@ -11,13 +11,14 @@ import { isStill } from './patience.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
 import { drawDotFrame, flyFrame, poseFrame } from './dotSprite.ts';
 import { drawSteam } from './w5Look.ts';
+import { steamPuff } from './w5Art.ts';
 import { warmW5Butler } from './w5Creatures.ts';
 import {
   atMouth, bellSeen, boughSpan, bloomUp, CAMP, CLOTH, creepShare, CUP, HALF, inSpan, newCamp, newCloth, newCupper, newPourer, newThirsty, newTug, politeNow, POUR, respawnedBefore, RUDE_LINES,
   rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
-  type CampState, type ClothState, type CupperState, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
+  type CampState, type ClothState, type CupperState, type Pourer, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
 } from './w5Rude.ts';
-import { BOUGH, boughPic, drawChina, drawCloth, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
+import { BOUGH, boughPic, drawChina, drawCloth, drawHang, drawHotDrop, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
 
 /** what W5Play hands on each frame; `miss`: a room (5-9) takes a set-back itself (ROOM-RESTART rule 5) */
 export type RudeHost = W5Host & { miss?: (why: string) => boolean };
@@ -182,8 +183,8 @@ export class RudePlay {
     // the pouring butlers, and where each pour that began this frame falls
     const pours: Array<{ x: number; y: number }> = [];
     (w.pourers ?? []).forEach((b, i) => {
-      if (ahead(b.x0, b.y, 700)) say(RUDE_LINES.pour);
-      const r = stepPourer(b, this.pourers[i], { x, feet, grounded: free, easy }, dt);
+      if (ahead(b.x0, b.y, 700)) say(b.rail ? RUDE_LINES.duck : RUDE_LINES.pour);
+      const r = stepPourer(b, this.pourers[i], { x, feet, grounded: free, easy, low: free && p.ducking }, dt);
       this.pourers[i] = r.s;
       const near = Math.abs(r.s.x - x) < 700;
       if (r.tipped && near) h.sfx('ring');
@@ -191,7 +192,8 @@ export class RudePlay {
         pours.push({ x: r.s.x, y: b.y });
         if (near) h.sfx('puff');
       }
-      if (r.hit) sit('pour');
+      // (hot: a heart on Normal and he goes on; under a table the cloth takes the heat, and on Easy he only sits)
+      if (r.hit && b.hot && !easy && this.under < 0) { if (!h.miss?.('hot')) { h.hurt?.(); h.sfx('puff'); } } else if (r.hit) sit('pour');
     });
 
     // the thirsty flowers: the same pour waters them; one he has been by a good while the butler sees to himself
@@ -319,6 +321,22 @@ export class RudePlay {
     this.place();
   }
 
+  /** how high the view must reach (y) for a pouring butler on Pokey's road, whose bough is between these x: the top of his head. Null: none is */
+  camTop(view: { x0: number; x1: number }): number | null {
+    const p = this.player;
+    let top: number | null = null;
+    if (p) for (const b of this.w.pourers ?? []) {
+      const q = boughSpan(b);
+      if (q.x1 > view.x0 && q.x0 < view.x1 && p.y > b.perch && p.y < b.y + 140) top = Math.min(top ?? Infinity, b.perch - POUR.tall);
+    }
+    return top;
+  }
+  /** what a pour over a rail falls on: his back or his head when he is under it, the tray, or the water far down */
+  private underPour(b: Pourer, x: number, p: Player | null): number {
+    if (p && Math.abs(p.x - x) < 22 && p.y > b.perch && p.y < b.y) return p.y - (p.ducking ? 44 : 70);
+    for (const q of this.plats.values()) if (!q.broken && x > q.x && x < q.x + q.width && q.y > b.perch && q.y < b.y - 20) return q.y;
+    return b.rail!.fall;
+  }
   /** what Dot's bubble leaves clear: a pouring butler's whole beat, his bough down to the road (he and his spout are the count to be read; the lead, 12-22) */
   keepOuts(view: { x0: number; x1: number }, out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
     for (const b of this.w.pourers ?? []) {
@@ -463,6 +481,8 @@ export class RudePlay {
         const q = this.pics.get(`p${i}`) ?? boughPic(bw);
         if (q) {
           this.pics.set(`p${i}`, q);
+          // (over a gap nothing holds his bough but silk: two threads up out of sight)
+          if (b.rail) for (const at of [0.16, 0.84]) drawHang(ctx, bx + bw * at, b.perch - 2, Math.max(460, b.perch - (view.y0 ?? 0) + 60));
           ctx.drawImage(q, bx, b.perch - BOUGH.top, bw, BOUGH.h);
         }
       }
@@ -495,12 +515,22 @@ export class RudePlay {
     });
     (w.pourers ?? []).forEach((b, i) => {
       const s = this.pourers[i];
-      if (s.phase !== 'pour' || !vis(s.x)) return;
+      const top = b.perch - POUR.spoutUp;
+      if (!vis(s.x)) return;
+      // (hot: from the moment he tips, a lip of the hotter tea at the spout, and steam off it)
+      if (b.hot && (s.phase === 'tip' || s.phase === 'pour')) {
+        const k = s.phase === 'tip' ? Math.min(1, s.t / 0.25) : 1, sx = s.x + b.side * TEA.bend;
+        if (s.phase === 'tip') drawHotDrop(ctx, sx, top + 3, k, t);
+        // (rising off the spout on the side away from him: the pot and his face stay clear)
+        for (const z of [0, 0.41]) steamPuff(ctx, sx - b.side * (14 + 10 * z), top - 14, 0.8 * k, t + z, 0.8, 0.4);
+      }
+      if (s.phase !== 'pour') return;
       const c = this.w.cloths?.find((q, k) => Math.abs(q.y - b.y) < 1 && s.x > q.x0 && s.x < q.x1 && !(this.under === k && p && Math.abs(p.x - s.x) < 40));
-      const foot = c ? c.y - CLOTH.up : b.y, top = b.perch - POUR.spoutUp;
-      const u = Math.min(1, s.t / 0.16);
-      drawRude(ctx, 'teaStream', s.x, top + (foot - top) * u, { h: (foot - top) * u, t, flip: b.side < 0 });
-      if (u >= 1) drawRude(ctx, 'teaSplash', s.x, foot, { t });
+      // (over a rail: down to the tray going by under it, or his back, low on it; else to the water)
+      const foot = b.rail ? this.underPour(b, s.x, p) : c ? c.y - CLOTH.up : b.y;
+      const u = Math.min(1, s.t / (b.rail ? 0.3 : 0.16)), hot = b.hot;
+      drawRude(ctx, 'teaStream', s.x, top + (foot - top) * u, { h: (foot - top) * u, t, flip: b.side < 0, hot });
+      if (u >= 1) drawRude(ctx, 'teaSplash', s.x, foot, { t, hot });
     });
     const d = this.dotAt(t);
     if (d) {

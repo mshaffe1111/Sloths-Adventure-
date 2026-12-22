@@ -8,14 +8,14 @@ const A = MARKS_56[set].at, name = (x: number) => (A.filter((q) => q.x <= x).pop
 for (const bot of bots) {
   const lost: number[] = [], where: Record<string, number> = {}, secs: number[] = [], bad: string[] = [], sits: number[] = [];
   for (let seed = a; seed <= b; seed++) {
-    let n = 0, fellAt = -9, hp = -1, lives = -1, px = 0, sit = 0, dozing = false, max = 0;
+    let n = 0, fellAt = -9, hp = -1, lives = -1, px = 0, py = 0, sit = 0, dozing = false, max = 0;
     const o: any = firstTimer('5-6', seed, (CAST_BOTS as any)[bot][set], { cap: 700, dotSetting: true, onFrame: (sim: any) => {
       const p = sim.p, l = sim.e.lives, d = !!sim.e.w5?.rude?.dozing;
       const at = (why: string) => { n++; const k = `${name(px)}: ${why}`; where[k] = (where[k] ?? 0) + 1; };
-      if (lives >= 0 && l < lives) { at(`fell ${px.toFixed(0)}`); fellAt = sim.t; } else if (hp >= 0 && p.hp < hp) at('heart');
-      else if (sim.t > 1 && px - p.x > 60 && sim.t - fellAt > 3) at('put back');
+      if (lives >= 0 && l < lives) { at(`fell ${px.toFixed(0)}`); fellAt = sim.t; } else if (hp >= 0 && p.hp < hp) { at(py > 1195 ? 'fell' : 'tea'); if (py > 1195) fellAt = sim.t; }
+      else if (sim.t > 1 && px - p.x > 60 && sim.t - fellAt > 3) { at('put back'); fellAt = sim.t; }
       if (d && !dozing) { sit++; const v = sim.e.w5.rude.view, k = `${name(p.x)}: sat +${Math.round((p.x - (A.filter((q) => q.x <= p.x).pop() ?? A[0]).x) / 20) * 20}${v.under >= 0 ? ' under' : ''}`; where[k] = (where[k] ?? 0) + 1; }
-      dozing = d; hp = p.hp; lives = l; px = p.x; max = Math.max(max, p.x);
+      dozing = d; hp = p.hp; lives = l; px = p.x; py = p.y; max = Math.max(max, p.x);
     } });
     lost.push(n); secs.push(o.time ?? o.seconds ?? 0); sits.push(sit);
     if (o.end !== 'shrine' || o.rescues) bad.push(`${seed}:${o.end}:${o.rescues}${JSON.stringify(o.rescueAt ?? o.rescuedAt ?? o.stuck ?? Object.keys(o)).slice(0, 200)}@${max.toFixed(0)}`);
