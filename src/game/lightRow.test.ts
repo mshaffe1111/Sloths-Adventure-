@@ -278,10 +278,11 @@ test('by height, one light is held away from a passage and two around it, asked 
   assert.ok(Math.abs(two.length * 4 - ((1560 + 200 + 360 - 60) + (5290 - 3500))) <= 12, `two held over ${two.length * 4} px of 5290`);
   assert.ok(two.every((x) => x < 1560 + 200 + 400 || x >= 5000 - 1200 - 300 - 4), 'none between storey 5 and the last stretch');
   assert.equal(two.find((x) => x > 2500), 3500, 'the moon is asked for 300 px before it begins to show');
-  assert.equal(changes, 4, 'each set in once and out once, up');
+  assert.equal(changes, 3, 'up: the night in, the twilight out, the moon in, and it is held at the door');
   changes = 0;
   climb(5290, 0);
-  assert.equal(changes, 4, 'and down');
+  assert.equal(changes, 2, 'down: the moon out, the twilight in (the night is still inside its 3 s at the foot, at this pace)');
+  assert.deepEqual([st.pair, st.two], [0, true]);
 });
 
 test('by height, what may not be laid: a mood with other trees, one mood twice, a passage too short, a stop over the top, lightBy with no row', () => {
