@@ -1167,6 +1167,18 @@ const underRoom = (p: Platform) => Math.max(4, Math.min(UNDER_CORNER, (p.height 
 const underY = (x: number, foot: number) => foot - UNDER_WOB * (0.5 + 0.28 * Math.sin(x / 47 + 1.3) + 0.14 * Math.sin(x / 19 + 4.1) + 0.08 * Math.sin(x / 7.3 + 2.2));
 
 /**
+ * How far back the rock faces of a narrow bank open on both sides may stand from its ends (undefined: as far as painted). A painted face curves
+ * back in by 53 on its way down and the soil under it carries on from there, so on a bank 124 wide the two came within 18 of each other: a
+ * thin twisted ribbon under a block of rock (5-4 x 6840, 5-9's two). Held, the bank is one pillar, some two thirds of its own width or more
+ * all the way down; from 130 wide the hold is let go, and it is gone at PILLAR_WIDE. GAPS_MENDED's worlds only.
+ */
+const PILLAR_WIDE = 240;
+export function pillarHold(w: number, p: Platform, open: { left: boolean; right: boolean; bare?: boolean }): number | undefined {
+  if (!GAPS_MENDED.has(w) || !open.left || !open.right || open.bare || p.width >= PILLAR_WIDE) return undefined;
+  return Math.max(4, Math.round((0.12 * p.width) / Math.min(1, (PILLAR_WIDE - p.width) / (PILLAR_WIDE - 130))));
+}
+
+/**
  * The outline drawBankArt cuts a bank's soil to, as one closed path (its top under the lip, each side, its bottom), and the soil's x range.
  * The soil runs down to `viewBottom` (out of sight), or, with `open.underside`, stops at the bank's own bottom: there the sides stop where
  * the underside meets them (an open end's face rounding into it) and the underside runs between them with a soft wobble (R-165.441).
@@ -1196,7 +1208,7 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
       return [[x + d * run, soilTop], [x + d * run, to], [x + d, to], [x + d, bottom]];
     }
     const step = right ? open.rightStep : open.leftStep;
-    const face = endFace(w, x, p.y, bottom, right, right ? p.x : p.x + p.width);
+    const face = endFace(w, x, p.y, bottom, right, right ? p.x : p.x + p.width, pillarHold(w, p, open));
     if (step === undefined) return face;
     // (a short step, a plinth: the face stops at the lower bank's top; the full end's fade into the air left a see-through box)
     const cut = faceCut(p.y, step, lipGone(w));
@@ -1390,18 +1402,29 @@ export function drawBankArt(
     // (GAPS_MENDED: on a bank shorter than the piece, each end's turf keeps to its own half; the rock under it, close along its face, is
     //  whole: cut too, it left a straight edge down the bank's middle; and under a low step on its other side, whose piece stops there,
     //  it takes the bank's whole width, or the soil showed between them as a thin line)
-    const own = GAPS_MENDED.has(w) && open.left && open.right && p.width < endPieceIn(w, x);
+    const own = GAPS_MENDED.has(w) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
     if (own) {
       ctx.save();
       ctx.beginPath();
-      const past = right ? open.leftStep : open.rightStep, m = Math.min(p.y + END_TURF, past ?? Infinity);
-      ctx.rect(right ? p.x + p.width / 2 : p.x - 300, p.y - 200, p.width / 2 + 300, m - p.y + 200);
-      ctx.rect(right ? p.x : p.x - 300, m, p.width + 300, p.y + END_TURF - m);
-      ctx.rect(p.x - 300, p.y + END_TURF, p.width + 600, 700);
+      // (each its own half, as far down as the other's rock goes; under a step on the other side, the bank's whole width, and once that
+      //  step's soil is beside it, all of it)
+      const past = right ? open.leftStep : open.rightStep, full = past === undefined ? Infinity : past + 26;
+      const m = past === undefined ? p.y + 400 : past - p.y < SHORT_STEP ? past : past - 20;
+      // (outward only as far as the turf and its jelly go, 56 at the most; the roots under it go further)
+      const turf = Math.min(m, p.y + END_TURF);
+      ctx.rect(right ? p.x + p.width / 2 : p.x - 56, p.y - 200, p.width / 2 + 56, turf - p.y + 200);
+      ctx.rect(right ? p.x + p.width / 2 : p.x - 300, turf, p.width / 2 + 300, m - turf);
+      if (past !== undefined) {
+        const low = Math.max(m, p.y + END_TURF);
+        ctx.rect(right ? p.x : p.x - 56, m, p.width + 56, low - m);
+        ctx.rect(right ? p.x : p.x - 300, low, p.width + 300, Math.max(0, full - low));
+        ctx.rect(p.x - 300, full, p.width + 600, 700);
+      }
       ctx.clip();
     }
-    if (lift !== undefined && (cut === undefined || cut > lift)) drawEnd(ctx, w, x, p.y, right, lift, Math.min(46, (lift - p.y) / 2), depth);
-    else drawEnd(ctx, w, x, p.y, right, cut, short ? 0 : undefined, depth);
+    if (lift !== undefined && (cut === undefined || cut > lift)) drawEnd(ctx, w, x, p.y, right, lift, Math.min(46, (lift - p.y) / 2), depth, hold);
+    // (a pillar's rock goes out into its soil slowly: it stopped as a block)
+    else drawEnd(ctx, w, x, p.y, right, cut ?? (hold === undefined ? undefined : p.y + 246), short ? 0 : cut === undefined && hold !== undefined ? 95 : undefined, depth, hold);
     if (own) ctx.restore();
   };
   if (open.bare) return true;
@@ -2331,8 +2354,8 @@ function bankOver(p: Platform, banks: readonly Platform[], right: boolean): Plat
   return q;
 }
 /** the furthest in from its end that bank q's painted face stands between two heights (endFace, as soilOutline cuts the soil to it) */
-function faceBack(q: Platform, right: boolean, y0: number, y1: number): number {
-  const x = right ? q.x + q.width : q.x, pts = endFace(kitWorld, x, q.y, y1 + 40, right, right ? q.x : q.x + q.width);
+function faceBack(q: Platform, right: boolean, y0: number, y1: number, hold?: number): number {
+  const x = right ? q.x + q.width : q.x, pts = endFace(kitWorld, x, q.y, y1 + 40, right, right ? q.x : q.x + q.width, hold);
   let back = 0;
   for (let i = 0; i < pts.length; i++) {
     // (a point between the two, or the one next past either: the face's lines run on to it)
@@ -2361,10 +2384,13 @@ export function lipUnder(p: Platform, banks: readonly Platform[], right: boolean
   const q = bankOver(p, banks, right);
   if (!q) return 0;
   // (its face stops at a step standing on p, never down at p itself: stepDownTo)
-  if (stepDownTo(q, banks, right ? 'l' : 'r') !== p.y) return Math.min(LIP_UNDER, q.width);
+  // (under a pillar it stops short of the other side's face: run on as far as elsewhere it came out there, a loose square of earth, 5-8 x 1690)
+  const o = GAPS_MENDED.has(kitWorld) && q.width < PILLAR_WIDE ? bankOpen(q, banks)?.open : undefined, hold = o && pillarHold(kitWorld, q, o);
+  const most = hold === undefined ? q.width : q.width * 0.6;
+  if (stepDownTo(q, banks, right ? 'l' : 'r') !== p.y) return Math.min(LIP_UNDER, most);
   // (as far as its face stands back from its end, and 4 past it: World 1's by 94 at the foot of a 400 step)
-  const cut = faceCut(q.y, p.y, lipGone(kitWorld)), run = Math.max(LIP_UNDER, Math.ceil(faceBack(q, !right, q.y, cut)) + 4);
-  return Math.min(run, q.width);
+  const cut = faceCut(q.y, p.y, lipGone(kitWorld)), run = Math.max(LIP_UNDER, Math.ceil(faceBack(q, !right, q.y, cut, hold)) + 4);
+  return Math.min(run, most);
 }
 
 /**

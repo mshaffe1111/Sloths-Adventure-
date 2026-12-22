@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
   set src(_u: string) { this.onload?.(); }
   decode() { return { then: (ok: () => void) => ok() }; }
 };
-const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED } = await import('./protoArt.ts');
+const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, soilOutline } = await import('./protoArt.ts');
 const { END_H, END_TURF, endPieceIn, warmGround } = await import('./groundPaint.ts');
 type Platform = import('./types.ts').Platform;
 type Box = [number, number, number, number];
@@ -132,4 +132,30 @@ test("World 5: a step set into a floor laid right through under it ends at that 
   assert.deepEqual([bankOpen(pot[1], pot)!.open.leftStep, bankOpen(pot[1], pot)!.open.rightStep], [1315, 1315]);
   setKitWorld(1);
   assert.equal(bankOpen(pit[2], pit)!.open.leftStep, undefined, 'World 1 as it was');
+});
+
+/** a bank's soil across at each depth, from its turf's foot down (its outline as drawBankArt cuts it) */
+function across(world: number, width: number, x = 5000): number[] {
+  const p = { ...bank(width), x }, { pts } = soilOutline(world, p, { left: true, right: true } as never, p.y + 900), out: number[] = [];
+  for (let y = p.y + END_TURF + 2; y < p.y + 890; y += 5) {
+    const xs: number[] = [];
+    for (let i = 0; i < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length]; if ((ay > y) !== (by > y)) xs.push(ax + ((bx - ax) * (y - ay)) / (by - ay)); }
+    out.push(Math.max(...xs) - Math.min(...xs));
+    assert.equal(xs.length, 2, `World ${world}, ${width} wide: its two edges cross at ${y - p.y}`);
+  }
+  return out;
+}
+test('World 5: a narrow bank is one solid pillar, never a ribbon under its rock (5-4 x 6777, 124 wide, came to 18)', () => {
+  for (let width = 50; width < 240; width += 6) for (const x of [5000, 6777, 1640, 9013]) {
+    const a = across(5, width, x), least = Math.min(...a);
+    assert.ok(least >= width * 0.55, `${width} wide at ${x}: ${least.toFixed(0)} across at its narrowest`);
+    // (nor does it pinch and swell: nowhere much wider than somewhere over it)
+    let min = Infinity;
+    for (const v of a) { assert.ok(v - min < 4 + width * 0.12, `${width} wide at ${x}: from ${min.toFixed(0)} back out to ${v.toFixed(0)}`); min = Math.min(min, v); }
+  }
+  // (no other world's, no bank with ground on a side, none of 240 or more)
+  assert.equal(pillarHold(1, bank(80), { left: true, right: true }), undefined);
+  assert.equal(pillarHold(5, bank(80), { left: true, right: false }), undefined);
+  assert.equal(pillarHold(5, bank(240), { left: true, right: true }), undefined);
+  assert.ok(Math.min(...across(4, 124)) < 60, 'World 4 as it was (and this test can see a ribbon)');
 });
