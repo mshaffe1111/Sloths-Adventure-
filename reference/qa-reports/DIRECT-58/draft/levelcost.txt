@@ -1,0 +1,8 @@
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 1, 157.1 s): 3, 35 s in all, 22% of the level  <- the rule: none but two named rests
+   x 1855 -> 4006: 2142 px, 9 s; from jump over a drop to jump over a drop; in 3 of 4 plays
+   x 4921 -> 5814: 884 px, 3.6 s; from jump over a drop to jump over a drop; in 3 of 4 plays
+   x 22707 -> 27809 (y 908 -> 555): 5102 px, 22.7 s; from jump over a drop to the end; in 4 of 4 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0)  target 2 to 3: TOO EASY; got there with no put-past 4/4
+   adult     0 (0-0)  target 1: TOO EASY; got there with no put-past 4/4
+3. THE CRUX: none. Nobody loses a try anywhere.

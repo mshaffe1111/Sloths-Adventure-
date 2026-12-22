@@ -17,6 +17,10 @@ base is the join. Until it comes: `draft/level58.ts.txt` (the level), `draft/wor
 crumbles; 5 over a drop, the steam the way up to a broad ledge; THE BRAVE WAY down beside the steam, over crumbling bark, to the stump and the album; the
 leaves over a drop; 6's way out on crumbling boughs; THE CRUX in 7: five leaves straight into the wave, longer and steeper hops, the flag right before
 it. No plain ground over 700 px from beat 3 to the place she stopped (test 10). Easy keeps a floor under all of it but 3 and 7.
+**Learned:** never a ledge more than about 90 px higher just before a crossing: from it he tries to leap the whole gap with the leaf and falls,
+again and again (found at the leaves of 5, then at the dark flower). After a steam lift, a broad ledge, never a small one: he sails past it.
+**Straight runs** (ENG-WATCH3's levelcost, `draft/levelcost.txt`): two left in the safe opening, on the low road after a miss; the last is the rest and
+the silent walk.
 **Owed:** the tries lost are under the table (kid 0 to 1, adult 0; `draft/bots-harder.txt`): the bots read the light's timing perfectly.
 
 **Proved on the page** (`draft/lines-*-after.txt`): all six lines said once, in order, adult Normal upright and kid Easy sideways. For a player who
