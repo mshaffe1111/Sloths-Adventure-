@@ -150,7 +150,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     };
   });
   // 5b THE FIRST DASH: two tables well apart and a butler over both; under one he is safe, between them he is not (caught, he only sits: the lesson)
-  road('5b down to the dash', 250, 945, (at, y) => ({ floors: [ground(at(0), at(140), y), ground(at(140), at(250), 1040)], flags: [f(at(80), y)] }));
+  road('5b down to the dash', 230, 945, (at, y) => ({ flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
   /** two tables and the dash between them (`gap` px in the open), a butler over it all; IN px of road first, so nobody leaps off the step onto a poured table */
   const IN = 320;
   const dash = (name: string, a: number, gap: number, z: number, ids: [string, string], more: Partial<Beat> = {}, tea: { hot?: true } = {}) => road(name, IN + a + gap + z + 130, Y56.low, (at, y) => {
@@ -165,11 +165,9 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     petals: [petal(at(190), y), petal(at(TABLE.in + w * 0.3), y, 120), petal(at(TABLE.in + w * 0.7), y, 150), petal(at(TABLE.in + w + 80), y, 235)],
   }));
   table('6 the cloth whipped off', 1105, 280, 'china', 'whip', { flags: [f(c.x + 90, 1105)], says: [{ x: c.x + 60, text: LINES_56.pull, story: 'Dot', on: rudeMoment('whip') }] });
-  /** down two steps to the water: its bank close over it, and no bare backdrop shows over a deep gap */
-  const toWater = (name: string, y: number) => road(name, 250, y, (at) => {
-    const mid = Math.round((y + Y56.bank) / 2);
-    return { floors: [ground(at(0), at(140), y), ground(at(140), at(250), mid)], petals: [petal(at(70), y), petal(at(195), mid)] };
-  });
+  /** a ledge over the water's bank, broad (a step narrower than 220 px is painted as a sawn trunk), and the drop to it: the bank lies close over the
+   *  water, so no bare backdrop shows over a deep gap */
+  const toWater = (name: string, y: number) => road(name, 230, y, (at) => ({ petals: [petal(at(70), y), petal(at(195), y)] }));
   toWater('6b down to the water', 1105 - NEED.table);
   ride('6b driven over the water', 275, 275, 'ride', (at, y) => ({ flags: [f(at(60), y), f(at(275 + NEED.ride + 215), y)] }));
   // 6d THE BROKEN BOUGHS: open water, four hops, no two the same; the second the widest, the third bough crumbles, the last holds a butler and his cup
@@ -207,7 +205,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   ride('7b driven again', 275, 275, 'ride2', (at, y) => ({ flags: [f(at(60), y), f(at(275 + NEED.ride + 215), y)] }));
   flower('7c a flower in the open', 400, null, 'flower2');
   // 8 THE CRUX: its flag at the door; two tables, two butlers out of step, and the drawer to pull between their pours
-  road('8 the door of the long room', 300, Y56.low - NEED.flower, (at, y) => ({ floors: [ground(at(0), at(170), y), ground(at(170), at(300), 1040)], flags: [f(at(110), y)], petals: [petal(at(235), 1040)] }));
+  road('8 the door of the long room', 230, Y56.low - NEED.flower, (at, y) => ({ flags: [f(at(110), y)], petals: [petal(at(195), y)] }));
   road('8 the long room', 1827, Y56.low, (at, y) => {
     const e0 = easy ? 710 : 730, s1 = easy ? 1030 : 1110, e1 = easy ? 1410 : 1490;
     m.crux = [at(0), at(1827)];
