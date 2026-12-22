@@ -1,7 +1,7 @@
 # DIRECT-52: 5-2 "Manners"
 
-**STATE:** the harder level, the evening light and the two-jump gap are laid on both settings; the lead played the version before the light
-and the two-jump gap (9120efe87) and said yes to it as a preview for Matt. The bar's results are below.
+**STATE:** done and handed over. The level the join holds is 891f5d572; the last commit moves one line of Dot's further on and nothing else.
+The lead played 9120efe87 and 3ad1fda34 on the built page, both ways, and said yes to it as a preview for Matt.
 
 ## The level
 One idea: the chairs creep up when you're not looking; never sit down. `src/game/direct/level52.ts` (the row of beats heads the file).
@@ -19,18 +19,21 @@ One idea: the chairs creep up when you're not looking; never sit down. `src/game
 Plain runs over 700 px, by the list in directLevel52.test.ts ("no straight running"):
 - BEFORE (f81f5a8ac): 11 runs, 13,365 of 28,115 px (1265, 770, 888, 996, 1381, 1140, 1020, 880, 923, 923, 3180).
 - AFTER: 2, the two named rests: the set table (1265 px, 4.4 s) and the curtain call (1220 px, 4.3 s).
-Tries lost a play: PENDING for the final level (3ad1fda34, seeds 1-24). Seeds 1-12 on the same gaps: kid 1.5, adult 0.5, child 7; Easy 0.
+Tries lost a play, levelcost on 891f5d572, Normal, seeds 1-24, median (logs/levelcost-final-normal-1-24.txt): kid 2 (target 2), adult 0 (0 to 1),
+child 8 (the lead's bar: 8), middle 5, expert 3. 3 of 120 plays were put past a spot. Most are lost at 8d, off the crux's ledge, 93% through. Easy: 0.
+The tool names one plain run more, 1,052 px at x 5405-6465: the sparkling stump and the first cushion are in it, and it counts neither.
 
 What a fall costs: one heart and back on the ledge he left (ENG-W5T's rule); Easy has a floor under every drop and only its ponds put him back.
 A toss off the crux's ledge costs time, not a heart: with a gap under that ledge 39 of 40 plays had to be put past it, so its floor runs to the wall.
 The brave way: two small boughs up off the backs to the last tabletop, where Pell's note is.
 
 ## What changed
-- New: `direct/level52.ts`, `directLevel52.test.ts` (24 tests), its line in `direct/registry.ts`, nine rows in `dotLinesData.ts` (say.5-2.*).
+- New: `direct/level52.ts`, `directLevel52.test.ts` (24 tests), its line in `direct/registry.ts`, ten rows in `dotLinesData.ts` (say.5-2.*).
 - Rows: `stagePlan.ts` (sprint, "Manners"), `pokeyJournal.ts`, `stageClue.ts`, `finds.ts` (w5_note's hint), `stageSheets.ts`, `journalMet.ts`
   (the Butler's card: 5-M alone; `cardMet` still reads a save's own `seen`), `protoStage.ts` STAGE_SECONDS.
 - Gone: the old 5-2's plan in `w5Stages.ts`, its lines in `w5Lines.ts`, their two rows in `dotTips.ts`.
-- Merged: ENG-W5T 71d5dc0db, ENG-W5C a3fe44a68, ENG-W5JOIN J3 d5867ccb2. 1c98ac653 was cherry-picked before that.
+- `wayside.ts`: 5-2's "set for two" card at halfway, was at the start (5-2's own first line cut it, and it came back).
+- Merged: ENG-W5T 71d5dc0db, ENG-W5C a3fe44a68, ENG-W5JOIN J3 and J4 262b76e18. Cherry-picked: 1c98ac653, 40f45f49e (Say.passX).
 
 ## Tests that pinned the old 5-2
 - Re-found by property (`w5FindHarness.ts` w5Where, w5Live): cakes, threads and sleepers, the Butler, soft chairs, spiders, flag hearts, dips.
@@ -39,20 +42,27 @@ The brave way: two small boughs up off the backs to the last tabletop, where Pel
   second jump is taught", "the first tall stump after its line", "the second jump's tip and the tall stump's go", "the rules tip names only".
 - badges.test: the count before 5-M is 15, was 16 (the Butler).
 
-## The bar, on 3ad1fda34
-CHECKED: tsc clean; directLevel52 24 of 24; level check and petal check clean on both settings; the lock against J3 d5867ccb2 (1 layout, both
-settings): 101 of 102 stages unchanged, only 5-2 moved.
-PENDING: the whole unit suite, four real-page plays, castBots seeds 1-40 by keys and by touch, drawcheck, frame time against 4-3, generality,
-registry and seed list on this head.
+## The bar, on 891f5d572 (all CHECKED; the list is the lead's, 12-22 12:33 PM ET)
+- directLevel52 24 of 24, sayPass 2 of 2; tsc; the level check and the petal check on both settings.
+- The shared lists (finds, journal, lines, tips, badges, wayside, the World 5 tests, ciTests and the rest, 26 files): no failure.
+- The lock against ENG-W5JOIN J4 262b76e18 (1 layout, both settings): 101 of 102 stages unchanged, only 5-2 moved.
+- castBots seeds 1-12, all bots: by keys 106 of 108, by touch 107 of 108. The three: a kid three times off the crumbling bough (x 19655, seed 2 by keys,
+  seed 8 by touch), a middle in the moss dell (x 2849, seed 5). No run under 2:00; medians kid 2:45, adult 2:18, child 5:37 on Normal.
+- drawcheck, 5-2 both ways: PASS (6.14 screens sideways, 5.80 upright, limit 7.5).
+- Four real-page plays (adult Normal and kid Easy, both ways): the door every time, nothing lost, no page error; "set for two" once in each. They
+  showed Dot's "You'd be a chair. Forever." dropped when he sits in the first chair; moved on, and heard in a fifth play (kid Easy sideways, 14.5 s).
+- The built page's stills, shot once nothing was loading and opened one by one: pics/I-*.jpg (tools/built52.mjs).
+NOT RUN: the whole unit suite (the lead: once, in the join) and the frame time against 4-3 (not on the lead's last list).
 
 ## Owed, and found that is not mine
 - A crumbling bough looks exactly like a solid one in World 5 (`pics/fault-crumble-looks-solid.jpg`): ENG-STEPFOOT, J5.
 - A real drop looks like a step down (`pics/fault-drop-looks-shallow.jpg`): ENG-LIGHT's gap mist, J5.
 - fallPrice.test "10 kid easy" goes red once the old 5-2, which taught the double jump, is gone: ENG-W5T fixed it in cedb3a7b9, J5.
-- The bots' bough fix (ENG-BOTS2) is not on this branch: every bot count here was taken with it applied, and says so.
 - Sleeping spiders in the live 5-5 have no line of their own until 5-5 is rebuilt (the old 5-2 taught them).
 
 ## Learned
+- Open the very file you push: two stills went out broken because a second run had written over the good ones.
+- A bough whose end meets a lower floor needs a real wall there, or he walks in under it; a pillar 60 px wide lets stray ground art show.
 - A gap of about 95 px off a wooden back 30 px wide is far harder than off a table: no run-up. Put the drop after a table.
 - A short bank after a high stair is a trap: he lands at its far edge already running. Give a landing 200 px after a 100 px drop.
 - An island after a crumbling bough needs its edge near: a running double lands just short of a small one.
