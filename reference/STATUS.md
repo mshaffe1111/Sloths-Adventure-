@@ -167,3 +167,8 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
   10 percent of timings). Line: levelCheck.ts:647-660 airReach / airPath.ts Flood.spans, 36-54 px short. It errs safe (refuses, never lets a bad
   jump in). FIRST ENGINE JOB 12-22, BEFORE 4-9: the bound flown on the engine's own step, no pad; then re-record tierBots' moved runs only.
   SECOND: the eaten jump (3-7 x 10,024). 4-9's release also owes a lock against live MAIN (whether the strict check moved any live layout).
+- 9:50 PM: THE VAULT: lock 102/102 REPORTED (906d0c080); 68 of 162 test files, 0 red; 1-4 107 of 108 before and after, World 4 no new rescue. 3-1, CHECKED BY
+  THE LEAD: every bot reaches its shrine only WITH RESCUES (x 695, 483, 477), the same on every live merge tried from 0.10.6 to 0.10.13 and on
+  0.10.17; not new, open since 12-04. OPEN JOB: trace 3-1's rescues (the bot's or the level's), after 4-9. The eaten jump: 146 of 197 climbs have
+  their very top within a grab of a ledge end (by place; how often it bites is not measured).
+- w3Tower.test.ts is over 40 min on the joined 4-9 copy; the same file on 0.10.17's head is being timed beside it (did 4-9's level check slow it?).
