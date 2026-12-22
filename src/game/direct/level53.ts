@@ -1,4 +1,9 @@
-/** 5-3 "Not One Crumb": DRAFT (DIRECT-53) */
+/**
+ * 5-3 "NOT ONE CRUMB" (DIRECT-53): tiny Pokey on a tea table as big as a country. The first third teaches (every miss there lands on a low
+ * cloth and costs the climb); from beat 5 a drop is a drop on Normal (one heart, back on the ledge he left) and a low cloth on Easy. The turn
+ * is beat 7, LET IT BREAK twice; the crux is the climb after it, 8e to 8i, and the slide out of it is the easy way home. Data only: every
+ * piece and its limits live in w5Feast.ts.
+ */
 import type { Beat, DirectLayout, DirectLevel, Setting } from './lay.ts';
 import { COOKIE, CUBE, DROP, JELLY } from '../w5Feast.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
@@ -33,8 +38,8 @@ const bridgeW = (n: number) => n * JELLY.w + (n - 1) * JELLY.gap + 2 * AIR;
  */
 const HORIZON: ReadonlyArray<readonly ['fork' | 'spoon' | 'teapot' | 'cup' | 'cakes', number, number, number, boolean?]> = [
   ['fork', 1000, 1260, 520], ['teapot', 2700, 1260, 440], ['cakes', 5200, 1260, 520], ['fork', 7700, 1260, 680, true], ['cup', 10000, 1260, 460], ['spoon', 12500, 1330, 700],
-  ['cakes', 14900, 1330, 500, true], ['cup', 17000, 1400, 520], ['fork', 19100, 1480, 720], ['cakes', 20600, 1560, 640], ['fork', 24100, 1400, 940, true],
-  ['teapot', 25500, 1400, 640], ['spoon', 27000, 1400, 760], ['teapot', 30300, 1300, 600, true], ['fork', 32200, 1300, 880],
+  ['cakes', 14900, 1330, 500, true], ['cup', 16700, 1400, 520], ['cakes', 21500, 1680, 720], ['fork', 23300, 1640, 1000, true],
+  ['spoon', 28000, 1700, 1000], ['teapot', 30300, 1300, 600, true], ['fork', 32300, 1560, 980],
 ];
 
 export function build53(s: Setting): { layout: DirectLayout; line: Array<[number, number, number, boolean]> } {
