@@ -162,6 +162,16 @@ function waysUp(b: Bot): Pad | null {
   }
   return hopTo(b, l.b);
 }
+/** the way on along the ground: the shrine's side, but on a tree the plan's next move (its road folds back: the shrine's side is the wrong one on every other storey). Kept
+ *  while he stands on something the plan has no floor for (a pulled drawer, a tray) */
+const lastWay = new WeakMap<object, -1 | 1>();
+function wayOn(b: Bot): -1 | 1 {
+  const p = b.sim.p, exit = (Math.sign(((b.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1) as -1 | 1, plan = treeOf(b);
+  if (!plan) return exit;
+  const here = floorAt(b.sim.platforms, p), l = here && plan.next.get(here.id);
+  if (l) { const d = Math.abs(l.x - p.x) > 12 ? l.x - p.x : l.lx - p.x; if (Math.abs(d) > 4) lastWay.set(b, d > 0 ? 1 : -1); }
+  return lastWay.get(b) ?? exit;
+}
 function ride(b: Bot): Pad | null {
   const p = b.sim.p, tv = (b.e.w5 as { trolleyView?: ReadonlyArray<{ tr: Trolley; st: TrolleyState }> } | null | undefined)?.trolleyView;
   if (!tv?.length || !p.grounded || p.climbing) return null;
@@ -267,8 +277,10 @@ export function rudeBotStep(bot: unknown): Pad | null {
     }
     if (g.refuse || tugOut(s) || !on(g.y)) continue;
     const d = g.kind === 'drawer' ? drawerSpan(g) : { x0: g.x, x1: g.x };
-    const stand = way > 0 ? d.x0 - HALF - 34 : d.x1 + HALF + 34;
-    if (dist(stand) < -120 || dist(stand) > 260) continue;
+    // (a drawer comes out toward the way on: on a tree its own side is his, whatever his road does next. DIRECT-57)
+    const on1 = g.kind === 'drawer' && treeOf(b) ? (g.side ?? -1) : way;
+    const stand = on1 > 0 ? d.x0 - HALF - 34 : d.x1 + HALF + 34, off = (stand - p.x) * on1;
+    if (off < -120 || off > 260) continue;
     return to(stand, 14);
   }
   if (RUDE_SKILL.cup) for (const [i, c] of (w.cuppers ?? []).entries()) {
