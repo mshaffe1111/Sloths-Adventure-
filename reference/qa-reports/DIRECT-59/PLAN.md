@@ -16,7 +16,7 @@ ENG-W5H's. Not checked: pieces and rooms together (needs the third join), any bo
 | 8 | The view, two flowers | 190 | one breathes in as the other breathes out | 8.5 s | stands on the petal | laid |
 | 9 | THE EMPTY ROOM | 0 | a chair | 3 s | sits, to see what happens | laid (two low backs and a seat: an armchair) |
 | | golden post | | take it or keep it | | | posts not tried |
-| 10 | THE SAME ROOM | 220 | see "my own idea" | 8 s | laughs, stops, is seated | as room 1; the chair's new start not laid |
+| 10 | THE SAME ROOM | 220 | see "my own idea" | 8 s | laughs, stops, is seated | laid (chair starting at 220; there 3.7 s after he comes in, simulated) |
 | 11 | Cookie and note | 170 | listen from the bark, not the biscuit | 8.5 s | waits for the tune on the cookie | laid, cookie and notes apart |
 | 12 | Pour and moonlight | 110 | wait for the light, but don't stand still | 5 s | stands to watch the flower | laid, pour and moon apart |
 
@@ -41,7 +41,7 @@ past, looks up at the door with his back to the chair, and it hops. The one time
 6. **The golden orchid risks nothing here:** a miss in a room never goes back to a post. To give it teeth: take it, and the last three rooms become one, a miss in any
    of them goes back to room 10's door. That is an engine row for ENG-W5H (a room's door is another room's). Else it is simply a present for Meeca.
 7. **The empty room is a hop, not a walk:** a still chair he can sit in is solid, 124 px wide and 56 up. One plain hop clears it. A chair beside the path cannot be sat in.
-8. **No candle is painted** anywhere in src/game (searched by name). The rooms want one each. The empty room's chair and room 10's must be the same picture.
+8. **No candle is painted:** no file in src or reference/art names one. The rooms want one each. The empty room's chair and room 10's must be the same picture.
 
 ## The old 5-9
 - Keepsake: it holds w5_snail today (finds.ts FIND_STAGE_IN, 5: snail 9). It may leave only when 5-3 ships. If 5-9 ships first, the snail needs a spot here.
