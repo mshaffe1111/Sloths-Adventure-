@@ -42,7 +42,7 @@ const SCENES = {
   },
   async breath(h) {
     const at = async (phase, into, name) => { await h.stand(840, 900, 700); await h.read(setPotSrc, [0, phase, into]); await h.step(200); await h.shot(name, state); };
-    await at('rest', 0.7, '1-resting'); await at('rattle', 0.8, '2-lid-rattling'); await at('high', 1, '3-pouring-high'); await at('low', 0.4, '4-pouring-low'); await at('thin', 1.4, '5-thinning');
+    await at('rest', 0.7, '1-resting'); await at('rattle', 0.15, '2-lid-rattling'); await at('rattle', 0.55, '2b-lid-rattling-harder'); await at('rattle', 0.8, '2c-about-to-pour'); await at('high', 1, '3-pouring-high'); await at('low', 0.4, '4-pouring-low'); await at('thin', 1.4, '5-thinning');
     await h.read(setPotSrc, [0, 'high', 0.2]); await h.air(1140, 760, 900); await h.shot('6-riding-the-high-steam', state);
   },
   async baskets(h) {
@@ -143,7 +143,13 @@ try {
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 180000 }).catch(() => {});
   for (let t0 = Date.now(); Date.now() - t0 < 120000; await sleep(500)) if (await page.evaluate(() => typeof window.__play === 'function').catch(() => false)) break;
-  await sleep(2000);
+  // (and a toy played there, so the server has met every import: it reloads the page when it meets a new one)
+  for (let k = 0; k < 2; k++) {
+    await page.evaluate((id) => window.__play?.(id), TOYS[which.split(',')[0]]).catch(() => {});
+    await sleep(5000);
+    await page.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`, { timeout: 180000 }).catch(() => {});
+    await sleep(2500);
+  }
   await page.close();
   // (two pages an orientation, the toys dealt between them: never more pages than cores)
   const all = which.split(','), deal = [all.filter((_, i) => i % 2 === 0), all.filter((_, i) => i % 2 === 1)].filter((q) => q.length);

@@ -68,6 +68,7 @@ import {
 } from './physics.ts';
 import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
 import { SLOT, STEP_WALK, walkUnder } from './walkBand.ts';
+import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 
 type BeadRoomLight = NonNullable<ReturnType<typeof beadLight>>;
 /** a stage's bead rooms, each with where its bead can light (none: no kit, or no bead in any room) */
@@ -616,6 +617,8 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  * plays: 7-9 layout 2's Easy read as unfinishable). Inside a build the dials are already the stage's (R-165.258), so it changes nothing there.
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
+  // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
+  stage = asIfThere(stage);
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
   // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them

@@ -470,7 +470,7 @@ function orb(ctx: CanvasRenderingContext2D, x: number, y: number, R: number, r: 
 }
 export { orb };
 
-const orbweb: PlantFn = (ctx, x, y, s, _look, r) => {
+const orbweb: PlantFn = (ctx, x, y, s, look, r) => {
   // two stalks hold it up
   ctx.strokeStyle = '#3a5a2a';
   ctx.lineWidth = 2;
@@ -483,7 +483,10 @@ const orbweb: PlantFn = (ctx, x, y, s, _look, r) => {
   }
   // (no spider at its hub: a dark, spiky thing sitting in the grass by the path read as World 5's hazard, and QA v198 blamed hits on
   // it; only the real spiders, rimmed in ember, look like they bite)
+  const alpha = ctx.globalAlpha;
+  ctx.globalAlpha = alpha * (look.webs ?? 1);
   orb(ctx, x, y - s * 0.78, s * 0.72, r, false);
+  ctx.globalAlpha = alpha;
 };
 
 const cocoon: PlantFn = (ctx, x, y, s, _look, r) => {

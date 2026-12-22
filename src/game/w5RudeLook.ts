@@ -341,8 +341,15 @@ export function drawRail(ctx: CanvasRenderingContext2D, tr: Trolley, st: Trolley
     }
   }
 }
-/** the bump's half width (px) and how far the hem lifts over him */
-export const BUMP = { half: 52, lift: 12, up: 9, strip: 3 } as const;
+/** the bump's half width (px), how far the top swells over him and the hem lifts (px), and how high the cups on it hop (px): big enough to laugh at on an
+ *  upright phone (the lead's note, 12-22) */
+export const BUMP = { half: 64, lift: 15, up: 24, strip: 5, hop: 13 } as const;
+/** how much it swells at x with him at `bump` (0..1), rolling a little as he goes */
+const swell = (x: number, bump: number, t: number): number => {
+  // (a round back, not a tent: level over his middle, then down to the flat cloth)
+  const v = Math.max(0, Math.min(1, (1 - Math.abs(x - bump) / BUMP.half) / 0.8));
+  return v * v * (3 - 2 * v) * (0.9 + 0.1 * Math.sin(t * 9));
+};
 /**
  * the cloth's front from its picture, its left at x0 on the floor y. `bump`: he is under it at that x: the drape swells over him and its hem lifts,
  * so his paws show; drawn in strips only there. One picture otherwise
@@ -354,16 +361,20 @@ export function drawCloth(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement,
     return;
   }
   const a = Math.max(x0, bump - BUMP.half), b = Math.min(x0 + w, bump + BUMP.half);
-  const slice = (p: number, q: number, k: number) => {
+  // (`k0`, `k1`: how swollen at its two sides; each strip is slanted between them, so the edge runs smooth)
+  const slice = (p: number, q: number, k0: number, k1 = k0) => {
     if (q - p < 0.5) return;
     const sx = (p - x0) * RES, sw = Math.min(pic.width - sx, (q - p) * RES);
-    // (swollen: its top a little up, its hem lifted)
+    // (swollen: its top up, its hem lifted)
+    const k = (k0 + k1) / 2, lean = ((BUMP.up + BUMP.lift) / 2) * (k0 - k1) / (q - p);
+    if (lean) { ctx.save(); ctx.transform(1, lean, 0, 1, 0, -lean * ((p + q) / 2)); }
     ctx.drawImage(pic, sx, 0, sw, pic.height, p, top - BUMP.up * k, q - p + 0.4, h + (BUMP.up - BUMP.lift) * k);
+    if (lean) ctx.restore();
   };
   slice(x0, a, 0);
   for (let p = a; p < b; p += BUMP.strip) {
-    const q = Math.min(b, p + BUMP.strip), u = ((p + q) / 2 - bump) / BUMP.half;
-    slice(p, q, Math.cos((u * Math.PI) / 2) ** 2 * (1 + 0.12 * Math.sin(t * 9)));
+    const q = Math.min(b, p + BUMP.strip), k0 = swell(p, bump, t), k1 = swell(q, bump, t);
+    slice(p, q, k0, k1);
   }
   slice(b, x0 + w, 0);
   // (its soft shade, so the swell reads round)
@@ -406,9 +417,10 @@ export function drawChina(ctx: CanvasRenderingContext2D, x0: number, x1: number,
   const n = Math.max(2, Math.floor((x1 - x0) / 130));
   for (let i = 0; i < n; i++) {
     const x = x0 + ((i + 0.5) * (x1 - x0)) / n;
-    const k = bump === null ? 0 : Math.max(0, 1 - Math.abs(x - bump) / 70);
-    const hop = k * (moving ? Math.abs(Math.sin(t * 13 + i)) * 7 : 1.5);
-    drawRude(ctx, 'cup', x, y - CLOTH.up + 3 - hop, { rot: k * (moving ? Math.sin(t * 17 + i) * 0.09 : 0), flip: i % 2 === 1 });
+    // (up on the swell with the cloth, and hopping on it as he goes)
+    const k = bump === null ? 0 : Math.max(0, 1 - Math.abs(x - bump) / 84);
+    const hop = (bump === null ? 0 : BUMP.up * swell(x, bump, t)) + k * (moving ? Math.abs(Math.sin(t * 13 + i)) * BUMP.hop : 1.5);
+    drawRude(ctx, 'cup', x, y - CLOTH.up + 3 - hop, { rot: k * (moving ? Math.sin(t * 17 + i) * 0.2 : 0), flip: i % 2 === 1 });
   }
 }
 
