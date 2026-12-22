@@ -1,7 +1,7 @@
 /**
  * Stills of 5-1'S OTHER PIECES (ENG-W5B) on the real page at phone size, upright 390x844 and sideways 844x390, 2x, from their toys:
  *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows|own|meet|voice|figure> [port] [easy]
- * (A server already on the port is used, and `ORIENT=upright` or `sideways` takes one way only: keep one server up, run the two ways at once.)
+ * (A server already on the port is used, and `ORIENT=upright`, `sideways` or `small` (320x782) takes one way only: keep one server up, run the two ways at once.)
  * (softshoot.mjs's harness.) Each shot's line: his place and the piece's state.
  *   trolley (5-83)  rolling; stopped with its seat out; him walked into it (on bark); him standing on its seat; him sat in its seat; him on its top; home, half seen behind the ferns
  */
@@ -273,7 +273,7 @@ try {
     await sleep(4000);
     await page.close();
   }
-  for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((o) => !process.env.ORIENT || o.id === process.env.ORIENT)) {
+  for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }, { id: 'small', viewport: { width: 320, height: 782 } }].filter((o) => (process.env.ORIENT ? o.id === process.env.ORIENT : o.id !== 'small'))) {
     const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await ctx.route(/script\.google\.com/, (r) => r.abort());
     if (setting === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
