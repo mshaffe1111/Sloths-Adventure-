@@ -1,0 +1,2 @@
+# head d9cf32de4: npx tsc --noEmit -p .
+EXIT 0

@@ -1,0 +1,29 @@
+test link: HEAD 9cc2eb053; main's last release db5991b36 (Merge pull request #94 from mshaffe1111/release-0.10.17); merge-base db5991b36
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2387 modules transformed.
+rendering chunks...
+computing gzip size...
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/game/playRecorder.ts is dynamically imported by src/game/testlink1_1.ts but also statically imported by src/App.tsx, src/components/ControlTestGate.tsx, src/components/ErrorBoundary.tsx, src/components/TouchController.tsx, src/components/blinkWatch.ts, ..., dynamic import will not move module into another chunk.
+
+✓ built in 7.25s
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.8s of this 7.2s build (67%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin @tailwindcss/vite:generate:build transform (46%, 3.3s, 10 calls)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+2 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin vite:asset load (1261 calls)
+  - plugin vite:css transform (10 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+test link: 433 files (limit 480, 47 free; largest file 8.1 MB, limit 13)
+test link: no dist-published (a fresh machine): the map lists every file and removes none; add every live path not in dist as null first (Artifact list, scope "files"), and run build.py --published once it is published
+432 new/changed, 0 removed against the last publish -> tools/testlink/filesmap.json
+work-index.html refreshed from dist/index.html
+EXIT 0

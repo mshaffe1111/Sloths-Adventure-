@@ -1,0 +1,5 @@
+contrast 5-4 sideways 4695 {"pokey":{"dE":30.9,"L":59,"px":6660},"bark":{"dE":26.2},"spider":{"dE":31.2,"L":56.6,"px":7272}}
+contrast 5-4 upright 4695 {"pokey":{"dE":27.8,"L":49.4,"px":4233},"bark":{"dE":23.5},"spider":{"dE":23.5,"L":51,"px":4803}}
+contrast 5-4 sideways 7660 {"pokey":{"dE":33.3,"L":53.7,"px":8592},"bark":{"dE":34.3},"spider":{"dE":34,"L":53.7,"px":7164}}
+contrast 5-4 upright 7660 {"pokey":{"dE":21.2,"L":48,"px":4638},"bark":{"dE":31},"spider":{"dE":23.4,"L":44.7,"px":3612}}
+no page errors

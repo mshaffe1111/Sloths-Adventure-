@@ -1,0 +1,18 @@
+import '../../src/game/headlessDom.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+import { GRAB_REACH } from '../../src/game/vinePair.ts';
+for (const s of ['normal', 'easy'] as const) { setDifficulty(s); let all = 0, near = 0, top = 0; const per: string[] = [];
+  for (const id of generateAllLevels().map((l) => l.id).filter((i) => /^[1-4]-\d+$/.test(i))) { const r: any = new RealPlay(id, 1); let n = 0, t = 0; const P = r.platforms.filter((q: any) => !q.broken);
+    for (const v of r.vines) if (v.vineType === 'tree_climb' && !v.field) { all++; let hit = false, atTop = false;
+      for (const q of P) for (const d of [1, -1]) { const e = d > 0 ? q.x + q.width : q.x; const out = (v.x - e) * d;
+        // (he runs off this end toward the climb: it stands from under his last footing to a grab's reach past it, and he is at its height)
+        if (out < -21 || out > GRAB_REACH || q.y < v.topY - 12 || q.y > v.bottomY + 25) continue;
+        // (a real end: no floor going on past it within a step)
+        if (P.some((o: any) => o !== q && Math.abs(o.y - q.y) <= 20 && e + d * 24 >= o.x && e + d * 24 <= o.x + o.width)) continue;
+        // (and not the ledge's end at the climb's foot, where he would land on the floor there at once)
+        hit = true; if (Math.abs(q.y - v.topY) <= 14) atTop = true; }
+      if (hit) { near++; n++; } if (atTop) { top++; t++; } }
+    if (n) per.push(`${id} ${n}(${t})`); }
+  console.log(`${s}: ${all} climbs; ${near} within a grab of a ledge end he can run off; ${top} of them at the climb's very top (3-7's case). By level, all(at the top): ${per.join(', ')}`); }

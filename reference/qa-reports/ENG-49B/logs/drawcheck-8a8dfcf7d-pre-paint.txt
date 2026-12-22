@@ -1,0 +1,32 @@
+8a8dfcf7d
+draw check: 4-96, 4-97, 4-75, 4-98, 4-76 at q0, upright and sideways, 4 spots each
+[land 18:52:37] 4-96 land 39s 4 spots, 32 counted frames, 35 sites 
+[port 18:52:44] 4-96 port 46s 4 spots, 32 counted frames, 37 sites 
+[land 18:53:17] 4-97 land 40s 4 spots, 32 counted frames, 31 sites 
+[port 18:53:30] 4-97 port 46s 4 spots, 32 counted frames, 31 sites 
+[land 18:53:56] 4-75 land 39s 4 spots, 33 counted frames, 39 sites 
+[port 18:54:16] 4-75 port 46s 4 spots, 34 counted frames, 39 sites 
+[land 18:54:33] 4-98 land 37s 4 spots, 32 counted frames, 43 sites 
+[port 18:54:59] 4-98 port 43s 4 spots, 33 counted frames, 43 sites 
+[land 18:55:12] 4-76 land 39s 4 spots, 32 counted frames, 38 sites 
+[port 18:55:41] 4-76 port 43s 4 spots, 32 counted frames, 38 sites 
+
+✓ 4-96 port
+✓ 4-97 port
+✓ 4-75 port
+  note shrunkOver2_5x 1.56 at spot 0 (x 2761) (reported; fails over 32)
+      src/game/spire/spireCtx.ts:139 (drawImage) 0.41/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+✓ 4-98 port
+✓ 4-76 port
+✓ 4-96 land
+✓ 4-97 land
+✓ 4-75 land
+✓ 4-98 land
+✓ 4-76 land
+  note shrunkOver2_5x 0.13 at spot 3 (x 2581) (reported; fails over 32)
+      src/game/spire/spireCtx.ts:139 (drawImage) 0.03/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+
+played 10 of 10 asked (scenario x orientation)
+
+PASS (247 s; raw results in /tmp/drawcheck-3djZPy)
+EXIT 0

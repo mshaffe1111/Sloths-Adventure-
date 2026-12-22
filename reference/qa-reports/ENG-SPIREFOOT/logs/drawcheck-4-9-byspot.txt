@@ -1,0 +1,8 @@
+4-9 port spot 0 (x 870 y 2400): drawImageScreens base 3.81 head 4.33 | drawImageCalls 83 / 84 | fills+strokes 0 / 0 | clips 1 / 1
+4-9 port spot 1 (x 13242 y 1600): drawImageScreens base 6.18 head 6.18 | drawImageCalls 141 / 141 | fills+strokes 1 / 1 | clips 2 / 2
+4-9 port spot 2 (x 24539 y 1320): drawImageScreens base 6.23 head 6.23 | drawImageCalls 171 / 171 | fills+strokes 1 / 1 | clips 2 / 2
+4-9 port spot 3 (x 35890 y 510): drawImageScreens base 4.54 head 4.53 | drawImageCalls 185 / 185 | fills+strokes 7 / 7 | clips 1 / 1
+4-9 land spot 0 (x 870 y 2400): drawImageScreens base 3.43 head 3.93 | drawImageCalls 81 / 84 | fills+strokes 0 / 0 | clips 1 / 1
+4-9 land spot 1 (x 13242 y 1600): drawImageScreens base 4.38 head 4.38 | drawImageCalls 64 / 64 | fills+strokes 1 / 1 | clips 2 / 2
+4-9 land spot 2 (x 24539 y 1320): drawImageScreens base 4.46 head 4.46 | drawImageCalls 155 / 155 | fills+strokes 1 / 1 | clips 3 / 3
+4-9 land spot 3 (x 35890 y 510): drawImageScreens base 3.78 head 3.78 | drawImageCalls 143 / 143 | fills+strokes 7 / 7 | clips 1 / 1

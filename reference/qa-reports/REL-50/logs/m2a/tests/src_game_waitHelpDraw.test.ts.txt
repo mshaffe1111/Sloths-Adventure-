@@ -1,0 +1,54 @@
+HEAD 176c13690d0c73cc6e584039cef48cb5b920e9d6 src/game/waitHelpDraw.test.ts
+TAP version 13
+# Subtest: the words are the lead's, one row each in dotLinesData.ts
+ok 1 - the words are the lead's, one row each in dotLinesData.ts
+  ---
+  duration_ms: 0.776099
+  type: 'test'
+  ...
+# Subtest: which wait a knot is in: a net knot while tied; never a far knot (the tear has its own cue)
+ok 2 - which wait a knot is in: a net knot while tied; never a far knot (the tear has its own cue)
+  ---
+  duration_ms: 0.15834
+  type: 'test'
+  ...
+# Subtest: row 2: while she is caught, the mark is at his place beside her (in reach: besideDot), its ring filling as he keeps still; not at the knot's spot
+ok 3 - row 2: while she is caught, the mark is at his place beside her (in reach: besideDot), its ring filling as he keeps still; not at the knot's spot
+  ---
+  duration_ms: 1.209598
+  type: 'test'
+  ...
+# Subtest: row 3: a ground knot's spot shows its mark (as before); Dot waits just over it; near is on its ground within WAIT_CUE.far
+ok 4 - row 3: a ground knot's spot shows its mark (as before); Dot waits just over it; near is on its ground within WAIT_CUE.far
+  ---
+  duration_ms: 0.279579
+  type: 'test'
+  ...
+# Subtest: row 4: a frond's spot has the mark (it had none), filling as he waits, fading once unrolled, none while shaded; Dot waits just over it
+ok 5 - row 4: a frond's spot has the mark (it had none), filling as he waits, fading once unrolled, none while shaded; Dot waits just over it
+  ---
+  duration_ms: 0.461517
+  type: 'test'
+  ...
+# Subtest: row 1: a net knot's spot shows its glowing mark (as before), and Dot waits at it for him, where she hovers as he asks
+ok 6 - row 1: a net knot's spot shows its glowing mark (as before), and Dot waits at it for him, where she hovers as he asks
+  ---
+  duration_ms: 0.837457
+  type: 'test'
+  ...
+# Subtest: the cue: out and said after 2 s still off the place, not before; said once a stage; out only while he is near
+ok 7 - the cue: out and said after 2 s still off the place, not before; said once a stage; out only while he is near
+  ---
+  duration_ms: 0.580923
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 611.55374
+EXIT 0
