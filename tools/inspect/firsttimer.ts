@@ -129,6 +129,7 @@ import { winchPhase, type Winch } from '../../src/game/pieces/winchPiece.ts';
 import { LINE_HOP } from '../../src/game/lineReach.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { netBotStep } from './netBot.ts';
+import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 import { DIVE, bodyMeets, diveBody, underLip, type DivePhase, type DiveRow } from '../../src/game/dive.ts';
@@ -2732,7 +2733,7 @@ export class FirstTimerRun {
     const st = this.sim.stage as Stage;
     this.direct = Math.hypot((st.exitTotemX || this.sim.p.x) - this.sim.p.x, (st.exitTotemY ?? this.sim.p.y) - this.sim.p.y);
     if (!pts) {
-      let route = findRoute(st, [], { spurs: PAD_SKILL.outBack });
+      let route = findRoute(asIfThere(st), [], { spurs: PAD_SKILL.outBack }); // (asIfThere: steps and pads that come and go are a way on, ENG-W5H)
       // (the engine's own copy of a stage with puzzle rooms or Dot's pulley is changed as it loads, and the check cannot follow it: the
       // route is then traced on the stage as built, the same roll and setting, as the inspector traces it, round 5 2026-10-29)
       // (a tower the inspector cannot trace: the stage's own laid route, each turn's climb where its vine stands (towerRoute.ts), before
@@ -2751,7 +2752,7 @@ export class FirstTimerRun {
       const legsLaid = (st as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'legs';
       const tower = takesTowerRoute(st, this.sim.p, route.traced) || legsLaid || down ? towerRoutePts(st, this.sim.p) : null;
       this.onTower = !!tower;
-      if (route.traced === 'failed' && !tower) route = findRoute(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy'), [], { spurs: PAD_SKILL.outBack });
+      if (route.traced === 'failed' && !tower) route = findRoute(asIfThere(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy')), [], { spurs: PAD_SKILL.outBack });
       pts = tower ?? (route.traced === 'failed' ? [] : sampleRoute(route).map((s) => ({ x: s.x, y: s.y, ...(s.seg.kind === 'rope' ? { rope: true } : {}) })));
       // (no route the inspector can trace: the straight line from the spawn to the shrine gives him a way to head, and the run is marked)
       if (!pts.length && st.exitTotemX) {
