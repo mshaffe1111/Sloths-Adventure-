@@ -3,7 +3,7 @@
  * that no room is done without its piece; tools/engine/d59fly.ts sweeps them all.
  */
 import { RealPlay, type Pad } from '../realPlay.ts';
-import { build59 } from './level59.ts';
+import { build59, type Built59 } from './level59.ts';
 import type { Setting } from './lay.ts';
 import type { W5Play } from '../w5Play.ts';
 
@@ -44,4 +44,13 @@ export function fly59(s: Setting, room: string, plan: Plan, wait: number, stay: 
     if (rooms.at < 0 && t > 1) return up > 0 ? 'MADE' : 'out';
   }
   return 'time';
+}
+
+/** the level's own way as the bots take a route: a point every 24 px, as towerRoute.ts samples a tower's. The tracer cannot follow a way a chair or a light makes,
+ *  so whoever plays 5-9 with a bot hands it this (firsttimer.ts `route`) */
+export function route59(way: Built59['way']): Array<{ x: number; y: number; rope?: true }> {
+  return [...way.slice(1).flatMap((b, i) => {
+    const a = way[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24));
+    return Array.from({ length: n }, (_, j) => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n, ...(b.rope ? { rope: true as const } : {}) }));
+  }), { x: way[way.length - 1].x, y: way[way.length - 1].y }];
 }

@@ -7,6 +7,7 @@ import { setDifficulty } from '../../src/game/difficulty.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { ROOMS_TOY } from '../../src/game/direct/roomsHarness.ts';
 import { build59 } from '../../src/game/direct/level59.ts';
+import { route59 } from '../../src/game/direct/level59Harness.ts';
 import type { Setting } from '../../src/game/direct/lay.ts';
 import type { W5Play } from '../../src/game/w5Play.ts';
 const { CAST_BOTS } = await import('../inspect/castBots.ts');
@@ -20,14 +21,7 @@ const settings = (bot: string) => (Object.keys(CAST_BOTS[bot]) as Setting[]).fil
 // (the whole level is the real 5-9; a few of its rooms are laid on the rooms toy's id)
 const id = only ? ROOMS_TOY : '5-9';
 if (only) DIRECT_LEVELS[id] = { id, layouts: [{ normal: build59('normal', only).layout, easy: build59('easy', only).layout }] };
-/** the level's own way (level59.ts `way`), a point every 24 px, as towerRoute.ts samples a tower's: the tracer cannot follow a way a chair or a flower makes */
-const routeOf = (s: Setting) => {
-  const c = build59(s, only).way;
-  return [...c.slice(1).flatMap((b, i) => {
-    const a = c[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24));
-    return Array.from({ length: n }, (_, j) => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n, ...(b.rope ? { rope: true as const } : {}) }));
-  }), { x: c[c.length - 1].x, y: c[c.length - 1].y }];
-};
+const routeOf = (s: Setting) => route59(build59(s, only).way);
 // (he starts and ends ON a floor of the level, on both settings: 12-22, Easy's start was 100 px under the ground, and no maker's check says so)
 for (const s of ['normal', 'easy'] as const) {
   const L = build59(s, only).layout, on = (q: { x: number; floor: number }) => L.beats.some((b) => (b.floors ?? []).some((f) => q.x >= f.x0 && q.x <= f.x1 && Math.abs(f.y - q.floor) < 1));
