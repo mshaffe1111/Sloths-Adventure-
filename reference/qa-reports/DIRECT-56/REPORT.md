@@ -1,28 +1,29 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
-**STATE:** the level is whole and settled at eee66e2fb89047a2e3e1d575195b3b998f515aa2 (the level file has not moved since). For the lead to play.
+**STATE:** the level is whole and settled at 6406f3addb23bd9bfb36193fa78be3d1f2a5a454 (the level file has not moved since). For the lead to play.
 **EXACT NEXT STEP:** read the whole unit suite on that head, then the rest of the bar ("Still owed" below).
 
 ## The level in ten lines
-1 the carving, a hop. 2 a broken bough or the dip; the first cloth. 4 Dot pulls a drawer. 5 a butler in the way with a cup; the pour over a long cloth (the pin under it); the first
+1 the carving, a hop. 2 a broken bough or the dip; the first cloth. 4 Dot pulls a drawer. 5 a butler in the way with a cup, and a gap past him; the pour over a long cloth (the pin under it); the first
 dash, cold tea. 6 Dot whips a cloth off; the ride over the water; the broken boughs and a cup on the last; the hot dash, two butlers. 7 tea for the flower (cold: caught, he sits);
 a second ride under a pour; the last boughs, all crumbling; a second flower, hot. 8 the long room: two tables, two butlers, the drawer between their pours; the brave way over the
 tops has a heart. **8b the last two butlers, out of step: the hardest place, 85% through, its flag just before it.** 9 the last table, the pot with his name, the last butler, home.
 
-## What it costs (CHECKED, tools/difficulty/levelcost.ts, seeds 1-12, on eee66e2f)
+## What it costs (CHECKED, tools/difficulty/levelcost.ts, seeds 1-12, logs/levelcost-6406f3ad.txt)
 | | tries lost, median | target | hardest place |
 |---|---|---|---|
-| kid, Normal | 2.5 (2 to 6) | 4 | the last two butlers, 27% of all |
-| adult, Normal | 1.5 (0 to 3) | 2 | the last two butlers, 43% |
+| kid, Normal | 3 (0 to 7) | 4 | the last two butlers, 25% of all |
+| adult, Normal | 1.5 (0 to 3) | 2 | the last two butlers, 35% |
 | kid and adult, Easy | 0 (0 to 0) | 0 to 1 | none |
 
-Every kid and adult play finishes with nobody put past anything. **The kid is under target.** Straight runs over 700 px: two, the start and the walk home (the two named rests).
+Every kid and adult play finishes with nobody put past anything. **Both are under target.** One expert play of 12 (Normal, seed 2) fell in behind the first drawer eight times and
+was put past. Straight runs over 700 px: two, the start and the walk home (the two named rests).
 How fair the dashes are (tools/window56.ts): the longest safe spell to start in is 2.5 s, 2.1 s, 1.4 s, and 1.0 s at the last two butlers (Normal).
 
 ## The lines (page plays, logs/trace-*)
 On a save that has done Worlds 1 to 4 (every phone that gets here): each line once, whole, in order. "He pours wherever you are" speaks only after 8 s without the flower.
-The tool prints LATE where a line starts over 600 px past where it is laid: "I am." and "the rudest thing" wait for a moment, not a place; the pour's lesson comes 34 to 62 px over, while
-he stands at that butler's cloth.
+Traced on 36884968, the head before the gap past the cup butler. The tool prints LATE where a line starts over 600 px past where it is laid: "I am." and "the rudest thing" wait for a
+moment, not a place, and it prints MISSING for the hint on Easy, where nobody needs it.
 **On a brand-new save it is not clean:** the hop's own lesson cuts "Be rude" short; in two plays of four it came back late and "I am." and the pour's lesson were not shown (f7e65d9b).
 
 ## What changed
@@ -33,7 +34,7 @@ he stands at that butler's cloth.
 - Changed in my own level test as the level grew, none looser: the list of open water now holds both bough runs.
 
 ## Rough, named
-- The kid's 2.5 against 4. The adult bots of odd seeds read every pour perfectly, so more tea does not reach them.
+- The kid's 3 against 4, the adult's 1.5 against 2. The adult bots of odd seeds read every pour perfectly, so more tea does not reach them.
 - Two butlers whose ranges meet can stand half over each other for a moment (the long room, the hot dash).
 - A ground step under about 220 px wide with a drop beside it is painted as a sawn-off trunk (the engine's art): my ledges are 230 px or more.
 
