@@ -1,0 +1,36 @@
+JOB 1's tests on the merged head 5e0cb1038, one process each
+=== src/game/w5Kit.test.ts
+# pass 14
+# fail 0
+=== src/game/w5Stage54.test.ts
+# pass 12
+# fail 0
+=== src/game/w5Order.test.ts
+not ok 4 - 5-4: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+# pass 25
+# fail 1
+=== src/game/w5Teach.test.ts
+# pass 2
+# fail 0
+=== src/game/w5Fair.test.ts
+# pass 9
+# fail 0
+=== src/game/badges.test.ts
+# pass 28
+# fail 0
+=== src/game/w5Soft.test.ts
+# pass 11
+# fail 0
+=== src/game/w5QA5.test.ts
+# pass 9
+# fail 0
+=== src/game/dotTips.test.ts
+# pass 14
+# fail 0
+=== src/game/gen2/worlds/w5.test.ts
+# pass 6
+# fail 0
+=== src/game/w5Stages.test.ts
+# pass 13
+# fail 0
+EXIT 0

@@ -1,0 +1,21 @@
+ENG-W5A drawcheck on the toy 5-81 (DRAWCHECK_SCENARIOS), head bf6b5a329, clean worktree
+draw check: 5-81 at q0, upright and sideways, 4 spots each
+[port 19:55:14] 5-81 port 97s 4 spots, 31 counted frames, 79 sites 
+[land 19:55:18] 5-81 land 96s 4 spots, 31 counted frames, 81 sites 
+
+✗ 5-81 port
+  ✗ gradients 3.00 at spot 3 (x 3430) > limit 2
+      src/game/w5Look.ts:1440 (drawShrineArt) 0.52/frame  | const lg = ctx.createRadialGradient(lx, ground - lh * 0.52, 2, lx, ground - lh * 0.52, 34)
+      src/game/w5Look.ts:1454 (drawShrineArt) 0.26/frame  | const dg = ctx.createRadialGradient(dx, dy, 2, dx, dy, h * 0.2);
+✗ 5-81 land
+  ✗ gradients 3.00 at spot 3 (x 3430) > limit 2
+      src/game/w5Look.ts:1440 (drawShrineArt) 0.45/frame  | const lg = ctx.createRadialGradient(lx, ground - lh * 0.52, 2, lx, ground - lh * 0.52, 34)
+      src/game/w5Look.ts:1454 (drawShrineArt) 0.23/frame  | const dg = ctx.createRadialGradient(dx, dy, 2, dx, dy, h * 0.2);
+  note shrunkOver2_5x 4.00 at spot 1 (x 1425) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.03/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.19/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+FAIL: 2 breach(es) (152 s; raw results in /tmp/drawcheck-SizKNd)
+EXIT 1

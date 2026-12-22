@@ -80,11 +80,11 @@ for (const id of ['5-1', '5-2', '5-3'] as const) {
   });
 }
 
-test("5-1: the first tree's carving, the table set for two with its card and its soft chairs, gently taught, and the jumping spiders", () => {
+test("5-1: the first tree's carving, the table set for two with its card and its soft chairs (soft seats: w5Soft.test.ts), and the jumping spiders", () => {
   for (const s of SEEDS) {
     const st = build('5-1', s);
     const x = w5(st);
-    assert.equal(x.gentle, true, 'the stillness is taught gently in 5-1');
+    assert.ok(!('gentle' in x), 'one rule for the whole world: no gentle stillness lesson (ENG-W5A)');
     const carving = x.carvings![0];
     assert.deepEqual(carving.lines, ['POKEY.', 'DON\'T', 'SIT.', 'M.']);
     assert.ok(carving.x <= 760 && carving.trunk && !x.carvings!.slice(1).length, 'it opens on the first tree');
@@ -110,7 +110,6 @@ test("5-2: Dot's rules, the threads and their sleeping spiders, the cakes, the B
   for (const s of SEEDS) {
     const st = build('5-2', s);
     const x = w5(st);
-    assert.ok(!x.gentle);
     const rules = hinted(st, W5_HINTS.s52rules.old)!;
     assert.ok(rules.x < 300, 'the rules first');
     assert.ok(hinted(st, W5_HINTS.s52chair.old), 'You\'d be a very still chair');
@@ -145,7 +144,7 @@ test("5-3: the closing orchids: a harvest from their cups, closing sooner as it 
     const st = build('5-3', s);
     const x = w5(st);
     const inf = st.w5info;
-    assert.ok(!x.gentle && x.mood === 'gold' && x.petals);
+    assert.ok(x.mood === 'gold' && x.petals);
     const orchids = x.orchids!;
     assert.ok(orchids.length >= 20 && inf.rows.length >= 6, `seed ${s}: ${orchids.length} orchids, ${inf.rows.length} rows`);
     // every orchid: fair (open long enough, never shut for long), a ledge while open or shivering, none while shut; its cup's flowers in it

@@ -968,12 +968,13 @@ export function drawSilkSheet(ctx: CanvasRenderingContext2D, x0: number, x1: num
  * and wraps of thread from the ground up, each with a dark edge so it reads in the golden light. QA v198 could not see it on him (the
  * thin white loops were lost against his fur and the gold), so being stuck seemed to come from nowhere.
  */
-export function drawSilkOnPokey(ctx: CanvasRenderingContext2D, x: number, y: number, silk: number, t: number) {
+export function drawSilkOnPokey(ctx: CanvasRenderingContext2D, x: number, y: number, silk: number, t: number, splat = true) {
   if (silk <= 0.02) return;
   const k = Math.min(1, silk);
   // painted (Matt 2026-10-29, repeating effects are painted; it was a code veil, strands and stroked wrap rings): the web splat pinning
-  // his feet to the ground, and the cocoon's wrapped silk (bossFx.ts) climbing him from the feet up as it takes hold, breathing a touch
-  drawFx(ctx, 'webSplat', x, y + 3, 54 + 30 * k, { ay: 0.6, alpha: Math.min(1, k * 2.2) * 0.95 });
+  // his feet to the ground (`splat`: not on a seat narrower than it, w5Play.ts), and the cocoon's wrapped silk (bossFx.ts) climbing him
+  // from the feet up as it takes hold, breathing a touch
+  if (splat) drawFx(ctx, 'webSplat', x, y + 3, 54 + 30 * k, { ay: 0.6, alpha: Math.min(1, k * 2.2) * 0.95 });
   const ch = 96, cw = 50;
   const top = y + 2 - (8 + 58 * k);
   ctx.save();

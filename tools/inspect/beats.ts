@@ -275,7 +275,7 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
     // (a wrapped chair is the scenery of a guest who sat: it never pulls, w5Play.ts, so it is not something to do)
     if (c.wrapped) continue;
     const i = firstIn(samples, { x0: c.x - CHAIR.reach, x1: c.x + CHAIR.reach, y0: c.y - 90, y1: c.y + 40 });
-    if (i < 0) off('chairs'); else addAs('chairs', i, 'P', 'soft chair pulls (keep moving)');
+    if (i < 0) off('chairs'); else addAs('chairs', i, 'P', 'soft chair pulls (its seat is soft: do not stop in it)');
   }
   for (const c of w5?.cakes ?? []) {
     const i = firstIn(samples, { x0: c.x - 50, x1: c.x + 50, y0: c.y - 100, y1: c.y + 50 });
@@ -368,7 +368,7 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
   for (const r of stage.rivers ?? []) {
     span({ x0: r.x0, x1: r.x1, y0: -1e9, y1: 1e9 }, 1e9, 'Z', 'river crossing: read the logs', 1.0, 'rivers');
   }
-  for (const s of w5?.sheets ?? []) span({ x0: s.x0, x1: s.x1, y0: s.top - 20, y1: s.bottom + 20 }, 1e9, 'Z', 'silk sheet: do not stop', 0, 'silk sheets');
+  for (const s of w5?.sheets ?? []) span({ x0: s.x0, x1: s.x1, y0: s.top - 20, y1: s.bottom + 20 }, 1e9, 'Z', 'silk sheet (the Seamstress watches it)', 0, 'silk sheets');
   // (a LAID chase, any world: chase.ts ChaseLay on the stage, run by pieces/chasePiece.ts. Each stretch is pressure; its living forks
   // are not. And its rolling nuts and fruit, rolling.ts RollSpec: each a beat where it meets him, from rollMeetX to
   // its drop, a nut a hop, a fruit a pass under (do nothing, keep running: timed). The quiet line read 1-8's K3 as 18.2 s of nothing

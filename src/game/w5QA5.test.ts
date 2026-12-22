@@ -195,7 +195,7 @@ test('the pouch scene\'s lines are said once: a line that gives way or is cut af
   const q2 = new GuideQueue();
   q2.push(line, 0);
   q2.tick(700, env);
-  const warn = engineGuideLine(W5_TEACH.sit, '5-5', { dot: true })!;
+  const warn = engineGuideLine(W5_TEACH.sat, '5-5', { dot: true })!;
   q2.push(warn, 700 + readMs(line.text) * 0.8);
   assert.equal(q2.cur?.line.key, warn.key);
   let again = false;
@@ -252,40 +252,6 @@ test('5-4: the silk is taught in silk words, and the let-go follows the grab at 
 });
 
 // ───────────────────────────── 7. pulling free ─────────────────────────────
-
-test('5-4: with the Seamstress\'s lace on him at her sheet, one slide back and forth frees him as surely as separate short slides', () => {
-  const patterns: Record<string, (i: number) => { left?: boolean; right?: boolean }> = {
-    // (one thumb sliding back and forth, as the touch layer reports it: right, nothing, left, nothing)
-    'one slide': (i) => [{ right: true }, {}, { left: true }, {}][Math.floor(i / 3) % 4],
-    'separate slides': (i) => (Math.floor(i / 5) % 2 ? {} : { right: true }),
-  };
-  for (const [name, pat] of Object.entries(patterns)) {
-    const sim = touch(new RealPlay('5-4', 1));
-    sim.safe = false;
-    const w5 = w5Of(sim);
-    const sm = w5.seamstresses![0];
-    const sh = w5.sheets![sm.sheet];
-    // (lingering at her sheet until her lace is on him)
-    sim.stand(sh.x1 - 60, G);
-    sim.frame({ right: true });
-    for (let i = 0; i < 30 * 6 && sim.e.w5.silk < 0.5; i++) sim.frame();
-    assert.ok(sim.e.w5.silk >= 0.5, `${name}: silk ${sim.e.w5.silk}`);
-    let free = -1;
-    for (let i = 0; i < 60 && free < 0; i++) {
-      sim.frame(pat(i));
-      if (sim.e.w5.silk <= 0) free = i;
-    }
-    assert.ok(free >= 0 && free < 30, `${name}: free after ${free} frames`);
-    // and she does not cast at him again while he pulls free
-    const silk0 = sim.e.w5.silk;
-    let most = silk0;
-    for (let i = 0; i < 60; i++) {
-      sim.frame(patterns['one slide'](i));
-      most = Math.max(most, sim.e.w5.silk);
-    }
-    assert.ok(most < 0.3, `${name}: back up to ${most.toFixed(2)} while wiggling`);
-  }
-});
 
 // ───────────────────────────── 8. the goal counter ─────────────────────────────
 

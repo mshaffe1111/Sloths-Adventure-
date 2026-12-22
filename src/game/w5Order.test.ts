@@ -234,10 +234,10 @@ function lessonsOf(id: Id, st: Built): Lesson[] {
     const sp = st.enemies.filter((e) => e.type === 'spider').sort((a, b) => a.x - b.x)[0];
     out.push({ name: 'the silk line', text: W5_TEACH.silk, at: inf.firstLine.x });
     out.push({ name: "Dot's fifth rule", text: W5_HINTS.s54admire.old, at: sheet0.x0 });
-    out.push({ name: 'the silk sheet', text: W5_TEACH.sheet, at: sheet0.x0 });
+    // (the silk sheet's own line and the Seamstress's were cut with their cost: the lead's ruling 12-21)
     // (two silk lines in a row: no line, the swing's own tip teaches the let-go; "Flick up at the front" was cut, the lead's sweep)
     void two;
-    out.push({ name: 'the Seamstress', text: W5_TEACH.seamstress, at: seam.x0 });
+    void seam;
     out.push({ name: 'the high bridge', text: W5_HINTS.s54high.old, at: step });
     out.push({ name: 'the jumping spider', text: W5_TEACH.spider, at: sp.x, reach: SPIDER5.sense });
     return out;
@@ -282,6 +282,8 @@ for (const id of ['5-1', '5-2', '5-3', '5-4'] as const) {
         }
         const reach = l.reach ?? REACH;
         if (s.x > l.at - reach) problems.push(`seed ${seed}: ${l.name}: said at x ${Math.round(s.x)}, ${Math.round(l.at - s.x)} px before it (old look)`);
+        // (a line with no new-look card, said in the old look only: 5-4's fifth rule, the lead's ruling 12-21, as s54chain)
+        if (!engineGuideLine(l.text, id, { dot: true })) continue;
         const n = shown.get(keyOf(id, l.text));
         // (a move tip for a move already done this stage is rightly not said in the new look)
         const done = l.move && (run.frames.find((f) => f.t >= s.t)?.moves[l.move] ?? 0) > 0;
@@ -400,7 +402,7 @@ test('5-1 in the real engine: each stump before the lesson climbed with one plai
   }
 });
 
-test('World 5: jumping again and again at a step, the stuck-helper speaks, and the silk waits while it does (5-1 and 5-2)', () => {
+test('World 5: jumping again and again at a step, the stuck-helper speaks, and standing on bark to read it costs nothing (5-1 and 5-2)', () => {
   for (const id of ['5-1', '5-2'] as const) {
     const st = build(id, 1);
     // a step one jump climbs (a plain stump), and one only the second jump climbs (a tall stump, after the lesson)
@@ -420,17 +422,15 @@ test('World 5: jumping again and again at a step, the stuck-helper speaks, and t
         sim.frame({ press: true, jump: true });
         for (let i = 0; i < 4; i++) sim.frame({ jump: true });
         for (let i = 0; i < 40; i++) sim.frame();
-        // (a long, puzzled pause: the silk starts to creep)
+        // (a long, puzzled pause)
         sim.wait(2.6);
         const s = sim.said.find((x) => (line === W5_STEP_HELP ? STEP_LINES : WALL_LINES).includes(x.text));
         if (s) saidAt = s.t;
       }
       assert.ok(saidAt > 0, `${id}: the help at the ${q.h} px step is said`);
-      // after it, the stillness waits: he can stand and read it, and the silk's warning does not come over it
-      const n = sim.said.length;
+      // after it, he can stand and read it: bark holds nothing (ENG-W5A: the stillness rule retired)
       sim.wait(5);
-      const after = sim.said.slice(n).map((s) => s.text);
-      assert.ok(!after.includes(W5_TEACH.sit) && !after.includes(W5_TEACH.wrapGentle) && !after.includes(W5_TEACH.wrapped), `${id}: ${after.join(' | ')}`);
+      assert.equal(sim.e.w5.held, false, `${id}: nothing holds him on bark`);
       assert.equal(sim.p.hp, hp, `${id}: no heart lost while she says it`);
       assert.equal(sim.e.w5.silk, 0, `${id}: no silk on him while she says it`);
     }

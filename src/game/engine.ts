@@ -79,7 +79,7 @@ import { NET, netBeside, netGrab, netVault, stepNetStill, stepOnNet, type Net } 
 import { drawNets } from './netArt.ts';
 import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
-import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
+import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from './glide.ts';
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
@@ -136,7 +136,7 @@ import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFo
 import { drawGlowSky } from './glowSkyArt.ts';
 import { glowView } from './glow.ts';
 import { zoneState } from './zones.ts';
-import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing, ZONE_BODY_UP } from './zones.ts';
+import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing, ZONE_BODY_UP, type Zone } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, MIST_LOOK, W4Play } from './w4Play.ts';
@@ -416,7 +416,6 @@ export const STEP_UP = { min: 20, max: 96, near: 14 } as const;
 export const FACE_NEAR = 90;
 /** World 5: how far over a ledge's edge the lip's hoist puts his body (px past the face), so a foot is on it (the floor check wants ~8) */
 export const LIP_IN = 13;
-const STUCK_HOLD = 7;
 
 /** what the shrine says when Pokey steps into it, one line per world in its own voice (polish report ST-5: it said "SANCTUARY UNLOCKED!
  * VICTORY!" on every stage of every world, and World 10's fortress is no sanctuary) */
@@ -582,6 +581,11 @@ export class GameEngine {
   private skills: Set<SkillId>;
   /** Leaf Glide: the rules' state, and how far the leaf is spread (0 folded .. 1 open) */
   private glide = newGlide();
+  /** THE GLIDE-IN (GeneratedStage.arrive, ENG-W5B): while set, he is arriving on his leaf, held gliding for him until his first touch or
+   *  his landing; no lesson, tip or story line starts until it ends. `wind` the gust lane's look drawn round him (no real wind zone) */
+  private arriving: { vx: number; land: number; floor: number; wind: Zone } | null = null;
+  /** the glide-in ended this game time (his landing or his first touch): for the tests and the bots */
+  arrivedAt = -1;
   private glideOpen = 0;
   /** for the glide sound: whether the leaf was open last frame, and the time to the next little flutter */
   private glideHeard = false;
@@ -1464,7 +1468,8 @@ export class GameEngine {
     this.passTips = [];
     this.pushLogs = this.platforms.filter((pl) => !!pl.push && !pl.art); // (a pushed boulder is World 4's to paint: w4Play.ts)
     this.w4 = this.proto?.w4 ? new W4Play(this.proto.w4, this.platforms, this.vines) : null;
-    this.w5 = this.proto?.w5 ? new W5Play(this.proto.w5, this.platforms, this.vines) : null;
+    // (World 5's pieces, and soft ground wherever a stage lays it: w5Kit.ts SOFT)
+    this.w5 = this.proto?.w5 || this.platforms.some((q) => q.soft) ? new W5Play(this.proto?.w5 ?? {}, this.platforms, this.vines) : null;
     this.moments.length = 0;
     this.startCast();
     // (every world, the generated stages too, Gemini G4: not Meeca's stage, the boss arenas or Dot's flight)
@@ -1591,6 +1596,7 @@ export class GameEngine {
     //  real stage carrying proto.follow threw in the constructor; ENG-23's toys started it again after, on a made engine)
     this.startFollow();
     this.leads = (this.proto?.leads ?? []).map((row) => ({ row, l: newLed(row) }));
+    this.startArrive();
 
     // Initialize Camera
     this.camera = {
@@ -2275,9 +2281,12 @@ export class GameEngine {
     }
 
     this.panelTick();
-    this.lessonTick();
+    // (the glide-in: no lesson starts until he has landed; his first touch or his landing ends it)
+    if (this.arriving) this.stepArrive();
+    if (!this.arriving) this.lessonTick();
     // the puzzle kit reads the intents again (puzzlePlay.ts control): a tap by a piece uses it, and carrying, the jump and kick throw
     if (this.kit) this.kitControls();
+    if (this.w5) this.w5Controls();
     // a vine field's pods, its torn clusters' fall and its gates (fieldPlay.ts)
     if (this.field) {
       if (this.knocked > 0) this.knocked = this.player.grounded ? 0 : this.knocked - dt;
@@ -2302,6 +2311,8 @@ export class GameEngine {
     const underX = under?.x;
     this.camFocus = null;
     this.camFrame = null;
+    // (the glide-in: the view holds where he will land, framed with him, stepArrive)
+    if (this.arriving) this.frameArrive();
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
       this.humStep();
@@ -3205,6 +3216,12 @@ export class GameEngine {
             // (warm air is taught in Dot's bubble by 4-7's own line)
           }
         }
+        // (the glide-in: held gliding for him, at the leaf's speed, drifting on the gust lane, until his first touch or his landing)
+        if (this.arriving) {
+          this.glide.on = true;
+          p.vy = Math.min(p.vy, GLIDE.fallSpeed);
+          p.vx = this.arriving.vx;
+        }
         this.glideOpen += ((this.glide.on ? 1 : 0) - this.glideOpen) * Math.min(1, dt * 16);
         if (this.glide.on) this.statGlideSec += dt;
         if (p.grounded) this.glideOpen = 0;
@@ -3827,7 +3844,7 @@ export class GameEngine {
       // line nobody saw is not lost for good)
       // (a rolled stage's tip waits for his feet inside its section's height band, in the air or not: StageHint.band, R-165.236)
       const feet = p.y + p.height;
-      const due = p.swim ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on))));
+      const due = p.swim || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on))));
       for (const h of due) {
         h.shown = true;
         if (h !== due[due.length - 1]) continue;
@@ -6118,8 +6135,7 @@ export class GameEngine {
   }
   /**
    * the engine lines Dot has shown since the last frame (guideShown.ts, audit C-03): the recorder's `dot` moment is logged for each, and
-   * a stuck helper's line is given now: its watch is told (not again this stage), and in World 5 the stillness waits while she says it
-   * (her help is read, not the silk's warning over it)
+   * a stuck helper's line is given now: its watch is told (not again this stage)
    */
   private takeShown() {
     for (const text of takeGuideShown()) {
@@ -6129,7 +6145,6 @@ export class GameEngine {
       if (i < 0) continue;
       const s = this.stuckSent.splice(i, 1)[0];
       s.watch.told();
-      this.w5?.holdStill(STUCK_HOLD);
       recorder.event(s.ev, s.x);
     }
   }
@@ -9721,12 +9736,14 @@ export class GameEngine {
     // Render Hero Sloth
     heroClipsLive(true);
     // (and in World 5 a wobble while he pulls against the silk on him: w5Play.ts wobble)
+    // (and on a World 5 trolley's seat, drawn down into the cushion: w5Play.ts drawSink)
     const vs = drawnOff(this.vineSettle, this.player.x, this.player.y, this.player.climbing);
     const drawOff = (this.mc ? this.meecaOff : this.wallOff) + (this.w5?.wobble(this.gameTime) ?? 0) + vs.x;
-    const shiftOff = Math.abs(drawOff) > 0.3 || Math.abs(vs.y) > 0.3;
+    const drawDy = vs.y + (this.w5?.drawSink ?? 0);
+    const shiftOff = Math.abs(drawOff) > 0.3 || Math.abs(drawDy) > 0.3;
     if (shiftOff) {
       ctx.save();
-      ctx.translate(drawOff, vs.y);
+      ctx.translate(drawOff, drawDy);
     }
     // carrying, throwing or setting down: Matt's carry poses (puzzlePlay.ts drawPokey)
     // (Meeca's stage: her own sheet draws her carrying, in the chair and on the silk: meecaArt.ts meecaPose)
@@ -9754,7 +9771,8 @@ export class GameEngine {
     else if (mossWash) withWash(ctx, mossWash, this.player.x - 64, this.player.y - 120, 128, 132, (c) => drawHeroSloth(c, this.player, this.gameTime));
     else if (rig) {
       const hp = this.player;
-      drawGroundShadow(ctx, rig, this.platforms, hp.x, hp.y, 30 * (hp.ducking ? 1.3 : 1.05));
+      // (not on a World 5 trolley's seat: the cushion is narrower than the shadow, which hung in the air past it, the lead 12-21)
+      if (!hp.noShadow) drawGroundShadow(ctx, rig, this.platforms, hp.x, hp.y, 30 * (hp.ducking ? 1.3 : 1.05));
       drawBackGlow(ctx, rig, hp.x, hp.y - 38, 78, 0.13);
       if (this.quality === 0 && polishTier() === 0 && !pskip('lit')) drawLit(ctx, rig, dpr * this.zoom, hp.x, hp.y, (c) => drawHeroSloth(c, hp, this.gameTime));
       else drawHeroSloth(ctx, hp, this.gameTime);
@@ -9817,6 +9835,8 @@ export class GameEngine {
     });
 
     drawZoneEffects(ctx, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
+    // (the glide-in's gust lane, drawn only: World 4's painted wind round him as he comes in)
+    if (this.arriving) drawZoneEffects(ctx, [this.arriving.wind], { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
 
     // Render Floating Combat Texts (in 3-10's dark they come after the Prowler is drawn back over it, so he never hides them)
     // (World 5's come after its golden light and the sleepy veil, below, which washed them out: "TRAY AWAY!" went unread, QA 5-2)
@@ -11583,6 +11603,63 @@ export class GameEngine {
    * the spiders they wake, the sheets, the orchids and the cocoons. Sleepy (a cake, the steam) or silk-stuck, he walks slower; a chair's
    * tug is a push like the wind's.
    */
+  /**
+   * THE GLIDE-IN (GeneratedStage.arrive, direct/lay.ts ARRIVE): entered or restarted from its start (a new engine), he begins high at the
+   * left edge on his open leaf, drifting right; a respawn at a flag never comes here. Any stage whose data asks for it; no stage id
+   */
+  private startArrive() {
+    const a = this.currentStage.arrive;
+    if (!a) return;
+    Object.assign(this.player, { x: a.x, y: a.y, vx: a.vx, vy: GLIDE.fallSpeed, grounded: false, facing: 1, jumpsLeft: 0 });
+    this.glide.on = true;
+    this.glideOpen = 1;
+    // (World 4's gust lane's look round him, from the edge to past the landing: drawn only, never a push)
+    const wind = { kind: 'wind', arrow: false, x0: 0, x1: a.land + 260, top: a.y - 200, bottom: a.floor - 40, baseY: a.floor - 60, dir: 1, period: 1e6, warn: 0.001, active: 1e6 - 0.002, force: a.vx, offset: -1 } as unknown as Zone;
+    this.arriving = { vx: a.vx, land: a.land, floor: a.floor, wind };
+  }
+
+  /** the glide-in, each frame before physics: his first touch (any thumb) or his landing ends it, and he is the player's */
+  private stepArrive() {
+    const a = this.arriving!;
+    const s = this.input.state, p = this.player;
+    if (p.grounded || s.left || s.right || s.up || s.down || s.jumpPressed || s.jumpHeld || s.punchPressed || s.kickPressed || p.climbing || p.isVineSwinging) {
+      this.arriving = null;
+      this.arrivedAt = this.gameTime;
+      return;
+    }
+  }
+
+  /** the glide-in's frame: him and the floor where he will land, together (camFrame, set after the frame's reset) */
+  private frameArrive() {
+    const a = this.arriving!, p = this.player;
+    // (his head and the landing floor, a little under it: where both fit, both are held; sideways, the floor comes in as he comes down)
+    const f = { x0: Math.max(0, Math.min(p.x, a.land) - 140), x1: a.land + 220, y0: p.y - 100, y1: a.floor + 30 };
+    const cf = this.camFrame as Box | null;
+    this.camFrame = cf ? { x0: Math.min(cf.x0, f.x0), x1: Math.max(cf.x1, f.x1), y0: Math.min(cf.y0, f.y0), y1: Math.max(cf.y1, f.y1) } : f;
+  }
+
+  /** his thumb this frame, for World 5's soft seats (read before a seat that holds him takes it), and whether it is a fresh tap or flick */
+  private w5Steer: -1 | 0 | 1 = 0;
+  private w5Poke = false;
+  private w5PokeWas = false;
+  /**
+   * World 5's soft seats (w5Play.ts, w5Kit.ts SOFT): the wiggle is read from his thumb first; while a seat holds him (sinking in, held,
+   * popping off) his steering, jumping and attacks are not his, as in the puzzle kit's trap chair (kitControls)
+   */
+  private w5Controls() {
+    const inp = this.input.state;
+    this.w5Steer = inp.left && !inp.right ? -1 : inp.right && !inp.left ? 1 : 0;
+    const poke = inp.punchPressed || inp.jumpPressed || inp.kickPressed;
+    this.w5Poke = poke && !this.w5PokeWas;
+    this.w5PokeWas = poke;
+    if (!this.w5!.held) return;
+    Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
+    this.jumpBufferTimer = 0;
+    this.upIntent = 0;
+    this.climbAssist = 0;
+    this.atkQueue = null;
+  }
+
   private stepW5(dt: number) {
     const p = this.player;
     const id = this.currentStage.config.id;
@@ -11591,7 +11668,10 @@ export class GameEngine {
     const out = this.w5!.step(dt, {
       t: this.gameTime,
       player: p,
-      steer: s.left && !s.right ? -1 : s.right && !s.left ? 1 : 0,
+      // (his thumb as w5Controls read it, before a seat holding him took it)
+      steer: this.w5Steer,
+      poke: this.w5Poke,
+      easy: this.easy,
       // (the spiders crouch only in full view: the real view at every orientation, viewportWidth being the CSS width over the zoom)
       view: { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight },
       platforms: this.platforms,
@@ -11599,16 +11679,16 @@ export class GameEngine {
       enemies: this.enemies,
       punch: p.punching && (p.attackU ?? 1) < 0.6 ? { x: p.x + p.facing * 40, y: p.y - 40 } : null,
       swing: this.swingId,
-      hurt: (dir) => {
-        this.damagePlayer(1);
-        if (dir) p.vx = dir * 200;
-      },
       tip: (key, text, seconds) => {
-        if (tipHeard(id, key)) return;
+        // (none while he glides in: it waits for his landing, ENG-W5B)
+        if (this.arriving || tipHeard(id, key)) return;
         markTipHeard(id, key);
         this.guide(text, seconds);
       },
       clearTip: () => this.clearGuide(),
+      clearTipIf: (text) => {
+        if (this.stageHint?.text === text) this.clearGuide();
+      },
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
       rescue: () => {
@@ -11625,6 +11705,7 @@ export class GameEngine {
         else if (kind === 'tray') sound.playHitImpact();
         else if (kind === 'crack') sound.playPunch();
         else if (kind === 'free') sound.playCritterRescued();
+        else if (kind === 'roll') sound.playLog();
         else sound.playWhoosh();
       },
     });

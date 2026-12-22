@@ -1,0 +1,15 @@
+ENG-W5A drawcheck on the toy 5-81 (DRAWCHECK_SCENARIOS), merged head f6f4d3706, clean worktree
+draw check: 5-81 at q0, upright and sideways, 4 spots each
+[land 19:59:42] 5-81 land 105s 4 spots, 32 counted frames, 78 sites 
+[port 19:59:43] 5-81 port 109s 4 spots, 32 counted frames, 76 sites 
+
+✓ 5-81 port
+✓ 5-81 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 1425) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (176 s; raw results in /tmp/drawcheck-iO2ubU)
+EXIT 0

@@ -58,6 +58,13 @@ import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BUD_TOY, budToyLayout } from './direct/budHarness.ts';
 import { SHADE_TOY, shadeToyLayout } from './direct/shadeHarness.ts';
 import { STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
+import { SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
+import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
+import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
+import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
+import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
+import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -363,6 +370,17 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   rocks: { id: ROCKS_TOY, layout: rocksToyLayout, from: '4-1', cfg: { asides: false } },
   mossSpray: { id: MOSS_SPRAY_TOY, layout: mossSprayToyLayout, from: '4-1', cfg: { asides: false } },
   edge: { id: EDGE_TOY, layout: edgeToyLayout, from: '4-1', cfg: { asides: false } },
+  // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
+  soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },
+  stumps: { id: STUMP_TOY, layout: stumpToyLayout, from: '5-1', cfg: { asides: false } },
+  // (5-1's other pieces, ENG-W5B: on 5-1's config too)
+  trolley: { id: TROLLEY_TOY, layout: trolleyToyLayout, from: '5-1', cfg: { asides: false } },
+  glide: { id: ARRIVE_TOY, layout: arriveToyLayout, from: '5-1', cfg: { asides: false } },
+  props: { id: PROPS_TOY, layout: propsToyLayout, from: '5-1', cfg: { asides: false } },
+  orchids: { id: SHY_TOY, layout: shyToyLayout, from: '5-1', cfg: { asides: false } },
+  rows: { id: ROWS_TOY, layout: rowsToyLayout, from: '5-1', cfg: { asides: false } },
+  pond: { id: POND_TOY, layout: pondToyLayout, from: '5-1', cfg: { asides: false } },
+  pool: { id: POOL_TOY, layout: poolToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

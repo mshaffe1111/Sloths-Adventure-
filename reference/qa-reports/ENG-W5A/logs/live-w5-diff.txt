@@ -1,0 +1,167 @@
+live World 5 (5-M, 5-1..5-10), castRun as castBots.ts (liveBots.mts), seeds 1-12, kid/adult/child/middle (both) + expert (normal) = 108 runs a stage
+base c5c433d56 vs head ce8cb290e (JOB 1 rule; the later commits change words, the Seamstress and the stump kind, none of a bot's way through)
+5-M: pass 0->0/108, rescues 0->0, runs with a strand 108->108, ended stranded 108->108, old sheds (normal) 0, head sits 0 wiggle-frees 0, rows moved 0
+5-1: pass 107->108/108, rescues 1->0, runs with a strand 9->7, ended stranded 0->0, old sheds (normal) 2, head sits 0 wiggle-frees 0, rows moved 26
+5-2: pass 108->108/108, rescues 0->0, runs with a strand 2->3, ended stranded 0->0, old sheds (normal) 7, head sits 0 wiggle-frees 0, rows moved 20
+5-3: pass 18->17/108, rescues 0->0, runs with a strand 0->0, ended stranded 0->0, old sheds (normal) 0, head sits 0 wiggle-frees 0, rows moved 11
+5-4: pass 58->58/108, rescues 79->79, runs with a strand 73->73, ended stranded 0->0, old sheds (normal) 2, head sits 0 wiggle-frees 0, rows moved 1
+5-5: pass 0->0/108, rescues 124->124, runs with a strand 108->108, ended stranded 0->0, old sheds (normal) 1, head sits 0 wiggle-frees 0, rows moved 7
+5-6: pass 50->50/108, rescues 113->113, runs with a strand 50->50, ended stranded 0->0, old sheds (normal) 0, head sits 0 wiggle-frees 0, rows moved 0
+5-7: pass 103->101/108, rescues 7->7, runs with a strand 11->11, ended stranded 0->0, old sheds (normal) 27, head sits 0 wiggle-frees 0, rows moved 41
+5-8: pass 4->4/108, rescues 680->680, runs with a strand 104->104, ended stranded 9->9, old sheds (normal) 0, head sits 0 wiggle-frees 0, rows moved 0
+5-9: pass 78->77/108, rescues 4->4, runs with a strand 9->6, ended stranded 0->0, old sheds (normal) 20, head sits 0 wiggle-frees 0, rows moved 46
+5-10: pass 104->104/108, rescues 4->4, runs with a strand 11->11, ended stranded 0->0, old sheds (normal) 0, head sits 0 wiggle-frees 0, rows moved 0
+COUNTS stages 11 rows 1188 moved 152; stages made unbeatable 0; NEW stranded ends 0 (5-M 108 and 5-8 9 end stranded in BOTH trees: inherited)
+moved rows (base -> head):
+('5-1', 'child', 'easy', 1) {'hits': (7, 3), 'lives': (1, 0)}
+('5-1', 'child', 'easy', 2) {'hits': (2, 1)}
+('5-1', 'child', 'easy', 3) {'hits': (6, 1)}
+('5-1', 'child', 'easy', 4) {'hits': (4, 3)}
+('5-1', 'child', 'easy', 5) {'hits': (0, 2)}
+('5-1', 'child', 'easy', 6) {'hits': (3, 4)}
+('5-1', 'child', 'easy', 7) {'hits': (1, 0)}
+('5-1', 'child', 'easy', 9) {'hits': (2, 3)}
+('5-1', 'child', 'easy', 12) {'hits': (2, 3)}
+('5-1', 'child', 'normal', 1) {'strands': (1, 0), 'hits': (7, 3), 'lives': (1, 0)}
+('5-1', 'child', 'normal', 2) {'strands': (2, 1), 'hits': (3, 4)}
+('5-1', 'child', 'normal', 3) {'hits': (4, 0)}
+('5-1', 'child', 'normal', 4) {'strands': (1, 2)}
+('5-1', 'child', 'normal', 5) {'pass': (False, True), 'rescues': (1, 0), 'strands': (2, 0), 'hits': (10, 4), 'lives': (2, 0)}
+('5-1', 'child', 'normal', 6) {'strands': (0, 1), 'hits': (11, 5), 'lives': (2, 0)}
+('5-1', 'child', 'normal', 7) {'strands': (1, 0), 'hits': (7, 0), 'lives': (1, 0)}
+('5-1', 'child', 'normal', 8) {'hits': (0, 5)}
+('5-1', 'child', 'normal', 9) {'hits': (4, 0)}
+('5-1', 'child', 'normal', 10) {'strands': (0, 1), 'hits': (4, 7), 'lives': (0, 1)}
+('5-1', 'child', 'normal', 11) {'strands': (1, 0)}
+('5-1', 'child', 'normal', 12) {'strands': (1, 2), 'hits': (4, 0)}
+('5-1', 'kid', 'normal', 9) {'hits': (2, 1)}
+('5-1', 'middle', 'normal', 2) {'hits': (0, 1)}
+('5-1', 'middle', 'normal', 3) {'hits': (0, 1)}
+('5-1', 'middle', 'normal', 4) {'hits': (0, 1)}
+('5-1', 'middle', 'normal', 10) {'hits': (0, 1)}
+('5-2', 'child', 'easy', 3) {'hits': (4, 1)}
+('5-2', 'child', 'easy', 4) {'hits': (2, 3)}
+('5-2', 'child', 'easy', 6) {'hits': (0, 7)}
+('5-2', 'child', 'easy', 7) {'hits': (4, 2)}
+('5-2', 'child', 'easy', 9) {'hits': (4, 3)}
+('5-2', 'child', 'easy', 10) {'hits': (7, 11)}
+('5-2', 'child', 'easy', 11) {'hits': (0, 2)}
+('5-2', 'child', 'easy', 12) {'hits': (3, 1)}
+('5-2', 'child', 'normal', 1) {'hits': (1, 3)}
+('5-2', 'child', 'normal', 2) {'hits': (5, 3)}
+('5-2', 'child', 'normal', 3) {'hits': (3, 0)}
+('5-2', 'child', 'normal', 4) {'strands': (3, 2), 'hits': (1, 0)}
+('5-2', 'child', 'normal', 5) {'hits': (0, 4)}
+('5-2', 'child', 'normal', 6) {'hits': (0, 4)}
+('5-2', 'child', 'normal', 7) {'hits': (0, 3)}
+('5-2', 'child', 'normal', 9) {'hits': (25, 52), 'lives': (3, 9)}
+('5-2', 'child', 'normal', 10) {'hits': (2, 3)}
+('5-2', 'child', 'normal', 11) {'hits': (6, 8)}
+('5-2', 'child', 'normal', 12) {'hits': (7, 1), 'lives': (1, 0)}
+('5-2', 'middle', 'normal', 4) {'strands': (0, 1)}
+('5-3', 'child', 'easy', 4) {'hits': (3, 0)}
+('5-3', 'child', 'easy', 6) {'hits': (0, 2)}
+('5-3', 'child', 'easy', 7) {'hits': (1, 0)}
+('5-3', 'child', 'easy', 8) {'hits': (2, 0)}
+('5-3', 'child', 'easy', 9) {'hits': (0, 1)}
+('5-3', 'child', 'easy', 10) {'hits': (2, 1)}
+('5-3', 'child', 'normal', 1) {'hits': (1, 2)}
+('5-3', 'child', 'normal', 6) {'hits': (3, 0)}
+('5-3', 'child', 'normal', 9) {'hits': (4, 0)}
+('5-3', 'child', 'normal', 10) {'hits': (3, 1)}
+('5-3', 'middle', 'easy', 10) {'end': ('shrine', 'sealed door'), 'pass': (True, False)}
+('5-4', 'child', 'normal', 8) {'hits': (0, 2)}
+('5-5', 'child', 'easy', 1) {'hits': (2, 1)}
+('5-5', 'child', 'easy', 7) {'hits': (0, 2)}
+('5-5', 'child', 'easy', 12) {'hits': (1, 0)}
+('5-5', 'child', 'normal', 1) {'hits': (1, 4)}
+('5-5', 'child', 'normal', 2) {'strands': (2, 1)}
+('5-5', 'child', 'normal', 7) {'hits': (11, 7), 'lives': (2, 1)}
+('5-5', 'child', 'normal', 12) {'hits': (1, 0)}
+('5-7', 'adult', 'easy', 6) {'hits': (0, 1)}
+('5-7', 'adult', 'easy', 9) {'hits': (2, 0)}
+('5-7', 'adult', 'normal', 12) {'hits': (1, 2)}
+('5-7', 'child', 'easy', 1) {'hits': (0, 1)}
+('5-7', 'child', 'easy', 2) {'hits': (6, 4)}
+('5-7', 'child', 'easy', 3) {'hits': (2, 5)}
+('5-7', 'child', 'easy', 4) {'hits': (2, 3)}
+('5-7', 'child', 'easy', 5) {'strands': (0, 2), 'hits': (5, 3)}
+('5-7', 'child', 'easy', 6) {'hits': (3, 5)}
+('5-7', 'child', 'easy', 7) {'hits': (6, 2)}
+('5-7', 'child', 'easy', 9) {'hits': (10, 6), 'lives': (1, 0)}
+('5-7', 'child', 'easy', 10) {'hits': (3, 2)}
+('5-7', 'child', 'easy', 12) {'hits': (9, 7)}
+('5-7', 'child', 'normal', 2) {'pass': (True, False), 'rescues': (0, 1), 'strands': (1, 2), 'hits': (8, 17), 'lives': (1, 3)}
+('5-7', 'child', 'normal', 3) {'hits': (0, 15), 'lives': (0, 2)}
+('5-7', 'child', 'normal', 4) {'hits': (6, 12)}
+('5-7', 'child', 'normal', 5) {'rescues': (2, 1), 'strands': (5, 2), 'hits': (5, 4), 'lives': (1, 0)}
+('5-7', 'child', 'normal', 6) {'rescues': (2, 1), 'strands': (3, 2), 'hits': (19, 2), 'lives': (3, 0)}
+('5-7', 'child', 'normal', 7) {'strands': (2, 0), 'hits': (1, 3)}
+('5-7', 'child', 'normal', 8) {'strands': (5, 4), 'hits': (14, 10)}
+('5-7', 'child', 'normal', 9) {'hits': (30, 3), 'lives': (5, 0)}
+('5-7', 'child', 'normal', 10) {'pass': (True, False), 'rescues': (0, 1), 'hits': (25, 0), 'lives': (4, 0)}
+('5-7', 'child', 'normal', 11) {'hits': (0, 1)}
+('5-7', 'child', 'normal', 12) {'hits': (18, 16), 'lives': (3, 2)}
+('5-7', 'expert', 'normal', 9) {'hits': (3, 0)}
+('5-7', 'expert', 'normal', 10) {'hits': (3, 2)}
+('5-7', 'kid', 'easy', 3) {'hits': (0, 2)}
+('5-7', 'kid', 'easy', 6) {'hits': (0, 4)}
+('5-7', 'kid', 'easy', 9) {'hits': (3, 4)}
+('5-7', 'kid', 'normal', 1) {'hits': (1, 0)}
+('5-7', 'kid', 'normal', 8) {'hits': (1, 0)}
+('5-7', 'kid', 'normal', 9) {'hits': (0, 1)}
+('5-7', 'kid', 'normal', 12) {'hits': (2, 1)}
+('5-7', 'middle', 'easy', 3) {'hits': (0, 2)}
+('5-7', 'middle', 'easy', 7) {'hits': (2, 1)}
+('5-7', 'middle', 'easy', 9) {'hits': (3, 0)}
+('5-7', 'middle', 'normal', 4) {'hits': (5, 1)}
+('5-7', 'middle', 'normal', 5) {'hits': (3, 0)}
+('5-7', 'middle', 'normal', 7) {'hits': (1, 3)}
+('5-7', 'middle', 'normal', 10) {'hits': (1, 0)}
+('5-7', 'middle', 'normal', 12) {'hits': (2, 0)}
+('5-9', 'adult', 'normal', 10) {'hits': (1, 0)}
+('5-9', 'child', 'easy', 1) {'hits': (1, 2)}
+('5-9', 'child', 'easy', 2) {'hits': (1, 0)}
+('5-9', 'child', 'easy', 3) {'hits': (4, 1)}
+('5-9', 'child', 'easy', 4) {'hits': (6, 7)}
+('5-9', 'child', 'easy', 5) {'hits': (0, 1)}
+('5-9', 'child', 'easy', 7) {'end': ('sealed door', 'shrine'), 'pass': (False, True), 'hits': (8, 2)}
+('5-9', 'child', 'easy', 8) {'hits': (6, 4)}
+('5-9', 'child', 'easy', 9) {'strands': (1, 0), 'hits': (2, 3)}
+('5-9', 'child', 'easy', 10) {'hits': (0, 3)}
+('5-9', 'child', 'easy', 11) {'hits': (0, 3)}
+('5-9', 'child', 'normal', 1) {'end': ('sealed door', 'shrine'), 'pass': (False, True), 'rescues': (1, 0), 'strands': (2, 0), 'hits': (10, 13)}
+('5-9', 'child', 'normal', 2) {'rescues': (1, 2), 'hits': (13, 6), 'lives': (2, 0)}
+('5-9', 'child', 'normal', 3) {'end': ('shrine', 'sealed door'), 'pass': (True, False), 'strands': (1, 0), 'hits': (2, 24), 'lives': (0, 4)}
+('5-9', 'child', 'normal', 4) {'pass': (False, True), 'rescues': (1, 0), 'strands': (2, 1), 'hits': (5, 2)}
+('5-9', 'child', 'normal', 5) {'pass': (True, False), 'rescues': (0, 2), 'strands': (4, 2), 'hits': (13, 3), 'lives': (2, 0)}
+('5-9', 'child', 'normal', 7) {'strands': (0, 1), 'hits': (6, 4)}
+('5-9', 'child', 'normal', 8) {'hits': (13, 14)}
+('5-9', 'child', 'normal', 9) {'strands': (2, 0), 'hits': (20, 26), 'lives': (3, 4)}
+('5-9', 'child', 'normal', 10) {'hits': (3, 9), 'lives': (0, 1)}
+('5-9', 'child', 'normal', 11) {'rescues': (1, 0), 'hits': (23, 37), 'lives': (3, 6)}
+('5-9', 'child', 'normal', 12) {'hits': (33, 4), 'lives': (6, 0)}
+('5-9', 'expert', 'normal', 3) {'end': ('shrine', 'sealed door'), 'pass': (True, False), 'hits': (0, 3)}
+('5-9', 'expert', 'normal', 4) {'hits': (1, 0)}
+('5-9', 'expert', 'normal', 5) {'hits': (2, 1)}
+('5-9', 'expert', 'normal', 7) {'hits': (1, 0)}
+('5-9', 'expert', 'normal', 10) {'hits': (3, 1)}
+('5-9', 'expert', 'normal', 11) {'hits': (4, 5)}
+('5-9', 'kid', 'easy', 5) {'hits': (0, 1)}
+('5-9', 'kid', 'normal', 1) {'end': ('sealed door', 'shrine'), 'pass': (False, True), 'hits': (2, 1)}
+('5-9', 'kid', 'normal', 3) {'hits': (2, 1)}
+('5-9', 'kid', 'normal', 4) {'hits': (2, 7), 'lives': (0, 1)}
+('5-9', 'kid', 'normal', 5) {'end': ('shrine', 'sealed door'), 'pass': (True, False), 'hits': (2, 3)}
+('5-9', 'kid', 'normal', 10) {'hits': (1, 2)}
+('5-9', 'middle', 'easy', 1) {'hits': (0, 2)}
+('5-9', 'middle', 'easy', 3) {'hits': (0, 1)}
+('5-9', 'middle', 'easy', 4) {'hits': (1, 2)}
+('5-9', 'middle', 'easy', 5) {'hits': (0, 1)}
+('5-9', 'middle', 'easy', 7) {'hits': (2, 0)}
+('5-9', 'middle', 'easy', 12) {'hits': (1, 2)}
+('5-9', 'middle', 'normal', 1) {'hits': (2, 0)}
+('5-9', 'middle', 'normal', 2) {'hits': (1, 0)}
+('5-9', 'middle', 'normal', 3) {'end': ('shrine', 'sealed door'), 'pass': (True, False), 'hits': (2, 0)}
+('5-9', 'middle', 'normal', 6) {'hits': (3, 2)}
+('5-9', 'middle', 'normal', 8) {'hits': (3, 1)}
+('5-9', 'middle', 'normal', 11) {'hits': (5, 2)}

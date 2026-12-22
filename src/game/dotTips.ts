@@ -72,7 +72,12 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'hint.4-8.knot': 'knot',
   'hint.4-8.tear': 'netting',
   // World 5 (its things, w5Lines.ts W5_THING_TIPS: a reminder of one is the same thing)
-  'w5.still': 'stillness',
+  'w5.soft': 'soft',
+  // (held in a seat: its own thing, so the wiggle is said on Tips the first time he sits, after the soft line was heard)
+  'w5.sat': 'softSeat',
+  'w5.stump': 'stump',
+  'w5.trolley': 'trolley',
+  'w5.bloom': 'bloom',
   'w5.chair': 'chair',
   'hint.5-2.rules': 'chair',
   'w5.cake': 'cake',
@@ -81,14 +86,12 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'w5.pot': 'pot',
   'w5.thread': 'thread',
   'hint.5-2.doze': 'dozing',
-  'w5.sheet': 'sheet',
   'w5.orchid': 'orchid',
   'w5.sway': 'orchid',
   'w5.cocoon': 'cocoon',
   'w5.silk': 'silk',
   'hint.5-4.chain': 'silk',
   'w5.spider': 'spider',
-  'w5.seamstress': 'seamstress',
   'w5.hummed': 'hum',
   'w5.steam': 'pot',
   // World 6 (gen2: its lines have no rows, so they are keyed by their words)
