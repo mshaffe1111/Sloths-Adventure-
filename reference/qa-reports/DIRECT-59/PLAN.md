@@ -50,7 +50,7 @@ Now, with the eight stand-ins: no room asks for much, so no number here means an
 | 8, if it is fair | 1 / 0 or 1 | two flowers, moved to stand before 11 |
 | 9, 10 | 0 or 1 / 0 | the joke does it |
 | 11 THE CRUX | 2 or 3 / 1 or 2 | the last leap goes from 24 px up to 125 px up, across 274: a run, a second jump and the leaf, about 77% of the best flight there is. Easy keeps 24 px |
-**Runs that ask nothing, over 700 px:** the foot, 1,000 px (becomes stairs with gaps and the butler's cup). The way from room 7 to room 10, about 1,220 px with the empty room in it:
+**Runs that ask nothing, over 700 px:** the foot, 1,000 px: DONE, its stairs are broken by two gaps over a hollow (nobody is stranded: logs/stairwell-broken-foot.txt); the butler's cup comes with the join. The way from room 7 to room 10, about 1,220 px with the empty room in it:
 named story rest one. The top, 1,000 px: story rest two, cut to 5 s.
 **The brave way:** the golden post: take it, and 10 and 11 are one room.
 

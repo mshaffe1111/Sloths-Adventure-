@@ -64,7 +64,7 @@ const standIn = (name: string, door: number, steps: ReadonlyArray<[number, numbe
  *  landing, back left over his own head, up the vine, out through a ceiling, and on up to the last table */
 export const WELL = {
   foot: 3300, height: 3600, width: 5740, spawn: 160, exit: 5560,
-  seating: [1000, 135], cakes: [1440, 355], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [2940, 2100], same: [3860, 2140], last: [4300, 2360],
+  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [2940, 2100], same: [3860, 2140], last: [4300, 2360],
 } as const;
 
 export function build59(_s: Setting, only?: readonly string[]): { layout: DirectLayout; rooms: Array<{ name: string; x0: number; x1: number }> } {
@@ -94,10 +94,14 @@ export function build59(_s: Setting, only?: readonly string[]): { layout: Direct
   const flag = (x: number, up: number) => ({ x, floor: y(up) });
   const at = (id: Exclude<keyof typeof WELL, 'foot' | 'height' | 'width' | 'spawn' | 'exit'>) => put(id, W[id][0], y(W[id][1]), ROOMS_59[id]);
 
-  beats.push({ name: 'the foot of the stairs, and the bough over them', x0: 0, x1: 1000, floors: [g(0, 400, 0), g(400, 600, 45), g(600, 800, 90), g(800, 1000, 135), t(450, 760, 210)], flags: [flag(900, 135)] });
+  // (the stairs are broken twice: 125 px, then 145 px and higher, and a hollow under both. A fall is the climb back out, by a step at each gap's near side)
+  beats.push({
+    name: 'the broken stairs', x0: 0, x1: 1000,
+    floors: [g(0, 390, 0), g(390, 515, -80), g(515, 660, 45), g(660, 730, -30), g(730, 805, -80), g(805, 1000, 105)], flags: [flag(900, 105)],
+  });
   at('seating');
   at('cakes');
-  beats.push({ name: 'the first landing', x0: 1880, x1: 2200, floors: [g(1880, 2040, 595), g(2040, 2200, 640)], flags: [flag(1960, 595)] });
+  beats.push({ name: 'the first landing', x0: 1880, x1: 2200, floors: [g(1880, 2040, 565), g(2040, 2200, 640)], flags: [flag(1960, 565)] });
   at('tune');
   // (up two steps at its far end, and back left along the bough over the way he came)
   beats.push({ name: 'the turn', x0: 2640, x1: 3120, floors: [g(2640, 2800, 840), g(2800, 2900, 900), g(2900, 3060, 960), g(3060, 3120, 1300), t(2640, 2830, 960)], flags: [flag(2980, 960)] });
