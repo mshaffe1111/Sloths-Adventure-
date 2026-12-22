@@ -1,0 +1,31 @@
+c2fb26a35bf181ec16bf44effca3743bb5828893
+WHAT 5-8 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 7, 167.5 s): 3, 26 s in all, 16% of the level  <- the rule: none but two named rests
+   x 1862 -> 2757 (y 1105 -> 1371): 886 px, 3.2 s; from jump over a drop to jump over a drop; in 10 of 12 plays
+   x 2914 -> 3719: 797 px, 3.1 s; from jump over a drop to jump over a drop; in 8 of 12 plays
+   x 22702 -> 26976 (y 908 -> 532): 4274 px, 20.1 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 2 to 3: TOO EASY; got there with no put-past 12/12; where: x 22079-22079 33% (soft fall, set back 1); x 17326-17326 33% (soft fall, set back 1); x 8006-8006 33% (soft fall, set back 1)
+   adult     0 (0-0)  target 1: TOO EASY; got there with no put-past 12/12
+   child     1 (0-2); got there with no put-past 12/12; where: x 12918-13431 25% (soft fall, set back 3); x 11638-11640 25% (soft fall, set back 3); x 7509-8003 17% (soft fall, set back 2)
+   middle    0 (0-1); got there with no put-past 12/12; where: x 9213-9213 50% (soft fall, set back 1); x 8007-8007 50% (soft fall, set back 1)
+   expert    0 (0-1); got there with no put-past 12/12; where: x 6137-6137 100% (soft fall, set back 1)
+3. THE CRUX (kid and adult): x 22079-22079, 1 tries in 24 plays (soft fall, set back 1); 87% through the level; 47 s after the flag or the put-back
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 9, 150.7 s): 5, 52 s in all, 35% of the level
+   x 2588 -> 3702: 1104 px, 6.9 s; from jump over a drop to jump over a drop; in 1 of 12 plays
+   x 10673 -> 11504: 825 px, 3.4 s; from on a leaf or petal that goes to on a leaf or petal that goes; in 12 of 12 plays
+   x 13456 -> 14241: 784 px, 13.5 s; from jump over a drop to on a leaf or petal that goes; in 12 of 12 plays
+   x 16092 -> 17804: 1703 px, 6.8 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 22529 -> 26977 (y 908 -> 555): 4448 px, 21.8 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 0 to 1: OK; got there with no put-past 12/12; where: x 6111-6111 100% (soft fall, set back 1)
+   adult     0 (0-1); got there with no put-past 10/12; where: x 13083-13084 100% (PUT PAST: the bot could not do it 2)
+   child     0 (0-1); got there with no put-past 12/12; where: x 21995-21995 50% (soft fall, set back 1); x 7507-7507 50% (soft fall, set back 1)
+   middle    0 (0-0); got there with no put-past 12/12
+3. THE CRUX (kid and adult): x 13083-13084, 2 tries in 24 plays (PUT PAST: the bot could not do it 2); 46% through the level; 12.7 s after the flag or the put-back
+
+EXIT 0

@@ -119,13 +119,13 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     if (asks[asks.length - 1]?.what !== what || t - asks[asks.length - 1].t > 3) asks.push({ what, x: Math.round(x), t: +t.toFixed(1) });
     open(x, y, t, what);
   };
-  let downs: Array<{ x: number; y: number; t: number; how: string }> = [], up = false, seenR = 0, wasOn: P | undefined, wasHeld = false;
+  let downs: Array<{ x: number; y: number; t: number; how: string; safe: number }> = [], up = false, seenR = 0, wasOn: P | undefined, wasHeld = false;
   const had = new Set<Any>();
   let nh = 0, ns = 0, nr = 0, nm = 0, room: string | undefined, roomWas: string | undefined;
-  const add = (t: number, x: number, y: number, why: string) => {
+  const add = (t: number, x: number, y: number, why: string, safe = safeAt) => {
     const w = lost.find((q) => Math.abs(q.t - t) < SAME);
     if (w) { if (!w.why.includes(why)) w.why += `, ${why}`; return; }
-    lost.push({ t: +t.toFixed(1), x: Math.round(x), y: Math.round(y), why, since: +(t - safeAt).toFixed(1), ...(room !== undefined ? { room } : {}) });
+    lost.push({ t: +t.toFixed(1), x: Math.round(x), y: Math.round(y), why, since: +(t - safe).toFixed(1), ...(room !== undefined ? { room } : {}) });
   };
   const r = firstTimer(stage, seed, CAST_BOTS[bot][setting]!, { cap: 1200, dotSetting: true, onFrame: (sim: RealPlay, bot: Any) => {
     const e = sim.e as Any, p = e.player, t = sim.t, plats = sim.platforms as unknown as P[];
@@ -175,7 +175,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
         ask('jump over a drop', air.x, air.y, air.t);
         open(p.x, p.y, t, 'jump over a drop');
       }
-      if (p.y - air.y > STOREY.down && (up || how !== 'stepped off')) downs.push({ x: air.x, y: air.y, t: air.t, how });
+      if (p.y - air.y > STOREY.down && (up || how !== 'stepped off')) downs.push({ x: air.x, y: air.y, t: air.t, how, safe: safeAt });
       air = null;
     }
     // (back up where he missed: what it cost him)
@@ -183,7 +183,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
       wasOn = on; wasHeld = held;
       downs = downs.filter((d) => {
         if (p.y > d.y + STOREY.back || (!up && Math.abs(p.x - d.x) > STOREY.across)) return true;
-        if (t - d.t >= STOREY.cost) add(d.t, d.x, d.y, `a storey lost, climbed again (${d.how})`);
+        if (t - d.t >= STOREY.cost) add(d.t, d.x, d.y, `a storey lost, climbed again (${d.how})`, d.safe);
         return false;
       });
     }
@@ -265,7 +265,7 @@ for (const setting of ['normal', 'easy']) {
     const n = R.map((r) => r.lost.length), m = median(n), t = T?.[b as 'kid' | 'adult'] ?? (setting === 'easy' && b === 'kid' && TARGET[stage] ? [0, 1] as [number, number] : undefined);
     // (a median of 12 plays can fall on a half: half a try either side of the table is in it)
     const verdict = !t ? '' : `  target ${t[0] === t[1] ? t[0] : `${t[0]} to ${t[1]}`}: ${m < t[0] - 0.5 ? 'TOO EASY' : m > t[1] + 0.5 ? 'TOO HARD' : 'OK'}`;
-    row.tries[b] = { m, target: t ?? null, clean: R.filter((q) => q.pass).length, of: R.length };
+    row.tries[b] = { m, target: t ?? null, clean: R.filter((q) => q.pass).length, of: R.length, all: R.reduce((a, q) => a + q.lost.length, 0), up: R.reduce((a, q) => a + q.lost.filter((l) => l.why.startsWith('a storey')).length, 0) };
     const top = spots(R).slice(0, 3), all = n.reduce((a, c) => a + c, 0);
     const worst = Math.max(0, ...R.map((r) => Math.max(0, ...spots([r]).map((q) => q.n))));
     console.log(`   ${b.padEnd(6)} ${String(m).padStart(4)} (${Math.min(...n)}-${Math.max(...n)})${verdict}${storeys(R)}; got there with no put-past ${R.filter((r) => r.pass).length}/${R.length}${all ? `; where: ${top.map((q) => `${q.room !== undefined ? `room ${q.room}, ` : ''}x ${q.x0}-${q.x1} ${Math.round((100 * q.n) / all)}% (${q.why})`).join('; ')}` : ''}${worst > 5 ? `  <- ${worst} tries at one spot in one play (5 at most)` : ''}${all >= R.length && top[0].n > all / 2 ? '  <- one spot takes more than half' : ''}`);

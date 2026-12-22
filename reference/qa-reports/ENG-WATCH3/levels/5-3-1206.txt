@@ -1,0 +1,35 @@
+b8ab1e3828dbe8ddd1f3eccfcf31069a3e22191d
+WHAT 5-3 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 8, 138.6 s): 3, 15 s in all, 11% of the level  <- the rule: none but two named rests
+   x 4237 -> 4993: 746 px, 3.3 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 7701 -> 8515: 805 px, 4.4 s; from on a crumbling floor to on a crumbling floor; in 6 of 12 plays
+   x 27930 -> 30713 (y 380 -> 1680): 2784 px, 7.7 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid     2.5 (0-6)  target 2 to 3: OK, of 30 in all 1 a storey climbed again; got there with no put-past 12/12; where: x 10359-10743 13% (soft fall, set back 4); x 27111-27627 13% (soft fall, set back 3, fall (pit) 1); x 21307-21811 13% (soft fall, set back 4)
+   adult     1 (0-3)  target 1: OK; got there with no put-past 12/12; where: x 21043-21307 40% (soft fall, set back 6); x 22259-22259 13% (soft fall, set back 2); x 23432-23432 13% (soft fall, set back 2)
+   child    12 (7-18), of 142 in all 9 a storey climbed again; got there with no put-past 12/12; where: x 24148-24598 15% (soft fall, set back 18, fall (pit) 4); x 11537-12057 13% (soft fall, set back 18); x 27103-27627 11% (soft fall, set back 12, fall (pit) 3)  <- 6 tries at one spot in one play (5 at most)
+   middle    3 (2-10), of 51 in all 2 a storey climbed again; got there with no put-past 12/12; where: x 24148-24590 14% (soft fall, set back 5, fall (pit) 2); x 20463-20471 12% (soft fall, set back 5, fall (pit) 1); x 21307-21811 10% (soft fall, set back 4, fall (pit) 1)
+   expert  3.5 (1-7), of 42 in all 1 a storey climbed again; got there with no put-past 12/12; where: x 24156-24598 21% (soft fall, set back 8, fall (pit) 1); x 11537-12057 17% (soft fall, set back 7); x 12657-13113 12% (soft fall, set back 5)
+3. THE CRUX (kid and adult): x 20970-21315, 10 tries in 24 plays (soft fall, set back 10); 72% through the level; 4.7 s after the flag or the put-back
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 2, 141.6 s): 9, 111 s in all, 78% of the level
+   x 623 -> 2112 (y 1240 -> 967): 1481 px, 7.3 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 2996 -> 6573: 3583 px, 16.2 s; from jump over a drop to on a crumbling floor; in 12 of 12 plays
+   x 7757 -> 8473: 707 px, 3.8 s; from on a crumbling floor to on a crumbling floor; in 12 of 12 plays
+   x 8714 -> 14427: 5706 px, 27.2 s; from on a crumbling floor to jump over a drop; in 12 of 12 plays
+   x 14913 -> 18661: 3739 px, 17.2 s; from jump over a drop to cookie that breaks; in 12 of 12 plays
+   x 19684 -> 20845: 1152 px, 4.3 s; from cookie that breaks to on a crumbling floor; in 12 of 12 plays
+   x 21239 -> 24982: 3733 px, 17.6 s; from on a crumbling floor to on a crumbling floor; in 12 of 12 plays
+   x 25887 -> 27902: 2006 px, 9 s; from cookie that breaks to jump over a drop; in 12 of 12 plays
+   x 27939 -> 30713 (y 386 -> 1680): 2774 px, 8.4 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there with no put-past 12/12
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-0); got there with no put-past 12/12
+   middle    0 (0-0); got there with no put-past 12/12
+3. THE CRUX: none. Nobody loses a try anywhere.
+
+EXIT 0

@@ -1,0 +1,28 @@
+c9a278bb61a4e7f94961eb4f008ca32ecc0a607f
+WHAT 5-6 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 9, 158.7 s): 2, 9 s in all, 6% of the level
+   x 243 -> 1358: 1106 px, 4.9 s; from the start to jump over a drop; in 12 of 12 plays
+   x 21248 -> 22343: 1095 px, 4 s; from cuppers to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       3 (2-5)  target 4: TOO EASY; got there with no put-past 12/12; where: x 18055-18627 38% (silk 14); x 10834-10889 32% (soft fall, set back 12); x 18657-18911 16% (silk 6)
+   adult     1 (0-3)  target 2: TOO EASY; got there with no put-past 12/12; where: x 10534-10891 71% (soft fall, set back 12); x 14249-14722 29% (silk 5)  <- one spot takes more than half
+   child     6 (4-11); got there with no put-past 11/12; where: x 10778-11369 44% (soft fall, set back 32, fall (water) 2); x 18058-18297 22% (silk 12, fall (silk) 3); x 10498-10543 9% (soft fall, set back 7)  <- 6 tries at one spot in one play (5 at most)
+   middle  2.5 (0-5); got there with no put-past 12/12; where: x 10798-11296 50% (soft fall, set back 14); x 18087-18602 14% (silk 4); x 14313-14792 14% (silk 3, fall (other), silk 1)
+   expert    1 (1-4); got there with no put-past 12/12; where: x 10833-11348 53% (soft fall, set back 10); x 14488-14781 21% (silk 4); x 18630-18906 16% (silk 3)  <- one spot takes more than half
+3. THE CRUX (kid and adult): x 10534-10891, 24 tries in 24 plays (soft fall, set back 24); 43% through the level  <- not in the last third; 2.5 s after the flag or the put-back
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 11, 132.8 s): 3, 14 s in all, 10% of the level
+   x 243 -> 1376: 1124 px, 5 s; from the start to jump over a drop; in 12 of 12 plays
+   x 1542 -> 2553: 1002 px, 4.7 s; from jump over a drop to cloths; in 2 of 12 plays
+   x 20968 -> 22056: 1088 px, 3.9 s; from cuppers to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there with no put-past 12/12
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-0); got there with no put-past 12/12
+   middle    0 (0-0); got there with no put-past 12/12
+3. THE CRUX: none. Nobody loses a try anywhere.
+
+EXIT 0

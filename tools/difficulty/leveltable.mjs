@@ -20,15 +20,23 @@ for (const lv of levels) {
   const head = at[lv] ?? git(root, 'rev-parse', 'FETCH_HEAD');
   // (the game and the tools only: a whole tree is 5 GB of old stills)
   if (!fs.existsSync(wt)) { git(root, 'worktree', 'add', '-q', '--no-checkout', '--detach', wt, head); git(wt, 'sparse-checkout', 'set', 'src', 'tools'); }
-  git(wt, 'checkout', '-q', '-f', '--detach', head);
+  git(wt, 'reset', '-q', '--hard'); git(wt, 'checkout', '-q', '-f', '--detach', head);
+  // (what the last table's patches added)
+  git(wt, 'clean', '-fdq', 'src', 'tools');
   if (!fs.existsSync(path.join(wt, 'node_modules'))) fs.symlinkSync(path.join(root, 'node_modules'), path.join(wt, 'node_modules'));
   const reg = fs.readFileSync(path.join(wt, 'src/game/direct/registry.ts'), 'utf8');
   if (!reg.includes(`level${n}.ts`)) { rows.push({ stage: lv, head, none: true }); continue; }
-  fs.copyFileSync(path.join(root, 'tools/difficulty/levelcost.ts'), path.join(wt, 'tools/difficulty/levelcost.ts'));
-  for (const p of patches) {
-    const ok = spawnSync('git', ['apply', p], { cwd: wt, encoding: 'utf8' });
-    if (ok.status) notes.push(`${lv}: ${path.basename(p)} NOT laid on (${spawnSync('git', ['apply', '-R', '--check', p], { cwd: wt }).status ? 'it does not apply' : 'it is in already'})`);
+  // (each patch by a three-way merge, in the order given; `name.5-6.patch` beside `name.patch` is that patch merged by hand for that lane, an
+  //  empty one means it is inside the one before. One that does not go on is left out whole, and the table says so)
+  const on = [];
+  const lay = (p) => fs.statSync(p).size === 0 || (spawnSync('git', ['apply', '--3way', p], { cwd: wt }).status === 0 && !spawnSync('git', ['diff', '--name-only', '--diff-filter=U'], { cwd: wt, encoding: 'utf8' }).stdout.trim());
+  const clear = () => { git(wt, 'reset', '-q', '--hard', head); git(wt, 'clean', '-fdq', 'src', 'tools'); };
+  for (const base of patches) {
+    if (/moon/.test(base) && !fs.existsSync(path.join(wt, 'src/game/w5Moon.ts'))) continue;
+    const own = base.replace(/\.patch$/, `.${lv}.patch`), p = fs.existsSync(own) ? own : base;
+    if (lay(p)) { on.push(p); git(wt, 'add', '-A', 'src', 'tools'); } else { clear(); for (const q of on) { lay(q); git(wt, 'add', '-A', 'src', 'tools'); } notes.push(`- ${lv}: ${path.basename(p)} does not go on this head: measured without it`); }
   }
+  fs.copyFileSync(path.join(root, 'tools/difficulty/levelcost.ts'), path.join(wt, 'tools/difficulty/levelcost.ts'));
   const f = path.join(wt, 'row.tmp.jsonl'), t0 = Date.now();
   fs.rmSync(f, { force: true });
   const run = spawnSync(process.execPath, ['--import', 'tsx', 'tools/difficulty/levelcost.ts', lv, '--seeds', seeds, '--row', f], { cwd: wt, encoding: 'utf8', maxBuffer: 1 << 26 });
@@ -39,10 +47,10 @@ for (const lv of levels) {
   console.error(`${lv} ${head.slice(0, 9)} ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 const tt = (t) => (t[0] === t[1] ? `${t[0]}` : `${t[0]}-${t[1]}`);
-const cell = (q) => { if (!q) return '-'; const T = q.target; return `${q.m}${T ? ` [${tt(T)}]${q.m < T[0] - 0.5 ? ' LOW' : q.m > T[1] + 0.5 ? ' HIGH' : ''}` : ''}${q.clean < q.of ? ` (${q.of - q.clean} stuck)` : ''}`; };
+const cell = (q) => { if (!q) return '-'; const T = q.target; return `${q.m}${T ? ` [${tt(T)}]${q.m < T[0] - 0.5 ? ' LOW' : q.m > T[1] + 0.5 ? ' HIGH' : ''}` : ''}${q.up ? `, ${q.up} of ${q.all} climbs` : ''}${q.clean < q.of ? ` (${q.of - q.clean} stuck)` : ''}`; };
 const out = [];
 for (const s of ['normal', 'easy']) {
-  out.push(`${s.toUpperCase()}, seeds ${seeds}: tries lost a play are medians, the target in [ ]; "stuck" = plays where the bot had to be put past a spot`, '',
+  out.push(`${s.toUpperCase()}, seeds ${seeds}: tries lost a play are medians, the target in [ ]; "climbs" = of all the tries lost, those that were a storey to climb again; "stuck" = plays where the bot had to be put past a spot`, '',
     `| level | head | straight | longest | kid | adult | child | middle |${s === 'normal' ? ' expert |' : ''} crux at | from its flag | share |`, `|---|---|---|---|---|---|---|---|${s === 'normal' ? '---|' : ''}---|---|---|`);
   for (const lv of levels) {
     const r = rows.find((q) => q.stage === lv && (q.none || q.broke || q.setting === s));

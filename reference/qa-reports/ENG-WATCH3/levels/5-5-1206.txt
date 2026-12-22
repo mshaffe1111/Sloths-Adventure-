@@ -1,0 +1,23 @@
+d1536086cb5d0dd24eb33a9c645b1f4c5c12b5bb
+WHAT 5-5 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 2, 178.4 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       3 (1-8)  target 3 to 4: OK, of 48 in all 11 a storey climbed again; got there with no put-past 10/12; where: x 18053-18516 33% (soft fall, set back 16); x 12778-12845 25% (soft fall, set back 12); x 17220-17255 17% (a storey lost, climbed again (jumped) 8)
+   adult     3 (2-10)  target 1 to 2: TOO HARD, of 47 in all 14 a storey climbed again; got there with no put-past 10/12; where: x 18050-18521 38% (soft fall, set back 15, fall (pit) 1); x 17217-17250 28% (a storey lost, climbed again (jumped) 13); x 12788-12835 26% (soft fall, set back 12)
+   child     5 (1-10), of 58 in all 10 a storey climbed again; got there with no put-past 12/12; where: x 12764-12863 33% (soft fall, set back 18, fall (pit) 1); x 17967-18517 22% (soft fall, set back 11, fall (pit) 2); x 16360-16368 10% (soft fall, set back 4, fall (pit) 2)
+   middle    4 (1-12), of 52 in all 11 a storey climbed again; got there with no put-past 12/12; where: x 12772-12863 35% (soft fall, set back 17, fall (pit) 1); x 18050-18489 21% (soft fall, set back 9, fall (pit) 2); x 17240-17255 13% (a storey lost, climbed again (jumped) 7)  <- 8 tries at one spot in one play (5 at most)
+   expert    3 (1-5), of 40 in all 9 a storey climbed again; got there with no put-past 12/12; where: x 18451-18499 25% (soft fall, set back 10); x 12720-12833 23% (soft fall, set back 9); x 17232-17264 20% (a storey lost, climbed again (jumped) 8)
+3. THE CRUX (kid and adult): x 18050-18521, 34 tries in 24 plays (soft fall, set back 31, fall (pit) 1); 84% through the level; 17.4 s after the flag or the put-back
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 11, 139.4 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-2)  target 0 to 1: OK; got there with no put-past 12/12; where: x 8806-8806 50% (soft fall, set back 1); x 19364-19364 50% (soft fall, set back 1)
+   adult     0 (0-3), of 7 in all 1 a storey climbed again; got there with no put-past 12/12; where: x 8820-8830 71% (soft fall, set back 5); x 19347-19347 14% (soft fall, set back 1); x 18035-18035 14% (a storey lost, climbed again (jumped) 1)
+   child     0 (0-2); got there with no put-past 12/12; where: x 8579-8616 60% (soft fall, set back 3); x 7495-7495 20% (soft fall, set back 1); x 16368-16368 20% (soft fall, set back 1)
+   middle    1 (0-2); got there with no put-past 12/12; where: x 8588-8616 77% (soft fall, set back 10); x 9221-9251 15% (soft fall, set back 2); x 19716-19716 8% (soft fall, set back 1)  <- one spot takes more than half
+3. THE CRUX (kid and adult): x 8806-8830, 6 tries in 24 plays (soft fall, set back 6); 47% through the level; 17.8 s after the flag or the put-back
+
+EXIT 0
