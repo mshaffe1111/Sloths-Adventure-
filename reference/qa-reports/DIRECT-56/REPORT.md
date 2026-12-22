@@ -1,23 +1,47 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
-**STATE:** the level is laid whole (beats 1 to 9) and harder as it goes. Waiting on three pieces: hot tea and the pour over the second ride (ENG-W5G), the Butler's voice
-and the timed hint (ENG-W5T).
-**EXACT NEXT STEP:** merge them, set `HOT` (src/game/direct/level56.ts) to the row field, lay the pour on ride 2, add the two lines, then the bar below on that head.
+**STATE:** the level is whole and settled at eee66e2fb89047a2e3e1d575195b3b998f515aa2 (the level file has not moved since). For the lead to play.
+**EXACT NEXT STEP:** read the whole unit suite on that head, then the rest of the bar ("Still owed" below).
+
+## The level in ten lines
+1 the carving, a hop. 2 a broken bough or the dip; the first cloth. 4 Dot pulls a drawer. 5 a butler in the way with a cup; the pour over a long cloth (the pin under it); the first
+dash, cold tea. 6 Dot whips a cloth off; the ride over the water; the broken boughs and a cup on the last; the hot dash, two butlers. 7 tea for the flower (cold: caught, he sits);
+a second ride under a pour; the last boughs, all crumbling; a second flower, hot. 8 the long room: two tables, two butlers, the drawer between their pours; the brave way over the
+tops has a heart. **8b the last two butlers, out of step: the hardest place, 85% through, its flag just before it.** 9 the last table, the pot with his name, the last butler, home.
+
+## What it costs (CHECKED, tools/difficulty/levelcost.ts, seeds 1-12, on eee66e2f)
+| | tries lost, median | target | hardest place |
+|---|---|---|---|
+| kid, Normal | 2.5 (2 to 6) | 4 | the last two butlers, 27% of all |
+| adult, Normal | 1.5 (0 to 3) | 2 | the last two butlers, 43% |
+| kid and adult, Easy | 0 (0 to 0) | 0 to 1 | none |
+
+Every kid and adult play finishes with nobody put past anything. **The kid is under target.** Straight runs over 700 px: two, the start and the walk home (the two named rests).
+How fair the dashes are (tools/window56.ts): the longest safe spell to start in is 2.5 s, 2.1 s, 1.4 s, and 1.0 s at the last two butlers (Normal).
+
+## The lines (page plays, logs/trace-*)
+On a save that has done Worlds 1 to 4 (every phone that gets here): each line once, whole, in order. "He pours wherever you are" speaks only after 8 s without the flower.
+The tool prints LATE where a line starts over 600 px past where it is laid: "I am." and "the rudest thing" wait for a moment, not a place; the pour's lesson comes 34 to 62 px over, while
+he stands at that butler's cloth.
+**On a brand-new save it is not clean:** the hop's own lesson cuts "Be rude" short; in two plays of four it came back late and "I am." and the pour's lesson were not shown (f7e65d9b).
 
 ## What changed
 - `src/game/direct/level56.ts` (new): the level, data only. `src/game/directLevel56.test.ts` (new): its nine tests.
 - `direct/registry.ts`, `protoStage.ts` (StagePlan, HAND_STAGES, its seconds: 5-6 was asking for five animal sheets it never draws), `stagePlan.ts` (its row).
 - Words: `dotLinesData.ts` (11 rows `say.5-6.*`), `pokeyJournal.ts`, `components/stageClue.ts`, `finds.ts` (the pin's hint). Gone: `way.5-6` and its row in `wayside.ts`.
-- Old 5-6 pinned by id, re-found: `bufferedJump.test.ts` (no stage lays a web now, so the engine's own web zone is laid on a floor), `stageSheets.test.ts` (the web rule asked of 5-8
-  as if it were no climb), `stageQuality.test.ts` (its 0.10.7 row kept in ROWS_0107). `reachMemo.test.ts` passes as it is.
+- Old 5-6 pinned by id, re-found: `bufferedJump.test.ts`, `stageSheets.test.ts`, `stageQuality.test.ts` (its 0.10.7 row kept in ROWS_0107). `reachMemo.test.ts` passes as it is.
+- Changed in my own level test as the level grew, none looser: the list of open water now holds both bough runs.
 
-## Harder as it goes (HARDER.txt)
-See the numbers in logs/ and the lead's table in the messages of 11:07 and 11:18 AM. Tools: `tools/tries56.ts` (tries lost, by bot and place), `tools/plain56.ts` (plain runs),
-`tools/window56.ts` (each dash's safe starts), `tools/drawer56.ts` (the drawer between pours), `tools/hop56.ts` (the hop by how long the thumb stays down).
+## Rough, named
+- The kid's 2.5 against 4. The adult bots of odd seeds read every pour perfectly, so more tea does not reach them.
+- Two butlers whose ranges meet can stand half over each other for a moment (the long room, the hot dash).
+- A ground step under about 220 px wide with a drop beside it is painted as a sawn-off trunk (the engine's art): my ledges are 230 px or more.
 
-## Found, not mine
-- `sfxGame.test.ts` "twelve puzzle sounds": the event 'roll' has no sound of its own. RED on ENG-W5G 28e1a4fef too.
-- `artUse.test.ts`: `doilyLong` and w10b `crate` (ENG-W5G's stand-ins) are drawn but still on the allow-list. RED on ENG-W5G 28e1a4fef too.
-- A ground step under about 220 px wide with a drop beside it is painted as a sawn-off trunk (the engine's art). My ledges are 230 px.
-- A square hole shows at the foot of some steps (ENG-STEPFOOT's).
-- A bot that lets go of the jump early falls at every gap of 150 px or more; a held thumb opens the leaf and lands (logs/hop-window.txt). For ENG-BOTS2.
+## Learned
+- A gap just past a single jump (165 px and 20 up) looks like one and is not: every adult fell once. Make it plainly a double (180 or more).
+- A lesson's first turn should cost nothing. With hot tea the first flower was the hardest place in the level, at 53%.
+- A card needs 4 s, which is 1,140 px at a run. Count a level's lines in that length before laying them; a line laid within 600 px of where he will stand and wait is never lost.
+- Trace lines on a save that has played the worlds before, and once on a new one.
+
+## Still owed on the final head
+The whole unit suite (running), castBots seeds 1-40 both settings (fake, then touch), pickupCheck both, the lock against the base, drawcheck and frame time against 4-3.
