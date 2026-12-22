@@ -111,9 +111,37 @@ Narrow banks open both sides on the real layouts, Normal: 5-1 20, 5-2 10, 5-3 0,
 STILLS: stills/w5-narrow-pillars-*.jpg, w5-5-1-x13160-pillars-and-mist-after.jpg. Rough: up close a pillar is two mirror images.
 A hung narrow bank's foot (5-9 x 1720) had two horns; round now, on the branch for J6.1 (2f246664).
 
-## 7. Still open: the ground's pacing and 5-7's arch top (J6.1)
-On the branch, NOT final. The arch's top is stills/w5-5-7-arch-mossy-top.jpg. Found with the pacing, older than it: while the zoom eased
-nothing was painted ahead of the view, so a roll in 4-3 and 6-1 upright drew every new column live.
+## 7. The ground's pacing (J6.1): candidate, NOT final
+**7c8c8ed312c71acc2b0e4fa4b016d35ef2f39629**, cut on t-eng-w5join aa880f998: one square a frame at a run instead of three, sooner only as the
+view closes in; squares ahead of him first; painted on while the zoom eases (older fault: 4-3 and 6-1 upright drew every new column of a
+roll live); the slid rock shaded on a canvas of its own size (5-1's painting frames 50 to 53 ms, now 45 to 48; 11 pictures, no pixel differs).
+
+| proof | result |
+|---|---|
+| same picture (64ec6baf): ten levels, both ways up | 3,323 squares, 1 differs, 2-7 sideways 18,5; 0 of 164 in two repeats; cause not proven. logs/ringproof-64ec6baf.txt |
+| missing squares | no leg worse; rolls 4-3 12 to 0, 6-1 15 to 0 (upright) |
+| ten films of 90 frames (1a9fad90) | 0 squares on screen not painted before. logs/ringfilm-1a9fad90.txt, films/ (three looked through whole) |
+| 4x throttle, run, upright, two runs each (64ec6baf) | typical 5-1 383, 393 to 181, 148 ms; 1-6 276, 271 to 110, 95. Worst 5-1 530, 517 to 459, 343; 1-6 494, 439 to 193, 193 |
+| the same, sideways, 5-1 | typical 328, 284 to 367, 233; worst 566, 490 to 979, 610: NO gain claimed on a run; roll 525, 565 to 278, 265 |
+| test files on 7c8c8ed3; tsc; generalitycheck | 51 of 51; clean; PASS |
+| drawcheck, a level of each world; lock, 102 stages | see "Last runs" |
+
+**Last runs:** drawcheck, lock and the 5-1 sideways runs were still going when this was written (3:47 PM).
+A false alarm of mine: at 3:15 PM I told the lead the pillars had doubled 5-1's painting time. I had compared two different 5-1s (29 banks
+and 93). On the same banks the pillars cost some 10%.
+
+## Open jobs, in the lead's order
+1. **5-1 sideways on a run**, before (aa880f998) and after (7c8c8ed3) in turn, three times each, 4x throttle, nothing else running: typical and
+   worst no worse than before by the median of three. If worse, find what upright has that sideways has not. A first place to look: when a
+   zoom comes to rest every square is painted again at its new scale, three a frame (sheetsSince and the ring), not yet at his pace.
+   `node tools/perf/ringproof.mjs <port> <out.json> sideways 5-1 4`. Only then is the hash final, to ENG-W5JOIN and the lead.
+2. **The rock's softer edge** (the lead's yes, World 5 only, release B): banks of 240 and wider keep a pale band with a visible inner edge and a
+   blunt foot (5-9 room 10). Same rock, same outline, no mud in the gold levels, no frame time. A sheet to the lead FIRST: one wide bank
+   each of 5-1, 5-4, 5-6 and 5-9, both ways up, before and after. The pillars' slow foot is drawEnd's cut and fade (246, 95).
+3. **Touching banks of the same height** (5-9 room 10: a 50 wide ledge, x 4120 to 4170, against the landing): the first's rock is painted over in
+   one straight line. Either draw them as one bank or have the level check refuse them by name: choose, tell the lead, and count such pairs
+   in the 102 stages. DIRECT-59 was asked to lay the two as one floor.
+Dropped: the arch's mossy top (5-7 has a log laid across it now).
 
 ## Owed
 - Worlds 6 to 10: each shows its own painted cracked piece from the start when it is rebuilt (add it to SHOWS_BREAK).
@@ -127,6 +155,7 @@ nothing was painted ahead of the view, so a roll in 4-3 and 6-1 upright drew eve
 - 8-1's bank end has a lighter blue panel with a straight right side, the same before and after.
 
 ## Learned
+- Before saying a change made something slower, time the old and the new on the same level: two builds can hold two different 5-1s.
 - A scan by a level's number reads the old generated stage until its laid level is joined: 5-6 to 5-9 counted wrong once; lay the level itself.
 - Taking away one fault can uncover another it hid (the mist's edge behind the frayed rock): look at the place again after the cure.
 - Commit only what has just run green: a new test went into a commit red, caught and put right before it was pushed.
