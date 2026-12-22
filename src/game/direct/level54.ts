@@ -163,15 +163,15 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   }));
 
   // ── FROM HERE A FALL COSTS (Normal: nothing under it; Easy: a soft bed and a vine back) ──
-  // 4b THE BROKEN BOUGH: two hops over the drop, the second wider and down
-  beat('4b the broken bark', 1010, (at) => {
-    const u1 = under(at, 670, 180, 310, 95), u2 = under(at, 645, 430, 562, 165);
+  // 4b THE BROKEN BOUGH: three hops over the drop, the second down
+  beat('4b the broken bark', 1200, (at) => {
+    const u1 = under(at, 670, 180, 310, 95), u2 = under(at, 645, 430, 562, 165), u3 = under(at, 690, 790, 920, 165);
     return {
-      floors: [ground(at(0), at(180), 670), ...(u1.floors ?? []), ground(at(310), at(430), 645), ...(u2.floors ?? []), ground(at(562), at(1010), 690)],
-      says: [{ x: at(150), text: LINES_54.admireDot, story: 'Dot' }, { x: at(900), text: LINES_54.hum, story: 'Pokey', on: 'pads:three:crossed' }], // (he hums it as he stops to listen to the five; at the first web Dot's lesson has the card to itself. Each line stands
+      floors: [ground(at(0), at(180), 670), ...(u1.floors ?? []), ground(at(310), at(430), 645), ...(u2.floors ?? []), ground(at(562), at(790), 690), ...(u3.floors ?? []), ground(at(920), at(1200), 690)],
+      says: [{ x: at(150), text: LINES_54.admireDot, story: 'Dot' }, { x: at(1090), text: LINES_54.hum, story: 'Pokey', on: 'pads:three:crossed' }], // (he hums it as he stops to listen to the five; at the first web Dot's lesson has the card to itself. Each line stands
       // where the one before is read by the time he is 600 px past it: dotGuide.ts LATE drops it unsaid further on)
-      flags: [f(at(100), 670), f(at(930), 690)], shyOrchids: [f(at(700), 690)],
-      petals: [...arc(at(245), 668, 75), petal(at(510), 655, 116), petal(at(720), 690), petal(at(850), 690)],
+      flags: [f(at(100), 670), f(at(1120), 690)], shyOrchids: [f(at(700), 690)],
+      petals: [...arc(at(245), 668, 75), petal(at(510), 655, 116), petal(at(640), 690), petal(at(855), 690, 112)],
     };
   });
   // 5 FIVE NOTES: the high D opens with the B; a bark post under the two, halfway
@@ -206,7 +206,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   lip('swing', 650);
   beat('7 a swing onto a note', 612, (at) => {
     const u = under(at, 650, 0, 612, 290);
-    return { floors: u.floors, climbs: u.climbs, lianas: [{ x: at(150), top: 250, bottom: 630 }], pads: [{ id: 'swing', at: leaves(at, 410, [130], TUNE_54.ding, 740) }], petals: [petal(at(300), 650, 110), petal(at(570), 740, 90)] };
+    return { floors: u.floors, climbs: u.climbs, lianas: [{ x: at(150), top: 250, bottom: 630 }], pads: [{ id: 'swing', at: leaves(at, 415, [118], TUNE_54.ding, 740) }], petals: [petal(at(300), 650, 110), petal(at(570), 740, 90)] };
   });
   // 7b DOWN INTO THE DUSK (the first of two rests, 5 s): it gets quiet, and long enough that no flight off the steps reaches the near tree. Dot says hers on the way in, his lands on the pull
   beat('7b down into the dusk', 1350, (at) => {

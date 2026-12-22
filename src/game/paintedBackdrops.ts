@@ -88,6 +88,7 @@ export function setBackdropStage(stageId: string | null): void {
   const world = Number(/^(\d+)-/.exec(stageId ?? '')?.[1] ?? 0);
   if (!world) return;
   const stem = backdropStem(world, stageId);
+  onlyStage(stem);
   if (stemFor(world) === stem) return;
   shown.set(world, stem);
   listeners.forEach((fn) => fn(world));
@@ -207,15 +208,31 @@ export function setsToDrop(order: readonly string[], keep: string, keepWorlds = 
   return drop;
 }
 
+const goneListeners = new Set<(set: PaintedSet) => void>();
+/** told of each set let go, so what was made from it is freed with it (scenery.ts: its fitted copies, about as big again) */
+export function onSetGone(fn: (set: PaintedSet) => void): () => void {
+  goneListeners.add(fn);
+  return () => goneListeners.delete(fn);
+}
+function drop(k: string): void {
+  const set = ready.get(k);
+  if (!set) return;
+  ready.delete(k);
+  const w = worldOf(k);
+  if (ownMid(k) && ![...ready.keys()].some((q) => worldOf(q) === w && ownMid(q))) canopyReady.delete(w);
+  if (![...ready.keys()].some((q) => worldOf(q) === w)) canopyReady.delete(-w);
+  goneListeners.forEach((fn) => fn(set));
+  listeners.forEach((fn) => fn(w));
+}
+/** a stage starts: it draws its own set and no other. The last stage's stayed beside it, with its fits about 100 MB (the menus and the
+ *  stories load theirs again when they are shown, as they do the first time) */
+function onlyStage(stem: string): void {
+  for (const k of [...ready.keys()]) if (k !== stem) drop(k);
+}
+
 /** drop the sets setsToDrop names (the Map keeps the order of use); `keep`, the one just decoded, is never dropped */
 function trim(keep: string) {
-  for (const k of setsToDrop([...ready.keys()], keep)) {
-    ready.delete(k);
-    const w = worldOf(k);
-    if (ownMid(k) && ![...ready.keys()].some((q) => worldOf(q) === w && ownMid(q))) canopyReady.delete(w);
-    if (![...ready.keys()].some((q) => worldOf(q) === w)) canopyReady.delete(-w);
-    listeners.forEach((fn) => fn(w));
-  }
+  for (const k of setsToDrop([...ready.keys()], keep)) drop(k);
 }
 
 /**

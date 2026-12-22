@@ -15,6 +15,8 @@ import { drawHurtBeds } from './hurtBeds.ts';
 import { drawHollowLog } from './w1NewArt.ts';
 import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
+import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
+import { shakeOffset as breakShake } from './spanArt.ts';
 import { drawW7SwingLiana, drawW7TempleWall, drawW7WallVines, HIGH_LEDGE, highLedge } from './w7TempleArt.ts';
 import { drawW7Face } from './w7FaceArt.ts';
 import { drawW810Face } from './w810FaceArt.ts';
@@ -29,7 +31,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, lipShadeRows, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, type DepthAt } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, type DepthAt } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -882,8 +884,8 @@ export function paintSpan(a: ArrayLike<number>, w: number, h: number): PaintSpan
   return out;
 }
 const spanCache = new Map<string, PaintSpan | null>();
-function measure(n: Name): PaintSpan | null {
-  const { img, f } = frameOf(n);
+const measure = (n: Name): PaintSpan | null => measureFrame(frameOf(n), n);
+function measureFrame({ img, f }: { img: HTMLImageElement; f: ProtoFrame }, n: string): PaintSpan | null {
   const key = `${img.src}#${n}`;
   if (spanCache.has(key)) return spanCache.get(key)!;
   let v: PaintSpan | null = null;
@@ -941,17 +943,27 @@ export function branchSlices(p: Pick<Platform, 'x' | 'width'>, span: PaintSpan |
   ];
 }
 
+/** a bough that shows it will break before he stands on it (dryBough.ts) */
+const showsBreak = (p: Platform): boolean => SHOWS_BREAK.has(kitWorld) && breaks(p);
 export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state: 'whole' | 'creak' | 'snapped', since: number): boolean {
   if (!protoArtReady()) return false;
   // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
   if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
+  // (a bough that will break, in a world that borrows World 1's log: the dry one, cracked before he stands on it, and its halves)
+  const dry = state !== 'whole' && showsBreak(p) && !KIT_FRAMES[kitWorld]?.branchCreak;
   const f = frameOf('branch').f;
   // the painted branch is thicker than the walkable strip: its top lines up with the platform top
   const h = Math.max(30, Math.min(54, (p.width * f.h) / f.w)) * (p.thick ?? 1);
   // the bark's top on the walkable top (2 px down, so his feet sink into the moss a touch rather than hover)
   const name: Name = state === 'creak' ? 'branchCreak' : 'branch';
-  const y = p.y + 2 - solidTop(name, 0.29) * h;
+  const own = dry ? dryBough('bough') : null;
+  const y = p.y + 2 - (own ? measureFrame(own, 'dry')?.top ?? 0.29 : solidTop(name, 0.29)) * h;
   if (state === 'snapped') {
+    const half1 = (n: 'snapL' | 'snapR', w: number, ht: number) => {
+      const d = dry ? dryBough(n) : null;
+      if (d) ctx.drawImage(d.img, d.f.x, d.f.y, d.f.w, d.f.h, -w * 0.5, 0, w, ht * 1.3);
+      else blit(ctx, n, -w * 0.5, 0, w, ht * 1.3);
+    };
     if (since > 1.4) return true;
     const drop = 0.5 * 2200 * since * since;
     const half = p.width / 2;
@@ -959,17 +971,17 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
     ctx.globalAlpha = Math.max(0, 1 - since / 1.4);
     ctx.translate(p.x + half * 0.5, y + drop);
     ctx.rotate(0.35 * since);
-    blit(ctx, 'snapL', -half * 0.5, 0, half, h * 1.3);
+    half1('snapL', half, h);
     ctx.restore();
     ctx.save();
     ctx.globalAlpha = Math.max(0, 1 - since / 1.4);
     ctx.translate(p.x + half * 1.5, y + drop * 1.1);
     ctx.rotate(-0.4 * since);
-    blit(ctx, 'snapR', -half * 0.5, 0, half, h * 1.3);
+    half1('snapR', half, h);
     ctx.restore();
     return true;
   }
-  const { img, f: fr } = frameOf(name);
+  const { img, f: fr } = own ?? frameOf(name);
   // (each slice 0.5 px wider, so no hairline of background shows between them)
   // (bare: only the bark, from just above the walkable top down; the painted plant and moss above it left out)
   // (bare: from just above the walkable top down; and a painted end cut where a neighbour's begins a hop away: drawX0/drawX1)
@@ -981,7 +993,7 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
     ctx.rect(cx0, p.bare ? p.y + 1 : y - 40, cx1 - cx0, (p.bare ? h + 12 : h + 60));
     ctx.clip();
   }
-  for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c.sx * fr.w, fr.y, c.sw * fr.w, fr.h, c.dx, y, c.dw + 0.5, h);
+  for (const c of branchSlices(p, own ? measureFrame(own, 'dry') : measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c.sx * fr.w, fr.y, c.sw * fr.w, fr.h, c.dx, y, c.dw + 0.5, h);
   if (cut) ctx.restore();
   return true;
 }
@@ -1375,8 +1387,22 @@ export function drawBankArt(
     // (over an underside the rock fades into the soil by where the face rounds into it: the piece runs 300 down, and is not cut to the
     // soil's outline, so below that it hung in the air)
     const lift = open.underside ? outline.bottom - underRoom(p) : undefined;
+    // (GAPS_MENDED: on a bank shorter than the piece, each end's turf keeps to its own half; the rock under it, close along its face, is
+    //  whole: cut too, it left a straight edge down the bank's middle; and under a low step on its other side, whose piece stops there,
+    //  it takes the bank's whole width, or the soil showed between them as a thin line)
+    const own = GAPS_MENDED.has(w) && open.left && open.right && p.width < endPieceIn(w, x);
+    if (own) {
+      ctx.save();
+      ctx.beginPath();
+      const past = right ? open.leftStep : open.rightStep, m = Math.min(p.y + END_TURF, past ?? Infinity);
+      ctx.rect(right ? p.x + p.width / 2 : p.x - 300, p.y - 200, p.width / 2 + 300, m - p.y + 200);
+      ctx.rect(right ? p.x : p.x - 300, m, p.width + 300, p.y + END_TURF - m);
+      ctx.rect(p.x - 300, p.y + END_TURF, p.width + 600, 700);
+      ctx.clip();
+    }
     if (lift !== undefined && (cut === undefined || cut > lift)) drawEnd(ctx, w, x, p.y, right, lift, Math.min(46, (lift - p.y) / 2), depth);
     else drawEnd(ctx, w, x, p.y, right, cut, short ? 0 : undefined, depth);
+    if (own) ctx.restore();
   };
   if (open.bare) return true;
   if (open.right) end(true, open.rightStep);
@@ -1626,6 +1652,25 @@ export function isPocket(p: Platform, banks: readonly Platform[]): boolean {
   return side(false) && side(true);
 }
 
+/**
+ * The worlds whose gaps are mended: the shade in a gap's sides comes in and goes out softly (its three flat bands drew faint level lines
+ * across the gap), and a narrow bank's two end pieces each keep to their own half (each is some 170 long: on a bank narrower than that
+ * the far part of its turf hung in the air past the bank's other side). World 5 alone for now: Worlds 6 to 10 join as they are rebuilt,
+ * no live stage changes its look before (the lead, 12-22; both seen at 5-1 x 5220).
+ */
+export const GAPS_MENDED: ReadonlySet<number> = new Set([5]);
+/** the walls' shadow down a gap from `top` to its surface `fl`, as [from, to, strength] rows: in over 60, whole, out over the last 90 */
+export function shadeSteps(top: number, fl: number): Array<[number, number, number]> {
+  const out: Array<[number, number, number]> = [], ease = (t: number) => { const u = Math.max(0, Math.min(1, t)); return u * u * (3 - 2 * u); };
+  const inn = Math.min(60, (fl - top) * 0.4), off = Math.min(90, (fl - top) * 0.6);
+  for (let y = top; y < fl; ) {
+    const flat = y >= top + inn && y < fl - off, to = flat ? fl - off : Math.min(fl, y + 2);
+    out.push([y, to, ease((y + 1 - top) / inn) * ease((fl - y - 1) / off)]);
+    y = to;
+  }
+  return out;
+}
+
 function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; top: number; pieces: Platform[] }) {
   const SH = '12,18,32';
   const x0 = o.x0 - 40, x1 = o.x1 + 40;
@@ -1662,6 +1707,7 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
   ctx.globalAlpha = 1;
   // the walls' shadow, fading out toward the surface in three bands
   const fl = Math.min(...segs.map((q) => q[2]));
+  const soft = GAPS_MENDED.has(kitWorld) ? shadeSteps(o.top, fl) : null;
   const bands: Array<[number, number, number]> = [[o.top + 20, fl - 60, 1], [fl - 60, fl - 30, 0.6], [fl - 30, fl, 0.3]];
   for (const [a, b] of [[x0, o.x0 + 70], [x1, o.x1 - 70]] as const) {
     const h = ctx.createLinearGradient(a, 0, b, 0);
@@ -1669,7 +1715,7 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
     h.addColorStop(40 / 110, `rgba(${SH},0.4)`);
     h.addColorStop(1, `rgba(${SH},0)`);
     ctx.fillStyle = h;
-    for (const [ya, yb, al] of bands) {
+    for (const [ya, yb, al] of soft ?? bands) {
       if (yb <= ya) continue;
       ctx.globalAlpha = al;
       ctx.fillRect(Math.min(a, b), ya, Math.abs(b - a), yb - ya);
@@ -2002,18 +2048,9 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // (a World 7 high ledge: its foot, the floor beside it, and whether no bank touches it at all)
     const high = kitWorld === 7 ? highLedge(p, banks) : undefined;
     // (World 7's high ledges are faced with the temple wall: no root wall beside it)
-    // (World 5: the bank's soil covers the trunk piece, all but the 14 units it starts left of the face, which showed as a pale sliver of
-    // root flare against the dirt edge, right where Meeca stands at room 5's far wall: warmup-5m, 2026-11-01. Cut to the face there)
     if (how.isWall && !high) {
       const wallBottom = banks.find((q) => Math.abs(q.x + q.width - p.x) < 2)!.y + SOIL_TUCK;
-      if (kitWorld === 5) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(p.x, p.y - 20, 260, wallBottom - p.y + 60);
-        ctx.clip();
-        drawWallArt(ctx, p.x, p.y, wallBottom, 230);
-        ctx.restore();
-      } else drawWallArt(ctx, p.x, p.y, wallBottom, 230);
+      drawWallArt(ctx, p.x, p.y, wallBottom, 230);
     }
     // (every bank, moss floors too, is the painted ground: the moss strip is for the journal's small scenes)
     // (a World 7 high ledge's sides over a floor HIGH_LEDGE or more below: the soil wraps round the wall's corner there, w7TempleArt.ts)
@@ -2187,7 +2224,7 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // the high canopy: a wall face on the side that faces the yard
   // (a hollow's hurt floor, gen2 pit 'hurt', 150-170 down, is the floor of a pit, not a yard: the bank beside it keeps its painted face,
   // as the bank across the pit does; as a wall it stood as one straight cut line down the pit's side, EN-W's stills 11-11)
-  const wallish = banks.some((q) => q !== p && q.pit !== 'hurt' && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
+  const wallish = !EARTH_FACED.has(kitWorld) && banks.some((q) => q !== p && q.pit !== 'hurt' && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
   // (a side whose neighbour is lower is a step down to it, not a drop)
   // (a low step standing on a pit's floor steps down to the floor it stands on, its end faded out into the floor's soil)
   const floor = p.soil ? banks.find((q) => q !== p && Math.abs(q.y - (p.y + p.height)) < 3 && q.x <= p.x + 2 && q.x + q.width >= p.x + p.width - 2)?.y : undefined;
@@ -2237,6 +2274,10 @@ export function groundSoil(banks: readonly Platform[], deep = Math.max(0, ...ban
   return out;
 }
 
+/** how far apart, or one in under the other, two banks' ends may be and still meet: a hand-laid floor runs 2 in under the banks beside it
+ *  (5-9's jelly floor, 1538 under a bank ending at 1540). At "less than 2" the bank did not see it, and its undercut face ran on down
+ *  beside the floor's straight side: a dark slit to the bottom of the view (ENG-STEPFOOT; the same at one foot of 4-5) */
+export const STEP_MEET = 2.01;
 /**
  * The top of the bank p's end steps down to on that side: of the lower banks that meet the end, the HIGHEST, the one that stands against
  * its face (R-165.344, FIX-TAB). The first one in the list was taken: where a step stands on the floor at a wall's foot (1-6's stair of
@@ -2246,11 +2287,14 @@ export function groundSoil(banks: readonly Platform[], deep = Math.max(0, ...ban
 export function stepDownTo(p: Platform, banks: readonly Platform[], side: 'l' | 'r'): number | undefined {
   let y: number | undefined;
   for (const q of banks) {
-    if (q === p || q.y <= p.y + 2 || Math.abs(side === 'l' ? q.x + q.width - p.x : p.x + p.width - q.x) >= 2) continue;
+    if (q === p || q.y <= p.y + 2 || Math.abs(side === 'l' ? q.x + q.width - p.x : p.x + p.width - q.x) > STEP_MEET) continue;
     if (y === undefined || q.y < y) y = q.y;
   }
   return y;
 }
+/** the worlds whose high banks keep their own painted earth end on the side over a yard, never the kit's root wall: World 5's wall picture is
+ *  a beige trunk, the wrong wood beside its earth and cut straight at its foot (5-1, 5-4: the lead, 12-22) */
+const EARTH_FACED: ReadonlySet<number> = new Set([5]);
 /** where a bank's end face stops, stepping down from top to a lower bank at `step`: a short step (a plinth) at that bank's top, else
  *  24 under it, or where the floor's lip has faded out if that is lower (`lipGone`); below that the bank's soil runs straight down at its end (drawBankArt) */
 export const faceCut = (top: number, step: number, lipGone = 24): number => (step - top < SHORT_STEP ? step : step + Math.max(24, lipGone));
@@ -2265,7 +2309,7 @@ function bankOver(p: Platform, banks: readonly Platform[], right: boolean): Plat
   if (p.soil || p.pit === 'hurt') return undefined;
   let q: Platform | undefined;
   for (const o of banks) {
-    if (o === p || o.soil || o.pit === 'hurt' || o.y >= p.y - 2 || Math.abs(right ? o.x - (p.x + p.width) : o.x + o.width - p.x) >= 2) continue;
+    if (o === p || o.soil || o.pit === 'hurt' || o.y >= p.y - 2 || Math.abs(right ? o.x - (p.x + p.width) : o.x + o.width - p.x) > STEP_MEET) continue;
     if (!q || o.y > q.y) q = o;
   }
   return q;
@@ -2826,7 +2870,15 @@ export function drawProtoScene(
         st.brokeAt.delete(p.id);
         // (a creaking limb, World 1's: 1-2's rotten wood, 1-4's limbs, 1-5's snap twigs, shows its creaking crack before he steps on it:
         // a kid has to see it will break, STAGE-RULES §5b item 3)
-        drawBranchArt(ctx, p, p.fragileTimer !== undefined || p.creak !== undefined ? 'creak' : 'whole', 0);
+        // (and in a world of SHOWS_BREAK every bough that breaks: its cracked picture from the start, shaking and dropping crumbs once he lands)
+        if (showsBreak(p) && p.fragileTimer !== undefined) {
+          const [dx, dy] = breakShake(p, t);
+          ctx.save();
+          ctx.translate(dx, dy);
+          drawBranchArt(ctx, p, 'creak', 0);
+          ctx.restore();
+          drawCrumbs(ctx, p, (p.creak ?? 1.1) - p.fragileTimer, 26);
+        } else drawBranchArt(ctx, p, p.fragileTimer !== undefined || p.creak !== undefined || showsBreak(p) ? 'creak' : 'whole', 0);
       }
       continue;
     }

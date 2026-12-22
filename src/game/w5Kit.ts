@@ -290,6 +290,9 @@ export const TROLLEY = {
   /** but the FIRST time a parked one is this near ahead of him (px; w5Play.ts SEE, where its lesson is said) it sets out at once, so it is
    *  never passed unseen behind its ferns with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round */
   meet: 560,
+  /** and he is up on its level: his feet within this of its floor (px; over a plain hop). From a bough further below or above he sees it, but
+   *  its one eager outing would be over, and it parked again, by the time he is there (DIRECT-57's tree) */
+  level: 120,
   /** the shortest stretch (px): three bodies, so it rolls out, offers and goes home with room */
   minStretch: 288,
   /** bark (not soft, no gap) beyond each end of its stretch where he can wait (px): its reach and a body more */
@@ -564,7 +567,15 @@ export interface HopProp {
   x: number;
   y: number;
   flip?: boolean;
+  /** a cup only: it rocks once under him as he lands on it, and settles (cupRock; ENG-W5T): the drawing's alone, his footing never moves */
+  rocks?: true;
 }
+/** the cup's one rock (DIRECT-51, 12-22): how far it tips at most (radians: at his feet, 10 px off its middle, under 1 px), and for how long (s) */
+export const CUP_ROCK = { tip: 0.085, secs: 0.7 } as const;
+/** its lean (radians, + clockwise) `t` seconds after he landed on the side `side` (-1 its left, 1 its right): over that way, back past the middle,
+ *  and still. 0 before, after, and at the moment itself */
+export const cupRock = (t: number, side: -1 | 1): number =>
+  t <= 0 || t >= CUP_ROCK.secs ? 0 : side * CUP_ROCK.tip * 1.305 * Math.sin((t / CUP_ROCK.secs) * Math.PI * 2) * (1 - t / CUP_ROCK.secs);
 /** a soft bed lying on the floor at (x, y), its middle at x: which painted take, and its walking top over the floor */
 export interface SoftBed {
   piece: string;
@@ -730,8 +741,8 @@ export const butlerFaces = (w5: Pick<W5Extras, 'butlers' | 'rude'>): Array<{ x: 
   ...[...(w5.butlers ?? []), ...(w5.rude?.cuppers ?? [])].map((b) => ({ x: b.x, y: b.y - BUTLER.face })),
   ...(w5.rude?.pourers ?? []).map((b) => pourerFace(b, (b.x0 + b.x1) / 2)),
 ];
-/** a pouring butler's face, on his bough beside his spout (at `spout`, its x): he walks it as he follows Pokey */
-export const pourerFace = (b: { perch: number; side: -1 | 1 }, spout: number): { x: number; y: number } => ({ x: spout + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
+/** a pouring butler's face, on his bough beside his spout (at `px`, its x): he walks it as he follows Pokey */
+export const pourerFace = (b: { perch: number; side: -1 | 1 }, px: number): { x: number; y: number } => ({ x: px + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
 
 export type ButlerPhase = 'idle' | 'offer' | 'knocked' | 'refill';
 export interface ButlerState {

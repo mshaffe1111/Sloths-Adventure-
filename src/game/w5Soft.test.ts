@@ -17,6 +17,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { G } from './protoStage.ts';
 import { newSoft, SOFT, stepSoft, W5_TEACH, type SoftInput, type SoftState } from './w5Kit.ts';
 import { SOFT_ROW as T, SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
+import { PADS_TOY, padsToyLayout } from './direct/webHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { forgetSent } from './tipMemory.ts';
 
@@ -202,6 +203,24 @@ test("a level that takes the soft rule as known (`known: ['soft']`): Dot never s
     assert.deepEqual(heard(), { sat: true, soft: true, wiggle: true }, `${s}, planted (no row): she says it`);
     assert.deepEqual(heard(['soft']), { sat: true, soft: false, wiggle: true }, `${s}: known, unsaid; he still sits, and is still told how to get off`);
     assert.throws(() => heard(['sofft' as 'soft']), /no such lesson as sofft/);
+  }
+  setDifficulty('normal');
+});
+
+test("and the web's lesson the same way (`known: ['soft', 'pads']`, 5-5): unsaid, on both settings; without the row she says it", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const heard = (known?: Array<keyof typeof W5_TEACH>) => {
+      setDifficulty(s);
+      forgetSent();
+      const lay = (q: 'normal' | 'easy') => ({ ...padsToyLayout(q), ...(known ? { known } : {}) });
+      DIRECT_LEVELS[PADS_TOY] = { id: PADS_TOY, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+      try {
+        const sim = withFixtureConfig(threadFixtureLevel(PADS_TOY), () => new RealPlay(PADS_TOY, 1));
+        for (let k = 0; k < 30 * 20; k++) sim.frame(k % 60 < 40 ? { right: true } : {});
+        return sim.said.some((l) => l.text === W5_TEACH.pads);
+      } finally { delete DIRECT_LEVELS[PADS_TOY]; }
+    };
+    assert.deepEqual([heard(), heard(['soft', 'pads'])], [true, false], s);
   }
   setDifficulty('normal');
 });

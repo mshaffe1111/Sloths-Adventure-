@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { BASKET_TOY, BREATH_ROW, BREATH_TOY, DARE_ROW, DARE_TOY, DARE_TOYS, POSTS_ROW, POSTS_TOY, STEAM_ROW, STEAM_TOY } from './direct/dareHarness.ts';
+import { FALL_ROW, FALL_TOY, fallToyLayout } from './direct/fallHarness.ts';
 import { withFixtureConfig, RealPlay, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
@@ -151,6 +152,20 @@ test('put back at a post that is his rest, its moment comes once he stands there
   r = start(POSTS_TOY, 'normal'); takeAt(r, POSTS_ROW.a); back(r); assert.ok(!has(r), 'picked, it is no rest');
   // (Easy: the bud saves him, and says nothing)
   r = start(POSTS_TOY, 'easy'); takeAt(r, POSTS_ROW.a); back(r); assert.ok(Math.abs(r.p.x - POSTS_ROW.a) < 1 && !has(r), 'the bud');
+  // (a real drop whose price is his last rest, fallPrice.ts: back at the post, the line said; one whose price is a heart: on his ledge, not a word)
+  for (const s of ['normal', 'easy'] as const) for (const price of ['rest', 'heart'] as const) {
+    forgetSent(); localStorage.removeItem(`sloth_tips_${FALL_TOY}`); setDifficulty(s);
+    const L = (q: S) => { const l = fallToyLayout(q), d = l.beats.find((b) => b.fall === 'rest')!; d.fall = price; l.beats[0].says = [{ x: 40, text: SAY, story: 'Pokey', on: RESTED }]; return l; };
+    DIRECT_LEVELS[FALL_TOY] = { id: FALL_TOY, layouts: [{ normal: L('normal'), easy: L('easy') }] };
+    try { r = withFixtureConfig(threadFixtureLevel(FALL_TOY), () => new RealPlay(FALL_TOY, 1)); } finally { delete DIRECT_LEVELS[FALL_TOY]; }
+    said(r); r.safe = false;
+    r.stand(FALL_ROW.post, FALL_ROW.y); run(r, 0.4); r.stand(FALL_ROW.gaps.rest[0] - 30, FALL_ROW.y); run(r, 0.3);
+    const lives = (r.e as unknown as { lives: number }).lives;
+    r.fly((FALL_ROW.gaps.rest[0] + FALL_ROW.gaps.rest[1]) / 2, FALL_ROW.height - 60, 0, 400, 0); run(r, 2);
+    assert.equal((r.e as unknown as { lives: number }).lives, lives, `${s} ${price}: no life lost`);
+    assert.equal(Math.abs(r.p.x - FALL_ROW.post) < 1, price === 'rest', `${s} ${price}: ${r.p.x}`);
+    assert.deepEqual([has(r), count(r)], price === 'rest' ? [true, 1] : [false, 0], `${s} ${price}`);
+  }
   // (a woken wilted post is a rest)
   r = start(DARE_TOY, 'normal'); takeAt(r, DARE_ROW.a); takeAt(r, DARE_ROW.wilted, 1010); back(r);
   assert.ok(Math.abs(r.p.x - DARE_ROW.wilted) < 1 && has(r), 'the woken post');

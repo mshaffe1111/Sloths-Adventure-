@@ -6,8 +6,8 @@
  */
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
-import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, recessShade, type FeastFrame } from './w5FeastArt.ts';
-import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, HOLD, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
+import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, mistedPic, recessShade, type FeastFrame } from './w5FeastArt.ts';
+import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, footGone, HOLD, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
 
 export interface FeastView { x0: number; x1: number; y0: number; y1: number }
 
@@ -42,13 +42,29 @@ function band(ctx: CanvasRenderingContext2D, n: 'clothTop' | 'icingTop', ox: num
   }
 }
 
+/** the far things in the view, each in the box it is drawn in (also what farSky.test.ts reads: no screen of a feast level without one) */
+export function farShown(row: FeastPlay['row'], v: FeastView): Array<{ t: FeastPlay['row']['far'][number]; n: FeastFrame; x: number; y0: number; w: number }> {
+  const cx = (v.x0 + v.x1) / 2, out: ReturnType<typeof farShown> = [];
+  for (const t of row.far) {
+    const n = FAR_FRAME[t.kind], [fw, fh] = FEAST_FRAMES[n], w = (t.h * fw) / fh, x = cx + (t.x - cx) * FAR.par;
+    if (x + w / 2 >= v.x0 && x - w / 2 <= v.x1) out.push({ t, n, x, w, y0: farFoot(row, x, w, t.y) - t.h });
+  }
+  return out;
+}
+
 /** THE FAR TABLE: behind the whole stage, slow (FAR.par), solid and sunk toward the sky's colour (the picture's own: w5FeastArt.ts), so nobody jumps at it */
 export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
-  const cx = (v.x0 + v.x1) / 2;
-  for (const t of f.row.far) {
-    const n = FAR_FRAME[t.kind], [fw, fh] = FEAST_FRAMES[n], w = (t.h * fw) / fh, x = cx + (t.x - cx) * FAR.par;
-    if (x + w / 2 < v.x0 || x - w / 2 > v.x1) continue;
-    drawFeast(ctx, n, x - w / 2, farFoot(f.row, x, w, t.y, f.holes) - t.h, w, t.h, { flip: !!t.flip });
+  for (const { t, n, x, y0, w } of farShown(f.row, v)) {
+    // (over a wide real drop its foot melts into the haze: the misted picture under, the whole one fading off it)
+    const u = footGone(x, w, f.holes), m = u > 0 ? mistedPic(n) : null;
+    if (m) {
+      ctx.save();
+      ctx.translate(x, 0);
+      if (t.flip) ctx.scale(-1, 1);
+      ctx.drawImage(m, -w / 2, y0, w, t.h);
+      ctx.restore();
+    }
+    if (!m || u < 1) drawFeast(ctx, n, x - w / 2, y0, w, t.h, { flip: !!t.flip, ...(m ? { alpha: 1 - u } : {}) });
   }
 }
 

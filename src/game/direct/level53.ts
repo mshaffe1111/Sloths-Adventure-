@@ -39,7 +39,7 @@ const bridgeW = (n: number) => n * JELLY.w + (n - 1) * JELLY.gap + 2 * AIR;
 const HORIZON: ReadonlyArray<readonly ['fork' | 'spoon' | 'teapot' | 'cup' | 'cakes', number, number, number, boolean?]> = [
   ['fork', 1000, 1260, 520], ['teapot', 2700, 1260, 440], ['cakes', 5200, 1260, 520], ['fork', 7700, 1260, 680, true], ['cup', 10000, 1260, 460], ['spoon', 12500, 1330, 700],
   ['cakes', 14900, 1330, 500, true], ['cup', 16700, 1400, 520], ['cakes', 21500, 1680, 720], ['fork', 23300, 1640, 1000, true],
-  ['spoon', 28900, 1700, 1000], ['teapot', 30600, 1300, 600, true], ['fork', 32300, 1560, 980],
+  ['fork', 27000, 1640, 820], ['spoon', 28900, 1700, 1000], ['teapot', 30600, 1300, 600, true], ['fork', 32300, 1560, 980],
 ];
 
 export function build53(s: Setting): { layout: DirectLayout; line: Array<[number, number, number, boolean]> } {
@@ -119,8 +119,8 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
     wide.forEach((w, i) => {
       low(x + gaps[i], ups[i]);
       cloths.push({ x0: x, x1: x + w, y: y - ups[i], cake: true });
-      if (w === 230) cream.push(...soft([x + 61, x + 153, y - ups[i]]));
-      if (i % 2 === 0) pets.push(petal(x + w / 2, y - ups[i], w === 230 ? 110 : PETAL + 20));
+      if (w === 262) cream.push(...soft([x + 61, x + 153, y - ups[i]]));
+      if (i % 2 === 0) pets.push(petal(x + w / 2, y - ups[i], w === 262 ? 110 : PETAL + 20));
       x += w; was = ups[i];
     });
     low(x + gaps[wide.length], was);
@@ -228,7 +228,7 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
   // 5 SLEEPING BEETLES: one on cake; then three on their own cakes. FROM HERE A FALL COSTS (Normal)
   drop('4g the last learning gap', 114, 0, false);
   road('5a the first shell', 620, 0, true, (at, y) => ({ beetles: [{ x: at(200), floor: y }], flags: [f(at(400), y)], says: [{ x: at(430), text: LINES_53.beetle, story: 'Dot' }], petals: [petal(at(200), y - 64, 60)] }));
-  const top5 = shells('5a shells over the drop', [56, 63, 69, 61]);
+  const top5 = shells('5a shells over the drop', [62, 58, 48, 56]);
   // 5b CREAM AT THE EDGE: he may not stop on it, so he looks before it. THE BRAVE WAY over it: a shell up to the bough, then crumbling shelves
   {
     const x0 = c.x, y = c.y - top5, up = y - 188, at = (dx: number) => x0 + dx, bank = 690, near = 104, mid = 400, far = 96;
@@ -250,8 +250,8 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
     push({ name: '5b the far bank', x0, x1: x0 + 520, cloths: [{ x0, x1: x0 + 520, y, cake: true }], floors: [{ x0: x0 + 10, x1: x0 + 330, y: up, style: 'branch', thin: 24 }], stumps: [{ x: x0 + 210, floor: up, id: 'brave' }], flags: [f(x0 + 400, y)], petals: [petal(x0 + 90, up), petal(x0 + 210, up, 140)] });
     line.push([x0, x0 + 520, y, true]);
     c = { x: x0 + 520, y }; }
-  const top5c = slices('5c slices over the drop', { gaps: [80, 90, 76, 185, 84], wide: [150, 140, 230, 210], ups: [0, 24, 34, 34] },
-    { gaps: [100, 100, 125, 100], wide: [336, 230, 254], ups: [8, 16, 34] });
+  const top5c = slices('5c slices over the drop', { gaps: [80, 90, 76, 185, 84], wide: [150, 140, 262, 210], ups: [0, 24, 34, 34] },
+    { gaps: [100, 100, 125, 100], wide: [336, 262, 254], ups: [8, 16, 34] });
   // 6 THE STUMP AMONG THE CRUMBS, the first rest: in a hollow under the road
   road('6a over the crumbs', 330, top5c + 10, true, (at, y) => ({ flags: [f(at(150), y)] }));
   drop('6a a crumb is gone', 86, 0);
@@ -292,10 +292,10 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
   road('8a a short cake', 124, 0, true);
   jelly('8b jelly', 2, 8);
   road('8c the plate', 341, -20, false);
-  const top8 = shells('8d shells again', [78, 88, 60]);
+  const top8 = shells('8d shells again', [78, 64, 54]);
   // 8 THE CRUX, one climb: a flag, cream at an edge, a shell, three cookies, LET IT BREAK, a short cake, jelly, cream at an edge, home
   road('8e the climb begins', 600, top8, false, (at, y) => ({ flags: [f(at(120), y)], cream: soft([at(350), at(500), y]) }));
-  const top8e = shells('8e two shells in the drop', [80, 96, 84]);
+  const top8e = shells('8e two shells in the drop', [80, 72, 56]);
   road('8e a plate', 170, top8e, false);
   cookies('8e three cookies', [62, 90, 80, 66], [10, 30, 16], 84);
   road('8e a rest', 240, 10, false, (at, y) => ({ flags: [f(at(160), y)] }));
