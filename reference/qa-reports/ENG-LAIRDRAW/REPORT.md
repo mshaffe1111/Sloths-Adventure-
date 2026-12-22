@@ -3,7 +3,11 @@
 **State, 12-22, evening: 5-8's frame is DONE. Hash `e73124f92e969a2ac867d4e959b82315a185a767`** (one commit of mine on J6.1 `d314d640e` with ENG-LIGHT's `953fa9228` merged in, whose stamp it uses). Given to ENG-W5JOIN.
 This branch's tip only carries that commit and this report: **do not merge the tip**, the files of line A in it are J6.1's.
 
-**Next step:** nothing open on 5-8. Next in the list under Owed is 5-9's shrunk pictures (3).
+**FIRST THING TO WATCH AT THE JOIN: memory.** 5-8 upright, coming from 5-6 and 5-7, holds 594 MB of the 650 ceiling (578 without my commit). Whatever else is joined, measure 5-8 upright again after it (`held.mjs`, 5-6,5-7,5-8, sharpness 2; my two runs are `logs/frame/held-before.txt` and `held-after.txt`). If it must come down: the flowers' three kept pools of light are the 16 MB (`w5MoonLook.ts` POOLS).
+
+**State of the hash (the lead, 12-22):** it waits for release B, with two notes: ENG-LIGHT's 953fa9228 is inside it, and the eight red 5-5 test files are J6.1's own.
+
+**Next step:** none. Release B rests, and so do I until the lead calls.
 
 ## What changed, by hash
 | Hash | What | State |
@@ -36,7 +40,7 @@ Middle place against 4-3, sideways / upright: 5-5 1.14 / 1.06, 5-6 1.06 / 0.83, 
 ## Owed
 1. (5-8: done, above)
 2. ENG-W5G's cd8fe50b1 (5-7's tree): READ, not measured by me. Their own numbers are 10.8 to 13.8 ms upright against 4-3's 8.5 to 9.6.
-3. 5-9 sideways x 6715: pictures drawn shrunk 36.75 a frame, limit 32. Not started. Mostly `drawBranchArt` (`protoArt.ts:996`, the 598 x 180 bough on 30 px ledges): bake a copy near its shown size. Ask ENG-STEPFOOT first, they are in that file. DIRECT-59 and ENG-W5JOIN wait for the hash.
+3. 5-9's shrunk pictures: cured by others on `t-eng-w5join` (11.75 a frame, limit 32; REPORTED by the lead).
 4. Toy 5-49 sideways, the same count comes and goes with the steam particles (`drawFx`): a smaller cut for small ones. Not started.
 5. Animals e41333b3d: touched tests, clipcheck, drawcheck, lock; 5-1 to 5-10 sideways under 650 MB; 5-6, map, 5-6 on a save that stands at 5-6.
 6. Named, not to start: 1-10's picture count, shrunk sheets of 3-10 and 4-10, 7-10's debris.
