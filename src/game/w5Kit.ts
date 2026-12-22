@@ -1172,6 +1172,8 @@ export interface W5Extras {
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
    *  first over water in view brings Dot's line (W5_TEACH.bloom) */
   blooms?: Array<{ x: number; y: number; wet: boolean }>;
+  /** ENG-W5G: the rude pieces (w5Rude.ts; laid by data: w5RudeLay.ts) */
+  rude?: import('./w5RudePlay.ts').RudeStage;
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────

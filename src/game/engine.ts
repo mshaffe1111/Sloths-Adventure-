@@ -2258,7 +2258,7 @@ export class GameEngine {
     // only in Meeca's stage it stayed true after leaving her stage on a carving spot, and later stages read curved swipes as circles, CT-20)
     (this.input as { carveSpot?: boolean }).carveSpot = !!this.mc?.carveSpot;
     // inside a bush a watcher's stretch hides him in: a slide down there hides him even mid-run (touchGestures.ts inCover)
-    this.input.inCover = !!this.proto?.watch && p.grounded && (this.proto.bushes ?? []).some((b) => !b.secret && !b.hanging && p.x > b.x + 10 && p.x < b.x + b.w - 10 && Math.abs(p.y - b.y) < 10);
+    this.input.inCover = !!this.w5?.rude?.cover || (!!this.proto?.watch && p.grounded && (this.proto.bushes ?? []).some((b) => !b.secret && !b.hanging && p.x > b.x + 10 && p.x < b.x + b.w - 10 && Math.abs(p.y - b.y) < 10)); // (ENG-W5G: or at a World 5 cloth's mouth)
     // on a trunk, a liana or a rope nothing carries him: what he does when he lets go is his own
     if (p.climbing || p.isVineSwinging || p.hanging) this.airDrive = newAirDrive();
     // the glide leaf is gone the moment he lands or grabs anything
@@ -3088,12 +3088,12 @@ export class GameEngine {
         if (this.mossRide) this.mossFrame(dt);
         else {
         // --- Standard Ground / Aerial Movement ---
-        if (this.input.state.down && p.grounded) {
+        if (this.input.state.down && p.grounded && !this.w5?.rude?.ownDuck) {
           p.ducking = true;
           if (Math.abs(p.vx) <= PHYS.groundDec * dt) p.vx = 0;
           else p.vx -= Math.sign(p.vx) * PHYS.groundDec * dt;
         } else {
-          p.ducking = false;
+          p.ducking = !!this.w5?.rude?.creeping; // (ENG-W5G: under a World 5 cloth he creeps, low: the only floor creep there is)
 
           // the fog only decides the take-off: awake when he leaves the ground means the whole flight is awake (so a cloud that wakes
           // mid-jump can never drop him into the gap; it only weighs on jumps that start inside it)
@@ -8536,7 +8536,7 @@ export class GameEngine {
     const cfg = this.currentStage.config;
     out.live = !this.isGameOver;
     out.flight = !!this.dotRun;
-    out.dotOut = !!this.w4?.dotOut();
+    out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut(); // (ENG-W5G: or at a ribbon)
     out.slide = !!this.slideRun?.sliding;
     out.lostWatch = !!this.currentStage.lostPlaces?.length;
     out.stageId = cfg.id;
@@ -9488,7 +9488,7 @@ export class GameEngine {
       if (under < Infinity) drawLandingShadow(ctx, p.x, p.y, under);
     }
     this.w4?.drawBack(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight }, this.currentStage.zones ?? [], this.platforms);
-    this.w5?.drawBack(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+    this.w5?.drawBack(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });
     this.drawCalmWater(ctx, false);
     this.lanternRun?.drawBack(ctx, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime);
     // (a pocket room's painted back wall, behind him, its things and the kit's pieces (a fern door's painted mouth): fernArt.ts)
@@ -11651,7 +11651,10 @@ export class GameEngine {
     const poke = inp.punchPressed || inp.jumpPressed || inp.kickPressed;
     this.w5Poke = poke && !this.w5PokeWas;
     this.w5PokeWas = poke;
-    if (!this.w5!.held) return;
+    if (!this.w5!.held) {
+      this.w5!.rude?.controls(inp, this.player); // ENG-W5G: under a cloth, or sat by a pour
+      return;
+    }
     Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
     this.jumpBufferTimer = 0;
     this.upIntent = 0;

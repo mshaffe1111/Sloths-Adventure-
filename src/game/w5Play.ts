@@ -35,6 +35,7 @@ import { W5_FRAMES } from './w5PropsData.ts';
 import { drawAura } from './readable.ts';
 import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from './types.ts';
 import { FONT_UI } from './fonts.ts';
+import { RudePlay } from './w5RudePlay.ts'; // ENG-W5G
 
 /** what the engine lends World 5 each frame */
 export interface W5Host {
@@ -120,6 +121,8 @@ export class W5Play {
   /** the polite trolleys (w5Kit.ts stepTrolley): each one's state, its body and seat platforms */
   private trolleySt: TrolleyState[] = [];
   private trolleyPl: Array<{ body?: Platform; seat?: Platform }> = [];
+  /** ENG-W5G: the rude pieces (the cloth, the pouring butler, the tug, the camp), when the stage lays any */
+  readonly rude: RudePlay | null = null;
   /** when the firefly's one pass began (game time; -1 not yet) */
   fireflyAt = -1;
   /** the shy orchids by the road (w5Kit.ts stepShy): how open each is, and whether it is shut for him */
@@ -228,6 +231,7 @@ export class W5Play {
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
     this.placeTrolleys();
+    if (w5.rude) this.rude = new RudePlay(w5.rude, platforms); // ENG-W5G
   }
 
   /** each trolley's body and seat platforms where its state has them (home: not solid, out of his lane; the seat a floor only when out) */
@@ -267,6 +271,7 @@ export class W5Play {
     this.moved = false;
     this.tugAt = -99;
     // (the Seamstress back to her knitting)
+    this.rude?.calm(); // ENG-W5G
   }
 
   /** a spider whose gate is shut (asleep, or crouching to rush): the engine leaves it standing, harmless, for this frame */
@@ -292,6 +297,7 @@ export class W5Play {
   /** a petal in a shut orchid's cup cannot be picked (or seen); a stump's petal is hidden in it until it has popped out (drawn by
    *  drawBack while it pops) */
   shut(c: Collectible): boolean {
+    if (this.rude?.shut(c)) return true; // ENG-W5G
     const k = this.stumpOf.get(c.id);
     if (k !== undefined) return !(this.stumpOutAt[k] >= 0 && this.clock - this.stumpOutAt[k] >= STUMP.pop);
     const i = this.orchidOf.get(c.id);
@@ -630,7 +636,10 @@ export class W5Play {
     }
     this.stepSilks(h);
     this.veil = this.sleepy > 0 ? 0.55 * Math.min(1, this.sleepy) : 0;
-    return { speed: sleepySpeed(this.sleepy), pull: this.pull };
+    // ENG-W5G: the rude pieces, last (a pour's sit shows over the soft rule's faces)
+    this.rude?.setEasy(!!h.easy);
+    const creep = this.rude && this.soft.phase === 'free' ? this.rude.step(dt, h) : 1;
+    return { speed: sleepySpeed(this.sleepy) * creep, pull: this.pull };
   }
 
   /**
@@ -725,10 +734,11 @@ export class W5Play {
   // ───────────────────────────── drawing ─────────────────────────────
 
   /** the pieces behind Pokey: trunks and their carvings, the table, chairs, sheets, pots and steam, orchids, cocoons, the Butler, threads, cakes */
-  drawBack(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number }) {
+  drawBack(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0?: number; y1?: number }) {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
+    this.rude?.drawBack(ctx, t, view); // ENG-W5G
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
     });
@@ -824,6 +834,7 @@ export class W5Play {
     // (on a trolley's seat the silk's pale splat under his feet is not drawn: it stuck out past the cushion into the air, the lead 12-21;
     //  Pokey's painted sleepy frames replace that look later)
     if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.silk, t, !this.onTrolleySeat);
+    this.rude?.drawFront(ctx, t, view); // ENG-W5G
     if (p && this.sleepy > 0) drawSleepyOnPokey(ctx, p.x, p.y, this.sleepy / Math.max(0.1, this.sleepyFor), t);
     for (const s of w5.spiders ?? []) {
       const e = this.enemies.find((q) => q.id === s.id);
