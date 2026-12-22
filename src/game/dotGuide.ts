@@ -164,8 +164,6 @@ export const GUIDE = {
   /** (ENG-WATCH3, the lead 12-22) a lesson's card leaves as soon as what it asks is done, but one that has landed stays this long first: it
    *  never blinks away under his eyes (3-7's rope card was up 0.3 s, 4-7's petals card 0.1 s) */
   doneGraceMs: 1000,
-  /** (ENG-WATCH3) level lines laid within this long of each other (ms of his walk) are ONE moment: each waits for the one before it to be read */
-  oneMomentMs: 1000,
   /** Dot's flight with a card before it lands (DotGuide.tsx flies her this long; onScreen comes as she lands) */
   flyMs: 600,
   /** default queue waits by kind (ms): a tip for a spot he has run past is old news, a story line can wait a while */
@@ -294,8 +292,8 @@ interface Waiting {
   /** (ruling 2) when it was queued; how long its window clock has stood still since (the goal card, or a camera moment hushing it); and
    *  his x at its first tick: its moment */
   t0?: number;
-  /** (ENG-WATCH3) a laid line sent within GUIDE.oneMomentMs of the level's own line before it (its key): one moment, said one after the
-   *  other. Its window waits for that line to be read (3-7's last line was dropped 0.4 s before the one before it was done) */
+  /** (ENG-WATCH3) a laid line that came within LATE.px (a line's moment) of the level's own line before it, that one not done yet (its key):
+   *  one moment, said one after the other. Its window waits for that line to be read (3-7's last line was dropped 0.4 s before the one before it was done) */
   after?: string;
   paused?: number;
   at?: number;
@@ -469,8 +467,8 @@ export class GuideQueue {
   private static lessonish = (l: GuideLine) => l.source === 'lesson' || l.source === 'coach';
   private waiting: Waiting[] = [];
   private seq = 0;
-  /** the level's own line sent last, and when (Waiting.after) */
-  private lastOwn: { key: string; at: number } | null = null;
+  /** the level's own line sent last, and his x then (Waiting.after) */
+  private lastOwn: { key: string; px: number } | null = null;
   private n = 0;
   cur: Showing | null = null;
   /** when the last line ended (for the gaps) */
@@ -741,8 +739,9 @@ export class GuideQueue {
     // (calm: a warning said often enough this stage, or one saying what another said a moment ago, is not said: tick's rules, here
     // too, for a warning that cuts in at once. 1-7's "Hide! Into a bush!" came 10 s after "Slide down in a bush to hide!")
     if (this.calm && line.kind === 'danger' && ((this.heard.get(norm(line.text))?.n ?? 0) >= this.repeatWarn || SAME_TIP.get(line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs))) return;
-    const before = ownLine(line) && this.lastOwn && now - this.lastOwn.at <= GUIDE.oneMomentMs && this.has(this.lastOwn.key) ? this.lastOwn.key : undefined;
-    if (ownLine(line)) this.lastOwn = { key: line.key, at: now };
+    const px = this.lastEnv?.px;
+    const before = ownLine(line) && px !== undefined && this.lastOwn && Math.abs(px - this.lastOwn.px) <= LATE.px && this.has(this.lastOwn.key) ? this.lastOwn.key : undefined;
+    if (ownLine(line) && px !== undefined) this.lastOwn = { key: line.key, px };
     const cur = this.cur;
     // (a line held back where he is now (heldBack: on a liana, or the level's line about its thing just ahead, ENG-DOTQ) does not cut in)
     const lessonCut = !heldBack(line, this.lastEnv) && this.cutsIn(line, now);

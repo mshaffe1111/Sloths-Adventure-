@@ -161,20 +161,20 @@ function run(ms: number, send: (t: number, q: GuideQueue) => void, env: (t: numb
 const once = (at: number, f: () => void) => { let sent = false; return (t: number) => { if (!sent && t >= at) { sent = true; f(); } }; };
 const laid = (key: string, text: string): GuideLine => ({ key, text, kind: 'story', who: 'Pokey', source: 'story', laid: true });
 
-test('3. two level lines of one moment (the second within a second) are both said, the first read whole; he runs on meanwhile', () => {
-  // (3-7's last two, 67 px apart, the first 7.5 s to read: the second was dropped 0.4 s before its turn)
+test('3. two level lines of one moment (laid 300 px apart) are both said, the first read whole; he runs on meanwhile', () => {
+  // (3-7's last two, 300 px apart, the first 7.5 s to read: the second was dropped 0.4 s before its turn)
   const A = laid('engine:a', 'Okay, I take back some of what I said about the dark.'), B = laid('engine:b', "We just weren't listening yet.");
   let q0!: GuideQueue;
-  const a = once(4000, () => q0.push(A, 4000)), b = once(4600, () => q0.push(B, 4600));
+  const a = once(4000, () => q0.push(A, 4000)), b = once(5050, () => q0.push(B, 5050));
   const shows = run(40000, (t, q) => { q0 = q; a(t); b(t); }, (t) => ({ px: (285 * t) / 1000 }));
   assert.deepEqual(shows.map((s) => s.key), ['engine:a', 'engine:b']);
   assert.ok(shows[0].up! >= readMs(A.text) - 34, `the first whole: ${shows[0].up}`);
 });
 
-test('3. pin: a level line queued behind another 1.5 s later is of another moment: past its window it is dropped, as ruled (ENG-QUEUE 2)', () => {
+test('3. pin: a level line laid over 600 px on from the one up is of another moment: past its window it is dropped, as ruled (ENG-QUEUE 2)', () => {
   const A = laid('engine:a', 'Okay, I take back some of what I said about the dark.'), B = laid('engine:b', "We just weren't listening yet.");
   let q0!: GuideQueue;
-  const a = once(4000, () => q0.push(A, 4000)), b = once(5500, () => q0.push(B, 5500));
+  const a = once(4000, () => q0.push(A, 4000)), b = once(6200, () => q0.push(B, 6200));
   assert.deepEqual(run(40000, (t, q) => { q0 = q; a(t); b(t); }, (t) => ({ px: (285 * t) / 1000 })).map((s) => s.key), ['engine:a']);
 });
 
