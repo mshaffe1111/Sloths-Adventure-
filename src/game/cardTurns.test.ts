@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import './headlessDom.ts';
 import { RealPlay } from './realPlay.ts';
 import { GUIDE, GuideQueue, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
+import { engineGuideLine } from './dotLines.ts';
 import * as L from './lessons.ts';
 import { LESSONS, lessonDotLine, type LessonId } from './lessons.ts';
 import type { StageHint } from './protoStage.ts';
@@ -249,7 +250,8 @@ test("1. a card held for a new thing's first line keeps its moment while that li
   q.readDone = true;
   q.fadeK = 3;
   q.seesScreen = true;
-  const chime: GuideLine = { key: 'w4.chime', text: "Chimes! Wind's coming.", kind: 'tip', who: 'Dot', source: 'engine', mech: 'chimes' };
+  const chime = engineGuideLine('Hear the chimes? The wind is coming, and they swing the way it blows', '4-6', { dot: true, thing: 'chimes' })!;
+  assert.equal(chime.mech, 'chimes');
   const speed = 300, shows: Array<{ key: string; x: number; up?: number }> = [];
   let way = false, sent = false;
   for (let t = 0; t <= 60000; t += 1000 / 30) {
@@ -263,6 +265,6 @@ test("1. a card held for a new thing's first line keeps its moment while that li
     }
     if (q.cur && !q.cur.onScreen) q.onScreen(t);
   }
-  assert.deepEqual(shows.map((s) => s.key), ['w4.chime', WAY.key], JSON.stringify(shows));
+  assert.deepEqual(shows.map((s) => s.key), [chime.key, WAY.key], JSON.stringify(shows));
   assert.ok(shows[1].up! >= readMs(WAY.text), 'whole');
 });
