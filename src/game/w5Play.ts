@@ -37,7 +37,8 @@ import {
   drawPennant, drawPiece, drawPinkBell, drawShrineArt, drawSilkSheet, drawSleepyOnPokey, drawSteam, drawTeaTable, drawTeapot, drawThread,
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
-import { LIGHT_KIND, lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
+import { LIGHT_KIND, lightByOf, lightMix, lightPlace, newLight, RISE, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
+import { drawBoughMoss } from './w5NightWood.ts'; // ENG-LIGHT
 import { barkAt, drawLightBehind, drawLightRow, lightSnow } from './w5LightLook.ts';
 import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, w5Width, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
@@ -186,6 +187,8 @@ export class W5Play {
   fireflyAt = -1;
   /** (ENG-LIGHT) the light by his x (w5LightRow.ts); null until his first step, and on a stage with no light row */
   private lightSt: LightState | null = null;
+  private lightAtHim = 0;
+  private aloft = 0;
   /** the shy orchids by the road (w5Kit.ts stepShy): how open each is, and whether it is shut for him */
   private shySt: ShyState[] = [];
   /** ENG-W5C: the polite chairs, the dining room and the cushions (w5ChairsPlay.ts), where the stage has them */
@@ -378,11 +381,11 @@ export class W5Play {
 
   // ── ENG-LIGHT ──
   /** the light shown now (the two moods, how far between, and which stops' backdrops to hold); null on a stage with no light row */
-  get lightView(): (ReturnType<typeof lightMix> & { s: number; pair: number; two: boolean }) | null {
+  get lightView(): (ReturnType<typeof lightMix> & { s: number; pair: number; two: boolean; rise?: boolean }) | null {
     const row = this.w5.light;
     if (!row) return null;
-    const { s, pair, two } = this.lightSt ?? newLight(row, this.player?.x ?? 0);
-    return { ...lightMix(row, s), s, pair, two };
+    const { s, pair, two } = this.lightSt ?? newLight(row, lightPlace(this.w5, this.player?.x ?? 0, this.player?.y ?? this.w5.lightFoot ?? 0), undefined, lightByOf(this.w5));
+    return { ...lightMix(row, s), s, pair, two, ...(this.w5.lightFoot === undefined ? {} : { rise: true }) };
   }
   /** has this moment come yet ('light:dusk': he has walked into the dusk)? Once come, it stays */
   moment(m: LightMoment): boolean {
@@ -642,8 +645,11 @@ export class W5Play {
     // the firefly: once, the first time he reaches its x (drawn at the screen's left edge: drawLight)
     // (ENG-LIGHT: and its moment has come, where its row waits for one)
     if (w5.light) {
-      const was = this.lightSt, at = h.view && { camX: h.view.x0, vw: h.view.x1 - h.view.x0, flag: h.flag };
-      this.lightSt = was ? stepLight(w5.light, was, p.x, dt, at) : newLight(w5.light, p.x, at);
+      const was = this.lightSt, by = lightByOf(w5), at = h.view && { camX: h.view.x0, vw: h.view.x1 - h.view.x0, flag: h.flag };
+      // (by height: where he last stood or held on, so no hop moves the light; a long ride up on steam does)
+      this.aloft = p.grounded || p.climbing ? 0 : this.aloft + dt;
+      if (!by || !was || this.aloft === 0 || this.aloft > RISE.aloft) this.lightAtHim = lightPlace(w5, p.x, p.y);
+      this.lightSt = was ? stepLight(w5.light, was, this.lightAtHim, dt, at, by) : newLight(w5.light, this.lightAtHim, at, by);
       if (this.lightSt.seen !== was?.seen) for (const m of this.lightSt.seen) h.moment?.(m);
     }
     if (w5.firefly && this.fireflyAt < 0 && p.x >= w5.firefly.x && (!w5.firefly.when || this.moment(w5.firefly.when))) this.fireflyAt = h.t;
@@ -1008,6 +1014,9 @@ export class W5Play {
   drawBack(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0?: number; y1?: number }) {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
+    // (ENG-LIGHT: by night a crust of moonlit moss on every thin bough, or they are lost on the dark wood)
+    const nightNow = this.lightView;
+    if (nightNow) drawBoughMoss(ctx, this.platformsRef, nightNow, view);
     if (this.feast) { const v = viewRect(ctx, feastView, 4); drawFeastGround(ctx, this.feast, v); drawFeastBack(ctx, this.feast, v); } // (ENG-W5D)
     if (this.moon) drawMoonBack(ctx, this.moon, t, this.viewH(view)); // ENG-W5H
     if (this.rooms) drawRoomsBack(ctx, this.rooms, t, this.viewH(view)); // ENG-W5H
@@ -1034,7 +1043,7 @@ export class W5Play {
       if (!tr.rail && vis(hx, 200)) for (const k of TROLLEY_GRASS) drawFern(ctx, hx + k.dx * tr.home, tr.y + 4, k.w, t);
     });
     (w5.carvings ?? []).forEach((c, i) => {
-      if (vis(c.x, 200)) drawCarving(ctx, c, i * 13 + 5, barkAt(w5.light, c.x));
+      if (vis(c.x, 200)) drawCarving(ctx, c, i * 13 + 5, barkAt(w5.light, lightPlace(w5, c.x, c.trunk?.ground ?? c.y)));
     });
     for (const s of w5.sheets ?? []) {
       if (!vis((s.x0 + s.x1) / 2, s.x1 - s.x0)) continue;
