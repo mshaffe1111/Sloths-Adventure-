@@ -98,10 +98,12 @@ const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phas
 const oneFlower = view('7 the view, one flower', [{ x: 76, up: 0, petals: [0, 1, 2], pool: [90, ROOM.w] }]);
 /** 8 two flowers, the second later than the first: he sets off as the first is already closing on him */
 const twoFlowers = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0, 1], pool: [90, 290] }, { x: 428, up: VIEW.door, phase: 0.5, petals: [2], pool: [280, ROOM.w] }]);
+/** the card with his name, past the chair, in the same place in both: by the door it stood in front of him */
+const CARD = 285;
 /** 9 THE EMPTY ROOM: a chair. It never moves */
 const empty: MakeRoom = (a) => ({
   name: '9 the empty room', rise: 0, way: [[120, 0], [180, 100], [260, 0]], top: 341, low: 40, sit: 'wiggle',
-  beat: { floors: [ground(a, 0, 440, 0)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', still: true, id: 'empty' }], tagPots: [{ x: a.x(80), floor: a.y(0), tag: 'Mr. Pokey' }] },
+  beat: { floors: [ground(a, 0, 440, 0)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: 'Mr. Pokey' }] },
 });
 /** 10 THE SAME ROOM: what 9 taught him (hop over it, it is just a chair) seats him here. The highest ledge the piece was flown at */
 const same: MakeRoom = (a, s) => {
@@ -109,7 +111,7 @@ const same: MakeRoom = (a, s) => {
   return {
     name: '10 the same room', rise: up, way: [[120, 0], [180, 100], [348, 0], [285, 84]], top: up + 105, low: 40, over: CHAIR.over,
     beat: {
-      floors: chairLedge(a, up), tagPots: [{ x: a.x(80), floor: a.y(0), tag: 'Mr. Pokey' }],
+      floors: chairLedge(a, up), tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: 'Mr. Pokey' }],
       chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', bow: false, id: 'same', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }],
     },
   };

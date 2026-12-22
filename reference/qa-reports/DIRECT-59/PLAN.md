@@ -39,6 +39,15 @@ inside two jumps and the leaf, petals along its line. A miss is a climb back; th
 held): the second jump lands him from 0.07 to 1.0 s after the first, both settings. Everything after it stands 350 px further on and 21 higher than in stairwell.jpg. Room 11's own leap stays at 125 up.
 The bots are being taught it (ENG-W5H, by 12:30); until then they will be rescued at both.
 
+## The real rooms are in (12:00 PM, on the third join d5867ccb2)
+Every room stands on its own pieces; the stand-ins are gone. 27 of 27 runs reach the last table (every bot, both settings, seeds 1-3), 16 with no rescue (logs/real-rooms-1.txt), with ONE tool line
+stood in for (rudeBot.ts:151). Pictures: pics-level/sheet-*.jpg. Found and mended on the way: Easy's start stood 100 px under the ground (the bar guards it now); the last table was cut off by the
+world's top; the card stood in front of him.
+**TOO EASY, on Normal, seeds 1-3:** the adult loses 0, 0, 1 tries (wanted 2 to 3), and never in room 11, the crux. The kid's and child's losses are all the chair's seat in 9 and 10, over and over in
+one spot, and the chair does not start again with its room yet: not a result.
+**TOO SHORT:** the adult's runs are 95 to 126 s on Normal and 87 to 93 s on Easy, under 2:00.
+**Rough, engine art:** a root with a flat cut foot under ledges that overhang (03, 05); dark slits beside the jelly's column (03); room 5's cupboard is a lump of earth.
+
 ## Open
 1. **Two flowers (8): FAIR, IT IS IN**, right before room 11. On ENG-W5H's 0.6 s hop: 27 of 27 clean, 24 on the first try (logs/bar-view2-hop06.txt; it was 17). It now
    costs the bots no more than room 7 does, so it is not yet hard. The crux stays room 11's.

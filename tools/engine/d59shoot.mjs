@@ -1,7 +1,7 @@
 /**
  * Stills of 5-9's rooms (DIRECT-59) on the real page at phone size, 2x, one room at a time:
- *   node tools/engine/d59shoot.mjs <out dir> <view1|empty,...> <upright|sideways> [port] [easy]
- * (w5hshoot.mjs's harness; the level is put on the rooms toy's id until it has its own row.)
+ *   node tools/engine/d59shoot.mjs <out dir> <all|a scene's name,...> <upright|sideways> [port] [easy]
+ * (w5hshoot.mjs's harness; the whole level, put on the rooms toy's id until it has its own row.)
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const [outDir, roomArg = 'view1', shape = 'upright', portArg, which] = process.argv.slice(2);
+const [outDir, roomArg = 'all', shape = 'upright', portArg, which] = process.argv.slice(2);
 const port = Number(portArg || 5583);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,29 +29,14 @@ const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
 const errors = [];
 let shots = 0;
 
-/** each room's scenes, the room alone between a foot and a top (level59.ts `only`): its left side is x 700, its door's floor y 1400 */
-const X = 700, Y = 1400;
-const breath = (h, t) => h.read((t) => { window.__engine().w5.moon.t = t; }, t);
-const state = (h) => () => h.read(() => { const w = window.__engine().w5; return { room: w.rooms?.at, misses: w.rooms?.misses, soft: w.softNow.phase, moon: w.moon ? +w.moon.t.toFixed(1) : undefined }; });
-const SCENES = {
-  async view1(h) {
-    const st = state(h);
-    await h.stand(X + 40, Y, 900); await h.shot('7-1-door-shade', st);
-    await breath(h, 4.6); await h.step(300); await h.shot('7-2-light', st);
-    await h.stand(X + 328, Y - 198, 34); await breath(h, 4.4); await h.step(200); await h.shot('7-3-the-third-petal', st);
-  },
-  async empty(h) {
-    const st = state(h);
-    await h.stand(X + 40, Y, 1500); await h.shot('9-1-the-empty-room', st);
-    // (the seat takes him only once he has moved by himself: set on it, and one short push)
-    await h.stand(X + 206, Y - 34, 400); await h.key('ArrowRight', 100); await h.step(1600);
-    if ((await st()).soft !== 'held') throw new Error(`he is not sitting: x ${await h.read(() => window.__engine().player.x)} ${JSON.stringify(await st())}`);
-    await h.shot('9-2-he-sits-held', st);
-    for (let i = 0; i < 14 && !(await h.read(() => window.__engine().w5.rooms.misses)); i++) { await h.key(i % 2 ? 'ArrowRight' : 'ArrowLeft', 150); await h.step(60); }
-    if ((await st()).misses !== 1) throw new Error('no miss was counted');
-    await h.step(200); await h.shot('9-3-wiggled-free-back-at-the-door', st);
-  },
-};
+/** the whole level (level59.ts); a scene stands him at a place, by its x and its height over the foot, and waits; then holds its keys, if any */
+const state = (h) => () => h.read(() => { const w = window.__engine().w5; return { room: w.rooms?.at, misses: w.rooms?.misses, soft: w.softNow.phase }; });
+const SCENES = [
+  ['01-foot', 250, 0, 900], ['02-seating', 1035, 105, 900], ['02-seating-the-chair-came', 1348, 105, 6500], ['03-cakes', 1480, 325, 900], ['04-tune', 2222, 640, 2600],
+  ['05-the-turn', 2980, 960, 900], ['06-answer', 2618, 960, 2600], ['07-cloth', 2168, 1160, 900], ['07-cloth-under', 2100, 1160, 300, ['ArrowLeft', 'ArrowDown'], 1500], ['08-the-vine', 1640, 1160, 900],
+  ['09-thirsty', 1795, 1500, 2300], ['09-thirsty-ledge', 2165, 1730, 900], ['10-floor-above', 1900, 1835, 900], ['11-view1', 2232, 1835, 4300], ['12-leap-learned', 2700, 2061, 5000],
+  ['13-empty', 3322, 2121, 900], ['14-golden-post', 4060, 2161, 900], ['15-same', 4242, 2161, 900], ['16-view2', 4682, 2397, 3600], ['17-last', 5114, 2623, 2600], ['17-last-shelf', 5140, 2855, 700], ['18-table', 6150, 3100, 900],
+];
 
 try {
   {
@@ -99,20 +84,30 @@ try {
         console.log('shot', path.basename(file), JSON.stringify(p), state ? JSON.stringify(await state()) : '');
       },
     };
-    for (const roomId of roomArg.split(',')) {
-      await page.evaluate(async ([id, room]) => {
-        const { DIRECT_LEVELS } = await import('/src/game/direct/registry.ts');
-        const { build59 } = await import('/src/game/direct/level59.ts');
-        DIRECT_LEVELS[id] = { id, layouts: [{ normal: build59('normal', [room]).layout, easy: build59('easy', [room]).layout }] };
-      }, [toyId, roomId]);
-      await page.evaluate((id) => window.__play(id), toyId);
-      for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
-      const got = await read(() => ({ id: window.__engine()?.currentStage.config.id, room: window.__engine()?.w5?.rooms?.row.rooms.map((r) => r.id).join() }));
-      console.log(orient.id, setting, JSON.stringify(got));
-      if (got.id !== toyId || got.room !== roomId) throw new Error(`not the room asked for: ${roomId}`);
-      // (the stage's intro card has its few seconds first)
-      await step(5500);
-      await SCENES[roomId](h);
+    await page.evaluate(async ([id]) => {
+      const { DIRECT_LEVELS } = await import('/src/game/direct/registry.ts');
+      const { build59 } = await import('/src/game/direct/level59.ts');
+      DIRECT_LEVELS[id] = { id, layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };
+      window.__play(id);
+    }, [toyId]);
+    for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
+    const got = await read(() => ({ id: window.__engine()?.currentStage.config.id, rooms: window.__engine()?.w5?.rooms?.row.rooms.length }));
+    console.log(orient.id, setting, JSON.stringify(got));
+    if (got.id !== toyId || got.rooms !== 11) throw new Error('not the level');
+    // (the stage's intro card has its few seconds first)
+    await step(5500);
+    // (the floors as laid: a chair's ledge is lower on Easy, and all after it)
+    const { floors, FOOT } = await page.evaluate(async (easy) => { const m = await import('/src/game/direct/level59.ts'); return { FOOT: m.WELL.foot, floors: m.build59(easy ? 'easy' : 'normal').layout.beats.flatMap((b) => b.floors ?? []) }; }, setting === 'easy');
+    for (const [name, x, up, wait, keys, ms] of SCENES) {
+      if (roomArg !== 'all' && !roomArg.split(',').includes(name)) continue;
+      // (within 80 px of where the scene says, or the scene is wrong)
+      const y = floors.filter((f) => x >= f.x0 + 4 && x <= f.x1 - 4).map((f) => f.y).sort((a, b) => Math.abs(a - (FOOT - up)) - Math.abs(b - (FOOT - up)))[0];
+      if (!(Math.abs(y - (FOOT - up)) <= 80)) throw new Error(`${name}: no floor near ${x}, ${up} up`);
+      await h.stand(x, y, wait);
+      for (const k of keys ?? []) await page.keyboard.down(k);
+      if (keys) await step(ms);
+      await h.shot(name, state(h));
+      for (const k of keys ?? []) await page.keyboard.up(k);
     }
     await ctx.close();
   }

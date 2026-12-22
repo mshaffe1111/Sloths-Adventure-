@@ -27,7 +27,8 @@ export const WELL = {
   next: { seating: 325, same: 2381, last: 2863 } as Partial<Record<string, number>>,
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
   post: [4080, 2161],
-  foot: 3300, height: 3600, width: 6530, spawn: 160, exit: 6350,
+  /** (the foot far enough down that the last table has a whole screen of sky over it: the view stops at the world's top) */
+  foot: 3800, height: 4100, width: 6530, spawn: 160, exit: 6350,
   seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], same: [4210, 2161], view2: [4650, 2381], last: [5090, 2607],
 } as const;
 type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
