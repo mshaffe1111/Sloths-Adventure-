@@ -28,7 +28,7 @@ A toss off the crux's ledge costs time, not a heart: with a gap under that ledge
 The brave way: two small boughs up off the backs to the last tabletop, where Pell's note is.
 
 ## What changed
-- New: `direct/level52.ts`, `directLevel52.test.ts` (24 tests), its line in `direct/registry.ts`, ten rows in `dotLinesData.ts` (say.5-2.*).
+- New: `direct/level52.ts`, `directLevel52.test.ts` (24 tests), its line in `direct/registry.ts`, nine rows in `dotLinesData.ts` (say.5-2.*).
 - Rows: `stagePlan.ts` (sprint, "Manners"), `pokeyJournal.ts`, `stageClue.ts`, `finds.ts` (w5_note's hint), `stageSheets.ts`, `journalMet.ts`
   (the Butler's card: 5-M alone; `cardMet` still reads a save's own `seen`), `protoStage.ts` STAGE_SECONDS.
 - Gone: the old 5-2's plan in `w5Stages.ts`, its lines in `w5Lines.ts`, their two rows in `dotTips.ts`.
@@ -51,6 +51,7 @@ The brave way: two small boughs up off the backs to the last tabletop, where Pel
 - drawcheck, 5-2 both ways: PASS (6.14 screens sideways, 5.80 upright, limit 7.5).
 - Four real-page plays (adult Normal and kid Easy, both ways): the door every time, nothing lost, no page error; "set for two" once in each. They
   showed Dot's "You'd be a chair. Forever." dropped when he sits in the first chair; moved on, and heard in a fifth play (kid Easy sideways, 14.5 s).
+  The price in that play: "Soft makes you sleepy, Pokey." at the moss dell did not come (he had sat and wiggled free by then).
 - The built page's stills, shot once nothing was loading and opened one by one: pics/I-*.jpg (tools/built52.mjs).
 NOT RUN: the whole unit suite (the lead: once, in the join) and the frame time against 4-3 (not on the lead's last list).
 
