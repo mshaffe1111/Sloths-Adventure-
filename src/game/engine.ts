@@ -8912,6 +8912,7 @@ export class GameEngine {
     out.fernHelp = this.fernHelp;
     out.w5 = this.w5?.guideThings ?? NO_W5_THINGS;
     out.roomDoor = !!this.w5?.rooms?.atDoor(p);
+    out.room = this.w5?.rooms?.here;
     // (the want kit's boxes her card keeps clear of: each wanting animal and the answer she points at, wantArt.ts wantKeepOuts)
     const wantsOut = this.wants ? wantKeepOuts(this.wants, this.gameTime, this.guideWants) : NO_W5_THINGS;
     // (and a shelter from falling rocks he is under or coming to, both shapes: her card is about it ("Under the ledge, quick!"), so it
