@@ -71,6 +71,21 @@ for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[
   }));
 }
 
+/** the chair starts ON the road to the ledge, its front to him (`lane: 'left'`; DIRECT-52's find on 5-2's second ledge: the skill owned his
+ *  thumb and walked him into its seat every run) */
+const onTheRoad = (s: Setting): DirectLayout => { const l = H.ladderToyLayout(s, undefined, 1500); return { ...l, beats: l.beats.map((b) => (b.chairs ? { ...b, chairs: b.chairs.map((c) => ({ ...c, lane: 'left' as const })) } : b)) }; };
+for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) {
+  test(`${bot} ${s}: a ladder's chair standing on his road: he gets past it (walks into its seat once at most, as a child does on 5-60; the adult and the expert never) and goes up by its back`, (t) => onChairToy(H.LADDER_TOY, onTheRoad, s, () => {
+    let sits = 0, onBack = false;
+    firstTimer(H.LADDER_TOY, 1, CAST_BOTS[bot][s]!, { cap: 300, dotSetting: true, onFrame: (sim) => { const v = w5Of(sim).chairs.view[0]; onBack ||= v.st.onBack > 0; sits = Math.max(sits, v.st.chairs[0].sits); } });
+    const r = castRun(bot, s, H.LADDER_TOY, 1);
+    t.diagnostic(`sat ${sits}, back ${onBack}, ${r.end}`);
+    assert.ok(r.pass && r.rescues === 0, `${r.end}, rescues ${r.rescues}`);
+    assert.ok(onBack, 'by its back');
+    assert.ok(sits <= (bot === 'adult' || bot === 'expert' ? 0 : 1), `sat ${sits} times`);
+  }));
+}
+
 test('planted: the ladder skill off, no bot gets up on Normal by itself (RED)', () => {
   CHAIR_SKILL.ladder = false;
   try {

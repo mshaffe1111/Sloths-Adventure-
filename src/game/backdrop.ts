@@ -12,11 +12,17 @@ import { GROTTO_ART } from './humArtData.ts';
 import { KNOT_FOOT, KNOT_SIZE } from './rootArt.ts';
 import type { Platform } from './types.ts';
 
-export type BackdropKind = 'grotto' | 'rootKnot' | 'shaft';
+/** (ENG-W5C) the GREAT TREE: one huge trunk from its roots (on the floor line) to its top, its boughs out either side, drawn this big; and the
+ *  HOLLOW ARCH, a trunk that is SOLID (lay.ts lays it) from its top down `solid` px, over an opening `high` px he walks through */
+export const GREAT_TREE = { w: 1820, h: 4460 } as const;
+export const TREE_ARCH = { w: 170, solid: 565, high: 190 } as const;
+export type BackdropKind = 'grotto' | 'rootKnot' | 'shaft' | 'greatTree' | 'treeArch';
 /** each kind's world size and the row of its height that stands on the floor line (the shaft has its own box: SHAFT_PLACE, backdropBox) */
 const KINDS: Record<Exclude<BackdropKind, 'shaft'>, { w: number; h: number; foot: number }> = {
   grotto: { w: GROTTO_ART.w, h: GROTTO_ART.h, foot: 0.86 },
   rootKnot: { w: KNOT_SIZE.w, h: KNOT_SIZE.h, foot: KNOT_FOOT },
+  greatTree: { ...GREAT_TREE, foot: 1 },
+  treeArch: { w: TREE_ARCH.w, h: TREE_ARCH.solid + TREE_ARCH.high, foot: 1 },
 };
 /** a backdrop: its kind, the x of its middle and the floor line its foot stands on (a floor's top) */
 export interface Backdrop { kind: BackdropKind; x: number; floor: number }
@@ -55,6 +61,8 @@ export function backdropFaults(rows: readonly Backdrop[], platforms: readonly Pi
     if (box.y < 0) out.push(`${at}: its top stands at y ${Math.round(box.y)}, over the world's top (its foot on y ${Math.round(b.floor)} needs ${Math.round(b.floor - box.y)} px of world over it)`);
     if (!platforms.some((q) => Math.abs(q.y - b.floor) <= 0.5 && b.x >= q.x && b.x <= q.x + q.width)) out.push(`${at}: no floor laid at y ${Math.round(b.floor)} under its middle for its ${b.kind === 'grotto' ? 'pool' : 'foot'} to stand on`);
     for (const q of rows.slice(0, i)) {
+      // (an arch is a part of the great tree, in front of it)
+      if ((b.kind === 'treeArch') !== (q.kind === 'treeArch') && (b.kind === 'greatTree' || q.kind === 'greatTree')) continue;
       const o = backdropBox(q);
       if (o.x < box.x + box.w && box.x < o.x + o.w && o.y < box.y + box.h && box.y < o.y + o.h) out.push(`${at}: it overlaps the ${q.kind} backdrop at x ${Math.round(q.x)}`);
     }

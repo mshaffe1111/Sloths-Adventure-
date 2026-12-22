@@ -77,7 +77,7 @@ export interface W5Host {
   punch: { x: number; y: number } | null;
   swing: number;
   /** a Dot line, once per stage (`key` remembers it) */
-  tip(key: string, text: string, seconds: number): void;
+  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey'): void; // (`who`: a laid line, w5ChairsPlay.ts, ENG-W5C)
   /** (ENG-W5D) a story line for this very moment, by its speaker, once per stage (the sniffs) */
   say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number): void;
   /** the warning on screen has had its moment (the wrap came): take it down, so the next line need not wait behind it */
