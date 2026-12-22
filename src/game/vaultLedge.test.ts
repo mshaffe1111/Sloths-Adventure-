@@ -249,3 +249,37 @@ test('anything else he does ends it, left still held: a jump, a hit, a respawn; 
   next.rig.run(2200);
   assert.ok(Math.abs(next.rig.p.y - (TOP - 270)) < 4 && next.rig.p.x < VX, `on the next ledge, run on left: ${Math.round(next.rig.p.x)}, ${Math.round(next.rig.p.y)}`);
 });
+
+/**
+ * 3-7 as built, its climb at x 7,924 (the rope he lets down from the roof, the way back up after a fall; its ledge on the left, on the right
+ * the gap the shimmy root crosses, a petal 214 px out and 94 over the top): the way on is along the root, and the petal is his from there. A child who goes for it straight off the
+ * climb's top, sliding right and flicking up as he gets there, still takes it.
+ */
+for (const setting of SETTINGS) test(`3-7 ${setting}, the climb at x 7,924: a fresh push right and a flick at the top take the petal over the bare side, on touch`, () => {
+  setDifficulty(setting);
+  try {
+    const rig = new TouchRig('3-7', 1, 844);
+    const petal = (rig.r.e as unknown as { collectibles: Array<{ x: number; y: number; type: string; collected: boolean }> }).collectibles.find((c) => c.type === 'flower' && c.x > 7924 + 24 && c.x < 7924 + 340 && c.y < 850)!;
+    const climb = rig.r.e.vines.find((v: Vine) => v.vineType === 'tree_climb' && Math.abs(v.x - 7924) < 2)!;
+    assert.ok(petal && climb, 'the petal and the climb stand where they did');
+    assert.equal(bareTop(climb, rig.r.e.platforms, rig.r.e.vines), 1, 'its right side is bare');
+    // (the rope let down from the roof, as after its knot is loosened: until then it is off, and there is no climb)
+    climb.off = false;
+    rig.r.stand(climb.x, climb.bottomY);
+    rig.clear();
+    rig.runFrames(20);
+    rig.push(stroke(1, [[0, 130, 320], [80, 130, 245]], false));
+    let was = false, went = false;
+    rig.run(7000, () => {
+      if (was && !rig.p.climbing && !went) {
+        went = true;
+        rig.push([...stroke(1, [[0, 130, 245], [50, 190, 245]], false).slice(1), ...stroke(2, [[60, 700, 320], [120, 700, 230]]), ...stroke(3, [[330, 700, 320], [390, 700, 230]])]);
+      }
+      was = rig.p.climbing;
+    });
+    assert.ok(went, 'he got to the top');
+    assert.ok(petal.collected, `the petal at ${Math.round(petal.x)}, ${Math.round(petal.y)} (he is at ${Math.round(rig.p.x)}, ${Math.round(rig.p.y)})`);
+  } finally {
+    setDifficulty('normal');
+  }
+});
