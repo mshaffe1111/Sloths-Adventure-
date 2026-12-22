@@ -222,6 +222,21 @@ for (const s of BOTH) {
     sim.frame({ right: true, jump: true, press: true });
     sim.frame({ right: true, jump: true });
     assert.ok(!F().held && sim.p.vy < -200, 'a Jump ends it and he is in the air');
+    // a Jump on any frame of the walk up to it, the frame he touches it too, is a whole jump: a sniff never takes it (the middle bot, seed 3)
+    let jumps = 0;
+    for (let at = 0; at < 26; at++) {
+      F().st.sniff = newFeast(F().row).sniff;
+      sim.stand(SNIFF_ROW.cakes[1] - 130, SNIFF_ROW.floor);
+      let top = Infinity;
+      for (let k = 0; k < at + 14; k++) {
+        sim.frame({ right: true, ...(k >= at ? { jump: true } : {}), ...(k === at ? { press: true } : {}) });
+        assert.ok(!(F().held && !sim.p.grounded), `pressed ${at} frames on: held in the air`);
+        if (k >= at) top = Math.min(top, sim.p.y);
+      }
+      assert.ok(SNIFF_ROW.floor - top > 90, `pressed ${at} frames on: ${(SNIFF_ROW.floor - top).toFixed(0)} px up`);
+      jumps++;
+    }
+    t.diagnostic(`COUNTS ${s}: jumps at a cake ${jumps} whole ${jumps}`);
     // the three lines, in order, once each
     for (const l of sim.said) if ((Object.values(FEAST_TEACH) as string[]).includes(l.text)) lines.push(l.text);
     assert.deepEqual([...new Set(lines)], [FEAST_TEACH.sniff1]);

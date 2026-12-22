@@ -546,6 +546,8 @@ export const newFeast = (r: FeastRow): FeastState => ({
 export interface FeastHost {
   player: PlayerState;
   steer: -1 | 0 | 1;
+  /** a fresh tap or flick this frame (a Jump pressed as he touches a cake is his: no sniff begins) */
+  poke?: boolean;
   tip(key: string, text: string, seconds: number): void;
   /** a story line for this very moment, by its speaker (the sniffs, LET IT BREAK's two): once a stage, as tip */
   say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number): void;
@@ -696,8 +698,9 @@ export class FeastPlay {
       if (d.hint && (k.t >= DROP.hint || k.still >= DROP.stood)) h.say?.('drop:hint', d.hint, 'Dot', 4);
     });
 
-    // the sniff
-    const r = stepSniff(s.sniff, R.sniffs, p, h.steer, dt);
+    // the sniff (off the ground for any reason, it is over; a press this frame is his, so none begins on it)
+    if (s.sniff.on && !p.grounded) this.breakOff();
+    const r = stepSniff(s.sniff, R.sniffs, p, h.poke ? 0 : h.steer, dt);
     s.sniff = r.s;
     if (r.x !== undefined) { p.x = r.x; p.vx = 0; if (r.s.on) p.facing = r.s.on.dir; }
     if (r.began) h.sfx('puff');
