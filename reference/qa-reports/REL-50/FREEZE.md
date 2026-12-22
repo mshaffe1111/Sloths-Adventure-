@@ -1,4 +1,4 @@
-# REL-50: the 0.10.18 freeze (4-9 "Nothing Climbs My Cliffs", World 4 complete)
+# REL-50: the FIRST 0.10.18 freeze, d98094742 (red, replaced: below) (4-9 "Nothing Climbs My Cliffs", World 4 complete)
 
 Written before the freeze head lands, 11:14 AM ET 12-22 (from `date`). The freeze adds reference/ only: its tree outside reference/ is that of
 `a7c27eb25f140beb535ebbf6ab5863271e29bf06`. Nothing more goes into 0.10.18 (the lead, 12-22).
@@ -13,3 +13,11 @@ Written before the freeze head lands, 11:14 AM ET 12-22 (from `date`). The freez
 
 ## Moves against live main, all ruled on
 4-9 (new); 9-3, 9-5 and 10-3 in six builds, pickups only (accepted); 1-7 in one of its 100 layouts (above).
+
+# THE SECOND FREEZE: PREPARED, NOT FROZEN YET (it waits for ENG-AIRREACH to read 58cda3ab3), written 12:05 PM ET 12-22 (from `date`)
+
+The first freeze was red on buildcheck (CI 51106743884, rolled (10): 1-1 Normal p95 173 ms, budget 150). The freeze adds reference/ only: its
+tree outside reference/ is that of `58cda3ab398154cc26c617599cd0f2a467ccd3bd`. New since the first freeze:
+- `24cab4ba7` 4-9, Dot's glide line at ring 5: "Jump, jump, then hold the leaf." (the lead's words).
+- `58cda3ab3` a listed stage's replay no longer asks the level check's air test (the lead's ruling, way 1; read by ENG-AIRREACH first).
+The lock against the first freeze: only 4-9's `proto.hints` (the line), in 3,264 builds. Against live main: the same five stages as before.
