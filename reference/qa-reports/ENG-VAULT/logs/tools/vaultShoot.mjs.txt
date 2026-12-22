@@ -1,0 +1,110 @@
+// Two thumbs on the real page: the left one runs him left to a climb and stays held, the right one flicks straight up there and stays.
+// Every game frame from just under the top is copied off the game's own canvas (2x); a strip of eight of them is written.
+//   node vaultShoot.mjs <repo root> <port> <stage> <climb x> <out prefix>
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+const [root, port, stage, cx, out] = process.argv.slice(2);
+const { chromium } = createRequire(root + '/package.json')('playwright');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const vite = spawn('npx', ['vite', '--port', port, '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+let vout = '';
+vite.stdout.on('data', (d) => (vout += d));
+for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+const browser = await chromium.launch();
+const shoot = async (o) => {
+  const ctx = await browser.newContext({ viewport: { width: o.w, height: o.h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 200)));
+  await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 300000 });
+  await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 200000 });
+  await sleep(2500);
+  let ok = false;
+  for (let i = 0; i < 10 && !ok; i++) {
+    await page.evaluate((s) => window.__play?.(s, 1), stage).catch(() => {});
+    await sleep(5000);
+    ok = await page.evaluate((s) => window.__engine?.()?.currentStage?.config?.id === s, stage).catch(() => false);
+  }
+  if (!ok) { console.log(o.id, 'NOT BUILT'); return; }
+  const skip = page.getByText('Skip tips');
+  if (await skip.count().catch(() => 0)) await skip.first().click({ timeout: 3000 }).catch(() => {});
+  await sleep(3000);
+  const v = await page.evaluate((x) => {
+    const e = window.__engine(), v = e.vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.x - x) < 3), p = e.player;
+    e.clearGuide?.();
+    if (e.lives < 5) e.lives = 9;
+    Object.assign(p, { x: v.x + 130, y: v.bottomY, vx: 0, vy: 0, grounded: true, climbing: false, facing: -1 });
+    window.__shots = [];
+    window.__on = false;
+    let last = -1;
+    const cv = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0];
+    const step = () => {
+      const en = window.__engine();
+      if (window.__on && en && en.gameTime !== last && window.__shots.length < 70) {
+        last = en.gameTime;
+        const c = document.createElement('canvas');
+        c.width = cv.width;
+        c.height = cv.height;
+        c.getContext('2d').drawImage(cv, 0, 0);
+        window.__shots.push({ c, x: Math.round(en.player.x), y: Math.round(en.player.y), g: en.player.grounded, k: en.player.climbing, t: en.gameTime });
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    return { x: v.x, topY: v.topY, bottomY: v.bottomY };
+  }, Number(cx));
+  for (let i = 0; i < 40; i++) {
+    await sleep(500);
+    const at = await page.evaluate((v) => { const p = window.__engine().player; const ok = Math.abs(p.x - v.x - 130) < 12 && Math.abs(p.y - v.bottomY) < 4 && p.grounded; if (!ok) Object.assign(p, { x: v.x + 130, y: v.bottomY - 8, vx: 0, vy: 0, grounded: false, climbing: false, facing: -1 }); return ok; }, v);
+    if (at) break;
+  }
+  await sleep(300);
+  const cdp = await ctx.newCDPSession(page), pts = new Map();
+  const touch = async (type, id, x, y) => {
+    pts.set(id, { x, y, id });
+    await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...pts.values()] });
+  };
+  const ly = o.h * 0.7;
+  await touch('touchStart', 1, 130, ly);
+  for (let i = 1; i <= 5; i++) { await touch('touchMove', 1, 130 - i * 10, ly); await sleep(12); }
+  for (let i = 0; i < 400 && !(await page.evaluate((x) => window.__engine().player.x < x + 58, v.x)); i++) await sleep(5);
+  const rx = o.w - 90;
+  await touch('touchStart', 2, rx, ly);
+  for (const d of [30, 80]) await touch('touchMove', 2, rx, ly - d);
+  let seen = '';
+  for (let i = 0; i < 600; i++) { const q = await page.evaluate(() => { const p = window.__engine().player; return [Math.round(p.x), Math.round(p.y), p.climbing]; }); if (i % 6 === 0) seen += ` ${q.join(',')}`; if (q[1] < v.topY + 60) break; await sleep(5); }
+  console.log(o.id, 'way up', seen.slice(0, 300));
+  await page.evaluate(() => { window.__on = true; });
+  await sleep(4500);
+  const r = await page.evaluate(({ topY, x, name }) => {
+    const S = window.__shots;
+    let k = S.findIndex((s, i) => i && !s.k && S[i - 1].k);
+    if (k < 0) k = 0;
+    const idx = [k - 1, k + 2, k + 5, k + 8, k + 12, k + 17, k + 24, k + 34].map((i) => Math.max(0, Math.min(S.length - 1, i)));
+    const cw = S[0].c.width, ch = S[0].c.height, side = Math.min(cw, 520), hh = Math.min(ch, 760), out = document.createElement('canvas');
+    out.width = side * 4 + 12;
+    out.height = (hh + 34) * 2;
+    const g = out.getContext('2d');
+    g.fillStyle = '#111';
+    g.fillRect(0, 0, out.width, out.height);
+    g.font = '22px sans-serif';
+    const sx = Math.round((cw - side) / 2), sy = Math.round((ch - hh) / 2);
+    idx.forEach((i, n) => {
+      const s = S[i], X = (n % 4) * (side + 4), Y = Math.floor(n / 4) * (hh + 34);
+      g.drawImage(s.c, sx, sy, side, hh, X, Y + 30, side, hh);
+      g.fillStyle = '#fff';
+      g.fillText(`${name} +${(s.t - S[k].t).toFixed(2)} s  x ${s.x - x} y ${topY - s.y}${s.g ? ' standing' : s.k ? ' climbing' : ''}`, X + 6, Y + 22);
+    });
+    return { url: out.toDataURL('image/jpeg', 0.85), n: S.length, track: S.slice(k, k + 45).map((s) => `${s.x - x},${topY - s.y}${s.g ? 'G' : ''}`).join(' ') };
+  }, { topY: v.topY, x: v.x, name: out.split('/').pop() });
+  fs.writeFileSync(`${out}-${o.id}.jpg`, Buffer.from(r.url.split(',')[1], 'base64'));
+  console.log(o.id, 'frames', r.n, JSON.stringify(v), r.track.slice(0, 500));
+  await ctx.close();
+};
+try {
+  for (const o of [{ id: 'upright', w: 390, h: 844 }, { id: 'sideways', w: 844, h: 390 }]) await shoot(o);
+} finally {
+  await browser.close();
+  try { process.kill(-vite.pid, 'SIGTERM'); } catch { vite.kill(); }
+}

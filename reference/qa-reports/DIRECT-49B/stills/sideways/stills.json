@@ -1,0 +1,301 @@
+{
+ "log": [
+  {
+   "name": "00-foot-out-of-the-mist",
+   "x": 500,
+   "y": 2400,
+   "g": 5.7,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "01-the-turn",
+   "x": 887,
+   "y": 2400,
+   "g": 8,
+   "panel": false,
+   "bub": "DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!"
+  },
+  {
+   "name": "02-ring1-frond-gap-and-its-zone",
+   "x": 2470,
+   "y": 2130,
+   "g": 9.9,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "03-ring1-frond-grown",
+   "x": 2460,
+   "y": 2130,
+   "g": 15.3,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "04-miss-lands-on-the-ring-below",
+   "x": 4200,
+   "y": 2400,
+   "g": 18,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "05-ring2-crumbling-ledges",
+   "x": 7060,
+   "y": 1860,
+   "g": 19.5,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "06-first-door-mouth",
+   "x": 12884,
+   "y": 1860,
+   "g": 21.2,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "07-through-to-the-far-face",
+   "x": 13387,
+   "y": 1860,
+   "g": 27.4,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "08-ring3-vine-band",
+   "x": 14376,
+   "y": 1590,
+   "g": 29.1,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "09-ring4-gust-chimes",
+   "x": 20200,
+   "y": 1320,
+   "g": 33.6,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "10-ring5-glide-ledge",
+   "x": 26390,
+   "y": 1050,
+   "g": 35.3,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "11-ring6-dead-end",
+   "x": 32480,
+   "y": 780,
+   "g": 40.6,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "12-look-down",
+   "x": 35158,
+   "y": 780,
+   "g": 49,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "15-her-ledge-the-feather",
+   "x": 35700,
+   "y": 510,
+   "g": 51.8,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "16-her-door",
+   "x": 35900,
+   "y": 510,
+   "g": 53.7,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r1-3550",
+   "x": 3510,
+   "y": 2130,
+   "g": 55.8,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r1-4900",
+   "x": 4860,
+   "y": 2130,
+   "g": 58,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r2-8150",
+   "x": 8110,
+   "y": 1860,
+   "g": 59.9,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r2-9720",
+   "x": 9680,
+   "y": 1860,
+   "g": 62.1,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r2-11500",
+   "x": 11460,
+   "y": 1860,
+   "g": 64.3,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r2-13550",
+   "x": 13510,
+   "y": 1860,
+   "g": 66.5,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r3-15600",
+   "x": 15560,
+   "y": 1590,
+   "g": 68.5,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r3-17000",
+   "x": 16960,
+   "y": 1590,
+   "g": 70.3,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r3-18500",
+   "x": 18460,
+   "y": 1590,
+   "g": 72.3,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r4-21050",
+   "x": 21010,
+   "y": 1320,
+   "g": 74.2,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r4-22400",
+   "x": 22360,
+   "y": 1320,
+   "g": 76.2,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r4-24400",
+   "x": 24360,
+   "y": 1320,
+   "g": 78.3,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r5-27600",
+   "x": 27560,
+   "y": 1050,
+   "g": 80.3,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r5-28800",
+   "x": 28760,
+   "y": 1050,
+   "g": 82.4,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r5-30300",
+   "x": 30260,
+   "y": 1050,
+   "g": 84.5,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r6-33700",
+   "x": 33660,
+   "y": 780,
+   "g": 86.6,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "flag-r6-34700",
+   "x": 34660,
+   "y": 780,
+   "g": 88.9,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "named-1-rock-cut-under-the-foot-far",
+   "x": 318,
+   "y": 2400,
+   "g": 91.3,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "named-1-rock-cut-under-the-foot-far2",
+   "x": 1323,
+   "y": 2400,
+   "g": 93.7,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "named-2-look-down-walking",
+   "x": 35672,
+   "y": 780,
+   "g": 98.1,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "named-3-pillar-r1-3380",
+   "x": 3260,
+   "y": 2130,
+   "g": 100.2,
+   "panel": false,
+   "bub": ""
+  },
+  {
+   "name": "named-3-pillar-r5-27010",
+   "x": 26890,
+   "y": 1050,
+   "g": 102.1,
+   "panel": false,
+   "bub": ""
+  }
+ ],
+ "errs": []
+}

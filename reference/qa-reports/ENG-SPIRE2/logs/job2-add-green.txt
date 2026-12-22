@@ -1,0 +1,41 @@
+TAP version 13
+# \# normal: wall at x 4621..4681; edges L4221/y660 R4621/y660 L4724/y660 R5124/y660 R4621/y930 L4681/y930; faults 0
+# \# easy: wall at x 4621..4681; edges L4221/y660 R4621/y660 L4724/y660 R5124/y660 R4621/y930 L4681/y930; faults 0
+# \# planted normal: 4 faults: the left end at x 4221 (ring 2, y 660), a drop: landed at y 1200, past the ring below (y 930) | the left end at x 4221 (ring 2, y 660), a full-speed run-off: landed at y 1200, past the ring below (y 930) | the right end at x 5124 (ring 2, y 660), a drop: landed at y 1200, past the ring below (y 930) | the right end at x 5124 (ring 2, y 660), a full-speed run-off: landed at y 1200, past the ring below (y 930)
+# \# planted easy: 4 faults: the left end at x 4221 (ring 2, y 660), a drop: landed at y 1200, past the ring below (y 930) | the left end at x 4221 (ring 2, y 660), a full-speed run-off: landed at y 1200, past the ring below (y 930) | the right end at x 5124 (ring 2, y 660), a drop: landed at y 1200, past the ring below (y 930) | the right end at x 5124 (ring 2, y 660), a full-speed run-off: landed at y 1200, past the ring below (y 930)
+# \# plank normal: 1 faults: the right end at x 4621 (ring 2, y 660): a wall closes it, yet a full-speed run-off leaves the ground there
+# \# plank easy: 1 faults: the right end at x 4621 (ring 2, y 660): a wall closes it, yet a full-speed run-off leaves the ground there
+# Subtest: normal: a floor's end a wall closes is not dropped off; the toy's open ends all land on ring 1
+ok 1 - normal: a floor's end a wall closes is not dropped off; the toy's open ends all land on ring 1
+  ---
+  duration_ms: 82.192659
+  type: 'test'
+  ...
+# Subtest: easy: a floor's end a wall closes is not dropped off; the toy's open ends all land on ring 1
+ok 2 - easy: a floor's end a wall closes is not dropped off; the toy's open ends all land on ring 1
+  ---
+  duration_ms: 16.447583
+  type: 'test'
+  ...
+# Subtest: PLANT: the ring 1 catch under the open ends taken out: the check names them, and never the walled end, both settings
+ok 3 - PLANT: the ring 1 catch under the open ends taken out: the check names them, and never the walled end, both settings
+  ---
+  duration_ms: 55.345004
+  type: 'test'
+  ...
+# Subtest: PLANT (the agreement): an end closed by geometry only, a thin plank at his chest he runs off under: named, both settings
+ok 4 - PLANT (the agreement): an end closed by geometry only, a thin plank at his chest he runs off under: named, both settings
+  ---
+  duration_ms: 22.071865
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1547.093934
+EXIT 0

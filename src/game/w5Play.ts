@@ -313,9 +313,9 @@ export class W5Play {
       warmMoonArt();
     }
     // (ENG-W5JOIN: a room restarts every piece in it, and holds the rooms near him at their first moment by a restart every frame, so a piece joins this list
-    //  only once its restartRoom touches nothing of HIS while he is outside the box. ENG-W5E's web does; ENG-W5F's posts and steam join in engine.ts.
-    //  Not yet: the chairs, whose restart forgets he is in the dining room wherever he is)
+    //  only once its restartRoom touches nothing of HIS while he is outside the box. ENG-W5F's posts and steam join in engine.ts)
     if (this.web) this.roomPieces.push(this.web);
+    if (this.chairs) this.roomPieces.push(this.chairs);
     if (this.feast) this.roomPieces.push(this.feast);
     if (this.rude) this.roomPieces.push(this.rude);
     // ── /ENG-W5H ──
@@ -968,7 +968,9 @@ export class W5Play {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
     });
     this.drawShy(ctx, vis);
-    if (this.web) drawPadsBack(ctx, this.web, t, view); // (ENG-W5E)
+    // (ENG-W5E: its lace turns rose with the gold light, where white would be lost on the cream sky)
+    const lv = this.web ? this.lightView : null;
+    if (this.web) drawPadsBack(ctx, this.web, t, view, lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0);
     // (ENG-LIGHT: the lamps, lanterns and candles themselves; their light is laid over the world in drawLight)
     for (const q of w5.lights ?? []) if (vis(q.x, 100)) drawW5(ctx, LIGHT_KIND[q.kind].piece, q.x, q.y + 2, w5Width(LIGHT_KIND[q.kind].piece, LIGHT_KIND[q.kind].h));
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)

@@ -1,0 +1,23 @@
+{"t":0,"x":35098,"y":780,"vx":87,"viewTop":256,"viewFoot":1208,"zoom":0.886,"look":true,"hp":5}
+{"t":0.2,"x":35098,"y":780,"vx":87,"viewTop":373,"viewFoot":1326,"zoom":0.886,"look":true,"hp":5}
+{"t":0.4,"x":35098,"y":780,"vx":87,"viewTop":666,"viewFoot":1619,"zoom":0.886,"look":true,"hp":5}
+{"t":0.6,"x":35098,"y":780,"vx":87,"viewTop":1047,"viewFoot":1999,"zoom":0.886,"look":true,"hp":5}
+{"t":0.8,"x":35098,"y":780,"vx":87,"viewTop":1428,"viewFoot":2380,"zoom":0.886,"look":true,"hp":5}
+{"t":1,"x":35098,"y":780,"vx":87,"viewTop":1721,"viewFoot":2673,"zoom":0.886,"look":true,"hp":5}
+{"t":1.2,"x":35098,"y":780,"vx":87,"viewTop":1838,"viewFoot":2790,"zoom":0.886,"look":true,"hp":5}
+{"t":1.4,"x":35098,"y":780,"vx":87,"viewTop":1838,"viewFoot":2790,"zoom":0.886,"look":true,"hp":5}
+{"t":1.6,"x":35098,"y":780,"vx":87,"viewTop":1838,"viewFoot":2790,"zoom":0.886,"look":true,"hp":5}
+{"t":1.8,"x":35098,"y":780,"vx":87,"viewTop":1838,"viewFoot":2790,"zoom":0.886,"look":true,"hp":5}
+{"t":2,"x":35098,"y":780,"vx":87,"viewTop":1721,"viewFoot":2673,"zoom":0.886,"look":true,"hp":5}
+{"t":2.2,"x":35098,"y":780,"vx":87,"viewTop":1428,"viewFoot":2380,"zoom":0.886,"look":true,"hp":5}
+{"t":2.4,"x":35098,"y":780,"vx":87,"viewTop":1047,"viewFoot":1999,"zoom":0.886,"look":true,"hp":5}
+{"t":2.6,"x":35098,"y":780,"vx":87,"viewTop":666,"viewFoot":1619,"zoom":0.886,"look":true,"hp":5}
+{"t":2.8,"x":35098,"y":780,"vx":87,"viewTop":373,"viewFoot":1326,"zoom":0.886,"look":true,"hp":5}
+{"t":3,"x":35098,"y":780,"vx":87,"viewTop":256,"viewFoot":1208,"zoom":0.886,"look":false,"hp":5}
+{"t":3.2,"x":35149,"y":780,"vx":268,"viewTop":256,"viewFoot":1208,"zoom":0.886,"look":false,"hp":5}
+{"t":3.4,"x":35205,"y":780,"vx":268,"viewTop":256,"viewFoot":1208,"zoom":0.886,"look":false,"hp":5}
+{"t":3.6,"x":35260,"y":780,"vx":268,"viewTop":256,"viewFoot":1208,"zoom":0.886,"look":false,"hp":5}
+{"t":3.8,"x":35315,"y":780,"vx":268,"viewTop":256,"viewFoot":1208,"zoom":0.886,"look":false,"hp":5}
+{"t":4,"x":35371,"y":780,"vx":268,"viewTop":256,"viewFoot":1208,"zoom":0.886,"look":false,"hp":5}
+{"t":4.2,"x":35426,"y":780,"vx":268,"viewTop":256,"viewFoot":1208,"zoom":0.886,"look":false,"hp":5}
+ERRORS 0 []

@@ -1,0 +1,5 @@
+PLANT: fillFar's first-landing rule dropped for every height under the take-off (physics.ts: 'if (seen.get(step) === k + 1 && step > 0) continue;': a drop's steps are negative, so a later frame of the same flight overwrote its first landing)
+  error: 'jump at 1/30 s, dy -8202: 2569.6111111111168, the old flight 2560.6888888888943'
+# pass 0
+# fail 1
+EXIT 1

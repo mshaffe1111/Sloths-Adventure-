@@ -1,0 +1,16 @@
+{"stage":"4-9","bot":"kid","setting":"normal","orient":"upright","wall":78,"end":"","g":72.1,"x":10381,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"×3"}
+  SAID 2.97s x996: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 5.7s x1720: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.3s x2114: Dot+2Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.8s x2252: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.97s x2443: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 11.8s x2443: Dot+1A fern! Stand still beside it, and it grows.Skip tips
+  SAID 16.73s x2443: DotFlick up to hop up or over.
+  SAID 17.9s x2443: Dot+1Flick up to hop up or over.
+  SAID 20.53s x2875: DotFlick up to hop up or over.
+  SAID 23.7s x3750: DotSlide your thumb down to climb down.
+  SAID 40.03s x6343: DotFlick up into the trunk to grab it.
+  SAID 43.3s x6952: DotSlide your thumb up to climb.
+  SAID 54.73s x9530: DotCracked ledges fall. Keep moving!
+  SAID 72.1s x10381: STOP_X
+EXIT 0

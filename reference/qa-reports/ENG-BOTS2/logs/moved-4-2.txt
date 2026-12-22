@@ -1,0 +1,25 @@
+4-2: 19 rows moved base -> head; moved by: {'fix 1 (lean)': 15, 'fix 3 (leaf press)': 4}
+   base: pass 108/108, rescues 0
+   fix 1 (lean): pass 108/108, rescues 0
+   fix 2 (still spot): pass 108/108, rescues 0
+   fix 3 (leaf press): pass 108/108, rescues 0
+   fix 4 (miss side): pass 108/108, rescues 0
+   child easy 2 282.6 -> 272.9 s, rescues 0 -> 0: fix 1 (lean)
+   child easy 6 279.4 -> 287.5 s, rescues 0 -> 0: fix 1 (lean)
+   child easy 7 277.9 -> 294.7 s, rescues 0 -> 0: fix 1 (lean)
+   child normal 5 417.2 -> 421.4 s, rescues 0 -> 0: fix 1 (lean)
+   child normal 6 416.2 -> 405.1 s, rescues 0 -> 0: fix 1 (lean)
+   child normal 7 396.7 -> 386.5 s, rescues 0 -> 0: fix 1 (lean)
+   child normal 8 393.3 -> 395.2 s, rescues 0 -> 0: fix 1 (lean)
+   child normal 12 426.6 -> 422.8 s, rescues 0 -> 0: fix 1 (lean)
+   expert normal 10 181.1 -> 179.1 s, rescues 0 -> 0: fix 1 (lean)
+   kid easy 1 148.1 -> 154.2 s, rescues 0 -> 0: fix 3 (leaf press)
+   kid easy 2 154.1 -> 153.6 s, rescues 0 -> 0: fix 1 (lean)
+   kid easy 11 153.1 -> 153.5 s, rescues 0 -> 0: fix 1 (lean)
+   kid normal 3 147.9 -> 154.3 s, rescues 0 -> 0: fix 3 (leaf press)
+   kid normal 4 152.9 -> 153.2 s, rescues 0 -> 0: fix 1 (lean)
+   kid normal 6 155.3 -> 162.1 s, rescues 0 -> 0: fix 3 (leaf press)
+   kid normal 7 146.5 -> 152.7 s, rescues 0 -> 0: fix 3 (leaf press)
+   kid normal 9 152.7 -> 152.5 s, rescues 0 -> 0: fix 1 (lean)
+   middle easy 3 190.8 -> 191.8 s, rescues 0 -> 0: fix 1 (lean)
+   middle normal 11 205.3 -> 200.7 s, rescues 0 -> 0: fix 1 (lean)

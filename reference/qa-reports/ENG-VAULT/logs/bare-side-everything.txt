@@ -1,0 +1,141 @@
+1-5 normal climb 6340 (top 419): flower 6210,385 34 over fragile 6140..6280 (its own climb 6140)
+1-5 normal climb 6540 (top 419): flower 6210,385 34 over fragile 6140..6280 (its own climb 6140) | flower 6410,385 34 over fragile 6340..6480 (its own climb 6340)
+1-5 normal climb 10040 (top 404): flower 9910,370 34 over fragile 9840..9980 (its own climb 9840)
+1-5 normal climb 14017 (top 452): flower 13827,523 40 over solid 13797..13977 | flower 13947,523 40 over solid 13797..13977
+1-5 normal climb 14273 (top 452): flower 14079,418 34 over fragile 14017..14141 (its own climb 14017) | flower 13947,523 40 over solid 13797..13977
+1-5 normal climb 15056 (top 452): flower 14763,522 NOTHING UNDER IT | flower 14811,497 NOTHING UNDER IT | flower 14858,522 NOTHING UNDER IT
+1-5 normal climb 15754 (top 452): flower 15525,418 34 over solid 15082..15622 (its own climb 15056)
+1-5 normal climb 19028 (top 448): flower 18771,521 40 over solid 18728..18988 | flower 18946,521 40 over solid 18728..18988
+1-5 normal climb 19284 (top 448): flower 19090,414 34 over fragile 19028..19152 (its own climb 19028) | flower 18946,521 40 over solid 18728..18988
+1-5 normal climb 19957 (top 448): flower 19628,493 NOTHING UNDER IT | flower 19674,518 NOTHING UNDER IT
+1-5 normal climb 20213 (top 448): relic 20019,414 34 over fragile 19957..20081 (its own climb 19957)
+1-5 normal climb 20887 (top 448): flower 20557,493 NOTHING UNDER IT | flower 20604,518 NOTHING UNDER IT
+1-5 normal climb 21143 (top 448): flower 20949,414 34 over fragile 20887..21011 (its own climb 20887)
+1-5 normal climb 28409 (top 394): flower 28219,466 40 over solid 28189..28369 | flower 28339,466 40 over solid 28189..28369
+1-5 normal climb 28665 (top 394): flower 28471,360 34 over fragile 28409..28533 (its own climb 28409) | flower 28339,466 40 over solid 28189..28369
+1-5 normal climb 29264 (top 394): flower 28953,491 69 over solid 28369..28949 | flower 28997,463 NOTHING UNDER IT | flower 29086,491 69 over solid 29090..29250
+1-5 normal climb 29942 (top 394): flower 29716,360 34 over solid 29290..29810 (its own climb 29264)
+1-5 easy climb 6360 (top 430): flower 6225,396 34 over fragile 6140..6310 (its own climb 6140)
+1-5 easy climb 6580 (top 430): flower 6445,396 34 over fragile 6360..6530 (its own climb 6360)
+1-5 easy climb 10122 (top 459): flower 9987,425 34 over fragile 9902..10072 (its own climb 9902)
+1-5 easy climb 14090 (top 425): flower 13900,496 40 over solid 13870..14050 | flower 14020,496 40 over solid 13870..14050
+1-5 easy climb 14354 (top 425): flower 14170,391 34 over fragile 14090..14250 (its own climb 14090) | flower 14020,496 40 over solid 13870..14050
+1-5 easy climb 15114 (top 425): flower 14847,495 NOTHING UNDER IT | flower 14921,495 NOTHING UNDER IT
+1-5 easy climb 15784 (top 425): flower 15583,391 34 over solid 15140..15680 (its own climb 15114)
+1-5 easy climb 19031 (top 436): heart 18841,515 34 over solid 18731..18991
+1-5 easy climb 19295 (top 436): flower 19111,402 34 over fragile 19031..19191 (its own climb 19031)
+1-5 easy climb 19972 (top 436): flower 19694,506 NOTHING UNDER IT
+1-5 easy climb 20236 (top 436): relic 20052,402 34 over fragile 19972..20132 (its own climb 19972)
+1-5 easy climb 20914 (top 436): flower 20636,506 NOTHING UNDER IT
+1-5 easy climb 21178 (top 436): flower 20994,402 34 over fragile 20914..21074 (its own climb 20914)
+1-5 easy climb 24859 (top 396): flower 24525,469 40 over solid 24375..24555
+1-5 easy climb 28592 (top 394): flower 28408,360 34 over fragile 28328..28488 (its own climb 28328)
+1-5 easy climb 29195 (top 394): flower 28918,484 75 over solid 28288..28912 | flower 28967,459 NOTHING UNDER IT | flower 29015,484 75 over solid 29021..29181
+1-5 easy climb 29845 (top 394): flower 29647,360 34 over solid 29221..29741 (its own climb 29195)
+bare tops by the engine's rule 310
+{"collectibles":58,"gen2.fills":25,"zones.lights":22,"zones":4,"ropes":2,"glints.ledges":2,"gorge.lips":2,"proto.w4.rocks":21,"feathers.to":2,"dives.to":20,"proto.w4.chimes":4,"checkpoints":1}
+1-5 normal climb 6340,419: gen2.fills at 6210,385 {"section":"s3","socket":"pL1","role":"pickup","what":"flower","x":6210,"y":385}
+1-5 normal climb 6540,419: gen2.fills at 6210,385 {"section":"s3","socket":"pL1","role":"pickup","what":"flower","x":6210,"y":385}
+1-5 normal climb 6540,419: gen2.fills at 6410,385 {"section":"s3","socket":"pL2","role":"pickup","what":"flower","x":6410,"y":385}
+1-5 normal climb 9640,404: gen2.fills at 9496,516 {"section":"s5","socket":"sgup","role":"prop","what":"w15-sign-up","x":9496,"y":516}
+1-5 normal climb 10040,404: gen2.fills at 9910,370 {"section":"s5","socket":"pL2","role":"pickup","what":"flower","x":9910,"y":370}
+1-5 normal climb 14273,452: gen2.fills at 14079,418 {"section":"s7","socket":"pL1","role":"pickup","what":"flower","x":14079,"y":418}
+1-5 normal climb 15754,452: gen2.fills at 15525,418 {"section":"s7","socket":"pB1b","role":"pickup","what":"flower","x":15525,"y":418}
+1-5 normal climb 19028,448: gen2.fills at 18884,561 {"section":"s9","socket":"sgup","role":"prop","what":"w15-sign-up","x":18884,"y":561}
+1-5 normal climb 19284,448: gen2.fills at 19090,414 {"section":"s9","socket":"pD0a","role":"pickup","what":"flower","x":19090,"y":414}
+1-5 normal climb 20213,448: gen2.fills at 20019,414 {"section":"s9","socket":"mD","role":"objective","what":"mark","x":20019,"y":414}
+1-5 normal climb 21143,448: gen2.fills at 20949,414 {"section":"s9","socket":"pD2a","role":"pickup","what":"flower","x":20949,"y":414}
+1-5 normal climb 28665,394: gen2.fills at 28471,360 {"section":"s13","socket":"pL1","role":"pickup","what":"flower","x":28471,"y":360}
+1-5 normal climb 29942,394: gen2.fills at 29716,360 {"section":"s13","socket":"pBb","role":"pickup","what":"flower","x":29716,"y":360}
+3-1 normal climb 1071,580: zones.lights at 1099,663 {"x":1099,"y":663,"r":190,"sleep":true,"id":1153}
+3-1 normal climb 303,1302: zones.lights at 400,1212 {"x":400,"y":1212,"r":190,"sleep":true,"id":1159}
+3-1 normal climb 375,2328: zones.lights at 347,2411 {"x":347,"y":2411,"r":190,"sleep":true,"id":1166}
+3-1 normal climb 900,6496: zones.lights at 1175,6285 {"x":1175,"y":6285,"r":190,"sleep":true,"id":1252}
+3-1 normal climb 900,6496: zones.lights at 1004,6406 {"x":1004,"y":6406,"r":190,"sleep":true,"id":1210}
+3-1 normal climb 900,6496: zones.lights at 1175,6579 {"x":1175,"y":6579,"r":190,"sleep":true,"id":1287}
+3-1 normal climb 487,8352: zones.lights at 383,8262 {"x":383,"y":8262,"r":190,"sleep":true,"id":1223}
+3-4 normal climb 18974,2120: zones at 18700,2090 {"kind":"dark","x0":18400,"x1":19000,"top":2090,"bottom":2670,"baseY":2410,"dir":1,"period":1,"warn":0,"active
+3-7 normal climb 10024,850: ropes at 10175,700 {"id":9,"x0":9800,"x1":10550,"y":700,"g0":850,"g1":850,"required":true,"look":"root","speed":85}
+3-7 normal climb 1124,1350: zones.lights at 1300,1450 {"x":1300,"y":1450,"r":190,"sleep":false,"id":9}
+3-7 normal climb 500,850: zones.lights at 300,960 {"x":300,"y":960,"r":190,"sleep":false,"id":11}
+3-7 normal climb 500,850: glints.ledges at 330,600 {"x0":100,"x1":560,"y":600}
+4-1 normal climb 18412,1360: gorge.lips at 18146,1348 {"x":18146,"y":1348,"w":120}
+4-1 normal climb 3412,4900: proto.w4.rocks at 3196,4740 {"x":3196,"top":4740,"land":5200,"every":5,"warn":1.4,"offset":1}
+4-1 normal climb 5132,3700: proto.w4.rocks at 4916,3540 {"x":4916,"top":3540,"land":4000,"every":5.5,"warn":1.4,"offset":5}
+4-1 normal climb 16612,2080: proto.w4.rocks at 16466,1860 {"x":16466,"top":1860,"land":2320,"every":6,"warn":1.4,"offset":1.75}
+4-1 normal climb 17132,1840: proto.w4.rocks at 16986,1620 {"x":16986,"top":1620,"land":2080,"every":4,"warn":1.4,"offset":3.05}
+4-1 normal climb 17652,1600: proto.w4.rocks at 17506,1380 {"x":17506,"top":1380,"land":1840,"every":6,"warn":1.4,"offset":4.35}
+4-1 normal climb 18412,1360: proto.w4.rocks at 18316,1140 {"x":18316,"top":1140,"land":1600,"every":6,"warn":1.4,"offset":1.1000000000000005}
+4-1 normal climb 18932,1120: proto.w4.rocks at 18786,900 {"x":18786,"top":900,"land":1360,"every":4,"warn":1.4,"offset":2.95}
+4-1 normal climb 19452,880: proto.w4.rocks at 19306,660 {"x":19306,"top":660,"land":1120,"every":6,"warn":1.4,"offset":2.25}
+4-1 normal climb 19972,640: proto.w4.rocks at 19826,420 {"x":19826,"top":420,"land":880,"every":6,"warn":1.4,"offset":3.5500000000000007}
+4-1 normal climb 20492,400: proto.w4.rocks at 20346,180 {"x":20346,"top":180,"land":640,"every":4,"warn":1.4,"offset":2.8499999999999996}
+4-2 normal climb 9450,2160: zones at 9630,1960 {"kind":"wind","x0":8990,"x1":10270,"top":1960,"bottom":2200,"baseY":2160,"dir":1,"period":6.4,"warn":1.4,"act
+4-2 normal climb 3830,1980: feathers.to at 4150,2040 {"x":4150,"floor":2040}
+4-6 normal climb 2024,6400: dives.to at 2180,6460 {"x":2180,"y":6460}
+4-6 normal climb 5124,6000: dives.to at 5280,6060 {"x":5280,"y":6060}
+4-6 normal climb 7104,5600: dives.to at 7260,5660 {"x":7260,"y":5660}
+4-6 normal climb 7884,5200: dives.to at 8040,5260 {"x":8040,"y":5260}
+4-6 normal climb 8664,4800: dives.to at 8820,4860 {"x":8820,"y":4860}
+4-6 normal climb 9444,4400: dives.to at 9600,4460 {"x":9600,"y":4460}
+4-6 normal climb 11784,4000: dives.to at 11880,4060 {"x":11880,"y":4060}
+4-6 normal climb 13304,3620: dives.to at 13400,3680 {"x":13400,"y":3680}
+4-6 normal climb 16724,3240: dives.to at 16840,3300 {"x":16840,"y":3300}
+4-6 normal climb 18224,2390: dives.to at 18400,2450 {"x":18400,"y":2450}
+4-6 normal climb 11784,4000: proto.w4.chimes at 12080,4100 {"x":12080,"y":4100,"zone":0}
+4-6 normal climb 13304,3620: proto.w4.chimes at 13600,3720 {"x":13600,"y":3720,"zone":1}
+4-8 normal climb 4330,1720: proto.w4.rocks at 4230,1540 {"x":4230,"top":1540,"land":2000,"every":5,"warn":1.6,"offset":0}
+4-8 normal climb 7860,1440: proto.w4.rocks at 7810,1260 {"x":7810,"top":1260,"land":1720,"every":6,"warn":1.6,"offset":0}
+4-8 normal climb 14450,880: proto.w4.rocks at 14150,700 {"x":14150,"top":700,"land":1160,"every":6,"warn":1.6,"offset":0}
+1-5 easy climb 19031,436: checkpoints at 18911,549 {"x":18911,"y":549,"reached":false}
+1-5 easy climb 6360,430: gen2.fills at 6225,396 {"section":"s3","socket":"pL1","role":"pickup","what":"flower","x":6225,"y":396}
+1-5 easy climb 6580,430: gen2.fills at 6445,396 {"section":"s3","socket":"pL2","role":"pickup","what":"flower","x":6445,"y":396}
+1-5 easy climb 9682,459: gen2.fills at 9538,571 {"section":"s5","socket":"sgup","role":"prop","what":"w15-sign-up","x":9538,"y":571}
+1-5 easy climb 10122,459: gen2.fills at 9987,425 {"section":"s5","socket":"pL2","role":"pickup","what":"flower","x":9987,"y":425}
+1-5 easy climb 14354,425: gen2.fills at 14170,391 {"section":"s7","socket":"pL1","role":"pickup","what":"flower","x":14170,"y":391}
+1-5 easy climb 15784,425: gen2.fills at 15583,391 {"section":"s7","socket":"pB1b","role":"pickup","what":"flower","x":15583,"y":391}
+1-5 easy climb 19031,436: gen2.fills at 18887,549 {"section":"s9","socket":"sgup","role":"prop","what":"w15-sign-up","x":18887,"y":549}
+1-5 easy climb 19295,436: gen2.fills at 19111,402 {"section":"s9","socket":"pD0a","role":"pickup","what":"flower","x":19111,"y":402}
+1-5 easy climb 20236,436: gen2.fills at 20052,402 {"section":"s9","socket":"mD","role":"objective","what":"mark","x":20052,"y":402}
+1-5 easy climb 21178,436: gen2.fills at 20994,402 {"section":"s9","socket":"pD2a","role":"pickup","what":"flower","x":20994,"y":402}
+1-5 easy climb 28592,394: gen2.fills at 28408,360 {"section":"s13","socket":"pL1","role":"pickup","what":"flower","x":28408,"y":360}
+1-5 easy climb 29845,394: gen2.fills at 29647,360 {"section":"s13","socket":"pBb","role":"pickup","what":"flower","x":29647,"y":360}
+3-1 easy climb 1071,580: zones.lights at 1099,663 {"x":1099,"y":663,"r":190,"sleep":true,"id":1273}
+3-1 easy climb 308,1302: zones.lights at 400,1212 {"x":400,"y":1212,"r":190,"sleep":true,"id":1279}
+3-1 easy climb 231,2328: zones.lights at 203,2411 {"x":203,"y":2411,"r":190,"sleep":true,"id":1286}
+3-1 easy climb 1144,2679: zones.lights at 1260,2539 {"x":1260,"y":2539,"r":190,"sleep":true,"id":1283}
+3-1 easy climb 1144,2679: zones.lights at 1172,2747 {"x":1172,"y":2747,"r":190,"sleep":true,"id":1301}
+3-1 easy climb 255,4933: zones.lights at 151,4843 {"x":151,"y":4843,"r":190,"sleep":true,"id":1319}
+3-1 easy climb 229,5785: zones.lights at 201,5868 {"x":201,"y":5868,"r":190,"sleep":true,"id":1330}
+3-1 easy climb 943,8014: zones.lights at 1016,7864 {"x":1016,"y":7864,"r":190,"sleep":true,"id":1349}
+3-1 easy climb 819,10273: zones.lights at 1102,10119 {"x":1102,"y":10119,"r":190,"sleep":true,"id":1366}
+3-1 easy climb 819,10273: zones.lights at 845,10356 {"x":845,"y":10356,"r":190,"sleep":false,"id":1369}
+3-1 easy climb 819,10273: zones.lights at 928,10356 {"x":928,"y":10356,"r":190,"sleep":true,"id":1394}
+3-4 easy climb 18974,2120: zones at 18700,2090 {"kind":"dark","x0":18400,"x1":19000,"top":2090,"bottom":2670,"baseY":2410,"dir":1,"period":1,"warn":0,"active
+3-7 easy climb 10024,850: ropes at 10175,700 {"id":9,"x0":9800,"x1":10550,"y":700,"g0":850,"g1":850,"required":true,"look":"root","speed":85}
+3-7 easy climb 1124,1350: zones.lights at 1300,1450 {"x":1300,"y":1450,"r":190,"sleep":false,"id":9}
+3-7 easy climb 500,850: zones.lights at 300,960 {"x":300,"y":960,"r":190,"sleep":false,"id":11}
+3-7 easy climb 500,850: glints.ledges at 330,600 {"x0":100,"x1":560,"y":600}
+4-1 easy climb 18412,1360: gorge.lips at 18146,1348 {"x":18146,"y":1348,"w":120}
+4-1 easy climb 5132,3700: proto.w4.rocks at 4916,3540 {"x":4916,"top":3540,"land":4000,"every":6.5,"warn":2.4,"offset":5}
+4-1 easy climb 17132,1840: proto.w4.rocks at 16986,1620 {"x":16986,"top":1620,"land":2080,"every":5,"warn":2.4,"offset":3.05}
+4-1 easy climb 18412,1360: proto.w4.rocks at 18316,1140 {"x":18316,"top":1140,"land":1600,"every":7,"warn":2.4,"offset":1.1000000000000005}
+4-1 easy climb 19452,880: proto.w4.rocks at 19306,660 {"x":19306,"top":660,"land":1120,"every":7,"warn":2.4,"offset":2.25}
+4-1 easy climb 20492,400: proto.w4.rocks at 20346,180 {"x":20346,"top":180,"land":640,"every":5,"warn":2.4,"offset":2.8499999999999996}
+4-2 easy climb 9450,2160: zones at 9630,1960 {"kind":"wind","x0":8990,"x1":10270,"top":1960,"bottom":2200,"baseY":2160,"dir":1,"period":6.4,"warn":1.4,"act
+4-2 easy climb 3830,1980: feathers.to at 4130,2040 {"x":4130,"floor":2040}
+4-6 easy climb 2024,6400: dives.to at 2180,6460 {"x":2180,"y":6460}
+4-6 easy climb 5124,6000: dives.to at 5280,6060 {"x":5280,"y":6060}
+4-6 easy climb 7104,5600: dives.to at 7260,5660 {"x":7260,"y":5660}
+4-6 easy climb 7884,5200: dives.to at 8040,5260 {"x":8040,"y":5260}
+4-6 easy climb 8664,4800: dives.to at 8820,4860 {"x":8820,"y":4860}
+4-6 easy climb 9444,4400: dives.to at 9600,4460 {"x":9600,"y":4460}
+4-6 easy climb 11784,4000: dives.to at 11880,4060 {"x":11880,"y":4060}
+4-6 easy climb 13304,3620: dives.to at 13400,3680 {"x":13400,"y":3680}
+4-6 easy climb 16724,3240: dives.to at 16840,3300 {"x":16840,"y":3300}
+4-6 easy climb 18224,2390: dives.to at 18400,2450 {"x":18400,"y":2450}
+4-6 easy climb 11784,4000: proto.w4.chimes at 12080,4100 {"x":12080,"y":4100,"zone":0}
+4-6 easy climb 13304,3620: proto.w4.chimes at 13600,3720 {"x":13600,"y":3720,"zone":1}
+4-8 easy climb 4330,1720: proto.w4.rocks at 4230,1540 {"x":4230,"top":1540,"land":2000,"every":6,"warn":2.6,"offset":0}
+4-8 easy climb 7860,1440: proto.w4.rocks at 7810,1260 {"x":7810,"top":1260,"land":1720,"every":7,"warn":2.6,"offset":0}
+4-8 easy climb 14450,880: proto.w4.rocks at 14150,700 {"x":14150,"top":700,"land":1160,"every":7,"warn":2.6,"offset":0}

@@ -16,6 +16,10 @@ import { rideClock } from './gen2/rideLay.ts';
 import { rideAt, sideToSide } from './ride.ts';
 import { PIECE_LAYERS, type PieceHost, type PieceKind, type PieceLayer, type StagePiece } from './stagePiece.types.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { releaseDecorPics } from './envKit.ts';
+import type { SpireSpec } from './spire/spire.ts';
 import type { Platform } from './types.ts';
 
 /** a planted piece that notes every call the hook makes of it, and hurts him once at a set step */
@@ -133,7 +137,131 @@ test("piece hook: render() draws every layer once, in the frame's order: 'back' 
   assert.ok(body.includes(glowLine));
   const screenLine = "    if (this.pieces.length) drawPieces(this.pieces, ctx, 'screen', this.pieceHost);\n";
   assert.equal(afterVeil(body.replace(glowLine, '').replace(screenLine, screenLine + glowLine)), false, "the plant: 'glow' drawn before the veil is caught");
-  assert.equal(src.split('drawPieces(').length - 1, PIECE_LAYERS.length, 'no other drawPieces call: one per layer');
+  // (every draw call there is, by the path it is on: the flat world's, render(), and the turning spire's, renderSpire(), which render() returns
+  //  right after; each path names each layer once, and no drawPieces call stands anywhere else; ENG-49REDS)
+  const spire = src.slice(src.indexOf('  private renderSpire('), src.indexOf('\n  }\n', src.indexOf('  private renderSpire(')));
+  const calls = (b: string) => [...b.matchAll(/drawPieces\(this\.pieces, \w+, '(\w+)', this\.pieceHost\)/g)].map((m) => m[1]);
+  const onceEach = (b: string) => JSON.stringify(calls(b).sort()) === JSON.stringify([...PIECE_LAYERS].sort());
+  assert.ok(onceEach(body), `render() names each layer once: ${calls(body)}`);
+  assert.ok(onceEach(spire), `renderSpire() names each layer once: ${calls(spire)}`);
+  assert.equal(src.split('drawPieces(').length - 1, calls(body).length + calls(spire).length, 'no other drawPieces call');
+  const branch = body.slice(body.indexOf('if (this.spire) {'), body.indexOf('\n    }\n', body.indexOf('if (this.spire) {')));
+  assert.ok(branch.includes('this.renderSpire(ctx, dpr, world, this.spire);') && branch.trimEnd().endsWith('return;') && src.split('this.renderSpire(').length === 2, 'render() returns after renderSpire: one path a frame');
+  // PLANTS, each path: a layer named twice, and a layer left out
+  for (const [name, b] of [['render', body], ['renderSpire', spire]] as const) {
+    const one = b.match(/drawPieces\(this\.pieces, \w+, 'front', this\.pieceHost\)/)![0];
+    assert.equal(onceEach(b.replace(one, `${one}; ${one}`)), false, `the plant: ${name}() drawing 'front' twice is caught`);
+    assert.equal(onceEach(b.replace(one, 'void 0')), false, `the plant: ${name}() leaving 'front' out is caught`);
+  }
+});
+
+/** a canvas that takes every call and paints nothing, but answers what the drawing code reads as a number (its transform, a text's width), so
+ *  the engine's real render() runs a whole frame headless */
+function blankCanvas(): CanvasRenderingContext2D {
+  const I = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+  const any: unknown = new Proxy(function () {}, {
+    get: (_t, k) => (k === Symbol.toPrimitive ? () => 0 : k === 'getTransform' ? () => I : k === 'measureText' ? () => ({ width: 10 }) : k === 'globalAlpha' ? 1 : any),
+    apply: () => any,
+    set: () => true,
+  });
+  return any as CanvasRenderingContext2D;
+}
+/** the browser's canvas classes the drawing code asks after, and blank canvases for what it bakes, for the length of `fn` */
+function withCanvasClasses<T>(fn: () => T): T {
+  const g = globalThis as Record<string, unknown>;
+  class Path { addPath() {} moveTo() {} lineTo() {} closePath() {} rect() {} arc() {} ellipse() {} bezierCurveTo() {} quadraticCurveTo() {} roundRect() {} }
+  class Matrix { translate() { return this; } scale() { return this; } rotate() { return this; } translateSelf() { return this; } scaleSelf() { return this; } }
+  const lent = Object.entries({ HTMLCanvasElement: class {}, HTMLImageElement: class {}, Path2D: Path, DOMMatrix: Matrix }).filter(([k]) => g[k] === undefined);
+  for (const [k, v] of lent) g[k] = v;
+  const doc = document as { createElement: unknown }, make = doc.createElement;
+  doc.createElement = () => ({ getContext: blankCanvas, style: {}, width: 1, height: 1 });
+  try {
+    return fn();
+  } finally {
+    doc.createElement = make;
+    for (const [k] of lent) delete g[k];
+  }
+}
+/** a planted piece on every layer, which notes the order it is drawn in */
+class EveryLayer implements StagePiece {
+  readonly kind = 'every';
+  readonly layers = PIECE_LAYERS;
+  drawn: PieceLayer[] = [];
+  step() {}
+  draw(_ctx: CanvasRenderingContext2D, layer: PieceLayer) {
+    this.drawn.push(layer);
+  }
+}
+type Frame = Eng & { ctx: CanvasRenderingContext2D; spire: SpireSpec | null; camera: { y: number; viewportHeight: number }; pieceHost: PieceHost; render(): void; drawWaterAndFlags(...a: unknown[]): void };
+/** ONE frame by the engine's own render(): the order the planted piece was drawn in, and how often each of the stage's own pieces was
+ *  drawn on each layer it names (`plant` breaks the engine first) */
+function oneFrame(r: RealPlay, plant?: (e: Frame) => void) {
+  const e = r.e as unknown as Frame;
+  const own = new Map<string, number>();
+  const every = new EveryLayer();
+  const pieces = e.pieces, ctx = e.ctx;
+  // (its own draw is counted and not run: the count is the engine's, and a piece's art is not loaded headless)
+  e.pieces = [...pieces.map((p, i) => {
+    for (const l of p.layers) own.set(`${p.kind}#${i} ${l}`, 0);
+    return Object.create(p, { draw: { value: (_c: CanvasRenderingContext2D, l: PieceLayer) => own.set(`${p.kind}#${i} ${l}`, (own.get(`${p.kind}#${i} ${l}`) ?? 0) + 1) } }) as StagePiece;
+  }), every];
+  e.ctx = blankCanvas();
+  try {
+    plant?.(e);
+    withCanvasClasses(() => e.render());
+  } finally {
+    e.pieces = pieces;
+    e.ctx = ctx;
+    // (a planted method is the engine's own property over its class's: taken off again)
+    delete (e as Partial<Frame>).drawWaterAndFlags;
+    // (the plants the frame queued to be painted in idle time: let go, or their timer keeps the test running)
+    releaseDecorPics();
+  }
+  return { every: every.drawn, own };
+}
+
+test('piece hook: in one real frame each layer of each piece is drawn exactly once, in the layers\' order: on a turning spire (in view, half, out of view) and on flat stages', () => {
+  // (the stages by what they are, never by id, among the hand-made ones, which lay the pieces: the first on a turning spire, and the two flat
+  //  ones whose pieces name the most layers)
+  const hand = generateAllLevels().filter((c) => !c.secret && DIRECT_LEVELS[c.id]).map((c) => new RealPlay(c.id, 1));
+  const idOf = (r: RealPlay) => r.stage.config.id;
+  const s = hand.find((r) => (r.e as unknown as Frame).spire)!;
+  assert.ok(s, 'no shipped stage stands on a turning spire');
+  const layersOf = (r: RealPlay) => new Set((r.e as unknown as Eng).pieces.flatMap((p) => [...p.layers])).size;
+  const flat = hand.filter((r) => !(r.e as unknown as Frame).spire).sort((a, b) => layersOf(b) - layersOf(a)).slice(0, 2);
+  assert.ok(flat.length === 2 && flat.every((r) => layersOf(r) >= 2), `two flat stages with pieces on two layers or more: ${flat.map((r) => `${idOf(r)} ${layersOf(r)}`)}`);
+  const once = (r: RealPlay, where: string) => {
+    const f = oneFrame(r);
+    assert.deepEqual(f.every, [...PIECE_LAYERS], `${where}: every layer once, in order`);
+    assert.ok(f.own.size > 0, `${where}: the stage has pieces of its own`);
+    assert.deepEqual([...f.own].filter(([, n]) => n !== 1), [], `${where}: its own pieces, each layer once`);
+  };
+  // (the plant hangs on a draw both paths make once a frame, the flags')
+  const twice = (e: Frame) => {
+    const real = e.drawWaterAndFlags.bind(e);
+    e.drawWaterAndFlags = (...a: unknown[]) => { real(...a); drawPieces(e.pieces, e.ctx, 'world', e.pieceHost); };
+  };
+  // the spire's path: at its foot, its top half way down the view, and all of it out of view
+  const se = s.e as unknown as Frame;
+  for (let i = 0; i < 3; i++) s.frame();
+  assert.ok(se.spire, 'the spire path runs');
+  const top = se.spire!.top, vh = se.camera.viewportHeight;
+  once(s, `${idOf(s)} at the foot`);
+  se.camera.y = top - vh / 2;
+  once(s, `${idOf(s)} half in view`);
+  se.camera.y = top - 3 * vh;
+  once(s, `${idOf(s)} out of view`);
+  // PLANT on the spire's path: 'world' drawn a second time
+  assert.equal(oneFrame(s, twice).every.filter((l) => l === 'world').length, 2, 'the plant: a second draw on the spire is counted');
+  // the flat path, on both stages; PLANT: the same second draw there
+  for (const r of flat) {
+    const id = idOf(r);
+    for (let i = 0; i < 3; i++) r.frame();
+    assert.ok(!(r.e as unknown as Frame).spire, `${id}: the flat path runs`);
+    once(r, id);
+    assert.equal(oneFrame(r, twice).every.filter((l) => l === 'world').length, 2, `the plant: a second draw on ${id} is counted`);
+    once(r, `${id} again, the plant out`);
+  }
 });
 
 test('piece hook: the registry asks a piece to draw only on the layers it names', () => {
