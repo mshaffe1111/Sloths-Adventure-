@@ -58,8 +58,11 @@ test('a boss lair and a generated stage get only what they draw', () => {
   const five = stageSheets(lvl('5-8'), on);
   assert.deepEqual(five, ['kit:1', 'kit:5', ...genFoes(5).map((f) => `foe:${f}`), 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
   assert.deepEqual(stageSheets(lvl('5-8'), { ...on, paint: false }), [...genFoes(5).map((f) => `foe:${f}`), 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
-  // (5-6 has webs, 5-8 is a climb with none: World 5's sheet too for its silk bridges, and Dot's pieces for its web patches)
-  assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', ...genFoes(5).map((f) => `foe:${f}`), 'w5-props', 'dot-props', 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
+  // (a generated World 5 stage that is no climb has webs: World 5's sheet too for its silk bridges, and Dot's pieces for its web patches. The last
+  //  one, the old 5-6, went direct on 12-22, so the rule is asked of 5-8 as it would be if it were no climb)
+  assert.deepEqual(stageSheets({ ...lvl('5-8'), objectiveType: 'sprint' }, on), ['kit:1', 'kit:5', ...genFoes(5).map((f) => `foe:${f}`), 'w5-props', 'dot-props', 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
+  // (and 5-6, hand-made, with no creature on it, asks for none)
+  assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', 'w5-props', 'dress', 'water-signs', 'dress:5', 'perch', ...everyStage(5)]);
   // with the hand-built stages switched off (?proto=0), a hand-built World 3 stage is a generated stage: no World 3 props
   // (ENG-REDS 12-04: this read 3-1, hand-built until 771cfa5ca listed it. The stage is now picked by that property, from the tables: the
   //  first World 3 stage with a hand-built plan that no list rolls)
