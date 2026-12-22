@@ -21,10 +21,14 @@ after this trace): it is no longer the rule in question. ENG-BOTS1's own two tes
 | 6c6f1f1ed | Ring 2's crumbling stones. He ran a frame past a stone's end with his press on its way; the leaf's flick came first and took jump one, his press took jump two, so a single flew as a double, over the next stone. | No leaf flick while his own press is still coming (:4798), the guard the tier bots' late press already had. |
 | 4547ea988 | The 380 px glide gap (x 27,950). A short miss was remembered by where he pressed, 79 px from where he decides the next one (it matches within 60), so he took the same single three times. | A miss is remembered by its gap and answered by its side: short, a double next; over, no more than the gap reads (missSide :2813, jumpFor :2828). |
 
-Seeds 8 and 10 (kid Normal), as asked: seed 8 is cause 1, at the climb at x 27,750; seed 10 is cause 2, at x 5,320.
+Seeds 8 and 10 (kid Normal), as asked. Seed 8 is the FOURTH cause, not the first: at x 27,750 the climb has floor on both sides, he tops out
+cleanly, then takes the same short single at the 380 px glide gap three times (logs/trace/4-9-kid-normal-8-base-jumps.txt). The fourth fix
+alone, put on the base, clears it. The first fix also cleared it, but only by shifting the random draws. Seed 10 is the second cause.
+So the first cause is proven on the moves toy and its own test, not on 4-9: none of 4-9's rescues was traced to it.
 Fixes 3 and 4, and the back-out itself, are read only by a bot told of the leaf. Not done, on purpose: letting the thumb come off on every
 climb. It is also green on the toy, but it would move kid and adult rows on every level with a climb.
-**My wrong turn:** I first told the lead cause 3 was the jump memory answering a miss with a double. The frame trace showed the leaf.
+**My wrong turns:** I first told the lead that cause 3 was the jump memory answering a miss with a double; the frame trace showed the leaf. And I
+said 4-9 seed 8 was the first cause, because the first fix cleared it; it was the fourth.
 
 ## The proof (base 9b8f32205 beside head 4547ea988)
 | Bar | Result | Log |
@@ -69,6 +73,7 @@ Worlds 1-4: 151 of 197 on Normal, 161 of 204 on Easy. What lies off their bare s
 ## Learned
 - Trace the frame he fails on before believing the note. "Backed out by the climb 3 times" was four different faults, none in the back-out's
   choice of climb.
+- A fix that clears a run has not explained it: any change shifts the bot's random draws. Trace the base run for the cause.
 - A guard one bot family has (the tier bots' late press) may be missing for the other (the kid's and adult's pending press). Look for both.
 - A full worktree of this repo is several GB of QA pictures. Three at once filled the disk. A sparse checkout without reference/ is 0.5 GB.
 
