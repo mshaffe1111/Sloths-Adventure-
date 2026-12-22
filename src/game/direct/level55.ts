@@ -40,7 +40,7 @@ export const LINES_55 = Object.fromEntries(Object.entries(LINE_IDS_55).map(([k, 
 export const TEMPO_55: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0 };
 /** the pots hold their breath this long (s): the first one's is shorter (he is learning it), and the crux's two shorter still (from the
  *  tree's foot to its last leap is never a long way back; they are out of step, and that is the ask) */
-const REST = 2.2, CRUX = 1.2;
+const REST = 2.2, CRUX = 1;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
 const PETAL = 34;
 
@@ -62,16 +62,16 @@ const glide = (x: number, y: number, mid: number, ty: number, shares: readonly n
 /** the heights (y of a top; y grows down) */
 export const Y = {
   start: 2700, first: 2650, basin: 2640, high: 2320, second: 2450, low: 2250, lip: 2146, perch: 2292, soft: 2176, third: 2366, bank: 2044, lamps: 2150,
-  swing: 2090, stair: 1600, look: 1320, foot: 1570, wilted: 1120, islet: 1012, mid: 908, top: 1159, last: 1043, height: 3300,
+  swing: 2236, stair: 1600, look: 1320, foot: 1500, wilted: 1120, islet: 1012, mid: 908, top: 1159, last: 1043, height: 3300,
 } as const;
 /** where each piece stands */
 export const X = {
-  spawn: 160, gold: [650, 4350, 9205], wilted: [14868, 15558],
-  steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 9780, one: 15228, two: 15908,
+  spawn: 160, gold: [650, 4350, 9205], wilted: [15668, 16358],
+  steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 9780, one: 16028, two: 16708,
   nook: [4530, 4700], keepsake: 4610,
-  lianas: [10962, 11988],
-  flags: { high: 2840, lip: 6190, perch: 7010, lamps: 11250, foot: 14673 },
-  lookLip: 14188, lip: 14988,
+  lianas: [10962, 12788],
+  flags: { high: 2840, lip: 6190, perch: 7010, lamps: 11250, foot: 15473 },
+  lookLip: 14988, lip: 15788,
 } as const;
 
 export function build55(s: Setting): DirectLayout {
@@ -128,7 +128,7 @@ export function build55(s: Setting): DirectLayout {
   });
   // 3c THE SAME POT OVER NOTHING. The brave way is the bough: off its end, both jumps and the whole leaf, over the pit without the steam
   beat('3c the breath over nothing', 5080, 6500, {
-    floors: [bark(5080, 5600, Y.low), bough(5075, 5400, up), bark(X.real - 145, X.real + 145, Y.low + 170), bough(6080, 6325, Y.lip)],
+    floors: [bark(5080, 5600, Y.low), bough(5075, 5400, up), bark(X.real - 145, X.real + 145, Y.low + 170), bough(6080, 6360, Y.lip)],
     steam: [{ x: X.real, floor: Y.low + 170, top: Y.lip - 170, breath: { rest: REST, offset: 2 } }], flags: [at(F.lip, Y.lip)],
     petals: [petal(5180, up), petal(5340, up, 50), petal(5500, up, 70), petal(X.real - 40, 2160, 0), petal(X.real + 40, 2030, 0), petal(5330, Y.low), petal(6230, Y.lip)],
   });
@@ -169,10 +169,15 @@ export function build55(s: Setting): DirectLayout {
     petals: [petal(11400, Y.lamps, 70), petal(11740, 1920, 60)],
   });
 
-  // 5e TWO LIANAS over the valley, and the climb they fly him into: its wall stands right after, so whoever leaves the second one high comes
+  // 5e THE FULL LEAP again, off the lamps, with less time after it: the bough he lands on crumbles, solid wood right behind it. On Easy it holds
+  beat('5e the full leap', 11800, 12600, {
+    floors: [{ ...bough(12370 - more(200), 12490, 2236), ...(easy ? {} : { crumble: true as const }) }, bough(12490, 12600, 2236)], flags: [at(12548, 2236)], petals: [petal(11890, 2090, 90), petal(12070, 2090, -45)],
+  });
+
+  // 5f TWO LIANAS over the valley, and the climb they fly him into: its wall stands right after, so whoever leaves the second one high comes
   //   down before it
   const v = X.lianas[1], step = v + 206, v2 = step + 120 + 188, far = v2 + 206, wall = far + 300;
-  beat('5e two lianas', v - 188, wall, {
+  beat('5f two lianas', v - 188, wall, {
     floors: [bough(step, step + 120 + more(50), Y.swing), bark(far, wall, Y.swing)], lianas: [v, v2].map((x) => ({ x, top: Y.swing - 430, bottom: Y.swing - 20 })),
     climbs: [{ x: wall - 24, top: Y.stair, bottom: Y.swing }], petals: [petal(v + 142, Y.swing, 130), petal(v2 + 142, Y.swing, 130), petal(wall - 24, Y.swing - 200, 0)],
   });
@@ -186,8 +191,8 @@ export function build55(s: Setting): DirectLayout {
   const look = wall + 740, w = X.wilted[0], foot = Y.foot;
   beat('6b the lookout', look, X.lookLip, { floors: [bark(look, X.lookLip, Y.look)] });
   beat('6c the bare tree', X.lookLip, w - 80, {
-    floors: [bark(X.lookLip, w - 80, foot), bough(w - 320, w - 128, foot - 225)], flags: [at(F.foot, foot)],
-    climbs: [{ x: w - 104, top: foot - 225, bottom: foot }, { x: w - 344, top: Y.wilted, bottom: foot - 225 }],
+    floors: [bark(X.lookLip, w - 80, foot), bough(w - 320, w - 128, foot - 190)], flags: [at(F.foot, foot)],
+    climbs: [{ x: w - 104, top: foot - 190, bottom: foot }, { x: w - 344, top: Y.wilted, bottom: foot - 190 }],
   });
   beat('6d the wilted post', w - 320, X.lip, { floors: [bough(w - 320, w - 80, Y.wilted), bark(w - 80, X.lip, Y.wilted)], posts: [{ ...at(w, Y.wilted), wilted: true }] });
 
@@ -223,6 +228,6 @@ export function build55(s: Setting): DirectLayout {
     floors: [bough(home, home + 330, H), bough(home + 330, end, H - 50)], flags: [at(home + 180, H)], shyOrchids: [400, 500, 600, 700].map((x) => at(home + x, H - 50)),
   });
   const width = end, exit = at(end - 150, H - 50);
-  return { width, height: Y.height, spawn: at(X.spawn, Y.start), exit, tempo: TEMPO_55, light: [{ x: 0, mood: 'dusk' }], beats };
+  return { width, height: Y.height, spawn: at(X.spawn, Y.start), exit, fall: 'rest', tempo: TEMPO_55, light: [{ x: 0, mood: 'dusk' }], beats };
 }
 export const LEVEL_55: DirectLevel = { id: '5-5', layouts: [{ normal: build55('normal'), easy: build55('easy') }] };
