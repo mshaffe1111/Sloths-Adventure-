@@ -1,0 +1,21 @@
+runs 360 shrine 360 pass 349 lives 56 rescued 11 under 120 s: 0 shortest 137.6 ends {'shrine': 360}
+easy adult shrine 40 / 40 pass 40 median s 140.9 shortest 137.6 lives 0 hits 0 rescues 0
+easy child shrine 40 / 40 pass 40 median s 225.7 shortest 211.7 lives 0 hits 0 rescues 0
+easy kid shrine 40 / 40 pass 40 median s 140.9 shortest 138.7 lives 0 hits 0 rescues 0
+easy middle shrine 40 / 40 pass 40 median s 174.6 shortest 162.4 lives 0 hits 0 rescues 0
+normal adult shrine 40 / 40 pass 37 median s 147.9 shortest 141 lives 3 hits 0 rescues 3
+normal child shrine 40 / 40 pass 36 median s 286.7 shortest 238.3 lives 29 hits 0 rescues 4
+normal expert shrine 40 / 40 pass 40 median s 168.6 shortest 157 lives 9 hits 0 rescues 0
+normal kid shrine 40 / 40 pass 36 median s 145.8 shortest 140.4 lives 3 hits 0 rescues 4
+normal middle shrine 40 / 40 pass 40 median s 187.4 shortest 176.1 lives 12 hits 0 rescues 0
+MISS adult normal 15 shrine lives 1 {'pit': 1} [26027] ['set down here 3 times']
+MISS child normal 15 shrine lives 2 {'pit': 2} [26027] ['set down here 8 times']
+MISS child normal 36 shrine lives 3 {'pit': 3} [26027] ['set down here 8 times']
+MISS adult normal 40 shrine lives 1 {'pit': 1} [12692] ['the same death 3 times']
+MISS child normal 40 shrine lives 3 {'pit': 3} [26027] ['set down here 8 times']
+MISS child normal 38 shrine lives 2 {'pit': 2} [26017] ['set down here 8 times']
+MISS kid normal 28 shrine lives 0 {} [26027] ['the same death 3 times']
+MISS adult normal 28 shrine lives 1 {'pit': 1} [26027] ['set down here 3 times']
+MISS kid normal 35 shrine lives 1 {'pit': 1} [27076] ['the same death 3 times']
+MISS kid normal 33 shrine lives 1 {'pit': 1} [27190] ['set down here 3 times']
+MISS kid normal 6 shrine lives 1 {'pit': 1} [27589] ['the same death 3 times']

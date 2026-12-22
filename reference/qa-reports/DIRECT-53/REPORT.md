@@ -1,7 +1,7 @@
 # DIRECT-53: 5-3 "Not One Crumb"
 
 **STATE:** final. t-direct-53 24575068dfae366d791c020a04961198c09dd546 (on ENG-W5JOIN's J3 and ENG-W5D 7b7e22dfe), handed to the lead, ENG-W5C and ENG-WATCH3 at 2:03 PM, 12-22.
-**EXACT NEXT STEP:** see "Checks" for what still ran after the hash; nothing in the level waits on it.
+**EXACT NEXT STEP:** none here. For the lead: the two misses under "Checks" (11 carried runs by touch without the second jump; the frame time, World 5's own).
 
 ## What he plays (31,232 px; the grown-up bot takes about 2 min 20 s)
 1 the carving and the vine. 2 the card, the first sniff, sugar steps, the hill, the snail's hollow. 3 jellies. 4 cookies, and cookies over jelly: the accident that
@@ -59,11 +59,22 @@ The adult loses 56% of its tries at the crux: the lead's ruling allows it, the f
 | stageQuality, farSky, w5RealReach on 5-3 | afb048688, the same road | 25 of 25; 2 of 2; green |
 | page plays to the door | afb048688: adult Normal, both ways up. The final head: kid Easy upright, kid Normal sideways | 4 of 4, 0 lives, 0 errors, 140 to 154 s |
 | stills | afb048688 for the crux; abe831783 and just before for the rest | looked at, both ways up; Easy's new crux NOT looked at |
-| castBots seeds 1 to 40, keys, both settings | d04d39819, before the crux | 360 of 360 to the door, none under 2:00; 2 kid runs carried (seeds 19, 28) |
-| drawcheck | d04d39819, before the crux | PASS both ways up |
-| lock | d8842ad82 against ENG-W5D 25e352491, 2 layouts | only 5-3 moved in play; 5-9 lost the snail to 5-3 (the brief) and some dressing with it; 5-2 and 5-5 lost three empty lists |
+| castBots seeds 1 to 40, touch, both settings | the final head | 360 of 360 to the door, none under 2:00 (shortest 138 s). Easy: 0 lives, nobody carried, 160 of 160. **Normal: MISS, 11 runs of 200 carried past a spot**, named below |
+| castBots seeds 1 to 40, keys, both settings | d04d39819, before the crux | 360 of 360 to the door; 2 kid runs carried (seeds 19, 28). NOT RUN again on the final head |
+| drawcheck | the final head | PASS both ways up |
+| **frame time beside 4-3, bar 1.2** | the final head, one run each | **MISSED:** median render and readback, mean of 8 spots: 48.9 against 34.4 ms upright (1.4x), 48.0 against 37.1 sideways (1.3x). See below |
+| lock, 2 layouts | the final head against ENG-W5D 7b7e22dfe | only 5-3 moved in play; 5-9 lost the snail to 5-3 (the brief) and some dressing with it; 5-2 and 5-5 lost three empty lists |
+| 26 shared test files that know the levels | the final head | 26 of 26 green |
 | about 200 shared test files | d8842ad82 | 3 red, all red on ENG-W5D 25e352491 too: padsRow (toy 5-73), rudeRow and treeFold (toy 5-54). INHERITED |
 | the whole unit suite | | NOT RUN here: the lead's word, once, in ENG-W5JOIN's bar |
+
+**The 11 carried runs** (Normal, touch; the bot gives up after 3 falls at one spot, the slow child after 8): from the crux's flag, x 26027 (the four cookies): adult 15 and 28, child 15, 36,
+38 and 40, kid 28; the crux's steps: kid 33, 35 and 6; the slices in beat 5: adult 40. castBots does not hand its bots the second jump and the leaf, as levelcost
+does; with them nobody was carried in 60 plays. So a child who has forgotten the second jump can stand in front of this crux for a long time.
+
+**The frame time** is mostly World 5's look, not the feast: upright 5-3 paints 8.6 million pixels a frame against 4-3's 5.3, and the backdrop, the wash and the light rows
+(scenery.ts:2191, w5Look.ts:1549, w5LightLook.ts:148 and 160) are 5.7 of them; the cakes, cloths and far things 0.9. 5-1 and 5-4 miss the same bar the same way, and
+ENG-LAIRDRAW has it.
 
 ## Found, not mine
 1. After a sniff a thumb still held was lost: ENG-W5D cured it; tools/held-thumb.mjs shows it, logs/held-thumb-cured.log.
