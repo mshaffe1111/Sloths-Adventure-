@@ -1,7 +1,7 @@
 # REL-51: the 0.10.19 candidate (World 5's 5-1 to 5-4). Carried by the REL-50 lane
 
 **STATE (3:28 PM ET 12-22, from `date`): 0.10.18 is merged (PR #95) and main a22f556fa is in the branch, 0 conflicts. World 5 is NOT in yet.**
-**Next step:** ENG-W5C's FINAL hash (3:35 to 3:40 PM), joined as one commit; `tools/bar19.sh` on that exact head; the freeze; one CI run.
+**Next step:** ENG-W5C's FINAL hash, joined as one commit; `tools/bar19.sh` on that exact head; the freeze; one CI run.
 
 ## The bar before the freeze (the lead, 12-22)
 By name: farSky, softPop, w5OwnRows, zones, fallEnds, the feast's and the direct levels' tests; drawcheck 5-1 to 5-4 both shapes; the lock
