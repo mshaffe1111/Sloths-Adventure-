@@ -277,7 +277,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     const y = 900, up = easy ? 160 : 210, top = y - up;
     const L = ladder(at(1000), y, up, at(420), at(740), 'quick', { lane: 'left' });
     return {
-      floors: [ground(at(0), at(300), 860), ground(at(300), at(1000), y), ground(at(1000), at(1420), top), ground(at(1420), at(1650), top + 40)], flags: [f(at(230), 860), f(at(1540), top + 40)], chairs: [L.row],
+      floors: [ground(at(0), at(300), 860), ground(at(300), at(1000), y), ground(at(1000), at(1420), top), ground(at(1420), at(1650), top + 40)], flags: [f(at(230), 860)], chairs: [L.row],
       petals: [petal(at(130), 860), petal(at(480), y), petal(at(740), y, 150), ...L.stair, petal(at(1280), top)],
     };
   });
@@ -293,7 +293,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     m.napkin = at(820);
     m.exit = { x: at(1530), y: 790 };
     return {
-      floors: [ground(at(0), at(260), 780), ground(at(260), at(520), 810), ground(at(520), at(1100), 840), ground(at(1100), at(1850), 790)],
+      floors: [ground(at(0), at(260), 780), ground(at(260), at(520), 810), ground(at(520), at(1100), 840), ground(at(1100), at(1850), 790)], flags: [f(at(180), 780)],
       chairs: [{ x0: at(640), x1: at(980), floor: 840, at: [m.napkin], card: NAPKIN_52, id: 'napkin' }],
       says: [{ x: at(560), text: LINES_52.card, story: 'Dot' }],
       petals: [petal(at(130), 780), petal(at(410), 810, 80), petal(at(1240), 790)],
