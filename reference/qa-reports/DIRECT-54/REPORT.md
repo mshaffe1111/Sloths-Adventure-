@@ -1,7 +1,7 @@
 # DIRECT-54: 5-4 "The Leaf Song"
 
 **State:** the level is done at `94369c8b0066aafb80de24b7d14902e25151dcc7` (branch t-direct-54). Not merged with ENG-W5JOIN's J4: ENG-W5C joins it.
-**Next step:** somebody finds why the frame costs 1.3 times 4-3's (below). ENG-LIGHT's mist and ENG-W5E's bow then arrive as small merges.
+**Next step:** ENG-LAIRDRAW chases why the frame costs 1.3 times 4-3's (below). ENG-LIGHT's mist and ENG-W5E's bow then arrive as small merges.
 
 ## What it is
 He learns a playground tune on leaves that open in order, then rings the Queen's own bell (three webs, one over the other, up and back and home).
@@ -54,7 +54,7 @@ Stills: `stills/final-*.jpg`, a frame every 3 s of the real plays, both ways, lo
 
 ## Found, not mine
 - `way.5.hurt1` ("silk only sticks if you stay down") stands about 8 s after a fall; nothing is sticky here.
-- Easy, on bbf35821e: Dot said "This way, Pokey!" while he was crossing the tower the right way (it turns back left). I think it is the lost watch; not traced.
+- Dot says "This way, Pokey!" while he crosses the tower the right way: `StruggleWatch.step` (dotGuideWatch.ts), not the lost watch. Progress there is only further right or higher than his best, and the tower turns back left. The watch fires there in 19 of 36 bot plays (kid Easy 7, adult Normal 5, kid Normal 7); seen on the page once. Counting a new flag as progress took it to 0 of 36 in a trial. With ENG-W5E.
 
 ## Learned
 1. Look at the page after every cure. A 58 px deep bough passed every check and drew as a brown pillar through the best moment.
