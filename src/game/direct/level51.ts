@@ -240,7 +240,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
       climbs: [{ x: at(636), top, bottom: y }],
       stumps: [{ x: m.stumps.vine.x, floor: top, id: 'vine' }],
       shyOrchids: shy([at(270), y]),
-      petals: [petal(at(417), y, 100), petal(at(636), y, 200), ...ring(m.stumps.vine.x, top)],
+      petals: [petal(at(417), y, 100), ...ring(m.stumps.vine.x, top)],
     };
   });
   // 4c THE OLD TREE: the road itself goes up a vine, along the tree's bough and down again
@@ -381,7 +381,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     return {
       floors: [...cut(at, 1240, y, [[461, 559], [850, 948]]), step(at(330), at(425), y - 70), step(at(510), at(605), y - 140), bough(at(700), at(1040), top)],
       stumps: [{ x: m.stumps.dusk.x, floor: top, id: 'dusk' }],
-      petals: [petal(at(377), y - 70), petal(at(557), y - 140), petal(at(770), top), ...ring(m.stumps.dusk.x, top).slice(1)],
+      petals: [petal(at(377), y - 70), petal(at(557), y - 140), ...ring(m.stumps.dusk.x, top).slice(1)],
       flags: [f(at(120), y)],
     };
   });
