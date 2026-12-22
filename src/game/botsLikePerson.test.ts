@@ -11,6 +11,11 @@
  *   6. crumbling stepping stones (4-9's ring 2), told of the leaf: he lets the leaf go over the stone he lands on (leafDrop).
  *   7. a moss run's dip before its lip (4-7's last run): riding it forward is never a fall back (mossRide). On a line with no moss in the
  *      engine (moss is 4-7's piece) the toy has nothing to ride and is skipped.
+ *   8. (ENG-BOTS2) backing out by a climb whose ledge stands on the side he walked back from (the tower's moves toy, 4-9): he leans to that
+ *      ledge as he climbs and tops out on it the first time, never off the climb's far side (backOutStep).
+ *   9. (ENG-BOTS2) a still spot across a gap (4-9's frond ledge): he jumps the gap to it, never walks at it over the lip (stillPlan, gapTo).
+ *   10. (ENG-BOTS2) a press still on its way as he runs off a stone's end: the leaf never flicks first, so his single stays a single.
+ *   11. (ENG-BOTS2) a gap missed short is tried with more, whatever spot he pressed from (missSide): 4-9's glide gap.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -78,6 +83,105 @@ for (const [name, who] of WHO) {
     }
   });
 }
+
+/**
+ * The tower's moves toy, ring 3 under ring 4 (spireMovesHarness.ts), and 4-9's x 27,750: a miss sets him down on the floor under the way
+ * on, and the only climb back up stands just before the START of the ledge over him, nothing on its other side. He walks back to it from
+ * the ledge's side; a stick still held that way at the top vaults him off the far side, back to its foot (ENG-BOTS2: three times, rescued).
+ */
+const FAR_SIDE = (mirror: boolean) => {
+  const W = 4000, m = (x: number, w = 0) => (mirror ? W - x - w : x);
+  return {
+    platforms: [block(1, 0, Y, W, 600), block(2, m(1120, 2400), Y - 270, 2400)],
+    vines: [trunk(10, m(1100), Y - 270, Y)],
+    route: [
+      ...Array.from({ length: 30 }, (_, i) => ({ x: m(380 + i * 24), y: Y })), ...Array.from({ length: 11 }, (_, i) => ({ x: m(1100), y: Y - 24 * (i + 1) })),
+      ...Array.from({ length: 98 }, (_, i) => ({ x: m(1124 + i * 24), y: Y - 270 })),
+    ],
+    from: m(1900), way: mirror ? -1 : 1, climb: m(1100),
+  };
+};
+for (const [name, who] of WHO) for (const mirror of [false, true]) {
+  test(`${name}: backing out by a climb whose ledge is on the side he came from (${mirror ? 'left' : 'right'}), he tops out on the ledge the first time`, () => {
+    for (const seed of [1, 2, 3, 4]) {
+      const T = FAR_SIDE(mirror);
+      const r = new FirstTimerRun('1-1', seed, who, { route: T.route, cap: 14, rescueAfter: 1000 });
+      r.sim.bare(T.platforms, T.vines);
+      (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+      (r as unknown as { learned: Set<string> }).learned.add('glide');
+      r.sim.stand(T.from, Y);
+      // (his place on the way: the ledge over him, where he fell from)
+      r.prog.cur = r.prog.hi = r.prog.best = T.route.findIndex((q) => q.y === Y - 270 && Math.abs(q.x - T.from) <= 12);
+      let climbs = 0, was = false, wrong = 0;
+      const frame = r.sim.frame.bind(r.sim);
+      r.sim.frame = (pad) => {
+        frame(pad);
+        const p = r.sim.p;
+        if (p.climbing && !was) climbs++;
+        was = !!p.climbing;
+        if (climbs && !p.climbing && (p.x - T.climb) * T.way < -8) wrong++;
+      };
+      r.play();
+      const at = `x ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)}; stuck ${JSON.stringify(r.stuck)}`;
+      assert.equal(wrong, 0, `seed ${seed}: ${wrong} frames off the climb's far side (${climbs} climbs; ${at})`);
+      assert.equal(climbs, 1, `seed ${seed}: ${climbs} climbs (${at})`);
+      assert.equal(r.backOuts, 1, `seed ${seed}: ${r.backOuts} back-outs (${at})`);
+      assert.equal(r.stuck.filter((q) => q.rescued).length, 0, `seed ${seed}: rescued (${at})`);
+    }
+  });
+}
+
+/**
+ * 4-9's frond ledge, as laid (x 5,320-5,600): the storey ends, a 120 px gap, then the ledge a frond grows from, its spot's middle 220 px
+ * past his take-off; a zone's floor 270 px under the gap with a climb back up. The spot in reach of his eye across the gap, he walked at it
+ * straight off the lip, the jump he had decided on never pressed, and again after each climb back out (kid Normal 10, rescued). ENG-BOTS2
+ */
+const spotGapRow = (): ReturnType<typeof hornLookToyLayout> => ({
+  width: 3000, height: 1500, spawn: { x: 160, floor: 700 }, exit: { x: 2800, floor: 700 },
+  beats: [{
+    name: 'the frond over the gap', x0: 0, x1: 3000,
+    floors: [
+      { x0: 0, x1: 1000, y: 700, style: 'moss_stone', thin: 46 }, { x0: 1120, x1: 1280, y: 700, style: 'moss_stone', thin: 46 }, { x0: 1800, x1: 3000, y: 700, style: 'moss_stone', thin: 46 },
+      { x0: 0, x1: 3000, y: 970, style: 'moss_stone' },
+    ],
+    says: [{ x: 220, text: LEAF_TEACH, teach: true }],
+    climbs: [{ x: 800, top: 700, bottom: 970 }],
+    patience: [{ id: 'frond', kind: 'frond', x0: 1160, x1: 1280, floor: 700, fill: 2.5, span: 520, dir: 1 }],
+  }],
+}) as unknown as ReturnType<typeof hornLookToyLayout>;
+
+test('a frond\'s stand across a 120 px gap (4-9): the kid jumps the gap to it, never walks at it off the lip; no rescue', () => {
+  const id = HORN_LOOK_TOY;
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: spotGapRow(), easy: spotGapRow() }] };
+  const route = Array.from({ length: 110 }, (_, i) => ({ x: 170 + i * 24, y: 700 }));
+  try {
+    const bad: string[] = [];
+    for (const [setting, who] of [['normal', { ...FT_KID, setting: 'normal' }], ['easy', FT_KID]] as const) for (let seed = 1; seed <= 12; seed++) {
+      const { falls, over, r } = withFixtureConfig(threadFixtureLevel(id), () => {
+        const r = new FirstTimerRun(id, seed, who as FirstTimer, { route, cap: 40, rescueAfter: 1000 });
+        (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+        (r as unknown as { learned: Set<string> }).learned.add('glide');
+        // (off the lip: how he left the ground at it, a jump pressed or not)
+        let was = false, falls = 0, over = false;
+        const frame = r.sim.frame.bind(r.sim);
+        r.sim.frame = (pad) => {
+          frame(pad);
+          const p = r.sim.p;
+          const down = p.grounded && p.y > 900;
+          if (down && !was) falls++;
+          was = down || (was && !p.grounded);
+          if (p.grounded && p.y < 710 && p.x > 1110) over = true;
+        };
+        r.play();
+        return { falls, over, r };
+      });
+      if (!over || falls > 1 || r.stuck.some((q) => q.rescued)) bad.push(`${setting} ${seed}: over ${over}, ${falls} times down in the zone, stuck ${JSON.stringify(r.stuck.map((q) => q.what))}`);
+    }
+    assert.deepEqual(bad, []);
+  } finally {
+    delete DIRECT_LEVELS[id];
+  }
+});
 
 /**
  * 4-7's catch vines, as laid (lip D, adult Normal 1): thrown off the lip, he catches the 1,800 px vine in the air; the way runs down into
@@ -214,6 +318,70 @@ for (const [name, who] of WHO) {
     }
   });
 }
+
+/**
+ * 4-9 ring 2's stones as laid on Normal (110 px stones, 90 px gaps), told of the leaf. The kid's press often comes a frame after he has run
+ * off a stone's end. The leaf's own flick came first and took his ground jump, his press took the air jump: a hop he meant as a single flew
+ * as a double, over the next stone, and the leaf took him down into the zone (kid Normal 7, 12, 14, 16, 24: three times each, rescued).
+ */
+test("told of the leaf, a single pressed late off a crumbling stone is flown as a single: the leaf's flick never comes before it", () => {
+  let late = 0;
+  const bad: string[] = [];
+  for (let seed = 1; seed <= 16; seed++) {
+    const stones = Array.from({ length: 6 }, (_, i) => ({ ...block(10 + i, 1120 + i * 200, Y, 110), type: 'fragile' }) as Platform);
+    const r = new FirstTimerRun('1-1', seed, { ...FT_KID, setting: 'normal' }, { route: Array.from({ length: 200 }, (_, i) => ({ x: 100 + i * 24, y: Y })), cap: 14, rescueAfter: 1000 });
+    r.sim.bare([block(1, 0, Y, 1030), ...stones, block(2, 2320, Y, 2600), block(3, 0, Y + 270, 5000, 300)]);
+    (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+    (r as unknown as { learned: Set<string> }).learned.add('glide');
+    r.sim.stand(600, Y);
+    r.prog.relocate(r.sim.p);
+    const bot = r as unknown as { pending: unknown; jump: { kind: string; t0: number } | null };
+    let seen: unknown = null;
+    const frame = r.sim.frame.bind(r.sim);
+    r.sim.frame = (pad) => {
+      const air = !r.sim.p.grounded, left = (r.sim.p as unknown as { jumpsLeft: number }).jumpsLeft;
+      const j = bot.jump;
+      // (the frame his own press goes in: off the stone already, a single, both jumps still his)
+      if (j && j !== seen && j.kind === 'single' && air) {
+        late++;
+        if (left < 2) bad.push(`seed ${seed}: at x ${Math.round(r.sim.p.x)}, y ${Math.round(r.sim.p.y)} a jump was already spent before his press`);
+      }
+      seen = j ?? seen;
+      frame(pad);
+    };
+    r.play();
+  }
+  assert.ok(late >= 3, `only ${late} late presses seen: the toy no longer shows the case`);
+  assert.deepEqual(bad, []);
+});
+
+/**
+ * 4-9's glide gap at x 27,950 (380 px, a climb 200 px before its lip, the zone 270 px under it): a single and the leaf came down short of it. The miss was remembered by where he pressed (late, off the lip) and never found from where he decides the next one, 79 px
+ * back, so he took the same single three times and was rescued (kid Normal 14). A person takes more after falling short. (The kid here
+ * always presses that late, 0.22 s, off the lip itself, so the gap is 410 px: a single from there reaches 380.)
+ */
+test('told of the leaf, a gap he fell short of is tried with a double the next time, wherever he pressed from', () => {
+  let short = 0;
+  const bad: string[] = [];
+  for (let seed = 1; seed <= 16; seed++) {
+    const r = new FirstTimerRun('1-1', seed, { ...FT_KID, setting: 'normal', thumb: [0.22, 0.02] }, { route: Array.from({ length: 200 }, (_, i) => ({ x: 100 + i * 24, y: Y - 270 })), cap: 40, rescueAfter: 1000 });
+    r.sim.bare([block(1, 0, Y - 270, 1200), block(2, 1610, Y - 270, 3000), block(3, 0, Y, 1790, 600), block(4, 1790, Y - 270, 70, 900)], [trunk(10, 1000, Y - 270, Y)]);
+    (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+    (r as unknown as { learned: Set<string> }).learned.add('glide');
+    r.sim.stand(500, Y - 270);
+    r.prog.relocate(r.sim.p);
+    r.play();
+    const tries = (r as unknown as { tries: Array<{ x: number; y: number; kind: string; ok: boolean }> }).tries.filter((q) => q.x > 1100 && q.x < 1320 && q.y < Y - 150);
+    tries.forEach((q, i) => {
+      if (q.ok || q.kind !== 'single' || !tries[i + 1]) return;
+      short++;
+      if (tries[i + 1].kind !== 'double') bad.push(`seed ${seed}: a ${tries[i + 1].kind} again from x ${Math.round(tries[i + 1].x)} after falling short from ${Math.round(q.x)}`);
+    });
+    if (r.stuck.some((q) => q.rescued)) bad.push(`seed ${seed}: rescued ${JSON.stringify(r.stuck.map((q) => q.what))}`);
+  }
+  assert.ok(short >= 3, `only ${short} short singles seen: the toy no longer shows the case`);
+  assert.deepEqual(bad, []);
+});
 
 /**
  * 4-7's last run, as laid on Easy (x 46,150-48,250, shifted by -45,750, -4,360): moss into a dip, a small rise, down to the lip over a catch
