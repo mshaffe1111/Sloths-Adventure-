@@ -1,7 +1,7 @@
 # ENG-W5T: World 5's small engine asks, 12-22
 
-**STATE:** every ask built, tested and pushed on `t-eng-w5t` (code head bf47a6e1a, on J5). The soft-ground cure is in J5.1; the last three code commits are with ENG-W5JOIN for
-J6. **NEXT STEP:** ENG-W5JOIN takes them; 5-8 needs bf47a6e1a.
+**STATE:** STOPPED at 3:51 PM ET on the lead's word (usage). All code is pushed on `t-eng-w5t`, on top of J6 edf699622: e3fd4808b, a781f331b and 6b391a862, for J6.1.
+**NEXT STEP:** ENG-W5JOIN takes the three; then the open points under "5-9's cards".
 
 ## For the level builder
 - **A parked trolley** rolls out the first time he sees it, on its own level, so its lesson is always said. Write nothing.
@@ -65,6 +65,22 @@ soft floor and bed of every hand-made World 5 level as it joins.
 5-7's leaves were spoken of at 0.4 s, nine storeys early. After: every tip on its own storey, in four plays. On 5-1 to 5-4 and 16 toys, one seed: no lesson lost. 66 test files: 65 green,
 the one red a slip of mine, fixed and re-run (`logs/world5-tips.txt`). `lines.mts` prints where each line is said. Not run on this head: the lock (no layout code), drawcheck, the wide sweep.
 
+## 5-9's cards go with their room (J6.1)
+Dot's cards came a room late. **Two causes:** a card knew no room, so one still up or waiting went on into the next; and the engine read his feet 48 px low against a line's height band,
+so the leap's words were said a floor up, in the empty room, and its joke at a hop in room 10. Now each line knows its room, goes at its door, and never starts in another room, nor when
+he would outrun it; on a level of rooms his feet are his feet. Levels with no rooms are untouched. Test: roomLines.test.ts.
+- **The list the lead asked for** (room, card, frame up, frame down), on the real page with DIRECT-59's tape and played save, both ways up: `rooms/cards-after-played-save.md`. No card goes
+  up in a room it is not for; each is gone 6 to 10 frames after its door (the page's fade). Before: DIRECT-59's own trace, and `rooms/cards-adult-before-and-first-build.md`.
+- a781f331b: 5-6's flower line could not be taken down once it had a row of its own (waitLine.test red on J6).
+
+**OPEN**
+- **The joke "That's it? It's just a chair?" is not said on that save at a run:** the chair's own lesson ("The wooden back is safe") takes the empty room's one turn. A player who knows the
+  chair lesson hears it (adult tape, my own played save, first build). Cure is DIRECT-59's: take the chair lesson as known in that room, or give the room more time.
+- "That's the hardest one." stands 45 px before the door: never said at a run. "No post, no door." shows about a second and is cut by room 11's door. Both want to stand earlier (DIRECT-59).
+- The 48 px reading is still there for every level with no rooms. By my count their bands are deep enough either way; the cure everywhere is one line in engine.ts, not made.
+- Red on J6 alone, not looked into: moonRow 6, botsRoomSkills 6, w5Order 11 and 12.
+- NOT RUN: the lock, drawcheck, and the wide sweep on this head (94 files on an earlier build of the first commit; the closest again since). Easy, and a new save on the last build: not played.
+
 ## A test whose words I changed
 `rowsRow.test.ts` "a fall into the pond is a life" held the old price. It now says the lead's new one, and that `fall: 'life'` still costs a life. The lead read it.
 
@@ -91,4 +107,4 @@ the one red a slip of mine, fixed and re-run (`logs/world5-tips.txt`). `lines.mt
 - Doubt a clean count: my first toy comparison said "same" on 32 toys because it had never laid them. Plant a fault and see it caught.
 - Before and after on the real levels finds what the rule's own test cannot: the first tips rule lost 5-3's stump lesson and made the cookie line late.
 
-**Hours:** 10:30 AM to 12:38 PM and 12:56 PM to 2:33 PM ET, 12-22. No Hugging Face spend.
+**Hours:** 10:30 AM to 12:38 PM 12:56 to 2:40 PM and 3:07 PM to 3:51 PM ET, 12-22. No Hugging Face spend.
