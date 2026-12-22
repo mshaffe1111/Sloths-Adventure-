@@ -146,7 +146,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
       butlers2: [cup(at(860), y, 'cup')], softBeds: [{ kind: 'mossBed', x: at(700), floor: low }],
       // (s56tea, the Butler's own line, drops in here as he holds the cup out, once ENG-W5T's speaker is joined: story 'Butler', LINES_56.tea)
       says: [{ x: at(640), text: LINES_56.teaPokey, story: 'Pokey' }, { x: at(880), text: LINES_56.teaDot, story: 'Dot' }],
-      petals: [petal(at(222), y, 80), petal(at(540), y, 85), petal(at(860), y, 140), petal(at(650), low, 80), petal(at(750), low, 80), petal(at(1025), y, 70), petal(at(1140), low - 70)],
+      petals: [petal(at(222), y, 80), petal(at(540), y, 85), petal(at(860), y, 140), petal(at(650), low, 80), petal(at(750), low, 80), petal(at(1025), y, 70)],
     };
   });
   // 5b THE FIRST DASH: two tables well apart and a butler over both; under one he is safe, between them he is not (caught, he only sits: the lesson)
@@ -167,7 +167,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   table('6 the cloth whipped off', 1105, 280, 'china', 'whip', { flags: [f(c.x + 90, 1105)], says: [{ x: c.x + 60, text: LINES_56.pull, story: 'Dot', on: rudeMoment('whip') }] });
   /** a ledge over the water's bank, broad (a step narrower than 220 px is painted as a sawn trunk), and the drop to it: the bank lies close over the
    *  water, so no bare backdrop shows over a deep gap */
-  const toWater = (name: string, y: number) => road(name, 230, y, (at) => ({ petals: [petal(at(70), y), petal(at(195), y)] }));
+  const toWater = (name: string, y: number) => road(name, 230, y);
   toWater('6b down to the water', 1105 - NEED.table);
   ride('6b driven over the water', 275, 275, 'ride', (at, y) => ({ flags: [f(at(60), y), f(at(275 + NEED.ride + 215), y)] }));
   // 6d THE BROKEN BOUGHS: open water, four hops, no two the same; the second the widest, the third bough crumbles, the last holds a butler and his cup
@@ -205,7 +205,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   ride('7b driven again', 275, 275, 'ride2', (at, y) => ({ flags: [f(at(60), y), f(at(275 + NEED.ride + 215), y)] }));
   flower('7c a flower in the open', 400, null, 'flower2');
   // 8 THE CRUX: its flag at the door; two tables, two butlers out of step, and the drawer to pull between their pours
-  road('8 the door of the long room', 230, Y56.low - NEED.flower, (at, y) => ({ flags: [f(at(110), y)], petals: [petal(at(195), y)] }));
+  road('8 the door of the long room', 230, Y56.low - NEED.flower, (at, y) => ({ flags: [f(at(110), y)] }));
   road('8 the long room', 1827, Y56.low, (at, y) => {
     const e0 = easy ? 710 : 730, s1 = easy ? 1030 : 1110, e1 = easy ? 1410 : 1490;
     m.crux = [at(0), at(1827)];
@@ -222,8 +222,8 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // 9 THE WALK OUT: the last table; the pot with his name, at a table laid for him (story rest 2); the last butler
   table('9 the last table', Y56.low - NEED.tug, 300, 'last', 'whip2', { flags: [f(c.x + 100, Y56.low - NEED.tug)] });
   road('9 the table with his name', 760, Y56.low - NEED.tug - NEED.table, (at, y) => { m.pot = { x: at(200), y }; return { tagPots: [{ x: at(200), floor: y, tag: TAG_56 }], says: [{ x: at(40), text: LINES_56.tag, story: 'Pokey' }], cloths: [cloth(at(300), at(620), y, 'his')], petals: [petal(at(100), y), petal(at(380), y, TOP), petal(at(530), y, TOP), petal(at(700), y)] }; });
-  road('9 the last butler', 700, 685, (at, y) => ({ flags: [f(at(120), y)], butlers2: [cup(at(530), y, 'bow', { bow: true })], says: [{ x: at(280), text: LINES_56.no, story: 'Pokey', on: rudeMoment('bow') }, { x: at(650), text: LINES_56.noDot, story: 'Dot', on: rudeMoment('bow') }], petals: [petal(at(240), y), petal(at(640), y)] }));
-  road('9 home', 900, 635, (at, y) => { m.exit = { x: at(380), y }; return { petals: [petal(at(100), y), petal(at(220), y)] }; });
+  road('9 the last butler', 700, 685, (at, y) => ({ flags: [f(at(120), y)], butlers2: [cup(at(530), y, 'bow', { bow: true })], says: [{ x: at(280), text: LINES_56.no, story: 'Pokey', on: rudeMoment('bow') }, { x: at(650), text: LINES_56.noDot, story: 'Dot', on: rudeMoment('bow') }], petals: [petal(at(240), y), petal(at(400), y), petal(at(640), y)] }));
+  road('9 home', 900, 635, (at, y) => { m.exit = { x: at(380), y }; return { petals: [petal(at(100), y), petal(at(190), y, 60), petal(at(280), y)] }; });
 
   m.flags = beats.flatMap((b) => b.flags ?? []).map((q) => ({ x: q.x, y: q.floor })).sort((a, b) => a.x - b.x);
   return { layout: { width: c.x, height: Y56.height, spawn: f(160, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, light: [{ x: 0, mood: 'hall' }], beats }, marks: m };
