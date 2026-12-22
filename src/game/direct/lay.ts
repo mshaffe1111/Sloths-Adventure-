@@ -54,7 +54,7 @@ import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import { MEECA_WARNINGS } from '../meecaLines.ts';
-import { bowFaults, layPads, padPlatform, silkFaults, webMomentNames, type BowRow, type PadRow, type SilkRow } from '../w5Pads.ts'; // (ENG-W5E)
+import { bowFaults, layPads, padPlatform, silkFaults, webMomentNames, type BowRow, type PadRoom, type PadRow, type SilkRow } from '../w5Pads.ts'; // (ENG-W5E)
 import { quietFaults } from '../quietPlace.ts';
 import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley, onLanding, RAIL } from '../w5Kit.ts';
 import { crownFaults, TREE_ARCH } from '../backdrop.ts'; // ENG-W5C
@@ -1605,7 +1605,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (faultsQ.length) throw new Error(`direct level ${config.id}: ${faultsQ.join('; ')}`);
   // (ENG-W5E: the musical web, laid and checked: every group's fair walk on both settings, every silk line's floor, one bowing spider)
   const deadlyBelow = (x: number, y: number) => !platforms.some((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && x > q.x && x < q.x + q.width && q.y > y) && !safeWater.some((s) => x > s.x0 && x < s.x1);
-  const laidPads = layPads(padRows, padPlats, { platforms, vines, silk: silkRows, flags: checkpoints, deadlyBelow, rooms: L.beats.flatMap((b) => (b as { rooms?: Array<{ x0: number; x1: number; top: number; bottom: number }> }).rooms ?? []) });
+  const laidPads = layPads(padRows, padPlats, { platforms, vines, silk: silkRows, flags: checkpoints, deadlyBelow, rooms: L.beats.flatMap((b) => (b as { rooms?: PadRoom[] }).rooms ?? []) });
   const faultsW = [...laidPads.faults, ...silkFaults(silkRows, platforms, vines), ...bows.flatMap((r) => bowFaults(r, platforms, enemies)), ...(bows.length > 1 ? ['a second bowing spider (one a level)'] : [])];
   if (faultsW.length) throw new Error(`direct level ${config.id}: the web: ${faultsW.join('; ')}`);
   const web = padRows.length || silkRows.length || bows.length ? { ...(padRows.length ? { groups: laidPads.groups } : {}), ...(silkRows.length ? { silk: silkRows } : {}), ...(bows.length ? { bow: bows[0] } : {}) } : undefined;
