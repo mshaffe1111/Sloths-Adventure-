@@ -61,8 +61,9 @@ export const Y52 = { water: 990 + SKY, height: 1300 + SKY } as const;
 export const FORK_UP = 220;
 /** a table's card shows while he is this near it (px, w5Play.ts; directLevel52.test.ts holds it to the engine) */
 const TABLE_CARD = 320;
-/** a line that answers another is laid this far after it (px): nearer, the first one's reading time makes it late and it is dropped (dotGuide.ts) */
-const PAIR = 660;
+/** a line that answers another is laid this far after it (px): nearer than 660, the first one's reading time makes it late and it is dropped
+ *  (dotGuide.ts); this far, it is still heard by one who sat down in the first chair with the first line up */
+const PAIR = 840;
 /** a petal floats this far over its floor (lay.ts PETAL_UP): a row's `floor` is its height plus this */
 const PETAL = 34;
 
@@ -276,7 +277,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
 
   // 8 THE FULL ASK: the tables over the drop; a cushion onto an island with a chair on it, and a cushion off it; and bring a chair once more
   beat('8 the full ask: the tables', 1215, (at) => {
-    const y = 740, I = islands(y, at(250), at(1050), [[table(at(320), 195, y, 1)], [...backs(at(610), y, 2, 3, 2), table(at(900), 150, y, 2)] as ReturnType<typeof backs>]);
+    const y = 740, I = islands(y, at(250), at(1050), [[table(at(302), 213, y, 1)], [...backs(at(610), y, 2, 3, 2), table(at(900), 150, y, 2)] as ReturnType<typeof backs>]);
     m.rules = at(20);
     return {
       floors: [ground(at(0), at(250), y), ...I.floors!, ...pit(at(1050), at(1165), 700), ground(at(1165), at(1215), y - 86)], flags: [f(at(110), y)], says: [{ x: m.rules, text: LINES_52.rules, story: 'Dot' }], dining: I.dining,
