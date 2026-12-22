@@ -70,7 +70,7 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
-import { ropesToTeach, lessonAhead, cutsStory, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId, type LessonScene } from './lessons.ts';
+import { ropesToTeach, lessonAhead, cutsStory, lessonPickedAt, lessonPickedFoe, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId, type LessonScene } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { tickPlay } from './playTimers.ts';
 import { gameSpeed, startingLives } from './assist.ts';
@@ -1123,7 +1123,7 @@ export class GameEngine {
   private lessonLast: LessonId | null = null;
   private lessonSeen: Set<LessonId> | null = null;
   /** a lesson that came due while stopping was not safe (mid-air, mid-swing, a foe at hand): it opens once he is safe (cardSafe) */
-  private lessonWaiting: { id: LessonId; at: number; x?: number } | null = null;
+  private lessonWaiting: { id: LessonId; at: number; x?: number; foe?: { x: number } } | null = null;
   /** the ropes he has hung on this run, and the ropes left to teach the rope lesson at (lessons.ts ropesToTeach; rebuilt when one is added) */
   private readonly ropesHung = new Set<number>();
   private ropesTaught: Rope[] | null = null;
@@ -8404,6 +8404,8 @@ export class GameEngine {
     // grabbing, pumping and letting go are all needed the moment he jumps for it (QA, 1-6, 2026-10-26: a gap card just before the vine
     // left the swing's lesson waiting until after his first let-go)
     // (and the goal's: it goes next once the shrine is on screen, ahead of a lesson waiting; ENG-QUEUE4)
+    // (the animal it is about never holds it back, the others do: safeToStop)
+    const foe = lessonPickedFoe();
     const id = picked === 'swing' || (picked && GOAL_LESSONS.has(picked)) ? picked : this.lessonWaiting?.id ?? picked;
     // (where the thing it is about stands: the picked one's, or the waiting one's as it was picked; lessons.ts lessonPickedAt)
     const thingX = id === picked && !(picked !== 'swing' && !(picked && GOAL_LESSONS.has(picked)) && this.lessonWaiting) ? lessonPickedAt() : this.lessonWaiting?.x;
@@ -8415,8 +8417,8 @@ export class GameEngine {
     // The swing's lesson may also come on the vine: a liana keeps swinging with no thumb, and a lesson that waited for him to land came
     // only after his first let-go, when grabbing, pumping and letting go had all been needed already (QA, 1-6, 2026-10-26)
     // (the goal's line is a line, not a pause: it does not wait for a safe stop, ENG-QUEUE4)
-    if (!GOAL_LESSONS.has(id) && !this.safeToStop(id === 'swing')) {
-      this.lessonWaiting ??= { id, at: this.gameTime, ...(thingX !== undefined ? { x: thingX } : {}) };
+    if (!GOAL_LESSONS.has(id) && !this.safeToStop(id === 'swing', this.lessonWaiting?.id === id ? this.lessonWaiting.foe ?? (picked === id ? foe : undefined) : foe)) {
+      this.lessonWaiting ??= { id, at: this.gameTime, ...(thingX !== undefined ? { x: thingX } : {}), ...(foe && picked === id ? { foe } : {}) };
       return;
     }
     this.lessonWaiting = null;
@@ -8753,13 +8755,14 @@ export class GameEngine {
   }
 
   /** is it safe to stop the stage for a card right now? (lessons.ts cardSafe) */
-  /** `swinging`: a swinging vine counts as holding on (for the swing's own lesson) */
-  private safeToStop(swinging = false): boolean {
+  /** `swinging`: a swinging vine counts as holding on (for the swing's own lesson); `about`: the animal the lesson is about, which does not
+   *  hold it back */
+  private safeToStop(swinging = false, about?: { x: number }): boolean {
     const p = this.player;
     let foeDx = Infinity;
     let foeDy = Infinity;
     for (const e of this.enemies) {
-      if (e.defeated) continue;
+      if (e.defeated || e === about) continue;
       const dx = foeMid(e) - heroMid(p);
       const dy = e.y - heroFeet(p);
       // (one at hand settles it: the nearest across can be one on a ledge far below, and it hid a second one beside him)

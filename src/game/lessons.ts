@@ -399,6 +399,18 @@ export function lessonStale(id: LessonId, s: LessonState): boolean {
   return lessonDone(id, s) || (id === 'heart' && !lessonHurt(s)) || (id === 'rope' && !!s.hanging);
 }
 
+/**
+ * a lesson's LINE is over: its lesson is (lessonStale). The rope's two steps are told apart (ENG-WATCH3): "Flick up by the post to grab on." is
+ * over once he hangs, and "Slide your thumb to creep along." is for while he hangs: over once he is off the rope. Read by the lesson alone,
+ * the second step was taken down the moment it came, every time (3-7: five showings of 0.1 to 0.4 s, on the live game)
+ */
+export function lessonLineStale(l: Pick<GuideLine, 'key' | 'source'>, s: LessonState): boolean {
+  const id = lessonOfLine(l);
+  if (!id) return false;
+  if (id === 'rope') return l.key.endsWith(':0') ? !!s.hanging : !s.hanging;
+  return lessonStale(id, s);
+}
+
 /** the lesson a guide line belongs to (its key is `lesson:<id>:<step>`), or null for any other line */
 export function lessonOfLine(l: Pick<GuideLine, 'key' | 'source'>): LessonId | null {
   if (l.source !== 'lesson') return null;
@@ -458,6 +470,10 @@ export function ropesToTeach<R extends { id: number }>(ropes: readonly R[], hung
 
 /** where the thing the last picked lesson is about stands (world x), or undefined (a lesson with no one place): pickLesson writes it */
 let pickedAt: number | undefined;
+let pickedFoe: LessonScene['enemies'][number] | undefined;
+/** the animal the lesson pickLesson last returned is ABOUT (the foe, the eagle, the big one), or undefined: it never holds its own lesson
+ *  back (engine.ts safeToStop; the lead, 12-22: a lesson about an animal is worth most before he reaches it, and no lesson stops play) */
+export const lessonPickedFoe = (): LessonScene['enemies'][number] | undefined => pickedFoe;
 /**
  * The world x of the thing the lesson pickLesson last returned is about (the foe, the vine, the edge, the flag ...), or undefined.
  * The engine sends it with the lesson (onLesson), and her line carries it as its place (GuideLine.pastX): once he is BEHIND_PX past
@@ -469,8 +485,10 @@ export const lessonPickedAt = (): number | undefined => pickedAt;
 /** the lesson to show now, if something new is close ahead; the foe lesson first, then the rest by how soon they matter */
 export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonId | null {
   pickedAt = undefined;
-  const pin = (id: LessonId, x: number): LessonId => {
+  pickedFoe = undefined;
+  const pin = (id: LessonId, x: number, foe?: LessonScene['enemies'][number]): LessonId => {
     pickedAt = x;
+    pickedFoe = foe;
     return id;
   };
   const onScreen = (x: number, y: number) => x >= s.view.x0 && x <= s.view.x1 && y >= s.view.y0 - 40 && y <= s.view.y1 + 40;
@@ -485,11 +503,11 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
     //  is about it, calmed or not. ENG-CAM39 job 5: "Big ones take several hits" came 2-3 times on the cub's vine and held her collar
     //  line ~7 s, the cub off screen by then)
     if (e.kitWant) continue;
-    if (want('foe')) return pin('foe', e.x);
-    if (e.type === 'eagle' && want('eagle')) return pin('eagle', e.x);
+    if (want('foe')) return pin('foe', e.x, e);
+    if (e.type === 'eagle' && want('eagle')) return pin('eagle', e.x, e);
     // (not World 5's ground spiders, which a stomp does beat: Dot had just said "or stomp it" when this said "Don't stomp this one")
-    if (NO_STOMP.has(e.type) && !e.stompable && want('nostomp')) return pin('nostomp', e.x);
-    if (TOUGH.has(e.type) && want('tough')) return pin('tough', e.x);
+    if (NO_STOMP.has(e.type) && !e.stompable && want('nostomp')) return pin('nostomp', e.x, e);
+    if (TOUGH.has(e.type) && want('tough')) return pin('tough', e.x, e);
   }
   // (a swinging vine before the gap: the gap it hangs over is crossed by the vine, and the lesson that crossing needs is the swing's)
   { const sv = want('swing') ? s.vines.find((v) => v.vineType !== 'tree_climb' && near(v.x, Math.max(v.topY, Math.min(v.bottomY + SWING_SPAN.below, s.py)), NEAR.thing + SWING_SPAN.grabX)) : undefined;

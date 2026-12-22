@@ -6,23 +6,24 @@
 // The bot's thumb runs on the stage's own steps, so the PLAY is the same at every speed and only the cards can differ.
 //   node tools/inspect/linesPage.mjs --port 5199 --stages 4-7,4-8 [--bots adult:normal,kid:easy] [--shape upright|sideways] [--frame 33.34]
 //        [--seed 1] [--layout 1] [--out rows.jsonl] [--shots dir --draw]
-// `vite --port N` runs in the tree under test. One line a card, then the bar: each of the stage's own lines and its wayside card ONCE and WHOLE.
+// `vite --port N` runs in the tree under test, started AFTER its last checkout (vite serves a file changed since as a second module, and the
+// hook would sit on the wrong one). One line a card, then the bar: each of the stage's own lines and its wayside card ONCE and WHOLE.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const port = arg('--port', '5199'), stages = arg('--stages', '4-7').split(','), bots = arg('--bots', 'adult:normal,kid:easy').split(',');
 const orient = arg('--shape', 'upright'), frame = +arg('--frame', '33.34'), seed = arg('--seed', '1'), layout = arg('--layout', '1');
-const out = arg('--out', ''), shots = arg('--shots', ''), draw = process.argv.includes('--draw');
+const out = arg('--out', ''), shots = arg('--shots', ''), draw = process.argv.includes('--draw'), why = process.argv.includes('--why');
 if (out) fs.writeFileSync(out, '');
 const vp = orient === 'upright' ? { width: 390, height: 844 } : { width: 844, height: 390 };
 const b = await chromium.launch();
 let bad = 0;
 
 /** the page's own clock, once the stage is up: frames, timers and the time of day all move by `frame` ms a frame, as fast as they are done */
-function virtualClock([frame, draw]) {
+function virtualClock([frame, draw, why]) {
   const R = { raf: window.requestAnimationFrame.bind(window), caf: window.cancelAnimationFrame.bind(window), now: performance.now.bind(performance), st: window.setTimeout.bind(window), ct: window.clearTimeout.bind(window), date: Date.now.bind(Date) };
-  const VC = (window.__VC = { on: false, draw, frames: 0, stop: false });
+  const VC = (window.__VC = { on: false, draw, why, frames: 0, stop: false });
   let t = 0, date0 = 0, inStep = false, steps = 0, id = 1e9;
   let cbs = new Map();
   const timers = new Map();
@@ -78,7 +79,7 @@ function reader() {
 async function run(stage, bot, setting) {
 const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: shots ? 2 : 1, isMobile: true, hasTouch: true });
 await ctx.route(/script\.google\.com/, (r) => r.abort());
-await ctx.addInitScript(virtualClock, [frame, draw]);
+await ctx.addInitScript(virtualClock, [frame, draw, why]);
 await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
   try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); } catch {}
   const PB = (window.__PB = { hooked: false, started: false, done: '', frames: 0, lives: [], hits: [], rescues: 0, err: '', respawns: 0, last: null });
@@ -88,14 +89,29 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
         const em = await import('/src/game/engine.ts');
         // (what the page's own queue does with every card: DotGuide.tsx's sees the screen, the bot's shadow does not)
         const dg = await import('/src/game/dotGuide.ts');
+        const ls = await import('/src/game/lessons.ts');
         const LOG = (window.__CARDS = []);
         const where = () => { const e = window.__E; return e ? { g: +e.gameTime.toFixed(2), x: Math.round(e.player.x) } : { g: 0, x: 0 }; };
         const drain = dg.GuideQueue.prototype.drain;
         dg.GuideQueue.prototype.drain = function () {
           const evs = drain.call(this);
+          // (--why: each spot where a wayside card waits, and what for)
+          if (this.seesScreen && window.__VC.why && (this.__k = (this.__k ?? 0) + 1) % 6 === 0) {
+            const w = this.waiting.find((q) => q.line.key.startsWith('story:'));
+            if (!w && this.__w && this.cur?.line.key !== this.__w.line.key) (window.__WHY ??= []).push({ ...where(), why: `GONE unsaid: ${this.__w.line.key}, waited until ${Math.round(this.__w.until)}, now ${Math.round(this.lastTick)}, held ${!!this.__w.heldFor} back ${!!this.__w.back} at ${this.__w.at} heard ${JSON.stringify([...this.heard].filter(([q]) => q.startsWith(this.__w.line.text.toLowerCase().slice(0, 6))))}` });
+            this.__w = w;
+            if (w) {
+              const v = this.lastEnv, E = window.__E;
+              const soon = v?.lessonSoon?.(w.line);
+              const id = soon ? ls.lessonAhead(E.lessonScene(), E.lessonSeen ?? new Set(), 2 * w.line.text.length * 40) : null;
+              const why = [v?.laidWhole?.(w.line) && 'own line ahead', soon && `lesson ${id ?? 'waiting'}`, v?.danger && 'danger', v?.hold && 'hold', v?.hush?.(w.line) && 'hushed', this.cur && `up ${this.cur.line.key.slice(0, 24)}`, v?.nearGoal?.() && 'near goal'].filter(Boolean).join(', ') || 'free';
+              const W = (window.__WHY ??= []);
+              if (W[W.length - 1]?.why !== why) W.push({ ...where(), why });
+            }
+          }
           if (this.seesScreen) for (const ev of evs) {
             const l = ev.show.line;
-            if (ev.type === 'start') LOG.push({ n: ev.show.n, key: l.key, text: l.text, kind: l.kind, source: l.source, laid: !!l.laid, teach: !!l.stageTeach, read: dg.readMs(l.text), start: where() });
+            if (ev.type === 'start') LOG.push({ n: ev.show.n, key: l.key, text: l.text, kind: l.kind, source: l.source, laid: !!l.laid, teach: !!l.stageTeach, soon: !!l.soon, mech: l.mech, read: dg.readMs(l.text), start: where() });
             else { const c = [...LOG].reverse().find((q) => q.n === ev.show.n); if (c) { c.end = where(); c.why = ev.why; } }
           }
           return evs;
@@ -194,7 +210,7 @@ page.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
 const wall = Date.now();
 await page.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=${stage}&layout=${layout}`, { timeout: 300000 });
 // (the page goes onto its own clock once the stage is up, and stands still while the bot's code loads)
-await page.waitForFunction(() => !!window.__PB?.hooked && !!window.__E, null, { timeout: 120000 });
+await page.waitForFunction(() => !!window.__PB?.hooked && !!window.__E, null, { timeout: 60000 });
 await page.evaluate((f) => { new Function(`return (${f})`)()(); window.__VC.start(); }, String(reader));
 let st;
 for (;;) {
@@ -204,7 +220,7 @@ for (;;) {
 }
 // (2 s more: a closing line at the door)
 const cards = await page.evaluate(async () => { const f = window.__VC.frames; while (window.__VC.frames < f + 40) await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); window.__VC.stop = true; return window.__CARDS; });
-const play = await page.evaluate(() => ({ lives: window.__PB.lives.length, hits: window.__PB.hits.length, rescues: window.__PB.rescues, hints: (window.__E.proto?.hints ?? []).map((h) => ({ x: h.x, text: h.text, own: !!(h.teach || h.story || h.warn), shown: !!h.shown })) }));
+const play = await page.evaluate(() => ({ lives: window.__PB.lives.length, hits: window.__PB.hits.length, rescues: window.__PB.rescues, why: window.__WHY ?? [], hints: (window.__E.proto?.hints ?? []).map((h) => ({ x: h.x, text: h.text, own: !!(h.teach || h.story || h.warn), shown: !!h.shown })) }));
 await ctx.close();
 const up = (c) => (c.end ? c.end.g - (c.land ?? c.start).g : Infinity);
 const whole = (c) => !!c.land && (up(c) * 1000 >= Math.min(c.read, 1e9) - 60 || c.why === 'done' || c.why === 'tapped' || !c.end);
@@ -225,6 +241,7 @@ const row = { stage, bot, setting, shape: orient, frame, end: st.done, err: st.e
 if (out) fs.appendFileSync(out, JSON.stringify(row) + '\n');
 console.log(`${stage} ${bot} ${setting} ${orient} frame ${frame}: ${st.done || 'no end'} ${row.g} s, ${st.steps} steps in ${st.frames} frames, wall ${row.wall} s, lives ${row.lives} hits ${row.hits} rescues ${row.rescues}, page errors ${errs.length}${st.err ? ` ERR ${st.err}` : ''}`);
 for (const c of cards) console.log(`  ${String(c.start.g).padStart(6)}s x${String(c.start.x).padEnd(6)} ${c.land ? `up ${Number.isFinite(up(c)) ? up(c).toFixed(1) : 'end'}/${(c.read / 1000).toFixed(1)} s` : 'not seen'} ${(c.why ?? '-').padEnd(7)} ${c.key.slice(0, 34).padEnd(34)} ${c.text.slice(0, 60)}`);
+for (const w of play.why) console.log(`  WAITS ${w.g}s x${w.x} ${w.why}`);
 console.log(`  ${faults.length ? `BAR FAIL: ${faults.join('; ')}` : 'BAR PASS'}`);
 }
 for (const s of stages) for (const q of bots) { const [bot, setting] = q.split(':'); try { await run(s, bot, setting); } catch (e) { bad++; console.log(`${s} ${q}: ERROR ${String(e).slice(0, 300)}`); } }

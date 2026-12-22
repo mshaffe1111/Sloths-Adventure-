@@ -6,7 +6,7 @@ import type { LevelConfig } from '../../game/types.ts';
 import type { GameEngine, LostLine } from '../../game/engine.ts';
 import type { CoachStep } from '../../game/touchCoach.ts';
 import type { ControlStyle } from '../../game/controlPrefs.ts';
-import { lessonDotLine, lessonOfLine, lessonSaidBy, goalNear, goalTooNear, lessonStale, lessonsSeen, type LessonId } from '../../game/lessons.ts';
+import { lessonDotLine, lessonOfLine, lessonSaidBy, goalNear, goalTooNear, lessonLineStale, lessonsSeen, type LessonId } from '../../game/lessons.ts';
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
@@ -319,10 +319,7 @@ class GuideRun {
   countMove = (m: MoveId): number => this.moves.count(m);
   /** a move tip's thing is nowhere in view (made once) */
   /** a lesson's line whose thing he has done meanwhile, or the heart's once he is at full health (lessons.ts lessonStale) */
-  stale = (l: GuideLine): boolean => {
-    const id = lessonOfLine(l);
-    return !!id && lessonStale(id, this.view);
-  };
+  stale = (l: GuideLine): boolean => lessonLineStale(l, this.view);
   /** the goal's lesson waiting with him already inside its floor: it may not start (lessons.ts goalTooNear; ENG-47FIX job 2) */
   late = (l: GuideLine): boolean => lessonOfLine(l) === 'shrine' && goalTooNear(this.view);
   /** (ENG-WATCH3) the level's own line is laid ahead inside this card's reading time: a wayside card waits for it */
