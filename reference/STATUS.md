@@ -172,3 +172,6 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
   0.10.17; not new, open since 12-04. OPEN JOB: trace 3-1's rescues (the bot's or the level's), after 4-9. The eaten jump: 146 of 197 climbs have
   their very top within a grab of a ledge end (by place; how often it bites is not measured).
 - w3Tower.test.ts is over 40 min on the joined 4-9 copy; the same file on 0.10.17's head is being timed beside it (did 4-9's level check slow it?).
+- 10:00 PM: THE LEAD'S JOINED RUN (553a168b8 + 4547ea988), so far: first batch (165 files) 1,202 pass, 0 fail, 1 todo; then 280 of the other 823 files, 0
+  red. SPEED: 4-9's line does NOT slow the tests: easyMode.test.ts on this machine 246 s on 0.10.17, 257 s joined (1.04x, one run each).
+  w3Tower.test.ts is slow everywhere (its longest test 546 s on GitHub, 966 s here). LOADFAST's own two timing runs are still owed.
