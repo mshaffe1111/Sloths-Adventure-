@@ -2,13 +2,13 @@ src/game/drawCounts59.test.ts EXIT 0 # pass 6 # fail 0 # skipped 0
 src/game/footing.test.ts EXIT 0 # pass 3 # fail 0 # skipped 0 
 src/game/gen2/worlds/w2.test.ts EXIT 0 # pass 10 # fail 0 # skipped 0 
 src/game/gen2/worlds/w2Arc22.test.ts EXIT 0 # pass 8 # fail 0 # skipped 0 
-src/game/drawCountsLair.test.ts EXIT 0 # pass 21 # fail 0 # skipped 0 
 src/game/giantBoss.test.ts EXIT 0 # pass 53 # fail 0 # skipped 0 
-src/game/mixer/support.test.ts EXIT 0 # pass 2 # fail 0 # skipped 0 
-src/game/modeKeptByRun.test.ts EXIT 0 # pass 2 # fail 0 # skipped 0 
-src/game/placement.test.ts EXIT 0 # pass 8 # fail 0 # skipped 0 
-tools/engine/paintFall.test.ts EXIT 0 # pass 20 # fail 0 # skipped 0 
 src/game/envW2.test.ts EXIT 0 # pass 3 # fail 0 # skipped 0 
+src/game/drawCountsLair.test.ts EXIT 0 # pass 35 # fail 0 # skipped 0 
+src/game/mixer/support.test.ts EXIT 0 # pass 2 # fail 0 # skipped 0 
+src/game/placement.test.ts EXIT 0 # pass 8 # fail 0 # skipped 0 
+src/game/modeKeptByRun.test.ts EXIT 0 # pass 2 # fail 0 # skipped 0 
+tools/engine/paintFall.test.ts EXIT 0 # pass 20 # fail 0 # skipped 0 
 src/game/mixer/stumps.test.ts EXIT 0 # pass 3 # fail 0 # skipped 0 
 src/game/gen2/worlds/w3.test.ts EXIT 0 # pass 13 # fail 0 # skipped 0 
 done

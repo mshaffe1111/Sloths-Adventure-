@@ -1,0 +1,110 @@
+draw check: 1-10, 2-10, 3-10 at q0, upright and sideways, 4 spots each
+[port 15:30:05] 1-10 port 61s 4 spots, 32 counted frames, 152 sites 
+[land 15:30:05] 1-10 land 63s 4 spots, 32 counted frames, 159 sites 
+[land 15:30:59] 2-10 land 55s 4 spots, 32 counted frames, 179 sites 
+[port 15:31:01] 2-10 port 57s 4 spots, 32 counted frames, 175 sites 
+[port 15:31:57] 3-10 port 56s 4 spots, 32 counted frames, 145 sites 
+[land 15:31:57] 3-10 land 58s 4 spots, 32 counted frames, 155 sites 
+
+✗ 1-10 port
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 2.20 (limit 7.5)
+    drawImageCalls 565.75 (limit 400)
+  ✗ drawImageCalls 565.75 at spot 3 (x 1165) > limit 400
+      src/game/ropeArt.ts:111 (layRope) 460.50/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/venomRig.ts:113 (neck) 45.16/frame  | ctx.drawImage(im, at / k, 0, part / k, im.naturalHeight, done, -th / 2, part + 2, th);
+      src/game/lairVenomObjects.ts:38 (halo) 33.00/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/sheetBake.ts:125 (drawSheet) 6.00/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/venomRig.ts:43 (piece) 2.00/frame  | ctx.drawImage(atlas!, f.x, f.y, f.w, f.h, x - f.ax * K, y - f.ay * K * sy, f.w * K, f.h * 
+    fillStrokeCalls 535.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 27.63 (limit 32)
+  note shrunkOver2_5x 27.63 at spot 3 (x 1165) (reported; fails over 32)
+      src/game/ropeArt.ts:111 (layRope) 18.00/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/lairVenomObjects.ts:38 (halo) 5.09/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/venomRig.ts:43 (piece) 2.00/frame  | ctx.drawImage(atlas!, f.x, f.y, f.w, f.h, x - f.ax * K, y - f.ay * K * sy, f.w * K, f.h * 
+      src/game/stageArt.ts:96 (blitAt) 1.00/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/sheetBake.ts:125 (drawSheet) 0.41/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 2-10 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 2.48 (limit 7.5)
+    drawImageCalls 356.38 (limit 400)
+    fillStrokeCalls 616.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 10.00 (limit 32)
+  note shrunkOver2_5x 10.00 at spot 0 (x 1300) (reported; fails over 32)
+      src/game/ropeArt.ts:111 (layRope) 6.16/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/stageArt.ts:96 (blitAt) 0.50/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 3-10 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 2.72 (limit 7.5)
+    drawImageCalls 258.00 (limit 400)
+    fillStrokeCalls 430.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 30.00 (limit 32)
+  note shrunkOver2_5x 30.00 at spot 0 (x 1300) (reported; fails over 32)
+      src/game/lairProwler.ts:132 (stampGlow) 14.25/frame  | ctx.drawImage(s, x - r, y - r, r * 2, r * 2);
+      src/game/lairProwler.ts:132 (stampGlow) 4.00/frame  | ctx.drawImage(s, x - r, y - r, r * 2, r * 2);
+      src/game/lairProwler.ts:132 (stampGlow) 4.00/frame  | ctx.drawImage(s, x - r, y - r, r * 2, r * 2);
+      src/game/ropeArt.ts:111 (layRope) 2.00/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/stageArt.ts:96 (blitAt) 1.00/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✗ 1-10 land
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 2.41 (limit 7.5)
+    drawImageCalls 410.63 (limit 400)
+  ✗ drawImageCalls 410.63 at spot 3 (x 1165) > limit 400
+      src/game/ropeArt.ts:111 (layRope) 275.38/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/lairVenomObjects.ts:38 (halo) 57.00/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/venomRig.ts:113 (neck) 45.16/frame  | ctx.drawImage(im, at / k, 0, part / k, im.naturalHeight, done, -th / 2, part + 2, th);
+      src/game/sheetBake.ts:124 (drawSheet) 8.00/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/life.ts:808 (renderSwayLeaves) 3.00/frame  | ctx.drawImage(sprite, -180 * k, 0, 360 * k, 360 * k);
+    fillStrokeCalls 766.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 14.25 (limit 32)
+  note shrunkOver2_5x 14.25 at spot 3 (x 1165) (reported; fails over 32)
+      src/game/lairVenomObjects.ts:38 (halo) 3.91/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/ropeArt.ts:111 (layRope) 2.00/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/sheetBake.ts:124 (drawSheet) 1.47/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/sheetBake.ts:125 (drawSheet) 1.38/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/stageArt.ts:96 (blitAt) 1.00/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 2-10 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 2.90 (limit 7.5)
+    drawImageCalls 251.88 (limit 400)
+    fillStrokeCalls 806.38 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 6.13 (limit 32)
+  note shrunkOver2_5x 6.13 at spot 1 (x 875) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 2.59/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/stageArt.ts:96 (blitAt) 1.00/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/ropeArt.ts:111 (layRope) 0.13/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+✗ 3-10 land
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.55 (limit 7.5)
+    drawImageCalls 226.63 (limit 400)
+    fillStrokeCalls 650.38 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 38.00 (limit 32)
+  ✗ shrunkOver2_5x 38.00 at spot 1 (x 1055) > limit 32
+      src/game/lairProwler.ts:132 (stampGlow) 10.75/frame  | ctx.drawImage(s, x - r, y - r, r * 2, r * 2);
+      src/game/lairProwler.ts:132 (stampGlow) 4.75/frame  | ctx.drawImage(s, x - r, y - r, r * 2, r * 2);
+      src/game/lairProwler.ts:132 (stampGlow) 2.00/frame  | ctx.drawImage(s, x - r, y - r, r * 2, r * 2);
+      src/game/stageArt.ts:96 (blitAt) 1.16/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/sheetBake.ts:125 (drawSheet) 0.75/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+
+played 6 of 6 asked (scenario x orientation)
+
+FAIL: 3 breach(es) (218 s; raw results in /tmp/drawcheck-69rCLu)
+EXIT 1
