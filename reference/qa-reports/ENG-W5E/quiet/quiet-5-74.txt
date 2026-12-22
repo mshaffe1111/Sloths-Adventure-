@@ -1,0 +1,10 @@
+seconds 25.9 peaks {'mix': 0.795, 'music': 0.461, 'amb': 0.114}
+before       {'mix': -17.2, 'music': -20.1, 'amb': -46.1}
+0-1 s after  {'mix': -17.5, 'music': -22.2, 'amb': -47.6}
+1-2 s after  {'mix': -25.0, 'music': -30.0, 'amb': -38.6}
+sunk         {'mix': -31.8, 'music': -99.9, 'amb': -39.2}
+the line     {'mix': -24.9, 'music': -31.3, 'amb': -43.3}
+after it     {'mix': -30.4, 'music': -100.0, 'amb': -44.1}
+0-1 s back   {'mix': -23.2, 'music': -29.6, 'amb': -49.7}
+1-2 s back   {'mix': -18.1, 'music': -21.4, 'amb': -51.2}
+back         {'mix': -17.0, 'music': -20.0, 'amb': -45.1}
