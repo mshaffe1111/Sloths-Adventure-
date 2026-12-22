@@ -146,3 +146,6 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
   5-1's base is joined on 0.10.17's line: the touched files it could not reach (listed in its REPORT). ENG-VAULT: 22 of 22 own tests, 12 RED with the
   old rule; the bot's two reds are inherited (validate, world1: on the known list); a door test asked for. Bites mostly when he comes back from under
   a ledge (4-9), less on the way in (4-1, 4-3).
+- 9:09 PM: ENG-VAULT (t-eng-bots2 54fd4d4a4): before and after strips ACCEPTED by the lead, 24 of 24 own tests, door and respawn end the hold. CORRECTED BY
+  THE LANE: the common way in (walking back from under the ledge) is possible at 56 of 150 one-sided climbs on Normal, nearly all in Worlds 1 to 3
+  (1-5 23 of 23, 1-4 13 of 19, 3-1 7 of 11, 2-6 5 of 5, 3-7 3 of 7), 4-9 only 1 of 7; not seen on a real child. The bots' sweep now starts there.
