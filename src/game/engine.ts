@@ -12213,7 +12213,6 @@ export class GameEngine {
         else if (kind === 'tray') sound.playHitImpact();
         else if (kind === 'crack') sound.playPunch();
         else if (kind === 'free') sound.playCritterRescued();
-        else if (kind === 'patter') sound.playTreeClimb(); // (a soft leafy rustle: tea on his leaf, ENG-W5G)
         else sound.playWhoosh();
       },
     });
