@@ -154,6 +154,28 @@ for (const s of BOTH) {
   });
 }
 
+test('THE CONTRACT for another lane\'s piece: registered in one line, it is started again with its room (box and time), after the platforms, and its h.miss is the room\'s', () => {
+  onToy(ROOMS_TOY, 'normal', (sim, w5, rooms) => {
+    const r = rooms.row.rooms[1], crumb = () => sim.platforms.filter((q) => q.type === 'fragile' && q.x < r.x1 && q.x + q.width > r.x0);
+    const calls: Array<{ x0: number; t: number; whole: boolean }> = [];
+    w5.roomPieces.push({ restartRoom: (box, t) => calls.push({ x0: box.x0, t, whole: crumb().every((q) => !q.broken && q.fragileTimer === undefined) }) });
+    sim.stand(r.door.x, r.door.floor);
+    run(sim, 0.1);
+    assert.equal(calls.length, 1, 'as he comes in');
+    crumb()[0].broken = true;
+    // (what the engine hands World 5's pieces each frame: its miss, asked by a piece)
+    const step = w5.step.bind(w5);
+    let took: boolean | undefined, ask = true;
+    (w5 as unknown as { step: typeof step }).step = (dt, h) => { if (ask) { took = h.miss?.('the piece'); ask = false; } return step(dt, h); };
+    sim.frame();
+    assert.equal(took, true, 'the room takes it');
+    assert.equal(rooms.missed!.why, 'the piece');
+    assert.equal(calls.length, 2);
+    assert.ok(calls.every((c) => c.x0 === r.x0 && c.whole), 'its own box, and the platforms whole again before it is asked');
+    assert.ok(calls[1].t > calls[0].t);
+  });
+});
+
 test("Dot's words for a room are the lead's, said in the first one", () => {
   assert.equal(W5_TEACH.room, "Miss one and it's back to its door.");
   onToy(ROOMS_TOY, 'normal', (sim, _w5, rooms) => {

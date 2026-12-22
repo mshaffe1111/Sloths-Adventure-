@@ -84,6 +84,9 @@ export interface W5Host {
   place?(x: number, y: number, o: { cut?: boolean; facing: 1 | -1 }): void;
   /** a line of the level's own (Dot's, as the crowd runs) */
   say?(text: string): void;
+  /** a piece is about to cost him something: true when he is in a one-screen room and the room takes it as a miss (then the piece does
+   *  nothing more: he is back at the door); false outside one (the contract, ENG-W5H REPORT "What a piece must offer") */
+  miss?(why: string): boolean;
   // ── /ENG-W5H ──
 }
 

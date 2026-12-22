@@ -11705,6 +11705,7 @@ export class GameEngine {
       frame: (b) => this.pieceHost.frame(b),
       place: (x, y, o) => this.roomPlace(x, y, o),
       say: (text) => this.guide(text, 3.6, { who: 'Dot', laid: true }),
+      miss: (why) => this.w5!.miss(why),
       // ── /ENG-W5H ──
       sfx: (kind) => {
         if (sound.playPuzzle(kind)) return;
