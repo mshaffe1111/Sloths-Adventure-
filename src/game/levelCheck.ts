@@ -67,7 +67,7 @@ import {
   type AirBody,
 } from './physics.ts';
 import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
-import { SLOT, STEP_WALK, walkUnder } from './walkBand.ts';
+import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 
 type BeadRoomLight = NonNullable<ReturnType<typeof beadLight>>;
@@ -664,6 +664,8 @@ export const SLOT_KNOWN: ReadonlySet<string> = new Set((SLOT_KNOWN_JSON as { kno
 export interface WalkUnderSlot { id: string; text: string }
 /** every walk-under slot on a stage, known ones included (walkUnderSlot.known.json lists the live ones found the day the rule landed) */
 export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
+  // (a hand-made level: every step up onto a thin floor he cannot walk, this rule's among them)
+  if (stage.direct) return thinSteps(stage);
   const out: WalkUnderSlot[] = [];
   // (ground he walks on as it stands: a solid floor, or a fragile one before it goes; a moving, drifting or bouncing piece is no place to
   //  walk into a side from)
@@ -689,6 +691,44 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
         out.push({
           id: `${stage.config.id}|x${r(joint)}|${way}|shelf ${r(a.x)}-${r(a.x + a.width)} y${r(a.y)}`,
           text: `${stage.config.id}: walk-under slot at x=${r(joint)}: walking ${way} on the floor x${r(b.x)}-${r(b.x + b.width)} y${r(b.y)}, he passes under the shelf x${r(a.x)}-${r(a.x + a.width)} y${r(a.y)} (${r(a.height)} deep, no wall under ${WALL_H}) and falls`,
+        });
+      }
+    }
+  }
+  return out;
+}
+/**
+ * A hand-made level's walk-under slots (DIRECT-57's find, the lead 12-22: a rolled stage keeps the rule above). A floor ends at the side of
+ * a higher one that is no wall to him (a solid under WALL_H deep, or a crumbling floor of any depth): at any step over STEP_WALK, up to a
+ * hop (walkBand.ts THIN_STEP), he walks in under it and falls. No fault: a floor under it he walks on along, a wall at the joint, or floors
+ * under it wherever he comes down, near enough to hop back from (a stair of boughs: 5-7's, 85 px apart, drops him one bough).
+ */
+function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
+  const out: WalkUnderSlot[] = [];
+  const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
+  const r = (v: number) => Math.round(v);
+  for (const a of P) {
+    if (a.type === 'solid' && a.height >= WALL_H) continue;
+    for (const b of P) {
+      const step = b.y - a.y;
+      if (b === a || !(step > STEP_WALK && step <= THIN_STEP.hop)) continue;
+      for (const dir of [1, -1] as const) {
+        const joint = dir > 0 ? a.x : a.x + a.width;
+        if (Math.abs((dir > 0 ? b.x + b.width : b.x) - joint) > SLOT.joint) continue;
+        // (how far past the joint a piece starts, the way he walks; below 0: it reaches back over it)
+        const past = (q: Platform) => (dir > 0 ? q.x - joint : joint - (q.x + q.width)), reaches = (q: Platform) => (dir > 0 ? q.x + q.width > joint : q.x < joint);
+        const holds = (q: Platform) => Math.abs(q.y - b.y) <= STEP_WALK && reaches(q) && past(q) <= (q.y < b.y - SLOT.level ? THIN_STEP.holdUp : THIN_STEP.hold);
+        const walls = (q: Platform) => q.type === 'solid' && q.height >= WALL_H && blockBeside(b.y, BODY_H, q) && reaches(q) && past(q) <= SLOT.joint;
+        if (P.some((q) => q !== a && q !== b && (holds(q) || walls(q)))) continue;
+        // (every 6 px of where he may come down has a floor no more than a hop under his feet, his foot's reach past its end counted)
+        const foot = THIN_STEP.foot, caught = (x: number) => P.some((q) => q !== a && q !== b && q.y > b.y && q.y - b.y <= THIN_STEP.back && x > q.x - foot && x < q.x + q.width + foot);
+        let hopsBack = true;
+        for (let u = THIN_STEP.under[0]; u <= THIN_STEP.under[1] && hopsBack; u += 6) hopsBack = caught(joint + dir * u);
+        if (hopsBack) continue;
+        const way = dir > 0 ? 'right' : 'left', span = (q: Platform) => `x${r(q.x)}-${r(q.x + q.width)} y${r(q.y)}`;
+        out.push({
+          id: `${stage.config.id}|x${r(joint)}|${way}|shelf ${span(a)}`,
+          text: `${stage.config.id}: walk-under slot at x=${r(joint)}: walking ${way} on the floor ${span(b)}, the next floor ${span(a)} is ${r(step)} px higher (he walks up ${STEP_WALK} at most) and ${a.type === 'fragile' ? 'crumbling (never a wall)' : `only ${r(a.height)} deep (no wall under ${WALL_H})`}: he walks in under it and falls further than he can hop back`,
         });
       }
     }
