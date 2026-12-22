@@ -230,8 +230,8 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   // (both said well before the walk: nothing is on the screen when he turns away)
   say(marks.carving + 20, LINES_58.here, 'Pokey'); say(marks.carving + 20 + NEXT_LINE, LINES_58.here2, 'Dot');
   road(700, 435); road(320, 407); road(760, GREAT);
-  // (the last petal before the walk: none in it)
-  petal(x - 50, GREAT);
+  // (the last petal before the walk, far enough back that its +100 is gone by his first step: nothing shows in the walk)
+  petal(x - 200, GREAT);
   marks.flower = x - 330; marks.lip = x;
   // (THE QUIET PLACE goes here when the join brings ENG-W5E's row: beat.quiet, from marks.carving - 300 to marks.lip + 1800, at marks.flower)
 

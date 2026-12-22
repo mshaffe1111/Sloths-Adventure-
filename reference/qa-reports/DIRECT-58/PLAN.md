@@ -1,10 +1,19 @@
 # DIRECT-58: 5-8 "Where She Stopped"
 
-## Where it stands (10:44 AM ET, 12-22)
+## Where it stands (12-22, resting until the join)
 GO given. The whole level is laid as data and plays start to end on a SCRATCH union of t-eng-w5h, t-eng-w5join and t-eng-w5f (never pushed). The real
 base is the join. Until it comes: `draft/level58.ts.txt` (the level), `draft/words.diff` (its lines, title, clue, journal, hint, the old aside out).
-**Next step:** when the join has moons, pads, steam and the quiet place: put both in, lay the quiet row (`draft/level58.with-quiet-row.ts.txt`), write
-directLevel58.test.ts, run the bar.
+**Next step, when J3 of the join is on origin (t-eng-w5join), in one pass:**
+1. Merge it into t-direct-58. Put `draft/level58.ts.txt` at src/game/direct/level58.ts, `draft/directLevel58.test.ts.txt` at src/game/, apply
+   `draft/words.diff`, add the line in direct/registry.ts.
+2. Add the rows the pieces now have: `light: [{ x: 0, mood: 'moon' }]`; the middle flower of beat 4 `size: 1.5`; `s58light` on `'moon:light-gone'`
+   (its x and `s58light2`'s stay NEXT_LINE apart); the trampled ground and grey thread in beat 8; the quiet place on beat 8:
+   `quiet: [{ x0: marks.carving - 300, x1: marks.lip + 1800, line: 'lullaby.thorn', at: marks.flower, once: true }]`.
+3. Ask ENG-LIGHT for one look at 3a, 7a and 9c under the moon. Upright, one petal toward the shade must show from the road in 5.
+4. Tests that name the old 5-8: castEngine:47, stageSheets:58, dipWayOut:14 (and stageGenerator.ts:3105). Then the bar, once.
+**Waiting on ENG-W5H:** nothing on screen during the walk; validateStage crossing the dark flower's steps (test 11 is red until then, 10 of 11 pass).
+**Proved on the page** (`draft/lines-*-after.txt`): all six lines said once, in order, adult Normal upright and kid Easy sideways. For a player who
+never stops, the last one comes up about a second before the walk.
 
 **CORRECTION.** The 34.7% flat single road in (a) below was wrong: it came from the sketch, where I marked whole stretches as two roads.
 Measured on the laid rows, 10 px at a time, every scrap of single ground counted (`tools/line.mts.txt`): see `draft/line.txt`.

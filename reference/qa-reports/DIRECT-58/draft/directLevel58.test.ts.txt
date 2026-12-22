@@ -188,7 +188,7 @@ test('the shade under the two flowers: the stump gives its petal to a player who
   });
 });
 
-test('flags: at most 2,300 px apart but over the walk, which nothing can drop him from (3,700: the lead's 3,300 of 12-22 plus the longer place before it, WAITING FOR HIS YES); a trail of 90 to 130 petals, never 2,080 px without one', () => {
+test('flags: at most 2,300 px apart but over the walk, which nothing can drop him from (3,700, the lead, 12-22: solid ground, then a walk whose every step holds him, and a CHECKPOINT! would break its silence); a trail of 90 to 130 petals, never 2,080 px without one', () => {
   for (const s of SETTINGS) {
     const M = MARKS_58[s], xs = [L(s).spawn.x, ...all(s, 'flags').map((f) => f.x), L(s).exit.x];
     for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] <= (xs[i - 1] < M.lip && xs[i] > M.lip ? 3700 : 2300), `${s}: ${xs[i - 1]} -> ${xs[i]}`);
