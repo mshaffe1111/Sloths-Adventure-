@@ -1,0 +1,203 @@
+TAP version 13
+# \# planted: "on the turning spire: a moving platform at x 875 (the spire draws solid and crumbling ledges)" / "on the turning spire: a snake at x 1500 (no creature has a round draw yet)"
+# \# adult normal: the exit at 36.8 s; every move made (4 climbs)
+# \# adult easy: the exit at 36 s; every move made (4 climbs)
+# \# child normal: the exit at 47.5 s; every move made (3 climbs)
+# \# child easy: the exit at 42.3 s; every move made (3 climbs)
+# \# middle normal: the exit at 34 s; every move made (3 climbs)
+# \# middle easy: the exit at 32 s; every move made (3 climbs)
+# \# expert normal: the exit at 31.5 s; every move made (3 climbs)
+# Subtest: the projecting context: each call drawn at its own point round the spire; behind the rock skipped; a path point held at the edge; one turn on, the same
+ok 1 - the projecting context: each call drawn at its own point round the spire; behind the rock skipped; a path point held at the edge; one turn on, the same
+  ---
+  duration_ms: 1.495593
+  type: 'test'
+  ...
+# Subtest: what stands on a ledge has its foot on the ledge's drawn top at its own point of the round: at the front, half way and at the rim (the exit's gate, 120 px wide)
+ok 2 - what stands on a ledge has its foot on the ledge's drawn top at its own point of the round: at the front, half way and at the rim (the exit's gate, 120 px wide)
+  ---
+  duration_ms: 0.35542
+  type: 'test'
+  ...
+# Subtest: words stay level round the spire: "Touch the door!" is placed at its turned point but drawn with no slope, where a picture beside it slopes
+ok 3 - words stay level round the spire: "Touch the door!" is placed at its turned point but drawn with no slope, where a picture beside it slopes
+  ---
+  duration_ms: 0.444755
+  type: 'test'
+  ...
+# Subtest: normal: the moves toy passes the level check, every thing on it is a kind the spire draws round
+ok 4 - normal: the moves toy passes the level check, every thing on it is a kind the spire draws round
+  ---
+  duration_ms: 86.960187
+  type: 'test'
+  ...
+# Subtest: easy: the moves toy passes the level check, every thing on it is a kind the spire draws round
+ok 5 - easy: the moves toy passes the level check, every thing on it is a kind the spire draws round
+  ---
+  duration_ms: 4.360582
+  type: 'test'
+  ...
+# Subtest: PLANT: a moving platform and a creature laid on the spire: the kind table names both, and the level check refuses the stage
+ok 6 - PLANT: a moving platform and a creature laid on the spire: the kind table names both, and the level check refuses the stage
+  ---
+  duration_ms: 3.727129
+  type: 'test'
+  ...
+# Subtest: the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+not ok 7 - the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 563.596503
+  type: 'test'
+  location: '/tmp/claude-0/s/233374068272/scratchpad/head/src/game/spireMoves.test.ts:1:5830'
+  failureType: 'testCodeFailure'
+  error: |-
+    kid normal: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 0,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 36.9,
+    +     what: 'backed out by the climb at x 4141 3 times',
+    +     x: 4192,
+    +     y: 690
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 4192
+      y: 690
+      t: 36.9
+      dur: 0
+      what: 'backed out by the climb at x 4141 3 times'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/233374068272/scratchpad/head/src/game/spireMoves.test.ts:173:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+not ok 8 - the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 290.899891
+  type: 'test'
+  location: '/tmp/claude-0/s/233374068272/scratchpad/head/src/game/spireMoves.test.ts:1:5830'
+  failureType: 'testCodeFailure'
+  error: |-
+    kid easy: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 0,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 35.8,
+    +     what: 'backed out by the climb at x 4141 3 times',
+    +     x: 4192,
+    +     y: 690
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 4192
+      y: 690
+      t: 35.8
+      dur: 0
+      what: 'backed out by the climb at x 4141 3 times'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/233374068272/scratchpad/head/src/game/spireMoves.test.ts:173:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 9 - the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 289.178555
+  type: 'test'
+  ...
+# Subtest: the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 10 - the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 199.006607
+  type: 'test'
+  ...
+# Subtest: the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 11 - the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 303.346618
+  type: 'test'
+  ...
+# Subtest: the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 12 - the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 205.286163
+  type: 'test'
+  ...
+# Subtest: the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 13 - the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 198.19296
+  type: 'test'
+  ...
+# Subtest: the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 14 - the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 224.634376
+  type: 'test'
+  ...
+# Subtest: the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 15 - the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 83.985815
+  type: 'test'
+  ...
+# Subtest: the crumble tip follows the look: on the spire's stone, "Cracked ledges fall. Keep moving!"; on a branch stage, the lesson's own
+ok 16 - the crumble tip follows the look: on the spire's stone, "Cracked ledges fall. Keep moving!"; on a branch stage, the lesson's own
+  ---
+  duration_ms: 353.623989
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 14
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4371.807121
+EXIT 1
