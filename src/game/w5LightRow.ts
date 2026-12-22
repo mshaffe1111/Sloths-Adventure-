@@ -99,9 +99,8 @@ export const HOLD = {
   wide: 1200,
   /** px of walking before a set comes into view that it is asked for: about 3.5 s at his run */
   ahead: 1000,
-  /** px of walking past the last of the old forest that its set is let go, and `slack` px less that it is asked for again on a walk back:
-   *  about 2 s at his run before it can be seen, and to and fro there loads nothing */
-  behind: 700, slack: 100,
+  /** px of walking past the last of the old forest that its set is needed, and asked for again on a walk back: about 2.5 s at his run */
+  behind: 700,
   /** s a set must have been needed by nothing before it is let go: the camera zooms out and in again over a gap or a climb (440 px of view to
    *  690 upright), and a set at the edge of being needed was let go and asked for again with it */
   wait: 3,
@@ -126,8 +125,8 @@ function holdAt(row: readonly LightStop[], x: number, was: { pair: number; two: 
   const late = LIGHT.before + LIGHT.load - ((1 - HE_STANDS) / PARS[0]) * HOLD.wide;
   let p = Math.min(was.pair, last);
   while (p < last && ((!seen(p + 1, HOLD.behind) && !atFlag(p + 1)) || coming(p + 2, late))) p++;
-  while (p > 0 && seen(p, HOLD.behind - HOLD.slack) && !coming(p + 1, late + HOLD.slack)) p--;
-  return { pair: p, two: p < last && coming(p + 1, was.two && was.pair === p ? HOLD.ahead + HOLD.slack : HOLD.ahead) };
+  while (p > 0 && seen(p, HOLD.behind) && !coming(p + 1, late + LIGHT.back)) p--;
+  return { pair: p, two: p < last && coming(p + 1, HOLD.ahead) };
 }
 
 export function stepLight(row: readonly LightStop[], st: LightState, x: number, dt: number, at?: LightPlace): LightState {
