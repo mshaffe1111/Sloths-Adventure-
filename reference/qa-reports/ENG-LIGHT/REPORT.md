@@ -47,6 +47,7 @@ closing run was blocked by this session's auto mode and I did not go round it.
 | drawcheck, my five toys | bea1a3c2a | PASS; worst 5.48 screens of images upright (5-80), 5.10 sideways; limit 7.5 |
 | `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | the last head | pass 68, fail 0; 0 errors; PASS |
 | the 250 test files that import a touched file | 310cc98dc | pass 2095, fail 2: the same two reds as below |
+| the 9 test files that import the carving and light files | 0e86e460f | pass 136, fail 0 |
 | vite build, chunkcheck | 3f5591cbf | built; PASS |
 | lock, seeds, drawcheck | 310cc98dc and later | **NOT RUN** (the join's bar) |
 
