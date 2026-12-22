@@ -25,7 +25,9 @@ for (const lv of levels) {
   git(wt, 'clean', '-fdq', 'src', 'tools');
   if (!fs.existsSync(path.join(wt, 'node_modules'))) fs.symlinkSync(path.join(root, 'node_modules'), path.join(wt, 'node_modules'));
   const reg = fs.readFileSync(path.join(wt, 'src/game/direct/registry.ts'), 'utf8');
-  if (!reg.includes(`level${n}.ts`)) { rows.push({ stage: lv, head, none: true }); continue; }
+  // (a level that marks its own way is measured before it is registered: levelcost.ts ownWay)
+  const lf = path.join(wt, `src/game/direct/level${n}.ts`), own = fs.existsSync(lf) && /way:/.test(fs.readFileSync(lf, 'utf8')) && /export function build\d+/.test(fs.readFileSync(lf, 'utf8'));
+  if (!reg.includes(`level${n}.ts`) && !own) { rows.push({ stage: lv, head, none: true }); continue; }
   // (each patch by a three-way merge, in the order given; `name.5-6.patch` beside `name.patch` is that patch merged by hand for that lane, an
   //  empty one means it is inside the one before. One that does not go on is left out whole, and the table says so)
   const on = [];
@@ -33,7 +35,7 @@ for (const lv of levels) {
   const clear = () => { git(wt, 'reset', '-q', '--hard', head); git(wt, 'clean', '-fdq', 'src', 'tools'); };
   for (const base of patches) {
     if (/moon/.test(base) && !fs.existsSync(path.join(wt, 'src/game/w5Moon.ts'))) continue;
-    const own = base.replace(/\.patch$/, `.${lv}.patch`), p = fs.existsSync(own) ? own : base;
+    const hand = base.replace(/\.patch$/, `.${lv}.patch`), p = fs.existsSync(hand) ? hand : base;
     if (lay(p)) { on.push(p); git(wt, 'add', '-A', 'src', 'tools'); } else { clear(); for (const q of on) { lay(q); git(wt, 'add', '-A', 'src', 'tools'); } notes.push(`- ${lv}: ${path.basename(p)} does not go on this head: measured without it`); }
   }
   fs.copyFileSync(path.join(root, 'tools/difficulty/levelcost.ts'), path.join(wt, 'tools/difficulty/levelcost.ts'));
@@ -47,18 +49,19 @@ for (const lv of levels) {
   console.error(`${lv} ${head.slice(0, 9)} ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 const tt = (t) => (t[0] === t[1] ? `${t[0]}` : `${t[0]}-${t[1]}`);
-const cell = (q) => { if (!q) return '-'; const T = q.target; return `${q.m}${T ? ` [${tt(T)}]${q.m < T[0] - 0.5 ? ' LOW' : q.m > T[1] + 0.5 ? ' HIGH' : ''}` : ''}${q.up ? `, ${q.up} of ${q.all} climbs` : ''}${q.clean < q.of ? ` (${q.of - q.clean} stuck)` : ''}`; };
+const cell = (q) => { if (!q) return '-'; const T = q.target; return `${q.m}${T ? ` [${tt(T)}]${q.short ? '' : q.m < T[0] - 0.5 ? ' LOW' : q.m > T[1] + 0.5 ? ' HIGH' : ''}` : ''}${q.up ? `, ${q.up} of ${q.all} climbs` : ''}${q.short ? ` (${q.short} of ${q.of} DID NOT GET THERE)` : ''}${q.past ? ` (${q.past} put past)` : ''}`; };
+const bar = (v) => (v === undefined ? '-' : v ? 'PASS' : '**RED**');
 const out = [];
 for (const s of ['normal', 'easy']) {
-  out.push(`${s.toUpperCase()}, seeds ${seeds}: tries lost a play are medians, the target in [ ]; "climbs" = of all the tries lost, those that were a storey to climb again; "stuck" = plays where the bot had to be put past a spot`, '',
-    `| level | head | straight | longest | kid | adult | child | middle |${s === 'normal' ? ' expert |' : ''} crux at | from its flag | share |`, `|---|---|---|---|---|---|---|---|${s === 'normal' ? '---|' : ''}---|---|---|`);
+  out.push(`${s.toUpperCase()}, seeds ${seeds}: tries lost a play are medians, the target in [ ]; "climbs" = of all the tries lost, those that were a storey to climb again; "put past" = plays where the bot had to be lifted past a spot`, '',
+    `| level | head | straight | longest | kid | adult | child | middle |${s === 'normal' ? ' expert |' : ''} crux at | from its flag | share |${s === 'normal' ? ' slow child at most 8, put past in 1 of 12 | crux at 60% or later |' : ' at most 35% straight, no run over 6 s |'}`, `|---|---|---|---|---|---|---|---|${s === 'normal' ? '---|' : ''}---|---|---|${s === 'normal' ? '---|---|' : '---|'}`);
   for (const lv of levels) {
     const r = rows.find((q) => q.stage === lv && (q.none || q.broke || q.setting === s));
     if (!r) continue;
     const h = r.head.slice(0, 9);
-    if (r.none || r.broke) { out.push(`| ${lv} | ${h} | ${r.none ? 'not registered yet: nothing to measure' : `BROKE: ${r.broke}`} |${' |'.repeat(s === 'normal' ? 9 : 8)}`); continue; }
+    if (r.none || r.broke) { out.push(`| ${lv} | ${h} | ${r.none ? 'not registered yet: nothing to measure' : `BROKE: ${r.broke}`} |${' |'.repeat(s === 'normal' ? 11 : 9)}`); continue; }
     const c = r.crux;
-    out.push(`| ${lv} | ${h} | ${r.straight}% (${r.runs}) | ${r.longest ? `${r.longest.s} s, x ${r.longest.x0}-${r.longest.x1}` : 'none'} | ${['kid', 'adult', 'child', 'middle', ...(s === 'normal' ? ['expert'] : [])].map((b) => cell(r.tries[b])).join(' | ')} | ${c ? `${c.at}%${s === 'normal' && c.at < 66 ? ' EARLY' : ''}, ${c.room ? `room ${c.room}` : `x ${c.x0}`}` : 'none'} | ${c ? `${c.since} s` : '-'} | ${c ? `${c.share}%${c.share > 50 && c.n > 3 ? ' OVER HALF' : ''}` : '-'} |`);
+    out.push(`| ${lv} | ${h} | ${r.straight}% (${r.runs}) | ${r.longest ? `${r.longest.s} s, x ${r.longest.x0}-${r.longest.x1}` : 'none'} | ${['kid', 'adult', 'child', 'middle', ...(s === 'normal' ? ['expert'] : [])].map((b) => cell(r.tries[b])).join(' | ')} | ${c ? `${c.at}%, ${c.room ? `room ${c.room}` : `x ${c.x0}`}` : 'none'} | ${c ? `${c.since} s` : '-'} | ${c ? `${c.share}%${c.share > 50 && c.n > 3 ? ' OVER HALF' : ''}` : '-'} | ${s === 'normal' ? `${bar(r.bars.child)} | ${bar(r.bars.crux)}` : bar(r.bars.straight)} |`);
   }
   out.push('');
 }

@@ -24,7 +24,8 @@ import '../../src/game/headlessDom.ts';
 import { CAST_BOTS } from '../inspect/castBots.ts';
 import { firstTimer } from '../inspect/firsttimer.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
-import type { RealPlay } from '../../src/game/realPlay.ts';
+import { withFixtureConfig, type RealPlay } from '../../src/game/realPlay.ts';
+import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 
 /** a stretch over this many px with no ask is a straight run (the lead: 2.5 s at a run, about 700 px) */
 const STRAIGHT = 700;
@@ -46,6 +47,10 @@ const TARGET: Record<string, { kid: [number, number]; adult: [number, number] }>
   '5-4': { kid: [3, 3], adult: [1, 1] }, '5-5': { kid: [3, 4], adult: [1, 2] }, '5-6': { kid: [4, 4], adult: [2, 2] },
   '5-7': { kid: [5, 5], adult: [2, 2] }, '5-8': { kid: [2, 3], adult: [1, 1] }, '5-9': { kid: [5, 6], adult: [2, 3] },
 };
+
+/** the lead's bars besides the table (12-22, 1:07 PM): Easy at most this much straight (%) and no run longer (s); the slow child on Normal loses
+ *  at most this many tries a play and is put past a spot in at most this share of the plays; Normal's crux no earlier than this (%) */
+const BAR = { easyStraight: 35, easyRun: 6, childTries: 8, childPast: 1 / 12, crux: 60 } as const;
 
 type P = { x: number; y: number; width: number; type: string; broken?: boolean; pit?: string; pad?: unknown; ride?: unknown; lift?: unknown; wheel?: unknown; moonflower?: unknown; chase?: boolean; crumbleAfter?: number };
 type Any = Record<string, any>;
@@ -99,6 +104,29 @@ function askNow(e: Any, pieces: ReturnType<typeof w5Pieces>, moved: (p: P) => bo
   return null;
 }
 
+/** a level that marks its own way (5-9: `buildNN(setting).way` in its file, corners in the order he goes, `rope` = climb the vine to there), for
+ *  the bots to walk where the route tracer cannot: a point every 24 px (DIRECT-59's d59bar.ts routeOf). Read from the function, never copied */
+type Built = { layout: unknown; way?: Array<{ x: number; y: number; rope?: true }> };
+const TOY = '5-58';
+let build: ((s: string) => Built) | undefined, unlisted = false;
+async function ownWay(stage: string): Promise<void> {
+  const f = new URL(`../../src/game/direct/level${stage.replace('-', '')}.ts`, import.meta.url);
+  if (!fs.existsSync(f)) return;
+  const b = Object.entries((await import(f.href)) as Any).find(([k, v]) => /^build\d+$/.test(k) && typeof v === 'function')?.[1];
+  if (!b || !b('normal').way) return;
+  build = b;
+  // (not in the registry yet: laid on the rooms toy's id and config, as d59bar.ts does)
+  if (!DIRECT_LEVELS[stage]) { unlisted = true; DIRECT_LEVELS[TOY] = { id: TOY, layouts: [{ normal: b('normal').layout, easy: b('easy').layout }] } as never; }
+}
+const routeOf = (setting: string): unknown => {
+  const c = build?.(setting).way;
+  if (!c) return undefined;
+  return [...c.slice(1).flatMap((b, i) => {
+    const a = c[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24));
+    return Array.from({ length: n }, (_, j) => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n, ...(b.rope ? { rope: true as const } : {}) }));
+  }), { x: c[c.length - 1].x, y: c[c.length - 1].y }];
+};
+
 /** one bot's run, watched */
 function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: number): Run {
   const lost: Lost[] = [], straight: Straight[] = [], asks: Run['asks'] = [], way: Run['way'] = [];
@@ -127,7 +155,8 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     if (w) { if (!w.why.includes(why)) w.why += `, ${why}`; return; }
     lost.push({ t: +t.toFixed(1), x: Math.round(x), y: Math.round(y), why, since: +(t - safe).toFixed(1), ...(room !== undefined ? { room } : {}) });
   };
-  const r = firstTimer(stage, seed, CAST_BOTS[bot][setting]!, { cap: 1200, dotSetting: true, onFrame: (sim: RealPlay, bot: Any) => {
+  const id = unlisted ? TOY : stage, route = routeOf(setting);
+  const play = () => firstTimer(id, seed, CAST_BOTS[bot][setting]!, { ...(route ? { route } : {}), cap: 1200, dotSetting: true, onFrame: (sim: RealPlay, bot: Any) => {
     const e = sim.e as Any, p = e.player, t = sim.t, plats = sim.platforms as unknown as P[];
     time = t;
     if (t - (way[way.length - 1]?.[2] ?? -1) >= 0.5) way.push([Math.round(p.x), Math.round(p.y), +t.toFixed(1)]);
@@ -192,6 +221,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     s.x0 = Math.min(s.x0, p.x); s.x1 = Math.max(s.x1, p.x);
     if (p.climbing) { s.y0 = Math.min(s.y0, p.y); s.y1 = Math.max(s.y1, p.y); }
   } } as never) as unknown as Any;
+  const r = unlisted ? withFixtureConfig(threadFixtureLevel(id), play) : play();
   close(px, py, time, 'the end');
   const goal = !r.goal || r.goal.got >= r.goal.need;
   return { bot, setting, seed, end: r.end, pass: r.end === 'shrine' && goal && !r.rescues, time: r.time, rescues: r.rescues, lost, straight, asks, way };
@@ -202,6 +232,7 @@ const range = (q: string): number[] => q.split(',').flatMap((p) => { const [a, b
 const median = (v: number[]): number => { const s = [...v].sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0; };
 const stage = process.argv[2];
 if (!stage || stage.startsWith('--')) throw new Error('usage: npx tsx tools/difficulty/levelcost.ts <level, 5-4> [--seeds 1-12] [--bots kid,adult] [--setting normal|easy] [--par 4] [--asks]');
+await ownWay(stage);
 const work = arg('--work');
 if (work) {
   // (one worker: its plays, one JSON line each)
@@ -240,21 +271,22 @@ function spots(rs: Run[]): Array<{ x0: number; x1: number; n: number; why: strin
 const storeys = (R: Run[]): string => { const n = R.reduce((a, r) => a + r.lost.filter((q) => q.why.startsWith('a storey')).length, 0); return n ? `, of ${R.reduce((a, r) => a + r.lost.length, 0)} in all ${n} a storey climbed again` : ''; };
 const rows: Any[] = [];
 console.log(`WHAT ${stage} COSTS: ${runs.length} plays, seeds ${arg('--seeds', '1-12')}, castBots' bots in the real engine`);
-if (!DIRECT_LEVELS[stage]) console.log(`!! ${stage} IS NOT IN src/game/direct/registry.ts HERE: this is the OLD rolled stage, not your hand-made one`);
+if (unlisted) console.log(`(${stage} is not in registry.ts yet: its own layout and its own marked way, laid on toy ${TOY})`);
+else if (!DIRECT_LEVELS[stage]) console.log(`!! ${stage} IS NOT IN src/game/direct/registry.ts HERE: this is the OLD rolled stage, not your hand-made one`);
 for (const setting of ['normal', 'easy']) {
   const S = runs.filter((r) => r.setting === setting);
   if (!S.length) continue;
   console.log(`\n== ${setting.toUpperCase()} ==`);
   // 1. the straight runs: the grown-up's cleanest play (else the first bot asked for)
   const by = S.some((r) => r.bot === 'adult') ? 'adult' : S[0].bot;
-  const A = S.filter((r) => r.bot === by), clean = [...A].sort((a, b) => a.rescues - b.rescues || a.lost.length - b.lost.length || a.time - b.time)[0];
+  const A = S.filter((r) => r.bot === by), clean = [...A].sort((a, b) => +(b.end === 'shrine') - +(a.end === 'shrine') || a.rescues - b.rescues || a.lost.length - b.lost.length || a.time - b.time)[0];
   const inRuns = (q: Straight) => A.filter((r) => r.straight.some((w) => Math.min(Math.max(q.x0, q.x1), Math.max(w.x0, w.x1)) - Math.max(Math.min(q.x0, q.x1), Math.min(w.x0, w.x1)) > 0.5 * Math.abs(q.x1 - q.x0) && Math.abs(w.y0 - q.y0) < 500)).length;
   const total = clean.straight.reduce((a, q) => a + q.s, 0);
   console.log(`1. STRAIGHT RUNS over ${STRAIGHT} px (${by}'s cleanest play, seed ${clean.seed}, ${clean.time} s): ${clean.straight.length}, ${total.toFixed(0)} s in all, ${Math.round((100 * total) / clean.time)}% of the level${setting === 'normal' ? (clean.straight.length <= 2 ? '' : '  <- the rule: none but two named rests') : ''}`);
   for (const q of clean.straight) console.log(`   x ${q.x0} -> ${q.x1}${Math.abs(q.y1 - q.y0) > 200 ? ` (y ${q.y0} -> ${q.y1})` : ''}: ${q.px} px, ${q.s} s; from ${q.from} to ${q.to}; in ${inRuns(q)} of ${A.length} plays`);
   if (process.argv.includes('--asks')) console.log(`   the asks: ${clean.asks.map((q) => `${q.what} x${q.x}`).join(' | ')}`);
   const long = [...clean.straight].sort((a, b) => b.s - a.s)[0];
-  const row: Any = { stage, setting, direct: !!DIRECT_LEVELS[stage], straight: Math.round((100 * total) / clean.time), runs: clean.straight.length, longest: long ? { s: long.s, px: long.px, x0: long.x0, x1: long.x1 } : null, tries: {}, crux: null };
+  const row: Any = { stage, setting, direct: unlisted || !!DIRECT_LEVELS[stage], straight: Math.round((100 * total) / clean.time), runs: clean.straight.length, longest: long ? { s: long.s, px: long.px, x0: long.x0, x1: long.x1 } : null, tries: {}, crux: null };
   rows.push(row);
   // 2. the tries lost
   console.log('2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median');
@@ -264,19 +296,31 @@ for (const setting of ['normal', 'easy']) {
     if (!R.length) continue;
     const n = R.map((r) => r.lost.length), m = median(n), t = T?.[b as 'kid' | 'adult'] ?? (setting === 'easy' && b === 'kid' && TARGET[stage] ? [0, 1] as [number, number] : undefined);
     // (a median of 12 plays can fall on a half: half a try either side of the table is in it)
-    const verdict = !t ? '' : `  target ${t[0] === t[1] ? t[0] : `${t[0]} to ${t[1]}`}: ${m < t[0] - 0.5 ? 'TOO EASY' : m > t[1] + 0.5 ? 'TOO HARD' : 'OK'}`;
-    row.tries[b] = { m, target: t ?? null, clean: R.filter((q) => q.pass).length, of: R.length, all: R.reduce((a, q) => a + q.lost.length, 0), up: R.reduce((a, q) => a + q.lost.filter((l) => l.why.startsWith('a storey')).length, 0) };
+    const got = R.every((q) => q.end === 'shrine');
+    const verdict = !got ? '  DID NOT GET THERE EVERY TIME: no verdict' : !t ? '' : `  target ${t[0] === t[1] ? t[0] : `${t[0]} to ${t[1]}`}: ${m < t[0] - 0.5 ? 'TOO EASY' : m > t[1] + 0.5 ? 'TOO HARD' : 'OK'}`;
+    row.tries[b] = { m, target: t ?? null, clean: R.filter((q) => q.pass).length, of: R.length, past: R.filter((q) => q.rescues).length, short: R.filter((q) => q.end !== 'shrine').length, all: R.reduce((a, q) => a + q.lost.length, 0), up: R.reduce((a, q) => a + q.lost.filter((l) => l.why.startsWith('a storey')).length, 0) };
     const top = spots(R).slice(0, 3), all = n.reduce((a, c) => a + c, 0);
     const worst = Math.max(0, ...R.map((r) => Math.max(0, ...spots([r]).map((q) => q.n))));
-    console.log(`   ${b.padEnd(6)} ${String(m).padStart(4)} (${Math.min(...n)}-${Math.max(...n)})${verdict}${storeys(R)}; got there with no put-past ${R.filter((r) => r.pass).length}/${R.length}${all ? `; where: ${top.map((q) => `${q.room !== undefined ? `room ${q.room}, ` : ''}x ${q.x0}-${q.x1} ${Math.round((100 * q.n) / all)}% (${q.why})`).join('; ')}` : ''}${worst > 5 ? `  <- ${worst} tries at one spot in one play (5 at most)` : ''}${all >= R.length && top[0].n > all / 2 ? '  <- one spot takes more than half' : ''}`);
+    console.log(`   ${b.padEnd(6)} ${String(m).padStart(4)} (${Math.min(...n)}-${Math.max(...n)})${verdict}${storeys(R)}; got there ${R.filter((r) => r.end === 'shrine').length}/${R.length}, put past a spot in ${R.filter((r) => r.rescues).length}${all ? `; where: ${top.map((q) => `${q.room !== undefined ? `room ${q.room}, ` : ''}x ${q.x0}-${q.x1} ${Math.round((100 * q.n) / all)}% (${q.why})`).join('; ')}` : ''}${worst > 5 ? `  <- ${worst} tries at one spot in one play (5 at most)` : ''}${all >= R.length && top[0].n > all / 2 ? '  <- one spot takes more than half' : ''}`);
   }
   // 3. the crux
   const K = S.filter((r) => r.bot === 'kid' || r.bot === 'adult'), Q = (K.some((r) => r.lost.length) ? K : S), sp = spots(Q)[0];
-  if (!sp) { console.log('3. THE CRUX: none. Nobody loses a try anywhere.'); continue; }
+  if (!sp) console.log('3. THE CRUX: none. Nobody loses a try anywhere.');
+  else {
   // (how far through: where the cleanest play first comes nearest that spot, so a bot that is stuck a while does not move it)
   const mid = (sp.x0 + sp.x1) / 2, off = (w: [number, number, number]) => Math.abs(w[0] - mid) + Math.min(600, Math.abs(w[1] - sp.y));
   const near = Math.min(...clean.way.map(off)), at = clean.way.find((w) => off(w) <= near + 60)![2] / clean.time;
   row.crux = { at: Math.round(100 * at), since: sp.since, x0: sp.x0, x1: sp.x1, room: sp.room, share: Math.round((100 * sp.n) / Q.reduce((a, q) => a + q.lost.length, 0)), n: sp.n, plays: Q.length, why: sp.why };
-  console.log(`3. THE CRUX (${Q === K ? 'kid and adult' : 'every bot'}): ${sp.room !== undefined ? `room ${sp.room}, ` : ''}x ${sp.x0}-${sp.x1}, ${sp.n} tries in ${Q.length} plays (${sp.why}); ${Math.round(100 * at)}% through the level${setting === 'normal' && at < 0.66 ? '  <- not in the last third' : ''}; ${sp.since} s after the flag or the put-back`);
+  console.log(`3. THE CRUX (${Q === K ? 'kid and adult' : 'every bot'}): ${sp.room !== undefined ? `room ${sp.room}, ` : ''}x ${sp.x0}-${sp.x1}, ${sp.n} tries in ${Q.length} plays (${sp.why}); ${Math.round(100 * at)}% through the level${setting === 'normal' && at < BAR.crux / 100 ? `  <- before ${BAR.crux}%` : ''}; ${sp.since} s after the flag or the put-back`);
+  }
+  // the lead's bars, PASS or RED
+  const bars: Any = {}, C = row.tries.child;
+  // (a play that did not get to the end proves no bar)
+  if (setting === 'easy' && clean.end === 'shrine') bars.straight = row.straight <= BAR.easyStraight && (long?.s ?? 0) <= BAR.easyRun;
+  if (setting === 'normal' && C) bars.child = !C.short && C.m <= BAR.childTries && C.past <= Math.max(1, Math.floor(C.of * BAR.childPast));
+  if (setting === 'normal' && Q.every((q) => q.end === 'shrine')) bars.crux = !!row.crux && row.crux.at >= BAR.crux;
+  row.bars = bars;
+  const say: Any = { straight: `Easy at most ${BAR.easyStraight}% straight, no run over ${BAR.easyRun} s`, child: `the slow child at most ${BAR.childTries} tries, put past a spot in at most 1 play of 12`, crux: `the crux at ${BAR.crux}% or later` };
+  console.log(`4. THE LEAD'S BARS: ${!Object.keys(bars).length ? 'not measured: the bots did not get to the end' : ''}${Object.entries(bars).map(([k, v]) => `${v ? 'PASS' : 'RED'} ${say[k]}`).join('; ')}`);
 }
 if (arg('--row')) fs.writeFileSync(arg('--row')!, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
