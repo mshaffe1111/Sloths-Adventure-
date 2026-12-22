@@ -36,7 +36,7 @@ export type TopicId =
   | 'cocoon' | 'orchid' | 'seamstress'
   // (a puzzle room's active part: GuideView.kit)
   | 'puzzle';
-export type GuideWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker';
+export type GuideWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker' | 'Butler';
 
 export interface GuideLine {
   /** the same key is never queued twice */
@@ -320,6 +320,9 @@ export interface TickEnv {
   danger: boolean;
   /** (job 10) the want a line is about (GuideLine.about) has been out of the camera's view a moment: the line is over */
   away?(l: GuideLine): boolean;
+  /** (ENG-W5T) the line is said by somebody who stands in the stage (the Butler), and none of them is on the screen now: a waiting one is
+   *  dropped unsaid (speaker.ts). A card already up keeps its reading time */
+  voiceless?(l: GuideLine): boolean;
   /** how many times a move has been done in this run of the stage */
   moveCount(m: MoveId): number;
   /** he is swinging on a liana: a tip about a gap in the ground waits (heldBack) */
@@ -920,6 +923,7 @@ export class GuideQueue {
       if (this.calm && w.line.kind === 'danger' && SAME_TIP.get(w.line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs)) return false;
       // (job 10: a line about a want that has left the view is over, waiting too)
       if (w.line.about?.length && env.away?.(w.line)) return false;
+      if (env.voiceless?.(w.line)) return false;
       // (ENG-DQ: a general tip about a thing behind him is old news, waiting or cut short: dropped, with its next steps)
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {

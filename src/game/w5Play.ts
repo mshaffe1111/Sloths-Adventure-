@@ -15,7 +15,9 @@ import {
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
 import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
-import type { ShyState } from './w5Kit.ts'; // ENG-W5T
+import { butlerFaces, cupRock, pourerFace, propSpan, type HopProp, type ShyState } from './w5Kit.ts'; // ENG-W5T
+import type { GuideW5 } from './dotGuideView.ts'; // ENG-W5T
+import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 // ── ENG-W5H ──
 import { W5Moon } from './w5Moon.ts';
@@ -240,7 +242,9 @@ export class W5Play {
    * the cocoons' middles and the closing orchids' cups, for Dot's ring (dotGuideView.ts GuideView.w5): made once, a cocoon marked done
    * once it is open. Her orchid tip rang Pokey, not the orchid (QA, 5-3, v198)
    */
-  readonly guideThings: Array<{ kind: 'cocoon' | 'orchid' | 'seamstress'; x: number; y: number; done?: boolean }> = [];
+  readonly guideThings: GuideW5[] = [];
+  /** ENG-W5T: of those, the pouring butlers' faces, in their rows' order */
+  private pourFaces: GuideW5[] = [];
 
   /** 5-3's swaying orchids and their ledges (moved by engine.ts each frame) */
   private readonly swayPlat: Array<{ b: SwayBloom; pl: Platform }> = [];
@@ -268,6 +272,9 @@ export class W5Play {
     for (const o of w5.orchids ?? []) this.guideThings.push({ kind: 'orchid', x: o.x, y: Math.round(o.y + w5Height('orchidOpen', o.w) * 0.4) });
     // (and the Seamstress, her middle: Dot's line about her rings her, QA v200: "saw only a webbed chair and a lace cloth")
     for (const sm of w5.seamstresses ?? []) this.guideThings.push({ kind: 'seamstress', x: sm.x, y: Math.round(sm.y - SEAMSTRESS.h / 2) });
+    // (ENG-W5T: every butler's face: his own line's card points at him, speaker.ts; the pouring ones, last, walk their boughs: step)
+    for (const f of butlerFaces(w5)) this.guideThings.push({ kind: 'butler', ...f });
+    this.pourFaces = this.guideThings.slice(this.guideThings.length - (w5.rude?.pourers?.length ?? 0));
     for (const b of w5.sways ?? []) {
       const pl = platforms.find((q) => q.id === b.platformId);
       if (pl) this.swayPlat.push({ b, pl });
@@ -283,6 +290,7 @@ export class W5Play {
     if (w5.spiders?.length) warmW5Spider();
     if (w5.butlers?.length) warmW5Butler();
     if (w5.seamstresses?.length) warmW5Seamstress();
+    for (const f of w5.figures ?? []) warmFigure(f.name); // ENG-W5T
     this.silks = vines.filter((v) => v.silk);
     this.softPlats = platforms.filter((q) => q.soft);
     this.stumpSpots = (w5.stumps ?? []).map(stumpSpot);
@@ -321,6 +329,25 @@ export class W5Play {
     if (this.feast) this.roomPieces.push(this.feast);
     if (this.rude) this.roomPieces.push(this.rude);
     // ── /ENG-W5H ──
+  }
+
+  /** ENG-W5T: the cups that rock (HopProp.rocks): when he last landed on each and on which side of it, and whether he stands on it now */
+  private readonly cups = new Map<HopProp, { at: number; side: -1 | 1; on: boolean }>();
+  /** he comes down onto a cup: it rocks once (the drawing's alone: its block, his footing and his height are not touched) */
+  private stepCups() {
+    const p = this.player;
+    if (p) for (const pr of this.w5.props ?? []) if (pr.rocks) {
+      const sp = propSpan(pr), mid = heroMid(p);
+      const on = p.grounded && Math.abs(heroFeet(p) - (pr.y - HOP_PROP[pr.kind].h)) <= 1 && mid > sp.x0 - TROLLEY.half && mid < sp.x1 + TROLLEY.half;
+      const c = this.cups.get(pr);
+      if (on && !c?.on) this.cups.set(pr, { at: this.clock, side: mid < (sp.x0 + sp.x1) / 2 ? -1 : 1, on });
+      else if (c) c.on = on;
+    }
+  }
+  /** how far a cup leans now (radians) */
+  cupLean(pr: HopProp, t: number): number {
+    const c = this.cups.get(pr);
+    return c ? cupRock(t - c.at, c.side) : 0;
   }
 
   /** each trolley's body and seat platforms where its state has them (home: not solid, out of his lane; the seat a floor only when out) */
@@ -622,7 +649,7 @@ export class W5Play {
       const onSeat = (seatOut(st) && p.grounded && mid >= sp.x0 - 6 && mid <= sp.x1 + 6 && Math.abs(feet - sp.y) <= 3) || (this.soft.phase !== 'free' && !!this.seat && this.seat.span.y === sp.y && this.seat.span.x0 === sp.x0);
       if (onSeat && p.grounded) this.onTrolleySeat = true;
       p.noShadow = this.onTrolleySeat || undefined;
-      const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat, seen: ahead(st.x + TROLLEY.w / 2, tr.y, TROLLEY.meet) }, dt);
+      const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat, seen: ahead(st.x + TROLLEY.w / 2, tr.y, TROLLEY.meet) && Math.abs(feet - tr.y) < TROLLEY.level }, dt);
       this.trolleySt[i] = r.s;
       if (onTop && r.dx) p.x += r.dx;
       // ENG-W5G: on a rail the silk dips under them both, and hums as it rolls out over the gap
@@ -638,6 +665,7 @@ export class W5Play {
       if (r.s.phase !== 'home' && ahead(r.s.x + TROLLEY.w / 2, tr.y)) h.tip(said(words), words, 4);
     });
     this.placeTrolleys();
+    this.stepCups(); // ENG-W5T
 
     this.chairs?.step(dt, h, this.soft.phase !== 'free', this.soft.phase === 'held'); // ENG-W5C: the chairs move, their seats and backs with them
     if (this.moon || this.rooms) this.stepW5H(dt, h); // ENG-W5H (before the soft rule: the petals are where the breath has them)
@@ -863,6 +891,7 @@ export class W5Play {
     // ENG-W5G: the rude pieces, last (a pour's sit shows over the soft rule's faces)
     this.rude?.setEasy(!!h.easy);
     const creep = this.rude && this.soft.phase === 'free' ? this.rude.step(dt, h) : 1;
+    if (this.pourFaces.length) this.rude!.view.pourers.forEach((s, i) => Object.assign(this.pourFaces[i], pourerFace(w5.rude!.pourers![i], s.x))); // ENG-W5T
     return { speed: sleepySpeed(this.sleepy) * creep, pull: this.pull };
   }
 
@@ -976,7 +1005,7 @@ export class W5Play {
     // (ENG-LIGHT: the lamps, lanterns and candles themselves; their light is laid over the world in drawLight)
     for (const q of w5.lights ?? []) if (vis(q.x, 100)) drawW5(ctx, LIGHT_KIND[q.kind].piece, q.x, q.y + 2, w5Width(LIGHT_KIND[q.kind].piece, LIGHT_KIND[q.kind].h));
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
-    for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5b(ctx, PROP_PIECE(pr), pr.x, pr.y + (HOP_PROP[pr.kind].soft ? SOFT_SINK : 1), { flip: !!pr.flip });
+    for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5b(ctx, PROP_PIECE(pr), pr.x, pr.y + (HOP_PROP[pr.kind].soft ? SOFT_SINK : 1), { flip: !!pr.flip, ...(pr.rocks ? { rot: this.cupLean(pr, t) } : {}) });
     for (const d of w5.beds ?? []) if (vis(d.x, 200)) drawW5b(ctx, d.piece as W5BPiece, d.x, d.y + SOFT_SINK);
     this.chairs?.drawBack(ctx, vis); // ENG-W5C
     (w5.trolleys ?? []).forEach((tr, i) => {
@@ -1001,6 +1030,7 @@ export class W5Play {
       // her pose: knitting, her lace spread on the ground before her (she never looks up or casts: ENG-W5A, the lead's ruling 12-21)
       drawSeamstress(ctx, sm.x, sm.y, sm.dir, 'idle', t, 0);
     });
+    for (const f of w5.figures ?? []) if (vis(f.x, 200)) drawFigure(ctx, f, t); // ENG-W5T: scenery, behind him
     for (const tb of w5.tables ?? []) if (vis(tb.x)) drawTeaTable(ctx, tb.x, tb.y, t);
     (w5.chairs ?? []).forEach((c, i) => {
       if (!vis(c.x)) return;

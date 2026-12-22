@@ -223,11 +223,12 @@ export function drawSeamstress(ctx: CanvasRenderingContext2D, x: number, b: numb
   ctx.ellipse(0, 1, 34, 4, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.scale(dir, 1);
-  // her clips (the dark plum edge is baked into the sheet): knitting is the clip of her standing still with her needles (eyes on her
-  // work), the tell and the cast are the attack clip (needles raised, then the lace thrown), every frame at her stills' scale
+  // her clips (the dark plum edge is baked into the sheet): knitting is her knitting clip, her lace in her lap, sat on her round web, at 124 px
+  // or more (the lead, 12-22, ENG-W5T: it was her HURT clip, half of it thrown about, the rest a held frame. At 96 px, upright on 320 x 782,
+  // the web had read as a chair, QA v200; at 124 she reads as herself), the tell and the cast are the attack clip (needles raised, then the lace thrown), every frame at her stills' scale
   const kStill = h / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h;
   if (seamAnim.ready()) {
-    const name = pose === 'idle' ? seamAnim.ping('hurt', t, SEAMSTRESS_ANIM_FPS) : seamAnim.at('attack', seamClipAt(pose, u));
+    const name = pose === 'idle' ? seamAnim.ping('idle', t, SEAMSTRESS_ANIM_FPS) : seamAnim.at('attack', seamClipAt(pose, u));
     if (seamAnim.draw(ctx, name, kStill)) {
       ctx.restore();
       return;
