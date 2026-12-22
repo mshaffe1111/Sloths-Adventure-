@@ -199,8 +199,8 @@ export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: numb
 /** the colour of the light a painted trunk at `x` stands in; null in daylight, and on a level with no light row */
 export const barkAt = (row: readonly LightStop[] | undefined, x: number): string | null => (row?.length ? MOOD_LOOK[moodAt(row, x)].bark ?? null : null);
 
-/** the backdrops to hold for the light shown: `pair` is the stop whose set and the next one's are held, `s` where the light is */
-export function lightBackdrop(row: readonly LightStop[], pair: number, s: number): LightBackdrop {
-  const next = Math.min(pair + 1, row.length - 1), a = row[pair].mood, b = row[next].mood;
-  return { a: LIGHT_STEM[a], b: LIGHT_STEM[b], k: Math.min(1, Math.max(0, s - pair)), gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
+/** the backdrops to hold for the light shown: `pair` is the stop whose set is held, `two` the next one's with it, `s` where the light is */
+export function lightBackdrop(row: readonly LightStop[], pair: number, two: boolean, s: number): LightBackdrop {
+  const next = two ? Math.min(pair + 1, row.length - 1) : pair, a = row[pair].mood, b = row[next].mood;
+  return { a: LIGHT_STEM[a], b: LIGHT_STEM[b], k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
 }
