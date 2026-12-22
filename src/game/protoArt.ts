@@ -1702,6 +1702,16 @@ export function shadeSteps(top: number, fl: number): Array<[number, number, numb
   return out;
 }
 
+/** whether a pit's opening has a stretch with no piece of ground under it, wide enough to fall through (px) */
+export function openBeside(o: { x0: number; x1: number; pieces: ReadonlyArray<{ x: number; width: number }> }, least = 24): boolean {
+  let at = o.x0;
+  for (const p of [...o.pieces].sort((a, b) => a.x - b.x)) {
+    if (p.x - at >= least) return true;
+    at = Math.max(at, p.x + p.width);
+  }
+  return o.x1 - at >= least;
+}
+
 function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; top: number; pieces: Platform[] }) {
   const SH = '12,18,32';
   const x0 = o.x0 - 40, x1 = o.x1 + 40;
@@ -2057,6 +2067,9 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     if (o) o.pieces.push(p);
     else pits.set(k, { x0, x1, top: Math.max(L.y, R.y), pieces: [p] });
   }
+  // (a low pier standing in an open drop is no pit's floor: the shade, laid from lip to lip down to the pier's top, hung over the open air
+  // beside it as a grey band with a dead level foot, 5-4 x 6900; the drop's own mist is its depth, w5GapMist.ts)
+  if (GAPS_MENDED.has(kitWorld)) for (const [k, o] of pits) if (openBeside(o)) pits.delete(k);
   const shaded = new Set<string>();
   const shadeUpTo = (y: number) => {
     // (a pit the stage's drawn water fills is water, not a dark hollow: its shade stood over the creek as a see-through box with straight

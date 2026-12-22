@@ -779,6 +779,9 @@ export class W5Pads {
       const ys = g.pads.map((q) => q.y);
       if (p.y > Math.max(...ys, g.from.y) + 60 || p.y < Math.min(...ys) - 260) continue;
       const xs = [p.x - 44, p.x + 44, a.x - PADS.w / 2, a.x + PADS.w / 2, z.x - PADS.w / 2, z.x + PADS.w / 2];
+      // (and the far bark with its lantern, w5PadsLook.ts, as soon as he and it share the widest view: where he is going)
+      const far = g.to.by === 'bark' ? g.to.x + g.dir * 56 : null;
+      if (far !== null && Math.max(...xs, far) - Math.min(...xs, far) <= PADS.view) { xs.push(far); ys.push(g.to.y); }
       return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys) - 70, y1: Math.max(...ys, p.y) + 40 };
     }
     return null;
