@@ -72,14 +72,14 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
 
 ## Lanes at 7:31 PM (sessions listed, branches fetched, new work opened by the lead)
 - REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5 (release-0.10.17 20e14f0a8): DONE, stopped. See above.
-- DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb, t-direct-49b 758b650ce (code 9b8f32205). Lock ACCEPTED (99/102: 4-9, 9-3, 4-7, each
-  meant). All 14 flags' respawn sheets OPENED, both shapes: ACCEPTED. FRAMES, quiet box, three interleaved runs: 4-9 upright p95 35.3 ms
-  against 4-3's 23.1 = 1.53x (bar 1.2x); the 12-19 head 35.2 = 1.52x: 4-9 WAS ALWAYS OVER, the merges are cleared, and 12-19's own 1.28x was
-  already red. 7.6 ms to lose. Last job: take one layer away at a time and measure. Then REPORT and stop, 9:00 PM. The whole suite runs ONCE, after
-  the foot, the look down and the frame fix.
+- DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb, t-direct-49b 234dd0de3 (code 9b8f32205): DONE, STOPPED 7:51 PM (2 h 51 min). Level's own bar green; the
+  lock (99/102: 4-9, 9-3, 4-7) and all 14 flags accepted. THE HEAVY LAYER, by taking each away: the wall's round stamps 11.4 ms of p95, backdrop
+  7.4, ledges 3.7, shade 3.7, wrapper 2.5, falls 0; 7.6 to lose (1.53x of 4-3, bar 1.2x). OWED before 4-9's release: the frame fix, the whole suite
+  once on the final head, the 9 walkers outside the suite, registrycheck --stage 4-9, LOADFAST's owed runs, the lead's play.
 - ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f (Opus 5.6), t-eng-spirefoot 83c867d9f: BOTH PICTURES ACCEPTED (opened, both shapes): the tower stands in
   4-1's painted white, one baked picture; the look down pans to it and back, 3.0 s, for a child who never stops walking. Left: drawcheck, frames
-  beside 9b8f32205 and 4-3, plants, lock, tests. Hard stop 9:45 PM. May take the frame fix next.
+  beside 9b8f32205 and 4-3, plants, lock, tests. THEN JOB 3, the wall's frame cost: draw one tile of
+  the round wall offscreen when the turn changes, copy it down. Hard stop 10:15 PM.
 - ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base c5d3d35f6: THE LEAD PLAYED IT, four keys-only runs, no page errors: he sits IN the cushion,
   sink, hold, wiggle free, both shapes; a waiting child is offered at once. Found in play: it leaves after 3.0 s from under a child standing against
   the seat; RULED: it holds while he stands within 60 px, 10 s cap. Then the whole bar once. Hard stop 9:45 PM. The grey cocoon is the old stand-in.
@@ -163,3 +163,4 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 7:34 PM: 0.10.17 on Matt's test link after the lead's two plays. ART-W5SLEEPY stopped, step 1B ready.
 - 7:41 PM: trolley replayed and shown to Matt; 4-9's tower foot and look down accepted and shown to Matt.
 - 7:51 PM: 0.10.17's full set green on GitHub and locally; told to Matt; his "push" awaited.
+- 7:53 PM: DIRECT-49B closed; the wall's drawing named as 4-9's heavy layer; the fix given to ENG-SPIREFOOT as job 3.
