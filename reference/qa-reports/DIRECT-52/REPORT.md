@@ -75,6 +75,12 @@ w5_note is 5-7's in release B (the lead's ruling). On World 5's line B ec13db44c
 (`pics/K-brave-prize.jpg`); the lead is asked whether that is the prize. Red on line B with and without this change, so not 5-2's: medalStats 1 and 2,
 w5Order 4 and 6, wayside 1. Release A keeps d62ff0775.
 
+"You'd be a chair. Forever." moved from x 2450 to x 3040 (the lead). By ENG-W5E's counter (`logs/lines-said-3040.txt`): up 8 of 8 (was 2), read
+whole 7 of 8, every other line as before. The eighth (kid, Normal, sideways, new save) sat down first, so Pokey's line ends at x 3457 and the
+"It moved!" lesson at x 4074 cuts Dot's card: 3.5 of its 4 s, in two goes. No place tried from x 2840 to 3990 gave 8 of 8 read whole. On the page
+(lessons off): up 8 of 8, 4.6 s or more (`pics/L-chair-forever.jpg`).
+Same counter, not changed: "This one takes two. Jump, and jump again." is up 8 of 8 and read whole 0 of 8 (1.5 s): it is taken down once he is across.
+
 ## Owed, and found that is not mine
 - A crumbling bough looks exactly like a solid one in World 5 (`pics/fault-crumble-looks-solid.jpg`): ENG-STEPFOOT, J5.
 - A real drop looks like a step down (`pics/fault-drop-looks-shallow.jpg`): ENG-LIGHT's gap mist, J5.

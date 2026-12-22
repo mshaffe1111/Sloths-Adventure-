@@ -62,9 +62,9 @@ export const Y52 = { water: 990 + SKY, height: 1300 + SKY } as const;
 export const FORK_UP = 220;
 /** a table's card shows while he is this near it (px, w5Play.ts; directLevel52.test.ts holds it to the engine) */
 const TABLE_CARD = 320;
-/** a line that answers another is laid this far after it (px): nearer than 660, the first one's reading time makes it late and it is dropped
- *  (dotGuide.ts); this far, it is still heard by one who sat down in the first chair with the first line up */
-const PAIR = 1110;
+/** a line that answers another is laid this far after it (px): at 1110 the first was still being read when it fell due, and it was dropped in 6
+ *  plays of 8; here it is up in all 8 and read whole in 7 (tools/inspect/linesSaid.ts) */
+const PAIR = 1700;
 /** a petal floats this far over its floor (lay.ts PETAL_UP): a row's `floor` is its height plus this */
 const PETAL = 34;
 
