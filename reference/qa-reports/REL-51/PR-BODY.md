@@ -1,6 +1,6 @@
 # Release 0.10.19: World 5 begins (5-1 Don't Sit to 5-4 The Leaf Song)
 
-**Candidate:** `release-0.10.19`, frozen at `b28fef7f3253751fa8e0d59a1153ca6cb5ef0da9`. Its full candidate run: 51176614275, **{CI}**. Built on 0.10.18 (PR #95).
+**Candidate:** `release-0.10.19`, frozen at `b28fef7f3253751fa8e0d59a1153ca6cb5ef0da9`. Its full candidate run: 51176614275, **completed success**. Built on 0.10.18 (PR #95).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -54,7 +54,7 @@
 ## The checks
 | Check | Counts | Result |
 |---|---|---|
-| CI candidate 51176614275 on `b28fef7f3` | {CICOUNTS} | **{CI}** |
+| CI candidate 51176614275 on `b28fef7f3` | 31 of 31 jobs (4:39 to 5:31 PM ET): test shards 1123 / 1224 / 1286 / 1394 / 1231 / 1238 = **7,496**, "# fail 0" each, 1 todo (R-165.312, as always). By name against 0.10.18's run 51118811566: **+1,036 / -91**, all 91 of them World 5's old levels, the standing-still rule or renamed (`logs/final/test-names-gone-vs-0.10.18.txt`). Gates: greencheck "1176 pictures ... bad 0", chunkcheck, coveragecheck, clipcheck "PASS (83 known)", kbdcheck, drawcheck, paintcheck 0-2, slotcheck, rolled 1-10 (buildcheck: 1-1 Normal p95 117 ms, Easy 68, budget 150), every seed list | **completed success** |
 | lock against 0.10.18, 3264 builds | "lock: 96/102 stages unchanged": 5-1 to 5-4 new, 5-5 (three empty lists), 5-9 (the snail, petals) | as ruled |
 | the named tests and World 5's, 114 files each alone | 114 green | EXIT 0 |
 | drawcheck 5-1, 5-2, 5-3, 5-4, upright and sideways | PASS each | EXIT 0 |
