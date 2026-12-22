@@ -1,0 +1,43 @@
+ENG-SPIREFOOT: 4-9'S TOWER ENDS IN MID AIR, AND THE LOOK DOWN IS MISSED. Role engine, high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message).
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+A still or log you quote is pushed first. THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint,
+at every poll, and before every run longer than 5 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in its subject. Stop only programs
+you started. Call no Hugging Face tool. Your start text's "laws" and main's CLAUDE.md were retired 12-03: the rules are RULES.md below.
+"INHERITED" HAS ONE MEANING: red on the LIVE game's head, main c5c433d56f36ddcdee1966c2099bbcf21e76e4c4, run alone, with the same
+name. Red on your base but green on main is an OPEN FAULT: name it to me, never call it inherited.
+
+BASE: t-direct-49b at 9b8f32205a865f6ef2d758b36dfe6e51addaa254 (4-9 "the Spire", joined on 0.10.17's frozen code). YOUR BRANCH:
+t-eng-spirefoot. REPORT: reference/qa-reports/ENG-SPIREFOOT/REPORT.md.
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` (5c09515282c38db728ad5e0bc810ca6fdee7a08c) reference/RULES.md and
+reference/cards/engine.md; this brief; on your base src/game/spire/spireArt.ts (drawing the wall, from about line 340),
+src/game/pieces/lookDownPiece.ts, src/game/direct/level49.ts, reference/PERFORMANCE-RULES.md.
+
+JOB 1, THE FOOT (CHECKED by the lead on the page, upright, ring 2's catch floor, x 9530 y 2130): under the lowest ring the wall simply
+stops at `s.foot`: a flat line with two square corners, and the falls run on below it, so the tower looks like a brick block hanging in
+the air. The design says "THE FOOT, out of the mist". Wherever the foot can be on screen, in both shapes, the tower must read as rising
+out of the white: no straight cut, no square corner, no part of the wall ending against the falls.
+ - Use paint World 4 already has (src/game/art/inventory.ts: the mist, the falls' foot, the pool). New painted art is not yours to make:
+   if nothing we own can do it, stop at your first checkpoint with stills of the best try and say what is missing.
+ - It belongs to the spire kit (any spire gets it), not to 4-9's data. 4-9's data does not change.
+ - It must be right while the tower turns, while he climbs (it scrolls off), and in the look down (JOB 2), where the foot is the picture.
+JOB 2, THE LOOK DOWN: at x 35098-35218 the panel 'spire.look' plays ("I'm looking down again." / "Look at the up! The up is nice!"),
+but the view going down plays only if he then stands still 0.6 s. A child who keeps walking never sees what Pokey is talking about.
+RULED: a look spot that shares its place with a panel plays as the panel closes, for everyone: he is held where he stands, the view goes
+down to the white and comes back, about 2 s in all; after the first 0.5 s any press ends it early and he is off at once. Once a visit,
+as now. A look spot with no panel keeps today's rule exactly. He can never be hurt, moved or dropped while it plays.
+THE BAR
+ - Stills at 2x, 390x844 and 844x390: the foot at spawn, on ring 1, on ring 2's catch floor, and the look down's lowest frame; before
+   and after side by side. The look down as a strip (a frame every 0.2 s) played with KEYS HELD RIGHT the whole way, never placed.
+ - Tests: the foot (no hard edge of the wall in the picture at the foot's line; planted old cut = RED); the look (walking on with the
+   key held: the view reaches the white; early press ends it; a panel-less spot unchanged; planted old rule = RED). spireTop.test,
+   directLevel49, stageSheets, and every test file importing what you changed, each red named (mine / open fault / inherited).
+ - FRAMES: 4-9 UPRIGHT IS ALREADY TOO HEAVY (its walk p95 1.6-1.8x 4-3's under load, bar 1.2x; DIRECT-49B is measuring it on a quiet
+   box now). Your foot must add nothing you can measure where it is off screen, and its cost where it is on screen is a number in the
+   report (drawcheck 4-9 alone, both shapes, base beside head). A blend or blur over the whole view is not the way.
+ - The lock against your base: 102/102 unchanged (drawing and one view rule only). castBots 4-9 fake seeds 1-12 both settings: all to
+   the shrine, rows beside the base's (time may move by the look's 2 s; say so). tsc 0. The whole suite is NOT yours: it runs after.
+CHECKPOINTS: start line; which paint you mean to use, with one rough still (25 min); each job done with stills; final.
+BUDGET: 1 h 30 from your start line, hard stop 2 h, and nothing past 9:45 PM ET. At a stop: push, the exact next step at the REPORT's
+top, programs stopped.
