@@ -1,7 +1,7 @@
 # DIRECT-53: 5-3 "Not One Crumb"
 
 **STATE:** final. t-direct-53 24575068dfae366d791c020a04961198c09dd546 (on ENG-W5JOIN's J3 and ENG-W5D 7b7e22dfe), handed to the lead, ENG-W5C and ENG-WATCH3 at 2:03 PM, 12-22.
-**EXACT NEXT STEP:** none here. For the lead: the two misses under "Checks" (11 carried runs by touch without the second jump; the frame time, with ENG-W5D).
+**EXACT NEXT STEP:** none here. For the lead: the two misses under "Checks" (11 carried runs by touch without the second jump; the frame time, cured by ENG-W5D 4257b45fe, which must be in what ships).
 
 ## What he plays (31,232 px; the grown-up bot takes about 2 min 20 s)
 1 the carving and the vine. 2 the card, the first sniff, sugar steps, the hill, the snail's hollow. 3 jellies. 4 cookies, and cookies over jelly: the accident that
@@ -75,6 +75,8 @@ does; with them nobody was carried in 60 plays. So a child who has forgotten the
 **The frame time, again on line A** 54dae073a (World 5's light in two pictures), two rounds, 5-2 beside it (logs/frametime-lineA-54dae073a.txt): 5-3 upright 1.19 and 1.34, sideways
 1.39 and 1.44: **MISSED**. 5-2 passes, 1.07 to 1.19. So what is left is 5-3's OWN cost, not World 5's look as this report first said. Beside 5-2 sideways it paints about 1.0
 million pixels a frame more in drawFeast (49 more draws) and 0.9 million more in staySky. ENG-W5D has both. tools/time53.sh measures it.
+**CURED by ENG-W5D 4257b45fe** (line A 283728e8d plus one commit; logs/frametime-4257b45fe.txt): sideways 1.02 and 1.03, upright 1.13 and 1.08: PASS. The cost was the canvas's slowest
+smoothing as the cakes and far things are enlarged, not the area. Before and after look the same side by side. This branch does NOT hold that commit: it is in line A's keeping.
 
 **A child who jumps only once** (tools/one-jump.mjs, the real page): the four cookies need no second jump, he crosses with no fall. At the middle step he falls every 2.9 s, and Dot says
 "Jump, then flick up again in the air!" after the THIRD fall (ENG-W5E has it for J6). A child who does not jump at the cookies at all falls five times, loses a life, and Dot says nothing of it.

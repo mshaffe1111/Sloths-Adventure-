@@ -1,0 +1,27 @@
+land 4-3 r1: 37.4 ms r2: 42.4 ms
+land 5-3 r1: 37.9 ms = 1.02 x 4-3 r2: 43.8 ms = 1.03 x 4-3
+port 4-3 r1: 37.5 ms r2: 34.4 ms
+port 5-3 r1: 42.2 ms = 1.13 x 4-3 r2: 37.2 ms = 1.08 x 4-3
+port 5-3 draws most at:
+   2.20 Mpx, 8 calls a frame: drawFitted src/game/scenery.ts:2227
+   1.41 Mpx, 2 calls a frame: drawLightRow src/game/w5LightLook.ts:241
+   1.41 Mpx, 1 calls a frame: render src/game/engine.ts:9557
+   0.93 Mpx, 2 calls a frame: staySky src/game/w5LightLook.ts:207
+   0.68 Mpx, 5 calls a frame: drawFitted src/game/scenery.ts:2241
+   0.65 Mpx, 18 calls a frame: drawFeast src/game/w5FeastArt.ts:217
+   0.35 Mpx, 2 calls a frame: lanePool src/game/scenery.ts:1522
+   0.26 Mpx, 2 calls a frame: drawFitted src/game/scenery.ts:2244
+   0.25 Mpx, 2 calls a frame: drawFeast src/game/w5FeastArt.ts:217
+   0.18 Mpx, 4 calls a frame: drawGroundChunks src/game/protoArt.ts:2653
+land 5-3 draws most at:
+   3.28 Mpx, 13 calls a frame: drawFitted src/game/scenery.ts:2227
+   1.41 Mpx, 2 calls a frame: drawLightRow src/game/w5LightLook.ts:241
+   1.41 Mpx, 1 calls a frame: render src/game/engine.ts:9557
+   0.93 Mpx, 2 calls a frame: staySky src/game/w5LightLook.ts:207
+   0.72 Mpx, 43 calls a frame: drawFeast src/game/w5FeastArt.ts:217
+   0.56 Mpx, 2 calls a frame: lanePool src/game/scenery.ts:1522
+   0.34 Mpx, 9 calls a frame: drawFitted src/game/scenery.ts:2241
+   0.32 Mpx, 5 calls a frame: drawFeast src/game/w5FeastArt.ts:217
+   0.21 Mpx, 6 calls a frame: sheet src/game/w5GapMist.ts:223
+   0.20 Mpx, 5 calls a frame: drawGroundChunks src/game/protoArt.ts:2653
+end
