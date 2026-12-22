@@ -167,8 +167,8 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   //   moss, seen from anywhere in it
   lip('four', 800);
   beat('4 four notes', 640, (at) => ({
-    floors: [moss(at(0), at(640), 905), bough(at(228), at(318), 850)], ...(easy ? { climbs: [{ x: at(616), top: 670, bottom: 905 }] } : {}), pads: [{ id: 'four', at: leaves(at, 66, [146, 150, 144], TUNE_54.four, 800 + HOME) }],
-    petals: [petal(at(273), 850), petal(at(430), 905)],
+    floors: [moss(at(0), at(640), 1000)], climbs: [{ x: at(24), top: 800, bottom: 1000 }, ...(easy ? [{ x: at(616), top: 670, bottom: 1000 }] : [])], pads: [{ id: 'four', at: leaves(at, 66, [146, 150, 144], TUNE_54.four, 800 + HOME) }],
+    petals: [petal(at(273), 1000), petal(at(430), 1000)],
     says: [{ x: at(20), text: LINES_54.admire, story: 'Pokey' }],
   }));
 
@@ -243,8 +243,8 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     m.tower = { P, Q, R, R2, T };
     return {
       floors: [...(u.floors ?? []), ...(easy ? [moss(at(228), at(318), y + 55)] : []), bough(at(W), at(902), P), bough(at(W), at(882), Q),
-        bough(at(-420), at(0), R), { ...bough(at(-420), at(-290), R - 95), thin: 95 }, bough(at(-290), at(-217), R - 192), bough(at(-205), at(H), R2), bough(at(OFF + 176), at(1062), T)],
-      climbs: [...(u.climbs ?? []), { x: at(858), top: Q, bottom: P }],
+        bough(at(-480), at(0), R), bough(at(-420), at(H), R2), bough(at(OFF + 176), at(1062), T)],
+      climbs: [...(u.climbs ?? []), { x: at(858), top: Q, bottom: P }, { x: at(-392), top: R2, bottom: R }],
       lianas: [{ x: at(OFF), top: R2 - 400, bottom: R2 - 15 }], // (the home note leads onto a green one, never onto bark: the last web is the longest hold of breath)
       silkLines: [{ id: 'again', x: m.again, top: T + 30, bottom: Q - 125 }, { id: 'homebell', x: at(H - 80), top: R2 - 325, bottom: R2 - 125 }],
       pads: [
@@ -254,7 +254,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
       ],
       flags: [f(at(W + 38), Q), f(at(H - 40), R2)],
       figures: [{ name: 'seamstress', x: at(700), floor: P, facing: 1, size: 124 }], // (her back to him, knitting: he creeps past)
-      petals: [petal(at(-372), R - 95), petal(at(858), P, 110)],
+      petals: [petal(at(-392), R, 130), petal(at(858), P, 110)],
     };
   });
   // 8b RING IT AGAIN: nobody needs it, and it is the brave way: a stair of leaves, over a drop, to a hidden bough no jump reaches, with a crown

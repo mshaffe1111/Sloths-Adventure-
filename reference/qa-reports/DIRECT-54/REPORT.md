@@ -1,7 +1,27 @@
 # DIRECT-54: 5-4 "The Leaf Song"
 
-**State:** the level is done at `94369c8b0066aafb80de24b7d14902e25151dcc7` (branch t-direct-54). Not merged with ENG-W5JOIN's J4: ENG-W5C joins it.
-**Next step:** ENG-LAIRDRAW chases why the frame costs 1.3 times 4-3's (below). ENG-LIGHT's mist and ENG-W5E's bow then arrive as small merges.
+**State (3:52 PM, 12-22): 5-4 is in release A as `d80da2159155480135d971db145fe15e25ee4916`.** The work for release B is on t-direct-54 above it. It is NOT finished: no one has looked at it on the page. Do not merge the tip.
+**Next step:** the B list below, then stills both ways up, a page play, petals.test, stageQuality, w5RealReach, fallEnds, softPop.
+
+## The whole song (release A), counted with the cured bots on the touch layer, 12 plays each (`logs/count-whole-song.txt`)
+The tables further down are older: they were counted before the bots were cured. These numbers replace them.
+
+| | kid | adult | put past | crux |
+|---|---|---|---|---|
+| Normal | 2 (1-3) | 0.5 (0-2), the lead's 1 is not quite met | nobody | x 16,352-16,618, 97% through, 4.5 s after the flag |
+| Easy | 0 | 0 | nobody | none; no straight run over 6 s |
+
+- directLevel54 12/12, petals.test 3/3, w5RealReach on 5-4 2/2, fallEnds 3/3, softPop 6/6, tsc clean, all on `d80da2159`. On `bee193ca9`, before the two petals: stageQuality 25/25 (5-4 135.2 s), drawcheck 6.35 and 6.18 of 7.5.
+- Page play of `bee193ca9`, adult, Normal, both ways up: the door, 174 s, 2 hearts lost in the song, 0 drift (`stills/song-play-*.jpg`).
+- My miss: I sent `bee193ca9` without petals.test. It held 2,582 px without a petal; REL-51 found it, `d80da2159` cures it.
+
+## For release B: what is on this branch, and what is open
+Counted 3:52 PM (`logs/count-for-B-352pm.txt`), directLevel54 12/12. Nothing else was run on it.
+1. **The bell tree, x 12,783.** Cause: on the near tree's ledges a long glide carried him past the top bough, on either side, and he did both webs again. Now one vine on the tree's far side replaces the ledges. Before: up to 105 s, middle bot, Easy. Now 1 play of 108 is slow there (child, Easy, 46 s). That one is not traced. The 12 s bar is not shown.
+2. **The second web, x 4,743.** Cause: from the soft bed the bots hopped at the leaves from below and never got out. Now the bed is as deep as the first web's (1,000), its step is gone, and a vine stands at the near lip. Kid 32 s to 18 s, which is still over 12. The middle bot still has two plays of 47 s. **New and worse:** the adult is over 15 s in 5 of 12 plays, and in 5 plays steps off the far bark back into the bed at x 5,375. Not solved.
+3. Normal tries lost in this state: kid 2 (0-3), adult 1.5 (0-3).
+4. Not started: ENG-BOTS2's petal at about x 12,990 on Easy's bell bed; the little pit's vine top nearer the far bank (beat '8c', `dip`).
+5. With ENG-W5E: Dot's "Webs are sticky" after a fall in the song.
 
 ## What it is
 He learns a playground tune on leaves that open in order, then rings the Queen's own bell (three webs, one over the other, up and back and home).
