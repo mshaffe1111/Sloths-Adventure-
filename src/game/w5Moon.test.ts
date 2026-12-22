@@ -21,6 +21,8 @@ import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLay
 import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
+import { barkAt, MOOD_LOOK } from './w5LightLook.ts';
+import { barkStops } from './w5MoonLook.ts';
 import { GuideQueue, hushAll, type GuideLine } from './dotGuide.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
@@ -392,4 +394,19 @@ test('a piece in a room starts again the same: restartRoom puts the breath at it
     m.restartRoom({ x0: 0, x1: 4000, y0: 0, y1: 2000 });
     assert.ok(m.moons.every((q) => q.steps.every((st) => stepThere(st, q.phase, 0, 'normal') === (st.only !== 'light'))));
   });
+});
+
+test("a step's post takes the light of its place, as the carved trunks do (DIRECT-58, 12-22: daylight beige under the moon): the whole of it down its body, less on the cut top he stands on; in daylight, and with no light row, as painted", () => {
+  const alpha = (c: string) => Number(c.match(/([\d.]+)\)$/)![1]), rgb = (c: string) => c.replace(/,[^,]*$/, '');
+  let lit = 0;
+  for (const mood of Object.keys(MOOD_LOOK) as Array<keyof typeof MOOD_LOOK>) {
+    const bark = barkAt([{ x: 0, mood }], 500), stops = barkStops(bark, 0.5);
+    if (!bark) { assert.deepEqual(stops, [], mood); continue; }
+    lit++;
+    const [top, body] = [stops[0][1], stops[stops.length - 1][1]];
+    assert.ok(rgb(top) === rgb(bark) && rgb(body) === rgb(bark), `${mood}: the trunks' own colour`);
+    assert.ok(Math.abs(alpha(body) - alpha(bark)) < 1e-6 && Math.abs(alpha(top) - alpha(bark) / 2) < 2e-3, `${mood}: ${top} over ${body}`);
+  }
+  assert.ok(lit >= 5 && barkAt([{ x: 0, mood: 'gold' }], 500) === null);
+  assert.deepEqual(barkStops(barkAt(undefined, 500), 0.5), []);
 });
