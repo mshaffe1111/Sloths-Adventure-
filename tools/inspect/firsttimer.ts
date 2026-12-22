@@ -1493,6 +1493,8 @@ export interface FTRun {
   holdOn: { hit: Harm | null; life: Harm | null };
   /** a tangle kind's catches this run (hush.ts; absent: none) */
   catches?: number;
+  /** where the game dropped a direction he was holding (FirstTimerRun.heldLost; absent: nowhere, or not played on the game's own input) */
+  heldLost?: Array<{ t: number; x: number; dir: -1 | 1; frames: number }>;
   /** waiting out a sleeping roof-rail head (railPlan, ENG-RAIL): his seconds held still so, in all and the longest one (absent: none) */
   railHeld?: { total: number; longest: number };
   /** hits and lives lost in the bot's own first 5 s */
@@ -10376,6 +10378,30 @@ export class FirstTimerRun {
     this.rimWatch.step(e.gameTime, this.sim.p, (l) => e.glowWake.get(l.id ?? -1));
   }
 
+  /**
+   * THE HELD THUMB (ENG-BOTS2, 12-22; ENG-W5D's shape, DIRECT-53's find). A finger sends its direction once, when it goes down or turns, and
+   * nothing while it is held; a sim that sets the pad afresh each frame put back whatever the game had wiped, so no bot saw a child stand still
+   * after a soft seat until he lifted his thumb. With the game's own input (RunOptions.realInput) every frame is checked: what he holds left or
+   * right, the input must still say. A spell where it does not is written down (castBots.ts fails the run). Put back or started again, his
+   * presses are dropped on purpose: not looked at till he next turns his thumb
+   */
+  readonly heldLost: Array<{ t: number; x: number; dir: -1 | 1; frames: number }> = [];
+  private thumb: { dir: -1 | 0 | 1; free: boolean; lost: boolean; lives: number } = { dir: 0, free: false, lost: false, lives: -1 };
+  private thumbKept(pad: Pad): void {
+    if (!this.opts.realInput) return;
+    const p = this.sim.p, w = this.thumb, st = this.e.input.state;
+    const dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0;
+    if (dir !== w.dir) w.free = false;
+    w.dir = dir;
+    if (w.lives < 0) w.lives = this.e.lives;
+    if (this.placed || this.e.lives !== w.lives || (this.frames > 1 && Math.hypot(p.x - this.lastX, p.y - this.lastY) >= 100)) w.free = true;
+    w.lives = this.e.lives;
+    const lost = dir !== 0 && !w.free && !(dir > 0 ? st.right && !st.left : st.left && !st.right);
+    if (lost && !w.lost) this.heldLost.push({ t: +this.t.toFixed(1), x: Math.round(p.x), dir: dir as -1 | 1, frames: 0 });
+    if (lost) this.heldLost[this.heldLost.length - 1].frames++;
+    w.lost = lost;
+  }
+
   play(): this {
     // (three times the stage's own length where it has one (STAGE_SECONDS), as 360 s is for a two-minute stage: World 4's longer stages ran out of time at 360 s while
     // the bot was still making its way up, round 5 2026-10-29)
@@ -10386,6 +10412,7 @@ export class FirstTimerRun {
       this.prog.overLine = !!this.lineOverhead();
       const pad = this.pad();
       this.sim.frame(pad);
+      this.thumbKept(pad);
       this.watchRims();
       if (PRESS_TRACE.on && pad.press && this.pressWant !== undefined) PRESS_TRACE.rows.push({ want: this.pressWant, got: this.t });
       if (this.hopOpen) {
@@ -10543,6 +10570,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     goal: run.goalNow(),
     holdOn: hold,
     ...(run.catches ? { catches: run.catches } : {}),
+    ...(run.heldLost.length ? { heldLost: run.heldLost } : {}),
     ...(run.railHeld > 0 ? { railHeld: { total: +run.railHeld.toFixed(1), longest: +run.railHeldLongest.toFixed(1) } } : {}),
     opening: harms.filter((h) => h.t < 5),
     harms,

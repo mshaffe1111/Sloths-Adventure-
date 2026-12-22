@@ -28,7 +28,8 @@ const layout = (): DirectLayout => ({
 });
 
 test('the way on: the room\'s door out while he is in it, the shrine everywhere else', () => {
-  const sim = (x: number, at: number) => ({ p: { x, y: Y }, stage: { exitTotemX: 2250 }, e: { w5: { rooms: { at, row: { rooms: [{ out: { x: 740 } }] } } } } });
+  const sim = (x: number, at: number) => ({ p: { x, y: Y }, stage: { exitTotemX: 2250 }, e: { w5: { rooms: { at, row: { rooms: [{ door: { x: 1100 }, out: { x: 740 } }] } } } } });
+  assert.equal(wayOn(sim(739, 0)), -1, 'past the door out, still in the room: on, never back in');
   assert.deepEqual([wayOn(sim(1000, 0)), wayOn(sim(1000, -1)), wayOn(sim(2400, -1)), wayOn({ p: { x: 5, y: 0 }, stage: { exitTotemX: 50 }, e: {} })], [-1, 1, -1, 1]);
 });
 
