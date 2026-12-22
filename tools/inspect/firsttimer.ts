@@ -134,6 +134,7 @@ import { rudeBotStep, treeOf } from './rudeBot.ts'; // ENG-W5G
 import { floorAt, treeRoutePts } from './treePlan.ts'; // ENG-W5G
 import { netBotStep } from './netBot.ts';
 import { padBotStep } from './padBot.ts'; // (ENG-W5E)
+import { eyeOf } from './timingEye.ts'; // a human eye on World 5's timed pieces (ENG-BOTS2)
 import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
 import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
 import { HUM, threadHang } from '../../src/game/thread.ts';
@@ -8940,6 +8941,7 @@ export class FirstTimerRun {
   // ── /ENG-W5H ──
 
   private pad(): Pad {
+    eyeOf(this); // (ENG-BOTS2: his count of the timed pieces is kept up every frame, a miss seen as it happens)
     const held = this.softPad();
     if (held) return this.thumbOn(held);
     const moon = this.moonPad(); // ENG-W5H
