@@ -13,7 +13,7 @@ import { sound } from '../audio.ts';
 import { heroFeet, heroMid } from '../heroPoint.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { DARE_MOMENTS, DARE_TEACH, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
+import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
 import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
 
 /** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past) */
@@ -107,7 +107,7 @@ export class DarePiece implements StagePiece {
       if (Math.abs(s.x - mid) > HEAR) return;
       // (heard as well as seen: the lid's rattle in quickening taps, then the whoosh of the pour)
       if (now.phase === 'rattle') {
-        const tap = Math.floor((now.u + now.u * now.u) * 4);
+        const tap = lidHop(now.u).n;
         if (tap !== this.heard[i]) { this.heard[i] = tap; sound.playPot(tap); }
       } else this.heard[i] = -1;
       if (now.phase === 'pour' && was.phase === 'rattle') sound.playWhoosh();

@@ -14,7 +14,7 @@ import { ROPE_KIT } from './ropeKitData.ts';
 import { drawSoftColumn } from './w4Grit.ts';
 import { drawW5, w5ArtReady, type W5Piece } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
-import { BASKET, steamAt, type Basket, type Post, type PostState, type Steam, type SteamState } from './w5Dare.ts';
+import { BASKET, lidHop, steamAt, type Basket, type Post, type PostState, type Steam, type SteamState } from './w5Dare.ts';
 
 /** every frame of these pieces: its drawn size (world px), as asked of the art lane; its foot is its bottom middle unless said */
 export const DARE_FRAMES = {
@@ -145,7 +145,7 @@ const STAND_IN: Record<DareFrame, (ctx: CanvasRenderingContext2D, x: number, y: 
   orchidPostWilt: (ctx, x, y) => stamp(ctx, bake('postWilt', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x - 3, y + 4, POST_W * 0.94, { rot: 0.11 }) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 17, y - POST_H + 11, 20, { rot: 2.3 }),
   orchidPostAsleep: (ctx, x, y) => stamp(ctx, bake('postAsleep', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x, y + 3, POST_W) && stamp(ctx, bake('sprout', 'orchidClosed', { tint: ASLEEP }), x - 7, y - POST_H + 6, 20, { rot: -1.7 }),
   goldBloom: (ctx, x, y, o) => stamp(ctx, gold(), x, y, 44 * o.k, { rot: o.rot, mid: true }),
-  steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 0, 178, 135], x, y, o.flip, 0, 0),
+  steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 0, 178, 135], x, y, o.flip, o.rot, 0),
   steamPotLid: (ctx, x, y, o) => cutPot(ctx, 'lid', LID, x, y, o.flip, o.rot, 1),
   orchidBasket: (ctx, x, y, o) => {
     // (the kit's hanging basket: its front rim is 113 of its 174 rows down, and he stands on it)
@@ -243,13 +243,19 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
       drawFx(ctx, fxFrame('dust', 0.1 + 0.4 * v), s.x + (i - 1) * 16 * v, tip - 6 - 84 * v, 26 + 34 * v, { alpha: 0.7 * a.k * (1 - v), flipX: i === 1, recolor: PUFF[i % 2] });
     }
   }
-  drawDare(ctx, 'steamPot', px, s.floor, { flip: dir < 0 });
-  const hop = Math.abs(Math.sin(t * 26)) * 12 * shake;
-  drawDare(ctx, 'steamPotLid', px + dir * POT_FIT.lidX, s.floor - POT_FIT.lidY - hop, { flip: dir < 0, rot: Math.sin(t * 31) * 0.16 * shake });
+  // (SOON: the lid jumps clean off its seat, tipping left then right, higher and quicker each time; the whole pot rocks; and on every hop a
+  //  puff bursts from the spout, bigger each time, before any steam pours: seen from a phone's length away, with the sound off)
+  const hopping = a.phase === 'rattle' ? lidHop(a.u) : null;
+  const up = hopping ? Math.sin(Math.PI * hopping.q) * (16 + 5 * hopping.n) : Math.abs(Math.sin(t * 26)) * 10 * shake;
+  const tip2 = hopping ? (hopping.n % 2 ? 1 : -1) * Math.sin(Math.PI * hopping.q) * 0.34 : Math.sin(t * 31) * 0.14 * shake;
+  drawDare(ctx, 'steamPot', px, s.floor, { flip: dir < 0, rot: hopping ? (hopping.n % 2 ? 1 : -1) * Math.sin(Math.PI * hopping.q) * 0.035 : 0 });
+  drawDare(ctx, 'steamPotLid', px + dir * POT_FIT.lidX, s.floor - POT_FIT.lidY - up, { flip: dir < 0, rot: tip2 });
   // (the rattle's own little puffs from under the lid and at the spout: seen with the sound off)
-  if (a.phase === 'rattle') for (let i = 0; i < 3; i++) {
-    const v = (t * 1.6 + i / 3) % 1;
-    drawFx(ctx, fxFrame('dust', 0.2 + 0.7 * v), (i === 2 ? s.x : px + (i ? 34 : -40)) + v * 10, (i === 2 ? tip : s.floor - POT_FIT.lidY) - 40 * v, 26 + 26 * v, { alpha: a.u * (1 - v), recolor: PUFF[0] });
+  if (hopping) {
+    const { n, q } = hopping, big = 34 + 13 * n;
+    stamp(ctx, breathPuff(), s.x + 6 * q, tip - 12 - (26 + 14 * n) * q, big * (0.8 + 0.9 * q), { mid: true, alpha: 0.95 * (1 - q * q) });
+    drawFx(ctx, fxFrame('dust', 0.1 + 0.45 * q), s.x + 4 * q, tip - 10 - (30 + 14 * n) * q, big * (0.7 + 0.5 * q), { alpha: 0.9 * (1 - q * q), flipX: n % 2 === 1, recolor: PUFF[0] });
+    stamp(ctx, breathPuff(), px + dir * POT_FIT.lidX, s.floor - POT_FIT.lidY - 4, 60 + 26 * q, { mid: true, alpha: 0.75 * Math.sin(Math.PI * q) });
   }
 }
 

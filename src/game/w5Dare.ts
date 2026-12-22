@@ -165,7 +165,7 @@ export interface Steam {
  * height at full speed to be turned and carried, measured in the engine). The LIFT is the warm air's own
  * (glide.ts GLIDE.lift, liftMax). `clear`: a high road is at least this far over the low one; `hover` and `slack`: the level check's (px)
  */
-export const STEAM = { w: 200, wEasy: 250, riseMin: 160, restMin: 1, rattle: 1.2, rattleEasy: 1.8, rise: 0.5, ease: 1, low: 1, sink: 0.6, spare: 1.7, clear: 80, hover: 36, slack: 30 } as const;
+export const STEAM = { w: 200, wEasy: 250, riseMin: 160, restMin: 1, rattle: 1.2, rattleEasy: 1.8, hops: 5, rise: 0.5, ease: 1, low: 1, sink: 0.6, spare: 1.7, clear: 80, hover: 36, slack: 30 } as const;
 /** how long an open leaf takes from the pot's floor up to y (s), with the spare */
 const ride = (floor: number, y: number) => (floor - y) / GLIDE.liftMax + STEAM.spare;
 
@@ -215,6 +215,14 @@ export function steamAt(s: Steam, t: number): { phase: SteamPhase; u: number; to
   if ((c -= pour) < b.thin) return { phase: 'thin', u: c / b.thin, top: s.top, k: 1 - 0.6 * (c / b.thin), left: 0 };
   c -= b.thin;
   return { phase: 'sink', u: c / b.sink, top: s.top + (s.floor - s.top) * (c / b.sink), k: 0.4 * (1 - c / b.sink), left: 0 };
+}
+/**
+ * the lid's hops while a pot rattles (0..1 through it): which hop it is (they come quicker and quicker, STEAM.hops in all) and how far through
+ * it (0..1). The eye and the ear share it: the lid jumps, a puff bursts from the spout and the china taps on the same beat
+ */
+export function lidHop(u: number): { n: number; q: number } {
+  const v = ((u + u * u) / 2) * STEAM.hops, n = Math.min(STEAM.hops - 1, Math.floor(v));
+  return { n, q: Math.min(1, v - n) };
 }
 /** is (x, y) in the lifting steam `t` s into the pot's clock */
 export function steamLifts(s: Steam, t: number, x: number, y: number): boolean {
