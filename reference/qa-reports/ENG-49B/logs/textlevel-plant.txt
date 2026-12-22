@@ -1,0 +1,5 @@
+PLANT: words drawn with the slope again (level ignored)
+# Subtest: words stay level round the spire: "Touch the door!" is placed at its turned point but drawn with no slope, where a picture beside it slopes
+not ok 1 - words stay level round the spire: "Touch the door!" is placed at its turned point but drawn with no slope, where a picture beside it slopes
+    a = 0.79: strokeText drawn with no slope (b -0.225: -9.1 degrees)
+# pass 0

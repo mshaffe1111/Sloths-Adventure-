@@ -1,0 +1,8 @@
+lock: 3264 builds of 102 stages at 18fe5f89eda0b9a99765650ee4bbe898ae6810ef
+only here: none | only in the record: none
+lock: 98/102 stages unchanged
+  4-9: aerie49 (32 of 32 builds), checkpoints (32 of 32 builds), collectibles (32 of 32 builds), direct (32 of 32 builds), easyGoal (32 of 32 builds), easyToday (32 of 32 builds), exitTotemX (32 of 32 builds), exitTotemY (32 of 32 builds), feathers (32 of 32 builds), links (32 of 32 builds), looks (32 of 32 builds), normalGoal (32 of 32 builds), panels (32 of 32 builds), platforms (32 of 32 builds), proto.beats (32 of 32 builds), proto.covers (32 of 32 builds), proto.dress (32 of 32 builds), proto.hints (32 of 32 builds), proto.kitDecor (32 of 32 builds), proto.movedPickups (32 of 32 builds), proto.ownPetals (32 of 32 builds), proto.w4 (32 of 32 builds), ropes (32 of 32 builds), size (32 of 32 builds), spawnX (32 of 32 builds), spawnY (32 of 32 builds), spire (32 of 32 builds), trees (32 of 32 builds), vines (32 of 32 builds), zones (32 of 32 builds)
+  9-3: collectibles (2 of 32 builds)
+  9-5: collectibles (1 of 32 builds)
+  10-3: collectibles (3 of 32 builds)
+EXIT 0

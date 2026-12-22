@@ -1,0 +1,8 @@
+== npx tsx inst.ts --layouts 16 --stages 4-5 on 92710970b + tools/instrument.patch
+INST reachAt dy min=-4000 max=1880; past-table asks=0 min=Infinity max=-Infinity
+INST tables asked: 14 ["640|285|false|0.03333333333333333|false","640|285|false|0.016666666666666666|false","640|285|true|0.03333333333333333|false","640|285|true|0.016666666666666666|false","830|285|false|0.03333333333333333|false","830|285|true|0.03333333333333333|false","830|285|false|0.016666666666666666|false","830|285|true|0.016666666666666666|false","640|285|true|0.03333333333333333|true","640|285|true|0.016666666666666666|true","830|285|true|0.03333333333333333|true","830|285|true|0.016666666666666666|true","640|285|false|0.03333333333333333|true","640|285|false|0.016666666666666666|true"]
+INST tables asked past the range: 0 []
+INST far tables {"tables":14,"farEntries":0,"farBytesEst":0} fillFar seen-map peak=0
+INST AIR_REACH peakKeys=1 now={"keys":1,"bytes":1048576,"farEntries":0} distinctKeys=["true|0|true|-|640|285|330|600"]
+EXIT 0
+COUNTS builds=32 stages=1 buildsWithErrors=0 seconds=0

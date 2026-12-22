@@ -68,6 +68,29 @@ export function drawW5Spider(ctx: CanvasRenderingContext2D, e: Enemy, t: number,
   return ok;
 }
 
+/**
+ * (ENG-W5E) the spider on its thread, its feet at (x, y), facing `face`; `bow` 0..1: it dips, head down (the crouch clip, tipped forward).
+ * No shadow (it hangs), no touch. The thread runs up to `top`. STAND-IN for the painted bow (spiderBow1, spiderBow2)
+ */
+export function drawHangingSpider(ctx: CanvasRenderingContext2D, x: number, y: number, face: -1 | 1, bow: number, t: number, top: number): boolean {
+  if (!spiderAnim.ready()) return false;
+  const sway = Math.sin(t * 1.4) * 3;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(250, 246, 255, 0.9)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(x, top);
+  ctx.lineTo(x + sway, y - 34);
+  ctx.stroke();
+  ctx.translate(x + sway, y - 20);
+  ctx.scale(face, 1);
+  ctx.rotate(bow * 0.5);
+  ctx.translate(0, 20);
+  const ok = spiderAnim.draw(ctx, bow > 0.02 ? spiderAnim.at('crouch', bow) : spiderAnim.ping('idle', t, 10), SPIDER_K);
+  ctx.restore();
+  return ok;
+}
+
 // ───────────────────────────── the Butler ─────────────────────────────
 
 let butlerImg: HTMLImageElement | null = null;
@@ -200,11 +223,12 @@ export function drawSeamstress(ctx: CanvasRenderingContext2D, x: number, b: numb
   ctx.ellipse(0, 1, 34, 4, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.scale(dir, 1);
-  // her clips (the dark plum edge is baked into the sheet): knitting is the clip of her standing still with her needles (eyes on her
-  // work), the tell and the cast are the attack clip (needles raised, then the lace thrown), every frame at her stills' scale
+  // her clips (the dark plum edge is baked into the sheet): knitting is her knitting clip, her lace in her lap, sat on her round web, at 124 px
+  // or more (the lead, 12-22, ENG-W5T: it was her HURT clip, half of it thrown about, the rest a held frame. At 96 px, upright on 320 x 782,
+  // the web had read as a chair, QA v200; at 124 she reads as herself), the tell and the cast are the attack clip (needles raised, then the lace thrown), every frame at her stills' scale
   const kStill = h / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h;
   if (seamAnim.ready()) {
-    const name = pose === 'idle' ? seamAnim.ping('hurt', t, SEAMSTRESS_ANIM_FPS) : seamAnim.at('attack', seamClipAt(pose, u));
+    const name = pose === 'idle' ? seamAnim.ping('idle', t, SEAMSTRESS_ANIM_FPS) : seamAnim.at('attack', seamClipAt(pose, u));
     if (seamAnim.draw(ctx, name, kStill)) {
       ctx.restore();
       return;

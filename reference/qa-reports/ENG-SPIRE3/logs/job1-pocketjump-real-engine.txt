@@ -1,0 +1,7 @@
+4-9 L1: floor p82 (x 32190..36540 y 1050) under ledge p79: next stood on p70 x200, p79 x1955, in the air x12
+4-9 L1: floor p82 (x 32190..36540 y 1050) under ledge p80: next stood on p80 x2281, p85 x51, in the air x11
+9-3 L1: floor p78 (x 24308..24766 y 591) under ledge p77: next stood on in the air x45, p76 x60, p75 x15, p77 x258, p81 x82, p79 x35
+5-6 L3: floor p39 (x 9316..9669 y 865) under ledge p38: next stood on p35 x35, p37 x75, p38 x167, p41 x108
+10-7 L4: floor p72 (x 23562..23926 y 658) under ledge p71: next stood on p70 x97, p69 x14, p71 x177, p75 x69, p73 x39
+pocketjump: 5786 moves off the ledges, the pocket's floor stood on 0 times
+EXIT 0

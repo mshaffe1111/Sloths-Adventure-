@@ -1,0 +1,6 @@
+SPIREPROF 4-9-412x915-x1-q0-at1100_2400 frames=302 fps=25.15 work p50=32.5 p95=35.6 max=54.4 draw p95=35.3 gaps>50=2 worstGap=63.3 quality=0 hero={"x"
+SPIREPROF 4-9-412x915-x1-q0-at7500_1860 frames=319 fps=26.53 work p50=29.1 p95=33.3 max=38.3 draw p95=32.9 gaps>50=0 worstGap=48.3 quality=0 hero={"x"
+SPIREPROF 4-9-412x915-x1-q0-at15000_1590 frames=361 fps=30 work p50=19.7 p95=21.9 max=27.5 draw p95=21.6 gaps>50=1 worstGap=50.1 quality=0 hero={"x":1
+SPIREPROF 4-9-412x915-x1-q0-at27500_1050 frames=353 fps=29.38 work p50=25.5 p95=27.6 max=33.4 draw p95=27.2 gaps>50=0 worstGap=49 quality=0 hero={"x":
+SPIREPROF 4-9-412x915-x1-q0-at35200_780 frames=339 fps=28.16 work p50=19.3 p95=23.2 max=130.5 draw p95=22.8 gaps>50=5 worstGap=163.3 quality=0 hero={"
+SPIREPROF 4-9-412x915-x1-q0-at35800_510 frames=359 fps=29.83 work p50=15.5 p95=18.2 max=22.9 draw p95=17.7 gaps>50=0 worstGap=49.2 quality=0 hero={"x"

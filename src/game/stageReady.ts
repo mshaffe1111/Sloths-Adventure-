@@ -21,9 +21,14 @@ import { warmStageArt } from './stageArt.ts';
 import { warmBadWater } from './badWaterArt.ts';
 import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
 import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
+import { warmFxCuts } from './bossFx.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
-import { backdropReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
+import { LIGHT_STEM, type LightStop } from './w5LightRow.ts';
+import { barkAt } from './w5LightLook.ts';
+import { warmCarving } from './w5Look.ts';
+import type { Carving } from './w5Kit.ts';
+import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
@@ -82,7 +87,9 @@ export async function readyBuiltStage(
   const plainDone = loadPlain(plains);
   // (and the strips it reveals at its top, 6-8's crown: World 7's, decoded on their own, paintedBackdrops.ts)
   const reveal = revealOf(stage);
-  const back = Promise.all([backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
+  // (ENG-LIGHT: a level whose light passes by his x: the first two backdrops it is between, in place of the stage's own)
+  const w5 = (stage.proto as { w5?: { light?: LightStop[]; carvings?: Carving[] } } | null | undefined)?.w5, light = w5?.light;
+  const back = Promise.all([light ? setsReady(light.slice(0, 2).map((q) => LIGHT_STEM[q.mood])) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
   const left = () => deadline - performance.now();
   // the first frame, drawn here under the card: whatever it asks for starts loading now (a boss and its lair, a sheet a module loads
   // the first time something draws it), and everything asked for so far is waited for
@@ -120,7 +127,12 @@ export async function readyBuiltStage(
   // badWaterArt.ts; each skips a sheet not in yet)
   const k = engine.viewNow().k;
   warmStageArt(cfg.worldIndex, k, ctx);
+  // (ENG-LIGHT: and Meeca's carved trunks, each in the light it stands in)
+  for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(light, c.x));
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
+  // (the particles' pieces, each cut from the effects sheet into its own canvas and handed to the graphics now: every stage draws dust and
+  // sparks, and drawn from the whole sheet they cost every frame there was one: bossFx.ts warmFxCuts, ENG-SPIRE2 job 1)
+  const fx = warmFxCuts(ctx);
   // and one more frame: the creatures and pieces on screen draw from their sheets (a clip sheet bakes itself at the size it is drawn),
   // and whatever that frame asks for besides (a creature's clips once its poses are in) is got in and drawn once too
   frame();
@@ -145,7 +157,7 @@ export async function readyBuiltStage(
     await nextFrames(2, 1500);
   }
   const late = pendingSheets();
-  const line = `ready ${cfg.id}: ${keys.length} keys, ${drawn} sheets drawn once, backdrop fits ${fitMB} MB, ${mips} sheets' mipmaps, ${late.length} still loading, ${Math.round(performance.now() - t0)} ms`;
+  const line = `ready ${cfg.id}: ${keys.length} keys, ${drawn} sheets drawn once, backdrop fits ${fitMB} MB, ${mips} sheets' mipmaps, fx cuts ${fx.n} (${Math.round(fx.bytes / 1024)} KB), ${late.length} still loading, ${Math.round(performance.now() - t0)} ms`;
   perfNote(line);
   // (the dev server's console too, for the headless checks)
   if (import.meta.env?.DEV) console.info(line);

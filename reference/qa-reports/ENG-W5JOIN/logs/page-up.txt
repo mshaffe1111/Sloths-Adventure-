@@ -1,0 +1,15 @@
+5-60 upright opened, stood at 440 1320 2200 3080 3872; sheets 64.8 MB, baked 83.1 MB; errors 0
+5-61 upright opened, stood at 500 1500 2500 3500 4370; sheets 84.5 MB, baked 85.7 MB; errors 0
+5-62 upright opened, stood at 360 1080 1800 2520 3168; sheets 69.3 MB, baked 76 MB; errors 0
+5-63 upright opened, stood at 500 1500 2500 3500 4400; sheets 69.5 MB, baked 84.6 MB; errors 0
+5-64 upright opened, stood at 340 1020 1700 2380 2992; sheets 66.9 MB, baked 74.3 MB; errors 0
+5-70 upright opened, stood at 230 690 1100 1610 2024; sheets 84 MB, baked 71.7 MB; errors 0
+5-71 upright opened, stood at 310 870 1550 1970 2728; sheets 84.2 MB, baked 85 MB; errors 0
+5-72 upright opened, stood at 467 1400 2334 3268 4108; sheets 66.6 MB, baked 77.7 MB; errors 0
+5-73 upright opened, stood at 330 770 1650 2520 2904; sheets 84.2 MB, baked 80.9 MB; errors 0
+5-74 upright opened, stood at 270 810 1364 1890 2376; sheets 58.2 MB, baked 65.8 MB; errors 0
+5-80 upright opened, stood at 520 1560 2600 3640 4576; sheets 84.2 MB, baked 132.5 MB; errors 0
+ALL TOYS TOGETHER upright: sheets 170.3 MB (20), baked 514.1 MB
+largest: w5.webp 2048x2944, flicker-anim.webp 2048x2544, boss-fx.webp 2048x2003, idle-yawn.webp 1712x2310, props-atlas.webp 2048x1782, canvas 2331x1545, canvas 2331x1545, canvas 2331x1545, w5-props.webp 2048x1710, wave.webp 1440x2277, hero-standard.webp 1536x1918, look-around.webp 1192x2266, canvas 1536x1502, canvas 2040x1006
+COUNTS toys 11 bad 0 errors 0
+EXIT 0 (309 s)

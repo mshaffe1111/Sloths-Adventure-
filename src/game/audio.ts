@@ -15,6 +15,7 @@ import type { AmbientType } from '../audio/ambience.ts';
 import type { DrumBeat } from '../audio/drum.ts';
 import type { HumCue } from './humMusic.ts';
 import { stepMidi } from './humTune.ts';
+import type { PhraseName } from '../audio/phrases.ts';
 import { enemyIndex, hitArg, type Material } from '../audio/combat.ts';
 import { CALM, type MusicState } from '../audio/adaptive.ts';
 import { PUZZLE_KIND } from '../audio/sfxGame.ts';
@@ -172,6 +173,16 @@ class SoundEngine {
   humPoint(level: number) {
     this.c.humPoint(level);
   }
+  /** a quiet place (quietPlace.ts; ENG-W5E): the music away or back (asked every step), its one line, and the line's recording fetched ahead */
+  quietPlace(on: boolean) {
+    this.c.quiet(on);
+  }
+  quietLine(name: PhraseName) {
+    this.c.phrase(name);
+  }
+  warmQuiet() {
+    this.c.warmPhrase();
+  }
   /** a lost life or a put-back: the hum's cues not yet sounded are cut */
   humHold(gameNow: number) {
     this.c.humHold(gameNow);
@@ -287,6 +298,8 @@ class SoundEngine {
   playLog() { this.c.fx('log'); }
   /** a drifting log slides out from under its bank (river.ts logKnocks): soft on Normal, louder on Easy (sfxRec.ts KNOCK_DB) */
   playLogKnock(easy: boolean) { this.c.fx('knock', easy ? 1 : 0); }
+  /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
+  playPot(step: number) { this.c.fx('kettle', step); }
   /** a war horn far above (World 4: the General's, no words; pieces/hornPiece.ts) */
   playHorn() { this.c.fx('horn'); }
   /** World 3's thorn vines lashing (they used to whoosh) */

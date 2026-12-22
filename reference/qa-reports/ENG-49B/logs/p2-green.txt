@@ -1,0 +1,54 @@
+TAP version 13
+# \# normal: 4 edges, 8 flights, every one caught
+# \# easy: 4 edges, 8 flights, every one caught
+# \# a full-speed run-off off ring 2 lands 140 px out (the toy's catch reaches 175)
+# \# planted normal: 4 faults, e.g. "the right end at x 4621 (ring 2, y 660), a drop: landed at y 1200, past the ring below (y 930)"
+# \# planted easy: 4 faults, e.g. "the right end at x 4621 (ring 2, y 660), a drop: landed at y 1200, past the ring below (y 930)"
+# \# kid normal: exit at 11.5 s, 2 falls off a ring, each onto the ring below
+# \# kid easy: exit at 11.5 s, 2 falls off a ring, each onto the ring below
+# Subtest: normal: on the ring-catch toy every miss, a drop or a full-speed run-off off any ledge edge, lands on the ring below
+ok 1 - normal: on the ring-catch toy every miss, a drop or a full-speed run-off off any ledge edge, lands on the ring below
+  ---
+  duration_ms: 72.971605
+  type: 'test'
+  ...
+# Subtest: easy: on the ring-catch toy every miss, a drop or a full-speed run-off off any ledge edge, lands on the ring below
+ok 2 - easy: on the ring-catch toy every miss, a drop or a full-speed run-off off any ledge edge, lands on the ring below
+  ---
+  duration_ms: 12.35481
+  type: 'test'
+  ...
+# Subtest: both flights off ring 2 land on ring 1, and the run-off comes down inside the catch
+ok 3 - both flights off ring 2 land on ring 1, and the run-off comes down inside the catch
+  ---
+  duration_ms: 5.560639
+  type: 'test'
+  ...
+# Subtest: PLANT: one of ring 1's ledges taken out, the check names the ring 2 edges over it, both settings
+ok 4 - PLANT: one of ring 1's ledges taken out, the check names the ring 2 edges over it, both settings
+  ---
+  duration_ms: 39.622821
+  type: 'test'
+  ...
+# Subtest: the bots: kid normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+ok 5 - the bots: kid normal walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 1275.202179
+  type: 'test'
+  ...
+# Subtest: the bots: kid easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+ok 6 - the bots: kid easy walks the ring-catch toy to its exit, and every fall off a ring lands on the ring below
+  ---
+  duration_ms: 512.197134
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3310.110597
+EXIT 0

@@ -1,0 +1,2 @@
+4-9: objective sprint; zones built [wind,wind,wind,wind] laid by data [wind,wind,wind,wind] same=true; 4 zones + 0 pieces vs 4 asked: OK
+4-7: objective sprint; zones built [] laid by data [] same=true; 0 zones + 2 pieces vs 3 asked: MISSING

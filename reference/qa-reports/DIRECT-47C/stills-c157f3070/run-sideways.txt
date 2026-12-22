@@ -1,0 +1,29 @@
+  SHOT A-6760-long-slopes {"x":6432,"y":1928,"g":16.8,"bub":""}
+  SHOT B-13600-before-fork {"x":13320,"y":3170,"g":32.7,"bub":"Dot+1Jump at the edge for the high road!"}
+  SHOT C-17700-6b-slope {"x":17373,"y":4000,"g":45,"bub":""}
+  SHOT D-25100-calm-flat {"x":24750,"y":5880,"g":63.6,"bub":"Dot+1A flag! Fall, and you start again here."}
+  SHOT E-27700-high-ledge {"x":27393,"y":6058,"g":70.4,"bub":"Dot+1Warm air off the falls! Open your leaf and ride it up."}
+  SHOT H-34100-chain-ledge {"x":33812,"y":6039,"g":90.2,"bub":""}
+  SHOT I-41300-8b-slope-head {"x":41019,"y":5000,"g":119.5,"bub":""}
+  SHOT F-45526-up-the-climb {"x":45526,"y":6067,"g":129.2,"bub":""}
+  SHOT G-47500-slide-to-lipF {"x":47210,"y":5172,"g":138.7,"bub":""}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"sideways","wall":170,"end":"shrine","g":146.8,"x":49354,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! TIME 2:27 SCORE 14,650 BEST New! PETALS 66/66 FOES 0 HITS 0 Meeca's trail: A Green Belly Mos","missedShots":[]}
+  SAID 4.1s x799: DotFlick up to hop up or over.Skip tips
+  SAID 7.3s x2105: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 31.6s x13025: DotJump at the edge for the high road!
+  SAID 32.3s x13219: Dot+1Jump at the edge for the high road!
+  SAID 33.8s x13720: DotJump at the edge for the high road!
+  SAID 52.1s x20063: DotA shadow means a rock. Jump it!
+  SAID 56.7s x22112: Dot+1A shadow means a rock. Jump it!
+  SAID 58.4s x22582: DotA flag! Fall, and you start again here.
+  SAID 63.6s x24750: Dot+1A flag! Fall, and you start again here.
+  SAID 66.4s x25524: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 67.1s x25708: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID 79.5s x31576: DotSlide your thumb up to climb.
+  SAID 80.1s x31576: Dot+1Slide your thumb up to climb.
+  SAID 92.7s x34526: Dot turns her bare patch away so it won't show. It shows.
+  SAID 143.2s x48726: DotReach the shrine to finish the stage.

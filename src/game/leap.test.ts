@@ -52,7 +52,7 @@ test('the tracer: the leap from the lip, only when asked for, and not where stai
   assert.ok(!leapable(700, -146) && !leapable(400, 125) && !leapable(200, 200) && leapReach(-300) === 0);
 });
 
-test('no leap where something that comes and goes carries him over (a leaf web, moon steps, a line), nor through a bank (ENG-W5JOIN, 12-22)', () => {
+test('no leap where something that comes and goes carries him over (a leaf web, moon steps, a line, a rail trolley, any World 5 piece), nor through a bank (ENG-W5JOIN, 12-22)', () => {
   const a = { x: 1000, y: 900 }, b = { x: 1500, y: 900 }, pads = [1100, 1250, 1400].map((x) => ({ x, y: 890, w: 90 }));
   const over = (w5: object) => carriedOver({ proto: { w5 } }, a, b) && carriedOver({ proto: { w5 } }, b, a);
   assert.ok(over({ web: { groups: [{ pads }] } }), 'a leaf group lip to lip');
@@ -63,6 +63,14 @@ test('no leap where something that comes and goes carries him over (a leaf web, 
   assert.ok(over({ web: { silk: [{ x: 1250 }] } }), 'a silk line');
   assert.ok(!over({ moons: [{ steps: [{ x: 700, y: 990, w: 90 }, { x: 900, y: 930, w: 90 }] }] }), "a set that only leads up to the near lip (5-9's last room): the leap stays");
   assert.ok(!over({}) && !carriedOver({}, a, b));
+  // (the whole kind: whatever else World 5 lays in the gap has the way, a kind this test makes up too; not what he only looks at, nor a piece far off)
+  assert.ok(over({ trolleys: [{ x0: 1040, x1: 1460, y: 900, rail: { x0: 1100, x1: 1400 } }] }), "a trolley on its rail (5-52's: he backed into it for his run-up, for good)");
+  assert.ok(over({ rude: { cloths: [], tugs: [{ kind: 'drawer', x: 1200, y: 900 }] } }) && over({ blooms: [{ x: 1250, y: 1100 }] }) && over({ made_up: { rows: [{ at: { x: 1250 } }] } }), 'a drawer, a bloom, a kind to come');
+  assert.ok(!over({ beds: [{ x: 1250, y: 900 }], rooms: { rooms: [{ x0: 900, x1: 1600 }] } }), 'a bed and a room carry nobody');
+  assert.ok(!over({ trolleys: [{ x0: 2000, x1: 2400, y: 900 }] }) && !over({ blooms: [{ x: 1250, y: 2400 }] }), 'further along, or a storey down');
+  assert.ok(carriedOver({ updrafts: [{ x0: 1100, x1: 1300, top: 700, bottom: 1200 }] }, a, b), 'steam');
+  const basket = { x: 1190, y: 880, width: 120, height: 26 };
+  assert.ok(carriedOver({ platforms: [basket] }, a, b) && !carriedOver({ platforms: [{ ...basket, y: 1115 }] }, a, b) && !carriedOver({ platforms: [{ ...basket, broken: true }] }, a, b), 'a basket at his height, not a step down in the hollow under the leap');
   // (5-73's: from a step at the foot of a bank, the bank itself between him and the next low ground)
   const bank = { x: 1000, y: 820, width: 500, height: 600 };
   assert.ok(tallBetween([bank], a, { x: 1500, y: 1070 }) && !tallBetween([{ ...bank, y: 1000 }], a, b) && !tallBetween([{ ...bank, x: 1500 }], a, b));

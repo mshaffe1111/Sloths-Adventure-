@@ -25,6 +25,8 @@ import { cycle3 } from './clock.ts';
 import type { PatienceSpot } from './patience.ts';
 import type { Vine } from './types.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
+import type { ChairStretch, Cushion, DiningPiece } from './w5Chairs.ts'; // ENG-W5C
+import { POUR } from './w5Rude.ts'; // ENG-W5T
 
 // ───────────────────────────── soft ground (the world's one rule) ─────────────────────────────
 //
@@ -218,7 +220,22 @@ export interface Trolley {
   /** its body's platform and its seat's (laid by lay.ts; W5Play moves them) */
   body?: number;
   seatId?: number;
+  /** A RAIL (ENG-W5G, 5-6 beat 6; the lead's word 12-22): its stretch crosses a gap, from x0 to x1, on two silk threads; he rides its tray over. `plank`: a
+   *  platform the level check walks (he can always ride over), never there in play */
+  rail?: { x0: number; x1: number; plank: number; /** the ride is the only way over (lay.ts checks its gap: RAIL.only) */ only?: true };
 }
+
+/** how far the silk dips under it (px), full this far from a bank (px); its speed with him on its tray and empty, coming back for him (px/s); the beat
+ *  from his step onto it to its leaving (s); the room it keeps from him as it comes in to where he stands (px); and past this far from him it is simply there.
+ *  `clear`: a landing is seen (the lead's rule, 12-22): this far (px) back from the gap at both ends nothing taller than `low` is planted on the bank.
+ *  `only`: the narrowest gap that is the ONLY way over (px): MEASURED in the engine 12-22, his best run, double jump and held leaf clears 620 on Normal, 680 on Easy */
+export const RAIL = { only: 720, sag: 13, ease: 110, speed: 90, back: 200, go: 0.35, room: 6, far: 900, clear: 200, low: 45 } as const;
+/** is x (on the floor at y) on a rail's landing, or over its gap */
+export const onLanding = (trolleys: ReadonlyArray<Pick<Trolley, 'rail' | 'y'>> | undefined, x: number, y: number): boolean =>
+  !!trolleys?.some((t) => t.rail && Math.abs(y - t.y) < 40 && x > t.rail.x0 - RAIL.clear && x < t.rail.x1 + RAIL.clear);
+/** the dip under a trolley's middle at x */
+export const railSag = (tr: Pick<Trolley, 'rail'>, x: number): number =>
+  tr.rail && x > tr.rail.x0 && x < tr.rail.x1 ? RAIL.sag * Math.min(1, Math.min(x - tr.rail.x0, tr.rail.x1 - x) / RAIL.ease) : 0;
 
 /** the painted trolley's frames (w5-props2.webp, ART-W5PROPS): the art sets the sizes, the engine follows it */
 const TF = W5B_FRAMES.trolleyFolded, TO = W5B_FRAMES.trolleyOffer;
@@ -270,6 +287,12 @@ export const TROLLEY = {
   turn: 0.6,
   /** parked at home at least this long (s) before it comes out again */
   park: 4,
+  /** but the FIRST time a parked one is this near ahead of him (px; w5Play.ts SEE, where its lesson is said) it sets out at once, so it is
+   *  never passed unseen behind its ferns with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round */
+  meet: 560,
+  /** and he is up on its level: his feet within this of its floor (px; over a plain hop). From a bough further below or above he sees it, but
+   *  its one eager outing would be over, and it parked again, by the time he is there (DIRECT-57's tree) */
+  level: 120,
   /** the shortest stretch (px): three bodies, so it rolls out, offers and goes home with room */
   minStretch: 288,
   /** bark (not soft, no gap) beyond each end of its stretch where he can wait (px): its reach and a body more */
@@ -292,6 +315,11 @@ export interface TrolleyState {
   seat: -1 | 0 | 1;
   /** seconds since it last offered its seat (for TROLLEY.cap) */
   since?: number;
+  /** he has met it: it set out for him, or was out within TROLLEY.farOffer ahead of him (then it keeps its round) */
+  met?: boolean;
+  /** on a rail (stepRail): the bank he is on, or was last on (-1 the left, 1 the right); and it has carried him over, till he steps off */
+  bank?: -1 | 1;
+  over?: boolean;
 }
 
 /** where its body's left side is when it is home */
@@ -299,7 +327,7 @@ export const trolleyHomeX = (tr: Trolley): number => (tr.home < 0 ? tr.x0 : tr.x
 /** and at the far end of its stretch */
 export const trolleyFarX = (tr: Trolley): number => (tr.home < 0 ? tr.x1 - TROLLEY.w : tr.x0);
 
-export const newTrolley = (tr: Trolley): TrolleyState => ({ x: trolleyHomeX(tr), dir: (-tr.home) as -1 | 1, phase: 'home', t: tr.start ?? TROLLEY.park - 1, seat: 0 });
+export const newTrolley = (tr: Trolley): TrolleyState => tr.rail ? { x: trolleyHomeX(tr), dir: tr.home, phase: 'turn', t: 0, seat: 0 } : ({ x: trolleyHomeX(tr), dir: (-tr.home) as -1 | 1, phase: 'home', t: tr.start ?? TROLLEY.park - 1, seat: 0 });
 
 export interface TrolleyInput {
   /** his middle x and feet y */
@@ -309,6 +337,8 @@ export interface TrolleyInput {
   onTop: boolean;
   /** on its offered seat, or held in it (the soft rule has him) */
   onSeat: boolean;
+  /** it is ahead of him in view, within TROLLEY.meet (w5Play.ts) */
+  seen?: boolean;
 }
 
 export interface TrolleyStep {
@@ -350,8 +380,58 @@ export function trolleySeat(tr: Trolley, s: TrolleyState): { x0: number; x1: num
   return { x0, x1: x0 + TROLLEY.seatW, y: tr.y - TROLLEY.seatUp };
 }
 
+/**
+ * one frame of a trolley ON A RAIL (ENG-W5G; the lead's ruling 12-22, "it waits for its guest"): it stands at the bank he is on, ready, its body solid and its
+ * seat folded. He steps on its tray: a beat, and it drives him over to the other bank, and stands there till he has stepped off. Off it, wherever he is (a miss,
+ * a flag, a pool's put-back), it comes to his bank by itself, quicker than it drives him, and never pushes him: where he stands in its place it stops beside him.
+ * It never turns with him on it, nor while he hops on it.
+ */
+function stepRail(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt: number): TrolleyStep {
+  const T = TROLLEY, R = RAIL, r = tr.rail!, s: TrolleyState = { ...s0, t: s0.t + dt };
+  const at = (b: -1 | 1) => (b < 0 ? tr.x0 : tr.x1 - T.w), mid = inp.mid;
+  // (in the air over its tray: a hop on it, still its guest)
+  const above = !inp.onTop && inp.feet < tr.y - T.h - 1 && mid > s.x - T.half && mid < s.x + T.w + T.half;
+  const guest = inp.onTop || (above && s.dir !== s.bank && s.phase === 'roll');
+  if (!inp.onTop && !above) {
+    s.over = false;
+    if (mid <= r.x0 || s.bank === undefined) s.bank = mid <= (r.x0 + r.x1) / 2 ? -1 : 1;
+    else if (mid >= r.x1) s.bank = 1;
+  }
+  const bank = s.bank ?? (mid <= (r.x0 + r.x1) / 2 ? -1 : 1);
+  if (s0.bank === undefined) return { s: { ...s, bank, x: at(bank), dir: -bank as -1 | 1, phase: 'turn', t: 0 }, dx: 0, rolled: false, offered: false };
+  const go = (dir: -1 | 1, speed: number, stop: number): TrolleyStep => {
+    const rolled = s.phase !== 'roll' || s.dir !== dir;
+    const nx = dir > 0 ? Math.min(stop, s.x + speed * dt) : Math.max(stop, s.x - speed * dt), dx = nx - s.x;
+    if (dx === 0) return { s: { ...s, phase: 'turn', t: s.phase === 'turn' ? s.t : 0, dir: -bank as -1 | 1 }, dx: 0, rolled: false, offered: false };
+    return { s: { ...s, x: nx, dir, phase: 'roll', t: s.phase === 'roll' ? s.t : 0 }, dx, rolled, offered: false };
+  };
+  if (guest && !s.over) {
+    const to = -bank as -1 | 1;
+    // (a beat to find his feet: he has just stepped on)
+    if (s.phase !== 'roll' || s.dir !== to) {
+      if (s0.phase !== 'offer') return { s: { ...s, phase: 'offer', t: 0, dir: to }, dx: 0, rolled: false, offered: false };
+      if (s.t < R.go) return { s, dx: 0, rolled: false, offered: false };
+    }
+    const g = go(to, R.speed, at(to));
+    // (in at the far bank: it has done its turn, and stands till he steps off)
+    if (g.s.x === at(to)) Object.assign(g.s, { over: true, phase: 'turn', t: 0 });
+    return g;
+  }
+  if (inp.onTop || above) return { s: { ...s, phase: 'turn', t: s.phase === 'turn' ? s.t : 0 }, dx: 0, rolled: false, offered: false };
+  // (to his bank, for him; from far off it is simply there)
+  if (Math.abs(mid - s.x) > R.far && s.x !== at(bank)) return { s: { ...s, x: at(bank), dir: -bank as -1 | 1, phase: 'turn', t: 0 }, dx: 0, rolled: false, offered: false };
+  let stop = at(bank);
+  if (inBand(tr, inp.feet)) {
+    const side = mid < s.x + T.w / 2 ? -1 : 1;
+    if (side < 0 && bank < 0) stop = Math.max(stop, Math.min(s.x, mid + T.half + R.room));
+    if (side > 0 && bank > 0) stop = Math.min(stop, Math.max(s.x, mid - T.half - R.room - T.w));
+  }
+  return go(stop === s.x ? bank : stop > s.x ? 1 : -1, R.back, stop);
+}
+
 /** one frame of a trolley (pure) */
 export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt: number): TrolleyStep {
+  if (tr.rail) return stepRail(tr, s0, inp, dt);
   const s: TrolleyState = { ...s0, t: s0.t + dt };
   let dx = 0, rolled = false, offered = false;
   const T = TROLLEY;
@@ -382,8 +462,10 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
     offer(s.dir);
   };
   if (s.phase === 'home') {
-    if (s.t >= T.park && !mouthBusy(tr, inp)) {
-      Object.assign(s, { phase: 'roll', t: 0, dir: -tr.home });
+    // (the first time he sees it parked it sets out at once: TROLLEY.meet; the walking one only: ENG-W5G's rail trolley has its own rule)
+    const meet = !!inp.seen && !s.met && !(tr as { rail?: unknown }).rail;
+    if ((s.t >= T.park || meet) && !mouthBusy(tr, inp)) {
+      Object.assign(s, { phase: 'roll', t: 0, dir: -tr.home, met: s.met || meet });
       rolled = true;
     }
   } else if (s.phase === 'turn') {
@@ -430,6 +512,7 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
       }
     }
   }
+  if (inp.seen && s.phase !== 'home' && Math.max(trolleyGap(s.x, inp.mid, 1), trolleyGap(s.x, inp.mid, -1)) < T.farOffer) s.met = true;
   return { s, dx, rolled, offered };
 }
 
@@ -484,7 +567,15 @@ export interface HopProp {
   x: number;
   y: number;
   flip?: boolean;
+  /** a cup only: it rocks once under him as he lands on it, and settles (cupRock; ENG-W5T): the drawing's alone, his footing never moves */
+  rocks?: true;
 }
+/** the cup's one rock (DIRECT-51, 12-22): how far it tips at most (radians: at his feet, 10 px off its middle, under 1 px), and for how long (s) */
+export const CUP_ROCK = { tip: 0.085, secs: 0.7 } as const;
+/** its lean (radians, + clockwise) `t` seconds after he landed on the side `side` (-1 its left, 1 its right): over that way, back past the middle,
+ *  and still. 0 before, after, and at the moment itself */
+export const cupRock = (t: number, side: -1 | 1): number =>
+  t <= 0 || t >= CUP_ROCK.secs ? 0 : side * CUP_ROCK.tip * 1.305 * Math.sin((t / CUP_ROCK.secs) * Math.PI * 2) * (1 - t / CUP_ROCK.secs);
 /** a soft bed lying on the floor at (x, y), its middle at x: which painted take, and its walking top over the floor */
 export interface SoftBed {
   piece: string;
@@ -640,7 +731,18 @@ export const BUTLER = {
   trayUp: 34,
   /** a punch this close to the tray knocks it away */
   punch: 80,
+  /** his face, over his feet (px; he stands 104, w5Creatures.ts BUTLER_H): where the card of a line of his points (speaker.ts) */
+  face: 82,
 } as const;
+
+/** every butler's FACE in a stage's World 5 rows, as it starts: whose line a level may lay (lay.ts), and where his card points (W5Play.guideThings).
+ *  A new kind of butler adds his own here */
+export const butlerFaces = (w5: Pick<W5Extras, 'butlers' | 'rude'>): Array<{ x: number; y: number }> => [
+  ...[...(w5.butlers ?? []), ...(w5.rude?.cuppers ?? [])].map((b) => ({ x: b.x, y: b.y - BUTLER.face })),
+  ...(w5.rude?.pourers ?? []).map((b) => pourerFace(b, (b.x0 + b.x1) / 2)),
+];
+/** a pouring butler's face, on his bough beside his spout (at `px`, its x): he walks it as he follows Pokey */
+export const pourerFace = (b: { perch: number; side: -1 | 1 }, px: number): { x: number; y: number } => ({ x: px + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
 
 export type ButlerPhase = 'idle' | 'offer' | 'knocked' | 'refill';
 export interface ButlerState {
@@ -970,6 +1072,17 @@ export interface ShyOrchid {
   x: number;
   y: number;
   w: number;
+  /** its own number: once he has been beside it, it opens again this far behind him (px), not at SHY.behind. Upright shows only about 125 px
+   *  behind him, so one he is meant to SEE open again carries 60 to 100, and it pops open (SHY.pop; DIRECT-51, 12-22) */
+  opens?: number;
+}
+
+/** a shy orchid's state: how open it is (1 open .. 0 closed), whether it is shut for him, and (one with its own `opens`) whether he has been
+ *  beside it since he came */
+export interface ShyState {
+  open: number;
+  shut: boolean;
+  beside?: boolean;
 }
 
 export const SHY = {
@@ -977,6 +1090,13 @@ export const SHY = {
   near: 140,
   /** and opens again once he is this far from it (px), behind him (more than `near`, so it never flickers at the edge) */
   behind: 220,
+  /** one with its own number (ShyOrchid.opens): the least it may be (px), and how near he must come back for it to shut again, as a part of
+   *  that number (never a flicker at its edge) */
+  opensMin: 40,
+  back: 0.6,
+  /** and it POPS open (s): he runs at 285 px/s and upright it is off his screen some 160 px behind him, so at the others' 0.9 s he saw it
+   *  7% open as it left (MEASURED on the page, 390x844) */
+  pop: 0.3,
   /** how long it takes to close, and to open again (s) */
   close: 0.5,
   open: 0.9,
@@ -987,11 +1107,18 @@ export const SHY = {
 } as const;
 
 /** one frame of a shy orchid (pure): how open it is (1 open .. 0 closed) and whether it is closing for him; from his middle x */
-export function stepShy(o: ShyOrchid, st: { open: number; shut: boolean }, mid: number, dt: number): { open: number; shut: boolean } {
+export function stepShy(o: ShyOrchid, st: ShyState, mid: number, dt: number): ShyState {
   const d = Math.abs(mid - o.x);
-  const shut = d < SHY.near ? true : d >= SHY.behind ? false : st.shut;
-  const open = shut ? Math.max(0, st.open - dt / SHY.close) : Math.min(1, st.open + dt / SHY.open);
-  return { open, shut };
+  let shut = d < SHY.near ? true : d >= SHY.behind ? false : st.shut;
+  // (its own number: beside it once, it goes by `opens` until he is right away from it)
+  let beside = false;
+  if (o.opens !== undefined && d < SHY.behind) {
+    const near = d < o.opens * SHY.back;
+    beside = near || !!st.beside;
+    if (beside) shut = near ? true : d >= o.opens ? false : st.shut;
+  }
+  const open = shut ? Math.max(0, st.open - dt / SHY.close) : Math.min(1, st.open + dt / (o.opens !== undefined ? SHY.pop : SHY.open));
+  return beside ? { open, shut, beside } : { open, shut };
 }
 
 /** an orchid's beat is fair: open long enough, and shut for less than it is open (so a wait is never long) */
@@ -1135,6 +1262,8 @@ export interface W5Decor {
 
 /** what a World 5 stage adds (ProtoExtras.w5), read by w5Play.ts */
 export interface W5Extras {
+  /** first-time lessons this level takes as known (W5_TEACH's names): Dot never says them here (DirectLayout.known; ENG-W5D) */
+  known?: string[];
   /** the light: golden afternoon (5-1 to 5-3), dusk, misty violet twilight (never night: World 8 is the night) */
   mood?: 'gold' | 'dusk' | 'twilight';
   chairs?: Chair[];
@@ -1150,6 +1279,8 @@ export interface W5Extras {
   cocoons?: Cocoon[];
   carvings?: Carving[];
   spiders?: W5Spider[];
+  /** figures in the scene: painted, scenery only (figures.ts; laid by data: lay.ts Beat.figures; ENG-W5T) */
+  figures?: import('./figures.ts').Figure[];
   /** the Seamstress, knitting a sheet (5-4) */
   seamstresses?: Seamstress[];
   decor?: W5Decor[];
@@ -1168,10 +1299,24 @@ export interface W5Extras {
   /** shy orchids by the road (laid by data: lay.ts Beat.shyOrchids): dressing, never a floor */
   shy?: ShyOrchid[];
   /** the firefly's one pass at the screen's left edge, when he first reaches x (laid by data: lay.ts Beat.firefly) */
-  firefly?: { x: number };
+  firefly?: { x: number; when?: import('./w5LightRow.ts').LightMoment };
+  /** (ENG-LIGHT) the light by his x, in place of `mood` (laid by data: lay.ts DirectLayout.light; w5LightRow.ts) */
+  light?: import('./w5LightRow.ts').LightStop[];
+  /** (ENG-LIGHT) the lamps, lanterns and candles, lit by the light row's mood (laid by data: lay.ts Beat.lights) */
+  lights?: import('./w5LightRow.ts').LightSource[];
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
    *  first over water in view brings Dot's line (W5_TEACH.bloom) */
   blooms?: Array<{ x: number; y: number; wet: boolean }>;
+  // ── ENG-W5C ── the polite chairs, the dining room and the bounce cushions (w5Chairs.ts; laid by data: lay.ts Beat.chairs/dining/cushions)
+  followers?: ChairStretch[];
+  dining?: DiningPiece[];
+  cushions?: Cushion[];
+  /** (ENG-W5E) 5-4's musical web: the leaf pads in a tune, the silk lines that let go, the spider who bows (w5Pads.ts) */
+  web?: import('./w5Pads.ts').W5Web;
+  /** ENG-W5D: the feast at bug size (laid by data: lay.ts Beat's FeastBeat rows; w5Feast.ts) */
+  feast?: import('./w5Feast.ts').FeastRow;
+  /** ENG-W5G: the rude pieces (w5Rude.ts; laid by data: w5RudeLay.ts) */
+  rude?: import('./w5RudePlay.ts').RudeStage;
   // ── ENG-W5H ──
   /** the moonflowers and their light and shade steps (laid by data: lay.ts Beat.moons; w5Moon.ts) */
   moons?: import('./w5Moon.ts').Moon[];
@@ -1206,10 +1351,18 @@ export const W5_TEACH = {
   sat: 'Wiggle! Left, right, left, right!',
   /** the first stump with a sparkle (the lead's words, 12-21) */
   stump: 'A sparkle on bare bark. Stand by it a moment.',
-  /** the first bounce bloom over water (a STAND-IN line, the lead's 12-21, until the lead sends the words; rowsRow.test.ts holds it) */
-  bloom: 'A bouncy bloom. Hop on it and it tosses you over.',
-  /** the first polite trolley (the lead's words, 12-21; w5Trolley.test.ts holds them verbatim) */
-  trolley: 'A polite trolley. Hop over it, or wait on the bark.',
+  /** the first bounce bloom over water (the lead's words, 12-22; rowsRow.test.ts holds them) */
+  bloom: 'A bouncy bloom! Land on it to cross.',
+  /** the first polite trolley (the lead's words, 12-22; w5Trolley.test.ts holds them verbatim) */
+  trolley: 'How polite. Flick up and hop over it.',
+  // ── ENG-W5C ── (the lead's words, 12-22, direct-52.txt; w5Chairs.test.ts holds them verbatim)
+  follow: 'It moved! Look at it and it stops.',
+  back: 'The wooden back is safe. The seat isn\'t.',
+  // (ENG-W5E: the lead's words, direct-54.txt 12-22; padsRow.test.ts holds them verbatim)
+  pads: 'Watch first. They go in order.',
+  silkline: 'Shiny ones let go! Green ones hold.',
+  /** the first trolley on a rail (ENG-W5G; the lead's words, 12-22; trolleyRail.test.ts holds them verbatim) */
+  rail: 'It waits for you! Hop on and ride across.',
   // ── ENG-W5H ── (the lead's words, 12-22, direct-58.txt and direct-59.txt)
   /** the first moonflower in view; the first one-screen room */
   moon: 'The flower\'s breathing. Walk with it.',
