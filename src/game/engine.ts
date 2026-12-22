@@ -1318,6 +1318,11 @@ export class GameEngine {
   private climbSideTimer = 0;
   /** a jump / up press a moment ago: touching a trunk in the next instant still grabs it */
   private upIntent = 0;
+  /** the height he last stood at, for as long as the late-jump grace makes him still a jumper there (null: nothing left, or he took hold
+   *  of something since), and the same height while he rises off a jump made from it: a climb that tops out at that ledge has nothing
+   *  above it to climb to, so it takes neither the press nor him on the way up (the climb search). THE EATEN JUMP */
+  private lipY: number | null = null;
+  private lipJumpY: number | null = null;
   /** a quick flick that grabbed a trunk keeps the climb going for a moment, so one flick is enough to get on */
   private climbAssist = 0;
   /** same for a liana: the jump press that caught it is not also the leap off it */
@@ -2675,6 +2680,11 @@ export class GameEngine {
     let nearTreeVine: Vine | null = null;
     let nearSwingVine: Vine | null = null;
 
+    // A jump pressed in the late-jump grace past a ledge's end belongs to the jump, and so does the way up: `lip` is the ledge it leaves
+    if (p.climbing || p.hanging || p.isVineSwinging || p.swim) this.lipY = this.lipJumpY = null;
+    if (p.grounded || p.vy >= 0) this.lipJumpY = null;
+    const lip = this.lipJumpY ?? (this.input.state.jumpPressed && !p.grounded && this.coyoteTimer - dt > 0 ? this.lipY : null);
+
     // A liana we are already swinging on stays ours however far it carries us, and no other is in reach meanwhile: the lianas swing on
     // their own (physics.ts), and a neighbour's swing can come within reach of him; it used to be taken for his own (the first match in
     // the list), which threw him across to its swing
@@ -2691,6 +2701,9 @@ export class GameEngine {
 
       if (v.vineType === 'tree_climb') {
         if (v.off || this.knocked > 0) continue;
+        // (standing at a climb's very top a jump is a jump, below; so it is for a moment past the ledge's end, and all the way up: the
+        // climb took it and turned it into the little vault off its top, and he fell. Down alone still takes the climb)
+        if (lip !== null && !p.climbing && lip <= v.topY + 14) continue;
         // (a field vine under a shut gate is not taken from on or over the gate's bough: the wood is between, fieldPlay.ts overShut)
         if (v.field && !p.climbing && this.field?.overShut(v, p.x, p.y)) continue;
       // (a draped pair reaches from beside either strand: vinePair.ts climbReach)
@@ -3204,6 +3217,7 @@ export class GameEngine {
           // (133 ms on Normal, 167 on Easy, on every stage; the early-stage help adds on top: physics.ts FORGIVE)
           // (and a hair over, so a press on the frame that reaches it, 4 frames at 30 fps for 133 ms, still counts)
           this.coyoteTimer = this.forgive.coyote + ASSIST.coyote * assist + 0.001;
+          this.lipY = p.y;
         } else {
           this.coyoteTimer = Math.max(0, this.coyoteTimer - dt);
         }
@@ -9129,6 +9143,7 @@ export class GameEngine {
     const o = mossStep(this.mossPaths, r, { dir: steer, easy: this.easy }, dt);
     // (coyote time as on any ground: a jump pressed a moment after a lip has thrown him still leaves as a jump)
     this.coyoteTimer = this.forgive.coyote + 0.001;
+    this.lipY = p.y;
     if (o.kind === 'on') {
       // (stopped in a valley, rising both ways: no way on; after MOSS.stuck he is set back to the last flag, nothing lost: ruling (A))
       if (r.v === 0 && mossValley(this.mossPaths[r.run], r.s)) {
@@ -9206,6 +9221,8 @@ export class GameEngine {
     // (the one carry rule, ride.ts RIDE.keep: a jump off anything that carries him keeps its sideways speed, so a hop off a drifting log
     // flies on with the log, never dropped dead behind it; still ground carries nothing. Taken once, at the take-off)
     if (p.grounded && this.carryVx) p.vx += this.carryVx * RIDE.keep.x;
+    if (p.grounded) this.lipY = p.y;
+    this.lipJumpY = this.lipY;
     p.grounded = false;
     p.jumpsLeft = 1;
     p.isDoubleJumping = false;
