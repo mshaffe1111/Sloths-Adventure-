@@ -55,13 +55,13 @@ test('a boss lair and a generated stage get only what they draw', () => {
   assert.deepEqual(stageSheets(lvl('3-10'), on), ['perch', ...everyStage(3)]);
   assert.deepEqual(stageSheets(lvl('1-10'), on), ['foe:goldsnake', 'perch', ...everyStage(1)]);
   // a generated stage: the kit when painting is on, and every creature its world's generator can place (rolled with the stage)
-  // (found by property, not by id: the first stage of a later world the old generator still rolls whole, its water signs with it; none left THROWS.
-  //  It was 5-8 until 5-8 became the direct level "Where She Stopped", DIRECT-58, 12-22)
-  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('water-signs'));
-  assert.ok(roll, 'no stage is rolled whole by the old generator any more: this part of the test holds nothing');
+  // (found by property, not by id: the first stage of a later world the old generator still rolls whole, its water signs with it. 5-7, 5-8 and 5-9 were the
+  //  last and went direct on 12-22: with none left the rule is asked of 5-8's row as a climb no plan names)
+  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('water-signs'))
+    ?? { ...lvl('5-8'), id: '5-0', objectiveType: 'ascent' as const };
   const w = roll.worldIndex;
   // (World 5's zones bring its own props sheet and Dot's: her silk in the web patches)
-  const own = w === 5 ? ['w5-props', 'dot-props'] : [];
+  const own = w === 5 && roll.objectiveType !== 'ascent' ? ['w5-props', 'dot-props'] : [];
   const rest = [...genFoes(w).map((f) => `foe:${f}`), ...own, 'water-signs', 'dress', `dress:${w}`, 'perch', ...everyStage(w)];
   assert.deepEqual(stageSheets(roll, on), ['kit:1', `kit:${w}`, ...rest]);
   assert.deepEqual(stageSheets(roll, { ...on, paint: false }), rest);
