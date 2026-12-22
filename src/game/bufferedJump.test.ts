@@ -38,7 +38,7 @@ const STAGE = WEB_STAGE ?? '2-1';
 function webSpot(e: Eng) {
   if (!WEB_STAGE) {
     const pl = e.platforms.filter((q: any) => q.type === 'solid' && q.width < 1200).sort((a: any, b: any) => b.width - a.width)[0];
-    e.currentStage.zones = [{ kind: 'web', x: pl.x, y: pl.y - 120, w: pl.width, h: 160 }];
+    e.currentStage.zones = [{ kind: 'web', x0: pl.x, x1: pl.x + pl.width, top: pl.y - 120, bottom: pl.y + 40, baseY: pl.y, dir: 1, period: 1, warn: 0, active: 1, offset: 0, force: 0 }];
   }
   const spot = spotIn(e.currentStage.zones, e.platforms);
   if (!spot) throw new Error(`${STAGE} has no platform inside a web`);
