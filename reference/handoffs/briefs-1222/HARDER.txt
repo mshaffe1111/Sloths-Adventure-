@@ -1,0 +1,41 @@
+HARDER AS IT GOES (12-22, from the lead; for every World 5 level builder. It comes before anything older in your brief that disagrees.)
+
+MATT'S WORDS, today, typed to the lead:
+10:54 AM: "we should be building in more difficulty as we go now. Because a lot of the previous level 3 and 4s have been a lot of just
+straight running. And now we should be factoring in difficulty as we go through the game."
+10:57 AM: "let's not go back in time and fix again. Let's move forward and not make the same mistakes and start factoring in difficulty levels."
+
+WHAT WAS WRONG IN OUR BAR (the lead's fault, not yours): we counted "0 hits, 0 rescues, every bot first time" as good. On NORMAL that is a level
+that asks nothing. A lost heart or a missed try is wanted now; what stays forbidden is unfair, stuck, or not knowing why.
+
+THE RULE, on NORMAL (Easy stays the cruise it is: same level, the piece's own Easy numbers, a floor under the pit where Normal has none):
+1. NO STRAIGHT RUNNING. From one thing he must DO (a jump that can miss, a timing, a chase, a climb with something on it, a choice under
+   pressure) to the next: at most 2.5 s at a run, about 700 px. Petals, a step up of one ledge, a card or a bough over plain floor do not
+   count. Story rests are named, at most two a level, at most 5 s. (5-8's silent walk is the one exception.)
+2. EVERY PIECE COMES AT LEAST THREE TIMES, AND EACH TIME HARDER: safe (a floor under it), then real (a fall costs), then with something else
+   at the same moment (the trolley comes while the leaves open; the chair follows while the cloth is poured on). Never the same ask twice.
+3. A CRUX. One place in the last third that a first-timer usually misses once or twice before getting it: 15 to 25 s, the level's idea at its
+   fullest, a flag within 2 s before it, the danger readable from the flag. After it a short easy walk out.
+4. A FALL COSTS from the level's second third on: a heart or a try, not a stroll back up. The soft low road stays only in the first third,
+   on Easy, or where it is itself the harder way to a find.
+5. THE BRAVE WAY: one optional way per level, plainly harder, with the best find on it.
+6. FAIR: everything is taught first, reads before it bites, and can be done by a child who watches. No blind jumps, no faster cards, no
+   tighter thumbs than the piece's own proven window.
+
+HOW HARD, BY LEVEL (Normal; tries lost = hearts lost + falls + put-backs per run, median of seeds 1 to 12; every bot must still finish):
+            first-timer child ("kid")    grown-up ("adult")
+  5-1             1 to 2                      0 to 1
+  5-2             2                           0 to 1
+  5-3             2 to 3                      1
+  5-4             3                           1
+  5-5             3 to 4                      1 to 2
+  5-6             4                           2
+  5-7             5                           2
+  5-8             2 to 3 (the quiet one)      1
+  5-9             5 to 6                      2 to 3
+No single spot takes more than half of a level's lost tries, and none takes a bot more than 5 tries. "expert" may lose 0.
+On EASY: kid 0 to 1. If your piece's own test calls a lost heart "bad", that is the piece's fairness toy and stays; your LEVEL is judged by this table.
+
+WHAT TO DO NOW: list your straight runs over 700 px and your beats that cost nothing (one line each), change the level, run the bots, and write in
+your report: the list before and after, the tries lost per bot and where. Do it in the pass you are in, not as a second pass. If a piece cannot be
+made hard fairly, say which and why the same hour. A level that is ready but easy is not ready.
