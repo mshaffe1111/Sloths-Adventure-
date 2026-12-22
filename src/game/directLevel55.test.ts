@@ -66,9 +66,28 @@ test('what a post costs: the first nothing, each one after it more than the one 
     const next = Math.min(...flags.filter((x) => x > posts[0].x));
     for (let x = posts[0].x; x < next; x += 20) assert.ok(all(s, 'floors').some((f) => x >= f.x0 && x <= f.x1), `${s}: a drop at ${x}`);
     const rests = [X.spawn, ...flags, ...posts.filter((p) => !p.wilted).map((p) => p.x)].sort((a, b) => a - b);
-    rests.slice(1).forEach((x, i) => assert.ok(x - rests[i] <= 2300, `${s}: ${rests[i]} to ${x}`));
+    // (the crux is the one longer way: from the bare tree's foot over both pots and the leap, for whoever plants nothing. The lead, 12-22)
+    rests.slice(1).forEach((x, i) => assert.ok(x - rests[i] <= (rests[i] === X.flags.foot ? 3400 : 2300), `${s}: ${rests[i]} to ${x}`));
+    // (nobody is ever sent back to a place with no floor)
+    for (const q of [...all(s, 'flags'), ...posts]) assert.ok(all(s, 'floors').some((f) => f.y === q.floor && q.x - 40 >= f.x0 && q.x + 40 <= f.x1), `${s}: the rest at ${q.x} has no floor`);
     for (const p of posts.filter((q) => q.wilted)) assert.ok(flags.some((x) => x < p.x && p.x - x <= POST.back), `${s}: a plain flag before the wilted post at ${p.x}`);
   }
+});
+
+test('no hollow holds him: whoever drops into one of the first gaps climbs out the far side with two jumps', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const F = L(s).beats[0].floors!;
+    const hollows = F.filter((f, i) => i > 0 && i < F.length - 1 && F[i - 1].y < f.y - 100 && F[i + 1].y < f.y - 100);
+    assert.equal(hollows.length, 2);
+    for (const h of hollows) {
+      const sim = new RealPlay('5-5', 1);
+      sim.safe = false;
+      sim.stand(h.x0 + 40, h.y);
+      let out = false;
+      for (let k = 0; k < 8 && !out; k++) for (let i = 0; i < 40 && !out; i++) { sim.frame({ right: true, press: i === 6 || i === 15, jump: i >= 6 && i < 30 }); out = sim.p.grounded && sim.p.x > h.x1 && sim.p.y < h.y - 100; }
+      assert.ok(out, `${s}: the hollow at ${h.x0} holds him`);
+    }
+  });
 });
 
 test('the plant card is only for whoever carries an orchid: with none, the wilted post says nothing', () => {
@@ -108,8 +127,8 @@ test('nothing that rests or shuts can be skipped: with the pots at rest, the lea
   for (const s of SETTINGS) played(s, () => {
     const B = (n: string) => L(s).beats.find((b) => b.name.startsWith(n))!;
     const gaps: Array<[string, number, number, number]> = [
-      ['the first breath', B('3b').x0, Y.second, 5870], ['the three notes', B('4b').x0, Y.perch, B('4c').x0], ['the third pot', B('5b').x0, Y.third, 11060], ['the two notes', 11270, Y.third - 80, 11600],
-      ['the first pot', B('7a').x0, Y.wilted, B('7a').x1], ['the second pot', B('7c').x0, Y.islet, B('7c').x0 + 480], ['the last baskets', B('7d').x0, Y.mid, B('7d').x1], ['the tune come back', B('7g').x0, Y.top, B('7h').x0 - 300],
+      ['the pot over nothing', 5600, Y.low, 6080], ['the three notes', B('4b').x0, Y.perch, B('4c').x0], ['the third pot', B('5b').x0, Y.third, 10040], ['the two notes', 10250, Y.third - 130, 10580], ['the baskets over nothing', B('4d').x0, Y.soft, B('4d').x1],
+      ['the first pot', B('7a').x0, Y.wilted, B('7a').x1], ['the second pot', B('7c').x0, Y.islet, B('7c').x0 + 480], ['the last baskets', B('7d').x0, Y.mid, B('7d').x1], ['the tune come back', B('8a').x0 + 420, Y.top, B('8b').x0 - 300],
     ];
     for (const [name, lip, floor, far] of gaps) { const x = flownOver(s, lip, floor); console.log(`${s}: ${name}: furthest ${Math.round(x)}, far side ${far}`); assert.ok(x < far - 20, `${s}: ${name} is flown over from ${lip}: down at ${Math.round(x)}, its far side ${far}`); }
   });
@@ -130,12 +149,12 @@ test('Easy is never harder: the same posts, pots, notes and flags; every floor a
   assert.ok(BASKET.wEasy > BASKET.w);
 });
 
-test("the game's own checks on both settings; 90 to 130 petals, every one within reach", () => {
+test("the game's own checks on both settings; 55 to 90 petals (the lead, 12-22: only the ones that show a jump or a ride), every one within reach", () => {
   for (const s of SETTINGS) played(s, () => {
     const st = withGoals(generateStage(cfg(), s));
     assert.deepEqual(validateStage(st).errors, [], s);
     assert.deepEqual(pickupCheck(st), [], s);
     const n = st.collectibles.filter((c) => c.type === 'flower').length;
-    assert.ok(n >= 90 && n <= 130, `${s}: ${n} petals`);
+    assert.ok(n >= 55 && n <= 90, `${s}: ${n} petals`);
   });
 });
