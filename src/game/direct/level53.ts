@@ -39,7 +39,7 @@ const bridgeW = (n: number) => n * JELLY.w + (n - 1) * JELLY.gap + 2 * AIR;
 const HORIZON: ReadonlyArray<readonly ['fork' | 'spoon' | 'teapot' | 'cup' | 'cakes', number, number, number, boolean?]> = [
   ['fork', 1000, 1260, 520], ['teapot', 2700, 1260, 440], ['cakes', 5200, 1260, 520], ['fork', 7700, 1260, 680, true], ['cup', 10000, 1260, 460], ['spoon', 12500, 1330, 700],
   ['cakes', 14900, 1330, 500, true], ['cup', 16700, 1400, 520], ['cakes', 21500, 1680, 720], ['fork', 23300, 1640, 1000, true],
-  ['spoon', 28000, 1700, 1000], ['teapot', 30300, 1300, 600, true], ['fork', 32300, 1560, 980],
+  ['spoon', 28900, 1700, 1000], ['teapot', 30600, 1300, 600, true], ['fork', 32300, 1560, 980],
 ];
 
 export function build53(s: Setting): { layout: DirectLayout; line: Array<[number, number, number, boolean]> } {
@@ -214,7 +214,7 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
   tiers('4g the home side', [[340, 0], [230, -84]], (t) => ({ flags: [f(t[1].x + 80, t[1].y)], sniffs: [{ x: t[0].x + 190, floor: t[0].y, take: 2 }], petals: [petal(t[0].x + 190, t[0].y, 116)] }));
   // 5 SLEEPING BEETLES: one on cake; then three on their own cakes. FROM HERE A FALL COSTS (Normal)
   drop('4g the last learning gap', 114, 0, false);
-  road('5a the first shell', 620, 0, true, (at, y) => ({ beetles: [{ x: at(200), floor: y }], flags: [f(at(400), y)], petals: [petal(at(200), y - 64, 60)] }));
+  road('5a the first shell', 620, 0, true, (at, y) => ({ beetles: [{ x: at(200), floor: y }], flags: [f(at(400), y)], says: [{ x: at(430), text: LINES_53.beetle, story: 'Dot' }], petals: [petal(at(200), y - 64, 60)] }));
   const top5 = shells('5a shells over the drop', [54, 60, 66, 58]);
   // 5b CREAM AT THE EDGE: he may not stop on it, so he looks before it. THE BRAVE WAY over it: a shell up to the bough, then crumbling shelves
   {
@@ -223,7 +223,7 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
     push({
       name: "5b the cream's edge", x0, x1,
       cloths: [{ x0, x1: at(bank), y, cake: true }, ...low(at(bank), isle), { x0: isle, x1: isle + mid, y, cake: true }, ...low(isle + mid, x1)],
-      beetles: [{ x: at(270), floor: y, flip: true }], flags: [f(at(110), y)], says: [{ x: at(40), text: LINES_53.beetle, story: 'Dot' }],
+      beetles: [{ x: at(270), floor: y, flip: true }], flags: [f(at(110), y)],
       cream: soft([at(460), at(630), y], [isle + 65, isle + 265, y]),
       floors: [{ x0: at(350), x1: at(620), y: up, style: 'branch', thin: 24 }, ...[720, 930, 1130].map((dx, i) => ({ x0: at(dx), x1: at(dx + 120), y: up - [6, 24, 10][i], style: 'branch' as const, thin: 24, crumble: true as const }))],
       petals: [petal(at(270), y - 64, 60), petal(at(490), up), petal(at(990), up, 90), petal(isle + mid + far / 2, y, 175)],

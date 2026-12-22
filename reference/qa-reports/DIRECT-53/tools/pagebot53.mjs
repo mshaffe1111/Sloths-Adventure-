@@ -79,6 +79,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           r.after();
           lastXY = { x: P.player.x, y: P.player.y };
           PB.frames++;
+          if (window.__TR && P.player.x > window.__TR[0] && P.player.x < window.__TR[1] && (PB.tr ??= []).length < 90) { const q = P.player, i = P.input.state, f = P.w5?.feast; PB.tr.push(`${P.gameTime.toFixed(2)} ${q.x.toFixed(0)},${q.y.toFixed(0)} v${q.vx.toFixed(0)} ${q.grounded ? 'G' : '.'} pad ${pad.left ? 'L' : ''}${pad.right ? 'R' : ''}${pad.jump ? 'J' : ''}${pad.jumpHeld ? 'j' : ''} in ${i.left ? 'L' : ''}${i.right ? 'R' : ''}${i.jumpPressed ? 'J' : ''}${i.jumpHeld ? 'j' : ''} sniff ${f?.held ? f.sniffing?.t.toFixed(2) : '-'} ${r.pause?.why ?? ''} ${r.mode ?? ''}`); }
           if (P.exitTotemReached) PB.done = 'shrine';
           else if (r.sealedT > 3) PB.done = 'sealed door';
           else if (r.end === 'stranded') PB.done = 'stranded';
@@ -98,6 +99,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
     }
   })();
 }, [setting, stage, bot, setting, seed]);
+if (process.env.PB_TRACE) await ctx.addInitScript((q) => { window.__TR = q; }, process.env.PB_TRACE.split(',').map(Number));
 const page = await ctx.newPage();
 const errs = [];
 page.on('pageerror', (e) => { errs.push(e.message.slice(0, 200)); console.log('PAGEERROR', e.message.slice(0, 200)); });
@@ -128,7 +130,7 @@ while (Date.now() - t0 < 600 * 1000) {
   if (st.done) { await sleep(4000); break; }
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
-const det = await page.evaluate(() => ({ lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
+const det = await page.evaluate(() => ({ lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, tr: window.__PB.tr, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
 const lastSt = log[log.length - 1];
 fs.writeFileSync(`${out}/log.json`, JSON.stringify({ log, said, errs, cerrs, det }, null, 1));
 console.log(JSON.stringify({ stage, bot, setting, orient, wall: Math.round((Date.now() - t0) / 1000), end: lastSt?.done, g: lastSt?.g, x: lastSt?.x, exitX: lastSt?.exitX, lost: det.lives, hits: det.hits?.length, rescues: lastSt?.rescues, rescueWhy: det.rescueWhy, taps, pageErrors: errs.length, consoleErrors: cerrs.length, err: lastSt?.err, plats: lastSt?.plats, endText: (det.text || '').replace(/\s+/g, ' ').slice(0, 160) }));
