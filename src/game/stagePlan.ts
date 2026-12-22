@@ -132,10 +132,14 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Nothing Climbs My Cliffs', 'Her spire turns as you climb. Round and round, up to her door.'),
   ],
   5: [
-    S('sprint', 'The Loveliest Place', 'Run through the loveliest place on the road. Do not stop.'),
-    S('stealth', "Don't Sit", 'POKEY. DON\'T SIT. Stay hidden and keep moving.'),
-    S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
-    S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
+    // (5-1 is a direct level (direct/level51.ts): a stroll over bark, soft things beside the way; the shrine alone opens its exit)
+    S('sprint', "Don't Sit", 'Meeca cut a rule in the bark. Stroll on, and mind the cushions.'),
+    // (5-2 is a direct level (direct/level52.ts): the polite chairs that creep up behind him; the shrine alone opens its exit)
+    S('sprint', 'Manners', "The chairs have lovely manners. Don't turn your back on them."),
+    // (5-3 is a direct level (direct/level53.ts): a feast at bug size; the shrine alone opens its exit)
+    S('sprint', 'Not One Crumb', 'The feast is as big as a forest. Not one crumb.'),
+    // (5-4 is a direct level (direct/level54.ts): leaves that open in a tune; the shrine alone opens its exit)
+    S('sprint', 'The Leaf Song', 'The web has a tune in it. Listen, then walk.'),
     S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
     S('relic_hunt', 'Where She Ran', 'She got away from them here, for one night. Follow where she ran.'),
     S('stealth', "Don't Touch the Silk", 'Every thread hums. Keep out of sight.'),

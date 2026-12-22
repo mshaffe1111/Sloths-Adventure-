@@ -539,6 +539,12 @@ export function carvingTrunk(c: Carving): { piece: ArtPiece; w: number; h: numbe
   return { piece, w: w5Width(piece, h), h, flip: takeAt(c.x, 2) === 1 };
 }
 
+/** a carving's trunk made in its light before play, and drawn once (its upload too): stageReady.ts */
+export function warmCarving(ctx: CanvasRenderingContext2D, c: Carving, bark: string | null): void {
+  const tr = bark ? carvingTrunk(c) : null;
+  if (tr) drawW5(ctx, tr.piece, 0, 0, 2, { tint: bark });
+}
+
 /** how far each scratched character reaches along the line, as a share of the letter height */
 const carvedAdv = (ch: string) => (ch === ' ' ? 0.5 : ch === '.' || ch === ',' ? 0.42 : ch === "'" ? 0.34 : ch === '!' ? 0.46 : 0.82);
 /** a line of scratched letters' width at letter height `size` */
@@ -559,11 +565,12 @@ export function carvingBox(c: Carving, m = 14): { x0: number; y0: number; x1: nu
  * scratch alphabet (w5Art.ts drawScratch), each letter cut on its own: a dark groove, the pale wood inside it, every letter a little
  * off its line, tilted, bigger or smaller, the lines running downhill, and here and there a stroke gone over twice where the pin
  * slipped. The same words always shake the same way (shakyLetters is seeded), so nothing shimmers. Crisp at any size, no font.
+ * `bark`: the light its trunk stands in (w5LightLook.ts barkAt); the words stay as they are, to be read.
  */
-export function drawCarving(ctx: CanvasRenderingContext2D, c: Carving, seed: number) {
+export function drawCarving(ctx: CanvasRenderingContext2D, c: Carving, seed: number, bark: string | null = null) {
   const size = c.size ?? 34;
   const tr = carvingTrunk(c);
-  if (c.trunk && !(tr && w5ArtReady() && drawW5(ctx, tr.piece, c.x, c.trunk.ground, tr.w, { flip: tr.flip }))) {
+  if (c.trunk && !(tr && w5ArtReady() && drawW5(ctx, tr.piece, c.x, c.trunk.ground, tr.w, { flip: tr.flip, tint: bark }))) {
     const { ground, w, h } = c.trunk;
     ctx.save();
     ctx.beginPath();
@@ -858,7 +865,10 @@ export function drawThread(ctx: CanvasRenderingContext2D, x0: number, x1: number
 }
 
 /** a liana made of silk (World 5's silk lines): a pale, shining strand with a few dew beads, swung about its top */
-export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number }, ang: number, t: number) {
+export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number; slip?: { thin: number } }, ang: number, t: number) {
+  // (ENG-W5E: a line about to let go draws out thin and pale, trembling)
+  const thin = v.slip?.thin ?? 0;
+  if (thin > 0) ang += Math.sin(t * 60) * 0.006 * thin;
   const len = v.bottomY - v.topY;
   const tipX = v.x + Math.sin(ang) * len;
   const tipY = v.topY + Math.cos(ang) * len;
@@ -868,7 +878,7 @@ export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; to
   ctx.lineCap = 'round';
   for (const [c, lw] of [['rgba(255, 236, 190, 0.45)', 11], ['rgba(70, 50, 90, 0.75)', 7], ['#fbf6ff', 4.4], ['rgba(255, 255, 255, 0.95)', 1.6]] as const) {
     ctx.strokeStyle = c;
-    ctx.lineWidth = lw;
+    ctx.lineWidth = lw * (1 - 0.72 * thin);
     ctx.beginPath();
     ctx.moveTo(v.x, v.topY);
     ctx.quadraticCurveTo(midX, midY, tipX, tipY);
@@ -960,28 +970,6 @@ export function drawSilkSheet(ctx: CanvasRenderingContext2D, x0: number, x1: num
     ctx.arc(lx, bottom - 26 + Math.sin(t * 0.8 + lx * 0.05) * 3, 6, 0, Math.PI);
     ctx.fill();
   }
-  ctx.restore();
-}
-
-/**
- * silk creeping up Pokey (feet at x, y), `silk` 0..1 of the way: a pale veil over him as it thickens, strands tying him to the ground,
- * and wraps of thread from the ground up, each with a dark edge so it reads in the golden light. QA v198 could not see it on him (the
- * thin white loops were lost against his fur and the gold), so being stuck seemed to come from nowhere.
- */
-export function drawSilkOnPokey(ctx: CanvasRenderingContext2D, x: number, y: number, silk: number, t: number) {
-  if (silk <= 0.02) return;
-  const k = Math.min(1, silk);
-  // painted (Matt 2026-10-29, repeating effects are painted; it was a code veil, strands and stroked wrap rings): the web splat pinning
-  // his feet to the ground, and the cocoon's wrapped silk (bossFx.ts) climbing him from the feet up as it takes hold, breathing a touch
-  drawFx(ctx, 'webSplat', x, y + 3, 54 + 30 * k, { ay: 0.6, alpha: Math.min(1, k * 2.2) * 0.95 });
-  const ch = 96, cw = 50;
-  const top = y + 2 - (8 + 58 * k);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(x - cw, top, cw * 2, y + 6 - top);
-  ctx.clip();
-  // (the cocoon's top tenth is its thread: kept above the clip, so only the wrapped body shows)
-  drawFx(ctx, 'cocoon', x, y + 6, cw * (1 + 0.02 * Math.sin(t * 2.2)), { h: ch, ay: 1, alpha: 0.55 + 0.35 * k });
   ctx.restore();
 }
 
@@ -1557,7 +1545,7 @@ function w5LightFor(ctx: CanvasRenderingContext2D, mood: 'gold' | 'dusk' | 'twil
   return L;
 }
 /** the view (0, 0, vw, vh) filled with a unit gradient laid at (x, y), turned by ang and scaled by s */
-function fillView(ctx: CanvasRenderingContext2D, g: CanvasGradient, vw: number, vh: number, x: number, y: number, ang: number, s: number) {
+export function fillView(ctx: CanvasRenderingContext2D, g: CanvasGradient, vw: number, vh: number, x: number, y: number, ang: number, s: number) {
   ctx.beginPath();
   ctx.rect(0, 0, vw, vh);
   ctx.save();

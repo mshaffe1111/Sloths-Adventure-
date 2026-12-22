@@ -55,6 +55,9 @@ export type ZoneKind = 'spore' | 'wind' | 'geyser' | 'bolt' | 'web' | 'tide' | '
 
 export interface Zone {
   kind: ZoneKind;
+  /** a wind lane drawn without its direction arrow (the glide-in's lane, engine.ts startArrive: World 4's teaching mark for a gust lane
+   *  would read as an instruction on an arrival, the lead 12-21) */
+  arrow?: false;
   /** the box, in world px */
   x0: number;
   x1: number;

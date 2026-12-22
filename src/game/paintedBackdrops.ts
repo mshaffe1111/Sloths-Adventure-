@@ -88,6 +88,7 @@ export function setBackdropStage(stageId: string | null): void {
   const world = Number(/^(\d+)-/.exec(stageId ?? '')?.[1] ?? 0);
   if (!world) return;
   const stem = backdropStem(world, stageId);
+  onlyStage(stem);
   if (stemFor(world) === stem) return;
   shown.set(world, stem);
   listeners.forEach((fn) => fn(world));
@@ -207,14 +208,31 @@ export function setsToDrop(order: readonly string[], keep: string, keepWorlds = 
   return drop;
 }
 
+const goneListeners = new Set<(set: PaintedSet) => void>();
+/** told of each set let go, so what was made from it is freed with it (scenery.ts: its fitted copies, about as big again) */
+export function onSetGone(fn: (set: PaintedSet) => void): () => void {
+  goneListeners.add(fn);
+  return () => goneListeners.delete(fn);
+}
+function drop(k: string): void {
+  const set = ready.get(k);
+  if (!set) return;
+  ready.delete(k);
+  const w = worldOf(k);
+  if (ownMid(k) && ![...ready.keys()].some((q) => worldOf(q) === w && ownMid(q))) canopyReady.delete(w);
+  if (![...ready.keys()].some((q) => worldOf(q) === w)) canopyReady.delete(-w);
+  goneListeners.forEach((fn) => fn(set));
+  listeners.forEach((fn) => fn(w));
+}
+/** a stage starts: it draws its own set and no other. The last stage's stayed beside it, with its fits about 100 MB (the menus and the
+ *  stories load theirs again when they are shown, as they do the first time) */
+function onlyStage(stem: string): void {
+  for (const k of [...ready.keys()]) if (k !== stem) drop(k);
+}
+
 /** drop the sets setsToDrop names (the Map keeps the order of use); `keep`, the one just decoded, is never dropped */
 function trim(keep: string) {
-  for (const k of setsToDrop([...ready.keys()], keep)) {
-    ready.delete(k);
-    const w = worldOf(k);
-    if (ownMid(k) && ![...ready.keys()].some((q) => worldOf(q) === w && ownMid(q))) canopyReady.delete(w);
-    listeners.forEach((fn) => fn(w));
-  }
+  for (const k of setsToDrop([...ready.keys()], keep)) drop(k);
 }
 
 /**
@@ -234,6 +252,43 @@ export function paintedFor(world: number, load = true): PaintedSet | null {
   if (load) loadSet(stem);
   return null;
 }
+
+// ---- ENG-LIGHT: a level whose light passes from one set to another by his x (w5LightRow.ts, scenery.ts setLightBackdrop)
+
+/** one set by name, counted as used; null while it decodes (asked for now) or when it will not come (setFailed) */
+export function setNamed(stem: string): PaintedSet | null {
+  const hit = ready.get(stem);
+  if (!hit) {
+    loadSet(stem);
+    return null;
+  }
+  ready.delete(stem);
+  ready.set(stem, hit);
+  return hit;
+}
+export const setFailed = (stem: string): boolean => failed.has(stem) || !urlFor(stem, 'far');
+/** resolves once these sets are decoded, or have failed */
+export function setsReady(stems: readonly string[]): Promise<void> {
+  if (typeof Image === 'undefined') return Promise.resolve();
+  return Promise.all(stems.map((stem) => {
+    loadSet(stem);
+    return ready.has(stem) || setFailed(stem) ? null : new Promise<void>((res) => settled.set(stem, [...(settled.get(stem) ?? []), res]));
+  })).then(() => {});
+}
+/** this world shows this set from now on; the caller has the strips in hand, so nobody is told to build them again */
+export function showNamed(world: number, stem: string): void {
+  shown.set(world, stem);
+}
+/** let go of every set of this world but these; the sets let go (the caller frees what it made from them) */
+export function keepOnly(world: number, stems: readonly string[]): PaintedSet[] {
+  const out: PaintedSet[] = [];
+  for (const [k, v] of [...ready]) if (worldOf(k) === world && !stems.includes(k)) {
+    ready.delete(k);
+    out.push(v);
+  }
+  return out;
+}
+// ---- end ENG-LIGHT
 
 /** the decoded strips a world shows now, without loading them or counting as a use */
 export const peekPainted = (world: number): PaintedSet | null => ready.get(stemFor(world)) ?? null;
@@ -256,10 +311,13 @@ export interface CanopySet {
 const canopyReady = new Map<number, CanopySet>();
 const canopyLoading = new Map<number, Promise<void>>();
 const canopyFailed = new Set<number>();
-const canopyUrl = (world: number, part: 'mid' | 'near') => FILES[`../assets/backdrops/w${world}c-${part}.webp`] ?? null;
+/** (ENG-W5C: the CROWN strips a stage asks for by its own row (DirectLayout.crown), w<world>crown-*, are kept beside a world's canopy ones under
+ *  its number made negative: a world may have both, and only a stage that asks shows them) */
+const canopyUrl = (key: number, part: 'mid' | 'near') => FILES[`../assets/backdrops/w${key < 0 ? `${-key}crown` : `${key}c`}-${part}.webp`] ?? null;
 
 /** the canopy strips for a world if it has them and they are decoded; otherwise null (and they start loading) */
-export function canopyFor(world: number): CanopySet | null {
+export function canopyFor(world: number, asked = false): CanopySet | null {
+  if (asked) world = -world;
   const hit = canopyReady.get(world);
   if (hit) return hit;
   void loadCanopy(world);
@@ -267,10 +325,10 @@ export function canopyFor(world: number): CanopySet | null {
 }
 
 /** start decoding a world's canopy strips (they go with the world's own middle strip); resolves when they are in, or will not come */
-function loadCanopy(world: number, stem = stemFor(world)): Promise<void> {
+function loadCanopy(world: number, stem = stemFor(Math.abs(world))): Promise<void> {
   if (canopyReady.has(world)) return Promise.resolve();
   // the canopy strips go with the world's own middle strip: none for a world whose strips were dropped, or a set with its own middle
-  if (!ready.has(stem) || !ownMid(stem)) return Promise.resolve();
+  if (!ready.has(stem) || !(world < 0 || ownMid(stem))) return Promise.resolve();
   const mu = canopyUrl(world, 'mid'), nu = canopyUrl(world, 'near');
   if (!mu || !nu || canopyFailed.has(world) || typeof Image === 'undefined') return Promise.resolve();
   const going = canopyLoading.get(world);
@@ -285,7 +343,7 @@ function loadCanopy(world: number, stem = stemFor(world)): Promise<void> {
     .then(() => {
       measureInk(mid);
       measureInk(near);
-      if ([...ready.keys()].some((q) => worldOf(q) === world && ownMid(q))) canopyReady.set(world, { mid, near, at: now() });
+      if ([...ready.keys()].some((q) => worldOf(q) === Math.abs(world) && (world < 0 || ownMid(q)))) canopyReady.set(world, { mid, near, at: now() });
     })
     .catch(() => { canopyFailed.add(world); /* the ground strips stay */ })
     .finally(() => canopyLoading.delete(world));

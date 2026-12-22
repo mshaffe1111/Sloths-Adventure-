@@ -172,12 +172,13 @@ const chainWindow = (A: SwingVine, B: SwingVine) => pressWindow(A, (c, t) => can
 /** to a ledge: landing on its top */
 const ledgeWindow = (A: SwingVine, to: Platform) => pressWindow(A, (c, _t, prevY) => c.vy >= 0 && prevY <= to.y + 14 && c.y >= to.y && c.x > to.x + 10 && c.x < to.x + to.width);
 
-/** every stage with swinging vines, on its first three rolls, as the engine gives them their swings */
+/** every stage with swinging vines, on its first five rolls, as the engine gives them their swings (three until 12-22: 5-4 going hand-made took its
+ *  chains and left 19 of them, under the guard; more rolls, never a lower guard) */
 function vineStages(): Array<{ id: string; seed: number; vines: Vine[]; platforms: Platform[] }> {
   const out: Array<{ id: string; seed: number; vines: Vine[]; platforms: Platform[] }> = [];
   const configs = [...generateAllLevels().filter((c) => c.objectiveType !== 'boss_lair'), levelConfig(MEECA_STAGE_ID)];
   for (const c of configs) {
-    for (const seed of [1, 2, 3]) {
+    for (const seed of [1, 2, 3, 4, 5]) {
       setLayoutVariant(seed);
       const st = generateStage({ ...c, unlocked: true });
       setLayoutVariant(null);

@@ -1,0 +1,16 @@
+w5bshoot overlap at 2cfe4e6ac (main tree, code = 7558a0a81)
+upright normal 5-85
+shot o1-pot-walked-up-from-its-soil-side-upright.png {"x":547,"y":900,"g":true} {"x":547,"vx":0,"g":true,"x0":496,"x1":528,"piece":"pot","y":900}
+shot o2-pot-walked-up-from-its-round-side-upright.png {"x":477,"y":900,"g":true} {"x":477,"vx":0,"g":true,"x0":496,"x1":528,"piece":"pot","y":900}
+shot o3-cup-walked-up-from-its-saucer-side-upright.png {"x":833,"y":900,"g":true} {"x":833,"vx":0,"g":true,"x0":852.4,"x1":880.6,"piece":"cup","y":900}
+shot o4-rugB-walked-up-from-its-right-upright.png {"x":1283,"y":900,"g":true} {"x":1283,"vx":0,"g":true,"x0":1205.8,"x1":1263.8,"piece":"rugB","y":900}
+shot o5-rugA-walked-up-from-its-left-upright.png {"x":1132,"y":900,"g":true} {"x":1132,"vx":0,"g":true,"x0":1151,"x1":1209,"piece":"rugA","y":900}
+sideways normal 5-85
+shot o1-pot-walked-up-from-its-soil-side-sideways.png {"x":547,"y":900,"g":true} {"x":547,"vx":0,"g":true,"x0":496,"x1":528,"piece":"pot","y":900}
+shot o2-pot-walked-up-from-its-round-side-sideways.png {"x":477,"y":900,"g":true} {"x":477,"vx":0,"g":true,"x0":496,"x1":528,"piece":"pot","y":900}
+shot o3-cup-walked-up-from-its-saucer-side-sideways.png {"x":833,"y":900,"g":true} {"x":833,"vx":0,"g":true,"x0":852.4,"x1":880.6,"piece":"cup","y":900}
+shot o4-rugB-walked-up-from-its-right-sideways.png {"x":1283,"y":900,"g":true} {"x":1283,"vx":0,"g":true,"x0":1205.8,"x1":1263.8,"piece":"rugB","y":900}
+shot o5-rugA-walked-up-from-its-left-sideways.png {"x":1132,"y":900,"g":true} {"x":1132,"vx":0,"g":true,"x0":1151,"x1":1209,"piece":"rugA","y":900}
+shots 10
+no page errors
+EXIT 0

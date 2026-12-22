@@ -1,0 +1,35 @@
+tests importing dotTips.ts + W5 line/guide tests at b388cae9a, one process each
+=== src/game/dotTips.test.ts
+# pass 14
+# fail 0
+=== src/game/chimeOnce.test.ts
+# pass 5
+# fail 0
+=== src/game/dotLamp.test.ts
+# pass 9
+# fail 0
+=== src/game/fernPiece.test.ts
+# pass 12
+# fail 0
+=== src/game/gustOnce.test.ts
+# pass 4
+# fail 0
+=== src/game/playerText.test.ts
+# pass 82
+# fail 0
+=== src/game/queueLaid.test.ts
+# pass 10
+# fail 0
+=== src/game/beadLine.test.ts
+# pass 4
+# fail 0
+=== src/game/stormRow.test.ts
+# pass 15
+# fail 0
+=== src/game/directLevel43.test.ts
+# pass 6
+# fail 0
+=== src/game/directLevel44.test.ts
+# pass 12
+# fail 0
+=== src/game/gen2/darkBots.test.ts
