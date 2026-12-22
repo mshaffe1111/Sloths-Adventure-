@@ -184,6 +184,8 @@ function bake(s: SpireSpec): Baked | null {
 export function spireArtRelease(): void {
   for (const p of baked ? [baked.rock, baked.shade, ...(baked.crown ?? []), ...(baked.ledges ?? [])] : []) drop(p);
   baked = null;
+  if (round) round.cv.width = round.cv.height = 0;
+  round = null;
 }
 
 /** where the view is: the spire's axis on the screen and the camera (CSS px), and the device px per world px */
@@ -317,6 +319,73 @@ function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, i
   if (dark) ctx.globalAlpha = 1;
 }
 
+/**
+ * THE WALL AS THE VIEW SEES IT NOW, ONE TILE OF IT (ENG-SPIREFOOT job 3): the same stone lies on every row of the wall and a slice's shear
+ * goes by its angle alone, so the round, shaded wall repeats every WALL_H straight down the screen. One tile's height is laid round here, at
+ * the view's own device px, only when the spire turns (or the view's size does), and copied down the view on whole px; laid round over the
+ * whole view every frame, it was a third of 4-9's upright frame. The canvas is opaque: `h` rows are exactly one repeat, so copies meet with
+ * no seam (WALL_H at the view's scale is not a whole number of px: the tile is laid to the nearest whole one, `h`)
+ */
+interface RoundTile { cv: HTMLCanvasElement; g: CanvasRenderingContext2D; h: number; centre: number; k: number; axis: number; rock: Pic | null }
+let round: RoundTile | null = null;
+/** the wall's own view into the tile (reused: no allocation in a frame) */
+const roundView: SpireView = { centre: 0, camY: 0, axis: 0, vw: 0, vh: 0, k: 1 };
+function roundTile(s: SpireSpec, v: SpireView, b: Baked, L: number, w: number): RoundTile {
+  const h = Math.round(WALL_H * v.k);
+  if (!round || round.cv.width !== w || round.cv.height !== h) {
+    const cv = round?.cv ?? canvas(w, h);
+    cv.width = w;
+    cv.height = h;
+    round = { cv, g: cv.getContext('2d', { alpha: false })!, h, centre: NaN, k: v.k, axis: v.axis, rock: null };
+  }
+  const r = round;
+  if (r.centre === v.centre && r.k === v.k && r.axis === v.axis && r.rock === b.rock) return r;
+  r.centre = roundView.centre = v.centre;
+  r.k = roundView.k = v.k;
+  r.axis = v.axis;
+  r.rock = b.rock;
+  roundView.axis = v.axis - L / v.k;
+  // (each slice from its own lifted top, on past the tile's foot by the most a side is lifted, and a little: every px of the tile is laid)
+  const rows = WALL_H + s.r * TILT_SIN + 2;
+  r.g.setTransform(1, 0, 0, 1, 0, 0);
+  r.g.imageSmoothingQuality = 'low';
+  stampRound(r.g, s, roundView, b.rock, 0, (rows * h) / WALL_H, 0, rows * TS, false);
+  r.g.drawImage(b.shade, 0, 0, b.shade.width, 1, 0, 0, w, h);
+  return r;
+}
+
+/** where the tile's copies lie (device px): every copy is `h` from the next, all held to ONE line of the wall, the tile's line nearest the
+ *  view's middle, on the whole px nearest its own place; so the wall is one piece, never two copies a px apart. The first copy's top at or
+ *  above `from` */
+export function copyTop(ringY: number, camY: number, vh: number, k: number, h: number, from: number): number {
+  const mid = camY + vh / 2, line = ringY + Math.round((mid - ringY) / WALL_H) * WALL_H, at = Math.round((line - camY) * k);
+  return at - Math.ceil((at - from) / h) * h;
+}
+
+/** the wall from yA to yB (world px; yA is the rock's top where that is in the view) between L and Rr (device px), shaded */
+function drawWall(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: Baked, L: number, Rr: number, yA: number, yB: number): void {
+  const k = v.k, w = Rr - L, t = roundTile(s, v, b, L, w), lift = s.r * TILT_SIN;
+  const end = Math.min(Math.round((yB - v.camY) * k), Math.ceil(v.vh * k)), topPx = (s.top - v.camY) * k;
+  let from = 0;
+  if (topPx > 0) {
+    // (the rock's own top is in the view: it is curved, so the wall is laid round from it down to the first of the tile's lines clear of the
+    //  curve, on the copies' own px, and the copies go on from that line)
+    const c0 = copyTop(s.ringY, v.camY, v.vh, k, t.h, 0), clear = topPx + lift * k;
+    from = Math.min(end, c0 + Math.ceil((clear - c0) / t.h) * t.h);
+    const per = t.h / WALL_H, v0 = ((((s.top - s.ringY) % WALL_H) + WALL_H) % WALL_H), top = c0 + Math.round((topPx - c0 - v0 * per) / t.h) * t.h + v0 * per;
+    const tall = from - top + lift * k + 2;
+    stampRound(ctx, s, v, b.rock, top, tall, v0 * TS, (tall / per) * TS, false, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
+    const S0 = Math.round(topPx - lift * k);
+    ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, w, from - S0);
+  }
+  ctx.imageSmoothingEnabled = false;
+  for (let y = copyTop(s.ringY, v.camY, v.vh, k, t.h, from); y < end; y += t.h) {
+    const y0 = Math.max(y, from), y1 = Math.min(y + t.h, end);
+    if (y1 > y0) ctx.drawImage(t.cv, 0, y0 - y, w, y1 - y0, L, y0, w, y1 - y0);
+  }
+  ctx.imageSmoothingEnabled = true;
+}
+
 /** the crown's shadow is stamped in slices this narrow at most (radians): one shade a slice, a step of the shading too small to see (a
  *  chord-wide slice showed bands: the still 12-19) */
 const SHADOW_STEP = 0.05;
@@ -341,16 +410,11 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, solidY(s));
   if (yB > yA) {
     const L = Math.round((v.axis - s.r) * k), Rr = Math.round((v.axis + s.r) * k);
-    const S0 = Math.round((yA - v.camY - lift) * k), S1 = Math.round((yB - v.camY) * k);
     if (!b) {
+      const S0 = Math.round((yA - v.camY - lift) * k), S1 = Math.round((yB - v.camY) * k);
       ctx.fillStyle = ROCK_WAIT;
       ctx.fillRect(L, S0, Rr - L, S1 - S0);
-    } else {
-      // (the wall from the ring line down: every ring's floor is on a mortar line)
-      const v0 = ((((yA - s.ringY) % WALL_H) + WALL_H) % WALL_H) * TS;
-      stampRound(ctx, s, v, b.rock, (yA - v.camY) * k, (yB - yA) * k, v0, (yB - yA) * TS, false, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
-      ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, Rr - L, S1 - S0);
-    }
+    } else drawWall(ctx, s, v, b, L, Rr, yA, yB);
   }
   // (the crown: its foot CROWN.foot over the wall's top, on its lowest course; its own shadow over it, never a fade into the wall)
   if (b?.crown) {
