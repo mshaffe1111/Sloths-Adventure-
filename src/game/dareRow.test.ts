@@ -257,6 +257,16 @@ test('restartRoom: the pots in the box start again, those outside go on, and no 
   assert.equal(dare(q).count.picked, 1);
 });
 
+test('the steam\'s card leaves as soon as he has ridden once, not before', () => {
+  const r = play(STEAM_TOY, 'normal'), gone: string[] = [];
+  (r.e as unknown as { callbacks: { onGuide?: (t: string, ms: number, passed?: boolean) => void } }).callbacks.onGuide = (t, _ms, passed) => { if (passed) gone.push(t); };
+  r.stand(STEAM_ROW.x, STEAM_ROW.hollow); run(r, 1);
+  r.frame({ press: true, jump: true }); run(r, 0.5, { jump: true });
+  assert.deepEqual(gone.filter((t) => t === DARE_TEACH.warmSteam), [], 'only just up');
+  run(r, 2.5, { jump: true });
+  assert.deepEqual(gone.filter((t) => t === DARE_TEACH.warmSteam), [DARE_TEACH.warmSteam], `once (${Math.round(r.p.y)})`);
+});
+
 test('Dot says each line where its piece comes into view, the words held once, each a thing of its own', () => {
   const said: string[] = [];
   const r = play(DARE_TOY, 'normal', (q) => { const e = eng(q), g = e.guide.bind(e); e.guide = (t, ...a) => { said.push(t); return g(t, ...a); }; });
