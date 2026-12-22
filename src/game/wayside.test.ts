@@ -131,8 +131,9 @@ test('a scripted line waits for its moment', () => {
   const start = { world: 1, mini: 2, ratio: 0, shownL: false, shownH: false };
   assert.equal(dueLine({ ...start, playedMs: START_AFTER_MS - 1 }), null);
   assert.equal(dueLine({ ...start, playedMs: START_AFTER_MS })?.flag, 'L');
-  // a "near" line (world 5 stage 5)
-  const near = { world: 5, mini: 5, playedMs: 60_000, shownL: false, shownH: false };
+  // a "near" line (the first stage that has one: it was 5-5's till its new level landed)
+  const [world, mini] = Array.from({ length: 90 }, (_, k) => [1 + Math.floor(k / 9), 1 + (k % 9)]).find(([w, m]) => stageLine(w, m)?.at === 'near')!;
+  const near = { world, mini, playedMs: 60_000, shownL: false, shownH: false };
   assert.equal(dueLine({ ...near, ratio: 0.8 }), null);
   assert.equal(dueLine({ ...near, ratio: 0.86 })?.flag, 'L');
 });

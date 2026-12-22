@@ -91,14 +91,14 @@ export function build55(s: Setting): DirectLayout {
       // (the steam's own card, laid here so Normal hears it too: two cards in 30 s is Tips' most, and the post has had them; the thing is
       //  named, so whichever comes first is the only one)
       { x: 2210, text: DARE_TEACH.warmSteam, teach: true, thing: 'warmSteam' }],
-    petals: [petal(300, Y.start), petal(560, Y.start, 60), petal(700, Y.first, 60), petal(1190, Y.first), petal(1350, Y.first, 70), petal(1470, 2570), petal(1770, 2570), petal(1640, 2730), petal(1960, Y.first), petal(2420, 2600)],
+    petals: [petal(300, Y.start), petal(560, Y.start, 60), petal(700, Y.first, 60), petal(1190, Y.first), petal(1350, Y.first, 70), petal(1470, 2570), petal(1770, 2570), petal(1640, 2730), petal(1960, Y.first)],
   });
 
   // 2 STEAM: only the pot goes up to the high ledge (a miss is a walk back to it), petals up its breath; then three baskets, the basin under
   //   them the second road, its own pot at the far end
   beat('2a the steady pot', 2500, 2920, {
     floors: [bark(2500, 2920, 2830)], steam: [{ x: X.steady, floor: 2830, top: 2220 }],
-    petals: [petal(X.steady, 2640, 0), petal(X.steady, 2520, 0), petal(X.steady, 2400, 0), petal(X.steady + 70, 2290, 0)],
+    petals: [petal(X.steady, 2600, 0), petal(X.steady, 2430, 0), petal(X.steady + 70, 2290, 0)],
   });
   beat('2b the high ledge', 2920, 3700, {
     floors: [bark(2920, 3350, 2370), bark(3350, 3700, Y.high)], shyOrchids: [at(3110, 2370)], flags: [at(F.high, Y.high)],
@@ -108,7 +108,7 @@ export function build55(s: Setting): DirectLayout {
     // (two ways out of the basin: a vine back up the near wall, in sight of whoever drops off the first basket, and the pot on past the petals)
     floors: [bark(3700, 4800, Y.basin)], climbs: [{ x: 3724, top: Y.high, bottom: Y.basin }], steam: [{ x: X.basinPot, floor: Y.basin, top: 2270, flip: true }],
     basketRows: [{ from: at(3700, Y.high), baskets: [{ x: 3880, y: 2300 }, { x: 4230, y: 2370 }, { x: 4440, y: 2340 }], to: at(4800, Y.second) }],
-    petals: [petal(3900, Y.basin), petal(4080, Y.basin), petal(4260, Y.basin), petal(4440, Y.basin)],
+    petals: [petal(3940, Y.basin), petal(4200, Y.basin), petal(4460, Y.basin)],
   });
 
   // 3 THE SECOND POST, then the first breath; the pressed petal's nook beside the low steam's top, out of any jump from the bank
@@ -145,7 +145,7 @@ export function build55(s: Setting): DirectLayout {
   beat('4c soft', 9040, 9900, {
     floors: [bark(9040, 9170, Y.soft), bark(9170, 9640, Y.soft), bark(9640, 9900, 2170), bough(9690, 9985, 1990)],
     softBeds: [{ kind: 'mossBed', x: 9282, floor: Y.soft, take: 'A' }, { kind: 'mossBed', x: 9517, floor: Y.soft, take: 'B' }],
-    petals: [petal(9282, Y.soft, 74), petal(9400, Y.soft, 74), petal(9517, Y.soft, 74), petal(9740, 1990), petal(9880, 1990), petal(9800, 2170)],
+    petals: [petal(9282, Y.soft, 74), petal(9400, Y.soft, 74), petal(9517, Y.soft, 74), petal(9740, 1990), petal(9880, 1990)],
   });
 
   // 5 THE THIRD POST, the dear one; then the hardest piece. A missed note lands on the pot's own bark: he rides again
@@ -176,11 +176,11 @@ export function build55(s: Setting): DirectLayout {
   //   post. Down to its foot (the plain flag), and up two bare vines, nothing on them. In sight from the lookout sideways, from the foot upright
   beat('6a the lift', 14360, 14780, {
     floors: [bark(14360, 14780, 2180)], steam: [{ x: X.lift[0], floor: 2180, top: 1570 }],
-    petals: [petal(X.lift[0], 1930, 0), petal(X.lift[0], 1760, 0), petal(X.lift[0] + 70, 1640, 0)],
+    petals: [petal(X.lift[0], 1930, 0), petal(X.lift[0] + 30, 1740, 0)],
   });
   beat('6a the lift that breathes', 14780, 15520, {
     floors: [bark(14780, 15100, Y.stair), bark(15100, 15520, Y.stair + 180)], steam: [{ x: X.lift[1], floor: Y.stair + 180, top: Y.look - 150, breath: { rest: 1.6, offset: 1 } }],
-    petals: [petal(14870, Y.stair), petal(15020, Y.stair, 60), petal(X.lift[1], 1720, 0), petal(X.lift[1], 1590, 0), petal(X.lift[1] + 70, 1440, 0)],
+    petals: [petal(14960, Y.stair), petal(X.lift[1], 1720, 0), petal(X.lift[1], 1590, 0), petal(X.lift[1] + 70, 1440, 0)],
   });
   beat('6b the lookout', 15520, X.lookLip, { floors: [bark(15520, X.lookLip, Y.look)], flags: [at(F.look, Y.look)], petals: [petal(15620, Y.look), petal(15880, Y.look)] });
   const w = X.wilted[0], foot = Y.foot;
@@ -217,13 +217,13 @@ export function build55(s: Setting): DirectLayout {
   beat('7g the tune comes back', q, z + 300, {
     floors: [bark(z, z + 300, Y.last)],
     pads: [{ id: 'back', echo: 'three', at: [{ x: q + 76, y: Y.top - 5 }, { x: q + 226, y: Y.top - 40 }, { x: q + 376, y: Y.top - 75 }] }],
-    petals: [petal(q + 151, Y.top - 22, 110), petal(q + 301, Y.top - 57, 110), petal(z + 130, Y.last), petal(z + 250, Y.last, 60)],
+    petals: [petal(q + 151, Y.top - 22, 110), petal(q + 301, Y.top - 57, 110)],
   });
   // 7h THE LONG GLIDE HOME: off the last lip into the steam, up it, and down the light: one unbroken line of petals
   const lip = z + 300, sun = lip + 500, top = Y.last + 20, home = lip + 760, H = Y.last + 290;
   beat('7h the long glide home', lip, home, {
     floors: [bark(sun - 150, sun + 150, Y.last + 420)], steam: [{ x: sun, floor: Y.last + 420, top }],
-    petals: [petal(lip + 110, Y.last, 90), petal(lip + 240, Y.last, -28), petal(lip + 360, Y.last, -86), petal(sun - 20, Y.last + 170, 0), petal(sun + 20, Y.last + 60, 0), petal(sun + 70, top + 14, 0), petal(home + 60, H, 90), petal(home + 200, H)],
+    petals: [petal(lip + 110, Y.last, 90), petal(lip + 240, Y.last, -28), petal(lip + 360, Y.last, -86), petal(sun - 20, Y.last + 170, 0), petal(sun + 20, Y.last + 60, 0), petal(sun + 70, top + 14, 0), petal(home + 200, H)],
   });
 
   // 8 THE BRANCH WHERE THE ORCHIDS HANG IN ROWS
@@ -231,7 +231,7 @@ export function build55(s: Setting): DirectLayout {
   beat('8 the orchid rows', home, end, {
     floors: [bark(home, home + 530, H), bark(home + 530, home + 1290, H + 70), bough(home + 590, home + 1230, H - 110), bark(home + 1290, home + 1730, H - 20), bark(home + 1730, end, H - 80)],
     flags: [at(home + 250, H)], shyOrchids: [...[690, 800, 910, 1020, 1130].map((x) => at(home + x, H - 110)), at(home + 1430, H - 20), at(home + 1560, H - 20)],
-    petals: [petal(home + 470, H, 60), ...[650, 810, 970, 1130].map((x, n) => petal(home + x, H - 110, n % 2 ? 50 : PETAL)), petal(home + 690, H + 70), petal(home + 1150, H + 70), petal(home + 1370, H - 20), petal(home + 1650, H - 20)],
+    petals: [petal(home + 470, H, 60), ...[650, 810, 970, 1130].map((x, n) => petal(home + x, H - 110, n % 2 ? 50 : PETAL)), petal(home + 1150, H + 70), petal(home + 1370, H - 20), petal(home + 1650, H - 20)],
   });
   const width = end, exit = at(end - 200, H - 80);
   return { width, height: Y.height, spawn: at(X.spawn, Y.start), exit, tempo: TEMPO_55, light: [{ x: 0, mood: 'dusk' }], beats };
