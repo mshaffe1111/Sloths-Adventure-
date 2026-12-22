@@ -1,0 +1,24 @@
+WHAT 5-6 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 7, 166.6 s): 2, 9 s in all, 5% of the level
+   x 243 -> 1367: 1115 px, 5.1 s; from the start to jump over a drop; in 12 of 12 plays
+   x 25433 -> 26520: 1087 px, 3.9 s; from cuppers to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       3 (2-6)  target 4: TOO EASY; got there with no put-past 12/12; where: x 21722-22319 26% (silk 9, fall (silk) 1); x 19654-20249 24% (silk 9); x 20261-20507 13% (silk 5)
+   adult     1 (0-3)  target 2: TOO EASY; got there with no put-past 12/12; where: x 21722-21722 46% (silk 6); x 18437-18439 31% (silk 4); x 16854-16912 15% (soft fall, set back 2)
+   child     5 (2-8); got there with no put-past 12/12; where: x 11241-11840 24% (soft fall, set back 15); x 21716-22116 19% (silk 11, fall (silk) 1); x 19656-20096 19% (silk 10, fall (silk) 1)
+   middle    3 (1-6); got there with no put-past 12/12; where: x 10539-11063 28% (soft fall, set back 10); x 21716-22236 25% (silk 8, fall (silk) 1); x 11384-11840 19% (soft fall, set back 7)
+   expert    2 (1-5); got there with no put-past 11/12; where: x 21716-22273 26% (silk 7); x 20169-20500 22% (silk 6); x 11237-11251 11% (soft fall, set back 3)
+3. THE CRUX (kid and adult): x 21722-22319, 16 tries in 24 plays (silk 15, fall (silk) 1); 85% through the level; 9.3 s after the flag or the put-back
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 3, 162.1 s): 2, 9 s in all, 6% of the level
+   x 243 -> 1369: 1117 px, 5 s; from the start to jump over a drop; in 12 of 12 plays
+   x 24688 -> 25783: 1095 px, 4 s; from cuppers to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there with no put-past 12/12
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-0); got there with no put-past 12/12
+   middle    0 (0-0); got there with no put-past 12/12
+3. THE CRUX: none. Nobody loses a try anywhere.

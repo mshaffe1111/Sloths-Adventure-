@@ -25,6 +25,10 @@ const vp = orient === 'upright' ? { width: 390, height: 844 } : { width: 844, he
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 await ctx.route(/script\.google\.com/, (r) => r.abort());
+// SAVE=played: a save that has been through Worlds 1 to 4, so the moves' own lessons (lessons.ts) are known, as on any phone that reaches 5-6; else a new save
+if (process.env.SAVE === 'played') await ctx.addInitScript(() => {
+  try { if (!localStorage.getItem('sloth_lessons')) localStorage.setItem('sloth_lessons', JSON.stringify(['foe', 'nostomp', 'eagle', 'tough', 'gap', 'climb', 'climbdown', 'swing', 'rope', 'bounce', 'crumble', 'moving', 'water', 'fruit', 'heart', 'cage', 'idol', 'power', 'checkpoint', 'shrine'])); } catch {}
+});
 await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
   try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); } catch {}
   // (the page's own matchMedia, kept before any bot import: tools/inspect/firsttimer.ts:360-363 replaces it so only pointer:coarse answers

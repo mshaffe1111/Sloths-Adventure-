@@ -148,11 +148,11 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     };
   });
   // 5a THE POURING BUTLER, over the second cloth: after the ribbon and the cup, and his lesson is the level's own line, laid just before the piece's own tip would come (700 px off), which Dot's two tips in 30 s would swallow
-  road('5a down to the butler', easy ? 240 : 300, 945, (at, y) => ({ says: [{ x: at(easy ? 105 : 5), text: RUDE_LINES.pour, story: 'Dot' }], flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
+  road('5a down to the butler', 300, 945, (at, y) => ({ says: [{ x: at(easy ? 205 : 65), text: RUDE_LINES.pour, story: 'Dot' }], flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
   road('5a the butler over the cloth', 925, Y56.low, (at, y) => {
-    const x0 = at(easy ? 360 : 270), x1 = at(790);
+    const x0 = at(easy ? 300 : 270), x1 = at(790);
     m.pin = { x: x1 - 40, y };
-    return { cloths: [cloth(x0, x1, y, 'two')], butlers2: [pour(x0 + (easy ? 220 : 150), x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
+    return { cloths: [cloth(x0, x1, y, 'two')], butlers2: [pour(x0 + (easy ? 320 : 210), x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
   });
   // 5b THE FIRST DASH: two tables well apart and a butler over both; under one he is safe, between them he is not (caught, he only sits: the lesson)
   road('5b before the dash', 230, 1105, (at, y) => ({ flags: [f(at(110), y)] }));
