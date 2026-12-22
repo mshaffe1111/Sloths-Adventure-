@@ -1,0 +1,6 @@
+RESPAWN normal 844x390 flag 21050: checkpoint {"x":21050,"y":1320}; 179 frames from x 21050: max drift 0 px, end drift 0, max |vx| 0, max |windV| 0, grounded after 1 s true
+RESPAWN normal 844x390 flag 22400: checkpoint {"x":22400,"y":1320}; 180 frames from x 22400: max drift 0 px, end drift 0, max |vx| 0, max |windV| 0, grounded after 1 s true
+RESPAWN normal 844x390 flag 21180: checkpoint {"x":21180,"y":1320}; 174 frames from x 21180: max drift 0 px, end drift 0, max |vx| 0, max |windV| 0, grounded after 1 s true
+RESPAWN normal 844x390 flag 22730: checkpoint {"x":22730,"y":1320}; 168 frames from x 22730: max drift 0 px, end drift 0, max |vx| 0, max |windV| 0, grounded after 1 s true
+page errors 0
+EXIT 0
