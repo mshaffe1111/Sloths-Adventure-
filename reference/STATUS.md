@@ -38,7 +38,7 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 - CALLS OF THIS SIZE ARE THE LEAD'S (Matt 12-21 5:48 PM: "Hey, I'll let you decide things like this."): decide, tell him in one line.
 
 ## Today, Tue 12-22 (Matt 9:15 AM: "I expect a lot of work done and all of that used. I want big big progress and multiple levels completed"; 9:17 AM: today is
-## a real test of how the lead leads the team and how creative the levels are. This sets aside NORMAL PACE for today: 27 lanes at once.)
+## a real test of how the lead leads the team and how creative the levels are. This sets aside NORMAL PACE for today: 26 lanes at once.)
 Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane beside it. Briefs' commit b701f4950. All started 9:22 AM, Opus 5.6.
 | Lane | Session | Branch | State at 10:29 AM | Then |
 |---|---|---|---|---|
