@@ -11,8 +11,8 @@
  *      a fern bridge, an animal within 260 px, a thing thrown or falling, wind and the like, a chase, World 5's own pieces that act.
  *      Not one: soft beds and cream (only stopping costs), props, stumps, bounce blooms and cushions over a near floor.
  *      A NEW PIECE THIS DOES NOT KNOW reads as nothing: add its row to w5Pieces (or askNow) and say so.
- *   2. TRIES LOST: hearts + falls + put-backs a run, the median over the seeds, beside the level's target; and where they are lost.
- *   3. THE CRUX: the 600 px where the most tries are lost, how far through the level it is, and the seconds from the flag (or the put-back) to it.
+ *   2. TRIES LOST: hearts + falls + put-backs (a room's, too: 5-9) a run, the median over the seeds, beside the level's target; and where they are lost.
+ *   3. THE CRUX: the 600 px (or the room) where the most tries are lost, how far through the level it is, and the seconds from the flag (or the put-back) to it.
  * Read-only: nothing in src/ imports it. No level is named here but in TARGET, the lead's table.
  */
 import path from 'node:path';
@@ -43,7 +43,7 @@ const TARGET: Record<string, { kid: [number, number]; adult: [number, number] }>
 
 type P = { x: number; y: number; width: number; type: string; broken?: boolean; pit?: string; pad?: unknown; ride?: unknown; lift?: unknown; wheel?: unknown; moonflower?: unknown; chase?: boolean; crumbleAfter?: number };
 type Any = Record<string, any>;
-interface Lost { t: number; x: number; y: number; why: string; /** seconds since the flag, or the put-back, he came from */ since: number }
+interface Lost { t: number; x: number; y: number; why: string; /** seconds since the flag, or the put-back, he came from */ since: number; /** the room he was in (5-9's rooms, by name): its own spot */ room?: string }
 interface Straight { x0: number; x1: number; y0: number; y1: number; px: number; s: number; from: string; to: string }
 interface Run { bot: string; setting: string; seed: number; end: string; pass: boolean; time: number; rescues: number; lost: Lost[]; straight: Straight[]; asks: Array<{ what: string; x: number; t: number }>; /** his way, every half second: x, y, s */ way: Array<[number, number, number]> }
 
@@ -79,7 +79,7 @@ function askNow(e: Any, pieces: ReturnType<typeof w5Pieces>, moved: (p: P) => bo
   const p = e.player;
   // on something timed or moving: it sinks, breaks, folds or carries him
   if (on && (on.type === 'moving' || on.type === 'fragile' || on.type === 'drift' || on.pad || on.ride || on.lift || on.wheel || on.moonflower || on.chase || moved(on))) return `on a ${on.type === 'fragile' ? 'crumbling' : 'timed or moving'} floor`;
-  if (on && timed.has((on as unknown as { id: number }).id)) return 'on a leaf that folds';
+  if (on && timed.has((on as unknown as { id: number }).id)) return 'on a leaf or petal that goes';
   if (p.isVineSwinging) return 'swing';
   // (a fern over a gap holds while he waits for it and stands on it: too soon and he drops)
   if (on && (e.proto?.w4?.patience ?? []).some((q: Any) => q.kind === 'frond' && q.platformId === (on as unknown as { id: number }).id)) return 'a fern bridge that must be waited for';
@@ -113,25 +113,35 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     if (asks[asks.length - 1]?.what !== what || t - asks[asks.length - 1].t > 3) asks.push({ what, x: Math.round(x), t: +t.toFixed(1) });
     open(x, y, t, what);
   };
-  let nh = 0, ns = 0, nr = 0;
+  let nh = 0, ns = 0, nr = 0, nm = 0, room: string | undefined, roomWas: string | undefined;
   const add = (t: number, x: number, y: number, why: string) => {
     const w = lost.find((q) => Math.abs(q.t - t) < SAME);
     if (w) { if (!w.why.includes(why)) w.why += `, ${why}`; return; }
-    lost.push({ t: +t.toFixed(1), x: Math.round(x), y: Math.round(y), why, since: +(t - safeAt).toFixed(1) });
+    lost.push({ t: +t.toFixed(1), x: Math.round(x), y: Math.round(y), why, since: +(t - safeAt).toFixed(1), ...(room !== undefined ? { room } : {}) });
   };
   const r = firstTimer(stage, seed, CAST_BOTS[bot][setting]!, { cap: 1200, dotSetting: true, onFrame: (sim: RealPlay, bot: Any) => {
     const e = sim.e as Any, p = e.player, t = sim.t, plats = sim.platforms as unknown as P[];
     time = t;
     if (t - (way[way.length - 1]?.[2] ?? -1) >= 0.5) way.push([Math.round(p.x), Math.round(p.y), +t.toFixed(1)]);
     if (!pieces) for (const g of e.proto?.w5?.web?.groups ?? []) for (const q of g.pads) timed.add(q.plat);
+    // (5-8's and 5-9's light and shade steps: a petal, and the bark that is only there in the one or the other)
+    if (!pieces) for (const m of e.proto?.w5?.moons ?? []) for (const q of m.steps ?? []) { if (q.petal !== undefined) timed.add(q.petal); if (q.only && q.bark !== undefined) timed.add(q.bark); }
     if (!pieces) { pieces = w5Pieces(e.proto?.w5 ?? {}); open(p.x, p.y, t, 'the start'); }
     // (a try lost: a heart, a fall, a put-back; two at one moment are one)
+    // (a miss in a room, 5-9: no heart and no fall, the room puts him back at its own door: w5Rooms.ts `misses`, `missed`)
+    const rooms = e.w5?.rooms;
+    room = rooms && rooms.at >= 0 ? String(rooms.row.rooms[rooms.at].id) : undefined;
+    let sent = false;
+    if (rooms) for (; nm < rooms.misses; nm++) { add(t, rooms.missed?.x ?? p.x, rooms.missed?.y ?? p.y, `sent back to the room's door: ${rooms.missed?.why ?? 'missed'}`); sent = true; }
     for (; nh < bot.harms.length; nh++) { const h = bot.harms[nh]; add(h.t, h.x, h.y, h.kind === 'life' ? `fall (${h.cause})` : h.cause); }
     for (; ns < bot.softFalls.length; ns++) { const f = bot.softFalls[ns]; add(f.t, f.x, f.y, 'soft fall, set back'); }
-    for (; nr < bot.rescueXs.length; nr++) add(t, bot.rescueXs[nr], p.y, 'PUT PAST: the bot could not do it');
+    // (he has been moved already: the place and the room are the ones he was stuck in)
+    if (nr < bot.rescueXs.length) room = roomWas;
+    for (; nr < bot.rescueXs.length; nr++) add(t, bot.rescueXs[nr], py, 'PUT PAST: the bot could not do it');
+    roomWas = rooms && rooms.at >= 0 ? String(rooms.row.rooms[rooms.at].id) : undefined;
     const flags = (e.currentStage.checkpoints ?? []).filter((c: Any) => c.reached).length;
     // (a flag, or a put-back: he starts again from here)
-    if (flags !== reached || Math.abs(p.x - px) + Math.abs(p.y - py) > 200) safeAt = t;
+    if (sent || flags !== reached || Math.abs(p.x - px) + Math.abs(p.y - py) > 200) safeAt = t;
     reached = flags;
     px = p.x; py = p.y;
     const on = p.grounded ? plats.find((q) => (q as unknown as { id: number }).id === sim.standingOn) : undefined;
@@ -188,15 +198,15 @@ if (errs.length) { console.error(errs.join('\n')); process.exit(2); }
 if (arg('--json')) fs.writeFileSync(arg('--json')!, runs.map((r) => JSON.stringify(r)).join('\n') + '\n');
 
 /** the spots the tries are lost at: the SPOT px (on one storey) with the most, then the most of what is left */
-function spots(rs: Run[]): Array<{ x0: number; x1: number; n: number; why: string; since: number; y: number }> {
+function spots(rs: Run[]): Array<{ x0: number; x1: number; n: number; why: string; since: number; y: number; room?: string }> {
   let left = rs.flatMap((r) => r.lost);
   const out: ReturnType<typeof spots> = [];
   while (left.length) {
     let best: Lost[] = [];
-    for (const a of left) { const g = left.filter((b) => b.x >= a.x && b.x <= a.x + SPOT && Math.abs(b.y - a.y) < 500); if (g.length > best.length) best = g; }
+    for (const a of left) { const g = left.filter((b) => (a.room !== undefined || b.room !== undefined ? a.room === b.room : b.x >= a.x && b.x <= a.x + SPOT && Math.abs(b.y - a.y) < 500)); if (g.length > best.length) best = g; }
     const why = new Map<string, number>();
     for (const g of best) why.set(g.why, (why.get(g.why) ?? 0) + 1);
-    out.push({ x0: Math.min(...best.map((g) => g.x)), x1: Math.max(...best.map((g) => g.x)), n: best.length, since: +median(best.map((g) => g.since)).toFixed(1), y: median(best.map((g) => g.y)), why: [...why].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([w, n]) => `${w} ${n}`).join(', ') });
+    out.push({ x0: Math.min(...best.map((g) => g.x)), x1: Math.max(...best.map((g) => g.x)), n: best.length, since: +median(best.map((g) => g.since)).toFixed(1), y: median(best.map((g) => g.y)), room: best[0].room, why: [...why].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([w, n]) => `${w} ${n}`).join(', ') });
     left = left.filter((b) => !best.includes(b));
   }
   return out;
@@ -226,7 +236,7 @@ for (const setting of ['normal', 'easy']) {
     const verdict = !t ? '' : `  target ${t[0] === t[1] ? t[0] : `${t[0]} to ${t[1]}`}: ${m < t[0] - 0.5 ? 'TOO EASY' : m > t[1] + 0.5 ? 'TOO HARD' : 'OK'}`;
     const top = spots(R).slice(0, 3), all = n.reduce((a, c) => a + c, 0);
     const worst = Math.max(0, ...R.map((r) => Math.max(0, ...spots([r]).map((q) => q.n))));
-    console.log(`   ${b.padEnd(6)} ${String(m).padStart(4)} (${Math.min(...n)}-${Math.max(...n)})${verdict}; got there with no put-past ${R.filter((r) => r.pass).length}/${R.length}${all ? `; where: ${top.map((q) => `x ${q.x0}-${q.x1} ${Math.round((100 * q.n) / all)}% (${q.why})`).join('; ')}` : ''}${worst > 5 ? `  <- ${worst} tries at one spot in one play (5 at most)` : ''}${all >= R.length && top[0].n > all / 2 ? '  <- one spot takes more than half' : ''}`);
+    console.log(`   ${b.padEnd(6)} ${String(m).padStart(4)} (${Math.min(...n)}-${Math.max(...n)})${verdict}; got there with no put-past ${R.filter((r) => r.pass).length}/${R.length}${all ? `; where: ${top.map((q) => `${q.room !== undefined ? `room ${q.room}, ` : ''}x ${q.x0}-${q.x1} ${Math.round((100 * q.n) / all)}% (${q.why})`).join('; ')}` : ''}${worst > 5 ? `  <- ${worst} tries at one spot in one play (5 at most)` : ''}${all >= R.length && top[0].n > all / 2 ? '  <- one spot takes more than half' : ''}`);
   }
   // 3. the crux
   const K = S.filter((r) => r.bot === 'kid' || r.bot === 'adult'), Q = (K.some((r) => r.lost.length) ? K : S), sp = spots(Q)[0];
@@ -234,5 +244,5 @@ for (const setting of ['normal', 'easy']) {
   // (how far through: where the cleanest play first comes nearest that spot, so a bot that is stuck a while does not move it)
   const mid = (sp.x0 + sp.x1) / 2, off = (w: [number, number, number]) => Math.abs(w[0] - mid) + Math.min(400, Math.abs(w[1] - sp.y)) / 2;
   const near = Math.min(...clean.way.map(off)), at = clean.way.find((w) => off(w) <= near + 60)![2] / clean.time;
-  console.log(`3. THE CRUX (${Q === K ? 'kid and adult' : 'every bot'}): x ${sp.x0}-${sp.x1}, ${sp.n} tries in ${Q.length} plays (${sp.why}); ${Math.round(100 * at)}% through the level${setting === 'normal' && at < 0.66 ? '  <- not in the last third' : ''}; ${sp.since} s after the flag or the put-back`);
+  console.log(`3. THE CRUX (${Q === K ? 'kid and adult' : 'every bot'}): ${sp.room !== undefined ? `room ${sp.room}, ` : ''}x ${sp.x0}-${sp.x1}, ${sp.n} tries in ${Q.length} plays (${sp.why}); ${Math.round(100 * at)}% through the level${setting === 'normal' && at < 0.66 ? '  <- not in the last third' : ''}; ${sp.since} s after the flag or the put-back`);
 }
