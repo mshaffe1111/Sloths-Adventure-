@@ -640,7 +640,8 @@ function stampDecor(ctx: CanvasRenderingContext2D, world: number, look: Look, na
   const step = Math.ceil(Math.log2(k) * 16);
   const kb = 2 ** (step / 16);
   const s0 = r.state();
-  const key = world + '|' + lid + '|' + name + '|' + s0 + '|' + size + '|' + step;
+  const plant = world + '|' + lid + '|' + name + '|' + s0 + '|' + size + '|';
+  const key = plant + step;
   let pic = decorPics.get(key);
   if (pic?.cv && canvasLost(pic.cv, 'decor plant')) {
     // (its picture was taken back by the phone: drawn as paths again, and painted again in idle time)
@@ -654,7 +655,10 @@ function stampDecor(ctx: CanvasRenderingContext2D, world: number, look: Look, na
       decorQueue.set(key, { key, def, look, px, py, size, k: kb, s0, asked: frameNo });
       askIdle();
     }
-    return false;
+    // (until its own is painted, the picture of the step below or above stands in, at most 8% off its scale: the camera eases from step to
+    // step at a stage's start, and every plant in the view went back to paths at each)
+    pic = decorPics.get(plant + (step - 1)) ?? decorPics.get(plant + (step + 1));
+    if (!pic?.cv || canvasLost(pic.cv, 'decor plant')) return false;
   }
   if (!pic.cv) return false;
   r.seek(pic.end);
