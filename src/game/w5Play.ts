@@ -84,11 +84,9 @@ export interface W5Host {
   thup?(near: boolean): void;
   /** a creature freed from a cocoon (a rescue stage counts it) */
   rescue?(): void;
-  /** (ENG-LIGHT) a moment of play has come (engine.ts moments, each once): a story line may wait on it (lay.ts Say.on) */
-  moment?(m: string): void;
   /** a cake was eaten (World 5's cake record) */
   ate?(): void;
-  /** (ENG-W5E) the web's notes for the hum's voices, and a moment of play a story line can wait on (w5Pads.ts PadsHost) */
+  /** (ENG-W5E) the web's notes for the hum's voices, and a moment of play a story line can wait on (w5Pads.ts PadsHost; ENG-LIGHT's too) */
   notes?: PadsHost['notes'];
   moment?: PadsHost['moment'];
 }
