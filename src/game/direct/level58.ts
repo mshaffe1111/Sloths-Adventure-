@@ -121,7 +121,9 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   road(230, 880); petal(5700, 880);
   let foot = x - 60;
   flower(foot, 880, run(easy ? 'blblb' : 'bbllb', [850, 805, 780, 805, 845]), { pool: { x0: foot - 80, x1: x } });
-  road(340, 820, 170); petal(x - 290, 820); road(300, 890); shelf(x - 330, x - 70, 742); petal(x - 200, 742); petal(x - 380, 742, 60);
+  road(340, 820, 170); petal(x - 290, 820); road(300, 890);
+    // (Normal's first bough that crumbles, over solid road: its lesson is told here, not over the open valley in the middle of the nest's joke)
+    (easy ? shelf : crumb)(x - 330, x - 70, 742); petal(x - 200, 742); petal(x - 380, 742, 60);
   foot = x - 60;
   flower(foot, 890, run(easy ? 'sbblb' : 'ssbll', [925, 970, 1010, 985, 945]), { pool: { x0: foot - 80, x1: x } });
   road(320, 930, 160); petal(x - 60, 930);
@@ -147,9 +149,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     flower(at(1840), 1140, st.slice(5), { phase: paced(1260), pool: { x0: at(1560), x1: at(2170) } });
     up.forEach(([dx, y], i) => petal(at(dx), y, i % 2 ? 100 : 74));
     petal(at(120), 1010); petal(at(1120), 1040, 60); petal(at(1280), 1040, 60); petal(at(2280), 1080);
-    say(at(420), LINES_58.stare, 'Dot');
-    // (the answer on the far bank: on a fresh save the boughs' own lesson cuts the first half short, and it needs the room to come back before this one)
-    say(at(2580), LINES_58.stare2, 'Dot');
+    say(at(420), LINES_58.stare, 'Dot'); say(at(1920), LINES_58.stare2, 'Dot');
     x = at(2440); b.x1 = x;
   }
 
