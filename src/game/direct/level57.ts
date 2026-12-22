@@ -122,7 +122,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       floors: [...floors(w.boughs ?? [], foot0, BOUGH), ...floors(roads, line, DECK), ...floors(high, line, DECK), ...(b.floors ?? [])],
       nets: [...nets, ...(b.nets ?? [])], climbs: [...climbs, ...(b.climbs ?? [])],
       // (Easy: a heart by every flag, on the near side where no petal floats)
-      hearts: easy ? (b.flags ?? []).map((g) => f(g.x + ([60, -60, 100, -100].find((k) => !(b.petals ?? []).some((r) => Math.abs(r.x - g.x - k) < 56)) ?? 60), g.floor)) : (b.hearts ?? []),
+      hearts: easy ? (b.flags ?? []).map((g) => f(g.x + ([60, -60, 100, -100, 140].find((k) => !(b.petals ?? []).some((r) => Math.abs(r.x - g.x - k) < 60 && Math.abs(r.floor - g.floor) < 120)) ?? 140), g.floor)) : (b.hearts ?? []),
     });
     marks.storeys.push({ name, y: T.ground - line, from: o0, to: x(len), roads, high });
     foot = line; o = x(len); d = d > 0 ? -1 : 1;
@@ -165,7 +165,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 4 THE STAIR: up it, and along the net over the break at its top (a miss lands on the storey below)
   storey('4 the stair', 2250,
-    [[0, 300, 0], ...bend([300, 0], [860, 160]), [860, 1020, 160], [1340, 1530, 150], [1610, 1740, 75], [1820, 2250 + OUT, 0]],
+    [[0, 300, 0], ...bend([300, 0], [860, 144]), [860, 1020, 144], [1340, 1530, 150], [1610, 1740, 75], [1820, 2250 + OUT, 0]],
     [],
     (q) => ({
       nets: [{ ...span(q.x(1020), q.x(1340)), top: q.y(150 + NET_OVER), bottom: q.y(150 - 130) }],
@@ -187,7 +187,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
   //   up and over them, and down to the empty chair in the bowl of the bough. No petals here
   storey('6 the camp', 2450,
     [[0, 240, -24], ...bend([240, -24], [360, 0]), [360, 760, 0], [760, 890, -206], ...bend([890, -206], [960, -230]), [960, 1540, -230], ...bend([1540, -230], [1610, -206]), [1610, 1760, -206], [1830, 1940, -140], [2000, 2090, -66], ...bend([2090, -66], [2220, 0]), [2220, 2450 + OUT, 0]],
-    [[757, 1000, 210], [254, 640, 300], [720, 1010, 310], [1040, 1140, 160], [1050, 1140, 0]],
+    [[757, 1000, 210], [254, 640, 300], [720, 1010, 310], [1045, 1135, 90]],
     (q) => {
       marks.bell = { x: q.x(1230), y: q.y(-230) - 150 };
       return {
