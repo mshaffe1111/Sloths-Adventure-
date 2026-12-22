@@ -219,7 +219,17 @@ export interface Trolley {
   /** its body's platform and its seat's (laid by lay.ts; W5Play moves them) */
   body?: number;
   seatId?: number;
+  /** A RAIL (ENG-W5G, 5-6 beat 6; the lead's word 12-22): its stretch crosses a gap, from x0 to x1, on two silk threads; he rides its tray over. `plank`: a
+   *  platform the level check walks (he can always ride over), never there in play */
+  rail?: { x0: number; x1: number; plank: number };
 }
+
+/** how far the silk dips under it (px), full this far from a bank (px); its speed with him on its tray and empty, coming back for him (px/s); the beat
+ *  from his step onto it to its leaving (s); the room it keeps from him as it comes in to where he stands (px); and past this far from him it is simply there */
+export const RAIL = { sag: 7, ease: 70, speed: 90, back: 200, go: 0.35, room: 6, far: 900 } as const;
+/** the dip under a trolley's middle at x */
+export const railSag = (tr: Pick<Trolley, 'rail'>, x: number): number =>
+  tr.rail && x > tr.rail.x0 && x < tr.rail.x1 ? RAIL.sag * Math.min(1, Math.min(x - tr.rail.x0, tr.rail.x1 - x) / RAIL.ease) : 0;
 
 /** the painted trolley's frames (w5-props2.webp, ART-W5PROPS): the art sets the sizes, the engine follows it */
 const TF = W5B_FRAMES.trolleyFolded, TO = W5B_FRAMES.trolleyOffer;
@@ -298,6 +308,9 @@ export interface TrolleyState {
   since?: number;
   /** he has met it: it set out for him, or was out within TROLLEY.farOffer ahead of him (then it keeps its round) */
   met?: boolean;
+  /** on a rail (stepRail): the bank he is on, or was last on (-1 the left, 1 the right); and it has carried him over, till he steps off */
+  bank?: -1 | 1;
+  over?: boolean;
 }
 
 /** where its body's left side is when it is home */
@@ -305,7 +318,7 @@ export const trolleyHomeX = (tr: Trolley): number => (tr.home < 0 ? tr.x0 : tr.x
 /** and at the far end of its stretch */
 export const trolleyFarX = (tr: Trolley): number => (tr.home < 0 ? tr.x1 - TROLLEY.w : tr.x0);
 
-export const newTrolley = (tr: Trolley): TrolleyState => ({ x: trolleyHomeX(tr), dir: (-tr.home) as -1 | 1, phase: 'home', t: tr.start ?? TROLLEY.park - 1, seat: 0 });
+export const newTrolley = (tr: Trolley): TrolleyState => tr.rail ? { x: trolleyHomeX(tr), dir: tr.home, phase: 'turn', t: 0, seat: 0 } : ({ x: trolleyHomeX(tr), dir: (-tr.home) as -1 | 1, phase: 'home', t: tr.start ?? TROLLEY.park - 1, seat: 0 });
 
 export interface TrolleyInput {
   /** his middle x and feet y */
@@ -358,8 +371,58 @@ export function trolleySeat(tr: Trolley, s: TrolleyState): { x0: number; x1: num
   return { x0, x1: x0 + TROLLEY.seatW, y: tr.y - TROLLEY.seatUp };
 }
 
+/**
+ * one frame of a trolley ON A RAIL (ENG-W5G; the lead's ruling 12-22, "it waits for its guest"): it stands at the bank he is on, ready, its body solid and its
+ * seat folded. He steps on its tray: a beat, and it drives him over to the other bank, and stands there till he has stepped off. Off it, wherever he is (a miss,
+ * a flag, a pool's put-back), it comes to his bank by itself, quicker than it drives him, and never pushes him: where he stands in its place it stops beside him.
+ * It never turns with him on it, nor while he hops on it.
+ */
+function stepRail(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt: number): TrolleyStep {
+  const T = TROLLEY, R = RAIL, r = tr.rail!, s: TrolleyState = { ...s0, t: s0.t + dt };
+  const at = (b: -1 | 1) => (b < 0 ? tr.x0 : tr.x1 - T.w), mid = inp.mid;
+  // (in the air over its tray: a hop on it, still its guest)
+  const above = !inp.onTop && inp.feet < tr.y - T.h - 1 && mid > s.x - T.half && mid < s.x + T.w + T.half;
+  const guest = inp.onTop || (above && s.dir !== s.bank && s.phase === 'roll');
+  if (!inp.onTop && !above) {
+    s.over = false;
+    if (mid <= r.x0 || s.bank === undefined) s.bank = mid <= (r.x0 + r.x1) / 2 ? -1 : 1;
+    else if (mid >= r.x1) s.bank = 1;
+  }
+  const bank = s.bank ?? (mid <= (r.x0 + r.x1) / 2 ? -1 : 1);
+  if (s0.bank === undefined) return { s: { ...s, bank, x: at(bank), dir: -bank as -1 | 1, phase: 'turn', t: 0 }, dx: 0, rolled: false, offered: false };
+  const go = (dir: -1 | 1, speed: number, stop: number): TrolleyStep => {
+    const rolled = s.phase !== 'roll' || s.dir !== dir;
+    const nx = dir > 0 ? Math.min(stop, s.x + speed * dt) : Math.max(stop, s.x - speed * dt), dx = nx - s.x;
+    if (dx === 0) return { s: { ...s, phase: 'turn', t: s.phase === 'turn' ? s.t : 0, dir: -bank as -1 | 1 }, dx: 0, rolled: false, offered: false };
+    return { s: { ...s, x: nx, dir, phase: 'roll', t: s.phase === 'roll' ? s.t : 0 }, dx, rolled, offered: false };
+  };
+  if (guest && !s.over) {
+    const to = -bank as -1 | 1;
+    // (a beat to find his feet: he has just stepped on)
+    if (s.phase !== 'roll' || s.dir !== to) {
+      if (s0.phase !== 'offer') return { s: { ...s, phase: 'offer', t: 0, dir: to }, dx: 0, rolled: false, offered: false };
+      if (s.t < R.go) return { s, dx: 0, rolled: false, offered: false };
+    }
+    const g = go(to, R.speed, at(to));
+    // (in at the far bank: it has done its turn, and stands till he steps off)
+    if (g.s.x === at(to)) Object.assign(g.s, { over: true, phase: 'turn', t: 0 });
+    return g;
+  }
+  if (inp.onTop || above) return { s: { ...s, phase: 'turn', t: s.phase === 'turn' ? s.t : 0 }, dx: 0, rolled: false, offered: false };
+  // (to his bank, for him; from far off it is simply there)
+  if (Math.abs(mid - s.x) > R.far && s.x !== at(bank)) return { s: { ...s, x: at(bank), dir: -bank as -1 | 1, phase: 'turn', t: 0 }, dx: 0, rolled: false, offered: false };
+  let stop = at(bank);
+  if (inBand(tr, inp.feet)) {
+    const side = mid < s.x + T.w / 2 ? -1 : 1;
+    if (side < 0 && bank < 0) stop = Math.max(stop, Math.min(s.x, mid + T.half + R.room));
+    if (side > 0 && bank > 0) stop = Math.min(stop, Math.max(s.x, mid - T.half - R.room - T.w));
+  }
+  return go(stop === s.x ? bank : stop > s.x ? 1 : -1, R.back, stop);
+}
+
 /** one frame of a trolley (pure) */
 export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt: number): TrolleyStep {
+  if (tr.rail) return stepRail(tr, s0, inp, dt);
   const s: TrolleyState = { ...s0, t: s0.t + dt };
   let dx = 0, rolled = false, offered = false;
   const T = TROLLEY;
@@ -981,6 +1044,17 @@ export interface ShyOrchid {
   x: number;
   y: number;
   w: number;
+  /** its own number: once he has been beside it, it opens again this far behind him (px), not at SHY.behind. Upright shows only about 125 px
+   *  behind him, so one he is meant to SEE open again carries 60 to 100, and it pops open (SHY.pop; DIRECT-51, 12-22) */
+  opens?: number;
+}
+
+/** a shy orchid's state: how open it is (1 open .. 0 closed), whether it is shut for him, and (one with its own `opens`) whether he has been
+ *  beside it since he came */
+export interface ShyState {
+  open: number;
+  shut: boolean;
+  beside?: boolean;
 }
 
 export const SHY = {
@@ -988,6 +1062,13 @@ export const SHY = {
   near: 140,
   /** and opens again once he is this far from it (px), behind him (more than `near`, so it never flickers at the edge) */
   behind: 220,
+  /** one with its own number (ShyOrchid.opens): the least it may be (px), and how near he must come back for it to shut again, as a part of
+   *  that number (never a flicker at its edge) */
+  opensMin: 40,
+  back: 0.6,
+  /** and it POPS open (s): he runs at 285 px/s and upright it is off his screen some 160 px behind him, so at the others' 0.9 s he saw it
+   *  7% open as it left (MEASURED on the page, 390x844) */
+  pop: 0.3,
   /** how long it takes to close, and to open again (s) */
   close: 0.5,
   open: 0.9,
@@ -998,11 +1079,18 @@ export const SHY = {
 } as const;
 
 /** one frame of a shy orchid (pure): how open it is (1 open .. 0 closed) and whether it is closing for him; from his middle x */
-export function stepShy(o: ShyOrchid, st: { open: number; shut: boolean }, mid: number, dt: number): { open: number; shut: boolean } {
+export function stepShy(o: ShyOrchid, st: ShyState, mid: number, dt: number): ShyState {
   const d = Math.abs(mid - o.x);
-  const shut = d < SHY.near ? true : d >= SHY.behind ? false : st.shut;
-  const open = shut ? Math.max(0, st.open - dt / SHY.close) : Math.min(1, st.open + dt / SHY.open);
-  return { open, shut };
+  let shut = d < SHY.near ? true : d >= SHY.behind ? false : st.shut;
+  // (its own number: beside it once, it goes by `opens` until he is right away from it)
+  let beside = false;
+  if (o.opens !== undefined && d < SHY.behind) {
+    const near = d < o.opens * SHY.back;
+    beside = near || !!st.beside;
+    if (beside) shut = near ? true : d >= o.opens ? false : st.shut;
+  }
+  const open = shut ? Math.max(0, st.open - dt / SHY.close) : Math.min(1, st.open + dt / (o.opens !== undefined ? SHY.pop : SHY.open));
+  return beside ? { open, shut, beside } : { open, shut };
 }
 
 /** an orchid's beat is fair: open long enough, and shut for less than it is open (so a wait is never long) */
@@ -1195,6 +1283,8 @@ export interface W5Extras {
   web?: import('./w5Pads.ts').W5Web;
   /** ENG-W5D: the feast at bug size (laid by data: lay.ts Beat's FeastBeat rows; w5Feast.ts) */
   feast?: import('./w5Feast.ts').FeastRow;
+  /** ENG-W5G: the rude pieces (w5Rude.ts; laid by data: w5RudeLay.ts) */
+  rude?: import('./w5RudePlay.ts').RudeStage;
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -1233,6 +1323,8 @@ export const W5_TEACH = {
   // (ENG-W5E: the lead's words, direct-54.txt 12-22; padsRow.test.ts holds them verbatim)
   pads: 'Watch first. They go in order.',
   silkline: 'Shiny ones let go! Green ones hold.',
+  /** the first trolley on a rail (ENG-W5G; a STAND-IN line until the lead sends the words) */
+  rail: 'It waits for you. Hop on top.',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',
