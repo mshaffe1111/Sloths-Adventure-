@@ -35,10 +35,12 @@ candidate run: **51118811566, @@CI@@**. Built on main `db5991b36` (0.10.17, PR #
 - On 4-9 Dot's "A door! Slide your thumb up to go through." keeps its read time, so it is still up for a moment after he is through.
 - **Starting a stage still costs a little more than on the live game.** The level check now asks whether there is air between a take-off
   and a landing. A phone no longer asks that again when it lays a layout our checks already proved (below), but the checks after the
-  layout still do. @@LOAD@@ It is once at the stage's start, not per frame. ENG-AIRREACH's cheaper air test follows in the next release.
+  layout still do. Timed here against live main, 30 starts of 1-1 each in turn: Normal 215.5 / 191.0 ms = 1.13x,
+  Easy 242.0 / 207.5 = 1.17x, so about 25 to 35 ms. (LOADFAST's own reading, against the code before any air test and before the fix
+  below: 1.23x and 1.21x on 60 starts, line 1.25x, accepted by the lead.) It is once at the stage's start, not per frame. ENG-AIRREACH's cheaper air test follows in the next release.
 - LOADFAST's second owed run (one CI test shard timed 3x3 here) was **not run**, dropped by the lead: it measures our checks' time, nothing a
   player feels. CI's own shard minutes: 0.10.17 34.2 / 32.4 / 31.9 / 30.8 / 23.7 / 15.4; this one @@SHARDS@@.
-- Carried from 0.10.17: way.4-7 can show twice; soilseam.cjs reads 1-1's lip band just over its line (@@SOIL@@).
+- Carried from 0.10.17: way.4-7 can show twice; soilseam.cjs reads 1-1's lip band just over its line (0.51 against 0.5, the same on live main).
 - Not checked on a real phone from this container.
 
 ## Merged into this branch (by hash; each line ONE commit whose only parent is the head before it)
@@ -72,8 +74,8 @@ files over 1 MiB are left out, each named in its folder's `STILLS-OFF-MAIN.md`.
 | CI candidate 51118811566 | @@CIROW@@ | @@CIRES@@ |
 | lock against live main db5991b36, 3264 builds | "lock: 97/102 stages unchanged", the five above; against the first freeze only 4-9's hints (the new line) | as ruled |
 | buildcheck beside live main, six runs each in turn | 1-1 Normal p95, the middle of six: 106.5 ms, live main 108.5; no run of this release over 150 (its highest 140) | PASS |
-| 4-9 page plays, fresh saves, both shapes, both settings, with the lines trace | @@PLAYS@@ | @@PLAYRES@@ |
-| 4-9's frames beside 4-3's, one build, each timed render closed by a readback | @@FRAMES@@ | bar 1.2x |
+| 4-9 page plays, fresh saves, both shapes, both settings, with the lines trace | adult Normal 200.9 s upright, 201.7 s sideways; kid Easy 192.4 s upright, 188.2 s sideways: 0 hits, 0 lives, 0 rescues, 0 page / 0 console errors; every line on time, "BAR PASS" x4. The lead played this head too: door, 200.6 s, no heart lost, both shapes | her door x4 |
+| 4-9's frames beside 4-3's, one build, each timed render closed by a readback | p95 medians of 3: 26.5 / 43.7 ms upright = 0.61x, 24.1 / 45.3 sideways = 0.53x (a software renderer; the walk covers the foot and the start of ring 1) | bar 1.2x |
 | gen2/darkBots.test.ts alone (M1; CI runs it again here) | "# tests 42 # pass 42 # fail 0" | EXIT 0 |
 | 1-7 seed 8, every bot, both settings, fake and touch | 18 of 18 at the exit, 0 rescues, 0 lives | PASS |
 | stepfoot.mjs, ten worlds | "1800 feet and 10 plain floors, bad 0" | PASS |
