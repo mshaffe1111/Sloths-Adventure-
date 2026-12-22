@@ -10,6 +10,7 @@
 - **An orchid that opens where he can see it:** `shyOrchids: [{ x, floor, opens: 60 }]` (40 to 220). At a run, upright: 60 shows it, 100 hardly.
 - **The Butler speaks:** `says: [{ x, text, story: 'Butler' }]` with a butler within an upright screen of it. Tray butler: `trayButlers: [{ x, floor }]`.
 - **A hint after a while:** `says: [{ x, beforeX, text, story: 'Dot', after: 8, unless: 'rude:flower' }]`.
+- **A line that goes once he is past a place:** `says: [{ x, text, passX }]`: down once he stands on the ground (a table too) east of `passX`. Past `x`, never short of `beforeX`.
 - **A figure in the scene:** `figures: [{ name: 'seamstress' | 'butler', x, floor, facing: 1, size: 124 }]`. The Seamstress never under 124.
 - **A cup that rocks:** `props: [{ kind: 'cup', x, floor, rocks: true }]`.
 
@@ -27,6 +28,7 @@
 | the Seamstress knits | 5b428a3a2 | w5Creatures.ts `drawSeamstress` |
 | nothing tall before the trolley | eb72d2278 | w5Play.ts `TROLLEY_GRASS` (it was a hedge of two 80 px ferns) |
 | the fall toy says its own double jump | cedb3a7b9 | direct/fallHarness.ts |
+| a line goes past a place | the commit with this line | lay.ts `Say.passX`; sayPass.test.ts |
 
 Toys: 5-97 what a fall costs, 5-98 the Butler and the figures. Stills: `node tools/engine/w5bshoot.mjs <dir> own|meet|voice|figure|cup|seam|acts`; it now uses a server
 already on the port, and `ORIENT=` takes one shape, so the shapes can be shot at once.
