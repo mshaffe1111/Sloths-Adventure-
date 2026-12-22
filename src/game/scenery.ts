@@ -36,6 +36,8 @@ export type FarKind = 'peaks' | 'cliffs' | 'karst' | 'ruins' | 'volcano' | 'fort
 export type TreeKind = 'jungle' | 'palm' | 'umbrella' | 'willow' | 'shroom' | 'dead';
 
 export interface Look {
+  /** (ENG-LIGHT) how strong the ground's lace webs are drawn (1 when not given) */
+  webs?: number;
   sky: [string, string, string, string];
   sun?: { x: number; y: number; r: number; core: string; glow: string };
   stars?: boolean;
@@ -349,10 +351,12 @@ export function lookFor(worldId: number): Look {
   const seed = getSceneSeed();
   // (World 5 follows the stage's light: gold, dusk, twilight)
   const mood = world === 5 ? w5MoodNow() : null;
-  const key = mood ? `${world}:${seed}:${mood}` : `${world}:${seed}`;
+  const key = mood ? `${world}:${seed}:${mood}${lightBase ? ':row' : ''}` : `${world}:${seed}`;
   let v = looks.get(key);
   if (!v) {
     v = makeVariant(mood ? { ...LOOKS[5], ...W5_MOOD_LOOKS[mood] } : LOOKS[world], world, seed, mood ?? undefined);
+    // (ENG-LIGHT: under a light row the lace webs on the ground are faint: beside a lamp they shone as bright as a petal to pick up)
+    if (world === 5 && lightBase) v.webs = 0.32;
     looks.set(key, v);
   }
   return v;
@@ -2027,9 +2031,29 @@ function softEdge(f: Fitted, x: number, w: number): HTMLCanvasElement | null {
   return cv;
 }
 
+/** (ENG-LIGHT) UPRIGHT a middle strip ends below the top of the view, its trunks painted fading out in mid-air: they are carried on up by
+ *  their own bark, folded to and fro between the two rows `at` (shares of its height, w5SeamData.ts `up`), `room` view px over the strip's
+ *  top. Baked into its fit. Null: the strip as painted */
+let stripUp: { at: readonly [number, number]; room: number } | null = null;
+function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, at: readonly [number, number], oy: number, bw: number, d: number): void {
+  const iw = layerWpx(img), ih = layerH(img), f = Math.round(at[0] * ih), g = Math.round(at[1] * ih), px = d / ih;
+  // (the first fold is on a whole device row, so no hairline shows there)
+  let y = Math.round(oy + f * px);
+  c.clearRect(0, 0, bw, y);
+  for (let flip = true; y > 0; flip = !flip) {
+    const h = Math.round((g - f) * px);
+    c.save();
+    c.translate(0, y);
+    if (flip) c.scale(1, -1);
+    c.drawImage(img, 0, f, iw, g - f, 0, flip ? 0 : -h, bw, h);
+    c.restore();
+    y -= h;
+  }
+}
+
 function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: number): string {
   const sh = sky ? skyRows(sky, img, dh) * k : 0;
-  return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}`;
+  return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}` : ''}`;
 }
 
 function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: number, k: number, key: string): Fitted {
@@ -2038,7 +2062,7 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   const d = dh * k;
   const sh = sky ? skyRows(sky, img, dh) * k : 0;
   const skyY = d * SKY_OVERLAP - sh;
-  const oy = sky ? Math.ceil(-skyY) : 0;
+  const oy = sky ? Math.ceil(-skyY) : stripUp ? Math.ceil(stripUp.room * k) : 0;
   const cv = document.createElement('canvas');
   cv.width = bw;
   cv.height = oy + Math.ceil(d);
@@ -2048,6 +2072,7 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   // (the same two draws drawStrip made every frame, in the same order: the strip, then its sky fading into its top)
   c.drawImage(img, 0, 0, layerWpx(img), layerH(img), 0, oy, bw, d);
   if (sky) c.drawImage(sky, 0, 0, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
+  else if (stripUp) carryUp(c, img, stripUp.at, oy, bw, d);
   // the grade, laid over the strip's own pixels only: a layer graded so and drawn over a graded layer is the same picture as the grade
   // laid over both afterwards (premultiplied "over" is linear), so the full-screen fill is not needed over a frame of fitted strips
   c.globalCompositeOperation = 'source-atop';
@@ -2098,7 +2123,7 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   const ih = layerH(img);
   // (the strip's clear rows over its paint are left out: drawn, they changed no pixel and cost about a screen a set: stripInk.ts. A fit
   // with its painted sky over it starts at row 0)
-  const ink = f.sky ? 0 : fitInkRow(inkTop(img), f.oy, f.d, ih);
+  const ink = f.sky || f.oy ? 0 : fitInkRow(inkTop(img), f.oy, f.d, ih);
   const q = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   // the top of the canvas on screen, in device pixels (whole: `top` is snapped, `oy` a whole row)
@@ -2294,7 +2319,7 @@ export function setReveal(k: number, strips: PaintedSet | null): void {
 /** the two sets to hold and how far the sky is from the first to the second (0..1); a grade is the colour baked into that set's strips
  *  (unset: the look's own) */
 export interface LightBackdrop {
-  a: string; b: string; k: number; gradeA?: string; gradeB?: string;
+  a: string; b: string; k: number; gradeA?: string; gradeB?: string; /** the middle and near strips' own, where given */ treesA?: string; treesB?: string;
   /** the stops' own x's: a set's trees begin at its stop's (null: the level's first, there from the start) */
   xA: number | null; xB: number | null;
 }
@@ -2453,27 +2478,34 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       if (!im || alpha <= 0.004) return;
       ctx.globalAlpha = alpha;
       if (part === 'far') drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3, q.sky, farScale(q.sky, vh, ps, farMax));
-      else if (part === 'mid') drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
-      else drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+      else if (part === 'mid') {
+        // (upright: its trunks on to the top of the view; the room over it at its lowest, so the climb's slide never makes a new fit)
+        const up = W5_SEAMS[q === ltA ? lt!.pair.a : lt!.pair.b]?.mid.up, room = stripTop('mid', vh, ps, 24 * ps).top;
+        stripUp = up && room > 0 ? { at: up, room } : null;
+        drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
+        stripUp = null;
+      } else drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
       ctx.globalAlpha = 1;
     };
     if (lt && (ltA || ltB)) {
-      const planned = (q: PaintedSet, grade: string): StripMode => {
-        fitGrade = grade;
+      const planned = (q: PaintedSet, grade: string, trees: string): StripMode => {
         planMissing = planNoOld = false;
-        for (const part of ['far', 'mid', 'near'] as const) lightStrip(q, part, 1);
+        for (const part of ['far', 'mid', 'near'] as const) {
+          fitGrade = part === 'far' ? grade : trees;
+          lightStrip(q, part, 1);
+        }
         return !planMissing ? 'fit' : !planNoOld ? 'old' : 'raw';
       };
-      const gA = gradeOf(lt.pair.gradeA), gB = gradeOf(lt.pair.gradeB);
+      const gA = gradeOf(lt.pair.gradeA), gB = gradeOf(lt.pair.gradeB), tA = lt.pair.treesA ?? gA, tB = lt.pair.treesB ?? gB;
       stripMode = 'plan';
       fitBudget = warming ? Infinity : 1;
-      const mA = ltA ? planned(ltA, gA) : 'raw', mB = ltB ? planned(ltB, gB) : 'raw';
+      const mA = ltA ? planned(ltA, gA, tA) : 'raw', mB = ltB ? planned(ltB, gB, tB) : 'raw';
       stripMode = 'raw';
       if (warming) return;
       // (a set with no fit yet is not passed to: setLightBackdrop holds the passage; alone on screen it is drawn the raw way, as below)
       const one = !ltB || (ltA && mB === 'raw') ? ltA! : !ltA || mA === 'raw' ? ltB : null;
       const lay = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number, span: StripSpan | null) => {
-        fitGrade = q === ltA ? gA : gB;
+        fitGrade = part === 'far' ? (q === ltA ? gA : gB) : q === ltA ? tA : tB;
         stripMode = q === ltA ? mA : mB;
         stripSpan = span;
         lightStrip(q, part, alpha);
