@@ -5,7 +5,7 @@
  * they can; the way back to a chair is never shut; Easy never harder; the game's own checks on both settings.
  *
  * HARDER on Normal (the lead's bar, 12-22): nothing to do for more than 700 px only at the two rests; real drops from the dining room on, one
- * heart and back on the ledge he left, a floor under every one of them on Easy; the brave way over the backs to the note; the crux in the last
+ * heart and back on the ledge he left, a floor under every one of them on Easy; the brave way over the backs to a heart; the crux in the last
  * third, right after its flag, its two chairs each met once before it.
  */
 import './headlessDom.ts';
@@ -29,7 +29,7 @@ import { setDifficulty } from './difficulty.ts';
 import { JUMP_RISE } from './physics.ts';
 import { RealPlay } from './realPlay.ts';
 import { gestureMove } from './dotLines.ts';
-import { DOT_HINTS, findForStage } from './finds.ts';
+import { findForStage } from './finds.ts';
 import { cardMet, ROAD_STAGES } from './journalMet.ts';
 import { CHAIRS, LADDER, ladderStop, type ChairStretch, type StretchState } from './w5Chairs.ts';
 import { STUMP, W5_TEACH } from './w5Kit.ts';
@@ -94,23 +94,24 @@ test("the words, verbatim, each held in one place; the pieces' two lines are the
   }
 });
 
-test("the design's order: the stump, the table, one chair, three, the stump and the chair, the dining room and the note, chairs on the boughs, the cushion, the turn, the full ask, the crux, the napkin", () => {
+test("the design's order: the stump, the table, one chair, three, the stump and the chair, the dining room and the brave way's heart, chairs on the boughs, the cushion, the turn, the full ask, the crux, the napkin", () => {
   for (const s of SETTINGS) {
     const M = MARKS_52[s];
-    const way = [M.stump.x0, L(s).spawn.x, M.table.x, row(s, 'one').at[0], row(s, 'three').at[0], M.deadEnd.step.x, M.find.x, all(s, 'climbs')[0].x, all(s, 'dining')[0].kind === 'table' ? (all(s, 'dining')[0] as { x0: number }).x0 : 0, M.note.x, row(s, 'bough').at[0], row(s, 'boughs').at[0], M.ponds[0].x0, row(s, 'far').at[0], M.ledges[0].x, row(s, 'above').at[0], row(s, 'upstairs').at[0], row(s, 'down').at[0], M.rules, M.ponds[1].x0, row(s, 'island').at[0], M.ponds[2].x0, M.ledges[1].x, row(s, 'lip').at[0], row(s, 'edge').at[0], row(s, 'edge2').at[0], row(s, 'bows').at[0], M.napkin, M.exit.x];
+    const way = [M.stump.x0, L(s).spawn.x, M.table.x, row(s, 'one').at[0], row(s, 'three').at[0], M.deadEnd.step.x, M.find.x, all(s, 'climbs')[0].x, all(s, 'dining')[0].kind === 'table' ? (all(s, 'dining')[0] as { x0: number }).x0 : 0, M.prize.x, row(s, 'bough').at[0], row(s, 'boughs').at[0], M.ponds[0].x0, row(s, 'far').at[0], M.ledges[0].x, row(s, 'above').at[0], row(s, 'upstairs').at[0], row(s, 'down').at[0], M.rules, M.ponds[1].x0, row(s, 'island').at[0], M.ponds[2].x0, M.ledges[1].x, row(s, 'lip').at[0], row(s, 'edge').at[0], row(s, 'edge2').at[0], row(s, 'bows').at[0], M.napkin, M.exit.x];
     for (let i = 1; i < way.length; i++) assert.ok(way[i] > way[i - 1], `${s}: place ${i} at ${way[i]} is not past ${way[i - 1]}`);
     // (he starts on the stump 5-1 ended on: as wide, as high over its floor)
     const e = MARKS_51[s].end;
     assert.equal(M.stump.x1 - M.stump.x0, e[1] - e[0]);
     assert.equal(L(s).spawn.floor, M.stump.y);
-    // (Pell's note on the last tabletop of the dining room, in plain sight; the hint the lead gave)
+    // (the brave way's prize on the last tabletop of the dining room, in plain sight: a heart, with petals round it)
     const top = all(s, 'dining').filter((d) => d.kind === 'table' && d.x0 < M.ponds[0].x0).at(-1) as { x0: number; x1: number };
-    assert.ok(M.note.x > top.x0 && M.note.x < top.x1);
-    const note = generateStage(cfg(), s).collectibles.find((c) => c.type === 'find')!;
-    assert.ok(note.findId === 'w5_note' && note.hidden === false && note.x === M.note.x);
+    assert.ok(M.prize.x > top.x0 && M.prize.x < top.x1);
+    assert.ok(all(s, 'hearts').some((h) => h.x === M.prize.x && h.floor === M.prize.y), `${s}: no heart up there`);
+    assert.ok(all(s, 'petals').filter((q) => q.x > top.x0 && q.x < top.x1 && q.floor <= M.prize.y + 5).length >= 2, `${s}: no petals round it`);
+    // (Pell's note is 5-7's: World 5 holds it once)
+    assert.equal(generateStage(cfg(), s).collectibles.filter((c) => c.type === 'find').length, 0);
   }
-  assert.equal(findForStage(5, 2)?.id, 'w5_note');
-  assert.equal(DOT_HINTS.w5_note, 'Manners. Somebody left a pink bell up on the table.');
+  assert.equal(findForStage(5, 2), null);
 });
 
 test('two roads at two places, each pair near enough to see one from the other; the dead end over the three chairs pays and is no higher than a hop from the step', () => {
@@ -430,13 +431,13 @@ test('the chair up on the ledge: he looks at it and it stands still; his back to
   });
 });
 
-test("the brave way: two small boughs up off the backs to the last tabletop, where the note is; harder than the road under it, and nobody needs it", () => {
+test("the brave way: two small boughs up off the backs to the last tabletop, where the heart is; harder than the road under it, and nobody needs it", () => {
   for (const s of SETTINGS) {
     const M = MARKS_52[s];
     assert.equal(M.brave.length, 2);
     for (const q of M.brave) assert.ok(q.x1 - q.x0 <= 90, `${s}: ${q.x1 - q.x0} px wide`);
-    const under = all(s, 'dining').filter((d) => d.kind !== 'seat' && d.floor > M.note.y + 200 && (d.kind === 'table' ? d.x0 < M.note.x && d.x1 > M.note.x - 200 : Math.abs(d.x - M.note.x) < 200));
-    assert.ok(under.length > 0, `${s}: the road goes on under the note`);
+    const under = all(s, 'dining').filter((d) => d.kind !== 'seat' && d.floor > M.prize.y + 200 && (d.kind === 'table' ? d.x0 < M.prize.x && d.x1 > M.prize.x - 200 : Math.abs(d.x - M.prize.x) < 200));
+    assert.ok(under.length > 0, `${s}: the road goes on under it`);
   }
 });
 

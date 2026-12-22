@@ -70,6 +70,11 @@ door at 2:46, two hearts lost, no life, no error. Stills pics/J-climb-*.jpg from
 THE LEAD'S WORD (12-22, 1:50 PM ET): a crux may take over half of the tries when its flag is within 10 s (here 8.3 s) and nobody is put past
 (here 1 play of 36 on this commit); the climb takes about 80%. Easy's one plain run of 6.8 s (x 10370-11309) stands. It goes into release A.
 
+## Release B only: 5-2 without the note
+w5_note is 5-7's in release B (the lead's ruling). On World 5's line B ec13db44c the brave way's last tabletop holds a heart and two petals instead
+(`pics/K-brave-prize.jpg`); the lead is asked whether that is the prize. Red on line B with and without this change, so not 5-2's: medalStats 1 and 2,
+w5Order 4 and 6, wayside 1. Release A keeps d62ff0775.
+
 ## Owed, and found that is not mine
 - A crumbling bough looks exactly like a solid one in World 5 (`pics/fault-crumble-looks-solid.jpg`): ENG-STEPFOOT, J5.
 - A real drop looks like a step down (`pics/fault-drop-looks-shallow.jpg`): ENG-LIGHT's gap mist, J5.
