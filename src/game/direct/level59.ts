@@ -126,7 +126,8 @@ export function build59(s: Setting, only?: readonly string[], pieces: Record<str
   at('cloth');
   beats.push({ name: 'the vine, and he turns again', x0: 1360, x1: 1760, floors: [t(1400, 1760, 1160, 120), t(1360, 1400, 1800, 760), t(1530, 1760, 1500)], climbs: [{ x: 1500, top: y(1500), bottom: y(1160) }], flags: [flag(1640, 1160)] });
   at('thirsty');
-  beats.push({ name: 'the floor above', x0: 1880, x1: 2200, floors: [t(1880, 2200, 1835)] });
+  // (over the whole of room 6, with a wall at its left end: turned the wrong way he meets it, never the drop back down)
+  beats.push({ name: 'the floor above', x0: 1720, x1: 2200, floors: [t(1760, 2200, 1835), t(1720, 1760, 2060, 249)] });
   at('view1');
   beats.push({ name: 'the way to the empty room', x0: 2640, x1: 2940, floors: [t(2640, 2790, 2061, 160), t(2790, 2940, 2100, 200)], flags: [flag(2860, 2100)] });
   at('empty');
