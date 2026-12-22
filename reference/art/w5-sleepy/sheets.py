@@ -6,6 +6,9 @@ import io, json, os, sys, urllib.request
 from PIL import Image, ImageDraw
 import numpy as np
 OUT, SPEC, BD = sys.argv[1], json.load(open(sys.argv[2])), Image.open(sys.argv[3]).convert('RGB')
+# optional 4th arg: the takes' size in px (512 for the brought-back webp takes; the paint canvas is 1024)
+TS = int(sys.argv[4]) if len(sys.argv) > 4 else 1024
+EXT = '.png' if TS == 1024 else '.webp'
 GH = 'https://raw.githubusercontent.com/mshaffe1111/Sloths-Adventure-/'
 HERO = Image.open(io.BytesIO(urllib.request.urlopen(GH + 'c5c433d56f36ddcdee1966c2099bbcf21e76e4c4/src/assets/hero/hero-standard.webp').read())).convert('RGBA')
 IDLE = HERO.crop((674, 478, 801, 687))
@@ -19,7 +22,7 @@ def key(path):
     al = np.clip((d - 16) / 22, 0, 1)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     blue = (b > r + 50) & (b > g + 25)
-    rows = np.where(blue.sum(1) > 40)[0]
+    rows = np.where(blue.sum(1) > 40 * TS // 1024)[0]
     seat = int(rows.min()) if len(rows) else None
     al[blue] = 0
     out = np.dstack([a, (al * 255).astype(np.int32)]).astype(np.uint8)
@@ -27,7 +30,7 @@ def key(path):
 
 
 def build(Z, name):
-    CW, CH, FL = 112 * Z, 132 * Z, 122 * Z  # cell, floor line
+    CW, CH, FL = 112 * Z, 172 * Z, 162 * Z  # cell, floor line
     LH = 14 * Z if Z > 1 else 12
     items = SPEC['items']
     S = Image.new('RGB', (4 * CW + 3 * Z, len(items) * (CH + LH)), (30, 30, 30))
@@ -36,18 +39,18 @@ def build(Z, name):
     for ri, it in enumerate(items):
         crop = it['crop']; cw, ch = crop[2] - crop[0], crop[3] - crop[1]
         sc = min(it['w'] * (1 - 2 * it['margin']) / cw, it['h'] * (1 - 2 * it['margin']) / ch)  # canvas px per atlas px
-        K = WPX / sc * Z
+        K = WPX / sc * Z * 1024 / TS
         seated = 'box' in it['prompt']
         for ci in range(4):
             x0, y0 = ci * (CW + Z), ri * (CH + LH) + LH
             ox = ((ri * 4 + ci) * 97 * Z) % (bd.width - CW)
-            cell = bd.crop((ox, 218, ox + CW, 218 + CH)).convert('RGBA') if Z == 1 else Image.new('RGBA', (CW, CH), (214, 196, 184, 255))
+            cell = bd.crop((ox, 178, ox + CW, 178 + CH)).convert('RGBA') if Z == 1 else Image.new('RGBA', (CW, CH), (214, 196, 184, 255))
             if ci == 0:
                 im = IDLE.resize((round(IDLE.width * WPX * Z), round(IDLE.height * WPX * Z)), Image.LANCZOS)
                 cell.alpha_composite(im, ((CW - im.width) // 2, FL - round(205 * WPX * Z)))
                 label = 'real idle'
             else:
-                tk = it['takes'][ci - 1]; p = os.path.join(OUT, f"{it['name']}-s{tk['seed']}.png")
+                tk = it['takes'][ci - 1]; p = os.path.join(OUT, f"{it['name']}-s{tk['seed']}{EXT}")
                 label = f"{it['name']} s{tk['seed']} L{tk['lora']}"
                 if not os.path.exists(p):
                     label += ' MISSING'
