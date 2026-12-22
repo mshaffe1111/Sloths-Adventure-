@@ -100,6 +100,16 @@ for (const s of ['normal', 'easy'] as const) {
     assert.ok(until(sim, { left: true }, () => p.x < T.flower - 90, 4) && until(sim, { right: true }, () => p.grounded && p.y === T.high, 4) || p.y <= T.high + 1, `thrown up (${p.x.toFixed(0)}, ${p.y.toFixed(0)})`);
   });
 
+  test(`5-52 (${s}): he hops by the drawer and never stands still: Dot does it herself all the same, ${s === 'easy' ? 'by 6 s' : 'between 10 and 11 s'}, hops counted`, () => {
+    const sim = toy('tugs', s), r = rude(sim), T = TUG_ROW;
+    sim.stand(T.chest - 200, T.y0);
+    let t = 0, air = 0;
+    const step = r.view.w.tugs![0].step, inYet = () => sim.platforms.find((q) => q.id === step)!.broken;
+    for (; t < 30 && inYet(); t += 1 / 30) { const k = Math.round(t * 30) % 24; sim.frame({ press: k === 0, jump: k < 12 }); air += +!sim.p.grounded / 30; }
+    assert.ok(air > t * 0.4, `in the air ${air.toFixed(1)} of ${t.toFixed(1)} s`);
+    assert.ok(s === 'easy' ? t < 6 : t >= 10 && t <= 11, `out at ${t.toFixed(1)} s`);
+  });
+
   test(`5-52 (${s}): the drawer and the bare table are hard steps he cannot do without; respawned before the drawer it is back in, after it, it stays out`, () => {
     const sim = toy('tugs', s), p = sim.p, r = rude(sim), T = TUG_ROW, plat = (id?: number) => sim.platforms.find((q) => q.id === id)!;
     const step = r.view.w.tugs![0].step, bare = r.view.w.cloths![0].bare;
