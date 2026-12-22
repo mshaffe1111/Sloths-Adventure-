@@ -79,6 +79,8 @@ export interface StageStats {
   cakesAvoided?: number;
   orchidPetals?: number;
   silkShed?: number;
+  /** golden orchids he carries at the end, of the level's posts (w5Dare.ts carriesOrchid is the story's hook); absent where none grow [ENG-W5F] */
+  orchids?: { got: number; of: number };
   /** Dot's netting flight (4-D): her scratches; Meeca's stage (5-M): how many hints she asked Flicker for */
   scratches?: number;
   hints?: number;
@@ -378,9 +380,9 @@ export const BADGES: BadgeDef[] = [
     ['gold', 500, 'Catch 500 petals in the orchids before they close'],
   ], (c) => c.store.counters.orchidPetals),
   ...tiered('silk', 'Silk Shaker', 'web', 'ghost', [
-    ['bronze', 5, 'Shake the creeping silk off 5 times'],
-    ['silver', 40, 'Shake the creeping silk off 40 times'],
-    ['gold', 150, 'Shake the creeping silk off 150 times'],
+    ['bronze', 5, 'Wiggle free of the silk 5 times'],
+    ['silver', 40, 'Wiggle free of the silk 40 times'],
+    ['gold', 150, 'Wiggle free of the silk 150 times'],
   ], (c) => c.store.counters.silkShed),
 
   // ── bronze: first feats ──

@@ -1,0 +1,6 @@
+before any stage: held sheets 34.6 MB (3), baked 1.3 MB (1)
+1-1 held at its most: sheets 337.2 MB (79), baked 101.9 MB (104); the largest: w1.webp 2048x2944, w1-near.webp 3214x1736, w1sun2-near.webp 2850x1736, w1sun2-mid.webp 3729x1302, boss-fx.webp 2048x2003, idle-yawn.webp 1712x2310, idle-yawn.webp 1712x2310, props-atlas.webp 2048x1782, w1-far.webp 2640x1302, wave.webp 1440x2277, hero-standard.webp 1536x1918, baked 1906x1545, w1sun2-far.webp 2159x1302, look-around.webp 1192x2266, baked 2743x958, hero-atlas.webp 2048x1243, dress.webp 1024x2385, push.webp 1912x1176, dressnew-w1.webp 969x2217, w1-new.webp 1996x925, baked 1652x1006, baked 1430x1159, hurt.webp 1312x1230, cheer.webp 1744x860, baked 2058x718, boss-atk.webp 2048x660
+1-1 upright opened, stood at 1433 4298 7144 10029 12894 15759 18625 21490 24355 27221 30086 32951; sheets 116.7 MB, baked 149.4 MB (one place at most 60.7); HELD at most 439.1 MB, at x 12894; errors 0
+ALL TOYS TOGETHER upright: sheets 116.7 MB (15), baked 149.4 MB
+largest: w1.webp 2048x2944, boss-fx.webp 2048x2003, idle-yawn.webp 1712x2310, props-atlas.webp 2048x1782, hero-standard.webp 1536x1918, canvas 1906x1545, canvas 2743x958, dress.webp 1024x2385, dressnew-w1.webp 969x2217, canvas 1652x1006, hud-atlas.webp 1024x1264, w1-cut.webp 2048x591, canvas 1024x1024, canvas 1024x1024
+COUNTS toys 1 bad 0 errors 0

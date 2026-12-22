@@ -12,7 +12,7 @@ import { levelConfig, RealPlay } from './realPlay.ts';
 import { reachJump, DOUBLE_RISE } from './physics.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { findForStage } from './finds.ts';
-import { COCOON, SIT, W5_TEACH, type W5Extras } from './w5Kit.ts';
+import { COCOON, W5_TEACH, type W5Extras } from './w5Kit.ts';
 import { COCOON_LOOK, cocoonWriggle } from './w5Look.ts';
 import { findTarget } from './dotGuidePerch.ts';
 import { emptyGuideView, type GuideView } from './dotGuideView.ts';
@@ -178,7 +178,7 @@ test("the pouch scene keeps the script's lines (12 words or fewer each), with it
   for (let i = 1; i < waits.length; i++) assert.ok(waits[i] <= 1000, `line ${i} waited ${waits[i]} ms after the one before`);
 });
 
-test('5-5 in the real engine: the pouch scene plays at the rest branch in order, and standing there through it the silk never creeps', () => {
+test('5-5 in the real engine: the pouch scene plays at the rest branch in order, and standing there through it nothing holds him (bark)', () => {
   const sim = new RealPlay('5-5', 1);
   sim.safe = false;
   const rest = w5Of(sim).rest!;
@@ -198,24 +198,13 @@ test('5-5 in the real engine: the pouch scene plays at the rest branch in order,
   assert.deepEqual(scene, W5_POUCH.map((l) => l.text), 'every line, in order');
   assert.equal(maxSilk, 0, 'no silk while he rests through the scene');
   assert.equal(sim.p.hp, hp);
-  assert.ok(!said.includes(W5_TEACH.sit) && !said.includes(W5_TEACH.wrapped));
+  assert.ok(!said.includes(W5_TEACH.sat) && !sim.e.w5.held);
   // the last line comes a while after the one before it ("A minute later")
   const at = (text: string) => sim.said.find((s) => s.text === text)!.t;
   assert.ok(at(W5_POUCH.at(-1)!.text) - at(W5_POUCH.at(-2)!.text) >= 15);
-  // once it is over, standing still there is sitting again: the silk comes
-  sim.wait(SIT.drowse + SIT.creep);
-  assert.ok(sim.e.w5.silk > 0 || sim.p.hp < hp, 'after the scene, the rule is back');
-});
-
-test('5-5 in the real engine: off the rest branch, while the scene plays, standing still still brings the silk', () => {
-  const sim = new RealPlay('5-5', 1);
-  sim.safe = false;
-  const rest = w5Of(sim).rest!;
-  sim.stand(rest.x1 + 160, G);
-  for (let i = 0; i < 3; i++) sim.frame({ right: true });
-  sim.wait(SIT.drowse + 1);
-  assert.ok(sim.e.w5.restPlaying(sim.e.gameTime), 'the scene is playing');
-  assert.ok(sim.e.w5.silk > 0, 'the silk creeps off the branch');
+  // (and after it, the branch is still bark: standing there is safe for good, ENG-W5A)
+  sim.wait(10);
+  assert.ok(sim.e.w5.silk === 0 && sim.p.hp === hp && !sim.e.w5.held, 'bark is safe after the scene too');
 });
 
 test('5-5 in the real engine: three taps free a creature, Dot says what to do first, and the goal counts it', () => {

@@ -1,0 +1,66 @@
+/**
+ * WORLD 5'S DRAW ORDER for ENG-W5B's pieces (the lead 12-21: a shy orchid draws BEHIND Pokey, always). A check of the code's order, since
+ * the engine's frame needs a browser: in engine.ts render(), World 5's back layer (w5.drawBack) comes before Pokey (his drawing reads
+ * w5.wobble) and its front layer (w5.drawFront) after him; in w5Play.ts the shy orchids, the trolleys and the hop props are drawn from
+ * drawBack and never from drawFront.
+ * Planted: the shy orchids' draw moved into drawFront: the check fails (RED).
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { drawLapThreads } from './w5ChairsLook.ts';
+
+const read = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+/** a method's body: from its head to the next method head at the same indent */
+function body(src: string, head: RegExp): string {
+  const m = head.exec(src);
+  if (!m) return '';
+  const rest = src.slice(m.index + m[0].length);
+  const end = rest.search(/\n {2}(?:private |public |get |async )?[a-zA-Z]+\(.*\)(?:: [^{]+)? \{\n/);
+  return end < 0 ? rest : rest.slice(0, end);
+}
+
+/** the faults in the order (none: it holds) */
+export function drawOrderFaults(engine: string, w5: string): string[] {
+  const out: string[] = [];
+  const r = body(engine, /\n {2}public render\(\) \{/);
+  const back = r.indexOf('this.w5?.drawBack('), hero = r.indexOf('this.w5?.wobble('), front = r.indexOf('this.w5?.drawFront(');
+  if (!(back >= 0 && hero > back && front > hero)) out.push(`render(): back ${back}, Pokey ${hero}, front ${front} (back < Pokey < front)`);
+  const b = body(w5, /\n {2}drawBack\(ctx[^)]*\) \{/), f = body(w5, /\n {2}drawFront\(ctx[^)]*\) \{/);
+  for (const [name, call] of [['the shy orchids', 'this.drawShy('], ['the trolleys', 'this.drawTrolley('], ['the hop props', 'PROP_PIECE(']] as const) {
+    if (!b.includes(call)) out.push(`${name} are not drawn from drawBack`);
+    if (f.includes(call)) out.push(`${name} are drawn from drawFront (over Pokey)`);
+  }
+  return out;
+}
+
+test('World 5: the back layer before Pokey, the front after; the shy orchids, trolleys and props from the back layer only', () => {
+  assert.deepEqual(drawOrderFaults(read('./engine.ts'), read('./w5Play.ts')), []);
+});
+
+test('planted: the shy orchids drawn from drawFront: RED', () => {
+  const w5 = read('./w5Play.ts');
+  const planted = w5.replace(/(\n {2}drawFront\(ctx[^)]*\) \{\n)/, '$1    this.drawShy(ctx, () => true);\n');
+  assert.notEqual(planted, w5);
+  assert.match(drawOrderFaults(read('./engine.ts'), planted).join(), /shy orchids are drawn from drawFront/);
+});
+
+test("ENG-W5C: sat on soft, a few threads over his lap and never a wrap: the wrap's drawing is gone, the threads are drawn from the front layer for every soft sit", () => {
+  const play = read('./w5Play.ts'), look = read('./w5Look.ts');
+  const front = body(play, /\n {2}drawFront\(ctx[^)]*\) \{/);
+  assert.match(front, /if \(p && this\.soft\.phase !== 'free'\) \{[^}]*drawLapThreads\(/);
+  for (const src of [play, look]) assert.ok(!/drawSilkOnPokey|webSplat/.test(src));
+});
+
+test('ENG-W5C: four threads once he is in, one fewer for each wiggle, the one just gone springing apart in two for a moment; none creeping before he sinks; every one under his chin', () => {
+  const count = (silk: number, left: number, since: number) => {
+    const ys: number[] = [];
+    const ctx = new Proxy({ globalAlpha: 1, translate: (_x: number, y: number) => ys.push(y) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? (() => undefined), set: (o, k, v) => { o[k as string] = v; return true; } });
+    drawLapThreads(ctx as unknown as CanvasRenderingContext2D, 100, 900, silk, left, since);
+    for (const y of ys) assert.ok(y < 900 && y > 900 - 36, `a thread at ${900 - y} px up`);
+    return ys.length;
+  };
+  assert.deepEqual([0, 0.26, 0.6, 1].map((k) => count(k, 4, 9)), [0, 2, 3, 4], 'they creep over him one after another');
+  assert.deepEqual([4, 3, 2, 1, 0].map((n) => count(1, n, 9)), [4, 3, 2, 1, 0]);
+  assert.equal(count(1, 3, 0.1), 5, 'three, and the snapped one in two');
+});

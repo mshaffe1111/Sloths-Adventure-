@@ -10,6 +10,7 @@
  */
 import { knotMomentNames, withNets } from './netLay.ts';
 import { ROOT_SPEED } from '../rope.ts';
+import { GLIDE } from '../glide.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Anchor, ItemVariant, KitExtras, RoomSpec } from '../puzzleKit.ts';
 import type { StageHint } from '../protoStage.ts';
@@ -47,7 +48,12 @@ import type { Gate } from '../pieces/gatePiece.ts';
 import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
+import { MEECA_WARNINGS } from '../meecaLines.ts';
+import { bowFaults, layPads, padPlatform, silkFaults, webMomentNames, type BowRow, type PadRow, type SilkRow } from '../w5Pads.ts'; // (ENG-W5E)
+import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
+import { chairFaults, CUSHION_W, DINING, diningFaults, ladderStop, newStretch, chairParts, type ChairStretch, type Cushion, type DiningPiece, type DiningTier } from '../w5Chairs.ts'; // ENG-W5C
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
+import { DARE_MOMENTS, layDare, steamDraft, type BasketRow, type PostRow, type SteamRow } from '../w5Dare.ts'; // [ENG-W5F]
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
 import type { FeatherRow } from '../pieces/featherPiece.ts';
@@ -70,10 +76,13 @@ import type { Capuchin } from '../capuchin.ts';
 import { mossFaults, mossPath, mossY, type MossRun } from '../mossSlide.ts';
 import { EDGE_EXIT } from '../pieces/edgeExitPiece.ts';
 import { slideRockFaults, type SlideRock } from '../slideRocks.ts';
-import { PHYS } from '../physics.ts';
+import { PHYS, WALL_H } from '../physics.ts';
 const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
+import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
+// (ENG-W5D: the feast at bug size)
+import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
 
 export type Setting = 'normal' | 'easy';
 /** a patience spot as a level lays it (Beat.patience) */
@@ -121,7 +130,8 @@ const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
 export type RailKind = 'oldThorn';
 export type Animal = keyof typeof BODY;
 
-export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true }
+export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true;
+  /** SOFT ground (World 5's rule, w5Kit.ts SOFT: a cushion, a moss bed): his eyes droop on it; stopped on it, he sits until he wiggles free */ soft?: true }
 /** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
 /** (each end is set under a giant glow-cap, CAP, unless `bare`) */
 export interface Root { x0: number; x1: number; floor: number; up: number; bare?: true; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
@@ -271,10 +281,21 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' 
   easy?: GaitDef['easy'];
   closing?: Giant['closing'];
 }
-export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's wants publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...), its `x` a floor. Checked: a name no want here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
+/**
+ * THE MOMENTS A LEVEL'S ROWS PUBLISH, one namer a piece (ENG-W5E, the lead 12-22): each reads the beats and names the moments its rows will push to
+ * the engine's list in play (engine.ts moments), so a line may wait on one of them (Say.on) and on no other. A new piece with moments adds ONE LINE
+ * here: its own function, from its own file. (The wants' names come from the level's want rows, beside these.)
+ */
+const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]> = [
+  webMomentNames, // the musical web: 'pads:<id>:heard', 'pads:<id>:crossed', 'silk:<id>', 'bell', 'bow' (w5Pads.ts)
+  (beats) => knotMomentNames(beats), // Dot's knots
+  (beats) => (beats.some((b) => b.posts?.length) ? Object.values(DARE_MOMENTS) : []), // the golden orchid posts (w5Dare.ts, ENG-W5F)
+];
+
+export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
 
 /** one beat of the level: its name, its stretch, and everything that stands in it */
-export interface Beat {
+export interface Beat extends FeastBeat {
   name: string; x0: number; x1: number;
   floors?: Floor[]; roots?: Root[]; climbs?: Climb[]; dark?: Dark[]; animals?: Prowler[]; ferns?: Spot[]; flags?: Spot[]; hearts?: Spot[];
   /** A THING CARRIED TO A WANT (ENG-39B B2; 3-9's pangolin pup carried down to its mum): the thing (`item`, the puzzle kit's: picked up
@@ -291,6 +312,68 @@ export interface Beat {
   spores?: Array<{ x0: number; x1: number; floor: number; period: number; warn: number; active: number; offset?: number }>;
   /** petals in a row on a floor: the first one's x, how many, how far apart */
   petals?: Array<Spot & { n: number; apart?: number }>;
+  /** STAND-TO-FIND (World 5, ENG-W5A; w5Kit.ts FindStump, w5Play.ts): a bare stump with a sparkle on a floor at x; stand still against it
+   *  about a second and its hidden petal pops out. Bark only: never laid over soft ground (stumpFaults). A secret, never the way on */
+  stumps?: Array<Spot & { id?: string }>;
+  /** THE POLITE TEA TROLLEY (World 5, ENG-W5B; w5Kit.ts Trolley/stepTrolley, w5Play.ts): it rolls to and fro on the floor at `floor`, its
+   *  body between x0 and x1, and goes HOME into a hedge gap at one end (`home`; default: the end away from the spawn). Checked by
+   *  trolleyFaults: bark under it all and beyond each end, long enough, clear over its top, no flag in its way, home away from the spawn */
+  trolleys?: Array<{ x0: number; x1: number; floor: number; home?: 'left' | 'right'; start?: number; id?: string }>;
+  /** HOP PROPS (World 5, ENG-W5B; w5Kit.ts HOP_PROP): a fallen orchid pot, a rolled rug (SOFT), a teacup on its side, its middle at x on
+   *  the floor at `floor`; each a block to the bed. Checked by propFaults: never higher than a plain hop clears, wholly on one floor, in
+   *  no other piece */
+  props?: Array<{ kind: HopPropKind; x: number; floor: number; flip?: true }>;
+  /** SOFT BEDS (World 5, ENG-W5B; w5Kit.ts SOFT_BED, the painted bolsters and moss beds): soft ground lying on the floor at `floor`, its
+   *  middle at x, at the painted size (`take` 'A' or 'B'; default by x); a soft step he walks or hops onto (stopped on it he sits). Checked
+   *  by propFaults as a prop is */
+  softBeds?: Array<{ kind: SoftBedKind; x: number; floor: number; take?: 'A' | 'B' }>;
+  /** SHY ORCHIDS (World 5, ENG-W5B; w5Kit.ts SHY, stepShy): roadside orchids that close as he passes and open again behind him; dressing,
+   *  never a floor or a cost; each stands on a floor at its x (shyFaults) */
+  shyOrchids?: Array<{ x: number; floor: number; w?: number }>;
+  /** MEECA'S CARVING on a trunk (World 5, ENG-W5B; w5Kit.ts Carving): `warn` names which warning (meecaLines.ts MEECA_WARNINGS id); its
+   *  letters are the ones the player cut (meecaCarved.ts), read as the stage starts */
+  carvings?: Array<{ x: number; floor: number; warn: string; size?: number }>;
+  /** THE SET TABLE with its card (World 5, ENG-W5B; w5Kit.ts TeaTable): the card says this row's line when he comes near (w5Play.ts) */
+  tables?: Array<{ x: number; floor: number; card: string }>;
+  /** A BOUNCE BLOOM (ENG-W5B): the engine's bouncy platform (drawn as its world's bounce cap: World 5's cap-w5), its middle at x, its top
+   *  at y (over a pond: a gap with the stage's water, DirectLayout.waterY) */
+  blooms?: Array<{ x: number; y: number; w?: number }>;
+  /** THE FIREFLY (World 5, ENG-W5B; w5Kit.ts FIREFLY): Flicker flies once, small, at the screen's left edge when he first reaches x; no
+   *  touch, no cost. One a level */
+  firefly?: { x: number; /** (ENG-LIGHT) and not before this moment of the level's light */ when?: LightMoment };
+  // ── ENG-W5C ── (5-2; the rules: w5Chairs.ts; checked by its chairFaults, diningFaults and lay.ts's bloomFaults)
+  /** THE POLITE CHAIRS on the hard floor at `floor`, their bodies never leaving x0..x1: a chair at each `at` (its middle), beside the path
+   *  till he dawdles past it (`lane`: on the road from the start, its seat opening that way). `still`: it never moves or bows, the same picture as one that does (on
+   *  the road: `lane`, 'left' by default). `ladder`: the stretch ends under a ledge
+   *  (its face at `x`, its top at `floor`) and a chair that follows him there stops as a step up to it (`say` after a wait, `thanks` as he
+   *  steps up). `card`: the last chair bows and holds out this card */
+  chairs?: Array<{ x0: number; x1: number; floor: number; at: number[]; lane?: 'left' | 'right'; still?: true; ladder?: { x: number; floor: number; say?: string; thanks?: string }; card?: string; id?: string }>;
+  /** THE DINING ROOM: a tabletop x0..x1 or a carved wooden back (its middle `x`), hard, at height 1, 2 or 3 (DINING.tops); a soft trap seat
+   *  (its middle `x`) between two backs */
+  dining?: Array<{ kind: 'table'; x0: number; x1: number; floor: number; tier: DiningTier } | { kind: 'back'; x: number; floor: number; tier: DiningTier } | { kind: 'seat'; x: number; floor: number }>;
+  /** A CUSHION BOUNCE: a bloom (Beat.blooms, its rules) with a cushion's look; never soft */
+  cushions?: Array<{ x: number; y: number; w?: number }>;
+  // (ENG-W5E, 5-4's musical web; the rules, the numbers and the faults: w5Pads.ts)
+  /** LEAF PADS that open in a tune, in the order he walks them: 2 to 6, each its middle, top and note (0 to 9 up the web's five-note ladder; a higher pad
+   *  never a lower note), `with` the one before (two at once). `echo`: another group's tune the other way round. `ring`: asleep until its silk
+   *  line is pulled */
+  pads?: import('../w5Pads.ts').PadRow[];
+  /** SILK LINES: each holds him a moment, stretches and lets go; a floor close under it, no liana within SILK.apart */
+  silkLines?: import('../w5Pads.ts').SilkRow[];
+  /** THE SPIDER WHO BOWS, once, over quiet bark. One a level */
+  bow?: import('../w5Pads.ts').BowRow;
+  // [ENG-W5F: 5-5's pieces, src/game/w5Dare.ts; run by pieces/darePiece.ts; checked and laid by layDare]
+  /** GOLDEN ORCHID POSTS: a rest that saves him, whose orchid he may pick (a crouch held there) and lose the rest; `wilted`: a rest that
+   *  sleeps until he plants one back */
+  posts?: PostRow[];
+  /** TEAPOT STEAM: a giant teapot whose steam lifts an open leaf: steady, or breathing (`breath`) */
+  steam?: SteamRow[];
+  /** A BASKET ROW: hanging orchid baskets as small hard landings between glides, from a ledge's lip to the next ledge's */
+  basketRows?: BasketRow[];
+  // [/ENG-W5F]
+  /** (ENG-LIGHT) LAMPS, LANTERNS AND CANDLES (World 5; w5LightRow.ts LIGHT_KIND): one stands on the floor at `floor` at x, or `up` px over it on a
+   *  table or a post; it lights what is near as the level's light darkens. Dressing: never a floor, never a cost. Only on a level with a `light` row */
+  lights?: Array<{ kind: LightKind; x: number; floor: number; up?: number }>;
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -530,7 +613,46 @@ export const FERN_DOOR = { gap: 64, room: KIT.doorH + 24, wall: 40, clear: 16 } 
  *  its thing, laid at the fern, sat inside the gate (pickups.test.ts: no pickup is ever inside a solid; ENG-36R, the lead's ruling 12-10).
  *  The thing is placed clear of it, still in the fern's leaves, where he crouches against the closed rock and finds it) */
 
+/** THE GLIDE-IN (World 5's arrival, ENG-W5B; the stage's `arrive`, engine.ts startArrive): he enters at `x`, `up` over the spawn's floor,
+ *  on his leaf, falling at the leaf's own speed (glide.ts GLIDE.fallSpeed) and drifting right at World 4's gust lane's force (GUST.force),
+ *  so he comes down `land` in from the left. The floor under it all is one bare bark floor with nothing laid near (arriveFaults) */
+export const ARRIVE = { x: 40, up: 320, clear: 900 } as const;
+/** a bounce bloom's width by default (px): the engine's bounce mushroom's (stageGenerator.ts, 70) */
+export const BLOOM_W = 70;
+/** where the glide-in sets him down (its middle x): from ARRIVE.x, drifting GUST.force while falling ARRIVE.up at GLIDE.fallSpeed */
+export const arriveLand = (): number => Math.round(ARRIVE.x + (GUST.force * ARRIVE.up) / GLIDE.fallSpeed);
+
+/**
+ * The glide-in's faults (none: it may be laid). One floor of bare bark (solid, not soft, not crumbling, no gap) at the spawn's height runs
+ * from the world's left edge to ARRIVE.clear past the landing; nothing else stands over it there (no other platform, enemy, hazard zone,
+ * pickup to chase, soft, trolley or stump: nothing can hurt or pull on that screen) and the spawn is on it; and there is room overhead for
+ * the glide (the world's top is above where he starts)
+ */
+export function arriveFaults(st: Pick<GeneratedStage, 'platforms' | 'enemies' | 'zones' | 'spawnX' | 'spawnY'> & { proto?: { w5?: { trolleys?: unknown[]; stumps?: Array<{ x: number }> } } }, start: { x: number; y: number }, land: number): string[] {
+  const out: string[] = [];
+  const x1 = land + ARRIVE.clear;
+  const y = st.spawnY;
+  const floor = st.platforms.find((q) => Math.abs(q.y - y) < 1 && q.x <= 0 && q.x + q.width >= x1);
+  if (!floor) out.push(`the glide-in: no one floor at ${y} from the left edge to ${x1} (its landing and ${ARRIVE.clear} px past it)`);
+  else if (floor.soft || floor.type !== 'solid' || floor.broken) out.push('the glide-in: its floor is not bare bark (soft, crumbling or moving)');
+  const over = st.platforms.find((q) => q !== floor && q.x < x1 && q.x + q.width > 0 && q.y < y + 1 && !q.broken);
+  if (over) out.push(`the glide-in: something stands on its screen (the platform at ${over.x},${over.y})`);
+  const foe = st.enemies.find((e) => e.x < x1 + 200);
+  if (foe) out.push(`the glide-in: a creature on its screen (at ${Math.round(foe.x)})`);
+  const zone = (st.zones ?? []).find((z) => z.x0 < x1);
+  if (zone) out.push(`the glide-in: a ${zone.kind} zone on its screen`);
+  if (st.proto?.w5?.stumps?.some((s) => s.x < x1)) out.push('the glide-in: a stump on its screen');
+  if (st.spawnX > x1 || st.spawnX < 0) out.push(`the glide-in: the spawn (${st.spawnX}) is not on its floor`);
+  if (start.y < 60) out.push(`the glide-in: no room overhead (he would start at ${start.y})`);
+  return out;
+}
+
 export interface DirectLayout {
+  /** (ENG-LIGHT) THE LIGHT BY HIS X (World 5; w5LightRow.ts, lightFaults): the first stop at 0; at a stop's x the light is its mood, and it
+   *  arrives over the 1600 px of walking before it (`over`, never under 1200), after at least 400 px of the steady light before it */
+  light?: LightStop[];
+  /** THE GLIDE-IN: the stage opens with him gliding in on the wind (ARRIVE, arriveFaults; engine.ts startArrive) */
+  arrive?: 'glide';
   /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
    *  world's top or bottom, so the height sets where a floor can sit on an upright screen (it frames his feet about 71% down) */
   width: number; height: number; spawn: Spot; exit: Spot;
@@ -584,7 +706,129 @@ export interface DirectLevel {
 /** what a toy's patience hook lays: the platforms its spots make (their ids from `firstId` on) and the spots */
 export interface ToyPatience { platforms: Platform[]; spots: PatienceSpot[] }
 
+/**
+ * The stand-to-find stumps' faults (none: they may be laid): each stands on a floor that runs under the whole of its spot (where he
+ * stands against it, STUMP.reach either side), on its top, and that floor is bark: never soft (a stump on soft could never be filled:
+ * stopping there sits him, w5Kit.ts SOFT)
+ */
+export function stumpFaults(stumps: readonly FindStump[], platforms: readonly Platform[]): string[] {
+  const out: string[] = [];
+  for (const s of stumps) {
+    const x0 = s.x - STUMP.reach, x1 = s.x + STUMP.reach;
+    const under = platforms.filter((q) => Math.abs(q.y - s.y) < 1 && q.x <= x1 && q.x + q.width >= x0);
+    const covered = under.some((q) => q.x <= x0 && q.x + q.width >= x1);
+    if (!covered) out.push(`the stump at ${s.x} has no floor under the whole of its spot (${x0}..${x1} at ${s.y})`);
+    if (under.some((q) => q.soft)) out.push(`the stump at ${s.x} stands on soft ground: it could never be filled`);
+  }
+  return out;
+}
+
 /** a TOY's own World 4 extras (DirectLevel.w4) merged over what its rows laid: a fresh stage, the laid one untouched */
+/**
+ * The polite trolleys' faults (none: they may be laid; ENG-W5B, the lead's ruling 12-21): never a heart and never a strand. Each one's
+ * stretch is at least TROLLEY.minStretch long; a non-soft floor at its height runs under the whole stretch and TROLLEY.bark beyond each
+ * end (bark to wait on, and no gap or soft it can carry him to); nothing stands within TROLLEY.headroom over its top along the stretch
+ * and its seat's reach (it never squeezes him, riding or beside it); no flag inside it (a respawn there could be inside its body); its
+ * home (the hedge gap it parks in, out of his lane) is the end away from the spawn, inside the world, with the whole body on the floor;
+ * and two trolleys on one floor never share a stretch
+ */
+export function trolleyFaults(trolleys: readonly Trolley[], platforms: readonly Platform[], L: { spawn: { x: number }; width: number }, flags: ReadonlyArray<{ x: number; y: number }>): string[] {
+  const out: string[] = [];
+  const T = TROLLEY;
+  const own = new Set(trolleys.flatMap((t) => [t.body, t.seatId]));
+  for (const [i, t] of trolleys.entries()) {
+    const at = `the trolley at ${t.x0}..${t.x1}`;
+    if (t.x1 - t.x0 < T.minStretch) out.push(`${at}: its stretch is ${t.x1 - t.x0} px, shorter than ${T.minStretch} (it needs room to come out, offer and go home)`);
+    const under = platforms.filter((q) => !own.has(q.id) && !q.broken && q.type === 'solid' && Math.abs(q.y - t.y) < 1);
+    const covers = (a: number, b: number) => {
+      let x = a;
+      for (const q of [...under].sort((p, r) => p.x - r.x)) if (q.x <= x + 0.5 && q.x + q.width > x) x = q.x + q.width;
+      return x >= b - 0.5;
+    };
+    if (!covers(t.x0, t.x1)) out.push(`${at}: its stretch is over a gap (no floor at ${t.y} under all of it)`);
+    else if (!covers(t.x0 - T.bark, t.x0) || !covers(t.x1, t.x1 + T.bark)) out.push(`${at}: no bark to wait on at an end (a floor at ${t.y} must run ${T.bark} px beyond each end)`);
+    if (under.some((q) => q.soft && q.x < t.x1 + T.bark && q.x + q.width > t.x0 - T.bark)) out.push(`${at}: its stretch (or the bark at its ends) is on soft ground`);
+    const top = t.y - T.h;
+    const over = platforms.find((q) => !own.has(q.id) && !q.broken && q.x < t.x1 + T.seatW && q.x + q.width > t.x0 - T.seatW && q.y < t.y - 1 && q.y + q.height > top - T.headroom);
+    if (over) out.push(`${at}: something stands within ${T.headroom} px over its top (the platform at ${over.x},${over.y}): it could squeeze him`);
+    const flag = flags.find((f) => f.x > t.x0 - T.reach && f.x < t.x1 + T.reach && Math.abs(f.y - t.y) < 4);
+    if (flag) out.push(`${at}: a flag stands in its way (${flag.x}): a respawn there could be inside it`);
+    const near = L.spawn.x < t.x0 ? 1 : L.spawn.x > t.x1 ? -1 : 0;
+    if (near !== 0 && t.home !== near) out.push(`${at}: its home is on the spawn's side: waiting for it would never let him past`);
+    const hx = trolleyHomeX(t);
+    if (hx < 0 || hx + T.w > L.width) out.push(`${at}: its home is outside the world`);
+    for (const u of trolleys.slice(i + 1)) if (Math.abs(u.y - t.y) < 1 && u.x0 < t.x1 + T.seatW && u.x1 > t.x0 - T.seatW) out.push(`${at}: it shares its stretch with the trolley at ${u.x0}..${u.x1}`);
+  }
+  return out;
+}
+
+/**
+ * The hop props' faults (none: they may be laid; ENG-W5B): each stands no higher over its floor than HOP_PROP_MAX (a plain hop clears
+ * it); a floor at its height runs under the whole of it (never in a gap, never hanging over an edge); and it sits inside no other piece:
+ * no other platform's box (its own floor excepted), no other prop, no stump's spot, no trolley's stretch or home
+ */
+export function propFaults(props: ReadonlyArray<{ kind: string; x: number; y: number; id: number; w?: number; h?: number }>, platforms: readonly Platform[], stumps: readonly FindStump[], trolleys: readonly Trolley[]): string[] {
+  const out: string[] = [];
+  const own = new Set(props.map((p) => p.id));
+  const tro = new Set(trolleys.flatMap((t) => [t.body, t.seatId]));
+  const size = (p: { kind: string; w?: number; h?: number }) => (p.w !== undefined && p.h !== undefined ? { w: p.w, h: p.h } : HOP_PROP[p.kind as HopPropKind]);
+  for (const [i, p] of props.entries()) {
+    const d = size(p);
+    const at = `the ${p.kind} at ${p.x}`, x0 = p.x - d.w / 2, x1 = p.x + d.w / 2;
+    if (d.h > HOP_PROP_MAX) out.push(`${at}: ${d.h} px high, over a plain hop's ${HOP_PROP_MAX}`);
+    const floors = platforms.filter((q) => !own.has(q.id) && !tro.has(q.id) && !q.broken && q.type === 'solid' && Math.abs(q.y - p.y) < 1);
+    let x = x0;
+    for (const q of [...floors].sort((a, b) => a.x - b.x)) if (q.x <= x + 0.5 && q.x + q.width > x) x = q.x + q.width;
+    if (x < x1 - 0.5) out.push(`${at}: no floor under all of it (a gap or an edge)`);
+    const top = p.y - d.h;
+    const other = platforms.find((q) => !own.has(q.id) && !tro.has(q.id) && !q.broken && q.x < x1 && q.x + q.width > x0 && q.y < p.y - 1 && q.y + q.height > top - 2);
+    if (other) out.push(`${at}: inside another piece (the platform at ${other.x},${other.y})`);
+    for (const r of props.slice(i + 1)) if (Math.abs(r.y - p.y) < 1 && Math.abs(r.x - p.x) < (d.w + size(r).w) / 2) out.push(`${at}: inside the ${r.kind} at ${r.x}`);
+    if (stumps.some((s) => Math.abs(s.y - p.y) < 1 && Math.abs(s.x - p.x) < STUMP.reach + d.w / 2)) out.push(`${at}: on a stump's spot`);
+    if (trolleys.some((t) => Math.abs(t.y - p.y) < 1 && x1 > t.x0 - TROLLEY.seatW && x0 < t.x1 + TROLLEY.seatW)) out.push(`${at}: in a trolley's stretch`);
+  }
+  return out;
+}
+
+/**
+ * World 5's standing blocks (a hop prop, a soft bed, the trolley's seat, a chair, a dining piece) are laid from their tops down to the
+ * world's bed, as a floor is. Over a THIN floor (Floor.thin) each stops at that floor's underside instead, so the road under it stays open;
+ * but never shorter than WALL_H, or he would walk through its side. Over a floor to the bed nothing changes. A piece that moves (`x0`..`x1`)
+ * goes by the thinnest floor on its stretch (ENG-W5C, DIRECT-57's find 12-22; w5TwoStorey.test.ts)
+ */
+export function stopAtFloor(rows: ReadonlyArray<{ ids: readonly number[]; y: number; x0?: number; x1?: number }>, platforms: readonly Platform[], floors: readonly Platform[], bed: number): void {
+  for (const r of rows) for (const id of r.ids) {
+    const q = platforms.find((p) => p.id === id);
+    if (!q) continue;
+    const x0 = r.x0 ?? q.x, x1 = r.x1 ?? q.x + q.width;
+    const thin = floors.filter((f) => Math.abs(f.y - r.y) < 1 && f.x < x1 && f.x + f.width > x0 && f.y + f.height < bed - 0.5);
+    if (thin.length) q.height = Math.max(WALL_H, Math.min(...thin.map((f) => f.y + f.height)) - q.y);
+  }
+}
+
+/** a bloom with nothing under it but the stage's water (no floor between its top and the water) */
+export function overWater(b: Platform, platforms: readonly Platform[], waterY: number | undefined): boolean {
+  return waterY !== undefined && b.y < waterY && !platforms.some((u) => u !== b && u.type === 'solid' && !u.broken && u.y > b.y && u.y < waterY && u.x < b.x + b.width && u.x + u.width > b.x);
+}
+/** how far before a bloom over water (px, its middle) a flag may stand and still be "within reach": a miss puts him back close to it */
+export const BLOOM_FLAG = 700;
+/**
+ * The blooms' faults (none: they may be laid; ENG-W5B, the lead's ruling 12-21): a bloom over water (overWater) has a TEACHING POOL under
+ * it (a softWater row whose stretch holds its middle: a splash, back on the bank, no life) or a flag within BLOOM_FLAG before it, so a miss
+ * is never a long walk back. The first bloom over water a player meets is taught on a pool (the level's brief asks for it)
+ */
+export function bloomFaults(blooms: readonly Platform[], platforms: readonly Platform[], waterY: number | undefined, pools: ReadonlyArray<{ x0: number; x1: number }>, flags: ReadonlyArray<{ x: number; y: number }>): string[] {
+  const out: string[] = [];
+  for (const b of blooms) {
+    if (!overWater(b, platforms, waterY)) continue;
+    const mid = b.x + b.width / 2;
+    const pool = pools.some((w) => mid > w.x0 && mid < w.x1);
+    const flag = flags.some((f) => f.x < mid && mid - f.x <= BLOOM_FLAG);
+    if (!pool && !flag) out.push(`the bloom at ${mid} is over water with no teaching pool under it and no flag within ${BLOOM_FLAG} px before it`);
+  }
+  return out;
+}
+
 export function withW4Extras(st: GeneratedStage, extras: Partial<import('../w4Play.ts').W4Extras>): GeneratedStage {
   const proto = (st as GeneratedStage & { proto?: { w4?: object } }).proto;
   return { ...st, proto: { ...(proto ?? {}), w4: { ...(proto?.w4 ?? {}), ...extras } } } as GeneratedStage;
@@ -631,7 +875,13 @@ export function withRooms(st: GeneratedStage, make: (platforms: readonly Platfor
 /** the engine's stage for a layout: every row turned into the engine's own record, where the file put it. `setting`: the setting the
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
-  return withNets(layRows(config, L, setting), L.beats);
+  const st = withNets(layRows(config, L, setting), L.beats);
+  if (L.arrive !== 'glide') return st;
+  // (the glide-in: from the left edge, high, to its landing on the spawn's floor; nothing near, arriveFaults)
+  const start = { x: ARRIVE.x, y: L.spawn.floor - ARRIVE.up }, land = arriveLand();
+  const bad = arriveFaults(st as Parameters<typeof arriveFaults>[0], start, land);
+  if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+  return { ...st, arrive: { ...start, vx: GUST.force, land, floor: L.spawn.floor } };
 }
 
 function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
@@ -642,8 +892,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the level's wants, and every moment they can publish: what a line may be about, or wait on (Say.about, Say.on))
   const levelWants = L.beats.flatMap((b) => b.wants ?? []);
   // (and every named knot's moments: a snag's catch, a knot freed; netLay.ts knotMomentNames)
-  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...knotMomentNames(L.beats)]);
-  const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
+  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...MOMENT_NAMERS.flatMap((names) => names(L.beats))]);
+  for (const q of L.light ?? []) levelMoments.add(lightMoment(q.mood)); // (ENG-LIGHT: and its light's: 'light:dusk')
+  const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: NonNullable<GeneratedStage['checkpoints']> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
@@ -679,12 +930,27 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const glints: NonNullable<GeneratedStage['glints']> = { threads: [], ledges: [] };
   const letDowns: Array<NonNullable<GeneratedStage['letDowns']>[number] & { bi: number }> = [], flagBeat: Array<{ x: number; y: number; bi: number }> = [];
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
+  // (ENG-LIGHT)
+  const faultsL = L.light ? lightFaults(L.light, { width: L.width, world: config.worldIndex }) : [];
+  if (faultsL.length) throw new Error(`direct level ${config.id}: light: ${faultsL.join('; ')}`);
   let pid = 1, cid = 1, lid = 1, eid = 500;
+  const stumps: FindStump[] = [];
+  const trolleys: Trolley[] = [];
+  const props: Array<HopProp & { id: number }> = [];
+  const beds: Array<SoftBed & { id: number; w: number }> = [];
+  const shy: ShyOrchid[] = [];
+  const carved: Carving[] = [], tables: TeaTable[] = [];
+  const bloomPlats: Platform[] = [];
+  let firefly: Beat['firefly'];
+  const followers: ChairStretch[] = [], dining: DiningPiece[] = [], cushions: Cushion[] = []; // ENG-W5C
+  // (ENG-W5E)
+  const padRows: PadRow[] = [], padPlats: Platform[][] = [], silkRows: SilkRow[] = [], bows: BowRow[] = [];
+  const feast = newFeastRow(); // (ENG-W5D)
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
     for (const f of b.floors ?? []) {
-      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log' } as Platform);
+      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.soft ? { soft: true } : {}) } as Platform);
       floorPlats.push(platforms[platforms.length - 1]);
       if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
     }
@@ -839,6 +1105,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     for (const f of b.ferns ?? []) bushes.push({ x: f.x, w: FERN_W, y: f.floor, kind: 'grotto' });
     for (const f of b.flags ?? []) { checkpoints.push({ x: f.x, y: f.floor, reached: false, ...met() }); flagBeat.push({ x: f.x, y: f.floor, bi }); }
+    // [ENG-W5F] (a golden orchid post is a checkpoint like a flag; a wilted one is shut until he plants: pieces/darePiece.ts)
+    for (const f of b.posts ?? []) { checkpoints.push({ x: f.x, y: f.floor, reached: false, post: true, ...(f.wilted ? { closed: true as const } : {}), ...met() }); if (!f.wilted) flagBeat.push({ x: f.x, y: f.floor, bi }); }
     // (a lantern is a checkpoint like a flag, and a lure post: hush.ts)
     for (const l of b.lanterns ?? []) { lanterns.push({ x: l.x, y: l.floor }); checkpoints.push({ x: l.x, y: l.floor, reached: false, ...met() }); flagBeat.push({ x: l.x, y: l.floor, bi }); }
     for (const f of b.leaves ?? []) leaves.push({ x0: f.x0, x1: f.x1, y: f.floor });
@@ -878,6 +1146,86 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
+    for (const r of b.trolleys ?? []) {
+      const tr: Trolley = { x0: r.x0, x1: r.x1, y: r.floor, home: r.home ? (r.home === 'left' ? -1 : 1) : L.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}) };
+      const hx = trolleyHomeX(tr);
+      tr.body = pid++;
+      platforms.push({ id: tr.body, x: hx, y: r.floor - TROLLEY.h, width: TROLLEY.w, height: TROLLEY.h, type: 'solid', style: 'log', art: 'kit' } as Platform);
+      tr.seatId = pid++;
+      // (the seat: a soft step on its footplate, a block to the bed so he hops onto it, never walks into it; folded away until offered)
+      platforms.push({ id: tr.seatId, x: hx - TROLLEY.seatOut, y: r.floor - TROLLEY.seatUp, width: TROLLEY.seatW, height: Math.max(L.height - (r.floor - TROLLEY.seatUp), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true, broken: true } as Platform);
+      trolleys.push(tr);
+    }
+    for (const o of b.shyOrchids ?? []) shy.push({ x: o.x, y: o.floor, w: o.w ?? SHY.w });
+    for (const c of b.carvings ?? []) {
+      const w = MEECA_WARNINGS.find((m) => m.id === c.warn);
+      if (!w) throw new Error(`direct level ${config.id}: beat '${b.name}': no warning '${c.warn}' to carve (meecaLines.ts MEECA_WARNINGS)`);
+      // (her own words until the stage starts and reads what the player cut; the words at his eye level, as 5-1's first tree)
+      carved.push({ x: c.x, y: c.floor - 196, lines: [...w.lines], size: c.size ?? 32, trunk: { ground: c.floor, w: 128, h: 470 }, warn: c.warn });
+    }
+    for (const t of b.tables ?? []) tables.push({ x: t.x, y: t.floor, card: t.card });
+    for (const m of b.blooms ?? []) {
+      const w = m.w ?? BLOOM_W;
+      platforms.push({ id: pid++, x: m.x - w / 2, y: m.y, width: w, height: 30, type: 'bouncy' } as Platform);
+      bloomPlats.push(platforms[platforms.length - 1]);
+    }
+    // ── ENG-W5C ── (each chair's seat and back, not solid till the stage runs, w5ChairsPlay.ts; but the first of a ladder's is laid where it ends, a
+    //  step, so the level check climbs by it)
+    for (const m of b.cushions ?? []) {
+      const w = m.w ?? CUSHION_W;
+      platforms.push({ id: pid++, x: m.x - w / 2, y: m.y, width: w, height: 30, type: 'bouncy', art: 'kit' } as Platform);
+      bloomPlats.push(platforms[platforms.length - 1]);
+      cushions.push({ x: m.x, y: m.y, w });
+    }
+    for (const r of b.chairs ?? []) {
+      const s: ChairStretch = { x0: r.x0, x1: r.x1, y: r.floor, at: [...r.at], ...(r.lane || r.still ? { lane: r.lane ?? 'left' } : {}), ...(r.still ? { still: true as const } : {}), ...(r.ladder ? { ladder: { x: r.ladder.x, y: r.ladder.floor, ...(r.ladder.say ? { say: r.ladder.say } : {}), ...(r.ladder.thanks ? { thanks: r.ladder.thanks } : {}) } } : {}), ...(r.card ? { card: r.card } : {}), ...(r.id ? { id: r.id } : {}), ids: [] };
+      newStretch(s).chairs.forEach((c, i) => {
+        const step = !!s.ladder && i === 0;
+        const part = chairParts(s, step ? { x: ladderStop(s), face: s.ladder!.x > ladderStop(s) ? 1 : -1 } : c), off = step ? {} : { broken: true };
+        const seat = pid++, back = pid++;
+        platforms.push({ id: seat, x: part.seat.x0, y: part.seat.y, width: part.seat.x1 - part.seat.x0, height: Math.max(L.height - part.seat.y, GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true, ...off } as Platform);
+        platforms.push({ id: back, x: part.back.x0, y: part.back.y, width: part.back.x1 - part.back.x0, height: Math.max(L.height - part.back.y, GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...off } as Platform);
+        s.ids!.push({ seat, back });
+      });
+      followers.push(s);
+    }
+    for (const r of b.dining ?? []) {
+      const w = r.kind === 'back' ? DINING.backW : DINING.seatW, up = r.kind === 'seat' ? DINING.seatUp : DINING.tops[r.tier - 1];
+      const d: DiningPiece = { kind: r.kind, x0: r.kind === 'table' ? r.x0 : r.x - w / 2, x1: r.kind === 'table' ? r.x1 : r.x + w / 2, y: r.floor, up, id: pid++ };
+      platforms.push({ id: d.id, x: d.x0, y: d.y - up, width: d.x1 - d.x0, height: Math.max(L.height - (d.y - up), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...(r.kind === 'seat' ? { soft: true } : {}) } as Platform);
+      dining.push(d);
+    }
+    // (ENG-W5E)
+    for (const r of b.pads ?? []) { const ps = r.at.map((a) => padPlatform(a, pid++)); padRows.push(r); padPlats.push(ps); platforms.push(...ps); }
+    silkRows.push(...(b.silkLines ?? []).map((r) => ({ ...r })));
+    if (b.bow) bows.push({ ...b.bow });
+    if (b.firefly) {
+      if (firefly) throw new Error(`direct level ${config.id}: beat '${b.name}': a second firefly (one a level)`);
+      // (ENG-LIGHT: `when`, a moment of the level's own light)
+      if (b.firefly.when && !L.light?.some((q) => lightMoment(q.mood) === b.firefly!.when)) throw new Error(`direct level ${config.id}: beat '${b.name}': the firefly waits for '${b.firefly.when}', which its light never brings`);
+      firefly = { ...b.firefly };
+    }
+    layFeast(feast, b, { nextId: () => pid++, platforms, vines, moss, petal: (x, y) => pick({ type: 'flower', botanicalVariant: 'orchid', x, y }), height: L.height }); // (ENG-W5D)
+    for (const r of b.softBeds ?? []) {
+      const bed = softBedOf(r.kind, r.take ? (r.take === 'A' ? 0 : 1) : ((Math.round(r.x / 97) % 2) as 0 | 1));
+      const id = pid++;
+      platforms.push({ id, x: r.x - bed.w / 2, y: r.floor - bed.up, width: bed.w, height: Math.max(L.height - (r.floor - bed.up), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true } as Platform);
+      beds.push({ piece: bed.piece, x: r.x, y: r.floor, up: bed.up, id, w: bed.w });
+    }
+    for (const r of b.props ?? []) {
+      const d = HOP_PROP[r.kind];
+      const id = pid++;
+      // (solid only where the painting stands at its top's height: w5Kit.ts propSpan)
+      const sp = propSpan({ kind: r.kind, x: r.x, flip: !!r.flip });
+      platforms.push({ id, x: sp.x0, y: r.floor - d.h, width: sp.x1 - sp.x0, height: Math.max(L.height - (r.floor - d.h), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...(d.soft ? { soft: true } : {}) } as Platform);
+      props.push({ kind: r.kind, x: r.x, y: r.floor, ...(r.flip ? { flip: true } : {}), id });
+    }
+    for (const s of b.stumps ?? []) {
+      const at = stumpPetalAt({ x: s.x, y: s.floor, petalId: 0 });
+      const petalId = cid;
+      pick({ type: 'flower', botanicalVariant: 'orchid', x: at.x, y: at.y });
+      stumps.push({ x: s.x, y: s.floor, petalId, ...(s.id ? { id: s.id } : {}) });
+    }
     // (a keepsake or a book is hidden, crouched for beside a fern; a note or the snail lies in plain sight: the find's own kind, the same
     //  rule as stageGenerator.ts addFinds; REL-0109, 3-5's keepsake)
     for (const f of b.finds ?? []) {
@@ -892,7 +1240,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  3-9's "Can we hurry?" was about the salamander laid in its beat and closed 2 s after it showed)
     for (const s of b.says ?? []) {
       for (const id of s.about ?? []) if (!levelWants.some((w) => w.id === id)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it is about '${id}', no want of this level (${levelWants.map((w) => w.id).join(', ') || 'none'})`);
-      if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish (${[...levelMoments].join(', ') || 'none'})`);
+      if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish, nor its other rows (${[...levelMoments].join(', ') || 'none'})`);
       hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.thing ? { thing: s.thing } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
     }
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
@@ -1135,7 +1483,51 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const patience = patienceRows.length ? layPatience(config.id, patienceRows, platforms, () => pid++, L, config.worldIndex, L.beats.flatMap((b) => (b.finds ?? []).map((f) => f.id))) : [];
   // (a spray is World 4's warm air: the engine's and the level check's, ONE list, as 4-7 lays it)
   const updrafts = sprays.map((u) => ({ x0: u.x0, x1: u.x1, top: u.top, bottom: u.bottom }));
+  const faultsS = stumpFaults(stumps, platforms);
+  if (faultsS.length) throw new Error(`direct level ${config.id}: stumps: ${faultsS.join('; ')}`);
+  const faultsT = trolleyFaults(trolleys, platforms, L, checkpoints);
+  if (faultsT.length) throw new Error(`direct level ${config.id}: trolleys: ${faultsT.join('; ')}`);
+  const faultsP = propFaults([...props, ...beds.map((d) => ({ kind: d.piece, x: d.x, y: d.y, id: d.id, w: d.w, h: d.up }))], platforms, stumps, trolleys);
+  if (faultsP.length) throw new Error(`direct level ${config.id}: props: ${faultsP.join('; ')}`);
+  // (a bloom over water: a teaching pool under it, or a flag within reach before it: bloomFaults)
+  const faultsB = bloomFaults(bloomPlats, platforms, L.waterY, safeWater, checkpoints.filter((c) => !c.post)); // [ENG-W5F: a golden post is no such flag: he may pick it away]
+  if (faultsB.length) throw new Error(`direct level ${config.id}: blooms: ${faultsB.join('; ')}`);
+  // ── ENG-W5C ──
+  for (const s of followers) { const on = stumps.filter((q) => Math.abs(q.y - s.y) < 1 && q.x > s.x0 && q.x < s.x1).map((q) => q.x); if (on.length) s.stumps = on; }
+  // (World 5's blocks laid from their tops to the bed: on a THIN floor they stop at it, never in the road under it; DIRECT-57's find)
+  stopAtFloor([...props.map((q) => ({ ids: [q.id], y: q.y })), ...beds.map((q) => ({ ids: [q.id], y: q.y })), ...trolleys.map((q) => ({ ids: [q.seatId!], y: q.y, x0: q.x0 - TROLLEY.seatOut, x1: q.x1 + TROLLEY.seatOut })),
+    ...followers.map((q) => ({ ids: q.ids!.flatMap((k) => [k.seat, k.back]), y: q.y, x0: q.x0, x1: q.x1 })), ...dining.map((q) => ({ ids: [q.id!], y: q.y })),
+    // (ENG-W5JOIN: and the feast's blocks, ENG-W5D's; the cream's by its place, for its row keeps no id)
+    ...[...feast.cubes, ...feast.beetles, ...feast.sniffs].map((q) => ({ ids: [q.id], y: q.y })),
+    ...feast.cream.map((c) => ({ ids: platforms.filter((q) => q.soft && q.art === 'kit' && q.x === c.x0 && q.y === c.y - CREAM.up).map((q) => q.id), y: c.y }))], platforms, floorPlats, L.height);
+  const faultsC = [...chairFaults(followers, platforms, [{ x: L.spawn.x, y: L.spawn.floor, what: 'spawn' }, ...checkpoints.map((c) => ({ x: c.x, y: c.y, what: 'flag' }))], setting === 'easy'), ...diningFaults(dining, platforms)];
+  if (faultsC.length) throw new Error(`direct level ${config.id}: polite chairs: ${faultsC.join('; ')}`);
+  // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
+  const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
+  if (shyBad.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyBad.map((o) => `the orchid at ${o.x} has no floor under it`).join('; ')}`);
+  // (ENG-W5E: the musical web, laid and checked: every group's fair walk on both settings, every silk line's floor, one bowing spider)
+  const deadlyBelow = (x: number, y: number) => !platforms.some((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && x > q.x && x < q.x + q.width && q.y > y) && !safeWater.some((s) => x > s.x0 && x < s.x1);
+  const laidPads = layPads(padRows, padPlats, { platforms, vines, silk: silkRows, flags: checkpoints, deadlyBelow });
+  const faultsW = [...laidPads.faults, ...silkFaults(silkRows, platforms, vines), ...bows.flatMap((r) => bowFaults(r, platforms)), ...(bows.length > 1 ? ['a second bowing spider (one a level)'] : [])];
+  if (faultsW.length) throw new Error(`direct level ${config.id}: the web: ${faultsW.join('; ')}`);
+  const web = padRows.length || silkRows.length || bows.length ? { ...(padRows.length ? { groups: laidPads.groups } : {}), ...(silkRows.length ? { silk: silkRows } : {}), ...(bows.length ? { bow: bows[0] } : {}) } : undefined;
+  const faultsF = feastFaults(feast, platforms, { way: L.exit.x >= L.spawn.x ? 1 : -1, flags: checkpoints }); // (ENG-W5D)
+  if (faultsF.length) throw new Error(`direct level ${config.id}: the feast: ${faultsF.join('; ')}`);
+  // [ENG-W5F] (the golden orchid posts, teapot steam and basket rows: laid, checked and refused in words by w5Dare.ts layDare)
+  const dare = layDare(config.id, L.beats, {
+    easy: setting === 'easy', world: { width: L.width, height: L.height }, platforms, flags: checkpoints.filter((c) => !c.post),
+    quiet: [...stumps.map((s) => ({ x: s.x, y: s.y, what: 'stump' })), ...L.beats.flatMap((b) => [...(b.finds ?? []), ...(b.ferns ?? [])].map((f) => ({ x: f.x, y: f.floor, what: 'fern or find' })))],
+    platform: (p) => { const id = pid++; platforms.push({ ...p, id } as Platform); return id; },
+    petal: (x, y) => pick({ type: 'flower', botanicalVariant: 'orchid', x, y }),
+  });
+  // (ENG-LIGHT: the lamps, lanterns and candles)
+  const lightRows = L.beats.flatMap((b) => (b.lights ?? []).map((q) => ({ kind: q.kind, x: q.x, y: q.floor - (q.up ?? 0), floor: q.floor })));
+  const faultsK = [...(lightRows.length && !L.light ? ['a level with no light row has nothing to light them by'] : []), ...lightRows.filter((q) => !(q.kind in LIGHT_KIND)).map((q) => `no light '${q.kind}'`)];
+  if (!faultsK.length) faultsK.push(...lightSourceFaults(lightRows, platforms));
+  if (faultsK.length) throw new Error(`direct level ${config.id}: lights: ${faultsK.join('; ')}`);
+  const w5Rows = { ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   const proto = {
+    ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),
@@ -1159,6 +1551,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(riverDoors.length ? { riverDoors } : {}), ...(L.hum ? { humPoint: { ...L.hum } } : {}), ...(L.places?.length ? { lostPlaces: L.places.map((q) => ({ ...q })) } : {}),
     ...(glints.threads.length || glints.ledges.length ? { glints } : {}),
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
+    ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     direct: true, proto,
   } as GeneratedStage;
 }

@@ -121,15 +121,7 @@ test("5-3's first orchid: standing still all along its stretch, no silk creeps u
       for (let i = 0; i < 30 * 12; i++) sim.frame();
       assert.equal((sim.e as Engine).w5.silk, 0, `seed ${seed}: ${dx} px from it, the silk crept`);
     }
-    // (and the rule still holds once he is past it)
-    sim.stand(o.x + o.w / 2 + 400, G);
-    sim.frame({ right: true });
-    let most = 0;
-    for (let i = 0; i < 30 * 12; i++) {
-      sim.frame();
-      most = Math.max(most, (sim.e as Engine).w5.silk);
-    }
-    assert.ok(most > 0, `seed ${seed}: past it, the silk never crept`);
+    // (past it, standing on bark is safe too: the stillness rule retired, ENG-W5A; soft ground and its seats: w5Soft.test.ts)
   }
 });
 

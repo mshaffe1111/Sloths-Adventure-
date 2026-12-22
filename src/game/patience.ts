@@ -15,6 +15,10 @@
  *          great bud at the exit (`exit`: the shrine stays shut until it is open, and Dot says why: `say`), Meeca's broad leaf (`say` is
  *          her note, read word for word as it opens)
  *
+ *   stump  STAND-TO-FIND (World 5, ENG-W5A; w5Play.ts runs it from W5Extras.stumps): a bare stump with a sparkle; stand still against it
+ *          and, full, a hidden petal pops out of it. Done for good. Never on soft ground: World 5 hands `here` false while he is on soft
+ *          (w5Kit.ts SOFT), so the timing below is the only timing a stump has (W4Play and W5Play both step through stepPatience)
+ *
  * SHADE: growing one spot can shade others (`shades`, their places in the stage's list): once it is full, a spot in its shade no longer
  * fills, so the order matters (the shaded one first). What a spot has already done stays done. The level check proves no order of
  * growing leaves him unable to reach the exit (puzzleCheck.ts patienceLocks).
@@ -22,7 +26,7 @@
  * Pure (no canvas, no engine): the stage builder, the engine and the tests agree on what a spot is doing.
  */
 
-export type PatienceKind = 'frond' | 'mist' | 'bud';
+export type PatienceKind = 'frond' | 'mist' | 'bud' | 'stump';
 
 export interface PatienceSpot {
   kind: PatienceKind;
@@ -137,9 +141,9 @@ export function stepPatience(s: PatienceSpot, st: PatienceState, here: boolean, 
     level = open;
     if (s.kind === 'bud' && level >= 1 && rise > 0) lift = Math.min(rise, lift + (spare > 0 ? spare * s.fill : dt) * PATIENCE.lift);
   }
-  // (a frond, a mist or a bud that has started and is left just stops where it is: slow is not stopped, and a mist never rises again. A
-  //  frond unrolled or a mist settled is done for good; an empty pad settles, above)
-  const done = ((s.kind === 'frond' || s.kind === 'mist') && level >= 1) || (s.kind === 'bud' && level >= 1 && lift >= rise);
+  // (a frond, a mist, a bud or a stump that has started and is left just stops where it is: slow is not stopped, and a mist never rises
+  //  again. A frond unrolled, a mist settled or a stump's petal out is done for good; an empty pad settles, above)
+  const done = ((s.kind === 'frond' || s.kind === 'mist' || s.kind === 'stump') && level >= 1) || (s.kind === 'bud' && level >= 1 && lift >= rise);
   return { level, stillFor, done, lift, ...(empty ? { empty } : {}) };
 }
 

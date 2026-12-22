@@ -114,7 +114,9 @@ export interface GeneratedStage {
   arena?: { left: number; right: number; floor: number };
   /** mid-level respawn flags (Mario-style). `order`: the order he meets it in, on a stage laid as a LOOP (direct/lay.ts DirectLayout
    *  `flagsMet`: the way runs both ways in x, so a flag counts as further by this, never by x: gen2/tower.ts flagFurther). Unset: by x */
-  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number }>;
+  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number; /** a golden orchid post, drawn by its own piece (w5Dare.ts) [ENG-W5F] */ post?: true; /** it saves nobody now: its orchid is taken, or it is wilted [ENG-W5F] */ closed?: true }>;
+  /** 5-5's golden orchid posts, teapot steam and hanging baskets (w5Dare.ts; pieces/darePiece.ts) [ENG-W5F] */
+  dare?: import('./w5Dare.ts').DareLaid;
   /** y of the water/pit surface; falling below it costs a life */
   waterY?: number;
   /**
@@ -161,6 +163,10 @@ export interface GeneratedStage {
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */
   edgeExit?: import('./pieces/edgeExitPiece.ts').EdgeExit;
+  /** THE GLIDE-IN (direct/lay.ts DirectLayout.arrive, ENG-W5B): entered or restarted from its start, he arrives from the left, high, on
+   *  his leaf in a gentle gust lane, held gliding for him (from (x, y), drifting `vx` px/s) until his first touch or his landing near
+   *  `land` on the floor at `floor`; a respawn at a flag is a normal respawn (engine.ts startArrive) */
+  arrive?: { x: number; y: number; vx: number; land: number; floor: number };
   sprays?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** DOT SHOWS THE WAY OVER (pieces/showPiece.ts; direct/lay.ts Beat.shows): she flies to where he will land and back, once a visit */
   shows?: import('./pieces/showPiece.ts').ShowSpot[];

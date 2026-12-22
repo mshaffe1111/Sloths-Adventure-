@@ -118,6 +118,8 @@ export interface PlayerState {
   teeter?: -1 | 0 | 1;
   /** where he is drawn, px from where he stands: a step back from a ledge's end while he stands at it (engine.ts edgeOffset) */
   drawDx?: number;
+  /** no ground shadow under him this frame (World 5: on a trolley's seat, narrower than the shadow: w5Play.ts) */
+  noShadow?: boolean;
   /** standing still at a ledge's end, stepping back from it or settled there, the drop this way (1 its right end, -1 its left; 0 not at
    * one): the step-back and teeter clips play while he faces it (heroClips.ts) */
   edgeSide?: -1 | 0 | 1;
@@ -125,6 +127,9 @@ export interface PlayerState {
   pushing?: boolean;
   /** game time he reached the exit, while the cheer plays before the stage clears (heroClips.ts) */
   cheerAt?: number;
+  /** World 5's soft ground on him (w5Play.ts, w5Kit.ts SOFT): his droop step (0 eyes open .. 3 heaviest) and a seat's hold (sinking in,
+   *  held, popping off), for his sleepy frames (heroStandard.ts stdPick). Unset: nothing soft on him */
+  sleepy?: { droop: 0 | 1 | 2 | 3; seat: 'sink' | 'held' | 'pop' | null };
   x: number;
   y: number;
   vx: number;
@@ -337,6 +342,11 @@ export interface Platform {
   height: number;
   type: 'solid' | 'fragile' | 'bouncy' | 'moving' | 'drift';
   fragileTimer?: number;
+  /** ENG-W5D: a bouncy platform's own throw (px/s up), where it is not the plain bounce: `throwV` one its piece proves every player gets
+   *  (LET IT BREAK's big jelly, w5Feast.ts dropFaults: the level check climbs by it); `swellV` one only a well-timed hop gets (a jelly's
+   *  swell: it may take a pickup, never the way on) */
+  throwV?: number;
+  swellV?: number;
   /** World 7 ruin tiles: seconds the tile holds once stepped on (instead of the usual 1.1) */
   crumbleAfter?: number;
   /** a creaking limb (1-4 on, the mixer's creaky boughs; World 1's own branch art): seconds it holds once stepped on (instead of the usual
@@ -345,6 +355,9 @@ export interface Platform {
   /** QUIET ground (moss; ENG-NOISE, 3-5.md): a landing on it makes no noise however far he fell (heroNoise.ts landingNoise reads it).
    *  Play only: its look is the piece's own art, never this field (World 1's 'moss_stone' style is a look, and it is not quiet) */
   quiet?: boolean;
+  /** SOFT ground (World 5's rule, w5Kit.ts SOFT): a cushion, a moss bed: his eyes droop on it, and stopped on it he sits, held in silk
+   *  until he wiggles free (w5Play.ts). Play only: its look is the piece's own art */
+  soft?: true;
   /** a MOONFLOWER step (3-4, ENG-MOON; moon.ts): solid only while the moon zone's beam has it open (it opens BLOOM s after the band
    *  reaches it, droops after the band leaves, then closes: the engine reads it as broken, and he falls through) */
   moonflower?: true;
@@ -507,6 +520,9 @@ export interface Vine {
   rope?: boolean;
   /** a silk line in World 5 (w5Kit.ts silkLine): it swings like a liana and is drawn as shining silk (terrain.ts) */
   silk?: boolean;
+  /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of
+   *  the stage's own vines, so no reach check credits it. `thin`: how near it is to letting go (0..1), drawn */
+  slip?: { thin: number };
   /**
    * a puzzle piece's climb (puzzleKit.ts: a sapling, a silk line, a vine ladder): the kit draws it and says what climbing it does, and
    * the level check leaves it out (a room's own check puts it in when it is there: puzzleCheck.ts)
