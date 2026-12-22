@@ -128,6 +128,7 @@ import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { netBotStep } from './netBot.ts';
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
+import { chairParts, CHAIRS, ladderDir, type ChairStretch, type StretchState } from '../../src/game/w5Chairs.ts'; // ENG-W5C
 import { DIVE, bodyMeets, diveBody, underLip, type DivePhase, type DiveRow } from '../../src/game/dive.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
@@ -393,6 +394,13 @@ export const TROLLEY_SKILL = { wait: true };
  * its middle as he comes down, and once it has thrown him steers on for the far bank, holding the leaf open if he would fall short.
  */
 export const BLOOM_SKILL = { cross: true };
+/**
+ * CHAIR_SKILL (ENG-W5C; World 5's polite chairs, w5Chairs.ts, run by w5ChairsPlay.ts; w5ChairsBots.test.ts plants each off -> RED), any
+ * stage's by its data: `look` standing still with a chair of his stretch creeping up behind him, he taps his thumb toward it, as Dot says
+ * ("Look at it and it stops"); so a find stump on a chair's stretch fills too. `ladder` at a ledge too high to jump that a stretch of chairs
+ * ends under: he walks up to it and stands with his back to the chair till it is there, hops onto its wooden back, and double jumps up.
+ */
+export const CHAIR_SKILL = { look: true, ladder: true };
 /** how far before the lip (px, his middle) he leaves it, and how near the cap's middle he steers (px) */
 const BLOOM_HOP = { lip: 14, aim: 8 } as const;
 /** how far short of a trolley's side a waiting bot stands (px): past its reach and its seat, with a step to spare */
@@ -8576,6 +8584,61 @@ export class FirstTimerRun {
     return { ...toward(land, 10), ...(p.vy > 0 ? { jump: true } : {}) };
   }
 
+  // ── ENG-W5C ── CHAIR_SKILL
+  private chairsNow() {
+    return (this.e.w5 as { chairs?: { view: ReadonlyArray<{ row: ChairStretch; st: Readonly<StretchState> }> } | null } | null | undefined)?.chairs?.view;
+  }
+  /** `ladder`: under way at a ledge of a stretch (his last press, for the double), or null */
+  private ladderAt = -1;
+  private ladderPad(): Pad | null {
+    if (!CHAIR_SKILL.ladder) return null;
+    const p = this.sim.p, t = this.t;
+    const exit = (this.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x;
+    for (const { row, st } of this.chairsNow() ?? []) {
+      const L = row.ladder;
+      if (!L) continue;
+      const d = ladderDir(row), on = p.x > row.x0 - CHAIRS.follow && p.x < row.x1 + CHAIRS.follow;
+      // (the ledge is on his way, and he is under it, short of its face)
+      if (!on || (L.x - p.x) * d < -4 || (exit - L.x) * d < 0 || p.y < L.y + 4 || p.y > row.y + 6 || p.climbing) { this.ladderAt = -1; continue; }
+      const go = (way: number): Pad => (way > 0 ? { right: true } : { left: true });
+      const i = st.chairs.findIndex((c) => c.latched);
+      if (i < 0) {
+        // (no chair there yet: up to the ledge's face, and there he stands with his back to the road)
+        if (!p.grounded) return null;
+        if (Math.abs(p.y - row.y) > 4) return go(d);
+        return (L.x - p.x) * d > CHAIRS.half + 14 ? go(d) : {};
+      }
+      const { back } = chairParts(row, st.chairs[i]), mid = (back.x0 + back.x1) / 2;
+      if (p.grounded && Math.abs(p.y - back.y) < 3) {
+        // (on the wood: up for the ledge)
+        this.ladderAt = t;
+        return { ...go(d), jump: true, press: true };
+      }
+      if (this.ladderAt >= 0) {
+        const u = t - this.ladderAt;
+        if (!p.grounded) return { ...go(d), jump: u < 0.26 || u > 0.31, press: u > 0.31 && u < 0.31 + DT * 1.5 };
+        this.ladderAt = -1;
+      }
+      // (onto the wood: near enough, a full hop steered onto its middle, from whichever side of it he is)
+      const dx = mid - p.x;
+      if (!p.grounded) return { ...(Math.abs(dx) > 8 ? go(dx) : {}), ...(p.vy < 0 ? { jump: true } : {}) };
+      return Math.abs(dx) < 110 ? { ...go(dx), jump: true, press: true } : go(dx);
+    }
+    return null;
+  }
+  /** `look`: his thumb is off, he stands, and the nearest chair of his stretch is out behind his back: a tap toward it */
+  private chairLook(out: Pad): void {
+    const p = this.sim.p;
+    if (!CHAIR_SKILL.look || !p.grounded || out.left || out.right || out.jump || out.up || out.down || Math.abs(p.vx) > 20) return;
+    for (const { row, st } of this.chairsNow() ?? []) {
+      if (Math.abs(p.y - row.y) > 4 || p.x < row.x0 || p.x > row.x1) continue;
+      const near = st.chairs.filter((c) => !c.latched && Math.abs(c.x - p.x) < CHAIRS.follow).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+      if (!near || (near.x - p.x) * p.facing > 0) continue;
+      if (near.x < p.x) out.left = true;
+      else out.right = true;
+    }
+  }
+
   private pad(): Pad {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
@@ -8583,6 +8646,7 @@ export class FirstTimerRun {
     if (bloom) return this.thumbOn(bloom);
     const wait = this.trolleyPad();
     if (wait) return this.thumbOn(wait);
+    const up = this.ladderPad(); if (up) return this.thumbOn(up); // ENG-W5C
     const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return this.thumbOn({});
@@ -8604,6 +8668,7 @@ export class FirstTimerRun {
     this.liftHold(out);
     this.wakeSteer(out);
     this.softSteer(out);
+    this.chairLook(out); // ENG-W5C
     this.wasOnTrunk = !!this.sim.p.climbing;
     // (the leaf as a thumb opens it, "Flick up, keep your thumb on the glass": Jump held only begins with a flick (realPlay.ts jumpHold, the
     //  touch layer's rule on both drivers), so a leaf hold his thumb is not already keeping from a press starts with his press: off a lip

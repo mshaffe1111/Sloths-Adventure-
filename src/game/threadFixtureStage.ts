@@ -61,6 +61,7 @@ import { STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
 import { SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
 import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
@@ -381,6 +382,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   rows: { id: ROWS_TOY, layout: rowsToyLayout, from: '5-1', cfg: { asides: false } },
   pond: { id: POND_TOY, layout: pondToyLayout, from: '5-1', cfg: { asides: false } },
   pool: { id: POOL_TOY, layout: poolToyLayout, from: '5-1', cfg: { asides: false } },
+  // ── ENG-W5C ── (5-2's pieces: the polite chairs, the dining room, the cushion, bring a chair)
+  chair: { id: CH.CHAIR_TOY, layout: CH.chairToyLayout, from: '5-1', cfg: { asides: false } },
+  chairs: { id: CH.CHAIRS_TOY, layout: CH.chairsToyLayout, from: '5-1', cfg: { asides: false } },
+  dining: { id: CH.DINING_TOY, layout: CH.diningToyLayout, from: '5-1', cfg: { asides: false } },
+  cushion: { id: CH.CUSHION_TOY, layout: CH.cushionToyLayout, from: '5-1', cfg: { asides: false } },
+  ladder: { id: CH.LADDER_TOY, layout: (s) => CH.ladderToyLayout(s), from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
