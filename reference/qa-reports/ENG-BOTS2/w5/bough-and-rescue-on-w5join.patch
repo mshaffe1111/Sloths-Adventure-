@@ -108,10 +108,10 @@ index 000000000..3ad89ee8f
 +  assert.deepEqual(rescued(wall(5, 300, 160)), free, 'a block over his head');
 +});
 diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
-index 301e5514f..c067d1140 100644
+index b8fdadde5..5a978c33c 100644
 --- a/tools/inspect/firsttimer.ts
 +++ b/tools/inspect/firsttimer.ts
-@@ -850,6 +850,9 @@ export const OFF_REANCHOR = 120;
+@@ -860,6 +860,9 @@ export const OFF_REANCHOR = 120;
  export const RIDE_REANCHOR_S = 30;
  /** px: how far along x a fallen bot's `level` point may be (Progress.relocate); past it, the plain nearest point (ENG-285) */
  export const LEVEL_REACH = 600;
@@ -121,7 +121,7 @@ index 301e5514f..c067d1140 100644
  /** px: more than a double's reach under the point he is at along the way: he fell off it (Progress.under, BUILD-26f) */
  export const UNDER_REACH = 175;
  /** a rewind's reach across from a climbing vine at his feet (Progress.relocate's `climb`): a field's vines stand 80 px apart, one step */
-@@ -9479,6 +9482,12 @@ export class FirstTimerRun {
+@@ -9520,6 +9523,12 @@ export class FirstTimerRun {
      return bi;
    }
  
@@ -134,7 +134,7 @@ index 301e5514f..c067d1140 100644
    /** stuck too long: on to the next place to stand along the route, a little further on. `why`: what ended in it, the note it pushed
     *  (a loop's: a pit, a fall back, a set-down) or words (the same death three times); none: the no-progress clock's open note
     *  (ENG-43A-BOTS: each rescue says why, so its note is never taken for one beside it) */
-@@ -9493,6 +9502,7 @@ export class FirstTimerRun {
+@@ -9564,6 +9573,7 @@ export class FirstTimerRun {
        if (Math.hypot(q.x - p.x, q.y - p.y) < 160) continue;
        const f = this.floorAt(q.x, q.y - 2, 8);
        if (!f || f.type === 'fragile') continue;
@@ -142,7 +142,7 @@ index 301e5514f..c067d1140 100644
        this.rescues++;
        this.rescueXs.push(Math.round(p.x));
        const note = typeof why === 'object' ? why : typeof why === 'string' ? null : this.stuckOpen;
-@@ -9576,6 +9586,37 @@ export class FirstTimerRun {
+@@ -9647,6 +9657,37 @@ export class FirstTimerRun {
      return false;
    }
  
@@ -180,7 +180,7 @@ index 301e5514f..c067d1140 100644
    private closeStuck(_rescued: boolean) {
      this.stuckOpen = null;
      this.noProg = 0;
-@@ -9588,6 +9629,7 @@ export class FirstTimerRun {
+@@ -9659,6 +9700,7 @@ export class FirstTimerRun {
      const onLine = p.isVineSwinging && !!sim.vines.find((q) => q.id === p.swingVineId)?.line;
      let more = this.prog.step(onLine ? { x: p.x, y: p.y, hanging: true } : p);
      if (this.followVine(p)) more = true;
@@ -188,13 +188,13 @@ index 301e5514f..c067d1140 100644
      // (riding moss forward is never a fall back: job 7, mossRide. His place is still found again (the rewind), it is only not counted)
      this.mossRiding = this.mossRide(p);
      if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
-@@ -9654,7 +9696,8 @@ export class FirstTimerRun {
+@@ -9725,7 +9767,8 @@ export class FirstTimerRun {
      // (nor on a ledge over the route he is walking off down onto the moss, dropToMoss: a high road's shelf over the low road is off the
      //  way by its height, and each half second up there was counted a fall back; the slow child dawdling to its end was rescued at the
      //  eighth, 4-7's second shelf, child Normal seed 8, ENG-MOSSBODY)
 -    const leaving = p.grounded && !!this.mossDrop;
 +    // (nor on a bough over the road, followOver: he is over the way, however high, never fallen off it)
 +    const leaving = p.grounded && (!!this.mossDrop || this.overRoad);
-     if ((far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn) {
-       this.offRoute += DT;
-       if (this.offRoute > 0.5 && p.grounded) {
+     // (nor while a rude piece has him, ENG-W5G: a way on a flower or a drawer has yet to open is no fall back from it)
+     // (on a tree whose storeys fold back a fall sets him on a floor his way does not pass: his way is read again from that floor, and the
+     //  fall counted once, by the place he had got up to; three from one place are a loop, as below. ENG-W5G)
