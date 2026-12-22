@@ -57,6 +57,7 @@ Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane besid
 | ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | MIDPLAY + the danger watch + tips that collide | release after 0.10.18 |
 | ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | boss lairs' drawing; why no bot beats a boss | same |
 | SCOUT-W6 | session_01FhBbYLV5TDctnwhTNfUCXW | t-w6-scout | World 6: three games a level | Matt picks |
+| ENG-LIGHT (9:37 AM) | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | World 5's light by x: gold, dusk, lamps, hall, evening, moon, candles | gold-to-dusk first, for 5-1; then every World 5 level |
 THE LEAD: final words and level briefs for 5-2 to 5-9; a look at every lane every 30 minutes; joining the six piece branches.
 THE LEAD'S TWISTS (12-22, his to change): 5-2's chairs freeze when Pokey faces them; 5-4's leaf pads open as a tune; 5-5's teapots breathe; 5-6's butler
 pours a beat late along his bump in the cloth; 5-8's light walks the valley as a wave.
@@ -105,3 +106,10 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
 ## Log (earlier today: reference/archive/status/2026-12-22-to-920am.md)
 - 12:12 AM: the lead's joined 4-9 run: 819 of 823 files green, 3 red (ENG-49REDS has them), 1 unfinished (reference/qa-reports/LEAD-JOIN-49/).
 - 9:23 AM: 14 lanes started and ENG-BOTS2 resumed.
+
+## 9:38 AM
+- Level pages 5-2 to 5-9 written (75afae01f), ROOM-RESTART.txt for the piece lanes (75bdecf55). Every piece plan approved 9:31 to 9:35.
+- DIRECT-51 has its GO; the live 5-2 is renamed "Quiet, Please" until its new level lands.
+- ART-W5C: both creates ready at t-art-w5c 2440e09c0; waits for Matt at the prompt (two taps, about 10 minutes apart, up to about $8.30 of $9).
+- REL-50: M1 pushed; waits for ENG-BOTS2's green, ENG-49REDS, ENG-AIRREACH; the full set runs on GitHub (candidate.yml) on the freeze push.
+- Open: World 5's backdrops, whether any mood needs a painted one (ENG-LIGHT says); the vine-knot words nobody can hear today.
