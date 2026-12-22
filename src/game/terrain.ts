@@ -1378,7 +1378,7 @@ export function renderWorldObjects(
     } else if (tl === 'painted-bank') {
       // the painted ground covers this bank (protoArt.ts drawBankArt, its face undercut where it drops away): only what grows on top
       // (and nothing on a pit's wall, which stands under a bank)
-      if (p.height >= 50) topDecor(ctx, p, look, r, time);
+      if (p.height >= 50 && !p.bed) topDecor(ctx, p, look, r, time);
     } else if (tl === 'ground' || tl === 'step' || tl === 'pillar' || tl === 'earth') {
       const gp = curRig ? undefined : plan.ground.get(p);
       if (tl === 'ground' && gp) {

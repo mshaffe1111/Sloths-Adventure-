@@ -1,0 +1,114 @@
+0.0s x 173 depth -14 vx 87 vy 0 on his feet
+0.1s x 197 depth -14 vx 285 vy 0 on his feet
+0.2s x 224 depth -14 vx 268 vy 0 on his feet
+0.3s x 252 depth -14 vx 285 vy 0 on his feet
+0.4s x 279 depth -14 vx 268 vy 0 on his feet
+0.5s x 307 depth -14 vx 285 vy 0 on his feet
+0.6s x 335 depth -14 vx 268 vy 0 on his feet
+0.7s x 363 depth -14 vx 285 vy 0 on his feet
+0.8s x 390 depth -14 vx 268 vy 0 on his feet
+0.9s x 418 depth -14 vx 285 vy 0 on his feet
+1.0s x 445 depth -14 vx 268 vy 0 on his feet
+1.1s x 473 depth -14 vx 285 vy 0 on his feet
+1.2s x 501 depth -14 vx 268 vy 0 on his feet
+1.3s x 528 depth -14 vx 285 vy 0 on his feet
+1.4s x 556 depth -14 vx 268 vy 0 on his feet
+1.5s x 584 depth -6 vx 285 vy 167 air
+1.6s x 611 depth 28 vx 268 vy 417 air
+1.7s x 638 depth 28 vx 250 vy 0 on his feet
+1.8s x 659 depth 28 vx 198 vy 0 on his feet
+1.9s x 677 depth 28 vx 171 vy 0 on his feet
+2.0s x 696 depth 28 vx 188 vy 0 on his feet
+2.1s x 713 depth 28 vx 171 vy 0 on his feet
+2.2s x 731 depth 28 vx 188 vy 0 on his feet
+2.3s x 749 depth 28 vx 171 vy 0 on his feet
+2.4s x 767 depth 28 vx 188 vy 0 on his feet
+2.5s x 785 depth 28 vx 171 vy 0 on his feet
+2.6s x 803 depth 28 vx 188 vy 0 on his feet
+2.7s x 821 depth 28 vx 171 vy 0 on his feet
+2.8s x 839 depth 28 vx 188 vy 0 on his feet
+2.9s x 857 depth 28 vx 171 vy 0 on his feet
+3.0s x 875 depth 28 vx 188 vy 0 on his feet
+3.1s x 893 depth 28 vx 171 vy 0 on his feet
+3.2s x 911 depth 29 vx 197 vy 42 surprised
+3.3s x 936 depth 33 vx 274 vy 33 surprised
+3.4s x 968 depth 36 vx 330 vy 25 surprised
+3.5s x 1001 depth 38 vx 329 vy 20 surprised
+3.6s x 1032 depth 42 vx 310 vy 41 surprised
+3.7s x 1062 depth 45 vx 291 vy 28 surprised
+3.8s x 1090 depth 47 vx 272 vy 10 surprised
+3.9s x 1116 depth 47 vx 255 vy -1 surprised
+4.0s x 1145 depth 47 vx 311 vy -4 surprised
+4.1s x 1179 depth 46 vx 335 vy -3 stroke 0.25
+4.2s x 1212 depth 46 vx 335 vy -1 stroke 0.39
+4.3s x 1244 depth 46 vx 316 vy 0 stroke 0.53
+4.4s x 1275 depth 46 vx 297 vy 0 stroke 0.67
+4.5s x 1303 depth 46 vx 278 vy 0 stroke 0.81
+4.6s x 1330 depth 46 vx 259 vy 0 stroke 0.94
+4.7s x 1357 depth 46 vx 292 vy 0 stroke 0.08
+4.8s x 1389 depth 46 vx 335 vy 0 stroke 0.22
+4.9s x 1423 depth 46 vx 335 vy 0 stroke 0.36
+5.0s x 1455 depth 46 vx 316 vy 0 stroke 0.50
+5.1s x 1485 depth 46 vx 297 vy 0 stroke 0.64
+5.2s x 1514 depth 46 vx 278 vy 0 stroke 0.78
+5.3s x 1540 depth 46 vx 259 vy 0 stroke 0.92
+5.4s x 1568 depth 46 vx 292 vy 0 stroke 0.06
+5.5s x 1600 depth 46 vx 335 vy 0 stroke 0.19
+5.6s x 1634 depth 48 vx 335 vy 55 stroke 0.33
+5.7s x 1667 depth 60 vx 322 vy 154 stroke 0.47
+5.8s x 1698 depth 79 vx 303 vy 198 stroke 0.61
+5.9s x 1727 depth 100 vx 284 vy 219 stroke 0.75
+6.0s x 1754 depth 123 vx 265 vy 228 stroke 0.89
+6.1s x 1780 depth 146 vx 274 vy 232 stroke 0.03
+6.2s x 1811 depth 169 vx 330 vy 233 stroke 0.17
+6.3s x 1828 depth 193 vx 0 vy 234 stroke 0.31
+6.4s x 1828 depth 216 vx 0 vy 235 stroke 0.44
+6.5s x 1828 depth 240 vx 0 vy 235 stroke 0.58
+6.6s x 1828 depth 263 vx 0 vy 235 stroke 0.72
+6.7s x 1828 depth 275 vx 0 vy -117 stroke 0.86
+6.8s x 1828 depth 236 vx 0 vy -459 stroke 1.00
+6.9s x 1828 depth 186 vx 0 vy -511 stroke 0.14
+7.0s x 1828 depth 134 vx 0 vy -519 stroke 0.28
+7.1s x 1831 depth 82 vx 63 vy -520 stroke 0.42
+7.2s x 1839 depth 46 vx 285 vy -840 leap
+7.3s x 1866 depth -25 vx 268 vy -650 leap
+7.4s x 1894 depth -78 vx 285 vy -460 leap
+7.5s x 1921 depth -111 vx 268 vy -270 leap
+7.6s x 1949 depth -125 vx 285 vy -80 leap
+7.7s x 1976 depth -120 vx 268 vy 130 leap
+7.8s x 2004 depth -90 vx 285 vy 380 leap
+7.9s x 2032 depth -36 vx 268 vy 630 leap
+8.0s x 2060 depth 44 vx 276 vy 330 glide
+8.1s x 2091 depth 72 vx 332 vy 257 stroke 0.09
+8.2s x 2125 depth 94 vx 335 vy 200 stroke 0.23
+8.3s x 2158 depth 111 vx 335 vy 156 stroke 0.37
+8.4s x 2190 depth 115 vx 312 vy -17 glide
+8.5s x 2219 depth 110 vx 284 vy -69 glide
+8.6s x 2246 depth 100 vx 258 vy -121 glide
+8.7s x 2270 depth 85 vx 235 vy -150 glide
+8.8s x 2292 depth 70 vx 214 vy -150 glide
+8.9s x 2312 depth 55 vx 194 vy -142 glide
+9.0s x 2331 depth 45 vx 177 vy -71 glide
+9.1s x 2347 depth 42 vx 161 vy -12 glide
+9.2s x 2362 depth 43 vx 146 vy 14 glide
+9.3s x 2376 depth 45 vx 133 vy 16 glide
+9.4s x 2389 depth 46 vx 121 vy 9 glide
+9.5s x 2400 depth 46 vx 110 vy 2 glide
+9.6s x 2410 depth 46 vx 100 vy -1 glide
+9.7s x 2420 depth 46 vx 91 vy -2 glide
+9.8s x 2428 depth 46 vx 83 vy -1 back 0.2
+9.9s x 2436 depth 46 vx 75 vy 0 back 0.4
+10.0s x 2443 depth 46 vx 68 vy 0 back 0.7
+10.1s x 2449 depth 46 vx 62 vy 0 back 0.9
+10.2s x 2455 depth 46 vx 56 vy 0 back 1.0
+10.3s x 2460 depth 46 vx 51 vy 0 back 1.0
+10.4s x 2465 depth 46 vx 47 vy 0 back 1.0
+10.5s x 2470 depth 46 vx 42 vy 0 back 1.0
+10.6s x 2474 depth 46 vx 39 vy 0 back 1.0
+10.7s x 2477 depth 46 vx 35 vy 0 back 1.0
+10.8s x 2481 depth 46 vx 31 vy 0 back 1.0
+10.9s x 2483 depth 46 vx 28 vy 0 back 1.0
+still in the water to a run's speed (285): 0.80 s; swimming on, average 302 px/s (a run is 285)
+let go at 297: glides 267 px (3.0 Pokeys) in 2.1 s, then on his back drifting at 39
+quick leaps on the spot, his feet over the water: 79, 121, 148, 149 px (out at 720, 829, 891, 894 px/s)
+a kick from 328 px down: 126 px over the water; out at 285, in at 276, swimming on at 276

@@ -111,6 +111,10 @@ import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, underOf, type CalmPool, type SwimState } from './swim.ts';
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
+import { WADE } from './openWater.ts'; // (ENG-SWIM)
+import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
+import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
+import { depthAt } from './swim.ts'; // (ENG-SWIM)
 import { CLUE_NAME, clearOfHollowLogs, drawHollowLog, drawW1Clue, drawW1Dress, insideHollow } from './w1NewArt.ts';
 import { drawMudSplash, drawW1Creek } from './w1Creek.ts';
 import { paintedBank, setW1PitWater } from './w1Pits.ts';
@@ -2254,8 +2258,10 @@ export class GameEngine {
     (this.input as { carveSpot?: boolean }).carveSpot = !!this.mc?.carveSpot;
     // inside a bush a watcher's stretch hides him in: a slide down there hides him even mid-run (touchGestures.ts inCover)
     this.input.inCover = !!this.proto?.watch && p.grounded && (this.proto.bushes ?? []).some((b) => !b.secret && !b.hanging && p.x > b.x + 10 && p.x < b.x + b.w - 10 && Math.abs(p.y - b.y) < 10);
+    // (ENG-SWIM: and swimming in open water, a slide down is the dive, even while the thumb steers)
+    if (p.swim?.open) this.input.inCover = true;
     // on a trunk, a liana or a rope nothing carries him: what he does when he lets go is his own
-    if (p.climbing || p.isVineSwinging || p.hanging) this.airDrive = newAirDrive();
+    if (p.climbing || p.isVineSwinging || p.hanging || p.swim?.open) this.airDrive = newAirDrive();
     // the glide leaf is gone the moment he lands or grabs anything
     if (p.grounded || p.climbing || p.isVineSwinging || p.hanging) {
       this.glideOpen = 0;
@@ -2512,6 +2518,8 @@ export class GameEngine {
       if (this.mc) this.dragSpeed *= this.mc.speedK();
       if (this.lanternRun) this.stepLanternRun(dt);
     }
+    // (ENG-SWIM: wading knee deep he is slow, as a sloth is on his feet; then the bed drops away and he is quick)
+    if (this.openW?.wading(p)) this.dragSpeed *= WADE;
     this.drowsyShow += (this.drowsy - this.drowsyShow) * Math.min(1, dt * 4);
     if (this.drowsy > 0) {
       this.zzzTimer -= dt;
@@ -3230,7 +3238,9 @@ export class GameEngine {
       // --- Solid ground blocks: walls you cannot walk through (Mario-style) ---
       p.pushing = false;
       let wallSide = 0;
-      if (!p.climbing && !p.isVineSwinging && !p.hanging && !this.mossRide) {
+      // (ENG-SWIM: in open water the roots and banks are swimStep's own: he lies along the water, he does not stand in it)
+      const openSwim = !!p.swim?.open;
+      if (!p.climbing && !p.isVineSwinging && !p.hanging && !this.mossRide && !openSwim) {
         const half = 19;
         const prevX = p.x - (p.vx + this.windV + this.bossShove + this.bossGust) * dt;
         // (which way his thumb presses, for the lip of the floor he has just left, below)
@@ -3367,7 +3377,7 @@ export class GameEngine {
         // middle over it. QA 2026-10-31, the blind tester sideways: "level with the top of the log, then dropped through it", twice
         return !!this.mc && plat.height < WALL_H && plat.type === 'solid' && !p.climbing && p.vy >= -LIP_CATCH.v && playerFeet > plat.y && playerFeet <= plat.y + LIP_CATCH.px && p.x > plat.x + LIP_CATCH.inside && p.x < plat.x + plat.width - LIP_CATCH.inside;
       };
-      const floors = (p.hanging || this.mossRide ? [] : this.platforms).filter(onFloor);
+      const floors = (p.hanging || this.mossRide || openSwim ? [] : this.platforms).filter(onFloor);
       // (a shut fig gate's bough, met from over it: he lands on its drawn top, never through it; fieldPlay.ts footings)
       if (this.field && !p.hanging && !this.mossRide) for (const f of this.field.footings(p.x)) if (onFloor(f)) floors.push(f);
       // (a floor that meets a lip's undercut, carried to the rock's face at its top: he stands against the rock, mossBody.ts mossFills)
@@ -3479,6 +3489,14 @@ export class GameEngine {
         sound.playSplash(1);
       }
       if (this.splashedIn && (p.grounded || p.climbing || p.y < this.splashedIn.y - 30)) this.splashedIn = null;
+      // (ENG-SWIM: gray water, or a clear one the mud has turned: what deadly water costs)
+      const gray = this.isGameOver ? undefined : this.openW?.costs(p.x, p.y);
+      if (gray) {
+        this.spawnWaterSplash(p.x, gray.y);
+        sound.playSplash(0);
+        this.addFloatingText('SPLASH!', p.x, gray.y - 40, '#7dd3fc');
+        this.loseLife('water');
+      }
       // Pits and water: falling below the surface costs a life (Mario-style)
       const waterY = this.currentStage.waterY;
       const river = riverAt(this.currentStage.rivers, p.x, p.y);
@@ -5387,6 +5405,7 @@ export class GameEngine {
   /** the stage's runtime pieces from its own data (pieces/index.ts): every registered kind is asked; a kind it lays none of starts none */
   private startPieces() {
     this.pieces = startPieces(this.currentStage, this.pieceHost);
+    this.openW = (this.pieces.find((q) => q.kind === 'openWater') as OpenWaterPiece | undefined) ?? null; // (ENG-SWIM)
     this.startHum();
   }
 
@@ -7312,6 +7331,7 @@ export class GameEngine {
     p.climbing = false;
     p.isVineSwinging = false;
     p.swim = undefined;
+    p.leapt = undefined; // (ENG-SWIM)
     this.letGoOfRope(0.5);
     p.jumpsLeft = 2;
     p.invincibleTimer = 2.0;
@@ -7750,6 +7770,9 @@ export class GameEngine {
   /** a piece's frame this step (PieceHost.frame: a giant and him; cleared before the pieces step, so it holds only while a piece asks),
    *  and how much wider than usual the view is open for it now (1 = the usual view; eased: bossCamera.ts frameWide) */
   private camFrame: Box | null = null;
+  /** ENG-SWIM: how much the open water holds the view now (0..1), and its top */
+  private openCamK = 0;
+  private openCamY = 0;
   /** his feet's last grounded y: the floor a shelter is judged over (shelterFrame) */
   private shelterFeetY: number | null = null;
   /** each calmed want's calm part its moments were last published for (stepWants: wantMoments, only when its part changes) */
@@ -7940,6 +7963,14 @@ export class GameEngine {
       const sy = p.swim?.surfaceY ?? p.y;
       this.camera.targetX += (p.x - vw / 2 - this.camera.targetX) * k;
       this.camera.targetY += (sy - vh * 0.58 - this.camera.targetY) * k;
+    }
+    // (ENG-SWIM: in open water, and leaping out of it: the water's top held a little over the middle, half following him down, so his
+    //  dive, the bed and his leap are all in the view)
+    if (p.swim?.open) this.openCamY = p.swim.surfaceY;
+    this.openCamK = Math.max(0, Math.min(1, this.openCamK + (p.swim?.open || (p.leapt !== undefined && this.openCamK > 0) ? dt * 2.5 : -dt * 2.5)));
+    if (this.openCamK > 0) {
+      const y = this.openCamY + Math.max(-60, Math.min(260, p.y - SWIM.float - this.openCamY)) * 0.5 - vh * 0.46;
+      this.camera.targetY += (y - this.camera.targetY) * this.openCamK * this.openCamK * (3 - 2 * this.openCamK);
     }
     // near the end of a ledge with a gap ahead, the view shows the far side too (cameraFollow.ts landingAhead)
     let landShown: Box | null = null;
@@ -8772,6 +8803,12 @@ export class GameEngine {
   }
 
   /** he has just jumped (`second`: double jumped). A plain jump is as it always was; a second jump taken with nothing steering pushes forward the way he faces, except where a drift would hurt (the climbing and boss stages) */
+  /** ENG-SWIM: the stage's open water (openWater.ts, its running piece), or none */
+  private openW: OpenWaterPiece | null = null;
+  /** the calm water at x he may swim in: a puzzle room's (6-7's well), or the stage's own open water */
+  private swimWater(x: number): CalmPool | undefined {
+    return poolAt(this.calmPools(), x) ?? this.openW?.pool(x);
+  }
   /** the calm water of this stage (swim.ts): today, the water a puzzle room's raft floats in (6-7's well) */
   private calmPools(): CalmPool[] {
     return kitPools(this.kit, this.platforms);
@@ -8783,13 +8820,14 @@ export class GameEngine {
    */
   private swimMove(dt: number): boolean {
     const p = this.player;
-    const w = poolAt(this.calmPools(), p.x);
+    const w = this.swimWater(p.x);
     if (!w || !deepEnough(w)) {
       p.swim = undefined;
       return false;
     }
     const inp = this.input.state;
     const steer = this.inputGrace > 0 ? 0 : inp.left ? -1 : inp.right ? 1 : 0;
+    const from = { x: p.x, y: p.y };
     const r = swimStep(p, this.swimSt, w, { steer, down: inp.down, jump: inp.jumpPressed }, dt, this.platforms);
     p.grounded = false;
     p.ducking = false;
@@ -8808,6 +8846,12 @@ export class GameEngine {
       this.takeOff(false);
       sound.playJump();
       this.spawnWaterSplash(p.x, w.surfaceY);
+      if (w.feel) {
+        // (ENG-SWIM: a little dolphin: over in an arc, a second jump to spare; again and again on the spot, a bigger splash each time)
+        p.leapt = 0;
+        this.openW?.ring(p.x, w.surfaceY, this.gameTime, 1.1 + 0.3 * (this.swimSt.leaps ?? 1));
+        for (let i = 1; i < (this.swimSt.leaps ?? 1); i++) this.spawnWaterSplash(p.x + (i % 2 ? 22 : -22), w.surfaceY);
+      }
     } else if (r.kind === 'out') {
       // up onto the bank he swam into
       p.swim = undefined;
@@ -8817,11 +8861,20 @@ export class GameEngine {
       p.squashY = 0.88;
       sound.playTreeClimb();
       this.spawnWaterSplash(p.x - p.facing * 24, w.surfaceY);
+      // (ENG-SWIM: drawn easing up onto it, never snapped there)
+      if (w.feel) carrySettle(this.vineSettle, p.x - from.x, p.y - from.y);
     } else {
-      const first = p.swim?.first !== undefined && this.swimSt.firstLeft > 0 ? SWIM.firstFor - this.swimSt.firstLeft : undefined;
-      p.swim = { surfaceY: w.surfaceY, under: underOf(w, p.y), ...(first !== undefined ? { first } : {}) };
+      const first = p.swim?.first !== undefined && this.swimSt.firstLeft > 0 ? (w.feel?.surprise ?? SWIM.firstFor) - this.swimSt.firstLeft : undefined;
+      p.swim = { surfaceY: w.surfaceY, under: underOf(w, p.y), ...(first !== undefined ? { first } : {}), ...(w.feel ? { open: this.openNow(w, p.swim?.open?.back ?? 0, dt) } : {}) };
     }
     return true;
+  }
+
+  /** ENG-SWIM: how he lies in open water now, for the drawing: his stroke, how far over onto his back he has turned (eased), a kick up */
+  private openNow(w: CalmPool, back: number, dt: number): { stroke?: number; back: number; kick: boolean } {
+    const s = this.swimSt, F = w.feel!, p = this.player;
+    const want = (s.idle ?? 0) > F.restAfter && Math.abs(p.vx) < 90 && underOf(w, p.y) < 0.3 ? 1 : 0;
+    return { ...(s.stroke !== undefined ? { stroke: s.stroke / F.every } : {}), back: Math.max(0, Math.min(1, back + (want ? 2.2 : -5) * dt)), kick: s.kick !== undefined };
   }
 
   /**
@@ -8835,7 +8888,7 @@ export class GameEngine {
       this.guide(l.text, l.s);
     }
     // the camera eases in on him in the water (further for the first-swim moment), and back out on land
-    const want = p.swim ? (p.swim.first !== undefined ? SWIM_CAM.first : SWIM_CAM.swim) : 1;
+    const want = p.swim && !p.swim.open ? (p.swim.first !== undefined ? SWIM_CAM.first : SWIM_CAM.swim) : 1; // (open water: the usual view, he is quick in it)
     const was = this.swimZoom;
     this.swimZoom += (want - this.swimZoom) * Math.min(1, dt * SWIM_CAM.ease);
     if (Math.abs(want - this.swimZoom) < 0.002) this.swimZoom = want;
@@ -8845,8 +8898,14 @@ export class GameEngine {
       if (busy || p.grounded) p.swim = undefined;
       return;
     }
-    const w = poolAt(this.calmPools(), p.x);
+    // (ENG-SWIM: a leap out of open water is over once he is down, holds on, jumps again or opens the leaf)
+    if (p.leapt !== undefined) p.leapt = p.grounded || busy || p.isDoubleJumping || this.glide.on || p.punching || p.kicking ? undefined : p.leapt + dt;
+    const w = this.swimWater(p.x);
     if (!startsSwim(w, p.y, p.vy, busy)) return;
+    if (w.feel) {
+      if (depthAt(w, p.x, this.platforms) >= SWIM.minDepth) this.openIn(w, w.feel);
+      return;
+    }
     const first = !this.swamYet;
     this.swamYet = true;
     p.vy *= SWIM.splash;
@@ -8868,6 +8927,25 @@ export class GameEngine {
         { at: this.gameTime + SWIM.firstLine + SWIM_FIRST_LINE, text: SWIM_LINES.out, s: 3.5 },
       ];
     }
+  }
+
+  /** ENG-SWIM: into open water: his speed kept, a plunge as deep as his fall, the first time a stage his surprise (never taking the thumb) */
+  private openIn(w: CalmPool, F: NonNullable<CalmPool['feel']>) {
+    const p = this.player, first = !this.swamYet;
+    this.swamYet = true;
+    const hard = p.vy;
+    p.vy = Math.min(F.plunge, p.vy * F.splash);
+    p.vx *= F.keep;
+    p.grounded = false;
+    p.leapt = undefined;
+    p.jumpsLeft = 2;
+    p.isDoubleJumping = false;
+    this.swimSt = { diveT: 0, firstLeft: first ? F.surprise : 0, leaps: this.swimSt.leaps, inFor: 0, strokes: this.swimSt.strokes };
+    p.swim = { surfaceY: w.surfaceY, under: underOf(w, p.y), ...(first ? { first: 0 } : {}), open: { back: 0, kick: false } };
+    this.spawnWaterSplash(p.x, w.surfaceY);
+    this.openW?.ring(p.x, w.surfaceY, this.gameTime, 1.6);
+    sound.playSplash(hard > 260 ? 1 : 2);
+    if (first) recorder.event('swim', Math.round(p.x));
   }
 
   /** the calm water: behind him (`front` false) or its veil in front of him, with the ring round him and his bubbles */
