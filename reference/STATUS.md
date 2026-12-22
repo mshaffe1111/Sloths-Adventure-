@@ -178,3 +178,5 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
 - 10:09 PM: ENG-BOTS2 AND ENG-VAULT CLOSED FOR TONIGHT, ACCEPTED (t-eng-bots2 289d05816; bot 4547ea988, vault a8eb035e5). REPORTED: lock 102/102; 161 of 162
   files green, the one red inherited (validate); 20 levels swept, totals the same as the base, 0 strands, 143 rows moved of which 1 worse and ruled
   on, the rest listed not traced. NOT COVERED: Worlds 5 to 10 never checked for bare sides. NO HELPER IS RUNNING. The lead's joined run goes on.
+- 10:27 PM: MATT 10:26 PM: "Let's do a push." PR #94 OPENED, release-0.10.17 (20e14f0a8) to main, not a draft; HE merges it. After the merge: the three runs on the
+  merge commit, the live title 0.10.17, the APK on Releases, the handoff doc.
