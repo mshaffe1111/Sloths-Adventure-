@@ -144,6 +144,8 @@ export interface GuideView {
   w5: readonly GuideW5[];
   /** on a level made of one-screen rooms: he is at the way out of the one he is in, so no card of it goes up now (w5Rooms.ts atDoor) */
   roomDoor?: boolean;
+  /** ... and which of its places he is in now, as its lines name it (GuideLine.room) */
+  room?: number;
   /** in a puzzle room, the part of the puzzle that matters now (empty elsewhere) */
   kit: readonly GuideKit[];
   /** the moments of play this stage run has had (engine.ts `moments`, e.g. 'cast:punch'): a story line can wait on one */

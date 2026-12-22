@@ -66,6 +66,21 @@ test('2 in the room a card keeps its least time; read and then left behind, it i
   assert.deepEqual(q.takeDropped(), []);
 });
 
+test('2b a line never starts in a room not its own, though the word that he has left comes late', () => {
+  const q = queue();
+  q.push(line('leap', { room: 3 }), 0);
+  q.push(line('joke', { room: 3 }), 0);
+  const t0 = run(q, up(q), GUIDE.minShowMs + 300);
+  const first = q.cur!.line.key;
+  // (the card up ends of itself the frame he is in room 4; the page tells the queue some frames later)
+  q.clear((l) => l.key === first, t0, true);
+  for (let t = t0; t < t0 + 20000; t += 33) { q.tick(t, { ...(ENV as object), room: 4 } as never); assert.equal(q.cur, null, `${(t - t0) / 1000} s`); }
+  const back = queue();
+  back.push(line('joke', { room: 3 }), 0);
+  for (let t = 0; t < 8000 && !back.cur; t += 33) back.tick(t, { ...(ENV as object), room: 3 } as never);
+  assert.equal(back.cur?.line.key, 'joke', 'in its own room it goes up');
+});
+
 /** he is stood through `stops` (x, floor, seconds; between two on one floor he walks), the page's queue listening: each card, where it went up and came down */
 function play(id: string, stops: ReadonlyArray<readonly [number, number, number]>, knows = true) {
   try { localStorage.clear(); } catch { /* none */ }
@@ -91,7 +106,7 @@ function play(id: string, stops: ReadonlyArray<readonly [number, number, number]
       sim.stand(i < walk ? at[0] + ((stop[0] - at[0]) * (i + 1)) / walk : stop[0], stop[1]);
       sim.frame({});
       clock += 1000 / 30;
-      q.tick(clock, { ...(ENV as object), px: sim.p.x, roomDoor: !!e.w5?.rooms?.atDoor(sim.p) } as never);
+      q.tick(clock, { ...(ENV as object), px: sim.p.x, roomDoor: !!e.w5?.rooms?.atDoor(sim.p), room: e.w5?.rooms?.here } as never);
       q.onScreen(clock);
       dot.keep(clock);
       for (const ev of q.drain()) {

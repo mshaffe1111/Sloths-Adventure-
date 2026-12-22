@@ -20,10 +20,14 @@
  */
 import { G } from '../../protoStage.ts';
 import { newTeapot, orchidTiming, TABLE_CARD, W5_TEACH, type W5Extras } from '../../w5Kit.ts';
-import { COCOON_UP, W5_LESSON_ORCHID } from '../../w5Stages.ts';
 import type { Enemy } from '../../types.ts';
 import type { CreatureDef, FilledSocket, PropDef, PropEmitter, PropPair, StageSink, WorldKit, WorldManifest } from '../types.ts';
 import { W5_SECTIONS } from './w5Sections.ts';
+
+/** how far over the ground a cocoon's bottom hangs: his fist (40 px up) lands by its middle (w5Kit COCOON.mid, 34 px over its bottom) */
+const COCOON_UP = 18;
+/** a closing orchid over the ground: one plain hop up, its bloom's width, its beat and how long open */
+export const W5_LESSON_ORCHID = { up: 94, w: 108, period: 8, open: 5.6 } as const;
 
 /** World 5's ground, its bank's depth, and how deep a soft pit's floor lies under its lips: 110 (w5Stages.ts lays 130), so the stitcher
  *  lays one wide step out of an Easy pit, not two narrow ones the kid bot aims for (33 px steps cost it 15% on a 99 px pit) */
@@ -153,8 +157,10 @@ export const W5_MANIFEST: WorldManifest = {
     chair: '5-2', spider: '5-2', double: '5-2',
     cake: '5-2', thread: '5-2', doze: '5-2', butler: '5-2',
     orchid: '5-3',
-    sheet: '5-4', silk: '5-4', seamstress: '5-4',
-    cocoon: '5-5',
+    // (12-22: 5-4 is the direct level "The Leaf Song": of these it teaches the silk line; the bouncy webs are first met in 5-5. The Seamstress
+    //  who throws is met in 5-7 now, but her row stays: moving it would re-roll 5-7, which its own direct level replaces)
+    silk: '5-4', seamstress: '5-4',
+    sheet: '5-5', cocoon: '5-5',
   },
   // Dot's approved first-time lines (w5Kit W5_TEACH: dotLines.ts swaps in the new look's short line). w5Play.ts says each where the piece
   // first comes into view, once per stage, so no section carries a 'tip' socket for them: it would be said twice

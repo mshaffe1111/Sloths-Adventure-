@@ -1,0 +1,17 @@
+# frames shown (30 a second), from - to, on the built page: normal-adult-sideways
+0 21 5-4 · THE LEAF SONG Normal
+0 21 This stage:
+0 21 reach the shrine
+27 153 Hands off the silk.
+183 333 Did you hear that? Something heard that.
+183 333 Tap here when you've read it. I'll wait!
+351 447 Shiny ones let go! Green ones hold.
+351 447 Skip tips
+477 573 Watch first. They go in order.
+825 957 Don't admire it, either.
+969 1095 You're admiring it.
+1125 1257 I'm guarding you from it.
+1269 1635 Hm, hm, hmm.
+1821 2055 Up, up, up, silk only sticks if you stay down, so don't.
+2391 2565 They won't open. Don't look at that silk.
+2577 2769 Just one little ring.

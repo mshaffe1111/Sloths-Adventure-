@@ -232,3 +232,26 @@ test("the game's own checks on both settings; 55 to 90 petals (the lead, 12-22: 
     assert.ok(n >= 55 && n <= 90, `${s}: ${n} petals`);
   });
 });
+
+test("each full leap's two petals lie on the leap itself: both jumps and the whole leaf, flown in the engine, pick them up (the old ones hung 170 px under him)", () => {
+  played('normal', () => {
+    const ends = new RealPlay('5-5', 1).platforms, petals = all('normal', 'petals').map((q) => q.x), out = L('normal').beats.find((b) => b.name.startsWith('8a'))!.x0;
+    const leaps = ends.filter((q) => { const r = q.x + q.width; return r < out && petals.some((x) => Math.abs(x - r - 110) < 2) && petals.some((x) => x - r > 480 && x - r < 530); }).sort((p, q) => p.x - q.x);
+    assert.equal(leaps.length, 6, leaps.map((q) => q.x + q.width).join(' '));
+    for (const from of leaps) {
+      const sim = new RealPlay('5-5', 1), lip = from.x + from.width;
+      sim.stand(Math.max(from.x + 12, lip - 120), from.y);
+      let t = -1, down = false;
+      for (let i = 0; i < 240 && !(t > 0.6 && sim.p.grounded); i++) {
+        if (t < 0 && sim.p.x >= lip - 14) t = 0;
+        const jump = t >= 0 && (t < 0.3 || t >= 0.4);
+        sim.frame({ right: true, jump, press: jump && !down } as never);
+        down = jump;
+        if (t >= 0) t += 1 / 30;
+      }
+      const left = sim.collectibles.filter((c) => c.type !== 'exit_totem' && c.x > lip && c.x < lip + 560 && !c.collected && Math.abs(c.y - from.y) < 130);
+      assert.ok(sim.p.grounded && sim.p.x > lip + 560, `the leap off ${lip} lands (x ${Math.round(sim.p.x)}, y ${Math.round(sim.p.y)})`);
+      assert.deepEqual(left.map((c) => `${Math.round(c.x)}@${Math.round(c.y)}`), [], `the leap off ${lip} (y ${from.y})`);
+    }
+  });
+});
