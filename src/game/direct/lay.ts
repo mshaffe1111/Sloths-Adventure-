@@ -95,6 +95,7 @@ import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
 // (ENG-W5D: the feast at bug size)
+import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
 import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
 
 export type Setting = 'normal' | 'easy';
@@ -307,7 +308,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   moonMomentNames, // the breathing valley: 'moon:light-gone' (w5Moon.ts, ENG-W5H)
 ];
 
-export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker ('Butler': the card points at the butler nearest on the screen; none there, it is not said: speaker.ts) */ story?: SayWho; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** A HINT AFTER A WHILE (waitLine.ts): said once he has been this many seconds in its place, x to beforeX (added up, however he moves there) ... */ after?: number; /** ... and never once this moment has come (a name as `on`'s) */ unless?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
+export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker ('Butler': the card points at the butler nearest on the screen; none there, it is not said: speaker.ts) */ story?: SayWho; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** a line about one place (a wide gap): it goes, up or waiting, once he stands on the ground EAST of this x (StageHint.passX). Past `x`, and never short of `beforeX` */ passX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** A HINT AFTER A WHILE (waitLine.ts): said once he has been this many seconds in its place, x to beforeX (added up, however he moves there) ... */ after?: number; /** ... and never once this moment has come (a name as `on`'s) */ unless?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
 
 /** a beat as the feast lays it, and as the rude pieces do: each with its own kind of cloth */
 const groundCloths = (b: Beat): FeastBeat => ({ ...b, cloths: b.cloths?.flatMap((c) => ('y' in c ? [c] : [])) });
@@ -702,6 +703,9 @@ export interface DirectLayout {
   /** UP IN THE CROWN (ENG-W5C; 5-7): from `from` px over the spawn's floor the forest floor behind fades to the view from up in the trees over
    *  the next `over` px (the world's crown strips, paintedBackdrops.ts w<world>crown-mid/near). Unset: as the stage's type has it */
   crown?: { from: number; over: number };
+  /** LESSONS TAKEN AS KNOWN (World 5; w5Kit.ts W5_TEACH's names: `known: ['soft']`): Dot never says them on this level, the piece itself is
+   *  as ever (5-8: "Soft makes you sleepy" came in the middle of a joke; ENG-W5D) */
+  known?: Array<keyof typeof W5_TEACH>;
   /** THE GLIDE-IN: the stage opens with him gliding in on the wind (ARRIVE, arriveFaults; engine.ts startArrive) */
   arrive?: 'glide';
   /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
@@ -1340,6 +1344,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     for (const s of b.says ?? []) {
       if (s.beforeX !== undefined && !(s.beforeX >= s.x)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': its beforeX ${s.beforeX} is under its x ${s.x} (it could never be said)`);
+      const past = s.passX === undefined ? '' : !(s.passX > s.x) ? `is not past its x ${s.x}` : s.beforeX !== undefined && s.passX < s.beforeX ? `is short of its beforeX ${s.beforeX}` : '';
+      if (past) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': its passX ${s.passX} ${past} (it would go before it is read)`);
     }
     // (a line about a want, and a line that waits on a moment, only as the level says (Say.about, Say.on), each checked: a name no
     //  want of this level has, or a moment none publishes, is a lay error, never silence. ENG-CAM39 job 4b: inferred from the beat,
@@ -1349,7 +1355,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const waits = waitFault(s, levelMoments); // ENG-W5T
       if (waits) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': ${waits}`);
       if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish, nor its other rows (${[...levelMoments].join(', ') || 'none'})`);
-      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.thing ? { thing: s.thing } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}), ...(s.after !== undefined ? { after: s.after } : {}), ...(s.unless !== undefined ? { unless: s.unless } : {}) });
+      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.passX !== undefined ? { passX: s.passX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.thing ? { thing: s.thing } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}), ...(s.after !== undefined ? { after: s.after } : {}), ...(s.unless !== undefined ? { unless: s.unless } : {}) });
     }
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
     for (const g of b.giants ?? []) {
@@ -1667,7 +1673,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const faultsRm = rooms ? roomFaults(rooms, { platforms, enemies, flags: checkpoints, waterY: L.waterY }, { width: L.width, height: L.height }) : [];
   if (faultsRm.length) throw new Error(`direct level ${config.id}: rooms: ${faultsRm.join('; ')}`);
   // ── /ENG-W5H ──
-  const w5Rows = { ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  const strange = (L.known ?? []).filter((k) => !(k in W5_TEACH));
+  if (strange.length) throw new Error(`direct level ${config.id}: known: no such lesson as ${strange.join(', ')} (w5Kit.ts W5_TEACH)`);
+  const w5Rows = { ...(L.known?.length ? { known: [...L.known] } : {}), ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   // (ENG-W5T: the Butler with his tray stands on a floor; and a line laid as a stage speaker's (the Butler's) has him near enough to be on the screen)
   if (trayButlers.length) Object.assign(w5Rows, { butlers: trayButlers });
   const faultsG = figureFaults(figures, platforms);

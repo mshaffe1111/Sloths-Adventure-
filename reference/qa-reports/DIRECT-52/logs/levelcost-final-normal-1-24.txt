@@ -1,0 +1,12 @@
+WHAT 5-2 COSTS: 120 plays, seeds 1-24, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 24, 127.7 s): 1, 5 s in all, 4% of the level
+   x 5405 -> 6465: 1052 px, 5.2 s; from chairs that follow to jump over a drop; in 24 of 24 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       2 (0-4)  target 2: OK; got there with no put-past 22/24; where: x 22102-22621 43% (soft fall, set back 21); x 19854-20286 14% (soft fall, set back 6, soft fall, set back, PUT PAST: the bot could not do it 1); x 12075-12094 12% (soft fall, set back 6)
+   adult     0 (0-1)  target 0 to 1: OK; got there with no put-past 24/24; where: x 22145-22621 50% (soft fall, set back 2); x 15865-15865 25% (soft fall, set back 1); x 12075-12075 25% (soft fall, set back 1)
+   child     8 (3-15); got there with no put-past 24/24; where: x 19839-20254 22% (soft fall, set back 36, fall (water) 8); x 15397-15974 16% (soft fall, set back 28, fall (water) 4); x 22061-22621 16% (soft fall, set back 25, fall (water) 6)  <- 6 tries at one spot in one play (5 at most)
+   middle    5 (2-12); got there with no put-past 23/24; where: x 19824-20402 24% (soft fall, set back 30, fall (water) 3); x 22044-22621 21% (soft fall, set back 22, fall (water) 6); x 16965-17267 13% (soft fall, set back 16, fall (water) 1)
+   expert    3 (0-10); got there with no put-past 24/24; where: x 22044-22621 23% (soft fall, set back 17, fall (water) 1); x 16965-17286 14% (soft fall, set back 11); x 17781-18304 13% (soft fall, set back 8, fall (water) 2)
+3. THE CRUX (kid and adult): x 22102-22621, 23 tries in 48 plays (soft fall, set back 23); 93% through the level; 9.1 s after the flag or the put-back

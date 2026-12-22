@@ -9,7 +9,8 @@
  *   5 to 7   five notes (two leaves together), two green ones, the echo, a wide hop, a swing that lands on a note
  *   7b       down into the dusk (the first rest)
  *   8        RING THE BELL, the crux: three silent webs one over the other between two trees. He rings the Queen's own bell and the tune
- *            begins; up, he rings again and it comes back over his head; up, and the answer goes home across the top; off it on a green one
+ *            begins; up, he rings again and it comes back over his head; up, and the answer goes home across the top, whose last leaf leads onto
+ *            a green one and not onto bark; a run, and one more green one over the drop
  *   8b       ring it again: nobody needs it: a stair of leaves to a hidden bough with the best find; then the last hop
  *   9        quiet bark (the second rest): the spider bows; a vine up and out
  *
@@ -164,9 +165,9 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   // ── FROM HERE A FALL COSTS (Normal: nothing under it; Easy: a soft bed and a vine back) ──
   // 4b THE BROKEN BOUGH: two hops over the drop, the second wider and down
   beat('4b the broken bark', 1010, (at) => {
-    const u1 = under(at, 670, 180, 310, 95), u2 = under(at, 645, 430, 575, 95);
+    const u1 = under(at, 670, 180, 310, 95), u2 = under(at, 645, 430, 562, 165);
     return {
-      floors: [ground(at(0), at(180), 670), ...(u1.floors ?? []), ground(at(310), at(430), 645), ...(u2.floors ?? []), ground(at(575), at(1010), 690)],
+      floors: [ground(at(0), at(180), 670), ...(u1.floors ?? []), ground(at(310), at(430), 645), ...(u2.floors ?? []), ground(at(562), at(1010), 690)],
       says: [{ x: at(150), text: LINES_54.admireDot, story: 'Dot' }, { x: at(900), text: LINES_54.hum, story: 'Pokey', on: 'pads:three:crossed' }], // (he hums it as he stops to listen to the five; at the first web Dot's lesson has the card to itself. Each line stands
       // where the one before is read by the time he is 600 px past it: dotGuide.ts LATE drops it unsaid further on)
       flags: [f(at(100), 670), f(at(930), 690)], shyOrchids: [f(at(700), 690)],
@@ -198,14 +199,14 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     return { floors: u.floors, climbs: u.climbs, pads: [{ id: 'echo', echo: 'three', at: leaves(at, 110, [170, 165], TUNE_54.ask, 690 + HOME).map(({ x: a, y }) => ({ x: a, y })) }] };
   });
   beat('6b one wide hop, down', 700, (at) => {
-    const u = under(at, 605, 300, 460, 140);
-    return { floors: [ground(at(0), at(300), 605), ...(u.floors ?? []), ground(at(460), at(700), 650)], climbs: u.climbs, flags: [f(at(150), 605), f(at(560), 650)], petals: [petal(at(220), 605), petal(at(380), 605, 116), petal(at(490), 650)] };
+    const u = under(at, 605, 300, 448, 210);
+    return { floors: [ground(at(0), at(300), 605), ...(u.floors ?? []), ground(at(448), at(700), 650)], climbs: u.climbs, flags: [f(at(150), 605), f(at(560), 650)], petals: [petal(at(374), 605, 116)] };
   });
   // 7 A SWING THAT LANDS ON A NOTE: two leaves, the doorbell's own ding dong
   lip('swing', 650);
-  beat('7 a swing onto a note', 632, (at) => {
-    const u = under(at, 650, 0, 632);
-    return { floors: u.floors, climbs: u.climbs, lianas: [{ x: at(150), top: 250, bottom: 630 }], pads: [{ id: 'swing', at: leaves(at, 410, [130], TUNE_54.ding, 740) }], petals: [petal(at(100), 650, 100), petal(at(300), 650, 110), petal(at(590), 740, 90)] };
+  beat('7 a swing onto a note', 612, (at) => {
+    const u = under(at, 650, 0, 612, 290);
+    return { floors: u.floors, climbs: u.climbs, lianas: [{ x: at(150), top: 250, bottom: 630 }], pads: [{ id: 'swing', at: leaves(at, 410, [130], TUNE_54.ding, 740) }], petals: [petal(at(300), 650, 110), petal(at(570), 740, 90)] };
   });
   // 7b DOWN INTO THE DUSK (the first of two rests, 5 s): it gets quiet, and long enough that no flight off the steps reaches the near tree. Dot says hers on the way in, his lands on the pull
   beat('7b down into the dusk', 1350, (at) => {
@@ -225,15 +226,16 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   //   a vine at the web's side: at its top the way on was one step off into the drop, flown 12-22)
   lip('bell', CRUX);
   beat('8 ring the bell', 902, (at) => {
-    const y = CRUX, P = y - RISE, Q = P - 190, R = Q - RISE, R2 = R - 250, T = R2 - 48, W = 602, H = -60, u = under(at, y, 0, 902, 110);
-    m.again = at(W + 88);
+    const y = CRUX, P = y - RISE, Q = P - 190, R = Q - RISE, R2 = R - 250, T = R2 - 48, W = 602, H = -60, OFF = 564, u = under(at, y, 0, 902, 110);
+    m.again = at(W + 150);
     m.lips.back = { x: at(W), y: Q };
     m.lips.home = { x: at(H), y: R2 };
     m.tower = { P, Q, R, R2, T };
     return {
       floors: [...(u.floors ?? []), ...(easy ? [moss(at(228), at(318), y + 55)] : []), bough(at(W), at(902), P), { ...bough(at(807), at(902), P - 95), thin: 95 }, bough(at(W), at(787), Q),
-        bough(at(-420), at(0), R), { ...bough(at(-420), at(-290), R - 95), thin: 95 }, bough(at(-275), at(-205), R - 192), { ...bough(at(-205), at(H), R2), thin: 58 }, bough(at(H + 606), at(1032), T)],
+        bough(at(-420), at(0), R), { ...bough(at(-420), at(-290), R - 95), thin: 95 }, bough(at(-275), at(-205), R - 192), { ...bough(at(-205), at(H), R2), thin: 58 }, bough(at(OFF + 176), at(1062), T)],
       climbs: u.climbs,
+      lianas: [{ x: at(OFF), top: R2 - 400, bottom: R2 - 15 }], // (the home note leads onto a green one, never onto bark: the last web is the longest hold of breath)
       silkLines: [{ id: 'again', x: m.again, top: T + 30, bottom: Q - 125 }, { id: 'homebell', x: at(H - 80), top: R2 - 325, bottom: R2 - 125 }],
       pads: [
         { id: 'bell', ring: { line: 'doorbell' }, at: leaves(at, 66, [106, 114, 108, 110], TUNE_54.bell, y + HOME) },
@@ -249,27 +251,27 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   //    of petals and a heart (no stump there: Dot's word on it came over the song). Off its end he sees the last hop coming
   // (off the top of it all: the green one, the last ask of the crux, over the drop)
   lip('off', m.tower.T);
-  beat('8a off the top', 455, (at) => {
-    const y = m.tower.T, u = under(at, y, 0, 455, 50);
-    return { floors: u.floors, climbs: u.climbs, lianas: [{ x: at(302), top: y - 415, bottom: y - 20 }], flags: [f(at(-60), y)], petals: [petal(at(230), y, 110), petal(at(420), y, 110)] };
+  beat('8a off the top', 485, (at) => {
+    const y = m.tower.T, u = under(at, y, 0, 485, 50);
+    return { floors: u.floors, climbs: u.climbs, lianas: [{ x: at(332), top: y - 415, bottom: y - 20 }], flags: [f(at(-60), y)], petals: [petal(at(250), y, 110), petal(at(440), y, 110)] };
   });
-  beat('8b ring it again', 1545, (at) => {
+  beat('8b ring it again', 1554, (at) => {
     const y = m.tower.T + 15, b = 330, low = y + 75, top = low - APART;
-    const u = under(at, low, b + 210, b + 370, 95), u2 = under(at, low, b + 1060, b + 1215, 95);
+    const u = under(at, low, b + 210, b + 370, 50), u2 = under(at, low, b + 1060, b + 1224, 216);
     m.third = at(b - 130);
     m.lips.stair = { x: at(b), y };
     m.secret = { x: at(b + 620), y: top };
     return {
       floors: [ground(at(0), at(b), y), ground(at(b), at(b + 210), low - 45), ...(u.floors ?? []), ground(at(b + 370), at(b + 1060), low), ...(u2.floors ?? []), bough(at(b + 500), at(b + 750), top)],
       silkLines: [{ id: 'third', x: m.third, top: y - 420, bottom: y - 105 }], pads: [{ id: 'stair', ring: { line: 'third' }, at: TUNE_54.stair.map((n, k) => ({ x: at(b + 66 + k * 122), y: y - 40 - k * 46, n })) }],
-      flags: [f(at(150), y)], hearts: [f(at(b + 712), top)],
-      petals: [...ring(m.secret.x, top), petal(at(1230), low)],
+      flags: [f(at(150), y), f(at(b + 900), low)], hearts: [f(at(b + 712), top)],
+      petals: [...ring(m.secret.x, top), petal(at(1080), low)],
     };
   });
 
   // 9 QUIET BARK (the second rest): nothing at all but the spider; a vine up and out
   beat('9 quiet bark', 880, (at) => {
-    const y = m.tower.T + 135, top = y - 380;
+    const y = m.tower.T + 140, top = y - 380;
     m.bow = at(440);
     m.exit = { x: at(770), y: top };
     return {
