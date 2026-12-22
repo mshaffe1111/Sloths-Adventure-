@@ -4,8 +4,9 @@
  *   a. the carving tree (w5Kit.ts Carving): laid by its warning's id; on a fresh save her own words; on a save where the player cut it in
  *      5-M, the letters as they cut them (meecaCarved.ts carvingsForPokey), high on the trunk if they cut it high; an unknown id refused
  *   b. the set table (TeaTable): its card says the row's line
- *   c. a bounce bloom over a pond (the engine's bouncy platform, World 5's cap-w5): the maker lays it; a fall into the pond is a life on
- *      Normal and on Easy (engine.ts's water: loseLife('water')); a player can cross by it (a hop off the bank onto it, steer on)
+ *   c. a bounce bloom over a pond (the engine's bouncy platform, World 5's cap-w5): the maker lays it; a fall into the pond costs what
+ *      World 5's drops cost (the lead's ruling 12-22, fallPrice.ts, ENG-W5T; it was a life on both settings): a heart on Normal, nothing on
+ *      Easy, back on the bank; a level that says `fall: 'life'` pays a life (engine.ts's water: loseLife('water')); a player can cross by it (a hop off the bank onto it, steer on)
  *   d. the firefly (Flicker): one pass, the first time he reaches its x, never again; small; on a set path at the view's LEFT edge, under
  *      the HUD band, both shapes; no touch, no cost; a second firefly row refused
  * Every bot, both settings, to the shrine on 5-87 unrescued. (5-88's bots: see the REPORT, a found gap, not asserted here.)
@@ -137,11 +138,20 @@ test('c. the bounce bloom: laid as the engine\'s bouncy platform in the pond; th
 });
 
 for (const setting of ['normal', 'easy'] as const) {
-  test(`c. 5-88 (${setting}): a fall into the pond is a life (the water's loseLife); a hop off the bank onto the bloom, steering on, crosses`, () => {
+  test(`c. 5-88 (${setting}): a fall into the pond ${setting === 'easy' ? 'costs nothing' : 'is a heart'} and back on the bank; a level that says 'life', a life; a hop off the bank onto the bloom, steering on, crosses`, () => {
     const sim = play(POND_TOY, pondToyLayout, setting);
-    sim.fly(R.pond.x0 + 30, R.floor - 40, 0, 0, 0);
-    for (let i = 0; i < 60 && !sim.died; i++) sim.frame();
-    assert.ok(sim.died, 'into the water: a life lost');
+    const into = (s: RealPlay) => {
+      s.stand(R.pond.x0 - 100, R.floor);
+      for (let i = 0; i < 4; i++) s.frame();
+      Object.assign(s.p, { x: R.pond.x0 + 30, y: R.floor - 40, vx: 0, vy: 0, grounded: false });
+      for (let i = 0; i < 60 && !s.died && (i < 4 || s.p.x > R.pond.x0); i++) s.frame();
+    };
+    into(sim);
+    assert.ok(!sim.died && sim.p.x < R.pond.x0 && Math.abs(sim.p.y - R.floor) < 30, `back on the bank he left, no life (x ${sim.p.x.toFixed(0)}, y ${sim.p.y.toFixed(0)})`);
+    assert.equal(sim.p.maxHp - sim.p.hp, setting === 'easy' ? 0 : 1, 'hearts');
+    const dear = play(POND_TOY, (s) => ({ ...pondToyLayout(s), fall: 'life' }), setting);
+    into(dear);
+    assert.ok(dear.died, "a level that says 'life': into the water, a life lost");
     const s2 = play(POND_TOY, pondToyLayout, setting);
     s2.stand(R.pond.x0 - 60, R.floor);
     let crossed = false, held = 0;
@@ -153,7 +163,7 @@ for (const setting of ['normal', 'easy'] as const) {
       if (held > 0) held--;
       crossed = s2.p.grounded && s2.p.x > R.pond.x1 + 20 && Math.abs(s2.p.y - R.floor) < 1;
     }
-    assert.ok(crossed, `crossed by the bloom (x ${s2.p.x.toFixed(0)}, died ${s2.died})`);
+    assert.ok(crossed && s2.p.hp === s2.p.maxHp, `crossed by the bloom, dry (x ${s2.p.x.toFixed(0)}, died ${s2.died}, hearts ${s2.p.hp})`);
   });
 }
 

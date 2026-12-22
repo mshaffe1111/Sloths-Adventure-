@@ -7,13 +7,15 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { layDirect, type Beat, type DirectLayout } from './direct/lay.ts';
-import { cookieToyLayout, COOKIE_TOY, FEAST_ROW, feastToyLayout, FEAST_TOY, FEAST_TOYS, hillToyLayout, HILL_TOY, HILL_ROW, jellyToyLayout, JELLY_ROW, JELLY_TOY, sniffToyLayout, SNIFF_TOY } from './direct/feastHarness.ts';
+import type { Platform } from './types.ts';
+import { cookieToyLayout, COOKIE_TOY, FEAST_ROW, feastToyLayout, FEAST_TOY, FEAST_TOYS, hillToyLayout, HILL_TOY, HILL_ROW, jellyToyLayout, JELLY_ROW, JELLY_TOY, RUN_ROW, RUN_TOY, runToyLayout, sniffToyLayout, SNIFF_TOY } from './direct/feastHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PHYS } from './physics.ts';
 import {
-  BEETLE, COOKIE, CREAM, CUBE, DROP, DROP_STEERS, DROP_V, dropFaults, FEAST_TEACH, flyDrop, hopTime, JELLY, landJelly, newFeast, newJelly, PETAL_OVER, riseOf, shellTop, SNIFF, newSniff,
+  FAR, farFoot, holesOf, type FeastRow, notchOf,
+  BEETLE, COOKIE, CREAM, CUBE, DROP, DROP_STEERS, DROP_V, dropFaults, FEAST_TEACH, flyDrop, hopTime, JELLY, landJelly, newFeast, newJelly, PETAL_OVER, RUN, riseOf, shellTop, SNIFF, newSniff,
   stepJelly, stepSniff, swelling, throwFor, type SniffCake,
 } from './w5Feast.ts';
 import { ALL_DOT_LINES } from './dotLines.ts';
@@ -96,6 +98,34 @@ test('LET IT BREAK: every fall, from every spot on the cookie, clears the cliff 
   assert.match(dropFaults({ ...d, x1: d.x0 + 320 }).join(), /px from its ledge to the cliff/);
 });
 
+test('a far thing never hangs in the air: its foot is under the ground in front of it, everywhere the camera goes, and never jumps', () => {
+  const st = layDirect(threadFixtureLevel(FEAST_TOY), feastToyLayout('normal'), 'normal') as unknown as { proto: { w5: { feast: FeastRow } } };
+  const row = st.proto.w5.feast;
+  const ground = (x: number): number => {
+    const c = row.cloths.find((q) => x >= q.x0 && x <= q.x1);
+    if (c) return notchOf(c, row.cloths)?.top ?? c.y;
+    const p = row.icing[0].pts, i = p.findIndex((q) => q.x >= x);
+    return p[i - 1].y + ((p[i].y - p[i - 1].y) * (x - p[i - 1].x)) / (p[i].x - p[i - 1].x);
+  };
+  let most = 0, seen = 0;
+  for (const t of row.far) {
+    const w = t.h * (t.kind === 'teapot' ? 1.24 : t.kind === 'cakes' ? 0.75 : 0.24);
+    let was = NaN;
+    for (let cx = 300; cx < FEAST_ROW.width - 300; cx += 10) {
+      const x = cx + (t.x - cx) * FAR.par, y = farFoot(row, x, w, t.y);
+      // (its middle is where its foot is)
+      assert.ok(y > ground(x), `the ${t.kind} at camera ${cx}: its foot at ${y.toFixed(0)}, the ground in front of it at ${ground(x).toFixed(0)}`);
+      if (!Number.isNaN(was)) most = Math.max(most, Math.abs(y - was));
+      was = y;
+      seen++;
+    }
+  }
+  assert.ok(most < 14 && seen > 1000, `at most ${most.toFixed(1)} px for 10 px of the way`);
+  // planted: stood where the row says, the cake hangs over the slope
+  const t = row.far.find((q) => q.kind === 'cakes')!, x = 3300 + (t.x - 3300) * FAR.par;
+  assert.ok(t.y < ground(x + 150), 'planted (its own floor): in the air over the slope');
+});
+
 test('the level check passes all five toys, both settings', () => {
   for (const [id, lay] of Object.entries(FEAST_TOYS)) for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s);
@@ -135,7 +165,7 @@ test('planted: a bad row of each piece, and the maker throws', () => {
   bad(JELLY_TOY, changed(J, 1, (b) => ({ jellies: [{ ...b.jellies![0], y: JELLY_ROW.top - 60 }] })), /no floor under its jellies/);
   // cookies: nothing under them; a low floor too deep to climb out of; a gap too wide
   bad(COOKIE_TOY, changed(C, 1, () => ({ cloths: [] })), /with it gone he could not go on/);
-  bad(COOKIE_TOY, changed(C, 3, (b) => ({ cloths: [{ ...b.cloths![0], y: b.cloths![0].y + 60 }] })), /he cannot climb out/);
+  bad(COOKIE_TOY, changed(C, 3, (b) => ({ cloths: [{ ...b.cloths![0], y: (b.cloths![0] as { y: number }).y + 60 }] })), /he cannot climb out/);
   bad(COOKIE_TOY, changed(C, 3, (b) => ({ cookies: [{ ...b.cookies![0], n: 2 }] })), /a gap of \d+ px in its row/);
   // the drop: no ledge, no cliff, the cliff the wrong way
   bad(FEAST_TOY, changed(F, 1, (b) => ({ cookieDrops: [{ ...b.cookieDrops![0], cliff: 860 }] })), /in reach of a jump/);
@@ -153,4 +183,56 @@ test('planted: a bad row of each piece, and the maker throws', () => {
   bad(SNIFF_TOY, changed(S, 1, (b) => ({ ribbons: [{ ...b.ribbons![0], bottom: 1000 }] })), /no floor within/);
   bad(FEAST_TOY, changed(F, 3, (b) => ({ icing: [{ pts: b.icing![0].pts.map((q, i) => (i === 1 ? { x: 2900, y: q.y } : q)) }] })), /steep, over 32/);
   void CUBE;
+});
+
+test('planted: a cookie run over a real drop, laid wrong each way, and the maker throws', () => {
+  const lay = (o: Parameters<typeof runToyLayout>[1], s: 'normal' | 'easy' = 'normal') => layDirect(threadFixtureLevel(RUN_TOY), runToyLayout(s, o), s);
+  const no = (o: Parameters<typeof runToyLayout>[1], re: RegExp, s: 'normal' | 'easy' = 'normal') => assert.throws(() => lay(o, s), (e: Error) => { assert.match(e.message, re); return true; });
+  // as laid it is right on both settings: a real drop on Normal, a low floor on Easy
+  lay({}); lay({}, 'easy');
+  const T = RUN_ROW, y = T.near + T.up, b = T.edge + 2 * T.side + T.n * COOKIE.w + (T.n - 1) * T.apart;
+  // without `drop` nothing changes: a cookie over nothing is still refused
+  no({ drop: false }, /no hard ledge either side of it|nothing under it/);
+  // a near ledge he could hop back up to, from the first cookie
+  for (const up of [0, 60, 150, 200, 218, RUN.up - 1]) no({ up }, /hop back up/);
+  lay({ up: RUN.up });
+  no({ up: RUN.down + 1 }, /drop onto it is a guess/);
+  // a step between, from any cookie of the run: he is back up by way of it, or stands there with the way on gone
+  no({ floors: [{ x0: T.edge, x1: T.edge + 40, y: y - 60 }] }, /stands? (safe )?.*way on gone/);
+  no({ floors: [{ x0: T.edge + 200, x1: T.edge + 320, y: y - 180 }] }, /stands? (safe )?.*way on gone/);
+  // ground in the drop that does not lead on: a shelf, a floor too deep to climb out of at the far end
+  no({ floors: [{ x0: T.edge, x1: T.edge + 200, y: y + 80 }] }, /stands? (safe )?.*way on gone/);
+  no({ floors: [{ x0: T.edge, x1: b, y: y + 200 }] }, /stands? (safe )?.*way on gone/);
+  // the row: too long, a gap too wide, no flag before it, a far ledge too high
+  no({ n: 5 }, /5 cookies/);
+  no({ side: COOKIE.most + 10 }, /no hard ledge/);
+  no({ flag: 300 }, /no flag/);
+});
+
+test('a far thing never hangs in a real drop: by one it goes down out of sight behind the ledge, and comes up again past it', () => {
+  const st = layDirect(threadFixtureLevel(RUN_TOY), runToyLayout('normal'), 'normal') as unknown as { platforms: Platform[]; proto: { w5: { feast: FeastRow } } };
+  const row = st.proto.w5.feast, holes = holesOf(st.platforms, row.icing), hole = { x0: RUN_ROW.edge, x1: RUN_ROW.edge + 2 * RUN_ROW.side + 3 * COOKIE.w + 2 * RUN_ROW.apart };
+  assert.deepEqual(holes, [hole], 'the level knows its real drop');
+  assert.deepEqual(holesOf((layDirect(threadFixtureLevel(RUN_TOY), runToyLayout('easy'), 'easy') as unknown as typeof st).platforms, []), [], 'Easy has a floor there');
+  const feastToy = layDirect(threadFixtureLevel(FEAST_TOY), feastToyLayout('normal'), 'normal') as unknown as typeof st;
+  assert.deepEqual(holesOf(feastToy.platforms, feastToy.proto.w5.feast.icing), [], 'an icing slope is no hole');
+  assert.ok(row.far.length === 2);
+  // the most of the level a phone held upright shows under the lip he comes from, him down on the cookies (px)
+  const below = RUN_ROW.up + 560;
+  let most = 0, seen = 0;
+  for (const t of row.far) {
+    const w = t.h * (t.kind === 'teapot' ? 1.24 : 0.24);
+    let was = NaN;
+    for (let cx = 300; cx < RUN_ROW.width - 300; cx += 10) {
+      const x = cx + (t.x - cx) * FAR.par, y = farFoot(row, x, w, t.y, holes);
+      if (x + w / 2 > hole.x0 && x - w / 2 < hole.x1) { seen++; assert.ok(y - t.h > RUN_ROW.near + below, `the ${t.kind} at camera ${cx}: it is seen in the hole, its foot at ${y.toFixed(0)}`); }
+      // (how fast it goes, while any of it is to be seen)
+      if (!Number.isNaN(was) && Math.min(y, was) - t.h < RUN_ROW.near) most = Math.max(most, Math.abs(y - was));
+      was = y;
+    }
+  }
+  assert.ok(seen > 100 && most < 40, `seen ${seen}, at most ${most.toFixed(0)} px for 10 px of the way`);
+  // planted: with its holes forgotten, a foot stands in the air over the drop
+  const t = row.far[0], x = 1500 + (t.x - 1500) * FAR.par;
+  assert.ok(farFoot(row, x, 100, t.y) < RUN_ROW.near + below, 'planted (no holes): its foot hangs in the hole');
 });

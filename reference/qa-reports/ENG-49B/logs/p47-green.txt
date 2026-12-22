@@ -1,0 +1,148 @@
+TAP version 13
+# \# the rock in 60 slices; the worst step 6.10 device px
+# \# walked 819 px; the view's middle was at most 0.00 px off him
+# Subtest: a copy one turn round is the same picture: its angle and its strip column are the same, seen one turn on
+ok 1 - a copy one turn round is the same picture: its angle and its strip column are the same, seen one turn on
+  ---
+  duration_ms: 0.657041
+  type: 'test'
+  ...
+# Subtest: the rings laid flat repeat every turn, and the toy as the game builds it is exactly that strip, both settings
+ok 2 - the rings laid flat repeat every turn, and the toy as the game builds it is exactly that strip, both settings
+  ---
+  duration_ms: 11.206409
+  type: 'test'
+  ...
+# Subtest: the round draw: the front is the middle of the spire, the edge is R out, and a ledge lip shows past the rock only so far
+ok 3 - the round draw: the front is the middle of the spire, the edge is R out, and a ledge lip shows past the rock only so far
+  ---
+  duration_ms: 7.899373
+  type: 'test'
+  ...
+# Subtest: in the real engine, on the spire the view's middle is always him: walking turns the spire
+ok 4 - in the real engine, on the spire the view's middle is always him: walking turns the spire
+  ---
+  duration_ms: 57.529439
+  type: 'test'
+  ...
+# \# normal: jumps furthest 413 px past the lip; leaf from the lip: 597@690 597@690 597@690 597@690 597@690; double + leaf: 569@420 569@420 569@420 569@420 569@420
+# \# normal: gap 380 px; 35 jumps, none across (the furthest came down at x 4934, the far lip at 4901); the leaf across from 0/5, double + leaf 5/5
+# \# easy: jumps furthest 422 px past the lip; leaf from the lip: 366@420 376@420 597@690 597@690 597@690; double + leaf: 615@420 615@420 615@420 615@420 615@420
+# \# easy: gap 380 px; 35 jumps, none across (the furthest came down at x 4943, the far lip at 4901); the leaf across from 2/5, double + leaf 5/5
+# \# planted: 9 of 35 jumps cross
+# Subtest: normal: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+ok 5 - normal: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+  ---
+  duration_ms: 217.573068
+  type: 'test'
+  ...
+# Subtest: easy: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+ok 6 - easy: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+  ---
+  duration_ms: 154.446684
+  type: 'test'
+  ...
+# Subtest: PLANT: the far ledge 60 px nearer: a double jump crosses, and "no jump lands" goes red
+ok 7 - PLANT: the far ledge 60 px nearer: a double jump crosses, and "no jump lands" goes red
+  ---
+  duration_ms: 65.08456
+  type: 'test'
+  ...
+# \# planted: "on the turning spire: a moving platform at x 875 (the spire draws solid and crumbling ledges)" / "on the turning spire: a snake at x 1500 (no creature has a round draw yet)"
+# \# kid normal: the exit at 48.6 s; every move made (5 climbs)
+# \# kid easy: the exit at 45.6 s; every move made (5 climbs)
+# \# adult normal: the exit at 44.6 s; every move made (4 climbs)
+# \# adult easy: the exit at 40.3 s; every move made (4 climbs)
+# \# child normal: the exit at 47.8 s; every move made (3 climbs)
+# \# child easy: the exit at 43.2 s; every move made (3 climbs)
+# \# middle normal: the exit at 34 s; every move made (3 climbs)
+# \# middle easy: the exit at 30.6 s; every move made (3 climbs)
+# \# expert normal: the exit at 31.4 s; every move made (3 climbs)
+# Subtest: the projecting context: each call drawn at its own point round the spire; behind the rock skipped; a path point held at the edge; one turn on, the same
+ok 8 - the projecting context: each call drawn at its own point round the spire; behind the rock skipped; a path point held at the edge; one turn on, the same
+  ---
+  duration_ms: 1.195883
+  type: 'test'
+  ...
+# Subtest: normal: the moves toy passes the level check, every thing on it is a kind the spire draws round
+ok 9 - normal: the moves toy passes the level check, every thing on it is a kind the spire draws round
+  ---
+  duration_ms: 96.679151
+  type: 'test'
+  ...
+# Subtest: easy: the moves toy passes the level check, every thing on it is a kind the spire draws round
+ok 10 - easy: the moves toy passes the level check, every thing on it is a kind the spire draws round
+  ---
+  duration_ms: 7.578609
+  type: 'test'
+  ...
+# Subtest: PLANT: a moving platform and a creature laid on the spire: the kind table names both, and the level check refuses the stage
+ok 11 - PLANT: a moving platform and a creature laid on the spire: the kind table names both, and the level check refuses the stage
+  ---
+  duration_ms: 2.629454
+  type: 'test'
+  ...
+# Subtest: the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 12 - the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 1492.341274
+  type: 'test'
+  ...
+# Subtest: the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 13 - the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 696.164969
+  type: 'test'
+  ...
+# Subtest: the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 14 - the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 214.463153
+  type: 'test'
+  ...
+# Subtest: the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 15 - the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 186.824746
+  type: 'test'
+  ...
+# Subtest: the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 16 - the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 267.399079
+  type: 'test'
+  ...
+# Subtest: the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 17 - the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 208.61258
+  type: 'test'
+  ...
+# Subtest: the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 18 - the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 303.447445
+  type: 'test'
+  ...
+# Subtest: the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 19 - the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 162.734769
+  type: 'test'
+  ...
+# Subtest: the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 20 - the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 121.853802
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6008.301787
+EXIT 0

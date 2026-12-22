@@ -5,18 +5,26 @@ import { isSaveKey } from './saveFile.ts';
 import {
   WAYSIDE,
   HURT_DELAY_MS,
+  HURT_FLAGS,
   HURT_WINDOW_MS,
   START_AFTER_MS,
   dueLine,
   hurtLine,
+  hurtLines,
   markShown,
   setWaysidePref,
   showMs,
   stageLine,
   wasShown,
+  wayCard,
   waysideApplies,
   waysideEnabled,
+  type WayFlag,
 } from './wayside.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { swapLine } from './dotLines.ts';
+import { FADE_K, GuideQueue } from './dotGuide.ts';
+import { lessonDotLine } from './lessons.ts';
 
 const levels = generateAllLevels();
 const memStore = () => {
@@ -263,4 +271,55 @@ test("a guiding line stays up long enough to read (the journal note waits that l
   assert.equal(guideShowMs(line, 1000), Math.min(GUIDE_MAX_MS, showMs(line)));
   assert.ok(guideShowMs(line, 1000) > 1000);
   assert.equal(guideShowMs('Hi', 99999), GUIDE_MAX_MS);
+});
+
+// ── the lead, 12-22: World 5's three were about webs and cake, said in levels with neither, and one stood about 8 s over play ──
+
+test('World 5 after a fall: the lead\'s three lines, each once a stage, never two within 60 s, and "one heart" only when it was one', () => {
+  const WORDS = ['Ow. I felt that from up here.', "Shake it off, Pokey. I'm right here.", "That's one heart. You've still got me."];
+  assert.deepEqual(WAYSIDE[5].hurt.map((h) => h.text), WORDS);
+  for (const [i, t] of WORDS.entries()) assert.deepEqual([DOT_LINES.find((l) => l[0] === `way.5.hurt${i}`)![5], swapLine(t)?.text ?? t], [t, t]);
+  // (a fall every 5 s for six minutes, a run at a time on every stage; two hearts at once on every third)
+  for (let mini = 1; mini <= 9; mini++) for (const hard of [false, true]) {
+    const shown: Partial<Record<WayFlag, boolean>> = {}, said: Array<{ t: number; text: string; lost: number }> = [];
+    let last = -1;
+    for (let t = 0; t < 360000; t += 5000) {
+      const lost = hard || t % 15000 === 0 ? 2 : 1;
+      const due = dueLine({ world: 5, mini, ratio: 0, playedMs: t, hurtAgoMs: HURT_DELAY_MS, lost, lastHurtMs: last < 0 ? undefined : t - last, shownL: true, shownH: !!shown.H, shownI: shown.I, shownJ: shown.J });
+      if (!due) continue;
+      shown[due.flag] = true;
+      last = t;
+      said.push({ t, text: due.line.text, lost });
+    }
+    assert.deepEqual(said.map((q) => q.text).sort(), WORDS.filter((w) => !hard || !/one heart/.test(w)).sort(), `5-${mini}`);
+    said.forEach((q, i) => assert.ok(i === 0 || q.t - said[i - 1].t >= 60000, `5-${mini}: ${JSON.stringify(said)}`));
+    for (const q of said) if (/one heart/.test(q.text)) assert.equal(q.lost, 1);
+  }
+  // (the other worlds are as they were: one a stage)
+  for (let w = 1; w <= 10; w++) if (w !== 5) for (let m = 1; m <= 9; m++) assert.equal(hurtLines(w, m).length, 1);
+});
+
+test('no line after a fall stands over play longer than 4 s, in any world, left untapped on the phone; a stage\'s own story line still has its reading time', () => {
+  const up = (text: string, card: { waitMs: number; capMs?: number }) => {
+    const q = new GuideQueue(true);
+    q.fadeK = FADE_K;
+    q.readDone = true;
+    const env = { grounded: true, airMs: 0, inputMs: 0, idle: true, danger: false, moveCount: () => 0 } as never;
+    q.push({ key: 'story:H', text, kind: 'story', who: 'Dot', source: 'story', ...card }, 0);
+    let ms = 0;
+    for (let t = 0; t < 60000; t += 33) if (q.tick(t, env)) ms += 33;
+    return ms;
+  };
+  for (let w = 1; w <= 10; w++) for (const h of WAYSIDE[w].hurt) for (const f of HURT_FLAGS) {
+    const ms = up(swapLine(h.text)?.text ?? h.text, wayCard(f));
+    assert.ok(ms > 3500 && ms <= 4100, `${h.text}: ${ms} ms`);
+  }
+  assert.ok(up(WAYSIDE[5].stages[4].text, wayCard('L')) > 6000);
+});
+
+test('World 5\'s first bounce is a flower, and its lesson says so; every other world\'s still says mushroom', () => {
+  assert.equal(lessonDotLine('bounce', 'screen', false, 5)!.text, 'Flick up onto the bloom to bounce.');
+  for (const w of [0, 1, 2, 3, 4, 6, 7, 8, 9, 10]) assert.equal(lessonDotLine('bounce', 'screen', false, w)!.text, 'Flick up onto the mushroom to bounce.');
+  const { text: _a, ...bloom } = lessonDotLine('bounce', 'screen', false, 5)!, { text: _b, ...mush } = lessonDotLine('bounce', 'screen', false, 1)!;
+  assert.deepEqual(bloom, mush, 'the same lesson, taught once a save');
 });

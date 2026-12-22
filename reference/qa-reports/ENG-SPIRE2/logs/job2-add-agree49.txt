@@ -1,0 +1,3 @@
+4-9 normal: 110 edges; closed by a wall 30; the run-off agrees 30; disagrees 0 ; ringCatchFaults 0
+4-9 easy: 110 edges; closed by a wall 30; the run-off agrees 30; disagrees 0 ; ringCatchFaults 0
+EXIT 0

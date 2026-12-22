@@ -1,0 +1,24 @@
+== PLANT: the print leaves the lids out (airPath.ts airPrint)
+not ok 4 - a world's print: the same numbers hit; a wall, a lid or a piece moved 1 px, or two pieces swapped, miss
+  error: 'one lid 1 px down: another print'
+# pass 5
+# fail 1
+EXIT 1
+== PLANT: the print leaves the pieces' heights and order out
+not ok 4 - a world's print: the same numbers hit; a wall, a lid or a piece moved 1 px, or two pieces swapped, miss
+  error: 'two pieces swapped: another print'
+# pass 5
+# fail 1
+EXIT 1
+== PLANT: airAgrees says yes without comparing
+not ok 6 - two reaches share a flood only where they agree at every height it reads
+  error: |-
+# pass 5
+# fail 1
+EXIT 1
+== PLANT: a dropped flood's quick keys kept
+not ok 5 - quick keys are bounded and go with their flood
+  error: |-
+# pass 5
+# fail 1
+EXIT 1

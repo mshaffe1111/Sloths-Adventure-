@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ALL_DOT_LINES, dotLine, engineGuideLine, gestureMove, swapLine, targetTopic } from './dotLines.ts';
 import { CALM, GuideQueue, SAME_TIP, wordCount } from './dotGuide.ts';
-import { goalLine } from './stagePlan.ts';
+import { STAGE_PLAN, countWord, goalLine } from './stagePlan.ts';
 import { HURT_DELAY_MS, START_AFTER_MS, WAYSIDE, dueLine } from './wayside.ts';
 import { lessonDotLine } from './lessons.ts';
 
@@ -52,9 +52,16 @@ test('the goal lines fill their holes: the verb, the count and the noun', () => 
   assert.equal(swapLine('Finish the goal to open the sanctuary')?.text, "It's sealed. Finish the goal first.");
 });
 
-test("4-9's goal says guards, as its counter does", () => {
-  assert.match(goalLine('start', 4, 'gauntlet', 6), /guards/);
-  assert.match(goalLine('sealed', 4, 'gauntlet', 1), /guard\b/);
+// (it was "4-9's goal says guards", by id: the old 4-9 The Aerie counted capuchin guards; DIRECT-49 made 4-9 a direct climb with no count, so
+//  its goal words went with it. Found BY PROPERTY now: every stage that counts animals says what its counter counts)
+test('every goal that counts animals says what its counter counts', () => {
+  const counted = Object.entries(STAGE_PLAN).flatMap(([w, specs]) => specs.filter((sp) => sp.type === 'purge' || sp.type === 'gauntlet').map((sp) => [Number(w), sp.type] as const));
+  if (!counted.length) throw new Error('no stage counts animals');
+  for (const [w, type] of counted) {
+    const many = countWord(w, type);
+    assert.ok(goalLine('start', w, type, 6).includes(many), `world ${w} ${type}: "${goalLine('start', w, type, 6)}" does not say "${many}"`);
+    assert.ok(goalLine('sealed', w, type, 1).includes(many.replace(/s$/, '')), `world ${w} ${type}: the sealed line says one ${many}`);
+  }
   assert.match(goalLine('start', 1, 'purge', 6), /predators/);
 });
 

@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { BASKET_TOY, BREATH_ROW, BREATH_TOY, DARE_ROW, DARE_TOY, DARE_TOYS, POSTS_ROW, POSTS_TOY, STEAM_ROW, STEAM_TOY } from './direct/dareHarness.ts';
+import { FALL_ROW, FALL_TOY, fallToyLayout } from './direct/fallHarness.ts';
 import { withFixtureConfig, RealPlay, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
@@ -17,6 +18,7 @@ import { playedRoute } from './stageTime.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { clearFlag, flagFor } from './flagResume.ts';
 import { mergeBest } from './stageBest.ts';
+import { confirmHeard, forgetSent, tipKept } from './tipMemory.ts';
 import { DARE_TEACH, steamPeriod } from './w5Dare.ts';
 import { W5_DOT_LINES, W5_THING_TIPS } from './w5Lines.ts';
 import { FIRST_OF } from './dotTips.ts';
@@ -93,6 +95,20 @@ test('waking at a post, or coming down on it, with a finger held down takes noth
   assert.equal(eng(r).checkpoint.x, POSTS_ROW.a);
 });
 
+test('picking, he stands beside the post, facing it, from whichever side he came; standing there or walking by, nobody is moved', () => {
+  for (const [from, side] of [[0, -1], [-14, -1], [20, 1]] as const) {
+    const r = play(POSTS_TOY, 'normal');
+    r.stand(POSTS_ROW.a + from, G); run(r, 0.8);
+    assert.equal(Math.round(r.p.x), POSTS_ROW.a + from, 'standing');
+    run(r, 0.7, { down: true });
+    assert.equal(dare(r).count.picked, 0);
+    assert.ok(Math.abs(r.p.x - POSTS_ROW.a - side * 27) < 3, `from ${from}: at ${Math.round(r.p.x - POSTS_ROW.a)}`);
+    assert.equal(r.p.facing, -side);
+    run(r, 0.5, { down: true });
+    assert.equal(dare(r).count.picked, 1);
+  }
+});
+
 test('Easy: a taken post saves him once more, then no more', () => {
   const r = play(POSTS_TOY, 'easy');
   r.stand(POSTS_ROW.a, G); run(r, 0.4);
@@ -104,6 +120,56 @@ test('Easy: a taken post saves him once more, then no more', () => {
   lose(r);
   assert.ok(Math.abs(r.p.x - POSTS_ROW.a) < 3, 'then the one before');
   assert.equal(dare(r).count.carries, 1);
+});
+
+test('put back at a post that is his rest, its moment comes once he stands there: never at a flag, a picked post or the bud; its line once a save', () => {
+  const RESTED = 'orchid:rested', SAY = 'A line of the level.';
+  const has = (r: RealPlay) => eng(r).moments.includes(RESTED);
+  const back = (r: RealPlay) => { eng(r).respawnAtCheckpoint('pit'); assert.ok(!has(r), 'not in the put-back itself'); run(r, 0.4); assert.ok(!has(r), 'nor before he has stood there'); run(r, 0.6); };
+  const toy = (id: string, s: S) => { const L = DARE_TOYS[id](s); L.beats[0].says = [...(L.beats[0].says ?? []), { x: 40, text: SAY, story: 'Pokey', on: RESTED }]; return L; };
+  const start = (id: string, s: S): RealPlay => {
+    setDifficulty(s);
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: toy(id, 'normal'), easy: toy(id, 'easy') }] };
+    try { return withFixtureConfig(threadFixtureLevel(id), () => new RealPlay(id, 1)); } finally { delete DIRECT_LEVELS[id]; }
+  };
+  const said = (r: RealPlay): number => { let n = 0; const e = r.e as unknown as { sayLaid(t: string, ...a: unknown[]): unknown }, was = e.sayLaid.bind(e); e.sayLaid = (t, ...a) => { if (t === SAY) n++; return was(t, ...a); }; (r as unknown as { saidN: () => number }).saidN = () => n; return n; };
+  const count = (r: RealPlay) => (r as unknown as { saidN: () => number }).saidN();
+  forgetSent();
+  // (the start, then a kept post: only the post; and the line is said there, once, though he is put back twice)
+  let r = start(POSTS_TOY, 'normal'); said(r);
+  back(r); assert.ok(!has(r), 'the start is no post');
+  r.stand(POSTS_ROW.b, G); run(r, 0.4); back(r);
+  assert.ok(has(r) && Math.abs(r.p.x - POSTS_ROW.b) < 1, 'put back at the post');
+  eng(r).respawnAtCheckpoint('pit'); run(r, 1.2);
+  assert.equal(count(r), 1);
+  confirmHeard(SAY); // (as the page does once its bubble has been up: dotSay.ts)
+  assert.ok(tipKept(POSTS_TOY, `tip:${SAY}`));
+  // (a second play of the stage in the same save: the moment comes, the line does not)
+  r = start(POSTS_TOY, 'normal'); said(r); r.stand(POSTS_ROW.a, G); run(r, 0.4); back(r);
+  assert.ok(has(r)); assert.equal(count(r), 0, 'once a save');
+  // (a plain flag; a picked post)
+  r = start(POSTS_TOY, 'normal'); r.stand(POSTS_ROW.flag, G); run(r, 0.4); back(r); assert.ok(!has(r), 'a flag is no post');
+  r = start(POSTS_TOY, 'normal'); takeAt(r, POSTS_ROW.a); back(r); assert.ok(!has(r), 'picked, it is no rest');
+  // (Easy: the bud saves him, and says nothing)
+  r = start(POSTS_TOY, 'easy'); takeAt(r, POSTS_ROW.a); back(r); assert.ok(Math.abs(r.p.x - POSTS_ROW.a) < 1 && !has(r), 'the bud');
+  // (a real drop whose price is his last rest, fallPrice.ts: back at the post, the line said; one whose price is a heart: on his ledge, not a word)
+  for (const s of ['normal', 'easy'] as const) for (const price of ['rest', 'heart'] as const) {
+    forgetSent(); localStorage.removeItem(`sloth_tips_${FALL_TOY}`); setDifficulty(s);
+    const L = (q: S) => { const l = fallToyLayout(q), d = l.beats.find((b) => b.fall === 'rest')!; d.fall = price; l.beats[0].says = [{ x: 40, text: SAY, story: 'Pokey', on: RESTED }]; return l; };
+    DIRECT_LEVELS[FALL_TOY] = { id: FALL_TOY, layouts: [{ normal: L('normal'), easy: L('easy') }] };
+    try { r = withFixtureConfig(threadFixtureLevel(FALL_TOY), () => new RealPlay(FALL_TOY, 1)); } finally { delete DIRECT_LEVELS[FALL_TOY]; }
+    said(r); r.safe = false;
+    r.stand(FALL_ROW.post, FALL_ROW.y); run(r, 0.4); r.stand(FALL_ROW.gaps.rest[0] - 30, FALL_ROW.y); run(r, 0.3);
+    const lives = (r.e as unknown as { lives: number }).lives;
+    r.fly((FALL_ROW.gaps.rest[0] + FALL_ROW.gaps.rest[1]) / 2, FALL_ROW.height - 60, 0, 400, 0); run(r, 2);
+    assert.equal((r.e as unknown as { lives: number }).lives, lives, `${s} ${price}: no life lost`);
+    assert.equal(Math.abs(r.p.x - FALL_ROW.post) < 1, price === 'rest', `${s} ${price}: ${r.p.x}`);
+    assert.deepEqual([has(r), count(r)], price === 'rest' ? [true, 1] : [false, 0], `${s} ${price}`);
+  }
+  // (a woken wilted post is a rest)
+  r = start(DARE_TOY, 'normal'); takeAt(r, DARE_ROW.a); takeAt(r, DARE_ROW.wilted, 1010); back(r);
+  assert.ok(Math.abs(r.p.x - DARE_ROW.wilted) < 1 && has(r), 'the woken post');
+  forgetSent();
 });
 
 test('GIVE ONE BACK: a wilted post sleeps for who carries none; planted it saves him, and that orchid leaves his count', () => {
@@ -146,6 +212,8 @@ test('the phone app killed and opened again: the rest, the orchids and the plant
     b = again();
     assert.ok(Math.abs(b.p.x - DARE_ROW.wilted) < 3);
     assert.deepEqual(dare(b).count, { picked: 1, carries: 0, of: 2 });
+    run(b, 1.2);
+    assert.ok(!eng(b).moments.includes('orchid:rested'), 'opened again at his post, he was not put back by a fall');
     // (Easy's bud is not spent by the phone)
     clearFlag();
     a = play(DARE_TOY, 'easy'); a.stand(DARE_ROW.flag, G); run(a, 0.4); takeAt(a, DARE_ROW.b);
@@ -241,6 +309,16 @@ test('restartRoom: the pots in the box start again, those outside go on, and no 
   takeAt(q, POSTS_ROW.a);
   dare(q).restartRoom({ x0: 0, x1: 9000, y0: 0, y1: 9000 }, 0);
   assert.equal(dare(q).count.picked, 1);
+});
+
+test('the steam\'s card leaves as soon as he has ridden once, not before', () => {
+  const r = play(STEAM_TOY, 'normal'), gone: string[] = [];
+  (r.e as unknown as { callbacks: { onGuide?: (t: string, ms: number, passed?: boolean) => void } }).callbacks.onGuide = (t, _ms, passed) => { if (passed) gone.push(t); };
+  r.stand(STEAM_ROW.x, STEAM_ROW.hollow); run(r, 1);
+  r.frame({ press: true, jump: true }); run(r, 0.5, { jump: true });
+  assert.deepEqual(gone.filter((t) => t === DARE_TEACH.warmSteam), [], 'only just up');
+  run(r, 2.5, { jump: true });
+  assert.deepEqual(gone.filter((t) => t === DARE_TEACH.warmSteam), [DARE_TEACH.warmSteam], `once (${Math.round(r.p.y)})`);
 });
 
 test('Dot says each line where its piece comes into view, the words held once, each a thing of its own', () => {

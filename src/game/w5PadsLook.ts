@@ -35,8 +35,39 @@ export function drawWebPiece(ctx: CanvasRenderingContext2D, name: WebPiece, x: n
   return drawW5(ctx, f.w5!, x, y + h, w, { rot: o.rot, alpha: o.alpha, flip: o.flip });
 }
 
+/**
+ * THE WEB IN THE GOLD LIGHT (ENG-LIGHT, by the lead's word: white lace on a cream sky was gone): the same painting, its thread gone to World 5's
+ * own rose, darker than the sky and redder than Pokey. Made once and kept; the two cross-fade as the evening turns. Dusk is as it was.
+ */
+export const GOLD_WEB = { thread: 'rgb(142, 82, 94)', white: 0.12, rose: 0.34 } as const;
+let roseWeb: HTMLCanvasElement | null = null;
+function rosePanel(): HTMLCanvasElement | null {
+  if (roseWeb || typeof document === 'undefined') return roseWeb;
+  const f = WEB_ART.webPanel, c = document.createElement('canvas');
+  c.width = f.w * 2;
+  c.height = f.h * 2;
+  const g = c.getContext('2d');
+  if (!g || !drawW5(g, f.w5, f.w, f.h * 2, f.w * 2)) return null;
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = GOLD_WEB.thread;
+  g.fillRect(0, 0, c.width, c.height);
+  return (roseWeb = c);
+}
+/** one panel of the web, `gold` how much of the gold light there is (0 dusk or none .. 1) */
+function drawPanel(ctx: CanvasRenderingContext2D, x: number, top: number, gold: number) {
+  const rose = gold > 0.01 ? rosePanel() : null, f = WEB_ART.webPanel;
+  if (!rose || gold < 0.99) drawWebPiece(ctx, 'webPanel', x, top, { alpha: GOLD_WEB.white * (rose ? 1 - gold : 1) });
+  if (!rose) return;
+  ctx.save();
+  ctx.globalAlpha *= GOLD_WEB.rose * gold;
+  ctx.drawImage(rose, x - f.w / 2, top, f.w, f.h);
+  ctx.restore();
+}
+
 /** the lit thread's glow and its core (colour, px wide) */
 const LIT = [['rgba(255, 222, 140, 0.45)', 8], ['rgba(255, 252, 240, 1)', 2.8]] as const;
+/** and on the gold sky, where white and gold are both lost: the same bright thread in a rose edge */
+const LIT_GOLD = [['rgba(142, 82, 94, 0.75)', 9], ['rgba(255, 252, 240, 1)', 4]] as const;
 /** the silk a leaf hangs by reaches this far over it (px) */
 const THREAD = 150;
 
@@ -58,7 +89,7 @@ function drawSilkUp(ctx: CanvasRenderingContext2D, web: W5Pads, view: { x0: numb
 }
 
 /** the web and its leaves, behind Pokey */
-export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: number, view: { x0: number; x1: number }) {
+export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: number, view: { x0: number; x1: number }, gold = 0) {
   const vis = (x: number, pad = 140) => x > view.x0 - pad && x < view.x1 + pad;
   drawSilkUp(ctx, web, view);
   web.groups.forEach((g, i) => {
@@ -68,7 +99,7 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
     const x0 = Math.min(a.x, z.x), wide = Math.abs(z.x - a.x), n = Math.max(1, Math.round((wide + PADS.w) / WEB_ART.webPanel.w)), top = Math.min(...g.pads.map((p) => p.y)) - 190;
     for (let k = 0; k < n; k++) {
       const x = x0 + wide / 2 + (k - (n - 1) / 2) * WEB_ART.webPanel.w * 0.94;
-      if (vis(x, 200)) drawWebPiece(ctx, 'webPanel', x, top, { alpha: 0.12 });
+      if (vis(x, 200)) drawPanel(ctx, x, top, gold);
     }
     // (each leaf's two threads, in one stroke)
     ctx.save();
@@ -103,8 +134,8 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
       for (let q = 0; q < 4; q++) {
         const y0 = from + ((to - from) * q) / 4, y1 = Math.min(foot, from + ((to - from) * (q + 1)) / 4);
         if (y1 <= y0) break;
-        ctx.globalAlpha = lit * [0.18, 0.45, 0.8, 1][q];
-        for (const [c, lw] of LIT) {
+        ctx.globalAlpha = lit * (gold > 0.5 ? [0.45, 0.7, 0.9, 1] : [0.18, 0.45, 0.8, 1])[q];
+        for (const [c, lw] of gold > 0.5 ? LIT_GOLD : LIT) {
           ctx.strokeStyle = c;
           ctx.lineWidth = lw;
           ctx.beginPath();
@@ -122,10 +153,15 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
       if (u >= 1 || !vis(p.x)) return;
       ctx.save();
       ctx.globalAlpha = (1 - u) * 0.9;
-      ctx.strokeStyle = '#fffaf0';
-      ctx.lineWidth = 3.2 - 1.8 * u;
       ctx.beginPath();
       ctx.ellipse(p.x, p.y - 4, 34 + 74 * u, 14 + 40 * u, 0, 0, Math.PI * 2);
+      if (gold > 0.5) {
+        ctx.strokeStyle = GOLD_WEB.thread;
+        ctx.lineWidth = 7 - 3 * u;
+        ctx.stroke();
+      }
+      ctx.strokeStyle = '#fffaf0';
+      ctx.lineWidth = 3.2 - 1.8 * u;
       ctx.stroke();
       ctx.restore();
     });
@@ -175,7 +211,7 @@ export function drawPadsFront(ctx: CanvasRenderingContext2D, web: W5Pads, t: num
   }
   const b = web.bow, s = web.bowSt;
   if (!b || s.phase === 'wait' || s.phase === 'gone' || b.x < view.x0 - 120 || b.x > view.x1 + 120) return;
-  const y = b.floor - BOW.over - s.h * BOW.high;
+  const y = b.floor - BOW.over - s.h * BOW.high - s.lift * BOW.lift;
   if (y < view.y0 - 60) return;
   drawHangingSpider(ctx, b.x, y, web.bowFace, bowDepth(s), t, view.y0 - 20);
 }

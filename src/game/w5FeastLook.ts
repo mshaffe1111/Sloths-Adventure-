@@ -6,12 +6,11 @@
  */
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
-import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, type FeastFrame } from './w5FeastArt.ts';
-import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, jellyShape, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
+import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, recessShade, type FeastFrame } from './w5FeastArt.ts';
+import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, HOLD, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
 
 export interface FeastView { x0: number; x1: number; y0: number; y1: number }
 
-const TILE = 256;
 /** the cloth's edge and the cake's icing over a floor: drawn this far over the walk line (px), so his feet are in it, not on its rim */
 const EDGE = { cloth: 5, icing: 7 } as const;
 const FAR_FRAME: Record<FarKind, FeastFrame> = { fork: 'farFork', spoon: 'farSpoon', teapot: 'farTeapot', cup: 'farCup', cakes: 'farCakes' };
@@ -28,10 +27,10 @@ export function warmFeast(): void { feastArtReady(); warmDot(); }
 
 /** a face tiled over a box, from its own corner, cut to the view */
 function face(ctx: CanvasRenderingContext2D, n: 'clothFace' | 'icingBody', ox: number, oy: number, x0: number, x1: number, y0: number, y1: number) {
-  for (let i = Math.floor((x0 - ox) / TILE); ox + i * TILE < x1; i++) for (let j = Math.max(0, Math.floor((y0 - oy) / TILE)); oy + j * TILE < y1; j++) {
-    const a = Math.max(x0, ox + i * TILE), b = Math.min(x1, ox + (i + 1) * TILE);
-    const u0 = (a - ox) / TILE - i, u1 = (b - ox) / TILE - i;
-    if (b > a) drawFeast(ctx, n, a, oy + j * TILE, b - a, TILE, { u0, u1 });
+  const [w, h] = FEAST_FRAMES[n];
+  for (let i = Math.floor((x0 - ox) / w); ox + i * w < x1; i++) for (let j = Math.max(0, Math.floor((y0 - oy) / h)); oy + j * h < y1; j++) {
+    const a = Math.max(x0, ox + i * w), b = Math.min(x1, ox + (i + 1) * w), c = Math.max(y0, oy + j * h), d = Math.min(y1, oy + (j + 1) * h);
+    if (b > a && d > c) drawFeast(ctx, n, a, c, b - a, d - c, { u0: (a - ox) / w - i, u1: (b - ox) / w - i, v0: (c - oy) / h - j, v1: (d - oy) / h - j });
   }
 }
 /** a band tiled along a floor's top, cut to x0..x1 */
@@ -43,13 +42,13 @@ function band(ctx: CanvasRenderingContext2D, n: 'clothTop' | 'icingTop', ox: num
   }
 }
 
-/** THE FAR TABLE: behind the whole stage, slow (FAR.par) and dim, so nobody jumps at it */
+/** THE FAR TABLE: behind the whole stage, slow (FAR.par), solid and sunk toward the sky's colour (the picture's own: w5FeastArt.ts), so nobody jumps at it */
 export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   const cx = (v.x0 + v.x1) / 2;
   for (const t of f.row.far) {
     const n = FAR_FRAME[t.kind], [fw, fh] = FEAST_FRAMES[n], w = (t.h * fw) / fh, x = cx + (t.x - cx) * FAR.par;
     if (x + w / 2 < v.x0 || x - w / 2 > v.x1) continue;
-    drawFeast(ctx, n, x - w / 2, t.y - t.h, w, t.h, { alpha: FAR.dim, flip: !!t.flip });
+    drawFeast(ctx, n, x - w / 2, farFoot(f.row, x, w, t.y, f.holes) - t.h, w, t.h, { flip: !!t.flip });
   }
 }
 
@@ -57,9 +56,20 @@ export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fea
 export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   for (const c of f.row.cloths) {
     const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1, v.x1);
-    if (x1 <= x0 || c.y > v.y1) continue;
+    if (x1 <= x0) continue;
+    // (a notch's back wall, in shadow: what stands far off is never seen through a hole in the table)
+    const wall = notchOf(c, f.row.cloths);
+    if (wall && wall.top < v.y1) {
+      const y0 = Math.max(wall.top, v.y0), y1 = Math.min(c.y, v.y1);
+      face(ctx, wall.cake ? 'icingBody' : 'clothFace', wall.cake ? 0 : c.x0, wall.cake ? 0 : wall.top, x0, x1, y0, y1);
+      // (its shade falls from the lip down over the whole recess, whatever part of it is in view)
+      const sh = recessShade(), H = c.y - wall.top, W = c.x1 - c.x0;
+      if (sh && y1 > y0) ctx.drawImage(sh, ((x0 - c.x0) / W) * sh.width, ((y0 - wall.top) / H) * sh.height, ((x1 - x0) / W) * sh.width, ((y1 - y0) / H) * sh.height, x0, y0, x1 - x0, y1 - y0);
+    }
+    if (c.y > v.y1) continue;
     const n = c.cake ? 'icingTop' : 'clothTop', up = c.cake ? EDGE.icing : EDGE.cloth;
-    face(ctx, c.cake ? 'icingBody' : 'clothFace', c.x0, c.y, x0, x1, Math.max(c.y, v.y0), Math.min(c.bottom, v.y1));
+    // (cake lies in one set of layers the whole stage over, so a cliff and the slope off it are one cake)
+    face(ctx, c.cake ? 'icingBody' : 'clothFace', c.cake ? 0 : c.x0, c.cake ? 0 : c.y, x0, x1, Math.max(c.y, v.y0), Math.min(c.bottom, v.y1));
     band(ctx, n, c.x0, c.y - up, x0, x1, FEAST_FRAMES[n][1]);
   }
   for (const r of f.row.icing) {
@@ -74,7 +84,7 @@ export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: 
     ctx.lineTo(x1, v.y1);
     ctx.closePath();
     ctx.clip();
-    face(ctx, 'icingBody', m.x0, r.pts[0].y, x0, x1, Math.max(top, v.y0), v.y1);
+    face(ctx, 'icingBody', 0, 0, x0, x1, Math.max(top, v.y0), v.y1);
     ctx.restore();
     // (its icing, a slice at a time, each sheared to the slope across it)
     const [w, h] = FEAST_FRAMES.icingTop, S = 48;
@@ -100,7 +110,7 @@ function stood(ctx: CanvasRenderingContext2D, n: FeastFrame, x: number, foot: nu
 }
 
 /** a cookie: whole; cracked where he stands, then through, shaking, its crumbs falling; broken, its two halves drop away */
-function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, k: { crack: number; broke: number }, timer: number | undefined, broken: boolean, t: number) {
+function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, k: { crack: number; broke: number }, timer: number | undefined, broken: boolean, t: number, hold: number) {
   const x0 = c.x - COOKIE.w / 2, y0 = c.y - 5;
   if (broken) {
     if (k.broke > 0.9) return;
@@ -114,7 +124,7 @@ function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, 
     }
     return;
   }
-  const on = timer !== undefined, u = on ? 1 - timer / 1.1 : 0;
+  const on = timer !== undefined, u = on ? 1 - timer / hold : 0;
   const shake = on ? Math.sin(t * 52) * (0.6 + 1.8 * u) : 0;
   const n = !on ? 'cookie' : u < COOKIE.second ? 'cookieCrack1' : 'cookieCrack2';
   if (!on || feastPic(n)?.painted) drawFeast(ctx, n, x0 + shake, y0 + u * 3, COOKIE.w, COOKIE.h);
@@ -174,7 +184,7 @@ export function drawFeastBack(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fe
   });
   R.cookies.forEach((c, i) => {
     const q = f.plat(c.id);
-    if (q && vis(c.x, 120)) drawCookie(ctx, c, st.cookies[i], q.fragileTimer, !!q.broken, t);
+    if (q && vis(c.x, 120)) drawCookie(ctx, c, st.cookies[i], q.fragileTimer, !!q.broken, t, q.creak ?? HOLD);
   });
   R.beetles.forEach((b, i) => {
     if (!vis(b.x, 90)) return;

@@ -1,7 +1,7 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE:** J1, J1b and J2 are pushed. NEXT STEP: J3a (ENG-W5G at 95ab62534), then ENG-W5H and every lane's final head. Owed on J2: see "Still running
-at J2's push". A pushed join is never rewritten: later work is a new commit on top.
+**STATE:** J1, J1b, J2, J3a (5-6), J3b (5-4) and J3 are pushed. NEXT STEP: the next small join (the chairs' room reset from ENG-W5C, the door proof for leaves in rooms
+from ENG-W5E, ENG-W5G's hot tea, ENG-STEPFOOT 44e8265f7), and the owed test files: see "Owed at J3". A pushed join is never rewritten.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
 1. **Polite chairs** `chairs: [{ x0, x1, floor, at: [x, ...], id }]`: one hard floor with 110 px of bark past both ends; no soft, flag or
@@ -30,6 +30,18 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
    (`breath` breathes it), `basketRows: [{ from, baskets, to }]`. Lines may wait on 'orchid:taken', ':taken2', ':kept', ':planted', ':carried'. Toys 5-75 to 5-79.
 8. **More light** (ENG-LIGHT): moods lamps, hall, evening, moon and candles beside gold and dusk; `lights: [{ kind: 'lamp' | 'lantern' | 'candle', x, floor, up }]`
    on a level with a `light` row; a line may wait on `'light:dusk'` and every mood of the level's own row. Toys 5-80, 5-90 to 5-92, 5-94.
+**J3a adds** 10. **Under the table and the camp** (5-6, 5-7; reference/qa-reports/ENG-W5G/REPORT.md): `cloths: [{ x0, x1, floor, id, low }]` (a long cloth he creeps
+   under; `{ x0, x1, y, cake }` is still the feast's ground), `butlers2` (pour, cup), `thirsty`, `tugs`, `tagPots`, `sleepers`; a trolley's `rail` over one gap: it
+   waits at his bank and drives him over. Toys 5-50 to 5-54. And a shy orchid may carry `opens` (it pops open there). Toy 5-86.
+**J3 adds** (each lane's REPORT.md has every limit):
+11. **What a fall costs** (every hand-made World 5 level, ENG-W5T): a drop is one heart on Normal and back on the ledge he left; his last heart is a life; Easy loses
+    nothing. `fall: 'heart' | 'rest' | 'life'` on the layout, or on one beat. He is never set down on a piece, but the feast's cloths count as ground. Toy 5-97.
+12. **Moon steps** (5-8, ENG-W5H): `moons: [{ x, floor, phase, steps: [{ x, y, only }] }]`, `dark` and `follow` once a level. A line may wait on 'moon:light-gone'. Toys 5-55 to 5-57.
+13. **One-screen rooms** (5-9, ENG-W5H): `rooms: [{ x0, x1, top, bottom, door, out }]`, at most 440 x 460; `crowd: { x, floor }` once. A miss sets him at the door, nothing lost.
+    What starts again with its room: floors, props, beds and tables by themselves; moon steps, leaves and silk, the feast, cloth, butlers and flower, steam. NOT YET: chairs.
+    NOT YET in a room: a web from bark to bark (every one is refused as one he could fly over; the lead ruled a door proof instead, ENG-W5E writes it).
+14. **Cookies over a real drop** `cookies: [{ ..., drop: true }]` (ENG-W5D). Toy 5-96. **The great tree** `crown`, `greatTree`, `treeArch` (5-7, ENG-W5C); a chair's `bow: false`.
+15. The rail trolley's landings are kept clear, `rail: 'only'` from 720 px, its line is the lead's; the light's trunks go on up; no hole at a step's foot.
 9. The stricter zones rule counts these too: cream, jelly bridges, cookies, cookie drops, beetles, posts, steam, baskets.
 
 ## The joins
@@ -50,6 +62,10 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 | J2.5 | the same | ENG-W5T 8e8812e18ddc89a38d76f10c6cff177b10128d85 (a parked trolley sets out when he first sees it) |
 | J2.6 | the same | ENG-W5E's one commit 46e2c988df97a6f07805388bb02267c4dce38feb (cherry-picked: the web's thread without gradients) |
 | J2 | a4f85d3e939e217753cafb6a0f5342d657600bab | the merge of the line above; its source is the checked head aacb281fe's, file for file |
+| J3a | 171596f32e4074e7c21e275d0addafe1b67f4ac7 | ENG-W5G 096de8c0ca37cf262fc014a00d5040f4f4fbcd40, ENG-W5T e9d618b0425cd7ecd85b7faf879bfa0ca4359b4b |
+| J3b | fe7c41758de6caaea83abfb47ecbab3a37f586eb | ENG-W5E 5557ea647d9bef222bb319b081c058f894a8f34a (the bow is watched, the quiet place, a shut web cannot be flown over, tempo.silent), for 5-4 |
+| J3 | f178ea8a4c33c776193cbf30ced171b918a91a51 (the code; the pushed merge holds it file for file) | STEPFOOT 5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7, W5F ff6e84ff7d1d7c1217c19edb0df6b2242c9779ae, W5H 0a85191f12671539b89cf548184f012713c28b09 and 384cf5b1a9f27c3cd200f20b0947bb8abe71f650 (bots), W5C 6890597b80eb87441f769e7a57ce738baa360b00, LIGHT 7b1fc0ca6c8546758a080f2d2377579533577000, W5G 3c5c4b262eb67313fbb4c737664eabeb340274d4 and fedc9e1649d2c0833a1938f585faa331d29e492c (bots), W5D 3ad3d6aaf9472c0bf09121ff1c28f120fcefd726, W5T fce58fe587b3af1bd94003cf058de1762b84166c, cdbc8da8fe052f6fd38afab1d052fa68aa991d9f and 7bbabe64998ac602a08fced8f53918985bb578dc (picked) |
+| J4 | ddcf7783df37255720f9a8f3b63ad18c10930b4e (the code) | W5E 873946f1971cc8df25827dfb063a30e43ecc364b, STEPFOOT 44e8265f7ffc69e8063dd9db368138a2d8b3f624, W5C 70dacaba3376c1e8fb5b26f9c7f6112ca13844e9, LIGHT a3bd321b89802ee379eb158e3dae2d797f0cced2, AIRREACH b56abd7d4a7e3186177b7c5505a3a4dc4004177b, BOTS2's bough and rescue patch (4f146e915), release-0.10.18's freeze d980947425313604d8d095ad8a5208c1b762943c |
 
 ## Settlements (worked out first by ENG-49REDS; replayed here to the same tree f986a6a00cc636121ca169ace55ee2c106d9403b, then each read)
 - w5Kit.ts W5_TEACH: 5-1's newer words for `bloom` and `trolley` kept; both lanes still had the old ones beside their new lines, which are added.
@@ -69,6 +85,19 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 - J2, firsttimer.ts: ladder, web, W5D's drop, W5F's posts and steam, then the nets.
 - J2, lay.ts stopAtFloor (ENG-W5C's rule: blocks stop at a thin floor): the feast's cubes, cream, beetles and sniff cakes walled off the road under a thin
   floor (he stopped at x 951); they have rows in that call now. w5Joined.test: red before, green after, both settings.
+- J3a, lay.ts `cloths`: ENG-W5D and ENG-W5G gave one name to two things. Both stand, told apart by `y` (ground) and `floor` (a long cloth): groundCloths, longCloths.
+- J3a, w5Trolley.test 8: ENG-W5T's line said a rail trolley keeps its own clock; the lead's ruling (it waits for its guest, ENG-W5G) replaced that. The line now
+  asks that being seen changes nothing on a rail and that it never leaves without him; planted, it goes red.
+- J3a, engine.ts w5Controls: the feast's sniff holds him first; else ENG-W5G's cloth and pour read his thumb.
+- J3a, w5Play.ts `drawSink`: ENG-W5G's rail dip is added on the trolley's seat and off it.
+- J3a, firsttimer.ts: the rude skill runs after the posts', before the nets; its fall rule keeps ENG-W5E's `webOn`.
+- J3, fallPrice.ts and w5Feast.ts: a drop on 5-3 set him at his flag, for the feast's cloth is laid as a piece; Platform.ground marks it as the level's ground. Red before.
+- J3, toy 5-96 was two toys (ENG-W5D's cookie run, ENG-W5T's fall): the fall is 5-97, and w5Joined.test refuses two toys with one id.
+- J3, W5Play.roomPieces: a piece joins the rooms' list once its restartRoom touches nothing of HIS from outside the box (ENG-W5H restarts nearby rooms every frame): the
+  moon, the web, the feast, the rude pieces, the steam. The chairs wait. w5Joined.test: a broken cookie and a cloth he is under, in a real room.
+- J3, W5Host `say`: ENG-W5D's (by its speaker) kept, ENG-W5H's is `roomSay`. MOON_TOY is ENG-LIGHT's and ENG-W5H's name: the second is imported as BREATH_MOON_TOY.
+- J3, lay.ts: ENG-W5H's faults are `faultsRm` beside ENG-W5G's `faultsR`.
+- J3b, engine.ts w5Controls: ENG-W5E's look at the bow is read first, then ENG-W5D's sniff, then ENG-W5G's cloth and pour.
 - J2, lay.ts `checkpoints` takes the stage's own type (W5F: a post is a checkpoint).
 
 ## The bar at J1 (code ed98b793b; counts from logs/)
@@ -126,3 +155,40 @@ heavy; `git worktree` of the head to measure, `node_modules` linked). The real p
 | 1-1 on live main | 116.7 + 149.4 = 266 MB | 439 MB | logs/memory/1-1-upright.txt |
 One run each. What 5-4 keeps and 4-8 does not (logs/memory/): both light sets' strips (w5 and w5dusk1, near, mid and far) and 120 MB more of baked canvases. Why they
 stay is not looked into here (the lead gave it to ENG-LAIRDRAW). Both levels hold World 1's three backdrop strips, from the menus.
+**Not a fair start:** before the level opened, 5-4's page already held 134 MB and 4-8's 41 MB, so part of the 172 MB between them is the menus and when each run left
+them. Compare a before and an after the same way, more than once. On J2's code, upright, toys with no light row held 513 to 571 MB and the two light-row toys measured
+(5-80, 5-90) 679 and 682 MB, one page playing them one after another.
+
+## The bar at J3b (code d78d3e572, its source is the pushed one file for file; logs/J3b-gate.txt, J3b-lock.txt)
+tsc EXIT 0; the web's five toys seeds 1-2, 5-68, 5-50 and all pieces on one stage: bad 0; every sound test and the touched tests: one red; the lock against live main: 102
+stages, 100 unchanged, the same two as J2. **OPEN FAULT:** src/audio/sfxGame.test.ts 3, the trolley's 'roll' is not among the puzzle sounds. Green on live main, red since
+ENG-W5B's trolley (0f4e989e0), so on J1 and J2 too, where the sound tests had not been run. With ENG-W5T. Not run on J3b: the real page, drawcheck, seeds 3-12.
+
+## The bar at J3 (logs/J3-gate.txt, J3-lock.txt)
+Run on d7550ee0a, then on be2394940 (two bot fixes) and f178ea8a4 (the breathing rows' one reader; the pond's test): no level row changed between them, so the lock
+stands for all three. The toys ran again, whole, on be2394940, for they read the bots.
+| check | result |
+|---|---|
+| tsc; generalitycheck | EXIT 0; PASS |
+| 44 toys, every cast bot, both settings, seed 1 | runs 396 bad 0 |
+| every piece end to end on one stage | runs 9 bad 0 |
+| the lock against live main | builds 3264, stages 102, unchanged 100: 5-1 (the new level) and one word in 5-2's old hint, as at J2 |
+| World 5's, the sound's and the makers' test files | see logs/J3-gate.txt: two files red at first, below |
+| zones.test and petals.test ("4-7"), red on the old base 8b4c8a2d0 | green: that base lacks 4-7's last data commit 69ad4d9d2 |
+
+- rowsRow.test 8 and 9 (a fall into the pond is a life): the lead ruled water is a drop too, one heart. ENG-W5T's stricter test is in (23 of 23), 'life' still tested.
+- heroMidRead.test 4 was red, not on my list, found by ENG-W5T's sweep: fixed in it (7 of 7).
+- **OPEN FAULT: w5Pads.test 10, "A ROOM'S DOOR IS ITS FLAG".** ENG-W5E's stand-in room meets ENG-W5H's real rows. A web in a one-screen room is refused until the next join, which
+  has ENG-W5E's door proof. No level but 5-9 lays one.
+
+### Owed at J3 (any red comes back as a commit)
+The real page and drawcheck on J3's new toys (running at the push); about 510 test files that only import a touched file; seeds 2-12 on the toys.
+
+## J4: World 5's pieces with release 0.10.18 (pushed as a base for the test link; its full bar is still running)
+New for a level builder: a web may stand in a one-screen room (the maker proves the door out cannot be reached with its leaves shut); chairs start again with their room;
+`carry` and `lip` chairs (toys 5-98, 5-99); the great tree at eleven storeys; no black slab at a bank's end; the web in gold light. Off World 5: everything 0.10.18 has.
+Settled, both sides kept: `steer` is still when he looks at the bow OR has the kept lean off a climb's top; layDirect lays the spire, then the glide-in; a floor may be soft and may
+hold its own crumble time; ledgeBack and roomPlace end the kept lean, as a respawn does. ENG-AIRREACH's first head faulted 3-9 (directLevel39.test 8 red): its final is in, green.
+CHECKED on it (logs/J4-release-join.txt): tsc 0; generalitycheck PASS; 40 test files, among them every direct level's and the spire's; 4-9 by nine bots, all through; toys 5-83, 5-88, 5-97,
+27 runs bad 0; 4-9, 5-88 and 5-1 on the real page, 0 errors (pics/J4-49-pond-51-upright.jpg).
+NOT YET: the lock, drawcheck, buildcheck, every toy, World 5's other test files, seeds 2-12, the importing files.

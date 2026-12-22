@@ -1,6 +1,7 @@
 /**
  * Stills of 5-1'S OTHER PIECES (ENG-W5B) on the real page at phone size, upright 390x844 and sideways 844x390, 2x, from their toys:
- *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows> [port] [easy]
+ *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows|own|meet|voice|figure|cup|seam|acts> [port] [easy]
+ * (A server already on the port is used, and `ORIENT=upright`, `sideways` or `small` (320x782) takes one way only: keep one server up, run the two ways at once.)
  * (softshoot.mjs's harness.) Each shot's line: his place and the piece's state.
  *   trolley (5-83)  rolling; stopped with its seat out; him walked into it (on bark); him standing on its seat; him sat in its seat; him on its top; home, half seen behind the ferns
  */
@@ -19,14 +20,15 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', cup: '5-85', seam: '5-4', acts: process.env.STAGE ?? '5-1', voice: '5-48', figure: '5-48', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
 const toyId = TOYS[toyName];
 
-const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+const up = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.ok, () => false);
+const vite = up ? null : spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
-vite.stdout.on('data', (d) => (vout += d));
-vite.stderr.on('data', (d) => (vout += d));
-for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+vite?.stdout.on('data', (d) => (vout += d));
+vite?.stderr.on('data', (d) => (vout += d));
+for (let i = 0; vite && i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
 let shots = 0;
@@ -144,6 +146,116 @@ const SCENES = {
     await h.step(200);
     await h.shot('3-glide-in-landed', state);
   },
+  /** ENG-W5T: an orchid with its own number (5-86's last): he runs past it; how open it is at each distance behind him, the still taken as
+   *  the last of it is on the screen */
+  async own(h) {
+    const o = await h.read(() => { const q = window.__engine().currentStage.proto.w5.shy; return { ...q[q.length - 1], k: q.length - 1 }; });
+    const at = () => h.read((o) => { const e = window.__engine(); return { behind: Math.round(e.player.x - o.x), open: +e.w5.shyView[o.k].open.toFixed(2), fromLeft: Math.round(o.x - e.camera.x) }; }, o);
+    if (process.env.OPENS) await h.read(([k, n]) => { window.__engine().currentStage.proto.w5.shy[k].opens = n; }, [o.k, Number(process.env.OPENS)]);
+    await h.stand(o.x - 420, o.y, 1200);
+    await h.page.keyboard.down('ArrowRight');
+    let shot = false;
+    for (let i = 0; i < 160; i++) {
+      await h.page.clock.runFor(34);
+      const s = await at();
+      if (s.behind > -40) console.log('  run', JSON.stringify(s));
+      if (!shot && s.behind >= 122) { await h.shot('run-past-its-own', at); shot = true; }
+      if (s.behind > 170) break;
+    }
+    await h.page.keyboard.up('ArrowRight');
+    // (and he walks past it and stops there)
+    await h.stand(o.x - 200, o.y, 900);
+    await h.page.keyboard.down('ArrowRight');
+    while ((await at()).behind < 90) await h.page.clock.runFor(34);
+    await h.page.keyboard.up('ArrowRight');
+    await h.step(1200);
+    await h.shot('stopped-just-past-its-own', at);
+  },
+  /** ENG-W5T: the Butler's own line: his card and its tail at his face, as Pokey comes, beside him, and once he has hopped him */
+  async voice(h) {
+    const b = await h.read(() => window.__engine().currentStage.proto.w5.butlers[0]);
+    const card = () => h.read(() => { const el = document.querySelector('.dg-bub.in'); const e = window.__engine(); return { text: el?.querySelector('p')?.textContent, tag: el?.querySelector('.dg-tag')?.textContent, tail: el?.querySelector('.dg-ptail')?.style.display, x: Math.round(e.player.x), butler: Math.round(e.currentStage.proto.w5.butlers[0].x - e.camera.x) }; });
+    await h.stand(b.x - 420, b.y, 1200);
+    await h.page.keyboard.down('ArrowRight');
+    while ((await h.read(() => window.__engine().player.x)) < b.x - 170) await h.page.clock.runFor(34);
+    await h.page.keyboard.up('ArrowRight');
+    await h.step(1100);
+    await h.shot('voice-1-his-line', card);
+    await h.stand(b.x + 90, b.y, 500);
+    await h.shot('voice-2-past-him', card);
+  },
+  /** ENG-W5T: a cup that rocks once as he lands on it: over, back, and still; his feet on it all along */
+  async cup(h) {
+    const c = await h.read(async () => { const K = await import('/src/game/w5Kit.ts'); const pr = window.__engine().currentStage.proto.w5.props.find((q) => q.rocks); const s = K.propSpan(pr); return { mid: (s.x0 + s.x1) / 2, y: pr.y, top: pr.y - K.HOP_PROP.cup.h }; });
+    const st = () => h.read(() => { const e = window.__engine(); const pr = e.currentStage.proto.w5.props.find((q) => q.rocks); return { lean: +e.w5.cupLean(pr, e.gameTime).toFixed(3), y: +e.player.y.toFixed(2), x: +e.player.x.toFixed(1), g: e.player.grounded }; });
+    await h.stand(c.mid - 260, c.y, 1200);
+    await h.read((c) => { Object.assign(window.__engine().player, { x: c.mid + 6, y: c.top - 40, vx: 0, vy: 0, grounded: false }); }, c);
+    let max = 0, shots = 0;
+    for (let i = 0; i < 40; i++) {
+      await h.page.clock.runFor(34);
+      const s = await st();
+      if (s.g) console.log('  rock', JSON.stringify(s));
+      if (shots === 0 && s.lean > 0.06) { await h.shot('cup-1-over', st); shots = 1; }
+      else if (shots === 1 && s.lean < -0.02) { await h.shot('cup-2-back', st); shots = 2; }
+      max = Math.max(max, Math.abs(s.lean));
+    }
+    await h.shot('cup-3-still', st);
+  },
+  /** ENG-W5T: a stage's trolleys (STAGE=5-1) with him before each: out on its road, and parked at its home: nothing tall stands before it */
+  async acts(h) {
+    const trs = await h.read(() => { for (const q of window.__engine().currentStage.proto.hints) q.shown = true; return window.__engine().w5.trolleyView.map(({ tr }) => ({ x0: tr.x0, x1: tr.x1, y: tr.y, home: tr.home, rail: !!tr.rail })); });
+    const put = (i, s) => h.read(([i, s]) => { const w = window.__engine().w5; w.trolleySt[i] = { ...w.trolleySt[i], t: 0, seat: 0, met: true, ...s }; }, [i, s]);
+    for (let i = 0; i < trs.length; i++) {
+      const tr = trs[i], home = tr.home < 0 ? tr.x0 : tr.x1 - 91;
+      if (tr.rail) continue;
+      await h.stand(tr.x0 - 40, tr.y, 900);
+      await put(i, { phase: 'roll', x: (tr.x0 + tr.x1) / 2 - 45, dir: 1 });
+      await h.step(100);
+      await h.shot(`acts-${i + 1}-out`);
+      await put(i, { phase: 'home', x: home, dir: -tr.home });
+      await h.step(60);
+      await h.shot(`acts-${i + 1}-parked`);
+    }
+  },
+  /** ENG-W5T: the Seamstress where the engine's own stages have her (5-4), at her sheet, knitting: two moments */
+  async seam(h) {
+    const m = await h.read(() => window.__engine().currentStage.proto.w5.seamstresses?.[0]);
+    if (!m) throw new Error('no Seamstress on this stage');
+    await h.read(() => { for (const q of window.__engine().currentStage.proto.hints) q.shown = true; });
+    await h.stand(m.x - 150, m.y, 1500);
+    await h.shot('seam-1-knitting', () => h.read(() => document.querySelector('.dg-bub.in p')?.textContent ?? 'no card'));
+    await h.step(450);
+    await h.shot('seam-2-needles-on');
+  },
+  /** ENG-W5T: figures in the scene: Pokey beside her and in front of her, two moments of her knitting, and the smaller butler */
+  async figure(h) {
+    const f = await h.read(() => window.__engine().currentStage.proto.w5.figures);
+    // (put down past the toy's lines: they are not said late over her)
+    await h.read(() => { for (const q of window.__engine().currentStage.proto.hints) q.shown = true; });
+    await h.stand(f[0].x - 110, f[0].y, 1500);
+    await h.shot('figure-1-beside-her');
+    await h.step(450);
+    await h.shot('figure-2-she-knits-on');
+    await h.stand(f[0].x + 10, f[0].y, 700);
+    await h.shot('figure-3-he-walks-in-front');
+    await h.stand(f[1].x - 90, f[1].y, 900);
+    await h.shot('figure-4-a-smaller-one');
+  },
+  /** ENG-W5T: a parked trolley sets out the first time he sees it: he arrives while it is parked */
+  async meet(h) {
+    const tr = await h.read(() => { const t = window.__engine().w5.trolleyView[0].tr; return { x0: t.x0, x1: t.x1, y: t.y }; });
+    const at = () => h.read(() => { const e = window.__engine(), v = e.w5.trolleyView[0].st; return { phase: v.phase, off: Math.round(v.x - e.player.x), t: +v.t.toFixed(2) }; });
+    await h.stand(tr.x1 - 1400, tr.y, 200);
+    await h.read(() => { const s = window.__engine().w5; s.trolleySt[0] = { ...s.trolleySt[0], phase: 'home', x: s.trolleyView[0].tr.x1 - 91.2, t: 0, seat: 0, met: false }; });
+    await h.page.keyboard.down('ArrowRight');
+    for (let i = 0; i < 200 && (await at()).phase === 'home'; i++) await h.page.clock.runFor(34);
+    console.log('  set out', JSON.stringify(await at()));
+    for (let i = 0; i < 200 && (await at()).off > 230; i++) await h.page.clock.runFor(34);
+    await h.page.keyboard.up('ArrowRight');
+    await h.shot('meet-1-out-as-he-comes', at);
+    await h.step(1500);
+    await h.shot('meet-2-its-lesson', at);
+  },
   async trolley(h) {
     const tr = await h.read(() => window.__engine().w5.trolleyView.map(({ tr }) => ({ x0: tr.x0, x1: tr.x1, y: tr.y })));
     const st = (i = 0) => h.read((i) => { const e = window.__engine(); const v = e.w5.trolleyView[i].st; return { x: Math.round(v.x), phase: v.phase, seat: v.seat, him: e.w5.softNow.phase }; }, i);
@@ -194,7 +306,7 @@ const SCENES = {
 };
 
 try {
-  {
+  if (vite) {
     const page = await browser.newPage();
     await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 180000 }).catch(() => {});
     for (let t0 = Date.now(); Date.now() - t0 < 300000; ) {
@@ -204,7 +316,7 @@ try {
     await sleep(4000);
     await page.close();
   }
-  for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }]) {
+  for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }, { id: 'small', viewport: { width: 320, height: 782 } }].filter((o) => (process.env.ORIENT ? o.id === process.env.ORIENT : o.id !== 'small'))) {
     const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await ctx.route(/script\.google\.com/, (r) => r.abort());
     if (setting === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
@@ -254,7 +366,7 @@ try {
   }
 } finally {
   await browser.close();
-  try { process.kill(-vite.pid); } catch { /* */ }
+  try { if (vite) process.kill(-vite.pid); } catch { /* */ }
 }
 console.log(`shots ${shots}`);
 console.log(errors.length ? `page errors: ${errors.join(' | ')}` : 'no page errors');

@@ -1,0 +1,51 @@
+5-9's last room (274 across, 125 up)
+  kid normal 11/12 first go, 1 misses
+  kid easy 12/12 first go, 0 misses
+  adult normal 12/12 first go, 0 misses
+  adult easy 12/12 first go, 0 misses
+  child normal 6/12 first go, 6 misses
+  child easy 7/12 first go, 6 misses
+  middle normal 7/12 first go, 5 misses
+  middle easy 7/12 first go, 5 misses
+  expert normal 8/12 first go, 7 misses
+5-9's last room, Easy (274 across, 24 up)
+  kid normal 12/12 first go, 0 misses
+  kid easy 12/12 first go, 0 misses
+  adult normal 12/12 first go, 0 misses
+  adult easy 12/12 first go, 0 misses
+  child normal 10/12 first go, 2 misses
+  child easy 9/12 first go, 3 misses
+  middle normal 12/12 first go, 0 misses
+  middle easy 12/12 first go, 0 misses
+  expert normal 12/12 first go, 0 misses
+5-9's leap, learned (330 across, 60 up)
+  kid normal 12/12 first go, 0 misses
+  kid easy 12/12 first go, 0 misses
+  adult normal 12/12 first go, 0 misses
+  adult easy 12/12 first go, 0 misses
+  child normal 9/12 first go, 3 misses
+  child easy 8/12 first go, 4 misses
+  middle normal 10/12 first go, 2 misses
+  middle easy 10/12 first go, 2 misses
+  expert normal 10/12 first go, 2 misses
+5-5's first (605 across, -146 up)
+  kid normal 12/12 first go, 0 misses
+  kid easy 12/12 first go, 0 misses
+  adult normal 12/12 first go, 0 misses
+  adult easy 12/12 first go, 0 misses
+  child normal 11/12 first go, 1 misses
+  child easy 12/12 first go, 0 misses
+  middle normal 11/12 first go, 1 misses
+  middle easy 12/12 first go, 0 misses
+  expert normal 11/12 first go, 1 misses
+5-5's crux (640 across, -146 up)
+  kid normal 12/12 first go, 0 misses
+  kid easy 12/12 first go, 0 misses
+  adult normal 12/12 first go, 0 misses
+  adult easy 12/12 first go, 0 misses
+  child normal 11/12 first go, 1 misses
+  child easy 12/12 first go, 0 misses
+  middle normal 8/12 first go, 4 misses
+  middle easy 12/12 first go, 0 misses
+  expert normal 11/12 first go, 1 misses
+COUNTS runs 540 rescued 0

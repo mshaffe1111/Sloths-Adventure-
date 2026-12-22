@@ -88,6 +88,8 @@ export interface GeneratedStage {
   ledges?: import('./phrase.ts').ListeningLedge[];
   /** a direct level's painted backdrops (backdrop.ts; pieces/backdropPiece.ts): a tall painted scene stood in the world behind everything */
   backdrops?: import('./backdrop.ts').Backdrop[];
+  /** (ENG-W5C) up in the crown: where the forest floor behind fades to the view from the trees (direct/lay.ts DirectLayout.crown) */
+  crown?: { from: number; over: number };
   /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */
   humPoint?: { x: number; y: number; reach?: number };
   /** a direct level's PLACES in the order he meets them, with its words for each (lostWatch.ts; pieces/lostPiece.ts): Dot names the next
@@ -146,6 +148,8 @@ export interface GeneratedStage {
   notches?: import('./pieces/notchPiece.ts').Notch[];
   /** FAR VIEWS (pieces/viewPiece.ts; laid from beat rows, direct/lay.ts Beat.views): painted far scenery behind the world */
   views?: import('./pieces/viewPiece.ts').View[];
+  /** QUIET PLACES (quietPlace.ts; laid from beat rows, direct/lay.ts Beat.quiet): where the music sinks away and one line plays alone */
+  quiet?: import('./quietPlace.ts').QuietRow[];
   /** WINCH-GATES on the horn clock (pieces/gatePiece.ts; laid from beat rows, direct/lay.ts Beat.winchGates): lifted after the horn */
   winchGates?: import('./pieces/gatePiece.ts').Gate[];
   /** HUNG PLATFORMS under soldiers' lines (pieces/hungPiece.ts draws the hangers; laid from beat rows, direct/lay.ts Beat.hung) */
@@ -179,6 +183,8 @@ export interface GeneratedStage {
   /** `y` (a hollow with a hurt floor, gen2 WorldManifest.hurtFloor): the floor's top, the hurt line; his feet reaching it inside the zone is
    *  the fall (a heart; on a `soft` zone, Easy's, the set-back with the hurt sound and blink and no heart) */
   heartFalls?: Array<{ x0: number; x1: number; soft?: boolean; y?: number }>;
+  /** what a hand-made level's drops cost (fallPrice.ts; direct/lay.ts DirectLayout.fall, Beat.fall): unset, a life as before (ENG-W5T) */
+  fallPrice?: import('./fallPrice.ts').FallPrices;
   /** a laid chase (any world; chase.ts ChaseLay, run by pieces/chasePiece.ts): its stretches, each ending at a living fork. The sections
    *  that fall are the platforms marked `chase`. (The hand-built 1-8's collapse is proto.chase, stepped by engine.ts until 1-8's build.) */
   chase?: import('./chase.ts').ChaseLay;
@@ -223,6 +229,10 @@ export interface GeneratedStage {
   deepFall?: number;
   /** Dot's netting flight (dotFlightStage.ts): she flies it, there is no ground, and the engine hands the stage to dotFlightRun.ts */
   dot?: import('./dotFlightStage.ts').DotStage;
+  /** the stage is laid round a turning spire (spire/spire.ts): flat in play, drawn round by the engine (4-9, ENG-49A) */
+  spire?: import('./spire/spire.ts').SpireSpec;
+  /** THE LOOK DOWN spots (pieces/lookDownPiece.ts; direct/lay.ts Beat.looks) */
+  looks?: import('./pieces/lookDownPiece.ts').LookRow[];
   /** one-way ways on that are no jump or climb, for the level check: from a platform to a platform (7-4: the crumble and the slide) */
   links?: Array<{ from: number; to: number }>;
   /** puzzle rooms (puzzleKit.ts, run by puzzlePlay.ts): their pieces and wires, for a hand-built stage or the generator alike */
@@ -235,6 +245,8 @@ export interface GeneratedStage {
   easyToday?: number;
   /** a DIRECT level (direct/lay.ts): hand-made and laid for its setting by its own file, so no later pass softens or moves it (easyMode.ts) */
   direct?: true;
+  /** a lesson whose thing has gone by is not said, and stays untaught (dotGuide.ts GuideLine.place): World 5's hand-laid levels (lay.ts) */
+  lessonsInTime?: true;
   /** THE FERNS (fernPiece.ts, ENG-36F): the search ferns (right, wrong, rude), the hollows and their covers, and the words the stage's
    *  count is said in ("Grandma's things": the counter and the end card) */
   searchFerns?: import('./fernPiece.ts').SearchFern[];

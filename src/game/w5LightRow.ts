@@ -54,6 +54,13 @@ export function passOver(row: readonly LightStop[], i: number): number {
   return row[i].over ?? Math.min(LIGHT.over, row[i].x - row[i - 1].x - LIGHT.settle);
 }
 
+/** the light a tree at `x` stands in: its place's own, as the painted trees' is (a set's trees begin at its stop), wherever he is */
+export function moodAt(row: readonly LightStop[], x: number): LightMood {
+  let m = row[0].mood;
+  for (const q of row) if (q.x <= x) m = q.mood;
+  return m;
+}
+
 /** where the light is for a place x: the stop, plus how far into the passage to the next */
 export function lightAt(row: readonly LightStop[], x: number): number {
   let s = 0;
