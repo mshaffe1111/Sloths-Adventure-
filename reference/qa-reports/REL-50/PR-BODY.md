@@ -1,7 +1,7 @@
 # Release 0.10.18: Nothing Climbs My Cliffs (4-9). World 4 is complete
 
 **Candidate:** `release-0.10.18`, frozen at **`42186957efb178af582ff53ee19060d5d9e5502e`** (12-22; a first freeze, `d98094742`, was red and is replaced). Commits after it are report-only (`[skip ci]`). Its full
-candidate run: **51118811566, @@CI@@**. Built on main `db5991b36` (0.10.17, PR #94).
+candidate run: **51118811566, "completed success", 31 of 31 jobs**. Built on main `db5991b36` (0.10.17, PR #94).
 
 ## What a player gets
 - **A new stage, 4-9, Nothing Climbs My Cliffs: the last of World 4.** The Sky Sovereign's tower turns as Pokey climbs round it: the foot
@@ -39,8 +39,11 @@ candidate run: **51118811566, @@CI@@**. Built on main `db5991b36` (0.10.17, PR #
   Easy 242.0 / 207.5 = 1.17x, so about 25 to 35 ms. (LOADFAST's own reading, against the code before any air test and before the fix
   below: 1.23x and 1.21x on 60 starts, line 1.25x, accepted by the lead.) It is once at the stage's start, not per frame. ENG-AIRREACH's cheaper air test follows in the next release.
 - LOADFAST's second owed run (one CI test shard timed 3x3 here) was **not run**, dropped by the lead: it measures our checks' time, nothing a
-  player feels. CI's own shard minutes: 0.10.17 34.2 / 32.4 / 31.9 / 30.8 / 23.7 / 15.4; this one @@SHARDS@@.
+  player feels. CI's own shard minutes: 0.10.17 34.2 / 32.4 / 31.9 / 30.8 / 23.7 / 15.4; this one 60.4 / 43.3 / 35.3 / 29.2 / 24.1 / 21.4 (the new test files moved the slow ones together in CI's file order; dealing them by length is noted for a later release), so the publish run after the merge takes about an hour.
 - Carried from 0.10.17: way.4-7 can show twice; soilseam.cjs reads 1-1's lip band just over its line (0.51 against 0.5, the same on live main).
+- One test's floor is lower, for a true reason: groundwork.test asked for at least 2 hand-built stages with a count in Worlds 1 to 4 and now asks for 1,
+  because 4-9 is no longer one (it has no count; its goal, her door, is judged in directLevel49.test).
+- On 4-9 upright, Dot's glide line lies across the shelf behind him for a moment as it fades in.
 - Not checked on a real phone from this container.
 
 ## Merged into this branch (by hash; each line ONE commit whose only parent is the head before it)
@@ -71,7 +74,7 @@ files over 1 MiB are left out, each named in its folder's `STILLS-OFF-MAIN.md`.
 ## The checks (on `42186957e`)
 | Check | Counts | Result |
 |---|---|---|
-| CI candidate 51118811566 | @@CIROW@@ | @@CIRES@@ |
+| CI candidate 51118811566 | "completed success", 31 of 31 jobs (12:08 to 1:09 PM ET): test shards 1023 / 980 / 1121 / 1104 / 1286 / 1037 = **6,551**, "# fail 0" each, 1 todo (R-165.312, as always). By name against 0.10.17's run 50928918351: 6,358 -> 6,551, **+196 / -3**, every gone name located: two renamed (gustOnce: one card per gust), one replaced ("4-9's goal says guards", now by property: every goal that counts animals says what it counts). Gates: 1163 images, chunkcheck, knowncheck, generality, coveragecheck, roadmapcheck, timecheck, clipcheck "PASS (83 known)", kbdcheck, drawcheck "played 58 of 58 asked", paintcheck 0-2, slotcheck "3264 builds ... 0 slots found", rolled 1-10 (buildcheck: 1-1 Normal p95 84 ms, Easy 51, budget 150), every seed list | **success** |
 | lock against live main db5991b36, 3264 builds | "lock: 97/102 stages unchanged", the five above; against the first freeze only 4-9's hints (the new line) | as ruled |
 | buildcheck beside live main, six runs each in turn | 1-1 Normal p95, the middle of six: 106.5 ms, live main 108.5; no run of this release over 150 (its highest 140) | PASS |
 | 4-9 page plays, fresh saves, both shapes, both settings, with the lines trace | adult Normal 200.9 s upright, 201.7 s sideways; kid Easy 192.4 s upright, 188.2 s sideways: 0 hits, 0 lives, 0 rescues, 0 page / 0 console errors; every line on time, "BAR PASS" x4. The lead played this head too: door, 200.6 s, no heart lost, both shapes | her door x4 |
