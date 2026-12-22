@@ -20,7 +20,7 @@ import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, setFailed, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
-import { passPart, seamAt } from './w5LightRow.ts';
+import { passPart, risePart, seamAt } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
 import { paintBiomeMid } from './biomes.ts';
 import { hasKit, paintNearPlant, paintFrontClump, paintFrontHang } from './envKit.ts';
@@ -2121,7 +2121,8 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   const f: Fitted = { key, cv, foot: stripFoot(cv, 0, Math.max(0, cv.height - Math.max(2, Math.round(d * 0.03))), bw, Math.max(2, Math.round(d * 0.03))), grade: fitGrade, sky: !!sky, oy, d, sky0: sky ? Math.ceil(oy + skyY) : 0 };
   // (the oldest size goes: its pixels are freed now, not whenever the collector gets to them)
   // (three: this quality step's and the two lighter ones', all fitted under the title card, so a step down mid-play is a swap)
-  if (list.length >= 3) list.shift()!.cv.width = 0;
+  // (one painting in two grades, by height: three of each)
+  if (list.length >= (light?.pair.rise && light.pair.a === light.pair.b ? 6 : 3)) list.shift()!.cv.width = 0;
   if (warming) warmMade.push(cv);
   list.push(f);
   fits.set(img, list);
@@ -2363,6 +2364,8 @@ export interface LightBackdrop {
   a: string; b: string; k: number; gradeA?: string; gradeB?: string;
   /** the stops' own x's: a set's trees begin at its stop's (null: the level's first, there from the start) */
   xA: number | null; xB: number | null;
+  /** the light goes by height: the two are ONE forest in two paintings or two grades (w5LightRow.ts RISE), laid one over the other */
+  rise?: true;
 }
 let light: { world: number; pair: LightBackdrop; k: number } | null = null;
 /** the most the backdrop's passage moves in a frame: his walk moves it a third of this; a set that comes in late, or a restart, passes
@@ -2392,13 +2395,14 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
       for (const gone of keepOnly(world, [want.a, want.b])) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
     }
   } else light.pair = want;
+  if (light.pair.rise) dropGrades(light.pair);
   const p = light.pair, a = setNamed(p.a), b = p.b === p.a ? a : setNamed(p.b);
   if (!a && !b) return;
   // (one of them still on its way: the other stays)
   if (!b) to = 0;
   else if (!a) to = 1;
   if (!a || !b) light.k = to;
-  else if (lightFits(b) && lightFits(a)) light.k += Math.max(-LIGHT_STEP, Math.min(LIGHT_STEP, to - light.k));
+  else if (p.rise ? lightFits(a, p.gradeA) && lightFits(b, p.gradeB) : lightFits(b) && lightFits(a)) light.k += Math.max(-LIGHT_STEP, Math.min(LIGHT_STEP, to - light.k));
   // the layer set in use holds the one that is there: swapped in place, so nothing is baked again
   const show = a && light.k < 1 ? a : b!;
   showNamed(world, show === a ? p.a : p.b);
@@ -2407,7 +2411,14 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
 /** the light's passage as it is drawn now, for the tests and the stills */
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
 /** a set's strips all have a fit to stamp */
-const lightFits = (s: PaintedSet): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.length);
+const lightFits = (s: PaintedSet, grade?: string): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.some((f) => grade === undefined || f.grade === grade));
+/** by height a painting may be held in two grades: those of neither mood of the pair are let go */
+function dropGrades(p: LightBackdrop): void {
+  for (const s of [setNamed(p.a), setNamed(p.b)]) for (const im of s ? [s.far, s.mid, s.near] : []) {
+    const list = im ? fits.get(im) : undefined;
+    for (let i = (list?.length ?? 0) - 1; i >= 0; i--) if (list![i].grade !== p.gradeA && list![i].grade !== p.gradeB) list!.splice(i, 1)[0].cv.width = 0;
+  }
+}
 function freeFits(im: Layer): void {
   for (const f of fits.get(im) ?? []) f.cv.width = 0;
   fits.delete(im);
@@ -2512,7 +2523,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     };
     // (ENG-LIGHT: a level whose light passes by his x: each set's strips in their own grade, one layer passing at a time, w5LightRow.ts PASS)
     const lt = light && light.world === world && bakeScale >= 1 && !set.waiting && fa >= 1 ? light : null;
-    const ltA = lt ? setNamed(lt.pair.a) : null, ltB = lt && lt.pair.b !== lt.pair.a ? setNamed(lt.pair.b) : null;
+    const ltA = lt ? setNamed(lt.pair.a) : null, ltB = lt && (lt.pair.rise || lt.pair.b !== lt.pair.a) ? setNamed(lt.pair.b) : null;
     const gradeOf = (g?: string) => g ?? rgba(look.grade[0], look.grade[1]);
     const lightStrip = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number) => {
       const im = q[part];
@@ -2545,6 +2556,27 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       const mA = ltA ? planned(ltA, gA) : 'raw', mB = ltB ? planned(ltB, gB) : 'raw';
       stripMode = 'raw';
       if (warming) return;
+      if (lt.pair.rise) {
+        // (BY HEIGHT: the same trees twice, so each strip of the second mood comes in over the first's own, column on column: no ghosts)
+        const one = !ltB || (ltA && mB === 'raw') ? 0 : !ltA || mA === 'raw' ? 1 : null;
+        for (const part of ['far', 'mid', 'near'] as const) {
+          const t = one ?? risePart(part, lt.k);
+          for (const [q, g, m, alpha] of [[ltA, gA, mA, t < 1 ? 1 : 0], [ltB, gB, mB, t]] as const) {
+            if (!q || alpha <= 0) continue;
+            fitGrade = g;
+            stripMode = m;
+            lightStrip(q, part, alpha);
+            stripMode = 'raw';
+          }
+        }
+        if (one !== null && (one ? mB : mA) === 'raw') {
+          ctx.fillStyle = one ? gB : gA;
+          ctx.fillRect(0, 0, vw, vh);
+        }
+        mistDrift(ctx, look, vw, vh, time);
+        lanePool(ctx, look, world, vw, vh);
+        return;
+      }
       // (a set with no fit yet is not passed to: setLightBackdrop holds the passage; alone on screen it is drawn the raw way, as below)
       const one = !ltB || (ltA && mB === 'raw') ? ltA! : !ltA || mA === 'raw' ? ltB : null;
       const lay = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number, span: StripSpan | null) => {

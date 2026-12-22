@@ -89,7 +89,7 @@ import { PHYS, WALL_H } from '../physics.ts';
 const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
-import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
+import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
 // (ENG-W5D: the feast at bug size)
 import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
 
@@ -690,6 +690,9 @@ export interface DirectLayout {
   /** (ENG-LIGHT) THE LIGHT BY HIS X (World 5; w5LightRow.ts, lightFaults): the first stop at 0; at a stop's x the light is its mood, and it
    *  arrives over the 1600 px of walking before it (`over`, never under 1200), after at least 400 px of the steady light before it */
   light?: LightStop[];
+  /** the light goes by how high he has CLIMBED instead of by his x, for a road that folds back over itself: each stop's `x` is then px over the
+   *  spawn's floor (w5LightRow.ts RISE: dusk, evening and moon only) */
+  lightBy?: LightBy;
   /** UP IN THE CROWN (ENG-W5C; 5-7): from `from` px over the spawn's floor the forest floor behind fades to the view from up in the trees over
    *  the next `over` px (the world's crown strips, paintedBackdrops.ts w<world>crown-mid/near). Unset: as the stage's type has it */
   crown?: { from: number; over: number };
@@ -1001,7 +1004,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const letDowns: Array<NonNullable<GeneratedStage['letDowns']>[number] & { bi: number }> = [], flagBeat: Array<{ x: number; y: number; bi: number }> = [];
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
   // (ENG-LIGHT)
-  const faultsL = L.light ? lightFaults(L.light, { width: L.width, world: config.worldIndex }) : [];
+  const faultsL = L.light ? lightFaults(L.light, { width: L.width, world: config.worldIndex, ...(L.lightBy ? { rise: L.spawn.floor } : {}) }) : L.lightBy ? ['lightBy with no light row'] : [];
   if (faultsL.length) throw new Error(`direct level ${config.id}: light: ${faultsL.join('; ')}`);
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const stumps: FindStump[] = [];
@@ -1635,7 +1638,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (ENG-LIGHT: the lamps, lanterns and candles)
   const lightRows = L.beats.flatMap((b) => (b.lights ?? []).map((q) => ({ kind: q.kind, x: q.x, y: q.floor - (q.up ?? 0), floor: q.floor })));
   const faultsK = [...(lightRows.length && !L.light ? ['a level with no light row has nothing to light them by'] : []), ...lightRows.filter((q) => !(q.kind in LIGHT_KIND)).map((q) => `no light '${q.kind}'`)];
-  if (!faultsK.length) faultsK.push(...lightSourceFaults(lightRows, platforms));
+  if (!faultsK.length) faultsK.push(...lightSourceFaults(lightRows, platforms, L.lightBy));
   if (faultsK.length) throw new Error(`direct level ${config.id}: lights: ${faultsK.join('; ')}`);
   // ENG-W5G: the rude pieces, after every floor is laid (w5RudeLay.ts), then checked
   const { low, ...rude } = layRude(L.beats.map(longCloths), { platforms, pid: () => pid++, pick: (c) => (pick(c), cid - 1), spawn: L.spawn });
@@ -1652,7 +1655,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const faultsRm = rooms ? roomFaults(rooms, { platforms, enemies, flags: checkpoints, waterY: L.waterY }, { width: L.width, height: L.height }) : [];
   if (faultsRm.length) throw new Error(`direct level ${config.id}: rooms: ${faultsRm.join('; ')}`);
   // ── /ENG-W5H ──
-  const w5Rows = { ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  const w5Rows = { ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })), ...(L.lightBy ? { lightFoot: L.spawn.floor } : {}) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   const proto = {
     ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),

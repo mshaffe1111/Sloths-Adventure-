@@ -44,21 +44,50 @@ export const LIGHT_STEM: Record<LightMood, string> = {
   gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5twi2', candles: 'w5twi2',
 };
 
+/**
+ * THE LIGHT BY HEIGHT (the lead, for 5-7: a road that folds back over one x eleven times). With `lightBy: 'height'` on the level (lay.ts) a
+ * stop's `x` is how far he has CLIMBED over the spawn's floor (px), and everything else of the row is the same. Climbing, no tree passes
+ * him where one forest could end and the next begin, so all its moods stand in ONE forest: the twilight set and the night set are the same
+ * trees painted twice (w5night is graded from w5twi1), and one passes into the other with no ghost of a second tree. Only the moods here.
+ */
+export type LightBy = 'height';
+export const RISE = {
+  over: 1200, min: 700, settle: 300, turn: 200, back: 180,
+  /** seconds in the air before his height counts again (longer than any leap) */
+  aloft: 1.2,
+  stems: { dusk: 'w5twi1', evening: 'w5twi1', moon: 'w5night' } as Partial<Record<LightMood, string>>,
+} as const;
+/** the painted set a mood stands in on such a level, or any other */
+export const lightStem = (mood: LightMood, by?: LightBy): string => (by ? RISE.stems[mood] ?? LIGHT_STEM[mood] : LIGHT_STEM[mood]);
+/** a level's light rows as the engine holds them (w5Kit.ts W5Extras): `lightFoot`, the spawn's floor, is there when it goes by height */
+export interface LightRows { light?: readonly LightStop[]; lightFoot?: number }
+export const lightByOf = (w: LightRows): LightBy | undefined => (w.lightFoot === undefined ? undefined : 'height');
+/** where along its row a thing at (x, y) is */
+export const lightPlace = (w: LightRows, x: number, y: number): number => (w.lightFoot === undefined ? x : w.lightFoot - y);
+
 /** the light's moments: other rows may wait for one (w5Play.ts moment) */
 export type LightMoment = `light:${LightMood}`;
 export const lightMoment = (m: LightMood): LightMoment => `light:${m}`;
 
 /** how long the passage into stop `i` is (px); 0 for the first */
-export function passOver(row: readonly LightStop[], i: number): number {
+export function passOver(row: readonly LightStop[], i: number, by?: LightBy): number {
   if (i <= 0) return 0;
-  return row[i].over ?? Math.min(LIGHT.over, row[i].x - row[i - 1].x - LIGHT.settle);
+  const L = by ? RISE : LIGHT;
+  return row[i].over ?? Math.min(L.over, row[i].x - row[i - 1].x - L.settle);
+}
+
+/** the light a tree at `x` stands in: its place's own, as the painted trees' is (a set's trees begin at its stop), wherever he is */
+export function moodAt(row: readonly LightStop[], x: number): LightMood {
+  let m = row[0].mood;
+  for (const q of row) if (q.x <= x) m = q.mood;
+  return m;
 }
 
 /** where the light is for a place x: the stop, plus how far into the passage to the next */
-export function lightAt(row: readonly LightStop[], x: number): number {
+export function lightAt(row: readonly LightStop[], x: number, by?: LightBy): number {
   let s = 0;
   for (let i = 1; i < row.length; i++) {
-    const over = passOver(row, i);
+    const over = passOver(row, i, by);
     const u = (x - (row[i].x - over)) / over;
     if (u <= 0) break;
     s = i - 1 + Math.min(1, u);
@@ -76,7 +105,7 @@ export interface LightState {
   seen: LightMoment[];
 }
 
-export const newLight = (row: readonly LightStop[], x: number): LightState => ({ s: lightAt(row, x), pair: pairAt(row, x, 0), seen: reached(row, x) });
+export const newLight = (row: readonly LightStop[], x: number, by?: LightBy): LightState => ({ s: lightAt(row, x, by), pair: pairAt(row, x, 0, by), seen: reached(row, x) });
 
 /** the moods whose stop he has reached at x */
 function reached(row: readonly LightStop[], x: number): LightMoment[] {
@@ -84,20 +113,21 @@ function reached(row: readonly LightStop[], x: number): LightMoment[] {
 }
 
 /** the pair to hold at x, coming from `was`: on once he is LIGHT.turn past a stop, back once he is short of it again */
-function pairAt(row: readonly LightStop[], x: number, was: number): number {
+function pairAt(row: readonly LightStop[], x: number, was: number, by?: LightBy): number {
+  const L = by ? RISE : LIGHT;
   const last = Math.max(0, row.length - 2);
   let p = Math.min(was, last);
-  while (p < last && x >= row[p + 1].x + LIGHT.turn) p++;
-  while (p > 0 && x < row[p].x + LIGHT.turn - LIGHT.back) p--;
+  while (p < last && x >= row[p + 1].x + L.turn) p++;
+  while (p > 0 && x < row[p].x + L.turn - L.back) p--;
   return p;
 }
 
-export function stepLight(row: readonly LightStop[], st: LightState, x: number, dt: number): LightState {
-  const want = lightAt(row, x);
+export function stepLight(row: readonly LightStop[], st: LightState, x: number, dt: number, by?: LightBy): LightState {
+  const want = lightAt(row, x, by);
   let s = Math.abs(want - st.s) > LIGHT.snap ? want : st.s + (want - st.s) * (1 - Math.exp(-dt / LIGHT.ease));
   if (Math.abs(want - s) < 0.001) s = want;
   const now = reached(row, x), fresh = now.filter((m) => !st.seen.includes(m));
-  return { s, pair: pairAt(row, x, st.pair), seen: fresh.length ? [...st.seen, ...fresh] : st.seen };
+  return { s, pair: pairAt(row, x, st.pair, by), seen: fresh.length ? [...st.seen, ...fresh] : st.seen };
 }
 
 /** the light shown as two moods and how far it is from the first to the second */
@@ -120,6 +150,14 @@ export function passPart(part: PassPart, k: number): number {
   const u = Math.min(1, Math.max(0, (k - a) / (b - a)));
   return u * u * (3 - 2 * u);
 }
+/** by height the far sky, the middle trees, the near strip and the moon's shafts pass one after the other: each lays about a screen over
+ *  what the frame draws already, so no frame carries two of them */
+export const RISE_PASS = { far: [0, 0.32], mid: [0.32, 0.57], near: [0.57, 0.8], shaft: [0.8, 1] } as const;
+export function risePart(part: keyof typeof RISE_PASS, k: number): number {
+  const [a, b] = RISE_PASS[part], u = Math.min(1, Math.max(0, (k - a) / (b - a))), t = u * u * (3 - 2 * u);
+  // (all but there is there: what it covers is not drawn for the last hair of it)
+  return t < 0.012 ? 0 : t > 0.988 ? 1 : t;
+}
 /** where he stands in the view, a share of its width from the left (the camera's own framing, near enough for a tree far behind him) */
 export const HE_STANDS = 0.36;
 /** where the first tree of the stop at `x` is in the view now (view px from its left; `par`: its strip's share of the camera's walk) */
@@ -130,22 +168,24 @@ export const seamAt = (x: number, camX: number, vw: number, par: number): number
  * neighbours never the same mood; each passage at least LIGHT.min px of walking with LIGHT.settle px of steady light before it; only
  * moods that are built; and only on World 5, whose backdrops they are.
  */
-export function lightFaults(row: readonly LightStop[], L: { width: number; world: number }): string[] {
-  const out: string[] = [];
+export function lightFaults(row: readonly LightStop[], L: { width: number; world: number; /** by height: the most he can climb over the spawn's floor */ rise?: number }): string[] {
+  const out: string[] = [], by: LightBy | undefined = L.rise === undefined ? undefined : 'height', K = by ? RISE : LIGHT, most = L.rise ?? L.width;
   if (L.world !== 5) out.push(`World ${L.world} has none of the light's backdrops (World 5's)`);
   if (!row.length) return [...out, 'no stops'];
   if (row[0].x !== 0) out.push(`the first stop is at ${row[0].x}, not at the start (0)`);
   row.forEach((q, i) => {
     if (!(q.mood in LIGHT_STEM)) out.push(`no mood '${q.mood}' (${Object.keys(LIGHT_STEM).join(', ')})`);
-    if (q.x < 0 || q.x > L.width) out.push(`the stop at ${q.x} is outside the world (0..${L.width})`);
+    if (by && !(q.mood in RISE.stems)) out.push(`'${q.mood}' has other trees than its neighbours: by height the light has only ${Object.keys(RISE.stems).join(', ')}`);
+    if (by && row.findIndex((r) => r.mood === q.mood) !== i) out.push(`'${q.mood}' twice: by height each mood comes once`);
+    if (q.x < 0 || q.x > most) out.push(`the stop at ${q.x} is outside the world (0..${most})`);
     if (!i) return;
-    const p = row[i - 1], over = passOver(row, i);
+    const p = row[i - 1], over = passOver(row, i, by);
     if (q.mood === p.mood) out.push(`the stops at ${p.x} and ${q.x} are both '${q.mood}'`);
-    if (over < LIGHT.min) out.push(`the light turns from '${p.mood}' to '${q.mood}' in ${over} px, under ${LIGHT.min}: he would see a switch`);
+    if (over < K.min) out.push(`the light turns from '${p.mood}' to '${q.mood}' in ${over} px, under ${K.min}: he would see a switch`);
     // (a third forest never comes in while the first is still in view: three sets would be in memory at once)
     const apart = LIGHT.turn + LIGHT.load + LIGHT.before;
-    if (i > 1 && q.x - p.x < apart) out.push(`the stops at ${p.x} and ${q.x} are ${q.x - p.x} px apart, under ${apart}: three forests would be in view or in memory at once`);
-    if (q.x - over - p.x < LIGHT.settle) out.push(`only ${q.x - over - p.x} px of steady '${p.mood}' after ${p.x}, under ${LIGHT.settle}`);
+    if (!by && i > 1 && q.x - p.x < apart) out.push(`the stops at ${p.x} and ${q.x} are ${q.x - p.x} px apart, under ${apart}: three forests would be in view or in memory at once`);
+    if (q.x - over - p.x < K.settle) out.push(`only ${q.x - over - p.x} px of steady '${p.mood}' after ${p.x}, under ${K.settle}`);
   });
   return out;
 }
@@ -165,15 +205,15 @@ export const LIGHT_KIND: Record<LightKind, { piece: 'lantern' | 'lantern2'; h: n
 };
 /** the most light a phone's view may hold (the lights' reach squares over the sideways view, which is the shorter: 1100 x 508 world px): less
  *  than the gold afternoon's own sun, which a mood with lights in it does not have */
-export const LIGHT_LOAD = { view: 1100, area: 1100 * 508, most: 1 } as const;
+export const LIGHT_LOAD = { view: 1100, area: 1100 * 508, most: 1, /** a level lit by height folds back over itself: only lights this near in height share a view (the upright view's) */ tall: 1266 } as const;
 
 /** what is wrong with a level's lights: each foot on something at its x, and never more of them in one view than the frame can carry */
-export function lightSourceFaults(rows: readonly (LightSource & { floor: number })[], platforms: readonly { x: number; y: number; width: number }[]): string[] {
+export function lightSourceFaults(rows: readonly (LightSource & { floor: number })[], platforms: readonly { x: number; y: number; width: number }[], by?: LightBy): string[] {
   const out: string[] = [];
   for (const q of rows) if (!platforms.some((p) => Math.abs(p.y - q.floor) < 1 && q.x >= p.x && q.x <= p.x + p.width)) out.push(`the ${q.kind} at ${q.x} has no floor under it at ${q.floor}`);
   const load = (q: LightSource) => (2 * LIGHT_KIND[q.kind].reach) ** 2 / LIGHT_LOAD.area;
   for (const q of rows) {
-    const sum = rows.filter((r) => r.x >= q.x && r.x < q.x + LIGHT_LOAD.view).reduce((n, r) => n + load(r), 0);
+    const sum = rows.filter((r) => r.x >= q.x && r.x < q.x + LIGHT_LOAD.view && (!by || Math.abs(r.floor - q.floor) < LIGHT_LOAD.tall)).reduce((n, r) => n + load(r), 0);
     if (sum > LIGHT_LOAD.most) { out.push(`the lights from ${q.x} to ${q.x + LIGHT_LOAD.view} are too many for one view (${sum.toFixed(2)} of ${LIGHT_LOAD.most})`); break; }
   }
   return out;
