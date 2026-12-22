@@ -1,10 +1,10 @@
 /**
- * w5GapMist — THE MIST IN A GAP THAT COSTS (ENG-LIGHT, 2026-12-22; the lead, on 5-1's stills). Over a gap the painted strips behind the play
+ * w5GapMist — THE MIST IN AN OPEN DROP (ENG-LIGHT, 2026-12-22; the lead, on 5-1's stills). Over a gap the painted strips behind the play
  * showed a bright mossy bank a step under the lip, crisp as a floor, and with a drop that costs a heart a child would step down onto it.
  * So over a gap, from just under the lip, everything painted behind the play sinks into mist in the mood's own colour, and the mist into
- * the dark. What he can stand on or take in the gap is drawn after it, crisp. A gap that costs nothing (a pool he is set back from:
- * GeneratedStage.safeWater, laid per setting) has no mist, so the look itself says which gap costs. On World 5's direct levels: in their light
- * row's mood, or, with no row yet, in their number's (gapLight).
+ * the dark. What he can stand on or take in the gap, and the water of a pond, is drawn after it, crisp. EVERY open drop has it, whatever a
+ * fall there costs and on both settings: with the free ones left bare, two holes side by side looked like two kinds (the lead, playing
+ * 5-1). On World 5's direct levels: in their light row's mood, or, with no row yet, in their number's (gapLight).
  *
  * It lies level with the lip on HIS side of the gap and settles toward the other lip's height as he crosses: under the lower lip alone, the
  * painted bank (it scrolls with the view, always a step under his feet) still showed from the higher one (5-1's last lip). Where the far
@@ -37,10 +37,8 @@ export const GAP_MIST = {
   w: 480, h: 320, drift: 6,
 } as const;
 
-/** what of the stage says a fall is free: its water and the pools he is set back from, and Easy's soft falls where there is no water */
-export interface FallCost { waterY?: number; safeWater?: ReadonlyArray<{ x0: number; x1: number }>; softLand?: boolean }
-/** a gap that costs: its two sides, and its lips' tops (the left's, the right's) */
-export interface CostlyGap { x0: number; x1: number; yl: number; yr: number; /** how far it may run on behind the ground each side */ ul: number; ur: number }
+/** an open drop: its two sides, and its lips' tops (the left's, the right's) */
+export interface Drop { x0: number; x1: number; yl: number; yr: number; /** how far its mist may run on behind the ground each side */ ul: number; ur: number }
 
 /** a solid piece this deep is ground (a thinner one is a bough or a ledge) */
 const DEEP = 90;
@@ -54,14 +52,16 @@ export function gapLight(stage: { direct?: boolean; config: { id: string } }, ro
   return { a: mood, b: mood, k: 0 };
 }
 
+/** how far down ground goes on this stage: to its water, or to its foot */
+export const dropFloor = (stage: { waterY?: number; config: { levelHeight: number } }): number => Math.min(stage.waterY ?? Infinity, stage.config.levelHeight);
+
 /**
- * The gaps with no ground at all between two pieces of it (earth, cake, a cloth to the floor: anything solid that goes DEEP down), but not those a free pool fills (more than half of it): there a fall is
- * a splash and back. What stands in a gap (a bough, a pad, a cookie) is no ground and changes nothing: it is drawn over the mist
+ * Every opening between two pieces of ground (earth, cake, a cloth to the floor: anything solid that goes DEEP down, all the way to `foot`,
+ * dropFloor). What hangs or stands in it (a bough, a pad, a cookie, a chair in the air) is no ground and changes nothing: it is drawn over the mist
  */
-export function costlyGaps(platforms: readonly Platform[], stage: FallCost): CostlyGap[] {
-  if (stage.waterY === undefined && stage.softLand) return [];
-  const earth = platforms.filter((q) => q.type === 'solid' && !q.broken && q.height >= DEEP).sort((a, b) => a.x - b.x);
-  const out: CostlyGap[] = [];
+export function openDrops(platforms: readonly Platform[], foot: number): Drop[] {
+  const earth = platforms.filter((q) => q.type === 'solid' && !q.broken && q.height >= DEEP && q.y + q.height >= foot - 1).sort((a, b) => a.x - b.x);
+  const out: Drop[] = [];
   let end = -Infinity, start = -Infinity;
   // (a lip's top: of the pieces that end right at the gap, never of a thing standing on the ground near it)
   const lip = (x: number, side: (q: Platform) => number) => Math.min(...earth.filter((q) => Math.abs(side(q) - x) < 3).map((q) => q.y));
@@ -69,11 +69,7 @@ export function costlyGaps(platforms: readonly Platform[], stage: FallCost): Cos
     const open = Number.isFinite(end) && q.x - end >= GAP_MIST.least, last = out[out.length - 1];
     // (the ground after the last gap ends here: how far that gap may run on behind it)
     if (open && last && last.x1 === start) last.ur = Math.min(GAP_MIST.under, end - start);
-    if (open) {
-      const g = { x0: end, x1: q.x, yl: lip(end, (b) => b.x + b.width), yr: lip(q.x, (b) => b.x), ul: Math.min(GAP_MIST.under, end - start), ur: GAP_MIST.under };
-      const free = stage.waterY === undefined ? 0 : (stage.safeWater ?? []).reduce((n, s) => n + Math.max(0, Math.min(s.x1, g.x1) - Math.max(s.x0, g.x0)), 0);
-      if (free <= (g.x1 - g.x0) / 2) out.push(g);
-    }
+    if (open) out.push({ x0: end, x1: q.x, yl: lip(end, (b) => b.x + b.width), yr: lip(q.x, (b) => b.x), ul: Math.min(GAP_MIST.under, end - start), ur: GAP_MIST.under });
     if (open || !Number.isFinite(end)) start = q.x;
     end = Math.max(end, q.x + q.width);
   }
@@ -81,7 +77,7 @@ export function costlyGaps(platforms: readonly Platform[], stage: FallCost): Cos
 }
 
 /** how high it lies (world y) with him at x: his side's lip, on toward the other's as he crosses; never GAP_MIST.rise over the lower */
-export function mistLevel(g: Pick<CostlyGap, 'x0' | 'x1' | 'yl' | 'yr'>, x: number): number {
+export function mistLevel(g: Pick<Drop, 'x0' | 'x1' | 'yl' | 'yr'>, x: number): number {
   const u = Math.min(1, Math.max(0, (x - g.x0) / (g.x1 - g.x0)));
   return Math.max(g.yl + (g.yr - g.yl) * u, Math.max(g.yl, g.yr) - GAP_MIST.rise);
 }
@@ -165,11 +161,11 @@ function endPic(p: HTMLCanvasElement): HTMLCanvasElement | null {
   return cv;
 }
 
-let known: { of: readonly Platform[]; n: number; soft: boolean; gaps: CostlyGap[] } | null = null;
+let known: { of: readonly Platform[]; n: number; foot: number; gaps: Drop[] } | null = null;
 
-/** every costly gap in the view, misted, with him at `hisX` (world space: after the backdrop, before the water, the banks and all he can touch) */
-export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly Platform[], stage: FallCost, view: { x0: number; x1: number; y0: number; y1: number }, light: { a: LightMood; b: LightMood; k: number }, hisX: number, t: number): void {
-  if (known?.of !== platforms || known.n !== platforms.length || known.soft !== !!stage.softLand) known = { of: platforms, n: platforms.length, soft: !!stage.softLand, gaps: costlyGaps(platforms, stage) };
+/** every open drop in the view, misted, with him at `hisX` (world space: after the backdrop, before the water, the banks and all he can touch) */
+export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly Platform[], foot: number, view: { x0: number; x1: number; y0: number; y1: number }, light: { a: LightMood; b: LightMood; k: number }, hisX: number, t: number): void {
+  if (known?.of !== platforms || known.n !== platforms.length || known.foot !== foot) known = { of: platforms, n: platforms.length, foot, gaps: openDrops(platforms, foot) };
   let p: HTMLCanvasElement | null = null;
   const quality = ctx.imageSmoothingQuality;
   for (const g of known.gaps) {

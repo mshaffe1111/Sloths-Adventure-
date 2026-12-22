@@ -1,12 +1,14 @@
 /**
- * THE MIST IN A GAP THAT COSTS (ENG-LIGHT; w5GapMist.ts): which gaps have it, where it hangs, and that it hides the painted bank.
+ * THE MIST IN AN OPEN DROP (ENG-LIGHT; w5GapMist.ts): which gaps have it, where it hangs, and that it hides the painted bank.
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { costlyGaps, deepTone, drawGapMist, GAP_MIST, gapLight, mistAt, mistDark, mistEdge, mistLevel } from './w5GapMist.ts';
+import { deepTone, drawGapMist, dropFloor, GAP_MIST, gapLight, mistAt, mistDark, mistEdge, mistLevel, openDrops } from './w5GapMist.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
 import { layDirect } from './direct/lay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { generateAllLevels as allLevels } from './worldsData.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { HALL_TOY, hallToyLayout, MOOD_ROW } from './direct/lightHarness.ts';
 import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_ROW } from './direct/rowsHarness.ts';
@@ -14,34 +16,54 @@ import type { Platform } from './types.ts';
 
 const bank = (x: number, w: number, y: number, extra: Partial<Platform> = {}): Platform => ({ id: x, x, y, width: w, height: 600, type: 'solid', ...extra }) as Platform;
 
-test('a gap with no ground under it, between two banks: found on the toys as they are laid', () => {
-  const hall = layDirect(threadFixtureLevel(HALL_TOY), hallToyLayout('normal'), 'normal');
-  assert.deepEqual(costlyGaps(hall.platforms, hall), [{ x0: MOOD_ROW.gap[0], x1: MOOD_ROW.gap[1], yl: MOOD_ROW.floor, yr: MOOD_ROW.floor, ul: GAP_MIST.under, ur: GAP_MIST.under }]);
+test('every open drop has it, on the toys as they are laid, on both settings: over the dry, over water that costs and over a pool that does not', () => {
+  // (the lead, playing 5-1: misted gaps beside bare ones, by whether the fall cost, read as two kinds of hole)
+  const G = GAP_MIST.under, F = MOOD_ROW.floor, P = ROWS_ROW;
+  for (const set of ['normal', 'easy'] as const) {
+    const hall = layDirect(threadFixtureLevel(HALL_TOY), hallToyLayout(set), set), pond = layDirect(threadFixtureLevel(POND_TOY), pondToyLayout(set), set), pool = layDirect(threadFixtureLevel(POOL_TOY), poolToyLayout(set), set);
+    assert.deepEqual(openDrops(hall.platforms, dropFloor(hall)), [{ x0: MOOD_ROW.gap[0], x1: MOOD_ROW.gap[1], yl: F, yr: F, ul: G, ur: G }]);
+    for (const st of [pond, pool]) assert.deepEqual(openDrops(st.platforms, dropFloor(st)).map((g) => [g.x0, g.x1]), [[P.pond.x0, P.pond.x1]]);
+    assert.ok(pool.safeWater?.length, 'the pool is a free one');
+  }
 });
 
-test('water that costs a heart is misted; a pool he is set back from is not, and neither is a dry gap on Easy, where the fall is soft', () => {
-  const pond = layDirect(threadFixtureLevel(POND_TOY), pondToyLayout('normal'), 'normal'), pool = layDirect(threadFixtureLevel(POOL_TOY), poolToyLayout('normal'), 'normal');
-  assert.deepEqual(costlyGaps(pond.platforms, pond).map((g) => [g.x0, g.x1]), [[ROWS_ROW.pond.x0, ROWS_ROW.pond.x1]]);
-  assert.deepEqual(costlyGaps(pool.platforms, pool), []);
-  const dry = [bank(0, 500, 900), bank(800, 500, 900)];
-  assert.equal(costlyGaps(dry, {}).length, 1);
-  assert.equal(costlyGaps(dry, { softLand: true }).length, 0);
-  assert.equal(costlyGaps(dry, { waterY: 1000, softLand: true }).length, 1, 'water costs on Easy too, unless it is a free pool');
-  // (the pool of the next gap frees only its own)
-  const two = [...dry, bank(1600, 400, 900)];
-  assert.deepEqual(costlyGaps(two, { waterY: 1000, safeWater: [{ x0: 1300, x1: 1600 }] }).map((g) => g.x0), [500]);
+test('on every World 5 level laid by hand, no open drop is left bare', () => {
+  // (a branch cut before World 5's levels has none: then the toys above hold the rule)
+  const laid = Object.entries(DIRECT_LEVELS).filter(([id]) => id.startsWith('5-'));
+  let drops = 0;
+  for (const [id, L] of laid) for (const row of L.layouts) for (const set of ['normal', 'easy'] as const) {
+    const st = layDirect(allLevels().find((c) => c.id === id)!, row[set], set), foot = dropFloor(st), got = openDrops(st.platforms, foot);
+    drops += got.length;
+    // (looked at every 10 px between the first ground and the last: under each x either ground that reaches down, or a drop of the list; a crack is neither)
+    const down = st.platforms.filter((q) => q.type === 'solid' && !q.broken && q.height >= 90 && q.y + q.height >= foot - 1);
+    const from = Math.min(...down.map((q) => q.x)), to = Math.max(...down.map((q) => q.x + q.width));
+    for (let x = from + 5; x < to; x += 10) {
+      if (down.some((q) => x >= q.x - GAP_MIST.least && x <= q.x + q.width + GAP_MIST.least)) continue;
+      assert.ok(got.some((g) => x >= g.x0 && x <= g.x1), `${id} ${set}: the drop at x ${x} is bare`);
+    }
+  }
+  if (laid.length) assert.ok(drops > 0, 'and there are some');
+});
+
+test('what hangs in the air over a drop, however thick, is no ground: the mist runs on behind it', () => {
+  const chair = bank(600, 180, 700, { height: 108 });
+  assert.deepEqual(openDrops([bank(0, 500, 900), chair, bank(1000, 500, 900)], 1500).map((g) => [g.x0, g.x1]), [[500, 1000]]);
+  // (planted: the same piece going down to the bottom is ground, and makes two drops)
+  assert.deepEqual(openDrops([bank(0, 500, 900), { ...chair, height: 800 }, bank(1000, 500, 900)], 1500).map((g) => [g.x0, g.x1]), [[500, 600], [780, 1000]]);
+  assert.equal(dropFloor({ waterY: 1230, config: { levelHeight: 1540 } }), 1230);
+  assert.equal(dropFloor({ config: { levelHeight: 1540 } }), 1540);
 });
 
 test('ground under the gap, however deep, is ground: no mist; a bough, a chair or a crack in the floor makes no gap', () => {
-  assert.deepEqual(costlyGaps([bank(0, 500, 900), bank(500, 300, 1200), bank(800, 500, 900)], {}), []);
-  assert.deepEqual(costlyGaps([bank(0, 500, 900), bank(510, 500, 900)], {}), []);
+  assert.deepEqual(openDrops([bank(0, 500, 900), bank(500, 300, 1200), bank(800, 500, 900)], 1500), []);
+  assert.deepEqual(openDrops([bank(0, 500, 900), bank(510, 500, 900)], 1500), []);
   const over = [bank(0, 500, 900), bank(800, 500, 900), bank(580, 120, 880, { height: 24 }), bank(430, 28, 870, { art: 'kit' } as Partial<Platform>)];
-  assert.deepEqual(costlyGaps(over, {}), [{ x0: 500, x1: 800, yl: 900, yr: 900, ul: GAP_MIST.under, ur: GAP_MIST.under }], 'and a pot by the lip does not raise it');
-  assert.equal(costlyGaps([bank(0, 500, 900, { art: 'kit' } as Partial<Platform>), bank(800, 500, 900, { art: 'kit' } as Partial<Platform>)], {}).length, 1, 'ground made of cake is ground');
+  assert.deepEqual(openDrops(over, 1500), [{ x0: 500, x1: 800, yl: 900, yr: 900, ul: GAP_MIST.under, ur: GAP_MIST.under }], 'and a pot by the lip does not raise it');
+  assert.equal(openDrops([bank(0, 500, 900, { art: 'kit' } as Partial<Platform>), bank(800, 500, 900, { art: 'kit' } as Partial<Platform>)], 1500).length, 1, 'ground made of cake is ground');
 });
 
 test('it runs on behind the ground either side, but never out past a narrow pier into the gap beyond', () => {
-  const [a, b] = costlyGaps([bank(0, 500, 900), bank(700, 50, 900), bank(950, 500, 900)], {});
+  const [a, b] = openDrops([bank(0, 500, 900), bank(700, 50, 900), bank(950, 500, 900)], 1500);
   assert.deepEqual([a.ul, a.ur, b.ul, b.ur], [GAP_MIST.under, 50, 50, GAP_MIST.under]);
 });
 
@@ -82,7 +104,7 @@ test('toward a lower far bank the mist ends softly, and its billows run on into 
     const calls: number[][] = [];
     const ctx = { imageSmoothingQuality: 'high', save() {}, restore() {}, translate(x: number) { calls.push([x]); }, scale() {}, drawImage: (_: unknown, ...n: number[]) => { calls.push(n); } } as unknown as CanvasRenderingContext2D;
     // (he stands on the higher side)
-    drawGapMist(ctx, [bank(0, 1000, yl), bank(1800, 900, yr)], {}, { x0: 700, x1: 2100, y0: 400, y1: 1000 }, { a: 'gold', b: 'gold', k: 0 }, yl < yr ? 900 : 1900, t);
+    drawGapMist(ctx, [bank(0, 1000, yl), bank(1800, 900, yr)], 1400, { x0: 700, x1: 2100, y0: 400, y1: 1000 }, { a: 'gold', b: 'gold', k: 0 }, yl < yr ? 900 : 1900, t);
     const seam = calls.find((c) => c.length === 1)![0], high = calls.filter((c) => c.length === 8 && c[5] === 800);
     // (the end piece is the picture's first columns, faded: the sheet beside it must meet it at the picture's edge)
     const at = yl < yr ? high.find((c) => Math.abs(c[4] + c[6] - seam) < 0.01)! : high.find((c) => Math.abs(c[4] - seam) < 0.01)!;
