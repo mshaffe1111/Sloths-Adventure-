@@ -569,7 +569,7 @@ export interface CheckGraph {
 
 /** his body, against the water: half its width, its height, and how far over the ground he took off from a jump can carry his head */
 /**
- * The air test's reach by height (airBound.ts: flown on the engine's own air step, by the setting, the help and the moves the stage counts)
+ * The air test's reach by height (airBound.ts: flown on the engine's own air step, by the setting, the help and whether the stage counts the leaf)
  * and its floods, by the moves it reads (validateStageOn), the most recently used last. ENG-AIRFAST2:
  * bounded (the lead, 12-20 4:07 PM): at most AIR_REACH_KEEP move sets are kept (their flown tables, and kept floods at most AIR_FLOOD_ROWS rows),
  * the least recently used dropped first; a dropped one is filled again when asked, the same numbers. A stage's own arcs are not in the
@@ -600,7 +600,7 @@ export const airReachHeld = (): { keys: number; bytes: number; floods: number; f
 };
 function airReachFor(moves: AirMoves): AirReachSet {
   // (a held jump, CheckOptions.hold, is never longer in the air than the full one: the held walk asks the same flights)
-  const key = `${moves.setting}|${moves.assist}|${moves.dbl}|${moves.glide}`;
+  const key = `${moves.setting}|${moves.assist}|${moves.glide}`;
   let m = AIR_REACH.get(key);
   if (m) { AIR_REACH.delete(key); AIR_REACH.set(key, m); return m; }
   while (AIR_REACH.size >= AIR_REACH_KEEP) {
@@ -1007,12 +1007,12 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
    * past a piece's end he lands is the same flights' (`land`), so this test never counts a landing the game refuses on that setting
    */
   const setting = dialsSetting() ?? 'normal';
-  const airSet = airReachFor({ setting, assist: setting === 'easy' ? 1 : easeAssist(mission), dbl: allowDouble, glide: allowGlide });
+  const airSet = airReachFor({ setting, assist: setting === 'easy' ? 1 : easeAssist(mission), glide: allowGlide });
   /**
    * is there air between the take-off and the landing at all (airPath.ts)? A leap off a climb or a drop off a ledge with a wall it cannot
    * pass between (a pocket a full-height wall closes on one side and a ledge roofs over) is no way on (ENG-SPIRE3: 4-9's block 82 was
    * reached by a leap off vine 21 through wall 81 and by drops through the ring's ledges). Only where a wall stands near: with none, the
-   * reach links stand as they were. Every reach is his furthest flight there (no margin, no pad, every move the stage allows).
+   * reach links stand as they were. Every reach is his furthest flight there (no margin, no pad, every move he has).
    */
   let air: AirWorld = airWorld({ walls: [], lids: [], half: BODY_HALF, height: BODY_H, land: airSet.bound.land, lo: 0, hi: 0 }, []);
   // (the reach by height and the floods, kept across checks by the moves this stage allows: airReachFor)

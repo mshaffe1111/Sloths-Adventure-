@@ -183,7 +183,7 @@ test('quick keys are bounded and go with their flood', async () => {
 test('two reaches share a flood only where they agree at every height it reads', async () => {
   const { airAgreeProbe, airReachOfBound, airReachProbe } = await import('./levelCheck.ts');
   const { flyBound } = await import('./airBound.ts');
-  const flights = flyBound({ setting: 'easy', assist: 1, dbl: true, glide: false });
+  const flights = flyBound({ setting: 'easy', assist: 1, glide: false });
   const BEND = -8596;
   const bent = { ...flights, ledge: { ...flights.ledge, at: (d: number) => flights.ledge.at(d) + (d <= BEND ? 1 : 0) } };
   const full = airReachOfBound('full', flights), other = airReachOfBound('bent', bent);

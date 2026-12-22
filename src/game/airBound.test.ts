@@ -23,16 +23,16 @@ type Kind = 'ledge' | 'climb';
 interface Plan { late: number; second: number }
 interface Case { name: string; setting: Difficulty; stage: string; moves: AirMoves; r: RealPlay }
 
-function setUp(setting: Difficulty, stage: string, glide: boolean, dbl = true): Case {
+function setUp(setting: Difficulty, stage: string, glide: boolean): Case {
   setDifficulty(setting);
   const r = new RealPlay(stage, 1);
   const [w, m] = stage.split('-').map(Number);
-  const moves: AirMoves = { setting, assist: setting === 'easy' ? 1 : easeAssist((w - 1) * 10 + m), dbl, glide };
+  const moves: AirMoves = { setting, assist: setting === 'easy' ? 1 : easeAssist((w - 1) * 10 + m), glide };
   // (the leaf is the engine's own skill: held to what the case says, whatever stage it flies on)
   if (glide) r.e.skills.add('glide'); else r.e.skills.delete('glide');
-  return { name: `${setting}, help ${moves.assist.toFixed(2)}${glide ? ', the leaf' : ''}${dbl ? '' : ', one jump'}`, setting, stage, moves, r };
+  return { name: `${setting}, help ${moves.assist.toFixed(2)}${glide ? ', the leaf' : ''}`, setting, stage, moves, r };
 }
-const CASES = [setUp('normal', '3-6', false), setUp('normal', '1-1', false), setUp('easy', '3-6', false), setUp('normal', '3-6', false, false), setUp('easy', '3-6', true)];
+const CASES = [setUp('normal', '3-6', false), setUp('normal', '1-1', false), setUp('easy', '3-6', false), setUp('easy', '3-6', true)];
 
 const side = (m: AirMoves) => (STAND_SIDE + ASSIST.landSide * m.assist) * HERO_WIDTH;
 const vine = { id: 9, x: LIP, topY: TOP_Y, bottomY: Y, vineType: 'tree_climb' } as Vine;
@@ -80,7 +80,7 @@ interface Flown { plan: Plan; path: Array<[number, number, number]> }
 /** every flight he has, in open air: each late press that is still a jump, each moment of the second one */
 function allFlights(c: Case, kind: Kind, dir: 1 | -1, deep: number): Flown[] {
   const out: Flown[] = [];
-  const secs = kind === 'climb' || c.moves.dbl ? (c.moves.glide ? 80 : 40) : 0;
+  const secs = c.moves.glide ? 80 : 40;
   for (let late = 0; late < 12; late++) for (let second = 0; second <= secs; second++) {
     const path: Flown['path'] = [];
     if (fly(c, kind, dir, { late, second }, null, deep, (x, y, vy) => path.push([x, y, vy])) === -1) break;
@@ -143,7 +143,6 @@ function judge(c: Case, b: AirBound, kind: Kind, dir: 1 | -1, only?: number[]): 
 }
 
 for (const c of CASES) for (const kind of ['ledge', 'climb'] as const) {
-  if (kind === 'climb' && !c.moves.dbl) continue; // (a climb's leap always counts its second jump)
   test(`the bound is the engine's own furthest flight: ${c.name}, off a ${kind}, both ways`, () => {
     const b = flyBound(c.moves);
     let n = 0;

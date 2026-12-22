@@ -7,7 +7,8 @@
  * What is flown (each as engine.ts plays it, 30 frames a second, Jump held):
  *  - he runs off the end at PHYS.maxRun, his middle as far past it as he still stands (STAND_SIDE, and ASSIST.landSide with the help);
  *  - the jump is pressed there, or on any frame after it that is still a jump off the ground (FORGIVE.coyote, and ASSIST.coyote);
- *  - a second jump (where the stage counts one) on every frame after, as strong as the help makes it, added to his rise (secondJumpV);
+ *  - a second jump on every frame after, as strong as the help makes it, added to his rise (secondJumpV): on every stage, taught there yet
+ *    or not, since he has it in play (what a stage may ASK of him is the link rules' question, levelCheck.ts doubleAllowed, not the air's);
  *  - the leaf held open wherever it opens (where the stage counts the glide);
  *  - the thumb is off the glass in the air: he keeps his speed (steering on, the engine bleeds a little of it every other frame);
  *  - off a climb: the leap, from just under where the vault takes over, with the late press the climb leaves him (the coyote time he had
@@ -23,8 +24,8 @@ import { airStep, ASSIST, FORGIVE, HERO_WIDTH, PHYS, secondJumpV, SIM_DTS, STAND
 import { glideBrake, glideStep, newGlide } from './glide.ts';
 import { VAULT } from './vineTop.ts';
 
-/** what he may use: the setting, the early-stage help the engine gives there (0..1, engine.ts assistNow), the second jump, the leaf */
-export interface AirMoves { setting: Difficulty; assist: number; dbl: boolean; glide: boolean }
+/** what he may use: the setting, the early-stage help the engine gives there (0..1, engine.ts assistNow), the leaf */
+export interface AirMoves { setting: Difficulty; assist: number; glide: boolean }
 
 /** the furthest flights from one kind of take-off, by whole px of height over it (d, negative under it); -1: never that high */
 export interface AirFlights {
@@ -66,7 +67,7 @@ function step(b: AirBody, g: ReturnType<typeof newGlide> | null, held: boolean):
 /** a way off: his body as it starts, Jump held already or not, and the frames of his coyote time gone before he first moves (off a climb: one) */
 interface Start { b: AirBody; held: boolean; gone: number }
 
-function flyAll(m: AirMoves, s: Start, dbl: boolean): AirFlights & { bytes: number } {
+function flyAll(m: AirMoves, s: Start): AirFlights & { bytes: number } {
   const help = m.assist, forgive = FORGIVE[m.setting];
   const side = (STAND_SIDE + ASSIST.landSide * help) * HERO_WIDTH;
   const catchUnder = 14 + ASSIST.catchDrop * help;
@@ -111,7 +112,7 @@ function flyAll(m: AirMoves, s: Start, dbl: boolean): AirFlights & { bytes: numb
     const p = c.y;
     step(c, h, true);
     note(p, c);
-    flyOn(c, h, dbl);
+    flyOn(c, h, true);
     const prev = b.y;
     step(b, g, s.held);
     note(prev, b);
@@ -140,9 +141,9 @@ function flyAll(m: AirMoves, s: Start, dbl: boolean): AirFlights & { bytes: numb
 /** every flight of a move set (a few hundred short ones: the caller keeps it, levelCheck.ts airReachFor) */
 export function flyBound(m: AirMoves): AirBound {
   const side = (STAND_SIDE + ASSIST.landSide * m.assist) * HERO_WIDTH;
-  const ledge = flyAll(m, { b: { x: side, y: 0, vx: PHYS.maxRun, vy: 0 }, held: false, gone: 0 }, m.dbl);
+  const ledge = flyAll(m, { b: { x: side, y: 0, vx: PHYS.maxRun, vy: 0 }, held: false, gone: 0 });
   // (a climb: the leap from VAULT.over px under its top, engine.ts Natural Exit C; nearer the top any way off is the vault, which is lower
-  //  and slower at every height, as the sideways hop is: airBound.test.ts. A second jump off one is always counted, as the check's leap does)
-  const climb = flyAll(m, { b: { x: 0, y: VAULT.over, vx: CLIMB_LEAP, vy: -PHYS.treeLeapV }, held: true, gone: 1 }, true);
+  //  and slower at every height, as the sideways hop is)
+  const climb = flyAll(m, { b: { x: 0, y: VAULT.over, vx: CLIMB_LEAP, vy: -PHYS.treeLeapV }, held: true, gone: 1 });
   return { ledge, climb, land: side + FORGIVE[m.setting].landPx, bytes: ledge.bytes + climb.bytes };
 }
