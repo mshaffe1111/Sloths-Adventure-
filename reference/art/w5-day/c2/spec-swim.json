@@ -1,0 +1,177 @@
+{
+ "items": [
+  {
+   "name": "swimback",
+   "src": "file:refs/swim-back.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. He is fast asleep floating flat on his BACK, lying perfectly level as in picture 1: his head at the right, his feet at the left, belly up, face to the sky, eyes shut, a small happy smile, both paws folded together on his belly, legs stretched out and loose.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry, standing, open eyes, belly down",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "loras": [
+    0.3,
+    0.2,
+    0.1
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  },
+  {
+   "name": "swimleap",
+   "src": "file:refs/swim-level.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. He leaps over the top of a jump like a small dolphin: his body level but arched in a smooth curve, back up, head and stretched arms ahead at the right bending a little down, legs together behind at the left, eyes bright, a happy closed smile.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23
+   ],
+   "loras": [
+    0.3,
+    0.2
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  },
+  {
+   "name": "shakel",
+   "src": "file:refs/swim-idle.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. He stands on both feet, feet in the same place as in picture 1, shaking himself dry like a wet dog: all his fur puffed out and fluffy, eyes squeezed shut, head and body twisted hard to the LEFT, arms swinging out.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23
+   ],
+   "loras": [
+    0.3,
+    0.2
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  },
+  {
+   "name": "shakem",
+   "src": "file:refs/swim-idle.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. He stands on both feet, feet in the same place as in picture 1, shaking himself dry like a wet dog: all his fur puffed out and fluffy, eyes squeezed shut, head and body straight in the middle of the shake, facing us, arms a little out.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23
+   ],
+   "loras": [
+    0.3,
+    0.2
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  },
+  {
+   "name": "shaker",
+   "src": "file:refs/swim-idle.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. He stands on both feet, feet in the same place as in picture 1, shaking himself dry like a wet dog: all his fur puffed out and fluffy, eyes squeezed shut, head and body twisted hard to the RIGHT, arms swinging out.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23
+   ],
+   "loras": [
+    0.3,
+    0.2
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  },
+  {
+   "name": "swimglide",
+   "src": "file:refs/swim-surf.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. He glides forward level on his belly as in picture 1, resting after a stroke: both arms laid straight BACK along his sides, chin just lifted, legs together and relaxed, eyes open and calm.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry, arms ahead",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23
+   ],
+   "loras": [
+    0.3,
+    0.2
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  },
+  {
+   "name": "swimdive",
+   "src": "file:refs/swim-dive.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. Keep his body turned at exactly the angle it has in picture 1. He dives down to the lower right, both arms stretched straight ahead past his head, one foot kicked up behind him.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23
+   ],
+   "loras": [
+    0.3,
+    0.2
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  },
+  {
+   "name": "swimdiveb",
+   "src": "file:refs/swim-dive2.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. Keep his body turned at exactly the angle it has in picture 1. He dives down to the lower right, both arms stretched straight ahead past his head, the other foot kicked up behind him.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23
+   ],
+   "loras": [
+    0.3,
+    0.2
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  },
+  {
+   "name": "swimkick",
+   "src": "file:refs/swim-kick.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. Keep his body turned at exactly the angle it has in picture 1. He kicks up towards the surface, nose up, both arms stretched straight up over his head, legs pressed together, looking up.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23
+   ],
+   "loras": [
+    0.3,
+    0.2
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  }
+ ]
+}

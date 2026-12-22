@@ -42,4 +42,7 @@ strip('w5candles-near', 'w5twi1-near', 'The foot of a very dark panelled wall: a
 if __name__ == '__main__':
     json.dump({'size': {'far': [1488, 736], 'mid': [1360, 736], 'near': [1488, 736]}, 'deliver': {'far': 1302, 'mid': 1302, 'near': 1736}, 'items': it},
               open(os.path.join(H, 'spec-strips.json'), 'w'), indent=1)
+    # the test create 2 opens with: one HALL strip, one take, through the painter, the join and the full-size pass
+    t = {**it[0], 'takes': it[0]['takes'][:1], 'sky': None}
+    json.dump({'size': {'far': [1488, 736]}, 'deliver': {'far': 1302}, 'items': [t]}, open(os.path.join(H, 'spec-striptest.json'), 'w'), indent=1)
     print(len(it), 'strips', sum(len(i['takes']) for i in it), 'takes, 2 skies')

@@ -15,6 +15,28 @@
   },
   {
    "tier": 1,
+   "name": "swimback",
+   "src": "file:refs/swim-back.png",
+   "src2": "file:refs/swim-idle.png",
+   "prompt": "Pokey, the same cartoon sloth as in both pictures, exactly: a soft thin WARM BROWN outline (never black), soft painted shading, the same face, the same fur colours, bandage wraps on both forearms, the small brown leather satchel on its strap. The whole body in the picture, on the same flat plain grey background, nothing else at all. He is fast asleep floating flat on his BACK, lying perfectly level as in picture 1: his head at the right, his feet at the left, belly up, face to the sky, eyes shut, a small happy smile, both paws folded together on his belly, legs stretched out and loose.",
+   "neg": "water, waves, splash, drops, bubbles, ring, shadow, ground, whiskers, motion lines, black outline, thick lines, flat colours, teeth, extra limbs, extra arms, two sloths, missing satchel, missing wrist bandages, unwinding bandages, scenery, text, watermark, blurry, standing, open eyes, belly down",
+   "w": 896,
+   "h": 896,
+   "margin": 0.12,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "loras": [
+    0.3,
+    0.2,
+    0.1
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora"
+  },
+  {
+   "tier": 1,
    "name": "padbud",
    "src": "file:out/pick-pad.png",
    "prompt": "Keep exactly the same stem and silk thread in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the leaf is now rolled up into one fat plump pale green bud, about as tall as it is wide, in the middle, swollen and about to burst open.",

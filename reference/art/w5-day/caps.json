@@ -1,0 +1,3 @@
+{"rate_per_hour": 2.75, "day_cap": 9.0,
+ "c1": ["--name", "paint-w5c-1", "--image", "ostris/aitoolkit:latest", "--flavor", "rtx-pro-6000", "--timeout", "85m", "--forward-hf-token"],
+ "c2": ["--name", "paint-w5c-2", "--image", "ostris/aitoolkit:latest", "--flavor", "rtx-pro-6000", "--timeout", "110m", "--forward-hf-token"]}

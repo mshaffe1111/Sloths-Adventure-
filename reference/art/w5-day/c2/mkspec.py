@@ -155,6 +155,11 @@ gen(3, 'candle', 'one short thick ivory wax candle standing in a small brass sau
 gen(3, 'candelabra', 'one old candelabra with three arms of dark carved red-violet walnut wood, three ivory wax candles with a few drips, not lit, no flames', 640, 768,
     'fire, flame, glow, gold, metal', seeds=S2)
 gen(3, 'flame', 'one single small soft honey-gold candle flame, a simple teardrop shape', 448, 512, 'candle, wax, fire, smoke, sparks', BLACK, seeds=S2)
+# the lead's most wanted World 6 frame rides at the head of the edits; the rest of the swim list (../swim/mkswim.py) runs last and skips it
+SW = os.path.join(H, 'spec-swim.json')
+if os.path.exists(SW):
+    back = next(i for i in json.load(open(SW))['items'] if i['name'] == 'swimback')
+    items.insert(next(n for n, i in enumerate(items) if 'src' in i), {'tier': 1, **back})
 if __name__ == '__main__':
     json.dump({'items': items}, open(os.path.join(H, 'spec-web.json'), 'w'), indent=1)
     mp = lambda t, e: sum(i['w'] * i['h'] * len(i['seeds']) / 1.048e6 for i in items if i['tier'] == t and ('src' in i) == e)
