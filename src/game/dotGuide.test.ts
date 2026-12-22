@@ -305,6 +305,9 @@ test('what an engine line is: the locked exit is must-know, warnings are urgent,
   assert.equal(classifyLine('The water is rising! Free them and get back to the bank!').kind, 'must');
   assert.equal(classifyLine('Collect 14 petals to open the sanctuary').kind, 'goal');
   assert.equal(classifyLine('It saw you! Get into a bush before its shadow reaches you').kind, 'danger');
+  // (5-2's words for the double: its card closes when he does it; a vine's "jump again to let go" is no double)
+  assert.equal(classifyLine('This one takes two. Jump, and jump again.').move, 'double');
+  assert.equal(classifyLine('Jump into the vine to grab it, jump again to let go').move, 'grab');
   const t = (s: string) => classifyLine(s);
   assert.deepEqual([t('Flick up into the vine to grab it').move, t('Flick up into the vine to grab it').topic], ['grab', 'vine']);
   assert.equal(t('Flick up again as you swing forward').move, 'leap');

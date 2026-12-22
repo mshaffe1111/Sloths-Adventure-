@@ -85,7 +85,7 @@ pictures a frame, by its strip width) and the longest hot pour (about 32 slices,
 - Hook lines, each marked ENG-W5G: engine.ts :2261 (the slide down at a cloth's mouth), :3092-3096 (the creep), :8539 (one Dot), :11655, :11695; w5Play.ts; w5Kit.ts `rude`;
   w5Lines.ts; dotTips.ts; lay.ts :53, :282, :1387; threadFixtureStage.ts; firsttimer.ts (the rude hook in pad(); no "fell back" while a rude piece has him; trolleyPad skips a rail) (a rude piece at work is no "fell back").
 - The rail (b2e97b7fb; it waits: 096de8c0c; its look: 6503b7276): w5Kit.ts `Trolley.rail`, `RAIL`, `stepRail`, `onLanding`; lay.ts `trolleyFaults`; w5Play.ts; `drawRail` in w5RudeLook.ts; test `trolleyRail.test.ts`.
-- The bots up a folding tree (95ab62534): `tools/inspect/treePlan.ts`, rudeBot.ts `waysUp`, firsttimer.ts `treeFell`; test `treeFold.test.ts`. Only on a stage that travels UP by config.
+- The bots up a folding tree (95ab62534): `tools/inspect/treePlan.ts`, rudeBot.ts `waysUp`, firsttimer.ts `treeFell`; test `treeFold.test.ts`. Only on a tree (a net and a vine between the same two floors). His way along the ground is the plan's, not the shrine's side (`wayOn`), a drawer's side is his at a ribbon, and no hop is planned through a solid piece (DIRECT-57's two finds, 12:42 PM).
 - Hot tea and the butler over the rail (f549dd397, its look 099d7373b and f33fbd276): w5Rude.ts `RAIL_POUR`, `pourAt`; w5RudePlay.ts `camTop`, the leaf; engine.ts updateCamera, `hurt`; test `w5HotTea.test.ts`; toy 5-49 (it was 5-65 till the join).
 - A room he is not in may be put back every frame (3c5c4b262): w5RudePlay.ts `restartRoom`.
 - `tools/team/touched.ts` + `touchedReads.ts` (cc41ad98c, adf344e41): the list also names tests that read a changed file as text. Test: `touchedReads.test.ts`.

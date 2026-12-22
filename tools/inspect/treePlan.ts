@@ -31,6 +31,12 @@ const clamp = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : 
 const right = (q: Platform) => q.x + q.width;
 const inset = (q: Platform) => Math.min(24, q.width / 3);
 
+/** a solid piece in the air his jump goes through, between x0 and x1 (the ends he leaves and lands on), from the higher floor up: a trunk hollow at its foot, a wall. Whoever
+ *  laid it: a kit's piece is no floor of the tree, but it is in the way (DIRECT-57's camp arch) */
+const blocked = (solids: readonly Platform[], x0: number, x1: number, y: number): boolean => {
+  const [l, r] = x0 < x1 ? [x0, x1] : [x1, x0], up = r - l > 110 ? 130 : 70;
+  return solids.some((q) => q.x < r - 2 && q.x + q.width > l + 2 && q.y < y - 6 && q.y + q.height > y - 89 - up);
+};
 /** can he hop from floor a to b, and where */
 function hopLeg(a: Platform, b: Platform): Leg | null {
   const rise = a.y - b.y, over = Math.min(right(a), right(b)) - Math.max(a.x, b.x), gap = -over;
@@ -51,15 +57,18 @@ export function treeLegs(st: StageLike, gone?: ReadonlySet<number>, pads: readon
   const leaves = new Set(pads.flatMap((g) => g.pads.map((q) => q.plat)));
   // (never a laid piece that is no floor of the tree: a trolley, a chair, a chest; they are met on the road)
   const fl = st.platforms.filter((q) => (q.type === 'solid' || q.type === 'fragile') && (q as { art?: string }).art !== 'kit' && !gone?.has(q.id) && !leaves.has(q.id));
-  const out: Leg[] = [];
-  for (const a of fl) for (const b of fl) if (a !== b) { const l = hopLeg(a, b); if (l) out.push(l); }
+  const out: Leg[] = [], solids = st.platforms.filter((q) => q.type === 'solid' && !q.broken && q.height >= TREE.thin);
+  for (const a of fl) for (const b of fl) if (a !== b) {
+    const l = hopLeg(a, b);
+    if (l && !(b.x > right(a) + 4 && blocked(solids, right(a), b.x, Math.min(a.y, b.y))) && !(a.x > right(b) + 4 && blocked(solids, a.x, right(b), Math.min(a.y, b.y)))) out.push(l);
+  }
   for (const n of st.nets ?? []) for (const [a, b] of netJoins([n], fl)) {
     out.push({ kind: 'net', a, b, net: n, x: clamp((n.x0 + n.x1) / 2, Math.max(a.x + 4, n.x0), Math.min(right(a) - 4, n.x1)), lx: clamp((n.x0 + n.x1) / 2, b.x + 20, right(b) - 20) });
   }
   for (const v of (st.vines ?? []).filter((q) => q.vineType === 'tree_climb')) for (const a of fl) {
     // (hung past a broken end, and over the height of his hop: leapt to, never when it can be walked to)
     const past = v.x > right(a) ? v.x - right(a) : a.x - v.x;
-    if (past > TREE.leap[0] && past <= TREE.leap[1] && v.bottomY > a.y - 70 && v.topY < a.y - 120) {
+    if (past > TREE.leap[0] && past <= TREE.leap[1] && v.bottomY > a.y - 70 && v.topY < a.y - 120 && !blocked(solids, v.x > right(a) ? right(a) : a.x, v.x, a.y)) {
       const e = v.x > right(a) ? right(a) - 10 : a.x + 10;
       for (const b of fl) if (b !== a && b.y < a.y - 60 && b.y >= v.topY - 24 && b.y <= v.topY + 110 && v.x > b.x - 50 && v.x < right(b) + 50) out.push({ kind: 'vine', a, b, x: e, lx: clamp(v.x, b.x + 20, right(b) - 20), top: v.topY, leap: v.x });
     }

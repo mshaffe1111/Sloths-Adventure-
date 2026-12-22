@@ -26,11 +26,21 @@ import { ctestEnabled } from './playRecorder.ts';
 
 /** where a stage's line is due: at the start, halfway, near the exit, or `on` a moment of play its data names (StageWay.on) */
 export type WayAt = 'start' | 'half' | 'near' | 'on';
-/** which line of a stage: L its scripted line, H the aside after a fall (I and J the second and third, where a world has them: WorldWay.each), F the
+/** which line of a stage: L its scripted line, H the aside after a fall (the letters after it the next ones, where a world has them: WorldWay.each), F the
  *  hint that a Hush Fern is hiding something here */
-export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'F';
-/** the asides after a fall, in the order a stage says them */
-export const HURT_FLAGS = ['H', 'I', 'J'] as const satisfies readonly WayFlag[];
+export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
+/** a thing that hurts him and that a line may name: said only right after it did (HurtWay.by; the engine names it, engine.ts hurtBy) */
+export type HurtThing = 'tea';
+/** a thing a line may name where the level lays it (HurtWay.where), read from the level's own pieces */
+export type LaidThing = 'web' | 'cake';
+export function laidThings(w5: { web?: unknown; sheets?: readonly unknown[]; cocoons?: readonly unknown[]; cakes?: readonly unknown[]; feast?: unknown } | undefined): LaidThing[] {
+  const out: LaidThing[] = [];
+  if (w5?.web || w5?.sheets?.length || w5?.cocoons?.length) out.push('web');
+  if (w5?.cakes?.length || w5?.feast) out.push('cake');
+  return out;
+}
+/** the asides after a fall: a world's pool in its order (WorldWay.each); one a stage: H */
+export const HURT_FLAGS = ['H', 'I', 'J', 'K', 'M', 'N', 'P'] as const satisfies readonly WayFlag[];
 export const isHurtFlag = (f: WayFlag): boolean => (HURT_FLAGS as readonly WayFlag[]).includes(f);
 export type WayWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker';
 export interface WayLine {
@@ -51,6 +61,10 @@ interface HurtWay extends WayLine {
   to?: number;
   /** it counts the heart: said only when he has lost exactly one */
   oneHeart?: true;
+  /** it names this thing: said only when that is what took the heart, and then before the lines that name nothing */
+  by?: HurtThing;
+  /** it names this thing, which hurts nobody: said only in a level that lays it */
+  where?: LaidThing;
 }
 interface WorldWay {
   stages: Record<number, StageWay>;
@@ -166,12 +180,13 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // silk, a table set for two, and a letter in a pouch
-  // 2 Don't Sit · 3 Closing Orchids · 4 Silk Bridges · 5 Caught in Silk · 6 Meeca's Messages · 7 Don't Touch the Silk · 8 Up the Bloom Trees · 9 The Queen's Garden
+  // 2 Don't Sit · 3 Not One Crumb · 4 Silk Bridges · 5 Caught in Silk · 6 Meeca's Messages · 7 Don't Touch the Silk · 8 Up the Bloom Trees · 9 The Queen's Garden
   5: {
     stages: {
-      2: pokey('start', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
-      3: petal('start', 'The orchids fold shut as he passes, one after another, like doors closing down a hall.'),
-      4: dot('half', 'It\'s a bridge. It\'s a lovely bridge. I\'m not admiring it. You\'re not admiring it.'),
+      // (halfway, the table long behind him: at the start 5-2's own lines came in over it and it was said twice; the lead, 12-22)
+      2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
+      3: petal('near', 'Somebody baked all night for this. Nobody came.'),
+      // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
       5: petal('near', 'Tally marks scratched into the silk, row after row. He doesn\'t count them. He cuts the threads.'),
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
       //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
@@ -179,11 +194,16 @@ export const WAYSIDE: Record<number, WorldWay> = {
       7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
       8: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
     },
-    // (the lead's words, 12-22: the old three were about webs and cake, said in levels with neither)
+    // (the lead's words, 12-22: the old three were about webs and cake, said in levels with neither. RULE: a line after a fall names a thing only
+    //  with `where`, so only where it is laid, or with `by`, so only when it has just hurt him; wayside.test holds it)
     hurt: [
       hDot('Ow. I felt that from up here.'),
       hDot('Shake it off, Pokey. I\'m right here.'),
       { ...hDot('That\'s one heart. You\'ve still got me.'), oneHeart: true },
+      { ...hDot('Hot! Hot! Blow on it next time.'), by: 'tea' },
+      { ...hDot('He says sorry. He doesn\'t mean it.'), by: 'tea' },
+      { ...hDot('Careful! Webs are sticky. Don\'t ask how I know.'), where: 'web' },
+      { ...hDot('Careful! Cake is sticky. Don\'t ask how I know.'), where: 'cake' },
     ],
     each: true,
   },
@@ -319,12 +339,15 @@ export function hurtLine(world: number, mini: number): WayLine | undefined {
   const h = hurtLines(world, mini)[0];
   return h && { who: h.who, text: h.text };
 }
-/** the asides a stage may say after a fall, the HURT_FLAGS' in order: one, or each of its world's (WorldWay.each) from the stage's own pick on */
-export function hurtLines(world: number, mini: number): HurtWay[] {
-  const way = WAYSIDE[world], pool = (way?.hurt ?? []).filter((h) => (h.from === undefined || mini >= h.from) && (h.to === undefined || mini <= h.to));
-  if (!pool.length) return [];
-  const at = (mini * 7 + world * 3) % pool.length;
-  return [...pool.slice(at), ...pool.slice(0, at)].slice(0, way.each ? HURT_FLAGS.length : 1);
+/** the asides a stage may say after a fall, each with its flag, in the order it says them: one, or its world's whole pool (WorldWay.each) from the
+ *  stage's own pick on, the ones that name a thing it does not lay (`things`) left out, and the ones for the thing that hurt him at the end */
+export function hurtLines(world: number, mini: number, things: readonly LaidThing[] = []): Array<HurtWay & { flag: WayFlag }> {
+  const way = WAYSIDE[world], fits = (h: HurtWay) => (h.from === undefined || mini >= h.from) && (h.to === undefined || mini <= h.to);
+  const pool = (way?.hurt ?? []).filter((h) => fits(h) && (!h.where || things.includes(h.where))).map((h) => ({ ...h, flag: way.each ? HURT_FLAGS[way.hurt.indexOf(h)] : 'H' as WayFlag }));
+  const plain = pool.filter((h) => !h.by);
+  if (!plain.length) return [];
+  const at = (mini * 7 + world * 3) % plain.length, turned = [...plain.slice(at), ...plain.slice(0, at)];
+  return way.each ? [...turned, ...pool.filter((h) => h.by)] : turned.slice(0, 1);
 }
 
 /**
@@ -392,12 +415,20 @@ export interface WayProbe {
   hurtAgoMs?: number;
   /** the hearts it took (unset: not told, one) */
   lost?: number;
+  /** what took them, where a line names it */
+  by?: HurtThing | null;
+  /** what the level lays that a line may name */
+  things?: readonly LaidThing[];
   /** the last aside after a fall was said this many ms ago (unset: none this run) */
   lastHurtMs?: number;
   shownL: boolean;
   shownH: boolean;
   shownI?: boolean;
   shownJ?: boolean;
+  shownK?: boolean;
+  shownM?: boolean;
+  shownN?: boolean;
+  shownP?: boolean;
   /** this stage hides a fern that has not been found yet, and its hint has not been given */
   fernOpen?: boolean;
   shownF?: boolean;
@@ -413,9 +444,10 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: 
     if (line) return { flag: 'F', line };
   }
   if (p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
-    const said = { H: p.shownH, I: p.shownI, J: p.shownJ }, lines = hurtLines(p.world, p.mini);
-    const k = lines.findIndex((h, i) => !said[HURT_FLAGS[i]] && (!h.oneHeart || (p.lost ?? 1) === 1));
-    if (k >= 0) return { flag: HURT_FLAGS[k], line: { who: lines[k].who, text: lines[k].text } };
+    const said: Partial<Record<WayFlag, boolean>> = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM, N: p.shownN, P: p.shownP };
+    const may = hurtLines(p.world, p.mini, p.things).filter((h) => !said[h.flag] && (!h.oneHeart || (p.lost ?? 1) === 1) && (!h.by || h.by === p.by));
+    const h = may.find((q) => q.by) ?? may[0];
+    if (h) return { flag: h.flag, line: { who: h.who, text: h.text } };
   }
   const s = stageLine(p.world, p.mini);
   if (s && !p.shownL) {

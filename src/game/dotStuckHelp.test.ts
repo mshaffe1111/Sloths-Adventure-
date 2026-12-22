@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
 import { G } from './protoStage.ts';
-import { w5Where } from './w5FindHarness.ts';
+import { raiseStump, w5Where } from './w5FindHarness.ts';
 import { recorder } from './playRecorder.ts';
 import { stuckLine } from './stuckHelper.ts';
 import { W5_STEP_HELP, W5_STEP_HELP_KEYS, W5_STEP_HELP_PAD } from './w5Lines.ts';
@@ -27,10 +27,11 @@ type Eng = { w5: unknown; guide: (text: string, s: number) => void; gameTime: nu
 
 /** a World 5 stage with such a step (w5FindHarness.ts), a player hopping at `q` again and again; Dot's guide never reports the line shown unless the test does (her setting dropped it) */
 function atStep(kind: 'step' | 'wall') {
-  const fits = (h: number) => (kind === 'step' ? h <= 100 : h > 100);
-  const at = w5Where(`a ${kind} stump`, (z) => z.w5info.stumps.some((s) => fits(s.h)));
-  const q = at.st.w5info.stumps.find((s) => fits(s.h))!;
+  const at = w5Where('a step one jump climbs', (z) => z.w5info.stumps.some((s) => s.h <= 100));
+  const low = at.st.w5info.stumps.find((s) => s.h <= 100)!;
   const sim = new RealPlay(at.id, at.seed);
+  // (the wall: the same stump raised to where only the second jump climbs it)
+  const q = kind === 'step' ? low : raiseStump(sim, low, 125);
   sim.safe = false;
   const e = sim.e as unknown as Eng;
   // (the harness turns the stuck-helper off as cosmetic, realPlay.ts: here it is what is tested)

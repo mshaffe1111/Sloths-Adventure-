@@ -84,12 +84,12 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setLightBackdrop, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { renderScenery, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { stageMade } from './creatureAnim.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { LIGHT_STEM } from './w5LightRow.ts';
-import { deepTone, drawGapMist, gapLight } from './w5GapMist.ts';
+import { deepTone, drawGapMist, dropFloor, gapLight } from './w5GapMist.ts';
 import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShadow, drawBackGlow, drawLit, drawBloom, type Rig } from './polish.ts';
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
 import { drawEagleSprite } from './eagleSprite.ts';
@@ -277,6 +277,7 @@ import { perfEnabled, perfLog, perfNote } from './perfLog.ts';
 import { dotHelp, seenSkills } from './dotGuideHelp.ts';
 import type { GuideView } from './dotGuideView.ts';
 import type { LessonPlace, LineMoment } from './dotGuide.ts';
+import { laidThings, type HurtThing, type LaidThing } from './wayside.ts';
 import { aheadZone, type AheadProbe } from './dotGuidePerch.ts';
 import { FONT_UI } from './fonts.ts';
 import { withHurtFlash, withWash } from './hurtFlash.ts';
@@ -1555,6 +1556,7 @@ export class GameEngine {
     if (this.w5?.web?.vines.length) this.vines = [...this.vines, ...this.w5.web.vines];
     this.moments.length = 0;
     this.momentAt.clear();
+    this.lineThings = laidThings(this.proto?.w5);
     this.startCast();
     // (every world, the generated stages too, Gemini G4: not Meeca's stage, the boss arenas or Dot's flight)
     this.stepHelp = !!this.w5 || (!this.proto?.meeca && !this.currentStage.arena && !this.currentStage.dot);
@@ -6845,13 +6847,18 @@ export class GameEngine {
   }
 
   /** a hit: one heart (or `amount`), a flinch and a knock back AWAY from `fromX`, where the hit came from (his back, when it is not known) */
-  private damagePlayer(amount: number, fromX?: number, hold = false) {
+  /** the thing that took his last heart, by its name in the lines (wayside.ts HurtThing); null: nothing a line names */
+  private hurtBy: HurtThing | null = null;
+  /** what this stage lays that a line after a fall may name (wayside.ts laidThings) */
+  private lineThings: readonly LaidThing[] = [];
+  private damagePlayer(amount: number, fromX?: number, hold = false, by: HurtThing | null = null) {
     const p = this.player;
     if (this.isGameOver || p.invincibleTimer > 0 || this.stompGrace > 0) return;
     if (this.w5?.miss('hurt')) return; // ENG-W5H (in a one-screen room a hurt is a miss: back at its door, no heart)
 
     this.statHeartsLost += amount;
     p.hp = Math.max(0, p.hp - amount);
+    this.hurtBy = by;
     recorder.event('hurt', p.hp);
     p.invincibleTimer = 1.2; // 1.2s invulnerability
     p.squashX = 1.3;
@@ -8874,6 +8881,8 @@ export class GameEngine {
     out.attack = p.attackType;
     out.hurt = p.invincibleTimer > 0 && p.activePowerUp !== 'invincible';
     out.hp = p.hp;
+    out.hurtBy = this.hurtBy;
+    out.things = this.lineThings;
     out.maxHp = p.maxHp;
     out.lives = this.lives;
     out.lostTo = this.lostTo;
@@ -9630,10 +9639,10 @@ export class GameEngine {
     const snap = dpr * this.zoom;
     ctx.translate(-snapCam(this.camera.x, snap) + shakeX, -snapCam(this.camera.y, snap) + shakeY);
 
-    // (ENG-LIGHT: on World 5's direct levels, what is painted behind a gap that costs sinks into mist)
+    // (ENG-LIGHT: on World 5's direct levels, what is painted behind an open drop sinks into mist)
     const lightNow = gapLight(this.currentStage, this.w5?.lightView);
     setWaterSinks(lightNow && this.w5?.lightView ? deepTone(lightNow) : null);
-    if (lightNow) drawGapMist(ctx, this.platforms, { waterY: this.currentStage.waterY, safeWater: this.currentStage.safeWater, softLand: this.softOn }, { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime);
+    if (lightNow) drawGapMist(ctx, this.platforms, dropFloor(this.currentStage), { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime);
     this.drawWaterAndFlags(ctx, world);
     // 6-8: the root wall and the hides and arches behind the climb
     if (this.proto?.stilt) drawStiltDecor(ctx, this.proto.stilt, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });
@@ -10173,6 +10182,7 @@ export class GameEngine {
     // 3. Render Foreground Foliage (Framing screen edges)
     const bloom = !!rig && this.quality === 0 && polishTier() === 0;
     let veilVignette: HTMLCanvasElement | null = null;
+    let washVignette: ReturnType<typeof takeVignetteUnder> = null;
     setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
     if (lair) drawLairFront(ctx, lair, lairView, this.gameTime);
     // 3-10's last phase: the cave goes dark, so the Prowler (faintly, and lit as he winds up) and his eyes are drawn back over it
@@ -10187,10 +10197,12 @@ export class GameEngine {
       // (a frame the dark veil is drawn over, with nothing of the screen's own between the two but the overlay's weather: the veil carries
       // the edge vignette under it, one full-screen picture a frame where there were two; zoneArt.ts drawDarkness `under`)
       if (this.darkShow > 0.01 && !bloom && !this.w5 && this.drowsyShow <= 0.01) veilVignette = takeVignette(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
+      // (World 5's light row lays its wash straight over it: one picture of the two)
+      else if (!bloom && this.w5?.lightView) washVignette = takeVignetteUnder(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
       renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
     }
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
-    this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.camera);
+    this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.camera, washVignette);
     drawDrowsyVeil(ctx, this.camera.viewportWidth, this.camera.viewportHeight, Math.max(this.drowsyShow, this.w5?.veil ?? 0), this.gameTime);
     if (this.w5) {
       ctx.save();
@@ -10646,6 +10658,7 @@ export class GameEngine {
         if (this.isGameOver) return;
         this.statHeartsLost++;
         p.hp = Math.max(0, p.hp - 1);
+        this.hurtBy = null;
         recorder.event('hurt', p.hp);
         if (p.hp <= 0) this.loseLife('hurt');
       },
@@ -10700,6 +10713,7 @@ export class GameEngine {
         if (this.isGameOver) return;
         this.statHeartsLost++;
         p.hp = Math.max(0, p.hp - 1);
+        this.hurtBy = null;
         recorder.event('hurt', p.hp);
         if (p.hp <= 0) this.loseLife('hurt');
       },
@@ -12251,7 +12265,7 @@ export class GameEngine {
         if (this.stageHint?.text === text) this.clearGuide();
       },
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
-      hurt: () => this.damagePlayer(1), // ENG-W5G: hot tea
+      hurt: () => this.damagePlayer(1, undefined, false, 'tea'), // ENG-W5G: hot tea
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
       rescue: () => {
         p.crittersRescued++;

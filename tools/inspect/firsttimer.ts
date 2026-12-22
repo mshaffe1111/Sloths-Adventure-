@@ -138,7 +138,7 @@ import { eyeOf } from './timingEye.ts'; // a human eye on World 5's timed pieces
 import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
 import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts'; // (ENG-W5H)
-import { carriedOver, leapable, tallBetween } from './leap.ts'; // (ENG-W5H)
+import { carriedOver, leapable, LEAST, tallBetween } from './leap.ts'; // (ENG-W5H)
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 import { chairParts, CHAIRS, ladderDir, type ChairStretch, type StretchState } from '../../src/game/w5Chairs.ts'; // ENG-W5C
@@ -435,7 +435,7 @@ const MOON_HOP = { beat: 0.78, quick: 0.6, before: 0.2, after: 0.5, lip: 12, aim
  * it (the lead: it changes no live run). `most`: the widest it tries (px); `least`: a shorter gap is a jump's business
  */
 export const LEAP_SKILL = { on: true, from: 5 };
-const LEAP = { least: 200, most: 720, top: 0.4, hold: 0.3, run: 120, lip: 10, err: { KID: 0.12, ADULT: 0.05 } } as const;
+const LEAP = { least: LEAST, most: 720, top: 0.4, hold: 0.3, run: 120, lip: 10, err: { KID: 0.12, ADULT: 0.05 } } as const;
 /** roomPad: a next place this far up (px) is a tall jump; a plain hop's height, drop and gap (px; flown: logs/rise.txt) */
 const ROOM_HOP = { step: 16, tall: 105, up: 102, down: 170, gap: 90, /** how far round him he looks for steps (px) */ near: 460 } as const;
 // ── /ENG-W5H ──
@@ -2221,8 +2221,40 @@ export interface RunOptions {
  * leaf line teaches the leaf, and a later stage of its world that never says "leaf" (4-6) still rides on it. Only moves: a stage's own
  * situational words (hide, still, freeze, low, trap) stay its own, said where they are needed. The stage that teaches a move still learns
  * it from its own line (nothing before it in its world names it). Cached per stage and setting.
+ *
+ * FROM WORLD 5 ON he also brings the jumps the worlds BEFORE his taught (`EARLIER_WORLDS_FROM`, `EARLIER_MOVES`; the lead, 12-22): a person at 5-1 has played four of
+ * them. By his own world's lines alone the double was his only while an earlier level of World 5 happened to say it in words moveOf knows; 5-1 to
+ * 5-4 were rewritten, and every bot came to 5-3 not knowing the double (5 tries lost there for the adult, 1.5 with it). Worlds 1 to 4 read their
+ * own world only, as before: their runs are the ones calibrated to the testers, and not one moves. A piece's toy (no level of the game's list, laid
+ * on a world's numbers) reads as before too: it proves what the piece asks. A level
+ * played on a toy's number until it has its own passes `knows: taughtBefore('5-9', setting)`.
  */
 const TAUGHT = new Map<string, readonly string[]>();
+const EARLIER_WORLDS_FROM = 5;
+/** of what they taught, the moves he is handed: the jumps. NOT the leaf yet: with it in hand he opened it at every let-go and sailed over the leaves
+ *  he should land on (5-4, put past a spot in 8 plays of 8, 0 without: ENG-WATCH3). It comes when he opens it only for a footing out of reach
+ *  without it; until then he has it where a line of World 5 itself asks for it */
+const EARLIER_MOVES: ReadonlySet<string> = new Set(['double', 'jump']);
+/** the moves these stages' own lines teach (firsttimerKnows.test.ts) */
+function movesSaid(cs: readonly LevelConfig[], setting: 'easy' | 'normal', out: Set<string>): void {
+  for (const c of cs) {
+    const st = generateStage({ ...c, unlocked: true }, setting) as { proto?: { hints?: readonly { text: string }[] } };
+    for (const h of st.proto?.hints ?? []) {
+      const m = moveOf(h.text)?.move;
+      if (m) out.add(m);
+    }
+  }
+}
+/** what a whole world teaches, once a run of the tools */
+function worldTeaches(world: number, setting: 'easy' | 'normal'): readonly string[] {
+  const key = `world ${world}|${setting}`, hit = TAUGHT.get(key);
+  if (hit) return hit;
+  const out = new Set<string>();
+  movesSaid(generateAllLevels().filter((c) => c.worldIndex === world && !c.secret), setting, out);
+  const list = [...out].sort();
+  TAUGHT.set(key, list);
+  return list;
+}
 export function taughtBefore(id: string, setting: 'easy' | 'normal'): readonly string[] {
   const key = `${id}|${setting}`;
   const hit = TAUGHT.get(key);
@@ -2231,14 +2263,9 @@ export function taughtBefore(id: string, setting: 'easy' | 'normal'): readonly s
   try { me = levelConfig(id); } catch { me = undefined; }
   const out = new Set<string>();
   if (me && !me.secret) {
-    for (const c of generateAllLevels()) {
-      if (c.worldIndex !== me.worldIndex || c.secret || c.miniIndex >= me.miniIndex) continue;
-      const st = generateStage({ ...c, unlocked: true }, setting) as { proto?: { hints?: readonly { text: string }[] } };
-      for (const h of st.proto?.hints ?? []) {
-        const m = moveOf(h.text)?.move;
-        if (m) out.add(m);
-      }
-    }
+    const { worldIndex, miniIndex } = me;
+    movesSaid(generateAllLevels().filter((c) => c.worldIndex === worldIndex && !c.secret && c.miniIndex < miniIndex), setting, out);
+    if (worldIndex >= EARLIER_WORLDS_FROM && generateAllLevels().some((c) => c.id === id)) for (let w = 1; w < worldIndex; w++) for (const m of worldTeaches(w, setting)) if (EARLIER_MOVES.has(m)) out.add(m);
   }
   const list = [...out].sort();
   TAUGHT.set(key, list);
@@ -8933,7 +8960,7 @@ export class FirstTimerRun {
     if (((this.e.w5 as { rude?: { view: { under: number } } | null } | null | undefined)?.rude?.view.under ?? -1) >= 0) { this.roomSteps = null; return null; }
     const rooms = (this.e.w5 as { rooms?: W5Rooms | null } | null | undefined)?.rooms;
     const p = this.sim.p;
-    if (!MOON_SKILL.steps || (!rooms && !this.leaps.length) || rooms?.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
+    if (!MOON_SKILL.steps || (!rooms && !this.leaps.some((q) => p.x > Math.min(q.x0, q.x1) - LEAP.most && p.x < Math.max(q.x0, q.x1) + LEAP.most)) || rooms?.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
     const r = rooms?.row.rooms[rooms.at];
     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
     const run = this.roomSteps;
@@ -9010,7 +9037,7 @@ export class FirstTimerRun {
   /** LEAP_SKILL: the leaps on his traced way (from a lip to where it lands), and the one he is on: when he left (his clock), when his second
    *  press comes (s after), whether it has, and the way */
   private leaps: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
-  private leap: { q: { x0: number; y0: number; x1: number; y1: number }; dir: -1 | 1; at: number; second: number; two: boolean; back: boolean } | null = null;
+  private leap: { q: { x0: number; y0: number; x1: number; y1: number }; dir: -1 | 1; at: number; second: number; two: boolean; back: boolean; since: number } | null = null;
   private leapFrom: object | null = null;
   private leapTries = 0;
   /** LEAP_SKILL is on for this stage: a hand-laid one, from World 5 on */
@@ -9058,9 +9085,10 @@ export class FirstTimerRun {
     if (left > 300 || !this.leapOver(q, lip)) return null;
     // (a few steps back, as far as the ledge and a room's side let him)
     const run = Math.min(LEAP.run, here.width - 44);
-    this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200 };
+    this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200, since: this.t };
     const me = this.leap;
-    if (me.back) { if (left < run) return on(-dir as -1 | 1); me.back = false; }
+    // (something stands behind him, a parked trolley: he goes from where he is)
+    if (me.back) { if (left < run && !(this.t - me.since > 0.4 && Math.abs(p.vx) < 5)) return on(-dir as -1 | 1); me.back = false; }
     if (left > LEAP.lip) return on(dir);
     // (a tier bot presses as the testers of its tier did, dbl2Q, their own spread; the kid and the adult miss the top by `err`. A leap he has missed he
     //  times better: each miss halves the error)

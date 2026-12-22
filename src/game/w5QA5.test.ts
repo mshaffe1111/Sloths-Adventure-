@@ -85,7 +85,7 @@ test('World 5\'s jumping spiders: a clean stomp beats one, and a jump over one, 
   assert.equal(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, sp), null, 'a spider elsewhere');
   assert.deepEqual(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, { ...sp, stompable: true }), { kind: 'stomp', damage: 1 });
   let runs = 0, hits = 0, beaten = 0;
-  for (const id of ['5-2', '5-3'] as const) {
+  for (const id of ['5-5'] as const) {
     const base = new RealPlay(id, 1);
     const spiders = (base.e.enemies as Enemy[]).filter((e) => e.type === 'spider');
     assert.ok(spiders.length > 0, `${id}: no spider to test`);
@@ -236,16 +236,16 @@ test('5-5: while the pouch scene plays, Dot\'s bubble keeps off Pokey and off ev
   }
 });
 
-// ───────────────────────────── 6. 5-4's words ─────────────────────────────
+// ───────────────────────────── 6. the silk's words ─────────────────────────────
 
-test('5-4: the silk is taught in silk words, and the let-go follows the grab at once, while he swings', () => {
-  const l = engineGuideLine(W5_TEACH.silk, '5-4', { dot: true })!;
+test('the silk he swings on (5-5\'s, since 5-4 is a direct level) is taught in silk words, and the let-go follows the grab at once, while he swings', () => {
+  const l = engineGuideLine(W5_TEACH.silk, '5-5', { dot: true })!;
   assert.ok(/silk/i.test(l.text) && !/vine/i.test(l.text), l.text);
   assert.ok(l.next && l.next.text.split(/\s+/).length <= 8, l.next?.text);
   // (urgent: no breath before it; QA v198 let go in the first sweet spot and the line came after)
   assert.equal(l.next!.kind, 'must');
   // the vine lesson ("Flick up into the vine to grab it") never comes at a silk line
-  const sim = new RealPlay('5-4', 1);
+  const sim = new RealPlay('5-5', 1);
   const first = sim.vines.filter((v) => v.silk).sort((a, b) => a.x - b.x)[0];
   const lessons: string[] = [];
   sim.e.callbacks.onLesson = (id: string) => lessons.push(id);
