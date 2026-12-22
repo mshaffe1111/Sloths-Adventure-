@@ -18,7 +18,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { cloth: '5-50', butlers: '5-51', flower: '5-51', tugs: '5-52', camp: '5-53', tree: '5-54', tea: '5-65' };
+const TOYS = { cloth: '5-50', butlers: '5-51', flower: '5-51', tugs: '5-52', camp: '5-53', tree: '5-54', tea: '5-49' };
 const toyId = TOYS[toyName];
 
 const up = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.ok, () => false);

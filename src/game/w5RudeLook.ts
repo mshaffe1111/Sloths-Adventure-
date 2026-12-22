@@ -41,7 +41,7 @@ function sheet(url: string) {
   };
 }
 const painted = RUDE_URL ? sheet(RUDE_URL) : null;
-const crate = sheet(DRESS_URL);
+const chestArt = sheet(DRESS_URL);
 const falls = sheet(W4_FALLS_URL);
 const ribbon = sheet(new URL('../assets/items/ribbon.webp', import.meta.url).href);
 const scroll = sheet(new URL('../assets/items/scroll.webp', import.meta.url).href);
@@ -159,8 +159,8 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
     steamPuff(c, 0, -10, o.hot ? 0.85 : 0.45, o.t ?? 0, o.hot ? 0.75 : 0.5, 0);
     return !!pic;
   },
-  chest: (c) => part(c, crate(), DRESS_FRAMES.w10Crate, TUG.chestW, TUG.chestH),
-  drawerOut: (c) => part(c, crate(), DRESS_FRAMES.w10Crate, TUG.w, TUG.h),
+  chest: (c) => part(c, chestArt(), DRESS_FRAMES.w10Crate, TUG.chestW, TUG.chestH),
+  drawerOut: (c) => part(c, chestArt(), DRESS_FRAMES.w10Crate, TUG.w, TUG.h),
   ribbon: (c, o) => {
     const im = ribbonCut();
     if (!im) return false;
@@ -259,12 +259,12 @@ export function drawRude(ctx: CanvasRenderingContext2D, n: RudeFrame, x: number,
   return ok;
 }
 /** start the sheets a stage's rude pieces need (its start), so none pops in */
-export function warmRude(need: { tea?: boolean; guard?: boolean; crate?: boolean; note?: boolean; ribbon?: boolean }): void {
+export function warmRude(need: { tea?: boolean; guard?: boolean; chestArt?: boolean; note?: boolean; ribbon?: boolean }): void {
   w5ArtReady();
   painted?.();
   if (need.guard) SOLDIER_CLIPS.ready();
   if (need.tea) falls();
-  if (need.crate) crate();
+  if (need.chestArt) chestArt();
   if (need.note) scroll();
   if (need.ribbon) ribbon();
 }

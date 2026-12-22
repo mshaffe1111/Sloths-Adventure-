@@ -9,7 +9,7 @@
  *   5-52 `?fixture=tugs`     a drawer as the step to a high ledge; a cloth whipped off its table, the step to a higher one; a ribbon she won't pull;
  *                            the trolley on its silk rail, ridden over a gap
  *   5-53 `?fixture=camp`     the pot with his name, four sleepers in a ring and the empty chair with the note under the bell, up a tall bank
- *   5-65 `?fixture=tea`      hot tea on the road, then a butler over a trolley's rail: duck on the tray
+ *   5-49 `?fixture=tea`      hot tea on the road, then a butler over a trolley's rail: duck on the tray
  *   5-54 `?fixture=tree`     the tree with three ways up: two storeys, each climbed by a net, a vine or boughs, all three back to the one trunk
  *
  * (5-50 and 5-51 have 250 px of earth under the road: with more, a sideways phone sets the road so high that the HUD's plank covers the butler.)
@@ -77,7 +77,7 @@ export function railTeaLayout(_s: Setting, at = 0, hot = true): DirectLayout {
   };
 }
 
-export const TEA_TOY = '5-65';
+export const TEA_TOY = '5-49';
 /** HOT TEA on the road, then a butler over a rail with the same hot tea */
 export const TEA_ROW = { y: 900, width: 4400, range: { x0: 800, x1: 1250 }, perch: 715, flag: 2060, gap: { x0: 2600, x1: 3320 }, butler: 2960, exit: 4100 } as const;
 export function teaToyLayout(_s: Setting): DirectLayout {
@@ -140,7 +140,8 @@ export function campToyLayout(_s: Setting): DirectLayout {
 export const TREE_TOY = '5-54';
 /** two storeys, `rise` apart. On each: a net at the trunk's left, a vine up the trunk, boughs at its right; each ends on that storey's deck, which is the
  *  trunk's. From the net's left side to the first bough's right end is 435 px: all three ways on one UPRIGHT phone's screen (about 440 px across). The first bough
- *  stands under the deck; the way goes out round the deck's end and up. The second storey's net hangs over the first deck (never boughs over a net: a hop
+ *  stands under the deck, the second out past it, the third back over the first and up through the deck: a slip lands him on the bough below, never far down
+ *  (levelCheck.ts walk-under, ENG-AIRREACH; a small bough made 50 deep instead is painted as a floating stump). The second storey's net hangs over the first deck (never boughs over a net: a hop
  *  there takes the net, a jump being Up too). Its config travels UP */
 export const TREE_ROW = {
   width: 2900, height: 1900, ground: 1500, rise: 350, spawn: 160, exit: 1420,
@@ -148,7 +149,7 @@ export const TREE_ROW = {
   at: 1180, decks: [{ x0: 0, x1: 330 }, { x0: 120, x1: 330 }], vines: [165, 205],
   net: { w: 110, over: 70 },
   /** the boughs, lowest first: from the trunk's left side, and how far under the deck */
-  boughs: [{ x0: 235, x1: 325, under: 255 }, { x0: 345, x1: 445, under: 165 }, { x0: 450, x1: 550, under: 80 }],
+  boughs: [{ x0: 235, x1: 325, under: 255 }, { x0: 345, x1: 445, under: 165 }, { x0: 235, x1: 325, under: 80 }],
 } as const;
 export function treeToyLayout(_s: Setting): DirectLayout {
   const T = TREE_ROW;
