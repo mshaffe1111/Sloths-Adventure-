@@ -134,7 +134,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
     S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
     S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
-    S('relic_hunt', 'Where She Ran', 'She got away from them here, for one night. Follow where she ran.'),
+    S('sprint', 'No Tea, Thank You', "Nobody can offer you tea if you're under the table."),
     S('stealth', "Don't Touch the Silk", 'Every thread hums. Keep out of sight.'),
     S('ascent', 'Up the Bloom Trees', 'Climb the bloom trees above the webs.'),
     S('gauntlet', "The Queen's Garden", "Fight through the Queen's garden and reach the shrine."),
