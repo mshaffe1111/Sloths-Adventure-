@@ -162,12 +162,12 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 2 THE SAG: down the bend to where the first sleeper sat, and up; or straight over him
   storey('2 the sag', 2050,
-    [[0, 290, 0], ...bend([400, -12], [760, -84]), [760, 1080, -96], [1195, 1255, -72], ...bend([1255, -72], [1350, -48]), [1470, 1590, -20], [1675, 2050 + OUT_LEFT, 0]],
+    [[0, 290, 0], ...bend([400, -12], [760, -84]), [760, 1080, -96], [1195, 1255, -72], ...bend([1255, -72], [1470, -20]), [1470, 1590, -20], [1675, 2050 + OUT_LEFT, 0]],
     [[700, 900, 25], [1030, 1375, 35]],
     (q) => ({
       sleepers: [{ x: q.x(990), floor: q.y(-96), face: q.back }],
       says: [q.say(740, -65, 'Dot', 'sleep'), q.say(1090, -65, 'Pokey', 'sleep2'), q.say(1760, 0, 'Pokey', 'bell')],
-      petals: [...q.pet([345], 100), ...q.hi([965], 100), ...q.hi([1130], 60), ...q.pet([1410], 110), ...q.pet([1640], 100)],
+      petals: [...q.pet([345], 100), ...q.hi([965], 100), ...q.hi([1130], 60), ...q.pet([1640], 100)],
       flags: q.flag(200, 1790),
     }));
 
