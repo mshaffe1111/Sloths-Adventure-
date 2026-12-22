@@ -232,13 +232,13 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     m.tower = { P, Q, R, R2, T };
     return {
       floors: [...(u.floors ?? []), ...(easy ? [moss(at(228), at(318), y + 55)] : []), bough(at(W), at(902), P), { ...bough(at(807), at(902), P - 95), thin: 95 }, bough(at(W), at(787), Q),
-        bough(at(-420), at(0), R), { ...bough(at(-420), at(-290), R - 95), thin: 95 }, bough(at(-275), at(-205), R - 192), bough(at(-205), at(H), R2), bough(at(H + 606), at(1032), T)],
+        bough(at(-420), at(0), R), { ...bough(at(-420), at(-290), R - 95), thin: 95 }, bough(at(-275), at(-205), R - 192), { ...bough(at(-205), at(H), R2), thin: 58 }, bough(at(H + 606), at(1032), T)],
       climbs: u.climbs,
       silkLines: [{ id: 'again', x: m.again, top: T + 30, bottom: Q - 125 }, { id: 'homebell', x: at(H - 80), top: R2 - 325, bottom: R2 - 125 }],
       pads: [
         { id: 'bell', ring: { line: 'doorbell' }, at: leaves(at, 66, [106, 114, 108, 110], TUNE_54.bell, y + HOME) },
-        { id: 'back', echo: 'bell', ring: { line: 'again' }, at: leaves((dx) => at(W - dx), 66, [92, 132, 90, 124], TUNE_54.bell, Q + HOME).map(({ x: a, y: b }) => ({ x: a, y: b })) },
-        { id: 'home', ring: { line: 'homebell' }, at: leaves(at, H + 66, [92, 136, 90, 122], TUNE_54.home, R2 + HOME) },
+        { id: 'back', echo: 'bell', ring: { line: 'again' }, at: leaves((dx) => at(W - dx), 66, [104, 122, 104, 108], TUNE_54.bell, Q + HOME).map(({ x: a, y: b }) => ({ x: a, y: b })) },
+        { id: 'home', ring: { line: 'homebell' }, at: leaves(at, H + 66, [104, 126, 104, 106], TUNE_54.home, R2 + HOME) },
       ],
       flags: [f(at(W + 38), Q), f(at(H - 40), R2)],
       figures: [{ name: 'seamstress', x: at(700), floor: P, facing: 1, size: 124 }], // (her back to him, knitting: he creeps past)
