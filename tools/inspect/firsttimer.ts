@@ -8576,7 +8576,11 @@ export class FirstTimerRun {
         else return { up: true };
       }
       if (b.phase === 'climb') {
-        if (p.climbing) return { up: true };
+        // (he leans to the ledge he is climbing to: with a stick held at the top the vault goes the way it is held (engine.ts, Natural
+        //  Exit A). He walked back to this climb from the ledge's side, and the kid's and the adult's late lift-off re-arms every frame
+        //  (thumbify), so that walk's steer was held all the way up and threw him off the climb's far side, back down to its foot: the
+        //  tower's moves toy, x 4141, three times, rescued; 4-9 kid Normal 8. The steer to the ledge came only after the vault: ENG-BOTS2)
+        if (p.climbing) return { up: true, ...side(b.ledge) };
         b.phase = 'off';
       }
       // (off the top: onto the ledge, then he is back on it and goes on)

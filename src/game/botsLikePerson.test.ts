@@ -11,6 +11,8 @@
  *   6. crumbling stepping stones (4-9's ring 2), told of the leaf: he lets the leaf go over the stone he lands on (leafDrop).
  *   7. a moss run's dip before its lip (4-7's last run): riding it forward is never a fall back (mossRide). On a line with no moss in the
  *      engine (moss is 4-7's piece) the toy has nothing to ride and is skipped.
+ *   8. (ENG-BOTS2) backing out by a climb whose ledge stands on the side he walked back from (the tower's moves toy, 4-9): he leans to that
+ *      ledge as he climbs and tops out on it the first time, never off the climb's far side (backOutStep).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -75,6 +77,53 @@ for (const [name, who] of WHO) {
       assert.ok(r.backOuts >= 1, `seed ${seed}: never backed out (x ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)}; stuck ${JSON.stringify(r.stuck)})`);
       assert.ok(top > 3200, `seed ${seed}: never up on the storey past the pillar (furthest up there x ${Math.round(top)}; now ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)})`);
       assert.equal(r.stuck.filter((s) => s.rescued).length, 0, `seed ${seed}: rescued ${JSON.stringify(r.stuck)}`);
+    }
+  });
+}
+
+/**
+ * The tower's moves toy, ring 3 under ring 4 (spireMovesHarness.ts), and 4-9's x 27,750: a miss sets him down on the floor under the way
+ * on, and the only climb back up stands just before the START of the ledge over him, nothing on its other side. He walks back to it from
+ * the ledge's side; a stick still held that way at the top vaults him off the far side, back to its foot (ENG-BOTS2: three times, rescued).
+ */
+const FAR_SIDE = (mirror: boolean) => {
+  const W = 4000, m = (x: number, w = 0) => (mirror ? W - x - w : x);
+  return {
+    platforms: [block(1, 0, Y, W, 600), block(2, m(1120, 2400), Y - 270, 2400)],
+    vines: [trunk(10, m(1100), Y - 270, Y)],
+    route: [
+      ...Array.from({ length: 30 }, (_, i) => ({ x: m(380 + i * 24), y: Y })), ...Array.from({ length: 11 }, (_, i) => ({ x: m(1100), y: Y - 24 * (i + 1) })),
+      ...Array.from({ length: 98 }, (_, i) => ({ x: m(1124 + i * 24), y: Y - 270 })),
+    ],
+    from: m(1900), way: mirror ? -1 : 1, climb: m(1100),
+  };
+};
+for (const [name, who] of WHO) for (const mirror of [false, true]) {
+  test(`${name}: backing out by a climb whose ledge is on the side he came from (${mirror ? 'left' : 'right'}), he tops out on the ledge the first time`, () => {
+    for (const seed of [1, 2, 3, 4]) {
+      const T = FAR_SIDE(mirror);
+      const r = new FirstTimerRun('1-1', seed, who, { route: T.route, cap: 14, rescueAfter: 1000 });
+      r.sim.bare(T.platforms, T.vines);
+      (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+      (r as unknown as { learned: Set<string> }).learned.add('glide');
+      r.sim.stand(T.from, Y);
+      // (his place on the way: the ledge over him, where he fell from)
+      r.prog.cur = r.prog.hi = r.prog.best = T.route.findIndex((q) => q.y === Y - 270 && Math.abs(q.x - T.from) <= 12);
+      let climbs = 0, was = false, wrong = 0;
+      const frame = r.sim.frame.bind(r.sim);
+      r.sim.frame = (pad) => {
+        frame(pad);
+        const p = r.sim.p;
+        if (p.climbing && !was) climbs++;
+        was = !!p.climbing;
+        if (climbs && !p.climbing && (p.x - T.climb) * T.way < -8) wrong++;
+      };
+      r.play();
+      const at = `x ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)}; stuck ${JSON.stringify(r.stuck)}`;
+      assert.equal(wrong, 0, `seed ${seed}: ${wrong} frames off the climb's far side (${climbs} climbs; ${at})`);
+      assert.equal(climbs, 1, `seed ${seed}: ${climbs} climbs (${at})`);
+      assert.equal(r.backOuts, 1, `seed ${seed}: ${r.backOuts} back-outs (${at})`);
+      assert.equal(r.stuck.filter((q) => q.rescued).length, 0, `seed ${seed}: rescued (${at})`);
     }
   });
 }
