@@ -1,0 +1,27 @@
+e27de5c57a6af8dc731b207fff0f378d82a91232
+WHAT 5-1 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 5, 142.1 s): 1, 6 s in all, 4% of the level
+   x 46 -> 1549 (y 782 -> 1031): 1494 px, 5.6 s; from the start to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 1 to 2: TOO EASY; got there 12/12, put past a spot in 0
+   adult     0 (0-0)  target 0 to 1: OK; got there 12/12, put past a spot in 0
+   child     0 (0-1); got there 12/12, put past a spot in 0; where: x 28339-28339 50% (soft fall, set back 1); x 25881-25881 50% (soft fall, set back 1)
+   middle    0 (0-1); got there 12/12, put past a spot in 0; where: x 25881-25881 100% (soft fall, set back 2)
+   expert    0 (0-0); got there 12/12, put past a spot in 0
+3. THE CRUX (every bot): x 25881-25881, 3 tries in 60 plays (soft fall, set back 3); 81% through the level; 7.5 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 5, 141.8 s): 1, 6 s in all, 4% of the level
+   x 46 -> 1549 (y 782 -> 1031): 1494 px, 5.6 s; from the start to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there 12/12, put past a spot in 0
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     0 (0-1); got there 12/12, put past a spot in 0; where: x 25881-25881 100% (soft fall, set back 1)
+   middle    0 (0-0); got there 12/12, put past a spot in 0
+3. THE CRUX (every bot): x 25881-25881, 1 tries in 48 plays (soft fall, set back 1); 81% through the level; 6.6 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s
+
+EXIT 0
