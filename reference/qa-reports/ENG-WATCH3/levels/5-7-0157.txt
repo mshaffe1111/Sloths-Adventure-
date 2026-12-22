@@ -1,0 +1,31 @@
+68e74adfe6c116da17229ddbd4e01431edc94f04
+WHAT 5-7 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 11, 136.3 s): 2, 6 s in all, 4% of the level
+   x 483 -> 854 (y 5900 -> 5541): 716 px, 2.9 s; from the start to jump over a drop; in 2 of 12 plays
+   x 1809 -> 2636: 828 px, 3.2 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid     1.5 (0-3)  target 5: TOO EASY, of 19 in all 10 a storey climbed again; got there 12/12, put past a spot in 0; where: x 2051-2357 53% (a storey lost, climbed again (stepped off) 6, a storey lost, climbed again (jumped) 4); x 3780-3780 42% (soft fall, set back 8); x 20-20 5% (soft fall, set back 1)  <- one spot takes more than half
+   adult     0 (0-2)  target 2: TOO EASY, of 5 in all 2 a storey climbed again; got there 12/12, put past a spot in 0; where: x 3780-3780 40% (soft fall, set back 2); x 2051-2065 40% (a storey lost, climbed again (jumped) 2); x 20-20 20% (soft fall, set back 1)
+   child     0 (0-3), of 8 in all 6 a storey climbed again; got there 12/12, put past a spot in 0; where: x 1800-2072 25% (a storey lost, climbed again (stepped off) 1, a storey lost, climbed again (jumped) 1); x 1631-2057 25% (a storey lost, climbed again (stepped off) 1, a storey lost, climbed again (jumped) 1); x 1379-1379 13% (a storey lost, climbed again (jumped) 1)
+   middle    0 (0-1), of 2 in all 2 a storey climbed again; got there 12/12, put past a spot in 0; where: x 1534-1534 50% (a storey lost, climbed again (jumped) 1); x 2072-2072 50% (a storey lost, climbed again (stepped off) 1)
+   expert    0 (0-1), of 2 in all 2 a storey climbed again; got there 12/12, put past a spot in 0; where: x 1815-2173 100% (a storey lost, climbed again (jumped) 2)
+3. THE CRUX (kid and adult): x 2051-2357, 12 tries in 24 plays (a storey lost, climbed again (jumped) 6, a storey lost, climbed again (stepped off) 6); 83% through the level; 5.1 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 3, 131.8 s): 4, 15 s in all, 12% of the level
+   x 2299 -> 1241: 1062 px, 4.3 s; from jump over a drop to tugs; in 8 of 12 plays
+   x 3025 -> 2372 (y 2482 -> 2151): 956 px, 4 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 1541 -> 2400: 860 px, 3.9 s; from tugs to jump over a drop; in 12 of 12 plays
+   x 1813 -> 2632: 819 px, 3.1 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 0 to 1: OK, of 1 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: x 1092-1092 100% (a storey lost, climbed again (stepped off) 1)
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     0 (0-1), of 1 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: x 896-896 100% (a storey lost, climbed again (jumped) 1)
+   middle    0 (0-1), of 2 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: x 1814-1814 50% (a storey lost, climbed again (jumped) 1); x 20-20 50% (soft fall, set back 1)
+3. THE CRUX (kid and adult): x 1092-1092, 1 tries in 24 plays (a storey lost, climbed again (stepped off) 1); 15% through the level; -0.5 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s
+
+EXIT 0

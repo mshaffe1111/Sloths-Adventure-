@@ -1,0 +1,28 @@
+b4f80bc1c583394677c902541cbcd7a7146e42a8
+WHAT 5-9 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 8, 135.7 s): 2, 8 s in all, 6% of the level
+   x 163 -> 998: 825 px, 3.4 s; from the start to chairs that follow; in 12 of 12 plays
+   x 4114 -> 6752 (y 2283 -> 909): 2638 px, 4.4 s; from jump over a drop to the end; in 5 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       2 (1-5)  target 5 to 6: TOO EASY, of 28 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: room round, x 3810-4151 46% (sent back to the room's door: fall 12, sent back to the room's door: pour 1); room answer, x 2218-2232 29% (sent back to the room's door: fall 8); room view1, x 2455-2620 11% (sent back to the room's door: fall 3)
+   adult     2 (1-3)  target 2 to 3: OK, of 25 in all 4 a storey climbed again; got there 12/12, put past a spot in 0; where: room round, x 4151-4151 48% (sent back to the room's door: fall 12); room cloth, x 1952-1970 24% (sent back to the room's door: pour 6); room answered, x 6438-6674 16% (a storey lost, climbed again (the floor went) 2, a storey lost, climbed again (jumped) 2)
+   child     4 (1-8), of 51 in all 3 a storey climbed again; got there 12/12, put past a spot in 0; where: x 4162-4170 22% (soft fall, set back 11); room cloth, x 1852-2109 20% (sent back to the room's door: pour 10); room empty, x 3543-3543 14% (sent back to the room's door: sit 7)
+   middle  1.5 (0-5), of 24 in all 4 a storey climbed again; got there 12/12, put past a spot in 0; where: room answer, x 2222-2232 21% (sent back to the room's door: fall 5); room cloth, x 1961-2109 21% (sent back to the room's door: pour 5); room view1, x 2614-2622 17% (sent back to the room's door: fall 4)
+   expert  3.5 (0-6), of 37 in all 4 a storey climbed again; got there 12/12, put past a spot in 0; where: room view1, x 2609-2622 27% (sent back to the room's door: fall 10); room cloth, x 1852-1970 24% (sent back to the room's door: pour 9); room answer, x 2222-2233 19% (sent back to the room's door: fall 7)
+3. THE CRUX (kid and adult): room round, x 3810-4151, 25 tries in 24 plays (sent back to the room's door: fall 24, sent back to the room's door: pour 1); 64% through the level; 13.3 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 11, 124.6 s): 1, 4 s in all, 3% of the level
+   x 163 -> 991: 819 px, 3.5 s; from the start to chairs that follow; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       1 (1-3)  target 0 to 1: OK; got there 12/12, put past a spot in 0; where: room answered, x 6594-6604 67% (sent back to the room's door: fall 12); room view1, x 2469-2622 17% (sent back to the room's door: fall 3); room answer, x 2226-2233 17% (sent back to the room's door: fall 3)  <- one spot takes more than half
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     5 (3-10), of 65 in all 16 a storey climbed again; got there 12/12, put past a spot in 0; where: x 1270-1270 23% (a storey lost, climbed again (let go) 15); room view1, x 2466-2622 22% (sent back to the room's door: fall 14); room answered, x 6590-6623 18% (sent back to the room's door: fall 11, a storey lost, climbed again (the floor went) 1)  <- 8 tries at one spot in one play (5 at most)
+   middle    1 (0-9), of 23 in all 5 a storey climbed again; got there 12/12, put past a spot in 1; where: x 4162-4170 35% (soft fall, set back 7, soft fall, set back, PUT PAST: the bot could not do it 1); x 1270-1270 17% (a storey lost, climbed again (let go) 4); room view1, x 2609-2622 17% (sent back to the room's door: fall 4)  <- 8 tries at one spot in one play (5 at most)
+3. THE CRUX (kid and adult): room answered, x 6594-6604, 12 tries in 24 plays (sent back to the room's door: fall 12); 91% through the level; 25.3 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s
+
+EXIT 0

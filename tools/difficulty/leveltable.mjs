@@ -41,12 +41,16 @@ for (const lv of levels) {
     for (const base of set) {
       if (/moon/.test(base) && !fs.existsSync(path.join(wt, 'src/game/w5Moon.ts'))) continue;
       const hand = base.replace(/\.patch$/, `.${lv}.patch`), p = fs.existsSync(hand) ? hand : base;
+      // (inside this head already: nothing to lay)
+      if (fs.statSync(p).size && spawnSync('git', ['apply', '-R', '--check', p], { cwd: wt }).status === 0) continue;
       if (lay(p)) { on.push(p); git(wt, 'add', '-A', 'src', 'tools'); } else { off.push(path.basename(p)); clear(); for (const q of on) { lay(q); git(wt, 'add', '-A', 'src', 'tools'); } }
     }
     return off;
   };
   // (the newer cut first; the older one only where the newer does not go on whole and the older does better)
-  const sets = [list(arg('--patch-new', '')), list(arg('--patch', ''))].filter((q) => q.length);
+  // (a head with J5 in it has the eye and the rest inside: only what came after, `--patch-j5`)
+  const j5 = fs.existsSync(path.join(wt, 'tools/inspect/timingEye.ts'));
+  const sets = (j5 ? [list(arg('--patch-j5', ''))] : [list(arg('--patch-new', '')), list(arg('--patch', ''))]).filter((q) => q.length);
   const offs = sets.map((q) => (layAll(q))), best = offs.findIndex((q) => q.length === Math.min(...offs.map((o) => o.length)));
   if (sets.length) for (const n of layAll(sets[best])) notes.push(`- ${lv}: ${n} does not go on this head: measured without it`);
   fs.copyFileSync(path.join(root, 'tools/difficulty/levelcost.ts'), path.join(wt, 'tools/difficulty/levelcost.ts'));
