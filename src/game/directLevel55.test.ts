@@ -74,11 +74,10 @@ test('what a post costs: the first nothing, each one after it more than the one 
   }
 });
 
-test('no hollow holds him: whoever drops into one of the first gaps climbs out the far side with two jumps', () => {
+test('no hollow holds him: whoever drops into one of the first gaps, or the one in the basin, climbs out the far side with two jumps', () => {
   for (const s of SETTINGS) played(s, () => {
-    const F = L(s).beats[0].floors!;
-    const hollows = F.filter((f, i) => i > 0 && i < F.length - 1 && F[i - 1].y < f.y - 100 && F[i + 1].y < f.y - 100);
-    assert.equal(hollows.length, 2);
+    const hollows = ['1 ', '2c'].flatMap((n) => { const F = L(s).beats.find((b) => b.name.startsWith(n))!.floors!; return F.filter((f, i) => i > 0 && i < F.length - 1 && F[i - 1].y < f.y - 100 && F[i + 1].y < f.y - 100); });
+    assert.equal(hollows.length, 3);
     for (const h of hollows) {
       const sim = new RealPlay('5-5', 1);
       sim.safe = false;
@@ -127,7 +126,7 @@ test('nothing that rests or shuts can be skipped: with the pots at rest, the lea
   for (const s of SETTINGS) played(s, () => {
     const B = (n: string) => L(s).beats.find((b) => b.name.startsWith(n))!;
     const gaps: Array<[string, number, number, number]> = [
-      ['the pot over nothing', 5600, Y.low, 6080], ['the three notes', B('4b').x0, Y.perch, B('4c').x0], ['the third pot', B('5b').x0, Y.third, 10040], ['the two notes', 10250, Y.third - 130, 10580], ['the baskets over nothing', B('4d').x0, Y.soft, B('4d').x1],
+      ['the pot over nothing', 5600, Y.low, 6080], ['the three notes', B('4b').x0, Y.perch, B('4c').x0], ['the third pot', B('5b').x0, Y.third, 10140], ['the two notes', 10350, Y.third - 130, 10680], ['the baskets over nothing', B('4d').x0, Y.soft, B('4d').x1],
       ['the first pot', B('7a').x0, Y.wilted, B('7a').x1], ['the second pot', B('7c').x0, Y.islet, B('7c').x0 + 480], ['the last baskets', B('7d').x0, Y.mid, B('7d').x1], ['the tune come back', B('8a').x0 + 420, Y.top, B('8b').x0 - 300],
     ];
     for (const [name, lip, floor, far] of gaps) { const x = flownOver(s, lip, floor); console.log(`${s}: ${name}: furthest ${Math.round(x)}, far side ${far}`); assert.ok(x < far - 20, `${s}: ${name} is flown over from ${lip}: down at ${Math.round(x)}, its far side ${far}`); }
