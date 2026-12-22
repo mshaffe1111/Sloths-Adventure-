@@ -34,12 +34,13 @@ const bridgeW = (n: number) => n * JELLY.w + (n - 1) * JELLY.gap + 2 * AIR;
  * THE HORIZON: forks and spoons like towers, a teapot like a hill, all along the way (x where the camera has it in its middle; it moves at a
  * fifth of his pace, so each is in sight for about 3000 px of road, one or two at a time). Each stands on the table's line under the lowest cloth near it, so no
  * foot ever shows in the air; the two cliffs' summit has the tallest of them.
- * None stands behind a LET IT BREAK: there he must read the cookie, the jelly and the arc against clear sky
+ * None stands behind a LET IT BREAK: there he must read the cookie, the jelly and the arc against clear sky. Everywhere else one is in view
+ * (farSky.test.ts)
  */
 const HORIZON: ReadonlyArray<readonly ['fork' | 'spoon' | 'teapot' | 'cup' | 'cakes', number, number, number, boolean?]> = [
   ['fork', 1000, 1260, 520], ['teapot', 2700, 1260, 440], ['cakes', 5200, 1260, 520], ['fork', 7700, 1260, 680, true], ['cup', 10000, 1260, 460], ['spoon', 12500, 1330, 700],
-  ['cakes', 14900, 1330, 500, true], ['cup', 16700, 1400, 520], ['cakes', 21500, 1680, 720], ['fork', 23300, 1640, 1000, true],
-  ['fork', 27000, 1640, 820], ['spoon', 28900, 1700, 1000], ['teapot', 30600, 1300, 600, true], ['fork', 32300, 1560, 980],
+  ['cakes', 14900, 1330, 500, true], ['cup', 16700, 1400, 520], ['cakes', 21500, 1680, 720], ['fork', 24000, 1640, 1000, true],
+  ['cup', 27500, 1600, 560], ['spoon', 28900, 1700, 1000], ['teapot', 30600, 1300, 600, true], ['fork', 32300, 1560, 980],
 ];
 
 export function build53(s: Setting): { layout: DirectLayout; line: Array<[number, number, number, boolean]> } {
