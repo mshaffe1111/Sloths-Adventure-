@@ -52,9 +52,14 @@ gen('cookie', 'one long thick golden brown biscuit lying flat like a ledge, a st
 gen('icing', 'one long straight horizontal strip of thick smooth glossy lilac icing seen from the side running the whole width, a perfectly '
     'straight level slippery shining top and short even rounded drips along its lower edge', 1536, 384,
     'plate, cherries, candles, cake slice, sponge, round cake, swirls, bumps, curved top')
-items.append({'name': 'body', 'prompt': ST + 'a flat even close-up texture filling the whole picture edge to edge: the cut side of a layer cake, golden '
-              'crumbly sponge in wide straight horizontal layers with thin even rose cream lines between them, plain and calm, low contrast, seamless '
-              'pattern', 'neg': NEG + ', icing on top, plate, slice, corner, background, cherries, holes', 'w': 768, 'h': 768, 'seeds': [11, 23, 37]})
+def face(name, prompt, neg):  # a wall that fills the picture edge to edge (ENG-W5D: one big picture, joined to itself on all four sides at the cut)
+    items.append({'name': name, 'prompt': ST + prompt, 'neg': NEG + ', corner, vignette, tiles, wallpaper, ' + neg, 'w': 1152, 'h': 1088, 'seeds': [11, 23]})
+
+
+face('body', 'the cut side of a giant layer cake seen straight on, filling the whole picture edge to edge: thick golden sponge with small crumb holes, bands of '
+     'white cream and thinner bands of pink jam, every layer a different thickness, each edge gently wavy, flat even light', 'icing on top, plate, slice, outline, cherries')
+face('clothface', 'a white linen tablecloth hanging in long soft vertical folds of uneven widths, filling the whole picture edge to edge, plain cloth, flat even light',
+     'lace, pattern, embroidery, hem, table, curtain rod, window')
 CAKE = ', a flat level top, small and dainty, delicious, on its own'
 CN2 = 'plate, stand, candle, tall, slice, spoon, second cake, pointed top'
 gen('cakea', 'one small round golden sponge cake with thick rose icing and soft drips and three little berries set low round its foot' + CAKE, 832, 704, CN2, seeds=(11, 23))
@@ -64,7 +69,7 @@ gen('ribbon', 'one long satin ribbon hanging straight down, a neat big bow at th
     'a swallow-tail end at the bottom, deep rose with thin gold edges', 448, 1536, 'gift box, two bands, two ribbons, rope, hand, curls')
 gen('cloth', 'the side of a giant cream linen tablecloth hanging down from a perfectly straight level flat table edge that runs the whole width at the '
     'top, even gentle straight vertical folds, plain linen in the middle, and along the bottom a band of rose and lilac orchid embroidery and an '
-    'even scalloped lace hem', 1024, 1024, 'table legs, plates, cups, curtain rod, curtain, chairs, wood')
+    'even scalloped lace hem', 1024, 640, 'table legs, plates, cups, curtain rod, curtain, chairs, wood')
 HAZE = (', solid and opaque, all one pale bluish lilac like something far away in mist, soft flat tones with very little contrast, no bright highlights, not see-through')
 gen('farfork', 'one giant ornate dessert fork standing perfectly upright like a tall tower, prongs at the top' + HAZE, 448, 1536, 'spoon, knife, hand, food, plate', seeds=(11, 23))
 gen('farspoon', 'one giant ornate teaspoon standing perfectly upright like a tall tower, the round bowl at the top' + HAZE, 448, 1536, 'fork, knife, hand, food, plate', seeds=(11, 23))

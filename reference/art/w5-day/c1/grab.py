@@ -9,7 +9,7 @@ with tarfile.open(TAG + '.tar', 'w') as tf:
         im = Image.open(f'out/{n}.png').convert('RGB'); a = np.asarray(im).astype(np.float32)
         bg = np.median(np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]), axis=0)
         # the chair's poses keep the whole canvas so they stay lined up with its idle
-        if not n.startswith(('chair', 'freeze', 'cookie', 'body')):
+        if not n.startswith(('chair', 'freeze', 'cookie', 'body', 'clothface')):
             ys, xs = np.nonzero(np.sqrt(((a - bg) ** 2).sum(2)) > 40)
             im = im.crop((max(0, xs.min() - 24), max(0, ys.min() - 24), min(im.width, xs.max() + 25), min(im.height, ys.max() + 25)))
         im.thumbnail((1400, 1400), Image.LANCZOS)

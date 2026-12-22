@@ -135,14 +135,24 @@
   },
   {
    "name": "body",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, a flat even close-up texture filling the whole picture edge to edge: the cut side of a layer cake, golden crumbly sponge in wide straight horizontal layers with thin even rose cream lines between them, plain and calm, low contrast, seamless pattern",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, icing on top, plate, slice, corner, background, cherries, holes",
-   "w": 768,
-   "h": 768,
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, the cut side of a giant layer cake seen straight on, filling the whole picture edge to edge: thick golden sponge with small crumb holes, bands of white cream and thinner bands of pink jam, every layer a different thickness, each edge gently wavy, flat even light",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, corner, vignette, tiles, wallpaper, icing on top, plate, slice, outline, cherries",
+   "w": 1152,
+   "h": 1088,
    "seeds": [
     11,
-    23,
-    37
+    23
+   ]
+  },
+  {
+   "name": "clothface",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, a white linen tablecloth hanging in long soft vertical folds of uneven widths, filling the whole picture edge to edge, plain cloth, flat even light",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, corner, vignette, tiles, wallpaper, lace, pattern, embroidery, hem, table, curtain rod, window",
+   "w": 1152,
+   "h": 1088,
+   "seeds": [
+    11,
+    23
    ]
   },
   {
@@ -195,7 +205,7 @@
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, the side of a giant cream linen tablecloth hanging down from a perfectly straight level flat table edge that runs the whole width at the top, even gentle straight vertical folds, plain linen in the middle, and along the bottom a band of rose and lilac orchid embroidery and an even scalloped lace hem, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, table legs, plates, cups, curtain rod, curtain, chairs, wood",
    "w": 1024,
-   "h": 1024,
+   "h": 640,
    "seeds": [
     11,
     23,
