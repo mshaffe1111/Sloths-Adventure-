@@ -365,10 +365,10 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   rocks: { id: ROCKS_TOY, layout: rocksToyLayout, from: '4-1', cfg: { asides: false } },
   mossSpray: { id: MOSS_SPRAY_TOY, layout: mossSprayToyLayout, from: '4-1', cfg: { asides: false } },
   edge: { id: EDGE_TOY, layout: edgeToyLayout, from: '4-1', cfg: { asides: false } },
-  // (ENG-SWIM: World 6's open water, on 6-1's config; `qa`: Matt's test-link build opens them too)
-  swim: { id: SWIM_TOY, layout: swimToyLayout, from: '6-1', cfg: { asides: false, objectiveType: 'sprint', ...SWIM_WORDS.gift }, qa: true },
-  'clear-gray': { id: TWO_WATERS_TOY, layout: twoWatersToyLayout, from: '6-1', cfg: { asides: false, objectiveType: 'sprint', ...SWIM_WORDS.two }, qa: true },
-  mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
+  // (ENG-SWIM: World 6's open water, on 6-1's config, where 6-1 stands, so Dot is still with him; `qa`: Matt's test-link build opens them too)
+  swim: { id: SWIM_TOY, layout: swimToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.gift }, qa: true },
+  'clear-gray': { id: TWO_WATERS_TOY, layout: twoWatersToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.two }, qa: true },
+  mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));

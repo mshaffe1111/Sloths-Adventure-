@@ -19,6 +19,8 @@ export const OPEN_FEEL: SwimFeel = {
   splash: 0.55, plunge: 330, keep: 0.97, plungeFor: 0.34, nose: 60, noseRest: 30,
   restAfter: 0.7, drift: 24, surprise: 1.1, surpriseMin: 0.8, near: 26,
 };
+/** the moment he shakes himself dry on the bank after a swim, for a line that waits on it (direct/lay.ts Say.on) */
+export const WATER_SHAKE = 'water:shake';
 /** wading (feet in it, too shallow to swim): his speed, a share of a run. Slow on his feet, quick in the water: that is the joke */
 export const WADE = 0.66;
 /** gray water costs what deadly water costs today, this far under its top (engine.ts: the stage's waterY + 20) */
