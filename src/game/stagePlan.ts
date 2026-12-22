@@ -139,7 +139,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
     S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
     S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
-    S('relic_hunt', 'Where She Ran', 'She got away from them here, for one night. Follow where she ran.'),
+    S('sprint', 'No Tea, Thank You', "Nobody can offer you tea if you're under the table."),
     // (5-7 is a direct level (direct/level57.ts): one big tree, three ways up at every storey; the road leads up)
     S('ascent', 'Just for a Minute', 'One big tree, and everyone in it is asleep. Climb quietly.'),
     S('ascent', 'Up the Bloom Trees', 'Climb the bloom trees above the webs.'),

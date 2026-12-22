@@ -446,7 +446,7 @@ export const DOT_HINTS: Record<string, string> = {
   w5_note: 'The tree of sleepers. Look for a pink bell.',
   w5_keepsake: 'Nearly at the shrine, between two blossom trees. Slow down.',
   w5_book: 'Up the Bloom Trees. Try the high branches first.',
-  w5_pocket: 'Where She Ran, somewhere on the ground. My pin! Look low.',
+  w5_pocket: 'No Tea, Thank You. My pin! It rolled under a tablecloth.',
   w5_snail: "The Queen's Garden. He's not here for the tea.",
   w6_note: "Somewhere in Flat Water there's a pink bell. Keep looking!",
   w6_keepsake: 'The Spear. Crouch by every fern, even the boring ones.',

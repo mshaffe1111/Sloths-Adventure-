@@ -1,0 +1,12 @@
+normal pair: 360 px, .xxxxxxxxxxxxxxx.........................xxxxxxxxxxxxxxx........................
+   the longest safe spell of starts 2.5 s; a clean dash takes 2.8 s cloth to cloth; caught from 38% of blind starts
+normal peek: 460 px, .......xxxxxxxxxxxxxxx........................xxxxxxxxxxxxxxx...................
+   the longest safe spell of starts 2.4 s; a clean dash takes 3.2 s cloth to cloth; caught from 38% of blind starts
+normal long: 380 px, .xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxx..............x
+   the longest safe spell of starts 1.4 s; a clean dash takes 2.9 s cloth to cloth; caught from 64% of blind starts
+easy pair: 300 px, .....................xxxxxxxxxxxxxxx................................xxxxxxxxxxxx
+   the longest safe spell of starts 3.2 s; a clean dash takes 2.5 s cloth to cloth; caught from 34% of blind starts
+easy peek: 340 px, .....................xxxxxxxxxxxxxxx................................xxxxxxxxxxxx
+   the longest safe spell of starts 3.2 s; a clean dash takes 2.7 s cloth to cloth; caught from 34% of blind starts
+easy long: 320 px, xxx................xxxxxxxxxxxxxxx.......xxxxxxxxx................xxxxxxxxxxxxxx
+   the longest safe spell of starts 1.6 s; a clean dash takes 2.6 s cloth to cloth; caught from 51% of blind starts

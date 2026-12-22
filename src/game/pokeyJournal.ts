@@ -98,7 +98,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-3': "The orchids close early here, so I had to hurry. I've heard a lot about hurrying. It's overrated.",
   '5-4': "Swung across on the silk and didn't admire it once. Not out loud, anyway.",
   '5-5': 'Creatures wrapped up in silk like parcels. I unwrapped every one. None of them were for me.',
-  '5-6': "She got away from them here, for one night. I followed where she ran. I didn't know she could do that.",
+  '5-6': 'I said no thank you to a butler. My ears were hot for an hour.',
   '5-7': "They all sat down for just a minute. There's moss on them. I went up on my toes. I did not sit.",
   '5-8': "Climbed the bloom trees up over the webs. From up there the webs look pretty. That's how they get you.",
   '5-9': "Fought through the Queen's garden. Everybody was terribly polite about it, including me.",
