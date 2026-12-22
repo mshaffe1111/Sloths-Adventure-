@@ -1885,7 +1885,13 @@ function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof
     // (each copy starts on a whole device pixel and overlaps the next by one: AN-4)
     const px = snapDev(x, k);
     const pw = snapDev(x + pitch, k) - px + 1 / k;
-    ctx.drawImage(img, 0, 0, iw, ih, px, top, pw, dh);
+    // (drawn so for a moment, before its fit is made: its trunks go on up all the same)
+    const cut = stripUp?.rise && top > 0 ? snapDev(top + stripUp.rise.row * dh, k) : 0;
+    if (cut) {
+      const row = ((cut - top) / dh) * ih;
+      ctx.drawImage(img, 0, row, iw, ih - row, px, cut, pw, top + dh - cut);
+      layRise(ctx, img, stripUp!.rise!.img, px, cut, pw, dh);
+    } else ctx.drawImage(img, 0, 0, iw, ih, px, top, pw, dh);
     if (sh > 0 && above) {
       const sw = layerWpx(above), skh = layerH(above);
       ctx.drawImage(above, 0, 0, sw, skh, px, skyTop, pw, sh);
@@ -2040,8 +2046,28 @@ function softEdge(f: Fitted, x: number, w: number): HTMLCanvasElement | null {
 /** (ENG-LIGHT) UPRIGHT a middle strip ends below the top of the view, its trunks painted fading out in mid-air: they are carried on up by
  *  their own bark, folded to and fro between the two rows `at` (shares of its height, w5SeamData.ts `up`), `room` view px over the strip's
  *  top. Baked into its fit. Null: the strip as painted */
-let stripUp: { at: readonly [number, number]; room: number } | null = null;
-function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, at: readonly [number, number], oy: number, bw: number, d: number): void {
+interface StripUp { at: readonly [number, number]; room: number; rise: { img: Layer; row: number } | null }
+let stripUp: StripUp | null = null;
+/** the painted trunks over a strip (paintedBackdrops.ts `midup`): their foot on the strip's row `row`, up to the top of the view; on a view taller
+ *  than any phone, turned over at their top. `y` is that row, `x`, `w` a copy's columns, `d` the strip's height, in the canvas's units */
+export function layRise(c: CanvasRenderingContext2D, img: Layer, rise: Layer, x: number, y: number, w: number, d: number): void {
+  const h = (d * layerH(rise) * layerWpx(img)) / (layerWpx(rise) * layerH(img));
+  for (let flip = false; y > 0 && h > 1; flip = !flip, y -= h) {
+    c.save();
+    c.translate(x, flip ? y - h : y);
+    if (flip) c.scale(1, -1);
+    c.drawImage(rise, 0, 0, layerWpx(rise), layerH(rise), 0, -h, w, h);
+    c.restore();
+  }
+}
+function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, up: StripUp, oy: number, bw: number, d: number): void {
+  if (up.rise) {
+    const y = Math.round(oy + up.rise.row * d);
+    c.clearRect(0, 0, bw, y);
+    layRise(c, img, up.rise.img, 0, y, bw, d);
+    return;
+  }
+  const at = up.at;
   const iw = layerWpx(img), ih = layerH(img), f = Math.round(at[0] * ih), g = Math.round(at[1] * ih), px = d / ih;
   // (the first fold is on a whole device row, so no hairline shows there)
   let y = Math.round(oy + f * px);
@@ -2098,7 +2124,7 @@ function sinkInDark(c: CanvasRenderingContext2D, cv: HTMLCanvasElement, bw: numb
 
 function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: number): string {
   const sh = sky ? skyRows(sky, img, dh) * k : 0;
-  return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}` : ''}${stripDeep ? '|deep' : ''}`;
+  return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}${stripUp.rise ? 'r' : ''}` : ''}${stripDeep ? '|deep' : ''}`;
 }
 
 /** a fit for a strip not in view yet is made FIT_SLICES columns, one a turn, so no frame of play carries a whole one: here is the one going */
@@ -2141,7 +2167,7 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   // (the same two draws drawStrip made every frame, in the same order: the strip, then its sky fading into its top)
   c.drawImage(img, 0, 0, layerWpx(img), layerH(img), 0, oy, bw, d);
   if (sky) c.drawImage(sky, 0, 0, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
-  else if (stripUp) carryUp(c, img, stripUp.at, oy, bw, d);
+  else if (stripUp) carryUp(c, img, stripUp, oy, bw, d);
   // the grade, laid over the strip's own pixels only: a layer graded so and drawn over a graded layer is the same picture as the grade
   // laid over both afterwards (premultiplied "over" is linear), so the full-screen fill is not needed over a frame of fitted strips
   c.globalCompositeOperation = 'source-atop';
@@ -2549,6 +2575,11 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     // high in the trees the middle and near strips fade over to the canopy ones (setCanopy: 1-8's branch, the top of 1-4's climb)
     const cano = canopyK > 0.01 && !set.waiting ? canopyFor(world, canopyAsked) : null;
     const k = cano ? canopyK * fadeIn(cano.at) : 0;
+    // (upright: a middle strip's trunks on to the top of the view; the room over it at its lowest, so the climb's slide never makes a new fit)
+    const upOf = (stem: string, q: PaintedSet): StripUp | null => {
+      const seam = W5_SEAMS[stem]?.mid, room = stripTop('mid', vh, ps, 24 * ps).top;
+      return seam?.up && room > 0 ? { at: seam.up, room, rise: q.midup && seam.rise ? { img: q.midup, row: seam.rise } : null } : null;
+    };
     const strips = () => {
       // (the stand-in sky is a plain gradient: it still fills the whole view, at the view's own scale)
       if (fa < 1) drawStrip(ctx, waitingSky(look), 'far', 0.05, camX, vw, vh, s, yo * 0.3);
@@ -2561,7 +2592,11 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       }
       if (k < 0.99 && rk < 0.99) {
         ctx.globalAlpha = (1 - k) * fa * (1 - rk);
+        // (a lit level's strips that came late, fading in: with their trunks' tops)
+        const of = light && light.world === world && bakeScale >= 1 ? [light.pair.a, light.pair.b].find((id) => setNamed(id)?.mid === set.mid) : undefined;
+        stripUp = of ? upOf(of, setNamed(of)!) : null;
         drawStrip(ctx, set.mid, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
+        stripUp = null;
         if (set.near) drawStrip(ctx, set.near, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
         ctx.globalAlpha = 1;
       }
@@ -2588,9 +2623,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       ctx.globalAlpha = alpha;
       if (part === 'far') drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3, q.sky, farScale(q.sky, vh, ps, farMax));
       else if (part === 'mid') {
-        // (upright: its trunks on to the top of the view; the room over it at its lowest, so the climb's slide never makes a new fit)
-        const up = W5_SEAMS[q === ltA ? lt!.pair.a : lt!.pair.b]?.mid.up, room = stripTop('mid', vh, ps, 24 * ps).top;
-        stripUp = up && room > 0 ? { at: up, room } : null;
+        stripUp = upOf(q === ltA ? lt!.pair.a : lt!.pair.b, q);
         drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
         stripUp = null;
       } else {

@@ -4,7 +4,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deepTone, drawGapMist, dropFloor, GAP_MIST, gapLight, mistAt, mistDark, mistEdge, mistLevel, openDrops } from './w5GapMist.ts';
+import { deepTone, drawGapMist, dropFloor, GAP_MIST, gapLight, LOW, mistAt, mistDark, mistEdge, mistLine, openDrops } from './w5GapMist.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
 import { layDirect } from './direct/lay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -75,10 +75,12 @@ test('nor out past a narrow bank over the lower ground beyond it, on either side
   assert.equal(c.ur, GAP_MIST.under, 'a wide bank hides all of it');
 });
 
-test('it lies level with the lip on his side, settles to the other as he crosses, and is near full 50 px down', () => {
-  const g = { x0: 1000, x1: 1800, yl: 800, yr: 930 };
-  assert.deepEqual([400, 1000, 1400, 1800, 2500].map((x) => mistLevel(g, x)), [800, 800, 865, 930, 930]);
-  assert.equal(mistLevel({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0), 1200 - GAP_MIST.rise, 'a cliff over a low bank: no wall of mist');
+test('it lies level with the higher lip, comes down aslant to the lower, and is near full 50 px down', () => {
+  assert.deepEqual(mistLine({ x0: 1000, x1: 1800, yl: 800, yr: 800 }), [[1000, 800], [1800, 800]]);
+  assert.deepEqual(mistLine({ x0: 1000, x1: 1800, yl: 800, yr: 930 }), [[1000, 800], [1670, 800], [1800, 930]]);
+  assert.deepEqual(mistLine({ x0: 1000, x1: 1800, yl: 850, yr: 800 }), [[1000, 850], [1120, 800], [1800, 800]]);
+  assert.deepEqual(mistLine({ x0: 1000, x1: 1150, yl: 800, yr: 1030 }), [[1000, 800], [1150, 1030]], 'a narrow gap: aslant all the way');
+  assert.equal(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 })[0][1], 1200 - GAP_MIST.rise, 'a cliff over a low bank: no wall of mist');
   assert.equal(mistAt(GAP_MIST.from), 0);
   assert.ok(GAP_MIST.full <= 70 && mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
   assert.equal(mistAt(GAP_MIST.full), GAP_MIST.a);
@@ -107,18 +109,39 @@ test('it falls off with depth: as it was at the lip, near its darkest 250 px dow
   assert.ok(MOOD_LOOK.gold.deep[0] > MOOD_LOOK.gold.deep[2] * 2, 'gold ends in warm brown, not grey');
 });
 
-test('toward a lower far bank the mist ends softly, and its billows run on into that end with no seam, at any moment', () => {
-  for (const [yl, yr] of [[800, 930], [930, 800]]) for (const t of [0, 7.3, 41]) {
-    const calls: number[][] = [];
-    const ctx = { imageSmoothingQuality: 'high', save() {}, restore() {}, translate(x: number) { calls.push([x]); }, scale() {}, drawImage: (_: unknown, ...n: number[]) => { calls.push(n); } } as unknown as CanvasRenderingContext2D;
-    // (he stands on the higher side)
-    drawGapMist(ctx, [bank(0, 1000, yl), bank(1800, 900, yr)], 1400, { x0: 700, x1: 2100, y0: 400, y1: 1000 }, { a: 'gold', b: 'gold', k: 0 }, yl < yr ? 900 : 1900, t);
-    const seam = calls.find((c) => c.length === 1)![0], high = calls.filter((c) => c.length === 8 && c[5] === 800);
-    // (the end piece is the picture's first columns, faded: the sheet beside it must meet it at the picture's edge)
-    const at = yl < yr ? high.find((c) => Math.abs(c[4] + c[6] - seam) < 0.01)! : high.find((c) => Math.abs(c[4] - seam) < 0.01)!;
-    const col = yl < yr ? at[0] + at[2] : at[0];
-    assert.ok(Math.abs(col % 192) < 0.01 || Math.abs((col % 192) - 192) < 0.01, `at ${t} s the sheet is at column ${col.toFixed(1)} of 192`);
+/** what drawGapMist lays: each picture's top line in the world, [x, y, x, y, its first column, its last], the mist's sheets only */
+function laid(plats: Platform[], t: number, under?: Array<{ x0: number; x1: number }>): number[][] {
+  const out: number[][] = [];
+  let m = [1, 0, 0, 1, 0, 0];
+  const ctx = {
+    imageSmoothingQuality: 'high', save() {}, restore() { m = [1, 0, 0, 1, 0, 0]; }, transform(...n: number[]) { m = n; },
+    drawImage: (pic: { width: number }, ...n: number[]) => {
+      if (pic.width !== 192 || n[3] <= 1) return; // (the roots, and the dark under its foot)
+      const y = (x: number) => m[1] * x + n[5] + m[5];
+      out.push([n[4], y(n[4]), n[4] + n[6], y(n[4] + n[6]), n[0], n[0] + n[2]]);
+    },
+  } as unknown as CanvasRenderingContext2D;
+  drawGapMist(ctx, plats, 1400, { x0: 700, x1: 2100, y0: 400, y1: 1900 }, { a: 'gold', b: 'gold', k: 0 }, t, under);
+  return out.sort((a, b) => a[0] - b[0]);
+}
+test('from lip to lip it is one sheet: no step in its line and no seam in its billows, at any moment, a lower lip on either side', () => {
+  for (const [yl, yr] of [[800, 800], [800, 930], [930, 800], [800, 1050]]) for (const t of [0, 7.3, 41]) {
+    const q = laid([bank(0, 1000, yl), bank(1800, 900, yr)], t);
+    assert.ok(q.length >= 2 && q[0][0] < 1000 && q[q.length - 1][2] > 1800);
+    assert.deepEqual([q[0][1], q[q.length - 1][3]], [yl, yr], 'at each lip, that lip\'s height');
+    for (let i = 1; i < q.length; i++) {
+      assert.ok(Math.abs(q[i][0] - q[i - 1][2]) < 0.01 && Math.abs(q[i][1] - q[i - 1][3]) < 0.01, `${yl}/${yr} at ${t} s: a step at x ${q[i][0]}`);
+      const d = Math.abs(q[i][4] - q[i - 1][5]) % 192;
+      assert.ok(Math.min(d, 192 - d) < 0.01, `${yl}/${yr} at ${t} s: a seam at x ${q[i][0]}`);
+    }
   }
+});
+
+test('under a web it lies lower, over that gap alone', () => {
+  const plats = [bank(0, 1000, 800), bank(1300, 200, 800), bank(1800, 900, 800)];
+  const tops = (under?: Array<{ x0: number; x1: number }>) => laid(plats, 0, under).map((q) => [q[0] < 1300 ? 'first' : 'second', q[1]]).filter((v, i, a) => !i || a[i - 1].join() !== v.join());
+  assert.deepEqual(tops(), [['first', 800], ['second', 800]]);
+  assert.deepEqual(tops([{ x0: 1010, x1: 1290 }]), [['first', 800 + LOW.down], ['second', 800]]);
 });
 
 test("whose light: the row's; a direct level with none, its number's; a live stage and another world, no mist at all", () => {
