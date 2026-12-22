@@ -252,6 +252,13 @@ export const TROLLEY = {
   /** at the FAR end of its stretch, before it turns: he is on its floor ahead of it within this much bark (px), so it offers there. A
    *  patient child waiting just outside its reach (the lead, 5-83, waiting as Dot says: 40 px outside it) is offered on its first arrival */
   farOffer: 300,
+  /** offered, it HOLDS (its wait does not count) while he stands on its floor within this much bark of its seat's open side (px): a child
+   *  who walks up and thinks about it never has the seat folded away under his nose (the lead, playing 5-83, 12-21). It counts again once
+   *  he steps back */
+  hold: 60,
+  /** but never longer than this from the offer (s): then it folds and goes, so it never blocks a lane for good (it offers again on its
+   *  next arrival). While he is ON its seat it stays, as before */
+  cap: 10,
   /** bark it needs between him and its end, past the seat's reach, to offer it (px): closer than that (he walked up to it while it paused
    *  at a turn), it holds still with its seat folded: the seat never folds out onto him */
   seatRoom: 4,
@@ -283,6 +290,8 @@ export interface TrolleyState {
   t: number;
   /** the side its seat is folded out on (0: folded away) */
   seat: -1 | 0 | 1;
+  /** seconds since it last offered its seat (for TROLLEY.cap) */
+  since?: number;
 }
 
 /** where its body's left side is when it is home */
@@ -357,8 +366,15 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
     // (over it, not beside it: it only holds still, seat folded, till he has come down; and right up against it, with no room for the
     //  seat, the same: it holds, folded, till he has stepped back or gone over)
     if (!ahead(s.x, dir) || trolleyGap(s.x, inp.mid, dir) < T.seatOut + T.seatRoom) return;
-    Object.assign(s, { phase: 'offer', t: 0, seat: dir });
+    Object.assign(s, { phase: 'offer', t: 0, seat: dir, since: 0 });
     offered = true;
+  };
+  // (offered: he stands on its floor at its seat's open side, within TROLLEY.hold of it (not on it, not past it): it holds for him)
+  const atSeat = (): boolean => {
+    if (!s.seat || !near || inp.onTop) return false;
+    const sp = trolleySeat(tr, s);
+    const gap = s.seat < 0 ? sp.x0 - (inp.mid + T.half) : inp.mid - T.half - sp.x1;
+    return gap >= -2 && gap <= T.hold;
   };
   // (at its far end, facing out: he is on its floor ahead of it within farOffer (not on its top, not over it))
   const farOffer = () => {
@@ -378,10 +394,14 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
       rolled = true;
     }
   } else if (s.phase === 'offer') {
+    s.since = (s0.since ?? 0) + dt;
     if (s.t >= T.out) Object.assign(s, { phase: 'wait', t: 0 });
   } else if (s.phase === 'wait') {
+    s.since = (s0.since ?? 0) + dt;
     // (while he is on its seat, or held in it, it stays: it never rolls off with him or from under him)
     if (inp.onSeat) s.t = Math.min(s.t, T.wait - dt);
+    // (while he stands at its seat's open side, its wait does not count, up to TROLLEY.cap from the offer: then it folds and goes)
+    else if (atSeat()) s.t = s.since >= T.cap ? T.wait : s0.t;
     if (s.t >= T.wait) Object.assign(s, { phase: 'fold', t: 0 });
   } else if (s.phase === 'fold') {
     if (inp.onSeat) Object.assign(s, { phase: 'wait', t: T.wait - dt });

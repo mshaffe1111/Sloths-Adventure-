@@ -56,6 +56,18 @@ for (const setting of ['normal', 'easy'] as const) {
   });
 }
 
+for (const setting of ['normal', 'easy'] as const) {
+  test(`5-83 (${setting}): he walks up against the offered seat and stands thinking: at 8 s from the offer it is still out; by the 10 s cap it has folded and gone`, () => {
+    const { sim, seat } = seatOutBeforeHim(setting);
+    for (let i = 0; i < 45; i++) sim.frame({ right: true });
+    const since = () => run(sim).trolleyView[0].st.since ?? 0;
+    while (since() < 8) sim.frame();
+    assert.ok(!seat.broken, `8 s from the offer, he against it: still offered (${run(sim).trolleyView[0].st.phase})`);
+    while (since() < TROLLEY.cap + 0.6 && run(sim).trolleyView[0].st.phase !== 'roll') sim.frame();
+    assert.ok(seat.broken, `past the ${TROLLEY.cap} s cap: folded (${run(sim).trolleyView[0].st.phase})`);
+  });
+}
+
 test('planted: the hoist raised to 40 px (over the seat): walking into it lifts him onto it (RED)', () => {
   const { sim, seat } = seatOutBeforeHim('normal');
   const e = sim.e as unknown as { forgive: { mantle: number } };

@@ -10,7 +10,8 @@
  *   - the maker refuses each fault (soft, gap, short, no bark, shared stretch, something over its top, a flag in its way, home on the
  *     spawn's side, home outside the world).
  * Planted: TROLLEY.reach set to nothing (not polite): it rolls into him (RED); and it comes out of home onto him (RED); the far-end offer
- * out: a child waiting just past its far end is never offered (RED).
+ * out: a child waiting just past its far end is never offered (RED); the hold out: it folds away under a child standing against its seat
+ * (RED).
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -138,6 +139,34 @@ test('a patient child waiting PAST its far end (the lead, 12-21: 40 px outside i
   const pausing: TrolleyState = { x: TR.x0, dir: -1, phase: 'turn', t: 0.1, seat: 0 };
   const late = run(TR, pausing, 1, (_s, t) => ({ mid: t < 0.2 ? TR.x0 - 700 : TR.x0 - TROLLEY.half - 200 }));
   assert.ok(late.some((q) => q.phase === 'offer'), 'he walks up while it pauses at the far end: it offers');
+});
+
+/** offered toward him (seat on its left), he walks up against the seat's open side; `plan(t)` says where his body's right side stands
+ *  (px short of the seat's outer end) at t s from the offer. When (s from the offer) did its seat start folding, if it did within `secs` */
+function foldsAt(plan: (t: number) => number, secs = 14): number {
+  let st: TrolleyState = { x: 1300, dir: -1, phase: 'offer', t: 0, seat: -1, since: 0 };
+  const seatX0 = 1300 - TROLLEY.seatOut;
+  for (let t = 0; t < secs; t += DT) {
+    const mid = seatX0 - plan(t) - TROLLEY.half;
+    st = stepTrolley(TR, st, { mid, feet: TR.y, onTop: false, onSeat: false }, DT).s;
+    if (st.phase === 'fold') return t;
+  }
+  return Infinity;
+}
+
+test("offered, it HOLDS while he stands at its seat's open side (within 60 px), up to 10 s from the offer; stepping back, its 3.0 s counts again; planted (no hold): RED (the lead, 12-21: it folded away under a thinking child's nose)", () => {
+  // (he walks up and stands against it, thinking: 8 s on it is still offered; at the 10 s cap it folds and goes)
+  const against = foldsAt(() => 1);
+  assert.ok(against > 8 && against >= TROLLEY.cap - 0.1 && against < TROLLEY.cap + 0.2, `he stands against it: it folds at ${against.toFixed(2)} s (the cap ${TROLLEY.cap})`);
+  // (anywhere within 60 px of the seat's side the same; at 100 px it does not hold: the 3.0 s runs)
+  assert.ok(foldsAt(() => 55) >= TROLLEY.cap - 0.1, 'he stands 55 px short of it: it holds');
+  const away = foldsAt(() => 100);
+  assert.ok(Math.abs(away - (TROLLEY.out + TROLLEY.wait)) < 0.15, `100 px off: it folds after its 3.0 s (${away.toFixed(2)} s)`);
+  // (against it 4 s, then he steps back 100 px: it folds 3.0 s of counted waiting later)
+  const back = foldsAt((t) => (t < 4 ? 1 : 100));
+  assert.ok(Math.abs(back - (4 + TROLLEY.wait)) < 0.15, `he steps back at 4 s: it folds at ${back.toFixed(2)} s (4 + its 3.0)`);
+  // planted: no hold: at 8 s against it, it is long gone (RED)
+  assert.ok(planted('hold', -999, () => foldsAt(() => 1)) < 8, 'planted: it folds away from under his nose');
 });
 
 test('home: it never comes out while he is within reach of its mouth; clear of it, out it comes', () => {
