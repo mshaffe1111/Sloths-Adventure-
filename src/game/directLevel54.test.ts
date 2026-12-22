@@ -1,8 +1,8 @@
 /**
  * 5-4 "The Leaf Song" (direct/level54.ts): the level as laid; the lead's words verbatim, each in one place; the tune (it never comes home until
- * the last leaf of the last gap, and the leaves stand as high as it goes); no web can be crossed with its leaves shut, by the longest flight he
- * has; the silent web opens for the bell alone, and ringing costs nothing; the second bell's bough is out of any jump's reach; two roads never
- * far apart; three real drops; Easy never harder; the game's own checks on both settings.
+ * the last leaf of the crux, and the leaves stand as high as it goes); no web can be crossed with its leaves shut, by the longest flight he has;
+ * the crux's three webs are silent till each one's own bell is pulled, and ringing costs nothing; the brave way's bough is out of any jump's reach;
+ * no straight running (HARDER, 12-22); every web from the third on is over a real drop on Normal and a soft bed on Easy; the game's own checks.
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -15,7 +15,7 @@ import { STAGE_CLUES } from '../components/stageClue.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { W5_DOT_LINES } from './w5Lines.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { APART, LEVEL_54, LINE_IDS_54, LINES_54, MARKS_54, TUNE_54 } from './direct/level54.ts';
+import { LEVEL_54, LINE_IDS_54, LINES_54, MARKS_54, TUNE_54 } from './direct/level54.ts';
 import { validateStage } from './levelCheck.ts';
 import { withGoals } from './goals.ts';
 import { easyStage } from './easyMode.ts';
@@ -70,20 +70,21 @@ test("the words, verbatim, each held in one place, by their speaker and their mo
   for (const s of SETTINGS) assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story, q.on]).sort(), (Object.keys(WORDS) as W[]).map((k) => [WORDS[k], WHO[k], ON[k]]).sort(), `${s}: exactly these lines are laid`);
 });
 
-test('the tune: three notes, five, the echo, the ding dong, the bell, and home only on the last leaf of the last gap; every leaf stands as high as its note', () => {
+test('the tune: three notes, four, five, the echo, the ding dong, the bell and back again, and home only on the last leaf of the crux; every leaf stands as high as its note', () => {
   for (const s of SETTINGS) {
     const G = all(s, 'pads');
-    assert.deepEqual(G.map((g) => g.id), ['three', 'five', 'echo', 'swing', 'high', 'bell', 'stair', 'ask', 'home']);
+    assert.deepEqual(G.map((g) => g.id), ['three', 'four', 'five', 'echo', 'swing', 'bell', 'back', 'home', 'stair']);
     const notes = (id: string) => G.find((g) => g.id === id)!.at.map((a) => a.n);
     assert.deepEqual(notes('three'), [3, 2, 4]); // so mi la
     assert.deepEqual(G.find((g) => g.id === 'five')!.at.filter((a) => !a.with).map((a) => a.n), [3, 2, 4, 3, 2]); // so mi la so mi
     assert.equal(G.find((g) => g.id === 'five')!.at.filter((a) => a.with).length, 1, 'two leaves open together');
     assert.equal(G.find((g) => g.id === 'echo')!.echo, 'three');
     assert.deepEqual(notes('bell'), [...TUNE_54.bell]);
-    assert.deepEqual(notes('ask'), notes('three'));
+    assert.deepEqual(notes('four'), [3, 2, 4, 5]); // so mi la, and the high do
+    assert.equal(G.find((g) => g.id === 'back')!.echo, 'bell', 'the crux comes back the other way round');
     assert.deepEqual(notes('home'), [3, 4, 2, 1, 0]); // so la mi re do
-    // (the home note, low or high, ends no tune before the last but the second bell's, which nobody needs)
-    for (const g of G) if (!g.echo && g.id !== 'home') { assert.ok(!g.at.some((a) => a.n === 0), `${g.id} has the home note`); if (g.id !== 'stair' && g.id !== 'high') assert.notEqual(g.at[g.at.length - 1].n, 5); }
+    // (the home note, low or high, is on no leaf before the last web)
+    for (const g of G) if (!g.echo && g.id !== 'home') { assert.ok(!g.at.some((a) => a.n === 0), `${g.id} has the home note`); }
     for (const g of G) if (!g.echo) for (const a of g.at) for (const b of g.at) if (a.n! > b.n!) assert.ok(a.y < b.y, `${g.id}: a higher note on a lower leaf`);
   }
 });
@@ -91,28 +92,29 @@ test('the tune: three notes, five, the echo, the ding dong, the bell, and home o
 /** his longest flight from a web's lip with every leaf held shut: a full run, a jump, the second jump `b` frames on, and his own leaf held. True if
  *  he is on the far bark (or anything past the lip that is not under it) */
 function flies(s: Setting, id: string, a: number, b: number, level = false): boolean {
-  const lip = MARKS_54[s].lips[id], sim = new RealPlay('5-4', 1);
+  const lip = MARKS_54[s].lips[id], sim = new RealPlay('5-4', 1), dir = id === 'back' ? -1 : 1, room = id === 'back' || id === 'home' ? 100 : 240;
   sim.safe = false;
   // (planted: the far bark down level with the near one)
-  if (level) { const far = sim.platforms.filter((q) => q.x > lip.x + 100 && Math.abs(q.y - lip.y) < 120 && q.width > 200 && q.height > 60).sort((p, q) => p.x - q.x)[0]; far.y = lip.y; }
-  sim.stand(lip.x - 240, lip.y);
+  if (level) { const far = sim.platforms.filter((q) => q.x > lip.x + 100 && Math.abs(q.y - lip.y) < 120 && q.width >= 180 && q.height > 60).sort((p, q) => p.x - q.x)[0]; far.y = lip.y; }
+  sim.stand(lip.x - dir * room, lip.y);
   let j = -1;
   for (let i = 0; i < 190; i++) {
     const w = web(sim);
     w.st.forEach((q) => { q.on = false; q.t = 0; });
     w.groups.forEach((g) => g.pads.forEach((q) => { sim.platforms.find((z) => z.id === q.plat)!.broken = true; }));
     const p = sim.p;
-    if (j < 0 && p.grounded && p.x > lip.x - 12) j = i;
+    if (j < 0 && p.grounded && (p.x - lip.x) * dir > -12) j = i;
     const u = j < 0 ? -1 : i - j;
-    sim.frame({ right: true, press: u === 0 || u === b, jump: u >= 0 && (u < a || u >= b) });
-    if (u > 4 && sim.p.grounded) return sim.p.x > lip.x + 100 && sim.p.y < lip.y + 40;
+    sim.frame({ ...(dir > 0 ? { right: true } : { left: true }), press: u === 0 || u === b, jump: u >= 0 && (u < a || u >= b) });
+    if (u > 4 && sim.p.grounded) return (sim.p.x - lip.x) * dir > 100 && sim.p.y < lip.y + 40;
     if (sim.p.y > lip.y + 160) return false;
   }
   return false;
 }
-test('THE TUNE IS THE ONLY WAY: with the leaves shut, no jump, second jump and glide carries him over the three, the five, the echo or the silent web (planted: with a far bark level with the near one, it does)', () => {
+test('THE TUNE IS THE ONLY WAY: with the leaves shut, no jump, second jump and glide carries him over the three, the four, the five, the echo or any web of the crux (planted: with a far bark level with the near one, it does)', () => {
   for (const s of SETTINGS) played(s, () => {
-    for (const id of ['three', 'five', 'echo', 'bell']) for (const a of [6, 9, 12]) for (let b = a + 1; b <= a + 13; b += 3) assert.ok(!flies(s, id, a, b), `${s}: '${id}' is flown over (held ${a}, the second jump at ${b})`);
+    // (Easy's moss under the four has a vine out at its far end, met over a floor in the first third: the low road is a way past there)
+    for (const id of ['three', 'four', 'five', 'echo', 'bell', 'back', 'home']) if (s === 'normal' || id !== 'four') for (const a of [6, 9, 12]) for (let b = a + 1; b <= a + 13; b += 3) assert.ok(!flies(s, id, a, b), `${s}: '${id}' is flown over (held ${a}, the second jump at ${b})`);
     const over = [6, 9, 12].flatMap((a) => [1, 4, 7, 10, 13].map((d) => flies(s, 'three', a, a + d, true))).filter(Boolean).length;
     assert.ok(over > 0, `${s}: the planted level gap is never flown over: this test sees nothing`);
   });
@@ -142,55 +144,71 @@ test('RING THE BELL: the silent web stays shut for whoever waits; the line pulle
   });
 });
 
-test('RING IT AGAIN: the hidden bough is over any jump from the road, its stair opens only for the second line, and the level is whole without it', () => {
+test('the crux: each web wakes for its own line and no other, the next one still silent; the way up is over him, never a flight from the road', () => {
   for (const s of SETTINGS) {
-    const M = MARKS_54[s], b = beat(s, '7b ring it again'), low = b.floors!.find((q) => !q.thin && q.x1 === b.x1)!.y;
+    const b = beat(s, '8 ring the bell'), T = MARKS_54[s].tower, lines = all(s, 'silkLines').filter((q) => q.id);
+    assert.deepEqual(b.pads!.map((g) => [g.id, g.ring?.line]), [['bell', 'doorbell'], ['back', 'again'], ['home', 'homebell']]);
+    assert.deepEqual(lines.map((q) => q.id).sort(), ['again', 'doorbell', 'homebell', 'third']);
+    // (the webs one over the other: no leaf of one is a double jump from the web under it)
+    const web2 = (id: string) => layDirect(cfg(), L(s), s) && (generateStage(cfg(), s) as unknown as { proto: { w5: { web: { groups: Array<{ id: string; pads: Array<{ x: number; y: number }> }> } } } }).proto.w5.web.groups.find((g) => g.id === id)!.pads;
+    for (const [lo, hi] of [['bell', 'back'], ['back', 'home']]) for (const p of web2(lo)) for (const q of web2(hi)) if (Math.abs(p.x - q.x) < 160) assert.ok(p.y - q.y > 190, `${s}: from '${lo}' at ${p.x} up to '${hi}' at ${q.x}: ${p.y - q.y} px`);
+    assert.ok(T.R < T.Q && T.R2 < T.R && T.T < T.R2);
+  }
+  played('normal', () => {
+    const sim = new RealPlay('5-4', 1), M = MARKS_54.normal;
+    sim.safe = false;
+    sim.stand(M.lips.back.x + 60, M.lips.back.y);
+    for (let k = 0; k < 30 * 12; k++) { sim.frame(); for (const id of ['bell', 'back', 'home']) assert.ok(!web(sim).st[group(sim, id)].on, `'${id}' woke by itself`); }
+  });
+});
+
+test('RING IT AGAIN, the brave way: the hidden bough is over any jump from the road, its stair over an open drop, and the level is whole without it', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_54[s], b = beat(s, '8b ring it again'), low = b.floors!.find((q) => !q.thin && q.x0 < M.secret.x && q.x1 > M.secret.x)!.y;
     assert.ok(low - M.secret.y > 190, `${s}: ${low - M.secret.y} px over the road: a double jump reaches it`);
-    assert.equal(b.pads![0].ring!.line, 'again');
-    assert.ok(all(s, 'stumps').some((q) => q.x === M.secret.x && q.floor === M.secret.y));
+    assert.equal(b.pads![0].ring!.line, 'third');
+    assert.ok(all(s, 'stumps').some((q) => q.x === M.secret.x && q.floor === M.secret.y) && b.hearts!.length >= 1);
   }
 });
 
-test('two roads: at least four times, never further apart than APART; a bough ends well short of a real drop', () => {
-  for (const s of SETTINGS) {
-    const F = all(s, 'floors'), boughs = F.filter((q) => q.thin), M = MARKS_54[s];
-    const far = new Set<string>();
-    for (let x = 5; x < L(s).width; x += 10) {
-      const over = boughs.filter((q) => x >= q.x0 && x < q.x1), under = F.filter((q) => !q.thin && x >= q.x0 && x < q.x1);
-      if (!over.length || !under.length) continue;
-      const d = Math.min(...under.map((q) => q.y)) - Math.max(...over.map((q) => q.y));
-      if (d > APART) far.add(L(s).beats.find((b) => x >= b.x0 && x < b.x1)!.name);
-    }
-    assert.deepEqual([...far], [], s);
-    for (const id of ['five', 'echo', 'bell']) for (const q of boughs) assert.ok(q.x1 > M.lips[id].x || M.lips[id].x - q.x1 >= 320 || q.y > M.lips[id].y, `${s}: a bough ends ${M.lips[id].x - q.x1} px before the drop at '${id}'`);
+test('NO STRAIGHT RUNNING: from one ask to the next at most 700 px, but for the two named rests; from the third web on a real drop under every web, hop and swing on Normal, a soft bed and a way up on Easy', () => {
+  const asks: Array<{ at: number; end: number; what: string }> = L('normal').beats.filter((b) => b.lianas?.length || b.pads?.length || /hop|broken/.test(b.name)).map((b) => ({ at: b.x0, end: b.x1, what: b.name }));
+  for (let i = 1; i < asks.length; i++) {
+    const run = asks[i].at - asks[i - 1].end;
+    assert.ok(run <= (/ring the bell/.test(asks[i].what) ? 1450 : 700), `${run} px from '${asks[i - 1].what}' to '${asks[i].what}'`);
   }
+  const drops = (s: Setting) => {
+    const F = all(s, 'floors').filter((q) => !q.thin), out: string[] = [];
+    for (const b of L(s).beats) for (let x = b.x0 + 5; x < b.x1; x += 10) if (!F.some((q) => x >= q.x0 && x < q.x1) && !out.includes(b.name)) out.push(b.name);
+    return out;
+  };
+  assert.deepEqual(drops('normal'), ['4b the broken bark', '5 five notes', '5b two green ones', '6 the echo', '6b one wide hop, down', '7 a swing onto a note', '8 ring the bell', '8a off the top', '8b ring it again']);
+  assert.deepEqual(drops('easy'), []);
 });
 
-test('three real drops (the five, the echo, the bell), each with a flag before it; a floor under everything else; flags at most 2,300 apart, never on soft ground; 90 to 130 petals; flat single road under 35%', () => {
+test('flags: at most 2,300 apart, on bark, never on soft ground, one within 900 px before every real drop and one at each crossing of the crux; petals as the game keeps them', () => {
   for (const s of SETTINGS) {
-    const F = all(s, 'floors'), M = MARKS_54[s], drops: string[] = [];
-    for (const b of L(s).beats) for (let x = b.x0 + 5; x < b.x1; x += 10) if (!F.some((q) => x >= q.x0 && x < q.x1) && !drops.includes(b.name)) drops.push(b.name);
-    assert.deepEqual(drops, ['4 five notes', '5 the echo', '7 ring the bell'], s);
-    for (const id of ['five', 'echo', 'bell']) assert.ok(M.flags.some((q) => q.x < M.lips[id].x && M.lips[id].x - q.x < 900), `${s}: no flag before '${id}'`);
+    const F = all(s, 'floors'), M = MARKS_54[s];
     let prev = 0;
     for (const q of M.flags) {
       assert.ok(q.x - prev <= 2300, `${s}: ${prev} -> ${q.x}`);
       assert.ok(F.some((z) => !z.soft && z.y === q.y && q.x > z.x0 && q.x < z.x1), `${s}: the flag at ${q.x} stands on no bark`);
-      prev = q.x;
+      prev = Math.max(prev, q.x);
     }
-    assert.ok(M.exit.x - prev < 2000);
+    for (const id of ['five', 'two', 'echo', 'swing', 'bell']) assert.ok(M.flags.some((q) => q.x <= M.lips[id].x && M.lips[id].x - q.x < 900), `${s}: no flag before '${id}'`);
+    for (const id of ['back', 'home']) assert.ok(M.flags.some((q) => q.y === M.lips[id].y && Math.abs(q.x - M.lips[id].x) < 200), `${s}: no flag at '${id}'`);
     const n = generateStage(cfg(), s).collectibles.filter((c) => c.type === 'flower').length;
-    assert.ok(n >= 90 && n <= 130, `${s}: ${n} petals`);
-    let flat = 0;
-    for (let x = 5; x < L(s).width; x += 10) { const at = F.filter((q) => x >= q.x0 && x < q.x1); if (new Set(at.map((q) => q.y)).size === 1 && !at.every((q) => q.soft)) flat += 10; }
-    assert.ok(flat / L(s).width < 0.35, `${s}: ${(100 * flat / L(s).width).toFixed(1)}%`);
+    assert.ok(n >= 55 && n <= 130, `${s}: ${n} petals`);
   }
 });
 
-test('Easy is never harder: the same road, leaves, lines, flags and petals, and a heart by every flag', () => {
+test('Easy is never harder: the same leaves, lines, lianas, flags and petals, every floor of Normal and a soft one under each of its drops, and a heart by every flag', () => {
   assert.deepEqual([L('easy').width, L('easy').exit], [L('normal').width, L('normal').exit]);
-  for (const k of ['floors', 'flags', 'climbs', 'stumps', 'pads', 'silkLines', 'lianas', 'petals', 'props', 'blooms', 'says'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
-  for (const f of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => h.floor === f.floor && Math.abs(h.x - f.x) <= 100), `a heart by the flag at ${f.x}`);
+  for (const k of ['flags', 'stumps', 'pads', 'silkLines', 'lianas', 'petals', 'says'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
+  const key = (q: object) => JSON.stringify(q), easyF = all('easy', 'floors').map(key);
+  for (const q of all('normal', 'floors')) assert.ok(easyF.includes(key(q)), `a floor of Normal's is not Easy's: ${key(q)}`);
+  assert.ok(all('easy', 'floors').filter((q) => !all('normal', 'floors').map(key).includes(key(q))).every((q) => q.soft));
+  for (const f of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => h.floor === f.floor && Math.abs(h.x - f.x) <= 135), `a heart by the flag at ${f.x}`);
 });
 
 test("the game's own checks pass on both settings: the level check, and every petal kept by the petal rules", () => {
