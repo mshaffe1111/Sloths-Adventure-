@@ -63,10 +63,12 @@ function virtualClock([frame, draw, why]) {
 /** a reader's hands, on the stage's time: a card that says it waits is tapped after 2 s, a find's card is closed after 2 s */
 function reader() {
   const VC = window.__VC;
-  let since = -1, find = -1;
+  let since = -1, find = -1, was = '';
   VC.each = () => {
     const g = window.__E?.gameTime ?? 0;
     const bub = document.querySelector('.dg-bub');
+    // (each card is read for itself: the tap's lesson can move from a card cut to the next one)
+    if (bub?.textContent !== was) { was = bub?.textContent; since = -1; }
     if (bub?.textContent.includes("I'll wait")) {
       if (since < 0) since = g;
       else if (g - since > 2) { bub.click(); since = -1; }
@@ -220,7 +222,7 @@ for (;;) {
 }
 // (and on to the clear card, 25 s of the stage at most: a closing line is said at the door, which waits for it)
 const cards = await page.evaluate(async () => { const f = window.__VC.frames, g = window.__E.gameTime; while (window.__E.gameTime < g + 25 && window.__VC.frames < f + 2500 && !/STAGE CLEARED/i.test(document.body.innerText)) await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); window.__VC.stop = true; return window.__CARDS; });
-const play = await page.evaluate(() => ({ lives: window.__PB.lives.length, hits: window.__PB.hits.length, rescues: window.__PB.rescues, why: window.__WHY ?? [], hints: (window.__E.proto?.hints ?? []).map((h) => ({ x: h.x, text: h.text, own: !!(h.teach || h.story || h.warn), shown: !!h.shown })) }));
+const play = await page.evaluate(async () => { const { engineGuideLine } = await import('/src/game/dotLines.ts'); return { lives: window.__PB.lives.length, hits: window.__PB.hits.length, rescues: window.__PB.rescues, why: window.__WHY ?? [], hints: (window.__E.proto?.hints ?? []).map((h) => ({ x: h.x, text: engineGuideLine(h.text, window.__E.currentStage.config.id, { dot: true })?.text ?? h.text, own: !!(h.teach || h.story || h.warn), shown: !!h.shown })) }; });
 await ctx.close();
 const up = (c) => (c.end ? c.end.g - (c.land ?? c.start).g : Infinity);
 const whole = (c) => !!c.land && (up(c) * 1000 >= Math.min(c.read, 1e9) - 60 || c.why === 'done' || c.why === 'tapped' || !c.end);

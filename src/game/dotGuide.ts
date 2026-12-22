@@ -387,6 +387,8 @@ export const repeatHoldPx = (speed: number): number => (Math.abs(speed) * (GUIDE
 export const storyHoldPx = (l: GuideLine, speed: number, run: number): number => (Math.max(Math.abs(speed), run) * (GUIDE.flyMs + readMs(l.text))) / 1000;
 /** a WAYSIDE card: a story aside the stage's data says at its spot (a `story:` line), not the level's own laid line, not a scene */
 export const waysideCard = (l: GuideLine): boolean => l.source === 'story' && l.key.startsWith('story:') && !l.laid && !l.scene && !isUrgent(l);
+/** a first-time lesson that comes in over a story card after its minimum time (lessonStep's `soon`: a danger, a move, the goal) */
+const cutsStoryCard = (l: GuideLine): boolean => l.source === 'lesson' && !!l.soon;
 /** a wayside card that must wait: a line that would cut it is due ahead, the level's own or a first-time lesson (TickEnv). A card coming back
  *  to be read in full waits so too, the level's own story line as well (3-2's note came back into the first foe's lesson, cut again) */
 const wayWaits = (l: GuideLine, env: TickEnv, back = false): boolean => (waysideCard(l) || (back && !!l.laid)) && (!!env.laidWhole?.(l) || !!env.lessonSoon?.(l));
@@ -917,7 +919,7 @@ export class GuideQueue {
         //  still and its place moves with him, so it shows once, whole, after that line)
         //  (only a card the line laid ahead held back: one queued behind a level line already up is ruling 2's, dropped past its moment)
         //  (ENG-WATCH3: and one held for a first-time lesson due ahead, or being said now; a held card's wait stands still with its moment)
-        const waits = wayWaits(w.line, env);
+        const waits = this.givesWay(w, env);
         if (waits) w.heldFor = true;
         const forOwn = (!!w.heldFor && (waits || (!!this.cur && (ownLine(this.cur.line) || this.cur.line.source === 'lesson')))) || (!!w.after && this.has(w.after));
         // (not a card about this moment, whose own wait is short: the reply to a fall is old news in 9 s, held or not)
@@ -1133,7 +1135,9 @@ export class GuideQueue {
       // (ENG-WATCH3: a line that may not start yet, a plain tip waiting out Tips' long gap, does not keep a line of this moment behind it off
       //  an empty card: that one is said now or never (inWindow). 3-9's story line stood free 6 s behind "So dark. Follow the fireflies.",
       //  which had 24 s of its gap still to go, and was dropped unsaid)
-      const next = this.waiting.filter((w) => inWindow(w) && !heldBack(w.line, env) && !env.hush?.(w.line) && mayNow(w)).sort((x, y) => rank(y.line) - rank(x.line) || x.seq - y.seq)[0];
+      //  (and a lesson goes ahead of the card that gives way to it: givesWay)
+      const gives = this.givesWay(b, env);
+      const next = this.waiting.filter((w) => w !== b && (inWindow(w) || (gives && cutsStoryCard(w.line))) && !heldBack(w.line, env) && !env.hush?.(w.line) && mayNow(w)).sort((x, y) => rank(y.line) - rank(x.line) || x.seq - y.seq)[0];
       if (!next) return null;
       b = next;
     }
@@ -1141,6 +1145,13 @@ export class GuideQueue {
     if (inWindow(b)) this.moments.set(b.line.key, { t0: b.t0, paused: b.paused, at: b.at });
     this.begin(b.line, now, b.line.move ? env.moveCount(b.line.move) : 0);
     return this.cur;
+  }
+
+  /** (ENG-WATCH3) a story card that would be cut half-read if it started now: a wayside card, or one coming back to be read in full, with the
+   *  level's own line or a first-time lesson due inside its reading time (wayWaits), or such a lesson sent already and waiting its turn */
+  private givesWay(b: Waiting, env: TickEnv): boolean {
+    if (!waysideCard(b.line) && !(b.back && b.line.laid)) return false;
+    return wayWaits(b.line, env, !!b.back) || this.waiting.some((w) => w !== b && cutsStoryCard(w.line) && !w.back && !heldBack(w.line, env) && !env.hush?.(w.line));
   }
 
   /** may the line waiting `b` start now (all but the breath after the last line): not under the goal card, nor in danger unless it is
@@ -1153,7 +1164,7 @@ export class GuideQueue {
     if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;
     // (ENG-47FIX item 3: nor a wayside card with the level's own line laid within a whole card's reach ahead: it waits for that line)
     // (ENG-WATCH3: nor with a first-time lesson due inside its reading time)
-    if ((!b.back || b.line.kind === 'story') && wayWaits(b.line, env, !!b.back)) return false;
+    if (this.givesWay(b, env)) return false;
     // (and a wayside card held back so never starts within the goal lesson's ask distance of the door, the lead 3:57 PM)
     if (b.heldFor && env.nearGoal?.()) return false;
     if (env.danger && !isUrgent(b.line) && !b.line.anyway) return false;

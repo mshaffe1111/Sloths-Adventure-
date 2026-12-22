@@ -207,3 +207,14 @@ test("5. a lesson's card leaves when what it asks is done, but one that has land
   assert.equal(shows[1]?.key, 'lesson:rope:1', 'then what to do now he hangs');
   assert.ok(shows[1].up! >= readMs('Slide your thumb to creep along.') - 34, `read: ${JSON.stringify(shows)}`);
 });
+
+test("1. a level story line cut half-read, coming back, lets a lesson already waiting go first: it is not cut a second time and lost (3-2's note)", () => {
+  const NOTE = laid('engine:note', 'Her note! Too dark for me. You read it.');
+  const PROWL: GuideLine = { key: 'engine:prowl', text: 'Prowlers on the floor! Hold still, they lose you!', kind: 'teach', who: 'Dot', source: 'engine', stageTeach: true, soon: true };
+  let q0!: GuideQueue;
+  const a = once(3000, () => q0.push(NOTE, 3000)), b = once(5600, () => q0.push(PROWL, 5600)), c = once(7000, () => q0.push(lessonDotLine('foe', 'screen')!, 7000));
+  const shows = run(60000, (t, q) => { q0 = q; a(t); b(t); c(t); }, (t) => ({ moveCount: () => (t > 22000 ? 1 : 0) }), false);
+  const keys = shows.map((s) => s.key);
+  assert.deepEqual(keys, ['engine:note', 'engine:prowl', 'lesson:foe:0', 'engine:note'], JSON.stringify(shows));
+  assert.ok((shows[3].up ?? Infinity) >= readMs(NOTE.text) - 34, `whole the second time: ${shows[3].up}`);
+});
