@@ -149,6 +149,8 @@ export interface GuideView {
   /** a story panel is holding play (stagePanel.ts, StagePanel.tsx): her tips WAIT while it is up, and a card up when it comes steps aside
    *  and comes back after it closes: never over the story's words (ENG-CAM39 job 15; 4-84's "A f... drifted down out of the mist") */
   storyPanel?: boolean;
+  /** (ENG-W5H) every card goes now, up or waiting, and none comes back: World 5's walk on behind the great flower's light (dotGuide.ts hushAll) */
+  hushAll?: boolean;
   /** a boss's weak spot while it is open (world units; the NOW! marker sits on it): Dot's bubble never covers it */
   weakOn: boolean;
   /** the boss's middle (world x), while one is up */

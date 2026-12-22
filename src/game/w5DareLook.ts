@@ -14,7 +14,7 @@ import { ROPE_KIT } from './ropeKitData.ts';
 import { drawSoftColumn } from './w4Grit.ts';
 import { drawW5, w5ArtReady, type W5Piece } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
-import { BASKET, steamAt, type Basket, type Post, type PostState, type Steam, type SteamState } from './w5Dare.ts';
+import { BASKET, lidHop, steamAt, type Basket, type Post, type PostState, type Steam, type SteamState } from './w5Dare.ts';
 
 /** every frame of these pieces: its drawn size (world px), as asked of the art lane; its foot is its bottom middle unless said */
 export const DARE_FRAMES = {
@@ -105,6 +105,60 @@ function breathPuff(): HTMLCanvasElement | null {
   baked.set('breath', c);
   return c;
 }
+/**
+ * the steam's BODY, baked once: a column with soft but plain sides (where the ride begins), brighter in its core; stretched to the column's own
+ * width and height. And its TOP: a rolling crown, bright along its upper edge, drawn at the very height the steam lifts to
+ */
+function steamBody(): HTMLCanvasElement | null {
+  const had = baked.get('body');
+  if (had) return had;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 96;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  const r = g.createLinearGradient(0, 0, 128, 0);
+  // (the side: from nothing to half in a twelfth of the width, a brighter rim, then up to the core)
+  for (const [at, a] of [[0, 0], [0.05, 0.3], [0.09, 0.52], [0.16, 0.4], [0.32, 0.5], [0.5, 0.78], [0.68, 0.5], [0.84, 0.4], [0.91, 0.52], [0.95, 0.3], [1, 0]] as const) r.addColorStop(at, `rgba(255,248,240,${a})`);
+  g.fillStyle = r;
+  g.fillRect(0, 0, 128, 96);
+  // (its foot thins away over the spout and its top under the crown: never a flat cut)
+  const f = g.createLinearGradient(0, 0, 0, 96);
+  f.addColorStop(0, 'rgba(0,0,0,0.25)');
+  f.addColorStop(0.09, '#000');
+  f.addColorStop(0.62, '#000');
+  f.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in';
+  g.fillStyle = f;
+  g.fillRect(0, 0, 128, 96);
+  baked.set('body', c);
+  return c;
+}
+function steamCrown(): HTMLCanvasElement | null {
+  const had = baked.get('crown');
+  if (had) return had;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 288;
+  c.height = 104;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  for (const [x, y, rad] of [[44, 58, 36], [94, 44, 42], [146, 40, 40], [198, 46, 42], [246, 60, 36], [120, 66, 36], [172, 66, 36]] as const) {
+    const r = g.createRadialGradient(x, y, 2, x, y, rad);
+    // (thin, and gone well before its rim: a crown as solid as a cloud would be stood on by a child, the lead 12-22 10:48 AM)
+    r.addColorStop(0, 'rgba(255,252,247,0.42)');
+    r.addColorStop(0.4, 'rgba(255,249,242,0.34)');
+    r.addColorStop(0.75, 'rgba(255,244,238,0.13)');
+    r.addColorStop(1, 'rgba(255,240,236,0)');
+    g.fillStyle = r;
+    g.beginPath();
+    g.arc(x, y, rad, 0, Math.PI * 2);
+    g.fill();
+  }
+  baked.set('crown', c);
+  return c;
+}
 /** the kit's painted rope, ten tiles in one strip, so a long rope is one or two draws */
 function ropeStrip(): HTMLCanvasElement | null {
   const had = baked.get('rope'), im = had ? null : ropeKitImage();
@@ -145,7 +199,7 @@ const STAND_IN: Record<DareFrame, (ctx: CanvasRenderingContext2D, x: number, y: 
   orchidPostWilt: (ctx, x, y) => stamp(ctx, bake('postWilt', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x - 3, y + 4, POST_W * 0.94, { rot: 0.11 }) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 17, y - POST_H + 11, 20, { rot: 2.3 }),
   orchidPostAsleep: (ctx, x, y) => stamp(ctx, bake('postAsleep', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x, y + 3, POST_W) && stamp(ctx, bake('sprout', 'orchidClosed', { tint: ASLEEP }), x - 7, y - POST_H + 6, 20, { rot: -1.7 }),
   goldBloom: (ctx, x, y, o) => stamp(ctx, gold(), x, y, 44 * o.k, { rot: o.rot, mid: true }),
-  steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 0, 178, 135], x, y, o.flip, 0, 0),
+  steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 0, 178, 135], x, y, o.flip, o.rot, 0),
   steamPotLid: (ctx, x, y, o) => cutPot(ctx, 'lid', LID, x, y, o.flip, o.rot, 1),
   orchidBasket: (ctx, x, y, o) => {
     // (the kit's hanging basket: its front rim is 113 of its 174 rows down, and he stands on it)
@@ -225,31 +279,50 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
   const px = s.x - dir * POT_FIT.tipX, tip = s.floor - POT_FIT.tipY;
   const shake = a.phase === 'rattle' ? 0.35 + 0.65 * a.u : a.phase === 'pour' || a.phase === 'steady' ? 0.16 : a.phase === 'thin' ? 0.3 * a.u : 0;
   if (a.k > 0.02) {
-    // (soft air, never a cloud with an edge: an edged puff reads as something to stand on. The column its whole width, soft breaths
-    //  climbing it, five rolling at its very top: how high it carries him; and by the spout only, small
-    //  painted puffs, gone before they are up where he rides)
+    // (a body with soft plain sides and a bright core, breaths climbing it, and a crown at its very top: where the ride begins and how high
+    //  it goes. No inked edge anywhere: an outlined puff reads as something to stand on; small painted ones only by the spout)
     const w = s.x1 - s.x0, top = Math.min(a.top - 14 * st.puff, tip - 20), span = tip - top;
-    drawSoftColumn(ctx, s.x0 - 14, top - 6, w + 28, span + 44, 0.55 * a.k);
+    const body = steamBody(), foot = tip + 6;
+    // (soft air down to the pot's own bark, since the lift is there too; then the body, from just over the spout to its top)
+    drawSoftColumn(ctx, s.x0 - 14, top - 6, w + 28, s.floor - top, 0.35 * a.k);
+    if (body && foot > top + 20) {
+      ctx.save();
+      ctx.globalAlpha *= 0.8 * a.k;
+      ctx.drawImage(body, s.x0, top + 18, w, foot - top - 18);
+      ctx.restore();
+    }
+    stamp(ctx, breathPuff(), s.x, tip - 40, w * 0.8, { mid: true, alpha: 0.7 * a.k });
     const puff = breathPuff(), n = a.phase === 'thin' || a.phase === 'sink' ? 6 : 10;
     for (let i = 0; i < n; i++) {
       const v = (t * 0.5 + i / n) % 1, wide = Math.min(1, 0.1 + v * 2.2) * w * 0.36;
       const lane = (((i * 5) % 9) - 4) / 4;
-      stamp(ctx, puff, s.x + lane * wide + Math.sin(t * 1.7 + i) * 9, tip - span * v, 44 + 66 * Math.min(1, v * 2), { mid: true, alpha: a.k * 0.62 * Math.min(1, v * 7, (1 - v) * 5 + 0.3) });
+      stamp(ctx, puff, s.x + lane * wide + Math.sin(t * 1.7 + i) * 9, tip - span * v, 44 + 66 * Math.min(1, v * 2), { mid: true, alpha: a.k * 0.5 * Math.min(1, v * 7, (1 - v) * 5 + 0.3) });
     }
-    // (its top: five breaths rolling side by side, the brightest of it)
-    for (let i = 0; i < 5; i++) stamp(ctx, puff, s.x + (i - 2) * w * 0.21, top + 20 + 7 * Math.sin(t * 2 + i * 1.9), 104 + 10 * Math.sin(t * 1.3 + i), { mid: true, alpha: 0.85 * a.k });
+    // (its top: the crown, its upper edge at the height that carries him, breathing a little; the brightest thing in the column)
+    stamp(ctx, steamCrown(), s.x + 5 * Math.sin(t * 1.3), top + 74 + 3 * Math.sin(t * 2.1), w * 1.22, { rot: 0.02 * Math.sin(t * 1.7), alpha: Math.min(1, 1.05 * a.k) });
+    // (and off it, wisps curling up and away to nothing: it is air, it holds nobody by itself)
+    for (let i = 0; i < 4; i++) {
+      const v = (t * 0.7 + i / 4) % 1;
+      drawSoftColumn(ctx, s.x + (i - 1.5) * w * 0.26 + 14 * Math.sin(t * 1.5 + i * 2) * v - 9, top - 22 - 44 * v, 18, 62, 0.55 * a.k * (1 - v) * Math.min(1, v * 5));
+    }
     for (let i = 0; i < 3; i++) {
       const v = (t * 0.9 + i / 3) % 1;
       drawFx(ctx, fxFrame('dust', 0.1 + 0.4 * v), s.x + (i - 1) * 16 * v, tip - 6 - 84 * v, 26 + 34 * v, { alpha: 0.7 * a.k * (1 - v), flipX: i === 1, recolor: PUFF[i % 2] });
     }
   }
-  drawDare(ctx, 'steamPot', px, s.floor, { flip: dir < 0 });
-  const hop = Math.abs(Math.sin(t * 26)) * 12 * shake;
-  drawDare(ctx, 'steamPotLid', px + dir * POT_FIT.lidX, s.floor - POT_FIT.lidY - hop, { flip: dir < 0, rot: Math.sin(t * 31) * 0.16 * shake });
+  // (SOON: the lid jumps clean off its seat, tipping left then right, higher and quicker each time; the whole pot rocks; and on every hop a
+  //  puff bursts from the spout, bigger each time, before any steam pours: seen from a phone's length away, with the sound off)
+  const hopping = a.phase === 'rattle' ? lidHop(a.u) : null;
+  const up = hopping ? Math.sin(Math.PI * hopping.q) * (16 + 5 * hopping.n) : Math.abs(Math.sin(t * 26)) * 10 * shake;
+  const tip2 = hopping ? (hopping.n % 2 ? 1 : -1) * Math.sin(Math.PI * hopping.q) * 0.34 : Math.sin(t * 31) * 0.14 * shake;
+  drawDare(ctx, 'steamPot', px, s.floor, { flip: dir < 0, rot: hopping ? (hopping.n % 2 ? 1 : -1) * Math.sin(Math.PI * hopping.q) * 0.035 : 0 });
+  drawDare(ctx, 'steamPotLid', px + dir * POT_FIT.lidX, s.floor - POT_FIT.lidY - up, { flip: dir < 0, rot: tip2 });
   // (the rattle's own little puffs from under the lid and at the spout: seen with the sound off)
-  if (a.phase === 'rattle') for (let i = 0; i < 3; i++) {
-    const v = (t * 1.6 + i / 3) % 1;
-    drawFx(ctx, fxFrame('dust', 0.2 + 0.7 * v), (i === 2 ? s.x : px + (i ? 34 : -40)) + v * 10, (i === 2 ? tip : s.floor - POT_FIT.lidY) - 40 * v, 26 + 26 * v, { alpha: a.u * (1 - v), recolor: PUFF[0] });
+  if (hopping) {
+    const { n, q } = hopping, big = 34 + 13 * n;
+    stamp(ctx, breathPuff(), s.x + 6 * q, tip - 12 - (26 + 14 * n) * q, big * (0.8 + 0.9 * q), { mid: true, alpha: 0.95 * (1 - q * q) });
+    drawFx(ctx, fxFrame('dust', 0.1 + 0.45 * q), s.x + 4 * q, tip - 10 - (30 + 14 * n) * q, big * (0.7 + 0.5 * q), { alpha: 0.9 * (1 - q * q), flipX: n % 2 === 1, recolor: PUFF[0] });
+    stamp(ctx, breathPuff(), px + dir * POT_FIT.lidX, s.floor - POT_FIT.lidY - 4, 60 + 26 * q, { mid: true, alpha: 0.75 * Math.sin(Math.PI * q) });
   }
 }
 

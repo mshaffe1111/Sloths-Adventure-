@@ -1,6 +1,6 @@
 /**
  * WHAT A FALL COSTS on a hand-made level (ENG-W5T; the lead, 12-22; fallPrice.ts, engine.ts pricedFall, direct/lay.ts `fall`). In the REAL
- * engine (its own loseLife), toy direct/fallHarness.ts 5-96, both settings. One test a rule:
+ * engine (its own loseLife), toy direct/fallHarness.ts 5-97, both settings. One test a rule:
  *   1 Normal: a heart, back on the ledge he left, blinking, and a held thumb does not walk him off; the last heart is a life. Easy: nothing lost.
  *   2 the same for water.          3 World 5's levels have it unasked; a level may say 'life'; Worlds 1 to 4's laid levels carry nothing.
  *   4 never on a crumbled piece: the ledge before; every crumbled piece whole again.     5 never on a moving one (the rail trolley's tray).

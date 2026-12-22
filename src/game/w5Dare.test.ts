@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { GLIDE, glideBrake, glideLift, glideStep, newGlide } from './glide.ts';
 import { PHYS } from './physics.ts';
 import {
-  BASKET, basketFaults, basketHops, carriesOrchid, DARE_TEACH, leafArc, newPost, newSteam, orchidCount, POST, postFaults, STEAM, steamAt, steamFaults, steamLifts, steamOf, steamPeriod, stepPost, stepSteam,
+  BASKET, basketFaults, basketHops, carriesOrchid, DARE_TEACH, leafArc, lidHop, newPost, newSteam, orchidCount, POST, postFaults, STEAM, steamAt, steamFaults, steamLifts, steamOf, steamPeriod, stepPost, stepSteam,
   type BasketRow, type PostInput, type PostState, type Steam, type SteamRow,
 } from './w5Dare.ts';
 
@@ -72,6 +72,11 @@ test('a pot: rest, rattle, a pour that swells high then settles low, a thinning,
     assert.deepEqual(seen, ['rest', 'rattle', 'pour', 'thin', 'sink']);
     assert.ok(s.breath!.rattle >= 1.2, 'seen and heard 1.2 s before it pours');
   }
+  // (the lid's hops: all of them, each quicker than the last)
+  const len: number[] = [];
+  for (let u = 0; u < 1; u += 0.001) { const { n, q } = lidHop(u); len[n] = (len[n] ?? 0) + 1; assert.ok(q >= 0 && q <= 1); }
+  assert.equal(len.length, STEAM.hops);
+  for (let i = 1; i < len.length; i++) assert.ok(len[i] < len[i - 1], `hop ${i}: ${len}`);
   const steady = steamOf({ x: 0, floor: 1000, top: 600 }, false);
   for (const t of [0, 3, 1e4]) assert.ok(steamLifts(steady, t, 0, 700));
 });

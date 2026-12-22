@@ -7,7 +7,8 @@
  * and a world with none keeps 'life', untouched. A drop is a fall off the world's bottom or into its deadly water. engine.ts pricedFall.
  *
  * THE LEDGE HE LEFT (LedgeMemory) is the last ground he stood on that is still there as it was laid: never a piece (a trolley's tray, a
- * chair, a leaf: anything laid as one, art 'kit'), never a crumbling, moving or broken one. If that ground has moved or gone since, the
+ * chair, a leaf: anything laid as one, art 'kit', unless it is the level's ground: Platform.ground, the
+ * feast's cloths), never a crumbling, moving or broken one. If that ground has moved or gone since, the
  * one before it.
  */
 import type { Enemy, Platform } from './types.ts';
@@ -42,7 +43,7 @@ export class LedgeMemory {
 
   /** ground he may be put back on: solid, wide enough, laid as a floor and not as a piece, and nothing that moves, sinks or gives way */
   private ground(q: Platform): boolean {
-    return q.type === 'solid' && !q.broken && q.width >= LEDGE_MIN && q.art !== 'kit' && !q.push && !q.chase && !q.ride && !q.wheel && !q.lift && !q.drift && !q.pad && !q.lily && q.crumbleAfter === undefined && q.pit !== 'hurt';
+    return q.type === 'solid' && !q.broken && q.width >= LEDGE_MIN && (q.art !== 'kit' || !!q.ground) && !q.push && !q.chase && !q.ride && !q.wheel && !q.lift && !q.drift && !q.pad && !q.lily && q.crumbleAfter === undefined && q.pit !== 'hurt';
   }
   private still(q: Platform | undefined): boolean {
     const l = q && this.laid.get(q.id);

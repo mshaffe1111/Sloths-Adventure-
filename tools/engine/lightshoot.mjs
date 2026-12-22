@@ -1,7 +1,7 @@
 /**
  * Stills of THE LIGHT OF WORLD 5 BY HIS X (ENG-LIGHT) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
  *   node tools/engine/lightshoot.mjs <out dir> <toy id>=<mode>[;<toy id>=<mode>...] [port]
- *   (LIGHTSHOOT_SERVED=1: a dev server is already up on that port; two shooters may share it, never two servers one tree)
+ *   (LIGHTSHOOT_SERVED=1: a dev server is already up on that port; two shooters may share it)
  *   steps:<x>:<pair>   one place (he stands at x), the light set by hand to six steps of the passage from stop <pair> to the next
  *   at:<x>,<x>@<y>,... he is set down at each x (on the highest floor there, or at y) and the light is the one that x has
  *   contrast:<x>,...  how clearly he, a spider, the bark's top, the soft bed and the cup stand off the picture there: each is drawn and not
@@ -10,8 +10,8 @@
  *   walk               he walks the toy from its spawn, a still every 400 px, with the time each frame's draw took
  * A line a shot: his place, the light, the backdrops held. Both shapes run at once.
  */
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -24,11 +24,9 @@ const port = Number(portArg || 5490);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
 const served = !!process.env.LIGHTSHOOT_SERVED;
-const vite = served ? null : spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
-let vout = '';
-vite?.stdout.on('data', (d) => (vout += d));
-vite?.stderr.on('data', (d) => (vout += d));
-for (let i = 0; !served && i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+// (its own cache folder: two runs over one node_modules, a worktree's link to it included, spoiled each other's and a page never opened)
+const { createServer } = await import('vite');
+const vite = served ? null : await (await createServer({ root, cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'lightshoot-')), logLevel: 'error', server: { port, host: '127.0.0.1', strictPort: true } })).listen();
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
 /** the least colour step (delta E, median) each may have against the picture behind it, in every mood and both shapes: set from the 12-22
@@ -87,6 +85,9 @@ function readContrast() {
   return out;
 }
 
+// (a page that never answers ends the run, named, instead of hanging it)
+const LIMIT = Number(process.env.LIGHTSHOOT_LIMIT_S || 240);
+setTimeout(() => { console.log(`shots ${shots}`); console.log(`page errors: no answer in ${LIMIT} s`); browser.close().finally(() => process.exit(1)); }, LIMIT * 1000).unref();
 async function run(orient) {
   const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
@@ -190,7 +191,7 @@ try {
   for (const d of done) if (d.status === 'rejected') errors.push(String(d.reason).slice(0, 400));
 } finally {
   await browser.close();
-  try { if (vite) process.kill(-vite.pid); } catch { /* */ }
+  await vite?.close().catch(() => {});
 }
 console.log(`shots ${shots}`);
 console.log(errors.length ? `page errors: ${errors.join(' | ')}` : 'no page errors');
