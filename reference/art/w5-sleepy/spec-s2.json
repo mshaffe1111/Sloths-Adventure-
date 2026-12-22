@@ -1,0 +1,196 @@
+{
+ "items": [
+  {
+   "name": "nod_0",
+   "src": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/droop_3-s3.webp",
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.0,
+   "prompt": "Picture 1 shows a cartoon sloth. Keep the same sloth exactly: the same face, eyes, fur colours, brown satchel and strap on the same hip, bandage wrist wraps, thin outline and soft cartoon shading, the same size and the same place in the picture, three-quarter view facing RIGHT, the same flat plain grey background, no ground, no shadow. Change only this: his head starts to drop forward and down, chin halfway to his chest, eyes shut, still standing exactly the same.",
+   "neg": "extra limbs, extra arms, extra legs, two sloths, changed face, facing left, turned left, different size, bigger, zoomed in, missing satchel, thick black outline, ribbons, bandage strips flying, blanket, chair, cushion, ground, shadow, scenery, text, watermark, blurry, tears, crying",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.4
+    },
+    {
+     "seed": 2,
+     "lora": 0.4
+    }
+   ]
+  },
+  {
+   "name": "nod_2",
+   "src": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/nod-s1.webp",
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.0,
+   "prompt": "Picture 1 shows a cartoon sloth. Keep the same sloth exactly: the same face, eyes, fur colours, brown satchel and strap on the same hip, bandage wrist wraps, thin outline and soft cartoon shading, the same size and the same place in the picture, three-quarter view facing RIGHT, the same flat plain grey background, no ground, no shadow. Change only this: his head jerks back up, half awake: head upright again, eyes half open and blinking, mouth closed, startled drowsy look.",
+   "neg": "extra limbs, extra arms, extra legs, two sloths, changed face, facing left, turned left, different size, bigger, zoomed in, missing satchel, thick black outline, ribbons, bandage strips flying, blanket, chair, cushion, ground, shadow, scenery, text, watermark, blurry, tears, crying",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.4
+    },
+    {
+     "seed": 2,
+     "lora": 0.4
+    }
+   ]
+  },
+  {
+   "name": "nod_3",
+   "src": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/nod-s1.webp",
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.0,
+   "prompt": "Picture 1 shows a cartoon sloth. Keep the same sloth exactly: the same face, eyes, fur colours, brown satchel and strap on the same hip, bandage wrist wraps, thin outline and soft cartoon shading, the same size and the same place in the picture, three-quarter view facing RIGHT, the same flat plain grey background, no ground, no shadow. Change only this: head back upright, eyelids heavy and almost shut, a drowsy calm face, mouth closed, standing exactly the same.",
+   "neg": "extra limbs, extra arms, extra legs, two sloths, changed face, facing left, turned left, different size, bigger, zoomed in, missing satchel, thick black outline, ribbons, bandage strips flying, blanket, chair, cushion, ground, shadow, scenery, text, watermark, blurry, tears, crying",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.4
+    },
+    {
+     "seed": 2,
+     "lora": 0.4
+    }
+   ]
+  },
+  {
+   "name": "sit_0",
+   "src": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/sit_1-s2.webp",
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.0,
+   "prompt": "Picture 1 shows a cartoon sloth. Keep the same sloth exactly: the same face, eyes, fur colours, brown satchel and strap on the same hip, bandage wrist wraps, thin outline and soft cartoon shading, the same size and the same place in the picture, three-quarter view facing RIGHT, the same flat plain grey background, no ground, no shadow. Change only this: he is just sinking down onto the box: his bottom a little higher above the box top, knees bent, eyes going heavy, a soft surprised drowsy face. The box stays plain blue with no outline.",
+   "neg": "extra limbs, extra arms, extra legs, two sloths, changed face, facing left, turned left, different size, bigger, zoomed in, missing satchel, thick black outline, ribbons, bandage strips flying, blanket, chair, cushion, ground, shadow, scenery, text, watermark, blurry, tears, crying",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.4
+    },
+    {
+     "seed": 2,
+     "lora": 0.4
+    }
+   ]
+  },
+  {
+   "name": "sitsilk_0",
+   "src": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/sitsilk_1-s1.webp",
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.0,
+   "prompt": "Picture 1 shows a cartoon sloth. Keep the same sloth exactly: the same face, eyes, fur colours, brown satchel and strap on the same hip, bandage wrist wraps, thin outline and soft cartoon shading, the same size and the same place in the picture, three-quarter view facing RIGHT, the same flat plain grey background, no ground, no shadow. Change only this: the same pose, the thin pale silk threads wrapped round him slightly shifted, his chest a little lower as if breathing out, eyes shut, sleepy.",
+   "neg": "extra limbs, extra arms, extra legs, two sloths, changed face, facing left, turned left, different size, bigger, zoomed in, missing satchel, thick black outline, ribbons, bandage strips flying, blanket, chair, cushion, ground, shadow, scenery, text, watermark, blurry, tears, crying",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.4
+    },
+    {
+     "seed": 2,
+     "lora": 0.4
+    }
+   ]
+  },
+  {
+   "name": "wiggle_l_1",
+   "src": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/wiggle_l_0-s3.webp",
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.0,
+   "prompt": "Picture 1 shows a cartoon sloth. Keep the same sloth exactly: the same face, eyes, fur colours, brown satchel and strap on the same hip, bandage wrist wraps, thin outline and soft cartoon shading, the same size and the same place in the picture, three-quarter view facing RIGHT, the same flat plain grey background, no ground, no shadow. Change only this: his whole body twisted and leaning even further back to the LEFT, straining hard against the thin silk threads, eyes squeezed, teeth gritted.",
+   "neg": "extra limbs, extra arms, extra legs, two sloths, changed face, facing left, turned left, different size, bigger, zoomed in, missing satchel, thick black outline, ribbons, bandage strips flying, blanket, chair, cushion, ground, shadow, scenery, text, watermark, blurry, tears, crying",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.4
+    },
+    {
+     "seed": 2,
+     "lora": 0.4
+    }
+   ]
+  },
+  {
+   "name": "wiggle_r_1",
+   "src": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/wiggle_r_0-s2.webp",
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.0,
+   "prompt": "Picture 1 shows a cartoon sloth. Keep the same sloth exactly: the same face, eyes, fur colours, brown satchel and strap on the same hip, bandage wrist wraps, thin outline and soft cartoon shading, the same size and the same place in the picture, three-quarter view facing RIGHT, the same flat plain grey background, no ground, no shadow. Change only this: his whole body leaning even further forward to the RIGHT, both arms pushing forward, straining hard against the thin silk threads, teeth gritted.",
+   "neg": "extra limbs, extra arms, extra legs, two sloths, changed face, facing left, turned left, different size, bigger, zoomed in, missing satchel, thick black outline, ribbons, bandage strips flying, blanket, chair, cushion, ground, shadow, scenery, text, watermark, blurry, tears, crying",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.4
+    },
+    {
+     "seed": 2,
+     "lora": 0.4
+    }
+   ]
+  },
+  {
+   "name": "pop_1",
+   "src": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/pop_0-s1.webp",
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.0,
+   "prompt": "Picture 1 shows a cartoon sloth. Keep the same sloth exactly: the same face, eyes, fur colours, brown satchel and strap on the same hip, bandage wrist wraps, thin outline and soft cartoon shading, the same size and the same place in the picture, three-quarter view facing RIGHT, the same flat plain grey background, no ground, no shadow. Change only this: he is high in the air, curled up tucked into a ball with his knees to his chest and arms hugging his knees, a happy grin, eyes open, no threads or ribbons on him at all.",
+   "neg": "extra limbs, extra arms, extra legs, two sloths, changed face, facing left, turned left, different size, bigger, zoomed in, missing satchel, thick black outline, ribbons, bandage strips flying, blanket, chair, cushion, ground, shadow, scenery, text, watermark, blurry, tears, crying",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.4
+    },
+    {
+     "seed": 2,
+     "lora": 0.4
+    }
+   ]
+  }
+ ]
+}
