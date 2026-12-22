@@ -315,9 +315,10 @@ export function laidAhead(thing: string, hints: readonly { x?: number; text: str
  * ENG-DOTQ (the lead's ruling 12-19 12:52 PM): a line the level lays at a place (its teach or its story line), not shown yet, is due
  * within `dist` px ahead of him (`dir` as laidAhead). A repeat of a general line does not start then: it would yield to that line at once.
  */
-export function laidSoon(hints: readonly { x?: number; text: string; teach?: true; story?: string; shown?: boolean; beforeX?: number }[], x: number, dir: 1 | -1 | 0, dist: number): boolean {
+export function laidSoon(hints: readonly { x?: number; text: string; teach?: true; story?: string; shown?: boolean; beforeX?: number; after?: number }[], x: number, dir: 1 | -1 | 0, dist: number): boolean {
   return hints.some((h) => {
-    if (h.x === undefined || h.shown || !(h.teach || h.story) || (h.beforeX !== undefined && x > h.beforeX)) return false;
+    // (a line that waits to be needed is not due as he comes to its place: waitLine.ts)
+    if (h.x === undefined || h.shown || h.after !== undefined || !(h.teach || h.story) || (h.beforeX !== undefined && x > h.beforeX)) return false;
     const ahead = dir === 0 ? Math.abs(h.x - x) : (h.x - x) * dir;
     return ahead >= 0 && ahead <= dist;
   });

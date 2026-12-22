@@ -52,7 +52,8 @@ export interface GuideBush extends GuideThing {
 }
 /** one of World 5's pieces Dot can point at (w5Play.ts guideThings): a cocoon's middle, a closing orchid's cup, or the Seamstress */
 export interface GuideW5 extends GuideThing {
-  kind: 'cocoon' | 'orchid' | 'seamstress';
+  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts) */
+  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler';
   /** a cocoon already punched open: nothing to point at */
   done?: boolean;
 }
@@ -109,7 +110,7 @@ export interface GuideView {
   kickNear: boolean;
   /** ENG-DOTQ: the stage's own lines (proto.hints: each one's place, words, the thing it names, shown yet): a kit line about a thing that one of
    *  them names just ahead of him waits behind it (DotGuide.tsx TickEnv.laidAhead, dotTips.ts laidAhead) */
-  hints: ReadonlyArray<{ x?: number; text: string; thing?: string; teach?: true; story?: string; shown?: boolean; beforeX?: number }>;
+  hints: ReadonlyArray<{ x?: number; text: string; thing?: string; teach?: true; story?: string; shown?: boolean; beforeX?: number; after?: number }>;
   boss: boolean;
   chase: boolean;
   /** the camera is showing something (a puzzle room's far gate, a boss's entrance, a stage's reveal): lines that can wait, wait */
@@ -224,6 +225,8 @@ export function emptyGuideView(): GuideView {
   };
 }
 
+/** the stretch of the world on the screen now (world px) */
+export const viewNow = (v: Pick<GuideView, 'camX' | 'camY' | 'cssW' | 'cssH' | 'zoom'>): { x0: number; x1: number; y0: number; y1: number } => ({ x0: v.camX, x1: v.camX + v.cssW / v.zoom, y0: v.camY, y1: v.camY + v.cssH / v.zoom });
 /** world to screen (css px) */
 export const toScreenX = (v: GuideView, x: number) => (x - v.camX) * v.zoom;
 export const toScreenY = (v: GuideView, y: number) => (y - v.camY) * v.zoom;
