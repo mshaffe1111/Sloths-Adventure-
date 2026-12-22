@@ -95,7 +95,7 @@ def limb(can, sheet, pts, wide, line=3.0, ends=0.0, roll=0.0, ink=1.0, dark=.42,
     pos = np.clip(np.interp(s[k] + al, s, np.arange(N)), 0, N - 1); half = np.interp(pos, np.arange(N), wd + wob)
     ins = half - np.abs(off); keep = (ins > 0) & (np.abs(al) < 6); iy, ix, off, half, ins, al, k = [q[keep] for q in (iy, ix, off, half, ins, al, k)]
     S_ = s[k] + al; u = off / np.maximum(half, 1); sh, sw = sheet.shape[:2]; span = min(sw * .9, max(wide) * 1.05)
-    sx = roll * (sw - span) + (u * .5 + .5) * span; sy = np.abs(S_ + start) % (sh - 2)
+    sx = roll * (sw - span) + (u * .5 + .5) * span; sy = (sh - 2) - np.abs((S_ + start) % (2 * (sh - 2)) - (sh - 2))  # (there and back again up the sheet: no seam)
     col = np.stack([nd.map_coordinates(sheet[..., c], [sy, sx], order=1, mode='reflect') for c in range(3)], 1)
     col *= (1.06 - dark * np.abs(u) ** 2.4)[:, None]
     e = (np.clip((line - ins) / 1.5, 0, 1) * ink)[:, None]; col = col * (1 - e) + np.array([36, 22, 52]) * e
@@ -140,8 +140,8 @@ def save(can, name, q=86):
     os.makedirs(OUT, exist_ok=True); im.save(os.path.join(OUT, name), quality=q, method=6); print(name, im.size, os.path.getsize(os.path.join(OUT, name)) // 1024, 'KB'); return im
 
 
-# the trunk: 700 world px wide over its roots, 470 at its top, 4460 tall; its boughs reach REACH beyond its foot
-FOOT, TOP, TALL, REACH = 700, 470, 4460, 560
+# the trunk: 640 world px wide over its roots, 250 where it goes up into its own leaves, 5150 with them; its boughs reach REACH beyond its foot
+FOOT, TOP, TALL, REACH = 640, 250, 5150, 560
 
 
 def bark_sheet():
@@ -149,7 +149,7 @@ def bark_sheet():
     if c and os.path.exists(c): return np.load(c)
     P = bark(); M = P.mean((1, 2)); o = M[:, 0] - M[:, 2]; print('clean patches', len(P))
     cool, warm = M[o < np.quantile(o, .2)].mean(0), M[o > np.quantile(o, .85)].mean(0)
-    sh = quilt(P, int(FOOT * K) + 24, int(TALL * K) + 40, lambda u: cool + (warm - cool) * np.clip(u * 1.25 - .15, 0, 1))
+    sh = quilt(P, int(700 * K) + 24, int(4460 * K) + 40, lambda u: cool + (warm - cool) * np.clip(u * 1.25 - .15, 0, 1))
     if c: np.save(c, sh)
     return sh
 
@@ -157,19 +157,23 @@ def bark_sheet():
 def tree(sheet):
     W, H = int((FOOT + 2 * REACH) * K), int(TALL * K)
     can = np.zeros((H, W, 4), np.float32); cx = W / 2; LEAF = crowns(); px = lambda x, up: (cx + x * K, H - up * K)
+    inside = lambda p, w: (min(W - w * K / 2 - 3, max(w * K / 2 + 3, p[0])), p[1])  # (a leaf crown is never cut by the picture's edge)
     # the boughs, behind the trunk: their roots go into it, a leaf crown on each end and fork
-    for i, (side, up, reach, th) in enumerate(((-1, 560, 540, 190), (1, 1010, 540, 200), (-1, 1560, 540, 180), (1, 2060, 520, 185), (-1, 2640, 530, 170), (1, 3120, 520, 160), (-1, 3640, 480, 140), (1, 4060, 440, 120))):
+    for i, (side, up, reach, th) in enumerate(((-1, 560, 540, 190), (1, 1010, 540, 200), (-1, 1560, 540, 185), (1, 2060, 530, 190), (-1, 2640, 540, 180), (1, 3120, 530, 170), (-1, 3680, 530, 160), (1, 4130, 510, 150), (-1, 4560, 470, 130))):
         h = (FOOT + (TOP - FOOT) * up / TALL) / 2; at = lambda q, dy: px(side * (h + q * reach), up + dy)
-        for q, dy, w in ((.62, 235, 330), (.98, 60, 400)): stamp(can, LEAF[(i + int(q * 3)) % 2], *at(q, dy + 26), w * K, i % 2)
+        for q, dy, w in ((.6, 235, 330), (.92, 60, 380)): stamp(can, LEAF[(i + int(q * 3)) % 2], *inside(at(q, dy + 26), w), w * K, i % 2)
         limb(can, sheet, [px(side * (h - 60), up - 210), at(.16, -120), at(.34, 40), at(.62, 215)], [th * .62 * K, th * .4 * K, th * .16 * K], roll=.5, start=i * 90)
         limb(can, sheet, [px(side * (h - 120), up - 250), at(.2, -170), at(.55, 40), at(1, 30)], [th * 1.5 * K, th * K, th * .66 * K, th * .24 * K], roll=.08 if side < 0 else .7, start=i * 140)
-        stamp(can, LEAF[(i + 1) % 2], *at(.9, -4), 260 * K, i % 2 == 0)
+        stamp(can, LEAF[(i + 1) % 2], *inside(at(.88, -4), 260), 260 * K, i % 2 == 0)
     # the trunk: great columns grown together, each running down into a root. The outer ones first
-    for i, (a, b, c, w0, w1, end) in enumerate(((-.40, -.42, -590, 150, 210, 70), (.40, .42, 600, 150, 210, 70), (-.30, -.30, -400, 190, 240, 80), (.31, .30, 420, 190, 240, 80), (-.12, -.16, -210, 190, 250, 110), (.17, .14, 230, 190, 250, 110), (.02, .0, 20, 200, 270, 190))):
-        g = (-1) ** i; p = [px(a * TOP, TALL + 40), px(a * TOP + 26 * g, TALL * .72), px((a + b) / 2 * 600 - 30 * g, TALL * .45), px(b * FOOT, TALL * .2), px(b * FOOT, 420), px(b * FOOT + (c - b * FOOT) * .25, 90), px(c, -34)]
-        limb(can, sheet, p, [w * K for w in (w0, w0, (w0 + w1) / 2, w1, w1 * 1.06, w1 * .9, end)], line=2.6, roll=(a + .5) * .95, ink=.8, dark=.5, start=i * 210)
+    for i, (a, c, w, end) in enumerate(((-.37, -520, .26, 70), (.37, 530, .26, 70), (-.27, -350, .34, 80), (.28, 370, .34, 80), (-.13, -190, .36, 110), (.15, 210, .36, 110), (.01, 20, .40, 180))):
+        g = (-1) ** i; at = lambda up: FOOT + (TOP - FOOT) * max(0, up - 420) / (TALL - 420)  # (how wide the tree is at this height)
+        p = [px(a * at(u) + d * g, u) for u, d in ((TALL - 200, 0), (TALL * .72, 12), (TALL * .45, -16), (TALL * .2, 0), (420, 0))] + [px(a * FOOT + (c - a * FOOT) * .25, 90), px(c, -34)]
+        limb(can, sheet, p, [w * at(u) * K for u in (TALL, TALL * .72, TALL * .45, TALL * .2, 420)] + [w * FOOT * .9 * K, end * K], line=2.6, roll=(a + .5) * .95, ink=.8, dark=.5, start=i * 210)
+    # its own top leaves: the trunk goes up into them
+    for x, up, w in ((-210, TALL - 210, 420), (220, TALL - 230, 430), (0, TALL - 130, 470), (-110, TALL - 340, 340), (130, TALL - 350, 350)): stamp(can, LEAF[(x > 0) * 1], *px(x, up), w * K, x < 0)
     # hazed: the evening's violet over it, less light and dark in it, so it stands back behind the logs he walks on
-    can[..., :3] = can[..., :3] * .74 + np.array([104, 78, 158]) * .26
+    can[..., :3] = can[..., :3] * .66 + np.array([98, 80, 146]) * .34
     return can
 
 
@@ -187,6 +191,7 @@ def arch(sheet, k=1.5, wide=170, solid=565, high=190):
     top = H - high * k; r = .74; d = np.abs(x) / r; line = top + 74 * k * np.clip(d, 0, 1) ** 2.4; ins = np.where(d < 1, yy - line, -1); hole = (d < 1) & (ins > 0)
     rim = np.minimum(ins, (1 - d) * r * half); can[hole, :3] = np.array([30, 18, 46]); can[hole, 3] = np.clip(.86 - rim[hole] / (30 * k) * .62, .3, .86)
     e = (~hole) & nd.binary_dilation(hole, iterations=int(3 * k)); can[e, :3] = can[e, :3] * .35 + np.array([36, 22, 52]) * .65
+    assert (can[:int(top) - 1, :, 3] > .98).all(), 'the arch is drawn narrower than it is solid'
     edge = np.minimum(xx, W - 1 - xx); q = (edge < 2.4 * k) & ~hole; can[q, :3] = (36, 22, 52)
     return can
 
@@ -195,7 +200,13 @@ def strips():
     """the view from up in the tree: World 1's canopy strips (w1c), in World 5's evening (no forest floor in them)"""
     for part, lo, hi, a in (('mid', (62, 44, 108), (196, 158, 222), .92), ('near', (34, 22, 66), (150, 112, 186), 1.0)):
         im = np.asarray(Image.open(os.path.join(R, 'src/assets/backdrops/w1c-%s.webp' % part)).convert('RGBA')).astype(np.float32)
-        save(np.dstack([violet(im[..., :3], lo, hi, .12), im[..., 3] / 255 * a]), 'w5crown-%s.webp' % part, 84)
+        c, al = violet(im[..., :3], lo, hi, .12), im[..., 3] / 255 * a; v = (np.arange(im.shape[0]) / im.shape[0])[:, None]
+        if part == 'mid':  # (evening mist between the far trunks: the forest's hills, black trees and orchids of the far strip do not show through)
+            m = np.clip((v - .27) / .2, 0, 1); m = m * m * (3 - 2 * m) * .97; na = al + m * (1 - al)
+            c = (c * al[..., None] + np.array([98, 72, 150]) * (m * (1 - al))[..., None]) / np.maximum(na, 1e-6)[..., None]; al = na
+        else:  # (its foot goes down into dusk, evenly: up in the tree nothing ends it, and the drawing carries its last rows on down)
+            d = np.clip((v - .74) / .24, 0, 1)[..., None]; c = c * (1 - d) + np.array([44, 30, 74]) * d
+        save(np.dstack([c, al]), 'w5crown-%s.webp' % part, 84)
 
 
 if __name__ == '__main__':

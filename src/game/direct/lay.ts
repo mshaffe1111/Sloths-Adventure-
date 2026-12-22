@@ -52,7 +52,7 @@ import { MEECA_WARNINGS } from '../meecaLines.ts';
 import { bowFaults, layPads, padPlatform, silkFaults, webMomentNames, type BowRow, type PadRow, type SilkRow } from '../w5Pads.ts'; // (ENG-W5E)
 import { quietFaults } from '../quietPlace.ts';
 import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
-import { TREE_ARCH } from '../backdrop.ts'; // ENG-W5C
+import { crownFaults, TREE_ARCH } from '../backdrop.ts'; // ENG-W5C
 import { chairFaults, CUSHION_W, DINING, diningFaults, ladderStop, newStretch, chairParts, type ChairStretch, type Cushion, type DiningPiece, type DiningTier } from '../w5Chairs.ts'; // ENG-W5C
 import { layRude, rudeFaults, rudeMomentNames, type RudeBeat } from '../w5RudeLay.ts'; // ENG-W5G
 // ── ENG-W5H ──
@@ -1335,7 +1335,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const easy = setting === 'easy';
   const barred = L.tempo || lianas.length || pods.length || caps.length || ledges.length ? layBar({ platforms, vines, clocks: L.clocks }, L.tempo, easy, { lianas, pods, caps, ledges }) : [];
   if (barred.length) throw new Error(`direct level ${config.id}: ${barred.join('; ')}`);
-  const badBack = backdropFaults(backdrops, platforms, { width: L.width, height: L.height });
+  const badBack = [...backdropFaults(backdrops, platforms, { width: L.width, height: L.height }), ...crownFaults(L.crown, config.worldIndex)];
   if (badBack.length) throw new Error(`direct level ${config.id}: ${badBack.join('; ')}`);
   const badDoor = riverDoorFaults(riverDoors, platforms, L);
   if (badDoor.length) throw new Error(`direct level ${config.id}: ${badDoor.join('; ')}`);
