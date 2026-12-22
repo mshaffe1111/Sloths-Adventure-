@@ -6,7 +6,8 @@
  * Where a storey has several ways up (a net, a vine, boughs; two or three of them, forked boughs too) the seed says which is taken, a
  * different one on the next storey, so a set of seeds climbs them all.
  * A storey may be of many floors (a dip, a step, a break he jumps). A crumbling floor that is broken is left out until it has grown back.
- * No stage id, no x: only a stage that travels UP and has nets or vines is read.
+ * No stage id, no x. A TREE is a stage that travels UP and has, somewhere, a net AND a vine between the same two floors: its ways up are a choice. Every
+ * other climb (1-4, 2-6, all of World 4's: one way up at each turn) is left to the first-timer's own skills, as it was.
  */
 import type { Platform } from '../../src/game/types.ts';
 import { NET, netJoins, type Net } from '../../src/game/net.ts';
@@ -59,10 +60,21 @@ const kindAt = (l: Leg) => (l.kind === 'net' ? 0 : l.kind === 'vine' ? 1 : 2);
 /** a way UP a storey: a net or a vine that lifts him a storey, or the first bough off a storey's own floor */
 const waysOn = (l: Leg) => (l.kind !== 'hop' ? l.a.y - l.b.y > 150 : l.a.width >= TREE.wide && isBough(l.b) && l.a.y - l.b.y > 20);
 
+/** is it a tree (see the top): a choice of a net and a vine from one floor to another */
+const trees = new WeakMap<object, boolean>();
+export function isTree(stage: unknown): boolean {
+  const st = stage as StageLike & object;
+  if (st.config?.travel !== 'up' || !st.nets?.length || !st.vines?.length) return false;
+  if (!trees.has(st)) {
+    const up = treeLegs(st).filter((l) => l.kind !== 'hop'), nets = new Set(up.filter((l) => l.kind === 'net').map((l) => `${l.a.id} ${l.b.id}`));
+    trees.set(st, up.some((l) => l.kind === 'vine' && nets.has(`${l.a.id} ${l.b.id}`)));
+  }
+  return trees.get(st)!;
+}
 /** the plan for one seed: null when the stage is no tree. `gone`: the crumbling floors broken just now */
 export function treePlan(stage: unknown, seed: number, gone?: ReadonlySet<number>): TreePlan | null {
   const st = stage as StageLike;
-  if (st.config?.travel !== 'up' || st.exitTotemX === undefined || st.exitTotemY === undefined || !((st.nets?.length ?? 0) + (st.vines?.length ?? 0))) return null;
+  if (!isTree(st) || st.exitTotemX === undefined || st.exitTotemY === undefined) return null;
   const ex = st.exitTotemX, ey = st.exitTotemY;
   const goal = st.platforms.filter((q) => q.type === 'solid' && ex >= q.x && ex <= right(q) && q.y > ey - 12 && q.y < ey + 260).sort((a, b) => a.y - b.y)[0];
   if (!goal) return null;

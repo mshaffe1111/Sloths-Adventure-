@@ -221,12 +221,17 @@ export interface Trolley {
   seatId?: number;
   /** A RAIL (ENG-W5G, 5-6 beat 6; the lead's word 12-22): its stretch crosses a gap, from x0 to x1, on two silk threads; he rides its tray over. `plank`: a
    *  platform the level check walks (he can always ride over), never there in play */
-  rail?: { x0: number; x1: number; plank: number };
+  rail?: { x0: number; x1: number; plank: number; /** the ride is the only way over (lay.ts checks its gap: RAIL.only) */ only?: true };
 }
 
 /** how far the silk dips under it (px), full this far from a bank (px); its speed with him on its tray and empty, coming back for him (px/s); the beat
- *  from his step onto it to its leaving (s); the room it keeps from him as it comes in to where he stands (px); and past this far from him it is simply there */
-export const RAIL = { sag: 7, ease: 70, speed: 90, back: 200, go: 0.35, room: 6, far: 900 } as const;
+ *  from his step onto it to its leaving (s); the room it keeps from him as it comes in to where he stands (px); and past this far from him it is simply there.
+ *  `clear`: a landing is seen (the lead's rule, 12-22): this far (px) back from the gap at both ends nothing taller than `low` is planted on the bank.
+ *  `only`: the narrowest gap that is the ONLY way over (px): MEASURED in the engine 12-22, his best run, double jump and held leaf clears 620 on Normal, 680 on Easy */
+export const RAIL = { only: 720, sag: 13, ease: 110, speed: 90, back: 200, go: 0.35, room: 6, far: 900, clear: 200, low: 45 } as const;
+/** is x (on the floor at y) on a rail's landing, or over its gap */
+export const onLanding = (trolleys: ReadonlyArray<Pick<Trolley, 'rail' | 'y'>> | undefined, x: number, y: number): boolean =>
+  !!trolleys?.some((t) => t.rail && Math.abs(y - t.y) < 40 && x > t.rail.x0 - RAIL.clear && x < t.rail.x1 + RAIL.clear);
 /** the dip under a trolley's middle at x */
 export const railSag = (tr: Pick<Trolley, 'rail'>, x: number): number =>
   tr.rail && x > tr.rail.x0 && x < tr.rail.x1 ? RAIL.sag * Math.min(1, Math.min(x - tr.rail.x0, tr.rail.x1 - x) / RAIL.ease) : 0;
@@ -1285,6 +1290,12 @@ export interface W5Extras {
   feast?: import('./w5Feast.ts').FeastRow;
   /** ENG-W5G: the rude pieces (w5Rude.ts; laid by data: w5RudeLay.ts) */
   rude?: import('./w5RudePlay.ts').RudeStage;
+  // ── ENG-W5H ──
+  /** the moonflowers and their light and shade steps (laid by data: lay.ts Beat.moons; w5Moon.ts) */
+  moons?: import('./w5Moon.ts').Moon[];
+  /** the one-screen rooms, and where every try runs at once (laid by data: lay.ts Beat.rooms, Beat.crowd; w5Rooms.ts) */
+  rooms?: import('./w5Rooms.ts').RoomsRow;
+  // ── /ENG-W5H ──
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -1323,8 +1334,13 @@ export const W5_TEACH = {
   // (ENG-W5E: the lead's words, direct-54.txt 12-22; padsRow.test.ts holds them verbatim)
   pads: 'Watch first. They go in order.',
   silkline: 'Shiny ones let go! Green ones hold.',
-  /** the first trolley on a rail (ENG-W5G; a STAND-IN line until the lead sends the words) */
-  rail: 'It waits for you. Hop on top.',
+  /** the first trolley on a rail (ENG-W5G; the lead's words, 12-22; trolleyRail.test.ts holds them verbatim) */
+  rail: 'It waits for you! Hop on and ride across.',
+  // ── ENG-W5H ── (the lead's words, 12-22, direct-58.txt and direct-59.txt)
+  /** the first moonflower in view; the first one-screen room */
+  moon: 'The flower\'s breathing. Walk with it.',
+  room: 'Miss one and it\'s back to its door.',
+  // ── /ENG-W5H ──
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',

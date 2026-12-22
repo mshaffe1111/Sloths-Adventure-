@@ -9,6 +9,8 @@ import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import * as CH from './direct/chairsHarness.ts';
 import * as DA from './direct/dareHarness.ts';
 import * as FE from './direct/feastHarness.ts';
+import * as MO from './direct/moonHarness.ts';
+import * as RO from './direct/roomsHarness.ts';
 import { RUDE_TOYS } from './direct/rudeHarness.ts';
 import { SOFT_TOY } from './direct/softHarness.ts';
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
@@ -56,6 +58,7 @@ test("every toy of World 5's pieces lays what its data says, each thing built an
     [FE.JELLY_TOY]: FE.jellyToyLayout, [FE.HILL_TOY]: FE.hillToyLayout, [FE.COOKIE_TOY]: FE.cookieToyLayout, [FE.FEAST_TOY]: FE.feastToyLayout,
     [DA.POSTS_TOY]: DA.postsToyLayout, [DA.STEAM_TOY]: DA.steamToyLayout, [DA.BREATH_TOY]: DA.breathToyLayout, [DA.BASKET_TOY]: DA.basketToyLayout, [DA.DARE_TOY]: DA.dareToyLayout,
     ...Object.fromEntries(Object.values(RUDE_TOYS).filter((q) => q.id !== RUDE_TOYS.camp.id && q.id !== RUDE_TOYS.tree.id).map((q) => [q.id, q.layout as (s: Setting) => DirectLayout])),
+    [MO.MOON_TOY]: MO.moonToyLayout, [MO.WAVE_TOY]: MO.waveToyLayout, [MO.WALKON_TOY]: MO.walkOnToyLayout, [RO.ROOMS_TOY]: (q) => RO.roomsToyLayout(q), [RO.CROWD_TOY]: RO.crowdToyLayout,
     ...WEB_TOYS, [TROLLEY_TOY]: trolleyToyLayout,
   };
   for (const [id, lay] of Object.entries(TOYS)) for (const d of ['normal', 'easy'] as const) {
