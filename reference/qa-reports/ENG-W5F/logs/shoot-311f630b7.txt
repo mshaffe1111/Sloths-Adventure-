@@ -1,0 +1,34 @@
+again: posts sideways (page.evaluate: TypeError: window.__engine is not a function
+)
+again: posts upright (page.evaluate: TypeError: window.__engine is not a function
+)
+again: breath upright (page.evaluate: TypeError: window.__engine is not a function
+)
+shot pics-breath/1-resting-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2-lid-rattling-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2b-lid-rattling-harder-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2c-about-to-pour-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/3-pouring-high-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/4-pouring-low-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/5-thinning-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/6-riding-the-high-steam-sideways.png {"x":1140,"y":597,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-posts/1-golden-post-ahead-sideways.png {"x":290,"y":900,"g":true} {"posts":["whole 0.00","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":160}
+shot pics-posts/2-standing-at-it-saved-sideways.png {"x":606,"y":900,"g":true} {"posts":["whole 0.00","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":620}
+shot pics-posts/1-golden-post-ahead-upright.png {"x":290,"y":900,"g":true} {"posts":["whole 0.00","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":160}
+shot pics-posts/3-holding-the-crouch-sideways.png {"x":593,"y":900,"g":true} {"posts":["whole 0.63","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":620}
+shot pics-posts/4-the-orchid-to-his-satchel-sideways.png {"x":593,"y":900,"g":true} {"posts":["bare 0.00","whole 0.00"],"picked":1,"carries":1,"of":2,"cp":160}
+shot pics-posts/2-standing-at-it-saved-upright.png {"x":606,"y":900,"g":true} {"posts":["whole 0.00","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":620}
+shot pics-posts/3-holding-the-crouch-upright.png {"x":593,"y":900,"g":true} {"posts":["whole 0.63","whole 0.00"],"picked":0,"carries":0,"of":2,"cp":620}
+shot pics-posts/5-the-post-after-sideways.png {"x":593,"y":900,"g":true} {"posts":["bare 0.00","whole 0.00"],"picked":1,"carries":1,"of":2,"cp":160}
+shot pics-posts/4-the-orchid-to-his-satchel-upright.png {"x":593,"y":900,"g":true} {"posts":["bare 0.00","whole 0.00"],"picked":1,"carries":1,"of":2,"cp":160}
+shot pics-posts/5-the-post-after-upright.png {"x":593,"y":900,"g":true} {"posts":["bare 0.00","whole 0.00"],"picked":1,"carries":1,"of":2,"cp":160}
+shot pics-breath/1-resting-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2-lid-rattling-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2b-lid-rattling-harder-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2c-about-to-pour-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/3-pouring-high-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/4-pouring-low-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/5-thinning-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/6-riding-the-high-steam-upright.png {"x":1140,"y":597,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shots 26
+no page errors
