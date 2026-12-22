@@ -24,6 +24,8 @@ The home note is on no leaf before the last web. Then a green vine off the last 
 Tries lost, median: **Normal kid 2, adult 1**, child 4.5, middle 2.5, expert 2; 59 of 60 plays with no put-past (kid 3, at the swing onto a note). **Easy 0 for all**; 47 of 48 (child 4, in the bell's soft bed).
 Where: the kid 31% at x 10,600-10,825 (the swing onto a note); the adult 33% at the last hop and 33% at x 9,946 (the wide hop).
 
+**A second count disagrees** (REPORTED by ENG-WATCH3, 1:27 PM table, same level, phone touch, played without the leaf glide, because with it the bots sail over the web's leaves, a bot fault with ENG-BOTS2). Normal: kid 0 (0 to 5; put past in 2 of 12), adult 1, child 3.5, middle 1.5, expert 2; hardest place x 7,790, 41% through. Easy: kid 0, longest run 7.4 s. My counts above were made with the glide, so they may be off for the same reason. Not re-run by me.
+
 **Short of the table:** the kid is 2, not 3 (the lead: it stays). The hardest place is the last hop after the web, not in it (the lead: fine). The child bot went from 2 to 4.5 with the third hop on the broken bark. Easy's first third still has a run of 7.5 s.
 
 ## The bar on 94369c8b0 (where it is another hash, it says so)
