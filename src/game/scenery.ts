@@ -2587,7 +2587,8 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       const plan = (q: PaintedSet, g: string): StripMode => {
         const kept = fitBudget, away = !warming && !!ltA && !!ltB && !lightFits(q), wait = away && lt.n % FIT_EVERY > 0;
         if (wait) fitBudget = 0;
-        fitSliced = away;
+        // (nor a set in view with a fit of another size to show meanwhile: the phone turned, or the picture's quality stepped)
+        fitSliced = !warming && (away || lightFits(q));
         const m = planned(q, g);
         fitSliced = false;
         if (wait) fitBudget = kept;
