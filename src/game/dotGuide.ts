@@ -1258,7 +1258,8 @@ export function moveOf(t: string): Pick<GuideLine, 'move' | 'topic' | 'glyph' | 
   // (a puzzle room's lines name a tap or a flick, but what closes them is the puzzle, not a punch or a jump: they are read)
   if (PUZZLE_WORDS.test(s)) return null;
   if (/\bleaf\b|glide|thumb on the glass as you fall|hold (jump|space) as you fall/.test(s)) return { move: 'glide', topic: 'controls', glyph: 'up', skill: 'glide' };
-  if (/again in the air|jump twice|second jump|jump again as you fly|press (jump|space) again/.test(s)) return { move: 'double', topic: topicOf(s) ?? 'controls', glyph: 'up', skill: 'double' };
+  // ("This one takes two. Jump, and jump again.", 5-2's: the double too, and its card closes as he does it. Not "jump again to let go" of a vine)
+  if (/again in the air|jump twice|second jump|jump again as you fly|press (jump|space) again|\bjump,? (and|then) jump again\b/.test(s)) return { move: 'double', topic: topicOf(s) ?? 'controls', glyph: 'up', skill: 'double' };
   if (/swing forward|let go (while|when|as)|leap off/.test(s)) return { move: 'leap', topic: 'vine', glyph: 'jump', skill: 'leap' };
   if (/into the vine|grab (it|the vine|on)|jump into the vine/.test(s)) return { move: 'grab', topic: 'vine', glyph: 'up', skill: 'swing' };
   if (/trunk|climb the/.test(s)) return { move: 'climb', topic: 'trunk', glyph: 'up', skill: 'climb' };

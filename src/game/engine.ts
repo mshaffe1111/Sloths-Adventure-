@@ -276,6 +276,7 @@ import { perfEnabled, perfLog, perfNote } from './perfLog.ts';
 import { dotHelp, seenSkills } from './dotGuideHelp.ts';
 import type { GuideView } from './dotGuideView.ts';
 import type { LessonPlace, LineMoment } from './dotGuide.ts';
+import { laidThings, type HurtThing, type LaidThing } from './wayside.ts';
 import { aheadZone, type AheadProbe } from './dotGuidePerch.ts';
 import { FONT_UI } from './fonts.ts';
 import { withHurtFlash, withWash } from './hurtFlash.ts';
@@ -1553,6 +1554,7 @@ export class GameEngine {
     if (this.w5?.web?.vines.length) this.vines = [...this.vines, ...this.w5.web.vines];
     this.moments.length = 0;
     this.momentAt.clear();
+    this.lineThings = laidThings(this.proto?.w5);
     this.startCast();
     // (every world, the generated stages too, Gemini G4: not Meeca's stage, the boss arenas or Dot's flight)
     this.stepHelp = !!this.w5 || (!this.proto?.meeca && !this.currentStage.arena && !this.currentStage.dot);
@@ -6843,13 +6845,18 @@ export class GameEngine {
   }
 
   /** a hit: one heart (or `amount`), a flinch and a knock back AWAY from `fromX`, where the hit came from (his back, when it is not known) */
-  private damagePlayer(amount: number, fromX?: number, hold = false) {
+  /** the thing that took his last heart, by its name in the lines (wayside.ts HurtThing); null: nothing a line names */
+  private hurtBy: HurtThing | null = null;
+  /** what this stage lays that a line after a fall may name (wayside.ts laidThings) */
+  private lineThings: readonly LaidThing[] = [];
+  private damagePlayer(amount: number, fromX?: number, hold = false, by: HurtThing | null = null) {
     const p = this.player;
     if (this.isGameOver || p.invincibleTimer > 0 || this.stompGrace > 0) return;
     if (this.w5?.miss('hurt')) return; // ENG-W5H (in a one-screen room a hurt is a miss: back at its door, no heart)
 
     this.statHeartsLost += amount;
     p.hp = Math.max(0, p.hp - amount);
+    this.hurtBy = by;
     recorder.event('hurt', p.hp);
     p.invincibleTimer = 1.2; // 1.2s invulnerability
     p.squashX = 1.3;
@@ -8872,6 +8879,8 @@ export class GameEngine {
     out.attack = p.attackType;
     out.hurt = p.invincibleTimer > 0 && p.activePowerUp !== 'invincible';
     out.hp = p.hp;
+    out.hurtBy = this.hurtBy;
+    out.things = this.lineThings;
     out.maxHp = p.maxHp;
     out.lives = this.lives;
     out.lostTo = this.lostTo;
@@ -9596,7 +9605,7 @@ export class GameEngine {
       setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2) - this.camera.y + 1 : Infinity);
       // (ENG-LIGHT: the backdrops the light is between, by his x)
       const lit = this.w5?.lightView;
-      if (lit) setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.s));
+      if (lit) setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.two, lit.s));
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       setBackdropStop(Infinity);
       if (lit) this.w5!.drawSky(ctx, vw, vh, this.gameTime); // (ENG-LIGHT)
@@ -10644,6 +10653,7 @@ export class GameEngine {
         if (this.isGameOver) return;
         this.statHeartsLost++;
         p.hp = Math.max(0, p.hp - 1);
+        this.hurtBy = null;
         recorder.event('hurt', p.hp);
         if (p.hp <= 0) this.loseLife('hurt');
       },
@@ -10698,6 +10708,7 @@ export class GameEngine {
         if (this.isGameOver) return;
         this.statHeartsLost++;
         p.hp = Math.max(0, p.hp - 1);
+        this.hurtBy = null;
         recorder.event('hurt', p.hp);
         if (p.hp <= 0) this.loseLife('hurt');
       },
@@ -12224,6 +12235,7 @@ export class GameEngine {
       easy: this.easy,
       // (the spiders crouch only in full view: the real view at every orientation, viewportWidth being the CSS width over the zoom)
       view: { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight },
+      flag: this.checkpoint.x,
       platforms: this.platforms,
       collectibles: this.collectibles,
       enemies: this.enemies,
@@ -12248,7 +12260,7 @@ export class GameEngine {
         if (this.stageHint?.text === text) this.clearGuide();
       },
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
-      hurt: () => this.damagePlayer(1), // ENG-W5G: hot tea
+      hurt: () => this.damagePlayer(1, undefined, false, 'tea'), // ENG-W5G: hot tea
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
       rescue: () => {
         p.crittersRescued++;
