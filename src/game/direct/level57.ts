@@ -84,7 +84,7 @@ export const WAYS: readonly WaysRow[] = [
   //   high boughs reaches its road)
   { rise: 560, from: 265, boughs: [[280, 360, 85], [385, 465, 170, 'c'], [280, 360, 255, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
   // 10 the same choice, narrower
-  { rise: 390, from: 60, vines: [[236, 0, 390]], easyNets: [[-28, 68, 0]], boughs: [[60, 140, 85], [165, 212, 172, 'c'], [70, 150, 262]] },
+  { rise: 390, from: 60, vines: [[240, 60, 390]], easyNets: [[-28, 68, 60]], boughs: [[60, 140, 140], [165, 212, 222, 'c'], [70, 150, 304]] },
   // 11 THE CRUX, up by the trunk: everything the tree has done, one after another, two perches to stand on. Small boughs that crumble; three
   //    singing leaves, the only way across; and small boughs again. Beside each stair, for who has broken it or dares, higher leaps that hold
   { rise: 850, from: 96,
@@ -251,11 +251,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 9 THE LEAVES: three of 5-4's singing leaves, the only way over the break. He watches, then goes; a miss lands on the bough hung right
   //   under them, and the small boughs of the way up bring him back (and a bough laid over the top of the camp's hollow trunk)
-  storey('9 the leaves', 2270, [[247, 382, 0], [900, 1150, 160], [1150, 1230, 160, 'c'], [1230, 1400, 160], ...bend([1400, 160], [1800, 0]), [1800, 2270 + OUT, 0]], [[530, 1148, -290], [1118, 1322, -35]],
+  storey('9 the leaves', 2270, [[247, 382, 0], [900, 1150, 160], [1150, 1230, 160, 'c'], [1230, 1400, 160], ...bend([1400, 160], [1660, 60]), [1660, 2270 + OUT, 60]], [[530, 1148, -290], [1118, 1322, -35]],
     (q) => ({ pads: [{ id: 'nine', at: ([[458, 42, 0], [634, 92, 2], [810, 142, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1010], 60)], lights: [{ kind: 'lantern', x: q.x(360), floor: q.y(0) }], flags: q.flag(310, 2100) }));
   // 10 THE CRUX, and no words: small boughs, every other one crumbling, straight after a flag; storey 9's road lies right under all of it, by the way up. Then the
   //    bough is broken off past a chest: Dot, who would not at the camp, gives the ribbon its tug without being asked twice; or a hop
-  storey('10 on up again', 2070, [[60, 300, 0], [368, 428, -20, 'c'], [489, 600, 0], [672, 732, -20, 'c'], [788, 880, 0], [955, 1230, 0], [1310, 2070 + OUT, 0]], [[1227, 1370, 210]],
+  storey('10 on up again', 2070, [[60, 300, 0], [364, 420, -20, 'c'], [482, 600, 0], [672, 732, -20, 'c'], [788, 880, 0], [955, 1230, 0], [1310, 2070 + OUT, 0]], [[1227, 1370, 210]],
     (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1030), floor: q.y(0), side: q.on, id: 'again' }], petals: [...q.pet([636], 100), ...q.pet([915], 100), ...q.pet([1330], 100)], lights: [{ kind: 'lantern', x: q.x(970), floor: q.y(0) }], flags: q.flag(262, 1820) }));
   // 11 THE TOP BOUGH: it lifts out over the valley, and on Normal it is broken twice: two leaps on the open leaf, one after the other, straight
   //    after a flag. Under them hangs a bough with a vine straight back up. Easy walks it. She speaks once he is over
