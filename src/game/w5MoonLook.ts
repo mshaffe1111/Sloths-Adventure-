@@ -32,10 +32,13 @@ function load(): void {
   }
   w5ArtReady();
   nightArtReady();
-  FLICKER_CLIPS.ready();
 }
-/** start the pictures (the piece's start, stagePreload) */
-export const warmMoonArt = load;
+/** start the pictures (the piece's start, stagePreload). `dark`: one of the flowers is a dark one, the only kind Flicker comes to, and there he only
+ *  glows: just that clip of his is kept (creatureAnim.ts only) */
+export function warmMoonArt(dark: boolean): void {
+  load();
+  if (dark) FLICKER_CLIPS.only(['glow']);
+}
 export const MOON_ART_URLS: readonly string[] = [LOTUS_URL, NIGHT_ART_URL];
 
 type Ctx = CanvasRenderingContext2D;

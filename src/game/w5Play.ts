@@ -321,7 +321,7 @@ export class W5Play {
         if (k) Object.assign(c, { lines: [...k.lines], ...(k.high ? { y: c.y - CARVING_HIGH } : {}) });
       }
     }
-    if (w5.firefly) FLICKER_CLIPS.ready();
+    if (w5.firefly) FLICKER_CLIPS.only(['glow']);
     if (w5.trolleys?.length || w5.props?.length || w5.beds?.length || w5.stumps?.length) w5bArtReady();
     if (w5.followers?.length || w5.dining?.length || w5.cushions?.length) { this.chairs = new ChairsPlay(w5, platforms); w5bArtReady(); } // ENG-W5C
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
@@ -334,7 +334,7 @@ export class W5Play {
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
     if (this.moon) {
       this.roomPieces.push(this.moon);
-      warmMoonArt();
+      warmMoonArt(w5.moons!.some((q) => q.dark));
     }
     // (ENG-W5JOIN: a room restarts every piece in it, and holds the rooms near him at their first moment by a restart every frame, so a piece joins this list
     //  only once its restartRoom touches nothing of HIS while he is outside the box. ENG-W5F's posts and steam join in engine.ts)
