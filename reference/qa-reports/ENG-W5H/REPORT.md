@@ -1,7 +1,7 @@
 # ENG-W5H: the breathing valley (5-8) and the one-screen rooms (5-9)
 
 **State:** built, code head `222501501dc9f76c7a686ede98792cfc86b7ffa8` on `t-eng-w5h` (base `8b4c8a2d0`, t-eng-w5base). ENG-W5JOIN has it for J5; J3 holds 384cf5b1a.
-**Next step (whoever picks this up):** 1. After J5, the one-room and whole-level bars of 5-9 again: at 8f69a9746 every bot turns back for good at room 5's table (Found, not mine). 2. After J5, look at a step's post over a stack of rooms (5-9's stairwell): it must end on the first floor under it. 3. After J5, 5-5's kid Normal seed 1 (one rescue, the same before and after 222501501). 4. The difficulty meter's timed steps (dropped for 12-22 by the lead).
+**Next step (whoever picks this up):** 1. After J5, the one-room and whole-level bars of 5-9 again: at 8f69a9746 most bots turn back for good at room 5's table (Found, not mine). 2. After J5, look at a step's post over a stack of rooms (5-9's stairwell): it must end on the first floor under it. 3. After J5, 5-5's kid Normal seed 1 (one rescue, the same before and after 222501501). 4. The difficulty meter's timed steps (dropped for 12-22 by the lead).
 
 ## For the level builder
 
@@ -94,7 +94,7 @@ Older, on earlier heads, not re-run: crowd cost at CPU x6, just before fa628f0f8
 
 - `src/game/zones.test.ts` test 7 ("4-7: its layout declares no zone") is red on the base and green on live main: it came with the World 5 base. Told to the lead and ENG-W5JOIN 12:03 PM ET.
 - `tools/inspect/padRide.test.ts` test 27 (the breath toy, FIX-284) is red on the base too.
-- 5-9 at 8f69a9746 (DIRECT-59): no bot gets past room 5 by itself but 3 child runs, after rescues; the same without my commits. The cloth skill (rudeBot.ts) goes by the shrine's side, not the room's way, so he turns back at the table: DIRECT-59 knew it and ran with a stand-in. ENG-BOTS2's 1-way-on.patch, laid on it by hand, did not cure it.
+- 5-9 at 8f69a9746 (DIRECT-59): seeds 1-3, 22 of 27 runs never get out of room 5, 3 more get home only after a rescue, 2 are clean. Room 5 is stuck the same at 0dc5f7365, before my leap went in (adult, seed 2). The cloth skill (rudeBot.ts) goes by the shrine's side, not the room's way, so he turns back at the table: DIRECT-59 knew it and ran with a stand-in. ENG-BOTS2's 1-way-on.patch, laid on it by hand, did not cure it.
 - 5-9 room 5: "there is no over", but a plain hop to the left goes over the table, through the 44 px between it and the cupboard (he is 48 tall). `thin: 220` or more closes it (tried 200, 204, 210: open; 220, 240: shut).
 
 ## Learned
