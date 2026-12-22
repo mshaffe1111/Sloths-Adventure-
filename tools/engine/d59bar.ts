@@ -17,9 +17,9 @@ const [a, b] = (process.argv[2] ?? '1-12').split('-').map(Number);
 const bots = !process.argv[3] || process.argv[3] === 'all' ? Object.keys(CAST_BOTS) : process.argv[3].split(',');
 const only = !process.argv[4] || process.argv[4] === '-' ? undefined : process.argv[4].split(',');
 const settings = (bot: string) => (Object.keys(CAST_BOTS[bot]) as Setting[]).filter((q) => !process.argv[5] || q === process.argv[5]);
-// (laid on the rooms toy's id and config until the level has its own row)
-const id = ROOMS_TOY;
-DIRECT_LEVELS[id] = { id, layouts: [{ normal: build59('normal', only).layout, easy: build59('easy', only).layout }] };
+// (the whole level is the real 5-9; a few of its rooms are laid on the rooms toy's id)
+const id = only ? ROOMS_TOY : '5-9';
+if (only) DIRECT_LEVELS[id] = { id, layouts: [{ normal: build59('normal', only).layout, easy: build59('easy', only).layout }] };
 /** the level's own way (level59.ts `way`), a point every 24 px, as towerRoute.ts samples a tower's: the tracer cannot follow a way a chair or a flower makes */
 const routeOf = (s: Setting) => {
   const c = build59(s, only).way;
@@ -44,7 +44,8 @@ for (const s of ['normal', 'easy'] as const) {
   if (far > b.layout.exit.x + 35) throw new Error(`${s}: his way goes to x ${Math.round(far)}, past the level's end at the shrine (${b.layout.exit.x} + 35)`);
 }
 let runs = 0, bad = 0;
-withFixtureConfig(threadFixtureLevel(id), () => {
+const play = (f: () => void) => (only ? withFixtureConfig(threadFixtureLevel(id), f) : f());
+play(() => {
   for (const bot of bots) for (const s of settings(bot)) for (let seed = a; seed <= (b ?? a); seed++) {
     setDifficulty(s);
     const names = build59(s, only).rooms.map((r) => r.name.split(' ')[0]);

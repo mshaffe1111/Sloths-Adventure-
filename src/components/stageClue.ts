@@ -69,7 +69,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '5-6': C('By a Little Table', 'Carved into the leg of a tea table: NO TEA. BE RUDE. M.'),
   '5-7': C('A Humming Thread', 'One silk thread hums when the wind touches it. The others hum back.'),
   '5-8': C('The Last Carving', 'High in a bloom tree: DON\'T STOP TO LOOK. LOVE, M.'),
-  '5-9': C('A Set Table', 'A table set for two, the pot still warm. It is always warm.'),
+  '5-9': C('A Place Card', 'MR. POKEY, in careful writing. It took someone several tries.'),
   '5-10': C('A Full Cup', 'The cup at the head of the Queen\'s table is full. It always is.'),
   // ── World 6 · Deep Mangrove
   '6-1': C('Flat Water', 'The water between the roots lies flat and gray, and very patient.'),

@@ -2,17 +2,13 @@
 // the second jump. `made` the right way says a room can be done and how wide its window is; the skips say it cannot be done without its piece.
 //   npx tsx tools/engine/d59fly.ts [rooms by id|all] [normal|easy]
 import '../../src/game/headlessDom.ts';
-import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
-import { RealPlay, withFixtureConfig, type Pad } from '../../src/game/realPlay.ts';
+import { RealPlay, type Pad } from '../../src/game/realPlay.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
-import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
-import { ROOMS_TOY } from '../../src/game/direct/roomsHarness.ts';
 import { build59 } from '../../src/game/direct/level59.ts';
 import type { Setting } from '../../src/game/direct/lay.ts';
 import type { W5Play } from '../../src/game/w5Play.ts';
 
-const id = ROOMS_TOY, DT = 1 / 30;
-DIRECT_LEVELS[id] = { id, layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };
+const id = '5-9', DT = 1 / 30;
 /** one jump: from where he takes off (dx in the room), towards where he means to come down, and how high over the door's floor he must be then; `two`: a second jump and the leaf held */
 interface Leg { off: number; to: number; up: number; two?: true }
 interface Plan { from: readonly [number, number]; legs: readonly Leg[] }
@@ -52,7 +48,7 @@ function fly(s: Setting, room: string, plan: Plan, wait: number, stay: number, d
 }
 
 const ids = !process.argv[2] || process.argv[2] === 'all' ? Object.keys(PLANS) : process.argv[2].split(',');
-withFixtureConfig(threadFixtureLevel(id), () => {
+{
   for (const s of (process.argv[3] ? [process.argv[3]] : ['normal', 'easy']) as Setting[]) for (const room of ids) {
     setDifficulty(s);
     const P = PLANS[room](s), runs: Array<[string, Plan]> = [['the right way', P.right], ...Object.entries(P.skips)];
@@ -66,4 +62,4 @@ withFixtureConfig(threadFixtureLevel(id), () => {
       console.log(`${s} ${room}, ${name}: made ${why.MADE ?? 0} of ${Object.values(why).reduce((a, b) => a + b, 0)}`, JSON.stringify(why), at.size ? `setting off at ${[...at].map(([w, n]) => `${w}:${n}`).join(' ')}` : '');
     }
   }
-});
+}

@@ -1,7 +1,7 @@
 /**
  * Stills of 5-9's rooms (DIRECT-59) on the real page at phone size, 2x, one room at a time:
  *   node tools/engine/d59shoot.mjs <out dir> <all|a scene's name,...> <upright|sideways> [port] [easy]
- * (w5hshoot.mjs's harness; the whole level, put on the rooms toy's id until it has its own row.)
+ * (w5hshoot.mjs's harness.)
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -18,7 +18,7 @@ const port = Number(portArg || 5583);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = '5-58';
+const toyId = '5-9';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -88,12 +88,7 @@ try {
         console.log('shot', path.basename(file), JSON.stringify(p), state ? JSON.stringify(await state()) : '');
       },
     };
-    await page.evaluate(async ([id]) => {
-      const { DIRECT_LEVELS } = await import('/src/game/direct/registry.ts');
-      const { build59 } = await import('/src/game/direct/level59.ts');
-      DIRECT_LEVELS[id] = { id, layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };
-      window.__play(id);
-    }, [toyId]);
+    await page.evaluate((id) => window.__play(id), toyId);
     for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
     const got = await read(() => ({ id: window.__engine()?.currentStage.config.id, rooms: window.__engine()?.w5?.rooms?.row.rooms.length }));
     console.log(orient.id, setting, JSON.stringify(got));

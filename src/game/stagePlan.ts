@@ -142,7 +142,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('relic_hunt', 'Where She Ran', 'She got away from them here, for one night. Follow where she ran.'),
     S('stealth', "Don't Touch the Silk", 'Every thread hums. Keep out of sight.'),
     S('ascent', 'Up the Bloom Trees', 'Climb the bloom trees above the webs.'),
-    S('gauntlet', "The Queen's Garden", "Fight through the Queen's garden and reach the shrine."),
+    // (5-9 is a direct level (direct/level59.ts): one-screen rooms up the parlour stairs; no count, the shrine alone opens its exit)
+    S('sprint', 'Table for One', "Five courses. Don't touch any of them."),
   ],
   6: [
     S('vine_runner', 'The Root Maze', 'Swing root to root over the black water.'),
