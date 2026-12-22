@@ -1,0 +1,7 @@
+lock diff: base 8b4c8a2d01f2ab560a66e9d531752d6c837e1c88 vs head 16a29fdb957e966ba03f40fb7c8945ae807897dc, 16 layouts x both settings, 17 slices a side (lockall.ts --stages, lockdiff.mjs)
+102
+base 3264
+head 3264
+     34 EXIT 0
+COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0 stages moved [] parts []
+DONE
