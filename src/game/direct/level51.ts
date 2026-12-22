@@ -44,8 +44,9 @@ export const LINES_51 = Object.fromEntries(Object.entries(LINE_IDS_51).map(([k, 
 /** the set table's card (5-2 opens on the same table) */
 export const CARD_51 = 'Do sit.';
 
-/** the ground he lands on, the ponds' water under it, and the world's height */
-export const Y51 = { land: 900, water: 990, height: 1300 } as const;
+/** the bark he lands on (a step over the first tree's floor, so sideways the carving's top letters are clear of the HUD as he comes up to
+ *  it), the road's own ground, the ponds' water under it, and the world's height */
+export const Y51 = { land: 855, road: 900, water: 990, height: 1300 } as const;
 /** a petal floats this far over its floor (lay.ts PETAL_UP): a row's `floor` is its height plus this */
 const PETAL = 34;
 
@@ -96,14 +97,14 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   }));
 
   // 2 THE FIRST TREE: the carving, Pokey reads it; then four orchids, the last one on its own past a gap
-  road('2 the first tree', 2300, 0, (at, y) => {
-    m.tree = { x: at(500), y };
+  road('2 the first tree', 2300, Y51.land - Y51.road, (at, y) => {
+    m.tree = { x: at(230), y };
     m.shy = [1400, 1590, 1720, 2060].map(at);
     return {
       carvings: [{ x: m.tree.x, floor: y, warn: 'sit' }],
       shyOrchids: m.shy.map((x) => f(x, y)),
-      says: [{ x: at(320), text: LINES_51.tree, story: 'Pokey' }, { x: at(1400 - 140), text: LINES_51.shy, story: 'Dot' }],
-      petals: [petal(at(120), y), petal(at(950), y), petal(at(1130), y), petal(at(1500), y, 90), petal(at(1880), y), petal(at(2200), y)],
+      says: [{ x: at(-60), text: LINES_51.tree, story: 'Pokey' }, { x: at(1400 - 140), text: LINES_51.shy, story: 'Dot' }],
+      petals: [petal(at(430), y), petal(at(950), y), petal(at(1130), y), petal(at(1500), y, 90), petal(at(1880), y), petal(at(2200), y)],
       flags: [f(at(750), y)],
     };
   });
@@ -275,8 +276,8 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   // 9 THE SET TABLE: a broad stump (a bark block: the art lane paints it), the table before him. Both lines before the shrine
   road('9 the set table', 1900, 0, (at, y) => {
     m.end = [at(960), at(1320), y - 55];
-    m.exit = { x: at(1220), y: y - 55 };
-    m.table = { x: at(1390), y };
+    m.exit = { x: at(1262), y: y - 55 };
+    m.table = { x: at(1380), y };
     return {
       floors: [ground(at(0), at(960), y), ground(at(960), at(1320), y - 55), ground(at(1320), at(1900), y)],
       tables: [{ x: m.table.x, floor: y, card: CARD_51 }],

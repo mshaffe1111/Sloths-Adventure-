@@ -93,7 +93,7 @@ test("the design's order: the glide, the tree, the hops, the step up, the rug, t
     const way = [M.tree.x, ...M.shy, M.hops[0], M.steps[0], M.steps[1], M.rug.x, M.stumps.road.x, M.stumps.vine.x, M.bough[0], M.bed.x, M.ponds[0].x0, M.ponds[1].x0, M.trolleys[0].x0, M.trolleys[1].x0, M.trolleys[2].x0, M.dusk, M.stumps.dusk.x, M.exit.x, M.table.x];
     for (let i = 1; i < way.length; i++) assert.ok(way[i] > way[i - 1], `${s}: place ${i} at ${way[i]} is not past ${way[i - 1]}`);
     // (the first soft thing on the road comes after the hops on hard ones; the second and third stumps are off the road, over it)
-    assert.ok(M.stumps.vine.y < Y51.land - 200 && all(s, 'climbs').some((c) => c.top === M.stumps.vine.y), `${s}: the second stump up a vine`);
+    assert.ok(M.stumps.vine.y < Y51.road - 200 && all(s, 'climbs').some((c) => c.top === M.stumps.vine.y), `${s}: the second stump up a vine`);
     // (the second pond's bank is higher than the road it is left from; the trolleys' two terraces step down)
     assert.ok(M.ponds[1].far < M.ponds[1].y && M.ponds[0].far === M.ponds[0].y, `${s}: the second pond lifts`);
     assert.ok(M.trolleys[1].y > M.trolleys[0].y && M.trolleys[2].y > M.trolleys[1].y, `${s}: the trolleys step down`);
