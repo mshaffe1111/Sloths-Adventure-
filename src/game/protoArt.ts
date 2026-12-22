@@ -67,6 +67,7 @@ import { fitTrunks, type DecoTrunk } from './trunkFit.ts';
 import { drawDrapedPair } from './pairArt.ts';
 import { drawFieldVine } from './vineFieldArt.ts';
 import { cachedLinearGradient } from './gradCache.ts';
+import { devicePx, frameCopy } from './frameCopy.ts';
 import { DRESS_FOOT, cachedBake, footCut, type DressFoot } from './columnDress.ts';
 import { inkContext, type InkBox } from './inkBox.ts';
 export { fitTrunks };
@@ -993,7 +994,13 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
     ctx.rect(cx0, p.bare ? p.y + 1 : y - 40, cx1 - cx0, (p.bare ? h + 12 : h + 60));
     ctx.clip();
   }
-  for (const c of branchSlices(p, own ? measureFrame(own, 'dry') : measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c.sx * fr.w, fr.y, c.sw * fr.w, fr.h, c.dx, y, c.dw + 0.5, h);
+  // (from a copy of the bough near the size it is drawn: a room of thin ledges drew thirty pieces a frame shrunk to a third, 5-9; frameCopy.ts)
+  // (piece by piece: a long bough's ends are drawn small while its middle is stretched to its length)
+  const px = devicePx(ctx);
+  for (const c of branchSlices(p, own ? measureFrame(own, 'dry') : measure(name), fr.w, fr.h, h)) {
+    const s = frameCopy(img, fr, Math.max(h / fr.h, c.dw / (c.sw * fr.w)) * px);
+    ctx.drawImage(s.img, s.x + c.sx * s.w, s.y, c.sw * s.w, s.h, c.dx, y, c.dw + 0.5, h);
+  }
   if (cut) ctx.restore();
   return true;
 }
