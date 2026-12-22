@@ -1,0 +1,121 @@
+/**
+ * A FALL MUST END, by water, by a floor or by a price (the lead's ruling, 12-22 1:16 PM; DIRECT-55). levels.test.ts asks every level for water
+ * below its spawn; a level whose drops have a price (`fall`: 'heart' | 'rest', fallPrice.ts) and that has no water is proved here instead, in
+ * the real engine, on both settings, never by reading the layout alone:
+ *  BY A PRICE: at every HOLE (120 px or more with no lasting floor under them) he has touched the plain flag before it (or stands at the start),
+ *    is let go low down in it, and within 10 s stands on that rest's floor again.
+ *  BY A FLOOR: every floor that alone keeps a hole shut (a soft floor laid into a gap on Easy, 5-4; a basin) is let go over: he comes down on THAT
+ *    floor, or, where it is covered all along (a tray under its cake), on what stands on it (a jelly keeps
+ *    him bouncing: he is never under the floor it stands on).
+ *  A NARROW GAP (under 120 px): he is let go over it and within 10 s stands somewhere.
+ * No life lost in any of them. A floor that breaks, moves or throws him is no lasting floor: under it is a hole.
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateAllLevels } from './worldsData.ts';
+import { generateStage, type GeneratedStage } from './stageGenerator.ts';
+import { setDifficulty } from './difficulty.ts';
+import { RealPlay } from './realPlay.ts';
+import type { Platform } from './types.ts';
+
+const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined; }).map((l) => l.id);
+const HOLE = 120;
+
+/** the stretches of x with no floor of these at all under them, left to right, between the first floor and the last */
+function gapsOf(floors: readonly Platform[]): Array<[number, number]> {
+  const out: Array<[number, number]> = [], by = [...floors].sort((a, b) => a.x - b.x);
+  let end = by[0].x + by[0].width;
+  for (const p of by) { if (p.x > end) out.push([end, p.x]); end = Math.max(end, p.x + p.width); }
+  return out;
+}
+type Planted = 'no put-back' | 'a floor taken out';
+
+function fallFaults(id: string, planted?: Planted): string[] {
+  const out: string[] = [];
+  for (const setting of ['normal', 'easy'] as const) {
+    setDifficulty(setting);
+    try {
+      const sim = new RealPlay(id, 1), st = sim.stage as GeneratedStage;
+      sim.safe = false;
+      if (planted === 'no put-back') (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true;
+      const floors = sim.platforms.filter((p) => !p.broken && p.type === 'solid');
+      const rests = [{ x: st.spawnX, y: st.spawnY }, ...(st.checkpoints ?? []).filter((c) => !(c as { post?: unknown }).post)];
+      const gaps = gapsOf(floors), holes = gaps.filter(([a, b]) => b - a >= HOLE), narrow = gaps.filter(([a, b]) => b - a < HOLE);
+      // (what of its width no other floor is under)
+      const keeps = floors.map((p) => ({ p, over: gapsOf(floors.filter((q) => q !== p)).map(([a, b]) => [Math.max(a, p.x), Math.min(b, p.x + p.width)] as const).find(([a, b]) => b - a >= HOLE) }))
+        .filter((k) => k.over);
+      /** let go at (x, y); the frame he first stands in, or after 10 s wherever he is, with what went wrong */
+      let deep = -Infinity; // (the lowest he got in the last one)
+      const letGo = (x: number, y: number, done: () => boolean): string | null => {
+        deep = -Infinity;
+        const lives = sim.e.lives;
+        sim.p.hp = sim.p.maxHp;
+        sim.fly(x, y, 0, 60, 0);
+        let ok = false;
+        for (let k = 0; k < 300 && !ok; k++) { sim.frame({}); deep = Math.max(deep, sim.p.y); ok = sim.p.grounded && done(); }
+        return !ok ? `he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)}` : sim.e.lives !== lives ? 'it cost a life' : null;
+      };
+      for (const [a, b] of holes) {
+        const rest = rests.filter((r) => r.x < a).sort((p, q) => q.x - p.x)[0], x = (a + b) / 2;
+        sim.stand(rest.x, rest.y);
+        for (let k = 0; k < 20; k++) sim.frame({});
+        const bad = letGo(x, st.config.levelHeight - 60, () => Math.abs(sim.p.x - rest.x) < 400 && Math.abs(sim.p.y - rest.y) < 60);
+        if (bad) out.push(`${setting}: the hole at x ${Math.round(x)}: ${bad}, not back at ${rest.x},${rest.y}`);
+        if (planted === 'no put-back') break;
+      }
+      for (const { p, over } of keeps) {
+        // (let go where there is air over it for him; a floor that is covered all along, a tray under its cake: over what stands on it)
+        let on: Platform = p, x = NaN;
+        const air = (q: Platform, at: number) => !sim.platforms.some((o) => o !== q && !o.broken && o.x < at + 24 && o.x + o.width > at - 24 && o.y < q.y - 1 && o.y + o.height > q.y - 110);
+        for (let up = 0; up < 6 && Number.isNaN(x); up++) {
+          const a = Math.max(on.x, over![0]), b = Math.min(on.x + on.width, over![1]), mid = (a + b) / 2;
+          for (let d = 0; d <= (b - a) / 2 - 24 && Number.isNaN(x); d += 12) for (const at of [mid + d, mid - d]) if (Number.isNaN(x) && air(on, at)) x = at;
+          if (!Number.isNaN(x)) break;
+          const lid = sim.platforms.filter((o) => o !== on && !o.broken && o.x < b && o.x + o.width > a && o.y < on.y - 1 && o.y + o.height > on.y - 110).sort((m, n) => m.y - n.y)[0];
+          if (!lid) break;
+          on = lid;
+        }
+        const what = `the floor at x ${p.x}..${p.x + p.width} y ${p.y}`;
+        if (Number.isNaN(x)) { out.push(`${setting}: ${what}: no place to let him go over it, nor over what covers it`); continue; }
+        if (planted === 'a floor taken out') { if (on !== p) continue; sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== p.id); }
+        const y = on.y;
+        let bad: string | null;
+        if (on.type === 'solid') bad = letGo(x, y - 40, () => sim.p.x > on.x - 60 && sim.p.x < on.x + on.width + 60 && Math.abs(sim.p.y - y) < 30);
+        else {
+          // (a jelly on it: with no thumb he bounces on it for ever. Caught every time: in the whole 10 s he is never under the floor it stands on)
+          const lives = sim.e.lives;
+          letGo(x, y - 40, () => false);
+          bad = deep > p.y + 30 ? `he got down to y ${Math.round(deep)}` : sim.e.lives !== lives ? 'it cost a life' : null;
+        }
+        if (bad) out.push(`${setting}: ${what}: let go at x ${Math.round(x)}${on === p ? '' : ` over the ${on.type} on it at y ${y}`}, ${bad}, not on it`);
+        if (planted === 'a floor taken out') break;
+      }
+      for (const [a, b] of narrow) {
+        const x = (a + b) / 2, top = Math.min(...floors.filter((p) => p.x + p.width >= a - 1 && p.x <= b + 1).map((p) => p.y));
+        const bad = letGo(x, top - 40, () => true);
+        if (bad) out.push(`${setting}: the narrow gap at x ${Math.round(x)}: ${bad}`);
+      }
+      if (!holes.length && !keeps.length) out.push(`${setting}: nothing to let him go over, so nothing is proved`);
+      if (!planted) console.log(`${id} ${setting}: ${holes.length} holes, ${keeps.length} floors that keep one shut, ${narrow.length} narrow gaps`);
+    } finally {
+      setDifficulty('normal');
+    }
+  }
+  return out;
+}
+
+test('every level whose drops have a price and that has no water: a fall ends, at every hole, floor and narrow gap of it, no life lost, both settings', () => {
+  assert.ok(PRICED.length > 0, 'a level to ask (5-5 at least)');
+  const bad = PRICED.map((id) => ({ id, faults: fallFaults(id) })).filter((r) => r.faults.length);
+  assert.deepEqual(bad, []);
+});
+
+test('planted: the put-back taken out of the engine: a hole he never comes back from is caught', () => {
+  for (const id of PRICED) if (fallFaults(id, 'no put-back').some((f) => /the hole at/.test(f))) return;
+  assert.fail('no level went red');
+});
+
+test('planted: one of the floors that keep a hole shut taken out: he comes down somewhere else and it is caught, on every level and both settings', () => {
+  for (const id of PRICED) for (const s of ['normal', 'easy']) assert.ok(fallFaults(id, 'a floor taken out').some((f) => f.startsWith(`${s}: the floor at`)), `${id} ${s}`);
+});

@@ -19,8 +19,10 @@ import { setDifficulty } from './difficulty.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
 import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
-import { W5_TEACH } from './w5Kit.ts';
+import { SOFT, W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
+import { barkAt, MOOD_LOOK } from './w5LightLook.ts';
+import { barkStops } from './w5MoonLook.ts';
 import { GuideQueue, hushAll, type GuideLine } from './dotGuide.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
@@ -392,4 +394,48 @@ test('a piece in a room starts again the same: restartRoom puts the breath at it
     m.restartRoom({ x0: 0, x1: 4000, y0: 0, y1: 2000 });
     assert.ok(m.moons.every((q) => q.steps.every((st) => stepThere(st, q.phase, 0, 'normal') === (st.only !== 'light'))));
   });
+});
+
+test("a step's post takes the light of its place, as the carved trunks do (DIRECT-58, 12-22: daylight beige under the moon): the whole of it down its body, less on the cut top he stands on; in daylight, and with no light row, as painted", () => {
+  const alpha = (c: string) => Number(c.match(/([\d.]+)\)$/)![1]), rgb = (c: string) => c.replace(/,[^,]*$/, '');
+  let lit = 0;
+  for (const mood of Object.keys(MOOD_LOOK) as Array<keyof typeof MOOD_LOOK>) {
+    const bark = barkAt([{ x: 0, mood }], 500), stops = barkStops(bark, 0.5);
+    if (!bark) { assert.deepEqual(stops, [], mood); continue; }
+    lit++;
+    const [top, body] = [stops[0][1], stops[stops.length - 1][1]];
+    assert.ok(rgb(top) === rgb(bark) && rgb(body) === rgb(bark), `${mood}: the trunks' own colour`);
+    assert.ok(Math.abs(alpha(body) - alpha(bark)) < 1e-6 && Math.abs(alpha(top) - alpha(bark) / 2) < 2e-3, `${mood}: ${top} over ${body}`);
+  }
+  assert.ok(lit >= 5 && barkAt([{ x: 0, mood: 'gold' }], 500) === null);
+  assert.deepEqual(barkStops(barkAt(undefined, 500), 0.5), []);
+});
+
+test("set back from a seat on a light-only petal, he is never left on one about to fold: where he lands stays long enough to see it go and be off (ENG-W5T, 12-22: 5-8); PLANTED, the old rule, he is", (t) => {
+  // (every light-only step of the two toys at every tenth of a second of a breath that has the petal up: where would a pop set him, and what is under him till he could be off?)
+  const sweep = (s: Setting) => {
+    let asked = 0, dropped = 0, furthest = 0;
+    for (const [id, layout] of [[MOON_TOY, moonToyLayout], [WAVE_TOY, waveToyLayout]] as const) onToy(id, layout, s, (sim, w5) => {
+      sim.frame({}); // (the piece learns his setting as it runs)
+      const m = w5.moon!, own = new Set(m.moons.flatMap((q) => q.steps.flatMap((st) => [st.petal, st.bark])));
+      for (const q of m.moons) for (const st of q.steps) if (st.only === 'light' && !q.dark && !q.follow) for (let u = 0; u < breathOf(s); u += 0.1) {
+        m.t = u;
+        if (!stepThere(st, q.phase, m.clock(q), s)) continue;
+        const pop = SOFT.pop, to = m.landing({ m: q, st }, sim.platforms, pop + 0.4);
+        asked++;
+        furthest = Math.max(furthest, Math.hypot(to.x - st.x, to.y - st.y));
+        if (sim.platforms.some((p) => !own.has(p.id) && !p.broken && p.type === 'solid' && Math.abs(p.y - to.y) < 1 && to.x >= p.x && to.x <= p.x + p.width)) continue;
+        const on = m.moons.flatMap((o) => o.steps.map((w) => ({ o, w }))).find(({ w }) => Math.abs(w.x - to.x) < 1 && Math.abs(w.y - to.y) <= 31)!;
+        for (let v = 0; v <= pop + 0.4 + MOON5_CHILD.see + MOON5_CHILD.go + MOON5_CHILD.beat - 0.1; v += 0.1) if (!stepThere(on.w, on.o.phase, m.clock(on.o) + v, s)) { dropped++; break; }
+      }
+    });
+    return { asked, dropped, furthest };
+  };
+  for (const s of BOTH) {
+    const now = sweep(s);
+    assert.ok(now.asked > 50 && now.dropped === 0, `${s}: ${JSON.stringify(now)}`);
+    const C = MOON5_CHILD as { back: number }, was = C.back;
+    C.back = 0;
+    try { const red = sweep(s); assert.ok(red.dropped > 0, `${s}: planted: RED`); t.diagnostic(`${s}: ${now.asked} set-backs, none left on a folding one, ${now.furthest.toFixed(0)} px at the furthest; planted ${red.dropped}`); } finally { C.back = was; }
+  }
 });

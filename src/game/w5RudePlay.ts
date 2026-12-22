@@ -69,6 +69,8 @@ export class RudePlay {
   private patter = 0;
   /** he crept this frame (the china hops) */
   private moving = false;
+  /** the floor he stands on, or took off from (his feet's y) */
+  private stood?: number;
 
   constructor(private readonly w: RudeStage, platforms: Platform[]) {
     this.cloths = (w.cloths ?? []).map(newCloth);
@@ -172,6 +174,9 @@ export class RudePlay {
     const free = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging;
     const still = free && isStill(p) && h.steer === 0 && this.doze <= 0;
     this.moving = this.under >= 0 && Math.abs(p.vx) > 10;
+    // (a hop is still by the thing he hops at: the floor he took off from)
+    if (p.grounded || p.climbing || p.hanging || p.isVineSwinging || this.stood === undefined) this.stood = feet;
+    const stood = this.stood;
 
     // he wakes by himself
     const wasDoze = this.doze;
@@ -242,12 +247,12 @@ export class RudePlay {
     const busy = this.tugs.findIndex((s) => s.phase === 'look' || s.phase === 'fly' || s.phase === 'yank' || s.phase === 'back' || s.phase === 'shake');
     let near = -1;
     (w.tugs ?? []).forEach((g, i) => {
-      if (this.tugs[i].phase === 'in' && Math.abs(feet - g.y) < 100 && (near < 0 || Math.abs(g.x - x) < Math.abs(w.tugs![near].x - x))) near = i;
+      if (this.tugs[i].phase === 'in' && Math.abs(stood - g.y) < 100 && (near < 0 || Math.abs(g.x - x) < Math.abs(w.tugs![near].x - x))) near = i;
     });
     (w.tugs ?? []).forEach((g, i) => {
       if (this.tugs[i].phase === 'in' && !g.refuse && ahead(g.x, g.y)) say(RUDE_LINES.tug, 4, { x0: g.x, x1: g.x, y: g.y });
       if (busy >= 0 ? i !== busy : this.tugs[i].phase === 'in' && i !== near) return;
-      const r = stepTug(g, this.tugs[i], { x, feet, still, easy, under: g.kind === 'cloth' && g.cloth === this.under }, dt);
+      const r = stepTug(g, this.tugs[i], { x, feet, stood, still, easy, under: g.kind === 'cloth' && g.cloth === this.under }, dt);
       this.tugs[i] = r.s;
       if (r.ease) p.x += r.ease;
       if (r.refused) say(g.say ?? RUDE_LINES.refuse, 3);
@@ -299,6 +304,7 @@ export class RudePlay {
   private placed = false;
   private putBack(p: Player): void {
     this.placed = false;
+    this.stood = undefined;
     const way = this.w.way ?? 1;
     (this.w.tugs ?? []).forEach((g, i) => {
       if (!respawnedBefore(p, g, way)) return;

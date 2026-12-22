@@ -176,6 +176,30 @@ export function feastPic(n: FeastFrame): Pic | null {
   return pic;
 }
 
+const misted = new Map<FeastFrame, { of: CanvasImageSource; pic: HTMLCanvasElement }>();
+/** a far thing's picture with its foot gone into the haze: its lowest part fades out (baked once from its tinted one, again under another sky) */
+export function mistedPic(n: FeastFrame): HTMLCanvasElement | null {
+  const p = feastPic(n);
+  if (!p || typeof document === 'undefined') return null;
+  const had = misted.get(n);
+  if (had && had.of === p.img) return had.pic;
+  const cv = document.createElement('canvas');
+  cv.width = p.w;
+  cv.height = p.h;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.drawImage(p.img, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h);
+  g.globalCompositeOperation = 'destination-out';
+  const f = g.createLinearGradient(0, p.h * 0.6, 0, p.h * 0.97);
+  f.addColorStop(0, 'rgba(0,0,0,0)');
+  f.addColorStop(0.5, 'rgba(0,0,0,0.45)');
+  f.addColorStop(1, 'rgba(0,0,0,1)');
+  g.fillStyle = f;
+  g.fillRect(0, p.h * 0.6, p.w, p.h * 0.4);
+  misted.set(n, { of: p.img, pic: cv });
+  return cv;
+}
+
 /** draw a frame in the box x0, y0, w, h (world px); `u0`, `u1`: only that share of its width (0..1), `v0`, `v1` of its height, the box being the share's. False until
  *  its sheet has loaded */
 export function drawFeast(ctx: CanvasRenderingContext2D, n: FeastFrame, x0: number, y0: number, w: number, h: number, o: { flip?: boolean; alpha?: number; u0?: number; u1?: number; v0?: number; v1?: number } = {}): boolean {

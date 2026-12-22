@@ -11,7 +11,6 @@ import { drawFx, fxFrame } from './bossFx.ts';
 import { drawKitArt, kitArtReady } from './puzzleArt.ts';
 import { layRope, ropeKitImage, warmRopeKit } from './ropeArt.ts';
 import { ROPE_KIT } from './ropeKitData.ts';
-import { drawSoftColumn } from './w4Grit.ts';
 import { drawW5, w5ArtReady, type W5Piece } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
 import { BASKET, lidHop, steamAt, type Basket, type Post, type PostState, type Steam, type SteamState } from './w5Dare.ts';
@@ -105,58 +104,64 @@ function breathPuff(): HTMLCanvasElement | null {
   baked.set('breath', c);
   return c;
 }
+/** the plume's half-width at `v` of the way up (0 the spout, 1 its top), in widths of the lifting column: narrow at the spout, the whole column wide before half
+ *  way, and a little past it at the top */
+const plumeHalf = (v: number): number => { const e = Math.min(1, v / 0.44); return 0.06 + 0.39 * e * (1.6 - 0.6 * e) + 0.1 * Math.max(0, v - 0.44); };
+/** how thick it is there: full from just over the spout, thinning all through its upper half, nothing at the top */
+const plumeThick = (v: number): number => Math.min(1, 0.7 + v * 4) * Math.min(1, Math.max(0, (1 - v) / 0.5)) ** 0.7;
+/** the plume baked this wide (the column's width is `w` of it) and tall */
+const PLUME = { cw: 244, w: 168, ch: 288, foot: 18, head: 38 } as const;
 /**
- * the steam's BODY, baked once: a column with soft but plain sides (where the ride begins), brighter in its core; stretched to the column's own
- * width and height. And its TOP: a rolling crown, bright along its upper edge, drawn at the very height the steam lifts to
+ * the steam's BODY, baked once: a PLUME of soft round billows heaped on each other, narrow at the spout, wider and thinner as it climbs, gone at its
+ * top; its sides are the billows' own, never a line. Stretched to the column's own width and height (the lead, 12-22: a straight stretched
+ * column with a crown read as a box)
  */
 function steamBody(): HTMLCanvasElement | null {
   const had = baked.get('body');
   if (had) return had;
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
-  c.width = 128;
-  c.height = 96;
+  c.width = PLUME.cw;
+  c.height = PLUME.ch;
   const g = c.getContext('2d');
   if (!g) return null;
-  const r = g.createLinearGradient(0, 0, 128, 0);
-  // (the side: from nothing to half in a twelfth of the width, a brighter rim, then up to the core)
-  for (const [at, a] of [[0, 0], [0.05, 0.3], [0.09, 0.52], [0.16, 0.4], [0.32, 0.5], [0.5, 0.78], [0.68, 0.5], [0.84, 0.4], [0.91, 0.52], [0.95, 0.3], [1, 0]] as const) r.addColorStop(at, `rgba(255,248,240,${a})`);
-  g.fillStyle = r;
-  g.fillRect(0, 0, 128, 96);
-  // (its foot thins away over the spout and its top under the crown: never a flat cut)
-  const f = g.createLinearGradient(0, 0, 0, 96);
-  f.addColorStop(0, 'rgba(0,0,0,0.25)');
-  f.addColorStop(0.09, '#000');
-  f.addColorStop(0.62, '#000');
-  f.addColorStop(1, 'rgba(0,0,0,0)');
-  g.globalCompositeOperation = 'destination-in';
-  g.fillStyle = f;
-  g.fillRect(0, 0, 128, 96);
+  const rows = 34, puff = breathPuff();
+  if (!puff) return null;
+  for (let k = 0; k < rows; k++) {
+    const v = k / (rows - 1), half = plumeHalf(v) * PLUME.w, y = PLUME.ch - PLUME.foot - v * (PLUME.ch - PLUME.foot - PLUME.head);
+    // (a row's billows: one each side, out and in by turns so the side swells and dips, and one in the core that wanders)
+    for (const [side, size, thick] of [[-1, 0.62, 0.2], [1, 0.62, 0.2], [0, 0.85, 0.2]] as const) {
+      const wob = Math.sin(k * 1.35 + side * 2.3), r = Math.max(11, half * size * (1 + 0.3 * wob));
+      const x = PLUME.cw / 2 + side * Math.max(0, half - r * 0.55) * (0.95 + 0.16 * wob) + (side ? 0 : Math.sin(k * 0.9) * half * 0.3);
+      g.globalAlpha = thick * plumeThick(v);
+      g.drawImage(puff, x - r, y - r * 0.85, 2 * r, 1.7 * r);
+    }
+  }
   baked.set('body', c);
   return c;
 }
-function steamCrown(): HTMLCanvasElement | null {
-  const had = baked.get('crown');
+/** one billow that climbs the plume, baked once: a lumpy heap of soft rounds, lit from over it, no edge anywhere */
+function steamBillow(): HTMLCanvasElement | null {
+  const had = baked.get('billow');
   if (had) return had;
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
-  c.width = 288;
-  c.height = 104;
-  const g = c.getContext('2d');
-  if (!g) return null;
-  for (const [x, y, rad] of [[44, 58, 36], [94, 44, 42], [146, 40, 40], [198, 46, 42], [246, 60, 36], [120, 66, 36], [172, 66, 36]] as const) {
-    const r = g.createRadialGradient(x, y, 2, x, y, rad);
-    // (thin, and gone well before its rim: a crown as solid as a cloud would be stood on by a child, the lead 12-22 10:48 AM)
-    r.addColorStop(0, 'rgba(255,252,247,0.42)');
-    r.addColorStop(0.4, 'rgba(255,249,242,0.34)');
-    r.addColorStop(0.75, 'rgba(255,244,238,0.13)');
-    r.addColorStop(1, 'rgba(255,240,236,0)');
-    g.fillStyle = r;
-    g.beginPath();
-    g.arc(x, y, rad, 0, Math.PI * 2);
-    g.fill();
+  c.width = c.height = 128;
+  const g = c.getContext('2d'), puff = breathPuff();
+  if (!g || !puff) return null;
+  // (its underside first, a soft mauve shade a little lower, so each heap stands off the one behind it, and the steam off a pale gold sky as it
+  //  does off the night; then its lit rounds)
+  const under = g.createRadialGradient(64, 80, 4, 64, 80, 46);
+  under.addColorStop(0, 'rgba(152,136,168,0.5)');
+  under.addColorStop(0.55, 'rgba(152,136,168,0.28)');
+  under.addColorStop(1, 'rgba(152,136,168,0)');
+  g.fillStyle = under;
+  g.fillRect(0, 0, 128, 128);
+  for (const [x, y, r, a] of [[64, 56, 38, 0.6], [40, 60, 26, 0.62], [88, 56, 28, 0.62], [56, 38, 26, 0.8], [78, 37, 22, 0.75], [27, 69, 17, 0.4], [102, 68, 17, 0.4]] as const) {
+    g.globalAlpha = a;
+    g.drawImage(puff, x - r, y - r, 2 * r, 2 * r);
   }
-  baked.set('crown', c);
+  baked.set('billow', c);
   return c;
 }
 /** the kit's painted rope, ten tiles in one strip, so a long rope is one or two draws */
@@ -279,35 +284,28 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
   const px = s.x - dir * POT_FIT.tipX, tip = s.floor - POT_FIT.tipY;
   const shake = a.phase === 'rattle' ? 0.35 + 0.65 * a.u : a.phase === 'pour' || a.phase === 'steady' ? 0.16 : a.phase === 'thin' ? 0.3 * a.u : 0;
   if (a.k > 0.02) {
-    // (a body with soft plain sides and a bright core, breaths climbing it, and a crown at its very top: where the ride begins and how high
-    //  it goes. No inked edge anywhere: an outlined puff reads as something to stand on; small painted ones only by the spout)
+    // (one plume: a baked heap of billows, narrow at the spout, the lifting column's whole width before half way, thinning to nothing at the very
+    //  height it carries him to; and billows climbing it, growing and fading as they go, so it rolls. No line, no flat top, no inked edge:
+    //  steam is air, and an outlined puff reads as something to stand on)
     const w = s.x1 - s.x0, top = Math.min(a.top - 14 * st.puff, tip - 20), span = tip - top;
-    const body = steamBody(), foot = tip + 6;
-    // (soft air down to the pot's own bark, since the lift is there too; then the body, from just over the spout to its top)
-    drawSoftColumn(ctx, s.x0 - 14, top - 6, w + 28, s.floor - top, 0.35 * a.k);
-    if (body && foot > top + 20) {
+    const body = steamBody(), kx = w / PLUME.w, sway = 5 * Math.sin(t * 1.3);
+    if (body) {
+      const ky = (span + 8) / (PLUME.ch - PLUME.foot - PLUME.head);
       ctx.save();
-      ctx.globalAlpha *= 0.8 * a.k;
-      ctx.drawImage(body, s.x0, top + 18, w, foot - top - 18);
+      ctx.globalAlpha *= 0.66 * a.k;
+      ctx.drawImage(body, s.x - (PLUME.cw / 2) * kx + sway * 0.5, tip - (PLUME.ch - PLUME.foot) * ky, PLUME.cw * kx, PLUME.ch * ky);
       ctx.restore();
     }
-    stamp(ctx, breathPuff(), s.x, tip - 40, w * 0.8, { mid: true, alpha: 0.7 * a.k });
-    const puff = breathPuff(), n = a.phase === 'thin' || a.phase === 'sink' ? 6 : 10;
+    const billow = steamBillow(), n = a.phase === 'thin' || a.phase === 'sink' ? 8 : 12;
     for (let i = 0; i < n; i++) {
-      const v = (t * 0.5 + i / n) % 1, wide = Math.min(1, 0.1 + v * 2.2) * w * 0.36;
-      const lane = (((i * 5) % 9) - 4) / 4;
-      stamp(ctx, puff, s.x + lane * wide + Math.sin(t * 1.7 + i) * 9, tip - span * v, 44 + 66 * Math.min(1, v * 2), { mid: true, alpha: a.k * 0.5 * Math.min(1, v * 7, (1 - v) * 5 + 0.3) });
+      const v = (t * 0.32 + i / n) % 1, half = plumeHalf(v) * w, lane = (((i * 5) % 9) - 4) / 4;
+      const size = Math.max(26, half * 1.3) * (1 + 0.22 * Math.sin(i * 2.7));
+      stamp(ctx, billow, s.x + lane * Math.max(0, half - size * 0.26) + Math.sin(t * 1.6 + i * 1.9) * 8 * v + sway * v, tip - (span + 10) * v, size, { mid: true, rot: Math.sin(i * 4.1 + t * 0.5) * 0.5, alpha: a.k * 0.6 * Math.min(1, 0.3 + v * 12) * plumeThick(v) });
     }
-    // (its top: the crown, its upper edge at the height that carries him, breathing a little; the brightest thing in the column)
-    stamp(ctx, steamCrown(), s.x + 5 * Math.sin(t * 1.3), top + 74 + 3 * Math.sin(t * 2.1), w * 1.22, { rot: 0.02 * Math.sin(t * 1.7), alpha: Math.min(1, 1.05 * a.k) });
-    // (and off it, wisps curling up and away to nothing: it is air, it holds nobody by itself)
-    for (let i = 0; i < 4; i++) {
-      const v = (t * 0.7 + i / 4) % 1;
-      drawSoftColumn(ctx, s.x + (i - 1.5) * w * 0.26 + 14 * Math.sin(t * 1.5 + i * 2) * v - 9, top - 22 - 44 * v, 18, 62, 0.55 * a.k * (1 - v) * Math.min(1, v * 5));
-    }
-    for (let i = 0; i < 3; i++) {
-      const v = (t * 0.9 + i / 3) % 1;
-      drawFx(ctx, fxFrame('dust', 0.1 + 0.4 * v), s.x + (i - 1) * 16 * v, tip - 6 - 84 * v, 26 + 34 * v, { alpha: 0.7 * a.k * (1 - v), flipX: i === 1, recolor: PUFF[i % 2] });
+    // (and off its head two breaths curling away to nothing: it goes on as air)
+    for (let i = 0; i < 2; i++) {
+      const v = (t * 0.45 + i / 2) % 1;
+      stamp(ctx, billow, s.x + (i ? 1 : -1) * w * (0.14 + 0.16 * v) + 10 * Math.sin(t * 1.5 + i * 2), top + 26 - 58 * v, w * (0.3 + 0.2 * v), { mid: true, rot: v * (i ? 0.9 : -0.9), alpha: 0.34 * a.k * Math.min(1, v * 4) * (1 - v) });
     }
   }
   // (SOON: the lid jumps clean off its seat, tipping left then right, higher and quicker each time; the whole pot rocks; and on every hop a

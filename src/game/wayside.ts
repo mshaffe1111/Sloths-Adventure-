@@ -186,12 +186,13 @@ export const WAYSIDE: Record<number, WorldWay> = {
       2: pokey('start', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
       3: petal('start', 'The orchids fold shut as he passes, one after another, like doors closing down a hall.'),
       4: dot('half', 'It\'s a bridge. It\'s a lovely bridge. I\'m not admiring it. You\'re not admiring it.'),
-      5: petal('near', 'Tally marks scratched into the silk, row after row. He doesn\'t count them. He cuts the threads.'),
+      // (5-5 is the golden orchid posts now, direct/level55.ts: no silk, no tally marks; the old stage's line went with it)
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
       //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
-      6: pokey('half', 'I started carving her a reply on a branch. I\'m up to "M." It\'s a good M.'),
-      7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
-      8: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
+      // (7: her pouch, the plant for the scene that explains it. It was 5-8's; 5-8 carries no aside now and 5-7's old one was about humming
+      //  threads the new stage hasn't got, so it moved here word for word: the lead's ruling, 12-22)
+      7: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
+      // (5-8 "Where She Stopped", direct/level58.ts, carries no aside: its second half is the walk nobody speaks in; the lead's words, 12-22)
     },
     // (the lead's words, 12-22: the old three were about webs and cake, said in levels with neither. RULE: a line after a fall names a thing only
     //  with `where`, so only where it is laid, or with `by`, so only when it has just hurt him; wayside.test holds it)
@@ -397,11 +398,11 @@ export const HURT_DELAY_MS = 700;
 export const GAP_MS = 4000;
 /** a fall is only answered if the reply can come within this long; after that it is old news */
 export const HURT_WINDOW_MS = 9000;
-/** never two of them nearer than this in a stage; and one stands over play this long at most (the lead, 12-22: one stood about 8 s) */
+/** never two of them nearer than this in a stage; and one stands over play this long at most (the lead, 12-22: one stood about 8 s): 4 s with its 0.3 s fade */
 export const HURT_APART_MS = 60000;
-export const HURT_SHOW_MS = 4000;
-/** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs) */
-export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS } : { waitMs: 60000 });
+export const HURT_SHOW_MS = 3700;
+/** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs, brief) */
+export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true } : { waitMs: 60000 });
 
 export interface WayProbe {
   world: number;

@@ -84,10 +84,11 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setLightBackdrop, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { renderScenery, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { stageMade } from './creatureAnim.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
-import { LIGHT_STEM } from './w5LightRow.ts';
+import { lightByOf, lightStem } from './w5LightRow.ts';
 import { deepTone, drawGapMist, dropFloor, gapLight } from './w5GapMist.ts';
 import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShadow, drawBackGlow, drawLit, drawBloom, type Rig } from './polish.ts';
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
@@ -562,6 +563,8 @@ const TEACH_LINE = { teach: true } as const;
 /** the longest the clear card waits at the door for the level's closing lines (s): a long line's reading time, Dot's flight in and a
  *  breath (ENG-DQ, engine.linesHold); a new tap ends it sooner */
 export const EXIT_LINES_MAX_S = 10;
+/** a story line on a moment of play (StageHint.on) is about that moment when it falls due within this long of it (s) */
+const ON_THE_MOMENT_S = 0.5;
 const LOCK_LINE = { lock: true } as const;
 /** what he holds, as the input says it (giveBackThumb) */
 const HELD = ['left', 'right', 'up', 'down', 'jumpHeld'] as const;
@@ -569,7 +572,7 @@ const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: SayWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string; /** ENG-CARDLIFE job 4: the gust lane (zone index) the line is about: a lane's chime tip going up drops its gust line waiting (GuideLine.gustLane) */ gustLane?: number; /** the moment of play the line waited on, and where that was (GuideLine.moment) */ moment?: LineMoment; /** a lesson's thing (GuideLine.place) */ place?: LessonPlace }
+export interface GuideOpts { teach?: true; lock?: true; who?: SayWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string; /** ENG-CARDLIFE job 4: the gust lane (zone index) the line is about: a lane's chime tip going up drops its gust line waiting (GuideLine.gustLane) */ gustLane?: number; /** the moment of play the line waited on, and where that was (GuideLine.moment) */ moment?: LineMoment; /** a lesson's thing (GuideLine.place) */ place?: LessonPlace; /** the room the line is said for (GuideLine.room; set by `guide` where the level has rooms) */ room?: number; /** he is through this room's door: its lines are over (GuideQueue.leaveRoom) */ leaves?: number }
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
 export interface LostLine { key: string; at?: { x: number; y: number } }
 
@@ -997,7 +1000,7 @@ export class GameEngine {
    *  'cast:<way>': the first animal of the stage's cast that way sent off (a punch, a kick, a stomp, a trap). Emptied at the stage's start */
   readonly moments: string[] = [];
   /** where each came (world px): the thing's own place where its piece says it, else where he was */
-  private readonly momentAt = new Map<string, { x: number; y: number }>();
+  private readonly momentAt = new Map<string, { x: number; y: number; t: number }>();
   /** an animal a set drop trap of the stage's cast would chase off: the trap's own teach line is its lesson (lessons.ts ownTeach) */
   private readonly underTrap = (e: { x: number; y: number }): boolean => !!this.cast?.traps.some((tr) => tr.phase === 'set' && scares(tr.post, e.x, e.y));
   private stepHelp = false;
@@ -1402,6 +1405,7 @@ export class GameEngine {
     input: InputEngine,
     callbacks: GameEngineCallbacks
   ) {
+    stageMade(); // (the animals asked for from here on are this stage's: creatureAnim.ts)
     this.canvas = canvas;
     // (the per-layer timing reads one pixel back each layer: told outright, the canvas stays on the GPU through it: gpuProf.ts)
     const ctx = canvas.getContext('2d', gpuProfOn() ? { alpha: false, willReadFrequently: false } : { alpha: false });
@@ -1632,7 +1636,7 @@ export class GameEngine {
     setBackdropStage(config.id);
     // (ENG-LIGHT: a level whose light passes by his x opens in its first stop's)
     const lightRow = this.proto?.w5?.light;
-    startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? LIGHT_STEM[lightRow[0].mood] : undefined);
+    startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? lightStem(lightRow[0].mood, lightByOf(this.proto!.w5!)) : undefined);
     // a stage that hangs its vines from painted boughs (2-4) draws no leafy clump at each liana's top
     setLianaTops(!this.proto?.decor?.some((d) => d.n === 'canopy' || d.n === 'swingFrame'));
     this.paintKit = !!this.proto || (hasKit(config.worldIndex) && paintedKitEnabled() && config.objectiveType !== 'boss_lair');
@@ -4038,8 +4042,11 @@ export class GameEngine {
       // (several passed in one frame, as when a run starts from a later flag: only the last is said, and only it counts as heard, so a
       // line nobody saw is not lost for good)
       // (a rolled stage's tip waits for his feet inside its section's height band, in the air or not: StageHint.band, R-165.236)
-      const feet = p.y + p.height;
-      if (this.momentAt.size < this.moments.length) for (const m of this.moments) if (!this.momentAt.has(m)) this.momentAt.set(m, { x: p.x, y: p.y });
+      // (y IS his feet, and this reads a body's height, 48 px, under them: a rolled stage's band is deep enough either way. On a level made of rooms,
+      // one room's floor is that near the next one's: 5-9's leap was spoken of in the empty room, a floor up, and its joke in the room after, at a hop.
+      // There his feet are his feet (ENG-W5T, 12-22))
+      const feet = this.w5?.rooms ? p.y : p.y + p.height;
+      if (this.momentAt.size < this.moments.length) for (const m of this.moments) if (!this.momentAt.has(m)) this.momentAt.set(m, { x: p.x, y: p.y, t: this.gameTime });
       if (!p.swim && !this.arriving) for (const h of this.proto.hints) if (h.after !== undefined && !h.shown) waitStep(h, p.x, feet, dt); // ENG-W5T
       const due = p.swim || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || !mayBeSaid(h, this.w5?.guideThings ?? NO_W5_THINGS, p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
       for (const h of due) {
@@ -4056,7 +4063,9 @@ export class GameEngine {
         if (h.firstOf) markTipHeard(FIRST_OF_STAGE, h.firstOf);
         const mode = lessonInputMode();
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
-        const at = h.on !== undefined ? this.momentAt.get(h.on) : undefined;
+        // (said as its moment comes, it is about the moment, GuideLine.moment. One the level lays further on is about its own spot: he had to walk
+        //  there first, and the moment's place was long off the screen, so 5-4's "Hm, hm, hmm." and two of 5-6's best lines were never said, DIRECT-56)
+        const mo = h.on !== undefined ? this.momentAt.get(h.on) : undefined, at = mo && this.gameTime - mo.t < ON_THE_MOMENT_S ? { x: mo.x, y: mo.y } : undefined;
         if (h.story && !h.warn && !h.teach) this.sayLaid(said, TIP_SAY_S, h.story, { ...(h.about ? { about: h.about } : {}), ...(at ? { moment: { id: h.on!, ...at } } : {}) });
         else {
           // (a line whose data names the thing it teaches, StageHint.thing: that thing's teach, said once per save on Tips, ENG-CHIME)
@@ -8883,6 +8892,8 @@ export class GameEngine {
     out.things = this.lineThings;
     out.maxHp = p.maxHp;
     out.lives = this.lives;
+    out.flags = 0;
+    for (const cp of this.currentStage.checkpoints ?? []) if (cp.reached) out.flags++;
     out.lostTo = this.lostTo;
     out.kickNear = this.input.kickNear;
     out.hints = this.proto?.hints ?? out.hints;
@@ -8900,6 +8911,7 @@ export class GameEngine {
     out.bushes = this.proto?.bushes ?? out.bushes;
     out.fernHelp = this.fernHelp;
     out.w5 = this.w5?.guideThings ?? NO_W5_THINGS;
+    out.roomDoor = !!this.w5?.rooms?.atDoor(p);
     // (the want kit's boxes her card keeps clear of: each wanting animal and the answer she points at, wantArt.ts wantKeepOuts)
     const wantsOut = this.wants ? wantKeepOuts(this.wants, this.gameTime, this.guideWants) : NO_W5_THINGS;
     // (and a shelter from falling rocks he is under or coming to, both shapes: her card is about it ("Under the ledge, quick!"), so it
@@ -9605,7 +9617,7 @@ export class GameEngine {
       setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2) - this.camera.y + 1 : Infinity);
       // (ENG-LIGHT: the backdrops the light is between, by his x)
       const lit = this.w5?.lightView;
-      if (lit) setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.two, lit.s));
+      if (lit) setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.two, lit.s, lightByOf(this.proto!.w5!)));
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       setBackdropStop(Infinity);
       if (lit) this.w5!.drawSky(ctx, vw, vh, this.gameTime); // (ENG-LIGHT)
@@ -10180,6 +10192,7 @@ export class GameEngine {
     // 3. Render Foreground Foliage (Framing screen edges)
     const bloom = !!rig && this.quality === 0 && polishTier() === 0;
     let veilVignette: HTMLCanvasElement | null = null;
+    let washVignette: ReturnType<typeof takeVignetteUnder> = null;
     setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
     if (lair) drawLairFront(ctx, lair, lairView, this.gameTime);
     // 3-10's last phase: the cave goes dark, so the Prowler (faintly, and lit as he winds up) and his eyes are drawn back over it
@@ -10194,10 +10207,12 @@ export class GameEngine {
       // (a frame the dark veil is drawn over, with nothing of the screen's own between the two but the overlay's weather: the veil carries
       // the edge vignette under it, one full-screen picture a frame where there were two; zoneArt.ts drawDarkness `under`)
       if (this.darkShow > 0.01 && !bloom && !this.w5 && this.drowsyShow <= 0.01) veilVignette = takeVignette(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
+      // (World 5's light row lays its wash straight over it: one picture of the two)
+      else if (!bloom && this.w5?.lightView) washVignette = takeVignetteUnder(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
       renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
     }
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
-    this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.camera);
+    this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.camera, washVignette);
     drawDrowsyVeil(ctx, this.camera.viewportWidth, this.camera.viewportHeight, Math.max(this.drowsyShow, this.w5?.veil ?? 0), this.gameTime);
     if (this.w5) {
       ctx.save();
@@ -12243,6 +12258,7 @@ export class GameEngine {
       swing: this.swingId,
       tip: (key, text, seconds, who, at) => {
         // (none while he glides in: it waits for his landing, ENG-W5B)
+        if (this.w5!.rooms?.lineRoom(at) === null) return; // (its thing is in another room)
         if (this.arriving || tipHeard(id, key) || this.w5!.known.has(text)) return; // (`known`: the level takes the lesson as known, ENG-W5D)
         markTipHeard(id, key);
         if (who) this.sayLaid(text, seconds, who); // (a piece's own line from its row, by its speaker: shown on Tips too, ENG-W5C)
@@ -12274,7 +12290,7 @@ export class GameEngine {
       moment: (m, at) => {
         if (this.moments.includes(m)) return;
         this.moments.push(m);
-        if (at) this.momentAt.set(m, at);
+        if (at) this.momentAt.set(m, { ...at, t: this.gameTime });
       },
       // ── ENG-W5H ──
       standing: this.standingOnId,
@@ -12295,6 +12311,12 @@ export class GameEngine {
         else sound.playWhoosh();
       },
     });
+    // (through a room's door: that room's lines go with it, GuideQueue.leaveRoom)
+    const leaves = this.w5!.rooms?.takeGone();
+    if (leaves !== undefined) {
+      this.stageHint = null;
+      this.callbacks.onGuide?.('', 0, undefined, { leaves });
+    }
     this.dragSpeed *= out.speed;
     if (p.grounded) this.windV += out.pull;
   }
@@ -12496,7 +12518,9 @@ export class GameEngine {
     this.stageHint = { text, life: seconds };
     this.bossGuideUp = false;
     this.guideN++;
-    this.callbacks.onGuide?.(text, seconds, undefined, o);
+    // (on a level made of rooms it belongs to one, and goes with it; the locked exit's never does)
+    const room = o?.lock ? undefined : this.w5?.rooms?.lineRoom(o?.place) ?? undefined;
+    this.callbacks.onGuide?.(text, seconds, undefined, room === undefined ? o : { ...o, room });
   }
 
   /**

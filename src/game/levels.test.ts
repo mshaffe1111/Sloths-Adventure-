@@ -110,7 +110,12 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     else if ((s as { spire?: unknown }).spire && s.waterY === undefined) {
       const faults = spireFallFaults(s);
       assert.deepEqual(faults, [], `${l.id}: a fall could leave the world: ${faults.join('; ')}`);
-    } else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);
+    }
+    // (a fall must END, by water, by a floor or by a price: a level whose drops have a price (`fall`, fallPrice.ts) needs no water. Its proof
+    //  is harder than the water was: fallEnds.test.ts drops him into every hole of every such level in the real engine, both settings, and
+    //  sees him back on a flag. The lead's ruling 12-22 1:16 PM, DIRECT-55. Not here: RealPlay brings the hidden stages into this file's list)
+    else if (s.fallPrice && s.waterY === undefined) continue;
+    else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);
   }
 });
 

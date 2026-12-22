@@ -1,0 +1,23 @@
+# levelcost 5-5 on J6a (0679af91), seeds 1-12, touch: ENG-WATCH3's counter (5396d0ac) with the bots as they are in J6a; their human errors are guesses
+WHAT 5-5 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 4, 134.5 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       1 (0-4)  target 3 to 4: TOO EASY, of 13 in all 2 a storey climbed again; got there 12/12, put past a spot in 0; where: x 18486-18486 38% (soft fall, set back 5); x 6337-6725 15% (soft fall, set back 2); x 7531-7531 8% (soft fall, set back 1)
+   adult     0 (0-1)  target 1 to 2: TOO EASY; got there 12/12, put past a spot in 0; where: x 18486-18486 75% (soft fall, set back 3); x 9138-9138 25% (soft fall, set back 1)
+   child   2.5 (0-6), of 32 in all 5 a storey climbed again; got there 12/12, put past a spot in 0; where: x 6326-6732 31% (soft fall, set back 10); x 18343-18486 22% (soft fall, set back 7); x 5348-5395 16% (a storey lost, climbed again (jumped) 5)
+   middle    1 (0-6), of 17 in all 3 a storey climbed again; got there 12/12, put past a spot in 0; where: x 6334-6660 35% (soft fall, set back 6); x 18350-18486 29% (soft fall, set back 5); x 5361-5384 18% (a storey lost, climbed again (jumped) 3)
+   expert  0.5 (0-3); got there 12/12, put past a spot in 0; where: x 18486-19043 36% (soft fall, set back 4); x 8561-8606 36% (soft fall, set back 4); x 12874-12874 9% (soft fall, set back 1)
+3. THE CRUX (kid and adult): x 18486-18486, 8 tries in 24 plays (soft fall, set back 8); 86% through the level; 14.4 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 10, 152.2 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 0 to 1: OK; got there 12/12, put past a spot in 0; where: x 20447-20461 100% (soft fall, set back 2)
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     2 (0-4), of 21 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: x 18131-18152 38% (soft fall, set back 8); x 6760-6799 14% (soft fall, set back 3); x 8307-8308 14% (soft fall, set back 3)
+   middle    0 (0-1); got there 12/12, put past a spot in 0; where: x 20443-20737 60% (soft fall, set back 3); x 6730-6730 20% (soft fall, set back 1); x 12720-12720 20% (soft fall, set back 1)
+3. THE CRUX (kid and adult): x 20447-20461, 2 tries in 24 plays (soft fall, set back 2); 94% through the level; 5.1 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s

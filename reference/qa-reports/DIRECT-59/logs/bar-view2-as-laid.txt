@@ -1,0 +1,30 @@
+# rooms played alone, as laid, on 646306562bedecc81f352f49846ad3a49744866d plus level59.ts of this commit, seeds 1-3
+{"bot":"kid","s":"normal","seed":1,"ok":true,"end":"shrine","time":13,"rescues":0,"lives":0,"tries":[2],"secs":[8.4],"why":["8:fall"]}
+{"bot":"kid","s":"normal","seed":2,"ok":true,"end":"shrine","time":12.9,"rescues":0,"lives":0,"tries":[2],"secs":[8.3],"why":["8:fall"]}
+{"bot":"kid","s":"normal","seed":3,"ok":true,"end":"shrine","time":12.8,"rescues":0,"lives":0,"tries":[2],"secs":[8.2],"why":["8:fall"]}
+{"bot":"kid","s":"easy","seed":1,"ok":false,"end":"shrine","time":23.8,"rescues":1,"lives":0,"tries":[5],"secs":[18.6],"why":["8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"kid","s":"easy","seed":2,"ok":false,"end":"shrine","time":23.9,"rescues":1,"lives":0,"tries":[5],"secs":[18.6],"why":["8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"kid","s":"easy","seed":3,"ok":false,"end":"shrine","time":24,"rescues":1,"lives":0,"tries":[5],"secs":[18.6],"why":["8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"expert","s":"normal","seed":1,"ok":true,"end":"shrine","time":14.2,"rescues":0,"lives":0,"tries":[2],"secs":[8.1],"why":["8:fall"]}
+{"bot":"expert","s":"normal","seed":2,"ok":true,"end":"shrine","time":13.8,"rescues":0,"lives":0,"tries":[2],"secs":[8.4],"why":["8:fall"]}
+{"bot":"expert","s":"normal","seed":3,"ok":true,"end":"shrine","time":13.4,"rescues":0,"lives":0,"tries":[2],"secs":[8.3],"why":["8:fall"]}
+COUNTS runs 9 bad 3
+{"bot":"child","s":"normal","seed":1,"ok":true,"end":"shrine","time":18.3,"rescues":0,"lives":0,"tries":[2],"secs":[8.2],"why":["8:fall"]}
+{"bot":"child","s":"normal","seed":2,"ok":true,"end":"shrine","time":23.3,"rescues":0,"lives":0,"tries":[2],"secs":[8.5],"why":["8:fall"]}
+{"bot":"child","s":"normal","seed":3,"ok":true,"end":"shrine","time":22.8,"rescues":0,"lives":0,"tries":[2],"secs":[9.7],"why":["8:fall"]}
+{"bot":"child","s":"easy","seed":1,"ok":false,"end":"shrine","time":58.4,"rescues":1,"lives":0,"tries":[10],"secs":[48.2],"why":["8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"child","s":"easy","seed":2,"ok":false,"end":"shrine","time":55.2,"rescues":1,"lives":0,"tries":[10],"secs":[48.2],"why":["8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"child","s":"easy","seed":3,"ok":false,"end":"shrine","time":55.4,"rescues":1,"lives":0,"tries":[10],"secs":[48.2],"why":["8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"middle","s":"normal","seed":1,"ok":true,"end":"shrine","time":14.7,"rescues":0,"lives":0,"tries":[2],"secs":[8.6],"why":["8:fall"]}
+{"bot":"middle","s":"normal","seed":2,"ok":true,"end":"shrine","time":14.9,"rescues":0,"lives":0,"tries":[2],"secs":[8.7],"why":["8:fall"]}
+{"bot":"middle","s":"normal","seed":3,"ok":true,"end":"shrine","time":13.4,"rescues":0,"lives":0,"tries":[2],"secs":[8.2],"why":["8:fall"]}
+{"bot":"middle","s":"easy","seed":1,"ok":false,"end":"shrine","time":54,"rescues":1,"lives":0,"tries":[10],"secs":[48.2],"why":["8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"middle","s":"easy","seed":2,"ok":false,"end":"shrine","time":54.1,"rescues":1,"lives":0,"tries":[10],"secs":[48.2],"why":["8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"middle","s":"easy","seed":3,"ok":false,"end":"shrine","time":54.3,"rescues":1,"lives":0,"tries":[10],"secs":[48.2],"why":["8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"adult","s":"normal","seed":1,"ok":true,"end":"shrine","time":12.9,"rescues":0,"lives":0,"tries":[2],"secs":[8.3],"why":["8:fall"]}
+{"bot":"adult","s":"normal","seed":2,"ok":true,"end":"shrine","time":12.9,"rescues":0,"lives":0,"tries":[2],"secs":[8.3],"why":["8:fall"]}
+{"bot":"adult","s":"normal","seed":3,"ok":true,"end":"shrine","time":12.8,"rescues":0,"lives":0,"tries":[2],"secs":[8.3],"why":["8:fall"]}
+{"bot":"adult","s":"easy","seed":1,"ok":false,"end":"shrine","time":23.8,"rescues":1,"lives":0,"tries":[5],"secs":[18.6],"why":["8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"adult","s":"easy","seed":2,"ok":false,"end":"shrine","time":23.8,"rescues":1,"lives":0,"tries":[5],"secs":[18.6],"why":["8:fall","8:fall","8:fall","8:fall"]}
+{"bot":"adult","s":"easy","seed":3,"ok":false,"end":"shrine","time":23.8,"rescues":1,"lives":0,"tries":[5],"secs":[18.6],"why":["8:fall","8:fall","8:fall","8:fall"]}
+COUNTS runs 18 bad 9
