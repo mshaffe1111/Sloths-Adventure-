@@ -1,3 +1,43 @@
+# ENG-BOTS2, 12-22 afternoon: World 5's bots for J6 (written 3:49 PM ET; stopped on the lead's word, usage)
+
+Branch t-eng-bots2. World 5's work is in PATCHES (this branch does not hold World 5's tools). In release or join already: w5/j4 1 to 4 and w5/j5 1 and 2 (inside J5), w5/j5/3-rooms (J6a), w5/j6 1 and 2 (J6).
+
+**HANDED OVER, NOT YET CONFIRMED IN:** `w5/j6/3-pit-turn-toys.patch` (c4b627aeb), clean on t-eng-w5join 607604c52. It cures the join's red botsRoomSkills 6, and leap 1, moonRow 6, softRow 12, trolleyRail 6, and bloomRow 11 (that one was red from my patch 1; I had wrongly called it J5's own).
+
+## What the bots do now (World 5 on; Worlds 1 to 4 read as calibrated)
+- Know the double jump and the leaf from 5-1 on. A piece's toy: the two jumps only, whatever the levels' words say.
+- Open the leaf only for a footing their fall does not reach; where the way turns back they steer, not sail.
+- Take a bough one jump reaches with one jump, up (5-1) or down (5-7); hop a step down that walking off misses; unlearn "two jumps" where it flew over (5-3).
+- Off a moon step by two jumps, the long leap onto one, two pourers turn about, two flowers watched at once (5-9).
+- Waiting by a flower is not being stuck (5-8). Out of a pit by its far side they go on (5-4).
+- Go by a level's own marked way: tools/inspect/laidWays.ts, one row a level (5-9 has its row).
+
+## Counted (CHECKED; touch; clean = to the shrine, nobody lifted)
+| level | on | clean |
+|---|---|---|
+| 5-1, 5-2, 5-3 | line A 7ceb97844, seeds 1-12, all bots | 108 of 108 each |
+| 5-4 | the same | 107 of 108 |
+| 5-4 with DIRECT-54's petals (bee193ca9) | line A, Easy, four bots | 48 of 48 |
+| 5-5 to 5-8 | J6 3b4ac67b0, seeds 1-5, all bots | 45 of 45 each |
+| 5-9 | 7808671b6, seeds 1-12, all bots | 105 of 108 |
+These were run before the last two edits of patch 3 (toys' moves; "flown over" narrowed); after them 10 test files ran green, and 5-4 on Easy.
+Rolled levels, kid and adult, against the bots of J5's half-built tree: 6-2, 9-4, 10-2 better, 7-3 the same, 8-1 one run worse (seed 2).
+
+## Open
+1. 5-9 at x 3,536 (the turn's landing, y 3,756, a 50 px step up to the left): 3 plays in 153 lifted there; not traced to its cause. (I told DIRECT-59 it was the empty room. WRONG: same x, 1,200 px lower.)
+2. 8-1 kid seed 2, x 31,989: fallsOntoFooting reads a landing 8 px inside the lip and is wrong by a frame, so the leaf opens late. A 20 px margin was tried: 10 seeds on 6-2, 7-1, 8-1, 8-4 gave the same counts both ways, so NOT taken.
+3. 5-4 Easy bed: bots get out by a double jump to the bough, never by the vine; upright, the nearest petal is half off the screen (one more at about x 12,990 would do). Pictures: w5/5-4-bed, w5/5-4-petals. DIRECT-54's new beds in '8c' not looked at.
+4. 5-9's room 'round': the adult loses exactly one try there every play on Normal, a bot's habit; read that number with care.
+5. The full 70-file bot run was done on patch 1 only (68 green, 2 red, both answered above), not on patches 2 and 3.
+6. firstTimerBot 11: goes with the old rolled 5-9; DIRECT-59's b766730df settles it.
+
+## Mistakes, and what changed
+- 1918ed6e1 copied World 5's tools into this branch: a failed `cd` and the script ran on. Out again in 2ab935a86. Since then: `set -e` in any script that writes after a `cd`.
+- "A solid bank is no bough" shipped on a reading, not a run, and did harm on 5-8. Taken back in w5/j6/1.
+- "Red without me" said of bloomRow from a half-built tree. A baseline is the finished join, same name, run the same hour.
+
+---
+
 # ENG-BOTS2, 12-22: the bots (yesterday's report follows below)
 
 **STATUS:** six bot jobs built. On this branch: the bough and the rescue. As patches on the World 5 join (w5/), because this branch and the join conflict in 7
