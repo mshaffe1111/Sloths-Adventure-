@@ -289,6 +289,27 @@ export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
   }
   return cv;
 }
+/** the butler's bough, `w` long, made once: STAND-IN (boughMid, boughEndL, boughEndR), Meeca's painted trunks laid end to end. Its top is `BOUGH.top` down
+ *  the picture */
+export const BOUGH = { h: 34, top: 4 } as const;
+export function boughPic(w: number): HTMLCanvasElement | null {
+  if (typeof document === 'undefined' || !w5ArtReady()) return null;
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil(w * RES);
+  cv.height = BOUGH.h * RES;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.scale(RES, RES);
+  const seg = Math.max(1, Math.round(w / 190)), sw = w / seg;
+  for (let i = 0; i < seg; i++) {
+    c.save();
+    c.translate(i * sw, BOUGH.h);
+    c.rotate(-Math.PI / 2);
+    drawW5Box(c, i % 2 ? 'trunkB' : 'trunkA', 0, -2, BOUGH.h, sw + 6);
+    c.restore();
+  }
+  return cv;
+}
 /** the bump's half width (px) and how far the hem lifts over him */
 export const BUMP = { half: 46, lift: 9, strip: 3 } as const;
 /**

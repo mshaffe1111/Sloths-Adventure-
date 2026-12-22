@@ -97,8 +97,11 @@ export interface Pourer {
   x0: number;
   x1: number;
   y: number;
-  /** the perch he stands on (his feet) */
+  /** his bough (his feet): the piece's own, painted, never a floor Pokey can stand on */
   perch: number;
+  /** which side of his spout he stands on (1 right, facing left: ahead of one coming from the left, so he is on the screen as he pours behind him;
+   *  -1 left, for a range that ends at a ledge) */
+  side: -1 | 1;
   /** seconds into his count at the start */
   start?: number;
   id?: string;
@@ -129,8 +132,11 @@ export const POUR = {
   min: 120,
   bark: 90,
   clear: 48,
-  /** the perch over the floor (px): clear of a hop off the cloth's top, near enough to be on the same screen upright and sideways */
-  high: [190, 300],
+  /** his bough over the floor (px): over Pokey standing on a cloth, and low enough that he and his pot are on a SIDEWAYS phone's screen, under the
+   *  HUD (it shows about 265 px over the road there): his count must be read in both shapes */
+  high: [175, 215],
+  /** his bough past each end of his walk (px) */
+  bough: 44,
 } as const;
 export type PourPhase = 'rest' | 'lift' | 'tip' | 'pour';
 const NEXT: Record<PourPhase, PourPhase> = { rest: 'lift', lift: 'tip', tip: 'pour', pour: 'rest' };
@@ -155,6 +161,8 @@ export interface PourInput {
   grounded: boolean;
   easy: boolean;
 }
+/** the ends of his bough (x): his walk, where he stands on it, and a little past */
+export const boughSpan = (b: Pourer): { x0: number; x1: number } => ({ x0: b.x0 - POUR.bough - (b.side < 0 ? POUR.spoutOut : 0), x1: b.x1 + POUR.bough + (b.side > 0 ? POUR.spoutOut : 0) });
 export const pourSecs = (phase: PourPhase, easy: boolean): number => POUR[phase][easy ? 1 : 0];
 /** he is up on something in front of the butler (a cloth's top), not on the road */
 export const upInFront = (b: Pourer, feet: number): boolean => feet < b.y - CLOTH.up + 6 && feet > b.perch;

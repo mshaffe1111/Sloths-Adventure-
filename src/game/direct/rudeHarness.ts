@@ -18,7 +18,7 @@ const S = 'moss_stone' as const;
 const floor = (x0: number, x1: number, y: number) => ({ x0, x1, y, style: S });
 
 export const CLOTH_TOY = '5-50';
-export const CLOTH_ROW = { y: 900, width: 4700, plain: { x0: 700, x1: 1000 }, low: { x0: 1800, x1: 2160 }, long: { x0: 2900, x1: 3500 }, range: { x0: 2960, x1: 3440 }, perch: 620, exit: 4450 } as const;
+export const CLOTH_ROW = { y: 900, width: 4700, plain: { x0: 700, x1: 1000 }, low: { x0: 1800, x1: 2160 }, long: { x0: 2900, x1: 3500 }, range: { x0: 2960, x1: 3440 }, perch: 700, exit: 4450 } as const;
 export function clothToyLayout(_s: Setting): DirectLayout {
   const T = CLOTH_ROW, y = T.y;
   return {
@@ -30,7 +30,7 @@ export function clothToyLayout(_s: Setting): DirectLayout {
         flags: [{ x: 1480, floor: y }], cloths: [{ ...T.low, floor: y, id: 'low', low: true }],
       },
       {
-        name: 'C the butler over the cloth', x0: 2500, x1: 3900, floors: [floor(2500, 3900, y), { ...floor(T.range.x0 - 60, T.range.x1 + 120, T.perch), thin: 34 }],
+        name: 'C the butler over the cloth', x0: 2500, x1: 3900, floors: [floor(2500, 3900, y)],
         flags: [{ x: 2560, floor: y }], cloths: [{ ...T.long, floor: y, id: 'long' }], butlers2: [{ kind: 'pour', ...T.range, floor: y, perch: T.perch }],
       },
       { name: 'D home', x0: 3900, x1: T.width, floors: [floor(3900, T.width, y)], flags: [{ x: 4000, floor: y }] },
@@ -40,7 +40,7 @@ export function clothToyLayout(_s: Setting): DirectLayout {
 
 export const BUTLER_TOY = '5-51';
 export const BUTLER_ROW = {
-  y: 900, high: 670, width: 5300, open: { x0: 800, x1: 1250 }, perch: 660, cup: 1950,
+  y: 900, high: 670, width: 5300, open: { x0: 800, x1: 1250 }, perch: 700, cup: 1950,
   cloth: { x0: 2700, x1: 3040 }, range: { x0: 2760, x1: 3396 }, flower: 3355, ledge: 3446, last: 4350, exit: 5000,
 } as const;
 export function butlerToyLayout(_s: Setting): DirectLayout {
@@ -48,11 +48,11 @@ export function butlerToyLayout(_s: Setting): DirectLayout {
   return {
     width: T.width, height: 1300, spawn: { x: 160, floor: y }, exit: { x: T.exit, floor: T.high },
     beats: [
-      { name: 'A he pours on the road', x0: 0, x1: 1500, floors: [floor(0, 1500, y), { ...floor(T.open.x0 - 60, T.open.x1 + 120, T.perch), thin: 34 }], butlers2: [{ kind: 'pour', ...T.open, floor: y, perch: T.perch }] },
+      { name: 'A he pours on the road', x0: 0, x1: 1500, floors: [floor(0, 1500, y)], butlers2: [{ kind: 'pour', ...T.open, floor: y, perch: T.perch }] },
       { name: 'B the cup', x0: 1500, x1: 2350, floors: [floor(1500, 2350, y)], flags: [{ x: 1560, floor: y }], butlers2: [{ kind: 'cup', x: T.cup, floor: y }] },
       {
-        name: 'C tea for the flower', x0: 2350, x1: T.ledge, floors: [floor(2350, T.ledge, y), { ...floor(T.range.x0 - 60, T.range.x1 + 96, 620), thin: 34 }],
-        flags: [{ x: 2420, floor: y }], cloths: [{ ...T.cloth, floor: y, id: 'flower' }], butlers2: [{ kind: 'pour', ...T.range, floor: y, perch: 620 }], thirsty: [{ x: T.flower, floor: y }],
+        name: 'C tea for the flower', x0: 2350, x1: T.ledge, floors: [floor(2350, T.ledge, y)],
+        flags: [{ x: 2420, floor: y }], cloths: [{ ...T.cloth, floor: y, id: 'flower' }], butlers2: [{ kind: 'pour', ...T.range, floor: y, perch: T.perch, stands: 'left' }], thirsty: [{ x: T.flower, floor: y }],
       },
       { name: 'D the last butler bows', x0: T.ledge, x1: T.width, floors: [floor(T.ledge, T.width, T.high)], flags: [{ x: 3700, floor: T.high }], butlers2: [{ kind: 'cup', x: T.last, floor: T.high, bow: true }] },
     ],

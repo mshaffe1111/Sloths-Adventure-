@@ -8,17 +8,16 @@
  */
 import type { Collectible, Platform } from './types.ts';
 import { FIND_BY_ID } from './finds.ts';
-import { DOUBLE_RISE } from './physics.ts';
-import { CAMP, CLOTH, CUP, drawerSpan, HALF, POUR, THIRST, TUG, type Cloth, type Cupper, type NoteChair, type Pourer, type RudeRows, type Sleeper, type TagPot, type Thirsty, type Tug } from './w5Rude.ts';
+import { boughSpan, CAMP, CLOTH, CUP, drawerSpan, HALF, POUR, THIRST, TUG, type Cloth, type Cupper, type NoteChair, type Pourer, type RudeRows, type Sleeper, type TagPot, type Thirsty, type Tug } from './w5Rude.ts';
 
 /** the rows a beat may hold (lay.ts Beat). x and floor in world px; `floor` is the y of the floor's top */
 export interface RudeBeat {
   /** A LONG TABLECLOTH: a table CLOTH.up high from x0 to x1; he ducks and creeps under it. `low`: the level hangs something close over it on
    *  purpose, so under is the only way */
   cloths?: Array<{ x0: number; x1: number; floor: number; id?: string; low?: true }>;
-  /** THE BUTLERS: one who POURS (his spout keeps between x0 and x1; he stands on the level's own floor at `perch`), and one who offers a CUP in the
+  /** THE BUTLERS: one who POURS (his spout keeps between x0 and x1; `perch` is the y of his bough, which the piece draws: lay no floor there; `stands`: his side of the spout, by default ahead of Pokey, the other where his range ends at a ledge), and one who offers a CUP in the
    *  path (`bow`: the last one, who bows). The live tray Butler is W5Extras.butlers, untouched */
-  butlers2?: Array<{ kind: 'pour'; x0: number; x1: number; floor: number; perch: number; start?: number; id?: string } | { kind: 'cup'; x: number; floor: number; dir?: 'left' | 'right'; bow?: true; id?: string }>;
+  butlers2?: Array<{ kind: 'pour'; x0: number; x1: number; floor: number; perch: number; stands?: 'left' | 'right'; start?: number; id?: string } | { kind: 'cup'; x: number; floor: number; dir?: 'left' | 'right'; bow?: true; id?: string }>;
   /** A THIRSTY FLOWER inside a pouring butler's range: his pours water it, and it stands up as a bounce bloom */
   thirsty?: Array<{ x: number; floor: number; id?: string }>;
   /** DOT'S TUG: a ribbon on a chest's drawer (`x` its chest's middle; out on `side`, by default the side away from the spawn: toward the way on), or on a cloth's corner (`cloth` its id, `at` which end).
@@ -58,7 +57,7 @@ export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx: 
       cloths.push(c);
     }
     for (const r of b.butlers2 ?? []) {
-      if (r.kind === 'pour') pourers.push({ x0: r.x0, x1: r.x1, y: r.floor, perch: r.perch, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}) });
+      if (r.kind === 'pour') pourers.push({ x0: r.x0, x1: r.x1, y: r.floor, perch: r.perch, side: r.stands ? (r.stands === 'left' ? -1 : 1) : ctx.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}) });
       else cuppers.push({ x: r.x, y: r.floor, dir: r.dir ? (r.dir === 'left' ? -1 : 1) : ctx.spawn.x <= r.x ? -1 : 1, ...(r.bow ? { bow: true } : {}), ...(r.id ? { id: r.id } : {}) });
     }
     for (const r of b.thirsty ?? []) {
@@ -154,13 +153,10 @@ export function rudeFaults(rows: RudeRows & { low?: Set<number>; way?: -1 | 1 },
     const [l, m] = (rows.way ?? 1) > 0 ? [POUR.bark, POUR.clear] : [POUR.clear, POUR.bark];
     bark(at, b.x0 - l, b.x1 + m, b.y, `his range, ${POUR.bark} px before it and ${POUR.clear} past it, where no pour reaches`);
     const up = b.y - b.perch;
-    if (up < POUR.high[0] || up > POUR.high[1]) out.push(`${at}: his perch is ${up} px over the road (${POUR.high[0]} to ${POUR.high[1]})`);
-    if (cloths.some((c) => Math.abs(c.y - b.y) < 1 && c.x0 < b.x1 + 160 && c.x1 > b.x0 - 160) && up < CLOTH.up + DOUBLE_RISE + 8) out.push(`${at}: his perch is ${up} px over the road, a double jump off the cloth's top (${Math.ceil(CLOTH.up + DOUBLE_RISE + 8)} at least)`);
-    if (floor(b.x0 - 20, b.x1 + POUR.spoutOut + 30, b.perch) === 'gap') out.push(`${at}: no perch under all of his walk (a floor at ${b.perch} from ${b.x0 - 20} to ${b.x1 + POUR.spoutOut + 30})`);
-    const deck = world.find((q) => Math.abs(q.y - b.perch) < 1 && q.x < b.x1 && q.x + q.width > b.x0);
-    if (deck && deck.height > 60) out.push(`${at}: his perch is ${deck.height} px thick: his pour falls in front of a thin one (60 at most)`);
-    const mid = world.find((q) => q !== deck && q.x < b.x1 + POUR.half && q.x + q.width > b.x0 - POUR.half && q.y > b.perch + 1 && q.y < b.y - 1);
-    if (mid) out.push(`${at}: the platform at ${mid.x},${mid.y} is in the way of his pour`);
+    if (up < POUR.high[0] || up > POUR.high[1]) out.push(`${at}: his bough is ${up} px over the road (${POUR.high[0]} to ${POUR.high[1]}: over Pokey on a cloth, and on a sideways phone's screen)`);
+    const bough = boughSpan(b);
+    const mid = world.find((q) => q.x < bough.x1 && q.x + q.width > bough.x0 && q.y > b.perch - 110 && q.y < b.y - 1);
+    if (mid) out.push(`${at}: the platform at ${mid.x},${mid.y} is where he stands or in the way of his pour (his bough is his own: no floor there)`);
     const f = flagIn(b.x0 - POUR.bark, b.x1 + POUR.bark, b.y);
     if (f) out.push(`${at}: a flag (${f.x}) where he pours`);
   }

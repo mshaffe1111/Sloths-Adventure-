@@ -42,7 +42,7 @@ test('the cloth: a duck anywhere within its mouth goes in, early or late; under 
 });
 
 // ───────────── the pouring butler ─────────────
-const B: Pourer = { x0: 1000, x1: 1600, y: 900, perch: 650 };
+const B: Pourer = { x0: 1000, x1: 1600, y: 900, perch: 700, side: 1 };
 /** a walk past him at v px/s from x: how many pours land on him */
 function past(v: number, x0: number, start: number, easy: boolean, secs = 14): { hits: number; pours: number } {
   let s = newPourer({ ...B, start }), x = x0, hits = 0, pours = 0;
@@ -164,12 +164,12 @@ const base = (beat: Partial<DirectLayout['beats'][number]>, floors = [{ x0: 0, x
   width: 4000, height: 1300, spawn: { x: 160, floor: 900 }, exit: { x: 3800, floor: 900 }, beats: [{ name: 'A', x0: 0, x1: 4000, floors, ...beat }],
 });
 const lay = (L: DirectLayout) => withFixtureConfig(threadFixtureLevel(RUDE_TOYS.cloth.id), () => layDirect(threadFixtureLevel(RUDE_TOYS.cloth.id), L, 'normal'));
-const deck = (x0: number, x1: number, y = 620) => ({ x0, x1, y, style: S, thin: 34 });
+const deck = (x0: number, x1: number, y: number) => ({ x0, x1, y, style: S, thin: 34 });
 const road = { x0: 0, x1: 4000, y: 900, style: S };
 const GOOD: Array<[string, DirectLayout]> = [
   ['a cloth', base({ cloths: [{ x0: 800, x1: 1100, floor: 900 }] })],
-  ['a pouring butler over a cloth', base({ cloths: [{ x0: 800, x1: 1200, floor: 900 }], butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 620 }] }, [road, deck(780, 1260)])],
-  ['a flower in his range', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1300, floor: 900, perch: 640 }], thirsty: [{ x: 1250, floor: 900 }] }, [road, deck(780, 1400, 640)])],
+  ['a pouring butler over a cloth', base({ cloths: [{ x0: 800, x1: 1200, floor: 900 }], butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700 }] })],
+  ['a flower in his range', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1300, floor: 900, perch: 700 }], thirsty: [{ x: 1250, floor: 900 }] })],
   ['a cup, a drawer, a tagged pot', base({ butlers2: [{ kind: 'cup', x: 1000, floor: 900 }], tugs: [{ kind: 'drawer', x: 1500, floor: 900 }], tagPots: [{ x: 2000, floor: 900, tag: 'Mr. Pokey' }] })],
   ['the camp', base({ sleepers: [{ x: 1000, floor: 900 }, { x: 1300, floor: 900, note: 'w5_note' }] })],
 ];
@@ -183,16 +183,16 @@ const BAD: Array<[string, DirectLayout, RegExp]> = [
   ['low, but he still fits over it', base({ cloths: [{ x0: 800, x1: 1100, floor: 900, low: true }] }, [road, { x0: 820, x1: 1080, y: 500, style: S, thin: 270 } as never]), /still fits/],
   ['two cloths mouth to mouth', base({ cloths: [{ x0: 800, x1: 1100, floor: 900 }, { x0: 1200, x1: 1500, floor: 900 }] }), /safe gap/],
   ['a trolley through a cloth', base({ cloths: [{ x0: 800, x1: 1100, floor: 900 }], trolleys: [{ x0: 700, x1: 1300, floor: 900 }] }), /roll through the table|squeeze/],
-  ['a butler with no perch', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 640 }] }), /no perch/],
-  ['a perch he can climb to off the cloth', base({ cloths: [{ x0: 800, x1: 1200, floor: 900 }], butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 660 }] }, [road, deck(780, 1260, 660)]), /double jump off the cloth/],
-  ['a flag where he pours', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 640 }], flags: [{ x: 1000, floor: 900 }] }, [road, deck(780, 1260, 640)]), /where he pours/],
-  ['a narrow range', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 900, floor: 900, perch: 640 }] }, [road, deck(780, 1060, 640)]), /could not be late/],
+  ['a butler too high for a sideways screen', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 620 }] }), /sideways phone/],
+  ['a floor where his bough is', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700 }] }, [road, deck(780, 1260, 700)]), /no floor there/],
+  ['a flag where he pours', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700 }], flags: [{ x: 1000, floor: 900 }] }), /where he pours/],
+  ['a narrow range', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 900, floor: 900, perch: 700 }] }), /could not be late/],
   ['a flower nobody waters', base({ thirsty: [{ x: 1000, floor: 900 }] }), /nobody could water it/],
   ['a drawer too high for a hop', base({ tugs: [{ kind: 'drawer', x: 1500, floor: 900, up: 130 }] }), /one plain hop/],
   ['a drawer with no room past it', base({ tugs: [{ kind: 'drawer', x: 1500, floor: 900 }] }, [{ x0: 0, x1: 1640, y: 900, style: S }, { x0: 1700, x1: 4000, y: 900, style: S }]), /no floor/],
   ['a flag where the drawer comes out', base({ tugs: [{ kind: 'drawer', x: 1500, floor: 900 }], flags: [{ x: 1580, floor: 900 }] }), /onto him/],
   ['a tug on no cloth', base({ tugs: [{ kind: 'cloth', cloth: 'none' }] }), /does not lay/],
-  ['a cup where a butler pours', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 640 }, { kind: 'cup', x: 1200, floor: 900 }] }, [road, deck(780, 1260, 640)]), /stand still where/],
+  ['a cup where a butler pours', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700 }, { kind: 'cup', x: 1200, floor: 900 }] }), /stand still where/],
   ['a long tag', base({ tagPots: [{ x: 2000, floor: 900, tag: 'Mr. Pokey Sloth Esquire' }] }), /letters/],
   ['a note that is no note', base({ sleepers: [{ x: 1000, floor: 900, note: 'w5_book' }] }), /no note/],
 ];

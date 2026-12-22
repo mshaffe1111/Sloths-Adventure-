@@ -13,11 +13,11 @@ import { drawDotFrame, flyFrame, poseFrame } from './dotSprite.ts';
 import { drawSteam } from './w5Look.ts';
 import { warmW5Butler } from './w5Creatures.ts';
 import {
-  atMouth, bellSeen, bloomUp, CAMP, CLOTH, creepShare, CUP, HALF, inSpan, newCamp, newCloth, newCupper, newPourer, newThirsty, newTug, politeNow, POUR, respawnedBefore, RUDE_LINES,
+  atMouth, bellSeen, boughSpan, bloomUp, CAMP, CLOTH, creepShare, CUP, HALF, inSpan, newCamp, newCloth, newCupper, newPourer, newThirsty, newTug, politeNow, POUR, respawnedBefore, RUDE_LINES,
   stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
   type CampState, type ClothState, type CupperState, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
 } from './w5Rude.ts';
-import { drawChina, drawCloth, drawRude, drawTag, tablePic, warmRude } from './w5RudeLook.ts';
+import { BOUGH, boughPic, drawChina, drawCloth, drawRude, drawTag, tablePic, warmRude } from './w5RudeLook.ts';
 
 /** what W5Play hands on each frame; `miss`: a room (5-9) takes a set-back itself (ROOM-RESTART rule 5) */
 export type RudeHost = W5Host & { miss?: (why: string) => boolean };
@@ -441,10 +441,17 @@ export class RudePlay {
       }
     });
     (w.pourers ?? []).forEach((b, i) => {
-      const s = this.pourers[i];
+      const s = this.pourers[i], bx = boughSpan(b).x0, bw = boughSpan(b).x1 - bx;
+      if (bx < view.x1 && bx + bw > view.x0) {
+        const q = this.pics.get(`p${i}`) ?? boughPic(bw);
+        if (q) {
+          this.pics.set(`p${i}`, q);
+          ctx.drawImage(q, bx, b.perch - BOUGH.top, bw, BOUGH.h);
+        }
+      }
       if (!vis(s.x)) return;
       const n = s.phase === 'rest' ? 'butlerRest' : s.phase === 'lift' ? 'butlerLift' : s.phase === 'tip' ? 'butlerTip' : 'butlerPour';
-      drawRude(ctx, n, s.x + POUR.spoutOut, b.perch, { t });
+      drawRude(ctx, n, s.x + b.side * POUR.spoutOut, b.perch, { t, flip: b.side < 0 });
     });
     (w.cuppers ?? []).forEach((b, i) => {
       if (!vis(b.x)) return;
