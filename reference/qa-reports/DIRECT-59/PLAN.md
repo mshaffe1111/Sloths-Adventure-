@@ -1,8 +1,8 @@
 # DIRECT-59: 5-9 "Table for One", the plan re-drawn (10:56 AM ET, 12-22)
 
 **The shape:** a stairwell. He climbs right, turns, climbs back LEFT over his own head, turns, leaves one room through the CEILING, and goes on up. plan/stairwell.jpg.
-**The rooms**, one scale, his way in blue, the likeliest miss in red: plan/rooms-1-4.jpg, rooms-5-7-9.jpg, rooms-10-11.jpg. Eleven rooms; the lead's old number 8 is
-kept empty for the two flowers (below), so ten are drawn.
+**The rooms**, one scale, his way in blue, the likeliest miss in red: plan/rooms-1-4.jpg, rooms-5-7-9.jpg, rooms-10-11.jpg. Eleven rooms; room 8, the two
+flowers, stands between 10 and 11 since 11:07 AM and is not in the pictures (it adds 440 px across and 226 up).
 **State:** PLAYED = every bot, both settings, seeds 1-3, on this branch. LAID = its piece's own maker takes it, both settings, alone in its piece's branch. Nothing has been
 played with all the pieces together: that needs the third join.
 **No room can be skipped.** ENG-W5E's real-engine flight: 218 px up is out of reach of every flight on either setting; 195 px up is, across 274 px. The one exception
@@ -22,6 +22,7 @@ is by the lead's ruling: the chair rooms on Easy (ledge 170).
 | 9 | THE EMPTY ROOM: a chair | right | 0 | nothing does | 1.5 to 6.6 s | PLAYED 27 of 27 with a stand-in chair; LAID with the still chair |
 | | flag, golden post | | | | | |
 | 10 | THE SAME ROOM: it is not just a chair | right | 220 | 220 up | 8 s | LAID (`bow: false`) |
+| 8 | Two flowers: one breathes in as the other breathes out | right | 226 | 226 up | 5 to 10 s | PLAYED 27 of 27 clean, 24 first try |
 | 11 | THE LAST ROOM: cookie, tune, turn, one long leap | right | 256 | shelf 196 over the post across 274; door 220 over the post | 12 s | LAID, cookie and tune apart |
 
 **Room 6's second pour:** petals either side of the flower, so each pour is his own run past it: there, back, there. He draws the tea; he never stands and waits.
@@ -29,8 +30,8 @@ is by the lead's ruling: the chair rooms on Easy (ledge 170).
 **Room 5 asks little.** It is the breath between two hard rooms and the one flat one. If it bores, its place goes to a better joke, not a longer cloth.
 
 ## Open
-1. **Two flowers (old 8), till noon:** 17 of 27. He reaches the third petal before it opens; the planning number is 0.78 s a hop and his real hops are 0.6 to 0.7. With ENG-W5H.
-   Fair by noon: it goes in as the hard one, late. Not fair: it stays out.
+1. **Two flowers (8): FAIR, IT IS IN**, right before room 11. On ENG-W5H's 0.6 s hop: 27 of 27 clean, 24 on the first try (logs/bar-view2-hop06.txt; it was 17). It now
+   costs the bots no more than room 7 does, so it is not yet hard. The crux stays room 11's.
 2. **Length:** about 1:45 on paper for someone who knows it, UNDER 2:00. Cure without a filler room: the foot, both landings, the way to 9 and the top become real flights of
    stairs with two roads (a bough over, a hollow under), about 4 s each, about 20 s in all, plus the butler's cup at the foot. Still tight: the bots decide.
 3. **The turn back left:** the whole stairwell is laid (src/game/direct/level59.ts, plain steps where a piece is missing). 18 of 18 runs reach the table through every room;

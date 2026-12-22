@@ -2,7 +2,7 @@
  * 5-9 "Table for One" (World 5's last stage before the Queen; the lead's page, direct-59.txt of 12-22; the drawn plan:
  * reference/qa-reports/DIRECT-59/PLAN.md): tiny rooms up the parlour stairs, one rule each. A miss puts him back at the room's door at once.
  *
- * BEING BUILT: the whole stairwell is laid (WELL), rooms 7 and 9 with their own pieces (9's chair a stand-in); every other room is plain steps
+ * BEING BUILT: the whole stairwell is laid (WELL), rooms 7, 8 and 9 with their own pieces (9's chair a stand-in); every other room is plain steps
  * until the World 5 join brings its piece. Not in the registry yet: nothing in the game reads this file.
  *
  * Each room is a function of its left side and its door's floor; `up` px over that floor is the way every height below is written.
@@ -63,8 +63,8 @@ const standIn = (name: string, door: number, steps: ReadonlyArray<[number, numbe
 /** THE STAIRWELL (PLAN.md, plan/stairwell.jpg): where each stretch stands, its left side and its height over the foot. He climbs right to the first
  *  landing, back left over his own head, up the vine, out through a ceiling, and on up to the last table */
 export const WELL = {
-  foot: 3300, height: 3600, width: 5740, spawn: 160, exit: 5560,
-  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [2940, 2100], same: [3860, 2140], last: [4300, 2360],
+  foot: 3300, height: 3600, width: 6180, spawn: 160, exit: 6000,
+  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [2940, 2100], same: [3860, 2140], view2: [4300, 2360], last: [4740, 2586],
 } as const;
 
 export function build59(_s: Setting, only?: readonly string[]): { layout: DirectLayout; rooms: Array<{ name: string; x0: number; x1: number }> } {
@@ -115,9 +115,11 @@ export function build59(_s: Setting, only?: readonly string[]): { layout: Direct
   at('empty');
   beats.push({ name: 'the golden post', x0: 3380, x1: 3860, floors: [g(3380, 3620, 2100), g(3620, 3860, 2140)], flags: [flag(3480, 2100)] });
   at('same');
+  // (the hard one, late: two flowers, right before the last room)
+  at('view2');
   at('last');
-  beats.push({ name: 'the last table', x0: 4740, x1: W.width, floors: [g(4740, 4880, 2616), g(4880, 5010, 2650), g(5010, 5140, 2684), g(5140, W.width, 2716)], flags: [flag(4810, 2616)] });
-  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: y(0) }, exit: { x: W.exit, floor: y(2716) }, beats }, rooms };
+  beats.push({ name: 'the last table', x0: 5180, x1: W.width, floors: [g(5180, 5320, 2842), g(5320, 5450, 2876), g(5450, 5580, 2910), g(5580, W.width, 2942)], flags: [flag(5250, 2842)] });
+  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: y(0) }, exit: { x: W.exit, floor: y(2942) }, beats }, rooms };
 }
 
 /** every room by its id */
