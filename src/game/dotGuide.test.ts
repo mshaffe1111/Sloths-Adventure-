@@ -423,6 +423,25 @@ test('struggle: a new flag is progress, whichever way the level goes to it; one 
   assert.ok(Math.abs(stuckFor(w, 1000, 500, 1)! - 45) < 3, 'and never twice within 45 s');
 });
 
+test('struggle: hanging on a liana that swings him to and fro is not going back and forth; planted, not told he swings: she speaks; one who runs to and fro between two swings still gets her', () => {
+  const hang = (told: boolean) => {
+    const s = new StruggleWatch();
+    s.restart(1000, 500);
+    for (let t = 0; t < 60; t += 1 / 30) if (s.step(1000 / 30, 1000 + 170 * Math.sin((t * 2 * Math.PI) / 2.85), 500, 0, told)) return t;
+    return null;
+  };
+  assert.equal(hang(true), null);
+  assert.ok(hang(false)! < 15);
+  const s = new StruggleWatch();
+  s.restart(1200, 500);
+  let got = 0;
+  for (let i = 0; i < 30 * 60 && !got; i++) {
+    const t = i / 30, swinging = t % 12 > 9;
+    if (s.step(1000 / 30, swinging ? 1000 + 150 * Math.sin(t * 2.2) : 1000 + 90 * Math.sin(t * 1.6), 500, 0, swinging)) got = t;
+  }
+  assert.ok(got > 0 && got < 30, `${got.toFixed(1)} s`);
+});
+
 test('struggle: three kicks in a row with nothing in reach is a thumb that meant to run', () => {
   const s = new StruggleWatch();
   assert.equal(s.kick(false), null);
