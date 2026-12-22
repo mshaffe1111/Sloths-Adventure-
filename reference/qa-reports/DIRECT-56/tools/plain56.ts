@@ -8,6 +8,7 @@ for (const p of M.pourers) asks.push([p.x0, p.x1, 'pour']);
 for (const d of M.drawers) asks.push([d.x - 60, d.x + 200, 'drawer']);
 for (const c of M.cups) asks.push([c.x - 60, c.x + 60, 'cup']);
 for (const r of M.rides) asks.push([r.x0, r.x1, 'ride']);
+for (const g of M.gaps) asks.push([g[0], g[1], 'gap']);
 for (const f of M.flowers) asks.push([f.x - 40, f.x + 90, 'flower']);
 for (const q of b) for (const c of q.climbs ?? []) asks.push([c.x, c.x, 'climb']);
 asks.sort((x, y) => x[0] - y[0]);
