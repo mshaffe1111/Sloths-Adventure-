@@ -354,7 +354,7 @@ export class W5Play {
    *  the lead 12-21: he floated over it). engine.ts adds it to his drawing's shift with the wobble */
   get drawSink(): number {
     if (this.chairs?.sitting && this.soft.phase !== 'pop') return SEAT_SINK * this.silk; // ENG-W5C: down into the cushion as he sinks
-    return this.onTrolleySeat && !!this.player?.grounded ? TROLLEY.seatSink : 0;
+    return (this.onTrolleySeat && !!this.player?.grounded ? TROLLEY.seatSink : 0) + (this.player?.grounded ? this.web?.dip ?? 0 : 0); // (ENG-W5E: down with the leaf he lands on)
   }
   /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
   get held(): boolean {

@@ -133,6 +133,41 @@ test('THE SOUND OFF: with no note handed to any voice the crossing is the same, 
   assert.deepEqual(trace(true), trace(false));
 });
 
+test('the leaf gives under him as he lands, him with it, and comes back; his body and the floor never move', () => {
+  onToy(WEB_TOY, 'normal', () => {
+    const sim = new RealPlay(WEB_TOY, 1), w = web(sim), g = w.groups[0], step = walker(sim), dips: number[] = [];
+    sim.stand(g.from.x - 40, 900);
+    for (let f = 0; f < 30 * 14; f++) {
+      sim.frame(step());
+      dips.push(sim.e.w5.drawSink);
+      if (w.st[0].trod >= 0 && sim.p.grounded) assert.ok([...g.pads, g.to].some((q) => Math.abs(sim.p.y - q.y) < 0.01), 'his feet on the floor of it');
+    }
+    assert.ok(Math.max(...dips) > PADS.dip * 0.6, `${Math.max(...dips).toFixed(1)} px`);
+    assert.equal(dips.filter((d, i) => d > 0 && !(dips[i - 1] > 0)).length, g.pads.length, 'once a leaf');
+    assert.equal(dips[dips.length - 1], 0);
+  });
+});
+
+test('one landing, one pluck: wherever on a leaf he stands, to the last pixel the engine holds him up, it is the leaf he is on, and the web never hums back early', () => {
+  onToy('5-70', 'easy', () => {
+    let out = 0;
+    for (let d = -80; d <= 80; d += 2) {
+      const sim = new RealPlay('5-70', 1), w = web(sim), g = w.groups[0], q = g.pads[2], was = w.step.bind(w);
+      let plucks = 0;
+      w.step = (h, dt) => was({ ...h, notes: (c) => { plucks += c.filter((n) => n.kind === 'true').length; h.notes?.(c); } }, dt);
+      sim.stand(970, 900);
+      for (let f = 0; f < 30 * 20 && w.at(0, 2).phase !== 'open'; f++) sim.frame({});
+      Object.assign((sim.e.w5 as { last: object }).last, { x: q.x + d, y: q.y });
+      Object.assign(sim.p, { x: q.x + d, y: q.y - 24, vx: 0, vy: 60, grounded: false });
+      for (let f = 0; f < 30; f++) sim.frame({});
+      if (!sim.p.grounded || Math.abs(sim.p.y - q.y) > 1) continue;
+      out = Math.max(out, Math.abs(d) - PADS.w / 2);
+      assert.deepEqual([plucks, w.st[0].trod, w.st[0].sang], [1, 2, -1], `${d} px from its middle`);
+    }
+    assert.ok(out > 0 && out <= PADS.edge, `the engine holds him up to ${out} px past the edge`);
+  });
+});
+
 test('HE PLAYS IT HIMSELF: each leaf he lands on plucks its own note, and once across the web hums the tune back in its order', () => {
   onToy(WEB_TOY, 'normal', () => {
     const sim = new RealPlay(WEB_TOY, 1), w = web(sim), g = w.groups[0], own: number[] = [], back: number[] = [], step = walker(sim), was = w.step.bind(w);
@@ -231,6 +266,33 @@ for (const s of SETTINGS) test(`RING THE BELL (${s}): shut and silent until he p
     while (web(b).st[0].on && left++ < 30 * 60) b.frame({});
     assert.ok(left * DT > T.round, `and another whole round follows it (${(left * DT).toFixed(1)} s more)`);
   });
+});
+
+test('STORY LINES ON ITS MOMENTS: a line may wait on any the level\'s own rows publish, each is said when it comes and not before; one the level does not have is refused', () => {
+  const on = (id: string, x: number, moment: string) => () => {
+    const L = structuredClone(WEB_TOYS[id]('normal'));
+    (L.beats[0].says ??= []).push({ x, text: 'It bowed. Why did it bow?', story: 'Dot', on: moment });
+    return L;
+  };
+  for (const [id, m] of [['5-70', 'bow'], ['5-70', 'bell'], ['5-74', 'pads:three:crossed'], ['5-71', 'silk:doorbell']]) assert.throws(() => layDirect(threadFixtureLevel(id), on(id, 0, m)(), 'normal'), /no moment this level's wants publish, nor its musical web/, `${m} on ${id}`);
+  // (every moment the toys promise is laid, waits, and is said: him playing the web as a player does)
+  for (const [id, m, x, act] of [
+    ['5-70', 'pads:three:heard', 960, 'wait'], ['5-70', 'pads:three:crossed', 960, 'cross'],
+    ['5-74', 'silk:doorbell', RING_ROW.line, 'cross'], ['5-74', 'bell', RING_ROW.line, 'cross'], ['5-74', 'pads:gate:crossed', RING_ROW.line, 'cross'], ['5-74', 'bow', RING_ROW.bow - 200, 'wait'], ['5-71', 'silk:0', SILK_ROW.silk, 'wait'],
+  ] as const) {
+    setDifficulty('normal');
+    const layout = on(id, 0, m)();
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: layout, easy: layout }] };
+    try {
+      withFixtureConfig(threadFixtureLevel(id), () => {
+        const sim = new RealPlay(id, 1), step = walker(sim);
+        if (id === '5-71') sim.fly(x - 20, 800, 60, 40); else sim.stand(x, m === 'bow' ? 850 : 900);
+        const said = () => sim.said.some((q) => q.text === 'It bowed. Why did it bow?'), has = () => (sim.e.moments as string[]).includes(m);
+        for (let f = 0; f < 30 * 25 && !said(); f++) { sim.frame(act === 'cross' ? step() : {}); assert.ok(!said() || has(), `${m}: never before its moment`); }
+        assert.ok(has() && said(), `${id}: the line on '${m}' is said (published: ${(sim.e.moments as string[]).join(', ')})`);
+      });
+    } finally { delete DIRECT_LEVELS[id]; }
+  }
 });
 
 test('the lead\'s words, verbatim, on their rows', () => {
