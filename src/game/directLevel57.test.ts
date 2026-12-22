@@ -173,7 +173,11 @@ test('Easy is never harder: every bough at least as long, the same storeys, ways
     const q = e.beats[i];
     assert.equal(q.floors?.length, b.floors?.length, b.name);
     for (const [k, f] of (b.floors ?? []).entries()) assert.ok(q.floors![k].x0 <= f.x0 && q.floors![k].x1 >= f.x1 && q.floors![k].y === f.y, `${b.name}: bough ${k} is shorter on Easy`);
-    for (const k of ['nets', 'climbs', 'sleepers', 'tugs', 'stumps', 'flags', 'props'] as const) assert.equal((q[k] ?? []).length, (b[k] ?? []).length, `${b.name}: ${k}`);
+    // (Easy hangs a net where Normal has some of its vines, WaysRow.easyNets: as many ways up, never fewer nets)
+    const ways = (r: Beat) => (r.nets ?? []).length + (r.climbs ?? []).length;
+    assert.equal(ways(q), ways(b), `${b.name}: ways up`);
+    assert.ok((q.nets ?? []).length >= (b.nets ?? []).length, `${b.name}: nets`);
+    for (const k of ['sleepers', 'tugs', 'stumps', 'flags', 'props'] as const) assert.equal((q[k] ?? []).length, (b[k] ?? []).length, `${b.name}: ${k}`);
   }
   assert.equal(all('easy', 'hearts').length, all('easy', 'flags').length);
   assert.ok(all('normal', 'hearts').length <= all('easy', 'hearts').length);
