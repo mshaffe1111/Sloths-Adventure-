@@ -24,7 +24,8 @@
  *   7b                    the long way down, over the drop, with two more after him
  *   8 THE FULL ASK        the tables again with wider gaps; a cushion onto an island with a chair on it, a cushion off it
  *   8c THE CRUX           its flag; a bough, one that crumbles, an island over the drop; bring a chair, with one up on the ledge that comes to
- *                         the edge the moment he looks back; and straight on (8d) off the ledge onto boughs, with them after him
+ *                         the edge the moment he looks back; and straight on (8d) off the ledge onto a bough with two of them after
+ *                         him, and up from there by a small one: two jumps each, where a leaf is no help
  *   9 THE CURTAIN CALL    four chairs beside the path bow one after another as he goes by (the second rest); the last chair of all holds out a card
  *
  * Every piece is ENG-W5A/B/C's, FROZEN (w5Chairs.ts, w5Kit.ts; the rows' faults functions throw on a bad placement). A bough over a road
@@ -97,6 +98,8 @@ export interface Marks52 {
   queue: Pt;
   /** the crux's flag: from here on the lamps are lit */
   lamps: number;
+  /** the crux's climb (Normal): the small bough, and the long one over it */
+  climb: Array<{ x0: number; x1: number; y: number }>;
   /** the first gap that wants two jumps: its edges, the tabletop's height he leaves by, and the soft bed's floor under it */
   two: { x0: number; x1: number; y: number; bed: number };
   /** beat 3's dead end: the bough back over the three chairs, and the step he sees it from */
@@ -106,7 +109,7 @@ export interface Marks52 {
 export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   const easy = s === 'easy';
   const beats: Beat[] = [];
-  const m = { ponds: [], ledges: [], forks: [] } as unknown as Marks52;
+  const m = { ponds: [], ledges: [], forks: [], climb: [] } as unknown as Marks52;
   let x = 0;
   const f = (at: number, floor: number) => ({ x: at, floor });
   /** a stretch of the level, `len` long: its floors and things at offsets from its start */
@@ -294,7 +297,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     };
   });
   beat('8b the bank', 275, (at) => ({ floors: [ground(at(0), at(70), 654), ground(at(70), at(275), 760)], flags: [f(at(150), 760)], petals: [petal(at(235), 760)] }));
-  pond('8b the cushion out', easy ? 340 : 365, 760);
+  pond('8b the cushion out', easy ? 340 : 342, 760);
   beat('8b the island', 560, (at) => ({
     floors: [ground(at(0), at(560), 760)], flags: [f(at(55), 760)], chairs: [{ x0: at(120), x1: at(430), floor: 760, at: [at(290)], lane: 'left', id: 'island' }],
     petals: [petal(at(290), 760, 150)],
@@ -313,14 +316,27 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
       petals: [petal(at(55), 830), petal(at(468), y), petal(at(686), y), petal(at(1130), y, 150), ...L.stair.slice(0, 2), petal(at(1655), top)],
     };
   });
-  // 8d and straight on, out over the drop: a hop onto their boughs, and two of them between him and the way off
-  beat('8d and out over the drop', 1435, (at) => {
+  // 8d and straight on, out over the drop: a hop onto their boughs, two of them coming after him; and there (Normal) the way goes UP, by one
+  // small bough to the last long one, each a clear second jump over the one before: a leaf only goes down, so here it is the jumps and the
+  // landing that count, with the chairs at his back; then two easy steps down. (The ledge's flag stands just before it)
+  const RISE = 114, ISLE = 92, HOPS = [120, 120], CLIMB = 720 + HOPS[0] + ISLE + HOPS[1];
+  beat('8d and out over the drop', easy ? 1435 : CLIMB + 455 + 180, (at) => {
     const y = easy ? 730 : 680;
-    return {
+    const first = { x0: at(225), x1: at(610), floor: y, at: [at(330), ...hard(at(480))], lane: 'left' as const, carry: true as const, id: 'edge' };
+    if (easy) return {
       floors: [...pit(at(0), at(115), y), over(at(115), at(720), y), ...pit(at(720), at(852), y), over(at(852), at(1305), y), ...pit(at(1305), at(1435), y)],
-      chairs: [{ x0: at(225), x1: at(610), floor: y, at: [at(330), ...hard(at(480))], lane: 'left', carry: true, id: 'edge' }, { x0: at(962), x1: at(1195), floor: y, at: [at(1060)], lane: 'right', id: 'edge2' }],
+      chairs: [first, { x0: at(962), x1: at(1195), floor: y, at: [at(1060)], lane: 'right', id: 'edge2' }],
       lights: [lamp(at(170), y), lamp(at(680), y), lamp(at(905), y), lamp(at(1262), y)],
       petals: [petal(at(55), y, 120), petal(at(330), y, 150), petal(at(780), y, 125), petal(at(1060), y, 150), petal(at(1360), y, 120)],
+    };
+    const top = CLIMB, up = y - 2 * RISE, down = top + 455;
+    m.climb = [{ x0: at(720 + HOPS[0]), x1: at(720 + HOPS[0] + ISLE), y: y - RISE }, { x0: at(top), x1: at(down), y: up }];
+    const [isle] = m.climb;
+    return {
+      floors: [bough(at(115), at(720), y), bough(isle.x0, isle.x1, isle.y), bough(at(top), at(down - 60), up), ground(at(down - 60), at(down), up), ground(at(down), at(down + 90), up + 110), ground(at(down + 90), at(down + 180), up + 215)],
+      chairs: [first, { x0: at(top + 110), x1: at(top + 345), floor: up, at: [at(top + 210)], lane: 'right', id: 'edge2' }],
+      lights: [lamp(at(170), y), lamp(at(680), y), lamp(at(top + 55), up), lamp(at(down + 62), up + 110)],
+      petals: [petal(at(55), y, 120), petal(at(330), y, 150), petal((isle.x0 + isle.x1) / 2, isle.y), petal(at(top + 40), up), petal(at(top + 210), up, 150)],
     };
   });
 
