@@ -29,7 +29,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, type DepthAt } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, lipShadeRows, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, type DepthAt } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -1131,6 +1131,8 @@ export function stripSpan(from: number, to: number, tw: number, x0 = -Infinity, 
  *  it), the lower bank a side steps down to, and the rest drawBankArt's comments name */
 export interface BankOpen {
   left: boolean; right: boolean; leftStep?: number; rightStep?: number; bare?: boolean; lipless?: boolean; shadeFrom?: number; underL?: number; underR?: number;
+  /** how far down this bank's earth runs on under the higher bank with its lip (underFoot): to where that bank's own soil takes over */
+  footL?: number; footR?: number;
   /** open space under the bank down to a lower bank (soilHangs): its soil stops at its own bottom, over a painted underside (R-165.441) */
   underside?: boolean;
 }
@@ -1165,19 +1167,27 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
 } {
   const foot = p.y + p.height;
   const bottom = open.underside ? foot : Math.max(foot, viewBottom);
-  const soilTop = p.y + 6;
+  const soilTop = soilTopAt(w, p.y);
   // the outline of the bank's soil: straight down where it meets the next bank (a unit under it, so no hairline), the end's face where
   // it drops away
   // (a side that steps down to a lower bank: the end's face only down to that bank's top, then straight down under it, where the two
   // banks' soils are the one world-anchored texture and meet with no join)
+  // (a closed side under a higher bank's undercut face: the soil runs on under it as far as the lip does, down to where that bank's own
+  // soil runs straight down. The lip's band fades out onto the earth behind it, so with none there the notch showed the backdrop as a
+  // square hole at the foot of every tall step, in every world: ENG-STEPFOOT)
   const side = (right: boolean): Array<[number, number]> => {
     const x = right ? p.x + p.width : p.x, d = right ? 1 : -1;
-    if (!(right ? open.right : open.left)) return [[x + d, soilTop], [x + d, bottom]];
+    if (!(right ? open.right : open.left)) {
+      const run = (right ? open.underR : open.underL) ?? 0, to = right ? open.footR : open.footL;
+      const own: Array<[number, number]> = [[x + d, soilTop], [x + d, bottom]];
+      if (!run || to === undefined || to <= soilTop || to >= (open.underside ? foot - UNDER_CORNER : bottom)) return own;
+      return [[x + d * run, soilTop], [x + d * run, to], [x + d, to], [x + d, bottom]];
+    }
     const step = right ? open.rightStep : open.leftStep;
     const face = endFace(w, x, p.y, bottom, right, right ? p.x : p.x + p.width);
     if (step === undefined) return face;
     // (a short step, a plinth: the face stops at the lower bank's top; the full end's fade into the air left a see-through box)
-    const cut = faceCut(p.y, step);
+    const cut = faceCut(p.y, step, lipGone(w));
     const pts = face.filter((q) => q[1] < cut);
     return [...pts, [pts.length ? pts[pts.length - 1][0] : x, cut], [x + d, cut], [x + d, bottom]];
   };
@@ -1286,7 +1296,7 @@ export function drawBankArt(
   }
   const w = kitWorld;
   if (!warmGround(w)) return false;
-  const soilTop = p.y + 6;
+  const soilTop = soilTopAt(w, p.y);
   const outline = soilOutline(w, p, open, viewBottom);
   const { bottom } = outline;
   // (its underside: the lip's own turf underside and roots along the soil's bottom edge, under the soil drawn next, whose edge covers where
@@ -1995,7 +2005,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // (World 5: the bank's soil covers the trunk piece, all but the 14 units it starts left of the face, which showed as a pale sliver of
     // root flare against the dirt edge, right where Meeca stands at room 5's far wall: warmup-5m, 2026-11-01. Cut to the face there)
     if (how.isWall && !high) {
-      const wallBottom = banks.find((q) => Math.abs(q.x + q.width - p.x) < 2)!.y + 6;
+      const wallBottom = banks.find((q) => Math.abs(q.x + q.width - p.x) < 2)!.y + SOIL_TUCK;
       if (kitWorld === 5) {
         ctx.save();
         ctx.beginPath();
@@ -2110,7 +2120,7 @@ function coverBuild(platforms: readonly Platform[]) {
       const o = soilOutline(kitWorld, p, how.open, p.y + COVER.deep);
       const n = o.pts.length;
       const levels = [p.y + COVER.top];
-      for (const st of [how.open.leftStep, how.open.rightStep]) if (st !== undefined) levels.push(faceCut(p.y, st) + COVER.edge);
+      for (const st of [how.open.leftStep, how.open.rightStep]) if (st !== undefined) levels.push(faceCut(p.y, st, lipGone(kitWorld)) + COVER.edge);
       for (const L of levels) {
         let x0 = -Infinity, x1 = Infinity;
         for (let i = 0; i < n; i++) {
@@ -2187,7 +2197,7 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // end piece down to the floor and the pit showed a box-shaped cave there and a grey-green sliver, EN-W's Roughs 1-3, 11-11)
   const overHollow = (side: 'l' | 'r') => sideOverHollow(p, banks, side);
   const lips = p.pit === 'hurt' ? banks.filter((q) => q !== p && q.y < p.y && (Math.abs(q.x + q.width - p.x) < 2 || Math.abs(p.x + p.width - q.x) < 2)).map((q) => q.y) : [];
-  const open: BankOpen = { left: !touches('l') && !wallish && !overHollow('l'), right: !touches('r') && !overHollow('r'), leftStep: lower('l'), rightStep: lower('r'), bare: !!p.soil || isPocket(p, banks), lipless: p.pit === 'hurt', shadeFrom: lips.length ? Math.max(...lips) : undefined, underL: lipUnder(p, banks, false), underR: lipUnder(p, banks, true) };
+  const open: BankOpen = { left: !touches('l') && !wallish && !overHollow('l'), right: !touches('r') && !overHollow('r'), leftStep: lower('l'), rightStep: lower('r'), bare: !!p.soil || isPocket(p, banks), lipless: p.pit === 'hurt', shadeFrom: lips.length ? Math.max(...lips) : undefined, underL: lipUnder(p, banks, false), underR: lipUnder(p, banks, true), footL: underFoot(p, banks, false), footR: underFoot(p, banks, true) };
   // (R-165.441: open space under it down to a lower bank: its soil stops at its own bottom, over a painted underside)
   // (never a bank a stacked leg's ceiling runs under: its earth runs on down to the ceiling's line, where drawGround clips it and draws
   // the ceiling's own underside, groundStack.ts. Hung as well, its soil stopped at its own bottom over a second underside with the
@@ -2239,16 +2249,43 @@ export function stepDownTo(p: Platform, banks: readonly Platform[], side: 'l' | 
   return y;
 }
 /** where a bank's end face stops, stepping down from top to a lower bank at `step`: a short step (a plinth) at that bank's top, else
- *  24 under it; below that the bank's soil runs straight down at its end (drawBankArt) */
-export const faceCut = (top: number, step: number): number => (step - top < SHORT_STEP ? step : step + 24);
+ *  24 under it, or where the floor's lip has faded out if that is lower (`lipGone`); below that the bank's soil runs straight down at its end (drawBankArt) */
+export const faceCut = (top: number, step: number, lipGone = 24): number => (step - top < SHORT_STEP ? step : step + Math.max(24, lipGone));
+/** how far under a floor's line world w's lip has faded wholly into the earth behind it (lipShadeRows): a face cut above that cut the
+ *  floor's lip off in a straight line at the step's foot (Worlds 2, 7 and 10, whose band runs 33 to 45 down: ENG-STEPFOOT) */
+const lipGone = (w: number): number => Math.ceil(lipShadeRows(w, 0)?.[2] ?? 24);
 
-/** how far a floor's lip runs on under a higher bank beside it (world units: past the most a World 1 end face curves back in, 20, at 90 down) */
+/** how far a floor's lip runs on under a higher bank beside it, at least (world units; further where that bank's face stands back further) */
 export const LIP_UNDER = 60;
+/** the higher bank whose end stands on floor p's end on that side (none: undefined, or p is a pit's step or a hollow's floor) */
+function bankOver(p: Platform, banks: readonly Platform[], right: boolean): Platform | undefined {
+  if (p.soil || p.pit === 'hurt') return undefined;
+  return banks.find((o) => o !== p && !o.soil && o.pit !== 'hurt' && o.y < p.y - 2 && Math.abs(right ? o.x - (p.x + p.width) : o.x + o.width - p.x) < 2);
+}
+/**
+ * How far down floor p's earth runs on under the higher bank on that side: just past where that bank's face stops and its own soil runs
+ * straight down (faceCut), when it steps down to p. None where that leaves no notch: a short step's face stops at p's top, and a face that
+ * stops at a step standing on p (stepDownTo) never comes down to it.
+ */
+export function underFoot(p: Platform, banks: readonly Platform[], right: boolean): number | undefined {
+  const q = bankOver(p, banks, right);
+  if (!q || stepDownTo(q, banks, right ? 'l' : 'r') !== p.y) return undefined;
+  const cut = faceCut(q.y, p.y, lipGone(kitWorld));
+  return cut > p.y ? cut + 2 : undefined;
+}
 /** how far p's lip runs on under the higher bank on that side (0: none there, or p is a pit's step or a hollow's floor) */
 export function lipUnder(p: Platform, banks: readonly Platform[], right: boolean): number {
-  if (p.soil || p.pit === 'hurt') return 0;
-  const q = banks.find((o) => o !== p && !o.soil && o.pit !== 'hurt' && o.y < p.y - 2 && Math.abs(right ? o.x - (p.x + p.width) : o.x + o.width - p.x) < 2);
-  return q ? Math.min(LIP_UNDER, q.width) : 0;
+  const q = bankOver(p, banks, right);
+  if (!q) return 0;
+  // (as far as its face, painted down to p, stands back from its end, and 4 past it: World 1's by 94 at the foot of a 400 step)
+  const x = right ? q.x : q.x + q.width, cut = faceCut(q.y, p.y, lipGone(kitWorld));
+  let back = 0, above = true;
+  for (const [fx, fy] of endFace(kitWorld, x, q.y, cut + 40, !right, right ? q.x + q.width : q.x)) {
+    if (!above) break;
+    back = Math.max(back, right ? fx - x : x - fx);
+    above = fy < cut;
+  }
+  return Math.min(Math.max(LIP_UNDER, Math.ceil(back) + 4), q.width);
 }
 
 /**
