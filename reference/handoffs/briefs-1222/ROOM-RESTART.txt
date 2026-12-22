@@ -1,0 +1,14 @@
+ROOM-RESTART: what a World 5 piece must offer so 5-9's rooms can restart it (from ENG-W5H, 12-22; ruled in by the lead). For ENG-W5C to ENG-W5G.
+1. ONE STATE, ONE MAKER. Everything a row remembers sits in one state object made by one pure function, newX(row). Nothing kept anywhere else.
+2. ITS OWN CLOCK. Count time in that state from 0, by dt; not on game time (h.t). If you must, h.t - t0, with t0 set by the restart.
+3. ONE METHOD on the object that runs your rows: restartRoom(box: { x0, x1, y0, y1 }, t: number): void. For each of your rows inside the box: state = newX(row),
+   t0 = t, then put your platforms where that state says, in the same call.
+4. LET GO OF HIM in that method: a pull, a ride, a thing in his hands, a pose you draw.
+5. A MISS IS NOT YOUR COST. Where your piece would set him back or hurt him, first call h.miss?.('why') (ENG-W5H adds it to W5Host; you may call it optionally today).
+   True: a room took it, do nothing more. False or missing: do what you do today. A sit needs nothing: the room reads SOFT itself.
+6. THE SAME EVERY TIME: no Math.random, no start that depends on where he came from.
+7. INSIDE THE BOX: the whole row, its reach included, stays inside one room, nothing within 90 px of the door he comes back to.
+8. LINES go through h.tip as now (once a stage). Say nothing from restartRoom.
+FREE: the room puts every platform inside it back (place, size, broken, crumble timer) BEFORE it calls restartRoom. Plain, soft and crumbling floors, soft beds, props and tables need
+no work. Not for rooms in this build: flags, walking animals, giants, tempo stages. At the join each lane adds one line to register with the room.
+PROVE IT in your lane: newX twice gives the same state; restartRoom mid-action equals a fresh start, frame by frame, for 10 s.
