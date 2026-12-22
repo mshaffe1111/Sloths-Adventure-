@@ -170,3 +170,6 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 8:07 PM: spireMoves.test 7+8 RED on 4-9's line = OPEN FAULT, bisected by the lead: the test bot's back-out (ENG-BOTS1 job 1's wider reach), not the
   game. Lane ENG-BOTS2 opened (t-eng-bots2, brief briefs-1221/eng-bots2.txt, stop 10:15 PM); 4-9's whole suite needs it. ENG-SPIREFOOT: jobs 1-2
   lock 102/102, 108/108 to the shrine; job 3 built, 0.028% / 0.015% of the wall's px differ (REPORTED); frames running, the lead looks next.
+- 8:15 PM: ENG-BOTS2's trace corrects the lead's 8:07 PM reading: the back-out rule is right (he was shut in); the child bot leans LEFT up the climb and
+  is vaulted off the ledge it reached; a second fault walks it at a still spot across a gap. Both fixes GO, bot only. QUESTION it brings back:
+  would a real child's thumb do the same at a climb with a ledge on one side only (angle, ledge read or not, how many climbs)? The lead rules then.
