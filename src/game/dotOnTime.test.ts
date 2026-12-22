@@ -231,9 +231,17 @@ test('2. the level\'s own lines and the urgent ones are never dropped as behind 
 test('2. DotGuide\'s judge of "behind him": past the thing by BEHIND_PX the way the stage travels; never on a climb up or down; the hidden find\'s fern', async () => {
   const { BEHIND_PX, thingBehind, hiddenFindX } = await import('./dotBehind.ts');
   const v = (px: number, travel: 'right' | 'left' | 'up' | 'down') => ({ px, pw: 60, travel });
-  assert.equal(thingBehind(1000, v(1000 + BEHIND_PX - 1, 'right')), false);
-  assert.equal(thingBehind(1000, v(1000 + BEHIND_PX + 1, 'right')), true);
-  assert.equal(thingBehind(1000, v(1000 - BEHIND_PX - 70, 'left')), true);
+  // (corrected by the lead's word, 12-22: the rule is his body's BACK EDGE BEHIND_PX past the thing, as it always was. This case was written
+  //  when the code took the view's px for his left edge; px is his MIDDLE (heroPoint.ts), so his back edge is half of the view's own pw
+  //  behind it, both ways: 499 px past is not behind, 501 px past is. RED on the old read, both ways)
+  const edge = (past: number, travel: 'right' | 'left') => {
+    const half = v(0, travel).pw / 2, dir = travel === 'right' ? 1 : -1;
+    return thingBehind(1000, v(1000 + dir * (past + half), travel));
+  };
+  for (const t of ['right', 'left'] as const) {
+    assert.equal(edge(BEHIND_PX - 1, t), false, `going ${t}: his back edge ${BEHIND_PX - 1} px past it`);
+    assert.equal(edge(BEHIND_PX + 1, t), true, `going ${t}: his back edge ${BEHIND_PX + 1} px past it`);
+  }
   assert.equal(thingBehind(1000, v(1000 + BEHIND_PX + 1, 'left')), false);
   for (const t of ['up', 'down'] as const) assert.equal(thingBehind(1000, v(9000, t)), false, `${t}: x is not the way on`);
   const c = (type: string, x: number, o: Record<string, unknown> = {}) => ({ type, x, y: 0, collected: false, ...o });

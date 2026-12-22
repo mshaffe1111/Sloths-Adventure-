@@ -89,7 +89,7 @@ test('dotCardHit: the touch layer asks the trail before any gesture, on every do
   const dg = readFileSync(new URL('../components/dot/DotGuide.tsx', import.meta.url), 'utf8');
   assert.ok(dg.includes('cardTrail.note(bx, by, run.bw, run.bh, now, cur.n)'), 'each frame the card is drawn');
   // (and each frame of its fade, where it last stood: the second case the real page found, a card fading at its reading time)
-  const fade = dg.slice(dg.indexOf('!cur && now < run.fadeUntil'));
+  const fade = dg.slice(dg.indexOf('!cur && run.play < run.fadeUntil'));
   assert.ok(fade.indexOf('cardTrail.note(run.lastBx, run.lastBy, run.bw, run.bh, now, run.trailN)') > 0 && fade.indexOf('cardTrail.note(') < fade.indexOf('} else {'));
   assert.ok((dg.match(/cardTrail\.clear\(\)/g) ?? []).length >= 2, 'paused or unmounted: nothing is the card\'s');
   assert.ok(dg.includes('cardTrail.setTap((n)') && dg.includes('c.n !== n'), 'a trail tap taps only the card the finger went down on');
