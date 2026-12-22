@@ -14,7 +14,7 @@ import type { Platform, Vine } from './types.ts';
 
 const plat = (id: number, x: number, x1: number, y: number, height: number): Platform => ({ id, x, y, width: x1 - x, height, type: 'solid' } as Platform);
 /** levelCheckPocket.test.ts's toy: a vine beside a full-height wall, a pocket under a ledge (the air test is asked) */
-function toy() {
+function toy(mission = 31) {
   const base = generateStage({ ...levelConfig('4-1'), unlocked: true }, 'normal');
   const platforms: Platform[] = [plat(1, 200, 1000, 1000, 46), plat(2, 1000, 1970, 760, 46), plat(4, 1070, 1900, 1000, 46), plat(5, 1900, 1970, 500, 1300),
     plat(6, 1970, 2600, 1000, 46), plat(3, 1000, 1070, 760, 1040)];
@@ -22,34 +22,39 @@ function toy() {
   return {
     ...base, platforms, vines, ropes: [], collectibles: [], enemies: [], zones: [], updrafts: [], links: [], lanes: [], kit: undefined,
     spawnX: 300, spawnY: 1000, exitTotemX: 2500, exitTotemY: 1000, checkpoints: [],
-    config: { ...base.config, levelWidth: 2800, levelHeight: 1800 },
+    // (`mission`: which stage of the game it plays as: the early help eases off with it, so each is a move set of its own, airBound.ts)
+    config: { ...base.config, worldIndex: Math.ceil(mission / 10), miniIndex: ((mission - 1) % 10) + 1, levelWidth: 2800, levelHeight: 1800 },
   } as unknown as typeof base;
 }
 const arcs = (g: number): JumpArcs => ({ single: { gap: g, climb: { block: 40, thin: 40 } }, double: { gap: g + 90, climb: { block: 90, thin: 90 } } });
-const HOLDS = [0, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8];
+/** eight move sets: Normal's help on eight stages (ENG-AIRREACH: a held jump asks the full jump's own flights, so a hold is no set of its own) */
+const SETS = [6, 9, 12, 15, 18, 21, 24, 31];
 const said = (v: ReturnType<typeof validateStage>) => JSON.stringify({ e: v.errors, r: [...v.reachableIds].sort((a, b) => a - b) });
 
 test('the air reach memo holds at most AIR_REACH_KEEP move sets, and a stage\'s arcs add none', () => {
   const st = toy();
   let peak = 0;
-  for (const hold of HOLDS) {
-    validateStage(st, { rooms: false, slots: false, hold });
+  for (const m of SETS) {
+    validateStage(toy(m), { rooms: false, slots: false });
     peak = Math.max(peak, airReachHeld().keys);
   }
-  console.log(`# ${HOLDS.length} move sets: peak ${peak} kept, ${airReachHeld().bytes} bytes`);
+  assert.equal(peak, AIR_REACH_KEEP, `${SETS.length} move sets fill it`);
+  console.log(`# ${SETS.length} move sets: peak ${peak} kept, ${airReachHeld().bytes} bytes`);
   assert.ok(peak <= AIR_REACH_KEEP, `kept ${peak} move sets (at most ${AIR_REACH_KEEP})`);
   assert.ok(airReachHeld().bytes <= AIR_REACH_KEEP * 2 * 65536 * 8);
   validateStage(st, { rooms: false, slots: false });
   const before = airReachHeld().keys;
+  validateStage(st, { rooms: false, slots: false, hold: 0.7 });
+  assert.equal(airReachHeld().keys, before, 'nor does a held walk');
   for (let g = 100; g < 300; g += 10) validateStage(st, { rooms: false, slots: false, arcs: arcs(g) });
   assert.equal(airReachHeld().keys, before, '20 stages\' arcs kept no more');
 });
 
 test('a move set dropped from the memo and filled again answers the same', () => {
   const st = toy();
-  const first = HOLDS.map((hold) => said(validateStage(st, { rooms: false, slots: false, hold })));
-  // (the first holds were dropped by the later ones: asked again in the other order, each is filled again)
-  const again = [...HOLDS].reverse().map((hold) => said(validateStage(st, { rooms: false, slots: false, hold }))).reverse();
+  const first = SETS.map((m) => said(validateStage(toy(m), { rooms: false, slots: false })));
+  // (the first sets were dropped by the later ones: asked again in the other order, each is filled again)
+  const again = [...SETS].reverse().map((m) => said(validateStage(toy(m), { rooms: false, slots: false }))).reverse();
   assert.deepEqual(again, first);
   const withArcs = [100, 200, 150].map((g) => said(validateStage(st, { rooms: false, slots: false, arcs: arcs(g) })));
   const withArcsAgain = [150, 100, 200].map((g) => said(validateStage(st, { rooms: false, slots: false, arcs: arcs(g) })));
@@ -172,27 +177,31 @@ test('quick keys are bounded and go with their flood', async () => {
 });
 
 // ENG-LOADFAST: a flood made with one reach is handed to another only where the two give the same number at every height the flood reads
-// (levelCheck.ts airAgrees). 1-1 Easy's held walk asks its full walk's floods: the 70% hold never goes further than the full jump down to
-// thousands of px under the take-off (8,596 on these dials), and does past it.
+// (levelCheck.ts airAgrees). (ENG-AIRREACH: the pair that differed only far down was the held jump and the full one, 8,596 px under the
+// take-off, a rounding of the old closed-form tables. A held walk now asks the full jump's own set, so the pair here is made: the full
+// jump's flights, and the same ones a px longer from that height down.)
 test('two reaches share a flood only where they agree at every height it reads', async () => {
-  const { airAgreeProbe, airReachProbe } = await import('./levelCheck.ts');
-  const full = { allowDouble: true, hold: 0, allowGlide: false, arcGap: -Infinity };
-  const held = { ...full, hold: 0.7 };
-  assert.equal(airAgreeProbe(held, full, 'ledge', -2000, 300), true, 'held and full over 1-1\'s heights');
+  const { airAgreeProbe, airReachOfBound, airReachProbe } = await import('./levelCheck.ts');
+  const { flyBound } = await import('./airBound.ts');
+  const flights = flyBound({ setting: 'easy', assist: 1, dbl: true, glide: false });
+  const BEND = -8596;
+  const bent = { ...flights, ledge: { ...flights.ledge, at: (d: number) => flights.ledge.at(d) + (d <= BEND ? 1 : 0) } };
+  const full = airReachOfBound('full', flights), other = airReachOfBound('bent', bent);
+  assert.equal(airAgreeProbe(other, full, 'ledge', -2000, 300), true, 'the two over 1-1\'s heights');
   // (the first height they differ, found by asking every one: the probe must refuse any span holding it)
   let first = NaN;
-  for (let d = 0; d >= -12_000; d--) if (airReachProbe(held, 'ledge', d) !== airReachProbe(full, 'ledge', d)) { first = d; break; }
-  assert.ok(Number.isFinite(first), 'they differ somewhere');
-  console.log(`# held and full first differ at ${first} px`);
-  assert.equal(airAgreeProbe(held, full, 'ledge', first, 0), false, 'a span holding the first difference');
-  assert.equal(airAgreeProbe(held, full, 'ledge', first + 1, 0), true, 'the span just short of it');
-  assert.equal(airAgreeProbe(held, full, 'ledge', -20_000, 0), false, 'never past it once found');
-  // arcs: they reach past a jump's own reach only at the heights they cover; arcs wider than any jump differ there
-  const arcs260 = { ...full, arcGap: 260 }, arcsFar = { ...full, arcGap: 5000 };
-  const arcsDiffer = (a: typeof full) => { for (let d = -2000; d <= 300; d++) if (airReachProbe(a, 'ledge', d) !== airReachProbe(full, 'ledge', d)) return true; return false; };
-  assert.equal(airAgreeProbe(arcs260, full, 'ledge', -2000, 300), !arcsDiffer(arcs260));
-  assert.equal(airAgreeProbe(arcsFar, full, 'ledge', -2000, 300), false, '5000 px arcs');
-  assert.equal(arcsDiffer(arcsFar), true);
-  // a climb's reach is its own (the tree hop and leap)
-  assert.equal(airAgreeProbe(held, full, 'climb', -2000, 300), true);
+  for (let d = 0; d >= -12_000; d--) if (airReachProbe(other, 'ledge', d) !== airReachProbe(full, 'ledge', d)) { first = d; break; }
+  assert.equal(first, BEND, 'they differ from there down');
+  assert.equal(airAgreeProbe(other, full, 'ledge', first, 0), false, 'a span holding the first difference');
+  assert.equal(airAgreeProbe(other, full, 'ledge', first + 1, 0), true, 'the span just short of it');
+  assert.equal(airAgreeProbe(other, full, 'ledge', -20_000, 0), false, 'never past it once found');
+  // arcs: they reach past his own flights at no height when they are flown ones (1-1's), and at the heights they cover when they are not
+  const arcs = (g: number) => airReachOfBound(`arcs ${g}`, flights, g);
+  const arcsDiffer = (a: ReturnType<typeof arcs>) => { for (let d = -2000; d <= 300; d++) if (airReachProbe(a, 'ledge', d) !== airReachProbe(full, 'ledge', d)) return true; return false; };
+  assert.equal(arcsDiffer(arcs(287)), false, '1-1\'s widest arc is inside his furthest flight');
+  assert.equal(airAgreeProbe(arcs(287), full, 'ledge', -2000, 300), true);
+  assert.equal(arcsDiffer(arcs(5000)), true);
+  assert.equal(airAgreeProbe(arcs(5000), full, 'ledge', -2000, 300), false, '5000 px arcs');
+  // a climb's reach is its own (the leap)
+  assert.equal(airAgreeProbe(other, full, 'climb', -20_000, 300), true);
 });

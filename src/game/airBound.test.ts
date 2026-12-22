@@ -3,7 +3,7 @@
  * frame), on both settings, both ways, off a ledge and off a climb, over a spread of heights: a landing a quarter of a px (and 6 and 14 px) inside
  * the widest gap the bound allows is MADE by a flight, and one a quarter of a px outside it by none of all his flights (every late press, every moment of the second
  * jump). So it never refuses a jump the engine makes and never allows one it cannot. Red on the old bound (reachJump + 8 px): 36 to 54 px
- * short. The plants at the end move the bound 10 px each way: each is caught.
+ * short. The plants move the bound 10 px each way: each is caught. levelCheckAirFlown.test.ts asks the level check itself.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,9 +11,8 @@ import './headlessDom.ts';
 import { RealPlay } from './realPlay.ts';
 import { setDifficulty, type Difficulty } from './difficulty.ts';
 import { easeAssist, FORGIVE, ASSIST, PHYS, STAND_SIDE, HERO_WIDTH } from './physics.ts';
-import { flyBound, type AirBound, type AirMoves } from './airBound.ts';
+import { flyBound, type AirBound, type AirFlights, type AirMoves } from './airBound.ts';
 import { airFrom, airWorld } from './airPath.ts';
-import { validateAsJudged } from './levelCheck.ts';
 import { VAULT } from './vineTop.ts';
 import type { Platform, Vine } from './types.ts';
 
@@ -39,12 +38,12 @@ const side = (m: AirMoves) => (STAND_SIDE + ASSIST.landSide * m.assist) * HERO_W
 const vine = { id: 9, x: LIP, topY: TOP_Y, bottomY: Y, vineType: 'tree_climb' } as Vine;
 
 /** fly it on the engine, away from the take-off `dir`; `each` sees every frame (how far out, how far down); the landing's piece, 0 for none */
-function fly(c: Case, kind: Kind, dir: 1 | -1, plan: Plan, B: Platform | null, deep: number, each?: (out: number, down: number, vy: number) => void): number {
+function fly(c: Case, kind: Kind, dir: 1 | -1, plan: Plan, B: Platform | null, deep: number, each?: (out: number, down: number, vy: number) => void, more: Platform[] = []): number {
   const { r } = c, e = r.e, p = r.p;
   setDifficulty(c.setting);
   const y0 = kind === 'ledge' ? Y : TOP_Y;
   if (kind === 'ledge') {
-    r.bare([P(1, dir > 0 ? LIP - 2000 : LIP, Y, 2000, 40), ...(B ? [{ ...B }] : [])]);
+    r.bare([P(1, dir > 0 ? LIP - 2000 : LIP, Y, 2000, 40), ...(B ? [{ ...B }] : []), ...more.map((q) => ({ ...q }))]);
     // his last frame standing on it: at a run (its slower beat, so the next frame is at full speed), a hair inside the overhang he stands on
     r.stand(LIP - dir * 200, Y);
     r.frame({ right: dir > 0, left: dir < 0 });
@@ -92,12 +91,12 @@ function allFlights(c: Case, kind: Kind, dir: 1 | -1, deep: number): Flown[] {
 /** the landing: `gap` past the take-off's end, its top `d` over it, a block or a thin piece */
 const landing = (kind: Kind, dir: 1 | -1, gap: number, d: number, block: boolean): Platform =>
   P(2, dir > 0 ? LIP + gap : LIP - gap - 1500, (kind === 'ledge' ? Y : TOP_Y) - d, 1500, block ? 50 : 24);
-/** does the engine land him there by any of his flights? (only those whose open-air path comes near it are flown at it: 60 px short of its
- *  end, no higher than its top and no more than 60 px under it, not still rising fast) */
+/** does the engine land him there by any of his flights? (only those whose open-air path comes near it are flown at it: 40 px short of its
+ *  end, where no landing or hoist of the engine's reaches 28, and within 40 px under its top, where one frame falls at most 32) */
 function engineLands(c: Case, kind: Kind, dir: 1 | -1, all: Flown[], gap: number, d: number, block: boolean): Plan | null {
   const B = landing(kind, dir, gap, d, block);
   for (const q of all) {
-    if (!q.path.some(([x, y, vy]) => vy > -200 && y > -d - 1 && y < -d + 60 && x > gap - 60)) continue;
+    if (!q.path.some(([x, y, vy]) => vy > -200 && y > -d - 1 && y < -d + 40 && x > gap - 40)) continue;
     // (watched until he is well under it, and never given up while a late press has him under the take-off)
     if (fly(c, kind, dir, q.plan, B, Math.max(-d + 80, 130)) === 2) return q.plan;
   }
@@ -154,3 +153,45 @@ for (const c of CASES) for (const kind of ['ledge', 'climb'] as const) {
     assert.deepEqual(wrong, []);
   });
 }
+
+test('the plants: a bound 10 px too long and one 10 px too short are each caught, on both settings, both ways', () => {
+  const by = (f: AirFlights, px: number): AirFlights => ({ ...f, at: (d) => f.at(d) + px, gap: (d, k) => f.gap(d, k) + px });
+  for (const c of [CASES[0], CASES[2]]) for (const dir of [1, -1] as const) {
+    const b = flyBound(c.moves);
+    const long = judge(c, { ...b, ledge: by(b.ledge, 10) }, 'ledge', dir, [0, -220]).wrong, short = judge(c, { ...b, ledge: by(b.ledge, -10) }, 'ledge', dir, [0, -220]).wrong;
+    assert.ok(long.some((w) => w.includes('no flight makes it')), `${c.name} ${dir}: 10 px too long is caught`);
+    assert.ok(short.some((w) => w.includes('the engine lands him')), `${c.name} ${dir}: 10 px too short is caught`);
+  }
+});
+
+/** a repeatable run of numbers 0..1 */
+const dice = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+test('walls and ledges in the way: wherever a flight gets him across, the air test says there is a way', () => {
+  let crossed = 0, scenes = 0;
+  const wrong: string[] = [];
+  for (const c of [CASES[0], CASES[2]]) {
+    const b = flyBound(c.moves), roll = dice(c.setting === 'easy' ? 7 : 3);
+    for (let i = 0; i < 14; i++) {
+      const dir = i % 2 ? -1 : 1, d = Math.round(140 - 420 * roll()), block = roll() < 0.5, gap = Math.round(b.ledge.gap(d, block) * (0.45 + 0.5 * roll()));
+      const B = landing('ledge', dir, gap, d, block), at = (out: number, w: number) => (dir > 0 ? LIP + out : LIP - out - w);
+      // (a wall standing somewhere between, its top from under his feet to a jump and a half over them; and a thin ledge over or under the way)
+      const w1 = 50 + Math.round(60 * roll()), w2 = 60 + Math.round(90 * roll());
+      const wall = P(3, at(Math.round(30 + roll() * Math.max(10, gap - w1 - 60)), w1), Y - Math.round(-60 + 210 * roll()), w1, 900);
+      const shelf = P(4, at(Math.round(30 + roll() * Math.max(10, gap - w2 - 60)), w2), Y - Math.round(-160 + 420 * roll()), w2, 24);
+      const A = P(1, dir > 0 ? LIP - 2000 : LIP, Y, 2000, 40), pieces = [A, B, wall, shelf];
+      scenes++;
+      let how: Plan | null = null;
+      for (let late = 0; late < 9 && !how; late += 2) for (let second = 0; second <= 30 && !how; second += second ? 2 : 6) {
+        if (fly(c, 'ledge', dir, { late, second }, B, Math.max(-d + 80, 130), undefined, [wall, shelf]) === 2) how = { late, second };
+      }
+      if (!how) continue;
+      crossed++;
+      const world = airWorld({ walls: [wall, ...(block ? [B] : [])], lids: pieces, half: 16, height: 48, land: b.land, lo: 0, hi: 1e6 }, pieces);
+      const says = gap <= b.ledge.gap(d, block) && airFrom({ x0: A.x, x1: A.x + A.width, y0: Y, y1: Y }, world, b.ledge.top, (q) => b.ledge.at(Math.floor(q)), Math.max(B.y, Y) + 600, pieces)(B);
+      if (!says) wrong.push(`${c.name} scene ${i}: flown (${how.late} late, the second ${how.second} after), and refused: ${JSON.stringify({ dir, d, gap, block, wall, shelf })}`);
+    }
+  }
+  console.log(`# ${scenes} scenes, a flight crosses ${crossed}, refused ${wrong.length}`);
+  assert.ok(crossed >= 8, `${crossed} scenes crossed: enough to judge by`);
+  assert.deepEqual(wrong, []);
+});
