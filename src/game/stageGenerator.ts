@@ -144,6 +144,8 @@ export interface GeneratedStage {
   notches?: import('./pieces/notchPiece.ts').Notch[];
   /** FAR VIEWS (pieces/viewPiece.ts; laid from beat rows, direct/lay.ts Beat.views): painted far scenery behind the world */
   views?: import('./pieces/viewPiece.ts').View[];
+  /** QUIET PLACES (quietPlace.ts; laid from beat rows, direct/lay.ts Beat.quiet): where the music sinks away and one line plays alone */
+  quiet?: import('./quietPlace.ts').QuietRow[];
   /** WINCH-GATES on the horn clock (pieces/gatePiece.ts; laid from beat rows, direct/lay.ts Beat.winchGates): lifted after the horn */
   winchGates?: import('./pieces/gatePiece.ts').Gate[];
   /** HUNG PLATFORMS under soldiers' lines (pieces/hungPiece.ts draws the hangers; laid from beat rows, direct/lay.ts Beat.hung) */

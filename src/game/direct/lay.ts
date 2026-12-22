@@ -50,6 +50,7 @@ import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import { MEECA_WARNINGS } from '../meecaLines.ts';
 import { bowFaults, layPads, padPlatform, silkFaults, webMomentNames, type BowRow, type PadRow, type SilkRow } from '../w5Pads.ts'; // (ENG-W5E)
+import { quietFaults } from '../quietPlace.ts';
 import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
@@ -344,6 +345,9 @@ export interface Beat {
   silkLines?: import('../w5Pads.ts').SilkRow[];
   /** THE SPIDER WHO BOWS, once, over quiet bark. One a level */
   bow?: import('../w5Pads.ts').BowRow;
+  /** A QUIET PLACE (quietPlace.ts; ENG-W5E): from x0 to x1 the level's music sinks away over 2 s and the forest's sounds stay; `line` (audio/phrases.ts:
+   *  'lullaby.thorn' ...) plays alone, soft, once, as he reaches `at` (default the middle) or once the moment `on` has come. At least 640 across */
+  quiet?: import('../quietPlace.ts').QuietRow[];
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -1409,6 +1413,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
   const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
   if (shyBad.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyBad.map((o) => `the orchid at ${o.x} has no floor under it`).join('; ')}`);
+  // (the quiet places, ENG-W5E)
+  const quiet = L.beats.flatMap((b) => (b.quiet ?? []).map((q) => ({ ...q })));
+  const faultsQ = quietFaults(quiet, L.width, levelMoments);
+  if (faultsQ.length) throw new Error(`direct level ${config.id}: ${faultsQ.join('; ')}`);
   // (ENG-W5E: the musical web, laid and checked: every group's fair walk on both settings, every silk line's floor, one bowing spider)
   const deadlyBelow = (x: number, y: number) => !platforms.some((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && x > q.x && x < q.x + q.width && q.y > y) && !safeWater.some((s) => x > s.x0 && x < s.x1);
   const laidPads = layPads(padRows, padPlats, { platforms, vines, silk: silkRows, flags: checkpoints, deadlyBelow, rooms: L.beats.flatMap((b) => (b as { rooms?: Array<{ x0: number; x1: number; top: number; bottom: number }> }).rooms ?? []) });
@@ -1429,7 +1437,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(quiet.length ? { quiet } : {}), ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),

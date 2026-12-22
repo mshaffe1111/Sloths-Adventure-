@@ -174,6 +174,7 @@ const STACK_FEET_MAX = 0.85;
 import { setGuideKeepOuts, type KeepOutBox } from './guideKeepOut.ts';
 import { recordCake } from './w5Kit.ts';
 import { SILK } from './w5Pads.ts'; // (ENG-W5E)
+import { newQuiet, stepQuiet, type QuietState } from './quietPlace.ts';
 import { DotRun } from './dotFlightRun.ts';
 import { SlideRun } from './w7SlideRun.ts';
 import { drawJarMeter, jarFrame, jarHeroImage, LanternRun } from './w8LanternRun.ts';
@@ -1469,6 +1470,9 @@ export class GameEngine {
     this.passTips = [];
     this.pushLogs = this.platforms.filter((pl) => !!pl.push && !pl.art); // (a pushed boulder is World 4's to paint: w4Play.ts)
     this.w4 = this.proto?.w4 ? new W4Play(this.proto.w4, this.platforms, this.vines) : null;
+    // (a stage's quiet places, quietPlace.ts; ENG-W5E: the line's recording is fetched as the stage starts)
+    this.quietPlaces = this.currentStage.quiet?.length ? newQuiet(this.currentStage.quiet) : null;
+    if (this.quietPlaces) sound.warmQuiet();
     // (World 5's pieces, and soft ground wherever a stage lays it: w5Kit.ts SOFT)
     this.w5 = this.proto?.w5 || this.platforms.some((q) => q.soft) ? new W5Play(this.proto?.w5 ?? {}, this.platforms, this.vines) : null;
     // (ENG-W5E: the silk lines that let go are the engine's to catch, and never in the stage's own list of lianas, w5Pads.ts)
@@ -1884,6 +1888,7 @@ export class GameEngine {
     if (this.isRunning && (!this.isGameOver || this.down?.last)) this.report(false, 0, true);
     // the stage ended the normal way (cleared, restarted, left): nothing to come back to
     clearFlag();
+    if (this.quietPlaces) sound.quietPlace(false);
     // (the help ladder's counts and its grown steps go with the stage)
     if (this.grown.length) {
       const gone = (q: Platform) => !this.grown.includes(q);
@@ -2317,6 +2322,7 @@ export class GameEngine {
     if (this.arriving) this.frameArrive();
     // (ENG-W5E: a leaf-pad tune is watched whole from its bark, and while he crosses it)
     if (this.w5?.web && !this.camFrame) this.camFrame = this.w5.web.frame(this.player);
+    if (this.quietPlaces) this.stepQuietPlace(dt);
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
       this.humStep();
@@ -11670,6 +11676,16 @@ export class GameEngine {
     this.upIntent = 0;
     this.climbAssist = 0;
     this.atkQueue = null;
+  }
+
+  /** THE QUIET PLACES (quietPlace.ts; ENG-W5E): where he is says whether the music is away, asked again every step; a lost life inside one leaves
+   *  it as his place at the flag has it */
+  private quietPlaces: QuietState | null = null;
+  private stepQuietPlace(dt: number) {
+    const s = this.quietPlaces!, was = s.inside, r = stepQuiet(this.currentStage.quiet!, s, { x: this.player.x, moments: this.moments }, dt);
+    if (r.quiet && was < 0) sound.warmQuiet();
+    sound.quietPlace(r.quiet);
+    if (r.line) sound.quietLine(r.line);
   }
 
   private stepW5(dt: number) {

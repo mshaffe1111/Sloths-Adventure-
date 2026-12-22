@@ -6,7 +6,8 @@
  * 5-71 (`?fixture=silkline`)  a green liana and a shiny line side by side over a low gap with moss under it, then a liana alone over the same
  * 5-72 (`?fixture=web`)       FIVE over a real gap, two together; bark; a call of three; its ECHO across the next gap; bark; the zigzag of six
  * 5-73 (`?fixture=swingpad`)  a liana that lands on a leaf; then leaves that end at a liana (a lower road under both, up the far side)
- * 5-74 (`?fixture=ring`)      RING THE BELL: three leaves shut until the line beside the bark is pulled, over a real gap; then the spider who bows
+ * 5-74 (`?fixture=ring`)      RING THE BELL: three leaves shut until the line beside the bark is pulled, over a real gap; then the spider who bows, in a quiet place
+ *      (lay.ts Beat.quiet: the music sinks away, and once it has bowed one line of Meeca's song plays alone)
  *
  * Read by padsRow.test.ts and tools/engine/w5ebar.ts.
  */
@@ -91,7 +92,7 @@ export function swingToyLayout(_s: Setting): DirectLayout {
   };
 }
 
-export const RING_ROW = { lip: 900, line: 790, far: 1334, bow: 2050, width: 2700 } as const;
+export const RING_ROW = { lip: 900, line: 790, far: 1334, bow: 2050, width: 2700, quiet: { x0: 1700, x1: 2360, line: 'lullaby.thorn', on: 'bow', once: true } } as const;
 export function ringToyLayout(_s: Setting): DirectLayout {
   const T = RING_ROW;
   return {
@@ -99,7 +100,7 @@ export function ringToyLayout(_s: Setting): DirectLayout {
     beats: [
       { name: 'A the bark', x0: 0, x1: T.lip, floors: [bark(0, T.lip)], flags: [{ x: 420, floor: Y }], silkLines: [{ id: 'doorbell', x: T.line, top: 420, bottom: 795 }] },
       { name: 'B ring the bell', x0: T.lip, x1: T.far, pads: [{ id: 'gate', ring: { line: 'doorbell' }, at: row(T.lip, 150, [[890, 0], [850, 2], [812, 4]]) }] },
-      { name: 'C quiet bark', x0: T.far, x1: T.width, floors: [bark(T.far, T.width, 850)], flags: [{ x: 1560, floor: 850 }], bow: { x: T.bow, floor: 850 } },
+      { name: 'C quiet bark', x0: T.far, x1: T.width, floors: [bark(T.far, T.width, 850)], flags: [{ x: 1560, floor: 850 }], bow: { x: T.bow, floor: 850 }, quiet: [{ ...T.quiet }] },
     ],
   };
 }

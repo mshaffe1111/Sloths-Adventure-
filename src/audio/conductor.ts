@@ -10,6 +10,8 @@
  * Browsers only allow audio after a tap or key press, so nothing is created until `unlock()` is called from a
  * user gesture; scene changes asked for before that are remembered and start the moment audio is allowed.
  */
+import { QuietBus } from './quietBus.ts';
+import { PHRASE_VOICE, type PhraseName } from './phrases.ts';
 import { Ambience, type AmbientType } from './ambience.ts';
 import { COMBO_WINDOW, nextVariant } from './combat.ts';
 import { AudioCore, SFX_BUS } from './core.ts';
@@ -184,7 +186,9 @@ export class Conductor {
       void import('./musicFiles.ts')
         .then((m) => {
           if (this.core !== core) return;
-          this.loops = new LoopPlayer(ctx, core.music, m.manifest, m.musicUrl);
+          // (through the quiet places' own gain, quietBus.ts: the music can sink away and nothing else with it)
+          this.quietBus = new QuietBus(core, this.wantQuiet);
+          this.loops = new LoopPlayer(ctx, this.quietBus.input, m.manifest, m.musicUrl);
           if (this.wantTheme) this.startTheme(this.wantTheme, this.wantOpts, true);
         })
         .catch(() => {});
@@ -275,6 +279,8 @@ export class Conductor {
       if (opts.intensity !== undefined) this.setIntensity(opts.intensity);
       return;
     }
+    // (another piece for another place: a quiet place holds only the stage it is in, and the stage asks again each step)
+    this.quiet(false);
     this.wantKey = key;
     this.wantTheme = id;
     this.wantOpts = opts;
@@ -364,6 +370,27 @@ export class Conductor {
     // (out over about a second; back in a little slower, so the music finds its way back rather than snapping on)
     g.setTargetAtTime(to, t, to < g.value ? 0.35 : 0.6);
     if (move === 'swell') this.setIntensity(this.intensity + 0.2);
+  }
+
+  // ---- a quiet place (quietBus.ts, game/quietPlace.ts; ENG-W5E)
+  private quietBus: QuietBus | null = null;
+  private wantQuiet = false;
+  /** the music sinks away (over about two seconds), or comes back. Asked every step: only a change does anything */
+  quiet(on: boolean) {
+    this.wantQuiet = on;
+    this.quietBus?.set(on);
+  }
+  /** one line of a theme, alone, soft (phrases.ts). No sound (muted, not started): nothing */
+  phrase(name: PhraseName): number {
+    const core = this.core;
+    if (!core || !this.quietBus || this.muted || core.ctx.state !== 'running') return 0;
+    return this.quietBus.play(name);
+  }
+  /** fetch the line's own recording ahead of it (a stage with a quiet place, as it starts and as he comes in) */
+  warmPhrase() {
+    const core = this.core;
+    if (!core || this.muted || core.orch.has(PHRASE_VOICE.inst)) return;
+    void import('./orchLoader.ts').then((m) => m.loadOrch(core, [PHRASE_VOICE.inst])).catch(() => {});
   }
 
   /** dip the music to `level` for `hold` seconds, then ease back */
