@@ -967,29 +967,6 @@ export function drawSilkSheet(ctx: CanvasRenderingContext2D, x0: number, x1: num
 }
 
 /**
- * silk creeping up Pokey (feet at x, y), `silk` 0..1 of the way: a pale veil over him as it thickens, strands tying him to the ground,
- * and wraps of thread from the ground up, each with a dark edge so it reads in the golden light. QA v198 could not see it on him (the
- * thin white loops were lost against his fur and the gold), so being stuck seemed to come from nowhere.
- */
-export function drawSilkOnPokey(ctx: CanvasRenderingContext2D, x: number, y: number, silk: number, t: number, splat = true) {
-  if (silk <= 0.02) return;
-  const k = Math.min(1, silk);
-  // painted (Matt 2026-10-29, repeating effects are painted; it was a code veil, strands and stroked wrap rings): the web splat pinning
-  // his feet to the ground (`splat`: not on a seat narrower than it, w5Play.ts), and the cocoon's wrapped silk (bossFx.ts) climbing him
-  // from the feet up as it takes hold, breathing a touch
-  if (splat) drawFx(ctx, 'webSplat', x, y + 3, 54 + 30 * k, { ay: 0.6, alpha: Math.min(1, k * 2.2) * 0.95 });
-  const ch = 96, cw = 50;
-  const top = y + 2 - (8 + 58 * k);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(x - cw, top, cw * 2, y + 6 - top);
-  ctx.clip();
-  // (the cocoon's top tenth is its thread: kept above the clip, so only the wrapped body shows)
-  drawFx(ctx, 'cocoon', x, y + 6, cw * (1 + 0.02 * Math.sin(t * 2.2)), { h: ch, ay: 1, alpha: 0.55 + 0.35 * k });
-  ctx.restore();
-}
-
-/**
  * How a hanging cocoon reads among the orchids, stumps and grass (QA, 5-5 at 320x782, v198: it did not): the painted cocoon is drawn
  * with its body where his fist lands (its middle COCOON_MID over its hang point, at his head; the sheet's piece hangs its body high on a
  * long thread, above his head), a dark halo round it against the pale garden, a wriggle every couple of seconds and a peephole with two
