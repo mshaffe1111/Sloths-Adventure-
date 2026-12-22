@@ -131,7 +131,12 @@ their outlines match), and each strip passes into its other painting with no gho
 limit 7.5 (its first build read 7.88: the moon's shafts now come last). `pics-57/` has the sheets; the steps sheet is from before that last change.
 
 **Moonlight on the crowns** (the lead): a thin line along the tree's top edges, in the tree's own picture, no draw more; full in the moon's light, a
-trace in the evening's (`MoodLook.edgeLight`). Not on the hollow: lit, its flat top read as a ledge. `pics-57/crown-moonlight-*`.
+trace in the evening's (`MoodLook.edgeLight`). `pics-57/crown-moonlight-*`.
+**The hollow's block of trunk** (the "dark square box" at the camp) is solid and its top can be stood on, so it is not hidden: its top corners are
+rounded and its top has the boughs' moss. `pics-57/hollow-*`, on t-direct-57 as it is now, where a bough lies over it.
+**The whole climb, played by the bots** (`logs/climb-5-7-bots.txt`): every bot that passes ends in the moon's light; the light moves at most 0.014 of a
+stop in a frame, once 0.039 (the kid's long fall and its put-back). The adult on Normal runs out of time at 5-7's second storey, with or without this.
+Bots in the engine, not a person's hand, and the light's number, not pictures.
 **Tests:** 185 files that import the light, tree and scenery code, on 88161ebe9: pass 1878, fail 4 (`logs/touched-88161ebe9.txt`). One was mine and is
 cured: `w5OwnRows` 1, the new field `lightFoot` was not named. Three are J4's, red on 262b76e18 without me: `rudeRow` 25 and `treeFold` 1 (the
 walk-under check on toy 5-54), `padsRow` 5 (toy 5-73, the child on Normal is rescued once). Not run: `generality`, `hurtFloor`, `w3Teach32` in gen2.

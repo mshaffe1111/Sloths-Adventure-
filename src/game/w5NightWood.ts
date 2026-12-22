@@ -8,6 +8,7 @@
  */
 import { MOOD_LOOK, type Mix } from './w5LightLook.ts';
 import type { LightMood } from './w5LightRow.ts';
+import { TREE_ARCH } from './backdrop.ts';
 import type { Platform } from './types.ts';
 
 /** the lights a tall picture stands in, from its top (0) to its foot (1) */
@@ -17,6 +18,8 @@ export const NIGHT_WOOD = {
   edge: 84, a: 0.9,
   /** the moonlight along the top edges of crown and bough: how deep (px of the picture), and its colour */
   rim: 9, rimTone: [176, 204, 246],
+  /** how round the hollow's block of trunk is at its two top corners (px of the picture) */
+  round: 26,
   /** the moss: how thick at most over the bough's top and down its face (px), and the widest step between two baked widths */
   up: 3, down: 11, step: 4,
 } as const;
@@ -24,8 +27,8 @@ export const NIGHT_WOOD = {
 /** whether this light changes the wood at all (daylight: as painted) */
 export const woodKey = (light: WoodLight | null): string => (light?.some((q) => MOOD_LOOK[q.mood].wood) ? light.map((q) => `${q.mood}@${q.at.toFixed(3)}`).join('|') : '');
 
-/** the picture in that light, as a canvas of its own size; null with no canvas to draw on. `sky`: its top edges are open to the moon (the
- *  hollow's flat top is not an edge: lit, it read as a ledge) */
+/** the picture in that light, as a canvas of its own size; null with no canvas to draw on. `sky`: its top edges are open to the moon. Without:
+ *  the hollow's block of trunk, solid and stood on (greatTreeArt.ts), whose square top corners are rounded off; its moss is drawBoughMoss's */
 export function nightWood(im: CanvasImageSource, w: number, h: number, light: WoodLight, sky = true): HTMLCanvasElement | null {
   const make = (cw: number, ch: number) => { const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; return cv; };
   if (typeof document === 'undefined') return null;
@@ -56,6 +59,21 @@ export function nightWood(im: CanvasImageSource, w: number, h: number, light: Wo
   c.imageSmoothingQuality = 'high';
   c.drawImage(small, 1, 1, sw - 2, sh - 2, 0, 0, w, h);
   mid.width = small.width = 0;
+  if (!sky) {
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'destination-out';
+    const q = NIGHT_WOOD.round;
+    for (const x of [0, w]) {
+      const into = x ? -q : q;
+      c.beginPath();
+      c.moveTo(x, 0);
+      c.lineTo(x + into, 0);
+      c.quadraticCurveTo(x, 0, x, q);
+      c.closePath();
+      c.fill();
+    }
+    c.globalCompositeOperation = 'source-atop';
+  }
   // (the moon on the top edge of every crown and bough, where the light is the moon's: the wood less itself a little lower, thin over deep, so
   //  it is brightest at the very edge; an upright side has none)
   if (sky && light.some((q) => MOOD_LOOK[q.mood].edgeLight)) {
@@ -78,7 +96,9 @@ export function nightWood(im: CanvasImageSource, w: number, h: number, light: Wo
 }
 
 /** a thin bough he stands on, whole and still (one that shakes or has gone carries no moss) */
-export const mossy = (p: Platform): boolean =>
+/** the block of trunk over the great tree's hollow (direct/lay.ts lays it just as big as TREE_ARCH says): solid, and its top is stood on */
+const hollowBlock = (p: Platform): boolean => p.art === 'kit' && p.width === TREE_ARCH.w && p.height === TREE_ARCH.solid;
+export const mossy = (p: Platform): boolean => hollowBlock(p) ||
   p.height < 50 && (p.type === 'solid' || p.type === 'fragile') && (p.style === 'moss_stone' || p.style === 'log' || p.style === 'branch') && !p.art && !p.push && !p.lily && !p.soil && !p.broken && p.fragileTimer === undefined;
 
 /** how much moonlit moss this light wants on the boughs (0: none) */
