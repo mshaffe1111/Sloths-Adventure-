@@ -576,12 +576,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/w5PropsData.ts#doilyLong",
-  "owner": "w5-pieces helper",
-  "world": "W5",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/w5PropsData.ts#fernStump",
   "owner": "w5-pieces helper",
   "world": "W5",
@@ -805,12 +799,6 @@
  },
  {
   "id": "src/assets/w6to10/props-made/w10b.json#scaffold",
-  "owner": "w10-pieces helper",
-  "world": "W10",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w6to10/props-made/w10b.json#crate",
   "owner": "w10-pieces helper",
   "world": "W10",
   "why": "unused on 2026-10-31 (start of the gate)"
