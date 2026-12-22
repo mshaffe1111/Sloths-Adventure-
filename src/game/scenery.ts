@@ -2411,7 +2411,10 @@ const SPARE_FRAMES = 60;
 const lightIds = (p: LightBackdrop): [string, string] => { const a = `${p.a}@${p.xA}`; return [a, p.xB === null ? a : `${p.b}@${p.xB}`]; };
 function holdLight(world: number, pair: LightBackdrop, k: number, n: number): void {
   light = { world, pair, k, n };
-  for (const gone of keepOnly(world, [pair.a, pair.b])) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
+  holdOnly(world, [pair.a, pair.b]);
+}
+function holdOnly(world: number, stems: string[]): void {
+  for (const gone of keepOnly(world, stems)) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
 }
 
 /** a stage starts: with a light row, `base` is its opening light (its ground and frame keep that look); null: a stage with none */
@@ -2442,7 +2445,12 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
   if (!a && !b) return;
   // (two sets held is the most a level ever holds: meanwhile a strip keeps the one size it is drawn at, not the lighter quality steps' too,
   //  about 23 MB; a step then shows it scaled while the new size is made in slices)
-  if (p.xB !== null && light.n % SPARE_FRAMES === 0) for (const q of [a, b]) if (q) for (const im of [q.far, q.mid, q.near]) if (im) spareFits(im, light.n);
+  if (light.n % SPARE_FRAMES === 0) {
+    // (and no set but the light's own: the general preload, stagePreload.ts, brings in the one the stage's number would play in, and it can
+    //  land after the stage began: 52 MB nothing ever draws)
+    holdOnly(world, [p.a, p.b, want.a, want.b]);
+    if (p.xB !== null) for (const q of [a, b]) if (q) for (const im of [q.far, q.mid, q.near]) if (im) spareFits(im, light.n);
+  }
   // (one of them still on its way: the other stays)
   if (!b) to = 0;
   else if (!a) to = 1;
