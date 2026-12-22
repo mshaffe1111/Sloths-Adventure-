@@ -2240,6 +2240,10 @@ export function groundSoil(banks: readonly Platform[], deep = Math.max(0, ...ban
   return out;
 }
 
+/** how far apart, or one in under the other, two banks' ends may be and still meet: a hand-laid floor runs 2 in under the banks beside it
+ *  (5-9's jelly floor, 1538 under a bank ending at 1540). At "less than 2" the bank did not see it, and its undercut face ran on down
+ *  beside the floor's straight side: a dark slit to the bottom of the view (ENG-STEPFOOT; the same at one foot of 4-5) */
+export const STEP_MEET = 2.01;
 /**
  * The top of the bank p's end steps down to on that side: of the lower banks that meet the end, the HIGHEST, the one that stands against
  * its face (R-165.344, FIX-TAB). The first one in the list was taken: where a step stands on the floor at a wall's foot (1-6's stair of
@@ -2249,7 +2253,7 @@ export function groundSoil(banks: readonly Platform[], deep = Math.max(0, ...ban
 export function stepDownTo(p: Platform, banks: readonly Platform[], side: 'l' | 'r'): number | undefined {
   let y: number | undefined;
   for (const q of banks) {
-    if (q === p || q.y <= p.y + 2 || Math.abs(side === 'l' ? q.x + q.width - p.x : p.x + p.width - q.x) >= 2) continue;
+    if (q === p || q.y <= p.y + 2 || Math.abs(side === 'l' ? q.x + q.width - p.x : p.x + p.width - q.x) > STEP_MEET) continue;
     if (y === undefined || q.y < y) y = q.y;
   }
   return y;
@@ -2271,7 +2275,7 @@ function bankOver(p: Platform, banks: readonly Platform[], right: boolean): Plat
   if (p.soil || p.pit === 'hurt') return undefined;
   let q: Platform | undefined;
   for (const o of banks) {
-    if (o === p || o.soil || o.pit === 'hurt' || o.y >= p.y - 2 || Math.abs(right ? o.x - (p.x + p.width) : o.x + o.width - p.x) >= 2) continue;
+    if (o === p || o.soil || o.pit === 'hurt' || o.y >= p.y - 2 || Math.abs(right ? o.x - (p.x + p.width) : o.x + o.width - p.x) > STEP_MEET) continue;
     if (!q || o.y > q.y) q = o;
   }
   return q;

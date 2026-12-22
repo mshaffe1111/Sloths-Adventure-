@@ -6,7 +6,7 @@
  *   npx tsx tools/engine/stepFoot.ts [--slice i/n]     every shipped stage, layout 1 and 2, both settings: which show it, how many feet
  */
 import '../../src/game/headlessDom.ts';
-import { bankOpen, groundBanks, groundCeilings, insideOutline, setGroundLook, setGroundStacks, setKitWorld, soilOutline, stepDownTo, type BankOpen } from '../../src/game/protoArt.ts';
+import { bankOpen, groundBanks, groundCeilings, insideOutline, setGroundLook, setGroundStacks, setKitWorld, soilOutline, stepDownTo, STEP_MEET, type BankOpen } from '../../src/game/protoArt.ts';
 import { lipShadeRows } from '../../src/game/groundPaint.ts';
 import type { Platform } from '../../src/game/types.ts';
 
@@ -19,7 +19,7 @@ export function stepFeet(w: number, banks: readonly Platform[], min = 60, plant?
     const right = side === 'r', at = stepDownTo(q, banks, side);
     if (q.soil || q.pit === 'hurt' || at === undefined || at - q.y < min) continue;
     const x = right ? q.x + q.width : q.x;
-    const p = banks.find((o) => o !== q && o.y === at && !o.soil && o.pit !== 'hurt' && Math.abs(right ? o.x - x : o.x + o.width - x) < 2);
+    const p = banks.find((o) => o !== q && o.y === at && !o.soil && o.pit !== 'hurt' && Math.abs(right ? o.x - x : o.x + o.width - x) <= STEP_MEET);
     const hq = bankOpen(q, banks, undefined, cs), hp = p && bankOpen(p, banks, undefined, cs);
     // (a side that is closed runs straight down: no face, no notch)
     if (!p || !hq || !hp || !(right ? hq.open.right : hq.open.left)) continue;
