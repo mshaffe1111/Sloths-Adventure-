@@ -157,3 +157,8 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
   answers it at checkpoint (a). The 4-9 lines meet the w5 line later: 2 conflicts (CATALOG-MASTER.csv, lay.ts).
 - 9:18 PM: ENG-BOTS2 REOPENED by its own correction: a THIRD red, tools/inspect/tierBots.test.ts (11 of 200 committed 1-1 runs replay differently on
   4547ea988). Inherited or its own is OPEN; it runs main, base and head now, ahead of the vault's sweep. No re-recording without the lead's ruling.
+- 9:25 PM: tierBots REPORTED: not the bot's; green on main, red on the base 9b8f32205. Cause by bisect: 1726d31af (ENG-SPIRE3, the level check refuses a
+  leap with no air), in with 4-9's line. 1-1 itself identical (3 layouts hashed); the bots' planned route differs. An OPEN FAULT of 4-9's line until
+  every dropped link on 1-1 is flown: none possible = re-record the 11 only; any possible = the check is too strict, to the engine line.
+- RULED: the vault is not blocked by 3-7 kid Easy 2. NEW JOB for 12-22 (live today, REPORTED): a jump pressed 0 or 1 frame past an edge beside a
+  climb's top is eaten by the climb (3-7 x 10,024). Vault sweeps so far: 1-5, 3-9, 4-2 108 of 108 each; 3-7 104 of 108 before and after.
