@@ -1,6 +1,6 @@
 /**
  * TWO HARDER CHAIRS (5-2; ENG-W5C 12-22, the lead's packet after Matt's "we should be building in more difficulty as we go now"): `carry` (the
- * chair hops back with him to where it started) and `lip` (a chair on the ledge over a ladder), in the real engine on toys 5-65 and 5-66,
+ * chair hops back with him to where it started) and `lip` (a chair on the ledge over a ladder), in the real engine on toys 5-98 and 5-99,
  * both settings, from every phase of the beat; and a room's restart that touches nothing of his from outside its box (ENG-W5H's contract).
  */
 import './headlessDom.ts';
@@ -156,9 +156,9 @@ test('lip, faults: no ladder under its edge; its front too near the edge to begi
 });
 
 for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) {
-  test(`${bot} ${s}: through both, unrescued: 5-65, and 5-66 with the ledge's chair starting 60, 110 and 220 px back and the other near and far`, (t) => {
+  test(`${bot} ${s}: through both, unrescued: 5-98, and 5-99 with the ledge's chair starting 60, 110 and 220 px back and the other near and far`, (t) => {
     const r = onChairToy(H.CARRY_TOY, H.carryToyLayout, s, () => castRun(bot, s, H.CARRY_TOY, 1));
-    assert.ok(r.pass && r.rescues === 0, `5-65: ${r.end}, rescues ${r.rescues}`);
+    assert.ok(r.pass && r.rescues === 0, `5-98: ${r.end}, rescues ${r.rescues}`);
     const out: string[] = [];
     for (const gap of [60, 110, 220]) for (const at of [1100, 1500]) {
       let tossed = 0;
@@ -167,7 +167,7 @@ for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[
         firstTimer(H.LIP_TOY, 1, CAST_BOTS[bot][s]!, { cap: 300, dotSetting: true, onFrame: (sim) => { tossed = Math.max(tossed, lipOf(sim).st.tossed); } });
         return castRun(bot, s, H.LIP_TOY, 1);
       });
-      assert.ok(q.pass && q.rescues === 0, `5-66 gap ${gap} at ${at}: ${q.end}, rescues ${q.rescues}, tossed ${tossed}`);
+      assert.ok(q.pass && q.rescues === 0, `5-99 gap ${gap} at ${at}: ${q.end}, rescues ${q.rescues}, tossed ${tossed}`);
       assert.ok(tossed <= 5, `tossed ${tossed} times`);
       out.push(`${gap}/${at}: ${tossed}`);
     }
