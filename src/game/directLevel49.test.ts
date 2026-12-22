@@ -50,6 +50,7 @@ const WORDS = {
   turn: 'Walk on. Her spire turns as you go!',
   fern: 'A fern! Stand still beside it, and it grows.',
   door: 'A door! Slide your thumb up to go through.',
+  glide: 'Jump, jump, then hold the leaf.',
   panel: [['Pokey', "I'm looking down again."], ['Dot', 'Look at the up! The up is nice!']],
   row: ['sprint', 'Nothing Climbs My Cliffs', 'Her spire turns as you climb. Round and round, up to her door.'],
   journal: 'Round and round her spire, all the way up. I only looked down once.',
@@ -71,8 +72,8 @@ test('the registry: 4-9 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
 });
 
-test("the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid", () => {
-  for (const k of ['turn', 'fern', 'door'] as const) {
+test("the words, verbatim: Dot's four teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid", () => {
+  for (const k of ['turn', 'fern', 'door', 'glide'] as const) {
     const rows = DOT_LINES.filter((r) => r[0] === LINE_IDS_49[k]);
     assert.equal(rows.length, 1, `the ${k} line is one row`);
     assert.deepEqual([rows[0][1], rows[0][5]], ['4-9', WORDS[k]]);
@@ -89,9 +90,9 @@ test("the words, verbatim: Dot's three teach lines (one row each), the panel, th
   assert.ok(!(ROAD_STAGES.capuchin as readonly string[]).includes('4-9'), 'no capuchin on the spire: its road card is not met here');
   for (const s of SETTINGS) {
     const says = all(s, 'says');
-    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.turn, true, undefined], [WORDS.fern, true, undefined], [WORDS.door, true, undefined]], `${s}: the lines`);
+    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.turn, true, undefined], [WORDS.fern, true, undefined], [WORDS.door, true, undefined], [WORDS.glide, true, undefined]], `${s}: the lines`);
     // (the game lays only these: none of the old 4-9's hints (hint.4-9.*), no look row's own line)
-    assert.deepEqual((built(s).proto?.hints ?? []).map((h) => h.text), [WORDS.turn, WORDS.fern, WORDS.door], `${s}: the stage's hints`);
+    assert.deepEqual((built(s).proto?.hints ?? []).map((h) => h.text), [WORDS.turn, WORDS.fern, WORDS.door, WORDS.glide], `${s}: the stage's hints`);
     assert.ok(all(s, 'looks').every((l) => !l.say), `${s}: the look down says nothing of its own (the panel holds the lines)`);
     assert.deepEqual(all(s, 'panels').map((p) => p.id), [PANEL_49], `${s}: the one panel`);
     assert.deepEqual(all(s, 'finds').map((f) => [f.id, f.floor]), [[FIND_49, ringY(0)]], `${s}: the snail, early, on the foot`);
@@ -104,7 +105,10 @@ test('the design, in order: the foot, six rings each with its one move and its f
     assert.equal(st.spawn.floor, ringY(0), `${s}: he starts on the foot`);
     assert.ok(START.every((x, i) => i === 0 || x > START[i - 1]), `${s}: the rings start in order round`);
     // (the turn taught on the foot, where he first walks, before anything else)
-    const [turn, fern, door] = all(s, 'says');
+    const [turn, fern, door, glide] = all(s, 'says');
+    // (the glide's line: a must on every help setting, up while he climbs to ring 5, read before its first gap; nothing between)
+    const firstGlide = gapsOf(s, 5)[0], climb5 = all(s, 'climbs').find((c) => c.top === ringY(5) && c.x < START[5])!;
+    assert.ok(glide.warn && glide.x <= climb5.x && firstGlide[0] - climb5.x >= 350 && glide.band![0] < ringY(5) && glide.band![1] > ringY(5) + 200 && glide.band![1] < ringY(4), `${s}: the glide's line up the climb to ring 5, before its first gap`);
     assert.ok(turn.x === TURN_SAY && turn.x > st.spawn.x && turn.x < START[1] && turn.band![0] < ringY(0) && turn.band![1] > ringY(0), `${s}: the turn's line on the foot`);
     // (the fern taught on ring 1's calm ground before the first frond's stand, no gap between)
     const firstFrond = all(s, 'patience')[0];

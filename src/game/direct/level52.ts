@@ -63,7 +63,7 @@ export const FORK_UP = 220;
 const TABLE_CARD = 320;
 /** a line that answers another is laid this far after it (px): nearer than 660, the first one's reading time makes it late and it is dropped
  *  (dotGuide.ts); this far, it is still heard by one who sat down in the first chair with the first line up */
-const PAIR = 840;
+const PAIR = 1110;
 /** a petal floats this far over its floor (lay.ts PETAL_UP): a row's `floor` is its height plus this */
 const PETAL = 34;
 

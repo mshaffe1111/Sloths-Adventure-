@@ -1,0 +1,136 @@
+WHAT 5-4 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 8, 143 s): 2, 10 s in all, 7% of the level
+   x 10658 -> 11695 (y 740 -> 1200): 1028 px, 5.2 s; from jump over a drop to silk line that lets go; in 12 of 12 plays
+   x 14916 -> 15535 (y 682 -> 290): 985 px, 4.4 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       2 (0-3)  target 3: TOO EASY; got there with no put-past 12/12; where: x 10580-10628 33% (soft fall, set back 7); x 7600-7608 29% (soft fall, set back 6); x 14911-14911 14% (soft fall, set back 3)
+   adult     1 (0-2)  target 1: OK; got there with no put-past 12/12; where: x 14911-14911 67% (soft fall, set back 6); x 5695-5947 22% (soft fall, set back 2); x 7600-7600 11% (soft fall, set back 1)
+   child     2 (0-4); got there with no put-past 12/12; where: x 5695-5947 32% (soft fall, set back 8); x 14801-14911 28% (soft fall, set back 7); x 9756-10137 20% (soft fall, set back 5)
+   middle    2 (0-5); got there with no put-past 12/12; where: x 5695-5955 41% (soft fall, set back 11); x 14911-14911 26% (soft fall, set back 7); x 9756-9764 15% (soft fall, set back 4)
+   expert    2 (0-3); got there with no put-past 12/12; where: x 5695-5955 26% (soft fall, set back 5); x 9756-9756 21% (soft fall, set back 4); x 14911-14911 21% (soft fall, set back 4)
+3. THE CRUX (kid and adult): x 14911-14911, 9 tries in 24 plays (soft fall, set back 9); 97% through the level; 2.6 s after the flag or the put-back
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 2, 133.6 s): 6, 34 s in all, 26% of the level
+   x 1155 -> 2875 (y 1002 -> 742): 1664 px, 8.2 s; from swing to swing; in 10 of 12 plays
+   x 5414 -> 6472: 1061 px, 7.2 s; from jump over a drop to on a leaf that folds; in 12 of 12 plays
+   x 7038 -> 7584: 734 px, 3.1 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 7647 -> 8748: 1098 px, 6 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 10676 -> 11695 (y 740 -> 1200): 1010 px, 5.5 s; from jump over a drop to silk line that lets go; in 12 of 12 plays
+   x 14928 -> 15535 (y 682 -> 290): 974 px, 4.1 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-1)  target 0 to 1: OK; got there with no put-past 11/12; where: x 12799-12799 100% (PUT PAST: the bot could not do it 1)
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-1); got there with no put-past 11/12; where: x 6984-6984 100% (PUT PAST: the bot could not do it 1)
+   middle    0 (0-0); got there with no put-past 12/12
+3. THE CRUX (kid and adult): x 12799-12799, 1 tries in 24 plays (PUT PAST: the bot could not do it 1); 61% through the level; 15.3 s after the flag or the put-back
+e adult 1 160 0 0 []
+e adult 2 134 0 0 []
+e adult 3 160 0 0 []
+e adult 4 134 0 0 []
+e adult 5 151 0 0 []
+e adult 6 142 0 0 []
+e adult 7 167 0 0 []
+e adult 8 137 0 0 []
+e adult 9 160 0 0 []
+e adult 10 137 0 0 []
+e adult 11 147 0 0 []
+e adult 12 144 0 0 []
+e child 1 202 0 0 []
+e child 2 169 0 0 []
+e child 3 209 0 0 []
+e child 4 180 0 0 []
+e child 5 196 0 0 []
+e child 6 187 1 1 [6984]
+e child 7 185 0 0 []
+e child 8 172 0 0 []
+e child 9 243 0 0 []
+e child 10 178 0 0 []
+e child 11 193 0 0 []
+e child 12 199 0 0 []
+e kid 1 178 0 0 []
+e kid 2 152 0 0 []
+e kid 3 174 0 0 []
+e kid 4 155 0 0 []
+e kid 5 165 0 0 []
+e kid 6 148 0 0 []
+e kid 7 168 0 0 []
+e kid 8 162 0 0 []
+e kid 9 164 0 0 []
+e kid 10 151 0 0 []
+e kid 11 204 1 1 [12799]
+e kid 12 148 0 0 []
+e middle 1 170 0 0 []
+e middle 2 151 0 0 []
+e middle 3 163 0 0 []
+e middle 4 165 0 0 []
+e middle 5 202 0 0 []
+e middle 6 152 0 0 []
+e middle 7 161 0 0 []
+e middle 8 152 0 0 []
+e middle 9 175 0 0 []
+e middle 10 152 0 0 []
+e middle 11 168 0 0 []
+e middle 12 204 0 0 []
+n adult 1 157 0 0 []
+n adult 2 154 0 1 [7600]
+n adult 3 146 0 0 []
+n adult 4 146 0 1 [14911]
+n adult 5 148 0 1 [14911]
+n adult 6 146 0 2 [5695, 14911]
+n adult 7 154 0 2 [5947, 14911]
+n adult 8 143 0 0 []
+n adult 9 160 0 1 [14911]
+n adult 10 148 0 1 [14911]
+n adult 11 149 0 0 []
+n adult 12 149 0 0 []
+n child 1 214 0 2 [5947, 14911]
+n child 2 224 0 3 [7310, 13357, 14801]
+n child 3 210 0 2 [5947, 13060]
+n child 4 208 0 3 [5703, 5947, 9764]
+n child 5 210 0 4 [5947, 7600, 9756, 14911]
+n child 6 208 0 3 [5695, 9756, 14911]
+n child 7 221 0 0 []
+n child 8 204 0 1 [14911]
+n child 9 219 0 2 [12316, 14911]
+n child 10 206 0 4 [5695, 5947, 9756, 10137]
+n child 11 197 0 1 [14911]
+n child 12 203 0 0 []
+n expert 1 170 0 2 [12363, 13118]
+n expert 2 164 0 3 [5695, 9756, 9756]
+n expert 3 176 0 2 [9138, 14911]
+n expert 4 150 0 0 []
+n expert 5 163 0 2 [5695, 14911]
+n expert 6 150 0 0 []
+n expert 7 218 0 0 []
+n expert 8 154 0 2 [12390, 14911]
+n expert 9 171 0 2 [5955, 12395]
+n expert 10 178 0 1 [14911]
+n expert 11 181 0 2 [9756, 13357]
+n expert 12 164 0 3 [5695, 5947, 9756]
+n kid 1 175 0 3 [7600, 7600, 9756]
+n kid 2 166 0 3 [5695, 10620, 10597]
+n kid 3 169 0 3 [7600, 10628, 10580]
+n kid 4 163 0 2 [10584, 14911]
+n kid 5 169 0 2 [7600, 14911]
+n kid 6 172 0 1 [14911]
+n kid 7 161 0 2 [5695, 9756]
+n kid 8 161 0 2 [7608, 10620]
+n kid 9 178 0 1 [10597]
+n kid 10 155 0 0 []
+n kid 11 172 0 1 [7600]
+n kid 12 169 0 1 [12308]
+n middle 1 171 0 2 [5695, 14911]
+n middle 2 174 0 3 [5695, 5947, 9756]
+n middle 3 173 0 1 [14911]
+n middle 4 168 0 2 [5695, 5955]
+n middle 5 161 0 1 [13365]
+n middle 6 159 0 2 [5695, 14911]
+n middle 7 177 0 3 [5695, 9756, 14911]
+n middle 8 176 0 5 [5947, 5947, 9764, 14911, 14911]
+n middle 9 176 0 1 [10520]
+n middle 10 179 0 3 [5695, 9764, 13132]
+n middle 11 166 0 0 []
+n middle 12 174 0 4 [5695, 10544, 13208, 14911]
