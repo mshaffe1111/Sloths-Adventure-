@@ -2,7 +2,7 @@
  * Stills of 5-1'S OTHER PIECES (ENG-W5B) on the real page at phone size, upright 390x844 and sideways 844x390, 2x, from their toys:
  *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows> [port] [easy]
  * (softshoot.mjs's harness.) Each shot's line: his place and the piece's state.
- *   trolley (5-83)  rolling; stopped with its seat out; him sat in its seat; him on its top; home, half seen behind the ferns
+ *   trolley (5-83)  rolling; stopped with its seat out; him walked into it (on bark); him standing on its seat; him sat in its seat; him on its top; home, half seen behind the ferns
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -143,6 +143,9 @@ const SCENES = {
     const seat = await h.read(() => { const e = window.__engine(); const v = e.w5.trolleyView[0]; const q = e.platforms.find((p) => p.id === v.tr.seatId); return { x: q.x, y: q.y }; });
     await h.read((q) => { const p = window.__engine().player; Object.assign(p, { x: q.x + 12, y: q.y, vx: 0, vy: 0, grounded: true }); }, seat);
     await h.key('ArrowRight', 60);
+    // 2c: standing on the cushion, before he sits (drawn 3 px into it, the lead 12-21: he floated over it)
+    await h.step(130);
+    await h.shot('2c-him-standing-on-its-seat', st);
     for (let i = 0; i < 30 && (await h.read(() => window.__engine().w5.softNow.phase)) !== 'held'; i++) await h.step(100);
     await h.step(600);
     await h.shot('3-him-sat-in-its-seat', st);
