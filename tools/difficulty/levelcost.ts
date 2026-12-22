@@ -21,8 +21,8 @@ import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import os from 'node:os';
 import '../../src/game/headlessDom.ts';
-import { CAST_BOTS } from '../inspect/castBots.ts';
-import { firstTimer } from '../inspect/firsttimer.ts';
+import { CAST_BOTS, realInputOf, type CastInput } from '../inspect/castBots.ts';
+import { firstTimer, taughtBefore } from '../inspect/firsttimer.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { withFixtureConfig, type RealPlay } from '../../src/game/realPlay.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
@@ -127,6 +127,12 @@ const routeOf = (setting: string): unknown => {
   }), { x: c[c.length - 1].x, y: c[c.length - 1].y }];
 };
 
+/** the moves he brings: from World 5 on every player has the jump, the second jump and the leaf (taught worlds ago). The bots' own list reads only this
+ *  world's earlier lines (firsttimer.ts taughtBefore), and the new levels do not teach them again: without this 5-3's kid has no second jump (the lead, 12-22) */
+// (--no-leaf: on 5-4 and 5-7 the bots open it at every let-go and sail over the leaves they should land on, a bot fault, ENG-BOTS2's to cure)
+const HAS = ['double', 'jump', ...(process.argv.includes('--no-leaf') ? [] : ['glide'])];
+const knowsOf = (stage: string, setting: 'normal' | 'easy') => (parseInt(stage, 10) >= 5 ? { knows: [...new Set([...taughtBefore(stage, setting), ...HAS])] } : {});
+
 /** one bot's run, watched */
 function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: number): Run {
   const lost: Lost[] = [], straight: Straight[] = [], asks: Run['asks'] = [], way: Run['way'] = [];
@@ -156,7 +162,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     lost.push({ t: +t.toFixed(1), x: Math.round(x), y: Math.round(y), why, since: +(t - safe).toFixed(1), ...(room !== undefined ? { room } : {}) });
   };
   const id = unlisted ? TOY : stage, route = routeOf(setting);
-  const play = () => firstTimer(id, seed, CAST_BOTS[bot][setting]!, { ...(route ? { route } : {}), cap: 1200, dotSetting: true, onFrame: (sim: RealPlay, bot: Any) => {
+  const play = () => firstTimer(id, seed, CAST_BOTS[bot][setting]!, { ...(route ? { route } : {}), ...knowsOf(stage, setting), ...(realInputOf(INPUT) !== undefined ? { realInput: realInputOf(INPUT) } : {}), cap: 1200, dotSetting: true, onFrame: (sim: RealPlay, bot: Any) => {
     const e = sim.e as Any, p = e.player, t = sim.t, plats = sim.platforms as unknown as P[];
     time = t;
     if (t - (way[way.length - 1]?.[2] ?? -1) >= 0.5) way.push([Math.round(p.x), Math.round(p.y), +t.toFixed(1)]);
@@ -232,6 +238,9 @@ const range = (q: string): number[] => q.split(',').flatMap((p) => { const [a, b
 const median = (v: number[]): number => { const s = [...v].sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0; };
 const stage = process.argv[2];
 if (!stage || stage.startsWith('--')) throw new Error('usage: npx tsx tools/difficulty/levelcost.ts <level, 5-4> [--seeds 1-12] [--bots kid,adult] [--setting normal|easy] [--par 4] [--asks]');
+/** how his presses reach the game: the phone's touch layer (the game is a phone game; the lead, 12-22), or exact keys */
+const INPUT: CastInput = ({ touch: 'touch', keys: 'fake' } as Record<string, CastInput>)[arg('--input', 'touch')!];
+if (!INPUT) throw new Error('--input touch or keys');
 await ownWay(stage);
 const work = arg('--work');
 if (work) {
@@ -245,7 +254,7 @@ for (const setting of ['normal', 'easy']) if (!only || only === setting) for (co
 const par = Math.min(jobs.length, Number(arg('--par', String(Math.max(1, os.cpus().length)))));
 const runs: Run[] = [], errs: string[] = [];
 await Promise.all(Array.from({ length: par }, (_, i) => new Promise<void>((res) => {
-  const ch = spawn(process.execPath, ['--import', 'tsx', path.resolve(process.argv[1]), stage, '--work', jobs.filter((_j, k) => k % par === i).join(',')], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const ch = spawn(process.execPath, ['--import', 'tsx', path.resolve(process.argv[1]), stage, '--input', arg('--input', 'touch')!, ...(process.argv.includes('--no-leaf') ? ['--no-leaf'] : []), '--work', jobs.filter((_j, k) => k % par === i).join(',')], { stdio: ['ignore', 'pipe', 'pipe'] });
   let buf = '', err = '';
   ch.stdout.on('data', (d) => (buf += d)); ch.stderr.on('data', (d) => (err += d));
   ch.on('close', (code) => { for (const l of buf.split('\n')) if (l.startsWith('{')) runs.push(JSON.parse(l)); if (code) errs.push(err.trim().split('\n').slice(-6).join('\n')); res(); });
@@ -270,7 +279,7 @@ function spots(rs: Run[]): Array<{ x0: number; x1: number; n: number; why: strin
 /** how many of the tries lost were a storey to climb again */
 const storeys = (R: Run[]): string => { const n = R.reduce((a, r) => a + r.lost.filter((q) => q.why.startsWith('a storey')).length, 0); return n ? `, of ${R.reduce((a, r) => a + r.lost.length, 0)} in all ${n} a storey climbed again` : ''; };
 const rows: Any[] = [];
-console.log(`WHAT ${stage} COSTS: ${runs.length} plays, seeds ${arg('--seeds', '1-12')}, castBots' bots in the real engine`);
+console.log(`WHAT ${stage} COSTS: ${runs.length} plays, seeds ${arg('--seeds', '1-12')}, castBots' bots in the real engine, ${INPUT === 'touch' ? "on the phone's touch layer" : 'on exact keys'}${process.argv.includes('--no-leaf') ? ', without the leaf' : ''}`);
 if (unlisted) console.log(`(${stage} is not in registry.ts yet: its own layout and its own marked way, laid on toy ${TOY})`);
 else if (!DIRECT_LEVELS[stage]) console.log(`!! ${stage} IS NOT IN src/game/direct/registry.ts HERE: this is the OLD rolled stage, not your hand-made one`);
 for (const setting of ['normal', 'easy']) {

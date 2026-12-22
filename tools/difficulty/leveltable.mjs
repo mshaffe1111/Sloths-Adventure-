@@ -51,20 +51,31 @@ for (const lv of levels) {
   if (sets.length) for (const n of layAll(sets[best])) notes.push(`- ${lv}: ${n} does not go on this head: measured without it`);
   fs.copyFileSync(path.join(root, 'tools/difficulty/levelcost.ts'), path.join(wt, 'tools/difficulty/levelcost.ts'));
   const f = path.join(wt, 'row.tmp.jsonl'), t0 = Date.now();
-  fs.rmSync(f, { force: true });
-  const run = spawnSync(process.execPath, ['--import', 'tsx', 'tools/difficulty/levelcost.ts', lv, '--seeds', seeds, '--row', f], { cwd: wt, encoding: 'utf8', maxBuffer: 1 << 26 });
-  fs.writeFileSync(path.resolve(dir, `${lv}.txt`), `${head}\n${run.stdout}${run.stderr}\nEXIT ${run.status}\n`);
-  if (run.status) { rows.push({ stage: lv, head, broke: run.stderr.trim().split('\n').slice(-1)[0] }); continue; }
-  for (const l of fs.readFileSync(f, 'utf8').trim().split('\n')) rows.push({ ...JSON.parse(l), head });
-  fs.rmSync(f, { force: true });
+  /** one run of levelcost there; its rows, or what broke */
+  const cost = (input, more, name) => {
+    fs.rmSync(f, { force: true });
+    const run = spawnSync(process.execPath, ['--import', 'tsx', 'tools/difficulty/levelcost.ts', lv, '--seeds', seeds, '--input', input, '--row', f, ...more], { cwd: wt, encoding: 'utf8', maxBuffer: 1 << 26 });
+    fs.writeFileSync(path.resolve(dir, name), `${head}\n${run.stdout}${run.stderr}\nEXIT ${run.status}\n`);
+    if (run.status) return { broke: run.stderr.trim().split('\n').slice(-1)[0] };
+    const got = fs.readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    fs.rmSync(f, { force: true });
+    return { got };
+  };
+  const leaf = arg('--no-leaf-on', '').split(',').includes(lv) ? ['--no-leaf'] : [];
+  // (touch is the table; exact keys beside it, on Normal)
+  const touch = cost('touch', leaf, `${lv}.txt`), keys = touch.got ? cost('keys', ['--setting', 'normal', ...leaf], `${lv}-keys.txt`) : {};
+  if (!touch.got) { rows.push({ stage: lv, head, broke: touch.broke }); continue; }
+  if (leaf.length) notes.push(`- ${lv} is played WITHOUT the leaf: with it the bots sail over the leaves they should land on, a bot fault (ENG-BOTS2 has it), not the level's`);
+  if (keys.broke) notes.push(`- ${lv}: on keys it BROKE: ${keys.broke}`);
+  for (const q of touch.got) rows.push({ ...q, head, keys: keys.got?.find((k) => k.setting === q.setting)?.tries });
   console.error(`${lv} ${head.slice(0, 9)} ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 const tt = (t) => (t[0] === t[1] ? `${t[0]}` : `${t[0]}-${t[1]}`);
-const cell = (q) => { if (!q) return '-'; const T = q.target; return `${q.m}${T ? ` [${tt(T)}]${q.short ? '' : q.m < T[0] - 0.5 ? ' LOW' : q.m > T[1] + 0.5 ? ' HIGH' : ''}` : ''}${q.up ? `, ${q.up} of ${q.all} climbs` : ''}${q.short ? ` (${q.short} of ${q.of} DID NOT GET THERE)` : ''}${q.past ? ` (${q.past} put past)` : ''}`; };
+const cell = (q, k) => { if (!q) return '-'; const T = q.target; return `${q.m}${T ? ` [${tt(T)}]${q.short ? '' : q.m < T[0] - 0.5 ? ' LOW' : q.m > T[1] + 0.5 ? ' HIGH' : ''}` : ''}${q.up ? `, ${q.up} of ${q.all} climbs` : ''}${q.short ? ` (${q.short} of ${q.of} DID NOT GET THERE)` : ''}${q.past ? ` (${q.past} put past)` : ''}${k ? ` / keys ${k.m}` : ''}`; };
 const bar = (v) => (v === undefined ? '-' : v ? 'PASS' : '**RED**');
 const out = [`Heads: ${[...new Map(rows.map((q) => [q.stage, q.head.slice(0, 9)]))].map(([a, b]) => `${a} ${b}`).join(', ')}.${bots ? ` Bots: ${bots}.` : ''}`, ''];
 for (const s of ['normal', 'easy']) {
-  out.push(`${s.toUpperCase()}, seeds ${seeds}: tries lost a play are medians, the target in [ ]; "climbs" = of all the tries lost, those that were a storey to climb again; "put past" = plays where the bot had to be lifted past a spot`, '',
+  out.push(`${s.toUpperCase()}, seeds ${seeds}: played on the phone's touch layer; tries lost a play are medians, the target in [ ]; "climbs" = of all the tries lost, those that were a storey to climb again; "put past" = plays where the bot had to be lifted past a spot`, '',
     `| level | head | straight | longest | kid | adult | child | middle |${s === 'normal' ? ' expert |' : ''} crux at | from its flag | share |${s === 'normal' ? ' slow child at most 8, put past in 1 of 12 | crux at 60% or later |' : ' at most 35% straight, no run over 6 s |'}`, `|---|---|---|---|---|---|---|---|${s === 'normal' ? '---|' : ''}---|---|---|${s === 'normal' ? '---|---|' : '---|'}`);
   for (const lv of levels) {
     const r = rows.find((q) => q.stage === lv && (q.none || q.broke || q.setting === s));
@@ -72,7 +83,7 @@ for (const s of ['normal', 'easy']) {
     const h = r.head.slice(0, 9);
     if (r.none || r.broke) { out.push(`| ${lv} | ${h} | ${r.none ? 'not registered yet: nothing to measure' : `BROKE: ${r.broke}`} |${' |'.repeat(s === 'normal' ? 11 : 9)}`); continue; }
     const c = r.crux;
-    out.push(`| ${lv} | ${h} | ${r.straight}% (${r.runs}) | ${r.longest ? `${r.longest.s} s, x ${r.longest.x0}-${r.longest.x1}` : 'none'} | ${['kid', 'adult', 'child', 'middle', ...(s === 'normal' ? ['expert'] : [])].map((b) => cell(r.tries[b])).join(' | ')} | ${c ? `${c.at}%, ${c.room ? `room ${c.room}` : `x ${c.x0}`}` : 'none'} | ${c ? `${c.since} s` : '-'} | ${c ? `${c.share}%${c.share > 50 && c.n > 3 ? ' OVER HALF' : ''}` : '-'} | ${s === 'normal' ? `${bar(r.bars.child)} | ${bar(r.bars.crux)}` : bar(r.bars.straight)} |`);
+    out.push(`| ${lv} | ${h} | ${r.straight}% (${r.runs}) | ${r.longest ? `${r.longest.s} s, x ${r.longest.x0}-${r.longest.x1}` : 'none'} | ${['kid', 'adult', 'child', 'middle', ...(s === 'normal' ? ['expert'] : [])].map((b) => cell(r.tries[b], r.keys?.[b])).join(' | ')} | ${c ? `${c.at}%, ${c.room ? `room ${c.room}` : `x ${c.x0}`}` : 'none'} | ${c ? `${c.since} s` : '-'} | ${c ? `${c.share}%${c.share > 50 && c.n > 3 ? ' OVER HALF' : ''}` : '-'} | ${s === 'normal' ? `${bar(r.bars.child)} | ${bar(r.bars.crux)}` : bar(r.bars.straight)} |`);
   }
   out.push('');
 }
