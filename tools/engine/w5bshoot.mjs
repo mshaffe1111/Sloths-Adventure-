@@ -1,6 +1,6 @@
 /**
  * Stills of 5-1'S OTHER PIECES (ENG-W5B) on the real page at phone size, upright 390x844 and sideways 844x390, 2x, from their toys:
- *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows|own|meet|voice|figure|cup> [port] [easy]
+ *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows|own|meet|voice|figure|cup|seam> [port] [easy]
  * (A server already on the port is used, and `ORIENT=upright`, `sideways` or `small` (320x782) takes one way only: keep one server up, run the two ways at once.)
  * (softshoot.mjs's harness.) Each shot's line: his place and the piece's state.
  *   trolley (5-83)  rolling; stopped with its seat out; him walked into it (on bark); him standing on its seat; him sat in its seat; him on its top; home, half seen behind the ferns
@@ -20,7 +20,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', cup: '5-85', voice: '5-98', figure: '5-98', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', cup: '5-85', seam: '5-4', voice: '5-98', figure: '5-98', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
 const toyId = TOYS[toyName];
 
 const up = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.ok, () => false);
@@ -200,6 +200,16 @@ const SCENES = {
       max = Math.max(max, Math.abs(s.lean));
     }
     await h.shot('cup-3-still', st);
+  },
+  /** ENG-W5T: the Seamstress where the engine's own stages have her (5-4), at her sheet, knitting: two moments */
+  async seam(h) {
+    const m = await h.read(() => window.__engine().currentStage.proto.w5.seamstresses?.[0]);
+    if (!m) throw new Error('no Seamstress on this stage');
+    await h.read(() => { for (const q of window.__engine().currentStage.proto.hints) q.shown = true; });
+    await h.stand(m.x - 150, m.y, 1500);
+    await h.shot('seam-1-knitting', () => h.read(() => document.querySelector('.dg-bub.in p')?.textContent ?? 'no card'));
+    await h.step(450);
+    await h.shot('seam-2-needles-on');
   },
   /** ENG-W5T: figures in the scene: Pokey beside her and in front of her, two moments of her knitting, and the smaller butler */
   async figure(h) {

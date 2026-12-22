@@ -16,8 +16,10 @@ export interface Figure { name: FigureName; x: number; y: number; dir: 1 | -1; s
 /** a figure's row on a beat */
 export interface FigureRow { name: FigureName; x: number; floor: number; /** 1 right, -1 left (toward the spawn's side unless said) */ facing?: 1 | -1; /** how tall (px); her own height unless said */ size?: number }
 
-/** how small and how tall a figure may be drawn, as parts of her painting's own size: past these it is a smudge, or soft */
-export const FIGURE_SCALE = { min: 0.6, max: 1.3 } as const;
+/** the smallest each may be drawn (px): the Seamstress never under her own height, or on a small phone her web reads as a chair (QA v200) */
+export const FIGURE_MIN: Readonly<Record<FigureName, number>> = { seamstress: 124, butler: 64 };
+/** and the tallest, as a part of her painting's own size: past it the painting is soft */
+export const FIGURE_MAX = 1.3;
 /** ground she needs each side of her feet's middle (px) */
 const FEET = 24;
 
@@ -28,8 +30,8 @@ export function figureFaults(figures: readonly Figure[], platforms: readonly Pla
     const at = `the ${f.name} at ${f.x}`;
     if (!Object.hasOwn(FIGURE_H, f.name)) { out.push(`no painted figure '${f.name}' (${Object.keys(FIGURE_H).join(', ')})`); continue; }
     if (f.dir !== 1 && f.dir !== -1) out.push(`${at}: she faces 1 (right) or -1 (left), not ${f.dir}`);
-    const k = f.size / FIGURE_H[f.name];
-    if (!(k >= FIGURE_SCALE.min && k <= FIGURE_SCALE.max)) out.push(`${at}: ${f.size} px tall (${Math.ceil(FIGURE_H[f.name] * FIGURE_SCALE.min)} to ${Math.floor(FIGURE_H[f.name] * FIGURE_SCALE.max)}: her painting is ${FIGURE_H[f.name]})`);
+    const max = Math.floor(FIGURE_H[f.name] * FIGURE_MAX);
+    if (!(f.size >= FIGURE_MIN[f.name] && f.size <= max)) out.push(`${at}: ${f.size} px tall (${FIGURE_MIN[f.name]} to ${max})`);
     if (!platforms.some((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && Math.abs(q.y - f.y) < 1 && f.x - FEET >= q.x && f.x + FEET <= q.x + q.width)) out.push(`${at}: no floor under her at ${f.y}`);
   }
   return out;
