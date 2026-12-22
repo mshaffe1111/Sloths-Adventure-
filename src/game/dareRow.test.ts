@@ -93,6 +93,20 @@ test('waking at a post, or coming down on it, with a finger held down takes noth
   assert.equal(eng(r).checkpoint.x, POSTS_ROW.a);
 });
 
+test('picking, he stands beside the post, facing it, from whichever side he came; standing there or walking by, nobody is moved', () => {
+  for (const [from, side] of [[0, -1], [-14, -1], [20, 1]] as const) {
+    const r = play(POSTS_TOY, 'normal');
+    r.stand(POSTS_ROW.a + from, G); run(r, 0.8);
+    assert.equal(Math.round(r.p.x), POSTS_ROW.a + from, 'standing');
+    run(r, 0.7, { down: true });
+    assert.equal(dare(r).count.picked, 0);
+    assert.ok(Math.abs(r.p.x - POSTS_ROW.a - side * 27) < 3, `from ${from}: at ${Math.round(r.p.x - POSTS_ROW.a)}`);
+    assert.equal(r.p.facing, -side);
+    run(r, 0.5, { down: true });
+    assert.equal(dare(r).count.picked, 1);
+  }
+});
+
 test('Easy: a taken post saves him once more, then no more', () => {
   const r = play(POSTS_TOY, 'easy');
   r.stand(POSTS_ROW.a, G); run(r, 0.4);
@@ -241,6 +255,16 @@ test('restartRoom: the pots in the box start again, those outside go on, and no 
   takeAt(q, POSTS_ROW.a);
   dare(q).restartRoom({ x0: 0, x1: 9000, y0: 0, y1: 9000 }, 0);
   assert.equal(dare(q).count.picked, 1);
+});
+
+test('the steam\'s card leaves as soon as he has ridden once, not before', () => {
+  const r = play(STEAM_TOY, 'normal'), gone: string[] = [];
+  (r.e as unknown as { callbacks: { onGuide?: (t: string, ms: number, passed?: boolean) => void } }).callbacks.onGuide = (t, _ms, passed) => { if (passed) gone.push(t); };
+  r.stand(STEAM_ROW.x, STEAM_ROW.hollow); run(r, 1);
+  r.frame({ press: true, jump: true }); run(r, 0.5, { jump: true });
+  assert.deepEqual(gone.filter((t) => t === DARE_TEACH.warmSteam), [], 'only just up');
+  run(r, 2.5, { jump: true });
+  assert.deepEqual(gone.filter((t) => t === DARE_TEACH.warmSteam), [DARE_TEACH.warmSteam], `once (${Math.round(r.p.y)})`);
 });
 
 test('Dot says each line where its piece comes into view, the words held once, each a thing of its own', () => {
