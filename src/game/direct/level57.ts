@@ -201,7 +201,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       sleepers: [{ x: q.x(1645), floor: q.y(-10), face: q.back }],
       steam: [{ x: q.x(2100), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}), ...(easy ? { breath: { rest: 3 } } : {}) }],
       petals: [...q.pet([520], 90), ...q.hi([790], 110), ...q.hi([1000], 100), ...q.hi([1215], 100), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
-      flags: q.flag(280, 1480),
+      lights: [{ kind: 'lantern', x: q.x(890), floor: q.y(205) }], flags: q.flag(280, 1480),
     }));
 
   // 6 THE WATCH: boughs that crumble, or the stair to the lookout's perch, and the lookout on it, asleep at his post
@@ -221,7 +221,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     (q) => ({
       sleepers: [{ x: q.x(285), floor: q.y(235 - 480), face: q.back }, { x: q.x(1010), floor: q.y(-158), face: q.back }], stumps: [{ x: q.x(1420), floor: q.y(-158), id: 'hid' }],
       petals: [...q.pet([508], 90), ...q.pet([880], 90), ...q.pet([1040], 100), ...q.pet([1200], 100), ...q.pet([1695], 90), ...q.pet([2000], 90)],
-      flags: q.flag(340, 2260),
+      lights: [{ kind: 'lantern', x: q.x(2330), floor: q.y(0) }], flags: q.flag(340, 2260),
     }));
 
   // 8 THE TURN AND THE CAMP: storey 3's picture; the ledge would have taken him over the camp. The net down behind the sleepers, or the vine
@@ -257,11 +257,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1030), floor: q.y(0), side: q.on, id: 'again' }], petals: [...q.pet([636], 100), ...q.pet([915], 100), ...q.pet([1330], 100)], lights: [{ kind: 'lantern', x: q.x(970), floor: q.y(0) }], flags: q.flag(200, 1650) }));
   // 11 THE TOP BOUGH, past the crux: it lifts out over the valley, a walk
   storey('11 the top bough', 1910, [[96, 560, 0], ...bend([560, 0], [900, 60]), [900, 2150, 60]], [],
-    (q) => { marks.exit = { x: q.x(1900), y: q.y(60) }; return { petals: [...q.pet([1500])], pads: [{ id: 'crux', at: ([[378, 385, 1], [554, 430, 3], [730, 475, 5]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h - 850), n })) }], says: [q.say(1000, 60, 'Dot', 'top')], flags: q.flag(470) }; });
+    (q) => { marks.exit = { x: q.x(1900), y: q.y(60) }; return { petals: [...q.pet([1500])], pads: [{ id: 'crux', at: ([[378, 385, 1], [554, 430, 3], [730, 475, 5]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h - 850), n })) }], says: [q.say(1000, 60, 'Dot', 'top')], lights: [{ kind: 'lantern', x: q.x(1250), floor: q.y(60) }], flags: q.flag(470) }; });
 
   return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 60, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true,
-      // (one stop: the road folds back over the same x, the evening does not come and go; the forest floor is left below him)
-      light: [{ x: 0, mood: 'evening' }], crown: { from: 340, over: 420 }, beats } };
+      // (the light goes by how high he is, ENG-LIGHT's row, the lead's yes 12-22: warm at the foot, night in the middle, the moon at the door)
+      light: [{ x: 0, mood: 'dusk' }, { x: 1560, mood: 'evening' }, { x: 5000, mood: 'moon' }], lightBy: 'height', crown: { from: 340, over: 420 }, beats } };
 }
 const N = build57('normal'), E = build57('easy');
 export const MARKS_57: Record<Setting, Marks57> = { normal: N.marks, easy: E.marks };
