@@ -2,8 +2,8 @@
  * World 5's two looks (the lead, 12-22). Read from what drawProtoScene draws: every picture is traced to its sheet and frame.
  *  - A high bank over a yard keeps its own painted earth end: the kit's root wall (a beige trunk, 230 wide, cut flat at its foot) stood out
  *    past the far end of a narrower bank (5-1, 5-4). Every other world keeps its wall.
- *  - A bough that breaks shows it before he stands on it: the dry, cracked bough in World 5 (which borrows World 1's log), each later
- *    world's own painted cracked piece; Worlds 1 to 4 as ever. Its crumbs drop once he lands, not before.
+ *  - A bough that breaks shows it before he stands on it: the dry, cracked bough in World 5 (which borrows World 1's log); every other
+ *    world as ever, until it is rebuilt and joins SHOWS_BREAK. Its crumbs drop once he lands, not before.
  *   npx tsx --test src/game/w5Looks.test.ts
  */
 import './headlessDom.ts';
@@ -58,7 +58,7 @@ test("a high bank over a yard: World 5 keeps its own earth end, never the root w
   }
 });
 
-test('a bough that breaks shows it at rest from World 5 on, by a picture of its own; a solid one beside it does not', async () => {
+test('a bough that breaks shows it at rest in World 5, by a picture of its own; a solid one beside it does not; every other world is as it was', async () => {
   const solid = P(1, 200, 500, 160, 24, { style: 'branch' }), brk = P(2, 500, 500, 160, 24, { style: 'branch', type: 'fragile' });
   for (let w = 1; w <= 10; w++) {
     if (w === 4) continue; // (its shelves are cut from its ground sheet: lipShelf.test.ts)
@@ -66,10 +66,14 @@ test('a bough that breaks shows it at rest from World 5 on, by a picture of its 
     const whole = own ? KIT_FRAMES[w]!.branch! : PROTO_FRAMES.branch, creak = own ? KIT_FRAMES[w]!.branchCreak! : PROTO_FRAMES.branchCreak;
     const a = (await scene(w, [solid])).draws, b = (await scene(w, [brk])).draws;
     assert.ok(a.some((d) => inside(d, sheet, whole)) && !a.some((d) => d.src.includes('dry-bough')), `world ${w}: the solid bough is its whole picture`);
-    if (w < 5) assert.ok(b.some((d) => inside(d, sheet, whole)), `world ${w}: as it always was`);
-    else {
-      assert.ok(!b.some((d) => inside(d, sheet, whole)), `world ${w}: the one that breaks is not drawn whole`);
-      assert.ok(b.some((d) => (w === 5 ? inside(d, 'dry-bough', D.DRY_FRAMES.bough) : inside(d, sheet, creak))), `world ${w}: it shows its cracks`);
+    if (w !== 5) {
+      const key = (ds: Draw[]) => ds.map((d) => [d.src, d.x, d.y, d.w, d.h]);
+      assert.deepEqual(key(b), key(a), `world ${w}: at rest as it always was`);
+      const landed = await scene(w, [{ ...brk, fragileTimer: 0.8 }]);
+      assert.ok(landed.draws.some((d) => inside(d, sheet, creak)) && landed.chips === 0, `world ${w}: its creak once he stands on it, no crumbs`);
+    } else {
+      assert.ok(!b.some((d) => inside(d, sheet, whole)), 'the one that breaks is not drawn whole');
+      assert.ok(b.some((d) => inside(d, 'dry-bough', D.DRY_FRAMES.bough)), 'it shows its cracks');
     }
   }
 });

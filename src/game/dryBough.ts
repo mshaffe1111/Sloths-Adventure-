@@ -2,7 +2,7 @@
  * THE DRY BOUGH: a bough that will break, told by its shape before he stands on it (the lead, 12-22: World 5's crumbling boughs were the
  * same painted log as its solid ones). Pale dry wood, no moss, two clear cracks, one splintered end, and its two broken halves: one small
  * sheet made by tools/art/w5/dry_bough.py from World 1's painted log, for a world that borrows that log (protoArt.ts drawBranchArt). A
- * world whose own kit has a painted creaking piece shows that one from the start instead. Loaded with a stage that lays one
+ * world in SHOWS_BREAK whose own kit has a painted creaking piece shows that one from the start instead. Loaded with a stage that lays one
  * (stageManifest.ts 'dry-bough').
  */
 import { trackAtlas } from './atlasLoader.ts';
@@ -17,8 +17,9 @@ export const DRY_FRAMES = {
 } as const;
 export type DryFrame = keyof typeof DRY_FRAMES;
 
-/** the worlds whose breaking pieces show it from the start (World 5 on, the lead 12-22; the worlds before it teach it as they always have) */
-export const SHOWS_BREAK: ReadonlySet<number> = new Set([5, 6, 7, 8, 9, 10]);
+/** the worlds whose breaking pieces show it from the start. World 5 alone for now: Worlds 6 to 10 have their own painted cracked piece and
+ *  each joins this set when it is rebuilt (the lead, 12-22: no live stage changes its look in a World 5 release) */
+export const SHOWS_BREAK: ReadonlySet<number> = new Set([5]);
 /** a thin piece that breaks under him and is drawn as a bough (not a World 7 tile, and not a cookie or a doily, which draw themselves) */
 export const breaks = (p: { type?: string; crumbleAfter?: number; art?: unknown; height?: number }): boolean => p.type === 'fragile' && p.crumbleAfter === undefined && !p.art && (p.height ?? 0) < 50;
 

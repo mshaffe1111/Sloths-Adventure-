@@ -2832,7 +2832,7 @@ export function drawProtoScene(
         st.brokeAt.delete(p.id);
         // (a creaking limb, World 1's: 1-2's rotten wood, 1-4's limbs, 1-5's snap twigs, shows its creaking crack before he steps on it:
         // a kid has to see it will break, STAGE-RULES §5b item 3)
-        // (and from World 5 on every bough that breaks: its cracked picture from the start, shaking and dropping crumbs once he lands)
+        // (and in a world of SHOWS_BREAK every bough that breaks: its cracked picture from the start, shaking and dropping crumbs once he lands)
         if (showsBreak(p) && p.fragileTimer !== undefined) {
           const [dx, dy] = breakShake(p, t);
           ctx.save();
