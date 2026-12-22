@@ -21,6 +21,7 @@ import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLay
 import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
+import { GuideQueue, hushAll, type GuideLine } from './dotGuide.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
 
@@ -324,37 +325,40 @@ test("a line may wait on the small light gone: said then and not before; refused
   assert.throws(() => onToy(MOON_TOY, (s) => with_(moonToyLayout(s)), 'normal', () => 0), /moon:light-gone/);
 });
 
-test('THE QUIET: from his first step off the lip to the last step every card is held and nothing pops up, standing or walking; what is up closes as he steps off and as he comes to the flower; after it they are free. PLANTED, no quiet, RED', () => {
-  const L = (s: Setting) => { const l = walkOnToyLayout(s); l.beats[1].says = [{ x: WALKON_ROW.great - 420, text: 'A story card.', story: 'Dot' }, { x: WALKON_ROW.lip + 400, text: 'A tip on the way.' }]; return l; };
-  const flown = (quiet: boolean) => onToy(WALKON_TOY, L, 'normal', (sim, w5) => {
-    if (!quiet) Object.defineProperty(w5, 'quiet', { value: false });
-    const e = sim.e as unknown as { guideView(o: object): { storyPanel?: boolean }; addFloatingText(t: string, x: number, y: number, c: string): void; floatingTexts: Array<{ text: string }>; callbacks: { onGuide?: (t: string, s: number, ...r: unknown[]) => void } };
-    // (the engine's own: RealPlay leaves the pop-ups out)
+test('THE QUIET, in Dot\'s own queue: the card he comes with closes at the flower; from his first step off the lip to the last step nothing is up, nothing starts, nothing pops up, walking or standing, and nothing sent there is said after. PLANTED, no quiet, RED', () => {
+  const flown = (quiet: boolean) => onToy(WALKON_TOY, walkOnToyLayout, 'normal', (sim, w5) => {
+    if (!quiet) { Object.defineProperty(w5, 'quiet', { value: false }); Object.defineProperty(w5, 'hushAll', { value: false }); }
+    const e = sim.e as unknown as { guideView(o: object): { storyPanel?: boolean; hushAll?: boolean }; addFloatingText(t: string, x: number, y: number, c: string): void; floatingTexts: Array<{ text: string }> };
+    // (the engine's own pop-ups: RealPlay leaves them out)
     const pop = (x: number) => (Object.getPrototypeOf(sim.e) as typeof e).addFloatingText.call(sim.e, '+100', x, 700, '#fff');
-    const closed: number[] = [], on = e.callbacks.onGuide!.bind(e.callbacks);
-    e.callbacks.onGuide = (t, s, ...r) => { if (t === '') closed.push(sim.p.x); on(t, s, ...r); };
-    const T = WALKON_ROW, end = T.lip + T.step.n * T.step.w;
-    let held = 0, free = 0, pops = 0, off = 0;
+    // (DotGuide.tsx's frame: her clock stands while a panel holds, the quiet lets every card go, the queue ticks, held)
+    const q = new GuideQueue(), T = WALKON_ROW, end = T.lip + T.step.n * T.step.w;
+    let clock = 0, sentA = false, sentB = false, up = 0, pops = 0, walked = 0, still = 0, metUp = '', cameWith = false, after: string[] = [];
+    const line = (key: string, text: string): GuideLine => ({ key, text, kind: 'story', who: 'Dot', source: 'story', laid: true }) as unknown as GuideLine;
     const look = () => {
-      const x = sim.p.x, out = x > T.lip + 12 && x < end - 12, v = !!e.guideView({}).storyPanel;
-      if (out) { if (v) held++; else free++; pop(x); if (e.floatingTexts.some((q) => q.text === '+100')) pops++; } else if (v && (x < T.lip - 12 || x > end + 12)) off++;
+      const v = e.guideView({}), x = sim.p.x, out = x > T.lip + 12 && x < end - 12;
+      if (!v.storyPanel) clock += 1000 * DT;
+      hushAll(q, v, clock);
+      const cur = q.tick(clock, { danger: false, moveCount: () => 0, hold: !!v.storyPanel })?.line.key ?? '';
+      if (!sentA && x > T.great - 490) { q.push(line('a', 'A long story card he brings with him to the great flower, word after word after word.'), clock); sentA = true; }
+      if (!sentB && x > T.lip + 300) { q.push(line('b', 'A line sent out on the steps.'), clock); sentB = true; }
+      if (x > T.great - 340 && x < T.great - FOLLOW5.meet - 12 && cur === 'a') cameWith = true;
+      if (x > T.great - FOLLOW5.meet + 12 && x < T.great - 180) metUp = cur;
+      if (out) { if (Math.abs(sim.p.vx) > 20) walked++; else still++; if (cur) up++; pop(x); if (e.floatingTexts.some((f) => f.text === '+100')) pops++; }
+      if (x > end + 12 && cur) after.push(cur);
     };
-    sim.stand(T.great - 500, 900);
-    // (he walks in, on, stops half way for two seconds, and walks on to the far side)
+    sim.stand(T.dark.far + 30, 900);
     for (let k = 0; k < 900 && sim.p.x < T.lip + 600; k++) { sim.frame({ right: true }); look(); }
     run(sim, 2, () => ({}), look);
     for (let k = 0; k < 900 && sim.p.x < end + 80; k++) { sim.frame({ right: true }); look(); }
+    run(sim, 3, () => ({}), look);
     pop(sim.p.x);
-    return { held, free, pops, off, closed, after: e.floatingTexts.some((q) => q.text === '+100'), said: sim.said.map((q) => q.text) };
+    return { cameWith, metUp, walked, still, up, pops, after: [...new Set(after)], popsAfter: e.floatingTexts.some((f) => f.text === '+100') };
   });
-  const a = flown(true), T = WALKON_ROW;
-
-  assert.ok(a.held > 100 && a.free === 0 && a.pops === 0 && a.off === 0, JSON.stringify(a));
-  assert.ok(a.closed.some((x) => Math.abs(x - (T.great - FOLLOW5.meet)) < 20), `closed as he comes to the flower (${a.closed})`);
-  assert.ok(a.closed.some((x) => Math.abs(x - T.lip) < 20), `and as he steps off the lip (${a.closed})`);
-  assert.ok(a.after && a.said.includes('A story card.'), 'free again on the far side');
-  const b = flown(false);
-  assert.ok(b.free > 100 && b.pops > 0, 'PLANTED: no quiet, cards and pops are free');
+  const a = flown(true), b = flown(false);
+  assert.deepEqual({ cameWith: a.cameWith, metUp: a.metUp, up: a.up, pops: a.pops, after: a.after, popsAfter: a.popsAfter }, { cameWith: true, metUp: '', up: 0, pops: 0, after: [], popsAfter: true });
+  assert.ok(a.walked > 60 && a.still > 30, `walking ${a.walked}, standing ${a.still} frames`);
+  assert.ok(b.metUp === 'a' && b.up > 0 && b.pops > 0, `PLANTED, no quiet: ${JSON.stringify(b)}`);
 });
 
 test('PLANTED: the walk on with its light held back (no reach ahead, no sure step): he runs into the dark and falls, RED', () => {
