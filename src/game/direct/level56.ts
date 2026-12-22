@@ -142,7 +142,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     m.under = [at(180), at(1180), low]; m.two.push([at(265), at(1275)]); m.gaps.push([at(180), at(265)], [at(480), at(600)], [at(1055), at(1155)]);
     return {
       floors: [ground(at(0), at(180), y), bough(at(265), at(480), y), bough(at(600), at(1055), y), bough(at(1155), at(1275), y), ground(at(180), at(1180), low), ground(at(1180), at(1280), low - 90)],
-      butlers2: [cup(at(860), y, 'cup')], softBeds: [{ kind: 'mossBed', x: at(700), floor: low }],
+      butlers2: [cup(at(860), y, 'cup')], softBeds: [{ kind: 'mossBed', x: at(700), floor: low }], props: [prop('cup', at(540), low)],
       says: [{ x: at(615), text: LINES_56.tea, story: 'Butler' }],
       petals: [petal(at(222), y, 80), petal(at(540), y, 85), petal(at(860), y, 140), petal(at(650), low, 80), petal(at(750), low, 80), petal(at(1105), y, 110)],
     };
@@ -180,7 +180,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // 6d THE BROKEN BOUGHS: open water, four hops, no two the same; the second the widest, the third bough crumbles, the last holds a butler and his cup
   {
     const y = Y56.bank, x0 = c.x, at = (dx: number) => x0 + dx;
-    const [a, b1, b2, b3, z] = easy ? [95, 120, 100, 80, 105] : [105, 180, 110, 85, 115];
+    const [a, b1, b2, b3, z] = easy ? [95, 105, 100, 80, 95] : [105, 180, 110, 85, 115];
     const p1 = a, q1 = p1 + 190, p2 = q1 + b1, q2 = p2 + 170, p3 = q2 + b2, q3 = p3 + (easy ? 150 : 130), p4 = q3 + b3, q4 = p4 + 300, end = q4 + z;
     m.boughs = [[at(0), at(p1)], [at(q1), at(p2)], [at(q2), at(p3)], [at(q3), at(p4)], [at(q4), at(end)]];
     m.gaps.push(...m.boughs);
