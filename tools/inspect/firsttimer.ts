@@ -823,6 +823,9 @@ export const OFF_REANCHOR = 120;
 export const RIDE_REANCHOR_S = 30;
 /** px: how far along x a fallen bot's `level` point may be (Progress.relocate); past it, the plain nearest point (ENG-285) */
 export const LEVEL_REACH = 600;
+/** a bough over the road (FirstTimerRun.followOver): how far on along the way it is looked for (points), how far under his feet the road
+ *  lies at least (px: less is a step or a ledge he drops to), and how near under him in x a point of it is (px, half a route step and more) */
+const OVER_ROAD = { look: 80, under: 100, across: 24 } as const;
 /** px: more than a double's reach under the point he is at along the way: he fell off it (Progress.under, BUILD-26f) */
 export const UNDER_REACH = 175;
 /** a rewind's reach across from a climbing vine at his feet (Progress.relocate's `climb`): a field's vines stand 80 px apart, one step */
@@ -9465,6 +9468,37 @@ export class FirstTimerRun {
     return false;
   }
 
+  /**
+   * ON A BOUGH OVER THE ROAD HIS PLACE IS THE ROAD UNDER HIM (ENG-BOTS2, 12-22; DIRECT-52 and DIRECT-54 found it on 5-2 and 5-4). Run off
+   * a lip onto wood the way never stands on, his nearest point stayed the lip behind him, and further on the road was out of
+   * Progress.step's reach (160, a storey's 230 px and more): the way on read as behind him, and he turned back. A person runs on: the road
+   * goes his way, under him. So while he stands on such wood and the way goes on under his feet the way he is going, his place is the
+   * point under him, and he goes on to the wood's end. Not where the way uses that wood itself (a storey of a switchback), nor where the
+   * road under him runs the other way, nor on a piece that carries him. `overRoad`: he stands so now: over the way, never fallen off it
+   */
+  private overRoad = false;
+  private followOver(p: PlayerState): boolean {
+    this.overRoad = false;
+    const pts = this.prog.pts, cur = this.prog.cur;
+    if (!p.grounded || !pts.length || this.way === 0) return false;
+    const on = this.sim.platforms.find((q) => q.id === this.e.standingOnId);
+    if (!on || on.type === 'moving' || on.type === 'drift' || (on as { wheel?: unknown }).wheel) return false;
+    // (the road's points under him, the nearest in x: the cheap look first, every other frame of a run ends here)
+    let k = -1;
+    for (let i = cur; i < Math.min(pts.length, cur + OVER_ROAD.look); i++) {
+      const q = pts[i];
+      if (q.rope || q.y < p.y + OVER_ROAD.under || Math.abs(q.x - p.x) > OVER_ROAD.across) continue;
+      if (k < 0 || Math.abs(q.x - p.x) < Math.abs(pts[k].x - p.x)) k = i;
+      else break;
+    }
+    if (k < 0 || this.prog.runsFrom(pts[k]) !== this.way) return false;
+    const r = this.ledgeEnds(p, 1), l = this.ledgeEnds(p, -1);
+    if (!r || !l) return false;
+    for (let i = Math.max(0, cur - OVER_ROAD.look); i < Math.min(pts.length, k + OVER_ROAD.look); i++) if (Math.abs(pts[i].y - p.y) <= 8 && pts[i].x >= l.run && pts[i].x <= r.run) return false;
+    this.overRoad = true;
+    return this.prog.ahead(k);
+  }
+
   private closeStuck(_rescued: boolean) {
     this.stuckOpen = null;
     this.noProg = 0;
@@ -9477,6 +9511,7 @@ export class FirstTimerRun {
     const onLine = p.isVineSwinging && !!sim.vines.find((q) => q.id === p.swingVineId)?.line;
     let more = this.prog.step(onLine ? { x: p.x, y: p.y, hanging: true } : p);
     if (this.followVine(p)) more = true;
+    if (this.followOver(p)) more = true;
     // (riding moss forward is never a fall back: job 7, mossRide. His place is still found again (the rewind), it is only not counted)
     this.mossRiding = this.mossRide(p);
     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
@@ -9544,7 +9579,8 @@ export class FirstTimerRun {
     // (nor on a ledge over the route he is walking off down onto the moss, dropToMoss: a high road's shelf over the low road is off the
     //  way by its height, and each half second up there was counted a fall back; the slow child dawdling to its end was rescued at the
     //  eighth, 4-7's second shelf, child Normal seed 8, ENG-MOSSBODY)
-    const leaving = p.grounded && !!this.mossDrop;
+    // (nor on a bough over the road, followOver: he is over the way, however high, never fallen off it)
+    const leaving = p.grounded && (!!this.mossDrop || this.overRoad);
     if ((far || under) && !held && !onRun && !this.stillAim && !leaving) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
