@@ -1,24 +1,25 @@
 /**
  * 5-5 "The Golden Dare" (World 5's fifth stage, its spike; the lead's page direct-55.txt and his GO of 12-22): the whole level, hand-made.
  * One idea: "pick the golden orchid if you're brave, but then that resting place is gone", and its turn: what he took, he may give back where
- * it is worth more. Left to right and up, in dusk:
+ * it is worth more. Left to right and up, gold to dusk to the lamps:
  *
  *   1 THE FIRST POST      on flat bark, nothing hard after it: he learns what picking means for free
  *   2 STEAM AND BASKETS   a steady pot under a gap, ridden up; three baskets over a basin whose own pot brings a miss back up
  *   3 THE SECOND POST     before the first breathing pot: early to the high boughs, late to the low road (and the pressed petal's nook)
  *   4 A GLIDE, THREE NOTES, SOFT   down to a bark perch, over three leaves, then soft ground he must keep walking on
- *   5 THE THIRD POST      the dear one: glide, breathing pot, two notes, a liana, bark. Then the lamps, a breath with two roads
+ *   5 THE THIRD POST      the dear one: the full leap right behind it, onto a breathing pot's bank; two notes, a liana. Then the lamps,
+ *                         a breath, and the full leap onto a breaking bough
  *   6 THE TURN            a pot lifts him to a lookout: the wilted post is over there, up the bare tree. Down, up two bare vines, to it
- *   7 THE LAST CROSSING   a pot, A SECOND WILTED POST, a pot out of step with it, two baskets, two lianas, a last climb, the tune
- *                         come back, one long glide home over the last steam
+ *   7 THE LAST CROSSING   a pot, A SECOND WILTED POST, a pot out of step with it, TWO FULL LEAPS in a row with a breaking bough
+ *                         between them (the crux), two baskets, the tune come back, one long glide home over the last steam
  *   8 THE ORCHID ROWS     they stand
  *
- * WHAT A POST COSTS (the rests behind it, by design): the first nothing; the second the baskets again; the third the glide, the notes and the
- * soft. WHAT AN ORCHID BUYS: planted at the first wilted post the bare climb, at the second the climb and the pot after it. Whoever carries none
- * has the plain flag at the climb's foot, and nobody says a word about it (pieces/darePiece.ts: the plant's card only while he carries one).
+ * WHAT A POST COSTS (the rests behind it, by design): the first nothing; the second the baskets again; the third the notes, the soft
+ * ground and the baskets, with the full leap still to do. WHAT AN ORCHID BUYS: planted at the first wilted post the bare climb, at the second the climb and the pot after it. Whoever carries none
+ * has the plain flag halfway up the climb, and nobody says a word about it (pieces/darePiece.ts: the plant's card only while he carries one).
  *
  * Every piece is FROZEN (w5Dare.ts, w5Pads.ts, barRows.ts; the maker throws on a bad row). Easy (never harder in any number): the pieces'
- * own Easy, two shorter leaps, more bark round the last two pots, a heart by every flag.
+ * own Easy, every full leap 200 px shorter and no breaking bough, more bark round the last two pots, a heart by every flag.
  *
  * The words: ONE row each in dotLinesData.ts (LINE_IDS_55); the pieces' first-time lines are their own (DARE_TEACH, W5_TEACH).
  */
@@ -66,12 +67,12 @@ export const Y = {
 } as const;
 /** where each piece stands */
 export const X = {
-  spawn: 160, gold: [650, 4350, 9335], wilted: [15768, 16558],
-  steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 9880, one: 16228, two: 16908,
+  spawn: 160, gold: [650, 4350, 9335], wilted: [16103, 16893],
+  steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 10215, one: 16563, two: 17243,
   nook: [4530, 4700], keepsake: 4610,
-  lianas: [11150, 12888],
-  flags: { high: 2840, lip: 6190, perch: 7040, lamps: 11630, foot: 15588 },
-  lookLip: 15088, lip: 15988,
+  lianas: [11485, 13223],
+  flags: { high: 2840, lip: 6190, perch: 7040, bank: 11110, foot: 15923 },
+  lookLip: 15423, lip: 16323,
 } as const;
 
 export function build55(s: Setting): DirectLayout {
@@ -150,32 +151,33 @@ export function build55(s: Setting): DirectLayout {
   });
 
   // 5 THE THIRD POST, the dear one; then steam and leaves at once
-  const p = 9480, D = p - 10400;
+  const p = 9480, D = p + 335 - 10400;
   beat('5a the third post', 9085, p, { floors: [bough(9085, p, Y.third)], posts: [at(X.gold[2], Y.third)] });
+  // (whoever picks the third one leaps with no rest behind him: the full leap, onto the pot's own bank. Easy: the bank reaches out to him)
   beat('5b glide, steam, two notes', p, 11600 + D, {
     // (a missed note: down onto the pot's own bark, back to the pot, and ride again. No vine out of there: hung by the bank it was caught in
     //  the air with both leaves shut, hung by the perch it was a way round the pot. The bank past the notes stands out of any flight)
-    floors: [bark(10655 + D, 11600 + D, Y.third + 170), bough(11060 + D, 11270 + D, Y.third - 130)],
+    floors: [bark(10650 + D - more(200), 11600 + D, Y.third + 170), bough(10928 + D, 11270 + D, Y.third - 130)],
     steam: [{ x: X.third, floor: Y.third + 170, top: Y.third - 310, breath: { rest: REST, offset: 2 } }],
     pads: [{ id: 'high', at: [{ x: 11336 + D, y: Y.third - 194, n: 1 }, { x: 11480 + D, y: Y.third - 258, n: 3 }] }],
-    petals: [petal(p + 80, Y.third, 84), petal(p + 190, Y.third, 0), petal(X.third, Y.third - 130, 0), petal(X.third + 60, Y.third - 260, 0), petal(11408 + D, Y.third - 226, 110)],
+    petals: [petal(p + 110, Y.third, 90), petal(p + 260, Y.third, -45), petal(X.third, Y.third - 130, 0), petal(X.third + 60, Y.third - 260, 0), petal(11408 + D, Y.third - 226, 110)],
   });
   // (a bank with lower ground against it is 300 px wide: the painter's root wall is 230, and its foot hung out of the far side of a narrower one,
   //  whose painted edge curves in by 60 down there)
   beat('5c the liana', 11600 + D, 12180 + D, {
-    floors: [bark(11600 + D, 11900 + D, Y.bank)], lianas: [{ x: X.lianas[0], top: Y.bank - 430, bottom: Y.bank - 20 }], petals: [petal(11690 + D, Y.bank), petal(12110 + D, Y.lamps, 130)],
+    floors: [bark(11600 + D, 11900 + D, Y.bank)], flags: [at(F.bank, Y.bank)], lianas: [{ x: X.lianas[0], top: Y.bank - 430, bottom: Y.bank - 20 }], petals: [petal(11690 + D, Y.bank), petal(12110 + D, Y.lamps, 130)],
   });
-  // 5d THE LAMPS: the level's one story rest, a breath. One long bough at the height a good swing comes down to, its flag by the lip, so nobody
-  //   flies over it; the stump's secret is past it, so its line comes as he lands and he can stand by it
+  // 5d THE LAMPS: the level's one story rest, a breath. One long bough at the height a good swing comes down to, the rest is on the
+  //   bank before the liana, where he always stands; the stump's secret by the lip, so its line comes as he lands and he can stand by it
   const dusk = 12180 + D;
-  beat('5d the lamps', dusk, 11900, {
-    floors: [bough(dusk, 11900, Y.lamps)], flags: [at(F.lamps, Y.lamps)], stumps: [{ x: 11800, floor: Y.lamps, id: 'lamps' }],
-    petals: [petal(11440, Y.lamps, 70), petal(11620, Y.lamps, 60)],
+  beat('5d the lamps', dusk, 12235, {
+    floors: [bough(dusk, 12235, Y.lamps)], stumps: [{ x: 12135, floor: Y.lamps, id: 'lamps' }],
+    petals: [petal(11775, Y.lamps, 70), petal(11955, Y.lamps, 60)],
   });
 
   // 5e THE FULL LEAP again, off the lamps, with less time after it: the bough he lands on crumbles, solid wood right behind it. On Easy it holds
-  beat('5e the full leap', 11900, 12700, {
-    floors: [{ ...bough(12480 - more(200), 12590, Y.swing), ...(easy ? {} : { crumble: true as const }) }, bough(12590, 12700, Y.swing)], flags: [at(12648, Y.swing)], petals: [petal(11990, Y.lamps, 90), petal(12170, Y.lamps, -45)],
+  beat('5e the full leap', 12235, 13035, {
+    floors: [{ ...bough(12815 - more(200), 12925, Y.swing), ...(easy ? {} : { crumble: true as const }) }, bough(12925, 13035, Y.swing)], flags: [at(12983, Y.swing)], petals: [petal(12325, Y.lamps, 90), petal(12505, Y.lamps, -45)],
   });
 
   // 5f TWO LIANAS over the valley, and the climb they fly him into: its wall stands right after, so whoever leaves the second one high comes
@@ -213,7 +215,7 @@ export function build55(s: Setting): DirectLayout {
   // 7d TWO FULL LEAPS IN A ROW, and what he lands on between them is breaking: both jumps and the whole leaf, then again at once. Each is well
   //   inside the longest he can make (the lead, 12-22: at least 5%; the hard part is doing it twice). Easy: shorter, and the bough holds.
   //   Solid wood and the flag where the second one ends
-  const LEAP = 590, W = 110, edge = m + 210, mid = edge + LEAP, far2 = mid + W + LEAP, drop = Y.mid + 292;
+  const LEAP = 605, W = 90, edge = m + 210, mid = edge + LEAP, far2 = mid + W + LEAP, drop = Y.mid + 292;
   const k = far2 + 170 + 280 + 120 + 140 + 120 + 130, q = k + 420, z = q + 460;
   beat('7d the two leaps', edge, far2 + 170, {
     floors: [{ ...bough(mid - more(200), mid + W, Y.mid + 146), ...(easy ? {} : { crumble: true as const }) }, bough(far2 - more(200), far2 + 170, drop)], flags: [at(far2 + 110, drop)],
