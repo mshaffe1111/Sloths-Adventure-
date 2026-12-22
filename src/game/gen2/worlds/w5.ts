@@ -155,8 +155,10 @@ export const W5_MANIFEST: WorldManifest = {
     chair: '5-2', spider: '5-2', double: '5-2',
     cake: '5-2', thread: '5-2', doze: '5-2', butler: '5-2',
     orchid: '5-3',
-    sheet: '5-4', silk: '5-4', seamstress: '5-4',
-    cocoon: '5-5',
+    // (12-22: 5-4 is the direct level "The Leaf Song": of these it teaches the silk line; the bouncy webs are first met in 5-5. The Seamstress
+    //  who throws is met in 5-7 now, but her row stays: moving it would re-roll 5-7, which its own direct level replaces)
+    silk: '5-4', seamstress: '5-4',
+    sheet: '5-5', cocoon: '5-5',
   },
   // Dot's approved first-time lines (w5Kit W5_TEACH: dotLines.ts swaps in the new look's short line). w5Play.ts says each where the piece
   // first comes into view, once per stage, so no section carries a 'tip' socket for them: it would be said twice

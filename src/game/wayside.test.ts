@@ -342,7 +342,8 @@ test('no line after a fall stands over play longer than 4 s, in any world, left 
     const ms = up(swapLine(h.text)?.text ?? h.text, wayCard(f));
     assert.ok(ms > 3500 && ms <= 4100, `${h.text}: ${ms} ms`);
   }
-  assert.ok(up(WAYSIDE[5].stages[4].text, wayCard('L')) > 6000);
+  // (5-2's: 5-4's went with its old level, 12-22)
+  assert.ok(up(WAYSIDE[5].stages[2].text, wayCard('L')) > 6000);
 });
 
 test('World 5\'s first bounce is a flower, and its lesson says so; every other world\'s still says mushroom', () => {

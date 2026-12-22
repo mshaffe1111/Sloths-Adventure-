@@ -6,8 +6,8 @@
  */
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
-import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, recessShade, type FeastFrame } from './w5FeastArt.ts';
-import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, HOLD, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
+import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, mistedPic, recessShade, type FeastFrame } from './w5FeastArt.ts';
+import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, footGone, HOLD, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
 
 export interface FeastView { x0: number; x1: number; y0: number; y1: number }
 
@@ -24,6 +24,18 @@ const pathOf = (r: { pts: ReadonlyArray<{ x: number; y: number }> }): MossPath =
 };
 
 export function warmFeast(): void { feastArtReady(); warmDot(); }
+
+/**
+ * The far things and the ground are small pictures drawn LARGER (a far cup 7 times over): smoothed 'low' (PERFORMANCE-RULES §8). The game's
+ * canvas smooths 'high', and enlarging that way was a fifth of 5-3's whole frame; the two differ by 16 levels of 255 at the most, in single
+ * pixels, 0.5 on average (16 views, both ways up; ENG-W5D, 12-22)
+ */
+function enlarging(ctx: CanvasRenderingContext2D, draw: () => void): void {
+  const was = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = 'low';
+  draw();
+  ctx.imageSmoothingQuality = was;
+}
 
 /** a face tiled over a box, from its own corner, cut to the view */
 function face(ctx: CanvasRenderingContext2D, n: 'clothFace' | 'icingBody', ox: number, oy: number, x0: number, x1: number, y0: number, y1: number) {
@@ -42,18 +54,36 @@ function band(ctx: CanvasRenderingContext2D, n: 'clothTop' | 'icingTop', ox: num
   }
 }
 
-/** THE FAR TABLE: behind the whole stage, slow (FAR.par), solid and sunk toward the sky's colour (the picture's own: w5FeastArt.ts), so nobody jumps at it */
-export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
-  const cx = (v.x0 + v.x1) / 2;
-  for (const t of f.row.far) {
+/** the far things in the view, each in the box it is drawn in (also what farSky.test.ts reads: no screen of a feast level without one) */
+export function farShown(row: FeastPlay['row'], v: FeastView): Array<{ t: FeastPlay['row']['far'][number]; n: FeastFrame; x: number; y0: number; w: number }> {
+  const cx = (v.x0 + v.x1) / 2, out: ReturnType<typeof farShown> = [];
+  for (const t of row.far) {
     const n = FAR_FRAME[t.kind], [fw, fh] = FEAST_FRAMES[n], w = (t.h * fw) / fh, x = cx + (t.x - cx) * FAR.par;
-    if (x + w / 2 < v.x0 || x - w / 2 > v.x1) continue;
-    drawFeast(ctx, n, x - w / 2, farFoot(f.row, x, w, t.y) - t.h, w, t.h, { flip: !!t.flip });
+    if (x + w / 2 >= v.x0 && x - w / 2 <= v.x1) out.push({ t, n, x, w, y0: farFoot(row, x, w, t.y) - t.h });
+  }
+  return out;
+}
+
+/** THE FAR TABLE: behind the whole stage, slow (FAR.par), solid and sunk toward the sky's colour (the picture's own: w5FeastArt.ts), so nobody jumps at it */
+export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void { enlarging(ctx, () => layFar(ctx, f, v)); }
+function layFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
+  for (const { t, n, x, y0, w } of farShown(f.row, v)) {
+    // (over a wide real drop its foot melts into the haze: the misted picture under, the whole one fading off it)
+    const u = footGone(x, w, f.holes), m = u > 0 ? mistedPic(n) : null;
+    if (m) {
+      ctx.save();
+      ctx.translate(x, 0);
+      if (t.flip) ctx.scale(-1, 1);
+      ctx.drawImage(m, -w / 2, y0, w, t.h);
+      ctx.restore();
+    }
+    if (!m || u < 1) drawFeast(ctx, n, x - w / 2, y0, w, t.h, { flip: !!t.flip, ...(m ? { alpha: 1 - u } : {}) });
   }
 }
 
 /** the ground the feast lays: tablecloth, cake, and the icing slopes (before every other piece) */
-export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
+export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void { enlarging(ctx, () => layGround(ctx, f, v)); }
+function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   for (const c of f.row.cloths) {
     const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1, v.x1);
     if (x1 <= x0) continue;

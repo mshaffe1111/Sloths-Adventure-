@@ -94,9 +94,9 @@ export const STAGE_LINES: Record<string, string> = {
   // World 5 · Orchid Sanctuary
   '5-M': "Meeca's night, not mine. She learned every rule here the hard way, then carved them on the trees for me.",
   '5-1': "Everything here is soft, and I'm not to sit on any of it. Typical.",
-  '5-2': "Soft chairs everywhere, and a card that said do sit. I didn't. Hardest thing I've done all trip.",
-  '5-3': "The orchids close early here, so I had to hurry. I've heard a lot about hurrying. It's overrated.",
-  '5-4': "Swung across on the silk and didn't admire it once. Not out loud, anyway.",
+  '5-2': 'One of them held out a napkin for me. I said thank you. You have to say thank you.',
+  '5-3': "I did not eat one crumb. I would like that written down.",
+  '5-4': "I rang the Queen's bell. It seemed rude to come without ringing.",
   '5-5': 'Creatures wrapped up in silk like parcels. I unwrapped every one. None of them were for me.',
   '5-6': "She got away from them here, for one night. I followed where she ran. I didn't know she could do that.",
   '5-7': "They all sat down for just a minute. There's moss on them. I went up on my toes. I did not sit.",

@@ -11,6 +11,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
 import type { FindStump } from './w5Kit.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
+import type { Collectible } from './types.ts';
 import { validateStage } from './levelCheck.ts';
 
 const N = Number(process.env.REAL_REACH_SEEDS ?? 1);
@@ -27,15 +29,20 @@ function standsFor(id: string, seed: number, q: FindStump): boolean {
   return !!sim.collectibles.find((c) => c.id === q.petalId)?.collected;
 }
 
-for (const id of STAGES) {
-  test(`${id} in the real engine: everything picked up, the shrine reached, nowhere he is stranded`, () => {
+/** everything wrong with a stage played by the engine's own search; `plant`: a pickup put into it first (the test's own proof) */
+function problemsOf(id: string, seeds: readonly number[], plant?: (st: GeneratedStage) => { x: number; y: number }): string[] {
     const problems: string[] = [];
-    for (const seed of SEEDS) {
+    for (const seed of seeds) {
       // (the stage the game builds: 5-1 is a direct level)
       const st = new RealPlay(id, seed).stage;
       const v = validateStage(st);
       const claimed = new Set(v.ok ? v.reachableIds : st.platforms.map((p) => p.id));
       const rr = new RealReach(id, seed, { claimed });
+      if (plant) {
+        const c = { id: 990001, type: 'flower', collected: false, bobPhase: 0, ...plant(st) } as Collectible;
+        st.collectibles.push(c);
+        rr.sim.collectibles.push({ ...c });
+      }
       const r = rr.search();
       if (!r.exitReached) problems.push(`seed ${seed}: the shrine is never reached`);
       // (a petal hidden in a bare stump comes out only while he stands still by it, which the search never does: it is stood for, in
@@ -55,6 +62,24 @@ for (const id of STAGES) {
         }
       }
     }
-    assert.deepEqual(problems, []);
+    return problems;
+}
+
+for (const id of STAGES) {
+  test(`${id} in the real engine: everything picked up, the shrine reached, nowhere he is stranded`, () => {
+    assert.deepEqual(problemsOf(id, SEEDS), []);
   });
 }
+
+// (the ground past the shrine is let off only while it is bare: a pickup planted there turns the check red, the pickup and its floor both)
+test('5-1: a petal planted on the ground past the shrine is caught', () => {
+  const got = problemsOf('5-1', [1], (st) => {
+    const past = st.platforms.filter((p) => p.x > st.exitTotemX).sort((a, b) => a.x - b.x)[0];
+    assert.ok(past, 'no ground past the shrine');
+    return { x: past.x + 300, y: past.y - 34 };
+  });
+  assert.equal(got.length, 2, got.join('; '));
+  assert.match(got[0], /flower #990001 .* is never picked up/);
+  assert.match(got[1], /the level check reaches platform \d+ .*, the engine never does/);
+  console.log(got.join('\n'));
+});
