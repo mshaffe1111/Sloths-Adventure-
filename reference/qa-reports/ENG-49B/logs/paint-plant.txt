@@ -1,0 +1,5 @@
+PLANT: the rock's top 10 px off a mortar line
+not ok 1 - the painted rock: the wall goes round C in whole tiles near its painted width, and the crown sits on a whole course (the rock's top on a mortar line)
+    the rock's top 275 is 10 px off a mortar line
+# pass 0
+# fail 1

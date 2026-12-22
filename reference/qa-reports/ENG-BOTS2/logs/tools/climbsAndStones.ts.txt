@@ -1,0 +1,25 @@
+import '../../src/game/headlessDom.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+import { ledgeOut } from '../../src/game/vineTop.ts';
+const ids = generateAllLevels().map((l) => l.id).filter((i) => /^[1-4]-\d+$/.test(i));
+const tot: any = {}; const fr: string[] = [];
+for (const s of ['normal', 'easy'] as const) for (const id of ids) {
+  setDifficulty(s);
+  let r: any; try { r = new RealPlay(id, 1); } catch (e) { console.log('NOT BUILT', id, s, String(e).slice(0, 80)); continue; }
+  const P = r.platforms, V = r.vines.filter((v: any) => v.vineType === 'tree_climb' && !v.field);
+  let one = 0, two = 0, none = 0;
+  for (const v of V) { const L = ledgeOut(v, P, -1), R = ledgeOut(v, P, 1); if (L && R) two++; else if (L || R) one++; else none++; }
+  tot[`${id} ${s}`] = { V: V.length, one, two, none };
+  const F = P.filter((q: any) => q.type === 'fragile').sort((a: any, b: any) => a.width - b.width);
+  if (F.length) {
+    const gapOf = (q: any) => { let g = Infinity; for (const o of P) if (o !== q && Math.abs(o.y - q.y) <= 40) { const d = Math.max(o.x - (q.x + q.width), q.x - (o.x + o.width)); if (d >= 5 && d < g) g = d; } return g; };
+    const min = F[0].width, m = F.filter((q: any) => q.width === min);
+    fr.push(`${id} ${s}: ${F.length} crumbling, narrowest ${min} px (${m.length} of them, at x ${m.slice(0, 5).map((q: any) => Math.round(q.x)).join(' ')}), nearest gaps ${[...new Set(m.map(gapOf).map((g: number) => Math.round(g)))].slice(0, 6).join('/')}, gives after ${[...new Set(F.map((q: any) => q.crumbleAfter ?? 'default'))].join('/')} s; widths ${[...new Set(F.map((q: any) => q.width))].slice(0, 12).join(' ')}`);
+  }
+}
+console.log(fr.join('\n'));
+const sum: any = {};
+for (const [k, v] of Object.entries<any>(tot)) { console.log(k, JSON.stringify(v)); const w = k[0] + ' ' + k.split(' ')[1]; sum[w] ??= { levels: 0, V: 0, one: 0, two: 0, none: 0 }; sum[w].levels++; for (const f of ['V', 'one', 'two', 'none']) sum[w][f] += v[f]; }
+console.log(sum);

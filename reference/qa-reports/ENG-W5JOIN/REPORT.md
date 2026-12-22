@@ -65,6 +65,7 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 | J3a | 171596f32e4074e7c21e275d0addafe1b67f4ac7 | ENG-W5G 096de8c0ca37cf262fc014a00d5040f4f4fbcd40, ENG-W5T e9d618b0425cd7ecd85b7faf879bfa0ca4359b4b |
 | J3b | fe7c41758de6caaea83abfb47ecbab3a37f586eb | ENG-W5E 5557ea647d9bef222bb319b081c058f894a8f34a (the bow is watched, the quiet place, a shut web cannot be flown over, tempo.silent), for 5-4 |
 | J3 | f178ea8a4c33c776193cbf30ced171b918a91a51 (the code; the pushed merge holds it file for file) | STEPFOOT 5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7, W5F ff6e84ff7d1d7c1217c19edb0df6b2242c9779ae, W5H 0a85191f12671539b89cf548184f012713c28b09 and 384cf5b1a9f27c3cd200f20b0947bb8abe71f650 (bots), W5C 6890597b80eb87441f769e7a57ce738baa360b00, LIGHT 7b1fc0ca6c8546758a080f2d2377579533577000, W5G 3c5c4b262eb67313fbb4c737664eabeb340274d4 and fedc9e1649d2c0833a1938f585faa331d29e492c (bots), W5D 3ad3d6aaf9472c0bf09121ff1c28f120fcefd726, W5T fce58fe587b3af1bd94003cf058de1762b84166c, cdbc8da8fe052f6fd38afab1d052fa68aa991d9f and 7bbabe64998ac602a08fced8f53918985bb578dc (picked) |
+| J4 | ddcf7783df37255720f9a8f3b63ad18c10930b4e (the code) | W5E 873946f1971cc8df25827dfb063a30e43ecc364b, STEPFOOT 44e8265f7ffc69e8063dd9db368138a2d8b3f624, W5C 70dacaba3376c1e8fb5b26f9c7f6112ca13844e9, LIGHT a3bd321b89802ee379eb158e3dae2d797f0cced2, AIRREACH b56abd7d4a7e3186177b7c5505a3a4dc4004177b, BOTS2's bough and rescue patch (4f146e915), release-0.10.18's freeze d980947425313604d8d095ad8a5208c1b762943c |
 
 ## Settlements (worked out first by ENG-49REDS; replayed here to the same tree f986a6a00cc636121ca169ace55ee2c106d9403b, then each read)
 - w5Kit.ts W5_TEACH: 5-1's newer words for `bloom` and `trolley` kept; both lanes still had the old ones beside their new lines, which are added.
@@ -182,3 +183,12 @@ stands for all three. The toys ran again, whole, on be2394940, for they read the
 
 ### Owed at J3 (any red comes back as a commit)
 The real page and drawcheck on J3's new toys (running at the push); about 510 test files that only import a touched file; seeds 2-12 on the toys.
+
+## J4: World 5's pieces with release 0.10.18 (pushed as a base for the test link; its full bar is still running)
+New for a level builder: a web may stand in a one-screen room (the maker proves the door out cannot be reached with its leaves shut); chairs start again with their room;
+`carry` and `lip` chairs (toys 5-98, 5-99); the great tree at eleven storeys; no black slab at a bank's end; the web in gold light. Off World 5: everything 0.10.18 has.
+Settled, both sides kept: `steer` is still when he looks at the bow OR has the kept lean off a climb's top; layDirect lays the spire, then the glide-in; a floor may be soft and may
+hold its own crumble time; ledgeBack and roomPlace end the kept lean, as a respawn does. ENG-AIRREACH's first head faulted 3-9 (directLevel39.test 8 red): its final is in, green.
+CHECKED on it (logs/J4-release-join.txt): tsc 0; generalitycheck PASS; 40 test files, among them every direct level's and the spire's; 4-9 by nine bots, all through; toys 5-83, 5-88, 5-97,
+27 runs bad 0; 4-9, 5-88 and 5-1 on the real page, 0 errors (pics/J4-49-pond-51-upright.jpg).
+NOT YET: the lock, drawcheck, buildcheck, every toy, World 5's other test files, seeds 2-12, the importing files.

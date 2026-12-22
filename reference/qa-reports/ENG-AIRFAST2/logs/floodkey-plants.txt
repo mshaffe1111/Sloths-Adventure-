@@ -1,0 +1,15 @@
+PLANT: +  // PLANT walls out of the key
+  error: |-
+# pass 0
+# fail 1
+PLANT: +  // PLANT lids out of the key
+  error: |-
+# pass 0
+# fail 1
+PLANT: +  let k = `|${from.x0},${from.x1},${from.y0},${from.y1}|${world.half},${world.height},${world.land}|${top},${
+  error: |-
+# pass 0
+# fail 1
+PLANT: +    const copy = (c: Platform) => c; // PLANT no copy
+# pass 1
+# fail 0
