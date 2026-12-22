@@ -142,7 +142,7 @@ const STAND_IN: Record<DareFrame, (ctx: CanvasRenderingContext2D, x: number, y: 
   orchidPost: (ctx, x, y, o) => post(ctx, x, y) && stamp(ctx, gold(), x + 1, y - BLOOM_UP, 48 * o.k, { rot: o.rot, mid: true }),
   orchidPostLit: (ctx, x, y, o) => stamp(ctx, glow(), x, y - BLOOM_UP, 150, { mid: true }) && post(ctx, x, y) && stamp(ctx, gold(), x + 1, y - BLOOM_UP, 62 * o.k, { rot: o.rot, mid: true }),
   orchidPostBud: (ctx, x, y) => stamp(ctx, glow(), x, y - BLOOM_UP + 6, 80, { mid: true }) && post(ctx, x, y) && stamp(ctx, bake('bud', 'orchidClosed', { tint: GOLD }), x, y - POST_H + 8, 24),
-  orchidPostWilt: (ctx, x, y) => post(ctx, x, y) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 8, y - POST_H + 6, 17, { rot: 1.9 }),
+  orchidPostWilt: (ctx, x, y) => stamp(ctx, bake('postWilt', 'trunkShort', { tint: ASLEEP, fade: 0.7 }), x, y + 3, POST_W) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 8, y - POST_H + 6, 17, { rot: 1.9 }),
   orchidPostAsleep: (ctx, x, y) => stamp(ctx, bake('postAsleep', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x, y + 3, POST_W) && stamp(ctx, bake('sprout', 'orchidClosed', { tint: ASLEEP }), x - 7, y - POST_H + 6, 20, { rot: -1.7 }),
   goldBloom: (ctx, x, y, o) => stamp(ctx, gold(), x, y, 44 * o.k, { rot: o.rot, mid: true }),
   steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 0, 178, 135], x, y, o.flip, 0, 0),

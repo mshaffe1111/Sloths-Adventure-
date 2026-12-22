@@ -14,7 +14,7 @@ import { heroFeet, heroMid } from '../heroPoint.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { DARE_MOMENTS, DARE_TEACH, newPost, newSteam, orchidCount, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
-import { BLOOM_UP, drawBasket, drawBloomFlight, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
+import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
 
 /** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past) */
 const SEE = 560, HEAR = 760, FLY = 0.8, PAST = 170;
@@ -36,6 +36,7 @@ export class DarePiece implements StagePiece {
   private readonly dips: number[];
   private readonly heard: number[];
   private resumed = false;
+  private mid = -1e9;
 
   constructor(readonly laid: DareLaid, checkpoints: readonly Checkpoint[]) {
     this.posts = laid.posts.map(newPost);
@@ -55,7 +56,7 @@ export class DarePiece implements StagePiece {
   }
 
   step(dt: number, h: PieceHost): void {
-    const p = h.player, mid = heroMid(p), feet = heroFeet(p);
+    const p = h.player, mid = (this.mid = heroMid(p)), feet = heroFeet(p);
     const ahead = (x: number, y: number) => x > mid - 40 && x - mid < SEE && Math.abs(y - feet) < 320;
     for (const f of this.flights) f.t += dt;
     if (this.flights.some((f) => f.t >= FLY)) this.flights = this.flights.filter((f) => f.t < FLY);
@@ -77,12 +78,14 @@ export class DarePiece implements StagePiece {
         h.savePlace?.(post.x, post.y, r.s.phase === 'bud' ? 'same' : 'shut');
         h.moment?.(this.count.picked > 1 ? DARE_MOMENTS.taken2 : DARE_MOMENTS.taken);
         sound.playRelicFound();
+        h.passTip?.(DARE_TEACH.post2);
       }
       if (r.did === 'planted') {
         this.flights.push({ post: i, t: 0, home: false });
         h.savePlace?.(post.x, post.y, 'open');
         h.moment?.(DARE_MOMENTS.planted);
         sound.playShrineUnlocked();
+        h.passTip?.(DARE_TEACH.plant);
       }
       if (r.did) h.moment?.(DARE_MOMENTS.carried, this.count.carries > 0);
     });
@@ -157,11 +160,16 @@ export class DarePiece implements StagePiece {
     return n.of ? { orchids: { got: n.carries, of: n.of } } : undefined;
   }
 
-  /** Dot's card stays off the post he stands at and off a pot that is about to pour */
+  /** Dot's card stays off the post he stands at, and off a pot near him: its lid's rattle is the warning, seen with the sound off */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
     this.laid.posts.forEach((q, i) => {
       if (this.posts[i].stood > 0 || this.posts[i].hold > 0) out.push({ x0: q.x - 50, y0: q.y - 135, x1: q.x + 50, y1: q.y });
     });
+    for (const s of this.laid.steams) {
+      if (Math.abs(s.x - this.mid) > SEE) continue;
+      const px = s.x - (s.flip ? -1 : 1) * POT_FIT.tipX;
+      out.push({ x0: Math.min(px - 100, s.x - 20), y0: s.floor - 170, x1: Math.max(px + 100, s.x + 20), y1: s.floor });
+    }
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, h: PieceHost): void {

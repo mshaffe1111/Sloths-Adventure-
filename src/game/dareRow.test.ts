@@ -254,5 +254,15 @@ test('Dot says each line where its piece comes into view, the words held once, e
   assert.ok(said.includes(DARE_TEACH.plant));
   r.stand(DARE_ROW.pit1 - 60, G); run(r, 0.3);
   assert.ok(said.includes(DARE_TEACH.warmSteam));
+  // (planted, its card comes down that moment; and her card is told to keep off the pot near him: sideways it lay across the rattling lid)
+  const gone: string[] = [], cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, ms: number, passed?: boolean) => void } }).callbacks;
+  cb.onGuide = (t, _ms, passed) => { if (passed) gone.push(t); };
+  takeAt(r, DARE_ROW.wilted, DARE_ROW.farY);
+  assert.ok(gone.includes(DARE_TEACH.plant), 'the planting card goes as the post wakes');
+  r.stand(DARE_ROW.pit1 - 60, G); run(r, 0.1);
+  const keep: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
+  dare(r).guideWants(keep);
+  const pot = dare(r).laid.steams[0];
+  assert.ok(keep.some((b) => b.x0 < pot.x - 90 && b.x1 >= pot.x && b.y0 < pot.floor - 150 && b.y1 === pot.floor), JSON.stringify(keep));
   for (const id of ['w5.post', 'w5.post2', 'w5.warmSteam', 'w5.plant']) assert.ok(W5_DOT_LINES.some((l) => l[0] === id) && W5_THING_TIPS.has(id) && FIRST_OF[id], id);
 });

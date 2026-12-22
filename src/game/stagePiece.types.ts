@@ -122,6 +122,8 @@ export interface PieceHost {
   // [ENG-W5F: the golden orchid posts, pieces/darePiece.ts]
   /** Dot's first-time line (`key` remembers it: once a stage), as World 5's own pieces say theirs (w5Play.ts W5Host.tip) */
   tip?(key: string, text: string, seconds: number): void;
+  /** this line's moment has passed (he has done what it says): off the screen, up or still waiting */
+  passTip?(text: string): void;
   /** a moment a laid line may wait on (StageHint.on): it has come, or (`on` false) it no longer holds */
   moment?(name: string, on?: boolean): void;
   /** the rest that stands at (x, y) saves him no more ('shut': he comes back to the one before it), can save him again from now ('open':

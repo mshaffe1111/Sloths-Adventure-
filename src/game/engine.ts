@@ -933,6 +933,7 @@ export class GameEngine {
       markTipHeard(id, key);
       e.guide(text, seconds);
     },
+    passTip: (text) => e.callbacks.onGuide?.(text, 0, true),
     moment: (name, on = true) => {
       const i = e.moments.indexOf(name);
       if (on && i < 0) e.moments.push(name);
