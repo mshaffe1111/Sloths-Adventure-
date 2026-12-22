@@ -542,6 +542,8 @@ export class W5Pads {
   bowSt: BowState;
   look: LookState = newLook();
   ripples: Ripple[] = [];
+  /** how much each group is the one he is at (0 .. 1, eased): the others stand back, dim, so of three webs one over the other his is plain */
+  readonly focus: number[] = [];
   /** which way the spider faces: him, as it came down */
   bowFace: -1 | 1 = -1;
   private times: PadTimes[] = [];
@@ -748,6 +750,7 @@ export class W5Pads {
       }
     });
     this.wasDown = down;
+    this.groups.forEach((_, i) => { const to = this.framed === i ? 1 : 0; this.focus[i] = (this.focus[i] ?? 0) + (to - (this.focus[i] ?? 0)) * Math.min(1, dt * 4); });
 
     if (this.bow && this.bowSt.phase === 'wait') this.bowFace = p.x < this.bow.x ? -1 : 1;
     if (this.bow && stepBow(this.bow, this.bowSt, p, dt, { waiting: this.look.is === 'on', screen: h.view ? h.view.x1 - h.view.x0 : undefined })) h.moment?.('bow', { x: this.bow.x, y: this.bow.floor });
@@ -774,12 +777,15 @@ export class W5Pads {
     return true;
   }
 
+  /** the group framed now, none -1 */
+  private framed = -1;
   /** the group he is watching or crossing, framed with him (engine.ts camFrame): the whole tune in view from the bark, and held while he crosses */
   frame(p: { x: number; y: number }): { x0: number; x1: number; y0: number; y1: number; foot?: number } | null {
     // (the bow: the spider and him together)
     if (this.bow && this.bowSt.phase !== 'wait' && this.bowSt.phase !== 'gone' && Math.abs(p.x - this.bow.x) < 420) {
       return { x0: Math.min(p.x, this.bow.x) - 60, x1: Math.max(p.x, this.bow.x) + 60, y0: this.bow.floor - 220, y1: this.bow.floor + 20 };
     }
+    this.framed = -1;
     for (const [i, g] of this.groups.entries()) {
       const a = g.pads[0], z = g.pads[g.pads.length - 1];
       const from = g.from.by === 'bark' ? g.from.x : a.x - g.dir * (PADS.w / 2);
@@ -788,6 +794,7 @@ export class W5Pads {
       const ys = g.pads.map((q) => q.y);
       if (p.y > Math.max(...ys, g.from.y) + 60 || p.y < Math.min(...ys) - 260) continue;
       const xs = [p.x - 44, p.x + 44, a.x - PADS.w / 2, a.x + PADS.w / 2, z.x - PADS.w / 2, z.x + PADS.w / 2];
+      this.framed = i;
       // (and the far bark with its lantern, w5PadsLook.ts, as soon as he and it share the widest view: where he is going)
       const far = g.to.by === 'bark' ? g.to.x + g.dir * 56 : null;
       if (far !== null && Math.max(...xs, far) - Math.min(...xs, far) <= PADS.view) { xs.push(far); ys.push(g.to.y); }

@@ -5,7 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
-import { drawW5Trunk } from './w5Art.ts';
+import { drawW5, drawW5Trunk } from './w5Art.ts';
 import { capBox, drawW3Cap } from './w3CapsArt.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 import { stageLooks } from './stagePlan.ts';
@@ -706,7 +706,7 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   const lift = f.h * fit.lift * k;
   const midH = Math.max(10, len + lift - topH - botH);
   const sy0 = f.y, sy1 = f.y + f.h * fit.capT, sy2 = f.y + f.h * (1 - fit.capB);
-  // (World 5: the vine comes down out of the great trees over the screen, and swings from the leafy knot in it; the clump alone hung in the sky)
+  // (World 5: the vine comes down out of the great trees over the screen, where the leafy clump alone hung in the sky)
   if (kitWorld === 5 && lianaTops) lianaStrand(ctx, v.x, v.topY - 1300, v.topY + 4);
   ctx.save();
   ctx.translate(v.x, v.topY);
@@ -719,11 +719,11 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   ctx.restore();
   // the leafy clump it hangs from (the painted bush, hung upside down from the canopy)
   load2();
-  const bush = ready2 && lianaTops ? img2 : null;
+  // (none in World 5: its vine goes on up, and the clump sat on it like an umbrella)
+  const bush = ready2 && lianaTops && kitWorld !== 5 ? img2 : null;
   if (bush) {
     const b = PROTO2_FRAMES.bushWide;
-    // (World 5: a small knot of leaves on a vine that goes on up; the wide clump sat on it like an umbrella)
-    const bw = (150 + (Math.abs(v.id) % 3) * 16) * (kitWorld === 5 ? 0.62 : 1);
+    const bw = 150 + (Math.abs(v.id) % 3) * 16;
     const bh = (bw * b.h) / b.w;
     ctx.save();
     ctx.translate(v.x + ((Math.abs(v.id) % 2) * 2 - 1) * 10, v.topY + 6);
@@ -747,7 +747,7 @@ function lianaStrand(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: n
 function drawHungSilk(ctx: CanvasRenderingContext2D, p: Platform, up: number) {
   ctx.save();
   ctx.lineCap = 'round';
-  for (const [col, lw] of [['rgba(58, 44, 84, 0.5)', 4.4], ['rgba(250, 246, 255, 0.95)', 2.4]] as const) {
+  for (const [col, lw] of [['rgba(58, 44, 84, 0.42)', 3.6], ['rgba(250, 246, 255, 0.8)', 1.9]] as const) {
     ctx.strokeStyle = col;
     ctx.lineWidth = lw;
     ctx.beginPath();
@@ -2986,7 +2986,8 @@ export function drawProtoScene(
   }
   for (const p of platforms) {
     if (!vis(p)) continue;
-    if (p.cut) drawCutArt(ctx, p);
+    if (p.art === 'stumps') { for (const [x, flip] of [[0.27, true], [0.73, false]] as const) drawW5(ctx, 'mossRoot2', p.x + p.width * x + (flip ? 5 : -5), p.y + p.height + 6, (p.height + 8) * 1.36, { flip }); }
+    else if (p.cut) drawCutArt(ctx, p);
     else if (isPaintedRock(p)) drawRockArt(ctx, p);
     else if (p.hollow) drawHollowLog(ctx, p);
   }

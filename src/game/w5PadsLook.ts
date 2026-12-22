@@ -153,7 +153,7 @@ function drawSilkUp(ctx: CanvasRenderingContext2D, web: W5Pads, view: { x0: numb
  * THE AIR BEHIND THE LEAVES: the painted strips there are as crisp and as bright as the leaves he must step on (cream orchids at their very
  * height), so a soft pocket of the evening's own haze lies between: the leaves are the sharpest thing in it. One picture for each light
  */
-const HAZE = { gold: [246, 219, 188], dusk: [206, 164, 190], a: 0.78, side: 130, over: 130, under: 100 } as const;
+const HAZE = { gold: [246, 219, 188], dusk: [226, 184, 196], goldA: 0.78, duskA: 0.6, side: 130, over: 130, under: 100 } as const;
 const hazes = new Map<string, HTMLCanvasElement>();
 function hazePic(of: 'gold' | 'dusk'): HTMLCanvasElement | null {
   const hit = hazes.get(of);
@@ -178,12 +178,14 @@ function hazePic(of: 'gold' | 'dusk'): HTMLCanvasElement | null {
 
 /** that haze (world space, over the backdrop and under the ground and the mist: what he stands on stays as sharp as the leaves) */
 export function drawPadsAir(ctx: CanvasRenderingContext2D, web: W5Pads, view: { x0: number; x1: number }, gold = 0) {
-  for (const g of web.groups) {
+  for (const [i, g] of web.groups.entries()) {
+    const near = web.focus[i] ?? 0;
+    if (near < 0.02) continue;
     const xs = g.pads.map((p) => p.x), ys = g.pads.map((p) => p.y);
     const x0 = Math.min(...xs) - HAZE.side, x1 = Math.max(...xs) + HAZE.side, y0 = Math.min(...ys) - HAZE.over, y1 = Math.max(...ys) + HAZE.under;
     if (x1 < view.x0 || x0 > view.x1) continue;
     for (const of of ['gold', 'dusk'] as const) {
-      const a = HAZE.a * (of === 'gold' ? gold : 1 - gold), pic = a > 0.01 ? hazePic(of) : null;
+      const a = HAZE[`${of}A`] * near * (of === 'gold' ? gold : 1 - gold), pic = a > 0.01 ? hazePic(of) : null;
       if (!pic) continue;
       ctx.save();
       ctx.globalAlpha *= a;
@@ -247,12 +249,18 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
     // (the web, pale, behind the leaves: its panels side by side over the group, never one over another, so a leaf and a bud stand out on it)
     const x0 = Math.min(a.x, z.x), wide = Math.abs(z.x - a.x), n = Math.max(1, Math.round((wide + PADS.w) / WEB_ART.webPanel.w)), top = Math.min(...g.pads.map((p) => p.y)) - 190;
     drawFarLantern(ctx, g, t);
+    // (a web he is not at stands back: its lace, its threads and its shut leaves dim)
+    const near = web.focus[i] ?? 0, dim = 0.45 + 0.55 * near;
+    ctx.save();
+    ctx.globalAlpha *= dim;
     for (let k = 0; k < n; k++) {
       const x = x0 + wide / 2 + (k - (n - 1) / 2) * WEB_ART.webPanel.w * 0.94;
       if (vis(x, 200)) drawPanel(ctx, x, top, gold);
     }
+    ctx.restore();
     // (each leaf's two threads, in one stroke)
     ctx.save();
+    ctx.globalAlpha *= 0.28 + 0.72 * near;
     ctx.lineCap = 'round';
     ctx.beginPath();
     for (const [k, p] of g.pads.entries()) {
@@ -327,7 +335,7 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
       if (!vis(p.x)) return;
       const { phase, u } = web.at(i, k);
       const flip = k % 2 === 1, dip = web.dipOf(i, k);
-      if (phase === 'shut') drawWebPiece(ctx, 'padShut', p.x, p.y - 8, { rot: Math.sin(t * 1.3 + k) * 0.12, flip, alpha: 0.8 });
+      if (phase === 'shut') drawWebPiece(ctx, 'padShut', p.x, p.y - 8, { rot: Math.sin(t * 1.3 + k) * 0.12, flip, alpha: 0.85 * dim });
       // (it swells, and trembles the last of the way)
       else if (phase === 'bud') drawWebPiece(ctx, 'padBud', p.x, p.y - 42 * (0.45 + 0.65 * u), { k: 0.45 + 0.65 * u, rot: Math.sin(t * 26) * 0.09 * u * u });
       else if (phase === 'open') {
