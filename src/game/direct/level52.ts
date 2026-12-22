@@ -12,7 +12,7 @@
  *   3 RED LIGHT, GREEN    three chairs, their wooden backs to him: he hops them, they come after him and queue up at the foot of the steps.
  *     LIGHT               A stump sparkles there: he stands still for it with his back to them. A bough runs back over it: a dead end to look down from
  *   3b                    the first cushion, safe, over a dry ditch
- *   4 THE STUMP AND THE   two roads: three boughs, or the hollow where a sparkling stump gives its petal only while he stands still FACING
+ *   4 THE STUMP AND THE   two roads: three boughs from the lip on, or the hollow where a sparkling stump gives its petal only while he stands still FACING
  *     CHAIR               the chair that is after him
  *   5 THE DINING ROOM     upstairs, by a vine: tabletops and wooden backs at three heights, a seat waiting in every gap, and from here on real
  *                         drops between them. THE BRAVE WAY: up off the backs by two small boughs to the last tabletop, where Pell's note is
@@ -181,9 +181,9 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   beat('4 the stump and the chair', 1110, (at) => {
     m.find = { x: at(620), y: 900 };
     return {
-      floors: [...fork('4', 900, [bough(at(110), at(345), 680), bough(at(450), at(700), 680), bough(at(805), at(920), 680)]), ground(at(0), at(975), 900), ground(at(975), at(1040), 830), ground(at(1040), at(1110), 760)],
-      chairs: [{ x0: at(110), x1: at(800), floor: 900, at: [at(260)], id: 'stump' }], stumps: [{ x: m.find.x, floor: 900, id: 'watched' }],
-      petals: [petal(at(397), 680, 125), petal(at(752), 680, 125), petal(m.find.x - 92, 900, 66), petal(m.find.x + 92, 900, 66)],
+      floors: [...fork('4', 900, [bough(at(0), at(345), 680), bough(at(450), at(700), 680), bough(at(805), at(920), 680)]), ground(at(0), at(75), 790), ground(at(75), at(975), 900), ground(at(975), at(1040), 830), ground(at(1040), at(1110), 760)],
+      chairs: [{ x0: at(190), x1: at(800), floor: 900, at: [at(260)], id: 'stump' }], stumps: [{ x: m.find.x, floor: 900, id: 'watched' }],
+      petals: [petal(at(397), 670, 125), petal(at(752), 680, 125), petal(m.find.x - 92, 900, 66), petal(m.find.x + 92, 900, 66)],
     };
   });
   beat('4b up to the dining room', 200, (at) => ({
