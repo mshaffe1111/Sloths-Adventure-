@@ -89,6 +89,9 @@ the stop switched off the same run scares it up before it bows. Out within 0.2 s
 ## Pictures
 `pics-pads` 5-70 (and Easy's sparkle), `pics-silkline` 5-71, `pics-web` 5-72, `pics-swingpad` 5-73, `pics-ring` 5-74, `pics-bowrun` a runner at the spider, upright 390x844 and sideways 844x390
 at 2x. For stills he is PLACED on a leaf or a line; the tests and bots are what play it.
+`pics-gold`: 5-4 itself (DIRECT-54 at 1ee85a909) in the gold light: the lace turns rose there (`GOLD_WEB`, w5PadsLook.ts; ENG-LIGHT's tone, at 0.34, not 0.7: this
+web is a whole doily, and at 0.7 it would outweigh the leaves), and the lit thread and the note's ring get a rose edge, or neither was seen on cream.
+Dusk draws exactly as before.
 **What looks rough:** (1) the webs are lace doilies, a stand-in, and read as cloth up close; (2) the leaves are small paintings blown up, so
 they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flower to a banana leaf: two paintings, no frame between;
 (4) upright, the spider's scene leaves half the screen as bare ground, because the toy's bark is deep: a level should put something under it.
