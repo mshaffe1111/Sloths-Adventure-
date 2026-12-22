@@ -1,0 +1,2 @@
+lock: base 8b4c8a2d0 vs head 2e82b3801, 16 layouts x both settings (tools/engine/lockall.ts, lockdiff.mjs)
+COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0 stages moved [] parts []
