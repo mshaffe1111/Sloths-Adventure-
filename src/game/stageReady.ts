@@ -23,7 +23,10 @@ import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
 import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
-import { LIGHT_STEM } from './w5LightRow.ts';
+import { LIGHT_STEM, type LightStop } from './w5LightRow.ts';
+import { barkAt } from './w5LightLook.ts';
+import { warmCarving } from './w5Look.ts';
+import type { Carving } from './w5Kit.ts';
 import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
@@ -84,7 +87,7 @@ export async function readyBuiltStage(
   // (and the strips it reveals at its top, 6-8's crown: World 7's, decoded on their own, paintedBackdrops.ts)
   const reveal = revealOf(stage);
   // (ENG-LIGHT: a level whose light passes by his x: the first two backdrops it is between, in place of the stage's own)
-  const light = (stage.proto as { w5?: { light?: Array<{ mood: keyof typeof LIGHT_STEM }> } } | null | undefined)?.w5?.light;
+  const w5 = (stage.proto as { w5?: { light?: LightStop[]; carvings?: Carving[] } } | null | undefined)?.w5, light = w5?.light;
   const back = Promise.all([light ? setsReady(light.slice(0, 2).map((q) => LIGHT_STEM[q.mood])) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
   const left = () => deadline - performance.now();
   // the first frame, drawn here under the card: whatever it asks for starts loading now (a boss and its lair, a sheet a module loads
@@ -123,6 +126,8 @@ export async function readyBuiltStage(
   // badWaterArt.ts; each skips a sheet not in yet)
   const k = engine.viewNow().k;
   warmStageArt(cfg.worldIndex, k, ctx);
+  // (ENG-LIGHT: and Meeca's carved trunks, each in the light it stands in)
+  for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(light, c.x));
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
   // and one more frame: the creatures and pieces on screen draw from their sheets (a clip sheet bakes itself at the size it is drawn),
   // and whatever that frame asks for besides (a creature's clips once its poses are in) is got in and drawn once too

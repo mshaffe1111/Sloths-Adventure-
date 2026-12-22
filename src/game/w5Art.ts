@@ -48,9 +48,10 @@ export function w5Width(n: W5Piece, h: number): number {
 
 /**
  * Draw a piece `w` wide with its bottom middle at (x, bottom), turned `rot` radians about that point, mirrored with `flip`.
- * Returns false (and draws nothing) before the atlas has loaded.
+ * Returns false (and draws nothing) before the atlas has loaded. `tint`: a colour laid on the piece's own pixels (the light it stands in),
+ * baked once and kept: no draw more.
  */
-export function drawW5(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, bottom: number, w: number, opts: { flip?: boolean; rot?: number; alpha?: number } = {}): boolean {
+export function drawW5(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, bottom: number, w: number, opts: { flip?: boolean; rot?: number; alpha?: number; tint?: string | null } = {}): boolean {
   if (!w5ArtReady()) return false;
   const f = W5_FRAMES[n];
   const h = (w * f.h) / f.w;
@@ -59,9 +60,36 @@ export function drawW5(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, bot
   if (opts.rot) ctx.rotate(opts.rot);
   if (opts.flip) ctx.scale(-1, 1);
   if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
-  ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+  const own = opts.tint ? tinted(n, opts.tint) : null;
+  if (own) ctx.drawImage(own, 0, 0, f.w, f.h, -w / 2, -h, w, h);
+  else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
   ctx.restore();
   return true;
+}
+
+/** pieces with a colour laid on them, the last few used */
+const inLight = new Map<string, HTMLCanvasElement>();
+const IN_LIGHT_MOST = 6;
+function tinted(n: W5Piece, tint: string): HTMLCanvasElement | null {
+  const key = `${n}|${tint}`, hit = inLight.get(key);
+  if (hit?.width) return hit;
+  if (typeof document === 'undefined') return null;
+  const f = W5_FRAMES[n], cv = document.createElement('canvas');
+  cv.width = f.w;
+  cv.height = f.h;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = tint;
+  c.fillRect(0, 0, f.w, f.h);
+  if (inLight.size >= IN_LIGHT_MOST) {
+    const old = inLight.keys().next().value!;
+    inLight.get(old)!.width = 0;
+    inLight.delete(old);
+  }
+  inLight.set(key, cv);
+  return cv;
 }
 
 /** draw a piece stretched to fill the box (x, y, w, h): a silk thread or bridge spanning a gap, a doily ledge. False until loaded. */
