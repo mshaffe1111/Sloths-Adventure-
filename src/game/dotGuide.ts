@@ -67,6 +67,9 @@ export interface GuideLine {
   ms?: number;
   /** it goes after this long at most (ms), done or not: a boss fight's lines, which belong to one attack (about 6 s) */
   capMs?: number;
+  /** a word about what has just happened to him (a fall's, wayside.ts wayCard): it goes past a line that is only waiting out the gaps between lines, or
+   *  it would be old news behind it (5-6 on the page: "Hot! Hot!" died behind the pour's lesson, held 30 s by Tips) */
+  brief?: true;
   /** how long it may wait in the queue before it is old news (ms) */
   waitMs?: number;
   /**
@@ -1140,8 +1143,9 @@ export class GuideQueue {
       this.begin(any.line, now, 0);
       return this.cur;
     }
-    const b = this.best(now, env);
+    let b = this.best(now, env);
     if (!b) return null;
+    if (!b.line.brief && !this.mayStart(b, now, env)) b = this.waiting.find((w) => w.line.brief && inWindow(w) && !heldBack(w.line, env) && !env.hush?.(w.line)) ?? b;
     // (an `anyway` line skips the breath too: her clock stands still while he blinks, so at a set-back every 2 s the breath never passed)
     // (ruling 2: an aside under the window takes the breath, not the story gap: 8 s of gap would spend its whole window)
     const gap = b.line.kind === 'story' && !b.line.scene && !b.line.laid && !inWindow(b) ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;

@@ -24,7 +24,7 @@ import {
 } from './wayside.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { swapLine } from './dotLines.ts';
-import { FADE_K, GuideQueue } from './dotGuide.ts';
+import { FADE_K, GuideQueue, TIPS_GAP_MS } from './dotGuide.ts';
 import { lessonDotLine } from './lessons.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
@@ -328,7 +328,7 @@ test('World 5 after a fall: the lead\'s three lines, each once a stage, never tw
 });
 
 test('no line after a fall stands over play longer than 4 s, in any world, left untapped on the phone; a stage\'s own story line still has its reading time', () => {
-  const up = (text: string, card: { waitMs: number; capMs?: number }) => {
+  const up = (text: string, card: ReturnType<typeof wayCard>) => {
     const q = new GuideQueue(true);
     q.fadeK = FADE_K;
     q.readDone = true;
@@ -388,4 +388,27 @@ test('every hand-laid level of World 5: its story lines and its wayside line nam
     }
   }
   assert.ok(n >= 2, `${n} layouts read`);
+});
+
+test('a line after a fall is not lost behind a lesson that is only waiting out Tips\' gap (5-6 on the page); planted, not brief: lost; a warning still goes first', () => {
+  const run = (card: object, extra?: 'danger') => {
+    const q = new GuideQueue(true, TIPS_GAP_MS), said: string[] = [];
+    q.fadeK = FADE_K;
+    q.readDone = true;
+    const env = { danger: false, moveCount: () => 0, px: 0 };
+    q.push({ key: 'one', text: 'Slide down and creep under the cloth.', kind: 'info', who: 'Dot', source: 'engine', capMs: 4000 }, 0);
+    for (let t = 0; t < 26000; t += 33) {
+      if (t === 5016) q.push({ key: 'two', text: 'He pours, then he rests. Go then.', kind: 'info', who: 'Dot', source: 'engine', waitMs: 60000 }, t);
+      if (t === 9900) {
+        q.push({ key: 'story:K', text: 'Hot! Hot! Blow on it next time.', kind: 'story', who: 'Dot', source: 'story', ...card }, t);
+        if (extra) q.push({ key: 'warn', text: 'Look out!', kind: 'danger', who: 'Dot', source: 'engine' }, t);
+      }
+      const s = q.tick(t, env);
+      if (s && said[said.length - 1] !== s.line.key) said.push(s.line.key);
+    }
+    return said;
+  };
+  assert.deepEqual(run(wayCard('K')), ['one', 'story:K']);
+  assert.deepEqual(run({ waitMs: 9000, capMs: 4000 }), ['one']);
+  assert.deepEqual(run(wayCard('K'), 'danger').slice(0, 2), ['one', 'warn']);
 });

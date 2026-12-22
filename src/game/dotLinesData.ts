@@ -505,7 +505,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.5-4", "5-4", "wayside", "story", "It's a bridge. It's a lovely bridge. I'm not admiring it. You're not admiring it.", "A bridge, a lovely bridge, I'm not admiring it, nor are you.", null, null, null],
   ["way.5-5", "5-5", "wayside", "story", "Tally marks scratched into the silk, row after row. He doesn't count them. He cuts the threads.", "Rows of tally marks in the silk. He doesn't count. He cuts.", null, null, null],
   ["way.5-6", "5-6", "wayside", "story", "I started carving her a reply on a branch. I'm up to \"M.\" It's a good M.", "Carving her a reply. I'm up to \"M.\" It's a good M.", null, null, null],
-  ["way.5-7", "5-7", "wayside", "story", "Every thread here hums when you step on it. Walk like you owe the place money.", "Every thread hums. Walk like you owe the place money.", null, null, null],
+  ["way.5-7", "5-7", "wayside", "story", "They all sat down for a minute. There's moss on them now.", "They all sat down for a minute. There's moss on them now.", null, null, null],
   ["way.5-8", "5-8", "wayside", "story", "I'm just checking it's still there. It's still there... I'm going to check again.", "Just checking it's still there, it's there, it's there, I'll check again.", null, null, null],
   ["way.6.hurt0", "", "wayside", "story", "The water's watching. Don't give it anything to talk about.", "The water's watching. Don't give it anything to talk about.", null, null, null],
   ["way.6.hurt1", "", "wayside", "story", "Up, up, before the mangrove gets ideas.", "Up, up, before the mangrove gets ideas.", null, null, null],
