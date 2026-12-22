@@ -1,0 +1,76 @@
+# ENG-BOTS2: the bot walks back to a climb, and what went wrong at its top (REPORT)
+
+**STATUS (8:39 PM ET):** code DONE, head **4547ea988f0dcbee28e9b2ff353eff3160d9bcec** on t-eng-bots2 (base 9b8f32205). Sweeps DONE and clean. The
+96 test files: STILL RUNNING, see "Test files" below. **Exact next step:** finish `xargs` over logs/testfiles-96.txt on 4547ea988, each file
+its own process, and fill that row.
+Only `tools/inspect/firsttimer.ts` and `src/game/botsLikePerson.test.ts` changed. No game code, no level data, no test loosened, skipped
+or re-pinned. Everything below is CHECKED by me unless it says otherwise. The bot is what changes here; the game is held fixed.
+
+## The brief's premise was wrong
+The brief said that on the tower's moves toy he is NOT shut in. The trace says he is: he missed ring 4's glide gap and stood on ring 3
+under the far ledge (x 5,117, y 690; the way on 270 px over him), and the climb at x 4,141 is the only way back up. Walking back to it is
+right. The 500 px rule was green by luck: he hopped under the ledge for 11 s until he drifted within 500 px of the SAME climb
+(logs/trace/toy-kid-normal-500px-rule.txt). So the rule that picks the climb is unchanged, and the 500 px plant was dropped (the lead,
+after this trace): it is no longer the rule in question. ENG-BOTS1's own two tests for its case (a walled zone, 1,800 px) stay and are green.
+
+## Four causes, four commits (firsttimer.ts lines at 4547ea988)
+| Commit | Cause | Change |
+|---|---|---|
+| 7f6d92e55 | The top of the climb. The kid's and adult's late lift-off re-arms every frame, so the left he walked in with was held all the way up, and the vault goes the way the stick is held: off the climb's far side, three times. The bot steered to the ledge only after the vault. | He leans to the ledge as he climbs (backOutStep, :8623). |
+| e79bd4915 | A frond's stand 120 px across a gap (4-9, x 5,320). The still-spot walk took the steer from a jump he had already decided on and walked him off the lip, three times. | A spot across a gap is not one he can walk to; the way on's jump runs first (stillPlan :4153, gapTo :4123). |
+| 6c6f1f1ed | Ring 2's crumbling stones. He ran a frame past a stone's end with his press on its way; the leaf's flick came first and took jump one, his press took jump two, so a single flew as a double, over the next stone. | No leaf flick while his own press is still coming (:4798), the guard the tier bots' late press already had. |
+| 4547ea988 | The 380 px glide gap (x 27,950). A short miss was remembered by where he pressed, 79 px from where he decides the next one (it matches within 60), so he took the same single three times. | A miss is remembered by its gap and answered by its side: short, a double next; over, no more than the gap reads (missSide :2813, jumpFor :2828). |
+
+Seeds 8 and 10 (kid Normal), as asked: seed 8 is cause 1, at the climb at x 27,750; seed 10 is cause 2, at x 5,320.
+Fixes 3 and 4, and the back-out itself, are read only by a bot told of the leaf. Not done, on purpose: letting the thumb come off on every
+climb. It is also green on the toy, but it would move kid and adult rows on every level with a climb.
+**My wrong turn:** I first told the lead cause 3 was the jump memory answering a miss with a double. The frame trace showed the leaf.
+
+## The proof (base 9b8f32205 beside head 4547ea988)
+| Bar | Result | Log |
+|---|---|---|
+| 1. spireMoves | `# pass 16 # fail 0` (base `# pass 14 # fail 2`) | logs/tests |
+| 1. Test files that reach the bot | 96 (all that import firsttimer.ts or castBots.ts, directly or not): RUNNING | logs/tests |
+| 2. Toys: the final test file's 11 tests for this job and ENG-BOTS1's zone, on each commit | red on base 7, after fix 1: 3, fix 2: 2, fix 3: 1, head: 0. Each fix turns its own toys green and no other | logs/plants |
+| 3. 4-9, seeds 1-40, both settings, every bot, fake | pass 347 -> **360** of 360, rescues 17 -> **0**, strands 0 -> 0, lives lost 0 -> 0, rows worse 0 | logs/castbots/cmp-4-9-fake-1-40.txt |
+| 3. The same, touch | pass 347 -> **360** of 360, rescues 13 -> **0**, strands 0 -> 0, lives lost 0 -> 0, rows worse 0 | logs/castbots/cmp-4-9-touch-1-40.txt |
+| 4. 4-1, 4-3 to 4-8, 3-9, seeds 1-12, both, every bot | 108 of 108 each, every row identical to base | logs/castbots/cmp-others-1-12.txt |
+| 4. 4-2, the same | 108 of 108, 0 rescues; 19 rows moved in time only (at most 17 s): 15 by fix 1, 4 by fix 3, each named | logs/moved-4-2.txt |
+| 5. tsc | clean on every commit | |
+
+4-9's quickest passing run is 171.3 s (kid Easy, touch), over the 120 s floor. Its 226 (fake) and 245 (touch) moved rows are listed one by
+one in the cmp files; by commit: logs/moved-4-9-fake.txt.
+
+## The stones (asked by the lead; layout 1 of each level; logs/climbs-and-stones.txt)
+| Level | Narrowest crumbling landing | Gaps beside it | Gives after |
+|---|---|---|---|
+| **4-9 Normal** (12 stones) | **110 px** | 90-100 px, 150 in the second row of four | 1.1 s |
+| 4-9 Easy | 130 px | 70-80 px, 120 | 1.6 s |
+| 1-5 Normal / Easy | 120 / 120 px | stands alone | 1.1 / 1.4 s |
+| 3-6, both | 140 px | 60 px | 1.1 s |
+| 4-1, both | 140 px | 80 px | 1.1 s |
+| 1-4 Normal / Easy | 100 / 148 px, laid as steps up, not hops across | none level | 1.1 / 1.4 s |
+
+4-5 has none. 4-9 Normal's are the narrowest hops across in the game so far. A miss costs no life. The lead's ruling: they stay.
+
+## The vault (asked by the lead; read only, no game file changed)
+The game's own TouchGestures, InputEngine and engine on the toy's climb, its ledge on the right only (logs/tools/vaultTouch.ts.txt,
+logs/vault-touch-px.txt). One thumb that ran left and then pushes up is safe: starting the climb drops the held left
+(touchGestures.ts:1047-1052). Three ways a thumb still misses the ledge:
+1. Two thumbs, the left one still holding left while the right one flicks up and stays: vaulted left at 0 degrees, straight up.
+2. One thumb slides left 40 px or more near the top, quickly, at least twice as far across as up (63 degrees or more off straight up;
+   trunkSidePx, touchGestures.ts:225, :858): vaulted left. Slower, it took 70 px.
+3. One thumb slides left just over 16 px near the top (moveDead, touchGestures.ts:52): vaulted right, then the same lean steers him back
+   off it in the air. 16 px lands, 17 px falls.
+
+The engine looks at which side has a ledge only when no side is held (engine.ts:2870, vineTop.ts:59). Climbs with a ledge on one side only,
+Worlds 1-4: 151 of 197 on Normal, 161 of 204 on Easy. What lies off their bare side: logs/one-sided-climbs-bare-side.txt.
+
+## Learned
+- Trace the frame he fails on before believing the note. "Backed out by the climb 3 times" was four different faults, none in the back-out's
+  choice of climb.
+- A guard one bot family has (the tier bots' late press) may be missing for the other (the kid's and adult's pending press). Look for both.
+- A full worktree of this repo is several GB of QA pictures. Three at once filled the disk. A sparse checkout without reference/ is 0.5 GB.
+
+## Hours and cost
+From 8:11 PM ET (start line). Cost: not looked up yet.
