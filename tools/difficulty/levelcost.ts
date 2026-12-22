@@ -9,6 +9,7 @@
  *      many of his runs it is there. What counts as an ASK is listed at askNow and flightAsk below; a hop up a ledge, petals and boughs over
  *      plain floor are not one. An ask: a jump or a let-go over a floor 160 px down or none, a swing, a floor that moves, breaks or folds,
  *      a fern bridge, an animal within 260 px, a thing thrown or falling, wind and the like, a chase, World 5's own pieces that act.
+ *      Not one: soft beds and cream (only stopping costs), props, stumps, bounce blooms and cushions over a near floor.
  *      A NEW PIECE THIS DOES NOT KNOW reads as nothing: add its row to w5Pieces (or askNow) and say so.
  *   2. TRIES LOST: hearts + falls + put-backs a run, the median over the seeds, beside the level's target; and where they are lost.
  *   3. THE CRUX: the 600 px where the most tries are lost, how far through the level it is, and the seconds from the flag (or the put-back) to it.
@@ -21,6 +22,7 @@ import os from 'node:os';
 import '../../src/game/headlessDom.ts';
 import { CAST_BOTS } from '../inspect/castBots.ts';
 import { firstTimer } from '../inspect/firsttimer.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
 
 /** a stretch over this many px with no ask is a straight run (the lead: 2.5 s at a run, about 700 px) */
@@ -57,6 +59,7 @@ function w5Pieces(w5: Any): Array<{ what: string; x0: number; x1: number; y?: nu
     }
   };
   put('chairs that follow', w5.followers, (r) => !r.still);
+  put('trap seat', w5.dining, (r) => r.kind === 'seat');
   put('trolley', w5.trolleys);
   put('butler', w5.butlers);
   put('spider', w5.spiders);
@@ -199,6 +202,7 @@ function spots(rs: Run[]): Array<{ x0: number; x1: number; n: number; why: strin
   return out;
 }
 console.log(`WHAT ${stage} COSTS: ${runs.length} plays, seeds ${arg('--seeds', '1-12')}, castBots' bots in the real engine`);
+if (!DIRECT_LEVELS[stage]) console.log(`!! ${stage} IS NOT IN src/game/direct/registry.ts HERE: this is the OLD rolled stage, not your hand-made one`);
 for (const setting of ['normal', 'easy']) {
   const S = runs.filter((r) => r.setting === setting);
   if (!S.length) continue;
