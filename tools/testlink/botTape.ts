@@ -4,7 +4,7 @@
  * levels, which have no proven plan for tapeTrack.ts. Run inside the branch's own worktree, after tools/testlink/build.py:
  *   npx tsx tools/testlink/botTape.ts 5-4 normal adult 1 <dir>/tape-5-4-normal-0.json
  *   node tools/testlink/tapeplay.mjs 5-4 normal 0 up tools/testlink/dist <dir>/up      (the tape must lie beside the out folder)
- * The player waits 2.5 s at the start, so the page is ready when the tape begins. Lessons are off on the page (tapeplay's own setting).
+ * The player waits 4.5 s at the start, so the page is ready when the tape begins. Lessons are off on the page (tapeplay's own setting).
  */
 import '../../src/game/headlessDom.ts';
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ const [stage, setting, bot, seed, out] = process.argv.slice(2);
 const F = RealPlay.prototype.frame; let who: any = null; let pads: any[] = [], track: any[] = [], t0 = 0, n = 0; const runs: any[] = [];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 (RealPlay.prototype as any).frame = function (p: any, ...a: any[]) {
-  if (who !== this) { if (who) runs.push({ pads, track, t0 }); who = this; pads = []; track = []; n = 0; for (let i = 0; i < 75; i++) { if (i === 60) { t0 = this.t; } if (i >= 60) { if (n % 30 === 0) track.push({ f: n, x: r1(this.p.x), y: r1(this.p.y) }); pads.push({}); n++; } F.call(this, {}, ...a); } }
+  if (who !== this) { if (who) runs.push({ pads, track, t0 }); who = this; pads = []; track = []; n = 0; for (let i = 0; i < 135; i++) { if (i === 120) { t0 = this.t; } if (i >= 120) { if (n % 30 === 0) track.push({ f: n, x: r1(this.p.x), y: r1(this.p.y) }); pads.push({}); n++; } F.call(this, {}, ...a); } }
   if (n % 30 === 0) track.push({ f: n, x: r1(this.p.x), y: r1(this.p.y) });
   pads.push({ ...(p ?? {}) }); n++;
   return F.call(this, p, ...a);
