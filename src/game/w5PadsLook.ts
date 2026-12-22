@@ -62,21 +62,24 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
   web.groups.forEach((g, i) => {
     const s = web.st[i], next = web.nextBeat(i), a = g.pads[0], z = g.pads[g.pads.length - 1];
     if (!vis(Math.max(Math.min(a.x, z.x), Math.min(Math.max(a.x, z.x), (view.x0 + view.x1) / 2)), 300)) return;
-    // (the web, pale, behind the leaves: one panel a pair of pads)
-    for (let k = 0; k < g.pads.length; k += 2) {
-      const p = g.pads[k], q = g.pads[Math.min(k + 1, g.pads.length - 1)];
-      if (vis((p.x + q.x) / 2, 200)) drawWebPiece(ctx, 'webPanel', (p.x + q.x) / 2, Math.min(p.y, q.y) - 190, { alpha: 0.24 });
+    // (the web, pale, behind the leaves: its panels side by side over the group, never one over another, so a leaf and a bud stand out on it)
+    const x0 = Math.min(a.x, z.x), wide = Math.abs(z.x - a.x), n = Math.max(1, Math.round((wide + PADS.w) / WEB_ART.webPanel.w)), top = Math.min(...g.pads.map((p) => p.y)) - 190;
+    for (let k = 0; k < n; k++) {
+      const x = x0 + wide / 2 + (k - (n - 1) / 2) * WEB_ART.webPanel.w * 0.94;
+      if (vis(x, 200)) drawWebPiece(ctx, 'webPanel', x, top, { alpha: 0.12 });
     }
     // (each leaf's two threads, in one stroke)
     ctx.save();
     ctx.lineCap = 'round';
     ctx.beginPath();
-    for (const p of g.pads) {
+    for (const [k, p] of g.pads.entries()) {
       if (!vis(p.x)) continue;
+      // (they part as the leaf opens, and draw in on it shut)
+      const { phase, u } = web.at(i, k), part = phase === 'open' ? 34 : phase === 'fold' ? 34 - 26 * u * u : 7;
       const sway = Math.sin(t * 1.1 + p.x * 0.02) * 2;
       for (const d of [-1, 1]) {
-        ctx.moveTo(p.x + d * 34, p.y + 4);
-        ctx.quadraticCurveTo(p.x + d * 30 + sway, p.y - THREAD * 0.5, p.x + d * 12, p.y - THREAD);
+        ctx.moveTo(p.x + d * part, p.y + (part > 8 ? 4 : -8));
+        ctx.quadraticCurveTo(p.x + d * part * 0.9 + sway, p.y - THREAD * 0.5, p.x + d * 12, p.y - THREAD);
       }
     }
     ctx.strokeStyle = 'rgba(58, 44, 84, 0.5)';
@@ -86,6 +89,30 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
     ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.restore();
+    // (THE THREAD LIGHTS UP: as a bud swells, brightness runs down the web to it and meets it as it opens: which leaf is next, with no sound)
+    g.pads.forEach((p, k) => {
+      const { phase, u } = web.at(i, k), since = s.t - web.timesOf(i).open[k];
+      const lit = phase === 'bud' ? 1 : phase === 'open' && since < 0.35 ? 1 - since / 0.35 : 0;
+      if (!lit || !vis(p.x)) return;
+      const from = p.y - THREAD - 130, to = p.y - 26, foot = phase === 'bud' ? from + (to - from) * Math.min(1, u * 1.15) : to;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.globalAlpha = lit;
+      // (a fine thread, faint where it comes out of the web and brightest at the leaf)
+      for (const [c, lw] of [['255, 222, 140, 0.45', 8], ['255, 252, 240, 1', 2.8]] as const) {
+        const gr = ctx.createLinearGradient(0, from, 0, to);
+        gr.addColorStop(0, 'rgba(255, 240, 200, 0)');
+        gr.addColorStop(0.55, `rgba(${c})`);
+        ctx.strokeStyle = gr;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(p.x, from);
+        ctx.lineTo(p.x, foot);
+        ctx.stroke();
+      }
+      ctx.restore();
+      drawFx(ctx, `spark${Math.floor(t * 12) % 6}` as 'spark0', p.x, foot, 40, { alpha: lit });
+    });
     // (a note played shows: a ring runs out over the web from its leaf, so the tune is read with the sound off)
     g.pads.forEach((p, k) => {
       const u = s.rang[k] / PADS.ringOut;
@@ -102,19 +129,19 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
     g.pads.forEach((p, k) => {
       if (!vis(p.x)) return;
       const { phase, u } = web.at(i, k);
-      const flip = k % 2 === 1;
+      const flip = k % 2 === 1, dip = web.dipOf(i, k);
       if (phase === 'shut') drawWebPiece(ctx, 'padShut', p.x, p.y - 6, { rot: Math.sin(t * 1.3 + k) * 0.12, flip });
       // (it swells, and trembles the last of the way)
       else if (phase === 'bud') drawWebPiece(ctx, 'padBud', p.x, p.y - 42 * (0.45 + 0.65 * u), { k: 0.45 + 0.65 * u, rot: Math.sin(t * 26) * 0.09 * u * u });
       else if (phase === 'open') {
-        // (it springs open wide, and dips as he lands)
+        // (it springs open wide)
         const since = s.t - web.timesOf(i).open[k], pop = since < 0.22 ? 0.55 + 0.6 * Math.sin((since / 0.22) * 1.9) : 1;
-        drawWebPiece(ctx, 'padOpen', p.x, p.y, { k: Math.min(1.08, pop), flip });
+        drawWebPiece(ctx, 'padOpen', p.x, p.y + dip, { k: Math.min(1.08, pop), flip });
         if (since < 0.3) drawFx(ctx, `spark${Math.min(5, Math.floor(since * 20))}` as 'spark0', p.x, p.y - 16, 66);
       } else {
         // (going: yellow, shaking harder, its edges drawing in; whole under his feet until it is shut)
         const shake = Math.sin(t * (18 + 16 * u) + k) * (0.02 + 0.05 * u);
-        drawWebPiece(ctx, 'padFold', p.x, p.y, { k: 1 - 0.22 * u * u, sy: 1 + 0.35 * u, rot: shake, flip });
+        drawWebPiece(ctx, 'padFold', p.x, p.y + dip, { k: 1 - 0.22 * u * u, sy: 1 + 0.35 * u, rot: shake, flip });
       }
       // (Easy: the next leaf of the tune sparkles; and the hum back runs a sparkle along the leaves)
       const sung = s.sang >= 0 && Math.abs(s.sang - 0.25 - p.beat * PADS.hum) < 0.16;

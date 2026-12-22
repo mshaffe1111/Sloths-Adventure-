@@ -8,6 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { drawLapThreads } from './w5ChairsLook.ts';
 
 const read = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 /** a method's body: from its head to the next method head at the same indent */
@@ -42,4 +43,24 @@ test('planted: the shy orchids drawn from drawFront: RED', () => {
   const planted = w5.replace(/(\n {2}drawFront\(ctx[^)]*\) \{\n)/, '$1    this.drawShy(ctx, () => true);\n');
   assert.notEqual(planted, w5);
   assert.match(drawOrderFaults(read('./engine.ts'), planted).join(), /shy orchids are drawn from drawFront/);
+});
+
+test("ENG-W5C: sat on soft, a few threads over his lap and never a wrap: the wrap's drawing is gone, the threads are drawn from the front layer for every soft sit", () => {
+  const play = read('./w5Play.ts'), look = read('./w5Look.ts');
+  const front = body(play, /\n {2}drawFront\(ctx[^)]*\) \{/);
+  assert.match(front, /if \(p && this\.soft\.phase !== 'free'\) \{[^}]*drawLapThreads\(/);
+  for (const src of [play, look]) assert.ok(!/drawSilkOnPokey|webSplat/.test(src));
+});
+
+test('ENG-W5C: four threads once he is in, one fewer for each wiggle, the one just gone springing apart in two for a moment; none creeping before he sinks; every one under his chin', () => {
+  const count = (silk: number, left: number, since: number) => {
+    const ys: number[] = [];
+    const ctx = new Proxy({ globalAlpha: 1, translate: (_x: number, y: number) => ys.push(y) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? (() => undefined), set: (o, k, v) => { o[k as string] = v; return true; } });
+    drawLapThreads(ctx as unknown as CanvasRenderingContext2D, 100, 900, silk, left, since);
+    for (const y of ys) assert.ok(y < 900 && y > 900 - 36, `a thread at ${900 - y} px up`);
+    return ys.length;
+  };
+  assert.deepEqual([0, 0.26, 0.6, 1].map((k) => count(k, 4, 9)), [0, 2, 3, 4], 'they creep over him one after another');
+  assert.deepEqual([4, 3, 2, 1, 0].map((n) => count(1, n, 9)), [4, 3, 2, 1, 0]);
+  assert.equal(count(1, 3, 0.1), 5, 'three, and the snapped one in two');
 });

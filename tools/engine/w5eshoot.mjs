@@ -19,7 +19,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { pads: '5-70', silkline: '5-71', web: '5-72', swingpad: '5-73', ring: '5-74' };
+const TOYS = { pads: '5-70', silkline: '5-71', web: '5-72', swingpad: '5-73', ring: '5-74', cost: '5-72' };
 const toyId = TOYS[toyName];
 
 // (W5E_ORIENT upright|sideways: one of the two only, so two runs share the time; W5E_VITE=1: a server already runs on the port)
@@ -43,6 +43,32 @@ const SCENES = {
     await watch(h, 3, 'six', [['6-six-first', 0.8], ['7-six-middle', 4.5]]);
     await cross(h, 3, 'six');
   },
+  /** what the web costs a frame, six leaves and their web on screen: the canvas calls of a whole round at the zigzag's lip, with the web and with it left undrawn */
+  async cost(h) {
+    const at = await h.read(() => { const q = window.__engine().w5.web.groups[3]; return { x: q.from.x - 24, y: q.from.y }; });
+    // (the view has eased out to the whole tune, and settled, before a frame is counted)
+    await h.stand(at.x, at.y, 7000);
+    await h.read(() => {
+      const C = CanvasRenderingContext2D.prototype, n = (window.__n = { image: 0, stroke: 0, fill: 0, gradient: 0 });
+      const wrap = (k, to) => { const was = C[k]; C[k] = function (...a) { n[to]++; return was.apply(this, a); }; };
+      wrap('drawImage', 'image'); wrap('stroke', 'stroke'); wrap('fill', 'fill'); wrap('createLinearGradient', 'gradient');
+      // (per frame, by the game's own render)
+      const e = window.__engine(), r = e.render.bind(e); window.__f = [];
+      e.render = (...a) => { for (const k in n) n[k] = 0; const t = performance.now.call(performance); const v = r(...a); window.__f.push({ ...n, t: performance.now() - t }); return v; };
+    });
+    const round = async () => {
+      await h.read(() => { window.__f.length = 0; });
+      await h.step(10200);
+      return h.read(() => { const f = window.__f, o = { frames: f.length }; for (const k of ['image', 'stroke', 'fill', 'gradient']) { const v = f.map((q) => q[k]); o[k] = { mean: +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(1), most: Math.max(...v) }; } return o; });
+    };
+    const on = await round();
+    await h.read(() => { const e = window.__engine(), w = e.w5.web, box = w.frame(e.player); w.frame = () => box; window.__g = w.groups; w.groups = []; }); // (the same view, held)
+    const off = await round();
+    await h.read(() => { window.__engine().w5.web.groups = window.__g; });
+    console.log('COST with the web', JSON.stringify(on));
+    console.log('COST without it  ', JSON.stringify(off));
+    console.log('COST the web alone, a frame:', JSON.stringify(Object.fromEntries(['image', 'stroke', 'fill', 'gradient'].map((k) => [k, { mean: +(on[k].mean - off[k].mean).toFixed(1), most: on[k].most - off[k].most }]))));
+  },
   async silkline(h) {
     const st = () => h.read(() => window.__engine().w5.web.silkSt.map((q) => ({ phase: q.phase, t: +q.t.toFixed(2) })));
     await h.stand(860, 900, 900); await h.shot('1-green-and-shiny', st);
@@ -55,8 +81,9 @@ const SCENES = {
   },
   async swingpad(h) {
     await h.stand(770, 900, 900); await h.shot('1-the-liana-and-the-leaves', groupState(h, 0));
-    await h.read(() => { const e = window.__engine(), v = e.vines.find((q) => !q.slip); Object.assign(e.player, { x: v.x, y: v.bottomY - 120, vx: 60, vy: 40, grounded: false }); });
+    await h.read(() => { const e = window.__engine(), v = e.vines.find((q) => !q.slip); const l = v.bottomY - v.topY - 110, a = v.swingAngle ?? 0, x = v.x + Math.sin(a) * l, y = v.topY + Math.cos(a) * l; e.w5.last = { x, y }; Object.assign(e.player, { x, y, vx: 60, vy: 40, grounded: false }); });
     await h.step(300);
+    if (!(await h.read(() => window.__engine().player.isVineSwinging))) throw new Error('he is not on the liana');
     for (let i = 0; i < 90 && !(await h.read(() => window.__engine().w5.web.at(0, 0).phase === 'open')); i++) await h.step(100);
     await h.step(300); await h.shot('2-on-the-liana-the-leaf-is-open', groupState(h, 0));
   },
