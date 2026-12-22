@@ -126,6 +126,7 @@ import { winchPhase, type Winch } from '../../src/game/pieces/winchPiece.ts';
 import { LINE_HOP } from '../../src/game/lineReach.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { netBotStep } from './netBot.ts';
+import { padBotStep } from './padBot.ts'; // (ENG-W5E)
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 import { chairParts, CHAIRS, ladderDir, type ChairStretch, type StretchState } from '../../src/game/w5Chairs.ts'; // ENG-W5C
@@ -3363,7 +3364,7 @@ export class FirstTimerRun {
     // (a way on within a double's rise is jumped for, unless it is a swinging liana's foot: that is no ledge, it is there for a moment of
     // its swing, and from a pit floor he jumped at it untimed. 1-6 Normal kid seed 5 under the first liana, its foot 179 px up: seven
     // jumps in 9 s to a rescue, the pit's stair beside him back to the bank he catches it from (ENG-16F, FT_TRACE 10.8-19.6))
-    const onLiana = this.sim.vines.some((v) => (v.vineType === 'swing_liana' || v.isSwingingVine) && !v.off && vineAmp(v) > 0.05
+    const onLiana = this.sim.vines.some((v) => (v.vineType === 'swing_liana' || v.isSwingingVine) && !v.off && !v.slip && vineAmp(v) > 0.05
       && Math.abs(tgt.x - v.x) <= (v.bottomY - v.topY) * Math.sin(vineAmp(v)) + 40 && tgt.y >= v.topY - 40 && tgt.y <= v.bottomY + 60);
     if (this.prog.off(p) < 120) return 0;
     // (the way the route travels from his place on it, not where its nearest point is: under the far wall that point is straight over him)
@@ -3526,7 +3527,7 @@ export class FirstTimerRun {
     //  over the tail: no let-go from it lands on a log, so a log under it means a let-go that fell short, a splash-back or a life, and he
     //  tries it again as a person does; kept as 'just left', he rode into the tail to the 1200 s cap, castBots 2-4 child seed 8, ENG-24g)
     const end = SKILLS.vineOverTail ? riverEnd(d) : d.x1;
-    const v = this.sim.vines.find((q) => (q.vineType === 'swing_liana' || q.isSwingingVine) && !q.off && (q.id !== this.swungOn || (SKILLS.vineOverTail && q.x >= d.x1))
+    const v = this.sim.vines.find((q) => (q.vineType === 'swing_liana' || q.isSwingingVine) && !q.off && !q.slip && (q.id !== this.swungOn || (SKILLS.vineOverTail && q.x >= d.x1))
       && q.x > d.x0 && q.x < end && dir * (q.x - p.x) > -30 && dir * (q.x - p.x) < 420);
     if (!v) return null;
     const rivers = this.sim.stage.rivers;
@@ -3686,7 +3687,7 @@ export class FirstTimerRun {
     const near = here && dist < 160 && !this.floorAt(edgeX + dir * 24, p.y, 40);
     const pts = this.prog.pts;
     const v = near
-      ? this.sim.vines.find((q) => (q.vineType === 'swing_liana' || q.isSwingingVine) && !q.off && dir * (q.x - edgeX) > -40 && dir * (q.x - edgeX) < 360
+      ? this.sim.vines.find((q) => (q.vineType === 'swing_liana' || q.isSwingingVine) && !q.off && !q.slip && dir * (q.x - edgeX) > -40 && dir * (q.x - edgeX) < 360
         && q.bottomY >= p.y - 140 && q.topY < p.y - 100 && pts.some((r) => Math.abs(r.x - q.x) < 60 && r.y >= q.topY && r.y <= q.bottomY + 60))
       : undefined;
     if (!v || this.lianaWaitT > 4) {
@@ -3736,7 +3737,7 @@ export class FirstTimerRun {
     // under the next liana with no bank left), a ledge a liana on the route can be caught from by the hop he makes (hopCatches, at some
     // moment of its swing). The nearest catch ledge first was a low stair step he could not reach the liana from: he jumped, missed and
     // fell back in, three times, rescued (BUILD-16c: most of the Normal kid's pit falls))
-    const lianas = this.sim.vines.filter((v) => (v.vineType === 'swing_liana' || v.isSwingingVine) && !v.off)
+    const lianas = this.sim.vines.filter((v) => (v.vineType === 'swing_liana' || v.isSwingingVine) && !v.off && !v.slip)
       .filter((v) => pts.some((r) => Math.abs(r.x - v.x) < 60 && r.y >= v.topY && r.y <= v.bottomY + 60));
     const walked = (q: Platform) => q.y < from.y - 60 && pts.some((r) => r.x >= q.x && r.x <= q.x + q.width && Math.abs(r.y - q.y) < 12);
     // (how many of 24 moments of a liana's swing his hop off the lip catches: he climbs to the ledge it is caught from most often, as a
@@ -8639,6 +8640,8 @@ export class FirstTimerRun {
     }
   }
 
+  /** (ENG-W5E) the web skill has him this frame: on the leaves he is on his way, however far under them the route's own floor runs */
+  private webOn = false;
   private pad(): Pad {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
@@ -8646,7 +8649,8 @@ export class FirstTimerRun {
     if (bloom) return this.thumbOn(bloom);
     const wait = this.trolleyPad();
     if (wait) return this.thumbOn(wait);
-    const up = this.ladderPad(); if (up) return this.thumbOn(up); // ENG-W5C
+    const up = this.ladderPad(); if (up) { this.webOn = false; return this.thumbOn(up); } // ENG-W5C
+    const web = padBotStep(this); this.webOn = !!web; if (web) { if (web.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(web.pad); } // the web skills (padBot.ts, ENG-W5E)
     const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return this.thumbOn({});
@@ -9649,7 +9653,7 @@ export class FirstTimerRun {
     //  way by its height, and each half second up there was counted a fall back; the slow child dawdling to its end was rescued at the
     //  eighth, 4-7's second shelf, child Normal seed 8, ENG-MOSSBODY)
     const leaving = p.grounded && !!this.mossDrop;
-    if ((far || under) && !held && !onRun && !this.stillAim && !leaving) {
+    if ((far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;

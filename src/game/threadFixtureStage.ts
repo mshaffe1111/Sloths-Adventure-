@@ -60,6 +60,7 @@ import { SHADE_TOY, shadeToyLayout } from './direct/shadeHarness.ts';
 import { STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
 import { SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
 import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
+import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayout, SWING_TOY, swingToyLayout, WEB_TOY, webToyLayout } from './direct/webHarness.ts'; // (ENG-W5E)
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
@@ -388,6 +389,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   dining: { id: CH.DINING_TOY, layout: CH.diningToyLayout, from: '5-1', cfg: { asides: false } },
   cushion: { id: CH.CUSHION_TOY, layout: CH.cushionToyLayout, from: '5-1', cfg: { asides: false } },
   ladder: { id: CH.LADDER_TOY, layout: (s) => CH.ladderToyLayout(s), from: '5-1', cfg: { asides: false } },
+  // (5-4's musical web, ENG-W5E: on 5-1's config too)
+  pads: { id: PADS_TOY, layout: padsToyLayout, from: '5-1', cfg: { asides: false } },
+  silkline: { id: SILK_TOY, layout: silkToyLayout, from: '5-1', cfg: { asides: false } },
+  web: { id: WEB_TOY, layout: webToyLayout, from: '5-1', cfg: { asides: false } },
+  swingpad: { id: SWING_TOY, layout: swingToyLayout, from: '5-1', cfg: { asides: false } },
+  ring: { id: RING_TOY, layout: ringToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

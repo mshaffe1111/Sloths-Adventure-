@@ -1,0 +1,240 @@
+/**
+ * 5-4'S MUSICAL WEB IN THE REAL ENGINE (ENG-W5E; w5Pads.ts, the toys direct/webHarness.ts 5-70 to 5-74, the bots' skill
+ * tools/inspect/padBot.ts), both settings: the level check, every bot over every toy, the slowest walker over every group, the crossing with
+ * the sound off, every let-go of the swing, the silk line, the bell he rings himself. (The bar runs seeds 1-12: tools/engine/w5ebar.ts.)
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { layDirect } from './direct/lay.ts';
+import { withFixtureConfig, RealPlay, type Pad } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { validateStage } from './levelCheck.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { RING_ROW, RING_TOY, SILK_ROW, SILK_TOY, SWING_ROW, SWING_TOY, WEB_TOY, WEB_TOYS } from './direct/webHarness.ts';
+import { hopTime, PADS, SILK, silkHold, type W5Pads } from './w5Pads.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { W5_TEACH } from './w5Kit.ts';
+
+const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
+const { padBotStep, WEB_SKILL } = await import('../../tools/inspect/padBot.ts');
+const SETTINGS = ['normal', 'easy'] as const;
+type Setting = (typeof SETTINGS)[number];
+const DT = 1 / 30;
+
+function onToy<X>(id: string, s: Setting, fn: () => X): X {
+  setDifficulty(s);
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: WEB_TOYS[id]('normal'), easy: WEB_TOYS[id]('easy') }] };
+  try { return withFixtureConfig(threadFixtureLevel(id), fn); } finally { delete DIRECT_LEVELS[id]; setDifficulty('normal'); }
+}
+const web = (sim: RealPlay) => (sim.e.w5 as { web: W5Pads }).web;
+/** a player who plays only the web's skill: `late` the slowest walker */
+const walker = (sim: RealPlay, late?: number) => {
+  const host = { sim, seed: 2, who: { stopReact: 0.4, thumb: [0.09, 0.065] as [number, number] } };
+  return (): Pad => padBotStep(host, late)?.pad ?? {};
+};
+
+test('the level check passes every toy, both settings, and no silk line is in the stage\'s own vines', () => {
+  for (const id of Object.keys(WEB_TOYS)) for (const s of SETTINGS) {
+    setDifficulty(s);
+    const st = layDirect(threadFixtureLevel(id), WEB_TOYS[id](s), s), v = validateStage(st);
+    assert.ok(v.ok, `${id} ${s}: ${v.errors.join('; ')}`);
+    assert.ok(st.vines.every((q) => !q.slip && !q.silk), id);
+  }
+  setDifficulty('normal');
+});
+
+for (const id of Object.keys(WEB_TOYS)) test(`every bot plays ${id}, both settings, seed 1: the shrine, no rescue, no life lost`, () => {
+  for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) {
+    const r = onToy(id, s, () => castRun(bot, s, id, 1));
+    assert.ok(r.pass && r.rescues === 0 && r.lives === 0, `${bot} ${s}: ${r.end}, rescues ${r.rescues}, lives ${r.lives}`);
+  }
+});
+
+test('planted: with the web skill off, bots take the leaves for plain floors that come and go, and fall; with the ring off, the leaves never open for them: RED', () => {
+  const bad = (id: string, bots: string[]) => bots.flatMap((b) => [1, 2, 3].map((seed) => onToy(id, 'normal', () => castRun(b, 'normal', id, seed)))).filter((r) => !(r.pass && r.lives === 0 && r.rescues === 0)).length;
+  WEB_SKILL.cross = false;
+  try { const n = bad(WEB_TOY, ['kid', 'child']); assert.ok(n >= 2, `RED as planted: ${n} of 6 runs lost`); } finally { WEB_SKILL.cross = true; }
+  WEB_SKILL.ring = false;
+  try { const n = bad(RING_TOY, ['adult']); assert.equal(n, 3, 'RED as planted: not one gets across'); } finally { WEB_SKILL.ring = true; }
+});
+
+/** every group come to from bark, in the real engine, by the slowest walker: does he reach the far bark, never off a leaf? */
+function slowWalks(s: Setting): string[] {
+  const out: string[] = [];
+  for (const id of Object.keys(WEB_TOYS)) onToy(id, s, () => {
+    const n = web(new RealPlay(id, 1)).groups.length;
+    for (let i = 0; i < n; i++) {
+      const sim = new RealPlay(id, 1), g = web(sim).groups[i];
+      if (g.from.by !== 'bark' || g.to.by !== 'bark') continue;
+      const line = g.ring ? web(sim).silk.findIndex((l) => l.id === g.ring!.line) : -1;
+      sim.stand(line < 0 ? g.from.x - g.dir * 40 : web(sim).silk[line].x, g.from.y);
+      const step = walker(sim, PADS.react);
+      let low = 0, there = false;
+      for (let f = 0; f < 30 * 60 && !there; f++) {
+        sim.frame(step());
+        low = Math.max(low, sim.p.y - Math.max(g.from.y, g.to.y));
+        there = sim.p.grounded && Math.abs(sim.p.y - g.to.y) < 3 && (sim.p.x - g.to.x) * g.dir > -4;
+      }
+      if (!there || low > 6) out.push(`${id} '${g.id}' ${s}: ${there ? 'across' : 'not across'}, ${low.toFixed(0)} px under the bark`);
+    }
+  });
+  return out;
+}
+for (const s of SETTINGS) test(`THE SLOWEST WALKER (${s}): he sets off as the first leaf's stillness runs out, takes ${PADS.react} s on every leaf, and is never dropped by one, on any group`, () => {
+  assert.deepEqual(slowWalks(s), []);
+});
+test('planted (a fold of 0.7 s, past the maker): the slowest walker is dropped: RED', () => {
+  const P = PADS as { fold: number }, was = P.fold;
+  // (the layout is checked with the true number, the stage played with the short one)
+  const sim = onToy('5-70', 'normal', () => new RealPlay('5-70', 1));
+  P.fold = 0.7;
+  try {
+    const w = web(sim) as unknown as { easy: boolean | null };
+    w.easy = null; // (its times read again)
+    sim.stand(960, 900);
+    const step = walker(sim, PADS.react);
+    let low = 0;
+    for (let f = 0; f < 30 * 20; f++) { sim.frame(step()); low = Math.max(low, sim.p.y - 900); }
+    assert.ok(low > 60, `RED as planted: ${low.toFixed(0)} px down`);
+  } finally { P.fold = was; }
+});
+
+test('the rule\'s hop is the engine\'s: from a stand, every step the maker allows (88 to 176 across, 64 up to 64 down) is landed within the seconds it counts', () => {
+  onToy('5-70', 'normal', () => {
+    for (const dx of [88, 120, 150, 176]) for (const up of [-64, -30, 0, 30, 64]) {
+      const sim = new RealPlay('5-70', 1);
+      const plat = (id: number, x: number, y: number) => ({ id, x: x - PADS.w / 2, y, width: PADS.w, height: PADS.h, type: 'solid' }) as never;
+      sim.bare([plat(1, 1000, 900), plat(2, 1000 + dx, 900 - up)]);
+      const t = hopTime(dx - PADS.w / 2, up, 40)!;
+      assert.ok(t !== null, `${dx} across, ${up} up is allowed`);
+      let off = 1000;
+      for (let w = 0; w <= 40; w += 4) { off = 1000 + w; if (hopTime(dx - PADS.w / 2 - w, up, 0) !== null) break; }
+      sim.stand(off, 900);
+      let f = 0;
+      do { const stop = sim.p.x + (Math.sign(sim.p.vx) * sim.p.vx ** 2) / 2600; sim.frame({ jump: f < 10, press: f === 0, ...(stop < 1000 + dx - 5 ? { right: true } : stop > 1000 + dx + 5 ? { left: true } : {}) }); f++; } while (f < 60 && !(sim.p.grounded && f > 3));
+      const air = (f * DT), walk = (off - 1000) / PADS.calm;
+      assert.ok(Math.abs(sim.p.y - (900 - up)) < 3 && sim.p.x > 1000 + dx - PADS.w / 2 - 12, `${dx}, ${up}: landed at ${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)}`);
+      assert.ok(air + walk <= t + 0.07, `${dx}, ${up}: ${(air + walk).toFixed(2)} s, counted ${t.toFixed(2)}`);
+    }
+  });
+});
+
+test('THE SOUND OFF: with no note handed to any voice the crossing is the same, frame by frame', () => {
+  const trace = (mute: boolean) => onToy(WEB_TOY, 'normal', () => {
+    const sim = new RealPlay(WEB_TOY, 1), out: string[] = [], step = walker(sim);
+    if (mute) { const w = web(sim), was = w.step.bind(w); w.step = (h, dt) => was({ ...h, notes: undefined }, dt); }
+    sim.stand(web(sim).groups[0].from.x - 40, 900);
+    for (let f = 0; f < 30 * 14; f++) { sim.frame(step()); out.push(`${sim.p.x.toFixed(2)},${sim.p.y.toFixed(2)}`); }
+    assert.ok(sim.p.x > web(sim).groups[0].to.x, 'and he is across');
+    return out;
+  });
+  assert.deepEqual(trace(true), trace(false));
+});
+
+test('HE PLAYS IT HIMSELF: each leaf he lands on plucks its own note, and once across the web hums the tune back in its order', () => {
+  onToy(WEB_TOY, 'normal', () => {
+    const sim = new RealPlay(WEB_TOY, 1), w = web(sim), g = w.groups[0], own: number[] = [], back: number[] = [], step = walker(sim), was = w.step.bind(w);
+    w.step = (h, dt) => was({ ...h, notes: (q) => { for (const c of q) if (c.kind === 'true') (c.g > h.t + 0.1 ? back : own).push(PADS.ladder.indexOf(c.step as never)); h.notes?.(q); } }, dt);
+    sim.stand(g.from.x - 40, 900);
+    for (let f = 0; f < 30 * 14; f++) sim.frame(step());
+    assert.deepEqual(own, g.pads.map((p) => p.n));
+    assert.deepEqual(back, [...g.pads].sort((a, b) => a.beat - b.beat).map((p) => p.n));
+    assert.ok((sim.e.moments as string[]).includes('pads:five:crossed'));
+  });
+});
+
+for (const s of SETTINGS) test(`A SWING THAT LANDS ON A NOTE (${s}): let go at any moment of any swing, through a whole round: he lands on a leaf, or the low road costs him nothing`, () => {
+  onToy(SWING_TOY, s, () => {
+    const probe = new RealPlay(SWING_TOY, 1), round = web(probe).timesOf(0).round;
+    let leaf = 0, road = 0, other = 0;
+    for (let k = 0; k < 60; k++) {
+      const sim = new RealPlay(SWING_TOY, 1), v = sim.vines.find((q) => q.x === SWING_ROW.liana)!;
+      sim.fly(v.x, v.bottomY - 110, 60, 0);
+      const hp = sim.p.hp, wait = Math.round((k / 60) * round * 30) + 8;
+      for (let f = 0; f < wait; f++) sim.frame({ right: true });
+      assert.ok(sim.p.isVineSwinging, 'the green one holds');
+      sim.frame({ right: true, jump: true, press: true });
+      let f = 0;
+      const pad = web(sim).groups[0].pads[0];
+      while (f++ < 30 * 5 && !(sim.p.grounded && !sim.p.isVineSwinging)) { const d = pad.x - sim.p.x; sim.frame(sim.p.y < pad.y + 40 && Math.abs(d) > 8 ? (d > 0 ? { right: true, jump: f < 8 } : { left: true }) : {}); }
+      const on = web(sim).groups[0].pads.some((p) => Math.abs(sim.p.y - p.y) < 3 && Math.abs(sim.p.x - p.x) < 64);
+      if (on) leaf++; else if (sim.p.grounded) road++; else other++;
+      assert.ok(!sim.died && sim.p.hp === hp, `let go at ${(wait * DT).toFixed(2)} s: no heart, no life`);
+    }
+    assert.equal(other, 0);
+    assert.ok(leaf >= 12, `${leaf} of 60 land on a leaf, ${road} on the low road`);
+    console.log(`# ${s}: of 60 let-gos over one round, ${leaf} land on a leaf, ${road} on bark or the low road, 0 cost a heart`);
+  });
+});
+
+for (const s of SETTINGS) test(`THE SILK LINE (${s}): it holds him ${silkHold(s === 'easy')} s, stretches ${SILK.stretch} px, thins, and lets him down on the soft moss; no heart; the liana beside it holds for ever`, () => {
+  onToy(SILK_TOY, s, () => {
+    const sim = new RealPlay(SILK_TOY, 1), v = sim.vines.find((q) => q.slip)!, hp = sim.p.hp;
+    sim.fly(SILK_ROW.silk - 20, 800, 60, 40);
+    let held = 0, foot = 0, thin = 0;
+    for (let f = 0; f < 30 * 8; f++) {
+      sim.frame({});
+      if (sim.p.isVineSwinging && sim.p.swingVineId === v.id) { held++; foot = Math.max(foot, v.bottomY); thin = Math.max(thin, v.slip!.thin); }
+      else if (held) break;
+    }
+    assert.ok(Math.abs(held * DT - silkHold(s === 'easy')) < 0.12, `held ${(held * DT).toFixed(2)} s`);
+    assert.ok(foot > SILK_ROW.silk * 0 + 880 + SILK.stretch - 4 && thin > 0.9, `stretched to ${foot.toFixed(0)}, thin ${thin.toFixed(2)}`);
+    for (let f = 0; f < 60 && !sim.p.grounded; f++) { sim.frame({}); assert.ok(!sim.p.isVineSwinging, 'nothing catches him out of the drop'); }
+    assert.ok(sim.p.grounded && !sim.died && sim.p.hp === hp, 'down on the moss, no heart');
+    // (a flick on it only lets go: it never throws him)
+    const b = new RealPlay(SILK_TOY, 1);
+    b.fly(SILK_ROW.silk - 20, 800, 60, 40);
+    for (let f = 0; f < 20; f++) b.frame({});
+    const x = b.p.x, y = b.p.y;
+    b.frame({ right: true, jump: true, press: true });
+    let top = y;
+    for (let f = 0; f < 40 && !b.p.grounded; f++) { b.frame({ jump: true }); top = Math.min(top, b.p.y); }
+    assert.ok(top >= y - 2 && Math.abs(b.p.x - x) < 60, `a flick: no higher (${(y - top).toFixed(0)}), ${Math.abs(b.p.x - x).toFixed(0)} px across`);
+    // (and the green one)
+    const g = new RealPlay(SILK_TOY, 1);
+    g.fly(SILK_ROW.liana, 780, 60, 40);
+    for (let f = 0; f < 30 * 12; f++) g.frame({});
+    assert.ok(g.p.isVineSwinging, 'twelve seconds on, the green one still holds him');
+  });
+});
+
+for (const s of SETTINGS) test(`RING THE BELL (${s}): shut and silent until he pulls it; it sets him down on the bark; the tune plays once and sleeps; rung again while it plays, another round follows, never a cut`, () => {
+  onToy(RING_TOY, s, () => {
+    const pull = (sim: RealPlay) => {
+      for (let f = 0; f < 11; f++) sim.frame({ up: true, jump: true, press: f === 0 });
+      assert.ok(sim.p.isVineSwinging, 'a hop from the bark catches it');
+      for (let f = 0; f < 30 * 6 && !(sim.p.grounded && !sim.p.isVineSwinging); f++) sim.frame({});
+      assert.ok(sim.p.grounded && Math.abs(sim.p.y - 900) < 2 && sim.p.x < RING_ROW.lip, 'down on the bark');
+    };
+    const sim = new RealPlay(RING_TOY, 1), hp = sim.p.hp;
+    sim.stand(RING_ROW.line, 900);
+    for (let f = 0; f < 30 * 6; f++) { sim.frame({}); assert.ok(!web(sim).st[0].on); }
+    const T = web(sim).timesOf(0);
+    pull(sim);
+    assert.ok(web(sim).st[0].on && web(sim).st[0].t < 0.6, 'the tune begins as it lets go, at its first note');
+    let n = 0;
+    while (web(sim).st[0].on && n++ < 30 * 60) sim.frame({});
+    assert.ok(Math.abs(n * DT - T.round) < 0.8, `one round (${(n * DT).toFixed(1)} s of ${T.round.toFixed(1)}), then asleep`);
+    for (let k = 0; k < 5; k++) { sim.stand(RING_ROW.line, 900); for (let f = 0; f < 40; f++) sim.frame({}); pull(sim); }
+    assert.ok(sim.p.hp === hp && !sim.died, 'as often as he likes, and it costs nothing');
+    // (rung while it plays)
+    const b = new RealPlay(RING_TOY, 1);
+    b.stand(RING_ROW.line, 900);
+    pull(b);
+    for (let f = 0; f < 35; f++) b.frame({});
+    const was = web(b).st[0].t;
+    pull(b);
+    assert.ok(web(b).st[0].t > was + 1, 'the round it was in goes on');
+    let left = 0;
+    while (web(b).st[0].on && left++ < 30 * 60) b.frame({});
+    assert.ok(left * DT > T.round, `and another whole round follows it (${(left * DT).toFixed(1)} s more)`);
+  });
+});
+
+test('the lead\'s words, verbatim, on their rows', () => {
+  assert.equal(W5_TEACH.pads, 'Watch first. They go in order.');
+  assert.equal(W5_TEACH.silkline, 'Shiny ones let go! Green ones hold.');
+  for (const [id, t] of [['w5.pads', W5_TEACH.pads], ['w5.silkline', W5_TEACH.silkline]]) { const l = engineGuideLine(t, '5-70', { dot: true })!; assert.deepEqual([l.key, l.text], [`engine:${id}`, t]); }
+});

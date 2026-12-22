@@ -1,0 +1,151 @@
+/**
+ * w5PadsLook — how 5-4's musical web looks (ENG-W5E; the rules and the state: w5Pads.ts): the web behind each group and the silk each leaf hangs
+ * by, the leaves in their four states, the ripple the far bell sends up the web, and the spider who bows.
+ *
+ * ONE LOOKUP: every painted piece is asked for by its name in `WEB_ART`. ART-W5C's sheet is not in yet, so each name draws a NAMED STAND-IN from
+ * art the game already has, at the size the piece needs beside Pokey (89 px). When the sheet lands, only WEB_ART changes.
+ */
+import { drawW5, type W5Piece } from './w5Art.ts';
+import { drawLeafPiece } from './leafSprites.ts';
+import { drawHangingSpider } from './w5Creatures.ts';
+import { drawFx } from './bossFx.ts';
+import { BELL, BOW, bowDepth, PADS, type W5Pads } from './w5Pads.ts';
+
+/** a frame of the sheet: its size as drawn (px), where its stand line is under its top (`top`, a leaf's), and its stand-in */
+type WebFrame = { w: number; h: number; top?: number; leaf?: string; w5?: W5Piece };
+export const WEB_ART = {
+  /** a leaf shut: rolled small on its thread (his feet pass it by) */
+  padShut: { w: 22, h: 30, leaf: 'green_A09_0' },
+  /** a bud: fat and pale, about to burst */
+  padBud: { w: 38, h: 60, w5: 'orchidClosed' },
+  /** a leaf open: broad and flat (he stands on it) */
+  padOpen: { w: 108, h: 34, top: 4, leaf: 'big_B05_0' },
+  /** a leaf folding: yellow, its edges curling (still a floor) */
+  padFold: { w: 108, h: 36, top: 9, leaf: 'warm_A11_0' },
+  /** the web behind a group */
+  webPanel: { w: 300, h: 304, w5: 'doily' },
+} as const satisfies Record<string, WebFrame>;
+export type WebPiece = keyof typeof WEB_ART;
+
+/** draw one piece with its middle at x and its top at y (a leaf's stand line at y), `k` its size share, turned `rot`, `sy` its height's share */
+export function drawWebPiece(ctx: CanvasRenderingContext2D, name: WebPiece, x: number, y: number, o: { k?: number; sy?: number; rot?: number; alpha?: number; flip?: boolean } = {}): boolean {
+  const f: WebFrame = WEB_ART[name], k = o.k ?? 1;
+  const w = f.w * k, h = f.h * k * (o.sy ?? 1), top = (f.top ?? 0) * k * (o.sy ?? 1);
+  if (f.leaf) return drawLeafPiece(ctx, f.leaf, x, y - top + h / 2, w, h, { rot: o.rot, alpha: o.alpha, flip: o.flip });
+  return drawW5(ctx, f.w5!, x, y + h, w, { rot: o.rot, alpha: o.alpha, flip: o.flip });
+}
+
+/** the silk a leaf hangs by reaches this far over it (px) */
+const THREAD = 150;
+
+/** a silk line's own thread going up out of sight, so it hangs from the web over the screen and never from nothing (its strand: w5Look.ts drawSilkStrand) */
+function drawSilkUp(ctx: CanvasRenderingContext2D, web: W5Pads, view: { x0: number; x1: number }) {
+  for (const v of web.vines) {
+    if (v.x < view.x0 - 40 || v.x > view.x1 + 40) continue;
+    ctx.save();
+    for (const [c, lw] of [['rgba(70, 50, 90, 0.55)', 5], ['rgba(251, 246, 255, 0.85)', 2.6]] as const) {
+      ctx.strokeStyle = c;
+      ctx.lineWidth = lw * (1 - 0.6 * v.slip!.thin);
+      ctx.beginPath();
+      ctx.moveTo(v.x, v.topY - 1400);
+      ctx.lineTo(v.x, v.topY + 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
+/** the web and its leaves, behind Pokey */
+export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: number, view: { x0: number; x1: number }) {
+  const vis = (x: number, pad = 140) => x > view.x0 - pad && x < view.x1 + pad;
+  drawSilkUp(ctx, web, view);
+  web.groups.forEach((g, i) => {
+    const s = web.st[i], next = web.nextBeat(i), a = g.pads[0], z = g.pads[g.pads.length - 1];
+    if (!vis(Math.max(Math.min(a.x, z.x), Math.min(Math.max(a.x, z.x), (view.x0 + view.x1) / 2)), 300)) return;
+    // (the web, pale, behind the leaves: one panel a pair of pads)
+    for (let k = 0; k < g.pads.length; k += 2) {
+      const p = g.pads[k], q = g.pads[Math.min(k + 1, g.pads.length - 1)];
+      if (vis((p.x + q.x) / 2, 200)) drawWebPiece(ctx, 'webPanel', (p.x + q.x) / 2, Math.min(p.y, q.y) - 190, { alpha: 0.24 });
+    }
+    // (each leaf's two threads, in one stroke)
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (const p of g.pads) {
+      if (!vis(p.x)) continue;
+      const sway = Math.sin(t * 1.1 + p.x * 0.02) * 2;
+      for (const d of [-1, 1]) {
+        ctx.moveTo(p.x + d * 34, p.y + 4);
+        ctx.quadraticCurveTo(p.x + d * 30 + sway, p.y - THREAD * 0.5, p.x + d * 12, p.y - THREAD);
+      }
+    }
+    ctx.strokeStyle = 'rgba(58, 44, 84, 0.5)';
+    ctx.lineWidth = 3.4;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(250, 246, 255, 0.9)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+    // (a note played shows: a ring runs out over the web from its leaf, so the tune is read with the sound off)
+    g.pads.forEach((p, k) => {
+      const u = s.rang[k] / PADS.ringOut;
+      if (u >= 1 || !vis(p.x)) return;
+      ctx.save();
+      ctx.globalAlpha = (1 - u) * 0.9;
+      ctx.strokeStyle = '#fffaf0';
+      ctx.lineWidth = 3.2 - 1.8 * u;
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y - 4, 34 + 74 * u, 14 + 40 * u, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    });
+    g.pads.forEach((p, k) => {
+      if (!vis(p.x)) return;
+      const { phase, u } = web.at(i, k);
+      const flip = k % 2 === 1;
+      if (phase === 'shut') drawWebPiece(ctx, 'padShut', p.x, p.y - 6, { rot: Math.sin(t * 1.3 + k) * 0.12, flip });
+      // (it swells, and trembles the last of the way)
+      else if (phase === 'bud') drawWebPiece(ctx, 'padBud', p.x, p.y - 42 * (0.45 + 0.65 * u), { k: 0.45 + 0.65 * u, rot: Math.sin(t * 26) * 0.09 * u * u });
+      else if (phase === 'open') {
+        // (it springs open wide, and dips as he lands)
+        const since = s.t - web.timesOf(i).open[k], pop = since < 0.22 ? 0.55 + 0.6 * Math.sin((since / 0.22) * 1.9) : 1;
+        drawWebPiece(ctx, 'padOpen', p.x, p.y, { k: Math.min(1.08, pop), flip });
+        if (since < 0.3) drawFx(ctx, `spark${Math.min(5, Math.floor(since * 20))}` as 'spark0', p.x, p.y - 16, 66);
+      } else {
+        // (going: yellow, shaking harder, its edges drawing in; whole under his feet until it is shut)
+        const shake = Math.sin(t * (18 + 16 * u) + k) * (0.02 + 0.05 * u);
+        drawWebPiece(ctx, 'padFold', p.x, p.y, { k: 1 - 0.22 * u * u, sy: 1 + 0.35 * u, rot: shake, flip });
+      }
+      // (Easy: the next leaf of the tune sparkles; and the hum back runs a sparkle along the leaves)
+      const sung = s.sang >= 0 && Math.abs(s.sang - 0.25 - p.beat * PADS.hum) < 0.16;
+      if ((next === p.beat && phase === 'shut') || sung) drawFx(ctx, `spark${Math.floor(t * 10 + k) % 6}` as 'spark0', p.x, p.y - 10, sung ? 62 : 48);
+    });
+  });
+}
+
+/** over Pokey: the ripple running up the web from a touched line, and the spider on its thread */
+export function drawPadsFront(ctx: CanvasRenderingContext2D, web: W5Pads, t: number, view: { x0: number; x1: number; y0: number; y1: number }) {
+  for (const r of web.ripples) {
+    if (r.x < view.x0 - 80 || r.x > view.x1 + 80) continue;
+    const u = r.t / BELL.ripple, y = r.y + (view.y0 - 20 - r.y) * u * (2 - u);
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.globalAlpha = Math.min(1, (1 - u) * 2.5);
+    // (a bright shiver up the strand, and a ring that opens as it goes)
+    ctx.strokeStyle = 'rgba(255, 250, 235, 0.95)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let k = 0; k <= 8; k++) ctx.lineTo(r.x + Math.sin(k * 1.6 + r.t * 40) * 7 * (1 - k / 9), y + k * 13);
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(r.x, y, 14 + 70 * u, 5 + 22 * u, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+  const b = web.bow, s = web.bowSt;
+  if (!b || s.phase === 'wait' || s.phase === 'gone' || b.x < view.x0 - 120 || b.x > view.x1 + 120) return;
+  const y = b.floor - BOW.over - s.h * BOW.high;
+  if (y < view.y0 - 60) return;
+  drawHangingSpider(ctx, b.x, y, web.bowFace, bowDepth(s), t, view.y0 - 20);
+}

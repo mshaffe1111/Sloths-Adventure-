@@ -173,6 +173,7 @@ const NO_W5_THINGS: readonly never[] = [];
 const STACK_FEET_MAX = 0.85;
 import { setGuideKeepOuts, type KeepOutBox } from './guideKeepOut.ts';
 import { recordCake } from './w5Kit.ts';
+import { SILK } from './w5Pads.ts'; // (ENG-W5E)
 import { DotRun } from './dotFlightRun.ts';
 import { SlideRun } from './w7SlideRun.ts';
 import { drawJarMeter, jarFrame, jarHeroImage, LanternRun } from './w8LanternRun.ts';
@@ -1470,6 +1471,8 @@ export class GameEngine {
     this.w4 = this.proto?.w4 ? new W4Play(this.proto.w4, this.platforms, this.vines) : null;
     // (World 5's pieces, and soft ground wherever a stage lays it: w5Kit.ts SOFT)
     this.w5 = this.proto?.w5 || this.platforms.some((q) => q.soft) ? new W5Play(this.proto?.w5 ?? {}, this.platforms, this.vines) : null;
+    // (ENG-W5E: the silk lines that let go are the engine's to catch, and never in the stage's own list of lianas, w5Pads.ts)
+    if (this.w5?.web?.vines.length) this.vines = [...this.vines, ...this.w5.web.vines];
     this.moments.length = 0;
     this.startCast();
     // (every world, the generated stages too, Gemini G4: not Meeca's stage, the boss arenas or Dot's flight)
@@ -2313,6 +2316,8 @@ export class GameEngine {
     this.camFrame = null;
     // (the glide-in: the view holds where he will land, framed with him, stepArrive)
     if (this.arriving) this.frameArrive();
+    // (ENG-W5E: a leaf-pad tune is watched whole from its bark, and while he crosses it)
+    if (this.w5?.web && !this.camFrame) this.camFrame = this.w5.web.frame(this.player);
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
       this.humStep();
@@ -2662,7 +2667,7 @@ export class GameEngine {
         // (the timed swing's catch, physics.ts TIMED.grabX: 60 px, Easy's 76; the stage checks assume it, and it used to be a fixed 48 here)
         // (a liana that is not there now is not caught: Vine.off. protoArt.ts already left an off liana undrawn while it stayed catchable;
         // a startled false liana is the first piece to set it: vineSnakePiece.ts)
-        if (!v.off && canGrabSwing(p.x, p.y, v, this.vineClock)) {
+        if (!v.off && canGrabSwing(p.x, p.y, v, this.vineClock) && !this.w5?.web?.dropping && !(v.slip && Math.abs(p.x - v.x) > SILK.grab)) {
           nearSwingVine = v;
           break;
         }
@@ -2989,8 +2994,16 @@ export class GameEngine {
           nearSwingVine.swingAngle = sw.angle;
         }
 
+        // (ENG-W5E: a silk line lets go by itself, straight down, and a flick on it only lets go: w5Pads.ts SILK)
+        if (nearSwingVine.slip && this.w5?.web?.letsGo(nearSwingVine, this.input.state.jumpPressed)) {
+          Object.assign(p, { isVineSwinging: false, vx: 0, vy: 60, jumpsLeft: 0 });
+          this.input.state.jumpPressed = false;
+          this.vineCooldownTimer = 0.5;
+          this.swungOff = this.lastReleasedVineId = nearSwingVine.id;
+          sound.playWhoosh();
+        }
         // --- NATURAL SWING EXIT 1: DROP / LET GO (Holding Down + Jump, or Down at low speed) ---
-        if (this.input.state.down && this.input.state.jumpPressed) {
+        else if (this.input.state.down && this.input.state.jumpPressed) {
           p.isVineSwinging = false;
           this.input.state.jumpPressed = false;
           this.vineCooldownTimer = 0.45; // Prevent re-grab!
@@ -11698,6 +11711,9 @@ export class GameEngine {
         recordCake(id);
       },
       dust: (x, y) => this.spawnJumpDust(x, y), thup: (near) => sound.playLogKnock(near), // ENG-W5C
+      // (ENG-W5E: the web's plucked notes on the hum's live voices, and its moments for the story lines)
+      notes: (cues) => sound.humTick(this.gameTime, cues),
+      moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); },
       sfx: (kind) => {
         if (sound.playPuzzle(kind)) return;
         if (kind === 'hum') sound.playVineGrab();

@@ -49,6 +49,7 @@ import type { Notch } from '../pieces/notchPiece.ts';
 import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import { MEECA_WARNINGS } from '../meecaLines.ts';
+import { bowFaults, layPads, padPlatform, silkFaults, type BowRow, type PadRow, type SilkRow } from '../w5Pads.ts'; // (ENG-W5E)
 import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
 import { chairFaults, CUSHION_W, DINING, diningFaults, ladderStop, newStretch, chairParts, type ChairStretch, type Cushion, type DiningPiece, type DiningTier } from '../w5Chairs.ts'; // ENG-W5C
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
@@ -336,6 +337,15 @@ export interface Beat {
   dining?: Array<{ kind: 'table'; x0: number; x1: number; floor: number; tier: DiningTier } | { kind: 'back'; x: number; floor: number; tier: DiningTier } | { kind: 'seat'; x: number; floor: number }>;
   /** A CUSHION BOUNCE: a bloom (Beat.blooms, its rules) with a cushion's look; never soft */
   cushions?: Array<{ x: number; y: number; w?: number }>;
+  // (ENG-W5E, 5-4's musical web; the rules, the numbers and the faults: w5Pads.ts)
+  /** LEAF PADS that open in a tune, in the order he walks them: 2 to 6, each its middle, top and note (0 to 9 up the web's five-note ladder; a higher pad
+   *  never a lower note), `with` the one before (two at once). `echo`: another group's tune the other way round. `ring`: asleep until its silk
+   *  line is pulled */
+  pads?: import('../w5Pads.ts').PadRow[];
+  /** SILK LINES: each holds him a moment, stretches and lets go; a floor close under it, no liana within SILK.apart */
+  silkLines?: import('../w5Pads.ts').SilkRow[];
+  /** THE SPIDER WHO BOWS, once, over quiet bark. One a level */
+  bow?: import('../w5Pads.ts').BowRow;
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -882,6 +892,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const bloomPlats: Platform[] = [];
   let firefly: { x: number } | undefined;
   const followers: ChairStretch[] = [], dining: DiningPiece[] = [], cushions: Cushion[] = []; // ENG-W5C
+  // (ENG-W5E)
+  const padRows: PadRow[] = [], padPlats: Platform[][] = [], silkRows: SilkRow[] = [], bows: BowRow[] = [];
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
@@ -1129,6 +1141,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       platforms.push({ id: d.id, x: d.x0, y: d.y - up, width: d.x1 - d.x0, height: Math.max(L.height - (d.y - up), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...(r.kind === 'seat' ? { soft: true } : {}) } as Platform);
       dining.push(d);
     }
+    // (ENG-W5E)
+    for (const r of b.pads ?? []) { const ps = r.at.map((a) => padPlatform(a, pid++)); padRows.push(r); padPlats.push(ps); platforms.push(...ps); }
+    silkRows.push(...(b.silkLines ?? []).map((r) => ({ ...r })));
+    if (b.bow) bows.push({ ...b.bow });
     if (b.firefly) {
       if (firefly) throw new Error(`direct level ${config.id}: beat '${b.name}': a second firefly (one a level)`);
       firefly = { x: b.firefly.x };
@@ -1426,7 +1442,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
   const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
   if (shyBad.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyBad.map((o) => `the orchid at ${o.x} has no floor under it`).join('; ')}`);
-  const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  // (ENG-W5E: the musical web, laid and checked: every group's fair walk on both settings, every silk line's floor, one bowing spider)
+  const deadlyBelow = (x: number, y: number) => !platforms.some((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && x > q.x && x < q.x + q.width && q.y > y) && !safeWater.some((s) => x > s.x0 && x < s.x1);
+  const laidPads = layPads(padRows, padPlats, { platforms, vines, silk: silkRows, flags: checkpoints, deadlyBelow });
+  const faultsW = [...laidPads.faults, ...silkFaults(silkRows, platforms, vines), ...bows.flatMap((r) => bowFaults(r, platforms)), ...(bows.length > 1 ? ['a second bowing spider (one a level)'] : [])];
+  if (faultsW.length) throw new Error(`direct level ${config.id}: the web: ${faultsW.join('; ')}`);
+  const web = padRows.length || silkRows.length || bows.length ? { ...(padRows.length ? { groups: laidPads.groups } : {}), ...(silkRows.length ? { silk: silkRows } : {}), ...(bows.length ? { bow: bows[0] } : {}) } : undefined;
+  const w5Rows = { ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   const proto = {
     ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),

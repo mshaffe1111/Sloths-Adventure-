@@ -1177,6 +1177,8 @@ export interface W5Extras {
   followers?: ChairStretch[];
   dining?: DiningPiece[];
   cushions?: Cushion[];
+  /** (ENG-W5E) 5-4's musical web: the leaf pads in a tune, the silk lines that let go, the spider who bows (w5Pads.ts) */
+  web?: import('./w5Pads.ts').W5Web;
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -1212,6 +1214,9 @@ export const W5_TEACH = {
   // ── ENG-W5C ── (the lead's words, 12-22, direct-52.txt; w5Chairs.test.ts holds them verbatim)
   follow: 'It moved! Look at it and it stops.',
   back: 'The wooden back is safe. The seat isn\'t.',
+  // (ENG-W5E: the lead's words, direct-54.txt 12-22; padsRow.test.ts holds them verbatim)
+  pads: 'Watch first. They go in order.',
+  silkline: 'Shiny ones let go! Green ones hold.',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',
