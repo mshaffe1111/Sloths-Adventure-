@@ -266,6 +266,8 @@ class GuideRun {
   J: boolean;
   K: boolean;
   M: boolean;
+  N: boolean;
+  P: boolean;
   F: boolean;
   hurtAt = -1;
   /** the hearts the fall waiting for its aside took, and when the last such aside was said (its clock) */
@@ -389,6 +391,8 @@ class GuideRun {
     this.J = wasShown(this.world, this.mini, 'J');
     this.K = wasShown(this.world, this.mini, 'K');
     this.M = wasShown(this.world, this.mini, 'M');
+    this.N = wasShown(this.world, this.mini, 'N');
+    this.P = wasShown(this.world, this.mini, 'P');
     this.F = wasShown(this.world, this.mini, 'F');
     this.lastGuide = guideN;
     // (calm in every world: World 5 had no calm rules, DOT-8; not Dot's own flight)
@@ -1744,6 +1748,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           hurtAgoMs: run.hurtAt >= 0 ? run.clock - run.hurtAt : undefined,
           lost: run.hurtLost,
           by: run.hurtBy,
+          things: v.things,
           lastHurtMs: run.hurtSaid >= 0 ? run.clock - run.hurtSaid : undefined,
           shownL: run.L,
           shownH: run.H,
@@ -1751,6 +1756,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           shownJ: run.J,
           shownK: run.K,
           shownM: run.M,
+          shownN: run.N,
+          shownP: run.P,
           fernOpen: hidesFern(run.world, run.mini) && !loadFinds().includes(findForStage(run.world, run.mini)?.id ?? ''),
           shownF: run.F,
           moments: v.moments,

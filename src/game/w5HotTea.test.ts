@@ -67,6 +67,7 @@ test('Dot is told it was tea, so her line can name it (wayside.ts HurtWay.by); a
     sim.p.invincibleTimer = 0;
     sim.e.damagePlayer(1);
     assert.deepEqual([hp - sim.p.hp, by()], [2, null]);
+    assert.deepEqual(sim.e.guideView(emptyGuideView()).things, [], 'and that this level lays no web and no cake');
   });
 });
 test('hot: never a second heart from the same pour, and none under a cloth', () => {

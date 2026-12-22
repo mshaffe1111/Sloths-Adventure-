@@ -103,6 +103,8 @@ export interface GuideView {
   hp: number;
   /** what took his last heart, where a line names it (wayside.ts HurtThing) */
   hurtBy?: import('./wayside.ts').HurtThing | null;
+  /** what the stage lays that a line after a fall may name */
+  things?: readonly import('./wayside.ts').LaidThing[];
   /** the most hearts he can hold (the heart's lesson only while hp is below it) */
   maxHp: number;
   lives: number;
