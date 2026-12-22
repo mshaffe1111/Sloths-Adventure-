@@ -1,0 +1,109 @@
+shoot logs, 5 toys, upright and sideways, 2x, at f4422f2f7c1930688c90ef975e82a4bf1584a600
+upright normal 5-65
+shot 1-two-jellies-dot-line-upright.png {"x":624,"y":900,"g":true} {"due":[[null,null],[null,null,null,null]],"sniff":null,"fling":false,"vy":0}
+shot 2-four-jellies-upright.png {"x":1564,"y":900,"g":true} {"due":[[null,null],[null,null,null,null]],"sniff":null,"fling":false,"vy":0}
+shot 3-landed-it-squashes-upright.png {"x":1874,"y":882,"g":false} {"due":[[null,null],[0.78,null,0.78,1.6]],"sniff":null,"fling":false,"vy":-767}
+shot 4-the-next-swells-upright.png {"x":1874,"y":857,"g":false} {"due":[[null,null],[0.08,null,0.08,0.9]],"sniff":null,"fling":false,"vy":723}
+shot 5-thrown-higher-by-the-swell-upright.png {"x":1958,"y":684,"g":false} {"due":[[null,null],[0.44,null,0.44,1.38]],"sniff":null,"fling":false,"vy":-4}
+shots 5
+no page errors
+EXIT 0
+sideways normal 5-65
+shot 1-two-jellies-dot-line-sideways.png {"x":624,"y":900,"g":true} {"due":[[null,null],[null,null,null,null]],"sniff":null,"fling":false,"vy":0}
+shot 2-four-jellies-sideways.png {"x":1564,"y":900,"g":true} {"due":[[null,null],[null,null,null,null]],"sniff":null,"fling":false,"vy":0}
+shot 3-landed-it-squashes-sideways.png {"x":1874,"y":882,"g":false} {"due":[[null,null],[0.78,null,0.78,1.6]],"sniff":null,"fling":false,"vy":-767}
+shot 4-the-next-swells-sideways.png {"x":1874,"y":884,"g":false} {"due":[[null,null],[0.05,null,0.05,0.87]],"sniff":null,"fling":false,"vy":807}
+shot 5-thrown-higher-by-the-swell-sideways.png {"x":1958,"y":684,"g":false} {"due":[[null,null],[0.44,null,0.44,1.38]],"sniff":null,"fling":false,"vy":-4}
+shots 5
+no page errors
+EXIT 0
+upright normal 5-66
+shot 1-sugar-stairs-upright.png {"x":530,"y":1000,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 2-on-the-second-step-upright.png {"x":760,"y":888,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-shell-and-cream-upright.png {"x":1170,"y":776,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 4-on-the-shell-upright.png {"x":1500,"y":713,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 5-sat-in-the-cream-upright.png {"x":1313,"y":756,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shots 5
+no page errors
+EXIT 0
+sideways normal 5-66
+shot 1-sugar-stairs-sideways.png {"x":530,"y":1000,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 2-on-the-second-step-sideways.png {"x":760,"y":888,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-shell-and-cream-sideways.png {"x":1170,"y":776,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 4-on-the-shell-sideways.png {"x":1500,"y":715,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 5-sat-in-the-cream-sideways.png {"x":1325,"y":756,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shots 5
+no page errors
+EXIT 0
+upright normal 5-67
+shot 1-one-cookie-dot-line-upright.png {"x":665,"y":860,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 2-it-cracks-upright.png {"x":855,"y":860,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-cracked-through-crumbs-upright.png {"x":855,"y":860,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 4-it-breaks-upright.png {"x":855,"y":938,"g":false} {"due":[],"sniff":null,"fling":false,"vy":583}
+shot 5-four-cookies-upright.png {"x":1615,"y":860,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shots 5
+no page errors
+EXIT 0
+sideways normal 5-67
+shot 1-one-cookie-dot-line-sideways.png {"x":665,"y":860,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 2-it-cracks-sideways.png {"x":855,"y":860,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-cracked-through-crumbs-sideways.png {"x":855,"y":860,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 4-it-breaks-sideways.png {"x":855,"y":938,"g":false} {"due":[],"sniff":null,"fling":false,"vy":583}
+shot 5-four-cookies-sideways.png {"x":1615,"y":860,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shots 5
+no page errors
+EXIT 0
+upright normal 5-68
+shot 1-a-cake-ahead-upright.png {"x":430,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 2-he-leans-in-upright.png {"x":544,"y":800,"g":true} {"due":[],"sniff":0.37,"fling":false,"vy":0}
+shot 3-dot-tugs-him-back-upright.png {"x":532,"y":800,"g":true} {"due":[],"sniff":0.63,"fling":false,"vy":0}
+shot 3b-the-line-upright.png {"x":520,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-dot-tugs-him-back-second-upright.png {"x":1232,"y":800,"g":true} {"due":[],"sniff":0.63,"fling":false,"vy":0}
+shot 3b-the-line-second-upright.png {"x":1220,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-dot-tugs-him-back-third-upright.png {"x":1932,"y":800,"g":true} {"due":[],"sniff":0.63,"fling":false,"vy":0}
+shot 3b-the-line-third-upright.png {"x":1920,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 4-the-ribbon-from-its-ledge-upright.png {"x":2634,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 5-down-the-ribbon-upright.png {"x":2724,"y":1020,"g":false} {"due":[],"sniff":null,"fling":false,"vy":0}
+shots 10
+no page errors
+EXIT 0
+sideways normal 5-68
+shot 1-a-cake-ahead-sideways.png {"x":430,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 2-he-leans-in-sideways.png {"x":544,"y":800,"g":true} {"due":[],"sniff":0.37,"fling":false,"vy":0}
+shot 3-dot-tugs-him-back-sideways.png {"x":532,"y":800,"g":true} {"due":[],"sniff":0.63,"fling":false,"vy":0}
+shot 3b-the-line-sideways.png {"x":520,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-dot-tugs-him-back-second-sideways.png {"x":1232,"y":800,"g":true} {"due":[],"sniff":0.63,"fling":false,"vy":0}
+shot 3b-the-line-second-sideways.png {"x":1220,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-dot-tugs-him-back-third-sideways.png {"x":1932,"y":800,"g":true} {"due":[],"sniff":0.63,"fling":false,"vy":0}
+shot 3b-the-line-third-sideways.png {"x":1920,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 4-the-ribbon-from-its-ledge-sideways.png {"x":2634,"y":800,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 5-down-the-ribbon-sideways.png {"x":2724,"y":1020,"g":false} {"due":[],"sniff":null,"fling":false,"vy":0}
+shots 10
+no page errors
+EXIT 0
+upright normal 5-69
+shot 1-the-big-table-upright.png {"x":700,"y":1000,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 2-the-cookie-and-the-cliff-upright.png {"x":1430,"y":1000,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-he-stands-still-on-it-upright.png {"x":1573,"y":1000,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 4-it-breaks-under-him-upright.png {"x":1573,"y":1042,"g":false} {"due":[],"sniff":null,"fling":false,"vy":417}
+shot 5-the-jelly-throws-him-upright.png {"x":1601,"y":982,"g":false} {"due":[],"sniff":null,"fling":true,"vy":-1018}
+shot 6-over-the-cliff-upright.png {"x":1732,"y":728,"g":false} {"due":[],"sniff":null,"fling":true,"vy":-131}
+shot 7-on-the-cliff-upright.png {"x":1795,"y":750,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 8-the-icing-slope-upright.png {"x":3017,"y":998,"g":true} {"due":[],"sniff":null,"fling":false,"vy":260}
+shot 9-its-foot-upright.png {"x":3525,"y":1230,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shots 9
+no page errors
+EXIT 0
+sideways normal 5-69
+shot 1-the-big-table-sideways.png {"x":700,"y":1000,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 2-the-cookie-and-the-cliff-sideways.png {"x":1430,"y":1000,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 3-he-stands-still-on-it-sideways.png {"x":1573,"y":1000,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 4-it-breaks-under-him-sideways.png {"x":1573,"y":1042,"g":false} {"due":[],"sniff":null,"fling":false,"vy":417}
+shot 5-the-jelly-throws-him-sideways.png {"x":1592,"y":1016,"g":false} {"due":[],"sniff":null,"fling":true,"vy":-1081}
+shot 6-over-the-cliff-sideways.png {"x":1732,"y":728,"g":false} {"due":[],"sniff":null,"fling":true,"vy":-131}
+shot 7-on-the-cliff-sideways.png {"x":1795,"y":750,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shot 8-the-icing-slope-sideways.png {"x":3017,"y":998,"g":true} {"due":[],"sniff":null,"fling":false,"vy":260}
+shot 9-its-foot-sideways.png {"x":3525,"y":1230,"g":true} {"due":[],"sniff":null,"fling":false,"vy":0}
+shots 9
+no page errors
+EXIT 0
