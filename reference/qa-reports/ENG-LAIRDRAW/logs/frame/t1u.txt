@@ -1,0 +1,6 @@
+5-8 upright x 6912~5 view 440: frame old 24.8 new 22.6 ms, saved 1.9 (0.91); picture: most 2 of 255 (old against itself 0), over 2: 0.000%, mean 0.012
+5-8 upright x 11520~5 view 442: frame old 27.2 new 17.8 ms, saved 6.1 (0.65); picture: most 20 of 255 (old against itself 20), over 2: 0.110%, mean 0.195
+5-8 upright x 11520~3.3 view 443: frame old 22.8 new 18.4 ms, saved 5.3 (0.81); picture: most 21 of 255 (old against itself 21), over 2: 0.141%, mean 0.185
+5-8 upright x 11520~7.6 view 481: frame old 23.9 new 16.7 ms, saved 6.8 (0.70); picture: most 20 of 255 (old against itself 20), over 2: 0.126%, mean 0.167
+5-8 upright x 16127~5 view 481: frame old 11.4 new 10.5 ms, saved 0.8 (0.92); picture: most 4 of 255 (old against itself 0), over 2: 0.105%, mean 0.161
+5-8 upright x 25343 view 440: frame old 18.4 new 10.2 ms, saved 8.3 (0.55); picture: most 31 of 255 (old against itself 0), over 2: 0.031%, mean 0.188
