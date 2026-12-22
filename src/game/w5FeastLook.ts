@@ -58,7 +58,7 @@ export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fea
 export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   for (const c of f.row.cloths) {
     const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1, v.x1);
-    if (x1 <= x0 || c.y > v.y1) continue;
+    if (x1 <= x0) continue;
     // (a notch's back wall, in shadow: what stands far off is never seen through a hole in the table)
     const wall = notchOf(c, f.row.cloths);
     if (wall && wall.top < v.y1) {
@@ -67,6 +67,7 @@ export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: 
       ctx.fillStyle = NOTCH;
       ctx.fillRect(x0, y0, x1 - x0, Math.max(0, y1 - y0));
     }
+    if (c.y > v.y1) continue;
     const n = c.cake ? 'icingTop' : 'clothTop', up = c.cake ? EDGE.icing : EDGE.cloth;
     // (cake lies in one set of layers the whole stage over, so a cliff and the slope off it are one cake)
     face(ctx, c.cake ? 'icingBody' : 'clothFace', c.cake ? 0 : c.x0, c.cake ? 0 : c.y, x0, x1, Math.max(c.y, v.y0), Math.min(c.bottom, v.y1));
