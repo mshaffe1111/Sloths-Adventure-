@@ -11,6 +11,8 @@ import type { Setting } from '../../src/game/direct/lay.ts';
 import type { W5Play } from '../../src/game/w5Play.ts';
 const { CAST_BOTS } = await import('../inspect/castBots.ts');
 const { firstTimer } = await import('../inspect/firsttimer.ts');
+// (the bots judge a timed piece as a person does, a little early or late: ENG-BOTS2's eye, which is off on a toy's id by itself)
+(await import('../inspect/timingEye.ts')).EYE.on = 'all';
 const [a, b] = (process.argv[2] ?? '1-12').split('-').map(Number);
 const bots = !process.argv[3] || process.argv[3] === 'all' ? Object.keys(CAST_BOTS) : process.argv[3].split(',');
 const only = process.argv[4]?.split(',');

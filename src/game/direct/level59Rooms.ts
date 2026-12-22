@@ -76,8 +76,9 @@ const thirsty: MakeRoom = (a) => ({
     petals: [195, 335].map((x) => ({ x: a.x(x), floor: a.y(0), n: 1 })),
   },
 });
-/** where the chair of 9 and of 10 stands: the same place in both, or the joke is told. At 180 the ground just past it, where he comes down and looks up at
- *  10's door, is where its seat comes from behind (its own rules: seated on 7 of the 19 places past it; at 220 it was 1 of 12) */
+/** where the chair of 9 and of 10 stands: the same place in both, or the joke is told; its wooden back to the door. Seat to the door, a run in put him
+ *  on the seat, held (the kid 14 times). From here its seat slides under him at 8 of the 17 places past it where he may stop and look up at 10's
+ *  door, from 2.6 s on (seat to the door 5; at 220 3) */
 export const SAME_CHAIR = 180;
 /**
  * THE VIEW: three petals up to a door VIEW.door over the floor, more than his jump, his second jump and the lip's hoist together, and no bark
@@ -103,7 +104,7 @@ const CARD = 285;
 /** 9 THE EMPTY ROOM: a chair. It never moves */
 const empty: MakeRoom = (a) => ({
   name: '9 the empty room', rise: 0, way: [[120, 0], [260, 0]], top: 341, low: 40, sit: 'wiggle',
-  beat: { floors: [ground(a, 0, 440, 0)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: 'Mr. Pokey' }] },
+  beat: { floors: [ground(a, 0, 440, 0)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: 'Mr. Pokey' }] },
 });
 /** 10 THE SAME ROOM: what 9 taught him (hop over it, it is just a chair) seats him here. The highest ledge the piece was flown at */
 const same: MakeRoom = (a, s) => {
@@ -112,31 +113,29 @@ const same: MakeRoom = (a, s) => {
     name: '10 the same room', rise: up, way: [[120, 0], [348, 0], [285, 84]], top: up + 105, low: 40, over: CHAIR.over,
     beat: {
       floors: chairLedge(a, up), tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: 'Mr. Pokey' }],
-      chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'left', bow: false, id: 'same', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }],
+      chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', bow: false, id: 'same', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }],
     },
   };
 };
 /**
  * 11 THE LAST ROOM, the crux, in two rooms one over the other (one box holds one tune and no more: a web's far bark stands 195 up at least, or it is
- * flown over). First over the cookie to the post, the tune back left, and up through the ceiling. The low floor under the cookie is only what the
- * cookie's maker asks for: the room's foot is over it, so a fall is a miss, and his price is the try
+ * flown over). First over the cookie to the post, and the tune back left. The
+ * low floor under the cookie is only what the cookie's maker asks for: the room's foot is over it, so a fall is a miss, and his price is the try
  */
 const last: MakeRoom = (a) => ({
-  name: '11 the last room', rise: 232, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [50, 232 + UP_THROUGH]], top: 232 + UP_THROUGH - 2, low: 4, door: 22, left: true, up: true,
+  name: '11 the last room', rise: 232, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232]], top: 329, low: 4, door: 45, left: true,
   beat: {
-    floors: [ground(a, 0, 95, 0), ground(a, 95, 360, -60), shelf(a, 364, 446, 36), shelf(a, 10, 90, 232)],
+    floors: [ground(a, 0, 95, 0), ground(a, 95, 360, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232)],
     cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
     pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
   },
 });
-/** from the shelf to the floor over it, a plain hop */
-export const UP_THROUGH = 104;
 /** 12 ITS ANSWER: the same tune mirrored, back over his own head, and from its far bark the one long leap: 274 px across and 125 up, a run, a second jump
  *  and the leaf (Easy: 24 up) */
 const answered: MakeRoom = (a, s) => {
   const door = easy(s) ? 224 : 325;
   return {
-    name: '12 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], [240, door + 40]], top: door + 97, low: 2, door: 20, left: true,
+    name: '12 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], [240, door + 40]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
       floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 90, door)],
       pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
