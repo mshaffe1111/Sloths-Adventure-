@@ -10,9 +10,9 @@
  * (PASS.sun) before the next sky comes in; the two moods' washes are one fill, of a gradient mixed in WASH_STEPS steps, each made once
  * and kept (PERFORMANCE-RULES 2.3); a dark mood is dark in its backdrop's own strips (`grade`, baked in, free).
  */
-import { drawOpen } from './backdropOpen.ts'; // ENG-W5G
 import { canvasLost } from './canvasLost.ts';
 import type { LightBackdrop } from './scenery.ts';
+import { stampSoft } from './softStamp.ts';
 import { LIGHT_KIND, lightStem, moodAt, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
 import type { W5Mood } from './w5Backdrop.ts';
 import { fillView } from './w5Look.ts';
@@ -174,13 +174,14 @@ export function drawLightBehind(ctx: CanvasRenderingContext2D, vw: number, vh: n
   const sun = MOOD_LOOK[a].sun * (1 - passPart('sun', k)) + MOOD_LOOK[b].sun * (1 - passPart('sun', 1 - k)), moon = mix.rise ? Math.round(mixed({ a, b, k: risePart('shaft', k) }, 'shafts') * WASH_STEPS) / WASH_STEPS : mixed(mix, 'shafts'); // (in steps: a climb would compose it every frame)
   if (sun <= 0.01 && moon <= 0.01) return;
   // (each composed small, then stretched once: the glow and the three beams lie over one another, four soft pictures over the same half screen,
-  //  and cost a gold frame a quarter of its drawing. They move a pixel a second: composed again SKY_HZ times a second)
-  const ground = vh * GROUND_LINE, tick = Math.floor(t * SKY_HZ) / SKY_HZ;
-  if (sun > 0.01) staySky(ctx, 'sun', vw, ground, sun, tick, 'source-over');
-  if (moon > 0.025) staySky(ctx, 'moon', vw, ground, moon, tick, 'lighter');
+  //  and cost a gold frame a quarter of its drawing. They move a pixel a second: composed again SKY_HZ times a second, stamped between)
+  const ground = vh * GROUND_LINE, tick = (hz: number) => Math.floor(t * hz) / hz;
+  if (sun > 0.01) staySky(ctx, 'sun', vw, ground, sun, tick(SKY_HZ.sun), 'source-over');
+  if (moon > 0.025) staySky(ctx, 'moon', vw, ground, moon, tick(SKY_HZ.moon), 'lighter');
 }
 
-const SKY_HZ = 6;
+/** times a second: the sun's beams are strong; the moon's shafts breathe by under one step of 255 in half a second */
+const SKY_HZ = { sun: 6, moon: 2 } as const;
 /** view px a pixel of the composed sky stands for */
 const SKY_PX = 2;
 /** how far under the ground line a slanting beam's faded end reaches (a share of the ground line) */
@@ -207,13 +208,10 @@ function staySky(ctx: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: numbe
     paintSky(g, which, vw, ground, strong, t);
     s.key = key;
   }
-  const quality = ctx.imageSmoothingQuality;
   ctx.save();
-  ctx.imageSmoothingQuality = 'low';
   ctx.globalCompositeOperation = how;
-  drawOpen(ctx, s.cv, w, h, 0, 0, w * SKY_PX, h * SKY_PX);
+  stampSoft(ctx, which, key, s.cv, 0, 0, w * SKY_PX, h * SKY_PX);
   ctx.restore();
-  ctx.imageSmoothingQuality = quality;
 }
 function paintSky(g: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number, ground: number, strong: number, t: number): void {
   const glow = which === 'sun' ? pic('sun') : null, bar = pic(which === 'sun' ? 'beam' : 'shaft');
@@ -242,27 +240,21 @@ function paintSky(g: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number
  */
 export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number, sources: readonly LightSource[] = [], cam = { x: 0, y: 0 }, under: Under | null = null): void {
   const both = under && washOver(under, mix, vw, vh);
-  if (both) {
-    const q = ctx.imageSmoothingQuality;
-    ctx.imageSmoothingQuality = 'low';
-    ctx.drawImage(both, 0, 0, both.width, both.height, 0, 0, vw, vh);
-    ctx.imageSmoothingQuality = q;
-  } else layWash(ctx, mix, vw, vh);
+  if (both) stampSoft(ctx, 'wash', over!.key, both, 0, 0, vw, vh);
+  else layWash(ctx, mix, vw, vh);
   const lit = mixed(mix, 'lights');
   if (!sources.length || lit <= 0.01) return;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const quality = ctx.imageSmoothingQuality;
-  ctx.imageSmoothingQuality = 'low';
   const warm = lit > 0.01 ? pic('warm') : null;
   if (warm) for (const q of sources) {
     const K = LIGHT_KIND[q.kind], x = q.x - cam.x, y = q.y - K.h * K.flame - cam.y;
     if (x < -K.reach || x > vw + K.reach || y < -K.reach || y > vh + K.reach) continue;
-    const u = lightBreath(q.kind, q.x, t), r = K.reach * (0.94 + 0.06 * u);
+    const u = lightBreath(q.kind, q.x, t), r = K.reach;
     ctx.globalAlpha = Math.min(1, K.a * lit * u);
-    ctx.drawImage(warm, x - r, y - r, r * 2, r * 2);
+    // (its flame breathes in its strength; its width breathed too, by a pixel, and would be a new picture each frame)
+    stampSoft(ctx, q.kind, 'warm', warm, x - r, y - r, r * 2, r * 2);
   }
-  ctx.imageSmoothingQuality = quality;
   ctx.restore();
 }
 
