@@ -35,6 +35,11 @@ export const STEP_WALK = 14;
  * step 1-230 (walkUnderSlot.test.ts flies the edges):
  */
 export const THIN_STEP = {
+  /** SCOPE (the lead's ruling, 2026-12-22): hand-made levels from this world on. The shipped hand-made levels of the worlds before it are
+   *  judged as they were, by the slot rule above, because one of them has such a fall and shipped levels are not changed today: 3-9 at
+   *  x 19,250, both settings, its bank's end (y 820, 580 deep) beside the friends' chimney's step (y 725, 22 deep) over an 80 px gap. With the
+   *  friends come, he walks in under the step and falls (flown, 12-22). An open fault in the engine queue; cured there, this line goes */
+  fromWorld: 5,
   /** the highest thin floor one jump puts him on (px; Easy's, Normal's is 111): a floor higher than that is another storey over his head,
    *  not a step in his road */
   hop: 117,

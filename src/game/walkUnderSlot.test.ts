@@ -108,7 +108,7 @@ test('validateStage carries the slot errors (once, from its top call); a known l
 });
 
 // ── hand-made levels: every step up onto a thin floor (DIRECT-57's find) ──
-const direct = (id: string, platforms: Platform[]) => ({ ...stageOf(id, platforms), direct: true }) as GeneratedStage;
+const direct = (id: string, platforms: Platform[], worldIndex = 5) => ({ config: { id, worldIndex }, platforms, direct: true }) as unknown as GeneratedStage;
 /** a road as 5-7 wrote it: each floor from, to and how high over the storey's line, 34 px thin, side by side */
 const road = (segs: ReadonlyArray<readonly [number, number, number]>, deep = 34) => segs.map(([a, b, h]) => P(a, b, 4000 - h, deep));
 /** 5-7's fork as it was (259bb8509, storey 1): steps of 30, 30, 55, 25, 45, 30 and 55 px between floors 34 deep */
@@ -147,6 +147,17 @@ test('a hand-made level: 5-7\'s old fork is RED at all 7 of its steps, each with
 test('hand-made levels only: the same floors on a rolled stage are judged as before (a step as high as the floor is deep)', () => {
   assert.deepEqual(walkUnderSlots(stageOf('5-7', road(FORK))), []);
   assert.equal(walkUnderSlots(stageOf('5-7', road([[0, 500, 0], [500, 900, 34]]))).length, 1);
+});
+test('its scope (the lead, 2026-12-22): World 5 on. 3-9\'s bank and its chimney\'s step (x 19,250) are let through as World 3 and refused as World 5; the engine drops him there', () => {
+  const chimney = [P(19050, 19250, 820, 580), P(19250, 19330, 725, 22), P(19330, 23900, 590, 810)];
+  assert.deepEqual(walkUnderSlots(direct('3-9', chimney, 3)), [], 'live, named in walkBand.ts and to the lead: not judged');
+  assert.deepEqual(joints(direct('toy', chimney)), ['x19250 right'], 'the same shape on a World 5 level: refused');
+  setDifficulty('normal');
+  const r = new RealPlay('5-2', 1), p = r.p;
+  r.bare(chimney);
+  r.stand(19200, 820);
+  for (let f = 0; f < 60 && p.y < 1000; f++) r.frame({ right: true });
+  assert.ok(p.y >= 1000, 'the engine: in under the step and down the gap');
 });
 test('a hand-made level, the edges of the rule: 15 to 117 px up, under 50 deep or crumbling, nothing there to hold him; the engine agrees', () => {
   const two = (step: number, deep = 34, more: Platform[] = []) => [P(0, 500, 4000, 34), P(500, 900, 4000 - step, deep), ...more];
