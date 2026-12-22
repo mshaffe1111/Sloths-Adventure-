@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { readsAsText, readsFolder } from '../../tools/team/touchedReads.ts';
+import { readsAsText, readsFolder, runsTool } from '../../tools/team/touchedReads.ts';
 
 const ENGINE = 'src/game/engine.ts', LAY = 'src/game/direct/lay.ts';
 const real = (f: string) => fs.readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
@@ -27,4 +27,7 @@ test('not one that reads nothing, or only speaks of the file in a comment', () =
 test('one that reads a whole folder is told apart', () => {
   assert.ok(readsFolder("for (const f of readdirSync(dir)) readFileSync(dir + f);"));
   assert.ok(!readsFolder("readFileSync('a.json')"));
+  // (the second one that slipped by: it runs tools/art's check, which reads the whole source)
+  assert.ok(runsTool(real('src/game/artUse.test.ts')));
+  assert.ok(!runsTool(real('src/audio/sfxGame.test.ts')));
 });

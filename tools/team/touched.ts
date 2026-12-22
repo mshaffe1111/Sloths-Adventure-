@@ -9,7 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { readsAsText, readsFolder } from './touchedReads.ts';
+import { readsAsText, readsFolder, runsTool } from './touchedReads.ts';
 
 const base = process.argv[2];
 if (!base) { console.error('usage: npx tsx tools/team/touched.ts <base-hash> [head]'); process.exit(2); }
@@ -39,9 +39,9 @@ for (const t of tests) if (imports(t).some((i) => sources.has(i))) hit.add(t);
 const files = changed.filter((f) => !isTest(f)), byText: string[] = [], folders: string[] = [];
 for (const t of tests) if (!hit.has(t)) {
   const text = fs.readFileSync(path.join(root, t), 'utf8');
-  if (readsAsText(text, files).length) { hit.add(t); byText.push(t); } else if (readsFolder(text)) folders.push(t);
+  if (readsAsText(text, files).length) { hit.add(t); byText.push(t); } else if (readsFolder(text) || runsTool(text) || imports(t).some((i) => i.startsWith('tools/') && ['.ts', '.mjs', '.mts', '.js'].some((x) => fs.existsSync(path.join(root, i + x)) && readsFolder(fs.readFileSync(path.join(root, i + x), 'utf8'))))) folders.push(t);
 }
 console.log(`# touched.ts ${base}..${head}: ${sources.size} changed source files (${[...sources].map((s) => path.posix.basename(s)).join(', ')})`);
 for (const t of [...hit].sort()) console.log(t);
 console.log(`# ${hit.size} test files, ${byText.length} of them only because they read a changed file as text`);
-if (folders.length) console.log(`# not listed, they read a whole folder (run them by hand if the change adds, moves or renames a file): ${folders.join(' ')}`);
+if (folders.length) console.log(`# not listed, they read a whole folder or run a tool that may (run them by hand before a join): ${folders.join(' ')}`);
