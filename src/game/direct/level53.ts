@@ -292,7 +292,7 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
   road('8a a short cake', 124, 0, true);
   jelly('8b jelly', 2, 8);
   road('8c the plate', 341, -20, false);
-  const top8 = shells('8d shells again', [74, 84, 78]);
+  const top8 = shells('8d shells again', [78, 88, 60]);
   // 8 THE CRUX, one climb: a flag, cream at an edge, a shell, three cookies, LET IT BREAK, a short cake, jelly, cream at an edge, home
   road('8e the climb begins', 600, top8, false, (at, y) => ({ flags: [f(at(120), y)], cream: soft([at(350), at(500), y]) }));
   const top8e = shells('8e two shells in the drop', [80, 96, 84]);

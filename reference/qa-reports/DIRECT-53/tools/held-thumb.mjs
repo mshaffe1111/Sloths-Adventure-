@@ -8,6 +8,6 @@ const cdp = await ctx.newCDPSession(p); const T = (type, pts) => cdp.send('Input
 await T('touchStart', [{ x: 90, y: 700, id: 1 }]); for (let i = 1; i <= 8; i++) { await T('touchMove', [{ x: 90 + i * 9, y: 700, id: 1 }]); await p.waitForTimeout(20); }
 const rows = []; let up = 0; const t0 = Date.now(); let jumped = false;
 while (Date.now() - t0 < 5000) { const s = await p.evaluate(() => { const e = window.__engine(), q = e.player; return { t: +e.gameTime.toFixed(2), x: Math.round(q.x), y: Math.round(q.y), right: e.input.state.right, held: !!e.w5.feast.held }; }); rows.push(s);
-  if (!jumped && !s.held && rows.some((r) => r.held)) { jumped = true; await T('touchStart', [{ x: 162, y: 700, id: 1 }, { x: 300, y: 700, id: 2 }]); await T('touchMove', [{ x: 162, y: 700, id: 1 }, { x: 300, y: 600, id: 2 }]); await p.waitForTimeout(60); await T('touchEnd', [{ x: 162, y: 700, id: 1 }]); }
+  if (!process.env.NOJUMP && !jumped && !s.held && rows.some((r) => r.held)) { jumped = true; await T('touchStart', [{ x: 162, y: 700, id: 1 }, { x: 300, y: 700, id: 2 }]); await T('touchMove', [{ x: 162, y: 700, id: 1 }, { x: 300, y: 600, id: 2 }]); await p.waitForTimeout(60); await T('touchEnd', [{ x: 162, y: 700, id: 1 }]); }
   await p.waitForTimeout(90); }
 console.log('cake', x); for (const r of rows) console.log(JSON.stringify(r)); await b.close();
