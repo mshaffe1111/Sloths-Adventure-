@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 import { chairToy, w5Of } from './direct/chairsToy.ts';
 import * as H from './direct/chairsHarness.ts';
 import { chairGap, CHAIRS, chairParts, DINING, LADDER, ladderStop } from './w5Chairs.ts';
+import { stdPick } from './heroStandard.ts';
+import type { PlayerState } from './types.ts';
 import type { RealPlay } from './realPlay.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 
@@ -192,6 +194,18 @@ for (const s of SETTINGS) {
     assert.equal(go(true).at, 0, 'planted');
   });
 }
+
+test('held in a seat he SITS (his low crouch, eyes shut), never stands in front of it; standing heavy-eyed on soft he still stands; and every chair in view is kept clear of Dot\'s card', () => {
+  const p = { sleepy: { droop: 3, seat: 'held' }, vx: 0, grounded: true } as unknown as PlayerState;
+  const ev = { isHurt: () => false, isLanding: () => false, hurtUntil: 0 };
+  for (const seat of ['sink', 'held'] as const) assert.equal(stdPick({ ...p, sleepy: { droop: 3, seat } }, 1, ev)!.name, 'duck');
+  assert.equal(stdPick({ ...p, sleepy: { droop: 3, seat: null } }, 1, ev)!.name, 'blink');
+  const sim = toy(H.CHAIR_TOY, 'normal'), out: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
+  (w5Of(sim) as unknown as { keepOuts(v: { x0: number; x1: number }, o: typeof out): void }).keepOuts({ x0: 900, x1: 1500 }, out);
+  const c = chair(sim);
+  assert.ok(out.some((b) => b.x0 < c.x - 39 && b.x1 > c.x + 39 && b.y0 < F - 100 && b.y1 >= F), JSON.stringify(out));
+  assert.equal(out.length, 1, 'only the one in view');
+});
 
 /** a double jump of every timing from the floor by the ledge, or off the wooden back: how many get up */
 function tries(up: number, s: Setting, from: 'floor' | 'back', short = 0): { ok: number; n: number } {

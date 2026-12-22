@@ -8589,8 +8589,9 @@ export class FirstTimerRun {
   private chairsNow() {
     return (this.e.w5 as { chairs?: { view: ReadonlyArray<{ row: ChairStretch; st: Readonly<StretchState> }> } | null } | null | undefined)?.chairs?.view;
   }
-  /** `ladder`: under way at a ledge of a stretch (his last press, for the double), or null */
-  private ladderAt = -1;
+  /** `ladder`: his jump off a chair's back under way: which stretch's, and when he left it (for the double), or null. One stretch never
+   *  touches another's (two on a stage: DIRECT-52's find) */
+  private ladderAt: { row: ChairStretch; t: number } | null = null;
   private ladderPad(): Pad | null {
     if (!CHAIR_SKILL.ladder) return null;
     const p = this.sim.p, t = this.t;
@@ -8598,9 +8599,10 @@ export class FirstTimerRun {
     for (const { row, st } of this.chairsNow() ?? []) {
       const L = row.ladder;
       if (!L) continue;
-      const d = ladderDir(row), on = p.x > row.x0 - CHAIRS.follow && p.x < row.x1 + CHAIRS.follow;
-      // (the ledge is on his way, and he is under it, short of its face)
-      if (!on || (L.x - p.x) * d < -4 || (exit - L.x) * d < 0 || p.y < L.y + 4 || p.y > row.y + 6 || p.climbing) { this.ladderAt = -1; continue; }
+      const d = ladderDir(row), mine = this.ladderAt?.row === row;
+      // (the ledge is on his way, and he is under it, short of its face, on the stretch itself: the road up to it is his own router's, any
+      //  step on it too)
+      if ((p.x - (d > 0 ? row.x0 : row.x1)) * d < 0 || (L.x - p.x) * d < -4 || (exit - L.x) * d < 0 || p.y < L.y + 4 || p.y > row.y + 6 || p.climbing) { if (mine) this.ladderAt = null; continue; }
       const go = (way: number): Pad => (way > 0 ? { right: true } : { left: true });
       const i = st.chairs.findIndex((c) => c.latched);
       if (i < 0) {
@@ -8612,13 +8614,13 @@ export class FirstTimerRun {
       const { back } = chairParts(row, st.chairs[i]), mid = (back.x0 + back.x1) / 2;
       if (p.grounded && Math.abs(p.y - back.y) < 3) {
         // (on the wood: up for the ledge)
-        this.ladderAt = t;
+        this.ladderAt = { row, t };
         return { ...go(d), jump: true, press: true };
       }
-      if (this.ladderAt >= 0) {
-        const u = t - this.ladderAt;
+      if (mine) {
+        const u = t - this.ladderAt!.t;
         if (!p.grounded) return { ...go(d), jump: u < 0.26 || u > 0.31, press: u > 0.31 && u < 0.31 + DT * 1.5 };
-        this.ladderAt = -1;
+        this.ladderAt = null;
       }
       // (onto the wood: near enough, a full hop steered onto its middle, from whichever side of it he is)
       const dx = mid - p.x;

@@ -25,7 +25,7 @@ import { W5_POUCH } from './w5Lines.ts';
 import { readMs } from './dotGuide.ts';
 import {
   carvingBox, drawBlossom, drawButler, drawCake, drawCard, drawCarving, drawChair, drawCocoon, drawDoily, drawFern, drawFlyingTray, drawOrchid,
-  drawPennant, drawPiece, drawPinkBell, drawShrineArt, drawSilkOnPokey, drawSilkSheet, drawSleepyOnPokey, drawSteam, drawTeaTable, drawTeapot, drawThread,
+  drawPennant, drawPiece, drawPinkBell, drawShrineArt, drawSilkSheet, drawSleepyOnPokey, drawSteam, drawTeaTable, drawTeapot, drawThread,
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
 import { lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
@@ -33,7 +33,7 @@ import { drawLightRow } from './w5LightLook.ts';
 import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import { ChairsPlay } from './w5ChairsPlay.ts'; // ENG-W5C
-import { SEAT_SINK } from './w5ChairsLook.ts'; // ENG-W5C
+import { drawLapThreads, SEAT_SINK } from './w5ChairsLook.ts'; // ENG-W5C
 import { drawSeamstress, drawW5Spider, seamHeadDx, seamTop, warmW5Butler, warmW5Seamstress, warmW5Spider, type ButlerPose } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
 import { drawAura } from './readable.ts';
@@ -91,6 +91,8 @@ const TROLLEY_HOME_UP = 18;
 /** the ferns in front of a trolley's home (off its middle, toward the world's end its home is at; and wide): low enough (fern art
  *  198x144: 110 wide stands 80 tall) that the parked trolley is half seen behind them, never gone */
 const TROLLEY_FERNS = [{ dx: -26, w: 110 }, { dx: 34, w: 96 }] as const;
+/** sat on soft ground that is no seat (a moss bed, a bolster, a rug, soft floor) he is drawn this far down into it (px; ENG-W5C) */
+const BED_SINK = 4;
 /** how far ahead (px) a piece is "coming into view" for its first-time line */
 const SEE = 560;
 /** his feet this far over an orchid's ledge (or on it) are in its cup: his body is down among its petals (W5Play.inCup) */
@@ -354,7 +356,9 @@ export class W5Play {
    *  the lead 12-21: he floated over it). engine.ts adds it to his drawing's shift with the wobble */
   get drawSink(): number {
     if (this.chairs?.sitting && this.soft.phase !== 'pop') return SEAT_SINK * this.silk; // ENG-W5C: down into the cushion as he sinks
-    return this.onTrolleySeat && !!this.player?.grounded ? TROLLEY.seatSink : 0;
+    if (this.onTrolleySeat && !!this.player?.grounded) return TROLLEY.seatSink;
+    // (sat on any other soft ground, a moss bed, a bolster, a rug: down into it as it takes him; ENG-W5C)
+    return this.soft.phase === 'sink' || this.soft.phase === 'held' ? BED_SINK * this.silk : 0;
   }
   /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
   get held(): boolean {
@@ -870,11 +874,12 @@ export class W5Play {
     const w5 = this.w5;
     const p = this.player;
     for (const d of w5.decor ?? []) if (d.front && d.x > view.x0 - d.w && d.x < view.x1 + d.w) this.decor(ctx, d, t);
-    // (on a trolley's seat the silk's pale splat under his feet is not drawn: it stuck out past the cushion into the air, the lead 12-21;
-    //  Pokey's painted sleepy frames replace that look later)
-    // (ENG-W5C, the lead's ruling 12-22: sunk in a polite chair or a dining seat he is SEEN, a few threads over his lap, never wrapped)
-    if (p && this.chairs?.sitting) this.chairs.drawLap(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.soft, this.silk, t - this.tugAt);
-    else if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.silk, t, !this.onTrolleySeat);
+    // SAT ON SOFT (the lead's ruling 12-22, ENG-W5C; it replaced the silk wrap that hid him): he is SEEN, sunk in, his face clear; the Queen's
+    // threads creep over his lap and snap one by one as he wiggles. In a polite chair or a dining seat its cushion's front is over his feet
+    if (p && this.soft.phase !== 'free') {
+      this.chairs?.drawSeatFront(ctx, p.x, this.soft.phase, this.silk);
+      drawLapThreads(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.silk, SOFT.wiggles - this.soft.wig, t - this.tugAt);
+    }
     if (p && this.sleepy > 0) drawSleepyOnPokey(ctx, p.x, p.y, this.sleepy / Math.max(0.1, this.sleepyFor), t);
     for (const s of w5.spiders ?? []) {
       const e = this.enemies.find((q) => q.id === s.id);
@@ -1046,6 +1051,7 @@ export class W5Play {
       const b = carvingBox(c);
       if (b.x1 > view.x0 && b.x0 < view.x1) out.push(b);
     }
+    this.chairs?.keepOuts(view, out); // ENG-W5C
     // (and the table's card while it is up: Dot's bubble does not cover it)
     if (this.cardBox) out.push(this.cardBox);
     // (and every cocoon not yet open, and, while the pouch scene plays, Pokey himself: a scene line covered him up to his head and hid a
