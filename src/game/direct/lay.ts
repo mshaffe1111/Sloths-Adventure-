@@ -278,7 +278,17 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' 
   easy?: GaitDef['easy'];
   closing?: Giant['closing'];
 }
-export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's wants publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...), its `x` a floor. Checked: a name no want here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
+/**
+ * THE MOMENTS A LEVEL'S ROWS PUBLISH, one namer a piece (ENG-W5E, the lead 12-22): each reads the beats and names the moments its rows will push to
+ * the engine's list in play (engine.ts moments), so a line may wait on one of them (Say.on) and on no other. A new piece with moments adds ONE LINE
+ * here: its own function, from its own file. (The wants' names come from the level's want rows, beside these.)
+ */
+const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]> = [
+  webMomentNames, // the musical web: 'pads:<id>:heard', 'pads:<id>:crossed', 'silk:<id>', 'bell', 'bow' (w5Pads.ts)
+  (beats) => knotMomentNames(beats), // Dot's knots
+];
+
+export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
 
 /** one beat of the level: its name, its stretch, and everything that stands in it */
 export interface Beat {
@@ -849,7 +859,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the level's wants, and every moment they can publish: what a line may be about, or wait on (Say.about, Say.on))
   const levelWants = L.beats.flatMap((b) => b.wants ?? []);
   // (and every named knot's moments: a snag's catch, a knot freed; netLay.ts knotMomentNames)
-  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...knotMomentNames(L.beats), ...webMomentNames(L.beats)]); // (ENG-W5E: and the musical web's)
+  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...MOMENT_NAMERS.flatMap((names) => names(L.beats))]);
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});
@@ -1192,7 +1202,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  3-9's "Can we hurry?" was about the salamander laid in its beat and closed 2 s after it showed)
     for (const s of b.says ?? []) {
       for (const id of s.about ?? []) if (!levelWants.some((w) => w.id === id)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it is about '${id}', no want of this level (${levelWants.map((w) => w.id).join(', ') || 'none'})`);
-      if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish, nor its musical web (${[...levelMoments].join(', ') || 'none'})`);
+      if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish, nor its other rows (${[...levelMoments].join(', ') || 'none'})`);
       hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.thing ? { thing: s.thing } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
     }
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
