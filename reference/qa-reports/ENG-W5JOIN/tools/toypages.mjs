@@ -3,7 +3,7 @@
  *   node reference/qa-reports/ENG-W5JOIN/tools/toypages.mjs <out dir> <toy ids, comma> <port> <upright|sideways> [scale]
  * One page plays the toys one after the other (as a player goes from stage to stage). For each: it opens, he stands at five places of it, a still
  * at each, then the page's errors and the MB of every picture DRAWN there (width x height x 4: sheets, and canvases baked from them, apart).
- * The last line adds up every picture any of the toys drew: what one stage with every piece on it would hold.
+ * (A level's id works as a toy's does.) The last line adds up every picture any of the toys drew: what one stage with every piece on it would hold.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [outDir, toyArg, portArg, orient, scale] = process.argv.slice(2);
+// (TOYPAGES_N=24: that many places along the stage in place of the five: a real level's measure)
+const N = Number(process.env.TOYPAGES_N || 0), PLACES = N ? Array.from({ length: N }, (_, i) => (i + 0.5) / N) : [0.1, 0.3, 0.5, 0.7, 0.88];
 const port = Number(portArg), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -64,8 +66,9 @@ try {
     await step(4000);
     await page.evaluate(() => window.__drawn.clear());
     const w = await page.evaluate(() => window.__engine().currentStage.config.levelWidth);
-    const at = [];
-    for (const f of [0.1, 0.3, 0.5, 0.7, 0.88]) {
+    const at = [], here = new Map();
+    let peak = 0;
+    for (const f of PLACES) {
       at.push(await page.evaluate((x) => {
         const e = window.__engine(), hard = e.platforms.filter((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && !q.soft && q.width > 60);
         const near = hard.map((q) => ({ x: Math.max(q.x + 30, Math.min(q.x + q.width - 30, x)), y: q.y })).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
@@ -75,13 +78,17 @@ try {
       }, w * f));
       await step(1200);
       await page.screenshot({ path: path.join(outDir, `${toy}-${at.length}-${orient}.png`) });
+      // (one place's baked canvases: those of places far behind may have been let go, so the stage's sum is the most it could be)
+      const now = await page.evaluate(() => { const l = [...window.__drawn]; window.__drawn.clear(); return l; });
+      peak = Math.max(peak, mb(now.map((q) => q[1]), 'canvas'));
+      for (const [k, v] of now) here.set(k, v);
     }
-    const drawn = await page.evaluate(() => [...window.__drawn]);
+    const drawn = [...here];
     for (const [k, v] of drawn) all.set(k, v);
     const l = drawn.map((q) => q[1]);
     const errs = errors.slice(e0);
     if (errs.length) bad++;
-    console.log(`${toy} ${orient} opened, stood at ${at.join(' ')}; sheets ${mb(l, 'sheet')} MB, baked ${mb(l, 'canvas')} MB; errors ${errs.length}${errs.length ? ' ' + JSON.stringify(errs.slice(0, 3)) : ''}`);
+    console.log(`${toy} ${orient} opened, stood at ${at.join(' ')}; sheets ${mb(l, 'sheet')} MB, baked ${mb(l, 'canvas')} MB (one place at most ${peak}); errors ${errs.length}${errs.length ? ' ' + JSON.stringify(errs.slice(0, 3)) : ''}`);
   }
   const l = [...all.values()];
   console.log(`ALL TOYS TOGETHER ${orient}: sheets ${mb(l, 'sheet')} MB (${l.filter((q) => q.kind === 'sheet').length}), baked ${mb(l, 'canvas')} MB`);
