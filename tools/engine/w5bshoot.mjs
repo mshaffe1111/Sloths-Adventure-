@@ -187,6 +187,8 @@ const SCENES = {
   /** ENG-W5T: figures in the scene: Pokey beside her and in front of her, two moments of her knitting, and the smaller butler */
   async figure(h) {
     const f = await h.read(() => window.__engine().currentStage.proto.w5.figures);
+    // (put down past the toy's lines: they are not said late over her)
+    await h.read(() => { for (const q of window.__engine().currentStage.proto.hints) q.shown = true; });
     await h.stand(f[0].x - 110, f[0].y, 1500);
     await h.shot('figure-1-beside-her');
     await h.step(450);
