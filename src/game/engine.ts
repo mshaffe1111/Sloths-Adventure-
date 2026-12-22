@@ -14,7 +14,8 @@ import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
-import { FERN_HMM, hintHere, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { CHIME_HEAR } from './w4Kit.ts';
+import { FERN_HMM, ZONE_LINE_LEAD, firstOfText, hintHere, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -8354,7 +8355,25 @@ export class GameEngine {
     if (this.isGameOver || this.mc || this.exitTotemReached || st.arena || st.config.secret || this.boss || !lessonsOn()) return false;
     const seen = (this.lessonSeen ??= lessonsSeen());
     if (this.lessonWaiting && !seen.has(this.lessonWaiting.id) && cutsStory(this.lessonWaiting.id)) return true;
-    return !!lessonAhead(this.lessonScene(), seen, px);
+    return !!lessonAhead(this.lessonScene(), seen, px) || this.newThingSoon(px);
+  }
+
+  /** the first line about a new thing is a lesson too: a zone he has not been told of (its line comes ZONE_LINE_LEAD before it), or the first
+   *  chimes (heard CHIME_HEAR from their pole), within `px` of his way on (lessonSoon; 4-5's and 4-6's chimes cut the wayside card) */
+  private newThingSoon(px: number): boolean {
+    const p = this.player, id = this.currentStage.config.id;
+    const dir = this.mode.travel === 'left' ? -1 : 1;
+    if (this.mode.travel === 'up' || this.mode.travel === 'down') return false;
+    /** a line that comes once he is inside x0..x1 comes within his reach */
+    const due = (x0: number, x1: number) => (dir > 0 ? x1 > p.x && x0 - p.x <= px : x0 < p.x && p.x - x1 <= px);
+    const said = new Set(dotHelp() === 'teach' ? [] : seenSkills());
+    if (!said.has('mech:chimes') && !tipHeard(id, 'w4:chime')) for (const c of this.proto?.w4?.chimes ?? []) if (due(c.x - CHIME_HEAR, c.x + CHIME_HEAR)) return true;
+    for (const z of this.currentStage.zones ?? []) {
+      if (this.zoneHinted[z.kind] || !due(z.x0 - ZONE_LINE_LEAD, z.x1)) continue;
+      const l = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(id, `tip:${t}`));
+      if (l && !tipHeard(id, `zone:${l.kind}`) && !said.has(`mech:${firstOfText(l.text)}`) && !zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes())) return true;
+    }
+    return false;
   }
 
   /** look for the first of something new ahead of the hero a few times a second; when one is there, stop and let the app explain it */

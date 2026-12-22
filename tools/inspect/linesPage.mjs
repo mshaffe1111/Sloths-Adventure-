@@ -83,7 +83,7 @@ const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: shots ? 2 : 1,
 await ctx.route(/script\.google\.com/, (r) => r.abort());
 await ctx.addInitScript(virtualClock, [frame, draw, why]);
 await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
-  try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); } catch {}
+  try { localStorage.setItem('sloth_difficulty', d); for (let w = 1; w <= 10; w++) localStorage.setItem(`sloth_story_w${w}`, '1'); } catch {}
   const PB = (window.__PB = { hooked: false, started: false, done: '', frames: 0, lives: [], hits: [], rescues: 0, err: '', respawns: 0, last: null });
   (async () => {
     for (let k = 0; k < 600 && !PB.hooked; k++) {

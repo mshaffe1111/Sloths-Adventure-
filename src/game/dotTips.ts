@@ -248,6 +248,9 @@ export function zoneLineHushed(z: { kind: string; x0?: number; x1?: number; ligh
   return (k === 'dark' || k === 'darkStill') && !!beadRooms?.some((b) => b.x0 < z.x1! && b.x1 > z.x0!);
 }
 
+/** the thing these words teach the first time (FIRST_OF), or undefined */
+export const firstOfText = (text: string): string | undefined => FIRST_OF[text];
+
 /** the thing a stage's line teaches: the one its data names (StageHint.thing, ENG-CHIME), else its words' (FIRST_OF) */
 const hintThing = (h: { text: string; thing?: string }): string | undefined => h.thing ?? FIRST_OF[h.text];
 
@@ -326,10 +329,12 @@ export function hintHere(h: { x: number; belowY?: number; aboveY?: number }, x: 
  */
 export const ZONE_LINE_REACH_Y = 300;
 
-/** whether he is near enough a zone, on BOTH axes, for its zone line: up to 420 px before its left end (the lead-in a flat stage always
+/** a zone's line comes this far before its left end (px) */
+export const ZONE_LINE_LEAD = 420;
+/** whether he is near enough a zone, on BOTH axes, for its zone line: up to ZONE_LINE_LEAD before its left end (the lead-in a flat stage always
  *  had), not past its right end, and within ZONE_LINE_REACH_Y of its box above or below (a tower's zone is said where he meets it) */
 export function zoneLineNear(z: { x0: number; x1: number; top: number; bottom: number }, x: number, y: number): boolean {
-  return x >= z.x0 - 420 && x <= z.x1 && y >= z.top - ZONE_LINE_REACH_Y && y <= z.bottom + ZONE_LINE_REACH_Y;
+  return x >= z.x0 - ZONE_LINE_LEAD && x <= z.x1 && y >= z.top - ZONE_LINE_REACH_Y && y <= z.bottom + ZONE_LINE_REACH_Y;
 }
 
 /** the Hush Fern, once its search has been taught: after he has walked past it twice (DOT-14) */

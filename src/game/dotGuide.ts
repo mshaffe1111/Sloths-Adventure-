@@ -292,7 +292,7 @@ interface Waiting {
   /** (ruling 2) when it was queued; how long its window clock has stood still since (the goal card, or a camera moment hushing it); and
    *  his x at its first tick: its moment */
   t0?: number;
-  /** (ENG-WATCH3) a laid line that came within LATE.px (a line's moment) of the level's own line before it, that one not done yet (its key):
+  /** (ENG-WATCH3) a laid story line that came within LATE.px (a line's moment) of the laid one before it, that one not done yet (its key):
    *  one moment, said one after the other. Its window waits for that line to be read (3-7's last line was dropped 0.4 s before the one before it was done) */
   after?: string;
   paused?: number;
@@ -467,7 +467,7 @@ export class GuideQueue {
   private static lessonish = (l: GuideLine) => l.source === 'lesson' || l.source === 'coach';
   private waiting: Waiting[] = [];
   private seq = 0;
-  /** the level's own line sent last, and his x then (Waiting.after) */
+  /** the story line the level laid last, and his x as it came (Waiting.after) */
   private lastOwn: { key: string; px: number } | null = null;
   private n = 0;
   cur: Showing | null = null;
@@ -740,8 +740,8 @@ export class GuideQueue {
     // too, for a warning that cuts in at once. 1-7's "Hide! Into a bush!" came 10 s after "Slide down in a bush to hide!")
     if (this.calm && line.kind === 'danger' && ((this.heard.get(norm(line.text))?.n ?? 0) >= this.repeatWarn || SAME_TIP.get(line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs))) return;
     const px = this.lastEnv?.px;
-    const before = ownLine(line) && px !== undefined && this.lastOwn && Math.abs(px - this.lastOwn.px) <= LATE.px && this.has(this.lastOwn.key) ? this.lastOwn.key : undefined;
-    if (ownLine(line) && px !== undefined) this.lastOwn = { key: line.key, px };
+    const before = line.laid && px !== undefined && this.lastOwn && Math.abs(px - this.lastOwn.px) <= LATE.px && this.has(this.lastOwn.key) ? this.lastOwn.key : undefined;
+    if (line.laid && px !== undefined) this.lastOwn = { key: line.key, px };
     const cur = this.cur;
     // (a line held back where he is now (heldBack: on a liana, or the level's line about its thing just ahead, ENG-DOTQ) does not cut in)
     const lessonCut = !heldBack(line, this.lastEnv) && this.cutsIn(line, now);
@@ -1126,7 +1126,9 @@ export class GuideQueue {
     }
     // (an `anyway` line skips the breath too: her clock stands still while he blinks, so at a set-back every 2 s the breath never passed)
     // (ruling 2: an aside under the window takes the breath, not the story gap: 8 s of gap would spend its whole window)
-    const gapOf = (w: Waiting): number => (w.line.kind === 'story' && !w.line.scene && !w.line.laid && !inWindow(w) ? GUIDE.storyGapMs : isUrgent(w.line) || w.line.anyway ? 0 : GUIDE.breathMs);
+    // (ENG-WATCH3: nor does a story card cut short and coming back, on the phone: it is the same saying, being finished)
+    const again = (w: Waiting): boolean => this.readDone && w.seq < 0 && w.line.kind === 'story';
+    const gapOf = (w: Waiting): number => (w.line.kind === 'story' && !again(w) && !w.line.scene && !w.line.laid && !inWindow(w) ? GUIDE.storyGapMs : isUrgent(w.line) || w.line.anyway ? 0 : GUIDE.breathMs);
     const mayNow = (w: Waiting): boolean => now - this.endedAt >= gapOf(w) && this.mayStart(w, now, env);
     let b = this.best(now, env);
     if (!b) return null;
@@ -1136,7 +1138,7 @@ export class GuideQueue {
       //  which had 24 s of its gap still to go, and was dropped unsaid)
       //  (and a lesson goes ahead of the card that gives way to it: givesWay)
       const gives = this.givesWay(b, env);
-      const next = this.waiting.filter((w) => w !== b && (inWindow(w) || (gives && cutsStoryCard(w.line))) && !heldBack(w.line, env) && !env.hush?.(w.line) && mayNow(w)).sort((x, y) => rank(y.line) - rank(x.line) || x.seq - y.seq)[0];
+      const next = this.waiting.filter((w) => w !== b && (inWindow(w) || again(w) || (gives && cutsStoryCard(w.line))) && !heldBack(w.line, env) && !env.hush?.(w.line) && mayNow(w)).sort((x, y) => rank(y.line) - rank(x.line) || x.seq - y.seq)[0];
       if (!next) return null;
       b = next;
     }
