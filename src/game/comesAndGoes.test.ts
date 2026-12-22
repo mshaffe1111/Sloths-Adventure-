@@ -1,5 +1,5 @@
 /**
- * A WAY OF STEPS THAT COME AND GO IS A WAY ON (ENG-W5H 12-22; tools/inspect/comesAndGoes.ts, read by the first-timer bots' route). A toy of
+ * A WAY OF STEPS THAT COME AND GO IS A WAY ON (ENG-W5H 12-22; comesAndGoes.ts, read by the level check and the bots' route). A toy of
  * TWO ROADS: the ground straight on ends at a wall too high for him; a bough over it leads to the great flower, and the steps it opens go on from there.
  *   - as the stage stands at 0 s the tracer finds no way (RED before); with the steps counted as there it does, over the steps, and every
  *     bot is home, no rescue (before: some are rescued)
@@ -15,11 +15,12 @@ import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_TOY, WALKON_TOY, walkOnToyLayout } from './direct/moonHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
+import { validateStage } from './levelCheck.ts';
 import type { Stage } from '../../tools/inspect/stages.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { findRoute } = await import('../../tools/inspect/route.ts');
-const { asIfThere, COMES } = await import('../../tools/inspect/comesAndGoes.ts');
+const { asIfThere, COMES } = await import('./comesAndGoes.ts');
 
 const moss = (x0: number, x1: number, y: number) => ({ x0, x1, y, style: 'moss_stone' as const });
 const twoRoads = (_s: Setting): DirectLayout => ({
@@ -33,6 +34,8 @@ const twoRoads = (_s: Setting): DirectLayout => ({
     { name: 'the bank', x0: 2500, x1: 3400, floors: [moss(2500, 3400, 640)], flags: [{ x: 2700, floor: 640 }] },
   ],
 });
+/** the tracer on the stage as it stands at 0 s, as it was before the rule */
+const asItStands = (st: Stage) => { COMES.on = false; try { return findRoute(st); } finally { COMES.on = true; } };
 function onToy<X>(id: string, layout: (s: Setting) => DirectLayout, fn: () => X): X {
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: layout('normal'), easy: layout('easy') }] };
   try { return withFixtureConfig(threadFixtureLevel(id), fn); } finally { delete DIRECT_LEVELS[id]; setDifficulty('normal'); }
@@ -42,7 +45,7 @@ const stepsOf = (st: Stage) => (st as unknown as { proto: { w5: { moons: Array<{
 
 for (const s of ['normal', 'easy'] as const) test(`${s}: two roads: 'failed' as it stands at 0 s, over the steps once they count as there; really gone, or out of reach, stays 'failed'`, (t) => {
   const st = stageOf(MOON_TOY, twoRoads, s);
-  assert.equal(findRoute(st).traced, 'failed', 'RED before: the steps are away at 0 s');
+  assert.equal(asItStands(st).traced, 'failed', 'RED before: the steps are away at 0 s');
   const r = findRoute(asIfThere(st));
   t.diagnostic(`${r.traced}: ${r.segs.map((q) => `${Math.round(q.x0)},${Math.round(q.y0)}>${Math.round(q.x1)},${Math.round(q.y1)}`).join(' ')}`);
   assert.notEqual(r.traced, 'failed');
@@ -73,7 +76,7 @@ test('two roads: every bot, both settings: home by the high road, no rescue; the
   assert.ok(red > 0, 'RED before: with no way on, bots are lost on the ground road');
   for (const s of ['normal', 'easy'] as const) {
     const st = stageOf(WALKON_TOY, walkOnToyLayout, s);
-    assert.equal(findRoute(st).traced, 'failed');
+    assert.equal(asItStands(st).traced, 'failed');
     assert.notEqual(findRoute(asIfThere(st)).traced, 'failed', 'dark and walk-on steps');
   }
 });
@@ -90,4 +93,15 @@ test('leaf pads by their rows; a stage with no such row is itself, on every ship
   }
   setDifficulty('normal');
   assert.ok(n > 0);
+});
+
+test('THE LEVEL CHECK reads them too: the two roads, the dark flower and the walk on have no errors; as they stand at 0 s, and with the steps really gone, it says the shrine cannot be reached', () => {
+  for (const s of ['normal', 'easy'] as const) for (const [id, lay] of [[MOON_TOY, twoRoads], [WALKON_TOY, walkOnToyLayout]] as const) {
+    const st = stageOf(id, lay, s);
+    assert.deepEqual(validateStage(st as never).errors, [], `${id} ${s}`);
+    COMES.on = false;
+    try { assert.ok(validateStage(st as never).errors.length > 0, `RED before: ${id} ${s}`); } finally { COMES.on = true; }
+    const gone = { ...st, proto: { ...(st as unknown as { proto: object }).proto, w5: { moons: [] } } };
+    assert.ok(validateStage(gone as never).errors.length > 0, `planted, really gone: ${id} ${s}`);
+  }
 });

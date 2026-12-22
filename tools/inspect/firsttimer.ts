@@ -134,7 +134,7 @@ import { floorAt, treeRoutePts } from './treePlan.ts'; // ENG-W5G
 import { netBotStep } from './netBot.ts';
 import { padBotStep } from './padBot.ts'; // (ENG-W5E)
 import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
-import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
+import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 import { chairParts, CHAIRS, ladderDir, type ChairStretch, type StretchState } from '../../src/game/w5Chairs.ts'; // ENG-W5C
@@ -419,7 +419,7 @@ export const CHAIR_SKILL = { look: true, ladder: true };
  */
 export const MOON_SKILL = { walk: true, /** a ledge's side that stops him short of the lip: he hops from there */ wall: true };
 /** the time he gives each hop, landing to landing (s), how long a step must be there round it, and where he leaves a lip (px before it) */
-const MOON_HOP = { beat: 0.78, before: 0.2, after: 0.5, lip: 12, aim: 9 } as const;
+const MOON_HOP = { beat: 0.78, quick: 0.6, before: 0.2, after: 0.5, lip: 12, aim: 9 } as const;
 // ── /ENG-W5H ──
 /** how far before the lip (px, his middle) he leaves it, and how near the cap's middle he steers (px) */
 const BLOOM_HOP = { lip: 14, aim: 8 } as const;
@@ -8754,7 +8754,8 @@ export class FirstTimerRun {
     if (!mine && !chain.length) { this.moonRun = null; return null; }
     if ((lip - p.x) * way > 420) return null;
     const run0 = Math.max(0, (lip - p.x) * way) / 285;
-    const ready = chain.every((q, k) => there(q, run0 + 0.55 + k * MOON_HOP.beat));
+    // (a moment that carries him at a quick hop and at a slow one: his own varies)
+    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + 0.55 + k * beat)));
     const onTimed = !!mine && !stays(mine);
     if (!ready && !onTimed) {
       // (he waits a step back from the lip: still on bark, to and fro on a petal)

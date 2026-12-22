@@ -70,7 +70,7 @@ export function walkOnToyLayout(_s: Setting): DirectLayout {
     width: T.width, height: T.height, spawn: { x: T.spawn, floor: F }, exit: { x: T.exit, floor: high },
     beats: [
       { name: 'A the dark flower', x0: 0, x1: D.far, floors: [moss(0, 1000)], flags: [{ x: 520, floor: F }], moons: [{ x: D.flower, floor: F, dark: true, steps: row(D.x, D.y, 'sss') }] },
-      { name: 'B he walks on', x0: D.far, x1: far, floors: [moss(D.far, T.lip)], flags: [{ x: D.far + 130, floor: F }], moons: [{ x: T.great, floor: F, follow: true, steps }] },
+      { name: 'B he walks on', x0: D.far, x1: far, floors: [moss(D.far, T.lip)], flags: [{ x: D.far + 130, floor: F }], moons: [{ x: T.great, floor: F, follow: true, waited: { worn: T.great + 120, strand: T.great - 210 }, steps }] },
       { name: 'C the stairs', x0: far, x1: T.width, floors: [moss(far, T.width, high)], flags: [{ x: far + 160, floor: high }] },
     ],
   };
