@@ -107,7 +107,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   road('1 the carving', 460, 950, (at, y) => { m.tree = { x: at(180), y }; return { says: [{ x: at(60), text: LINES_56.treeDot, story: 'Dot' }], carvings: [{ x: at(180), floor: y, warn: 'tea' }], petals: [petal(at(40), y, 80), petal(at(380), y)] }; });
   road('1 down into the hall', 330, 1005, (at, y) => ({ flags: [f(at(170), y)], petals: [petal(at(290), y)] }));
   // 2 THE FIRST CLOTH, nothing over it
-  road('2 the first cloth', 910, 1055, (at, y) => ({ flags: [f(at(860), y)], cloths: [cloth(at(280), at(730), y, 'one')], petals: [petal(at(190), y), petal(at(420), y, 20), petal(at(590), y, 20), petal(at(790), y, 60)] }));
+  road('2 the first cloth', 910, 1055, (at, y) => ({ flags: [f(at(860), y)], cloths: [cloth(at(280), at(730), y, 'one')], petals: [petal(at(190), y), petal(at(420), y, 20), petal(at(590), y, 20)] }));
   road('2b the bough or the dip', 900, 1010, (at, y) => {
     const low = Y56.low;
     m.two.push([at(105), at(800)]);

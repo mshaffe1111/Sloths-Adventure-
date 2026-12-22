@@ -38,12 +38,12 @@ const SCENES = {
     const cl = (id) => M.cloths.find((c) => c.id === id);
     const floors = L.beats.flatMap((b) => b.floors ?? []);
     const at = (x, up) => { const q = floors.filter((f) => x >= f.x0 && x < f.x1).map((f) => f.y).sort((a, b) => b - a); return up ? q[q.length - 1] : q[0]; };
-    const go = async (name, x, walk = 300, wait = 0, up = false) => { await h.stand(x, at(x, up) - 36, 500); if (walk) await h.key('ArrowRight', walk); if (wait) await h.step(wait); await h.shot(name); };
+    const go = async (name, x, walk = 300, wait = 0, up = false) => { await h.stand(x, at(x, up), 500); if (walk) await h.key('ArrowRight', walk); if (wait) await h.step(wait); await h.shot(name); };
     /** step till the page says so (or `max` ms) */
     const until = async (fn, arg, max = 9000) => { for (let t = 0; t < max; t += 100) { if (await h.read(fn, arg)) return true; await h.step(100); } console.log('  (never came)'); return false; };
     const phase = (k, want) => until(([k, want]) => window.__engine().w5.rude.view.pourers[k].phase === want, [k, want]);
     /** under a cloth, creeping from its near mouth until he is `into` px in */
-    const creep = async (c, into) => { await h.stand(c.x0 - 60, c.y - 36, 300); await h.page.keyboard.down('ArrowDown'); await h.page.keyboard.down('ArrowRight'); await until((x) => window.__engine().player.x >= x, c.x0 + into); };
+    const creep = async (c, into) => { await h.stand(c.x0 - 60, c.y, 300); await h.page.keyboard.down('ArrowDown'); await h.page.keyboard.down('ArrowRight'); await until((x) => window.__engine().player.x >= x, c.x0 + into); };
     const letGo = async () => { await h.page.keyboard.up('ArrowRight'); await h.page.keyboard.up('ArrowDown'); };
     const only = process.env.ONLY?.split(',');
     const shots = [
@@ -60,18 +60,18 @@ const SCENES = {
       ['05-the-cup', (n) => go(n, M.cups[0].x - 150, 0, 600, true)],
       ['05-under-his-feet', (n) => go(n, M.cups[0].x - 60, 0, 500)],
       ['05b-two-tables', (n) => go(n, cl('pair').x1 - 120, 0, 0)],
-      ['05b-leap', async (n) => { await h.stand(cl('pair').x1 - 60, cl('pair').y - 72 - 36, 100); await h.page.keyboard.down('ArrowRight'); await h.page.keyboard.down('ArrowUp'); await h.step(450); await h.shot(n); await letGo(); await h.page.keyboard.up('ArrowUp'); await h.step(800); }],
+      ['05b-leap', async (n) => { await h.stand(cl('pair').x1 - 60, cl('pair').y - 72, 100); await h.page.keyboard.down('ArrowRight'); await h.page.keyboard.down('ArrowUp'); await h.step(450); await h.shot(n); await letGo(); await h.page.keyboard.up('ArrowUp'); await h.step(800); }],
       ['06-the-china', (n) => go(n, cl('china').x0 - 90, 0, 200)],
       ['06-whipped-off', async (n) => { await until(() => window.__engine().w5.rude.view.cloths[3].off); await h.step(400); await h.shot(n); }],
       ['06b-the-water', (n) => go(n, M.rides[0].x0 - 130, 0, 900)],
       ['06d-bough-or-road', (n) => go(n, beat('6d').x0 + 10, 0, 300)],
       ['06d-stump', (n) => go(n, M.stump.x - 40, 0, 1400, true)],
       ['06e-two-tables', (n) => go(n, cl('peek').x0 - 100, 0, 600)],
-      ['06e-between', async (n) => { await h.stand(cl('peek').x1 + 110, at(cl('peek').x1 + 110) - 36, 0); await phase(1, 'tip'); await h.shot(n); }],
+      ['06e-between', async (n) => { await h.stand(cl('peek').x1 + 110, at(cl('peek').x1 + 110), 0); await phase(1, 'tip'); await h.shot(n); }],
       ['07-the-flower', (n) => go(n, M.flowers[0].x - 190, 0, 600)],
-      ['07-peek', async (n) => { await h.stand(M.flowers[0].x - 10, M.flowers[0].y - 36, 0); await phase(2, 'rest'); await phase(2, 'tip'); await h.shot(n); }],
+      ['07-peek', async (n) => { await h.stand(M.flowers[0].x - 10, M.flowers[0].y, 0); await phase(2, 'rest'); await phase(2, 'tip'); await h.shot(n); }],
       ['07-ducked-back', async (n) => { const c = cl('flowercloth'); await h.key('ArrowLeft', 350); await h.page.keyboard.down('ArrowDown'); await h.page.keyboard.down('ArrowLeft'); await phase(2, 'pour'); await h.step(250); await h.shot(n); await letGo(); await h.page.keyboard.up('ArrowLeft'); }],
-      ['07-it-stands', async (n) => { await h.read(() => { window.__engine().w5.rude.view.thirsty[0].drunk = 2; }); await h.stand(M.flowers[0].x, M.flowers[0].y - 36, 0); await phase(2, 'rest'); await phase(2, 'tip'); await h.key('ArrowLeft', 300); await phase(2, 'pour'); await h.step(1100); await h.shot(n); }],
+      ['07-it-stands', async (n) => { await h.read(() => { window.__engine().w5.rude.view.thirsty[0].drunk = 2; }); await h.stand(M.flowers[0].x, M.flowers[0].y, 0); await phase(2, 'rest'); await phase(2, 'tip'); await h.key('ArrowLeft', 300); await phase(2, 'pour'); await h.step(1100); await h.shot(n); }],
       ['07b-old-tree', (n) => go(n, beat('7b').x0 + 200, 0, 400)],
       ['07c-gallery', (n) => go(n, beat('7c').x0 + 60, 0, 400)],
       ['07d-landing', (n) => go(n, beat('7d the table').x0 + 60, 0, 300)],
