@@ -271,6 +271,9 @@ export const TROLLEY = {
   turn: 0.6,
   /** parked at home at least this long (s) before it comes out again */
   park: 4,
+  /** but the FIRST time a parked one is this near ahead of him (px; w5Play.ts SEE, where its lesson is said) it sets out at once, so it is
+   *  never passed unseen behind its ferns with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round */
+  meet: 560,
   /** the shortest stretch (px): three bodies, so it rolls out, offers and goes home with room */
   minStretch: 288,
   /** bark (not soft, no gap) beyond each end of its stretch where he can wait (px): its reach and a body more */
@@ -293,6 +296,8 @@ export interface TrolleyState {
   seat: -1 | 0 | 1;
   /** seconds since it last offered its seat (for TROLLEY.cap) */
   since?: number;
+  /** he has met it: it set out for him, or was out within TROLLEY.farOffer ahead of him (then it keeps its round) */
+  met?: boolean;
 }
 
 /** where its body's left side is when it is home */
@@ -310,6 +315,8 @@ export interface TrolleyInput {
   onTop: boolean;
   /** on its offered seat, or held in it (the soft rule has him) */
   onSeat: boolean;
+  /** it is ahead of him in view, within TROLLEY.meet (w5Play.ts) */
+  seen?: boolean;
 }
 
 export interface TrolleyStep {
@@ -383,8 +390,10 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
     offer(s.dir);
   };
   if (s.phase === 'home') {
-    if (s.t >= T.park && !mouthBusy(tr, inp)) {
-      Object.assign(s, { phase: 'roll', t: 0, dir: -tr.home });
+    // (the first time he sees it parked it sets out at once: TROLLEY.meet; the walking one only: ENG-W5G's rail trolley has its own rule)
+    const meet = !!inp.seen && !s.met && !(tr as { rail?: unknown }).rail;
+    if ((s.t >= T.park || meet) && !mouthBusy(tr, inp)) {
+      Object.assign(s, { phase: 'roll', t: 0, dir: -tr.home, met: s.met || meet });
       rolled = true;
     }
   } else if (s.phase === 'turn') {
@@ -431,6 +440,7 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
       }
     }
   }
+  if (inp.seen && s.phase !== 'home' && Math.max(trolleyGap(s.x, inp.mid, 1), trolleyGap(s.x, inp.mid, -1)) < T.farOffer) s.met = true;
   return { s, dx, rolled, offered };
 }
 
