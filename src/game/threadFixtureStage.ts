@@ -61,6 +61,7 @@ import { STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
 import { SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
 import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
@@ -381,6 +382,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   rows: { id: ROWS_TOY, layout: rowsToyLayout, from: '5-1', cfg: { asides: false } },
   pond: { id: POND_TOY, layout: pondToyLayout, from: '5-1', cfg: { asides: false } },
   pool: { id: POOL_TOY, layout: poolToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-W5G: 5-6's and 5-7's rude pieces, 5-50 to 5-54)
+  ...Object.fromEntries(Object.entries(RUDE_TOYS).map(([k, t]) => [k, { id: t.id, layout: t.layout, from: '5-1', cfg: { asides: false, ...('travel' in t ? { travel: t.travel } : {}) } }])),
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

@@ -9,8 +9,7 @@ import { trackAtlas } from './atlasLoader.ts';
 import { drawW5, drawW5Box, steamPuff, w5ArtReady, w5Height } from './w5Art.ts';
 import { drawButlerPose, type ButlerPose } from './w5Creatures.ts';
 import { drawFx } from './bossFx.ts';
-import { GUARD_FRAMES } from './guardAtlasData.ts';
-import { GUARD_SHEETS } from './guardArt.ts';
+import { SOLDIER_CLIPS } from './soldierClips.ts';
 import { DRESS_FRAMES } from './dressAtlasData.ts';
 import { DRESS_URL } from './dressArt.ts';
 import { FONT_READ } from './fonts.ts';
@@ -41,7 +40,6 @@ function sheet(url: string) {
   };
 }
 const painted = RUDE_URL ? sheet(RUDE_URL) : null;
-const guard = sheet(GUARD_SHEETS[0]);
 const crate = sheet(DRESS_URL);
 const ribbon = sheet(new URL('../assets/items/ribbon.webp', import.meta.url).href);
 const scroll = sheet(new URL('../assets/items/scroll.webp', import.meta.url).href);
@@ -134,14 +132,24 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
   },
   cup: (c) => drawW5(c, 'teacup2', 0, 0, 34),
 };
-/** the sleeping soldier: World 4's guard sitting with his eyes shut, in a soft chair, a cup held halfway up; `u` his breath (0 out .. 1 in) */
+/** the sleeping soldier: the General's sloth soldier (the frame of his march with his eyes shut), sunk in a soft chair to his lap, a cup held halfway
+ *  up; `u` his breath (0 out .. 1 in) */
 function sleeper(ctx: CanvasRenderingContext2D, u: number): boolean {
-  drawW5(ctx, 'armchairLilac', 0, 2, 92);
-  const f = GUARD_FRAMES.sit2, k = 0.5;
-  const ok = part(ctx, guard(), { x: f.x, y: f.y, w: f.w, h: f.h }, f.w * k, f.h * k * (1 + 0.035 * u));
-  drawW5(ctx, 'teacup', -22, -30 - 2 * u, 24);
+  drawW5(ctx, 'armchairLilac', 0, 2, 96);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(-60, -130, 120, 98);
+  ctx.clip();
+  ctx.translate(2, 14 - 1.5 * u);
+  ctx.scale(-1, 1);
+  ctx.rotate(0.1);
+  SOLDIER_CLIPS.ready();
+  const ok = SOLDIER_CLIPS.draw(ctx, SLEEP_FRAME, SLEEP_K);
+  ctx.restore();
+  drawW5(ctx, 'teacup', -26, -34 - 2 * u, 26);
   return ok;
 }
+const SLEEP_FRAME = 'march_a_14', SLEEP_K = 0.36;
 
 /** the tea's strip: the painted silk thread stood on end and tinted amber, made once */
 let tea: HTMLCanvasElement | null = null;
@@ -185,7 +193,7 @@ export function drawRude(ctx: CanvasRenderingContext2D, n: RudeFrame, x: number,
 export function warmRude(need: { guard?: boolean; crate?: boolean; note?: boolean; ribbon?: boolean }): void {
   w5ArtReady();
   painted?.();
-  if (need.guard) guard();
+  if (need.guard) SOLDIER_CLIPS.ready();
   if (need.crate) crate();
   if (need.note) scroll();
   if (need.ribbon) ribbon();

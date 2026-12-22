@@ -8,6 +8,7 @@
  */
 import type { Collectible, Platform } from './types.ts';
 import { FIND_BY_ID } from './finds.ts';
+import { DOUBLE_RISE } from './physics.ts';
 import { CAMP, CLOTH, CUP, drawerSpan, HALF, POUR, THIRST, TUG, type Cloth, type Cupper, type NoteChair, type Pourer, type RudeRows, type Sleeper, type TagPot, type Thirsty, type Tug } from './w5Rude.ts';
 
 /** the rows a beat may hold (lay.ts Beat). x and floor in world px; `floor` is the y of the floor's top */
@@ -20,7 +21,7 @@ export interface RudeBeat {
   butlers2?: Array<{ kind: 'pour'; x0: number; x1: number; floor: number; perch: number; start?: number; id?: string } | { kind: 'cup'; x: number; floor: number; dir?: 'left' | 'right'; bow?: true; id?: string }>;
   /** A THIRSTY FLOWER inside a pouring butler's range: his pours water it, and it stands up as a bounce bloom */
   thirsty?: Array<{ x: number; floor: number; id?: string }>;
-  /** DOT'S TUG: a ribbon on a chest's drawer (`x` its chest's middle, out on `side`), or on a cloth's corner (`cloth` its id, `at` which end).
+  /** DOT'S TUG: a ribbon on a chest's drawer (`x` its chest's middle; out on `side`, by default the side away from the spawn: toward the way on), or on a cloth's corner (`cloth` its id, `at` which end).
    *  `refuse`: she will not pull this one (`say` her line, else RUDE_LINES.refuse) */
   tugs?: Array<{ kind: 'drawer'; x: number; floor: number; side?: 'left' | 'right'; up?: number; refuse?: true; say?: string; id?: string } | { kind: 'cloth'; cloth: string; at?: 'left' | 'right'; refuse?: true; say?: string; id?: string }>;
   /** A WARM POT with a tag the game writes */
@@ -61,7 +62,7 @@ export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx: 
       else cuppers.push({ x: r.x, y: r.floor, dir: r.dir ? (r.dir === 'left' ? -1 : 1) : ctx.spawn.x <= r.x ? -1 : 1, ...(r.bow ? { bow: true } : {}), ...(r.id ? { id: r.id } : {}) });
     }
     for (const r of b.thirsty ?? []) {
-      thirsty.push({ x: r.x, y: r.floor, ...(r.id ? { id: r.id } : {}), bloom: kit(r.x - THIRST.w / 2, r.floor - THIRST.up, THIRST.w, 30, { type: 'bouncy' }) });
+      thirsty.push({ x: r.x, y: r.floor, ...(r.id ? { id: r.id } : {}), bloom: kit(r.x - THIRST.w / 2, r.floor - THIRST.up, THIRST.w, THIRST.up - 4, { type: 'bouncy' }) });
     }
     for (const r of b.tagPots ?? []) tagPots.push({ x: r.x, y: r.floor, tag: r.tag });
     for (const r of b.sleepers ?? []) {
@@ -83,9 +84,9 @@ export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx: 
       tugs.push({ kind: 'cloth', x: left ? c.x0 : c.x1, y: c.y, cloth: k, ...more });
       continue;
     }
-    const g: Tug = { kind: 'drawer', x: r.x, y: r.floor, side: r.side ? (r.side === 'left' ? -1 : 1) : ctx.spawn.x <= r.x ? -1 : 1, up: r.up ?? TUG.up, ...more };
+    const g: Tug = { kind: 'drawer', x: r.x, y: r.floor, side: r.side ? (r.side === 'left' ? -1 : 1) : ctx.spawn.x <= r.x ? 1 : -1, up: r.up ?? TUG.up, ...more };
     const d = drawerSpan(g);
-    g.chest = kit(r.x - TUG.chestW / 2, r.floor - TUG.chestH, TUG.chestW, 22);
+    // (the chest itself stands behind him: no floor on it, so its drawer is the step)
     // (one she will not pull is never a step: laid shut)
     g.step = kit(d.x0, r.floor - g.up!, d.x1 - d.x0, TUG.h, r.refuse ? { broken: true } : {});
     tugs.push(g);
@@ -103,6 +104,8 @@ export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx: 
   return out;
 }
 
+/** his body's height for a ceiling (px; engine.ts Player.height): a gap this tall he walks through standing */
+const BODY_H = 48;
 /** a tag's letters fit its painted blank */
 export const TAG_MAX = 12;
 
@@ -110,7 +113,7 @@ export const TAG_MAX = 12;
 export function rudeFaults(rows: RudeRows & { low?: Set<number> }, platforms: readonly Platform[], flags: ReadonlyArray<{ x: number; y: number }>, others: { trolleys?: ReadonlyArray<{ x0: number; x1: number; y: number }>; width: number }): string[] {
   const out: string[] = [];
   const { cloths = [], pourers = [], thirsty = [], cuppers = [], tugs = [], tagPots = [], sleepers = [], noteChairs = [] } = rows;
-  const own = new Set<number | undefined>([...cloths.flatMap((c) => [c.soft, c.bare]), ...thirsty.map((f) => f.bloom), ...tugs.flatMap((g) => [g.step, g.chest])]);
+  const own = new Set<number | undefined>([...cloths.flatMap((c) => [c.soft, c.bare]), ...thirsty.map((f) => f.bloom), ...tugs.map((g) => g.step)]);
   const world = platforms.filter((q) => !own.has(q.id) && !q.broken);
   /** a floor at `y` runs under all of a..b: 'ok', 'gap' or 'soft' */
   const floor = (a: number, b: number, y: number): 'ok' | 'gap' | 'soft' => {
@@ -134,6 +137,8 @@ export function rudeFaults(rows: RudeRows & { low?: Set<number> }, platforms: re
     bark(at, c.x0 - CLOTH.bark, c.x1 + CLOTH.bark, c.y, `it and ${CLOTH.bark} px past each mouth`);
     const over = block(c.x0, c.x1, c.y - CLOTH.up - (rows.low?.has(i) ? 0 : CLOTH.headroom), c.y);
     if (over) out.push(`${at}: the platform at ${over.x},${over.y} is in it or within ${CLOTH.headroom} px over its top (low: true if under is meant to be the only way)`);
+    const lid = rows.low?.has(i) ? block(c.x0, c.x1, c.y - CLOTH.up - CLOTH.headroom, c.y - CLOTH.up) : undefined;
+    if (rows.low?.has(i) && (!lid || lid.y + lid.height <= c.y - CLOTH.up - BODY_H)) out.push(`${at}: low, but he still fits over its top (nothing within ${BODY_H} px over it): under is not the only way`);
     const mouth = [block(c.x0 - CLOTH.bark, c.x0, c.y - 100, c.y), block(c.x1, c.x1 + CLOTH.bark, c.y - 100, c.y)].find(Boolean);
     if (mouth) out.push(`${at}: the platform at ${mouth.x},${mouth.y} stands in its mouth`);
     const f = flagIn(c.x0 - HALF - 40, c.x1 + HALF + 40, c.y);
@@ -148,6 +153,7 @@ export function rudeFaults(rows: RudeRows & { low?: Set<number> }, platforms: re
     bark(at, b.x0 - POUR.bark, b.x1 + POUR.bark, b.y, `his range and ${POUR.bark} px past each end, where no pour reaches`);
     const up = b.y - b.perch;
     if (up < POUR.high[0] || up > POUR.high[1]) out.push(`${at}: his perch is ${up} px over the road (${POUR.high[0]} to ${POUR.high[1]})`);
+    if (cloths.some((c) => Math.abs(c.y - b.y) < 1 && c.x0 < b.x1 + 160 && c.x1 > b.x0 - 160) && up < CLOTH.up + DOUBLE_RISE + 8) out.push(`${at}: his perch is ${up} px over the road, a double jump off the cloth's top (${Math.ceil(CLOTH.up + DOUBLE_RISE + 8)} at least)`);
     if (floor(b.x0 - 20, b.x1 + POUR.spoutOut + 30, b.perch) === 'gap') out.push(`${at}: no perch under all of his walk (a floor at ${b.perch} from ${b.x0 - 20} to ${b.x1 + POUR.spoutOut + 30})`);
     const deck = world.find((q) => Math.abs(q.y - b.perch) < 1 && q.x < b.x1 && q.x + q.width > b.x0);
     if (deck && deck.height > 60) out.push(`${at}: his perch is ${deck.height} px thick: his pour falls in front of a thin one (60 at most)`);

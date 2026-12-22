@@ -314,9 +314,8 @@ export interface Tug {
   refuse?: boolean;
   say?: string;
   id?: string;
-  /** a drawer: its platform (there only once it is out) and its chest's top; a cloth: which cloth (its place in the stage's list) */
+  /** a drawer: its platform (there only once it is out; its chest is dressing, behind him); a cloth: which cloth (its place in the stage's list) */
   step?: number;
-  chest?: number;
   cloth?: number;
 }
 export const TUG = {
@@ -333,7 +332,7 @@ export const TUG = {
   near: 320,
   alone: 4,
   show: 5,
-  /** the chest and its drawer (px): the drawer's top over the floor by default, one hop up; the chest's top one more */
+  /** the chest and its drawer (px): the drawer's top over the floor by default, one hop up */
   chestW: 96,
   chestH: 150,
   w: 64,
