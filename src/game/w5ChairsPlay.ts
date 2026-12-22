@@ -5,8 +5,8 @@
  */
 import { heroFeet, heroMid } from './heroPoint.ts';
 import { beatAt, chairParts, CHAIRS, DINING, LADDER, ladderDir, newStretch, stepChairs, stumpWatched, type ChairState, type ChairStretch, type Cushion, type DiningPiece, type StretchState } from './w5Chairs.ts';
-import { drawCushion, drawDining, drawFollower, drawLapThreads, drawSeatFront } from './w5ChairsLook.ts';
-import { popLanding, SOFT, W5_TEACH, type SoftSpan, type SoftState } from './w5Kit.ts';
+import { drawCushion, drawDining, drawFollower, drawSeatFront } from './w5ChairsLook.ts';
+import { popLanding, W5_TEACH, type SoftPhase, type SoftSpan } from './w5Kit.ts';
 import type { Platform, PlayerState } from './types.ts';
 
 /** what World 5's play lends the chairs each frame (W5Host's own, w5Play.ts) */
@@ -75,15 +75,15 @@ export class ChairsPlay {
     });
     (this.rows.cushions ?? []).forEach((c, i) => { if (inBox(c.x - c.w / 2, c.x + c.w / 2, c.y)) this.thrown[i] = 9; });
     (this.rows.dining ?? []).forEach((d, i) => { if (inBox(d.x0, d.x1, d.y)) this.dined[i] = 0; });
-    this.inDining = false;
+    this.inDining = null;
     this.place();
   }
 
-  /** one of this lane's seats has him (the silk's pale splat is not drawn under him there: it hung in the air past the cushion) */
+  /** one of this lane's seats has him */
   get sitting(): boolean {
-    return this.sat !== null || this.inDining;
+    return this.sat !== null || !!this.inDining;
   }
-  private inDining = false;
+  private inDining: DiningPiece | null = null;
 
   private solid(s: number, i: number): boolean {
     const c = this.st[s].chairs[i];
@@ -111,7 +111,7 @@ export class ChairsPlay {
     if (!held) {
       if (this.sitting) p.noShadow = undefined;
       this.sat = null;
-      this.inDining = false;
+      this.inDining = null;
     } else if (this.sitting) p.noShadow = true;
     rows.forEach((row, s) => {
       const mid = heroMid(p), feet = heroFeet(p), grounded = p.grounded && !p.climbing;
@@ -176,8 +176,7 @@ export class ChairsPlay {
     }
     const all = this.rows.dining ?? [], k = all.findIndex((q) => q.kind === 'seat' && Math.abs(q.x0 - span.x0) < 1 && Math.abs(q.y - q.up - span.y) < 1);
     if (k < 0) return null;
-    this.inDining = true;
-    const d = all[k], side = (this.dined[k]++ % 2 ? -back : back) as -1 | 1;
+    const d = (this.inDining = all[k]), side = (this.dined[k]++ % 2 ? -back : back) as -1 | 1;
     const wood = all.find((q) => q.kind === 'back' && q.y === d.y && Math.abs(side < 0 ? q.x1 - d.x0 : q.x0 - d.x1) < 1);
     return wood ? { back: side, x: (wood.x0 + wood.x1) / 2, y: wood.y - wood.up } : null;
   }
@@ -207,12 +206,12 @@ export class ChairsPlay {
     }));
   }
 
-  /** over Pokey while one of these seats has him: the cushion's front over his feet, and the threads over his lap, one fewer each wiggle */
-  drawLap(ctx: CanvasRenderingContext2D, x: number, y: number, s: SoftState, silk: number, sinceTug: number) {
-    if (s.phase === 'pop' || s.phase === 'free') return;
+  /** over Pokey while one of these seats has him: the cushion's front over his feet (x: his) */
+  drawSeatFront(ctx: CanvasRenderingContext2D, x: number, phase: SoftPhase, silk: number) {
+    if (phase === 'pop' || !this.sitting) return;
     const c = this.sat && this.st[this.sat.s].chairs[this.sat.i];
-    drawSeatFront(ctx, c ? c.x : x, c ? this.rows.followers![this.sat!.s].y : y + DINING.seatUp, c ? c.face : 0, silk);
-    drawLapThreads(ctx, x, y, silk, SOFT.wiggles - s.wig, sinceTug);
+    if (c) drawSeatFront(ctx, c.x, this.rows.followers![this.sat!.s].y, c.face, silk);
+    else if (this.inDining) drawSeatFront(ctx, (this.inDining.x0 + this.inDining.x1) / 2, this.inDining.y, 0, silk);
   }
 
   /** what Dot's card must leave clear: every chair in view (W5Play.keepOuts) */

@@ -1,6 +1,6 @@
 /**
  * Stills of THE POLITE CHAIRS (ENG-W5C; 5-2's pieces) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/w5cshoot.mjs <out dir> <toys, comma: chair,chairs,dining,cushion,ladder> [port] [easy]
+ *   node tools/engine/w5cshoot.mjs <out dir> <toys, comma: chair,chairs,dining,cushion,ladder; the shared sit look: beds,softfloor,trolley,live51> [port] [easy]
  * (w5bshoot.mjs's harness; one page server, the two ways up at the same time.) Each shot's line: his place and the chairs' states.
  */
 import { spawn } from 'node:child_process';
@@ -14,11 +14,32 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const [outDir, toyArg = 'chair', portArg, which] = process.argv.slice(2);
 const port = Number(portArg || 5490), easy = which === 'easy';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const TOYS = { chair: '5-60', chairs: '5-61', dining: '5-62', cushion: '5-63', ladder: '5-64' };
+const TOYS = { chair: '5-60', chairs: '5-61', dining: '5-62', cushion: '5-63', ladder: '5-64', beds: '5-85', softfloor: '5-81', trolley: '5-83', live51: '5-1' };
 const F = 900;
 
 /** each toy's scenes: h the page helpers, st(i, k) chair k of stretch i as the page has it */
 const SCENES = {
+  /** sat on each soft piece (the lap threads, the sink; ENG-W5C's shared sit look), then with two threads snapped */
+  async beds(h) {
+    for (const [name, x] of [['1-moss-bed', 2650], ['2-bolster', 3020], ['3-rug', 1240]]) {
+      const y = await h.read((x) => Math.min(...window.__engine().platforms.filter((q) => q.soft && x > q.x && x < q.x + q.width).map((q) => q.y)), x);
+      await h.stand(x - 10, y, 60);
+      await h.sit(name);
+    }
+  },
+  async softfloor(h) { await h.stand(950, F, 60); await h.sit('1-soft-floor'); },
+  async live51(h) {
+    const c = await h.read(() => { const q = window.__engine().currentStage.proto.w5.chairs.find((k) => !k.wrapped); return { x: q.x, y: q.y }; });
+    await h.stand(c.x - 12, c.y, 60);
+    await h.sit('1-live-5-1-soft-chair');
+  },
+  async trolley(h) {
+    await h.stand(1160, F, 200);
+    await h.until(() => h.read(() => window.__engine().platforms.some((q) => q.soft && !q.broken)), 40000);
+    const s = await h.read(() => { const q = window.__engine().platforms.find((k) => k.soft && !k.broken); return { x: q.x + q.width / 2, y: q.y }; });
+    await h.read((s) => Object.assign(window.__engine().player, { x: s.x - 6, y: s.y, vx: 0, vy: 0, grounded: true }), s);
+    await h.sit('1-trolley-seat');
+  },
   async chair(h) {
     await h.stand(960, F, 200);
     await h.hold('ArrowRight', async () => (await h.him()).x > 1120, 3000);
@@ -160,12 +181,20 @@ async function shootToy(toy, orient) {
       await read(([s, k]) => { const e = window.__engine(), { row, st } = e.w5.chairs.view[s], c = st.chairs[k]; Object.assign(e.player, { x: c.x - c.face * 24, y: row.y - 84, vx: 0, vy: 0, grounded: true }); }, [s, k]);
       await step(500);
     },
+    async sit(name) {
+      await h.key('ArrowRight', 40);
+      await h.until(async () => (await h.soft()) === 'held', 4000);
+      await h.shot(name);
+      await h.key('ArrowLeft', 130);
+      await h.key('ArrowRight', 60);
+      await h.shot(`${name}-two-threads-snapped`);
+    },
     async key(k, ms) { await page.keyboard.down(k); await step(ms); await page.keyboard.up(k); },
     async shot(name) {
       const file = path.join(dir, `${name}-${orient.id}${easy ? '-easy' : ''}.png`);
       await page.screenshot({ path: file });
       shots++;
-      const chairs = await read(() => window.__engine().w5.chairs.view.map((v) => v.st.chairs.map((c) => `${Math.round(c.x)}${c.face > 0 ? '>' : '<'} ${c.phase}${c.phase === 'hop' ? ':' + c.hop : ''}${c.pose ? ' pose ' + c.pose : ''}${c.latched ? ' latched' : ''}`)));
+      const chairs = await read(() => (window.__engine().w5.chairs?.view ?? []).map((v) => v.st.chairs.map((c) => `${Math.round(c.x)}${c.face > 0 ? '>' : '<'} ${c.phase}${c.phase === 'hop' ? ':' + c.hop : ''}${c.pose ? ' pose ' + c.pose : ''}${c.latched ? ' latched' : ''}`)));
       console.log('shot', `${toy}/${path.basename(file)}`, JSON.stringify(await h.him()), await h.soft(), JSON.stringify(chairs));
     },
   };
