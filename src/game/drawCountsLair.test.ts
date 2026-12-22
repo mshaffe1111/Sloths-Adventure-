@@ -13,6 +13,7 @@ import { breath, fillTurn, fillTurnBox, glowLine, glowOf, unitLine, vignette } f
 import { drawBackCue, drawSkyPillar, setSovereignPillars } from './sovereignArt.ts';
 import { renderWorldObjects } from './terrain.ts';
 import { drawBossFighter, drawHazards } from './bossArt.ts';
+import { getSceneSeed, setSceneSeed } from './sceneSeed.ts';
 
 type M = [number, number, number, number, number, number];
 const mul = (m: M, n: M): M => [
@@ -367,6 +368,19 @@ test('a glow round a painted thing is made once, let go oldest first, and made a
   draw('test d');
   assert.ok(made.filter((c) => c.width === 0).length >= 1, 'past what it keeps, the oldest gives its memory back');
   assert.equal(r.n.shadows || 0, 0, 'never a shadowBlur on the screen');
+}));
+
+test('a new stage gives back the memory of every glow picture the last one made', () => withPage((made) => {
+  const r = recorder();
+  glowLine(r.ctx, 0, 400, 10, 3, '#0a0b0c', 10);
+  glowOf(r.ctx, 'left behind', { x: 0, y: 0, w: 50, h: 50 }, '#0a0b0c', 9, (c) => c.fillRect(0, 0, 50, 50));
+  drawEntrance(r.ctx, { vw: 900, vh: 416, eyeX: 0, eyeY: 0, name: 'Left Behind', color: '#0a0b0c' }, entranceBeat(4.4, 5), 1);
+  const kept = made.length;
+  assert.ok(kept >= 3 && made.every((c) => c.width > 0), `${kept} pictures`);
+  setSceneSeed(getSceneSeed() + 1);
+  assert.equal(made.filter((c) => c.width > 0).length, 0, 'all given back');
+  glowLine(r.ctx, 0, 400, 10, 3, '#0a0b0c', 10);
+  assert.equal(made.length, kept + 1, 'and made again when asked for');
 }));
 
 test('4-10: an aimed rock and the cue over her back set no shadowBlur on the screen, and pulse by the draw\'s alpha', () => withPage((made) => {

@@ -5,6 +5,7 @@
  */
 import { fillAlong, keptGradient } from './artKit.ts';
 import { canvasLost } from './canvasLost.ts';
+import { onSceneSeedChange } from './sceneSeed.ts';
 
 /** a tiny repeatable random so set pieces do not jitter from frame to frame */
 export function rand(i: number): number {
@@ -187,6 +188,13 @@ export interface GlowPic {
   pad: number;
 }
 const lineGlows = new Map<string, GlowPic>();
+// (a stage is starting: the last one's glow pictures give their memory back, up to 24 MB of a painted boss's frames)
+onSceneSeedChange(() => {
+  for (const m of [lineGlows, paintGlows] as Array<Map<string, GlowPic>>) {
+    for (const g of m.values()) g.cv.width = g.cv.height = 0;
+    m.clear();
+  }
+});
 /**
  * The glow a level line has under shadowBlur, stamped from a picture made once: its two ends and a sliver of its middle, stretched. A
  * shadow's blur is in device px whatever the zoom, so the picture is laid at the screen's own scale and the glow keeps its size.

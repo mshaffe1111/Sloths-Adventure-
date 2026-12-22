@@ -2,6 +2,7 @@ import { FONT_UI } from './fonts.ts';
 import { fillAt, keptGradient } from './artKit.ts';
 import { breath } from './lairKit.ts';
 import { canvasLost } from './canvasLost.ts';
+import { onSceneSeedChange } from './sceneSeed.ts';
 /**
  * A giant boss makes an entrance. The first time you meet it in a session it takes about five seconds: the screen goes dark under
  * two black bars, a pair of eyes opens in the dark, the boss is revealed, it roars, and its name slams down. Trying again after a
@@ -80,6 +81,13 @@ const nameGlows = new Map<string, HTMLCanvasElement>();
 /** the letters' px in those pictures */
 const namePx = (step: number) => 2 ** (step / 32) * NAME_PIC;
 let nameGlowFor = '';
+const dropNameGlows = () => {
+  for (const cv of nameGlows.values()) cv.width = cv.height = 0;
+  nameGlows.clear();
+  nameGlowFor = '';
+};
+// (a stage is starting: the last boss's name is done with)
+onSceneSeedChange(dropNameGlows);
 /**
  * The name's glow, stamped from a picture made once a line (PERFORMANCE-RULES §2.2: no shadowBlur on a frame). The picture is made at half
  * the screen's px, which a blur this wide does not show, for the name at rest; while the name slams down from huge it is stamped at the
@@ -93,8 +101,7 @@ function nameGlow(ctx: CanvasRenderingContext2D, text: string, x: number, y: num
   const step = Math.round(Math.log2(size * sc) * 32);
   const whose = `${color}|${step}`;
   if (nameGlowFor !== whose) {
-    for (const cv of nameGlows.values()) cv.width = cv.height = 0;
-    nameGlows.clear();
+    dropNameGlows();
     nameGlowFor = whose;
   }
   let cv = nameGlows.get(text);
