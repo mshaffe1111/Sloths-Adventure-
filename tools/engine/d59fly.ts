@@ -20,6 +20,9 @@ const door = (s: Setting, r: string) => { const b = build59(s).layout.beats.flat
 const PLANS: Record<string, (s: Setting) => { right: Plan; skips: Record<string, Plan> }> = {
   answer: (s) => ({ right: { from: [420, 0], legs: [{ off: 352, to: 194, up: 40 }, { off: 172, to: 40, up: door(s, 'answer') - 6, two: true }] }, skips: { 'straight for the door': { from: [420, 0], legs: [{ off: 352, to: 30, up: door(s, 'answer') - 6, two: true }] } } }),
   view1: (s) => ({ right: { from: [30, 0], legs: [{ off: 88, to: 246, up: 40 }, { off: 268, to: 410, up: door(s, 'view1') - 6, two: true }] }, skips: { 'straight for the door': { from: [30, 0], legs: [{ off: 88, to: 420, up: door(s, 'view1') - 6, two: true }] } } }),
+  // (over the table: up on it and off its far end; how often a quick run gets through)
+  cloth: () => ({ right: { from: [410, 0], legs: [{ off: 362, to: 306, up: 66 }, { off: 122, to: 30, up: -4 }] }, skips: {} }),
+  round: (s) => ({ right: { from: [26, 0], legs: [{ off: 244, to: 326, up: 62 }, { off: 346, to: 412, up: door(s, 'round') - 6, two: true }] }, skips: { 'straight for the door': { from: [26, 0], legs: [{ off: 246, to: 412, up: door(s, 'round') - 6, two: true }] } } }),
   last: () => ({ right: { from: [40, 232], legs: [{ off: 76, to: 236, up: 272 }, { off: 258, to: 410, up: 346 }] }, skips: { 'by the long leap': { from: [40, 232], legs: [{ off: 76, to: 410, up: 346, two: true }] }, 'from the door in': { from: [22, 0], legs: [{ off: 80, to: 410, up: 346, two: true }] } } }),
   answered: (s) => { const e = s === 'easy', px = e ? 170 : 124, up = e ? 230 : 290; return { right: { from: [420, 200], legs: [{ off: 378, to: px, up: up - 20, two: true }, { off: px - 22, to: 30, up: up + 54 }] }, skips: { 'over the petal to the door': { from: [420, 200], legs: [{ off: 378, to: 30, up: up + 54, two: true }] }, 'from the door in': { from: [30, 0], legs: [{ off: 60, to: 30, up: up + 54, two: true }] } } }; },
 };

@@ -38,8 +38,8 @@ const SCENES = [
   ['05-the-turn', 2700, 840, 900], ['05-the-turn-back', 3600, 960 + T, 900], ['06-answer', 2618, 960 + T, 900], ['06-answer-dark', 2618, 960 + T, 5200], ['07-cloth', 2168, 1160 + T, 900], ['07-cloth-under', 2100, 1160 + T, 300, ['ArrowLeft', 'ArrowDown'], 1500],
   ['08-the-vine', 1690, 1160 + T, 900], ['08-the-vine-top', 1370, 1500 + T, 900],
   ['09-thirsty', 1795, 1500 + T, 2300], ['09-thirsty-ledge', 2165, 1730 + T, 900], ['10-floor-above', 1900, 1835 + T, 900], ['11-view1', 2232, 1835 + T, 4300], ['12-leap-learned', 2700, 2061 + T, 5000],
-  ['13-empty', 3322, 2121 + T, 900], ['14-golden-post', 3800, 2121 + T, 900], ['15-same', 4242, 2161 + T, 900], ['16-view2', 4682, 2381 + T, 3600], ['16-before-the-last', 5180, 2607 + T, 900], ['17-last', 5282, 2607 + T, 2600], ['17-last-shelf', 5300, 2839 + T, 3000], ['17-last-landing', 5770, 2959 + T, 900],
-  ['18-answered', 5915, 2959 + T, 2600], ['18-answered-the-leap', 6270, 3159 + T, 900], ['18-answered-the-light', 6270, 3159 + T, 3600], ['19-table', 5770, 3481 + T, 900], ['19-table-end', 6290, 3549 + T, 900],
+  ['13-empty', 3322, 2121 + T, 900], ['14-round', 3760, 2121 + T, 2100], ['14-round-tipping', 3760, 2121 + T, 3000], ['14-golden-post', 4240, 2357 + T, 900], ['15-same', 4682, 2397 + T, 900], ['16-view2', 5122, 2617 + T, 3600], ['16-before-the-last', 5620, 2843 + T, 900], ['17-last', 5722, 2843 + T, 2600], ['17-last-shelf', 5740, 3075 + T, 3000], ['17-last-landing', 6210, 3195 + T, 900],
+  ['18-answered', 6355, 3195 + T, 2600], ['18-answered-the-leap', 6710, 3395 + T, 900], ['18-answered-the-light', 6710, 3395 + T, 3600], ['19-table', 6210, 3717 + T, 900], ['19-table-end', 6730, 3785 + T, 900],
 ];
 
 try {
@@ -97,7 +97,7 @@ try {
     for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
     const got = await read(() => ({ id: window.__engine()?.currentStage.config.id, rooms: window.__engine()?.w5?.rooms?.row.rooms.length }));
     console.log(orient.id, setting, JSON.stringify(got));
-    if (got.id !== toyId || got.rooms !== 12) throw new Error('not the level');
+    if (got.id !== toyId || got.rooms !== 13) throw new Error('not the level');
     // (the stage's intro card has its few seconds first)
     await step(5500);
     // (the floors as laid: a chair's ledge is lower on Easy, and all after it)

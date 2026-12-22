@@ -26,12 +26,12 @@ export const LINES_59 = {
  *  landing, back left over his own head, up the vine, out through a ceiling, on right to the last rooms, and turns once more: the last table stands over them */
 export const WELL = {
   /** what each such room's door meets (its height over the foot, as the stretch after it is written) */
-  next: { seating: 325, answer: 1160, same: 2381, answered: 3309 } as Partial<Record<string, number>>,
+  next: { seating: 325, answer: 1160, round: 2121, same: 2381, answered: 3309 } as Partial<Record<string, number>>,
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
-  post: [4080, 2161],
+  post: [4520, 2161],
   /** (the foot far enough down that the last table has a whole screen of sky over it: the view stops at the world's top) */
-  foot: 4540, height: 4840, width: 6590, spawn: 160, exit: 6350,
-  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], same: [4210, 2161], view2: [4650, 2381], last: [5260, 2607], answered: [5870, 2959],
+  foot: 4776, height: 5076, width: 7030, spawn: 160, exit: 6790,
+  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], round: [3730, 2121], same: [4650, 2161], view2: [5090, 2381], last: [5700, 2607], answered: [6310, 2959],
 } as const;
 type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
 
@@ -131,26 +131,27 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   });
   by([2720, 2061], [2785 + near2, 2061], [2965, 2200], [3160, 2121]);
   at('empty');
-  // (one gap before the post, over a hollow: the last place he can fall before the joke is told)
-  beats.push({ name: 'the golden post', x0: 3730, x1: 4210, floors: [g(3730, 4030 - gap, 2121), g(4030 - gap, 4030, 2051), g(4030, 4210, 2161)], flags: [flag(3790, 2121)] }); // (the post at WELL.post, 280 px on: two rests stand 260 apart at least)
-  by([3780, 2121], [4080, 2161]);
+  at('round');
+  // (a rest, and the golden post: 280 px on, two rests stand 260 apart at least)
+  beats.push({ name: 'the golden post', x0: 4170, x1: 4650, floors: [g(4170, 4410, 2121), g(4410, 4650, 2161)], flags: [flag(4240, 2121)] });
+  by([4290, 2121], [4520, 2161]);
   at('same');
   // (the hard one, late: two flowers, right before the last room)
   at('view2');
   // (a breath and a flag, right before the last two rooms)
-  beats.push({ name: 'before the last two', x0: 5090, x1: 5260, floors: [t(5090, 5260, 2607)], flags: [flag(5150, 2607)] });
-  by([5175, 2607]);
+  beats.push({ name: 'before the last two', x0: 5530, x1: 5700, floors: [t(5530, 5700, 2607)], flags: [flag(5590, 2607)] });
+  by([5615, 2607]);
   at('last');
   // (a breath, and the last one)
-  beats.push({ name: 'the last landing', x0: 5700, x1: 5870, floors: [t(5700, 5870, 2959)], flags: [flag(5760, 2959)] });
-  by([5785, 2959]);
+  beats.push({ name: 'the last landing', x0: 6140, x1: 6310, floors: [t(6140, 6310, 2959)], flags: [flag(6200, 2959)] });
+  by([6225, 2959]);
   at('answered');
   // (he comes out leftward, goes up two steps and turns: the table runs back right, over the last room. The shrine stands past everything he must reach:
   //  the level's end stops him 35 px past it, at every height)
   beats.push({
-    name: 'the last table', x0: 5480, x1: W.width,
-    floors: [t(5730, 5870, 3309, 150), t(5620, 5730, 3369, 210), t(5480, 5620, 3429, 270), t(5480, 5520, 3741, 312), t(5650, 6080, 3481), t(6080, 6210, 3515), t(6210, W.width, 3549)], flags: [flag(5800, 3309)],
+    name: 'the last table', x0: 5920, x1: W.width,
+    floors: [t(6170, 6310, 3309, 150), t(6060, 6170, 3369, 210), t(5920, 6060, 3429, 270), t(5920, 5960, 3741, 312), t(6090, 6520, 3481), t(6520, 6650, 3515), t(6650, W.width, 3549)], flags: [flag(6240, 3309)],
   });
-  by([5800, 3309], [5680, 3369], [5580, 3429], [5700, 3481], [6050, 3481], [6150, 3515], [W.exit, 3549]);
+  by([6240, 3309], [6120, 3369], [6020, 3429], [6140, 3481], [6490, 3481], [6590, 3515], [W.exit, 3549]);
   return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3549) }, beats }, rooms, way };
 }
