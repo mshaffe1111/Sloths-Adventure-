@@ -1,0 +1,12 @@
+WHAT 5-5 COSTS: 60 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 12, 141.5 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       1 (0-3)  target 3 to 4: TOO EASY, of 11 in all 3 a storey climbed again; got there 12/12, put past a spot in 0; where: x 8489-8504 18% (soft fall, set back 2); x 6295-6317 18% (soft fall, set back 2); x 5377-5393 18% (a storey lost, climbed again (jumped) 2)
+   adult     0 (0-1)  target 1 to 2: TOO EASY; got there 12/12, put past a spot in 0; where: x 18154-18154 100% (soft fall, set back 1)
+   child     2 (0-7), of 27 in all 9 a storey climbed again; got there 12/12, put past a spot in 0; where: x 6306-6732 30% (soft fall, set back 8); x 17981-18151 22% (soft fall, set back 6); x 5350-5398 15% (a storey lost, climbed again (jumped) 4)
+   middle    0 (0-3), of 6 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: x 18155-18705 50% (soft fall, set back 3); x 6307-6315 33% (soft fall, set back 2); x 18066-18066 17% (a storey lost, climbed again (jumped) 1)
+   expert    1 (0-3), of 14 in all 3 a storey climbed again; got there 12/12, put past a spot in 0; where: x 17994-18155 21% (soft fall, set back 3); x 6683-6994 21% (soft fall, set back 3); x 17359-17364 14% (a storey lost, climbed again (jumped) 2)
+3. THE CRUX (kid and adult): x 18151-18696, 3 tries in 24 plays (soft fall, set back 3); 87% through the level; 18.9 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
