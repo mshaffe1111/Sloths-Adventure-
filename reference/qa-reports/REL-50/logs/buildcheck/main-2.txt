@@ -1,0 +1,5 @@
+db5991b36
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+  normal: p50 52 ms, p95 105 ms, max 108 ms (30 builds, CPU x4)
+  easy: p50 43 ms, p95 71 ms, max 73 ms (30 builds, CPU x4)
+EXIT 0

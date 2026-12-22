@@ -46,6 +46,11 @@ import { ROCKS_TOY, rocksToyLayout } from './direct/rocksHarness.ts';
 import { MOSS_SPRAY_TOY, mossSprayToyLayout } from './direct/mossSprayHarness.ts';
 import { EDGE_TOY, edgeToyLayout } from './direct/edgeHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
+import { SPIRE_TOY, spireToyLayout } from './direct/spireHarness.ts';
+import { SPIRE_CATCH_TOY, spireCatchLayout } from './direct/spireCatchHarness.ts';
+import { SPIRE_MOVES_TOY, spireMovesLayout } from './direct/spireMovesHarness.ts';
+import { SPIRE_DOOR_TOY, spireDoorLayout } from './direct/spireDoorHarness.ts';
+import { SPIRE_TOP_TOY, spireTopLayout } from './direct/spireTopHarness.ts';
 import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
 import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
 import { NET_CAUGHT_TOY, netCaughtToyLayout } from './direct/netCaughtHarness.ts';
@@ -326,6 +331,16 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   step: { id: STEP_TOY, layout: stepToyLayout, from: '4-2', cfg: { asides: false } },
   spray: { id: SPRAY_TOY, layout: sprayToyLayout, from: '4-1', cfg: { asides: false } },
   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's turning spire, bare: ENG-49A's first proof)
+  spire: { id: SPIRE_TOY, layout: spireToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's piece 2: a miss lands on the ring below, ENG-49B: spire/ringCatch.ts)
+  spireCatch: { id: SPIRE_CATCH_TOY, layout: (s) => spireCatchLayout(s), from: '4-1', cfg: { asides: false } },
+  // (4-9's piece 7: one World 4 move per ring on the turning wall, ENG-49B: spire/spireCtx.ts draws them round)
+  spireMoves: { id: SPIRE_MOVES_TOY, layout: spireMovesLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's piece 3: doors through to the far face, and a dead end, ENG-49B: spire/spireDoor.ts)
+  spireDoors: { id: SPIRE_DOOR_TOY, layout: spireDoorLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's pieces 5 and 6: the look down near the top, her door and the feather, ENG-49B)
+  spireTop: { id: SPIRE_TOP_TOY, layout: spireTopLayout, from: '4-1', cfg: { asides: false } },
   net: { id: NET_TOY, layout: netToyLayout, from: '4-1', cfg: { asides: false } },
   netKnot: { id: NET_KNOT_TOY, layout: netKnotToyLayout, from: '4-1', cfg: { asides: false } },
   netCaught: { id: NET_CAUGHT_TOY, layout: netCaughtToyLayout, from: '4-1', cfg: { asides: false } },
@@ -437,8 +452,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   crowd: { id: CROWD_TOY, layout: crowdToyLayout, from: '5-1', cfg: { asides: false } },
   // ── /ENG-W5H ──
   cookierun: { id: RUN_TOY, layout: (s) => runToyLayout(s), from: '5-1', cfg: { asides: false } },
+  carry: { id: CH.CARRY_TOY, layout: (s) => CH.carryToyLayout(s), from: '5-1', cfg: { asides: false } },
+  lip: { id: CH.LIP_TOY, layout: (s) => CH.lipToyLayout(s), from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
+/** a toy's layout by its id, or null (heldThumb.test.ts plays every one; ENG-W5D) */
+export const toyLayoutOf = (id: string): ((s: Setting) => DirectLayout) | null => toyOf(id)?.layout ?? null;
 
 /** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=thorn`, `?fixture=hush`, `?fixture=hunted`, `?fixture=lamp`, `?fixture=loop`), or null (always null in a shipped build) */
 export const threadFixtureConfig = (which: string | null): LevelConfig | null => (devBuild() && which && TOYS[which] ? threadFixtureLevel(TOYS[which].id) : null);

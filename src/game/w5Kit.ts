@@ -58,6 +58,10 @@ export const SOFT = {
   pop: 0.5,
   arc: 46,
   past: 34,
+  /** the farthest a pop may set him down from where he sat (px: over the widest bed's own, 280 and `past`); farther, or into a block, or over a drop,
+   *  he stands up where he sat, and that ground takes him again only once he has gone `spare` from there (px) */
+  fling: 320,
+  spare: 120,
 } as const;
 
 export type SoftPhase = 'free' | 'sink' | 'held' | 'pop';
@@ -741,8 +745,8 @@ export const butlerFaces = (w5: Pick<W5Extras, 'butlers' | 'rude'>): Array<{ x: 
   ...[...(w5.butlers ?? []), ...(w5.rude?.cuppers ?? [])].map((b) => ({ x: b.x, y: b.y - BUTLER.face })),
   ...(w5.rude?.pourers ?? []).map((b) => pourerFace(b, (b.x0 + b.x1) / 2)),
 ];
-/** a pouring butler's face, on his bough beside his spout (at `spout`, its x): he walks it as he follows Pokey */
-export const pourerFace = (b: { perch: number; side: -1 | 1 }, spout: number): { x: number; y: number } => ({ x: spout + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
+/** a pouring butler's face, on his bough beside his spout (at `px`, its x): he walks it as he follows Pokey */
+export const pourerFace = (b: { perch: number; side: -1 | 1 }, px: number): { x: number; y: number } => ({ x: px + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
 
 export type ButlerPhase = 'idle' | 'offer' | 'knocked' | 'refill';
 export interface ButlerState {
@@ -1262,6 +1266,8 @@ export interface W5Decor {
 
 /** what a World 5 stage adds (ProtoExtras.w5), read by w5Play.ts */
 export interface W5Extras {
+  /** first-time lessons this level takes as known (W5_TEACH's names): Dot never says them here (DirectLayout.known; ENG-W5D) */
+  known?: string[];
   /** the light: golden afternoon (5-1 to 5-3), dusk, misty violet twilight (never night: World 8 is the night) */
   mood?: 'gold' | 'dusk' | 'twilight';
   chairs?: Chair[];

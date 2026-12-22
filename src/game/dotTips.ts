@@ -87,7 +87,7 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'w5.post': 'orchidPost',
   'w5.warmSteam': 'warmSteam',
   'w5.plant': 'orchidPlant',
-  'w5.cloth': 'cloth', 'w5.tug': 'tug', 'w5.pour': 'pour', 'w5.cup': 'cup', 'w5.rail': 'rail', // ENG-W5G
+  'w5.cloth': 'cloth', 'w5.tug': 'tug', 'w5.pour': 'pour', 'w5.cup': 'cup', 'w5.rail': 'rail', 'w5.duck': 'duckTea', // ENG-W5G
   // ── ENG-W5H ──
   'w5.moon': 'moonflower',
   'w5.room': 'room',

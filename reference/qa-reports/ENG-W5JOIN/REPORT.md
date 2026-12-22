@@ -1,7 +1,7 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE:** J1, J1b, J2, J3a (5-6), J3b (5-4) and J3 are pushed. NEXT STEP: the next small join (the chairs' room reset from ENG-W5C, the door proof for leaves in rooms
-from ENG-W5E, ENG-W5G's hot tea, ENG-STEPFOOT 44e8265f7), and the owed test files: see "Owed at J3". A pushed join is never rewritten.
+**STATE:** J1, J1b, J2, J3a, J3b, J3, J4 and J5 are pushed. J5 (code 075c25bc82223d8002013f7466be94b4e969eb26) is what World 5's first release, 5-1 to 5-4, is cut from;
+its bar is at the end of this file. NEXT STEP: J6, the second half (5-5 to 5-9): see "For J6". A pushed join is never rewritten.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
 1. **Polite chairs** `chairs: [{ x0, x1, floor, at: [x, ...], id }]`: one hard floor with 110 px of bark past both ends; no soft, flag or
@@ -65,6 +65,8 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 | J3a | 171596f32e4074e7c21e275d0addafe1b67f4ac7 | ENG-W5G 096de8c0ca37cf262fc014a00d5040f4f4fbcd40, ENG-W5T e9d618b0425cd7ecd85b7faf879bfa0ca4359b4b |
 | J3b | fe7c41758de6caaea83abfb47ecbab3a37f586eb | ENG-W5E 5557ea647d9bef222bb319b081c058f894a8f34a (the bow is watched, the quiet place, a shut web cannot be flown over, tempo.silent), for 5-4 |
 | J3 | f178ea8a4c33c776193cbf30ced171b918a91a51 (the code; the pushed merge holds it file for file) | STEPFOOT 5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7, W5F ff6e84ff7d1d7c1217c19edb0df6b2242c9779ae, W5H 0a85191f12671539b89cf548184f012713c28b09 and 384cf5b1a9f27c3cd200f20b0947bb8abe71f650 (bots), W5C 6890597b80eb87441f769e7a57ce738baa360b00, LIGHT 7b1fc0ca6c8546758a080f2d2377579533577000, W5G 3c5c4b262eb67313fbb4c737664eabeb340274d4 and fedc9e1649d2c0833a1938f585faa331d29e492c (bots), W5D 3ad3d6aaf9472c0bf09121ff1c28f120fcefd726, W5T fce58fe587b3af1bd94003cf058de1762b84166c, cdbc8da8fe052f6fd38afab1d052fa68aa991d9f and 7bbabe64998ac602a08fced8f53918985bb578dc (picked) |
+| J4 | ddcf7783df37255720f9a8f3b63ad18c10930b4e (the code) | W5E 873946f1971cc8df25827dfb063a30e43ecc364b, STEPFOOT 44e8265f7ffc69e8063dd9db368138a2d8b3f624, W5C 70dacaba3376c1e8fb5b26f9c7f6112ca13844e9, LIGHT a3bd321b89802ee379eb158e3dae2d797f0cced2, AIRREACH b56abd7d4a7e3186177b7c5505a3a4dc4004177b, BOTS2's bough and rescue patch (4f146e915), release-0.10.18's freeze d980947425313604d8d095ad8a5208c1b762943c |
+| J5 | 075c25bc82223d8002013f7466be94b4e969eb26 (the code) | W5C a3fe44a68715d03f21c471fc15659aa8d5421e97; W5D 25e3524915d42448a390e8170f363914e5b8275c, 287bc080a, 8df8d3a65 (picked); W5E 80040e1a9a7dafb6f1289bc5259a3e3f0112274b; W5F 5fa70b8c88fb3cf8027d370b7b43b418d6123395; W5G 5ec24368414964d79d60ea04095bcf4c8a5206f1; W5H 222501501dc9f76c7a686ede98792cfc86b7ffa8, 85fb4c2d7, f83e307ea, 676cbf9f6 (picked); W5T 40f45f49ee6a50439a530358a889736da7033f17; LIGHT 7b8bde89168ad5b7507b2e337835122c513f2c95; STEPFOOT e29fd49decad96cd799ad046015921423869acb6; AIRREACH dcf91d15f (picked); BOTS2 700c6800a and 705bd642a (patches); LAIRDRAW bf46a49f1 (the memory alone, picked); release-0.10.18's second freeze 42186957efb178af582ff53ee19060d5d9e5502e |
 
 ## Settlements (worked out first by ENG-49REDS; replayed here to the same tree f986a6a00cc636121ca169ace55ee2c106d9403b, then each read)
 - w5Kit.ts W5_TEACH: 5-1's newer words for `bloom` and `trolley` kept; both lanes still had the old ones beside their new lines, which are added.
@@ -182,3 +184,41 @@ stands for all three. The toys ran again, whole, on be2394940, for they read the
 
 ### Owed at J3 (any red comes back as a commit)
 The real page and drawcheck on J3's new toys (running at the push); about 510 test files that only import a touched file; seeds 2-12 on the toys.
+
+## J4: World 5's pieces with release 0.10.18 (pushed as a base for the test link; its full bar is still running)
+New for a level builder: a web may stand in a one-screen room (the maker proves the door out cannot be reached with its leaves shut); chairs start again with their room;
+`carry` and `lip` chairs (toys 5-98, 5-99); the great tree at eleven storeys; no black slab at a bank's end; the web in gold light. Off World 5: everything 0.10.18 has.
+Settled, both sides kept: `steer` is still when he looks at the bow OR has the kept lean off a climb's top; layDirect lays the spire, then the glide-in; a floor may be soft and may
+hold its own crumble time; ledgeBack and roomPlace end the kept lean, as a respawn does. ENG-AIRREACH's first head faulted 3-9 (directLevel39.test 8 red): its final is in, green.
+CHECKED on it (logs/J4-release-join.txt): tsc 0; generalitycheck PASS; 40 test files, among them every direct level's and the spire's; 4-9 by nine bots, all through; toys 5-83, 5-88, 5-97,
+27 runs bad 0; 4-9, 5-88 and 5-1 on the real page, 0 errors (pics/J4-49-pond-51-upright.jpg).
+NOT YET: the lock, drawcheck, buildcheck, every toy, World 5's other test files, seeds 2-12, the importing files.
+
+## J5: what is new for a level builder
+16. **Hot tea** `hot: true` on a pouring butler, and a butler over a rail `kind: 'railpour'` (toy 5-49); the view lifts so a butler or a lip chair above him is seen.
+17. **The Butler speaks**: a line's `story: 'Butler'` near a butler who stands there (`trayButlers`); `after` and `unless` make a line wait to be needed; `passX` drops it once
+    he is past; `figures`: somebody painted, scenery (toy 5-48). `known: ['soft']`: Dot leaves that lesson unsaid on this level.
+18. **One golden door for several rooms** `sharedDoor` (5-9). **Moon steps' posts** go down to the floor or past the screen. **Mist** lies over every open drop by itself.
+19. **Words**: a lesson whose thing is behind him is not said and stays untaught; a line after a fall names tea, webs or cake only where the level has them.
+20. **Looks**: a bough that breaks is dry and cracked before he stands on it; World 5's high banks end in their own earth; trolleys have three low tufts, no hedge.
+21. **The bots** fly the full leap where nothing easier leads on, watch a timed piece once and then go on their own count, and know the double jump from Worlds 1 to 4.
+Toy numbers 5-50 to 5-99 are used up: the next go down from 5-47.
+
+## J5: what each clash settled
+- A tree's way on is by its plan (W5G), a room's by its door out (BOTS2), else the shrine's side: rudeBot.ts wayHere.
+- The view's lift for a butler (W5G) and for a lip chair (W5C) is one easing, the higher top. The held thumb: W5D's second form, whole.
+- Dot's lines carry the gust lane (0.10.18), the moment and the place (W5E) and the speaker (W5T), each its own field.
+- w5OwnRows.test counts the tray butler and reads lists laid after w5Rows; `known` is no piece. Two undrawn World 10 pictures (spout, crate) only shared a variable's name: the variables are renamed,
+  the pictures stay listed; six World 5 pictures are drawn now and are off that list.
+- Reds found by joining, cured by their lanes: the full leap flew past the web, the ribbons and a table's end; the tree toys' boughs under the walk-under check; 5-73's low road had no way back up.
+
+## J5 beside the live game on the old 5-6 and 5-8 (the lead's condition for release A)
+pics/J5-old-levels-live-over-j5-upright.jpg and -sideways.jpg: same layouts; 5-6's pale hole at a step's foot is gone; 5-8's breaking bough and bounce look as live. NOT seen on
+the page: Dot's three new lines after a fall and the word "bloom", which these levels say too.
+
+## The bar at J5
+(being filled in: the final lock, seeds 1 to 12, the test files, drawcheck and buildcheck are running)
+
+## For J6
+ENG-W5G 7eb06befb808daa771ff9ad40bf47b98d0829893 (Dot's tug never holds him for good); ENG-LAIRDRAW's ten lairs, once somebody has looked at ten bosses on the page; ENG-BOTS2's leaf
+and rooms patches; ENG-W5F's rest line.

@@ -19,6 +19,8 @@ export const RUDE_LINES = {
   cup: "Stand still. He'll take the hint.",
   /** a ribbon she will not pull (a tug's `refuse`), unless its row says its own */
   refuse: "Not here. They'd wake.",
+  /** the first butler over a trolley's rail (the lead's words, 12-22) */
+  duck: 'Duck! Your leaf will keep you dry.',
 } as const;
 
 /** the moment a named piece publishes as it does its one thing (a level's line may wait on it: lay.ts Say.on): a tug pulled (or refused), a cup put
@@ -108,6 +110,11 @@ export interface Pourer {
   side: -1 | 1;
   /** seconds into his count at the start */
   start?: number;
+  /** HOT TEA (the lead's yes, 12-22): caught, it costs him a heart on Normal and he goes on; on Easy he only sits. Under a table's cloth it is never a heart */
+  hot?: true;
+  /** OVER A TROLLEY'S RAIL (the lead's yes, 12-22): he pours on his own beat (RAIL_POUR) at one place (x0 is x1), at the ride going by under him; only one ducked
+   *  low on the tray is missed. `fall`: how far down the tea goes when nothing is under it (y) */
+  rail?: { fall: number };
   id?: string;
 }
 export const POUR = {
@@ -141,6 +148,8 @@ export const POUR = {
   high: [175, 215],
   /** his bough past each end of his walk (px) */
   bough: 44,
+  /** he and his pot, over his bough (px): what a sideways screen must show under the progress plank */
+  tall: 100,
 } as const;
 export type PourPhase = 'rest' | 'lift' | 'tip' | 'pour';
 const NEXT: Record<PourPhase, PourPhase> = { rest: 'lift', lift: 'tip', tip: 'pour', pour: 'rest' };
@@ -158,16 +167,28 @@ export interface PourerState {
   /** he pours for a flower out of sheer politeness (Thirsty.polite): its x */
   aim: number | null;
 }
+/** the beat of a butler over a rail (s), Normal and Easy: a tip to be read from the bank, and a pour so long that one who stands is mostly caught */
+export const RAIL_POUR = { rest: [0.6, 0.9], lift: [0.6, 0.7], tip: [0.6, 0.7], pour: [1.6, 1.5], /** from a bank to where he pours, and between two of them (px) */ bank: 150, apart: 300 } as const;
 export const newPourer = (b: Pourer): PourerState => ({ phase: 'rest', t: b.start ?? 0, clock: 0, x: (b.x0 + b.x1) / 2, trail: [], hit: false, aim: null });
 export interface PourInput {
   x: number;
   feet: number;
   grounded: boolean;
   easy: boolean;
+  /** ducked low (on a trolley's tray) */
+  low?: boolean;
 }
 /** the ends of his bough (x): his walk, where he stands on it, and a little past */
 export const boughSpan = (b: Pourer): { x0: number; x1: number } => ({ x0: b.x0 - POUR.bough - (b.side < 0 ? POUR.spoutOut + 18 : 0), x1: b.x1 + POUR.bough + (b.side > 0 ? POUR.spoutOut + 18 : 0) });
-export const pourSecs = (phase: PourPhase, easy: boolean): number => POUR[phase][easy ? 1 : 0];
+export const pourSecs = (phase: PourPhase, easy: boolean, rail = false): number => (rail ? RAIL_POUR : POUR)[phase][easy ? 1 : 0];
+/** his whole count (s) */
+export const pourCycle = (easy: boolean, rail = false): number => (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, q) => n + pourSecs(q, easy, rail), 0);
+/** `start` seconds into his count: which part, and how far in */
+export function pourAt(start: number, easy: boolean, rail = false): { phase: PourPhase; t: number } {
+  let t = start % pourCycle(easy, rail);
+  for (const phase of ['rest', 'lift', 'tip', 'pour'] as const) { const n = pourSecs(phase, easy, rail); if (t < n) return { phase, t }; t -= n; }
+  return { phase: 'rest', t: 0 };
+}
 /** he is up on something in front of the butler (a cloth's top), not on the road */
 export const upInFront = (b: Pourer, feet: number): boolean => feet < b.y - CLOTH.up + 6 && feet > b.perch;
 /** is his body in the stream standing at `sx` */
@@ -178,6 +199,20 @@ export function stepPourer(b: Pourer, s0: PourerState, p: PourInput, dt: number)
   const s: PourerState = { ...s0, t: s0.t + dt, clock: s0.clock + dt, trail: [...s0.trail, [s0.clock + dt, p.x] as const] };
   while (s.trail.length > 1 && s.trail[1][0] <= s.clock - POUR.late) s.trail.shift();
   let poured = false, tipped = false;
+  if (b.rail) {
+    // (over a rail: his own beat, one place, whoever comes. `start` is anywhere in the count)
+    if (s0.clock === 0) Object.assign(s, pourAt(b.start ?? 0, p.easy, true));
+    if (s.t >= pourSecs(s.phase, p.easy, true)) {
+      s.t = 0;
+      s.phase = NEXT[s.phase];
+      poured = s.phase === 'pour';
+      tipped = s.phase === 'tip';
+      s.hit = false;
+    }
+    const got = s.phase === 'pour' && !s.hit && !p.low && inPour(b, s.x, p);
+    if (got) s.hit = true;
+    return { s, poured, hit: got, tipped };
+  }
   const up = upInFront(b, p.feet);
   // (he never tips AHEAD of one who is going on: not till the spout is behind him; nor beside the place he means. Late, always)
   const from = s.trail[0][1], want = Math.max(b.x0, Math.min(b.x1, s.aim ?? (up ? p.x : from)));

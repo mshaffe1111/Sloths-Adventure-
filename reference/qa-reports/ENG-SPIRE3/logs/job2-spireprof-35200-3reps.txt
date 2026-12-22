@@ -1,0 +1,19 @@
+rep 1 base
+SPIREPROF 4-9-412x915-x1-at35200_780 frames=353 fps=29.35 work p50=17.1 p95=21 max=119.9 draw p95=20.5 gaps>50=3 worstGap=153.5 quality=0 hero={"x":35200,"y":780,"zoom":0.9363636363636364}
+  frames over 50 ms: 3660:119.9; zoomed-out steady (3.6-5.8 s) p50 19.3 max 119.9
+rep 1 head
+SPIREPROF 4-9-412x915-x1-at35200_780 frames=356 fps=29.59 work p50=20.5 p95=23.3 max=29.9 draw p95=22.9 gaps>50=2 worstGap=113.4 quality=0 hero={"x":35200,"y":780,"zoom":0.9363636363636364}
+  frames over 50 ms: none; zoomed-out steady (3.6-5.8 s) p50 22.3 max 29.9
+rep 2 base
+SPIREPROF 4-9-412x915-x1-at35200_780 frames=356 fps=29.6 work p50=15.7 p95=18 max=96.9 draw p95=17.8 gaps>50=3 worstGap=122.2 quality=0 hero={"x":35200,"y":780,"zoom":0.9363636363636364}
+  frames over 50 ms: 3627:96.9; zoomed-out steady (3.6-5.8 s) p50 16.0 max 96.9
+rep 2 head
+SPIREPROF 4-9-412x915-x1-at35200_780 frames=359 fps=29.83 work p50=17.5 p95=21.1 max=23.7 draw p95=21 gaps>50=1 worstGap=109.3 quality=0 hero={"x":35200,"y":780,"zoom":0.9363636363636364}
+  frames over 50 ms: none; zoomed-out steady (3.6-5.8 s) p50 17.5 max 23.0
+rep 3 base
+SPIREPROF 4-9-412x915-x1-at35200_780 frames=354 fps=29.49 work p50=18.1 p95=21.3 max=128.2 draw p95=21.1 gaps>50=4 worstGap=155.5 quality=0 hero={"x":35200,"y":780,"zoom":0.9363636363636364}
+  frames over 50 ms: 3626:128.2; zoomed-out steady (3.6-5.8 s) p50 19.1 max 128.2
+rep 3 head
+SPIREPROF 4-9-412x915-x1-at35200_780 frames=356 fps=29.67 work p50=19.5 p95=28.4 max=32.4 draw p95=28.1 gaps>50=2 worstGap=125 quality=0 hero={"x":35200,"y":780,"zoom":0.9363636363636364}
+  frames over 50 ms: none; zoomed-out steady (3.6-5.8 s) p50 18.6 max 24.3
+EXIT 0

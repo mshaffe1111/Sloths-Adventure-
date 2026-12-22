@@ -11,6 +11,7 @@
  *
  * Read by the dare tests, the toy bar and the stills.
  */
+import { roomsToyLayout } from './roomsHarness.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 import { LEAF_TEACH } from './leafHarness.ts';
 
@@ -102,3 +103,12 @@ export function dareToyLayout(_s: Setting): DirectLayout {
 }
 /** the five, by id */
 export const DARE_TOYS: Record<string, (s: Setting) => DirectLayout> = { [POSTS_TOY]: postsToyLayout, [STEAM_TOY]: steamToyLayout, [BREATH_TOY]: breathToyLayout, [BASKET_TOY]: basketToyLayout, [DARE_TOY]: dareToyLayout };
+
+/** THE SHARED DOOR (5-9's rooms 10 to 12): the rooms' own toy with a golden post where its flag stood; picked, its first three rooms have
+ *  one door. Laid on the rooms' toy id by dareRooms.test.ts */
+export function sharedDoorLayout(s: Setting): DirectLayout {
+  const L = roomsToyLayout(s, true);
+  const [A, ...rest] = L.beats;
+  const { flags: _f, ...a } = A;
+  return { ...L, beats: [{ ...a, posts: [{ x: 420, floor: 900 }], sharedDoor: { post: { x: 420, floor: 900 }, rooms: ['soft', 'crumble', 'moon'] } }, ...rest] };
+}
