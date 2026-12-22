@@ -167,3 +167,6 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 8:03 PM look: ENG-SPIREFOOT (7dac58ae2) and ENG-W5B (7558a0a81) both working, neither blocked. Trolley's hold PLAYED by the lead, accepted; the props'
   measured spans wait on four walk-up stills. 5-1's words are final: reference/design/v2/w5-words-51.md (the level lane puts them in, with the
   tests that hold the two stand-ins). Next look 8:33 PM.
+- 8:07 PM: spireMoves.test 7+8 RED on 4-9's line = OPEN FAULT, bisected by the lead: the test bot's back-out (ENG-BOTS1 job 1's wider reach), not the
+  game. Lane ENG-BOTS2 opened (t-eng-bots2, brief briefs-1221/eng-bots2.txt, stop 10:15 PM); 4-9's whole suite needs it. ENG-SPIREFOOT: jobs 1-2
+  lock 102/102, 108/108 to the shrine; job 3 built, 0.028% / 0.015% of the wall's px differ (REPORTED); frames running, the lead looks next.
