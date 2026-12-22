@@ -1,0 +1,53 @@
+# level59.ts + level59Rooms.ts laid by the makers, no bot. In the join 0980f5c13 with ENG-W5C 6890597b8's w5Chairs.ts (no rooms, no moons there):
+LAID    normal THE WHOLE STAIRWELL platforms 69
+LAID    normal seating platforms 6
+LAID    normal cakes platforms 7
+LAID    normal tune platforms 7
+LAID    normal thirsty platforms 5
+LAID    normal empty platforms 5
+LAID    normal same platforms 6
+LAID    normal last platforms 11
+LAID    easy THE WHOLE STAIRWELL platforms 69
+LAID    easy seating platforms 6
+LAID    easy cakes platforms 7
+LAID    easy tune platforms 7
+LAID    easy thirsty platforms 5
+LAID    easy empty platforms 5
+LAID    easy same platforms 6
+LAID    easy last platforms 11
+# on t-direct-59 (rooms and moons, not the join's pieces):
+LAID    normal THE WHOLE STAIRWELL platforms 54
+LAID    normal seating platforms 4
+LAID    normal cakes platforms 5
+LAID    normal tune platforms 4
+LAID    normal thirsty platforms 4
+LAID    normal empty platforms 3
+LAID    normal same platforms 4
+LAID    normal last platforms 7
+LAID    easy THE WHOLE STAIRWELL platforms 54
+LAID    easy seating platforms 4
+LAID    easy cakes platforms 5
+LAID    easy tune platforms 4
+LAID    easy thirsty platforms 4
+LAID    easy empty platforms 3
+LAID    easy same platforms 4
+LAID    easy last platforms 7
+# planted, whole level, Normal:
+// chair ledge 260
+REFUSED normal THE WHOLE STAIRWELL 
+     direct level 5-60: polite chairs: the chairs at 3970..4166: its ledge is 260 px up
+// cliff 200
+REFUSED normal THE WHOLE STAIRWELL 
+     direct level 5-60: the feast: the cookie drop at 1540..1740: no hard cliff top 260 px long from 1740
+// tune lower (30 apart)
+REFUSED normal THE WHOLE STAIRWELL 
+     direct level 5-60: the web: pads 'tune': nothing to go to: no hard bark within 90 px after its last pad, and no liana
+// cloth without its cupboard
+REFUSED normal THE WHOLE STAIRWELL 
+     direct level 5-60: rude pieces: the cloth at 1880..2080: low, but he still fits over its top (nothing within 48 px over it): under is not the only way
+// flower out of the spout
+REFUSED normal THE WHOLE STAIRWELL 
+     direct level 5-60: rude pieces: the thirsty flower at 2090: it: no floor at 1800 under all of 2020..2160
+// cookie over the drop
+REFUSED normal THE WHOLE STAIRWELL 
+     direct level 5-60: the feast: the cookie at 4955: nothing under it at 4839 but the drop: with it gone he could not go on (a low floor or a jelly under the whole row)

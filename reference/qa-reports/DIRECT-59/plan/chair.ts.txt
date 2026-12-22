@@ -1,0 +1,7 @@
+import { stepChairs, newStretch, ladderStop } from './w5Chairs.ts';
+for (const [face,at] of [[330,[149]],[370,[149]],[370,[149,260]]] as [number,number[]][]) for (const easy of [false,true]) {
+ const s:any={x0:110,x1:face-64,y:0,at,ladder:{x:face,y:easy?-170:-220}}; let st:any=newStretch(s),t=0,mid=30,ev:any,seated=-1,lat=-1;
+ while(t<40){ const goal=face-21; const vx=mid<goal?285:0; mid=Math.min(goal,mid+vx/30);
+  const r=stepChairs(s,st,{mid,feet:0,grounded:true,facing:1,vx,steer:vx?1:0,held:false,seat:-1,easy} as any,1/30); st=r.st; if(r.ev.seated>=0&&seated<0)seated=t; t+=1/30; const i=st.chairs.findIndex((c:any)=>c.latched); if(i>=0){lat=t;console.log(`ledge ${face} chairs ${at} ${easy?'Easy':'Normal'}: chair ${i+1} is under the ledge at ${t.toFixed(1)} s (stop ${ladderStop(s)}), sat him: ${seated<0?'never':seated.toFixed(1)}`);break;} }
+ if(lat<0)console.log(`ledge ${face} ${at} easy ${easy}: never; seated ${seated}`);
+}

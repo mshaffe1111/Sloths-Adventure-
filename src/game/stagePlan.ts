@@ -144,7 +144,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (5-7 is a direct level (direct/level57.ts): one big tree, three ways up at every storey; the road leads up)
     S('ascent', 'Just for a Minute', 'One big tree, and everyone in it is asleep. Climb quietly.'),
     S('sprint', 'Where She Stopped', 'The prettiest valley on the road. Keep walking.'),
-    S('gauntlet', "The Queen's Garden", "Fight through the Queen's garden and reach the shrine."),
+    // (5-9 is a direct level (direct/level59.ts): one-screen rooms up the parlour stairs; no count, the shrine alone opens its exit)
+    S('sprint', 'Table for One', "Five courses. Don't touch any of them."),
   ],
   6: [
     S('vine_runner', 'The Root Maze', 'Swing root to root over the black water.'),

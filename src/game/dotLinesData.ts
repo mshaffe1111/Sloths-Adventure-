@@ -328,6 +328,17 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-1.light.dot", "5-1", "stage hint", "story", "Just the evening. Keep walking.", "Just the evening. Keep walking.", null, null, null],
   ["say.5-1.end", "5-1", "stage hint", "story", "It's set for two.", "It's set for two.", null, null, null],
   ["say.5-1.end.dot", "5-1", "stage hint", "story", "We're not staying.", "We're not staying.", null, null, null],
+  // (5-9 "Table for One", direct/level59.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-59.txt; the leap's, 11:31 AM. The menu is the card's own words)
+  ["say.5-9.menu", "5-9", "stage hint", "story", "Seating. Cakes. Silk. Tea. The view.", "Seating. Cakes. Silk. Tea. The view.", null, null, null],
+  ["say.5-9.trees", "5-9", "stage hint", "story", "Her trees stop here. It's just us.", "Her trees stop here. It's just us.", null, null, null],
+  ["say.5-9.leap", "5-9", "stage hint", "info", "Jump, jump, then hold the leaf.", "Jump, jump, then hold the leaf.", null, null, "the long leap"],
+  ["say.5-9.empty", "5-9", "stage hint", "story", "That's it? It's just a chair?", "That's it? It's just a chair?", null, null, null],
+  ["say.5-9.empty.out", "5-9", "stage hint", "story", "That's the hardest one.", "That's the hardest one.", null, null, null],
+  ["say.5-9.post", "5-9", "stage hint", "story", "No post, no door. It's back to the first one.", "No post, no door. It's back to the first one.", null, null, null],
+  ["say.5-9.dust", "5-9", "stage hint", "story", "It's been waiting a while.", "It's been waiting a while.", null, null, null],
+  ["say.5-9.crowd", "5-9", "stage hint", "story", "Look at them all. Look at you.", "Look at them all. Look at you.", null, null, null],
+  ["say.5-9.door", "5-9", "stage hint", "story", "Don't sit. Don't eat. Hands off. No tea.", "Don't sit. Don't eat. Hands off. No tea.", null, null, null],
+  ["say.5-9.door.on", "5-9", "stage hint", "story", "And don't stop.", "And don't stop.", null, null, null],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
