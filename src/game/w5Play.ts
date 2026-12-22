@@ -28,9 +28,9 @@ import {
   drawPennant, drawPiece, drawPinkBell, drawShrineArt, drawSilkOnPokey, drawSilkSheet, drawSleepyOnPokey, drawSteam, drawTeaTable, drawTeapot, drawThread,
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
-import { lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
-import { drawLightRow } from './w5LightLook.ts';
-import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
+import { LIGHT_KIND, lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
+import { drawLightBehind, drawLightRow, lightSnow } from './w5LightLook.ts';
+import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, w5Width, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import { drawSeamstress, drawW5Spider, seamHeadDx, seamTop, warmW5Butler, warmW5Seamstress, warmW5Spider, type ButlerPose } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
@@ -69,6 +69,8 @@ export interface W5Host {
   sfx(kind: 'hum' | 'wrap' | 'cake' | 'puff' | 'tray' | 'free' | 'crack' | 'sink' | 'wiggle' | 'pop' | 'roll' | 'ring'): void;
   /** a creature freed from a cocoon (a rescue stage counts it) */
   rescue?(): void;
+  /** (ENG-LIGHT) a moment of play has come (engine.ts moments, each once): a story line may wait on it (lay.ts Say.on) */
+  moment?(m: string): void;
   /** a cake was eaten (World 5's cake record) */
   ate?(): void;
 }
@@ -414,7 +416,11 @@ export class W5Play {
 
     // the firefly: once, the first time he reaches its x (drawn at the screen's left edge: drawLight)
     // (ENG-LIGHT: and its moment has come, where its row waits for one)
-    if (w5.light) this.lightSt = this.lightSt ? stepLight(w5.light, this.lightSt, p.x, dt) : newLight(w5.light, p.x);
+    if (w5.light) {
+      const was = this.lightSt;
+      this.lightSt = was ? stepLight(w5.light, was, p.x, dt) : newLight(w5.light, p.x);
+      if (this.lightSt.seen !== was?.seen) for (const m of this.lightSt.seen) h.moment?.(m);
+    }
     if (w5.firefly && this.fireflyAt < 0 && p.x >= w5.firefly.x && (!w5.firefly.when || this.moment(w5.firefly.when))) this.fireflyAt = h.t;
 
     // the shy orchids: closing as he passes, open again behind him (dressing only)
@@ -753,6 +759,8 @@ export class W5Play {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
     });
     this.drawShy(ctx, vis);
+    // (ENG-LIGHT: the lamps, lanterns and candles themselves; their light is laid over the world in drawLight)
+    for (const q of w5.lights ?? []) if (vis(q.x, 100)) drawW5(ctx, LIGHT_KIND[q.kind].piece, q.x, q.y + 2, w5Width(LIGHT_KIND[q.kind].piece, LIGHT_KIND[q.kind].h));
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
     for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5b(ctx, PROP_PIECE(pr), pr.x, pr.y + (HOP_PROP[pr.kind].soft ? SOFT_SINK : 1), { flip: !!pr.flip });
     for (const d of w5.beds ?? []) if (vis(d.x, 200)) drawW5b(ctx, d.piece as W5BPiece, d.x, d.y + SOFT_SINK);
@@ -888,6 +896,18 @@ export class W5Play {
    * soil band (BUILD-24c, the pair of World 2's weather petals: scenery.ts renderDrift)
    */
   drawDrift(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0: number; y1: number }) {
+    // (ENG-LIGHT: in the moonlight they come down slow as snow, hardly turning)
+    const lit = this.lightView, snow = lit ? lightSnow(lit) : 0;
+    if (snow > 0.02) {
+      const vw = view.x1 - view.x0, vh = view.y1 - view.y0, wrap = (v: number, n: number) => ((v % n) + n) % n;
+      ctx.save();
+      for (let i = 0; i < 18; i++) {
+        const x = view.x0 + wrap(i * 173.3 - view.x0 * 0.9 + t * 5, vw + 80) - 40 + Math.sin(t * 0.5 + i) * 16;
+        const y = view.y0 + wrap(i * 97.1 - view.y0 * 0.9 + t * (13 + (i % 4) * 3), vh + 80) - 40;
+        drawPetal(ctx, i * 0.137, x, y, 10 + (i % 3) * 3, t * 0.35 + i, Math.cos(t * 0.4 + i * 2), 0.9 * snow);
+      }
+      ctx.restore();
+    }
     if (this.w5.petals) {
       const vw = view.x1 - view.x0, vh = view.y1 - view.y0;
       ctx.save();
@@ -931,10 +951,16 @@ export class W5Play {
     void t;
   }
 
-  /** the light of the stage (screen space, after the world is drawn) */
-  drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
+  /** (ENG-LIGHT) a light row's sun or moon in the sky (screen space, after the backdrop, before the world) */
+  drawSky(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
     const row = this.lightView;
-    if (row) drawLightRow(ctx, vw, vh, row, t);
+    if (row) drawLightBehind(ctx, vw, vh, row, t);
+  }
+
+  /** the light of the stage (screen space, after the world is drawn) */
+  drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number, cam?: { x: number; y: number }) {
+    const row = this.lightView;
+    if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam);
     else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;

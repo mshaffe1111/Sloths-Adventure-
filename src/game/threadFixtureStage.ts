@@ -63,7 +63,7 @@ import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
-import { DUSK_TOY, duskToyLayout } from './direct/lightHarness.ts';
+import { CANDLES_TOY, candlesToyLayout, DUSK_TOY, duskToyLayout, HALL_TOY, hallToyLayout, LAMPS_TOY, lampsToyLayout, MOON_TOY, moonToyLayout } from './direct/lightHarness.ts';
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
 import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
@@ -384,6 +384,10 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   pool: { id: POOL_TOY, layout: poolToyLayout, from: '5-1', cfg: { asides: false } },
   // (ENG-LIGHT: the light by his x)
   dusk: { id: DUSK_TOY, layout: duskToyLayout, from: '5-1', cfg: { asides: false } },
+  lamplight: { id: LAMPS_TOY, layout: lampsToyLayout, from: '5-1', cfg: { asides: false } },
+  hall: { id: HALL_TOY, layout: hallToyLayout, from: '5-1', cfg: { asides: false } },
+  moonlight: { id: MOON_TOY, layout: moonToyLayout, from: '5-1', cfg: { asides: false } },
+  candles: { id: CANDLES_TOY, layout: candlesToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
