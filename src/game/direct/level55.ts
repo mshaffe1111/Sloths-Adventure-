@@ -107,7 +107,7 @@ export function build55(s: Setting): DirectLayout {
   });
   beat('2c the baskets', 2900, 4000, {
     // (a hollow in its floor, so the walk to the pot asks something. Two ways out of the basin: a vine back up the near wall, in sight of whoever drops off the first basket, and the pot on past the petals)
-    floors: [bark(2900, 3300, Y.basin), bark(3300, 3500, Y.basin + 145), bark(3500, 4000, Y.basin)], climbs: [{ x: 2924, top: Y.high, bottom: Y.basin }], steam: [{ x: X.basinPot, floor: Y.basin, top: 2270, flip: true }],
+    floors: [bark(2900, 3300, Y.basin), bark(3300, 3500, Y.basin + 120), bark(3500, 4000, Y.basin)], climbs: [{ x: 2924, top: Y.high, bottom: Y.basin }], steam: [{ x: X.basinPot, floor: Y.basin, top: 2270, flip: true }],
     basketRows: [{ from: at(2900, Y.high), baskets: [{ x: 3080, y: 2300 }, { x: 3430, y: 2370 }, { x: 3640, y: 2340 }], to: at(4000, Y.second) }],
     petals: [petal(3140, Y.basin), petal(3400, Y.basin, 100), petal(3660, Y.basin)],
   });
