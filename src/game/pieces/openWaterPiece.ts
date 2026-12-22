@@ -10,7 +10,7 @@ import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
-import { drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawGrayBody, drawMudEdge, stamp, warmOpenWater, type Bed } from '../openWaterArt.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawGrayBody, drawMud, stamp, warmOpenWater, type Bed } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -301,7 +301,6 @@ export class OpenWaterPiece implements StagePiece {
       if (layer === 'under') {
         if (r.kind === 'clear') drawClearBody(ctx, r, v);
         if (r.kind === 'gray') drawGrayBody(ctx, r, v, r.x0, r.x1);
-        else if (front !== undefined) { if (left) drawGrayBody(ctx, r, v, r.x0, front); else drawGrayBody(ctx, r, v, front, r.x1); }
       } else if (layer === 'world') {
         if (r.kind === 'clear') drawClearBed(ctx, r, this.beds[i], t, v);
         if (r.dress) drawStiltDecor(ctx, r.dress, v);
@@ -315,12 +314,10 @@ export class OpenWaterPiece implements StagePiece {
         const p = host.player;
         if (p.y > r.y + 2 && p.x > r.x0 && p.x < r.x1) drawGray(ctx, r, v, Math.max(r.x0 + 26, p.x - 90), Math.min(r.x1 - 26, p.x + 90));
       } else {
-        drawClearFront(ctx, r, this.beds[i], t, v, front !== undefined && left ? front + MUD.edge * 0.5 : r.x0, front !== undefined && !left ? front - MUD.edge * 0.5 : r.x1);
+        drawClearFront(ctx, r, this.beds[i], t, v);
+        if (front !== undefined) drawMud(ctx, r, front, left ? 1 : -1, t, v);
         drawSand(ctx, r, this.beds[i], t, v);
-        if (front !== undefined) {
-          if (left) drawGray(ctx, r, v, r.x0, front); else drawGray(ctx, r, v, front, r.x1);
-          drawMudEdge(ctx, r, front, left ? 1 : -1, v);
-        }
+        drawBankToes(ctx, this.beds[i], v);
       }
     }
     if (layer !== 'front') return;
@@ -366,6 +363,10 @@ export class OpenWaterPiece implements StagePiece {
 
 /** how far in under a bank's face that leans back the bed's sand runs (px), thinning out to nothing */
 const UNDER_FACE = 84;
+/** a wall this low (px) has no lean to run in under */
+const LOW_WALL = 120;
+/** the top of the bank whose `side` stands at x, or nothing's: far up */
+const bankTop = (banks: readonly Platform[], x: number, side: 'left' | 'right'): number => banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6)?.y ?? -Infinity;
 /** the beds' ends against the painted ground: worn off at a shelf's open edge, run on in under a face that leans back, flush to a straight one */
 function fitBeds(r: OpenWaterRow, beds: Bed[], platforms: readonly Platform[]): void {
   const banks = groundBanks(platforms);
@@ -376,13 +377,18 @@ function fitBeds(r: OpenWaterRow, beds: Bed[], platforms: readonly Platform[]): 
   };
   beds.forEach((b, i) => {
     const l = beds[i - 1], q = beds[i + 1];
-    if (l && l.y > b.y) b.endL = true;
-    else if (leans(b.w0, 'right', b.y)) { b.endL = true; b.x0 = b.w0 - UNDER_FACE; }
+    // (the wall over it at that end: another bed's side, or the bank's. A low one, a shelf's bank, stands straight: the sand meets it flush)
+    const upL = b.y - (l ? l.y : bankTop(banks, b.w0, 'right')), upR = b.y - (q ? q.y : bankTop(banks, b.w1, 'left'));
+    if (l && l.y > b.y) b.endL = 'open';
+    else if (upL > LOW_WALL && leans(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; }
+    // (its foot stands over the water's and the sand's end there)
+    if (!l && upL > 0 && upL <= LOW_WALL) b.lowL = b.y - upL;
+    if (!q && upR > 0 && upR <= LOW_WALL) b.lowR = b.y - upR;
     // (between two feet of the same bed, a post narrower than two such ends: one bed runs on through under it)
-    if (l && l.y < b.y && l.w1 - l.w0 < UNDER_FACE * 2 && beds[i - 2]?.y === b.y) { b.endL = false; b.x0 = b.w0; }
-    if (q && q.y > b.y) b.endR = true;
+    if (l && l.y < b.y && l.w1 - l.w0 < UNDER_FACE * 2 && beds[i - 2]?.y === b.y) { b.endL = undefined; b.x0 = b.w0; }
+    if (q && q.y > b.y) b.endR = 'open';
     else if (q && q.w1 - q.w0 < UNDER_FACE * 2 && beds[i + 2]?.y === b.y) b.x1 = q.w1;
-    else if (leans(b.w1, 'left', b.y)) { b.endR = true; b.x1 = b.w1 + UNDER_FACE; }
+    else if (upR > LOW_WALL && leans(b.w1, 'left', b.y)) { b.endR = 'under'; b.x1 = b.w1 + UNDER_FACE; }
   });
 }
 

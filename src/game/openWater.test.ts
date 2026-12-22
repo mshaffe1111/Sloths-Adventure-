@@ -20,6 +20,7 @@ import { MUD_TOY, SWIM_ROW, SWIM_TOY, SWIM_TOYS, twoRow, TWO_WATERS_TOY } from '
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, swimView, type OpenWaterRow } from './openWater.ts';
 import { SWIM, swimStep, type CalmPool, type SwimState } from './swim.ts';
 import { validateStage } from './levelCheck.ts';
+import { paintWater, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PHYS } from './physics.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
@@ -234,6 +235,30 @@ test('the bots pass by swimming: a child, a kid and an expert do; with the skill
     SWIM_SKILL.on = false;
     try { assert.ok(!castRun('expert', 'normal', SWIM_TOY, 1).pass, 'passed with no swimming'); } finally { SWIM_SKILL.on = true; }
   });
+});
+
+test('every picture of the water paints: no number in it is not a number (one that throws keeps the stage from starting)', () => {
+  const real = document.createElement;
+  const canvas = () => {
+    const c = { width: 0, height: 0 } as Record<string, unknown>;
+    const g: object = new Proxy({}, {
+      get: (_t, k) => (k === 'createImageData' ? (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) : (...a: unknown[]) => {
+        a.forEach((v) => { if (typeof v === 'number' && !Number.isFinite(v)) throw new TypeError(`${String(k)}(${a.join(', ')})`); });
+        return { addColorStop: (o: number) => { if (!(o >= 0 && o <= 1)) throw new TypeError(`a colour stop at ${o}`); } };
+      }),
+      set: () => true,
+    });
+    c.getContext = () => g;
+    return c as unknown as HTMLCanvasElement;
+  };
+  (document as { createElement: unknown }).createElement = canvas;
+  try {
+    for (const n of Object.keys(WATER_FRAMES) as WaterFrame[]) for (let i = 0; i < WATER_FRAMES[n].n; i++) {
+      const c = canvas();
+      c.width = WATER_FRAMES[n].w * 2; c.height = WATER_FRAMES[n].h * 2;
+      assert.doesNotThrow(() => paintWater(n, i, c.getContext('2d')!, c), n);
+    }
+  } finally { (document as { createElement: unknown }).createElement = real; }
 });
 
 test('the live game has none of it: no toy opens there, and a pool with no `feel` swims as it always has', () => {
