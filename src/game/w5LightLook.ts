@@ -10,6 +10,7 @@
  * (PASS.sun) before the next sky comes in; the two moods' washes are one fill, of a gradient mixed in WASH_STEPS steps, each made once
  * and kept (PERFORMANCE-RULES 2.3); a dark mood is dark in its backdrop's own strips (`grade`, baked in, free).
  */
+import { drawOpen } from './backdropOpen.ts'; // ENG-W5G
 import { canvasLost } from './canvasLost.ts';
 import type { LightBackdrop } from './scenery.ts';
 import { LIGHT_KIND, lightStem, moodAt, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
@@ -210,7 +211,7 @@ function staySky(ctx: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: numbe
   ctx.save();
   ctx.imageSmoothingQuality = 'low';
   ctx.globalCompositeOperation = how;
-  ctx.drawImage(s.cv, 0, 0, w, h, 0, 0, w * SKY_PX, h * SKY_PX);
+  drawOpen(ctx, s.cv, w, h, 0, 0, w * SKY_PX, h * SKY_PX);
   ctx.restore();
   ctx.imageSmoothingQuality = quality;
 }
