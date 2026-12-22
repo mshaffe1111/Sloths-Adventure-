@@ -1,0 +1,49 @@
+WHAT 4-9 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 4, 193.1 s): 14, 119 s in all, 62% of the level  <- the rule: none but two named rests
+   x 503 -> 1720 (y 2400 -> 2118): 1474 px, 5.5 s; from the start to jump over a drop; in 12 of 12 plays
+   x 3199 -> 4007: 799 px, 6.4 s; from a fern bridge that must be waited for to a fern bridge that must be waited for; in 12 of 12 plays
+   x 4513 -> 5287: 765 px, 2.8 s; from a fern bridge that must be waited for to jump over a drop; in 12 of 12 plays
+   x 11145 -> 14010 (y 1860 -> 1578): 3122 px, 11.7 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 14490 -> 15864: 1365 px, 10.6 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 15913 -> 17293: 1370 px, 10.5 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 17643 -> 20040: 2646 px, 14 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 22008 -> 22782: 764 px, 2.8 s; from gust to gust; in 12 of 12 plays
+   x 24158 -> 26070 (y 1320 -> 1038): 2168 px, 8.3 s; from gust to jump over a drop; in 12 of 12 plays
+   x 26852 -> 27918: 1901 px, 11.4 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 28379 -> 29337: 949 px, 3.5 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 29549 -> 29339: 1396 px, 9.4 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 30092 -> 32100 (y 1050 -> 768): 2264 px, 8.6 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 32227 -> 35620 (y 780 -> 498): 3649 px, 13.7 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0); got there with no put-past 12/12
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-0); got there with no put-past 12/12
+   middle    0 (0-0); got there with no put-past 12/12
+   expert    0 (0-0); got there with no put-past 12/12
+3. THE CRUX: none. Nobody loses a try anywhere.
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 9, 186.9 s): 14, 118 s in all, 63% of the level
+   x 503 -> 1720 (y 2400 -> 2118): 1474 px, 5.5 s; from the start to jump over a drop; in 12 of 12 plays
+   x 3199 -> 4007: 799 px, 5.4 s; from a fern bridge that must be waited for to a fern bridge that must be waited for; in 12 of 12 plays
+   x 4513 -> 5251: 728 px, 2.7 s; from a fern bridge that must be waited for to jump over a drop; in 12 of 12 plays
+   x 11113 -> 14010 (y 1860 -> 1578): 3154 px, 11.8 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 14453 -> 15864: 1402 px, 11.2 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 15904 -> 17237: 1323 px, 10.4 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 17613 -> 20040 (y 1511 -> 1308): 2677 px, 14.4 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 22009 -> 22783: 764 px, 2.8 s; from gust to gust; in 12 of 12 plays
+   x 24151 -> 26070 (y 1320 -> 1038): 2175 px, 8.3 s; from gust to jump over a drop; in 12 of 12 plays
+   x 26197 -> 26423: 1057 px, 7.7 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 26892 -> 27937: 1862 px, 11.4 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 28389 -> 29320: 921 px, 3.4 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 30016 -> 32100 (y 1050 -> 768): 2341 px, 8.9 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 32226 -> 35620 (y 780 -> 498): 3650 px, 13.8 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0); got there with no put-past 12/12
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-0); got there with no put-past 12/12
+   middle    0 (0-0); got there with no put-past 12/12
+3. THE CRUX: none. Nobody loses a try anywhere.
+EXIT 0

@@ -1,0 +1,37 @@
+WHAT 3-2 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 8, 134.7 s): 7, 60 s in all, 44% of the level  <- the rule: none but two named rests
+   x 143 -> 2885: 2732 px, 10.1 s; from the start to jump over a drop; in 12 of 12 plays
+   x 2943 -> 4094: 1305 px, 9.7 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 5731 -> 7528: 1787 px, 12.1 s; from a climb with an animal by it: ocelot to jump over a drop; in 12 of 12 plays
+   x 8981 -> 10419: 1428 px, 8.9 s; from jump over a drop to ocelot; in 12 of 12 plays
+   x 10961 -> 11861: 891 px, 3.4 s; from ocelot to jump over a drop; in 12 of 12 plays
+   x 13307 -> 14449: 1133 px, 8.2 s; from a climb with an animal by it: ocelot to jump over a drop; in 12 of 12 plays
+   x 15909 -> 16772: 863 px, 7.2 s; from a climb with an animal by it: ocelot to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid     1.5 (0-2); got there with no put-past 12/12; where: x 8178-8474 53% (foe:ocelot 9); x 10499-10786 47% (foe:ocelot 8)  <- one spot takes more than half
+   adult     0 (0-0); got there with no put-past 12/12
+   child   1.5 (0-2); got there with no put-past 12/12; where: x 8246-8699 53% (foe:ocelot 8); x 10310-10794 47% (foe:ocelot 7)  <- one spot takes more than half
+   middle    0 (0-1); got there with no put-past 12/12; where: x 10342-10482 67% (foe:ocelot 2); x 8626-8626 33% (foe:ocelot 1)
+   expert    0 (0-1); got there with no put-past 12/12; where: x 8509-8622 50% (foe:ocelot 2); x 10464-10650 50% (foe:ocelot 2)
+3. THE CRUX (kid and adult): x 8178-8474, 9 tries in 24 plays (foe:ocelot 9); 41% through the level  <- not in the last third; 7.2 s after the flag or the put-back
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 1, 130.3 s): 9, 86 s in all, 66% of the level
+   x 143 -> 2875: 2723 px, 10 s; from the start to jump over a drop; in 12 of 12 plays
+   x 2915 -> 4094: 1333 px, 10 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 5538 -> 7551: 2004 px, 14.6 s; from a climb with an animal by it: ocelot to jump over a drop; in 12 of 12 plays
+   x 7591 -> 8319: 719 px, 6.3 s; from jump over a drop to ocelot; in 12 of 12 plays
+   x 8972 -> 10262: 1280 px, 8.4 s; from jump over a drop to ocelot; in 12 of 12 plays
+   x 10757 -> 11879: 1113 px, 4.2 s; from ocelot to jump over a drop; in 12 of 12 plays
+   x 12672 -> 14449: 1768 px, 15.7 s; from a climb with an animal by it: ocelot to jump over a drop; in 12 of 12 plays
+   x 14488 -> 15370: 878 px, 10.4 s; from jump over a drop to a climb with an animal by it: ocelot; in 12 of 12 plays
+   x 15945 -> 16771: 826 px, 6.7 s; from a climb with an animal by it: ocelot to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0); got there with no put-past 12/12
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-1); got there with no put-past 12/12; where: x 8242-8436 75% (foe:ocelot 3); x 10591-10591 25% (foe:ocelot 1)
+   middle    0 (0-1); got there with no put-past 12/12; where: x 10273-10617 100% (foe:ocelot 2)
+3. THE CRUX (every bot): x 8242-8436, 3 tries in 48 plays (foe:ocelot 3); 41% through the level; 12.3 s after the flag or the put-back
+EXIT 0

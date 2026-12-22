@@ -1,0 +1,35 @@
+WHAT 4-3 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 2, 142.8 s): 7, 61 s in all, 43% of the level  <- the rule: none but two named rests
+   x 203 -> 1107: 895 px, 7.8 s; from the start to a fern bridge that must be waited for; in 12 of 12 plays
+   x 5513 -> 7022: 1509 px, 9.4 s; from a fern bridge that must be waited for to on a timed or moving floor; in 12 of 12 plays
+   x 7022 -> 8686: 1655 px, 10.1 s; from on a timed or moving floor to jump over a drop; in 12 of 12 plays
+   x 10352 -> 12465: 2113 px, 15.6 s; from jump over a drop to on a timed or moving floor; in 12 of 12 plays
+   x 12465 -> 13263 (y 560 -> 820): 789 px, 7.4 s; from on a timed or moving floor to a fern bridge that must be waited for; in 12 of 12 plays
+   x 13953 -> 14764: 802 px, 2.9 s; from a fern bridge that must be waited for to on a crumbling floor; in 12 of 12 plays
+   x 15544 -> 16691: 1138 px, 8.2 s; from on a timed or moving floor to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0); got there with no put-past 12/12
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-0); got there with no put-past 12/12
+   middle    0 (0-0); got there with no put-past 12/12
+   expert    0 (0-0); got there with no put-past 12/12
+3. THE CRUX: none. Nobody loses a try anywhere.
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 2, 124.5 s): 7, 51 s in all, 41% of the level
+   x 203 -> 1107: 895 px, 6.3 s; from the start to a fern bridge that must be waited for; in 12 of 12 plays
+   x 5513 -> 7022: 1509 px, 7.9 s; from a fern bridge that must be waited for to on a timed or moving floor; in 12 of 12 plays
+   x 7022 -> 8666: 1635 px, 8.5 s; from on a timed or moving floor to jump over a drop; in 12 of 12 plays
+   x 10352 -> 12472: 2120 px, 12.6 s; from jump over a drop to on a timed or moving floor; in 12 of 12 plays
+   x 12472 -> 13268 (y 560 -> 820): 788 px, 5.9 s; from on a timed or moving floor to a fern bridge that must be waited for; in 12 of 12 plays
+   x 13959 -> 14760: 792 px, 2.9 s; from a fern bridge that must be waited for to on a crumbling floor; in 12 of 12 plays
+   x 15541 -> 16670: 1120 px, 6.6 s; from on a timed or moving floor to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0); got there with no put-past 12/12
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-0); got there with no put-past 12/12
+   middle    0 (0-0); got there with no put-past 12/12
+3. THE CRUX: none. Nobody loses a try anywhere.
+EXIT 0
