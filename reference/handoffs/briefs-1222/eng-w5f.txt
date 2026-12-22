@@ -1,0 +1,19 @@
+ENG-W5F: 5-5'S PIECES, THE ORCHID DARE AND THE TEAPOT WINDS. Role engine, high. Branch t-eng-w5f. New files w5Dare.ts (+ its look). Toys 5-75 to 5-79.
+5-5 in a child's sentence: "Pick the golden orchid if you're brave, but then that resting place is gone."
+1. THE GOLDEN ORCHID POST (row `posts`): a rest post (the flag's job) with a golden orchid growing on it. Reach it and it saves him, like a flag.
+   Standing at it, he MAY take the orchid: a clear choice, never by accident. Choose the gesture from what the game already teaches (a
+   crouch is how he picks things today); walking past, landing on it or waking there never takes it. Taken: the bloom goes into his satchel with a
+   golden shimmer, the post wilts and no longer saves; the save before it is the one he returns to. Lose a life with orchids picked since
+   the last save: decide with me at step 0, my wish: he keeps every orchid he has picked (a present for Meeca is never lost).
+   Easy: a taken post still saves him once more.
+   The level's row of orchids shows as a small count at the exit only, never a meter in play. Save fields: a new one, old saves unharmed.
+2. TEAPOT STEAM (row `steam`): World 5's look for World 4's warm air: a giant teapot's spout at the foot and a rising steam column that lifts an
+   open leaf. THE LEAD'S TWIST: some pots BREATHE: the lid rattles, then the steam pours for some seconds, then rests; the column's top bobs
+   on its breath, so he rides high or low by when he steps in. A steady pot exists too (the teach). The lift itself is the warm air kind's own
+   numbers. Never hurts.
+3. A ROW OF ORCHIDS OVER THE GAP: hanging orchid baskets as small hard landings between glides, at three heights; petals strung on the glide's
+   natural arc.
+4. "IF HE CARRIES ANY": a story hook the level's end can read (true if at least one orchid was taken in this level).
+LESSON stand-ins: 'w5.post' "Rest here. Or duck and take the orchid, and lose the rest." 'w5.steam' "Warm steam! Open your leaf and ride it."
+TOY PROOF asked by name: nobody takes an orchid by accident (every tier, seeds 1-40); every run can finish with all orchids taken and with
+none; a pot that rests never drops him to a life lost without a fair warning he could have read.

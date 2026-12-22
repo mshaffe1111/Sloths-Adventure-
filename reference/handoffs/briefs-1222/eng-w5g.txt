@@ -1,0 +1,23 @@
+ENG-W5G: 5-6 AND 5-7'S PIECES, UNDER THE TABLE AND THE SLEEPERS' CAMP. Role engine, high. Branch t-eng-w5g. New files w5Rude.ts (+ look). Toys 5-50 to 5-54.
+5-6 in a child's sentence: "Creep under the tablecloth, and Dot will do the rude bits." 5-7's: "A whole tree of hiding places, and everyone
+in it sat down for just a minute."
+1. THE LONG TABLECLOTH (row `cloths`): a long low table with a hanging cloth: he creeps under it on the floor (say at step 0 what floor creep the
+   engine has; if none, the smallest honest way to get it: his duck, moving slowly, only under a cloth). Seen from outside he is a bump moving
+   along the cloth, his paws and tail showing at the hem; the player must always know where he is. He can never stand up into the table or be
+   stuck: leaving at either end always works, turning round works.
+2. THE POURING BUTLER (row `butlers2`; the live tray Butler is untouched): a beetle butler over the road who pours tea on a slow three-count you can
+   read (lifts, tips, pours, rests). The pour is a warm stream that makes him sleepy for a moment and sits him down gently, never a heart.
+   THE LEAD'S TWIST: he is SO polite that he follows Pokey's bump along the cloth with the spout, and always a beat late.
+   One butler stands in the path and offers a cup; at the end he BOWS, a real bow, once.
+3. DOT'S TUG (row `tugs`): a marked drawer (a ribbon on its knob) or a marked cloth. Pokey stands still near it about 0.8 s, Dot looks at him,
+   sighs, flies over and yanks: the drawer comes out as a hard step, or the cloth whips off and the bare table is a safe step. It stays out until
+   he respawns before it. Never needed twice; never pulls it out onto him. A child who never stands still still finds it: Dot goes by herself
+   after a wait near it on Easy, and hints on Normal.
+4. THE POT WITH A TAG: a readable tag ("Mr. Pokey") on a warm pot. The table's card row may do it.
+5. THE SLEEPING SOLDIER (row `sleepers`): a World 4 soldier eagle asleep in a soft chair, cup halfway up, breathing; dressing, no touch, never wakes.
+   Four in a ring for the camp, with ONE EMPTY CHAIR that can hold the blanket note under a pink bell (finds.ts w5_note; the note lifts into
+   Dot's claws when Pokey stands still beside it: the stand-to-find rule).
+6. THE TREE WITH THREE WAYS UP: read only: can one layout hold a net, a vine and boughs side by side, each coming back to one trunk, with the
+   camera right in both shapes and no bot lost? Prove it with a toy of two storeys. If something is missing, build the smallest thing.
+LESSON stand-ins: 'w5.cloth' "Duck, and creep under the cloth." 'w5.tug' "Stand still by the ribbon. I'll do it." 'w5.pour' "He pours, then
+rests. Go when he rests."

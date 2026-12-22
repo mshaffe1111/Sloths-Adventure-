@@ -1,0 +1,16 @@
+SCOUT-W6: WORLD 6, THREE GAMES FOR EVERY LEVEL. Role research, high. Branch t-w6-scout. Design only.
+BASE: main db5991b365c2410e8af774c5fe2ec930d96f5807.
+MATT'S WAY (12-20, verbatim): "I want to know 3 games that is potentially for each level. Why we're picking those. I will then tell you which ones I
+like." You are the fresh eyes: decide for yourself.
+READ: `git fetch origin claude/practical-hopper-ddpvwh`: reference/handoffs/briefs-1220/w5-scout.txt (the same job for World 5: follow its bar and page
+shape), reference/design/v2/w5-plan.md (what World 5 becomes, so World 6 does not repeat it) and w4-mix.md; branch t-w5-scout 39439555b,
+reference/design/v2/w5-scout.md (the model); PLATFORMER-100-MATT.md (his list of games); src/game/storyWorlds.ts and storyBosses.ts for World 6's
+story, its place, its creatures, its boss; the live 6-1 to 6-9, played on the page with your own eyes.
+DELIVER reference/design/v2/w6-scout.md: first ten lines on World 6 (its story turn, its feeling, the ONE rule its whole world could teach a child, as
+"bark is safe, soft puts you to sleep" does for World 5: give three candidate rules, your favourite first). Then for each of 6-1 to 6-9: three
+games from his list, each with the one moment in it worth borrowing, what it becomes with Pokey and Dot HERE, why it fits this place in
+the story and the ramp, and what it needs that the engine lacks. One sentence a child could say per level. No game twice as a first choice, none
+of World 5's nine picks as a first choice. No level that is a list of obstacles: each has one idea that grows and turns.
+Also 6-10's boss in one paragraph: what it asks of a player that the nine levels taught.
+Facts about other games: only what you are sure of; look it up where the network allows, and mark what you could not check.
+BUDGET 1 h 30.

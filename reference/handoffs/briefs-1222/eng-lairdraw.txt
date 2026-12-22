@@ -1,0 +1,11 @@
+ENG-LAIRDRAW: THE BOSS LAIRS DRAW TOO MUCH EACH FRAME, AND NO BOT CAN BEAT SOME OF THEM. Role engine, high. Branch t-eng-lairdraw.
+BASE: main db5991b365c2410e8af774c5fe2ec930d96f5807. READ: ENG-DRAW59's REPORT (branch t-eng-draw59 78013142f, reference/qa-reports/ENG-DRAW59/),
+its list for 5-10, 6-10, 9-10, 10-10, and how it fixed 5-9.
+JOB 1: bring each lair's per-frame drawing under the rule in PERFORMANCE-RULES.md: what is drawn each frame that could be drawn once and kept.
+Pixel-same is the bar: stills before and after, both shapes, at the same tick, difference named. A frame result is its ratio, the bar and PASS or
+RED, with a readback closing each timed render. Memory named too: a kept picture costs memory on a small phone.
+JOB 2 (read, then tell me before you build): every bot tier fails 1-10, 2-10, 3-10 and 4-10, 0 of 40. Is it the bots, who were never taught to fight,
+or is a boss too hard for a child? For each boss: what the player must do in one sentence, where the bot stops, how long a run is, what an 8-year-old
+would not understand. Your judgement, from playing it on the real page and looking. Matt plays these himself, so be exact.
+THE BAR: tests with plants for every kept picture's refresh; drawcheck on the four; the lock 102/102; tsc; files importing what you touched.
+BUDGET 3 h.

@@ -1,0 +1,21 @@
+ART-W5C: WORLD 5'S PAINTING DAY. Role art, high. Branch t-art-w5c.
+BASE: t-art-w5props 075224679 (paste the full hash from git) and bring in t-art-w5sleepy bb58c8024 (its reference/art/w5-sleepy folder).
+READ: both lanes' REPORTs whole (they hold the recipe that works, the traps, and the exact create line); reference/art/HF-SPEND.md and w5-plan.md
+on claude/practical-hopper-ddpvwh; the briefs eng-w5c to eng-w5h in reference/handoffs/briefs-1222/ (what each piece is and does).
+YOU MAY CALL HUGGING FACE, with these limits: at most TWO sandbox creates today, each waits for Matt's own tap on your screen; never re-ask by yourself:
+if one is refused or times out, tell me. At most $9 for the day. The token goes only through --forward-hf-token; never printed or written.
+No bucket mounts (403). Bring files back by cat, with md5.
+CREATE 1, as soon as its list is ready, target 10:15 AM ET; tell me "READY FOR THE TAP" BEFORE you call create, and wait for my word, because Matt has to
+be there: (a) SLEEPY STEP 1B exactly as its REPORT says (bar: line luminance 70 or more, dark band 0 to 1 px); then (b) 5-2 and 5-3's set: the
+polite armchair (idle, bow, mid-hop, frozen-silly, side on, seat and hard wooden back clear; two colours), a long dining table piece that repeats, the flat
+cushion, sugar cube, jelly (rest, squashed, stretched), cookie ledge (whole, cracked, crumbs), cream bed, icing slope piece, cake hill, sleeping beetle
+(two breaths), giant fork, spoon and teapot for the far layer, the hanging ribbon.
+CREATE 2, early afternoon: leaf pad (bud, half, open, closing), the golden orchid post (blooming, taken), hanging orchid basket, teapot spout and lid, the
+long tablecloth (hem, middle, his bump, whipped off), butler pouring (lift, tip, pour, bow), the drawer (shut, out), sleeping soldier in his chair, the
+moonflower (closed, half, open), petal step and bark step, a room door, a pink half-closed orchid, the hedge mouth, Dot's wing to her pouch.
+HOW: each piece's drawn size comes from its engine lane (they send me lists; I pass them on); until then size against Pokey, 89 px. Side view, one light
+from the upper left, World 5's own colours (rose, lilac, cream, gold; bark brown is the safe colour; SOFT things look soft and SAFE things look woody: a
+child must tell them apart at a glance), no text painted, no black outlines, flat plain background for a clean cut. Three seeds a piece.
+AFTER: contact sheets to me with your pick and what is wrong with it; I choose; then cut into one atlas a batch (w5-feast.webp, w5-web.webp) with
+rects.json, measured standing tops, catalog rows; sizes under the loading rules in PERFORMANCE-RULES.md. Each engine lane takes its frames by name.
+Log every create (time, id, minutes, cost) as rows for HF-SPEND.md in your REPORT.

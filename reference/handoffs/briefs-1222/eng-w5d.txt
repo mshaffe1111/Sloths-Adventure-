@@ -1,0 +1,18 @@
+ENG-W5D: 5-3'S PIECES, THE FEAST AT BUG SIZE. Role engine, high. Branch t-eng-w5d. New files w5Feast.ts (+ its look). Toys 5-65 to 5-69.
+5-3 in a child's sentence: "I'm as small as a bug on a giant tea table, and I mustn't eat ANYTHING."
+Most of these are kinds the engine already has with a new look and one new thing each. Say at step 0 which kind carries each.
+1. SUGAR CUBE: a hard step, stackable (stairs up a cake hill). 2. CREAM: soft ground (SOFT exactly).
+3. WOBBLY JELLY: the bounce kind as a BRIDGE of 2 to 4 jellies; landing on one sends a wobble along to the next (it squashes, the next swells),
+   and a hop taken as the swell arrives goes a little higher. The road never needs the higher hop; a hidden petal may.
+4. COOKIE LEDGE: the crumbling kind: it cracks where he stands, crumbs fall, then it breaks; whole again on respawn and after a wait.
+5. ICING SLOPE: a long slide (4-7's wet-moss slide kind if it can be laid as one; no water spray).
+6. SLEEPING BEETLE: a snoring shell that rises and sinks a few px on its breath; hard, safe to stand on, never wakes, never hurts. The live
+   beetle's look, asleep.
+7. THE SNIFF: a cake he bumps stops him: he leans in and sniffs, Dot tugs him back half a step, he goes on. Under 1.2 s, once per cake, never
+   in the air, never beside an edge, never twice in a row; he never eats. It must feel funny, not like a stop sign: at most four a level.
+   Today's cake that is EATEN and makes him slow (CAKE in w5Kit.ts) is not used in the new levels.
+8. THE HANGING RIBBON: a climb (vine kind) with a ribbon's look, ending on a ledge.
+9. THE BIG TABLE: tablecloth ground that runs into the distance, and a far layer with a fork, a spoon and a teapot standing like towers (slow
+   parallax, dim enough that nobody jumps at them). Frame budget first: say what it draws.
+LESSON stand-ins: 'w5.jelly' "Jelly! Bounce along it." 'w5.cookie' "Cookies crack. Don't stand about." 'w5.sniff' "Pokey. No."
+TOY PROOF asked by name: jelly bridge from every start speed; nobody is stranded by a broken cookie; the sniff can never cause a fall.

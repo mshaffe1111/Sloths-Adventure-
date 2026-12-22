@@ -1,0 +1,41 @@
+COMMON (every 12-22 lane reads this once, then its own brief). The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message).
+- RULES: `git fetch origin ccr-30301e37-pzupmq` (FETCH_HEAD 5c09515282c38db728ad5e0bc810ca6fdee7a08c): reference/RULES.md and your card
+  (reference/cards/engine.md, level.md or release.md); reference/PERFORMANCE-RULES.md and STAGE-RULES.md if you build something played.
+  The "laws" your start text prints and main's CLAUDE.md were retired 12-03.
+- Times come from `TZ=America/New_York date '+%-I:%M %p'`, run right before you write them. Hashes are pasted from git's own output.
+  A still or log is pushed before you name it. Say CHECKED (you saw it) or REPORTED (somebody said so).
+- The lead's messages reach you ONLY through ReadNotifications: call it after every checkpoint and before every run over 5 minutes.
+- Every commit subject carries [skip ci]. Push only to your own branch, early and often: the machine can restart. No pull request.
+- Call no Hugging Face tool unless your brief says so; its token is never written anywhere. No helpers of your own. Stop only programs
+  you started. No identifier of the model you run on in anything you push (the commit trailer excepted).
+- INHERITED = red on live main db5991b365c2410e8af774c5fe2ec930d96f5807, run alone, same name. Anything else red is an OPEN FAULT: tell me.
+  No test is loosened, skipped, deleted or re-pinned to get green.
+- Long runs: slice them over the machine's cores and run the slices at the same time; never fewer checks, never more load than cores.
+- WAITING ON ME: after your plan, go on with the part you are sure of. If a design does not work in the engine, stop THAT part, tell me what
+  and why with your better idea, and go on to the next part. I answer within minutes.
+- YOUR EYE COUNTS. A brief gives the idea and the bar, not every number. If you see a way to make it more fun for a child in the same time,
+  say so in your plan in two lines. Look at your own stills before you send them and say plainly what looks rough.
+- CHECKPOINTS: start line (time, base, `git ls-remote origin refs/heads/<branch>`); plan by 25 min; each part done, with counts and still
+  paths; final. REPORT: reference/qa-reports/<LANE>/REPORT.md, one page: state and exact next step on top, what changed (file:line), the
+  bar with counts copied from logs, owed, found-not-mine, hours. When I say stop: push, write the next step, stop your programs, stop.
+
+FOR THE SIX WORLD 5 PIECE LANES (ENG-W5C to ENG-W5H), also:
+- BASE: t-eng-w5base 8b4c8a2d01f2ab560a66e9d531752d6c837e1c88 (soft ground, stumps, trolley, glide-in, props, beds, orchids, carving,
+  table, bloom, firefly). FROZEN: never change those pieces. Its guide: reference/qa-reports/ENG-W5B/REPORT.md, "For the level builder".
+- The design: `git fetch origin claude/practical-hopper-ddpvwh`, reference/design/v2/w5-plan.md (the world's rulings, your levels' sections).
+- SIX LANES BUILD AT ONCE AND ARE JOINED TODAY. Your piece's rules and drawing go in YOUR OWN NEW FILES (named in your brief); in shared
+  files (lay.ts, w5Play.ts, w5Kit.ts, w5Look.ts, w5Lines.ts, dotTips.ts, engine.ts, firsttimer.ts, threadFixtureStage.ts, inventory) add only
+  the few hook lines, in one block marked with your lane's name. Toy stages only from YOUR numbers. No shipped stage may move.
+- THE WORLD'S ONE RULE: bark, wood and stone are safe forever; soft droops his eyes and, if he stops, sits him until he wiggles. Reuse SOFT and
+  stepSoft exactly. Nothing in World 5's own pieces costs a heart by itself; falls cost what falls cost.
+- ART: the lead's lane ART-W5C paints today. Until its atlas lands use NAMED STAND-INS from art already in the game, listed under OWED,
+  each drawn at the size your piece needs against Pokey (89 px) and through ONE lookup, so the painted frame drops in by name. Never
+  code-draw a major look. By your plan checkpoint, send me the frame list: name, size in px, states, what stands on it.
+- WORDS: the lead's. Use the exact stand-in lines in your brief; each held in one place.
+- A PIECE IS DONE when: a data row in lay.ts with a faults function that THROWS on a bad placement; its first-appearance lesson; every bot tier
+  passes its toy, seeds 1-12, both settings (a skill where one is needed); a planted fault turns each new check red; stills upright 390x844
+  and sideways 844x390 at 2x of every state; drawcheck on the toys; its cost per frame named.
+- THE BAR on one final head: tsc; generalitycheck; toys `bad 0`; the lock against the base: 102/102 unchanged; your own tests and the test files
+  that import a file you touched, one process each, the gen2 bot files excepted (list them; the join runs them).
+- "For the level builder" heads your REPORT: each piece, one row of data, its limits, what must never be set.
+- BUDGET 3 h from your start line, hard stop 4 h. The level that uses your pieces starts the hour you finish.

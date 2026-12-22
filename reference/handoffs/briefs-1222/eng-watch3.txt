@@ -1,0 +1,14 @@
+ENG-WATCH3: DOT WATCHES WHERE HE IS GOING, AND TIPS THAT DON'T TREAD ON EACH OTHER. Role engine, high. Branch t-eng-watch3.
+BASE: main db5991b365c2410e8af774c5fe2ec930d96f5807 with MIDPLAY's five commits (42c6f04e6, 71d05dbba, 7dbeba09e, 1e71434f3, decb7bceb) and 16d9d4f9d
+brought on (branches t-eng-midplay and t-eng-midplay-b; read ENG-MIDPLAY-B's REPORT, whole). First commit = that, alone, its own tests green.
+JOB 1, THE WATCH (RULED 12-21 4:37 PM, item 4 of that REPORT): Dot's danger watch leans the way he FACES: 212 px ahead and 168 px behind his
+middle. The lesson cards' safe-to-stop takes the same lean. First settle an animal's middle engine-wide: the kick reads e.x + e.width / 2, the shadow
+e.x; one reader, every caller. Compare with the LIVE game on every stage with an animal: which warnings and cards move, by stage, and is each
+move better for a child?
+JOB 2, THE CARDS (0.10.17's known fault): a wayside story line must not start when a first-time lesson is due inside its reading time; and card
+timers run on the game's clock, never the wall clock (way.4-7 was cut by the first climb tip and came back; reference/qa-reports/REL-49/,
+BISECT.txt c5ddc7285). Prove it with a slow machine: the same play at full speed and at a third of it says the same lines in the same places.
+Also: only the last hint due in one frame is said today: queue the others.
+THE BAR: tests first, red then green; plants; the lines trace on every direct level (3-2 to 4-8), kid Easy and adult Normal: each line once, whole;
+castBots on ten levels, seeds 1-12, rows beside the base's; the lock 102/102; tsc; the files touching the guide and the cards. BUDGET 3 h.
+It ships in the release after 0.10.18.

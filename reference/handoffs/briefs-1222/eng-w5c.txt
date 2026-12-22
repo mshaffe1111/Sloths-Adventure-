@@ -1,0 +1,18 @@
+ENG-W5C: 5-2'S PIECES, THE POLITE CHAIRS. Role engine, high. Branch t-eng-w5c. New files w5Chairs.ts (+ its look). Toys 5-60 to 5-64.
+5-2 in a child's sentence: "The chairs creep up when you're not looking. Never sit down!"
+1. THE FOLLOWING CHAIR (row `chairs`): an armchair on a set stretch of hard floor. It lives on ONE SLOW BEAT the whole room shares (a small bob
+   you can see and hear; about 1.1 s; say your number). As he passes it BOWS. If he dawdles it shuffles after him, one hop a beat, always slower
+   than his walk. THE LEAD'S TWIST (grandmother's footsteps): when Pokey FACES it, it freezes in whatever silly pose it was in and pretends to
+   be furniture; when he turns away, it creeps again. A chair caught mid-hop comes down first, then freezes. It never leaves its stretch, never
+   pushes him, never pins him against a wall or an edge, never comes under a landing he is already falling to.
+   Its SEAT is soft (SOFT exactly: he sits, wiggles, is popped off the way he came). Its wooden BACK's top is hard: a safe step.
+   Walking into the front = he sits. Jumping it, or standing on its back, is safe. While he is sat, that chair and the ones near hold still.
+2. THREE IN A ROW: chairs on one stretch or side by side keep the beat together and never overlap; two may not close on him from both sides
+   (prove it: from every spot on the stretch he can always leave on foot or by one hop).
+3. THE DINING ROOM: long tabletops and tall chair backs as hard steps at three heights, laid by rows; a seat between two backs is the trap. Reuse
+   what the maker has for solid wood; new only what is missing.
+4. A CUSHION BOUNCE over a gap (the bounce kind; one beat on soft is fine, and he never sits on a bouncing one).
+5. THE NAPKIN CARD (an end card that says "The cakes are fresh."): the table's card row probably does it; confirm.
+LESSON stand-ins: 'w5.chair' "That chair moved. Look at it and it stops." 'w5.back' "The wooden back is safe. The seat is not."
+EASY: fewer hops a beat, a longer freeze after he looks away. TOY PROOF asked by name: a child who walks right through without stopping is
+never caught; a child who stops with his back turned is caught at most once and learns why; no chair ever costs a heart.

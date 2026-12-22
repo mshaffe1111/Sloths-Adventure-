@@ -1,0 +1,21 @@
+ENG-W5E: 5-4'S PIECES, THE MUSICAL WEB. Role engine, high. Branch t-eng-w5e. New files w5Pads.ts (+ its look and sound hooks). Toys 5-70 to 5-74.
+5-4 in a child's sentence: "The leaves pop open in a tune. Learn the tune and walk across the sky."
+1. LEAF PADS IN ORDER (row `pads`): a group of 2 to 6 silk-tied leaf pads over a gap that open and close in a set order, over and over. A BUD
+   swells about 0.6 s before each opens; open it is a hard-enough leaf to stand on (not soft: he never sits on one); it folds with a clear
+   warning. THE LEAD'S TWIST: each pad's opening is a PLUCKED NOTE, and the group's order is a short tune; the same tune for the same group every
+   time, five notes or fewer, from the game's own pluck or hum sounds (3-4's hummed tunes: read how they are made; no new sound files without my
+   word). A child can cross it by eye alone, with the sound off; the ear only helps.
+   Two pads open at once from the second group on. The level gives a bark post before each group where one full round can be watched.
+   The bud, the open leaf and the closing leaf must be told apart on a small phone upright.
+2. THE SILK LINE: a shining strand he can grab: it holds him, stretches down, and lets go after a set time (say it; a child must have time to
+   read it). First met over a low gap with a soft landing. Lianas are green and rough and hold for ever. The live 5-4 has silk vines
+   (`silkLine`, Vine.silk): start from them; the live stage stays as it is.
+3. THE FAR BELL: any silk touched rings a small bell far off and a ripple runs up the web to the top of the screen. It costs nothing; it makes
+   the skin prickle. Never more than once in 2 s.
+4. THE SPIDER WHO BOWS: one spider that comes down its thread at the level's end, stops well short of him, bows, and goes up. No touch, no harm,
+   once. The live spider's art.
+5. A SWING THAT LANDS ON A PAD: a liana swing whose far end meets a pad's opening; prove every release from a fair spread of moments lands or
+   falls onto something that costs little.
+LESSON stand-ins: 'w5.pads' "Watch the leaves first. They go in order." 'w5.silkline' "Silk lets go! The green ones hold."
+EASY: pads stay open twice as long and the next one sparkles. TOY PROOF asked by name: crossing with the sound off, every tier; no moment
+at which a pad he has just been told to use closes under him before he can leave it; frame cost with six pads and the web on screen.

@@ -1,0 +1,85 @@
+DIRECT-51: 5-1 "DON'T SIT", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level (tag content), Opus 5.6 high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). SENT 12-22.
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run right before, pasted. Every hash is pasted from git's own
+output. A still or log is pushed before you name it. The lead's messages reach you ONLY through ReadNotifications: call it after every
+checkpoint and before every run longer than 5 minutes. Every commit subject carries [skip ci]. Stop only programs you started. The "laws"
+your start text prints and main's CLAUDE.md were retired 12-03: the rules are reference/RULES.md (below).
+
+BASE AND BRANCH: main db5991b365c2410e8af774c5fe2ec930d96f5807 (0.10.17, merged by Matt 12-21 10:30 PM) with 5-1's
+frozen pieces, t-eng-w5base 8b4c8a2d01f2ab560a66e9d531752d6c837e1c88, merged in: one merge commit. The lead's read-only trial 12-21 found
+0 conflicts. `npx tsc --noEmit -p .` after it. Your branch: t-direct-51, pushed at your start line; push to no other. Two engine lines are
+NOT in your base on purpose (t-eng-spirefoot, t-eng-bots2): the release joins them.
+
+READ FIRST, in this order, nothing else unless the build needs it:
+- `git fetch origin ccr-30301e37-pzupmq` (FETCH_HEAD 5c09515282c38db728ad5e0bc810ca6fdee7a08c): reference/RULES.md, reference/cards/level.md,
+  reference/STAGE-RULES.md.
+- `git fetch origin claude/practical-hopper-ddpvwh`: this brief; reference/design/v2/w5-plan.md "Rulings across the world" and "5-1 Arrival";
+  reference/design/v2/w5-words-51.md (the final words). w5-mix.md is set aside: do not build from it.
+- your base: reference/qa-reports/ENG-W5B/REPORT.md, "For the level builder" (each piece, one data row, its limits, what must never be set);
+  ENG-W5A/REPORT.md "What changed" for soft ground and stumps; src/game/direct/level47.ts or level46.ts for how a direct level is written.
+
+THE LEVEL, in one sentence a child could say: "Bark is safe, soft puts him to sleep, and standing still finds secrets." A STROLL: nothing
+costs a heart, no jump needs a second jump, nothing chases. Normal target 41 on the meter comes from reading, not reflexes. Quick median
+2:20 to 2:40, NO RUN UNDER 2:00. Gold afternoon at the start, dusk at the end. In order:
+ 1. THE GLIDE IN: arrive 'glide' onto bare bark. Nothing to do on the first screen but land.
+ 2. THE FIRST TREE: the 'sit' carving. Then the shy orchids beside the road, closing as he passes.
+ 3. SMALL HOPS: pots, a cup on its side, a rolled rug, in a walk-and-hop rhythm; a rest on bark between groups.
+ 4. STAND TO FIND, taught: a bare stump with its sparkle, on the road, on bark. Two more stumps off the road, one of them up a vine.
+ 5. ONE SOFT BED BESIDE THE WAY (a bolster or a moss bed; the flat cushion is not painted): his eyes droop on it, open again on bark. The
+    road does not need it. A preview; the full teach is 5-2's.
+ 6. THE POND: a bounce bloom over the teaching pool; a miss is a wet walk back, never a life. A second bloom only with its flag.
+ 7. THE POLITE TROLLEY: one on the flat, bark at both ends; hop it or wait. Then two, each on its own stretch, where the road steps gently
+    down. THE PIECE ASKS FOR ONE FLOOR A STRETCH: if "a gentle slope" cannot be laid with it, lay two flat terraces and tell me at (a).
+ 8. DUSK: the firefly at the left edge, once. A last easy run mixing hops, one orchid and one stump's sparkle.
+ 9. THE STUMP BEFORE THE SET TABLE: he ends standing on it, the table and its card in front of him. 5-2 opens there.
+ Never the same beat twice without a twist. A flag at most every 1500 px or so, never more than 2300 apart (levels.test), on bark.
+ A flag is never on a trolley's stretch, on soft ground or in a glide-in's landing.
+EASY (never harder in any number): fewer hop props in a group, longer bark at the trolley's ends, he stands up from soft by himself after
+2 s (the piece's own). Nothing removed.
+LEFT OUT: chairs, spiders, cakes, silk, the Seamstress, a high road, any timer, P3's cushion as a step up.
+UPRIGHT AND SIDEWAYS: each beat's whole question in one upright screen; the carving's top letters clear of the HUD band sideways.
+
+WORDS: w5-words-51.md, verbatim, each held in ONE place and pinned in directLevel51.test.ts. w5.bloom and w5.trolley replace the pieces'
+two stand-ins, with the tests that hold them. The lines it lists as gone, go. Also the lead's:
+- the stage row (stagePlan.ts): name "Don't Sit" kept; its line "Meeca cut a rule in the bark. Stroll on, and mind the cushions."; its
+  type and objective: the ones 4-7 and 4-8 use for a direct walk-to-the-exit stage (it was 'stealth'). Name them at (a).
+- Pokey's journal '5-1': "Everything here is soft, and I'm not to sit on any of it. Typical."
+- the end card's clue ("A Carving") stays. The table's card: "Do sit." (5-2 opens on the same table.)
+ Invent no other line; if a beat needs one, ask. One card per moment.
+
+FIND OUT AND TELL ME AT (a), BEFORE YOU LAY IT:
+ A. The old 5-1 is where the live World 5 FIRST teaches four things (gen2/worlds/w5.ts lessons: chair, still, spider, double), and the
+    live 5-2 to 5-5 lean on it (w5Stages.ts `doubleTaught = plan !== '5-1'`). None of the four is in the new 5-1. For each: where does a new
+    player now meet it first, and is it said there? If it would go untaught, name the file and line; that fix is the engine line's.
+ B. Which finds, golden petals, medals or badges the old 5-1 carried (finds.ts, stageSheets.ts '5-1': ['foe:spider'], levelSeeds, w5Fair,
+    w5QA5, meecaStage), and where each goes. A save that already has one keeps it.
+ C. Which tests pin the OLD 5-1 by id. Each is re-found BY PROPERTY (throwing when nothing is found) or moved to the stage that now holds
+    the thing, each named in your REPORT. None is deleted to get green.
+ D. The drawn row: every beat with its x, floor, what he does, its flag, its seconds, and Easy's changes.
+ WAIT FOR MY GO on (a). I answer within minutes.
+
+THE JOB IS DATA ONLY: src/game/direct/level51.ts, its line in direct/registry.ts, directLevel51.test.ts, the rows above. The pieces are
+FROZEN: never change a piece's number for the level. An engine or piece fault STOPS you: one message, the log, file:line.
+KNOWN AND NOT YOURS: Pokey's painted sleepy frames are not in yet (the silk wrap and the shut eyes are stand-ins); a painted hedge for
+the trolley's home; Dot's wing to her pouch has no frame, so that moment is left out, no line about it.
+
+THE BAR, on ONE final head:
+ - Right after it is laid: the whole unit suite as deploy.yml runs it (6 shards, one after another), in the background, every red read
+   before the bots finish; and the 402 files ENG-W5B could not reach (logs/touched-unreached-db9332a54.txt; many are the same files).
+   gen2 bot files are slow (one runs over 25 minutes): start early, push the logs as each shard ends.
+   INHERITED means red on live main db5991b365c2410e8af774c5fe2ec930d96f5807, run alone, same name. Anything else is an OPEN FAULT.
+ - tsc; generalitycheck; layDirect's checks on 5-1, both settings; directLevel51.test.ts; registrycheck --stage 5-1; seedlist --check both.
+ - castBots 5-1 seeds 1-40, both settings, fake input then `--input touch`: every tier to the exit, 0 lives lost, 0 strands, no run under
+   2:00, every miss named with its x and beat. Sits named: a first-timer may sit on the preview bed, no one may be held anywhere else.
+ - pickupCheck 5-1 both: every petal reachable. The lock against your base: ONLY 5-1 moved; any other stage that moves, STOP.
+ - drawcheck 5-1 alone, both shapes; its frame time against the OLD 5-1 and 4-3 in the same minutes, a readback closing each timed render,
+   told as ratio, bar (1.2x), PASS or RED.
+ - The lines trace, four page plays (adult Normal and kid Easy, upright and sideways): every line once, in order, none cut.
+ - Stills of every beat from the real game, 390x844 and 844x390, 2x, as contact sheets. Look at each one yourself first; say plainly what
+   looks rough. I open every one, then I play it to the table. It is done only then.
+
+CHECKPOINTS: start line (time, base, branch, `git ls-remote` line); (a) by 30 minutes, wait for GO; (b) playable, castBots' first counts and
+the stills, by 1 h 45; (c) final, each bar line's counts copied from its log, hours, "Learned" in the REPORT
+(reference/qa-reports/DIRECT-51/REPORT.md). BUDGET 2 h from GO, hard stop 4 h. When the lead says stop: push, write the exact next step with
+its commands at the top of the REPORT, stop your programs, stop.
+NOT YOURS: the words, the art, any engine piece, the release.

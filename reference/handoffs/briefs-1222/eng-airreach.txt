@@ -1,0 +1,15 @@
+ENG-AIRREACH: THE LEVEL CHECK'S AIR BOUND IS TOO STRICT (it holds 4-9). Role engine, xhigh. Branch t-eng-airreach.
+BASE: t-eng-bots2 289d0581613e50bb75a51dd003265c54d299ab54 (4-9's line with yesterday's bot and climb fixes).
+READ: ENG-BOTS2's REPORT on that base (the "OPEN FAULT" and tierBots rows) and its logs/tierBots-1-1/ lists.
+THE FAULT: commit 1726d31af gave the level check an air rule (levelCheck.ts:647-660 airReach; airPath.ts Flood.spans). On 1-1 it drops 330 links:
+202 are buried steps (right to drop), 125 were not done in about 82,000 flights, 3 are REAL jumps (Easy doubles over 277 to 287 px). It is 36 to
+54 px short. It refuses; it has never let a bad jump in. tierBots.test is red by it: 11 of 200 runs on 1-1.
+RULED: the bound is FLOWN on the engine's own air step (doubles included, take-off as late as a late press still jumps), no added pad. Then,
+and only then, the tierBots runs that STILL move are re-recorded, each named with its cause.
+THE BAR: 1. The 3 real links are in; the 202 buried ones stay out; each of the 125 is flown again by the new bound and named in or out.
+ 2. A new test: the bound against flown jumps on both settings, both ways, over a spread of gaps and heights: never refuses a jump the engine
+    makes, never allows one it cannot; plants red both ways.
+ 3. Every shipped stage's level check, layouts 1-16, both settings: which links come or go, by stage. The lock, against your base AND against
+    live main db5991b36: did 1726d31af or your fix move any live layout? A moved live layout: STOP and tell me.
+ 4. tierBots.test green; spireMoves 16/16; every test file importing levelCheck.ts or airPath.ts green.
+BUDGET 1 h 30. The release lane (REL-50) is waiting for your hash.

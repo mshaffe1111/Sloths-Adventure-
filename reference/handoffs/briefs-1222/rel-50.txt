@@ -1,0 +1,19 @@
+REL-50: RELEASE 0.10.18, 4-9 AND WORLD 4 COMPLETE. Role integration, xhigh. Branch release-0.10.18. Card: reference/cards/release.md.
+READ: reference/handoffs/briefs-1221/rel-49.txt (yesterday's release brief: its bar, its order, its PR-BODY are your model) and
+reference/qa-reports/REL-49/ on main; STATUS.md "Tuesday", item 3, on claude/practical-hopper-ddpvwh.
+WHAT GOES IN, each a merge commit named by lane and hash, onto main db5991b365c2410e8af774c5fe2ec930d96f5807:
+ M1 now: t-eng-spirefoot 77bac77b2 and t-eng-bots2 289d05816 (0 conflicts in trial). M2 when I give the hashes: ENG-49REDS, ENG-AIRREACH, and
+ ENG-BOTS2's eaten jump. Nothing else. World 5 is not in this release.
+START AT ONCE ON M1 with what does not depend on M2: tsc; the 9 walkers outside the suite; registrycheck --stage 4-9; ENG-LOADFAST's owed runs
+(`STAGES="1-1" tools/barc2.sh 20` rotated, the CI shard like for like; check-7 arcs); 4-9's page plays, both shapes, both settings; gen2/darkBots.test.ts
+(the one file the lead's run never finished: over 15 minutes, start it first); the version bump, "What's new" from the lead, the PR body.
+Every slow file you find by name in reference/qa-reports/LEAD-JOIN-49/results.txt (seconds per file): use it to balance your slices.
+ON THE FINAL HEAD, ONCE: the whole suite exactly as .github/workflows/gates.yml and deploy.yml run it, sliced over your cores; the lock against
+LIVE main: 4-9 is new, every other stage must be unchanged or named with its cause and my ruling; drawcheck, frame ratios, soil seams, the lines trace
+for 4-9; the APK's build inputs untouched or named.
+Then the test-link build for me to play (python3 tools/testlink/build.py; give me the branch hash: I publish it). I play to her door and check the
+words. The PR is mine, only after Matt says "push".
+What's new (final words): title 'Round and round her tower'; items: 'New stage: her tower turns as I climb it. Round and round, all the way to her
+door.' / 'At the top of a vine, I step onto the ledge I was heading for.' / 'A jump right beside a vine always jumps now.' Check each against the
+game's length and line rules; if the eaten jump does not make it, the last line goes.
+CHECKPOINTS: start; M1 pushed; M1's runs; M2's head; final counts. BUDGET 4 h in all, most of it machine time.

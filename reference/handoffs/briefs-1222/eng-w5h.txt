@@ -1,0 +1,23 @@
+ENG-W5H: 5-8 AND 5-9'S PIECES, THE BREATHING VALLEY AND THE ONE-SCREEN ROOMS. Role engine, high. Branch t-eng-w5h. New files w5Moon.ts and
+w5Rooms.ts (+ looks). Toys 5-55 to 5-59.
+5-8 in a child's sentence: "The moon flowers breathe. Walk when they breathe out, and don't stop to stare." 5-9's: "Tiny rooms. Miss, and
+you're back at the door before you can blink."
+1. LIGHT AND SHADE STEPS (row `moon`): a moonflower opens and closes on its own slow breath (say the seconds; a child must be able to walk with
+   it). Its light falls in a set pool. In the light, glowing petal steps are there; in the shade, bark steps are there; as one comes the
+   other goes, with an overlap in which BOTH are there, so nobody is dropped by the change. Petal steps are soft (droop; stop and he sits, and a
+   sat Pokey is set down safely when they fade). Taught over solid ground.
+   THE LEAD'S TWIST: two flowers can breathe against each other, so light walks across the valley like a wave, and he can walk with the wave.
+2. THE STARE: standing in the light the view and the music swell (reuse what the engine has for a slow camera ease and a music layer; if there
+   is none, say so and leave it) and his eyes droop: SOFT's own droop, nothing new.
+3. THE DARK FLOWER AND THE FIREFLY: one moonflower that will not open; the firefly comes close, once, and its small light shows three steps.
+   Flicker's art; one per level.
+4. ROOMS (row `rooms`): a short room fitting ONE upright phone screen, with a door in and a door out. A miss (a fall, a sit held, a touch of
+   what the room says) puts him back at that room's door in under a second: no heart, no life, no card, no fade longer than 0.25 s; the
+   room's pieces start again the same way every time. Sideways shows at least the same room. Rooms follow each other without a loading gap.
+   A room must be able to hold any other World 5 piece; today prove it with soft ground, a crumbling step and the moon steps.
+5. ALL TRIES AT ONCE: each try's path in the rooms is remembered (small: positions a few times a second, capped; say the memory), and at the end
+   the whole crowd of Pokeys runs together, most of them failing funnily and one of them making it, about 6 s, skippable. Smooth on a weak phone: cap
+   how many are drawn (say it) and prove the frame ratio under 1.2x. Kid Easy gets it too.
+LESSON stand-ins: 'w5.moon' "The flower's breathing. Walk with it." 'w5.room' "Miss one and you're back at its door. Try again!"
+TOY PROOF asked by name: no moment in a breath at which a careful child on a step has nothing to stand on; time from miss to moving again,
+measured; the crowd replay's frame cost and memory.

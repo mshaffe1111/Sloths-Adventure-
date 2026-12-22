@@ -1,0 +1,15 @@
+ENG-49REDS: THREE RED TESTS 4-9 BROUGHT WITH IT. Role engine, high. Branch t-eng-49reds.
+BASE: t-eng-spirefoot 77bac77b24869dca7029f2665b23931a37fd2472, with t-eng-bots2 289d0581613e50bb75a51dd003265c54d299ab54 merged in (0 conflicts in trial).
+READ: reference/qa-reports/LEAD-JOIN-49/ on claude/practical-hopper-ddpvwh (the six logs). CHECKED by the lead: each is green on live main's code
+and red on the join, run alone.
+1. petals.test 3: 4-9 runs 2447 px from x 11190 with no petal. Lay petals there that MEAN something: on the line a good climb takes, showing the
+   way round the turning tower, reachable by every tier (pickupCheck, both settings). The count per level's own rule holds. Data only.
+2. netKnotTeach.test 4 and 6: with 4-9 laid the new way no shipped stage has a knot on the ground that frees a vine. The test's own note asks for a
+   toy row (ENG-47DRAW job 4). Build that toy and let the tests find it by property. First say whether any player can still meet that knot at
+   all; if not, say so to me before you spend time keeping a teach nobody hears.
+3. pieceHook.test 4: engine.ts draws the pieces a second time for the tower (about lines 10167 to 10212): 13 calls, 7 pinned. PROVE by a counting
+   canvas that in one frame each layer of each piece is drawn exactly once, on 4-9 with the tower on screen, off screen and half way, and on two
+   levels without a tower. If something IS drawn twice, fix it (it is frame time on a weak phone). Then the test holds the rule itself, one draw
+   a layer a frame on whichever path runs, stricter than the count it replaces, with a plant for each path.
+THE BAR: the three files green; stills of 4-9's petals and the tower, both shapes; drawcheck 4-9; castBots 4-9 seeds 1-12, both settings, all pass;
+the lock: only 4-9 may move, and only its petals. BUDGET 1 h 15. The release lane (REL-50) is waiting for your hash.
