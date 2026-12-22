@@ -1,8 +1,7 @@
 # ENG-W5E: 5-4's pieces, the musical web (leaf pads in a tune, silk line, far bell, bowing spider, swing onto a leaf)
 
-**STATE:** DRAFT, 12-22. Everything asked is built and pushed; code head 9ce559e33a31d479cfb7cd87de2039eb83459309. The whole bar is running on it, and every
-place marked @@ is filled from its logs when it ends. The stills in the pics folders are from earlier commits and are replaced then.
-**EXACT NEXT STEP:** the bar's result into this page.
+**STATE:** DONE, 12-22. Code head cb125f98e74a16d253bf1d7c0f7034a23a9c73fa (this report is the commit after it). ENG-W5JOIN has it for J5.
+**EXACT NEXT STEP:** none in this lane; what is left is under Owed.
 
 ## For the level builder (read first): each piece, one row, its limits, what must never be set
 Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and faults in `src/game/w5Pads.ts`; worked rows to copy in
@@ -71,8 +70,20 @@ twice as long, and the next leaf sparkles. Leaves open in the tune's order but a
   in w5Pads.ts, flown by `tools/engine/skipflight.ts`), `TempoSpec.silent`, he stops to look at the bow (`looking`, `stepLook`; engine.ts `w5Looks`),
   `shutRoomWay` (a room's door), `GOLD_WEB`, and outside the web: wayside.ts `each`, `HURT_APART_MS`, `HURT_SHOW_MS`; lessons.ts `inWorld`; engine.ts, the stage's hints.
 
-## The proof, all at @@HEAD@@
-@@TABLE@@
+## The proof, at cb125f98e74a16d253bf1d7c0f7034a23a9c73fa unless a row says otherwise (logs in `logs/`)
+| What | Result |
+|---|---|
+| tsc, generalitycheck | clean, PASS |
+| own tests | w5Pads 25/25, padsRow 50/50, dotGuide 30/30, wayside 20/20, chairs 76/76, w5Feast 11/11 |
+| lock, against J3 `caefcdf6c` (which this head contains) | 101 of 102 stages unchanged, 3,264 builds; 5-1 moved in one field only, `lessonsInTime`, the new rule itself |
+| lock of the pieces alone, 830ebd9b against `8b4c8a2d0` | 102 of 102 unchanged, 3,264 builds |
+| toys 5-70 to 5-74, every bot, both settings | seeds 1 to 4: 180 runs, bad 0. Seeds 1 to 12 on 830ebd9b: 540 runs, bad 0 |
+| drawcheck, the five toys, both ways | PASS, 10 of 10 played |
+| test files that touch what changed | 129 files, 128 green, 1 red: `validate.test` 40 to 43, INHERITED (the same four are red on live main db5991b36, run alone) |
+| the 563 touched files, on 830ebd9b | 558 green, 5 red, all five red on the base `8b4c8a2d0` too, run alone; four of them are green on this head |
+
+**Not run on this head:** the rest of the 563 files, seeds 5 to 12 of the toys, clipcheck, paintcheck. 5-5 was not played to see the late lessons there. The stills in
+`pics-pads`, `-ring`, `-silkline`, `-swingpad`, `-web` are from 830ebd9b; nothing they show has changed since.
 
 **Asked for by name:** sound off: the same crossing frame by frame with no note played, and the bots read only what a leaf looks like
 (padsRow.test). No leaf he was just told to use closes under him: the slowest walker sets off as the first leaf's stillness ends and takes
@@ -117,6 +128,7 @@ they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flo
 - **Art (ART-W5C):** padShut, padBud, padOpenA/B, padFold1/2, webPanel, silkEnd, bellPull, spiderBow1/2. Stand-ins: a small leaf, the closed orchid,
   the banana leaf, the yellow leaf, the web doily, today's silk strand, the live spider's crouch. Swap them in `WEB_ART` (w5PadsLook.ts).
 - **By ear:** nobody has heard it on a phone. The notes and when they play are tested; how loud they sit under the music is not judged.
+- **13 long bot files never run here**, left to the join's bar (src/game/gen2/): dark darkBots lureBots moonBots pacerLay pitJoinWall rootBots sporeBots teachSpoken towerFoot walkedPath worlds/w1Arc17 worlds/w1Arc19.
 - **Late lessons:** Worlds 1 to 4 keep their old rule. With no place yet, so still able to come late: the moonflower's line (its piece remembers it
   told it, `moonTold`), the room's and the hum's.
 - **ENG-LIGHT's own `lightMoment` line** stays beside `MOMENT_NAMERS` at the join.
@@ -134,4 +146,5 @@ they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flo
 - Two pieces both able to catch him must not hand him back and forth: silk dropped him, the liana beside it caught him, round and round.
 
 ## Hours
-@@HOURS@@
+Started 9:28 AM ET, report closed 12:52 PM ET. The brief's pieces took to about 10:45; after that the lead's added asks: the bow, the liana numbers, the
+room rule, gold light, the spider finishing, the lines after a fall, late lines and late lessons.
