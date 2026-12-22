@@ -183,6 +183,13 @@ while (!s.done && !s.drift) {
   if (s.paused) {
     // (a pause the game made by itself: a find's note, a menu: counted and resumed as a thumb would)
     await page.evaluate(() => { window.__tape.pauses++; });
+    // (a find's note waits for his thumb: a still of it, then its own Close button is touched where a thumb would touch it)
+    const shut = page.locator('button', { hasText: /^\s*Close\s*$/ }).last();
+    const box = (await shut.count()) ? await shut.boundingBox() : null;
+    if (box) {
+      await shoot(`note-f${String(s.f).padStart(5, '0')}.jpg`);
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    }
   }
   if (s.f > tape.frames + 300) break;
 }
