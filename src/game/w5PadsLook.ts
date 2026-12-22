@@ -35,6 +35,8 @@ export function drawWebPiece(ctx: CanvasRenderingContext2D, name: WebPiece, x: n
   return drawW5(ctx, f.w5!, x, y + h, w, { rot: o.rot, alpha: o.alpha, flip: o.flip });
 }
 
+/** the lit thread's glow and its core (colour, px wide) */
+const LIT = [['rgba(255, 222, 140, 0.45)', 8], ['rgba(255, 252, 240, 1)', 2.8]] as const;
 /** the silk a leaf hangs by reaches this far over it (px) */
 const THREAD = 150;
 
@@ -96,19 +98,20 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
       if (!lit || !vis(p.x)) return;
       const from = p.y - THREAD - 130, to = p.y - 26, foot = phase === 'bud' ? from + (to - from) * Math.min(1, u * 1.15) : to;
       ctx.save();
-      ctx.lineCap = 'round';
-      ctx.globalAlpha = lit;
-      // (a fine thread, faint where it comes out of the web and brightest at the leaf)
-      for (const [c, lw] of [['255, 222, 140, 0.45', 8], ['255, 252, 240, 1', 2.8]] as const) {
-        const gr = ctx.createLinearGradient(0, from, 0, to);
-        gr.addColorStop(0, 'rgba(255, 240, 200, 0)');
-        gr.addColorStop(0.55, `rgba(${c})`);
-        ctx.strokeStyle = gr;
-        ctx.lineWidth = lw;
-        ctx.beginPath();
-        ctx.moveTo(p.x, from);
-        ctx.lineTo(p.x, foot);
-        ctx.stroke();
+      ctx.lineCap = 'butt';
+      // (a fine thread, faint where it comes out of the web and brightest at the leaf: four plain strokes, never a gradient made each frame)
+      for (let q = 0; q < 4; q++) {
+        const y0 = from + ((to - from) * q) / 4, y1 = Math.min(foot, from + ((to - from) * (q + 1)) / 4);
+        if (y1 <= y0) break;
+        ctx.globalAlpha = lit * [0.18, 0.45, 0.8, 1][q];
+        for (const [c, lw] of LIT) {
+          ctx.strokeStyle = c;
+          ctx.lineWidth = lw;
+          ctx.beginPath();
+          ctx.moveTo(p.x, y0);
+          ctx.lineTo(p.x, y1);
+          ctx.stroke();
+        }
       }
       ctx.restore();
       drawFx(ctx, `spark${Math.floor(t * 12) % 6}` as 'spark0', p.x, foot, 40, { alpha: lit });
