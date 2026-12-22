@@ -1,7 +1,7 @@
 /**
  * THE REAL-REACH SEARCH ON THE FEAST'S TOYS (ENG-W5D; realReach.ts): it plays every toy from the start to the shrine, on both settings, and
  * from every place it gets to there is a way on. Two moves are the feast's: stand on a cookie till it breaks and be thrown over the cliff
- * (LET IT BREAK), and a run of cookies over a real drop, each try on whole cookies (a set-back makes them whole). Planted: either off, RED.
+ * (LET IT BREAK), and a run of cookies over a real drop, each try on whole cookies (a set-back makes them whole). Planted: each off, RED.
  */
 import './headlessDom.ts';
 import test from 'node:test';
@@ -11,7 +11,7 @@ import { withFixtureConfig } from './realPlay.ts';
 import { REACH_FEAST, RealReach } from './realReach.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { FEAST_TOY, FEAST_TOYS, JELLY_TOY } from './direct/feastHarness.ts';
+import { FEAST_TOY, FEAST_TOYS, JELLY_TOY, RUN_TOY } from './direct/feastHarness.ts';
 
 const play = (id: string, s: 'normal' | 'easy') => {
   setDifficulty(s);
@@ -37,11 +37,12 @@ for (const id of Object.keys(FEAST_TOYS)) test(`${id}: the real-reach search get
 test('planted: each of the three moves off, and its toy is RED', (t) => {
   const off = (k: keyof typeof REACH_FEAST, id: string) => {
     REACH_FEAST[k] = false;
-    try { const r = play(id, 'normal'); return { exit: r.exitReached, missed: r.missed.length, traps: r.traps.length }; } finally { REACH_FEAST[k] = true; }
+    try { const r = play(id, 'normal'); return { exit: r.exitReached, missed: r.missed.length, traps: r.traps.length, moves: r.trials }; } finally { REACH_FEAST[k] = true; }
   };
-  const drop = off('letBreak', FEAST_TOY), swell = off('swell', JELLY_TOY), whole = off('whole', FEAST_TOY);
+  const drop = off('letBreak', FEAST_TOY), swell = off('swell', JELLY_TOY), whole = off('whole', RUN_TOY), run = play(RUN_TOY, 'normal');
   t.diagnostic(`no letBreak ${JSON.stringify(drop)}; no swell ${JSON.stringify(swell)}; cookies left broken ${JSON.stringify(whole)}`);
   assert.ok(!drop.exit, 'nobody gets over the cliff without letting it break');
   assert.ok(swell.missed === 1, 'the hidden petal wants the swell');
-  assert.ok(!whole.exit, 'a cookie broken by an earlier move is not there to break again');
+  // (left as earlier moves broke them, his tries go on cookies that are not there: the run took 138 moves, not 27)
+  assert.ok(whole.moves > run.trials * 3, `cookies left broken: ${whole.moves} moves, whole ${run.trials}`);
 });

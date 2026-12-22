@@ -151,8 +151,6 @@ export interface FarThing { kind: FarKind; x: number; y: number; h: number; flip
 export interface FeastRow {
   cubes: CubeCol[]; cream: Cream[]; bridges: JellyBridge[]; cookies: Cookie[]; drops: CookieDrop[]; beetles: Beetle[]; sniffs: SniffCake[];
   ribbons: Ribbon[]; cloths: Cloth[]; far: FarThing[]; icing: Array<{ pts: ReadonlyArray<{ x: number; y: number }> }>;
-  /** the level's real drops, noted once it is all laid, where it has far things (holesOf) */
-  holes?: Array<{ x0: number; x1: number }>;
 }
 
 /** what a beat may lay (direct/lay.ts Beat). Heights are the y of a floor's top; an x is a piece's middle unless it says x0..x1 */
@@ -357,7 +355,7 @@ export function notchOf(c: Cloth, all: readonly Cloth[]): { top: number; cake: b
  * notch as its wall's top, since the wall hides what is behind it) and icing; a step comes in as the thing passes over it, never at once.
  * `y` where there is none
  */
-export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing' | 'holes'>, x: number, w: number, y: number): number {
+export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing'>, x: number, w: number, y: number, holes: ReadonlyArray<{ x0: number; x1: number }> = []): number {
   const half = Math.max(w, FAR.span) / 2, x0 = x - half, x1 = x + half;
   const over: Array<{ y: number; w: number }> = [];
   const add = (a: number, b: number, at: number) => { const w = Math.min(b, x1) - Math.max(a, x0); if (w > 0) over.push({ y: at, w }); };
@@ -369,7 +367,7 @@ export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing' | 'holes'>, x: nu
   const high = Math.min(...over.map((o) => o.y));
   const foot = over.length ? Math.max(...over.map((o) => high + (o.y - high) * Math.min(1, o.w / ((x1 - x0) * FAR.ease)))) + FAR.sink : y;
   let down = 0;
-  for (const h of row.holes ?? []) {
+  for (const h of holes) {
     const u = 1 - Math.min(1, Math.max(0, h.x0 - x - w / 2, x - w / 2 - h.x1) / FAR.dip);
     down = Math.max(down, u * u * (3 - 2 * u));
   }
@@ -694,9 +692,12 @@ export class FeastPlay {
   st: FeastState;
   private readonly pl = new Map<number, Platform>();
   private readonly tops: number[];
+  /** the level's real drops, for the far things to keep out of (none looked for where it has none) */
+  readonly holes: ReadonlyArray<{ x0: number; x1: number }>;
 
   constructor(readonly row: FeastRow, platforms: readonly Platform[]) {
     this.st = newFeast(row);
+    this.holes = row.far.length ? holesOf(platforms, row.icing) : [];
     const ids = new Set([...row.bridges.flatMap((b) => b.ids), ...row.cookies.map((c) => c.id), ...row.drops.map((d) => d.jelly), ...row.beetles.map((b) => b.id)]);
     for (const q of platforms) if (ids.has(q.id)) this.pl.set(q.id, q);
     this.tops = row.beetles.map((b) => shellTop(b, 0));
