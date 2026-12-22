@@ -24,6 +24,7 @@ import { SEAM_STILL, seamTop } from './w5Creatures.ts';
 import { SEAMSTRESS_FRAMES } from './seamstressAtlasData.ts';
 import { W5_LESSON_ORCHID } from './w5Stages.ts';
 import { MEECA_CARD, MEECA_SAY } from './meecaLines.ts';
+import { LEVEL_54 } from './direct/level54.ts';
 import type { Platform } from './types.ts';
 
 type Engine = Record<string, any>;
@@ -47,12 +48,17 @@ test('the eased camera never lets his middle come nearer either side of the view
   assert.equal(keepHeroX(0, 100, 60), 70);
 });
 
-test('5-4 upright (320 x 782): pumping a long silk line and letting go at any moment, he stays on the screen and gets over each chain', () => {
-  const probe = new RealPlay('5-4', 1);
-  const chains = (probe.stage as unknown as { w54info: { chains: Array<{ edge: number; far: number; y: number; vines: number[] }> } }).w54info.chains;
+test('5-4 upright (320 x 782): pumping a long liana and letting go at any moment, he stays on the screen and gets over each gap', () => {
+  // (the old 5-4's silk chains, re-found by property 12-22: the long lines he swings over a gap on are the new 5-4's green lianas, over a low road)
+  const L = LEVEL_54.layouts[0].normal, floors = L.beats.flatMap((q) => q.floors ?? []);
+  const chains = L.beats.filter((q) => q.lianas?.length && !q.pads?.length).map((q) => {
+    const v = q.lianas![0], lip = floors.filter((z) => Math.abs(z.x1 - (v.x - 188)) < 2 && z.y < v.bottom + 60)[0];
+    return { edge: lip.x1, far: q.x1, y: lip.y, vines: [v.x] };
+  });
+  assert.ok(chains.length >= 3, `${chains.length} lianas over a gap`);
   const bad: string[] = [];
   let worst = Infinity;
-  for (const ch of chains.slice(1, 4)) {
+  for (const ch of chains) {
     for (let letgo = 20; letgo < 140; letgo += 17) {
       const sim = new RealPlay('5-4', 1);
       const e = upright(sim);
