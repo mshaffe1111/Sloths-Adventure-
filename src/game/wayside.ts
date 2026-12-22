@@ -161,7 +161,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 2 Don't Sit · 3 Not One Crumb · 4 Silk Bridges · 5 Caught in Silk · 6 Meeca's Messages · 7 Don't Touch the Silk · 8 Up the Bloom Trees · 9 The Queen's Garden
   5: {
     stages: {
-      2: pokey('start', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
+      // (halfway, the table long behind him: at the start 5-2's own lines came in over it and it was said twice; the lead, 12-22)
+      2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
       3: petal('near', 'Somebody baked all night for this. Nobody came.'),
       // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
       5: petal('near', 'Tally marks scratched into the silk, row after row. He doesn\'t count them. He cuts the threads.'),
