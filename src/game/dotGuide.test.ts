@@ -850,3 +850,56 @@ test('a tip about a thing: two lines just said do not hold it back till it is ol
   const l = engineGuideLine(W5_TEACH.trolley, '5-1', { dot: true })!;
   assert.deepEqual([l.key, l.thing, l.move], ['engine:w5.trolley', true, undefined]);
 });
+
+// ── the lead, 12-22, from DIRECT-51's 16 page plays of 5-1: the stump's lesson in time in 1, sent 550 px short of it with no card up ──
+test("a thing's first lesson goes before every other card: no count holds it, it comes in over the card up, and of two the nearer thing's goes first", () => {
+  interface Sent { at: number; line: GuideLine }
+  const lesson = (id: string, x: number | null): GuideLine => ({ key: `engine:${id}`, text: `The ${id} is a new thing here.`, kind: 'info', who: 'Dot', source: 'engine', thing: true, mech: id, skill: id, waitMs: 12000, ...(x === null ? {} : { place: { x0: x, x1: x, y: 0, key: `tip:${id}` } }) });
+  const card = (key: string, kind: GuideLine['kind'] = 'info', laid = false): GuideLine => ({ key, text: `Some words of ${key} to be read here.`, kind, who: 'Dot', source: 'engine', ...(laid ? { laid: true as const } : {}) });
+  /** he walks right at 200 px/s, the view 500 px either side, Tips; every card as it came up: [key, s, x] */
+  const run = (sent: Sent[], secs = 40) => {
+    const q = new GuideQueue(true, TIPS_GAP_MS), ups: Array<[string, number, number]> = [];
+    q.fadeK = FADE_K; q.readDone = true;
+    let last: unknown = null;
+    for (let t = 0; t < secs * 1000; t += 50) {
+      const x = t / 5;
+      for (const s of sent) if (s.at === t) q.push(s.line, t);
+      const c = q.tick(t, { danger: false, moveCount: () => 0, px: x, offView: (at) => Math.abs(at.x - x) > 500 });
+      if (c && c !== last) ups.push([c.line.key.replace('engine:', ''), t / 1000, x]);
+      last = c;
+    }
+    return ups;
+  };
+  const upAt = (u: Array<[string, number, number]>, k: string) => u.find((q) => q[0] === k)?.[1] ?? null;
+  // four of the level's own lines in the 30 s before it (5-1's old save), then the stump's, 550 px short of it at x 4,350
+  const four = [0, 4000, 8000, 12000].map((at) => ({ at: at + 2000, line: { ...card(`own${at}`, 'info', true), capMs: 2000 } }));
+  const count = (place: boolean) => upAt(run([...four, { at: 19000, line: lesson('stump', place ? 4350 : null) }]), 'stump');
+  assert.ok((count(true) ?? 99) < 20, `sent at 19 s, up at ${count(true)} s`);
+  assert.equal(count(false), null, 'planted, a lesson with no place, under the count: never said');
+  // over a card that has just come up: once that has had its minimum time, and it comes back; never over a must
+  const over = (kind: GuideLine['kind']) => run([{ at: 10000, line: card('up', kind) }, { at: 10500, line: lesson('bloom', 2900) }]);
+  const cut = over('info');
+  assert.deepEqual(cut.map((q) => q[0]).slice(0, 2), ['up', 'bloom']);
+  assert.ok(cut[1][1] >= cut[0][1] + GUIDE.minShowMs / 1000 && cut[1][1] < 12, `up at ${cut[1][1]} s, over a card up from ${cut[0][1]} s`);
+  assert.ok((upAt(over('must'), 'bloom') ?? 99) > cut[1][1] + 1, 'a must keeps its time');
+  // two at once: the nearer thing's first, whichever was sent first, then the other while its thing is still ahead
+  for (const flip of [false, true]) {
+    const two = [{ at: 10000, line: lesson('near', 2700) }, { at: 10000, line: lesson('far', 4400) }];
+    const u = run(flip ? two.reverse() : two);
+    assert.deepEqual(u.map((q) => q[0]), ['near', 'far']);
+    assert.ok(u[0][2] < 2700 && u[1][2] < 4400, `each before he reaches it: ${u.map((q) => q.join(' ')).join(', ')}`);
+  }
+  // one cut by the next, its thing already behind him: it does not flash back up
+  assert.deepEqual(run([{ at: 10000, line: lesson('soft', 2005) }, { at: 13000, line: lesson('stump', 3300) }]).map((q) => q[0]), ['soft', 'stump']);
+});
+
+test('a line laid at the start keeps its place with him till Dot may speak: one who runs from the first frame still hears it (5-4\'s "Hands off the silk.")', () => {
+  const up = (hold: number) => {
+    const q = new GuideQueue(true, TIPS_GAP_MS);
+    q.push({ key: 'own', text: 'Hands off the silk.', kind: 'story', who: 'Dot', source: 'engine', laid: true }, 0);
+    for (let t = 0; t < 12000; t += 33) if (q.tick(t, { danger: false, moveCount: () => 0, px: 200 + t * 0.285, hold: t < hold })) return t / 1000;
+    return null;
+  };
+  assert.ok((up(900) ?? 99) < 3, `the goal card gone at 0.9 s: up at ${up(900)} s, more than 600 px on`);
+  assert.ok((up(4500) ?? 99) < 5, `the goal card up 4.5 s: up at ${up(4500)} s`);
+});
