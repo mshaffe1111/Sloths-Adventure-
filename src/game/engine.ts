@@ -288,6 +288,7 @@ import { lineFaces, type Face } from './followFaces.ts';
 import { aimBreaths, noteArrivals, type BreathWatch } from './breathAim.ts';
 import type { PodCost } from './podfall.ts';
 import { raceEndLine, type RaceEndWho } from './pacer.ts';
+import { fallPriceAt, LedgeMemory } from './fallPrice.ts'; // ENG-W5T
 import { hurryHold, panelDue, panelSide, startHold, stepHold, type PanelHold, type PanelSide } from './stagePanel.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { introCardUp } from './introCard.ts';
@@ -1221,6 +1222,8 @@ export class GameEngine {
   private softOn = false;
   /** Easy's soft fall: where he is set back (feet), and the ledge's extent there (x0..x1), so he is set back clear of the edge he left by */
   private softAt: { x: number; y: number; x0?: number; x1?: number } | null = null;
+  /** ENG-W5T: on a stage whose drops have a price (fallPrice.ts), the ground he may be put back on */
+  private ledges: LedgeMemory | null = null;
   private checkpoint = { x: 0, y: 0 };
   /** the dark circle opening on him at the flag after a respawn (s left): it replaced a white flash (AN-1) */
   private irisOpen = 0;
@@ -1389,6 +1392,7 @@ export class GameEngine {
     if (import.meta.env?.DEV) (window as unknown as { __engine?: unknown }).__engine = this; // dev-only debug handle
     this.platforms = this.currentStage.platforms;
     this.vines = this.currentStage.vines;
+    this.ledges = this.currentStage.fallPrice ? new LedgeMemory(this.platforms) : null; // ENG-W5T
     // (the help ladder, helpLadder.ts: 1-1 only, its pieces as laid; off on every other stage until help.md §5 has passed)
     this.help = config.id === '1-1' && softFallStage(this.currentStage) && this.currentStage.meta?.pieces?.length ? new HelpLadder(this.easy ? 'easy' : 'normal', this.currentStage.meta.pieces, undefined, (pc) => this.canGrowAt(pc), MODES[config.travel ?? 'right']) : null;
     setHelpLadder(this.help);
@@ -3505,6 +3509,7 @@ export class GameEngine {
       // calm water (swim.ts): in deep enough, he swims; it never costs a life
       this.swimCheck(dt);
 
+      if (this.ledges && p.grounded && !p.climbing) this.ledges.stand(this.platforms.find((q) => q.id === this.standingOnId), p.x); // ENG-W5T
       // (Easy's soft falls: the last still ground he stood on; World 8 Normal's heart falls set him back there too)
       if ((this.softOn || this.currentStage.heartFalls?.length) && p.grounded && !p.climbing) {
         const g = this.platforms.find((q) => q.id === this.standingOnId);
@@ -3576,15 +3581,15 @@ export class GameEngine {
         this.spawnWaterSplash(p.x, river.surfaceY);
         sound.playSplash(0);
         this.addFloatingText('SPLASH!', p.x, river.surfaceY - 40, '#7dd3fc');
-        this.loseLife('water');
+        if (!this.pricedFall('water')) this.loseLife('water');
       } else if (waterY !== undefined && p.y > waterY + 20 && !this.isGameOver) {
         this.spawnWaterSplash(p.x, waterY);
         sound.playSplash(0);
         this.addFloatingText('SPLASH!', p.x, waterY - 40, '#7dd3fc');
-        this.loseLife('water');
+        if (!this.pricedFall('water')) this.loseLife('water');
       } else if (p.y > this.currentStage.config.levelHeight + 120 && !this.isGameOver) {
         if (this.lanternRun) this.lanternFall();
-        else if (!this.heartFall() && !this.softFall()) {
+        else if (!this.pricedFall('pit') && !this.heartFall() && !this.softFall()) {
           sound.playPlayerHurt();
           this.loseLife('pit');
         }
@@ -7359,11 +7364,18 @@ export class GameEngine {
     this.addFloatingText('Back at your flag', p.x, p.y - 74, '#fde68a', 1.6);
   }
 
+  /** every put-back that sets him down (a flag, a priced drop's ledge): the breathing rows ahead turned on their breath (respawnAtCheckpoint says why) */
+  private aimBreathRows() {
+    const p = this.player;
+    this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+  }
+
   private respawnAtCheckpoint(reason: 'water' | 'pit' | 'hurt', respawnTake = true, lifeNote = true) {
     if (this.heroCarried) return;
     const p = this.player;
     // the rising rivers go back down: he comes back to water at its starting level
     this.floodAt.clear();
+    this.ledges?.forget();
     // (the attacks in the air go, but what a phase did to the arena stays, the boss still in that phase: it comes in again, warned, so
     // he is never put back inside it)
     const arena: BossHazard[] = [];
@@ -7459,7 +7471,7 @@ export class GameEngine {
     // a breathing row ahead never meets him in lockstep (breathAim.ts, FIX-284): each is turned on its breath to have just risen as he
     // comes to it (at the soonest the first time, then as late as he came back last time), while the iris is still fully closed
     // (nothing is seen to jump). From heroPoint.ts breathFrom, NOT his middle, on purpose (ENG-BREATH: the read BREATH_AIM was proven on)
-    this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+    this.aimBreathRows();
     // (a phrase counting in or playing ends its run; it starts again on the first ONE after he steps off its ledge: phrase.ts)
     this.bar?.putBack(p.x, p.y, this.gameTime);
     // (the stage's runtime pieces put back what his run changed: pieces/index.ts)
@@ -10710,6 +10722,69 @@ export class GameEngine {
     return true;
   }
 
+  /**
+   * A DROP WITH A PRICE (ENG-W5T; fallPrice.ts, a hand-made level's own, laid by direct/lay.ts): he fell off the world's bottom or into its
+   * deadly water. 'heart': Normal one heart, back on the ledge he left; 'rest': the same, back at his last rest; his last heart is a life lost
+   * as any fall; Easy the same set-back, nothing lost. False: this drop has no price of its own ('life'): the stage's old rule
+   */
+  private pricedFall(reason: 'water' | 'pit'): boolean {
+    const p = this.player;
+    const price = this.currentStage.fallPrice ? fallPriceAt(this.currentStage.fallPrice, p.x) : 'life';
+    if (price === 'life') return false;
+    if (this.down || this.isGameOver || this.heroCarried) return true;
+    let hp = p.hp;
+    if (!this.easy) {
+      hp -= 1;
+      this.statHeartsLost += 1;
+      recorder.event('hurt', hp);
+      sound.playPlayerHurt();
+      this.input.triggerHaptic(80);
+      if (hp <= 0) {
+        this.loseLife(reason);
+        return true;
+      }
+    }
+    const at = price === 'heart' ? this.ledges?.back(this.platforms, this.enemies, p.x) ?? null : null;
+    if (at) this.ledgeBack(at.x, at.y);
+    else this.restBack();
+    p.hp = hp;
+    p.invincibleTimer = Math.max(p.invincibleTimer, 1.6);
+    return true;
+  }
+
+  /** a priced drop: back at his last rest (his flag, a golden post, the start), as a lost life puts him back, with none lost */
+  private restBack() {
+    this.rungPutBack(this.player.x);
+    this.respawnAtCheckpoint('pit', true, false);
+  }
+
+  /** a priced drop: back on the ledge he left. The soft fall's own set-back (every crumbled piece whole, the view cut to him), and what a
+   *  respawn puts back beside it, so nothing under way meets him there: shots in the air, wind, alarm, silk, the timed pieces to their start */
+  private ledgeBack(x: number, y: number) {
+    const p = this.player;
+    const phrase = !!this.bar?.during(this.gameTime);
+    p.swim = undefined;
+    this.lanternSetBack(x, y);
+    const kept = this.hazards.filter((h) => this.arenaHazards.has(h));
+    this.hazards.length = 0;
+    this.hazards.push(...kept);
+    this.windV = 0;
+    this.dragSpeed = 1;
+    this.dragJump = 1;
+    for (const e of this.enemies) e.alertT = 0;
+    this.w5?.calm();
+    this.cast?.calm(this.easy);
+    this.dropPresses();
+    this.atk = null;
+    this.atkQueue = null;
+    this.coyoteTimer = 0;
+    this.launched = false;
+    this.clearScreenFx();
+    this.aimBreathRows();
+    // (a phrase's ledge has put them back already: softFall)
+    if (!phrase && this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
+  }
+
   /** 8-4: set him down at (x, feet) as Easy's soft falls do, nothing lost */
   private lanternSetBack(x: number, y: number) {
     const was = { softOn: this.softOn, softAt: this.softAt };
@@ -11513,7 +11588,7 @@ export class GameEngine {
         }
       },
       fellOff: () => {
-        if (this.isGameOver || this.softFall()) return;
+        if (this.isGameOver || this.pricedFall('pit') || this.softFall()) return;
         sound.playPlayerHurt();
         this.loseLife('pit');
       },
@@ -11826,7 +11901,6 @@ export class GameEngine {
         else if (kind === 'tray') sound.playHitImpact();
         else if (kind === 'crack') sound.playPunch();
         else if (kind === 'free') sound.playCritterRescued();
-        else if (kind === 'roll') sound.playLog();
         else sound.playWhoosh();
       },
     });
