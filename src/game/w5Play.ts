@@ -91,6 +91,8 @@ const TROLLEY_HOME_UP = 18;
 /** the ferns in front of a trolley's home (off its middle, toward the world's end its home is at; and wide): low enough (fern art
  *  198x144: 110 wide stands 80 tall) that the parked trolley is half seen behind them, never gone */
 const TROLLEY_FERNS = [{ dx: -26, w: 110 }, { dx: 34, w: 96 }] as const;
+/** see trolleyBack (px) */
+const TROLLEY_BACK = { px: 8, edge: 3 } as const;
 /** sat on soft ground that is no seat (a moss bed, a bolster, a rug, soft floor) he is drawn this far down into it (px; ENG-W5C) */
 const BED_SINK = 4;
 /** how far ahead (px) a piece is "coming into view" for its first-time line */
@@ -183,10 +185,21 @@ export class W5Play {
    * seen and every push is seen to do something (QA v198: "steering does nothing" with the silk on him). It never moves his body.
    */
   wobble(t: number): number {
-    const since = t - this.tugAt;
-    if (since < 0 || since > WOBBLE.hold || this.soft.phase !== 'held') return 0;
+    const since = t - this.tugAt, back = this.trolleyBack;
+    if (since < 0 || since > WOBBLE.hold || this.soft.phase !== 'held') return back;
     const fade = 1 - since / WOBBLE.hold;
-    return Math.sin(t * WOBBLE.rate) * WOBBLE.px * fade;
+    return back + Math.sin(t * WOBBLE.rate) * WOBBLE.px * fade;
+  }
+
+  /** (ENG-W5C, the lead 12-22) sat on a trolley's seat he is drawn back toward its open end, up to TROLLEY_BACK.px, so his nose is off the
+   *  teapot; never past TROLLEY_BACK.edge from the cushion's end */
+  private get trolleyBack(): number {
+    if (!this.onTrolleySeat || !this.seat || (this.soft.phase !== 'sink' && this.soft.phase !== 'held')) return 0;
+    const { span, x } = this.seat, body = this.trolleyPl.find(({ seat }) => !!seat && Math.abs(seat.x - span.x0) < 1)?.body;
+    if (!body) return 0;
+    const left = body.x > span.x0;
+    const room = Math.max(0, (left ? x - span.x0 : span.x1 - x) - TROLLEY_BACK.edge);
+    return (left ? -1 : 1) * Math.min(TROLLEY_BACK.px, room) * this.silk;
   }
 
   /**
