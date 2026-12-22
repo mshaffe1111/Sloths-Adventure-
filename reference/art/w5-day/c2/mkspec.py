@@ -50,6 +50,9 @@ edit(1, 'postlit', Q, same('mossy bark post') + 'the golden orchid is now wide o
 edit(1, 'postbud', Q, same('mossy bark post') + 'the flower is only one small tight round golden bud.', 640, 896, 'open flower, petals')
 edit(1, 'postwilt', Q, same('mossy bark post') + 'the flower has been picked and is gone. Only a bare green stalk is left, drooping over sadly, its two '
      'leaves limp and faded.', 640, 896, 'flower, orchid, gold, glow, bud')
+edit(1, 'postasleep', Q, same('bark post, the same shape') + 'the post is asleep and waiting. All its colour has faded to soft dusty grey, its moss is pale, '
+     'there is no plant on it at all, and in the middle of its flat top is one small round empty hollow filled with dark soil, like an empty '
+     'nest or a flower pot waiting for a flower.', 640, 896, 'flower, orchid, stem, stalk, leaves, gold, bud, brown')
 gen(1, 'basket', 'one wide shallow woven brown basket seen exactly side-on, hanging level from two ropes, with a thick hard flat straight wooden rim '
     'along its top, pink and lilac orchid blooms hanging down in trails from under it, nothing standing above the rim', 896, 896,
     'tall handle, bowl of fruit, flowers above the rim, tree, hook', seeds=S4)

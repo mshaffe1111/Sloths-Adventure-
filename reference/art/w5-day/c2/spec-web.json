@@ -150,6 +150,20 @@
   },
   {
    "tier": 1,
+   "name": "postasleep",
+   "src": "file:out/pick-post.png",
+   "prompt": "Keep exactly the same bark post, the same shape in the same place at the same size, the same colours, the same painted style and the same plain background. Change only this: the post is asleep and waiting. All its colour has faded to soft dusty grey, its moss is pale, there is no plant on it at all, and in the middle of its flat top is one small round empty hollow filled with dark soil, like an empty nest or a flower pot waiting for a flower.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, flower, orchid, stem, stalk, leaves, gold, bud, brown",
+   "w": 640,
+   "h": 896,
+   "margin": 0,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 1,
    "name": "basket",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one wide shallow woven brown basket seen exactly side-on, hanging level from two ropes, with a thick hard flat straight wooden rim along its top, pink and lilac orchid blooms hanging down in trails from under it, nothing standing above the rim, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, tall handle, bowl of fruit, flowers above the rim, tree, hook",

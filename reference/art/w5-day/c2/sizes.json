@@ -1,7 +1,7 @@
 {"pad": {"box": [104, 30]}, "padbud": {"like": "pad"}, "padshut": {"like": "pad"}, "padfold1": {"like": "pad"}, "padfold2": {"like": "pad"},
  "silkend": {"box": [26, 70], "sit": "hang"}, "bellpull": {"box": [34, 80], "sit": "hang"}, "spiderbow1": {"box": [80, 120], "sit": "hang"},
  "spiderbow2": {"box": [80, 120], "sit": "hang"}, "web": {"box": [420, 360], "full": true},
- "post": {"box": [96, 128]}, "postlit": {"like": "post"}, "postbud": {"like": "post"}, "postwilt": {"like": "post"},
+ "post": {"box": [96, 128]}, "postlit": {"like": "post"}, "postbud": {"like": "post"}, "postwilt": {"like": "post"}, "postasleep": {"like": "post"},
  "basket": {"box": [120, 130], "sit": "hang"}, "steampot": {"box": [220, 170]}, "potlid": {"box": [90, 44]}, "wisp": {"box": [120, 160], "full": true},
  "goldbloom": {"box": [44, 44]}, "rope": {"box": [16, 128], "sit": "hang"}, "longcloth": {"box": [360, 66]}, "clothoff": {"like": "longcloth"},
  "chest": {"box": [96, 150]}, "drawerout": {"box": [64, 26], "sit": "air"}, "tagpot": {"box": [56, 46]}, "moon": {"box": [150, 210]},

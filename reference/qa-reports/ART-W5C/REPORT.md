@@ -13,7 +13,7 @@ Create line: `--name paint-w5c-1 --image ostris/aitoolkit:latest --flavor rtx-pr
 - Pokey's sniff (his LoRA at 0.3/0.2/0.1) and Dot's tug come from their own live frames and must match them exactly or are refused.
 
 ## Create 2 (reference/art/w5-day/c2): 5-4 to 5-9
-- spec-web.json: 28 gens and 25 edits, 122 takes, ~54 min by estimate (32 s a megapixel painted, 62 s edited; create 1 will measure it).
+- spec-web.json: 28 gens and 26 edits, 124 takes, ~55 min by estimate (32 s a megapixel painted, 62 s edited; create 1 will measure it).
 - Order: tier 1 what he stands on or must read, tier 2 the butler, spider and sleeper, tier 3 dressing. Sizes: c2/sizes.json.
 - Same runner, fetch and picks as create 1: `sh fetch.sh <commit>`, then `nohup sh run.sh > run.log 2>&1 &`.
 
