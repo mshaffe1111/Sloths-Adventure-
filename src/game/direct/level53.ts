@@ -72,6 +72,8 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
     line.push([x0, x1, y, true]);
     c = { x: x1, y };
   };
+  /** cake if the ledge that ends at x is cake: what Easy adds to a ledge is more of the same */
+  const icingOn = (x: number) => (beats[beats.length - 1].cloths?.some((q) => q.x1 === x && 'cake' in q && q.cake) ? { cake: true as const } : {});
   /** A DIP from x0 to x1 between two ledges, `hi` the higher one's height: a cloth DIP under it and a lump of sugar at its far foot, so a miss
    *  costs the climb and nothing else */
   const dip = (x0: number, x1: number, hi: number) => ({ cloth: { x0, x1, y: hi + DIP }, cube: { x: x1 - CUBE.w / 2, floor: hi + DIP, n: 1 as const } });
@@ -84,8 +86,7 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
    */
   const drop = (name: string, w: number, up = 0, real = true) => {
     const x0 = c.x, x1 = x0 + w, g = easy ? (w > 163 ? 130 : Math.max(98, Math.round(w * 0.85))) : w, lip = Math.max(0, w - g), d = dip(x0 + lip, x1, Math.min(c.y, c.y - up));
-    const cake = beats[beats.length - 1].cloths?.some((q) => q.x1 === x0 && 'cake' in q && q.cake);
-    push({ name, x0, x1, ...(real && !easy ? {} : { cloths: [...(lip ? [{ x0, x1: x0 + lip, y: c.y, ...(cake ? { cake: true as const } : {}) }] : []), d.cloth], cubes: [d.cube] }), petals: [petal(x0 + w / 2, c.y - Math.max(0, up), w > 163 ? 175 : 128)] });
+    push({ name, x0, x1, ...(real && !easy ? {} : { cloths: [...(lip ? [{ x0, x1: x0 + lip, y: c.y, ...icingOn(x0) }] : []), d.cloth], cubes: [d.cube] }), petals: [petal(x0 + w / 2, c.y - Math.max(0, up), w > 163 ? 175 : 128)] });
     line.push([x0, x1, c.y, false]);
     c = { x: x1, y: c.y };
   };
@@ -147,7 +148,7 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
     const lip = wide.reduce((m, g, i) => m + g - gaps[i], 0); let x = x0 + lip;
     const row = ups.map((u, i) => { x += gaps[i]; const q = { x0: x, y: c.y - u }; x += COOKIE.w; return q; });
     const x1 = x + gaps[ups.length];
-    push({ name, x0, x1, cloths: [...(lip ? [{ x0, x1: x0 + lip, y: c.y, cake: true as const }] : []), { x0: x0 + lip, x1, y: c.y + low }], cookies: row, petals: row.map((q) => petal(q.x0 + COOKIE.w / 2, q.y, 60)) });
+    push({ name, x0, x1, cloths: [...(lip ? [{ x0, x1: x0 + lip, y: c.y, ...icingOn(x0) }] : []), { x0: x0 + lip, x1, y: c.y + low }], cookies: row, petals: row.map((q) => petal(q.x0 + COOKIE.w / 2, q.y, 60)) });
     line.push([x0, x1, c.y, true]);
     c = { x: x1, y: c.y };
   };
