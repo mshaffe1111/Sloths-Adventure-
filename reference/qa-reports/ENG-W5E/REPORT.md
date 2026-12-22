@@ -34,7 +34,8 @@ Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and fau
 - **The spider who bows** `bow: { x: 2050, floor: 850 }`, one a level, hard bark from 240 before it to 60 past it, 610 is better.
   It starts down when he is within 610. The first time he is within 240 on that bark HE STOPS BY HIMSELF, about 2.5 s, until the bow is done; a
   thumb still held carries him on; a jump, the other way or a fresh press frees him that frame; once only. No creature within 640 across and 400
-  up or down (the maker throws). Nearer than 150 it goes up at once: he who jumps over the stopping place scares it, and `bow` never comes.
+  up or down (the maker throws). Once he has stopped it ALWAYS finishes, wherever he goes (it draws up over his head as he passes), unless he is more
+  than a screen off; `bow` comes about 2.5 s after he stops. He who never touches the ground in the stopping place scares it up, and `bow` never comes.
 - **A quiet place** `quiet: [{ x0: 5200, x1: 6400, line: 'lullaby.thorn', at: 5800, once: true }]`, any level: the music sinks over 2 s, the forest stays, one line
   plays alone, once, when he is within 220 of `at` (default the middle) or once the moment `on` has come; walking out brings the music back.
   At least 640 across, clear of any other. The line waits till he has been inside 2.25 s (640 px at a run). Lines: `lullaby.rain`, `.thunder`,
@@ -65,7 +66,8 @@ twice as long, and the next leaf sparkles. Leaves open in the tune's order but a
 
 - After the first head, asked for by the lead: `MOMENT_NAMERS` (lay.ts: one line a piece), the room's door as a flag, the quiet place
   (`src/game/quietPlace.ts`, `src/audio/quietBus.ts`, `src/audio/phrases.ts`; the loops play through one gain in `conductor.ts`), the shut-web check (`SKIP`
-  in w5Pads.ts, flown by `tools/engine/skipflight.ts`), `TempoSpec.silent`, he stops to look at the bow (`looking`, `stepLook`; engine.ts `w5Looks`).
+  in w5Pads.ts, flown by `tools/engine/skipflight.ts`), `TempoSpec.silent`, he stops to look at the bow (`looking`, `stepLook`; engine.ts `w5Looks`),
+  `shutRoomWay` (a room's door), `GOLD_WEB`, and outside the web: wayside.ts `each`, `HURT_APART_MS`, `HURT_SHOW_MS`; lessons.ts `inWorld`; engine.ts, the stage's hints.
 
 ## The proof, all at @@HEAD@@
 @@TABLE@@
@@ -81,6 +83,13 @@ moves on: 81 gradients on those frames, all from the ground's own painter, trace
 **The quiet place, measured** (`quiet/quiet-5-74.png`, the real page): what he hears: music -17.2 dB; 2 s after he walks in it is gone and the quiet
 is -31.8; the line -24.9, 7.7 under the music; back to -17.0 within 2 s of leaving. Bars 5 and 6 of Meeca's lullaby, "slow the thorn that...": the
 highest note of her tune, and it stops before "holds you under".
+
+**He goes on and it bows all the same** (padsRow.test "THE SPIDER FINISHES"; on 5-4, DIRECT-54 at 87af6762c, in a scratch copy): a jump 0.4 s in, at once, a jump on the
+spot, a turn back, both settings. And "two lines on one moment": the engine said only the last of several lines due in one frame, so 5-4's
+"It bowed" was lost; lines that wait on a moment are all said now (planted: the old line, RED).
+
+**After a fall** (wayside.test): World 5 says the lead's three, once each a stage, 60 s apart, "one heart" only when it was one; in every world such
+a line stands 4 s at most. World 5's first bounce lesson says "bloom".
 
 **The bow, measured** (padsRow.test "THE BOW IS SEEN", the page's own input class): right held from 700 px off, he stops 216 px from it for 2.4 s, the look, the
 bow and the rise all while he stands still, then runs on; on 5-4 itself (DIRECT-54 at 0891ed9e2, merged in a scratch copy) 223 px and 2.5 s. With
@@ -100,7 +109,6 @@ they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flo
 - **Art (ART-W5C):** padShut, padBud, padOpenA/B, padFold1/2, webPanel, silkEnd, bellPull, spiderBow1/2. Stand-ins: a small leaf, the closed orchid,
   the banana leaf, the yellow leaf, the web doily, today's silk strand, the live spider's crouch. Swap them in `WEB_ART` (w5PadsLook.ts).
 - **By ear:** nobody has heard it on a phone. The notes and when they play are tested; how loud they sit under the music is not judged.
-- **5-4 on this head:** beat 6b ('high') is refused as it can be flown over; DIRECT-54 has the number.
 - **ENG-LIGHT's own `lightMoment` line** stays beside `MOMENT_NAMERS` at the join.
 
 ## Found, not mine
@@ -111,6 +119,7 @@ they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flo
 - Run drawcheck when the look changes, not only at the end: a gradient a leaf a frame rode three commits before my bar caught it.
 - Test the whole way a feature is used: my moments fired, but the maker refused a line that waited on one (ENG-W5JOIN found it by reading).
 - A scene tested on a player who stands and waits was never tested: the bow passed every test and no runner could see it (DIRECT-54 found it).
+- Play the ending on the LEVEL, not the toy: my toy had one end line and 5-4 has two, and the lost line was only there.
 - Reading a bar's odd counts, not just `bad 0`, found my edge fault (one landing plucking twice).
 - Two pieces both able to catch him must not hand him back and forth: silk dropped him, the liana beside it caught him, round and round.
 
