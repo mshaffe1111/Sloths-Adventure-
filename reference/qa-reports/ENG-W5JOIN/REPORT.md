@@ -1,6 +1,6 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE:** J1, J1b, J2 and J3a are pushed. J3a is for 5-6 only (ENG-W5G, quick checks). NEXT STEP: J3 at about 12:30, one bar for all of it: ENG-W5H's
+**STATE:** J1, J1b, J2, J3a (for 5-6, quick checks) and J3b (for 5-4) are pushed. NEXT STEP: J3 at about 12:30, one bar for all of it: ENG-W5H's
 final, ENG-W5F ff6e84ff7, ENG-W5T, ENG-W5E, ENG-W5D, ENG-LIGHT finals, ENG-STEPFOOT 5eca5adf1 (never its tip), with seeds 2-12 and the importing test files
 still owed on J2 run once there. A pushed join is never rewritten: later work is a new commit on top.
 
@@ -55,6 +55,7 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 | J2.6 | the same | ENG-W5E's one commit 46e2c988df97a6f07805388bb02267c4dce38feb (cherry-picked: the web's thread without gradients) |
 | J2 | a4f85d3e939e217753cafb6a0f5342d657600bab | the merge of the line above; its source is the checked head aacb281fe's, file for file |
 | J3a | 171596f32e4074e7c21e275d0addafe1b67f4ac7 | ENG-W5G 096de8c0ca37cf262fc014a00d5040f4f4fbcd40, ENG-W5T e9d618b0425cd7ecd85b7faf879bfa0ca4359b4b |
+| J3b | fe7c41758de6caaea83abfb47ecbab3a37f586eb | ENG-W5E 5557ea647d9bef222bb319b081c058f894a8f34a (the bow is watched, the quiet place, a shut web cannot be flown over, tempo.silent), for 5-4 |
 
 ## Settlements (worked out first by ENG-49REDS; replayed here to the same tree f986a6a00cc636121ca169ace55ee2c106d9403b, then each read)
 - w5Kit.ts W5_TEACH: 5-1's newer words for `bloom` and `trolley` kept; both lanes still had the old ones beside their new lines, which are added.
@@ -80,6 +81,7 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 - J3a, engine.ts w5Controls: the feast's sniff holds him first; else ENG-W5G's cloth and pour read his thumb.
 - J3a, w5Play.ts `drawSink`: ENG-W5G's rail dip is added on the trolley's seat and off it.
 - J3a, firsttimer.ts: the rude skill runs after the posts', before the nets; its fall rule keeps ENG-W5E's `webOn`.
+- J3b, engine.ts w5Controls: ENG-W5E's look at the bow is read first, then ENG-W5D's sniff, then ENG-W5G's cloth and pour.
 - J2, lay.ts `checkpoints` takes the stage's own type (W5F: a post is a checkpoint).
 
 ## The bar at J1 (code ed98b793b; counts from logs/)
@@ -137,3 +139,11 @@ heavy; `git worktree` of the head to measure, `node_modules` linked). The real p
 | 1-1 on live main | 116.7 + 149.4 = 266 MB | 439 MB | logs/memory/1-1-upright.txt |
 One run each. What 5-4 keeps and 4-8 does not (logs/memory/): both light sets' strips (w5 and w5dusk1, near, mid and far) and 120 MB more of baked canvases. Why they
 stay is not looked into here (the lead gave it to ENG-LAIRDRAW). Both levels hold World 1's three backdrop strips, from the menus.
+**Not a fair start:** before the level opened, 5-4's page already held 134 MB and 4-8's 41 MB, so part of the 172 MB between them is the menus and when each run left
+them. Compare a before and an after the same way, more than once. On J2's code, upright, toys with no light row held 513 to 571 MB and the two light-row toys measured
+(5-80, 5-90) 679 and 682 MB, one page playing them one after another.
+
+## The bar at J3b (code d78d3e572, its source is the pushed one file for file; logs/J3b-gate.txt, J3b-lock.txt)
+tsc EXIT 0; the web's five toys seeds 1-2, 5-68, 5-50 and all pieces on one stage: bad 0; every sound test and the touched tests: one red; the lock against live main: 102
+stages, 100 unchanged, the same two as J2. **OPEN FAULT:** src/audio/sfxGame.test.ts 3, the trolley's 'roll' is not among the puzzle sounds. Green on live main, red since
+ENG-W5B's trolley (0f4e989e0), so on J1 and J2 too, where the sound tests had not been run. With ENG-W5T. Not run on J3b: the real page, drawcheck, seeds 3-12.
