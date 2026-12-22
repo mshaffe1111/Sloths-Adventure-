@@ -89,22 +89,23 @@ test("the words, verbatim, each held in one place; the old 5-1's lines are gone;
 const over = (s: Setting, x: number) => all(s, 'floors').filter((q) => x >= q.x0 && x < q.x1);
 const roadY = (s: Setting, x: number) => Math.max(...over(s, x).map((q) => q.y));
 
-test("the design's order: the glide, the roots and the tree, the orchids under their boughs, the bough that gives, the dip, the step up, the rug, the stumps, the old tree, the bed beside the way, the ponds, the trolleys, the stairs of evening, the brave way, the last pond, the table", () => {
+test("the design's order: the glide, the roots and the tree, the orchids under their boughs, the bough that gives, the dip, the step up, the rug, the moss under the bridge, the stumps, the old tree, the bed beside the way, the ponds, the trolleys, the stairs of evening, the brave way, the last pond, the table", () => {
   for (const s of SETTINGS) {
     const M = MARKS_51[s];
     assert.equal(L(s).arrive, 'glide');
     assert.deepEqual(all(s, 'carvings').map((c) => [c.x, c.warn]), [[M.tree.x, 'sit']]);
-    const way = [M.read.x, M.tree.x, M.shy[0], M.shy[3], M.crumbles[0][0], M.dip[0], M.steps[0], M.steps[1], M.rug.x, M.stumps.road.x, M.stumps.vine.x, M.old.x, M.bed.x, M.ponds[0].x0, M.ponds[1].x0, M.trolleys[0].x0, M.trolleys[1].x0, M.trolleys[2].x0, M.evening.x, M.dusk, M.brave[0], M.stumps.dusk.x, M.crux[0], M.trolleys[3].x0, M.pier.x, M.crux[1], M.exit.x, M.table.x];
+    const way = [M.read.x, M.tree.x, M.shy[0], M.shy[3], M.crumbles[0][0], M.dip[0], M.steps[0], M.rug.x, M.under[0], M.stumps.road.x, M.stumps.vine.x, M.old.x, M.bed.x, M.ponds[0].x0, M.high[0], M.ponds[1].x0, M.trolleys[0].x0, M.trolleys[1].x0, M.trolleys[2].x0, M.evening.x, M.dusk, M.brave[0], M.stumps.dusk.x, M.crux[0], M.trolleys[3].x0, M.pier.x, M.crux[1], M.exit.x, M.table.x];
     for (let i = 1; i < way.length; i++) assert.ok(way[i] > way[i - 1], `${s}: place ${i} at ${way[i]} is not past ${way[i - 1]}`);
     // (he reads the carving from a root over the tree's own ground, and over the meadow he came from)
     assert.ok(M.read.y < M.tree.y && M.read.y < Y51.land, `${s}: read from above`);
     // (the first soft thing on the road comes after the hops on hard ones; the second and third stumps are off the road, over it)
     assert.ok(M.stumps.vine.y < roadY(s, M.stumps.vine.x) - 200 && all(s, 'climbs').some((c) => c.top === M.stumps.vine.y), `${s}: the second stump up a vine`);
     assert.ok(M.stumps.dusk.y < roadY(s, M.stumps.dusk.x) - 100, `${s}: the third stump over the road`);
-    // (the second pond's bank is higher than the road it is left from; the two trolleys' terraces step down; boughs go over the first)
+    // (the second pond's bank is higher than the road it is left from; the two trolleys' terraces step down; boughs go over the second, never over the first, or its lesson could be walked past)
     assert.ok(M.ponds[1].far < M.ponds[1].y && M.ponds[0].far === M.ponds[0].y, `${s}: the second pond lifts`);
     assert.equal(M.trolleys[2].y - M.trolleys[1].y, 30, `${s}: the trolleys step down`);
-    assert.ok(M.over[0] < M.trolleys[0].x0 - 180 && M.over[1] > M.trolleys[0].x1 + 180, `${s}: the boughs over the first trolley`);
+    assert.ok(M.over[0] < M.trolleys[1].x0 - 180 && M.over[1] > M.trolleys[1].x1 + 180, `${s}: the boughs over the second trolley`);
+    for (let x = M.trolleys[0].x0 - 400; x < M.trolleys[0].x1 + 180; x += 20) assert.equal(over(s, x).length, 1, `${s}: a second road by the first trolley, x ${x}`);
     // (a child who waits sees it: a whole stretch, home included, on an upright screen from the bark beside it)
     for (const t of M.trolleys) assert.ok(t.x1 - t.x0 <= 300, `${s}: a stretch of ${t.x1 - t.x0} px`);
     // (he ends on the broad stump, the table past it)
@@ -189,7 +190,7 @@ test('HARDER, 2 and 4: a miss is free up to the third trolley (only the pond tha
     // (a floor under the ponds' water line would be water to the engine: 12-22, two runs lost a life in a dip laid at 1035)
     for (const q of all(s, 'floors')) assert.ok(q.y <= Y51.water, `${s}: a floor at ${q.y}, under the water`);
     // (soft: the rugs he hops, the trolleys' seats, the beds beside the way under a bark road, and the pier's, which he lands on)
-    assert.deepEqual(all(s, 'softBeds').map((b) => [b.kind, b.x, b.floor]), [['mossBed', M.moss.x, M.dip[2]], ['bolster', M.bed.x, M.hollow[2]], ['mossBed', M.pier.x, M.pier.y]]);
+    assert.deepEqual(all(s, 'softBeds').map((b) => [b.kind, b.x, b.floor]), [['mossBed', M.moss.x, M.dip[2]], ['mossBed', M.under[0] + 118, M.under[2]], ['mossBed', M.under[0] + 481, M.under[2]], ['bolster', M.bed.x, M.hollow[2]], ['mossBed', M.pier.x, M.pier.y]]);
     assert.ok(over(s, M.moss.x).some((q) => q.thin && q.y < M.moss.y - 140), `${s}: no bark road over the moss at ${M.moss.x}`);
     assert.ok(all(s, 'floors').some((q) => q.thin && !q.crumble && q.x0 > M.hollow[0] && q.x1 < M.bed.x && q.y < M.bed.y - 140), `${s}: no bark road over the bolster`);
     assert.ok(all(s, 'props').some((p) => p.kind === 'rug') && !all(s, 'floors').some((q) => q.soft));

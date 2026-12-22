@@ -9,14 +9,15 @@
  *   1 THE GLIDE IN       he glides in onto bare bark; Dot's rule. Nothing to do on the first screen but land
  *   2 THE FIRST TREE     three roots up to Meeca's carving (DON'T SIT, as the player cut it), read from the root over it; then down into
  *                        the orchids, which shut one after another as he passes, or up over them along boughs with petals
- *   3 SMALL HOPS         a bough that gives, bark under it; a plank beside a moss bed; props that are the step up; two boughs that give;
- *                        the rolled rug, a soft landing
+ *   3 SMALL HOPS         a bough that gives, bark under it; a plank beside a moss bed; three boughs at three heights; two that give; the
+ *                        rolled rug, a soft landing; a bark bridge over a long bed of moss
  *   4 STAND TO FIND      the bare stump with its sparkle, on the road; a second one on a ledge up a vine; then up the old tree and along
- *                        its bough, where one that gives hangs over a pool
+ *                        its bough, where one that gives hangs over a pool; two islands in the water
  *   5 THE SOFT BED       two roads: boughs over a hollow, the middle one gives right over the bolster; or down beside it and out
- *   6 THE POND           a bounce bloom over the teaching pool; the second one over open water, up onto a higher bank
- *   7 THE POLITE TROLLEY two roads: down past the first one (hop it or wait), or along the boughs over its head; the second's bark ends in
- *                        a gap, the third's in a real drop with a bough that gives in it. Each stretch is on an upright screen whole
+ *   6 THE POND           boughs down to the water; a bounce bloom over the teaching pool; one that throws him to a high road of boughs; one
+ *                        over open water, up onto a higher bank
+ *   7 THE POLITE TROLLEY the first on the only road (hop it or wait); two roads at the second, past it or along the boughs over its head;
+ *                        the third's bark ends in a real drop with a bough that gives in it. Each stretch is on an upright screen whole
  *   8 STAIRS OF EVENING  up the last tree, and down bark step after bark step, a drop on most; the light turns to dusk and the firefly
  *                        comes once; THE BRAVE WAY: boughs that give, up over the drop, to the third stump
  *   9 THE LAST POND      the crux: the flag, a bloom over open water, the trolley on its island, a drop onto two boughs that give, a pier
@@ -83,7 +84,7 @@ const heartsBy = (flags: ReadonlyArray<{ x: number; floor: number }>, petals: re
 /** what the tests and the stills read: every place, by name */
 export interface Marks51 {
   read: Pt; tree: Pt; shy: number[]; hops: number[]; steps: number[]; rug: Pt; stumps: Record<'road' | 'vine' | 'dusk', Pt>; old: Pt;
-  dip: [number, number, number]; moss: Pt; hollow: [number, number, number]; bed: Pt; ponds: Array<{ x0: number; x1: number; y: number; far: number; free: boolean }>;
+  dip: [number, number, number]; moss: Pt; /** the long moss under the bridge, and the high road off the bloom */ under: [number, number, number]; high: [number, number, number]; hollow: [number, number, number]; bed: Pt; ponds: Array<{ x0: number; x1: number; y: number; far: number; free: boolean }>;
   trolleys: Array<{ x0: number; x1: number; y: number }>; over: [number, number, number]; evening: Pt; stairs: Pt[]; dusk: number;
   end: [number, number, number]; table: Pt; exit: Pt; flags: Pt[];
   /** a jump that can miss: the free ones (bark under them), the real ones, the boughs that give, the brave way, the crux and its pier */
@@ -113,9 +114,9 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   const under = (x0: number, x1: number, y: number): Floor[] => { if (!easy) return []; const q = ground(x0, x1, y + CATCH_51); low.add(q); return [q]; };
   /** a free gap: on Normal a pool (a splash, back on the bark he left, no heart), on Easy bark `down` px under it */
   const pools: NonNullable<Beat['softWater']> = [];
-  const freeGap = (x0: number, x1: number, y: number, down: number): Floor[] => {
+  const freeGap = (x0: number, x1: number, y: number, down: number, back = x0 - 110): Floor[] => {
     m.dips.push([x0, x1]);
-    if (!easy) { pools.push({ x0, x1, back: { x: x0 - 60, floor: y } }); return []; }
+    if (!easy) { pools.push({ x0, x1, back: { x: back, floor: y } }); return []; }
     const q = ground(x0, x1, y + down);
     low.add(q);
     return [q];
@@ -184,7 +185,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.crumbles.push([at(170), at(360), y]);
     return { floors: [ground(at(0), at(85), y), ground(at(85), at(445), y + 80), ground(at(445), at(560), y), crumbly(at(170), at(360), y)], petals: [petal(at(265), y), petal(at(510), y)] };
   });
-  // 3 SMALL HOPS: the plank over the dip (a hop to it; under it bark, a moss bed, and a step out); a pot
+  // 3 SMALL HOPS: the plank over the dip (a hop to it; under it bark, a moss bed, and a step out)
   road('3a the plank over the dip', 560, 40, (at, y) => {
     const low = y + 162;
     m.dip = [at(80), at(450), low];
@@ -195,20 +196,15 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
       petals: [petal(at(128), y, 90), petal(at(280), y), petal(at(492), y, 90)],
     };
   });
-  road('3a a pot again', 580, 87, (at, y) => {
-    m.hops.push(...hard(at(190)));
-    return { floors: cut(at, 580, y, [[312, 410]], 70), props: hard(prop('pot', at(190), y, true)), petals: [...hard(petal(at(190), y, 116)), petal(at(361), y, 100)] };
-  });
-  // 3b THE STEP UP (a turn of 3a): the cup, then the pot, stand at the foot of a terrace: hop onto it, and up from it
+  // 3b THE WAY UP: three boughs at three heights over a pool; then two that give, and a pot at the foot of a terrace: hop onto it, and up
   /** the prop's middle when its hard top meets the wall at x (the cup as it lies, the pot turned round: w5Kit.ts propSpan) */
   const foot = (kind: HopPropKind, wall: number) => Math.floor(wall - HOP_PROP[kind].w / 2) - 1;
-  road('3b the first terrace', 640, 45, (at, y) => {
-    const x = foot('cup', at(640));
-    m.steps.push(x);
-    return { floors: cut(at, 640, y, [[272, 370]], 70), props: [prop('cup', x, y)], petals: [petal(at(322), y, 100), petal(x, y, 92)], flags: [f(at(120), y)] };
-  });
+  road('3b three boughs up', 720, 87, (at, y) => ({
+    floors: [ground(at(0), at(150), y), ...freeGap(at(150), at(580), y, 80), bough(at(225), at(335), y - 50), bough(at(405), at(512), y - 100), ground(at(580), at(720), y - 85)],
+    petals: [petal(at(280), y - 50), petal(at(458), y - 100), petal(at(650), y - 85)], flags: [f(at(90), y)],
+  }));
   // (two that give, one after the other, the dip still under them)
-  road('3b the second terrace', 640, 85, (at, y) => {
+  road('3b the terrace', 640, 45, (at, y) => {
     const x = foot('pot', at(640));
     m.steps.push(x);
     m.dips.push([at(110), at(480)]);
@@ -223,24 +219,33 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.rug = { x: at(530), y };
     return { floors: cut(at, 820, y, [[350, 448]], 70), props: [prop('rug', m.rug.x, y)], petals: [petal(at(200), y), petal(at(400), y, 105), petal(m.rug.x, y, 100), petal(at(690), y)], flags: [f(at(90), y)] };
   });
-  road('3d down the far side', 540, -45, (at, y) => ({ floors: cut(at, 540, y, [[235, 333]], 70), shyOrchids: shy([at(150), y], [at(420), y]), petals: [petal(at(285), y, 100)] }));
+  // (two roads: along the bark bridge, a hop to it and a hop off; or down onto the long moss under it, and out by two steps)
+  road('3d the moss under the bridge', 1000, -45, (at, y) => {
+    const low = y + 196;
+    m.under = [at(160), at(760), low];
+    m.dips.push([at(400), at(485)], [at(730), at(870)]);
+    return {
+      floors: [ground(at(0), at(80), y), ...freeGap(at(80), at(160), y, 196), ground(at(160), at(440), low), ...freeGap(at(440), at(525), low, 60, at(414)), ground(at(525), at(760), low), ground(at(760), at(815), low - 65), ground(at(815), at(870), low - 130), ground(at(870), at(1000), y), bough(at(160), at(400), y), bough(at(485), at(730), y)],
+      softBeds: [{ kind: 'mossBed', x: at(278), floor: low, take: 'A' }, { kind: 'mossBed', x: at(641), floor: low, take: 'A' }],
+      flags: [f(at(930), y)], petals: [petal(at(290), y), petal(at(442), y, 100), petal(at(610), y), petal(at(482), low, 100)],
+    };
+  });
 
   // 4 STAND TO FIND: on the road, on bark
   road('4 stand to find', 860, -80, (at, y) => {
     m.stumps.road = { x: at(620), y };
     return { floors: cut(at, 860, y, [[255, 353]], 70), stumps: [{ x: m.stumps.road.x, floor: y, id: 'road' }], petals: [...ring(m.stumps.road.x, y)] };
   });
-  road('4 a step on', 560, 45, (at, y) => ({ floors: cut(at, 560, y, [[180, 268]], 70), petals: [petal(at(224), y, 100)], flags: [f(at(80), y)] }));
   // 4b UP THE VINE: a ledge over the road, the second stump on it (off the road)
-  road('4b up the vine', 1120, 40, (at, y) => {
+  road('4b up the vine', 1120, 85, (at, y) => {
     const top = y - 290;
     m.stumps.vine = { x: at(860), y: top };
     return {
-      floors: [...cut(at, 1120, y, [[372, 462], [940, 1024]], 70), bough(at(660), at(1040), top)],
+      floors: [...cut(at, 1120, y, [[146, 244], [940, 1024]], 70), bough(at(660), at(1040), top)],
       climbs: [{ x: at(636), top, bottom: y }],
       stumps: [{ x: m.stumps.vine.x, floor: top, id: 'vine' }],
-      shyOrchids: shy([at(270), y]),
-      petals: [petal(at(417), y, 100), ...ring(m.stumps.vine.x, top)],
+      shyOrchids: shy([at(330), y]), flags: [f(at(60), y)],
+      petals: [petal(at(195), y, 100), ...ring(m.stumps.vine.x, top)],
     };
   });
   // 4c THE OLD TREE: the road itself goes up a vine, along the tree's bough and down again
@@ -261,10 +266,11 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
       shyOrchids: shy([at(200), y], [at(590), y]), petals: [petal(at(390), y), petal(at(680), y)], flags: [f(at(110), y)],
     };
   });
-  road('4d and down it', 700, -45, (at, y) => {
-    m.hops.push(at(250));
-    return { floors: cut(at, 700, y, [[467, 547]], 70), props: [prop('pot', at(250), y)], petals: [petal(at(250), y, 116), petal(at(507), y, 100)] };
-  });
+  // (a stretch of water with two islands in it, one low and broad, one a narrow stump of bark)
+  road('4d the two islands', 800, -45, (at, y) => ({
+    floors: [ground(at(0), at(200), y), ...freeGap(at(200), at(288), y, 80), ground(at(288), at(460), y + 22), ...freeGap(at(460), at(545), y + 22, 60, at(374)), ground(at(545), at(640), y - 12), ...freeGap(at(640), at(728), y - 12, 90, at(592)), ground(at(728), at(800), y)],
+    petals: [petal(at(374), y + 22), petal(at(592), y - 12), petal(at(684), y - 12, 90)],
+  }));
 
   // 5 THE SOFT BED, beside the way: the road is a bough over the hollow, its middle a bough that gives, right over the bolster. The
   //   hollow's landing (under the gap) is bark, the bolster past it, and two steps out at its far end
@@ -288,10 +294,22 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.ponds.push({ x0, x1, y: c.y, far: c.y, free });
     c = { x: x1, y: c.y };
   };
-  road('6 down to the water', 480, -90, (at, y) => { m.hops.push(at(400)); return { floors: cut(at, 480, y, [[199, 279]], 70), props: [prop('pot', at(400), y)], petals: [petal(at(239), y, 100), petal(at(400), y, 116)], flags: [f(at(90), y)] }; });
+  road('6 the boughs down to the water', 700, -20, (at, y) => ({
+    floors: [ground(at(0), at(120), y), ...freeGap(at(120), at(580), y, 80), bough(at(195), at(300), y - 25), bough(at(372), at(505), y + 40), ground(at(580), at(700), y + 70)],
+    petals: [petal(at(248), y - 25), petal(at(438), y + 40), petal(at(640), y + 70)], flags: [f(at(60), y)],
+  }));
   road('6 the bank', 480, -45, (at, y) => ({ shyOrchids: shy([at(150), y]), petals: [petal(at(260), y)], flags: [f(at(380), y)] }));
   pond('6 the pond', 380, 190, true);
-  road('6b a step up', 700, 40, (at, y) => ({ floors: cut(at, 700, y, [[372, 468]], 70), petals: [petal(at(420), y, 100)], hearts: [f(at(90), y)], flags: [f(at(200), y)] }));
+  // (a bloom on the bark throws him up to a high road of boughs, petals along it; the low road is a gap and on)
+  road('6b the bloom to the high road', 960, 40, (at, y) => {
+    const top = y - 172;
+    m.high = [at(330), at(660), top];
+    return {
+      floors: [...cut(at, 960, y, [[440, 536]], 70), bough(at(330), at(468), top), bough(at(548), at(660), top)],
+      blooms: [{ x: at(235), y: y - 26 }],
+      petals: [petal(at(235), y, 170), petal(at(400), top), petal(at(604), top), petal(at(760), y)], hearts: [f(at(80), y)], flags: [f(at(130), y), f(at(850), y)],
+    };
+  });
   // 6c THE POND THAT LIFTS (a turn): narrower, open water, and the bloom throws him up onto a bank a hop could not climb onto from there
   pond('6c the pond that lifts', 320, 170, easy);
   road('6d the high bank', 640, 95, (at, y) => {
@@ -299,7 +317,6 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.hops.push(at(270));
     return { floors: cut(at, 640, y, [[440, 520]], 70), props: [prop('cup', at(270), y)], petals: [petal(at(110), y), petal(at(270), y, 116), petal(at(480), y, 100)] };
   });
-  road('6d and up', 560, 65, (at, y) => ({ floors: cut(at, 560, y, [[312, 402]], 70), petals: [petal(at(357), y, 100)], flags: [f(at(130), y)] }));
 
   // 7 THE POLITE TROLLEY: its stretch short enough that an upright screen holds it whole from the bark he waits on (home included): a
   //   child who waits always sees it. Easy leaves more bark at each end
@@ -308,24 +325,24 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.trolleys.push({ x0: t.x0, x1: t.x1, y: floor });
     return [t];
   };
-  // (two roads: the bank he stands on goes on as boughs over the trolley's head, a short hop; or down onto the trolley's own road)
-  road('7 the trolley, and the boughs over it', 1560, -205, (at, y) => {
-    const top = y - 205;
-    m.over = [at(85), at(1100), top];
+  // (the first on the only road there is, so its lesson is always met; then the next line has the time it needs)
+  road('7 the trolley', 1240, -140, (at, y) => ({
+    floors: cut(at, 1240, y, [[860, 958]], 70),
+    trolleys: trolley(at(330), y, 'flat'),
+    petals: [petal(at(170), y), petal(at(483), y, 156), petal(at(909), y, 100)],
+    shyOrchids: shy([at(790), y], [at(1080), y]), flags: [f(at(90), y), f(at(1190), y)],
+  }));
+  // (two roads: a step up onto the boughs over its head, or past it on its own road)
+  road('7b two of them, the first, and the boughs over it', 1300, -30, (at, y) => {
+    const top = y - 192;
+    m.over = [at(110), at(890), top];
     return {
-      floors: [...cut(at, 1560, y, [[1410, 1508]], 70), bough(at(85), at(420), top), bough(at(565), at(810), top), bough(at(955), at(1100), top)],
-      trolleys: trolley(at(480), y, 'flat'),
-      petals: [petal(at(250), y), petal(at(1010), y), petal(at(42), top, 90), petal(at(300), top), petal(at(492), top, 100), petal(at(690), top), petal(at(882), top, 100), petal(at(1459), y, 100)],
-      shyOrchids: shy([at(1180), y]), flags: [f(at(1330), y)],
+      floors: [...cut(at, 1300, y, [[1150, 1248]], 70), bough(at(110), at(215), y - 96), bough(at(285), at(515), top), bough(at(650), at(890), top)],
+      trolleys: trolley(at(400), y, 'two'),
+      says: [{ x: at(200), text: LINES_51.two, story: 'Dot' }],
+      petals: [petal(at(162), y - 96), petal(at(400), top), petal(at(582), top, 100), petal(at(770), top), petal(at(960), y), petal(at(1199), y, 100)],
     };
   });
-  // (its bark ends in a gap)
-  road('7b two of them, the first', 940, -30, (at, y) => ({
-    floors: cut(at, 940, y, [[842, 940]], 70),
-    trolleys: trolley(at(300), y, 'two'),
-    says: [{ x: at(-60), text: LINES_51.two, story: 'Dot' }],
-    petals: [petal(at(110), y), petal(at(453), y, 156), petal(at(862), y, 100)],
-  }));
   // (its bark ends in a drop with a bough that gives in the middle of it)
   road('7c two of them, the second', 1120, -30, (at, y) => {
     m.drops.push({ x0: at(785), x1: at(1070), y });
@@ -337,8 +354,8 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     };
   });
   road('7d to the last tree', 560, 45, (at, y) => ({
-    floors: cut(at, 560, y, [[250, 346]], 70),
-    petals: [petal(at(298), y, 100), petal(at(536), y, 170), petal(at(536), y, 400)],
+    floors: cut(at, 560, y, [[282, 378]], 70),
+    petals: [petal(at(330), y, 100), petal(at(536), y, 170), petal(at(536), y, 400)],
     climbs: [{ x: at(536), top: y - 540, bottom: y }],
     flags: [f(at(130), y)],
   }));
@@ -350,9 +367,9 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   };
   road('8 the top of the evening', 540, 540, (at, y) => {
     m.evening = { x: at(0), y };
-    return { floors: cut(at, 540, y, [[253, 361]], 70), petals: [petal(at(307), y, 100)], flags: [f(at(130), y)] };
+    return { floors: cut(at, 540, y, [[253, 361]]), petals: [petal(at(307), y, 100)], flags: [f(at(130), y)] };
   });
-  stair('8 stair one', 400, 30, (at, y) => ({ floors: cut(at, 400, y, [[298, 400]], 70), shyOrchids: shy([at(150), y]), petals: [petal(at(320), y, 90)] }));
+  stair('8 stair one', 400, 30, (at, y) => ({ floors: cut(at, 400, y, [[298, 400]]), shyOrchids: shy([at(150), y]), petals: [petal(at(320), y, 90)] }));
   stair('8 stair two', 580, 28, (at, y) => { m.hops.push(at(250)); return { floors: cut(at, 580, y, [[480, 580]], 70), props: [prop('cup', at(250), y)], petals: [petal(at(250), y, 116), petal(at(497), y, 90)] }; });
   stair('8 stair three', 340, 32, (at, y) => {
     m.dusk = at(60);
@@ -371,7 +388,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.hops.push(at(410), ...hard(at(535)));
     return { floors: cut(at, 640, y, [[160, 260]]), props: [prop('pot', at(410), y), ...hard(prop('cup', at(535), y))], petals: [petal(at(210), y, 100), petal(at(410), y, 116), petal(at(535), y, 116)], flags: [f(at(60), y)] };
   });
-  stair('8 stair seven', 400, 32, (at, y) => ({ floors: cut(at, 400, y, [[211, 313]], 70), shyOrchids: shy([at(110), y]), petals: [petal(at(262), y, 100)] }));
+  stair('8 stair seven', 400, 32, (at, y) => ({ floors: cut(at, 400, y, [[211, 313]]), shyOrchids: shy([at(110), y]), petals: [petal(at(262), y, 100)] }));
   // THE BRAVE WAY: boughs that give, up over the drop, to the third stump on its own bough over the road; the road goes on under it
   stair('8 one sparkle more', 1240, 28, (at, y) => {
     const top = y - 210;
