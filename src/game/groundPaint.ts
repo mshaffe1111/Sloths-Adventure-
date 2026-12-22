@@ -694,23 +694,25 @@ export const END_SOLID = { rim: 95, feather: 16, foot: 36, erode: 5, smooth: 4 }
  * slabs in every world, 287 to 2,561 sheet pixels of it, up to 66 wide (ENG-STEPFOOT, 12-22).
  */
 export function openAir(a: ArrayLike<number>, w: number, h: number, top: ArrayLike<number>, edge: ArrayLike<number>): Uint8Array {
-  const air = new Uint8Array(w * h), seen = new Uint8Array(w * h), stack: number[] = [];
-  const clear = (i: number) => a[i] * 8 < Math.max(1, top[(i / w) | 0]);
-  for (let s = 0; s < w * h; s++) {
-    if (seen[s] || !clear(s)) continue;
-    const patch: number[] = [];
+  // (each clear patch walked once, breadth first; `list` is the walk's queue and, from `from` to `n`, the patch itself: no allocation in it)
+  const N = w * h, air = new Uint8Array(N), open = new Uint8Array(N), list = new Int32Array(N);
+  for (let y = 0, i = 0; y < h; y++) { const t = Math.max(1, top[y]); for (let x = 0; x < w; x++, i++) if (a[i] * 8 < t) open[i] = 1; }
+  let n = 0;
+  const add = (i: number) => { if (open[i]) { open[i] = 0; list[n++] = i; } };
+  for (let s = 0; s < N; s++) {
+    if (!open[s]) continue;
+    const from = n;
     let out = false, inside = 0;
-    seen[s] = 1;
-    stack.push(s);
-    while (stack.length) {
-      const i = stack.pop()!, x = i % w, y = (i / w) | 0;
-      patch.push(i);
-      if (x === w - 1) out = true;
+    add(s);
+    for (let k = from; k < n; k++) {
+      const i = list[k], y = (i / w) | 0, x = i - y * w;
+      if (x === w - 1) out = true; else add(i + 1);
+      if (x > 0) add(i - 1);
+      if (y > 0) add(i - w);
+      if (y < h - 1) add(i + w);
       if (x <= edge[y]) inside++;
-      for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1])
-        if (j >= 0 && !seen[j] && clear(j)) { seen[j] = 1; stack.push(j); }
     }
-    if (out || inside < patch.length * 0.75) for (const i of patch) air[i] = 1;
+    if (out || inside < (n - from) * 0.75) for (let k = from; k < n; k++) air[list[k]] = 1;
   }
   for (let i = 0; i < w * h; i++) {
     if (air[i] || a[i] * 2 >= top[(i / w) | 0]) continue;
