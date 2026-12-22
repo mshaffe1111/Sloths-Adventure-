@@ -101,6 +101,8 @@ export interface GuideView {
   /** still blinking from a hit (not the sun power-up) */
   hurt: boolean;
   hp: number;
+  /** what took his last heart, where a line names it (wayside.ts HurtThing) */
+  hurtBy?: import('./wayside.ts').HurtThing | null;
   /** the most hearts he can hold (the heart's lesson only while hp is below it) */
   maxHp: number;
   lives: number;

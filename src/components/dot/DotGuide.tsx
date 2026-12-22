@@ -55,7 +55,7 @@ import {
   type SafeArea,
   type Target,
 } from '../../game/dotGuidePerch.ts';
-import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, isHurtFlag, markShown, wasShown, wayCard, waysideApplies, waysideEnabled, type WayFlag } from '../../game/wayside.ts';
+import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, isHurtFlag, markShown, wasShown, wayCard, waysideApplies, waysideEnabled, type HurtThing, type WayFlag } from '../../game/wayside.ts';
 import { findForStage, loadFinds } from '../../game/finds.ts';
 import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
 import { GLOWWORM_URL } from '../../game/lampArt.ts';
@@ -264,11 +264,14 @@ class GuideRun {
   H: boolean;
   I: boolean;
   J: boolean;
+  K: boolean;
+  M: boolean;
   F: boolean;
   hurtAt = -1;
   /** the hearts the fall waiting for its aside took, and when the last such aside was said (its clock) */
   hurtLost = 0;
   hurtSaid = -1;
+  hurtBy: HurtThing | null = null;
   prevHp = -1;
   storyMarked = false;
   nextStoryCheck = 0;
@@ -384,6 +387,8 @@ class GuideRun {
     this.H = wasShown(this.world, this.mini, 'H');
     this.I = wasShown(this.world, this.mini, 'I');
     this.J = wasShown(this.world, this.mini, 'J');
+    this.K = wasShown(this.world, this.mini, 'K');
+    this.M = wasShown(this.world, this.mini, 'M');
     this.F = wasShown(this.world, this.mini, 'F');
     this.lastGuide = guideN;
     // (calm in every world: World 5 had no calm rules, DOT-8; not Dot's own flight)
@@ -1720,6 +1725,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // a fall: the story's reply comes a beat later (wayside.ts)
       if (v.hp < run.prevHp && v.hp > 0) {
         run.hurtLost = (run.hurtAt < 0 ? 0 : run.hurtLost) + run.prevHp - v.hp;
+        run.hurtBy = v.hurtBy ?? null;
         if (run.hurtAt < 0) run.hurtAt = run.clock;
       }
       if (v.hp <= 0) run.hurtAt = -1;
@@ -1737,11 +1743,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           playedMs: run.clock,
           hurtAgoMs: run.hurtAt >= 0 ? run.clock - run.hurtAt : undefined,
           lost: run.hurtLost,
+          by: run.hurtBy,
           lastHurtMs: run.hurtSaid >= 0 ? run.clock - run.hurtSaid : undefined,
           shownL: run.L,
           shownH: run.H,
           shownI: run.I,
           shownJ: run.J,
+          shownK: run.K,
+          shownM: run.M,
           fernOpen: hidesFern(run.world, run.mini) && !loadFinds().includes(findForStage(run.world, run.mini)?.id ?? ''),
           shownF: run.F,
           moments: v.moments,

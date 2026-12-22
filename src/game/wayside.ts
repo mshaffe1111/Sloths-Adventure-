@@ -26,11 +26,13 @@ import { ctestEnabled } from './playRecorder.ts';
 
 /** where a stage's line is due: at the start, halfway, near the exit, or `on` a moment of play its data names (StageWay.on) */
 export type WayAt = 'start' | 'half' | 'near' | 'on';
-/** which line of a stage: L its scripted line, H the aside after a fall (I and J the second and third, where a world has them: WorldWay.each), F the
+/** which line of a stage: L its scripted line, H the aside after a fall (I, J, K and M the next ones, where a world has them: WorldWay.each), F the
  *  hint that a Hush Fern is hiding something here */
-export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'F';
+export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'F';
+/** a thing that hurts him and that a line may name: said only right after it did (HurtWay.by; the engine names it, engine.ts hurtBy) */
+export type HurtThing = 'tea';
 /** the asides after a fall, in the order a stage says them */
-export const HURT_FLAGS = ['H', 'I', 'J'] as const satisfies readonly WayFlag[];
+export const HURT_FLAGS = ['H', 'I', 'J', 'K', 'M'] as const satisfies readonly WayFlag[];
 export const isHurtFlag = (f: WayFlag): boolean => (HURT_FLAGS as readonly WayFlag[]).includes(f);
 export type WayWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker';
 export interface WayLine {
@@ -51,6 +53,8 @@ interface HurtWay extends WayLine {
   to?: number;
   /** it counts the heart: said only when he has lost exactly one */
   oneHeart?: true;
+  /** it names this thing: said only when that is what took the heart, and then before the lines that name nothing */
+  by?: HurtThing;
 }
 interface WorldWay {
   stages: Record<number, StageWay>;
@@ -179,11 +183,14 @@ export const WAYSIDE: Record<number, WorldWay> = {
       7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
       8: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
     },
-    // (the lead's words, 12-22: the old three were about webs and cake, said in levels with neither)
+    // (the lead's words, 12-22: the old three were about webs and cake, said in levels with neither. RULE: a line after a fall names a thing only
+    //  with `by`, so only where that thing is and has just hurt him; wayside.test holds it)
     hurt: [
       hDot('Ow. I felt that from up here.'),
       hDot('Shake it off, Pokey. I\'m right here.'),
       { ...hDot('That\'s one heart. You\'ve still got me.'), oneHeart: true },
+      { ...hDot('Hot! Hot! Blow on it next time.'), by: 'tea' },
+      { ...hDot('He says sorry. He doesn\'t mean it.'), by: 'tea' },
     ],
     each: true,
   },
@@ -322,9 +329,11 @@ export function hurtLine(world: number, mini: number): WayLine | undefined {
 /** the asides a stage may say after a fall, the HURT_FLAGS' in order: one, or each of its world's (WorldWay.each) from the stage's own pick on */
 export function hurtLines(world: number, mini: number): HurtWay[] {
   const way = WAYSIDE[world], pool = (way?.hurt ?? []).filter((h) => (h.from === undefined || mini >= h.from) && (h.to === undefined || mini <= h.to));
-  if (!pool.length) return [];
-  const at = (mini * 7 + world * 3) % pool.length;
-  return [...pool.slice(at), ...pool.slice(0, at)].slice(0, way.each ? HURT_FLAGS.length : 1);
+  // (the ones that name nothing from the stage's own pick on, then the ones that name the thing)
+  const plain = pool.filter((h) => !h.by);
+  if (!plain.length) return [];
+  const at = (mini * 7 + world * 3) % plain.length, turned = [...plain.slice(at), ...plain.slice(0, at)];
+  return way.each ? [...turned, ...pool.filter((h) => h.by)].slice(0, HURT_FLAGS.length) : turned.slice(0, 1);
 }
 
 /**
@@ -392,12 +401,16 @@ export interface WayProbe {
   hurtAgoMs?: number;
   /** the hearts it took (unset: not told, one) */
   lost?: number;
+  /** what took them, where a line names it */
+  by?: HurtThing | null;
   /** the last aside after a fall was said this many ms ago (unset: none this run) */
   lastHurtMs?: number;
   shownL: boolean;
   shownH: boolean;
   shownI?: boolean;
   shownJ?: boolean;
+  shownK?: boolean;
+  shownM?: boolean;
   /** this stage hides a fern that has not been found yet, and its hint has not been given */
   fernOpen?: boolean;
   shownF?: boolean;
@@ -413,8 +426,10 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: 
     if (line) return { flag: 'F', line };
   }
   if (p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
-    const said = { H: p.shownH, I: p.shownI, J: p.shownJ }, lines = hurtLines(p.world, p.mini);
-    const k = lines.findIndex((h, i) => !said[HURT_FLAGS[i]] && (!h.oneHeart || (p.lost ?? 1) === 1));
+    const said = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM }, lines = hurtLines(p.world, p.mini);
+    const may = (h: HurtWay, i: number) => !said[HURT_FLAGS[i]] && (!h.oneHeart || (p.lost ?? 1) === 1);
+    const named = lines.findIndex((h, i) => !!h.by && h.by === p.by && may(h, i));
+    const k = named >= 0 ? named : lines.findIndex((h, i) => !h.by && may(h, i));
     if (k >= 0) return { flag: HURT_FLAGS[k], line: { who: lines[k].who, text: lines[k].text } };
   }
   const s = stageLine(p.world, p.mini);
