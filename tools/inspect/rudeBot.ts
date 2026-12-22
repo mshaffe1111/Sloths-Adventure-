@@ -35,7 +35,7 @@ interface Bot {
 /** thrown by a flower: the ledge he steers for, till he is down */
 const thrown = new WeakMap<object, { x: number; y: number; second: boolean }>();
 /** a hop under way to a floor he chose: his thumb steers for its near part, holds the jump, and jumps again at the top if he needs it */
-interface Hop { x0: number; x1: number; y: number; second: boolean; air: boolean; n: number; /** a vine he leaps to (its x): Up held as he comes to it */ vine?: number }
+interface Hop { x0: number; x1: number; y: number; second: boolean; air: boolean; n: number; /** a vine he leaps to (its x): Up held as he comes to it */ vine?: number; /** back onto an open flower: he has begun to come down on it (true), so the next way up is its throw */ toss?: boolean }
 const hops = new WeakMap<object, Hop>();
 
 /** start a hop from the ground to the floor q */
@@ -62,6 +62,8 @@ function hopping(b: Bot): Pad | null {
   }
   // (the press did not take on his landing frame: again, standing, never walked off the edge without it)
   if (!h.air) return ++h.n % 4 === 0 ? { jump: true, press: true } : { jump: true };
+  // (the flower has thrown him: the hop is over, on for the ledge)
+  if (h.toss !== undefined) { if (p.vy > 0) h.toss = true; else if (h.toss && p.vy < -60) { hops.delete(b); return null; } }
   const tx = Math.max(h.x0, Math.min(h.x1, p.x));
   // (short of its height at the top of the first jump: the second)
   const press = !h.second && h.air && p.vy > -90 && p.y > h.y - 24;
@@ -253,6 +255,9 @@ export function rudeBotStep(bot: unknown): Pad | null {
       const led = plats.filter((q) => q.type === 'solid' && !q.broken && q.y < f.y - 150 && dist(way > 0 ? q.x : q.x + q.width) > 0).sort((a, c) => Math.abs(a.x - f.x) - Math.abs(c.x - f.x))[0];
       if (led) {
         if (Math.abs(p.x - f.x) < THIRST.w / 2 + 40) thrown.set(b, { x: led.x, y: led.y, second: false });
+        // (already past it, in the pocket under the ledge, where walking on only leans on the wood: a hop back onto it. DIRECT-56's find, 5-6)
+        const bloom = plats.find((q) => q.id === f.bloom);
+        if (bloom && !bloom.broken && dist(f.x) < -THIRST.w / 2) { const pad = hopTo(b, bloom), h = hops.get(b)!; h.second = true; h.toss = false; return pad; }
         return go(way);
       }
       continue;
