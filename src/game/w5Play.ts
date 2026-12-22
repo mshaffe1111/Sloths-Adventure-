@@ -833,7 +833,7 @@ export class W5Play {
     for (const d of w5.decor ?? []) if (d.front && d.x > view.x0 - d.w && d.x < view.x1 + d.w) this.decor(ctx, d, t);
     // (on a trolley's seat the silk's pale splat under his feet is not drawn: it stuck out past the cushion into the air, the lead 12-21;
     //  Pokey's painted sleepy frames replace that look later)
-    if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.silk, t, !this.onTrolleySeat);
+    if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.silk, t, !this.onTrolleySeat && !this.chairs?.sitting); // (ENG-W5C: nor on a polite chair's)
     if (p && this.sleepy > 0) drawSleepyOnPokey(ctx, p.x, p.y, this.sleepy / Math.max(0.1, this.sleepyFor), t);
     for (const s of w5.spiders ?? []) {
       const e = this.enemies.find((q) => q.id === s.id);

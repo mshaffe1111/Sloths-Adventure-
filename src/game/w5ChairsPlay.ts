@@ -15,6 +15,7 @@ export interface ChairsHost {
   player: PlayerState;
   steer: -1 | 0 | 1;
   easy?: boolean;
+  view?: { x0: number; x1: number };
   tip(key: string, text: string, seconds: number): void;
   sfx(kind: 'roll' | 'ring' | 'wiggle'): void;
 }
@@ -62,8 +63,15 @@ export class ChairsPlay {
       if (this.sat?.s === s) this.sat = null;
     });
     (this.rows.cushions ?? []).forEach((c, i) => { if (inBox(c.x - c.w / 2, c.x + c.w / 2, c.y)) this.thrown[i] = 9; });
+    this.inDining = false;
     this.place();
   }
+
+  /** one of this lane's seats has him (the silk's pale splat is not drawn under him there: it hung in the air past the cushion) */
+  get sitting(): boolean {
+    return this.sat !== null || this.inDining;
+  }
+  private inDining = false;
 
   private solid(s: number, i: number): boolean {
     const c = this.st[s].chairs[i];
@@ -88,7 +96,7 @@ export class ChairsPlay {
 
   step(dt: number, h: ChairsHost, held: boolean) {
     const p = h.player, rows = this.rows.followers ?? [];
-    if (!held) this.sat = null;
+    if (!held) { this.sat = null; this.inDining = false; }
     rows.forEach((row, s) => {
       const mid = heroMid(p), feet = heroFeet(p), grounded = p.grounded && !p.climbing;
       const r = stepChairs(row, this.st[s], { mid, feet, vx: p.vx, steer: h.steer, facing: p.facing > 0 ? 1 : -1, grounded, held, seat: this.sat?.s === s ? this.sat.i : -1, easy: !!h.easy }, dt);
@@ -98,7 +106,7 @@ export class ChairsPlay {
       if (r.ev.told) h.sfx('ring');
       // (the room's beat, heard: a small tap while one is behind his back and does not hop on this beat)
       else if (!r.ev.landed && beatAt(r.st.t).n !== beatAt(r.st.t - dt).n && r.st.chairs.some((c) => c.phase === 'stand' && c.away > 0 && !c.latched && Math.abs(c.x - mid) < 420)) h.sfx('wiggle');
-      if (r.ev.crept && r.st.chairs.some((c) => Math.abs(c.x - mid) < 560) && this.saidFollow < 0) {
+      if (r.ev.crept && this.saidFollow < 0 && r.st.chairs.some((c) => c.phase === 'stand' && (h.view ? c.x > h.view.x0 && c.x < h.view.x1 : Math.abs(c.x - mid) < 560))) {
         this.saidFollow = h.t;
         h.tip(`tip:${W5_TEACH.follow}`, W5_TEACH.follow, 4);
       }
@@ -149,6 +157,7 @@ export class ChairsPlay {
       return { back: c.face, x: popLanding(span, c.face), y: row.y };
     }
     const d = (this.rows.dining ?? []).find((q) => q.kind === 'seat' && Math.abs(q.x0 - span.x0) < 1 && Math.abs(q.y - q.up - span.y) < 1);
+    this.inDining = !!d;
     const wood = d && this.rows.dining!.find((q) => q.kind === 'back' && q.y === d.y && Math.abs(back < 0 ? q.x1 - d.x0 : q.x0 - d.x1) < 1);
     return wood ? { back, x: (wood.x0 + wood.x1) / 2, y: wood.y - wood.up } : null;
   }
