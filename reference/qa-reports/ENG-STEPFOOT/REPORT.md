@@ -124,17 +124,22 @@ roll live); the slid rock shaded on a canvas of its own size (5-1's painting fra
 | 4x throttle, run, upright, two runs each (64ec6baf) | typical 5-1 383, 393 to 181, 148 ms; 1-6 276, 271 to 110, 95. Worst 5-1 530, 517 to 459, 343; 1-6 494, 439 to 193, 193 |
 | the same, sideways, 5-1 | typical 328, 284 to 367, 233; worst 566, 490 to 979, 610: NO gain claimed on a run; roll 525, 565 to 278, 265 |
 | test files on 7c8c8ed3; tsc; generalitycheck | 51 of 51; clean; PASS |
-| drawcheck, a level of each world; lock, 102 stages | see "Last runs" |
+| drawcheck on 7c8c8ed3, a level of each world, alone | PASS (500 s). logs/drawcheck-ten-worlds-7c8c8ed3.txt |
+| lock against aa880f99, 16 layouts, both settings | 102 stages, 3264 builds, 0 differ. logs/lock16-7c8c8ed3-vs-aa880f99.txt |
+| **5-1 sideways on a run, three times each in turn, 4x throttle** | **MISSES THE LEAD'S BAR**: typical 171.6 to 177.4 ms, worst 252.6 to 311.8 (medians of three) |
 
-**Last runs:** drawcheck, lock and the 5-1 sideways runs were still going when this was written (3:47 PM).
+**5-1 sideways, the rest of the same runs** (logs/sideways-5-1-3x.txt), typical and worst: roll 225 to 164 and 330 to 239, fling 223 to 165 and
+275 to 194, fall 306 to 208 and 378 to 247: all better. On the run the frames that paint nothing already take 134 to 156 ms, so new ground is
+a small part of them; the worst frame came with ONE square painted (260, 312, 398), so something beside the count of squares makes it. NOT
+found yet.
 A false alarm of mine: at 3:15 PM I told the lead the pillars had doubled 5-1's painting time. I had compared two different 5-1s (29 banks
 and 93). On the same banks the pillars cost some 10%.
 
 ## Open jobs, in the lead's order
-1. **5-1 sideways on a run**, before (aa880f998) and after (7c8c8ed3) in turn, three times each, 4x throttle, nothing else running: typical and
-   worst no worse than before by the median of three. If worse, find what upright has that sideways has not. A first place to look: when a
-   zoom comes to rest every square is painted again at its new scale, three a frame (sheetsSince and the ring), not yet at his pace.
-   `node tools/perf/ringproof.mjs <port> <out.json> sideways 5-1 4`. Only then is the hash final, to ENG-W5JOIN and the lead.
+1. **5-1 sideways on a run is worse than before** (above), so 7c8c8ed3 is NOT final and nobody should take it. Find what the worst frame is: log
+   which square it paints and what else runs in it (a World 5 square full of narrow banks, the slid rock made the first time, a zoom come
+   to rest). `node tools/perf/ringproof.mjs <port> <out.json> sideways 5-1 4`, before (aa880f998) and after in turn, three times each. The bar:
+   typical and worst no worse than before, by the median of three. Then the hash to ENG-W5JOIN and the lead.
 2. **The rock's softer edge** (the lead's yes, World 5 only, release B): banks of 240 and wider keep a pale band with a visible inner edge and a
    blunt foot (5-9 room 10). Same rock, same outline, no mud in the gold levels, no frame time. A sheet to the lead FIRST: one wide bank
    each of 5-1, 5-4, 5-6 and 5-9, both ways up, before and after. The pillars' slow foot is drawEnd's cut and fade (246, 95).
