@@ -1,6 +1,6 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE (12-22, 6:08 PM ET): RESTING on the lead's word. RELEASE B IS NOT PROVEN, and nothing of this lane is running.** Release B (5-5 to 5-9) is **J6.2**: this branch's tip, release
+**STATE (12-22, 6:05 PM ET): RESTING on the lead's word. RELEASE B IS NOT PROVEN, and nothing of this lane is running.** Release B (5-5 to 5-9) is **J6.2**: this branch's tip, release
 0.10.19 (6d94bfe5b93d8d0a7f1fc0d28e4e0117df6dad0a) under all nine new levels. It waits while what players already have is redrawn on main 88d80496d; its levels get the same look before anyone
 calls them done. NEXT STEP, when the lead says go: main's redrawing under it, then "To finish release B" at the end of this file, from the top. A pushed join is never rewritten.
 
@@ -279,7 +279,7 @@ NOT RUN on J6.2: the lock, the toys, the bots on the levels, the rest of drawche
 
 | red on J6.2 | what | owner |
 |---|---|---|
-| petals 3 | 5-5 2,960 px bare from x 14,843; 5-9 3,700 px from 3,090 (cured in DIRECT-59 b8dcd8d79, not to be taken till they have proved it) | DIRECT-55, DIRECT-59 |
+| petals 3 | 5-5 2,960 px bare from x 14,843 (cured in DIRECT-55 06acf7911de03af7e3d3d66ec7e15041847ea83d, REPORTED, came after the stop); 5-9 3,700 px from 3,090 (cured in DIRECT-59 b8dcd8d79, not to be taken till they have proved it) | DIRECT-55, DIRECT-59 |
 | easyMode 4 | Easy, flags with no heart: 5-5 at 650, 4350, 9335, 17570, 19123; 5-9 at all ten | DIRECT-55, DIRECT-59, or the lead's exception |
 | stageQuality 1 (REPORTED) | 5-9 reads 68 s, wants 125: the estimate knows no waits in a room; DIRECT-59's plays take 135 to 245 s | stageTime.ts, no owner |
 | w5Play 2, w5Order 4 | no cake on open floor on the garden toy | a cake toy, no owner |
@@ -289,7 +289,7 @@ NOT RUN on J6.2: the lock, the toys, the bots on the levels, the rest of drawche
 Seen on 5-9's still, not looked into: "Touch the door!" lies dim behind the progress bar, sideways.
 
 ## To finish release B
-1. TAKE when its owner says it is proved: ENG-STEPFOOT (pace and pillars, 7c8c8ed31 or newer), DIRECT-59 b8dcd8d79 or newer, ENG-LIGHT's and ENG-LAIRDRAW's frame work on 5-7 and 5-8 (their
+1. TAKE when its owner says it is proved: DIRECT-55 06acf7911 (5-5's petals, ready; it is on 4cda5837c), ENG-STEPFOOT (pace and pillars, 7c8c8ed31 or newer), DIRECT-59 b8dcd8d79 or newer, ENG-LIGHT's and ENG-LAIRDRAW's frame work on 5-7 and 5-8 (their
    unfinished 5-8 patch is NOT to be joined), DIRECT-57's, ENG-W5D's iced cakes (b7677a477, f1529bcc2; the lead has not said yes to the cakes here).
 2. CURE the reds in the table above.
 3. LOOK at every level the way the lead now asks of World 5's drawing.
