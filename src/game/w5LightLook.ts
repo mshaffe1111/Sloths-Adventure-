@@ -41,7 +41,7 @@ interface MoodLook {
 /** the most the wash may weigh where he stands (the wash's middle stop) */
 export const WASH_ON_HIM = 0.1;
 export const MOOD_LOOK: Record<LightMood, MoodLook> = {
-  gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', mist: [226, 184, 148], deep: [60, 38, 26], lights: 0.25 },
+  gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', mist: [232, 198, 184], deep: [46, 28, 22], lights: 0.25 },
   dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', bark: 'rgba(96, 48, 138, 0.5)', mist: [186, 146, 176], deep: [48, 32, 42], lights: 0.6 },
   // the last orange going, plum below it, the lamps already lit
   lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', bark: 'rgba(80, 28, 108, 0.6)', mist: [112, 70, 114], deep: [26, 11, 22], lights: 1 },

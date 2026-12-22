@@ -45,8 +45,10 @@ closing run was blocked by this session's auto mode and I did not go round it.
 | lock against 8b4c8a2d0, 16 layouts, both settings | bea1a3c2a | builds 3264, 102/102 unchanged, moved 0 |
 | my five toys, every bot, both settings, seeds 1-12 | bea1a3c2a | runs 540 bad 0 |
 | drawcheck, my five toys | bea1a3c2a | PASS; worst 5.48 screens of images upright (5-80), 5.10 sideways; limit 7.5 |
-| `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | 310cc98dc | pass 66, fail 0; 0 errors; PASS |
-| lock, seeds, drawcheck, all touched test files, contrast with the mist | 310cc98dc | **NOT RUN** (lock, seeds and drawcheck are the join's bar) |
+| `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | the last head | pass 68, fail 0; 0 errors; PASS |
+| the 250 test files that import a touched file | 310cc98dc | pass 2095, fail 2: the same two reds as below |
+| vite build, chunkcheck | 3f5591cbf | built; PASS |
+| lock, seeds, drawcheck | 310cc98dc and later | **NOT RUN** (the join's bar) |
 
 **The two reds are OPEN FAULTS, not mine and not inherited:** each is red on my base 8b4c8a2d0 and green on live main db5991b36, run alone.
 `src/audio/sfxGame.test.ts` 3 ("the puzzle event 'roll' has no sound of its own", ENG-W5B's trolley) and `src/game/zones.test.ts` 7 ("4-7: its
@@ -60,7 +62,7 @@ since then `drawW5Light` is the base's own code again. Not compared as pictures.
 ## The gap mist (the lead's last job, code head 310cc98dc)
 **What it is.** Over a gap whose fall costs a heart, everything painted behind the play sinks into soft mist in the mood's own colour, so the
 bright mossy bank no longer reads as a floor. Real ledges, boughs, chairs, pads and petals are drawn after it and stay crisp. Over ground
-nothing changes. `src/game/w5GapMist.ts`, one call in `engine.ts`, the colours in `MOOD_LOOK` (`w5LightLook.ts`), 6 tests in `gapMist.test.ts`.
+nothing changes. `src/game/w5GapMist.ts`, one call in `engine.ts`, the colours in `MOOD_LOOK` (`w5LightLook.ts`), 9 tests in `gapMist.test.ts`.
 **Where it stays off.** Water he climbs out of (`safeWater` over half the gap or more); a dry gap on Easy; any fall that lands on a floor below
 (all of 5-7); every live stage and every other world. No row needed: a World 5 laid-out level without one takes its number's own mood.
 **Costly gaps found:** 5-1 has 29 on Normal and 0 on Easy; 5-3 has 29 and 1; 5-7 has none.
@@ -81,9 +83,27 @@ soft end with no seam.
 
 Its picture is baked once a mood, so it makes no gradient per frame.
 **Before and after:** `pics-mist/k51-*` (09-bank, 09-lip), `k53-*` (cookie run), `k57-*` (camp: no change, by design), `kmoods-*` (lamps, hall,
-moon, candles toys). The `k57` sheets are dd72fd28d's; the rest are 310cc98dc's.
+moon, candles toys). The `k57` sheets are dd72fd28d's, `kmoods` 310cc98dc's, `k51` and `k53` the last
+head's (gold's new colours).
 **Still rough:** 5-3 x 12020 sideways shows a little moss above the lip line; 09-lip sideways shows the painted bank in the last 60 px or so by
-the far pier. 5-3 and 5-7 had no light row at the commits I shot, so they still show the smeared bars and the trunks that stop upright.
+the far pier. 5-3 and 5-7 had no light row at the commits I shot, so the trunks stop upright, and the smeared bars show wherever there is no mist.
+
+**Him against the mist** (`logs/contrast-mist.txt`; `lightshoot.mjs` gap: he is put over the gap, 60 and 130 px under the lip; floor 18).
+| his lowest reading | no mist | with it |
+|---|---|---|
+| the four mood toys, upright / sideways | 20.8 / 31.8 | 24.1 / 32.4 |
+| 5-1's three gold gaps, first colours, upright | 17.5 | **15.5, under the floor** |
+| the same, gold as it is now | 17.5 | 20.0 |
+| all six 5-1 gaps now, upright / sideways | 17.5 / 22.0 | 19.0 / 23.0 |
+
+Gold's mist went down through the brown of his own fur. Its colour was changed (rosier at the lip, darker below), not the floor. My first
+readings (6 to 10) were the tool's fault: in the air his soft glow filled the measured box; it now reads his body alone there.
+
+## The carved trunks (the lead, for 5-8)
+Meeca's carved trunk stood in daylight beige under the moon. It now takes the light of the place it stands in, as the painted trees do
+(`w5LightRow.ts` moodAt, `w5LightLook.ts` `bark`), baked once before play (`stageReady.ts`); its words are drawn as before. No light row: as
+painted. `pics-carving/5-8-*` before and after, on t-direct-58 d33b53e04; `moods-upright-first-moon-colour.jpg` has the lamps, hall and
+candles as they are and the moon before it was eased. **Not looked at:** a trunk in the dusk or evening mood (the test holds their colour).
 
 ## Contrast, him against what is behind him (colour step, delta E, median; `lightshoot.mjs` contrast)
 Floors: him 18, a spider 21, soft 22, a hop prop 23, the bark's top 17. I set them under my own readings; bark was drafted at 18 and set to 17
