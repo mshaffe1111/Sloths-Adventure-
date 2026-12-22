@@ -243,9 +243,10 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       };
     });
 
-  // 9, 10 ON UP: short, broken, quick; no words
-  storey('9 on up', 1500, [[160, 470, 0], [555, 635, 10, 'c'], [715, 830, 15], [940, 1130, -20], [1240, 1500 + OUT, 0]], [],
-    (q) => ({ petals: [...q.pet([515], 100), ...q.pet([680], 100), ...q.pet([885], 100), ...q.pet([1185], 100)], flags: q.flag(390) }));
+  // 9 THE LEAVES: three of 5-4's singing leaves, the only way over the break. He watches, then goes
+  storey('9 the leaves', 1500, [[160, 470, 0], [974, 1120, 150], [1230, 1500 + OUT, 0]], [],
+    (q) => ({ pads: [{ id: 'nine', at: ([[548, 40, 0], [724, 88, 2], [900, 134, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1175], 100)], flags: q.flag(390) }));
+  // 10 ON UP: short, broken, quick; no words
   storey('10 on up again', 1300, [[96, 430, 0], [540, 700, -30], [810, 1300 + OUT, 0]], [],
     (q) => ({ petals: [...q.pet([485], 100), ...q.pet([755], 100)], flags: q.flag(1010) }));
   // 11 THE TOP BOUGH, past the crux: it lifts out over the valley, a walk
