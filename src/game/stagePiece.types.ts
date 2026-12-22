@@ -119,6 +119,15 @@ export interface PieceHost {
   /** hang a new rope in the stage now (the friends' chimney's root, friends.ts): pushed onto the engine's OWN list, the one its hang
    *  grab and its drawing read (never a copy), with the next free id; returned as laid. Unset on a host with no engine (a test's) */
   addRope?(r: Omit<Rope, 'id'>): Rope;
+  // [ENG-W5F: the golden orchid posts, pieces/darePiece.ts]
+  /** Dot's first-time line (`key` remembers it: once a stage), as World 5's own pieces say theirs (w5Play.ts W5Host.tip) */
+  tip?(key: string, text: string, seconds: number): void;
+  /** a moment a laid line may wait on (StageHint.on): it has come, or (`on` false) it no longer holds */
+  moment?(name: string, on?: boolean): void;
+  /** the rest that stands at (x, y) saves him no more ('shut': he comes back to the one before it), can save him again from now ('open':
+   *  he claims it where he stands, as any flag), or still does ('same'): the app's kept flag is written again each time with what he holds */
+  savePlace?(x: number, y: number, how: 'shut' | 'open' | 'same'): void;
+  // [/ENG-W5F]
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }

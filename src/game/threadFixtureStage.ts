@@ -65,6 +65,7 @@ import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
 import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
+import { BASKET_TOY, basketToyLayout, BREATH_TOY, breathToyLayout, DARE_TOY, dareToyLayout, POSTS_TOY, postsToyLayout, STEAM_TOY, steamToyLayout } from './direct/dareHarness.ts'; // [ENG-W5F]
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -381,6 +382,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   rows: { id: ROWS_TOY, layout: rowsToyLayout, from: '5-1', cfg: { asides: false } },
   pond: { id: POND_TOY, layout: pondToyLayout, from: '5-1', cfg: { asides: false } },
   pool: { id: POOL_TOY, layout: poolToyLayout, from: '5-1', cfg: { asides: false } },
+  // [ENG-W5F] (5-5's pieces, on 5-1's config too)
+  posts: { id: POSTS_TOY, layout: postsToyLayout, from: '5-1', cfg: { asides: false } },
+  steam: { id: STEAM_TOY, layout: steamToyLayout, from: '5-1', cfg: { asides: false } },
+  breath: { id: BREATH_TOY, layout: breathToyLayout, from: '5-1', cfg: { asides: false } },
+  baskets: { id: BASKET_TOY, layout: basketToyLayout, from: '5-1', cfg: { asides: false } },
+  dare: { id: DARE_TOY, layout: dareToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

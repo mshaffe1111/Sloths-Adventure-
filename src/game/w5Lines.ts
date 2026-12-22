@@ -7,6 +7,7 @@
 import type { DotLineRow } from './dotLinesData.ts';
 import type { GuideWho } from './dotGuide.ts';
 import { W5_TEACH } from './w5Kit.ts';
+import { DARE_TEACH } from './w5Dare.ts'; // [ENG-W5F]
 
 /** a stage hint: where it is said, its words for the screen, the pad and the keys (old look), and its new-look line */
 export interface W5Hint {
@@ -128,6 +129,11 @@ const TEACH_ROWS: DotLineRow[] = [
   ['w5.cocoon', '', 'guide', 'info', T.cocoon, 'Somebody\'s in there!', null, null, 'cocoon'],
   ['w5.silk', '', 'guide', 'move', T.silk, 'Flick up into the silk to swing.', 'Then flick up and forward to let go.', 'flick-up', 'vine'],
   ['w5.spider', '', 'guide', 'info', T.spider, 'Spiders! These ones are soft.', null, null, 'spider'],
+  // [ENG-W5F] (the golden orchid posts and the warm steam, w5Dare.ts)
+  ['w5.post', '', 'guide', 'info', DARE_TEACH.post, DARE_TEACH.post, null, null, 'post'],
+  ['w5.post2', '', 'guide', 'info', DARE_TEACH.post2, DARE_TEACH.post2, null, null, 'post'],
+  ['w5.warmSteam', '', 'guide', 'info', DARE_TEACH.warmSteam, DARE_TEACH.warmSteam, null, null, 'teapot'],
+  ['w5.plant', '', 'guide', 'info', DARE_TEACH.plant, DARE_TEACH.plant, null, null, 'post'],
   ['w5.step', '', 'guide', 'help', W5_STEP_HELP, 'Keep sliding forward as you flick up.', null, 'flick-up', 'step'],
 ];
 
@@ -139,6 +145,7 @@ const TEACH_ROWS: DotLineRow[] = [
 export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   // (the soft rule's first line: about the ground, said even to a phone that has slid before; its seat's line is help, always said)
   'w5.soft', 'w5.stump', 'w5.trolley', 'w5.bloom',
+  'w5.post', 'w5.post2', 'w5.warmSteam', 'w5.plant', // [ENG-W5F]
   'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-2.rules', 'hint.5-2.doze', 'hint.5-4.chain',
 ]);

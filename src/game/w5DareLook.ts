@@ -1,0 +1,224 @@
+/**
+ * w5DareLook — how 5-5's pieces look (ENG-W5F; their rules are w5Dare.ts, run by pieces/darePiece.ts): the golden orchid post in each of its
+ * states, the orchid on its way to his satchel (or back), the teapot and its steam, the hanging baskets.
+ *
+ * EVERY FRAME GOES THROUGH ONE LOOKUP, `drawDare(name)`: when the painted atlas lands (ART-W5C), `DARE_ATLAS` gets its image and its frames
+ * by these names and each stand-in below is deleted; nothing else changes. Until then a frame is a STAND-IN put together from art already
+ * in the game (World 5's trunk, orchids and teapot, the kit's basket and rope), each at the size the piece needs beside Pokey (89 px).
+ * Baked once where it is re-coloured or cut; nothing here makes a gradient or a filter per frame.
+ */
+import { drawFx, fxFrame } from './bossFx.ts';
+import { drawKitArt, kitArtReady } from './puzzleArt.ts';
+import { layRope, ropeKitImage, warmRopeKit } from './ropeArt.ts';
+import { ROPE_KIT } from './ropeKitData.ts';
+import { drawSoftColumn } from './w4Grit.ts';
+import { drawW5, w5ArtReady, type W5Piece } from './w5Art.ts';
+import { W5_FRAMES } from './w5PropsData.ts';
+import { BASKET, steamAt, type Basket, type Post, type PostState, type Steam, type SteamState } from './w5Dare.ts';
+
+/** every frame of these pieces: its drawn size (world px), as asked of the art lane; its foot is its bottom middle unless said */
+export const DARE_FRAMES = {
+  /** the post before he reaches it, saved, taken on Easy (a bud left), taken, and the wilted one before he plants */
+  orchidPost: { w: 96, h: 128 }, orchidPostLit: { w: 96, h: 128 }, orchidPostBud: { w: 96, h: 128 }, orchidPostWilt: { w: 96, h: 128 }, orchidPostAsleep: { w: 96, h: 128 },
+  /** the picked orchid alone (its middle at the point) */
+  goldBloom: { w: 44, h: 44 },
+  /** the giant teapot and its lid (the lid's foot on the pot's rim) */
+  steamPot: { w: 200, h: 152 }, steamPotLid: { w: 90, h: 42 },
+  /** a basket: the point is the middle of its rim, where he stands */
+  orchidBasket: { w: BASKET.w, h: 205 },
+} as const;
+export type DareFrame = keyof typeof DARE_FRAMES;
+/** the pot's spout tip from its foot's middle, and its lid's seat (px; the painted frame brings its own) */
+export const POT_FIT = { tipX: 95, tipY: 105, lidX: -4, lidY: 112 } as const;
+/** the post's bloom: its middle over the post's foot (px): where an orchid flies from and to */
+export const BLOOM_UP = 98;
+
+/** start loading everything the stand-ins are made of */
+export function warmDareArt(): void {
+  w5ArtReady();
+  kitArtReady();
+  warmRopeKit();
+}
+
+// ───────────────────────────── baked stand-ins ─────────────────────────────
+
+const baked = new Map<string, HTMLCanvasElement>();
+/** a World 5 piece baked at its own size: re-coloured to `tint` (its own light and dark kept), or a cut of it (rows y0..y1, columns x0..x1) */
+function bake(key: string, n: W5Piece, o: { tint?: string; cut?: [number, number, number, number]; fade?: number }): HTMLCanvasElement | null {
+  const had = baked.get(key);
+  if (had) return had;
+  if (typeof document === 'undefined' || !w5ArtReady()) return null;
+  const f = W5_FRAMES[n], [x0, y0, x1, y1] = o.cut ?? [0, 0, f.w, f.h];
+  const c = document.createElement('canvas');
+  c.width = x1 - x0;
+  c.height = y1 - y0;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  const put = () => drawW5(g, n, f.w / 2 - x0, f.h - y0, f.w);
+  if (!put()) return null;
+  if (o.tint) {
+    g.globalCompositeOperation = 'color';
+    g.globalAlpha = o.fade ?? 1;
+    g.fillStyle = o.tint;
+    g.fillRect(0, 0, c.width, c.height);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'destination-in';
+    put();
+  }
+  baked.set(key, c);
+  return c;
+}
+/** a warm round glow, baked once */
+function glow(): HTMLCanvasElement | null {
+  const had = baked.get('glow');
+  if (had) return had;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  const r = g.createRadialGradient(48, 48, 4, 48, 48, 48);
+  r.addColorStop(0, 'rgba(255,226,130,0.85)');
+  r.addColorStop(0.5, 'rgba(255,205,90,0.32)');
+  r.addColorStop(1, 'rgba(255,205,90,0)');
+  g.fillStyle = r;
+  g.fillRect(0, 0, 96, 96);
+  baked.set('glow', c);
+  return c;
+}
+/** the kit's painted rope, ten tiles in one strip, so a long rope is one or two draws */
+function ropeStrip(): HTMLCanvasElement | null {
+  const had = baked.get('rope'), im = had ? null : ropeKitImage();
+  if (had) return had;
+  if (!im || typeof document === 'undefined') return null;
+  const T = ROPE_KIT.tile, c = document.createElement('canvas');
+  c.width = T.w * 10;
+  c.height = T.h;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  for (let i = 0; i < 10; i++) g.drawImage(im, T.x, T.y, T.w, T.h, i * T.w, 0, T.w, T.h);
+  baked.set('rope', c);
+  return c;
+}
+/** an image with the middle of its foot at (x, bottom), `w` wide */
+function stamp(ctx: CanvasRenderingContext2D, im: HTMLCanvasElement | null, x: number, bottom: number, w: number, o: { rot?: number; alpha?: number; mid?: boolean } = {}): boolean {
+  if (!im) return false;
+  const h = (w * im.height) / im.width;
+  ctx.save();
+  ctx.translate(x, bottom);
+  if (o.rot) ctx.rotate(o.rot);
+  if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
+  ctx.drawImage(im, -w / 2, o.mid ? -h / 2 : -h, w, h);
+  ctx.restore();
+  return true;
+}
+
+const GOLD = '#f2a81d', ASLEEP = '#8b8778';
+const POST_H = 82, POST_W = 46;
+const gold = () => bake('gold', 'orchidPink', { tint: GOLD });
+/** the stand-ins, by frame name (each deleted as its painted frame lands) */
+const STAND_IN: Record<DareFrame, (ctx: CanvasRenderingContext2D, x: number, y: number, o: { k: number; rot: number; flip: boolean }) => boolean> = {
+  orchidPost: (ctx, x, y, o) => post(ctx, x, y) && stamp(ctx, gold(), x + 1, y - BLOOM_UP, 48 * o.k, { rot: o.rot, mid: true }),
+  orchidPostLit: (ctx, x, y, o) => stamp(ctx, glow(), x, y - BLOOM_UP, 150, { mid: true }) && post(ctx, x, y) && stamp(ctx, gold(), x + 1, y - BLOOM_UP, 62 * o.k, { rot: o.rot, mid: true }),
+  orchidPostBud: (ctx, x, y) => stamp(ctx, glow(), x, y - BLOOM_UP + 6, 80, { mid: true }) && post(ctx, x, y) && stamp(ctx, bake('bud', 'orchidClosed', { tint: GOLD }), x, y - POST_H + 8, 24),
+  orchidPostWilt: (ctx, x, y) => post(ctx, x, y) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 8, y - POST_H + 6, 17, { rot: 1.9 }),
+  orchidPostAsleep: (ctx, x, y) => stamp(ctx, bake('postAsleep', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x, y + 3, POST_W) && stamp(ctx, bake('sprout', 'orchidClosed', { tint: ASLEEP }), x - 7, y - POST_H + 6, 20, { rot: -1.7 }),
+  goldBloom: (ctx, x, y, o) => stamp(ctx, gold(), x, y, 44 * o.k, { rot: o.rot, mid: true }),
+  steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 33, 178, 135], x, y, o.flip, 0, 0),
+  steamPotLid: (ctx, x, y, o) => cutPot(ctx, 'lid', [46, 0, 126, 38], x, y, o.flip, o.rot, 1),
+  orchidBasket: (ctx, x, y, o) => {
+    // (the kit's hanging basket: its front rim is 113 of its 174 rows down, and he stands on it)
+    const w = BASKET.w * o.k, h = (w * 174) / 102;
+    if (!drawKitArt(ctx, 'basket', x, y + h * (1 - 113 / 174), { w, h })) return false;
+    for (const [dx, dy, s] of [[-0.34, 16, 30], [-0.02, 26, 36], [0.32, 15, 32]] as const) drawW5(ctx, 'orchidIcon', x + dx * w, y + dy + s, s);
+    return true;
+  },
+};
+const post = (ctx: CanvasRenderingContext2D, x: number, y: number) => drawW5(ctx, 'trunkShort', x, y + 3, POST_W);
+/** the teapot's body, or its lid (cut from the same painting, so the lid can rattle on its own) */
+function cutPot(ctx: CanvasRenderingContext2D, key: string, cut: [number, number, number, number], x: number, y: number, flip: boolean, rot: number, lid: 0 | 1): boolean {
+  const im = bake(key, 'teapot2', { cut });
+  if (!im) return false;
+  ctx.save();
+  ctx.translate(x, y);
+  if (flip) ctx.scale(-1, 1);
+  stamp(ctx, im, 0, lid ? 0 : 3, ((cut[2] - cut[0]) * DARE_FRAMES.steamPot.w) / 178, { rot });
+  ctx.restore();
+  return true;
+}
+
+/** THE ONE LOOKUP: draw a frame by its name with its foot (or its own point) at (x, y); `k` grows it, `rot` leans it. False until loaded */
+export function drawDare(ctx: CanvasRenderingContext2D, name: DareFrame, x: number, y: number, o: { k?: number; rot?: number; flip?: boolean } = {}): boolean {
+  return STAND_IN[name](ctx, x, y, { k: o.k ?? 1, rot: o.rot ?? 0, flip: !!o.flip });
+}
+
+// ───────────────────────────── the pieces ─────────────────────────────
+
+/** the frame a post shows */
+export const postFrame = (p: Pick<Post, 'wilted'>, s: Pick<PostState, 'phase'>, saved: boolean): DareFrame =>
+  s.phase === 'planted' ? 'orchidPostLit' : s.phase === 'bud' ? 'orchidPostBud' : s.phase === 'bare' ? (p.wilted ? 'orchidPostAsleep' : 'orchidPostWilt') : saved ? 'orchidPostLit' : 'orchidPost';
+
+/** a post: its frame, its bloom leaning to him and swelling as he holds, and sparks gathering on it (`side`: where he stands) */
+export function drawPost(ctx: CanvasRenderingContext2D, p: Post, s: PostState, saved: boolean, side: number, t: number): void {
+  const h = s.hold, sway = Math.sin(t * 1.9 + p.x * 0.01) * 0.05;
+  drawDare(ctx, postFrame(p, s, saved), p.x, p.y, { k: 1 + 0.16 * h + (h > 0 ? 0.03 * Math.sin(t * 22) : 0), rot: sway + side * 0.28 * h });
+  if (h > 0) {
+    // (the pull: sparks closing in on the bloom as the hold fills)
+    for (let i = 0; i < 5; i++) {
+      const a = i * 1.257 + t * 2.4, r = 46 * (1 - h) + 14;
+      drawFx(ctx, fxFrame('spark', (t * 1.7 + i * 0.2) % 1), p.x + Math.cos(a) * r, p.y - BLOOM_UP + Math.sin(a) * r, 16 + 16 * h, { alpha: 0.4 + 0.6 * h });
+    }
+  } else if (saved && (s.phase === 'whole' || s.phase === 'planted' || s.phase === 'bud')) {
+    drawFx(ctx, fxFrame('spark', (t * 0.8 + p.x * 0.013) % 1), p.x + 20 * Math.sin(t * 0.9), p.y - BLOOM_UP - 12, 24, { alpha: 0.75 });
+  }
+}
+
+/** an orchid on its way (`u` 0..1) from (x0, y0) to (x1, y1), over an arc, trailing gold */
+export function drawBloomFlight(ctx: CanvasRenderingContext2D, u: number, x0: number, y0: number, x1: number, y1: number, t: number): void {
+  const at = (v: number) => ({ x: x0 + (x1 - x0) * v, y: y0 + (y1 - y0) * v - Math.sin(Math.PI * v) * 64 });
+  for (let i = 1; i <= 4; i++) {
+    const v = u - i * 0.07;
+    if (v <= 0) continue;
+    const q = at(v);
+    drawFx(ctx, fxFrame('spark', (t * 2 + i * 0.23) % 1), q.x, q.y, 26 - i * 4, { alpha: 0.9 - i * 0.18 });
+  }
+  const q = at(u);
+  drawDare(ctx, 'goldBloom', q.x, q.y, { k: 1 - 0.45 * u, rot: u * 5 });
+}
+
+/** steam's painted puffs, warm white (the garden is pale gold: a rose shade under each keeps its edge readable) */
+const PUFF = ['#fffaf2', '#ffe9ef'] as const;
+/** a teapot and its steam: the lid rattling before a pour, the column to the height it lifts to now, thinning as it warns */
+export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamState): void {
+  const a = steamAt(s, st.t), t = st.t, dir = s.flip ? -1 : 1;
+  const px = s.x - dir * POT_FIT.tipX, tip = s.floor - POT_FIT.tipY;
+  const shake = a.phase === 'rattle' ? 0.35 + 0.65 * a.u : a.phase === 'pour' || a.phase === 'steady' ? 0.16 : a.phase === 'thin' ? 0.3 * a.u : 0;
+  if (a.k > 0.02) {
+    // (the column: soft air its whole width, painted puffs climbing it, and a billow rolling at its very top: how high it carries him)
+    const w = s.x1 - s.x0, top = Math.min(a.top - 14 * st.puff, tip - 20), span = tip - top;
+    drawSoftColumn(ctx, s.x0 - 10, top - 10, w + 20, span + 40, 0.5 * a.k);
+    const n = a.phase === 'thin' ? 5 : 8;
+    for (let i = 0; i < n; i++) {
+      const v = (t * 0.42 + i / n) % 1, wide = Math.min(1, 0.16 + v * 2.2) * (w * 0.34);
+      const size = 46 + 70 * Math.min(1, v * 1.8);
+      drawFx(ctx, fxFrame('dust', 0.15 + 0.6 * v), s.x + Math.sin(i * 2.4 + t * 0.8) * wide, tip - span * v, size, { alpha: a.k * Math.min(1, v * 8) * (1 - 0.45 * v), flipX: i % 2 === 1, recolor: PUFF[i % 2] });
+    }
+    for (let i = 0; i < 3; i++) drawFx(ctx, fxFrame('dust', 0.3 + 0.08 * Math.sin(t * 1.3 + i)), s.x + (i - 1) * w * 0.3, top + 8 + 6 * Math.sin(t * 2 + i * 2), 96, { alpha: 0.95 * a.k, flipX: i === 1, recolor: PUFF[(i + 1) % 2] });
+  }
+  drawDare(ctx, 'steamPot', px, s.floor, { flip: dir < 0 });
+  const hop = Math.abs(Math.sin(t * 26)) * 12 * shake;
+  drawDare(ctx, 'steamPotLid', px + dir * POT_FIT.lidX, s.floor - POT_FIT.lidY - hop, { flip: dir < 0, rot: Math.sin(t * 31) * 0.16 * shake });
+  // (the rattle's own little puffs from under the lid and at the spout: seen with the sound off)
+  if (a.phase === 'rattle') for (let i = 0; i < 3; i++) {
+    const v = (t * 1.6 + i / 3) % 1;
+    drawFx(ctx, fxFrame('dust', 0.2 + 0.7 * v), (i === 2 ? s.x : px + (i ? 34 : -40)) + v * 10, (i === 2 ? tip : s.floor - POT_FIT.lidY) - 40 * v, 26 + 26 * v, { alpha: a.u * (1 - v), recolor: PUFF[0] });
+  }
+}
+
+/** a hanging basket: its rope up out of sight and the basket, dipping a little under him (`dip` px, drawn only) */
+export function drawBasket(ctx: CanvasRenderingContext2D, b: Basket, dip: number, viewTop: number, t: number): void {
+  const k = b.w / BASKET.w, y = b.y + dip + Math.sin(t * 1.1 + b.x) * 1.2;
+  const knot = y - 131 * k, im = ropeStrip();
+  if (im && knot > viewTop - 20) layRope(ctx, im, [[b.x, Math.max(viewTop - 30, knot - 900)], [b.x, knot]], 9, { ...ROPE_KIT.tile, x: 0, y: 0, w: im.width });
+  drawDare(ctx, 'orchidBasket', b.x, y, { k });
+}

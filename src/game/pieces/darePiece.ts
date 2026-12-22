@@ -1,0 +1,201 @@
+/**
+ * pieces/darePiece — runs 5-5's pieces (ENG-W5F; rules w5Dare.ts, look w5DareLook.ts, laid by direct/lay.ts Beat.posts, Beat.steam and
+ * Beat.basketRows): the golden orchid posts, the teapots' warm steam and the hanging baskets of a stage (GeneratedStage.dare).
+ *   POSTS    each stands on one of the stage's checkpoints, which saves him as any flag does. Taking its orchid shuts that checkpoint
+ *            (PieceHost.savePlace): he comes back to the one before; on Easy only once the bud has saved him once more. A wilted post's
+ *            checkpoint is shut from the start and opens as he plants. An orchid picked is never lost to a lost life.
+ *   STEAM    lifts an open leaf (StagePiece.lifts, the engine's own glideLift) while its own clock says it pours. `restartRoom` puts the pots
+ *            inside a box back to their start (ROOM-RESTART: 5-9's rooms); a post is never restarted by a room.
+ *   BASKETS  hard platforms the maker laid; here they are only drawn, dipping a little under him.
+ * No stage id, world number, seed or x of its own: all of it from the stage's data.
+ */
+import { sound } from '../audio.ts';
+import { heroFeet, heroMid } from '../heroPoint.ts';
+import type { GeneratedStage } from '../stageGenerator.ts';
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { DARE_MOMENTS, DARE_TEACH, newPost, newSteam, orchidCount, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
+import { BLOOM_UP, drawBasket, drawBloomFlight, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
+
+/** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past) */
+const SEE = 560, HEAR = 760, FLY = 0.8, PAST = 170;
+/** how long each line stays up (s) */
+const SAY_S = 4;
+/** his satchel, from his feet (px): where a picked orchid goes */
+const SATCHEL_UP = 34;
+
+type Checkpoint = NonNullable<GeneratedStage['checkpoints']>[number];
+
+export class DarePiece implements StagePiece {
+  readonly kind = 'dare';
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly posts: PostState[];
+  steams: SteamState[];
+  /** each post's checkpoint (the engine's own object: `reached`, `closed`) */
+  private readonly cps: Array<Checkpoint | undefined>;
+  private flights: Array<{ post: number; t: number; home: boolean }> = [];
+  private readonly dips: number[];
+  private readonly heard: number[];
+  private resumed = false;
+
+  constructor(readonly laid: DareLaid, checkpoints: readonly Checkpoint[]) {
+    this.posts = laid.posts.map(newPost);
+    this.steams = laid.steams.map(newSteam);
+    this.cps = laid.posts.map((p) => checkpoints.find((c) => c.x === p.x && c.y === p.y));
+    this.dips = laid.baskets.map(() => 0);
+    this.heard = laid.steams.map(() => -1);
+    warmDareArt();
+  }
+
+  get count(): { picked: number; carries: number; of: number } {
+    return orchidCount(this.laid.posts, this.posts);
+  }
+  /** post `i` has saved him and is still his rest */
+  saves(i: number): boolean {
+    return !!this.cps[i]?.reached && !this.cps[i]?.closed;
+  }
+
+  step(dt: number, h: PieceHost): void {
+    const p = h.player, mid = heroMid(p), feet = heroFeet(p);
+    const ahead = (x: number, y: number) => x > mid - 40 && x - mid < SEE && Math.abs(y - feet) < 320;
+    for (const f of this.flights) f.t += dt;
+    if (this.flights.some((f) => f.t >= FLY)) this.flights = this.flights.filter((f) => f.t < FLY);
+
+    this.laid.posts.forEach((post, i) => {
+      const saved = this.saves(i), { carries } = this.count;
+      const free = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging && !p.sleepy?.seat;
+      const r = stepPost(post, this.posts[i], { dx: mid - post.x, dy: feet - post.y, free, duck: !!p.ducking, vx: p.vx, saved, carries, easy: h.easy }, dt);
+      this.posts[i] = r.s;
+      if (ahead(post.x, post.y)) {
+        if (!post.wilted && r.s.phase === 'whole') h.tip?.('tip:w5.post', DARE_TEACH.post, SAY_S);
+        if (post.wilted && r.s.phase === 'bare' && carries > 0) h.tip?.('tip:w5.plant', DARE_TEACH.plant, SAY_S);
+      }
+      if (!post.wilted && r.s.stood > 0) h.tip?.('tip:w5.post2', DARE_TEACH.post2, SAY_S);
+      if (!post.wilted && saved && r.s.phase === 'whole' && Math.abs(mid - post.x) > PAST && !this.posts.some((q, k) => k !== i && q.phase !== 'whole' && !this.laid.posts[k].wilted)) h.moment?.(DARE_MOMENTS.kept);
+      if (r.did === 'took') {
+        this.flights.push({ post: i, t: 0, home: true });
+        // (Easy: the bud keeps the rest once more; the app's kept flag still learns that the orchid is his)
+        h.savePlace?.(post.x, post.y, r.s.phase === 'bud' ? 'same' : 'shut');
+        h.moment?.(this.count.picked > 1 ? DARE_MOMENTS.taken2 : DARE_MOMENTS.taken);
+        sound.playRelicFound();
+      }
+      if (r.did === 'planted') {
+        this.flights.push({ post: i, t: 0, home: false });
+        h.savePlace?.(post.x, post.y, 'open');
+        h.moment?.(DARE_MOMENTS.planted);
+        sound.playShrineUnlocked();
+      }
+      if (r.did) h.moment?.(DARE_MOMENTS.carried, this.count.carries > 0);
+    });
+
+    this.laid.steams.forEach((s, i) => {
+      const was = steamAt(s, this.steams[i].t);
+      const riding = !p.grounded && steamLifts(s, this.steams[i].t, mid, feet - 32) && p.vy < 0;
+      this.steams[i] = stepSteam(this.steams[i], riding, dt);
+      const now = steamAt(s, this.steams[i].t);
+      if (ahead(s.x, s.floor) || ahead(s.x, s.top)) h.tip?.('tip:w5.warmSteam', DARE_TEACH.warmSteam, SAY_S);
+      if (Math.abs(s.x - mid) > HEAR) return;
+      // (heard as well as seen: the lid's rattle in quickening taps, then the whoosh of the pour)
+      if (now.phase === 'rattle') {
+        const tap = Math.floor((now.u + now.u * now.u) * 4);
+        if (tap !== this.heard[i]) { this.heard[i] = tap; sound.playPot(tap); }
+      } else this.heard[i] = -1;
+      if (now.phase === 'pour' && was.phase === 'rattle') sound.playWhoosh();
+    });
+
+    this.laid.baskets.forEach((b, i) => {
+      const on = p.grounded && Math.abs(feet - b.y) < 2 && Math.abs(mid - b.x) < b.w / 2 + 12;
+      this.dips[i] += ((on ? 5 : 0) - this.dips[i]) * Math.min(1, dt * 9);
+    });
+  }
+
+  lifts(x: number, y: number): boolean {
+    return this.laid.steams.some((s, i) => steamLifts(s, this.steams[i].t, x, y));
+  }
+
+  /** a lost life: every orchid he picked stays his. On Easy the bud he has just come back to has now saved him once more: it goes */
+  respawn(h: PieceHost): void {
+    const p = h.player, resumed = this.resumed;
+    this.resumed = false;
+    this.posts.forEach((s, i) => {
+      const post = this.laid.posts[i];
+      this.posts[i] = { ...s, hold: 0, stood: 0, armed: false };
+      if (s.phase === 'bud' && !resumed && Math.abs(p.x - post.x) < 1 && Math.abs(p.y - post.y) < 1) {
+        this.posts[i].phase = 'bare';
+        h.savePlace?.(post.x, post.y, 'shut');
+      }
+    });
+  }
+
+  /** ROOM-RESTART: every pot inside the box back to its start, its clock at 0. A post is never undone by a room */
+  restartRoom(box: { x0: number; x1: number; y0: number; y1: number }, _t: number): void {
+    this.laid.steams.forEach((s, i) => {
+      if (s.x0 >= box.x0 && s.x1 <= box.x1 && s.floor <= box.y1 && s.high >= box.y0) { this.steams[i] = newSteam(s); this.heard[i] = -1; }
+    });
+  }
+
+  /** what the app keeps of the posts with a flag (flagResume.ts HeldRun.posts), and puts back: each one's state */
+  held(): number[] {
+    return this.posts.map((s) => POST_PHASES.indexOf(s.phase));
+  }
+  restore(held: readonly number[] | undefined, h: PieceHost): void {
+    if (!held || held.length !== this.posts.length) return;
+    this.resumed = true;
+    held.forEach((k, i) => {
+      const phase = POST_PHASES[k], c = this.cps[i];
+      if (!phase || (this.laid.posts[i].wilted ? phase === 'whole' || phase === 'bud' : phase === 'planted')) return;
+      this.posts[i] = { ...newPost(this.laid.posts[i]), phase };
+      if (c) { if (phase === 'bare') c.closed = true; else delete c.closed; }
+    });
+    const n = this.count;
+    if (n.picked > 0) h.moment?.(DARE_MOMENTS.taken);
+    if (n.picked > 1) h.moment?.(DARE_MOMENTS.taken2);
+    h.moment?.(DARE_MOMENTS.carried, n.carries > 0);
+  }
+
+  stats(): { orchids: { got: number; of: number } } | undefined {
+    const n = this.count;
+    return n.of ? { orchids: { got: n.carries, of: n.of } } : undefined;
+  }
+
+  /** Dot's card stays off the post he stands at and off a pot that is about to pour */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    this.laid.posts.forEach((q, i) => {
+      if (this.posts[i].stood > 0 || this.posts[i].hold > 0) out.push({ x0: q.x - 50, y0: q.y - 135, x1: q.x + 50, y1: q.y });
+    });
+  }
+
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, h: PieceHost): void {
+    const v = h.view, x0 = v.x, x1 = v.x + v.w, seen = (x: number, pad: number) => x > x0 - pad && x < x1 + pad;
+    const p = h.player, mid = heroMid(p), feet = heroFeet(p);
+    if (layer === 'front') {
+      for (const f of this.flights) {
+        const q = this.laid.posts[f.post], u = Math.min(1, f.t / FLY), e = u * u * (3 - 2 * u);
+        const bag = { x: mid - p.facing * 8, y: feet - SATCHEL_UP }, top = { x: q.x, y: q.y - BLOOM_UP };
+        if (f.home) drawBloomFlight(ctx, e, top.x, top.y, bag.x, bag.y, h.t);
+        else drawBloomFlight(ctx, e, bag.x, bag.y, top.x, top.y, h.t);
+      }
+      return;
+    }
+    this.laid.steams.forEach((s, i) => { if (seen(s.x, 320)) drawSteamPot(ctx, s, this.steams[i]); });
+    this.laid.baskets.forEach((b, i) => { if (seen(b.x, 160)) drawBasket(ctx, b, this.dips[i], v.y, h.t); });
+    this.laid.posts.forEach((q, i) => {
+      if (!seen(q.x, 120)) return;
+      // (a planted orchid is still on its way: the post sleeps until it lands)
+      const waking = this.flights.some((f) => f.post === i && !f.home);
+      const s = waking ? { ...this.posts[i], phase: 'bare' as const } : this.posts[i];
+      drawPost(ctx, q, s, !!this.cps[i]?.reached, Math.max(-1, Math.min(1, (mid - q.x) / 40)), h.t);
+    });
+  }
+
+  /** is there something for his crouch at post `i` now (the bots' DARE_SKILL reads it) */
+  offers(i: number): boolean {
+    return postOffers(this.laid.posts[i], this.posts[i], { saved: this.saves(i), carries: this.count.carries });
+  }
+}
+
+export const DARE_PIECE: PieceKind = {
+  id: 'dare',
+  start(stage: GeneratedStage): StagePiece | null {
+    return stage.dare ? new DarePiece(stage.dare, stage.checkpoints ?? []) : null;
+  },
+};

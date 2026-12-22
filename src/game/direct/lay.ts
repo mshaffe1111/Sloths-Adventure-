@@ -51,6 +51,7 @@ import { clawFaults, type ClawRow } from '../clawHold.ts';
 import { MEECA_WARNINGS } from '../meecaLines.ts';
 import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
+import { DARE_MOMENTS, layDare, steamDraft, type BasketRow, type PostRow, type SteamRow } from '../w5Dare.ts'; // [ENG-W5F]
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
 import type { FeatherRow } from '../pieces/featherPiece.ts';
@@ -324,6 +325,15 @@ export interface Beat {
   /** THE FIREFLY (World 5, ENG-W5B; w5Kit.ts FIREFLY): Flicker flies once, small, at the screen's left edge when he first reaches x; no
    *  touch, no cost. One a level */
   firefly?: { x: number };
+  // [ENG-W5F: 5-5's pieces, src/game/w5Dare.ts; run by pieces/darePiece.ts; checked and laid by layDare]
+  /** GOLDEN ORCHID POSTS: a rest that saves him, whose orchid he may pick (a crouch held there) and lose the rest; `wilted`: a rest that
+   *  sleeps until he plants one back */
+  posts?: PostRow[];
+  /** TEAPOT STEAM: a giant teapot whose steam lifts an open leaf: steady, or breathing (`breath`) */
+  steam?: SteamRow[];
+  /** A BASKET ROW: hanging orchid baskets as small hard landings between glides, from a ledge's lip to the next ledge's */
+  basketRows?: BasketRow[];
+  // [/ENG-W5F]
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -823,8 +833,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the level's wants, and every moment they can publish: what a line may be about, or wait on (Say.about, Say.on))
   const levelWants = L.beats.flatMap((b) => b.wants ?? []);
   // (and every named knot's moments: a snag's catch, a knot freed; netLay.ts knotMomentNames)
-  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...knotMomentNames(L.beats)]);
-  const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
+  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...knotMomentNames(L.beats), ...(L.beats.some((b) => b.posts?.length) ? Object.values(DARE_MOMENTS) : [])]); // (…and the golden orchid posts' [ENG-W5F])
+  const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: NonNullable<GeneratedStage['checkpoints']> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
@@ -1028,6 +1038,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     for (const f of b.ferns ?? []) bushes.push({ x: f.x, w: FERN_W, y: f.floor, kind: 'grotto' });
     for (const f of b.flags ?? []) { checkpoints.push({ x: f.x, y: f.floor, reached: false, ...met() }); flagBeat.push({ x: f.x, y: f.floor, bi }); }
+    // [ENG-W5F] (a golden orchid post is a checkpoint like a flag; a wilted one is shut until he plants: pieces/darePiece.ts)
+    for (const f of b.posts ?? []) { checkpoints.push({ x: f.x, y: f.floor, reached: false, post: true, ...(f.wilted ? { closed: true as const } : {}), ...met() }); if (!f.wilted) flagBeat.push({ x: f.x, y: f.floor, bi }); }
     // (a lantern is a checkpoint like a flag, and a lure post: hush.ts)
     for (const l of b.lanterns ?? []) { lanterns.push({ x: l.x, y: l.floor }); checkpoints.push({ x: l.x, y: l.floor, reached: false, ...met() }); flagBeat.push({ x: l.x, y: l.floor, bi }); }
     for (const f of b.leaves ?? []) leaves.push({ x0: f.x0, x1: f.x1, y: f.floor });
@@ -1383,6 +1395,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
   const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
   if (shyBad.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyBad.map((o) => `the orchid at ${o.x} has no floor under it`).join('; ')}`);
+  // [ENG-W5F] (the golden orchid posts, teapot steam and basket rows: laid, checked and refused in words by w5Dare.ts layDare)
+  const dare = layDare(config.id, L.beats, {
+    easy: setting === 'easy', world: { width: L.width, height: L.height }, platforms, flags: checkpoints.filter((c) => !c.post),
+    quiet: [...stumps.map((s) => ({ x: s.x, y: s.y, what: 'stump' })), ...L.beats.flatMap((b) => [...(b.finds ?? []), ...(b.ferns ?? [])].map((f) => ({ x: f.x, y: f.floor, what: 'fern or find' })))],
+    platform: (p) => { const id = pid++; platforms.push({ ...p, id } as Platform); return id; },
+    petal: (x, y) => pick({ type: 'flower', botanicalVariant: 'orchid', x, y }),
+  });
   const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   const proto = {
     ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
@@ -1409,6 +1428,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(riverDoors.length ? { riverDoors } : {}), ...(L.hum ? { humPoint: { ...L.hum } } : {}), ...(L.places?.length ? { lostPlaces: L.places.map((q) => ({ ...q })) } : {}),
     ...(glints.threads.length || glints.ledges.length ? { glints } : {}),
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
+    ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     direct: true, proto,
   } as GeneratedStage;
 }

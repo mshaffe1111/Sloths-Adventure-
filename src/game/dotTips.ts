@@ -78,6 +78,11 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'w5.stump': 'stump',
   'w5.trolley': 'trolley',
   'w5.bloom': 'bloom',
+  // [ENG-W5F] (each its own thing: the second line is the price of the first)
+  'w5.post': 'orchidPost',
+  'w5.post2': 'orchidPostPick',
+  'w5.warmSteam': 'warmSteam',
+  'w5.plant': 'orchidPlant',
   'w5.chair': 'chair',
   'hint.5-2.rules': 'chair',
   'w5.cake': 'cake',
