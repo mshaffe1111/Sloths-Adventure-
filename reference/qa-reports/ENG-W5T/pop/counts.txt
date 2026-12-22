@@ -1,0 +1,38 @@
+-- 5-1 normal trolley seat: sits 112, bad 0, never sat 0, stood in a block by the script 0
+-- 5-1 easy trolley seat: sits 112, bad 0, never sat 0, stood in a block by the script 0
+COUNTS 5-1 sits 224 bad 0
+-- 5-2 normal chair: sits 904, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 normal chair (carry): sits 256, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 normal chair (lip): sits 4, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 normal dining seat: sits 48, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 easy chair: sits 904, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 easy chair (carry): sits 128, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 easy chair (lip): sits 4, bad 0, never sat 0, stood in a block by the script 0
+-- 5-2 easy dining seat: sits 48, bad 0, never sat 0, stood in a block by the script 0
+COUNTS 5-2 sits 2296 bad 0
+after the cure, soft floors and beds, line A:
+-- 5-1 normal: soft 11, sits 42, bad 0
+-- 5-1 easy: soft 11, sits 42, bad 0
+COUNTS sits 84 bad 0 thrown over 300 px 0 skipped 0
+-- 5-2 normal: soft 37, sits 168, bad 0
+-- 5-2 easy: soft 34, sits 150, bad 0
+COUNTS sits 318 bad 0 thrown over 300 px 0 skipped 0
+-- 5-3 normal: soft 5, sits 30, bad 0
+-- 5-3 easy: soft 5, sits 30, bad 0
+COUNTS sits 60 bad 0 thrown over 300 px 0 skipped 0
+-- 5-4 normal: soft 5, sits 28, bad 0
+-- 5-4 easy: soft 18, sits 102, bad 0
+COUNTS sits 130 bad 0 thrown over 300 px 8 skipped 8
+before the cure, line A:
+-- 5-1 normal: soft 11, sits 42, bad 9
+-- 5-1 easy: soft 11, sits 42, bad 9
+COUNTS sits 84 bad 18 thrown over 300 px 0 skipped 0
+-- 5-2 normal: soft 37, sits 168, bad 3
+-- 5-2 easy: soft 34, sits 150, bad 3
+COUNTS sits 318 bad 6 thrown over 300 px 0 skipped 0
+-- 5-3 normal: soft 5, sits 30, bad 0
+-- 5-3 easy: soft 5, sits 30, bad 0
+COUNTS sits 60 bad 0 thrown over 300 px 0
+-- 5-4 normal: soft 5, sits 28, bad 19
+-- 5-4 easy: soft 18, sits 102, bad 84
+COUNTS sits 130 bad 103 thrown over 300 px 48 skipped 8

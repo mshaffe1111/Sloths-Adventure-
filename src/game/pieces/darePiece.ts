@@ -15,6 +15,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, REST_SAY, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
 import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
+import { inSight } from '../w5Sight.ts';
 
 /** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past); he has
  *  ridden a pot's steam (px up) */
@@ -66,7 +67,6 @@ export class DarePiece implements StagePiece {
 
   step(dt: number, h: PieceHost): void {
     const p = h.player, mid = (this.mid = heroMid(p)), feet = heroFeet(p);
-    const ahead = (x: number, y: number) => x > mid - 40 && x - mid < SEE && Math.abs(y - feet) < 320;
     for (const f of this.flights) f.t += dt;
     if (this.flights.some((f) => f.t >= FLY)) this.flights = this.flights.filter((f) => f.t < FLY);
 
@@ -83,7 +83,7 @@ export class DarePiece implements StagePiece {
         p.x += (to - p.x) * Math.min(1, dt * 9);
         p.facing = -side as 1 | -1;
       }
-      if (ahead(post.x, post.y)) {
+      if (inSight(p, post.x, post.y, SEE)) {
         if (!post.wilted && r.s.phase === 'whole') h.tip?.('tip:w5.post', DARE_TEACH.post, SAY_S);
         if (post.wilted && r.s.phase === 'bare' && carries > 0) h.tip?.('tip:w5.plant', DARE_TEACH.plant, SAY_S);
       }
@@ -115,7 +115,8 @@ export class DarePiece implements StagePiece {
       else if (Number.isNaN(this.rideFrom[i])) this.rideFrom[i] = feet;
       else if (!this.ridden && this.rideFrom[i] - feet > RIDDEN) { this.ridden = true; h.passTip?.(DARE_TEACH.warmSteam); }
       const now = steamAt(s, this.steams[i].t);
-      if (!this.ridden && (ahead(s.x, s.floor) || ahead(s.x, s.top))) h.tip?.('tip:w5.warmSteam', DARE_TEACH.warmSteam, SAY_S);
+      // (its column stands from its pot, often down in a hollow, to its top: it is on his road wherever his feet are along it)
+      if (!this.ridden && inSight(p, s.x, Math.max(s.top, Math.min(s.floor, feet)), SEE)) h.tip?.('tip:w5.warmSteam', DARE_TEACH.warmSteam, SAY_S);
       if (Math.abs(s.x - mid) > HEAR) return;
       // (heard as well as seen: the lid's rattle in quickening taps, then the whoosh of the pour)
       if (now.phase === 'rattle') {
