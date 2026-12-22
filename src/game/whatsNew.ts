@@ -24,7 +24,8 @@ export const WHATS_NEW: Release[] = [
     date: '2026-12-22',
     title: 'Round and round her tower',
     items: [
-      'New stage: her tower turns as I climb it. Round and round, all the way to her door.',
+      'New stage: Nothing Climbs My Cliffs. Her tower turns as I climb, all the way to her door.',
+      "On her tower, the view looks down to show me how high I've climbed.",
       'At the top of a vine, I step onto the ledge I was heading for.',
       'A jump right beside a vine always jumps now.',
     ],
