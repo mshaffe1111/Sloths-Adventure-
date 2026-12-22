@@ -211,7 +211,7 @@ export function drawPadsFront(ctx: CanvasRenderingContext2D, web: W5Pads, t: num
   }
   const b = web.bow, s = web.bowSt;
   if (!b || s.phase === 'wait' || s.phase === 'gone' || b.x < view.x0 - 120 || b.x > view.x1 + 120) return;
-  const y = b.floor - BOW.over - s.h * BOW.high;
+  const y = b.floor - BOW.over - s.h * BOW.high - s.lift * BOW.lift;
   if (y < view.y0 - 60) return;
   drawHangingSpider(ctx, b.x, y, web.bowFace, bowDepth(s), t, view.y0 - 20);
 }

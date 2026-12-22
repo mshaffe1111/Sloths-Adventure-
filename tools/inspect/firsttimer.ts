@@ -1139,7 +1139,7 @@ class DotShadow {
     this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock, warn: !!o?.warn, thing: o?.thing }));
   }
   lesson(id: LessonId, holding: boolean) {
-    this.say(lessonDotLine(id, 'screen', holding));
+    this.say(lessonDotLine(id, 'screen', holding, Number(this.stageId.split('-')[0])));
   }
   private help(h: StruggleHelp | null, topic?: TopicId) {
     if (h) this.say({ key: h.key, text: h.text, kind: 'struggle', who: 'Dot', topic, source: 'struggle' });

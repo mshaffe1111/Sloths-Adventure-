@@ -53,7 +53,7 @@ import {
   type SafeArea,
   type Target,
 } from '../../game/dotGuidePerch.ts';
-import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, markShown, wasShown, waysideApplies, waysideEnabled, type WayFlag } from '../../game/wayside.ts';
+import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, isHurtFlag, markShown, wasShown, wayCard, waysideApplies, waysideEnabled, type WayFlag } from '../../game/wayside.ts';
 import { findForStage, loadFinds } from '../../game/finds.ts';
 import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
 import { GLOWWORM_URL } from '../../game/lampArt.ts';
@@ -252,8 +252,13 @@ class GuideRun {
   // story asides (as the old Wayside did: wayside.ts dueLine)
   L: boolean;
   H: boolean;
+  I: boolean;
+  J: boolean;
   F: boolean;
   hurtAt = -1;
+  /** the hearts the fall waiting for its aside took, and when the last such aside was said (its clock) */
+  hurtLost = 0;
+  hurtSaid = -1;
   prevHp = -1;
   storyMarked = false;
   nextStoryCheck = 0;
@@ -363,6 +368,8 @@ class GuideRun {
     this.dot = dotPresent(this.world, this.mini);
     this.L = wasShown(this.world, this.mini, 'L');
     this.H = wasShown(this.world, this.mini, 'H');
+    this.I = wasShown(this.world, this.mini, 'I');
+    this.J = wasShown(this.world, this.mini, 'J');
     this.F = wasShown(this.world, this.mini, 'F');
     this.lastGuide = guideN;
     // (calm in every world: World 5 had no calm rules, DOT-8; not Dot's own flight)
@@ -660,7 +667,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     // (already on the vine or the trunk: the lesson starts after its "grab it" step)
     if (!lesson || lesson.n <= run.lastLesson) return;
     run.lastLesson = lesson.n;
-    const l0 = lessonDotLine(lesson.id, undefined, run.view.swinging || run.view.climbing || run.view.hanging);
+    const l0 = lessonDotLine(lesson.id, undefined, run.view.swinging || run.view.climbing || run.view.hanging, run.world);
     const l = l0 && lesson.x !== undefined && l0.pastX === undefined ? { ...l0, pastX: lesson.x } : l0;
     // (Dot's while she is with him; his own thought while she is away, World 7 above all)
     if (l) run.say(lessonSaidBy(l, run.dot));
@@ -1221,6 +1228,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       if (cur && cur.line.source === 'story' && !run.storyMarked && run.clock - cur.startedAt >= 1500) {
         run.storyMarked = true;
         const f = cur.line.key.slice(-1) as WayFlag;
+        if (isHurtFlag(f)) run.hurtSaid = cur.startedAt;
         markShown(run.world, run.mini, f);
         run[f] = true;
       }
@@ -1679,7 +1687,10 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       run.prevLives = v.lives;
 
       // a fall: the story's reply comes a beat later (wayside.ts)
-      if (v.hp < run.prevHp && v.hp > 0 && run.hurtAt < 0) run.hurtAt = run.clock;
+      if (v.hp < run.prevHp && v.hp > 0) {
+        run.hurtLost = (run.hurtAt < 0 ? 0 : run.hurtLost) + run.prevHp - v.hp;
+        if (run.hurtAt < 0) run.hurtAt = run.clock;
+      }
       if (v.hp <= 0) run.hurtAt = -1;
       run.prevHp = v.hp;
 
@@ -1694,14 +1705,21 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           ratio: latest.current.ratio,
           playedMs: run.clock,
           hurtAgoMs: run.hurtAt >= 0 ? run.clock - run.hurtAt : undefined,
+          lost: run.hurtLost,
+          lastHurtMs: run.hurtSaid >= 0 ? run.clock - run.hurtSaid : undefined,
           shownL: run.L,
           shownH: run.H,
+          shownI: run.I,
+          shownJ: run.J,
           fernOpen: hidesFern(run.world, run.mini) && !loadFinds().includes(findForStage(run.world, run.mini)?.id ?? ''),
           shownF: run.F,
           moments: v.moments,
         });
         if (due && !q.has(storyKey(due.flag))) {
-          if (due.flag === 'H') run.hurtAt = -1;
+          if (isHurtFlag(due.flag)) {
+            run.hurtAt = -1;
+            run.hurtSaid = run.clock;
+          }
           // (a line already heard is marked as soon as it is; one cut short comes back by itself, from the queue)
           run[due.flag] = true;
           // Matt's approved words for it (a cut line is not said: it counts as said, so it does not come back)
@@ -1716,7 +1734,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
             };
             // (the fern card is about the stage's hidden find: once its fern is behind him the card is old news, ENG-DQ)
             const fernX = due.flag === 'F' ? hiddenFindX(v.collectibles) : undefined;
-            run.say({ key: storyKey(due.flag), text: sw?.text ?? due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', waitMs: due.flag === 'H' ? 9000 : 60000, next: reply(0), ...(fernX !== undefined ? { pastX: fernX } : {}) });
+            run.say({ key: storyKey(due.flag), text: sw?.text ?? due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', ...wayCard(due.flag), next: reply(0), ...(fernX !== undefined ? { pastX: fernX } : {}) });
           }
         }
       }

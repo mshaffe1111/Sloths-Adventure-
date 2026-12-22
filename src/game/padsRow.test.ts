@@ -13,7 +13,7 @@ import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { RING_ROW, RING_TOY, SILK_ROW, SILK_TOY, SWING_ROW, SWING_TOY, WEB_TOY, WEB_TOYS } from './direct/webHarness.ts';
-import { BOW, bowFaults, hopTime, PADS, SILK, silkHold, SKIP, skipReach, type W5Pads } from './w5Pads.ts';
+import { BOW, bowFaults, hopTime, newBow, stepBow, PADS, SILK, silkHold, SKIP, skipReach, type W5Pads } from './w5Pads.ts';
 import { fly, onBare, skipTable } from '../../tools/engine/skipflight.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_TEACH } from './w5Kit.ts';
@@ -373,6 +373,35 @@ for (const set of ['normal', 'easy'] as const) {
     });
   });
 }
+
+// (the lead, 12-22: at 5-4's bell he stopped to look, pressed jump 0.4 s later, and the spider went up: no bow, and neither end line)
+for (const set of ['normal', 'easy'] as const) for (const [what, after, go] of [['jumps 0.4 s in and runs on', 12, 'on'], ['jumps at once and runs on', 1, 'on'], ['jumps 0.4 s in and stays', 12, 'stay'], ['turns back', 12, 'back']] as const) {
+  test(`THE SPIDER FINISHES (${set}): he ${what}: he is free that frame, and it bows and its line is said while he moves`, () => toTheBow(set, (sim) => {
+    untilStop(sim);
+    for (let f = 0; f < after; f++) sim.frame({ right: true });
+    const w = web(sim), y = sim.p.y;
+    const pad = (f: number) => (go === 'back' ? { left: true } : { right: go === 'on', press: f === 0, jump: f < 8 });
+    let up = 0, bowed = 0, clear = Infinity;
+    for (let f = 0; f < 30 * 8; f++) {
+      sim.frame(pad(f));
+      if (f === 0) assert.equal(w.look.is, 'over', 'his that frame');
+      if (go !== 'back' && !up && sim.p.y < y - 8) up = f + 1;
+      if (w.bowSt.phase === 'held') bowed++;
+      // (he passes under it on his feet: it has drawn itself up over his head, 89 px)
+      if (sim.p.grounded && Math.abs(sim.p.x - RING_ROW.bow) < 20 && w.bowSt.phase !== 'gone') clear = Math.min(clear, BOW.over + w.bowSt.h * BOW.high + w.bowSt.lift * BOW.lift);
+    }
+    if (go !== 'back') assert.ok(up > 0 && up <= 6, `his jump is a jump: off the ground after ${up} frames`);
+    assert.ok(bowed / 30 >= BOW.held - 0.1, `it held its bow ${(bowed / 30).toFixed(2)} s`);
+    assert.ok(clear > 89, `over his head: ${clear}`);
+    assert.ok(sim.said.some((l) => l.text === 'It bowed. Why did it bow?'), 'its line is said');
+    assert.equal(w.bowSt.phase, 'gone');
+  }));
+}
+test('the spider leaves early only for one who is more than a screen away', () => {
+  const r = { x: 2050, floor: 850 };
+  const run = (gone: number, screen: number) => { const s = { ...newBow(r), phase: 'look' as const, h: 0, seen: true }; let bows = 0; for (let i = 0; i < 150; i++) if (stepBow(r, s, { x: r.x + gone, y: 850 }, DT, { screen })) bows++; return bows; };
+  assert.deepEqual([run(500, 510), run(0, 510), run(520, 510), run(900, 1170)], [1, 1, 0, 1]);
+});
 
 test('the bow: he stops only in quiet: a creature near it, and he runs by; the maker refuses one laid there', () => {
   toTheBow('normal', (sim) => {
