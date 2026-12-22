@@ -1,0 +1,58 @@
+# ENG-STEPFOOT: the square hole at the foot of a step, then the black slabs at a bank's end
+
+STATE: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
+1. **5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7**: the step feet. FINAL, taken for 0.10.18 and J3.
+2. **44e8265f7ffc69e8063dd9db368138a2d8b3f624**: the black slabs, on top of 1. For the release after. Lock and drawcheck still running.
+NEXT STEP: the lip that pokes about 60 px into the air beside a hanging bank (3-1) or a narrow post (2-7): not started, see Owed.
+
+## 1. The step feet
+CAUSE (measured on painted pixels, all ten worlds, not only World 5):
+- A floor's lip fades out onto the EARTH BEHIND IT. Under a higher bank's undercut face the lip ran on but the earth did not, so the fade
+  opened onto the backdrop. The band is solid to only 1.4 px under the line in World 5 (9 in 3 and 9, 12 in 8, 17 to 23 in 1, 2, 4, 6);
+  the bank's own soil started at 24. DIRECT-51's "65 px" is the whole strip with its hanging roots.
+- On tall steps the face stands back up to 94 px; the lip ran 60.
+- 0.10.17's lip fade (ENG-SOILSEAM) made it worse, and opened a see-through line under the moss along every World 5 bank.
+CHANGED: src/game/protoArt.ts bankOpen, soilOutline, underFoot, lipUnder, faceBack, bankOver, lipGone: the floor's earth runs on under the
+bank with its lip, as far as the face stands back; the face is cut where the world's lip has faded out, not at a flat 24; no earth where the
+bank hangs over open air. src/game/groundPaint.ts soilTopAt: the soil starts where the lip is still solid (moves World 5 only).
+
+| bar | result | log |
+|---|---|---|
+| painted pixels, 1800 feet of 60 to 400 px and 10 plain floors | base `bad 1062`; 5eca5adf `bad 0` | logs/pixels-*.txt |
+| every shipped stage, layouts 1 and 2, both settings | base: 58 of 102 stages show it (first pass of the tool; being counted again with the final one); 5eca5adf: 102 stages, 5672 feet, `bad 0` | logs/shipped-*.txt |
+| src/game/stepFoot.test.ts | 4/4; on the base red in all ten worlds; planted faults caught | |
+| 35 test files that import what I touched (paintFall, soilCover's, among them) | all EXIT 0 | logs/tests-35-5eca5adf.txt |
+| lock, 16 layouts, both settings | `102/102 stages unchanged, 3264 builds, 0 differ` | logs/lock16-*.txt |
+| drawcheck, one stage a world, alone | `played 20 of 20 asked`, `PASS (476 s)` | |
+| merged with t-eng-stackseam 60127c25, and with release-0.10.18 176c1369 | no conflicts; groundStack 17, groundSeams 15, towerGround 3, stepFoot 4, none failed | logs/merged-trees.txt |
+| tsc | EXIT 0 | |
+STILLS: stills/feet-close.jpg, sheet-worlds-*.jpg, 5-1-step-*, w5d-jelly-pit-*, one before and after a stage.
+THE STEP'S END that curves back in like a mushroom: that is the painted end piece, the same in every world; left as it is.
+
+## 2. The black slabs
+CAUSE: solidEndAlpha made every clear pixel between a row's first paint and the rock's face solid, as a crack, so the open air behind
+hanging roots and corner plants was filled: 287 to 2,187 sheet px a world, nearly all black.
+CHANGED: groundPaint.ts openAir tells open air from a crack shut in by rock; solidEndAlpha leaves the air; a crack is filled whole in the
+rock's own paint. In World 9 the gap by a thick root bundle stays filled, as a clean dark hollow: endcheck counts that bundle as rock.
+
+| bar on 44e8265f | result | log |
+|---|---|---|
+| tools/engine/endslab.mjs, each world's baked piece | before `bad 10`; now `bad 0` | logs/endslab-*.txt |
+| tools/perf/endcheck.mjs, the rock stays solid | PASS, ten worlds | logs/endcheck-44e8265f.txt |
+| groundEnd.test.ts | 5/5; both new tests' planted faults caught | |
+| 35 importing test files; tsc | all EXIT 0 | logs/tests-35-44e8265f.txt |
+| lock; drawcheck on 1-6, 9-6, 10-9 | RUNNING | |
+STILLS: stills/slabs-corners.jpg (live), slabs-pieces-before-top-after-bottom.jpg (the pieces).
+
+## Owed
+- The lip poking into the air in 3-1 and 2-7. Lead: bankOpen's `touches` counts a bank hanging far overhead as meeting the floor's end, so
+  the end is drawn closed with a lip stub. groundSeams test 9 pins the lip's reach under a narrow bank at that bank's width.
+- The cost against the base was not measured (stopped on the lead's word). The end piece's bake is about 4 ms longer, once a world, here.
+- Not run by me: paintcheck, clipcheck, the builds, the rest of the full gate set.
+
+## Found, not mine
+- 8-1's bank end has a lighter blue panel with a straight right side, the same before and after.
+
+## Learned
+- Run the shipped stages, not only the toy: the toy said 0 while 3-1 and 4-2 had my earth hanging in the air.
+- Run the gate that guards the thing you change (endcheck) before the stills: it caught a fault my own new check could not.
