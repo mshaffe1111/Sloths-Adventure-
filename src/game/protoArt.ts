@@ -31,7 +31,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, type DepthAt } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -1725,6 +1725,7 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
     ctx.fillStyle = g;
     // (feathered over its outer 40 units each side, under the banks' faces: a hard edge showed where a face curves in)
     for (let u = a; u < b; u += 5) {
+      if (offSquare(u, o.top, u + 5, y1)) continue;
       const d = Math.min(u - x0, x1 - (u + 5));
       ctx.globalAlpha = Math.max(0, Math.min(1, (d + 2.5) / 40));
       ctx.fillRect(u, o.top, Math.min(5, b - u), y1 - o.top);
@@ -1742,7 +1743,7 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
     h.addColorStop(1, `rgba(${SH},0)`);
     ctx.fillStyle = h;
     for (const [ya, yb, al] of soft ?? bands) {
-      if (yb <= ya) continue;
+      if (yb <= ya || offSquare(Math.min(a, b), ya, Math.max(a, b), yb)) continue;
       ctx.globalAlpha = al;
       ctx.fillRect(Math.min(a, b), ya, Math.abs(b - a), yb - ya);
     }
@@ -2063,6 +2064,8 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
   for (const p of paintOrder(banks)) {
     if (!vis(p)) continue;
     shadeUpTo(p.y);
+    // (none of its paint in this square: paintTile's own reach, 300 past its ends and 140 over its top, and on down out of sight)
+    if (offSquare(p.x - 300, p.y - 140, p.x + p.width + 300, Infinity)) continue;
     const how = bankOpen(p, banks, sig, cs);
     if (!how) continue;
     // (a bank a stacked leg runs under: all its paint is clipped clear of the air under the ceiling, its underside drawn on its soil)
@@ -2125,7 +2128,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
   }
   // the floor's lip runs on under a short raised bank (stepFootLips), over the foot of its end pieces, cut clean at the floor's top
   for (const f of stepFootLips(banks)) {
-    if (f.x1 < view.x0 - 80 || f.x0 > view.x1 + 80) continue;
+    if (f.x1 < view.x0 - 80 || f.x0 > view.x1 + 80 || offSquare(f.x0 - 2, f.y - 120, f.x1 + 2, f.y + 140)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(f.x0, f.y - 120, f.x1 - f.x0, 260);
@@ -2623,7 +2626,8 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
         const side = (out: boolean, gap: number, d: number) => (!out ? 0 : d > 0 ? gap : gap + 2 * CHUNK);
         todo.push({ cx, cy, gap: Math.max(side(cx > cx1, cx * CHUNK - view.x1, dr), side(cx < cx0, view.x0 - (cx + 1) * CHUNK, dl), side(cy > cy1, cy * CHUNK - view.y1, dd), side(cy < cy0, view.y0 - (cy + 1) * CHUNK, du)) });
       }
-    todo.sort((a, b) => a.gap - b.gap);
+    // (of squares about as near, the lower first: the ground is there)
+    todo.sort((a, b) => Math.floor(a.gap / 16) - Math.floor(b.gap / 16) || b.cy - a.cy);
     if (pace.settled || !held) left = ringQuota(todo.map((q) => q.gap), pace.fast, left);
     // (whole: every square of it looked at with budget to spare, or the cap has no room left to make)
     R.whole = true;
@@ -2718,8 +2722,10 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
     drawBoughGround(g, banks, boughJoins, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300 }, true);
   } else {
     groundDepth = groundLine(banks, groundCeilings(platforms, banks));
+    setPaintBox({ x0: x - CHUNK_PAD - 1, y0: y - CHUNK_PAD - 1, x1: x + CHUNK + CHUNK_PAD + 1, y1: y + CHUNK + CHUNK_PAD + 1 });
     drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
     groundDepth = null;
+    setPaintBox(null);
   }
   squareInk.set(cv, ink.box(INK_MARGIN));
   return cv;

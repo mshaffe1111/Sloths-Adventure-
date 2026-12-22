@@ -238,11 +238,13 @@ test('by height: the same row read by how far he has climbed; nothing of a level
   assert.equal(lightByOf({ light: UP }), undefined);
   assert.deepEqual([0, 1560, 3700, 5000].map((x) => lightAt(UP, x, 'height')), [0, 1, 1, 2]);
   assert.ok(lightAt(UP, 960, 'height') === 0.5, 'half way through a passage of RISE.over');
-  // (up and down again: the pair held goes on a little past a stop and back a little under it, with no flutter between)
+  // (up and down again: at a stop the painting before it goes, and it is asked for again only a little under it, with no flutter between)
   let st = newLight(UP, 0, undefined, 'height');
   const go = (x: number) => { for (let i = 0; i < 200; i++) st = stepLight(UP, st, x, 1 / 30, undefined, 'height'); return st.pair; };
-  assert.deepEqual([go(1560), go(1560 + RISE.turn), go(1600), go(1560)], [0, 1, 1, 0]);
-  assert.ok(RISE.turn < RISE.settle, 'the next painting is asked for before its passage begins');
+  const back = RISE.back * RISE.over;
+  assert.deepEqual([go(1559), go(1560), go(1560 - back), go(1559 - back), go(1559)], [0, 1, 1, 0, 0]);
+  assert.ok(back >= 150, 'more than a bough, so a hop down and up again there loads nothing');
+  assert.equal(risePart('near', 1 - RISE.back - 0.03), 1, 'under a stop the old painting is asked for before any strip of it shows');
 });
 
 test('by height every mood stands in the same trees, so one passes into the next without a ghost; one strip at a time', () => {
@@ -269,19 +271,21 @@ test('by height, one light is held away from a passage and two around it, asked 
       st = stepLight(UP, st, x, 1 / 30, undefined, 'height');
       if (`${st.pair}${st.two}` !== was) changes++;
       const held = st.two ? [st.pair, st.pair + 1] : [st.pair];
-      for (const n of new Set([Math.floor(st.s), Math.ceil(st.s)])) assert.ok(held.includes(n), `climbed ${x}: the light of stop ${n} shows, held ${held}`);
+      // (what of the passage is on the screen: with its last strip over, only the new painting is, though the shafts still come)
+      const i = Math.floor(st.s), k = st.s - i;
+      for (const n of [...(k < 1 && risePart('near', k) < 1 ? [i] : []), ...(k > 0 ? [i + 1] : [])]) assert.ok(held.includes(n), `climbed ${x}: the light of stop ${n} shows, held ${held}`);
       if (st.two) two.push(x);
     }
   };
   climb(0, 5290);
-  // (from RISE.ahead before each passage to RISE.turn past its stop, and HOLD.wait let run, 360 px at this pace: 60 to 2120, and 3500 to the top)
-  assert.ok(Math.abs(two.length * 4 - ((1560 + 200 + 360 - 60) + (5290 - 3500))) <= 12, `two held over ${two.length * 4} px of 5290`);
-  assert.ok(two.every((x) => x < 1560 + 200 + 400 || x >= 5000 - 1200 - 300 - 4), 'none between storey 5 and the last stretch');
+  // (from RISE.ahead before each passage to its stop, and not a step later: 60 to 1560, and 3500 to 5000)
+  assert.ok(Math.abs(two.length * 4 - (1500 + 1500)) <= 12, `two held over ${two.length * 4} px of 5290`);
+  assert.ok(two.every((x) => x < 1560 || x >= 5000 - 1200 - 300 - 4), 'none between storey 5 and the last stretch');
   assert.equal(two.find((x) => x > 2500), 3500, 'the moon is asked for 300 px before it begins to show');
-  assert.equal(changes, 3, 'up: the night in, the twilight out, the moon in, and it is held at the door');
+  assert.equal(changes, 4, 'up: the next in, the last out, twice; at the door only the moon is held');
   changes = 0;
   climb(5290, 0);
-  assert.equal(changes, 2, 'down: the moon out, the twilight in (the night is still inside its 3 s at the foot, at this pace)');
+  assert.equal(changes, 3, 'down: the evening asked for again, the moon out, the dusk in (the evening is still inside its 3 s at the foot, at this pace)');
   assert.deepEqual([st.pair, st.two], [0, true]);
 });
 

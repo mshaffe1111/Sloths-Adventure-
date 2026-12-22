@@ -228,14 +228,27 @@ export const DEPTH_STRIP = 16;
  * Paint the world's soil over the box x0..x1 by top..bottom (already clipped by the caller to the bank's shape), with the darkening
  * passes (`shade`, shadeSoil). `viewBottom`: the bottom of the view, where the soil is darkest. Returns false until the sheet has loaded.
  */
+let paintBox: { x0: number; y0: number; x1: number; y1: number } | null = null;
+/**
+ * The square being painted (world units), or null: what lands wholly outside it is not made at all. A square's painter drew every bank
+ * within 380 to its sides, however far under it, each end's rock shaded whole, for a canvas none of it touches: most of 5-1's cost, a level
+ * of 93 banks (ENG-STEPFOOT 12-22). Nothing drawn inside changes: each cull drops whole draws, and never moves one.
+ */
+export function setPaintBox(b: { x0: number; y0: number; x1: number; y1: number } | null): void { paintBox = b; }
+/** whether a box lies wholly outside the square being painted (never, when none is) */
+export function offSquare(x0: number, y0: number, x1: number, y1: number): boolean {
+  return paintBox !== null && (x1 < paintBox.x0 || x0 > paintBox.x1 || y1 < paintBox.y0 || y0 > paintBox.y1);
+}
+
 export function drawSoil(
   ctx: C, w: number, x0: number, x1: number, top: number, bottom: number, viewBottom: number, viewTop?: number, shade = true, depthAt?: DepthAt,
 ): boolean {
   const s = sheet(w);
   if (!s) return false;
-  if (x1 <= x0 || bottom <= top) return true;
+  if (x1 <= x0 || bottom <= top || offSquare(x0, top, x1, bottom)) return true;
   const { img, g } = s;
   for (const cell of soilCells(x0, x1, top, bottom, SOIL_TILE, g.fills.length)) {
+    if (offSquare(cell.x, cell.y, cell.x + SOIL_TILE + 0.6, cell.y + SOIL_TILE + 0.6)) continue;
     const [src, sx, sy, sw, sh] = fillTile(w, cell.v % g.fills.length, img);
     // (a hair over a tile, so no gap shows between two at any zoom)
     ctx.drawImage(src, sx, sy, sw, sh, cell.x, cell.y, SOIL_TILE + 0.6, SOIL_TILE + 0.6);
@@ -273,14 +286,16 @@ export function shadeSoil(ctx: C, w: number, x0: number, x1: number, top: number
   if (!s) return false;
   const { g } = s;
   // the large soft darkening, anchored to the world
-  drawBlobs(ctx, x0, x1, top, bottom);
+  const b = paintBox;
+  if (b) drawBlobs(ctx, Math.max(x0, b.x0), Math.min(x1, b.x1), Math.max(top, b.y0), Math.min(bottom, b.y1));
+  else drawBlobs(ctx, x0, x1, top, bottom);
   // darker with depth, by the view: nothing above where he stands (about the middle of the view), DEPTH_DARK by its bottom, so two
   // banks of different heights side by side are darkened alike and meet with no step
   if (!depthAt) {
     depthBand(ctx, g.deep, x0, x1, top, bottom, viewBottom, viewTop ?? viewBottom - 900);
     return true;
   }
-  for (const r of depthRuns(x0, x1, depthAt)) depthBand(ctx, g.deep, r.x0, r.x1, top, bottom, r.vb, r.vt);
+  for (const r of depthRuns(x0, x1, depthAt)) if (!offSquare(r.x0, top, r.x1, bottom)) depthBand(ctx, g.deep, r.x0, r.x1, top, bottom, r.vb, r.vt);
   return true;
 }
 
@@ -337,7 +352,7 @@ export function shadeLip(ctx: C, w: number, x0: number, x1: number, y: number, v
     // (whole for the 3 rows before the fade starts: the band's last whole rows take the soil's whole darkening)
     const ya = a + i * step, mid = ya + step / 2, m0 = m - 3 * r;
     const k = mid <= m0 ? (mid - a) / (m0 - a) : mid <= m ? 1 : (e - mid) / (e - m);
-    if (!(k > 0)) continue;
+    if (!(k > 0) || offSquare(x0, ya, x1, ya + step)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(x0, ya, x1 - x0, step);
@@ -394,7 +409,9 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
   const h = (LIP_W * f.h) / f.w;
   const a = Math.max(x0, view ? view.x0 - LIP_W : -Infinity), b = Math.min(x1, view ? view.x1 + LIP_W : Infinity);
   const top = y - f.surf * h;
+  if (offSquare(a, top, b, top + h)) return true;
   for (let x = Math.floor(a / LIP_W) * LIP_W; x < b; x += LIP_W) {
+    if (offSquare(x, top, x + LIP_W + 0.6, top + h)) continue;
     const l = ls[((Math.round(x / LIP_W) % ls.length) + ls.length) % ls.length];
     // (clear of the soil row packed above it, each row drawn where the whole frame put it: lipSrc)
     const [sx, sy, sw, sh] = lipSrc(l);
@@ -988,6 +1005,9 @@ export function drawEnd(ctx: C, w: number, x: number, y: number, right: boolean,
   const k = END_H / e.h;
   let ew = e.w * k;
   const top = y - e.surf * END_H;
+  // (its frame, a held one's room outside it too)
+  const dir = right ? 1 : -1, xi = x - dir * e.cx * ew, xo = x + dir * ((1 - e.cx) * ew + (hold === undefined ? 0 : HELD_ROOM * k));
+  if (offSquare(Math.min(xi, xo), top, Math.max(xi, xo), top + END_H)) return true;
   const faded = cutAt !== undefined ? endFaded(s.img, e, w, cutAt - top, fade) : null;
   if (cutAt !== undefined && !faded) return true;
   let own = faded ?? endSolid(s.img, e, w);
