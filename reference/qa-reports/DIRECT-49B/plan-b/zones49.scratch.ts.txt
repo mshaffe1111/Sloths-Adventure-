@@ -1,0 +1,16 @@
+// scratch (not committed): zones.test's per-stage line for one stage, read alone (zones.test throws at 4-7 first)
+import { generateAllLevels } from './src/game/worldsData.ts';
+import { generateStage } from './src/game/stageGenerator.ts';
+import { DIRECT_LEVELS } from './src/game/direct/registry.ts';
+import { zoneRecipes } from './src/game/zones.ts';
+const id = process.argv[2] ?? '4-9';
+const DIRECT_ZONE_ROWS: Record<string, string> = { gusts: 'wind', spores: 'spore', dark: 'dark' };
+const DIRECT_PIECE_ROWS: Record<string, string> = { sprays: 'wind' };
+const l = generateAllLevels().find((q) => q.id === id)!;
+const s = generateStage(l) as unknown as Record<string, unknown> & { zones?: Array<{ kind: string }> };
+const beats = DIRECT_LEVELS[l.id].layouts[0].normal.beats as unknown as Array<Record<string, unknown[] | undefined>>;
+const laid = beats.flatMap((b) => Object.entries(DIRECT_ZONE_ROWS).flatMap(([row, kind]) => (b[row] ?? []).map(() => kind))).sort();
+const built = (s.zones ?? []).map((z) => z.kind).sort();
+const pieces = Object.entries(DIRECT_PIECE_ROWS).reduce((n, [row]) => n + ((s[row] as unknown[] | undefined)?.length ?? 0), 0);
+const asked = zoneRecipes(l.worldIndex, l.miniIndex).length;
+console.log(`${id}: objective ${l.objectiveType}; zones built [${built}] laid by data [${laid}] same=${JSON.stringify(built) === JSON.stringify(laid)}; ${built.length} zones + ${pieces} pieces vs ${asked} asked: ${built.length + pieces >= asked ? 'OK' : 'MISSING'}`);
