@@ -58,7 +58,7 @@ play(() => {
       const r = (sim.e as unknown as { w5: W5Play | null }).w5?.rooms;
       if (!r) return;
       if (r.at >= 0) secs[r.at] += 1 / 30;
-      if (r.at >= 0) stood = 0;
+      if (r.at >= 0 || r.crowd) stood = 0; // (nor is the crowd, which sets him back in a room to run it once more)
       else if (sim.p.grounded) { if (stood && sim.p.y - stood > 100 && Math.abs(sim.p.x - at[0]) < 400) falls.push(Math.round(sim.p.x)); at = [sim.p.x]; stood = sim.p.y; }
       if (r.misses > n) { n = r.misses; why.push(`${names[r.at]}:${r.missed?.why}`); }
       tries = [...r.count];
