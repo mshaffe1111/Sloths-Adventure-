@@ -31,6 +31,7 @@ import {
 import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import { ChairsPlay } from './w5ChairsPlay.ts'; // ENG-W5C
+import { SEAT_SINK } from './w5ChairsLook.ts'; // ENG-W5C
 import { drawSeamstress, drawW5Spider, seamHeadDx, seamTop, warmW5Butler, warmW5Seamstress, warmW5Spider, type ButlerPose } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
 import { drawAura } from './readable.ts';
@@ -66,6 +67,9 @@ export interface W5Host {
   /** a floating word in the world (`life` seconds: the engine's pop-up time when not given) */
   float(text: string, x: number, y: number, color: string, life?: number): void;
   sfx(kind: 'hum' | 'wrap' | 'cake' | 'puff' | 'tray' | 'free' | 'crack' | 'sink' | 'wiggle' | 'pop' | 'roll' | 'ring'): void;
+  /** ENG-W5C: a puff of dust on the floor, and a chair's soft thup as it lands (`near`: louder, right behind him) */
+  dust?(x: number, y: number): void;
+  thup?(near: boolean): void;
   /** a creature freed from a cocoon (a rescue stage counts it) */
   rescue?(): void;
   /** a cake was eaten (World 5's cake record) */
@@ -319,6 +323,7 @@ export class W5Play {
   /** how far down to DRAW him this frame (px; never his body): on a trolley's seat he is drawn into the cushion (w5Kit.ts TROLLEY.seatSink,
    *  the lead 12-21: he floated over it). engine.ts adds it to his drawing's shift with the wobble */
   get drawSink(): number {
+    if (this.chairs?.sitting && this.soft.phase !== 'pop') return SEAT_SINK * this.silk; // ENG-W5C: down into the cushion as he sinks
     return this.onTrolleySeat && !!this.player?.grounded ? TROLLEY.seatSink : 0;
   }
   /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
@@ -833,7 +838,9 @@ export class W5Play {
     for (const d of w5.decor ?? []) if (d.front && d.x > view.x0 - d.w && d.x < view.x1 + d.w) this.decor(ctx, d, t);
     // (on a trolley's seat the silk's pale splat under his feet is not drawn: it stuck out past the cushion into the air, the lead 12-21;
     //  Pokey's painted sleepy frames replace that look later)
-    if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.silk, t, !this.onTrolleySeat && !this.chairs?.sitting); // (ENG-W5C: nor on a polite chair's)
+    // (ENG-W5C, the lead's ruling 12-22: sunk in a polite chair or a dining seat he is SEEN, a few threads over his lap, never wrapped)
+    if (p && this.chairs?.sitting) this.chairs.drawLap(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.soft, this.silk, t - this.tugAt);
+    else if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.silk, t, !this.onTrolleySeat);
     if (p && this.sleepy > 0) drawSleepyOnPokey(ctx, p.x, p.y, this.sleepy / Math.max(0.1, this.sleepyFor), t);
     for (const s of w5.spiders ?? []) {
       const e = this.enemies.find((q) => q.id === s.id);

@@ -80,7 +80,7 @@ export function cushionToyLayout(_s: Setting): DirectLayout {
   };
 }
 
-export const LADDER_ROW = { width: 3400, spawn: 160, exit: 3150, face: 2000, up: { normal: 228, easy: 170 }, x0: 900, at: 1100, say: 'Don\'t look at it. Let it come.', thanks: 'Thank you. I\'ll stand.' } as const;
+export const LADDER_ROW = { width: 3400, spawn: 160, exit: 3150, face: 2000, up: { normal: 220, easy: 170 }, x0: 900, at: 1100, say: 'Don\'t look at it. Let it come.', thanks: 'Thank you. I\'ll stand.' } as const;
 export function ladderToyLayout(s: Setting, up: number = LADDER_ROW.up[s], at: number = LADDER_ROW.at): DirectLayout {
   const T = LADDER_ROW, top = 1100 - up;
   return {

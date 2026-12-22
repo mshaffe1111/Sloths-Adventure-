@@ -11696,6 +11696,7 @@ export class GameEngine {
       ate: () => {
         recordCake(id);
       },
+      dust: (x, y) => this.spawnJumpDust(x, y), thup: (near) => sound.playLogKnock(near), // ENG-W5C
       sfx: (kind) => {
         if (sound.playPuzzle(kind)) return;
         if (kind === 'hum') sound.playVineGrab();

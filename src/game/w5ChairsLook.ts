@@ -4,6 +4,7 @@
  * painted frame drops in by its name: its one part, its sheet rect and its box. A box is in game px from the frame's foot: x from its
  * middle, y up from the floor line; every frame faces RIGHT (a chair's wooden back at its left) and is mirrored for the other way.
  */
+import { groundShadow } from './creatures.ts';
 import { drawW5Part } from './w5Art.ts';
 import { beatAt, CHAIRS, DINING, type ChairState, type DiningPiece } from './w5Chairs.ts';
 
@@ -15,7 +16,7 @@ const PAD = [742, 130, 90, 48] as const; // the trolley's painted seat cushion
 const BOARD = [1708, 1235, 224, 90] as const; // doilyStool's wooden board with its lace
 
 const W = CHAIRS.w, CHAIR: readonly Part[] = [[0, ARMCHAIR, [-W / 2, 85, W, 85]], [0, BOLE, [-W / 2, CHAIRS.backUp + 1, CHAIRS.backW, CHAIRS.backUp - 6]]];
-export type ChairFrame = 'followStand' | 'followBow' | 'followHop' | 'followFreezeA' | 'followFreezeB' | 'followFreezeC' | 'followCard' | 'back' | 'trapSeat' | 'bounceCushion' | 'bounceCushionSquash' | 'tableTop' | 'tableLeg';
+export type ChairFrame = 'followStand' | 'followBow' | 'followHop' | 'followFreezeA' | 'followFreezeB' | 'followFreezeC' | 'followCard' | 'back' | 'trapSeat' | 'bounceCushion' | 'bounceCushionSquash' | 'tableTop' | 'tableLeg' | 'followSeatFront' | 'trapSeatFront' | 'lapThread';
 /** a stand-in's own lean and squash where the painted frame will hold the pose itself (rad, and the share of its height) */
 interface Frame { parts: readonly Part[]; rot?: number; tall?: number; owed: true }
 export const FRAMES: Record<ChairFrame, Frame> = {
@@ -31,6 +32,10 @@ export const FRAMES: Record<ChairFrame, Frame> = {
   bounceCushion: { parts: [[1, PAD, [-46, 4, 92, 44]]], owed: true },
   bounceCushionSquash: { parts: [[1, PAD, [-52, -8, 104, 32]]], owed: true },
   tableTop: { parts: [[0, BOARD, [-0.5, 10, 1, 40]]], owed: true },
+  // (the part of a seat drawn over his feet: the armchair's own cushion and near arm, the pad's front edge; and one silk thread)
+  followSeatFront: { parts: [[0, [1776 + 104, 586 + 142, 100, 74], [-W / 2 + (104 * W) / 210, 85 - (142 * 85) / 228, (100 * W) / 210, (74 * 85) / 228]]], owed: true },
+  trapSeatFront: { parts: [[1, [742, 152, 90, 26], [-DINING.seatW / 2 - 2, 20, DINING.seatW + 4, 20]]], owed: true },
+  lapThread: { parts: [[0, [408, 1650, 412, 60], [-0.5, 4, 1, 8]]], owed: true },
   tableLeg: { parts: [[0, BOLE, [-9, 1, 18, 1]]], owed: true },
 };
 
@@ -58,17 +63,28 @@ export function chairFrame(c: ChairState, card = false): ChairFrame {
   return c.pose ? POSES[(c.pose - 1) % POSES.length] : 'followStand';
 }
 
-/** a chair: its frame, bobbing on the room's one beat (never while it is furniture), its hop's arc, and the wobble of one caught mid-hop */
-export function drawFollower(ctx: CanvasRenderingContext2D, c: ChairState, floor: number, t: number, card = false): void {
-  const n = chairFrame(c, card);
-  const beside = c.phase === 'beside' || (c.phase === 'hop' && c.hop === 'out');
-  const u = c.phase === 'hop' ? Math.min(1, c.t / CHAIRS.hopT) : 0;
-  const arc = (c.hop === 'sheepish' ? 0.35 : 1) * CHAIRS.arc * Math.sin(u * Math.PI);
-  const up = beside ? CHAIRS.beside * (c.phase === 'hop' ? 1 - u : 1) : 0;
-  const bob = c.phase !== 'hop' && c.pose === 0 && c.away > 0 ? 1 - 0.045 * Math.max(0, Math.cos(beatAt(t).u * 2 * Math.PI)) : 1;
+/** a chair: its frame, bobbing on the room's one beat (never while it is furniture); its HOP: a crouch as the beat comes, up with a tilt back
+ *  and over with a tilt forward, a settle as it lands; its shadow on the floor, smaller and fainter as it rises; and the wobble of one caught
+ *  mid-hop. `hops`: it will hop on the beat that is coming */
+export function drawFollower(ctx: CanvasRenderingContext2D, c: ChairState, floor: number, t: number, o: { card?: boolean; hops?: boolean } = {}): void {
+  const n = chairFrame(c, o.card), air = c.phase === 'hop', beat = beatAt(t).u;
+  const u = air ? Math.min(1, c.t / CHAIRS.hopT) : 0, rise = Math.sin(u * Math.PI);
+  const k = c.hop === 'sheepish' ? 0.35 : c.hop === 'turn' ? 0.6 : 1;
+  const beside = c.phase === 'beside' ? 1 : air && c.hop === 'out' ? 1 - u : air && c.hop === 'sorry' ? u : 0;
+  const up = CHAIRS.beside * beside, live = !air && c.pose === 0 && c.away > 0;
+  let tall = 1, rot = 0;
+  if (air) {
+    // (which way it goes against the way it faces: a hop back tilts the other way)
+    const way = Math.sign(c.to - c.from) * c.face;
+    tall = 1 + 0.08 * rise * k;
+    rot = way * k * 0.17 * (u < 0.5 ? -Math.sin(u * 2 * Math.PI) : Math.sin((u - 0.5) * 2 * Math.PI));
+  } else if (live) tall = 1 - 0.04 * Math.max(0, Math.cos(beat * 2 * Math.PI));
+  if (live && o.hops && beat > 0.8) tall *= 1 - 0.16 * Math.sin(((beat - 0.8) / 0.2) * (Math.PI / 2));
+  if (!air && c.phase === 'stand' && c.t < 0.28) tall *= 1 - 0.15 * Math.cos((c.t / 0.28) * Math.PI * 1.5) * (1 - c.t / 0.28);
   // (caught: it teeters for a moment, then holds its breath)
-  const teeter = c.pose && c.t < 0.7 ? Math.sin(c.t * 26) * 0.09 * (1 - c.t / 0.7) : 0;
-  frame(ctx, n, c.x, floor + 2 - up - arc, { flip: c.face < 0, tall: bob, rot: teeter });
+  if (!air && c.pose && c.t < 0.7) rot += Math.sin(c.t * 26) * 0.09 * (1 - c.t / 0.7);
+  groundShadow(ctx, c.x, floor + 2 - up, (CHAIRS.w / 2 + 4) * (1 - 0.42 * rise * k), 7 * (1 - 0.4 * rise * k), 0.34 * (1 - 0.45 * rise * k));
+  frame(ctx, n, c.x, floor + 2 - up - CHAIRS.arc * rise * k, { flip: c.face < 0, tall, rot });
 }
 
 /** a dining piece: a wooden back, a trap seat, or a tabletop on its legs */
@@ -85,3 +101,32 @@ export function drawDining(ctx: CanvasRenderingContext2D, p: DiningPiece): void 
 
 /** a bounce cushion, its top at y: squashed for a moment after it has thrown him */
 export const drawCushion = (ctx: CanvasRenderingContext2D, x: number, y: number, since: number): void => { frame(ctx, since < 0.18 ? 'bounceCushionSquash' : 'bounceCushion', x, y); };
+
+/** in one of these seats he is DRAWN this far down into the cushion (px; never his body) */
+export const SEAT_SINK = 10;
+/** the seat's front over his feet as he sinks in (`face` 0: a dining seat's); x its chair's middle, b its floor */
+export function drawSeatFront(ctx: CanvasRenderingContext2D, x: number, b: number, face: -1 | 0 | 1, silk: number): void {
+  if (silk < 0.3) return;
+  frame(ctx, face ? 'followSeatFront' : 'trapSeatFront', x, b + 2, { flip: face < 0 });
+}
+/** THE QUEEN'S THREADS over his lap (feet at x, y), his face always clear: they creep over him one after another as he sinks in, and snap one
+ *  by one as he wiggles (`left` of them; the one just gone springs apart for a moment). The only sit look that needs no seat: any soft
+ *  ground could wear it (w5Play.ts drawFront) */
+export function drawLapThreads(ctx: CanvasRenderingContext2D, x: number, y: number, silk: number, left: number, sinceTug: number): void {
+  const T = [{ up: 13, w: 52, rot: 0.1 }, { up: 21, w: 48, rot: -0.14 }, { up: 29, w: 46, rot: 0.07 }, { up: 36, w: 42, rot: -0.09 }];
+  T.forEach((q, i) => {
+    const grown = Math.max(0, Math.min(1, silk * T.length - i));
+    if (!grown) return;
+    if (i < left) {
+      // (from one side over to the other)
+      const w = q.w * grown;
+      frame(ctx, 'lapThread', x - (q.w - w) / 2, y - q.up, { rot: q.rot, sx: w });
+    } else if (i === left && sinceTug >= 0 && sinceTug < 0.22) {
+      const u = sinceTug / 0.22;
+      ctx.save();
+      ctx.globalAlpha *= 1 - u;
+      for (const d of [-1, 1]) frame(ctx, 'lapThread', x + d * (q.w / 4 + 16 * u), y - q.up - 5 * u, { rot: q.rot + d * 0.9 * u, sx: (q.w / 2) * (1 - 0.5 * u) });
+      ctx.restore();
+    }
+  });
+}

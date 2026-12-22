@@ -1103,8 +1103,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       platforms.push({ id: pid++, x: m.x - w / 2, y: m.y, width: w, height: 30, type: 'bouncy' } as Platform);
       bloomPlats.push(platforms[platforms.length - 1]);
     }
-    // ── ENG-W5C ── (each chair's seat and back, the first of a ladder's where it ends as a step, so the level check climbs by it: the
-    //  stage puts it back beside the path as it starts, w5ChairsPlay.ts)
+    // ── ENG-W5C ── (each chair's seat and back, not solid till the stage runs, w5ChairsPlay.ts; but the first of a ladder's is laid where it ends, a
+    //  step, so the level check climbs by it)
     for (const m of b.cushions ?? []) {
       const w = m.w ?? CUSHION_W;
       platforms.push({ id: pid++, x: m.x - w / 2, y: m.y, width: w, height: 30, type: 'bouncy', art: 'kit' } as Platform);
@@ -1115,7 +1115,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const s: ChairStretch = { x0: r.x0, x1: r.x1, y: r.floor, at: [...r.at], ...(r.lane ? { lane: r.lane } : {}), ...(r.ladder ? { ladder: { x: r.ladder.x, y: r.ladder.floor, ...(r.ladder.say ? { say: r.ladder.say } : {}), ...(r.ladder.thanks ? { thanks: r.ladder.thanks } : {}) } } : {}), ...(r.card ? { card: r.card } : {}), ...(r.id ? { id: r.id } : {}), ids: [] };
       newStretch(s).chairs.forEach((c, i) => {
         const step = !!s.ladder && i === 0;
-        const part = chairParts(s, step ? { x: ladderStop(s), face: s.ladder!.x > ladderStop(s) ? 1 : -1 } : c), off = !step && !s.lane ? { broken: true } : {};
+        const part = chairParts(s, step ? { x: ladderStop(s), face: s.ladder!.x > ladderStop(s) ? 1 : -1 } : c), off = step ? {} : { broken: true };
         const seat = pid++, back = pid++;
         platforms.push({ id: seat, x: part.seat.x0, y: part.seat.y, width: part.seat.x1 - part.seat.x0, height: Math.max(L.height - part.seat.y, GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true, ...off } as Platform);
         platforms.push({ id: back, x: part.back.x0, y: part.back.y, width: part.back.x1 - part.back.x0, height: Math.max(L.height - part.back.y, GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...off } as Platform);

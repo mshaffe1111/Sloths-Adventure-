@@ -8,7 +8,8 @@
  *             he turns away, and after a moment (longer on Easy) it creeps again
  *   the seat  right behind him, it bows for a beat (the warning), then slides its seat under his feet. The seat is SOFT ground
  *             (w5Kit.ts SOFT and stepSoft, unchanged): 0.4 s to walk off, or he sits till he wiggles free, and is popped off at its FRONT.
- *             At most ONE catch a stretch. Walking into its front puts him on the seat too. Never a heart
+ *             At most ONE catch a stretch. Walking into its front puts him on the seat too. Never a heart. A chair that has sat him takes an
+ *             embarrassed hop back, off the road for good: no chair ever sits him twice (a ladder's chair may come out again)
  *   the back  hard carved wood: its top is a safe step for as long as he likes
  *   fair      it moves only behind his back; never while he is in the air near it, on it, or sat; never past its stretch; never so near
  *             that a chair on his other side would shut him in (CHAIRS.pocket)
@@ -30,7 +31,7 @@ export const CHAIRS = {
   /** a hop's length (px): near him, and when he is more than `farFrom` ahead. A hop a beat at most: 87 px/s, under a third of his run (285) */
   hop: 56, farHop: 96, farFrom: 240,
   /** a hop's time in the air (s) and its drawn height (px) */
-  hopT: 0.4, arc: 20,
+  hopT: 0.4, arc: 26,
   /** a hop every this many beats */
   every: { normal: 1, easy: 2 },
   /** after he looks away it stays furniture this much longer (s) */
@@ -53,7 +54,7 @@ export const CHAIRS = {
   apart: 24,
   /** he is in the air within this of it (px, middles): it does not move along the floor */
   air: 200,
-  /** a chair that sat him takes an embarrassed hop back, up to this far (px) */
+  /** a chair that sat him takes an embarrassed hop back beside the path, up to this far (px) */
   sorry: 90,
   /** it bows as he passes within this (px), for this long (s) */
   bowAt: 90, bow: 0.9,
@@ -71,9 +72,11 @@ export const CHAIRS = {
  *  never pinned there), how near the face he waits (px), when the level's hint is said (s), and when it comes even while watched (s) */
 export const LADDER = {
   clear: 64, near: 260, hint: 8, anyway: 12,
-  /** the ledge's top over the floor (px), lowest and highest, FLOWN in the real engine (w5ChairsLadder.test.ts holds them): Normal's is out
-   *  of reach of his best jump from the floor and easy from the wooden back; Easy's a good jump makes too */
-  ledge: { normal: [222, 234], easy: [150, 234] },
+  /** he stands in the way of its last step: this far short (px) is there too (the ledge heights are flown from here as well) */
+  slack: 30,
+  /** the ledge's top over the floor (px), lowest and highest, FLOWN in the real engine (w5ChairsLadder.test.ts holds them): on Normal no
+   *  jump of his from the floor gets up there and the wooden back's double jump does; on Easy a good double jump makes it too */
+  ledge: { normal: [206, 236], easy: [130, 188] },
 } as const;
 
 export type ChairPhase = 'beside' | 'stand' | 'tell' | 'hop';
@@ -121,8 +124,9 @@ export interface ChairState {
   met: boolean;
   /** at its ladder spot, for good */
   latched: boolean;
-  /** he was in its seat last frame */
+  /** he was in its seat last frame; and it has sat him: it stays off the road (but a ladder's) */
   had: boolean;
+  sorry: boolean;
 }
 
 /** EVERYTHING a stretch remembers (newStretch makes it; a room's restart is a new one: ROOM-RESTART) */
@@ -134,6 +138,8 @@ export interface StretchState {
   ghost: boolean[];
   onBack: number;
   thanked: boolean;
+  /** the setting it last stepped on (its drawing's crouch) */
+  easy: boolean;
   /** a seat has been slid under him on this stretch (once is all) */
   caught: boolean;
   /** how long he has dawdled, stood still, and waited by the ladder's ledge without a chair under it (s) */
@@ -171,9 +177,9 @@ export const ladderDir = (s: ChairStretch): -1 | 1 => (s.ladder && s.ladder.x < 
 export const ladderStop = (s: ChairStretch): number => s.ladder!.x - ladderDir(s) * (LADDER.clear + W / 2);
 
 export const newStretch = (s: ChairStretch): StretchState => ({
-  t: 0, ghost: s.at.map(() => false), onBack: -99, thanked: false,
+  t: 0, ghost: s.at.map(() => false), onBack: -99, thanked: false, easy: false,
   chairs: s.at.map((x) => ({
-    x, face: s.lane === 'right' ? 1 : -1, phase: s.lane ? 'stand' : 'beside', t: 0, hop: 'creep', from: x, to: x, startled: false, away: 0, pose: 0, bow: 0, met: false, latched: false, had: false,
+    x, face: s.lane === 'right' ? 1 : -1, phase: s.lane ? 'stand' : 'beside', t: 0, hop: 'creep', from: x, to: x, startled: false, away: 0, pose: 0, bow: 0, met: false, latched: false, had: false, sorry: false,
   })),
   caught: false, dawdle: 0, still: 0, wait: 0,
 });
@@ -234,7 +240,7 @@ const start = (c: ChairState, hop: HopKind, to: number) => Object.assign(c, { ph
 
 /** one frame of a stretch (pure) */
 export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, dt: number): { st: StretchState; ev: ChairEvents } {
-  const st: StretchState = { ...st0, t: st0.t + dt, ghost: [...st0.ghost], chairs: st0.chairs.map((c) => ({ ...c, t: c.t + dt })) };
+  const st: StretchState = { ...st0, t: st0.t + dt, easy: inp.easy, ghost: [...st0.ghost], chairs: st0.chairs.map((c) => ({ ...c, t: c.t + dt })) };
   const ev: ChairEvents = { landed: 0, crept: false, seated: -1, told: false };
   const C = CHAIRS;
   const mode = inp.easy ? 'easy' : 'normal';
@@ -250,7 +256,8 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
 
   const b = beatAt(st.t), was = beatAt(st0.t);
   const beat = b.n !== was.n;
-  const hopBeat = beat && (anyway || b.n % C.every[mode] === 0);
+  // (by the ledge it is wanted, not feared: it comes a hop every beat, on Easy too)
+  const hopBeat = beat && (atLedge || b.n % C.every[mode] === 0);
 
   // each chair: is he looking, has he passed, and the hop it is in
   st.chairs.forEach((c, i) => {
@@ -264,8 +271,10 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     // (it has sat him: once he is off, an embarrassed hop back, looked at or not; it goes the way its back is)
     if (c.had && !inp.held && c.phase !== 'hop' && !c.latched) {
       const back = -c.face as -1 | 1;
-      const far = Math.min(C.sorry, room(s, st, i, back));
-      if (far >= 8) start(c, 'sorry', c.x + back * far);
+      // (beside the path the others wait too: clear of them, or where it stands)
+      const at = [C.sorry, 60, 30, 0].map((k) => c.x + back * k).find((x) => x - W / 2 >= s.x0 && x + W / 2 <= s.x1 && st.chairs.every((o, k) => k === i || onRoad(o) || Math.abs(o.x - x) >= W));
+      start(c, 'sorry', at ?? c.x);
+      c.sorry = true;
     }
     c.had = mine && inp.held;
     if (c.phase !== 'hop') {
@@ -305,7 +314,7 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     const pose = c.startled || looked ? 1 + ((b.n + i) % C.poses) : 0;
     ev.landed++;
     if (c.hop === 'out' || c.hop === 'creep') ev.crept = true;
-    Object.assign(c, { phase: 'stand', t: 0, pose });
+    Object.assign(c, { phase: c.hop === 'sorry' ? 'beside' : 'stand', t: 0, pose: c.hop === 'sorry' ? 0 : pose });
   });
 
   // on the beat, the chairs behind his back: the nearest first, so each sees where the one before it went
@@ -320,7 +329,7 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     const d = (inp.mid >= c.x ? 1 : -1) as -1 | 1;
     if (c.phase === 'beside') {
       // (out onto the road, one a beat, only for a dawdler)
-      if (out || st.dawdle < C.dawdle) continue;
+      if (out || st.dawdle < C.dawdle || (c.sorry && !s.ladder)) continue;
       const x = outSpot(s, st, i, inp.mid);
       if (x === null || (pocketed(st, i, inp.mid, d) && chairGap(x, inp.mid) < C.pocket)) continue;
       start(c, 'out', x);
@@ -338,7 +347,7 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     const gap = (inp.mid - c.x) * way > 0 ? chairGap(c.x, inp.mid) : Infinity;
     const shut = gap !== Infinity && pocketed(st, i, inp.mid, way);
     const free = Math.min(room(s, st, i, way), gap - (shut ? C.pocket : C.stand));
-    let go = Math.min(free, anyway ? C.hop : gap > C.farFrom && gap !== Infinity ? C.farHop : C.hop);
+    let go = Math.min(free, gap > C.farFrom && gap !== Infinity ? C.farHop : C.hop);
     // (near him it never comes to rest on a find stump's spot: it stops short of it)
     for (const sx of s.stumps ?? []) {
       if (Math.abs(inp.mid - sx) > C.stump + W) continue;
@@ -347,6 +356,11 @@ export function stepChairs(s: ChairStretch, st0: StretchState, inp: ChairInput, 
     }
     if (go >= 8 || (go > 0.5 && s.ladder && Math.abs(c.x + way * go - ladderStop(s)) < 0.5)) {
       start(c, anyway ? 'sheepish' : 'creep', c.x + way * go);
+      continue;
+    }
+    // (at the ledge, all but there, and he is in the way of the rest: it is his step from here)
+    if (s.ladder && way === ladderDir(s) && Math.abs(ladderStop(s) - c.x) <= LADDER.slack) {
+      Object.assign(c, { latched: true, phase: 'stand' });
       continue;
     }
     // right behind him: a bow for a beat, then the seat

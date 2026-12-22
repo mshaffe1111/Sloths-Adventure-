@@ -4,9 +4,9 @@
  * chairs' platforms (a soft seat, a hard back), carries nothing and hurts nothing.
  */
 import { heroFeet, heroMid } from './heroPoint.ts';
-import { beatAt, chairParts, CHAIRS, DINING, LADDER, ladderDir, newStretch, stepChairs, stumpWatched, type ChairStretch, type Cushion, type DiningPiece, type StretchState } from './w5Chairs.ts';
-import { drawCushion, drawDining, drawFollower } from './w5ChairsLook.ts';
-import { popLanding, W5_TEACH, type SoftSpan } from './w5Kit.ts';
+import { beatAt, chairParts, CHAIRS, DINING, LADDER, ladderDir, newStretch, stepChairs, stumpWatched, type ChairState, type ChairStretch, type Cushion, type DiningPiece, type StretchState } from './w5Chairs.ts';
+import { drawCushion, drawDining, drawFollower, drawLapThreads, drawSeatFront } from './w5ChairsLook.ts';
+import { popLanding, SOFT, W5_TEACH, type SoftSpan, type SoftState } from './w5Kit.ts';
 import type { Platform, PlayerState } from './types.ts';
 
 /** what World 5's play lends the chairs each frame (W5Host's own, w5Play.ts) */
@@ -17,7 +17,9 @@ export interface ChairsHost {
   easy?: boolean;
   view?: { x0: number; x1: number };
   tip(key: string, text: string, seconds: number): void;
-  sfx(kind: 'roll' | 'ring' | 'wiggle'): void;
+  sfx(kind: 'ring' | 'wiggle'): void;
+  dust?(x: number, y: number): void;
+  thup?(near: boolean): void;
 }
 export interface ChairRows { followers?: ChairStretch[]; dining?: DiningPiece[]; cushions?: Cushion[] }
 
@@ -25,6 +27,10 @@ export interface ChairRows { followers?: ChairStretch[]; dining?: DiningPiece[];
  *  looking at it (s) */
 const BACK_SEE = 420, BACK_AFTER = 4.5;
 const EDGE = 4;
+/** it has been out of his sight long enough to hop on the next beat (for its crouch) */
+const ready = (c: ChairState, easy: boolean): boolean => c.phase !== 'beside' && !c.latched && c.away >= CHAIRS.after[easy ? 'easy' : 'normal'];
+/** a landing this near him (px, middles) is the louder thup */
+const THUP_NEAR = 170;
 
 export class ChairsPlay {
   private st: StretchState[];
@@ -33,13 +39,18 @@ export class ChairsPlay {
   private sat: { s: number; i: number } | null = null;
   private saidFollow = -1;
   private thrown: number[];
+  /** how many times each dining piece's seat has had him: the second time it pops him on over the far back, never the same way twice */
+  private dined: number[];
 
   constructor(private readonly rows: ChairRows, platforms: Platform[]) {
     const ss = rows.followers ?? [];
     this.st = ss.map(newStretch);
     this.pl = ss.map((s) => (s.ids ?? []).map((q) => ({ seat: platforms.find((p) => p.id === q.seat), back: platforms.find((p) => p.id === q.back) })));
     this.thrown = (rows.cushions ?? []).map(() => 9);
+    this.dined = (rows.dining ?? []).map(() => 0);
     this.place();
+    // (solid from the first frame on: whatever reads the stage as it is built, a road traced through it, never counts on a chair that may move)
+    for (const row of this.pl) for (const q of row) for (const pl of [q.seat, q.back]) if (pl) pl.broken = true;
   }
 
   /** the chairs, for the bots (CHAIR_SKILL) and the tests: each stretch's row and state */
@@ -63,6 +74,7 @@ export class ChairsPlay {
       if (this.sat?.s === s) this.sat = null;
     });
     (this.rows.cushions ?? []).forEach((c, i) => { if (inBox(c.x - c.w / 2, c.x + c.w / 2, c.y)) this.thrown[i] = 9; });
+    (this.rows.dining ?? []).forEach((d, i) => { if (inBox(d.x0, d.x1, d.y)) this.dined[i] = 0; });
     this.inDining = false;
     this.place();
   }
@@ -75,7 +87,7 @@ export class ChairsPlay {
 
   private solid(s: number, i: number): boolean {
     const c = this.st[s].chairs[i];
-    return !(c.phase === 'beside' || (c.phase === 'hop' && (c.hop === 'out' || c.hop === 'seat')) || this.st[s].ghost[i]);
+    return !(c.phase === 'beside' || (c.phase === 'hop' && (c.hop === 'out' || c.hop === 'seat' || c.hop === 'sorry')) || this.st[s].ghost[i]);
   }
 
   /** each chair's seat and back where it stands (not solid while it is beside the path, coming out, or sliding its seat) */
@@ -96,13 +108,19 @@ export class ChairsPlay {
 
   step(dt: number, h: ChairsHost, held: boolean) {
     const p = h.player, rows = this.rows.followers ?? [];
-    if (!held) { this.sat = null; this.inDining = false; }
+    if (!held) {
+      if (this.sitting) p.noShadow = undefined;
+      this.sat = null;
+      this.inDining = false;
+    } else if (this.sitting) p.noShadow = true;
     rows.forEach((row, s) => {
       const mid = heroMid(p), feet = heroFeet(p), grounded = p.grounded && !p.climbing;
       const r = stepChairs(row, this.st[s], { mid, feet, vx: p.vx, steer: h.steer, facing: p.facing > 0 ? 1 : -1, grounded, held, seat: this.sat?.s === s ? this.sat.i : -1, easy: !!h.easy }, dt);
       this.st[s] = r.st;
-      const seen = (x: number) => Math.abs(x - mid) < 700;
-      if (r.ev.landed && r.st.chairs.some((c) => c.phase === 'stand' && c.t === 0 && seen(c.x))) h.sfx('roll');
+      // (each landing: a puff at its feet, and one soft thup for the beat, the louder take when it is close: his back is turned, he HEARS it)
+      const down = r.st.chairs.filter((c, i) => this.st[s].chairs[i].phase === 'hop' && c.phase !== 'hop' && Math.abs(c.x - mid) < 700);
+      for (const c of down) if (c.phase === 'stand') h.dust?.(c.x, row.y);
+      if (down.length) h.thup?.(down.some((c) => Math.abs(c.x - mid) < THUP_NEAR));
       if (r.ev.told) h.sfx('ring');
       // (the room's beat, heard: a small tap while one is behind his back and does not hop on this beat)
       else if (!r.ev.landed && beatAt(r.st.t).n !== beatAt(r.st.t - dt).n && r.st.chairs.some((c) => c.phase === 'stand' && c.away > 0 && !c.latched && Math.abs(c.x - mid) < 420)) h.sfx('wiggle');
@@ -148,7 +166,7 @@ export class ChairsPlay {
   }
 
   /** a seat of this lane's has taken him: where its pop sets him down. A chair's: off its front, on the floor. A dining seat's: onto the wooden
-   *  back beside it, on the side he came from. Null: not one of these (w5Kit.ts popLanding) */
+   *  back beside it, on the side he came from (the next time, the far side: on his way). Null: not one of these (w5Kit.ts popLanding) */
   popOf(span: SoftSpan, back: -1 | 1): { back: -1 | 1; x: number; y: number } | null {
     for (const [s, row] of (this.rows.followers ?? []).entries()) for (const [i, c] of this.st[s].chairs.entries()) {
       const seat = chairParts(row, c).seat;
@@ -156,10 +174,12 @@ export class ChairsPlay {
       this.sat = { s, i };
       return { back: c.face, x: popLanding(span, c.face), y: row.y };
     }
-    const d = (this.rows.dining ?? []).find((q) => q.kind === 'seat' && Math.abs(q.x0 - span.x0) < 1 && Math.abs(q.y - q.up - span.y) < 1);
-    this.inDining = !!d;
-    const wood = d && this.rows.dining!.find((q) => q.kind === 'back' && q.y === d.y && Math.abs(back < 0 ? q.x1 - d.x0 : q.x0 - d.x1) < 1);
-    return wood ? { back, x: (wood.x0 + wood.x1) / 2, y: wood.y - wood.up } : null;
+    const all = this.rows.dining ?? [], k = all.findIndex((q) => q.kind === 'seat' && Math.abs(q.x0 - span.x0) < 1 && Math.abs(q.y - q.up - span.y) < 1);
+    if (k < 0) return null;
+    this.inDining = true;
+    const d = all[k], side = (this.dined[k]++ % 2 ? -back : back) as -1 | 1;
+    const wood = all.find((q) => q.kind === 'back' && q.y === d.y && Math.abs(side < 0 ? q.x1 - d.x0 : q.x0 - d.x1) < 1);
+    return wood ? { back: side, x: (wood.x0 + wood.x1) / 2, y: wood.y - wood.up } : null;
   }
 
   /** he pushes against the wood inside one of these seats: that is stopped too (he walked into the front and can go no further) */
@@ -183,8 +203,16 @@ export class ChairsPlay {
     for (const d of this.rows.dining ?? []) if (vis((d.x0 + d.x1) / 2, (d.x1 - d.x0) / 2 + 40)) drawDining(ctx, d);
     (this.rows.cushions ?? []).forEach((c, i) => { if (vis(c.x, 80)) drawCushion(ctx, c.x, c.y, this.thrown[i]); });
     (this.rows.followers ?? []).forEach((row, s) => this.st[s].chairs.forEach((c, i) => {
-      if (vis(c.x, 80)) drawFollower(ctx, c, row.y, this.st[s].t, !!row.card && i === row.at.length - 1);
+      if (vis(c.x, 80)) drawFollower(ctx, c, row.y, this.st[s].t, { card: !!row.card && i === row.at.length - 1, hops: this.st[s].easy ? beatAt(this.st[s].t).n % CHAIRS.every.easy === CHAIRS.every.easy - 1 && ready(c, true) : ready(c, false) });
     }));
+  }
+
+  /** over Pokey while one of these seats has him: the cushion's front over his feet, and the threads over his lap, one fewer each wiggle */
+  drawLap(ctx: CanvasRenderingContext2D, x: number, y: number, s: SoftState, silk: number, sinceTug: number) {
+    if (s.phase === 'pop' || s.phase === 'free') return;
+    const c = this.sat && this.st[this.sat.s].chairs[this.sat.i];
+    drawSeatFront(ctx, c ? c.x : x, c ? this.rows.followers![this.sat!.s].y : y + DINING.seatUp, c ? c.face : 0, silk);
+    drawLapThreads(ctx, x, y, silk, SOFT.wiggles - s.wig, sinceTug);
   }
 
   /** the cards held out near him, for W5Play to draw as it draws a table's */
