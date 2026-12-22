@@ -84,7 +84,7 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { renderScenery, stripsFoot, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { LIGHT_STEM } from './w5LightRow.ts';
@@ -116,7 +116,7 @@ import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
 import { heldBits, lookAtPanel, PANEL_LOOK, panelLookU, startPanelLook, stepPanelLook, type PanelLook } from './pieces/lookDownPiece.ts';
 import { drawSpireClimbs, spireClimbRelease, warmSpireClimb } from './spire/spireClimb.ts';
 import { spireFernRelease, warmSpireFern } from './spire/spireFern.ts';
-import { spireFootRelease } from './spire/spireFoot.ts';
+import { drawFarCloud, spireFootRelease } from './spire/spireFoot.ts';
 import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, warmSpireArt } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawFallBodies } from './w4FallsArt.ts';
@@ -10428,6 +10428,8 @@ export class GameEngine {
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'far', this.pieceHost);
     // (the far face: the falls pour past behind the spire, World 4's own falls, faded in by the angle round)
     if (far > 0.02) drawFallBodies(ctx, { x: vw / 2 - s.r - FAR_LIGHT.fallsOut, width: 2 * (s.r + FAR_LIGHT.fallsOut), top: 0, bottom: vh }, 1, this.gameTime, far);
+    // (and the backdrop's own foot in a far bank of cloud: a spire has no ground to cover it)
+    drawFarCloud(ctx, this.camera.x, vw, vh, this.gameTime, dpr * this.zoom, stripsFoot(worldId, this.camera.y, vh, stripVh));
     ctx.restore();
     profMark(ctx, 'bg');
     const k = dpr * this.zoom, t = this.gameTime;

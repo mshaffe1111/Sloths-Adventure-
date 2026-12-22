@@ -1,0 +1,211 @@
+/**
+ * WHERE TO CLIMB AND WHAT STOPS HIM, SEEN (ENG-SPIREFOOT 2; Matt on the live 4-9, 12-22: "Dont know where to climb", the bridges not drawn
+ * right): what a turning spire's level lays is on the screen. The engine's own spire frame (engine.ts renderSpire) on a canvas that writes
+ * every picture down where it lands, over the real 4-9, both settings:
+ *   - every climb (the ways up and the back-up ways) is drawn, from over the ledge it leads to down to the ledge it stands on, where he takes it
+ *     (spire/spireClimb.ts);
+ *   - every wall (a pillar, a door's buttress) is drawn over the whole of what stops him, standing on the ledge he meets it on, its foot stone
+ *     over that ledge's front (spire/spireArt.ts spireColumns);
+ *   - the ledges are drawn as they are walked: pieces on one floor that meet are one ledge, no drawn end but where the floor ends, and an end's
+ *     stone goes on from the ledge's own (lipAt);
+ *   - at the tower's edge a wall is the same stone seen from the side, from the rock out to its face, its cap and foot in profile, on the ledge's
+ *     own end; and no lit hair of its front down that edge;
+ *   - the painted backdrop's foot is in cloud, wherever he is on the spire and in both shapes (spire/spireFoot.ts drawFarCloud);
+ *   - the fern's deck is as long as its gap at any length (spire/spireFern.ts).
+ * Plants (reference/qa-reports/ENG-SPIREFOOT-2/logs/plants.txt): the climbs not drawn; one climb left out; the walls not drawn; a wall that
+ * runs on down past its ledge; the feet left out; a ledge cut at a pillar.
+ */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import type { SpireSpec } from './spire/spire.ts';
+import type { Platform, Vine } from './types.ts';
+
+/** a canvas that remembers which pictures were laid on it */
+class Cv {
+  width = 0; height = 0; style = {};
+  from = new Set<string>();
+  getContext() {
+    const cv = this;
+    return new Proxy({}, { set: () => true, get: (_t, k) => {
+      if (k === 'drawImage') return (im: { src?: string; from?: Set<string> }) => { if (im?.src) cv.from.add(im.src); for (const f of im?.from ?? []) cv.from.add(f); };
+      if (k === 'getImageData') return (_x: number, _y: number, w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4).fill(255) });
+      if (k === 'measureText') return () => ({ width: 10 });
+      if (k === 'getTransform') return () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
+      return () => ({ addColorStop() {} });
+    } });
+  }
+}
+const SIZE: Array<[string, number, number]> = [['mist-band', 1321, 384], ['spire-wall', 718, 720], ['crown-band', 1424, 427], ['her-ledge', 1077, 390], ['lip-mid', 480, 92], ['lip-cap', 48, 92], ['climb-ladder', 168, 517], ['buttress', 360, 720], ['fern-deck', 456, 116]];
+const imgs: Array<{ src: string; onload?: () => void }> = [];
+(globalThis as { Image?: unknown }).Image = class {
+  src = ''; onload?: () => void; decoding = ''; complete = false;
+  constructor() { imgs.push(this as never); }
+  get naturalWidth() { return SIZE.find(([n]) => this.src.includes(n))?.[1] ?? 100; }
+  get naturalHeight() { return SIZE.find(([n]) => this.src.includes(n))?.[2] ?? 100; }
+  get width() { return this.naturalWidth; }
+  get height() { return this.naturalHeight; }
+  addEventListener() {}
+};
+(globalThis as { HTMLCanvasElement?: unknown }).HTMLCanvasElement = Cv;
+(globalThis as unknown as { document: { createElement: unknown } }).document.createElement = () => new Cv();
+const load = () => imgs.filter((i) => i.src.includes('w4-49') || i.src.includes('mist-band')).forEach((i) => i.onload?.());
+
+/** a picture as it landed (screen px): the files it is made of, its box, the box's lift at its two sides, and when */
+interface Laid { of: string; w: number; h: number; x0: number; x1: number; y0: number; y1: number; at: number }
+function screen() {
+  let m = [1, 0, 0, 1, 0, 0];
+  const laid: Laid[] = [], stack: number[][] = [];
+  const ctx = new Proxy({ canvas: { width: 880, height: 1904 } } as Record<string | symbol, unknown>, { set: () => true, get: (t, k) => {
+    if (k === 'canvas') return t.canvas;
+    if (k === 'save') return () => { stack.push(m); };
+    if (k === 'restore') return () => { m = stack.pop() ?? m; };
+    if (k === 'setTransform') return (...a: number[]) => { m = a.length === 6 ? a : [1, 0, 0, 1, 0, 0]; };
+    if (k === 'getTransform') return () => ({ a: m[0], b: m[1], c: m[2], d: m[3], e: m[4], f: m[5] });
+    if (k === 'translate') return (x: number, y: number) => { m = [m[0], m[1], m[2], m[3], m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]; };
+    if (k === 'scale') return (x: number, y: number) => { m = [m[0] * x, m[1] * x, m[2] * y, m[3] * y, m[4], m[5]]; };
+    if (k === 'measureText') return () => ({ width: 10 });
+    if (k === 'drawImage') return (im: { src?: string; from?: Set<string>; width: number; height: number }, ...a: number[]) => {
+      const d = a.length === 8 ? a.slice(4) : a.length === 2 ? [...a, im.width, im.height] : a, [x, y, w, h] = d;
+      const xs = [x, x + w].map((q) => m[0] * q + m[4]), ys = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([q, r]) => m[1] * q + m[3] * r + m[5]);
+      laid.push({ of: im.src ?? [...(im.from ?? [])].join(' '), w: im.width, h: im.height, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), at: laid.length });
+    };
+    return () => ({ addColorStop() {} });
+  } });
+  return { ctx: ctx as unknown as CanvasRenderingContext2D, laid };
+}
+
+const { RealPlay } = await import('./realPlay.ts');
+const { setDifficulty } = await import('./difficulty.ts');
+const { drawnLedges, lipAt, spireColumns, LEDGE_FACE, SPIRE_TILT } = await import('./spire/spireArt.ts');
+const { FERN, fernParts } = await import('./spire/spireFern.ts');
+const { stripsFoot } = await import('./scenery.ts');
+const { PORTRAIT_VIEW_W, WORLD_VIEW_H } = await import('./cameraFollow.ts');
+const { WORLDS_DATA } = await import('./worldsData.ts');
+
+const K = 2, VW = 440, VH = 952;
+interface Eng { spire: SpireSpec; vines: Vine[]; platforms: Platform[]; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; zoom: number;
+  renderSpire(ctx: CanvasRenderingContext2D, dpr: number, world: unknown, s: SpireSpec): void }
+/** the engine's own spire frame with flat (x, y) in the middle of an upright phone's view */
+function frame(e: Eng, x: number, y: number, vw = VW, vh = VH): Laid[] {
+  Object.assign(e.camera, { x: x - vw / 2, y: y - vh / 2, viewportWidth: vw, viewportHeight: vh });
+  e.zoom = 1;
+  const go = () => { const s = screen(); s.ctx.setTransform(K, 0, 0, K, 0, 0); e.renderSpire(s.ctx, K, WORLDS_DATA.find((w) => w.id === 4)!, e.spire); return s.laid; };
+  go(); // (asks for the pictures)
+  load();
+  return go();
+}
+const stage = (s: 'normal' | 'easy') => { setDifficulty(s); try { return new RealPlay('4-9', 1).e as unknown as Eng; } finally { setDifficulty('normal'); } };
+/** how high a point at the ledges' fronts is lifted at the turn a (world px), and where it is across the view (screen px) */
+const lift = (e: Eng, a: number) => (e.spire.r + e.spire.depth) * (1 - Math.cos(a)) * Math.sin(SPIRE_TILT), at = (e: Eng, a: number) => (VW / 2 + (e.spire.r + e.spire.depth) * Math.sin(a)) * K;
+
+for (const s of ['normal', 'easy'] as const) {
+  const e = stage(s);
+  test(`${s}: every climb on 4-9 is drawn, from over the ledge it leads to down to the ledge it stands on`, () => {
+    const climbs = e.vines.filter((v) => v.vineType === 'tree_climb');
+    assert.ok(climbs.length >= 7, `${climbs.length} climbs laid`);
+    for (const v of climbs) {
+      const mid = (v.topY + v.bottomY!) / 2, laid = frame(e, v.x, mid).filter((l) => l.of.includes('climb-ladder'));
+      const here = laid.filter((l) => l.x0 < VW * K / 2 + 40 && l.x1 > VW * K / 2 - 40);
+      assert.ok(here.length > 0, `the climb at ${v.x} (${v.topY}..${v.bottomY}) is not drawn`);
+      const y = (w: number) => (w - mid + VH / 2) * K, x0 = Math.min(...here.map((l) => l.x0)), x1 = Math.max(...here.map((l) => l.x1));
+      assert.ok(x1 - x0 >= 60 * K, `the climb at ${v.x} drawn ${(x1 - x0) / K} px wide`);
+      for (const l of here) assert.ok(l.y0 <= y(v.topY) && l.y1 >= y(v.bottomY!) - 1, `the climb at ${v.x} drawn ${l.y0}..${l.y1}, its ledges at ${y(v.topY)} and ${y(v.bottomY!)}`);
+    }
+  });
+
+  test(`${s}: every wall is drawn whole, standing on the ledge he meets it on, its foot over the ledge's front`, () => {
+    const walls = e.platforms.filter((p) => p.type !== 'fragile' && p.width <= 100 && p.height > 120), cols = spireColumns(e.platforms);
+    assert.ok(walls.length >= 20 && cols.length === walls.length, `${walls.length} walls laid, ${cols.length} drawn`);
+    for (const w of walls) {
+      const c = cols.find((q) => q.x === w.x && q.y === w.y)!;
+      // (the ledge he meets it on: the highest floor under its top that comes up to one of its sides)
+      const meets = e.platforms.filter((p) => p !== w && !walls.includes(p) && p.type !== 'fragile' && p.y > w.y + 120 && p.x <= w.x + w.width + 2 && p.x + p.width >= w.x - 2).map((p) => p.y);
+      assert.equal(c.floor, meets.length ? Math.min(...meets) : null, `the wall at ${w.x}: its ledge`);
+      if (c.floor === null) continue;
+      const mid = (c.floor + w.y) / 2, x = w.x + w.width / 2, all = frame(e, x, mid), laid = all.filter((l) => l.of.includes('buttress') && Math.abs((l.x0 + l.x1) / 2 - VW * K / 2) < 60 * K), y = (q: number) => (q - mid + VH / 2) * K;
+      const shaft = laid.filter((l) => l.w === 150), foot = laid.filter((l) => l.w === 180), cap = laid.filter((l) => l.w === 196);
+      assert.ok(shaft.length && foot.length && cap.length, `the wall at ${w.x}: ${shaft.length} shaft, ${foot.length} foot, ${cap.length} cap pieces drawn`);
+      const top = Math.min(...cap.map((l) => l.y0)), end = Math.max(...shaft.map((l) => l.y1)), x0 = Math.min(...shaft.map((l) => l.x0)), x1 = Math.max(...shaft.map((l) => l.x1));
+      // (its top: his way is stopped there; or, under a ledge it carries, inside that ledge's front)
+      assert.ok(top <= y(w.y + (c.free ? 0 : LEDGE_FACE.h)) + 1 && Math.abs(end - y(c.floor)) <= 3 * K, `the wall at ${w.x}: drawn ${top}..${end}, it stands ${y(w.y)}..${y(c.floor)}`);
+      const h = (w.width / 2) / e.spire.r;
+      assert.ok(x0 <= at(e, -h) + 2 && x1 >= at(e, h) - 2, `the wall at ${w.x}: drawn ${x0}..${x1} across, it is ${at(e, -h)}..${at(e, h)}`);
+      const fronts = all.filter((l) => l.of.includes('ledge-lip') && l.y0 <= y(c.floor!) && l.y1 >= y(c.floor!));
+      assert.ok(foot.every((l) => l.y1 >= y(c.floor!) - lift(e, 0.35) * K - 1 && l.y1 <= y(c.floor!) + 9 * K), `the wall at ${w.x}: its foot ends at ${foot.map((l) => l.y1.toFixed(0))}, the ledge at ${y(c.floor)}`);
+      assert.ok(fronts.length > 0 && Math.min(...foot.map((l) => l.at)) > Math.max(...fronts.map((l) => l.at), ...shaft.map((l) => l.at)), `the wall at ${w.x}: its foot stands over the ledge's front (${fronts.length} fronts)`);
+    }
+  });
+
+  test(`${s}: at the tower's edge a wall is stone seen from the side, seated on its ledge's end`, () => {
+    for (const c of spireColumns(e.platforms).filter((q) => q.floor !== null)) for (const way of [1, -1]) {
+      // (its near side 85 degrees round, right then left)
+      const edge = way > 0 ? c.x : c.x + c.width, a = way * 1.484, mid = (c.floor! + c.y) / 2, laid = frame(e, edge - a * e.spire.r, mid), y = (q: number) => (q - mid + VH / 2) * K;
+      const xw = (VW / 2 + e.spire.r * Math.sin(a)) * K, xf = at(e, a), near = (l: Laid) => l.x1 > Math.min(xw, xf) - 12 && l.x0 < Math.max(xw, xf) + 12, up = lift(e, a) * K;
+      const mine = laid.filter((l) => l.of.includes('buttress') && near(l)), side = mine.filter((l) => l.w === 70), prof = mine.filter((l) => l.w === 78);
+      assert.ok(side.length > 0 && prof.length >= 2, `the wall at ${c.x}, side on: ${side.length} side, ${prof.length} cap and foot pieces`);
+      const x0 = Math.min(...side.map((l) => l.x0)), x1 = Math.max(...side.map((l) => l.x1)), y1 = Math.max(...side.map((l) => l.y1));
+      assert.ok(Math.abs(x0 - Math.min(xw, xf)) <= 1 && Math.abs(x1 - Math.max(xw, xf)) <= 1, `the wall at ${c.x}, side on: ${x0}..${x1}, from the rock ${xw} to its face ${xf}`);
+      assert.ok(y1 >= y(c.floor!) - up - 1 && Math.max(...prof.map((l) => l.y1)) >= y(c.floor!) - up, `the wall at ${c.x}, side on: ends at ${y1}, its ledge at ${y(c.floor!) - up}`);
+      assert.deepEqual(mine.filter((l) => [150, 180, 196].includes(l.w) && Math.abs(l.x0 - xf) < 8 * K && l.x1 - l.x0 < 2), [], `the wall at ${c.x}, side on: a hair of its front down its edge`);
+      // (the ledge under it: its front, its own end, or the ring behind it)
+      assert.ok(laid.some((l) => l.of.includes('ledge-lip') && near(l) && l.y0 <= y(c.floor!) - up + 9 * K && l.y1 >= y(c.floor!) - up), `the wall at ${c.x}, side on: no ledge under it`);
+    }
+  });
+
+  test(`${s}: a ledge's end at the tower's edge is a slab standing out of it, from the rock to its front`, () => {
+    for (const l of drawnLedges(e.platforms, e.spire.herLedge)) for (const [x, way] of [[l.x, 1], [l.x + l.width, -1]] as const) {
+      const a = way * 1.4, xw = (VW / 2 + e.spire.r * Math.sin(a)) * K, xf = at(e, a), y = (VH / 2 - lift(e, a)) * K;
+      const end = frame(e, x - a * e.spire.r, l.y).filter((q) => q.of.includes('ledge-lip') && q.w === e.spire.depth * K && Math.abs(q.x0 - Math.min(xw, xf)) <= 1 && Math.abs(q.x1 - Math.max(xw, xf)) <= 1 && q.y0 <= y && q.y1 >= y + 30 * K);
+      assert.ok(end.length > 0, `the ledge ${l.x}..${l.x + l.width} at y ${l.y}: its end at ${x} is not drawn from the side`);
+    }
+  });
+
+  test(`${s}: the painted backdrop ends in cloud, in both shapes, at every height of the spire`, () => {
+    for (const [vw, vh] of [[440, 952], [1169, 540]]) for (let k = 0; k <= 7; k++) for (const x of [900, 1200, 1500]) {
+      const y0 = e.spire.ringY - k * e.spire.ringH, laid = frame(e, x + k * 5000, y0, vw, vh), foot = stripsFoot(4, y0 - vh / 2, vh, vh > vw ? (WORLD_VIEW_H * vw) / PORTRAIT_VIEW_W : vh) * K;
+      // (what is drawn there outside the rock: the far bank, or the near one in front of it)
+      const cloud = laid.filter((l) => l.of.includes('mist-band') && l.y0 < foot && l.y1 > foot + 4);
+      for (let q = 4; q < vw * K; q += 40) assert.ok(foot >= vh * K || cloud.some((l) => l.x0 <= q && l.x1 >= q), `ring ${k}, ${vw}x${vh}: the backdrop's foot (${foot.toFixed(0)}) bare at ${q}`);
+    }
+  });
+
+  test(`${s}: the ledges are drawn as they are walked: one piece where the floors meet, an end only where the floor ends or a wall stands`, () => {
+    const cols = spireColumns(e.platforms), drawn = drawnLedges(e.platforms, e.spire.herLedge), solid = e.platforms.filter((p) => p.type !== 'fragile' && !(p as { art?: unknown }).art);
+    const covered = (x: number, y: number) => solid.some((p) => p.y === y && x >= p.x && x <= p.x + p.width) || cols.some((c) => c.floor === y && x >= c.x && x <= c.x + c.width);
+    for (const l of drawn) {
+      const own = e.platforms.find((p) => p.type === 'fragile' && p.x === l.x && p.y === l.y);
+      if (own) { assert.equal(own.width, l.width); continue; }
+      for (let x = l.x; x <= l.x + l.width; x += 5) assert.ok(covered(x, l.y), `a ledge drawn at ${x}, y ${l.y}: nothing there to stand on`);
+      assert.ok(!covered(l.x - 3, l.y) && !covered(l.x + l.width + 3, l.y), `the ledge ${l.x}..${l.x + l.width} at y ${l.y} is drawn cut, the floor goes on`);
+    }
+    // (and none is left out: every solid floor is under a drawn ledge, a wall's own top or her ledge's painting)
+    const her = e.spire.herLedge!;
+    for (const p of solid) for (const x of [p.x + 1, p.x + p.width / 2, p.x + p.width - 1]) assert.ok(drawn.some((l) => l.y === p.y && x >= l.x && x <= l.x + l.width) || cols.some((c) => c.free && c.y === p.y && c.x === p.x) || (p.y === her.y && x >= her.x0 && x <= her.x1), `the floor at ${x}, y ${p.y} is not drawn`);
+  });
+}
+
+test('a ledge of any length: its picture runs on with no stretch past a third, its middle whole from joint to joint, its caps at its ends', () => {
+  const out = { u: 0, per: 0, end: 0 };
+  for (const w of [70, 120, 150, 200, 260, 288, 340, 415, 528, 600, 777, 1300]) {
+    let d = 0, parts = 0;
+    while (d < w - 1e-6) {
+      lipAt(d, w, out);
+      assert.ok(out.end > d + 1e-6 && ++parts < 40, `${w}: stuck at ${d}`);
+      assert.ok(out.per / 2 > 0.72 && out.per / 2 < 1.4, `${w}: at ${d} drawn at ${(out.per / 2).toFixed(2)} of its size`);
+      // (each part ends inside the sheet: 48 + 480 + 48 px)
+      assert.ok(out.u >= -1e-6 && out.u + (out.end - d) * out.per <= 576 + 0.5, `${w}: at ${d} runs off its picture`);
+      if (d === 0) assert.equal(out.u, 0, `${w}: begins with its end stone`);
+      if (Math.abs(out.end - w) < 1e-6) assert.ok(Math.abs(out.u + (w - d) * out.per - 576) < 0.5, `${w}: ends with its end stone`);
+      d = out.end;
+    }
+  }
+});
+
+test("the fern's deck: whole lengths of leaf at near its own size, for every gap 4-9 has and any other", () => {
+  for (let w = 300; w <= 900; w += 20) {
+    const len = Math.round((w + 2 * FERN.rest) * FERN.px), { n, step } = fernParts(len), own = FERN.tile[1] - FERN.over;
+    assert.ok(n >= 1 && Math.abs(FERN.root + n * step + FERN.tip[1] - len) < 1e-6, `${w}: its parts add up to its length`);
+    assert.ok(step / own > 0.74 && step / own < 1.35, `${w}: a length of leaf drawn at ${(step / own).toFixed(2)}`);
+  }
+});

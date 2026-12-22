@@ -18,7 +18,7 @@ def block(w, h, src, flip=False, top=0, lit=True, r=9):
     s.alpha_composite(big.resize((w, h), Image.LANCZOS))
     m = Image.new('L', (w * 4, h * 4)); ImageDraw.Draw(m).rounded_rectangle([0, 0, w * 4 - 1, h * 4 - 1], r * 4, fill=255)
     out = Image.new('RGBA', (w, h)); out.paste(s, (0, 0), m.resize((w, h), Image.LANCZOS)); return out
-sheet = Image.new('RGBA', (360, 720)); d = ImageDraw.Draw(sheet)
+sheet = Image.new('RGBA', (440, 720)); d = ImageDraw.Draw(sheet)
 d.rectangle([9, 0, 140, 720], fill=(38, 36, 42, 255))
 H = 72                                                                             # (the tower's courses are 90: never the same height)
 for i in range(720 // H):
@@ -28,4 +28,15 @@ for i in range(720 // H):
         w = 62 if i % 4 == 1 else 84
         sheet.alpha_composite(block(w, H - 2, [3, 0][i % 4 == 1]), (3, y)); sheet.alpha_composite(block(144 - w - 1, H - 2, [0, 3][i % 4 == 1], flip=True, lit=False), (3 + w + 1, y))
 sheet.alpha_composite(block(196, 60, 1, top=16, r=12), (160, 0)); sheet.alpha_composite(block(180, 48, 0, top=9, r=8), (160, 70))
+# its SIDE, as it is seen at the tower's edge: the same courses 35 px deep (70 at 2x) at (364, 0), the cap in profile at (160, 130) 78 x 60, the foot
+# at (160, 200) 78 x 48, all in shade
+shade = lambda b: Image.merge('RGBA', (*ImageEnhance.Brightness(b.convert('RGB')).enhance(0.6).split(), b.getchannel('A')))
+d.rectangle([366, 0, 431, 720], fill=(26, 25, 30, 255))
+for i in range(720 // H):
+    y = i * H + 1
+    if i % 2 == 0: sheet.alpha_composite(shade(block(70, H - 2, [3, 0, 3, 1, 0][i // 2], flip=i % 4 < 2, lit=False)), (364, y))
+    else:
+        w = 40 if i % 4 == 1 else 26
+        sheet.alpha_composite(shade(block(w, H - 2, 3, lit=False)), (365, y)); sheet.alpha_composite(shade(block(67 - w, H - 2, 0, lit=False)), (366 + w, y))
+sheet.alpha_composite(shade(block(78, 60, 3, top=16, r=12, lit=False)), (160, 130)); sheet.alpha_composite(shade(block(78, 48, 0, top=9, r=8, lit=False)), (160, 200))
 sheet.save('src/assets/w4-49/buttress.webp', quality=93, method=6); print(sheet.size)

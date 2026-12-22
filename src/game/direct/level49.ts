@@ -74,11 +74,11 @@ export const doorAt = (n: number): number => Math.round(SPIRE.x0 + n * C + DOOR_
 export const START = [0, 1800, 6500, 14090, 20120, 26150, 32180, 35520] as const;
 /** a climbing vine up to a ring stands this far before its start; the ring's floor starts this far before it */
 const CLIMB = 80;
-const LEAD = 60;
+export const LEAD = 60;
 /** the way up leans wholly on stone (the vine ladder, 84 px across at CLIMB before a ring's start: spire/spireClimb.ts): the ring under it runs on
  *  this far past the climb's end of its walk, into the pillar the next ring starts with, and the ring over it begins as far before that pillar
  *  as the ladder is wide (Matt's "Dont know where to climb", the lead 12-22) */
-const UNDER = 30, OVER = 70;
+export const UNDER = 30, OVER = 70;
 /** a back-up vine stands this far before its move's first gap; the pillar after a move stands PILLAR[0] past its last gap, PILLAR[1] wide */
 export const BACK = 200;
 export const PILLAR = [180, 70] as const;
