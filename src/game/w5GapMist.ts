@@ -6,8 +6,9 @@
  * GeneratedStage.safeWater, laid per setting) has no mist, so the look itself says which gap costs. On World 5's direct levels: in their light
  * row's mood, or, with no row yet, in their number's (gapLight).
  *
- * The line it begins at follows the HIGHER lip, where he steps off, and eases down to the lower one by the far side: under the lower lip
- * alone, the bank still showed beside the higher (5-1's last lip).
+ * It lies level with the lip on HIS side of the gap and settles toward the other lip's height as he crosses: under the lower lip alone, the
+ * painted bank (it scrolls with the view, always a step under his feet) still showed from the higher one (5-1's last lip). Where the far
+ * ground is lower than the mist lies, the mist ends softly before it.
  */
 import { MOOD_LOOK, lessMotion } from './w5LightLook.ts';
 import type { LightMood } from './w5LightRow.ts';
@@ -19,8 +20,8 @@ export const GAP_MIST = {
   from: 20, full: 70,
   /** how much of what is behind it a full mist hides */
   a: 0.97,
-  /** the part of the gap's width over which its line eases from the higher lip to the lower */
-  ease: 0.25,
+  /** the soft end's width, toward ground that is lower than the mist lies */
+  end: 120,
   /** never begun more than this over the lower lip (a cliff's foot is not a lip he steps off) */
   rise: 300,
   /** a gap narrower than this is a crack */
@@ -74,11 +75,10 @@ export function costlyGaps(platforms: readonly Platform[], stage: FallCost): Cos
   return out;
 }
 
-/** the line the mist hangs from at x (world y): the higher lip's, easing to the lower one's by its side (straight, so it is one slant) */
-export function mistLine(g: Pick<CostlyGap, 'x0' | 'x1' | 'yl' | 'yr'>, x: number): number {
-  const low = Math.max(g.yl, g.yr), high = Math.max(Math.min(g.yl, g.yr), low - GAP_MIST.rise);
-  const u = (x - g.x0) / (g.x1 - g.x0), toLow = g.yr >= g.yl ? u : 1 - u;
-  return high + (low - high) * Math.min(1, Math.max(0, (toLow - (1 - GAP_MIST.ease)) / GAP_MIST.ease));
+/** how high it lies (world y) with him at x: his side's lip, on toward the other's as he crosses; never GAP_MIST.rise over the lower */
+export function mistLevel(g: Pick<CostlyGap, 'x0' | 'x1' | 'yl' | 'yr'>, x: number): number {
+  const u = Math.min(1, Math.max(0, (x - g.x0) / (g.x1 - g.x0)));
+  return Math.max(g.yl + (g.yr - g.yl) * u, Math.max(g.yl, g.yr) - GAP_MIST.rise);
 }
 
 /** the mist over the gap, how thick at `d` px under its line (0..GAP_MIST.a) */
@@ -120,40 +120,69 @@ function pic(a: LightMood, b: LightMood, k: number): HTMLCanvasElement | null {
   return cv;
 }
 
+/** the same, fading out across its width (from full at its left): the soft end toward lower ground */
+const ends = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
+function endPic(p: HTMLCanvasElement): HTMLCanvasElement | null {
+  const hit = ends.get(p);
+  if (hit?.width) return hit;
+  const cv = document.createElement('canvas');
+  cv.width = 48;
+  cv.height = PH;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.drawImage(p, 0, 0, 48, PH, 0, 0, 48, PH);
+  c.globalCompositeOperation = 'destination-in';
+  const g = c.createLinearGradient(0, 0, 48, 0);
+  for (const [at, a] of [[0, 1], [0.3, 0.84], [0.7, 0.16], [1, 0]]) g.addColorStop(at, `rgba(0, 0, 0, ${a})`);
+  c.fillStyle = g;
+  c.fillRect(0, 0, 48, PH);
+  ends.set(p, cv);
+  return cv;
+}
+
 let known: { of: readonly Platform[]; n: number; soft: boolean; gaps: CostlyGap[] } | null = null;
 
-/** every costly gap in the view, misted (world space: after the backdrop, before the water, the banks and all he can touch) */
-export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly Platform[], stage: FallCost, view: { x0: number; x1: number; y0: number; y1: number }, light: { a: LightMood; b: LightMood; k: number }, t: number): void {
+/** every costly gap in the view, misted, with him at `hisX` (world space: after the backdrop, before the water, the banks and all he can touch) */
+export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly Platform[], stage: FallCost, view: { x0: number; x1: number; y0: number; y1: number }, light: { a: LightMood; b: LightMood; k: number }, hisX: number, t: number): void {
   if (known?.of !== platforms || known.n !== platforms.length || known.soft !== !!stage.softLand) known = { of: platforms, n: platforms.length, soft: !!stage.softLand, gaps: costlyGaps(platforms, stage) };
   let p: HTMLCanvasElement | null = null;
   const quality = ctx.imageSmoothingQuality;
   for (const g of known.gaps) {
-    const x0 = Math.max(view.x0, g.x0 - g.ul), x1 = Math.min(view.x1, g.x1 + g.ur);
-    if (x1 <= x0 || Math.min(mistLine(g, g.x0), mistLine(g, g.x1)) + GAP_MIST.from >= view.y1) continue;
+    const x0 = g.x0 - g.ul, x1 = g.x1 + g.ur, y = mistLevel(g, hisX);
+    if (x1 <= view.x0 || x0 >= view.x1 || y + GAP_MIST.from >= view.y1) continue;
     p ??= pic(light.a, light.b, light.k);
     if (!p) return;
     ctx.imageSmoothingQuality = 'low';
-    // (three runs of its line: level, the slant, level; each one straight, so the picture is only ever leaned)
-    const turn = g.x0 + (g.x1 - g.x0) * (g.yr >= g.yl ? 1 - GAP_MIST.ease : GAP_MIST.ease);
-    const cuts = [x0, g.x0, turn, g.x1, x1].filter((x) => x >= x0 && x <= x1).sort((a, b) => a - b);
-    for (let i = 0; i + 1 < cuts.length; i++) if (cuts[i + 1] - cuts[i] > 0.01) run(ctx, p, g, cuts[i], cuts[i + 1], view.y1, t);
+    // (the lower side, if the mist lies over its ground: there it lies at that ground's own lip, and its higher sheet ends softly over it)
+    const w = Math.min(GAP_MIST.end, (g.x1 - g.x0) * 0.4), left = g.yl > y + 8, right = g.yr > y + 8;
+    sheet(ctx, p, left ? g.x0 + w : x0, right ? g.x1 - w : x1, y, view, t);
+    if (!left && !right) continue;
+    sheet(ctx, p, left ? x0 : g.x1 - w, left ? g.x0 + w : x1, left ? g.yl : g.yr, view, t);
+    const e = endPic(p);
+    if (!e) continue;
+    ctx.save();
+    ctx.translate(left ? g.x0 + w : g.x1 - w, y);
+    if (left) ctx.scale(-1, 1);
+    ctx.drawImage(e, 0, 0, w, GAP_MIST.h);
+    if (view.y1 > y + GAP_MIST.h) ctx.drawImage(e, 0, PH - 1, 48, 1, 0, GAP_MIST.h, w, view.y1 - y - GAP_MIST.h);
+    ctx.restore();
   }
   ctx.imageSmoothingQuality = quality;
 }
 
-function run(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, g: CostlyGap, a: number, b: number, bottom: number, t: number): void {
-  const at = (x: number) => mistLine(g, Math.min(g.x1, Math.max(g.x0, x))), ya = at(a), lean = (at(b) - ya) / (b - a);
+/** the mist over a..b, lying at y, down to the bottom of the view */
+function sheet(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, a: number, b: number, y: number, view: { x0: number; x1: number; y1: number }, t: number): void {
+  const x0 = Math.max(a, view.x0), x1 = Math.min(b, view.x1);
+  if (x1 - x0 < 0.5 || y >= view.y1) return;
   const slip = lessMotion() ? 0 : t * GAP_MIST.drift, k = PW / GAP_MIST.w;
-  ctx.save();
-  ctx.transform(1, lean, 0, 1, a, ya);
-  for (let x = 0; x < b - a; ) {
-    const s = (((a + x + slip) % GAP_MIST.w) + GAP_MIST.w) % GAP_MIST.w, w = Math.min(b - a - x, GAP_MIST.w - s);
+  // (only the rows in the view)
+  const h = Math.min(GAP_MIST.h, view.y1 - y), rows = (h / GAP_MIST.h) * PH;
+  for (let x = x0; x < x1 - 0.001; ) {
+    const s = (((x + slip) % GAP_MIST.w) + GAP_MIST.w) % GAP_MIST.w, w = Math.min(x1 - x, GAP_MIST.w - s);
     if (w <= 0.001) break;
-    ctx.drawImage(p, s * k, 0, w * k, PH, x, 0, w, GAP_MIST.h);
+    ctx.drawImage(p, s * k, 0, w * k, rows, x, y, w, h);
     x += w;
   }
-  // (and its last row's dark on down to the bottom of the view)
-  const y = GAP_MIST.h - 1, h = bottom - Math.min(ya, at(b)) - y;
-  if (h > 0) ctx.drawImage(p, 0, PH - 1, PW, 1, 0, y, b - a, h);
-  ctx.restore();
+  // (and its last row's dark on down)
+  if (view.y1 > y + GAP_MIST.h) ctx.drawImage(p, 0, PH - 1, PW, 1, x0, y + GAP_MIST.h - 0.5, x1 - x0, view.y1 - y - GAP_MIST.h + 0.5);
 }

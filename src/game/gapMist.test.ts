@@ -4,7 +4,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { costlyGaps, GAP_MIST, gapLight, mistAt, mistLine } from './w5GapMist.ts';
+import { costlyGaps, GAP_MIST, gapLight, mistAt, mistLevel } from './w5GapMist.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { HALL_TOY, hallToyLayout, MOOD_ROW } from './direct/lightHarness.ts';
@@ -44,14 +44,10 @@ test('it runs on behind the ground either side, but never out past a narrow pier
   assert.deepEqual([a.ul, a.ur, b.ul, b.ur], [GAP_MIST.under, 50, 50, GAP_MIST.under]);
 });
 
-test('it hangs from the lip he steps off, eases to the lower lip by the far side, and is near full 70 px down', () => {
+test('it lies level with the lip on his side, settles to the other as he crosses, and is near full 70 px down', () => {
   const g = { x0: 1000, x1: 1800, yl: 800, yr: 930 };
-  assert.equal(mistLine(g, 1000), 800);
-  assert.equal(mistLine(g, 1590), 800);
-  assert.equal(mistLine(g, 1800), 930);
-  const back = { x0: 1000, x1: 1800, yl: 930, yr: 800 };
-  for (let x = 1000; x <= 1800; x += 25) assert.ok(Math.abs(mistLine(g, x) - mistLine(back, 2800 - x)) < 1e-9, 'the same from either side');
-  assert.equal(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0), 1200 - GAP_MIST.rise, 'a cliff over a low bank is no lip');
+  assert.deepEqual([400, 1000, 1400, 1800, 2500].map((x) => mistLevel(g, x)), [800, 800, 865, 930, 930]);
+  assert.equal(mistLevel({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0), 1200 - GAP_MIST.rise, 'a cliff over a low bank: no wall of mist');
   assert.equal(mistAt(GAP_MIST.from), 0);
   assert.ok(mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
   assert.equal(mistAt(GAP_MIST.full), GAP_MIST.a);
