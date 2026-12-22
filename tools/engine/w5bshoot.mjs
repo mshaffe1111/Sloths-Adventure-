@@ -20,7 +20,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', cup: '5-85', seam: '5-4', voice: '5-98', figure: '5-98', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', cup: '5-85', seam: '5-4', voice: '5-48', figure: '5-48', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
 const toyId = TOYS[toyName];
 
 const up = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.ok, () => false);
