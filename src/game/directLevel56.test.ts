@@ -1,6 +1,6 @@
 /**
- * 5-6 "No Tea, Thank You" (direct/level56.ts): the level as laid; the lead's words verbatim, each in one place; the design's order; under and over the
- * tables as the two roads; nothing on it costs a heart; a ledge that needs Dot or the flower is past his best jump, played in the real engine with the
+ * 5-6 "No Tea, Thank You" (direct/level56.ts): the level as laid; the lead's words verbatim, each in one place; the design's order; no straight
+ * running; where a miss costs, and that it is fair; a ledge that needs Dot or the flower is past his best jump, played in the real engine with the
  * piece taken away; the turn played as the player finds it (a peek, a duck back, and the late pour falls on the flower); Easy never harder; the game's
  * own checks on both settings.
  */
@@ -76,25 +76,14 @@ test("the words, verbatim, each held in one place, laid in road order by their s
   for (const s of SETTINGS) assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story]), (Object.keys(WORDS) as Word[]).map((k) => [WORDS[k], WHO[k]]), s);
 });
 
-/** the roads at x: the floors there, and a cloth he may go under or over */
-const floorsAt = (s: Setting, x: number) => all(s, 'floors').filter((q) => x >= q.x0 && x < q.x1);
-const roadY = (s: Setting, x: number) => Math.max(...floorsAt(s, x).map((q) => q.y));
-
-test("the ground (the lead, 12-22): never flat with one road for more than 900 px, 60% of the way or less with one road; the tables are the low road", () => {
+test('no straight running (Matt, 12-22; HARDER.txt): from one thing he must do to the next never more than 700 px; a flag at most 2300 px on; a petal trail', () => {
   for (const s of SETTINGS) {
     const M = MARKS_56[s];
-    const two = (x: number) => floorsAt(s, x).length > 1 || M.cloths.some((c) => x > c.x0 && x < c.x1) || M.two.some((q) => x > q[0] && x < q[1]) || (x > M.rides[1].x0 && x < M.rides[1].x1);
-    let one = 0, run = 0, last = NaN;
-    for (let x = 0; x < M.exit.x; x += 10) {
-      if (two(x)) { run = 0; last = NaN; continue; }
-      one += 10;
-      const y = roadY(s, x);
-      run = y === last ? run + 10 : 0;
-      last = y;
-      assert.ok(run <= 900, `${s}: flat with one road for ${run} px, up to x ${x}`);
-    }
-    // (Easy's cloths under a butler are shorter: a shorter creep, and so a little more plain road)
-    assert.ok(one <= (s === 'normal' ? 0.605 : 0.62) * M.exit.x, `${s}: ${((one / M.exit.x) * 100).toFixed(1)}% with one road`);
+    // (what he must do: a gap, a cloth, a pour, a drawer, a butler in the way, a ride, a flower)
+    const asks: Array<[number, number]> = [...M.gaps, ...M.cloths.map((c): [number, number] => [c.x0, c.x1]), ...M.pourers.map((c): [number, number] => [c.x0, c.x1]), ...M.drawers.map((d): [number, number] => [d.x - 60, d.x + 200]),
+      ...M.cups.map((c): [number, number] => [c.x - 60, c.x + 60]), ...M.rides.map((r): [number, number] => [r.x0, r.x1]), ...M.flowers.map((f): [number, number] => [f.x - 40, f.x + 90]), [M.exit.x, M.exit.x]];
+    let at = L(s).spawn.x;
+    for (const [a, z] of asks.sort((p, q) => p[0] - q[0])) { assert.ok(a - at <= 700, `${s}: ${a - at} px of plain road, up to x ${a}`); at = Math.max(at, z); }
     const flags = [{ x: L(s).spawn.x }, ...M.flags, M.exit];
     for (let i = 1; i < flags.length; i++) assert.ok(flags[i].x - flags[i - 1].x <= 2300, `${s}: ${flags[i].x - flags[i - 1].x} px without a flag, up to ${flags[i].x}`);
     const petals = all(s, 'petals').reduce((n, p) => n + p.n, 0);
@@ -102,20 +91,29 @@ test("the ground (the lead, 12-22): never flat with one road for more than 900 p
   }
 });
 
-test('nothing on it costs a heart: no creature, no wind, no rock; every gap in the ground is a teaching pool, its trolley over it; no floor under the water line', () => {
+test('where a miss costs: no creature, no wind; every gap in the ground is a ride or a broken-bough run, all past the first third, each with its flag close before it; open water on Normal, a pool back to the bank on Easy; the crux in the last third, its flag at the door', () => {
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s) as unknown as { enemies: unknown[]; zones?: unknown[]; proto: { w4?: unknown; cast?: unknown } };
     assert.equal(st.enemies.length, 0);
     assert.equal((st.zones ?? []).length, 0);
     assert.ok(!st.proto.w4 && !st.proto.cast);
     const M = MARKS_56[s];
+    const wet = [...M.rides.map((r): [number, number] => [r.x0, r.x1]), [M.boughs[0][0], M.boughs[M.boughs.length - 1][1]] as [number, number]].sort((a, b) => a[0] - b[0]);
     const ground = all(s, 'floors').filter((q) => !q.thin).sort((a, b) => a.x0 - b.x0);
     const gaps: Array<[number, number]> = [];
     for (let i = 1, x = ground[0].x1; i < ground.length; i++) { if (ground[i].x0 > x) gaps.push([x, ground[i].x0]); x = Math.max(x, ground[i].x1); }
-    assert.deepEqual(gaps, M.rides.map((r) => [r.x0, r.x1]));
-    assert.deepEqual(all(s, 'softWater').map((w) => [w.x0, w.x1]), gaps);
-    assert.deepEqual(all(s, 'trolleys').map((t) => [t.rail, t.x0 + 92, t.x1 - 92]), gaps.map((g) => [true, ...g]));
+    assert.deepEqual(gaps, wet);
+    assert.deepEqual(all(s, 'softWater').map((w) => [w.x0, w.x1]), s === 'easy' ? wet : [], `${s}: the water`);
+    for (const [a] of wet) {
+      assert.ok(a > M.exit.x / 3, `${s}: open water at ${a}, in the first third`);
+      assert.ok(M.flags.some((f) => f.x < a && a - f.x < 300), `${s}: no flag close before the water at ${a}`);
+    }
+    assert.deepEqual(all(s, 'trolleys').map((t) => [t.rail, t.x0 + 92, t.x1 - 92]), M.rides.map((r) => ['only', r.x0, r.x1]));
     for (const q of all(s, 'floors')) assert.ok(q.y < Y56.water, `${s}: a floor at ${q.y}`);
+    assert.ok(M.crux[0] > (M.exit.x * 2) / 3 && M.flags.some((f) => f.x < M.crux[0] && M.crux[0] - f.x < 400), `${s}: the crux at ${M.crux[0]}`);
+    // (no two hops of the run the same length, and the widest is never onto or off the bough that crumbles)
+    const w = M.boughs.map(([a, b]) => b - a), wide = w.indexOf(Math.max(...w)), crumble = all(s, 'floors').find((q) => q.crumble);
+    if (s === 'normal') { assert.equal(new Set(w).size, w.length); assert.ok(crumble && crumble.x0 !== M.boughs[wide][1] && crumble.x1 !== M.boughs[wide][0]); } else assert.ok(!crumble);
   }
 });
 
@@ -154,21 +152,22 @@ test("a ledge that needs Dot or the flower: with the drawer in, the cloth gone o
   });
 });
 
-test("the first ride IS the way (the lead, 12-22: red while his glide can cross it): with the trolley away, his best double jump with the leaf from the lip never lands on the far bank, both settings", () => {
+test("a ride IS the way (the lead, 12-22): with the trolley away, his best double jump with the leaf from the lip never lands on the far bank, both settings", () => {
   for (const s of SETTINGS) played(s, () => {
-    const g = MARKS_56[s].rides[0];
+    for (const [n, g] of MARKS_56[s].rides.entries()) {
     const over: string[] = [];
     let far = 0;
     // (a full run first; from before the lip to past it, the second jump from early to the last of his fall)
     for (const lip of [-20, 0, 12]) for (const k of Array.from({ length: 16 }, (_, i) => 8 + i * 4)) {
       const sim = new RealPlay('5-6', 1);
       const w5 = (sim.e as unknown as { w5: { trolleyView: ReadonlyArray<{ tr: { body?: number } }> } }).w5;
-      const body = sim.platforms.find((q) => q.id === w5.trolleyView[0].tr.body)!;
-      const end = leapWith(sim, { x: g.x0 - 330, y: g.y }, g.x0 + lip, k, () => { body.y = -9000; }, (x, y) => { if (y <= g.y) far = Math.max(far, x - g.x0); });
+      const body = sim.platforms.find((q) => q.id === w5.trolleyView[n].tr.body)!;
+      const end = leapWith(sim, { x: g.x0 - 265, y: g.y }, g.x0 + lip, k, () => { body.y = -9000; }, (x, y) => { if (y <= g.y) far = Math.max(far, x - g.x0); });
       if (end.x >= g.x1 - 20 && Math.abs(end.y - g.y) < 4) over.push(`from +${lip}, second jump ${k} frames on`);
     }
     assert.deepEqual(over, [], `${s}: the gap is ${g.x1 - g.x0} px`);
     assert.ok(far > 520 && far < g.x1 - g.x0 - 19, `${s}: his best flight is ${far.toFixed(0)} px over a gap of ${g.x1 - g.x0}`);
+    }
   });
 });
 
@@ -194,14 +193,17 @@ test('the turn, played as he finds it: he stands by the flower till the butler t
   });
 });
 
-test('Easy is never harder: no cloth or pour longer, no more to hop, a heart by every flag, every other number the same', () => {
-  const N = MARKS_56.normal, E = MARKS_56.easy;
-  N.cloths.forEach((c, i) => assert.ok(E.cloths[i].x1 - E.cloths[i].x0 <= c.x1 - c.x0, c.id));
-  N.pourers.forEach((c, i) => assert.ok(E.pourers[i].x1 - E.pourers[i].x0 <= c.x1 - c.x0));
-  assert.ok(all('easy', 'props').length < all('normal', 'props').length);
-  assert.deepEqual(E.flags, N.flags);
-  assert.equal(all('easy', 'hearts').length, E.flags.length);
-  assert.deepEqual([E.rides, E.drawers, E.cups, E.flowers, E.exit], [N.rides, N.drawers, N.cups, N.flowers, N.exit]);
+test('Easy is never harder: no cloth, dash, gap or pour longer, a heart by every flag, the same beats in the same order', () => {
+  const N = MARKS_56.normal, E = MARKS_56.easy, w = (q: { x0: number; x1: number }) => q.x1 - q.x0;
+  N.cloths.forEach((c, i) => assert.ok(w(E.cloths[i]) <= w(c), c.id));
+  N.pourers.forEach((c, i) => assert.ok(w(E.pourers[i]) <= w(c)));
+  for (const [a, b] of [['pair', 'pair2'], ['peek', 'peek2'], ['long', 'long2']]) {
+    const d = (m: typeof N) => m.cloths.find((q) => q.id === b)!.x0 - m.cloths.find((q) => q.id === a)!.x1;
+    assert.ok(d(E) < d(N), `the dash from ${a}: ${d(E)} on Easy, ${d(N)} on Normal`);
+  }
+  N.gaps.forEach((g, i) => assert.ok(E.gaps[i][1] - E.gaps[i][0] <= g[1] - g[0], `gap ${i}`));
+  assert.equal(all('easy', 'hearts').length, E.flags.length + all('normal', 'hearts').length);
+  assert.deepEqual(E.at.map((q) => q.name), N.at.map((q) => q.name));
 });
 
 test("the game's own checks: every petal, flag and the way on, both settings; the pin lies under the second cloth, near its far end, and creeping its length finds it", () => {

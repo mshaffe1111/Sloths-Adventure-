@@ -14,7 +14,7 @@ for (const bot of bots) {
       const at = (why: string) => { n++; const k = `${name(px)}: ${why}`; where[k] = (where[k] ?? 0) + 1; };
       if (lives >= 0 && l < lives) { at(`fell ${px.toFixed(0)}`); fellAt = sim.t; } else if (hp >= 0 && p.hp < hp) at('heart');
       else if (sim.t > 1 && px - p.x > 60 && sim.t - fellAt > 3) at('put back');
-      if (d && !dozing) { sit++; const k = `${name(p.x)}: sat`; where[k] = (where[k] ?? 0) + 1; }
+      if (d && !dozing) { sit++; const v = sim.e.w5.rude.view, k = `${name(p.x)}: sat +${Math.round((p.x - (A.filter((q) => q.x <= p.x).pop() ?? A[0]).x) / 20) * 20}${v.under >= 0 ? ' under' : ''}`; where[k] = (where[k] ?? 0) + 1; }
       dozing = d; hp = p.hp; lives = l; px = p.x; max = Math.max(max, p.x);
     } });
     lost.push(n); secs.push(o.time ?? o.seconds ?? 0); sits.push(sit);
