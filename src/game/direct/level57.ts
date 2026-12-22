@@ -249,11 +249,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 9 THE LEAVES: three of 5-4's singing leaves, the only way over the break. He watches, then goes; a miss lands on the bough hung right
   //   under them, and the small boughs of the way up bring him back
-  storey('9 the leaves', 2100, [[265, 442, 0], [960, 1058, 150], [1163, 1223, 120, 'c'], [1303, 1366, 100], [1430, 1740, 50], [1810, 2100 + OUT, 0]], [[606, 1190, -290]],
+  storey('9 the leaves', 2100, [[265, 442, 0], [960, 1058, 150], [1163, 1223, 120, 'c'], [1303, 1366, 100], [1430, 1740, 50], [1810, 2100 + OUT, 0]], [[606, 1148, -290]],
     (q) => ({ pads: [{ id: 'nine', at: ([[518, 40, 0], [694, 88, 2], [870, 134, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1395], 90)], lights: [{ kind: 'lantern', x: q.x(420), floor: q.y(0) }], flags: q.flag(370, 1930) }));
   // 10 THE CRUX, and no words: small boughs, every other one crumbling, straight after a flag; storey 9's road lies right under it. Then the
   //    bough is broken off past a chest: Dot, who would not at the camp, gives the ribbon its tug without being asked twice; or one long leap
-  storey('10 on up again', 1900, [[96, 280, 0], [370, 430, -30, 'c'], [500, 575, 0], [650, 710, -30, 'c'], [775, 850, 0], [940, 1230, 0], [1430, 1900 + OUT, 0]], [[1227, 1370, 210]],
+  storey('10 on up again', 1900, [[96, 285, 0], [368, 430, -15, 'c'], [505, 575, 0], [655, 715, -15, 'c'], [785, 850, 0], [950, 1230, 0], [1430, 1900 + OUT, 0]], [[1227, 1370, 210]],
     (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1030), floor: q.y(0), side: q.on, id: 'again' }], petals: [...q.pet([612], 100), ...q.pet([895], 100), ...q.pet([1330], 100)], lights: [{ kind: 'lantern', x: q.x(970), floor: q.y(0) }], flags: q.flag(200, 1650) }));
   // 11 THE TOP BOUGH, past the crux: it lifts out over the valley, a walk
   storey('11 the top bough', 1550, [[96, 560, 0], ...bend([560, 0], [900, 60]), [900, 1780, 60]], [],
