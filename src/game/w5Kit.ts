@@ -58,6 +58,10 @@ export const SOFT = {
   pop: 0.5,
   arc: 46,
   past: 34,
+  /** the farthest a pop may set him down from where he sat (px: over the widest bed's own, 280 and `past`); farther, or into a block, or over a drop,
+   *  he stands up where he sat, and that ground takes him again only once he has gone `spare` from there (px) */
+  fling: 320,
+  spare: 120,
 } as const;
 
 export type SoftPhase = 'free' | 'sink' | 'held' | 'pop';

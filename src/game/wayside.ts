@@ -185,7 +185,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
     stages: {
       // (halfway, the table long behind him: at the start 5-2's own lines came in over it and it was said twice; the lead, 12-22)
       2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
-      3: petal('near', 'Somebody baked all night for this. Nobody came.'),
+      3: petal('half', 'Somebody baked all night for this. Nobody came.'),
       // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
       // (5-5 is the golden orchid posts now, direct/level55.ts: no silk, no tally marks; the old stage's line went with it)
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit

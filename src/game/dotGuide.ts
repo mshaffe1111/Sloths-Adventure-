@@ -1171,7 +1171,9 @@ export class GuideQueue {
       if (now - this.startedAt < gap) return false;
       // (at most TIPS_BUSY lines start in any 30 s on Tips, HELP_BUSY on Help; only a first-time hazard about to hit may make one more)
       const busy = this.gapMs >= TIPS_GAP_MS ? TIPS_BUSY : HELP_BUSY;
-      if (!b.line.soon && !b.line.laid && !inWindow(b) && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return false;
+      // (and the first line about a new THING may make one more: its first appearance is taught. 5-1's bloom took both of Tips' two, its own line and
+      //  the bounce lesson's, and the trolley's "How polite. Flick up and hop over it." 10 s on waited out its 12 s and was never said: DIRECT-51)
+      if (!b.line.soon && !b.line.laid && !inWindow(b) && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy + (b.line.thing ? 1 : 0)) return false;
     }
     return true;
   }
