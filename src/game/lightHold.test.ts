@@ -4,7 +4,8 @@
  *   a. no set is ever missing while any of its trees or its sky can be seen, and three are never held
  *   b. away from a turn one set is held; after the last turn, only the last
  *   c. a set is asked for a good walk before it can be seen, going on and coming back; to and fro at an edge changes nothing
- *   d. the flag he would come back at keeps what it shows
+ *   d. the flag he would come back at keeps what it shows, and asks for nothing let go
+ *   e. the camera zooming out and in at an edge lets nothing go and asks for nothing twice
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,6 +30,9 @@ function run(row: LightStop[], vw: number, x0: number, x1: number, from?: LightS
     st = st ? stepLight(row, st, x, DT, at) : newLight(row, x, at);
     out.push({ x, st, at });
   }
+  // (and he stands there a while: what is not needed goes)
+  const { at } = out[out.length - 1];
+  for (let t = 0; t < 4; t += DT) out.push({ x: x1, st: (st = stepLight(row, st!, x1, DT, at)), at });
   return out;
 }
 const held = (st: LightState) => (st.two ? [st.pair, st.pair + 1] : [st.pair]);
@@ -52,8 +56,8 @@ test('a. nothing that can be seen is ever missing, on and back, in every view', 
 
 test('b. one set away from a turn: a level with one turn holds two for a short stretch only, shorter upright', () => {
   const two = (vw: number) => run(FAR, vw, 0, 21000).filter((q) => q.st.two).length * RUN * DT;
-  assert.ok(two(440) < 4600 && two(490) < 4800, `upright ${Math.round(two(440))} and ${Math.round(two(490))} px of 21000`);
-  assert.ok(two(918) < 7000 && two(918) > two(490), `sideways ${Math.round(two(918))}`);
+  assert.ok(two(440) < 5000 && two(490) < 5300, `upright ${Math.round(two(440))} and ${Math.round(two(490))} px of 21000`);
+  assert.ok(two(918) < 7800 && two(918) > two(490), `sideways ${Math.round(two(918))}`);
   // (and what is held alone is drawn as one: no second set named, its trees from its own stop)
   const L = lightBackdrop(FAR, 1, false, 1);
   assert.deepEqual([L.a, L.b, L.k, L.xA, L.xB], ['w5dusk1', 'w5dusk1', 0, 14000, null]);
@@ -88,7 +92,23 @@ test('d. the flag he would come back at keeps the set it shows; once he has a la
     const flag = FAR[1].x - passOver(FAR, 1) - 300;
     const on = run(FAR, vw, flag, 21000, undefined, flag), last = on[on.length - 1];
     assert.deepEqual(held(last.st), [0, 1], `view ${vw}: the gold waits for him`);
-    const later = stepLight(FAR, last.st, 21000, DT, { ...last.at, flag: 20000 });
+    let later = last.st;
+    for (let t = 0; t < 4; t += DT) later = stepLight(FAR, later, 21000, DT, { ...last.at, flag: 20000 });
     assert.deepEqual(held(later), [1]);
+    // (and a flag never asks for a set let go: the camera zoomed out far past the turn did, with the last flag just behind it)
+    for (const wide of [vw, vw * 1.56]) assert.deepEqual(held(stepLight(FAR, later, 21000, DT, { camX: 21000 - wide * HE_STANDS, vw: wide, flag })), [1]);
+  }
+});
+
+test('e. the camera zooms out and in over a gap at any place of the road: no set is let go and asked for again', () => {
+  for (const vw of [440, 918]) for (const [x0, x1] of [[0, 21000], [21000, 0]]) {
+    let st = newLight(FAR, x0, { camX: x0 - vw * HE_STANDS, vw }), changes = 0;
+    for (let x = x0, i = 0; Math.sign(x1 - x0) * (x1 - x) >= 0; x += Math.sign(x1 - x0) * RUN * DT, i++) {
+      const wide = vw * (1 + 0.28 * (1 - Math.cos((i / 30 / 4) * Math.PI * 2)));
+      const was = held(st).join();
+      st = stepLight(FAR, st, x, DT, { camX: x - wide * HE_STANDS, vw: wide });
+      if (held(st).join() !== was) changes++;
+    }
+    assert.equal(changes, 2, `view ${vw}, ${x0} to ${x1}: ${changes} changes of what is held (one in, one out)`);
   }
 });

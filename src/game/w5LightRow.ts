@@ -73,11 +73,13 @@ export interface LightState {
   /** the first stop whose backdrop is held, and whether the next one's is too (HOLD) */
   pair: number;
   two: boolean;
+  /** s that one of the two held has not been needed (HOLD.wait) */
+  idle: number;
   /** the moods he has walked into, in order (the first stop's too) */
   seen: LightMoment[];
 }
 
-export const newLight = (row: readonly LightStop[], x: number, at?: LightPlace): LightState => ({ s: lightAt(row, x), ...holdAt(row, x, { pair: 0, two: false }, at), seen: reached(row, x) });
+export const newLight = (row: readonly LightStop[], x: number, at?: LightPlace): LightState => ({ s: lightAt(row, x), ...holdAt(row, x, { pair: 0, two: false }, at), idle: 0, seen: reached(row, x) });
 
 /** the moods whose stop he has reached at x */
 function reached(row: readonly LightStop[], x: number): LightMoment[] {
@@ -100,6 +102,9 @@ export const HOLD = {
   /** px of walking past the last of the old forest that its set is let go, and `slack` px less that it is asked for again on a walk back:
    *  about 2 s at his run before it can be seen, and to and fro there loads nothing */
   behind: 700, slack: 100,
+  /** s a set must have been needed by nothing before it is let go: the camera zooms out and in again over a gap or a climb (440 px of view to
+   *  690 upright), and a set at the edge of being needed was let go and asked for again with it */
+  wait: 3,
 } as const;
 /** the two strips that change at a place (the shares of his walk they scroll at: scenery.ts) */
 const PARS = [0.2, 0.42] as const;
@@ -110,16 +115,17 @@ export const seamOut = (x: number, vw: number): number => Math.max(...PARS.map((
 /** which stops' backdrops to hold at x, coming from `was` */
 function holdAt(row: readonly LightStop[], x: number, was: { pair: number; two: boolean }, at: LightPlace = { camX: x - HOLD.wide * HE_STANDS, vw: HOLD.wide }): { pair: number; two: boolean } {
   const last = row.length - 1, { camX, vw, flag } = at;
-  const flagCam = flag === undefined ? camX : flag - vw * HE_STANDS;
-  /** stop n's set is needed within `m` px of walking on (or from the flag) */
+  /** stop n's set is needed within `m` px of walking on */
   const coming = (n: number, m: number) => n <= last && (camX >= seamIn(row[n].x, vw) - m || x >= row[n].x - passOver(row, n) - m);
-  /** the set before stop n is needed still: some of it is in the view, or was `m` px of walking ago, or shows at the flag */
-  const seen = (n: number, m: number) => camX <= seamOut(row[n].x, vw) + m || x < row[n].x || flagCam <= seamOut(row[n].x, vw);
+  /** the set before stop n is needed still: some of it is in the view, or was `m` px of walking ago */
+  const seen = (n: number, m: number) => camX <= seamOut(row[n].x, vw) + m || x < row[n].x;
+  /** or it shows at the flag (which keeps a set, and never asks for one: coming back there, the view itself does) */
+  const atFlag = (n: number) => flag !== undefined && flag - vw * HE_STANDS <= seamOut(row[n].x, vw);
   // (three are never held: where two turns are near each other the first set goes, and the third is asked for, as late as the row's own
   //  rule allows (lightFaults `apart`), when the first is out of view)
   const late = LIGHT.before + LIGHT.load - ((1 - HE_STANDS) / PARS[0]) * HOLD.wide;
   let p = Math.min(was.pair, last);
-  while (p < last && (!seen(p + 1, HOLD.behind) || coming(p + 2, late))) p++;
+  while (p < last && ((!seen(p + 1, HOLD.behind) && !atFlag(p + 1)) || coming(p + 2, late))) p++;
   while (p > 0 && seen(p, HOLD.behind - HOLD.slack) && !coming(p + 1, late + HOLD.slack)) p--;
   return { pair: p, two: p < last && coming(p + 1, was.two && was.pair === p ? HOLD.ahead + HOLD.slack : HOLD.ahead) };
 }
@@ -129,7 +135,9 @@ export function stepLight(row: readonly LightStop[], st: LightState, x: number, 
   let s = Math.abs(want - st.s) > LIGHT.snap ? want : st.s + (want - st.s) * (1 - Math.exp(-dt / LIGHT.ease));
   if (Math.abs(want - s) < 0.001) s = want;
   const now = reached(row, x), fresh = now.filter((m) => !st.seen.includes(m));
-  return { s, ...holdAt(row, x, st, at), seen: fresh.length ? [...st.seen, ...fresh] : st.seen };
+  const need = holdAt(row, x, st, at), idle = st.two && !need.two && (need.pair === st.pair || need.pair === st.pair + 1) ? st.idle + dt : 0;
+  const hold = idle > 0 && idle < HOLD.wait ? { pair: st.pair, two: true } : need;
+  return { s, ...hold, idle: hold === need ? 0 : idle, seen: fresh.length ? [...st.seen, ...fresh] : st.seen };
 }
 
 /** the light shown as two moods and how far it is from the first to the second */

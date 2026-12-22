@@ -2099,19 +2099,43 @@ function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: num
   return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}` : ''}${stripDeep ? '|deep' : ''}`;
 }
 
-function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: number, k: number, key: string): Fitted {
+/** a fit for a strip not in view yet is made FIT_SLICES columns, one a turn, so no frame of play carries a whole one: here is the one going */
+const FIT_SLICES = 6;
+let going: { img: HTMLImageElement; key: string; cv: HTMLCanvasElement; n: number } | null = null;
+let fitSliced = false;
+function dropGoing(): void {
+  if (going) going.cv.width = going.cv.height = 0;
+  going = null;
+}
+function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: number, k: number, key: string): Fitted | null {
   const list = fits.get(img) ?? [];
   const bw = Math.ceil(pitch * k) + 1;
   const d = dh * k;
   const sh = sky ? skyRows(sky, img, dh) * k : 0;
   const skyY = d * SKY_OVERLAP - sh;
   const oy = sky ? Math.ceil(-skyY) : stripUp ? Math.ceil(stripUp.room * k) : 0;
-  const cv = document.createElement('canvas');
-  cv.width = bw;
-  cv.height = oy + Math.ceil(d);
+  let part = going?.img === img && going.key === key ? going : null;
+  const cv = part?.cv ?? document.createElement('canvas');
+  if (!part) {
+    cv.width = bw;
+    cv.height = oy + Math.ceil(d);
+  }
   const c = cv.getContext('2d')!;
   c.imageSmoothingEnabled = true;
   c.imageSmoothingQuality = 'high';
+  const sliced = fitSliced || !!part;
+  if (sliced) {
+    // (the same draws, kept to whole device columns: the finished fit is the same picture to the pixel)
+    if (!part) {
+      dropGoing();
+      going = part = { img, key, cv, n: 0 };
+    }
+    const at = (n: number) => Math.round((bw * n) / FIT_SLICES);
+    c.save();
+    c.beginPath();
+    c.rect(at(part!.n), 0, at(part!.n + 1) - at(part!.n), cv.height);
+    c.clip();
+  }
   // (the same two draws drawStrip made every frame, in the same order: the strip, then its sky fading into its top)
   c.drawImage(img, 0, 0, layerWpx(img), layerH(img), 0, oy, bw, d);
   if (sky) c.drawImage(sky, 0, 0, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
@@ -2121,6 +2145,11 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   c.globalCompositeOperation = 'source-atop';
   c.fillStyle = fitGrade;
   c.fillRect(0, 0, cv.width, cv.height);
+  if (sliced) {
+    c.restore();
+    if (++part!.n < FIT_SLICES) return null;
+    going = null;
+  }
   if (stripDeep) sinkInDark(c, cv, bw);
   const f: Fitted = { key, cv, foot: stripFoot(cv, 0, Math.max(0, cv.height - Math.max(2, Math.round(d * 0.03))), bw, Math.max(2, Math.round(d * 0.03))), grade: fitGrade, sky: !!sky, oy, d, sky0: sky ? Math.ceil(oy + skyY) : 0 };
   // (the oldest size goes: its pixels are freed now, not whenever the collector gets to them)
@@ -2150,7 +2179,7 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     if (f) return;
     if (fitBudget > 0) {
       fitBudget--;
-      makeFit(img, sky, pitchF, dhF, k, key);
+      if (!makeFit(img, sky, pitchF, dhF, k, key)) planMissing = planNoOld = true;
       return;
     }
     planMissing = true;
@@ -2371,8 +2400,8 @@ let light: { world: number; pair: LightBackdrop; k: number; n: number } | null =
 /** the most the backdrop's passage moves in a frame: his walk moves it a third of this; a set that comes in late, or a restart, passes
  *  over in under two seconds instead of popping in */
 const LIGHT_STEP = 0.02;
-/** a set asked for in play is not on screen yet: its fits (a full-size resample each) are made this many frames apart, never two together */
-const FIT_EVERY = 6;
+/** a set asked for in play is not on screen yet: its fits (a full-size resample each) are made a slice (FIT_SLICES) every this many frames */
+const FIT_EVERY = 2;
 /** a pair's two sets by the stop they begin at (a level can come back to a light it had) */
 const lightIds = (p: LightBackdrop): [string, string] => { const a = `${p.a}@${p.xA}`; return [a, p.xB === null ? a : `${p.b}@${p.xB}`]; };
 function holdLight(world: number, pair: LightBackdrop, k: number, n: number): void {
@@ -2384,6 +2413,7 @@ function holdLight(world: number, pair: LightBackdrop, k: number, n: number): vo
 export function startLightBackdrop(world: number, base: W5Mood | null, first?: string): void {
   lightBase = base;
   light = null;
+  dropGoing();
   if (base && first) showNamed(world, first);
 }
 
@@ -2421,6 +2451,7 @@ export const lightBackdropNow = (): { a: string; b: string; k: number } | null =
 const lightFits = (s: PaintedSet): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.length);
 function freeFits(im: Layer): void {
   for (const f of fits.get(im) ?? []) freeFit(f);
+  if (going?.img === im) dropGoing();
   fits.delete(im);
 }
 // ── end ENG-LIGHT ──
@@ -2552,13 +2583,14 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       };
       const gA = gradeOf(lt.pair.gradeA), gB = gradeOf(lt.pair.gradeB);
       stripMode = 'plan';
-      // (one fit a frame at most; a set not in view yet, its first ones FIT_EVERY frames apart)
+      // (one fit a frame at most; a set not in view yet, a slice of one every FIT_EVERY frames)
       const plan = (q: PaintedSet, g: string): StripMode => {
-        const kept = fitBudget;
-        if (warming || !ltA || !ltB || lightFits(q) || lt.n % FIT_EVERY === 0) return planned(q, g);
-        fitBudget = 0;
+        const kept = fitBudget, away = !warming && !!ltA && !!ltB && !lightFits(q), wait = away && lt.n % FIT_EVERY > 0;
+        if (wait) fitBudget = 0;
+        fitSliced = away;
         const m = planned(q, g);
-        fitBudget = kept;
+        fitSliced = false;
+        if (wait) fitBudget = kept;
         return m;
       };
       fitBudget = warming ? Infinity : 1;
