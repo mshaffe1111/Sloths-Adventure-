@@ -66,11 +66,11 @@ const standIn = (name: string, door: number, steps: ReadonlyArray<[number, numbe
  *  landing, back left over his own head, up the vine, out through a ceiling, and on up to the last table */
 export const WELL = {
   /** what each such room's door meets (its height over the foot, as the stretch after it is written) */
-  next: { seating: 325, same: 2360, last: 2842 } as Partial<Record<string, number>>,
+  next: { seating: 325, same: 2381, last: 2863 } as Partial<Record<string, number>>,
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
-  post: [3730, 2140],
-  foot: 3300, height: 3600, width: 6180, spawn: 160, exit: 6000,
-  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [2940, 2100], same: [3860, 2140], view2: [4300, 2360], last: [4740, 2586],
+  post: [4080, 2161],
+  foot: 3300, height: 3600, width: 6530, spawn: 160, exit: 6350,
+  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], same: [4210, 2161], view2: [4650, 2381], last: [5090, 2607],
 } as const;
 type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
 
@@ -129,15 +129,22 @@ export function build59(s: Setting, only?: readonly string[], pieces: Record<str
   // (over the whole of room 6, with a wall at its left end: turned the wrong way he meets it, never the drop back down)
   beats.push({ name: 'the floor above', x0: 1720, x1: 2200, floors: [t(1760, 2200, 1835), t(1720, 1760, 2060, 249)] });
   at('view1');
-  beats.push({ name: 'the way to the empty room', x0: 2640, x1: 2940, floors: [t(2640, 2790, 2061, 160), t(2790, 2940, 2100, 200)], flags: [flag(2860, 2100)] });
+  // THE LEAP, LEARNED (the lead, 12-22: room 11's last leap must have been done once before, lower and without cost): 330 px across and 60 up, more
+  // than two jumps carry him (about 290), well inside two jumps and the leaf; petals along its line. Under it a hollow: a miss is the climb back
+  // by its near step. Its far wall is 220 up, over any jump, so the leap is the way on
+  beats.push({
+    name: 'the leap, learned', x0: 2640, x1: 3290,
+    floors: [t(2640, 2800, 2061, 160), t(2800, 2880, 1981, 230), t(2880, 3130, 1901, 150), g(3130, 3290, 2121)], flags: [flag(2720, 2061)],
+    petals: [[2850, 2190], [2930, 2235], [3010, 2240], [3090, 2205]].map(([x, up]) => ({ x, floor: y(up), n: 1 })),
+  });
   at('empty');
-  beats.push({ name: 'the golden post', x0: 3380, x1: 3860, floors: [g(3380, 3620, 2100), g(3620, 3860, 2140)], flags: [flag(3450, 2100)] }); // (the post at WELL.post, 280 px on: two rests stand 260 apart at least)
+  beats.push({ name: 'the golden post', x0: 3730, x1: 4210, floors: [g(3730, 3970, 2121), g(3970, 4210, 2161)], flags: [flag(3800, 2121)] }); // (the post at WELL.post, 280 px on: two rests stand 260 apart at least)
   at('same');
   // (the hard one, late: two flowers, right before the last room)
   at('view2');
   at('last');
-  beats.push({ name: 'the last table', x0: 5180, x1: W.width, floors: [g(5180, 5320, 2842), g(5320, 5450, 2876), g(5450, 5580, 2910), g(5580, W.width, 2942)], flags: [flag(5250, 2842)] });
-  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: y(0) }, exit: { x: W.exit, floor: y(2942) }, beats }, rooms };
+  beats.push({ name: 'the last table', x0: 5530, x1: W.width, floors: [g(5530, 5670, 2863), g(5670, 5800, 2897), g(5800, 5930, 2931), g(5930, W.width, 2963)], flags: [flag(5600, 2863)] });
+  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: y(0) }, exit: { x: W.exit, floor: y(2963) }, beats }, rooms };
 }
 
 /** every room by its id */

@@ -34,6 +34,11 @@ level is LAID, both settings, by the makers of the join 0980f5c13 with ENG-W5C 6
 **Changed from the pictures:** the chair of 9 and 10 stands at 180, not 220: at 220 he is seated on 1 of the 12 places he may stand past it, at 180 on 7 of 19, the ones just past it, where
 he comes down and looks up at the door. 9 teaches him to hop over and look; 10 punishes exactly that. 10's ledge is 236 up on Normal, the highest the piece was flown at. 11's door is 357 up.
 
+**The leap is learned first (11:31 AM, the lead's order):** the landing before the empty room is now a gap 330 px across and 60 up over a hollow: more than two jumps carry him, well
+inside two jumps and the leaf, petals along its line. A miss is a climb back; the hollow's far wall is 220 up, so there is no way round. Flown in the real engine (skipflight.ts, a full run, the leaf
+held): the second jump lands him from 0.07 to 1.0 s after the first, both settings. Everything after it stands 350 px further on and 21 higher than in stairwell.jpg. Room 11's own leap stays at 125 up.
+The bots are being taught it (ENG-W5H, by 12:30); until then they will be rescued at both.
+
 ## Open
 1. **Two flowers (8): FAIR, IT IS IN**, right before room 11. On ENG-W5H's 0.6 s hop: 27 of 27 clean, 24 on the first try (logs/bar-view2-hop06.txt; it was 17). It now
    costs the bots no more than room 7 does, so it is not yet hard. The crux stays room 11's.
