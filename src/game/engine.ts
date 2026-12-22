@@ -11766,11 +11766,12 @@ export class GameEngine {
       enemies: this.enemies,
       punch: p.punching && (p.attackU ?? 1) < 0.6 ? { x: p.x + p.facing * 40, y: p.y - 40 } : null,
       swing: this.swingId,
-      tip: (key, text, seconds) => {
+      tip: (key, text, seconds, who) => {
         // (none while he glides in: it waits for his landing, ENG-W5B)
         if (this.arriving || tipHeard(id, key)) return;
         markTipHeard(id, key);
-        this.guide(text, seconds);
+        if (who) this.sayLaid(text, seconds, who); // (a piece's own line from its row, by its speaker: shown on Tips too, ENG-W5C)
+        else this.guide(text, seconds);
       },
       // (ENG-W5D: the feast's story lines, each by its speaker, seen on every help setting: GuideOpts.laid)
       say: (key, text, who, seconds) => {

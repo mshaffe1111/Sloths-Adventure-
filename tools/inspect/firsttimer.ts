@@ -8614,6 +8614,8 @@ export class FirstTimerRun {
       const go = (way: number): Pad => (way > 0 ? { right: true } : { left: true });
       const i = st.chairs.findIndex((c) => c.latched);
       if (i < 0) {
+        // (the chair stands on his road, between him and the ledge: past it first, as over any chair, his own router's hop)
+        if (st.chairs.some((c) => (c.x - p.x) * d > -CHAIRS.w)) return null;
         // (no chair there yet: up to the ledge's face, and there he stands with his back to the road)
         if (!p.grounded) return null;
         if (Math.abs(p.y - row.y) > 4) return go(d);
