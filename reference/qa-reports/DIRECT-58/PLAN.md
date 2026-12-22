@@ -88,3 +88,6 @@ stageClue.ts:71, pokeyJournal.ts:103, finds.ts:448, tools/engine/e3known.json, m
   one is counted at 14 s, but adult seed 3's trace shows 3.7 s of walking (x 13589 to 14416) and then about 10 s standing at the lip before the leaves
   (x 14416, 62.4 s to 72.0 s) before he sets off. CHECKED on that one play.
 - Left for J5: merge it (drop the `as DirectLayout` cast on `known` if the type has it), the whole bar once, the page play, stills both ways, REPORT.md.
+- ENG-LIGHT's moonlit trunk (3f5591cbfd7589933539815419d751a07ae7f910, looked at 12:19 PM ET) is right. To check on J5's page: sideways the progress bar covers
+  the top of DON'T when he stands beside the trunk; is the whole carving clear from the bank before it (40 px higher)? If not, a higher bank. And walk the
+  gaps once with the gap mist on.
