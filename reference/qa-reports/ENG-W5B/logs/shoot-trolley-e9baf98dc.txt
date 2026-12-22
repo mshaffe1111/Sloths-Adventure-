@@ -1,0 +1,20 @@
+w5bshoot trolley at e9baf98dc
+upright normal 5-83
+shot 1-trolley-rolling-upright.png {"x":1140,"y":900,"g":true} {"x":1390,"phase":"roll","seat":0,"him":"free"}
+shot 2-trolley-stopped-seat-out-upright.png {"x":1140,"y":900,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 2b-walked-into-the-seat-stops-on-bark-upright.png {"x":1239,"y":900,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 2c-him-standing-on-its-seat-upright.png {"x":1281,"y":872,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 3-him-sat-in-its-seat-upright.png {"x":1281,"y":872,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"held"}
+shot 4-him-on-its-top-upright.png {"x":1384,"y":843,"g":true} {"x":1338,"phase":"roll","seat":0,"him":"free"}
+shot 5-trolley-home-behind-the-ferns-upright.png {"x":1484,"y":900,"g":true} {"x":1709,"phase":"home","seat":0,"him":"free"}
+sideways normal 5-83
+shot 1-trolley-rolling-sideways.png {"x":1140,"y":900,"g":true} {"x":1390,"phase":"roll","seat":0,"him":"free"}
+shot 2-trolley-stopped-seat-out-sideways.png {"x":1140,"y":900,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 2b-walked-into-the-seat-stops-on-bark-sideways.png {"x":1239,"y":900,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 2c-him-standing-on-its-seat-sideways.png {"x":1281,"y":872,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 3-him-sat-in-its-seat-sideways.png {"x":1281,"y":872,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"held"}
+shot 4-him-on-its-top-sideways.png {"x":1384,"y":843,"g":true} {"x":1338,"phase":"roll","seat":0,"him":"free"}
+shot 5-trolley-home-behind-the-ferns-sideways.png {"x":1484,"y":900,"g":true} {"x":1709,"phase":"home","seat":0,"him":"free"}
+shots 14
+no page errors
+EXIT 0
