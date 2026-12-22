@@ -209,10 +209,6 @@ export const REACH_CHAIR = { ladder: true };
  *  `rung`: a bell's leaves play once its line has been held (off: they never do) */
 export const REACH_PADS = { tune: true, rung: true };
 
-/** the musical web's leaves (ENG-W5E; w5Pads.ts), on unless planted off (padsReach.test.ts plants each off: RED). `tune`: he goes by the tune;
- *  `rung`: a bell's leaves play once its line has been held (off: they never do) */
-export const REACH_PADS = { tune: true, rung: true };
-
 export class RealReach {
   readonly sim: RealPlay;
   readonly reached = new Map<string, Anchor>();
