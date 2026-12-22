@@ -77,6 +77,8 @@ does; with them nobody was carried in 60 plays. So a child who has forgotten the
 million pixels a frame more in drawFeast (49 more draws) and 0.9 million more in staySky. ENG-W5D has both. tools/time53.sh measures it.
 **CURED by ENG-W5D 4257b45fe** (line A 283728e8d plus one commit; logs/frametime-4257b45fe.txt): sideways 1.02 and 1.03, upright 1.13 and 1.08: PASS. The cost was the canvas's slowest
 smoothing as the cakes and far things are enlarged, not the area. Before and after look the same side by side. This branch does NOT hold that commit: it is in line A's keeping.
+**With the new icing edges**, ENG-W5D b7677a477 (it holds the cure): sideways 0.99 and 0.98, upright 1.16 and 1.01: PASS (logs/frametime-b7677a477.txt). On a run over new ground, one run each,
+the first 8,000 px or so: worst frame 52 ms upright and 61 sideways against 4-3's 100 and 99; median 21 and 26 against 16 and 21 (logs/worstframe-b7677a477.txt).
 
 **A child who jumps only once** (tools/one-jump.mjs, the real page): the four cookies need no second jump, he crosses with no fall. At the middle step he falls every 2.9 s, and Dot says
 "Jump, then flick up again in the air!" after the THIRD fall (ENG-W5E has it for J6). A child who does not jump at the cookies at all falls five times, loses a life, and Dot says nothing of it.
