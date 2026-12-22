@@ -4,7 +4,8 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { costlyGaps, GAP_MIST, gapLight, mistAt, mistLevel } from './w5GapMist.ts';
+import { costlyGaps, deepTone, drawGapMist, GAP_MIST, gapLight, mistAt, mistDark, mistEdge, mistLevel } from './w5GapMist.ts';
+import { MOOD_LOOK } from './w5LightLook.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { HALL_TOY, hallToyLayout, MOOD_ROW } from './direct/lightHarness.ts';
@@ -51,6 +52,43 @@ test('it lies level with the lip on his side, settles to the other as he crosses
   assert.equal(mistAt(GAP_MIST.from), 0);
   assert.ok(GAP_MIST.full <= 70 && mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
   assert.equal(mistAt(GAP_MIST.full), GAP_MIST.a);
+});
+
+test('its top is a soft uneven edge, not a level line: it begins lower here and there, meets itself at its repeat, and still hides the bank', () => {
+  const at = Array.from({ length: 97 }, (_, i) => mistEdge(i / 96)), low = Math.max(...at), high = Math.min(...at);
+  assert.ok(high >= 0 && low - high >= 14, `from ${high.toFixed(1)} to ${low.toFixed(1)} px under the lip`);
+  assert.ok(Math.abs(at[0] - at[96]) < 1e-9, 'no step where the picture repeats');
+  // (up and down several times across one repeat: a gap 240 px wide has some of it)
+  const turns = at.filter((v, i) => i > 0 && i < 96 && (v - at[i - 1]) * (at[i + 1] - v) < 0).length;
+  assert.ok(turns >= 8, `${turns} turns`);
+  assert.ok(mistAt(75 - low) >= 0.95, 'near full 75 px down at its lowest wisp too');
+});
+
+test('it falls off with depth: as it was at the lip, near its darkest 250 px down in every mood, and that is dark', () => {
+  assert.ok(mistDark(0) === 0 && mistDark(40) <= 0.15);
+  assert.ok(mistDark(130) >= 0.4 && mistDark(250) >= 0.95);
+  for (let d = 10; d <= 330; d += 10) assert.ok(mistDark(d) >= mistDark(d - 10), 'and never lighter again');
+  for (const [mood, m] of Object.entries(MOOD_LOOK)) {
+    const light = (c: readonly number[]) => 0.3 * c[0] + 0.6 * c[1] + 0.1 * c[2];
+    assert.ok(light(m.deep) <= 45 && light(m.deep) < light(m.mist) * 0.35, `${mood}: ${light(m.deep).toFixed(0)} under ${light(m.mist).toFixed(0)}`);
+  }
+  assert.equal(deepTone({ a: 'gold', b: 'dusk', k: 0 }), MOOD_LOOK.gold.deep.join(', '), 'the water in a gap sinks into the same tone');
+  assert.equal(deepTone({ a: 'gold', b: 'dusk', k: 1 }), MOOD_LOOK.dusk.deep.join(', '));
+  assert.ok(MOOD_LOOK.gold.deep[0] > MOOD_LOOK.gold.deep[2] * 2, 'gold ends in warm brown, not grey');
+});
+
+test('toward a lower far bank the mist ends softly, and its billows run on into that end with no seam, at any moment', () => {
+  for (const [yl, yr] of [[800, 930], [930, 800]]) for (const t of [0, 7.3, 41]) {
+    const calls: number[][] = [];
+    const ctx = { imageSmoothingQuality: 'high', save() {}, restore() {}, translate(x: number) { calls.push([x]); }, scale() {}, drawImage: (_: unknown, ...n: number[]) => { calls.push(n); } } as unknown as CanvasRenderingContext2D;
+    // (he stands on the higher side)
+    drawGapMist(ctx, [bank(0, 1000, yl), bank(1800, 900, yr)], {}, { x0: 700, x1: 2100, y0: 400, y1: 1000 }, { a: 'gold', b: 'gold', k: 0 }, yl < yr ? 900 : 1900, t);
+    const seam = calls.find((c) => c.length === 1)![0], high = calls.filter((c) => c.length === 8 && c[5] === 800);
+    // (the end piece is the picture's first columns, faded: the sheet beside it must meet it at the picture's edge)
+    const at = yl < yr ? high.find((c) => Math.abs(c[4] + c[6] - seam) < 0.01)! : high.find((c) => Math.abs(c[4] - seam) < 0.01)!;
+    const col = yl < yr ? at[0] + at[2] : at[0];
+    assert.ok(Math.abs(col % 192) < 0.01 || Math.abs((col % 192) - 192) < 0.01, `at ${t} s the sheet is at column ${col.toFixed(1)} of 192`);
+  }
 });
 
 test("whose light: the row's; a direct level with none, its number's; a live stage and another world, no mist at all", () => {

@@ -45,7 +45,8 @@ closing run was blocked by this session's auto mode and I did not go round it.
 | lock against 8b4c8a2d0, 16 layouts, both settings | bea1a3c2a | builds 3264, 102/102 unchanged, moved 0 |
 | my five toys, every bot, both settings, seeds 1-12 | bea1a3c2a | runs 540 bad 0 |
 | drawcheck, my five toys | bea1a3c2a | PASS; worst 5.48 screens of images upright (5-80), 5.10 sideways; limit 7.5 |
-| lock, seeds, drawcheck on the last head | a3bd321b8 | **NOT RUN** (the join's bar) |
+| `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | dd72fd28d | pass 63, fail 0; 0 errors; PASS |
+| lock, seeds, drawcheck, all touched test files, contrast with the mist | dd72fd28d | **NOT RUN** (lock, seeds and drawcheck are the join's bar) |
 
 **The two reds are OPEN FAULTS, not mine and not inherited:** each is red on my base 8b4c8a2d0 and green on live main db5991b36, run alone.
 `src/audio/sfxGame.test.ts` 3 ("the puzzle event 'roll' has no sound of its own", ENG-W5B's trolley) and `src/game/zones.test.ts` 7 ("4-7: its
@@ -55,6 +56,29 @@ layout declares no zone"). Owners (the lead): the roll sound ENG-W5T; 4-7's zone
 sideways, with a full-screen emulated 'screen' blend; now 6.49 and 6.14, with none.
 **The live ten:** they take none of this (no row). At bfb95700c every canvas call of the live gold, dusk and twilight light matched the base's;
 since then `drawW5Light` is the base's own code again. Not compared as pictures.
+
+## The gap mist (the lead's last job, code head dd72fd28d)
+**What it is.** Over a gap whose fall costs a heart, everything painted behind the play sinks into soft mist in the mood's own colour, so the
+bright mossy bank no longer reads as a floor. Real ledges, boughs, chairs, pads and petals are drawn after it and stay crisp. Over ground
+nothing changes. `src/game/w5GapMist.ts`, one call in `engine.ts`, the colours in `MOOD_LOOK` (`w5LightLook.ts`), 6 tests in `gapMist.test.ts`.
+**Where it stays off.** Water he climbs out of (`safeWater` over half the gap or more); a dry gap on Easy; any fall that lands on a floor below
+(all of 5-7); every live stage and every other world. No row needed: a World 5 laid-out level without one takes its number's own mood.
+**Costly gaps found:** 5-1 has 29 on Normal and 0 on Easy; 5-3 has 29 and 1; 5-7 has none.
+**Two departures from the lead's numbers, both from stills:** it starts AT the lip and is near full by 50 px (asked: 20 and 70), because on 5-3
+at x 12020 the moss sits level with the lip; and it is measured from the lip on HIS side, moving to the far lip as he crosses, because under
+the lower lip alone the bank at 5-1's 09-lip stayed.
+**Draw cost, 5-1, 16 spots, the same commit with and without it** (`pics-mist/cost/`), in screens of pictures drawn a frame:
+
+| | worst spot without | worst spot with | most it adds at one spot | most extra draw calls |
+|---|---|---|---|---|
+| upright | 6.37 | 6.70 | 0.33 | 4 |
+| sideways | 6.17 | 6.38 | 0.29 | 11 |
+
+Its picture is baked once a mood, so it makes no gradient per frame.
+**Before and after:** `pics-mist/k51-*` (09-bank, 09-lip), `k53-*` (cookie run), `k57-*` (camp: no change, by design), `kmoods-*` (lamps, hall,
+moon, candles toys; the candles BEFORE is on the older backdrop).
+**Still rough:** 5-3 x 12020 sideways shows a little moss above the lip line; 09-lip sideways shows the painted bank in the last 60 px or so by
+the far pier. 5-3 and 5-7 had no light row at the commits I shot, so they still show the smeared bars and the trunks that stop upright.
 
 ## Contrast, him against what is behind him (colour step, delta E, median; `lightshoot.mjs` contrast)
 Floors: him 18, a spider 21, soft 22, a hop prop 23, the bark's top 17. I set them under my own readings; bark was drafted at 18 and set to 17

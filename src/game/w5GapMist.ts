@@ -19,6 +19,10 @@ export const GAP_MIST = {
   /** px under the lip where it begins, and where it is near full (the lead asked for about 20 and 70; on 5-3 the painted moss lay level with the
    *  lip and bridged the gap like a floor, so it begins at the lip) */
   from: 0, full: 50,
+  /** its top is no level line: its wisps begin up to this much lower */
+  wisp: 24,
+  /** px under the lip where it has gone down into the mood's dark (bright all the way down it read as a pool of water) */
+  dark: 250,
   /** how much of what is behind it a full mist hides */
   a: 0.97,
   /** the soft end's width, toward ground that is lower than the mist lies */
@@ -88,7 +92,28 @@ export const mistAt = (d: number): number => {
   return GAP_MIST.a * u * u * (3 - 2 * u);
 };
 
+/** how far into the mood's dark it is, `d` px under its line (0..1): slow at the lip, and slow into the dark, so no line shows where it ends */
+export const mistDark = (d: number): number => {
+  const u = Math.min(1, Math.max(0, d / GAP_MIST.dark));
+  return u * u * (3 - 2 * u);
+};
+/** how far under its line it begins, `u` of the way across its picture (whole waves only, so it meets itself): wisps, some long, some short */
+export const mistEdge = (u: number): number => {
+  const w = u * Math.PI * 2;
+  return GAP_MIST.wisp * Math.min(1, Math.max(0, 0.5 + 0.26 * Math.sin(w * 3 + 0.4) + 0.2 * Math.sin(w * 7 + 1.9) + 0.1 * Math.sin(w * 13 + 4.2)));
+};
+
 const PW = 192, PH = 128, STEPS = 12;
+/** a colour of the light between two moods, in STEPS (r, g, b) */
+const mixed = (of: 'mist' | 'deep', a: LightMood, b: LightMood, n: number): number[] => MOOD_LOOK[a][of].map((v, i) => v + (MOOD_LOOK[b][of][i] - v) * (n / STEPS));
+const tones = new Map<string, string>();
+/** the dark that light goes down into, as 'r, g, b': the water in a gap sinks into the same (stageArt.ts setWaterSinks) */
+export function deepTone(light: { a: LightMood; b: LightMood; k: number }): string {
+  const n = Math.round(light.k * STEPS), key = `${light.a}>${light.b}:${n}`;
+  let t = tones.get(key);
+  if (!t) tones.set(key, (t = mixed('deep', light.a, light.b, n).map(Math.round).join(', ')));
+  return t;
+}
 const pics = new Map<string, HTMLCanvasElement>();
 /** its picture for the light between two moods: billows along its top that meet themselves, its colour going down into the dark */
 function pic(a: LightMood, b: LightMood, k: number): HTMLCanvasElement | null {
@@ -101,17 +126,16 @@ function pic(a: LightMood, b: LightMood, k: number): HTMLCanvasElement | null {
   cv.height = PH;
   const c = cv.getContext('2d');
   if (!c) return null;
-  const mix = (of: 'mist' | 'deep') => MOOD_LOOK[a][of].map((v, i) => v + (MOOD_LOOK[b][of][i] - v) * (n / STEPS));
-  const mist = mix('mist'), deep = mix('deep'), px = c.createImageData(PW, PH);
+  const mist = mixed('mist', a, b, n), deep = mixed('deep', a, b, n), px = c.createImageData(PW, PH);
   for (let x = 0; x < PW; x++) {
     const w = (x / PW) * Math.PI * 2;
-    const wave = 7 * Math.sin(w * 2 + 0.4) + 4 * Math.sin(w * 5 + 1.9) + 2 * Math.sin(w * 9 + 4.2);
     for (let y = 0; y < PH; y++) {
       const d = (y / (PH - 1)) * GAP_MIST.h, i = (y * PW + x) * 4;
-      // (the billows only ever thin its first px: by `full` it is full everywhere)
-      const at = mistAt(d + (d < GAP_MIST.full ? Math.min(0, wave * 0.6) * (1 - d / GAP_MIST.full) : 0));
-      const u = Math.min(1, Math.max(0, (d - GAP_MIST.from + wave) / (GAP_MIST.h - GAP_MIST.from - 14)));
-      const s = Math.min(1, u * u * (3 - 2 * u));
+      // (its wisps lean, as smoke does)
+      const at = mistAt(d - mistEdge(x / PW + d / 700));
+      // (the dark comes up into it in slow leaning billows, never a level line nor a column; none at the lip, and all of it by the picture's foot)
+      const wave = 0.5 * Math.sin(w * 2 + d / 38 + 0.4) + 0.3 * Math.sin(w * 5 - d / 27 + 1.9) + 0.2 * Math.sin(w * 7 + d / 15 + 3.1);
+      const s = mistDark(d + wave * 40 * Math.sin(Math.PI * Math.min(1, d / GAP_MIST.dark)));
       for (let j = 0; j < 3; j++) px.data[i + j] = Math.round(mist[j] + (deep[j] - mist[j]) * s);
       px.data[i + 3] = Math.round(255 * at);
     }
@@ -156,9 +180,11 @@ export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly P
     ctx.imageSmoothingQuality = 'low';
     // (the lower side, if the mist lies over its ground: there it lies at that ground's own lip, and its higher sheet ends softly over it)
     const w = Math.min(GAP_MIST.end, (g.x1 - g.x0) * 0.4), left = g.yl > y + 8, right = g.yr > y + 8;
-    sheet(ctx, p, left ? g.x0 + w : x0, right ? g.x1 - w : x1, y, view, t);
+    // (it drifts; but where one lip is lower its billows are held still, the picture's edge at the soft end, so they run on into it unseamed)
+    const slip = Math.abs(g.yl - g.yr) > 8 ? -(g.yl > g.yr ? g.x0 + w : g.x1 - w) : lessMotion() ? 0 : t * GAP_MIST.drift;
+    sheet(ctx, p, left ? g.x0 + w : x0, right ? g.x1 - w : x1, y, view, slip);
     if (!left && !right) continue;
-    sheet(ctx, p, left ? x0 : g.x1 - w, left ? g.x0 + w : x1, left ? g.yl : g.yr, view, t);
+    sheet(ctx, p, left ? x0 : g.x1 - w, left ? g.x0 + w : x1, left ? g.yl : g.yr, view, slip);
     const e = endPic(p);
     if (!e) continue;
     ctx.save();
@@ -171,11 +197,11 @@ export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly P
   ctx.imageSmoothingQuality = quality;
 }
 
-/** the mist over a..b, lying at y, down to the bottom of the view */
-function sheet(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, a: number, b: number, y: number, view: { x0: number; x1: number; y1: number }, t: number): void {
+/** the mist over a..b, lying at y, down to the bottom of the view, its picture slid on by `slip` px */
+function sheet(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, a: number, b: number, y: number, view: { x0: number; x1: number; y1: number }, slip: number): void {
   const x0 = Math.max(a, view.x0), x1 = Math.min(b, view.x1);
   if (x1 - x0 < 0.5 || y >= view.y1) return;
-  const slip = lessMotion() ? 0 : t * GAP_MIST.drift, k = PW / GAP_MIST.w;
+  const k = PW / GAP_MIST.w;
   // (only the rows in the view)
   const h = Math.min(GAP_MIST.h, view.y1 - y), rows = (h / GAP_MIST.h) * PH;
   for (let x = x0; x < x1 - 0.001; ) {
