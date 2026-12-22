@@ -13,8 +13,10 @@
 import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 import type { DarePiece } from '../../src/game/pieces/darePiece.ts';
 import type { Platform } from '../../src/game/types.ts';
+import { wayOn } from './wayOn.ts'; // ENG-BOTS2
 import { GLIDE } from '../../src/game/glide.ts';
-import { POST, steamAt, type Steam } from '../../src/game/w5Dare.ts';
+import { POST, steamAt, steamPeriod, type Steam } from '../../src/game/w5Dare.ts';
+import { eyeOf, type EyeHost, type TimingEye } from './timingEye.ts'; // ENG-BOTS2
 
 export const DARE_SKILL: { take: 'none' | 'all' | 'seed'; plant: boolean; ride: boolean } = { take: 'seed', plant: true, ride: true };
 export interface DareBotHost { sim: RealPlay; seed?: number }
@@ -37,7 +39,7 @@ export function dareBotStep(ft: DareBotHost): DareBotPad | null {
   let m = mem.get(sim);
   if (!m) mem.set(sim, (m = { post: -1, since: 0, done: new Set(), ride: null, late: ((seed * 37) % 10) / 14, ready: -1 }));
   const go = (x: number): Pad => (x > 0 ? { right: true } : { left: true });
-  return posts(d, sim, m, seed, go) ?? (DARE_SKILL.ride ? steam(d, sim, m, go) : null);
+  return posts(d, sim, m, seed, go) ?? (DARE_SKILL.ride ? steam(d, sim, m, go, 'harms' in ft ? eyeOf(ft as unknown as EyeHost) : null) : null);
 }
 
 function posts(d: DarePiece, sim: RealPlay, m: Mem, seed: number, go: (x: number) => Pad): DareBotPad | null {
@@ -55,7 +57,7 @@ function posts(d: DarePiece, sim: RealPlay, m: Mem, seed: number, go: (x: number
   return { pad: d.posts[i].armed && d.posts[i].stood > POST.settle + 0.1 ? { down: true } : {}, wait: true };
 }
 
-function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad): DareBotPad | null {
+function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad, eye: TimingEye | null): DareBotPad | null {
   const p = sim.p;
   const e = sim.e as unknown as { skills?: { has: (k: string) => boolean } };
   if (!e.skills?.has('glide')) return null;
@@ -73,7 +75,7 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad): Dar
     }
   }
   if (!p.grounded) return null;
-  const exit = (sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x, dir: -1 | 1 = exit >= p.x ? 1 : -1;
+  const dir = wayOn(sim);
   const here = sim.platforms.find((q: Platform) => !q.broken && Math.abs(q.y - p.y) < 3 && p.x >= q.x - 6 && p.x <= q.x + q.width + 6);
   if (!here) return null;
   const lip = dir > 0 ? here.x + here.width : here.x;
@@ -83,22 +85,26 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad): Dar
     return s.top < p.y - 60 && (foot || (near >= -4 && near < BOT.past && Math.abs(lip - p.x) < BOT.wait + 160 && s.floor > p.y));
   });
   if (i < 0) { m.ready = -1; return null; }
-  const s = d.laid.steams[i], a = at(i), foot = Math.abs(p.y - s.floor) < 4;
+  // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. A pot that breathes he watches round once, then goes on his own count of it)
+  const s = d.laid.steams[i], count = s.breath ? eye : null, pot = `pot ${s.x}`;
+  const a = count ? steamAt(s, d.steams[i].t + count.err(pot)) : at(i), foot = Math.abs(p.y - s.floor) < 4;
   // (time to ride from here to its low top, and to get in)
   const need = Math.max(0, p.y - s.top) / GLIDE.liftMax + 0.2, left = a.left === Infinity ? 99 : a.left + (s.breath?.thin ?? 0);
   const on = (a.phase === 'steady' || a.phase === 'pour') && left > need && a.top < p.y - 40;
   if (!on) m.ready = -1;
-  else if (m.ready < 0) m.ready = sim.t + (s.breath ? m.late : 0);
-  const free = on && sim.t >= m.ready;
+  else if (m.ready < 0) m.ready = sim.t + (s.breath && !count ? m.late : 0);
+  const free = (!count || count.watched('pot', pot, steamPeriod(s))) && on && sim.t >= m.ready;
   if (foot) {
     if (Math.abs(s.x - p.x) > 60) return { pad: go(s.x - p.x), wait: true };
     if (!free) return { pad: {}, wait: true };
     m.ride = { s, i, dir, from: sim.t, topped: false };
+    count?.went(pot);
     return { pad: { press: true, jump: true }, wait: false };
   }
   const gap = Math.abs(lip - p.x);
   if (!free) return gap > BOT.wait ? { pad: go(dir), wait: false } : { pad: {}, wait: true };
   if (gap > BOT.lip) return { pad: go(dir), wait: false };
   m.ride = { s, i, dir, from: sim.t, topped: false };
+  count?.went(pot);
   return { pad: { ...go(dir), press: true, jump: true }, wait: false };
 }

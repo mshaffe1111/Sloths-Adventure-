@@ -18,8 +18,10 @@ import { TROLLEY, type Trolley, type TrolleyState } from '../../src/game/w5Kit.t
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { RudePlay } from '../../src/game/w5RudePlay.ts';
 import { NET, type Net } from '../../src/game/net.ts';
+import { wayOn } from './wayOn.ts'; // ENG-BOTS2
 import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type TreePlan } from './treePlan.ts';
-import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, THIRST, tugOut } from '../../src/game/w5Rude.ts';
+import { eyeOf, type EyeHost } from './timingEye.ts'; // ENG-BOTS2
+import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, pourSecs, THIRST, tugOut, type PourerState } from '../../src/game/w5Rude.ts';
 
 export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true };
 
@@ -118,7 +120,7 @@ function waysUp(b: Bot): Pad | null {
 function ride(b: Bot): Pad | null {
   const p = b.sim.p, tv = (b.e.w5 as { trolleyView?: ReadonlyArray<{ tr: Trolley; st: TrolleyState }> } | null | undefined)?.trolleyView;
   if (!tv?.length || !p.grounded || p.climbing) return null;
-  const way = Math.sign(((b.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
+  const way = wayOn(b.sim as never);
   const go: Pad = way > 0 ? { right: true } : { left: true };
   for (const { tr, st } of tv) {
     if (!tr.rail) continue;
@@ -139,6 +141,8 @@ function ride(b: Bot): Pad | null {
   }
   return null;
 }
+/** s since his pour last ended (minus: till this one ends); far off in the rest of his count */
+const sinceRest = (s: PourerState, easy: boolean): number => (s.phase === 'rest' ? s.t : s.phase === 'pour' ? s.t - pourSecs('pour', easy) : -99);
 export function rudeBotStep(bot: unknown): Pad | null {
   const b = bot as Bot;
   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
@@ -148,7 +152,7 @@ export function rudeBotStep(bot: unknown): Pad | null {
   if (RUDE_SKILL.ride) { const over = ride(b); if (over) return over; }
   if (!r) return null;
   const p = b.sim.p, v = r.view, w = v.w, plats = b.sim.platforms;
-  const way = (Math.sign(((b.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1) as -1 | 1;
+  const way = wayOn(b.sim as never);
   const go = (d: -1 | 1): Pad => (d > 0 ? { right: true } : { left: true });
   const to = (x: number, near = 8): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
   if (p.climbing || p.hanging || p.isVineSwinging) return null;
@@ -163,7 +167,9 @@ export function rudeBotStep(bot: unknown): Pad | null {
       return { ...go(way), ...(press || t.second ? { jump: true } : {}), ...(press ? { press: true } : {}) };
     }
   }
-  if (r.dozing) return go(way);
+  // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels)
+  const eye = 'harms' in (bot as object) ? eyeOf(bot as EyeHost) : null;
+  if (r.dozing) { eye?.miss(); return go(way); }
   if (!p.grounded) return null;
   // (up on a pulled drawer or a bare table: the ledge past it, a double jump)
   for (const [i, g] of (w.tugs ?? []).entries()) {
@@ -228,7 +234,15 @@ export function rudeBotStep(bot: unknown): Pad | null {
     const near = way > 0 ? q.x0 : q.x1, far = way > 0 ? q.x1 : q.x0;
     const d = dist(near) - POUR.half - POUR.body - HALF;
     const s = v.pourers[i];
-    if (d > 0 && d < 40 && !(s.phase === 'rest' && s.t < 0.5)) return {};
+    if (eye) {
+      // (he has watched the count round; then he goes as the pour ends on his own count of it)
+      const spout = `pour ${q.x0}`, easy = !!(b.e as { easy?: boolean }).easy, round = (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, k) => n + pourSecs(k, easy), 0);
+      if (d > 0 && d < 40 && !eye.going(spout, 1)) {
+        const ended = sinceRest(s, easy) + eye.err(spout);
+        if (!eye.watched('pour', spout, round) || !(ended >= 0 && ended < 0.5)) return {};
+        eye.went(spout);
+      }
+    } else if (d > 0 && d < 40 && !(s.phase === 'rest' && s.t < 0.5)) return {};
     if (d <= 0 && dist(far) > 0) {
       const inIt = (w.cloths ?? []).some((c) => on(c.y) && dist(way > 0 ? c.x0 : c.x1) > -CLOTH.bark && inSpan(c, p.x + way * CLOTH.bark));
       if (!inIt) return go(way);
