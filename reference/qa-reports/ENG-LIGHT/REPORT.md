@@ -1,10 +1,11 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
-**STATE, 12-22, 11:27 AM ET: built and pushed. Final code head 7b1fc0ca6c8546758a080f2d2377579533577000 on t-eng-light** (later commits hold only
+**STATE, 12-22, 11:27 AM ET: built and pushed. Final code head a3bd321b89802ee379eb158e3dae2d797f0cced2 on t-eng-light** (later commits hold only
 stills, logs and this page).
-**EXACT NEXT STEP:** run the lock, seeds 1-12 and drawcheck once on 7b1fc0ca6 (or on J3). They were run on bea1a3c2a, one drawing change
-earlier (the pond: `stageArt.ts` and one line of `engine.ts`). My closing run on the last head was blocked by this session's auto mode, and I
-did not go round it. The lock's program loads `stageArt.ts`, so its result on bea1a3c2a does not strictly cover the last head.
+**EXACT NEXT STEP:** none from me. The lock, seeds 1-12 and drawcheck are NOT RUN on this head; they belong to the join's bar (the lead,
+12-22) and stay NOT RUN here until it is green. They passed on bea1a3c2a, two small changes earlier: the pond (`stageArt.ts`, one line of
+`engine.ts`), then candles moved to the evening's backdrop (one word in `w5LightRow.ts`: tsc 0, lightRow 57/57, contrast passes). My own
+closing run was blocked by this session's auto mode and I did not go round it.
 
 ## For the level builder (read first)
 - **The light** (`DirectLayout.light`; `src/game/w5LightRow.ts`, `lightFaults`): `light: [{ x: 0, mood: 'gold' }, { x: 25000, mood: 'dusk' }]`
@@ -38,17 +39,17 @@ did not go round it. The lock's program loads `stageArt.ts`, so its result on be
 ## The bar
 | check | head | result |
 |---|---|---|
-| `lightRow.test.ts` (rules, planted faults, moments, every bot) | 7b1fc0ca6 | pass 57, fail 0 |
-| tsc, generalitycheck | 7b1fc0ca6 | 0 errors; PASS |
+| `lightRow.test.ts` (rules, planted faults, moments, every bot) | a3bd321b8 | pass 57, fail 0 |
+| tsc; generalitycheck | a3bd321b8; 7b1fc0ca6 | 0 errors; PASS |
 | the 249 test files that import a touched file, one process each | 7b1fc0ca6 | files 249 pass 2086 fail 2 (below) |
 | lock against 8b4c8a2d0, 16 layouts, both settings | bea1a3c2a | builds 3264, 102/102 unchanged, moved 0 |
 | my five toys, every bot, both settings, seeds 1-12 | bea1a3c2a | runs 540 bad 0 |
 | drawcheck, my five toys | bea1a3c2a | PASS; worst 5.48 screens of images upright (5-80), 5.10 sideways; limit 7.5 |
-| lock, seeds, drawcheck on the last head | 7b1fc0ca6 | **NOT RUN** (blocked, see the next step) |
+| lock, seeds, drawcheck on the last head | a3bd321b8 | **NOT RUN** (the join's bar) |
 
 **The two reds are OPEN FAULTS, not mine and not inherited:** each is red on my base 8b4c8a2d0 and green on live main db5991b36, run alone.
 `src/audio/sfxGame.test.ts` 3 ("the puzzle event 'roll' has no sound of its own", ENG-W5B's trolley) and `src/game/zones.test.ts` 7 ("4-7: its
-layout declares no zone").
+layout declares no zone"). Owners (the lead): the roll sound ENG-W5T; 4-7's zone, ENG-W5JOIN confirms (this base is older than 4-7's last data).
 **Left for the join:** `gen2/generality.test.ts`, `gen2/hurtFloor.test.ts`, `gen2/worlds/w3Teach32.test.ts`.
 **Cost a frame** (images plus fills, in screens, worst spot of 5-80): the first build, whose gold was the live stages' own, 6.81 upright and 6.52
 sideways, with a full-screen emulated 'screen' blend; now 6.49 and 6.14, with none.
@@ -65,20 +66,20 @@ before it was pinned, because 5-1's lowest spot reads 17.9.
 | x 3034 | 22.4 / 23.2 | 25.8 / 28.9 |
 | x 7253 | 18.2 / 24.1 | 21.3 / 30.5 |
 
-On the toys gold, dusk, lamps, evening, moon and candles pass. **Hall has one reading under its floor and is left red:** a spider right by a lamp,
+On the toys gold, dusk, lamps, evening, moon and candles pass. **Hall has one reading under its floor and is left red, OWED until the hall is painted (the lead):** a spider right by a lamp,
 upright, 5-91 x 2360, 19.9 against 21. Not every mood was read again on the last head; each log in `logs/contrast-*` says what it is.
 Command: `node tools/engine/lightshoot.mjs <dir> "5-1=contrast:420@1095,7253@910"`.
 The reading needs a real page, so it is a command that exits 1 under a floor, not a unit test, and no CI job runs it yet (the lead's
 call). The unit test holds the cause instead: over the finished view a mood lays one thin wash and nothing else.
 
 ## What still looks rough
-- **Hall and candles** are the twilight sets re-coloured dark: dim forests with lamps, not a hall and not a parlour. They need the painted
+- **Hall and candles** are the evening's twilight set re-coloured: dim forests with lamps, not a hall and not a parlour. They need the painted
   strips (`reference/art/w5-light/STRIPS-HALL-CANDLES.md`). To drop them in: the strip files, `python3 tools/art/w5/seams.py`, and the set's
   name in `LIGHT_STEM` (`w5LightRow.ts`).
 - **The candle** is the small stone lantern at 34 px: World 5 has no painted candle (in the same list).
 - **Green specks** in the top webs of `w5dusk1-mid.webp` (old art; 5-5 shows them today) now stand beside the first dusk tree. I left the
   file alone because live 5-5 uses it.
-- **A few flowers on the carried-up trunks are doubled** where the bark folds (candles, upright, shows one). Small, and high on the screen.
+- **A few flowers on the carried-up trunks are doubled** where the bark folds (dusk's first tree shows one). Small, and high on the screen.
 - **Memory**: two sets are held all level long, and the taller trunks add a little upright. ENG-LAIRDRAW is taking that on.
 - **Lamps to evening**: for a stretch the blue trees stand under an orange sky. Dusk trees under gold look right to me; this pair less so.
 
