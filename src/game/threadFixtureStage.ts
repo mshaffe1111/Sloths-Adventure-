@@ -63,6 +63,7 @@ import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
+import { DUSK_TOY, duskToyLayout } from './direct/lightHarness.ts';
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
 import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
@@ -381,6 +382,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   rows: { id: ROWS_TOY, layout: rowsToyLayout, from: '5-1', cfg: { asides: false } },
   pond: { id: POND_TOY, layout: pondToyLayout, from: '5-1', cfg: { asides: false } },
   pool: { id: POOL_TOY, layout: poolToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-LIGHT: the light by his x)
+  dusk: { id: DUSK_TOY, layout: duskToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
