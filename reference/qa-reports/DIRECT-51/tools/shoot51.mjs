@@ -37,7 +37,7 @@ const SCENES = {
     const beat = (n) => L.beats.find((b) => b.name === n);
     const floors = L.beats.flatMap((b) => b.floors ?? []);
     /** the road's height at x (its lowest floor), or the bough's over it */
-    const at = (x, up) => { const q = floors.filter((f) => x >= f.x0 && x < f.x1).map((f) => f.y).sort((a, b) => b - a); return up ? q[q.length - 1] : q[0]; };
+    const at = (x, up) => { const q = floors.filter((f) => x >= f.x0 && x < f.x1).map((f) => f.y).sort((a, b) => b - a); if (!q.length) throw new Error(`no floor at x ${x}: a gap`); return up ? q[q.length - 1] : q[0]; };
     const go = async (name, x, walk = 300, wait = 0, up = false) => { await h.stand(x, at(x, up), 500); if (walk) await h.key('ArrowRight', walk); if (wait) await h.step(wait); await h.shot(name); };
     const only = process.env.ONLY?.split(',');
     const shots = [
@@ -74,7 +74,7 @@ const SCENES = {
       ['07c-two', (n) => go(n, M.trolleys[2].x0 - 130, 0, 2500)],
       ['07d-last-tree', (n) => go(n, beat('7d to the last tree').climbs[0].x - 200, 200)],
       ['08-top', (n) => go(n, M.evening.x + 380, 0, 400)],
-      ['08-stairs', (n) => go(n, M.stairs[1].x - 40, 0, 400)],
+      ['08-stairs', (n) => go(n, beat('8 stair one').x0 + 90, 0, 400)],
       ['08-firefly', (n) => go(n, M.dusk - 60, 400, 1500)],
       ['08-across', (n) => go(n, beat('8 the boughs across').x0 - 90, 0, 300)],
       ['08-stairs-low', (n) => go(n, beat('8 stair six').x0 + 40, 100, 300)],
