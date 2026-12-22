@@ -44,8 +44,10 @@ const held = (sim: RealPlay) => (sim.e as unknown as { w5: { held: boolean } }).
 const plats = (sim: RealPlay) => (sim.e as unknown as { platforms: Platform[] }).platforms;
 
 test("the props' sizes, the one rule (pot and cup hard, the rug soft), and every one under a plain hop", () => {
-  // (the art sets the sizes, ART-W5PROPS: the pot 62x35.7, the cup 41.3x34, the rolled rug 92x39.9 drawn 3 px into the ground)
-  assert.deepEqual(HOP_PROP, { pot: { w: 62, h: 35.7, soft: false }, rug: { w: 92, h: 36.9, soft: true }, cup: { w: 41.3, h: 34, soft: false } });
+  // (the art sets the sizes, ART-W5PROPS: the pot 62x35.7 and the cup 41.3x34 drawn 1 px into the ground, the rolled rug 92x39.9 drawn 3;
+  //  each top where his feet read on the painting at his middle, measured (w5Props2Data.ts standTop, ENG-W5B 12-21: the pot 2 under its
+  //  frame's top, the cup 5, the rug's takes 7 and 5): the old tops (35.7, 34, 36.9) were the frames' tops, and he stood over the paint)
+  assert.deepEqual(HOP_PROP, { pot: { w: 62, h: 32.7, soft: false }, rug: { w: 92, h: 30.9, soft: true }, cup: { w: 41.3, h: 28, soft: false } });
   assert.ok(HOP_PROP_MAX < JUMP_RISE - 30, 'a plain hop clears the tallest a prop may be, with room');
   for (const d of Object.values(HOP_PROP)) assert.ok(d.h <= HOP_PROP_MAX);
 });

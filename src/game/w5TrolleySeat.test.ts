@@ -1,7 +1,7 @@
 /**
  * THE PAINTED TROLLEY'S SEAT AND TRAY (ENG-W5B job 7; the lead's 6:14 PM list; w5Kit.ts TROLLEY from w5-props2's rects; toy 5-83), in the
  * REAL engine, both settings:
- *   - the seat (a soft step 35.6 px up, a block to the bed) is over the lip's 26 px hoist: walking into it he stops against it on the bark,
+ *   - the seat (a soft step 28 px up, the cushion's measured top, a block to the bed; he is drawn 3 px into it) is over the lip's 26 px hoist: walking into it he stops against it on the bark,
  *     never lifted onto it; only a hop he chose puts him on it. Planted: the hoist raised to 40 px: walking lifts him onto it (RED).
  *   - on the seat the soft rule is W5A's unchanged (stopped 0.4 s he sits; never a heart); from the seat a hop reaches the tray; from the
  *     tray a hop clears the far side onto the bark.
@@ -67,6 +67,23 @@ test('planted: the hoist raised to 40 px (over the seat): walking into it lifts 
   }
   assert.ok(lifted, 'planted: walking lifted him onto the seat');
   assert.ok(TROLLEY.seatUp > FORGIVE.normal.mantle, 'the real seat stands over the real hoist');
+});
+
+test("5-83: the seat's top is the cushion's painted top (28 over the floor: 44 from the frame's top, measured), and on it, standing or sat, he is DRAWN 3 px into it; off it he is not", () => {
+  assert.equal(TROLLEY.seatUp, 28, 'the measured cushion top');
+  assert.equal(TROLLEY.seatSink, 3);
+  const { sim, tr, seat } = seatOutBeforeHim('normal');
+  const w5 = (sim.e as unknown as { w5: { drawSink: number; held: boolean } }).w5;
+  assert.equal(w5.drawSink, 0, 'on the bark: drawn where he is');
+  sim.stand(seat.x + 10, seat.y);
+  sim.frame({ right: true });
+  assert.equal(w5.drawSink, TROLLEY.seatSink, 'standing on the seat: drawn into the cushion');
+  for (let k = 0; k < 30 && !w5.held; k++) sim.frame();
+  assert.ok(w5.held, 'sat');
+  assert.equal(w5.drawSink, TROLLEY.seatSink, 'sat in it: drawn into the cushion');
+  sim.stand(tr.x0 - 120, tr.y);
+  sim.frame();
+  assert.equal(w5.drawSink, 0, 'back on the bark: not');
 });
 
 /** a full hop: a run of `run` px at the bark, jump held `hold` frames at x `at`, then right held; where he comes down (feet, x) */

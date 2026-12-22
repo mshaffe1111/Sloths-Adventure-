@@ -9,7 +9,8 @@
  *     top to a stretch end never drops him into a gap or onto soft; waiting at the bark, it goes home and he walks past its mouth.
  *   - the maker refuses each fault (soft, gap, short, no bark, shared stretch, something over its top, a flag in its way, home on the
  *     spawn's side, home outside the world).
- * Planted: TROLLEY.reach set to nothing (not polite): it rolls into him (RED); and it comes out of home onto him (RED).
+ * Planted: TROLLEY.reach set to nothing (not polite): it rolls into him (RED); and it comes out of home onto him (RED); the far-end offer
+ * out: a child waiting just past its far end is never offered (RED).
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -107,6 +108,36 @@ test('it never moves into him, wherever he stands on its floor or its bark, from
   assert.equal(sweep(), 0, 'never once onto him');
   // planted: not polite (no reach): it rolls straight into him (RED)
   assert.ok(planted('reach', -999, sweep) > 0, 'planted: a trolley with no reach rolls into him');
+});
+
+/** he waits on the bark `gap` px past its stretch's FAR end; its first trip out from home: did it offer, did it then go home, and did it
+ *  ever touch him */
+function firstTrip(gap: number): { offered: boolean; home: boolean; touched: boolean; turnedBare: boolean } {
+  const st0: TrolleyState = { ...newTrolley(TR), phase: 'roll', x: trolleyHomeX(TR), dir: -1, t: 0 };
+  const mid = TR.x0 - TROLLEY.half - gap;
+  const s = run(TR, st0, 40, () => ({ mid }));
+  const back = s.findIndex((q, i) => i > 0 && q.phase === 'home');
+  const trip = back > 0 ? s.slice(0, back) : s;
+  // (turned bare: it paused at the far end and rolled back without offering)
+  const turnedBare = trip.some((q, i) => i > 0 && trip[i - 1].phase === 'turn' && q.phase === 'roll') && !trip.some((q) => q.phase === 'offer');
+  return { offered: trip.some((q) => q.phase === 'offer' && q.seat === -1), home: back > 0, touched: s.some((q) => touches(q, mid)), turnedBare };
+}
+
+test('a patient child waiting PAST its far end (the lead, 12-21: 40 px outside its reach, it turned and left): within farOffer it offers on its first arrival and goes home; at 400 px it turns as before; planted (no far offer): RED at 150 and 280', () => {
+  for (const gap of [50, 150, 280]) {
+    const r = firstTrip(gap);
+    assert.ok(r.offered, `he waits ${gap} px past its far end: offered on its first arrival`);
+    assert.ok(r.home, `${gap} px: then it goes home, the lane clear`);
+    assert.ok(!r.touched, `${gap} px: never onto him`);
+  }
+  const far = firstTrip(400);
+  assert.ok(!far.offered && far.turnedBare && far.home, 'at 400 px it turns at its far end and goes home, as before');
+  // planted: the far-end rule out: at 150 and 280 (outside its reach) it turns and leaves him waiting (RED)
+  for (const gap of [150, 280]) assert.ok(planted('farOffer', -999, () => !firstTrip(gap).offered), `planted: ${gap} px, never offered`);
+  // (walking up while it pauses at the far end: it offers then)
+  const pausing: TrolleyState = { x: TR.x0, dir: -1, phase: 'turn', t: 0.1, seat: 0 };
+  const late = run(TR, pausing, 1, (_s, t) => ({ mid: t < 0.2 ? TR.x0 - 700 : TR.x0 - TROLLEY.half - 200 }));
+  assert.ok(late.some((q) => q.phase === 'offer'), 'he walks up while it pauses at the far end: it offers');
 });
 
 test('home: it never comes out while he is within reach of its mouth; clear of it, out it comes', () => {

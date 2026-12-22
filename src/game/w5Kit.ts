@@ -239,13 +239,19 @@ export const TROLLEY = {
   half: 19,
   /** how high over its floor he may be and still be "on its floor" for its politeness (px): up to a double jump's rise over its top */
   band: 260,
-  /** the offered seat, from the art's seat box (trolleyOffer.seat): its width (42.2), its top over the floor (72 - 36.4 = 35.6: the cushion
-   *  on its brass footplate, a soft STEP he hops onto, over the lip's hoist), how far it reaches past the cart's end (the offer frame grows
-   *  19.6 that way), and so how far it runs in under the tray's end (22.6: there the cart is open, he sits tucked under it) */
+  /** the offered seat, from the art's seat box (trolleyOffer.seat): its width (42.2), its top over the floor (72 - 44 = 28: the cushion's
+   *  painted top, MEASURED on the sheet (w5Props2Data.ts); a soft STEP he hops onto, over the lip's 26 px hoist), how far it reaches past
+   *  the cart's end (the offer frame grows 19.6 that way), and so how far it runs in under the tray's end (22.6: there the cart is open, he
+   *  sits tucked under it) */
   seatW: TO.seat.w,
   seatUp: TO.drawH - TO.seat.top,
   seatOut: TO.foldedX,
   seatUnder: TO.seat.w - TO.foldedX,
+  /** on its seat (standing or sat) he is DRAWN this far down into the cushion (px; as his feet go into a soft bed): never his body */
+  seatSink: 3,
+  /** at the FAR end of its stretch, before it turns: he is on its floor ahead of it within this much bark (px), so it offers there. A
+   *  patient child waiting just outside its reach (the lead, 5-83, waiting as Dot says: 40 px outside it) is offered on its first arrival */
+  farOffer: 300,
   /** bark it needs between him and its end, past the seat's reach, to offer it (px): closer than that (he walked up to it while it paused
    *  at a turn), it holds still with its seat folded: the seat never folds out onto him */
   seatRoom: 4,
@@ -354,13 +360,20 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
     Object.assign(s, { phase: 'offer', t: 0, seat: dir });
     offered = true;
   };
+  // (at its far end, facing out: he is on its floor ahead of it within farOffer (not on its top, not over it))
+  const farOffer = () => {
+    if (s.dir === tr.home || s.x !== fx || !near || inp.onTop || !ahead(s.x, s.dir) || trolleyGap(s.x, inp.mid, s.dir) >= T.farOffer) return;
+    offer(s.dir);
+  };
   if (s.phase === 'home') {
     if (s.t >= T.park && !mouthBusy(tr, inp)) {
       Object.assign(s, { phase: 'roll', t: 0, dir: -tr.home });
       rolled = true;
     }
   } else if (s.phase === 'turn') {
-    if (s.t >= T.turn) {
+    // (pausing at the far end: he walks up to wait there, it offers)
+    farOffer();
+    if (s.phase === 'turn' && s.t >= T.turn) {
       Object.assign(s, { phase: 'roll', t: 0, dir: -s.dir });
       rolled = true;
     }
@@ -386,10 +399,14 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
       dx = nx - s.x;
       s.x = nx;
       if (s.x === end) {
-        // (home: in, out of his lane; never with him on its top, it waits at the mouth till he steps off. The far end: a pause, then back)
+        // (home: in, out of his lane; never with him on its top, it waits at the mouth till he steps off. The far end: a pause, then back,
+        //  unless he is waiting on its floor ahead of it within farOffer: then it offers there first)
         if (towardHome) {
           if (!inp.onTop) Object.assign(s, { phase: 'home', t: 0 });
-        } else Object.assign(s, { phase: 'turn', t: 0 });
+        } else {
+          Object.assign(s, { phase: 'turn', t: 0 });
+          farOffer();
+        }
       }
     }
   }
@@ -405,11 +422,12 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
 export type HopPropKind = 'pot' | 'rug' | 'cup';
 /** each prop's size as drawn (px, beside Pokey's 89) and whether its top is soft ground */
 export const HOP_PROP: Record<HopPropKind, { w: number; h: number; soft: boolean }> = {
-  // (the art sets the sizes: w5-props2.webp's pot 62x35.7, cup 41.3x34; the rolled rug 92x39.9 drawn sunk 3 px into the ground, so its
-  //  top is 36.9 over the floor)
-  pot: { w: W5B_FRAMES.pot.drawW, h: W5B_FRAMES.pot.drawH, soft: false },
-  rug: { w: W5B_FRAMES.rugA.drawW, h: W5B_FRAMES.rugA.drawH - 3, soft: true },
-  cup: { w: W5B_FRAMES.cup.drawW, h: W5B_FRAMES.cup.drawH, soft: false },
+  // (the art sets the sizes: w5-props2.webp's pot 62x35.7 and cup 41.3x34, drawn 1 px into the ground line; the rolled rug 92x39.9 drawn
+  //  sunk SOFT_SINK. Each top is where his feet read on the painting at his middle (the art's standTop, MEASURED: w5Props2Data.ts): the pot
+  //  32.7 over the floor, the cup 28, the rug 30.9 (its two takes' 7 and 5, met at 6))
+  pot: { w: W5B_FRAMES.pot.drawW, h: W5B_FRAMES.pot.drawH - 1 - W5B_FRAMES.pot.standTop, soft: false },
+  rug: { w: W5B_FRAMES.rugA.drawW, h: W5B_FRAMES.rugA.drawH - 3 - (W5B_FRAMES.rugA.standTop + W5B_FRAMES.rugB.standTop) / 2, soft: true },
+  cup: { w: W5B_FRAMES.cup.drawW, h: W5B_FRAMES.cup.drawH - 1 - W5B_FRAMES.cup.standTop, soft: false },
 };
 /** soft pieces are drawn this far INTO the ground line (px; the art's sinkPx) */
 export const SOFT_SINK = 3;

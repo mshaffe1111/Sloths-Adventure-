@@ -309,6 +309,13 @@ export class W5Play {
     return this.onSoftNow;
   }
   private onSoftNow = false;
+  /** he stands or sits on a trolley's seat this frame */
+  private onTrolleySeat = false;
+  /** how far down to DRAW him this frame (px; never his body): on a trolley's seat he is drawn into the cushion (w5Kit.ts TROLLEY.seatSink,
+   *  the lead 12-21: he floated over it). engine.ts adds it to his drawing's shift with the wobble */
+  get drawSink(): number {
+    return this.onTrolleySeat && !!this.player?.grounded ? TROLLEY.seatSink : 0;
+  }
   /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
   get held(): boolean {
     return this.soft.phase !== 'free';
@@ -395,12 +402,14 @@ export class W5Play {
 
     // THE POLITE TROLLEYS (w5Kit.ts stepTrolley): rolling to and fro; toward him it stops within reach and offers its seat (soft ground,
     // the rule below), then goes home; on its top it carries him. Its body and seat platforms follow its state (placeTrolleys)
+    this.onTrolleySeat = false;
     (w5.trolleys ?? []).forEach((tr, i) => {
       const st = this.trolleySt[i];
       const mid = heroMid(p), feet = heroFeet(p);
       const onTop = p.grounded && !p.climbing && st.phase !== 'home' && Math.abs(feet - (tr.y - TROLLEY.h)) <= 2 && mid > st.x - 12 && mid < st.x + TROLLEY.w + 12;
       const sp = trolleySeat(tr, st);
       const onSeat = (seatOut(st) && p.grounded && mid >= sp.x0 - 6 && mid <= sp.x1 + 6 && Math.abs(feet - sp.y) <= 3) || (this.soft.phase !== 'free' && !!this.seat && this.seat.span.y === sp.y && this.seat.span.x0 === sp.x0);
+      if (onSeat && p.grounded) this.onTrolleySeat = true;
       const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat }, dt);
       this.trolleySt[i] = r.s;
       if (onTop && r.dx) p.x += r.dx;
@@ -811,7 +820,9 @@ export class W5Play {
     const w5 = this.w5;
     const p = this.player;
     for (const d of w5.decor ?? []) if (d.front && d.x > view.x0 - d.w && d.x < view.x1 + d.w) this.decor(ctx, d, t);
-    if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y, this.silk, t);
+    // (on a trolley's seat the silk's pale splat under his feet is not drawn: it stuck out past the cushion into the air, the lead 12-21;
+    //  Pokey's painted sleepy frames replace that look later)
+    if (p) drawSilkOnPokey(ctx, p.x + this.wobble(t), p.y + this.drawSink, this.silk, t, !this.onTrolleySeat);
     if (p && this.sleepy > 0) drawSleepyOnPokey(ctx, p.x, p.y, this.sleepy / Math.max(0.1, this.sleepyFor), t);
     for (const s of w5.spiders ?? []) {
       const e = this.enemies.find((q) => q.id === s.id);

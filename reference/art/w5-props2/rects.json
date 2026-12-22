@@ -160,7 +160,8 @@
    "seat": {
     "x": 0.0,
     "w": 42.2,
-    "top": 36.4
+    "top": 44.0,
+    "top_note": "ENG-W5B 12-21 (the lead played 5-83: he floated ~10 px over the cushion): was 36.4, empty air; the cushion top measured on the sheet (first alpha>=128 pixel per column over the seat, cols 3-17) is 43.0-44.7, so 44.0"
    }
   },
   {

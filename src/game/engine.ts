@@ -9735,12 +9735,14 @@ export class GameEngine {
     // Render Hero Sloth
     heroClipsLive(true);
     // (and in World 5 a wobble while he pulls against the silk on him: w5Play.ts wobble)
+    // (and on a World 5 trolley's seat, drawn down into the cushion: w5Play.ts drawSink)
     const vs = drawnOff(this.vineSettle, this.player.x, this.player.y, this.player.climbing);
     const drawOff = (this.mc ? this.meecaOff : this.wallOff) + (this.w5?.wobble(this.gameTime) ?? 0) + vs.x;
-    const shiftOff = Math.abs(drawOff) > 0.3 || Math.abs(vs.y) > 0.3;
+    const drawDy = vs.y + (this.w5?.drawSink ?? 0);
+    const shiftOff = Math.abs(drawOff) > 0.3 || Math.abs(drawDy) > 0.3;
     if (shiftOff) {
       ctx.save();
-      ctx.translate(drawOff, vs.y);
+      ctx.translate(drawOff, drawDy);
     }
     // carrying, throwing or setting down: Matt's carry poses (puzzlePlay.ts drawPokey)
     // (Meeca's stage: her own sheet draws her carrying, in the chair and on the silk: meecaArt.ts meecaPose)
