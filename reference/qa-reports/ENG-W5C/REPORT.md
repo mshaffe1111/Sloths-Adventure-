@@ -1,7 +1,7 @@
 # ENG-W5C: 5-2's pieces, THE POLITE CHAIRS (branch t-eng-w5c, base 8b4c8a2d0)
 
-**STATE:** @@STATE@@
-**EXACT NEXT STEP:** @@NEXT@@
+**STATE:** DRAFT at 10:12 AM ET. All five toys built and pushed; candidate final code head 32a5a4dfbe56f0f0d7b15a224d92264c7689dd23. Its bar is still running (table below).
+**EXACT NEXT STEP:** finish the bar on 32a5a4dfb (lock over 102 stages, drawcheck on 5-60..5-64, the 260 touched test files), shoot the final stills, fill this page.
 
 ## For the level builder (each piece, one row of data, its limits, what must never be set)
 All are rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); the maker THROWS on a bad one. Never change a piece's numbers per level.
@@ -33,10 +33,14 @@ back beside the path for good. It never moves while he is in the air near it, on
 Two rulings of mine inside the brief, told to the lead: pushing against the wood inside a seat counts as "stopped" (so walking into the front
 sits him), and the second sit in one dining seat pops him onto the FAR back, on his way.
 
-## The bar, all at 0343e473ebfb795be10674778bb329a26aab3fb1 unless a line says otherwise
+## The bar, all at 32a5a4dfbe56f0f0d7b15a224d92264c7689dd23 unless a line says otherwise
 | bar line | result | log (logs/) |
 |---|---|---|
-@@BAR@@
+| toy bar: 5-60..5-64, every bot, both settings, seeds 1-12 | 540 runs, bad 0 (108 a toy; rescues 0, lives 0, hits 0, inside 0, strayed 0) | pushed with the final report |
+| tsc; generalitycheck | EXIT 0; PASS | pushed with the final report |
+| lock, 102 stages against the base | RUNNING | |
+| drawcheck on the toys | NOT RUN YET | |
+| touched test files (260; 7 gen2 bot files left to the join) | NOT RUN YET | |
 
 **Planted, each RED as planted:** the pocket rule out (shut in), the once-a-stretch rule out (caught again), a slow walker (they come), no restart
 (states differ), the stump rule out (fills with his back turned), the dining count forgotten (near back again), backs over any jump (boxed in), the
@@ -47,7 +51,7 @@ ladder chair arrives in all 108 bot runs on 5-64 (seeds 1-12, both settings; 19.
 pairs of starts a setting; from the floor 0 of 198 jumps make 206 or 236 on Normal. (3) Wood against soft: the stills.
 
 ## Pictures (390x844 and 844x390 at 2x)
-@@PICS@@
+Working stills only so far, in wip/ (each shot before the final head). The final set is NOT SHOT YET.
 
 ## What changed
 - New: `src/game/w5Chairs.ts` (rules: CHAIRS :23, LADDER :73, newStretch :179, stepChairs :242, DINING :392, chairFaults :433, diningFaults :472);
@@ -56,18 +60,21 @@ pairs of starts a setting; from the floor 0 of 198 jumps make 206 or 236 on Norm
 - Hook lines, each marked ENG-W5C: `lay.ts` (rows :884, faults :1422), `w5Play.ts` (:235, :277, :326, :434, :443, :454, :497, :753, :841, :866), `w5Kit.ts`
   (extras, the two lines), `w5Lines.ts`, `dotTips.ts`, `engine.ts:11699` (dust, thup), `bounceArt.ts` (a cushion paints itself), `w5Art.ts` (drawW5Part),
   `threadFixtureStage.ts:385`, `tools/inspect/firsttimer.ts` (CHAIR_SKILL, ladderPad, chairLook).
-- `w5Play.ts:841` draws threads instead of the silk wrap in THIS lane's seats only (the lead's ruling 12-22); every other soft piece is unchanged.
+- **The sit look, every soft piece in the world** (the lead's rulings 12-22; new replaces old): held in a seat he is drawn in his painted low crouch,
+  eyes shut (`heroStandard.ts` stdPick, 'duck'), sunk in (chair 10 px, trolley 3 as before, beds and the rest 4), with four threads over his lap that
+  snap one by one as he wiggles (`w5ChairsLook.ts` drawLapThreads, called from `w5Play.ts` drawFront). The silk wrap's drawing (drawSilkOnPokey) is
+  deleted. The rule (SOFT, stepSoft) is untouched. No W5A test named the wrap; `w5Draw.test.ts` now holds the new look (two checks).
 
 ## Owed
 - **Art:** every frame is a STAND-IN from the two painted World 5 sheets (the backs are tree-trunk pieces, the seats the trolley's cushion, the
   tabletop the lace board). Painted frames drop in by name in FRAMES: followStand, followBow, followHop, followFreezeA/B/C, followCard,
   followSeatFront, back (56/84/112 tall), trapSeat, trapSeatFront, tableTop, tableLeg, bounceCushion, bounceCushionSquash, lapThread. The three
-  freezes are leans of one picture until then. Pokey's own sleepy sit frame is still W5A's owed one ('blink' stands in).
-- **Words:** a cushion has no lesson of its own (5-1's bloom teaches the bounce); asked the lead 9:59 AM.
+  freezes are leans of one picture until then. Pokey's own sleepy sit frame is still W5A's owed one (his painted crouch stands in, by the lead's ruling).
+- **Words:** none. A cushion bounce has no line of its own, by the lead's ruling (5-1's bloom taught it).
 - **The join:** the gen2 bot files not run here, listed in logs/gen2-bots-not-run.txt.
 
 ## Found, not mine
-@@FOUND@@
+Nothing so far; the touched tests have not run yet.
 
 ## Learned
 - A chair that can block the road must not sit him twice: the bots showed 18 and 22 sits in a row before the rule. Run the slow child bot first.
@@ -75,4 +82,4 @@ pairs of starts a setting; from the floor 0 of 198 jumps make 206 or 236 on Norm
 - `RealPlay.stand` over 260 px is a respawn (W5Play.calm): a test that needs a piece's memory places him by hand.
 
 ## Hours
-Start line 9:27 AM ET. @@HOURS@@ Cost: get_session gives no figure.
+Start line 9:27 AM ET. Still open at 10:12 AM ET. Cost: get_session gives no figure.
