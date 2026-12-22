@@ -128,6 +128,7 @@ test('the tug: still by the ribbon about 0.8 s and Dot does it, once; from ANY s
     assert.ok(tugOut(r.s) && (r.x + HALF <= d.x0 || r.x - HALF >= d.x1), `x ${x}: clear of it at ${r.x.toFixed(0)}`);
     assert.ok(r.pulledAt < TUG.ask + TUG.look + TUG.fly + TUG.yank + 0.6, `x ${x}: in ${r.pulledAt.toFixed(2)} s`);
   }
+  // (watched 8.5 s, not 12, since the 10 s rule: accepted by the lead, 12-22 1:31 PM ET)
   assert.equal(tug(G, G.x + TUG.reach + 5, {}, TUG.alone.normal - 0.5).pulls, 0, 'not from further off (until she does it unasked)');
 });
 test('planted: the ease taken out: from a spot in its way the drawer waits and he is never freed of the wait (RED), and he pushing into it is never hit', () => {
