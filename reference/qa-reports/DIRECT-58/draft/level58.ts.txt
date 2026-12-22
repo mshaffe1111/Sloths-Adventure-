@@ -95,22 +95,24 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   // (the laugh: it shuffles after him to the rim, and stops)
   b.chairs = [{ x0: 330, x1: 510, floor: Y(620), at: [400], id: 'rim' }];
   petal(300, 620); petal(560, 620); petal(650, 690, 90); petal(860, 690); petal(950, 760, 90);
+  /** a hop on the low road: a deep little hole with a step out of it (it costs nothing), a petal over it; `y` the ground on both sides */
+  const hole = (x0: number, w: number, y: number) => { const m = x0 + Math.round(w * 0.6); floor(x0, m, y + 170); floor(m, x0 + w, y + 85); petal(x0 + w / 2, y, 110); };
   // two roads: a bough over, its hollow under
-  shelf(1340, 1720, 735); shelf(1810, 2080, 705); floor(1260, 2160, 921); floor(2160, 2460, 825);
-  petal(1290, 760, 110); petal(1430, 735); petal(1600, 735); petal(1765, 735, 120); petal(1950, 705); petal(2120, 760, 70);
-  petal(1500, 921); petal(1700, 921); petal(1900, 921); petal(2300, 820);
+  shelf(1340, 1720, 735); shelf(1810, 2080, 705); floor(1260, 1640, 921); floor(1640, 1690, 838); hole(1690, 150, 838); floor(1840, 2160, 838); floor(2160, 2460, 825);
+  petal(1290, 760, 110); petal(1430, 735); petal(1600, 735);  petal(1950, 705); 
+  petal(1500, 921); petal(1950, 838); petal(2300, 820);
   // bark steps over a gentle dip, no two hops alike: a miss is the low road
   [[2530, 800], [2700, 815], [2850, 785], [3030, 830], [3190, 822]].forEach(([at, y], i) => { shelf(at - 42, at + 42, y); petal(at, y, i % 2 ? 60 : 84); });
-  floor(2460, 3205, 990); floor(3205, 3285, 945); floor(3285, 3360, 900); floor(3360, 3700, 860); flag(3420, 860); petal(3600, 860);
+  floor(2460, 2770, 990); hole(2770, 150, 990); floor(2920, 3205, 990); floor(3205, 3285, 945); floor(3285, 3360, 900); floor(3360, 3700, 860); flag(3420, 860); petal(3600, 860);
   x = 3700; b.x1 = x;
 
   // 2 THE FIRST BREATH, over solid ground
   beat('2 the first breath');
   // (a hop over a small deep dip, with a step out)
-  floor(3700, 3790, 1085); floor(3790, 3850, 1000); floor(3850, 4000, 920); floor(4000, 5165, 1070); floor(5165, 5240, 1000); floor(5240, 5580, 930); flag(5420, 930);
+  floor(3700, 3790, 1040); floor(3790, 3850, 950); floor(3850, 4000, 862); floor(4000, 5165, 1070); floor(5165, 5240, 1000); floor(5240, 5330, 930); hole(5330, 130, 930); floor(5460, 5580, 930); flag(5510, 930);
   const arch = [930, 900, 875, 875, 905, 935];
   flower(4615, 1070, arch.map((y, i) => step(4140 + 190 * i, y, 'b')));
-  arch.forEach((y, i) => petal(4140 + 190 * i, y, 78)); petal(3775, 920, 100); petal(5320, 930);
+  arch.forEach((y, i) => petal(4140 + 190 * i, y, 78)); petal(3775, 860, 110);
   x = 5580; b.x1 = x;
 
   // 3 ONE FLOWER: an arch in its light; then a dip that begins with a wait for the dark
@@ -242,14 +244,14 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   wave([['llb', [762, 708, 654], 648], [easy ? 'sbb' : 'ssb', [602, 550, 504]]], 804, easy ? APART : 200);
   // (Easy's hops are shorter: its bank begins where Normal's does)
   if (easy) { floor(x, x + 180, 508); x += 180; }
-  road(340, 508, 60); petal(x - 180, 508);
+  road(200, 508, 60); petal(x - 80, 508);
 
   // 8 WHERE SHE STOPPED
   beat('8 where she stopped');
-  road(320, 443, 300); petal(x - 200, 443);
+  road(270, 443, 250); petal(x - 150, 443);
   marks.carving = x + 170;
   b.carvings = [{ x: marks.carving, floor: Y(483), warn: 'look' }];
-  road(700, 483); road(320, 455); road(760, GREAT);
+  road(640, 483); road(320, 455); road(760, GREAT);
   // (the last petal before the walk, far enough back that its +100 is gone by his first step: nothing shows in the walk)
   petal(x - 200, GREAT);
   marks.flower = x - 330; marks.lip = x;
@@ -263,10 +265,10 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   flower(marks.flower, GREAT, Array.from({ length: n }, (_, i) => ({ x: marks.lip + 50 + i * 100, y: Y(GREAT - up * i), w: 100 })), { follow: true });
   x += n * 100;
   const top = GREAT - up * (n - 1);
-  road(420, top, 60); petal(x - 370, top); road(260, top - 60); road(500, top - 120);
+  road(180, top, 90); petal(x - 130, top); road(110, top - 60); road(170, top - 120);
 
   for (const q of beats) for (const k of ['petals', 'flags', 'moons', 'says', 'hearts'] as const) if (!q[k]!.length) delete q[k];
-  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(620) }, exit: { x: x - 220, floor: Y(top - 120) }, beats } as DirectLayout, marks };
+  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(620) }, exit: { x: x - 80, floor: Y(top - 120) }, beats } as DirectLayout, marks };
 }
 const N = build58('normal'), E = build58('easy');
 export const MARKS_58: Record<Setting, Marks58> = { normal: N.marks, easy: E.marks };
