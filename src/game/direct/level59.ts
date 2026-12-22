@@ -62,6 +62,12 @@ const standIn = (name: string, door: number, steps: ReadonlyArray<[number, numbe
   },
 });
 
+/** the level's lines, the lead's words, each held here only (they move to dotLinesData.ts, `say.5-9.*`, with the level's place in the registry) */
+export const LINES_59 = {
+  /** the long leap, where it is learned (the lead, 12-22 11:31 AM): a must, once, on both settings */
+  leap: 'Jump, jump, then hold the leaf.',
+} as const;
+
 /** THE STAIRWELL (PLAN.md, plan/stairwell.jpg): where each stretch stands, its left side and its height over the foot. He climbs right to the first
  *  landing, back left over his own head, up the vine, out through a ceiling, and on up to the last table */
 export const WELL = {
@@ -136,6 +142,8 @@ export function build59(s: Setting, only?: readonly string[], pieces: Record<str
     name: 'the leap, learned', x0: 2640, x1: 3290,
     floors: [t(2640, 2800, 2061, 160), t(2800, 2880, 1981, 230), t(2880, 3130, 1901, 150), g(3130, 3290, 2121)], flags: [flag(2720, 2061)],
     petals: [[2850, 2190], [2930, 2235], [3010, 2240], [3090, 2205]].map(([x, up]) => ({ x, floor: y(up), n: 1 })),
+    // (only at this height: the first turn passes under this same x, 1,100 px below)
+    says: [{ x: 2665, text: LINES_59.leap, warn: true, band: [y(2061) - 40, y(2061) + 10] }],
   });
   at('empty');
   beats.push({ name: 'the golden post', x0: 3730, x1: 4210, floors: [g(3730, 3970, 2121), g(3970, 4210, 2161)], flags: [flag(3800, 2121)] }); // (the post at WELL.post, 280 px on: two rests stand 260 apart at least)
