@@ -11706,6 +11706,7 @@ export class GameEngine {
       place: (x, y, o) => this.roomPlace(x, y, o),
       say: (text) => this.guide(text, 3.6, { who: 'Dot', laid: true }),
       miss: (why) => this.w5!.miss(why),
+      moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); },
       // ── /ENG-W5H ──
       sfx: (kind) => {
         if (sound.playPuzzle(kind)) return;

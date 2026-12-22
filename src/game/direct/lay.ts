@@ -51,7 +51,7 @@ import { clawFaults, type ClawRow } from '../clawHold.ts';
 import { MEECA_WARNINGS } from '../meecaLines.ts';
 import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
 // ── ENG-W5H ──
-import { layMoons, moonFaults, type Moon, type MoonRow } from '../w5Moon.ts';
+import { layMoons, moonFaults, moonMomentNames, type Moon, type MoonRow } from '../w5Moon.ts';
 import { roomFaults, type CrowdRow, type RoomRow, type RoomsRow } from '../w5Rooms.ts';
 // ── /ENG-W5H ──
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
@@ -279,6 +279,16 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' 
   easy?: GaitDef['easy'];
   closing?: Giant['closing'];
 }
+/**
+ * THE MOMENTS A LEVEL'S ROWS PUBLISH, one namer a piece (ENG-W5E, the lead 12-22): each reads the beats and names the moments its rows will push to
+ * the engine's list in play (engine.ts moments), so a line may wait on one of them (Say.on) and on no other. A new piece with moments adds ONE LINE
+ * here: its own function, from its own file. (The wants' names come from the level's want rows, beside these.)
+ */
+const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]> = [
+  moonMomentNames, // the breathing valley: 'moon:light-gone' (w5Moon.ts, ENG-W5H)
+  (beats) => knotMomentNames(beats), // Dot's knots
+];
+
 export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's wants publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...), its `x` a floor. Checked: a name no want here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
 
 /** one beat of the level: its name, its stretch, and everything that stands in it */
@@ -836,7 +846,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the level's wants, and every moment they can publish: what a line may be about, or wait on (Say.about, Say.on))
   const levelWants = L.beats.flatMap((b) => b.wants ?? []);
   // (and every named knot's moments: a snag's catch, a knot freed; netLay.ts knotMomentNames)
-  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...knotMomentNames(L.beats)]);
+  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...MOMENT_NAMERS.flatMap((names) => names(L.beats))]);
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});

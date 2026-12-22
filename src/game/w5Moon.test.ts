@@ -18,7 +18,7 @@ import { DT, RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
-import { MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
+import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -219,7 +219,13 @@ for (const s of BOTH) {
       assert.equal(n, 3);
       assert.ok(at[1] - at[0] > 0.5 && at[2] - at[1] > 0.5, `one by one: ${at}`);
       assert.ok(close < 90, `he came close to his face (${close.toFixed(0)} px)`);
-      run(sim, 20);
+      const moments = (sim.e as unknown as { moments: string[] }).moments;
+      let gone = -1, told = -1;
+      run(sim, 20, () => ({}), () => {
+        if (gone < 0 && !m.flicker(i, view, sim.p)) gone = sim.t;
+        if (told < 0 && moments.includes(MOON_MOMENT.gone)) told = sim.t;
+      });
+      assert.ok(gone > 0 && Math.abs(gone - told) < 0.07, `the moment comes as he goes (gone ${gone.toFixed(2)}, told ${told.toFixed(2)})`);
       assert.equal(lit(), 3, 'they stay');
       assert.equal(m.flicker(i, view, sim.p), null, 'he has gone');
       w5.calm();
@@ -284,6 +290,19 @@ for (const s of BOTH) {
     });
   });
 }
+
+test("a line may wait on the small light gone: said then and not before; refused in a level with no dark flower", () => {
+  const with_ = (L: DirectLayout) => { L.beats[0].says = [{ x: 300, text: 'Now.', story: 'Pokey', on: MOON_MOMENT.gone }]; return L; };
+  onToy(WALKON_TOY, (s) => with_(walkOnToyLayout(s)), 'normal', (sim, w5) => {
+    const m = w5.moon!, i = m.moons.findIndex((q) => q.dark), said = () => sim.said.some((q) => q.text === 'Now.');
+    sim.stand(m.moons[i].steps[0].x - 160, 900);
+    run(sim, flickerGone(3) - 0.5);
+    assert.ok(!said(), 'not while he is there');
+    run(sim, 12);
+    assert.ok(said(), 'and then it is');
+  });
+  assert.throws(() => onToy(MOON_TOY, (s) => with_(moonToyLayout(s)), 'normal', () => 0), /moon:light-gone/);
+});
 
 test('PLANTED: the walk on with its light held back (no reach ahead, no sure step): he runs into the dark and falls, RED', () => {
   onToy(WALKON_TOY, walkOnToyLayout, 'normal', (sim, w5) => {

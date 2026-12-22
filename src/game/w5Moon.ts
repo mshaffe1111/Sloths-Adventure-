@@ -307,6 +307,12 @@ export const followDir = (m: Pick<Moon, 'x' | 'steps'>): 1 | -1 => (m.steps.redu
 
 /** the firefly's one close pass, on its own clock (s since it came), or not yet */
 export interface DarkState { t: number; lit: number }
+/** how long after she comes near the first step Flicker has gone (s), for `n` steps */
+export const flickerGone = (n: number): number => DARK5.come + DARK5.face + n * DARK5.step + DARK5.stay + DARK5.off;
+/** the moments a level's moonflowers publish, by its rows (lay.ts MOMENT_NAMERS), so a line may wait on one: the small light has come, lit
+ *  the way and gone */
+export const MOON_MOMENT = { gone: 'moon:light-gone' } as const;
+export const moonMomentNames = (beats: ReadonlyArray<{ moons?: readonly MoonRow[] }>): string[] => (beats.some((b) => b.moons?.some((m) => m.dark)) ? [MOON_MOMENT.gone] : []);
 /** a great flower's light: the edge it has reached (world x), and when each step opened (the piece's clock; -1 not yet) */
 export interface FollowState { front: number; opened: number[]; walking: boolean }
 
@@ -318,6 +324,8 @@ export interface MoonHost {
   /** the platform he stands on */
   standing?: number;
   sfx(kind: 'ring' | 'free'): void;
+  /** a moment of play a story line can wait on (lay.ts Say.on) */
+  moment?(id: string): void;
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -471,7 +479,9 @@ export class W5Moon {
       if (Math.abs(p.x - f.x) < DARK5.near + f.w / 2 && Math.abs(p.y - f.y) < 260 && p.grounded) d.t = 0;
       return;
     }
+    const was = d.t, gone = flickerGone(m.steps.length);
     d.t += dt;
+    if (was < gone && d.t >= gone) h.moment?.(MOON_MOMENT.gone);
     const n = Math.min(m.steps.length, Math.floor((d.t - DARK5.come - DARK5.face) / DARK5.step));
     while (d.lit < n) {
       const pl = this.plat.get(m.steps[d.lit].bark!);
