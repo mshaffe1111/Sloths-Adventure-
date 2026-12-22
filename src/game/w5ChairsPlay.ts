@@ -215,6 +215,13 @@ export class ChairsPlay {
     drawLapThreads(ctx, x, y, silk, SOFT.wiggles - s.wig, sinceTug);
   }
 
+  /** what Dot's card must leave clear: every chair in view (W5Play.keepOuts) */
+  keepOuts(view: { x0: number; x1: number }, out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
+    (this.rows.followers ?? []).forEach((row, s) => {
+      for (const c of this.st[s].chairs) if (c.x + 46 > view.x0 && c.x - 46 < view.x1) out.push({ x0: c.x - 46, y0: row.y - 116, x1: c.x + 46, y1: row.y + 4 });
+    });
+  }
+
   /** the cards held out near him, for W5Play to draw as it draws a table's */
   cards(p: PlayerState): Array<{ x: number; y: number; card: string }> {
     return (this.rows.followers ?? []).flatMap((row, s) => (row.card ? [{ x: this.st[s].chairs[row.at.length - 1].x, y: row.y, card: row.card }] : [])).filter((c) => Math.abs(c.x - p.x) < 320);

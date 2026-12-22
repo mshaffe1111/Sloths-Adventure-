@@ -113,7 +113,8 @@ export function drawSeatFront(ctx: CanvasRenderingContext2D, x: number, b: numbe
  *  by one as he wiggles (`left` of them; the one just gone springs apart for a moment). The only sit look that needs no seat: any soft
  *  ground could wear it (w5Play.ts drawFront) */
 export function drawLapThreads(ctx: CanvasRenderingContext2D, x: number, y: number, silk: number, left: number, sinceTug: number): void {
-  const T = [{ up: 13, w: 52, rot: 0.1 }, { up: 21, w: 48, rot: -0.14 }, { up: 29, w: 46, rot: 0.07 }, { up: 36, w: 42, rot: -0.09 }];
+  // (under his chin as he sits low: his painted crouch is 70 px tall, his face from 34 up)
+  const T = [{ up: 9, w: 54, rot: 0.08 }, { up: 16, w: 52, rot: -0.12 }, { up: 23, w: 48, rot: 0.07 }, { up: 30, w: 44, rot: -0.08 }];
   T.forEach((q, i) => {
     const grown = Math.max(0, Math.min(1, silk * T.length - i));
     if (!grown) return;
