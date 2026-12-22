@@ -1,8 +1,8 @@
 # ENG-W5D: 5-3's pieces, the feast at bug size
 
-**STATE:** all nine pieces and LET IT BREAK built, tested, pushed. **Final code head 25e3524915d42448a390e8170f363914e5b8275c**; later commits hold only stills,
-logs, this page and two tests (8137ae600, ad6bca3e9). J4 (262b76e18) is merged in. The touched test files are still running.
-**EXACT NEXT STEP:** finish the 477 touched test files at this head.
+**STATE:** all nine pieces and LET IT BREAK built, tested, pushed. **Final code head c32405f32228e4242cc933c62e26f4caf9fbd35a**
+(release A takes 7b7e22dfeb17f04fd96a3d97e6e92d56623b9bbe, one drawing commit before it); later commits hold only stills, logs and this page. J4 (262b76e18) is merged in. Every check below has run; the four red files are red the same on J4 without my code.
+**EXACT NEXT STEP:** none for me. ENG-W5C takes the hash (release A: 7b7e22dfe with DIRECT-53's rows, t-direct-53 abe831783; J6 or later: c32405f32); then the paint under OWED.
 
 ## For the level builder (read first): each piece, one row of data, its limits, what must never be set
 All are rows on a `DirectLayout` beat (`w5Feast.ts` FeastBeat, laid by `layFeast`, checked by `feastFaults`: a bad row THROWS and says why).
@@ -33,19 +33,21 @@ Heights are the y of a top; `x` is a middle unless it says x0..x1. Never change 
   more: he comes off them with the leaf open and sails over a shorter one, under the table (DIRECT-53, REPORTED: 420 was too short on Normal).
 - **Icing** `icing: [{ pts: [{x,y}, ...] }]`: a slide, 4-7's rules (32 degrees at most, a floor meeting both ends; finish with a level stretch).
 - **Far table** `farTable: [{ kind: 'teapot', x: 500, floor: 1000, h: 340 }]` (fork, spoon, teapot, cup, cakes): never a floor. It stands behind the cloth or
-  cake laid under it by itself, a slope too, goes down out of sight by a real drop, and takes the colour of the sky being played; `floor` counts only where the feast laid no ground.
+  cake laid under it by itself, a slope too, and takes the colour of the sky being played; over a drop wider than about 0.6 of it its foot melts into the haze. `floor` counts only where the feast laid no ground.
+  They pass at 0.22 of his pace: keep one every 1500 to 2700 px of road, so NO SCREEN IS BARE (farSky.test.ts, every level with a far table, both settings, both ways up). Bare only where a LET IT BREAK
+  is in view: nothing within about 1650 px of its x, so he reads the arc on clear sky.
 - **Lessons a level takes as known** `known: ['soft', 'pads']` (top of the layout; any World 5 lesson of w5Kit.ts W5_TEACH): Dot leaves them unsaid there; a wrong name throws.
 Lessons (jelly, cookie, shell) come by themselves as the first of each comes into view.
 
-## The bar, all at 25e352491 (counts copied from logs/)
+## The bar, all at c32405f32 unless it says so (counts copied from logs/)
 | bar line | result | log |
 |---|---|---|
 | toys 5-65..5-69 and 5-96 x every bot x both settings x seeds 1-12 | `COUNTS` summed over 24 slices: runs 648 bad 0 (bad = no clean shrine, a life, a heart, a rescue, or a sniff in the air; on 5-96 Normal a fall into the drop is counted, not bad: hearts over 12 runs each: kid 4, child 14, middle 10, adult 0, expert 0; no life; Easy 0) | toybar-seeds1-12 |
 | the lock against J4 262b76e18 | `COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0` | lock-diff |
-| drawcheck, six toys, both ways | `played 12 of 12 asked`, `PASS (264 s)`; the whole frame: 31 to 59 pictures (limit 400); 3.5 to 5.5 screens (limit 7.5); 0 gradients | drawcheck-toys |
+| drawcheck, six toys, both ways | `played 12 of 12 asked`, `PASS (246 s)`; the whole frame: 31 to 59 pictures (limit 400); 3.5 to 5.5 screens (limit 7.5); 0 gradients | drawcheck-toys |
 | tsc, generalitycheck | `tsc EXIT 0`; `26 literals, 26 known`, `PASS` | tsc-generality |
-| my tests (w5Feast 12, feastPlay 18, feastRow 7, feastReach 9, heldThumb 11, and w5Soft 12) | 69 pass, 0 fail | touched |
-| test files importing a file I touched, one process each | RUNNING at 12:28 PM (477 files). At the head before, 3ad3d6aaf: 418 of 422 pass; the 4 red (padRide, groundStack, zones, validate) red the same on the untouched base | touched |
+| my tests (w5Feast, farSky, feastPlay, feastRow, feastReach, heldThumb, w5Soft, w5OwnRows) | 77 pass, 0 fail | my-tests |
+| test files importing a file I touched, one process each (at 287bc080a; only w5Feast.ts, w5FeastArt.ts, w5FeastLook.ts and tests changed after) | 92 files: 1148 tests pass, 4 fail (artUse, padsRow 5-73, rudeRow's tree, treeFold), each red on J4 too; the 22 that reach the feast's files run again at c32405f32: 21 green, artUse red | touched |
 
 **Asked for by name (feastPlay.test.ts, the real engine, Normal and Easy together):**
 - Jelly bridge from every start speed (0 to 285, walking, hopping, thumb on and off): 240 runs, 240 over, 0 fell between two.
@@ -74,7 +76,7 @@ first); the gold sparks of bounce after bounce held four gradients a frame (draw
   mossSlide.ts `look` and mossPiece.ts (an icing run is not drawn as moss); a sheet getter in w5Art.ts and puzzleArt.ts.
 - 5-9's rooms take the feast by one line in W5Play's constructor (ENG-W5JOIN's).
 
-## Pictures (104, 390x844 and 844x390 at 2x, `no page errors` on every toy run)
+## Pictures (111 with horizon/, 390x844 and 844x390 at 2x, `no page errors` on every toy run)
 (cookies, feast, cookierun and 5-3-shade at the final look; feast-gold and sniff at 24902ea51 and hill, jelly before that: older shade in their recesses.)
 pics-jelly, pics-hill, pics-cookies, pics-sniff, pics-feast, and pics-feast-gold (the feast under 5-3's sky), pics-cookierun and pics-5-3-shade. To play: `npx vite`, then `?fixture=jelly`, `hill`, `cookies`, `sniff`, `feast`, `cookierun`.
 **What looks rough:** every look but the beetle and the sniff cakes is a stand-in. Sugar is little cakes, the cookie a lace plate, jelly the glow mushroom's cap, the ribbon a strip of
@@ -86,11 +88,14 @@ the guide's own Dot glows). The dark squares at a pit's corners are ENG-STEPFOOT
 standing behind the ground they are over. 3. The cookie's card comes down as it breaks. 4. A pit under a cookie has a shadowed back wall, also while its floor is under the screen.
 5. The first laugh could be lost (DIRECT-53's real plays): bumping a cake and jumping used up "Pokey. No." unsaid. A sniff's line now counts only when Dot's guide reports
 it shown (`guideShown.ts`, the game's own rule: its card up 1.5 s); else the next cake says it again. Both red first, both settings (feastPlay.test.ts, the sniff).
-6. Painted far things will take the played sky's colour too (w5FeastArt.ts `haze`): paint them in plain colours. By a real drop they dip out of sight behind the ledge.
-   (A cloth hung under them was tried and thrown out: it made the drop look like solid table.)
+6. Painted far things will take the played sky's colour too (w5FeastArt.ts `haze`): paint them in plain colours. MY MISTAKE: I sank them by every real drop, judged on a toy
+   with one drop; 5-3 has 29, and half of it lost its feast (DIRECT-53 saw it). Undone (8df8d3a65). With ENG-LIGHT's mist only the one wide drop still showed a foot in the air: there it melts away (7b7e22dfe). Pictures: horizon/.
+   The lesson: judge a look on the real level, not on a toy; and a look that can empty a screen gets a test that counts screens (farSky.test.ts). It found 5-3 bare upright for his x 24564..25404
+   and 26064..27604: two rows for level53.ts sent to DIRECT-53 (fork 23300 to 24000, a cup at 27500), green with them.
 7. The recesses' flat dark box is now their own cake or cloth in a soft warm shade, deepest under the lip: one baked picture where the flat fill was. Shot on 5-3 itself: pics-5-3-shade.
 8. A THUMB STILL HELD WAS FORGOTTEN after a sniff (DIRECT-53), and after every beat that takes his steering. Cured in one place, engine.ts `giveBackThumb`: what a step takes of what he holds is given
    back as the frame ends. LIVE ON MAIN db5991b36 today: 5-M (its trap chairs, and sliding away from a carving trunk: 0 px) and 7-4 (no steering on the slide till he lifts).
+9. An upright line at the slide's top (the lead's eye): the icing's drips began again there and a sliver of background showed. One coat over the join now (c32405f32; horizon/slide-top-seam-before.png and -after.png).
 
 ## OWED
 1. **Paint**, dropped in by name in `w5FeastArt.ts` (FEAST_ATLAS): cubeA/B, cream, jellyA/B/C, jellyBig 240x96, cookie + cookieCrack1/2, crumbA/B/C, icingTop, beetleA/B, ribbonBow/Mid/Tail,
@@ -100,4 +105,4 @@ it shown (`guideShown.ts`, the game's own rule: its card up 1.5 s); else the nex
 3. **Dot's card:** `fly` waits behind any card already up; in 5-69 the cookie line held it till he was on the slope. In 5-3 keep the 8 s before the drop free of lines.
 
 ## Hours
-From 9:27 AM ET. Still open at 12:28 PM: the first hash was done at 11:53 AM, the rest is what the lead and DIRECT-53 asked after it.
+From 9:27 AM ET. Written 1:46 PM, 12-22: about 4 and a quarter hours, past the 4 h stop on the lead's word (12-22, after 1:24 PM) to finish the checks.
