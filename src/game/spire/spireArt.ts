@@ -10,7 +10,7 @@
 import { CRUMBLE_HOLD } from '../regrow.ts';
 import { canvas, drop, pic, type Pic } from './bake.ts';
 import { drawSpireFoot, solidY, warmSpireFoot } from './spireFoot.ts';
-import { circ, lipLimit, sliceWidth, stripU, type SpireSpec } from './spire.ts';
+import { circ, joinLedges, lipLimit, sliceWidth, stripU, type SpireSpec } from './spire.ts';
 
 /** the baked pictures' scale (px of picture per world px): q0 draws at 2x */
 const TS = 2;
@@ -22,8 +22,8 @@ export const LEDGE_LOOK = { name: 'stone', crumbleTip: 'lesson.crumble.stone' } 
 export const FAR_LIGHT = { tint: 'rgb(28, 46, 72)', alpha: 0.3, fallsOut: 110 } as const;
 /** a ledge's drawn face (world px): its top band and its full height under its floor line */
 export const LEDGE_FACE = { top: 9, h: 46 } as const;
-/** how many shades of the ledge picture (lit at the front, dimmer to the edges) */
-const LEDGE_SHADES = 10;
+/** the ledges' shade: none at the front, this strong at the rock's edge and all round the back; and how much darker a crumbling one is as it goes */
+const LEDGE_DARK = 0.585, GOING_DARK = 0.13;
 /** the camera looks down on the spire this much (radians): a ring's sides stand higher on the screen than its front, so the stone
  *  courses and the ledges bow round it (the round read). At the front, where he stands, it moves nothing */
 export const SPIRE_TILT = 0.16;
@@ -38,7 +38,7 @@ export interface SpireLedge { x: number; y: number; width: number; type?: string
 /** a crumbling ledge's shake while it goes (world px at its worst) and the engine's hold when it names none (s; engine.ts) */
 const CRUMBLE = { shake: 1.6, hold: CRUMBLE_HOLD } as const;
 
-interface Baked { r: number; c: number; rows: number; rock: Pic; shade: Pic; crown: Pic | null; ledges: Pic[] | null }
+interface Baked { r: number; c: number; rows: number; rock: Pic; shade: Pic; crown: Pic | null; ledges: Pic[] | null; lipShade: Pic }
 let baked: Baked | null = null;
 
 /** the painted pictures (the lead's re-cut 12-19, reference/art/hf48v/cut/README-49.md; src/assets/w4-49), at TS (2x):
@@ -129,7 +129,8 @@ function bakeCrown(c: number): HTMLCanvasElement | null {
   return cv;
 }
 
-/** the ledge lip, its three parts side by side [capL | mid | capR] (LIP gives where), one copy per shade (null until they are in) */
+/** the ledge lip, its three parts side by side [capL | mid | capR] (LIP gives where): plain, a crumbling one going, and the back's (null
+ *  until they are in) */
 function bakeLips(): HTMLCanvasElement[] | null {
   const { capL, mid, capR } = paint;
   if (!capL || !mid || !capR) return null;
@@ -139,16 +140,25 @@ function bakeLips(): HTMLCanvasElement[] | null {
   g.drawImage(capR, capL.naturalWidth + mid.naturalWidth, 0, capR.naturalWidth, H);
   LIP.cap = capL.naturalWidth / TS;
   LIP.mid = mid.naturalWidth / TS;
-  const out = [base];
-  for (let s = 1; s < LEDGE_SHADES; s++) {
-    const cv = canvas(base.width, base.height), c2 = cv.getContext('2d')!;
-    c2.drawImage(base, 0, 0);
-    c2.globalCompositeOperation = 'source-atop';
-    c2.fillStyle = `rgba(6, 10, 14, ${(0.065 * s).toFixed(3)})`;
-    c2.fillRect(0, 0, cv.width, cv.height);
-    out.push(cv);
+  return [base, dimmed(base, GOING_DARK), dimmed(base, LEDGE_DARK)];
+}
+/** a copy of a baked picture, darker inside its own shape */
+function dimmed(im: HTMLCanvasElement, dark: number): HTMLCanvasElement {
+  const cv = canvas(im.width, im.height), g = cv.getContext('2d')!;
+  g.drawImage(im, 0, 0);
+  g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = `rgba(6, 10, 14, ${dark})`;
+  g.fillRect(0, 0, cv.width, cv.height);
+  return cv;
+}
+/** the ledges' shade, one strip across the front half: at each column the dark its angle has (it was a step a slice, bars down every ledge) */
+function bakeLipShade(): HTMLCanvasElement {
+  const n = 256, cv = canvas(n, 1), g = cv.getContext('2d')!;
+  for (let i = 0; i < n; i++) {
+    g.fillStyle = `rgba(6, 10, 14, ${(LEDGE_DARK * Math.min(1, Math.abs(Math.asin(((i + 0.5) / n) * 2 - 1)) / (Math.PI / 2))).toFixed(3)})`;
+    g.fillRect(i, 0, 1, 1);
   }
-  return out;
+  return cv;
 }
 /** the lip's parts (world px): a cap's width and the middle's (it repeats); set from the paintings when they bake */
 const LIP = { cap: 24, mid: 240, /** the lip's solid top this far under the picture's top (its moss tufts stand over the floor line) */ top: 4 };
@@ -168,7 +178,7 @@ function bake(s: SpireSpec): Baked | null {
     const rock = bakeRock(c, rows);
     if (!rock) return null;
     spireArtRelease();
-    baked = { r: s.r, c, rows, rock: pic(rock), shade: pic(bakeShade()), crown: null, ledges: null };
+    baked = { r: s.r, c, rows, rock: pic(rock), shade: pic(bakeShade()), crown: null, ledges: null, lipShade: pic(bakeLipShade()) };
   }
   if (!baked.crown) {
     const cr = bakeCrown(c);
@@ -180,10 +190,13 @@ function bake(s: SpireSpec): Baked | null {
 
 /** let the baked pictures go (the stage is left) */
 export function spireArtRelease(): void {
-  for (const p of baked ? [baked.rock, baked.shade, ...(baked.crown ? [baked.crown] : []), ...(baked.ledges ?? [])] : []) drop(p);
+  for (const p of baked ? [baked.rock, baked.shade, baked.lipShade, ...(baked.crown ? [baked.crown] : []), ...(baked.ledges ?? [])] : []) drop(p);
   baked = null;
   for (const t of [round, crownTile]) if (t) t.cv.width = t.cv.height = 0;
   round = crownTile = null;
+  for (const q of sheets) q.cv.width = q.cv.height = 0;
+  sheets.length = 0;
+  ringsOf = null;
 }
 
 /** where the view is: the spire's axis on the screen and the camera (CSS px), and the device px per world px */
@@ -221,58 +234,120 @@ function bandStamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: num
   }
 }
 
-/** where along a ledge `w` long the lip picture is at `d` world px from its left end: the picture's x (px) and where that part ends (world px
- *  from the left end): its left cap, its middle repeated, its right cap (a ledge shorter than two caps is half of each) */
-function lipAt(d: number, w: number, out: { u: number; end: number }): void {
-  const cap = Math.min(LIP.cap, w / 2);
+/**
+ * Where along a ledge `w` long the lip picture is at `d` world px from its left end: the picture's x (px), how many of its px a world px is
+ * there, and where that part ends (world px from the left end). Its left cap, its middle, its right cap: the caps are cut from the middle's
+ * own two ends, so the middle is always WHOLE lengths of itself, a little closer or wider to fit (the right cap met it wherever the ledge
+ * happened to end, a straight cut between two stones). A ledge too short for one length has the middle's own beginning, then, from the
+ * joint between two stones, its own end: both caps go on into their own stone
+ */
+export function lipAt(d: number, w: number, out: { u: number; per: number; end: number }): void {
+  const cap = Math.min(LIP.cap, w / 2), between = w - 2 * cap;
+  out.per = TS;
   if (d < cap) { out.u = d * TS; out.end = cap; return; }
   if (d >= w - cap) { out.u = (LIP.cap + LIP.mid + LIP.cap - (w - d)) * TS; out.end = w; return; }
-  const m = (d - cap) % LIP.mid;
-  out.u = (LIP.cap + m) * TS;
-  out.end = Math.min(w - cap, d + LIP.mid - m);
+  const n = Math.max(1, Math.round(between / LIP.mid)), one = between / n;
+  if (between < LIP.mid * SHORT.under) {
+    const m = d - cap, to = Math.max(0, between - SHORT.last);
+    if (m < to) { out.u = (LIP.cap + m) * TS; out.end = cap + to; } else { out.u = (LIP.cap + LIP.mid - (between - m)) * TS; out.end = w - cap; }
+    return;
+  }
+  const i = Math.floor((d - cap) / one + 1e-9), at = Math.max(0, d - cap - i * one);
+  out.per = (LIP.mid / one) * TS;
+  out.u = LIP.cap * TS + at * out.per;
+  out.end = Math.min(w - cap, cap + (i + 1) * one);
 }
-const lipOut = { u: 0, end: 0 };
+/** a middle shorter than this share of the painted one is made of its two ends; the painted one's last joint stands this far from its right
+ *  end (world px) */
+const SHORT = { under: 0.7, last: 31 } as const;
+const lipOut = { u: 0, per: TS as number, end: 0 };
 
-/** one pass of the ledges: 'back' draws the slices past the rock's edge (before the rock), 'front' the rest (after it). Each slice is cut
- *  where the lip picture's parts meet, so every stamp takes one stretch of the painting */
-function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, lips: Pic[], ledges: readonly SpireLedge[], back: boolean): void {
-  const lim = lipLimit(s, s.depth), R = s.r + s.depth, k = v.k, texH = lips[0].height;
-  const h = LEDGE_FACE.h * k;
-  // (a ledge's far lip stands this much higher than its front: it is drawn from the moment that shows at the view's foot, so no ledge pops
-  //  in there as the view comes down on it)
-  const up = LIP.top + rise(R, lim);
-  for (let i = 0; i < ledges.length; i++) {
-    const pl = ledges[i];
-    if (pl.broken || pl.art) continue;
-    // (her ledge is drawn from its painting, drawHerLedge)
-    const hl = s.herLedge;
-    if (hl && pl.y === hl.y && pl.x >= hl.x0 - 1 && pl.x + pl.width <= hl.x1 + 1) continue;
-    if (pl.y + LEDGE_FACE.h < v.camY || pl.y - up > v.camY + v.vh) continue;
-    // (a crumbling ledge going: how far gone, 0..1; it shakes and is drawn a shade darker)
-    const go = pl.fragileTimer === undefined ? 0 : Math.max(0, Math.min(1, 1 - pl.fragileTimer / (pl.crumbleAfter ?? pl.hold ?? CRUMBLE.hold)));
-    const shakeY = go > 0 ? Math.sin((v.t ?? 0) * 83) * CRUMBLE.shake * go * k : 0;
-    let a0 = (pl.x - v.centre) / s.r, a1 = (pl.x + pl.width - v.centre) / s.r;
-    if (a1 < -lim || a0 > lim) continue;
-    if (a0 < -lim) a0 = -lim;
-    if (a1 > lim) a1 = lim;
-    const top = pl.y - v.camY - LIP.top;
+/** the stage's ledges as they are drawn: solid ones that lie end to end or over each other on one floor are ONE ledge (a level lays a ring in
+ *  pieces, its pillars and catch floors over it: each was drawn on its own, slab over slab, its ends in the middle of the walk); each crumbling
+ *  one its own. Worked out once a list of platforms */
+let ringsOf: readonly SpireLedge[] | null = null, ringsN = -1, rings: SpireLedge[] = [];
+export function drawnLedges(ledges: readonly SpireLedge[], hl?: SpireSpec['herLedge']): readonly SpireLedge[] {
+  if (ringsOf === ledges && ringsN === ledges.length) return rings;
+  // (her ledge is drawn from its painting, drawHerLedge; a piece with its own picture, a fern's bridge, by its own draw)
+  const mine = ledges.filter((p) => !p.art && !(hl && p.y === hl.y && p.x >= hl.x0 - 1 && p.x + p.width <= hl.x1 + 1)), solid = mine.filter((p) => p.type !== 'fragile');
+  ringsOf = ledges;
+  ringsN = ledges.length;
+  rings = [...joinLedges(solid.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y }))).map((l) => ({ x: l.x0, y: l.y, width: l.x1 - l.x0 })), ...mine.filter((p) => p.type === 'fragile')];
+  return rings;
+}
+
+/** one ledge's slices, its near ones or its far ones (`back`: past the rock's edge), each cut where the lip picture's parts meet, so every
+ *  stamp takes one stretch of the painting; `ox`, `oy`: the sheet's own left and top (device px) */
+function stampLedge(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, pl: SpireLedge, back: boolean, lim: number, shakeY: number, ox: number, oy: number): void {
+  const R = s.r + s.depth, k = v.k, h = LEDGE_FACE.h * k, top = pl.y - v.camY - LIP.top, edge = Math.PI / 2;
+  for (let side = back ? 0 : 2; side < (back ? 2 : 3); side++) {
+    // (the back: its left part, then its right; the front in one)
+    const lo = side === 1 ? edge : side === 0 ? -lim : -edge, hi = side === 0 ? -edge : side === 1 ? lim : edge;
+    const a0 = Math.max(lo, (pl.x - v.centre) / s.r), a1 = Math.min(hi, (pl.x + pl.width - v.centre) / s.r);
     for (let c0 = a0; c0 < a1 - 1e-6; ) {
-      const c1 = c0 + Math.min(a1 - c0, sliceWidth(c0, R, TILT_SIN, k)), mid = (c0 + c1) / 2;
-      const e1 = v.centre + c1 * s.r - pl.x;
+      const c1 = c0 + Math.min(a1 - c0, sliceWidth(c0, R, TILT_SIN, k)), e1 = v.centre + c1 * s.r - pl.x;
       let d = v.centre + c0 * s.r - pl.x;
       c0 = c1;
-      if (Math.abs(mid) > Math.PI / 2 !== back) continue;
-      const shade = Math.min(LEDGE_SHADES - 1, Math.floor(Math.abs(mid) / (Math.PI / 2 / LEDGE_SHADES) + (back ? 1 : 0) + (go > 0 ? 1 : 0)));
       while (d < e1 - 1e-6) {
         lipAt(d, pl.width, lipOut);
-        const e = Math.min(e1, lipOut.end), ca = (pl.x + d - v.centre) / s.r, cb = (pl.x + e - v.centre) / s.r;
+        const e = Math.min(e1, Math.max(lipOut.end, d + 0.01)), ca = (pl.x + d - v.centre) / s.r, cb = (pl.x + e - v.centre) / s.r;
         // (sheared to the curve's own height at its two sides: the lip's top, its moss and its joints run on smooth round the spire; the
         //  lead's send-back 12-19)
-        shearStamp(ctx, lips[shade], lipOut.u, Math.max(0.5, (e - d) * TS), texH, (v.axis + R * Math.sin(ca)) * k, (v.axis + R * Math.sin(cb)) * k,
-          (top - rise(R, ca)) * k + shakeY, (top - rise(R, cb)) * k + shakeY, h);
+        shearStamp(ctx, img, lipOut.u, Math.max(0.5, (e - d) * lipOut.per), img.height, (v.axis + R * Math.sin(ca)) * k - ox, (v.axis + R * Math.sin(cb)) * k - ox,
+          (top - rise(R, ca)) * k + shakeY - oy, (top - rise(R, cb)) * k + shakeY - oy, h);
         d = e;
       }
     }
+  }
+}
+
+/** a ring's near ledges laid round and shaded on a sheet of their own (one a floor in view): one smooth strip of shade over them, inside
+ *  their own shape. Laid again only when the spire has turned or one of them is crumbling */
+interface RingSheet { cv: HTMLCanvasElement; g: CanvasRenderingContext2D; y: number; centre: number; k: number; axis: number; list: readonly SpireLedge[] | null; whole: number; used: boolean }
+const sheets: RingSheet[] = [];
+/** a crumbling ledge: how far gone (0..1) */
+const going = (pl: SpireLedge): number => (pl.fragileTimer === undefined ? 0 : Math.max(0, Math.min(1, 1 - pl.fragileTimer / (pl.crumbleAfter ?? pl.hold ?? CRUMBLE.hold))));
+
+/** one pass of the ledges: 'back' draws the slices past the rock's edge (before the rock), 'front' the rest (after it) */
+function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: Baked, lips: Pic[], ledges: readonly SpireLedge[], back: boolean): void {
+  const lim = lipLimit(s, s.depth), R = s.r + s.depth, k = v.k;
+  // (a ledge's far lip stands this much higher than its front: it is drawn from the moment that shows at the view's foot, so no ledge pops
+  //  in there as the view comes down on it)
+  const up = LIP.top + rise(R, lim), reach = (back ? lim : Math.PI / 2) * s.r;
+  const seen = (pl: SpireLedge) => !pl.broken && pl.y + LEDGE_FACE.h >= v.camY && pl.y - up <= v.camY + v.vh && pl.x < v.centre + reach && pl.x + pl.width > v.centre - reach;
+  if (back) {
+    for (const pl of ledges) if (seen(pl)) stampLedge(ctx, s, v, lips[2], pl, true, lim, 0, 0, 0);
+    return;
+  }
+  for (const q of sheets) q.used = false;
+  const L = Math.round((v.axis - R) * k) - 1, w = Math.round((v.axis + R) * k) + 1 - L, over = Math.ceil((LIP.top + rise(R, Math.PI / 2) + CRUMBLE.shake) * k) + 1, h = over + Math.ceil((LEDGE_FACE.h + CRUMBLE.shake) * k) + 1;
+  for (const pl of ledges) {
+    if (!seen(pl) || sheets.some((q) => q.used && q.y === pl.y)) continue;
+    let q = sheets.find((t) => !t.used && t.y === pl.y) ?? sheets.find((t) => !t.used);
+    if (!q) { const cv = canvas(w, h); sheets.push(q = { cv, g: cv.getContext('2d')!, y: NaN, centre: NaN, k: 0, axis: 0, list: null, whole: -1, used: false }); }
+    q.used = true;
+    // (its floor at the front on a whole px, as the wall's copies are)
+    let moving = false, whole = 0;
+    for (const o of ledges) if (o.y === pl.y && seen(o)) { whole++; if (o.fragileTimer !== undefined) moving = true; }
+    if (moving || q.y !== pl.y || q.centre !== v.centre || q.k !== k || q.axis !== v.axis || q.list !== ledges || q.whole !== whole || q.cv.width !== w || q.cv.height !== h) {
+      if (q.cv.width !== w || q.cv.height !== h) { q.cv.width = w; q.cv.height = h; }
+      q.y = pl.y; q.centre = v.centre; q.k = k; q.axis = v.axis; q.list = ledges; q.whole = moving ? -1 : whole;
+      q.g.setTransform(1, 0, 0, 1, 0, 0);
+      q.g.clearRect(0, 0, w, h);
+      q.g.imageSmoothingQuality = 'low';
+      for (const o of ledges) {
+        if (o.y !== pl.y || !seen(o)) continue;
+        // (a crumbling ledge going shakes and is a shade darker)
+        const go = going(o);
+        stampLedge(q.g, s, v, lips[go > 0 ? 1 : 0], o, false, lim, go > 0 ? Math.sin((v.t ?? 0) * 83) * CRUMBLE.shake * go * k : 0, L, (pl.y - v.camY) * k - over);
+      }
+      q.g.globalCompositeOperation = 'source-atop';
+      q.g.drawImage(b.lipShade, 0, 0, b.lipShade.width, 1, 1, 0, w - 2, h);
+      q.g.globalCompositeOperation = 'source-over';
+    }
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(q.cv, L, Math.round((pl.y - v.camY) * k) - over);
+    ctx.imageSmoothingEnabled = true;
   }
 }
 
@@ -432,7 +507,8 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // (every picture here is drawn near its own size: the cheap smoothing, PERFORMANCE-RULES §2.8)
   ctx.imageSmoothingQuality = 'low';
-  if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, true);
+  const drawn = drawnLedges(ledges, s.herLedge);
+  if (b?.ledges) drawLedges(ctx, s, v, b, b.ledges, drawn, true);
   const lift = s.r * TILT_SIN;
   const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, solidY(s));
   if (yB > yA) {
@@ -448,7 +524,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
     const cTop = s.top + CROWN.foot - b.crown.height / TS;
     if (cTop - lift < v.camY + v.vh && s.top + CROWN.foot > v.camY) drawCrown(ctx, s, v, b, b.crown, Math.round((v.axis - s.r) * k), Math.round((v.axis + s.r) * k) - Math.round((v.axis - s.r) * k));
   }
-  if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, false);
+  if (b?.ledges) drawLedges(ctx, s, v, b, b.ledges, drawn, false);
   if (s.herLedge) drawHerLedge(ctx, s, v, s.herLedge);
   // (the bank of cloud its foot stands in, in front of the rock and its lowest ring's face: spireFoot.ts)
   ctx.setTransform(k, 0, 0, k, 0, 0);
@@ -456,8 +532,8 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   ctx.restore();
 }
 
-/** her ledge's painting (160 x ... at 2x: 900 x 390, its walking line 202 px from its top), loaded once */
-const HER = { url: new URL('../../assets/w4-49/her-ledge.webp', import.meta.url).href, w: 450, h: 195, walk: 101 } as const;
+/** her ledge's painting (at 2x: 1078 x 390, its walking line 202 px from its top), loaded once */
+const HER = { url: new URL('../../assets/w4-49/her-ledge.webp', import.meta.url).href, w: 539, h: 195, walk: 101 } as const;
 let herPic: HTMLImageElement | null = null, herStarted = false;
 function herLedgePic(): HTMLImageElement | null {
   if (!herStarted && typeof Image !== 'undefined') {

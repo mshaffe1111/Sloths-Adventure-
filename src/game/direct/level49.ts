@@ -75,6 +75,10 @@ export const START = [0, 1800, 6500, 14090, 20120, 26150, 32180, 35520] as const
 /** a climbing vine up to a ring stands this far before its start; the ring's floor starts this far before it */
 const CLIMB = 80;
 const LEAD = 60;
+/** the way up leans wholly on stone (the vine ladder, 84 px across at CLIMB before a ring's start: spire/spireClimb.ts): the ring under it runs on
+ *  this far past the climb's end of its walk, into the pillar the next ring starts with, and the ring over it begins as far before that pillar
+ *  as the ladder is wide (Matt's "Dont know where to climb", the lead 12-22) */
+const UNDER = 30, OVER = 70;
 /** a back-up vine stands this far before its move's first gap; the pillar after a move stands PILLAR[0] past its last gap, PILLAR[1] wide */
 export const BACK = 200;
 export const PILLAR = [180, 70] as const;
@@ -116,7 +120,7 @@ export const MOVES = {
   /** ring 6: the dead end this far in, the real door on its turn (back out of the dead end and go round, more than a turn on); the look down's spot and the panel past the far mouth */
   dead: 300, door3: { turn: 33 }, look: { from: 600, w: 120, below: 200 },
   /** her ledge (ring 7) from its start: the climb, her ledge, her door; the feather's let-go, its start over the ledge and its landing */
-  top: { climb: 100, ledge: [120, 620] as const, door: 520, feather: { let: 160, up: 360, from: 300, land: 420 }, crown: 3 },
+  top: { climb: 100, ledge: [50, 620] as const, door: 520, feather: { let: 160, up: 360, from: 300, land: 420 }, crown: 3 },
   /** the door's buttresses (spireDoorHarness.ts's, 70 wide, not 50: no landing under 64 px before World 5, stageQuality.test.ts): from the
    *  mouth and from the far mouth, how wide, how far over the ring */
   buttress: { near: 110, far: 110, w: 70, over: 260 },
@@ -203,10 +207,10 @@ function layout(setting: Setting): DirectLayout {
    * starts and between each two uses; under it the ring below in zones between the pillars, each with its use's back-up vine
    */
   const ring = (k: number, uses: readonly Use[], door?: readonly [number, number]) => {
-    const end = k < 6 ? START[k + 1] - LEAD : W;
+    const end = k < 6 ? START[k + 1] - LEAD + UNDER : W;
     const floors: Floor[] = [], climbs: Array<{ x: number; top: number; bottom: number }> = [];
     const gaps = [...uses.flat(), ...(door ? [door] : [])].sort((p, q) => p[0] - q[0]);
-    let x = k === 0 ? 0 : START[k] - LEAD;
+    let x = k === 0 ? 0 : START[k] - LEAD - OVER;
     for (const [a, b] of gaps) { floors.push(k === 0 ? ground(x, a, ringY(k)) : shelf(x, a, ringY(k))); x = b; }
     floors.push(k === 0 ? ground(x, end, ringY(k)) : shelf(x, end, ringY(k)));
     if (k === 0) return { floors, climbs };
