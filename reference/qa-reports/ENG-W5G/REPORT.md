@@ -1,6 +1,6 @@
 # ENG-W5G: 5-6's and 5-7's pieces (the tablecloth, the butlers, tea for the flower, Dot's tug, the tagged pot, the sleepers' camp, the three-ways tree)
 
-**STATE:** DONE. Code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e; after it 844c29657 (two names off the art-use list), the touched-list tool, and the last commit (the tea toy's id 5-49, my folding toy's boughs 56 deep for ENG-AIRREACH's walk-under check: 11 of 11 on the join's J4 and here).
+**STATE:** DONE. Code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e; after it 844c29657 (the lace off the art-use list; World 10's `w10b.json#crate` is back on it: the test had only matched a variable's name of mine, now `chestArt`), the touched-list tool, and the last commit (the tea toy's id 5-49, my folding toy's boughs 56 deep for ENG-AIRREACH's walk-under check: 11 of 11 on the join's J4 and here).
 **EXACT NEXT STEP:** none here. ENG-W5JOIN takes the branch's head; in the join `dareBotStep(this)` becomes `treeOf(this) ? null : dareBotStep(this)` (firsttimer.ts). When ART-W5C's sheet lands: the OWED table.
 
 ## For the level builder: each piece, one row, its limits, what must never be set
@@ -60,7 +60,7 @@ The cloth and the table and the bough are made in `tablePic` / `boughPic` instea
 | ribbon; note | the satchel's ribbon and scroll, cut off their cards by code |
 | flower wilted, standing | the closed orchid and the pink orchid in a teacup |
 | tagged pot; sleeper, two breaths | teapot on the doily stool; a sloth soldier sunk in the lilac chair |
-When a painted frame replaces the lace (`doilyLong`) or World 10's crate, `artUse.test.ts` will call that old picture unused again: its allow-list only shrinks, so take the picture out or draw it elsewhere in the same commit.
+When a painted frame replaces the lace (`doilyLong`), `artUse.test.ts` will call that old picture unused again: its allow-list only shrinks, so take the picture out or draw it elsewhere in the same commit.
 The tail tip behind the hem and the pot's tag are small code-drawn touches. Also owed: Pokey's sleepy sit frame (ENG-W5A's, still his 'blink' standing). The sheets above are asked for as the stage starts, not in stagePreload.ts: add the painted sheet there.
 
 ## The bar, at code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e unless a line names another (clean worktrees; the code head named at the top)
