@@ -5,6 +5,7 @@
  * parallax each frame. That lets the layers carry far more detail than we could afford to
  * draw live, which is what gives the scenes their depth and richness.
  */
+import { backdropHidden, drawOpen, openBoxes } from './backdropOpen.ts'; // ENG-W5G
 import { dropSoft, stampSoft } from './softStamp.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -1522,8 +1523,7 @@ function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: 
   ctx.imageSmoothingQuality = 'low';
   const pic = poolSprite(col, a), y = hs.y - 36 - ry, rows = rowsToStop(y, ry * 2, pic.height);
   if (kept) stampSoft(ctx, 'pool', `${col}|${a}`, pic, hs.x - rx, y, rx * 2, ry * 2, (ry * 2 * rows) / pic.height);
-  else if (rows === pic.height) ctx.drawImage(pic, hs.x - rx, y, rx * 2, ry * 2);
-  else if (rows > 0) ctx.drawImage(pic, 0, 0, pic.width, rows, hs.x - rx, y, rx * 2, (ry * 2 * rows) / pic.height);
+  else if (rows > 0) drawOpen(ctx, pic, pic.width, rows, hs.x - rx, y, rx * 2, (ry * 2 * rows) / pic.height);
   ctx.imageSmoothingQuality = q;
 }
 
@@ -2230,15 +2230,21 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   // (ENG-LIGHT: the columns of the view it is laid over, in device px; its soft first ones are a small picture of their own)
   const soft = span && span.from > -SPAN_SOFT ? Math.round(SPAN_SOFT * k) : 0;
   const c0 = span ? Math.max(0, Math.round(span.from * k) + soft) : 0, c1 = span ? Math.min(W, Math.round(span.to * k)) : W;
+  // (ENG-W5G: and nothing where a great tree's solid trunk stands before it, backdropOpen.ts: one box, the whole view, on every other stage)
+  const boxes = openBoxes(backdropHidden(), k, W, Hd, r === 1);
   for (let x = x0; x < vw; x += pitch) {
     const px = snapDev(x, k);
     const dx = Math.round(px * k);
     // just the part of the copy that is on screen (whole rows and columns of the canvas: at r 1 each lands on a whole device pixel)
-    const sx = Math.max(0, Math.floor((c0 - dx) / r));
-    const sw = Math.min(bw, Math.ceil((c1 - dx) / r)) - sx;
     const sy = Math.max(ink, Math.floor(-y0 / r));
     const sh2 = Math.min(cv.height, Math.ceil((Hd - y0) / r)) - sy;
-    if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r) / k, (sw * r) / k, (sh2 * r) / k);
+    for (const [b0, b1, b2, b3] of boxes) {
+      const sx = Math.max(0, Math.floor((Math.max(c0, b0) - dx) / r));
+      const sw = Math.min(bw, Math.ceil((Math.min(c1, b1) - dx) / r)) - sx;
+      const ry = Math.max(sy, Math.floor((b2 - y0) / r));
+      const rh = Math.min(sy + sh2, Math.ceil((b3 - y0) / r)) - ry;
+      if (sw > 0 && rh > 0) ctx.drawImage(cv, sx, ry, sw, rh, (dx + sx * r) / k, (y0 + ry * r) / k, (sw * r) / k, (rh * r) / k);
+    }
     if (soft && sh2 > 0) {
       const s0 = Math.round(((span!.at ?? 0) * pitch * k) / r);
       if (Math.round(span!.from * k) >= dx && Math.round(span!.from * k) < dx + Math.round(pitch * k)) {

@@ -65,7 +65,8 @@ test("the closing sections (the next stage's recent) and the share of sections t
 });
 
 test('a small run on the toy world ships rolls that pass levelCheck on both settings, and the table it writes reads back', async () => {
-  const stage = await resolveStage('toy-7');
+  // (toy-2, as 5-2 is still the 'stealth' road 5-7 was: 5-7 has been a climb since 12-22, direct/level57.ts)
+  const stage = await resolveStage('toy-2');
   const r = curateStage(stage, { rolls: 6, keep: 3, salt: 7, waive: ['quiet', 'dead'], band: null, maxShared: 0.7, recent: [], neighbour: null, log: () => {} });
   assert.equal(r.measures.length, 6);
   assert.ok(r.picks.length >= 2, `${r.picks.length} picked; dropped ${JSON.stringify(r.dropped)}`);
@@ -82,13 +83,13 @@ test('a small run on the toy world ships rolls that pass levelCheck on both sett
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'curate-'));
   const file = path.join(dir, 'table.ts');
   const types = path.resolve('src/game/gen2/seeds.ts');
-  fs.writeFileSync(file, renderTable('T', { 'toy-7': entry }, '/** test */', types));
+  fs.writeFileSync(file, renderTable('T', { 'toy-2': entry }, '/** test */', types));
   const back = (await import(pathToFileURL(file).href)).T;
-  assert.deepEqual(back['toy-7'], entry);
+  assert.deepEqual(back['toy-2'], entry);
   fs.rmSync(dir, { recursive: true });
   // the report Matt reads: the pass rate, every drop reason in plain words, one row per shipped roll
   const md = renderReport([r], { rolls: 6, keep: 3, waive: ['quiet', 'dead'] }, '2026-10-28');
-  assert.match(md, /\| toy-7 \(stealth\) \| 6 \|/);
+  assert.match(md, /\| toy-2 \(stealth\) \| 6 \|/);
   assert.equal(md.split('\n').filter((l) => /^\| \d+ \| \d+ \|/.test(l)).length, r.picks.length);
   for (const k of Object.keys(r.dropped)) assert.ok(md.includes(plainReason(k)), k);
   assert.equal(plainReason('easy: quiet over 4 s'), 'Easy: a stretch of more than 4 seconds with nothing to do');

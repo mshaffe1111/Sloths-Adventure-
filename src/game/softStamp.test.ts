@@ -1,6 +1,7 @@
 /** Soft light is stretched once and stamped after (softStamp.ts, ENG-LIGHT 12-22): when it is made again, and where it lands. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { CUT_KEEP, setBackdropHidden } from './backdropOpen.ts';
 import { dropSoft, stampSoft } from './softStamp.ts';
 
 interface Cv { width: number; height: number; drew: number[][]; getContext(): unknown }
@@ -49,4 +50,14 @@ test('a part of it: the same place and the same pixels as the whole would give t
   stampSoft(c as unknown as CanvasRenderingContext2D, 'foot', '1', src, 5, 20, 100, 40, 10, 0.25, 0.75);
   assert.deepEqual(bare.drew, [[0, 12.5, 0, 25, 25, 30, 20, 50, 10]]);
   assert.equal(c.imageSmoothingQuality, 'high', 'the context is left as it was');
+});
+
+test('behind a solid trunk nothing of it is drawn, and what is open meets with no gap and no pixel twice', () => {
+  const s = screen(), at = (y: number, x: number) => s.cv.drew.filter((d) => x >= d[5] && x < d[5] + d[7] && y >= d[6] && y < d[6] + d[8]).length;
+  setBackdropHidden({ l: 100, r: 250, t: 0, f: 300, w: 390, h: 844 });
+  try { stampSoft(s.ctx, 'pool', 'a', src, 40, 60, 300, 380); } finally { setBackdropHidden(null); }
+  for (let y = 0; y < 1000; y += 7) for (let x = 0; x < 780; x += 5) {
+    const inside = x >= 80 && x < 680 && y >= 120 && y < 880, under = x >= 200 + CUT_KEEP && x < 500 - CUT_KEEP && y < 600 - CUT_KEEP;
+    assert.equal(at(y, x), inside && !under ? 1 : 0, `${x},${y}`);
+  }
 });

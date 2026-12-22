@@ -69,6 +69,16 @@ export function creatureAnimsReady(names: Iterable<string>): boolean {
   return all;
 }
 
+/** counts the stages made (engine.ts); each creature's clips keep the count they were last asked for in */
+let made = 0;
+export const stageMade = (): void => { made++; };
+const askedIn = new Map<string, { n: number }>();
+/** the creatures the stage made last (or the one `back` before it) has asked for (one its data does not name is asked for as its piece is made or first drawn: w5Play.ts,
+ *  the Seamstress) */
+export const askedAnims = (back = 0): string[] => [...URLS].filter(([, u]) => askedIn.get(u)?.n === made - back).map(([n]) => n);
+/** the clip sheets of every creature but these */
+export const idleAnimUrls = (keep: ReadonlySet<string>): string[] => [...URLS].filter(([n]) => !keep.has(n)).map(([, u]) => u);
+
 /** a creature's clip sheet address, by its name (undefined for a creature with no clips) */
 export const creatureAnimUrl = (name: string): string | undefined => URLS.get(name);
 const URLS = new Map<string, string>();
@@ -119,6 +129,8 @@ export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>,
   let loaded = false;
   let need = 0;
   let checks = 0;
+  const asked = { n: -1 };
+  askedIn.set(url, asked);
   const sizeFor = (n: number) => Math.min(1, Math.max(1 / 8, Math.ceil(n * 1.1 * 8) / 8));
   const bake = (r: number) => {
     const im = img;
@@ -191,6 +203,7 @@ export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>,
   const seqOf = (s: string) => seqs[s] ?? [];
   const anim: CreatureAnim = {
     ready() {
+      asked.n = made;
       load();
       return loaded && !!img;
     },
@@ -234,6 +247,7 @@ export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>,
     },
     draw(ctx, name, k) {
       if (!loaded || !img) return false;
+      asked.n = made;
       const f = frames[name];
       if (!f) return false;
       if (pack && (!pack.has(name) || canvasLost(img as HTMLCanvasElement, 'kept creature clips'))) {

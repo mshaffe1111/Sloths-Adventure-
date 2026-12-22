@@ -33,7 +33,7 @@ import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedB
 import { perfNote } from './perfLog.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
-import { preloadEnabled, start } from './stagePreload.ts';
+import { letAnimalsGo, preloadEnabled, start } from './stagePreload.ts';
 import type { LevelConfig, Platform } from './types.ts';
 
 /** what stageReady needs of the engine (GameEngine): its built stage, where it draws, and drawing one frame (never while it plays) */
@@ -112,6 +112,7 @@ export async function readyBuiltStage(
   const inv = (stage.proto as { invDress?: Parameters<typeof readyInvDress>[0] } | null | undefined)?.invDress;
   if (inv?.length) await Promise.race([readyInvDress(inv, cfg.worldIndex), sleep(left())]);
   frame();
+  letAnimalsGo(cfg, keys);
   await waitAll(urls);
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)

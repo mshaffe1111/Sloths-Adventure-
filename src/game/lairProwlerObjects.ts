@@ -11,7 +11,12 @@
  */
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { drawLairRope, drawLairRopeLine } from './ropeArt.ts';
+import { fillAlong, keptGradient } from './artKit.ts';
+import { unitLine } from './lairKit.ts';
 import { CAP_COLORS, glowcap, prowlerGlow, stampGlow } from './lairProwler.ts';
+
+/** the stone ledges' one gradient, laid on each of them */
+const SLAB = {};
 
 interface Cam {
   x: number;
@@ -46,17 +51,18 @@ function drawCaveFloor(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, tim
     ctx.fill();
   };
 
-  const soil = ctx.createLinearGradient(0, top, 0, top + 56);
-  soil.addColorStop(0, '#2a4338');
-  soil.addColorStop(1, '#16271f');
+  // (the floor never moves: its layers' gradients are made once and kept with it)
+  const layer = (key: number, y0: number, y1: number, c0: string, c1: string) => keptGradient(p, key, () => {
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, c0);
+    g.addColorStop(1, c1);
+    return g;
+  });
+  const soil = layer(0, top, top + 56, '#2a4338', '#16271f');
   band(top + 4, top + 56, 0, 1, soil);
-  const stone = ctx.createLinearGradient(0, top + 52, 0, top + 120);
-  stone.addColorStop(0, '#3b4c52');
-  stone.addColorStop(1, '#1b2a31');
+  const stone = layer(1, top + 52, top + 120, '#3b4c52', '#1b2a31');
   band(top + 52, top + 120, 1, 2, stone);
-  const deep = ctx.createLinearGradient(0, top + 116, 0, top + 190);
-  deep.addColorStop(0, '#0f1b22');
-  deep.addColorStop(1, '#050c10');
+  const deep = layer(2, top + 116, top + 190, '#0f1b22', '#050c10');
   band(top + 116, bottom, 2, 3, deep);
 
   // pale mycelium threading the soil, glowing a little
@@ -87,10 +93,7 @@ function drawCaveFloor(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, tim
   }
 
   // the moss skin on top, with a light rim and tufts
-  const moss = ctx.createLinearGradient(0, top - 4, 0, top + 12);
-  moss.addColorStop(0, '#2fa37a');
-  moss.addColorStop(1, '#1b5c47');
-  ctx.fillStyle = moss;
+  ctx.fillStyle = layer(3, top - 4, top + 12, '#2fa37a', '#1b5c47');
   ctx.beginPath();
   ctx.moveTo(x0, top - 2 + wob(x0, 7) * 0.5);
   for (let x = x0; x <= x1 + 10; x += 10) ctx.lineTo(Math.min(x, x1), top - 2 + wob(x, 7) * 0.5);
@@ -148,16 +151,11 @@ function drawStoneLedge(ctx: CanvasRenderingContext2D, p: Platform, time: number
   }
 
   // the slab
-  const g = ctx.createLinearGradient(0, top, 0, bot);
-  g.addColorStop(0, '#53686c');
-  g.addColorStop(0.35, '#3a4d53');
-  g.addColorStop(1, '#1c2b32');
-  ctx.fillStyle = g;
   ctx.strokeStyle = '#050d11';
   ctx.lineWidth = 2.6;
   ctx.beginPath();
   ctx.roundRect(x0, top, p.width, bot - top, 7);
-  ctx.fill();
+  fillAlong(ctx, keptGradient(SLAB, 0, () => unitLine(ctx, [[0, '#53686c'], [0.35, '#3a4d53'], [1, '#1c2b32']])), 0, top, 0, bot);
   ctx.stroke();
   // cracks and layers
   ctx.strokeStyle = 'rgba(2, 10, 14, 0.5)';
@@ -228,12 +226,14 @@ function drawRootPillar(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Ca
   const half = 46;
   const glow = prowlerGlow();
   ctx.save();
-  const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
-  g.addColorStop(0, '#040d11');
-  g.addColorStop(0.55, '#0e2227');
-  g.addColorStop(0.92, '#1f4846');
-  g.addColorStop(1, '#357a72');
-  ctx.fillStyle = g;
+  ctx.fillStyle = keptGradient(t, 0, () => {
+    const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+    g.addColorStop(0, '#040d11');
+    g.addColorStop(0.55, '#0e2227');
+    g.addColorStop(0.92, '#1f4846');
+    g.addColorStop(1, '#357a72');
+    return g;
+  });
   ctx.beginPath();
   ctx.moveTo(t.x - half * 0.8, top);
   ctx.lineTo(t.x + half * 0.8, top);

@@ -5,6 +5,7 @@
  * screen's pixels, and stamped from there, until it changes. One that changes every frame (the camera zooming) is stretched as before
  * meanwhile: it would be made again each time for one stamp.
  */
+import { backdropHidden, drawOpen, openBoxes } from './backdropOpen.ts';
 import { canvasLost } from './canvasLost.ts';
 
 interface Kept { cv: HTMLCanvasElement; key: string; want: string; still: number }
@@ -21,7 +22,8 @@ export function dropSoft(): void {
 /**
  * Draw `src` over (x, y, w, h), as ctx.drawImage with plain smoothing does, on whole device pixels. `name`: which picture this is (one is kept
  * for each); `key`: what is on it, a new one when it is painted anew. `rows`: only the first `rows` px of `h`; `from`, `to`: only those shares of its
- * width. The context's own alpha and blend hold.
+ * width. The context's own alpha and blend hold. Nothing of it is
+ * drawn behind a great tree's solid trunk (backdropOpen.ts), while the backdrop is being drawn.
  */
 export function stampSoft(ctx: CanvasRenderingContext2D, name: string, key: string, src: HTMLCanvasElement, x: number, y: number, w: number, h: number, rows = h, from = 0, to = 1): void {
   const m = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null, part = Math.min(1, rows / h);
@@ -29,7 +31,8 @@ export function stampSoft(ctx: CanvasRenderingContext2D, name: string, key: stri
   const stretch = () => {
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
-    ctx.drawImage(src, src.width * from, 0, src.width * (to - from), src.height * part, x + w * from, y, w * (to - from), h * part);
+    if (from === 0 && to === 1) drawOpen(ctx, src, src.width, src.height * part, x, y, w, h * part);
+    else ctx.drawImage(src, src.width * from, 0, src.width * (to - from), src.height * part, x + w * from, y, w * (to - from), h * part);
     ctx.imageSmoothingQuality = q;
   };
   if (!m || !(m.a > 0) || m.a !== m.d || m.b || m.c || typeof document === 'undefined') return stretch();
@@ -57,6 +60,11 @@ export function stampSoft(ctx: CanvasRenderingContext2D, name: string, key: stri
   if (c1 <= c0 || R < 1) return;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.drawImage(q.cv, c0, 0, c1 - c0, R, Math.round(x * m.a + m.e) + c0, Math.round(y * m.a + m.f), c1 - c0, R);
+  const X = Math.round(x * m.a + m.e), Y = Math.round(y * m.a + m.f), hid = backdropHidden();
+  // (pixel for pixel, so its open parts meet edge to edge)
+  for (const [b0, b1, b2, b3] of hid ? openBoxes(hid, m.a, Math.round(hid.w * m.a), Math.round(hid.h * m.a), true) : [[-Infinity, Infinity, -Infinity, Infinity]]) {
+    const l = Math.max(c0, b0 - X), r = Math.min(c1, b1 - X), t = Math.max(0, b2 - Y), f = Math.min(R, b3 - Y);
+    if (r > l && f > t) ctx.drawImage(q.cv, l, t, r - l, f - t, X + l, Y + t, r - l, f - t);
+  }
   ctx.restore();
 }
