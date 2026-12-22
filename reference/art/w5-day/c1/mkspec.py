@@ -21,67 +21,92 @@ def edit(name, src, prompt, neg, w, h, seeds=(11, 23, 37), margin=0, **k):
     items.append({'name': name, 'src': src, 'prompt': prompt, 'neg': neg, 'w': w, 'h': h, 'margin': margin, 'seeds': list(seeds), **k})
 
 
-# 5-2. The chair is first: its takes are looked at while the rest paint, and its pick feeds the poses.
-gen('chair', 'one plump old-fashioned dusty rose velvet armchair in exact side profile, facing left, its deep soft puffy seat cushion on the '
-    'left half standing out clearly in front, one low rolled arm, and on the right a tall upright straight BACK framed in thick carved '
-    'brown wood with a broad flat polished brown wooden top rail like a little shelf, four short curled brown wooden legs, brass studs, '
-    'a little cream lace on the arm, polite and charming', 1024, 1152, 'sofa, two chairs, stool, table, person sitting', seeds=(11, 23, 37, 51))
-gen('table', 'one very long low wooden dining table in exact side view, a thick perfectly flat straight brown wooden table top running the '
-    'whole width, a short cream lace runner hanging just below its edge in even scallops, sturdy evenly spaced carved brown wooden legs, '
-    'nothing standing on the table top', 1792, 512, 'chairs, plates, cups, food, flowers, tablecloth to the floor, round table')
-gen('cushion', 'one wide flat tufted floor cushion lying on the ground, seen exactly side-on with no top surface visible beyond a thin edge, '
-    'three and a half times as wide as it is tall, dusty rose velvet, softly puffed rounded edges, one button dimple, cream lace trim '
-    'along its side, ' + SOFT + ', the only object in the picture', 1792, 512,
-    'chair, armchair, sofa, chaise, back, backrest, arms, armrest, legs, feet, second object, furniture')
-# 5-3. The feast at bug size.
-gen('sugar', 'one single big sugar cube, a hard solid square block with crisp straight edges and slightly rounded corners, flat level top, '
-    'sparkling white sugar grains with faint warm gold and pale lilac glints', 1024, 1024,
+# 5-2 (ENG-W5C's sizes). The chair is first: its takes are looked at while the rest paint, and its pick feeds the poses.
+WOODBACK = 'thick carved brown wood with a broad perfectly flat polished top rail like a little shelf'
+gen('chair', 'one plump old-fashioned little armchair in exact side profile, facing RIGHT: on the left a thick tall upright straight back made of ' + WOODBACK +
+    ', on the right a low deep puffy dusty rose velvet seat cushion sticking far out in front, squashy and soft, one small low rolled rose '
+    'arm, four short curled brown wooden legs, brass studs, a little cream lace, polite and charming', 832, 960,
+    'sofa, two chairs, stool, table, person sitting, facing left', seeds=(11, 23, 37, 51))
+gen('back', 'one tall narrow straight upright dining chair back standing on its own like a post, ' + WOODBACK + ', the same width all the way '
+    'down, simple carved orchid leaves down its front, solid wood, hard', 512, 1216, 'seat, cushion, fabric, legs, whole chair, gaps, spindles, tree')
+gen('trapseat', 'one small deep plump dusty rose velvet seat cushion lying flat, about twice as wide as it is tall, puffy and button tufted, cream lace '
+    'round its foot, ' + SOFT, 832, 576, 'chair, back, arms, legs, wood, second cushion')
+gen('table', 'one very long dining table in exact side view running the whole width, a thick perfectly flat straight bare brown wooden table '
+    'top, and hanging below the wooden edge a cream linen cloth in plain straight even vertical folds down to an even scalloped lace hem, '
+    'nothing standing on the table top', 1536, 640, 'chairs, plates, cups, food, flowers, legs, round table, cloth on top of the wood')
+gen('bounce', 'one round very fat springy cushion lying on the ground, lilac velvet with a cream piped edge and one button in the middle of its high '
+    'domed top, tight and bouncy like a trampoline', 896, 576, 'chair, back, arms, legs, stool, rose pink, second cushion')
+# 5-3 (ENG-W5D's sizes). The feast at bug size.
+gen('cube', 'one single big sugar cube, a hard solid square block with crisp straight edges and slightly rounded corners, flat level top, '
+    'sparkling white sugar grains with faint warm gold and pale lilac glints', 768, 768,
     'bowl, spoon, two cubes, stack, ice, marshmallow, soft, melting, dice, dots')
-gen('jelly', 'one plump wobbly moulded jelly dessert, glossy grape purple, a low broad dome with soft fluted sides and a wide gently '
-    'rounded top, shiny highlights, bouncy', 1024, 768, 'plate, dish, spoon, fruit, cream, cake, gelatin cubes, slime, monster')
-gen('cookie', 'one long thick golden brown biscuit lying flat like a ledge, a straight level top, rounded crumbly ends, baked chocolate chips '
-    'along its side, dry and crunchy, about three times as wide as it is tall', 1536, 512, 'plate, stack, round cookie seen from above, bite, milk, cracks')
-gen('crumbs', 'six separate chunky broken pieces of a golden brown chocolate chip biscuit and a few small crumbs, spread out apart from each '
-    'other in a row, nothing else', 1536, 512, 'plate, whole cookie, pile, bowl')
 gen('cream', 'one long low bed of whipped cream lying on the ground, thick pillowy ivory swirls with soft pale rose shadows, a nearly level '
-    'billowy top, gently rounded ends, ' + SOFT, 1792, 384, 'plate, cake, cherry, fruit, sugar cubes, cloud, snow, ice, bowl')
-gen('icing', 'one long straight horizontal strip of cake seen from the side running the whole width, a thick smooth glossy lilac icing layer '
-    'on top with a perfectly straight level slippery shining surface and short even rounded drips, a golden sponge layer below, even all '
-    'along', 1792, 384, 'plate, cherries, candles, cake slice, round cake, swirls, bumps, curved top')
-gen('cloth', 'one long straight horizontal edge of a giant tablecloth seen from the side running the whole width, crisp cream linen with a '
-    'perfectly straight level flat top edge, rose and lilac orchid embroidery along it, even gentle folds, an even scalloped lace hem at '
-    'the bottom', 1792, 512, 'table legs, plates, cups, curtain rod, curtain, chairs')
-gen('hill', 'one broad low hill made of layered cake, three wide flat steps going up to a flat top in the middle, golden sponge layers, '
-    'smooth cream and rose icing on each flat step, short drips, a few berries tucked at its foot', 1536, 1024,
-    'plate, cake stand, candles, cherry on top, slice, pointed top, table')
-gen('fork', 'one giant ornate old silver dessert fork standing perfectly upright like a tall tree, prongs at the top, the handle at the '
-    'bottom, dim dusky lilac silver, simple and soft with little contrast', 640, 1600, 'spoon, knife, hand, food, plate')
-gen('spoon', 'one giant ornate old silver teaspoon standing perfectly upright like a tall tree, the round bowl at the top, the handle at the '
-    'bottom, dim dusky lilac silver, simple and soft with little contrast', 640, 1600, 'fork, knife, hand, food, plate')
-gen('teapot', 'one giant tall china teapot standing like a tower, dim dusky lilac and faded cream with faint painted orchids, a curved '
-    'spout and a domed lid, simple and soft with little contrast', 1024, 1152, 'cups, steam, table, hand')
-gen('ribbon', 'one long wide satin ribbon hanging straight down, deep rose with thin gold edges, evenly rippling from side to side all the '
-    'way, a neat swallow-tail end at the bottom', 512, 1792, 'bow, knot, gift box, curl, two ribbons, rope, hand')
-# Edits of the picks.
-KEEP = ('Keep exactly the same armchair: the same rose velvet, the same carved brown wooden back with its flat wooden top rail, the same lace, '
-        'studs and legs, the same size, the same side view facing left, the same painted style and the same plain background. ')
-CN = 'text, watermark, face, eyes, mouth, hands, arms of a person, shoes, second chair, different colour, floor, shadow, black outline, motion lines'
+    'billowy top, gently rounded ends, ' + SOFT, 1664, 384, 'plate, cake, cherry, fruit, sugar cubes, cloud, snow, ice, bowl')
+gen('jelly', 'one plump wobbly moulded jelly dessert, glossy grape purple, a low broad dome with soft fluted sides and a wide gently '
+    'rounded top, shiny highlights, bouncy', 1024, 640, 'plate, dish, spoon, fruit, cream, cake, gelatin cubes, slime, monster', seeds=(11, 23, 37, 51))
+gen('cookie', 'one long thick golden brown biscuit lying flat like a ledge, a straight level top, rounded crumbly ends, baked chocolate chips '
+    'along its side, dry and crunchy, four times as wide as it is tall', 1280, 448, 'plate, stack, round cookie seen from above, bite, milk, cracks')
+gen('icing', 'one long straight horizontal strip of thick smooth glossy lilac icing seen from the side running the whole width, a perfectly '
+    'straight level slippery shining top and short even rounded drips along its lower edge', 1536, 384,
+    'plate, cherries, candles, cake slice, sponge, round cake, swirls, bumps, curved top')
+items.append({'name': 'body', 'prompt': ST + 'a flat even close-up texture filling the whole picture edge to edge: the cut side of a layer cake, golden '
+              'crumbly sponge in wide straight horizontal layers with thin even rose cream lines between them, plain and calm, low contrast, seamless '
+              'pattern', 'neg': NEG + ', icing on top, plate, slice, corner, background, cherries, holes', 'w': 768, 'h': 768, 'seeds': [11, 23, 37]})
+CAKE = ', a flat level top, small and dainty, delicious, on its own'
+CN2 = 'plate, stand, candle, tall, slice, spoon, second cake, pointed top'
+gen('cakea', 'one small round golden sponge cake with thick rose icing and soft drips and three little berries set low round its foot' + CAKE, 832, 704, CN2, seeds=(11, 23))
+gen('cakeb', 'one small round lilac iced cake with a cream swirl border round its foot and tiny sugar petals on its side' + CAKE, 832, 704, CN2, seeds=(11, 23))
+gen('cakec', 'one small round honey cake with golden glaze running down and a lace pattern of white icing on its side' + CAKE, 832, 704, CN2, seeds=(11, 23))
+gen('ribbon', 'one long satin ribbon hanging straight down, a neat big bow at the very top, then one single narrow straight flat band all the way down, '
+    'a swallow-tail end at the bottom, deep rose with thin gold edges', 448, 1536, 'gift box, two bands, two ribbons, rope, hand, curls')
+gen('cloth', 'the side of a giant cream linen tablecloth hanging down from a perfectly straight level flat table edge that runs the whole width at the '
+    'top, even gentle straight vertical folds, plain linen in the middle, and along the bottom a band of rose and lilac orchid embroidery and an '
+    'even scalloped lace hem', 1024, 1024, 'table legs, plates, cups, curtain rod, curtain, chairs, wood')
+HAZE = ', pale hazy dusky lilac all over like something far away in mist, one soft flat tone with very little contrast, no bright highlights'
+gen('farfork', 'one giant ornate dessert fork standing perfectly upright like a tall tower, prongs at the top' + HAZE, 448, 1536, 'spoon, knife, hand, food, plate', seeds=(11, 23))
+gen('farspoon', 'one giant ornate teaspoon standing perfectly upright like a tall tower, the round bowl at the top' + HAZE, 448, 1536, 'fork, knife, hand, food, plate', seeds=(11, 23))
+gen('farteapot', 'one giant round china teapot standing like a castle, a curved spout and a domed lid' + HAZE, 1024, 832, 'cups, steam, table, hand', seeds=(11, 23))
+# Edits. The picks first, so a short run still brings the poses home.
+KEEP = ('Keep exactly the same armchair: the same rose velvet seat, the same carved brown wooden back with its flat wooden top rail at the left, the '
+        'same lace, studs and legs, the same size, the same side view facing right, the same painted style and the same plain background. ')
+CN = 'text, watermark, face, eyes, mouth, human hands, shoes, second chair, different colour, floor, shadow, black outline, motion lines'
 P = 'file:out/pick-chair.png'
-edit('chairbow', P, KEEP + 'Change only its pose: the whole armchair politely BOWS, tipping forward to the left on its two front legs, its '
-     'back legs lifted off the ground, the tall back leaning far forward.', CN, 1024, 1152)
-edit('chairhop', P, KEEP + 'Change only its pose: the whole armchair is in the middle of a little HOP, up in the air, all four legs tucked '
-     'up and bent under it, the seat cushion bouncing up a little.', CN, 1024, 1152)
-edit('chairsilly', P, KEEP + 'Change only its pose: caught sneaking and pretending to be furniture, the armchair is frozen on tiptoe, '
-     'leaning back to the right, one front leg stretched out forward in mid step and lifted off the ground.', CN, 1024, 1152)
-edit('cookiecrack', 'file:out/pick-cookie.png', 'Keep exactly the same biscuit in the same place at the same size, the same painted style and '
-     'the same plain background. Change only this: the biscuit is now badly cracked, with three deep dark jagged cracks running from top to '
-     'bottom through it and small crumbs falling just below it, still in one piece with a level top.', 'text, watermark, plate, bite, black '
-     'outline, different background, face', 1536, 512)
+for n, p in (('chairbow', 'the whole armchair politely BOWS to the right, tipped forward on its two front legs, its back legs lifted off the ground, '
+              'the wooden back leaning far forward.'),
+             ('chairhop', 'the whole armchair is in the middle of a little HOP, up in the air, all four legs tucked up and bent under it.'),
+             ('freezea', 'the armchair is frozen in mid step like a statue, standing on its back legs with one front leg lifted high and stretched out '
+              'forward to the right.'),
+             ('freezeb', 'the armchair leans far BACK to the left on its two back legs, its front legs off the ground, trying to look innocent.'),
+             ('freezec', 'the armchair is stuck halfway through a bow, tipped a little forward to the right and twisted, one back leg lifted off the ground.'),
+             ('chaircard', 'the armchair bows a little forward to the right, and its small rolled arm holds out a folded white napkin card in front of '
+              'the seat. The card is completely blank.')):
+    edit(n, P, KEEP + 'Change only its pose: ' + p, CN, 832, 960, seeds=(11, 23))
+HERO = 'gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp'
+PK = ('Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft '
+      'painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its '
+      'strap at the same hip, facing RIGHT, the whole body in the picture, both feet flat on the same line, on the same flat plain grey background, no '
+      'ground, no shadow. ')
+PN = ('black outline, thick lines, ink lines, flat colours, hard cel shading, teeth, tongue, eating, food, cake, extra limbs, extra arms, two sloths, '
+      'facing left, missing satchel, missing wrist bandages, ribbons, ground, shadow, scenery, text, watermark, blurry')
+for n, p in (('sniffa', 'He leans forward from the waist to the right, his neck stretched out and his nose pointing forward, smelling something nice, eyes '
+              'half closed, a small happy closed smile, arms held back a little behind him.'),
+             ('sniffb', 'He leans very far forward to the right on his toes, his nose stretched out as far as it goes, eyes shut in bliss, cheeks round, a '
+              'dreamy closed smile, both arms trailing behind him.')):
+    edit(n, HERO, PK + p, PN, 1024, 1024, crop=[674, 478, 801, 687], margin=0.14, repo='mshaffe111/pokey-qwen-lora', loras=[0.3, 0.2, 0.1])
+edit('dottug', 'file:refs/dot.png', 'The same small emerald green and magenta hummingbird, exactly the same bird: the same colours, the same long thin beak, '
+     'the same size of head and eye, the same painted style, facing left, on the same flat plain grey background. Change only her pose: she is in the '
+     'air, PULLING hard backwards to the right, both little feet stretched out to the left gripping, her body leaning far back, wings spread up '
+     'and beating, eyes squeezed shut with effort.', 'rope, string, cloth, second bird, open beak, text, watermark, black outline, ground, shadow, '
+     'different bird, thick beak', 896, 896, margin=0.2)
 edit('beetle', 'file:refs/beetle-asleep.png', 'Repaint this same sleeping blue-green beetle large and finely detailed: the same smooth round '
      'domed shell with its golden sheen, broad and low, the same sleepy head tucked down on its paws with eyes shut and the same tiny gold '
      'bow tie, no bubble, the same side view facing right, soft thin warm dark brown outline, soft painted shading, on the same flat plain '
      'background.', 'text, watermark, open eyes, bubble, standing, black outline, scenery, floor, shadow, two beetles, spots',
-     1536, 1024, margin=0.12, pad=[232, 60, 200])
+     1152, 768, margin=0.12, pad=[232, 60, 200])
+edit('cookiecrack', 'file:out/pick-cookie.png', 'Keep exactly the same biscuit in the same place at the same size, the same painted style and '
+     'the same plain background. Change only this: the biscuit is now badly cracked, with three deep dark jagged cracks running from top to '
+     'bottom through it, one at the left, one in the middle, one at the right, still in one piece with a level top.', 'text, watermark, plate, '
+     'bite, black outline, different background, face, crumbs', 1280, 448)
 json.dump({'items': items}, open(os.path.join(H, 'spec-feast.json'), 'w'), indent=1)
 g = [i for i in items if 'src' not in i]; e = [i for i in items if 'src' in i]
 print(len(g), 'gens', sum(len(i['seeds']) for i in g), 'takes;', len(e), 'edits', sum(len(i['seeds']) for i in e), 'takes')

@@ -1,5 +1,7 @@
-{"chair": {"box": [100, 98]}, "chairbow": {"like": "chair"}, "chairhop": {"like": "chair", "sit": "air"}, "chairsilly": {"like": "chair"},
- "table": {"box": [360, 90]}, "cushion": {"box": [150, 44]}, "sugar": {"box": [62, 58]}, "jelly": {"box": [96, 72]},
- "cookie": {"box": [130, 44]}, "cookiecrack": {"like": "cookie"}, "crumbs": {"box": [120, 30]}, "cream": {"box": [240, 44]},
- "icing": {"box": [360, 64]}, "cloth": {"box": [360, 80]}, "hill": {"box": [360, 220]}, "fork": {"box": [120, 320]}, "spoon": {"box": [120, 320]},
- "teapot": {"box": [240, 260]}, "ribbon": {"box": [44, 300], "sit": "hang"}, "beetle": {"box": [120, 78]}}
+{"chair": {"box": [78, 92]}, "chairbow": {"like": "chair"}, "chairhop": {"like": "chair", "sit": "air"}, "freezea": {"like": "chair"},
+ "freezeb": {"like": "chair"}, "freezec": {"like": "chair"}, "chaircard": {"like": "chair"}, "back": {"box": [30, 112]},
+ "trapseat": {"box": [64, 34]}, "table": {"box": [300, 112]}, "bounce": {"box": [84, 40]}, "cube": {"box": [60, 60]}, "cream": {"box": [248, 44]},
+ "jelly": {"box": [128, 72]}, "cookie": {"box": [120, 30]}, "cookiecrack": {"like": "cookie"}, "icing": {"box": [256, 40]}, "body": {"box": [170, 170], "full": true},
+ "cakea": {"box": [72, 62]}, "cakeb": {"box": [72, 62]}, "cakec": {"box": [72, 62]}, "ribbon": {"box": [70, 320], "sit": "hang"},
+ "cloth": {"box": [256, 256]}, "farfork": {"box": [90, 420]}, "farspoon": {"box": [100, 420]}, "farteapot": {"box": [420, 340]},
+ "sniffa": {"box": [110, 89]}, "sniffb": {"box": [110, 89]}, "dottug": {"box": [70, 40], "sit": "air"}, "beetle": {"box": [120, 78]}}

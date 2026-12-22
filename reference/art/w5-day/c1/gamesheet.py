@@ -41,7 +41,7 @@ rows = []
 for name in PRE:
     ents = []
     for p in sorted(glob.glob(f'out/{name}-s[0-9]*.png')):
-        im, e = key(p)
+        im, e = (Image.open(p).convert('RGBA'), 0) if SIZES[name].get('full') else key(p)
         if not im.getbbox():
             continue
         s = scale(name, im) * K; c = im.crop(im.getbbox())

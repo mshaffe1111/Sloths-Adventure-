@@ -6,10 +6,11 @@ Create line: `--name paint-w5c-1 --image ostris/aitoolkit:latest --flavor rtx-pr
 
 ## Create 1 (reference/art/w5-day/c1)
 - (a) sleepy step 1B, unchanged from ART-W5SLEEPY's REPORT (21 takes, ~22 min REPORTED). Bar: line luminance 70 or more, dark band 0-1 px.
-- (b) spec-feast.json: 15 gens (46 takes), then 5 edits (15 takes) of the picks. mkspec.py writes it.
-- Made at the cut from the picked pixels, $0, so the frames line up exactly: the chair's second colour (lilac), the jelly squashed and
-  stretched, the beetle's second breath.
-- Added: `cloth`, the tablecloth edge 5-3 walks along (ENG-W5D item 9).
+- (b) spec-feast.json, sized to ENG-W5C's and ENG-W5D's lists (sizes.json): 19 gens (53 takes), then 11 edits (27 takes). mkspec.py writes it.
+- Made at the cut from painted pixels, $0: backMid and backLow (backTall cut shorter), the table's 84 and 56 heights and its ends, creamL/M/R,
+  cubeB, bounceCushionSquash, jelly squashes, cookieCrack1 (one crack of Crack2's), the crumbs, the ribbon's bow/mid/tail, the cloth's
+  top/face/hem, the beetle's second breath. All repeats are cut to join.
+- Pokey's sniff (his LoRA at 0.3/0.2/0.1) and Dot's tug come from their own live frames and must match them exactly or are refused.
 
 ## Money (cap $9, two creates)
 | When (ET) | Job | Decided by | Cost | What it bought |

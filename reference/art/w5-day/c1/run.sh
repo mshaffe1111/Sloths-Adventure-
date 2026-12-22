@@ -9,5 +9,5 @@ for p in chair cookie; do
   s=$(sed -n "s/^$p //p" picks.txt 2>/dev/null | tail -1); s=${s:-23}
   cp out/$p-s$s.png out/pick-$p.png && echo PICK $p $s
 done
-python gen789.py spec-feast.json out edit || echo EDIT_FAILED
+python gen2.py spec-feast.json out || echo EDIT_FAILED
 echo RUN_DONE

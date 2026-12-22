@@ -1,4 +1,4 @@
-"""ART-W5C create 2's edit half: gen789.py's edit path plus a second picture (src2) and a LoRA by repo (repo + lora weight).
+"""ART-W5C's edit half: gen789.py's edit path plus a second picture (src2) and a LoRA by repo (repo, with lora or one weight a take in loras).
 python gen2.py <spec.json> <out dir>. Prints DONE per take, ALL_DONE at the end. The token reaches it only as HF_TOKEN."""
 import json, os, sys, time
 sys.argv, ARGS = [sys.argv[0], sys.argv[1], sys.argv[2], 'none'], sys.argv[1:]
@@ -23,8 +23,6 @@ for r in {it['repo'] for it in E if it.get('repo')}:
         print('LORA failed', r, str(x)[:300], flush=True)
 for it in E:
     a = names.get(it.get('repo'))
-    if names:
-        pipe.set_adapters(list(names.values()), adapter_weights=[it['lora'] if n == a else 0.0 for n in names.values()])
     try:
         imgs = [g.prep(it)]
         if it.get('src2'):
@@ -32,9 +30,12 @@ for it in E:
     except Exception as x:
         print('FAILED', it['name'], 'source', repr(x)[:200], flush=True)
         continue
-    for s in it['seeds']:
+    for i, s in enumerate(it['seeds']):
         t1 = time.time()
+        w = it['loras'][i] if it.get('loras') else it.get('lora', 0.0)
         try:
+            if names:
+                pipe.set_adapters(list(names.values()), adapter_weights=[w if n == a else 0.0 for n in names.values()])
             with torch.inference_mode():
                 im = pipe(image=imgs, prompt=it['prompt'], negative_prompt=it['neg'], width=it['w'], height=it['h'], num_inference_steps=40,
                           true_cfg_scale=4.0, guidance_scale=1.0, generator=torch.Generator('cuda').manual_seed(s)).images[0].convert('RGB')
