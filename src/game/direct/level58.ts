@@ -56,7 +56,7 @@ const PETAL = 34;
 
 type Row = { x: number; floor: number; n: number; apart?: number };
 /** what the tests and the stills read */
-export interface Marks58 { beats: Record<string, number>; carving: number; flower: number; lip: number; stump: number; steam: number; dark: number; middle: number }
+export interface Marks58 { beats: Record<string, number>; carving: number; flower: number; lip: number; stump: number; steam: number; dark: number; middle: number; crux: number }
 
 export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   const easy = s === 'easy';
@@ -80,7 +80,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
    *  other step (the good line) */
   const run = (kinds: string, ys: number[], apart = APART): MoonStepRow[] => {
     const st = [...kinds].map((k, i) => step(x + OFF + W / 2 + i * apart, ys[i], k));
-    ys.forEach((y, i) => petal(x + OFF + W / 2 + i * apart + (i % 2 ? apart / 2 : 0), y, i % 2 ? 128 : i === 0 && kinds[0] === 's' ? 112 : 78));
+    ys.forEach((y, i) => petal(x + OFF + W / 2 + i * apart + (i % 2 ? apart / 2 : 0), y, i % 2 ? 128 : i === 0 && kinds[0] !== 'b' ? 112 : 78));
     x += OFF + kinds.length * apart;
     b.x1 = x;
     return st;
@@ -169,7 +169,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     const at = x;
     // (a broad ledge, higher: the steam carries an open leaf up and over onto it; a small one he would sail past)
     floor(x, x + 340, 1060, { thin: 40 }); petal(x + 150, 1060); x += 340;
-    flower(at + 280, 1060, run(easy ? 'sblb' : 'ssbl', [1048, 1010, 975, 938]), { phase: 0.5, pool: { x0: at, x1: x } });
+    flower(at + 280, 1060, run(easy ? 'bblb' : 'ssbl', [1048, 1010, 975, 938]), { phase: 0.5, pool: { x0: at, x1: x } });
     // THE SHADE, the brave way: down beside the steam, over crumbling bark under the light's own steps, to the stump the light can't reach and
     // the album in the fern by it; the same way back, and the steam up. (Easy: one floor under it all, steps out at both ends)
     if (easy) { floor(lip, lip + 80, 1240); floor(lip + 80, x - 288, low); floor(x - 288, x - 216, 1245); floor(x - 216, x - 144, 1160); floor(x - 144, x - 72, 1080); floor(x - 72, x, 1003); }
@@ -241,13 +241,25 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     const lip = x;
     b.pads = [{ id: 'five', at: ([[884, 0], [834, 4], [876, 1, true], [812, 6], [846, 2]] as Array<[number, number, true?]>).map(([y, n, w], i) => ({ x: lip + 66 + 110 * i, y: Y(y), n, ...(w ? { with: true as const } : {}) })) }];
     petal(lip + 66, 884, 74); petal(lip + 180, 834, 90); petal(lip + 396, 812, 90); petal(lip + 530, 846, 90);
-    // THE CRUX (the leaves, then the wave, no bark to wait on but two islets): the flag is right before the leaves
     x = lip + 584;
-    shelf(x, x + ISLE, 804); x += ISLE; b.x1 = x;
+    shelf(x, x + 210, 804); flag(x + 60, 804); x += 210; b.x1 = x;
   }
-  wave([['llb', [762, 708, 654], 648], [easy ? 'sbb' : 'ssb', [602, 550, 504]]], 804, easy ? APART : 200);
+  {
+    // THE CRUX, its flag right before it: two flowers, the second lit as he leaves the first, and three steps that are there in their light alone (the most
+    // the maker's careful child allows),
+    // with nothing between them to stand and wait on: he walks with the light or he falls. (Easy: the second is whole)
+    const near = x - 45, apart = easy ? APART : 190, from = x;
+    const st = run(easy ? 'lbl' : 'lll', [758, 706, 655], apart);
+    if (easy) { shelf(x, x + 60, 640); x += 60; }
+    shelf(x, x + ISLE, 610);
+    flower(near, 804, st.slice(0, 2), { pool: { x0: near - 80, x1: st[1].x + 85 } });
+    flower(x + ISLE / 2, 610, st.slice(2), { phase: paced(st[2].x - st[0].x), pool: { x0: st[2].x - 85, x1: x + ISLE } });
+    x += ISLE;
+    marks.crux = from;
+  }
+  wave([[easy ? 'sbb' : 'ssb', [602, 550, 504]]], 610, easy ? APART : 200);
   // (Easy's hops are shorter: its bank begins where Normal's does)
-  if (easy) { floor(x, x + 180, 508); x += 180; }
+  if (easy) { floor(x, x + 90, 508); x += 90; }
   road(200, 508, 60); petal(x - 80, 508);
 
   // 8 WHERE SHE STOPPED

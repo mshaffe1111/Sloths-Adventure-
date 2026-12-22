@@ -76,7 +76,7 @@ test("the design's order: the rim's chair, the first breath over solid ground, t
     const M = MARKS_58[s], B = M.beats;
     assert.deepEqual(Object.keys(B), ['1', '2', '3', '4', '5', '6', '7', '8', '9']);
     assert.ok(all(s, 'chairs').length === 1 && all(s, 'chairs')[0].x1 < 700, `${s}: one chair, at the rim`);
-    assert.deepEqual([2, 3, 4, 5, 7].map((n) => breathing(s).filter((m) => inBeat(s, n)(m.steps[0].x)).length), [1, 2, 3, 2, 5], `${s}: the flowers a beat`);
+    assert.deepEqual([2, 3, 4, 5, 7].map((n) => breathing(s).filter((m) => inBeat(s, n)(m.steps[0].x)).length), [1, 2, 3, 2, 6], `${s}: the flowers a beat`);
     assert.deepEqual(all(s, 'moons').filter((m) => m.dark).map((m) => inBeat(s, 6)(m.x)), [true]);
     assert.deepEqual(all(s, 'moons').filter((m) => m.follow).map((m) => [m.x, m.steps.length]), [[M.flower, 18]]);
     assert.deepEqual(all(s, 'carvings').map((c) => [c.x, c.warn]), [[M.carving, 'look']]);
@@ -135,9 +135,15 @@ test('the wave is cut to his own walking pace: the first wave of the full ask ma
 const OVER = 125, CAP = 800;
 const leap = (up: number): number => Math.min(CAP, OVER + Math.max(...[1 / 30, 1 / 60].map((dt) => flightReach(up, { v0: PHYS.jumpV, vx: PHYS.maxRun, dbl: true, dt, glide: true }))));
 /** the crossings (a flower's run, the dark flower's, a web) he could leap whole with everything that comes and goes away, lip to far ledge */
+/** flowers whose steps go on from one another's with no bark between are one crossing */
+const together = (rows: MoonRow[]): MoonRow[][] => {
+  const out: MoonRow[][] = [];
+  for (const m of rows) { const last = out[out.length - 1]?.at(-1); if (last && !last.dark && !m.dark && m.steps[0].x - last.steps[last.steps.length - 1].x < 200) out[out.length - 1].push(m); else out.push([m]); }
+  return out;
+};
 const leapt = (lay: DirectLayout): string[] => {
   const hard = lay.beats.flatMap((b) => b.floors ?? []).filter((f) => !f.soft);
-  const runs = [...lay.beats.flatMap((b) => b.moons ?? []).filter((m) => !m.follow).map((m) => ({ n: `${m.dark ? 'dark' : kinds(m)} at ${m.x}`, xs: m.steps.map((q) => q.x) })), ...lay.beats.flatMap((b) => b.pads ?? []).map((p) => ({ n: `web ${p.id}`, xs: p.at.map((q) => q.x) }))];
+  const runs = [...together(lay.beats.flatMap((b) => b.moons ?? []).filter((m) => !m.follow)).map((g) => ({ n: `${g[0].dark ? 'dark' : g.map(kinds).join('')} at ${g[0].x}`, xs: g.flatMap((m) => m.steps.map((q) => q.x)) })), ...lay.beats.flatMap((b) => b.pads ?? []).map((p) => ({ n: `web ${p.id}`, xs: p.at.map((q) => q.x) }))];
   // (beat 4's two roads over the drop are two ways to do it, each an ask: its low one's shelves stand under the light's)
   const four = (x: number) => x > MARKS_58.normal.beats[4] && x < MARKS_58.normal.beats[5] - 100;
   return runs.filter((q) => !four(q.xs[0])).flatMap(({ n, xs }) => {
@@ -157,6 +163,16 @@ test('nothing that comes and goes can be leapt while it is away: no run over a d
     far.y = near.y;
     far.x0 = web.at[4].x + 50;
     assert.deepEqual(leapt(P), ['web five'], 'the check sees a web he can leap');
+  }
+});
+
+test('the crux: a flag within 5 s before it, then on Normal three steps in the light alone with nothing between to wait on; he may set off to walk them in a fair share of a breath; Easy has a whole step among them', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_58[s], two = breathing(s).filter((m) => m.steps[0].x > M.crux && m.steps[0].x < M.crux + 640).slice(0, 2);
+    assert.deepEqual(two.map(kinds), s === 'normal' ? ['ll', 'l'] : ['lb', 'l']);
+    assert.ok(all(s, 'flags').some((f) => f.x < M.crux && M.crux - f.x < 5 * PHYS.maxRun), `${s}: no flag near before it`);
+    const share = walkShare(two, s);
+    assert.ok(share >= 0.2 && share <= 0.75, `${s}: he may set off in ${(share * 100).toFixed(0)}% of a breath`);
   }
 });
 
