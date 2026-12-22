@@ -2559,7 +2559,8 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     const rv = revealK > 0.01 && revealStrips ? revealStrips : null;
     const rk = rv ? revealK : 0;
     // high in the trees the middle and near strips fade over to the canopy ones (setCanopy: 1-8's branch, the top of 1-4's climb)
-    const cano = canopyK > 0.01 && !set.waiting ? canopyFor(world, canopyAsked) : null;
+    // (nor on a level with a light row: its own trees go on up, and the canopy's strips, 33 MB, would be asked for and never drawn)
+    const cano = canopyK > 0.01 && !set.waiting && light?.world !== world ? canopyFor(world, canopyAsked) : null;
     const k = cano ? canopyK * fadeIn(cano.at) : 0;
     const strips = () => {
       // (the stand-in sky is a plain gradient: it still fills the whole view, at the view's own scale)
