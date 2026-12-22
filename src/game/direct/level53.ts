@@ -135,6 +135,16 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
   };
   /** the petals up the throw's line: the first break shows it whole, the later ones only its top */
   const ARC = [[90, 140], [128, 230], [175, 285], [240, 300]] as const;
+  /**
+   * A COOKIE RUN over a real drop (ENG-W5D's `drop` row, its limits in feastFaults): three cookies 240 under this ledge. He drops onto the
+   * first and cannot hop back: from there it is on, or down. Easy: a low floor under it all. The far ledge lies `up` over the cookies
+   */
+  const cookieRun = (name: string, near: number, apart: number, last: number, up: number) => {
+    const x0 = c.x, y = c.y + 240, x1 = x0 + near + 3 * COOKIE.w + 2 * apart + last;
+    push({ name, x0, x1, ...(easy ? { cloths: [{ x0, x1, y: y + 80 }] } : {}), cookies: [{ x0: x0 + near, y, n: 3, apart, drop: true }], petals: [0, 1, 2].map((i) => petal(x0 + near + i * (COOKIE.w + apart) + COOKIE.w / 2, y, 60)) });
+    line.push([x0, x1, y, false]);
+    c = { x: x1, y: y - up };
+  };
   /** LET IT BREAK, `w` wide, onto a cliff `up` over this ledge */
   const letBreak = (name: string, w: number, up: number, arcOf: ReadonlyArray<readonly [number, number]>, words: { hint?: string; fly?: string } = {}) => {
     const x0 = c.x, x1 = x0 + w, y = c.y, cliff = y - up;
@@ -201,7 +211,7 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
       beetles: [{ x: at(330), floor: y, flip: true }], flags: [f(at(130), y)], says: [{ x: at(40), text: LINES_53.beetle, story: 'Dot' }],
       cream: soft([at(520), at(700), y], [isle + 65, isle + 265, y]),
       floors: [{ x0: at(410), x1: at(690), y: up, style: 'branch', thin: 24 }, ...[790, 1000, 1200].map((dx, i) => ({ x0: at(dx), x1: at(dx + 120), y: up - [6, 24, 10][i], style: 'branch' as const, thin: 24, crumble: true as const }))],
-      petals: [petal(at(330), y - 64, 60), petal(at(550), up), petal(at(850), up, 60), petal(at(1070), up, 76), petal(at(1280), up, 62), petal(at(bank + near / 2), y, 128), petal(isle + mid + far / 2, y, 175)],
+      petals: [petal(at(330), y - 64, 60), petal(at(550), up), petal(at(1060), up, 90), petal(isle + mid + far / 2, y, 175)],
     });
     line.push([x0, x1, y, true]);
     c = { x: x1, y };
@@ -237,10 +247,11 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
   // (the second rest: the top of the world)
   road('7e the top of the world', 660, 264, true, (at, y) => ({ flags: [f(at(470), y)] }));
   drop('7f off the top', 120);
-  tiers('7f down the far side', [[200, 0], [220, -90]]);
-  drop('7f and off that', 196);
-  tiers('7f a ledge', [[240, 0], [260, -90]], (t) => ({ flags: [f(t[1].x + 100, t[1].y)] }));
-  cookies('7h cookies on the way', [60, 84, 50, 66], [6, 24, 12], 84);
+  road('7f the far side', 240, 0, true);
+  cookieRun('7f three cookies and nothing under them', 50, 62, 70, 16);
+  road('7f a ledge', 300, 0, true, (at, y) => ({ flags: [f(at(160), y)] }));
+  drop('7g and off that', 196);
+  road('7g a plate', 330, 0, false);
   road('8a a short cake', 260, 6, true);
   jelly('8b jelly', 3, 8);
   road('8c the plate', 400, -40, false);

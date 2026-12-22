@@ -7,14 +7,14 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { layDirect, type Beat, type DirectLayout } from './direct/lay.ts';
-import { cookieToyLayout, COOKIE_TOY, FEAST_ROW, feastToyLayout, FEAST_TOY, FEAST_TOYS, hillToyLayout, HILL_TOY, HILL_ROW, jellyToyLayout, JELLY_ROW, JELLY_TOY, sniffToyLayout, SNIFF_TOY } from './direct/feastHarness.ts';
+import { cookieToyLayout, COOKIE_TOY, FEAST_ROW, feastToyLayout, FEAST_TOY, FEAST_TOYS, hillToyLayout, HILL_TOY, HILL_ROW, jellyToyLayout, JELLY_ROW, JELLY_TOY, RUN_ROW, RUN_TOY, runToyLayout, sniffToyLayout, SNIFF_TOY } from './direct/feastHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PHYS } from './physics.ts';
 import {
   FAR, farFoot, type FeastRow, notchOf,
-  BEETLE, COOKIE, CREAM, CUBE, DROP, DROP_STEERS, DROP_V, dropFaults, FEAST_TEACH, flyDrop, hopTime, JELLY, landJelly, newFeast, newJelly, PETAL_OVER, riseOf, shellTop, SNIFF, newSniff,
+  BEETLE, COOKIE, CREAM, CUBE, DROP, DROP_STEERS, DROP_V, dropFaults, FEAST_TEACH, flyDrop, hopTime, JELLY, landJelly, newFeast, newJelly, PETAL_OVER, RUN, riseOf, shellTop, SNIFF, newSniff,
   stepJelly, stepSniff, swelling, throwFor, type SniffCake,
 } from './w5Feast.ts';
 import { ALL_DOT_LINES } from './dotLines.ts';
@@ -182,4 +182,28 @@ test('planted: a bad row of each piece, and the maker throws', () => {
   bad(SNIFF_TOY, changed(S, 1, (b) => ({ ribbons: [{ ...b.ribbons![0], bottom: 1000 }] })), /no floor within/);
   bad(FEAST_TOY, changed(F, 3, (b) => ({ icing: [{ pts: b.icing![0].pts.map((q, i) => (i === 1 ? { x: 2900, y: q.y } : q)) }] })), /steep, over 32/);
   void CUBE;
+});
+
+test('planted: a cookie run over a real drop, laid wrong each way, and the maker throws', () => {
+  const lay = (o: Parameters<typeof runToyLayout>[1], s: 'normal' | 'easy' = 'normal') => layDirect(threadFixtureLevel(RUN_TOY), runToyLayout(s, o), s);
+  const no = (o: Parameters<typeof runToyLayout>[1], re: RegExp, s: 'normal' | 'easy' = 'normal') => assert.throws(() => lay(o, s), (e: Error) => { assert.match(e.message, re); return true; });
+  // as laid it is right on both settings: a real drop on Normal, a low floor on Easy
+  lay({}); lay({}, 'easy');
+  const T = RUN_ROW, y = T.near + T.up, b = T.edge + 2 * T.side + T.n * COOKIE.w + (T.n - 1) * T.apart;
+  // without `drop` nothing changes: a cookie over nothing is still refused
+  no({ drop: false }, /no hard ledge either side of it|nothing under it/);
+  // a near ledge he could hop back up to, from the first cookie
+  for (const up of [0, 60, 150, 200, 218, RUN.up - 1]) no({ up }, /hop back up/);
+  lay({ up: RUN.up });
+  no({ up: RUN.down + 1 }, /drop onto it is a guess/);
+  // a step between, from any cookie of the run: he is back up by way of it, or stands there with the way on gone
+  no({ floors: [{ x0: T.edge, x1: T.edge + 40, y: y - 60 }] }, /stands? (safe )?.*way on gone/);
+  no({ floors: [{ x0: T.edge + 200, x1: T.edge + 320, y: y - 180 }] }, /stands? (safe )?.*way on gone/);
+  // ground in the drop that does not lead on: a shelf, a floor too deep to climb out of at the far end
+  no({ floors: [{ x0: T.edge, x1: T.edge + 200, y: y + 80 }] }, /stands? (safe )?.*way on gone/);
+  no({ floors: [{ x0: T.edge, x1: b, y: y + 200 }] }, /stands? (safe )?.*way on gone/);
+  // the row: too long, a gap too wide, no flag before it, a far ledge too high
+  no({ n: 5 }, /5 cookies/);
+  no({ side: COOKIE.most + 10 }, /no hard ledge/);
+  no({ flag: 300 }, /no flag/);
 });
