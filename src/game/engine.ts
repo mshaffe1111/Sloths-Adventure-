@@ -85,9 +85,10 @@ import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, moss
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
 import { renderScenery, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { stageMade } from './creatureAnim.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
-import { LIGHT_STEM } from './w5LightRow.ts';
+import { lightByOf, lightStem } from './w5LightRow.ts';
 import { deepTone, drawGapMist, dropFloor, gapLight } from './w5GapMist.ts';
 import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShadow, drawBackGlow, drawLit, drawBloom, type Rig } from './polish.ts';
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
@@ -562,6 +563,8 @@ const TEACH_LINE = { teach: true } as const;
 /** the longest the clear card waits at the door for the level's closing lines (s): a long line's reading time, Dot's flight in and a
  *  breath (ENG-DQ, engine.linesHold); a new tap ends it sooner */
 export const EXIT_LINES_MAX_S = 10;
+/** a story line on a moment of play (StageHint.on) is about that moment when it falls due within this long of it (s) */
+const ON_THE_MOMENT_S = 0.5;
 const LOCK_LINE = { lock: true } as const;
 /** what he holds, as the input says it (giveBackThumb) */
 const HELD = ['left', 'right', 'up', 'down', 'jumpHeld'] as const;
@@ -997,7 +1000,7 @@ export class GameEngine {
    *  'cast:<way>': the first animal of the stage's cast that way sent off (a punch, a kick, a stomp, a trap). Emptied at the stage's start */
   readonly moments: string[] = [];
   /** where each came (world px): the thing's own place where its piece says it, else where he was */
-  private readonly momentAt = new Map<string, { x: number; y: number }>();
+  private readonly momentAt = new Map<string, { x: number; y: number; t: number }>();
   /** an animal a set drop trap of the stage's cast would chase off: the trap's own teach line is its lesson (lessons.ts ownTeach) */
   private readonly underTrap = (e: { x: number; y: number }): boolean => !!this.cast?.traps.some((tr) => tr.phase === 'set' && scares(tr.post, e.x, e.y));
   private stepHelp = false;
@@ -1402,6 +1405,7 @@ export class GameEngine {
     input: InputEngine,
     callbacks: GameEngineCallbacks
   ) {
+    stageMade(); // (the animals asked for from here on are this stage's: creatureAnim.ts)
     this.canvas = canvas;
     // (the per-layer timing reads one pixel back each layer: told outright, the canvas stays on the GPU through it: gpuProf.ts)
     const ctx = canvas.getContext('2d', gpuProfOn() ? { alpha: false, willReadFrequently: false } : { alpha: false });
@@ -1632,7 +1636,7 @@ export class GameEngine {
     setBackdropStage(config.id);
     // (ENG-LIGHT: a level whose light passes by his x opens in its first stop's)
     const lightRow = this.proto?.w5?.light;
-    startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? LIGHT_STEM[lightRow[0].mood] : undefined);
+    startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? lightStem(lightRow[0].mood, lightByOf(this.proto!.w5!)) : undefined);
     // a stage that hangs its vines from painted boughs (2-4) draws no leafy clump at each liana's top
     setLianaTops(!this.proto?.decor?.some((d) => d.n === 'canopy' || d.n === 'swingFrame'));
     this.paintKit = !!this.proto || (hasKit(config.worldIndex) && paintedKitEnabled() && config.objectiveType !== 'boss_lair');
@@ -4039,7 +4043,7 @@ export class GameEngine {
       // line nobody saw is not lost for good)
       // (a rolled stage's tip waits for his feet inside its section's height band, in the air or not: StageHint.band, R-165.236)
       const feet = p.y + p.height;
-      if (this.momentAt.size < this.moments.length) for (const m of this.moments) if (!this.momentAt.has(m)) this.momentAt.set(m, { x: p.x, y: p.y });
+      if (this.momentAt.size < this.moments.length) for (const m of this.moments) if (!this.momentAt.has(m)) this.momentAt.set(m, { x: p.x, y: p.y, t: this.gameTime });
       if (!p.swim && !this.arriving) for (const h of this.proto.hints) if (h.after !== undefined && !h.shown) waitStep(h, p.x, feet, dt); // ENG-W5T
       const due = p.swim || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || !mayBeSaid(h, this.w5?.guideThings ?? NO_W5_THINGS, p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
       for (const h of due) {
@@ -4056,7 +4060,9 @@ export class GameEngine {
         if (h.firstOf) markTipHeard(FIRST_OF_STAGE, h.firstOf);
         const mode = lessonInputMode();
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
-        const at = h.on !== undefined ? this.momentAt.get(h.on) : undefined;
+        // (said as its moment comes, it is about the moment, GuideLine.moment. One the level lays further on is about its own spot: he had to walk
+        //  there first, and the moment's place was long off the screen, so 5-4's "Hm, hm, hmm." and two of 5-6's best lines were never said, DIRECT-56)
+        const mo = h.on !== undefined ? this.momentAt.get(h.on) : undefined, at = mo && this.gameTime - mo.t < ON_THE_MOMENT_S ? { x: mo.x, y: mo.y } : undefined;
         if (h.story && !h.warn && !h.teach) this.sayLaid(said, TIP_SAY_S, h.story, { ...(h.about ? { about: h.about } : {}), ...(at ? { moment: { id: h.on!, ...at } } : {}) });
         else {
           // (a line whose data names the thing it teaches, StageHint.thing: that thing's teach, said once per save on Tips, ENG-CHIME)
@@ -9607,7 +9613,7 @@ export class GameEngine {
       setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2) - this.camera.y + 1 : Infinity);
       // (ENG-LIGHT: the backdrops the light is between, by his x)
       const lit = this.w5?.lightView;
-      if (lit) setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.two, lit.s));
+      if (lit) setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.two, lit.s, lightByOf(this.proto!.w5!)));
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       setBackdropStop(Infinity);
       if (lit) this.w5!.drawSky(ctx, vw, vh, this.gameTime); // (ENG-LIGHT)
@@ -12279,7 +12285,7 @@ export class GameEngine {
       moment: (m, at) => {
         if (this.moments.includes(m)) return;
         this.moments.push(m);
-        if (at) this.momentAt.set(m, at);
+        if (at) this.momentAt.set(m, { ...at, t: this.gameTime });
       },
       // ── ENG-W5H ──
       standing: this.standingOnId,

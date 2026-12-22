@@ -292,11 +292,9 @@ export const TROLLEY = {
   /** parked at home at least this long (s) before it comes out again */
   park: 4,
   /** but the FIRST time a parked one is this near ahead of him (px; w5Play.ts SEE, where its lesson is said) it sets out at once, so it is
-   *  never passed unseen behind its ferns with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round */
+   *  never passed parked with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round. Only on its own road: from a bough below
+   *  or above its one eager outing would be over, and it parked again, by the time he is there (w5Sight.ts; DIRECT-57's tree) */
   meet: 560,
-  /** and he is up on its level: his feet within this of its floor (px; over a plain hop). From a bough further below or above he sees it, but
-   *  its one eager outing would be over, and it parked again, by the time he is there (DIRECT-57's tree) */
-  level: 120,
   /** the shortest stretch (px): three bodies, so it rolls out, offers and goes home with room */
   minStretch: 288,
   /** bark (not soft, no gap) beyond each end of its stretch where he can wait (px): its reach and a body more */
@@ -1306,6 +1304,8 @@ export interface W5Extras {
   firefly?: { x: number; when?: import('./w5LightRow.ts').LightMoment };
   /** (ENG-LIGHT) the light by his x, in place of `mood` (laid by data: lay.ts DirectLayout.light; w5LightRow.ts) */
   light?: import('./w5LightRow.ts').LightStop[];
+  /** the light goes by height: the spawn's floor its stops are measured from (lay.ts lightBy) */
+  lightFoot?: number;
   /** (ENG-LIGHT) the lamps, lanterns and candles, lit by the light row's mood (laid by data: lay.ts Beat.lights) */
   lights?: import('./w5LightRow.ts').LightSource[];
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the

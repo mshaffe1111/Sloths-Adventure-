@@ -5,27 +5,27 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateAllLevels } from './worldsData.ts';
-import { generateStage, setLayoutVariant } from './stageGenerator.ts';
-import { ONE_JUMP_UP, WAY_OUT_EVERY } from './dipWayOut.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
+import { dipWayOut, ONE_JUMP_UP, WAY_OUT_EVERY } from './dipWayOut.ts';
 
-const cfg = (id: string) => generateAllLevels().find((l) => l.id === id && !l.secret)!;
+/** (5-8, the one stage this is called for, is the direct level "Where She Stopped" since DIRECT-58, 12-22, and no stage the old generator still
+ *  builds has such a floor in this rule's reach: so the floor it was written for, laid here: long, under stairs a single jump does not reach) */
+const dip = () => ({
+  spawnX: 100, spawnY: 1000, trees: [], vines: [],
+  platforms: [{ id: 1, x: 0, y: 1000, width: 1800, height: 200, type: 'solid' }, { id: 2, x: 260, y: 920, width: 120, height: 24, type: 'solid' }, { id: 3, x: 480, y: 780, width: 240, height: 24, type: 'solid' }, { id: 4, x: 1000, y: 720, width: 300, height: 24, type: 'solid' }],
+}) as unknown as GeneratedStage;
+/** the worst spot of the floor under a stair a single jump does not reach: how far it is from a way back up */
+const worst = (st: GeneratedStage): number => {
+  const [floor, ...stairs] = st.platforms;
+  const outs = [...stairs.filter((p) => floor.y - p.y <= ONE_JUMP_UP).flatMap((p) => [p.x, p.x + p.width]), ...st.vines.filter((v) => v.vineType === 'tree_climb' && Math.abs(v.bottomY - floor.y) < 20).map((v) => v.x)];
+  let far = 0;
+  for (const p of stairs.filter((q) => floor.y - q.y > ONE_JUMP_UP)) for (let x = p.x; x <= p.x + p.width; x += 20) far = Math.max(far, Math.min(...outs.map((o) => Math.abs(o - x))));
+  return far;
+};
 
-test('5-8: no spot of the floor under the first stairs more than 300 px from a way back up, layouts 1-3', () => {
-  for (const lay of [1, 2, 3]) {
-    setLayoutVariant(lay);
-    const st = generateStage(cfg('5-8'), 'normal');
-    setLayoutVariant(null);
-    const floor = st.platforms.find((p) => st.spawnX >= p.x && st.spawnX <= p.x + p.width && Math.abs(p.y - st.spawnY) < 4)!;
-    const stairs = st.platforms.filter((p) => p !== floor && p.type === 'solid' && p.y < floor.y && floor.y - p.y <= 360);
-    const outs: number[] = [];
-    for (const p of stairs) if (floor.y - p.y <= ONE_JUMP_UP) outs.push(p.x, p.x + p.width);
-    for (const v of st.vines) if (v.vineType === 'tree_climb' && Math.abs(v.bottomY - floor.y) < 20) outs.push(v.x);
-    for (const p of stairs.filter((q) => floor.y - q.y > ONE_JUMP_UP)) {
-      for (let x = p.x; x <= p.x + p.width; x += 20) {
-        const d = Math.min(...outs.map((o) => Math.abs(o - x)));
-        assert.ok(d <= WAY_OUT_EVERY + 60, `layout ${lay}: under the stair at ${Math.round(p.x)}, ${Math.round(d)} px from a way up`);
-      }
-    }
-  }
+test('no spot of the floor under a climb\'s first stairs is more than 300 px from a way back up; without the rule it is (RED)', () => {
+  const st = dip();
+  assert.ok(worst(st) > WAY_OUT_EVERY + 60, `the floor laid here already has its ways out (${worst(st)} px)`);
+  assert.ok(dipWayOut(st) > 0, 'no trunk added');
+  assert.ok(worst(st) <= WAY_OUT_EVERY + 60, `${worst(st)} px from a way up`);
 });
