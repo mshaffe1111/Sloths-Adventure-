@@ -42,7 +42,7 @@ const WORDS = {
 } as const;
 type W = keyof typeof WORDS;
 const WHO: Record<W, 'Dot' | 'Pokey'> = { tree: 'Pokey', treeDot: 'Dot', bell: 'Dot', hum: 'Pokey', admire: 'Pokey', admireDot: 'Dot', shut: 'Dot', ring: 'Pokey', end: 'Dot', endPokey: 'Pokey' };
-const ON: Partial<Record<W, string>> = { bell: 'bell', hum: 'pads:three:heard', ring: 'silk:doorbell', end: 'bow', endPokey: 'bow' };
+const ON: Partial<Record<W, string>> = { bell: 'bell', hum: 'pads:three:crossed', ring: 'silk:doorbell', end: 'bow', endPokey: 'bow' };
 /** the old 5-4's lines */
 const GONE = ['Getting late. Silk lines ahead.', 'Silk way up high. A branch catches misses.', 'Nearly across.', "A bridge, a lovely bridge, I'm not admiring it, nor are you."];
 

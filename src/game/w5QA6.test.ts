@@ -49,10 +49,11 @@ test('the eased camera never lets his middle come nearer either side of the view
 });
 
 test('5-4 upright (320 x 782): pumping a long liana and letting go at any moment, he stays on the screen and gets over each gap', () => {
-  // (the old 5-4's silk chains, re-found by property 12-22: the long lines he swings over a gap on are the new 5-4's green lianas, over a low road)
+  // (the old 5-4's silk chains, re-found by property 12-22: the long lines he swings over a gap on are the new 5-4's green lianas, over a low road: those
+  // over its real drops ask for a let-go at the right moment, so not these)
   const L = LEVEL_54.layouts[0].normal, floors = L.beats.flatMap((q) => q.floors ?? []);
-  const chains = L.beats.filter((q) => q.lianas?.length && !q.pads?.length).map((q) => {
-    const v = q.lianas![0], lip = floors.filter((z) => Math.abs(z.x1 - (v.x - 188)) < 2 && z.y < v.bottom + 60)[0];
+  const chains = L.beats.filter((q) => q.lianas?.length && !q.pads?.length && q.floors?.some((z) => z.soft)).map((q) => {
+    const v = q.lianas![0], lip = floors.filter((z) => v.x - z.x1 > 100 && v.x - z.x1 < 200 && z.y < v.bottom + 60)[0];
     return { edge: lip.x1, far: q.x1, y: lip.y, vines: [v.x] };
   });
   assert.ok(chains.length >= 3, `${chains.length} lianas over a gap`);
@@ -62,7 +63,7 @@ test('5-4 upright (320 x 782): pumping a long liana and letting go at any moment
     for (let letgo = 20; letgo < 140; letgo += 17) {
       const sim = new RealPlay('5-4', 1);
       const e = upright(sim);
-      sim.stand(ch.edge - 200, ch.y);
+      sim.stand(ch.edge - 130, ch.y);
       let grabbed = -1, over = false;
       for (let i = 0; i < 30 * 30 && !over; i++) {
         e.lives = 9;
@@ -338,7 +339,8 @@ test('the Seamstress reads as a figure: a head over Pokey, knitting standing up 
   assert.ok(SEAMSTRESS_FRAMES[SEAM_STILL.idle] && SEAMSTRESS_FRAMES[SEAM_STILL.tell] && SEAMSTRESS_FRAMES[SEAM_STILL.attack]);
   assert.ok(seamTop('tell') > SEAMSTRESS.h * 1.15, 'her tell stands taller');
   // Dot's line about her rings her
-  const sim = new RealPlay('5-4', 1);
+  // (the Seamstress who throws her rings is 5-7's: the new 5-4's only sits and knits, scenery, figures.ts)
+  const sim = new RealPlay('5-7', 1);
   const w5 = (sim.e as Engine).w5;
   const sm = (sim.e as Engine).proto.w5.seamstresses[0];
   assert.ok(w5.guideThings.some((g: { kind: string; x: number }) => g.kind === 'seamstress' && g.x === sm.x));
