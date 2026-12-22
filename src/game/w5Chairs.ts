@@ -58,8 +58,8 @@ export const CHAIRS = {
   sorry: 90,
   /** it bows as he passes within this (px), for this long (s) */
   bowAt: 90, bow: 0.9,
-  /** drawn this far up the bank while it waits beside the path (px) */
-  beside: 14,
+  /** drawn this far up the bank while it waits beside the path (px): its feet in the grass behind the path, never over it */
+  beside: 6,
   /** a stump's spot (STUMP.reach either side) and his body: near him, no chair rests on it, so the find is never blocked */
   stump: 46 + 19,
   /** how many silly poses it freezes in */

@@ -29,6 +29,26 @@ function idle(sim: RealPlay, secs: number): number {
 }
 const until = (sim: RealPlay, f: () => boolean, secs: number, pad = {}) => { for (let i = 0; i < secs * 30; i++) { if (f()) return true; sim.frame(pad); } return f(); };
 
+/** two chairs on the road put right up against him at x (tighter than the rule allows), then `way` held with hops: is he out past one, never sat?
+ *  `tall`: planted backs this high */
+function boxedOut(s: Setting, x: number, way: -1 | 1, tall = 0): boolean {
+  const R = H.CHAIR_ROW.walk;
+  const lay = (q: Setting): DirectLayout => { const L = H.chairToyLayout(q); L.beats[0].chairs = [{ x0: R.x0, x1: R.x1, floor: F, at: [1200, 1700], lane: 'right' }]; return L; };
+  const sim = chairToy(H.CHAIR_TOY, lay, s), play = w5Of(sim).chairs;
+  sim.stand(x, F);
+  sim.frame();
+  const cs = play.view[0].st.chairs as Array<{ x: number; face: number }>;
+  Object.assign(cs[0], { x: x - 72, face: 1 });
+  Object.assign(cs[1], { x: x + 72, face: -1 });
+  if (tall) for (const q of play.view[0].row.ids!) { const pl = sim.platforms.find((k) => k.id === q.back)!; pl.y = F - tall; pl.height = tall + 400; }
+  for (let i = 0; i < 90; i++) {
+    sim.frame({ ...(way > 0 ? { right: true } : { left: true }), ...(i < 12 || (sim.p.grounded && i > 20) ? { jump: true, press: i === 0 || (sim.p.grounded && i > 20) } : {}) });
+    if (w5Of(sim).held) return false;
+    if ((sim.p.x - x - way * 130) * way > 0) return true;
+  }
+  return false;
+}
+
 for (const s of SETTINGS) {
   test(`5-60, 5-61, 5-63 (${s}): a child who walks right through, his thumb never off, is never caught, and no chair ever comes out`, () => {
     for (const [id, x0, x1] of [[H.CHAIR_TOY, 700, 2300], [H.CHAIRS_TOY, 300, 2700], [H.CHAIRS_TOY, 2850, 4500], [H.CUSHION_TOY, 2450, 3560]] as const) {
@@ -114,6 +134,10 @@ for (const s of SETTINGS) {
     const wood = all.filter((q) => q.kind === 'back' && (Math.abs(q.x1 - seat.x0) < 1 || Math.abs(q.x0 - seat.x1) < 1)).map((q) => (q.x0 + q.x1) / 2);
     const x1 = sit();
     assert.ok(Math.abs(x1 - wood[0]) < 2, `the near back (${x1.toFixed(0)} of ${wood})`);
+    const planted = (w5Of(sim).chairs as unknown as { dined: number[] }).dined, was = [...planted];
+    planted.fill(0);
+    assert.ok(Math.abs(sit() - wood[0]) < 2, 'planted: its count forgotten, the near back again (RED)');
+    planted.splice(0, was.length, ...was);
     const x2 = sit();
     assert.ok(Math.abs(x2 - wood[1]) < 2, `the far back (${x2.toFixed(0)} of ${wood})`);
     for (const q of all.filter((r) => r.kind !== 'seat')) {
@@ -123,26 +147,11 @@ for (const s of SETTINGS) {
     }
   });
 
+  test(`5-60 (${s}): planted: chair backs over any jump, and he IS boxed in between two (RED for the next check)`, () => {
+    assert.equal(boxedOut(s, 1450, 1, 400), false);
+  });
   test(`5-60 (${s}): boxed as tight as two chairs can ever stand to him, from every spot between them one hop and a walk takes him out either way; and a wall never pins him`, () => {
-    const R = H.CHAIR_ROW.walk;
-    const lay = (q: Setting): DirectLayout => { const L = H.chairToyLayout(q); L.beats[0].chairs = [{ x0: R.x0, x1: R.x1, floor: F, at: [1200, 1700], lane: 'right' }]; return L; };
-    for (let x = 1262; x <= 1638; x += 47) for (const way of [-1, 1] as const) {
-      const sim = chairToy(H.CHAIR_TOY, lay, s), play = w5Of(sim).chairs;
-      sim.stand(x, F);
-      sim.frame();
-      // (worse than the rule allows: both right up against him)
-      const cs = play.view[0].st.chairs as Array<{ x: number; face: number }>;
-      Object.assign(cs[0], { x: x - 72, face: 1 });
-      Object.assign(cs[1], { x: x + 72, face: -1 });
-      const goal = x + way * 130;
-      let ok = false;
-      for (let i = 0; i < 90 && !ok; i++) {
-        sim.frame({ ...(way > 0 ? { right: true } : { left: true }), ...(i < 12 || (sim.p.grounded && i > 20) ? { jump: true, press: i === 0 || (sim.p.grounded && i > 20) } : {}) });
-        ok = (sim.p.x - goal) * way > 0;
-        assert.equal(w5Of(sim).held, false, 'never sat on the way');
-      }
-      assert.ok(ok, `from ${x}, ${way > 0 ? 'right' : 'left'}: out (at ${sim.p.x.toFixed(0)})`);
-    }
+    for (let x = 1262; x <= 1638; x += 47) for (const way of [-1, 1] as const) assert.ok(boxedOut(s, x, way), `from ${x}, ${way > 0 ? 'right' : 'left'}: out`);
   });
 
   test(`5-64 (${s}): bring a chair: from every start the chair ends under the ledge, latched, its back the step; he goes up by it`, (t) => {

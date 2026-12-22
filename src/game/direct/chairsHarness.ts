@@ -31,7 +31,7 @@ export function chairToyLayout(_s: Setting): DirectLayout {
   };
 }
 
-export const CHAIRS_ROW = { width: 5000, spawn: 160, exit: 4750, three: { x0: 800, x1: 2500, at: [900, 1200, 1500] }, stump: { x0: 3000, x1: 4200, at: 3120, x: 3700 } } as const;
+export const CHAIRS_ROW = { width: 5000, spawn: 160, exit: 4750, three: { x0: 800, x1: 2500, at: [1300, 1450, 1600] }, stump: { x0: 3000, x1: 4200, at: 3120, x: 3700 } } as const;
 export function chairsToyLayout(_s: Setting): DirectLayout {
   const T = CHAIRS_ROW;
   return {

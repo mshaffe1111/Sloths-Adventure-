@@ -48,8 +48,7 @@ const SCENES = {
   },
   async chairs(h) {
     await h.stand(1900, F, 200);
-    await h.until(async () => (await Promise.all([0, 1, 2].map((k) => h.st(0, k)))).every((c) => c.phase !== 'beside') && (await h.st(0, 2)).phase === 'hop', 12000);
-    await h.step(200);
+    await h.until(async () => (await Promise.all([0, 1, 2].map((k) => h.st(0, k)))).every((c) => c.phase === 'hop' && c.hop !== 'out' && c.t > 0.1 && c.t < 0.3), 15000);
     await h.shot('1-three-behind-him-on-one-beat');
     await h.key('ArrowLeft', 50);
     await h.step(700);
