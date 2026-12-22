@@ -1,19 +1,20 @@
-5-4 normal child  eye on : shrine 12/12, rescues 3, hearts+lives 35 (median 3), timed misses 2 of 574 set-offs, median 251 s {"web four":1,"web swing":1}
-5-4 normal kid    eye on : shrine 12/12, rescues 1, hearts+lives 33 (median 3), timed misses 0 of 595 set-offs, median 201 s 
-5-4 normal middle eye on : shrine 12/12, rescues 2, hearts+lives 21 (median 2), timed misses 0 of 553 set-offs, median 174 s 
-5-4 normal adult  eye on : shrine 12/12, rescues 1, hearts+lives 11 (median 1), timed misses 0 of 561 set-offs, median 150 s 
-5-4 normal expert eye on : shrine 12/12, rescues 2, hearts+lives 22 (median 1), timed misses 0 of 582 set-offs, median 160 s 
-5-4 easy child  eye on : shrine 12/12, rescues 0, hearts+lives 0 (median 0), timed misses 1 of 527 set-offs, median 220 s {"web four":1}
-5-4 easy kid    eye on : shrine 12/12, rescues 0, hearts+lives 0 (median 0), timed misses 0 of 539 set-offs, median 190 s 
-5-4 easy middle eye on : shrine 12/12, rescues 0, hearts+lives 0 (median 0), timed misses 0 of 510 set-offs, median 156 s 
-5-4 easy adult  eye on : shrine 12/12, rescues 0, hearts+lives 0 (median 0), timed misses 0 of 510 set-offs, median 140 s 
-5-6 normal child  eye off: shrine 12/12, rescues 0, hearts+lives 29 (median 2), timed misses 0 of 0 set-offs, median 276 s 
-5-6 normal child  eye on : shrine 12/12, rescues 0, hearts+lives 45 (median 4), timed misses 10 of 96 set-offs, median 287 s {"pour 17446":1,"pour 12374":1,"pour 5607":1,"pour 14134":2,"pour 16405":1,"pour 17966":4}
-5-6 normal kid    eye off: shrine 12/12, rescues 0, hearts+lives 21 (median 2), timed misses 0 of 0 set-offs, median 178 s 
-5-6 normal kid    eye on : shrine 12/12, rescues 0, hearts+lives 25 (median 2), timed misses 4 of 44 set-offs, median 186 s {"pour 14134":2,"pour 17966":1,"pour 16405":1}
-5-6 normal middle eye off: shrine 12/12, rescues 0, hearts+lives 14 (median 1), timed misses 0 of 0 set-offs, median 199 s 
-5-6 normal middle eye on : shrine 12/12, rescues 0, hearts+lives 16 (median 1), timed misses 4 of 63 set-offs, median 203 s {"pour 14134":2,"pour 17966":2}
-5-6 normal adult  eye off: shrine 12/12, rescues 0, hearts+lives 6 (median 1), timed misses 0 of 0 set-offs, median 181 s 
-5-6 normal adult  eye on : shrine 12/12, rescues 0, hearts+lives 6 (median 1), timed misses 6 of 58 set-offs, median 185 s {"pour 14134":6}
-5-6 normal expert eye off: shrine 12/12, rescues 0, hearts+lives 10 (median 1), timed misses 0 of 0 set-offs, median 190 s 
-5-6 normal expert eye on : shrine 12/12, rescues 0, hearts+lives 14 (median 1), timed misses 6 of 65 set-offs, median 191 s {"pour 17966":4,"pour 14134":2}
+5-4 normal child  eye off: shrine 12/12, rescues 2, tries lost 34 (median 2, falls put back 0), timed misses 0 of 0 set-offs, median 217 s 
+5-4 normal child  eye on : shrine 12/12, rescues 3, tries lost 38 (median 3, falls put back 0), timed misses 2 of 580 set-offs, median 255 s {"web four":1,"web swing":1}
+5-4 normal kid    eye off: shrine 12/12, rescues 2, tries lost 45 (median 3, falls put back 0), timed misses 0 of 0 set-offs, median 166 s 
+5-4 normal kid    eye on : shrine 12/12, rescues 1, tries lost 33 (median 3, falls put back 0), timed misses 0 of 595 set-offs, median 201 s 
+5-4 normal middle eye off: shrine 12/12, rescues 0, tries lost 23 (median 2, falls put back 0), timed misses 0 of 0 set-offs, median 173 s 
+5-4 normal middle eye on : shrine 12/12, rescues 2, tries lost 20 (median 2, falls put back 0), timed misses 0 of 565 set-offs, median 170 s 
+5-4 normal adult  eye off: shrine 12/12, rescues 0, tries lost 10 (median 1, falls put back 0), timed misses 0 of 0 set-offs, median 150 s 
+5-4 normal adult  eye on : shrine 12/12, rescues 1, tries lost 11 (median 1, falls put back 0), timed misses 0 of 561 set-offs, median 150 s 
+5-4 normal expert eye off: shrine 12/12, rescues 2, tries lost 19 (median 1, falls put back 0), timed misses 0 of 0 set-offs, median 167 s 
+5-4 normal expert eye on : shrine 12/12, rescues 2, tries lost 25 (median 1, falls put back 0), timed misses 0 of 577 set-offs, median 160 s 
+5-6 normal child  eye off: shrine 12/12, rescues 0, tries lost 34 (median 3, falls put back 12), timed misses 0 of 0 set-offs, median 262 s 
+5-6 normal child  eye on : shrine 12/12, rescues 0, tries lost 53 (median 4, falls put back 16), timed misses 9 of 94 set-offs, median 272 s {"pour 16405":1,"pour 17446":1,"pour 17966":2,"pour 12374":2,"pour 14134":1,"pour 5607":1,"pour 6822":1}
+5-6 normal kid    eye off: shrine 12/12, rescues 0, tries lost 28 (median 3, falls put back 11), timed misses 0 of 0 set-offs, median 179 s 
+5-6 normal kid    eye on : shrine 12/12, rescues 0, tries lost 35 (median 4, falls put back 8), timed misses 7 of 47 set-offs, median 186 s {"pour 14134":4,"pour 17966":2,"pour 16405":1}
+5-6 normal middle eye off: shrine 12/12, rescues 0, tries lost 36 (median 3, falls put back 19), timed misses 0 of 0 set-offs, median 203 s 
+5-6 normal middle eye on : shrine 12/12, rescues 0, tries lost 33 (median 2, falls put back 18), timed misses 2 of 65 set-offs, median 203 s {"pour 17966":2}
+5-6 normal adult  eye off: shrine 12/12, rescues 0, tries lost 21 (median 2, falls put back 14), timed misses 0 of 0 set-offs, median 181 s 
+5-6 normal adult  eye on : shrine 12/12, rescues 0, tries lost 21 (median 2, falls put back 14), timed misses 6 of 57 set-offs, median 185 s {"pour 14134":6}
+5-6 normal expert eye off: shrine 12/12, rescues 0, tries lost 24 (median 1, falls put back 16), timed misses 0 of 0 set-offs, median 179 s 
+5-6 normal expert eye on : shrine 12/12, rescues 0, tries lost 27 (median 2, falls put back 19), timed misses 3 of 60 set-offs, median 173 s {"pour 14134":1,"pour 17966":2}

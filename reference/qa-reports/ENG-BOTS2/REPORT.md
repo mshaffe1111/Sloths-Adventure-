@@ -1,7 +1,7 @@
 # ENG-BOTS2, 12-22: the bots (yesterday's report follows below)
 
-**STATUS:** three bot jobs built. On this branch: the bough and the rescue. As patches on the World 5 join (w5/), because this branch and the join conflict in 7
-files: those two, and the human eye. **Exact next step:** the jump let go too early at a 150 px gap (DIRECT-56). 3-1 by hand is DROPPED on Matt's word through the
+**STATUS:** five bot jobs built. On this branch: the bough and the rescue. As patches on the World 5 join (w5/), because this branch and the join conflict in 7
+files: those two, and the rest. **Exact next step:** the held thumb (ENG-W5D's shape), then rest. 3-1 by hand is DROPPED on Matt's word through the
 lead ("forward, not back"): 43 of its 60 Normal runs are rescued at x 695, and nobody has played that spot by hand yet.
 
 ## 1. On a bough over the low road he runs on (firsttimer.ts followOver)
@@ -23,15 +23,35 @@ judges a cycle (the nearest are thumb lags, 0.03 to 0.065 s). World 5's own leve
 - Red test, a step shown 0.36 s a round in the real engine: runs of 40 that miss it at least once: child 20, kid 12, middle 9, adult 6, expert 0; with no spread, 0.
 - Live levels do not move: 1-1, 4-7 and 5-1, seeds 1-3, all bots, both settings: byte for byte the same rows.
 
-**What it shows (Normal, seeds 1-12, logs/eye):** the pieces forgive nearly everything.
+**What it shows (Normal, seeds 1-12, all three bot fixes in, logs/eye):** a leaf forgives everything; a pour costs a little.
 
-| Level (as it stood at 11:29 AM) | child: timed misses / set-offs | kid | middle | adult | expert |
+| | child | kid | middle | adult | expert |
 |---|---|---|---|---|---|
-| 5-4, leaves (b72484575) | 2 / 574 | 0 / 595 | 0 / 553 | 0 / 561 | 0 / 582 |
-| 5-6, pours (37b47a16c) | 10 / 96 | 4 / 44 | 4 / 63 | 6 / 58 | 6 / 65 |
+| 5-4 (b72484575): leaves mistimed / set-offs | 2 / 580 | 0 / 595 | 0 / 565 | 0 / 561 | 0 / 577 |
+| 5-4: tries lost, median, eye off -> on | 2 -> 3 | 3 -> 3 | 2 -> 2 | 1 -> 1 | 1 -> 1 |
+| 5-6 (37b47a16c): pours mistimed / set-offs | 9 / 94 | 7 / 47 | 2 / 65 | 6 / 57 | 3 / 60 |
+| 5-6: tries lost, median, eye off -> on | 3 -> 4 | 3 -> 4 | 3 -> 2 | 2 -> 2 | 1 -> 2 |
 
-Hearts and lives, median per run, eye off -> on: 5-4 child 2 -> 3, kid 3 -> 3, middle 2 -> 2, adult 1 -> 1; 5-6 child 2 -> 4, kid 2 -> 2, middle 1 -> 1, adult 1 -> 1. A leaf stays open far
-longer than anybody's error. 5-8 and 5-9 were NOT run with the eye: the moon hook passes its piece's own tests on ENG-W5H's branch, no level yet.
+A try lost = a heart, a life or a put-back. **Correction:** my first table (to the lead, 11:43 AM) left the put-backs out, because the bot's own list of harms does not hold them; it said 5-6 was
+under HARDER.txt's table. Counted right, 5-6 meets it (kid 4, adult 2). 5-8 and 5-9 were not run with the eye.
+
+## 4. One gap missed short teaches the next (DIRECT-56; firsttimer.ts learnWidth, asWide)
+DIRECT-56 was right: on a row of 150 px gaps a bot fell at nearly every hop. Not a thumb fault: his drawn holds are the testers' own. He remembered a miss by its own gap only. Now a SINGLE that fell
+short teaches him the width, and the next gap as wide, if one jump could cross it, gets the second jump at once. The first try still costs him. World 5's levels only, so no recorded live run moves.
+Test: src/game/botsWideGaps.test.ts, six gaps, five bots, seeds 1-6: gaps fallen at 114 -> 40 of 180. On 5-4 and 5-6 the rescues are the same runs as without it (9 and 0).
+My first two versions were wrong and were caught on 5-4 (rescues 9 -> 19): he learned from webs and failed doubles, and a double flew past a liana he should have caught.
+
+## 5. In a room the way on is its own door out (DIRECT-59; tools/inspect/wayOn.ts)
+Test: src/game/wayOn.test.ts, a room crossed right to left under a table: 18 of 18 runs stuck at the table before, 18 of 18 to the shrine now with no rescue. It also needed one guard in ENG-W5H's
+roomPad: it stood him up at the cloth's mouth.
+
+## The patches (w5/j4, on the join's 262b76e18, in this order)
+1-way-on, 2-human-eye (the moon steps' hook included), 3-wide-gaps. The older ones beside them are for the earlier join. RED on that join with no patch of mine: padsRow 5 (5-73, child Normal, one
+rescue) and rudeRow 25 (the tree's level check).
+
+## Test files
+The 97 that use the bots, on 4f146e915 (34 of them on the version one line before it): 96 finished, 95 green, 1 red, INHERITED (tools/validate/world1.test.ts, the same five names on main db5991b36);
+darkBots still running. tierBots: the same 11 of 200. validate.test.ts: inherited, checked this morning. Job 4 came after them; it acts on World 5's levels only.
 
 ---
 

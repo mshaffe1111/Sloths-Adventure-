@@ -1,0 +1,7 @@
+not ok 2 - something bites (the old rule): on 1-1, 1-2 and 1-7 a miss costs something on 20% or more of the beats after the first 30 s
+not ok 3 - something bites, the truer rule (a fall of over 200 px bites, the lead 11-04): 1-2 and 1-7 cost something; 1-1's high branches bite
+not ok 4 - no padding: 1-1's finish, measured, is under half the stage and lays no piece 5 times
+not ok 5 - two tempos and real pacing: some World 1 stage asks both to hurry and to wait; most get tight
+not ok 6 - branches cannot be outrun: none of 1-5's breaking branch runs is crossed by just holding right with none giving way under him
+# pass 2
+# fail 5
