@@ -10361,8 +10361,10 @@ export class GameEngine {
 
   /** the stage's pickups, the exit totem among them (render's world pass; on a turning spire, renderSpire draws them through the
    *  projecting context, spire/spireCtx.ts) */
-  private drawCollectibles(ctx: CanvasRenderingContext2D) {
+  /** (`exit`: true the way out alone, false everything but it: a turning spire stands it in its wall, renderSpire; unset, all) */
+  private drawCollectibles(ctx: CanvasRenderingContext2D, exit?: boolean) {
     this.collectibles.forEach((item) => {
+      if (exit !== undefined && exit !== (item.type === 'exit_totem')) return;
       if (!this.onScreen(item.x, item.y, 260)) return;
       // (a thing in a search fern: the fern draws it, fernArt.ts)
       if (item.searchFern) return;
@@ -10441,7 +10443,12 @@ export class GameEngine {
     renderWorldObjects(face, worldId, [], this.swingVines, [], this.camera, t, this.platforms);
     glowView(null);
     for (const d of s.doors ?? []) { drawDoorMouth(face, d.x, d.y, d.to !== null); if (d.to !== null) drawDoorMouth(face, d.to, d.y, true); }
-    if (s.exitDoor) drawDoorMouth(face, s.exitDoor.x, s.exitDoor.y, true);
+    // (the way out is a door in the wall too: its gate stood on the ledge's front, off the tower, over a second, smaller door;
+    //  its sill a few px into the ledge, as the doors' are)
+    face.save();
+    face.translate(0, 9);
+    this.drawCollectibles(face, true);
+    face.restore();
     this.spireCtx.end();
     // (then what stands on the ledges, at the ledges' front, so a thing's foot meets the ledge's top as it is drawn round: the exit too)
     const w = this.spireCtx.begin(ctx, s, { ...cv, out: s.depth });
@@ -10453,7 +10460,7 @@ export class GameEngine {
     drawZoneBases(w, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
     if (this.ropes.length) drawRopes(w, this.ropes, t, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
     this.drawWaterAndFlags(w, world);
-    this.drawCollectibles(w);
+    this.drawCollectibles(w, false);
     this.w4?.drawOverShrine(w, t);
     if (this.pieces.length) drawPieces(this.pieces, w, 'world', this.pieceHost);
     this.spireCtx.end();

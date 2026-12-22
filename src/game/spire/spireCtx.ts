@@ -31,6 +31,8 @@ export interface SpireCtxView { centre: number; camX: number; camY: number; axis
 
 /** a picture wider than this (world px) is laid round the spire in slices */
 export const WIDE = 40;
+/** words past this angle are not drawn: what they speak of has turned away ("Touch the door!" hung in the sky by the tower) */
+const WORDS_LIM = 0.8;
 
 type M = [number, number, number, number, number, number];
 const ID: M = [1, 0, 0, 1, 0, 0];
@@ -77,19 +79,20 @@ export class SpireCtx {
     const m = this.m, s = this.s, v = this.v, k = v.k;
     const wx = m[0] * x + m[2] * y + m[4];
     let a = (wx - v.centre) / s.r;
-    if (a > this.lim || a < -this.lim) {
+    if (a > this.lim || a < -this.lim || (level && Math.abs(a) > WORDS_LIM)) {
       if (!clamp) { this.behind++; return false; }
       a = a > 0 ? this.lim : -this.lim;
     }
     const cos = Math.cos(a), sin = Math.sin(a), sx = v.axis + this.rad * sin, dy = -v.camY - this.rad * (1 - cos) * TILT_SIN;
     // (the point's own world x lands on sx: on the face where it is, or held at the edge where it is behind it)
-    const e = sx - cos * wx;
+    // (words are never squeezed: they stand at their point, as wide as anywhere)
+    const wide = level ? 1 : cos, e = sx - wide * wx;
     // (and the look down's slope there: a step along the round lifts by sin(a) * TILT_SIN of it on the screen, as the ledges' tops climb
     //  toward the rock's edge, so a thing's foot follows the ledge's drawn top across its width at every turn, not only at the front. Flat,
     //  the exit's gate stood 10-13 px over the ledge on its near side half way round and at the rim: the lead's send-back 12-19)
     // (words stay level: placed at their turned point, drawn without the slope; the gate's "Touch the door!" leaned ~15 degrees at the rim)
     const lift = level ? 0 : sin * TILT_SIN;
-    c.setTransform(k * cos * m[0], k * (m[1] - lift * m[0]), k * cos * m[2], k * (m[3] - lift * m[2]), k * (cos * m[4] + e), k * (m[5] + dy - lift * (m[4] - wx)));
+    c.setTransform(k * wide * m[0], k * (m[1] - lift * m[0]), k * wide * m[2], k * (m[3] - lift * m[2]), k * (wide * m[4] + e), k * (m[5] + dy - lift * (m[4] - wx)));
     return true;
   }
 
