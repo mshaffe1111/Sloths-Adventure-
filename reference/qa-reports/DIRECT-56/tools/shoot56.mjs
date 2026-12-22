@@ -132,6 +132,8 @@ try {
     const h = {
       page, read, step,
       async stand(x, y, settle = 1200) {
+        // (what was said at the last place is read and tapped away first: he is set down here, he did not walk)
+        for (let i = 0; i < 8 && await read(() => { const b = document.querySelector('.dg-bub:not(.dg-toast)'); if (!b) return false; b.click(); return true; }); i++) await step(500);
         await read(([x, y]) => { const e = window.__engine(); const p = e.player; Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.w5?.calm(); }, [x, y]);
         await step(settle);
       },
