@@ -1,0 +1,27 @@
+toybar start 10:26 AM
+toybar done 10:27 AM
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 1 (bad by toy {"5-59":1})
+COUNTS runs 27 bad 1 (bad by toy {"5-59":1})
+COUNTS runs 27 bad 2 (bad by toy {"5-59":2})
+lock done 10:36 AM
+EXIT 0
+EXIT 0
+EXIT 0
+EXIT 0

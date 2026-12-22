@@ -1,0 +1,10 @@
+lock at 889a494ca against base 8b4c8a2d0 (lockall --layouts 16, two slices each)
+lock: wrote 1632 builds of 51 stages
+EXIT 0
+lock: wrote 1632 builds of 51 stages
+EXIT 0
+lock: wrote 1632 builds of 51 stages
+EXIT 0
+lock: wrote 1632 builds of 51 stages
+EXIT 0
+COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0 stages moved [] parts []

@@ -33,7 +33,7 @@ let shots = 0;
 /** each toy's scenes: (h) => shots, h the page helpers */
 // (a breath set to a moment of its own: 's' the shade's middle, 'c' the light coming, 'l' the light, 'g' it going; Normal's lengths)
 const AT = { s: 1.3, c: 2.6 + 0.7, l: 4.0 + 1.5, g: 7.0 + 0.6 };
-const breath = (h, k, less = 0.1) => h.read((t) => { window.__engine().w5.moon.t = t; }, AT[k] - less);
+const breath = (h, k, less = 0.1) => h.read((t) => { const m = window.__engine().w5.moon; m.t = t; m.from.clear(); }, AT[k] - less);
 const state = (h) => () => h.read(() => {
   const e = window.__engine(), w = e.w5;
   return { breath: w.moon ? w.moon.moons.map((m) => (m.dark ? `dark ${w.moon.dark[w.moon.moons.indexOf(m)].lit}` : m.follow ? `lit ${w.moon.follow[w.moon.moons.indexOf(m)].opened.filter((o) => o >= 0).length}` : `${w.moon.breath(m).phase} ${w.moon.breath(m).u.toFixed(2)}`)) : null, stare: +w.stare.toFixed(2), soft: w.softNow.phase, room: w.rooms?.at, tries: w.rooms?.count, zoom: +e.zoom.toFixed(3) };
