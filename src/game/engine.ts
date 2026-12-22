@@ -3121,7 +3121,7 @@ export class GameEngine {
           const sleepy = this.drowsy > 0 && !(this.flightClear && !p.grounded);
           const speedMult = (p.activePowerUp === 'speed' ? 1.4 : 1.0) * (this.slowTimer > 0 ? 0.45 : 1) * (sleepy ? drowsySpeed(this.drowsy) : 1) * this.dragSpeed;
           let maxSpeed = PHYS.maxRun * speedMult * this.attackMoveMul();
-          const steer = this.inputGrace > 0 ? 0 : this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
+          const steer = this.inputGrace > 0 || this.w5Looks ? 0 : this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
           // touch jump help: a second jump taken with nothing steering pushes him forward until he lands or the thumb takes over
           let dir: -1 | 0 | 1 = steer;
           let leaning = false;
@@ -11661,6 +11661,8 @@ export class GameEngine {
   private w5Steer: -1 | 0 | 1 = 0;
   private w5Poke = false;
   private w5PokeWas = false;
+  /** he has stopped by himself to look (w5Pads.ts looking, ENG-W5E): his thumb is read and left alone, so one still held carries him on */
+  private w5Looks = false;
   /**
    * World 5's soft seats (w5Play.ts, w5Kit.ts SOFT): the wiggle is read from his thumb first; while a seat holds him (sinking in, held,
    * popping off) his steering, jumping and attacks are not his, as in the puzzle kit's trap chair (kitControls)
@@ -11671,6 +11673,7 @@ export class GameEngine {
     const poke = inp.punchPressed || inp.jumpPressed || inp.kickPressed;
     this.w5Poke = poke && !this.w5PokeWas;
     this.w5PokeWas = poke;
+    this.w5Looks = !!this.w5!.web?.looking(this.w5Steer, inp.jumpPressed);
     if (!this.w5!.held) return;
     Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
     this.jumpBufferTimer = 0;

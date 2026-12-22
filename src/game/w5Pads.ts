@@ -392,8 +392,15 @@ export const BELL = {
 // ───────────────────────────── the spider who bows ─────────────────────────────
 
 export const BOW = {
-  /** it comes when he is this near its thread (px), and always hangs at least this far from him: nearer, it goes up at once */
-  near: 240, shy: 110,
+  /** it starts down when he is this near its thread (px): by the time a run brings him to `near` it is almost there */
+  sees: 610,
+  /** here he stops by himself to look, the first time (px), and its look, its bow and its way up begin; it always hangs at least `shy` from
+   *  him: nearer than `start` it goes up at once */
+  near: 240, start: 150, shy: 110,
+  /** he stops only in quiet: no creature this near the place (px, across; up or down). The maker holds the rows to it too (bowFaults) */
+  alone: 640, level: 400,
+  /** he came at it from nearer than `sees` (a drop, a door): it comes down this many times as fast while he waits */
+  hurry: 2,
   /** its feet this far over the floor when it stops (px) */
   over: 74,
   /** the scene (s): down, a look, the bow, held, up straight, and away */
@@ -406,15 +413,17 @@ export interface BowState { phase: 'wait' | 'down' | 'look' | 'bow' | 'held' | '
 export const newBow = (_r?: BowRow): BowState => ({ phase: 'wait', t: 0, h: 1 });
 const BOW_NEXT = { down: 'look', look: 'bow', bow: 'held', held: 'rise', rise: 'up', up: 'gone' } as const;
 /** one frame: `h` its height (0 at its place, 1 out of sight). Out: whether it has just finished its bow */
-export function stepBow(r: BowRow, s: BowState, him: { x: number; y: number }, dt: number): boolean {
+export function stepBow(r: BowRow, s: BowState, him: { x: number; y: number }, dt: number, waiting = false): boolean {
   if (s.phase === 'gone') return false;
   const d = Math.abs(him.x - r.x);
   if (s.phase === 'wait') {
-    if (d < BOW.near && d > BOW.shy && Math.abs(him.y - r.floor) < 120) Object.assign(s, { phase: 'down', t: 0 });
+    if (d < BOW.sees && d > BOW.start && Math.abs(him.y - r.floor) < 120) Object.assign(s, { phase: 'down', t: 0 });
     return false;
   }
-  if (d < BOW.shy && s.phase !== 'up') { Object.assign(s, { phase: 'up', t: BOW.up * Math.sqrt(s.h) }); }
-  s.t += dt;
+  if (d < BOW.start && s.phase !== 'up') { Object.assign(s, { phase: 'up', t: BOW.up * Math.sqrt(s.h) }); }
+  s.t += s.phase === 'down' && waiting ? dt * BOW.hurry : dt;
+  // (down, it waits for him to come near enough to look: it never bows to nobody)
+  if (s.phase === 'look' && d > BOW.near) s.t = 0;
   const u = Math.min(1, s.t / BOW[s.phase as keyof typeof BOW_NEXT]);
   if (s.phase === 'down') s.h = (1 - u) * (1 - u);
   if (s.phase === 'up') s.h = u * u;
@@ -425,7 +434,14 @@ export function stepBow(r: BowRow, s: BowState, him: { x: number; y: number }, d
 }
 /** how deep it bows now (0..1) */
 export const bowDepth = (s: BowState): number => (s.phase === 'bow' ? s.t / BOW.bow : s.phase === 'held' ? 1 : s.phase === 'rise' ? 1 - s.t / BOW.rise : 0);
-export function bowFaults(r: BowRow, platforms: readonly Platform[]): string[] {
+/** HE STOPS TO LOOK (the lead, 12-22: running, he was past it in half a second): once, by himself, where the bow is seen whole; the same
+ *  direction held carries on by itself after it, and a jump, or any other direction from the thumb, ends it that frame */
+export interface LookState { is: 'no' | 'on' | 'over'; dir: -1 | 0 | 1 }
+export const newLook = (): LookState => ({ is: 'no', dir: 0 });
+const besideBow = (r: BowRow, c: { x: number; y: number }): boolean => Math.abs(c.x - r.x) < BOW.alone && Math.abs(c.y - r.floor) < BOW.level;
+export function bowFaults(r: BowRow, platforms: readonly Platform[], creatures: ReadonlyArray<{ x: number; y: number }> = []): string[] {
+  const near = creatures.find((c) => besideBow(r, c));
+  if (near) return [`the bowing spider at ${r.x}: a creature at ${near.x}, ${Math.abs(near.x - r.x)} px from it (none within ${BOW.alone}: he stands still there to look)`];
   const q = platforms.find((z) => z.type === 'solid' && !z.soft && Math.abs(z.y - r.floor) < 1 && r.x - BOW.near >= z.x && r.x + 60 <= z.x + z.width);
   return q ? [] : [`the bowing spider at ${r.x}: no quiet bark under it and ${BOW.near} px before it`];
 }
@@ -450,6 +466,8 @@ export interface PadsHost {
   t: number;
   player: Player;
   easy?: boolean;
+  /** the stage's creatures: he stops to look only with none near (BOW.alone) */
+  enemies?: ReadonlyArray<{ x: number; y: number; hp: number }>;
   tip(key: string, text: string, seconds: number): void;
   /** notes for the hum's live voices (audio.ts humTick), handed over every step: with none, only the clocks are kept together */
   notes?(cues: readonly HumCue[]): void;
@@ -467,6 +485,7 @@ export class W5Pads {
   readonly st: PadState[];
   readonly silkSt: SilkState[];
   bowSt: BowState;
+  look: LookState = newLook();
   ripples: Ripple[] = [];
   /** which way the spider faces: him, as it came down */
   bowFace: -1 | 1 = -1;
@@ -555,7 +574,7 @@ export class W5Pads {
       any = true;
       if (him?.isVineSwinging && him.swingVineId === this.vines[i].id) him.isVineSwinging = false;
     });
-    if (this.bow && inside(this.bow.x, this.bow.floor)) { this.bowSt = newBow(this.bow); any = true; }
+    if (this.bow && inside(this.bow.x, this.bow.floor)) { this.bowSt = newBow(this.bow); this.look = newLook(); any = true; }
     if (!any) return;
     if (this.ripples.length) this.ripples = this.ripples.filter((r) => !inside(r.x, r.y));
     // (what is HIS, the drop he is in, the landing just heard, the bell's rest, only when this is the room he is in: a room he is not in may be held at
@@ -669,9 +688,25 @@ export class W5Pads {
     this.wasDown = down;
 
     if (this.bow && this.bowSt.phase === 'wait') this.bowFace = p.x < this.bow.x ? -1 : 1;
-    if (this.bow && stepBow(this.bow, this.bowSt, p, dt)) h.moment?.('bow');
+    if (this.bow && stepBow(this.bow, this.bowSt, p, dt, this.look.is === 'on')) h.moment?.('bow');
+    if (this.bow) this.stepLook(h, this.bow);
     this.place();
     h.notes?.(this.out);
+  }
+
+  /** he stops where the spider is seen whole, once; it is over when the bow is done, or he is off his feet */
+  private stepLook(h: PadsHost, r: BowRow) {
+    const p = h.player, s = this.bowSt.phase, d = Math.abs(p.x - r.x), scene = s === 'down' || s === 'look' || s === 'bow' || s === 'held' || s === 'rise';
+    if (this.look.is === 'on') { if (!scene || !p.grounded) this.look.is = 'over'; return; }
+    if (this.look.is === 'no' && scene && p.grounded && d <= BOW.near && d > BOW.start && Math.abs(p.y - r.floor) < 4 && !h.enemies?.some((e) => e.hp > 0 && besideBow(r, e))) this.look = { is: 'on', dir: Math.sign(r.x - p.x) as -1 | 1 };
+  }
+  /** the engine asks each frame, with his thumb: is he standing to look (his steering waits)? A jump, a thumb the other way, or one put down
+   *  afresh is his answer: he is free that frame */
+  looking(thumb: -1 | 0 | 1, jump: boolean): boolean {
+    if (this.look.is !== 'on') return false;
+    if (jump || (thumb !== 0 && thumb !== this.look.dir)) { this.look.is = 'over'; return false; }
+    if (thumb === 0) this.look.dir = 0;
+    return true;
   }
 
   /** the group he is watching or crossing, framed with him (engine.ts camFrame): the whole tune in view from the bark, and held while he crosses */

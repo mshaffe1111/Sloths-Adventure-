@@ -184,7 +184,7 @@ function rig(id: string, easy = false) {
   const notes: string[] = [];
   const h = { t: 0, player: him, easy, tip: () => {}, notes: (q: ReadonlyArray<{ g: number; kind: string; step: number }>) => { for (const c of q) notes.push(`${(c.g - h.t).toFixed(2)} ${c.kind} ${c.step}`); }, moment: () => {} };
   const frame = () => { h.t += DT; w.step(h as unknown as PadsHost, DT); };
-  const shows = () => JSON.stringify([w.st, w.silkSt, w.bowSt, w.ripples, (web.groups ?? []).flatMap((g, i) => g.pads.map((p, k) => [w.at(i, k), platforms.find((q) => q.id === p.plat)!.broken])), w.vines.map((v) => [v.bottomY, v.off, v.slip!.thin])]);
+  const shows = () => JSON.stringify([w.st, w.silkSt, w.bowSt, w.look, w.ripples, (web.groups ?? []).flatMap((g, i) => g.pads.map((p, k) => [w.at(i, k), platforms.find((q) => q.id === p.plat)!.broken])), w.vines.map((v) => [v.bottomY, v.off, v.slip!.thin])]);
   return { w, web, him, h, notes, frame, shows };
 }
 
