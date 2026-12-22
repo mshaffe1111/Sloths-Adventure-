@@ -12,7 +12,8 @@
  */
 import type { RealPlay, Pad } from '../../src/game/realPlay.ts';
 import { PHYS, vineAngle } from '../../src/game/physics.ts';
-import { hopTime, PADS, type PadGroup, type W5Pads } from '../../src/game/w5Pads.ts';
+import { hopTime, padAt, PADS, type PadGroup, type W5Pads } from '../../src/game/w5Pads.ts';
+import { eyeOf, type EyeHost } from './timingEye.ts'; // ENG-BOTS2
 
 export const WEB_SKILL = { cross: true, swing: true, ring: true };
 export interface PadBotHost { sim: RealPlay; seed: number; who: { stopReact: number; thumb: [number, number] } }
@@ -39,12 +40,22 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
   let m = minds.get(sim);
   if (!m) minds.set(sim, (m = { hop: null, seen: new Map(), footing: { key: '', t: 0 }, rounds: new Map(), dice: 0 }));
   const t = sim.t;
+  // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. He goes on his own count, as far wrong as his tier: a leaf is open to him
+  //  when it would be on a clock his error off. The silk line he pulls himself starts that round, so it is his count all the same)
+  const eye = late === undefined && 'harms' in ft ? eyeOf(ft as unknown as EyeHost) : null;
+  const web5 = (i: number) => `web ${web.groups[i].id}`;
+  const shows = (i: number, k: number) => {
+    const s = web.st[i], T = web.timesOf(i);
+    return !eye || !s.on ? web.at(i, k).phase : padAt(T, k, (((s.t + eye.err(web5(i))) % T.round) + T.round) % T.round).phase;
+  };
   web.groups.forEach((g, i) => g.pads.forEach((_q, k) => {
-    const key = `${i}:${k}`, open = web.at(i, k).phase === 'open';
+    const key = `${i}:${k}`, open = shows(i, k) === 'open';
     if (!open) m!.seen.delete(key);
     else if (!m!.seen.has(key)) m!.seen.set(key, t);
   }));
   const react = late ?? ft.who.stopReact + ft.who.thumb[0] + ft.who.thumb[1];
+  // (on his own count there is nothing to react to: only his thumb's own lag)
+  const onCue = eye ? ft.who.thumb[0] : react;
   const lands = (g: PadGroup, k: number) => (k < g.pads.length ? g.pads[k] : { x: g.to.x + g.dir * 34, y: g.to.y });
 
   // IN THE AIR: his thumb kept up as long as the hop asks, then steered to come down on his aim
@@ -69,7 +80,9 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
     const i = web.groups.findIndex((g) => g.from.by === 'liana' && Math.abs(g.from.x - p.x) < 260 && (g.pads[0].x - p.x) * g.dir > 0);
     if (i < 0) return null;
     const g = web.groups[i], since = m.seen.get(`${i}:0`);
-    if (since === undefined || t - since < react) return { pad: g.dir > 0 ? { right: true } : { left: true }, wait: true };
+    const off = !!eye?.going(web5(i), 1);
+    if (!off && (since === undefined || t - since < onCue || (eye && !eye.watched('web', web5(i), web.timesOf(i).round)))) return { pad: g.dir > 0 ? { right: true } : { left: true }, wait: true };
+    if (!off) eye?.went(web5(i), g.pads[0].y);
     m.hop = { g: i, k: 0, x: g.pads[0].x, y: g.pads[0].y, up: 0, t0: t };
     return null;
   }
@@ -121,16 +134,17 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
       if (late !== undefined) { if (!s.on || s.t < T.fold[0] - 1.5 * DT || s.t > T.fold[0]) return { pad: {}, wait: true }; }
       else {
         // (an odd seed watches the tune once through first)
-        if (ft.seed % 2 && !g.ring && !m.rounds.has(i)) { if (s.on && s.t > Math.max(...T.open)) m.rounds.set(i, t); return { pad: {}, wait: true }; }
-        if (since === undefined || t - since < react + 0.15 * (ft.seed % 5) / 4) return { pad: {}, wait: true };
+        if (eye ? !g.ring && !eye.watched('web', web5(i), T.round) : ft.seed % 2 && !g.ring && !m.rounds.has(i)) { if (s.on && s.t > Math.max(...T.open)) m.rounds.set(i, t); return { pad: {}, wait: true }; }
+        if (since === undefined || t - since < (eye ? onCue : react + 0.15 * (ft.seed % 5) / 4)) return { pad: {}, wait: true };
       }
     } else {
       const wait = react + (late === undefined ? 0.15 * ((ft.seed + k) % 4) / 3 : 0);
       if (t - m.footing.t < wait) return { pad: {}, wait: true };
-      if (!last && since === undefined && web.at(i, n).phase !== 'fold') return { pad: {}, wait: true };
-      if (!last && since !== undefined && t - since < wait) return { pad: {}, wait: true };
+      if (!last && since === undefined && shows(i, n) !== 'fold') return { pad: {}, wait: true };
+      if (!last && since !== undefined && t - since < (eye ? onCue : wait)) return { pad: {}, wait: true };
     }
     const err = late === undefined ? (roll(m, ft.seed) - 0.5) * 28 : 0;
+    eye?.went(web5(i), to.y);
     m.hop = { g: i, k: n, x: to.x + err, y: to.y, up: up > 10 || need > 60 ? 0.34 : 0.2, t0: t };
     return { pad: { ...side(g.dir), jump: true, press: true }, wait: false };
   }

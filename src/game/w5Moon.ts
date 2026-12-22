@@ -370,7 +370,7 @@ export class W5Moon {
   readonly follow: Array<FollowState | null>;
   private readonly plat = new Map<number, Platform>();
   private easy = false;
-  /** the ground under each step, for its drawing: its trunk stands ON it, never drawn down through the soil (absent: over a drop) */
+  /** the ground under each step, for its drawing: its trunk stands ON it, however deep, never drawn down through the soil (absent: over a drop) */
   readonly ground = new Map<MoonStep, number>();
 
   constructor(readonly moons: readonly Moon[], platforms: readonly Platform[]) {
@@ -379,7 +379,7 @@ export class W5Moon {
       if (pl) this.plat.set(pl.id, pl);
     }
     for (const m of moons) for (const q of m.steps) {
-      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && p.y > q.y && p.y < q.y + 300 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2).map((p) => p.y);
+      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && p.y > q.y && p.y < q.y + 1080 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2).map((p) => p.y);
       if (under.length) this.ground.set(q, Math.min(...under));
     }
     this.dark = moons.map((m) => (m.dark ? { t: -1, lit: 0 } : null));

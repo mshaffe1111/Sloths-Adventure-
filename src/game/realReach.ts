@@ -16,6 +16,8 @@
  *      past only by knocking its fruit down from beside its tree, outside its watch, and walking on while it eats; on a horn lookout's
  *      floor he waits in cover (a veil, or outside its stretch) and walks to the next only while it is turned away for long enough; a
  *      guard he pushes on into until a gust knocks it over (the walk's wait). Only the engine letting him by counts.
+ *      World 5's feast (ENG-W5D, REACH_FEAST; w5Feast.ts) as it plays: he stands on LET IT BREAK's cookie till it goes and the jelly throws
+ *      him over the cliff, and he lands on a bridge's jelly as it swells and is thrown higher. Only the engine's own throws count.
  *   3. Every collectible still lying there is tried from the places near it: touched for a flower, a heart or a seed, punched open for a
  *      nest's netting, crouched beside for a keepsake in a fern. Only the engine saying it was picked up counts.
  *   4. From every place reached, the way on to the shrine is looked for (a move that leads somewhere already known to lead there); a
@@ -44,6 +46,7 @@ import type { StagePiece } from './stagePiece.types.ts';
 import { awayLeft, CAP, type Capuchin, type CapState } from './capuchin.ts';
 import type { Waterfall } from './waterfalls.ts';
 import type { FruitTree } from './w4Play.ts';
+import type { FeastPlay } from './w5Feast.ts'; // (ENG-W5D)
 import { DOOR, type SpireDoor } from './spire/spireDoor.ts';
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
@@ -147,6 +150,10 @@ interface MoveSpec {
   up?: boolean;
   /** go by way of this warm air (4-7): glide into it, ride it up, then drift to the aim */
   via?: number;
+  /** (ENG-W5D, viaDrop) stand still on the cookie till it breaks, and go where the jelly under it throws him */
+  letBreak?: boolean;
+  /** (ENG-W5D) off a jelly of a bridge that he landed on as it swelled (the one beside it had just thrown him): its own throw, Platform.swellV */
+  swell?: boolean;
   /** set off when the vines' swing is this far through a swing (a share of a period: a player waits for the liana he jumps for) */
   clock?: number;
 }
@@ -185,6 +192,9 @@ export const REACH_KEEP = { fruit: true, hide: true };
  * most waiting in cover on one walk
  */
 const KEEP_REACH = { side: 45, before: 160, spare: 0.4, fruitWait: 12, eatWait: 5, hold: 60 } as const;
+
+/** the feast's moves (ENG-W5D; w5Feast.ts), on unless planted off (feastReach.test.ts plants each off: RED) */
+export const REACH_FEAST = { letBreak: true, swell: true, whole: true };
 
 export class RealReach {
   readonly sim: RealPlay;
@@ -393,7 +403,8 @@ export class RealReach {
     let parts: Array<[number, number]> = [[pl.x - 11, pl.x + pl.width + 11]];
     for (const q of this.sim.platforms) {
       // (a block 50 or more tall is a wall: he is pushed out of it, his middle half his body clear of its sides)
-      if (q === pl || q.type !== 'solid' || q.broken || q.height < 50) continue;
+      // (nor under a bouncy one as tall, a jelly standing on it: the floor under a bridge of jellies is nowhere to stand, ENG-W5D)
+      if (q === pl || (q.type !== 'solid' && q.type !== 'bouncy') || q.broken || q.height < 50) continue;
       // (a block whose body is beside him standing there: above his feet, below his head)
       if (!(q.y < pl.y - 6 && q.y + q.height > pl.y - 48)) continue;
       const c0 = q.x - 19, c1 = q.x + q.width + 19;
@@ -617,9 +628,41 @@ export class RealReach {
     this.opts.log(`  reached ${a.key}${a.kind === 'p' ? ` [${Math.round(a.a!)}..${Math.round(a.b!)} y${a.y}]` : ''}`);
   }
 
+  /** the feast's run (ENG-W5D: w5Feast.ts FeastPlay), or null */
+  private feast(): FeastPlay | null {
+    return (this.sim.e.w5 as unknown as { feast?: FeastPlay | null } | null)?.feast ?? null;
+  }
+
+  /**
+   * LET IT BREAK (ENG-W5D; w5Feast.ts CookieDrop): from its cookie, what the throw over its cliff could come to: the cliff's top, or a pickup
+   * by the way up. The engine then plays it (run: `letBreak`), so only the engine's own throw counts
+   */
+  private viaDrop(a: Anchor, t: Target): boolean {
+    if (!REACH_FEAST.letBreak || a.kind !== 'p') return false;
+    const d = this.feast()?.row.drops.find((q) => q.cookie === a.id);
+    if (!d) return false;
+    const lo = Math.min(d.x0, d.x1 + d.dir * 420), hi = Math.max(d.x0, d.x1 + d.dir * 420);
+    if (t.x1 < lo || t.x0 > hi) return false;
+    return t.kind === 'p' ? Math.abs(t.y - d.cliff) < 60 : t.kind === 'c' && t.y > d.cliff - 260 && t.y < d.y;
+  }
+
+  /**
+   * the cookies he may not do without (ENG-W5D: a run over a real drop, and LET IT BREAK's) are whole as each move begins: he comes to them
+   * once from a ledge there is no way back to, and every set-back makes them whole (engine.ts crumbledWhole). The rest stay as the moves
+   * before left them: their rows have a way on with every cookie gone
+   */
+  private wholeCookies() {
+    const f = this.feast();
+    if (!f || !REACH_FEAST.whole) return;
+    f.letGo();
+    const drops = new Set(f.row.drops.map((d) => d.cookie));
+    for (const c of f.row.cookies) if (c.run || drops.has(c.id)) Object.assign(this.platformById(c.id) ?? {}, { broken: false, fragileTimer: undefined, regrowAt: undefined });
+  }
+
   /** put him at a place, ready to move */
   private placeAt(a: Anchor, m: MoveSpec) {
     const sim = this.sim;
+    this.wholeCookies();
     // (every move is played from a place on the way, before the shrine: the engine latches the exit once an earlier move reached it, and
     // with it latched every frame is the win again (isGameOver), which refuses every rope grab (engine updateRope). The trap search runs
     // after the shrine is reached, so a jump from a hung deck to the line over it was never caught there, though the engine allows it)
@@ -669,7 +712,7 @@ export class RealReach {
     } else if (a.kind === 'l') sim.swing(sim.vines.find((v) => v.id === a.id)!, a.swing!);
     else if (a.kind === 'n') this.holdAt(this.netById(a.id)!, a.part!, m.nx!, m.h!);
     else {
-      sim.fly(a.x!, a.y!, 0, -PHYS.bounceV, 1);
+      sim.fly(a.x!, a.y!, 0, -(m.swell ? this.platformById(a.id)!.swellV! : PHYS.bounceV), 1);
       sim.e.launched = true;
     }
   }
@@ -703,7 +746,8 @@ export class RealReach {
     const u = m.via !== undefined ? this.drafts[m.via] : undefined;
     let ride = u ? 0 : 2;
     let slow = 0;
-    let limit = u ? MAX_FRAMES_VIA : MAX_FRAMES;
+    let limit = u || m.letBreak ? MAX_FRAMES_VIA : MAX_FRAMES;
+    const feast = m.letBreak ? this.feast() : null;
     const eng = sim.e as unknown as { mossRide?: MossRide | null };
     let rodeLast = false;
     let lipPressed = false;
@@ -765,7 +809,9 @@ export class RealReach {
       const aimNow = u && ride < 2 ? (u.x0 + u.x1) / 2 : m.aim;
       if (air < 0) {
         // the start: get going
-        if (from.kind === 'p') {
+        if (m.letBreak) {
+          // (he stands still till it breaks under him)
+        } else if (from.kind === 'p') {
           if (m.dir > 0) pad.right = true;
           else if (m.dir < 0) pad.left = true;
           else if (m.takeoff === null) steer(aimNow);
@@ -819,6 +865,8 @@ export class RealReach {
           steer(aimNow);
           pad.jump = true;
         }
+      } else if (feast && !offMoss) {
+        // (falling with the broken cookie: nothing to press till the jelly throws him)
       } else {
         // in the air: steer for where he is going, the second jump, the leaf (Jump held), up held for a trunk or a rope
         steer(aimNow);
@@ -833,6 +881,8 @@ export class RealReach {
       this.frames++;
       if (air < 0 && !p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging) air = 0;
       else if (air >= 0) air++;
+      // (the jelly's throw: his speed over the cliff is kept unless pressed against, as a moss throw's is)
+      if (feast?.st.fling && !offMoss) { offMoss = true; air = 1; }
       if (u && ride < 2) {
         const inside = dare ? dare.lifts(p.x, p.y - 32) : wake >= 0 ? !!dive?.lifts?.(p.x, p.y - 32) : sim.w4!.inUpdraft(p.x, p.y - 32);
         if (ride === 0 && inside) ride = 1;
@@ -875,7 +925,7 @@ export class RealReach {
       }
       if (p.bounce && p.bounce.t < DT * 1.5 && air >= 0) {
         const mush = sim.platforms.find((q) => q.type === 'bouncy' && p.x + 12 > q.x && p.x - 12 < q.x + q.width && Math.abs(p.y - q.y) < 30);
-        if (mush && !(from.kind === 'b' && from.id === mush.id)) {
+        if (mush && !(from.kind === 'b' && from.id === mush.id) && !(m.letBreak && offMoss)) {
           end = { key: `b${mush.id}`, kind: 'b', id: mush.id, x: p.x, y: mush.y };
           break;
         }
@@ -890,7 +940,7 @@ export class RealReach {
       if (air > limit - 40) break;
       // well below both where he started and where he is going, and still falling: this move has missed (wherever he lands is
       // found by a move aimed there)
-      if (this.early && air > 0 && p.vy > 0 && !u && p.y > Math.max(target.kind === 'c' ? target.y + 54 : target.y, startY) + 90) break;
+      if (this.early && air > 0 && p.vy > 0 && !u && !m.letBreak && p.y > Math.max(target.kind === 'c' ? target.y + 54 : target.y, startY) + 90) break;
     }
     if (c && c.collected) return { end: null, hit: true, died: false };
     return { end, hit: !!end && this.hits(end, target), died: false };
@@ -1024,7 +1074,7 @@ export class RealReach {
       const { fy } = this.from(a, t);
       if (this.targetTop(t, fy) - fy > deep) return false;
     }
-    return this.boundPlain(a, t) || this.viaDrafts(a, t).length > 0 || this.viaMoss(a, t);
+    return this.boundPlain(a, t) || this.viaDrafts(a, t).length > 0 || this.viaMoss(a, t) || this.viaDrop(a, t);
   }
 
   /**
@@ -1111,8 +1161,11 @@ export class RealReach {
           mossMoves.push({ start: clampAB((d > 0 ? B : A) - d * 60), takeoff: null, dir: d, glide: g, aim: aimFor(d > 0 ? B : A), moss: true, lip });
         }
       }
+      // (let it break: still on the cookie's middle, or toward either end of it; then a bare throw, a second jump, the leaf)
+      const dropMoves: MoveSpec[] = [];
+      if (this.viaDrop(a, t)) for (const g of glides.slice().reverse()) for (const d of [undefined, 14, 22]) for (const k of [0.5, 0.25, 0.75]) dropMoves.push({ start: A + (B - A) * k, takeoff: null, dir: 0, dbl: d, glide: g, aim: aimFor((A + B) / 2), letBreak: true });
       // (warm air first when nothing plain reaches it in the model)
-      return plain ? [...out.slice(0, 8), ...viaMoves, ...mossMoves, ...out.slice(8)] : [...viaMoves, ...mossMoves];
+      return plain ? [...out.slice(0, 8), ...viaMoves, ...mossMoves, ...dropMoves, ...out.slice(8)] : [...viaMoves, ...mossMoves, ...dropMoves];
     }
     if (a.kind === 'v') {
       const v = sim.vines.find((q) => q.id === a.id)!;
@@ -1185,6 +1238,13 @@ export class RealReach {
       return out;
     }
     for (const d of [undefined, 8, 4, 12, 16, 20]) for (const g of glides) out.push({ dir: 0, dbl: d, glide: g, aim: aimFor(a.x!), up });
+    // (off a bridge's jelly as it swells, the second jump at the top of its throw: the higher way, tried first for a pickup)
+    const row = REACH_FEAST.swell ? this.feast()?.row.bridges.find((b) => b.ids.includes(a.id) && b.ids.some((q) => q !== a.id && this.reached.has(`b${q}`))) : undefined;
+    if (row && this.platformById(a.id)?.swellV) {
+      const high: MoveSpec[] = [];
+      for (const d of [14, 11, 17, 8, 20, undefined]) for (const g of [false, ...glides.filter(Boolean)]) high.push({ dir: 0, dbl: d, glide: g, aim: aimFor(a.x!), up, swell: true });
+      return t.kind === 'c' ? [...high, ...out] : [...out, ...high];
+    }
     return out;
   }
 
@@ -1560,6 +1620,8 @@ export class RealReach {
       const t: Target = { key: `c${c.id}`, kind: 'c', x0: c.x, x1: c.x, y: c.y, c };
       if (this.nets().length) this.touchOnNet(c);
       if (c.collected) continue;
+      this.waitAtStump(c);
+      if (c.collected) continue;
       const places = [...this.reached.values()].filter((a) => this.bound(a, t));
       places.sort((p, q) => distTo(p, c) - distTo(q, c));
       for (const a of places.slice(0, this.opts.deepPlaces * 2)) {
@@ -1571,6 +1633,18 @@ export class RealReach {
         this.tryTarget(a, t, this.opts.deepMoves);
       }
     }
+  }
+
+  /** a petal that lies by a stump (World 5, w5Kit.ts stumps: walked past it stays, it is his when he stops there): on ground he has walked he
+   *  stands still beside it a few seconds. The engine says if he took it (ENG-W5D) */
+  private waitAtStump(c: Collectible) {
+    const w5 = this.sim.e.w5 as unknown as { w5?: { stumps?: Array<{ x: number; y: number; petalId?: number }> } } | null;
+    const st = w5?.w5?.stumps?.find((q) => q.petalId === c.id);
+    if (!st) return;
+    const a = [...this.reached.values()].find((q) => q.kind === 'p' && Math.abs(q.y! - st.y) < 2 && st.x >= q.a! && st.x <= q.b!);
+    if (!a) return;
+    this.sim.stand(st.x, a.y!);
+    for (let f = 0; f < 30 * 6 && !c.collected; f++) { this.sim.frame(); this.frames++; }
   }
 
   /** a nest's netting (punched open) or a keepsake in a fern (crouched beside): walked up to, then worked */

@@ -5,18 +5,29 @@ import { isSaveKey } from './saveFile.ts';
 import {
   WAYSIDE,
   HURT_DELAY_MS,
+  HURT_FLAGS,
   HURT_WINDOW_MS,
   START_AFTER_MS,
   dueLine,
   hurtLine,
+  hurtLines,
+  laidThings,
   markShown,
   setWaysidePref,
   showMs,
   stageLine,
   wasShown,
+  wayCard,
   waysideApplies,
   waysideEnabled,
+  type WayFlag,
 } from './wayside.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { swapLine } from './dotLines.ts';
+import { FADE_K, GuideQueue } from './dotGuide.ts';
+import { lessonDotLine } from './lessons.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { layDirect } from './direct/lay.ts';
 
 const levels = generateAllLevels();
 const memStore = () => {
@@ -263,4 +274,118 @@ test("a guiding line stays up long enough to read (the journal note waits that l
   assert.equal(guideShowMs(line, 1000), Math.min(GUIDE_MAX_MS, showMs(line)));
   assert.ok(guideShowMs(line, 1000) > 1000);
   assert.equal(guideShowMs('Hi', 99999), GUIDE_MAX_MS);
+});
+
+// ── the lead, 12-22: World 5's three were about webs and cake, said in levels with neither, and one stood about 8 s over play ──
+
+test('World 5 after a fall: the lead\'s three lines, each once a stage, never two within 60 s, and "one heart" only when it was one', () => {
+  const WORDS = ['Ow. I felt that from up here.', "Shake it off, Pokey. I'm right here.", "That's one heart. You've still got me."];
+  const TEA = ['Hot! Hot! Blow on it next time.', "He says sorry. He doesn't mean it."];
+  const LAID = { web: "Careful! Webs are sticky. Don't ask how I know.", cake: "Careful! Cake is sticky. Don't ask how I know." };
+  assert.deepEqual(WAYSIDE[5].hurt.map((h) => h.text), [...WORDS, ...TEA, LAID.web, LAID.cake]);
+  for (const [i, t] of [...WORDS, ...TEA, LAID.web, LAID.cake].entries()) assert.deepEqual([DOT_LINES.find((l) => l[0] === `way.5.hurt${i}`)![5], swapLine(t)?.text ?? t], [t, t]);
+  // (a fall every 5 s for six minutes, a run at a time on every stage; two hearts at once on every third)
+  for (let mini = 1; mini <= 9; mini++) for (const hard of [false, true]) {
+    const shown: Partial<Record<WayFlag, boolean>> = {}, said: Array<{ t: number; text: string; lost: number }> = [];
+    let last = -1;
+    for (let t = 0; t < 360000; t += 5000) {
+      const lost = hard || t % 15000 === 0 ? 2 : 1;
+      const due = dueLine({ world: 5, mini, ratio: 0, playedMs: t, hurtAgoMs: HURT_DELAY_MS, lost, lastHurtMs: last < 0 ? undefined : t - last, shownL: true, shownH: !!shown.H, shownI: shown.I, shownJ: shown.J });
+      if (!due) continue;
+      shown[due.flag] = true;
+      last = t;
+      said.push({ t, text: due.line.text, lost });
+    }
+    assert.deepEqual(said.map((q) => q.text).sort(), WORDS.filter((w) => !hard || !/one heart/.test(w)).sort(), `5-${mini}`);
+    said.forEach((q, i) => assert.ok(i === 0 || q.t - said[i - 1].t >= 60000, `5-${mini}: ${JSON.stringify(said)}`));
+    for (const q of said) if (/one heart/.test(q.text)) assert.equal(q.lost, 1);
+  }
+  // (HOT TEA: its own two first, and only when tea took the heart; then the three that name nothing)
+  for (let mini = 1; mini <= 9; mini++) {
+    const shown: Partial<Record<WayFlag, boolean>> = {};
+    const fall = (by: 'tea' | null) => {
+      const due = dueLine({ world: 5, mini, ratio: 0, playedMs: 1e6, hurtAgoMs: HURT_DELAY_MS, lost: 1, by, shownL: true, shownH: !!shown.H, shownI: shown.I, shownJ: shown.J, shownK: shown.K, shownM: shown.M });
+      if (due) shown[due.flag] = true;
+      return due?.line.text;
+    };
+    assert.ok(WORDS.includes(fall(null)!), 'a plain fall names nothing');
+    assert.deepEqual([fall('tea'), fall('tea')], TEA);
+    assert.ok(WORDS.includes(fall('tea')!) && WORDS.includes(fall(null)!));
+    assert.deepEqual([fall('tea'), fall(null)], [undefined, undefined], 'each once');
+  }
+  // (A WEB, A CAKE: said once too where one is laid, and only there)
+  for (let mini = 1; mini <= 9; mini++) for (const things of [[], ['web'], ['cake'], ['web', 'cake']] as Array<Array<'web' | 'cake'>>) {
+    const shown: Partial<Record<WayFlag, boolean>> = {}, said: string[] = [];
+    for (let k = 0; k < 12; k++) {
+      const due = dueLine({ world: 5, mini, ratio: 0, playedMs: 1e6, hurtAgoMs: HURT_DELAY_MS, lost: 1, things, shownL: true, shownH: !!shown.H, shownI: shown.I, shownJ: shown.J, shownK: shown.K, shownM: shown.M, shownN: shown.N, shownP: shown.P });
+      if (due) { shown[due.flag] = true; said.push(due.line.text); }
+    }
+    assert.deepEqual(said.sort(), [...WORDS, ...things.map((t) => LAID[t])].sort(), `5-${mini} ${things.join(' and ')}`);
+  }
+  assert.deepEqual([laidThings({ web: {} }), laidThings({ feast: {} }), laidThings({ cakes: [1], cocoons: [1] }), laidThings({ cakes: [], sheets: [] }), laidThings(undefined)], [['web'], ['cake'], ['web', 'cake'], [], []]);
+  // (the other worlds are as they were: one a stage)
+  for (let w = 1; w <= 10; w++) if (w !== 5) for (let m = 1; m <= 9; m++) assert.equal(hurtLines(w, m).length, 1);
+});
+
+test('no line after a fall stands over play longer than 4 s, in any world, left untapped on the phone; a stage\'s own story line still has its reading time', () => {
+  const up = (text: string, card: { waitMs: number; capMs?: number }) => {
+    const q = new GuideQueue(true);
+    q.fadeK = FADE_K;
+    q.readDone = true;
+    const env = { grounded: true, airMs: 0, inputMs: 0, idle: true, danger: false, moveCount: () => 0 } as never;
+    q.push({ key: 'story:H', text, kind: 'story', who: 'Dot', source: 'story', ...card }, 0);
+    let ms = 0;
+    for (let t = 0; t < 60000; t += 33) if (q.tick(t, env)) ms += 33;
+    return ms;
+  };
+  for (let w = 1; w <= 10; w++) for (const h of WAYSIDE[w].hurt) for (const f of HURT_FLAGS) {
+    const ms = up(swapLine(h.text)?.text ?? h.text, wayCard(f));
+    assert.ok(ms > 3500 && ms <= 4100, `${h.text}: ${ms} ms`);
+  }
+  assert.ok(up(WAYSIDE[5].stages[4].text, wayCard('L')) > 6000);
+});
+
+test('World 5\'s first bounce is a flower, and its lesson says so; every other world\'s still says mushroom', () => {
+  assert.equal(lessonDotLine('bounce', 'screen', false, 5)!.text, 'Flick up onto the bloom to bounce.');
+  for (const w of [0, 1, 2, 3, 4, 6, 7, 8, 9, 10]) assert.equal(lessonDotLine('bounce', 'screen', false, w)!.text, 'Flick up onto the mushroom to bounce.');
+  const { text: _a, ...bloom } = lessonDotLine('bounce', 'screen', false, 5)!, { text: _b, ...mush } = lessonDotLine('bounce', 'screen', false, 1)!;
+  assert.deepEqual(bloom, mush, 'the same lesson, taught once a save');
+});
+
+// ── the lead, 12-22, from 5-6: he was hit by hot tea and Dot spoke of webs and cake, in a level with neither ──
+/** what a World 5 line may name, and the pieces that make it true in a level */
+type W5Of = { vines: Array<{ silk?: boolean }>; proto?: { hints?: Array<{ text: string }>; w5?: Record<string, unknown> & { feast?: { cakes?: unknown[]; bridges?: unknown[] }; rude?: { pourers?: unknown[]; cuppers?: unknown[] } } } };
+const THINGS: ReadonlyArray<[name: string, words: RegExp, laid: (s: W5Of, w: NonNullable<NonNullable<W5Of['proto']>['w5']>) => boolean]> = [
+  ['a web', /\b(webs?|silk)\b/i, (s, w) => !!(w.web || w.sheets || w.cocoons || w.threads) || s.vines.some((v) => v.silk)],
+  ['cake', /\bcakes?\b/i, (_s, w) => !!(w.cakes || w.feast)],
+  ['tea', /\b(tea|teapots?|hot)\b/i, (_s, w) => !!(w.rude || w.pots || w.butlers || w.tables || w.trolleys)],
+  ['a humming thread', /\bthreads?\b.*\bhums?\b/i, (_s, w) => !!w.threads],
+  ['a bridge', /\bbridges?\b/i, (_s, w) => !!w.feast?.bridges?.length],
+  ['a chair', /\bchairs?\b/i, (_s, w) => !!(w.chairs || w.followers || w.dining || w.tables)],
+];
+// (what a line reads out or tells of someone else's words, in quotes, may name anything: 5-2's "The cakes are fresh.")
+const notHere = (stage: W5Of, lines: readonly string[]): string[] => lines.flatMap((t) => THINGS.filter(([, re, laid]) => re.test(t.replace(/"[^"]*"/g, '')) && !laid(stage, stage.proto?.w5 ?? {})).map(([n]) => `"${t}" names ${n}`));
+
+test('World 5: a line after a fall names a thing only where it is said for that thing (HurtWay.by) or where it is laid (HurtWay.where), so never in a level without it; planted: the old web and cake line, RED', () => {
+  const loose = (pool: ReadonlyArray<{ text: string; by?: string; where?: string }>) => pool.filter((h) => !h.by && !h.where && notHere({ vines: [] }, [swapLine(h.text)?.text ?? h.text]).length).map((h) => h.text);
+  assert.deepEqual(loose(WAYSIDE[5].hurt), []);
+  // (and a line that is said where a thing is laid names that thing and no other)
+  for (const h of WAYSIDE[5].hurt) if (h.where) assert.deepEqual(notHere({ vines: [], proto: { w5: h.where === 'web' ? { web: {} } : { feast: {} } } }, [h.text]), []);
+  assert.equal(loose([{ text: "Careful! Webs are sticky. The cake's stickier. Don't ask how I know." }]).length, 1);
+});
+
+test('every hand-laid level of World 5: its story lines and its wayside line name only things laid in it; planted: a cake in 5-1, RED', () => {
+  let n = 0;
+  for (const [id, d] of Object.entries(DIRECT_LEVELS)) {
+    const cfg = levels.find((l) => l.id === id);
+    if (cfg?.worldIndex !== 5) continue;
+    for (const set of ['normal', 'easy'] as const) for (const lay of d.layouts) {
+      const st = layDirect(cfg, lay[set], set) as unknown as W5Of, way = stageLine(5, cfg.miniIndex);
+      const lines = [...(st.proto?.hints ?? []).map((h) => h.text), ...(way ? [way, ...(way.more ?? [])].map((w) => swapLine(w.text)?.text ?? w.text) : [])];
+      assert.deepEqual(notHere(st, lines), [], `${id} ${set}`);
+      if (id === '5-1') assert.equal(notHere(st, ['Mind the cake.']).length, 1);
+      n++;
+    }
+  }
+  assert.ok(n >= 2, `${n} layouts read`);
 });

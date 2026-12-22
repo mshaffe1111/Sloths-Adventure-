@@ -209,16 +209,6 @@ export const seamHeadDx = (pose: SeamPose): number => {
 export const seamTop = (pose: SeamPose): number => (SEAMSTRESS.h * SEAMSTRESS_FRAMES[SEAM_STILL[pose]].h) / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h;
 
 /**
- * The Seamstress KNITTING, feet at (0, 0), facing right, at her own height (figures.ts; ENG-W5T): her sheet's knitting clip, needles going, her lace
- * in her lap, sat on her round web. Until it is in, her still (drawSeamstress). (The clip drawSeamstress plays for 'idle' is her HURT one: half
- * of it thrown about, the rest a held frame, so a figure who only knits stood frozen or came apart. Left as it is for the live stages)
- */
-export function drawSeamstressKnits(ctx: CanvasRenderingContext2D, t: number): void {
-  if (seamAnim.ready() && seamAnim.draw(ctx, seamAnim.ping('idle', t, SEAMSTRESS_ANIM_FPS), SEAMSTRESS.h / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h)) return;
-  drawSeamstress(ctx, 0, 0, 1, 'idle', t, 0);
-}
-
-/**
  * The Seamstress from her pose sheet, feet at (x, b), facing `dir`: knitting (idle: her lace spread on the ground before her), looking up
  * with her needles raised (the tell, `u` 0..1 through it), casting the lace (attack, `u` 0..1 through the cast). Her clips; until they are
  * in, her pose sheet's stills (she rises a little through the tell); until that is in too, a plain
@@ -233,11 +223,12 @@ export function drawSeamstress(ctx: CanvasRenderingContext2D, x: number, b: numb
   ctx.ellipse(0, 1, 34, 4, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.scale(dir, 1);
-  // her clips (the dark plum edge is baked into the sheet): knitting is the clip of her standing still with her needles (eyes on her
-  // work), the tell and the cast are the attack clip (needles raised, then the lace thrown), every frame at her stills' scale
+  // her clips (the dark plum edge is baked into the sheet): knitting is her knitting clip, her lace in her lap, sat on her round web, at 124 px
+  // or more (the lead, 12-22, ENG-W5T: it was her HURT clip, half of it thrown about, the rest a held frame. At 96 px, upright on 320 x 782,
+  // the web had read as a chair, QA v200; at 124 she reads as herself), the tell and the cast are the attack clip (needles raised, then the lace thrown), every frame at her stills' scale
   const kStill = h / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h;
   if (seamAnim.ready()) {
-    const name = pose === 'idle' ? seamAnim.ping('hurt', t, SEAMSTRESS_ANIM_FPS) : seamAnim.at('attack', seamClipAt(pose, u));
+    const name = pose === 'idle' ? seamAnim.ping('idle', t, SEAMSTRESS_ANIM_FPS) : seamAnim.at('attack', seamClipAt(pose, u));
     if (seamAnim.draw(ctx, name, kStill)) {
       ctx.restore();
       return;

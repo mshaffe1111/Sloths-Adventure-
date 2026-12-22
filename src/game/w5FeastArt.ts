@@ -115,6 +115,27 @@ function haze(g: CanvasRenderingContext2D, cv: HTMLCanvasElement, far: HTMLImage
   g.drawImage(from, 0, 0, 1, 1, 0, 0, cv.width, cv.height);
 }
 
+/**
+ * THE SHADE IN A RECESS (the lead, 12-22: its back wall was a flat grey-brown box): a warm brown-violet dusk over the wall's own picture,
+ * deepest just under the lip and softly at its two sides, lighter lower. Baked once, small, and stretched over each recess: one picture where
+ * the flat fill was
+ */
+let shadePic: HTMLCanvasElement | null = null;
+export function recessShade(): HTMLCanvasElement | null {
+  if (shadePic || typeof document === 'undefined') return shadePic;
+  const cv = document.createElement('canvas'), N = 64;
+  cv.width = cv.height = N;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const v = j / (N - 1), side = Math.min(i, N - 1 - i) / (N / 2);
+    const lip = Math.pow(1 - v, 1.7), edge = Math.pow(Math.max(0, 1 - side * 2.6), 2);
+    g.fillStyle = `rgba(${Math.round(52 - 14 * lip)}, ${Math.round(24 - 8 * lip)}, ${Math.round(40 - 4 * lip)}, ${(0.3 + 0.5 * lip + 0.16 * edge * (1 - lip)).toFixed(3)})`;
+    g.fillRect(i, j, 1, 1);
+  }
+  return (shadePic = cv);
+}
+
 /** start the sheets loading; true once the stand-ins' two are in */
 export const feastArtReady = (): boolean => { const a = w5Sheet(), b = kitSheet(); return !!a && !!b; };
 

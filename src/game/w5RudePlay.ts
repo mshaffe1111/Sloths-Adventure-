@@ -169,7 +169,7 @@ export class RudePlay {
     if (this.placed) this.putBack(p);
     const x = heroMid(p), feet = heroFeet(p);
     const ahead = (ax: number, y: number, far = SEE) => ax > x - 40 && ax - x < far && Math.abs(y - feet) < 260;
-    const say = (text: string, s = 4) => h.tip(`tip:${text}`, text, s);
+    const say = (text: string, s = 4, at?: { x0: number; x1: number; y: number }) => h.tip(`tip:${text}`, text, s, undefined, at);
     const free = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging;
     const still = free && isStill(p) && h.steer === 0 && this.doze <= 0;
     this.moving = this.under >= 0 && Math.abs(p.vx) > 10;
@@ -190,12 +190,12 @@ export class RudePlay {
       h.sfx('sink');
     };
 
-    for (const c of w.cloths ?? []) if (ahead(c.x0, c.y)) say(RUDE_LINES.cloth);
+    for (const c of w.cloths ?? []) if (ahead(c.x0, c.y)) say(RUDE_LINES.cloth, 4, { x0: c.x0, x1: c.x1, y: c.y });
 
     // the pouring butlers, and where each pour that began this frame falls
     const pours: Array<{ x: number; y: number }> = [];
     (w.pourers ?? []).forEach((b, i) => {
-      if (ahead(b.x0, b.y, 700)) say(b.rail ? RUDE_LINES.duck : RUDE_LINES.pour);
+      if (ahead(b.x0, b.y, 700)) say(b.rail ? RUDE_LINES.duck : RUDE_LINES.pour, 4, { x0: b.x0, x1: b.x1, y: b.y });
       const r = stepPourer(b, this.pourers[i], { x, feet, grounded: free, easy, low: free && p.ducking }, dt);
       this.pourers[i] = r.s;
       const near = Math.abs(r.s.x - x) < 700;
@@ -231,7 +231,7 @@ export class RudePlay {
 
     // the butlers with a cup
     (w.cuppers ?? []).forEach((b, i) => {
-      if (this.cuppers[i].phase === 'idle' && ahead(b.x, b.y, 700)) say(RUDE_LINES.cup);
+      if (this.cuppers[i].phase === 'idle' && ahead(b.x, b.y, 700)) say(RUDE_LINES.cup, 4, { x0: b.x, x1: b.x, y: b.y });
       const was = this.cuppers[i];
       const r = stepCupper(b, was, { x, feet, grounded: free, still }, dt);
       this.cuppers[i] = r.s;
@@ -249,7 +249,7 @@ export class RudePlay {
       if (this.tugs[i].phase === 'in' && Math.abs(stood - g.y) < 100 && (near < 0 || Math.abs(g.x - x) < Math.abs(w.tugs![near].x - x))) near = i;
     });
     (w.tugs ?? []).forEach((g, i) => {
-      if (this.tugs[i].phase === 'in' && !g.refuse && ahead(g.x, g.y)) say(RUDE_LINES.tug);
+      if (this.tugs[i].phase === 'in' && !g.refuse && ahead(g.x, g.y)) say(RUDE_LINES.tug, 4, { x0: g.x, x1: g.x, y: g.y });
       if (busy >= 0 ? i !== busy : this.tugs[i].phase === 'in' && i !== near) return;
       const r = stepTug(g, this.tugs[i], { x, feet, stood, still, easy, under: g.kind === 'cloth' && g.cloth === this.under }, dt);
       this.tugs[i] = r.s;
