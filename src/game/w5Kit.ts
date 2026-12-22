@@ -219,7 +219,16 @@ export interface Trolley {
   /** its body's platform and its seat's (laid by lay.ts; W5Play moves them) */
   body?: number;
   seatId?: number;
+  /** A RAIL (ENG-W5G, 5-6 beat 6; the lead's word 12-22): its stretch crosses a gap, from x0 to x1, on two silk threads; he rides its tray over. `plank`: a
+   *  platform the level check walks (he can always ride over), never there in play */
+  rail?: { x0: number; x1: number; plank: number };
 }
+
+/** how far the silk dips under it (px), full this far from a bank (px) */
+export const RAIL = { sag: 7, ease: 70 } as const;
+/** the dip under a trolley's middle at x */
+export const railSag = (tr: Pick<Trolley, 'rail'>, x: number): number =>
+  tr.rail && x > tr.rail.x0 && x < tr.rail.x1 ? RAIL.sag * Math.min(1, Math.min(x - tr.rail.x0, tr.rail.x1 - x) / RAIL.ease) : 0;
 
 /** the painted trolley's frames (w5-props2.webp, ART-W5PROPS): the art sets the sizes, the engine follows it */
 const TF = W5B_FRAMES.trolleyFolded, TO = W5B_FRAMES.trolleyOffer;
@@ -369,7 +378,9 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
   //  pressed against its back, he is not: it rolls on away from him)
   const ahead = (x: number, dir: -1 | 1) => trolleyGap(x, inp.mid, dir) >= -2;
   const over = (x: number) => trolleyGap(x, inp.mid, 1) < -2 && trolleyGap(x, inp.mid, -1) < -2 && inp.feet < tr.y - T.h - 2;
-  const inWay = (x: number, dir: -1 | 1) => near && !inp.onTop && ((ahead(x, dir) && trolleyGap(x, inp.mid, dir) < T.reach) || over(x));
+  // (on a rail it does not stop short of one who waits on the bank: that would be out over the gap. It comes all the way in to him)
+  const onBank = !!tr.rail && (inp.mid + T.half <= tr.x0 + 2 || inp.mid - T.half >= tr.x1 - 2);
+  const inWay = (x: number, dir: -1 | 1) => near && !onBank && !inp.onTop && ((ahead(x, dir) && trolleyGap(x, inp.mid, dir) < T.reach) || over(x));
   const offer = (dir: -1 | 1) => {
     // (over it, not beside it: it only holds still, seat folded, till he has come down; and right up against it, with no room for the
     //  seat, the same: it holds, folded, till he has stepped back or gone over)
@@ -1195,6 +1206,8 @@ export interface W5Extras {
   web?: import('./w5Pads.ts').W5Web;
   /** ENG-W5D: the feast at bug size (laid by data: lay.ts Beat's FeastBeat rows; w5Feast.ts) */
   feast?: import('./w5Feast.ts').FeastRow;
+  /** ENG-W5G: the rude pieces (w5Rude.ts; laid by data: w5RudeLay.ts) */
+  rude?: import('./w5RudePlay.ts').RudeStage;
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
