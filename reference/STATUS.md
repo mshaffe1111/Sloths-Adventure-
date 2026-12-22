@@ -155,3 +155,5 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
 - 9:17 PM: 5-1's level brief WRITTEN, not sent: reference/handoffs/briefs-1221/direct-51.txt. Its base joins with 0 conflicts (release-0.10.17 +
   t-eng-w5base, read-only trial). Watch: the live 5-1 first teaches chair, still, spider and double, and 5-2 to 5-5 lean on that; the lane
   answers it at checkpoint (a). The 4-9 lines meet the w5 line later: 2 conflicts (CATALOG-MASTER.csv, lay.ts).
+- 9:18 PM: ENG-BOTS2 REOPENED by its own correction: a THIRD red, tools/inspect/tierBots.test.ts (11 of 200 committed 1-1 runs replay differently on
+  4547ea988). Inherited or its own is OPEN; it runs main, base and head now, ahead of the vault's sweep. No re-recording without the lead's ruling.
