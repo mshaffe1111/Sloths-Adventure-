@@ -142,7 +142,7 @@ const STAND_IN: Record<DareFrame, (ctx: CanvasRenderingContext2D, x: number, y: 
   orchidPost: (ctx, x, y, o) => post(ctx, x, y) && stamp(ctx, gold(), x + 1, y - BLOOM_UP, 48 * o.k, { rot: o.rot, mid: true }),
   orchidPostLit: (ctx, x, y, o) => stamp(ctx, glow(), x, y - BLOOM_UP, 150, { mid: true }) && post(ctx, x, y) && stamp(ctx, gold(), x + 1, y - BLOOM_UP, 62 * o.k, { rot: o.rot, mid: true }),
   orchidPostBud: (ctx, x, y) => stamp(ctx, glow(), x, y - BLOOM_UP + 6, 80, { mid: true }) && post(ctx, x, y) && stamp(ctx, bake('bud', 'orchidClosed', { tint: GOLD }), x, y - POST_H + 8, 24),
-  orchidPostWilt: (ctx, x, y) => stamp(ctx, bake('postWilt', 'trunkShort', { tint: ASLEEP, fade: 0.7 }), x, y + 3, POST_W) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 8, y - POST_H + 6, 17, { rot: 1.9 }),
+  orchidPostWilt: (ctx, x, y) => stamp(ctx, bake('postWilt', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x - 3, y + 4, POST_W * 0.94, { rot: 0.11 }) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 17, y - POST_H + 11, 20, { rot: 2.3 }),
   orchidPostAsleep: (ctx, x, y) => stamp(ctx, bake('postAsleep', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x, y + 3, POST_W) && stamp(ctx, bake('sprout', 'orchidClosed', { tint: ASLEEP }), x - 7, y - POST_H + 6, 20, { rot: -1.7 }),
   goldBloom: (ctx, x, y, o) => stamp(ctx, gold(), x, y, 44 * o.k, { rot: o.rot, mid: true }),
   steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 0, 178, 135], x, y, o.flip, 0, 0),
@@ -205,6 +205,16 @@ export function drawBloomFlight(ctx: CanvasRenderingContext2D, u: number, x0: nu
   }
   const q = at(u);
   drawDare(ctx, 'goldBloom', q.x, q.y, { k: 1 - 0.45 * u, rot: u * 5 });
+}
+
+/** the orchids he carries, peeping out of his satchel (its mouth at (x, y)): the painted flower, small, fanned into a bunch, nodding as he runs */
+export function drawBunch(ctx: CanvasRenderingContext2D, x: number, y: number, n: number, facing: number, vx: number, t: number): void {
+  for (let i = 0; i < n; i++) {
+    // (two, then a third over them, and so on: a bunch, never a row)
+    const row = Math.floor(i / 2), side = i % 2 ? 1 : -1, one = n % 2 === 1 && i === n - 1;
+    const nod = Math.sin(t * (Math.abs(vx) > 40 ? 13 : 2.2) + i * 1.3) * (Math.abs(vx) > 40 ? 0.16 : 0.06);
+    drawDare(ctx, 'goldBloom', x - facing * (2 + 1.5 * row) + (one ? 0 : side * 7), y - 6 - row * 9 - (i % 2) * 2, { k: 0.42, rot: nod + (one ? 0 : side * 0.3) });
+  }
 }
 
 /** steam's painted puffs, warm white (the garden is pale gold: a rose shade under each keeps its edge readable) */

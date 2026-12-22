@@ -53,6 +53,8 @@ const SCENES = {
   },
   async dare(h) {
     await h.stand(520, 900, 1300); await h.page.keyboard.down('ArrowDown'); await h.step(1200); await h.page.keyboard.up('ArrowDown'); await h.step(600);
+    await h.stand(2300, 900, 1200); await h.page.keyboard.down('ArrowDown'); await h.step(1200); await h.page.keyboard.up('ArrowDown'); await h.step(600); await h.shot('0-two-orchids-in-his-satchel', state);
+    await h.page.keyboard.down('ArrowRight'); await h.step(400); await h.shot('0b-running-with-them', state); await h.page.keyboard.up('ArrowRight');
     const w = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'dare').laid.posts[2]);
     // (Tips lets two cards start in any 30 s, dotGuide.ts TIPS_BUSY, and the first post's two were just now)
     await h.stand(w.x - 760, w.y, 30000); await h.page.keyboard.down('ArrowRight');
@@ -60,7 +62,7 @@ const SCENES = {
     let was = '';
     for (let i = 0; i < 24; i++) { await h.step(200); const c = await h.read(() => [...document.querySelectorAll('.dg-bub')].map((q) => q.textContent).join(' | ')); if (c !== was) console.log('card', h.id, i * 0.2, JSON.stringify(was = c)); if (i === 5) await h.page.keyboard.up('ArrowRight'); if (/plant/.test(c) && i > 6) break; } await h.shot('1-the-wilted-post-he-carries-one', state);
     await h.stand(w.x + 12, w.y, 900); await h.page.keyboard.down('ArrowDown'); await h.step(600); await h.shot('2-planting', state);
-    await h.step(650); await h.shot('3-the-orchid-to-the-post', state);
+    await h.step(900); await h.shot('3-the-orchid-to-the-post', state);
     await h.page.keyboard.up('ArrowDown'); await h.step(1500); await h.shot('4-awake-it-saves-him', state);
   },
 };
@@ -146,7 +148,7 @@ try {
   // (two pages an orientation, the toys dealt between them: never more pages than cores)
   const all = which.split(','), deal = [all.filter((_, i) => i % 2 === 0), all.filter((_, i) => i % 2 === 1)].filter((q) => q.length);
   const SIZES = [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }];
-  await Promise.all(SIZES.flatMap((o) => deal.map((toys) => run(toys, o).catch((e) => { console.log(`again: ${toys} ${o.id} (${e.message.slice(0, 60)})`); return run(toys, o); }).catch((e) => errors.push(`${toys} ${o.id}: ${e.message.slice(0, 300)}`)))));
+  await Promise.all(SIZES.flatMap((o) => deal.map((toys) => run(toys, o).catch((e) => { console.log(`again: ${toys} ${o.id} (${e.message.slice(0, 60)})`); return run(toys, o).catch(() => run(toys, o)); }).catch((e) => errors.push(`${toys} ${o.id}: ${e.message.slice(0, 300)}`)))));
 } finally {
   await browser.close();
   try { process.kill(-vite.pid); } catch { /* */ }

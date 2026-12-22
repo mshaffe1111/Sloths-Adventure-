@@ -245,8 +245,6 @@ test('Dot says each line where its piece comes into view, the words held once, e
   const r = play(DARE_TOY, 'normal', (q) => { const e = eng(q), g = e.guide.bind(e); e.guide = (t, ...a) => { said.push(t); return g(t, ...a); }; });
   r.stand(DARE_ROW.a - 400, G); run(r, 0.2);
   assert.equal(said.join('|'), DARE_TEACH.post);
-  r.stand(DARE_ROW.a, G); run(r, 0.4);
-  assert.ok(said.includes(DARE_TEACH.post2) && !said.includes(DARE_TEACH.plant));
   r.stand(DARE_ROW.wilted - 300, DARE_ROW.farY); run(r, 0.3);
   assert.ok(!said.includes(DARE_TEACH.plant), 'he carries none: Dot says nothing at a wilted post');
   takeAt(r, DARE_ROW.a);
@@ -264,5 +262,5 @@ test('Dot says each line where its piece comes into view, the words held once, e
   dare(r).guideWants(keep);
   const pot = dare(r).laid.steams[0];
   assert.ok(keep.some((b) => b.x0 < pot.x - 90 && b.x1 >= pot.x && b.y0 < pot.floor - 150 && b.y1 === pot.floor), JSON.stringify(keep));
-  for (const id of ['w5.post', 'w5.post2', 'w5.warmSteam', 'w5.plant']) assert.ok(W5_DOT_LINES.some((l) => l[0] === id) && W5_THING_TIPS.has(id) && FIRST_OF[id], id);
+  for (const id of ['w5.post', 'w5.warmSteam', 'w5.plant']) assert.ok(W5_DOT_LINES.some((l) => l[0] === id) && W5_THING_TIPS.has(id) && FIRST_OF[id], id);
 });

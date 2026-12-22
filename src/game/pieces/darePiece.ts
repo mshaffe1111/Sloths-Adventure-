@@ -14,14 +14,16 @@ import { heroFeet, heroMid } from '../heroPoint.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { DARE_MOMENTS, DARE_TEACH, newPost, newSteam, orchidCount, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
-import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
+import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
 
 /** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past) */
 const SEE = 560, HEAR = 760, FLY = 0.8, PAST = 170;
 /** how long each line stays up (s) */
 const SAY_S = 4;
-/** his satchel, from his feet (px): where a picked orchid goes */
-const SATCHEL_UP = 34;
+/** his satchel's mouth, from his middle (px behind him, the way he faces) and his feet (px up), standing and crouched, measured on his
+ *  painted frames: where a picked orchid goes, and where the ones he carries peep out */
+const SATCHEL = { back: 13, up: 33, duckBack: 18, duckUp: 27 } as const;
+const satchelAt = (p: { x: number; y: number; facing: number; ducking?: boolean }) => ({ x: heroMid(p) - p.facing * (p.ducking ? SATCHEL.duckBack : SATCHEL.back), y: heroFeet(p) - (p.ducking ? SATCHEL.duckUp : SATCHEL.up) });
 
 type Checkpoint = NonNullable<GeneratedStage['checkpoints']>[number];
 
@@ -70,7 +72,6 @@ export class DarePiece implements StagePiece {
         if (!post.wilted && r.s.phase === 'whole') h.tip?.('tip:w5.post', DARE_TEACH.post, SAY_S);
         if (post.wilted && r.s.phase === 'bare' && carries > 0) h.tip?.('tip:w5.plant', DARE_TEACH.plant, SAY_S);
       }
-      if (!post.wilted && r.s.stood > 0) h.tip?.('tip:w5.post2', DARE_TEACH.post2, SAY_S);
       if (!post.wilted && saved && r.s.phase === 'whole' && Math.abs(mid - post.x) > PAST && !this.posts.some((q, k) => k !== i && q.phase !== 'whole' && !this.laid.posts[k].wilted)) h.moment?.(DARE_MOMENTS.kept);
       if (r.did === 'took') {
         this.flights.push({ post: i, t: 0, home: true });
@@ -78,7 +79,7 @@ export class DarePiece implements StagePiece {
         h.savePlace?.(post.x, post.y, r.s.phase === 'bud' ? 'same' : 'shut');
         h.moment?.(this.count.picked > 1 ? DARE_MOMENTS.taken2 : DARE_MOMENTS.taken);
         sound.playRelicFound();
-        h.passTip?.(DARE_TEACH.post2);
+        h.passTip?.(DARE_TEACH.post);
       }
       if (r.did === 'planted') {
         this.flights.push({ post: i, t: 0, home: false });
@@ -174,11 +175,14 @@ export class DarePiece implements StagePiece {
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, h: PieceHost): void {
     const v = h.view, x0 = v.x, x1 = v.x + v.w, seen = (x: number, pad: number) => x > x0 - pad && x < x1 + pad;
-    const p = h.player, mid = heroMid(p), feet = heroFeet(p);
+    const p = h.player, mid = heroMid(p);
     if (layer === 'front') {
+      const bag = satchelAt(p);
+      // (the ones he carries, in a bunch out of his satchel: a child counts his treasures on Pokey himself. One still flying is not in it yet)
+      drawBunch(ctx, bag.x, bag.y, this.count.carries - this.flights.filter((f) => f.home).length, p.facing, p.vx, h.t);
       for (const f of this.flights) {
         const q = this.laid.posts[f.post], u = Math.min(1, f.t / FLY), e = u * u * (3 - 2 * u);
-        const bag = { x: mid - p.facing * 8, y: feet - SATCHEL_UP }, top = { x: q.x, y: q.y - BLOOM_UP };
+        const top = { x: q.x, y: q.y - BLOOM_UP };
         if (f.home) drawBloomFlight(ctx, e, top.x, top.y, bag.x, bag.y, h.t);
         else drawBloomFlight(ctx, e, bag.x, bag.y, top.x, top.y, h.t);
       }

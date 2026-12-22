@@ -174,7 +174,7 @@ test('the basket row\'s faults, each planted; the arc lands on every rim', () =>
   }
 });
 
-test('the words are the lead\'s, verbatim (direct-55.txt)', () => {
-  assert.deepEqual(DARE_TEACH, { post: 'Rest here. Or duck and pick it.', post2: 'Pick it, and this rest is gone.', warmSteam: 'Warm steam! Open your leaf and ride it.', plant: 'Duck to plant one. It\'ll wake up.' });
+test('the words are the lead\'s, verbatim (direct-55.txt; the post's, 12-22 10:10 AM)', () => {
+  assert.deepEqual(DARE_TEACH, { post: 'A resting place! Duck to pick it, but then it\'s gone.', warmSteam: 'Warm steam! Open your leaf and ride it.', plant: 'Duck to plant one. It\'ll wake up.' });
   assert.ok(STEAM.wEasy > STEAM.w && BASKET.wEasy > BASKET.w, 'Easy is softer');
 });
