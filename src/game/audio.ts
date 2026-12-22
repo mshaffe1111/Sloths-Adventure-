@@ -15,6 +15,7 @@ import type { AmbientType } from '../audio/ambience.ts';
 import type { DrumBeat } from '../audio/drum.ts';
 import type { HumCue } from './humMusic.ts';
 import { stepMidi } from './humTune.ts';
+import type { PhraseName } from '../audio/phrases.ts';
 import { enemyIndex, hitArg, type Material } from '../audio/combat.ts';
 import { CALM, type MusicState } from '../audio/adaptive.ts';
 import { PUZZLE_KIND } from '../audio/sfxGame.ts';
@@ -171,6 +172,16 @@ class SoundEngine {
   /** the HUM COMPASS (humPoint.ts; ENG-37B): its level this step, 0..1 (pieces/humPiece.ts). Steps that stop renewing it let it fade */
   humPoint(level: number) {
     this.c.humPoint(level);
+  }
+  /** a quiet place (quietPlace.ts; ENG-W5E): the music away or back (asked every step), its one line, and the line's recording fetched ahead */
+  quietPlace(on: boolean) {
+    this.c.quiet(on);
+  }
+  quietLine(name: PhraseName) {
+    this.c.phrase(name);
+  }
+  warmQuiet() {
+    this.c.warmPhrase();
   }
   /** a lost life or a put-back: the hum's cues not yet sounded are cut */
   humHold(gameNow: number) {
