@@ -70,6 +70,20 @@ logs/vault-touch-px.txt). One thumb that ran left and then pushes up is safe: st
 The engine looks at which side has a ledge only when no side is held (engine.ts:2870, vineTop.ts:59). Climbs with a ledge on one side only,
 Worlds 1-4: 151 of 197 on Normal, 161 of 204 on Easy. What lies off their bare side: logs/one-sided-climbs-bare-side.txt.
 
+## tierBots: the level check is too strict on 1-1 (tomorrow's engine job; nothing changed or re-recorded here)
+- 1726d31af (ENG-SPIRE3 job 1) drops 330 links on 1-1, layouts 1-40, both settings. 202 start on a step buried whole inside a tall block: right to
+  drop. 125 were not done in any flight (about 82,000 flown over the 128 block links): not found, not proven impossible. **3 are real**, all on Easy, all
+  doubles over 277-287 px: layout 32 x 21,493 to 21,770 (69 of 798 timings), layout 11 x 17,939 to 17,660 (78), layout 37 x 22,714 to 23,001 (36).
+- The line: the reach bound, levelCheck.ts:647-660 (airReach, airReachRaw), cut in airPath.ts Flood.spans. The real flights are 36 to 54 px further out
+  than it allows part way through, and they can start up to about 15 px past the ledge's end.
+- The lead's ruling: the bound becomes the engine's own furthest flight at each height (flown on airStep, a double included, take-off up to where a late
+  press is still a jump), never a pad. Then the 3 come back, the 202 stay out, and each of the about 75 others that returns is flown or named.
+  Only then are the runs that still move re-recorded.
+- Does any Easy route in Worlds 1-4 NEED a link that tight (5 to 10 percent of timings)? **I do not know.** On layouts 32 and 37 another ledge stands
+  between the two; I did not check layout 11 or any other stage.
+- Which other stages' bot routes 1726d31af moves is **not measured**. Only 1-1 was looked at.
+- Every link and its verdict: logs/tierBots-1-1/dropped-links.txt; the scripts beside it.
+
 ## Learned
 - Trace the frame he fails on before believing the note. "Backed out by the climb 3 times" was four different faults, none in the back-out's
   choice of climb.
