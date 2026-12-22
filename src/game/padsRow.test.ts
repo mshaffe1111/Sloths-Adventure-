@@ -13,7 +13,8 @@ import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { RING_ROW, RING_TOY, SILK_ROW, SILK_TOY, SWING_ROW, SWING_TOY, WEB_TOY, WEB_TOYS } from './direct/webHarness.ts';
-import { hopTime, PADS, SILK, silkHold, type W5Pads } from './w5Pads.ts';
+import { hopTime, PADS, SILK, silkHold, SKIP, skipReach, type W5Pads } from './w5Pads.ts';
+import { fly, onBare, skipTable } from '../../tools/engine/skipflight.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_TEACH } from './w5Kit.ts';
 
@@ -119,6 +120,26 @@ test('the rule\'s hop is the engine\'s: from a stand, every step the maker allow
       assert.ok(air + walk <= t + 0.07, `${dx}, ${up}: ${(air + walk).toFixed(2)} s, counted ${t.toFixed(2)}`);
     }
   });
+});
+
+for (const s of SETTINGS) test(`A SHUT WEB CANNOT BE FLOWN OVER (${s}): the maker\'s table is the engine\'s own best flight, and between its rows the maker is never short of it`, () => {
+  const flown = skipTable(s, SKIP.rise);
+  SKIP.rise.forEach((r, i) => assert.ok(Math.abs(flown[i] - SKIP[s][i]) <= 4, `${r} up: flown ${flown[i]}, the table ${SKIP[s][i]}`));
+  const mid = [-20, 20, 60, 100, 140, 180];
+  skipTable(s, mid).forEach((x, i) => assert.ok(x < skipReach(mid[i]) + SKIP.spare, `${mid[i]} up: flown ${x}, the maker allows for ${(skipReach(mid[i]) + SKIP.spare).toFixed(0)}`));
+});
+test('and on every toy\'s own web, shut, the best flight never lands on its far bark; planted (the far bark level): it does, RED', () => {
+  const flights = [0, 2, 4, 6].flatMap((late) => Array.from({ length: 40 }, (_, k) => ({ late, second: 4 + k * 2, off: 1 })));
+  let webs = 0;
+  for (const s of SETTINGS) {
+    const at = Object.keys(WEB_TOYS).flatMap((id) => onToy(id, s, () => web(new RealPlay(id, 1)).groups.filter((g) => g.from.by === 'bark' && g.to.by === 'bark').map((g) => ({ name: `${id} ${g.id}`, gap: Math.abs(g.to.x - g.from.x), rise: g.from.y - g.to.y }))));
+    webs += at.length;
+    onBare(s, (sim) => {
+      for (const w of at) assert.ok(!flights.some((f) => fly(sim, f, w).landed), `${w.name} (${s}): ${w.gap} across, ${w.rise} up`);
+      assert.ok(flights.some((f) => fly(sim, f, { gap: 566, rise: 0 }).landed), 'RED as planted');
+    });
+  }
+  assert.ok(webs >= 12, `${webs} webs`);
 });
 
 test('THE SOUND OFF: with no note handed to any voice the crossing is the same, frame by frame', () => {
@@ -288,7 +309,7 @@ for (const q of LINES) test(`A LINE ON A MOMENT: ${q.name} waits on '${q.on}' ($
     withFixtureConfig(threadFixtureLevel(q.toy), () => {
       const sim = new RealPlay(q.toy, 1), step = walker(sim);
       if (q.at === 'silk') sim.fly(SILK_ROW.silk - 20, 800, 60, 40);
-      else if (q.at === 'bow') sim.stand(RING_ROW.bow - 200, 850);
+      else if (q.at === 'bow') sim.stand(RING_ROW.bow - 200, RING_ROW.up);
       else sim.stand(q.at === 'line' ? RING_ROW.line : 960, 900);
       const said = () => sim.said.some((l) => l.text === q.text), has = () => (sim.e.moments as string[]).includes(q.on);
       assert.ok(!has());

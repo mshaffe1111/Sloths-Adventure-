@@ -158,6 +158,27 @@ export function hopTime(far: number, up: number, room: number): number | null {
   return walk > room ? null : air + walk / PADS.calm;
 }
 
+/**
+ * THE SHUT WEB CANNOT BE FLOWN OVER (DIRECT-54, 12-22: a double jump and the held leaf crossed 5-4's songs with every pad shut). The widest gap
+ * the ENGINE carries him across from a full run, the second jump at the best moment and the leaf held all the way, by how much higher
+ * the far bark is (px). Flown, never reckoned: tools/engine/skipflight.ts; padsRow.test.ts flies it again and holds these numbers to it.
+ */
+export const SKIP = {
+  rise: [-200, -160, -120, -80, -40, 0, 40, 80, 120, 160, 200, 240],
+  normal: [1042, 988, 895, 803, 721, 629, 545, 453, 369, 279, 0, 0],
+  easy: [1079, 1034, 951, 868, 776, 693, 601, 518, 426, 334, 251, 0],
+  /** to spare over it (px) */
+  spare: 12,
+} as const;
+/** the widest gap he can fly to a bark `rise` px higher, either setting (between two rows of the table, on the line between them) */
+export function skipReach(rise: number): number {
+  const R = SKIP.rise, at = (i: number) => Math.max(SKIP.normal[i], SKIP.easy[i]);
+  if (rise <= R[0]) return at(0);
+  const i = R.findIndex((r) => r >= rise);
+  if (i < 0) return 0;
+  return at(i - 1) + ((at(i) - at(i - 1)) * (rise - R[i - 1])) / (R[i] - R[i - 1]);
+}
+
 /** the slowest walker over a group (THE FAIR WALK): why a row is not fair, in words (none: it is). `start`: when he can set off at the
  *  earliest (s into the round: a rung group's walk from its line) */
 export function walkFaults(g: PadGroup, easy: boolean, start = 0): string[] {
@@ -264,6 +285,15 @@ export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly P
     if (from.by === 'bark') {
       const wide = Math.abs(g.pads[n - 1].x - from.x) + PADS.w / 2 + 10 + 74;
       if (wide > PADS.view) bad(`${Math.round(wide)} px across from the bark: an upright phone shows ${PADS.view} (closer pads, or two groups with bark between)`);
+    }
+    // (the song is the way across: shut, the web cannot be flown over from bark to bark)
+    if (from.by === 'bark' && to.by === 'bark') {
+      const gap = Math.abs(to.x - from.x), rise = from.y - to.y;
+      if (gap < skipReach(rise) + SKIP.spare) {
+        let up = rise;
+        while (gap < skipReach(up) + SKIP.spare) up++;
+        bad(`shut, it can be flown over: a double jump and the held leaf carry him ${Math.round(skipReach(rise))} px to a bark ${rise} px higher, and it is ${gap} px across (its far bark at least ${up} px over the near one)`);
+      }
     }
     let start = 0;
     if (g.ring) {

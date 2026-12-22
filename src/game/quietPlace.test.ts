@@ -168,7 +168,7 @@ function onToy(fn: (sim: RealPlay, heard: { quiet: boolean[]; lines: string[]; l
 
 test('5-74: he walks in, the music goes; the spider bows, and her line plays, once; he walks out, it is back', () => {
   onToy((sim, heard) => {
-    sim.stand(1640, 850);
+    sim.stand(1640, RING_ROW.up);
     for (let f = 0; f < 200 && sim.p.x < RING_ROW.bow - 200; f++) sim.frame({ right: true });
     for (let f = 0; f < 30 * 14; f++) sim.frame({});
     assert.deepEqual(heard.log.filter((l, i) => !(i === 0 && l === 'back')), ['away', 'lullaby.thorn']);
@@ -182,13 +182,13 @@ test('5-74: he walks in, the music goes; the spider bows, and her line plays, on
 
 test('5-74: put back at a flag outside it from inside, the music comes back; the stage left inside it, it is let go', () => {
   onToy((sim, heard) => {
-    sim.stand(1900, 850);
+    sim.stand(1900, RING_ROW.up);
     for (let f = 0; f < 60; f++) sim.frame({});
     assert.equal(heard.quiet[heard.quiet.length - 1], true);
-    sim.stand(1560, 850);
+    sim.stand(1560, RING_ROW.up);
     for (let f = 0; f < 3; f++) sim.frame({});
     assert.equal(heard.quiet[heard.quiet.length - 1], false);
-    sim.stand(1900, 850);
+    sim.stand(1900, RING_ROW.up);
     for (let f = 0; f < 3; f++) sim.frame({});
     assert.equal(heard.quiet[heard.quiet.length - 1], true);
     sim.e.stop();
