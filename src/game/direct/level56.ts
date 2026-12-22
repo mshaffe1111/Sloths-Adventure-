@@ -50,6 +50,8 @@ export const NEED = { tug: 217, table: 172, flower: 220, ride: 720 } as const;
 const TABLE = { in: 380, out: 132 } as const;
 /** HOT TEA, from the second third on: a pour that catches him costs a heart on Normal. ENG-W5G's row field, laid as it lands: {} until then */
 const HOT = {} as const;
+/** the crux's second butler starts this far into his count (s), so the two pour out of step: measured (reference/qa-reports/DIRECT-56/tools/window56.ts) */
+const CRUX_START = 1.5;
 const PETAL = 34;
 /** a petal over a laid table (px over the road): clear of the cloth and its cups, on the bold road; never half behind the hem */
 const TOP = 135;
@@ -212,7 +214,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     m.drawers.push({ x: at(1630), y });
     return {
       cloths: [cloth(at(IN), at(e0), y, 'long'), cloth(at(s1), at(e1), y, 'long2')],
-      butlers2: [pour(at(IN + 60), at(870), y, HOT), pour(at(1050), at(1775), y, { stands: 'left', start: 1.9, ...HOT })],
+      butlers2: [pour(at(IN + 60), at(840), y, { stands: 'left', ...HOT }), pour(at(900), at(1775), y, { stands: 'left', start: CRUX_START, ...HOT })],
       tugs: [{ kind: 'drawer', x: at(1630), floor: y, id: 'drawer2' }],
       // THE BRAVE WAY: over the tops, where he pours true: a ring of petals, and a heart over the second
       petals: [petal(at(170), y), petal(at(450), y, TOP), petal(at(590), y, TOP), petal(at(920), y, 190), petal(at(1230), y, TOP), petal(at(1370), y, TOP), petal(at(1710), y, 130)],
