@@ -21,8 +21,8 @@ import { rowsToyLayout, ROWS_TOY } from './direct/rowsHarness.ts';
 import { withFixtureConfig, RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
-import { drawLightRow, lightBackdrop, MOOD_LOOK, WASH_ON_HIM } from './w5LightLook.ts';
+import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, moodAt, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
+import { barkAt, drawLightRow, lightBackdrop, MOOD_LOOK, WASH_ON_HIM } from './w5LightLook.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const DT = 1 / 30;
@@ -202,3 +202,27 @@ for (const [toy, layout] of Object.entries(TOYS)) for (const bot of Object.keys(
     } finally { delete DIRECT_LEVELS[toy]; }
   });
 }
+
+// ── a carved trunk is of one wood with the trees round it (the lead, 5-8's last carving: daylight beige under the moon) ──
+test("a carved trunk takes the light of the place it stands in, wherever he is; in daylight, and with no light row, it is as painted", () => {
+  const row: LightStop[] = [{ x: 0, mood: 'gold' }, { x: 3000, mood: 'dusk' }, { x: 6000, mood: 'moon' }];
+  assert.deepEqual([0, 2999, 3000, 5000, 6000, 9000].map((x) => moodAt(row, x)), ['gold', 'gold', 'dusk', 'dusk', 'moon', 'moon']);
+  assert.equal(barkAt(row, 500), null);
+  assert.equal(barkAt(row, 7000), MOOD_LOOK.moon.bark);
+  assert.equal(barkAt(undefined, 7000), null, 'the live stages: as painted');
+});
+
+test("in every mood the carved trunk's bark comes out near the painted trees' own", () => {
+  // (read off the art: the kit's tall trunk, its mean; each mood's middle strip, its trunks' median with the strip's grade on it)
+  const BARK = [159, 128, 97];
+  const TREES: Record<keyof typeof MOOD_LOOK, number[]> = { gold: [187, 143, 91], dusk: [122, 83, 118], lamps: [109, 63, 100], evening: [61, 62, 111], moon: [55, 65, 133], hall: [91, 70, 90], candles: [107, 76, 91] };
+  const far = (a: number[], b: number[]) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+  for (const mood of Object.keys(TREES) as Array<keyof typeof TREES>) {
+    const [r, g, b, a] = (MOOD_LOOK[mood].bark?.match(/[\d.]+/g) ?? ['0', '0', '0', '0']).map(Number);
+    const now = BARK.map((v, i) => v * (1 - a) + [r, g, b][i] * a);
+    assert.ok(far(now, TREES[mood]) <= 30, `${mood}: ${now.map(Math.round)} by trees of ${TREES[mood]}`);
+    // (its grain and its cut words still show: never a flat shape of colour)
+    assert.ok(a <= 0.6);
+  }
+  assert.ok(far(BARK, TREES.moon) > 90, 'as it was, under the moon');
+});
