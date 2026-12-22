@@ -971,7 +971,7 @@ export class W5Play {
       // (its home, a gap in the hedge: the painted ferns stand in front of its mouth (behind Pokey, who walks past in front of them), so
       //  the trolley parked there is half seen behind them. STAND-IN for a painted hedge mouth, OWED)
       const hx = trolleyHomeX(tr) + TROLLEY.w / 2;
-      if (vis(hx, 200)) for (const k of TROLLEY_FERNS) drawFern(ctx, hx + k.dx * tr.home, tr.y + 4, k.w, t);
+      if (!tr.rail && vis(hx, 200)) for (const k of TROLLEY_FERNS) drawFern(ctx, hx + k.dx * tr.home, tr.y + 4, k.w, t);
     });
     (w5.carvings ?? []).forEach((c, i) => {
       if (vis(c.x, 200)) drawCarving(ctx, c, i * 13 + 5);

@@ -14,7 +14,7 @@ import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
-import { RAIL, TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { RAIL, TROLLEY, W5_TEACH, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { TUG_ROW as T, TUG_TOY, tugToyLayout } from './direct/rudeHarness.ts';
 
 const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
@@ -30,12 +30,12 @@ const w5Of = (sim: RealPlay) => (sim.e as unknown as { w5: W5 }).w5;
 const y = T.y2, tray = y - TROLLEY.h;
 
 const S = 'moss_stone' as const;
-const lay = (o: { rail?: true; gap?: [number, number]; flag?: number; pool?: boolean; second?: boolean }) => {
+const lay = (o: { rail?: true | 'only'; gap?: [number, number]; flag?: number; pool?: boolean; second?: boolean }) => {
   const [a, b] = o.gap ?? [1300, 1600];
   const floors = [{ x0: 0, x1: a, y: 900, style: S }, ...(o.second ? [{ x0: b, x1: 1640, y: 900, style: S }, { x0: 1700, x1: 4000, y: 900, style: S }] : [{ x0: b, x1: 4000, y: 900, style: S }])];
   const L: DirectLayout = {
     width: 4000, height: 1300, ...(o.pool ? { waterY: 960 } : {}), spawn: { x: 160, floor: 900 }, exit: { x: 3800, floor: 900 },
-    beats: [{ name: 'A', x0: 0, x1: 4000, floors, trolleys: [{ x0: 1190, x1: 1800, floor: 900, ...(o.rail ? { rail: true } : {}) }], ...(o.flag ? { flags: [{ x: o.flag, floor: 900 }] } : {}), ...(o.pool ? { softWater: [{ x0: a, x1: b, back: { x: a - 80, floor: 900 } }] } : {}) }],
+    beats: [{ name: 'A', x0: 0, x1: 4000, floors, trolleys: [{ x0: 1190, x1: 1800, floor: 900, ...(o.rail ? { rail: o.rail } : {}) }], ...(o.flag ? { flags: [{ x: o.flag, floor: 900 }] } : {}), ...(o.pool ? { softWater: [{ x0: a, x1: b, back: { x: a - 80, floor: 900 } }] } : {}) }],
   };
   return withFixtureConfig(cfg, () => layDirect(cfg, L, 'normal'));
 };
@@ -48,6 +48,14 @@ test('the maker: a gap only on a rail, one gap, a bank under its body at each en
   assert.throws(() => lay({ rail: true, flag: 900, gap: [1300, 1300] }), /no gap under it/);
   assert.throws(() => lay({ rail: true, flag: 900, second: true }), /more than one gap/);
   assert.throws(() => lay({ rail: true, flag: 900, gap: [1230, 1600] }), /stand on a bank/);
+});
+test("marked the only way, its gap is one he cannot fly: the maker says the number; no shy orchid on a landing; Dot's words, verbatim", () => {
+  assert.throws(() => lay({ rail: 'only', flag: 900 }), /only way, but he can fly its gap of 300 px: 720 px or wider/);
+  const L = wide(), at = (x: number) => { const M = { ...L, beats: [{ ...L.beats[0], shyOrchids: [{ x, floor: 900 }] }] } as DirectLayout; return withFixtureConfig(cfg, () => layDirect(cfg, M, 'normal')); };
+  at(A0 - RAIL.clear - 20);
+  assert.throws(() => at(A0 - RAIL.clear + 20), /within 200 px of a trolley rail's gap/);
+  assert.throws(() => at(gaps[0][1] + RAIL.clear - 20), /within 200 px of a trolley rail's gap/);
+  assert.equal(W5_TEACH.rail, 'It waits for you! Hop on and ride across.');
 });
 test('the level check sees he can always ride over; in play the plank it walks is never there', () => {
   const v = validateStage(withFixtureConfig(cfg, () => layDirect(cfg, tugToyLayout('normal'), 'normal')));
@@ -74,13 +82,13 @@ test('the bots ride it (every tier on Normal, seeds 1 and 2); planted: the skill
 }));
 
 /** a gap wider than he can fly (MEASURED in the engine 12-22: a double jump with the leaf at a full run clears 620 px on Normal, 680 on Easy) */
-const WIDE = 720, FLOWN = { normal: 620, easy: 680 } as const;
+const WIDE = RAIL.only, FLOWN = { normal: 620, easy: 680 } as const;
 const A0 = 1300, W = 1000, top2 = 900 - TROLLEY.h;
 const gaps = [[A0, A0 + WIDE], [A0 + WIDE + W, A0 + 2 * WIDE + W]] as const, end = gaps[1][1];
 const wide = (): DirectLayout => ({
   width: end + 900, height: 1300, waterY: 960, spawn: { x: 160, floor: 900 }, exit: { x: end + 600, floor: 900 },
   beats: [{ name: 'A', x0: 0, x1: end + 900, floors: [{ x0: 0, x1: A0, y: 900, style: S }, { x0: gaps[0][1], x1: gaps[1][0], y: 900, style: S }, { x0: end, x1: end + 900, y: 900, style: S }],
-    trolleys: gaps.map(([a, b]) => ({ x0: a - 110, x1: b + 110, floor: 900, rail: true as const })), softWater: gaps.map(([a, b]) => ({ x0: a, x1: b, back: { x: a - 80, floor: 900 } })) }],
+    trolleys: gaps.map(([a, b]) => ({ x0: a - 110, x1: b + 110, floor: 900, rail: 'only' as const })), softWater: gaps.map(([a, b]) => ({ x0: a, x1: b, back: { x: a - 80, floor: 900 } })) }],
 });
 function onWide<X>(fn: () => X): X {
   DIRECT_LEVELS[TUG_TOY] = { id: TUG_TOY, layouts: [{ normal: wide(), easy: wide() }] };

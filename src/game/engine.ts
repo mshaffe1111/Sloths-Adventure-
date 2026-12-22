@@ -178,7 +178,8 @@ const NO_W5_THINGS: readonly never[] = [];
 /** over a stacked leg's earth (stackViewFloor), the lowest share of the view his feet may sit at when the view's foot is held up */
 const STACK_FEET_MAX = 0.85;
 import { setGuideKeepOuts, type KeepOutBox } from './guideKeepOut.ts';
-import { recordCake } from './w5Kit.ts';
+import { dressSize } from './dressArt.ts'; // ENG-W5G
+import { onLanding, RAIL, recordCake } from './w5Kit.ts'; // (onLanding, RAIL: ENG-W5G)
 import { SILK } from './w5Pads.ts'; // (ENG-W5E)
 import { newQuiet, stepQuiet, type QuietState } from './quietPlace.ts';
 import { DotRun } from './dotFlightRun.ts';
@@ -1562,6 +1563,9 @@ export class GameEngine {
     setClimbFeet(dressFeet(this.currentStage.columnDress ?? [], this.currentStage.vines ?? []));
     // (no bank dressing stands where a hollow log lies: it drew over the log's body and in its mouths, the designer's review)
     if (this.proto?.dress && this.platforms.some((pl) => pl.hollow)) this.proto.dress = clearOfHollowLogs(this.proto.dress, this.platforms);
+    // (nor a tall piece on a trolley rail's landings, w5Kit.ts RAIL.clear: ENG-W5G)
+    const cars = this.proto?.w5?.trolleys;
+    if (this.proto?.dress && cars?.some((q) => q.rail)) this.proto.dress = this.proto.dress.filter((d) => dressSize(d.n).h <= RAIL.low || !onLanding(cars, d.x, d.b));
     // the stage's painted backdrop (World 5's light changes through the world: w5Backdrop.ts)
     setBackdropStage(config.id);
     // (ENG-LIGHT: a level whose light passes by his x opens in its first stop's)
