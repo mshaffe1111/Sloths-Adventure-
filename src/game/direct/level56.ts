@@ -103,8 +103,8 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
 
   // 1 THE CARVING: read from the step over it (its top letters clear of the HUD sideways), then down into the hall
   road('1 the way in', 440, 905, (at, y) => ({ petals: [petal(at(330), y), petal(at(420), y - 45)] }));
-  road('1 where he reads it', 320, 860, (at, y) => { m.read = { x: at(250), y }; return { says: [{ x: at(60), text: LINES_56.tree, story: 'Pokey' }], petals: [petal(at(170), y)] }; });
-  road('1 the carving', 460, 950, (at, y) => { m.tree = { x: at(180), y }; return { says: [{ x: at(60), text: LINES_56.treeDot, story: 'Dot' }], carvings: [{ x: at(180), floor: y, warn: 'tea' }], petals: [petal(at(40), y, 80), petal(at(380), y)] }; });
+  road('1 where he reads it', 320, 860, (at, y) => { m.read = { x: at(280), y }; return { says: [{ x: at(170), text: LINES_56.tree, story: 'Pokey' }], petals: [petal(at(170), y)] }; });
+  road('1 the carving', 460, 950, (at, y) => { m.tree = { x: at(125), y }; return { says: [{ x: at(60), text: LINES_56.treeDot, story: 'Dot' }], carvings: [{ x: at(125), floor: y, warn: 'tea' }], petals: [petal(at(290), y), petal(at(400), y)] }; });
   road('1 down into the hall', 330, 1005, (at, y) => ({ flags: [f(at(170), y)], petals: [petal(at(290), y)] }));
   // 2 THE FIRST CLOTH, nothing over it
   road('2 the first cloth', 910, 1055, (at, y) => ({ flags: [f(at(860), y)], cloths: [cloth(at(280), at(730), y, 'one')], petals: [petal(at(190), y), petal(at(420), y, 20), petal(at(590), y, 20)] }));

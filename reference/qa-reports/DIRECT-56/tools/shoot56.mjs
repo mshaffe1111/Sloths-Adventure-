@@ -47,13 +47,13 @@ const SCENES = {
     const letGo = async () => { await h.page.keyboard.up('ArrowRight'); await h.page.keyboard.up('ArrowDown'); };
     const only = process.env.ONLY?.split(',');
     const shots = [
-      ['01-read', (n) => go(n, M.read.x - 40, 100, 900)],
+      ['01-read', (n) => go(n, M.read.x - 60, 150, 900)],
       ['01-carving', (n) => go(n, M.tree.x - 90, 0, 600)],
       ['02-first-cloth', (n) => go(n, cl('one').x0 - 190, 0, 900)],
       ['02-under-it', async (n) => { await creep(cl('one'), 150); await h.shot(n); await letGo(); }],
       ['02b-bough-or-dip', (n) => go(n, beat('2b').x0 - 60, 0, 400)],
       ['03-butler', (n) => go(n, cl('two').x0 - 110, 0, 700)],
-      ['03-he-pours-late', async (n) => { await creep(cl('two'), 130); await phase(0, 'rest'); await phase(0, 'pour'); await h.step(200); await h.shot(n); await letGo(); }],
+      ['03-he-pours-late', async (n) => { await creep(cl('two'), 160); await letGo(); await phase(0, 'rest'); await phase(0, 'lift'); await h.step(300); await h.page.keyboard.down('ArrowRight'); await phase(0, 'pour'); await h.step(150); await h.shot(n); await letGo(); }],
       ['04-ribbon', (n) => go(n, M.drawers[0].x - 60, 0, 500)],
       ['04-drawer-out', async (n) => { await until(() => ['back', 'out'].includes(window.__engine().w5.rude.view.tugs[0].phase)); await h.step(500); await h.shot(n); }],
       ['05-in-the-way', (n) => go(n, beat('5 the butler').x0 + 170, 0, 400)],
