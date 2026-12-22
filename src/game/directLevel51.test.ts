@@ -85,24 +85,63 @@ test("the words, verbatim, each held in one place; the old 5-1's lines are gone;
   }
 });
 
-test("the design's order: the glide, the tree, the hops, the step up, the rug, the stumps, the bed beside the way, the ponds, the trolleys, dusk, the table", () => {
+/** the ground over x: every floor there (a bough or a ledge over the road is a second road) */
+const over = (s: Setting, x: number) => all(s, 'floors').filter((q) => x >= q.x0 && x < q.x1);
+const roadY = (s: Setting, x: number) => Math.max(...over(s, x).map((q) => q.y));
+
+test("the design's order: the glide, the roots and the tree, the orchids under their bough, the hops and the dip, the step up, the rug, the stumps, the old tree, the bed beside the way, the ponds, the trolleys, the stairs of evening, the table", () => {
   for (const s of SETTINGS) {
     const M = MARKS_51[s];
     assert.equal(L(s).arrive, 'glide');
     assert.deepEqual(all(s, 'carvings').map((c) => [c.x, c.warn]), [[M.tree.x, 'sit']]);
-    const way = [M.tree.x, ...M.shy, M.hops[0], M.steps[0], M.steps[1], M.rug.x, M.stumps.road.x, M.stumps.vine.x, M.bough[0], M.bed.x, M.ponds[0].x0, M.ponds[1].x0, M.trolleys[0].x0, M.trolleys[1].x0, M.trolleys[2].x0, M.dusk, M.stumps.dusk.x, M.exit.x, M.table.x];
+    const way = [M.read.x, M.tree.x, M.shy[0], M.shy[3], M.hops[0], M.dip[0], M.steps[0], M.steps[1], M.rug.x, M.stumps.road.x, M.stumps.vine.x, M.old.x, M.bed.x, M.ponds[0].x0, M.ponds[1].x0, M.trolleys[0].x0, M.trolleys[1].x0, M.trolleys[2].x0, M.evening.x, M.dusk, M.stumps.dusk.x, M.exit.x, M.table.x];
     for (let i = 1; i < way.length; i++) assert.ok(way[i] > way[i - 1], `${s}: place ${i} at ${way[i]} is not past ${way[i - 1]}`);
+    // (he reads the carving from a root over the tree's own ground, and over the meadow he came from)
+    assert.ok(M.read.y < M.tree.y && M.read.y < Y51.land, `${s}: read from above`);
     // (the first soft thing on the road comes after the hops on hard ones; the second and third stumps are off the road, over it)
-    assert.ok(M.stumps.vine.y < Y51.road - 200 && all(s, 'climbs').some((c) => c.top === M.stumps.vine.y), `${s}: the second stump up a vine`);
-    // (the second pond's bank is higher than the road it is left from; the trolleys' two terraces step down)
+    assert.ok(M.stumps.vine.y < roadY(s, M.stumps.vine.x) - 200 && all(s, 'climbs').some((c) => c.top === M.stumps.vine.y), `${s}: the second stump up a vine`);
+    assert.ok(M.stumps.dusk.y < roadY(s, M.stumps.dusk.x) - 100, `${s}: the third stump over the road`);
+    // (the second pond's bank is higher than the road it is left from; the two trolleys' terraces step down; a bough goes over the first)
     assert.ok(M.ponds[1].far < M.ponds[1].y && M.ponds[0].far === M.ponds[0].y, `${s}: the second pond lifts`);
-    assert.ok(M.trolleys[1].y > M.trolleys[0].y && M.trolleys[2].y > M.trolleys[1].y, `${s}: the trolleys step down`);
+    assert.equal(M.trolleys[2].y - M.trolleys[1].y, 30, `${s}: the trolleys step down`);
+    assert.ok(M.over[0] < M.trolleys[0].x0 - 180 && M.over[1] > M.trolleys[0].x1 + 180, `${s}: the bough over the first trolley`);
+    // (a child who waits sees it: a whole stretch, home included, on an upright screen from the bark beside it)
+    for (const t of M.trolleys) assert.ok(t.x1 - t.x0 <= 306, `${s}: a stretch of ${t.x1 - t.x0} px`);
     // (he ends on the broad stump, the table past it)
     assert.ok(M.exit.y === M.end[2] && M.exit.x > M.end[0] && M.exit.x < M.end[1] && M.table.x > M.end[1] && M.table.x - M.exit.x < 200, `${s}: the end`);
   }
 });
 
-test('nothing on it costs a heart: no creature, no wind, no rock, every pond a teaching pool; no soft ground on the road but the rug he hops', () => {
+test('the ground (the lead, 12-22): never flat with one road for more than 900 px past the landing, under 35% of the way on one height with one road; the stairs of evening only go down, no two in a row the same length', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_51[s];
+    const share = new Map<number, number>();
+    let run = 0, last = NaN;
+    for (let x = 0; x < M.exit.x; x += 10) {
+      const here = over(s, x);
+      if (here.length !== 1) { run = 0; last = NaN; continue; }
+      const y = here[0].y;
+      share.set(y, (share.get(y) ?? 0) + 10);
+      run = y === last ? run + 10 : 0;
+      last = y;
+      if (x > 1300) assert.ok(run <= 900, `${s}: flat with one road for ${run} px, up to x ${x}`);
+    }
+    for (const [y, px] of share) assert.ok(px < 0.35 * M.exit.x, `${s}: ${px} px at y ${y}`);
+    assert.ok(M.stairs.length >= 12 && M.stairs[0].y > M.evening.y, `${s}: the stairs`);
+    for (let i = 1; i < M.stairs.length; i++) assert.ok(M.stairs[i].y > M.stairs[i - 1].y && M.stairs[i].x - M.stairs[i - 1].x !== (M.stairs[i - 1].x - (M.stairs[i - 2]?.x ?? 0)), `${s}: stair ${i}`);
+  }
+});
+
+test('gold to dusk: gold from the first step, dusk on the stairs of evening, and the firefly not before it', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_51[s];
+    assert.deepEqual(L(s).light, [{ x: 0, mood: 'gold' }, { x: M.dusk, mood: 'dusk' }]);
+    assert.ok(M.dusk > M.stairs[0].x && M.dusk < M.stairs[4].x);
+    assert.deepEqual(L(s).beats.filter((b) => b.firefly).map((b) => b.firefly), [{ x: M.dusk, when: 'light:dusk' }]);
+  }
+});
+
+test('nothing on it costs a heart: no creature, no wind, no rock, every pond a teaching pool; no floor under the water line; no soft ground on the road but the rugs he hops', () => {
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s) as unknown as { enemies: unknown[]; zones?: unknown[]; platforms: Array<{ x: number; y: number; width: number; soft?: boolean; type: string }>; proto: { w4?: unknown; cast?: unknown } };
     assert.equal(st.enemies.length, 0);
@@ -116,9 +155,12 @@ test('nothing on it costs a heart: no creature, no wind, no rock, every pond a t
       if (ground[i].x0 > x) assert.ok(M.ponds.some((p) => p.x0 === x && p.x1 === ground[i].x0), `${s}: a gap at ${x}..${ground[i].x0} that is no pond`);
       x = Math.max(x, ground[i].x1);
     }
-    // (soft: the rugs he hops, the trolleys' seats, and the bed down in the hollow, never under the bough's road)
-    assert.deepEqual(all(s, 'softBeds').map((b) => [b.kind, b.x, b.floor]), [['bolster', M.bed.x, M.hollow[2]]]);
-    assert.ok(all(s, 'props').filter((p) => p.kind === 'rug').length === 2 && !all(s, 'floors').some((q) => q.soft));
+    // (a floor under the ponds' water line would be water to the engine: 12-22, two runs lost a life in a dip laid at 1035)
+    for (const q of all(s, 'floors')) assert.ok(q.y <= Y51.water, `${s}: a floor at ${q.y}, under the water`);
+    // (soft: the rugs he hops, the trolleys' seats, and the beds down beside the way, each under a bark road that needs neither)
+    assert.deepEqual(all(s, 'softBeds').map((b) => [b.kind, b.x, b.floor]), [['mossBed', M.moss.x, M.dip[2]], ['bolster', M.bed.x, M.hollow[2]]]);
+    for (const b of [M.moss, M.bed]) assert.ok(over(s, b.x).some((q) => q.thin && q.y < b.y - 140), `${s}: no bark road over the bed at ${b.x}`);
+    assert.ok(all(s, 'props').filter((p) => p.kind === 'rug').length === 3 && !all(s, 'floors').some((q) => q.soft));
     assert.ok(HOP_PROP.rug.w < 180, 'a rug is under one plain jump long');
   }
 });
@@ -226,7 +268,7 @@ test('stand to find: each of the three stumps gives up its petal to a player who
   });
 });
 
-test('flags: at most 2,260 px apart on bark, the last within 2,000 of the shrine, one within 700 px before the second pond; a trail of 90 to 130 petals', () => {
+test('flags: at most 2,260 px apart, the last within 2,000 of the shrine, one within 700 px before the second pond; a trail of 90 to 130 petals', () => {
   for (const s of SETTINGS) {
     const M = MARKS_51[s];
     let prev = 0;
