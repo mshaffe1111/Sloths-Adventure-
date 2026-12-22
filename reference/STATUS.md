@@ -1,8 +1,24 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 3:37 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 3:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
 `ccr-30301e37-pzupmq` (5c0951528). Monday in full: `reference/archive/status/2026-12-21-to-1041pm.md`. Earlier days in the same folder.
+
+## START HERE (written 3:56 PM ET, Tue 12-22)
+Matt 3:45 PM: "Okay, we're down to about 10% left. So let's see what we can get pushed out." So: release A goes out, everything else is stopped and pushed.
+1. **RELEASE A = 0.10.19 (5-1 to 5-4)**: head f0022f0a2d4a3c9551a3fe3bca46dad90fd8b3fe on release-0.10.19 = ENG-W5C's FINAL 225d1abe9af2fe853b3b8a071c932a50b7f1c8a3 on main a22f556fa.
+   CI's full run 51166626632 (queued behind 0.10.18's publish run); REL-51 (session_01FhBbYP7uJg1vyVtaQQLg1w) runs its other checks beside it and writes "all green" or the first red.
+   All green -> the PR (not a draft; his 3:45 words are the go), he merges with "Create a merge commit", then Publish, pages, APK, title. PR text is on REL-51's branch; it must say:
+   "The old 5-5, 5-7 and 5-9 no longer punish standing still, until their new levels come.", 738 of 738 bot runs outside World 5 the same, and the small green gap in w5twi2-near.webp still owed.
+   PLAYED by the lead, all to the door, both ways up: 5-1 (0 hearts), 5-2 (1 and 2), 5-3 (3 and 3), 5-4 on b41c9e3ec, the same 5-4 (Normal kid 200.7 s 1, adult 183.2 s 2; Easy child 265.7 s 0). 5-3's two undrawn boughs cured, stills opened, ENG-W5F's floor check green on it.
+   Open question to ENG-AIRREACH (session_01FhBbYLx3vQTN7viH6xSwKW), due 4:10: did any check that decided A run without a page and so judge the OLD 5-1 to 5-4?
+2. **RELEASE B (5-5 to 5-9) is STOPPED**, not proven. J6.1 = d314d640e880c2631a4feb5b8e4e6c293256ec28 (t-eng-w5join; its REPORT.md has "To finish release B"). Line B with A under it: 37936b9d67abd3d06851270ce2733577ddda5209 (t-eng-w5c).
+   Waiting to join: ENG-STEPFOOT's pace 7c8c8ed312c71acc2b0e4fa4b016d35ef2f39629 (5-1 sideways still to be measured three times), ENG-LIGHT's 953fa9228145d7fcbe42d41809ea185e41456dca (5-7 and 5-8 now near 4-3's speed), ENG-W5E's lines
+   2d75b02d5ea791449b1fc3a5a3990ff084042937, DIRECT-55's f38cba80b64fb2e0e60b48ce1b0197f6af394014 (the last dare's petals), ENG-W5D's reach patch on t-eng-w5d. Blocks: 5-9 x 6,715 sideways draws 36.75 shrunk pictures a frame (limit 32).
+   Too easy still: 5-5 (kid 0, adult 0), 5-7 (crux at 57%). Easy's room 7 in 5-9 to be softened. World 5's rock edge softer and touching banks as one (ENG-STEPFOOT), sheet to the lead first.
+3. **TESTS JUDGE OLD LEVELS** (ENG-AIRREACH, CHECKED by it): 34 test files build stages without a page and get the old generator's 2-8, 5-1 to 5-5, 6-8, 7-4, 8-4. Decided: a test builds what players play; the four files that stop at their first red run to the end first; 8-4's dark stretch to be played.
+4. ENG-W5F's tools/perf/floorsee.mjs (t-eng-w5f 294e6863d5f874c3bd66fbe6b445ba76687577f2) goes into the full set.
+The lane table below is 3:38 PM's; every lane but REL-51 and ENG-AIRREACH has been told to push, write its REPORT.md and stop.
 
 ## Live
 - **0.10.17 MERGED by Matt 10:30 PM 12-21** (his word 10:26 PM: "Let's do a push."): PR #94, main db5991b365c2410e8af774c5fe2ec930d96f5807, its files exactly the release
