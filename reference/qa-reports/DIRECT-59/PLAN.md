@@ -1,53 +1,43 @@
-# DIRECT-59 (a): 5-9 "Table for One", every room drawn (10:25 AM ET, 12-22)
+# DIRECT-59: 5-9 "Table for One", the plan re-drawn (10:56 AM ET, 12-22)
 
-Pictures: plan/rooms-1-4.jpg, rooms-5-8.jpg, rooms-9-12.jpg, height-line.jpg (one scale, he is 89 tall; blue his way, red the likeliest miss).
-CHECKED: each room's layout was laid through its own piece branch's maker (plan/try59.ts.txt), Normal and Easy, and every room's box and doors through
-ENG-W5H's. Not checked: pieces and rooms together (needs the third join), any bot, any still. The seconds are paper numbers, not runs.
+**The shape:** a stairwell. He climbs right, turns, climbs back LEFT over his own head, turns, leaves one room through the CEILING, and goes on up. plan/stairwell.jpg.
+**The rooms**, one scale, his way in blue, the likeliest miss in red: plan/rooms-1-4.jpg, rooms-5-7-9.jpg, rooms-10-11.jpg. Eleven rooms; the lead's old number 8 is
+kept empty for the two flowers (below), so ten are drawn.
+**State:** PLAYED = every bot, both settings, seeds 1-3, on this branch. LAID = its piece's own maker takes it, both settings, alone in its piece's branch. Nothing has been
+played with all the pieces together: that needs the third join.
+**No room can be skipped.** ENG-W5E's real-engine flight: 218 px up is out of reach of every flight on either setting; 195 px up is, across 274 px. The one exception
+is by the lead's ruling: the chair rooms on Easy (ledge 170).
 
-| # | room | rise | the question | he knows it | likeliest miss | the maker says |
+| # | room | way out | up | what holds the door | he knows it | state |
 |---|---|---|---|---|---|---|
-| 1 | Seating | 220 (Easy 170) | turn your back and let the chair come | 9 s (the chair is there at 5.9 s, simulated) | stands still too far back, is seated | laid |
-| 2 | Cakes | 240 | the cookie goes nowhere: stand on it | 6 s | jumps at the cliff; no cost, the jelly has him | laid |
-| 3 | Silk, three notes | 165 | wait for the tune, walk it | 5.5 s | goes before note 2 | laid |
-| 4 | Silk, five notes | 280 | three up, two back, one leap | 9 s | leaves the post as note 5 folds | REFUSED: fault 1 below |
-| 5 | Tea, the cloth | 0 | over is his, under is yours | 4.5 s | hops onto the table | laid |
-| 6 | Tea, the flower | 230 | be by the flower, then don't | 14 s | stays to watch | laid |
-| 7 | The view, one flower | 190 | light, bark, dark | 8.5 s | leaves the bark with the light on | laid |
-| 8 | The view, two flowers | 190 | one breathes in as the other breathes out | 8.5 s | stands on the petal | laid |
-| 9 | THE EMPTY ROOM | 0 | a chair | 3 s | sits, to see what happens | laid (two low backs and a seat: an armchair) |
-| | golden post | | take it or keep it | | | posts not tried |
-| 10 | THE SAME ROOM | 220 | see "my own idea" | 8 s | laughs, stops, is seated | laid (chair starting at 220; there 3.7 s after he comes in, simulated) |
-| 11 | Cookie and note | 170 | listen from the bark, not the biscuit | 8.5 s | waits for the tune on the cookie | laid, cookie and notes apart |
-| 12 | Pour and moonlight | 110 | wait for the light, but don't stand still | 5 s | stands to watch the flower | laid, pour and moon apart |
+| 1 | Seating: turn your back, the chair brings itself | right | 220 | 220 up | 9 s | LAID |
+| 2 | Cakes: the cookie goes nowhere, stand on it | right, thrown | 240 | 240 up | 6 s | LAID |
+| 3 | A tune: three notes | right | 200 | 274 across, 200 up | 5.5 s | LAID |
+| | landing: he turns | | | | | |
+| 4 | And its answer: back over his own head | LEFT | 200 | the same | 5.5 s | LAID (three notes; the maker's own backwards tune, `echo`, to be tried) |
+| 5 | Under the cloth: there is no over | LEFT, flat | 0 | a cupboard over it to 330 up | 4.5 s | LAID |
+| | landing: a vine up, he turns | | | | | |
+| 6 | Thirsty: run past it, there, back, there | CEILING | 230 + 105 | 230 up | 14 s | LAID to the ledge; the ceiling played on plain floors only |
+| 7 | The view: three petals on one breath | right | 226 | 226 up | 5 to 6 s | PLAYED 27 of 27 clean, 24 first try |
+| 9 | THE EMPTY ROOM: a chair | right | 0 | nothing does | 1.5 to 6.6 s | PLAYED 27 of 27 with a stand-in chair; LAID with the still chair |
+| | flag, golden post | | | | | |
+| 10 | THE SAME ROOM: it is not just a chair | right | 220 | 220 up | 8 s | LAID (`bow: false`) |
+| 11 | THE LAST ROOM: cookie, tune, turn, one long leap | right | 256 | shelf 196 over the post across 274; door 220 over the post | 12 s | LAID, cookie and tune apart |
 
-Height (x: up): 0: 0, 400: 0, 1000: 135, 1440: 355, 1880: 595, 2200: 640, 2640: 805, 3080: 1085, 3960: 1315, 4260: 1375, 4700: 1565, 5140: 1755, 5580: 1755,
-6060: 1795, 6500: 2015, 6940: 2185, 7380: 2295, 7860: 2395, 8360: 2395. Level stretches over 300 px: the foot, rooms 5 and 9, the top = 1,780 of 8,360 px, 21%.
-Two roads only in room 5 (over or under): the one-screen rooms stand in for the rest. Flags x 900, 2040, 4110, 5660, 7560, the post 5930; widest gap 2,070.
-Easy: chair ledges 170, one pour, slower breaths and longer leaves (the pieces' own). Nothing removed.
+**Room 6's second pour:** petals either side of the flower, so each pour is his own run past it: there, back, there. He draws the tea; he never stands and waits.
+**Room 11, proud:** cookie to the post, the tune back left over the room, and from the shelf one long leap with the leaf across everything he has just climbed.
+**Room 5 asks little.** It is the breath between two hard rooms and the one flat one. If it bores, its place goes to a better joke, not a longer cloth.
 
-## My own idea for one room: THE SAME ROOM (10)
-The empty room is a promise that nothing happens. The next room is the same picture: same chair, same spot, same card. Only the way out is high. He strolls
-past, looks up at the door with his back to the chair, and it hops. The one time it matters, the joke lands, and the chair is the step he needs. No line.
-
-## What does not fit the page
-1. **Fault (ENG-W5E's piece):** in a room, a leaf group going left is refused, "no flag within 900 px before it", though the door is the way back. The
-   moonflowers' check already lets a room stand in for the flag (moonFaults `inRoom`); padFaults needs the same. Rooms 4 and 11 use it (11 passes: floor under it).
-2. **Two chairs:** legal, but no room to travel (180 of 196 px): the near one is under the door in 3.7 s and the other never matters. One chair is the question.
-3. **Cloth, butler and flower in one room:** refused (the cloth needs 130 px of bark past each end, the flower must be clear of its mouth). Two rooms.
-4. **Five notes** do not fit in one line (leaves are 88 px apart at least), so they go three up and two back.
-5. **Length:** about 1:52 for someone who knows every room, with foot, landings, top and crowd in: UNDER the 2:00 floor. Easy is shorter by a pour or two.
-   My fix: rooms 10 to 12 use their full 460 px, a second half climbing back over the first (as room 4 does), about +15 s, and the cup butler as maitre d' on
-   the foot stairs, about +6 s and the first laugh. The bots decide; if still short, one more room, never a corridor.
-6. **The golden orchid risks nothing here:** a miss in a room never goes back to a post. To give it teeth: take it, and the last three rooms become one, a miss in any
-   of them goes back to room 10's door. That is an engine row for ENG-W5H (a room's door is another room's). Else it is simply a present for Meeca.
-7. **The empty room is a hop, not a walk:** a still chair he can sit in is solid, 124 px wide and 56 up. One plain hop clears it. A chair beside the path cannot be sat in.
-8. **No candle is painted:** no file in src or reference/art names one. The rooms want one each. The empty room's chair and room 10's must be the same picture.
+## Open
+1. **Two flowers (old 8), till noon:** 17 of 27. He reaches the third petal before it opens; the planning number is 0.78 s a hop and his real hops are 0.6 to 0.7. With ENG-W5H.
+   Fair by noon: it goes in as the hard one, late. Not fair: it stays out.
+2. **Length:** about 1:45 on paper for someone who knows it, UNDER 2:00. Cure without a filler room: the foot, both landings, the way to 9 and the top become real flights of
+   stairs with two roads (a bough over, a hollow under), about 4 s each, about 20 s in all, plus the butler's cup at the foot. Still tight: the bots decide.
+3. **The turn back left:** in the plain-floor trial all 18 runs got out, 9 needed a rescue, mostly the two simplest bots (logs/stairwell-trial.txt). To be played with room 4.
+4. **The ceiling:** a door out must stand on a floor, so room 6's door is its ledge, and he hops up through the floor above.
+5. **The golden post's teeth:** take it and rooms 10 and 11 become one (ENG-W5F's row). Its card must say so.
 
 ## The old 5-9
-- Keepsake: it holds w5_snail today (finds.ts FIND_STAGE_IN, 5: snail 9). It may leave only when 5-3 ships. If 5-9 ships first, the snail needs a spot here.
-- Goal: "The Queen's Garden", a defeat-the-spiders stage with Easy's goal at 5 (EASY_GOAL_59, Matt's number). The new level has no such goal: that number retires with it.
-- Tests naming it: goalsEasy, firstTimerBot, quotaReach, and in gen2 gameReal, game, feel, doubleTaught, pipeline, w5Arena. Also stageSheets, stageClue, pokeyJournal,
+- w5_snail leaves for 5-3, which ships before or with this level (the lead). The defeat-the-spiders goal and Easy's 5 (EASY_GOAL_59) retire with the old level.
+- Tests naming it: goalsEasy, firstTimerBot, quotaReach; in gen2 gameReal, game, feel, doubleTaught, pipeline, w5Arena. Also stageSheets, stageClue, pokeyJournal,
   generality.known.json. Each is re-found by property or moved when the level is laid. First lessons, medals and badges: not traced yet.
-
-## Next
-Rooms 7, 8 and the plain parts of 9 and 12 can be laid and played on this base now; the rest at the third join.
