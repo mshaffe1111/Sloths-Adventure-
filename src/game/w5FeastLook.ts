@@ -68,10 +68,20 @@ export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fea
   }
 }
 
+type Ground = Pick<FeastPlay['row'], 'cloths' | 'icing'>;
+/** where the icing's drips count from on a cake, or on a slope: where a slope meets a cake at one height they are one coat, so the drips run
+ *  on over the join (each used to begin its own there: a hair-thin upright line at the slope's top; the lead, 12-22) */
+export function dripsFrom(g: Ground, x0: number, y: number, slope: boolean): number {
+  if (slope) { const c = g.cloths.find((q) => q.cake && q.x1 === x0 && q.y === y); return c ? dripsFrom(g, c.x0, c.y, false) : x0; }
+  const r = g.icing.find((q) => q.pts[q.pts.length - 1].x === x0 && q.pts[q.pts.length - 1].y === y);
+  return r ? dripsFrom(g, r.pts[0].x, r.pts[0].y, true) : x0;
+}
 /** the ground the feast lays: tablecloth, cake, and the icing slopes (before every other piece) */
 export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   for (const c of f.row.cloths) {
-    const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1, v.x1);
+    // (a pixel on, under the slope that goes on from it: no background through the join)
+    const on = c.cake && f.row.icing.some((r) => r.pts[0].x === c.x1 && r.pts[0].y === c.y) ? 1 : 0;
+    const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1 + on, v.x1);
     if (x1 <= x0) continue;
     // (a notch's back wall, in shadow: what stands far off is never seen through a hole in the table)
     const wall = notchOf(c, f.row.cloths);
@@ -86,7 +96,7 @@ export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: 
     const n = c.cake ? 'icingTop' : 'clothTop', up = c.cake ? EDGE.icing : EDGE.cloth;
     // (cake lies in one set of layers the whole stage over, so a cliff and the slope off it are one cake)
     face(ctx, c.cake ? 'icingBody' : 'clothFace', c.cake ? 0 : c.x0, c.cake ? 0 : c.y, x0, x1, Math.max(c.y, v.y0), Math.min(c.bottom, v.y1));
-    band(ctx, n, c.x0, c.y - up, x0, x1, FEAST_FRAMES[n][1]);
+    band(ctx, n, c.cake ? dripsFrom(f.row, c.x0, c.y, false) : c.x0, c.y - up, x0, x1, FEAST_FRAMES[n][1]);
   }
   for (const r of f.row.icing) {
     const m = pathOf(r), x0 = Math.max(m.x0, v.x0), x1 = Math.min(m.x1, v.x1);
@@ -103,9 +113,9 @@ export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: 
     face(ctx, 'icingBody', 0, 0, x0, x1, Math.max(top, v.y0), v.y1);
     ctx.restore();
     // (its icing, a slice at a time, each sheared to the slope across it)
-    const [w, h] = FEAST_FRAMES.icingTop, S = 48;
-    for (let i = Math.floor((x0 - m.x0) / S); m.x0 + i * S < x1; i++) {
-      const a = m.x0 + i * S, b = Math.min(a + S, m.x1), ya = mossY(m, a), k = (mossY(m, b) - ya) / (b - a), u = (((i * S) % w) + w) % w;
+    const [w, h] = FEAST_FRAMES.icingTop, S = 48, o = dripsFrom(f.row, r.pts[0].x, r.pts[0].y, true);
+    for (let i = Math.floor((x0 - o) / S); o + i * S < x1; i++) {
+      const a = Math.max(m.x0, o + i * S), b = Math.min(o + (i + 1) * S, m.x1), ya = mossY(m, a), k = (mossY(m, b) - ya) / (b - a), u = (a - o) % w;
       ctx.save();
       ctx.transform(1, k, 0, 1, a, ya - EDGE.icing);
       drawFeast(ctx, 'icingTop', 0, 0, b - a + 0.5, h, { u0: u / w, u1: Math.min(1, (u + b - a) / w) });
