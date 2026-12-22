@@ -18,11 +18,8 @@ export const DARE_TEACH = {
   plant: 'Duck to plant one. It\'ll wake up.',
 } as const;
 
-/** the moments a level's line may wait on (lay.ts Say.on). `carried` is there only while he carries one; the others stay once they came.
- *  `rested`: put back at a post that is still his rest (whole, or woken; never Easy's bud), once he has stood there REST_SAY s */
-export const DARE_MOMENTS = { taken: 'orchid:taken', taken2: 'orchid:taken2', kept: 'orchid:kept', planted: 'orchid:planted', carried: 'orchid:carried', rested: 'orchid:rested' } as const;
-/** put back at a post, he has stood this long (s) before `rested` comes: the view is open on him again (engine.ts IRIS_OPEN_SECS 0.45) */
-export const REST_SAY = 0.7;
+/** the moments a level's line may wait on (lay.ts Say.on). `carried` is there only while he carries one; the others stay once they came */
+export const DARE_MOMENTS = { taken: 'orchid:taken', taken2: 'orchid:taken2', kept: 'orchid:kept', planted: 'orchid:planted', carried: 'orchid:carried' } as const;
 
 // ───────────────────────────── the golden orchid post ─────────────────────────────
 

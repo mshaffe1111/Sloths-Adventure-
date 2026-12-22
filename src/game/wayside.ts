@@ -165,12 +165,12 @@ export const WAYSIDE: Record<number, WorldWay> = {
       2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
       3: petal('near', 'Somebody baked all night for this. Nobody came.'),
       // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
-      // (5-5 is the golden orchid posts now, direct/level55.ts: no silk, no tally marks; the old stage's line went with it)
+      5: petal('near', 'Tally marks scratched into the silk, row after row. He doesn\'t count them. He cuts the threads.'),
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
       //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
       6: pokey('half', 'I started carving her a reply on a branch. I\'m up to "M." It\'s a good M.'),
       7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
-      // (5-8 "Where She Stopped", direct/level58.ts, carries no aside: its second half is the walk nobody speaks in; the lead's words, 12-22)
+      8: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
     },
     hurt: [
       hDot('Careful! The webs are sticky and the cake is stickier. Don\'t ask how I know.'),

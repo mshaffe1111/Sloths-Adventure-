@@ -24,7 +24,7 @@ test("World 5's own rows are every World 5 piece lay.ts builds: a new one is cou
   const src = readFileSync(new URL('./direct/lay.ts', import.meta.url), 'utf8');
   const line = src.split('\n').find((l) => l.includes('const w5Rows = '));
   assert.ok(line, 'lay.ts builds its World 5 lists in w5Rows');
-  const lists = [...line!.matchAll(/\.\.\.\([^?]*\? (?:\{\} : )?\{ (\w+)/g)].map((m) => m[1]).sort();
+  const lists = [...line!.matchAll(/\.\.\.\((?:[^?]|\?\.)*\? (?:\{\} : )?\{ (\w+)/g)].map((m) => m[1]).sort();
   assert.equal(lists.length, line!.split('...(').length - 1, `every list is read: ${lists.join(', ')}`);
   assert.deepEqual(lists, [...new Set([...Object.values(W5_ROWS).map((r) => r.built).filter((q) => q !== 'dare'), ...W5_OTHER])].sort());
   assert.deepEqual(Object.keys(newFeastRow()).sort(), [...W5_FEAST_OWN, ...W5_FEAST_OTHER].sort(), "the feast's own lists, each counted or named");

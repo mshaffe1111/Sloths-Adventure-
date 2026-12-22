@@ -92,8 +92,7 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
   assert.match(stageLine(1, 2)!.text, /petals/);
   assert.match(stageLine(1, 7)!.text, /bush/, '1-7 is A Very Good Bush');
   assert.match(stageLine(2, 3)!.text, /cage/, '2-3 is a rescue');
-  // (5-5 is the golden orchid posts now, direct/level55.ts: nobody caught in silk, and its own lines are the level's)
-  assert.ok(!stageLine(5, 5) || !/silk|threads/.test(stageLine(5, 5)!.text), '5-5 has no silk any more');
+  assert.match(stageLine(5, 5)!.text, /silk|threads/, '5-5 frees creatures caught in silk');
   // (3-7 is the hidden door now, direct/level37.ts: its wayside line is the hum's, DIRECT-37; the bell line went with the old relic hunt)
   assert.match(stageLine(3, 7)!.text, /humming/, '3-7 is the hidden door: the hum past the dead end');
   assert.equal(hurtLine(6, 3)!.who, 'Dot');
@@ -131,9 +130,8 @@ test('a scripted line waits for its moment', () => {
   const start = { world: 1, mini: 2, ratio: 0, shownL: false, shownH: false };
   assert.equal(dueLine({ ...start, playedMs: START_AFTER_MS - 1 }), null);
   assert.equal(dueLine({ ...start, playedMs: START_AFTER_MS })?.flag, 'L');
-  // a "near" line (the first stage that has one: it was 5-5's till its new level landed)
-  const [world, mini] = Array.from({ length: 90 }, (_, k) => [1 + Math.floor(k / 9), 1 + (k % 9)]).find(([w, m]) => stageLine(w, m)?.at === 'near')!;
-  const near = { world, mini, playedMs: 60_000, shownL: false, shownH: false };
+  // a "near" line (world 5 stage 5)
+  const near = { world: 5, mini: 5, playedMs: 60_000, shownL: false, shownH: false };
   assert.equal(dueLine({ ...near, ratio: 0.8 }), null);
   assert.equal(dueLine({ ...near, ratio: 0.86 })?.flag, 'L');
 });

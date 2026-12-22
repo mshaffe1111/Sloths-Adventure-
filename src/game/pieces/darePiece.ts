@@ -13,7 +13,7 @@ import { sound } from '../audio.ts';
 import { heroFeet, heroMid } from '../heroPoint.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, REST_SAY, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
+import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
 import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
 
 /** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past); he has
@@ -42,8 +42,6 @@ export class DarePiece implements StagePiece {
   private readonly rideFrom: number[];
   private ridden = false;
   private resumed = false;
-  /** put back at a post that is his rest: how long he has yet to stand before its moment comes (s; 0 none) */
-  private rested = 0;
   private mid = -1e9;
 
   constructor(readonly laid: DareLaid, checkpoints: readonly Checkpoint[]) {
@@ -70,7 +68,6 @@ export class DarePiece implements StagePiece {
     for (const f of this.flights) f.t += dt;
     if (this.flights.some((f) => f.t >= FLY)) this.flights = this.flights.filter((f) => f.t < FLY);
 
-    if (this.rested > 0 && p.grounded && (this.rested -= dt) <= 0) h.moment?.(DARE_MOMENTS.rested);
     this.laid.posts.forEach((post, i) => {
       const saved = this.saves(i), { carries } = this.count;
       const free = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging && !p.sleepy?.seat;
@@ -135,16 +132,14 @@ export class DarePiece implements StagePiece {
     return this.laid.steams.some((s, i) => steamLifts(s, this.steams[i].t, x, y));
   }
 
-  /** put back (a lost life, or a drop whose price is his last rest): every orchid he picked stays his. On Easy the bud he has just come back to has now saved him once more: it goes */
+  /** a lost life: every orchid he picked stays his. On Easy the bud he has just come back to has now saved him once more: it goes */
   respawn(h: PieceHost): void {
     const p = h.player, resumed = this.resumed;
     this.resumed = false;
-    this.rested = 0;
     this.posts.forEach((s, i) => {
-      const post = this.laid.posts[i], here = !resumed && Math.abs(p.x - post.x) < 1 && Math.abs(p.y - post.y) < 1;
+      const post = this.laid.posts[i];
       this.posts[i] = { ...s, hold: 0, stood: 0, armed: false };
-      if (here && (s.phase === 'whole' || s.phase === 'planted') && this.saves(i)) this.rested = REST_SAY;
-      if (s.phase === 'bud' && here) {
+      if (s.phase === 'bud' && !resumed && Math.abs(p.x - post.x) < 1 && Math.abs(p.y - post.y) < 1) {
         this.posts[i].phase = 'bare';
         h.savePlace?.(post.x, post.y, 'shut');
       }
