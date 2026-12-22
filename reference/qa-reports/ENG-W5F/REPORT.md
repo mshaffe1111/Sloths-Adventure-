@@ -1,6 +1,5 @@
 # ENG-W5F: 5-5's pieces: the golden orchid post, the wilted post, teapot steam, the basket row
 
-**DRAFT, 11:24 AM: the bar on 93992048d is still running; STATE, proof and hours are filled in when it ends.**
 
 ## For the level builder (read first)
 Rows on a `DirectLayout` beat; rules and numbers in `src/game/w5Dare.ts`. The maker THROWS, in words, on every "never" below. The five toys
@@ -32,7 +31,11 @@ Rows on a `DirectLayout` beat; rules and numbers in `src/game/w5Dare.ts`. The ma
 - **The leaf:** the bots open it only after a line has said "leaf" or "glide". The steam's card does; put steam, or a leaf line, before the baskets.
 
 ## STATE
-@@STATE@@
+**Done, for ENG-W5JOIN.** Branch `t-eng-w5f`. Two heads matter:
+- `93992048d`: the FULL bar ran here (below). It holds everything but the last moment.
+- `5fa70b8c8`: that, the moment 'orchid:rested', and J3 (ENG-W5JOIN `caefcdf6c`) joined in. A smaller proof ran here; the full bar on it is the join's.
+Commits after the frozen `2e82b3801`: look fixes `83cc96f39`, `8e05ee46f`, `2b8b5feb6` + `311f630b7` + `ff6e84ff7`, `7bfa10320`; bots `896a85b90`; the shared door
+`36f7a7e6c`; the moment `4bf028177`. Stills: `strip-*`, `pics-*`, the fixes before and after `fix-*`, the shared door `pics-door/`.
 
 ## OWED
 **Art (ART-W5C; every frame goes through ONE lookup, `drawDare` in `src/game/w5DareLook.ts`; each stand-in is deleted as its frame lands):**
@@ -55,7 +58,23 @@ dust strip); orchidBasket (today the puzzle kit's basket with painted orchids on
 - The line id is `w5.warmSteam`: `w5.steam` is the old sleepy pots' line, still played by shipped levels.
 
 ## The proof
-@@PROOF@@
+On `93992048d`, all CHECKED by me, logs in `logs/`:
+| check | result |
+|---|---|
+| nobody takes an orchid by accident | 5-75 and 5-79, every bot tier, both settings, seeds 1-40: 0 taken |
+| every run can finish with none or all | none: 1,044 runs (five toys seeds 1-12; the two post toys to 40), bad 0; all: 216 runs, bad 0, 432 picked, 54 planted back |
+| a resting pot never drops him unwarned | the real-engine sweep in `dareRow.test.ts`: in at any moment of a pour, he is over the far ledge as it rests |
+| the shared door | `dareRooms.test.ts`, 3 planted faults red; 108 bot runs seeds 1-6, bad 1 (see "Found, not mine") |
+| no shipped stage moved | lock against `8b4c8a2d0`: 102 of 102 unchanged, 3,264 builds |
+| drawcheck, 5-75 to 5-79, both shapes | 10 of 10 pass |
+| tsc, generalitycheck, my tests | clean; PASS (26 literals, 26 known); 38 of 38 |
+| touched test files, one process each | 359 files, 2,919 pass, 3 fail (see "Found, not mine"). 44 gen2 files NOT run: `logs/touched-not-run-gen2.txt`, for the join |
+
+On `5fa70b8c8`: tsc and generalitycheck clean; my tests, the rooms' and the fall price's pass (79); 756 toy runs seeds 1-12, bad 0; the three reds pass. NOT run there:
+lock, drawcheck, the other touched files.
+
+**Cost, counted on the page (most `drawImage` calls in one frame; no gradient, fill or text):** a golden post in view 4; a pouring pot 23; a row of three baskets 6; two
+orchids carried 2.
 
 ## Faults found on the way, and fixed
 1. A pot's thinning was about 1.1 s too short in the real engine: a late rider could be let go short of `top`. Found by the sweep test.
@@ -65,8 +84,8 @@ dust strip); orchidBasket (today the puzzle kit's basket with painted orchids on
    DIRECT-55 REPORTED 18 of 18 clean after it.
 
 ## Found, not mine
-- `petals.test.ts` and `zones.test.ts` (both 4-7) and `padRide.test.ts` (the breath toy) are red on my base 8b4c8a2d0 run alone, the same on my head, and green on
-  live main db5991b36: my base lacks live's last commits (4-7's data 69ad4d9d2 is one). ENG-W5JOIN CHECKED petals green on J2; zones and padRide not yet.
+- `petals.test.ts` and `zones.test.ts` (both 4-7) and `padRide.test.ts` (the breath toy) are red on `93992048d` and on my base `8b4c8a2d0` run alone, green on live main
+  `db5991b36`, and green on the joined `5fa70b8c8`: my base lacked live's last commits.
 - In ENG-W5H's rooms toy, kid Easy seed 4 is helped once in its room 4 (the climb). The same with the shared door taken out.
 - The dev page reloads once while its server first builds a toy; `w5fshoot.mjs` tries again (the log says "again").
 
@@ -76,4 +95,4 @@ dust strip); orchidBasket (today the puzzle kit's basket with painted orchids on
 - When a bot falls "just short", check what a child would do there before calling it the bot.
 
 ## Hours
-@@HOURS@@
+9:26 AM to 11:59 AM, 12-22. No Hugging Face job.
