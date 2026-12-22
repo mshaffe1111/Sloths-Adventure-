@@ -43,13 +43,13 @@ test('every tier ends 5-79 with every orchid taken: an even seed plants one, an 
     }
   } finally { DARE_SKILL.take = 'seed'; }
 });
-test('planted: with the steam skill off no kid gets up the steady pot's ledge unhelped (on: all of them)', () => {
+test('planted: with the steam skill off no kid gets up the ledge over the steady pot unhelped (on: all of them)', () => {
   const passes = () => [1, 2, 3].filter((seed) => go(STEAM_TOY, 'kid', 'normal', seed, 120).pass).length;
   assert.equal(passes(), 3);
   DARE_SKILL.ride = false;
   try { assert.equal(passes(), 0); } finally { DARE_SKILL.ride = true; }
 });
-test('the real-flight search gets to every toy\'s exit, and strands him nowhere', () => {
+test('the real-flight search gets to every exit there is, and strands him nowhere', () => {
   for (const s of ['normal', 'easy'] as const) for (const id of [STEAM_TOY, BREATH_TOY, BASKET_TOY]) {
     setDifficulty(s);
     const r = on(id, () => new RealReach(id, 1).search());
