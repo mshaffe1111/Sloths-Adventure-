@@ -29,6 +29,7 @@ const { letAnimalsGo, start } = await import('./stagePreload.ts');
 const { creatureAnimsReady, stageMade } = await import('./creatureAnim.ts');
 const { warmW5Seamstress } = await import('./w5Creatures.ts');
 const { releaseWorldArt } = await import('./atlasLoader.ts');
+const { stageSheets } = await import('./stageSheets.ts');
 
 const settle = () => new Promise((r) => setTimeout(r, 5));
 const cfg = (id: string, objectiveType = 'sprint') => ({ id, worldIndex: Number(id.split('-')[0]), objectiveType }) as Parameters<typeof letAnimalsGo>[0];
@@ -75,15 +76,16 @@ test('b. one the stage asked for as it was made stays, though its data never nam
 test('c. a retry fetches nothing and lets nothing go, not even an animal that first came late in the stage', async () => {
   releaseWorldArt();
   await up('5-6', ['foe:spider']);
-  await gone(['foe:tayra']); // (it came on screen in the middle of play)
+  const late = ['foe:turtle'];
+  assert.ok(!stageSheets(cfg('5-6'), { hand: true, paint: true }).includes(late[0]), 'one its plan does not name');
+  assert.ok((await gone(late)).length, 'it came on screen in the middle of play');
   const again = await up('5-6', ['foe:spider']);
   assert.deepEqual(again, { let: 0, fetched: [] });
-  assert.deepEqual(await gone(['foe:tayra']), []);
+  assert.deepEqual(await gone(late), []);
 });
 
 test('d. a lair keeps the helpers its plan names', async () => {
   releaseWorldArt();
-  const { stageSheets } = await import('./stageSheets.ts');
   const lair = cfg('6-10', 'boss_lair'), foes = stageSheets(lair, { hand: true, paint: true }).filter((k) => k.startsWith('foe:'));
   assert.ok(foes.length > 0);
   start(foes);

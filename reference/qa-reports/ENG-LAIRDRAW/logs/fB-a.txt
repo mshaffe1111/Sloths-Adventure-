@@ -1,36 +1,35 @@
 draw check: 5-10, 6-10 at q0, upright and sideways, 4 spots each
-[land 15:33:34] 5-10 land 57s 4 spots, 32 counted frames, 151 sites 
-[port 15:33:34] 5-10 port 56s 4 spots, 32 counted frames, 147 sites 
-[land 15:34:30] 6-10 land 56s 4 spots, 32 counted frames, 183 sites 
-[port 15:34:33] 6-10 port 58s 4 spots, 34 counted frames, 182 sites 
+[port 16:00:21] 5-10 port 60s 4 spots, 32 counted frames, 146 sites 
+[land 16:00:22] 5-10 land 59s 4 spots, 32 counted frames, 151 sites 
+[port 16:01:16] 6-10 port 55s 4 spots, 32 counted frames, 173 sites 
+[land 16:01:17] 6-10 land 56s 4 spots, 32 counted frames, 183 sites 
 
 ✓ 5-10 port
     gradients 0.00 (limit 2)
     shadowOrFilter 0.00 (limit 0)
     readbacks 0.00 (limit 0)
-    drawImageScreens 2.49 (limit 7.5)
-    drawImageCalls 144.00 (limit 400)
-    fillStrokeCalls 312.00 (limit 1800)
+    drawImageScreens 2.45 (limit 7.5)
+    drawImageCalls 151.50 (limit 400)
+    fillStrokeCalls 310.88 (limit 1800)
     clips 0.00 (limit 19)
-    shrunkOver2_5x 19.00 (limit 32)
-  note shrunkOver2_5x 19.00 at spot 2 (x 1075) (reported; fails over 32)
+    shrunkOver2_5x 20.38 (limit 32)
+  note shrunkOver2_5x 20.38 at spot 2 (x 1075) (reported; fails over 32)
       src/game/ropeArt.ts:111 (layRope) 10.00/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
-      src/game/lairKit.ts:43 (stamp) 6.50/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
+      src/game/lairKit.ts:44 (stamp) 6.50/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
       src/game/stageArt.ts:96 (blitAt) 0.75/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/w4Grit.ts:439 (drawGritBit) 0.34/frame  | ctx.drawImage(src, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
 ✓ 6-10 port
     gradients 0.00 (limit 2)
     shadowOrFilter 0.00 (limit 0)
     readbacks 0.00 (limit 0)
     drawImageScreens 1.92 (limit 7.5)
-    drawImageCalls 79.88 (limit 400)
+    drawImageCalls 69.50 (limit 400)
     fillStrokeCalls 627.75 (limit 1800)
     clips 0.00 (limit 19)
-    shrunkOver2_5x 25.00 (limit 32)
-  note shrunkOver2_5x 25.00 at spot 3 (x 1830) (reported; fails over 32)
-      src/game/lairKit.ts:43 (stamp) 17.26/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
-      src/game/bossArt.ts:896 (drawPuddle) 1.65/frame  | ctx.drawImage(pic, h.x + (i - 1) * h.w * 0.22 - 6, h.floorY - 12 - ph * 12, 12, 12);
-      src/game/stageArt.ts:96 (blitAt) 0.74/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
-      src/game/sheetBake.ts:124 (drawSheet) 0.24/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+    shrunkOver2_5x 19.00 (limit 32)
+  note shrunkOver2_5x 19.00 at spot 1 (x 1030) (reported; fails over 32)
+      src/game/lairKit.ts:44 (stamp) 17.25/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.75/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
 ✓ 5-10 land
     gradients 0.00 (limit 2)
     shadowOrFilter 0.00 (limit 0)
@@ -41,26 +40,25 @@ draw check: 5-10, 6-10 at q0, upright and sideways, 4 spots each
     clips 0.00 (limit 19)
     shrunkOver2_5x 24.13 (limit 32)
   note shrunkOver2_5x 24.13 at spot 1 (x 1075) (reported; fails over 32)
-      src/game/lairKit.ts:43 (stamp) 15.50/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
+      src/game/lairKit.ts:44 (stamp) 15.50/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
       src/game/stageArt.ts:96 (blitAt) 1.22/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
       src/game/ropeArt.ts:111 (layRope) 0.53/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
 ✓ 6-10 land
     gradients 0.00 (limit 2)
     shadowOrFilter 0.00 (limit 0)
     readbacks 0.00 (limit 0)
-    drawImageScreens 2.42 (limit 7.5)
-    drawImageCalls 73.13 (limit 400)
-    fillStrokeCalls 859.75 (limit 1800)
+    drawImageScreens 2.38 (limit 7.5)
+    drawImageCalls 83.29 (limit 400)
+    fillStrokeCalls 860.00 (limit 1800)
     clips 0.00 (limit 19)
-    shrunkOver2_5x 23.38 (limit 32)
-  note shrunkOver2_5x 23.38 at spot 3 (x 1830) (reported; fails over 32)
-      src/game/lairKit.ts:43 (stamp) 17.75/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
-      src/game/stageArt.ts:96 (blitAt) 1.50/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
-      src/game/sheetBake.ts:125 (drawSheet) 1.00/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
-      src/game/bossFx.ts:64 (drawFx) 0.38/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
-      src/game/sheetBake.ts:124 (drawSheet) 0.22/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+    shrunkOver2_5x 27.29 (limit 32)
+  note shrunkOver2_5x 27.29 at spot 3 (x 1830) (reported; fails over 32)
+      src/game/lairKit.ts:44 (stamp) 17.78/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
+      src/game/bossArt.ts:896 (drawPuddle) 1.97/frame  | ctx.drawImage(pic, h.x + (i - 1) * h.w * 0.22 - 6, h.floorY - 12 - ph * 12, 12, 12);
+      src/game/stageArt.ts:96 (blitAt) 1.78/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/sheetBake.ts:124 (drawSheet) 0.06/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
 
 played 4 of 4 asked (scenario x orientation)
 
-PASS (156 s; raw results in /tmp/drawcheck-sTWKyk)
+PASS (159 s; raw results in /tmp/drawcheck-MR0YZb)
 EXIT 0
