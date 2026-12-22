@@ -1,9 +1,10 @@
 #!/bin/sh
-# ART-W5C create 1. One edit first (gen2.py never ran on a GPU before today), then (a) sleepy step 1B, then (b) 5-2 and 5-3's gens, then the edits of the picks.
+# ART-W5C create 1. Three test edits first (gen2.py, the butler's LoRA, the spider), then (a) sleepy step 1B, then (b) 5-2 and 5-3's gens, then the edits of the picks.
 # In /sbx/home/w after fetch.sh: nohup sh run.sh > run.log 2>&1 &
 # picks.txt (written from outside while the gens paint): lines "chair 23", "cookie 11". No line = seed 23.
-python gen2.py spec-feast.json out sniffa:1 || echo SMOKE_FAILED
-echo SMOKE_DONE
+python gen2.py spec-test.json out || echo TEST_FAILED
+python peek.py test.jpg 620 3 butlerpour spiderbow2 sniffa
+echo TEST_DONE
 (cd sleepy && sh run-s1b.sh) || echo SLEEPY_FAILED
 python gen789.py spec-feast.json out gen || echo GEN_FAILED
 echo GEN_DONE

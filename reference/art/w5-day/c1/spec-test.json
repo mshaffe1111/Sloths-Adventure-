@@ -1,0 +1,56 @@
+{
+ "items": [
+  {
+   "tier": 2,
+   "name": "butlerpour",
+   "src": "file:refs/butler.png",
+   "prompt": "The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. No tray and no cake. He holds a cream china teapot out in front of him, tipped steeply forward, its spout pointing straight down, nothing coming out.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, tray, cake, angry, teeth, second character, tea stream",
+   "w": 832,
+   "h": 832,
+   "margin": 0.16,
+   "seeds": [
+    11
+   ],
+   "repo": "mshaffe111/butler-qwen-lora",
+   "lora": 0.4
+  },
+  {
+   "tier": 2,
+   "name": "spiderbow2",
+   "src": "file:refs/spider.png",
+   "prompt": "The same spider as in the picture: the same teal and orange striped fuzzy body, the same big round dark friendly eyes, cream furry cheeks and striped legs, facing right, the same painted style, on the same flat plain grey background. It hangs in the air by one thin white silk thread from above, legs loosely tucked. It makes a deep polite bow in the air, head dipped right down, eyes shut, one front leg folded across its chest.",
+   "neg": "text, watermark, black outline, scenery, floor, shadow, different background, fangs, teeth, angry, web, second spider, ground, extra eyes",
+   "w": 832,
+   "h": 832,
+   "margin": 0.2,
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "name": "sniffa",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "prompt": "Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its strap at the same hip, facing RIGHT, the whole body in the picture, both feet flat on the same line, on the same flat plain grey background, no ground, no shadow. He leans forward from the waist to the right, his neck stretched out and his nose pointing forward, smelling something nice, eyes half closed, a small happy closed smile, arms held back a little behind him.",
+   "neg": "black outline, thick lines, ink lines, flat colours, hard cel shading, teeth, tongue, eating, food, cake, extra limbs, extra arms, two sloths, facing left, missing satchel, missing wrist bandages, ribbons, ground, shadow, scenery, text, watermark, blurry",
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.14,
+   "seeds": [
+    11
+   ],
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "repo": "mshaffe111/pokey-qwen-lora",
+   "loras": [
+    0.3,
+    0.2,
+    0.1
+   ]
+  }
+ ]
+}

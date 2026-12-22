@@ -97,6 +97,10 @@ gen(1, 'door', 'one narrow arched door of dark bark brown wood in a carved woode
     'front view, shut', 704, 1024, 'open door, window, number, sign, stairs')
 edit(1, 'dooropen', 'file:out/pick-door.png', same('carved arch frame and lace') + 'the door stands wide open, swung inward, and warm soft golden light '
      'fills the empty doorway.', 704, 1024, 'person, room, furniture')
+# protected by the lead: the loveliest thing in the game
+gen(1, 'greatmoon', 'one enormous magnificent moonflower in full bloom, facing us, layer upon layer of broad smooth luminous pale blue-white petals with '
+    'lilac shadows and a deep softly glowing golden heart with fine long stamens, drifting specks of golden pollen, on a thick curved dark green stem with '
+    'large leaves, breathtaking and gentle', 896, 1152, 'moon, sky, stars, small flowers, bud, vase, pink', MAG, seeds=S4)
 # the characters
 BK = ('The same butler as in the picture: the same pale lilac fur, big dark eyes, black bow tie, purple striped waistcoat, white lace apron and '
       'thin dark spider legs behind his back, the whole body, facing right, soft painted shading, on the same flat plain grey background. '
@@ -125,9 +129,6 @@ for n, p in (('spiderbow1', 'It looks forward politely, head just starting to di
 # dressing
 gen(3, 'web', 'one large pale quiet spider web of fine soft white threads, wide and gently sagging, faint and delicate, a few tiny dew drops', 960, 832,
     'spider, insect, leaves, branches, frame, bright, thick ropes', BLACK, seeds=S2)
-gen(3, 'greatmoon', 'one enormous magnificent moonflower in full bloom, facing us, layer upon layer of broad smooth luminous pale blue-white petals with '
-    'lilac shadows and a deep softly glowing golden heart with fine long stamens, drifting specks of golden pollen, on a thick curved dark green stem with '
-    'large leaves, breathtaking and gentle', 896, 1152, 'moon, sky, stars, small flowers, bud, vase, pink', MAG, seeds=S4)
 gen(3, 'bloom', 'one plump round terracotta flower pot with one wide open pink orchid flower standing up proudly on a thick green stem, two leaves', 640, 832,
     'many flowers, table', seeds=S2)
 edit(3, 'bloomwilt', 'file:out/pick-bloom.png', same('terracotta pot') + 'the flower is thirsty and wilted, its stem bent right over, the faded pink '

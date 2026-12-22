@@ -438,6 +438,20 @@
    ]
   },
   {
+   "tier": 1,
+   "name": "greatmoon",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one enormous magnificent moonflower in full bloom, facing us, layer upon layer of broad smooth luminous pale blue-white petals with lilac shadows and a deep softly glowing golden heart with fine long stamens, drifting specks of golden pollen, on a thick curved dark green stem with large leaves, breathtaking and gentle, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, moon, sky, stars, small flowers, bud, vase, pink",
+   "w": 896,
+   "h": 1152,
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
    "tier": 2,
    "name": "butlerlift",
    "src": "file:refs/butler.png",
@@ -603,20 +617,6 @@
    "seeds": [
     11,
     23
-   ]
-  },
-  {
-   "tier": 3,
-   "name": "greatmoon",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one enormous magnificent moonflower in full bloom, facing us, layer upon layer of broad smooth luminous pale blue-white petals with lilac shadows and a deep softly glowing golden heart with fine long stamens, drifting specks of golden pollen, on a thick curved dark green stem with large leaves, breathtaking and gentle, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain solid bright magenta background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, moon, sky, stars, small flowers, bud, vase, pink",
-   "w": 896,
-   "h": 1152,
-   "seeds": [
-    11,
-    23,
-    37,
-    51
    ]
   },
   {

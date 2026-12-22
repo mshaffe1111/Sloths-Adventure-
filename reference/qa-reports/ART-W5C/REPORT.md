@@ -1,5 +1,5 @@
 # ART-W5C report: World 5's painting day (12-22)
-**State:** create 1's list is ready and pushed; no Hugging Face call made. Waiting for the lead's word that Matt is there to tap.
+**State:** both lists are ready and pushed; no Hugging Face call made. Waiting for the lead's word that Matt is there to tap.
 **Next step:** on that word, ONE create, then in it: `mkdir -p /sbx/home/w && cd /sbx/home/w && curl -fsSO <raw>/<commit>/reference/art/w5-day/c1/fetch.sh
 && sh fetch.sh <commit> && (nohup sh run.sh > run.log 2>&1 &)`.
 Create line: `--name paint-w5c-1 --image ostris/aitoolkit:latest --flavor rtx-pro-6000 --timeout 90m --forward-hf-token` (no bucket).
