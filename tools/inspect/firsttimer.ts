@@ -2238,8 +2238,8 @@ const EARLIER_WORLDS_FROM = 5;
 /** fallsOntoFooting: how far inside a footing's ends he must come down, and how far under his feet it may lie (px): further is a drop,
  *  unless his way goes on from it or close over it (`look` points of it ahead, up to `under`), to `deep`; how near a liana's middle he can catch it (it swings) */
 const FOOTING = { in: 8, down: 170, deep: 600, look: 60, under: 90, rope: 60 } as const;
-/** stepUpAhead: a plain jump's height with something to spare, and what is left of its reach (px) */
-const ONTO = { up: 85, spare: 10 } as const;
+/** stepAhead: a plain jump's height with something to spare, how far down a step may lie, and what is left of its reach (px) */
+const ONTO = { up: 85, down: 130, spare: 10 } as const;
 /** of what they taught, the moves he is handed: the jumps and the leaf (which he opens only for what he cannot reach without it: fallsOntoFooting) */
 const EARLIER_MOVES: ReadonlySet<string> = new Set(['double', 'jump', 'glide']);
 /** the moves these stages' own lines teach (firsttimerKnows.test.ts) */
@@ -2984,12 +2984,13 @@ export class FirstTimerRun {
     while (b.y < to.y) airStep(b, DT, dir);
     return (b.x - lip) * dir < gap + 4;
   }
-  /** a floor past the lip, nearer than `gap`, that one plain jump comes up onto (ONTO.up over his, and its reach at that height to spare) */
-  private stepUpAhead(here: Platform, dir: -1 | 1, edgeX: number, gap: number): boolean {
+  /** a floor past the lip, nearer than `gap`, that one plain jump comes down on: a step up (ONTO.up over his at most) or a
+   *  step down (ONTO.down), its reach at that height to spare */
+  private stepAhead(here: Platform, dir: -1 | 1, edgeX: number, gap: number): boolean {
     if (((this.sim.stage as { config?: { worldIndex?: number } }).config?.worldIndex ?? 0) < EARLIER_WORLDS_FROM) return false;
     return this.sim.platforms.some((q) => {
       const up = here.y - q.y, d = dir > 0 ? q.x - edgeX : edgeX - (q.x + q.width);
-      return q.type === 'solid' && !q.broken && q !== here && up > 40 && up <= ONTO.up && d >= 5 && d < gap && d <= reachJump(up, false) - ONTO.spare;
+      return q.type === 'solid' && !q.broken && q !== here && (up > 40 ? up <= ONTO.up : up < -40 && up >= -ONTO.down) && d >= 5 && d < gap && d <= reachJump(up, false) - ONTO.spare;
     });
   }
   /** where he came back down past the height he jumped from (x), this flight: past there he drifts on under the far floor as he falls */
@@ -3057,9 +3058,10 @@ export class FirstTimerRun {
     }
     const one = this.who.setting === 'easy' ? reachJumpHeld(0, false) : reachJump(0, false);
     // (from World 5 on: a landing nearer than that and higher than the 40 px this read looks at, which one jump comes up onto, is what he jumps for.
+    //  (or a step down, more than 40 under: 5-7's bough 95 px out and 55 down, doubled over at every lap by a bot without the leaf.)
     //  Unread, 5-1's first bough, 75 px out and 50 up, was a 570 px gap to the next bank: he doubled right over it, three times, till he was put past
     //  it. ENG-W5C's find; Worlds 1 to 4 read as they were calibrated)
-    if (gap > one && this.stepUpAhead(here, dir, edgeX, gap)) return 'single';
+    if (gap > one && this.stepAhead(here, dir, edgeX, gap)) return 'single';
     // (SKILLS.fromTakeoff: a jump from a STAND over WATER is flown from where he stands, so the gap is read from there, his own ground to
     //  the lip included: he stood 165 px before a 133 px safe pond and took a single, eight splashes (2-7's toy, post Normal seed 5,
     //  x 6591), and stood 107 px back on a log toward the next 72 px past its front and fell in (post Normal seed 4, x 2749), ENG-27f.

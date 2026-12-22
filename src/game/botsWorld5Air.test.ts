@@ -110,3 +110,8 @@ function runFrom(bot: string, setting: 'normal' | 'easy', seed: number, boxes: r
   r.play();
   return past;
 }
+
+const NEXT: Box[] = [[0, Y, 1000, 34], [1095, Y + 55, 120, 34], [1300, Y + 35, 900, 34]];
+test('a bough a step down and near, a floor at his height far behind it: one jump, onto the bough (5-7)', () => {
+  assert.deepEqual(all((b, s, k, m) => { const { first } = run(b, s, k, NEXT, { knows: ['double', 'jump'], mirror: m }); return first === 'single' ? null : first; }).filter(sure), []);
+});
