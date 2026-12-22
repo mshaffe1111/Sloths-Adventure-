@@ -65,6 +65,7 @@ import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
+import { DUSK_TOY, duskToyLayout } from './direct/lightHarness.ts';
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
 import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
@@ -395,6 +396,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   web: { id: WEB_TOY, layout: webToyLayout, from: '5-1', cfg: { asides: false } },
   swingpad: { id: SWING_TOY, layout: swingToyLayout, from: '5-1', cfg: { asides: false } },
   ring: { id: RING_TOY, layout: ringToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-LIGHT: the light by his x)
+  dusk: { id: DUSK_TOY, layout: duskToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

@@ -79,6 +79,7 @@ import { PHYS } from '../physics.ts';
 const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
+import { lightFaults, lightMoment, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
 
 export type Setting = 'normal' | 'easy';
 /** a patience spot as a level lays it (Beat.patience) */
@@ -325,7 +326,7 @@ export interface Beat {
   blooms?: Array<{ x: number; y: number; w?: number }>;
   /** THE FIREFLY (World 5, ENG-W5B; w5Kit.ts FIREFLY): Flicker flies once, small, at the screen's left edge when he first reaches x; no
    *  touch, no cost. One a level */
-  firefly?: { x: number };
+  firefly?: { x: number; /** (ENG-LIGHT) and not before this moment of the level's light */ when?: LightMoment };
   // ── ENG-W5C ── (5-2; the rules: w5Chairs.ts; checked by its chairFaults, diningFaults and lay.ts's bloomFaults)
   /** THE POLITE CHAIRS on the hard floor at `floor`, their bodies never leaving x0..x1: a chair at each `at` (its middle), beside the path
    *  till he dawdles past it (`lane`: on the road from the start, its seat opening that way). `ladder`: the stretch ends under a ledge
@@ -620,6 +621,9 @@ export function arriveFaults(st: Pick<GeneratedStage, 'platforms' | 'enemies' | 
 }
 
 export interface DirectLayout {
+  /** (ENG-LIGHT) THE LIGHT BY HIS X (World 5; w5LightRow.ts, lightFaults): the first stop at 0; at a stop's x the light is its mood, and it
+   *  arrives over the 1600 px of walking before it (`over`, never under 1200), after at least 400 px of the steady light before it */
+  light?: LightStop[];
   /** THE GLIDE-IN: the stage opens with him gliding in on the wind (ARRIVE, arriveFaults; engine.ts startArrive) */
   arrive?: 'glide';
   /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
@@ -882,6 +886,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const glints: NonNullable<GeneratedStage['glints']> = { threads: [], ledges: [] };
   const letDowns: Array<NonNullable<GeneratedStage['letDowns']>[number] & { bi: number }> = [], flagBeat: Array<{ x: number; y: number; bi: number }> = [];
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
+  // (ENG-LIGHT)
+  const faultsL = L.light ? lightFaults(L.light, { width: L.width, world: config.worldIndex }) : [];
+  if (faultsL.length) throw new Error(`direct level ${config.id}: light: ${faultsL.join('; ')}`);
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const stumps: FindStump[] = [];
   const trolleys: Trolley[] = [];
@@ -890,7 +897,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const shy: ShyOrchid[] = [];
   const carved: Carving[] = [], tables: TeaTable[] = [];
   const bloomPlats: Platform[] = [];
-  let firefly: { x: number } | undefined;
+  let firefly: Beat['firefly'];
   const followers: ChairStretch[] = [], dining: DiningPiece[] = [], cushions: Cushion[] = []; // ENG-W5C
   // (ENG-W5E)
   const padRows: PadRow[] = [], padPlats: Platform[][] = [], silkRows: SilkRow[] = [], bows: BowRow[] = [];
@@ -1147,7 +1154,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (b.bow) bows.push({ ...b.bow });
     if (b.firefly) {
       if (firefly) throw new Error(`direct level ${config.id}: beat '${b.name}': a second firefly (one a level)`);
-      firefly = { x: b.firefly.x };
+      // (ENG-LIGHT: `when`, a moment of the level's own light)
+      if (b.firefly.when && !L.light?.some((q) => lightMoment(q.mood) === b.firefly!.when)) throw new Error(`direct level ${config.id}: beat '${b.name}': the firefly waits for '${b.firefly.when}', which its light never brings`);
+      firefly = { ...b.firefly };
     }
     for (const r of b.softBeds ?? []) {
       const bed = softBedOf(r.kind, r.take ? (r.take === 'A' ? 0 : 1) : ((Math.round(r.x / 97) % 2) as 0 | 1));
@@ -1448,7 +1457,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const faultsW = [...laidPads.faults, ...silkFaults(silkRows, platforms, vines), ...bows.flatMap((r) => bowFaults(r, platforms)), ...(bows.length > 1 ? ['a second bowing spider (one a level)'] : [])];
   if (faultsW.length) throw new Error(`direct level ${config.id}: the web: ${faultsW.join('; ')}`);
   const web = padRows.length || silkRows.length || bows.length ? { ...(padRows.length ? { groups: laidPads.groups } : {}), ...(silkRows.length ? { silk: silkRows } : {}), ...(bows.length ? { bow: bows[0] } : {}) } : undefined;
-  const w5Rows = { ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  const w5Rows = { ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   const proto = {
     ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),

@@ -28,6 +28,8 @@ import {
   drawPennant, drawPiece, drawPinkBell, drawShrineArt, drawSilkOnPokey, drawSilkSheet, drawSleepyOnPokey, drawSteam, drawTeaTable, drawTeapot, drawThread,
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
+import { lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
+import { drawLightRow } from './w5LightLook.ts';
 import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import { ChairsPlay } from './w5ChairsPlay.ts'; // ENG-W5C
@@ -133,6 +135,8 @@ export class W5Play {
   private trolleyPl: Array<{ body?: Platform; seat?: Platform }> = [];
   /** when the firefly's one pass began (game time; -1 not yet) */
   fireflyAt = -1;
+  /** (ENG-LIGHT) the light by his x (w5LightRow.ts); null until his first step, and on a stage with no light row */
+  private lightSt: LightState | null = null;
   /** the shy orchids by the road (w5Kit.ts stepShy): how open each is, and whether it is shut for him */
   private shySt: Array<{ open: number; shut: boolean }> = [];
   /** ENG-W5C: the polite chairs, the dining room and the cushions (w5ChairsPlay.ts), where the stage has them */
@@ -263,6 +267,20 @@ export class W5Play {
       }
     });
   }
+
+  // ── ENG-LIGHT ──
+  /** the light shown now (the two moods, how far between, and which stops' backdrops to hold); null on a stage with no light row */
+  get lightView(): (ReturnType<typeof lightMix> & { s: number; pair: number }) | null {
+    const row = this.w5.light;
+    if (!row) return null;
+    const { s, pair } = this.lightSt ?? newLight(row, this.player?.x ?? 0);
+    return { ...lightMix(row, s), s, pair };
+  }
+  /** has this moment come yet ('light:dusk': he has walked into the dusk)? Once come, it stays */
+  moment(m: LightMoment): boolean {
+    return !!this.lightSt?.seen.includes(m);
+  }
+  // ── end ENG-LIGHT ──
 
   /** the shy orchids, for the tests and the stills: how open each is (1 open .. 0 closed) */
   get shyView(): ReadonlyArray<{ open: number; shut: boolean }> {
@@ -417,7 +435,9 @@ export class W5Play {
     }
 
     // the firefly: once, the first time he reaches its x (drawn at the screen's left edge: drawLight)
-    if (w5.firefly && this.fireflyAt < 0 && p.x >= w5.firefly.x) this.fireflyAt = h.t;
+    // (ENG-LIGHT: and its moment has come, where its row waits for one)
+    if (w5.light) this.lightSt = this.lightSt ? stepLight(w5.light, this.lightSt, p.x, dt) : newLight(w5.light, p.x);
+    if (w5.firefly && this.fireflyAt < 0 && p.x >= w5.firefly.x && (!w5.firefly.when || this.moment(w5.firefly.when))) this.fireflyAt = h.t;
 
     // the shy orchids: closing as he passes, open again behind him (dressing only)
     for (let i = 0; i < this.shySt.length; i++) this.shySt[i] = stepShy(w5.shy![i], this.shySt[i], heroMid(p), dt);
@@ -945,7 +965,9 @@ export class W5Play {
 
   /** the light of the stage (screen space, after the world is drawn) */
   drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
-    if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
+    const row = this.lightView;
+    if (row) drawLightRow(ctx, vw, vh, row, t);
+    else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;
     if (u >= 0 && u < 1) {

@@ -1169,7 +1169,9 @@ export interface W5Extras {
   /** shy orchids by the road (laid by data: lay.ts Beat.shyOrchids): dressing, never a floor */
   shy?: ShyOrchid[];
   /** the firefly's one pass at the screen's left edge, when he first reaches x (laid by data: lay.ts Beat.firefly) */
-  firefly?: { x: number };
+  firefly?: { x: number; when?: import('./w5LightRow.ts').LightMoment };
+  /** (ENG-LIGHT) the light by his x, in place of `mood` (laid by data: lay.ts DirectLayout.light; w5LightRow.ts) */
+  light?: import('./w5LightRow.ts').LightStop[];
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
    *  first over water in view brings Dot's line (W5_TEACH.bloom) */
   blooms?: Array<{ x: number; y: number; wet: boolean }>;

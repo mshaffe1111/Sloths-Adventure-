@@ -18,8 +18,9 @@ import { getScratch } from './scratch.ts';
 import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
-import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, setFailed, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
+import { overThenOut, passPart } from './w5LightRow.ts';
 import { paintBiomeMid } from './biomes.ts';
 import { hasKit, paintNearPlant, paintFrontClump, paintFrontHang } from './envKit.ts';
 import { polishEnabled, polishTier, pskip, rigFor, polishBack, polishFront, swayWeight, swayAmount, gustAt, type LayerName, type Rig } from './polish.ts';
@@ -274,7 +275,9 @@ export const W5_MOOD_LOOKS: Record<W5Mood, Partial<Look>> = {
   },
 };
 /** the light of the World 5 stage being played (gold off the stages: the map, a story, another world's stage) */
-const w5MoodNow = (): W5Mood => w5Mood(backdropStage() ?? '') ?? 'gold';
+/** (ENG-LIGHT) a level with a light row: the look of its opening light, for its ground, water and frame all through (setLightBackdrop) */
+let lightBase: W5Mood | null = null;
+const w5MoodNow = (): W5Mood => lightBase ?? w5Mood(backdropStage() ?? '') ?? 'gold';
 
 interface Mood {
   tint: string;
@@ -2243,6 +2246,61 @@ export function setReveal(k: number, strips: PaintedSet | null): void {
   revealStrips = strips;
 }
 
+// ── ENG-LIGHT: the backdrop of a level whose light passes by his x (w5LightRow.ts) ──
+
+/** the two sets to hold and how far the light is from the first to the second (0..1); a grade is the colour baked into that set's strips
+ *  (unset: the look's own) */
+export interface LightBackdrop { a: string; b: string; k: number; gradeA?: string; gradeB?: string }
+let light: { world: number; pair: LightBackdrop; k: number } | null = null;
+/** the most the backdrop's passage moves in a frame: his walk moves it a third of this; a set that comes in late, or a restart, passes
+ *  over in under two seconds instead of popping in */
+const LIGHT_STEP = 0.02;
+
+/** a stage starts: with a light row, `base` is its opening light (its ground and frame keep that look); null: a stage with none */
+export function startLightBackdrop(world: number, base: W5Mood | null, first?: string): void {
+  lightBase = base;
+  light = null;
+  if (base && first) showNamed(world, first);
+}
+
+/** each frame of such a level, before renderScenery */
+export function setLightBackdrop(world: number, want: LightBackdrop): void {
+  if (!light || light.world !== world) light = { world, pair: want, k: want.k };
+  const held = light.pair;
+  let to = want.k;
+  if (want.a !== held.a || want.b !== held.b) {
+    // (on to the next pair, or back to the last: only once the passage between is wholly over, so the set they share is the one on screen)
+    const on = want.a === held.b, back = want.b === held.a;
+    if (on && light.k < 1 && !setFailed(held.b)) to = 1;
+    else if (back && !on && light.k > 0 && !setFailed(held.a)) to = 0;
+    else {
+      light.pair = want;
+      light.k = on ? 0 : back ? 1 : want.k;
+      for (const gone of keepOnly(world, [want.a, want.b])) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
+    }
+  } else light.pair = want;
+  const p = light.pair, a = setNamed(p.a), b = p.b === p.a ? a : setNamed(p.b);
+  if (!a && !b) return;
+  // (one of them still on its way: the other stays)
+  if (!b) to = 0;
+  else if (!a) to = 1;
+  if (!a || !b) light.k = to;
+  else if (lightFits(b) && lightFits(a)) light.k += Math.max(-LIGHT_STEP, Math.min(LIGHT_STEP, to - light.k));
+  // the layer set in use holds the one that is there: swapped in place, so nothing is baked again
+  const show = a && light.k < 1 ? a : b!;
+  showNamed(world, show === a ? p.a : p.b);
+  for (const v of sets.values()) if (v.world === world && v.painted && !v.waiting && v.far !== show.far) Object.assign(v, { far: show.far, mid: show.mid, near: show.near, sky: show.sky, at: undefined });
+}
+/** the light's passage as it is drawn now, for the tests and the stills */
+export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
+/** a set's strips all have a fit to stamp */
+const lightFits = (s: PaintedSet): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.length);
+function freeFits(im: Layer): void {
+  for (const f of fits.get(im) ?? []) f.cv.width = 0;
+  fits.delete(im);
+}
+// ── end ENG-LIGHT ──
+
 let warming = false;
 /**
  * Make every fit a stage's painted strips need on this screen now, while the stage loads, so none is made during play (one a frame
@@ -2339,6 +2397,60 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         ctx.globalAlpha = 1;
       }
     };
+    // (ENG-LIGHT: a level whose light passes by his x: each set's strips in their own grade, one layer passing at a time, w5LightRow.ts PASS)
+    const lt = light && light.world === world && bakeScale >= 1 && !set.waiting && fa >= 1 ? light : null;
+    const ltA = lt ? setNamed(lt.pair.a) : null, ltB = lt && lt.pair.b !== lt.pair.a ? setNamed(lt.pair.b) : null;
+    const gradeOf = (g?: string) => g ?? rgba(look.grade[0], look.grade[1]);
+    const lightStrip = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number) => {
+      const im = q[part];
+      if (!im || alpha <= 0.004) return;
+      ctx.globalAlpha = alpha;
+      if (part === 'far') drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3, q.sky, farScale(q.sky, vh, ps, farMax));
+      else if (part === 'mid') drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
+      else drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+      ctx.globalAlpha = 1;
+    };
+    if (lt && (ltA || ltB)) {
+      const planned = (q: PaintedSet, grade: string): StripMode => {
+        fitGrade = grade;
+        planMissing = planNoOld = false;
+        for (const part of ['far', 'mid', 'near'] as const) lightStrip(q, part, 1);
+        return !planMissing ? 'fit' : !planNoOld ? 'old' : 'raw';
+      };
+      const gA = gradeOf(lt.pair.gradeA), gB = gradeOf(lt.pair.gradeB);
+      stripMode = 'plan';
+      fitBudget = warming ? Infinity : 1;
+      const mA = ltA ? planned(ltA, gA) : 'raw', mB = ltB ? planned(ltB, gB) : 'raw';
+      stripMode = 'raw';
+      if (warming) return;
+      // (a set with no fit yet is not passed to: setLightBackdrop holds the passage; alone on screen it is drawn the raw way, as below)
+      const one = !ltB || (ltA && (lt.k <= 0 || mB === 'raw')) ? ltA! : !ltA || lt.k >= 1 || mA === 'raw' ? ltB : null;
+      const lay = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number) => {
+        fitGrade = q === ltA ? gA : gB;
+        stripMode = q === ltA ? mA : mB;
+        lightStrip(q, part, alpha);
+        stripMode = 'raw';
+      };
+      if (one) {
+        for (const part of ['far', 'mid', 'near'] as const) lay(one, part, 1);
+        if ((one === ltA ? mA : mB) === 'raw') {
+          ctx.fillStyle = one === ltA ? gA : gB;
+          ctx.fillRect(0, 0, vw, vh);
+        }
+      } else {
+        const far = passPart('far', lt.k);
+        if (far < 1) lay(ltA!, 'far', 1);
+        lay(ltB!, 'far', far);
+        for (const part of ['mid', 'near'] as const) {
+          const q = overThenOut(passPart(part, lt.k));
+          lay(ltA!, part, q.a);
+          lay(ltB!, part, q.b);
+        }
+      }
+      mistDrift(ctx, look, vw, vh, time);
+      lanePool(ctx, look, world, vw, vh);
+      return;
+    }
     // In gameplay the strips are stamped from fits with the grade baked in (stripMode). Not while the set fades in over the stand-in sky
     // or the 6-8 reveal fades the grade: those frames draw the full-size strips and the grade live, as before.
     let mode: StripMode = 'raw';
