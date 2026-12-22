@@ -50,3 +50,26 @@ LONGEST AT ONE PLACE without getting on, touch, seconds (goes at it): the kid ov
    adult  median worst 4.7 s; the worst 5 s at x 2544, y 3910, 1 go (seed 12, from 62.5 s); named, not counted: he waits for the first web's tune, 9.3 s at x 1012
    child  median worst 9.5 s; the worst 12.8 s at x 1058, y 1175, 1 go (seed 2, from 163.8 s); named, not counted: he waits for the first web's tune, 14.4 s at x 956
    middle median worst 5.3 s; the worst 12 s at x 1738, y 4196, 2 goes (seed 8, from 42 s); named, not counted: he waits for the first web's tune, 14.3 s at x 987
+
+## 5-5 at 2930ac673, 3:33 PM ET
+Heads: 5-5 2930ac673. Bots: castBots with ENG-BOTS2's fixes to 2ab935a86, or J6's own copy of them (the way on in a room, the human eye, boughs and wide gaps, 5-9's rooms, the leaf), each with the double jump and the leaf in hand; 5-5 with a person's leap error, guessed.
+
+NORMAL, seeds 1-12: played on the phone's touch layer; tries lost a play are medians, the target in [ ]; "climbs" = of all the tries lost, those that were a storey to climb again; "put past" = plays where the bot had to be lifted past a spot
+
+| level | head | straight | longest | kid | adult | child | middle | expert | crux at | from its flag | share | slow child at most 8, put past in 1 of 12 | crux at 60% or later |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 5-5 | 2930ac673 | 0% (0) | none | 1 [3-4] LOW / keys 2 | 0 [1-2] LOW / keys 0 | 1.5, 1 of 25 climbs / keys 2.5 | 1 / keys 1 | 1 / keys 1 | 87%, x 18486 | 14.4 s | 42% | PASS | PASS |
+
+EASY, seeds 1-12: played on the phone's touch layer; tries lost a play are medians, the target in [ ]; "climbs" = of all the tries lost, those that were a storey to climb again; "put past" = plays where the bot had to be lifted past a spot
+
+| level | head | straight | longest | kid | adult | child | middle | crux at | from its flag | share | at most 35% straight, no run over 6 s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 5-5 | 2930ac673 | 0% (0) | none | 0 [0-1] | 0 | 1 | 0 | 59%, x 12290 | 4.5 s | 100% | PASS |
+
+LONGEST AT ONE PLACE without getting on, touch, seconds (goes at it): the kid over 25 s or the grown-up over 15 s in any play is RED; a wait by a flower, or for one whole tune before the first web, is named, not counted
+
+| level | setting | kid: median worst | kid: the worst | grown-up: median worst | grown-up: the worst | any other bot: the worst | kid | grown-up |
+|---|---|---|---|---|---|---|---|---|
+| 5-5 | normal | 20.8 s | 44.4 s at x 10219, y 2536 (5); 5 of 12 over | 18.6 s | 36.5 s at x 10214, y 2536 (5); 12 of 12 over | child 47.4 s at x 9332, y 2366 (3) | **RED** | **RED** |
+| 5-5 | easy | 19.4 s | 19.8 s at x 4489, y 2450 (1) | 19.7 s | 20.4 s at x 4490, y 2450 (1); 12 of 12 over | child 37.5 s at x 16895, y 1012 (3) | PASS | **RED** |
+

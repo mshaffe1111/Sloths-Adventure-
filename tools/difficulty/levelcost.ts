@@ -137,6 +137,12 @@ const routeOf = (setting: string): unknown => {
 const HAS = ['double', 'jump', ...(process.argv.includes('--no-leaf') ? [] : ['glide'])];
 const knowsOf = (stage: string, setting: 'normal' | 'easy') => (parseInt(stage, 10) >= 5 ? { knows: [...new Set([...taughtBefore(stage, setting), ...HAS])] } : {});
 
+/** he stands by the level's first pot that breathes, watching it (5-5, x 4488: the lead, 12-22, "a first pot he is meant to watch") */
+const firstPot = (e: Any, p: { x: number }): boolean => {
+  const d = (e.pieces ?? []).find((q: Any) => q.kind === 'dare'), first = [...(d?.laid?.steams ?? d?.steams ?? [])].map((q: Any) => q.s ?? q).filter((q: Any) => q.breath).sort((a: Any, b: Any) => a.x - b.x)[0];
+  return !!first && Math.abs(first.x - p.x) < 420;
+};
+
 /** one bot's run, watched */
 function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: number): Run {
   const lost: Lost[] = [], straight: Straight[] = [], asks: Run['asks'] = [], way: Run['way'] = [];
@@ -160,7 +166,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
   let downs: Array<{ x: number; y: number; t: number; how: string; safe: number; again?: boolean }> = [], up = false, seenR = 0, wasOn: P | undefined, wasHeld = false;
   const had = new Set<Any>(), stood = new Map<P, number>();
   /** his way frame by frame: s, x, y, how far along his way he has ever been, whether he stands still, and the flower he is by */
-  const trail: Array<[number, number, number, number, boolean, boolean, boolean]> = [];
+  const trail: Array<[number, number, number, number, boolean, boolean, boolean, boolean]> = [];
   let far = 0;
   /** his longest time at one place that is no wait by design, and the longest wait he had */
   const worst = (): { stuck: Run['stuck']; wait: Run['wait'] } => {
@@ -183,8 +189,8 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
       const top = [...seen].sort((p, q) => q[1] - p[1])[0]?.[0], at = part.find(([, x, y, , still]) => still && key(x, y) === top) ?? part[0];
       let goes = 1, off = false;
       for (const [, x, y] of part) { const d = Math.hypot(x - at[1], y - at[2]); if (!off && d > STUCK.away) off = true; else if (off && d < STUCK.back) { off = false; goes++; } }
-      const share = (n: 5 | 6) => part.filter((q) => q[4] && q[n]).length / part.length;
-      const why = share(5) > STUCK.still ? 'by a flower' : goes === 1 && share(6) > STUCK.still ? "for the first web's tune" : null;
+      const share = (n: 5 | 6 | 7) => part.filter((q) => q[4] && q[n]).length / part.length;
+      const why = share(5) > STUCK.still ? 'by a flower' : goes === 1 && share(7) > STUCK.still ? "for the first web's tune" : goes === 1 && share(6) > STUCK.still ? 'watching the first breathing pot' : null;
       const q = { s: +best.toFixed(1), x: at[1], y: at[2], t: +trail[a0][0].toFixed(1), goes };
       if (why) out.wait ??= { ...q, why }; else out.stuck = q;
     }
@@ -208,6 +214,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
       if (up) far = (stood.size + (on && !stood.has(on) ? 1 : 0)) * (STUCK.on + 1);
       else if (p.grounded || p.climbing || p.hanging || p.isVineSwinging) far = Math.max(far, bot.prog?.cur ?? 0);
       trail.push([t, Math.round(p.x), Math.round(p.y), far, still, still && (e.proto?.w5?.moons ?? []).some((m: Any) => (m.steps ?? []).some((q: Any) => Math.abs(q.x - p.x) < STUCK.near && Math.abs(q.y - p.y) < STUCK.near)),
+        still && firstPot(e, p),
         still && !timed.has(sim.standingOn) && (e.proto?.w5?.web?.groups ?? []).slice(0, 1).some((g: Any) => [g.pads[0]].some((q: Any) => Math.abs(q.x - p.x) < STUCK.near && Math.abs(q.y - p.y) < STUCK.near))]);
     }
     if (t - (way[way.length - 1]?.[2] ?? -1) >= 0.5) way.push([Math.round(p.x), Math.round(p.y), +t.toFixed(1)]);

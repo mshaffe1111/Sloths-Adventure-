@@ -55,6 +55,8 @@ for (const lv of levels) {
   const sets = (j6 ? [list(arg('--patch-j6', ''))] : j5 ? [list(arg('--patch-j5', ''))] : [list(arg('--patch-new', '')), list(arg('--patch', ''))]).filter((q) => q.length);
   const offs = sets.map((q) => (layAll(q))), best = offs.findIndex((q) => q.length === Math.min(...offs.map((o) => o.length)));
   if (sets.length) for (const n of layAll(sets[best])) notes.push(`- ${lv}: ${n} does not go on this head: measured without it`);
+  // (said out loud: without this the bots open the leaf over the webs, and every number is theirs, not the level's. 5-4 at bee193ca9 read kid 4, adult 6; cured, 2 and 0.5)
+  if (!fs.existsSync(path.join(wt, 'tools/inspect/laidWays.ts'))) notes.push(`- ${lv}: !! THE LEAF CURE IS NOT IN THIS TREE (the head has no J5): do not trust this row`);
   fs.copyFileSync(path.join(root, 'tools/difficulty/levelcost.ts'), path.join(wt, 'tools/difficulty/levelcost.ts'));
   const f = path.join(wt, 'row.tmp.jsonl'), t0 = Date.now();
   /** one run of levelcost there; its rows, or what broke */

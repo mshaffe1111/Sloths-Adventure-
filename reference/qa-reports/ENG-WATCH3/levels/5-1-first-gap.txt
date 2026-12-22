@@ -1,0 +1,96 @@
+{"bot":"child","s":1,"resc":0,"fl":["2401+2nd->log","2604->2nd","2760->bank"]}
+{"bot":"child","s":2,"resc":0,"fl":["2396+2nd->log","2625->2nd","2824+2nd->bank"]}
+{"bot":"child","s":3,"resc":0,"fl":["2396+2nd->log","2609+2nd->fell at x 2861 (past the 2nd)","2419+2nd->log","2574+2nd->2nd","2774->bank"]}
+{"bot":"child","s":4,"resc":0,"fl":["2460->log","2649+2nd->bank"]}
+{"bot":"child","s":5,"resc":0,"fl":["2459->log","2635+2nd->bank"]}
+{"bot":"child","s":6,"resc":0,"fl":["2424+2nd->log","2619+2nd->bank","2865->bank"]}
+{"bot":"child","s":7,"resc":0,"fl":["2408+2nd->log","2613+2nd->bank"]}
+{"bot":"child","s":8,"resc":0,"fl":["2416+2nd->log","2647->2nd","2793->bank"]}
+{"bot":"child","s":9,"resc":0,"fl":["2403+2nd->log","2617+2nd->bank"]}
+{"bot":"child","s":10,"resc":0,"fl":["2392+2nd->log","2586+2nd->fell at x 2861 (past the 2nd)","2406+2nd->log","2567->2nd","2771->bank"]}
+{"bot":"child","s":11,"resc":0,"fl":["2411+2nd->log","2640+2nd->bank"]}
+{"bot":"child","s":12,"resc":0,"fl":["2421+2nd->log","2607->2nd","2772->bank"]}
+{"bot":"kid","s":1,"resc":0,"fl":["2459+2nd->fell at x 2713 (past the 2nd)","2442+2nd->fell at x 2684 (OVER the log)","2389+2nd->log","2646->2nd","2826+2nd->bank"]}
+{"bot":"kid","s":2,"resc":1,"fl":["2441+2nd->fell at x 2706 (past the 2nd)","2434+2nd->fell at x 2696 (OVER the log)","2414+2nd->fell at x 2675 (OVER the log)"]}
+{"bot":"kid","s":3,"resc":0,"fl":["2441+2nd->fell at x 2684 (OVER the log)","2433+2nd->fell at x 2684 (OVER the log)","2463+2nd->2nd","2774->bank"]}
+{"bot":"kid","s":4,"resc":1,"fl":["2432+2nd->fell at x 2675 (OVER the log)","2433+2nd->fell at x 2694 (OVER the log)","2445+2nd->fell at x 2696 (OVER the log)"]}
+{"bot":"kid","s":5,"resc":0,"fl":["2443+2nd->fell at x 2688 (OVER the log)","2460+2nd->2nd","2798->bank"]}
+{"bot":"kid","s":6,"resc":1,"fl":["2444+2nd->fell at x 2690 (OVER the log)","2437+2nd->fell at x 2707 (past the 2nd)","2400+2nd->fell at x 2659 (OVER the log)"]}
+{"bot":"kid","s":7,"resc":0,"fl":["2463+2nd->2nd","2770->bank"]}
+{"bot":"kid","s":8,"resc":1,"fl":["2441+2nd->fell at x 2705 (past the 2nd)","2442+2nd->fell at x 2706 (past the 2nd)","2436+2nd->fell at x 2706 (past the 2nd)"]}
+{"bot":"kid","s":9,"resc":1,"fl":["2425+2nd->fell at x 2663 (OVER the log)","2414+2nd->fell at x 2659 (OVER the log)","2437+2nd->fell at x 2684 (OVER the log)"]}
+{"bot":"kid","s":10,"resc":0,"fl":["2409+2nd->log","2649->2nd","2791->bank"]}
+{"bot":"kid","s":11,"resc":0,"fl":["2435+2nd->fell at x 2681 (OVER the log)","2434+2nd->fell at x 2708 (past the 2nd)","2392+2nd->log","2649+2nd->2nd","2821->bank"]}
+{"bot":"kid","s":12,"resc":0,"fl":["2467+2nd->2nd","2784->bank"]}
+{"bot":"child","s":1,"resc":0,"fl":["2401+2nd->log","2617+2nd+leaf->bank"]}
+{"bot":"child","s":2,"resc":0,"fl":["2468+2nd->log","2626+2nd+leaf->bank"]}
+{"bot":"child","s":3,"resc":0,"fl":["2424+2nd->log","2634+2nd+leaf->bank"]}
+{"bot":"child","s":4,"resc":0,"fl":["2396+2nd->log","2598+2nd->2nd","2773+2nd->bank"]}
+{"bot":"child","s":5,"resc":0,"fl":["2404+2nd->log","2640->2nd","2787->bank"]}
+{"bot":"child","s":6,"resc":0,"fl":["2400+2nd->log","2625+2nd+leaf->bank","3033->bank"]}
+{"bot":"child","s":7,"resc":0,"fl":["2450+2nd+leaf->2nd","2826+2nd->bank"]}
+{"bot":"child","s":8,"resc":0,"fl":["2414+2nd->log","2623->2nd","2769+leaf->bank"]}
+{"bot":"child","s":9,"resc":0,"fl":["2408+2nd->log","2634+2nd+leaf->bank"]}
+{"bot":"child","s":10,"resc":0,"fl":["2404+2nd->log","2611+2nd+leaf->bank"]}
+{"bot":"child","s":11,"resc":0,"fl":["2436+2nd+leaf->2nd","2791->bank"]}
+{"bot":"child","s":12,"resc":0,"fl":["2440+2nd+leaf->fell at x 2785 (past the 2nd)","2406+2nd->log","2607+2nd+leaf->bank"]}
+{"bot":"kid","s":1,"resc":0,"fl":["2459+2nd+leaf->2nd","2802->bank"]}
+{"bot":"kid","s":2,"resc":0,"fl":["2441+2nd+leaf->2nd","2833+2nd->bank"]}
+{"bot":"kid","s":3,"resc":0,"fl":["2441+2nd+leaf->fell at x 2794 (past the 2nd)","2436+2nd+leaf->2nd","2797->bank"]}
+{"bot":"kid","s":4,"resc":0,"fl":["2432+2nd+leaf->fell at x 2758 (past the 2nd)","2434+2nd+leaf->2nd","2799->bank"]}
+{"bot":"kid","s":5,"resc":0,"fl":["2443+2nd+leaf->fell at x 2789 (past the 2nd)","2451+2nd+leaf->2nd","2800->bank"]}
+{"bot":"kid","s":6,"resc":0,"fl":["2444+2nd+leaf->2nd","2815->bank"]}
+{"bot":"kid","s":7,"resc":0,"fl":["2463+2nd+leaf->2nd","2798->bank"]}
+{"bot":"kid","s":8,"resc":0,"fl":["2441+2nd+leaf->2nd","2813->bank"]}
+{"bot":"kid","s":9,"resc":0,"fl":["2425+2nd+leaf->fell at x 2671 (OVER the log)","2442+2nd+leaf->2nd","2817->bank"]}
+{"bot":"kid","s":10,"resc":0,"fl":["2409+2nd->log","2649->2nd","2791->bank"]}
+{"bot":"kid","s":11,"resc":0,"fl":["2435+2nd+leaf->fell at x 2782 (past the 2nd)","2442+2nd+leaf->2nd","2824->bank"]}
+{"bot":"kid","s":12,"resc":0,"fl":["2467+2nd+leaf->2nd","2828+2nd->bank"]}
+{"bot":"child","s":1,"resc":0,"fl":["2401->log","2560+2nd->2nd","2785->bank"]}
+{"bot":"child","s":2,"resc":0,"fl":["2468+2nd->log","2578->2nd","2824+2nd->bank"]}
+{"bot":"child","s":3,"resc":0,"fl":["2424->log","2589->2nd","2757->bank"]}
+{"bot":"child","s":4,"resc":0,"fl":["2396->log","2624->2nd","2825+2nd->bank"]}
+{"bot":"child","s":5,"resc":0,"fl":["2255+2nd+leaf->log","2654+2nd->2nd"]}
+{"bot":"child","s":6,"resc":0,"fl":["2423->log","2595->2nd","2831+2nd->bank"]}
+{"bot":"child","s":7,"resc":0,"fl":["2408->log","2592->2nd","2825+2nd->bank"]}
+{"bot":"child","s":8,"resc":0,"fl":["2416+2nd->log","2595->2nd","2794->bank"]}
+{"bot":"child","s":9,"resc":0,"fl":["2419->log","2575+2nd->2nd","2793->bank"]}
+{"bot":"child","s":10,"resc":0,"fl":["2467+2nd->log","2650->2nd","2776->bank"]}
+{"bot":"child","s":11,"resc":0,"fl":["2436->log","2610->2nd","2768->bank"]}
+{"bot":"child","s":12,"resc":0,"fl":["2394+2nd->log","2646->2nd","2782->bank"]}
+{"bot":"kid","s":1,"resc":0,"fl":["2459->log","2624->2nd","2804->bank"]}
+{"bot":"kid","s":2,"resc":0,"fl":["2441->log","2605->2nd","2832->bank"]}
+{"bot":"kid","s":3,"resc":0,"fl":["2441->log","2622->2nd","2793->bank"]}
+{"bot":"kid","s":4,"resc":0,"fl":["2432->log","2613->2nd","2767->bank"]}
+{"bot":"kid","s":5,"resc":0,"fl":["2443->log","2634->2nd","2824+2nd->bank"]}
+{"bot":"kid","s":6,"resc":0,"fl":["2444->log","2643->2nd","2825+2nd->bank"]}
+{"bot":"kid","s":7,"resc":0,"fl":["2463+2nd->log","2610->2nd","2777->bank"]}
+{"bot":"kid","s":8,"resc":0,"fl":["2441->log","2613->2nd","2776->bank"]}
+{"bot":"kid","s":9,"resc":0,"fl":["2425->log","2633->2nd","2786->bank"]}
+{"bot":"kid","s":10,"resc":0,"fl":["2409->log","2577+2nd->2nd","2813->bank"]}
+{"bot":"kid","s":11,"resc":0,"fl":["2435->log","2636->2nd","2827+2nd->bank"]}
+{"bot":"kid","s":12,"resc":0,"fl":["2467->log","2635->2nd","2824+2nd->bank"]}
+{"bot":"child","s":1,"resc":0,"fl":["2401->log","2560+2nd->2nd","2785->bank"]}
+{"bot":"child","s":2,"resc":0,"fl":["2468+2nd->log","2578->2nd","2824+2nd->bank"]}
+{"bot":"child","s":3,"resc":0,"fl":["2424->log","2589->2nd","2757->bank"]}
+{"bot":"child","s":4,"resc":0,"fl":["2396->log","2624->2nd","2825+2nd->bank"]}
+{"bot":"child","s":5,"resc":0,"fl":["2255+2nd+leaf->log","2654+2nd->2nd"]}
+{"bot":"child","s":6,"resc":0,"fl":["2423->log","2595->2nd","2831+2nd->bank"]}
+{"bot":"child","s":7,"resc":0,"fl":["2408->log","2592->2nd","2825+2nd->bank"]}
+{"bot":"child","s":8,"resc":0,"fl":["2416+2nd->log","2595->2nd","2794->bank"]}
+{"bot":"child","s":9,"resc":0,"fl":["2419->log","2575+2nd->2nd","2793->bank"]}
+{"bot":"child","s":10,"resc":0,"fl":["2467+2nd->log","2650->2nd","2776->bank"]}
+{"bot":"child","s":11,"resc":0,"fl":["2436->log","2610->2nd","2768->bank"]}
+{"bot":"child","s":12,"resc":0,"fl":["2394+2nd->log","2646->2nd","2782->bank"]}
+{"bot":"kid","s":1,"resc":0,"fl":["2459->log","2624->2nd","2804->bank"]}
+{"bot":"kid","s":2,"resc":0,"fl":["2441->log","2605->2nd","2832->bank"]}
+{"bot":"kid","s":3,"resc":0,"fl":["2441->log","2622->2nd","2793->bank"]}
+{"bot":"kid","s":4,"resc":0,"fl":["2432->log","2613->2nd","2767->bank"]}
+{"bot":"kid","s":5,"resc":0,"fl":["2443->log","2634->2nd","2824+2nd->bank"]}
+{"bot":"kid","s":6,"resc":0,"fl":["2444->log","2643->2nd","2825+2nd->bank"]}
+{"bot":"kid","s":7,"resc":0,"fl":["2463+2nd->log","2610->2nd","2777->bank"]}
+{"bot":"kid","s":8,"resc":0,"fl":["2441->log","2613->2nd","2776->bank"]}
+{"bot":"kid","s":9,"resc":0,"fl":["2425->log","2633->2nd","2786->bank"]}
+{"bot":"kid","s":10,"resc":0,"fl":["2409->log","2577+2nd->2nd","2813->bank"]}
+{"bot":"kid","s":11,"resc":0,"fl":["2435->log","2636->2nd","2827+2nd->bank"]}
+{"bot":"kid","s":12,"resc":0,"fl":["2467->log","2635->2nd","2824+2nd->bank"]}
