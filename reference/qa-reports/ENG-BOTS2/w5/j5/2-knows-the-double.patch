@@ -1,0 +1,136 @@
+From 91c6d98ec1fc26da6900775cc37a9a865e311e68 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 18:02:59 +0000
+Subject: [PATCH] ENG-BOTS2: from World 5 on the bots bring the double jump the
+ worlds before taught (the leaf waits for its rule); Worlds 1 to 4 as before
+ [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYKV1CuNMchJiHNsqq3
+---
+ src/game/firsttimerKnows.test.ts | 49 ++++++++++++++++++++++++++++++++
+ tools/inspect/firsttimer.ts      | 43 ++++++++++++++++++++++------
+ 2 files changed, 84 insertions(+), 8 deletions(-)
+ create mode 100644 src/game/firsttimerKnows.test.ts
+
+diff --git a/src/game/firsttimerKnows.test.ts b/src/game/firsttimerKnows.test.ts
+new file mode 100644
+index 0000000000..938daa258c
+--- /dev/null
++++ b/src/game/firsttimerKnows.test.ts
+@@ -0,0 +1,49 @@
++/**
++ * WHAT A BOT KNOWS AS A STAGE BEGINS (tools/inspect/firsttimer.ts taughtBefore; ENG-BOTS2 12-22, on the lead's order). From World 5 on he
++ * brings the jumps the worlds before his taught; in Worlds 1 to 4 he brings his own world's lines only, exactly the lists of 12-22 below, for
++ * those runs are calibrated to the testers and none may move.
++ */
++import './headlessDom.ts';
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { generateAllLevels } from './worldsData.ts';
++import { withFixtureConfig } from './realPlay.ts';
++import { threadFixtureLevel } from './threadFixtureStage.ts';
++import { taughtBefore } from '../../tools/inspect/firsttimer.ts';
++
++/** Worlds 1 to 4: the list from this stage on, to the next one named, in its own world (both settings alike) */
++const FROM: Record<string, string> = {
++  '1-2': 'double,jump',
++  '1-7': 'double,jump,leap',
++  '2-5': 'leap',
++  '2-6': 'kick,leap',
++  '2-9': 'jump,kick,leap',
++  '3-7': 'crouch',
++  '4-3': 'glide',
++  '4-5': 'glide,grab',
++};
++
++test('from 5-1 on he knows the double jump the earlier worlds taught, whatever words World 5 uses; the leaf only from a line of World 5 (till he opens it only where he must)', () => {
++  for (const s of ['normal', 'easy'] as const) for (let n = 1; n <= 9; n++) {
++    const has = taughtBefore(`5-${n}`, s);
++    for (const m of ['double', 'jump']) assert.ok(has.includes(m), `5-${n} ${s}: no ${m} (${has.join(', ')})`);
++    if (n === 1) assert.deepEqual(has, ['double', 'jump']);
++  }
++});
++
++test('Worlds 1 to 4 know what they knew: their own world\'s lines, not one move more', () => {
++  let world = 0, want = '', n = 0;
++  for (const c of generateAllLevels()) {
++    if (c.secret || c.worldIndex > 4) continue;
++    if (c.worldIndex !== world) { world = c.worldIndex; want = ''; }
++    want = FROM[c.id] ?? want;
++    for (const s of ['normal', 'easy'] as const) assert.equal(taughtBefore(c.id, s).join(','), want, `${c.id} ${s}`);
++    n++;
++  }
++  assert.equal(n, 41);
++});
++
++test('a piece\'s toy on World 5\'s numbers brings what World 5 says, and nothing of the worlds before', () => {
++  const said = withFixtureConfig({ ...threadFixtureLevel('5-58'), miniIndex: 0 }, () => taughtBefore('5-58', 'normal'));
++  assert.deepEqual(said, []);
++});
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 2b0fc33e03..54607d94e3 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -2221,8 +2221,40 @@ export interface RunOptions {
+  * leaf line teaches the leaf, and a later stage of its world that never says "leaf" (4-6) still rides on it. Only moves: a stage's own
+  * situational words (hide, still, freeze, low, trap) stay its own, said where they are needed. The stage that teaches a move still learns
+  * it from its own line (nothing before it in its world names it). Cached per stage and setting.
++ *
++ * FROM WORLD 5 ON he also brings the jumps the worlds BEFORE his taught (`EARLIER_WORLDS_FROM`, `EARLIER_MOVES`; the lead, 12-22): a person at 5-1 has played four of
++ * them. By his own world's lines alone the double was his only while an earlier level of World 5 happened to say it in words moveOf knows; 5-1 to
++ * 5-4 were rewritten, and every bot came to 5-3 not knowing the double (5 tries lost there for the adult, 1.5 with it). Worlds 1 to 4 read their
++ * own world only, as before: their runs are the ones calibrated to the testers, and not one moves. A piece's toy (no level of the game's list, laid
++ * on a world's numbers) reads as before too: it proves what the piece asks. A level
++ * played on a toy's number until it has its own passes `knows: taughtBefore('5-9', setting)`.
+  */
+ const TAUGHT = new Map<string, readonly string[]>();
++const EARLIER_WORLDS_FROM = 5;
++/** of what they taught, the moves he is handed: the jumps. NOT the leaf yet: with it in hand he opened it at every let-go and sailed over the leaves
++ *  he should land on (5-4, put past a spot in 8 plays of 8, 0 without: ENG-WATCH3). It comes when he opens it only for a footing out of reach
++ *  without it; until then he has it where a line of World 5 itself asks for it */
++const EARLIER_MOVES: ReadonlySet<string> = new Set(['double', 'jump']);
++/** the moves these stages' own lines teach (firsttimerKnows.test.ts) */
++function movesSaid(cs: readonly LevelConfig[], setting: 'easy' | 'normal', out: Set<string>): void {
++  for (const c of cs) {
++    const st = generateStage({ ...c, unlocked: true }, setting) as { proto?: { hints?: readonly { text: string }[] } };
++    for (const h of st.proto?.hints ?? []) {
++      const m = moveOf(h.text)?.move;
++      if (m) out.add(m);
++    }
++  }
++}
++/** what a whole world teaches, once a run of the tools */
++function worldTeaches(world: number, setting: 'easy' | 'normal'): readonly string[] {
++  const key = `world ${world}|${setting}`, hit = TAUGHT.get(key);
++  if (hit) return hit;
++  const out = new Set<string>();
++  movesSaid(generateAllLevels().filter((c) => c.worldIndex === world && !c.secret), setting, out);
++  const list = [...out].sort();
++  TAUGHT.set(key, list);
++  return list;
++}
+ export function taughtBefore(id: string, setting: 'easy' | 'normal'): readonly string[] {
+   const key = `${id}|${setting}`;
+   const hit = TAUGHT.get(key);
+@@ -2231,14 +2263,9 @@ export function taughtBefore(id: string, setting: 'easy' | 'normal'): readonly s
+   try { me = levelConfig(id); } catch { me = undefined; }
+   const out = new Set<string>();
+   if (me && !me.secret) {
+-    for (const c of generateAllLevels()) {
+-      if (c.worldIndex !== me.worldIndex || c.secret || c.miniIndex >= me.miniIndex) continue;
+-      const st = generateStage({ ...c, unlocked: true }, setting) as { proto?: { hints?: readonly { text: string }[] } };
+-      for (const h of st.proto?.hints ?? []) {
+-        const m = moveOf(h.text)?.move;
+-        if (m) out.add(m);
+-      }
+-    }
++    const { worldIndex, miniIndex } = me;
++    movesSaid(generateAllLevels().filter((c) => c.worldIndex === worldIndex && !c.secret && c.miniIndex < miniIndex), setting, out);
++    if (worldIndex >= EARLIER_WORLDS_FROM && generateAllLevels().some((c) => c.id === id)) for (let w = 1; w < worldIndex; w++) for (const m of worldTeaches(w, setting)) if (EARLIER_MOVES.has(m)) out.add(m);
+   }
+   const list = [...out].sort();
+   TAUGHT.set(key, list);
+-- 
+2.43.0
+

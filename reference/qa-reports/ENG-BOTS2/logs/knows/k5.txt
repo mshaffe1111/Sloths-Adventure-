@@ -1,0 +1,57 @@
+src_game_arriveRow.test.ts.txt EXIT 0 
+src_game_beadCamera.test.ts.txt EXIT 0 
+src_game_bloomRow.test.ts.txt EXIT 1 not ok 11 - planted: BLOOM_SKILL.cross off, the bots fall in the pond (lives lost or a rescue): RED;
+src_game_botsLikePerson.test.ts.txt EXIT 0 
+src_game_comesAndGoes.test.ts.txt EXIT 1 not ok 3 - two roads: every bot, both settings: home by the high road, no rescue; the dark steps and the walk-on trace t;
+src_game_dareBots.test.ts.txt EXIT 0 
+src_game_fallPrice.test.ts.txt EXIT 0 
+src_game_feastRow.test.ts.txt EXIT 0 
+src_game_fernBots.test.ts.txt EXIT 0 
+src_game_firstTimerBot.test.ts.txt EXIT 1 not ok 11 - 5-9's Easy goal rests on the kid's runs: re-measured, they are still the ones recorded (gen2/game.ts KID_RUN;
+src_game_frogLine.test.ts.txt EXIT 0 
+src_game_gaitTime.test.ts.txt EXIT 0 
+src_game_gen2_lureBots.test.ts.txt EXIT 0 
+src_game_gen2_moonBots.test.ts.txt EXIT 0 
+src_game_gen2_rootBots.test.ts.txt EXIT 0 
+src_game_gen2_towerFoot.test.ts.txt EXIT 0 
+src_game_heroMidRead.test.ts.txt EXIT 0 
+src_game_hum.test.ts.txt EXIT 0 
+src_game_humJoin.test.ts.txt EXIT 0 
+src_game_humReplay.test.ts.txt EXIT 0 
+src_game_leap.test.ts.txt EXIT 1 not ok 1 - 5-9's last room (274 across, 125 up): every bot, both settings, seeds 1 and 2: over it, no rescue; PLANTED, t;
+src_game_lightRow.test.ts.txt EXIT 0 
+src_game_loopToy.test.ts.txt EXIT 0 
+src_game_moonRow.test.ts.txt EXIT 1 not ok 6 - PLANTED: MOON_SKILL.walk off, the bots fall on the wave: RED;
+src_game_mossBody.test.ts.txt EXIT 0 
+src_game_netFarBots.test.ts.txt EXIT 0 
+src_game_offWay.test.ts.txt EXIT 0 
+src_game_padsRow.test.ts.txt EXIT 0 
+src_game_propsRow.test.ts.txt EXIT 0 
+src_game_rowsRow.test.ts.txt EXIT 0 
+src_game_rudeRow.test.ts.txt EXIT 1 not ok 14 - tugs: kid, seeds 1 to 3, to the shrine clean;not ok 15 - tugs: adult, seeds 1 to 3, to the shrine clean;not ok 16 - tugs: child, seeds 1 to 3, to the shrine clean;not ok 17 - tugs: middle, seeds 1 to 3, to the shrine clean;not ok 18 - tugs: expert, seeds 1 to 3, to the shrine clean;
+src_game_shyRow.test.ts.txt EXIT 0 
+src_game_slideBots.test.ts.txt EXIT 0 
+src_game_softRow.test.ts.txt EXIT 1 not ok 12 - planted: SOFT_SKILL.wiggle off too, a sat bot is held until the seat gives up on Normal (RED), and on Easy n;
+src_game_spireCatch.test.ts.txt EXIT 0 
+src_game_spireDoors.test.ts.txt EXIT 0 
+src_game_spireMoves.test.ts.txt EXIT 0 
+src_game_spireTop.test.ts.txt EXIT 0 
+src_game_stageTimeDives.test.ts.txt EXIT 0 
+src_game_stageTimePatience.test.ts.txt EXIT 0 
+src_game_stepToy.test.ts.txt EXIT 0 
+src_game_stillRow.test.ts.txt EXIT 0 
+src_game_stillSpot.test.ts.txt EXIT 0 
+src_game_stumpRow.test.ts.txt EXIT 0 
+src_game_treeFold.test.ts.txt EXIT 0 
+src_game_trolleyRail.test.ts.txt EXIT 1 not ok 6 - the bots ride it (every tier on Normal, seeds 1 and 2); planted: the skill off, the kid leaps for the far ban;
+src_game_trolleyRow.test.ts.txt EXIT 0 
+src_game_w5ChairsBots.test.ts.txt EXIT 0 
+src_game_w5ChairsHard.test.ts.txt EXIT 0 
+src_game_w5HotTea.test.ts.txt EXIT 0 
+src_game_w5Pads.test.ts.txt EXIT 0 
+src_game_wayOn.test.ts.txt EXIT 0 
+tools_inspect_firsttimer.test.ts.txt EXIT 0 
+tools_inspect_gaitBare.test.ts.txt EXIT 0 
+tools_inspect_gaitBots.test.ts.txt EXIT 0 
+tools_inspect_hopJudged.test.ts.txt EXIT 0 
+tools_inspect_plainBots.test.ts.txt EXIT 0 

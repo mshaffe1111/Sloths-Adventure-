@@ -1,0 +1,44 @@
+From 5ff0a4b4e056b9b3de19b9d60e5d7c09f0f7cc4f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 18:02:59 +0000
+Subject: [PATCH] ENG-BOTS2: 5-2's "This one takes two. Jump, and jump again."
+ is the double jump: its card closes when he does it [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYKV1CuNMchJiHNsqq3
+---
+ src/game/dotGuide.test.ts | 3 +++
+ src/game/dotGuide.ts      | 3 ++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/src/game/dotGuide.test.ts b/src/game/dotGuide.test.ts
+index d53e0e6cfc..509bc2f4ed 100644
+--- a/src/game/dotGuide.test.ts
++++ b/src/game/dotGuide.test.ts
+@@ -305,6 +305,9 @@ test('what an engine line is: the locked exit is must-know, warnings are urgent,
+   assert.equal(classifyLine('The water is rising! Free them and get back to the bank!').kind, 'must');
+   assert.equal(classifyLine('Collect 14 petals to open the sanctuary').kind, 'goal');
+   assert.equal(classifyLine('It saw you! Get into a bush before its shadow reaches you').kind, 'danger');
++  // (5-2's words for the double: its card closes when he does it; a vine's "jump again to let go" is no double)
++  assert.equal(classifyLine('This one takes two. Jump, and jump again.').move, 'double');
++  assert.equal(classifyLine('Jump into the vine to grab it, jump again to let go').move, 'grab');
+   const t = (s: string) => classifyLine(s);
+   assert.deepEqual([t('Flick up into the vine to grab it').move, t('Flick up into the vine to grab it').topic], ['grab', 'vine']);
+   assert.equal(t('Flick up again as you swing forward').move, 'leap');
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index 6331f7f23d..58937057ef 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -1258,7 +1258,8 @@ export function moveOf(t: string): Pick<GuideLine, 'move' | 'topic' | 'glyph' |
+   // (a puzzle room's lines name a tap or a flick, but what closes them is the puzzle, not a punch or a jump: they are read)
+   if (PUZZLE_WORDS.test(s)) return null;
+   if (/\bleaf\b|glide|thumb on the glass as you fall|hold (jump|space) as you fall/.test(s)) return { move: 'glide', topic: 'controls', glyph: 'up', skill: 'glide' };
+-  if (/again in the air|jump twice|second jump|jump again as you fly|press (jump|space) again/.test(s)) return { move: 'double', topic: topicOf(s) ?? 'controls', glyph: 'up', skill: 'double' };
++  // ("This one takes two. Jump, and jump again.", 5-2's: the double too, and its card closes as he does it. Not "jump again to let go" of a vine)
++  if (/again in the air|jump twice|second jump|jump again as you fly|press (jump|space) again|\bjump,? (and|then) jump again\b/.test(s)) return { move: 'double', topic: topicOf(s) ?? 'controls', glyph: 'up', skill: 'double' };
+   if (/swing forward|let go (while|when|as)|leap off/.test(s)) return { move: 'leap', topic: 'vine', glyph: 'jump', skill: 'leap' };
+   if (/into the vine|grab (it|the vine|on)|jump into the vine/.test(s)) return { move: 'grab', topic: 'vine', glyph: 'up', skill: 'swing' };
+   if (/trunk|climb the/.test(s)) return { move: 'climb', topic: 'trunk', glyph: 'up', skill: 'climb' };
+-- 
+2.43.0
+

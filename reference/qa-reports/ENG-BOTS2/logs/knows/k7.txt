@@ -1,0 +1,11 @@
+src_game_bloomRow.test.ts.txt EXIT 1 not ok 11 - planted: BLOOM_SKILL.cross off, the bots fall in the pond (lives lost or a rescue): RED;
+src_game_comesAndGoes.test.ts.txt EXIT 0 
+src_game_firstTimerBot.test.ts.txt EXIT 0 
+src_game_firsttimerKnows.test.ts.txt EXIT 0 
+src_game_leap.test.ts.txt EXIT 0 
+src_game_moonRow.test.ts.txt EXIT 0 
+src_game_rudeRow.test.ts.txt EXIT 1 not ok 14 - tugs: kid, seeds 1 to 3, to the shrine clean;not ok 15 - tugs: adult, seeds 1 to 3, to the shrine clean;not ok 16 - tugs: child, seeds 1 to 3, to the shrine clean;not ok 17 - tugs: middle, seeds 1 to 3, to the shrine clean;not ok 18 - tugs: expert, seeds 1 to 3, to the shrine clean;
+src_game_softRow.test.ts.txt EXIT 0 
+src_game_trolleyRail.test.ts.txt EXIT 1 not ok 6 - the bots ride it (every tier on Normal, seeds 1 and 2); planted: the skill off, the kid leaps for the far ban;
+tools_inspect_gaitBare.test.ts.txt EXIT 0 
+tools_inspect_hopJudged.test.ts.txt EXIT 0 
