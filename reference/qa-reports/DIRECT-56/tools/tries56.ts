@@ -12,7 +12,7 @@ for (const bot of bots) {
     const o: any = firstTimer('5-6', seed, (CAST_BOTS as any)[bot][set], { cap: 700, dotSetting: true, onFrame: (sim: any) => {
       const p = sim.p, l = sim.e.lives, d = !!sim.e.w5?.rude?.dozing;
       const at = (why: string) => { n++; const k = `${name(px)}: ${why}`; where[k] = (where[k] ?? 0) + 1; };
-      if (lives >= 0 && l < lives) { at(`fell ${px.toFixed(0)}`); fellAt = sim.t; } else if (hp >= 0 && p.hp < hp) { at(py > 1195 ? 'fell' : 'tea'); if (py > 1195) fellAt = sim.t; }
+      if (lives >= 0 && l < lives) { at(`fell ${px.toFixed(0)}`); fellAt = sim.t; } else if (hp >= 0 && p.hp < hp) { const w = py > 1160; at(w ? 'fell' : 'tea'); if (w) fellAt = sim.t; }
       else if (sim.t > 1 && px - p.x > 60 && sim.t - fellAt > 3) { at('put back'); fellAt = sim.t; }
       if (d && !dozing) { sit++; const v = sim.e.w5.rude.view, k = `${name(p.x)}: sat +${Math.round((p.x - (A.filter((q) => q.x <= p.x).pop() ?? A[0]).x) / 20) * 20}${v.under >= 0 ? ' under' : ''}`; where[k] = (where[k] ?? 0) + 1; }
       dozing = d; hp = p.hp; lives = l; px = p.x; py = p.y; max = Math.max(max, p.x);

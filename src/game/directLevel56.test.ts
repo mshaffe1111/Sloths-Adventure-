@@ -185,7 +185,7 @@ test('the turn, played as he finds it: he stands by the flower till the butler t
       if (ph === 'rest') away = false;
       sim.frame(away ? (p.x > c.x1 - 20 ? { left: true, down: p.x < c.x1 + 100 } : {}) : p.x < f.x - 6 ? { right: true } : {});
       if (away && r().under >= 0) hid++;
-      if (rude(sim).dozing) dozed++;
+      if (rude(sim).dozing || sim.p.hp < sim.p.maxHp) dozed++;
     }
     assert.ok(r().thirsty[0].up >= 0, `${s}: it never stood (${r().thirsty[0].drunk} pours)`);
     assert.deepEqual([peeks, dozed], [THIRST.need[s === 'easy' ? 1 : 0], 0], `${s}: peeks, frames poured on`);

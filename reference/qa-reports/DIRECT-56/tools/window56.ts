@@ -16,7 +16,7 @@ for (const s of ['normal', 'easy'] as const) for (const [a, b] of [['pair', 'pai
     for (let i = 0; i < 30 * 12 && sim.p.x < A.x1 - 60; i++) sim.frame({ right: true, down: true });
     const wait = 60 + t * 3; for (let i = 0; i < wait; i++) sim.frame({ down: true });
     let hit = false, n = 0;
-    for (; n < 30 * 6 && !(r().view.under >= 0 && sim.p.x > B.x0 + 20); n++) { sim.frame({ right: true, down: sim.p.x < A.x1 + 10 || sim.p.x > B.x0 - 100 }); if (r().dozing) { hit = true; break; } }
+    for (; n < 30 * 6 && !(r().view.under >= 0 && sim.p.x > B.x0 + 20); n++) { sim.frame({ right: true, down: sim.p.x < A.x1 + 10 || sim.p.x > B.x0 - 100 }); if (r().dozing || sim.p.hp < sim.p.maxHp) { hit = true; break; } }
     row.push(hit ? 'x' : '.'); if (!hit) took.push(n / 30);
   }
   const str = row.join(''), runs = str.split('x').map((q) => q.length), best = Math.max(...runs) / 10, need = Math.max(0, ...took);

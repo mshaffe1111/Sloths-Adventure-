@@ -51,7 +51,7 @@ const TABLE = { in: 380, out: 132 } as const;
 /** HOT TEA, from the second third on: a pour that catches him in the open costs a heart on Normal (on Easy he only sits); under a cloth never */
 const HOT = { hot: true } as const;
 /** the crux's second butler starts this far into his count (s), so the two pour out of step: measured (reference/qa-reports/DIRECT-56/tools/window56.ts) */
-const CRUX_START = 1.5;
+const CRUX_START = 1.25;
 const PETAL = 34;
 /** a petal over a laid table (px over the road): clear of the cloth and its cups, on the bold road; never half behind the hem */
 const TOP = 135;
@@ -189,7 +189,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     c = { x: at(end + 300), y };
   }
   // 6e THE SAME DASH, longer, and the tea is hot (the turn's move, not yet the turn)
-  dash('6e the hot dash', 380, easy ? 320 : 400, 360, ['peek', 'peek2'], {}, HOT);
+  dash('6e the hot dash', 380, easy ? 340 : 460, 360, ['peek', 'peek2'], {}, HOT);
   // 7 TEA FOR THE FLOWER: the flower one step out of the cloth
   road('7 before the turn', 230, 1105, (at, y) => ({ flags: [f(at(130), y)], petals: [petal(at(50), y)] }));
   const flower = (name: string, from: number, hide: [number, number] | null, id: string, says: Beat['says'] = []) => road(name, from + 231, Y56.low, (at, y) => {

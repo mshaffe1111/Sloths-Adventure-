@@ -1,4 +1,4 @@
 normal: he stands 108 px from the chest's middle; ----...xxx....xx--------..xxxx....xx----
    (0.2 s apart; . asked Dot and back under, dry; x caught; - she was not asked) longest safe spell 0.8 s; the drawer out in 24/40
-easy: he stands 188 px from the chest's middle; ...-----xxxxx.....xxxxx....xxxxxxxxxx...
-   (0.2 s apart; . asked Dot and back under, dry; x caught; - she was not asked) longest safe spell 1.0 s; the drawer out in 37/40
+easy: he stands 188 px from the chest's middle; ....----xxxxxxx.....xxxxx...xxxxxxxxxx..
+   (0.2 s apart; . asked Dot and back under, dry; x caught; - she was not asked) longest safe spell 1.0 s; the drawer out in 40/40

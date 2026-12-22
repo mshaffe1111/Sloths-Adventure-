@@ -13,12 +13,12 @@ for (const s of ['normal', 'easy'] as const) {
     sim.stand(B.x0 - 40, B.y);
     for (let i = 0; i < 30 * 12 && sim.p.x < B.x1 - 60; i++) sim.frame({ right: true, down: true });
     for (let i = 0; i < 60 + t * 6; i++) sim.frame({ down: true });
-    let hit = false; const go = (pad: any, until: () => boolean, max: number) => { for (let i = 0; i < max && !until() && !hit; i++) { sim.frame(pad); if (r().dozing) hit = true; } };
+    let hit = false; const go = (pad: any, until: () => boolean, max: number) => { for (let i = 0; i < max && !until() && !hit; i++) { sim.frame(pad); if (r().dozing || sim.p.hp < sim.p.maxHp) hit = true; } };
     go({ right: true, down: true }, () => sim.p.x >= stand, 60);
     go({}, () => r().view.tugs[2].phase !== 'in', 45);
     const asked = r().view.tugs[2].phase !== 'in';
     go({ left: true, down: true }, () => sim.p.x < B.x1 - 40, 60);
-    for (let i = 0; i < 60; i++) { sim.frame({ down: true }); if (r().dozing) hit = true; }
+    for (let i = 0; i < 60; i++) { sim.frame({ down: true }); if (r().dozing || sim.p.hp < sim.p.maxHp) hit = true; }
     if (['back', 'out'].includes(r().view.tugs[2].phase)) out++;
     row.push(!asked ? '-' : hit ? 'x' : '.');
   }
