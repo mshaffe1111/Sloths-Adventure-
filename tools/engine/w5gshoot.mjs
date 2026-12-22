@@ -18,7 +18,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { cloth: '5-50', butlers: '5-51', tugs: '5-52', camp: '5-53', tree: '5-54' };
+const TOYS = { cloth: '5-50', butlers: '5-51', flower: '5-51', tugs: '5-52', camp: '5-53', tree: '5-54' };
 const toyId = TOYS[toyName];
 
 const up = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.ok, () => false);
@@ -72,6 +72,24 @@ const SCENES = {
     await h.step(900); await h.shot('7-it-stands-up', st);
     await h.stand(4200, 670, 600); await h.shot('8-the-last-butler-offers', st);
     await until(h, () => window.__engine().w5.rude.view.cuppers[1].phase === 'bow'); await h.step(800); await h.shot('9-he-bows', st);
+  },
+  /** tea for the flower in four moments: it droops, the late pour falls on it, it stands up, it throws him over the ledge */
+  async flower(h) {
+    const st = () => V(h), F = 3355;
+    await h.stand(F - 120, 900, 900); await h.shot('1-it-droops', st);
+    for (let k = 0; k < 4 && (await h.read(() => window.__engine().w5.rude.view.thirsty[0].up < 0)); k++) {
+      await h.put(F, 900);
+      await until(h, () => { const s = window.__engine().w5.rude.view.pourers[1]; return s.phase === 'tip' && Math.abs(s.x - 3355) < 36; }, 12000);
+      await h.put(F - 95, 900);
+      await until(h, () => window.__engine().w5.rude.view.pourers[1].phase === 'pour');
+      if (k === 0) { await h.step(350); await h.shot('2-the-late-pour-falls-on-it', st); }
+      await until(h, () => window.__engine().w5.rude.view.pourers[1].phase === 'rest');
+    }
+    await h.step(900); await h.shot('3-it-stands-up', st);
+    await h.page.keyboard.down('ArrowRight');
+    await until(h, () => window.__engine().player.vy < -100, 3000); await until(h, () => window.__engine().player.vy > -260, 2000);
+    await h.shot('4-and-throws-him-up', st);
+    await h.page.keyboard.up('ArrowRight');
   },
   async tugs(h) {
     const st = () => V(h);
