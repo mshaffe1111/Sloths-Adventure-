@@ -190,7 +190,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   beat('5 five notes', 600, (at) => {
     const u = under(at, 690, 0, 600);
     return {
-      floors: [...(u.floors ?? []), ground(at(184), at(308), 815)], climbs: u.climbs, pads: [{ id: 'five', at: leaves(at, 66, [88, 88, 88, 88, 88], TUNE_54.five, 690 + HOME).map((q, k) => (k === 3 ? { ...q, with: true as const } : q)) }],
+      floors: [...(u.floors ?? []), bough(at(184), at(308), 815)], climbs: u.climbs, pads: [{ id: 'five', at: leaves(at, 66, [88, 88, 88, 88, 88], TUNE_54.five, 690 + HOME).map((q, k) => (k === 3 ? { ...q, with: true as const } : q)) }],
     };
   });
   // 5b TWO GREEN ONES, a perch between them long enough to land a flying swing on, all of it over the drop; from here the road goes down, into the dusk
