@@ -168,9 +168,6 @@ const answered: MakeRoom = (a, s) => {
 /** every room by its id */
 export const ROOMS_59: Record<string, MakeRoom> = { seating, cakes, tune, answer: dark, cloth, thirsty, view1: oneLeap, view2: twoFlowers, empty, round, same, last, answered };
 
-/**
- * THE GOLDEN POST'S TEETH (ENG-W5F 93992048d, for the join after J3; the lead's ruling): he picks the orchid, and the last rooms have one door
- * between them, room 10's. The rows for the beat 'the golden post'; its line, the lead's words, hangs on 'orchid:taken'
- */
+/** THE GOLDEN POST'S TEETH (ENG-W5F; the lead's ruling): he picks the orchid, and the rooms after it have one door between them, room 11's. The rows for the
+ *  beat 'the golden post'; its line hangs on 'orchid:taken' */
 export const POST_59 = (at: { x: number; floor: number }) => ({ posts: [at], sharedDoor: { post: at, rooms: ['same', 'view2', 'last', 'answered'] } });
-export const POST_LINE_59 = "No post, no door. It's back to the first one.";

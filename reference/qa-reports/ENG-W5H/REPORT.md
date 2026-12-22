@@ -1,7 +1,7 @@
 # ENG-W5H: the breathing valley (5-8) and the one-screen rooms (5-9)
 
-**State:** built. Game code: `0a85191f12671539b89cf548184f012713c28b09`. On top of it the bot tool only: `384cf5b1a9f27c3cd200f20b0947bb8abe71f650`. Branch `t-eng-w5h`, base `8b4c8a2d0` (t-eng-w5base). Both hashes are with ENG-W5JOIN.
-**Next step (whoever picks this up):** 1. THE BAR's last line, if it still says running. 2. If the lead wants it: teach the bots 5-9's long leap (274 px across, 125 up, second jump 0.20 to 0.53 s after the first); today 23 of 27 runs are rescued there, and a person can fly it. 3. The difficulty meter's timed steps (dropped for today by the lead).
+**State:** built, head `85fb4c2d72cd28392973dbd7435df4511e6ca0d5` on `t-eng-w5h` (base `8b4c8a2d0`, t-eng-w5base). ENG-W5JOIN has it for J5; J3 holds 384cf5b1a.
+**Next step (whoever picks this up):** 1. THE BAR's last line, if it still says running. 2. After J5, look at a step's post over a stack of rooms (5-9's stairwell): it must end on the first floor under it. 3. Play 5-5's two full leaps with the bots (its pots were not in this tree). 4. The difficulty meter's timed steps (dropped for 12-22 by the lead).
 
 ## For the level builder
 
@@ -43,13 +43,15 @@ The waits are worked out at the slow hop only.
 **Every try at once** `crowd: { x, floor, say }`, after the last room, one a level: about 6 s, a tap ends it, in the room that took the most tries. Never faster than 2.2 times as it was. No miss at all: he runs alone and Dot says nothing.
 
 **Never set:** a bark step right over a door; a flower whose steps lie in two rooms; `size` on a dark or a great flower; a story line due from 260 to 170 px before the great flower (it is closed there).
+**The full leap** (for a level, not a row: any gap no jump, second jump or stairs lead over). A running jump, a second jump at the top of it, the leaf held. The widest gap by how far the far side is up: 580 px level, 460 at 60 up, 360 at 100, 320 at 125, 640 at 100 to 146 down. The hardest in use (274 across, 125 up) gives about 0.3 s for the second jump. The bots fly it on hand-laid levels from World 5 on; a tool that calls findRoute needs `{ leaps: true }`. On that hardest one the child, middle and expert are over at the first go in 6 to 8 of 12 runs, at their testers' own timing; the kid's and the adult's error is a guess.
+
 **The bots time these steps almost perfectly. A clean bot run says a row is fair, never that it is easy.**
 
 ## What a piece must offer to stand in a room
 `w5.roomPieces.push(piece)`, one line in W5Play's constructor. The piece has `restartRoom(box, t)`: put its own things inside `box`, and only those, at their first moment. It is called as he comes in, after every miss, and EVERY FRAME for a room near him that he is not in, so it must be cheap and silent. Platforms are already put back when it is called. `roomOn(box, secs)` is optional. A piece about to cost him something asks `h.miss('why')` first: true means the room took it and the piece does nothing more.
 
 ## What changed
-- New: `src/game/` w5Moon.ts, w5MoonLook.ts, w5Rooms.ts, w5RoomsLook.ts, comesAndGoes.ts, direct/moonHarness.ts, direct/roomsHarness.ts; tests w5Moon, w5Rooms, moonRow, comesAndGoes; `tools/engine/` w5htoybar.ts, w5hshoot.mjs, w5hcost.mjs, w5hmix.ts, w5hrise.ts.
+- New: `src/game/` w5Moon.ts, w5MoonLook.ts, w5Rooms.ts, w5RoomsLook.ts, comesAndGoes.ts, direct/moonHarness.ts, direct/roomsHarness.ts; tests w5Moon, w5Rooms, moonRow, comesAndGoes; `tools/engine/` w5htoybar.ts, w5hshoot.mjs, w5hcost.mjs, w5hmix.ts, w5hrise.ts, w5hleap.ts; `tools/inspect/leap.ts`; direct/leapHarness.ts and leap.test.ts.
 - Hooks marked ENG-W5H: lay.ts, w5Play.ts, engine.ts, w5Kit.ts, w5Lines.ts, dotTips.ts, dotGuide.ts (hushAll), dotGuideView.ts, components/dot/DotGuide.tsx (one line), stageManifest.ts, threadFixtureStage.ts, levelCheck.ts (validateStage, one line), tools/inspect/firsttimer.ts.
 - For the join: `moment` stands in W5Host and in engine.ts's stepW5 here AND in ENG-W5E's branch: keep one. MOMENT_NAMERS in lay.ts is ENG-W5E's own block with my line in it.
 - Tests of mine rewritten when a rule changed: three for "a room holds still" (one clock for all flowers became one each; a restart only on entry became every frame outside).
@@ -65,9 +67,14 @@ The waits are worked out at the slow hop only.
 | own tests: w5Moon 17, w5Rooms 21, comesAndGoes 5 | 0a85191f1 | pass |
 | own test: moonRow 8 | 384cf5b1a | pass |
 | DIRECT-59's stairwell (3b3ba1b28), every bot, seeds 1-3 | 384cf5b1a | 26 of 27 home, no rescue; the one left is four falls in its last room, the same with the bot skill off |
-| touched tests, 380 files, one process each | 0a85191f1 | RUNNING when this was pushed: 136 done, 1 red (sfxGame, not mine: below) |
+| the full leap: 5 shapes, every bot, both settings, seeds 1-12 | 240988ed9 | 540 runs, none rescued; the skill off: rescued (logs/leaps.txt) |
+| DIRECT-59's level at 8ffc061e9, seeds 1-3 | 240988ed9 | 27 of 27, no rescue |
+| shipped stages: 8 of 102 (1-2, 2-5, 3-4, 4-2, 4-7, 5-5, 6-3, 8-2), every bot, seed 1 | just before 240988ed9 was committed, against the base | 72 runs, byte for byte the same |
+| drawcheck again after the posts: 5-55, 5-56, 5-58 | 85fb4c2d7 | PASS (logs/drawcheck-posts.txt) |
+| own tests after the posts: w5Moon, w5Rooms | 85fb4c2d7 | 38 of 38 |
+| touched tests, 380 files, one process each | 0a85191f1 | RUNNING at 12:03 PM ET: 367 done, 2 red (sfxGame and zones 7, both red on the base: below) |
 
-The lock and drawcheck were not run again after 68c87905e: what came after touches no shipped stage's layout and nothing the toys draw. The way out by the top was seen in stills only.
+The lock and drawcheck were not run again after 68c87905e: what came after touches no shipped stage's layout (the lock) and only the steps' posts (drawcheck, run again on the three toys that show them). The way out by the top was seen in stills only.
 Not run here, for the join: the gen2 bot files (columnDressLay, darkBots, lureBots, moonBots, mossLay, pacerLay, rootBots, sporeBots, teachSpoken, worlds/w3Teach32).
 
 Older, on earlier heads, not re-run: crowd cost at CPU x6, just before fa628f0f8: ratio 1.006 upright, 1.108 sideways (limit 1.2); from a miss to moving again 0.10 s; tries at most 17,405 bytes a room.
@@ -80,10 +87,13 @@ Older, on earlier heads, not re-run: crowd cost at CPU x6, just before fa628f0f8
 ## Found, not mine
 - `src/audio/sfxGame.test.ts` is red on the base too ("the puzzle event 'roll' has no sound of its own") and green on live main: it came with ENG-W5B's trolley; ENG-W5T has the cure (the lead, 12-22).
 
+- `src/game/zones.test.ts` test 7 ("4-7: its layout declares no zone") is red on the base and green on live main: it came with the World 5 base. Told to the lead and ENG-W5JOIN 12:03 PM ET.
+
 ## Learned
 - Test the thing the player sees, not the call that should cause it. The quiet's first test saw that a "clear" was sent; Dot's queue ignored it for a story card. (To the lead as fixed, then found by me and corrected the same hour.)
+- Look at the bottom of a still, not only at the hero: my posts faded out in mid-air through three sets of stills, and ENG-W5JOIN saw it.
 - Seed 1 is not a bar: 5-59 was clean on seed 1 and had 4 bad runs in seeds 1-12.
 - A bot's route that says "failed" looks like a hard level. Check the trace before the layout.
 
 ## Hours
-Start 9:26 AM ET. This page written 11:29 AM ET, the touched tests still running.
+Start 9:26 AM ET. This page brought up to date 12:03 PM ET.

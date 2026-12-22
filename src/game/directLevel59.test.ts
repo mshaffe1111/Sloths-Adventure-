@@ -32,7 +32,7 @@ const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { retur
 /** the lead's words for 5-9, verbatim (reference/handoffs/briefs-1222/direct-59.txt; the leap's line, 12-22 11:31 AM): the one place a test holds them */
 const WORDS = {
   menu: 'Seating. Cakes. Silk. Tea. The view.', trees: "Her trees stop here. It's just us.", leap: 'Jump, jump, then hold the leaf.', empty: "That's it? It's just a chair?",
-  emptyOut: "That's the hardest one.", dust: "It's been waiting a while.", crowd: 'Look at them all. Look at you.', door: "Don't sit. Don't eat. Hands off. No tea.", doorOn: "And don't stop.",
+  emptyOut: "That's the hardest one.", post: "No post, no door. It's back to the first one.", dust: "It's been waiting a while.", crowd: 'Look at them all. Look at you.', door: "Don't sit. Don't eat. Hands off. No tea.", doorOn: "And don't stop.",
 } as const;
 type Word = keyof typeof WORDS;
 const ROOMS = ['seating', 'cakes', 'tune', 'answer', 'cloth', 'thirsty', 'view1', 'empty', 'round', 'same', 'view2', 'last', 'answered'];
@@ -54,14 +54,14 @@ test('the registry: 5-9 is its hand-made file on both settings, the same stage o
 test('the words, verbatim, each held in one place and each laid once: the menu on its card, the crowd with the crowd, the rest said at their own height', () => {
   const rows = [...DOT_LINES, ...W5_DOT_LINES];
   for (const k of Object.keys(WORDS) as Word[]) {
-    assert.deepEqual(rows.filter((r) => r[4] === WORDS[k] || r[5] === WORDS[k]).map((r) => [r[0], r[1]]), [[LINE_IDS_59[k], '5-9']], `'${WORDS[k]}'`);
+    assert.deepEqual(rows.filter((r) => r[4] === WORDS[k] || r[5] === WORDS[k]).map((r) => [r[0], r[1]]), [...(k === 'leap' ? [['say.4-9.glide', '4-9']] : []), [LINE_IDS_59[k], '5-9']], `'${WORDS[k]}'`); // (the leap: 4-9 taught it in the same words)
     assert.equal(LINES_59[k], WORDS[k]);
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'tables').map((t) => t.card), [WORDS.menu, NAME_CARD], s);
     assert.equal(L(s).beats.find((b) => b.crowd)?.crowd?.say, WORDS.crowd);
     const says = all(s, 'says');
-    assert.deepEqual(says.map((q) => [q.text, q.story ?? 'must']), [[WORDS.trees, 'Dot'], [WORDS.leap, 'must'], [WORDS.empty, 'Dot'], [WORDS.emptyOut, 'Pokey'], [WORDS.dust, 'Pokey'], [WORDS.door, 'Pokey'], [WORDS.doorOn, 'Pokey']], s);
+    assert.deepEqual(says.map((q) => [q.text, q.story ?? 'must']), [[WORDS.trees, 'Dot'], [WORDS.leap, 'must'], [WORDS.empty, 'Dot'], [WORDS.emptyOut, 'Pokey'], [WORDS.post, 'Dot'], [WORDS.dust, 'Pokey'], [WORDS.door, 'Pokey'], [WORDS.doorOn, 'Pokey']], s);
     // (the stairwell passes over itself: a line with no height would be said on the wrong storey)
     for (const q of says) assert.ok(q.band && q.band[1] - q.band[0] <= 80, `${s}: '${q.text}' has no height of its own`);
   }

@@ -9,7 +9,7 @@
 import type { Beat, DirectLayout, DirectLevel, Floor, Say, Setting } from './lay.ts';
 import { ROOM } from '../w5Rooms.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
-import { NAME_CARD, ROOMS_59, type At } from './level59Rooms.ts';
+import { NAME_CARD, POST_59, ROOMS_59, type At } from './level59Rooms.ts';
 
 type Pt = { x: number; y: number };
 /** everything past the turn stands this much higher than WELL writes it (px): there his road back must be past any jump from his road out */
@@ -19,7 +19,7 @@ const OUT = 40;
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
 export const LINE_IDS_59 = {
-  menu: 'say.5-9.menu', trees: 'say.5-9.trees', leap: 'say.5-9.leap', empty: 'say.5-9.empty', emptyOut: 'say.5-9.empty.out', dust: 'say.5-9.dust',
+  menu: 'say.5-9.menu', trees: 'say.5-9.trees', leap: 'say.5-9.leap', empty: 'say.5-9.empty', emptyOut: 'say.5-9.empty.out', post: 'say.5-9.post', dust: 'say.5-9.dust',
   crowd: 'say.5-9.crowd', door: 'say.5-9.door', doorOn: 'say.5-9.door.on',
 } as const;
 const line = (id: string): string => {
@@ -146,7 +146,8 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   beats.push({ name: 'the empty room, said', x0: 3290, x1: 3730, says: [say(3370, 2121, LINES_59.empty, 'Dot'), say(3685, 2121, LINES_59.emptyOut, 'Pokey')] });
   at('round');
   // (a rest, and the golden post: 280 px on, two rests stand 260 apart at least)
-  beats.push({ name: 'the golden post', x0: 4170, x1: 4650, floors: [g(4170, 4410, 2121), g(4410, 4650, 2161)], flags: [flag(4240, 2121)], lights: [candle(4380, 2121), candle(4600, 2161)] });
+  beats.push({ name: 'the golden post', x0: 4170, x1: 4650, floors: [g(4170, 4410, 2121), g(4410, 4650, 2161)], flags: [flag(4240, 2121)], lights: [candle(4380, 2121), candle(4600, 2161)],
+    ...POST_59({ x: W.post[0], floor: y(W.post[1]) }), says: [{ ...say(4430, 2161, LINES_59.post, 'Dot'), on: 'orchid:taken' }] });
   by([4290, 2121], [4520, 2161]);
   at('same');
   // (the hard one, late: two flowers, right before the last room)

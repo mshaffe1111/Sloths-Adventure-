@@ -138,7 +138,7 @@ import { eyeOf } from './timingEye.ts'; // a human eye on World 5's timed pieces
 import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
 import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts'; // (ENG-W5H)
-import { leapable } from './leap.ts'; // (ENG-W5H)
+import { carriedOver, leapable, LEAST, tallBetween } from './leap.ts'; // (ENG-W5H)
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 import { chairParts, CHAIRS, ladderDir, type ChairStretch, type StretchState } from '../../src/game/w5Chairs.ts'; // ENG-W5C
@@ -435,7 +435,7 @@ const MOON_HOP = { beat: 0.78, quick: 0.6, before: 0.2, after: 0.5, lip: 12, aim
  * it (the lead: it changes no live run). `most`: the widest it tries (px); `least`: a shorter gap is a jump's business
  */
 export const LEAP_SKILL = { on: true, from: 5 };
-const LEAP = { least: 200, most: 720, top: 0.4, hold: 0.3, run: 120, lip: 10, err: { KID: 0.12, ADULT: 0.05 } } as const;
+const LEAP = { least: LEAST, most: 720, top: 0.4, hold: 0.3, run: 120, lip: 10, err: { KID: 0.12, ADULT: 0.05 } } as const;
 /** roomPad: a next place this far up (px) is a tall jump; a plain hop's height, drop and gap (px; flown: logs/rise.txt) */
 const ROOM_HOP = { step: 16, tall: 105, up: 102, down: 170, gap: 90, /** how far round him he looks for steps (px) */ near: 460 } as const;
 // ── /ENG-W5H ──
@@ -1165,7 +1165,7 @@ class DotShadow {
     this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock, warn: !!o?.warn, thing: o?.thing }));
   }
   lesson(id: LessonId, holding: boolean) {
-    this.say(lessonDotLine(id, 'screen', holding));
+    this.say(lessonDotLine(id, 'screen', holding, Number(this.stageId.split('-')[0])));
   }
   private help(h: StruggleHelp | null, topic?: TopicId) {
     if (h) this.say({ key: h.key, text: h.text, kind: 'struggle', who: 'Dot', topic, source: 'struggle' });
@@ -1493,6 +1493,8 @@ export interface FTRun {
   holdOn: { hit: Harm | null; life: Harm | null };
   /** a tangle kind's catches this run (hush.ts; absent: none) */
   catches?: number;
+  /** where the game dropped a direction he was holding (FirstTimerRun.heldLost; absent: nowhere, or not played on the game's own input) */
+  heldLost?: Array<{ t: number; x: number; dir: -1 | 1; frames: number }>;
   /** waiting out a sleeping roof-rail head (railPlan, ENG-RAIL): his seconds held still so, in all and the longest one (absent: none) */
   railHeld?: { total: number; longest: number };
   /** hits and lives lost in the bot's own first 5 s */
@@ -2219,8 +2221,40 @@ export interface RunOptions {
  * leaf line teaches the leaf, and a later stage of its world that never says "leaf" (4-6) still rides on it. Only moves: a stage's own
  * situational words (hide, still, freeze, low, trap) stay its own, said where they are needed. The stage that teaches a move still learns
  * it from its own line (nothing before it in its world names it). Cached per stage and setting.
+ *
+ * FROM WORLD 5 ON he also brings the jumps the worlds BEFORE his taught (`EARLIER_WORLDS_FROM`, `EARLIER_MOVES`; the lead, 12-22): a person at 5-1 has played four of
+ * them. By his own world's lines alone the double was his only while an earlier level of World 5 happened to say it in words moveOf knows; 5-1 to
+ * 5-4 were rewritten, and every bot came to 5-3 not knowing the double (5 tries lost there for the adult, 1.5 with it). Worlds 1 to 4 read their
+ * own world only, as before: their runs are the ones calibrated to the testers, and not one moves. A piece's toy (no level of the game's list, laid
+ * on a world's numbers) reads as before too: it proves what the piece asks. A level
+ * played on a toy's number until it has its own passes `knows: taughtBefore('5-9', setting)`.
  */
 const TAUGHT = new Map<string, readonly string[]>();
+const EARLIER_WORLDS_FROM = 5;
+/** of what they taught, the moves he is handed: the jumps. NOT the leaf yet: with it in hand he opened it at every let-go and sailed over the leaves
+ *  he should land on (5-4, put past a spot in 8 plays of 8, 0 without: ENG-WATCH3). It comes when he opens it only for a footing out of reach
+ *  without it; until then he has it where a line of World 5 itself asks for it */
+const EARLIER_MOVES: ReadonlySet<string> = new Set(['double', 'jump']);
+/** the moves these stages' own lines teach (firsttimerKnows.test.ts) */
+function movesSaid(cs: readonly LevelConfig[], setting: 'easy' | 'normal', out: Set<string>): void {
+  for (const c of cs) {
+    const st = generateStage({ ...c, unlocked: true }, setting) as { proto?: { hints?: readonly { text: string }[] } };
+    for (const h of st.proto?.hints ?? []) {
+      const m = moveOf(h.text)?.move;
+      if (m) out.add(m);
+    }
+  }
+}
+/** what a whole world teaches, once a run of the tools */
+function worldTeaches(world: number, setting: 'easy' | 'normal'): readonly string[] {
+  const key = `world ${world}|${setting}`, hit = TAUGHT.get(key);
+  if (hit) return hit;
+  const out = new Set<string>();
+  movesSaid(generateAllLevels().filter((c) => c.worldIndex === world && !c.secret), setting, out);
+  const list = [...out].sort();
+  TAUGHT.set(key, list);
+  return list;
+}
 export function taughtBefore(id: string, setting: 'easy' | 'normal'): readonly string[] {
   const key = `${id}|${setting}`;
   const hit = TAUGHT.get(key);
@@ -2229,14 +2263,9 @@ export function taughtBefore(id: string, setting: 'easy' | 'normal'): readonly s
   try { me = levelConfig(id); } catch { me = undefined; }
   const out = new Set<string>();
   if (me && !me.secret) {
-    for (const c of generateAllLevels()) {
-      if (c.worldIndex !== me.worldIndex || c.secret || c.miniIndex >= me.miniIndex) continue;
-      const st = generateStage({ ...c, unlocked: true }, setting) as { proto?: { hints?: readonly { text: string }[] } };
-      for (const h of st.proto?.hints ?? []) {
-        const m = moveOf(h.text)?.move;
-        if (m) out.add(m);
-      }
-    }
+    const { worldIndex, miniIndex } = me;
+    movesSaid(generateAllLevels().filter((c) => c.worldIndex === worldIndex && !c.secret && c.miniIndex < miniIndex), setting, out);
+    if (worldIndex >= EARLIER_WORLDS_FROM && generateAllLevels().some((c) => c.id === id)) for (let w = 1; w < worldIndex; w++) for (const m of worldTeaches(w, setting)) if (EARLIER_MOVES.has(m)) out.add(m);
   }
   const list = [...out].sort();
   TAUGHT.set(key, list);
@@ -2582,6 +2611,8 @@ export class FirstTimerRun {
   private stillSpot: { until: number } | null = null;
   /** ENG-W5G: a rude piece's skill has him until then (rudeBot.ts) */
   private rudeUntil = -1;
+  /** he waits on purpose at one of 5-5's pieces: on a pot's own bark, far under the way, or at a post (dareBot.ts) [ENG-W5F] */
+  private dareWait = false;
   /** off the way and under it, the way to his wood's way up he last chose standing (offWayUp), kept through a hop */
   private upHold: { x: number; y: number; t: number } | null = null;
   /** the last bud he filled, when, and the height its lift sets him at (a ride: downEnd's off-the-way end reads only that wood) */
@@ -8929,7 +8960,7 @@ export class FirstTimerRun {
     if (((this.e.w5 as { rude?: { view: { under: number } } | null } | null | undefined)?.rude?.view.under ?? -1) >= 0) { this.roomSteps = null; return null; }
     const rooms = (this.e.w5 as { rooms?: W5Rooms | null } | null | undefined)?.rooms;
     const p = this.sim.p;
-    if (!MOON_SKILL.steps || (!rooms && !this.leaps.length) || rooms?.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
+    if (!MOON_SKILL.steps || (!rooms && !this.leaps.some((q) => p.x > Math.min(q.x0, q.x1) - LEAP.most && p.x < Math.max(q.x0, q.x1) + LEAP.most)) || rooms?.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
     const r = rooms?.row.rooms[rooms.at];
     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
     const run = this.roomSteps;
@@ -9006,7 +9037,7 @@ export class FirstTimerRun {
   /** LEAP_SKILL: the leaps on his traced way (from a lip to where it lands), and the one he is on: when he left (his clock), when his second
    *  press comes (s after), whether it has, and the way */
   private leaps: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
-  private leap: { q: { x0: number; y0: number; x1: number; y1: number }; dir: -1 | 1; at: number; second: number; two: boolean; back: boolean } | null = null;
+  private leap: { q: { x0: number; y0: number; x1: number; y1: number }; dir: -1 | 1; at: number; second: number; two: boolean; back: boolean; since: number } | null = null;
   private leapFrom: object | null = null;
   private leapTries = 0;
   /** LEAP_SKILL is on for this stage: a hand-laid one, from World 5 on */
@@ -9016,7 +9047,20 @@ export class FirstTimerRun {
   private leapsOf(segs: ReadonlyArray<{ kind: string; x0: number; y0: number; x1: number; y1: number }>): void {
     this.leaps = this.leapsHere()
       ? segs.filter((s) => (s.kind === 'glide' || s.kind === 'presumed') && Math.abs(s.x1 - s.x0) >= LEAP.least && Math.abs(s.x1 - s.x0) <= LEAP.most).map(({ x0, y0, x1, y1 }) => ({ x0, y0, x1, y1 }))
+        .filter((q) => { const f = this.sim.platforms.find((g) => Math.abs(g.y - q.y0) < 4 && q.x0 >= g.x - 4 && q.x0 <= g.x + g.width + 4); return !!f && this.leapOver(q, this.lipOf(f, q.x1 > q.x0 ? 1 : -1)); })
       : [];
+  }
+  /** the lip he leaves floor `f` from, over any floor that goes on level from it (the traced leap starts where he came onto the ledge) */
+  private lipOf(f: Platform, dir: -1 | 1): number {
+    const end = (g: Platform) => (dir > 0 ? g.x + g.width : g.x);
+    let lip = end(f), more: Platform | undefined;
+    while ((more = this.sim.platforms.find((g) => !g.broken && g.type === 'solid' && Math.abs(g.y - f.y) < 2 && g.x <= lip + 1 && g.x + g.width >= lip - 1 && (end(g) - lip) * dir > 1))) lip = end(more);
+    return lip;
+  }
+  /** from that lip it is within the leap's reach, nothing tall stands in it and nothing that comes and goes carries him over instead (leap.ts) */
+  private leapOver(q: { y0: number; x1: number; y1: number }, lip: number): boolean {
+    const a = { x: lip, y: q.y0 }, b = { x: q.x1, y: q.y1 };
+    return leapable(Math.abs(b.x - a.x), a.y - b.y) && !tallBetween(this.sim.platforms, a, b) && !carriedOver(this.sim.stage, a, b);
   }
   private leapPad(): Pad | null {
     if (!this.leaps.length) return null;
@@ -9037,17 +9081,14 @@ export class FirstTimerRun {
     if (!here) return null;
     const q = this.leaps.find((s) => Math.abs(here.y - s.y0) < 4 && s.x0 >= here.x - 4 && s.x0 <= here.x + here.width + 4);
     if (!q) return null;
-    const dir: -1 | 1 = q.x1 > q.x0 ? 1 : -1, end = (f: Platform) => (dir > 0 ? f.x + f.width : f.x);
-    // (from the lip of the floor he stands on, over any floor that goes on level from it: the traced leap starts where he came onto the ledge)
-    let lip = end(here), more: Platform | undefined;
-    while ((more = this.sim.platforms.find((f) => !f.broken && f.type === 'solid' && Math.abs(f.y - here.y) < 2 && f.x <= lip + 1 && f.x + f.width >= lip - 1 && (end(f) - lip) * dir > 1))) lip = end(more);
-    const left = (lip - p.x) * dir;
-    if (left > 300 || !leapable(Math.abs(q.x1 - lip), q.y0 - q.y1)) return null;
+    const dir: -1 | 1 = q.x1 > q.x0 ? 1 : -1, lip = this.lipOf(here, dir), left = (lip - p.x) * dir;
+    if (left > 300 || !this.leapOver(q, lip)) return null;
     // (a few steps back, as far as the ledge and a room's side let him)
     const run = Math.min(LEAP.run, here.width - 44);
-    this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200 };
+    this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200, since: this.t };
     const me = this.leap;
-    if (me.back) { if (left < run) return on(-dir as -1 | 1); me.back = false; }
+    // (something stands behind him, a parked trolley: he goes from where he is)
+    if (me.back) { if (left < run && !(this.t - me.since > 0.4 && Math.abs(p.vx) < 5)) return on(-dir as -1 | 1); me.back = false; }
     if (left > LEAP.lip) return on(dir);
     // (a tier bot presses as the testers of its tier did, dbl2Q, their own spread; the kid and the adult miss the top by `err`. A leap he has missed he
     //  times better: each miss halves the error)
@@ -9077,7 +9118,7 @@ export class FirstTimerRun {
     const web = padBotStep(this); this.webOn = !!web; if (web) { if (web.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(web.pad); } // the web skills (padBot.ts, ENG-W5E)
     const drop = this.dropPad(); // (ENG-W5D)
     if (drop) return this.thumbOn(drop);
-    const dare = dareBotStep(this); if (dare) { if (dare.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(dare.pad); } // [ENG-W5F] 5-5's posts and steam (dareBot.ts)
+    const dare = treeOf(this) ? null : dareBotStep(this); this.dareWait = !!dare?.wait; if (dare) { if (dare.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(dare.pad); } // [ENG-W5F] 5-5's posts and steam (dareBot.ts)
     const rude = rudeBotStep(this); if (rude) { this.rudeUntil = this.t + 1; this.stillSpot = { until: this.t + DT }; return this.thumbOn(rude); } // World 5's rude pieces (rudeBot.ts, ENG-W5G)
     const net = treeOf(this) ? null : netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
@@ -10160,11 +10201,13 @@ export class FirstTimerRun {
     // (nor on a bough over the road, followOver: he is over the way, however high, never fallen off it)
     const leaving = p.grounded && (!!this.mossDrop || this.overRoad);
     // (nor while a rude piece has him, ENG-W5G: a way on a flower or a drawer has yet to open is no fall back from it)
+    // (nor while he waits on a pot's own bark for its next pour: the way on is far over him, and each half second there was counted a fall
+    //  back, a rescue after 1.5 s; DIRECT-55's last crossing. ENG-W5F)
     // (on a tree whose storeys fold back a fall sets him on a floor his way does not pass: his way is read again from that floor, and the
     //  fall counted once, by the place he had got up to; three from one place are a loop, as below. ENG-W5G)
     const tree = treeOf(this);
     if (tree && !held && p.grounded && !this.stillAim) this.treeFell(tree);
-    else if (!tree && (far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn && !(t < this.rudeUntil)) {
+    else if (!tree && (far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn && !this.dareWait && !(t < this.rudeUntil)) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;
@@ -10363,6 +10406,30 @@ export class FirstTimerRun {
     this.rimWatch.step(e.gameTime, this.sim.p, (l) => e.glowWake.get(l.id ?? -1));
   }
 
+  /**
+   * THE HELD THUMB (ENG-BOTS2, 12-22; ENG-W5D's shape, DIRECT-53's find). A finger sends its direction once, when it goes down or turns, and
+   * nothing while it is held; a sim that sets the pad afresh each frame put back whatever the game had wiped, so no bot saw a child stand still
+   * after a soft seat until he lifted his thumb. With the game's own input (RunOptions.realInput) every frame is checked: what he holds left or
+   * right, the input must still say. A spell where it does not is written down (castBots.ts fails the run). Put back or started again, his
+   * presses are dropped on purpose: not looked at till he next turns his thumb
+   */
+  readonly heldLost: Array<{ t: number; x: number; dir: -1 | 1; frames: number }> = [];
+  private thumb: { dir: -1 | 0 | 1; free: boolean; lost: boolean; lives: number } = { dir: 0, free: false, lost: false, lives: -1 };
+  private thumbKept(pad: Pad): void {
+    if (!this.opts.realInput) return;
+    const p = this.sim.p, w = this.thumb, st = this.e.input.state;
+    const dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0;
+    if (dir !== w.dir) w.free = false;
+    w.dir = dir;
+    if (w.lives < 0) w.lives = this.e.lives;
+    if (this.placed || this.e.lives !== w.lives || (this.frames > 1 && Math.hypot(p.x - this.lastX, p.y - this.lastY) >= 100)) w.free = true;
+    w.lives = this.e.lives;
+    const lost = dir !== 0 && !w.free && !(dir > 0 ? st.right && !st.left : st.left && !st.right);
+    if (lost && !w.lost) this.heldLost.push({ t: +this.t.toFixed(1), x: Math.round(p.x), dir: dir as -1 | 1, frames: 0 });
+    if (lost) this.heldLost[this.heldLost.length - 1].frames++;
+    w.lost = lost;
+  }
+
   play(): this {
     // (three times the stage's own length where it has one (STAGE_SECONDS), as 360 s is for a two-minute stage: World 4's longer stages ran out of time at 360 s while
     // the bot was still making its way up, round 5 2026-10-29)
@@ -10373,6 +10440,7 @@ export class FirstTimerRun {
       this.prog.overLine = !!this.lineOverhead();
       const pad = this.pad();
       this.sim.frame(pad);
+      this.thumbKept(pad);
       this.watchRims();
       if (PRESS_TRACE.on && pad.press && this.pressWant !== undefined) PRESS_TRACE.rows.push({ want: this.pressWant, got: this.t });
       if (this.hopOpen) {
@@ -10530,6 +10598,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     goal: run.goalNow(),
     holdOn: hold,
     ...(run.catches ? { catches: run.catches } : {}),
+    ...(run.heldLost.length ? { heldLost: run.heldLost } : {}),
     ...(run.railHeld > 0 ? { railHeld: { total: +run.railHeld.toFixed(1), longest: +run.railHeldLongest.toFixed(1) } } : {}),
     opening: harms.filter((h) => h.t < 5),
     harms,

@@ -26,7 +26,7 @@ import { logCatches, lianaDrops, lockedLianas } from '../../src/game/gen2/riverL
 import { difficulty } from '../../src/game/difficulty.ts';
 import { bucketPeriod, turnTime } from '../../src/game/wheel.ts';
 import { stageWheels } from '../../src/game/gen2/wheelLay.ts';
-import { leapable } from './leap.ts'; // (ENG-W5H)
+import { carriedOver, leapable, tallBetween } from './leap.ts'; // (ENG-W5H)
 import type { Stage } from './stages.ts';
 import { towerCorners } from './towerRoute.ts';
 
@@ -477,8 +477,8 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
     for (const a of walkable) for (const b of walkable) {
       const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b), gap = Math.max(bx0 - ax1, ax0 - bx1);
       if (a === b || gap < 200 || !leapable(gap, a.y - b.y) || jumpOK(a, b, true).ok) continue;
-      const lo = Math.min(ax1, bx1), hi = Math.max(ax0, bx0);
-      if (!plats.some((c) => c !== a && c !== b && !c.broken && c.height >= 50 && c.x < hi && c.x + c.width > lo && c.y < Math.min(a.y, b.y) - 40 && c.y + c.height > Math.min(a.y, b.y) - 160)) addEdge(keyOf(a), keyOf(b), 'leap');
+      const right = bx0 >= ax1, from = { x: right ? ax1 : ax0, y: a.y }, to = { x: right ? bx0 : bx1, y: b.y };
+      if (!carriedOver(stage, from, to) && !tallBetween(plats.filter((c) => c !== a && c !== b), from, to)) addEdge(keyOf(a), keyOf(b), 'leap');
     }
   };
   const segs: Seg[] = [];

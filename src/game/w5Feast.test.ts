@@ -7,13 +7,14 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { layDirect, type Beat, type DirectLayout } from './direct/lay.ts';
+import type { Platform } from './types.ts';
 import { cookieToyLayout, COOKIE_TOY, FEAST_ROW, feastToyLayout, FEAST_TOY, FEAST_TOYS, hillToyLayout, HILL_TOY, HILL_ROW, jellyToyLayout, JELLY_ROW, JELLY_TOY, RUN_ROW, RUN_TOY, runToyLayout, sniffToyLayout, SNIFF_TOY } from './direct/feastHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PHYS } from './physics.ts';
 import {
-  FAR, farFoot, type FeastRow, notchOf,
+  FAR, farFoot, holesOf, type FeastRow, notchOf,
   BEETLE, COOKIE, CREAM, CUBE, DROP, DROP_STEERS, DROP_V, dropFaults, FEAST_TEACH, flyDrop, hopTime, JELLY, landJelly, newFeast, newJelly, PETAL_OVER, RUN, riseOf, shellTop, SNIFF, newSniff,
   stepJelly, stepSniff, swelling, throwFor, type SniffCake,
 } from './w5Feast.ts';
@@ -206,4 +207,24 @@ test('planted: a cookie run over a real drop, laid wrong each way, and the maker
   no({ n: 5 }, /5 cookies/);
   no({ side: COOKIE.most + 10 }, /no hard ledge/);
   no({ flag: 300 }, /no flag/);
+});
+
+test('the horizon stays: by a real drop a far thing stands where it stood, on the ledges beside it (the lead, 12-22: sunk there, half of 5-3 had no feast behind it)', () => {
+  const st = layDirect(threadFixtureLevel(RUN_TOY), runToyLayout('normal'), 'normal') as unknown as { platforms: Platform[]; proto: { w5: { feast: FeastRow } } };
+  const row = st.proto.w5.feast, holes = holesOf(st.platforms, row.icing), hole = { x0: RUN_ROW.edge, x1: RUN_ROW.edge + 2 * RUN_ROW.side + 3 * COOKIE.w + 2 * RUN_ROW.apart };
+  assert.deepEqual(holes, [hole], 'the level knows its real drop');
+  assert.deepEqual(holesOf((layDirect(threadFixtureLevel(RUN_TOY), runToyLayout('easy'), 'easy') as unknown as typeof st).platforms, []), [], 'Easy has a floor there');
+  const feastToy = layDirect(threadFixtureLevel(FEAST_TOY), feastToyLayout('normal'), 'normal') as unknown as typeof st;
+  assert.deepEqual(holesOf(feastToy.platforms, feastToy.proto.w5.feast.icing), [], 'an icing slope is no hole');
+  assert.ok(row.far.length === 2);
+  let seen = 0;
+  for (const t of row.far) {
+    const w = t.h * (t.kind === 'teapot' ? 1.24 : 0.24);
+    for (let cx = 300; cx < RUN_ROW.width - 300; cx += 10) {
+      const y = farFoot(row, cx + (t.x - cx) * FAR.par, w, t.y);
+      assert.ok(y >= RUN_ROW.near && y <= RUN_ROW.near + RUN_ROW.up + 2 * FAR.sink, `the ${t.kind} at camera ${cx}: its foot at ${y.toFixed(0)}, off the ledges`);
+      seen++;
+    }
+  }
+  assert.ok(seen > 400);
 });

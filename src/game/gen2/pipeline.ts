@@ -4748,8 +4748,9 @@ export const laidAsks = (st: Gen2Stage): NonNullable<Laid['asks']> => ASKS.get(s
 /**
  * levelCheck on the stage as this difficulty will play it: an Easy purge or gauntlet is held to easyMode's goal (budget.quota.check,
  * round(0.6 x the goal)), which the engine's easyStage sets at play; the stage itself keeps the designed goal in its config
+ * `air`: false on a replayed proven plan only (levelCheck.ts CheckOptions.air).
  */
-export function checkStage(st: GeneratedStage, budget: StageBudget): ReturnType<typeof validateStage> {
+export function checkStage(st: GeneratedStage, budget: StageBudget, air = true): ReturnType<typeof validateStage> {
   const cfg = st.config;
   const held = budget.quota.check === cfg.targetCount ? st : { ...st, config: { ...cfg, targetCount: budget.quota.check } };
   // (a stage of legs: no run leg laid over another (legs.ts legOverlaps; 2-7's design, Pushback 1: a leg laid back left at the ground of
@@ -4757,10 +4758,10 @@ export function checkStage(st: GeneratedStage, budget: StageBudget): ReturnType<
   // cannot mend it, and the swaps spent the pool: refuseNotThrow.test's rule), ENG-27)
   const legsLaid = (st as Partial<Gen2Stage>).gen2?.tower?.legs;
   const over = legsLaid ? legOverlaps(legsLaid) : [];
-  if (over.length) return { ...validateStage(held, { slots: false }), ok: false, errors: over.map((e) => `legs: ${e}`) };
+  if (over.length) return { ...validateStage(held, { slots: false, air }), ok: false, errors: over.map((e) => `legs: ${e}`) };
   // (1-1 links level jumps by the flown arcs too, R-165.61; every other stage exactly as before)
   // (the walk-under slot rule judges the finished stage only: slots false in the roll, levelCheck.ts CheckOptions.slots)
-  const res0 = judgedOnArcs(budget.id) ? validateStage(held, { arcs: linkArcs(budget.difficulty, budget.id), slots: false }) : validateStage(held, { slots: false });
+  const res0 = judgedOnArcs(budget.id) ? validateStage(held, { arcs: linkArcs(budget.difficulty, budget.id), slots: false, air }) : validateStage(held, { slots: false, air });
   // (every log river is held to riverLay's fairness: logs a hop apart and evenly spaced, a beat he can count, a bank to board from and the
   // next log's tell in view; riverFaults, the same rule the hand-built World 2 is held to. A stage with no log river gets nothing)
   const wet = [...riverFaults(st, budget.difficulty).map((e) => `river: ${e}`), ...padFaults(st).map((e) => `pads: ${e}`), ...snapFaults(st, budget.difficulty).map((e) => `snap: ${e}`), ...beatCastFaults(st, budget.world).map((e) => `cast: ${e}`), ...wheelFaults(st, budget.difficulty).map((e) => `wheel: ${e}`)];
@@ -4770,7 +4771,7 @@ export function checkStage(st: GeneratedStage, budget: StageBudget): ReturnType<
   // (and a creaky limb laid before its lesson is over: creak.ts. One after it may be the way, Matt's rule)
   if (!st.platforms.some(needless)) return res;
   const bareSt = { ...held, platforms: held.platforms.filter((p) => !needless(p)) };
-  const bare = judgedOnArcs(budget.id) ? validateStage(bareSt, { arcs: linkArcs(budget.difficulty, budget.id), slots: false }) : validateStage(bareSt, { slots: false });
+  const bare = judgedOnArcs(budget.id) ? validateStage(bareSt, { arcs: linkArcs(budget.difficulty, budget.id), slots: false, air }) : validateStage(bareSt, { slots: false, air });
   const need = bare.errors.filter((e) => !/^(flower|leaf|heart) #/.test(e)).map((e) => `crumbling tiles needed: ${e}`);
   return need.length ? { ...res, ok: false, errors: [...res.errors, ...need] } : res;
 }
@@ -4824,8 +4825,9 @@ type Verdict = { ok: true; thin?: boolean } | { ok: false; swap?: number; reroll
  *   still unreachable there, or a room that cannot be solved: that one section is swapped (the caller bans it at that slot);
  *   a purge's or gauntlet's animals short of its goal: a longer stage (the caller adds a section);
  *   anything else (another quota short): a whole re-roll.
+ * `air`: false on a replayed proven plan only (levelCheck.ts CheckOptions.air).
  */
-export function checkAndRepair(b: Built, budget: StageBudget, repairs: Repair[], tried: Set<string>, landings = true): Verdict {
+export function checkAndRepair(b: Built, budget: StageBudget, repairs: Repair[], tried: Set<string>, landings = true, air = true): Verdict {
   const st = b.stage;
   // (a rolled graph's teach or test whose block can be walked round is swapped: the place rule comes before the level check)
   // (and one whose laid exit left the corridor: the way on is lost past it, whichever section comes next)
@@ -4859,7 +4861,7 @@ export function checkAndRepair(b: Built, budget: StageBudget, repairs: Repair[],
     if (fix.moved) repairs.push({ kind: 'stretch', note: `landings: ${fix.moved} petal(s) moved off a dead zone` });
   }
   for (let it = 0; it < 8; it++) {
-    const res = checkStage(st, budget);
+    const res = checkStage(st, budget, air);
     if (res.ok) {
       const fights = fightsForGoal(budget);
       const before = st.enemies.filter((e) => e.x <= st.exitTotemX - 200).length;
@@ -5370,7 +5372,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
       if (e instanceof TowerRefusal) throw new Error(`gen2 ${req.config.id} (easy): Normal's plan refused on Easy: ${e.message}`);
       throw e;
     }
-    const v = checkAndRepair(b, budget, repairs, new Set());
+    const v = checkAndRepair(b, budget, repairs, new Set(), true, !R);
     const st = b.stage;
     const fast = gen2Model(st, MODEL_FAST);
     st.gen2.modelled = { typical: Math.round(gen2Model(st, MODEL_TYPICAL) * 10) / 10, fast: Math.round(fast * 10) / 10 };
@@ -5389,7 +5391,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
   if (req.replay) {
     const repairs: Repair[] = [];
     const b = assemble(req, budget, graph, req.replay.seed, { plan: req.replay.plan, recent: req.recent, usedVersions: req.usedVersions });
-    const v = checkAndRepair(b, budget, repairs, new Set());
+    const v = checkAndRepair(b, budget, repairs, new Set(), true, false);
     const st = b.stage;
     st.gen2.rerolls = req.replay.rerolls;
     st.gen2.repairs = repairs;
