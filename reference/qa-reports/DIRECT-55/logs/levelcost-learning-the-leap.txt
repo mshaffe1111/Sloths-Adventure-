@@ -1,0 +1,21 @@
+# levelcost 5-5, seeds 1-12, before J4, WITHOUT the full-leap skill, crux leaps 600: players who learn the leap by missing it
+WHAT 5-5 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 10, 165.9 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       3 (1-4)  target 3 to 4: OK; got there with no put-past 11/12; where: x 19220-19293 58% (soft fall, set back 18, soft fall, set back, PUT PAST: the bot could not do it 1); x 18555-18618 36% (soft fall, set back 12); x 12813-12813 3% (soft fall, set back 1)  <- one spot takes more than half
+   adult     3 (2-5)  target 1 to 2: TOO HARD; got there with no put-past 7/12; where: x 19215-19287 62% (soft fall, set back 18, fall (pit), PUT PAST: the bot could not do it 3); x 18567-18628 38% (soft fall, set back 14, soft fall, set back, PUT PAST: the bot could not do it 1)  <- one spot takes more than half
+   child   6.5 (2-13); got there with no put-past 9/12; where: x 8416-8612 59% (soft fall, set back 46, fall (pit) 5); x 18042-18617 13% (soft fall, set back 10, fall (pit) 2); x 19210-19292 12% (soft fall, set back 9, fall (pit) 2)  <- 9 tries at one spot in one play (5 at most)  <- one spot takes more than half
+   middle  4.5 (1-11); got there with no put-past 12/12; where: x 8408-8616 63% (soft fall, set back 31, fall (pit) 6); x 19236-19278 17% (soft fall, set back 8, fall (pit) 2); x 18567-18614 15% (soft fall, set back 9)  <- 10 tries at one spot in one play (5 at most)  <- one spot takes more than half
+   expert    3 (2-9); got there with no put-past 12/12; where: x 8410-8616 38% (soft fall, set back 17); x 19192-19282 31% (soft fall, set back 13, fall (pit) 1); x 18549-18609 24% (soft fall, set back 9, fall (pit) 2)
+3. THE CRUX (kid and adult): x 19215-19293, 43 tries in 24 plays (soft fall, set back 36, soft fall, set back, PUT PAST: the bot could not do it 4); 82% through the level; 18.6 s after the flag or the put-back
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 3, 117.7 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there with no put-past 12/12
+   adult     0 (0-0); got there with no put-past 12/12
+   child     0 (0-2); got there with no put-past 12/12; where: x 8579-8616 50% (soft fall, set back 2); x 12403-12403 25% (soft fall, set back 1); x 20789-20789 25% (soft fall, set back 1)
+   middle    0 (0-2); got there with no put-past 12/12; where: x 8588-8606 100% (soft fall, set back 6)
+3. THE CRUX (every bot): x 8579-8616, 8 tries in 48 plays (soft fall, set back 8); 40% through the level; 10 s after the flag or the put-back
