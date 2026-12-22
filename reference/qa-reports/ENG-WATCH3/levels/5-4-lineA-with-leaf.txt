@@ -1,0 +1,35 @@
+f2c5bd3326ccb95700072469ccfc636ad4eca96b
+WHAT 5-4 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 10, 165.3 s): 5, 16 s in all, 9% of the level  <- the rule: none but two named rests
+   x 2074 -> 3604: 1808 px, 6.4 s; from silk line that lets go to jump over a drop; in 4 of 12 plays
+   x 10865 -> 11877 (y 740 -> 1200): 1003 px, 5.1 s; from jump over a drop to silk line that lets go; in 12 of 12 plays
+   x 13782 -> 13771: 1162 px, -0.1 s; from silk line that lets go to jump over a drop; in 11 of 12 plays
+   x 13781 -> 13770: 1162 px, -0.1 s; from silk line that lets go to jump over a drop; in 11 of 12 plays
+   x 15180 -> 15843 (y 682 -> 207): 1030 px, 4.4 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       4 (1-5)  target 3: TOO HARD, of 41 in all 1 a storey climbed again; got there 12/12, put past a spot in 9; where: x 14247-14255 54% (soft fall, set back 16, soft fall, set back, PUT PAST: the bot could not do it 5); x 9498-9506 22% (soft fall, set back 7, soft fall, set back, PUT PAST: the bot could not do it 2); x 3978-3981 10% (PUT PAST: the bot could not do it 4)  <- one spot takes more than half
+   adult     4 (1-8)  target 1: TOO HARD, of 49 in all 2 a storey climbed again; got there 12/12, put past a spot in 11; where: x 14247-14255 45% (soft fall, set back 17, soft fall, set back, PUT PAST: the bot could not do it 4); x 9498-9506 22% (soft fall, set back 9, soft fall, set back, PUT PAST: the bot could not do it 2); x 3974-3983 16% (PUT PAST: the bot could not do it 8)
+   child   3.5 (2-11), of 66 in all 16 a storey climbed again; got there 12/12, put past a spot in 2; where: x 14247-14255 61% (soft fall, set back 34, fall (pit) 4); x 13765-13769 17% (a storey lost, climbed again (let go) 11); x 9378-9522 11% (soft fall, set back 7)  <- 9 tries at one spot in one play (5 at most)  <- one spot takes more than half
+   middle  2.5 (0-14), of 44 in all 7 a storey climbed again; got there 12/12, put past a spot in 1; where: x 14247-14255 73% (soft fall, set back 29, fall (pit) 2); x 13765-13770 11% (a storey lost, climbed again (let go) 5); x 5407-5412 5% (a storey lost, climbed again (jumped) 2)  <- 9 tries at one spot in one play (5 at most)  <- one spot takes more than half
+   expert    2 (1-6), of 27 in all 3 a storey climbed again; got there 12/12, put past a spot in 0; where: x 14247-14255 78% (soft fall, set back 20, fall (pit) 1); x 13765-13767 7% (a storey lost, climbed again (let go) 2); x 13547-13547 4% (soft fall, set back 1)  <- one spot takes more than half
+3. THE CRUX (kid and adult): x 14247-14255, 44 tries in 24 plays (soft fall, set back 33, soft fall, set back, PUT PAST: the bot could not do it 9); 83% through the level; 8.6 s after the flag or the put-back
+4. THE LEAD'S BARS: RED the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 6, 149.8 s): 5, 25 s in all, 17% of the level
+   x 5420 -> 6650: 1231 px, 6.6 s; from jump over a drop to on a leaf or petal that goes; in 11 of 12 plays
+   x 7230 -> 7774: 732 px, 3.1 s; from jump over a drop to jump over a drop; in 10 of 12 plays
+   x 7837 -> 8941: 1101 px, 5.6 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 10868 -> 11879 (y 740 -> 1200): 1001 px, 5.1 s; from jump over a drop to silk line that lets go; in 12 of 12 plays
+   x 15181 -> 15843 (y 682 -> 207): 1028 px, 4.4 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 0 to 1: OK, of 5 in all 5 a storey climbed again; got there 12/12, put past a spot in 0; where: x 11825-11880 60% (a storey lost, climbed again (jumped) 3); x 5420-5440 40% (a storey lost, climbed again (jumped) 2)
+   adult     0 (0-1), of 3 in all 3 a storey climbed again; got there 12/12, put past a spot in 0; where: x 5425-5444 67% (a storey lost, climbed again (jumped) 2); x 11833-11833 33% (a storey lost, climbed again (jumped) 1)
+   child     0 (0-1), of 2 in all 2 a storey climbed again; got there 12/12, put past a spot in 0; where: x 11943-11953 100% (a storey lost, climbed again (jumped) 2)
+   middle    0 (0-2), of 5 in all 5 a storey climbed again; got there 12/12, put past a spot in 0; where: x 11901-11960 100% (a storey lost, climbed again (jumped) 5)
+3. THE CRUX (kid and adult): x 11825-11880, 4 tries in 24 plays (a storey lost, climbed again (jumped) 4); 77% through the level; -0.8 s after the flag or the put-back
+4. THE LEAD'S BARS: RED Easy at most 35% straight, no run over 6 s
+
+EXIT 0

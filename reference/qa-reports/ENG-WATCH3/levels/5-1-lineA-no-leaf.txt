@@ -1,0 +1,27 @@
+f2c5bd3326ccb95700072469ccfc636ad4eca96b
+WHAT 5-1 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer, without the leaf
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 7, 153.4 s): 1, 6 s in all, 4% of the level
+   x 46 -> 1530 (y 782 -> 1031): 1476 px, 5.5 s; from the start to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 1 to 2: TOO EASY; got there 12/12, put past a spot in 5; where: x 2340-2340 100% (PUT PAST: the bot could not do it 5)
+   adult     0 (0-1)  target 0 to 1: OK; got there 12/12, put past a spot in 5; where: x 2340-2340 100% (PUT PAST: the bot could not do it 5)
+   child     1 (0-7), of 24 in all 2 a storey climbed again; got there 12/12, put past a spot in 0; where: x 25644-25895 38% (soft fall, set back 9); x 30601-31074 17% (soft fall, set back 2, fall (water) 2); x 27978-28367 13% (soft fall, set back 3)
+   middle  0.5 (0-4); got there 12/12, put past a spot in 0; where: x 22099-22301 55% (soft fall, set back 6); x 25835-25895 27% (soft fall, set back 3); x 27978-27978 18% (soft fall, set back 2)
+   expert    1 (0-6); got there 12/12, put past a spot in 0; where: x 25612-25895 50% (soft fall, set back 8, fall (water) 1); x 30601-31081 33% (soft fall, set back 6); x 22099-22301 11% (soft fall, set back 2)  <- 6 tries at one spot in one play (5 at most)
+3. THE CRUX (kid and adult): x 2340-2340, 10 tries in 24 plays (PUT PAST: the bot could not do it 10); 6% through the level  <- before 60%; 0 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; RED the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 9, 144.5 s): 1, 6 s in all, 4% of the level
+   x 46 -> 1531 (y 782 -> 1031): 1476 px, 5.5 s; from the start to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-2)  target 0 to 1: OK; got there 12/12, put past a spot in 1; where: x 2340-2340 33% (PUT PAST: the bot could not do it 1); x 25895-25895 33% (soft fall, set back 1); x 30601-30601 33% (soft fall, set back 1)
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     2 (0-4); got there 12/12, put past a spot in 0; where: x 31081-31081 28% (soft fall, set back 7); x 22219-22301 28% (soft fall, set back 7); x 25876-25895 24% (soft fall, set back 6)
+   middle  0.5 (0-2); got there 12/12, put past a spot in 0; where: x 30601-31081 43% (soft fall, set back 3); x 25040-25040 29% (soft fall, set back 2); x 25876-25876 14% (soft fall, set back 1)
+3. THE CRUX (kid and adult): x 2340-2340, 1 tries in 24 plays (PUT PAST: the bot could not do it 1); 6% through the level; 0 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s
+
+EXIT 0
