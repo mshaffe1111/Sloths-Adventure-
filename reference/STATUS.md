@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 3:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 3:37 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -9,8 +9,8 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
   branch's. Publish run 50963615280, APK run 50963615159. LIVE, CHECKED 11:15 PM: Publish 32 of 32 jobs
   green, gh-pages 1c69ea61e ("Publish db5991b") holds 0.10.17, its pages deployment succeeded, APK v0.10.17-62 on Releases (the site itself cannot
   be opened from here).
-- World 3: 9 of 9. World 4: 8 of 9 (4-9 left). Matt's test link EnK5 (version 1797965599-b2c3, 1:53 PM 12-22) = 5-1 to 5-4 with THE PIT CURE, 5-3's sky, 5-1's narrow banks, 4-9 and the swim (#fixture=swim). CHECKED: the lead played all four to the door both ways on that build (0 to 1 heart), the swim and the start-up check; read back file by file. NOT YET ON IT: 5-2's and 5-3's hard endings, Dot's cures, the light in two layers, the green cleaning, the strip, shadow and bank cures.
-- **0.10.18 (4-9): MATT SAID PUSH 1:43 PM 12-22** ("Yes. Pull the request so we can merge it."). PR #95 open 1:44 PM, not a draft, mergeable, clean, 0 checks of its own; head f4bc629f072ebe660e05905e3b75195d906d6feb. WAITS FOR HIS MERGE, with "Create a merge commit" (squash or rebase would carry skip-CI onto main and nothing would publish). The lead is subscribed to it. After the merge: Publish (about an hour), pages, APK on Releases, live title 0.10.18.
+- World 3: 9 of 9. World 4: 9 of 9. Matt's test link EnK5 (version 1797965599-b2c3, 1:53 PM 12-22) = 5-1 to 5-4 with THE PIT CURE, 5-3's sky, 5-1's narrow banks, 4-9 and the swim (#fixture=swim). CHECKED: the lead played all four to the door both ways on that build (0 to 1 heart), the swim and the start-up check; read back file by file. NOT YET ON IT: 5-2's and 5-3's hard endings, Dot's cures, the light in two layers, the green cleaning, the strip, shadow and bank cures.
+- **0.10.18 (4-9, World 4 complete) MERGED by Matt 3:08 PM 12-22** (his word 1:43 PM: "Yes. Pull the request so we can merge it."; "Merge done" 3:09 PM): PR #95, main a22f556fa873f1709c343a6b73ff4a2903a67a15, a true merge, its files exactly f4bc629f0's (CHECKED). APK v0.10.18-63 on Releases (CHECKED 3:15 PM). Publish run 51157815066 still running at 3:30, nothing red; then the pages deployment and the live title. INHERITED now means red on a22f556fa.
 - KNOWN IN 0.10.17: 4-7's wayside line can be cut by the first climb tip and come back once (engine queue).
 
 ## Matt's rulings (standing)
@@ -46,31 +46,31 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane beside it. Briefs' commit b701f4950. All started 9:22 AM, Opus 5.6.
 | Lane | Session | Branch | State | Then |
 |---|---|---|---|---|
-| REL-50 | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.19 | PR #95 open for Matt; on line A 328ba11c90f6227d01a83c276ad1948988e4e138 with all that does not depend on 5-4's crux | final head about 3:25: full set, whole unit suite, CI once; then the lead plays it and asks Matt for "push" |
-| ENG-W5JOIN | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | J6 CLOSED 3:01, edf699622ed17a8c368023d8de3fe1a5b0123ff6 (5-5 to 5-9, bots' cures, light in two pictures, lairs, banks); bar running; 5-5's teapot cure on top 3b4ac67b0f7e53bbed891b339a3260c84bc6068b | J6.1 closes 3:45: the soldier and one loading list, the pace, 5-7's walk back, Dot's new help lines, the curls if YES |
-| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | A, longest time at one place: 5-1, 5-2, 5-3 PASS both settings; 5-4 RED at x 12,783 (35 to 38 s, 1 play in 12); x 3,569 a wait by design (lead) | 5-4 on the crux's hash, then 5-5 to 5-9 on J6 |
-| ENG-AIRREACH | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | b4c3e5fb1e13da4a374457bff837f11fa361de1a: 5-9's level check green both settings, lock 102 stages 0 moved, three plants caught (J6) | about 150 test files still running; writes on a red |
-| ENG-STEPFOOT | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | 44142d2c4f2b9298fac5a31ffd8c71ffc6a2ebcb narrow banks as pillars, ACCEPTED, in A and J6 | the pace, 5-9's foot (J6.1) |
-| ENG-W5T | session_01FhBbYNPXPHK3rPFZSTBsJV | t-eng-w5t | bf47a6e1affe019904b2e9536c9cffa5bb54cefc: over 400 seat sits 5-5 to 5-9 with 0 bad (5-5's bed was 6 of 12 bad before); 5-7's tips each on its own storey (J6) | its report, then rests |
-| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | 5-4 x 13,051 is THE PLACE (Easy's bed, vine off screen; to DIRECT-54); two patches in J6; 5-9's final layout 105 of 108 with nobody lifted | 5-4 x 5,374 and 4,730; then the petals on DIRECT-54's hash |
-| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | 045fd926a5eaf87c4e015e3dbfd40d08b79d6b75 in line A | rests |
-| DIRECT-52 | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | d62ff0775c5c95c2467d68839f03b1afba14c9fa in A; PLAYED by the lead, kid, both ways: 163.7 s, 1 heart | rests |
-| DIRECT-53 | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | 5-3 24575068dfae366d791c020a04961198c09dd546 FINAL; found 5-3 over the frame bar and Dot silent at the cookies | times ENG-W5D's cure |
-| DIRECT-54 | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | THE WHOLE SONG (two tunes back to back about 95% in), the lead's YES 2:47 | hash and stills 3:20 with petals along Easy's bed and, if it fits, a short way back at x 12,783; says at 3:10 if not |
-| DIRECT-55 | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | 16bffcb6efc8992b6f168c1fdc264416cbc6bd01: the bough was 10 px short (up to 108 s at one pot), cured with a second trap (J6.1). PLAYED before it by the lead: 281.7 s 0 hearts, adult 1 | THE LAST DARE (J6.1) |
+| REL-50 | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.19 | release-0.10.19 0acbb53591f137f9f33c6ec7adba0157da1bfa9d sits on live main; 738 of 738 bot runs outside World 5 the same as 0.10.18; lock 96 of 102 as ruled (REPORTED) | final head from ENG-W5C: whole suite but 18 World 3 files here, CI once with all; then the lead plays, then Matt's "push" |
+| ENG-W5JOIN | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | J6 edf699622: lock and toys done; J6.1 being joined (5-5's dare, the curls, lines, the lighter light, 5-7's way back) | J6.1 closes 3:45; the pace, 5-7's top and 5-8's frame come after it |
+| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | J6 counted: 5-6 best made; 5-9 right; 5-5 kid 1 adult 0; 5-7 crux at 57% RED; 5-8 the quiet one. 5-1's first gap FAIR (0 of 24) | one yes or no on 5-4's little pit; then J6.1 |
+| ENG-AIRREACH | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | WOKEN: does stage 2-8 come out different on the real page (7 flags) than in the tests (15)? | a table of all 102 stages, 3:50 |
+| ENG-STEPFOOT | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | pillars stay in A (its own 3:15 alarm taken back: two different levels compared). The pace 7c8c8ed312c71acc2b0e4fa4b016d35ef2f39629: upright more than halved on 5-1 and 1-6 | lock, drawcheck, then 5-1 sideways before and after three times, 4:15; release B |
+| ENG-W5T | session_01FhBbYNPXPHK3rPFZSTBsJV | t-eng-w5t | bf47a6e1a in J6 | 5-9's cards belong to their room (J6.1) |
+| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | two patches in J6 | bots.test reds on J6; the bots walking back |
+| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | 5-1 in A PLAYED by the lead on dba9e26f5 both ways: adult 151.9 s, kid 151.3 s, 0 hearts | rests |
+| DIRECT-52 | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | 5-2 in A PLAYED by the lead on dba9e26f5 both ways: kid 160.7 s 1 heart, adult 137.2 s 2 | for B: a heart on the brave way, "You'd be a chair. Forever." 600 px on |
+| DIRECT-53 | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | 5-3 with the new icing under the frame bar (sideways 0.99, upright 1.16 and 1.01) (REPORTED) | rests |
+| DIRECT-54 | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | bee193ca9661f57d1f7e15dc42f3ecd1d4691bc7 THE WHOLE SONG, ACCEPTED on stills; ENG-WATCH3: Normal kid 2, adult 0.5, 60 of 60, Easy 48 of 48, nobody lifted | petals from x 14,635 for A; for B the ways back at x 12,783 and x 4,743, the little pit's vine |
+| DIRECT-55 | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | THE LAST DARE built, 2930ac673c8f4117a8bfb05abbca09cabad12cbd; the count did not rise (kid 1, adult 0) | one turn harder on Normal, stills to the lead, by 4:15; then four page plays |
 | DIRECT-56 | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | df8ff231531e02611dc7413cea605f564e72c8a8 final; PLAYED by the lead: 170.8 s 0 hearts, kid 220.6 s 4; ACCEPTED | rests |
-| DIRECT-57 | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | af2672a8eec6b9bade749e208342821ad279d6a1, 40 seeds kid 3 adult 1; the lead plays it on J6 now | the second leap's walk back 14.3 s to about 6 (J6.1); frame time over the bar, to be read on J6 |
-| DIRECT-58 | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | 32f0215b3cd9e747303186099ba3163452ef831d PLAYED by the lead, adult and kid, both ways: 162.4 s and 270.4 s, 0 hearts; ACCEPTED | one full bar on J6, then rests |
-| DIRECT-59 | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | 7808671b63f1774f5f5a97cf37107dd27ea16213 final; sheets opened; PLAYED by the lead both ways: 138.4 s and 202.5 s, 0 hearts; ACCEPTED | its open checks on J6; two upright stills of the pale band; finds, gameReal, hurtFloor tests |
-| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | A 328ba11c90f6227d01a83c276ad1948988e4e138 (smaller seamstress in; 5-4's reach test green, run by the lead) | takes 5-3's light frame 4257b45fe7252f674f7f4e08ad15638b449d303e, W5E's late line, DIRECT-54; closes 3:25; then B |
-| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | 5-3's frame 1.31 to 1.04 times 4-3, 4257b45fe7252f674f7f4e08ad15638b449d303e; before and after opened by the lead at full size, no difference seen: in A | the cakes' ruler-straight sides and icing (B, 4:15) |
-| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | lessons 48 of 48 in time; one late story line in 5-1 being cured, all 16 plays again | to A by 3:10, latest 3:20; then J6.1: 2nd-fall line, "Cookies crumble. Jump to the next one!", words for who keeps coming back to one floor |
-| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | steam and story pictures in J6; rising curls opened by the lead: idea right, drawing like wire, sent back | ribbons by 3:30, else J6's steam stays |
-| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | 4cf3cf275dc98e0d6808273e0bd34d32b0095092, the tug rule, ACCEPTED (J6) | rests |
+| DIRECT-57 | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | a6a60c8f63f16fc12b48096461544df7413732ee: way back 43 s to 5.85 median, 7.2 worst, ACCEPTED for J6.1. PLAYED on J6 by the lead: kid 202.4 s, adult 159.2 s, 0 hearts | by 4:30: the last two leaps the hardest place (kid 3, adult 1), storey 5's bough |
+| DIRECT-58 | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | d5e2ae7cb08c51600eb95a1d1584630933e87e01: the great-flower walk proven by 24 crossings in levels.test | one full bar on J6.1, then rests |
+| DIRECT-59 | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | 7808671b6 ACCEPTED; no find in 5-9 by design (the snail lives in 5-3) | the old 5-9's tests onto living levels; room list to ENG-W5T, room 13's picture to ENG-LAIRDRAW |
+| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | A 24c1cf69caa4807d68c22e8c6c8d6fdfb388055e: icing, the crux, story lines in; the lead ruled (a), the crux and the little pit stay | 06c87c136bbc15523ec6b3a41a5ce5d64534a110 (bell and icing lines) and 5-4's petals from x 14,635, five checks, FINAL; then B |
+| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | 5-3's icing over the corners, b7677a4770c78ee350452ee5a242a0f023a546d8 opened by the lead at full size, ACCEPTED: in A | teaches the real-reach search 5-5 to 5-9's pieces, both settings, 4:30: a gate for B |
+| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 06c87c136bbc15523ec6b3a41a5ce5d64534a110 for A: 5-3's icing line 8 of 8, 5-4's bell 6 of 8 (0 before) | J6.1: the bell 8 of 8, cookies, a first lesson in the air, a bar that counts what he can read, hurt lines only for what hurt him |
+| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | steam ribbons 368c3c6ca3ab86d792ec1035dfd6edcec3e5ef44 opened by the lead, ACCEPTED; the bot's line 60ca7f8181271990a44e874130959fd61f4434f6 | rests |
+| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | WOKEN: 5-7's great tree, first cure changes no pixel | 5-7's frame under 1.2, to J6.1 |
 | ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | 05a89b7750f55c069cac350875d2879e3cca0258: the posts by moonlight, opened, ACCEPTED (J6) | rests |
-| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | 50f8f5ceaa76d90ac80fd164e5098e69cf469d9f in J6; the rule "a level names the clips it shows" built | the soldier, the firefly, one loading list, the turn on the climb (J6.1) |
+| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | 19936a6e32f79f3739b37fdbd5dbcdb76575b94e: 5-7 holds about 157 MB less (REPORTED), in J6.1 | 5-7's and 5-8's light and backdrop frame time, 4:15 |
 | ENG-SWIM | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | 61565a8c9 DONE; a card sits in the water sideways (OWED before a World 6 level) | rests |
-| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | seamstress f307c9e29ed3f01d313cf52386e197892bd6edec opened by the lead, the same figure: in A. Memory, upright against live 4-9: 5-1 +6%, 5-2 0, 5-3 -14%, 5-4 +5% (REPORTED) | frame time of 5-5 to 5-9 on J6 |
+| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | frame time on J6 beside 4-3, bar 1.2: MISS 5-7 (1.63 upright, 1.62 sideways) and 5-8 (1.28, 1.75); 5-5, 5-6, 5-9 pass (REPORTED) | 5-8's moon flowers, 4:15 |
 | ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | the green cleaning 22bdcf1384b56a52ec1f0d9c96d586a06351d7c1 in A; both creates ready, at most $8.94 | WAITS FOR MATT'S "ready" |
 TWO RELEASES for World 5 (the lead, 12-22): A = 5-1 to 5-4 (0.10.19, today, the old 5-5 to 5-9 stay); B = 5-5 to 5-9 with J6. World 5's counts are by TOUCH and with the double jump known.
 SCOUT-W6 DONE: Matt's page https://claude.ai/artifact/E3Ha64rC2nVs6M8xRPLJBY waits for his picks.
@@ -84,7 +84,6 @@ t-eng-spirefoot 77bac77b2 | t-eng-bots2 289d05816 | t-eng-w5base 8b4c8a2d0 | t-d
 t-art-w5props 075224679 | t-eng-midplay-b c80f5c563 | t-eng-midcast-b 4b3c39eb7 | release-0.10.17 20e14f0a8 (merged).
 
 ## Waiting on Matt
-- MERGE PR #95 (0.10.18) with "Create a merge commit".
 - "ready" for the first painting tap (at most $8.94 for both), and his World 6 picks. Neither stops the levels.
 - PARKED: main still carries the pre-12-03 CLAUDE.md, laws hook and lead notes; the current ones ride in with a release, docs only, on his word.
 - Pictures shown, no word back (none needed): 5-1's props (8:19 PM), 4-9's tower top (8:40 PM), the climb fix (9:09 PM); 5-1's words (8:03 PM).
