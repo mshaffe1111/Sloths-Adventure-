@@ -19,7 +19,7 @@ import { TROLLEY, type Trolley, type TrolleyState } from '../../src/game/w5Kit.t
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { RudePlay } from '../../src/game/w5RudePlay.ts';
 import { NET, type Net } from '../../src/game/net.ts';
-import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type TreePlan } from './treePlan.ts';
+import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type PadsWay, type TreePlan } from './treePlan.ts';
 import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, THIRST, tugOut } from '../../src/game/w5Rude.ts';
 
 export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true, low: true };
@@ -27,7 +27,7 @@ export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flowe
 interface Vined { x: number; topY: number; bottomY: number; vineType?: string }
 interface Bot {
   e: { w5?: unknown; nets?: Net[] };
-  sim: { p: { x: number; y: number; vx: number; vy: number; grounded: boolean; climbing: boolean; hanging?: boolean; isVineSwinging?: boolean; netId?: number; netTravel?: number }; platforms: Platform[]; vines?: Vined[]; stage: unknown };
+  sim: { t: number; e?: unknown; p: { x: number; y: number; vx: number; vy: number; grounded: boolean; climbing: boolean; hanging?: boolean; isVineSwinging?: boolean; netId?: number; netTravel?: number }; platforms: Platform[]; vines?: Vined[]; stage: unknown };
   seed: number;
 }
 /** thrown by a flower: the ledge he steers for, till he is down */
@@ -77,8 +77,25 @@ export function treeOf(bot: unknown): TreePlan | null {
   if (!RUDE_SKILL.ways || (b.sim.stage as { config?: { travel?: string } }).config?.travel !== 'up') return null;
   const gone = b.sim.platforms.filter((q) => q.type === 'fragile' && q.broken).map((q) => q.id), key = gone.join(' ');
   let c = plans.get(b.sim);
-  if (!c || c.key !== key) plans.set(b.sim, (c = { key, plan: treePlan(b.sim.stage, b.seed, new Set(gone)) }));
+  if (!c || c.key !== key) plans.set(b.sim, (c = { key, plan: treePlan(b.sim.stage, b.seed, new Set(gone), (b.e.w5 as { web?: { groups?: readonly PadsWay[] } | null } | null | undefined)?.web?.groups ?? []) }));
   return c.plan;
+}
+/** the steam he rides, and to where; when he saw it begin to lift */
+const rides = new WeakMap<object, { x: number; b: Platform; lx: number; top: number; t0: number; off: boolean }>();
+const lifted = new WeakMap<object, number>();
+/** warm air lifts a leaf at (x, y) now: a fall's spray (w4Play.ts) or a teapot's steam (darePiece.ts), each read by its shape */
+const lifts = (b: Bot, x: number, y: number): boolean => {
+  const e = b.sim.e as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null; pieces?: ReadonlyArray<{ kind: string; lifts?: (x: number, y: number) => boolean }> };
+  return !!e.w4?.inUpdraft?.(x, y) || !!e.pieces?.some((q) => q.kind === 'dare' && q.lifts?.(x, y));
+};
+/** on the steam: the leaf held, up its middle till he is over the floor he goes to, then out to it, held till he is down */
+function riding(b: Bot): Pad | null {
+  const r = rides.get(b), p = b.sim.p;
+  if (!r) return null;
+  if (p.climbing || (p.grounded && b.sim.t - r.t0 > 0.25)) { rides.delete(b); return null; }
+  if (!r.off && (p.y < r.b.y - 30 || (p.y - 32 < r.top + 26))) r.off = true;
+  const x = r.off ? r.lx : r.x;
+  return { ...(x - p.x > (r.off ? 6 : 24) ? { right: true } : p.x - x > (r.off ? 6 : 24) ? { left: true } : {}), jump: true };
 }
 /** the net he took, by the plan */
 const taking = new WeakMap<object, Leg>();
@@ -108,6 +125,19 @@ function waysUp(b: Bot): Pad | null {
   if (!p.grounded || p.hanging) return null;
   const here = floorAt(b.sim.platforms, p), l = here && plan.next.get(here.id);
   if (!here || !l) return null;
+  // (leaf pads: to the lip on his own legs; the web skill has him from there)
+  if (l.kind === 'pads') return null;
+  if (l.kind === 'steam') {
+    if (Math.abs(l.x - p.x) > 260) return null;
+    const on = lifts(b, l.x, p.y - 40);
+    if (!on) lifted.delete(b); else if (!lifted.has(b)) lifted.set(b, b.sim.t);
+    const go = to(l.x, 40);
+    if (go) return go;
+    // (a pot that breathes: as its pour begins, never at its end; a steady one at once)
+    if (!on || b.sim.t - lifted.get(b)! > 1.5 && b.sim.t - lifted.get(b)! < 6) return {};
+    rides.set(b, { x: l.x, b: l.b, lx: l.lx, top: l.top!, t0: b.sim.t, off: false });
+    return { jump: true, press: true };
+  }
   if (l.kind !== 'hop') {
     if (Math.abs(l.x - p.x) > 260) return null;
     taking.set(b, l);
@@ -161,6 +191,8 @@ export function rudeBotStep(bot: unknown): Pad | null {
   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
   const hop = hopping(b);
   if (hop) return hop;
+  const air = riding(b);
+  if (air) return air;
   const up = waysUp(b); if (up) return up;
   if (RUDE_SKILL.ride) { const over = ride(b); if (over) return over; }
   if (!r) return null;

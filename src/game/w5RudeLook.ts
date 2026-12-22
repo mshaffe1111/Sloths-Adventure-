@@ -106,6 +106,8 @@ const cupInHand = (out: number) => (ctx: CanvasRenderingContext2D, o: RudeDraw):
   return ok;
 };
 
+/** every colour tea is drawn in, safe and hot: gold and straw, never red (red tea read as blood, the lead, 12-22; w5HotTea.test.ts holds the hues) */
+export const TEA_COLORS = { safe: '#e9dc9c', hot: '#ff9a14', safeBead: '#ece2a8', safeEdge: '#a59a58', hotBead: '#f5a01c', hotEdge: '#9a5a08' } as const;
 /** the tea: how far toward him it leaves the spout (px), over how much of its fall it straightens, and its width at the spout and at the floor */
 export const TEA = { bend: 18, over: 80, w0: 15, w1: 7 } as const;
 /** STAND-INS: each from art already in the game, named; the bottom middle at (0, 0), facing left */
@@ -230,7 +232,7 @@ function teaPic(n: 'fall' | 'splash', hot = false): HTMLCanvasElement | null {
   if (!c) return null;
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'multiply';
-  c.fillStyle = hot ? '#ff9a14' : '#e9dc9c';
+  c.fillStyle = hot ? TEA_COLORS.hot : TEA_COLORS.safe;
   c.fillRect(0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'destination-in';
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
@@ -368,8 +370,8 @@ export function drawHotDrop(ctx: CanvasRenderingContext2D, x: number, y: number,
   ctx.bezierCurveTo(x + r * 0.5, y, x + r, y + r * 0.6, x + r, y + r * 1.3);
   ctx.arc(x, y + r * 1.3, r, 0, Math.PI);
   ctx.bezierCurveTo(x - r, y + r * 0.6, x - r * 0.5, y, x, y - r * 0.9);
-  ctx.fillStyle = '#f5a01c';
-  ctx.strokeStyle = '#9a5a08';
+  ctx.fillStyle = TEA_COLORS.hotBead;
+  ctx.strokeStyle = TEA_COLORS.hotEdge;
   ctx.lineWidth = 1.4;
   ctx.fill();
   ctx.stroke();
@@ -380,7 +382,7 @@ export function drawHotDrop(ctx: CanvasRenderingContext2D, x: number, y: number,
 }
 /** the tea off his leaf (its middle at x, y, `w` wide): it runs to both ends and falls in two small arcs, in beads (code-drawn, small) */
 export function drawLeafRun(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, hot: boolean, t: number): void {
-  const edge = hot ? '#9a5a08' : '#a59a58', fill = hot ? '#f5a01c' : '#ece2a8';
+  const edge = hot ? TEA_COLORS.hotEdge : TEA_COLORS.safeEdge, fill = hot ? TEA_COLORS.hotBead : TEA_COLORS.safeBead;
   ctx.save();
   for (const s of [-1, 1]) for (let i = 0; i < 6; i++) {
     const u = (t * 1.9 + i / 6 + (s > 0 ? 0.08 : 0)) % 1, r = 4.2 * (1 - u * 0.45);
