@@ -165,7 +165,7 @@ export const GUIDE = {
    *  never blinks away under his eyes (3-7's rope card was up 0.3 s, 4-7's petals card 0.1 s) */
   doneGraceMs: 1000,
   /** (ENG-WATCH3) level lines laid within this long of each other (ms of his walk) are ONE moment: each waits for the one before it to be read */
-  oneMomentMs: 500,
+  oneMomentMs: 1000,
   /** Dot's flight with a card before it lands (DotGuide.tsx flies her this long; onScreen comes as she lands) */
   flyMs: 600,
   /** default queue waits by kind (ms): a tip for a spot he has run past is old news, a story line can wait a while */
