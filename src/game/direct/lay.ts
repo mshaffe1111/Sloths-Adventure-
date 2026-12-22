@@ -340,7 +340,7 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** HOP PROPS (World 5, ENG-W5B; w5Kit.ts HOP_PROP): a fallen orchid pot, a rolled rug (SOFT), a teacup on its side, its middle at x on
    *  the floor at `floor`; each a block to the bed. Checked by propFaults: never higher than a plain hop clears, wholly on one floor, in
    *  no other piece */
-  props?: Array<{ kind: HopPropKind; x: number; floor: number; flip?: true }>;
+  props?: Array<{ kind: HopPropKind; x: number; floor: number; flip?: true; /** a cup only: it rocks once as he lands on it (w5Kit.ts cupRock; the drawing's alone, ENG-W5T) */ rocks?: true }>;
   /** SOFT BEDS (World 5, ENG-W5B; w5Kit.ts SOFT_BED, the painted bolsters and moss beds): soft ground lying on the floor at `floor`, its
    *  middle at x, at the painted size (`take` 'A' or 'B'; default by x); a soft step he walks or hops onto (stopped on it he sits). Checked
    *  by propFaults as a prop is */
@@ -1260,7 +1260,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       // (solid only where the painting stands at its top's height: w5Kit.ts propSpan)
       const sp = propSpan({ kind: r.kind, x: r.x, flip: !!r.flip });
       platforms.push({ id, x: sp.x0, y: r.floor - d.h, width: sp.x1 - sp.x0, height: Math.max(L.height - (r.floor - d.h), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...(d.soft ? { soft: true } : {}) } as Platform);
-      props.push({ kind: r.kind, x: r.x, y: r.floor, ...(r.flip ? { flip: true } : {}), id });
+      if (r.rocks && r.kind !== 'cup') throw new Error(`direct level ${config.id}: props: the ${r.kind} at ${r.x}: only a cup rocks`);
+      props.push({ kind: r.kind, x: r.x, y: r.floor, ...(r.flip ? { flip: true } : {}), ...(r.rocks ? { rocks: true } : {}), id });
     }
     for (const s of b.stumps ?? []) {
       const at = stumpPetalAt({ x: s.x, y: s.floor, petalId: 0 });

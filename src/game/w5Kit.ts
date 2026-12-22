@@ -559,7 +559,15 @@ export interface HopProp {
   x: number;
   y: number;
   flip?: boolean;
+  /** a cup only: it rocks once under him as he lands on it, and settles (cupRock; ENG-W5T): the drawing's alone, his footing never moves */
+  rocks?: true;
 }
+/** the cup's one rock (DIRECT-51, 12-22): how far it tips at most (radians: at his feet, 10 px off its middle, under 1 px), and for how long (s) */
+export const CUP_ROCK = { tip: 0.085, secs: 0.7 } as const;
+/** its lean (radians, + clockwise) `t` seconds after he landed on the side `side` (-1 its left, 1 its right): over that way, back past the middle,
+ *  and still. 0 before, after, and at the moment itself */
+export const cupRock = (t: number, side: -1 | 1): number =>
+  t <= 0 || t >= CUP_ROCK.secs ? 0 : side * CUP_ROCK.tip * 1.305 * Math.sin((t / CUP_ROCK.secs) * Math.PI * 2) * (1 - t / CUP_ROCK.secs);
 /** a soft bed lying on the floor at (x, y), its middle at x: which painted take, and its walking top over the floor */
 export interface SoftBed {
   piece: string;
