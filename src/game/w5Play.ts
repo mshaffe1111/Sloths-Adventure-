@@ -620,7 +620,7 @@ export class W5Play {
       const onSeat = (seatOut(st) && p.grounded && mid >= sp.x0 - 6 && mid <= sp.x1 + 6 && Math.abs(feet - sp.y) <= 3) || (this.soft.phase !== 'free' && !!this.seat && this.seat.span.y === sp.y && this.seat.span.x0 === sp.x0);
       if (onSeat && p.grounded) this.onTrolleySeat = true;
       p.noShadow = this.onTrolleySeat || undefined;
-      const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat, seen: ahead(st.x + TROLLEY.w / 2, tr.y, TROLLEY.meet) }, dt);
+      const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat, seen: ahead(st.x + TROLLEY.w / 2, tr.y, TROLLEY.meet) && Math.abs(feet - tr.y) < TROLLEY.level }, dt);
       this.trolleySt[i] = r.s;
       if (onTop && r.dx) p.x += r.dx;
       // ENG-W5G: on a rail the silk dips under them both, and hums as it rolls out over the gap
