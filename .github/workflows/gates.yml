@@ -3,9 +3,13 @@ name: Gates (art, known lists, clip, draw)
 # The gates that are not unit tests (reference/methods/gates.md, LAWS.md law 5). deploy.yml calls this before it publishes, so a
 # failing gate blocks the live site. The unit tests (playerText.test.ts among them) run in deploy.yml's own test shards.
 #   gates      artcheck (1 s) + build and chunkcheck (about 30 s) + knowncheck (1 s) + roadmapcheck (1 s) + clipcheck (about 3 min): about 4.5 min with setup (measured 2026-11-01)
-#   drawcheck  its own runner, side by side: about 6.5 min with setup (measured 2026-11-01)
-#   rolled     the rolled stages' proven-seed lists (seedlist --check: every listed seed clean on both settings, its replay identical to
-#              its search) and the stage-start build time (buildcheck: p95 <= 150 ms at CPU x4): about 1 + 3 min here, 2026-11-06
+#   drawcheck  its own runner, side by side: about 6.5 min with setup (measured 2026-11-01); 16.9 and 23.9 min on the same code on
+#              2026-12-07 (candidate runs 47835689309, 47846639307); 23.9 is 80% of the old 30-min cap, so the cap is 45 (REL-33, the lead)
+#   rolledplan + rolled   the engine tools' tests, the tip walk, the registry, the tier bots and the stage-start build time (buildcheck:
+#              p95 <= 150 ms at CPU x4), split over parallel jobs by measured minutes (ENG-SPLITROLLED 12-06: tools/engine/rolledplan.ts)
+#   seedplan + seedlists   the rolled stages' proven-seed lists (seedlist --check: every listed seed clean on both settings, its replay
+#              identical to its search), split over parallel jobs of at most 4 lists (R-165.278; ~2 min a list); a list whose check is
+#              slow runs in PARTS on several jobs, every seed once (ENG-SPLIT31: registrycheck.ts SHARD_MINUTES, seedlist.ts --part)
 # Both run alongside deploy.yml's test shards, so they add to the deploy only if they outlast the slowest shard.
 on:
   workflow_call:
@@ -17,7 +21,10 @@ permissions:
 jobs:
   gates:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # 30, not 25 (REL-31, 12-05): record run 47565268323 took 19.0 min (clipcheck alone 754 s), 76% of 25; deploy.yml's publish needs this job.
+    # A time cap, not what the checks prove: every step still runs, and a cut is never a pass
+    # 45, not 30 (REL-44, 12-17): run 50175520613 was cut at 30.2 min: actions/checkout (fetch-depth 0) took 13.2 min against 2.2, clipcheck 847 s against 611; its checks unchanged.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +36,7 @@ jobs:
       # the type check runs here too, so a red shows in minutes, not after the publish job (0.9.9 run 43810079186)
       - run: npx tsc --noEmit
       - run: node tools/perf/artcheck.mjs
+        if: ${{ !cancelled() }}
       # every JS chunk at least 200 KB under Workbox's 4 MiB precache limit (R-165.103; tools/perf/chunkplan.mjs splits the game into
       # layered files). Built AS THE DEPLOY BUILDS (deploy.yml publish: the same BASE_PATH), so the gate measures the files that ship:
       # the base is written into every picture's address inside the scripts, and a plain build is smaller (LESSONS D45: 0.9.6 shipped
@@ -37,29 +45,42 @@ jobs:
       - run: npx vite build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+        if: ${{ !cancelled() }}
       - run: node tools/perf/chunkcheck.mjs
         env:
           CHUNKCHECK_BASE: /${{ github.event.repository.name }}/
+        if: ${{ !cancelled() }}
       - run: node tools/perf/knowncheck.mjs
+        if: ${{ !cancelled() }}
       # engine code never names one stage, world, seed or x position (R-165.123, D43): today's debt is its shrink-only known list
       - run: npx tsx tools/engine/generalitycheck.ts
+        if: ${{ !cancelled() }}
       # no piece a built stage uses without a bot that plays it and a channel that prices it; the meter refuses an unpriced piece (METER-2a,
       # R-165.272, METER-COVERAGE.md §3): about 25 s; its known gaps are a shrink-only list (knowncheck above)
       - run: npx tsx tools/difficulty/coveragecheck.ts
+        if: ${{ !cancelled() }}
       # open work in the repo (defect log, known lists, NEXT.md files) must have an R-id on reference/ROADMAP.md; done items need a real
       # PR or commit (needs the full history above)
       - run: node tools/roadmapcheck.mjs
+        if: ${{ !cancelled() }}
+      # a dated ET time a commit adds (STATE, LESSONS, handoffs, packets, QA REPORT.md) may not be later than that commit's own time, 2-min
+      # grace (R-165.168, LESSONS D30 and its three repeats): seconds; blames lines over the full history above
+      - run: node tools/timecheck.mjs
+        if: ${{ !cancelled() }}
       # the browser the clip check drives (Chrome's safe-area override needs a recent one); not a project dependency
       - run: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium
+        if: ${{ !cancelled() }}
       # shell: bash runs with pipefail, so the check's exit code survives the tee (the default shell here has no pipefail: a crash
       # showed green on the first run)
       - run: node tools/perf/clipcheck.mjs | tee clipcheck.log
         shell: bash
         env:
           CLIPCHECK_OUT: clipcheck-out
+        if: ${{ !cancelled() }}
       # the testers' text boxes stay above a phone keyboard (30-60% of the screen), with a planted failure (kbdcheck.mjs)
       - run: node tools/perf/kbdcheck.mjs | tee kbdcheck.log
         shell: bash
+        if: ${{ !cancelled() }}
       - name: Keep the clip check's contact sheet and breaches
         if: always()
         uses: actions/upload-artifact@v4
@@ -74,7 +95,7 @@ jobs:
 
   drawcheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -84,32 +105,133 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: node tools/perf/drawcheck.mjs
 
-  rolled:
+  # (R-165.278: 10 stage lists took ~21 min in one job's seed-list loop, 0.9.9 publish run 43801214876 cancelled at 25 min. The lists are
+  # now split over parallel jobs, at most 4 lists a job (registrycheck.ts SHARD_LISTS), so no seed-list job runs past ~15 min at any count)
+  seedplan:
     runs-on: ubuntu-latest
-    # 10 stage lists take ~21 min in the seed-list loop alone (0.9.9 publish run 43801214876 cancelled at 25); R-165.278 splits it
-    timeout-minutes: 60
+    timeout-minutes: 10
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund --legacy-peer-deps
-      # (the engine tools' own tests, outside the suite glob: the section library, the seed-list writer, the seed yield, the travel
-      # bots, 1-3's designed arc (library13), the cast bots (castBots, F13 11-12), the one roll tool and the registry gate (libstage,
-      # registrycheck, ADD-LEVEL R-165.187: about 50 s; the bot out of a pit, pitClimb, BUILD-16c; the chase bots, chaseBots, ENG-DR/BUILD-18; the meter's swings, score, TOOLS-1 R-165.239: about 8 s); PROOF-1 violation 5, about 5 s. src/game/ciTests.test.ts fails on a test file no workflow runs)
-      - run: npx tsx --test tools/engine/library.test.ts tools/engine/seedlist.test.ts tools/engine/yield.test.ts tools/inspect/travelBots.test.ts tools/inspect/chaseBots.test.ts tools/inspect/riverRide.test.ts tools/inspect/padRide.test.ts tools/difficulty/coveragecheck.test.ts tools/difficulty/rideChannel.test.ts tools/inspect/clockRide.test.ts tools/engine/library13.test.ts tools/inspect/castBots.test.ts tools/inspect/firsttimer.test.ts tools/inspect/clip.test.ts tools/inspect/routeHumps.test.ts tools/inspect/pitClimb.test.ts tools/engine/libstage.test.ts tools/engine/registrycheck.test.ts tools/engine/tipwalk.test.ts tools/difficulty/score.test.ts tools/testlink/build.test.ts tools/roadmapcheck.test.mjs tools/perf/knowncheck.test.mjs
-      # (the tip walk, R-165.236: every climbing or descending rolled stage, 4 layouts x both settings: no tip said a storey early (the
-      # build's tip verdict) and none said with his feet outside its band (the real engine, a 20 s walk from the spawn); about 15 s)
-      - run: npx tsx tools/engine/tipwalk.ts --layouts 4
+      # the matrix, [1..n], and each shard's lines printed in the log; a plan that does not check every seed of every list once exits 1
+      # here (listParts.ts planBreaches), so no seed-list job starts on it
+      - id: plan
+        run: S=$(npx tsx tools/engine/registrycheck.ts --shards --print) || exit 1; echo "shards=$S" >> "$GITHUB_OUTPUT"
+  seedlists:
+    needs: seedplan
+    runs-on: ubuntu-latest
+    # 45, not 25 (0.10.0's publish, 11-20): shard 1 of 3 holds 1-1 (3.5 min) + 1-6 (17.6 min) + 1-9 (2.8 min) + 2-4 on a CI runner and was
+    # cancelled at 25 min mid 2-4 with every list so far PASS; balancing the shards by measured time is R-165.352
+    # 90, not 45 (REL-31, 12-05): 3-1's list check alone ran over 35.3 min on a GitHub runner (run 47558867538, cut at 45). A time cap,
+    # not what the check proves: every listed seed is still checked; 3-1 now checks in a shard of its own (registrycheck.ts CI_LIST_MINUTES)
+    # 120, not 90 (REL-31, 12-05): record run 47565268323's 3-1 list check alone took 72.1 min (job 73.0, 81% of 90); deploy.yml's publish
+    # needs this job, so a slow runner must not cut it. A time cap: every listed seed is still checked, and a cut is never a pass
+    # 180, not 120 (REL-31, 12-05): the same code ran 3-1's list in 72.1 min on run 47565268323 and in 99.3 min on run 47573671196 (job
+    # 100.2 = 84% of 120): runner speed, +38%. 180 keeps it near 56%. Splitting 3-1's seeds across shards is the first engine job after 0.10.6
+    # 50, not 180 (ENG-SPLIT31, 12-06): 3-1's list is checked in 4 parts on 4 jobs (registrycheck.ts SHARD_MINUTES; every seed once, the
+    # whole-list checks in part 1). Candidate run 47710567752: the 7 seed-list jobs took 20.3, 25.7, 19.9, 14.8, 17.6, 22.2 and 11.1 min
+    # (3-1's parts alone 18.4, 24.1, 18.4, 13.4). The slowest, 25.7, at +38% runner speed is 35.5 min = 71% of 50 (methods/release.md 4b:
+    # at most 80%). A time cap: every listed seed is still checked, and a cut is never a pass
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.seedplan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
       # (an engine or kit change that stales a rolled stage's seed list fails here until the list is rebuilt: tools/engine/seedlist.ts <id>;
-      # EVERY proven list, each by name, from the index: registrycheck.ts --lists. ADD-LEVEL R-165.187: CI checked only 1-1's)
-      - run: for s in $(npx tsx tools/engine/registrycheck.ts --lists); do echo "== $s"; npx tsx tools/engine/seedlist.ts "$s" --check || exit 1; done
-      # (every stage-table stage registered everywhere: kit, config, routed, levelSeeds, sheets, a drawcheck scenario, a seed list or stand-in,
-      # flown rows. ADD-LEVEL R-165.187, D51; seconds)
-      - run: npx tsx tools/engine/registrycheck.ts
-      # (the child, middle and expert bots, R-165.59: mapped from the tester profiles and calibrated on 1-1; a change to 1-1, the engine
-      # or the bots that moves a run fails here until the calibration is re-run and calibration-main.jsonl recommitted with it,
-      # reference/qa-reports/R-165.59/BOTS.md; about 40 s)
-      - run: npx tsx --test tools/inspect/tierBots.test.ts
-      - run: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium
-      - run: node tools/perf/buildcheck.mjs
+      # EVERY proven list, each by name, from the index: registrycheck.ts --lists, this job's shard of it (exit 1 on a stale or empty plan,
+      # so a shard never checks nothing). ADD-LEVEL R-165.187: CI checked only 1-1's)
+      # (ENG-SPLIT31: a plan line is `id`, or `id p/k` for a slow list checked in parts: part p of k of its seeds, the whole-list checks in
+      # part 1. The lines are read on their own descriptor, 3, so a check that reads its input cannot swallow the lines after it;
+      # registrycheck.test.ts runs this very line against the plan: every line run once, each part with its --part)
+      - run: L=$(npx tsx tools/engine/registrycheck.ts --lists --shard ${{ matrix.shard }}/${{ strategy.job-total }}) || exit 1; while read -r s p <&3; do echo "== $s${p:+ $p}"; npx tsx tools/engine/seedlist.ts "$s" --check ${p:+--part "$p"} || exit 1; done 3<<< "$L"
+  # (R-165.292: no block whose style has a painter draws through code terrain because of its size; every stage, every listed seed, both
+  # settings, the rest on 16 layouts; split in 3 parts by stage; the day-one breaches are tools/engine/paintcheck.known.json, shrink-only)
+  # (R-165.330: parts are 0-based, 0..2; each prints every part's stage count, and a part out of range, a part or stage with 0 builds FAILS)
+  paintcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
+      - run: npx tsx tools/engine/paintcheck.ts --part ${{ matrix.part }}/3
+  # (ENG-SLOT, 12-11: no walk-under slot on a live stage, layouts 1-16 both settings: a shelf under WALL_H whose bottom is level with a
+  #  floor running into its side; every one found must be on src/game/walkUnderSlot.known.json and every listed one still found)
+  slotcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
+      - run: npx tsx tools/engine/slotcheck.ts --layouts 16
+  # (ENG-SPLITROLLED, 12-06: the rolled job ran the engine tools' tests and five tool steps on ONE runner: 30.5 min on candidate run
+  # 47710567752 and 45.6 min on run 47715722105 of a 60-min cap (76%; at +38% runner speed it is cut). Its work is now UNITS,
+  # tools/engine/rolled.units.json: each test file and each step below, with its measured minutes, split over a matrix by
+  # tools/engine/rolledplan.ts, every unit exactly once (a plan that drops or repeats one exits 1; rolledplan.test.ts). A new engine
+  # tools test or step is a new line in the units file, not here; src/game/ciTests.test.ts fails on a test file nothing runs.
+  # The units, as the one job ran them:
+  #   the engine tools' own tests, outside the suite glob (the section library, the seed-list writer, the seed yield, the travel and
+  #     cast bots, the one roll tool, the registry gate, the meter's channels, ...: PROOF-1 violation 5). libstage.test.ts walks every
+  #     listed stage and runs in parts (TEST_PART=p/k)
+  #   tipwalk --layouts 4: every climbing or descending rolled stage, 4 layouts x both settings: no tip said a storey early and none
+  #     said with his feet outside its band (R-165.236)
+  #   storyTipScan --check: every line a listed stage lays is said on the default settings (R-165.412)
+  #   teachFirstScan --check --seeds 20: each mechanic Dot teaches is laid as a teach line in the first section that shows it, before
+  #     its first ask, on every listed stage's first 20 proven seeds (the lead's ruling 11-24; THE FULL SET at release runs every seed)
+  #   registrycheck: every stage-table stage registered everywhere (ADD-LEVEL R-165.187, D51)
+  #   tierBots.test.ts: the child, middle and expert bots replay all 200 committed calibration runs (R-165.59, R-165.317)
+  #   buildcheck: the stage-start build time, p95 <= 150 ms at CPU x4 (with the browser it drives))
+  rolledplan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
+      # the matrix, [1..n], and each shard's lines printed in the log; a plan that does not run every unit once exits 1 here
+      - id: plan
+        run: S=$(npx tsx tools/engine/rolledplan.ts --shards --print) || exit 1; echo "shards=$S" >> "$GITHUB_OUTPUT"
+  rolled:
+    needs: rolledplan
+    runs-on: ubuntu-latest
+    # 30, not 60 (ENG-SPLITROLLED, 12-06): no shard of several units is planned over 12 min (rolledplan.ts ROLLED_SHARD_MINUTES; the
+    # minutes are the slower of runs 47710567752 and 47715722105), and the one unit over it alone is 13.1. A time cap: every unit still
+    # runs, and a cut is never a pass
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.rolledplan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
+      # this shard's units: its test files in one `tsx --test`, then its commands; every unit runs even after a failure, exit 1 if any
+      # failed; exit 1 on a stale or empty plan, so a shard never runs nothing
+      - run: npx tsx tools/engine/rolledplan.ts --run ${{ matrix.shard }}/${{ strategy.job-total }}
