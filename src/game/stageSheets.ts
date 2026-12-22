@@ -135,7 +135,7 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  (stageManifest 'dive-art'), its falls and gusts from World 4's kit. The old 4-6's snakes, eaglets and props are gone)
   '5-1': ['foe:spider'],
   '5-2': ['foe:spider'],
-  '5-3': ['foe:spider'],
+  // (5-3 the direct level, direct/level53.ts: no animal that hurts; the feast draws from its own pictures. The old 5-3's spiders are gone)
   '5-4': ['foe:spider'],
   '5-5': ['foe:spider'],
   '6-8': ['foe:frog', 'foe:tayra'], // Stilt Climb (w6Stages.ts): its animals

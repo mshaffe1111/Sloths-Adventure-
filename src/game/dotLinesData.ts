@@ -290,6 +290,15 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-8.rocks", "4-8", "stage hint", "info", "Rocks again! Wait under the ledge till they fall.", "Rocks again! Wait under the ledge till they fall.", null, null, "rock shadow"],
   ["say.4-8.collar", "4-8", "stage hint", "info", "That collar. That's his.", "That collar. That's his.", null, null, "the General's collar"],
   ["say.4-8.spire", "4-8", "stage hint", "story", "Her spire. That's where we're going, isn't it?", "Her spire. That's where we're going, isn't it?", null, null, null],
+  // (5-3 "Not One Crumb", direct/level53.ts (LINE_IDS_53): the lead's words, 12-22, briefs-1222/direct-53.txt; the pieces' own first-time
+  //  lines and the three sniffs are w5Feast.ts FEAST_TEACH)
+  ["say.5-3.tree", "5-3", "stage hint", "story", "Don't eat. That one's going to hurt.", "Don't eat. That one's going to hurt.", null, null, null],
+  ["say.5-3.view", "5-3", "stage hint", "story", "It's a whole country of cake.", "It's a whole country of cake.", null, null, null],
+  ["say.5-3.beetle", "5-3", "stage hint", "story", "They just had one. Just one.", "They just had one. Just one.", null, null, null],
+  ["say.5-3.break", "5-3", "stage hint", "story", "Wait. What if you let it break?", "Wait. What if you let it break?", null, null, null],
+  ["say.5-3.fly", "5-3", "stage hint", "story", "Do that again! No, don't! Do it!", "Do that again! No, don't! Do it!", null, null, null],
+  ["say.5-3.end", "5-3", "stage hint", "story", "Not one crumb.", "Not one crumb.", null, null, null],
+  ["say.5-3.end.dot", "5-3", "stage hint", "story", "There's icing on your nose.", "There's icing on your nose.", null, null, null],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
@@ -482,7 +491,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.5.hurt1", "", "wayside", "story", "Up, up! The silk is only sticky if you stay down. That is the whole trick of silk.", "Up, up, up, silk only sticks if you stay down, so don't.", null, null, null],
   ["way.5.hurt2", "", "wayside", "story", "You're all right! Don't lick it. Pokey. Pokey, don't lick it.", "You're all right! Don't lick it. Pokey. Pokey, don't lick it.", null, null, null],
   ["way.5-2", "5-2", "wayside", "story", "I keep thinking about that table, set for two. A trap only needs one cup.", "That table was set for two. A trap only needs one cup.", null, null, null],
-  ["way.5-3", "5-3", "wayside", "story", "The orchids fold shut as he passes, one after another, like doors closing down a hall.", "The orchids close as he passes. They're early this year.", null, null, null],
+  ["way.5-3", "5-3", "wayside", "story", "Somebody baked all night for this. Nobody came.", "Somebody baked all night for this. Nobody came.", null, null, null],
   ["way.5-4", "5-4", "wayside", "story", "It's a bridge. It's a lovely bridge. I'm not admiring it. You're not admiring it.", "A bridge, a lovely bridge, I'm not admiring it, nor are you.", null, null, null],
   ["way.5-5", "5-5", "wayside", "story", "Tally marks scratched into the silk, row after row. He doesn't count them. He cuts the threads.", "Rows of tally marks in the silk. He doesn't count. He cuts.", null, null, null],
   ["way.5-6", "5-6", "wayside", "story", "I started carving her a reply on a branch. I'm up to \"M.\" It's a good M.", "Carving her a reply. I'm up to \"M.\" It's a good M.", null, null, null],

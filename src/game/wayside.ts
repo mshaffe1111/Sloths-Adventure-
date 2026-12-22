@@ -158,11 +158,11 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // silk, a table set for two, and a letter in a pouch
-  // 2 Don't Sit · 3 Closing Orchids · 4 Silk Bridges · 5 Caught in Silk · 6 Meeca's Messages · 7 Don't Touch the Silk · 8 Up the Bloom Trees · 9 The Queen's Garden
+  // 2 Don't Sit · 3 Not One Crumb · 4 Silk Bridges · 5 Caught in Silk · 6 Meeca's Messages · 7 Don't Touch the Silk · 8 Up the Bloom Trees · 9 The Queen's Garden
   5: {
     stages: {
       2: pokey('start', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
-      3: petal('start', 'The orchids fold shut as he passes, one after another, like doors closing down a hall.'),
+      3: petal('near', 'Somebody baked all night for this. Nobody came.'),
       4: dot('half', 'It\'s a bridge. It\'s a lovely bridge. I\'m not admiring it. You\'re not admiring it.'),
       5: petal('near', 'Tally marks scratched into the silk, row after row. He doesn\'t count them. He cuts the threads.'),
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit

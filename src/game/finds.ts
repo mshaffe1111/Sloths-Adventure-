@@ -46,7 +46,7 @@ export const FIND_STAGE: Record<FindKind, number> = { note: 2, keepsake: 5, book
 /** a world whose stages hide a find somewhere else, by design (World 4: the ribbon on the highest ledge of 4-2, The Falls, up the spray:
  *  direct/level42.ts; Grandma's note on 4-3, Not in a Hurry, where its story belongs: the lead's ruling 12-14; on Meeca's leaf,
  *  direct/level43.ts) */
-export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 2, note: 3, snail: 9 }, 5: { snail: 9 } };
+export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 2, note: 3, snail: 9 } };
 /** the stage of world `world` that hides each kind of find */
 export const findStage = (world: number, kind: FindKind): number => FIND_STAGE_IN[world]?.[kind] ?? FIND_STAGE[kind];
 
@@ -447,7 +447,7 @@ export const DOT_HINTS: Record<string, string> = {
   w5_keepsake: 'Nearly at the shrine, between two blossom trees. Slow down.',
   w5_book: 'Up the Bloom Trees. Try the high branches first.',
   w5_pocket: 'Where She Ran, somewhere on the ground. My pin! Look low.',
-  w5_snail: "The Queen's Garden. He's not here for the tea.",
+  w5_snail: "Not One Crumb. He's by the sugar. Just looking, he says.",
   w6_note: "Somewhere in Flat Water there's a pink bell. Keep looking!",
   w6_keepsake: 'The Spear. Crouch by every fern, even the boring ones.',
   w6_book: 'Stilt Climb: the wide rest shelf, far from its flag.',

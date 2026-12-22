@@ -131,7 +131,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   5: [
     S('sprint', 'The Loveliest Place', 'Run through the loveliest place on the road. Do not stop.'),
     S('stealth', "Don't Sit", 'POKEY. DON\'T SIT. Stay hidden and keep moving.'),
-    S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
+    S('sprint', 'Not One Crumb', 'The feast is as big as a forest. Not one crumb.'),
     S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
     S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
     S('relic_hunt', 'Where She Ran', 'She got away from them here, for one night. Follow where she ran.'),

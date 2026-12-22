@@ -95,7 +95,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-M': "Meeca's night, not mine. She learned every rule here the hard way, then carved them on the trees for me.",
   '5-1': "The loveliest place on the whole road, and I wasn't allowed to stop. Typical.",
   '5-2': "Soft chairs everywhere, and a card that said do sit. I didn't. Hardest thing I've done all trip.",
-  '5-3': "The orchids close early here, so I had to hurry. I've heard a lot about hurrying. It's overrated.",
+  '5-3': "I did not eat one crumb. I would like that written down.",
   '5-4': "Swung across on the silk and didn't admire it once. Not out loud, anyway.",
   '5-5': 'Creatures wrapped up in silk like parcels. I unwrapped every one. None of them were for me.',
   '5-6': "She got away from them here, for one night. I followed where she ran. I didn't know she could do that.",

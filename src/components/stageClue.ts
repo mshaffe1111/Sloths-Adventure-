@@ -62,7 +62,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   // ── World 5 · Orchid Sanctuary: her five warnings, cut with a hairpin as she ran
   '5-1': C('A Carving', 'Cut into the bark, shaky and quick: POKEY. DON\'T SIT. M.'),
   '5-2': C('Another Carving', 'Lower down, in the same small hand: DON\'T EAT. M.'),
-  '5-3': C('Closing Early', 'The orchids are folding up, and it is barely afternoon.'),
+  '5-3': C('A Napkin, Blown Away', 'A list in neat writing: flour, sugar, one guest.'),
   '5-4': C('By the Web', 'Cut beside a web, deeper than the others: HANDS OFF THE SILK. M.'),
   '5-5': C('A Slipped Hairpin', 'A long scratch across the bark, where the hairpin slipped.'),
   '5-M': C('One Night Out', 'She learned every warning the hard way first, and cut it into a tree for you.'),
