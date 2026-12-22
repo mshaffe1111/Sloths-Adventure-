@@ -8577,6 +8577,8 @@ export class FirstTimerRun {
     return { ...toward(land, 10), ...(p.vy > 0 ? { jump: true } : {}) };
   }
 
+  /** (ENG-W5E) the web skill has him this frame: on the leaves he is on his way, however far under them the route's own floor runs */
+  private webOn = false;
   private pad(): Pad {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
@@ -8584,7 +8586,7 @@ export class FirstTimerRun {
     if (bloom) return this.thumbOn(bloom);
     const wait = this.trolleyPad();
     if (wait) return this.thumbOn(wait);
-    const web = padBotStep(this); if (web) { if (web.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(web.pad); } // the web skills (padBot.ts, ENG-W5E)
+    const web = padBotStep(this); this.webOn = !!web; if (web) { if (web.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(web.pad); } // the web skills (padBot.ts, ENG-W5E)
     const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return this.thumbOn({});
@@ -9586,7 +9588,7 @@ export class FirstTimerRun {
     //  way by its height, and each half second up there was counted a fall back; the slow child dawdling to its end was rescued at the
     //  eighth, 4-7's second shelf, child Normal seed 8, ENG-MOSSBODY)
     const leaving = p.grounded && !!this.mossDrop;
-    if ((far || under) && !held && !onRun && !this.stillAim && !leaving) {
+    if ((far || under) && !held && !onRun && !this.stillAim && !leaving && !this.webOn) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;

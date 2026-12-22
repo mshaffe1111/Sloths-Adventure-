@@ -51,11 +51,16 @@ export const PADS = {
   near: 620, far: 1500,
   /** a flag at most this far before a group with no floor under it (px) */
   flag: 900,
+  /** the ladder a pad's note `n` climbs, 0 to 9: the five notes of the scale (humTune.ts steps) that sound sweet in any order and any two
+   *  together, so a clumsy crossing, or a double landing, is still pretty: never a wrong note */
+  ladder: [0, 1, 2, 4, 5, 7, 8, 9, 11, 12],
+  /** a note played shows on the web: a ripple runs out along it for this long (s): the tune is read whole with the sound off */
+  ringOut: 0.7,
   /** the web hums the tune back when he has crossed: from one note to the next (s) */
   hum: 0.21,
 } as const;
 
-/** one leaf pad, as a row says it: its middle, its top, its note (a step of the scale, 0 the home note), and whether it opens together with the one before */
+/** one leaf pad, as a row says it: its middle, its top, its note (0 to 9 up the web's five-note ladder, 0 the home note), and whether it opens together with the one before */
 export interface PadAt { x: number; y: number; n?: number; with?: true }
 /** a row: the pads in the order he WALKS them. `echo`: another group's tune the other way round (same pads, same notes, the far one opens
  *  first). `ring`: shut and silent until its silk line is pulled, then so many rounds (1), then asleep again */
@@ -108,8 +113,8 @@ export function padAt(T: PadTimes, k: number, t: number): { phase: PadPhase; u: 
 export const padFloor = (ph: PadPhase): boolean => ph === 'open' || ph === 'fold';
 
 /** a group's state: awake and how far into its round, the rounds left (a rung group), the pads he has trodden this crossing, and the hum back */
-export interface PadState { on: boolean; t: number; left: number; trod: number; sang: number; heard: boolean }
-export const newPads = (_g?: PadGroup): PadState => ({ on: false, t: 0, left: 0, trod: -1, sang: -1, heard: false });
+export interface PadState { on: boolean; t: number; left: number; trod: number; sang: number; heard: boolean; /** seconds since each pad's note last played (its ripple on the web) */ rang: number[] }
+export const newPads = (g?: PadGroup): PadState => ({ on: false, t: 0, left: 0, trod: -1, sang: -1, heard: false, rang: (g?.pads ?? []).map(() => 9) });
 
 /** one frame of a group's clock. `near`/`far`: he is near enough to wake it, or gone so far it sleeps; `rung`: its line let him go this
  *  frame. Out: the pads that opened this frame (their notes), and whether its last note has now been played */
@@ -227,7 +232,7 @@ export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly P
     if (b + 1 > PADS.notes) bad(`${b + 1} notes in its tune (at most ${PADS.notes})`);
     if (beats.some((q, k) => beats.filter((z) => z === q).length > 2 && k === beats.indexOf(q))) bad('more than two pads open at once');
     const notes = (src ?? r).at.map((a) => a.n);
-    if (notes.some((q) => q === undefined || !Number.isInteger(q) || q < 0 || q > 9)) return bad('every pad needs its note `n`, a step of the scale 0 to 9');
+    if (notes.some((q) => q === undefined || !Number.isInteger(q) || q < 0 || q > 9)) return bad('every pad needs its note `n`, 0 to 9 up the ladder');
     const dir: -1 | 1 = r.at[n - 1].x >= r.at[0].x ? 1 : -1;
     const from = endOf(r.at[0], -dir as -1 | 1, w.platforms, w.vines, own);
     const to = endOf(r.at[n - 1], dir, w.platforms, w.vines, own);
@@ -265,7 +270,7 @@ export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly P
       if (over < SILK.pull[0] || over > SILK.pull[1]) bad(`its silk line ends ${over} px over the bark (${SILK.pull[0]} to ${SILK.pull[1]}: a hop catches it, and it sets him down)`);
       start = 0.35 + PADS.react + Math.max(0, Math.abs(from.x - line.x) - 20) / PADS.calm;
     }
-    for (const easy of [false, true]) for (const f of walkFaults(g, easy, start)) bad(f);
+    for (const easy of [false, true]) for (const f of walkFaults(g, easy, start)) bad(`${f} (the pads open in the tune's order but always fold in walking order, ${PADS.step} s apart, so he who sets off last is never dropped)`);
     // (a miss is never a long walk back)
     const mid = g.pads[Math.floor(n / 2)];
     if (g.pads.some((p) => w.deadlyBelow(p.x, p.y)) && !w.flags.some((f) => (mid.x - f.x) * dir > 0 && Math.abs(mid.x - f.x) <= PADS.flag)) bad(`nothing under it, and no flag within ${PADS.flag} px before it`);
@@ -330,7 +335,7 @@ export function silkFaults(rows: readonly SilkRow[], platforms: readonly Platfor
 /** the engine's vine for a silk line. It is NOT in the stage's own vines (W5Pads hands it to the engine as the stage starts): it lets go, so
  *  no reach check ever credits it as a liana */
 export const silkVine = (r: SilkRow, id: number): Vine =>
-  ({ id, x: r.x, topY: r.top, bottomY: r.bottom, swaySpeed: 1.2, swayPhase: (r.x * 0.011) % 6.28, vineType: 'swing_liana', isSwingingVine: true, silk: true, slip: true, swingAmp: SILK.sway });
+  ({ id, x: r.x, topY: r.top, bottomY: r.bottom, swaySpeed: 1.2, swayPhase: (r.x * 0.011) % 6.28, vineType: 'swing_liana', isSwingingVine: true, silk: true, slip: { thin: 0 }, swingAmp: SILK.sway });
 
 // ───────────────────────────── the far bell ─────────────────────────────
 
@@ -341,8 +346,8 @@ export const BELL = {
   after: 0.35, again: 0.85,
   /** the ripple runs up the web to the top of the screen in this long (s) */
   ripple: 0.9,
-  /** its notes: steps of the scale, over the tunes */
-  step: 11,
+  /** its notes: rungs of the web's ladder (PADS.ladder), over the tunes */
+  step: 9,
   /** he brushes a line this near (px, across) */
   touch: 16,
 } as const;
@@ -351,7 +356,7 @@ export const BELL = {
 
 export const BOW = {
   /** it comes when he is this near its thread (px), and always hangs at least this far from him: nearer, it goes up at once */
-  near: 300, shy: 110,
+  near: 240, shy: 110,
   /** its feet this far over the floor when it stops (px) */
   over: 74,
   /** the scene (s): down, a look, the bow, held, up straight, and away */
@@ -465,6 +470,7 @@ export class W5Pads {
       const s = this.silkSt[i], v = this.vines[i];
       v.bottomY = r.bottom + silkStretch(s, !!this.easy);
       v.off = s.phase === 'back';
+      v.slip!.thin = silkThin(s, !!this.easy);
     });
   }
 
@@ -473,6 +479,7 @@ export class W5Pads {
     this.st.forEach((s, i) => Object.assign(s, newPads(this.groups[i])));
     this.silkSt.forEach((s, i) => Object.assign(s, newSilk(this.silk[i])));
     this.ripples.length = 0;
+    this.dropping = false;
     this.wasDown = false;
     this.place();
   }
@@ -489,6 +496,7 @@ export class W5Pads {
     if (this.bow && inside(this.bow.x, this.bow.floor)) this.bowSt = newBow(this.bow);
     this.ripples = this.ripples.filter((r) => !inside(r.x, r.y));
     this.bellWait = 0;
+    this.dropping = false;
     this.wasDown = false;
     this.place();
   }
@@ -496,11 +504,17 @@ export class W5Pads {
   /** the engine asks while he holds silk: does it let him go now? Its time is up, or he flicked (silk never throws him: a flick only lets go) */
   letsGo(v: Vine, flick: boolean): boolean {
     const i = this.vines.indexOf(v);
-    return i >= 0 && (flick || (this.silkSt[i].phase === 'held' && this.silkSt[i].t >= silkHold(!!this.easy)));
+    const go = i >= 0 && (flick || (this.silkSt[i].phase === 'held' && this.silkSt[i].t >= silkHold(!!this.easy)));
+    if (go) this.dropping = true;
+    return go;
   }
+  /** silk has just let him go: he falls, past every other line, until he is down (engine.ts reads it: a liana beside it caught him out of the
+   *  drop, and threw him back into the silk, round and round) */
+  dropping = false;
 
-  private note(g: number, kind: HumCue['kind'], step: number, dur = 0.6) {
-    this.out.push({ g, kind, step, dur });
+  /** a note for the hum's voices: `rung` of the web's own ladder (PADS.ladder) */
+  private note(g: number, kind: HumCue['kind'], rung: number, dur = 0.6) {
+    this.out.push({ g, kind, step: PADS.ladder[rung], dur });
   }
 
   /** the far bell and the ripple up the web from (x, y): it costs nothing */
@@ -525,7 +539,7 @@ export class W5Pads {
     this.silk.forEach((r, i) => {
       const s = this.silkSt[i], v = this.vines[i];
       const mine = !!p.isVineSwinging && p.swingVineId === v.id;
-      if (Math.abs(r.x - p.x) < 520 && r.x > p.x - 40 && Math.abs(r.bottom - p.y) < 300) h.tip('tip:' + this.words.silkline, this.words.silkline, 4);
+      if (r.id === undefined && Math.abs(r.x - p.x) < 520 && r.x > p.x - 40 && Math.abs(r.bottom - p.y) < 300) h.tip('tip:' + this.words.silkline, this.words.silkline, 4);
       const was = silkStretch(s, !!h.easy);
       if (mine) {
         if (s.phase !== 'held') {
@@ -547,11 +561,16 @@ export class W5Pads {
 
     // THE LEAF PADS: each group on its own clock from its first note; a leaf that opens plucks its note
     const down = !!p.grounded;
+    if (down || p.climbing || p.isVineSwinging) this.dropping = false;
     this.groups.forEach((g, i) => {
       const s = this.st[i], T = this.times[i], a = g.pads[0], z = g.pads[g.pads.length - 1];
       const dx = Math.max(0, Math.min(a.x, z.x) - p.x, p.x - Math.max(a.x, z.x)), dy = Math.abs(p.y - a.y);
       const r = stepPads(g, T, s, { near: dx < PADS.near && dy < 420, far: dx > PADS.far, rung: !!g.ring && rung.has(g.ring.line) }, dt);
-      for (const k of r.opened) if (dx < 900) this.note(h.t, 'band', g.pads[k].n);
+      s.rang.forEach((v, k) => { s.rang[k] = Math.min(9, v + dt); });
+      for (const k of r.opened) {
+        s.rang[k] = 0;
+        if (dx < 900) this.note(h.t, 'band', g.pads[k].n);
+      }
       if (!g.ring && dx < 520 && (a.x - p.x) * g.dir > -40) h.tip('tip:' + this.words.pads, this.words.pads, 4);
       if (r.played && dx < 420 && s.trod < 0 && down) { s.heard = true; h.moment?.(`pads:${g.id}:heard`); }
       // (he plays it himself: a leaf plucks its note again as he lands on it; across, the web hums the tune back, quick)
@@ -559,7 +578,10 @@ export class W5Pads {
       if (down) {
         const k = this.plats[i].findIndex((q) => !q.broken && Math.abs(p.y - q.y) < 2 && p.x >= q.x - 12 && p.x <= q.x + q.width + 12);
         if (k >= 0) {
-          if (k !== s.trod || !this.wasDown) this.note(h.t, 'true', g.pads[k].n);
+          if (k !== s.trod || !this.wasDown) {
+            this.note(h.t, 'true', g.pads[k].n);
+            s.rang[k] = 0;
+          }
           s.trod = k;
         } else {
           if (s.trod === g.pads.length - 1 && (p.x - z.x) * g.dir > 0) {
@@ -581,6 +603,10 @@ export class W5Pads {
 
   /** the group he is watching or crossing, framed with him (engine.ts camFrame): the whole tune in view from the bark, and held while he crosses */
   frame(p: { x: number; y: number }): { x0: number; x1: number; y0: number; y1: number } | null {
+    // (the bow: the spider and him together)
+    if (this.bow && this.bowSt.phase !== 'wait' && this.bowSt.phase !== 'gone' && Math.abs(p.x - this.bow.x) < 420) {
+      return { x0: Math.min(p.x, this.bow.x) - 60, x1: Math.max(p.x, this.bow.x) + 60, y0: this.bow.floor - 220, y1: this.bow.floor + 20 };
+    }
     for (const [i, g] of this.groups.entries()) {
       const a = g.pads[0], z = g.pads[g.pads.length - 1];
       const from = g.from.by === 'bark' ? g.from.x : a.x - g.dir * (PADS.w / 2);

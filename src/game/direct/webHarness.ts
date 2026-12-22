@@ -3,9 +3,9 @@
  * (generalitycheck.ts exempts *Harness.ts): they name their ids. On World 5's own config (5-1's look).
  *
  * 5-70 (`window.__play('5-70')`, `?fixture=pads`)      THREE NOTES over soft moss, a way back up on the near side only
- * 5-71 (`?fixture=silkline`)  a green liana and a shiny line side by side over a low gap with moss under it, then a real gap with a liana alone
+ * 5-71 (`?fixture=silkline`)  a green liana and a shiny line side by side over a low gap with moss under it, then a liana alone over the same
  * 5-72 (`?fixture=web`)       FIVE over a real gap, two together; bark; a call of three; its ECHO across the next gap; bark; the zigzag of six
- * 5-73 (`?fixture=swingpad`)  a liana that lands on a leaf (moss under it all); then leaves that end at a liana
+ * 5-73 (`?fixture=swingpad`)  a liana that lands on a leaf; then leaves that end at a liana (a lower road under both, up the far side)
  * 5-74 (`?fixture=ring`)      RING THE BELL: three leaves shut until the line beside the bark is pulled, over a real gap; then the spider who bows
  *
  * Read by padsRow.test.ts and tools/engine/w5ebar.ts.
@@ -23,6 +23,9 @@ const moss = (x0: number, x1: number, deep: number) => [
   { ...bark(x0 + 130, x1, Y + deep), soft: true as const },
   ...(deep > 100 ? [bark(x0, x0 + 65, Y + deep - 170), bark(x0 + 65, x0 + 130, Y + deep - 85)] : [bark(x0, x0 + 130, Y + deep)]),
 ];
+
+/** the lower road: a moss bed under a swing, and steps up its FAR side (a miss costs the walk) */
+const low = (x0: number, x1: number, deep: number) => [{ ...bark(x0, x1 - 130, Y + deep), soft: true as const }, bark(x1 - 130, x1 - 65, Y + deep - 85), bark(x1 - 65, x1, Y + deep - 170)];
 
 /** 5-70's group: the lip, the pads, the far bark */
 export const THREE = { lip: 1000, pads: [{ x: 1078, y: 895, n: 0 }, { x: 1228, y: 860, n: 2 }, { x: 1378, y: 825, n: 4 }], far: { x: 1452, y: 830 } };
@@ -47,7 +50,7 @@ export function silkToyLayout(_s: Setting): DirectLayout {
       { name: 'A the bark', x0: 0, x1: T.lip, floors: [bark(0, T.lip)] },
       { name: 'B green and shiny', x0: T.lip, x1: T.bank, floors: moss(T.lip, T.bank, 95), lianas: [{ x: T.liana, top: 470, bottom: 880 }], silkLines: [{ x: T.silk, top: 470, bottom: 880 }] },
       { name: 'C bark between', x0: T.bank, x1: T.lip2, floors: [bark(T.bank, T.lip2)], flags: [{ x: 1600, floor: Y }] },
-      { name: 'D a real gap', x0: T.lip2, x1: T.bank2, lianas: [{ x: T.liana2, top: 470, bottom: 880 }] },
+      { name: 'D green alone', x0: T.lip2, x1: T.bank2, floors: moss(T.lip2, T.bank2, 95), lianas: [{ x: T.liana2, top: 470, bottom: 880 }] },
       { name: 'E home', x0: T.bank2, x1: 3100, floors: [bark(T.bank2, 3100)] },
     ],
   };
@@ -79,9 +82,9 @@ export function swingToyLayout(_s: Setting): DirectLayout {
     width: 3300, height: H, spawn: { x: 160, floor: Y }, exit: { x: 3080, floor: Y }, tempo: TEMPO,
     beats: [
       { name: 'A the bark', x0: 0, x1: T.lip, floors: [bark(0, T.lip)] },
-      { name: 'B a swing that lands on a note', x0: T.lip, x1: T.far, floors: moss(T.lip, T.far, 250), lianas: [{ x: T.liana, top: 470, bottom: 880 }], pads: [{ id: 'swing', at: [{ x: T.pad, y: 905, n: 0 }, { x: T.pad + 130, y: 870, n: 3 }] }] },
+      { name: 'B a swing that lands on a note', x0: T.lip, x1: T.far, floors: low(T.lip, T.far, 250), lianas: [{ x: T.liana, top: 470, bottom: 880 }], pads: [{ id: 'swing', at: [{ x: T.pad, y: 905, n: 0 }, { x: T.pad + 130, y: 870, n: 3 }] }] },
       { name: 'C bark', x0: T.far, x1: T.lip2, floors: [bark(T.far, T.lip2)], flags: [{ x: T.far + 160, floor: Y }] },
-      { name: 'D the tune ends at a liana', x0: T.lip2, x1: T.bank2, floors: moss(T.lip2, T.bank2, 250), lianas: [{ x: T.liana2, top: 470, bottom: 880 }], pads: [{ id: 'off', at: [{ x: T.pad2, y: 890, n: 1 }, { x: T.pad2 + 150, y: 890, n: 1 }] }] },
+      { name: 'D the tune ends at a liana', x0: T.lip2, x1: T.bank2, floors: low(T.lip2, T.bank2, 250), lianas: [{ x: T.liana2, top: 470, bottom: 880 }], pads: [{ id: 'off', at: [{ x: T.pad2, y: 890, n: 1 }, { x: T.pad2 + 150, y: 890, n: 1 }] }] },
       { name: 'E home', x0: T.bank2, x1: 3300, floors: [bark(T.bank2, 3300)] },
     ],
   };

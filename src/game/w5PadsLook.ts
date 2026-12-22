@@ -38,16 +38,34 @@ export function drawWebPiece(ctx: CanvasRenderingContext2D, name: WebPiece, x: n
 /** the silk a leaf hangs by reaches this far over it (px) */
 const THREAD = 150;
 
+/** a silk line's own thread going up out of sight, so it hangs from the web over the screen and never from nothing (its strand: w5Look.ts drawSilkStrand) */
+function drawSilkUp(ctx: CanvasRenderingContext2D, web: W5Pads, view: { x0: number; x1: number }) {
+  for (const v of web.vines) {
+    if (v.x < view.x0 - 40 || v.x > view.x1 + 40) continue;
+    ctx.save();
+    for (const [c, lw] of [['rgba(70, 50, 90, 0.55)', 5], ['rgba(251, 246, 255, 0.85)', 2.6]] as const) {
+      ctx.strokeStyle = c;
+      ctx.lineWidth = lw * (1 - 0.6 * v.slip!.thin);
+      ctx.beginPath();
+      ctx.moveTo(v.x, v.topY - 1400);
+      ctx.lineTo(v.x, v.topY + 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
 /** the web and its leaves, behind Pokey */
 export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: number, view: { x0: number; x1: number }) {
   const vis = (x: number, pad = 140) => x > view.x0 - pad && x < view.x1 + pad;
+  drawSilkUp(ctx, web, view);
   web.groups.forEach((g, i) => {
     const s = web.st[i], next = web.nextBeat(i), a = g.pads[0], z = g.pads[g.pads.length - 1];
     if (!vis(Math.max(Math.min(a.x, z.x), Math.min(Math.max(a.x, z.x), (view.x0 + view.x1) / 2)), 300)) return;
     // (the web, pale, behind the leaves: one panel a pair of pads)
     for (let k = 0; k < g.pads.length; k += 2) {
       const p = g.pads[k], q = g.pads[Math.min(k + 1, g.pads.length - 1)];
-      if (vis((p.x + q.x) / 2, 200)) drawWebPiece(ctx, 'webPanel', (p.x + q.x) / 2, Math.min(p.y, q.y) - 190, { alpha: 0.34 });
+      if (vis((p.x + q.x) / 2, 200)) drawWebPiece(ctx, 'webPanel', (p.x + q.x) / 2, Math.min(p.y, q.y) - 190, { alpha: 0.24 });
     }
     // (each leaf's two threads, in one stroke)
     ctx.save();
@@ -68,6 +86,19 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
     ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.restore();
+    // (a note played shows: a ring runs out over the web from its leaf, so the tune is read with the sound off)
+    g.pads.forEach((p, k) => {
+      const u = s.rang[k] / PADS.ringOut;
+      if (u >= 1 || !vis(p.x)) return;
+      ctx.save();
+      ctx.globalAlpha = (1 - u) * 0.9;
+      ctx.strokeStyle = '#fffaf0';
+      ctx.lineWidth = 3.2 - 1.8 * u;
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y - 4, 34 + 74 * u, 14 + 40 * u, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    });
     g.pads.forEach((p, k) => {
       if (!vis(p.x)) return;
       const { phase, u } = web.at(i, k);

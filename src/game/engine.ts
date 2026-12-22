@@ -2666,7 +2666,7 @@ export class GameEngine {
         // (the timed swing's catch, physics.ts TIMED.grabX: 60 px, Easy's 76; the stage checks assume it, and it used to be a fixed 48 here)
         // (a liana that is not there now is not caught: Vine.off. protoArt.ts already left an off liana undrawn while it stayed catchable;
         // a startled false liana is the first piece to set it: vineSnakePiece.ts)
-        if (!v.off && canGrabSwing(p.x, p.y, v, this.vineClock) && !(v.slip && Math.abs(p.x - v.x) > SILK.grab)) {
+        if (!v.off && canGrabSwing(p.x, p.y, v, this.vineClock) && !this.w5?.web?.dropping && !(v.slip && Math.abs(p.x - v.x) > SILK.grab)) {
           nearSwingVine = v;
           break;
         }

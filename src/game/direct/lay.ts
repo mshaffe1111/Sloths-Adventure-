@@ -326,7 +326,7 @@ export interface Beat {
    *  touch, no cost. One a level */
   firefly?: { x: number };
   // (ENG-W5E, 5-4's musical web; the rules, the numbers and the faults: w5Pads.ts)
-  /** LEAF PADS that open in a tune, in the order he walks them: 2 to 6, each its middle, top and note (0 to 9, a step of the scale; a higher pad
+  /** LEAF PADS that open in a tune, in the order he walks them: 2 to 6, each its middle, top and note (0 to 9 up the web's five-note ladder; a higher pad
    *  never a lower note), `with` the one before (two at once). `echo`: another group's tune the other way round. `ring`: asleep until its silk
    *  line is pulled */
   pads?: import('../w5Pads.ts').PadRow[];

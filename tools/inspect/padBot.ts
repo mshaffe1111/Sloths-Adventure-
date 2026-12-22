@@ -11,7 +11,7 @@
  * With a skill off the first-timer plays the leaves as plain floors that come and go (padsRow.test.ts plants each off: RED).
  */
 import type { RealPlay, Pad } from '../../src/game/realPlay.ts';
-import { PHYS } from '../../src/game/physics.ts';
+import { PHYS, vineAngle } from '../../src/game/physics.ts';
 import { hopTime, PADS, type PadGroup, type W5Pads } from '../../src/game/w5Pads.ts';
 
 export const WEB_SKILL = { cross: true, swing: true, ring: true };
@@ -54,12 +54,15 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
     const stop = p.x + (Math.sign(p.vx) * p.vx * p.vx) / (2 * PHYS.airStop);
     const pad: Pad = h.x - stop > 5 ? { right: true } : stop - h.x > 5 ? { left: true } : {};
     if (t - h.t0 < h.up) pad.jump = true;
+    // (up to the bell line: straight up, his thumb kept up, not toward either side)
+    if (h.k < 0) return { pad: t - h.t0 < h.up ? { up: true, jump: true } : {}, wait: false };
     return { pad, wait: false };
   }
   if (m.hop && p.grounded && t - m.hop.t0 > 0.12) m.hop = null;
 
   // ON A LIANA with a group ahead of it: hang on until the first leaf is open
   if (p.isVineSwinging) {
+    m.hop = null;
     const line = web.vines.findIndex((v) => v.id === p.swingVineId);
     if (line >= 0) return { pad: {}, wait: true };
     if (!WEB_SKILL.swing) return null;
@@ -86,11 +89,24 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
       if (Math.abs(v.x - p.x) > 9) return { pad: side(v.x - p.x), wait: false };
       if (Math.abs(p.vx) > 20 || t - m.footing.t < react) return { pad: {}, wait: true };
       m.footing.t = t;
+      m.hop = { g: i, k: -1, x: v.x, y: p.y, up: 0.34, t0: t };
       return { pad: { up: true, jump: true, press: true }, wait: false };
     }
     const n = k + 1, to = lands(g, n), last = n === g.pads.length;
-    // (off the last leaf to a liana: the first-timer's own jump for it)
-    if (last && g.to.by === 'liana') return null;
+    // (off the last leaf to a liana: from a stand he watches it swing in, and hops so that they meet; his thumb kept toward it)
+    if (last && g.to.by === 'liana') {
+      const v = sim.vines.find((q) => !q.slip && q.x === g.to.x);
+      if (!v) return null;
+      const clock = (sim.e as unknown as { vineClock: number }).vineClock;
+      const stood = t - m.footing.t >= react && Math.abs(p.vx) < 20;
+      const meets = [0.35, 0.45, 0.55].some((s) => {
+        const len = Math.min(v.bottomY - v.topY, p.y - 90 - v.topY);
+        return Math.abs(v.x + Math.sin(vineAngle(v, clock + s)) * len - (p.x + g.dir * (PHYS.maxRun * s - 24))) < 30;
+      });
+      if (!stood || !meets) return { pad: {}, wait: true };
+      m.hop = { g: i, k: n, x: v.x + g.dir * 200, y: p.y, up: 0.34, t0: t };
+      return { pad: { ...side(g.dir), jump: true, press: true }, wait: false };
+    }
     // where he sets off from: the middle of his leaf, or as near its lip as the hop asks; the bark's lip
     const here = k < 0 ? g.from.x - g.dir * 14 : g.pads[k].x;
     const from = k < 0 ? g.from.y : g.pads[k].y, up = from - to.y;
