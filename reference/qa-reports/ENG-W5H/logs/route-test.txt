@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: normal: two roads: 'failed' as it stands at 0 s, over the steps once they count as there; really gone, or out of reach, stays 'failed'
+ok 1 - normal: two roads: 'failed' as it stands at 0 s, over the steps once they count as there; really gone, or out of reach, stays 'failed'
+  ---
+  duration_ms: 115.32427
+  type: 'test'
+  ...
+# check: 160,1000>400,1000 400,1000>500,855 500,855>600,855 600,855>765,715 765,715>1400,715 1400,715>1400,715 1400,715>1500,715 1500,715>1500,708 1500,708>1600,708 1600,708>1600,701 1600,701>1700,701 1700,701>1700,694 1700,694>1800,694 1800,694>1800,687 1800,687>1900,687 1900,687>1900,680 1900,680>2000,680 2000,680>2000,673 2000,673>2100,673 2100,673>2100,666 2100,666>2200,666 2200,666>2200,659 2200,659>2300,659 2300,659>2300,652 2300,652>2400,652 2400,652>2400,645 2400,645>2500,645 2500,645>2500,640 2500,640>3200,640
+# Subtest: easy: two roads: 'failed' as it stands at 0 s, over the steps once they count as there; really gone, or out of reach, stays 'failed'
+ok 2 - easy: two roads: 'failed' as it stands at 0 s, over the steps once they count as there; really gone, or out of reach, stays 'failed'
+  ---
+  duration_ms: 14.553297
+  type: 'test'
+  ...
+# check: 160,1000>400,1000 400,1000>500,855 500,855>600,855 600,855>765,715 765,715>1400,715 1400,715>1400,715 1400,715>1500,715 1500,715>1500,708 1500,708>1600,708 1600,708>1600,701 1600,701>1700,701 1700,701>1700,694 1700,694>1800,694 1800,694>1800,687 1800,687>1900,687 1900,687>1900,680 1900,680>2000,680 2000,680>2000,673 2000,673>2100,673 2100,673>2100,666 2100,666>2200,666 2200,666>2200,659 2200,659>2300,659 2300,659>2300,652 2300,652>2400,652 2400,652>2400,645 2400,645>2500,645 2500,645>2500,640 2500,640>3200,640
+# Subtest: two roads: every bot, both settings: home by the high road, no rescue; the dark steps and the walk-on trace too
+ok 3 - two roads: every bot, both settings: home by the high road, no rescue; the dark steps and the walk-on trace too
+  ---
+  duration_ms: 6564.52459
+  type: 'test'
+  ...
+# kid normal: shrine 41.8 s, rescues 0 | before: shrine 52.8 s, rescues 0
+# kid easy: shrine 14.5 s, rescues 0 | before: shrine 44.7 s, rescues 0
+# adult normal: shrine 15.0 s, rescues 0 | before: shrine 44.2 s, rescues 0
+# adult easy: shrine 14.2 s, rescues 0 | before: shrine 43.6 s, rescues 0
+# child normal: shrine 36.9 s, rescues 0 | before: shrine 27.2 s, rescues 0
+# child easy: shrine 23.5 s, rescues 0 | before: shrine 30.5 s, rescues 0
+# middle normal: shrine 24.4 s, rescues 0 | before: shrine 158.0 s, rescues 1
+# middle easy: shrine 22.9 s, rescues 0 | before: shrine 20.8 s, rescues 0
+# expert normal: shrine 20.1 s, rescues 0 | before: shrine 162.4 s, rescues 1
+# Subtest: leaf pads by their rows; a stage with no such row is itself, on every shipped direct level
+ok 4 - leaf pads by their rows; a stage with no such row is itself, on every shipped direct level
+  ---
+  duration_ms: 4869.821539
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13134.468799

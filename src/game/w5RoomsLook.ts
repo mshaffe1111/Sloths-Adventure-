@@ -1,0 +1,110 @@
+/**
+ * w5RoomsLook — how the one-screen rooms look (ENG-W5H; rules and run: w5Rooms.ts): a door in and a door out, the puff where he missed and at
+ * the door he is back at, and the crowd of all his tries. ONE lookup for the painted door (ROOM_ART): the World 5 stone arch STANDS IN for
+ * the painted room door (OWED).
+ */
+import { drawFx } from './bossFx.ts';
+import { drawPetal } from './petalSprites.ts';
+import { stdStill, RUN_CYCLE, CLIMB_CYCLE } from './heroStandard.ts';
+import { stdSheet } from './heroSprite.ts';
+import { drawW5, type W5Piece } from './w5Art.ts';
+import { putWarm } from './w5MoonLook.ts';
+import { CROWD, DOING, tryAt, type Try, type W5Rooms } from './w5Rooms.ts';
+
+/** the painted door: which piece, how wide, how far its foot is drawn into the floor (px) */
+export const ROOM_ART: Readonly<Record<'in' | 'out', { piece: W5Piece; w: number; sink: number }>> = {
+  in: { piece: 'arch2', w: 128, sink: 6 },
+  out: { piece: 'arch', w: 128, sink: 6 },
+};
+/** the sheet's px to the game's (he stands 89 tall) */
+const GHOST_K = 89 / 205;
+/** a way out's door stands this far on from the spot he goes out by (px): on the line between two rooms, whole in the first one's view */
+const DOOR_ON = 22;
+/** the puff of a miss: how long (s) */
+const PUFF = 0.5;
+
+interface View { x0: number; x1: number; y0: number; y1: number }
+type Ctx = CanvasRenderingContext2D;
+
+/** behind him: the doors. Between two rooms there is one, drawn at the first one's way out. The door he WANTS is lit: a warm glow, breathing, and
+ *  an open orchid over it, so the way reads at once (the lead, 12-22); the one he came in by is plain stone */
+export function drawRoomsBack(ctx: Ctx, run: W5Rooms, t: number, view: View): void {
+  const vis = (x: number, y: number) => x > view.x0 - 120 && x < view.x1 + 120 && y > view.y0 - 20 && y < view.y1 + 200;
+  const at = run.crowd ? run.crowd.room : run.at;
+  run.row.rooms.forEach((r, i) => {
+    const prev = run.row.rooms[i - 1], dir = r.out.x >= r.door.x ? 1 : -1;
+    const shared = !!prev && Math.abs(prev.out.x - r.door.x) < 160 && Math.abs(prev.out.floor - r.door.floor) < 4;
+    if (!shared && vis(r.door.x, r.door.floor)) drawW5(ctx, ROOM_ART.in.piece, r.door.x, r.door.floor + ROOM_ART.in.sink, ROOM_ART.in.w);
+    const want = i === at, breath = 0.5 + 0.5 * Math.sin(t * 2.1);
+    if (r.out.up) {
+      // (out by the top: no arch at a side; light comes down through the floor over him, the bloom in it)
+      if (!want || !vis(r.out.x, r.out.floor)) return;
+      putWarm(ctx, r.out.x, r.top + 26, 0.8 + 0.2 * breath, 1.5 + 0.1 * breath, 1.7);
+      drawW5(ctx, 'orchidOpen', r.out.x, r.top + 40, 54 + 3 * breath, { rot: Math.sin(t * 1.4) * 0.05 });
+      return;
+    }
+    const x = r.out.x + dir * DOOR_ON, y = r.out.floor;
+    if (!vis(x, y)) return;
+    if (want) putWarm(ctx, x, y - 52, 0.8 + 0.2 * breath, 2.1 + 0.12 * breath, 2.0);
+    drawW5(ctx, ROOM_ART.out.piece, x, y + ROOM_ART.out.sink, ROOM_ART.out.w);
+    if (!want) return;
+    // (its inside alight, and the bloom over it)
+    putWarm(ctx, x, y - 44, 0.95, 0.62, 0.82);
+    drawW5(ctx, 'orchidOpen', x, y - 92, 54 + 3 * breath, { rot: Math.sin(t * 1.4) * 0.05 });
+  });
+}
+
+/** over him: the puff of petals where he missed, and a ring of sparks at the door he is back at */
+export function drawRoomsFront(ctx: Ctx, run: W5Rooms, t: number): void {
+  const m = run.missed;
+  const u = m ? (t - m.t) / PUFF : 1;
+  if (m && u >= 0 && u < 1 && !run.crowd) {
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2 + 0.4, d = 14 + 46 * (1 - (1 - u) * (1 - u));
+      drawPetal(ctx, k * 0.17, m.x + Math.cos(a) * d, m.y - 36 + Math.sin(a) * d * 0.8 + 26 * u * u, 17, u * 5 + k, 1, 1 - u);
+    }
+    for (let k = 0; k < 3; k++) drawFx(ctx, `spark${(k * 2 + Math.floor(u * 6)) % 6}` as 'spark0', m.door.x + (k - 1) * 30, m.door.y - 44 - 26 * u, 28, { alpha: 1 - u });
+  }
+}
+
+/** the crowd: every try beside him, faint, the lost ones tumbling away or nodding off (he himself, in full colour, is the engine's) */
+export function drawCrowd(ctx: Ctx, run: W5Rooms, t: number): void {
+  const c = run.crowd;
+  if (!c) return;
+  const r = run.row.rooms[c.room];
+  c.others.slice(0, CROWD.most).forEach((q, k) => ghost(ctx, q, c.t * c.rate, c.rate, r.x0, r.top, t, k));
+}
+
+function ghost(ctx: Ctx, q: Try, at: number, rate: number, x0: number, y0: number, t: number, k: number): void {
+  const a = tryAt(q, at);
+  // (each a hair off the next, so two that ran alike are seen as two)
+  let x = x0 + a.x + ((k * 7) % 5) - 2, y = y0 + a.y, rot = 0, alpha = 0.62, name: string;
+  const over = a.over / Math.max(0.5, rate);
+  if (a.over > 0 && q.end !== 'sit') {
+    // (a miss: he goes on over, turning, arms and legs out, and fades)
+    const w = q.doing.length - 1, vx = w > 0 ? (q.xy[2 * w] - q.xy[2 * w - 2]) : 0;
+    x += vx * over * 3;
+    y += -150 * over + 620 * over * over;
+    rot = over * 7 * (vx < 0 ? -1 : 1);
+    alpha *= Math.max(0, 1 - over / 1.1);
+    name = 'tumble';
+  } else if (a.over > 0 || a.doing === DOING.sat) {
+    // (sat: he nods, and stays)
+    rot = Math.sin(t * 2.2 + k) * 0.06;
+    name = 'blink';
+  } else if (a.doing === DOING.hold) name = CLIMB_CYCLE[Math.floor(Math.abs(a.y) / 12) % CLIMB_CYCLE.length];
+  else if (a.doing === DOING.air) name = a.vy < 0 ? 'rise' : 'fall_a';
+  else name = Math.abs(a.vx) > 20 ? RUN_CYCLE[Math.floor(at * 11 + k) % RUN_CYCLE.length] : 'idle';
+  if (alpha <= 0.02) return;
+  const s = stdStill(name) ?? stdStill('idle');
+  if (!s) return;
+  const f = s.f, scale = GHOST_K;
+  const was = ctx.globalAlpha;
+  ctx.save();
+  ctx.translate(x, y - (name === 'tumble' ? 40 : 0));
+  if (rot) ctx.rotate(rot);
+  if (a.vx < -20) ctx.scale(-1, 1);
+  ctx.globalAlpha = was * alpha;
+  ctx.drawImage(stdSheet(s.img), f.x, f.y, f.w, f.h, -f.ax * scale, -(name === 'tumble' ? f.h / 2 : f.ay) * scale, f.w * scale, f.h * scale);
+  ctx.restore();
+}

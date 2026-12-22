@@ -305,6 +305,17 @@ export function lipShadeRows(w: number, y: number): [number, number, number] | n
   const band = LIP_BAND * g.lip.h;
   return [top + LIP_MAT * h, top + (band - BAND_FEATHER) * r, top + (band + 2) * r];
 }
+/** how far under the walking line a bank's soil starts, at most (world units): tucked up behind its lip's solid band */
+export const SOIL_TUCK = 6;
+/**
+ * Where a bank's soil starts, with the walking line at y: SOIL_TUCK under it, or higher where the world's lip starts to fade before that
+ * (lipShadeRows: from there down the lip is see-through and stands on the soil behind it). World 5's lip carries its moss above the line
+ * and starts to fade 2 under it: with its soil at 6, every bank showed the backdrop in a thin line under the moss (ENG-STEPFOOT).
+ */
+export function soilTopAt(w: number, y: number): number {
+  const rows = lipShadeRows(w, y);
+  return rows ? y + Math.max(0, Math.min(SOIL_TUCK, Math.floor(rows[1] - y) - 1)) : y + SOIL_TUCK;
+}
 /**
  * The soil's darkening (shadeSoil: the blobs and the darkening with depth, the same arguments as the soil under it) laid over a lip
  * already drawn along x0..x1 with the walking line at y, on the pixels there ('source-atop'), as much as the lip covers them: from none at

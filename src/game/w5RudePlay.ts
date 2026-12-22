@@ -302,12 +302,15 @@ export class RudePlay {
     }
   }
 
-  /** ROOM-RESTART (5-9): every row inside the box back to its fresh start, its platforms with it, and he is let go of */
+  /** ROOM-RESTART (5-9): every row inside the box back to its fresh start, its platforms with it. He is let go of only if he is in the box: a room near him that he
+   *  is not in is put back EVERY FRAME, and nothing of his is touched then (ENG-W5H's contract) */
   restartRoom(box: { x0: number; x1: number; y0: number; y1: number }, _t: number): void {
     const inBox = (x: number, y: number) => x >= box.x0 && x <= box.x1 && y >= box.y0 && y <= box.y1;
     const w = this.w;
-    this.letGo();
-    this.placed = false;
+    if (!this.player || inBox(heroMid(this.player), heroFeet(this.player))) {
+      this.letGo();
+      this.placed = false;
+    }
     (w.cloths ?? []).forEach((c, i) => { if (inBox((c.x0 + c.x1) / 2, c.y)) this.cloths[i] = newCloth(); });
     (w.pourers ?? []).forEach((b, i) => { if (inBox((b.x0 + b.x1) / 2, b.y)) this.pourers[i] = newPourer(b); });
     (w.thirsty ?? []).forEach((f, i) => { if (inBox(f.x, f.y)) this.thirsty[i] = newThirsty(); });

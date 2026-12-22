@@ -7,7 +7,7 @@
  *   A 'the first tree' the firefly's one pass at the screen's left edge as he sets off; Meeca's carving (DON'T SIT, as the player cut it);
  *                      the set table, its card saying this row's line
  *   B 'home'           a flag and bark to the exit
- * 5-88 (`window.__play('5-88')` or `?fixture=pond`): a pond that costs a life (a gap over the stage's water) with a bounce bloom in it,
+ * 5-88 (`window.__play('5-88')` or `?fixture=pond`): a pond that costs a heart (World 5's price, fallPrice.ts; a gap over the stage's water) with a bounce bloom in it,
  *   a flag just before it (the maker's bloomFaults), then home. The bots cross it by BLOOM_SKILL (firsttimer.ts).
  * 5-89 (`window.__play('5-89')` or `?fixture=pool`): the same pond as a TEACHING pool (lay.ts Beat.softWater under the bloom: a splash,
  *   back on the near bank, no life) and Dot's line as the bloom comes into view (W5_TEACH.bloom): 5-1's first bloom over water.

@@ -18,7 +18,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { jelly: '5-65', hill: '5-66', cookies: '5-67', sniff: '5-68', feast: '5-69' };
+const TOYS = { jelly: '5-65', hill: '5-66', cookies: '5-67', sniff: '5-68', feast: '5-69', cookierun: '5-96' };
 const toyId = TOYS[toyName];
 
 // (a server already up on the port is used and left running: several toys shoot from one at the same time)
@@ -77,6 +77,16 @@ const SCENES = {
     await h.step(500); await h.shot('3-cracked-through-crumbs', () => feast(h));
     await until(h, [], () => window.__engine().player.y > 880); await h.step(100); await h.shot('4-it-breaks', () => feast(h));
     await h.stand(C[1].x - 200, C[1].y, 1400); await h.shot('5-four-cookies', () => feast(h));
+  },
+  async cookierun(h) {
+    const C = await h.read(() => window.__engine().currentStage.proto.w5.feast.cookies.map((c) => ({ x: c.x, y: c.y })));
+    const near = await h.read((y) => window.__engine().platforms.find((q) => q.type === 'solid' && q.x === 0 && q.y < y).y, C[0].y), edge = C[0].x - 115;
+    await h.stand(edge - 260, near, 1500); await h.shot('1-walking-up-to-the-edge', () => feast(h));
+    await h.stand(edge - 14, near, 1500); await h.shot('2-at-the-edge', () => feast(h));
+    await until(h, ['ArrowRight'], () => !window.__engine().player.grounded, undefined, 60); await h.step(200); await h.shot('3-dropping', () => feast(h));
+    await until(h, [], () => window.__engine().player.grounded, undefined, 60); await h.step(300); await h.shot('4-landed-and-looking', () => feast(h));
+    await until(h, [], (y) => window.__engine().player.y > y + 60, C[0].y); await h.shot('5-it-broke', () => feast(h));
+    await h.stand(C[2].x, C[2].y, 200); await h.shot('6-the-last-one-and-home', () => feast(h));
   },
   async sniff(h) {
     const R = await h.read(() => { const f = window.__engine().currentStage.proto.w5.feast; return { s: f.sniffs.map((c) => ({ x: c.x, y: c.y })), r: f.ribbons[0] }; });
@@ -166,6 +176,10 @@ try {
         console.log('shot', path.basename(file), JSON.stringify(p), state ? JSON.stringify(await state()) : '');
       },
     };
+    // (SKY=5-3: the toy under that stage's own painted sky, in place of the night a toy's id gets)
+    if (process.env.SKY) {
+      await page.evaluate(async (id) => { const b = await import('/src/game/paintedBackdrops.ts'); b.setBackdropStage(id); await b.backdropReady(5, id); }, process.env.SKY);
+    }
     // (the stage's intro card has its few seconds first)
     await step(5500);
     await SCENES[toyName](h);
