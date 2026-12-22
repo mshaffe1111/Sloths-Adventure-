@@ -14,6 +14,8 @@ Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and fau
   last leaf's edges and within 64 up or down (or a liana 110 to 340 away: found by itself, and the times grow to suit its swing); at most
   638 px from him at the lip to the far edge, so an upright phone shows it whole (five leaves about 108 apart, six about 88); a flag within
   900 before it over a deadly drop, or the whole group inside one room (its door is the flag). Nothing else in a leaf's space or on his head there.
+- **A low road under a web or a swing needs a way up at BOTH ends** (`climbs: [{ x: lip + 24, top, bottom }]`): he who falls short turns round to try again,
+  and with only a wall there he stands hopping at it (toy 5-73, a child bot on release 0.10.18's engine: 9.9 s, set on). The maker does not check it.
 - **Every song climbs.** With every leaf shut, a double jump and the held leaf carry him 693 px over a level gap (Easy; 629 Normal), so the maker
   refuses a web from bark to bark that can be flown over. Across, and how much higher its far bark must stand: 350, 159; 434, 122; 452, 114;
   500, 94; 553, 69; 602, 46; 638, 30.
