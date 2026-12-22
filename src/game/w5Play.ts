@@ -326,7 +326,7 @@ export class W5Play {
   /** how far down to DRAW him this frame (px; never his body): on a trolley's seat he is drawn into the cushion (w5Kit.ts TROLLEY.seatSink,
    *  the lead 12-21: he floated over it). engine.ts adds it to his drawing's shift with the wobble */
   get drawSink(): number {
-    return this.onTrolleySeat && !!this.player?.grounded ? TROLLEY.seatSink : 0;
+    return (this.onTrolleySeat && !!this.player?.grounded ? TROLLEY.seatSink : 0) + (this.player?.grounded ? this.web?.dip ?? 0 : 0); // (ENG-W5E: down with the leaf he lands on)
   }
   /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
   get held(): boolean {

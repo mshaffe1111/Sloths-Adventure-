@@ -56,6 +56,8 @@ export const PADS = {
   ladder: [0, 1, 2, 4, 5, 7, 8, 9, 11, 12],
   /** a note played shows on the web: a ripple runs out along it for this long (s): the tune is read whole with the sound off */
   ringOut: 0.7,
+  /** a leaf gives under him as he lands, and comes back (px, s): drawn only, his body and the floor never move */
+  dip: 9, dipFor: 0.34,
   /** the web hums the tune back when he has crossed: from one note to the next (s) */
   hum: 0.21,
 } as const;
@@ -113,8 +115,8 @@ export function padAt(T: PadTimes, k: number, t: number): { phase: PadPhase; u: 
 export const padFloor = (ph: PadPhase): boolean => ph === 'open' || ph === 'fold';
 
 /** a group's state: awake and how far into its round, the rounds left (a rung group), the pads he has trodden this crossing, and the hum back */
-export interface PadState { on: boolean; t: number; left: number; trod: number; sang: number; heard: boolean; /** seconds since each pad's note last played (its ripple on the web) */ rang: number[] }
-export const newPads = (g?: PadGroup): PadState => ({ on: false, t: 0, left: 0, trod: -1, sang: -1, heard: false, rang: (g?.pads ?? []).map(() => 9) });
+export interface PadState { on: boolean; t: number; left: number; trod: number; sang: number; heard: boolean; /** seconds since each pad's note last played (its ripple on the web) */ rang: number[]; /** seconds since he landed on a leaf */ landed: number }
+export const newPads = (g?: PadGroup): PadState => ({ on: false, t: 0, left: 0, trod: -1, sang: -1, heard: false, rang: (g?.pads ?? []).map(() => 9), landed: 9 });
 
 /** one frame of a group's clock. `near`/`far`: he is near enough to wake it, or gone so far it sleeps; `rung`: its line let him go this
  *  frame. Out: the pads that opened this frame (their notes), and whether its last note has now been played */
@@ -454,6 +456,17 @@ export class W5Pads {
   at(i: number, k: number): { phase: PadPhase; u: number } {
     return this.st[i].on ? padAt(this.times[i], k, this.st[i].t) : { phase: 'shut', u: 0 };
   }
+  /** how far pad k of group i gives under him now (px, down) */
+  dipOf(i: number, k: number): number {
+    const s = this.st[i], u = s.landed / PADS.dipFor;
+    return s.trod === k && u < 1 ? PADS.dip * Math.sin(Math.PI * u) * (1 - 0.35 * u) : 0;
+  }
+  /** and he is drawn down with it (w5Play.ts drawSink) */
+  get dip(): number {
+    let d = 0;
+    this.st.forEach((s, i) => { if (s.trod >= 0) d = Math.max(d, this.dipOf(i, s.trod)); });
+    return d;
+  }
   /** Easy's sparkle: the pads due to open next (-1: none) */
   nextBeat(i: number): number {
     const T = this.times[i], s = this.st[i];
@@ -566,6 +579,7 @@ export class W5Pads {
       const s = this.st[i], T = this.times[i], a = g.pads[0], z = g.pads[g.pads.length - 1];
       const dx = Math.max(0, Math.min(a.x, z.x) - p.x, p.x - Math.max(a.x, z.x)), dy = Math.abs(p.y - a.y);
       const r = stepPads(g, T, s, { near: dx < PADS.near && dy < 420, far: dx > PADS.far, rung: !!g.ring && rung.has(g.ring.line) }, dt);
+      s.landed = Math.min(9, s.landed + dt);
       s.rang.forEach((v, k) => { s.rang[k] = Math.min(9, v + dt); });
       for (const k of r.opened) {
         s.rang[k] = 0;
@@ -581,6 +595,7 @@ export class W5Pads {
           if (k !== s.trod || !this.wasDown) {
             this.note(h.t, 'true', g.pads[k].n);
             s.rang[k] = 0;
+            s.landed = 0;
           }
           s.trod = k;
         } else {

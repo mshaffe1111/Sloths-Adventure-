@@ -133,6 +133,21 @@ test('THE SOUND OFF: with no note handed to any voice the crossing is the same, 
   assert.deepEqual(trace(true), trace(false));
 });
 
+test('the leaf gives under him as he lands, him with it, and comes back; his body and the floor never move', () => {
+  onToy(WEB_TOY, 'normal', () => {
+    const sim = new RealPlay(WEB_TOY, 1), w = web(sim), g = w.groups[0], step = walker(sim), dips: number[] = [];
+    sim.stand(g.from.x - 40, 900);
+    for (let f = 0; f < 30 * 14; f++) {
+      sim.frame(step());
+      dips.push(sim.e.w5.drawSink);
+      if (w.st[0].trod >= 0 && sim.p.grounded) assert.ok([...g.pads, g.to].some((q) => Math.abs(sim.p.y - q.y) < 0.01), 'his feet on the floor of it');
+    }
+    assert.ok(Math.max(...dips) > PADS.dip * 0.6, `${Math.max(...dips).toFixed(1)} px`);
+    assert.equal(dips.filter((d, i) => d > 0 && !(dips[i - 1] > 0)).length, g.pads.length, 'once a leaf');
+    assert.equal(dips[dips.length - 1], 0);
+  });
+});
+
 test('HE PLAYS IT HIMSELF: each leaf he lands on plucks its own note, and once across the web hums the tune back in its order', () => {
   onToy(WEB_TOY, 'normal', () => {
     const sim = new RealPlay(WEB_TOY, 1), w = web(sim), g = w.groups[0], own: number[] = [], back: number[] = [], step = walker(sim), was = w.step.bind(w);
