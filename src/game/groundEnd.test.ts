@@ -57,6 +57,14 @@ test('the open air behind a hanging root or between the corner\'s plants is neve
   for (let y = 0; y < H - END_SOLID.foot; y++) if (y < 148 || y > 182) assert.equal(s[y * W + EDGE - 40], 255, `the rock is solid beside it (${y})`);
 });
 
+test('the clear side toward the soil, shut in under the turf (Worlds 3 and 5), is not filled as one great crack (ENG-STEPFOOT)', () => {
+  const a = piece();
+  // (paint right across the top and the last rows, to both borders: the clear inner side between no longer meets the air round the piece)
+  for (const [y0, y1] of [[0, 30], [H - 4, H]]) for (let y = y0; y < y1; y++) for (let x = 0; x < W; x++) a[y * W + x] = 255;
+  const s = solidEndAlpha(a, W, H);
+  for (let y = 40; y < H - 4; y += 10) for (let x = 0; x < EDGE - END_SOLID.rim - END_SOLID.feather - 4; x++) assert.equal(s[y * W + x], a[y * W + x], `the soil side at ${x},${y}`);
+});
+
 test('2c: every world\'s face line (the soil\'s and the river\'s cut) has 25 points (World 1: its old 9), starting at the corner or in', () => {
   for (const [w, g] of Object.entries(GROUND_FRAMES)) {
     for (const e of g.ends ?? [g.end]) {
