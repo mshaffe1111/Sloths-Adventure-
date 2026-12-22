@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 11:59 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 12:33 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -45,31 +45,31 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane beside it. Briefs' commit b701f4950. All started 9:22 AM, Opus 5.6.
 | Lane | Session | Branch | State | Then |
 |---|---|---|---|---|
-| REL-50 | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | d98094742 RED on buildcheck (level check 1.4x slower, all in airPath.ts). Cure chosen by the lead, patch read by him: a replay of a listed proven layout does not ask the air test (3,826 of 3,826 replays the same); ENG-AIRREACH reads it; Dot's ring-5 line goes with it | new freeze ~12:15, all green ~1:00 PM, then Matt's "push" |
-| ENG-W5JOIN | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | J4 WITH 0.10.18: 262b76e18e69cd1764f540a8cc7cd6ae2655a1fa (tsc, generality, 40 test files; lock, drawcheck, wide files NOT RUN) | J5, code closes 1:30 PM, the one full bar on it |
-| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | 96d97ece2 falls counted | table of nine levels 12:45 |
-| ENG-AIRREACH | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-walkunder | b56abd7d4 walk-under; live scan: 0 finds shut in on 102 stages; reads REL-50's patch | airPath cheaper, bit for bit, for J5 |
-| ENG-STEPFOOT | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | World 5: a bank's own painted end instead of the pale trunk slab; a crumbling bough that looks it | hash 1:00 PM |
-| ENG-W5T | session_01FhBbYNPXPHK3rPFZSTBsJV | t-eng-w5t | eb72d2278 trolleys without their fern hedge (stills SEEN), cedb3a7b9 fallPrice | sweep, lock, drawcheck, rest |
-| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | human eye f340388c4 | held-thumb player, then rest |
-| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | 7a662012b PLAYED BY THE LEAD both ways (kid N, 174.3 s, 0 lost); 7baafedb2 last pond kinder | four or five blocks changed for variety, mist, hash |
-| DIRECT-52 | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | 9120efe87 PLAYED BY THE LEAD both ways (kid N, 157 s, 0 lost); kid 2, adult 0, child 8.5 | evening light row, double-jump line, bar |
-| DIRECT-53 | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | f943c1356 PLAYED BY THE LEAD both ways (kid N, 145.8 s, 0 lost); d39d2ba43 cream line first | ENG-W5D's hash, bar, final |
-| DIRECT-54 | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | c575e9eb3 PLAYED BY THE LEAD both ways (kid N, 159.8 s, 0 lost); 722e2a040 bell without its column | bar, stills, final |
-| DIRECT-55 | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | d1536086c on J3: kid 2.5, adult 2, Easy 0, crux 18 s after its flag | page, stills, re-count with the long leap, lead plays |
-| DIRECT-56 | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | d6ad2865c lines traced; kid 3 to 4, adult 2 | final hash, lead plays |
-| DIRECT-57 | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | 5d74527aa falls count | light row, leaves, hash 12:45 |
-| DIRECT-58 | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | b96136a1b, on J3 now | lead plays it |
-| DIRECT-59 | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | 8ffc061e9; learned leap between rooms | J3, lead plays it |
-| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | a3fe44a68 done; NEW ROLE: joins the LEVELS on t-eng-w5c | 5-4, 5-1, 5-3, 5-2 joined 12:30 |
-| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | held thumb given back after a scripted beat (a soft seat held a steady push for 9 s: OPEN until joined); realReach plays 5-3 | thumb hash at once; other beats, shade |
-| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 873946f19 bar done | the spider's bow, World 5's hurt lines, "bloom"; 1:00 PM |
-| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | 5fa70b8c8 DONE, full bar on 93992048d (REPORTED) | rests |
-| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | cc41ad98c tea amber, touched.ts lists tests that read files as text | last bar tail, rest |
-| ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | 240988ed9 bots fly the long leap (540 toy runs, 0 rescued) | log posts that fade in mid-air, 1:30 |
-| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | dd72fd28d gap mist (stills SEEN, liked) | darker with depth, soft edge, 12:40; night trunks |
-| ENG-SWIM | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | 7e945a0ce | merges J4 for Matt's link, 12:30 |
-| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | picture memory 5-4 609 to 594 MB (REPORTED) | sheets' part, hash to JOIN |
+| REL-50 | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | FREEZE 2 42186957efb178af582ff53ee19060d5d9e5502e, CI run 51118811566 running, no red so far at 12:33; the freeze itself PLAYED BY THE LEAD both ways (4-9 kid N, 200.6 s, 0 lost) | all green ~12:55, then Matt's "push" |
+| ENG-W5JOIN | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | J4 with 0.10.18 = 262b76e18e69cd1764f540a8cc7cd6ae2655a1fa; building J5 | J5, code closes 1:30 PM, the one full bar on it (gen2 bot files too) |
+| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | watch and cards done 7773da929 (goes into J6, not J5); first nine-level table at 60e61875a; bars: Easy at most 35% straight and no run over 6 s, slow child at most 8 tries, crux after 60% | table on all nine heads 1:15 PM |
+| ENG-AIRREACH | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-walkunder | REL-50's patch SOUND; cheaper airPath, about a third of the cost, lock running | one commit to ENG-W5JOIN by 1:00, only if every layout is the same |
+| ENG-STEPFOOT | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | e29fd49de: cracked breaking bough and bank ends in World 5 (stills SEEN, liked), 5-9's slits; Worlds 6 to 10 left as they are (OWED) | bar, final to JOIN before 1:00, rest |
+| ENG-W5T | session_01FhBbYNPXPHK3rPFZSTBsJV | t-eng-w5t | eb72d2278 trolleys, cedb3a7b9 fallPrice | bar, rest |
+| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | 700c6800a room 5, breaking boughs, held thumb (35 drops found, 0 on the fix) | 5-9's four rescue places by 12:50 |
+| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | Easy 77% to 4% straight, slow child put past 0 of 24 (REPORTED); in the preview at b4ee67250 | page play, hash 1:15 |
+| DIRECT-52 | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | 3ad1fda34 dusk and lamps, two-jump gap PLAYED BY THE LEAD both ways (160.5 s, 1 heart); f9e148ce0 walk-under cured | two lines, bar, final |
+| DIRECT-53 | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | d8842ad82: Easy 78% to 15% straight, slow child 12 to 7, kid 2, adult 1 (REPORTED) | its bar, final 1:15 |
+| DIRECT-54 | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | d185b712e walk-under cured, every line once; kid 2, adult 1 | hardest place to the last web, Easy's 10.6 s run, 1:15 |
+| DIRECT-55 | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | bad7868b6 PLAYED BY THE LEAD both ways (152.6 s, 1 heart); ef88cb91e two leaps with a breaking bough, gold to lamps | lead plays it; count with a person's error |
+| DIRECT-56 | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | 9877b9542 kid 3, adult 1 | two butlers out of step at the end, 1:15, lead plays |
+| DIRECT-57 | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | storeys turned round: 1 to 3 kinder, crux in 8 or 9 | 1:15, lead plays |
+| DIRECT-58 | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | b3c37fc04 PLAYED BY THE LEAD both ways (156.7 s, 0 lost); b8f5940d8. RULED: the quiet level, kid 0 as counted | J5, bar, stills |
+| DIRECT-59 | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | 8f69a9746; a hop goes over room 5's table (OPEN); rooms 3, 4, 11 being made harder | numbers 1:15 PM; the furthest behind |
+| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | joins the levels: 2416a9b8ca181472a03a0b77491ac20165bf2261 = 5-1 to 5-4 on J4 + thumb + mist, no walk-under left; swim recipe for the preview f055d3bd7 | 5-3 new, 5-8, J5, 5-5, 5-6; deletes w5Stages.ts |
+| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | thumb fix 06cc343a8 (also cures live 5-M; 7-4 being measured), shade and `known` 25e352491 | bar, rest |
+| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | spider's bow by itself, World 5's fall lines, late lessons not said e5dfd3ed6 | new 5-1 under the same rule; places for five lines |
+| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | 5fa70b8c8 DONE | rests |
+| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | d4196eecc DONE; two join fixes 5b510328e | rests |
+| ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | 222501501 DONE: posts stand, leap leaves webs alone | rests |
+| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | gap mist 310cc98dc (stills SEEN, accepted), 5-8's carved trunk 3f5591cbf | contrast with the mist, rest |
+| ENG-SWIM | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | 61565a8c9 on J4 DONE; a card with Skip tips sits in the water sideways (OWED before a World 6 level) | rests |
+| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | a6644cdce: World 5's picture memory down about a fifth, 5-1 to 5-10 in a row (REPORTED) | checks, hash to JOIN before 1:30; then animals' sheets for J6 |
 | ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | both creates ready cfe2703297ceb2c31d43dfebc9274c89a76bb2ba, at most $8.94 | WAITS FOR MATT'S "ready" |
 SCOUT-W6 DONE: Matt's page https://claude.ai/artifact/E3Ha64rC2nVs6M8xRPLJBY waits for his picks.
 THE LEAD: a look at every lane every 30 minutes; the 5-6 plan due; plays each build before Matt sees it (tools/testlink/botTape.ts + tapeplay.mjs on the built page).
