@@ -30,6 +30,7 @@ import {
 } from './w5Look.ts';
 import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
+import { ChairsPlay } from './w5ChairsPlay.ts'; // ENG-W5C
 import { drawSeamstress, drawW5Spider, seamHeadDx, seamTop, warmW5Butler, warmW5Seamstress, warmW5Spider, type ButlerPose } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
 import { drawAura } from './readable.ts';
@@ -124,6 +125,8 @@ export class W5Play {
   fireflyAt = -1;
   /** the shy orchids by the road (w5Kit.ts stepShy): how open each is, and whether it is shut for him */
   private shySt: Array<{ open: number; shut: boolean }> = [];
+  /** ENG-W5C: the polite chairs, the dining room and the cushions (w5ChairsPlay.ts), where the stage has them */
+  readonly chairs: ChairsPlay | null = null;
   /** he has moved since the stage started (or since a respawn): standing on soft at the start, reading Dot's first line, never sits him */
   private moved = false;
   /** seconds of sleepiness left (a cake, the steam, the Butler's tray), and how long this spell of it was (the moon's ring) */
@@ -225,6 +228,7 @@ export class W5Play {
     }
     if (w5.firefly) FLICKER_CLIPS.ready();
     if (w5.trolleys?.length || w5.props?.length || w5.beds?.length || w5.stumps?.length) w5bArtReady();
+    if (w5.followers?.length || w5.dining?.length || w5.cushions?.length) { this.chairs = new ChairsPlay(w5, platforms); w5bArtReady(); } // ENG-W5C
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
     this.placeTrolleys();
@@ -266,6 +270,7 @@ export class W5Play {
     this.veil = 0;
     this.moved = false;
     this.tugAt = -99;
+    this.chairs?.calm(); // ENG-W5C
     // (the Seamstress back to her knitting)
   }
 
@@ -421,6 +426,8 @@ export class W5Play {
     });
     this.placeTrolleys();
 
+    this.chairs?.step(dt, h, this.soft.phase !== 'free'); // ENG-W5C: the chairs move, their seats and backs with them
+
     // SOFT GROUND (the world's rule, w5Kit.ts SOFT): soft droops his eyes; stopped on it, he sits, held in silk until he wiggles free
     if (h.steer !== 0 || !p.grounded) this.moved = true;
     const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), ...chairSeats];
@@ -428,7 +435,7 @@ export class W5Play {
     const under = !p.climbing && !p.hanging ? spans.find((sp) => onSoftSpan(sp, heroMid(p), heroFeet(p), p.grounded)) : undefined;
     this.onSoftNow = !!under;
     const span = this.soft.phase === 'free' && this.moved ? under : undefined;
-    const stopped = p.grounded && Math.abs(p.vx) < SOFT.still && h.steer === 0;
+    const stopped = (p.grounded && Math.abs(p.vx) < SOFT.still && h.steer === 0) || !!this.chairs?.against(p, h.steer); // (ENG-W5C: or up against a seat's wood)
     const r = stepSoft(this.soft, { onSoft: !!span || this.soft.phase !== 'free', stopped, steer: h.steer, poke: !!h.poke }, dt, !!h.easy);
     this.soft = r.s;
     if (span && r.s.droop >= 0.3) h.tip(said(W5_TEACH.soft), W5_TEACH.soft, 3.6);
@@ -439,6 +446,8 @@ export class W5Play {
       if (this.insideSolid(popLanding(span, back), span.y)) back = -back as -1 | 1;
       const lx = popLanding(span, back);
       this.seat = { x: p.x, y: p.y, span, back, land: { x: lx, y: this.floorAt(lx, span.y) } };
+      const off = this.chairs?.popOf(span, back); // ENG-W5C: off a chair's front, or onto the dining seat's wooden back
+      if (off) Object.assign(this.seat, { back: off.back, land: { x: off.x, y: off.y } });
       h.sfx('sink');
       h.clearTip?.();
       this.pendingTip = { key: said(W5_TEACH.sat), text: W5_TEACH.sat, seconds: 3.6, at: h.t + 0.15 };
@@ -480,7 +489,7 @@ export class W5Play {
       if (this.stumpOutAt[i] < 0 && ahead(s.x, s.y)) h.tip(said(W5_TEACH.stump), W5_TEACH.stump, 4);
       const here = onSpot(this.stumpSpots[i], heroMid(p), heroFeet(p));
       const was = this.stumpSt[i];
-      const now = stepPatience(this.stumpSpots[i], was, here && !this.onSoftNow, still, dt);
+      const now = stepPatience(this.stumpSpots[i], was, here && !this.onSoftNow, still && (this.chairs?.stumpOk(s.x, s.y, p) ?? true), dt); // (ENG-W5C: never behind a chair's back)
       this.stumpSt[i] = now;
       if (full(this.stumpSpots[i], now) && this.stumpOutAt[i] < 0) {
         this.stumpOutAt[i] = h.t;
@@ -736,6 +745,7 @@ export class W5Play {
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
     for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5b(ctx, PROP_PIECE(pr), pr.x, pr.y + (HOP_PROP[pr.kind].soft ? SOFT_SINK : 1), { flip: !!pr.flip });
     for (const d of w5.beds ?? []) if (vis(d.x, 200)) drawW5b(ctx, d.piece as W5BPiece, d.x, d.y + SOFT_SINK);
+    this.chairs?.drawBack(ctx, vis); // ENG-W5C
     (w5.trolleys ?? []).forEach((tr, i) => {
       if (vis(this.trolleySt[i].x, 200)) this.drawTrolley(ctx, tr, this.trolleySt[i], t);
       // (its home, a gap in the hedge: the painted ferns stand in front of its mouth (behind Pokey, who walks past in front of them), so
@@ -846,7 +856,7 @@ export class W5Play {
     }
     let card: W5Box | null = null;
     if (p) {
-      for (const tb of w5.tables ?? []) {
+      for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
         const d = Math.abs(p.x - tb.x);
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)

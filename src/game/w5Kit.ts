@@ -25,6 +25,7 @@ import { cycle3 } from './clock.ts';
 import type { PatienceSpot } from './patience.ts';
 import type { Vine } from './types.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
+import type { ChairStretch, Cushion, DiningPiece } from './w5Chairs.ts'; // ENG-W5C
 
 // ───────────────────────────── soft ground (the world's one rule) ─────────────────────────────
 //
@@ -1172,6 +1173,10 @@ export interface W5Extras {
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
    *  first over water in view brings Dot's line (W5_TEACH.bloom) */
   blooms?: Array<{ x: number; y: number; wet: boolean }>;
+  // ── ENG-W5C ── the polite chairs, the dining room and the bounce cushions (w5Chairs.ts; laid by data: lay.ts Beat.chairs/dining/cushions)
+  followers?: ChairStretch[];
+  dining?: DiningPiece[];
+  cushions?: Cushion[];
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -1204,6 +1209,9 @@ export const W5_TEACH = {
   bloom: 'A bouncy bloom. Hop on it and it tosses you over.',
   /** the first polite trolley (the lead's words, 12-21; w5Trolley.test.ts holds them verbatim) */
   trolley: 'A polite trolley. Hop over it, or wait on the bark.',
+  // ── ENG-W5C ── (the lead's words, 12-22, direct-52.txt; w5Chairs.test.ts holds them verbatim)
+  follow: 'It moved! Look at it and it stops.',
+  back: 'The wooden back is safe. The seat isn\'t.',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',

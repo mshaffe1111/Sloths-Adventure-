@@ -50,6 +50,7 @@ import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import { MEECA_WARNINGS } from '../meecaLines.ts';
 import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley } from '../w5Kit.ts';
+import { chairFaults, CUSHION_W, DINING, diningFaults, ladderStop, newStretch, chairParts, type ChairStretch, type Cushion, type DiningPiece, type DiningTier } from '../w5Chairs.ts'; // ENG-W5C
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
@@ -324,6 +325,17 @@ export interface Beat {
   /** THE FIREFLY (World 5, ENG-W5B; w5Kit.ts FIREFLY): Flicker flies once, small, at the screen's left edge when he first reaches x; no
    *  touch, no cost. One a level */
   firefly?: { x: number };
+  // ── ENG-W5C ── (5-2; the rules: w5Chairs.ts; checked by its chairFaults, diningFaults and lay.ts's bloomFaults)
+  /** THE POLITE CHAIRS on the hard floor at `floor`, their bodies never leaving x0..x1: a chair at each `at` (its middle), beside the path
+   *  till he dawdles past it (`lane`: on the road from the start, its seat opening that way). `ladder`: the stretch ends under a ledge
+   *  (its face at `x`, its top at `floor`) and a chair that follows him there stops as a step up to it (`say` after a wait, `thanks` as he
+   *  steps up). `card`: the last chair bows and holds out this card */
+  chairs?: Array<{ x0: number; x1: number; floor: number; at: number[]; lane?: 'left' | 'right'; ladder?: { x: number; floor: number; say?: string; thanks?: string }; card?: string; id?: string }>;
+  /** THE DINING ROOM: a tabletop x0..x1 or a carved wooden back (its middle `x`), hard, at height 1, 2 or 3 (DINING.tops); a soft trap seat
+   *  (its middle `x`) between two backs */
+  dining?: Array<{ kind: 'table'; x0: number; x1: number; floor: number; tier: DiningTier } | { kind: 'back'; x: number; floor: number; tier: DiningTier } | { kind: 'seat'; x: number; floor: number }>;
+  /** A CUSHION BOUNCE: a bloom (Beat.blooms, its rules) with a cushion's look; never soft */
+  cushions?: Array<{ x: number; y: number; w?: number }>;
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -869,6 +881,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const carved: Carving[] = [], tables: TeaTable[] = [];
   const bloomPlats: Platform[] = [];
   let firefly: { x: number } | undefined;
+  const followers: ChairStretch[] = [], dining: DiningPiece[] = [], cushions: Cushion[] = []; // ENG-W5C
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
@@ -1089,6 +1102,32 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const w = m.w ?? BLOOM_W;
       platforms.push({ id: pid++, x: m.x - w / 2, y: m.y, width: w, height: 30, type: 'bouncy' } as Platform);
       bloomPlats.push(platforms[platforms.length - 1]);
+    }
+    // ── ENG-W5C ── (each chair's seat and back, the first of a ladder's where it ends as a step, so the level check climbs by it: the
+    //  stage puts it back beside the path as it starts, w5ChairsPlay.ts)
+    for (const m of b.cushions ?? []) {
+      const w = m.w ?? CUSHION_W;
+      platforms.push({ id: pid++, x: m.x - w / 2, y: m.y, width: w, height: 30, type: 'bouncy', art: 'kit' } as Platform);
+      bloomPlats.push(platforms[platforms.length - 1]);
+      cushions.push({ x: m.x, y: m.y, w });
+    }
+    for (const r of b.chairs ?? []) {
+      const s: ChairStretch = { x0: r.x0, x1: r.x1, y: r.floor, at: [...r.at], ...(r.lane ? { lane: r.lane } : {}), ...(r.ladder ? { ladder: { x: r.ladder.x, y: r.ladder.floor, ...(r.ladder.say ? { say: r.ladder.say } : {}), ...(r.ladder.thanks ? { thanks: r.ladder.thanks } : {}) } } : {}), ...(r.card ? { card: r.card } : {}), ...(r.id ? { id: r.id } : {}), ids: [] };
+      newStretch(s).chairs.forEach((c, i) => {
+        const step = !!s.ladder && i === 0;
+        const part = chairParts(s, step ? { x: ladderStop(s), face: s.ladder!.x > ladderStop(s) ? 1 : -1 } : c), off = !step && !s.lane ? { broken: true } : {};
+        const seat = pid++, back = pid++;
+        platforms.push({ id: seat, x: part.seat.x0, y: part.seat.y, width: part.seat.x1 - part.seat.x0, height: Math.max(L.height - part.seat.y, GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true, ...off } as Platform);
+        platforms.push({ id: back, x: part.back.x0, y: part.back.y, width: part.back.x1 - part.back.x0, height: Math.max(L.height - part.back.y, GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...off } as Platform);
+        s.ids!.push({ seat, back });
+      });
+      followers.push(s);
+    }
+    for (const r of b.dining ?? []) {
+      const w = r.kind === 'back' ? DINING.backW : DINING.seatW, up = r.kind === 'seat' ? DINING.seatUp : DINING.tops[r.tier - 1];
+      const d: DiningPiece = { kind: r.kind, x0: r.kind === 'table' ? r.x0 : r.x - w / 2, x1: r.kind === 'table' ? r.x1 : r.x + w / 2, y: r.floor, up, id: pid++ };
+      platforms.push({ id: d.id, x: d.x0, y: d.y - up, width: d.x1 - d.x0, height: Math.max(L.height - (d.y - up), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', ...(r.kind === 'seat' ? { soft: true } : {}) } as Platform);
+      dining.push(d);
     }
     if (b.firefly) {
       if (firefly) throw new Error(`direct level ${config.id}: beat '${b.name}': a second firefly (one a level)`);
@@ -1380,10 +1419,14 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a bloom over water: a teaching pool under it, or a flag within reach before it: bloomFaults)
   const faultsB = bloomFaults(bloomPlats, platforms, L.waterY, safeWater, checkpoints);
   if (faultsB.length) throw new Error(`direct level ${config.id}: blooms: ${faultsB.join('; ')}`);
+  // ── ENG-W5C ──
+  for (const s of followers) { const on = stumps.filter((q) => Math.abs(q.y - s.y) < 1 && q.x > s.x0 && q.x < s.x1).map((q) => q.x); if (on.length) s.stumps = on; }
+  const faultsC = [...chairFaults(followers, platforms, [{ x: L.spawn.x, y: L.spawn.floor, what: 'spawn' }, ...checkpoints.map((c) => ({ x: c.x, y: c.y, what: 'flag' }))], setting === 'easy'), ...diningFaults(dining, platforms)];
+  if (faultsC.length) throw new Error(`direct level ${config.id}: polite chairs: ${faultsC.join('; ')}`);
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
   const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
   if (shyBad.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyBad.map((o) => `the orchid at ${o.x} has no floor under it`).join('; ')}`);
-  const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  const w5Rows = { ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   const proto = {
     ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
