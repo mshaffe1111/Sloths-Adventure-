@@ -2360,7 +2360,7 @@ export function setReveal(k: number, strips: PaintedSet | null): void {
 /** the two sets to hold and how far the sky is from the first to the second (0..1); a grade is the colour baked into that set's strips
  *  (unset: the look's own) */
 export interface LightBackdrop {
-  a: string; b: string; k: number; gradeA?: string; gradeB?: string; /** the middle and near strips' own, where given */ treesA?: string; treesB?: string;
+  a: string; b: string; k: number; gradeA?: string; gradeB?: string;
   /** the stops' own x's: a set's trees begin at its stop's (null: the level's first, there from the start) */
   xA: number | null; xB: number | null;
 }
@@ -2533,24 +2533,22 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       ctx.globalAlpha = 1;
     };
     if (lt && (ltA || ltB)) {
-      const planned = (q: PaintedSet, grade: string, trees: string): StripMode => {
+      const planned = (q: PaintedSet, grade: string): StripMode => {
         planMissing = planNoOld = false;
-        for (const part of ['far', 'mid', 'near'] as const) {
-          fitGrade = part === 'far' ? grade : trees;
-          lightStrip(q, part, 1);
-        }
+        fitGrade = grade;
+        for (const part of ['far', 'mid', 'near'] as const) lightStrip(q, part, 1);
         return !planMissing ? 'fit' : !planNoOld ? 'old' : 'raw';
       };
-      const gA = gradeOf(lt.pair.gradeA), gB = gradeOf(lt.pair.gradeB), tA = lt.pair.treesA ?? gA, tB = lt.pair.treesB ?? gB;
+      const gA = gradeOf(lt.pair.gradeA), gB = gradeOf(lt.pair.gradeB);
       stripMode = 'plan';
       fitBudget = warming ? Infinity : 1;
-      const mA = ltA ? planned(ltA, gA, tA) : 'raw', mB = ltB ? planned(ltB, gB, tB) : 'raw';
+      const mA = ltA ? planned(ltA, gA) : 'raw', mB = ltB ? planned(ltB, gB) : 'raw';
       stripMode = 'raw';
       if (warming) return;
       // (a set with no fit yet is not passed to: setLightBackdrop holds the passage; alone on screen it is drawn the raw way, as below)
       const one = !ltB || (ltA && mB === 'raw') ? ltA! : !ltA || mA === 'raw' ? ltB : null;
       const lay = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number, span: StripSpan | null) => {
-        fitGrade = part === 'far' ? (q === ltA ? gA : gB) : q === ltA ? tA : tB;
+        fitGrade = q === ltA ? gA : gB;
         stripMode = q === ltA ? mA : mB;
         stripSpan = span;
         lightStrip(q, part, alpha);
