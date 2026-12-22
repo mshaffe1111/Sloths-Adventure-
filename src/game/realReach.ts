@@ -1619,6 +1619,8 @@ export class RealReach {
       const t: Target = { key: `c${c.id}`, kind: 'c', x0: c.x, x1: c.x, y: c.y, c };
       if (this.nets().length) this.touchOnNet(c);
       if (c.collected) continue;
+      this.waitAtStump(c);
+      if (c.collected) continue;
       const places = [...this.reached.values()].filter((a) => this.bound(a, t));
       places.sort((p, q) => distTo(p, c) - distTo(q, c));
       for (const a of places.slice(0, this.opts.deepPlaces * 2)) {
@@ -1630,6 +1632,18 @@ export class RealReach {
         this.tryTarget(a, t, this.opts.deepMoves);
       }
     }
+  }
+
+  /** a petal that lies by a stump (World 5, w5Kit.ts stumps: walked past it stays, it is his when he stops there): on ground he has walked he
+   *  stands still beside it a few seconds. The engine says if he took it (ENG-W5D) */
+  private waitAtStump(c: Collectible) {
+    const w5 = this.sim.e.w5 as unknown as { w5?: { stumps?: Array<{ x: number; y: number; petalId?: number }> } } | null;
+    const st = w5?.w5?.stumps?.find((q) => q.petalId === c.id);
+    if (!st) return;
+    const a = [...this.reached.values()].find((q) => q.kind === 'p' && Math.abs(q.y! - st.y) < 2 && st.x >= q.a! && st.x <= q.b!);
+    if (!a) return;
+    this.sim.stand(st.x, a.y!);
+    for (let f = 0; f < 30 * 6 && !c.collected; f++) { this.sim.frame(); this.frames++; }
   }
 
   /** a nest's netting (punched open) or a keepsake in a fern (crouched beside): walked up to, then worked */

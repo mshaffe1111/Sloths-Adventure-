@@ -12,10 +12,11 @@ import { REACH_FEAST, RealReach } from './realReach.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { FEAST_TOY, FEAST_TOYS, JELLY_TOY, RUN_TOY } from './direct/feastHarness.ts';
+import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 
-const play = (id: string, s: 'normal' | 'easy') => {
+const play = (id: string, s: 'normal' | 'easy', lay = FEAST_TOYS[id]) => {
   setDifficulty(s);
-  DIRECT_LEVELS[id] = { id, layouts: [{ normal: FEAST_TOYS[id]('normal'), easy: FEAST_TOYS[id]('easy') }] };
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   try {
     return withFixtureConfig(threadFixtureLevel(id), () => new RealReach(id, 1).search());
   } finally {
@@ -45,4 +46,11 @@ test('planted: each of the three moves off, and its toy is RED', (t) => {
   assert.ok(swell.missed === 1, 'the hidden petal wants the swell');
   // (left as earlier moves broke them, some of his tries go on cookies that are not there)
   assert.ok(whole.moves > run.trials, `cookies left broken: ${whole.moves} moves, whole ${run.trials}`);
+});
+
+test('a petal by a stump is his when he stops there, and the search stops', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const r = play(STUMP_TOY, s, stumpToyLayout);
+    assert.deepEqual(r.missed.map((c) => `${c.type} ${Math.round(c.x)},${Math.round(c.y)}`), [], s);
+  }
 });
