@@ -83,7 +83,7 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './gli
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setBackdropStop, setReveal, setWeatherAvoid, setWeatherFloor, lookFor } from './scenery.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShadow, drawBackGlow, drawLit, drawBloom, type Rig } from './polish.ts';
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
@@ -8845,12 +8845,13 @@ export class GameEngine {
       p.squashY = 1.28;
       this.takeOff(false);
       sound.playJump();
-      this.spawnWaterSplash(p.x, w.surfaceY);
-      if (w.feel) {
+      if (!w.feel) this.spawnWaterSplash(p.x, w.surfaceY);
+      else {
         // (ENG-SWIM: a little dolphin: over in an arc, a second jump to spare; again and again on the spot, a bigger splash each time)
         p.leapt = 0;
-        this.openW?.ring(p.x, w.surfaceY, this.gameTime, 1.1 + 0.3 * (this.swimSt.leaps ?? 1));
-        for (let i = 1; i < (this.swimSt.leaps ?? 1); i++) this.spawnWaterSplash(p.x + (i % 2 ? 22 : -22), w.surfaceY);
+        this.openW?.ring(p.x, w.surfaceY, this.gameTime, 1.5 + 0.4 * (this.swimSt.leaps ?? 1));
+        this.openSplash(p.x, w.surfaceY, this.swimSt.leaps ?? 1);
+        if ((this.swimSt.leaps ?? 1) > 1) sound.playSplash(1);
       }
     } else if (r.kind === 'out') {
       // up onto the bank he swam into
@@ -8860,9 +8861,11 @@ export class GameEngine {
       p.squashX = 1.12;
       p.squashY = 0.88;
       sound.playTreeClimb();
-      this.spawnWaterSplash(p.x - p.facing * 24, w.surfaceY);
       // (ENG-SWIM: drawn easing up onto it, never snapped there)
-      if (w.feel) carrySettle(this.vineSettle, p.x - from.x, p.y - from.y);
+      if (w.feel) {
+        carrySettle(this.vineSettle, p.x - from.x, p.y - from.y);
+        this.openW?.burst(from.x, w.surfaceY, this.gameTime, 7, 190);
+      } else this.spawnWaterSplash(p.x - p.facing * 24, w.surfaceY);
     } else {
       const first = p.swim?.first !== undefined && this.swimSt.firstLeft > 0 ? (w.feel?.surprise ?? SWIM.firstFor) - this.swimSt.firstLeft : undefined;
       p.swim = { surfaceY: w.surfaceY, under: underOf(w, p.y), ...(first !== undefined ? { first } : {}), ...(w.feel ? { open: this.openNow(w, p.swim?.open?.back ?? 0, dt) } : {}) };
@@ -8929,6 +8932,12 @@ export class GameEngine {
     }
   }
 
+  /** ENG-SWIM: the splash in open water: the painted crown, and clear drops thrown up (`k` 1 to 3: a bigger one) */
+  private openSplash(x: number, y: number, k: number) {
+    this.emit({ x, y: y + 6, vx: 0, vy: 0, color: '', size: 76 + 26 * k, life: 0.55, maxLife: 0.55, type: 'splash' });
+    this.openW?.burst(x, y, this.gameTime, 6 + 5 * k, 230 + 70 * k);
+  }
+
   /** ENG-SWIM: into open water: his speed kept, a plunge as deep as his fall, the first time a stage his surprise (never taking the thumb) */
   private openIn(w: CalmPool, F: NonNullable<CalmPool['feel']>) {
     const p = this.player, first = !this.swamYet;
@@ -8942,8 +8951,8 @@ export class GameEngine {
     p.isDoubleJumping = false;
     this.swimSt = { diveT: 0, firstLeft: first ? F.surprise : 0, leaps: this.swimSt.leaps, inFor: 0, strokes: this.swimSt.strokes };
     p.swim = { surfaceY: w.surfaceY, under: underOf(w, p.y), ...(first ? { first: 0 } : {}), open: { back: 0, kick: false } };
-    this.spawnWaterSplash(p.x, w.surfaceY);
-    this.openW?.ring(p.x, w.surfaceY, this.gameTime, 1.6);
+    if (hard > 200) this.openSplash(p.x, w.surfaceY, hard > 520 ? 2 : 1);
+    this.openW?.ring(p.x, w.surfaceY, this.gameTime, hard > 200 ? 2.2 : 1.4);
     sound.playSplash(hard > 260 ? 1 : 2);
     if (first) recorder.event('swim', Math.round(p.x));
   }
@@ -9947,7 +9956,9 @@ export class GameEngine {
       // (a frame the dark veil is drawn over, with nothing of the screen's own between the two but the overlay's weather: the veil carries
       // the edge vignette under it, one full-screen picture a frame where there were two; zoneArt.ts drawDarkness `under`)
       if (this.darkShow > 0.01 && !bloom && !this.w5 && this.drowsyShow <= 0.01) veilVignette = takeVignette(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
+      if (this.openW) setWeatherFloor((x) => this.openW!.airTop(this.camera.x + x) - this.camera.y); // (ENG-SWIM: no firefly under the ground or the water)
       renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
+      if (this.openW) setWeatherFloor(null);
     }
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
     this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime);

@@ -7,6 +7,7 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
+import { swimView } from './openWater.ts'; // (ENG-SWIM)
 import { netJoins, netsHeld, netTouches } from './net.ts';
 import { goalCountsPetals } from './goals.ts';
 import { withSetting } from './settingDials.ts';
@@ -613,6 +614,7 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  * plays: 7-9 layout 2's Easy read as unfinishable). Inside a build the dials are already the stage's (R-165.258), so it changes nothing there.
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
+  stage = swimView(stage); // (ENG-SWIM: clear water is a floor to him, openWater.ts)
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
   // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them

@@ -2581,6 +2581,13 @@ export function setWeatherAvoid(x: number, y: number) {
   setHeroScreen(x, y);
 }
 
+/** what the drifting glows stay over (ENG-SWIM: open water, the ground's top and the water's): the view y of it at a view x, or null for the
+ *  whole view, as every other stage */
+let weatherFloor: ((x: number) => number) | null = null;
+export function setWeatherFloor(fn: ((x: number) => number) | null) {
+  weatherFloor = fn;
+}
+
 function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false, underVignette = false) {
   const wrap01 = (v: number) => ((v % 1) + 1) % 1;
   const count = Math.max(0, Math.round((WEATHER_COUNT[world] ?? 10) * (lite ? 0.5 : 1)));
@@ -2646,7 +2653,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         const y = yy * vh;
         const pulse = 0.45 + 0.55 * Math.sin(time * 2 * m.s + m.p);
         const R = (3.5 + m.s * 3.5) * (0.7 + pulse * 0.5);
-        const a = 0.9 * pulse * laneClear(x, y, 0.1, 90);
+        const a = 0.9 * pulse * laneClear(x, y, 0.1, 90) * (weatherFloor ? Math.max(0, Math.min(1, (weatherFloor(x) - 8 - y) / 26)) : 1);
         if (a < 0.02) continue;
         const pic = pickGlow(copies, R * 4.4 * k);
         // (a frame whose vignette lies over the motes, carried by the dark veil: each mote is lifted, so it is as bright as it was)

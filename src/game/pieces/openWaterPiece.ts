@@ -10,7 +10,7 @@ import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, type OpenWaterRow } from '../openWater.ts';
-import { drawClearBed, drawClearBody, drawClearFront, drawGray, drawGrayBody, drawMudEdge, stamp, warmOpenWater, type Bed } from '../openWaterArt.ts';
+import { drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawGrayBody, drawMudEdge, stamp, warmOpenWater, type Bed } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -21,7 +21,7 @@ import { drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltL
 export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top: 620, circle: 74, home: 90 } as const;
 /** he shakes himself dry on the bank: once still this long (s), for this long (s); any thumb ends it */
 export const SHAKE = { still: 0.25, lasts: 0.85, within: 8 } as const;
-const TRAIL = 72, RINGS = 28, DROPS = 40;
+const TRAIL = 72, RINGS = 28, DROPS = 64;
 
 interface Fish { row: number; kind: number; hx: number; hy: number; x: number; y: number; dir: 1 | -1; join: number; rot: number; out: boolean; ph: number }
 
@@ -100,6 +100,13 @@ export class OpenWaterPiece implements StagePiece {
     }
     return undefined;
   }
+  /** where the open air ends at x: the water's top, or the ground's (what floats in the air stays over it, scenery.ts setWeatherFloor) */
+  airTop(x: number): number {
+    for (const r of this.rows) if (x > r.x0 && x < r.x1) return r.y;
+    let y = Infinity;
+    for (const p of this.platforms) if (p.height >= 90 && x >= p.x && x <= p.x + p.width && p.y < y) y = p.y;
+    return y;
+  }
   /** he is on his feet in clear water too shallow to swim */
   wading(p: Pick<PlayerState, 'x' | 'y' | 'grounded'>): CalmPool | undefined {
     const w = p.grounded ? this.pool(p.x) : undefined;
@@ -113,6 +120,13 @@ export class OpenWaterPiece implements StagePiece {
   ring(x: number, y: number, t: number, s = 1) {
     const r = this.rings[this.ringN++ % RINGS];
     r.x = x; r.y = y; r.at = t; r.s = s;
+  }
+  /** water thrown up where he goes in or out: `n` drops, `v` px/s at the most */
+  burst(x: number, y: number, t: number, n: number, v: number) {
+    for (let i = 0; i < n; i++) {
+      const u = (i + 0.5) / n, a = -Math.PI / 2 + (u - 0.5) * 1.7, k = 0.55 + 0.45 * (((i * 7 + this.dropN) % 5) / 4);
+      this.drop(x + (u - 0.5) * 40, y - 2, Math.cos(a) * v * k, Math.sin(a) * v * k, t, 0.6 + 0.35 * ((i * 3) % 4) / 3, false, y);
+    }
   }
   private drop(x: number, y: number, vx: number, vy: number, t: number, s: number, up = false, end = 0) {
     const d = this.drops[this.dropN++ % DROPS];
@@ -290,6 +304,7 @@ export class OpenWaterPiece implements StagePiece {
         if (p.y > r.y + 2 && p.x > r.x0 && p.x < r.x1) drawGray(ctx, r, v, Math.max(r.x0 + 26, p.x - 90), Math.min(r.x1 - 26, p.x + 90));
       } else {
         drawClearFront(ctx, r, this.beds[i], t, v, front !== undefined && left ? front + MUD.edge * 0.5 : r.x0, front !== undefined && !left ? front - MUD.edge * 0.5 : r.x1);
+        drawSand(ctx, r, this.beds[i], t, v);
         if (front !== undefined) {
           if (left) drawGray(ctx, r, v, r.x0, front); else drawGray(ctx, r, v, front, r.x1);
           drawMudEdge(ctx, r, front, left ? 1 : -1, v);

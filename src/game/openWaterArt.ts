@@ -16,7 +16,7 @@ export const WATER_FRAMES = {
   clearTop: { w: 256, h: 30, n: 1, what: 'the clear water\'s top edge: scalloped, bright; repeats across, slides' },
   sand: { w: 512, h: 74, n: 1, what: 'the sand bed laid over a floor\'s top: dunes, ripples, pebbles, a shell; repeats across' },
   sandEnd: { w: 64, h: 74, n: 1, what: 'the sand running out at a bed\'s right end (mirrored for the left)' },
-  lightWeb: { w: 256, h: 256, n: 1, what: 'the net of light on the bottom; repeats both ways, two copies slide over each other' },
+  lightWeb: { w: 256, h: 46, n: 1, what: 'the net of light lying on the sand, soft, gone at its top and foot; repeats across, two copies slide over each other' },
   weed: { w: 46, h: 84, n: 3, what: 'water weed, three plants, each swayed by code from its foot' },
   fish: { w: 36, h: 20, n: 6, what: 'small fish facing right: three kinds, two tail beats each' },
   ring: { w: 128, h: 30, n: 1, what: 'a ripple ring lying on the water' },
@@ -213,24 +213,23 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     g.fillRect(0, 0, w, h);
   },
   lightWeb(g, w, h, _i, c) {
-    // the net: the ridges between the nearest two of a scatter of points, wrapped both ways
-    const r = rnd(4242), pts = Array.from({ length: 22 }, () => [r() * w, r() * h]);
-    const W = c.width, H = c.height, im = g.createImageData(W, H);
+    // the net: the ridges between the nearest two of a scatter of points, bent into curves, wrapped across
+    const r = rnd(4242), pts = Array.from({ length: 16 }, () => [r() * w, r() * (h + 30) - 15]);
+    const W = c.width, H = c.height, im = g.createImageData(W, H), T = (Math.PI * 2) / w;
     for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
-      const x = px / DENSITY, y = py / DENSITY;
+      const x0 = px / DENSITY, y0 = py / DENSITY;
+      const x = x0 + 5 * Math.sin(y0 * 0.21 + 1) + 3 * Math.sin(x0 * T * 9), y = y0 + 4 * Math.sin(x0 * T * 5) + 2.5 * Math.sin(x0 * T * 11 + 2);
       let a = 1e9, b = 1e9;
       for (const [qx, qy] of pts) {
-        let dx = Math.abs(x - qx), dy = Math.abs(y - qy);
+        let dx = Math.abs(x - qx) % w;
         if (dx > w / 2) dx = w - dx;
-        if (dy > h / 2) dy = h - dy;
-        const d = dx * dx + dy * dy * 2.2;
+        const dy = (y - qy) * 2.1, d = dx * dx + dy * dy;
         if (d < a) { b = a; a = d; } else if (d < b) b = d;
       }
-      const e = Math.sqrt(b) - Math.sqrt(a), k = Math.max(0, 1 - e / 9);
-      const o = (py * W + px) * 4;
+      const k = Math.max(0, 1 - (Math.sqrt(b) - Math.sqrt(a)) / 13), o = (py * W + px) * 4;
       im.data[o] = im.data[o + 1] = 255;
-      im.data[o + 2] = 232;
-      im.data[o + 3] = Math.round(k * k * 190);
+      im.data[o + 2] = 226;
+      im.data[o + 3] = Math.round(k * k * 170 * Math.min(1, y0 / 8, (h - y0) / 18));
     }
     g.putImageData(im, 0, 0);
   },
@@ -418,7 +417,7 @@ const CALMING = 150;
 const SAND_UP = 19;
 /** a bed's stretch: a floor's top under the water */
 export interface Bed { x0: number; x1: number; y: number; /** its stretch of open water, bank to bank (its sand runs on in under the faces) */ w0: number; w1: number; /** the bed runs out in the open at this end (a shelf's edge): its sand is worn off there */ endL?: boolean; endR?: boolean }
-/** behind him, over the ground: the sand on each bed, its weed, the net of light sliding over it */
+/** behind him, over the ground: the weed on each bed */
 export function drawClearBed(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView) {
   for (const b of beds) {
     const a = Math.max(v.x0, b.x0), q = Math.min(v.x1, b.x1);
@@ -435,16 +434,24 @@ export function drawClearBed(ctx: CanvasRenderingContext2D, r: OpenWaterRow, bed
       ctx.drawImage(c, -f.w / 2, -f.h, f.w, f.h);
       ctx.restore();
     }
+  }
+}
+/** over him and the veil: the sand on each bed (his toes in it, wading), and the net of light sliding over it */
+export function drawSand(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView) {
+  for (const b of beds) {
+    const a = Math.max(v.x0, b.x0), q = Math.min(v.x1, b.x1);
+    if (q <= a || b.y - 20 > v.y1) continue;
     const e = WATER_FRAMES.sandEnd.w, S = WATER_FRAMES.sand.h;
     tile(ctx, 'sand', b.endL ? Math.max(a, b.x0 + e) : a, b.endR ? Math.min(q, b.x1 - e) : q, b.y - SAND_UP, S);
     if (b.endR) stamp(ctx, 'sandEnd', 0, b.x1 - e / 2, b.y - SAND_UP + S / 2);
     if (b.endL) stamp(ctx, 'sandEnd', 0, b.x0 + e / 2, b.y - SAND_UP + S / 2, 1, -1);
-    const h = Math.min(90, b.y - r.y), wa = Math.max(a, b.w0 + 14), wq = Math.min(q, b.w1 - 14);
+    // (the light lies on the sand itself, short of its worn ends)
+    const wa = Math.max(a, b.x0 + (b.endL ? e * 0.7 : 0)), wq = Math.min(q, b.x1 - (b.endR ? e * 0.7 : 0)), h = Math.min(46, b.y - r.y + 14);
     const g = ctx.globalAlpha;
     ctx.globalAlpha = g * 0.5;
-    tile(ctx, 'lightWeb', wa, wq, b.y - (deep ? 6 : 2), Math.min(58, h), time * 9);
+    tile(ctx, 'lightWeb', wa, wq, b.y - 1, h, time * 9);
     ctx.globalAlpha = g * 0.36;
-    tile(ctx, 'lightWeb', wa, wq, b.y - (deep ? 6 : 2), Math.min(58, h), 90 - time * 13);
+    tile(ctx, 'lightWeb', wa, wq, b.y - 1, h, 90 - time * 13);
     ctx.globalAlpha = g;
   }
 }
@@ -457,7 +464,7 @@ export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
   ctx.fillStyle = 'rgba(58, 150, 150, 0.2)';
   for (const q of beds) {
     const l = Math.max(a, q.w0), e = Math.min(b, q.w1);
-    if (e > l) ctx.fillRect(l, r.y + 4, e - l, Math.min(v.y1, q.y + 6) - r.y - 4);
+    if (e > l) ctx.fillRect(l, r.y + 4, e - l, Math.min(v.y1, q.y + 8) - r.y - 4);
   }
   const bob = Math.sin(time * 1.1) * 1.4, slide = Math.sin(time * 0.45) * 22 + time * 6, H = WATER_FRAMES.clearTop.h;
   // (where the mud comes, the waves die down to its flat top over CALMING px, in steps)

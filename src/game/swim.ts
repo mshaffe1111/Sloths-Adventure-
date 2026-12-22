@@ -191,6 +191,8 @@ export interface SwimState {
   strokes?: number;
   idle?: number;
   kick?: number;
+  /** the side his nose is against something under water, this frame (unset: neither) */
+  blocked?: -1 | 1;
   /** leaps in a row (1: the first), and seconds in the water since he last fell in */
   leaps?: number;
   /** how far his nose is ahead of him now (px): it reaches out as he stretches, so turning by a bank never puts it in the bank */
@@ -320,23 +322,28 @@ function openStep(b: SwimBody, st: SwimState, w: CalmPool, F: SwimFeel, pad: Swi
     }
     st.kick = Math.max(st.kick ?? 0, depth);
   }
-  if (st.kick !== undefined && pad.down) st.kick = undefined;
+  // (against a side under water, a bank's or a sandbar's, the thumb held toward it takes him up it, whatever else the thumb does: getting out
+  //  never needs a trick. A child's thumb slips down the glass as it pushes, and held him down there against the bank)
+  const up = pad.steer !== 0 && st.blocked === pad.steer;
+  const down = pad.down && !up;
+  if (st.kick !== undefined && down) st.kick = undefined;
   if (st.kick !== undefined) {
     b.vy += (-F.kick - b.vy) * Math.min(1, dt * 14);
     if (depth < 12) {
       b.y = Math.min(b.y, top);
       return leapOut(b, st, F, st.kick, pad.steer);
     }
-  } else if (st.inFor < F.plungeFor && b.vy > 0 && !pad.down) b.vy *= Math.exp(-2.5 * dt);
-  else if (pad.down) b.vy += (F.down - b.vy) * Math.min(1, dt * F.downEase);
+  } else if (st.inFor < F.plungeFor && b.vy > 0 && !down && !up) b.vy *= Math.exp(-2.5 * dt);
+  else if (down) b.vy += (F.down - b.vy) * Math.min(1, dt * F.downEase);
   else if (depth > F.near) {
-    const want = -(pad.steer !== 0 ? F.riseSteer : F.rise);
-    b.vy += Math.max(-F.riseAcc * dt, Math.min(F.riseAcc * dt, want - b.vy));
+    const want = -(up ? F.base : pad.steer !== 0 ? F.riseSteer : F.rise), a = F.riseAcc * (up ? 3 : 1) * dt;
+    b.vy += Math.max(-a, Math.min(a, want - b.vy));
   } else b.vy += (-depth * SWIM.spring - b.vy * SWIM.damp) * dt;
   // --- move, and the solid things in the water: roots' sides, undersides and tops, the banks and the bed
   let nx = b.x + b.vx * dt;
   let ny = b.y + b.vy * dt;
   let roof: Platform | undefined;
+  st.blocked = undefined;
   for (const p of platforms) {
     const l = b.facing < 0 ? nose : SWIM.half, r = b.facing > 0 ? nose : SWIM.half;
     if (p.broken || p.type !== 'solid' || nx + r <= p.x || nx - l >= p.x + p.width || ny - SWIM_BODY.foot <= p.y || ny - SWIM_BODY.up >= p.y + p.height) continue;
@@ -344,6 +351,7 @@ function openStep(b: SwimBody, st: SwimState, w: CalmPool, F: SwimFeel, pad: Swi
     const under = b.y - SWIM_BODY.up >= p.y + p.height - 2, over = b.y - SWIM_BODY.foot <= p.y + 2;
     if (!under && !over) {
       nx = nx < p.x + p.width / 2 ? p.x - r : p.x + p.width + l;
+      st.blocked = nx < p.x + p.width / 2 ? 1 : -1;
       b.vx = 0;
     } else if (over) {
       ny = p.y + SWIM_BODY.foot;

@@ -7,7 +7,7 @@
  * Rules here, drawing in openWaterArt.ts, the running piece in pieces/openWaterPiece.ts. No stage id, world number or x of its own.
  */
 import { PHYS } from './physics.ts';
-import { SWIM, type CalmPool, type SwimFeel } from './swim.ts';
+import { depthAt, SWIM, type CalmPool, type SwimFeel } from './swim.ts';
 import type { Platform } from './types.ts';
 import type { StiltDecor } from './w6StiltArt.ts';
 
@@ -82,7 +82,9 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
   const solid = platforms.filter((p) => p.type === 'solid');
   rows.forEach((r, i) => {
     const name = `${r.kind} water at x ${r.x0}-${r.x1}`;
-    if (!(r.x1 - r.x0 >= 120)) bad.push(`${name} is under 120 px wide`);
+    // (a clear one is room to swim in, over three of him stretched out; a gray one is a gap to hop, however narrow)
+    const least = r.kind === 'gray' ? 60 : 480;
+    if (!(r.x1 - r.x0 >= least)) bad.push(`${name} is under ${least} px wide`);
     if (r.x0 < 0 || r.x1 > world.width || r.bed > world.height) bad.push(`${name} runs out of the world`);
     for (const q of rows.slice(i + 1)) if (q.x0 < r.x1 && q.x1 > r.x0) bad.push(`${name} overlaps the water at x ${q.x0}-${q.x1}`);
     // its two banks: solid ground at each end, from its top down
@@ -132,6 +134,46 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
     }
   });
   return bad;
+}
+
+/**
+ * a stage as the level check and the route read it (levelCheck.ts validateStage, tools/inspect/route.ts): clear water deep enough to swim is a
+ * FLOOR lying at its top, for he goes anywhere in it, climbs out of it onto any bank or root, and leaps from it; its bed is no floor, and a
+ * petal in it is fetched from its top. The floor lies where a plain jump off it tops out as his leap does (DECK under the water, the leap
+ * flown: 79 px over the water). The stage itself, untouched, where it lays no clear water
+ */
+export const DECK = 29;
+const DECK_ID = 900000;
+export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }>(stage: S): S {
+  const clear = stage.openWater?.filter((r) => r.kind === 'clear') ?? [];
+  if (!clear.length) return stage;
+  let id = DECK_ID;
+  const decks: Platform[] = [], beds = new Set<Platform>();
+  for (const r of clear) {
+    const w = poolOf(r);
+    let from: number | null = null;
+    const end = (x: number) => { if (from !== null && x - from > 40) decks.push({ id: id++, x: from, y: r.y + DECK, width: x - from, height: 14, type: 'solid', style: 'log' }); from = null; };
+    for (let x = r.x0; x < r.x1; x += 5) {
+      // (a root over the water parts it: he climbs onto it from either side, or swims under)
+      const dry = stage.platforms.some((p) => p.type === 'solid' && p.y <= r.y && p.y + p.height > r.y && x > p.x - 5 && x < p.x + p.width + 5);
+      if (!dry && depthAt(w, x, stage.platforms) >= SWIM.minDepth) from ??= x; else end(x);
+    }
+    end(r.x1);
+    for (const p of stage.platforms) if (p.bed && p.y - r.y >= SWIM.minDepth && p.x < r.x1 && p.x + p.width > r.x0) beds.add(p);
+  }
+  const under = (c: { x: number; y: number }) => clear.find((r) => c.x > r.x0 && c.x < r.x1 && c.y > r.y - 20 && c.y < r.bed);
+  // (a root he swims under is a wall to a walker on that floor: over it, never under)
+  const rootIn = (p: Platform) => (p.type !== 'solid' ? undefined : clear.find((r) => p.y <= r.y && p.y + p.height > r.y && p.y + p.height < r.bed && p.x < r.x1 && p.x + p.width > r.x0));
+  const plats = stage.platforms.filter((p) => !beds.has(p)).map((p) => { const r = rootIn(p); return r ? { ...p, height: r.bed - p.y } : p; });
+  return {
+    ...stage, platforms: [...plats, ...decks],
+    collectibles: stage.collectibles.map((c) => {
+      const r = under(c);
+      if (!r) return c;
+      const root = stage.platforms.find((p) => rootIn(p) && c.x > p.x - 20 && c.x < p.x + p.width + 20);
+      return { ...c, x: root ? (c.x < root.x + root.width / 2 ? root.x - 30 - (c.x - root.x) : root.x + root.width + 30 + (root.x + root.width - c.x)) : c.x, y: r.y - 10 };
+    }),
+  };
 }
 
 /** where the mud's front starts: the x where full gray ends (its soft edge goes on MUD.edge px ahead of it), just outside the water's end */
