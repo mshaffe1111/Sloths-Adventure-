@@ -8,7 +8,7 @@
  *   3 THREE NOTES        over moss; a vine back up
  *   4 FIVE NOTES         over a real drop, the top two opening together, a bark post under them halfway
  *   5 THE ECHO           over a real drop: the first tune the other way round; then up the old tree
- *   6 A SWING ONTO A NOTE, then leaves over, a hollow under
+ *   6 A SWING ONTO A NOTE, then four leaves with the high note
  *   7 RING THE BELL      (the turn) a silent web, a real drop, a shiny line by the bark: he rings the Queen's own bell and the tune begins.
  *                        7b: a second line on the far bark that nobody needs: rung, it opens a stair of leaves to a hidden bough
  *   8 THE WIDEST GAP     the three, a liana, and the tune's ANSWER, over a kind hollow (three, a green one, a bark post, five:
@@ -163,11 +163,11 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   }));
   // 4b OVER OR UNDER: the shiny line over the first bough shines on both roads (never in a gap he hops: there it caught him
   //    and set him down in the hollow, over and over)
-  beat('4b over or under', 2480, (at) => {
+  beat('4b over or under', 2430, (at) => {
     m.under = { x: at(1600), y: 905 };
     return {
       floors: [ground(at(0), at(340), 810 - RISE), bough(at(440), at(980), 690), bough(at(1070), at(1420), 660), bough(at(1400), at(1780), 700), bough(at(1760), at(2080), 640),
-        ground(at(340), at(600), 815), ground(at(600), at(1040), 900), ground(at(1040), at(1420), 860), ground(at(1420), at(1760), 905), ground(at(1760), at(2080), 850), ground(at(2080), at(2480), 840)],
+        ground(at(340), at(600), 815), ground(at(600), at(1040), 900), ground(at(1040), at(1420), 860), ground(at(1420), at(1760), 905), ground(at(1760), at(2080), 850), ground(at(2080), at(2430), 840)],
       silkLines: [{ x: at(560), top: 210, bottom: 560 }], stumps: [{ x: at(1600), floor: 905, id: 'under' }], shyOrchids: [f(at(620), 690), f(at(1250), 660), f(at(700), 900), f(at(1340), 860)],
       flags: [f(at(100), 810 - RISE), f(at(2300), 840)],
       says: [{ x: at(60), text: LINES_54.admire, story: 'Pokey' }, { x: at(240), text: LINES_54.admireDot, story: 'Dot' }],
@@ -194,13 +194,17 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     floors: [moss(at(0), at(652), 810), ground(at(0), at(70), 725), ground(at(582), at(652), 725)], lianas: [{ x: at(188), top: 210, bottom: 620 }], pads: [{ id: 'swing', at: leaves(at, 430, [130], TUNE_54.ding, 700) }],
     petals: [petal(at(100), 640, 100), petal(at(300), 640, 110), petal(at(430), 622, 80), petal(at(560), 648, 80), petal(at(330), 810)],
   }));
-  // 6b LEAVES OVER, HOLLOW UNDER: the first ask with the high D on top, from bough to bough
-  beat('6b leaves over, hollow under', 1880, (at) => ({
-    floors: [ground(at(0), at(260), 640), bough(at(240), at(520), 565), bough(at(1162), at(1440), 530), bough(at(1420), at(1640), 600), bough(at(1620), at(1800), 690),
-      ground(at(260), at(700), 720), moss(at(700), at(1100), 745), ground(at(1100), at(1440), 730), ground(at(1440), at(1600), 800), ground(at(1600), at(1880), 870)],
-    pads: [{ id: 'high', at: leaves(at, 586, [146, 150, 144], TUNE_54.high, 613) }], flags: [f(at(170), 640), f(at(1750), 870)], shyOrchids: [f(at(1530), 600), f(at(500), 720)],
-    petals: [petal(at(90), 640), petal(at(1850), 870), petal(at(400), 565), petal(at(732), 561, 80), petal(at(882), 509, 80), petal(at(1290), 530), petal(at(1660), 690), petal(at(900), 745), petal(at(1240), 730)],
-  }));
+  // 6b FOUR, WITH THE HIGH NOTE: the ask with the high D on top, over a kind hollow (a miss: moss, and a vine back up); then down by bough or by road
+  beat('6b four with the high note', 1830, (at) => {
+    m.lips.high = { x: at(520), y: 565 };
+    return {
+      floors: [ground(at(0), at(260), 640), bough(at(240), at(520), 565), ground(at(260), at(520), 710), moss(at(500), at(1162), 770),
+        ground(at(1162), at(1270), 530), bough(at(1250), at(1450), 590), bough(at(1520), at(1720), 680), ground(at(1270), at(1440), 720), ground(at(1440), at(1600), 800), ground(at(1600), at(1830), 870)],
+      climbs: [{ x: at(544), top: 565, bottom: 770 }],
+      pads: [{ id: 'high', at: leaves(at, 586, [146, 150, 144], TUNE_54.high, 613) }], flags: [f(at(170), 640), f(at(1750), 870)], shyOrchids: [f(at(1600), 680), f(at(420), 710)],
+      petals: [petal(at(90), 640), petal(at(1815), 870), petal(at(400), 565), petal(at(732), 561, 80), petal(at(882), 509, 80), petal(at(1340), 590), petal(at(1680), 680), petal(at(840), 770), petal(at(1485), 800, 90)],
+    };
+  });
 
   // 7 RING THE BELL: nothing opens; the shiny line hangs by the bark, right over the road
   beat('7 the silent web', 420, (at) => {
@@ -231,15 +235,15 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
 
   // 8 THE WIDEST GAP: the three, the green one, a bark post, and the answer: the tune comes home. Bark to bark, both halves, so both are sung:
   //   after a swing a web can always be flown over (ENG-W5E's swingflight), so the swing sets him on the post. A kind hollow under it all: a
-  //   miss in the first half is a vine back to the lip; in the second, a bark shelf under the leaves, one jump from
-  //   the song again, or a vine up the post or the far wall, whichever way he runs
+  //   miss is a bark
+  //   shelf under the leaves, one jump from the song again, or a vine up to the lip, the post or the far wall, whichever way he runs
   lip('widest', 860);
   beat('8 the widest gap', 1616, (at) => {
     const y = 860, low = y + 190, bed = y + 210, g = 680, post = 870, home = y + HOME, far = home - 62;
     m.hollow = [at(0), at(1616), low];
     m.lips.home = { x: at(post + 140), y };
     return {
-      floors: [moss(at(0), at(post + 20), low), moss(at(post + 60), at(1616), bed), ground(at(post), at(post + 140), y), bough(at(post + 230), at(post + 480), y + 112)],
+      floors: [moss(at(0), at(post + 20), low), moss(at(post + 60), at(1616), bed), ground(at(post), at(post + 140), y), bough(at(170), at(410), y + 92), bough(at(post + 230), at(post + 480), y + 112)],
       climbs: [{ x: at(24), top: y, bottom: low }, { x: at(post + 164), top: y, bottom: bed }, { x: at(1592), top: far, bottom: bed }], lianas: [{ x: at(g), top: y - 500, bottom: y - 95 }],
       pads: [{ id: 'ask', at: leaves(at, 110, [165, 170], TUNE_54.ask, y + HOME) }, { id: 'home', at: leaves(at, post + 140 + 66, [104, 116, 106, 114], TUNE_54.home, home) }],
       petals: [petal(at(275), y + HOME - 52, 80), petal(at(445), y + HOME - 104, 80), petal(at(g + 110), y - 40, 100), petal(at(940), y), petal(at(1180), home - 104, 80), petal(at(1402), home - 26, 80), petal(at(1560), far, 90)],
