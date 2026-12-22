@@ -48,7 +48,8 @@ function hopsOff(sim: RealPlay, w5: W5Play, s: Setting): string[] {
   m.steps.forEach((q, i) => {
     if (!q.only) return;
     for (const way of [1, -1] as const) {
-      const to = m.steps[i + way];
+      // (past the end of the row: the bank)
+      const G = MOON_ROW.gap, to = m.steps[i + way] ?? { x: way > 0 ? G.x1 + 45 : G.x0 - 45, y: MOON_ROW.floor, w: 90 };
       const goes = q.only === 'light' ? B.shade + B.over + B.light : B.shade;
       w5.moon!.t = goes - 0.3;
       sim.stand(q.x, q.y - (q.only === 'light' ? 30 : 0));
@@ -132,12 +133,12 @@ for (const s of BOTH) {
 
 test('the maker refuses a bad row: each fault, planted', () => {
   const F = 900;
-  const lay = (rows: MoonRow[], gap?: [number, number], bark: Array<[number, number, string?]> = [], roomOf?: (x: number, y: number) => number) => {
+  const lay = (rows: MoonRow[], gap?: [number, number], bark: Array<[number, number, string?]> = [], roomOf?: (x: number, y: number) => number, way: 1 | -1 = 1) => {
     let id = 1;
     const block = (x0: number, x1: number) => ({ id: id++, x: x0, y: F, width: x1 - x0, height: 400, type: 'solid', style: 'log' }) as Platform;
     const platforms = gap ? [block(0, gap[0]), block(gap[1], 4000)] : [block(0, 4000)];
     platforms.push(...bark.map(([x0, x1, kind]) => ({ id: id++, x: x0, y: F, width: x1 - x0, height: 24, type: kind === 'crumble' ? 'fragile' : 'solid', style: 'branch', ...(kind === 'soft' ? { soft: true } : {}) }) as Platform));
-    return moonFaults(layMoons(rows, platforms, () => id++, 'normal'), platforms, { width: 4000 }, 'normal', roomOf).join('; ');
+    return moonFaults(layMoons(rows, platforms, () => id++, 'normal'), platforms, { width: 4000 }, 'normal', roomOf, () => way).join('; ');
   };
   const steps = (kinds: string, x = 600, y = 842, apart = 170) => [...kinds].map((k, i) => ({ x: x + i * apart, y, ...(k === 'l' ? { only: 'light' as const } : k === 's' ? { only: 'shade' as const } : {}) }));
   assert.equal(lay([{ x: 500, floor: F, steps: steps('bbb') }]), '');
@@ -163,6 +164,18 @@ test('the maker refuses a bad row: each fault, planted', () => {
   assert.match(lay(lsl, [800, 1332], [[918, 1006, 'soft'], [1126, 1214, 'soft']]), uncrossed, 'soft: he would sit');
   assert.match(lay(lsl, [800, 1332], [[918, 1006, 'crumble'], [1126, 1214, 'crumble']]), uncrossed, 'crumbling');
   assert.doesNotMatch(lay(lsl, [800, 1332], [], (x) => (x > 1160 ? 2 : x > 960 ? 1 : 0)), uncrossed, 'a door between each');
+  // (he only ever waits on bark: the first shade-only step comes off the bank or an islet, the way he goes)
+  const row = (kinds: string) => [{ x: 100, floor: F, steps: steps('b', 200) }, { x: 700, floor: F, steps: steps(kinds, 890, 895) }], waits = /the shade-only step at \d+: he comes to it off/;
+  assert.equal(lay(row('sblb'), [800, 1500]), '', 'off the bank');
+  assert.equal(lay(row('ssbb'), [800, 1500]), '', 'the second crossed with the first');
+  assert.match(lay(row('bsbb'), [800, 1500]), waits, 'off a petal');
+  assert.match(lay(row('blsb'), [800, 1500]), waits, 'off a step the light has');
+  assert.match(lay(row('sblb'), [800, 1500], [], undefined, -1), waits, 'the same row walked the other way');
+  assert.equal(lay(row('bbls'), [800, 1500], [], undefined, -1), '', 'and its mirror');
+  const islet = (x0: number, x1: number, kind?: string) => lay([{ x: 100, floor: F, steps: steps('b', 200) }, { x: 700, floor: F, steps: [{ x: 890, y: 895 }, { x: 1090, y: 895, only: 'shade' as const }, { x: 1240, y: 895 }] }], [800, 1330], [[x0, x1, kind]]);
+  assert.equal(islet(945, 1035), '', 'off an islet');
+  assert.match(islet(955, 1025), waits, 'a sliver of 70 px');
+  assert.match(islet(945, 1035, 'soft'), waits, 'a soft one');
   assert.equal(lay([{ x: 500, floor: F, size: MOON5_SIZE.most, steps: steps('bbb') }]), '');
   assert.match(lay([{ x: 500, floor: F, size: 2, steps: steps('bbb') }]), /its size 2 is not/);
   assert.match(lay([{ x: 500, floor: F, dark: true, steps: steps('ss') }]), /2 steps, not 3/);

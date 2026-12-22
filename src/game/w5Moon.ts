@@ -206,12 +206,14 @@ export function crossShare(run: ReadonlyArray<{ st: MoonStep; phase: number }>, 
   return ok / N;
 }
 
+/** a floor and a step a plain hop apart, either way */
+const near = (f: Floorish, q: MoonStep): boolean => edgeGap({ x0: q.x - q.w / 2, x1: q.x + q.w / 2 }, { x0: f.x, x1: f.x + f.width }) <= MOON5_CHILD.hop && Math.abs(q.y - f.y) <= MOON5_CHILD.up;
+
 /** THE RUNS OF TIMED STEPS (light only or shade only), left to right, each the ones he crosses between two rests: a step with both a petal and
  *  a bark, hard floor MOON5_CHILD.rest px long between two steps and a plain hop from both, or the door of a room (it starts again as he
  *  comes in) ends one. `floors`: the hard floors that are no step of the breath's */
 export function timedRuns(moons: readonly Moon[], floors: readonly Floorish[], roomOf: (x: number, y: number) => number = () => -1): Array<Array<{ st: MoonStep; phase: number }>> {
-  const C = MOON5_CHILD, span = (q: MoonStep) => ({ x0: q.x - q.w / 2, x1: q.x + q.w / 2 });
-  const near = (f: Floorish, q: MoonStep) => edgeGap(span(q), { x0: f.x, x1: f.x + f.width }) <= C.hop && Math.abs(q.y - f.y) <= C.up;
+  const C = MOON5_CHILD;
   const rest = (a: MoonStep, b: MoonStep) => roomOf(a.x, a.y) !== roomOf(b.x, b.y)
     || floors.some((f) => f.type === 'solid' && !f.soft && !f.broken && Math.min(f.x + f.width, b.x) - Math.max(f.x, a.x) >= C.rest && near(f, a) && near(f, b));
   const out: Array<Array<{ st: MoonStep; phase: number }>> = [];
@@ -226,8 +228,9 @@ export function timedRuns(moons: readonly Moon[], floors: readonly Floorish[], r
   return out;
 }
 
-/** the rows' faults (none: they may be laid). `roomOf`: the room a place is in (-1 none), where a miss costs nothing and the lesson is the door's */
-export function moonFaults(moons: readonly Moon[], platforms: readonly Floorish[], world: { width: number }, s: Setting, roomOf: (x: number, y: number) => number = () => -1): string[] {
+/** the rows' faults (none: they may be laid). `roomOf`: the room a place is in (-1 none), where a miss costs nothing and the lesson is the door's;
+ *  `wayAt`: the way he goes there */
+export function moonFaults(moons: readonly Moon[], platforms: readonly Floorish[], world: { width: number }, s: Setting, roomOf: (x: number, y: number) => number = () => -1, wayAt: (x: number, y: number) => 1 | -1 = () => 1): string[] {
   const out: string[] = [], inRoom = (x: number, y: number) => roomOf(x, y) >= 0;
   const own = new Set(moons.flatMap((m) => m.steps.flatMap((q) => [q.petal, q.bark])));
   const floors = platforms.filter((q) => !own.has(q.id) && !q.broken && q.type === 'solid');
@@ -270,6 +273,16 @@ export function moonFaults(moons: readonly Moon[], platforms: readonly Floorish[
     const share = crossShare(way, s);
     if (share < C.share) { out.push(`the ${run.length} timed steps from ${run[0].st.x} to ${run[run.length - 1].st.x} (${s}): he may set off to cross them in ${(share * 100).toFixed(0)}% of a breath, under ${C.share * 100}% (put a step with both a petal and a bark, or bark ${C.rest} px long, between them)`); break; }
   }
+  // (HE ONLY EVER WAITS ON BARK: a shade-only step is waited for while the flower is open, when a step with both is a petal and would seat him.
+  //  So the first of them comes straight off hard floor, a bank or an islet, or it is the first thing in a room)
+  const line = breathing.flatMap((m) => m.steps).sort((a, b) => a.x - b.x), shade = (q?: MoonStep) => !!q && q.petal === undefined;
+  line.forEach((q, i) => {
+    if (!shade(q)) return;
+    const way = wayAt(q.x, q.y), p = line[i - way], hop = p && edgeGap({ x0: p.x - p.w / 2, x1: p.x + p.w / 2 }, { x0: q.x - q.w / 2, x1: q.x + q.w / 2 }) <= C.hop && Math.abs(p.y - q.y) <= C.down ? p : undefined;
+    const bark = floors.some((f) => !f.soft && near(f, q) && (way > 0 ? Math.min(f.x + f.width, q.x) - Math.max(f.x, hop ? hop.x : -Infinity) : Math.min(f.x + f.width, hop ? hop.x : Infinity) - Math.max(f.x, q.x)) >= C.rest);
+    if (bark || shade(hop)) return;
+    out.push(`the shade-only step at ${q.x}: he comes to it off ${hop ? 'a step the light has' : 'nothing'}, where he cannot wait for the dark (put hard bark ${C.rest} px long before it: he only ever waits on bark)`);
+  });
   const darks = moons.filter((m) => m.dark), follows = moons.filter((m) => m.follow);
   if (darks.length > 1) out.push(`${darks.length} dark flowers: one a level`);
   if (follows.length > 1) out.push(`${follows.length} flowers whose light follows: one a level`);

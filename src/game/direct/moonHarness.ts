@@ -4,7 +4,7 @@
  *
  * 5-55 (`window.__play('5-55')` or `?fixture=moon`)
  *   A 'the first breath'  one moonflower over solid ground: four steps, petal over bark; Dot's line
- *   B 'one flower'        the same over a real gap: two rests either side of a light-only step, then a shade-only one
+ *   B 'one flower'        the same over a real gap: a shade-only step off the bank (he waits on bark), then two rests either side of a light-only one
  * 5-56 (`?fixture=wave`)
  *   A 'the first breath'  as above, short
  *   B 'the wave'          two flowers half a breath apart over a real drop: the light walks across and he walks with it
@@ -28,7 +28,7 @@ const moss = (x0: number, x1: number, y = F) => ({ x0, x1, y, style: 'moss_stone
 const row = (x: number, y: number, kinds: string, apart = 170): MoonStepRow[] =>
   [...kinds].map((k, i) => ({ x: x + i * apart, y, ...(k === 'l' ? { only: 'light' as const } : k === 's' ? { only: 'shade' as const } : {}) }));
 
-export const MOON_ROW = { width: 3100, height: 1300, spawn: 160, exit: 2900, floor: F, first: { x: 620, y: 842, kinds: 'bbbb' }, gap: { x0: 1500, x1: 2330 }, over: { x: 1590, y: 895, kinds: 'blbsb' } } as const;
+export const MOON_ROW = { width: 3100, height: 1300, spawn: 160, exit: 2900, floor: F, first: { x: 620, y: 842, kinds: 'bbbb' }, gap: { x0: 1500, x1: 2330 }, over: { x: 1590, y: 895, kinds: 'sblbb' } } as const;
 export function moonToyLayout(_s: Setting): DirectLayout {
   const T = MOON_ROW;
   return {
@@ -49,10 +49,10 @@ export function waveToyLayout(_s: Setting): DirectLayout {
     beats: [
       { name: 'A the first breath', x0: 0, x1: T.gap.x0, floors: [moss(0, T.gap.x0)], moons: [{ x: 480, floor: F, steps: row(460, 842, 'bb') }], flags: [{ x: 780, floor: F }] },
       {
-        name: 'B the wave', x0: T.gap.x0, x1: T.gap.x1,
+        name: 'B the wave', x0: T.gap.x0, x1: T.gap.x1, floors: [{ ...moss(1630, 1730), style: 'branch', thin: 26 }],
         moons: [
-          { x: 930, floor: F, pool: { x0: 860, x1: 1670 }, steps: row(1090, 895, 'blsb') },
-          { x: 2420, floor: F, phase: 0.5, pool: { x0: 1670, x1: 2480 }, steps: row(1770, 895, 'blsb') },
+          { x: 930, floor: F, pool: { x0: 860, x1: 1670 }, steps: row(1085, 895, 'bllb', 160) },
+          { x: 2420, floor: F, phase: 0.5, pool: { x0: 1670, x1: 2480 }, steps: row(1795, 895, 'sblb', 160) },
         ],
       },
       { name: 'C the stare', x0: T.gap.x1, x1: 3700, floors: [moss(T.gap.x1, 3700)], flags: [{ x: 2560, floor: F }], moons: [{ x: 3130, floor: F, size: 1.4, pool: { x0: 2700, x1: 3560 }, steps: row(2790, 842, 'bbbbb') }] },

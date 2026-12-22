@@ -1422,7 +1422,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const moonSet: Setting = setting === 'easy' ? 'easy' : 'normal';
   const moons: Moon[] = moonRows.length ? layMoons(moonRows, platforms, () => pid++, moonSet) : [];
   const roomOf = (x: number, y: number) => roomRows.findIndex((r) => x >= r.x0 && x <= r.x1 && y >= r.top && y <= r.bottom);
-  const faultsM = moons.length ? moonFaults(moons, platforms, { width: L.width }, moonSet, roomOf) : [];
+  const wayAt = (x: number, y: number): 1 | -1 => { const r = roomRows[roomOf(x, y)]; return (r ? r.out.x - r.door.x : L.exit.x - L.spawn.x) < 0 ? -1 : 1; };
+  const faultsM = moons.length ? moonFaults(moons, platforms, { width: L.width }, moonSet, roomOf, wayAt) : [];
   if (faultsM.length) throw new Error(`direct level ${config.id}: moons: ${faultsM.join('; ')}`);
   const rooms: RoomsRow | undefined = roomRows.length || crowd ? { rooms: roomRows, ...(crowd ? { crowd } : {}) } : undefined;
   const faultsR = rooms ? roomFaults(rooms, { platforms, enemies, flags: checkpoints, waterY: L.waterY }, { width: L.width, height: L.height }) : [];
