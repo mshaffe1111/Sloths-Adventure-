@@ -9,6 +9,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { drawLapThreads } from './w5ChairsLook.ts';
+import { TROLLEY } from './w5Kit.ts';
+import { TROLLEY_GRASS } from './w5Play.ts';
+import { W5_FRAMES } from './w5PropsData.ts';
 
 const read = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 /** a method's body: from its head to the next method head at the same indent */
@@ -63,4 +66,23 @@ test('ENG-W5C: four threads once he is in, one fewer for each wiggle, the one ju
   assert.deepEqual([0, 0.26, 0.6, 1].map((k) => count(k, 4, 9)), [0, 2, 3, 4], 'they creep over him one after another');
   assert.deepEqual([4, 3, 2, 1, 0].map((n) => count(1, n, 9)), [4, 3, 2, 1, 0]);
   assert.equal(count(1, 3, 0.1), 5, 'three, and the snapped one in two');
+});
+
+// ── nothing tall of the engine's own in front of a piece that acts (the lead, 12-22: "no tall dressing within a piece's whole path plus 40
+//    px, small grass stays"; ENG-W5T). The one such dressing was the trolley's own hedge: two ferns 80 px tall over the last 90 px of its road
+/** as tall as grass may stand in front of a piece (px): under the trolley's cushion, so its seat, its tray and its cup are always seen */
+const GRASS = TROLLEY.seatUp;
+const fernTall = (w: number) => (w * W5_FRAMES.fern.h) / W5_FRAMES.fern.w;
+
+test('the grass at a parked trolley\'s wheels stands under its cushion; planted (the old hedge, 110 and 96 wide): RED', () => {
+  const over = (row: ReadonlyArray<{ w: number }>) => row.filter((k) => fernTall(k.w) > GRASS);
+  assert.ok(TROLLEY_GRASS.length > 0);
+  assert.deepEqual(over(TROLLEY_GRASS), []);
+  assert.equal(over([{ w: 110 }, { w: 96 }]).length, 2);
+});
+
+test('and it is the only plant the engine puts there itself: every other one w5Play.ts draws is a row of the stage\'s data', () => {
+  const calls = read('./w5Play.ts').split('\n').filter((l) => /\bdraw(Fern|Blossom)\(ctx/.test(l)).map((l) => l.trim());
+  assert.equal(calls.filter((l) => !/\bd\.x, d\.b, d\.w\b/.test(l)).length, 1, calls.join('\n'));
+  assert.ok(calls.some((l) => l.includes('of TROLLEY_GRASS')));
 });

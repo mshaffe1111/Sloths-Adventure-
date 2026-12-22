@@ -20,6 +20,7 @@
  * clock, and restartRoom puts a room's rows back to it. Nothing here costs a heart; falls cost what falls cost. No stage id, world
  * number, seed or x of its own.
  */
+import { notBehind } from './dotGuide.ts';
 import { airStep, FORGIVE, PHYS } from './physics.ts';
 import type { MossRun } from './mossSlide.ts';
 import type { Platform, PlayerState, Vine } from './types.ts';
@@ -681,7 +682,7 @@ export interface FeastHost {
   passTip?(text: string): void;
   /** a fresh tap or flick this frame (a Jump pressed as he touches a cake is his: no sniff begins) */
   poke?: boolean;
-  tip(key: string, text: string, seconds: number): void;
+  tip(key: string, text: string, seconds: number, who?: undefined, at?: { x0: number; x1: number; y: number }): void;
   /** a story line for this very moment, by its speaker (the sniffs, LET IT BREAK's two): once a stage, as tip. `again`: said each time it is
    *  asked till it has been shown (true back: it was, in an earlier play, and is not said) */
   say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number, again?: true): boolean | void;
@@ -820,9 +821,11 @@ export class FeastPlay {
     });
 
     // the first of each as it comes into view
-    if (R.bridges.some((b) => ahead(b.x0, b.y))) h.tip('tip:' + FEAST_TEACH.jelly, FEAST_TEACH.jelly, 3.6);
-    if (R.cookies.some((c) => ahead(c.x, c.y))) h.tip('tip:' + FEAST_TEACH.cookie, FEAST_TEACH.cookie, 3.6);
-    if (R.beetles.some((b) => ahead(b.x, b.y))) h.tip('tip:' + FEAST_TEACH.shell, FEAST_TEACH.shell, 3.6);
+    const teach = (q: { x: number; x1?: number; y: number } | undefined, text: string) => { if (q) h.tip('tip:' + text, text, 3.6, undefined, { x0: q.x, x1: q.x1 ?? q.x, y: q.y }); };
+    const jb = R.bridges.find((b) => ahead(b.x0, b.y) && notBehind(b.x0, b.x0 + b.n * (JELLY.w + b.gap), p));
+    teach(jb && { x: jb.x0, x1: jb.x0 + jb.n * (JELLY.w + jb.gap), y: jb.y }, FEAST_TEACH.jelly);
+    teach(R.cookies.find((c) => ahead(c.x, c.y) && notBehind(c.x, c.x, p)), FEAST_TEACH.cookie);
+    teach(R.beetles.find((b) => ahead(b.x, b.y) && notBehind(b.x, b.x, p)), FEAST_TEACH.shell);
 
     // LET IT BREAK: the throw carries him on over the cliff unless he steers away; the level's hint and its line as he sails over
     if (s.fling) {

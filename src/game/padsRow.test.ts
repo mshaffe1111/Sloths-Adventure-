@@ -13,10 +13,12 @@ import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { RING_ROW, RING_TOY, SILK_ROW, SILK_TOY, SWING_ROW, SWING_TOY, WEB_TOY, WEB_TOYS } from './direct/webHarness.ts';
-import { BOW, bowFaults, hopTime, PADS, SILK, silkHold, SKIP, skipReach, type W5Pads } from './w5Pads.ts';
+import { BOW, bowFaults, hopTime, newBow, stepBow, PADS, SILK, silkHold, SKIP, skipReach, type W5Pads } from './w5Pads.ts';
 import { fly, onBare, skipTable } from '../../tools/engine/skipflight.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_TEACH } from './w5Kit.ts';
+import { forgetSent } from './tipMemory.ts';
+import { emptyGuideView } from './dotGuideView.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { padBotStep, WEB_SKILL } = await import('../../tools/inspect/padBot.ts');
@@ -374,6 +376,79 @@ for (const set of ['normal', 'easy'] as const) {
   });
 }
 
+// (the lead, 12-22: at 5-4's bell he stopped to look, pressed jump 0.4 s later, and the spider went up: no bow, and neither end line)
+for (const set of ['normal', 'easy'] as const) for (const [what, after, go] of [['jumps 0.4 s in and runs on', 12, 'on'], ['jumps at once and runs on', 1, 'on'], ['jumps 0.4 s in and stays', 12, 'stay'], ['turns back', 12, 'back']] as const) {
+  test(`THE SPIDER FINISHES (${set}): he ${what}: he is free that frame, and it bows and its line is said while he moves`, () => toTheBow(set, (sim) => {
+    untilStop(sim);
+    for (let f = 0; f < after; f++) sim.frame({ right: true });
+    const w = web(sim), y = sim.p.y;
+    const pad = (f: number) => (go === 'back' ? { left: true } : { right: go === 'on', press: f === 0, jump: f < 8 });
+    let up = 0, bowed = 0, clear = Infinity;
+    for (let f = 0; f < 30 * 8; f++) {
+      sim.frame(pad(f));
+      if (f === 0) assert.equal(w.look.is, 'over', 'his that frame');
+      if (go !== 'back' && !up && sim.p.y < y - 8) up = f + 1;
+      if (w.bowSt.phase === 'held') bowed++;
+      // (he passes under it on his feet: it has drawn itself up over his head, 89 px)
+      if (sim.p.grounded && Math.abs(sim.p.x - RING_ROW.bow) < 20 && w.bowSt.phase !== 'gone') clear = Math.min(clear, BOW.over + w.bowSt.h * BOW.high + w.bowSt.lift * BOW.lift);
+    }
+    if (go !== 'back') assert.ok(up > 0 && up <= 6, `his jump is a jump: off the ground after ${up} frames`);
+    assert.ok(bowed / 30 >= BOW.held - 0.1, `it held its bow ${(bowed / 30).toFixed(2)} s`);
+    assert.ok(clear > 89, `over his head: ${clear}`);
+    assert.ok(sim.said.some((l) => l.text === 'It bowed. Why did it bow?'), 'its line is said');
+    assert.equal(w.bowSt.phase, 'gone');
+  }));
+}
+test('two lines on one moment, both their spots behind him as it comes (5-4\'s end): each is said, in order', () => {
+  setDifficulty('normal');
+  const L = structuredClone(WEB_TOYS['5-74']('normal'));
+  (L.beats[0].says ??= []).push({ x: 100, text: 'It bowed. Why did it bow?', story: 'Dot', on: 'bow' }, { x: 200, text: "It knows where we're going.", story: 'Pokey', on: 'bow' });
+  DIRECT_LEVELS['5-74'] = { id: '5-74', layouts: [{ normal: L, easy: L }] };
+  try {
+    withFixtureConfig(threadFixtureLevel('5-74'), () => {
+      const sim = new RealPlay('5-74', 1);
+      const at: unknown[] = [], guide = sim.e.callbacks.onGuide;
+      sim.e.callbacks.onGuide = (text: string, s: number, passed: boolean | undefined, o: { moment?: unknown }) => { if (/^It (bowed|knows)/.test(text)) at.push(o.moment); guide(text, s, passed, o); };
+      sim.stand(RING_ROW.bow - 200, RING_ROW.up);
+      for (let f = 0; f < 30 * 8; f++) sim.frame({});
+      assert.deepEqual(sim.said.map((l) => l.text).filter((t) => /^It (bowed|knows)/.test(t)), ['It bowed. Why did it bow?', "It knows where we're going."]);
+      assert.deepEqual(at, Array(2).fill({ id: 'bow', x: RING_ROW.bow, y: RING_ROW.up }), 'and each goes to Dot with its moment and the spider\'s own place');
+    });
+  } finally { delete DIRECT_LEVELS['5-74']; }
+});
+test('a lesson of World 5\'s own levels goes to Dot with its thing\'s place; dropped unshown, the next web teaches it', () => {
+  {
+    const L = structuredClone(WEB_TOYS['5-70']('normal'));
+    DIRECT_LEVELS['5-70'] = { id: '5-70', layouts: [{ normal: L, easy: L }] };
+    forgetSent();
+    try {
+      withFixtureConfig(threadFixtureLevel('5-70'), () => {
+        const sim = new RealPlay('5-70', 1), g = web(sim).groups[0], got: unknown[] = [], guide = sim.e.callbacks.onGuide;
+        sim.e.callbacks.onGuide = (text: string, s: number, passed: boolean | undefined, o?: { place?: unknown }) => { if (text === W5_TEACH.pads) got.push(o?.place ?? null); guide(text, s, passed, o); };
+        const near = () => { sim.stand(g.from.x - 60, g.from.y); for (let f = 0; f < 10; f++) sim.frame({}); };
+        assert.deepEqual(sim.e.guideView(emptyGuideView()).things, ['web'], 'a line after a fall may name a web here');
+        near();
+        const place = { x0: g.pads[0].x, x1: g.pads[g.pads.length - 1].x, y: g.pads[0].y, key: `tip:${W5_TEACH.pads}` };
+        assert.deepEqual(got, [place]);
+        near();
+        assert.equal(got.length, 1, 'sent once');
+        sim.e.tipUntaught(`tip:${W5_TEACH.pads}`);
+        near();
+        assert.deepEqual(got, [place, place], 'dropped before it was shown: it is taught again');
+      });
+    } finally { delete DIRECT_LEVELS['5-70']; forgetSent(); }
+  }
+});
+test('every hand-laid level of World 5 is laid with the late-lesson rule, the one players have now and all that replace it; no other world is, yet', () => {
+  const L = WEB_TOYS['5-70']('normal');
+  for (const [world, on] of [[5, true], [4, undefined], [3, undefined]] as const) assert.equal((layDirect({ ...threadFixtureLevel('5-70'), worldIndex: world }, L, 'normal') as { lessonsInTime?: true }).lessonsInTime, on, `World ${world}`);
+});
+test('the spider leaves early only for one who is more than a screen away', () => {
+  const r = { x: 2050, floor: 850 };
+  const run = (gone: number, screen: number) => { const s = { ...newBow(r), phase: 'look' as const, h: 0, seen: true }; let bows = 0; for (let i = 0; i < 150; i++) if (stepBow(r, s, { x: r.x + gone, y: 850 }, DT, { screen })) bows++; return bows; };
+  assert.deepEqual([run(500, 510), run(0, 510), run(520, 510), run(900, 1170)], [1, 1, 0, 1]);
+});
+
 test('the bow: he stops only in quiet: a creature near it, and he runs by; the maker refuses one laid there', () => {
   toTheBow('normal', (sim) => {
     sim.e.enemies.push({ id: 1, type: 'beetle', x: RING_ROW.bow + 300, y: RING_ROW.up, vx: 0, vy: 0, width: 40, height: 40, hp: 1, maxHp: 1 } as never);
@@ -382,6 +457,13 @@ test('the bow: he stops only in quiet: a creature near it, and he runs by; the m
   assert.match(bowFaults({ x: 2000, floor: 700 }, [{ id: 1, x: 0, y: 700, width: 3000, height: 100, type: 'solid' } as never], [{ x: 2400, y: 690 }])[0], /a creature at 2400, 400 px from it/);
   assert.deepEqual(bowFaults({ x: 2000, floor: 700 }, [{ id: 1, x: 0, y: 700, width: 3000, height: 100, type: 'solid' } as never], [{ x: 2700, y: 690 }, { x: 2100, y: 1200 }]), []);
 });
+
+test('Dot is told of each flag he reaches (GuideView.flags), once each: the struggle watch counts a new one as progress', () => onToy('5-74', 'normal', () => {
+  const sim = new RealPlay('5-74', 1), told = () => sim.e.guideView(emptyGuideView()).flags, cps = sim.e.currentStage.checkpoints as Array<{ x: number; y: number }>;
+  assert.ok(cps.length > 0);
+  assert.equal(told(), 0);
+  cps.forEach((c, i) => { sim.stand(c.x, c.y); for (let f = 0; f < 10; f++) sim.frame({}); assert.equal(told(), i + 1); });
+}));
 
 test('a line on a moment no row of the level publishes is refused, and the maker names it', () => {
   for (const [toy, on] of [['5-70', 'bow'], ['5-70', 'bell'], ['5-74', 'pads:three:crossed'], ['5-71', 'silk:doorbell'], ['5-74', 'pads:gate:herd']]) {

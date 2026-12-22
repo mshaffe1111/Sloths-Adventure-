@@ -14,6 +14,7 @@ import * as RO from './direct/roomsHarness.ts';
 import { RUDE_TOYS } from './direct/rudeHarness.ts';
 import { SOFT_TOY } from './direct/softHarness.ts';
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts';
 import { WEB_TOYS } from './direct/webHarness.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
@@ -24,8 +25,13 @@ test("World 5's own rows are every World 5 piece lay.ts builds: a new one is cou
   const src = readFileSync(new URL('./direct/lay.ts', import.meta.url), 'utf8');
   const line = src.split('\n').find((l) => l.includes('const w5Rows = '));
   assert.ok(line, 'lay.ts builds its World 5 lists in w5Rows');
-  const lists = [...line!.matchAll(/\.\.\.\([^?]*\? (?:\{\} : )?\{ (\w+)/g)].map((m) => m[1]).sort();
+  const lists = [...line!.matchAll(/\.\.\.\((?:[^?]|\?\.)*\? (?:\{\} : )?\{ (\w+)/g)].map((m) => m[1]).sort();
   assert.equal(lists.length, line!.split('...(').length - 1, `every list is read: ${lists.join(', ')}`);
+  // (a list laid after that line, ENG-W5T's butlers and figures: `Object.assign(w5Rows, { name`; a new way of adding one is caught by the count)
+  const after = [...src.matchAll(/Object\.assign\(w5Rows, \{ (\w+)/g)].map((m) => m[1]);
+  assert.equal(after.length, src.split('w5Rows, {').length - 1, `every later list is read: ${after.join(', ')}`);
+  lists.push(...after);
+  lists.sort();
   assert.deepEqual(lists, [...new Set([...Object.values(W5_ROWS).map((r) => r.built).filter((q) => q !== 'dare'), ...W5_OTHER])].sort());
   assert.deepEqual(Object.keys(newFeastRow()).sort(), [...W5_FEAST_OWN, ...W5_FEAST_OTHER].sort(), "the feast's own lists, each counted or named");
   // (5-5's are built beside w5Rows, in the stage's own `dare`: w5Dare.ts DareLaid, whose lists are the three rows counted)
@@ -59,7 +65,7 @@ test("every toy of World 5's pieces lays what its data says, each thing built an
     [DA.POSTS_TOY]: DA.postsToyLayout, [DA.STEAM_TOY]: DA.steamToyLayout, [DA.BREATH_TOY]: DA.breathToyLayout, [DA.BASKET_TOY]: DA.basketToyLayout, [DA.DARE_TOY]: DA.dareToyLayout,
     ...Object.fromEntries(Object.values(RUDE_TOYS).filter((q) => q.id !== RUDE_TOYS.camp.id && q.id !== RUDE_TOYS.tree.id).map((q) => [q.id, q.layout as (s: Setting) => DirectLayout])),
     [MO.MOON_TOY]: MO.moonToyLayout, [MO.WAVE_TOY]: MO.waveToyLayout, [MO.WALKON_TOY]: MO.walkOnToyLayout, [RO.ROOMS_TOY]: (q) => RO.roomsToyLayout(q), [RO.CROWD_TOY]: RO.crowdToyLayout,
-    ...WEB_TOYS, [TROLLEY_TOY]: trolleyToyLayout,
+    ...WEB_TOYS, [TROLLEY_TOY]: trolleyToyLayout, [VOICE_TOY]: voiceToyLayout,
   };
   for (const [id, lay] of Object.entries(TOYS)) for (const d of ['normal', 'easy'] as const) {
     const L = lay(d);

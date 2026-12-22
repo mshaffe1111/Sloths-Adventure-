@@ -18,7 +18,7 @@ import { getScratch } from './scratch.ts';
 import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
-import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, setFailed, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { passPart, seamAt } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
@@ -1967,8 +1967,14 @@ interface Fitted {
   edge?: { x: number; cv: HTMLCanvasElement };
   /** the first whole row of the sky, carried on up to the top of the view on a screen taller than it */
   sky0: number;
+  /** the light's frame it was last stamped on (setLightBackdrop's `n`) */
+  used?: number;
 }
 const fits = new WeakMap<Layer, Fitted[]>();
+/** a fit's pictures (itself, its foot, its soft edge) let go now, not whenever the collector gets to them */
+function freeFit(f: Fitted): void {
+  for (const cv of [f.cv, f.foot, f.edge?.cv]) if (cv) cv.width = cv.height = 0;
+}
 /** the fits made while warming, for stampSceneryFits */
 const warmMade: HTMLCanvasElement[] = [];
 /**
@@ -2095,19 +2101,43 @@ function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: num
   return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}` : ''}${stripDeep ? '|deep' : ''}`;
 }
 
-function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: number, k: number, key: string): Fitted {
+/** a fit for a strip not in view yet is made FIT_SLICES columns, one a turn, so no frame of play carries a whole one: here is the one going */
+const FIT_SLICES = 6;
+let going: { img: HTMLImageElement; key: string; cv: HTMLCanvasElement; n: number } | null = null;
+let fitSliced = false;
+function dropGoing(): void {
+  if (going) going.cv.width = going.cv.height = 0;
+  going = null;
+}
+function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: number, k: number, key: string): Fitted | null {
   const list = fits.get(img) ?? [];
   const bw = Math.ceil(pitch * k) + 1;
   const d = dh * k;
   const sh = sky ? skyRows(sky, img, dh) * k : 0;
   const skyY = d * SKY_OVERLAP - sh;
   const oy = sky ? Math.ceil(-skyY) : stripUp ? Math.ceil(stripUp.room * k) : 0;
-  const cv = document.createElement('canvas');
-  cv.width = bw;
-  cv.height = oy + Math.ceil(d);
+  let part = going?.img === img && going.key === key ? going : null;
+  const cv = part?.cv ?? document.createElement('canvas');
+  if (!part) {
+    cv.width = bw;
+    cv.height = oy + Math.ceil(d);
+  }
   const c = cv.getContext('2d')!;
   c.imageSmoothingEnabled = true;
   c.imageSmoothingQuality = 'high';
+  const sliced = fitSliced || !!part;
+  if (sliced) {
+    // (the same draws, kept to whole device columns: the finished fit is the same picture to the pixel)
+    if (!part) {
+      dropGoing();
+      going = part = { img, key, cv, n: 0 };
+    }
+    const at = (n: number) => Math.round((bw * n) / FIT_SLICES);
+    c.save();
+    c.beginPath();
+    c.rect(at(part!.n), 0, at(part!.n + 1) - at(part!.n), cv.height);
+    c.clip();
+  }
   // (the same two draws drawStrip made every frame, in the same order: the strip, then its sky fading into its top)
   c.drawImage(img, 0, 0, layerWpx(img), layerH(img), 0, oy, bw, d);
   if (sky) c.drawImage(sky, 0, 0, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
@@ -2117,11 +2147,16 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   c.globalCompositeOperation = 'source-atop';
   c.fillStyle = fitGrade;
   c.fillRect(0, 0, cv.width, cv.height);
+  if (sliced) {
+    c.restore();
+    if (++part!.n < FIT_SLICES) return null;
+    going = null;
+  }
   if (stripDeep) sinkInDark(c, cv, bw);
   const f: Fitted = { key, cv, foot: stripFoot(cv, 0, Math.max(0, cv.height - Math.max(2, Math.round(d * 0.03))), bw, Math.max(2, Math.round(d * 0.03))), grade: fitGrade, sky: !!sky, oy, d, sky0: sky ? Math.ceil(oy + skyY) : 0 };
   // (the oldest size goes: its pixels are freed now, not whenever the collector gets to them)
   // (three: this quality step's and the two lighter ones', all fitted under the title card, so a step down mid-play is a swap)
-  if (list.length >= 3) list.shift()!.cv.width = 0;
+  if (list.length >= 3) freeFit(list.shift()!);
   if (warming) warmMade.push(cv);
   list.push(f);
   fits.set(img, list);
@@ -2146,7 +2181,7 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     if (f) return;
     if (fitBudget > 0) {
       fitBudget--;
-      makeFit(img, sky, pitchF, dhF, k, key);
+      if (!makeFit(img, sky, pitchF, dhF, k, key)) planMissing = planNoOld = true;
       return;
     }
     planMissing = true;
@@ -2156,6 +2191,7 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   // ('old': the newest fit of another size, same grade)
   if (!f && list) for (const x of list) if (x.grade === fitGrade && x.sky === !!sky) f = x;
   if (!f) return;
+  if (light) f.used = light.n;
   const r0 = (dh * k) / f.d;
   const r = Math.abs(r0 - 1) < 1e-9 ? 1 : r0;
   const cv = f.cv;
@@ -2357,43 +2393,65 @@ export function setReveal(k: number, strips: PaintedSet | null): void {
 
 // ── ENG-LIGHT: the backdrop of a level whose light passes by his x (w5LightRow.ts) ──
 
-/** the two sets to hold and how far the sky is from the first to the second (0..1); a grade is the colour baked into that set's strips
+/** the set to hold, or the two around a turn (`xB` null: one, and b is a), and how far the sky is from the first to the second (0..1); a grade is the colour baked into that set's strips
  *  (unset: the look's own) */
 export interface LightBackdrop {
   a: string; b: string; k: number; gradeA?: string; gradeB?: string;
   /** the stops' own x's: a set's trees begin at its stop's (null: the level's first, there from the start) */
   xA: number | null; xB: number | null;
 }
-let light: { world: number; pair: LightBackdrop; k: number } | null = null;
+let light: { world: number; pair: LightBackdrop; k: number; n: number } | null = null;
 /** the most the backdrop's passage moves in a frame: his walk moves it a third of this; a set that comes in late, or a restart, passes
  *  over in under two seconds instead of popping in */
 const LIGHT_STEP = 0.02;
+/** a set asked for in play is not on screen yet: its fits (a full-size resample each) are made a slice (FIT_SLICES) every this many frames */
+const FIT_EVERY = 2;
+/** a fit not stamped for this many frames is spare while two sets are held (2 s) */
+const SPARE_FRAMES = 60;
+/** a pair's two sets by the stop they begin at (a level can come back to a light it had) */
+const lightIds = (p: LightBackdrop): [string, string] => { const a = `${p.a}@${p.xA}`; return [a, p.xB === null ? a : `${p.b}@${p.xB}`]; };
+function holdLight(world: number, pair: LightBackdrop, k: number, n: number): void {
+  light = { world, pair, k, n };
+  holdOnly(world, [pair.a, pair.b]);
+}
+function holdOnly(world: number, stems: string[]): void {
+  for (const gone of keepOnly(world, stems)) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
+}
 
 /** a stage starts: with a light row, `base` is its opening light (its ground and frame keep that look); null: a stage with none */
 export function startLightBackdrop(world: number, base: W5Mood | null, first?: string): void {
   lightBase = base;
   light = null;
+  dropGoing();
   if (base && first) showNamed(world, first);
 }
 
 /** each frame of such a level, before renderScenery */
 export function setLightBackdrop(world: number, want: LightBackdrop): void {
-  if (!light || light.world !== world) light = { world, pair: want, k: want.k };
-  const held = light.pair;
+  if (!light || light.world !== world) holdLight(world, want, want.k, 0);
+  if (!light) return;
+  light.n++;
+  const [wa, wb] = lightIds(want), [ha, hb] = lightIds(light.pair);
   let to = want.k;
-  if (want.a !== held.a || want.b !== held.b) {
-    // (on to the next pair, or back to the last: only once the passage between is wholly over, so the set they share is the one on screen)
-    const on = want.a === held.b, back = want.b === held.a;
-    if (on && light.k < 1 && !setFailed(held.b)) to = 1;
-    else if (back && !on && light.k > 0 && !setFailed(held.a)) to = 0;
-    else {
-      light.pair = want;
-      light.k = on ? 0 : back ? 1 : want.k;
-      for (const gone of keepOnly(world, [want.a, want.b])) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
-    }
+  if (wa !== ha || wb !== hb) {
+    // (a set is let go, or the next one joined, only once the passage between the held two is wholly over: the set the old holding and the
+    //  new one share is then the one on screen, at `end` of the held pair)
+    const end = hb !== ha && (wa === hb || wb === hb) ? 1 : wa === ha || wb === ha ? 0 : null;
+    if (end !== null && light.k !== end && !setFailed(end ? light.pair.b : light.pair.a)) to = end;
+    // (a jump to a light neither held set has, a restart far back: the one on screen stays until the new one is in)
+    else if (end === null && !setNamed(want.a) && !setFailed(want.a)) to = light.k;
+    else holdLight(world, want, end === null ? want.k : (end ? hb : ha) === wa ? 0 : 1, light.n);
   } else light.pair = want;
   const p = light.pair, a = setNamed(p.a), b = p.b === p.a ? a : setNamed(p.b);
   if (!a && !b) return;
+  // (two sets held is the most a level ever holds: meanwhile a strip keeps the one size it is drawn at, not the lighter quality steps' too,
+  //  about 23 MB; a step then shows it scaled while the new size is made in slices)
+  if (light.n % SPARE_FRAMES === 0) {
+    // (and no set but the light's own: the general preload, stagePreload.ts, brings in the one the stage's number would play in, and it can
+    //  land after the stage began: 52 MB nothing ever draws)
+    holdOnly(world, [p.a, p.b, want.a, want.b]);
+    if (p.xB !== null) for (const q of [a, b]) if (q) for (const im of [q.far, q.mid, q.near]) if (im) spareFits(im, light.n);
+  }
   // (one of them still on its way: the other stays)
   if (!b) to = 0;
   else if (!a) to = 1;
@@ -2408,8 +2466,18 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
 /** a set's strips all have a fit to stamp */
 const lightFits = (s: PaintedSet): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.length);
+/** let go of a strip's fits not stamped lately, while one that was is there */
+function spareFits(im: Layer, n: number): void {
+  const list = fits.get(im), live = list?.filter((f) => f.used !== undefined && n - f.used < SPARE_FRAMES);
+  if (!list || !live!.length || live!.length === list.length) return;
+  for (const f of list) if (!live!.includes(f)) freeFit(f);
+  fits.set(im, live!);
+}
+// (a set let go by paintedBackdrops.ts, a new stage's start or a third world's: its fits with it)
+onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); });
 function freeFits(im: Layer): void {
-  for (const f of fits.get(im) ?? []) f.cv.width = 0;
+  for (const f of fits.get(im) ?? []) freeFit(f);
+  if (going?.img === im) dropGoing();
   fits.delete(im);
 }
 // ── end ENG-LIGHT ──
@@ -2541,8 +2609,19 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       };
       const gA = gradeOf(lt.pair.gradeA), gB = gradeOf(lt.pair.gradeB);
       stripMode = 'plan';
+      // (one fit a frame at most; a set not in view yet, a slice of one every FIT_EVERY frames)
+      const plan = (q: PaintedSet, g: string): StripMode => {
+        const kept = fitBudget, away = !warming && !!ltA && !!ltB && !lightFits(q), wait = away && lt.n % FIT_EVERY > 0;
+        if (wait) fitBudget = 0;
+        // (nor a set in view with a fit of another size to show meanwhile: the phone turned, or the picture's quality stepped)
+        fitSliced = !warming && (away || lightFits(q));
+        const m = planned(q, g);
+        fitSliced = false;
+        if (wait) fitBudget = kept;
+        return m;
+      };
       fitBudget = warming ? Infinity : 1;
-      const mA = ltA ? planned(ltA, gA) : 'raw', mB = ltB ? planned(ltB, gB) : 'raw';
+      const mA = ltA ? plan(ltA, gA) : 'raw', mB = ltB ? plan(ltB, gB) : 'raw';
       stripMode = 'raw';
       if (warming) return;
       // (a set with no fit yet is not passed to: setLightBackdrop holds the passage; alone on screen it is drawn the raw way, as below)
@@ -2708,6 +2787,16 @@ export function takeVignette(world: number, vw: number, vh: number): HTMLCanvasE
   const pic = typeof document === 'undefined' || !liftable(lookFor(world).weather) || !edgeVignette(vw, vh) ? null : vignettePic(vignetteCol(world), vw, vh);
   vignetteTaken = !!pic;
   return pic;
+}
+/**
+ * TAKE it for a layer laid STRAIGHT after renderOverlay, nothing between the two (World 5's light, w5LightLook.ts drawLightRow): the layer is
+ * baked over it and both are stretched as one picture, the same pixels for one full-screen draw where there were two. null, and nothing taken:
+ * no canvas, or a world whose overlay draws weather after the vignette.
+ */
+export function takeVignetteUnder(world: number, vw: number, vh: number): { pic: HTMLCanvasElement; key: string } | null {
+  const pic = typeof document === 'undefined' || !driftsBehind(world) ? null : vignettePic(vignetteCol(world), vw, vh);
+  vignetteTaken = !!pic;
+  return pic && { pic, key: vigKey };
 }
 /** the screen-edge darkening, stretched over the view */
 function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh: number) {
