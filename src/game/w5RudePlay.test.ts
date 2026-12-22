@@ -208,3 +208,16 @@ for (const [name, x, y, far, sits] of [
   const v = rude(b.sim).view.pourers.at(-1)!;
   assert.ok(v.phase === 'rest' && v.t === 0, `${v.phase} ${v.t}`);
 });
+
+test('the bot: set down past an open flower, in the pocket under its ledge, he hops back onto it and is thrown up (it leaned on the wood until time ran out: DIRECT-56, 5-6)', async () => {
+  const { rudeBotStep } = await import('../../tools/inspect/rudeBot.ts');
+  const sim = toy('butlers', 'easy'), p = sim.p, r = rude(sim), f = r.view.w.thirsty![0];
+  Object.assign(r.view.thirsty[0], { drunk: 9, up: 9 });
+  sim.frame();
+  const led = sim.platforms.filter((q) => q.type === 'solid' && q.y < f.y - 150 && q.x > f.x).sort((a, b) => a.x - b.x)[0];
+  sim.stand(led.x - 20, f.y);
+  const bot = { e: sim.e, sim, seed: 1 };
+  let t = 0;
+  for (; t < 12 && !(p.grounded && p.y <= led.y + 1); t += 1 / 30) sim.frame(rudeBotStep(bot) ?? {});
+  assert.ok(p.grounded && p.y <= led.y + 1, `up on the ledge (${p.x.toFixed(0)}, ${p.y.toFixed(0)}; ledge ${led.x}, ${led.y})`);
+});
