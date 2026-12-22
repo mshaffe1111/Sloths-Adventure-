@@ -27,10 +27,13 @@ export function stepFeet(w: number, banks: readonly Platform[], min = 60, plant?
     const deep = p.y + 400, upper = soilOutline(w, q, hq.open, deep).pts, floor = soilOutline(w, p, open, deep).pts;
     const solid = lipShadeRows(w, p.y)![1], run = (right ? open.underL : open.underR) ?? 0;
     let n = 0;
-    // (each foot has its own half of a narrow bank; read every 3 units across and 3 down)
+    // (each foot has its own half of a narrow bank; read every 3 units across and 3 down, in from the end to the bank's own soil. Under
+    //  a bank hung over open space, from its bottom down, there is air and no foot)
+    if (hq.open.underside && q.y + q.height - 30 < p.y + 50) continue;
     for (let y = p.y + 1.5; y < p.y + 50; y += 3) for (let k = 0.5; k < Math.min(140, q.width / 2); k += 3) {
       const X = right ? x - k : x + k;
-      if (insideOutline(upper, X, y) || insideOutline(floor, X, y)) continue;
+      if (insideOutline(upper, X, y)) break;
+      if (insideOutline(floor, X, y)) continue;
       if (k <= run && y < solid - 1) continue;
       n += 9;
     }

@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { lipShadeRows } from './groundPaint.ts';
-import { bankOpen, setKitWorld, soilOutline, type BankOpen } from './protoArt.ts';
+import { LIP_UNDER, bankOpen, setKitWorld, soilOutline, type BankOpen } from './protoArt.ts';
 import { stepFeet } from '../../tools/engine/stepFoot.ts';
 import type { Platform } from './types.ts';
 
@@ -54,4 +54,18 @@ test('in every world a bank\'s soil starts where its lip is still solid: no see-
     assert.ok(top >= 1000 && top <= lipShadeRows(w, 1000)![1] - 1, `world ${w}: the soil starts at ${top - 1000}, its lip fades from ${(lipShadeRows(w, 1000)![1] - 1000).toFixed(1)}`);
     assert.ok(w === 5 ? top < 1006 : top === 1006, `world ${w}: its soil starts at ${top - 1000}`);
   }
+});
+
+test('beside a bank hung over open space (3-1, 4-2) a floor\'s earth does not run on into the air under it, and its lip no further than LIP_UNDER', () => {
+  setKitWorld(3);
+  const floor = { ...P(400, 1000, 900), height: 90 }, deep = P(0, 3000, 2400);
+  const hung = { ...P(1000, 1300, 300), height: 90 }, wall = { ...P(1000, 1300, 300), height: 1400 };
+  const at = (q: Platform, banks: Platform[]) => ({ q: bankOpen(q, banks)!.open, p: bankOpen(floor, banks)!.open });
+  const h = at(hung, [floor, deep, hung]);
+  assert.equal(h.q.underside, true, 'it hangs');
+  assert.equal(h.p.footR, undefined);
+  assert.ok(h.p.underR! <= LIP_UNDER);
+  // (the same bank down to its floor: the earth runs on, as far as its face stands back)
+  const w = at(wall, [floor, wall]);
+  assert.ok(w.p.footR! > floor.y + 24 && w.p.underR! > LIP_UNDER, `earth to ${w.p.footR}, ${w.p.underR} in`);
 });
