@@ -523,6 +523,13 @@ export interface WindLaneRead {
 
 /** how the check treats a stage's falls and boulders (World 4) */
 export interface CheckOptions {
+  /**
+   * false: the air test (airLedge, airClimb: airPath.ts) is not asked. ONLY a listed stage's REPLAY may pass it (gen2/pipeline.ts
+   * buildRolledOn's two replay calls: a phone laying a plan the list already proved; the test was a quarter of 1-1's build there). The
+   * search and every other check ask it, and seedlist --check lays each listed seed both ways and compares them part by part
+   * (gen2/seedList.ts seedListBreaches), so a replay that ever differed is red there. gen2/replayAir.test.ts holds who passes it
+   */
+  air?: boolean;
   /** boulders to leave where they stand (platform ids): otherwise the check rolls a fall's boulder into its slot once he can get behind it */
   frozen?: ReadonlySet<number>;
   /** handed the graph the check walked last (its pieces of ground, its links, what was reached), for tests that ask more of it */
@@ -1093,6 +1100,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const tooFar = (kind: 'ledge' | 'climb', gap: number, dy: number, b: Platform): boolean =>
     gap > airSet.bound[kind].gap(Math.floor(dy), b.type === 'solid' && b.height >= WALL_H);
   const airLedge = (a: Platform, b: Platform): boolean => {
+    if (opts.air === false) return true;
     if (goes(a) || goes(b) || !room(b)) return true;
     const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b);
     if (!wallNear(Math.min(ax0, bx0) - BODY_HALF, Math.max(ax1, bx1) + BODY_HALF, a.y - airSet.bound.ledge.top - BODY_H, Math.max(a.y, b.y))) return true;
@@ -1100,6 +1108,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     return landsFrom(a, { x0: ax0, x1: ax1, y0: a.y, y1: a.y }, 'ledge', b);
   };
   const airClimb = (v: Vine, b: Platform): boolean => {
+    if (opts.air === false) return true;
     if (goes(b) || !room(b)) return true;
     // (his body on the climb: the engine holds him at the vine's x, his 19 px half each side, engine.ts)
     const x0 = v.x - 19, x1 = v.x + 19, [bx0, bx1] = ext(b);
@@ -1145,7 +1154,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // (the air between a take-off and a landing, airPath.ts: the walls as above, and every solid piece that stands where it is as a lid)
     floods.clear();
     roomMemo.clear();
-    air = airWorld({ walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: airSet.bound.land, lo: stripLo, hi: stripHi }, plats);
+    if (opts.air !== false) air = airWorld({ walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: airSet.bound.land, lo: stripLo, hi: stripHi }, plats);
 
     // 1. jumps between platforms (only compare neighbours within a plausible horizontal window)
     // To the right the window is 460 px. To the left a platform can only be reached if the gap is within the furthest any jump

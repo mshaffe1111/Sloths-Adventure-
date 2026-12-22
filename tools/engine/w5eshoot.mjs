@@ -19,7 +19,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { pads: '5-70', silkline: '5-71', web: '5-72', swingpad: '5-73', ring: '5-74', bowrun: '5-74', cost: '5-72' };
+const TOYS = { pads: '5-70', silkline: '5-71', web: '5-72', swingpad: '5-73', ring: '5-74', bowrun: '5-74', cost: '5-72', bowjump: process.env.W5E_LEVEL ?? '5-74' }; // (W5E_LEVEL=5-4: the level itself)
 const toyId = TOYS[toyName];
 
 // (W5E_ORIENT upright|sideways: one of the two only, so two runs share the time; W5E_VITE=1: a server already runs on the port)
@@ -112,6 +112,22 @@ const SCENES = {
     await until((q) => q.spider === 'look' && q.vx === 0, 'he stops'); await h.shot('2-he-stops-to-look', now);
     await until((q) => q.spider === 'held', 'the bow'); await h.step(200); await h.shot('3-it-bows', now);
     await until((q) => q.vx > 250, 'he runs on'); await h.shot('4-he-runs-on-by-himself', now);
+    await h.page.keyboard.up('ArrowRight');
+  },
+  // (he stops to look, flicks a jump 0.4 s later and runs on: the spider finishes without him, ArrowRight never lifted)
+  async bowjump(h) {
+    const b = await h.read(() => window.__engine().w5.web.bow);
+    const now = () => h.read(() => { const e = window.__engine(), w = e.w5.web; return { spider: w.bowSt.phase, look: w.look.is, from: Math.round(w.bow.x - e.player.x), y: Math.round(e.player.y), said: e.moments.includes('bow') }; });
+    await h.stand(b.x - 420, b.floor, 300);
+    await h.page.keyboard.down('ArrowRight');
+    const until = async (f, what) => { for (let i = 0; i < 160; i++) { if (f(await now())) return; await h.step(33); } throw new Error('never: ' + what); };
+    await until((q) => q.look === 'on', 'he stops');
+    await h.step(400);
+    await h.page.keyboard.down('Space'); await h.step(200); await h.page.keyboard.up('Space');
+    await h.shot('1-he-jumps-away', now);
+    await until((q) => q.from < 40, 'he passes under'); await h.shot('2-he-passes-under-it', now);
+    await until((q) => q.spider === 'held', 'the bow'); await h.step(100); await h.shot('3-it-bows-all-the-same', now);
+    await until((q) => q.said, 'its moment'); await h.step(900); await h.shot('4-its-line', now);
     await h.page.keyboard.up('ArrowRight');
   },
 };

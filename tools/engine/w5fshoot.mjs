@@ -129,8 +129,8 @@ async function run(toys, orient) {
     fs.mkdirSync(path.join(outDir, `pics-${toy}`), { recursive: true });
     for (let i = 0; i < 40 && !(await page.evaluate(() => typeof window.__play === 'function')); i++) { await page.clock.runFor(200); await sleep(250); }
     await page.evaluate((id) => window.__play(id), toyId);
-    for (let i = 0; i < 60 && (await read(() => window.__engine?.()?.currentStage.config.id)) !== toyId; i++) { await page.clock.runFor(250); await sleep(100); }
-    if ((await read(() => window.__engine?.()?.currentStage.config.id)) !== toyId) throw new Error(`no toy ${toyId}`);
+    for (let i = 0; i < 60 && (await read(() => (typeof window.__engine === 'function' ? window.__engine()?.currentStage.config.id : undefined))) !== toyId; i++) { await page.clock.runFor(250); await sleep(100); }
+    if ((await read(() => (typeof window.__engine === 'function' ? window.__engine()?.currentStage.config.id : undefined))) !== toyId) throw new Error(`no toy ${toyId}`);
     await step(5500);
     await SCENES[toy](h);
     for (const k of ['Space', 'ArrowDown', 'ArrowRight']) await page.keyboard.up(k);
