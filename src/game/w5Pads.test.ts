@@ -124,6 +124,24 @@ test('the maker refuses every bad row, by name', () => {
   planted(PADS as { fold: number }, { fold: 0.7 }, () => assert.throws(laid(padsToyLayout('normal'), () => {}), /always fold in walking order/));
 });
 
+test('A ROOM\'S DOOR IS ITS FLAG: a group, going left, over nothing: laid inside a room; the same one outside a room, or half out of it, is refused', () => {
+  const left = (rooms: Array<{ x0: number; x1: number; top: number; bottom: number }>) => () => {
+    // (he comes from the bark on the right, and walks the leaves to the left)
+    const L: DirectLayout = {
+      width: 2400, height: 1500, spawn: { x: 1900, floor: 900 }, exit: { x: 200, floor: 900 },
+      beats: [{
+        name: 'a room', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 700, y: 900 }, { x0: 1166, x1: 2400, y: 900 }],
+        pads: [{ id: 'west', at: [{ x: 1100, y: 890, n: 0 }, { x: 950, y: 850, n: 2 }, { x: 800, y: 890, n: 0 }] }], ...{ rooms },
+      } as Beat],
+    };
+    return layDirect(threadFixtureLevel(PADS_TOY), L, 'normal') as unknown as { proto: { w5: { web: W5Web } } };
+  };
+  const st = left([{ x0: 500, x1: 1400, top: 400, bottom: 1100 }])();
+  assert.equal(st.proto.w5.web.groups![0].dir, -1);
+  for (const easy of [false, true]) assert.deepEqual(walkFaults(st.proto.w5.web.groups![0], easy), []);
+  for (const rooms of [[], [{ x0: 900, x1: 1400, top: 400, bottom: 1100 }], [{ x0: 500, x1: 1400, top: 1000, bottom: 1400 }]]) assert.throws(left(rooms), /pads 'west': nothing under it, and no flag within 900 px/, JSON.stringify(rooms));
+});
+
 test('the spider comes down once, never within its shy distance of him, bows, and goes; he walks at it: it goes up at once', () => {
   const r = { x: 2050, floor: 850 };
   const run = (him: (t: number) => number) => {

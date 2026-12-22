@@ -216,6 +216,8 @@ export const padPlatform = (a: PadAt, id: number): Platform =>
 /** the rows as groups, their platforms laid (`plats`: each row's platforms, in its order), and every fault, in words (none: they may be laid) */
 export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly Platform[]>, w: {
   platforms: readonly Platform[]; vines: readonly Vine[]; silk: readonly SilkRow[]; flags: ReadonlyArray<{ x: number; y: number }>; deadlyBelow(x: number, y: number): boolean;
+  /** the level's one-screen rooms (5-9: w5Rooms.ts RoomRow): a miss inside one puts him back at its door at once, so its door is the group's flag */
+  rooms?: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number }>;
 }): { groups: PadGroup[]; faults: string[] } {
   const faults: string[] = [], groups: PadGroup[] = [];
   const own = new Set(plats.flatMap((q) => q.map((p) => p.id)));
@@ -275,9 +277,10 @@ export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly P
       start = 0.35 + PADS.react + Math.max(0, Math.abs(from.x - line.x) - 20) / PADS.calm;
     }
     for (const easy of [false, true]) for (const f of walkFaults(g, easy, start)) bad(`${f} (the pads open in the tune's order but always fold in walking order, ${PADS.step} s apart, so he who sets off last is never dropped)`);
-    // (a miss is never a long walk back)
+    // (a miss is never a long walk back: a flag close before it, or the whole group inside one room, whose door it is)
     const mid = g.pads[Math.floor(n / 2)];
-    if (g.pads.some((p) => w.deadlyBelow(p.x, p.y)) && !w.flags.some((f) => (mid.x - f.x) * dir > 0 && Math.abs(mid.x - f.x) <= PADS.flag)) bad(`nothing under it, and no flag within ${PADS.flag} px before it`);
+    const room = (w.rooms ?? []).some((q) => g.pads.every((p) => p.x - PADS.w / 2 >= q.x0 && p.x + PADS.w / 2 <= q.x1 && p.y >= q.top && p.y <= q.bottom));
+    if (!room && g.pads.some((p) => w.deadlyBelow(p.x, p.y)) && !w.flags.some((f) => (mid.x - f.x) * dir > 0 && Math.abs(mid.x - f.x) <= PADS.flag)) bad(`nothing under it, and no flag within ${PADS.flag} px before it`);
     groups.push(g);
   });
   return { groups, faults };
