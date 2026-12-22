@@ -289,6 +289,10 @@ export class W5Play {
   get quiet(): boolean {
     return !!this.moon?.quiet;
   }
+  /** and every card up or waiting is let go (dotGuide.ts hushAll) */
+  get hushAll(): boolean {
+    return !!this.moon?.hushAll;
+  }
   /** how far the stare has him (0..1): the music fills in with it (engine.ts musicState) */
   get stare(): number {
     return this.moon?.stare ?? 0;
@@ -315,7 +319,7 @@ export class W5Play {
       if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, 3.6);
     }
     if (!moon) return;
-    moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k), moment: (id) => h.moment?.(id), closeCards: () => h.clearTip?.() });
+    moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k), moment: (id) => h.moment?.(id) });
     if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && Math.abs(m.y - p.y) < 420)) {
       this.moonTold = true;
       h.tip(said(W5_TEACH.moon), W5_TEACH.moon, 4);

@@ -60,8 +60,8 @@ export const DARK5 = {
 export const FOLLOW5 = {
   /** how far ahead of his middle the light goes while he walks (px), and how fast its edge comes up from behind (px/s; his run is 285) */
   ahead: 300, speed: 430,
-  /** he has come to it this near its foot (px): the card he came with closes */
-  meet: 260,
+  /** he has come to it this near its foot (px): the card he came with closes, and whatever starts in the next moment (s) */
+  meet: 260, closes: 0.3,
   /** slower than this away from it (px/s) is not walking on */
   walk: 25,
   /** a step this near him opens whatever the light is doing: he is never over a step that is not there (px) */
@@ -355,8 +355,6 @@ export interface MoonHost {
   sfx(kind: 'ring' | 'free'): void;
   /** a moment of play a story line can wait on (lay.ts Say.on) */
   moment?(id: string): void;
-  /** take down whatever card is up */
-  closeCards?(): void;
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -388,9 +386,14 @@ export class W5Moon {
     this.follow = moons.map((m) => (m.follow ? { front: m.x, opened: m.steps.map(() => -1), walking: false, out: false, met: false } : null));
   }
 
+  private closing = 0;
   /** he is out on the great flower's steps: no card, no tip, nothing popping up */
   get quiet(): boolean {
     return this.follow.some((f) => !!f?.out);
+  }
+  /** every card goes, up or waiting: all the way out on the steps, and for a moment as he comes to the flower */
+  get hushAll(): boolean {
+    return this.quiet || this.closing > 0;
   }
   get setting(): Setting {
     return this.easy ? 'easy' : 'normal';
@@ -566,9 +569,12 @@ export class W5Moon {
     // (THE QUIET: out on the steps nothing is said and nothing pops up, w5Play.ts; and what was still up as he came to the flower is closed)
     const xs = m.steps.map((q) => (q.x - m.x) * dir), half = m.steps[0].w / 2, at = m.steps.reduce((a, q) => (Math.abs(q.x - p.x) < Math.abs(a.x - p.x) ? q : a)), near = Math.abs(p.y - at.y) < 200;
     const out = near && past > Math.min(...xs) - half && past < Math.max(...xs) + half;
-    if ((out && !f.out) || (!f.met && Math.abs(past) < F.meet && Math.abs(p.y - m.y) < 200)) h.closeCards?.();
+    this.closing = Math.max(0, this.closing - dt);
+    if (!f.met && Math.abs(past) < F.meet && Math.abs(p.y - m.y) < 200) {
+      f.met = true;
+      this.closing = F.closes;
+    }
     f.out = out;
-    if (Math.abs(past) < F.meet) f.met = true;
     // (its edge comes up from behind him and goes on ahead of his feet, only while he walks away; it never goes back)
     if (f.walking) f.front += dir * Math.min(Math.max(0, (p.x + dir * F.ahead - f.front) * dir), F.speed * dt);
     m.steps.forEach((q, i) => {
