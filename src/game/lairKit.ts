@@ -95,6 +95,11 @@ export function fillTurnView(ctx: CanvasRenderingContext2D, owner: object, key: 
   ctx.fillRect(x, (y - y0) / run, w, h / run);
   ctx.transform(1, 0, 0, 1 / run, 0, -y0 / run);
 }
+/** fillTurnView for the current path (a wide band of a floor), its gradients laid from y0 to y1 */
+export function fillTurnBand(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: number) => CanvasGradient, y0: number, y1: number) {
+  const step = Math.round(Math.max(0, Math.min(1, k)) * TURN_STEPS);
+  fillAlong(ctx, keptGradient(owner, key * 64 + step, () => make(step / TURN_STEPS)), 0, y0, 0, y1);
+}
 /** fillTurnRect for the current path: its gradients (unitLine) are laid from (x0, y0) to (x1, y1) */
 export function fillTurn(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: 0 | 1) => CanvasGradient, x0: number, y0: number, x1: number, y1: number) {
   const part = k > TURN_EPS && k < 1 - TURN_EPS;
@@ -132,6 +137,47 @@ export function vignette(ctx: CanvasRenderingContext2D, vw: number, vh: number, 
   ctx.fillStyle = g;
   ctx.fillRect(-vw / vh / 2, -cy, vw / vh, 1);
   ctx.restore();
+}
+
+const paintGlows = new Map<string, GlowPic & { w: number; h: number; ox: number; oy: number }>();
+/**
+ * The glow shadowBlur puts round whatever `paint` draws (opaque), stamped from a picture made once for `key`: call it, then draw the thing
+ * itself over it. `box` holds what is painted (its own units, the caller's place for them); `max` pictures are kept, the oldest let go
+ * first. The picture is made at half the screen's px, which a blur does not show.
+ */
+export function glowOf(ctx: CanvasRenderingContext2D, key: string, box: { x: number; y: number; w: number; h: number }, color: string, blur: number, paint: (g: CanvasRenderingContext2D) => void, max = 40) {
+  const m = typeof document !== 'undefined' && typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+  const sc = m ? Math.hypot(m.a, m.b) : 0;
+  if (!(sc > 0)) return;
+  const step = Math.round(Math.log2(sc) * 4);
+  const full = `${key}|${color}|${blur}|${step}`;
+  let b = paintGlows.get(full);
+  if (!b || canvasLost(b.cv, 'lair glow')) {
+    const k = 2 ** (step / 4) * 0.5;
+    const pad = Math.ceil(blur * 0.9) + 2;
+    const cv = document.createElement('canvas');
+    cv.width = Math.ceil(box.w * k) + pad * 2;
+    cv.height = Math.ceil(box.h * k) + pad * 2;
+    const g = cv.getContext('2d');
+    if (!g) return;
+    // (the thing itself is painted off the canvas: only its shadow lands on it)
+    g.shadowColor = color;
+    g.shadowBlur = blur * 0.5;
+    g.shadowOffsetX = cv.width * 2;
+    g.setTransform(k, 0, 0, k, pad - box.x * k - cv.width * 2, pad - box.y * k);
+    paint(g);
+    while (paintGlows.size >= max) {
+      const old = paintGlows.keys().next().value as string;
+      const o = paintGlows.get(old);
+      if (o) o.cv.width = o.cv.height = 0;
+      paintGlows.delete(old);
+    }
+    paintGlows.set(full, (b = { cv, k, pad, w: cv.width / k, h: cv.height / k, ox: box.x - pad / k, oy: box.y - pad / k }));
+  }
+  const smooth = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = 'low';
+  ctx.drawImage(b.cv, b.ox, b.oy, b.w, b.h);
+  ctx.imageSmoothingQuality = smooth;
 }
 
 /** a picture of a shadowBlur glow, made once off the screen, and the scale (device px a unit) it was made at */
