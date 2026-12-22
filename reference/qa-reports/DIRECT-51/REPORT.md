@@ -48,14 +48,15 @@ without help (kid 1, slow child 1); touch 108 of 108, all without. The two line 
 since the four landings.
 
 ## Open, none hidden
-- **RED: the pieces' lessons on the page.** The lines bar now holds three (stump, bloom, trolley): up before he reaches the thing. All 14 page plays
-  fail it, the 8 earlier ones read again included; the eight story lines pass in all of them. Two causes:
-  1. **The stump's line ("A sparkle on bare bark. Stand by it a moment.") is never up in time, on any save.** The level sends it at x 8,950 (6 of 6
-     headless plays), 550 px before the stump; on the played-through save the card stays empty to x 15,974 though he stands by the stump 2 s
-     (lineA-31f1e93dc/lines-played-save). It is sent with a `place` (w5Play.ts:746); the trolley's and the bloom's lines, which arrive, come by
-     other calls. WHY the queue drops it is not proved. It matters: "standing still finds secrets" is a third of the level's idea.
-  2. **The bloom's and the trolley's go late or missing only on a brand-new save**, where World 1's first lessons fill the queue. With those already
-     had (2 plays) both are in time.
+- **RED: the pieces' lessons on the page.** The lines bar now holds three (stump, bloom, trolley): up before he reaches the thing. 15 of 16 page
+  plays fail it, the 8 earlier ones read again included; the eight story lines pass in all 16. Two causes:
+  1. **The stump's line ("A sparkle on bare bark. Stand by it a moment.") is lost most times, on any save**: in time in 1 of 16 plays. The level
+     sends it at x 8,950 (6 of 6 headless plays), 550 px before the stump; in the played-save grown-up upright play no card is up from x 8,600 to
+     15,974, though he stands by the stump 2 s (lineA-31f1e93dc/lines-played-save). When it does come late it is at the second or third stump.
+     WHY is not found: all three lessons are sent by the same call (w5Play.ts:634, 675, 746). "Standing still finds secrets" is a third of the
+     level's idea, so it matters.
+  2. **The bloom's and the trolley's go late or missing only on a brand-new save** (11 of 12 plays), where World 1's first lessons fill the queue.
+     With those already had, both are in time in 4 of 4.
 - **The mist does not tell a free gap from one that costs**: the free pools have it too (close-ups.jpg, 03b-boughs against 08-across).
 - **One mossy bank still reads as a floor**: beside the pier of the last pond, sideways, seen from the island's lip (close-ups.jpg, 09-lip).
 - On a cup his ground shadow is a grey disc about twice the cup's width, hanging in the air (cup-rocks.jpg).
