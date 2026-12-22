@@ -10,6 +10,7 @@ import { RealPlay } from './realPlay.ts';
 import { W5_TEACH, type W5Extras } from './w5Kit.ts';
 import { GuideQueue, classifyLine, isUrgent, type GuideLine } from './dotGuide.ts';
 import { swapLine } from './dotLines.ts';
+import { GARDEN } from './w5FindHarness.ts';
 
 /** the line as the new look's guide builds it from the engine's words (DotGuide.tsx engineLine) */
 function asGuideLine(text: string, stage: string): GuideLine {
@@ -18,7 +19,7 @@ function asGuideLine(text: string, stage: string): GuideLine {
   return { key: `engine:${sw?.line.id ?? text}`, text: sw?.text ?? text, kind: c.kind, who: 'Dot', move: c.move, topic: c.topic, source: 'engine' };
 }
 
-for (const stage of ['5-5'] as const) {
+for (const stage of [GARDEN]) {
   test(`${stage}: stopped in a soft chair's seat, Dot's wiggle line comes at once, and in the new look it breaks in`, () => {
     const sim = new RealPlay(stage, 1);
     sim.safe = false;

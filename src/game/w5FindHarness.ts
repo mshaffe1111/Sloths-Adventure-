@@ -1,35 +1,38 @@
 /**
  * Where a World 5 piece is met, found BY PROPERTY (tests only; DIRECT-51, 12-22): the old hand-built 5-1 held World 5's first soft chairs,
  * awake spiders and second-jump stumps, and its tests named it. The stage and layout that hold such a thing now are looked for here among
- * the world's rolled stages, in game order; a thing no stage holds THROWS, so a test never passes on nothing.
+ * the garden toy's rolls; a thing none holds THROWS, so a test never passes on nothing.
  */
 import { G } from './protoStage.ts';
-import { RealPlay } from './realPlay.ts';
+import { plantConfig, RealPlay } from './realPlay.ts';
+import { GARDEN, GARDEN_CONFIG, plantGarden } from '../../tools/inspect/gardenToy.ts';
 import type { Orchid, W5Extras } from './w5Kit.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { CHAIR_TOY } from './direct/chairsHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 
 export type W5Built = RealPlay['stage'] & { proto: { w5: W5Extras } };
-/** the stages World 5's old pieces are met on now: 5-7 and 5-9, rolled (gen2/worlds/w5.ts); 5-1 to 5-6 and 5-8 are, or become, direct levels, and w5Stages.ts
- *  went with the old 5-5 (12-22). When 5-7 and 5-9 are laid too, the pieces only these hold go, and their tests with them (the lead, release B) */
-export const W5_ROLLED = ['5-7', '5-9'] as const;
+/** where World 5's old pieces (soft chairs, cakes, tray butlers, threads, awake spiders, closing orchids, the silk line) are met: on no stage since all nine
+ *  were laid by hand (12-22). Their code is still World 5's kit (gen2/worlds/w5.ts, w5Arena.ts, w5Play.ts), so their tests stay and are asked on a toy:
+ *  the old 5-9's sixteen rolls, built by the game's own gen2 path (gardenToy.ts). When that code goes, they go with it */
+plantGarden();
+plantConfig(GARDEN_CONFIG);
+export { GARDEN };
+export const W5_ROLLED = [GARDEN] as const;
 export function w5Where(what: string, has: (st: W5Built) => boolean, layouts = 8): { id: (typeof W5_ROLLED)[number]; seed: number; st: W5Built } {
   for (const id of W5_ROLLED) for (let seed = 1; seed <= layouts; seed++) {
     const st = new RealPlay(id, seed).stage as W5Built;
     if (st.proto?.w5 && has(st)) return { id, seed, st };
   }
-  throw new Error(`no rolled World 5 stage holds ${what} (layouts 1 to ${layouts})`);
+  throw new Error(`the garden toy holds no ${what} (layouts 1 to ${layouts})`);
 }
-/** the live World 5 stages after the direct ones, in game order: what no hand-built stage holds any more (the Butler, since 5-2 is the direct
- *  level "Manners", DIRECT-52 12-22) is looked for in the stages as the game builds them */
-export const W5_LIVE = ['5-7', '5-9'] as const;
+/** the same toy, asked by the built pieces alone */
 export function w5Live(what: string, has: (w5: W5Extras) => boolean, layouts = 8): { id: string; seed: number } {
-  for (const id of W5_LIVE) for (let seed = 1; seed <= layouts; seed++) {
+  for (const id of W5_ROLLED) for (let seed = 1; seed <= layouts; seed++) {
     const w5 = (new RealPlay(id, seed).stage as unknown as { proto?: { w5?: W5Extras } }).proto?.w5;
     if (w5 && has(w5)) return { id, seed };
   }
-  throw new Error(`no live World 5 stage holds ${what} (layouts 1 to ${layouts})`);
+  throw new Error(`the garden toy holds no ${what} (layouts 1 to ${layouts})`);
 }
 /** a soft chair he can sit in */
 export const softChair = (st: W5Built) => (st.proto.w5.chairs ?? []).find((c) => !c.wrapped);
@@ -37,19 +40,19 @@ export const softChair = (st: W5Built) => (st.proto.w5.chairs ?? []).find((c) =>
 export const awakeSpiders = (st: W5Built) => (st.proto.w5.spiders ?? []).filter((s) => !s.doze).map((s) => st.enemies.find((e) => e.id === s.id)!).filter(Boolean).sort((a, b) => a.x - b.x);
 
 /**
- * CLOSING ORCHIDS over ground, on the stages players meet them in now (5-7 and 5-9 since the direct 5-3, 12-22), found by property: each with
+ * CLOSING ORCHIDS over ground on the garden toy, found by property: each with
  * a petal in its cup (the petal pass thins a cup to one there) and hard ground straight under it (`ground`, its top). `n` of them, from different layouts; fewer THROWS
  */
-export function w5Orchids(n: number, layouts = 12): Array<{ id: '5-7' | '5-9'; seed: number; k: number; o: Orchid; ground: number }> {
-  const out: Array<{ id: '5-7' | '5-9'; seed: number; k: number; o: Orchid; ground: number }> = [];
-  for (let seed = 1; seed <= layouts; seed++) for (const id of ['5-7', '5-9'] as const) {
+export function w5Orchids(n: number, layouts = 12): Array<{ id: string; seed: number; k: number; o: Orchid; ground: number }> {
+  const out: Array<{ id: string; seed: number; k: number; o: Orchid; ground: number }> = [];
+  for (let seed = 1; seed <= layouts; seed++) for (const id of W5_ROLLED) {
     if (out.length >= n) return out;
     const sim = new RealPlay(id, seed);
     const all = (sim.stage as unknown as { proto?: { w5?: W5Extras } }).proto?.w5?.orchids ?? [];
     const k = all.findIndex((o) => (o.petalIds ?? []).filter((c) => sim.collectibles.some((q) => q.id === c)).length >= 1 && groundUnder(sim, o) !== null);
     if (k >= 0) out.push({ id, seed, k, o: all[k], ground: groundUnder(sim, all[k])! });
   }
-  if (out.length < n) throw new Error(`only ${out.length} of ${n} closing orchids over ground on 5-7 and 5-9, layouts 1 to ${layouts}`);
+  if (out.length < n) throw new Error(`only ${out.length} of ${n} closing orchids over ground on the garden toy, layouts 1 to ${layouts}`);
   return out;
 }
 /** the top of the solid ground under all of an orchid's bloom and 130 px before it, within a plain hop of it; null when there is none */
@@ -58,11 +61,11 @@ function groundUnder(sim: RealPlay, o: Orchid): number | null {
   return g ? g.y : null;
 }
 
-/** CAKES on open flat floor on the live stages (5-7 and 5-9 roll them; the old hand-built 5-2 held these tests' till 12-22), found by property: floor at one
+/** CAKES on open flat floor on the garden toy, found by property: floor at one
  *  height from `before` px in front of it to `after` px past it, with no step, no animal, no other cake by it, and nothing there that slows him (flown: he comes to it at his full run); fewer than `n` THROWS */
 export function w5OpenCakes(n: number, before = 300, after = 220, layouts = 8): Array<{ id: string; seed: number; x: number; floor: number }> {
   const out: Array<{ id: string; seed: number; x: number; floor: number }> = [];
-  for (const id of ['5-7', '5-9']) for (let seed = 1; seed <= layouts && out.length < n; seed++) {
+  for (const id of W5_ROLLED) for (let seed = 1; seed <= layouts && out.length < n; seed++) {
     const sim = new RealPlay(id, seed), w5 = (sim.stage as unknown as { proto?: { w5?: W5Extras } }).proto?.w5, all = w5?.cakes ?? [];
     for (const c of all) {
       const a = c.x - before, b = c.x + after, floor = c.y + 34;
@@ -75,7 +78,7 @@ export function w5OpenCakes(n: number, before = 300, after = 220, layouts = 8): 
       if (sim.p.vx > 240) out.push({ id, seed, x: c.x, floor });
     }
   }
-  if (out.length < n) throw new Error(`only ${out.length} of ${n} cakes on open floor on 5-7 and 5-9, layouts 1 to ${layouts}`);
+  if (out.length < n) throw new Error(`only ${out.length} of ${n} cakes on open floor on the garden toy, layouts 1 to ${layouts}`);
   return out;
 }
 

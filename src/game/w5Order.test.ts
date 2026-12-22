@@ -175,7 +175,7 @@ function guideViewAt(sim: RealPlay, x: number, y: number, w: number, h: number):
   return e.guideView(emptyGuideView()) as GuideView;
 }
 
-test("Dot's ring for the closing orchid's tip is on the orchid, not on Pokey, upright and sideways (5-7 and 5-9 hold them)", () => {
+test("Dot's ring for the closing orchid's tip is on the orchid, not on Pokey, upright and sideways (the garden toy holds them)", () => {
   for (const q of w5Orchids(3)) {
     const l = engineGuideLine(W5_TEACH.orchid, q.id, { dot: true })!;
     assert.equal(l.text, 'Orchids! They close, then open again.');

@@ -11,7 +11,7 @@
  *   4. Hits from behind: a spider's rush went on after he got past it, turning to bite his back with no warning of its own. A rush is
  *      one way now (w5Kit SPIDER5.past): coming back takes a new crouch, in view.
  */
-import { dipToy, stepToy, softChair, w5Where } from './w5FindHarness.ts';
+import { dipToy, GARDEN, stepToy, softChair, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -211,7 +211,7 @@ test('the step help is a plain flick\'s only: at a face taller than one jump, or
 test('the soft rule is taught the first time his eyes droop on soft (a soft chair\'s seat; the direct 5-1\'s rug and bed: directLevel51.test.ts), before he can sit, as a thing tip', () => {
   const row = W5_DOT_LINES.find((l) => l[0] === 'w5.soft')!;
   assert.ok(row, 'the line is approved');
-  for (const id of ['5-5']) {
+  for (const id of [GARDEN]) {
     try {
       localStorage.removeItem(`sloth_tips_${id}`);
     } catch {
@@ -253,7 +253,7 @@ test('held in a soft seat, every wiggle makes him wobble in the silk; free, no w
     most = Math.max(most, Math.abs(sim.e.w5.wobble(sim.t)));
   }
   assert.ok(most > 1, `wobble ${most}`);
-  const s2 = new RealPlay('5-5', 1);
+  const s2 = new RealPlay(GARDEN, 1);
   for (let i = 0; i < 20; i++) {
     s2.frame({ right: i % 4 < 2, left: i % 4 >= 2 });
     assert.equal(s2.e.w5.wobble(s2.t), 0);
@@ -290,7 +290,7 @@ test('a spider\'s rush is one way: once he is past it, it must crouch again befo
 test('5-5 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
   const bad: string[] = [];
   let hits = 0;
-  for (const id of ['5-5']) {
+  for (const id of [GARDEN]) {
     for (const every of [1.5, 1.1]) {
       const r = new RealPlay(id, 1);
       const e = r.e;
