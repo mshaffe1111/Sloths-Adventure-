@@ -474,7 +474,7 @@ export class W5Play {
       }
     }
     if (popped && this.seat) {
-      const to = this.moon!.landing(at, h.platforms, SOFT.pop + 0.4);
+      const to = this.moon!.landing(at, h.platforms, SOFT.pop + 0.4, (x, y) => this.clearOf(x, y));
       st.land = { x: to.x, y: to.y };
     }
   }
@@ -705,7 +705,7 @@ export class W5Play {
     // (ENG-W5C: a chair that carries him takes him along; back where it started it tips him out; and a pop is off it where it stands now)
     if (this.seat && this.chairs?.carried) this.seat.x += this.chairs.carried;
     if (this.chairs?.tips && r.s.phase === 'held') { Object.assign(r.s, { phase: 'pop', t: 0 }); h.sfx('pop'); }
-    if (this.seat && r.s.phase === 'pop' && r.s.t === 0) { const l = this.chairs?.landNow(); if (l) this.seat.land = l; }
+    if (this.seat && r.s.phase === 'pop' && r.s.t === 0) { const l = this.chairs?.landNow(); if (l) this.seat.land = this.clearOf(l.x, l.y) ? l : { x: this.seat.x, y: this.seat.y }; }
     if (span && r.s.droop >= 0.3) h.tip(said(W5_TEACH.soft), W5_TEACH.soft, 3.6, undefined, { x0: span.x0, x1: span.x1, y: span.y });
     if (r.sat && span) {
       // (the way he came: from behind him as he faces; the pop sets him down past the soft's end on that side, on its floor there)
@@ -717,7 +717,7 @@ export class W5Play {
       const lx = to ? popLanding(span, to) : p.x;
       this.seat = { x: p.x, y: p.y, span, back, land: { x: lx, y: to ? this.floorAt(lx, span.y) : p.y } };
       const off = this.chairs?.popOf(span, back); // ENG-W5C: off a chair's front, or onto the dining seat's wooden back
-      if (off) Object.assign(this.seat, { back: off.back, land: { x: off.x, y: off.y } });
+      if (off && this.clearOf(off.x, off.y)) Object.assign(this.seat, { back: off.back, land: { x: off.x, y: off.y } });
       h.sfx('sink');
       h.clearTip?.();
       this.pendingTip = { key: said(W5_TEACH.sat), text: W5_TEACH.sat, seconds: 3.6, at: h.t + 0.15 };
@@ -742,7 +742,8 @@ export class W5Play {
     } else if (st && r.s.phase === 'free') {
       // (set down: on the floor found there, or let fall where there was none)
       Object.assign(p, { x: st.land.x, y: st.land.y ?? st.y, vx: 0, vy: 0, grounded: st.land.y !== null });
-      if (this.softPlats.some((q) => !q.broken && onSoftSpan({ x0: q.x, x1: q.x + q.width, y: q.y }, p.x, p.y, true))) this.spared = { x: p.x, y: p.y };
+      // (never on a moonflower's petal: it folds away under him, and the seat is what sets him down safe then: seatOnPetal)
+      if (this.softPlats.some((q) => !q.broken && !q.rises && onSoftSpan({ x0: q.x, x1: q.x + q.width, y: q.y }, p.x, p.y, true))) this.spared = { x: p.x, y: p.y };
       this.seat = null;
       // (the wiggle card goes the frame he stands free: it outlived the sit by its seconds, the lead 12-21, ENG-W5B's stills)
       this.pendingTip = this.pendingTip?.text === W5_TEACH.sat ? null : this.pendingTip;
@@ -987,7 +988,11 @@ export class W5Play {
    *  the seat is no floor for him: he was set down inside it, with nothing under him, and fell out of the world */
   private clearAt(x: number, y: number): boolean {
     const feet = this.floorAt(x, y);
-    return feet !== null && !this.platformsRef.some((q) => !q.broken && q.type === 'solid' && q.height >= WALL_H && x > q.x - TROLLEY.half && x < q.x + q.width + TROLLEY.half && q.y < feet - 2 && q.y + q.height > feet - WALL_H);
+    return feet !== null && this.clearOf(x, feet);
+  }
+  /** his body at x, his feet at `feet`, is in no block: every pop asks it, whatever seat chose the place (a chair, the dining room, a petal) */
+  private clearOf(x: number, feet: number): boolean {
+    return !this.platformsRef.some((q) => !q.broken && q.type === 'solid' && q.height >= WALL_H && x > q.x - TROLLEY.half && x < q.x + q.width + TROLLEY.half && q.y < feet - 2 && q.y + q.height > feet - WALL_H);
   }
 
   /** the top of the floor under x nearest to y (a platform's top within a storey of it), or null: none there */

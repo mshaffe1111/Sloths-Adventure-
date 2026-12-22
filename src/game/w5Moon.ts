@@ -459,7 +459,7 @@ export class W5Moon {
   }
 
   /** a safe place to set him down from the step he sat on: the step itself while it lasts `secs` more, else the nearest one (or floor) that does */
-  landing(from: { m: Moon; st: MoonStep }, platforms: readonly Platform[], secs: number): { x: number; y: number } {
+  landing(from: { m: Moon; st: MoonStep }, platforms: readonly Platform[], secs: number, clear: (x: number, y: number) => boolean = () => true): { x: number; y: number } {
     const s = this.setting;
     const lasts = (m: Moon, q: MoonStep) => {
       for (let u = 0; u <= secs; u += 0.1) if (!stepThere(q, m.phase, this.clock(m) + u, s)) return false;
@@ -472,7 +472,7 @@ export class W5Moon {
     if (lasts(from.m, from.st)) return { x: from.st.x, y: yOf(from.m, from.st) };
     let best: { x: number; y: number } | null = null;
     const offer = (x: number, y: number) => {
-      if (!best || Math.hypot(x - from.st.x, y - from.st.y) < Math.hypot(best.x - from.st.x, best.y - from.st.y)) best = { x, y };
+      if ((!best || Math.hypot(x - from.st.x, y - from.st.y) < Math.hypot(best.x - from.st.x, best.y - from.st.y)) && clear(x, y)) best = { x, y };
     };
     for (const m of this.moons) if (!m.dark && !m.follow) for (const q of m.steps) if (q !== from.st && lasts(m, q)) offer(q.x, yOf(m, q));
     for (const p of platforms) {
