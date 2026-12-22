@@ -1,7 +1,7 @@
 # ENG-AIRREACH: the level check's air bound is his real furthest flight (REPORT)
 
-**STATUS: DONE, every bar green, taken by REL-50.** The live scan for shut-in finds goes on (below). A second small job, the walk-under check, is
-on its own branch t-eng-walkunder (last section).
+**STATUS: DONE, every bar green, taken by REL-50 for 0.10.18.** Two more small jobs came after it, each in its own section at the end: the walk-under
+check (branch t-eng-walkunder) and the cheaper air test.
 Branch t-eng-airreach, base t-eng-bots2 289d0581613e50bb75a51dd003265c54d299ab54. Code head: 86fcc9c0e0b5eab7304b61fda57cf7d25932bc1c (game code last changed at 9d05f3e3d3f391ba12a320c240453e4fe6235499).
 Everything below is CHECKED by me unless it says otherwise.
 **Exact next step:** nothing on this branch. Next release: the design under "Known faults" (the leak, the missed opening, `addFinds`), each with its own lock.
@@ -47,7 +47,8 @@ Every moved pickup was taken on the real engine at its live place (37 of 37) and
 **Cause:** a sealed pocket (a floor under a 26 px roof slab, a full-height wall at each end; 5,942 tries from outside, 0 got in). Live counts its
 floor as reachable. `addFinds` (stageGenerator.ts) picks `hash % list length`, so dropping one floor from the list moves the find elsewhere.
 Lists: logs/moved-pickups.txt, logs/pickups-taken-live.txt, logs/pickups-taken-new.txt.
-No find is shut inside a pocket on live: all of Worlds 9 and 10, 8-1 to 8-3 and more, layouts 1-16, both settings: pockets on many layouts, 0 pickups inside. The rest is still running
+No find is shut inside a pocket on live, CHECKED on all 102 stages, layouts 1-16, both settings: 169 sealed pockets on 155 builds, 0 pickups inside
+(logs/live-pockets.txt).
 
 ## Known faults, for the next release (both in the base too)
 1. **The leak.** A wall counts only from 6 px under its top (airPath.ts, `Flood`, wallLo). When a 16 px row falls in those 6 px, the test slides
@@ -83,23 +84,72 @@ by 1 px from that height down. The two memo tests use eight stages' help for the
 - The bound first left the double out on 1-2 to 1-5. Found by asking why a wider bound lost links.
 - My first flyer for the 125 started him inside stone and "flew" 82 of 83. From real footing it is 5.
 - One message carried a time I typed, about 3 minutes ahead of the clock.
+- I gave the lead 0 live stages for the walk-under count. It was 1.
+
+- I said REL-50's patch review would take minutes and started my own speed work first; I read the lead's "FIRST" 10 minutes after he sent it.
+- My first try at timing the cut compared separate runs, on a machine whose own speed changes by 40%. Timing all versions in turn in one process fixed it.
 
 ## Learned
+- To compare speeds here, load the versions into one process and build in turn. To prove a shortcut, let it say only what the slow way would, and ask both.
+- Read the messages before starting a new stretch of work, not after it.
 - When a bound gets wider, look at the links it LOSES. That found the missing double and the second known fault.
+- Count a fault the way the check that refuses it sees the stage (`validateStage(st).errors`), not on the stage as it starts.
 - A yes/no test cut in rows can depend on where the rows fall. Sweep the row height 1 px at a time before trusting either answer.
 
-## Second job: the walk-under check on hand-made levels (branch t-eng-walkunder, from J2 2e1dd3fc6; b4765b89e)
-DIRECT-57's find: a floor under 50 px deep is no wall, so at any step over 14 px between two thin floors side by side he walks in under the higher one
-and falls. The check knew only a step as high as the floor is deep. Now, on hand-made (direct) levels, it knows every one.
+## OPEN FAULT, live today: 3-9, x 19,250, both settings (in the engine queue, the lead 12-22; not cured here)
+Beat 9, the friends' chimney. The bank ends at x 19,250 (y 820). Once the friends have come, their step stands beside it: 95 px higher, 22 px deep, over an
+80 px gap. A player who walks on instead of hopping goes in under the step and falls into the gap: 4 of 4 walks on the engine, on each setting.
+**Smallest cure:** the step 50 px deep instead of 22 (`FRIENDS.ledgeH`, friends.ts:60), so it is a wall to him. Tried on a copy of the chimney: he stops at it
+4 of 4 and still hops onto it 12 of 12, both settings; at 49 he falls. Before it ships: `ledgeH` is every friends' ledge, not only this one, so look at
+each one's picture and run 3-9's lock.
+
+## Second job: the walk-under check on hand-made levels (branch t-eng-walkunder, from J2 2e1dd3fc6; b56abd7d4a7e3186177b7c5505a3a4dc4004177b)
+DIRECT-57's find: a floor under 50 px deep is no wall, so at any step over 14 px he walks in under it and falls. The check knew only a step as high as the
+floor is deep. Now it knows every one, on hand-made levels **from World 5 on** (the lead's ruling, 12-22: Worlds 1 to 4 are shipped, and 3-9 above has one).
 - `levelCheck.ts` thinSteps, `walkBand.ts` THIN_STEP. Flown at every step 1-230 px, floors 24, 34 and 49 deep, both ways, from rest and a run: on Normal
   in World 5 he walks up 14 and falls at 15; on Easy 20 and 21. A crumbling floor of any depth lets him under too.
-- A fault only up to a step of 117 px (one hop; higher is another storey), and only where he falls more than 111 px (what one jump brings him back). Without
-  that second half it refused DIRECT-57's stairs of boughs, 80 to 85 px apart.
-- Red first: 5-7's old fork (259bb8509) 0 of 7 found, now 7 of 7, each with x and both heights. Six plants, each red.
-- Live hand-made levels with such a step: 0 of 17.
+- A fault only up to a step of 117 px (one hop; higher is another storey), and only where he falls more than 111 px (what one jump brings him back; the
+  lead's yes). Without that second half it refused DIRECT-57's stairs of boughs, 80 to 85 px apart.
+- Red first: 5-7's old fork (259bb8509) 0 of 7 found, now 7 of 7, each with x and both heights. Seven plants, each red; the control green.
+- **Live hand-made levels with such a step: 1 of 17, 3-9.** I first told the lead 0: I had counted the stages as they start, and the check sees 3-9 with its
+  friends come. directLevel39.test went red and showed me.
+- 5-1 on J2 and 5-7 as it stood at e82beaae7: 0.
 - Found beside it: SLOT.walk's 60 px ("a gap he walks across") was measured on 1-1 with the early help. On Normal in World 5 he crosses 40 at most. The rolled
   stages' rule still reads 60; not changed.
 
+- Checks on b56abd7d4: 21 test files, `pass 218 fail 0`; tsc, generalitycheck and knowncheck PASS; slotcheck 3,264 builds, 0 slots, exit 0.
+
+## Third job: a cheaper air test, the same answers (dcf91d15f4ff2c1939b7567c82c8b5aa7985fa88, parent 58cda3ab398154cc26c617599cd0f2a467ccd3bd)
+0.10.18's first freeze went over the 1-1 build budget (buildcheck, p95 173 ms on CI against 150; REPORTED by REL-50): the air test had become about a
+quarter of a build. 0.10.18 ships REL-50's way round it (a listed plan's replay leaves the test out; I read it and called it sound). This cut is for the
+next release. **Take the one commit, never the branch:** the tip also carries this line's reports.
+**What changed:** 99.7% of 1-1's questions are a yes, and each was answered by flooding the air.
+- `airPath.ts` plainWay: before a flood, look for one plain way (up, across on one of the flood's own rows, down; or round the ledge's end to under it).
+  Every step of it is a step the flood takes, so its yes is the flood's yes. A no from it means nothing: the flood is asked.
+- `levelCheck.ts` airTold: the answers of the last 4 worlds walked, a byte a pair, at most 256 KB. 47 of 107 walks in 1-1's builds repeat a world just
+  judged. It compares every number the answer depends on, and it is not used where the air test is turned off.
+
+| Check | Result |
+|---|---|
+| The lock, 58cda3ab3 against it plus exactly this commit | 102 stages, layouts 1-16, both settings: 3,264 builds, 0 moved; every link, error and reached list the same |
+| Plain way against the flood | 129,424 questions in 600 rolled scenes and 37,600 on five built stages: 0 wrong. It finds 39,747 of the scenes' 51,998 yeses |
+| Planted faults | 7 of 7 red, the control green |
+| seedlist 1-1 --check | PASS, all 161 seeds, both settings: each search finds its listed plan with the cheaper test |
+| tsc, generalitycheck, knowncheck | clean, PASS, PASS |
+| Test files that touch the code | 161 files, still running at this commit (12:49 PM ET) |
+
+**Speed** (1-1's whole build, five versions in turn in one process, 16 layouts, best of 5, ms):
+| | Normal | Easy |
+|---|---|---|
+| live main | 93 | 98 |
+| first freeze d98094742 | 110 | 120 |
+| that freeze with this cut | 97 | 100 |
+| the release, REL-50's way | 100 | 110 |
+| the release with this cut | 99 | 106 |
+
+The cut alone met the lead's aim (main plus 10% at most). On top of REL-50's way it adds little to a play of 1-1. Separate runs on this machine cannot be
+compared: live main alone read 756 and 1,079 ms on 3-1.
+
 ## Hours
 From 9:27 AM ET (start line) to 11:07 AM ET (the last two checks on the hash): 1 h 40 against a budget of 1 h 30. About 45 minutes of it were the 144 test files.
-The walk-under job from 11:05 AM ET. Cost: get_session gives none here.
+The walk-under job from 11:05 AM ET. The cheaper air test and the patch review from about 11:46 AM ET to 12:44 PM ET (pushed). Cost: get_session gives none here.
