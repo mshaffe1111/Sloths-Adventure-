@@ -25,8 +25,8 @@ export const GAP_MIST = {
   rise: 300,
   /** a gap narrower than this is a crack */
   least: 24,
-  /** it runs on this far behind the banks either side, whose painted faces lean */
-  under: 34,
+  /** it runs on this far behind the ground either side, whose painted faces lean back as they go down (never past that ground's far end) */
+  under: 80,
   /** its picture: one repeat's width and its height in the world; px a second it drifts */
   w: 480, h: 320, drift: 6,
 } as const;
@@ -34,7 +34,7 @@ export const GAP_MIST = {
 /** what of the stage says a fall is free: its water and the pools he is set back from, and Easy's soft falls where there is no water */
 export interface FallCost { waterY?: number; safeWater?: ReadonlyArray<{ x0: number; x1: number }>; softLand?: boolean }
 /** a gap that costs: its two sides, and its lips' tops (the left's, the right's) */
-export interface CostlyGap { x0: number; x1: number; yl: number; yr: number }
+export interface CostlyGap { x0: number; x1: number; yl: number; yr: number; /** how far it may run on behind the ground each side */ ul: number; ur: number }
 
 /** a solid piece this deep is ground (a thinner one is a bough or a ledge) */
 const DEEP = 90;
@@ -56,22 +56,26 @@ export function costlyGaps(platforms: readonly Platform[], stage: FallCost): Cos
   if (stage.waterY === undefined && stage.softLand) return [];
   const earth = platforms.filter((q) => q.type === 'solid' && !q.broken && q.height >= DEEP).sort((a, b) => a.x - b.x);
   const out: CostlyGap[] = [];
-  let end = -Infinity;
+  let end = -Infinity, start = -Infinity;
   // (a lip's top: of the pieces that end right at the gap, never of a thing standing on the ground near it)
   const lip = (x: number, side: (q: Platform) => number) => Math.min(...earth.filter((q) => Math.abs(side(q) - x) < 3).map((q) => q.y));
   for (const q of earth) {
-    if (Number.isFinite(end) && q.x - end >= GAP_MIST.least) {
-      const g = { x0: end, x1: q.x, yl: lip(end, (b) => b.x + b.width), yr: lip(q.x, (b) => b.x) };
+    const open = Number.isFinite(end) && q.x - end >= GAP_MIST.least, last = out[out.length - 1];
+    // (the ground after the last gap ends here: how far that gap may run on behind it)
+    if (open && last && last.x1 === start) last.ur = Math.min(GAP_MIST.under, end - start);
+    if (open) {
+      const g = { x0: end, x1: q.x, yl: lip(end, (b) => b.x + b.width), yr: lip(q.x, (b) => b.x), ul: Math.min(GAP_MIST.under, end - start), ur: GAP_MIST.under };
       const free = stage.waterY === undefined ? 0 : (stage.safeWater ?? []).reduce((n, s) => n + Math.max(0, Math.min(s.x1, g.x1) - Math.max(s.x0, g.x0)), 0);
       if (free <= (g.x1 - g.x0) / 2) out.push(g);
     }
+    if (open || !Number.isFinite(end)) start = q.x;
     end = Math.max(end, q.x + q.width);
   }
   return out;
 }
 
 /** the line the mist hangs from at x (world y): the higher lip's, easing to the lower one's by its side (straight, so it is one slant) */
-export function mistLine(g: CostlyGap, x: number): number {
+export function mistLine(g: Pick<CostlyGap, 'x0' | 'x1' | 'yl' | 'yr'>, x: number): number {
   const low = Math.max(g.yl, g.yr), high = Math.max(Math.min(g.yl, g.yr), low - GAP_MIST.rise);
   const u = (x - g.x0) / (g.x1 - g.x0), toLow = g.yr >= g.yl ? u : 1 - u;
   return high + (low - high) * Math.min(1, Math.max(0, (toLow - (1 - GAP_MIST.ease)) / GAP_MIST.ease));
@@ -124,7 +128,7 @@ export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly P
   let p: HTMLCanvasElement | null = null;
   const quality = ctx.imageSmoothingQuality;
   for (const g of known.gaps) {
-    const x0 = Math.max(view.x0, g.x0 - GAP_MIST.under), x1 = Math.min(view.x1, g.x1 + GAP_MIST.under);
+    const x0 = Math.max(view.x0, g.x0 - g.ul), x1 = Math.min(view.x1, g.x1 + g.ur);
     if (x1 <= x0 || Math.min(mistLine(g, g.x0), mistLine(g, g.x1)) + GAP_MIST.from >= view.y1) continue;
     p ??= pic(light.a, light.b, light.k);
     if (!p) return;

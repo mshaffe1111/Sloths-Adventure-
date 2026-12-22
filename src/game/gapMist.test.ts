@@ -15,7 +15,7 @@ const bank = (x: number, w: number, y: number, extra: Partial<Platform> = {}): P
 
 test('a gap with no ground under it, between two banks: found on the toys as they are laid', () => {
   const hall = layDirect(threadFixtureLevel(HALL_TOY), hallToyLayout('normal'), 'normal');
-  assert.deepEqual(costlyGaps(hall.platforms, hall), [{ x0: MOOD_ROW.gap[0], x1: MOOD_ROW.gap[1], yl: MOOD_ROW.floor, yr: MOOD_ROW.floor }]);
+  assert.deepEqual(costlyGaps(hall.platforms, hall), [{ x0: MOOD_ROW.gap[0], x1: MOOD_ROW.gap[1], yl: MOOD_ROW.floor, yr: MOOD_ROW.floor, ul: GAP_MIST.under, ur: GAP_MIST.under }]);
 });
 
 test('water that costs a heart is misted; a pool he is set back from is not, and neither is a dry gap on Easy, where the fall is soft', () => {
@@ -34,9 +34,14 @@ test('water that costs a heart is misted; a pool he is set back from is not, and
 test('ground under the gap, however deep, is ground: no mist; a bough, a chair or a crack in the floor makes no gap', () => {
   assert.deepEqual(costlyGaps([bank(0, 500, 900), bank(500, 300, 1200), bank(800, 500, 900)], {}), []);
   assert.deepEqual(costlyGaps([bank(0, 500, 900), bank(510, 500, 900)], {}), []);
-  const over = [bank(0, 500, 900), bank(800, 500, 900), bank(580, 120, 880, { height: 24 }), bank(470, 28, 870, { art: 'kit' } as Partial<Platform>)];
-  assert.deepEqual(costlyGaps(over, {}), [{ x0: 500, x1: 800, yl: 900, yr: 900 }], 'and a pot by the lip does not raise it');
+  const over = [bank(0, 500, 900), bank(800, 500, 900), bank(580, 120, 880, { height: 24 }), bank(430, 28, 870, { art: 'kit' } as Partial<Platform>)];
+  assert.deepEqual(costlyGaps(over, {}), [{ x0: 500, x1: 800, yl: 900, yr: 900, ul: GAP_MIST.under, ur: GAP_MIST.under }], 'and a pot by the lip does not raise it');
   assert.equal(costlyGaps([bank(0, 500, 900, { art: 'kit' } as Partial<Platform>), bank(800, 500, 900, { art: 'kit' } as Partial<Platform>)], {}).length, 1, 'ground made of cake is ground');
+});
+
+test('it runs on behind the ground either side, but never out past a narrow pier into the gap beyond', () => {
+  const [a, b] = costlyGaps([bank(0, 500, 900), bank(700, 50, 900), bank(950, 500, 900)], {});
+  assert.deepEqual([a.ul, a.ur, b.ul, b.ur], [GAP_MIST.under, 50, 50, GAP_MIST.under]);
 });
 
 test('it hangs from the lip he steps off, eases to the lower lip by the far side, and is near full 70 px down', () => {
