@@ -1486,10 +1486,8 @@ export function drawPennant(ctx: CanvasRenderingContext2D, x: number, ground: nu
   return true;
 }
 
-/** the golden afternoon (5-1 to 5-3), the dusk and the misty violet twilight: a wash over the whole view, never night */
-export function drawW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: number, mood: 'gold' | 'dusk' | 'twilight', t: number) {
-  const L = w5LightFor(ctx, mood);
-  ctx.save();
+/** the sun's glow and the wash, laid over whatever is there */
+function layW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: number, L: ReturnType<typeof w5LightFor>) {
   if (L.sun) {
     // the low sun from the upper left: a warm glow screened over the view (it lightens and warms, never muddies the lilac)
     ctx.globalCompositeOperation = 'screen';
@@ -1498,6 +1496,67 @@ export function drawW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: numbe
   }
   // (the wash runs from the top left corner to (0.4 vw, vh))
   fillView(ctx, L.wash, vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
+}
+/**
+ * The edge vignette, the glow and the wash as two small pictures, both smooth, stretched once each: what the three leave of the picture under
+ * them (`keep`, multiplied in) and what they add to it (`add`). Each of the three only scales a pixel and adds to it, so the three in a row
+ * are one scaling and one adding: laid on black they leave the added part alone, and laid on white that and the scaling, colour by colour.
+ * With no sun (dusk, twilight) the two left are plain layers: one picture of both (`add` alone, laid as it is).
+ */
+let w5Two: { keep: HTMLCanvasElement | null; add: HTMLCanvasElement; key: string } | null = null;
+function w5LightTwo(under: { pic: HTMLCanvasElement; key: string }, mood: 'gold' | 'dusk' | 'twilight', vw: number, vh: number) {
+  const { width: w, height: h } = under.pic, key = `${under.key}|${mood}|${w}x${h}`;
+  if (w5Two && w5Two.key === key && !canvasLost(w5Two.keep, 'w5 light') && !canvasLost(w5Two.add, 'w5 light')) return w5Two;
+  // (the last view's or mood's are let go first)
+  if (w5Two) for (const cv of [w5Two.keep, w5Two.add]) if (cv) cv.width = cv.height = 0;
+  w5Two = null;
+  const on = (back: string | null) => {
+    const cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = h;
+    const g = cv.getContext('2d');
+    if (!g) return null;
+    if (back) {
+      g.fillStyle = back;
+      g.fillRect(0, 0, w, h);
+    }
+    g.drawImage(under.pic, 0, 0);
+    g.save();
+    g.scale(w / vw, h / vh);
+    layW5Light(g, vw, vh, w5LightFor(g, mood));
+    g.restore();
+    return { cv, g };
+  };
+  if (mood !== 'gold') {
+    const both = on(null);
+    return both && (w5Two = { keep: null, add: both.cv, key });
+  }
+  const add = on('#000'), keep = on('#fff');
+  if (!add || !keep) return null;
+  keep.g.globalCompositeOperation = 'difference';
+  keep.g.drawImage(add.cv, 0, 0);
+  return (w5Two = { keep: keep.cv, add: add.cv, key });
+}
+
+/** the golden afternoon (5-1 to 5-3), the dusk and the misty violet twilight: a wash over the whole view, never night. `under`: the view's
+ *  edge vignette, left out of this frame for the light to carry (scenery.ts takeVignetteUnder) */
+export function drawW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: number, mood: 'gold' | 'dusk' | 'twilight', t: number, under: { pic: HTMLCanvasElement; key: string } | null = null) {
+  const L = w5LightFor(ctx, mood), two = under && w5LightTwo(under, mood, vw, vh);
+  ctx.save();
+  if (two) {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'low';
+    if (two.keep) {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(two.keep, 0, 0, vw, vh);
+      ctx.globalCompositeOperation = 'lighter';
+    }
+    ctx.drawImage(two.add, 0, 0, vw, vh);
+    ctx.globalCompositeOperation = 'source-over';
+  } else {
+    if (under) ctx.drawImage(under.pic, 0, 0, vw, vh);
+    layW5Light(ctx, vw, vh, L);
+  }
   if (L.beam) {
     // long, soft sunbeams slanting down through the canopy (one gradient, laid at each beam at the fill, running (0.35 vh, vh) along it)
     ctx.globalCompositeOperation = 'lighter';
