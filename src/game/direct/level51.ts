@@ -124,13 +124,15 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
       petals: [petal(at(400), y)],
     };
   });
-  road('2b the orchids, and the bough over them', 880, -90, (at, y) => {
+  // (the first orchid far enough on that the two lines before this one have been read: the page plays, 12-22)
+  road('2b the orchids, and the bough over them', 1260, -90, (at, y) => {
     const top = y - 160;
     return {
-      floors: [ground(at(0), at(880), y), bough(at(70), at(780), top)],
-      shyOrchids: shy([at(500), y], [at(640), y], [at(770), y]),
-      says: [{ x: at(420), text: LINES_51.shy, story: 'Dot' }],
-      petals: [petal(at(200), top), petal(at(370), top), petal(at(540), top), petal(at(710), top), petal(at(570), y)],
+      floors: [ground(at(0), at(1260), y), bough(at(70), at(1160), top)],
+      shyOrchids: shy([at(860), y], [at(1000), y], [at(1130), y]),
+      says: [{ x: at(730), text: LINES_51.shy, story: 'Dot' }],
+      petals: [petal(at(200), top), petal(at(480), top), petal(at(760), top), petal(at(1040), top), petal(at(560), y), petal(at(930), y)],
+      flags: [f(at(330), y)],
     };
   });
   // (the last one on its own, a step further down)
