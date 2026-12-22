@@ -6,8 +6,10 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 
 ## Live
 - **0.10.17 MERGED by Matt 10:30 PM 12-21** (his word 10:26 PM: "Let's do a push."): PR #94, main db5991b365c2410e8af774c5fe2ec930d96f5807, its files exactly the release
-  branch's. Publish run 50963615280, APK run 50963615159. NOT CONFIRMED LIVE YET: see the log's last line.
-- World 3: 9 of 9. World 4: 8 of 9 with 0.10.17 (4-9 left). Matt's test link EnK5 = the same build.
+  branch's. Publish run 50963615280, APK run 50963615159. LIVE, CHECKED 11:15 PM: Publish 32 of 32 jobs
+  green, gh-pages 1c69ea61e ("Publish db5991b") holds 0.10.17, its pages deployment succeeded, APK v0.10.17-62 on Releases (the site itself cannot
+  be opened from here).
+- World 3: 9 of 9. World 4: 8 of 9 (4-9 left). Matt's test link EnK5 = the same build.
 - KNOWN IN 0.10.17: 4-7's wayside line can be cut by the first climb tip and come back once (engine queue).
 
 ## Matt's rulings (standing)
@@ -64,7 +66,6 @@ t-art-w5props 075224679 | t-eng-midplay-b c80f5c563 | t-eng-midcast-b 4b3c39eb7 
 ## Waiting on Matt
 - PARKED: main still carries the pre-12-03 CLAUDE.md, laws hook and lead notes; the current ones ride in with a release, docs only, on his word.
 - Pictures shown, no word back (none needed): 5-1's props (8:19 PM), 4-9's tower top (8:40 PM), the climb fix (9:09 PM); 5-1's words (8:03 PM).
-- His handoff doc (artifact Y664eSHsuhSWhwQAq52pVa) says 0.10.7: brought current once 0.10.17 is confirmed live.
 
 ## Engine queue
 a story line must not start when a first-time lesson is due inside its read time, and the card timers
@@ -80,7 +81,7 @@ updraft-top HUD overlap; netting frames art repack; 4-2 tapped wind-line drop; D
 in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7 Normal 0/40 every tier on base.
 
 ## Scoreboard (levels live / hours per level / dollars per level), written 3:18 PM 12-21
-- Live on the new maker: World 3 9 of 9; World 4 8 of 9 once 0.10.17 is out (4-9 left).
+- Live on the new maker: World 3 9 of 9; World 4 8 of 9 (4-9 left).
 - WORLD 4, dollars per level (REPORTED: a helper read the platform's own cost figure for 116 sessions since 12-11; 10 had none yet;
   full tables reference/archive/status/scoreboard-w4-2026-12-21.md). Lanes naming one stage: 4-1 $113, 4-2 $117, 4-3 $358, 4-4 $158,
   4-5 $147, 4-6 $108, 4-7 $220, 4-8 $183, 4-9 $201 so far = $1,606, about $178 a level. Plus World 4's shared engine $228, its
@@ -102,3 +103,4 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
 - 10:41 PM: 0.10.17 publishing: the APK job done, 12 of 31 Publish jobs green, none red. THE LEAD'S JOINED RUN (553a168b8 + 4547ea988; not the vault), a look
   ahead for 4-9: 1,202 tests of the first batch 0 red, gen2/game.test green (1,560 s), 380 of the other 823 files done, 0 red; still going.
   4-9's line does not slow the tests (easyMode.test 246 s on 0.10.17, 257 s joined).
+- 11:16 PM: 0.10.17 CONFIRMED LIVE (above). His handoff doc's top part brought current (0.10.9 to 0.10.17 added; next is 4-9, then 5-1).
