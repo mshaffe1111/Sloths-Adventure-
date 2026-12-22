@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: past a band end the mist fades with no hard step, along an uneven edge, and is whole at the end itself
+ok 1 - past a band end the mist fades with no hard step, along an uneven edge, and is whole at the end itself
+  ---
+  duration_ms: 16.675283
+  type: 'test'
+  ...
+# Subtest: the band's middle draws as today and its soft ends lie wholly past its ends, over the rock
+ok 2 - the band's middle draws as today and its soft ends lie wholly past its ends, over the rock
+  ---
+  duration_ms: 120.060646
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 555.533175
+EXIT 0

@@ -11,9 +11,10 @@ RED  a wall that runs on down past its ledge: 2 of spireWays | error: 'the wall 
 RED  a ledge cut at a wall: 4 of spireWays | error: |-
 RED  a hair of the wall's front down its edge: 2 of spireWays | error: |-
 RED  the climbed rings drawn in play: 2 of spireWays | error: |-
-RED  the slices laid flat (no lift): 2 of spireMoves | error: "half way: the foot 18.5 px from the ledge's top (5.2, 6.9, 9.0, 9.0, 11.2, 13.6, 13.6, 15.9, 18.5, 18.5, 21.0, 23.9, 23.9, 26.5, 29.4, 29.4, 32.1, 35.2, 35.2, 36.2, 37.3)"
+RED  a picture lifted 1.5 px at the rim alone: 1 of spireMoves | error: "half way: the foot -1.0 px from the ledge's top in one px of 202 (-1.53 to 0.19)"
 RED  a ladder that stops short of the ledge it leads to: 2 of spireWays | error: 'the climb at 1720 drawn 761.6196483410317..1227.8927692202783, its ledges at 682 and 1222'
 RED  the feet left out: 4 of spireWays | error: 'the wall at 1740: 3 shaft, 0 foot, 4 cap pieces drawn'
 RED  a wall with no side: 2 of spireWays | error: 'the wall at 1740, side on: 0 side, 2 cap and foot pieces'
 RED  the backdrop's foot bare: 2 of spireWays | error: "ring 1, 440x952: the backdrop's foot (1472) bare at 4"
 RED  a ledge whose end stone begins too soon: 1 of spireWays | error: '70: ends with its end stone'
+RED  the slices laid flat (no lift): 2 of spireMoves | error: "half way: the foot 18.1 px from the ledge's top in one px of 202 (5.31 to 37.28)"

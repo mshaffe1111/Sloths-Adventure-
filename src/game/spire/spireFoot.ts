@@ -34,15 +34,16 @@ export const FOOT_MIST = {
   ] as readonly CloudRow[],
   /** the bank goes over to this from `from` (world px under its top) to its foot, there this strong */
   dusk: { rgb: '58, 70, 100', from: 70, alpha: 0.78 },
-  /** the far bank (drawFarCloud): its size on this one's, its colour over it, how far over the backdrop's foot it is solid (world px), and how
+  /** the far bank (drawFarCloud): its size on this one's, its colour over it (how much at its top and its foot), how far over the backdrop's foot it is solid (world px), and how
    *  much of the turn it goes by with (the near painted strip's, scenery.ts) */
-  far: { size: 0.62, rgb: '92, 88, 118', alpha: 0.4, over: 26, turn: 0.42 },
+  far: { size: 0.62, rgb: '92, 88, 118', alpha: [0.38, 0.62], over: 26, turn: 0.42, /** on down a tall view the bank is laid again this far under itself (world
+   *  px), its puffs over the last one's foot */ again: 210 },
   /** how fast the cloud drifts by itself (world px/s) */
   drift: 5,
 } as const;
 const W = GORGE_ART.mist.w * FOOT_MIST.scale, H = GORGE_ART.mist.h * FOOT_MIST.scale;
 
-interface Bank { pic: Pic; /** solid from this far under its top (world px) */ solid: number; /** its last row's colour */ foot: string; /** the far one, smaller and in the evening's haze, and its last row's colour */ far: Pic; farFoot: string }
+interface Bank { pic: Pic; /** solid from this far under its top (world px) */ solid: number; /** its last row's colour */ foot: string; /** the far one, smaller and in the evening's haze */ far: Pic }
 let bank: Bank | null = null;
 
 /** start loading the bank's picture (once) */
@@ -81,6 +82,15 @@ function theBank(): Bank | null {
       g.restore();
     }
   }
+  // (the far bank, taken before the dusk goes over this one: its own haze is thinner toward its foot, so its puffs carry on down the view)
+  const A = F.far, far = canvas(w * A.size, h * A.size), f = far.getContext('2d', { willReadFrequently: true })!, haze = f.createLinearGradient(0, 0, 0, far.height);
+  f.imageSmoothingQuality = 'high';
+  f.drawImage(cv, 0, 0, far.width, far.height);
+  haze.addColorStop(0, `rgba(${A.rgb}, ${A.alpha[0]})`);
+  haze.addColorStop(1, `rgba(${A.rgb}, ${A.alpha[1]})`);
+  f.globalCompositeOperation = 'source-atop';
+  f.fillStyle = haze;
+  f.fillRect(0, 0, far.width, far.height);
   const D = F.dusk, dusk = g.createLinearGradient(0, D.from * k, 0, h);
   dusk.addColorStop(0, `rgba(${D.rgb}, 0)`);
   dusk.addColorStop(1, `rgba(${D.rgb}, ${D.alpha})`);
@@ -91,14 +101,8 @@ function theBank(): Bank | null {
   let R = 0, G = 0, B = 0;
   for (let i = 0; i < last.length; i += 4) { R += last[i]; G += last[i + 1]; B += last[i + 2]; }
   const solid = solidRow(px, w, read) / k;
-  const A = F.far, near = [R / w, G / w, B / w], haze = A.rgb.split(',').map(Number), far = canvas(w * A.size, h * A.size), f = far.getContext('2d')!;
-  f.imageSmoothingQuality = 'high';
-  f.drawImage(cv, 0, 0, far.width, far.height);
-  f.globalCompositeOperation = 'source-atop';
-  f.fillStyle = `rgba(${A.rgb}, ${A.alpha})`;
-  f.fillRect(0, 0, far.width, far.height);
-  const rgb = (c: number[]) => `rgb(${c.map(Math.round).join(', ')})`;
-  bank = { pic: pic(cv), solid, foot: rgb(near), far: pic(far), farFoot: rgb(near.map((c, i) => c * (1 - A.alpha) + haze[i] * A.alpha)) };
+  const rgb = (c: number[]) => `rgb(${c.map(Math.round).join(', ')})`, near = [R / w, G / w, B / w];
+  bank = { pic: pic(cv), solid, foot: rgb(near), far: pic(far) };
   return bank;
 }
 
@@ -142,11 +146,15 @@ export function drawSpireFoot(ctx: CanvasRenderingContext2D, s: SpireSpec, camX:
 export function drawFarCloud(ctx: CanvasRenderingContext2D, camX: number, vw: number, vh: number, t: number, k: number, foot: number): void {
   const b = theBank(), A = FOOT_MIST.far, w = W * A.size, h = FOOT_MIST.h * A.size;
   if (!b) return;
-  const top = Math.round((foot - A.over - b.solid * A.size) * k) / k, tall = Math.min(h, vh - top), off = Math.round((((camX * A.turn + t * FOOT_MIST.drift * 0.5) % w) + w) % w * k) / k;
-  if (tall <= 0) return;
-  for (let x = -off; x < vw; x += w) {
-    const x0 = Math.max(0, x), x1 = Math.min(vw, x + w);
-    if (x1 > x0) ctx.drawImage(b.far, ((x0 - x) * b.far.width) / w, 0, ((x1 - x0) * b.far.width) / w, (tall / h) * b.far.height, x0, top, x1 - x0, tall);
+  const top0 = Math.round((foot - A.over - b.solid * A.size) * k) / k, u = b.far.width / w;
+  for (let n = 0; n < 6; n++) {
+    // (each lower bank its own place along, so no puff stands under itself)
+    const top = top0 + n * A.again, tall = Math.min(h, vh - top), off = Math.round((((camX * A.turn + t * FOOT_MIST.drift * 0.5 + n * 0.37 * w) % w) + w) % w * k) / k;
+    if (tall <= 0) return;
+    for (let x = -off; x < vw; x += w) {
+      const x0 = Math.max(0, x), x1 = Math.min(vw, x + w);
+      if (x1 > x0) ctx.drawImage(b.far, (x0 - x) * u, 0, (x1 - x0) * u, (tall / h) * b.far.height, x0, top, x1 - x0, tall);
+    }
+    if (top + h >= vh) return;
   }
-  if (top + h < vh) { ctx.fillStyle = b.farFoot; ctx.fillRect(0, top + h - 1 / k, vw, vh - top - h + 1 / k); }
 }

@@ -1,0 +1,124 @@
+TAP version 13
+# \# planted: the door at x 1825 (floor 1230) comes out at x 2128, not half a turn round (503 px) | the door at x 1825 (floor 1230): its far mouth at x 2128 stands on no floor
+# \# kid normal: through the door, the exit at 5.6 s
+# \# kid easy: through the door, the exit at 5.6 s
+# \# adult normal: through the door, the exit at 5.6 s
+# \# adult easy: through the door, the exit at 5.6 s
+# \# child normal: through the door, the exit at 12 s
+# \# child easy: through the door, the exit at 11.7 s
+# \# middle normal: through the door, the exit at 7.4 s
+# \# middle easy: through the door, the exit at 8.8 s
+# \# expert normal: through the door, the exit at 6.5 s
+# \# planted: the skill off, the kid ended shrine (rescued) at 13.4 s
+# Subtest: the transit: in, the half turn (the camera's middle eased from mouth to mouth), out; a dead end: in, the alcove, back out
+ok 1 - the transit: in, the half turn (the camera's middle eased from mouth to mouth), out; a dead end: in, the alcove, back out
+  ---
+  duration_ms: 1.767309
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine, a slide up in the door's mouth takes him through to the far mouth; a dead end puts him back; a flick there is a jump
+ok 2 - normal: in the real engine, a slide up in the door's mouth takes him through to the far mouth; a dead end puts him back; a flick there is a jump
+  ---
+  duration_ms: 74.107396
+  type: 'test'
+  ...
+# Subtest: normal: the kit check passes the toy, and the level check walks it through the door
+ok 3 - normal: the kit check passes the toy, and the level check walks it through the door
+  ---
+  duration_ms: 123.883947
+  type: 'test'
+  ...
+# Subtest: easy: in the real engine, a slide up in the door's mouth takes him through to the far mouth; a dead end puts him back; a flick there is a jump
+ok 4 - easy: in the real engine, a slide up in the door's mouth takes him through to the far mouth; a dead end puts him back; a flick there is a jump
+  ---
+  duration_ms: 13.371764
+  type: 'test'
+  ...
+# Subtest: easy: the kit check passes the toy, and the level check walks it through the door
+ok 5 - easy: the kit check passes the toy, and the level check walks it through the door
+  ---
+  duration_ms: 15.013365
+  type: 'test'
+  ...
+# Subtest: PLANT: the far mouth moved 200 px short of half a turn, off its floor: the kit check and the level check name the door
+ok 6 - PLANT: the far mouth moved 200 px short of half a turn, off its floor: the kit check and the level check name the door
+  ---
+  duration_ms: 17.944624
+  type: 'test'
+  ...
+# Subtest: the bots: kid normal goes through the door to the exit, with no rescue
+ok 7 - the bots: kid normal goes through the door to the exit, with no rescue
+  ---
+  duration_ms: 312.00552
+  type: 'test'
+  ...
+# Subtest: the bots: kid easy goes through the door to the exit, with no rescue
+ok 8 - the bots: kid easy goes through the door to the exit, with no rescue
+  ---
+  duration_ms: 122.650311
+  type: 'test'
+  ...
+# Subtest: the bots: adult normal goes through the door to the exit, with no rescue
+ok 9 - the bots: adult normal goes through the door to the exit, with no rescue
+  ---
+  duration_ms: 39.862883
+  type: 'test'
+  ...
+# Subtest: the bots: adult easy goes through the door to the exit, with no rescue
+ok 10 - the bots: adult easy goes through the door to the exit, with no rescue
+  ---
+  duration_ms: 33.735461
+  type: 'test'
+  ...
+# Subtest: the bots: child normal goes through the door to the exit, with no rescue
+ok 11 - the bots: child normal goes through the door to the exit, with no rescue
+  ---
+  duration_ms: 117.447018
+  type: 'test'
+  ...
+# Subtest: the bots: child easy goes through the door to the exit, with no rescue
+ok 12 - the bots: child easy goes through the door to the exit, with no rescue
+  ---
+  duration_ms: 63.825202
+  type: 'test'
+  ...
+# Subtest: the bots: middle normal goes through the door to the exit, with no rescue
+ok 13 - the bots: middle normal goes through the door to the exit, with no rescue
+  ---
+  duration_ms: 51.359696
+  type: 'test'
+  ...
+# Subtest: the bots: middle easy goes through the door to the exit, with no rescue
+ok 14 - the bots: middle easy goes through the door to the exit, with no rescue
+  ---
+  duration_ms: 78.076913
+  type: 'test'
+  ...
+# Subtest: the bots: expert normal goes through the door to the exit, with no rescue
+ok 15 - the bots: expert normal goes through the door to the exit, with no rescue
+  ---
+  duration_ms: 55.734237
+  type: 'test'
+  ...
+# Subtest: PLANT: DOOR_SKILL off, the kid never goes in: he does not reach the exit without a rescue
+ok 16 - PLANT: DOOR_SKILL off, the kid never goes in: he does not reach the exit without a rescue
+  ---
+  duration_ms: 132.235765
+  type: 'test'
+  ...
+# Subtest: the far face: farness 1 at its middle round the spire, 0 a quarter turn away and on the near side, the same one turn on; none with no far face
+ok 17 - the far face: farness 1 at its middle round the spire, 0 a quarter turn away and on the near side, the same one turn on; none with no far face
+  ---
+  duration_ms: 0.26919
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3116.188825
+EXIT 0

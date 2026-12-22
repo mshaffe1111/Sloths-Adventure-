@@ -33,7 +33,7 @@ class Cv {
   getContext() {
     const cv = this;
     return { drawImage(img: unknown, ...a: number[]) { cv.laid++; const d = a.length === 8 ? a.slice(4) : a; cv.log.push({ img, y0: cv.ty + d[1], y1: cv.ty + d[1] + d[3] }); },
-      clearRect() { cv.log = []; }, setTransform(...m: number[]) { cv.ty = m[5]; }, set globalAlpha(_v: number) {}, fillRect() {}, save() {}, restore() {}, scale() {}, createLinearGradient: () => ({ addColorStop() {} }), set fillStyle(_v: unknown) {},
+      clearRect() { cv.log = []; }, setTransform(...m: number[]) { cv.ty = m[5]; }, set globalAlpha(_v: number) {}, fillRect() {}, save() {}, restore() {}, scale() {}, createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), set fillStyle(_v: unknown) {},
       set globalCompositeOperation(_v: string) {}, set imageSmoothingQuality(_v: string) {},
       getImageData(_x: number, y0: number, w: number, h: number) {
         const d = new Uint8ClampedArray(w * h * 4).fill(240);

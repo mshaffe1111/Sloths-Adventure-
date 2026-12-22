@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: each piece is drawn at the world size the cut gives, and its file is in the build
+ok 1 - each piece is drawn at the world size the cut gives, and its file is in the build
+  ---
+  duration_ms: 237.424077
+  type: 'test'
+  ...
+# Subtest: the check refuses a face, a lip or a mist outside the world (planted)
+ok 2 - the check refuses a face, a lip or a mist outside the world (planted)
+  ---
+  duration_ms: 11.292173
+  type: 'test'
+  ...
+# Subtest: a lip's root end sits in rock at its height, never floating (planted)
+ok 3 - a lip's root end sits in rock at its height, never floating (planted)
+  ---
+  duration_ms: 6.28852
+  type: 'test'
+  ...
+# Subtest: the toys lay the gorge, the lip just over the creep's root, and the engine runs it on its three layers
+ok 4 - the toys lay the gorge, the lip just over the creep's root, and the engine runs it on its three layers
+  ---
+  duration_ms: 18.61801
+  type: 'test'
+  ...
+# Subtest: the mist's foot is read from its picture: its body's last dense row and that row's own white (ENG-W4 1b; the drawn check is tools/inspect/mistFoot.mjs)
+ok 5 - the mist's foot is read from its picture: its body's last dense row and that row's own white (ENG-W4 1b; the drawn check is tools/inspect/mistFoot.mjs)
+  ---
+  duration_ms: 0.599906
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1235.817382
+EXIT 0

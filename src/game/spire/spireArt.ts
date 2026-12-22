@@ -172,7 +172,7 @@ function bakeLipShade(): HTMLCanvasElement {
   return cv;
 }
 /** the lip's parts (world px): a cap's width and the middle's (it repeats); set from the paintings when they bake */
-const LIP = { cap: 24, mid: 240, /** the lip's solid top this far under the picture's top (its moss tufts stand over the floor line) */ top: 4 };
+export const LIP = { cap: 24, mid: 240, /** the lip's solid top this far under the picture's top (its moss tufts stand over the floor line) */ top: 4 };
 
 /**
  * The rock is baked ONCE a spire, as one band of whole wall tiles no taller than a phone's texture side (ROCK_BAND: 5 tiles, 3600 px at
@@ -432,7 +432,7 @@ export function belowRings(s: SpireSpec, centre: number, drawn: readonly SpireLe
 
 /** one ledge's slices, its near ones or its far ones (`back`: past the rock's edge), each cut where the lip picture's parts meet, so every
  *  stamp takes one stretch of the painting; `ox`, `oy`: the sheet's own left and top (device px) */
-function stampLedge(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, pl: SpireLedge, back: boolean, lim: number, shakeY: number, ox: number, oy: number): void {
+export function stampLedge(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, pl: SpireLedge, back: boolean, lim: number, shakeY: number, ox: number, oy: number): void {
   const R = s.r + s.depth, k = v.k, h = LEDGE_FACE.h * k, top = pl.y - v.camY - LIP.top, edge = Math.PI / 2;
   for (let side = back ? 0 : 2; side < (back ? 2 : 3); side++) {
     // (the back: its left part, then its right; the front in one)
