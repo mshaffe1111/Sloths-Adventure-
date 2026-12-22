@@ -1,0 +1,4 @@
+8-1 8-2 8-3 8-4 8-5 8-6 8-7 8-8 8-9 8-10 
+lock: 10/10 stages unchanged
+lock: gen2 gained verdicts and drops (not hashed): 8-1, 8-2, 8-3, 8-5, 8-6, 8-8, 8-9
+EXIT 0

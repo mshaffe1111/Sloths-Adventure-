@@ -38,7 +38,7 @@ import { metBarOf, routeBarOf, type MetBar, type RouteBar } from './routeBar.ts'
 import { postMoments } from './post.ts';
 import type { PostPiece } from './pieces/postPiece.ts';
 import { flagFurther, towerLead } from './gen2/tower.ts';
-import { vaultSide as vaultSideOf } from './vineTop.ts';
+import { VAULT, bareTop, vaultSide as vaultSideOf } from './vineTop.ts';
 import { carry as settleCarry, climbEnd, drawnOff, newSettle, settleStep } from './vineFeel.ts';
 import type { Mark } from './stageKit.types.ts';
 import { HelpLadder, setGrownSteps, LINE_UP_S, LINE_WAIT_S, takeHelpOnScreen, moveLine, pieceMoveLaid, rungLinesClear, rungSaid, setHelpLadder, stepPlan, stepsFor, STEP_CUT, STEP_LINE, type HelpAct, type Piece } from './helpLadder.ts';
@@ -1221,6 +1221,13 @@ export class GameEngine {
   private cheerX = 0;
   /** Seconds at the start of a stage / after a respawn where run input is ignored, so Pokey is dropped in standing still. */
   private inputGrace = 0.5;
+  /** off a climb's top to its one ledge (vaultDir): the bare side, while what his thumb kept from the climb is no push that way: a side held
+   *  since before the top (`held`) does not steer him, in the air or on the ledge, until it is let go or pressed anew, and a lean is no run
+   *  (InputEngine.onBareTop). Anything else he does ends it: a jump, a climb, a vine, a hit, a respawn, a door (offTopStep). ENG-VAULT */
+  private offTop: { bare: -1 | 1; held: boolean; n: number; x: number; y: number } | null = null;
+  /** the side held the climbing frame before, and the input's count of side presses then (inputEngine.ts sidePresses): what tells a push
+   *  made at the top from one held since before it */
+  private climbHeld: { side: -1 | 0 | 1; n: number } = { side: 0, n: 0 };
 
   // --- fight system (see fight.ts) ---
   /** the attack being played: which move, how far into it, which animals it has already hit */
@@ -1503,6 +1510,7 @@ export class GameEngine {
     this.clustersFreed = 0;
     this.hands = null;
     this.knocked = 0;
+    this.offTopEnd();
     const st = this.currentStage;
     // the stage's beats (beat.ts, clock.ts): every hazard on a beat reads them; the game's time is kept
     this.clock = beatClock(st.clocks ?? [], this.easy, this.clock.time());
@@ -2296,6 +2304,7 @@ export class GameEngine {
     this.input.inCover = !!this.proto?.watch && p.grounded && (this.proto.bushes ?? []).some((b) => !b.secret && !b.hanging && p.x > b.x + 10 && p.x < b.x + b.w - 10 && Math.abs(p.y - b.y) < 10);
     // on a trunk, a liana or a rope nothing carries him: what he does when he lets go is his own
     if (p.climbing || p.isVineSwinging || p.hanging) this.airDrive = newAirDrive();
+    if (this.offTop) this.offTopStep();
     // the glide leaf is gone the moment he lands or grabs anything
     if (p.grounded || p.climbing || p.isVineSwinging || p.hanging) {
       this.glideOpen = 0;
@@ -2757,6 +2766,8 @@ export class GameEngine {
         this.upIntent = 0;
         this.jumpBufferTimer = 0;
         this.climbAssist = 0.45;
+        // (caught at its very top, walked or jumped at from the ledge with up still held: he has climbed nothing, so the side he goes is meant)
+        this.climbHeld = { side: p.y <= nearTreeVine.topY + VAULT.over + 2 ? 0 : this.heldSide(), n: this.input.sidePresses ?? 0 };
       }
       // (the grab's little carry runs down even while up is held, and an explicit stop ends it: it used to be topped up to 0.25 s while
       // up was held, so he climbed 50 to 90 px past where the thumb stopped, polish report CT-4)
@@ -2869,15 +2880,19 @@ export class GameEngine {
         p.climbing = false;
         this.vineCooldownTimer = 0.35;
         this.lastReleasedVineId = nearTreeVine.id;
+        const vaultLean = this.input.state.jumpPressed ? this.input.state.jumpLean ?? 0 : 0;
         this.input.state.jumpPressed = false;
         // (the climb's own pace this frame, before the vault lifts him to its start: the drawn Pokey rolls on from both, vineFeel.ts)
         const climbVy = (p.y - was.y) / dt;
         const y0 = p.y;
-        p.y = nearTreeVine.topY - 12;
-        p.vy = -190;
+        p.y = nearTreeVine.topY - VAULT.over;
+        p.vy = -VAULT.up;
         // (with only up held, toward the side with more ledge at the top: he used to vault the way he faced, and walking back to a trunk
         // (4-3's, after the water threw him back) he faced away from the shelf and vaulted off its short end)
-        p.vx = (this.input.state.left ? -1 : this.input.state.right ? 1 : this.vaultSide(nearTreeVine, p.facing)) * 160;
+        // (a ledge on one side only and nothing to catch on the other: to the ledge, whatever side he held since before the top. A thumb
+        //  still running him left as the other flicked up, or one that leaned as it climbed, threw him off the bare side: ENG-VAULT. A push
+        //  or a flick that way made right here is meant, and takes him there)
+        p.vx = this.vaultDir(nearTreeVine, p.facing, vaultLean) * VAULT.out;
         settleCarry(this.vineSettle, 0, p.y - y0, 0, climbVy, p.vx, p.vy);
         p.grounded = true;
         p.jumpsLeft = 2;
@@ -2928,6 +2943,7 @@ export class GameEngine {
         sound.playJump();
       }
       if (p.climbing) climbEnd(this.vineSettle, p.x, p.y);
+      this.climbHeld = { side: this.heldSide(), n: this.input.sidePresses ?? 0 };
     } else {
       if (p.climbing && !nearTreeVine) {
         p.climbing = false;
@@ -3136,7 +3152,7 @@ export class GameEngine {
           const sleepy = this.drowsy > 0 && !(this.flightClear && !p.grounded);
           const speedMult = (p.activePowerUp === 'speed' ? 1.4 : 1.0) * (this.slowTimer > 0 ? 0.45 : 1) * (sleepy ? drowsySpeed(this.drowsy) : 1) * this.dragSpeed;
           let maxSpeed = PHYS.maxRun * speedMult * this.attackMoveMul();
-          const steer = this.inputGrace > 0 ? 0 : this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
+          const steer = this.inputGrace > 0 || this.offTop?.held ? 0 : this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
           // touch jump help: a second jump taken with nothing steering pushes him forward until he lands or the thumb takes over
           let dir: -1 | 0 | 1 = steer;
           let leaning = false;
@@ -6692,6 +6708,7 @@ export class GameEngine {
     p.vx = hold ? 0 : knockDir(p.x, p.facing, fromX) * 180;
     }
     this.airDrive = newAirDrive();
+    this.offTopEnd();
     this.camera.trauma = Math.min(1.0, this.camera.trauma + 0.5);
     sound.playPlayerHurt();
     buzz('hurt');
@@ -7190,6 +7207,7 @@ export class GameEngine {
     p.vy = 0;
     this.crumbledWhole();
     this.airDrive = newAirDrive();
+    this.offTopEnd();
     p.grounded = false;
     p.climbing = false;
     p.isVineSwinging = false;
@@ -7361,6 +7379,7 @@ export class GameEngine {
     p.vx = 0;
     p.vy = 0;
     this.airDrive = newAirDrive();
+    this.offTopEnd();
     p.grounded = false;
     p.climbing = false;
     p.isVineSwinging = false;
@@ -10060,6 +10079,7 @@ export class GameEngine {
       if (!d || !this.input.state.up || this.input.state.jumpPressed) return false;
       // (a dead end says nothing: its mouth's rock fall shows it, and Dot is quiet on this climb, World 4's mix 4-9)
       this.doorRun = { door: d, t: 0 };
+      this.offTopEnd();
     }
     const run = this.doorRun!;
     run.t += dt;
@@ -12068,6 +12088,41 @@ export class GameEngine {
    *  the same finder the generator's verdict reads; it sees a cleared vine's bough CLIMB_CLEAR px off, which this one did not until 11-13) */
   private vaultSide(v: Vine, facing: 1 | -1): 1 | -1 {
     return vaultSideOf(v, this.platforms, facing);
+  }
+
+  /** the side held now: -1 left, 1 right, 0 none */
+  private heldSide(): -1 | 0 | 1 {
+    return this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
+  }
+
+  /** which way the vault off the top of `v` goes (ENG-VAULT): the side he holds, or with none the side with more ledge (vaultSide); but
+   *  never off a bare side (vineTop.ts bareTop) he has only held since before the top: to the ledge then, and neither that side nor a
+   *  thumb's lean that way steers him off it (offTop). A side held toward the ledge runs him on along it as ever. `lean`: the lean of a
+   *  flick pressed this very frame */
+  private vaultDir(v: Vine, facing: 1 | -1, lean: -1 | 0 | 1): 1 | -1 {
+    const held = this.heldSide(), bare = v.field ? 0 : bareTop(v, this.platforms, this.vines);
+    this.offTopEnd();
+    if (bare === 0) return held || this.vaultSide(v, facing);
+    const anew = held === bare && (this.climbHeld.side !== held || this.climbHeld.n !== (this.input.sidePresses ?? 0));
+    if (anew || lean === bare) return bare;
+    this.offTop = { bare, held: held === bare, n: this.input.sidePresses ?? 0, x: this.player.x, y: this.player.y };
+    this.input.onBareTop?.(bare);
+    return bare === 1 ? -1 : 1;
+  }
+
+  /** each frame after a vault to a climb's one ledge: is what he kept from the climb still no push (offTop)? */
+  private offTopStep() {
+    const o = this.offTop!, p = this.player;
+    if (o.held && (this.heldSide() !== o.bare || (this.input.sidePresses ?? 0) !== o.n)) o.held = false;
+    // (moved 100 px or more in a frame: a respawn, a set-back, a door)
+    if (this.input.state.jumpPressed || p.climbing || p.isVineSwinging || p.hanging || p.netId !== undefined || p.swim || Math.hypot(p.x - o.x, p.y - o.y) >= 100) return this.offTopEnd();
+    o.x = p.x;
+    o.y = p.y;
+  }
+  private offTopEnd() {
+    if (!this.offTop) return;
+    this.offTop = null;
+    this.input.onBareTop?.(0);
   }
 
   /** one particle, from the pool; past the cap the oldest is reused, so a frame never holds more than MAX_PARTICLES */
