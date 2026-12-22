@@ -1,8 +1,8 @@
 # ENG-W5D: 5-3's pieces, the feast at bug size
 
-**STATE:** all nine pieces and LET IT BREAK built, tested, pushed. **Final code head 3ad3d6aaf9472c0bf09121ff1c28f120fcefd726**; later commits hold only stills,
-logs and this page. The touched test files are still running.
-**EXACT NEXT STEP:** finish the 422 touched test files at this head; then check ENG-W5T's one-heart set-back makes the cookies whole.
+**STATE:** all nine pieces and LET IT BREAK built, tested, pushed. **Final code head 25e3524915d42448a390e8170f363914e5b8275c**; later commits hold only stills,
+logs, this page and two tests (8137ae600, ad6bca3e9). J4 (262b76e18) is merged in. The touched test files are still running.
+**EXACT NEXT STEP:** finish the 477 touched test files at this head.
 
 ## For the level builder (read first): each piece, one row of data, its limits, what must never be set
 All are rows on a `DirectLayout` beat (`w5Feast.ts` FeastBeat, laid by `layFeast`, checked by `feastFaults`: a bad row THROWS and says why).
@@ -33,18 +33,19 @@ Heights are the y of a top; `x` is a middle unless it says x0..x1. Never change 
   more: he comes off them with the leaf open and sails over a shorter one, under the table (DIRECT-53, REPORTED: 420 was too short on Normal).
 - **Icing** `icing: [{ pts: [{x,y}, ...] }]`: a slide, 4-7's rules (32 degrees at most, a floor meeting both ends; finish with a level stretch).
 - **Far table** `farTable: [{ kind: 'teapot', x: 500, floor: 1000, h: 340 }]` (fork, spoon, teapot, cup, cakes): never a floor. It stands behind the cloth or
-  cake laid under it by itself, a slope too, and takes the colour of the sky being played; `floor` counts only where the feast laid no ground.
+  cake laid under it by itself, a slope too, goes down out of sight by a real drop, and takes the colour of the sky being played; `floor` counts only where the feast laid no ground.
+- **Lessons a level takes as known** `known: ['soft', 'pads']` (top of the layout; any World 5 lesson of w5Kit.ts W5_TEACH): Dot leaves them unsaid there; a wrong name throws.
 Lessons (jelly, cookie, shell) come by themselves as the first of each comes into view.
 
-## The bar, all at 3ad3d6aaf (counts copied from logs/)
+## The bar, all at 25e352491 (counts copied from logs/)
 | bar line | result | log |
 |---|---|---|
-| toys 5-65..5-69 and 5-96 x every bot x both settings x seeds 1-12 | `COUNTS` summed over 24 slices: runs 648 bad 0 (bad = no clean shrine, a life, a heart, a rescue, or a sniff in the air; on 5-96 Normal a life lost to the drop is counted, not bad: kid 3, child 9, middle 7, adult 0, expert 0 over 12 runs each; Easy 0) | toybar-seeds1-12 |
-| the lock against 8b4c8a2d0 | `COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0` | lock-diff |
-| drawcheck, six toys, both ways | `played 12 of 12 asked`, `PASS (259 s)`; the whole frame: 29 to 44 pictures upright, 41 to 59 sideways (limit 400); 3.5 to 5.4 screens (limit 7.5); 0 gradients | drawcheck-toys |
+| toys 5-65..5-69 and 5-96 x every bot x both settings x seeds 1-12 | `COUNTS` summed over 24 slices: runs 648 bad 0 (bad = no clean shrine, a life, a heart, a rescue, or a sniff in the air; on 5-96 Normal a fall into the drop is counted, not bad: hearts over 12 runs each: kid 4, child 14, middle 10, adult 0, expert 0; no life; Easy 0) | toybar-seeds1-12 |
+| the lock against J4 262b76e18 | `COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0` | lock-diff |
+| drawcheck, six toys, both ways | `played 12 of 12 asked`, `PASS (264 s)`; the whole frame: 31 to 59 pictures (limit 400); 3.5 to 5.5 screens (limit 7.5); 0 gradients | drawcheck-toys |
 | tsc, generalitycheck | `tsc EXIT 0`; `26 literals, 26 known`, `PASS` | tsc-generality |
-| my tests (w5Feast 11, feastPlay 18, feastRow 7) | 36 pass, 0 fail (in the bar's own run at this head) | touched |
-| test files importing a file I touched, one process each | RUNNING at 11:20 AM | touched |
+| my tests (w5Feast 12, feastPlay 18, feastRow 7, feastReach 9, heldThumb 11, and w5Soft 12) | 69 pass, 0 fail | touched |
+| test files importing a file I touched, one process each | RUNNING at 12:28 PM (477 files). At the head before, 3ad3d6aaf: 418 of 422 pass; the 4 red (padRide, groundStack, zones, validate) red the same on the untouched base | touched |
 
 **Asked for by name (feastPlay.test.ts, the real engine, Normal and Easy together):**
 - Jelly bridge from every start speed (0 to 285, walking, hopping, thumb on and off): 240 runs, 240 over, 0 fell between two.
@@ -53,6 +54,11 @@ Lessons (jelly, cookie, shell) come by themselves as the first of each comes int
 - LET IT BREAK: 96 falls: 56 over, 28 steered away and back on the ledge, 12 with a foot still on the ledge as it went; 116 tries without the drop, 0 over.
 - ROOM-RESTART: `newFeast(row)` twice is equal; restartRoom in the middle of a wobble, sniff, throw, crack or breath equals a fresh start for 3600 frames; a room he is not in,
   restarted on every frame, changes nothing of his (ENG-W5JOIN's find; red first).
+- A fall off that run costs what World 5's drops cost (ENG-W5T): one heart, back on the ledge before it, every cookie whole.
+- THE HELD THUMB (heldThumb.test.ts, through the game's own touch input; each red first): after a sniff, a soft seat, a trap chair, at Meeca's trunk and on 7-4's slide a finger
+  still held still counts; 48 World 5 toys on both settings, held right and slid down: no beat of any lane forgets it.
+- THE REAL-REACH SEARCH (feastReach.test.ts): every feast toy to its shrine, nothing missed, no trap, both settings. On 5-3 itself (t-direct-53 b8ab1e382 with this code)
+  w5RealReach passes whole; it stopped at x 18997 before.
 - The run over a real drop: back up to a ledge 218 px over it 0 of 675 tries on each setting (at 180: 131 Normal, 209 Easy; the highest he gets is 195 and 214); off the ledge at
   any speed onto a cookie 40 of 40; on from every cookie with those behind gone 3 of 3.
 **Planted, each RED:** no wobble; no swell; the jelly never heaves; DROP_SKILL off; one bad row for each fault the maker names (w5Feast.test.ts).
@@ -60,17 +66,17 @@ Lessons (jelly, cookie, shell) come by themselves as the first of each comes int
 first); the gold sparks of bounce after bounce held four gradients a frame (drawcheck's limit is 2), so a jelly throws none.
 
 ## What changed
-- New: `w5Feast.ts` (rules :44-138, wobble :205, sniff :240, the drop's flight :269 and faults :319, a far thing's foot :356, rows :387, maker :445, the run over a real drop :541, no-strand :594, FeastPlay :676 with
+- New: `w5Feast.ts` (rules, the wobble, the sniff, the drop's flight, the far things' foot, the maker's faults, FeastPlay with
   `restartRoom`), `w5FeastArt.ts` (the ONE lookup), `w5FeastLook.ts`, `direct/feastHarness.ts`, three test files, `tools/engine/w5dtoybar.ts`, `w5dshoot.mjs`.
-- Hook lines, each marked ENG-W5D: lay.ts, w5Play.ts, w5Kit.ts, w5Lines.ts, dotTips.ts, threadFixtureStage.ts, firsttimer.ts (DROP_SKILL), engine.ts (`takeShown` tells the feast a line was shown; the throw, the sniff's
+- Hook lines, each marked ENG-W5D: lay.ts, w5Play.ts, w5Kit.ts, w5Lines.ts, dotTips.ts, threadFixtureStage.ts, firsttimer.ts (DROP_SKILL), realReach.ts (the feast's three moves, a wait at a stump, a floor under jellies is buried), engine.ts (`giveBackThumb`, `takeShown` tells the feast a line was shown; the throw, the sniff's
   hold and lean, no cap's rim or sparks on a piece with its own art, Dot's card clear of the jellies).
 - Beyond the brief's list, small: `types.ts` Platform.throwV / swellV, read by levelCheck.ts and flowerReach.ts (without them the level check calls the cake cliff unreachable);
   mossSlide.ts `look` and mossPiece.ts (an icing run is not drawn as moss); a sheet getter in w5Art.ts and puzzleArt.ts.
-- At the join: 5-9's rooms take the feast by one line in W5Play's constructor, `if (this.feast) this.roomPieces.push(this.feast);`. Not tried in a real room here: this branch has none.
+- 5-9's rooms take the feast by one line in W5Play's constructor (ENG-W5JOIN's).
 
-## Pictures (98, 390x844 and 844x390 at 2x, `no page errors` on all fourteen runs), looked at one by one
-(feast, feast-gold and sniff shot at 24902ea51; cookies at a9b13923f; hill after the cake fix; jelly at f4422f2f7; cookierun as committed at 3ad3d6aaf, toy limits aside: nothing they show has changed since.)
-pics-jelly, pics-hill, pics-cookies, pics-sniff, pics-feast, and pics-feast-gold (the feast under 5-3's sky) and pics-cookierun. To play: `npx vite`, then `?fixture=jelly`, `hill`, `cookies`, `sniff`, `feast`, `cookierun`.
+## Pictures (104, 390x844 and 844x390 at 2x, `no page errors` on every toy run)
+(cookies, feast, cookierun and 5-3-shade at the final look; feast-gold and sniff at 24902ea51 and hill, jelly before that: older shade in their recesses.)
+pics-jelly, pics-hill, pics-cookies, pics-sniff, pics-feast, and pics-feast-gold (the feast under 5-3's sky), pics-cookierun and pics-5-3-shade. To play: `npx vite`, then `?fixture=jelly`, `hill`, `cookies`, `sniff`, `feast`, `cookierun`.
 **What looks rough:** every look but the beetle and the sniff cakes is a stand-in. Sugar is little cakes, the cookie a lace plate, jelly the glow mushroom's cap, the ribbon a strip of
 cloth, the far fork and spoon lanterns. The tablecloth's folds repeat like wallpaper (clothFace is the cure). Dot is dark while she tugs (the night tints her there;
 the guide's own Dot glows). The dark squares at a pit's corners are ENG-STEPFOOT's.
@@ -80,7 +86,11 @@ the guide's own Dot glows). The dark squares at a pit's corners are ENG-STEPFOOT
 standing behind the ground they are over. 3. The cookie's card comes down as it breaks. 4. A pit under a cookie has a shadowed back wall, also while its floor is under the screen.
 5. The first laugh could be lost (DIRECT-53's real plays): bumping a cake and jumping used up "Pokey. No." unsaid. A sniff's line now counts only when Dot's guide reports
 it shown (`guideShown.ts`, the game's own rule: its card up 1.5 s); else the next cake says it again. Both red first, both settings (feastPlay.test.ts, the sniff).
-6. Painted far things will take the played sky's colour too (w5FeastArt.ts `haze`): paint them in plain colours.
+6. Painted far things will take the played sky's colour too (w5FeastArt.ts `haze`): paint them in plain colours. By a real drop they dip out of sight behind the ledge.
+   (A cloth hung under them was tried and thrown out: it made the drop look like solid table.)
+7. The recesses' flat dark box is now their own cake or cloth in a soft warm shade, deepest under the lip: one baked picture where the flat fill was. Shot on 5-3 itself: pics-5-3-shade.
+8. A THUMB STILL HELD WAS FORGOTTEN after a sniff (DIRECT-53), and after every beat that takes his steering. Cured in one place, engine.ts `giveBackThumb`: what a step takes of what he holds is given
+   back as the frame ends. LIVE ON MAIN db5991b36 today: 5-M (its trap chairs, and sliding away from a carving trunk: 0 px) and 7-4 (no steering on the slide till he lifts).
 
 ## OWED
 1. **Paint**, dropped in by name in `w5FeastArt.ts` (FEAST_ATLAS): cubeA/B, cream, jellyA/B/C, jellyBig 240x96, cookie + cookieCrack1/2, crumbA/B/C, icingTop, beetleA/B, ribbonBow/Mid/Tail,
@@ -90,4 +100,4 @@ it shown (`guideShown.ts`, the game's own rule: its card up 1.5 s); else the nex
 3. **Dot's card:** `fly` waits behind any card already up; in 5-69 the cookie line held it till he was on the slope. In 5-3 keep the 8 s before the drop free of lines.
 
 ## Hours
-From 9:27 AM ET. Still open at 11:20 AM.
+From 9:27 AM ET. Still open at 12:28 PM: the first hash was done at 11:53 AM, the rest is what the lead and DIRECT-53 asked after it.

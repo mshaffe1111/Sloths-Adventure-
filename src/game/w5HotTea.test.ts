@@ -21,6 +21,7 @@ import { POUR, pourCycle, RUDE_LINES } from './w5Rude.ts';
 import fs from 'node:fs';
 import { TEA_COLORS } from './w5RudeLook.ts';
 import { engineGuideLine } from './dotLines.ts';
+import { emptyGuideView } from './dotGuideView.ts';
 import type { RudePlay } from './w5RudePlay.ts';
 
 const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
@@ -56,6 +57,18 @@ test('hot: one heart on Normal and he goes on, no sit on top; on Easy only the s
   assert.deepEqual([a.hearts, a.sat, a.free > 6], [1, false, true]);
   assert.deepEqual([b.hearts, b.sat], [0, true]);
   assert.deepEqual([c.hearts, c.sat], [0, true]);
+});
+test('Dot is told it was tea, so her line can name it (wayside.ts HurtWay.by); any other hurt after it names nothing', () => {
+  on(road(true), 'normal', () => {
+    const sim = play(), hp = sim.p.hp, by = () => sim.e.guideView(emptyGuideView()).hurtBy;
+    sim.stand(1000, 900);
+    for (let i = 0; i < 30 * 14 && sim.p.hp === hp; i++) sim.frame();
+    assert.deepEqual([hp - sim.p.hp, by()], [1, 'tea']);
+    sim.p.invincibleTimer = 0;
+    sim.e.damagePlayer(1);
+    assert.deepEqual([hp - sim.p.hp, by()], [2, null]);
+    assert.deepEqual(sim.e.guideView(emptyGuideView()).things, [], 'and that this level lays no web and no cake');
+  });
 });
 test('hot: never a second heart from the same pour, and none under a cloth', () => {
   on(road(true), 'normal', () => {

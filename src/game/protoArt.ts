@@ -31,7 +31,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, lipShadeRows, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, type DepthAt } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, type DepthAt } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -1387,8 +1387,22 @@ export function drawBankArt(
     // (over an underside the rock fades into the soil by where the face rounds into it: the piece runs 300 down, and is not cut to the
     // soil's outline, so below that it hung in the air)
     const lift = open.underside ? outline.bottom - underRoom(p) : undefined;
+    // (GAPS_MENDED: on a bank shorter than the piece, each end's turf keeps to its own half; the rock under it, close along its face, is
+    //  whole: cut too, it left a straight edge down the bank's middle; and under a low step on its other side, whose piece stops there,
+    //  it takes the bank's whole width, or the soil showed between them as a thin line)
+    const own = GAPS_MENDED.has(w) && open.left && open.right && p.width < endPieceIn(w, x);
+    if (own) {
+      ctx.save();
+      ctx.beginPath();
+      const past = right ? open.leftStep : open.rightStep, m = Math.min(p.y + END_TURF, past ?? Infinity);
+      ctx.rect(right ? p.x + p.width / 2 : p.x - 300, p.y - 200, p.width / 2 + 300, m - p.y + 200);
+      ctx.rect(right ? p.x : p.x - 300, m, p.width + 300, p.y + END_TURF - m);
+      ctx.rect(p.x - 300, p.y + END_TURF, p.width + 600, 700);
+      ctx.clip();
+    }
     if (lift !== undefined && (cut === undefined || cut > lift)) drawEnd(ctx, w, x, p.y, right, lift, Math.min(46, (lift - p.y) / 2), depth);
     else drawEnd(ctx, w, x, p.y, right, cut, short ? 0 : undefined, depth);
+    if (own) ctx.restore();
   };
   if (open.bare) return true;
   if (open.right) end(true, open.rightStep);
@@ -1638,6 +1652,25 @@ export function isPocket(p: Platform, banks: readonly Platform[]): boolean {
   return side(false) && side(true);
 }
 
+/**
+ * The worlds whose gaps are mended: the shade in a gap's sides comes in and goes out softly (its three flat bands drew faint level lines
+ * across the gap), and a narrow bank's two end pieces each keep to their own half (each is some 170 long: on a bank narrower than that
+ * the far part of its turf hung in the air past the bank's other side). World 5 alone for now: Worlds 6 to 10 join as they are rebuilt,
+ * no live stage changes its look before (the lead, 12-22; both seen at 5-1 x 5220).
+ */
+export const GAPS_MENDED: ReadonlySet<number> = new Set([5]);
+/** the walls' shadow down a gap from `top` to its surface `fl`, as [from, to, strength] rows: in over 60, whole, out over the last 90 */
+export function shadeSteps(top: number, fl: number): Array<[number, number, number]> {
+  const out: Array<[number, number, number]> = [], ease = (t: number) => { const u = Math.max(0, Math.min(1, t)); return u * u * (3 - 2 * u); };
+  const inn = Math.min(60, (fl - top) * 0.4), off = Math.min(90, (fl - top) * 0.6);
+  for (let y = top; y < fl; ) {
+    const flat = y >= top + inn && y < fl - off, to = flat ? fl - off : Math.min(fl, y + 2);
+    out.push([y, to, ease((y + 1 - top) / inn) * ease((fl - y - 1) / off)]);
+    y = to;
+  }
+  return out;
+}
+
 function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; top: number; pieces: Platform[] }) {
   const SH = '12,18,32';
   const x0 = o.x0 - 40, x1 = o.x1 + 40;
@@ -1674,6 +1707,7 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
   ctx.globalAlpha = 1;
   // the walls' shadow, fading out toward the surface in three bands
   const fl = Math.min(...segs.map((q) => q[2]));
+  const soft = GAPS_MENDED.has(kitWorld) ? shadeSteps(o.top, fl) : null;
   const bands: Array<[number, number, number]> = [[o.top + 20, fl - 60, 1], [fl - 60, fl - 30, 0.6], [fl - 30, fl, 0.3]];
   for (const [a, b] of [[x0, o.x0 + 70], [x1, o.x1 - 70]] as const) {
     const h = ctx.createLinearGradient(a, 0, b, 0);
@@ -1681,7 +1715,7 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
     h.addColorStop(40 / 110, `rgba(${SH},0.4)`);
     h.addColorStop(1, `rgba(${SH},0)`);
     ctx.fillStyle = h;
-    for (const [ya, yb, al] of bands) {
+    for (const [ya, yb, al] of soft ?? bands) {
       if (yb <= ya) continue;
       ctx.globalAlpha = al;
       ctx.fillRect(Math.min(a, b), ya, Math.abs(b - a), yb - ya);

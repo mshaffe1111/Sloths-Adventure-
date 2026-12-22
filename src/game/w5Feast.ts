@@ -131,8 +131,6 @@ export const FAR = {
   /** its foot is sunk this far under the ground's line in front of it (px); the ground is read over this width at the least, and a
    *  step in it moves the foot over this share of that width (all the way by the time its middle is past the step) */
   sink: 14, span: 360, ease: 0.5,
-  /** by a REAL drop there is nothing for it to stand on: it goes down out of sight behind the ledge, this deep, over this far before the hole */
-  deep: 1300, dip: 420,
 } as const;
 export type FarKind = 'fork' | 'spoon' | 'teapot' | 'cup' | 'cakes';
 
@@ -356,7 +354,7 @@ export function notchOf(c: Cloth, all: readonly Cloth[]): { top: number; cake: b
  * notch as its wall's top, since the wall hides what is behind it) and icing; a step comes in as the thing passes over it, never at once.
  * `y` where there is none
  */
-export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing'>, x: number, w: number, y: number, holes: ReadonlyArray<{ x0: number; x1: number }> = []): number {
+export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing'>, x: number, w: number, y: number): number {
   const half = Math.max(w, FAR.span) / 2, x0 = x - half, x1 = x + half;
   const over: Array<{ y: number; w: number }> = [];
   const add = (a: number, b: number, at: number) => { const w = Math.min(b, x1) - Math.max(a, x0); if (w > 0) over.push({ y: at, w }); };
@@ -366,13 +364,8 @@ export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing'>, x: number, w: n
     add(a.x, b.x, Math.max(at(x0), at(x1)));
   }
   const high = Math.min(...over.map((o) => o.y));
-  const foot = over.length ? Math.max(...over.map((o) => high + (o.y - high) * Math.min(1, o.w / ((x1 - x0) * FAR.ease)))) + FAR.sink : y;
-  let down = 0;
-  for (const h of holes) {
-    const u = 1 - Math.min(1, Math.max(0, h.x0 - x - w / 2, x - w / 2 - h.x1) / FAR.dip);
-    down = Math.max(down, u * u * (3 - 2 * u));
-  }
-  return foot + down * FAR.deep;
+  if (!over.length) return y;
+  return Math.max(...over.map((o) => high + (o.y - high) * Math.min(1, o.w / ((x1 - x0) * FAR.ease)))) + FAR.sink;
 }
 /** the REAL drops of a laid level (nothing solid and no slide at any depth, between its first ground and its last), for the far things to keep
  *  out of */

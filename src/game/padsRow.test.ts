@@ -18,6 +18,7 @@ import { fly, onBare, skipTable } from '../../tools/engine/skipflight.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import { forgetSent } from './tipMemory.ts';
+import { emptyGuideView } from './dotGuideView.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { padBotStep, WEB_SKILL } = await import('../../tools/inspect/padBot.ts');
@@ -425,6 +426,7 @@ test('a lesson of World 5\'s own levels goes to Dot with its thing\'s place; dro
         const sim = new RealPlay('5-70', 1), g = web(sim).groups[0], got: unknown[] = [], guide = sim.e.callbacks.onGuide;
         sim.e.callbacks.onGuide = (text: string, s: number, passed: boolean | undefined, o?: { place?: unknown }) => { if (text === W5_TEACH.pads) got.push(o?.place ?? null); guide(text, s, passed, o); };
         const near = () => { sim.stand(g.from.x - 60, g.from.y); for (let f = 0; f < 10; f++) sim.frame({}); };
+        assert.deepEqual(sim.e.guideView(emptyGuideView()).things, ['web'], 'a line after a fall may name a web here');
         near();
         const place = { x0: g.pads[0].x, x1: g.pads[g.pads.length - 1].x, y: g.pads[0].y, key: `tip:${W5_TEACH.pads}` };
         assert.deepEqual(got, [place]);
@@ -455,6 +457,13 @@ test('the bow: he stops only in quiet: a creature near it, and he runs by; the m
   assert.match(bowFaults({ x: 2000, floor: 700 }, [{ id: 1, x: 0, y: 700, width: 3000, height: 100, type: 'solid' } as never], [{ x: 2400, y: 690 }])[0], /a creature at 2400, 400 px from it/);
   assert.deepEqual(bowFaults({ x: 2000, floor: 700 }, [{ id: 1, x: 0, y: 700, width: 3000, height: 100, type: 'solid' } as never], [{ x: 2700, y: 690 }, { x: 2100, y: 1200 }]), []);
 });
+
+test('Dot is told of each flag he reaches (GuideView.flags), once each: the struggle watch counts a new one as progress', () => onToy('5-74', 'normal', () => {
+  const sim = new RealPlay('5-74', 1), told = () => sim.e.guideView(emptyGuideView()).flags, cps = sim.e.currentStage.checkpoints as Array<{ x: number; y: number }>;
+  assert.ok(cps.length > 0);
+  assert.equal(told(), 0);
+  cps.forEach((c, i) => { sim.stand(c.x, c.y); for (let f = 0; f < 10; f++) sim.frame({}); assert.equal(told(), i + 1); });
+}));
 
 test('a line on a moment no row of the level publishes is refused, and the maker names it', () => {
   for (const [toy, on] of [['5-70', 'bow'], ['5-70', 'bell'], ['5-74', 'pads:three:crossed'], ['5-71', 'silk:doorbell'], ['5-74', 'pads:gate:herd']]) {
