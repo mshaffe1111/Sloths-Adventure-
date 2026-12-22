@@ -1,1 +1,20 @@
 draw check: 4-3 at q0, upright and sideways, 4 spots each
+[port 17:13:47] 4-3 port retrying after page.evaluate: TypeError: Cannot read properties of null (reading 'quality')
+[land 17:13:51] 4-3 land retrying after page.evaluate: Execution context was destroyed, most likely because of a navigation
+[port 17:14:18] 4-3 port FAILED page.evaluate: TypeError: window.__play is not a function
+[land 17:14:18] 4-3 land FAILED page.evaluate: TypeError: window.__play is not a function
+
+✗ 4-3 port: could not be played (page.evaluate: TypeError: window.__play is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:47)
+    at UtilityScript.evaluate (<anonymous>:)
+
+✗ 4-3 land: could not be played (page.evaluate: TypeError: window.__play is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:47)
+    at UtilityScript.evaluate (<anonymous>:)
+
+
+
+played 0 of 2 asked (scenario x orientation)
+
+FAIL: some scenarios could not be played (88 s; raw results in /tmp/drawcheck-q7G65d)
+exit 2
