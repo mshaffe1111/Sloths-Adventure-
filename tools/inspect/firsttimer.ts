@@ -30,6 +30,7 @@
 import { FRIENDS } from '../../src/game/friends.ts';
 // ── ENG-W5H ──
 import { MOON5_STEP, stepThere, type Moon, type MoonStep, type W5Moon } from '../../src/game/w5Moon.ts';
+import type { W5Rooms } from '../../src/game/w5Rooms.ts'; // ENG-W5H
 // ── /ENG-W5H ──
 import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
 import { phonePointer } from '../../src/game/phonePointer.ts';
@@ -404,7 +405,7 @@ export const BLOOM_SKILL = { cross: true };
  * times it: at the last place that stays he waits (on a petal he walks to and fro, never still) until every step from here to the next place
  * that stays will be there when he comes to it, then hops across without stopping. Onto and between steps with both a petal and a bark he hops without waiting.
  */
-export const MOON_SKILL = { walk: true };
+export const MOON_SKILL = { walk: true, /** a ledge's side that stops him short of the lip: he hops from there */ wall: true };
 /** the time he gives each hop, landing to landing (s), how long a step must be there round it, and where he leaves a lip (px before it) */
 const MOON_HOP = { beat: 0.78, before: 0.2, after: 0.5, lip: 12, aim: 9 } as const;
 // ── /ENG-W5H ──
@@ -8601,8 +8602,11 @@ export class FirstTimerRun {
     if (!run || p.climbing || p.hanging || p.isVineSwinging) { this.moonRun = null; return null; }
     const plats = this.sim.platforms;
     const way = Math.sign(((this.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1;
-    const steps = run.moons.flatMap((m, i) => (m.follow ? [] : m.steps.map((st, k) => ({ m, st, k, dark: run.dark[i] }))));
-    const own = new Set(steps.flatMap(({ st }) => [st.petal, st.bark]));
+    const all = run.moons.flatMap((m, i) => (m.follow ? [] : m.steps.map((st, k) => ({ m, st, k, dark: run.dark[i] }))));
+    // (a room he is not in holds still: there is nothing to time from outside it, so he goes in first)
+    const rooms = (this.e.w5 as { rooms?: W5Rooms | null }).rooms;
+    const steps = rooms ? all.filter(({ st }) => { const i = rooms.roomAt(st.x, st.y); return i < 0 || i === rooms.at; }) : all;
+    const own = new Set(all.flatMap(({ st }) => [st.petal, st.bark]));
     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
     const s = run.setting;
     const stays = (q: { st: MoonStep; dark: unknown }) => !q.dark && q.st.petal !== undefined && q.st.bark !== undefined;
@@ -8660,7 +8664,9 @@ export class FirstTimerRun {
     if (!to) return null;
     this.moonRun = { to, go: this.moonRun?.go ?? this.t, air: false };
     const on: Pad = way > 0 ? { right: true } : { left: true };
-    return (lip - p.x) * way > MOON_HOP.lip ? on : { ...on, jump: true, press: true };
+    // (a wall just past the step, the side of the ledge it leads to, stops his body short of the lip: from there he hops too)
+    const wall = MOON_SKILL.wall && plats.some((q) => q !== here && !q.broken && q.type === 'solid' && !own.has(q.id) && q.y < p.y - 14 && q.y + q.height > p.y - 60 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) >= 0 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) < 24);
+    return (lip - p.x) * way > MOON_HOP.lip && !wall ? on : { ...on, jump: true, press: true };
   }
   // ── /ENG-W5H ──
 
