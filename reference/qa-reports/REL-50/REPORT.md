@@ -36,5 +36,17 @@ is through the door, both shapes.
   three red on the lead's join, among them.
 - The lock against live main db5991b36, 16 layouts x both settings, 3264 builds each side: "lock: 98/102 stages unchanged". 4-9 is new. **9-3, 9-5
   and 10-3 move in 9 of their 96 builds: pickups (petals, the find; 9-3 Normal 1 also dress 18 to 15), no platform.** Cause: the level check's
-  air rule: 0 builds on 6de38171b (its parent), 4 on 1726d31af, 9 here, 6 on ENG-AIRREACH's 56cbc969c. With the lead for a ruling.
+  air rule: 0 builds on 6de38171b (its parent), 4 on 1726d31af, 9 here, 6 on ENG-AIRREACH's 56cbc969c. **The lead's
+  ruling (his message queued 10:09 AM ET): the six that remain after ENG-AIRREACH's final hash are ACCEPTED.** His cause: the check now refuses a sealed pocket on those
+  builds, which shifts where the hidden find is dealt; ENG-AIRREACH flew every moved pickup in the real engine, all takeable (REPORTED).
+  More than those six, or any platform moved: stop and tell him.
+- CI's short gates on 9cc2eb053 (logs/m2a/gates/): artcheck, knowncheck, generality, coveragecheck, timecheck PASS; the shipping build and
+  chunkcheck PASS. roadmapcheck "FAIL (13)" HERE ONLY: 13 old commits "not on any branch of this clone"; each is on a branch of the remote
+  (checked with a commits-only clone of all 1042), ROADMAP.md is unchanged from main, and CI fetches every branch.
+- The test page fits: 433 files (limit 480, 40 to stay free), 4-9's eight pictures inlined whole. Not published.
+
+## Rulings (the lead, message queued 10:09 AM ET)
+- Past 1:26 PM is OK. ENG-STEPFOOT (drawing only) joins last; the full set runs once on the exact head that ships.
+- LOADFAST's two runs go on the first full join and stand for the final head only if STEPFOOT's diff touches no level check, generator or
+  load code, its file list written here.
 
