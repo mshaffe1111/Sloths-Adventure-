@@ -8,6 +8,7 @@
  * at the same size for the frame cost; this replaced them).
  */
 import { CRUMBLE_HOLD } from '../regrow.ts';
+import { drawFootFront, rockFoot, solidY, warmSpireFoot } from './spireFoot.ts';
 import { circ, lipLimit, sliceWidth, stripU, type SpireSpec } from './spire.ts';
 
 /** the baked pictures' scale (px of picture per world px): q0 draws at 2x */
@@ -69,6 +70,7 @@ const paint: Partial<Record<Paint, HTMLImageElement>> = {};
 let paintStarted = false;
 /** start loading the spire's painted pictures (once; the engine at a spire stage's start). A bake made before they are in is made again */
 export function warmSpireArt(): void {
+  warmSpireFoot();
   if (paintStarted || typeof Image === 'undefined') return;
   paintStarted = true;
   for (const key of Object.keys(SPIRE_PAINT) as Paint[]) {
@@ -294,19 +296,17 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, l
 
 /**
  * Clip the next draws to the view outside the rock (CSS px, the caller's own transform): the rock is opaque, so the backdrop under it is
- * never drawn (PERFORMANCE-RULES §2.5; one clip of up to four rectangles a frame). The rock's face is taken in by its lift at the edges
- * (the tilt raises its foot there), so nothing is left undrawn round it. The caller restores.
+ * never drawn (PERFORMANCE-RULES §2.5; one clip of up to three rectangles a frame), and neither is what the bank of cloud at its foot
+ * covers whole (spireFoot.ts solidY, where the rock stops). The caller restores.
  */
 export function clipOutsideRock(ctx: CanvasRenderingContext2D, s: SpireSpec, axis: number, camY: number, vw: number, vh: number): void {
-  const lift = s.r * TILT_SIN;
-  const x0 = axis - s.r + 1, x1 = axis + s.r - 1, y0 = Math.max(0, s.top - camY + 1), y1 = Math.min(vh, s.foot - camY - lift - 1);
+  const x0 = axis - s.r + 1, x1 = axis + s.r - 1, y0 = Math.max(0, s.top - camY + 1), y1 = Math.max(0, Math.min(vh, solidY(s) - camY + 1));
   ctx.beginPath();
-  if (x1 <= x0 || y1 <= y0) ctx.rect(0, 0, vw, vh);
+  if (x1 <= x0 || y1 <= y0) ctx.rect(0, 0, vw, y1);
   else {
-    ctx.rect(0, 0, x0, vh);
-    ctx.rect(x1, 0, vw - x1, vh);
+    ctx.rect(0, 0, x0, y1);
+    ctx.rect(x1, 0, vw - x1, y1);
     if (y0 > 0) ctx.rect(x0, 0, x1 - x0, y0);
-    if (y1 < vh) ctx.rect(x0, y1, x1 - x0, vh - y1);
   }
   ctx.clip();
 }
@@ -356,7 +356,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   ctx.imageSmoothingQuality = 'low';
   if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, true);
   const lift = s.r * TILT_SIN;
-  const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, s.foot);
+  const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, rockFoot(s));
   if (yB > yA) {
     const L = Math.round((v.axis - s.r) * k), Rr = Math.round((v.axis + s.r) * k);
     const S0 = Math.round((yA - v.camY - lift) * k), S1 = Math.round((yB - v.camY) * k);
@@ -380,6 +380,9 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   }
   if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, false);
   if (s.herLedge) drawHerLedge(ctx, s, v, s.herLedge);
+  // (the bank of cloud its foot stands in, in front of the rock and its lowest ring's face: spireFoot.ts)
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  drawFootFront(ctx, s, v.centre - v.axis, v.camY, v.vw, v.vh, v.t ?? 0);
   ctx.restore();
 }
 
