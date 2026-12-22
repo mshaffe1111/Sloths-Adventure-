@@ -7374,6 +7374,12 @@ export class GameEngine {
     this.addFloatingText('Back at your flag', p.x, p.y - 74, '#fde68a', 1.6);
   }
 
+  /** every put-back that sets him down (a flag, a priced drop's ledge): the breathing rows ahead turned on their breath (respawnAtCheckpoint says why) */
+  private aimBreathRows() {
+    const p = this.player;
+    this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+  }
+
   private respawnAtCheckpoint(reason: 'water' | 'pit' | 'hurt', respawnTake = true, lifeNote = true) {
     if (this.heroCarried) return;
     const p = this.player;
@@ -7475,7 +7481,7 @@ export class GameEngine {
     // a breathing row ahead never meets him in lockstep (breathAim.ts, FIX-284): each is turned on its breath to have just risen as he
     // comes to it (at the soonest the first time, then as late as he came back last time), while the iris is still fully closed
     // (nothing is seen to jump). From heroPoint.ts breathFrom, NOT his middle, on purpose (ENG-BREATH: the read BREATH_AIM was proven on)
-    this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+    this.aimBreathRows();
     // (a phrase counting in or playing ends its run; it starts again on the first ONE after he steps off its ledge: phrase.ts)
     this.bar?.putBack(p.x, p.y, this.gameTime);
     // (the stage's runtime pieces put back what his run changed: pieces/index.ts)
@@ -10787,7 +10793,7 @@ export class GameEngine {
     this.coyoteTimer = 0;
     this.launched = false;
     this.clearScreenFx();
-    this.breathWatch = aimBreaths(this.platforms, breathFrom(p), this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+    this.aimBreathRows();
     // (a phrase's ledge has put them back already: softFall)
     if (!phrase && this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
   }
