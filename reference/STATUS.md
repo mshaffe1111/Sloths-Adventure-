@@ -131,3 +131,8 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
 
 ## Lane log (since 8:33 PM; earlier in the archive file named at the top)
 - 8:33 PM: LANE LOOK. Three lanes running, none blocked. This page cut back to one page.
+- 8:40 PM: ENG-BOTS2's sweeps in (REPORTED): 4-9 fake and touch 360 of 360 each, rescues 17 and 13 -> 0; 4-1, 4-3..4-8, 3-9 identical; 4-2 19 rows in time only.
+  THE VAULT, refined: a side is bare only if no other climb stands within his catch reach there (3-7 x 544, 1-10 x 780); 1-5's 18 climbs and the
+  secrets are being checked one by one. Its commits go on t-eng-bots2, after the bot's report (its session may push only there), not on t-eng-vault.
+- 8:40 PM: 4-9's crown join (job 4, 553a168b8) ACCEPTED by the lead: no sky through it at 8 turns, stripes gone. Strict sideways 0.48x of 4-3, PASS
+  (REPORTED). Paint list: the crown's lowest stone has no outline along its foot at two turns. ENG-SPIREFOOT is on its final lock and tests.
