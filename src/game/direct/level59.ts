@@ -12,8 +12,10 @@ import { ROOM } from '../w5Rooms.ts';
 
 type Pt = { x: number; y: number };
 /** a place in a room: `dx` px from its left side, `up` px over its door's floor */
-type At = { x: (dx: number) => number; y: (up: number) => number };
-interface Made { name: string; /** how far its door out is over its door in */ rise: number; /** the box over and under the door's floor */ top: number; low: number; door?: number; sit?: 'wiggle'; /** he comes in at the right and goes out at the left */ left?: true; beat: Partial<Beat> }
+export type At = { x: (dx: number) => number; y: (up: number) => number };
+export interface Made { name: string; /** how far its door out is over its door in */ rise: number; /** the box over and under the door's floor */ top: number; low: number; door?: number; sit?: 'wiggle'; /** he comes in at the right and goes out at the left */ left?: true; /** its way-out ledge goes this far on into the next room, as that room's near floor */ over?: number; beat: Partial<Beat> }
+/** `near`: it lays its own near floor (false: the room before has laid it) */
+export type MakeRoom = (a: At, s: Setting, near: boolean) => Made;
 
 /** a room's way out stands this far inside its far side (px; the door is drawn on the line between two rooms) */
 const OUT = 40;
@@ -23,10 +25,10 @@ const OUT = 40;
  * between to rest on or cheat from: with the light away nothing in the room gets him up there. `phase`: each petal's flower, by its breath
  */
 const VIEW = { door: 226, floor: 102, up: [56, 112, 168], x: [148, 238, 328], w: 76 } as const;
-const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number] }>) => (a: At): Made => ({
+const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number] }>) => (a: At, _s?: Setting, near = true): Made => ({
   name, rise: VIEW.door, top: VIEW.door + 105, low: 60,
   beat: {
-    floors: [slab(a, 0, VIEW.floor, 0), slab(a, 372, ROOM.w, VIEW.door)],
+    floors: [...(near ? [slab(a, 0, VIEW.floor, 0)] : []), slab(a, 372, ROOM.w, VIEW.door)],
     moons: flowers.map((f) => ({
       x: a.x(f.x), floor: a.y(f.up), ...(f.phase ? { phase: f.phase } : {}), pool: { x0: a.x(f.pool[0]), x1: a.x(f.pool[1]) },
       steps: f.petals.map((k) => ({ x: a.x(VIEW.x[k]), y: a.y(VIEW.up[k]), w: VIEW.w, only: 'light' as const })),
@@ -44,10 +46,10 @@ const empty = (a: At): Made => ({
   beat: { floors: [ground(a, 0, 158, 0), ground(a, 158, 188, 56), { ...ground(a, 188, 252, 34), soft: true }, ground(a, 252, 282, 56), ground(a, 282, ROOM.w, 0)] },
 });
 
-const ground = (a: At, x0: number, x1: number, up: number): Floor => ({ x0: a.x(x0), x1: a.x(x1), y: a.y(up), style: 'moss_stone' });
+export const ground = (a: At, x0: number, x1: number, up: number): Floor => ({ x0: a.x(x0), x1: a.x(x1), y: a.y(up), style: 'moss_stone' });
 /** a floor of a room with other rooms under it: this deep, never down to the world's bed */
-const slab = (a: At, x0: number, x1: number, up: number, thin = 150): Floor => ({ ...ground(a, x0, x1, up), thin });
-const shelf = (a: At, x0: number, x1: number, up: number): Floor => ({ ...ground(a, x0, x1, up), thin: 24 });
+export const slab = (a: At, x0: number, x1: number, up: number, thin = 150): Floor => ({ ...ground(a, x0, x1, up), thin });
+export const shelf = (a: At, x0: number, x1: number, up: number): Floor => ({ ...ground(a, x0, x1, up), thin: 24 });
 
 /** `only`: just these rooms (a room played on its own while the level is being built) */
 /** STAND-IN until the join (a left room stands over another room's way out: its floor is thin, or it would hang down into that door): plain steps up to the door where the room's own piece will be (`steps`: [x, up]), its door `door` px up */
@@ -63,15 +65,23 @@ const standIn = (name: string, door: number, steps: ReadonlyArray<[number, numbe
 /** THE STAIRWELL (PLAN.md, plan/stairwell.jpg): where each stretch stands, its left side and its height over the foot. He climbs right to the first
  *  landing, back left over his own head, up the vine, out through a ceiling, and on up to the last table */
 export const WELL = {
+  /** what each such room's door meets (its height over the foot, as the stretch after it is written) */
+  next: { seating: 325, same: 2360, last: 2842 } as Partial<Record<string, number>>,
   foot: 3300, height: 3600, width: 6180, spawn: 160, exit: 6000,
   seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [2940, 2100], same: [3860, 2140], view2: [4300, 2360], last: [4740, 2586],
 } as const;
+type RoomId = Exclude<keyof typeof WELL, 'next' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
 
-export function build59(_s: Setting, only?: readonly string[]): { layout: DirectLayout; rooms: Array<{ name: string; x0: number; x1: number }> } {
+/** `pieces`: the rooms on their own pieces (level59Rooms.ts), once the join holds them */
+export function build59(s: Setting, only?: readonly string[], pieces: Record<string, MakeRoom> = {}): { layout: DirectLayout; rooms: Array<{ name: string; x0: number; x1: number }> } {
   const beats: Beat[] = [], rooms: Array<{ name: string; x0: number; x1: number }> = [];
   const W = WELL;
-  const put = (id: string, x0: number, floorY: number, make: (a: At) => Made) => {
-    const a: At = { x: (dx) => x0 + dx, y: (up) => floorY - up }, r = make(a), x1 = x0 + ROOM.w;
+  /** the room before has laid this one's near floor */
+  let near = true;
+  const put = (id: string, x0: number, floorY: number) => {
+    const make = pieces[id] ?? ROOMS_59[id];
+    const a: At = { x: (dx) => x0 + dx, y: (up) => floorY - up }, r = make(a, s, near), x1 = x0 + ROOM.w;
+    near = !r.over;
     beats.push({
       name: r.name, x0, x1, ...r.beat,
       rooms: [{ id, x0, x1, top: a.y(r.top), bottom: a.y(-r.low), door: { x: a.x(r.door ?? 30), floor: floorY }, out: { x: r.left ? x0 + OUT : x1 - OUT, floor: a.y(r.rise) }, ...(r.sit ? { sit: r.sit } : {}) }],
@@ -83,16 +93,21 @@ export function build59(_s: Setting, only?: readonly string[]): { layout: Direct
   if (only) {
     let c: Pt = { x: 700, y: 1400 };
     beats.push({ name: 'the foot', x0: 0, x1: c.x, floors: [{ x0: 0, x1: c.x, y: c.y, style: 'moss_stone' }], flags: [{ x: 500, floor: c.y }] });
-    for (const id of only) c = put(id, c.x, c.y, ROOMS_59[id]);
-    beats.push({ name: 'the top', x0: c.x, x1: c.x + 900, floors: [{ x0: c.x, x1: c.x + 900, y: c.y, style: 'moss_stone' }], flags: [{ x: c.x + 200, floor: c.y }] });
+    for (const id of only) c = put(id, c.x, c.y);
+    beats.push({ name: 'the top', x0: c.x, x1: c.x + 900, floors: [{ x0: near ? c.x : c.x + 100, x1: c.x + 900, y: c.y, style: 'moss_stone' }], flags: [{ x: c.x + 200, floor: c.y }] });
     return { layout: { width: c.x + 900, height: 1700, spawn: { x: 160, floor: 1400 }, exit: { x: c.x + 650, floor: c.y }, beats }, rooms };
   }
-  const y = (up: number) => W.foot - up;
+  /** a chair's ledge is lower on Easy, and room 10's and 11's doors stand at their own heights: everything after such a door moves with it */
+  let less = 0;
+  const y = (up: number) => W.foot - up + less;
   const g = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: y(up), style: 'moss_stone' });
   /** a floor with a way under it: `thin` px deep */
   const t = (x0: number, x1: number, up: number, thin = 24): Floor => ({ ...g(x0, x1, up), thin });
   const flag = (x: number, up: number) => ({ x, floor: y(up) });
-  const at = (id: Exclude<keyof typeof WELL, 'foot' | 'height' | 'width' | 'spawn' | 'exit'>) => put(id, W[id][0], y(W[id][1]), ROOMS_59[id]);
+  const at = (id: RoomId) => {
+    const out = put(id, W[id][0], y(W[id][1])).y;
+    if (W.next[id]) less += out - y(W.next[id]!);
+  };
 
   // (the stairs are broken twice: 125 px, then 145 px and higher, and a hollow under both. A fall is the climb back out, by a step at each gap's near side)
   beats.push({
@@ -123,7 +138,7 @@ export function build59(_s: Setting, only?: readonly string[]): { layout: Direct
 }
 
 /** every room by its id */
-export const ROOMS_59: Record<string, (a: At) => Made> = {
+export const ROOMS_59: Record<string, MakeRoom> = {
   seating: standIn('1 seating', 220, [[140, 70], [250, 145]]),
   cakes: standIn('2 cakes', 240, [[140, 75], [250, 155]]),
   tune: standIn('3 a tune', 200, [[140, 65], [250, 130]]),

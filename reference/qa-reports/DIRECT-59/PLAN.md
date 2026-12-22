@@ -29,6 +29,11 @@ is by the lead's ruling: the chair rooms on Easy (ledge 170).
 **Room 11, proud:** cookie to the post, the tune back left over the room, and from the shelf one long leap with the leaf across everything he has just climbed.
 **Room 5 asks little.** It is the breath between two hard rooms and the one flat one. If it bores, its place goes to a better joke, not a longer cloth.
 
+**The rows are written (11:11 AM):** src/game/direct/level59Rooms.ts holds rooms 1 to 6, 9, 10 and 11 on their own pieces; `build59(s, undefined, PIECES_59)` lays them. The whole
+level is LAID, both settings, by the makers of the join 0980f5c13 with ENG-W5C 6890597b8's chair rules, and six planted faults are each refused (logs/dropin-laid.txt). Never played.
+**Changed from the pictures:** the chair of 9 and 10 stands at 180, not 220: at 220 he is seated on 1 of the 12 places he may stand past it, at 180 on 7 of 19, the ones just past it, where
+he comes down and looks up at the door. 9 teaches him to hop over and look; 10 punishes exactly that. 10's ledge is 236 up on Normal, the highest the piece was flown at. 11's door is 357 up.
+
 ## Open
 1. **Two flowers (8): FAIR, IT IS IN**, right before room 11. On ENG-W5H's 0.6 s hop: 27 of 27 clean, 24 on the first try (logs/bar-view2-hop06.txt; it was 17). It now
    costs the bots no more than room 7 does, so it is not yet hard. The crux stays room 11's.
