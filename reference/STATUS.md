@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 10:02 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 10:16 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -9,7 +9,7 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
   branch's. Publish run 50963615280, APK run 50963615159. LIVE, CHECKED 11:15 PM: Publish 32 of 32 jobs
   green, gh-pages 1c69ea61e ("Publish db5991b") holds 0.10.17, its pages deployment succeeded, APK v0.10.17-62 on Releases (the site itself cannot
   be opened from here).
-- World 3: 9 of 9. World 4: 8 of 9 (4-9 left). Matt's test link EnK5 = the same build.
+- World 3: 9 of 9. World 4: 8 of 9 (4-9 left). Matt's test link EnK5 (10:15 AM 12-22) = the same build + the first swim, opened by adding #fixture=swim (CHECKED: the lead played it to the door by touch, both ways, 16.4 s).
 - KNOWN IN 0.10.17: 4-7's wayside line can be cut by the first climb tip and come back once (engine queue).
 
 ## Matt's rulings (standing)
@@ -40,9 +40,9 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 ## Today, Tue 12-22 (Matt 9:15 AM: "I expect a lot of work done and all of that used. I want big big progress and multiple levels completed"; 9:17 AM: today is
 ## a real test of how the lead leads the team and how creative the levels are. This sets aside NORMAL PACE for today: 15 lanes at once.)
 Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane beside it. Briefs' commit b701f4950. All started 9:22 AM, Opus 5.6.
-| Lane | Session | Branch | State at 10:02 AM | Then |
+| Lane | Session | Branch | State at 10:16 AM | Then |
 |---|---|---|---|---|
-| REL-50 (xhigh) | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | M2a 176c13690; four plays of 4-9 to her door (REPORTED); waits for BOTS2 and AIRREACH | lead plays, Matt's "push" |
+| REL-50 (xhigh) | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | M2a 176c13690; darkBots 42/42; four plays of 4-9 to her door (REPORTED); waits for BOTS2 and AIRREACH | lead plays, Matt's "push" |
 | ENG-W5JOIN (ENG-49REDS is DONE, 09946ccd0) | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | the one base for 5-2 to 5-9; J1 (chairs, web, light) due ~10:50 | every level |
 | ENG-AIRREACH (xhigh) | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | 6 of 96 live builds' pickups move, all taken in flight: ACCEPTED by the lead; the leak + a stable find key = next release | REL-50 |
 | ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | eaten jump built 17170c72a; bar running | REL-50 |
@@ -51,17 +51,19 @@ Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane besid
 | DIRECT-54 (new 10:01) | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | plan due 10:30 | same |
 | DIRECT-53 (new 10:06) | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | plan due 10:36 | same |
 | DIRECT-55 (new 10:10) | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | plan due 10:40 | same |
+| DIRECT-56 (new 10:11) | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | plan due 10:42 | same |
+| DIRECT-57 (new 10:11) | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | plan due 10:42 | same |
 | DIRECT-58 (new 10:09) | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | plan due 10:40; HE WALKS ON approved as the toy plays it (4730dddee) | same |
 | DIRECT-59 (new 10:09) | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | rooms on paper due 10:50 | same |
-| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | 0343e473e given to 5-2; then seated pose + lap threads on every soft thing | DIRECT-52 |
+| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | candidate final 32a5a4dfb, every soft sit seen by the lead; bar running | DIRECT-52 |
 | ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | cookies, let-it-break, jellies seen by the lead (e541d763d); other toys, seeds next | DIRECT-53 |
-| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 28b4d5465 given to 5-4; owes the bell that starts a web, the echo, a lit strand | DIRECT-54 |
+| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | candidate final c9ac0308f; bar running | DIRECT-54 |
 | ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | posts, steam, baskets built; stills due | DIRECT-55 (needs W5E too) |
-| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | all six pieces play 069bc3553, 540 bot runs 0 bad (REPORTED); stills due, then 5-6 and 5-7 start | DIRECT-56, -57 |
+| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | 7acff218f seen, very good; the trolley's silk rail, the tea's curve, the tail | DIRECT-56, -57 |
 | ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | moonflower and rooms seen by the lead (96faf9191); HE WALKS ON next | DIRECT-58, -59 |
 | ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | gold to dusk OUT bfb95700c; walk-in forest seam; lists for hall and candles (no art exists for 5-6 and 5-9: Matt decides) | every World 5 level |
 | ENG-STEPFOOT (new 9:54) | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | CAUSE PROVEN 10:07: live in ALL ten worlds (1102 of 1800 step feet show the backdrop; 0.10.17's soil fade made it worse, 703 before) | IN 0.10.18, then every World 5 level |
-| ENG-SWIM (xhigh) | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | World 6's swim, fish behind him; first swim 11:15 for Matt's link | Matt feels it |
+| ENG-SWIM (xhigh) | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | first swim 2e982bc1b on Matt's link 10:15; fixing the splash, the sand's light, the words over the water, the right bank | Matt feels it |
 | ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | both creates ready 2440e09c0, at most $8.30 | WAITS FOR MATT'S "ready", two taps |
 | ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | midplay, the danger watch, cards that leave once done | release after 0.10.18 |
 | ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | the four lairs drawn light; YES to the other six; plays bosses 1 to 4 (walk up and tap wins 48 of 48) | same |
