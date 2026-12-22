@@ -165,6 +165,8 @@ export class W5Play {
   private soft: SoftState = newSoft();
   /** where a seat holds him (his feet), the soft he sat on, and the way he came (the pop sets him down past its end that side) */
   private seat: { x: number; y: number; span: SoftSpan; back: -1 | 1; land: { x: number; y: number | null } } | null = null;
+  /** a pop stood him up on soft ground, here: it does not take him again at once */
+  private spared: { x: number; y: number } | null = null;
   /** the soft platforms (Platform.soft), found once */
   private softPlats: Platform[];
   private platformsRef: Platform[];
@@ -488,6 +490,7 @@ export class W5Play {
   /** everything about him back to fresh (a respawn, or the test harness placing him somewhere new) */
   calm() {
     this.web?.calm(); // (ENG-W5E)
+    this.spared = null;
     this.soft = newSoft();
     this.seat = null;
     if (this.player) this.player.sleepy = undefined;
@@ -686,7 +689,9 @@ export class W5Play {
     // (on soft at all, for the stumps and the bots; a seat only takes him once he has moved since the start or a respawn)
     const under = !p.climbing && !p.hanging ? spans.find((sp) => onSoftSpan(sp, heroMid(p), heroFeet(p), p.grounded)) : undefined;
     this.onSoftNow = !!under;
-    const span = this.soft.phase === 'free' && this.moved ? under : undefined;
+    // (stood up on soft, the ground there takes him again only once he has gone SOFT.spare from it, or is on another floor)
+    if (this.spared && (Math.abs(p.x - this.spared.x) > SOFT.spare || (p.grounded && Math.abs(p.y - this.spared.y) > 3))) this.spared = null;
+    const span = this.soft.phase === 'free' && this.moved && !this.spared ? under : undefined;
     const stopped = (p.grounded && Math.abs(p.vx) < SOFT.still && h.steer === 0) || !!this.chairs?.against(p, h.steer); // (ENG-W5C: or up against a seat's wood)
     const r = stepSoft(this.soft, { onSoft: !!span || this.soft.phase !== 'free', stopped, steer: h.steer, poke: !!h.poke }, dt, !!h.easy);
     this.soft = r.s;
@@ -698,10 +703,12 @@ export class W5Play {
     if (r.sat && span) {
       // (the way he came: from behind him as he faces; the pop sets him down past the soft's end on that side, on its floor there)
       let back: -1 | 1 = p.facing > 0 ? -1 : 1;
-      // (never set down inside a solid body: a trolley's seat has its body on one side, so a pop that way goes the other way)
-      if (this.insideSolid(popLanding(span, back), span.y)) back = -back as -1 | 1;
-      const lx = popLanding(span, back);
-      this.seat = { x: p.x, y: p.y, span, back, land: { x: lx, y: this.floorAt(lx, span.y) } };
+      // (only ever onto a floor, his body in no block, a bank or a trolley's body, nor flung the length of a wide soft floor (SOFT.fling): then the other
+      //  way, and with neither end good he stands up where he sat)
+      const to = [back, -back as -1 | 1].find((d) => Math.abs(popLanding(span, d) - p.x) <= SOFT.fling && this.clearAt(popLanding(span, d), span.y));
+      if (to) back = to;
+      const lx = to ? popLanding(span, to) : p.x;
+      this.seat = { x: p.x, y: p.y, span, back, land: { x: lx, y: to ? this.floorAt(lx, span.y) : p.y } };
       const off = this.chairs?.popOf(span, back); // ENG-W5C: off a chair's front, or onto the dining seat's wooden back
       if (off) Object.assign(this.seat, { back: off.back, land: { x: off.x, y: off.y } });
       h.sfx('sink');
@@ -728,6 +735,7 @@ export class W5Play {
     } else if (st && r.s.phase === 'free') {
       // (set down: on the floor found there, or let fall where there was none)
       Object.assign(p, { x: st.land.x, y: st.land.y ?? st.y, vx: 0, vy: 0, grounded: st.land.y !== null });
+      if (this.softPlats.some((q) => !q.broken && onSoftSpan({ x0: q.x, x1: q.x + q.width, y: q.y }, p.x, p.y, true))) this.spared = { x: p.x, y: p.y };
       this.seat = null;
       // (the wiggle card goes the frame he stands free: it outlived the sit by its seconds, the lead 12-21, ENG-W5B's stills)
       this.pendingTip = this.pendingTip?.text === W5_TEACH.sat ? null : this.pendingTip;
@@ -969,13 +977,14 @@ export class W5Play {
     drawPetal(ctx, i, to.x, y0 + (to.y - y0) * u - Math.sin(u * Math.PI) * STUMP.arc, 26, u * 6, 1, Math.min(1, u * 3));
   }
 
-  /** the top of the floor under x nearest to y (a platform's top within a storey of it), or null: none there */
-  /** a body standing at x on the floor under a seat at y: inside a trolley's body, where a pop must never set him down (its seat has
-   *  the body on one side) */
-  private insideSolid(x: number, y: number): boolean {
-    return this.trolleyPl.some(({ body: q }) => !!q && !q.broken && q.height >= WALL_H && x > q.x - TROLLEY.half && x < q.x + q.width + TROLLEY.half && q.y < y - 2 && q.y + q.height >= y - 1);
+  /** may a pop off a seat at y set him down at x: on a floor there (never over a drop), his body in no block. A bank whose top is a storey over
+   *  the seat is no floor for him: he was set down inside it, with nothing under him, and fell out of the world */
+  private clearAt(x: number, y: number): boolean {
+    const feet = this.floorAt(x, y);
+    return feet !== null && !this.platformsRef.some((q) => !q.broken && q.type === 'solid' && q.height >= WALL_H && x > q.x - TROLLEY.half && x < q.x + q.width + TROLLEY.half && q.y < feet - 2 && q.y + q.height > feet - WALL_H);
   }
 
+  /** the top of the floor under x nearest to y (a platform's top within a storey of it), or null: none there */
   private floorAt(x: number, y: number): number | null {
     let best: number | null = null;
     for (const q of this.platformsRef) {
