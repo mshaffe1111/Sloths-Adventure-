@@ -50,7 +50,9 @@ for (const lv of levels) {
   // (the newer cut first; the older one only where the newer does not go on whole and the older does better)
   // (a head with J5 in it has the eye and the rest inside: only what came after, `--patch-j5`)
   const j5 = fs.existsSync(path.join(wt, 'tools/inspect/timingEye.ts'));
-  const sets = (j5 ? [list(arg('--patch-j5', ''))] : [list(arg('--patch-new', '')), list(arg('--patch', ''))]).filter((q) => q.length);
+  // (and one with laidWays.ts in it, J6 on, has those too: only `--patch-j6`)
+  const j6 = fs.existsSync(path.join(wt, 'tools/inspect/laidWays.ts'));
+  const sets = (j6 ? [list(arg('--patch-j6', ''))] : j5 ? [list(arg('--patch-j5', ''))] : [list(arg('--patch-new', '')), list(arg('--patch', ''))]).filter((q) => q.length);
   const offs = sets.map((q) => (layAll(q))), best = offs.findIndex((q) => q.length === Math.min(...offs.map((o) => o.length)));
   if (sets.length) for (const n of layAll(sets[best])) notes.push(`- ${lv}: ${n} does not go on this head: measured without it`);
   fs.copyFileSync(path.join(root, 'tools/difficulty/levelcost.ts'), path.join(wt, 'tools/difficulty/levelcost.ts'));
@@ -92,6 +94,17 @@ for (const s of ['normal', 'easy']) {
   }
   out.push('');
 }
+// (the longest time at one place without getting on: levelcost.ts STUCK)
+out.push('LONGEST AT ONE PLACE without getting on, touch, seconds (goes at it): the kid over 25 s or the grown-up over 15 s in any play is RED; a wait by a flower, or for one whole tune before the first web, is named, not counted', '',
+  '| level | setting | kid: median worst | kid: the worst | grown-up: median worst | grown-up: the worst | any other bot: the worst | kid | grown-up |', '|---|---|---|---|---|---|---|---|---|');
+const w1 = (w) => (w ? `${w.s} s at x ${w.x}, y ${w.y} (${w.goes})` : 'none');
+for (const s of ['normal', 'easy']) for (const lv of levels) {
+  const r = rows.find((q) => q.stage === lv && q.setting === s); if (!r?.stuck) continue;
+  const k = r.stuck.kid, a = r.stuck.adult, o = ['child', 'middle', 'expert'].map((b) => ({ b, w: r.stuck[b]?.worst })).filter((q) => q.w).sort((p, q) => q.w.s - p.w.s)[0];
+  const wait = Object.values(r.stuck).map((q) => q.wait).filter(Boolean).sort((p, q) => q.s - p.s)[0], more = (q) => (q?.over ? `; ${q.over} of ${q.of} over` : '');
+  out.push(`| ${lv} | ${s} | ${k?.med ?? '-'} s | ${w1(k?.worst)}${more(k)} | ${a?.med ?? '-'} s | ${w1(a?.worst)}${more(a)} | ${o ? `${o.b} ${w1(o.w)}` : '-'} | ${bar(r.bars.kidStuck)} | ${bar(r.bars.adultStuck)}${wait ? ` (a wait by design: ${wait.s} s ${wait.why}, x ${wait.x})` : ''} |`);
+}
+out.push('');
 if (notes.length) out.push(...notes);
 console.log(out.join('\n'));
 if (arg('--out')) fs.writeFileSync(arg('--out'), out.join('\n') + '\n');
