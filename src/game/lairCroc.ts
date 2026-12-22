@@ -12,11 +12,6 @@ import type { LairArena, LairView } from './lairArt.ts';
 import { FONT_UI } from './fonts.ts';
 import { LairPlate, LairStrip } from './lairPlate.ts';
 import { drawFx } from './bossFx.ts';
-import { fillAt, keptGradient } from './artKit.ts';
-import { vignette } from './lairKit.ts';
-
-/** the wisp-lights' one glow, laid at each of them (PERFORMANCE-RULES §2.3) */
-const WISP = {};
 
 function rand(i: number): number {
   const s = Math.sin(i * 127.1 + 311.7) * 43758.5453;
@@ -64,15 +59,11 @@ export function drawCrocBack(ctx: CanvasRenderingContext2D, v: LairView, a: Lair
   for (let i = 0; i < 7; i++) {
     const wx = ((rand(i + 40) * v.vw * 1.4 + time * (8 + rand(i) * 10)) % (v.vw + 80)) - 40;
     const wy = a.floor - v.y - 90 - rand(i + 41) * 160 + Math.sin(time * 0.9 + i) * 10;
-    const g = keptGradient(WISP, 0, () => {
-      const gl = ctx.createRadialGradient(0, 0, 0, 0, 0, 14);
-      gl.addColorStop(0, 'rgba(165, 243, 252, 0.55)');
-      gl.addColorStop(1, 'rgba(165, 243, 252, 0)');
-      return gl;
-    });
-    ctx.beginPath();
-    ctx.rect(wx - 14, wy - 14, 28, 28);
-    fillAt(ctx, g, wx, wy);
+    const g = ctx.createRadialGradient(wx, wy, 0, wx, wy, 14);
+    g.addColorStop(0, 'rgba(165, 243, 252, 0.55)');
+    g.addColorStop(1, 'rgba(165, 243, 252, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(wx - 14, wy - 14, 28, 28);
   }
   ctx.restore();
 }
@@ -100,8 +91,11 @@ export function drawCrocWorld(ctx: CanvasRenderingContext2D, a: LairArena, view:
 /** 3. over everything: a cold vignette, moss hanging from the top, a row of reeds along the bottom and fog wisps passing in front */
 export function drawCrocFront(ctx: CanvasRenderingContext2D, v: LairView, time: number) {
   ctx.save();
-  const shape = v.vw / v.vh;
-  vignette(ctx, v.vw, v.vh, 0.55, Math.min(shape, 1) * 0.38, Math.max(shape, 1) * 0.78, '2,8,20', 0.6, '2,8,20');
+  const vg = ctx.createRadialGradient(v.vw / 2, v.vh * 0.55, Math.min(v.vw, v.vh) * 0.38, v.vw / 2, v.vh * 0.55, Math.max(v.vw, v.vh) * 0.78);
+  vg.addColorStop(0, 'rgba(2, 8, 20, 0)');
+  vg.addColorStop(1, 'rgba(2, 8, 20, 0.6)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, v.vw, v.vh);
 
   // the painted moss hanging from the top edge and the reeds along the bottom, nearer than anything
   STRIP.draw(ctx, v, (Math.min(230, Math.max(170, v.vh * 0.4)) * 570) / 512);

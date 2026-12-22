@@ -1,9 +1,7 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE (12-22, 3:47 PM ET): STOPPED for the day on the lead's word (the week's usage). RELEASE B IS NOT PROVEN.** World 5 ships in two releases. **A = 5-1 to 5-4**, on J5.2
-`b18108b2b5add355186e19d3e224a6bdc0055de3`; its head is ENG-W5C's line A and REL-50 proves it. **B = 5-5 to 5-9**, on **J6.1, code `d314d640e880c2631a4feb5b8e4e6c293256ec28`**
-(the branch tip above it is this report and its logs). J6.1 has NOT had its bar: only the runs named below. It does not hold line A's 5-2 to 5-4.
-NEXT STEP: "To finish release B" at the end of this file, from the top. Nothing of this lane is running. A pushed join is never rewritten.
+**STATE:** J1, J1b, J2, J3a, J3b, J3, J4 and J5 are pushed. J5 (code 075c25bc82223d8002013f7466be94b4e969eb26) is what World 5's first release, 5-1 to 5-4, is cut from;
+its bar is at the end of this file. NEXT STEP: J6, the second half (5-5 to 5-9): see "For J6". A pushed join is never rewritten.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
 1. **Polite chairs** `chairs: [{ x0, x1, floor, at: [x, ...], id }]`: one hard floor with 110 px of bark past both ends; no soft, flag or
@@ -69,11 +67,6 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 | J3 | f178ea8a4c33c776193cbf30ced171b918a91a51 (the code; the pushed merge holds it file for file) | STEPFOOT 5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7, W5F ff6e84ff7d1d7c1217c19edb0df6b2242c9779ae, W5H 0a85191f12671539b89cf548184f012713c28b09 and 384cf5b1a9f27c3cd200f20b0947bb8abe71f650 (bots), W5C 6890597b80eb87441f769e7a57ce738baa360b00, LIGHT 7b1fc0ca6c8546758a080f2d2377579533577000, W5G 3c5c4b262eb67313fbb4c737664eabeb340274d4 and fedc9e1649d2c0833a1938f585faa331d29e492c (bots), W5D 3ad3d6aaf9472c0bf09121ff1c28f120fcefd726, W5T fce58fe587b3af1bd94003cf058de1762b84166c, cdbc8da8fe052f6fd38afab1d052fa68aa991d9f and 7bbabe64998ac602a08fced8f53918985bb578dc (picked) |
 | J4 | ddcf7783df37255720f9a8f3b63ad18c10930b4e (the code) | W5E 873946f1971cc8df25827dfb063a30e43ecc364b, STEPFOOT 44e8265f7ffc69e8063dd9db368138a2d8b3f624, W5C 70dacaba3376c1e8fb5b26f9c7f6112ca13844e9, LIGHT a3bd321b89802ee379eb158e3dae2d797f0cced2, AIRREACH b56abd7d4a7e3186177b7c5505a3a4dc4004177b, BOTS2's bough and rescue patch (4f146e915), release-0.10.18's freeze d980947425313604d8d095ad8a5208c1b762943c |
 | J5 | 075c25bc82223d8002013f7466be94b4e969eb26 (the code) | W5C a3fe44a68715d03f21c471fc15659aa8d5421e97; W5D 25e3524915d42448a390e8170f363914e5b8275c, 287bc080a, 8df8d3a65 (picked); W5E 80040e1a9a7dafb6f1289bc5259a3e3f0112274b; W5F 5fa70b8c88fb3cf8027d370b7b43b418d6123395; W5G 5ec24368414964d79d60ea04095bcf4c8a5206f1; W5H 222501501dc9f76c7a686ede98792cfc86b7ffa8, 85fb4c2d7, f83e307ea, 676cbf9f6 (picked); W5T 40f45f49ee6a50439a530358a889736da7033f17; LIGHT 7b8bde89168ad5b7507b2e337835122c513f2c95; STEPFOOT e29fd49decad96cd799ad046015921423869acb6; AIRREACH dcf91d15f (picked); BOTS2 700c6800a and 705bd642a (patches); LAIRDRAW bf46a49f1 (the memory alone, picked); release-0.10.18's second freeze 42186957efb178af582ff53ee19060d5d9e5502e |
-| J5.1 | 92ee28f93498ea2d0b5155ce8e6e15cad86922ed (the code) | the narrow bank's own grass 2e7913a03 (STEPFOOT), W5T e60ca70f0 (a pop off soft ground sets him on a floor) |
-| J5.2 | cc717e2bc3c87cec75afec90a594cdf05bf03f7c (the code) | W5E 69c409be9, 5be17b7ea, f576e62e1 (picked): a flag is progress, a liana is not wandering, the trolley's first line is said |
-| J6a | 2f0f9f7c8b9fe67b17425b941a7febc84f27f9be (the code) | W5G 4cf3cf275, W5D c32405f32, W5E 052469904, BOTS2 c1c2086ae, LAIRDRAW 4334504db (picked) |
-| J6 | edf699622ed17a8c368023d8de3fe1a5b0123ff6 | LIGHT 50f8f5cea; LAIRDRAW e41333b3d (ten lairs, the lead's yes); W5E f4ab007fd; W5T 7b3b4b43e, f9efd3224, bf47a6e1a; W5H 05a89b775, 0d04ee252; W5D 7e2d01fa1's search and 92f314797; AIRREACH b4c3e5fb1; W5F 4b6d10b81, 01f3adcef; STEPFOOT 06775b5be, a5e7decd5, 2f246664c, 44142d2c4; BOTS2 1-air-and-ways (with 5-9), 2-step-down; 5-5 bc057c4bb, 5-6 df8ff2315, 5-7 af2672a8e, 5-8 32f0215b3, 5-9 7808671b6 |
-| J6.1 | d314d640e880c2631a4feb5b8e4e6c293256ec28 | DIRECT-55 2930ac673 (5-5's last beat, the fall proof); DIRECT-57 a6a60c8f6; DIRECT-58 d5e2ae7cb (the silent walk's proof, the lead's ruling); DIRECT-59 3f987f3f5; W5E 7dc72946a; W5F 7d55165d3, 368c3c6ca (the curls), 60ca7f818; W5T f9efd3224 and before, e3fd4808b, a781f331b; LIGHT 19936a6e3; W5G cd8fe50b1; BOTS2 c4b627aeb's 3-pit-turn-toys; the seed rows and lengths of 5-7 and 5-9 |
 
 ## Settlements (worked out first by ENG-49REDS; replayed here to the same tree f986a6a00cc636121ca169ace55ee2c106d9403b, then each read)
 - w5Kit.ts W5_TEACH: 5-1's newer words for `bloom` and `trolley` kept; both lanes still had the old ones beside their new lines, which are added.
@@ -223,60 +216,9 @@ Toy numbers 5-50 to 5-99 are used up: the next go down from 5-47.
 pics/J5-old-levels-live-over-j5-upright.jpg and -sideways.jpg: same layouts; 5-6's pale hole at a step's foot is gone; 5-8's breaking bough and bounce look as live. NOT seen on
 the page: Dot's three new lines after a fall and the word "bloom", which these levels say too.
 
-## The bar at J5 (code 075c25bc8; logs/J5-gate.txt)
-| check | result |
-|---|---|
-| the lock against live main | builds 3264, stages 102, unchanged 95. Changed: 5-1 and 5-2 (the new 5-1, one word in 5-2's old hint) and 0.10.18's 1-7, 4-9, 9-3, 9-5, 10-3, which equal that release's freeze 42186957e (160 builds) |
-| 47 toys, every cast bot, both settings, seed 1 | runs 423 bad 0 |
-| the same toys, seeds 2 to 12 | runs 4653 bad 1: 5-97, kid, Normal, seed 9 (time ran out; clean on J6a) |
-| every piece end to end on one stage, seeds 1 to 4 | runs 36 bad 0 |
-| tierBots; generality, known, art, stepfoot, endslab, endcheck | 9 of 9; PASS |
-| drawcheck, 14 toys, both ways (code b052053ec) | PASS |
-| 14 toys and 5-1 on the real page, both ways | errors 0 |
-| validate.test cases 40 to 43 | red, INHERITED: the same four are red on live main |
-| the other test files on J5, J5.1's own bar, J5.2's 266 files, buildcheck | STILL RUNNING |
+## The bar at J5
+(being filled in: the final lock, seeds 1 to 12, the test files, drawcheck and buildcheck are running)
 
-## Found on ENG-W5C's line A def6823b4 (release A's head at that time)
-w5RealReach.test is red for 5-2 (stops at the chair ladder, x 14390) and 5-4 (stops at the first singing web, x 3580 to 4133). The bots finish both stages (9 of 9 each).
-With ENG-W5D; the test is not to be loosened.
-
-## J6: what each clash settled
-- Words and rows of a level (card, journal, clue, find's hint, Dot's lines, loading list): each level's own, never another branch's older copy. 5-7's card and journal page are
-  ENG-W5E's (the lead's words), its wayside line ENG-W5C's (line B); directLevel57.test and wayside.test ask for those.
-- 5-7 and 5-9 are listed in HAND_STAGES: unlisted, the loading screen took them for the old generator's (five animals fetched, World 5's props not).
-- stageSheets.test: World 5 has no generated stage left, so the generator's rule is asked of 5-8's row under an id no plan names, as a climb and as a road.
-- The lairs' branch holds older copies of the light's memory work: only what it adds over ENG-LAIRDRAW's bf46a49f1 went in; the light's files are ENG-LIGHT's.
-- comesAndGoes.test: DIRECT-59's (leaf pads and moon steps). levelcost.ts: DIRECT-57's, the newest. realReach.ts: ENG-W5D's, which holds all three lanes' moves.
-- The trolley's height rule is ENG-W5T's SIGHT.level; ENG-W5G's TROLLEY.level, the same number, is gone. generality's known list is one shorter (gen2's 5-9 row).
-
-## The bar at J6 (code edf699622; logs/J6-gate.txt). It was stopped before its test files were through
-| check | result |
-|---|---|
-| the lock against live main | builds 3264, stages 102, unchanged 90. Moved: 5-1 and 5-5 to 5-9 (new), the old 5-2 (its hint's word, and the note, now on 5-7), 0.10.18's five stages (equal to its freeze, 160 builds) |
-| 47 toys, every cast bot, both settings, seed 1; every piece on one stage | runs 423 bad 0; runs 9 bad 0 |
-| the bots on the levels, seeds 1 to 3, 27 runs each | 5-5, 5-6, 5-8: 27; 5-7: 26 (kid Normal 2, one rescue); 5-9: 26 (middle Normal 1, one rescue) |
-| drawcheck, 5-1 to 5-10 and nine others, both ways | FAIL: 5-9 sideways (x 6715) shrunkOver2_5x 36.75, limit 32; toy 5-49 sideways 48.5 |
-| NOT RUN | the page, seeds 2 to 12, clipcheck, buildcheck, most test files, the whole suite |
-
-## J6.1: what was run on it (logs/J6.1-reds.txt)
-- On 1b7f4d35f (without ENG-W5G's tree): 22 test files, 21 green. Cured: botsRoomSkills, leap, moonRow, softRow, bloomRow, trolleyRail, waitLine, levels, gen2's game proofs.
-- On d314d640e: tsc; greatTree, lightHold, levelHolds, w5LightOnce, w5Rude 59 of 59; drawcheck of 5-9 and 5-49: 5-9 sideways still 36.75, 5-49 12.7 (it swings with the particles in the air).
-- NOT RUN on J6.1: the lock, the toys, the rest of drawcheck, the bots on the levels, the page, World 5's other tests, the whole suite.
-
-## To finish release B
-1. TAKE, not in J6.1: ENG-STEPFOOT 7c8c8ed312c71acc2b0e4fa4b016d35ef2f39629 (cheaper pillars and slid rocks; not looked at here; before anything is timed); ENG-W5E's cure for 5-3's
-   and 5-4's lines (no hash was sent; their branch t-eng-w5e stood at 2d75b02d5ea791449b1fc3a5a3990ff084042937, not looked at here); ENG-W5D b7677a477 (iced cakes, four files named in
-   their message; wait for their drawcheck and the lead's look).
-   ENG-W5D's reach search for 5-5 to 5-9 (came after the stop): reference/qa-reports/ENG-W5D/patches/reach-5-5-to-5-9-on-fda6e2733.patch at ac27a054a9bcd213e8563d5905230989afab8619
-   (t-eng-w5d), `git am`. REPORTED by them, not run here: green on 5-1 to 5-9, both settings, on fda6e2733; no way shut to a player. Over the cakes take
-   w5FeastLook.ts and w5Draw.test.ts's last test from f1529bcc23e1d38cc98f9ad203e58922347d5630 (5-3's hidden boughs).
-   DIRECT-55 f38cba80b64fb2e0e60b48ce1b0197f6af394014 (after the stop), 5-5 in place of 2930ac673: the leaps' petals on the flight, the last bough holds 1.4 s. REPORTED: its test 14 of 14.
-   Their note, not urgent, no owner yet: levelCheck.ts:1608 asks a petal's reach without the leaf, so from World 5 on a petal in mid full leap reads "out of reach".
-   ENG-W5T 6b391a8620612e8ddef5e3396a0cf22f362fcf00 (after the stop), the third of three; the first two are in J6.1. Without it 5-9's joke still flashes in the next room. REPORTED:
-   looked at on the page both ways up, roomLines 6 pass.
-2. CURE, blocking: 5-9's draw breach (sent to ENG-LAIRDRAW, with toy 5-49's). The reach search blocks until the patch above is in and green on the joined head.
-   ENG-LAIRDRAW was stopped before starting on 5-9's breach or toy 5-49's: NOBODY HAS BEGUN either; both are written up as owed in their REPORT.md (t-eng-lairdraw
-   e355fc2e6a8ff8f8c309e6061f18fc806fc7a3e2). Their patch there for 5-8's frame is unfinished: do NOT join it.
-3. JOIN with ENG-W5C's line B: line A's 5-2 to 5-4; the old hand-built 5-5 goes with its tests; finds.ts for World 5 reads snail 3 and note 7, and 5-2 lays no note. Red until then:
-   finds 3, findsPlaced 1, w5Order 11 and 12, w5Stage55, w5QA5's two cocoon tests.
-4. PROVE the joined head: lock, toys seeds 1 to 12, all of World 5 in drawcheck both ways, ENG-LAIRDRAW's frame time on 5-7 and 5-8, the page, then REL-50's whole suite.
+## For J6
+ENG-W5G 7eb06befb808daa771ff9ad40bf47b98d0829893 (Dot's tug never holds him for good); ENG-LAIRDRAW's ten lairs, once somebody has looked at ten bosses on the page; ENG-BOTS2's leaf
+and rooms patches; ENG-W5F's rest line.

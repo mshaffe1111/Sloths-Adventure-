@@ -1,3 +1,0 @@
-lock: 100/102 stages unchanged
-  5-2: collectibles
-  5-7: size, platforms, vines, enemies, collectibles, spawnX, spawnY, exitTotemX, exitTotemY, checkpoints, crown, backdrops, dare, updrafts, fallPrice, direct, nets, proto.w5, proto.hints, proto.beats, proto.ownPetals, gen2, proto.dress

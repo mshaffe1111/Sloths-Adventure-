@@ -1,0 +1,48 @@
+HEAD 2fb8508c3b62c770f92c71874d2fe7c55be8bab7
+# 5:09:47 PM load 1.14 2.95 4.46 sideways r1
+4-3 sideways {"start":{"missing":0,"most":28,"paint":126.1,"peak":126.1,"p95":126.1,"over33":120,"quiet":161.5,"frames":[1,119]},"settle":{"missing":19,"most":3,"paint":216.1,"peak":376.4,"p95":376.4,"over33":45,"quiet":118.3,"frames":[12,33]},"run":{"missing":5,"most":3,"paint":167.2,"peak":361.8,"p95":361.8,"over33":240,"quiet":119,"frames":[17,223]}}
+1-6 sideways {"start":{"missing":0,"most":28,"paint":74.9,"peak":74.9,"p95":74.9,"over33":120,"quiet":106.2,"frames":[1,119]},"settle":{"missing":21,"most":3,"paint":431.8,"peak":726.4,"p95":726.4,"over33":45,"quiet":115.1,"frames":[13,32]},"run":{"missing":0,"most":3,"paint":274.7,"peak":433.9,"p95":433.9,"over33":240,"quiet":87.5,"frames":[16,224]}}
+5-1 sideways {"start":{"missing":0,"most":17,"paint":290.4,"peak":378.2,"p95":378.2,"over33":120,"quiet":130.6,"frames":[11,109]},"settle":{"missing":15,"most":3,"paint":471,"peak":649,"p95":649,"over33":45,"quiet":146.9,"frames":[13,32]},"run":{"missing":0,"most":3,"paint":373.5,"peak":472.1,"p95":472.1,"over33":240,"quiet":143.8,"frames":[16,224]}}
+5-2 sideways {"start":{"missing":0,"most":32,"paint":109.8,"peak":109.8,"p95":109.8,"over33":120,"quiet":125.8,"frames":[1,119]},"settle":{"missing":11,"most":3,"paint":356.3,"peak":485,"p95":485,"over33":45,"quiet":146.1,"frames":[11,34]},"run":{"missing":0,"most":3,"paint":272.3,"peak":488.3,"p95":488.3,"over33":240,"quiet":133.8,"frames":[9,231]}}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: no ground square seen: start the dev server afresh
+    at eval (eval at evaluate (:311:30), <anonymous>:37:68)
+    at async <anonymous>:337:30
+    at /home/user/Sloths-Adventure-/tools/perf/zz-newground.mjs:50:36 {
+  log: []
+}
+
+Node.js v22.24.0
+EXIT 1
+# 5:15:20 PM load 1.32 1.92 3.54 upright r1
+4-3 upright {"start":{"missing":0,"most":16,"paint":92.1,"peak":92.1,"p95":92.1,"over33":120,"quiet":93.6,"frames":[1,119]},"settle":{"missing":12,"most":3,"paint":147.9,"peak":172.2,"p95":172.2,"over33":45,"quiet":73.6,"frames":[10,35]},"run":{"missing":0,"most":3,"paint":141.9,"peak":261.5,"p95":217.1,"over33":239,"quiet":74.9,"frames":[21,219]}}
+1-6 upright {"start":{"missing":0,"most":20,"paint":85.7,"peak":85.7,"p95":85.7,"over33":120,"quiet":78.7,"frames":[1,119]},"settle":{"missing":11,"most":3,"paint":397.4,"peak":656.8,"p95":656.8,"over33":45,"quiet":75,"frames":[9,36]},"run":{"missing":0,"most":3,"paint":361.1,"peak":487.5,"p95":487.5,"over33":240,"quiet":70.5,"frames":[18,222]}}
+5-1 upright {"start":{"missing":0,"most":12,"paint":211.1,"peak":301.4,"p95":301.4,"over33":120,"quiet":111.5,"frames":[10,110]},"settle":{"missing":9,"most":3,"paint":388.7,"peak":544.8,"p95":544.8,"over33":45,"quiet":163.1,"frames":[8,37]},"run":{"missing":8,"most":3,"paint":344.8,"peak":639.2,"p95":575.4,"over33":240,"quiet":144,"frames":[24,216]}}
+5-2 upright {"start":{"missing":0,"most":25,"paint":103,"peak":103,"p95":103,"over33":120,"quiet":99.3,"frames":[1,119]},"settle":{"missing":15,"most":3,"paint":426.5,"peak":526.5,"p95":526.5,"over33":45,"quiet":134.1,"frames":[6,39]},"run":{"missing":3,"most":3,"paint":257,"peak":403,"p95":381.2,"over33":240,"quiet":109,"frames":[24,216]}}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: no ground square seen: start the dev server afresh
+    at eval (eval at evaluate (:311:30), <anonymous>:37:68)
+    at async <anonymous>:337:30
+    at /home/user/Sloths-Adventure-/tools/perf/zz-newground.mjs:50:36 {
+  log: []
+}
+
+Node.js v22.24.0
+EXIT 1
+
+## 5-4 beside 4-3, a second pass (5-3 has no painted ground squares on its run: its table lays its own ground, so this timer cannot read it)
+HEAD 2fb8508c3b62c770f92c71874d2fe7c55be8bab7
+# 5:20:11 PM load 1.04 1.47 2.91 sideways r1
+4-3 sideways {"start":{"missing":0,"most":28,"paint":124.7,"peak":124.7,"p95":124.7,"over33":120,"quiet":121.1,"frames":[1,119]},"settle":{"missing":19,"most":3,"paint":152.6,"peak":241.5,"p95":241.5,"over33":45,"quiet":87.1,"frames":[12,33]},"run":{"missing":5,"most":3,"paint":135.3,"peak":242.1,"p95":242.1,"over33":240,"quiet":100.1,"frames":[17,223]}}
+5-4 sideways {"start":{"missing":0,"most":23,"paint":137.8,"peak":137.8,"p95":137.8,"over33":120,"quiet":133.9,"frames":[1,119]},"settle":{"missing":20,"most":3,"paint":377.4,"peak":472.9,"p95":472.9,"over33":45,"quiet":130.1,"frames":[12,33]},"run":{"missing":0,"most":3,"paint":227.7,"peak":369.9,"p95":369.9,"over33":240,"quiet":117.1,"frames":[17,223]}}
+EXIT 0
+# 5:22:18 PM load 1.58 1.60 2.78 upright r1
+4-3 upright {"start":{"missing":0,"most":16,"paint":84.1,"peak":84.1,"p95":84.1,"over33":120,"quiet":88.7,"frames":[1,119]},"settle":{"missing":12,"most":3,"paint":139.3,"peak":207.1,"p95":207.1,"over33":45,"quiet":64.1,"frames":[10,35]},"run":{"missing":0,"most":3,"paint":109.7,"peak":185.6,"p95":165.8,"over33":240,"quiet":62.8,"frames":[21,219]}}
+5-4 upright {"start":{"missing":0,"most":16,"paint":232.1,"peak":276.3,"p95":276.3,"over33":120,"quiet":89.2,"frames":[12,108]},"settle":{"missing":18,"most":3,"paint":567.3,"peak":709,"p95":709,"over33":45,"quiet":217.3,"frames":[9,36]},"run":{"missing":25,"most":3,"paint":312.8,"peak":645.6,"p95":440.8,"over33":240,"quiet":124.9,"frames":[23,217]}}
+EXIT 0

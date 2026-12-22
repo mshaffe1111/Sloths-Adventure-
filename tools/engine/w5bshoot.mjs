@@ -20,7 +20,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { pop: process.env.STAGE ?? '5-4', trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', cup: '5-85', seam: '5-4', acts: process.env.STAGE ?? '5-1', voice: '5-48', figure: '5-48', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', cup: '5-85', seam: '5-4', acts: process.env.STAGE ?? '5-1', voice: '5-48', figure: '5-48', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
 const toyId = TOYS[toyName];
 
 const up = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.ok, () => false);
@@ -202,23 +202,6 @@ const SCENES = {
     await h.shot('cup-3-still', st);
   },
   /** ENG-W5T: a stage's trolleys (STAGE=5-1) with him before each: out on its road, and parked at its home: nothing tall stands before it */
-  /** ENG-W5T: a pop off a soft floor (STAGE, AT=x,floor,facing;...): sat, then six frames 100 ms apart from the frame it lets go */
-  async pop(h) {
-    await h.read(() => { for (const q of window.__engine().currentStage.proto.hints) q.shown = true; });
-    for (const [n, at] of (process.env.AT ?? '1950,1035,1').split(';').entries()) {
-      const [x, y, dir] = at.split(',').map(Number);
-      await h.stand(x, y, 300);
-      await h.key(dir > 0 ? 'ArrowRight' : 'ArrowLeft', 100);
-      const phase = () => h.read(() => window.__engine().w5.softNow.phase);
-      for (let i = 0; i < 40 && (await phase()) !== 'held'; i++) await h.step(100);
-      await h.step(300);
-      await h.shot(`pop-${n + 1}-0-sat`);
-      for (let i = 0; i < 60 && (await phase()) === 'held'; i++) await h.key(i % 2 ? 'ArrowLeft' : 'ArrowRight', 67);
-      for (let i = 1; i <= 6; i++) { await h.shot(`pop-${n + 1}-${i}`); await h.step(100); }
-      await h.step(900);
-      await h.shot(`pop-${n + 1}-7-after`);
-    }
-  },
   async acts(h) {
     const trs = await h.read(() => { for (const q of window.__engine().currentStage.proto.hints) q.shown = true; return window.__engine().w5.trolleyView.map(({ tr }) => ({ x0: tr.x0, x1: tr.x1, y: tr.y, home: tr.home, rail: !!tr.rail })); });
     const put = (i, s) => h.read(([i, s]) => { const w = window.__engine().w5; w.trolleySt[i] = { ...w.trolleySt[i], t: 0, seat: 0, met: true, ...s }; }, [i, s]);

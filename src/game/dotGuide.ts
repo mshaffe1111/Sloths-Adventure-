@@ -63,16 +63,10 @@ export interface GuideLine {
   /** the moment of play it waited on (StageHint.on) and where that was (world px): waiting its turn it is dropped, unsaid, LATE.momentMs after its
    *  moment, or as soon as that place is off the screen; the lines of one moment follow each other (the lead, 12-22: late is worse than lost) */
   moment?: LineMoment;
-  /** on a level made of one-screen rooms, the room (or the way between two) it was said for: it goes with that room, up or waiting, the moment he is
-   *  through its door (GuideQueue.leaveRoom; 5-9: the leap's words stood in the empty room, and its joke went up in the next one; the lead, 12-22) */
-  room?: number;
   /** the sender asked for this long on screen (ms); the reading time is the floor */
   ms?: number;
   /** it goes after this long at most (ms), done or not: a boss fight's lines, which belong to one attack (about 6 s) */
   capMs?: number;
-  /** a word about what has just happened to him (a fall's, wayside.ts wayCard): it goes past a line that is only waiting out the gaps between lines, or
-   *  it would be old news behind it, stands its short time (capMs) before it gives way to a lesson, and never comes back (5-6 on the page: "Hot! Hot!" died behind the pour's lesson, held 30 s by Tips) */
-  brief?: true;
   /** how long it may wait in the queue before it is old news (ms) */
   waitMs?: number;
   /**
@@ -292,8 +286,6 @@ interface Waiting {
   seq: number;
   /** (the phone) a card cut short mid-read, waiting to be read in full: it is finished even if its lesson has since gone stale */
   back?: boolean;
-  /** it answers another speaker's line of the same moment (GuideLine.moment): it follows that one off the screen too */
-  answers?: true;
   /** a thing's first lesson cut it (thingCutIn): how long it had been on the screen by then (ms). It owes the level's next line only the rest */
   had?: number;
   /** a first-time lesson a level's line came in over (ENG-DQ): it comes once more, right after, unless its move is done or it is stale */
@@ -393,8 +385,6 @@ export interface TickEnv {
   /** (ENG-47FIX item 3 guard, the lead 3:57 PM) he is within the goal lesson's ask distance of the door (lessons.ts goalNear): a held
    *  wayside card never starts there (the stage's end is the goal's) */
   nearGoal?(): boolean;
-  /** he is at the way out of the one-screen room he is in: its lines do not go up now (GuideLine.room) */
-  roomDoor?: boolean;
 }
 
 /**
@@ -681,7 +671,7 @@ export class GuideQueue {
       if (cur.line.hazard && x.back) continue;
       if (!w || rank(x.line) > rank(w.line) || (rank(x.line) === rank(w.line) && x.seq < w.seq)) w = x;
     }
-    return !!w && !(env.roomDoor && w.line.room !== undefined) && this.takeOver(w, now, env);
+    return !!w && this.takeOver(w, now, env);
   }
   /** the line waiting `w` takes the place of the card up, which comes back as its kind does (ownCutIn, thingCutIn) */
   private takeOver(w: Waiting, now: number, env: TickEnv): boolean {
@@ -857,17 +847,6 @@ export class GuideQueue {
     this.begin(line, now, 0);
   }
 
-  /**
-   * He is through a room's door (GuideLine.room): every line of that room is over. Up, it goes at once, read or not: its least time counts only
-   * while he is in the room. Waiting, it is never said. One he never had time to see is handed back unseen (takeDropped), so a lesson stays untaught
-   */
-  leaveRoom(room: number, now: number): void {
-    const c = this.cur;
-    for (const w of this.waiting) if (w.line.room === room && !this.saidAt.has(w.line.key)) this.dropped.push(w.line);
-    if (c?.line.room === room && (now - c.startedAt < GUIDE.minShowMs || (this.seesScreen && !c.onScreen))) this.dropped.push(c.line);
-    this.clear((l) => l.room === room, now, true);
-  }
-
   /** the lines the queue's own rules dropped before they were ever said (tick), since the last takeDropped */
   private dropped: GuideLine[] = [];
   /** take the lines dropped unseen since the last call (DotGuide: a lesson among them is handed back to the engine as untaught) */
@@ -990,21 +969,15 @@ export class GuideQueue {
     const dt = this.lastTick >= 0 ? Math.max(0, now - this.lastTick) : 0;
     this.lastTick = now;
     this.waiting.forEach((w) => { if (w.line.place) w.place = this.lookPlace(w.line.place, w.place, env); });
-    const mates = new Map(this.cur?.line.moment ? [[this.cur.line.moment.id, this.cur.line.who]] : []);
+    const mates = new Set(this.cur?.line.moment ? [this.cur.line.moment.id] : []);
     this.waiting = this.waiting.filter((w) => {
       if (w.place?.gone) return false;
-      // (a word about a fall, cut short: its moment has gone, it never comes back)
-      if (w.line.brief && (w.back || w.again)) return false;
       // (a line on a moment, GuideLine.moment: its clock stands still behind the other lines of the same moment, and where nothing may start)
       if (w.line.moment && inWindow(w)) {
         const m = w.line.moment;
-        // (an ANSWER, another speaker's line behind one of the same moment, follows that one wherever he is by then, within the same time (the lead,
-        //  12-22). 5-4's end: he climbs on to the door from the bow, and Pokey's "It knows where we're going." was dropped while Dot's "It bowed.
-        //  Why did it bow?" was still up)
-        if (mates.has(m.id) && mates.get(m.id) !== w.line.who) w.answers = true;
         if (mates.has(m.id) || env.hold || env.hush?.(w.line)) w.paused = (w.paused ?? 0) + dt;
-        if (now - w.t0! - (w.paused ?? 0) > LATE.momentMs || (!w.answers && env.offView?.(m))) return false;
-        mates.set(m.id, w.line.who);
+        if (now - w.t0! - (w.paused ?? 0) > LATE.momentMs || env.offView?.(m)) return false;
+        mates.add(m.id);
       } else
       // (ENG-QUEUE ruling 2: a laid line or an aside past its moment, LATE.ms or LATE.px, is dropped unsaid. Its clock stands still while
       //  nothing may start (the stage-start goal card) or a moment the camera shows hushes it: it is said a breath after that moment)
@@ -1175,7 +1148,7 @@ export class GuideQueue {
       //  start; it has been read, and does not come back. It stays its untapped 3x (R-165.175, the slow reader) only while nothing waits:
       //  4-3's note, 27.5 s to read, held the panel and Dot's molting line 82.5 s. A must-know card still stays: storySeen.test)
       else if (this.fadeK > 1 && !isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.handOff(now, env)) why = 'read';
-      else if (l.kind === 'story' && !l.brief && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
+      else if (l.kind === 'story' && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
         // (a line of a scene may give way again: the scene's lines come one after another over a long stretch, and a tip about a thing
         // coming up waited a whole line of it out behind one that had given way once already. 5-5's soft chairs, v198)
@@ -1222,9 +1195,8 @@ export class GuideQueue {
       this.begin(any.line, now, 0);
       return this.cur;
     }
-    let b = this.best(now, env);
+    const b = this.best(now, env);
     if (!b) return null;
-    if (!b.line.brief && !this.mayStart(b, now, env)) b = this.waiting.find((w) => w.line.brief && inWindow(w) && !heldBack(w.line, env) && !env.hush?.(w.line)) ?? b;
     // (an `anyway` line skips the breath too: her clock stands still while he blinks, so at a set-back every 2 s the breath never passed)
     // (ruling 2: an aside under the window takes the breath, not the story gap: 8 s of gap would spend its whole window)
     const gap = b.line.kind === 'story' && !b.line.scene && !b.line.laid && !inWindow(b) ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
@@ -1241,7 +1213,7 @@ export class GuideQueue {
    *  urgent; (calm) not in the stage's first seconds, and the gaps and the busy limit between lines. tick starts it by this; a card read
    *  in full gives way to it by this too (ENG-MUST (B)) */
   private mayStart(b: Waiting, now: number, env: TickEnv): boolean {
-    if (env.hold || (env.roomDoor && b.line.room !== undefined)) return false;
+    if (env.hold) return false;
     // (ENG-DOTQ: a repeat, a general line said before, does not start with the level's own line due a blink away ahead: it would be cut
     //  at once. It waits and comes after that line)
     if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;

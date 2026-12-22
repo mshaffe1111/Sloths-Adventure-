@@ -86,3 +86,25 @@ test('and it is the only plant the engine puts there itself: every other one w5P
   assert.equal(calls.filter((l) => !/\bd\.x, d\.b, d\.w\b/.test(l)).length, 1, calls.join('\n'));
   assert.ok(calls.some((l) => l.includes('of TROLLEY_GRASS')));
 });
+
+/** a hollow's back wall (ENG-W5D; w5FeastLook.ts layWalls) behind everything: the faults in the order (none: it holds) */
+export function wallOrderFaults(engine: string, w5: string, look: string): string[] {
+  const out: string[] = [], r = body(engine, /\n {2}public render\(\) \{/);
+  const far = r.indexOf('this.w5?.drawDrift('), ground = r.indexOf('drawProtoScene(ctx, this.platforms'), back = r.indexOf('this.w5?.drawBack(');
+  if (!(far >= 0 && ground > far && back > ground)) out.push(`render(): the far things ${far}, the engine's own ground ${ground}, World 5's back layer ${back} (in that order)`);
+  if (!body(w5, /\n {2}drawDrift\(ctx[^)]*\) \{/).includes('drawFeastFar(')) out.push('the feast\'s far things are not drawn with the drift, before the ground');
+  const fn = (name: string) => { const i = look.indexOf(`function ${name}(`); return i < 0 ? '' : look.slice(i, look.indexOf('\n}\n', i) < 0 ? undefined : look.indexOf('\n}\n', i)).split('\n\n')[0]; };
+  const paints = /notchOf\(|recessShade\(/;
+  if (!/layWalls\(/.test(fn('drawFeastFar')) || !paints.test(fn('layWalls'))) out.push('the hollows\' back walls are not laid with the far things');
+  for (const name of ['drawFeastGround', 'layGround', 'drawFeastBack', 'drawFeastFront', 'drawCoats']) if (paints.test(fn(name))) out.push(`${name} lays a back wall: over the boughs the engine has drawn`);
+  return out;
+}
+
+test("ENG-W5D: a hollow's back wall is laid before the engine's own ground, so it never covers a bough he stands on (5-3, x 2240 to 2730: he ran on nothing)", () => {
+  const engine = read('./engine.ts'), w5 = read('./w5Play.ts'), look = read('./w5FeastLook.ts');
+  assert.deepEqual(wallOrderFaults(engine, w5, look), []);
+  // (planted: the wall laid with the cloths again, as it was)
+  const planted = look.replace(/(function layGround\([^)]*\): void \{\n)/, '$1  if (notchOf(f.row.cloths[0], f.row.cloths)) recessShade();\n');
+  assert.notEqual(planted, look);
+  assert.match(wallOrderFaults(engine, w5, planted).join(), /layGround lays a back wall/);
+});
