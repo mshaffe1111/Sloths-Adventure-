@@ -19,7 +19,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', orchids: '5-86', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
 const toyId = TOYS[toyName];
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -33,6 +33,33 @@ let shots = 0;
 
 /** each toy's scenes: (h) => shots, h the page helpers */
 const SCENES = {
+  /** the lead 12-21: him walked up against each prop and stopped, from the side where he overlaps its painting most (its solid is only its
+   *  measured span, w5Kit.ts propSpan), and the pot from its round side too */
+  async overlap(h) {
+    const st = () => h.read(() => { const p = window.__engine().player; return { x: Math.round(p.x), vx: Math.round(p.vx), g: p.grounded }; });
+    const info = (i) => h.read(async (i) => { const K = await import('/src/game/w5Kit.ts'); const pr = window.__engine().currentStage.proto.w5.props[i]; const sp = K.propSpan(pr); return { x0: +sp.x0.toFixed(1), x1: +sp.x1.toFixed(1), piece: K.propPiece(pr), y: pr.y }; }, i);
+    const walk = async (i, side, name) => {
+      const q = await info(i);
+      await h.stand(side < 0 ? q.x0 - 150 : q.x1 + 150, q.y, 600);
+      await h.key(side < 0 ? 'ArrowRight' : 'ArrowLeft', 1600);
+      await h.step(400);
+      await h.shot(name, async () => ({ ...(await st()), ...q }));
+    };
+    await walk(0, 1, 'o1-pot-walked-up-from-its-soil-side');
+    await walk(0, -1, 'o2-pot-walked-up-from-its-round-side');
+    await walk(1, -1, 'o3-cup-walked-up-from-its-saucer-side');
+    await walk(2, 1, 'o4-rugB-walked-up-from-its-right');
+    // (rug A: the toy's one rug draws take B by its x; moved 76 px left IN THE SHOOT ONLY it draws take A, its solid moved with it)
+    await h.read(async () => {
+      const K = await import('/src/game/w5Kit.ts');
+      const e = window.__engine(), pr = e.currentStage.proto.w5.props[2], old = K.propSpan(pr);
+      const q = e.platforms.find((p) => p.art === 'kit' && Math.abs(p.x - old.x0) < 1 && Math.abs(p.y - (pr.y - K.HOP_PROP.rug.h)) < 1);
+      pr.x -= 76;
+      const sp = K.propSpan(pr);
+      Object.assign(q, { x: sp.x0, width: sp.x1 - sp.x0 });
+    });
+    await walk(2, -1, 'o5-rugA-walked-up-from-its-left');
+  },
   async rows(h) {
     const R = { firefly: 260, carving: 640, table: 1120, floor: 900 };
     const state = () => h.read(() => { const w = window.__engine().w5; return { firefly: +w.fireflyAt.toFixed(2), t: +window.__engine().gameTime.toFixed(2) }; });
