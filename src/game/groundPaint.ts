@@ -715,7 +715,7 @@ function paintedBack(w: number, e: GroundSheet['end'], d: number): number {
   return (e.cx - line(e.face, ((d + e.surf * END_H) / END_H) * (e.face.length - 1))) * ((e.w * END_H) / e.h);
 }
 /** the room a held piece needs outside its frame, in sheet pixels: its rows are slid out toward its end, the roots on its face with them */
-const HELD_ROOM = 110;
+const HELD_ROOM = 72;
 const heldPics = new Map<string, HTMLCanvasElement>();
 /** an end piece with each row slid out by what holding its face takes (heldBack), so the rock keeps its shape and its ink; kept, a few */
 function heldEnd(pic: CanvasImageSource, own: boolean, w: number, e: GroundSheet['end'], key: string, hold: number): HTMLCanvasElement | null {
@@ -920,7 +920,8 @@ export function endFaded(img: HTMLImageElement, e: GroundSheet['end'], w: number
   return c;
 }
 
-let shaded: HTMLCanvasElement | null = null;
+/** the scratch canvases, one for each frame width (a held piece's is wider: one between them was made again at every turn, 5-1 x 13000) */
+const shades = new Map<number, HTMLCanvasElement>();
 /**
  * `pic` (a piece's copy, its frame's size) darkened as the soil around it is, on its own pixels only, in a scratch canvas reused for every
  * end: the large soft blobs, anchored to the world where the piece stands (`at`; ENG-SOILSEAM: the end's band and rock without them stood
@@ -935,7 +936,8 @@ function shadeEnd(
   at?: { w: number; x: number; y: number; right: boolean; left: number; ew: number },
 ): CanvasImageSource {
   try {
-    if (!shaded || canvasLost(shaded, 'bank end shade')) shaded = document.createElement('canvas');
+    let shaded = shades.get(fw);
+    if (!shaded || canvasLost(shaded, 'bank end shade')) shades.set(fw, (shaded = document.createElement('canvas')));
     if (shaded.width !== fw || shaded.height !== fh) { shaded.width = fw; shaded.height = fh; }
     const g = shaded.getContext('2d')!;
     g.globalCompositeOperation = 'copy';
@@ -990,7 +992,7 @@ export function drawEnd(ctx: C, w: number, x: number, y: number, right: boolean,
   if (cutAt !== undefined && !faded) return true;
   let own = faded ?? endSolid(s.img, e, w);
   if (hold !== undefined) {
-    const held = heldEnd(own ?? s.img, !!own, w, e, `${w}|${e.x},${e.y}|${hold}|${cutAt === undefined ? '' : Math.round(cutAt - top)}|${fade ?? ''}`, hold);
+    const held = heldEnd(own ?? s.img, !!own, w, e, `${w}|${e.x},${e.y}|${hold}|${cutAt === undefined ? '' : Math.round((cutAt - top) / 8)}|${fade ?? ''}`, hold);
     if (held) {
       own = held;
       e = { ...e, w: e.w + HELD_ROOM, cx: (e.cx * e.w) / (e.w + HELD_ROOM) };
