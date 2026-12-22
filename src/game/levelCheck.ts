@@ -798,8 +798,8 @@ export const SLOT_KNOWN: ReadonlySet<string> = new Set((SLOT_KNOWN_JSON as { kno
 export interface WalkUnderSlot { id: string; text: string }
 /** every walk-under slot on a stage, known ones included (walkUnderSlot.known.json lists the live ones found the day the rule landed) */
 export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
-  // (a hand-made level: every step up onto a thin floor he cannot walk, this rule's among them)
-  if (stage.direct) return thinSteps(stage);
+  // (a hand-made level: every step up onto a thin floor he cannot walk, this rule's among them; THIN_STEP.fromWorld: its scope)
+  if (stage.direct && stage.config.worldIndex >= THIN_STEP.fromWorld) return thinSteps(stage);
   const out: WalkUnderSlot[] = [];
   // (ground he walks on as it stands: a solid floor, or a fragile one before it goes; a moving, drifting or bouncing piece is no place to
   //  walk into a side from)
