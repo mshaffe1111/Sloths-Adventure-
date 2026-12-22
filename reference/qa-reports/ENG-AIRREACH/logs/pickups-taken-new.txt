@@ -1,0 +1,6 @@
+9-3 normal 12: 5 of 5 taken; find: find@6949,536: walk from p17; not: none
+9-3 easy 12: 5 of 5 taken; find: find@6949,536: walk from p17; not: none
+9-5 easy 7: 0 of 1 taken; find: find@21958,451: NOT TAKEN; not: find@21958,451: NOT TAKEN
+10-3 normal 9: 1 of 1 taken; find: find@24823,458: walk from p85; not: none
+10-3 easy 5: 18 of 18 taken; find: find@26101,554: walk from p83; not: none
+10-3 easy 9: 4 of 4 taken; find: find@18916,458: walk from p62; not: none

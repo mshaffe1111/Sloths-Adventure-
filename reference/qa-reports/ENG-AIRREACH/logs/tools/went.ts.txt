@@ -1,0 +1,18 @@
+import './src/game/headlessDom.ts';
+import fs from 'node:fs';
+import { generateAllLevels } from './src/game/worldsData.ts';
+import { generateStage, setLayoutVariant } from './src/game/stageGenerator.ts';
+import { easyStage } from './src/game/easyMode.ts';
+import { withGoals } from './src/game/goals.ts';
+import { validateAsJudged } from './src/game/levelCheck.ts';
+import { flyBound } from './src/game/airBound.ts';
+import { easeAssist } from './src/game/physics.ts';
+import { skillGuaranteedAt } from './src/game/skills.ts';
+const S = process.argv[2], id = process.argv[3], every = Number(process.argv[4] ?? 1); const A = JSON.parse(fs.readFileSync(`${S}/lock/wt-base/${id}.links.json`, 'utf8')), B = JSON.parse(fs.readFileSync(`${S}/lock/wt-head/${id}.links.json`, 'utf8'));
+const c = generateAllLevels().find((q) => q.id === id)!; const kinds: Record<string, number> = {}; const ex: string[] = []; const out: any[] = [];
+for (const k of Object.keys(A)) { const now = new Set(B[k].full.l), went = A[k].full.l.filter((l: string) => !now.has(l)); if (!went.length) continue; const [, s, v] = k.split(' '); setLayoutVariant(Number(v));
+  const st: any = s === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal')); setLayoutVariant(null); let g: any; validateAsJudged(st, { inspect: (q: any) => (g = q) });
+  const m = (c.worldIndex - 1) * 10 + c.miniIndex; const b = flyBound({ setting: s as any, assist: s === 'easy' ? 1 : easeAssist(m), glide: skillGuaranteedAt('glide', m) }); const P = new Map(g.plats.map((p: any) => [g.key(p), p]));
+  for (const l of went) { const [f, t] = l.split('>'); const T: any = P.get(t); const V = f[0] === 'v' ? st.vines.find((q: any) => `v${q.id}` === f) : null, F: any = V ? { x: V.x - 19, width: 38, y: V.topY } : P.get(f); if (!T || !F) { kinds['?'] = (kinds['?'] ?? 0) + 1; continue; }
+    const gap = Math.max(0, T.x - F.x - F.width, F.x - T.x - T.width), dy = F.y - T.y, G = b[V ? 'climb' : 'ledge'].gap(Math.floor(dy), T.type === 'solid' && T.height >= 50); const why = gap > G ? 'too far' : 'no air'; const key = `${V ? 'climb' : 'ledge'} ${why}`; kinds[key] = (kinds[key] ?? 0) + 1; out.push({ k, l, why, gap, dy, G, h: T.height, V: V && { x: V.x, topY: V.topY, bottomY: V.bottomY }, T: { id: T.id, x: T.x, y: T.y, w: T.width, h: T.height } , F: V ? null : { id: F.id, x: F.x, y: F.y, w: F.width, h: F.height } }); } }
+fs.writeFileSync(`${S}/went-${id}.json`, JSON.stringify(out)); console.log(id, JSON.stringify(kinds)); const by = (w: string) => out.filter((q) => q.why === w); for (const w of ['too far', 'no air']) for (const q of by(w).filter((_: any, i: number, a: any[]) => i % Math.max(1, Math.floor(a.length / 5)) === 0).slice(0, 5)) console.log('  ', w, q.k, q.l, 'gap', q.gap.toFixed(0), 'dy', q.dy.toFixed(0), 'G', q.G.toFixed(0), q.V ? `vine ${q.V.topY}..${q.V.bottomY}` : `from ${JSON.stringify(q.F)}`, 'to', JSON.stringify(q.T));

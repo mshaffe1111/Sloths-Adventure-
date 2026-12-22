@@ -1,0 +1,5 @@
+import './src/game/headlessDom.ts';
+import { RealPlay } from './src/game/realPlay.ts';
+import { setDifficulty } from './src/game/difficulty.ts';
+setDifficulty('easy'); const r: any = new RealPlay('9-5', 7), p = r.p, c = (r.e.collectibles ?? r.stage.collectibles).find((q: any) => q.type === 'find');
+r.stand(c.x - 120, c.y + 26); for (let f = 0; f < 10; f++) r.frame({ right: true }); let n = 0; for (; n < 120 && !c.collected; n++) r.frame({ down: true }); console.log('fern', Math.round(c.x), Math.round(c.y), 'walked to', Math.round(p.x), 'crouched', n, 'frames, taken', c.collected);

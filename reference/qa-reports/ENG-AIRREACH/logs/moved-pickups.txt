@@ -1,0 +1,18 @@
+9-3 normal 12: live 118 pickups, now 117
+   live places left: find 2198,536; flower 6883,522; flower 25135,500; flower 25485,500; flower 4889,522; flower 5064,522
+   new places:       find 6949,536; flower 25032,500; flower 25207,500; flower 4847,522; flower 5022,522
+9-3 easy 12: live 129 pickups, now 128
+   live places left: find 2198,536; flower 6883,522; flower 25135,500; flower 25485,500; flower 4889,522; flower 5064,522
+   new places:       find 6949,536; flower 25032,500; flower 25207,500; flower 4847,522; flower 5022,522
+9-5 easy 7: live 141 pickups, now 141
+   live places left: find 18891,522
+   new places:       find 21958,451
+10-3 normal 9: live 144 pickups, now 144
+   live places left: find 3489,554
+   new places:       find 24823,458
+10-3 easy 5: live 156 pickups, now 155
+   live places left: find 16538,635; flower 26151,540; flower 22713,540; flower 22888,540; flower 23063,540; flower 4977,540; flower 5327,540; flower 14389,540; flower 14564,540; flower 14739,540; flower 29627,540; flower 29802,540; flower 29977,540; flower 18675,540; flower 18850,540; flower 19025,540; flower 15260,540; flower 15435,540; flower 15610,540
+   new places:       find 26101,554; flower 22749,540; flower 22924,540; flower 23099,540; flower 4969,540; flower 5319,540; flower 14433,540; flower 14608,540; flower 14783,540; flower 29702,540; flower 29877,540; flower 30052,540; flower 18627,540; flower 18802,540; flower 18977,540; flower 15378,540; flower 15553,540; flower 15728,540
+10-3 easy 9: live 152 pickups, now 152
+   live places left: find 24119,458; flower 18896,444; flower 13828,444; flower 14178,444
+   new places:       find 18916,458; flower 14364,510; flower 14539,510; flower 14714,510
