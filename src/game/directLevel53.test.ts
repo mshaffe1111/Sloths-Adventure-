@@ -157,7 +157,7 @@ function holes(s: Setting, runs = false): Array<{ x0: number; x1: number }> {
 test('harder as it goes (the lead, 12-22): Normal has no real drop in the first third, twenty or more after it, no two in one beat alike; Easy has a floor under every one', () => {
   assert.deepEqual(holes('easy', true), []);
   const h = holes('normal');
-  assert.equal(holes('normal', true).length, h.length + 1, 'one cookie run over nothing');
+  assert.equal(holes('normal', true).length, h.length + 2, "two cookie runs over nothing: after the turn, and the crux's");
   assert.ok(h.length >= 20, `${h.length} drops`);
   assert.ok(h[0].x0 > L('normal').width / 3 - 400, `the first drop at ${h[0].x0}`);
   // (each inside his reach with room: one jump flies 163 px, two 292; a wider one asks for the second jump and is never near its end)
