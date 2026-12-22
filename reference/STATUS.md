@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Mon 12-21, rewritten 10:41 PM ET for Tuesday's start.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 9:23 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -37,27 +37,30 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 - World 4 (12-11): the lead's mix `reference/design/v2/w4-mix.md`; Matt's page https://claude.ai/artifact/PmoQwr4ok6Znrrs6BwE8WV.
 - CALLS OF THIS SIZE ARE THE LEAD'S (Matt 12-21 5:48 PM: "Hey, I'll let you decide things like this."): decide, tell him in one line.
 
-## Tuesday 12-22, in order (NO HELPER IS RUNNING; each starts on Matt's go for the day, Opus 5.6)
-1. **THE LEVEL CHECK'S BOUND** (holds 4-9). It is too strict: of 330 links 1726d31af drops on 1-1, 202 are buried steps (right), 125 not done in
-   ~82,000 flights, 3 REAL (Easy doubles over 277-287 px). levelCheck.ts:647-660 airReach, airPath.ts Flood.spans, 36-54 px short; it refuses,
-   never lets a bad jump in. RULED: the bound flown on the engine's own step (doubles, take-off to where a late press still jumps), no pad;
-   then ONLY the runs of tierBots.test that still move are re-recorded. Page: ENG-BOTS2 REPORT on t-eng-bots2; lists in logs/tierBots-1-1/.
-2. **THE EATEN JUMP** (live today): a jump pressed 0 or 1 frame past an edge beside a climb's top is taken by the climb and lost (3-7 x 10,024;
-   146 of 197 climbs stand so by place). Own commits. Page: ENG-VAULT REPORT. Then 3-1's still pair, and a count of bare sides in Worlds 5-10.
-   Both by ENG-BOTS2, session_01FhBbYKV1CuNMchJiHNsqq3 (it may push only t-eng-bots2).
-3. **4-9 TO ITS RELEASE**: join t-eng-spirefoot 553a168b8 + t-eng-bots2 (bot 4547ea988, vault a8eb035e5, then 1 and 2) + main db5991b36. Trial: tower and
-   bots2 0 conflicts. The whole suite ONCE on that head; the 9 walkers outside the suite; registrycheck --stage 4-9; a lock against live MAIN
-   (did the strict check move any live layout?); LOADFAST's owed runs (`STAGES="1-1" tools/barc2.sh 20` rotated, the CI shard like for like;
-   check-7 arcs NOT RUN); the lead checks the words and plays to her door. RULED: ring 2's crumbling stones stay (110 px).
-4. **5-1, side by side with 3**: brief ready, `reference/handoffs/briefs-1221/direct-51.txt` (base main db5991b36 + t-eng-w5base 8b4c8a2d0, 0 conflicts).
-   Pieces FROZEN. Owed: 402 touched files never reached (named in ENG-W5B's logs). Watch: chair, still, spider, double are first taught in the
-   live 5-1. Joining it with 4-9's line later: 2 conflicts (CATALOG-MASTER.csv, lay.ts).
-5. **SLEEPY STEP 1B** (t-art-w5sleepy bb58c8024): ONE Hugging Face create, Matt's tap, ~$1.60; bar: line luminance 70 or more, band 0-1 px. Needed
-   before anything of World 5 goes toward main. HF: only the create, status and terminate calls wait on his tap; the lead calls none.
-6. The release after: MIDPLAY's five commits (42c6f04e6, 71d05dbba, 7dbeba09e, 1e71434f3, decb7bceb) + 16d9d4f9d, the danger watch decided.
-7. ENG-LAIRDRAW (boss lairs' drawing: 5-10, 6-10, 9-10, 10-10). 8. ENG-WATCH (RULED 4:37 PM 12-21: the watch leans the way he faces, 212 px
-   ahead, 168 px behind; the lesson cards' safe-to-stop the same; the kick and the shadow read one middle).
-9. 3-1: every bot reaches the shrine only WITH RESCUES (x 695, 483, 477), the same since 0.10.6 (CHECKED by the lead): the bot's or the level's?
+## Today, Tue 12-22 (Matt 9:15 AM: "I expect a lot of work done and all of that used. I want big big progress and multiple levels completed"; 9:17 AM: today is
+## a real test of how the lead leads the team and how creative the levels are. This sets aside NORMAL PACE for today: 15 lanes at once.)
+Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane beside it. Briefs' commit b701f4950. All started 9:22 AM, Opus 5.6.
+| Lane | Session | Branch | What | Then |
+|---|---|---|---|---|
+| REL-50 (xhigh) | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | 4-9's join and release; needs the next three | lead plays, Matt's "push" |
+| ENG-49REDS | session_01FhBbYNkrGnJgFPBqTa7RGj | t-eng-49reds | the three red tests | REL-50 |
+| ENG-AIRREACH (xhigh) | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | the level check's bound | REL-50 |
+| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | the eaten jump, 3-1's still, bare sides W5-10 | REL-50 |
+| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | 5-1 whole | release after 0.10.18 |
+| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | 5-2's following chairs | DIRECT-52 |
+| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | 5-3's feast | DIRECT-53 |
+| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 5-4's musical pads, silk line, bell | DIRECT-54 |
+| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | 5-5's orchid post, steam | DIRECT-55 (needs W5E too) |
+| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | 5-6 tablecloth, butlers, tug; 5-7 camp, tree | DIRECT-56, -57 |
+| ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | 5-8 moon steps; 5-9 rooms, all-tries replay | DIRECT-58, -59 |
+| ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | sleepy 1B + every World 5 piece; two HF creates, at most $9, each on Matt's tap | the six piece lanes |
+| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | MIDPLAY + the danger watch + tips that collide | release after 0.10.18 |
+| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | boss lairs' drawing; why no bot beats a boss | same |
+| SCOUT-W6 | session_01FhBbYLV5TDctnwhTNfUCXW | t-w6-scout | World 6: three games a level | Matt picks |
+THE LEAD: final words and level briefs for 5-2 to 5-9; a look at every lane every 30 minutes; joining the six piece branches.
+THE LEAD'S TWISTS (12-22, his to change): 5-2's chairs freeze when Pokey faces them; 5-4's leaf pads open as a tune; 5-5's teapots breathe; 5-6's butler
+pours a beat late along his bump in the cloth; 5-8's light walks the valley as a wave.
+OPEN, not in a lane: 3-1's rescues (the bot's or the level's?).
 
 ## Branches that hold work (all stopped)
 t-eng-spirefoot 77bac77b2 | t-eng-bots2 289d05816 | t-eng-w5base 8b4c8a2d0 | t-direct-49b 3cf9f4726 | t-eng-loadfast b4fa0963f | t-art-w5sleepy bb58c8024 |
@@ -99,9 +102,6 @@ piece he stands on is measured, painted top against solid top. - An engine chang
 touches; that run is never the part cut. - A frame result is its ratio, the bar and PASS or RED, taken with a readback closing each timed render
 (without one 4-3's late drawing was missed and 4-9 read 1.49x; the true base was 0.80x). - Push before you name a file.
 
-## Log
-- 10:41 PM: 0.10.17 publishing: the APK job done, 12 of 31 Publish jobs green, none red. THE LEAD'S JOINED RUN (553a168b8 + 4547ea988; not the vault), a look
-  ahead for 4-9: 1,202 tests of the first batch 0 red, gen2/game.test green (1,560 s), 380 of the other 823 files done, 0 red; still going.
-  4-9's line does not slow the tests (easyMode.test 246 s on 0.10.17, 257 s joined).
-- 11:16 PM: 0.10.17 CONFIRMED LIVE (above). His handoff doc's top part brought current (0.10.9 to 0.10.17 added; next is 4-9, then 5-1).
-- Tue 12-22 12:12 AM: THE LEAD'S JOINED RUN IS IN (reference/qa-reports/LEAD-JOIN-49/): 819 of 823 files green, 3 RED, 1 not finished (gen2/darkBots.test.ts; still running at 12:12 AM, stopped by its time limit). All 3 reds run alone: green on 0.10.17's code, red on the join, so they are 4-9's, and HOLD 4-9: (a) petals.test: 4-9 has 2447 px with no petal, from x 11190: the level (its row's petals); (b) netKnotTeach.test, 2 tests: with 4-9 laid direct no shipped level has a knot on the ground that frees a vine; the test's own note asks for a toy row (ENG-47DRAW job 4): engine line, never a loosened test; (c) pieceHook.test: engine.ts draws the pieces a second time for the tower (about lines 10167 to 10212), so 13 calls where 7 are pinned: engine line proves no layer is drawn twice in one frame, then the check covers both paths. These go into Tuesday's 4-9 work, before the join.
+## Log (earlier today: reference/archive/status/2026-12-22-to-920am.md)
+- 12:12 AM: the lead's joined 4-9 run: 819 of 823 files green, 3 red (ENG-49REDS has them), 1 unfinished (reference/qa-reports/LEAD-JOIN-49/).
+- 9:23 AM: 14 lanes started and ENG-BOTS2 resumed.
