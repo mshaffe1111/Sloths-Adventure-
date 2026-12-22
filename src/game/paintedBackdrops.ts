@@ -131,17 +131,30 @@ export function onPaintedReady(fn: (world: number) => void): () => void {
   return () => listeners.delete(fn);
 }
 
+/** a set's pictures asked for: their files come in, and nothing is decoded until they are drawn or waited on */
+const pictures = (stem: string): HTMLImageElement[] => PARTS.filter((p) => !!urlFor(stem, p)).map((p) => {
+  const im = new Image();
+  im.decoding = 'async';
+  im.src = urlFor(stem, p)!;
+  return im;
+});
+/** (ENG-LIGHT) the files of the sets a level will pass to later, in hand before he comes near them (about half a MB a set; decoded only when their
+ *  turn comes, loadSet): asked for only then, on a slow line the evening came after he had walked into it */
+const fetched = new Map<string, HTMLImageElement[]>();
+export function fetchSets(stems: readonly string[]): void {
+  for (const k of [...fetched.keys()]) if (!stems.includes(k)) fetched.delete(k);
+  if (typeof Image === 'undefined') return;
+  for (const s of stems) if (!fetched.has(s) && !ready.has(s) && !loading.has(s) && !failed.has(s) && urlFor(s, 'far')) fetched.set(s, pictures(s));
+}
+/** the sets whose files are in hand and not decoded (for the checks) */
+export const fetchedSets = (): string[] => [...fetched.keys()];
 function loadSet(stem: string) {
   if (ready.has(stem) || loading.has(stem) || failed.has(stem) || typeof Image === 'undefined') return;
   const world = worldOf(stem);
   loading.add(stem);
   const parts = PARTS.filter((p) => !!urlFor(stem, p));
-  const imgs = parts.map((p) => {
-    const im = new Image();
-    im.decoding = 'async';
-    im.src = urlFor(stem, p)!;
-    return im;
-  });
+  const imgs = fetched.get(stem) ?? pictures(stem);
+  fetched.delete(stem);
   // (the trunks' tops are waited for with the rest, so an upright play never opens without them; not coming, they leave the set its strips)
   let topless = false;
   const comes = (im: HTMLImageElement): Promise<void> => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }));
@@ -272,6 +285,8 @@ export function setNamed(stem: string): PaintedSet | null {
   return hit;
 }
 export const setFailed = (stem: string): boolean => failed.has(stem) || !urlFor(stem, 'far');
+/** this set is decoded */
+export const setIn = (stem: string): boolean => ready.has(stem);
 /** resolves once these sets are decoded, or have failed */
 export function setsReady(stems: readonly string[]): Promise<void> {
   if (typeof Image === 'undefined') return Promise.resolve();

@@ -154,6 +154,20 @@ test('f. a stage with no light row has none of it', () => {
 
 const TOYS = { [DUSK_TOY]: duskToyLayout, [LAMPS_TOY]: lampsToyLayout, [HALL_TOY]: hallToyLayout, [MOON_TOY]: moonToyLayout, [CANDLES_TOY]: candlesToyLayout };
 
+test('f. what is laid in the light takes the light the backdrop shows: never the evening over the afternoon\'s forest while the evening is on its way', () => {
+  const w5 = lit(play(DUSK_TOY, duskToyLayout, 'normal')) as unknown as { lightSt: unknown; lightSeen: unknown; lightView: { a: string; k: number }; lightDrawn: { a: string; b: string; k: number } | null };
+  w5.lightSt = newLight([{ x: 0, mood: 'gold' }, { x: D.dusk, mood: 'dusk' }], D.dusk + 10);
+  assert.equal(w5.lightView.a, 'dusk', 'his place is in the dusk');
+  assert.equal(w5.lightDrawn!.a, 'dusk', 'no picture in at all: his place\'s');
+  w5.lightSeen = { a: 'gold', b: 'dusk', k: 0.2 };
+  assert.deepEqual(w5.lightDrawn, { a: 'gold', b: 'dusk', k: 0.2 });
+  const none = lit(play(ROWS_TOY, rowsToyLayout, 'normal')) as unknown as typeof w5;
+  none.lightSeen = { a: 'gold', b: 'dusk', k: 0.2 };
+  assert.equal(none.lightDrawn, null, 'a stage with no light row has none');
+  const row: LightStop[] = [{ x: 0, mood: 'gold' }, { x: 5000, mood: 'dusk' }];
+  assert.deepEqual([lightBackdrop(row, 0, true, 0.5).moodA, lightBackdrop(row, 0, true, 0.5).moodB, lightBackdrop(row, 1, false, 1).moodB], ['gold', 'dusk', 'dusk']);
+});
+
 test('f. a drop on such a level has no water to see, and a fall into it no splash; without the light row both are as they were; the fall costs the same', () => {
   const run = (lightOn: boolean) => {
     const sim = play(DUSK_TOY, duskToyLayout, 'normal');

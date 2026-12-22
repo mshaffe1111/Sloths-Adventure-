@@ -18,9 +18,9 @@ import { getScratch } from './scratch.ts';
 import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
-import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
-import { passPart, seamAt } from './w5LightRow.ts';
+import { passPart, seamAt, type LightMood } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
 import { paintBiomeMid } from './biomes.ts';
 import { hasKit, paintNearPlant, paintFrontClump, paintFrontHang } from './envKit.ts';
@@ -2425,6 +2425,8 @@ export interface LightBackdrop {
   a: string; b: string; k: number; gradeA?: string; gradeB?: string;
   /** the stops' own x's: a set's trees begin at its stop's (null: the level's first, there from the start) */
   xA: number | null; xB: number | null;
+  /** the moods the two sets are in (w5LightRow.ts), for what is laid over them */
+  moodA?: LightMood; moodB?: LightMood;
 }
 let light: { world: number; pair: LightBackdrop; k: number; n: number } | null = null;
 /** the most the backdrop's passage moves in a frame: his walk moves it a third of this; a set that comes in late, or a restart, passes
@@ -2444,10 +2446,16 @@ function holdOnly(world: number, stems: string[]): void {
   for (const gone of keepOnly(world, stems)) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
 }
 
+/** every set the level's row passes to, and how many frames into play their files are asked for (the stage's own are in by then) */
+let rowSets: readonly string[] = [];
+const FETCH_AT = 30;
+
 /** a stage starts: with a light row, `base` is its opening light (its ground and frame keep that look); null: a stage with none */
-export function startLightBackdrop(world: number, base: W5Mood | null, first?: string): void {
+export function startLightBackdrop(world: number, base: W5Mood | null, first?: string, all: readonly string[] = []): void {
   lightBase = base;
   light = null;
+  rowSets = all;
+  fetchSets([]);
   dropGoing();
   if (base && first) showNamed(world, first);
 }
@@ -2457,6 +2465,7 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
   if (!light || light.world !== world) holdLight(world, want, want.k, 0);
   if (!light) return;
   light.n++;
+  if (light.n % FETCH_AT === 0) fetchSets(rowSets);
   const [wa, wb] = lightIds(want), [ha, hb] = lightIds(light.pair);
   let to = want.k;
   if (wa !== ha || wb !== hb) {
@@ -2490,6 +2499,12 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
 }
 /** the light's passage as it is drawn now, for the tests and the stills */
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
+/** the light the backdrop SHOWS, for all that is laid in its colours (the mist, the wash, the sky's creatures): a set still on its way holds it back,
+ *  so no evening ever lies over the afternoon's forest. Null while neither set is in */
+export function lightSeen(): { a: LightMood; b: LightMood; k: number } | null {
+  if (!light?.pair.moodA || !light.pair.moodB || (!setIn(light.pair.a) && !setIn(light.pair.b))) return null;
+  return { a: light.pair.moodA, b: light.pair.moodB, k: light.pair.a === light.pair.b && light.pair.xB === null ? 0 : light.k };
+}
 /** a set's strips all have a fit to stamp */
 const lightFits = (s: PaintedSet): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.length);
 /** let go of a strip's fits not stamped lately, while one that was is there */
