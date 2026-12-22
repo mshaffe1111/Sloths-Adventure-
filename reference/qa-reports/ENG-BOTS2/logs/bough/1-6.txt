@@ -1,0 +1,2 @@
+1-6: 108 rows | pass 105 -> 105 | rescues 3 -> 3 | not at the shrine 0 -> 0 | lives lost 4 -> 4 | moved 1, worse 0
+    kid easy 6 225.3 -> 225.5 s, rescues 1 -> 1, lives 0 -> 0, hits 0 -> 0 [19635] ['fell into this pit 3 times (its far wall 160 px up)'] -> [19635] ['fell into this pit 3 times (its far wall 160 px up)']

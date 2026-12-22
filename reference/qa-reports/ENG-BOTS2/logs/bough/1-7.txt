@@ -1,0 +1,2 @@
+1-7: 108 rows | pass 107 -> 107 | rescues 1 -> 1 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 1, worse 0
+    kid normal 8 209.4 -> 209.1 s, rescues 1 -> 1, lives 0 -> 0, hits 4 -> 4 [30679] ['a 225 px wall ahead, an open drop ahead, the way on is 145 px up'] -> [30679] ['a 225 px wall ahead, an open drop ahead, the way on is 145 px up']

@@ -1,0 +1,53 @@
+5-2: 72 rows | pass 65 -> 72 | rescues 8 -> 0 | not at the shrine 0 -> 0 | lives lost 1 -> 0 | moved 52, worse 0
+    adult easy 1 153.4 -> 141.1 s, rescues 1 -> 0, lives 0 -> 0, hits 0 -> 0 [12903] ['the way on is 119 px down']   
+    adult easy 2 144.5 -> 137.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult easy 3 135.5 -> 135.6 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult easy 4 147.7 -> 134.6 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult easy 5 139.9 -> 144.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult easy 6 137.8 -> 136.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult easy 7 141.3 -> 135.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult easy 8 155.3 -> 139.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult normal 1 142.9 -> 147.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult normal 2 149.2 -> 141.9 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult normal 4 150.6 -> 135 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    adult normal 5 145.5 -> 141.8 s, rescues 1 -> 0, lives 0 -> 0, hits 0 -> 0 [6832] ['fell back down from here 3 times']   
+    adult normal 6 169.1 -> 134.1 s, rescues 2 -> 0, lives 0 -> 0, hits 0 -> 0 [7136, 12946] ['fell back down from here 3 times', 'the way on is 119 px down']   
+    adult normal 7 170.7 -> 148.1 s, rescues 1 -> 0, lives 0 -> 0, hits 0 -> 0 [7091] ['fell back down from here 3 times']   
+    adult normal 8 146 -> 138.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child easy 2 228 -> 235.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child easy 3 225.1 -> 231.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child easy 8 250 -> 237.8 s, rescues 0 -> 0, lives 1 -> 0, hits 0 -> 0     
+    child normal 2 326 -> 302.6 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 3 322.2 -> 344.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 4 362.5 -> 343.2 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 5 333.5 -> 318.6 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 6 325.7 -> 325.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 7 325.5 -> 330.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    expert normal 3 158.2 -> 158.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    expert normal 7 166.9 -> 163.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    expert normal 8 167.7 -> 167.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 1 162.4 -> 148.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 2 161.2 -> 147.9 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 3 146.8 -> 155.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 5 154.5 -> 153.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 7 169.6 -> 144.7 s, rescues 1 -> 0, lives 0 -> 0, hits 0 -> 0 [7070] ['fell back down from here 3 times']   
+    kid easy 8 155.7 -> 150.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 1 159.6 -> 159.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 2 157.2 -> 159.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 3 165.3 -> 152 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 4 173.4 -> 156.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 5 159.7 -> 154.9 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 6 158.1 -> 161.6 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 7 157.3 -> 154 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 8 169.4 -> 154.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle easy 1 174.9 -> 179.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle easy 2 180.7 -> 168.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle easy 5 162 -> 154.6 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle easy 6 157.9 -> 161.9 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle easy 7 181 -> 157.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle easy 8 174.9 -> 175.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle normal 1 182.9 -> 185.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle normal 2 200.3 -> 183.5 s, rescues 1 -> 0, lives 0 -> 0, hits 0 -> 0 [12919] ['nothing in the way the bot can see']   
+    middle normal 3 178.1 -> 174.2 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle normal 5 190.8 -> 179.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle normal 6 198.8 -> 175 s, rescues 1 -> 0, lives 0 -> 0, hits 0 -> 0 [12890] ['a drop of 200 px ahead, the way on is 81 px down']   
