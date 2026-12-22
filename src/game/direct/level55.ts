@@ -145,12 +145,12 @@ export function build55(s: Setting): DirectLayout {
     pads: [{ id: 'three', at: [{ x: 7156, y: Y.perch - 51, n: 0 }, { x: 7306, y: Y.perch - 86, n: 2 }, { x: 7456, y: Y.perch - 121, n: 4 }] }],
     petals: [petal(7231, Y.perch - 68, 110), petal(7381, Y.perch - 103, 110)],
   });
-  beat('4c soft', 7540, 7870, { floors: [bark(7540, 7870, Y.soft)], softBeds: [{ kind: 'mossBed', x: 7750, floor: Y.soft, take: 'A' }], petals: [petal(7750, Y.soft, 74)] });
+  beat('4c soft', 7540, 7930, { floors: [bark(7540, 7930, Y.soft)], softBeds: [{ kind: 'mossBed', x: 7750, floor: Y.soft, take: 'A' }], petals: [petal(7750, Y.soft, 74)] });
 
-  // 4d THE BASKETS OVER NOTHING, down the valley: LONG, short, LONG, short, and no basin. (Never short then long; and the last gap is
-  //   small: one held jump off the second basket comes down on the third or on the post's bough, never between them)
-  beat('4d the baskets over nothing', 7870, 9085, {
-    basketRows: [{ from: at(7870, Y.soft), baskets: [{ x: 8230, y: Y.soft + 70 }, { x: 8515, y: Y.soft + 95 }, { x: 8970, y: Y.soft + 195 }], to: at(9085, Y.third) }],
+  // 4d THE BASKETS OVER NOTHING, down the valley, and no basin. Each one stands where a held jump comes down, off the bank and off the basket
+  //   before it, on it or past it (FLOWN by the bots, 12-22): 30 px off, and one held jump sails over a basket and falls short of the next
+  beat('4d the baskets over nothing', 7930, 9085, {
+    basketRows: [{ from: at(7930, Y.soft), baskets: [{ x: 8320, y: Y.soft + 70 }, { x: 8540, y: Y.soft + 95 }, { x: 8905, y: Y.soft + 185 }], to: at(9085, Y.third) }],
   });
 
   // 5 THE THIRD POST, the dear one; then steam and leaves at once
