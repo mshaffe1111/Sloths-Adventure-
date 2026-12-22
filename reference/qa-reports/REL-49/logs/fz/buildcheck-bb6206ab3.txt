@@ -1,0 +1,6 @@
+head bb6206ab3 start 7:31:09 PM: node tools/perf/buildcheck.mjs
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+  normal: p50 50 ms, p95 116 ms, max 122 ms (30 builds, CPU x4)
+  easy: p50 51 ms, p95 87 ms, max 88 ms (30 builds, CPU x4)
+EXIT 0
+end 7:31:17 PM

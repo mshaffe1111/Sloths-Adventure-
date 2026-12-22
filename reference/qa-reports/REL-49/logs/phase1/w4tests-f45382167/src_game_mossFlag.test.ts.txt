@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: put back at a flag on a run, he comes back riding it at the speed the ride from the top has there, held at the flag while the iris opens; the lip throws him as on the way down (both settings)
+ok 1 - put back at a flag on a run, he comes back riding it at the speed the ride from the top has there, held at the flag while the iris opens; the lip throws him as on the way down (both settings)
+  ---
+  duration_ms: 67.807478
+  type: 'test'
+  ...
+# Subtest: the level check: a flag on a run stands where the ride reaches it; refused in a valley, before a valley his ride stops in, past a throw (both settings)
+ok 2 - the level check: a flag on a run stands where the ride reaches it; refused in a valley, before a valley his ride stops in, past a throw (both settings)
+  ---
+  duration_ms: 263.287771
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2129.672771

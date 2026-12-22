@@ -1,0 +1,19 @@
+1-1 sideways, zoom ease 1-0.6-1 driven through applyZoom (zf.mjs ZOOMEASE=0.6), base 590cd46b7 vs head 2ad01c83d alternating, 4:36 PM ET
+== base rep 1
+  first draws: 4 HTMLCanvasElement, 5 w1.webp, 25 w1-cut.webp, 39 w1-new.webp, 651 hero-standard.webp, 2230 flowers-atlas.webp, 2423 hud-atlas.webp, 3942 idle-yawn.webp
+RESULT 1-1 915x412 ease0.6: frames 361, after 1 s worst 33.6 ms at t 5996 zoom 0.609, over 50 ms 0, zoom min 0.458
+== head rep 1
+  first draws: 4 HTMLCanvasElement, 5 w1.webp, 27 w1-cut.webp, 27 w1-new.webp, 648 hero-standard.webp, 2133 flowers-atlas.webp, 2257 stage-art.webp, 2419 hud-atlas.webp, 3938 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 1-1 915x412 ease0.6: frames 358, after 1 s worst 32.2 ms at t 2090 zoom 0.59, over 50 ms 0, zoom min 0.458
+== base rep 2
+  first draws: 4 HTMLCanvasElement, 5 w1.webp, 28 w1-cut.webp, 28 w1-new.webp, 647 hero-standard.webp, 2134 flowers-atlas.webp, 2258 stage-art.webp, 2420 hud-atlas.webp, 3937 idle-yawn.webp
+RESULT 1-1 915x412 ease0.6: frames 359, after 1 s worst 34.2 ms at t 2091 zoom 0.59, over 50 ms 0, zoom min 0.458
+== head rep 2
+  first draws: 4 HTMLCanvasElement, 6 w1.webp, 32 w1-cut.webp, 46 w1-new.webp, 652 hero-standard.webp, 2424 hud-atlas.webp, 3940 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 1-1 915x412 ease0.6: frames 359, after 1 s worst 31.7 ms at t 7151 zoom 0.763, over 50 ms 0, zoom min 0.458
+== base rep 3
+  first draws: 4 HTMLCanvasElement, 6 w1.webp, 35 w1-new.webp, 639 hero-standard.webp, 1849 flowers-atlas.webp, 1850 plants-atlas.webp, 2412 hud-atlas.webp, 2553 dress.webp, 3930 idle-yawn.webp
+RESULT 1-1 915x412 ease0.6: frames 356, after 1 s worst 37.9 ms at t 7117 zoom 0.763, over 50 ms 0, zoom min 0.458
+== head rep 3
+  first draws: 4 HTMLCanvasElement, 6 w1.webp, 30 w1-cut.webp, 30 w1-new.webp, 675 hero-standard.webp, 2252 stage-art.webp, 2417 hud-atlas.webp, 3934 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 1-1 915x412 ease0.6: frames 356, after 1 s worst 35.1 ms at t 7104 zoom 0.763, over 50 ms 0, zoom min 0.458

@@ -126,8 +126,9 @@ export const W5_DECOR: WorldManifest['decor'] = [
 
 // ───────────────────────────── the manifest ─────────────────────────────
 
-/** the stages of World 5 gen2 builds: 5-7 and 5-9 (5-8 stays hand-built, Matt 2026-10-28; 5-1..5-6 and the guardian are hand-built) */
-export const W5_GEN2_STAGES = ['5-7', '5-9'] as const;
+/** the stages of World 5 gen2 builds: 5-9 (5-7 is a direct level now, direct/level57.ts; 5-8 stays hand-built, Matt 2026-10-28; 5-1..5-6 and the
+ *  guardian are hand-built) */
+export const W5_GEN2_STAGES = ['5-9'] as const;
 
 /** the stages of World 5 that may hold a puzzle room (2-3 puzzle moments per world, STAGE-RULES §3): 5-9's arena gates */
 export const W5_ROOM_STAGES = ['5-9'] as const;
@@ -148,9 +149,11 @@ export const W5_MANIFEST: WorldManifest = {
   flowers: ['orchid', 'hibiscus'],
   sections: W5_SECTIONS,
   handBuilt: ['5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '5-8', '5-10'],
-  // (the stage that first teaches each piece: every one before 5-7 except the teapots, which 5-7 teaches itself: w5-pot-lesson)
+  // (the stage that first teaches each piece: every one before 5-9 except the teapots, which it teaches itself: w5-pot-lesson)
   lessons: {
-    chair: '5-1', still: '5-1', spider: '5-1', double: '5-1',
+    // (5-1 is the direct level "Don't Sit" since 12-22: it teaches the soft ground alone; the rest is first met in 5-2)
+    still: '5-1',
+    chair: '5-2', spider: '5-2', double: '5-2',
     cake: '5-2', thread: '5-2', doze: '5-2', butler: '5-2',
     orchid: '5-3',
     sheet: '5-4', silk: '5-4', seamstress: '5-4',

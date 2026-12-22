@@ -1,0 +1,8 @@
+reference/qa-reports/ENG-SPIRE3/stills/job3-1-5-L1-vine5500-412x915.png: bough x 5500..5640 y 417 fragile creak 1.1; vine x 5500 417..582; he at 5540,417 grounded true
+reference/qa-reports/ENG-SPIRE3/stills/job3-1-5-L1-vine9640-412x915.png: bough x 9640..9780 y 404 fragile creak 1.1; vine x 9640 404..569; he at 9680,404 grounded true
+reference/qa-reports/ENG-SPIRE3/stills/job3-1-5-L1-vine14017-412x915.png: bough x 14017..14141 y 452 fragile creak 1.1; vine x 14017 452..617; he at 14057,452 grounded true
+reference/qa-reports/ENG-SPIRE3/stills/job3-1-5-L1-vine24877-412x915.png: bough x 24877..24997 y 396 fragile creak 1.1; vine x 24877 396..561; he at 24917,396 grounded true
+reference/qa-reports/ENG-SPIRE3/stills/job3-1-5-L1-vine5500-915x412.png: bough x 5500..5640 y 417 fragile creak 1.1; vine x 5500 417..582; he at 5540,417 grounded true
+reference/qa-reports/ENG-SPIRE3/stills/job3-1-5-L1-vine9640-915x412.png: bough x 9640..9780 y 404 fragile creak 1.1; vine x 9640 404..569; he at 9680,404 grounded true
+reference/qa-reports/ENG-SPIRE3/stills/job3-1-5-L1-vine14017-915x412.png: bough x 14017..14141 y 452 fragile creak 1.1; vine x 14017 452..617; he at 14057,452 grounded true
+reference/qa-reports/ENG-SPIRE3/stills/job3-1-5-L1-vine24877-915x412.png: bough x 24877..24997 y 396 fragile creak 1.1; vine x 24877 396..561; he at 24917,396 grounded true

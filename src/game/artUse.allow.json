@@ -228,19 +228,7 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/leafAtlasData.ts#green_A09_0",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/leafAtlasData.ts#green_A09_1",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/leafAtlasData.ts#big_B05_0",
   "owner": "lead (shared art)",
   "world": "shared",
   "why": "unused on 2026-10-31 (start of the gate)"
@@ -564,25 +552,7 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/w5PropsData.ts#cakeCherry",
-  "owner": "w5-pieces helper",
-  "world": "W5",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/w5PropsData.ts#cakeSponge",
-  "owner": "w5-pieces helper",
-  "world": "W5",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/w5PropsData.ts#fernStump",
-  "owner": "w5-pieces helper",
-  "world": "W5",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/w5PropsData.ts#silkSpan",
   "owner": "w5-pieces helper",
   "world": "W5",
   "why": "unused on 2026-10-31 (start of the gate)"

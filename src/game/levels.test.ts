@@ -105,9 +105,42 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     const g2 = (s as { gen2?: { budget: { pit: string }; falls?: Array<{ kind: string }> } }).gen2;
     const soft = builtOnGen2(l) && (g2?.budget.pit === 'soft' || (g2?.budget.pit === 'void' && l.worldIndex === 8)) && !(g2.falls ?? []).some((f) => f.kind === 'water');
     if (soft) assert.equal(s.waterY, undefined, `${l.id}: soft or void pits, no water`);
+    // (a turning spire carries no water (spire/spireKinds.ts: 'water (no round draw)'). The rule's purpose, that a fall never goes on for
+    //  ever, is asked of it another way, at least as hard: spireFallFaults below. The lead's ruling 12-21 5:36 PM, DIRECT-49B)
+    else if ((s as { spire?: unknown }).spire && s.waterY === undefined) {
+      const faults = spireFallFaults(s);
+      assert.deepEqual(faults, [], `${l.id}: a fall could leave the world: ${faults.join('; ')}`);
+    }
+    // (a fall must END, by water, by a floor or by a price: a level whose drops have a price (`fall`, fallPrice.ts) needs no water. Its proof
+    //  is harder than the water was: fallEnds.test.ts drops him into every hole of every such level in the real engine, both settings, and
+    //  sees him back on a flag. The lead's ruling 12-22 1:16 PM, DIRECT-55. Not here: RealPlay brings the hidden stages into this file's list)
+    else if (s.fallPrice && s.waterY === undefined) continue;
     else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);
   }
 });
+
+/** a stage with a spire and no water PROVES no fall can leave the world, from the BUILT stage: (1) the ground down to the world's bottom
+ *  (the foot and, under each ring, the ring below's blocks) covers it from its left edge to its right with no gap; (2) every floor above
+ *  that ground lies wholly over a floor below it (at every x of it, a floor whose top is lower, or ground to the bed at its own top):
+ *  a miss lands on something */
+function spireFallFaults(s: GeneratedStage): string[] {
+  const W = s.config.levelWidth, H = s.config.levelHeight, out: string[] = [];
+  const toBed = (p: { y: number; height: number }) => p.y + p.height >= H;
+  let reach = 0;
+  for (const [a, b] of s.platforms.filter(toBed).map((p) => [p.x, p.x + p.width] as const).sort((p, q) => p[0] - q[0])) {
+    if (a > reach) out.push(`no ground to the bed over x ${Math.round(reach)}..${Math.round(a)}`);
+    reach = Math.max(reach, b);
+  }
+  if (reach < W) out.push(`no ground to the bed over x ${Math.round(reach)}..${W}`);
+  for (const p of s.platforms) {
+    if (toBed(p)) continue;
+    const xs = [...Array.from({ length: Math.floor(p.width / 10) + 1 }, (_, i) => p.x + i * 10), p.x + p.width];
+    // (under it: a floor whose top is lower (itself held to this rule), or ground to the bed at the same top (he stands on it there))
+    const bare = xs.find((x) => !s.platforms.some((q) => q !== p && (q.y > p.y || (q.y === p.y && toBed(q))) && q.x <= x && x <= q.x + q.width));
+    if (bare !== undefined) out.push(`the floor at y ${Math.round(p.y)} x ${Math.round(p.x)}..${Math.round(p.x + p.width)}: nothing under it at x ${Math.round(bare)}`);
+  }
+  return out;
+}
 
 // --- the validator must actually catch broken levels ---------------------------------------
 

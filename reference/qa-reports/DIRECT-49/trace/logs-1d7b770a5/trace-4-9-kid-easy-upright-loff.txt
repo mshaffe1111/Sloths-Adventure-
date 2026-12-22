@@ -1,0 +1,7 @@
+# 4-9-kid-easy-upright-loff on 1d7b770a5 (vite dev, pagebot49.mjs, loff)
+{"stage":"4-9","bot":"kid","setting":"easy","orient":"upright","wall":307,"end":"shrine","g":295.7,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":169.6,"x":12975,"y":2130,"stuck":"{\"x\":12975,\"y\":2130,\"t\":161,\"dur\":8.5,\"what\":\"a 530 px wall ahead, the way on is 270 px up\",\"step\":530,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 4:56 SCORE 7,250 BEST New! PETA"}
+EXIT 0
+ok          700 -> x1033   lag   333 @   2.7s  teach  Walk on. Her spire turns as you go!
+ok         2000 -> x2454   lag   454 @   9.7s  teach  A fern! Stand still beside it, and it gr
+LATE      12284 -> x13219  lag   935 @ 169.7s  teach  A door! Slide your thumb up to go throug
+BAR FAIL (1)

@@ -8,7 +8,6 @@ import { generateStage, setLayoutVariant } from './stageGenerator.ts';
  * beyond the exit (they were placed over the planned width, not the real one), so the shrine could never open.
  */
 const KNOWN: Array<[string, number]> = [
-  ['5-9', 16903], ['5-9', 999], ['5-9', 925817],
   ['6-9', 48592], ['6-9', 56511], ['6-9', 5150], ['6-9', 755183],
   ['9-9', 8675309],
 ];

@@ -127,20 +127,23 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  5), the pup and the salamanders draw from w39Art.ts's pictures ('w39': no sprite sheet), and its parades, chimney and hall mouth
   //  from friendsArt.ts's ('friends'); ENG-CAM39 job 11e: neither was preloaded, so the code stand-ins could show at the spawn)
   '3-9': ['foe:jaguar', 'w39', 'friends'],
+  // (5-8 the direct level, direct/level58.ts: the fern its album hides by (props2: a fern is a bush); no animal, its flowers, leaves, chair and pot
+  //  draw from World 5's own sheets)
+  '5-8': ['props2'],
   // (4-1 the direct level, direct/level41.ts: no animal, no bush; its gorge, lips, caps, mist, rocks, claw and panels draw from their own
   //  pictures, asked for by their pieces (gorgeArt.ts, w4Grit.ts, clawPiece.ts, StagePanel). The old 4-1's snake and bushes are gone)
   // (4-5 the direct level, direct/level45.ts: no animal, no prop sheet; its nets, knots and slit draw from their own pictures (netArt.ts,
   //  plainSheets 'nets'). The old 4-5's eagle and props are gone; REL-45)
   // (4-6 the direct level, direct/level46.ts: no animal, no prop sheet; her dives, wakes and tall falls draw from their own pictures
   //  (stageManifest 'dive-art'), its falls and gusts from World 4's kit. The old 4-6's snakes, eaglets and props are gone)
-  '5-1': ['foe:spider'],
+  // (5-1 the direct level, direct/level51.ts: no animal; its pieces draw from World 5's own sheets. The old 5-1's spiders are gone)
   '5-2': ['foe:spider'],
   '5-3': ['foe:spider'],
   '5-4': ['foe:spider'],
-  '5-5': ['foe:spider'],
+  // (5-5 the direct level, direct/level55.ts: no animal; its pieces draw from World 5's own sheets. The old 5-5's spiders are gone)
   '6-8': ['foe:frog', 'foe:tayra'], // Stilt Climb (w6Stages.ts): its animals
-  '5-7': ['foe:spider'],
-  '5-9': ['foe:spider'],
+  // (5-7 the direct level, direct/level57.ts: no animal; its pieces draw from World 5's own sheets. The old 5-7's spiders are gone)
+  // (5-9 the direct level, direct/level59.ts: no animal; its pieces draw from World 5's own sheets)
 };
 
 /**

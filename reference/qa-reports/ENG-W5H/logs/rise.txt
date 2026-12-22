@@ -1,0 +1,8 @@
+normal gap 64: held 0.35 s, on time or 17 px early: up to 110 px up; held on time 110; a short press (0.12 s) 85
+normal gap 74: held 0.35 s, on time or 17 px early: up to 110 px up; held on time 110; a short press (0.12 s) 80
+normal gap 90: held 0.35 s, on time or 17 px early: up to 110 px up; held on time 110; a short press (0.12 s) 65
+normal gap 110: held 0.35 s, on time or 17 px early: up to 100 px up; held on time 110; a short press (0.12 s) 40
+easy   gap 64: held 0.35 s, on time or 17 px early: up to 115 px up; held on time 115; a short press (0.12 s) 90
+easy   gap 74: held 0.35 s, on time or 17 px early: up to 115 px up; held on time 115; a short press (0.12 s) 70
+easy   gap 90: held 0.35 s, on time or 17 px early: up to 115 px up; held on time 115; a short press (0.12 s) 60
+easy   gap 110: held 0.35 s, on time or 17 px early: up to 90 px up; held on time 115; a short press (0.12 s) 40

@@ -1,0 +1,6 @@
+  error: |-
+    normal: the vine at 7100 tops out on a crumbling ledge
+    + actual - expected
+    + [
+    +   '7090..7200'
+    + ]

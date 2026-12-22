@@ -24,6 +24,7 @@ import type { CoachStep } from './game/touchCoach.ts';
 import { ControlSwitch } from './components/ControlSwitch.tsx';
 import { WorldMap } from './game/../components/WorldMap.tsx';
 import { TitleScreen } from './game/../components/TitleScreen.tsx';
+import { letTitleGo } from './components/title/TitleScene.tsx';
 import { StoryPlayer } from './game/../components/StoryPlayer.tsx';
 import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, thornbarkPanels } from './game/story.ts';
 import { MEMORIES, endTagPanels, finalePanels, loadMemories, nextAfterBoss, saveMemories, withMemory, type MemoryId } from './game/storyChapters.ts';
@@ -65,7 +66,7 @@ import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn } from './game/extraStages.ts
 import { midSceneAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
-import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore } from './components/screenFlow.ts';
+import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
 import { bootDone } from './game/boot.ts';
 import { keepScreenOn, nativeApp } from './game/appShell.ts';
 import { ConfirmDialog } from './components/nav/Nav.tsx';
@@ -517,6 +518,10 @@ export default function App() {
     warmHeroAtlas();
   }, []);
 
+  // a stage is starting: the menus' own big pictures go (title/TitleScene.tsx letTitleGo; they fade back in over their soft copy)
+  useEffect(() => {
+    if (screen === 'playing') letTitleGo();
+  }, [screen]);
   // Update body dataset state for CSS and accessibility hooks
   useEffect(() => {
     let bodyState = 'title';
@@ -896,7 +901,7 @@ export default function App() {
           // (the last few ride along: two lines in one frame are both said, DotGuide.tsx GuideFeed)
           onGuide: (text, seconds, passed, o) =>
             setGuideLine((g) => {
-              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}), ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}), ...(o?.thing ? { thing: o.thing } : {}) };
+              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.gustLane !== undefined ? { gustLane: o.gustLane } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}), ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}), ...(o?.thing ? { thing: o.thing } : {}), ...(o?.moment ? { moment: o.moment } : {}), ...(o?.place ? { place: o.place } : {}) };
               return { ...line, recent: [...(g?.recent ?? []).slice(-5), line] };
             }),
           onStageStats: (s) => {
@@ -993,6 +998,10 @@ export default function App() {
               // plays inside 5-5, at the rest branch: midScene.ts)
               // halfway through a world, Dot catches up with a note from Meeca
               setScreen('world_mid');
+            } else if (straightOnTo(lvl, generateAllLevels())) {
+              // (a stage that ends at the next one's door goes straight on into it, by its own story first: 4-9 at her door, then 4-10's
+              //  intro, her line said there once; screenFlow.ts straightOnTo)
+              startLevel(straightOnTo(lvl, generateAllLevels())!);
             } else if (lvl.miniIndex === 9 && WORLD_GATE[lvl.worldIndex] && !hasSeenGateStory(lvl.worldIndex)) {
               // at the fortress gate, Dot goes around to the cookhouse seam and leaves Flicker with him
               setScreen('world_gate');
@@ -1058,7 +1067,8 @@ export default function App() {
       // (each best is kept with the mode it was set on: stageBest.ts, LV-1)
       // (a stage with a hum keeps each phrase's best too: the run's tally, filed a moment ago with its stats, ENG-34D)
       const hum = pendingStats.current?.id === id ? pendingStats.current.hum : undefined;
-      const saved = mergeBest(prevStored, { stars, score: lvlScore, time: bestTime, ...(hum ? { hum } : {}) }, runDifficulty());
+      const orchids = pendingStats.current?.id === id ? pendingStats.current.orchids : undefined; // [ENG-W5F] (the golden orchids he carried home)
+      const saved = mergeBest(prevStored, { stars, score: lvlScore, time: bestTime, ...(hum ? { hum } : {}), ...(orchids ? { orchids: orchids.got } : {}) }, runDifficulty());
       localStorage.setItem(`sloth_lvl_${id}`, JSON.stringify(saved));
       askToKeepStorage();
       setNewSkills(newlyLearned(id, skillsBefore));

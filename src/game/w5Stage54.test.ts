@@ -174,7 +174,8 @@ test("5-4's lines: in Dot's voice and the line bar (under 10 words; a first sigh
 });
 
 test('5-4 holds no World 5 find (finds.ts), so there is none to place', () => {
-  assert.equal(FIND_STAGE_IN[5]?.note, undefined);
+  // (World 5's note is on 5-7, the tree of sleepers, since 12-22)
+  assert.equal(FIND_STAGE_IN[5]?.note, 7);
   assert.equal(findForStage(5, 4), null);
   for (const s of SEEDS.slice(0, 4)) assert.equal(build(s).collectibles.filter((c) => c.type === 'find').length, 0);
 });

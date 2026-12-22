@@ -19,8 +19,10 @@ import { TROLLEY, type Trolley, type TrolleyState } from '../../src/game/w5Kit.t
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { RudePlay } from '../../src/game/w5RudePlay.ts';
 import { NET, type Net } from '../../src/game/net.ts';
+import { wayOn } from './wayOn.ts'; // ENG-BOTS2
 import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type PadsWay, type TreePlan } from './treePlan.ts';
-import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, THIRST, tugOut } from '../../src/game/w5Rude.ts';
+import { eyeOf, type EyeHost } from './timingEye.ts'; // ENG-BOTS2
+import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, pourSecs, THIRST, tugOut, type PourerState } from '../../src/game/w5Rude.ts';
 
 export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true, low: true };
 
@@ -165,8 +167,9 @@ function waysUp(b: Bot): Pad | null {
 /** the way on along the ground: the shrine's side, but on a tree the plan's next move (its road folds back: the shrine's side is the wrong one on every other storey). Kept
  *  while he stands on something the plan has no floor for (a pulled drawer, a tray) */
 const lastWay = new WeakMap<object, -1 | 1>();
-function wayOn(b: Bot): -1 | 1 {
-  const p = b.sim.p, exit = (Math.sign(((b.sim.stage as { exitTotemX?: number }).exitTotemX ?? p.x) - p.x) || 1) as -1 | 1, plan = treeOf(b);
+/** (off a tree: wayOn.ts, ENG-BOTS2's, a room's door out or the shrine's side) */
+function wayHere(b: Bot): -1 | 1 {
+  const p = b.sim.p, exit = wayOn(b.sim as never), plan = treeOf(b);
   if (!plan) return exit;
   const here = floorAt(b.sim.platforms, p), l = here && plan.next.get(here.id);
   if (l) { const d = Math.abs(l.x - p.x) > 12 ? l.x - p.x : l.lx - p.x; if (Math.abs(d) > 4) lastWay.set(b, d > 0 ? 1 : -1); }
@@ -175,7 +178,7 @@ function wayOn(b: Bot): -1 | 1 {
 function ride(b: Bot): Pad | null {
   const p = b.sim.p, tv = (b.e.w5 as { trolleyView?: ReadonlyArray<{ tr: Trolley; st: TrolleyState }> } | null | undefined)?.trolleyView;
   if (!tv?.length || !p.grounded || p.climbing) return null;
-  const way = wayOn(b);
+  const way = wayHere(b);
   const go: Pad = way > 0 ? { right: true } : { left: true };
   for (const { tr, st } of tv) {
     if (!tr.rail) continue;
@@ -198,6 +201,16 @@ function ride(b: Bot): Pad | null {
   }
   return null;
 }
+/** s since his pour last ended (minus: till this one ends); far off in the rest of his count */
+const sinceRest = (s: PourerState, easy: boolean): number => (s.phase === 'rest' ? s.t : s.phase === 'pour' ? s.t - pourSecs('pour', easy) : -99);
+/** s till he pours next (0 while he pours), by a count `err` s off the true one: the whole round is off, so a clear moment never goes missing */
+function tillPour(s: PourerState, easy: boolean, err: number): number {
+  const K = ['rest', 'lift', 'tip', 'pour'] as const, len = K.map((k) => pourSecs(k, easy)), round = len.reduce((a, b) => a + b, 0), tip = round - len[3];
+  const at = (((len.slice(0, K.indexOf(s.phase)).reduce((a, b) => a + b, 0) + s.t + err) % round) + round) % round;
+  return Math.max(0, tip - at);
+}
+/** (ENG-BOTS2, for DIRECT-59's room 5) two of them turn about over one stretch: he goes when neither pours nor will for this long (s) */
+const PAIR = { clear: 1.15 } as const;
 export function rudeBotStep(bot: unknown): Pad | null {
   const b = bot as Bot;
   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
@@ -209,7 +222,7 @@ export function rudeBotStep(bot: unknown): Pad | null {
   if (RUDE_SKILL.ride) { const over = ride(b); if (over) return over; }
   if (!r) return null;
   const p = b.sim.p, v = r.view, w = v.w, plats = b.sim.platforms;
-  const way = wayOn(b);
+  const way = wayHere(b);
   const go = (d: -1 | 1): Pad => (d > 0 ? { right: true } : { left: true });
   const to = (x: number, near = 8): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
   if (p.climbing || p.hanging || p.isVineSwinging) return null;
@@ -224,7 +237,9 @@ export function rudeBotStep(bot: unknown): Pad | null {
       return { ...go(way), ...(press || t.second ? { jump: true } : {}), ...(press ? { press: true } : {}) };
     }
   }
-  if (r.dozing) return go(way);
+  // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels)
+  const eye = 'harms' in (bot as object) ? eyeOf(bot as EyeHost) : null;
+  if (r.dozing) { eye?.miss(); return go(way); }
   if (!p.grounded) return null;
   // (up on a pulled drawer or a bare table: the ledge past it, a double jump)
   for (const [i, g] of (w.tugs ?? []).entries()) {
@@ -294,7 +309,25 @@ export function rudeBotStep(bot: unknown): Pad | null {
     const near = way > 0 ? q.x0 : q.x1, far = way > 0 ? q.x1 : q.x0;
     const d = dist(near) - POUR.half - POUR.body - HALF;
     const s = v.pourers[i];
-    if (d > 0 && d < 40 && !(s.phase === 'rest' && s.t < 0.5)) return {};
+    if (eye) {
+      // (he has watched the count round; then he goes as the pour ends on his own count of it)
+      const spout = `pour ${q.x0}`, easy = !!(b.e as { easy?: boolean }).easy, round = (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, k) => n + pourSecs(k, easy), 0);
+      if (d > 0 && d < 40 && !eye.going(spout, 1)) {
+        const pair = (w.pourers ?? []).map((o, k) => ({ o, s: v.pourers[k] })).filter(({ o }) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y));
+        const ended = sinceRest(s, easy) + eye.err(spout);
+        const now = pair.length > 1 ? pair.every((o) => tillPour(o.s, easy, eye.err(spout)) >= PAIR.clear) : ended >= 0 && ended < 0.5;
+        // (by a pair he waits right at the end of their reach: every step of the clear time counts)
+        if (pair.length > 1 && d > 10) return go(way);
+        if (!eye.watched('pour', spout, round) || !now) return {};
+        eye.went(spout);
+      }
+      // (past a pair he has no time to stop at the table and look: up onto it out of his run)
+      const c = (w.cloths ?? []).findIndex((o) => on(o.y) && dist(way > 0 ? o.x0 : o.x1) - HALF >= -2 && dist(way > 0 ? o.x0 : o.x1) - HALF < 60);
+      if (d > -80 && c >= 0 && !v.cloths[c].off && eye.going(spout, 1) && (w.pourers ?? []).filter((o) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y)).length > 1) {
+        const o = w.cloths![c], edge = dist(way > 0 ? o.x0 : o.x1) - HALF;
+        return edge > 45 ? go(way) : hopTo(b, { x: o.x0, y: o.y - CLOTH.up, width: o.x1 - o.x0 });
+      }
+    } else if (d > 0 && d < 40 && !(s.phase === 'rest' && s.t < 0.5)) return {};
     if (d <= 0 && dist(far) > 0) {
       const inIt = (w.cloths ?? []).some((c) => on(c.y) && dist(way > 0 ? c.x0 : c.x1) > -CLOTH.bark && inSpan(c, p.x + way * CLOTH.bark));
       if (!inIt) return go(way);

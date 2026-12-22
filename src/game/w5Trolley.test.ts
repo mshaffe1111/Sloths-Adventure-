@@ -12,6 +12,9 @@
  * Planted: TROLLEY.reach set to nothing (not polite): it rolls into him (RED); and it comes out of home onto him (RED); the far-end offer
  * out: a child waiting just past its far end is never offered (RED); the hold out: it folds away under a child standing against its seat
  * (RED).
+ *   - (ENG-W5T, DIRECT-51's ask 12-22) the first time he has a PARKED trolley ahead of him in view it sets out at once, whatever its clock
+ *     says, so he sees it and hears its lesson within 3 s whenever he arrives; after that it keeps its round (parked TROLLEY.park s again).
+ *     Planted: never told he sees it: some arrivals pass it with no lesson (RED).
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -41,7 +44,7 @@ const planted = <X>(k: keyof typeof TROLLEY, v: number, fn: () => X): X => {
 };
 
 test("the lead's words, verbatim", () => {
-  assert.equal(W5_TEACH.trolley, 'A polite trolley. Hop over it, or wait on the bark.');
+  assert.equal(W5_TEACH.trolley, 'How polite. Flick up and hop over it.');
 });
 
 test('its numbers against Pokey and the physics (the art sets them): slow, solid from the sides, never hoisted onto, one plain hop lands on its tray; the seat a step', () => {
@@ -182,6 +185,58 @@ test('home: it never comes out while he is within reach of its mouth; clear of i
   // planted: no reach: it comes out onto him at the mouth (RED)
   const bad = planted('reach', -999, () => run(TR, st0, 3, () => ({ mid: mouth })));
   assert.ok(bad.some((q) => touches(q, mouth)), 'planted: out it comes onto him');
+});
+
+/** parked, he comes into view at `mid`: when (s) did it set out */
+function setsOutAt(st: TrolleyState, mid: number, seen: boolean, tr = TR): number {
+  for (let t = 0; t < 12; t += DT) {
+    st = stepTrolley(tr, st, { mid, feet: tr.y, onTop: false, onSeat: false, seen }, DT).s;
+    if (st.phase !== 'home') return t;
+  }
+  return Infinity;
+}
+
+test('parked, it sets out the first time he sees it, whatever its clock says; never onto him at its mouth; after that it keeps its round (ENG-W5T)', () => {
+  const mid = trolleyHomeX(TR) + TROLLEY.w / 2 - 540;
+  for (const t of [0, 0.5, 2, 3.9]) {
+    const st: TrolleyState = { ...newTrolley(TR), t };
+    assert.equal(setsOutAt(st, mid, true), 0, `parked ${t} s, he sees it: out it comes`);
+    const plain = setsOutAt(st, mid, false);
+    assert.ok(Math.abs(plain - (TROLLEY.park - t)) < 0.1, `parked ${t} s, not seen: its clock runs as before (${plain.toFixed(2)} s)`);
+    // (dropped in at its mouth: it stays, and comes out once he is clear)
+    assert.equal(setsOutAt(st, trolleyHomeX(TR) + TROLLEY.w / 2, true), Infinity, 'never out onto him');
+  }
+  // (a rail trolley waits for its guest, ENG-W5G, the lead's ruling 12-22: this rule is the walking one's. Seen or not, it does the very same thing,
+  //  frame by frame, and it never leaves his bank without him; trolleyRail.test.ts holds its own rule. ENG-W5JOIN: it had its own clock before)
+  const RAIL_TR = { ...TR, rail: { x0: 1200, x1: 1400, plank: 1 } } as Trolley;
+  for (const him of [RAIL_TR.rail!.x0 - 300, RAIL_TR.rail!.x1 + 300]) {
+    const run = (seen: boolean) => {
+      const at: string[] = [];
+      let q: TrolleyState = { ...newTrolley(RAIL_TR), t: 0 };
+      for (let t = 0; t < TROLLEY.park * 4; t += DT) {
+        q = stepTrolley(RAIL_TR, q, { mid: him, feet: TR.y, onTop: false, onSeat: false, seen }, DT).s;
+        at.push(`${q.x.toFixed(3)} ${q.phase}`);
+      }
+      return at;
+    };
+    const seen = run(true);
+    assert.deepEqual(seen, run(false), 'on a rail: being seen changes nothing');
+    assert.equal(new Set(seen.slice(1)).size, 1, 'on a rail: it stands at his bank and never sets out without him');
+  }
+  // (it has come out for him, or been out near him: home again, it parks its whole time, seen or not)
+  let st: TrolleyState = { ...newTrolley(TR), t: 0 };
+  let homeAt = -1, outAgain = -1;
+  for (let t = 0; t < 60 && outAgain < 0; t += DT) {
+    const was = st.phase;
+    st = stepTrolley(TR, st, { mid, feet: TR.y, onTop: false, onSeat: false, seen: true }, DT).s;
+    if (was !== 'home' && st.phase === 'home') homeAt = t;
+    if (homeAt >= 0 && was === 'home' && st.phase === 'roll') outAgain = t;
+  }
+  assert.ok(Math.abs(outAgain - homeAt - TROLLEY.park) < 0.1, `after that first time it parks ${(outAgain - homeAt).toFixed(2)} s (${TROLLEY.park})`);
+  // (rolling home as he first sees it, far off: that is not a meeting, it comes out again for him; near him it is)
+  const goingHome = (gap: number): TrolleyState => stepTrolley(TR, { x: 1300, dir: 1, phase: 'roll', t: 0, seat: 0 }, { mid: 1300 - TROLLEY.half - gap, feet: TR.y, onTop: false, onSeat: false, seen: true }, DT).s;
+  assert.ok(!goingHome(TROLLEY.farOffer + 40).met, 'far off, rolling away: not met yet');
+  assert.ok(goingHome(TROLLEY.farOffer - 40).met, 'near him: met');
 });
 
 test('while he is on its seat (or held in it) it stays; over it in the air it holds still; a rider is carried and never taken home', () => {
@@ -354,6 +409,56 @@ for (const setting of ['normal', 'easy'] as const) {
     }
   });
 }
+
+/** he waits `wait` s at the start, then runs right for the first trolley: how long (s) after it first came into view (560 px) did Dot say
+ *  its lesson, how far off was it then, and was it out of its ferns */
+function arrives(setting: 'normal' | 'easy', wait: number): { after: number; out: boolean; passed: boolean } {
+  const sim = toy(setting);
+  const tr = w5Of(sim).trolleys![0];
+  for (let t = 0; t < wait; t += DT) sim.frame();
+  let seenAt = -1, i = 0;
+  for (; i < 30 * 12 && sim.p.x < tr.x1; i++) {
+    sim.frame({ right: true });
+    const st = w5Run(sim).trolleyView[0].st;
+    if (seenAt < 0 && st.x + TROLLEY.w / 2 - sim.p.x < 560) seenAt = i;
+    if (sim.said.some((l) => l.text === W5_TEACH.trolley)) return { after: seenAt < 0 ? 0 : (i - seenAt) * DT, out: st.phase !== 'home', passed: false };
+  }
+  return { after: Infinity, out: false, passed: true };
+}
+
+test("5-83: whenever he arrives (26 arrivals over its whole round, both settings), the first trolley is out and Dot has said its lesson within 3 s of its coming into view (ENG-W5T); planted (never told he sees it): some arrivals late or without it (RED)", (tc) => {
+  const waits = Array.from({ length: 26 }, (_, k) => k * 1.1);
+  const late = (s: 'normal' | 'easy') => waits.map((w) => ({ w, ...arrives(s, w) })).filter((r) => !(r.after <= 3 && r.out));
+  for (const s of ['normal', 'easy'] as const) {
+    const bad = late(s);
+    tc.diagnostic(`${s}: ${waits.length - bad.length}/${waits.length} arrivals in time`);
+    assert.deepEqual(bad, [], `${s}: late or no lesson`);
+  }
+  assert.ok(planted('meet', -999, () => late('normal').length) > 0, 'planted: some arrivals pass it with no lesson in time');
+  setDifficulty('normal');
+});
+
+test('5-83: seen from a bough over or under it (a tree, 5-7) he has not met it yet: its round goes on; the moment he is on its floor, parked, out it comes (ENG-W5T)', () => {
+  const sim = toy('normal');
+  // (the second one: its stretch is short enough that he stands before it with its home in view)
+  const tr = w5Of(sim).trolleys![1], st = () => w5Run(sim).trolleyView[1].st, x = tr.x0 - 90;
+  assert.ok(trolleyHomeX(tr) + TROLLEY.w / 2 - x < TROLLEY.meet);
+  // (held 220 px over its floor (under it the toy is solid ground), in view, over its whole round and till it has just parked again)
+  let homeAgain = false;
+  for (let i = 0; i < 30 * 40 && !homeAgain; i++) {
+    const was = st().phase;
+    Object.assign(sim.p, { x, y: tr.y - 220, vx: 0, vy: 0, grounded: false });
+    sim.frame();
+    homeAgain = was === 'roll' && st().phase === 'home';
+  }
+  assert.ok(homeAgain, 'it went its round and parked');
+  assert.ok(!st().met, 'he has not met it from there');
+  sim.stand(x, tr.y);
+  let i = 0;
+  for (; i < 60 && st().phase === 'home'; i++) sim.frame();
+  assert.ok(i <= 2, `on its floor, out it comes at once (${(i / 30).toFixed(2)} s)`);
+  assert.ok(st().met);
+});
 
 test('5-83: the toy row is where the harness says', () => {
   const sim = toy('normal');
