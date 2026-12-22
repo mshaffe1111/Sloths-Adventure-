@@ -370,7 +370,7 @@ test('the ring is painted at his pace: one square a frame at a run, never a squa
     const plats = [P(0, 30000, 1400, { height: 30000 })];
     const main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D;
     const st = { brokeAt: new Map(), movedAt: new Map() };
-    const run = (dx: number, dy: number, frames: number, jump = 0) => {
+    const run = (dx: number, dy: number, frames: number, jump = 0, then: number[] = []) => {
       releaseGroundChunks();
       let x = 8000, y = 3000, most = 0, holes = 0;
       const seen = new Set<unknown>();
@@ -389,11 +389,14 @@ test('the ring is painted at his pace: one square a frame at a run, never a squa
       for (let i = 0; jump && i < 15; i++) frame();
       holes = 0;
       for (let i = 0; i < frames; i++) { x += dx; y += dy; most = Math.max(most, frame()); }
+      for (let i = 0; i < (then[2] ?? 0); i++) { x += then[0]; y += then[1]; frame(); }
       return { most, holes };
     };
     // (300 units a second at 30 frames, either way and down a slope; then a roll, a fling and a long fall)
     for (const [dx, dy] of [[10, 0], [-10, 0], [10, 6]]) assert.deepEqual(run(dx, dy, 120), { most: 1, holes: 0 }, `a run of ${dx},${dy} a frame`);
     for (const [dx, dy] of [[20, 0], [32, 12], [0, 40], [25, 40], [0, 60]]) assert.equal(run(dx, dy, 100).holes, 0, `at ${dx},${dy} a frame no square the view reaches is missing`);
+    // (a run that turns all at once into a roll, a fling or a fall, a moment after a column came into the ring, whichever moment)
+    for (const [dx, dy] of [[20, 0], [32, 40], [0, 60]]) for (let n = 1; n < 27; n += 2) assert.equal(run(10, 0, n, 0, [dx, dy, 30]).holes, 0, `a run of ${n} frames, then ${dx},${dy} a frame`);
     // (put back far away, as a respawn, then a run: the jump is no speed)
     assert.deepEqual(run(10, 0, 60, 6000), { most: 1, holes: 0 }, 'a run after a respawn far off');
     // (the quota on its own: one when he stands or there is time, more only as the view closes in, never past the budget)

@@ -5,7 +5,9 @@
  *   node tools/perf/ringproof.mjs <port> <out.json> <upright|sideways> <1-6,4-3,...> [throttle] [hash]
  *   node tools/perf/ringproof.mjs --compare <before.json> <after.json>
  * Runs a stage: 'run' (his run, 285 units a second, along the floors), 'roll' (600), 'fling' (900 across, 500 up), 'fall' (950 down), 'far'
- * (put back 6,000 units away, as a respawn), 'start' (the stage's own first 4 seconds, untouched: a carried start among them).
+ * (put back 6,000 units away, as a respawn), 'settle' (put at the next leg's start: a jump too), 'start' (the stage's own first 4 seconds, untouched: a carried start among them).
+ * On a run or a roll a floor more than a step off is walked to at 900 units a second, never jumped to: put straight onto the storey above
+ * (2-7, 730 up in a frame) the view had jumped, and a square was missing that no run of his could miss. `miss` lists every missing square.
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -50,7 +52,7 @@ for (const id of list.split(',')) {
     window.requestAnimationFrame = () => 0; // (the engine's own loop held: every frame here is stepped)
     await new Promise((q) => setTimeout(q, 150));
     e.isPaused = false;
-    const hashes = {}, legs = {}, known = new WeakSet();
+    const hashes = {}, legs = {}, known = new WeakSet(), miss = []; let vx = e.camera.x, vy = e.camera.y;
     const fnv = (d) => { let h = 2166136261; const u = new Uint32Array(d.buffer); for (let i = 0; i < u.length; i++) h = Math.imul(h ^ u[i], 16777619); return h >>> 0; };
     const solid = e.platforms.filter((q) => q.type === 'solid' && q.width > 60);
     const floorAt = (x, y) => solid.filter((q) => q.x <= x && q.x + q.width >= x).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y))[0]?.y ?? y;
@@ -66,14 +68,15 @@ for (const id of list.split(',')) {
       for (const q of now) if (!known.has(q.cv)) { known.add(q.cv); made++; if (doHash && !e.camera.trauma) hashes[`${q.k}@${q.s.toFixed(4)}@${Math.round(v.viewportHeight)}`] ??= fnv(q.cv.getContext('2d').getImageData(0, 0, q.cv.width, q.cv.height).data); }
       // (on screen as the frame starts and not painted before it: painted under his eyes or drawn live; only squares that hold any paint)
       let missing = 0;
-      for (const q of now) { if (had.has(q.k)) continue; const [cx, cy] = q.k.split(',').map(Number); if ((cx + 1) * 256 > v.x && cx * 256 < v.x + v.viewportWidth && (cy + 1) * 256 > v.y && cy * 256 < v.y + v.viewportHeight) missing++; }
+      for (const q of now) { if (had.has(q.k)) continue; const [cx, cy] = q.k.split(',').map(Number); if ((cx + 1) * 256 > v.x && cx * 256 < v.x + v.viewportWidth && (cy + 1) * 256 > v.y && cy * 256 < v.y + v.viewportHeight) { missing++; miss.push(`${leg}: ${q.k} at view ${Math.round(v.x)},${Math.round(v.y)}, moved ${Math.round(v.x - vx)},${Math.round(v.y - vy)}`); } }
+      vx = v.x; vy = v.y;
       const L = (legs[leg] ??= { missing: 0, most: 0, p: [], q: [] });
       L.missing += missing; L.most = Math.max(L.most, made); (made ? L.p : L.q).push(ms);
     };
     const x0 = e.player.x, y0 = e.player.y, W = e.currentStage.config.levelWidth, H = e.currentStage.config.levelHeight;
     for (let i = 0; i < 120; i++) step('start');
     const settle = (x, y) => { for (let i = 0; i < 45; i++) step('settle', { x, y }); };
-    const from = Math.min(W * 0.3, 9000), go = (leg, n, vx, vy, x, y) => { settle(x, y); for (let i = 0; i < n; i++) { x = Math.min(W - 700, x + vx / 30); y = vy ? Math.min(H - 100, Math.max(200, y + vy / 30)) : floorAt(x, y); step(leg, { x, y, vx, vy }); } return [x, y]; };
+    const from = Math.min(W * 0.3, 9000), go = (leg, n, vx, vy, x, y) => { settle(x, y); for (let i = 0; i < n; i++) { x = Math.min(W - 700, x + vx / 30); const f = floorAt(x, y); y = vy ? Math.min(H - 100, Math.max(200, y + vy / 30)) : Math.abs(f - y) <= 90 ? f : y + Math.sign(f - y) * 30; step(leg, { x, y, vx, vy }); } return [x, y]; };
     let at = go('run', 240, 285, 0, from, floorAt(from, y0));
     at = go('roll', 90, 600, 0, at[0], at[1]);
     at = go('fling', 40, 900, -500, at[0], at[1]);
@@ -87,7 +90,7 @@ for (const id of list.split(',')) {
     window.requestAnimationFrame = raf;
     // (no square seen at all: this read a second copy of protoArt.ts, a hot reload's, and proves nothing)
     if (!A.groundSquaresInk().length || !legs.run.frames[0]) throw new Error('no ground square seen: start the dev server afresh');
-    return { hash: hashes, legs };
+    return { hash: hashes, legs, miss };
   }, [!!hash]);
   if (+thr > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   if (!hash) delete res[`${id} ${how}`].hash, (res[`${id} ${how}`].hash = {});

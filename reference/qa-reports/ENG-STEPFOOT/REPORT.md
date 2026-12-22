@@ -73,6 +73,21 @@ bit for bit, ground, hitboxes and whole stage: logs/4-5-identical.txt. Still for
 STILLS: stills/w5-pale-slab.jpg, w5-boughs-*.jpg, w5-slits-5-9-*.jpg. 5-5 lays no breaking bough here: three were set on the page.
 stills/later-worlds-crack-at-rest.jpg shows Worlds 10, 9 and 8 with the switch ON: not what ships; kept for their rebuilds.
 
+## 4. A narrow bank's grass and the gap's level lines (5-1 x 5220; the lead's order of 1:17 PM)
+**2e7913a0391b23269dbea81bcc2fef15028f9823**, one commit on J5 f61b57e6. World 5 alone (protoArt.ts GAPS_MENDED), drawing only.
+**Ghost turf.** Each bank end's painted piece runs some 170 in from its side; on a bank narrower than that the far part of its turf hung in
+the air past the other side. Each end's turf now keeps to its own half; the rock under it stays whole. **Level line.** pitShade laid the
+shade of a gap's sides in three flat bands; it now comes in and goes out softly (shadeSteps).
+
+| bar on 2e7913a0 | result |
+|---|---|
+| narrowBank.test.ts (new) | 3/3; four planted faults each turn it red |
+| the 48 importing test files; tsc; generalitycheck | all green |
+| drawcheck 5-1, alone, on J5 and on the joined 5-1 (2416a9b8 with this patch) | PASS, PASS |
+| lock against J5, 16 layouts, both settings | running, result to follow |
+STILLS (before on top): stills/w5-5-1-narrow-banks-sideways-before-top-after-bottom.jpg, w5-5-1-narrow-banks-upright-before-top-after-bottom.jpg.
+Rough, plainly: on an 80 wide bank the two ends are mirror images that meet in the middle.
+
 ## Owed
 - Worlds 6 to 10: each shows its own painted cracked piece from the start when it is rebuilt (add it to SHOWS_BREAK).
 - A row for dry-bough.webp in the master catalog (reference/art/CATALOG-MASTER.csv).

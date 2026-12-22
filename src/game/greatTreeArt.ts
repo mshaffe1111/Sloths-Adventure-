@@ -5,8 +5,12 @@
 const URLS = {
   greatTree: new URL('../assets/w5tree/w5-greattree.webp', import.meta.url).href,
   treeArch: new URL('../assets/w5tree/w5-treearch.webp', import.meta.url).href,
+  archTop: new URL('../assets/w5tree/w5-archtop.webp', import.meta.url).href,
 } as const;
 export type TreeArt = keyof typeof URLS;
+/** the arch's broken top (tools/art/w5/arch_top.py): moss over the trunk's cut and torn wood behind it, `over` past each side, `up` above the
+ * trunk's top (the line he stands on: what is solid is the trunk's own box, as before) and `down` under it */
+export const ARCH_TOP = { over: 10, up: 75, down: 60 } as const;
 const pics: Partial<Record<TreeArt, HTMLImageElement>> = {}, ready: Partial<Record<TreeArt, boolean>> = {};
 
 /** start a picture's load (once a page) */
