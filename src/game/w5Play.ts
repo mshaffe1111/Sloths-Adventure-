@@ -122,11 +122,11 @@ export interface W5Host {
 
 /** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */
 const PROP_PIECE = (p: { kind: HopPropKind; x: number }): W5BPiece => propPiece(p);
-/** home, it stands back in the hedge gap: drawn this far up the bank, behind the ferns, so its top (cup and napkin) shows over them */
-const TROLLEY_HOME_UP = 18;
-/** the ferns in front of a trolley's home (off its middle, toward the world's end its home is at; and wide): low enough (fern art
- *  198x144: 110 wide stands 80 tall) that the parked trolley is half seen behind them, never gone */
-const TROLLEY_FERNS = [{ dx: -26, w: 110 }, { dx: 34, w: 96 }] as const;
+/** THE GRASS at a trolley's home (off its middle, toward the world's end its home is at; and wide): tufts at its wheels, under its cushion
+ *  (fern art 198x144: 36 wide stands 26 tall), so the cart, its cup and its seat are seen whole, parked and through its whole roll. It was
+ *  a hedge, two ferns 80 tall over the last 90 px of its road: the biggest thing on the screen, in front of the one that acts (the lead,
+ *  12-22: "no tall dressing within a piece's whole path plus 40 px, small grass stays"; w5Draw.test.ts holds it) */
+export const TROLLEY_GRASS = [{ dx: -40, w: 30 }, { dx: 6, w: 34 }, { dx: 46, w: 36 }] as const;
 /** see trolleyBack (px) */
 const TROLLEY_BACK = { px: 8, edge: 3 } as const;
 /** sat on soft ground that is no seat (a moss bed, a bolster, a rug, soft floor) he is drawn this far down into it (px; ENG-W5C) */
@@ -923,10 +923,9 @@ export class W5Play {
 
   /** a polite trolley, painted (w5-props2.webp): folded, its seat end LEADING its travel (the art's seat end is its left: mirrored when it rolls
    *  right), so it offers on the side it rolled toward him; offered, the offer frame (it grows only toward the seat, TROLLEY.seatOut) on the
-   *  seat's side. Home, it stands back in the hedge gap, a little up the bank, behind the ferns */
+   *  seat's side. Home, it stands folded on the same ground, in the grass */
   private drawTrolley(ctx: CanvasRenderingContext2D, tr: Trolley, st: TrolleyState, t: number) {
-    const home = st.phase === 'home';
-    const b = tr.y + 1 - (home ? TROLLEY_HOME_UP : 0) + railSag(tr, st.x + TROLLEY.w / 2);
+    const b = tr.y + 1 + railSag(tr, st.x + TROLLEY.w / 2);
     // (a small rock as it rolls: its wheels on the bark)
     const rot = st.phase === 'roll' ? Math.sin(t * 9 + st.x * 0.05) * 0.012 : 0;
     if (st.seat && seatOpen(st) >= 0.5) {
@@ -1014,10 +1013,9 @@ export class W5Play {
     (w5.trolleys ?? []).forEach((tr, i) => {
       if (tr.rail && tr.rail.x1 > view.x0 - 60 && tr.rail.x0 < view.x1 + 60) drawRail(ctx, tr, this.trolleySt[i], t); // ENG-W5G
       if (vis(this.trolleySt[i].x, 200)) this.drawTrolley(ctx, tr, this.trolleySt[i], t);
-      // (its home, a gap in the hedge: the painted ferns stand in front of its mouth (behind Pokey, who walks past in front of them), so
-      //  the trolley parked there is half seen behind them. STAND-IN for a painted hedge mouth, OWED)
+      // (its home: a few low tufts at its wheels, behind Pokey, who walks past in front of them)
       const hx = trolleyHomeX(tr) + TROLLEY.w / 2;
-      if (!tr.rail && vis(hx, 200)) for (const k of TROLLEY_FERNS) drawFern(ctx, hx + k.dx * tr.home, tr.y + 4, k.w, t);
+      if (!tr.rail && vis(hx, 200)) for (const k of TROLLEY_GRASS) drawFern(ctx, hx + k.dx * tr.home, tr.y + 4, k.w, t);
     });
     (w5.carvings ?? []).forEach((c, i) => {
       if (vis(c.x, 200)) drawCarving(ctx, c, i * 13 + 5);

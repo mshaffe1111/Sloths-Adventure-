@@ -1,6 +1,6 @@
 /**
  * Stills of 5-1'S OTHER PIECES (ENG-W5B) on the real page at phone size, upright 390x844 and sideways 844x390, 2x, from their toys:
- *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows|own|meet|voice|figure|cup|seam> [port] [easy]
+ *   node tools/engine/w5bshoot.mjs <out dir> <toy: trolley|glide|props|orchids|rows|own|meet|voice|figure|cup|seam|acts> [port] [easy]
  * (A server already on the port is used, and `ORIENT=upright`, `sideways` or `small` (320x782) takes one way only: keep one server up, run the two ways at once.)
  * (softshoot.mjs's harness.) Each shot's line: his place and the piece's state.
  *   trolley (5-83)  rolling; stopped with its seat out; him walked into it (on bark); him standing on its seat; him sat in its seat; him on its top; home, half seen behind the ferns
@@ -20,7 +20,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', cup: '5-85', seam: '5-4', voice: '5-48', figure: '5-48', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
+const TOYS = { trolley: '5-83', glide: '5-84', props: '5-85', overlap: '5-85', orchids: '5-86', own: '5-86', cup: '5-85', seam: '5-4', acts: process.env.STAGE ?? '5-1', voice: '5-48', figure: '5-48', meet: '5-83', rows: '5-87', pond: '5-88', pool: '5-89', stumps: '5-82' };
 const toyId = TOYS[toyName];
 
 const up = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.ok, () => false);
@@ -200,6 +200,22 @@ const SCENES = {
       max = Math.max(max, Math.abs(s.lean));
     }
     await h.shot('cup-3-still', st);
+  },
+  /** ENG-W5T: a stage's trolleys (STAGE=5-1) with him before each: out on its road, and parked at its home: nothing tall stands before it */
+  async acts(h) {
+    const trs = await h.read(() => { for (const q of window.__engine().currentStage.proto.hints) q.shown = true; return window.__engine().w5.trolleyView.map(({ tr }) => ({ x0: tr.x0, x1: tr.x1, y: tr.y, home: tr.home, rail: !!tr.rail })); });
+    const put = (i, s) => h.read(([i, s]) => { const w = window.__engine().w5; w.trolleySt[i] = { ...w.trolleySt[i], t: 0, seat: 0, met: true, ...s }; }, [i, s]);
+    for (let i = 0; i < trs.length; i++) {
+      const tr = trs[i], home = tr.home < 0 ? tr.x0 : tr.x1 - 91;
+      if (tr.rail) continue;
+      await h.stand(tr.x0 - 40, tr.y, 900);
+      await put(i, { phase: 'roll', x: (tr.x0 + tr.x1) / 2 - 45, dir: 1 });
+      await h.step(100);
+      await h.shot(`acts-${i + 1}-out`);
+      await put(i, { phase: 'home', x: home, dir: -tr.home });
+      await h.step(60);
+      await h.shot(`acts-${i + 1}-parked`);
+    }
   },
   /** ENG-W5T: the Seamstress where the engine's own stages have her (5-4), at her sheet, knitting: two moments */
   async seam(h) {
