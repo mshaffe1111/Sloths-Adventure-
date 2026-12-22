@@ -28,9 +28,13 @@ export const PHRASES = {
 export type PhraseName = keyof typeof PHRASES;
 export const isPhrase = (n: string): n is PhraseName => Object.hasOwn(PHRASES, n);
 
-/** the line's voice, the recording it needs (orchLoader.ts), how strongly it is played, how loud (measured: about 8 dB under the level's own
- *  music, 7 over the quiet it plays in, tools/audio/quietplot.py), and how much of it echoes */
-export const PHRASE_VOICE = { inst: 'flute', vel: 0.5, level: 0.115, echo: 0.3 } as const;
+/**
+ * HOW LOUD THE LINE IS: this one number (0.115 measured about 8 dB under the level's own music, 7 over the quiet it plays in:
+ * tools/audio/quietplot.py). Twice it is 6 dB louder. Matt's ear judges it on a phone.
+ */
+export const QUIET_LINE_LEVEL = 0.115;
+/** the line's voice, the recording it needs (orchLoader.ts), how strongly it is played, how loud, and how much of it echoes */
+export const PHRASE_VOICE = { inst: 'flute', vel: 0.5, level: QUIET_LINE_LEVEL, echo: 0.3 } as const;
 /** the last bar slows a little, and its last note is held this much longer: it is not going on to anything */
 const EASE = 0.88, HANG = 1.45;
 
