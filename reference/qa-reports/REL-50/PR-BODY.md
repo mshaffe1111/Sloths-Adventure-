@@ -1,13 +1,14 @@
 # Release 0.10.18: Nothing Climbs My Cliffs (4-9). World 4 is complete
 
-**Candidate:** `release-0.10.18`, frozen at **`d980947425313604d8d095ad8a5208c1b762943c`** (12-22). Commits after it are report-only (`[skip ci]`). Its full
-candidate run: **51106743884, @@CI@@**. Built on main `db5991b36` (0.10.17, PR #94).
+**Candidate:** `release-0.10.18`, frozen at **`42186957efb178af582ff53ee19060d5d9e5502e`** (12-22; a first freeze, `d98094742`, was red and is replaced). Commits after it are report-only (`[skip ci]`). Its full
+candidate run: **51118811566, @@CI@@**. Built on main `db5991b36` (0.10.17, PR #94).
 
 ## What a player gets
 - **A new stage, 4-9, Nothing Climbs My Cliffs: the last of World 4.** The Sky Sovereign's tower turns as Pokey climbs round it: the foot
   in white cloud, six rings, then her ledge and her door. Each ring asks one thing: ferns that grow while he stands still, ledges that
   crumble, a vine strung over a gap, gusts the chimes warn of, a ledge that comes round under a glide, and doors through the tower to the
-  far side, where the falls pour past. A miss lands on the ring below, never a life. Petals lead round to the doors.
+  far side, where the falls pour past. A miss lands on the ring below, never a life. Petals lead round to the doors, and before the
+  first glide Dot says how: "Jump, jump, then hold the leaf."
 - **The view looks down.** Near the top a short story panel plays, then the view runs down the tower to the cloud and comes back. With the
   phone's less-motion setting it cuts there and back.
 - **At the top of a vine he goes to its ledge**, in every world. Where only one side has a ledge, a thumb still held the other way no longer
@@ -32,9 +33,9 @@ candidate run: **51106743884, @@CI@@**. Built on main `db5991b36` (0.10.17, PR #
 
 ## Known, and left for later (named, none holds this release)
 - On 4-9 Dot's "A door! Slide your thumb up to go through." keeps its read time, so it is still up for a moment after he is through.
-- **1-1 starts a little slower than before 4-9's work**: 1.23x on Normal and 1.21x on Easy, about 40 ms once at the stage's start (60
-  timed loads each on this container, all counted; the first 20 alone read 1.33x on Normal). Line 1.25x, so it passes narrowly. Accepted by
-  the lead. It is not a per-frame cost.
+- **Starting a stage still costs a little more than on the live game.** The level check now asks whether there is air between a take-off
+  and a landing. A phone no longer asks that again when it lays a layout our checks already proved (below), but the checks after the
+  layout still do. @@LOAD@@ It is once at the stage's start, not per frame. ENG-AIRREACH's cheaper air test follows in the next release.
 - LOADFAST's second owed run (one CI test shard timed 3x3 here) was **not run**, dropped by the lead: it measures our checks' time, nothing a
   player feels. CI's own shard minutes: 0.10.17 34.2 / 32.4 / 31.9 / 30.8 / 23.7 / 15.4; this one @@SHARDS@@.
 - Carried from 0.10.17: way.4-7 can show twice; soilseam.cjs reads 1-1's lip band just over its line (@@SOIL@@).
@@ -50,6 +51,8 @@ candidate run: **51106743884, @@CI@@**. Built on main `db5991b36` (0.10.17, PR #
 | M2c, M2d | `409e875ba`, `6ee7da79f` | the level check's air bound, flown on the engine: ENG-AIRREACH `9d05f3e3d`, then `86fcc9c0e` (no game code; nine test-bot runs recorded again) |
 | M3 | `800127b6b` | the ground at the foot of steps, drawing only: ENG-STEPFOOT `5eca5adf1` |
 | | `a7c27eb25` | 1-7's one list entry |
+| | `24cab4ba7` | Dot's glide line on 4-9 (the lead's words) |
+| | `58cda3ab3` | a listed stage's replay no longer asks the air test |
 | | `0734ca2ca` and three more | VERSION 0.10.18, What's New |
 
 0 conflicts in all; each code patch-id equals its lane's own (M1 is proven against a true merge of the same hashes). Report pictures and
@@ -61,12 +64,14 @@ files over 1 MiB are left out, each named in its folder's `STILLS-OFF-MAIN.md`.
 | petals, netKnotTeach, pieceHook (on the lead's first join) | 4-9 itself: bare stretches, a teach with no shipped stage, a count that did not know the tower | ENG-49REDS |
 | tierBots, 11 of 200 runs | the first air rule ran 36 to 54 px short and hid real jumps on 1-1 | ENG-AIRREACH |
 | seedlist 1-7, seed 8 (CI, on the first full join) | above | `a7c27eb25` |
+| buildcheck, 1-1 Normal p95 173 ms, budget 150 (CI, on the first freeze) | the air test, in with 4-9's line, was about a quarter of a phone's build of an already proved layout | `58cda3ab3`: only a listed stage's replay leaves it out; the search and `seedlist --check` ask it as before and compare the two. 3,826 replays, all 18 listed stages, both settings: 0 differ. `replayAir.test.ts` holds who may pass it (three plants red). Read by its owner, ENG-AIRREACH: sound |
 
-## The checks (on `d98094742`)
+## The checks (on `42186957e`)
 | Check | Counts | Result |
 |---|---|---|
-| CI candidate 51106743884 | @@CIROW@@ | @@CIRES@@ |
-| lock against live main db5991b36, 3264 builds | "lock: 97/102 stages unchanged", the five above | as ruled |
+| CI candidate 51118811566 | @@CIROW@@ | @@CIRES@@ |
+| lock against live main db5991b36, 3264 builds | "lock: 97/102 stages unchanged", the five above; against the first freeze only 4-9's hints (the new line) | as ruled |
+| buildcheck beside live main, six runs each in turn | 1-1 Normal p95, the middle of six: 106.5 ms, live main 108.5; no run of this release over 150 (its highest 140) | PASS |
 | 4-9 page plays, fresh saves, both shapes, both settings, with the lines trace | @@PLAYS@@ | @@PLAYRES@@ |
 | 4-9's frames beside 4-3's, one build, each timed render closed by a readback | @@FRAMES@@ | bar 1.2x |
 | gen2/darkBots.test.ts alone (M1; CI runs it again here) | "# tests 42 # pass 42 # fail 0" | EXIT 0 |
