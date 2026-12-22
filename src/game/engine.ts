@@ -9899,7 +9899,7 @@ export class GameEngine {
       renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
     }
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
-    this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime);
+    this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.camera);
     drawDrowsyVeil(ctx, this.camera.viewportWidth, this.camera.viewportHeight, Math.max(this.drowsyShow, this.w5?.veil ?? 0), this.gameTime);
     if (this.w5) {
       ctx.save();
@@ -11677,6 +11677,7 @@ export class GameEngine {
       player: p,
       // (his thumb as w5Controls read it, before a seat holding him took it)
       steer: this.w5Steer,
+      moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); }, // (ENG-LIGHT: 'light:dusk')
       poke: this.w5Poke,
       easy: this.easy,
       // (the spiders crouch only in full view: the real view at every orientation, viewportWidth being the CSS width over the zoom)
