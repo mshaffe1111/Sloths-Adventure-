@@ -6,6 +6,7 @@
  *   node tools/perf/ringproof.mjs --compare <before.json> <after.json>
  * Runs a stage: 'run' (his run, 285 units a second, along the floors), 'roll' (600), 'fling' (900 across, 500 up), 'fall' (950 down), 'far'
  * (put back 6,000 units away, as a respawn), 'settle' (put at the next leg's start: a jump too), 'start' (the stage's own first 4 seconds, untouched: a carried start among them).
+ * A square painted before one of its sheets is in is painted again when it comes: where two runs' first pictures differ, --compare prints how it stays.
  * On a run or a roll a floor more than a step off is walked to at 900 units a second, never jumped to: put straight onto the storey above
  * (2-7, 730 up in a frame) the view had jumped, and a square was missing that no run of his could miss. `miss` lists every missing square.
  */
@@ -18,7 +19,7 @@ if (process.argv[2] === '--compare') {
     const A = a[k], B = b[k];
     if (!B) { console.log(`${k}: not in the second`); worse++; continue; }
     let c = 0, d = 0;
-    for (const q of Object.keys(A.hash)) if (q in B.hash) { c++; if (A.hash[q] !== B.hash[q]) d++; }
+    for (const q of Object.keys(A.hash)) if (q in B.hash) { c++; if (A.hash[q] !== B.hash[q]) { d++; const l = [A.last?.[q], B.last?.[q]]; console.log(`  ${k} ${q}: first painted ${A.hash[q]} > ${B.hash[q]}, as it stays ${l[0]} > ${l[1]}`); } }
     common += c; differ += d;
     const legs = Object.keys(A.legs).map((l) => { const x = A.legs[l], y = B.legs[l]; if (y.missing > x.missing) worse++; return `${l} missing ${x.missing}>${y.missing} most ${x.most}>${y.most} frame ${x.paint}>${y.paint} ms, worst ${x.peak}>${y.peak} (quiet ${x.quiet}>${y.quiet})`; });
     console.log(`${k}: ${c ? `${c} squares in both, ${d} differ; ` : ''}${legs.join('; ')}`);
@@ -52,7 +53,7 @@ for (const id of list.split(',')) {
     window.requestAnimationFrame = () => 0; // (the engine's own loop held: every frame here is stepped)
     await new Promise((q) => setTimeout(q, 150));
     e.isPaused = false;
-    const hashes = {}, legs = {}, known = new WeakSet(), miss = []; let vx = e.camera.x, vy = e.camera.y;
+    const hashes = {}, legs = {}, known = new WeakSet(), miss = [], last = {}; let vx = e.camera.x, vy = e.camera.y;
     const fnv = (d) => { let h = 2166136261; const u = new Uint32Array(d.buffer); for (let i = 0; i < u.length; i++) h = Math.imul(h ^ u[i], 16777619); return h >>> 0; };
     const solid = e.platforms.filter((q) => q.type === 'solid' && q.width > 60);
     const floorAt = (x, y) => solid.filter((q) => q.x <= x && q.x + q.width >= x).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y))[0]?.y ?? y;
@@ -65,7 +66,7 @@ for (const id of list.split(',')) {
       e.render();
       const ms = performance.now() - t0, now = A.groundSquaresInk(), v = e.camera;
       let made = 0;
-      for (const q of now) if (!known.has(q.cv)) { known.add(q.cv); made++; if (doHash && !e.camera.trauma) hashes[`${q.k}@${q.s.toFixed(4)}@${Math.round(v.viewportHeight)}`] ??= fnv(q.cv.getContext('2d').getImageData(0, 0, q.cv.width, q.cv.height).data); }
+      for (const q of now) if (!known.has(q.cv)) { known.add(q.cv); made++; if (doHash && !e.camera.trauma) { const id = `${q.k}@${q.s.toFixed(4)}@${Math.round(v.viewportHeight)}`, h = fnv(q.cv.getContext('2d').getImageData(0, 0, q.cv.width, q.cv.height).data); hashes[id] ??= h; last[id] = h; } }
       // (on screen as the frame starts and not painted before it: painted under his eyes or drawn live; only squares that hold any paint)
       let missing = 0;
       for (const q of now) { if (had.has(q.k)) continue; const [cx, cy] = q.k.split(',').map(Number); if ((cx + 1) * 256 > v.x && cx * 256 < v.x + v.viewportWidth && (cy + 1) * 256 > v.y && cy * 256 < v.y + v.viewportHeight) { missing++; miss.push(`${leg}: ${q.k} at view ${Math.round(v.x)},${Math.round(v.y)}, moved ${Math.round(v.x - vx)},${Math.round(v.y - vy)}`); } }
@@ -90,7 +91,7 @@ for (const id of list.split(',')) {
     window.requestAnimationFrame = raf;
     // (no square seen at all: this read a second copy of protoArt.ts, a hot reload's, and proves nothing)
     if (!A.groundSquaresInk().length || !legs.run.frames[0]) throw new Error('no ground square seen: start the dev server afresh');
-    return { hash: hashes, legs, miss };
+    return { hash: hashes, last, legs, miss };
   }, [!!hash]);
   if (+thr > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   if (!hash) delete res[`${id} ${how}`].hash, (res[`${id} ${how}`].hash = {});
