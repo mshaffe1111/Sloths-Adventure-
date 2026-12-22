@@ -78,8 +78,8 @@ export interface W5Host {
   swing: number;
   /** a Dot line, once per stage (`key` remembers it) */
   tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey'): void; // (`who`: a laid line, w5ChairsPlay.ts, ENG-W5C)
-  /** (ENG-W5D) a story line for this very moment, by its speaker, once per stage (the sniffs) */
-  say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number): void;
+  /** (ENG-W5D) a story line for this very moment, by its speaker, once per stage; `again`: till Dot has shown it (w5Feast.ts FeastHost) */
+  say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number, again?: true): boolean | void;
   /** the warning on screen has had its moment (the wrap came): take it down, so the next line need not wait behind it */
   clearTip?(): void;
   /** take Dot's line down now only if it is still this one (the wiggle card, the frame he stands free) */
@@ -314,8 +314,9 @@ export class W5Play {
     }
     // (ENG-W5JOIN: a room restarts every piece in it, and holds the rooms near him at their first moment by a restart every frame, so a piece joins this list
     //  only once its restartRoom touches nothing of HIS while he is outside the box. ENG-W5E's web does; ENG-W5F's posts and steam join in engine.ts.
-    //  Not yet: the chairs, the feast and the rude pieces, whose restart lets go of him wherever he is)
+    //  Not yet: the chairs and the rude pieces, whose restart lets go of him wherever he is)
     if (this.web) this.roomPieces.push(this.web);
+    if (this.feast) this.roomPieces.push(this.feast);
     // ── /ENG-W5H ──
   }
 

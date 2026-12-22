@@ -1,4 +1,4 @@
-w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices, at f4422f2f7c1930688c90ef975e82a4bf1584a600, clean worktree
+w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices, at 24902ea51a62ec7746e965a58378cd964f81a0e2, clean worktree
 {"toy":"5-65","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -26,6 +26,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-65","bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":13,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":11.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-65","bot":"kid","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"kid","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"kid","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -53,6 +55,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-65","bot":"expert","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.4,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"expert","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"expert","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-65","bot":"kid","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"kid","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"kid","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -80,6 +84,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-65","bot":"expert","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"expert","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.2,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"expert","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.3,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-65","bot":"kid","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":11.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"kid","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":10.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -107,6 +113,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-65","bot":"expert","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":13.2,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"expert","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-65","bot":"expert","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-66","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -134,6 +142,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-66","bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.4,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-66","bot":"kid","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"kid","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"kid","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -161,6 +171,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-66","bot":"expert","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"expert","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.2,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"expert","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.4,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-66","bot":"kid","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"kid","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"kid","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -188,6 +200,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-66","bot":"expert","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"expert","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"expert","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-66","bot":"kid","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"kid","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -215,6 +229,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-66","bot":"expert","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"expert","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":13.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-66","bot":"expert","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-67","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.4,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.4,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.3,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -242,6 +258,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-67","bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-67","bot":"kid","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"kid","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"kid","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":13.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -269,6 +287,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-67","bot":"expert","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":13.4,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"expert","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"expert","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-67","bot":"kid","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"kid","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"kid","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -296,6 +316,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-67","bot":"expert","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"expert","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"expert","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":13.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-67","bot":"kid","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.8,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"kid","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":12.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":13.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
@@ -323,6 +345,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-67","bot":"expert","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":13.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"expert","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":14.3,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
 {"toy":"5-67","bot":"expert","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.2,"sits":0,"held":0,"sniffs":0,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-68","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.4,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.1,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
@@ -350,6 +374,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-68","bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":17.9,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":17.7,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":18.6,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-68","bot":"kid","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.1,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"kid","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.9,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"kid","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.4,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
@@ -377,6 +403,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-68","bot":"expert","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":20.1,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"expert","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":19.6,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"expert","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":20.7,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-68","bot":"kid","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.1,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"kid","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.9,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"kid","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.3,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
@@ -404,6 +432,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-68","bot":"expert","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":21.4,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"expert","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":18.5,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"expert","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":17.8,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-68","bot":"kid","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.3,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"kid","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.9,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.8,"sits":0,"held":0,"sniffs":1,"air":0,"flung":0,"ok":true}
@@ -431,6 +461,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-68","bot":"expert","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":20.5,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"expert","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":17.9,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
 {"toy":"5-68","bot":"expert","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":19.3,"sits":0,"held":0,"sniffs":2,"air":0,"flung":0,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-69","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
@@ -458,6 +490,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-69","bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":20.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":17.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-69","bot":"kid","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"kid","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"kid","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.7,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
@@ -485,6 +519,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-69","bot":"expert","setting":"normal","seed":10,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"expert","setting":"normal","seed":11,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":18.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"expert","setting":"normal","seed":12,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":18.2,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-69","bot":"kid","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"kid","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"kid","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
@@ -512,6 +548,8 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-69","bot":"expert","setting":"normal","seed":4,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":19.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"expert","setting":"normal","seed":5,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":17.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"expert","setting":"normal","seed":6,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":19.1,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
+COUNTS runs 27 bad 0
+EXIT 0
 {"toy":"5-69","bot":"kid","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":16,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"kid","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.6,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":15.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
@@ -539,4 +577,5 @@ w5dtoybar.ts, 5-65..5-69 x every bot x both settings x seeds 1-12, in 20 slices,
 {"toy":"5-69","bot":"expert","setting":"normal","seed":7,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":20.5,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"expert","setting":"normal","seed":8,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":17.9,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
 {"toy":"5-69","bot":"expert","setting":"normal","seed":9,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":17.2,"sits":0,"held":0,"sniffs":0,"air":0,"flung":1,"ok":true}
-COUNTS runs 540 bad 0 (20 slices, each EXIT 0)
+COUNTS runs 27 bad 0
+EXIT 0

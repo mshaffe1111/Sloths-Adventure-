@@ -11,7 +11,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { FEAST_TOY, FEAST_TOYS } from './direct/feastHarness.ts';
+import { FEAST_TOY, FEAST_TOYS, RUN_TOY } from './direct/feastHarness.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { DROP_SKILL } = await import('../../tools/inspect/firsttimer.ts');
@@ -27,7 +27,7 @@ function onToy<X>(id: string, fn: () => X): X {
 }
 const clean = (r: { pass: boolean; end: string; lives: number; hits: number; rescues: number }) => r.pass && r.end === 'shrine' && r.lives === 0 && r.hits === 0 && r.rescues === 0;
 
-for (const id of Object.keys(FEAST_TOYS)) test(`${id}: every bot, both settings, clean to the shrine`, (t) => {
+for (const id of Object.keys(FEAST_TOYS).filter((k) => k !== RUN_TOY)) test(`${id}: every bot, both settings, clean to the shrine`, (t) => {
   onToy(id, () => {
     let runs = 0;
     for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) {
@@ -37,6 +37,21 @@ for (const id of Object.keys(FEAST_TOYS)) test(`${id}: every bot, both settings,
       runs++;
     }
     t.diagnostic(`COUNTS ${id}: runs ${runs} clean ${runs}`);
+  });
+});
+
+// (over a real drop a fall costs a life on Normal, as the lead asks of it: HARDER, 12-22. Never a rescue, never stuck; and Easy costs nothing)
+test(`${RUN_TOY}: every bot gets over the cookie run and home, both settings, no rescue; Easy clean`, (t) => {
+  onToy(RUN_TOY, () => {
+    let runs = 0, lost = 0;
+    for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) {
+      setDifficulty(s);
+      const r = castRun(bot, s, RUN_TOY, 1);
+      assert.ok(r.pass && r.end === 'shrine' && r.rescues === 0 && r.hits === 0 && (s === 'normal' || r.lives === 0), `${bot} ${s}: ${r.end}, lives ${r.lives}, hits ${r.hits}, rescues ${r.rescues}`);
+      runs++;
+      lost += r.lives;
+    }
+    t.diagnostic(`COUNTS ${RUN_TOY}: runs ${runs} home ${runs}, lives lost on Normal ${lost}`);
   });
 });
 
