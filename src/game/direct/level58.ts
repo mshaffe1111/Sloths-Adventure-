@@ -109,9 +109,9 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   // 2 THE FIRST BREATH, over solid ground
   beat('2 the first breath');
   // (a hop over a small deep dip, with a step out)
-  floor(3700, 3790, 1040); floor(3790, 3850, 950); floor(3850, 4000, 862); floor(4000, 5165, 1070); floor(5165, 5240, 1000); floor(5240, 5330, 930); hole(5330, 130, 930); floor(5460, 5580, 930); flag(5510, 930);
+  floor(3700, 3790, 1040); floor(3790, 3850, 950); floor(3850, 4000, 862); floor(4000, 5165, 1036); floor(5165, 5240, 980); floor(5240, 5330, 930); hole(5330, 130, 930); floor(5460, 5580, 930); flag(5510, 930);
   const arch = [930, 900, 875, 875, 905, 935];
-  flower(4615, 1070, arch.map((y, i) => step(4140 + 190 * i, y, 'b')));
+  flower(4615, 1036, arch.map((y, i) => step(4140 + 190 * i, y, 'b')));
   arch.forEach((y, i) => petal(4140 + 190 * i, y, 78)); petal(3775, 860, 110);
   x = 5580; b.x1 = x;
 
@@ -214,7 +214,8 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
       // (Normal: out of the dark over open valley, on boughs that crumble; one that holds, halfway)
       crumb(x0 + 90, x0 + 200, 1190); crumb(x0 + 285, x0 + 395, 1150); shelf(x0 + 490, x0 + 640, 1125); crumb(x0 + 725, x0 + 825, 1085); crumb(x0 + 910, x0 + 1010, 1098);
     }
-    petal(x0 + 40, 1200, 90); petal(x0 + 150, 1150, 60); petal(x0 + 345, 1130, 60); petal(x0 + 550, 1100);
+// (a petal close over each bough: they are the one thing in the valley hard to see by moonlight; the lead, 12-22)
+    for (const [dx, y] of (easy ? [[255, 1150], [760, 1082]] : [[145, 1190], [340, 1150], [565, 1125], [775, 1085], [960, 1098]])) petal(x0 + dx, y, 50);
     if (easy) { petal(x0 + 300, 1290); petal(x0 + 560, 1290); }
     x = x0 + 1100; b.x1 = x;
   }
