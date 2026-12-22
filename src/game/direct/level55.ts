@@ -66,12 +66,12 @@ export const Y = {
 } as const;
 /** where each piece stands */
 export const X = {
-  spawn: 160, gold: [650, 4350, 9335], wilted: [15768, 16508],
-  steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 9880, one: 16178, two: 16858,
+  spawn: 160, gold: [650, 4350, 9335], wilted: [15768, 16558],
+  steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 9880, one: 16228, two: 16908,
   nook: [4530, 4700], keepsake: 4610,
-  lianas: [11110, 12888],
+  lianas: [11150, 12888],
   flags: { high: 2840, lip: 6190, perch: 7040, lamps: 11630, foot: 15588 },
-  lookLip: 15088, lip: 15938,
+  lookLip: 15088, lip: 15988,
 } as const;
 
 export function build55(s: Setting): DirectLayout {
@@ -160,9 +160,10 @@ export function build55(s: Setting): DirectLayout {
     pads: [{ id: 'high', at: [{ x: 11336 + D, y: Y.third - 194, n: 1 }, { x: 11480 + D, y: Y.third - 258, n: 3 }] }],
     petals: [petal(p + 80, Y.third, 84), petal(p + 190, Y.third, 0), petal(X.third, Y.third - 130, 0), petal(X.third + 60, Y.third - 260, 0), petal(11408 + D, Y.third - 226, 110)],
   });
-  // (a bank with lower ground against it is 230 px wide or more: the painter's root wall is, and hung out of the far side of a narrower one)
+  // (a bank with lower ground against it is 300 px wide: the painter's root wall is 230, and its foot hung out of the far side of a narrower one,
+  //  whose painted edge curves in by 60 down there)
   beat('5c the liana', 11600 + D, 12180 + D, {
-    floors: [bark(11600 + D, 11850 + D, Y.bank)], lianas: [{ x: X.lianas[0], top: Y.bank - 430, bottom: Y.bank - 20 }], petals: [petal(11690 + D, Y.bank), petal(12110 + D, Y.lamps, 130)],
+    floors: [bark(11600 + D, 11900 + D, Y.bank)], lianas: [{ x: X.lianas[0], top: Y.bank - 430, bottom: Y.bank - 20 }], petals: [petal(11690 + D, Y.bank), petal(12110 + D, Y.lamps, 130)],
   });
   // 5d THE LAMPS: the level's one story rest, a breath. One long bough at the height a good swing comes down to, its flag by the lip, so nobody
   //   flies over it; the stump's secret is behind him where he lands, for whoever looks back

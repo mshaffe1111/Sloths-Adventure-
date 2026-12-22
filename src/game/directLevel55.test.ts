@@ -90,12 +90,12 @@ test('no hollow holds him: whoever drops into one of the first gaps climbs out t
   });
 });
 
-test('no root wall hangs out of a bank: one with lower ground against its left is as wide as the 230 px piece painted down its face', () => {
+test('no root wall hangs out of a bank: one with lower ground against its left covers the 230 px piece painted down its face, 60 px of curved edge and all', () => {
   for (const s of SETTINGS) played(s, () => {
     const P = generateStage(levelConfig('5-5'), s).platforms.filter((p) => p.type === 'solid' && p.height >= 90);
     const walls = P.filter((p) => P.some((q) => q !== p && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y >= 60));
     assert.ok(walls.length > 4, `${walls.length} walls`);
-    for (const p of walls) assert.ok(p.width >= 230, `${s}: the bank at ${p.x} is ${p.width} px wide`);
+    for (const p of walls) assert.ok(p.width >= 290, `${s}: the bank at ${p.x} is ${p.width} px wide`);
   });
 });
 
