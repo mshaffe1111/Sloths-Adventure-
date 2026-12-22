@@ -50,6 +50,7 @@ import { clearDress, ownPetals, placeSeed } from './mixer/post.ts';
 import { dressSize } from './dressArt.ts';
 import { inDoorBox } from './mixer/propSupport.ts';
 import { buildSinkhole, w3Pick } from './w3Sections.ts';
+import { directStage } from './direct/registry.ts';
 import { addKitPlatforms, roomBox, type Anchor, type KitExtras, type RoomSpec, type RoomTips } from './puzzleKit.ts';
 
 /** every stage built the new way so far (behind the New stages switch): stage id -> its plan */
@@ -408,6 +409,10 @@ export type PieceKind = 'rest' | 'hollow' | 'gorge' | 'kapok' | 'log' | 'canopy'
  * swing or a landing would not work. (There is no default plan: the old default, the hand-built 1-6's 'proto', went, R-165.238.)
  */
 export function buildProtoStage(config: LevelConfig, seed: number, plan: StagePlan, easy = false): GeneratedStage & { proto: ProtoExtras } {
+  // (a stage laid by hand since, direct/registry.ts: the level itself, which is what is played. The game takes it before it gets here
+  //  (stageGenerator.ts); a test that asks this table got the old plan of 4-1 to 4-9, and of 5-1 to 5-4 an empty stage it passed on: ENG-AIRREACH 12-22)
+  const laid = directStage(config, easy ? 'easy' : 'normal');
+  if (laid) return laid as GeneratedStage & { proto: ProtoExtras };
   // water taught before it costs a life (LV-8), the petal trail (petalPass.ts): the pickups are final before the dressing sees them
   // (a stage that places its own petals, `proto.ownPetals` (the mixer's stages), gets none added by the petal pass: mixer/post.ts holds
   // them to the pass's rules itself, and petals.test.ts checks every stage)
