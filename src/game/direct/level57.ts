@@ -49,6 +49,8 @@ const PETAL = 34, DECK = 34, BOUGH = 30;
 const OUT = 230;
 /** at the left he started under these ends: they reach out past the ground's edge, so a step off drops him clear of it */
 const OUT_LEFT = 430;
+/** the top bough's two breaks (Normal): from, to, from, to along it */
+const TOP = [1350, 1560, 1625, 1830] as const;
 /** a line's height band: this far either side of its floor (px; his feet's line is 48 under his place, engine.ts) */
 const SAY_BAND = 110;
 
@@ -162,12 +164,12 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 2 THE SAG: down the bend to where the first sleeper sat, and up; or straight over him
   storey('2 the sag', 2050,
-    [[0, 290, 0], ...bend([400, -12], [760, -84]), [760, 1080, -96], [1195, 1255, -72], ...bend([1255, -72], [1470, -20]), [1470, 1590, -20], [1675, 2050 + OUT_LEFT, 0]],
+    [[0, 290, 0], ...bend([400, -12], [760, -84]), [760, 1080, -96], [1195, 1255, -72], ...bend([1255, -72], [1350, -48]), [1470, 1590, -20], [1675, 2050 + OUT_LEFT, 0]],
     [[700, 900, 25], [1030, 1375, 35]],
     (q) => ({
       sleepers: [{ x: q.x(990), floor: q.y(-96), face: q.back }],
       says: [q.say(740, -65, 'Dot', 'sleep'), q.say(1090, -65, 'Pokey', 'sleep2'), q.say(1760, 0, 'Pokey', 'bell')],
-      petals: [...q.pet([345], 100), ...q.hi([965], 100), ...q.hi([1130], 60), ...q.pet([1640], 100)],
+      petals: [...q.pet([345], 100), ...q.hi([965], 100), ...q.hi([1130], 60), ...q.pet([1410], 110), ...q.pet([1640], 100)],
       flags: q.flag(200, 1790),
     }));
 
@@ -253,11 +255,12 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     (q) => ({ pads: [{ id: 'nine', at: ([[518, 40, 0], [694, 88, 2], [870, 134, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1010], 60)], lights: [{ kind: 'lantern', x: q.x(420), floor: q.y(0) }], flags: q.flag(370, 1930) }));
   // 10 THE CRUX, and no words: small boughs, every other one crumbling, straight after a flag; storey 9's road lies right under all of it, by the way up. Then the
   //    bough is broken off past a chest: Dot, who would not at the camp, gives the ribbon its tug without being asked twice; or a hop
-  storey('10 on up again', 1900, [[60, 300, 0], [372, 432, -20, 'c'], [497, 600, 0], [672, 732, -20, 'c'], [800, 880, 0], [955, 1230, 0], [1320, 1900 + OUT, 0]], [[1227, 1370, 210]],
+  storey('10 on up again', 1900, [[60, 300, 0], [372, 432, -20, 'c'], [497, 600, 0], [672, 732, -20, 'c'], [798, 882, 0], [955, 1230, 0], [1310, 1900 + OUT, 0]], [[1227, 1370, 210]],
     (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1030), floor: q.y(0), side: q.on, id: 'again' }], petals: [...q.pet([636], 100), ...q.pet([915], 100), ...q.pet([1330], 100)], lights: [{ kind: 'lantern', x: q.x(970), floor: q.y(0) }], flags: q.flag(200, 1650) }));
-  // 11 THE TOP BOUGH, past the crux: it lifts out over the valley, a walk
-  storey('11 the top bough', 1910, [[96, 560, 0], ...bend([560, 0], [900, 60]), [900, 2150, 60]], [],
-    (q) => { marks.exit = { x: q.x(1900), y: q.y(60) }; return { petals: [...q.pet([1500])], pads: [{ id: 'crux', at: ([[378, 385, 1], [554, 430, 3], [730, 475, 5]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h - 850), n })) }], says: [q.say(1000, 60, 'Dot', 'top')], lights: [{ kind: 'lantern', x: q.x(1250), floor: q.y(60) }], flags: q.flag(470) }; });
+  // 11 THE TOP BOUGH: it lifts out over the valley, and on Normal it is broken twice: two leaps on the open leaf, one after the other, straight
+  //    after a flag. Under them hangs a bough with a vine straight back up. Easy walks it. She speaks once he is over
+  storey('11 the top bough', 2010, [[96, 560, 0], ...bend([560, 0], [900, 60]), [900, easy ? TOP[1] : TOP[0], 60], [TOP[1], easy ? TOP[3] : TOP[2], 60], [TOP[3], 2250, 60]], [[TOP[0] - 18, 2110, -190]],
+    (q) => { marks.exit = { x: q.x(2000), y: q.y(60) }; return { climbs: [{ x: q.x(TOP[0] - 6), top: q.y(60) - 30, bottom: q.y(-190) - 6 }], petals: [q.pet([TOP[0]], 130)[0], q.pet([TOP[2]], 130)[0]].map((r) => ({ ...r, x: r.x + 100 })), pads: [{ id: 'crux', at: ([[378, 385, 1], [554, 430, 3], [730, 475, 5]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h - 850), n })) }], says: [q.say(TOP[3] + 30, 60, 'Dot', 'top')], lights: [{ kind: 'lantern', x: q.x(1050), floor: q.y(60) }], flags: q.flag(470, 1180) }; });
 
   return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 60, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true,
       // (the light goes by how high he is, ENG-LIGHT's row, the lead's yes 12-22: warm at the foot, night in the middle, the moon at the door)
