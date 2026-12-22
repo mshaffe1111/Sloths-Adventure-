@@ -149,6 +149,12 @@ edit(3, 'dotpouch', 'file:refs/dot.png', 'The same small emerald green and magen
      'eyes lowered, quiet and thoughtful. On the same flat plain grey background.', 896, 896, 'open beak, flying, spread wings, tears, two birds', margin=0.18)
 gen(3, 'hedge', 'one thick clipped dark green hedge with a round low archway tunnel mouth cut through its middle, solid black-green shade inside, small '
     'pink orchids round the arch', 1024, 832, 'gate, door, path, tree trunk, person', MAG, seeds=S2)
+# 5-9's candles (STRIPS-HALL-CANDLES.md), unlit; the flame its own piece, the game adds the glow
+gen(3, 'candle', 'one short thick ivory wax candle standing in a small brass saucer with a ring handle, a few wax drips, a black wick, not lit, no flame', 512, 512,
+    'fire, flame, glow, two candles', seeds=S2)
+gen(3, 'candelabra', 'one old candelabra with three arms of dark carved red-violet walnut wood, three ivory wax candles with a few drips, not lit, no flames', 640, 768,
+    'fire, flame, glow, gold, metal', seeds=S2)
+gen(3, 'flame', 'one single small soft honey-gold candle flame, a simple teardrop shape', 448, 512, 'candle, wax, fire, smoke, sparks', BLACK, seeds=S2)
 if __name__ == '__main__':
     json.dump({'items': items}, open(os.path.join(H, 'spec-web.json'), 'w'), indent=1)
     mp = lambda t, e: sum(i['w'] * i['h'] * len(i['seeds']) / 1.048e6 for i in items if i['tier'] == t and ('src' in i) == e)

@@ -23,7 +23,7 @@ def edit(name, src, prompt, neg, w, h, seeds=(11, 23, 37), margin=0, **k):
 
 # 5-2 (ENG-W5C's sizes). The chair is first: its takes are looked at while the rest paint, and its pick feeds the poses.
 WOODBACK = 'thick carved brown wood with a broad perfectly flat polished top rail like a little shelf'
-gen('chair', 'one plump old-fashioned little armchair in exact side profile, facing RIGHT: on the left a thick tall upright straight back made of ' + WOODBACK +
+gen('chair', 'one plump old-fashioned little armchair in exact side profile, facing RIGHT: on the left a tall upright straight wooden back that is very thick, about two fifths of the whole width, made of ' + WOODBACK +
     ', on the right a low deep puffy dusty rose velvet seat cushion sticking far out in front, squashy and soft, one small low rolled rose '
     'arm, four short curled brown wooden legs, brass studs, a little cream lace, polite and charming', 832, 960,
     'sofa, two chairs, stool, table, person sitting, facing left', seeds=(11, 23, 37, 51))

@@ -1,4 +1,4 @@
-{"chair": {"box": [78, 92]}, "chairbow": {"like": "chair"}, "chairhop": {"like": "chair", "sit": "air"}, "freezea": {"like": "chair"},
+{"chair": {"box": [78, 84]}, "chairbow": {"like": "chair"}, "chairhop": {"like": "chair", "sit": "air"}, "freezea": {"like": "chair"},
  "freezeb": {"like": "chair"}, "freezec": {"like": "chair"}, "chaircard": {"like": "chair"}, "back": {"box": [30, 112]},
  "trapseat": {"box": [64, 34]}, "table": {"box": [300, 112]}, "bounce": {"box": [84, 40]}, "broadstump": {"box": [360, 55]}, "cube": {"box": [60, 60]}, "cream": {"box": [248, 44]},
  "jelly": {"box": [128, 72]}, "cookie": {"box": [120, 30]}, "cookiecrack": {"like": "cookie"}, "icing": {"box": [256, 40]}, "body": {"box": [170, 170], "full": true},

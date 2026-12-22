@@ -743,6 +743,42 @@
     11,
     23
    ]
+  },
+  {
+   "tier": 3,
+   "name": "candle",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one short thick ivory wax candle standing in a small brass saucer with a ring handle, a few wax drips, a black wick, not lit, no flame, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, fire, flame, glow, two candles",
+   "w": 512,
+   "h": 512,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 3,
+   "name": "candelabra",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one old candelabra with three arms of dark carved red-violet walnut wood, three ivory wax candles with a few drips, not lit, no flames, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, fire, flame, glow, gold, metal",
+   "w": 640,
+   "h": 768,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "tier": 3,
+   "name": "flame",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one single small soft honey-gold candle flame, a simple teardrop shape, centred, isolated on a pure solid black background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, candle, wax, fire, smoke, sparks",
+   "w": 448,
+   "h": 512,
+   "seeds": [
+    11,
+    23
+   ]
   }
  ]
 }
