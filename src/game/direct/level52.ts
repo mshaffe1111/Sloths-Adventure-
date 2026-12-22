@@ -333,10 +333,10 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     m.climb = [{ x0: at(720 + HOPS[0]), x1: at(720 + HOPS[0] + ISLE), y: y - RISE }, { x0: at(top), x1: at(down), y: up }];
     const [isle] = m.climb;
     return {
-      floors: [bough(at(115), at(720), y), bough(isle.x0, isle.x1, isle.y), bough(at(top), at(down - 60), up), ground(at(down - 60), at(down), up), ground(at(down), at(down + 90), up + 110), ground(at(down + 90), at(down + 180), up + 215)],
+      floors: [bough(at(115), at(720), y), bough(isle.x0, isle.x1, isle.y), bough(at(top), at(down - 140), up), ground(at(down - 140), at(down), up), ground(at(down), at(down + 90), up + 110), ground(at(down + 90), at(down + 180), up + 215)],
       chairs: [first, { x0: at(top + 110), x1: at(top + 345), floor: up, at: [at(top + 210)], lane: 'right', id: 'edge2' }],
       lights: [lamp(at(170), y), lamp(at(680), y), lamp(at(top + 55), up), lamp(at(down + 62), up + 110)],
-      petals: [petal(at(55), y, 120), petal(at(330), y, 150), petal((isle.x0 + isle.x1) / 2, isle.y), petal(at(top + 40), up), petal(at(top + 210), up, 150)],
+      petals: [petal(at(55), y, 120), petal(at(330), y, 150), petal((isle.x0 + isle.x1) / 2, isle.y), petal(at(top + 110), up), petal(at(top + 210), up, 150)],
     };
   });
 
