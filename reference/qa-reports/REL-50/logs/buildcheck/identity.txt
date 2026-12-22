@@ -1,0 +1,20 @@
+every listed seed replayed on both settings, freeze d98094742 against the same tree with replay-without-air.patch (ident.mts: seedList.ts stageParts + errors, hashed)
+1-1 322 replays, differ 0
+1-2 200 replays, differ 0
+1-3 200 replays, differ 0
+1-4 200 replays, differ 0
+1-5 300 replays, differ 0
+1-6 200 replays, differ 0
+1-7 200 replays, differ 0
+1-8 200 replays, differ 0
+1-9 200 replays, differ 0
+2-1 200 replays, differ 0
+2-2 200 replays, differ 0
+2-3 200 replays, differ 0
+2-4 200 replays, differ 0
+2-5 200 replays, differ 0
+2-6 200 replays, differ 0
+2-7 200 replays, differ 0
+2-9 200 replays, differ 0
+3-1 204 replays, differ 0
+TOTAL 3826 replays, differ 0

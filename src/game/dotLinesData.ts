@@ -295,6 +295,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-9.turn", "4-9", "stage hint", "info", "Walk on. Her spire turns as you go!", "Walk on. Her spire turns as you go!", null, null, "the spire"],
   ["say.4-9.fern", "4-9", "stage hint", "info", "A fern! Stand still beside it, and it grows.", "A fern! Stand still beside it, and it grows.", null, null, "the curled fern"],
   ["say.4-9.door", "4-9", "stage hint", "info", "A door! Slide your thumb up to go through.", "A door! Slide your thumb up to go through.", null, null, "the door"],
+  ["say.4-9.glide", "4-9", "stage hint", "info", "Jump, jump, then hold the leaf.", "Jump, jump, then hold the leaf.", null, null, "the far ledge"],
   // (5-1 "Don't Sit", direct/level51.ts: the lead's words, 12-22, reference/design/v2/w5-words-51.md)
   ["say.5-1.land", "5-1", "stage hint", "story", "Bark is safe. Soft isn't. That's the rule.", "Bark is safe. Soft isn't. That's the rule.", null, null, null],
   ["say.5-1.tree", "5-1", "stage hint", "story", "Don't sit. All right, Meeca.", "Don't sit. All right, Meeca.", null, null, null],
