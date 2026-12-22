@@ -87,6 +87,8 @@ export interface W5Host {
   /** a piece is about to cost him something: true when he is in a one-screen room and the room takes it as a miss (then the piece does
    *  nothing more: he is back at the door); false outside one (the contract, ENG-W5H REPORT "What a piece must offer") */
   miss?(why: string): boolean;
+  /** a moment of play a story line can wait on (lay.ts Say.on; the same hook as ENG-W5E's) */
+  moment?(id: string): void;
   // ── /ENG-W5H ──
 }
 
@@ -283,6 +285,10 @@ export class W5Play {
   miss(why: MissWhy): boolean {
     return this.rooms?.miss(why) ?? false;
   }
+  /** he walks on behind the great flower's light: the engine holds every card and pop-up (engine.ts guideView, addFloatingText) */
+  get quiet(): boolean {
+    return !!this.moon?.quiet;
+  }
   /** how far the stare has him (0..1): the music fills in with it (engine.ts musicState) */
   get stare(): number {
     return this.moon?.stare ?? 0;
@@ -309,7 +315,7 @@ export class W5Play {
       if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, 3.6);
     }
     if (!moon) return;
-    moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k) });
+    moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k), moment: (id) => h.moment?.(id), closeCards: () => h.clearTip?.() });
     if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && Math.abs(m.y - p.y) < 420)) {
       this.moonTold = true;
       h.tip(said(W5_TEACH.moon), W5_TEACH.moon, 4);

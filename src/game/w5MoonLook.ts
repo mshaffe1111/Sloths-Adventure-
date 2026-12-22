@@ -11,7 +11,8 @@ import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_SEQ } from './flickerAnimData
 import { NIGHT_ART_URL, nightArtReady } from './meecaNightArt.ts';
 import { NIGHT_ART } from './meecaNightData.ts';
 import { trackAtlas } from './atlasLoader.ts';
-import { w5ArtReady, drawW5 } from './w5Art.ts';
+import { w5ArtReady, drawW5, drawW5Box } from './w5Art.ts';
+import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint.ts';
 import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type W5Moon } from './w5Moon.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
@@ -111,6 +112,44 @@ export const MOON_ART = {
   petal: { w: 128, h: 74, ax: 64, ay: 24, ready: () => lotusReady, make: (c, w, h) => { c.drawImage(lotus!, 0, 0, 360, 262, 0, 0, w, h); tone(c, w, h, 'rgba(176, 200, 255, 0.34)'); } },
   bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); footFade(c, w, h, h * 0.4); } },
   barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
+  /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
+  worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
+    // (a stretch of the first soil tile with no stone in it: 145 px in and 122 down of its SOIL_TILE square)
+    const [src, sx, sy, sw, sh] = fillTile(5, 0, groundSheetImage(5)!), k = sw / SOIL_TILE;
+    c.drawImage(src, sx + 145 * k, sy + 122 * (sh / SOIL_TILE), w * k, h * (sh / SOIL_TILE), 0, 0, w, h);
+    tone(c, w, h, 'rgba(214, 186, 160, 0.2)');
+    c.globalCompositeOperation = 'destination-in';
+    c.translate(w / 2, h / 2);
+    c.scale(1, h / w);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, w / 2);
+    for (const [t, a] of [[0, 1], [0.62, 0.95], [0.82, 0.5], [1, 0]] as const) g.addColorStop(t, `rgba(0, 0, 0, ${a})`);
+    c.fillStyle = g;
+    c.fillRect(-w / 2, -w / 2, w, w);
+  } },
+  /** a root, and one grey thread of silk caught on it (the painted moss root; the loose loop off the painted silk span) */
+  strand: { w: 90, h: 68, ax: 45, ay: 65, ready: () => w5ArtReady(), make: (c, w, h) => {
+    drawW5(c, 'mossRoot2', w / 2, h, 88);
+    const cv = document.createElement('canvas');
+    cv.width = 36;
+    cv.height = 56;
+    const k = cv.getContext('2d');
+    if (!k) return;
+    // (the loose loop alone, the threads hanging by it cut away: it lies 571 to 665 px along the span's 707 x 433, 150 to 246 down)
+    k.beginPath();
+    k.moveTo(0, 0);
+    k.lineTo(6, 0);
+    k.lineTo(12, 40);
+    k.lineTo(24, 40);
+    k.lineTo(30, 0);
+    k.lineTo(36, 0);
+    k.lineTo(28, 56);
+    k.lineTo(8, 56);
+    k.closePath();
+    k.clip();
+    drawW5Box(k, 'silkSpan', -571 * (36 / 94), -150 * (56 / 96), 707 * (36 / 94), 433 * (56 / 96));
+    tone(k, 36, 56, 'rgba(120, 122, 140, 0.4)');
+    c.drawImage(cv, 9, 47, 20, 18);
+  } },
   /** the light: one soft disc, stretched where it falls (cool moonlight; and Flicker's small warm one) */
   light: { w: 256, h: 256, ax: 128, ay: 128, ready: () => true, make: (c, w, h) => glowDisc(c, w, h, '206, 222, 255', 0.62) },
   warm: { w: 128, h: 128, ax: 64, ay: 64, ready: () => true, make: (c, w, h) => glowDisc(c, w, h, '255, 226, 140', 0.8) },
@@ -246,6 +285,8 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
 function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: View): void {
   const f = run.follow[i]!, dir = followDir(m);
   const breath = 0.5 + 0.5 * Math.sin(t * 0.9);
+  if (m.waited?.worn !== undefined) put(ctx, 'worn', m.waited.worn, m.y);
+  if (m.waited?.strand !== undefined) put(ctx, 'strand', m.waited.strand, m.y);
   if (m.x > view.x0 - 420 && m.x < view.x1 + 420) {
     put(ctx, 'light', m.x, m.y - 250, 0.9, 2.7 + 0.12 * breath, 2.6);
     ctx.save();

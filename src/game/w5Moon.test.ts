@@ -18,7 +18,7 @@ import { DT, RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
-import { MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
+import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -48,7 +48,8 @@ function hopsOff(sim: RealPlay, w5: W5Play, s: Setting): string[] {
   m.steps.forEach((q, i) => {
     if (!q.only) return;
     for (const way of [1, -1] as const) {
-      const to = m.steps[i + way];
+      // (past the end of the row: the bank)
+      const G = MOON_ROW.gap, to = m.steps[i + way] ?? { x: way > 0 ? G.x1 + 45 : G.x0 - 45, y: MOON_ROW.floor, w: 90 };
       const goes = q.only === 'light' ? B.shade + B.over + B.light : B.shade;
       w5.moon!.t = goes - 0.3;
       sim.stand(q.x, q.y - (q.only === 'light' ? 30 : 0));
@@ -132,12 +133,12 @@ for (const s of BOTH) {
 
 test('the maker refuses a bad row: each fault, planted', () => {
   const F = 900;
-  const lay = (rows: MoonRow[], gap?: [number, number], bark: Array<[number, number, string?]> = [], roomOf?: (x: number, y: number) => number) => {
+  const lay = (rows: MoonRow[], gap?: [number, number], bark: Array<[number, number, string?]> = [], roomOf?: (x: number, y: number) => number, way: 1 | -1 = 1) => {
     let id = 1;
     const block = (x0: number, x1: number) => ({ id: id++, x: x0, y: F, width: x1 - x0, height: 400, type: 'solid', style: 'log' }) as Platform;
     const platforms = gap ? [block(0, gap[0]), block(gap[1], 4000)] : [block(0, 4000)];
     platforms.push(...bark.map(([x0, x1, kind]) => ({ id: id++, x: x0, y: F, width: x1 - x0, height: 24, type: kind === 'crumble' ? 'fragile' : 'solid', style: 'branch', ...(kind === 'soft' ? { soft: true } : {}) }) as Platform));
-    return moonFaults(layMoons(rows, platforms, () => id++, 'normal'), platforms, { width: 4000 }, 'normal', roomOf).join('; ');
+    return moonFaults(layMoons(rows, platforms, () => id++, 'normal'), platforms, { width: 4000 }, 'normal', roomOf, () => way).join('; ');
   };
   const steps = (kinds: string, x = 600, y = 842, apart = 170) => [...kinds].map((k, i) => ({ x: x + i * apart, y, ...(k === 'l' ? { only: 'light' as const } : k === 's' ? { only: 'shade' as const } : {}) }));
   assert.equal(lay([{ x: 500, floor: F, steps: steps('bbb') }]), '');
@@ -163,6 +164,18 @@ test('the maker refuses a bad row: each fault, planted', () => {
   assert.match(lay(lsl, [800, 1332], [[918, 1006, 'soft'], [1126, 1214, 'soft']]), uncrossed, 'soft: he would sit');
   assert.match(lay(lsl, [800, 1332], [[918, 1006, 'crumble'], [1126, 1214, 'crumble']]), uncrossed, 'crumbling');
   assert.doesNotMatch(lay(lsl, [800, 1332], [], (x) => (x > 1160 ? 2 : x > 960 ? 1 : 0)), uncrossed, 'a door between each');
+  // (he only ever waits on bark: the first shade-only step comes off the bank or an islet, the way he goes)
+  const row = (kinds: string) => [{ x: 100, floor: F, steps: steps('b', 200) }, { x: 700, floor: F, steps: steps(kinds, 890, 895) }], waits = /the shade-only step at \d+: he comes to it off/;
+  assert.equal(lay(row('sblb'), [800, 1500]), '', 'off the bank');
+  assert.equal(lay(row('ssbb'), [800, 1500]), '', 'the second crossed with the first');
+  assert.match(lay(row('bsbb'), [800, 1500]), waits, 'off a petal');
+  assert.match(lay(row('blsb'), [800, 1500]), waits, 'off a step the light has');
+  assert.match(lay(row('sblb'), [800, 1500], [], undefined, -1), waits, 'the same row walked the other way');
+  assert.equal(lay(row('bbls'), [800, 1500], [], undefined, -1), '', 'and its mirror');
+  const islet = (x0: number, x1: number, kind?: string) => lay([{ x: 100, floor: F, steps: steps('b', 200) }, { x: 700, floor: F, steps: [{ x: 890, y: 895 }, { x: 1090, y: 895, only: 'shade' as const }, { x: 1240, y: 895 }] }], [800, 1330], [[x0, x1, kind]]);
+  assert.equal(islet(945, 1035), '', 'off an islet');
+  assert.match(islet(955, 1025), waits, 'a sliver of 70 px');
+  assert.match(islet(945, 1035, 'soft'), waits, 'a soft one');
   assert.equal(lay([{ x: 500, floor: F, size: MOON5_SIZE.most, steps: steps('bbb') }]), '');
   assert.match(lay([{ x: 500, floor: F, size: 2, steps: steps('bbb') }]), /its size 2 is not/);
   assert.match(lay([{ x: 500, floor: F, dark: true, steps: steps('ss') }]), /2 steps, not 3/);
@@ -173,6 +186,13 @@ test('the maker refuses a bad row: each fault, planted', () => {
   };
   assert.equal(on({}), '');
   assert.match(on({ x: 900 }), /under 240/);
+  // (she waited: the worn patch before the flower, the strand a way off, both on its floor)
+  const her = (waited: { worn?: number; strand?: number }) => lay([{ x: 600, floor: F, follow: true, waited, steps: Array.from({ length: 5 }, (_, i) => ({ x: 1050 + i * 100, y: F, w: 100 })) }], [1000, 1500]);
+  assert.equal(her({ worn: 720, strand: 390 }), '');
+  assert.match(her({ worn: 950 }), /worn patch at 950 is not on its floor before it/);
+  assert.match(her({ strand: 990 }), /strand at 990 is not on its floor/);
+  assert.match(her({ worn: 720, strand: 640 }), /it is to be found/);
+  assert.match(lay([{ x: 500, floor: F, waited: { worn: 600 }, steps: steps('bbb') }]), /she waited only at the great flower/);
   assert.match(on({ w: 80 }), /they touch/);
   assert.match(on({ up: 20 }), /never hops/);
   assert.match(on({}, [1000, 1700]), /its last step meets no floor/);
@@ -219,7 +239,13 @@ for (const s of BOTH) {
       assert.equal(n, 3);
       assert.ok(at[1] - at[0] > 0.5 && at[2] - at[1] > 0.5, `one by one: ${at}`);
       assert.ok(close < 90, `he came close to his face (${close.toFixed(0)} px)`);
-      run(sim, 20);
+      const moments = (sim.e as unknown as { moments: string[] }).moments;
+      let gone = -1, told = -1;
+      run(sim, 20, () => ({}), () => {
+        if (gone < 0 && !m.flicker(i, view, sim.p)) gone = sim.t;
+        if (told < 0 && moments.includes(MOON_MOMENT.gone)) told = sim.t;
+      });
+      assert.ok(gone > 0 && Math.abs(gone - told) < 0.07, `the moment comes as he goes (gone ${gone.toFixed(2)}, told ${told.toFixed(2)})`);
       assert.equal(lit(), 3, 'they stay');
       assert.equal(m.flicker(i, view, sim.p), null, 'he has gone');
       w5.calm();
@@ -284,6 +310,52 @@ for (const s of BOTH) {
     });
   });
 }
+
+test("a line may wait on the small light gone: said then and not before; refused in a level with no dark flower", () => {
+  const with_ = (L: DirectLayout) => { L.beats[0].says = [{ x: 300, text: 'Now.', story: 'Pokey', on: MOON_MOMENT.gone }]; return L; };
+  onToy(WALKON_TOY, (s) => with_(walkOnToyLayout(s)), 'normal', (sim, w5) => {
+    const m = w5.moon!, i = m.moons.findIndex((q) => q.dark), said = () => sim.said.some((q) => q.text === 'Now.');
+    sim.stand(m.moons[i].steps[0].x - 160, 900);
+    run(sim, flickerGone(3) - 0.5);
+    assert.ok(!said(), 'not while he is there');
+    run(sim, 12);
+    assert.ok(said(), 'and then it is');
+  });
+  assert.throws(() => onToy(MOON_TOY, (s) => with_(moonToyLayout(s)), 'normal', () => 0), /moon:light-gone/);
+});
+
+test('THE QUIET: from his first step off the lip to the last step every card is held and nothing pops up, standing or walking; what is up closes as he steps off and as he comes to the flower; after it they are free. PLANTED, no quiet, RED', () => {
+  const L = (s: Setting) => { const l = walkOnToyLayout(s); l.beats[1].says = [{ x: WALKON_ROW.great - 420, text: 'A story card.', story: 'Dot' }, { x: WALKON_ROW.lip + 400, text: 'A tip on the way.' }]; return l; };
+  const flown = (quiet: boolean) => onToy(WALKON_TOY, L, 'normal', (sim, w5) => {
+    if (!quiet) Object.defineProperty(w5, 'quiet', { value: false });
+    const e = sim.e as unknown as { guideView(o: object): { storyPanel?: boolean }; addFloatingText(t: string, x: number, y: number, c: string): void; floatingTexts: Array<{ text: string }>; callbacks: { onGuide?: (t: string, s: number, ...r: unknown[]) => void } };
+    // (the engine's own: RealPlay leaves the pop-ups out)
+    const pop = (x: number) => (Object.getPrototypeOf(sim.e) as typeof e).addFloatingText.call(sim.e, '+100', x, 700, '#fff');
+    const closed: number[] = [], on = e.callbacks.onGuide!.bind(e.callbacks);
+    e.callbacks.onGuide = (t, s, ...r) => { if (t === '') closed.push(sim.p.x); on(t, s, ...r); };
+    const T = WALKON_ROW, end = T.lip + T.step.n * T.step.w;
+    let held = 0, free = 0, pops = 0, off = 0;
+    const look = () => {
+      const x = sim.p.x, out = x > T.lip + 12 && x < end - 12, v = !!e.guideView({}).storyPanel;
+      if (out) { if (v) held++; else free++; pop(x); if (e.floatingTexts.some((q) => q.text === '+100')) pops++; } else if (v && (x < T.lip - 12 || x > end + 12)) off++;
+    };
+    sim.stand(T.great - 500, 900);
+    // (he walks in, on, stops half way for two seconds, and walks on to the far side)
+    for (let k = 0; k < 900 && sim.p.x < T.lip + 600; k++) { sim.frame({ right: true }); look(); }
+    run(sim, 2, () => ({}), look);
+    for (let k = 0; k < 900 && sim.p.x < end + 80; k++) { sim.frame({ right: true }); look(); }
+    pop(sim.p.x);
+    return { held, free, pops, off, closed, after: e.floatingTexts.some((q) => q.text === '+100'), said: sim.said.map((q) => q.text) };
+  });
+  const a = flown(true), T = WALKON_ROW;
+
+  assert.ok(a.held > 100 && a.free === 0 && a.pops === 0 && a.off === 0, JSON.stringify(a));
+  assert.ok(a.closed.some((x) => Math.abs(x - (T.great - FOLLOW5.meet)) < 20), `closed as he comes to the flower (${a.closed})`);
+  assert.ok(a.closed.some((x) => Math.abs(x - T.lip) < 20), `and as he steps off the lip (${a.closed})`);
+  assert.ok(a.after && a.said.includes('A story card.'), 'free again on the far side');
+  const b = flown(false);
+  assert.ok(b.free > 100 && b.pops > 0, 'PLANTED: no quiet, cards and pops are free');
+});
 
 test('PLANTED: the walk on with its light held back (no reach ahead, no sure step): he runs into the dark and falls, RED', () => {
   onToy(WALKON_TOY, walkOnToyLayout, 'normal', (sim, w5) => {

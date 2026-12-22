@@ -8606,7 +8606,7 @@ export class GameEngine {
       out.wants = keep;
     } else out.wants = wantsOut;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
-    out.storyPanel = !!this.panelHold;
+    out.storyPanel = !!this.panelHold || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;
@@ -11706,6 +11706,7 @@ export class GameEngine {
       place: (x, y, o) => this.roomPlace(x, y, o),
       say: (text) => this.guide(text, 3.6, { who: 'Dot', laid: true }),
       miss: (why) => this.w5!.miss(why),
+      moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); },
       // ── /ENG-W5H ──
       sfx: (kind) => {
         if (sound.playPuzzle(kind)) return;
@@ -11950,6 +11951,7 @@ export class GameEngine {
   }
 
   private addFloatingText(text: string, x: number, y: number, color: string, life = 0.8) {
+    if (this.w5?.quiet) return; // (ENG-W5H: nothing pops up on the walk on)
     this.floatingTexts.push({
       id: Math.random(),
       text,
