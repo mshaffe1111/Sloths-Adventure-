@@ -50,7 +50,7 @@ const potPit = (x0: number, offset: number, high: boolean) => ({
   floors: [bank(x0 + PIT.w / 2 - PIT.bark, x0 + PIT.w / 2 + PIT.bark, G + PIT.down)],
   steam: [{ x: x0 + PIT.w / 2, floor: G + PIT.down, top: G - PIT.top, ...(high ? { high: G - PIT.high } : {}), breath: { rest: 1.6, offset } }],
 });
-export const BREATH_ROW = { pits: [900, 2000], shelf: [1440, 1720], shelfY: G - 210, exit: 3000, width: 3300 } as const;
+export const BREATH_ROW = { pits: [900, 2000], shelf: [1375, 1660], shelfY: G - 210, exit: 3000, width: 3300 } as const;
 export function breathToyLayout(_s: Setting): DirectLayout {
   const T = BREATH_ROW, [p, q] = T.pits;
   return {
@@ -60,7 +60,7 @@ export function breathToyLayout(_s: Setting): DirectLayout {
       { name: 'B the first breath', x0: p, x1: p + PIT.w, ...potPit(p, 0, true) },
       {
         name: 'C between', x0: p + PIT.w, x1: q, floors: [bank(p + PIT.w, q), { ...bank(T.shelf[0], T.shelf[1], T.shelfY), thin: 24, style: 'log' }],
-        flags: [{ x: 1640, floor: G }], petals: [{ x: 1500, floor: T.shelfY, n: 2, apart: 160 }],
+        flags: [{ x: 1640, floor: G }], petals: [{ x: 1440, floor: T.shelfY, n: 2, apart: 160 }],
       },
       { name: 'D the second breath', x0: q, x1: q + PIT.w, ...potPit(q, 5, false) },
       { name: 'E home', x0: q + PIT.w, x1: T.width, floors: [bank(q + PIT.w, T.width)], flags: [{ x: q + PIT.w + 160, floor: G }] },
