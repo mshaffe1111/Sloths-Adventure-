@@ -1,0 +1,40 @@
+edf699622ed17a8c368023d8de3fe1a5b0123ff6
+WHAT 5-9 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 12, 133.5 s): 2, 7 s in all, 5% of the level
+   x 163 -> 992: 820 px, 3.5 s; from the start to chairs that follow; in 12 of 12 plays
+   x 4114 -> 6755 (y 2283 -> 909): 2641 px, 3.6 s; from jump over a drop to the end; in 5 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid     3.5 (1-6)  target 5 to 6: TOO EASY, of 39 in all 2 a storey climbed again; got there 12/12, put past a spot in 1; where: room round, x 3810-4151 33% (sent back to the room's door: fall 12, sent back to the room's door: pour 1); room cloth, x 1867-2064 23% (sent back to the room's door: pour 9); room answer, x 2218-2218 13% (sent back to the room's door: fall 5)
+   adult     2 (1-4)  target 2 to 3: OK, of 31 in all 4 a storey climbed again; got there 12/12, put past a spot in 0; where: room round, x 4151-4151 39% (sent back to the room's door: fall 12); room cloth, x 1952-2063 23% (sent back to the room's door: pour 7); room answered, x 6444-6674 13% (a storey lost, climbed again (the floor went) 3, a storey lost, climbed again (jumped) 1)
+   child   4.5 (2-9), of 57 in all 3 a storey climbed again; got there 12/12, put past a spot in 0; where: room cloth, x 1870-2109 28% (sent back to the room's door: pour 16); room answer, x 2218-2218 16% (sent back to the room's door: fall 9); room view2, x 5359-5512 14% (sent back to the room's door: fall 6, a storey lost, climbed again (jumped) 2)
+   middle    2 (0-12), of 36 in all 3 a storey climbed again; got there 12/12, put past a spot in 1; where: room answer, x 2218-2218 22% (sent back to the room's door: fall 8); room cloth, x 1952-2109 17% (sent back to the room's door: pour 6); room view1, x 2621-2621 17% (sent back to the room's door: fall 6)
+   expert  3.5 (1-7), of 43 in all 1 a storey climbed again; got there 12/12, put past a spot in 1; where: room answer, x 2218-2218 33% (sent back to the room's door: fall 14); room view1, x 2621-2622 21% (sent back to the room's door: fall 9); room cloth, x 1852-1952 16% (sent back to the room's door: pour 7)
+3. THE CRUX (kid and adult): room round, x 3810-4151, 25 tries in 24 plays (sent back to the room's door: fall 24, sent back to the room's door: pour 1); 65% through the level; 13.4 s after the flag or the put-back
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 12.7 s; the worst 17.5 s at x 5079, y 2007, 2 goes (seed 6, from 133.1 s); named, not counted: he waits by a flower, 43.9 s at x 6703
+   adult  median worst 12.7 s; the worst 37.9 s at x 5061, y 2007, 2 goes (seed 2, from 132.7 s); over the bar in 1 of 12 plays; named, not counted: he waits by a flower, 12.9 s at x 6389
+   child  median worst 17.1 s; the worst 30.7 s at x 2033, y 3140, 2 goes (seed 4, from 68.5 s); named, not counted: he waits by a flower, 54 s at x 6710
+   middle median worst 12.7 s; the worst 53.6 s at x 5060, y 2007, 3 goes (seed 2, from 143.5 s); named, not counted: he waits by a flower, 13.1 s at x 6389
+   expert median worst 12.7 s; the worst 26.9 s at x 3533, y 3756, 3 goes (seed 2, from 26.2 s); named, not counted: he waits by a flower, 15.6 s at x 6723
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later; PASS the kid never over 25 s at one place; RED the grown-up never over 15 s at one place
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 4, 126.5 s): 2, 10 s in all, 8% of the level
+   x 163 -> 996: 824 px, 3.5 s; from the start to chairs that follow; in 12 of 12 plays
+   x 6173 -> 6752: 1632 px, 6.2 s; from jump over a drop to the end; in 10 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       2 (1-3)  target 0 to 1: TOO HARD; got there 12/12, put past a spot in 0; where: room answered, x 6594-6600 50% (sent back to the room's door: fall 11); room view1, x 2469-2621 36% (sent back to the room's door: fall 8); room answer, x 2218-2218 14% (sent back to the room's door: fall 3)
+   adult     0 (0-1); got there 12/12, put past a spot in 0; where: room answer, x 2218-2218 100% (sent back to the room's door: fall 2)
+   child     4 (2-7); got there 12/12, put past a spot in 0; where: room answer, x 2218-2233 31% (sent back to the room's door: fall 14); room answered, x 6590-6609 27% (sent back to the room's door: fall 12); room view1, x 2469-2622 18% (sent back to the room's door: fall 8)
+   middle  0.5 (0-2); got there 12/12, put past a spot in 0; where: room answer, x 2218-2218 67% (sent back to the room's door: fall 6); room view1, x 2621-2621 11% (sent back to the room's door: fall 1); room view2, x 5512-5512 11% (sent back to the room's door: fall 1)
+3. THE CRUX (kid and adult): room answered, x 6594-6600, 11 tries in 24 plays (sent back to the room's door: fall 11); 89% through the level; 25.3 s after the flag or the put-back
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 7.6 s; the worst 11.7 s at x 2230, y 2855, 2 goes (seed 9, from 87.3 s); named, not counted: he waits by a flower, 19.4 s at x 5111
+   adult  median worst 7.6 s; the worst 9.4 s at x 4789, y 2259, 2 goes (seed 3, from 87.8 s); named, not counted: he waits for the first web's tune, 12.5 s at x 2281
+   child  median worst 11.9 s; the worst 15.4 s at x 4772, y 2293, 1 go (seed 11, from 128.3 s); named, not counted: he waits by a flower, 22.7 s at x 5121
+   middle median worst 9.1 s; the worst 12 s at x 4789, y 2259, 2 goes (seed 11, from 100.8 s); named, not counted: he waits by a flower, 18.2 s at x 2620
+4. THE LEAD'S BARS: RED Easy at most 35% straight, no run over 6 s; PASS the kid never over 25 s at one place; PASS the grown-up never over 15 s at one place
+
+EXIT 0

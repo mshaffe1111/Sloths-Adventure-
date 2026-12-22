@@ -200,10 +200,13 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
   const play = () => firstTimer(id, seed, CAST_BOTS[bot][setting]!, { ...(route ? { route } : {}), ...knowsOf(stage, setting), ...(realInputOf(INPUT) !== undefined ? { realInput: realInputOf(INPUT) } : {}), cap: 1200, dotSetting: true, onFrame: (sim: RealPlay, bot: Any) => {
     const e = sim.e as Any, p = e.player, t = sim.t, plats = sim.platforms as unknown as P[];
     time = t;
+    const on = p.grounded ? plats.find((q) => (q as unknown as { id: number }).id === sim.standingOn) : undefined;
     {
       const still = p.grounded && Math.abs(p.vx) < 30;
       // (only where he stands or holds: a flight that drops him back has not got him on)
-      if (p.grounded || p.climbing || p.hanging || p.isVineSwinging) far = Math.max(far, bot.prog?.cur ?? 0);
+      // (where the way is up, a tree the bots climb by its own plan (treePlan.ts), there is no route to follow him on: a floor he had never stood on gets him on)
+      if (up) far = (stood.size + (on && !stood.has(on) ? 1 : 0)) * (STUCK.on + 1);
+      else if (p.grounded || p.climbing || p.hanging || p.isVineSwinging) far = Math.max(far, bot.prog?.cur ?? 0);
       trail.push([t, Math.round(p.x), Math.round(p.y), far, still, still && (e.proto?.w5?.moons ?? []).some((m: Any) => (m.steps ?? []).some((q: Any) => Math.abs(q.x - p.x) < STUCK.near && Math.abs(q.y - p.y) < STUCK.near)),
         still && !timed.has(sim.standingOn) && (e.proto?.w5?.web?.groups ?? []).slice(0, 1).some((g: Any) => [g.pads[0]].some((q: Any) => Math.abs(q.x - p.x) < STUCK.near && Math.abs(q.y - p.y) < STUCK.near))]);
     }
@@ -235,7 +238,6 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     if (sent || flags !== reached || Math.abs(p.x - px) + Math.abs(p.y - py) > 200) safeAt = t;
     reached = flags;
     px = p.x; py = p.y;
-    const on = p.grounded ? plats.find((q) => (q as unknown as { id: number }).id === sim.standingOn) : undefined;
     const moved = (q: P) => { const w = q.x * 7 + q.y, was = last.get(q); last.set(q, w); return was !== undefined && Math.abs(was - w) > 0.5; };
     const held = p.climbing || p.hanging || p.isVineSwinging;
     // a flight: from leaving the ground (or his hold) to standing or holding again

@@ -1,0 +1,39 @@
+WHAT 5-7 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 5, 139.2 s): 1, 3 s in all, 2% of the level
+   x 483 -> 845 (y 5900 -> 5541): 707 px, 2.9 s; from the start to jump over a drop; in 2 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid     1.5 (0-4)  target 5: TOO EASY, of 20 in all 10 a storey climbed again; got there 12/12, put past a spot in 1; where: x 3780-3780 35% (soft fall, set back 7); x 2054-2351 35% (a storey lost, climbed again (jumped) 4, a storey lost, climbed again (stepped off) 3); x 20-20 10% (soft fall, set back 2)
+   adult     0 (0-2)  target 2: TOO EASY, of 4 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: x 3780-3780 75% (soft fall, set back 3); x 2053-2053 25% (a storey lost, climbed again (jumped) 1)
+   child     0 (0-1); got there 12/12, put past a spot in 0; where: x 3464-3780 100% (soft fall, set back 4)
+   middle    0 (0-2); got there 12/12, put past a spot in 0; where: x 3464-3780 100% (soft fall, set back 3)
+   expert    0 (0-1), of 1 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: x 1340-1340 100% (a storey lost, climbed again (jumped) 1)
+3. THE CRUX (kid and adult): x 3780-3780, 10 tries in 24 plays (soft fall, set back 10); 57% through the level  <- before 60%; 16.7 s after the flag or the put-back
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 12.6 s; the worst 58.4 s at x 1079, y 1870, 4 goes (seed 3, from 143.2 s); over the bar in 2 of 12 plays
+   adult  median worst 8.3 s; the worst 19.4 s at x 999, y 1910, 2 goes (seed 2, from 137.1 s); over the bar in 1 of 12 plays; named, not counted: he waits for the first web's tune, 8.5 s at x 989
+   child  median worst 10.3 s; the worst 24.9 s at x 1966, y 610, 2 goes (seed 6, from 203.9 s); named, not counted: he waits for the first web's tune, 11.4 s at x 961
+   middle median worst 7.7 s; the worst 11.8 s at x 994, y 1910, 2 goes (seed 4, from 116.9 s); named, not counted: he waits for the first web's tune, 10.5 s at x 989
+   expert median worst 5.1 s; the worst 16.6 s at x 972, y 3910, 2 goes (seed 9, from 65.8 s)
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; RED the crux at 60% or later; RED the kid never over 25 s at one place; RED the grown-up never over 15 s at one place
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 5, 143.1 s): 5, 19 s in all, 13% of the level
+   x 483 -> 872 (y 5900 -> 5541): 734 px, 3 s; from the start to jump over a drop; in 7 of 12 plays
+   x 799 -> 1138 (y 4340 -> 3891): 839 px, 5.6 s; from jump over a drop to jump over a drop; in 11 of 12 plays
+   x 2940 -> 2352 (y 2482 -> 2151): 891 px, 3.5 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 1548 -> 2399: 849 px, 3.8 s; from tugs to jump over a drop; in 12 of 12 plays
+   x 2114 -> 2738 (y 860 -> 610): 889 px, 3.4 s; from jump over a drop to the end; in 10 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there 12/12, put past a spot in 0
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     0 (0-0); got there 12/12, put past a spot in 0
+   middle    0 (0-2), of 2 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: x 20-20 50% (soft fall, set back 1); x 1534-1534 50% (a storey lost, climbed again (jumped) 1)
+3. THE CRUX (every bot): x 20-20, 1 tries in 48 plays (soft fall, set back 1); 0% through the level; 8.1 s after the flag or the put-back
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 10.1 s; the worst 10.6 s at x 1059, y 1175, 1 go (seed 7, from 136.5 s)
+   adult  median worst 4.7 s; the worst 5 s at x 2544, y 3910, 1 go (seed 12, from 62.5 s); named, not counted: he waits for the first web's tune, 9.3 s at x 1012
+   child  median worst 9.5 s; the worst 12.8 s at x 1058, y 1175, 1 go (seed 2, from 163.8 s); named, not counted: he waits for the first web's tune, 14.4 s at x 956
+   middle median worst 5.3 s; the worst 12 s at x 1738, y 4196, 2 goes (seed 8, from 42 s); named, not counted: he waits for the first web's tune, 14.3 s at x 987
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s; PASS the kid never over 25 s at one place; PASS the grown-up never over 15 s at one place
