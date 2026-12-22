@@ -1,0 +1,13 @@
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index bc41f86a4..4de6e31df 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -10107,7 +10107,7 @@ export class GameEngine {
+     clipOutsideRock(ctx, s, vw / 2, this.camera.y, vw, vh);
+     renderScenery(ctx, worldId, this.camera.x, this.camera.y, vw, vh, this.gameTime, this.quality > 0, stripVh);
+     // (the far face: the falls pour past behind the spire, World 4's own falls, faded in by the angle round)
+-    if (far > 0.02) drawFallBodies(ctx, { x: vw / 2 - s.r - FAR_LIGHT.fallsOut, width: 2 * (s.r + FAR_LIGHT.fallsOut), top: 0, bottom: vh }, 1, this.gameTime, far);
++    if ((false as boolean) && far > 0.02) drawFallBodies(ctx, { x: vw / 2 - s.r - FAR_LIGHT.fallsOut, width: 2 * (s.r + FAR_LIGHT.fallsOut), top: 0, bottom: vh }, 1, this.gameTime, far);
+     ctx.restore();
+     profMark(ctx, 'bg');
+     const k = dpr * this.zoom, t = this.gameTime;

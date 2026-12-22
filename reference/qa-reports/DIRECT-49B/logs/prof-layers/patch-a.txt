@@ -1,0 +1,13 @@
+diff --git a/src/game/spire/spireArt.ts b/src/game/spire/spireArt.ts
+index 3d821516a..0edaae711 100644
+--- a/src/game/spire/spireArt.ts
++++ b/src/game/spire/spireArt.ts
+@@ -366,7 +366,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
+     } else {
+       // (the wall from the ring line down: every ring's floor is on a mortar line)
+       const v0 = ((((yA - s.ringY) % WALL_H) + WALL_H) % WALL_H) * TS;
+-      stampRound(ctx, s, v, b.rock, (yA - v.camY) * k, (yB - yA) * k, v0, (yB - yA) * TS, false, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
++      ctx.fillStyle = ROCK_WAIT; ctx.fillRect(L, S0, Rr - L, S1 - S0); void v0; // LAYER OFF (a)
+       ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, Rr - L, S1 - S0);
+     }
+   }

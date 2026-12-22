@@ -1,0 +1,22 @@
+diff --git a/src/game/spire/spireArt.ts b/src/game/spire/spireArt.ts
+index 3d821516a..dc9e12add 100644
+--- a/src/game/spire/spireArt.ts
++++ b/src/game/spire/spireArt.ts
+@@ -354,7 +354,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
+   ctx.setTransform(1, 0, 0, 1, 0, 0);
+   // (every picture here is drawn near its own size: the cheap smoothing, PERFORMANCE-RULES §2.8)
+   ctx.imageSmoothingQuality = 'low';
+-  if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, true);
++  // LAYER OFF (b): far ledges
+   const lift = s.r * TILT_SIN;
+   const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, s.foot);
+   if (yB > yA) {
+@@ -378,7 +378,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
+       stampRound(ctx, s, v, b.crown[1], (cTop - v.camY) * k, ch * k, 0, b.crown[1].height, true, CROWN.limb);
+     }
+   }
+-  if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, false);
++  // LAYER OFF (b): near ledges
+   if (s.herLedge) drawHerLedge(ctx, s, v, s.herLedge);
+   ctx.restore();
+ }

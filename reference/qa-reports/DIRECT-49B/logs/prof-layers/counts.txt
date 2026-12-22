@@ -1,0 +1,6 @@
+SPIRECOUNT 4-9 412x915 7500:1860 frames=218 setTransform/frame p50=183 max=183 drawImage/frame p50=120 max=122
+SPIREPROF 4-9-412x915-x1-q0-at7500_1860 card=false frames=218 fps=27.18 work p50=33.3 p95=36.9 max=41.6 draw p95=36.3 gaps>50=0 worstGap=48.3 quality=0 hero={"x":7500,"y":2130,"zoom":0.9363636363636364}
+SPIRECOUNT 4-3 412x915 7500:1860 frames=240 setTransform/frame p50=0 max=0 drawImage/frame p50=41 max=41
+SPIREPROF 4-3-412x915-x1-q0-at7500_1860 card=false frames=240 fps=29.94 work p50=18.1 p95=20.1 max=23.7 draw p95=19.7 gaps>50=0 worstGap=50 quality=0 hero={"x":200,"y":1500,"zoom":0.9363636363636364}
+SPIRECOUNT 4-3 412x915 walk frames=233 setTransform/frame p50=0 max=7 drawImage/frame p50=59 max=401
+SPIREPROF 4-3-412x915-x1-q0 card=false frames=233 fps=28.89 work p50=16.2 p95=28.2 max=48.2 draw p95=28 gaps>50=11 worstGap=72.1 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}

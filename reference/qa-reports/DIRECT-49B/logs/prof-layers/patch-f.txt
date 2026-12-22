@@ -1,0 +1,18 @@
+diff --git a/src/game/spire/spireArt.ts b/src/game/spire/spireArt.ts
+index 3d821516a..50c944e17 100644
+--- a/src/game/spire/spireArt.ts
++++ b/src/game/spire/spireArt.ts
+@@ -367,11 +367,11 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
+       // (the wall from the ring line down: every ring's floor is on a mortar line)
+       const v0 = ((((yA - s.ringY) % WALL_H) + WALL_H) % WALL_H) * TS;
+       stampRound(ctx, s, v, b.rock, (yA - v.camY) * k, (yB - yA) * k, v0, (yB - yA) * TS, false, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
+-      ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, Rr - L, S1 - S0);
++      // LAYER OFF (f): shade strip
+     }
+   }
+   // (the crown: its foot CROWN.foot over the wall's top, on its lowest course; its own shadow over it, never a fade into the wall)
+-  if (b?.crown) {
++  if ((false as boolean) && b?.crown) { // LAYER OFF (f): crown
+     const ch = b.crown[0].height / TS, cTop = s.top + CROWN.foot - ch;
+     if (cTop < v.camY + v.vh && cTop + ch + s.r * TILT_SIN > v.camY) {
+       stampRound(ctx, s, v, b.crown[0], (cTop - v.camY) * k, ch * k, 0, b.crown[0].height, false, CROWN.limb);

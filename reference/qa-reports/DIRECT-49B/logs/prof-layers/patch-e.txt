@@ -1,0 +1,36 @@
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index bc41f86a4..e84942a07 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -10118,6 +10118,7 @@ export class GameEngine {
+     const view = { x0: this.camera.x, x1: this.camera.x + vw, y0: this.camera.y, y1: this.camera.y + vh };
+     // (first what is in the rock's own face, at the rock: the climbing vines and trunks, the doors' mouths)
+     const cv = { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k };
++    if (false as boolean) { // LAYER OFF (e)
+     const face = this.spireCtx.begin(ctx, s, cv);
+     glowView(ctx, k);
+     renderWorldObjects(face, worldId, [], this.paintKit && protoArtReady() ? this.swingVines : this.drawnVines, [], this.camera, t, this.platforms);
+@@ -10137,6 +10138,7 @@ export class GameEngine {
+     this.w4?.drawOverShrine(w, t);
+     if (this.pieces.length) drawPieces(this.pieces, w, 'world', this.pieceHost);
+     this.spireCtx.end();
++    } // LAYER OFF (e)
+     profMark(ctx, 'decor');
+     ctx.save();
+     ctx.translate(-snapCam(this.camera.x, k), -snapCam(this.camera.y, k));
+@@ -10157,6 +10159,7 @@ export class GameEngine {
+     }
+     ctx.restore();
+     profMark(ctx, 'hero');
++    if (false as boolean) { // LAYER OFF (e)
+     const wf = this.spireCtx.begin(ctx, s, { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k, out: s.depth });
+     if (this.pieces.length) drawPieces(this.pieces, wf, 'front', this.pieceHost);
+     this.w4?.drawFront(wf, this.platforms, t);
+@@ -10166,6 +10169,7 @@ export class GameEngine {
+     // (the zones' own effects over him: a gust's streaks down its lane, zoneArt.ts drawZoneEffects; the lead's send-back 12-19)
+     drawZoneEffects(wf, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
+     this.spireCtx.end();
++    } // LAYER OFF (e)
+     // (the far face's own light over everything there, him too: cool and dim, faded in by the angle round)
+     if (far > 0.02) {
+       ctx.globalAlpha = far * FAR_LIGHT.alpha;
