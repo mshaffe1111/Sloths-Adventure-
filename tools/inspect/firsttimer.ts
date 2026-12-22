@@ -2667,6 +2667,7 @@ export class FirstTimerRun {
       const j = this.jump;
       if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
       if (TRACE) process.stderr.write(`  ${this.t.toFixed(2)} ${j ? `${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} run ${j.running}` : `no jump, ground ${Math.round(this.ground.x)},${Math.round(this.ground.y)}`} -> LIFE LOST\n`);
+      this.learnWidth(j);
       const deaths = this.mem.died(this.ground.x, this.ground.y);
       if (!this.whatAt.some((w) => Math.abs(w.x - this.ground.x) < 60 && Math.abs(w.y - this.ground.y) < 30)) {
         this.whatAt.push({ x: this.ground.x, y: this.ground.y, what: `${reason === 'water' ? 'drowned' : reason === 'pit' ? 'fell' : 'lost a life'} going on from here`, step: null, dip: null, puzzle: false });
@@ -2690,6 +2691,7 @@ export class FirstTimerRun {
         const j = this.jump;
         if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
         if (TRACE) process.stderr.write(`  ${this.t.toFixed(2)} ${j ? `${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} run ${j.running}` : `no jump, ground ${Math.round(this.ground.x)},${Math.round(this.ground.y)}`} -> PUT BACK\n`);
+        this.learnWidth(j);
         const deaths = this.mem.died(this.ground.x, this.ground.y);
         this.respawned();
         if (deaths >= this.tries3 && this.prog.best <= best) {
@@ -2812,6 +2814,46 @@ export class FirstTimerRun {
    */
   /** the gaps he has missed (the floor he left and the way he went, `id:dir`): which side of the far floor he came down on, the last time */
   private missed = new Map<string, 'short' | 'over'>();
+  /**
+   * ONE GAP MISSED SHORT TEACHES THE NEXT (ENG-BOTS2, 12-22; DIRECT-56, 5-6's broken boughs). The narrowest gap he has come down short of:
+   * from then on a gap as wide gets the second jump at once. He remembered a miss by its own gap only, so along a row of 150 px gaps he tried
+   * the same short single at each, a heart a time; a person who fell short once gives the next one more. World 5's levels only: on the
+   * stages before it the recorded runs stand as they are
+   */
+  private shortGap = Infinity;
+  private learnsWidths(): boolean {
+    return (this.sim.stage as { config?: { worldIndex?: number } }).config?.worldIndex === 5;
+  }
+  /** the gap ahead is as wide as one he fell short of, and still one a single could cross (a wider one he reads by eye: a double, or a
+   *  liana to catch half way, which a double flies past: 5-4's 325 px) */
+  private asWide(here: Platform, dir: -1 | 1): boolean {
+    if (this.shortGap === Infinity) return false;
+    const w = this.gapPast(here, dir);
+    return w >= this.shortGap - 8 && w <= reachJump(0, false);
+  }
+  /** the gap past the floor `here` going `dir` (px, to the nearest floor within 40 px of its height; Infinity: none within 600) */
+  private gapPast(here: Platform, dir: -1 | 1): number {
+    const lip = dir > 0 ? here.x + here.width : here.x;
+    let gap = Infinity;
+    for (const q of this.sim.platforms) {
+      if (q === here || Math.abs(q.y - here.y) > 40) continue;
+      const d = dir > 0 ? q.x - lip : lip - (q.x + q.width);
+      if (d >= 5 && d < gap && d < 600) gap = d;
+    }
+    return gap;
+  }
+  /** where he came back down past the height he jumped from (x), this flight: past there he drifts on under the far floor as he falls */
+  private dropX: number | null = null;
+  /** his single ended in a fall (a life, a put-back, down under the gap): short of the far floor, the gap's width is learned. Not from a
+   *  double's miss (it has nothing more to give), nor from a gap past one jump (that he reads by eye: a double already) */
+  private learnWidth(j: Jump | null): void {
+    const x = this.dropX;
+    if (!j || j.kind !== 'single' || j.dir === 0 || x === null || !this.learnsWidths()) return;
+    const g = this.ground, from = this.sim.platforms.find((q) => Math.abs(q.y - g.y) <= 8 && g.x >= q.x - LAND_HALF && g.x <= q.x + q.width + LAND_HALF);
+    if (!from) return;
+    const gap = this.gapPast(from, j.dir), lip = j.dir > 0 ? from.x + from.width : from.x;
+    if (gap <= reachJump(0, false) && (x - lip) * j.dir < gap + LAND_HALF) this.shortGap = Math.min(this.shortGap, gap);
+  }
   /** a jump over a gap ended under it, at `p`: short of the far floor's far end (into the gap or under that floor), or over it (missed) */
   private missSide(dir: -1 | 0 | 1, p: { x: number; y: number }): void {
     if (dir === 0) return;
@@ -2834,6 +2876,7 @@ export class FirstTimerRun {
     //  Normal 14 at the 380 px glide gap, x 27,950; and a miss over got a double, which goes further over. ENG-BOTS2)
     const side = here && dir !== 0 && this.leafKnown() ? this.missed.get(`${here.id}:${dir}`) : undefined;
     const plan = side === 'short' ? 'double' : side === 'over' ? 'single' : this.mem.plan(p.x, p.y);
+    if (side === undefined && here && dir !== 0 && this.asWide(here, dir)) return 'double';
     if (plan === 'double' || !(this.learned.has('double') || this.who.knowsDouble) || !here || dir === 0) return plan;
     const edgeX = dir > 0 ? here.x + here.width : here.x;
     // (SKILLS.boardHop: a log drifting his way across the lip, a step down (river.ts LOG_DROP), is the floor the boarding hop is for
@@ -9518,7 +9561,8 @@ export class FirstTimerRun {
     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
     // landings: did the jump get him on?
     const held = p.climbing || p.isVineSwinging || p.hanging;
-    if (!p.grounded && !held && !this.airFrom) this.airFrom = { t, x: p.x, y: p.y, cur: this.prog.cur };
+    if (!p.grounded && !held && !this.airFrom) { this.airFrom = { t, x: p.x, y: p.y, cur: this.prog.cur }; this.dropX = null; }
+    if (!p.grounded && this.jump && this.dropX === null && p.vy > 0 && p.y >= this.jump.y) this.dropX = p.x;
     if ((p.grounded || held) && this.airFrom) {
       const j = this.jump;
       if (t - this.airFrom.t > 0.12) {
@@ -9536,6 +9580,7 @@ export class FirstTimerRun {
           this.mem.result(j.x, j.y, j.kind, ok);
           if (putBack) this.mem.died(this.ground.x, this.ground.y);
           if (!ok && !putBack) this.missSide(j.dir, p);
+          if (!ok && (putBack || p.y > j.y + 60)) this.learnWidth(j);
           const hurt = this.harms.length > j.harms;
           this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: t, kind: j.kind, ok: ok && !hurt, hurt, running: j.running, land: ok && p.grounded ? { id: this.e.standingOnId, x: p.x, y: p.y } : undefined, hold: j.hold });
           if (j.stop !== undefined && this.stops[j.stop].ok === undefined) this.stops[j.stop].ok = ok;
