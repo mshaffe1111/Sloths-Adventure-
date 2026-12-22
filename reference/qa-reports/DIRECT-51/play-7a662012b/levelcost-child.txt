@@ -1,0 +1,8 @@
+WHAT 5-1 COSTS: 12 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (child's cleanest play, seed 10, 368.3 s): 1, 16 s in all, 4% of the level
+   x 46 -> 1532 (y 782 -> 1031): 1486 px, 15.5 s; from the start to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   child   4.5 (2-8); got there with no put-past 9/12; where: x 22651-22841 23% (soft fall, set back 11, fall (water) 1); x 26181-26421 21% (soft fall, set back 10, fall (water) 1); x 30922-31141 19% (soft fall, set back 7, fall (water) 3)  <- 7 tries at one spot in one play (5 at most)
+3. THE CRUX (every bot): x 22651-22841, 12 tries in 12 plays (soft fall, set back 11, fall (water) 1); 69% through the level; 5.8 s after the flag or the put-back
