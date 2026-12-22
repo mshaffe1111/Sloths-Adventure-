@@ -1,7 +1,10 @@
 # ENG-W5C: 5-2's pieces, THE POLITE CHAIRS (branch t-eng-w5c, base 8b4c8a2d0)
 
-**STATE at 11:33 AM ET:** everything asked is built and pushed; code head 70dacaba3376c1e8fb5b26f9c7f6112ca13844e9. Its one bar is running.
-**EXACT NEXT STEP:** when the bar ends, fill the table below from its logs, name any red, push, tell the lead.
+**STATE at 1:19 PM ET, 12-22:** the chairs job is DONE; final head a3fe44a68, green (the bar below). This lane has since become THE LEVELS' JOINER.
+**The join, two lines, taken by hash and never by the branch's tip:** LINE A (release A: 5-1 to 5-4 new, 5-5 to 5-9 as live) f5bfec5b6aa65e56895c0f132f2d5ca1e108bc5f;
+LINE B (release B: A under it, plus 5-5 and 5-8, the old hand-built 5-5 gone) 8bddd885448dc72a83dfe3a13e05a21c33c1d33e.
+**EXACT NEXT STEP:** A takes ENG-W5JOIN's closed J5, 5-1's and 5-4's last cures (stageQuality tests 17 and 1), then tsc, the level check, the four
+levels' tests, the bots seeds 1 to 12 on the four; one hash to REL-50 and the lead. B then takes A, 5-6, 5-7 and 5-9, and the old pieces' tests go.
 
 ## For the level builder (each piece, one row of data, its limits, what must never be set)
 All are rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); the maker THROWS on a bad one. Never change a piece's numbers per level.
@@ -44,8 +47,14 @@ back beside the path for good. It never moves while he is in the air near it, on
 Two rulings of mine inside the brief, told to the lead: pushing against the wood inside a seat counts as "stopped" (so walking into the front
 sits him), and the second sit in one dining seat pops him onto the FAR back, on his way.
 
-## The bar at 70dacaba3376c1e8fb5b26f9c7f6112ca13844e9
-RUNNING. On the head before it, 6890597b8 (base 8b4c8a2d0): lock 102/102 stages unchanged, toys 5-60 to 5-64 540 runs bad 0, tsc and generality clean.
+## The bar at a3fe44a68 (logs/)
+| Check | Result |
+|---|---|
+| tsc, generality | 0 errors; PASS |
+| Lock (every stage, both settings) | 102 of 102 unchanged, 3264 builds |
+| Seven toys, bots | 756 runs, bad 0 |
+| Draw check on the toys | PASS, 346 s |
+| Test files that touch the change | 262 of 263 pass; the one red is under "Found" |
 
 **Planted, each RED as planted:** the pocket rule out (shut in), the once-a-stretch rule out (caught again), a slow walker (they come), no restart
 (states differ), the stump rule out (fills with his back turned), the dining count forgotten (near back again), backs over any jump (boxed in), the
@@ -87,7 +96,10 @@ hard/ (`carry`, `lip`, and 5-2's tables with the darker edge), tree/ (5-7, six p
 - **The join:** the gen2 bot files not run here, listed in logs/gen2-bots-not-run.txt.
 
 ## Found, not mine
-Nothing so far; the touched test files are still to run.
+- `padRide.test.ts` 27 was red on this lane's base 8b4c8a2d0 as well as on a3fe44a68; green on main db5991b36 and on the joined lines.
+- The soft ground's pop (`w5Play.ts`, SOFT.past) can set him down INSIDE a bank that stands higher at the soft's end: on a toy he fell through it and
+  respawned. Told ENG-W5JOIN 12-22; no shipped level has been looked at for it.
+- The pouch scene (release B), held sideways: each close-up on Pokey cuts the top of his head off (pouch/ on line B). Told the lead.
 
 ## Learned
 - A chair that can block the road must not sit him twice: the bots showed 18 and 22 sits in a row before the rule. Run the slow child bot first.
@@ -98,4 +110,4 @@ Nothing so far; the touched test files are still to run.
   hears it. No test listened. Every sound a rule leans on needs a test that counts it.
 
 ## Hours
-Start line 9:27 AM ET.
+Start 9:27 AM ET. Chairs, the great tree, `carry` and `lip`: to about noon. The join: from 11:54 AM, still going.
