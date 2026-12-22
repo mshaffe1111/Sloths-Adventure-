@@ -50,7 +50,7 @@ import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from '
 import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
 import { W5Pads, type PadsHost } from './w5Pads.ts';
-import { drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
+import { drawPadsAir, drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
 import type { LessonPlace } from './dotGuide.ts';
 // (ENG-W5D: the feast at bug size)
 import { FeastPlay } from './w5Feast.ts';
@@ -1018,8 +1018,7 @@ export class W5Play {
     });
     this.drawShy(ctx, vis);
     // (ENG-W5E: its lace turns rose with the gold light, where white would be lost on the cream sky)
-    const lv = this.web ? this.lightView : null;
-    if (this.web) drawPadsBack(ctx, this.web, t, view, lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0);
+    if (this.web) drawPadsBack(ctx, this.web, t, view, this.goldNow());
     // (ENG-LIGHT: the lamps, lanterns and candles themselves; their light is laid over the world in drawLight)
     for (const q of w5.lights ?? []) if (vis(q.x, 100)) drawW5(ctx, LIGHT_KIND[q.kind].piece, q.x, q.y + 2, w5Width(LIGHT_KIND[q.kind].piece, LIGHT_KIND[q.kind].h));
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
@@ -1230,6 +1229,16 @@ export class W5Play {
     }
     ctx.restore();
     void t;
+  }
+
+  /** how much of the gold light there is now (0 .. 1) */
+  private goldNow(): number {
+    const lv = this.lightView;
+    return lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0;
+  }
+  /** (ENG-W5E) the haze behind a web's leaves (world space, after the backdrop, before the mist and the ground) */
+  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number }) {
+    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow());
   }
 
   /** (ENG-LIGHT) a light row's sun or moon in the sky (screen space, after the backdrop, before the world) */

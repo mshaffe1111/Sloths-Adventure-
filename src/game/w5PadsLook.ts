@@ -17,8 +17,8 @@ type WebFrame = { w: number; h: number; top?: number; leaf?: string; lay?: numbe
 export const WEB_ART = {
   /** a leaf shut: rolled on its thread (his feet pass it by), dark, no light: where one will be */
   padShut: { w: 26, h: 50, leaf: 'big_C10_0' },
-  /** a bud: the same leaf fat and lit gold from behind, about to burst: THE NEXT ONE */
-  padBud: { w: 46, h: 66, leaf: 'big_C10_0', glow: [255, 196, 64, 1] },
+  /** a bud: the same leaf fat, in a pale light, about to burst */
+  padBud: { w: 46, h: 66, leaf: 'big_C10_0', glow: [255, 246, 205, 0.9] },
   /** a leaf open: his own glide leaf, broad, flat and deep green in a pale rim (he stands on it) */
   padOpen: { w: 118, h: 38, top: 9, leaf: 'big_C09_0', lay: -0.52, flat: 0.55, glow: [255, 246, 205, 0.85] },
   /** a leaf folding: gone yellow, its light out (still a floor) */
@@ -71,7 +71,7 @@ function bakedLeaf(name: WebPiece): HTMLCanvasElement | null {
   const rim = layer(), rc = rim.getContext('2d')!;
   for (let k = 0; k < 20; k++) rc.drawImage(shape, Math.cos((k / 20) * Math.PI * 2) * RIM * BAKE, Math.sin((k / 20) * Math.PI * 2) * RIM * BAKE);
   rc.globalCompositeOperation = 'source-in';
-  rc.fillStyle = name === 'padBud' ? 'rgb(255, 226, 128)' : name === 'padShut' ? 'rgb(236, 226, 196)' : 'rgb(255, 250, 222)';
+  rc.fillStyle = name === 'padShut' ? 'rgb(236, 226, 196)' : 'rgb(255, 250, 222)';
   rc.fillRect(0, 0, W, H);
   o.drawImage(rim, 0, 0);
   o.drawImage(shape, 0, 0);
@@ -153,7 +153,7 @@ function drawSilkUp(ctx: CanvasRenderingContext2D, web: W5Pads, view: { x0: numb
  * THE AIR BEHIND THE LEAVES: the painted strips there are as crisp and as bright as the leaves he must step on (cream orchids at their very
  * height), so a soft pocket of the evening's own haze lies between: the leaves are the sharpest thing in it. One picture for each light
  */
-const HAZE = { gold: [246, 219, 188], dusk: [206, 164, 190], a: 0.78, side: 190, over: 200, under: 170 } as const;
+const HAZE = { gold: [246, 219, 188], dusk: [206, 164, 190], a: 0.78, side: 130, over: 130, under: 100 } as const;
 const hazes = new Map<string, HTMLCanvasElement>();
 function hazePic(of: 'gold' | 'dusk'): HTMLCanvasElement | null {
   const hit = hazes.get(of);
@@ -176,6 +176,23 @@ function hazePic(of: 'gold' | 'dusk'): HTMLCanvasElement | null {
   return cv;
 }
 
+/** that haze (world space, over the backdrop and under the ground and the mist: what he stands on stays as sharp as the leaves) */
+export function drawPadsAir(ctx: CanvasRenderingContext2D, web: W5Pads, view: { x0: number; x1: number }, gold = 0) {
+  for (const g of web.groups) {
+    const xs = g.pads.map((p) => p.x), ys = g.pads.map((p) => p.y);
+    const x0 = Math.min(...xs) - HAZE.side, x1 = Math.max(...xs) + HAZE.side, y0 = Math.min(...ys) - HAZE.over, y1 = Math.max(...ys) + HAZE.under;
+    if (x1 < view.x0 || x0 > view.x1) continue;
+    for (const of of ['gold', 'dusk'] as const) {
+      const a = HAZE.a * (of === 'gold' ? gold : 1 - gold), pic = a > 0.01 ? hazePic(of) : null;
+      if (!pic) continue;
+      ctx.save();
+      ctx.globalAlpha *= a;
+      ctx.drawImage(pic, x0, y0, x1 - x0, y1 - y0);
+      ctx.restore();
+    }
+  }
+}
+
 /** a lantern stands lit on the far bark of every web: where he is going, seen from the near lip */
 const FAR = { w: 46, in: 20, glow: 150 } as const;
 let glowPic: HTMLCanvasElement | null = null;
@@ -190,6 +207,23 @@ function farGlow(): HTMLCanvasElement | null {
   c.fillStyle = g;
   c.fillRect(0, 0, 96, 96);
   return (glowPic = cv);
+}
+/** the gold his next leaf stands in: a strong warm light with a bright ring, so it holds on the cream sky and on the dusk */
+let goldPic: HTMLCanvasElement | null = null;
+function goldRing(): HTMLCanvasElement | null {
+  if (goldPic?.width || typeof document === 'undefined') return goldPic;
+  const cv = document.createElement('canvas');
+  cv.width = 340;
+  cv.height = 248;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.translate(170, 124);
+  c.scale(1, 248 / 340);
+  const g = c.createRadialGradient(0, 0, 20, 0, 0, 168);
+  for (const [at, col] of [[0, 'rgba(255, 214, 70, 0.95)'], [0.45, 'rgba(255, 186, 30, 0.85)'], [0.66, 'rgba(255, 170, 20, 0.6)'], [0.74, 'rgba(255, 240, 170, 0.95)'], [0.8, 'rgba(255, 170, 20, 0.4)'], [1, 'rgba(255, 160, 20, 0)']] as const) g.addColorStop(at, col);
+  c.fillStyle = g;
+  c.fillRect(-170, -170, 340, 340);
+  return (goldPic = cv);
 }
 function drawFarLantern(ctx: CanvasRenderingContext2D, g: { dir: -1 | 1; to: { by: string; x: number; y: number } }, t: number) {
   if (g.to.by !== 'bark') return;
@@ -212,15 +246,6 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
     if (!vis(Math.max(Math.min(a.x, z.x), Math.min(Math.max(a.x, z.x), (view.x0 + view.x1) / 2)), 300)) return;
     // (the web, pale, behind the leaves: its panels side by side over the group, never one over another, so a leaf and a bud stand out on it)
     const x0 = Math.min(a.x, z.x), wide = Math.abs(z.x - a.x), n = Math.max(1, Math.round((wide + PADS.w) / WEB_ART.webPanel.w)), top = Math.min(...g.pads.map((p) => p.y)) - 190;
-    const deep = Math.max(...g.pads.map((p) => p.y));
-    for (const of of ['gold', 'dusk'] as const) {
-      const a = HAZE.a * (of === 'gold' ? gold : 1 - gold), pic = a > 0.01 ? hazePic(of) : null;
-      if (!pic) continue;
-      ctx.save();
-      ctx.globalAlpha *= a;
-      ctx.drawImage(pic, x0 - HAZE.side, top + 190 - HAZE.over, wide + HAZE.side * 2, deep - top - 190 + HAZE.over + HAZE.under);
-      ctx.restore();
-    }
     drawFarLantern(ctx, g, t);
     for (let k = 0; k < n; k++) {
       const x = x0 + wide / 2 + (k - (n - 1) / 2) * WEB_ART.webPanel.w * 0.94;
@@ -292,6 +317,12 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
       ctx.stroke();
       ctx.restore();
     });
+    // (HIS next leaf stands in gold, shut, swelling and open: where to start from the bark, and where to go from each leaf)
+    const his = web.hisNext(i), gp = his >= 0 ? g.pads[his] : null;
+    if (gp && vis(gp.x)) {
+      const open = web.at(i, his).phase === 'open' || web.at(i, his).phase === 'fold', y = gp.y + (open ? 2 : 14), beat = 1 + 0.07 * Math.sin(t * 5), gl = goldRing();
+      if (gl) ctx.drawImage(gl, gp.x - 85 * beat, y - 62 * beat, 170 * beat, 124 * beat);
+    }
     g.pads.forEach((p, k) => {
       if (!vis(p.x)) return;
       const { phase, u } = web.at(i, k);

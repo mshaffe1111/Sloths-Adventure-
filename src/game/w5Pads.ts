@@ -48,6 +48,8 @@ export const PADS = {
   /** the widest a group may be, him on the bark at its lip included, to be watched whole on an upright phone (px: cameraFollow.ts
    *  PORTRAIT_VIEW_W 440 opened bossCamera.ts GIANT_FRAME.max 1.65 times, less its pads; w5Pads.test.ts holds it to them) */
   view: 638,
+  /** upright, the lowest leaf stands this far down the view: the web over him has the screen, not the drop under it */
+  foot: 0.71,
   /** he comes this near the group's first pad: its tune begins, at its first note; this far off it goes to sleep again (px) */
   near: 620, far: 1500,
   /** a flag at most this far before a group with no floor under it (px) */
@@ -594,6 +596,13 @@ export class W5Pads {
     return best;
   }
 
+  /** HIS next leaf in group i: the first from the bark, the one after the one he stands on, none once he is on the last or over; none while it sleeps */
+  hisNext(i: number): number {
+    const s = this.st[i], g = this.groups[i], p = this.him, z = g.pads[g.pads.length - 1];
+    if (!s.on || !p || (s.trod < 0 && (p.x - z.x) * g.dir > -PADS.w / 2) || s.trod >= g.pads.length - 1) return -1;
+    return s.trod + 1;
+  }
+
   /** every platform where its state says: a leaf open or folding is a floor, a shut one and a bud are not */
   private place() {
     this.plats.forEach((ps, i) => ps.forEach((q, k) => { q.broken = !padFloor(this.at(i, k).phase); }));
@@ -766,7 +775,7 @@ export class W5Pads {
   }
 
   /** the group he is watching or crossing, framed with him (engine.ts camFrame): the whole tune in view from the bark, and held while he crosses */
-  frame(p: { x: number; y: number }): { x0: number; x1: number; y0: number; y1: number } | null {
+  frame(p: { x: number; y: number }): { x0: number; x1: number; y0: number; y1: number; foot?: number } | null {
     // (the bow: the spider and him together)
     if (this.bow && this.bowSt.phase !== 'wait' && this.bowSt.phase !== 'gone' && Math.abs(p.x - this.bow.x) < 420) {
       return { x0: Math.min(p.x, this.bow.x) - 60, x1: Math.max(p.x, this.bow.x) + 60, y0: this.bow.floor - 220, y1: this.bow.floor + 20 };
@@ -782,7 +791,7 @@ export class W5Pads {
       // (and the far bark with its lantern, w5PadsLook.ts, as soon as he and it share the widest view: where he is going)
       const far = g.to.by === 'bark' ? g.to.x + g.dir * 56 : null;
       if (far !== null && Math.max(...xs, far) - Math.min(...xs, far) <= PADS.view) { xs.push(far); ys.push(g.to.y); }
-      return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys) - 70, y1: Math.max(...ys, p.y) + 40 };
+      return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys) - 70, y1: Math.max(...ys, p.y) + 40, foot: PADS.foot };
     }
     return null;
   }

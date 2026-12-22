@@ -5,6 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { drawW5Trunk } from './w5Art.ts';
 import { capBox, drawW3Cap } from './w3CapsArt.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 import { stageLooks } from './stagePlan.ts';
@@ -705,6 +706,8 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   const lift = f.h * fit.lift * k;
   const midH = Math.max(10, len + lift - topH - botH);
   const sy0 = f.y, sy1 = f.y + f.h * fit.capT, sy2 = f.y + f.h * (1 - fit.capB);
+  // (World 5: the vine comes down out of the great trees over the screen, and swings from the leafy knot in it; the clump alone hung in the sky)
+  if (kitWorld === 5 && lianaTops) lianaStrand(ctx, v.x, v.topY - 1300, v.topY + 4);
   ctx.save();
   ctx.translate(v.x, v.topY);
   ctx.rotate(-ang);
@@ -719,7 +722,8 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   const bush = ready2 && lianaTops ? img2 : null;
   if (bush) {
     const b = PROTO2_FRAMES.bushWide;
-    const bw = 150 + (Math.abs(v.id) % 3) * 16;
+    // (World 5: a small knot of leaves on a vine that goes on up; the wide clump sat on it like an umbrella)
+    const bw = (150 + (Math.abs(v.id) % 3) * 16) * (kitWorld === 5 ? 0.62 : 1);
     const bh = (bw * b.h) / b.w;
     ctx.save();
     ctx.translate(v.x + ((Math.abs(v.id) % 2) * 2 - 1) * 10, v.topY + 6);
@@ -728,6 +732,34 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
     ctx.restore();
   }
   return true;
+}
+
+/** a straight run of the painted liana's twisted middle from y0 to y1, its middle at x, `k` its thickness's share (World 5: up a climb's trunk,
+ *  and over a swinging one, on up out of sight) */
+function lianaStrand(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: number, k = 1) {
+  const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana, { img, f } = frameOf('liana');
+  const fit = (own ? LIANA_FIT[kitWorld] : LIANA_FIT[1]) ?? LIANA_DEFAULT, s = (LIANA_THICK / (fit.strand * f.w)) * k;
+  const sy = f.y + f.h * fit.capT, sh = f.h * (1 - fit.capT - fit.capB), n = Math.max(1, Math.round((y1 - y0) / (sh * s))), h = (y1 - y0) / n;
+  for (let i = 0; i < n; i++) ctx.drawImage(img, f.x, sy, f.w, sh, x - fit.ax * f.w * s, y0 + i * h - 0.5, f.w * s, h + 1);
+}
+
+/** a bough in a drop hangs by silk from the web over it (Platform.hung): a thread at each end, on up out of sight, tied round the bark */
+function drawHungSilk(ctx: CanvasRenderingContext2D, p: Platform, up: number) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (const [col, lw] of [['rgba(58, 44, 84, 0.5)', 4.4], ['rgba(250, 246, 255, 0.95)', 2.4]] as const) {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = lw;
+    ctx.beginPath();
+    for (const x of [p.x + 13, p.x + p.width - 13]) {
+      ctx.moveTo(x, up);
+      ctx.lineTo(x, p.y + 2);
+      // (three turns round the bark)
+      for (const d of [-4, 0, 4]) { ctx.moveTo(x + d - 1, p.y); ctx.lineTo(x + d + 1, p.y + p.height); }
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 
 /** the hollow log, with a puff of dust while it is moving */
@@ -2800,6 +2832,18 @@ export function drawProtoScene(
     ctx.beginPath();
     ctx.rect(v.x - tw, top, tw * 2, end - top);
     ctx.clip();
+    // (World 5: its own great trunk, a real sawn top and a rooted foot, with a liana up it: the borrowed pole was cut flat at both ends)
+    if (kitWorld === 5 && !cut) {
+      ctx.restore();
+      if (drawW5Trunk(ctx, v.x, top - 8, bottom, 78, true, vy0, vy1)) {
+        lianaStrand(ctx, v.x, Math.max(top + 26, vy0 - 260), bottom - 6, 0.8);
+        continue;
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(v.x - tw, top, tw * 2, end - top);
+      ctx.clip();
+    }
     const onFace = !!st.faces?.some((f) => v.x >= f.x0 && v.x <= f.x1 && top >= f.top && bottom <= f.bottom);
     const vine = onFace ? trunkVine()
       : st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine()
@@ -2938,6 +2982,7 @@ export function drawProtoScene(
       continue;
     }
     drawBranchArt(ctx, p, 'whole', 0);
+    if (p.hung) drawHungSilk(ctx, p, vy0 - 20);
   }
   for (const p of platforms) {
     if (!vis(p)) continue;
