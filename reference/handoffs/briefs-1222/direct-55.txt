@@ -10,7 +10,7 @@ A child says: "Pick the golden orchid if you're brave, but then that resting pla
  7. THE LAST CROSSING, the full ask: two breathing pots out of step, a basket, a liana, one long glide home into the sun.
  8. THE BRANCH WHERE THE ORCHIDS HANG IN ROWS. They stand. The world's middle chapter plays (W5_MID, as it does today). If he carries any orchid, one line before it.
 WORDS
- w5.post | Dot | Rest here. Or duck and pick it. | first post in view; w5.post2 | Dot | Pick it, and this rest is gone. | as he first stands at it
+ w5.post | Dot | A resting place! Duck to pick it, but then it's gone. | first post in view (ONE card; w5.post2 is gone, 10:13 AM)
  w5.steam | Dot | Warm steam! Open your leaf and ride it. | first steam in view
  w5.plant | Dot | Duck to plant one. It'll wake up. | the wilted post, only if he carries one
  s55keep | Dot | Sensible. I like sensible. | leaving the first post untaken; s55take | Dot | Brave. I hate brave. | the first orchid taken (one of the two plays)
@@ -19,3 +19,5 @@ WORDS
  s55end (narration, only if he carries any) | Pokey had picked her orchids. He didn't say for whom. | before W5_MID
 Journal 5-5: "If I pick one, I can't rest there. I picked one. I'm still thinking about it." Clue: "An Orchid, Pressed Flat". Stage line: "Gold orchids on the resting
 places. Take one if you dare."
+FROM THE PIECES (ENG-W5F, 35ad56aa6): Dot shows at most two cards in any 30 s; the first post spends one, so s55keep or s55take has room as a short pop-up by the post. A picked orchid
+flies to his satchel, and each one he carries peeps out of it: the player can count his treasures on Pokey himself. Toys 5-75 to 5-79; strips in reference/qa-reports/ENG-W5F/.
