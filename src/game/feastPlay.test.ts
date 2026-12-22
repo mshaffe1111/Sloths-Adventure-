@@ -148,6 +148,7 @@ for (const s of BOTH) {
       else { back++; assert.ok(on(d.y) && (name.startsWith('away')), `from ${x.toFixed(0)}, steered ${name}: at ${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)}`); }
       if (!name.startsWith('away')) assert.ok(on(d.cliff), `from ${x.toFixed(0)}, steered ${name}: over the cliff`);
     }
+    assert.ok(sim.passed.some((l) => l.text === FEAST_TEACH.cookie), 'the cookie breaking takes "Don\'t stand about" down');
     assert.ok(!sim.died && sim.said.some((l) => l.text === FEAST_ROW.fly), 'never a life; and Dot says her line as he sails over');
     // back on the ledge with the cookie gone: a walk off onto the jelly throws him over all the same
     Object.assign(plat(sim, d.cookie), { broken: true, regrowAt: Infinity });

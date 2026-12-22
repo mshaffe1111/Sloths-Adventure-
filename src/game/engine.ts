@@ -6679,7 +6679,9 @@ export class GameEngine {
     p.squashY = 1.38;
     p.bounce = { kind: 'spring', t: 0 };
     sound.playBounce();
-    this.spawnSparkBurst(p.x, p.y, '#facc15');
+    // (ENG-W5D: a bouncy piece with its own art shows the landing itself, a jelly squashing: bounce after bounce, the sparks' glows were four
+    //  gradients a frame, twice drawcheck's limit)
+    if (!plat.art) this.spawnSparkBurst(p.x, p.y, '#facc15');
   }
 
   private loseLife(reason: 'water' | 'pit' | 'hurt') {
