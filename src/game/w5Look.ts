@@ -1497,18 +1497,45 @@ function layW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: number, L: Re
   // (the wash runs from the top left corner to (0.4 vw, vh))
   fillView(ctx, L.wash, vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
 }
+/** the gold's three sunbeams, drifting */
+function layBeams(ctx: CanvasRenderingContext2D, vw: number, vh: number, beam: CanvasGradient | null, t: number) {
+  if (!beam) return;
+  // long, soft sunbeams slanting down through the canopy (one gradient, laid at each beam at the fill, running (0.35 vh, vh) along it)
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = beam;
+  for (let i = 0; i < 3; i++) {
+    const bx = ((i * 0.37 + 0.12 + Math.sin(t * 0.05 + i) * 0.02) % 1) * vw;
+    ctx.beginPath();
+    ctx.moveTo(bx - 30, 0);
+    ctx.lineTo(bx + 40, 0);
+    ctx.lineTo(bx + vh * 0.35 + 90, vh);
+    ctx.lineTo(bx + vh * 0.35 - 20, vh);
+    ctx.closePath();
+    ctx.save();
+    ctx.translate(bx, 0);
+    ctx.rotate(BEAM_ANGLE);
+    ctx.scale(vh * BEAM_SPAN, vh * BEAM_SPAN);
+    ctx.fill();
+    ctx.restore();
+  }
+}
 /**
  * The edge vignette, the glow and the wash as two small pictures, both smooth, stretched once each: what the three leave of the picture under
  * them (`keep`, multiplied in) and what they add to it (`add`). Each of the three only scales a pixel and adds to it, so the three in a row
  * are one scaling and one adding: laid on black they leave the added part alone, and laid on white that and the scaling, colour by colour.
- * With no sun (dusk, twilight) the two left are plain layers: one picture of both (`add` alone, laid as it is).
+ * With no sun (dusk, twilight) the two left are plain layers: one picture of both (`add` alone, laid as it is). The gold's sunbeams only add
+ * light too: they are laid into `lit`, a copy of `add`, again each time they have drifted half a unit or so (BEAM_STEP).
  */
-let w5Two: { keep: HTMLCanvasElement | null; add: HTMLCanvasElement; key: string } | null = null;
+let w5Two: { keep: HTMLCanvasElement | null; add: HTMLCanvasElement; lit: HTMLCanvasElement | null; tick: string; key: string } | null = null;
+/** the gold's pictures are this much smaller than the view (the beams have edges; the rest is smooth), and the beams' step (s) */
+const GOLD_SMALL = 3, BEAM_STEP = 0.5;
 function w5LightTwo(under: { pic: HTMLCanvasElement; key: string }, mood: 'gold' | 'dusk' | 'twilight', vw: number, vh: number) {
-  const { width: w, height: h } = under.pic, key = `${under.key}|${mood}|${w}x${h}`;
-  if (w5Two && w5Two.key === key && !canvasLost(w5Two.keep, 'w5 light') && !canvasLost(w5Two.add, 'w5 light')) return w5Two;
+  const gold = mood === 'gold', w = gold ? Math.round(vw / GOLD_SMALL) : under.pic.width, h = gold ? Math.round(vh / GOLD_SMALL) : under.pic.height;
+  // (all of it goes by the view's shape, not its size: an easing zoom, which names a new vignette every frame, keeps these)
+  const cut = under.key.lastIndexOf('|'), key = `${cut < 0 ? under.key : under.key.slice(0, cut)}|${mood}|${(vw / vh).toFixed(2)}|${Math.round(vw / 200)}`;
+  if (w5Two && w5Two.key === key && !canvasLost(w5Two.keep, 'w5 light') && !canvasLost(w5Two.add, 'w5 light') && !canvasLost(w5Two.lit, 'w5 light')) return w5Two;
   // (the last view's or mood's are let go first)
-  if (w5Two) for (const cv of [w5Two.keep, w5Two.add]) if (cv) cv.width = cv.height = 0;
+  if (w5Two) for (const cv of [w5Two.keep, w5Two.add, w5Two.lit]) if (cv) cv.width = cv.height = 0;
   w5Two = null;
   const on = (back: string | null) => {
     const cv = document.createElement('canvas');
@@ -1520,22 +1547,42 @@ function w5LightTwo(under: { pic: HTMLCanvasElement; key: string }, mood: 'gold'
       g.fillStyle = back;
       g.fillRect(0, 0, w, h);
     }
-    g.drawImage(under.pic, 0, 0);
+    g.drawImage(under.pic, 0, 0, w, h);
     g.save();
     g.scale(w / vw, h / vh);
     layW5Light(g, vw, vh, w5LightFor(g, mood));
     g.restore();
     return { cv, g };
   };
-  if (mood !== 'gold') {
+  if (!gold) {
     const both = on(null);
-    return both && (w5Two = { keep: null, add: both.cv, key });
+    return both && (w5Two = { keep: null, add: both.cv, lit: null, tick: '', key });
   }
   const add = on('#000'), keep = on('#fff');
   if (!add || !keep) return null;
   keep.g.globalCompositeOperation = 'difference';
   keep.g.drawImage(add.cv, 0, 0);
-  return (w5Two = { keep: keep.cv, add: add.cv, key });
+  return (w5Two = { keep: keep.cv, add: add.cv, lit: document.createElement('canvas'), tick: '', key });
+}
+/** `add` with the sunbeams of this moment laid in */
+function w5Lit(two: NonNullable<typeof w5Two>, vw: number, vh: number, t: number): HTMLCanvasElement {
+  // (the beams' breadth is in units: laid again when the view has grown or shrunk by a few of them)
+  const { add, lit } = two, at = Math.floor(t / BEAM_STEP) * BEAM_STEP, tick = `${at}|${Math.round(vw / 16)}`;
+  if (!lit || tick === two.tick) return lit ?? add;
+  if (lit.width !== add.width || lit.height !== add.height) {
+    lit.width = add.width;
+    lit.height = add.height;
+  }
+  const g = lit.getContext('2d');
+  if (!g) return add;
+  g.globalCompositeOperation = 'copy';
+  g.drawImage(add, 0, 0);
+  g.save();
+  g.scale(add.width / vw, add.height / vh);
+  layBeams(g, vw, vh, w5LightFor(g, 'gold').beam, at);
+  g.restore();
+  two.tick = tick;
+  return lit;
 }
 
 /** the golden afternoon (5-1 to 5-3), the dusk and the misty violet twilight: a wash over the whole view, never night. `under`: the view's
@@ -1551,32 +1598,12 @@ export function drawW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: numbe
       ctx.drawImage(two.keep, 0, 0, vw, vh);
       ctx.globalCompositeOperation = 'lighter';
     }
-    ctx.drawImage(two.add, 0, 0, vw, vh);
-    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(w5Lit(two, vw, vh, t), 0, 0, vw, vh);
   } else {
     if (under) ctx.drawImage(under.pic, 0, 0, vw, vh);
     layW5Light(ctx, vw, vh, L);
   }
-  if (L.beam) {
-    // long, soft sunbeams slanting down through the canopy (one gradient, laid at each beam at the fill, running (0.35 vh, vh) along it)
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.fillStyle = L.beam;
-    for (let i = 0; i < 3; i++) {
-      const bx = ((i * 0.37 + 0.12 + Math.sin(t * 0.05 + i) * 0.02) % 1) * vw;
-      ctx.beginPath();
-      ctx.moveTo(bx - 30, 0);
-      ctx.lineTo(bx + 40, 0);
-      ctx.lineTo(bx + vh * 0.35 + 90, vh);
-      ctx.lineTo(bx + vh * 0.35 - 20, vh);
-      ctx.closePath();
-      ctx.save();
-      ctx.translate(bx, 0);
-      ctx.rotate(BEAM_ANGLE);
-      ctx.scale(vh * BEAM_SPAN, vh * BEAM_SPAN);
-      ctx.fill();
-      ctx.restore();
-    }
-  }
+  if (!two) layBeams(ctx, vw, vh, L.beam, t);
   ctx.restore();
 }
 
