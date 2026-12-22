@@ -81,6 +81,11 @@ whole 7 of 8, every other line as before. The eighth (kid, Normal, sideways, new
 (lessons off): up 8 of 8, 4.6 s or more (`pics/L-chair-forever.jpg`).
 Same counter, not changed: "This one takes two. Jump, and jump again." is up 8 of 8 and read whole 0 of 8 (1.5 s): it is taken down once he is across.
 
+Checked with this move: tsc, directLevel52 25/25, dotBox 9/9, dotLines + dotOnTime + dotOnTimeEngine 35/35, the level and petal checks, both settings.
+**Open for line B:** (1) ENG-W5C joins a5264ce93 over 5726f04a7: not yet told. (2) stageQuality, wayside and directLevel57 not re-run after the
+move (the run was stopped); before it, reds only as on ec13db44c. (3) The lead's word on 7 of 8, and on "This one takes two" (starting it at
+the first table would let it be read).
+
 ## Owed, and found that is not mine
 - A crumbling bough looks exactly like a solid one in World 5 (`pics/fault-crumble-looks-solid.jpg`): ENG-STEPFOOT, J5.
 - A real drop looks like a step down (`pics/fault-drop-looks-shallow.jpg`): ENG-LIGHT's gap mist, J5.
