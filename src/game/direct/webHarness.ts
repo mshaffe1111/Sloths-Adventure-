@@ -20,12 +20,13 @@ const TEMPO: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0
 const bark = (x0: number, x1: number, y = Y) => ({ x0, x1, y, style: 'moss_stone' as const });
 /** a moss bed under a gap from x0, `deep` under the bark, and the steps back up its near side */
 const moss = (x0: number, x1: number, deep: number) => [
-  { ...bark(x0 + 130, x1, Y + deep), soft: true as const },
-  ...(deep > 100 ? [bark(x0, x0 + 65, Y + deep - 170), bark(x0 + 65, x0 + 130, Y + deep - 85)] : [bark(x0, x0 + 130, Y + deep)]),
+  // (the bed runs on under the steps: a body coming down beside a step's side sank between two floors that only met, 5-73)
+  { ...bark(x0, x1, Y + deep), soft: true as const },
+  ...(deep > 100 ? [bark(x0, x0 + 65, Y + deep - 170), bark(x0 + 65, x0 + 130, Y + deep - 85)] : []),
 ];
 
 /** the lower road: a moss bed under a swing, and steps up its FAR side (a miss costs the walk) */
-const low = (x0: number, x1: number, deep: number) => [{ ...bark(x0, x1 - 130, Y + deep), soft: true as const }, bark(x1 - 130, x1 - 65, Y + deep - 85), bark(x1 - 65, x1, Y + deep - 170)];
+const low = (x0: number, x1: number, deep: number) => [{ ...bark(x0, x1, Y + deep), soft: true as const }, bark(x1 - 130, x1 - 65, Y + deep - 85), bark(x1 - 65, x1, Y + deep - 170)];
 
 /** 5-70's group: the lip, the pads, the far bark */
 export const THREE = { lip: 1000, pads: [{ x: 1078, y: 895, n: 0 }, { x: 1228, y: 860, n: 2 }, { x: 1378, y: 825, n: 4 }], far: { x: 1452, y: 830 } };
