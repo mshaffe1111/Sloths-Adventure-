@@ -19,3 +19,6 @@ WORDS
  s57top | Dot | That's where she was going. | the top bough
 Finds: w5_note's place is the empty chair; its hint: "The tree of sleepers. Look for a pink bell."
 Journal 5-7: "They only sat down for a minute. I keep thinking about how long a minute is." Clue: "A Blanket, Folded". Stage line: "Climb any way you like. Tread softly."
+FROM THE PIECES (ENG-W5G, 069bc3553): an upright phone shows about 440 px across: net, vine and first bough of each storey must all stand inside 440 px, so he SEES three ways;
+if three will not fit well, show two and let the third be found. The layout needs `travel: 'up'`. The bell is drawn small from 4,200 px away and slides to its true place as he
+nears: it must show on the first screen in both shapes. Toys 5-53, 5-54.

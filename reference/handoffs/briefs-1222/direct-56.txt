@@ -5,7 +5,8 @@ A child says: "Creep under the tablecloth, and Dot does the rude bits." A change
  3. A BUTLER over the next cloth, pouring at the bump, always a beat late. Creep, wait, creep.
  4. DOT'S FIRST TUG: a drawer with a ribbon; he stands still, she looks at him, sighs, yanks. A step up.
  5. THE BUTLER IN THE WAY, cup held out: "Tea, sir? It is always warm." Hop over or go under. Drinking makes him sleepy a moment, never harm.
- 6. THE CLOTH WHIPPED OFF: Dot takes the cloth from under the china; the bare table is a safe step over a gap. The trolley comes through; creep under to let it by.
+ 6. THE CLOTH WHIPPED OFF: Dot takes the cloth from under the china; the bare table is a safe step. Past it, over a gap, the tea trolley goes to and fro:
+    he waits on the bare table till it comes, steps onto its tray between the pots, and is driven across, very upright, like a guest. (No cloth lies on a trolley's stretch.)
  7. THE TURN, TEA FOR THE FLOWER: a wilted bloom in a pot under a ledge too high to jump, a cloth beside it, a butler above. The butler always pours at his bump,
     a beat late. Creep so that the late pour falls on the flower: it drinks, stands up, and is a bounce bloom that tosses him over. The politest rude thing he
     has ever done. Three pours at most; Dot hints; Easy: one.
@@ -22,3 +23,5 @@ WORDS
  s56tag | Pokey | It has my name on it. | the tagged pot
  s56no | Pokey | No tea. Thank you. | the last butler; s56no2 | Dot | That was the rudest thing you've ever said. | right after
 Journal 5-6: "I said no thank you to a butler. My ears were hot for an hour." Clue: "A Tag With His Name". Stage line: "Nobody can offer you tea if you're under the table."
+FROM THE PIECES (ENG-W5G, 069bc3553): the butler stands on his own painted bough about 185 px over the road; he never pours before he is behind Pokey, 0.4 s late; a cloth is
+refused on a trolley's stretch; a duck up to 340 px early still creeps him in. Toys 5-50 to 5-54.
