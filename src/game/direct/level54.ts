@@ -134,8 +134,14 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   //    than the green: it only sets him down where he stood (in the gap itself it caught every short jump, and the way back up led to it again)
   beat('2b the fork', 460, (at) => ({
     floors: [ground(at(0), at(130), 865), moss(at(130), at(236), 1120), ground(at(236), at(460), 915), bough(at(236), at(620), 795)], climbs: [{ x: at(154), top: 865, bottom: 1120 }], flags: [f(at(60), 865)], shyOrchids: [f(at(345), 915)],
+<<<<<<< HEAD
     // (the bell he brushed at the first silk: said here, where the voice is free. There the silk's and the soft's first lessons had its time, 0 plays of 8)
     says: [{ x: at(200), text: LINES_54.bell, story: 'Dot', on: 'bell' }],
+=======
+    // (the bell he brushed at the first silk: said here, past the gap, where the voice is free. There the silk's and the soft's first lessons had its
+    //  time, 0 plays of 8)
+    says: [{ x: at(250), text: LINES_54.bell, story: 'Dot', on: 'bell' }],
+>>>>>>> 88d80496dd59e30cd42f8ec00318cedcddba80fa
     petals: [petal(at(180), 795)],
   }));
   lip('fork', 915);
@@ -300,6 +306,11 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
       floors: [...(u.floors ?? []), ...(v.floors ?? []), ...(dip.floors ?? []), ...stair, ...steps, bough(at(x3 + SONG.w2), at(songW), songTop)], climbs: [...(u.climbs ?? []), ...(v.climbs ?? []), ...(dip.climbs ?? [])],
       pads: [{ id: 'sing', at: leaves(at, SONG.a0, SONG.a, TUNE_54.sing, y + HOME) }, { id: 'along', at: leaves(at, x3 + SONG.b0, SONG.b, TUNE_54.along, last.y + HOME) }],
       flags: [f(at(SONG.w1 + 22), y - SONG.up)],
+<<<<<<< HEAD
+=======
+      // (one on the first high step and one on the far bough: the way he should go, and no bare run over 2,080 px)
+      petals: [petal((steps[1].x0 + steps[1].x1) / 2, steps[1].y), petal(at(x3 + SONG.w2 + SONG.end / 2), songTop)],
+>>>>>>> 88d80496dd59e30cd42f8ec00318cedcddba80fa
     };
   });
 
