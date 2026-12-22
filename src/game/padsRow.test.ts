@@ -148,6 +148,26 @@ test('the leaf gives under him as he lands, him with it, and comes back; his bod
   });
 });
 
+test('one landing, one pluck: wherever on a leaf he stands, to the last pixel the engine holds him up, it is the leaf he is on, and the web never hums back early', () => {
+  onToy('5-70', 'easy', () => {
+    let out = 0;
+    for (let d = -80; d <= 80; d += 2) {
+      const sim = new RealPlay('5-70', 1), w = web(sim), g = w.groups[0], q = g.pads[2], was = w.step.bind(w);
+      let plucks = 0;
+      w.step = (h, dt) => was({ ...h, notes: (c) => { plucks += c.filter((n) => n.kind === 'true').length; h.notes?.(c); } }, dt);
+      sim.stand(970, 900);
+      for (let f = 0; f < 30 * 20 && w.at(0, 2).phase !== 'open'; f++) sim.frame({});
+      Object.assign((sim.e.w5 as { last: object }).last, { x: q.x + d, y: q.y });
+      Object.assign(sim.p, { x: q.x + d, y: q.y - 24, vx: 0, vy: 60, grounded: false });
+      for (let f = 0; f < 30; f++) sim.frame({});
+      if (!sim.p.grounded || Math.abs(sim.p.y - q.y) > 1) continue;
+      out = Math.max(out, Math.abs(d) - PADS.w / 2);
+      assert.deepEqual([plucks, w.st[0].trod, w.st[0].sang], [1, 2, -1], `${d} px from its middle`);
+    }
+    assert.ok(out > 0 && out <= PADS.edge, `the engine holds him up to ${out} px past the edge`);
+  });
+});
+
 test('HE PLAYS IT HIMSELF: each leaf he lands on plucks its own note, and once across the web hums the tune back in its order', () => {
   onToy(WEB_TOY, 'normal', () => {
     const sim = new RealPlay(WEB_TOY, 1), w = web(sim), g = w.groups[0], own: number[] = [], back: number[] = [], step = walker(sim), was = w.step.bind(w);

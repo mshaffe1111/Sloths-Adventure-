@@ -56,6 +56,8 @@ export const PADS = {
   ladder: [0, 1, 2, 4, 5, 7, 8, 9, 11, 12],
   /** a note played shows on the web: a ripple runs out along it for this long (s): the tune is read whole with the sound off */
   ringOut: 0.7,
+  /** he still stands on a leaf with his middle this far past its edge (px: half his body, and a little; padsRow.test.ts) */
+  edge: 26,
   /** a leaf gives under him as he lands, and comes back (px, s): drawn only, his body and the floor never move */
   dip: 9, dipFor: 0.34,
   /** the web hums the tune back when he has crossed: from one note to the next (s) */
@@ -590,7 +592,9 @@ export class W5Pads {
       // (he plays it himself: a leaf plucks its note again as he lands on it; across, the web hums the tune back, quick)
       if (s.sang >= 0 && (s.sang += dt) > 3) s.sang = -1;
       if (down) {
-        const k = this.plats[i].findIndex((q) => !q.broken && Math.abs(p.y - q.y) < 2 && p.x >= q.x - 12 && p.x <= q.x + q.width + 12);
+        // (the leaf under him: the nearest whose top his feet are on, out to where the engine still holds him up at its edge, half his body out)
+        let k = -1, near: number = PADS.w / 2 + PADS.edge;
+        this.plats[i].forEach((q, j) => { const d = Math.abs(p.x - g.pads[j].x); if (!q.broken && Math.abs(p.y - q.y) < 2 && d <= near) { k = j; near = d; } });
         if (k >= 0) {
           if (k !== s.trod || !this.wasDown) {
             this.note(h.t, 'true', g.pads[k].n);
