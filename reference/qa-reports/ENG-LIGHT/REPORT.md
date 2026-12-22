@@ -143,6 +143,18 @@ walk-under check on toy 5-54), `padsRow` 5 (toy 5-73, the child on Normal is res
 **Lock, seeds 1-12 and drawcheck on this head: NOT RUN.** The lead asked for them before hand-over; this session's permission check refused that bar
 at 7b1fc0ca6 and leaves it to the user to allow.
 
+## J5.2 merged in, and who holds a backdrop (4272418b9)
+J5.2 (b18108b2b) brought ENG-LAIRDRAW's picture memory. A level by height now goes by the same rules: a set is known by the stop it begins at
+(`xA`/`xB` are the stops' heights), one is held away from a passage and two around it (`w5LightRow.ts` holdRise: asked for 300 px of climbing ahead,
+let go 200 px past the stop and 3 s after). One painting in two grades is held as two fits of one set (`scenery.ts` dropGrades, spareFits by grade).
+**What 5-7 holds, every picture alive on the page** (`logs/held-5-7.txt`): one light 540 to 548 MB upright, twilight into night 566, night into moon
+**625 at its most** (sideways 609), and back to 540 after, up and down. Two wastes let go on the way, 57 MB: the canopy's crown strips, asked for and
+never drawn on a level with a light row (so **5-7's `crown` row shows nothing**), and the tree's daylight picture once its night copy is made.
+**5-1 and toys 5-80, 5-90:** within 2.6 MB of J5.2 in the same runs; picture by picture on 5-1, nothing held that J5.2 does not hold.
+**In play** the next picture is asked for 5 s or more before its light begins (three bots' climbs); it needs about 1.5.
+**Cost** on 5-7 now: worst 7.02 upright, 7.04 sideways (x 1578, y 1520), limit 7.5. **Tests:** 199 files, pass 2045, fail 0; J4's three reds are
+gone. Build and chunkcheck PASS. Lock, seeds and drawcheck run in ENG-W5JOIN's J6 bar.
+
 ## Contrast, him against what is behind him (colour step, delta E, median; `lightshoot.mjs` contrast)
 Floors: him 18, a spider 21, soft 22, a hop prop 23, the bark's top 17. I set them under my own readings; bark was drafted at 18 and set to 17
 before it was pinned, because 5-1's lowest spot reads 17.9.
