@@ -186,7 +186,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       2: pokey('start', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
       3: petal('start', 'The orchids fold shut as he passes, one after another, like doors closing down a hall.'),
       4: dot('half', 'It\'s a bridge. It\'s a lovely bridge. I\'m not admiring it. You\'re not admiring it.'),
-      5: petal('near', 'Tally marks scratched into the silk, row after row. He doesn\'t count them. He cuts the threads.'),
+      // (5-5 is the golden orchid posts now, direct/level55.ts: no silk, no tally marks; the old stage's line went with it)
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
       //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
       7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
