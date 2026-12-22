@@ -84,7 +84,7 @@ export class ChairsPlay {
   }
 
   /** a lip chair has tossed him: from where to where, and how long ago (s). His thumb is not his till he is down (W5Play.held) */
-  private toss: { row: ChairStretch; t: number; x0: number; y0: number; x1: number; y1: number } | null = null;
+  private toss: { row: ChairStretch; t: number; x0: number; y0: number; x1: number; y1: number; floor: boolean } | null = null;
   get tossing(): boolean { return !!this.toss; }
   /** how far the chair that carries him went this frame (px), how high it is in its hop (px, its drawing's), and whether it tips him out now */
   carried = 0;
@@ -138,7 +138,9 @@ export class ChairsPlay {
     this.tips = false;
     if (this.toss) {
       const q = this.toss, u = Math.min(1, (q.t += dt) / LIP.toss);
-      Object.assign(p, { x: q.x0 + (q.x1 - q.x0) * u, y: q.y0 + (q.y1 - q.y0) * u * u - Math.sin(u * Math.PI) * LIP.arc, vx: 0, vy: 0, grounded: u >= 1 });
+      Object.assign(p, { x: q.x0 + (q.x1 - q.x0) * u, y: q.y0 + (q.y1 - q.y0) * u * u - Math.sin(u * Math.PI) * LIP.arc, vx: 0, vy: 0, grounded: u >= 1 && q.floor });
+      // (over a drop: he is let go, falling)
+      if (u >= 1 && !q.floor) p.vy = 260;
       if (u >= 1) this.toss = null;
     }
     if (!held) {
@@ -180,9 +182,11 @@ export class ChairsPlay {
       if (row.lip && !held && !this.toss && !p.climbing && lipCatches(row, this.st[s], { mid: heroMid(p), feet: heroFeet(p), vy: p.grounded ? 0 : p.vy })) {
         lipToss(row, this.st[s]);
         const e = lipEdge(row), y1 = this.floorUnder(e.x - e.d * LIP.out, row.y + LIP.under);
-        this.toss = { row, t: 0, x0: p.x, y0: p.y, x1: e.x - e.d * LIP.out, y1 };
+        const floor = Number.isFinite(y1);
+        this.toss = { row, t: 0, x0: p.x, y0: p.y, x1: e.x - e.d * LIP.out, y1: floor ? y1 : row.y + LIP.under + 40, floor };
         Object.assign(p, { vx: 0, vy: 0, grounded: false });
         h.sfx('pop');
+        if (row.say) h.tip(`lip:${row.say}`, row.say, 4, 'Dot');
       }
     });
     this.place();
