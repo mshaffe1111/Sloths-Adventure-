@@ -36,6 +36,7 @@ import {
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
 import { LIGHT_KIND, lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
+import { drawBoughMoss } from './w5NightWood.ts'; // ENG-LIGHT
 import { barkAt, drawLightBehind, drawLightRow, lightSnow } from './w5LightLook.ts';
 import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, w5Width, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
@@ -959,6 +960,9 @@ export class W5Play {
   drawBack(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0?: number; y1?: number }) {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
+    // (ENG-LIGHT: by night a crust of moonlit moss on every thin bough, or they are lost on the dark wood)
+    const nightNow = this.lightView;
+    if (nightNow) drawBoughMoss(ctx, this.platformsRef, nightNow, view);
     if (this.feast) { const v = viewRect(ctx, feastView, 4); drawFeastGround(ctx, this.feast, v); drawFeastBack(ctx, this.feast, v); } // (ENG-W5D)
     if (this.moon) drawMoonBack(ctx, this.moon, t, this.viewH(view)); // ENG-W5H
     if (this.rooms) drawRoomsBack(ctx, this.rooms, t, this.viewH(view)); // ENG-W5H

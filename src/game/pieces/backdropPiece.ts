@@ -16,6 +16,11 @@ import { backdropBox, type Backdrop } from '../backdrop.ts';
 import { rootArt, warmRootArt } from '../rootArt.ts';
 import { drawShaftArt, warmBeadRoomArt } from '../beadRoomArt.ts';
 import { drawTreeArt, warmTreeArt } from '../greatTreeArt.ts'; // ENG-W5C
+import { moodAt, type LightStop } from '../w5LightRow.ts';
+import type { WoodLight } from '../w5NightWood.ts';
+
+/** (ENG-LIGHT) the light a tree stands in: its place's own; null with no light row */
+const woodLight = (row: readonly LightStop[] | undefined, b: Backdrop): WoodLight | null => (row?.length ? [{ at: 0, mood: moodAt(row, b.x) }] : null);
 
 class BackdropPiece implements StagePiece {
   readonly kind = 'backdrop';
@@ -46,7 +51,7 @@ export const BACKDROP_PIECE: PieceKind = {
     if (stage.backdrops.some((b) => b.kind === 'grotto')) humArtReady(['grotto']);
     if (stage.backdrops.some((b) => b.kind === 'rootKnot')) warmRootArt();
     if (stage.backdrops.some((b) => b.kind === 'shaft')) warmBeadRoomArt();
-    for (const b of stage.backdrops) if (b.kind === 'greatTree' || b.kind === 'treeArch') warmTreeArt(b.kind); // ENG-W5C
+    for (const b of stage.backdrops) if (b.kind === 'greatTree' || b.kind === 'treeArch') warmTreeArt(b.kind, woodLight((stage as { proto?: { w5?: { light?: LightStop[] } } }).proto?.w5?.light, b)); // ENG-W5C, in the level's light (ENG-LIGHT)
     return new BackdropPiece(stage.backdrops);
   },
 };

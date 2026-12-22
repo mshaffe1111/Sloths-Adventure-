@@ -26,6 +26,7 @@ import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
 import { LIGHT_STEM, type LightStop } from './w5LightRow.ts';
 import { barkAt } from './w5LightLook.ts';
+import { warmBoughMoss } from './w5NightWood.ts';
 import { warmCarving } from './w5Look.ts';
 import type { Carving } from './w5Kit.ts';
 import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
@@ -33,7 +34,7 @@ import { perfNote } from './perfLog.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
 import { preloadEnabled, start } from './stagePreload.ts';
-import type { LevelConfig } from './types.ts';
+import type { LevelConfig, Platform } from './types.ts';
 
 /** what stageReady needs of the engine (GameEngine): its built stage, where it draws, and drawing one frame (never while it plays) */
 export interface ReadyEngine {
@@ -129,6 +130,7 @@ export async function readyBuiltStage(
   warmStageArt(cfg.worldIndex, k, ctx);
   // (ENG-LIGHT: and Meeca's carved trunks, each in the light it stands in)
   for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(light, c.x));
+  if (light) warmBoughMoss(stage.platforms as readonly Platform[], light);
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
   // (the particles' pieces, each cut from the effects sheet into its own canvas and handed to the graphics now: every stage draws dust and
   // sparks, and drawn from the whole sheet they cost every frame there was one: bossFx.ts warmFxCuts, ENG-SPIRE2 job 1)
