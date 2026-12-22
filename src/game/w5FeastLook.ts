@@ -43,13 +43,13 @@ function band(ctx: CanvasRenderingContext2D, n: 'clothTop' | 'icingTop', ox: num
   }
 }
 
-/** THE FAR TABLE: behind the whole stage, slow (FAR.par) and dim, so nobody jumps at it */
+/** THE FAR TABLE: behind the whole stage, slow (FAR.par), solid and sunk toward the sky's colour (the picture's own: w5FeastArt.ts), so nobody jumps at it */
 export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   const cx = (v.x0 + v.x1) / 2;
   for (const t of f.row.far) {
     const n = FAR_FRAME[t.kind], [fw, fh] = FEAST_FRAMES[n], w = (t.h * fw) / fh, x = cx + (t.x - cx) * FAR.par;
     if (x + w / 2 < v.x0 || x - w / 2 > v.x1) continue;
-    drawFeast(ctx, n, x - w / 2, t.y - t.h, w, t.h, { alpha: FAR.dim, flip: !!t.flip });
+    drawFeast(ctx, n, x - w / 2, t.y - t.h, w, t.h, { flip: !!t.flip });
   }
 }
 

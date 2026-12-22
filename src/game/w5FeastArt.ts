@@ -27,8 +27,9 @@ const inKit = (n: keyof typeof KIT_ART, c?: Cut): ['kit', Cut] => { const f = KI
 const at = (x: number, y: number, w: number, h: number): Cut => ({ x, y, w, h });
 
 /** STAND-INS (OWED: each of these painted): where each is cut from. `tile`: laid this many times across and down, every other one across mirrored,
- *  baked once into one picture (a face the game tiles) */
-const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, number] }> = {
+ *  baked once into one picture (a face the game tiles). `haze`: sunk toward the night sky's colour, solid (a thing far off; the painted ones
+ *  are painted so) */
+const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, number]; haze?: true }> = {
   cubeA: { from: in5('cakeSponge', at(4, 60, 144, 92)) }, cubeB: { from: in5('cakeCherry', at(8, 66, 114, 92)) },
   cream: { from: in5('silkLump'), tile: [3, 1] },
   jellyA: { from: inKit('mushroom', at(0, 0, 69, 43)) }, jellyB: { from: inKit('mushroom', at(0, 0, 69, 43)) }, jellyC: { from: inKit('mushroom', at(0, 0, 69, 43)) },
@@ -40,11 +41,14 @@ const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, 
   cakeA: { from: in5('cakeSponge') }, cakeB: { from: in5('cakeCherry') }, cakeC: { from: in5('cupcake2') },
   ribbonBow: { from: in5('orchidPink') }, ribbonMid: { from: in5('silkSheet', at(58, 60, 70, 130)) }, ribbonTail: { from: in5('silkSheet', at(48, 170, 70, 90)) },
   clothTop: { from: in5('doilyLong', at(150, 0, 317, 100)) }, clothFace: { from: in5('silkSheet', at(64, 120, 90, 60)), tile: [2, 3] },
-  farFork: { from: in5('lantern2') }, farSpoon: { from: in5('lantern') }, farTeapot: { from: in5('teapot2') }, farCup: { from: in5('teacup2') }, farCakes: { from: in5('cakeTier2') },
+  farFork: { from: in5('lantern2'), haze: true }, farSpoon: { from: in5('lantern'), haze: true }, farTeapot: { from: in5('teapot2'), haze: true },
+  farCup: { from: in5('teacup2'), haze: true }, farCakes: { from: in5('cakeTier2'), haze: true },
 };
 
 export interface Pic { img: CanvasImageSource; x: number; y: number; w: number; h: number; painted: boolean }
 const baked = new Map<FeastFrame, Pic>();
+/** the night sky's blue behind the garden, laid over a far thing */
+const HAZE = 'rgba(48, 82, 134, 0.66)';
 
 /** start the sheets loading; true once the stand-ins' two are in */
 export const feastArtReady = (): boolean => { const a = w5Sheet(), b = kitSheet(); return !!a && !!b; };
@@ -55,11 +59,11 @@ export function feastPic(n: FeastFrame): Pic | null {
   if (f) return sheet ? { img: sheet, ...f, painted: true } : null;
   const s = STAND_IN[n], [from, c] = s.from, img = from === 'w5' ? w5Sheet() : kitSheet();
   if (!img) { baked.delete(n); return null; }
-  if (!s.tile) return { img, ...c, painted: false };
+  if (!s.tile && !s.haze) return { img, ...c, painted: false };
   const had = baked.get(n);
   if (had) return had;
   if (typeof document === 'undefined') return null;
-  const [cols, rows] = s.tile, cv = document.createElement('canvas');
+  const [cols, rows] = s.tile ?? [1, 1], cv = document.createElement('canvas');
   cv.width = c.w * cols;
   cv.height = c.h * rows;
   const g = cv.getContext('2d');
@@ -71,6 +75,11 @@ export function feastPic(n: FeastFrame): Pic | null {
     g.scale(i % 2 ? -1 : 1, 1);
     g.drawImage(img, c.x, c.y, c.w, c.h, -c.w / 2, -c.h / 2, c.w, c.h);
     g.restore();
+  }
+  if (s.haze) {
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = HAZE;
+    g.fillRect(0, 0, cv.width, cv.height);
   }
   const pic: Pic = { img: cv, x: 0, y: 0, w: cv.width, h: cv.height, painted: false };
   baked.set(n, pic);

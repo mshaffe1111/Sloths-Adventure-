@@ -107,7 +107,7 @@ export const SNIFF = {
 } as const;
 
 export const RIBBON = { w: 40, ledge: 40, foot: 100, speed: 220 } as const;
-export const FAR = { par: 0.22, dim: 0.5 } as const;
+export const FAR = { par: 0.22 } as const;
 export type FarKind = 'fork' | 'spoon' | 'teapot' | 'cup' | 'cakes';
 
 // ───────────────────────────── what a stage holds (W5Extras.feast) ─────────────────────────────
