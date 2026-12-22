@@ -52,7 +52,10 @@ export const LIGHT_STEM: Record<LightMood, string> = {
  */
 export type LightBy = 'height';
 export const RISE = {
-  over: 1200, min: 700, settle: 300, turn: 200, back: 180,
+  over: 1200, min: 700, settle: 300,
+  /** at a stop its painting is wholly in, and the one before it is let go there and then. Falling back under it by this share of its passage
+   *  asks for that one again: the shafts go first (RISE_PASS), so no strip of it shows until more of the passage is undone */
+  back: 0.15,
   /** px of climbing before a passage begins that its painting is asked for: about 3 s of boughs */
   ahead: 300,
   /** seconds in the air before his height counts again (longer than any leap) */
@@ -161,12 +164,12 @@ function holdAt(row: readonly LightStop[], x: number, was: { pair: number; two: 
 }
 
 /** by height: the set of the stop he is over; the next one's with it from RISE.ahead px of climbing before the passage into it begins, until he
- *  is RISE.turn past its stop (and back a little under that, so a rest on a bough there changes nothing) */
+ *  is at its stop (and RISE.back of its passage under that before the old one is asked for again, so a rest on a bough there changes nothing) */
 function holdRise(row: readonly LightStop[], x: number, was: number): { pair: number; two: boolean } {
   const last = row.length - 1;
   let p = Math.min(was, last);
-  while (p < last && x >= row[p + 1].x + RISE.turn) p++;
-  while (p > 0 && x < row[p].x + RISE.turn - RISE.back) p--;
+  while (p < last && x >= row[p + 1].x) p++;
+  while (p > 0 && x < row[p].x - RISE.back * passOver(row, p, 'height')) p--;
   return { pair: p, two: p < last && x >= row[p + 1].x - passOver(row, p + 1, 'height') - RISE.ahead };
 }
 
@@ -175,7 +178,7 @@ export function stepLight(row: readonly LightStop[], st: LightState, x: number, 
   let s = Math.abs(want - st.s) > LIGHT.snap ? want : st.s + (want - st.s) * (1 - Math.exp(-dt / LIGHT.ease));
   if (Math.abs(want - s) < 0.001) s = want;
   const now = reached(row, x), fresh = now.filter((m) => !st.seen.includes(m));
-  const need = by ? holdRise(row, x, st.pair) : holdAt(row, x, st, at), idle = st.two && !need.two && (need.pair === st.pair || need.pair === st.pair + 1) ? st.idle + dt : 0;
+  const need = by ? holdRise(row, x, st.pair) : holdAt(row, x, st, at), idle = st.two && !need.two && (need.pair === st.pair || (!by && need.pair === st.pair + 1)) ? st.idle + dt : 0;
   const hold = idle > 0 && idle < HOLD.wait ? { pair: st.pair, two: true } : need;
   return { s, ...hold, idle: hold === need ? 0 : idle, seen: fresh.length ? [...st.seen, ...fresh] : st.seen };
 }
