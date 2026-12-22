@@ -177,8 +177,8 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // 6d THE BROKEN BOUGHS: open water, four hops, no two the same; the second the widest, the third bough crumbles, the last holds a butler and his cup
   {
     const y = Y56.bank, x0 = c.x, at = (dx: number) => x0 + dx;
-    const [a, b1, b2, b3, z] = easy ? [100, 120, 110, 90, 100] : [105, 165, 120, 95, 110];
-    const p1 = a, q1 = p1 + 190, p2 = q1 + b1, q2 = p2 + 170, p3 = q2 + b2, q3 = p3 + (easy ? 150 : 115), p4 = q3 + b3, q4 = p4 + 300, end = q4 + z;
+    const [a, b1, b2, b3, z] = easy ? [95, 120, 100, 80, 105] : [105, 165, 110, 85, 115];
+    const p1 = a, q1 = p1 + 190, p2 = q1 + b1, q2 = p2 + 170, p3 = q2 + b2, q3 = p3 + (easy ? 150 : 130), p4 = q3 + b3, q4 = p4 + 300, end = q4 + z;
     m.boughs = [[at(0), at(p1)], [at(q1), at(p2)], [at(q2), at(p3)], [at(q3), at(p4)], [at(q4), at(end)]];
     m.gaps.push(...m.boughs);
     beats.push({
