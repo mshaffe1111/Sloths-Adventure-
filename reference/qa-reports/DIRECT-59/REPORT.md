@@ -42,7 +42,7 @@ report and one more tape only. Easy is still too hard, and the open list below i
 | gameReal, hurtFloor, w5Arena, seeds | 3f987f3f5's tree | pass (seeds 2 was red on J6.1 before) |
 | finds 3, findsPlaced 1 | J6.1 | red until line A brings the snail's 5-3; 5-9 has no find, by the lead's word |
 
-Reported by others: ENG-BOTS2, 108 plays, all to the shrine, 105 with nobody lifted (they trace two lifts by the chair in the empty room, x 3,536). ENG-WATCH3 on J6: kid Normal
+Reported by others: ENG-BOTS2, 108 plays, all to the shrine, 105 with nobody lifted (two lifts at x 3,536 to 3,539 were on the turn's landing, floor y 3,756, at the 50 px step up to the left, not in the empty room; about 3 plays in 153, cause not traced). ENG-WATCH3 on J6: kid Normal
 3.5, adult 2, kid Easy 2 (band 0 to 1); crux room 10.
 
 ## Flown by hand (tools/engine/d59fly.ts, logs/fly-all-rooms.txt; the share of 180 goes, spread over the breath, that got through; "without" = without the room's piece)
