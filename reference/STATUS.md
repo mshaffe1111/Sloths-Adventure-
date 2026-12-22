@@ -164,3 +164,6 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 7:41 PM: trolley replayed and shown to Matt; 4-9's tower foot and look down accepted and shown to Matt.
 - 7:51 PM: 0.10.17's full set green on GitHub and locally; told to Matt; his "push" awaited.
 - 7:53 PM: DIRECT-49B closed; the wall's drawing named as 4-9's heavy layer; the fix given to ENG-SPIREFOOT as job 3.
+- 8:03 PM look: ENG-SPIREFOOT (7dac58ae2) and ENG-W5B (7558a0a81) both working, neither blocked. Trolley's hold PLAYED by the lead, accepted; the props'
+  measured spans wait on four walk-up stills. 5-1's words are final: reference/design/v2/w5-words-51.md (the level lane puts them in, with the
+  tests that hold the two stand-ins). Next look 8:33 PM.
