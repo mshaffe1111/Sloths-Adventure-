@@ -19,26 +19,30 @@ import { buildStage } from './stageGenerator.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-/** the stage it is played on: the first ordinary one that holds a web over a solid floor; with none (12-22: the old generated 5-6 held the last webs, and
- *  its new hand-made level has none), an ordinary stage with the engine's own web zone laid over its widest floor. The rule is the zone's, not a stage's */
-const WEB_STAGE = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret).find((l) => (buildStage(l, 0).zones ?? []).some((z) => z.kind === 'web'))?.id;
-const STAGE = WEB_STAGE ?? '2-1';
 /** a solid platform whose top is inside a web, and an x on it inside that web */
-function webSpot(e: Eng) {
-  if (!WEB_STAGE) {
-    const pl = e.platforms.filter((q: any) => q.type === 'solid' && q.width < 1200).sort((a: any, b: any) => b.width - a.width)[0];
-    e.currentStage.zones = [{ kind: 'web', x: pl.x, y: pl.y - 120, w: pl.width, h: 160 }];
-  }
-  const zones = e.currentStage.zones;
-  for (const z of zones.filter((q: any) => q.kind === 'web')) {
-    for (const pl of e.platforms) {
+function spotIn(zones: any[], platforms: any[]) {
+  for (const z of zones.filter((q) => q.kind === 'web')) {
+    for (const pl of platforms) {
       if (pl.type !== 'solid' || pl.width < 80) continue;
       for (let x = pl.x + 30; x < pl.x + pl.width - 30; x += 10) {
         if (inZone(z, x, pl.y - 30) && zoneDrag(zones, x, pl.y - 30, 0).jump < 1) return { pl, x, k: zoneDrag(zones, x, pl.y - 30, 0).jump };
       }
     }
   }
-  throw new Error(`${STAGE} has no platform inside a web`);
+  return null;
+}
+/** the stage it is played on: the first ordinary one with a web over a solid floor; with none (12-22: the old generated 5-6 held the last such webs, and
+ *  its new hand-made level has none), an ordinary stage with the engine's own web zone laid over its widest floor. The rule is the zone's, not a stage's */
+const WEB_STAGE = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret).find((l) => { const st = buildStage(l, 0); return !!spotIn(st.zones ?? [], st.platforms); })?.id;
+const STAGE = WEB_STAGE ?? '2-1';
+function webSpot(e: Eng) {
+  if (!WEB_STAGE) {
+    const pl = e.platforms.filter((q: any) => q.type === 'solid' && q.width < 1200).sort((a: any, b: any) => b.width - a.width)[0];
+    e.currentStage.zones = [{ kind: 'web', x: pl.x, y: pl.y - 120, w: pl.width, h: 160 }];
+  }
+  const spot = spotIn(e.currentStage.zones, e.platforms);
+  if (!spot) throw new Error(`${STAGE} has no platform inside a web`);
+  return spot;
 }
 
 test('A-04 a jump pressed just before landing in a web is the same jump as one pressed standing in it', () => {
