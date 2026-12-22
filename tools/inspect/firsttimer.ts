@@ -47,6 +47,7 @@ import { DotSay } from '../../src/game/dotSay.ts';
 import { dotHelp, movesDone, seenSkills } from '../../src/game/dotGuideHelp.ts';
 import { engineGuideLine } from '../../src/game/dotLines.ts';
 import { lessonDotLine, type LessonId } from '../../src/game/lessons.ts';
+import { foeMid } from '../../src/game/watchReach.ts';
 import { MoveWatch, StruggleWatch, inDanger, type StruggleHelp } from '../../src/game/dotGuideWatch.ts';
 import { emptyGuideView, type GuideView } from '../../src/game/dotGuideView.ts';
 import { findTarget } from '../../src/game/dotGuidePerch.ts';
@@ -1094,7 +1095,7 @@ class DotShadow {
     if (!v.boss) {
       if (v.hp > 0 && v.py < v.levelH - 10) {
         let foe = false;
-        for (const en of v.enemies) if (!en.defeated && Math.abs(en.x - v.px) < 150 && Math.abs(en.y - v.py) < 160) foe = true;
+        for (const en of v.enemies) if (!en.defeated && Math.abs(foeMid(en) - v.px) < 150 && Math.abs(en.y - v.py) < 160) foe = true;
         this.alive = { x: v.px, y: v.py, foe: foe || v.hurt, falling: !v.grounded && v.vy > 400 };
       }
       if (v.lives < this.prevLives) {

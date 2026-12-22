@@ -11,6 +11,7 @@
  *
  * Pure (no canvas, no engine, no stage ids): the world's look is data (World 1's: worlds/w1Cast.ts W1_ROLL).
  */
+import { foeMid } from '../watchReach.ts';
 import type { ChaseLay } from '../chase.ts';
 import { ROLL, rollAhead, rollGroundProblems, rollProblems, runIn, type RollKind, type RollSpec } from '../rolling.ts';
 import type { Platform } from '../types.ts';
@@ -47,7 +48,7 @@ export function carries(st: Pick<RollStage, 'proto' | 'enemies'>, w: { x: number
   const on = (x: number, y: number, tol = 12) => x >= w.x - 4 && x <= w.x + w.width + 4 && Math.abs(y - w.y) <= tol;
   const pr = st.proto as Record<string, Array<{ x: number; b: number }> | undefined> | undefined;
   for (const k of ['dress', 'decor', 'w3decor', 'kitDecor']) if ((pr?.[k] ?? []).some((q) => on(q.x, q.b))) return true;
-  return ((st.enemies as Array<{ x: number; y: number; height: number; width: number }>) ?? []).some((e) => on(e.x + e.width / 2, e.y + e.height));
+  return ((st.enemies as Array<{ x: number; y: number; height: number; width: number }>) ?? []).some((e) => on(foeMid(e), e.y + e.height));
 }
 
 /**

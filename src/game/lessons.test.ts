@@ -140,13 +140,14 @@ test('every lesson has words for all three kinds of controls, and what has been 
 });
 
 test('a card only opens when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling', () => {
-  const ok: CardSafety = { grounded: true, holding: false, hurt: false, foeDx: Infinity, foeDy: Infinity, hazard: Infinity };
+  const ok: CardSafety = { grounded: true, holding: false, hurt: false, facing: 1, foeDx: Infinity, foeDy: Infinity, hazard: Infinity };
   assert.equal(cardSafe(ok), true, 'standing still in the open');
   assert.equal(cardSafe({ ...ok, grounded: false, holding: true }), true, 'holding a trunk, a ladder or a rope');
   // the play-testers' cases (2026-10-25): mid-glide or mid-jump, mid-vault off a ladder, a snake already touching him, just hit
   assert.equal(cardSafe({ ...ok, grounded: false }), false, 'in the air');
   assert.equal(cardSafe({ ...ok, foeDx: 40, foeDy: 0 }), false, 'a snake at his feet');
-  assert.equal(cardSafe({ ...ok, foeDx: -CARD_SAFE.foeDx + 10, foeDy: 20 }), false, 'a foe just behind him');
+  assert.equal(cardSafe({ ...ok, foeDx: -CARD_SAFE.behind + 10, foeDy: 20 }), false, 'a foe just behind him');
+  assert.equal(cardSafe({ ...ok, foeDx: CARD_SAFE.ahead - 10, foeDy: 20 }), false, 'a foe coming up ahead: the reach leans the way he faces');
   assert.equal(cardSafe({ ...ok, foeDx: 60, foeDy: 400 }), true, 'a foe on a ledge far below is not at hand');
   assert.equal(cardSafe({ ...ok, foeDx: 400, foeDy: 0 }), true, 'a foe far ahead: the foe card itself can open');
   assert.equal(cardSafe({ ...ok, hurt: true }), false, 'still blinking from a hit');

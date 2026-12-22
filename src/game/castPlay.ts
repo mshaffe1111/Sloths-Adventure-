@@ -23,6 +23,7 @@ import { TAUGHT } from './predators/roster.ts';
 import type { Box, PredatorDef, PredatorState, Prey, Scene, Way } from './predators/types.ts';
 import { STILLNESS, calm, inCover, isStill, moving, newStill, stepStill, type Cover } from './stillness.ts';
 import { SNAG_PERCH } from './sweepPose.ts';
+import { foeMid } from './watchReach.ts';
 import type { Enemy, Platform } from './types.ts';
 import type { StageClock } from './clock.ts';
 import type { Zone } from './zones.ts';
@@ -460,7 +461,7 @@ export class CastPlay {
       e.y += GLIDE.drop * u * u - GLIDE.lift * Math.sin(Math.PI * Math.min(1, u * 2));
       // (down to the ground under it and away along it, never into it: an animal chased off on the flat floor (1-5's den) glided 150 px
       //  down into the soil; off a branch's end it still drops to what is below, B15 stills 11-13)
-      const floor = groundUnder(this.ground, { x: e.x + e.width / 2, y: s.y - 4, height: 0 });
+      const floor = groundUnder(this.ground, { x: foeMid(e), y: s.y - 4, height: 0 });
       e.y = Math.min(e.y, floor - m.foot);
     } else if (s.phase === 'flee' && (s.x > s.maxX || s.x < s.minX)) {
       // (an immobile animal's flee past its ground's end, core.ts slideOff: it drops off that end and fades, the leaving glide's look,
@@ -469,7 +470,7 @@ export class CastPlay {
       e.glide = u;
       e.wakeT = 0;
       e.y += GLIDE.drop * u * u;
-      const floor = groundUnder(this.ground, { x: e.x + e.width / 2, y: s.y - 4, height: 0 });
+      const floor = groundUnder(this.ground, { x: foeMid(e), y: s.y - 4, height: 0 });
       e.y = Math.min(e.y, floor - m.foot);
     } else if (e.glide) e.glide = 0;
     if (s.phase === 'gone' && !e.defeated) {

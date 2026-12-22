@@ -29,6 +29,7 @@ import { takeGuideShown } from './guideShown.ts';
 import { W5_STEP_HELP, W5_STEP_HELP_KEYS, W5_STEP_HELP_PAD } from './w5Lines.ts';
 import { KICK_NEAR_PX, refinedControls } from './refinedControls.ts';
 import { breathFrom, heroFeet, heroLeft, heroMid, heroRight } from './heroPoint.ts';
+import { foeAtHand, foeMid, watchFrom } from './watchReach.ts';
 import { SectionTrack } from './sectionTrack.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
@@ -5144,7 +5145,7 @@ export class GameEngine {
     // (his middle and his body's middle height: heroPoint.ts; x + width / 2 read him 22 px ahead, ENG-MIDPLAY)
     const cx = heroMid(p), cy = heroFeet(p) - p.height / 2;
     const near = (x: number, y: number) => Math.abs(x - cx) < KICK_NEAR_PX && Math.abs(y - cy) < KICK_NEAR_PX * 0.6;
-    for (const e of this.enemies) if (!e.defeated && near(e.x + (e.width ?? 0) / 2, e.y)) return true;
+    for (const e of this.enemies) if (!e.defeated && near(foeMid(e), e.y)) return true;
     if (this.boss && near(this.boss.x, this.boss.y)) return true;
     for (const c of this.collectibles) if (c.type === 'cage' && !c.collected && !this.kit?.holdsCage(c) && near(c.x, c.y)) return true;
     return false;
@@ -8739,15 +8740,19 @@ export class GameEngine {
     let foeDy = Infinity;
     for (const e of this.enemies) {
       if (e.defeated) continue;
-      const dx = e.x - p.x;
-      const dy = e.y - p.y;
-      if (Math.abs(dy) < 400 && Math.abs(dx) < Math.abs(foeDx)) {
+      const dx = foeMid(e) - heroMid(p);
+      const dy = e.y - heroFeet(p);
+      // (one at hand settles it: the nearest across can be one on a ledge far below, and it hid a second one beside him)
+      const near = foeAtHand(dx, dy, p.facing);
+      if (near || (Math.abs(dy) < 400 && Math.abs(dx) < Math.abs(foeDx))) {
         foeDx = dx;
         foeDy = dy;
       }
+      if (near) break;
     }
     let hazard = Infinity;
-    for (const h of this.hazards) hazard = Math.min(hazard, Math.hypot(h.x - p.x, h.y - p.y));
+    const from = watchFrom(heroMid(p), p.facing);
+    for (const h of this.hazards) hazard = Math.min(hazard, Math.hypot(h.x - from, h.y - p.y));
     // World 4's falling rocks: one warning or falling just above him
     for (const r of this.proto?.w4?.rocks ?? []) {
       if (Math.abs(r.x - p.x) > 140) continue;
@@ -8764,6 +8769,7 @@ export class GameEngine {
       grounded: p.grounded && Math.abs(p.vy) < 1,
       holding: ((p.climbing || !!p.hanging) && !p.isVineSwinging) || (swinging && !!p.isVineSwinging),
       hurt: p.invincibleTimer > 0,
+      facing: p.facing,
       foeDx,
       foeDy,
       hazard,

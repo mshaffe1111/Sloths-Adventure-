@@ -15,6 +15,7 @@ import { waterNear } from './river.ts';
 import { wayDownTrunk } from './vinePair.ts';
 import { PHYS } from './physics.ts';
 import { GUIDE } from './dotGuide.ts';
+import { REACH, foeAtHand } from './watchReach.ts';
 
 export type LessonId =
   | 'foe' | 'nostomp' | 'eagle' | 'tough'
@@ -567,17 +568,20 @@ export interface CardSafety {
   holding: boolean;
   /** still blinking from a hit */
   hurt: boolean;
-  /** the nearest animal still in the fight, px (Infinity for none) */
+  /** the way he faces: the reach leans that way */
+  facing: 1 | -1;
+  /** an animal still in the fight, px from his middle and his feet: one at hand if any is, else the nearest (Infinity for none) */
   foeDx: number;
   foeDy: number;
-  /** something already on its way to him: a rock, a spit, a dropping thorn (px to the nearest; Infinity for none) */
+  /** something already on its way to him: a rock, a spit, a dropping thorn (px from the watch's middle, watchFrom; Infinity for none) */
   hazard: number;
 }
-export const CARD_SAFE = { foeDx: 190, foeDy: 150, hazard: 240 } as const;
+/** (the reach is the danger watch's own: watchReach.ts, 212 px the way he faces and 168 px behind; ENG-WATCH3) */
+export const CARD_SAFE = REACH;
 
 export function cardSafe(s: CardSafety): boolean {
   if (s.hurt || !(s.grounded || s.holding)) return false;
-  if (Math.abs(s.foeDx) < CARD_SAFE.foeDx && Math.abs(s.foeDy) < CARD_SAFE.foeDy) return false;
+  if (foeAtHand(s.foeDx, s.foeDy, s.facing)) return false;
   return s.hazard >= CARD_SAFE.hazard;
 }
 

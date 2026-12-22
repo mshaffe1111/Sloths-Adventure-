@@ -16,6 +16,7 @@ import { GuideQueue, type MoveId } from './dotGuide.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { lessonDotLine, type LessonId } from './lessons.ts';
 import { DANGER } from './dotGuideWatch.ts';
+import { foeAtHand } from './watchReach.ts';
 
 /** seconds of plain walking in which nothing may hurt him */
 export const START_SAFE = 5;
@@ -95,7 +96,7 @@ function walkRight(id: string, view: readonly [number, number]): Start {
       const l = s.lesson ? lessonDotLine(s.lesson, 'screen') : engineGuideLine(s.text, id, { dot: true });
       if (l) q.push(l, clock);
     }
-    const danger = e.enemies.some((en: { defeated: boolean; x: number; y: number }) => !en.defeated && Math.abs(en.x - p.x) < DANGER.foeDx && Math.abs(en.y - p.y) < DANGER.foeDy)
+    const danger = e.enemies.some((en: { defeated: boolean; x: number; y: number }) => !en.defeated && foeAtHand(en.x - p.x, en.y - p.y, p.facing))
       || (!p.grounded && !p.climbing && p.vy > DANGER.fallVy);
     q.tick(clock, { danger, hold: clock < CARD_MS, moveCount: (m: MoveId) => moves[m] ?? 0 });
     for (const ev of q.drain()) if (ev.type === 'start' && !first) first = { t: clock / 1000, text: ev.show.line.text };

@@ -1,0 +1,291 @@
+TAP version 13
+# Subtest: the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+ok 1 - the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  ---
+  duration_ms: 206.2714
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+ok 2 - 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+  ---
+  duration_ms: 61.823824
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+ok 3 - 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+  ---
+  duration_ms: 43.850632
+  type: 'test'
+  ...
+# Subtest: the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+ok 4 - the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+  ---
+  duration_ms: 3.769016
+  type: 'test'
+  ...
+# Subtest: no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)
+ok 5 - no engine.ts reader adds half his width to his x or his height to his feet (ENG-MIDPLAY moved the last four: the kick reach, the heart-fall gap, the tip band and the chase lead)
+  ---
+  duration_ms: 4.290618
+  type: 'test'
+  ...
+# Subtest: findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+ok 6 - findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+  ---
+  duration_ms: 2622.624027
+  type: 'test'
+  ...
+# Subtest: every findTarget caller is listed: the ones that decide never ask for gap or water (whose filter reads where he is)
+ok 7 - every findTarget caller is listed: the ones that decide never ask for gap or water (whose filter reads where he is)
+  ---
+  duration_ms: 73.864384
+  type: 'test'
+  ...
+# Subtest: the page's readers of him (GuideView px, pw) read his middle as px: no reader adds half his width to it
+not ok 8 - the page's readers of him (GuideView px, pw) read his middle as px: no reader adds half his width to it
+  ---
+  duration_ms: 67.051816
+  type: 'test'
+  location: '/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/heroMidRead.test.ts:204:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    read his middle through heroPoint.ts viewMid (or his edges through viewLeft / viewRight)
+    + actual - expected
+    
+    + [
+    +   "dotGuideWatch.ts:97 export const dangerFrom = (v: Pick<GuideView, 'px' | 'pw'>): number => v.px + v.pw / 2;"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "dotGuideWatch.ts:97 export const dangerFrom = (v: Pick<GuideView, 'px' | 'pw'>): number => v.px + v.pw / 2;"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/heroMidRead.test.ts:218:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: no reader takes an ANIMAL's x + width / 2 for its middle: its middle is its x (watchReach.ts foeMid)
+not ok 9 - no reader takes an ANIMAL's x + width / 2 for its middle: its middle is its x (watchReach.ts foeMid)
+  ---
+  duration_ms: 77.841543
+  type: 'test'
+  location: '/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/heroMidRead.test.ts:221:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    an animal's middle is foeMid(e), its x
+    + actual - expected
+    
+    + [
+    +   'src/game/castPlay.ts:463 const floor = groundUnder(this.ground, { x: e.x + e.width / 2, y: s.y - 4, height: 0 });',
+    +   'src/game/castPlay.ts:472 const floor = groundUnder(this.ground, { x: e.x + e.width / 2, y: s.y - 4, height: 0 });',
+    +   'src/game/engine.ts:5147 for (const e of this.enemies) if (!e.defeated && near(e.x + (e.width ?? 0) / 2, e.y)) return true;',
+    +   'src/game/gen2/rollLay.ts:50 return ((st.enemies as Array<{ x: number; y: number; height: number; width: number }>) ?? []).some((e) => on(e.x + e.wid'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'src/game/castPlay.ts:463 const floor = groundUnder(this.ground, { x: e.x + e.width / 2, y: s.y - 4, height: 0 });'
+    1: 'src/game/castPlay.ts:472 const floor = groundUnder(this.ground, { x: e.x + e.width / 2, y: s.y - 4, height: 0 });'
+    2: 'src/game/engine.ts:5147 for (const e of this.enemies) if (!e.defeated && near(e.x + (e.width ?? 0) / 2, e.y)) return true;'
+    3: 'src/game/gen2/rollLay.ts:50 return ((st.enemies as Array<{ x: number; y: number; height: number; width: number }>) ?? []).some((e) => on(e.x + e.wid'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/heroMidRead.test.ts:243:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Dot's watch, facing right: an animal is at hand 212 px ahead of his middle and 168 px behind it
+ok 10 - Dot's watch, facing right: an animal is at hand 212 px ahead of his middle and 168 px behind it
+  ---
+  duration_ms: 0.784044
+  type: 'test'
+  ...
+# Subtest: Dot's watch, facing right: a thing on its way to him counts 240 px round a point 22 px ahead of his middle
+ok 11 - Dot's watch, facing right: a thing on its way to him counts 240 px round a point 22 px ahead of his middle
+  ---
+  duration_ms: 0.169588
+  type: 'test'
+  ...
+# Subtest: a card's safe-to-stop, facing right, takes the same lean (the real engine)
+not ok 12 - a card's safe-to-stop, facing right, takes the same lean (the real engine)
+  ---
+  duration_ms: 299.699326
+  type: 'test'
+  location: '/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:55:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    just inside, ahead
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:65:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Dot's watch, facing left: an animal is at hand 212 px ahead of his middle and 168 px behind it
+not ok 13 - Dot's watch, facing left: an animal is at hand 212 px ahead of his middle and 168 px behind it
+  ---
+  duration_ms: 0.250384
+  type: 'test'
+  location: '/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:37:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    just inside, ahead
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:39:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Dot's watch, facing left: a thing on its way to him counts 240 px round a point 22 px ahead of his middle
+not ok 14 - Dot's watch, facing left: a thing on its way to him counts 240 px round a point 22 px ahead of his middle
+  ---
+  duration_ms: 0.142137
+  type: 'test'
+  location: '/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:47:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:49:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a card's safe-to-stop, facing left, takes the same lean (the real engine)
+not ok 15 - a card's safe-to-stop, facing left, takes the same lean (the real engine)
+  ---
+  duration_ms: 98.153582
+  type: 'test'
+  location: '/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:55:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    just inside, ahead
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:65:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the kick reach is measured to an animal's MIDDLE, its x: a 60 px wide one 250 px ahead is in reach, one 270 px behind is not
+not ok 16 - the kick reach is measured to an animal's MIDDLE, its x: a 60 px wide one 250 px ahead is in reach, one 270 px behind is not
+  ---
+  duration_ms: 82.86579
+  type: 'test'
+  location: '/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:77:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    x + width / 2 read it 280 px off
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:86:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an animal leaving sinks to the floor under its MIDDLE: 10 px short of a ledge's end the ledge still holds it
+not ok 17 - an animal leaving sinks to the floor under its MIDDLE: 10 px short of a ledge's end the ledge still holds it
+  ---
+  duration_ms: 0.528756
+  type: 'test'
+  location: '/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    it stands on the ledge (x + width / 2 looked 35 px past its end and let it sink through)
+    + actual - expected
+    
+    + 584.1666666666666
+    - 480
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 480
+  actual: 584.1666666666666
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/445302747744/scratchpad/c1/src/game/watchLean.test.ts:100:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 9
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10080.50311
+EXIT 1

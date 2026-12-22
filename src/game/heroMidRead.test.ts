@@ -201,27 +201,44 @@ test("every findTarget caller is listed: the ones that decide never ask for gap 
   }
 });
 
-test("the page's readers of him (GuideView px, pw) read his middle as px; the ONE deliberate exception, the danger watch, is listed by name", () => {
+test("the page's readers of him (GuideView px, pw) read his middle as px: no reader adds half his width to it", () => {
   // heroPoint.ts viewMid / viewLeft / viewRight are his points from the page's view; a reader that adds half his width to px reads a
-  // point 22 px right of his middle. The danger watch does so ON PURPOSE (the lead's ruling B, 12-21: dotGuideWatch.ts dangerFrom; its
-  // reach is a design question of its own). The list must match the code both ways: a new such read fails, and so does this entry
-  // once the watch is moved (then the ruling, midPlay.test.ts and this list change together).
+  // point 22 px right of his middle. (The one listed exception, ruling B's danger watch, went with ENG-WATCH3: it leans the way he
+  // faces now, watchReach.ts.)
   const dir = new URL('./', import.meta.url);
-  const known = new Map<string, number>([
-    ['dotGuideWatch.ts export const dangerFrom = (v: Pick<GuideView, \'px\' | \'pw\'>): number => v.px + v.pw / 2;', 1], // ruling B, deliberate
-  ]);
   const read = /\b([a-z]\w*)\.px \+ \1\.pw\b/;
   const found: string[] = [];
   for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.ts') && !n.endsWith('.test.ts') && n !== 'heroPoint.ts').sort()) {
     fs.readFileSync(new URL(f, dir), 'utf8').split('\n').forEach((l, i) => {
       const t = l.trim();
       if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*') || !read.test(t)) return;
-      const key = `${f} ${t}`;
-      const left = known.get(key);
-      if (left) known.set(key, left - 1);
-      else found.push(`${f}:${i + 1} ${t.slice(0, 120)}`);
+      found.push(`${f}:${i + 1} ${t.slice(0, 120)}`);
     });
   }
   assert.deepEqual(found, [], 'read his middle through heroPoint.ts viewMid (or his edges through viewLeft / viewRight)');
-  assert.deepEqual([...known].filter(([, n]) => n !== 0).map(([k]) => k), [], 'a listed exception is gone from the code: change the ruling, midPlay.test.ts and this list together');
+});
+
+test("no reader takes an ANIMAL's x + width / 2 for its middle: its middle is its x (watchReach.ts foeMid)", () => {
+  // (by the names the code gives an animal; the typed scan of the whole source, reference/qa-reports/ENG-WATCH3/tools/foeMidScan.mts, found
+  //  three such reads on 12-22, the kick reach and two floors under a leaving one, and nothing under any other name but a guardian's own
+  //  two edges, x - width / 2 and x + width / 2)
+  const read = /\b(e|en|enemy|foe|m\.e)\.x \+ \(?\1\.width( \?\? \d+\))? \/ 2/;
+  const root = new URL('../../', import.meta.url);
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const d of fs.readdirSync(new URL(dir, root), { withFileTypes: true })) {
+      if (d.isDirectory()) walk(`${dir}${d.name}/`);
+      else if (/\.tsx?$/.test(d.name) && !/\.test\.tsx?$/.test(d.name)) files.push(`${dir}${d.name}`);
+    }
+  };
+  walk('src/');
+  walk('tools/inspect/');
+  const found: string[] = [];
+  for (const f of files) {
+    fs.readFileSync(new URL(f, root), 'utf8').split('\n').forEach((l, i) => {
+      const t = l.trim();
+      if (!t.startsWith('//') && !t.startsWith('*') && read.test(t)) found.push(`${f}:${i + 1} ${t.slice(0, 120)}`);
+    });
+  }
+  assert.deepEqual(found, [], "an animal's middle is foeMid(e), its x");
 });

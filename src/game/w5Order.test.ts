@@ -16,6 +16,7 @@ import { engineGuideLine, swapLine } from './dotLines.ts';
 import { START_AFTER_MS, stageLine } from './wayside.ts';
 import { fernLine } from './wayside.ts';
 import { DANGER } from './dotGuideWatch.ts';
+import { foeAtHand } from './watchReach.ts';
 import { CAKE, SPIDER5, W5_TEACH, type W5Extras } from './w5Kit.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
 import { CARD_READ_ZOOM, cardScale } from './w5Play.ts';
@@ -155,7 +156,7 @@ function holdRight(id: Id, seed: number, untilX: number, o: { lessons?: boolean;
     wasDbl = !!sim.p.isDoubleJumping;
     hold--;
     const q = sim.p;
-    const danger = sim.e.enemies.some((e: { defeated: boolean; x: number; y: number }) => !e.defeated && Math.abs(e.x - q.x) < DANGER.foeDx && Math.abs(e.y - q.y) < DANGER.foeDy)
+    const danger = sim.e.enemies.some((e: { defeated: boolean; x: number; y: number }) => !e.defeated && foeAtHand(e.x - q.x, e.y - q.y, q.facing))
       || (!q.grounded && !q.climbing && q.vy > DANGER.fallVy);
     frames.push({ t: sim.t, x: q.x, danger, moves: { ...moves } });
   }

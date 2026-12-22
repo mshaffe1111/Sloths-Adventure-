@@ -18,6 +18,7 @@ import { cardTrail } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { dotAwayFromGuide, emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
 import { viewMid } from '../../game/heroPoint.ts';
+import { foeMid } from '../../game/watchReach.ts';
 import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
   aheadRect,
@@ -1637,7 +1638,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       if (!v.boss) {
         if (v.hp > 0 && v.py < v.levelH - 10) {
           let foe = false;
-          for (const en of v.enemies) if (!en.defeated && Math.abs(en.x - v.px) < 150 && Math.abs(en.y - v.py) < 160) foe = true;
+          for (const en of v.enemies) if (!en.defeated && Math.abs(foeMid(en) - v.px) < 150 && Math.abs(en.y - v.py) < 160) foe = true;
           run.alive.x = v.px;
           run.alive.y = v.py;
           // (an animal close by, not any hit: still blinking from a falling rock or a thorn is not a foe, and the punch tip after it
