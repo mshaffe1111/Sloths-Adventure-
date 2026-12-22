@@ -46,6 +46,17 @@ test('2c: the rock is solid from its face in to the rim, down to its last rows; 
   for (let i = 0; i < a.length; i++) assert.ok(s[i] >= a[i], `never lowered (${i})`);
 });
 
+test('the open air behind a hanging root or between the corner\'s plants is never filled as a crack: no black slab (ENG-STEPFOOT, every world)', () => {
+  const a = piece(), set = (x0: number, x1: number, y0: number, y1: number, v: number) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) a[y * W + x] = v; };
+  // (a notch in the rock open to the air, with a wide plant out past it: the row's face is then the plant's, and the notch lies inside it)
+  set(EDGE - 30, W, 150, 180, 0);
+  set(EDGE + 2, EDGE + 20, 158, 172, 255);
+  const s = solidEndAlpha(a, W, H);
+  for (let y = 160; y < 170; y++) for (let x = EDGE - 28; x < EDGE; x++) assert.equal(s[y * W + x], 0, `air filled at ${x},${y}`);
+  assert.equal(s[105 * W + EDGE - 17], 255, 'a crack shut in by rock is still made solid');
+  for (let y = 0; y < H - END_SOLID.foot; y++) if (y < 148 || y > 182) assert.equal(s[y * W + EDGE - 40], 255, `the rock is solid beside it (${y})`);
+});
+
 test('2c: every world\'s face line (the soil\'s and the river\'s cut) has 25 points (World 1: its old 9), starting at the corner or in', () => {
   for (const [w, g] of Object.entries(GROUND_FRAMES)) {
     for (const e of g.ends ?? [g.end]) {
