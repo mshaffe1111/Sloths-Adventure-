@@ -1,0 +1,26 @@
+3-7: 108 rows | pass 104 -> 104 | rescues 4 -> 4 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 25, worse 1
+    adult normal 12 146.2 -> 145.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 1 149.1 -> 147.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 2 149.4 -> 146.3 s, rescues 0 -> 1, lives 0 -> 0, hits 0 -> 0   -> [10300] ['fell back down from here 3 times']
+    kid easy 3 147.4 -> 145.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 4 148.1 -> 146.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 5 151.8 -> 149.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 6 151.5 -> 150.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 7 152.1 -> 150.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 8 151.1 -> 148.9 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 9 149.3 -> 147.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 10 148.6 -> 147.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 11 151.1 -> 149.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 12 150.2 -> 148 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 1 151.2 -> 149.9 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 2 148.1 -> 146.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 3 150.1 -> 148.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 4 147.5 -> 146.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 5 151.9 -> 150.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 6 152.3 -> 151.6 s, rescues 1 -> 0, lives 0 -> 0, hits 0 -> 0 [10300] ['fell back down from here 3 times']   
+    kid normal 7 151.8 -> 150.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 8 148.7 -> 147.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 9 152.2 -> 150.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 10 150.7 -> 149.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 11 149.4 -> 148.2 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 12 148.4 -> 147 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     

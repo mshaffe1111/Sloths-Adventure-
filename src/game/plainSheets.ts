@@ -5,11 +5,13 @@
  * every stage shows them, and the modules keep their own copies anyway.
  *
  * Pokey's clips are 17 sheets, 76 MB decoded: loaded as each stage started and decoded on their first draw, in the middle of play (the
- * first kick, the first teeter at a ledge).
+ * first kick, the first teeter at a ledge). They are held by heroClips.ts itself as ImageBitmaps (heldSheet.ts): here their addresses
+ * wait for and warm that very copy (heroClipAt), never a second picture of the same sheet.
  */
 import { NET_ART_URLS, warmNetArt } from './netArt.ts';
 import { HERO_CLIPS } from './heroClipsData.ts';
-import { heroClipsEnabled } from './heroClips.ts';
+import { heroClipAt, heroClipsEnabled, heroClipUrl } from './heroClips.ts';
+import { sheetSize, type HeldSheet } from './heldSheet.ts';
 import { diveArtUrls } from './diveArt.ts';
 import { nookArtUrls } from './nookArt.ts';
 
@@ -26,7 +28,7 @@ try {
 export function plainUrls(keys: readonly string[]): string[] {
   const out: string[] = [];
   if (keys.includes('hero-clips') && heroClipsEnabled() && typeof document !== 'undefined') {
-    for (const n of Object.keys(HERO_CLIPS)) out.push(new URL(`../assets/hero/clips/${n}.webp`, import.meta.url).href);
+    for (const n of Object.keys(HERO_CLIPS)) out.push(heroClipUrl(n));
   }
   if (keys.includes('pickups')) out.push(...PICKUPS);
   // (the painted net set, 4-5's nets: netArt.ts loads the same addresses, the browser shares them)
@@ -42,7 +44,8 @@ export function plainUrls(keys: readonly string[]): string[] {
 }
 
 interface Plain {
-  img: HTMLImageElement;
+  /** the sheet to warm: the picture loaded here, or the copy a module holds itself (a hero clip) */
+  img: () => HeldSheet | null;
   done: Promise<void>;
   ok: boolean;
   warm: boolean;
@@ -57,8 +60,19 @@ export function loadPlain(urls: readonly string[]): Promise<void> {
 function loadOne(url: string): Promise<void> {
   const hit = plain.get(url);
   if (hit) return hit.done;
+  // (a hero clip: its own held copy, heroClips.ts; done when that is in, or has failed and will be asked for again)
+  const clip = heroClipAt(url);
+  if (clip) {
+    const held: Plain = { img: clip.sheet, done: Promise.resolve(), ok: false, warm: false };
+    held.done = clip.done.then(() => {
+      held.ok = !!clip.sheet();
+      if (!held.ok) plain.delete(url);
+    });
+    plain.set(url, held);
+    return held.done;
+  }
   const img = new Image();
-  const entry: Plain = { img, done: Promise.resolve(), ok: false, warm: false };
+  const entry: Plain = { img: () => img, done: Promise.resolve(), ok: false, warm: false };
   entry.done = new Promise<void>((res) => {
     img.onload = () => {
       const fin = () => {
@@ -84,10 +98,12 @@ export function warmPlain(urls: readonly string[], ctx: CanvasRenderingContext2D
   let n = 0;
   for (const u of urls) {
     const e = plain.get(u);
-    if (!e || !e.ok || e.warm) continue;
-    const w = Math.min(4, e.img.naturalWidth || 4), h = Math.min(4, e.img.naturalHeight || 4);
+    const im = e?.ok && !e.warm ? e.img() : null;
+    if (!e || !im) continue;
+    const z = sheetSize(im);
+    const w = Math.min(4, z.w || 4), h = Math.min(4, z.h || 4);
     try {
-      ctx.drawImage(e.img, 0, 0, w, h, 0, 0, w, h);
+      ctx.drawImage(im, 0, 0, w, h, 0, 0, w, h);
       ctx.clearRect(0, 0, w, h);
       e.warm = true;
       n++;

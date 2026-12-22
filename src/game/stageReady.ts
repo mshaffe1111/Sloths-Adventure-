@@ -21,6 +21,7 @@ import { warmStageArt } from './stageArt.ts';
 import { warmBadWater } from './badWaterArt.ts';
 import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
 import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
+import { warmFxCuts } from './bossFx.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
 import { backdropReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
@@ -121,6 +122,9 @@ export async function readyBuiltStage(
   const k = engine.viewNow().k;
   warmStageArt(cfg.worldIndex, k, ctx);
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
+  // (the particles' pieces, each cut from the effects sheet into its own canvas and handed to the graphics now: every stage draws dust and
+  // sparks, and drawn from the whole sheet they cost every frame there was one: bossFx.ts warmFxCuts, ENG-SPIRE2 job 1)
+  const fx = warmFxCuts(ctx);
   // and one more frame: the creatures and pieces on screen draw from their sheets (a clip sheet bakes itself at the size it is drawn),
   // and whatever that frame asks for besides (a creature's clips once its poses are in) is got in and drawn once too
   frame();
@@ -145,7 +149,7 @@ export async function readyBuiltStage(
     await nextFrames(2, 1500);
   }
   const late = pendingSheets();
-  const line = `ready ${cfg.id}: ${keys.length} keys, ${drawn} sheets drawn once, backdrop fits ${fitMB} MB, ${mips} sheets' mipmaps, ${late.length} still loading, ${Math.round(performance.now() - t0)} ms`;
+  const line = `ready ${cfg.id}: ${keys.length} keys, ${drawn} sheets drawn once, backdrop fits ${fitMB} MB, ${mips} sheets' mipmaps, fx cuts ${fx.n} (${Math.round(fx.bytes / 1024)} KB), ${late.length} still loading, ${Math.round(performance.now() - t0)} ms`;
   perfNote(line);
   // (the dev server's console too, for the headless checks)
   if (import.meta.env?.DEV) console.info(line);

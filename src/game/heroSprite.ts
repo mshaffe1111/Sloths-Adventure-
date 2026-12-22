@@ -19,6 +19,7 @@ import { makeTintedCanvas, type Coat } from './heroTint.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { rimFor, rimOn } from './heroRim.ts';
 import { clipPick, heroClipsAreLive, heroClipsLive, pairSway } from './heroClips.ts';
+import type { HeldSheet } from './heldSheet.ts';
 import { drawVineHang } from './heroVine.ts';
 import { drawSwimHero } from './heroSwim.ts';
 import { drawRopeHang } from './heroRope.ts';
@@ -94,15 +95,15 @@ export function warmHeroAtlas() {
 
 // the standard hero's atlas in the reward coat (made once per coat, like the main one)
 const stdTinted: Partial<Record<Coat, HTMLCanvasElement | null>> = {};
-export function stdSheet(img: HTMLImageElement): CanvasImageSource {
+export function stdSheet(img: HeldSheet): CanvasImageSource {
   if (coat === 'none') return img;
   if (stdTinted[coat] === undefined) stdTinted[coat] = makeTintedCanvas(img, coat);
   return stdTinted[coat] ?? img;
 }
 // (a Map, not a WeakMap, so a change of coat can reach every copy; the sheets it is keyed by are the hero's own, kept for good anyway)
-const otherTinted = new Map<HTMLImageElement, Partial<Record<Coat, HTMLCanvasElement | null>>>();
+const otherTinted = new Map<HeldSheet, Partial<Record<Coat, HTMLCanvasElement | null>>>();
 /** any other sheet of the hero's art (the cutscene poses, heroStory.ts) in the reward coat he is wearing, made once per coat */
-export function heroCoatSheet(img: HTMLImageElement): CanvasImageSource {
+export function heroCoatSheet(img: HeldSheet): CanvasImageSource {
   if (coat === 'none') return img;
   let per = otherTinted.get(img);
   if (!per) otherTinted.set(img, (per = {}));
@@ -400,7 +401,7 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
 }
 
 /** draws one frame of the standard hero. It turns and squashes the way the main hero does, so every effect (the flip, the hang, the vine) behaves the same */
-function drawStandard(ctx: CanvasRenderingContext2D, p: PlayerState, time: number, ch: StdChoice, img: HTMLImageElement, clipF?: StdFrame, clipK?: number): boolean {
+function drawStandard(ctx: CanvasRenderingContext2D, p: PlayerState, time: number, ch: StdChoice, img: HeldSheet, clipF?: StdFrame, clipK?: number): boolean {
   const f = clipF ?? stdFrame(ch.name);
   if (!f) return false;
   const k = clipK ?? STD_K;

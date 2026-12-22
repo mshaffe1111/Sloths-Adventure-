@@ -97,6 +97,7 @@ import { DROWSY_MIN, zoneEffect, zoneState } from '../../src/game/zones.ts';
 import { landingNoise } from '../../src/game/heroNoise.ts';
 import { NOISE } from '../../src/game/noise.ts';
 import { FERN } from '../../src/game/fernPiece.ts';
+import { DOOR, type SpireDoor } from '../../src/game/spire/spireDoor.ts';
 import { findRoute } from './route.ts';
 import { markUp } from './markClimb.ts';
 import { FigPush, type FieldView } from './figPush.ts';
@@ -383,6 +384,12 @@ export const STILL_SKILL = { wait: true };
 export const KEEP_SKILL = { fruit: true, hide: true };
 /** KEEP: how far ahead a gatekeeper is his business (px); how long he tries its tree before he gives up (s) */
 const KEEP_BOT = { ahead: 700, tree: 14, walk: 170, spare: 0.4, before: 160 } as const;
+/**
+ * The spire door skill (ENG-49B; src/game/spire/spireDoor.ts; spireDoors.test.ts plants it off -> RED): a door on his route (route.ts
+ * 'door': the mouth to the far mouth, half a turn round): he walks into its mouth and presses Up (the vine rule there: no jump), and the
+ * spire takes him through. Any spire's doors, by their data.
+ */
+export const DOOR_SKILL = { use: true };
 /** how far ahead a spot is gone to (px, from his middle to its middle), and how far behind him it still counts (he stopped a little past it) */
 const STILL_AHEAD = 220;
 const STILL_BEHIND = 70;
@@ -794,7 +801,8 @@ export class SpotMemory {
 
 export interface Pt { x: number; y: number; /** a point along a shimmy rope (route.ts 'rope'): it lies at the ledges' height, in the air over
  *  whatever lies under the rope, so he is followed onto it only while he hangs from it (FIX-22: a kid on a step under 2-2's rope was
- *  followed onto the rope's line and walked off the step toward it) */ rope?: boolean }
+ *  followed onto the rope's line and walked off the step toward it) */ rope?: boolean;
+  /** a spire door's way through (route.ts 'door'): he goes in at its mouth (DOOR_SKILL) */ door?: boolean }
 
 /**
  * Progress along the route: the route's points every ~24 px, and which one he is nearest (looked for near the last one, so a route
@@ -2712,7 +2720,7 @@ export class FirstTimerRun {
       const tower = takesTowerRoute(st, this.sim.p, route.traced) || legsLaid || down ? towerRoutePts(st, this.sim.p) : null;
       this.onTower = !!tower;
       if (route.traced === 'failed' && !tower) route = findRoute(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy'), [], { spurs: PAD_SKILL.outBack });
-      pts = tower ?? (route.traced === 'failed' ? [] : sampleRoute(route).map((s) => ({ x: s.x, y: s.y, ...(s.seg.kind === 'rope' ? { rope: true } : {}) })));
+      pts = tower ?? (route.traced === 'failed' ? [] : sampleRoute(route).map((s) => ({ x: s.x, y: s.y, ...(s.seg.kind === 'rope' ? { rope: true } : {}), ...(s.seg.kind === 'door' ? { door: true } : {}) })));
       // (no route the inspector can trace: the straight line from the spawn to the shrine gives him a way to head, and the run is marked)
       if (!pts.length && st.exitTotemX) {
         this.noRoute = true;
@@ -2799,8 +2807,30 @@ export class FirstTimerRun {
    * read time (takeIn: learned 'double'), a double at a gap wider than one jump on his setting (Easy: a thumb that lets go at about 70%).
    * Before this the bot never doubled at a gap it had not missed, so a tip teaching the second jump could not change what it did.
    */
+  /** the gaps he has missed (the floor he left and the way he went, `id:dir`): which side of the far floor he came down on, the last time */
+  private missed = new Map<string, 'short' | 'over'>();
+  /** a jump over a gap ended under it, at `p`: short of the far floor's far end (into the gap or under that floor), or over it (missed) */
+  private missSide(dir: -1 | 0 | 1, p: { x: number; y: number }): void {
+    if (dir === 0) return;
+    // (by his feet: at the very lip his middle is already past the floor's end)
+    const g = this.ground, from = this.sim.platforms.find((q) => Math.abs(q.y - g.y) <= 8 && g.x >= q.x - LAND_HALF && g.x <= q.x + q.width + LAND_HALF);
+    if (!from || p.y < from.y + 60) return;
+    const lip = dir > 0 ? from.x + from.width : from.x;
+    let far: Platform | null = null, gap = Infinity;
+    for (const q of this.sim.platforms) {
+      if (q === from || Math.abs(q.y - from.y) > 40) continue;
+      const d = dir > 0 ? q.x - lip : lip - (q.x + q.width);
+      if (d >= 5 && d < gap && d < 600) { gap = d; far = q; }
+    }
+    if (far) this.missed.set(`${from.id}:${dir}`, dir * (p.x - (dir > 0 ? far.x + far.width : far.x)) > 0 ? 'over' : 'short');
+  }
   private jumpFor(p: { x: number; y: number }, dir: -1 | 0 | 1, here: Platform | null): 'single' | 'double' {
-    const plan = this.mem.plan(p.x, p.y);
+    // (told of the leaf: a miss is answered by the side it missed on, and remembered by its GAP (missSide): short of the far floor, more next
+    //  time (a double); over it, never more (the gap's own read below). By the spot alone (SpotMemory, 60 px from the take-off) a press late
+    //  off the lip was not found from where he decides the next one, 79 px back, and he took the same single short three times: 4-9 kid
+    //  Normal 14 at the 380 px glide gap, x 27,950; and a miss over got a double, which goes further over. ENG-BOTS2)
+    const side = here && dir !== 0 && this.leafKnown() ? this.missed.get(`${here.id}:${dir}`) : undefined;
+    const plan = side === 'short' ? 'double' : side === 'over' ? 'single' : this.mem.plan(p.x, p.y);
     if (plan === 'double' || !(this.learned.has('double') || this.who.knowsDouble) || !here || dir === 0) return plan;
     const edgeX = dir > 0 ? here.x + here.width : here.x;
     // (SKILLS.boardHop: a log drifting his way across the lip, a step down (river.ts LOG_DROP), is the floor the boarding hop is for
@@ -4075,6 +4105,31 @@ export class FirstTimerRun {
   }
 
   /** STILL_SKILL: a patience spot ahead at his height, not full and not in shade: onto its middle, then no thumb till it is full */
+  /** DOOR_SKILL: the door the route goes through next (within its next 40 points), walked into and taken with Up; null when none is near */
+  private doorPlan(p: PlayerState, side: (d: -1 | 0 | 1) => Pad): Pad | null {
+    if (!DOOR_SKILL.use || !p.grounded) return null;
+    const doors = (this.sim.stage as { spire?: { doors?: SpireDoor[] } }).spire?.doors;
+    if (!doors?.length) return null;
+    const pts = this.prog.pts;
+    let at: { x: number; y: number } | null = null;
+    for (let i = this.prog.cur; i < Math.min(pts.length, this.prog.cur + 40); i++) if (pts[i].door) { at = pts[i]; break; }
+    if (!at) return null;
+    const d = doors.find((q) => q.to !== null && Math.abs(q.x - at!.x) < 2 && q.y === at!.y);
+    if (!d || Math.abs(p.y - d.y) > 2 || Math.abs(p.x - d.x) > 260) return null;
+    if (Math.abs(p.x - d.x) <= DOOR.half - 8) return { up: true };
+    return side(p.x < d.x ? 1 : -1);
+  }
+  /** between his feet and `x` at his height, a gap he cannot walk over: a stretch as wide as his body with nothing within a step to stand on */
+  private gapTo(p: { x: number; y: number }, x: number): boolean {
+    const d = x > p.x ? 1 : -1;
+    let open = 0;
+    for (let u = p.x; (x - u) * d > 0; u += 4 * d) {
+      open = this.floorAt(u, p.y - 26, 58) ? 0 : open + 4;
+      if (open >= 2 * LAND_HALF) return true;
+    }
+    return false;
+  }
+
   private stillPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
     if (!STILL_SKILL.wait) return null;
     const spots: PatienceSpot[] | undefined = this.e.proto?.w4?.patience;
@@ -4095,12 +4150,20 @@ export class FirstTimerRun {
       this.stillAim = null;
       return null;
     }
+    // (a spot across a gap is not one he can walk onto: the way on's own jump takes him over first, and his wait starts there. Walked at
+    //  over the gap, the walk took the steer from a jump he had already decided on and ran him off the lip with no press; the aim, kept
+    //  while he backed out of the zone under it, did it again each time he came back up: 4-9 kid Normal 10, the lip x 5320, the frond's
+    //  ledge 120 px across, three times, rescued. ENG-BOTS2)
+    if (a && p.grounded && this.gapTo(p, (spots[a.i].x0 + spots[a.i].x1) / 2)) {
+      this.stillAim = null;
+      a = null;
+    }
     if (!a) {
       if (!p.grounded) return null;
       const i = spots.findIndex((s, k) => {
         if (this.stillDone.has(k) || w4.spotFull(k) || w4.shaded(k)) return false;
         const ahead = ((s.x0 + s.x1) / 2 - p.x) * fdir;
-        return Math.abs(spotY(s, w4.spot(k)) - p.y) < 26 && ahead > -STILL_BEHIND && ahead < STILL_AHEAD;
+        return Math.abs(spotY(s, w4.spot(k)) - p.y) < 26 && ahead > -STILL_BEHIND && ahead < STILL_AHEAD && !this.gapTo(p, (s.x0 + s.x1) / 2);
       });
       if (i < 0) return null;
       const s = spots[i];
@@ -4428,6 +4491,9 @@ export class FirstTimerRun {
     // a glinting fern ahead (FERN_SKILL): beside it, crouch till its thing is found
     const fn = this.jump ? null : this.fernPlan(p, t, fdir, side);
     if (fn) return fn;
+    // a spire door on his route (DOOR_SKILL): into its mouth, and Up
+    const dp = this.jump ? null : this.doorPlan(p, side);
+    if (dp) return dp;
     // a patience spot ahead (STILL_SKILL): onto it, and still till it is full
     const sp = this.jump ? null : this.stillPlan(p, t, fdir, side);
     if (sp) return sp;
@@ -4729,7 +4795,10 @@ export class FirstTimerRun {
       // (a late press still to come, lateArmed: his thumb is off the glass until it, or the press is no press and the jump is lost)
       // (a plain step down, the floor his fall lands on carrying the way on: no leaf, he falls onto it (SKILLS.leafStepOff, fallsOntoWay))
       const stepDown = SKILLS.leafStepOff && !this.lateArmed && !this.inLift() && this.fallsOntoWay();
-      if (!stepDown && this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = this.leafWant = true;
+      // (nor while the press he has decided on is still on its way, `pending`: it is the same late press. Run a frame past a stone's end,
+      //  the leaf's own flick took his ground jump and his press, a frame later, his air jump: a single flown as a double, over the next
+      //  stone and off on the leaf into the zone, 4-9's crumbling stones, kid Normal 7 at x 8,512, 12, 14, 16, 24, ENG-BOTS2)
+      if (!stepDown && !this.pending && this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = this.leafWant = true;
       return out;
     }
 
@@ -8551,7 +8620,11 @@ export class FirstTimerRun {
         else return { up: true };
       }
       if (b.phase === 'climb') {
-        if (p.climbing) return { up: true };
+        // (he leans to the ledge he is climbing to: with a stick held at the top the vault goes the way it is held (engine.ts, Natural
+        //  Exit A). He walked back to this climb from the ledge's side, and the kid's and the adult's late lift-off re-arms every frame
+        //  (thumbify), so that walk's steer was held all the way up and threw him off the climb's far side, back down to its foot: the
+        //  tower's moves toy, x 4141, three times, rescued; 4-9 kid Normal 8. The steer to the ledge came only after the vault: ENG-BOTS2)
+        if (p.climbing) return { up: true, ...side(b.ledge) };
         b.phase = 'off';
       }
       // (off the top: onto the ledge, then he is back on it and goes on)
@@ -9419,6 +9492,7 @@ export class FirstTimerRun {
           const ok = !putBack && (held || p.y < j.y - 6 || (this.prog.cur > j.cur + 2 && p.y < j.y + 60));
           this.mem.result(j.x, j.y, j.kind, ok);
           if (putBack) this.mem.died(this.ground.x, this.ground.y);
+          if (!ok && !putBack) this.missSide(j.dir, p);
           const hurt = this.harms.length > j.harms;
           this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: t, kind: j.kind, ok: ok && !hurt, hurt, running: j.running, land: ok && p.grounded ? { id: this.e.standingOnId, x: p.x, y: p.y } : undefined, hold: j.hold });
           if (j.stop !== undefined && this.stops[j.stop].ok === undefined) this.stops[j.stop].ok = ok;

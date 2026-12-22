@@ -111,9 +111,12 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     // the game dropped every held input (a new stage): the recogniser forgets what its fingers said, not the fingers, so a thumb still on
     // the glass steers again on its next move (it only speaks when its direction changes; touchGestures.ts restate)
     inputEngine.onCleared = () => G.restate();
+    // (off a climb's top to its one ledge: the thumb's lean from the climb is no push, touchGestures.ts bareTop)
+    inputEngine.onBareTop = (bare) => G.bareTop(bare);
     return () => {
       inputEngine.onFocusLost = null;
       inputEngine.onCleared = null;
+      inputEngine.onBareTop = null;
     };
   }, [G, inputEngine]);
 

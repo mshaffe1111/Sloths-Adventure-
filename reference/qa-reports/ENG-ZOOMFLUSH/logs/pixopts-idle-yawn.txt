@@ -1,0 +1,12 @@
+#808080 | blob default: 0 values differ, max 0
+#808080 | blob premultiply: 0 values differ, max 0
+#808080 | blob no colour conversion: 0 values differ, max 0
+#808080 | blob premultiply none: 294731 values differ, max 1
+#808080 | img element: 0 values differ, max 0
+#808080 | img element premultiply: 0 values differ, max 0
+clear | blob default: 0 values differ, max 0, in fully opaque pixels 0
+clear | blob premultiply: 0 values differ, max 0, in fully opaque pixels 0
+clear | blob no colour conversion: 0 values differ, max 0, in fully opaque pixels 0
+clear | blob premultiply none: 294731 values differ, max 255, in fully opaque pixels 0
+clear | img element: 0 values differ, max 0, in fully opaque pixels 0
+clear | img element premultiply: 0 values differ, max 0, in fully opaque pixels 0

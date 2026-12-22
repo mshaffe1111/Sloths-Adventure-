@@ -67,9 +67,12 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
     inputEngine.onFocusLost = releaseAll;
     // (a new stage dropped every held input: the pad says its push again on its next report, padControl.ts restate)
     inputEngine.onCleared = () => P.restate();
+    // (off a climb's top to its one ledge: the thumb's lean from the climb is no push, padControl.ts bareTop)
+    inputEngine.onBareTop = (bare) => P.bareTop(bare);
     return () => {
       inputEngine.onFocusLost = null;
       inputEngine.onCleared = null;
+      inputEngine.onBareTop = null;
       releaseAll();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
