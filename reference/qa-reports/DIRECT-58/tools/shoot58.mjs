@@ -37,47 +37,39 @@ const SCENES = {
     /** hold the breath: the moon piece's clock put where the FIRST flower is at that moment of it (0 shut), `phase` ahead for another flower */
     const breathe = (t) => h.read((t) => { const m = window.__engine().w5?.moon; if (m) m.t = t; }, t);
     const LIT = setting === 'easy' ? 6 : 4.6;
-    const go = async (name, x, y, { walk = 0, wait = 0, at } = {}) => { await h.stand(x, y + D, 300); if (at !== undefined) await breathe(at); if (walk) await h.key('ArrowRight', walk); if (wait) await h.step(wait); await h.shot(name); };
+    const L = await h.read(async (s) => (await import('/src/game/direct/level58.ts')).LEVEL_58.layouts[0][s], setting);
+    const floors = L.beats.flatMap((b) => b.floors ?? []), topAt = (x, near) => floors.filter((f) => x >= f.x0 && x <= f.x1 && !f.crumble).sort((p, q) => Math.abs(p.y - near) - Math.abs(q.y - near))[0].y - D;
+    const moons = L.beats.flatMap((b, i) => (b.moons ?? []).map((m) => ({ ...m, beat: i + 1 })));
+    const pads = L.beats.flatMap((b) => b.pads ?? []);
+    const go = async (name, x, near, { walk = 0, wait = 0, at } = {}) => { await h.stand(x, topAt(x, near + D) + D, 300); if (at !== undefined) await breathe(at); if (walk) await h.key('ArrowRight', walk); if (wait) await h.step(wait); await h.shot(name); };
     const only = process.env.ONLY?.split(',');
-    const x3 = B[3], x4 = B[4];
+    /** him on the bark by a flower's foot, its own light `t` s into its breath */
+    const by = (n, i, t, o = {}) => { const m = moons.filter((q) => q.beat === n && !q.dark && !q.follow)[i]; const P = setting === 'easy' ? 11 : 8.4; return [m.x - 40 + (o.dx ?? 0), m.floor - D, { at: ((t - (m.phase ?? 0) * P) % P + P) % P, wait: 300 }]; };
+    const dark = moons.find((m) => m.dark);
     const shots = [
       ['1a-rim', async (n) => go(n, 200, 620, { walk: 300 })],
-      ['1b-the-chair-stops', async (n) => go(n, 560, 620, { wait: 5200 })],
-      ['1c-two-roads', async (n) => go(n, 1180, 760, { walk: 200 })],
-      ['1d-bark-steps', async (n) => go(n, 2420, 820, { walk: 100 })],
-      ['2a-shut', async (n) => go(n, 4300, 980, { at: 0.3, wait: 300 })],
-      ['2b-open', async (n) => go(n, 4300, 980, { at: LIT, wait: 300 })],
-      ['3a-arch-light', async (n) => go(n, x3 + 270, 880, { at: LIT, wait: 300 })],
-      ['3b-arch-shade', async (n) => go(n, x3 + 270, 880, { at: 0.3, wait: 300 })],
-      ['3c-dip-shade', async (n) => go(n, x3 + 1834, 890, { at: 0.3, wait: 300 })],
-      ['3d-dip-light', async (n) => go(n, x3 + 1834, 890, { at: LIT, wait: 300 })],
-      ['4a-part', async (n) => go(n, x4 + 280, 1010, { at: LIT, wait: 500 })],
-      ['4b-low-road', async (n) => go(n, x4 + 560, 1130, { at: LIT, wait: 500 })],
-      ['4c-meet', async (n) => go(n, x4 + 1070, 1040, { at: LIT + 2.4, wait: 500 })],
-      ['4d-part-again', async (n) => go(n, x4 + 1360, 1040, { at: LIT + 5.4, wait: 500 })],
-      ['4e-the-middle-flower', async (n) => go(n, M.middle - 150, 1040, { at: LIT + 3.4, wait: 600 })],
-      ['5a-stair-down', async (n) => go(n, B[5] + 300, 1200, { at: LIT, wait: 400 })],
-      ['5b-longest-gap', async (n) => go(n, M.steam - 200, 1250, { at: LIT + 4, wait: 400 })],
-      ['5c-the-shade', async (n) => go(n, M.stump + 60, 1400, { wait: 500 })],
-      ['5d-the-stump-gives', async (n) => go(n, M.stump, 1400, { wait: 2200 })],
-      ['5e-stair-up', async (n) => go(n, M.steam + 230, 1180, { at: 0.4 + (setting === 'easy' ? 5.5 : 4.2), wait: 400 })],
-      ['5f-three-leaves', async (n) => go(n, B[6] - 200 - 260 - 584 - 90, 1190, { wait: 5200 })],
-      ['6a-the-dark-flower', async (n) => go(n, M.dark - 90, 1290, { wait: 400 })],
+      ['1b-two-roads', async (n) => go(n, 1200, 760, { wait: 200 })],
+      ['1c-dip', async (n) => go(n, 2430, 825, { wait: 200 })],
+      ['2-first-breath', async (n) => go(n, 4300, 1070, { at: LIT, wait: 300 })],
+      ['3a-arch', async (n) => go(n, ...by(3, 0, LIT))],
+      ['3b-dip', async (n) => go(n, ...by(3, 1, 0.4))],
+      ['4a-part', async (n) => go(n, B[4] + 290, 1010, { at: LIT, wait: 400 })],
+      ['4b-middle-flower', async (n) => go(n, M.middle - 150, 1040, { at: LIT + 3.4, wait: 400 })],
+      ['5a-over-the-shade', async (n) => go(n, ...by(5, 0, LIT))],
+      ['5b-the-steam', async (n) => go(n, M.steam - 160, 1100, { wait: 400 })],
+      ['5c-the-shade', async (n) => go(n, M.stump + 120, 1330, { wait: 500 })],
+      ['5d-the-leaves', async (n) => go(n, pads[0].at[0].x - 110, 1070, { wait: 5200 })],
+      ['6a-the-dark-flower', async (n) => go(n, M.dark - 60, 1290, { wait: 400 })],
       ['6b-the-small-light', async (n) => go(n, M.dark + 170, 1290, { wait: 1700 })],
       ['6c-three-steps', async (n) => { await h.step(2600); await h.shot(n); }],
-      ['7a-the-wave', async (n) => go(n, B[7] + 290, 1120, { at: LIT, wait: 300 })],
-      ['7b-on-the-islet', async (n) => go(n, B[7] + 340 + 754 + 55, 1008, { at: LIT + 3.6, wait: 300 })],
-      ['7c-five-leaves', async (n) => go(n, B[7] + 340 + 754 + 110 + 584 + 110 + 584 + 340 + 200, 890, { wait: 5600 })],
-      ['7d-the-stair', async (n) => go(n, B[8] - 340 - 584 - 110 - 584 - 110 - 754 - 60, 740, { at: LIT, wait: 300 })],
-      ['7e-let-it-go', async (n) => go(n, B[8] - 340 - 584 - 55, 538, { at: 0.3 + 2.2, wait: 300 })],
-      ['8a-the-place', async (n) => go(n, M.carving - 230, 395, { walk: 500, wait: 300 })],
-      ['8b-the-carving', async (n) => go(n, M.carving + 90, 435, { wait: 900 })],
-      ['8c-the-great-flower', async (n) => go(n, M.flower - 170, 380, { wait: 1800 })],
-      ['9a-he-looks', async (n) => { await go(n, M.lip - 40, 380, { wait: 200 }); }],
-      ['9b-he-turns', async (n) => { await h.key('ArrowRight', 900); await h.shot(n); }],
-      ['9c-it-follows', async (n) => { await h.key('ArrowRight', 2400); await h.shot(n); }],
-      ['9d-he-stops', async (n) => { await h.step(2500); await h.shot(n); }],
-      ['9e-the-stairs', async (n) => { await h.key('ArrowRight', 4200); await h.shot(n); }],
+      ['7a-the-wave', async (n) => go(n, ...by(7, 0, LIT))],
+      ['7b-the-crux', async (n) => go(n, pads[1].at[0].x - 110, 890, { wait: 5600 })],
+      ['7c-let-it-go', async (n) => go(n, ...by(7, 4, LIT + 2.6, { dx: 40 }))],
+      ['8a-the-place', async (n) => go(n, M.carving - 230, 443, { walk: 400, wait: 300 })],
+      ['8b-the-great-flower', async (n) => go(n, M.flower - 200, 428, { wait: 1800 })],
+      ['9a-he-looks', async (n) => go(n, M.lip - 40, 428, { wait: 200 })],
+      ['9b-it-follows', async (n) => { await h.key('ArrowRight', 2600); await h.shot(n); }],
+      ['9c-the-stairs', async (n) => { await h.key('ArrowRight', 4600); await h.shot(n); }],
     ];
     for (const [n, f] of shots) if (!only || only.some((o) => n.startsWith(o))) await f(n);
   },
