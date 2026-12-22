@@ -391,6 +391,9 @@ export interface TickEnv {
   nearGoal?(): boolean;
   /** he is at the way out of the one-screen room he is in: its lines do not go up now (GuideLine.room) */
   roomDoor?: boolean;
+  /** the place of a level of rooms he is in now: a line said for another never starts here. (The word that he has left one comes with the lines, a frame
+   *  or two after he has: 5-9's joke went up for ten frames in the next room; the lead, 12-22) */
+  room?: number;
 }
 
 /**
@@ -474,6 +477,9 @@ export function hushAll(queue: GuideQueue, v: { hushAll?: boolean }, now: number
   if (v.hushAll) queue.clear(() => true, now, true);
 }
 
+
+/** a room's line may not go up now: he is in another room, or at this one's door (GuideLine.room) */
+const roomShut = (l: GuideLine, env: TickEnv): boolean => l.room !== undefined && (!!env.roomDoor || (env.room !== undefined && env.room !== l.room));
 export class GuideQueue {
   /** `calm`: Dot toned down (CALM); `gapMs`: the least time from one line's start to the next's (Tips: TIPS_GAP_MS) */
   constructor(readonly calm = false, public gapMs: number = CALM.gapMs) {}
@@ -677,7 +683,7 @@ export class GuideQueue {
       if (cur.line.hazard && x.back) continue;
       if (!w || rank(x.line) > rank(w.line) || (rank(x.line) === rank(w.line) && x.seq < w.seq)) w = x;
     }
-    return !!w && !(env.roomDoor && w.line.room !== undefined) && this.takeOver(w, now, env);
+    return !!w && !roomShut(w.line, env) && this.takeOver(w, now, env);
   }
   /** the line waiting `w` takes the place of the card up, which comes back as its kind does (ownCutIn, thingCutIn) */
   private takeOver(w: Waiting, now: number, env: TickEnv): boolean {
@@ -1233,7 +1239,7 @@ export class GuideQueue {
    *  urgent; (calm) not in the stage's first seconds, and the gaps and the busy limit between lines. tick starts it by this; a card read
    *  in full gives way to it by this too (ENG-MUST (B)) */
   private mayStart(b: Waiting, now: number, env: TickEnv): boolean {
-    if (env.hold || (env.roomDoor && b.line.room !== undefined)) return false;
+    if (env.hold || roomShut(b.line, env)) return false;
     // (ENG-DOTQ: a repeat, a general line said before, does not start with the level's own line due a blink away ahead: it would be cut
     //  at once. It waits and comes after that line)
     if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;
