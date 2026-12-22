@@ -28,9 +28,9 @@ import {
   drawPennant, drawPiece, drawPinkBell, drawShrineArt, drawSilkSheet, drawSleepyOnPokey, drawSteam, drawTeaTable, drawTeapot, drawThread,
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
-import { lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
-import { drawLightRow } from './w5LightLook.ts';
-import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
+import { LIGHT_KIND, lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
+import { drawLightBehind, drawLightRow, lightSnow } from './w5LightLook.ts';
+import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, w5Width, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import { ChairsPlay } from './w5ChairsPlay.ts'; // ENG-W5C
 import { drawLapThreads, SEAT_SINK } from './w5ChairsLook.ts'; // ENG-W5C
@@ -42,6 +42,11 @@ import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
 import { W5Pads, type PadsHost } from './w5Pads.ts';
 import { drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
+// (ENG-W5D: the feast at bug size)
+import { FeastPlay } from './w5Feast.ts';
+import { drawFeastBack, drawFeastFar, drawFeastFront, drawFeastGround, warmFeast } from './w5FeastLook.ts';
+import { viewRect } from './artKit.ts';
+const feastView = { x0: 0, x1: 0, y0: 0, y1: 0 };
 
 /** what the engine lends World 5 each frame */
 export interface W5Host {
@@ -63,6 +68,8 @@ export interface W5Host {
   swing: number;
   /** a Dot line, once per stage (`key` remembers it) */
   tip(key: string, text: string, seconds: number): void;
+  /** (ENG-W5D) a story line for this very moment, by its speaker, once per stage (the sniffs) */
+  say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number): void;
   /** the warning on screen has had its moment (the wrap came): take it down, so the next line need not wait behind it */
   clearTip?(): void;
   /** take Dot's line down now only if it is still this one (the wiggle card, the frame he stands free) */
@@ -79,7 +86,7 @@ export interface W5Host {
   rescue?(): void;
   /** a cake was eaten (World 5's cake record) */
   ate?(): void;
-  /** (ENG-W5E) the web's notes for the hum's voices, and a moment of play a story line can wait on (w5Pads.ts PadsHost) */
+  /** (ENG-W5E) the web's notes for the hum's voices, and a moment of play a story line can wait on (w5Pads.ts PadsHost; ENG-LIGHT's too) */
   notes?: PadsHost['notes'];
   moment?: PadsHost['moment'];
 }
@@ -214,9 +221,14 @@ export class W5Play {
   /** (ENG-W5E) 5-4's musical web: its leaves, silk lines, far bell and the spider who bows (w5Pads.ts); null where none is laid */
   readonly web: W5Pads | null = null;
 
+  /** ENG-W5D: the feast's run (w5Feast.ts): its state, its rules and its restartRoom; null on a stage that lays none */
+  readonly feast: FeastPlay | null;
+
   constructor(private readonly w5: W5Extras, platforms: Platform[], vines: Vine[]) {
     if (w5.web) this.web = new W5Pads(w5.web, platforms, vines.reduce((m, v) => Math.max(m, v.id), 0) + 1, W5_TEACH);
     if (w5.web?.bow) warmW5Spider();
+    this.feast = w5.feast ? new FeastPlay(w5.feast, platforms) : null; // (ENG-W5D)
+    if (this.feast) warmFeast();
     this.silkLines = vines.filter((v) => v.silk);
     this.eaten = (w5.cakes ?? []).map(() => false);
     this.butlers = (w5.butlers ?? []).map(() => newButler());
@@ -321,6 +333,7 @@ export class W5Play {
     this.tugAt = -99;
     this.chairs?.calm(); // ENG-W5C
     // (the Seamstress back to her knitting)
+    this.feast?.letGo(); // (ENG-W5D)
   }
 
   /** a spider whose gate is shut (asleep, or crouching to rush): the engine leaves it standing, harmless, for this frame */
@@ -454,7 +467,11 @@ export class W5Play {
 
     // the firefly: once, the first time he reaches its x (drawn at the screen's left edge: drawLight)
     // (ENG-LIGHT: and its moment has come, where its row waits for one)
-    if (w5.light) this.lightSt = this.lightSt ? stepLight(w5.light, this.lightSt, p.x, dt) : newLight(w5.light, p.x);
+    if (w5.light) {
+      const was = this.lightSt;
+      this.lightSt = was ? stepLight(w5.light, was, p.x, dt) : newLight(w5.light, p.x);
+      if (this.lightSt.seen !== was?.seen) for (const m of this.lightSt.seen) h.moment?.(m);
+    }
     if (w5.firefly && this.fireflyAt < 0 && p.x >= w5.firefly.x && (!w5.firefly.when || this.moment(w5.firefly.when))) this.fireflyAt = h.t;
 
     // the shy orchids: closing as he passes, open again behind him (dressing only)
@@ -471,7 +488,7 @@ export class W5Play {
       const onSeat = (seatOut(st) && p.grounded && mid >= sp.x0 - 6 && mid <= sp.x1 + 6 && Math.abs(feet - sp.y) <= 3) || (this.soft.phase !== 'free' && !!this.seat && this.seat.span.y === sp.y && this.seat.span.x0 === sp.x0);
       if (onSeat && p.grounded) this.onTrolleySeat = true;
       p.noShadow = this.onTrolleySeat || undefined;
-      const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat }, dt);
+      const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat, seen: ahead(st.x + TROLLEY.w / 2, tr.y, TROLLEY.meet) }, dt);
       this.trolleySt[i] = r.s;
       if (onTop && r.dx) p.x += r.dx;
       const seen = Math.abs(r.s.x - p.x) < 700;
@@ -694,6 +711,7 @@ export class W5Play {
     }
     this.stepSilks(h);
     this.web?.step(h, dt); // (ENG-W5E)
+    this.feast?.step(dt, h); // (ENG-W5D)
     this.veil = this.sleepy > 0 ? 0.55 * Math.min(1, this.sleepy) : 0;
     return { speed: sleepySpeed(this.sleepy), pull: this.pull };
   }
@@ -793,12 +811,15 @@ export class W5Play {
   drawBack(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number }) {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
+    if (this.feast) { const v = viewRect(ctx, feastView, 4); drawFeastGround(ctx, this.feast, v); drawFeastBack(ctx, this.feast, v); } // (ENG-W5D)
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
     });
     this.drawShy(ctx, vis);
     if (this.web) drawPadsBack(ctx, this.web, t, view); // (ENG-W5E)
+    // (ENG-LIGHT: the lamps, lanterns and candles themselves; their light is laid over the world in drawLight)
+    for (const q of w5.lights ?? []) if (vis(q.x, 100)) drawW5(ctx, LIGHT_KIND[q.kind].piece, q.x, q.y + 2, w5Width(LIGHT_KIND[q.kind].piece, LIGHT_KIND[q.kind].h));
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
     for (const pr of w5.props ?? []) if (vis(pr.x, 100)) drawW5b(ctx, PROP_PIECE(pr), pr.x, pr.y + (HOP_PROP[pr.kind].soft ? SOFT_SINK : 1), { flip: !!pr.flip });
     for (const d of w5.beds ?? []) if (vis(d.x, 200)) drawW5b(ctx, d.piece as W5BPiece, d.x, d.y + SOFT_SINK);
@@ -888,6 +909,7 @@ export class W5Play {
     const w5 = this.w5;
     const p = this.player;
     for (const d of w5.decor ?? []) if (d.front && d.x > view.x0 - d.w && d.x < view.x1 + d.w) this.decor(ctx, d, t);
+    if (this.feast) drawFeastFront(ctx, this.feast, p); // (ENG-W5D)
     // SAT ON SOFT (the lead's ruling 12-22, ENG-W5C; it replaced the silk wrap that hid him): he is SEEN, sunk in, his face clear; the Queen's
     // threads creep over his lap and snap one by one as he wiggles. In a polite chair or a dining seat its cushion's front is over his feet
     if (p && this.soft.phase !== 'free') {
@@ -939,6 +961,19 @@ export class W5Play {
    * soil band (BUILD-24c, the pair of World 2's weather petals: scenery.ts renderDrift)
    */
   drawDrift(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0: number; y1: number }) {
+    if (this.feast) drawFeastFar(ctx, this.feast, view); // (ENG-W5D)
+    // (ENG-LIGHT: in the moonlight they come down slow as snow, hardly turning)
+    const lit = this.lightView, snow = lit ? lightSnow(lit) : 0;
+    if (snow > 0.02) {
+      const vw = view.x1 - view.x0, vh = view.y1 - view.y0, wrap = (v: number, n: number) => ((v % n) + n) % n;
+      ctx.save();
+      for (let i = 0; i < 18; i++) {
+        const x = view.x0 + wrap(i * 173.3 - view.x0 * 0.9 + t * 5, vw + 80) - 40 + Math.sin(t * 0.5 + i) * 16;
+        const y = view.y0 + wrap(i * 97.1 - view.y0 * 0.9 + t * (13 + (i % 4) * 3), vh + 80) - 40;
+        drawPetal(ctx, i * 0.137, x, y, 10 + (i % 3) * 3, t * 0.35 + i, Math.cos(t * 0.4 + i * 2), 0.9 * snow);
+      }
+      ctx.restore();
+    }
     if (this.w5.petals) {
       const vw = view.x1 - view.x0, vh = view.y1 - view.y0;
       ctx.save();
@@ -982,10 +1017,16 @@ export class W5Play {
     void t;
   }
 
-  /** the light of the stage (screen space, after the world is drawn) */
-  drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
+  /** (ENG-LIGHT) a light row's sun or moon in the sky (screen space, after the backdrop, before the world) */
+  drawSky(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
     const row = this.lightView;
-    if (row) drawLightRow(ctx, vw, vh, row, t);
+    if (row) drawLightBehind(ctx, vw, vh, row, t);
+  }
+
+  /** the light of the stage (screen space, after the world is drawn) */
+  drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number, cam?: { x: number; y: number }) {
+    const row = this.lightView;
+    if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam);
     else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;
