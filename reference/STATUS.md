@@ -71,9 +71,9 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
 - His handoff doc (artifact Y664eSHsuhSWhwQAq52pVa) still says 0.10.7 under "Where we are today": brought current when 0.10.17 ships.
 
 ## Lanes at 8:33 PM (sessions listed, none blocked)
-- ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot dce35d3da (jobs 1-2 end at 7dac58ae2, job 3's code 81a959816): the tower's foot, the look
-  down and the wall drawn from one tile, ALL THREE PICTURES ACCEPTED. Lock 102/102 on jobs 1-2, 108/108 to the shrine (REPORTED). Strict frames
-  upright 0.69x of 4-3, bar 1.2x, PASS; sideways due 8:38 PM. Job 4 running: sky through the crown's foot at the join. Stop 10:15 PM.
+- ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot 77bac77b2 (code 553a168b8): DONE, STOPPED 8:54 PM. Four pictures accepted. REPORTED: lock
+  102/102, 76 touched files 472 pass with 2 fail (the bot's two, fixed on t-eng-bots2), drawcheck 4-9 PASS, strict frames PASS both shapes.
+  NOT FINISHED by it: src/game/gen2/game.test.ts (stopped at 9 min).
 - ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base ef96c96e9 (code db9332a54): every 5-1 piece ACCEPTED (trolley and its hold PLAYED by the lead,
   the props' stills shot by the lead). Whole bar running once on db9332a54. Stop 9:45 PM. Then 5-1's pieces are frozen.
 - ENG-BOTS2 session_01FhBbYKV1CuNMchJiHNsqq3, t-eng-bots2 4547ea988: four fixes to the pretend player, READ and accepted as code; 4-9 kid + adult
@@ -136,3 +136,5 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
   secrets are being checked one by one. Its commits go on t-eng-bots2, after the bot's report (its session may push only there), not on t-eng-vault.
 - 8:40 PM: 4-9's crown join (job 4, 553a168b8) ACCEPTED by the lead: no sky through it at 8 turns, stripes gone. Strict sideways 0.48x of 4-3, PASS
   (REPORTED). Paint list: the crown's lowest stone has no outline along its foot at two turns. ENG-SPIREFOOT is on its final lock and tests.
+- 8:55 PM: ENG-SPIREFOOT closed. THE LEAD'S OWN RUN started: 553a168b8 + 4547ea988 joined in a scratch copy (no conflicts, tsc 0), the whole suite as
+  GitHub runs it, six shards one after another, to find any red tonight. Not the release's run: that is taken once on the head that ships.
