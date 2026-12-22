@@ -7,7 +7,8 @@
  * in the game (World 5's trunk, orchids and teapot, the kit's basket and rope), each at the size the piece needs beside Pokey (89 px).
  * Baked once where it is re-coloured or cut; nothing here makes a gradient or a filter per frame.
  */
-import { drawFx, fxFrame } from './bossFx.ts';
+import { drawFx, fxFrame, warmBossFx } from './bossFx.ts';
+import { GLIDE } from './glide.ts';
 import { drawKitArt, kitArtReady } from './puzzleArt.ts';
 import { layRope, ropeKitImage, warmRopeKit } from './ropeArt.ts';
 import { ROPE_KIT } from './ropeKitData.ts';
@@ -37,6 +38,7 @@ export function warmDareArt(): void {
   w5ArtReady();
   kitArtReady();
   warmRopeKit();
+  warmBossFx();
 }
 
 // ───────────────────────────── baked stand-ins ─────────────────────────────
@@ -162,6 +164,56 @@ function steamBillow(): HTMLCanvasElement | null {
     g.drawImage(puff, x - r, y - r, 2 * r, 2 * r);
   }
   baked.set('billow', c);
+  return c;
+}
+/** a rising curl's canvas (px) and its width in the world */
+const CURL = { cw: 132, ch: 300, w: 58 } as const;
+/** how far a rising curl has turned from straight up (rad) at `u` of its length: it leans, leans back, then rolls over into its hook */
+const curlTurn = (u: number): number => 0.34 * Math.cos(u * 8.5) * (1 - u) + (u > 0.52 ? 6.4 * ((u - 0.52) / 0.48) ** 1.5 : 0);
+/**
+ * RISING AIR, baked once: a curl of the painted wind (the gust strip's own top stroke, the wind World 4 taught him), bent to climb and roll over at its
+ * head, in a warm brown-grey that shows on a gold sky with a pale lit side that shows by moonlight, fading at its foot (the lead, 12-22: on gold he must see at a glance that air
+ * rises there, by its movement, not by more white)
+ */
+function steamCurl(): HTMLCanvasElement | null {
+  const had = baked.get('curl');
+  if (had) return had;
+  if (typeof document === 'undefined') return null;
+  const strip = document.createElement('canvas'), c = document.createElement('canvas');
+  strip.width = 640;
+  strip.height = 127;
+  c.width = CURL.cw;
+  c.height = CURL.ch;
+  const s = strip.getContext('2d'), g = c.getContext('2d');
+  if (!s || !g || !drawFx(s, 'gust', 0, 0, 640, { ax: 0, ay: 0 })) return null;
+  // (the curl's line, walked from its foot and fitted to the canvas)
+  const n = 316, pts: Array<{ x: number; y: number; a: number }> = [];
+  for (let i = 0, x = 0, y = 0; i <= n; i++) {
+    const a = curlTurn(i / n);
+    pts.push({ x, y, a });
+    x += Math.sin(a);
+    y -= Math.cos(a);
+  }
+  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y), l = Math.min(...xs), t = Math.min(...ys), edge = 9;
+  const k = Math.min((CURL.cw - 2 * edge) / (Math.max(...xs) - l), (CURL.ch - 2 * edge) / (Math.max(...ys) - t));
+  const left = (CURL.cw - k * (Math.max(...xs) - l)) / 2;
+  // (the shaded stroke, then the lit one, finer, on its upper left)
+  for (const [tone, off, thick] of [['#80614f', 1, 25], ['rgba(255,246,234,0.72)', -2.5, 9]] as const) {
+    s.globalCompositeOperation = 'source-in';
+    s.fillStyle = tone;
+    s.fillRect(0, 0, 640, 127);
+    pts.forEach((p, i) => {
+      // (the painted stroke's own bow taken out, column by column: its middle runs from 36 px down at its ends to 5 at its crown)
+      const col = 2 + i * 2, mid = 5.5 + 31 * (Math.abs(col - 310) / 310) ** 2.6;
+      g.save();
+      g.translate(left + (p.x - l) * k + off, edge + (p.y - t) * k + off);
+      g.rotate(p.a - Math.PI / 2);
+      g.globalAlpha = Math.min(1, i / 70);
+      g.drawImage(strip, col - 1, Math.max(0, mid - 8), 2, 16, -k * 0.6, -thick / 2, k * 1.6, thick);
+      g.restore();
+    });
+  }
+  baked.set('curl', c);
   return c;
 }
 /** the kit's painted rope, ten tiles in one strip, so a long rope is one or two draws */
@@ -296,11 +348,26 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
       ctx.drawImage(body, s.x - (PLUME.cw / 2) * kx + sway * 0.5, tip - (PLUME.ch - PLUME.foot) * ky, PLUME.cw * kx, PLUME.ch * ky);
       ctx.restore();
     }
-    const billow = steamBillow(), n = a.phase === 'thin' || a.phase === 'sink' ? 8 : 12;
+    const billow = steamBillow(), n = a.phase === 'thin' || a.phase === 'sink' ? 5 : 8;
     for (let i = 0; i < n; i++) {
       const v = (t * 0.32 + i / n) % 1, half = plumeHalf(v) * w, lane = (((i * 5) % 9) - 4) / 4;
       const size = Math.max(26, half * 1.3) * (1 + 0.22 * Math.sin(i * 2.7));
       stamp(ctx, billow, s.x + lane * Math.max(0, half - size * 0.26) + Math.sin(t * 1.6 + i * 1.9) * 8 * v + sway * v, tip - (span + 10) * v, size, { mid: true, rot: Math.sin(i * 4.1 + t * 0.5) * 0.5, alpha: a.k * 0.6 * Math.min(1, 0.3 + v * 12) * plumeThick(v) });
+    }
+    // (RISING AIR: a few curls climbing it at the very speed the lift carries him, from the spout to where the lift ends now, and no higher, up
+    //  its two sides, clear of him as he rides and of the petals hung in its middle. Their path is the pot's tallest, so a column that swells or eases never makes one jump)
+    const curl = steamCurl(), run = s.floor - s.high, tall = (CURL.w * CURL.ch) / CURL.cw;
+    for (let i = 0; i < 4; i++) {
+      const up = (t * GLIDE.liftMax + (i * run) / 4) % run, y = s.floor - up, room = y - a.top, side = i % 2 ? 1 : -1;
+      // (it unrolls out of the spout, its foot there till it is whole, and then climbs free)
+      const size = Math.min(1, (tip + 6 - y) / tall), near = Math.min(1, size * 2.5);
+      if (size <= 0.1 || room <= 0) continue;
+      ctx.save();
+      ctx.translate(s.x + side * w * (i < 2 ? 0.37 : 0.28) * (0.3 * size + 0.7 * Math.max(0, Math.min(1, (tip + 6 - y - tall) / 80))), y);
+      ctx.scale(side * size, size);
+      ctx.globalAlpha *= 0.8 * a.k * near * Math.min(1, room / 70);
+      if (curl) ctx.drawImage(curl, -CURL.w / 2, 0, CURL.w, tall);
+      ctx.restore();
     }
     // (and off its head two breaths curling away to nothing: it goes on as air)
     for (let i = 0; i < 2; i++) {
