@@ -101,11 +101,11 @@ test('the maker refuses every bad row, by name', () => {
     [/every pad needs its note/, pads((at) => { delete at[1].n; })],
     [/higher than pad 1 but its note is lower/, pads((at) => { at[0].n = 5; })],
     [/pad 2 is 200 across/, pads((at) => { at[1].x = at[0].x + 200; })],
-    [/pad 2 is 150 across and 95 up/, pads((at) => { at[1].y -= 60; })],
+    [/pad 2 is 150 across and 115 up/, pads((at) => { at[1].y -= 60; })],
     [/nothing to come from/, pads((at) => { at.forEach((a) => { a.x += 100; }); })],
     [/nothing to go to/, pads((_at, _r, b) => { b[2].floors![0].x0 += 150; })],
     [/more than two pads open at once/, pads((at) => { at[1].with = true; at[2].with = true; })],
-    [/a floor in its space/, pads((_at, _r, b) => { b[1].floors!.push({ x0: 1200, x1: 1260, y: 820, thin: 20 }); })],
+    [/a floor in its space/, pads((_at, _r, b) => { b[1].floors!.push({ x0: 1200, x1: 1260, y: 760, thin: 20 }); })],
     [/echoes 'nobody'/, pads((_at, r) => { r.echo = 'nobody'; })],
     [/silk line 'none' is not laid/, pads((_at, r) => { r.ring = { line: 'none' }; })],
     [/a second group with this id/, pads((_at, r, b) => { b[1].pads!.push(structuredClone(r)); })],
@@ -116,12 +116,46 @@ test('the maker refuses every bad row, by name', () => {
     [/no floor within 320 px under its foot/, laid(silkToyLayout('normal'), (b) => { b[1].silkLines![0].bottom = 660; })],
     [/one hop could catch either/, laid(silkToyLayout('normal'), (b) => { b[1].silkLines![0].x = 1170; })],
     [/a second bowing spider/, laid(ringToyLayout('normal'), (b) => { b[0].bow = { x: 500, floor: 900 }; })],
-    [/no quiet bark under it/, laid(ringToyLayout('normal'), (b) => { b[2].bow = { x: 1400, floor: 850 }; })],
+    [/no quiet bark under it/, laid(ringToyLayout('normal'), (b) => { b[2].bow = { x: 1400, floor: 730 }; })],
   ];
   for (const [why, lay] of bad) assert.throws(lay, why);
   assert.doesNotThrow(laid(padsToyLayout('normal'), () => {}));
   // (the folding rule stands in the maker's own words)
   planted(PADS as { fold: number }, { fold: 0.7 }, () => assert.throws(laid(padsToyLayout('normal'), () => {}), /always fold in walking order/));
+});
+
+test('A SHUT WEB CANNOT BE FLOWN OVER: a level web is refused at any width an upright phone can show, and says how high its far bark must stand; 5-4\'s own webs, 553, 600 and 602 across and 85 up, are laid', () => {
+  // (a song of `n` leaves climbing `up` in all, `gap` from lip to lip)
+  const web = (gap: number, up: number, n: number) => () => {
+    const lip = 1000, dx = Math.min(gap - 66 - 68, 440) / (n - 1);
+    const at = Array.from({ length: n }, (_, k) => ({ x: Math.round(lip + 66 + k * dx), y: Math.round(900 - (up * (k + 1)) / (n + 1)), n: k, ...(k === 3 && n > 5 ? { with: true as const, n: k } : {}) }));
+    const L: DirectLayout = {
+      width: 3000, height: 1500, spawn: { x: 160, floor: 900 }, exit: { x: 2700, floor: 900 - up },
+      beats: [{ name: 'a web', x0: 0, x1: 3000, floors: [{ x0: 0, x1: lip, y: 900 }, { x0: lip + gap, x1: 3000, y: 900 - up }], flags: [{ x: 700, floor: 900 }], pads: [{ id: 'w', at }] }],
+    };
+    return layDirect(threadFixtureLevel(PADS_TOY), L, 'normal');
+  };
+  for (const [gap, n] of [[434, 3], [452, 3], [566, 5], [600, 6]]) assert.throws(web(gap, 0, n), /shut, it can be flown over: a double jump and the held leaf carry him 693 px .*its far bark at least \d+ px over the near one/, `${gap}, level`);
+  assert.throws(web(566, 40, 5), /flown over/);
+  for (const [gap, n] of [[553, 4], [600, 6], [602, 5]]) assert.doesNotThrow(web(gap, 85, n), `5-4's ${gap}, 85 up`);
+});
+
+test('A ROOM\'S DOOR IS ITS FLAG: a group, going left, over nothing: laid inside a room; the same one outside a room, or half out of it, is refused', () => {
+  const left = (rooms: Array<{ x0: number; x1: number; top: number; bottom: number }>) => () => {
+    // (he comes from the bark on the right, and walks the leaves to the left)
+    const L: DirectLayout = {
+      width: 2400, height: 1500, spawn: { x: 1900, floor: 900 }, exit: { x: 200, floor: 730 },
+      beats: [{
+        name: 'a room', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 720, y: 730 }, { x0: 1166, x1: 2400, y: 900 }],
+        pads: [{ id: 'west', at: [{ x: 1100, y: 850, n: 0 }, { x: 950, y: 795, n: 2 }, { x: 800, y: 740, n: 4 }] }], ...{ rooms },
+      } as Beat],
+    };
+    return layDirect(threadFixtureLevel(PADS_TOY), L, 'normal') as unknown as { proto: { w5: { web: W5Web } } };
+  };
+  const st = left([{ x0: 500, x1: 1400, top: 400, bottom: 1100 }])();
+  assert.equal(st.proto.w5.web.groups![0].dir, -1);
+  for (const easy of [false, true]) assert.deepEqual(walkFaults(st.proto.w5.web.groups![0], easy), []);
+  for (const rooms of [[], [{ x0: 900, x1: 1400, top: 400, bottom: 1100 }], [{ x0: 500, x1: 1400, top: 1000, bottom: 1400 }]]) assert.throws(left(rooms), /pads 'west': nothing under it, and no flag within 900 px/, JSON.stringify(rooms));
 });
 
 test('the spider comes down once, never within its shy distance of him, bows, and goes; he walks at it: it goes up at once', () => {
@@ -150,7 +184,7 @@ function rig(id: string, easy = false) {
   const notes: string[] = [];
   const h = { t: 0, player: him, easy, tip: () => {}, notes: (q: ReadonlyArray<{ g: number; kind: string; step: number }>) => { for (const c of q) notes.push(`${(c.g - h.t).toFixed(2)} ${c.kind} ${c.step}`); }, moment: () => {} };
   const frame = () => { h.t += DT; w.step(h as unknown as PadsHost, DT); };
-  const shows = () => JSON.stringify([w.st, w.silkSt, w.bowSt, w.ripples, (web.groups ?? []).flatMap((g, i) => g.pads.map((p, k) => [w.at(i, k), platforms.find((q) => q.id === p.plat)!.broken])), w.vines.map((v) => [v.bottomY, v.off, v.slip!.thin])]);
+  const shows = () => JSON.stringify([w.st, w.silkSt, w.bowSt, w.look, w.ripples, (web.groups ?? []).flatMap((g, i) => g.pads.map((p, k) => [w.at(i, k), platforms.find((q) => q.id === p.plat)!.broken])), w.vines.map((v) => [v.bottomY, v.off, v.slip!.thin])]);
   return { w, web, him, h, notes, frame, shows };
 }
 
@@ -161,7 +195,7 @@ test('ROOM-RESTART: one maker, the same state every time', () => {
   assert.deepEqual(newBow(), newBow());
 });
 
-for (const [id, x, y, bow] of [[PADS_TOY, THREE.lip - 24, 900, false], [RING_TOY, 790, 890, false], [RING_TOY, 1850, 850, true], [SILK_TOY, 1250, 860, false]] as const) {
+for (const [id, x, y, bow] of [[PADS_TOY, THREE.lip - 24, 900, false], [RING_TOY, 790, 890, false], [RING_TOY, 1850, 730, true], [SILK_TOY, 1250, 860, false]] as const) {
   for (const easy of [false, true]) test(`ROOM-RESTART ${id}${bow ? ' the bow' : ''} (${easy ? 'Easy' : 'Normal'}): restarted in the middle of it, it is a fresh start, frame by frame, for 10 s, and its tune begins at its first note`, () => {
     const play = (r: ReturnType<typeof rig>, n: number, keep: string[] | null) => {
       for (let i = 0; i < n; i++) {
@@ -175,7 +209,7 @@ for (const [id, x, y, bow] of [[PADS_TOY, THREE.lip - 24, 900, false], [RING_TOY
     const fresh = rig(id, easy), again = rig(id, easy), a: string[] = [], b: string[] = [];
     play(fresh, 300, a);
     play(again, 97, null);
-    again.w.restartRoom({ x0: 0, x1: 4000, y0: 0, y1: 2000 }, again.h.t, again.him as never);
+    again.w.restartRoom({ x0: 0, x1: 4000, y0: 0, y1: 2000 }, again.h.t);
     assert.ok(!again.him.isVineSwinging, 'and it lets go of him');
     again.notes.length = 0;
     play(again, 300, b);
@@ -197,6 +231,27 @@ test('a restart leaves alone what is outside its box', () => {
   r.w.restartRoom({ x0: 5000, x1: 6000, y0: 0, y1: 2000 }, r.h.t);
   assert.equal(r.shows(), was);
   assert.ok(r.w.st[0].on && r.w.st[0].t > 1);
+});
+
+test('a room he is not in, held at its first moment by a restart every frame: it stands still, and nothing of his changes, frame by frame; planted (his own things reset with it): RED', () => {
+  const trace = (hold: 'none' | 'held' | 'planted') => {
+    const r = rig('5-72'), g = r.web.groups![0], out: string[] = [], T = r.w.timesOf(0);
+    const far = r.web.groups![3].pads, box = { x0: far[0].x - 200, x1: far[5].x + 200, y0: 0, y1: 1500 };
+    for (let i = 0; i < 300; i++) {
+      // (he stands on the first group's leaves, one after another, as they open)
+      const k = r.w.st[0].on ? g.pads.findIndex((_p, q) => r.w.st[0].t >= T.open[q] + 0.3 && r.w.st[0].t < T.fold[q]) : -1;
+      Object.assign(r.him, k < 0 ? { x: 676, y: 900 } : { x: g.pads[k].x, y: g.pads[k].y });
+      if (hold !== 'none') r.w.restartRoom(box, r.h.t);
+      if (hold === 'planted') (r.w as unknown as { wasDown: boolean }).wasDown = false;
+      r.notes.length = 0;
+      r.frame();
+      if (hold !== 'none') assert.ok(!r.w.st[3].on || r.w.st[3].t <= DT + 1e-9, 'at its first moment');
+      out.push(JSON.stringify([r.w.st[0], r.w.st[1], r.w.st[2], r.notes.filter((n) => n.includes('true'))]));
+    }
+    return out;
+  };
+  assert.deepEqual(trace('held'), trace('none'));
+  assert.notDeepEqual(trace('planted'), trace('none'), 'RED as planted');
 });
 
 test('THE FAR BELL: any touch of silk rings it, twice softly, a ripple with it, and never again within 2 s however much he brushes it', () => {
