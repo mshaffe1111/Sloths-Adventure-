@@ -24,6 +24,8 @@ export interface HeldRun {
   n: Record<string, number>;
   kills: Record<string, number>;
   seen: string[];
+  /** the golden orchid posts, each one's state (pieces/darePiece.ts held); absent on a stage with none, and in older saves [ENG-W5F] */
+  posts?: number[];
 }
 
 export interface SavedFlag {
@@ -61,7 +63,7 @@ function heldRun(v: unknown): HeldRun | null {
   if (!isNum(r.t) || r.t < 0 || !isNum(r.lives) || r.lives < 1 || !isNum(r.score)) return null;
   if (!isIndexList(r.got) || !isIndexList(r.beat) || !isCounts(r.n) || !isCounts(r.kills)) return null;
   if (!Array.isArray(r.seen) || !r.seen.every((k) => typeof k === 'string')) return null;
-  return { t: r.t, lives: r.lives, score: r.score, got: r.got, beat: r.beat, n: r.n, kills: r.kills, seen: r.seen };
+  return { t: r.t, lives: r.lives, score: r.score, got: r.got, beat: r.beat, n: r.n, kills: r.kills, seen: r.seen, ...(isIndexList(r.posts) ? { posts: r.posts } : {}) };
 }
 
 /** the flag to start this stage at, and the run it puts back, if the last run of this same stage was cut off at one (recently) */

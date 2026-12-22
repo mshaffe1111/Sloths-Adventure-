@@ -301,6 +301,15 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-6.tag", "5-6", "stage hint", "story", "It has my name on it.", "It has my name on it.", null, null, null],
   ["say.5-6.no", "5-6", "stage hint", "story", "No tea. Thank you.", "No tea. Thank you.", null, null, null],
   ["say.5-6.no.dot", "5-6", "stage hint", "story", "That was the rudest thing you've ever said.", "That was the rudest thing you've ever said.", null, null, null],
+  // (5-1 "Don't Sit", direct/level51.ts: the lead's words, 12-22, reference/design/v2/w5-words-51.md)
+  ["say.5-1.land", "5-1", "stage hint", "story", "Bark is safe. Soft isn't. That's the rule.", "Bark is safe. Soft isn't. That's the rule.", null, null, null],
+  ["say.5-1.tree", "5-1", "stage hint", "story", "Don't sit. All right, Meeca.", "Don't sit. All right, Meeca.", null, null, null],
+  ["say.5-1.shy", "5-1", "stage hint", "story", "They close when we get near. Rude.", "They close when we get near. Rude.", null, null, null],
+  ["say.5-1.two", "5-1", "stage hint", "story", "Another one. They've been talking.", "Another one. They've been talking.", null, null, null],
+  ["say.5-1.light", "5-1", "stage hint", "story", "Is something following us?", "Is something following us?", null, null, null],
+  ["say.5-1.light.dot", "5-1", "stage hint", "story", "Just the evening. Keep walking.", "Just the evening. Keep walking.", null, null, null],
+  ["say.5-1.end", "5-1", "stage hint", "story", "It's set for two.", "It's set for two.", null, null, null],
+  ["say.5-1.end.dot", "5-1", "stage hint", "story", "We're not staying.", "We're not staying.", null, null, null],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)

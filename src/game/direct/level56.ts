@@ -204,7 +204,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   road('9 home', 900, 580, (at, y) => { m.exit = { x: at(380), y }; return { petals: [petal(at(100), y), petal(at(220), y)] }; });
 
   m.flags = beats.flatMap((b) => b.flags ?? []).map((q) => ({ x: q.x, y: q.floor })).sort((a, b) => a.x - b.x);
-  return { layout: { width: c.x, height: Y56.height, spawn: f(160, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, beats }, marks: m };
+  return { layout: { width: c.x, height: Y56.height, spawn: f(160, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, light: [{ x: 0, mood: 'hall' }], beats }, marks: m };
 }
 const N = build56('normal'), E = build56('easy');
 export const MARKS_56: Record<Setting, Marks56> = { normal: N.marks, easy: E.marks };

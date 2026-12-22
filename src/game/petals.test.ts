@@ -65,8 +65,8 @@ test('spread out (Matt, 2026-10-30): the long petal-free stretches are few; ever
     } finally {
       setLayoutVariant(null);
     }
-    const g = petalGaps(st, st.collectibles.filter((c) => isPetal(c, st)))[0];
-    if (g && g[1] - g[0] > 2 * 840 + 400) long.push(`${l.id}: ${Math.round(g[1] - g[0])} px from ${Math.round(g[0])}`);
+    // (every bare stretch of the stage is named at once, not the longest alone)
+    for (const g of petalGaps(st, st.collectibles.filter((c) => isPetal(c, st)))) if (g[1] - g[0] > 2 * 840 + 400) long.push(`${l.id}: ${Math.round(g[1] - g[0])} px from ${Math.round(g[0])}`);
   }
   assert.deepEqual(long, []);
 });

@@ -1,0 +1,13 @@
+diff --git a/tools/inspect/padRide.test.ts b/tools/inspect/padRide.test.ts
+index fb8541b34..c0cd45c92 100644
+--- a/tools/inspect/padRide.test.ts
++++ b/tools/inspect/padRide.test.ts
+@@ -182,7 +182,7 @@ test('the breath toy: put back again and again, the breathing row has just risen
+         e.respawnAtCheckpoint('water');
+         for (let i = 0; i < Math.round(wait / DT); i++) r.frame();
+         let n = 0;
+-        while (e.player.x + e.player.width / 2 < mark && n++ < 300) r.frame({ right: true });
++        while (e.player.x < mark && n++ < 300) r.frame({ right: true });
+         const now = e.clock.read(first.pad.clock, first.pad.shift);
+         // (try 0 at a new pace was aimed at the pace before it: he finds the row up, later into its up by the time he changed by)
+         const ok = now.phase === 'off' && (k === 0 ? now.into <= wait + 0.6 : Math.abs(now.into - BREATH_AIM.lead) <= 2 * DT + 1e-6);

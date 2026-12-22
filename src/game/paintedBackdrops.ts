@@ -235,6 +235,43 @@ export function paintedFor(world: number, load = true): PaintedSet | null {
   return null;
 }
 
+// ---- ENG-LIGHT: a level whose light passes from one set to another by his x (w5LightRow.ts, scenery.ts setLightBackdrop)
+
+/** one set by name, counted as used; null while it decodes (asked for now) or when it will not come (setFailed) */
+export function setNamed(stem: string): PaintedSet | null {
+  const hit = ready.get(stem);
+  if (!hit) {
+    loadSet(stem);
+    return null;
+  }
+  ready.delete(stem);
+  ready.set(stem, hit);
+  return hit;
+}
+export const setFailed = (stem: string): boolean => failed.has(stem) || !urlFor(stem, 'far');
+/** resolves once these sets are decoded, or have failed */
+export function setsReady(stems: readonly string[]): Promise<void> {
+  if (typeof Image === 'undefined') return Promise.resolve();
+  return Promise.all(stems.map((stem) => {
+    loadSet(stem);
+    return ready.has(stem) || setFailed(stem) ? null : new Promise<void>((res) => settled.set(stem, [...(settled.get(stem) ?? []), res]));
+  })).then(() => {});
+}
+/** this world shows this set from now on; the caller has the strips in hand, so nobody is told to build them again */
+export function showNamed(world: number, stem: string): void {
+  shown.set(world, stem);
+}
+/** let go of every set of this world but these; the sets let go (the caller frees what it made from them) */
+export function keepOnly(world: number, stems: readonly string[]): PaintedSet[] {
+  const out: PaintedSet[] = [];
+  for (const [k, v] of [...ready]) if (worldOf(k) === world && !stems.includes(k)) {
+    ready.delete(k);
+    out.push(v);
+  }
+  return out;
+}
+// ---- end ENG-LIGHT
+
 /** the decoded strips a world shows now, without loading them or counting as a use */
 export const peekPainted = (world: number): PaintedSet | null => ready.get(stemFor(world)) ?? null;
 

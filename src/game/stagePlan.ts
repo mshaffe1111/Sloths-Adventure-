@@ -129,8 +129,10 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('gauntlet', 'The Aerie', "Fight through the Sovereign's aerie and reach the shrine."),
   ],
   5: [
-    S('sprint', 'The Loveliest Place', 'Run through the loveliest place on the road. Do not stop.'),
-    S('stealth', "Don't Sit", 'POKEY. DON\'T SIT. Stay hidden and keep moving.'),
+    // (5-1 is a direct level (direct/level51.ts): a stroll over bark, soft things beside the way; the shrine alone opens its exit)
+    S('sprint', "Don't Sit", 'Meeca cut a rule in the bark. Stroll on, and mind the cushions.'),
+    // (the live 5-2 until its own new level lands: the lead, 12-22)
+    S('stealth', 'Quiet, Please', 'Sleeping spiders and grabby chairs. Stay hidden and keep moving.'),
     S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
     S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
     S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),

@@ -1,0 +1,31 @@
+# plays47-4-7-adult-normal-sideways on bb6206ab33ee8a5e910514957c9c6c1d6b2a98d8 (vite dev in /tmp/claude-0/s/286217189609/scratchpad/wt/fz; REL-48 pagebot48r.mjs; a fresh save; a still every 0.3 s)
+7:35:05 PM
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"sideways","wall":160,"end":"shrine","g":146.5,"x":49370,"exitX":49390,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"×3"}
+  SAID 2.8s x567: DotFlick up to hop up or over.Skip tips
+  SAID CARD SHOWN 1 x1109: {"op":1,"vis":"visible","x":80,"y":123,"w":207,"h":85,"vw":844,"vh":390} Flick up to hop up or over.
+  SAID 6.9s x2133: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 2 x2623: {"op":1,"vis":"visible","x":256,"y":264,"w":315,"h":70,"vw":844,"vh":390} On wet moss you slide. You can still jump!
+  SAID 9.4s x2807: Dot+1On wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 9.9s x3075: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 31.4s x13080: DotJump at the edge for the high road!
+  SAID CARD SHOWN 3 x13612: {"op":1,"vis":"visible","x":18,"y":123,"w":271,"h":47,"vw":844,"vh":390} Jump at the edge for the high road!
+  SAID 51.6s x20054: DotA shadow means a rock. Jump it!
+  SAID CARD SHOWN 4 x20760: {"op":1,"vis":"visible","x":16,"y":142,"w":254,"h":47,"vw":844,"vh":390} A shadow means a rock. Jump it!
+  SAID 56.4s x22158: Dot+1A shadow means a rock. Jump it!
+  SAID 58.1s x22628: DotA flag! Fall, and you start again here.
+  SAID CARD SHOWN 5 x23538: {"op":1,"vis":"visible","x":331,"y":251,"w":281,"h":47,"vw":844,"vh":390} A flag! Fall, and you start again here.
+  SAID 63.5s x24833: Dot+1A flag! Fall, and you start again here.
+  SAID 66.3s x25616: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 67s x25855: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID CARD SHOWN 6 x26553: {"op":1,"vis":"visible","x":412,"y":235,"w":371,"h":65,"vw":844,"vh":390} Warm air off the falls! Open your leaf and ride it up.
+  SAID 75.2s x29564: Dot turns her bare patch away so it won't show. It shows.
+  SAID CARD SHOWN 7 x30561: {"op":1,"vis":"visible","x":416,"y":232,"w":371,"h":65,"vw":844,"vh":390} turns her bare patch away so it won't show. It shows.
+  SAID 79.4s x31576: DotSlide your thumb up to climb.
+  SAID 80s x31576: Dot+1Slide your thumb up to climb.
+  SAID CARD SHOWN 8 x31576: {"op":1,"vis":"visible","x":16,"y":136,"w":230,"h":47,"vw":844,"vh":390} Slide your thumb up to climb.
+  SAID 92.7s x34526: Dot turns her bare patch away so it won't show. It shows.
+  SAID CARD SHOWN 9 x34526: {"op":1,"vis":"visible","x":384,"y":144,"w":371,"h":65,"vw":844,"vh":390} turns her bare patch away so it won't show. It shows.
+  SAID 143.4s x48726: DotReach the shrine to finish the stage.
+  SAID CARD SHOWN 10 x49060: {"op":1,"vis":"visible","x":400,"y":248,"w":276,"h":47,"vw":844,"vh":390} Reach the shrine to finish the stage.
+EXIT 0
+7:37:49 PM
