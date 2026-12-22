@@ -9,7 +9,7 @@ import type { ControlStyle } from '../../game/controlPrefs.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, goalNear, goalTooNear, lessonStale, lessonsSeen, type LessonId } from '../../game/lessons.ts';
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
-import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
+import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
@@ -477,8 +477,8 @@ class GuideRun {
       this.queue.clear((q) => q.key === `engine:${text}`, this.clock, true);
       return;
     }
-    const l = engineGuideLine(text, this.stageId, { dot: this.dot });
-    if (l) this.queue.clear((q) => q.key === l.key, this.clock);
+    const keys = passedKeys(text, this.stageId, this.dot);
+    this.queue.clear((q) => keys.has(q.key), this.clock);
   }
 }
 
