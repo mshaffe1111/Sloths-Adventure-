@@ -114,7 +114,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
       floors: [ground(at(0), at(240), 900), ground(m.stump.x0, m.stump.x1, m.stump.y), ground(at(600), at(1290), 900), ground(at(1290), at(1400), 870)],
       tables: [{ x: m.table.x, floor: 900, card: CARD_52 }],
       chairs: [{ x0: at(712), x1: at(1170), floor: 900, at: [at(755)], id: 'table' }],
-      says: [{ x: at(300), text: LINES_52.start, story: 'Pokey' }, { x: at(420), text: LINES_52.start2, story: 'Dot' }],
+      says: [{ x: at(300), text: LINES_52.start, story: 'Pokey' }, { x: at(640), text: LINES_52.start2, story: 'Dot' }],
       petals: [petal(at(1060), 900), petal(at(1340), 870, 60)],
     };
   });
