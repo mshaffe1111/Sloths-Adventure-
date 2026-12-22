@@ -206,6 +206,7 @@ export const shellTop = (b: { y: number }, t: number): number => b.y - BEETLE.up
 
 // ───────────────────────────── the sniff ─────────────────────────────
 
+/** `n`: how many times he was tugged back (the line to say; a sniff he jumps out of first is not one) */
 export interface SniffState { done: boolean[]; on: { i: number; t: number; x: number; dir: 1 | -1 } | null; since: number; n: number }
 export const newSniff = (n: number): SniffState => ({ done: Array.from({ length: n }, () => false), on: null, since: Infinity, n: 0 });
 /** which cake he bumps this frame: walking on the ground into its side at its floor, or -1 */
@@ -219,13 +220,14 @@ export function stepSniff(s: SniffState, cakes: readonly SniffCake[], p: { x: nu
     const since = s.since + dt, i = since >= SNIFF.again ? bumped(cakes, p, steer) : -1;
     if (i < 0 || s.done[i]) return { s: { ...s, since } };
     const done = s.done.map((d, j) => d || j === i);
-    return { s: { done, on: { i, t: 0, x: p.x, dir: steer as 1 | -1 }, since: 0, n: s.n + 1 }, x: p.x, began: true };
+    return { s: { done, on: { i, t: 0, x: p.x, dir: steer as 1 | -1 }, since: 0, n: s.n }, x: p.x, began: true };
   }
   const t = s.on.t + dt, end = SNIFF.lean + SNIFF.tug;
   const u = Math.max(0, Math.min(1, (t - SNIFF.lean) / SNIFF.tug));
   const x = s.on.x - s.on.dir * SNIFF.back * (1 - (1 - u) * (1 - u));
   if (t >= end) return { s: { ...s, on: null, since: 0 }, x, ended: true };
-  return { s: { ...s, on: { ...s.on, t }, since: 0 }, x, ...(s.on.t < SNIFF.lean && t >= SNIFF.lean ? { tugged: true as const } : {}) };
+  const tugged = s.on.t < SNIFF.lean && t >= SNIFF.lean;
+  return { s: { ...s, on: { ...s.on, t }, since: 0, n: s.n + (tugged ? 1 : 0) }, x, ...(tugged ? { tugged: true as const } : {}) };
 }
 
 // ───────────────────────────── LET IT BREAK: the flight ─────────────────────────────
