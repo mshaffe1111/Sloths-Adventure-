@@ -106,7 +106,7 @@ test("the design's order: the glide, the roots and the tree, the orchids under t
     assert.equal(M.trolleys[2].y - M.trolleys[1].y, 30, `${s}: the trolleys step down`);
     assert.ok(M.over[0] < M.trolleys[0].x0 - 180 && M.over[1] > M.trolleys[0].x1 + 180, `${s}: the bough over the first trolley`);
     // (a child who waits sees it: a whole stretch, home included, on an upright screen from the bark beside it)
-    for (const t of M.trolleys) assert.ok(t.x1 - t.x0 <= 306, `${s}: a stretch of ${t.x1 - t.x0} px`);
+    for (const t of M.trolleys) assert.ok(t.x1 - t.x0 <= 300, `${s}: a stretch of ${t.x1 - t.x0} px`);
     // (he ends on the broad stump, the table past it)
     assert.ok(M.exit.y === M.end[2] && M.exit.x > M.end[0] && M.exit.x < M.end[1] && M.table.x > M.end[1] && M.table.x - M.exit.x < 200, `${s}: the end`);
   }

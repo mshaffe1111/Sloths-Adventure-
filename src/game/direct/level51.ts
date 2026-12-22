@@ -50,8 +50,9 @@ export const LINES_51 = Object.fromEntries(Object.entries(LINE_IDS_51).map(([k, 
 /** the set table's card (5-2 opens on the same table) */
 export const CARD_51 = 'Do sit.';
 
-/** the bark he lands on, the ponds' water (under every floor), and the world's height */
-export const Y51 = { land: 855, water: 990, height: 1300 } as const;
+/** the bark he lands on, the ponds' water (under every floor), and the world's height: low enough that the top of the last tree, the
+ *  highest floor (560 over the landing), still has an upright screen's sky over it (its camera frames his feet 0.55 down ~970 px) */
+export const Y51 = { land: 1095, water: 1230, height: 1540 } as const;
 /** a petal floats this far over its floor (lay.ts PETAL_UP): a row's `floor` is its height plus this */
 const PETAL = 34;
 
@@ -255,7 +256,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   // 7 THE POLITE TROLLEY: its stretch short enough that an upright screen holds it whole from the bark he waits on (home included): a
   //   child who waits always sees it. Easy leaves more bark at each end
   const trolley = (x0: number, floor: number, id: string) => {
-    const t = { x0: x0 + (easy ? 8 : 0), x1: x0 + 306 - (easy ? 8 : 0), floor, id };
+    const t = { x0: x0 + (easy ? 6 : 0), x1: x0 + 300 - (easy ? 6 : 0), floor, id };
     m.trolleys.push({ x0: t.x0, x1: t.x1, y: floor });
     return [t];
   };
