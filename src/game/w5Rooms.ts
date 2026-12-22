@@ -29,6 +29,8 @@ export const ROOM = {
   doorClear: 90, doorFloor: 70,
   /** how near a side he comes (px, his middle), and how high over its floor the door out is open (px) */
   side: 18, doorHigh: 170,
+  /** a way out by the top is at most this far over the last floor (px): a plain hop */
+  upMost: 110,
   /** a room he is not in stands at its first moment, from this near him (px); the one he has just left goes on this long first (s), out of the picture */
   still: 1500, leave: 0.6,
   /** his thumb is his again this long after a miss (s): long enough not to run straight off on the thumb that missed */
@@ -73,7 +75,8 @@ export interface RoomRow {
   top: number;
   bottom: number;
   door: { x: number; floor: number };
-  out: { x: number; floor: number };
+  /** (`up`: he leaves by the top, from this floor: both sides stay shut) */
+  out: { x: number; floor: number; up?: true };
   /** the empty chair's room: a sit holds him till he wiggles, and only then is he back at the door */
   sit?: 'wiggle';
   /** what may not be touched here (world px boxes) */
@@ -93,7 +96,7 @@ export const tryBytes = (t: Try): number => t.xy.byteLength + t.doing.byteLength
 
 // ───────────────────────────── the faults ─────────────────────────────
 
-type Floorish = Pick<Platform, 'x' | 'y' | 'width' | 'type' | 'broken' | 'soft'>;
+type Floorish = Pick<Platform, 'x' | 'y' | 'width' | 'type' | 'broken' | 'soft'> & Partial<Pick<Platform, 'height'>>;
 /**
  * The rooms' faults (none: they may be laid): each fits the screen; both its doors stand on hard floor inside it, the door in with room to
  * stand and run; nothing under its foot costs a life before the miss is seen (water, the world's foot); rooms never overlap, and each
@@ -123,6 +126,11 @@ export function roomFaults(row: RoomsRow, st: { platforms: readonly Floorish[]; 
     if (!hard(r.door.x, r.door.floor, R.doorFloor, dir)) out.push(`${at}: its door in has no ${R.doorFloor} px of hard floor before it (a miss sets him down there)`);
     if (st.waterY !== undefined && st.waterY < r.bottom + R.clear) out.push(`${at}: water ${st.waterY - r.bottom} px under its foot, under ${R.clear}: a miss would cost a life first`);
     if (world.height + 120 < r.bottom + R.clear) out.push(`${at}: the world ends ${world.height - r.bottom} px under its foot: a miss would cost a life first`);
+    // (a way out by the top: a plain hop from its last floor clears the room's top, and there is a floor up there to land on)
+    if (r.out.up) {
+      if (r.out.floor - r.top > R.upMost) out.push(`${at}: its way out by the top is ${r.out.floor - r.top} px over its last floor, over ${R.upMost}`);
+      if (!st.platforms.some((q) => !q.broken && q.type === 'solid' && (q.height ?? 0) < 50 && q.y <= r.top + 4 && q.y > r.out.floor - R.upMost - 4 && q.x < r.out.x + 60 && q.x + q.width > r.out.x - 60)) out.push(`${at}: its way out by the top has no thin floor over it to come up through`);
+    }
     const flag = st.flags?.find((f) => inside(r, f.x, f.y));
     if (flag) out.push(`${at}: a flag stands in it (${flag.x}): the door is where he comes back to`);
     const foe = st.enemies?.find((e) => inside(r, e.x, e.y));
@@ -232,7 +240,8 @@ export class W5Rooms {
   private hold(r: RoomRow, p: PlayerState): void {
     const M = ROOM.side, right = r.out.x >= r.door.x;
     const atOut = p.y <= r.out.floor + 10 && p.y >= r.out.floor - ROOM.doorHigh;
-    const lo = !right && atOut ? -Infinity : r.x0 + M, hi = right && atOut ? Infinity : r.x1 - M;
+    const open = atOut && !r.out.up;
+    const lo = !right && open ? -Infinity : r.x0 + M, hi = right && open ? Infinity : r.x1 - M;
     if (p.x < lo) Object.assign(p, { x: lo, vx: Math.max(0, p.vx) });
     if (p.x > hi) Object.assign(p, { x: hi, vx: Math.min(0, p.vx) });
   }

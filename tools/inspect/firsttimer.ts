@@ -417,9 +417,11 @@ export const CHAIR_SKILL = { look: true, ladder: true };
  * times it: at the last place that stays he waits (on a petal he walks to and fro, never still) until every step from here to the next place
  * that stays will be there when he comes to it, then hops across without stopping. Onto and between steps with both a petal and a bark he hops without waiting.
  */
-export const MOON_SKILL = { walk: true, /** a ledge's side that stops him short of the lip: he hops from there */ wall: true };
+export const MOON_SKILL = { walk: true, /** a ledge's side that stops him short of the lip: he hops from there */ wall: true, /** in a room, small steps before one tall jump (roomPad) */ steps: true };
 /** the time he gives each hop, landing to landing (s), how long a step must be there round it, and where he leaves a lip (px before it) */
 const MOON_HOP = { beat: 0.78, quick: 0.6, before: 0.2, after: 0.5, lip: 12, aim: 9 } as const;
+/** roomPad: a next place this far up (px) is a tall jump; a plain hop's height, drop and gap (px; flown: logs/rise.txt) */
+const ROOM_HOP = { step: 16, tall: 105, up: 102, down: 170, gap: 90 } as const;
 // ── /ENG-W5H ──
 /** how far before the lip (px, his middle) he leaves it, and how near the cap's middle he steers (px) */
 const BLOOM_HOP = { lip: 14, aim: 8 } as const;
@@ -8777,6 +8779,71 @@ export class FirstTimerRun {
     const wall = MOON_SKILL.wall && plats.some((q) => q !== here && !q.broken && q.type === 'solid' && !own.has(q.id) && q.y < p.y - 14 && q.y + q.height > p.y - 60 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) >= 0 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) < 24);
     return (lip - p.x) * way > MOON_HOP.lip && !wall ? on : { ...on, jump: true, press: true };
   }
+  /**
+   * IN A ROOM HE TAKES THE SMALL STEPS (MOON_SKILL.steps; moonRow.test.ts 'a room up and back left' plants it off -> RED). The traced way goes
+   * straight up where a second jump reaches, 150 px beside three ledges 70 px apart, and a child who does not trust that jump stood under it
+   * for good. In a one-screen room, where the next place on his way is over a plain hop up and plain hops lead to it by other floors, he goes
+   * by those: under a thin one he hops up through it, a thick one from beside it.
+   */
+  private roomSteps: { from: number; way: Platform[]; aim: number; up: boolean } | null = null;
+  private roomPad(): Pad | null {
+    const rooms = (this.e.w5 as { rooms?: W5Rooms | null } | null | undefined)?.rooms, r = rooms && !rooms.crowd ? rooms.row.rooms[rooms.at] : undefined;
+    const p = this.sim.p;
+    if (!MOON_SKILL.steps || !r || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
+    const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
+    const run = this.roomSteps;
+    if (!p.grounded) return run?.up ? { ...toward(run.aim, 8), ...(p.vy < 0 ? { jump: true } : {}) } : null;
+    const plats = this.sim.platforms.filter((q) => !q.broken && !q.soft && q.type === 'solid' && q.x < r.x1 && q.x + q.width > r.x0 && q.y > r.top - 40 && q.y <= r.bottom);
+    const here = plats.find((q) => q.id === this.sim.standingOn);
+    if (!here) return null;
+    if (run?.up) this.roomSteps = null;
+    // (up on a floor his way goes on from, by another road than the traced one: his place on the way is there now, however far along that
+    //  floor he came up. Left behind, it called him back down, and he hopped at the room's side)
+    const cur = this.prog.pts[this.prog.cur];
+    if (cur && cur.y - here.y > 60) {
+      const k = this.prog.pts.findIndex((q, i) => i > this.prog.cur && i < this.prog.cur + 90 && Math.abs(q.y - here.y) < 3 && q.x >= here.x && q.x <= here.x + here.width);
+      if (k > 0) this.prog.ahead(k);
+    }
+    // (and on that floor but far from where the way goes on, he walks there)
+    const on = this.prog.pts[this.prog.cur];
+    if (on && Math.abs(on.y - here.y) < 3 && on.x >= here.x && on.x <= here.x + here.width && Math.abs(on.x - p.x) > 160) return toward(on.x, 20);
+    if (!this.roomSteps || this.roomSteps.from !== here.id) {
+      // (the next floor his traced way stands on)
+      let next: Platform | undefined;
+      for (let i = this.prog.best; i < Math.min(this.prog.pts.length, this.prog.best + 60) && !next; i++) {
+        const q = this.prog.pts[i];
+        next = plats.find((f) => f !== here && Math.abs(f.y - q.y) < 3 && q.x >= f.x && q.x <= f.x + f.width);
+      }
+      // (in a room that turns, its way out to the left or by the top, every step up is taken so: running on the way he faced, he passed
+      //  under the ledge the way turns at and hopped at the far wall)
+      const turns = r.out.x < r.door.x || r.out.up;
+      if (!next || here.y - next.y <= (turns ? ROOM_HOP.step : ROOM_HOP.tall)) return null;
+      const gap = (a: Platform, b: Platform) => Math.max(0, b.x - a.x - a.width, a.x - b.x - b.width);
+      const back = new Map<Platform, Platform | null>([[here, null]]), line = [here];
+      while (line.length && !back.has(next)) {
+        const a = line.shift()!;
+        for (const b of plats) if (!back.has(b) && a.y - b.y <= ROOM_HOP.up && b.y - a.y <= ROOM_HOP.down && gap(a, b) <= ROOM_HOP.gap) { back.set(b, a); line.push(b); }
+      }
+      if (!back.has(next)) return null;
+      const way: Platform[] = [];
+      for (let q: Platform | null | undefined = next; q && q !== here; q = back.get(q)) way.unshift(q);
+      this.roomSteps = { from: here.id, way, aim: 0, up: false };
+    }
+    const to = this.roomSteps!.way[0], thin = to.height < 50, lo = Math.max(here.x + 14, to.x + 24), hi = Math.min(here.x + here.width - 14, to.x + to.width - 24);
+    const aim = Math.max(to.x + 24, Math.min(to.x + to.width - 24, p.x));
+    // (up through a thin one from under it; else from the lip, or from beside a thick one)
+    if (thin && lo <= hi && to.y < here.y) {
+      const at = Math.max(lo, Math.min(hi, p.x));
+      if (Math.abs(at - p.x) > 6) return toward(at, 6);
+      this.roomSteps = { ...this.roomSteps!, aim: at, up: true };
+      return { jump: true, press: true };
+    }
+    const way = to.x + to.width / 2 >= p.x ? 1 : -1, near = way > 0 ? to.x : to.x + to.width, lip = way > 0 ? here.x + here.width : here.x;
+    const from = way > 0 ? Math.min(lip - 14, near - 40) : Math.max(lip + 14, near + 40);
+    if ((from - p.x) * way > 6) return way > 0 ? { right: true } : { left: true };
+    this.roomSteps = { ...this.roomSteps!, aim: way > 0 ? Math.max(aim, to.x + 30) : Math.min(aim, to.x + to.width - 30), up: true };
+    return { ...(way > 0 ? { right: true } : { left: true }), jump: true, press: true };
+  }
   // ── /ENG-W5H ──
 
   private pad(): Pad {
@@ -8784,6 +8851,8 @@ export class FirstTimerRun {
     if (held) return this.thumbOn(held);
     const moon = this.moonPad(); // ENG-W5H
     if (moon) return this.thumbOn(moon); // ENG-W5H
+    const step = this.roomPad(); // ENG-W5H
+    if (step) return this.thumbOn(step); // ENG-W5H
     const bloom = this.bloomPad();
     if (bloom) return this.thumbOn(bloom);
     const wait = this.trolleyPad();
