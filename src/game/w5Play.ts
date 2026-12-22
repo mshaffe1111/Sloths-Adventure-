@@ -21,6 +21,8 @@ import { W5Moon } from './w5Moon.ts';
 import { drawMoonBack, drawMoonFront, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
 import { drawCrowd, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
+/** a card in a room leaves after this long (s): upright it can lie over the door he wants (the lead, 12-22) */
+const ROOM_CARD = 2.5;
 // ── /ENG-W5H ──
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -302,13 +304,13 @@ export class W5Play {
         say: (text) => h.say?.(text),
         sfx: (k) => h.sfx(k),
       });
-      if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, 3.6);
+      if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, ROOM_CARD);
     }
     if (!moon) return;
     moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k) });
     if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && Math.abs(m.y - p.y) < 420)) {
       this.moonTold = true;
-      h.tip(said(W5_TEACH.moon), W5_TEACH.moon, 4);
+      h.tip(said(W5_TEACH.moon), W5_TEACH.moon, rooms && rooms.at >= 0 ? ROOM_CARD : 4);
     }
     // (THE STARE: the view opens a little about him, eased with it; a room holds its own view)
     if (moon.stare > 0 && !(rooms && (rooms.at >= 0 || rooms.playing))) {
@@ -834,7 +836,7 @@ export class W5Play {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
     if (this.moon) drawMoonBack(ctx, this.moon, t, this.viewH(view)); // ENG-W5H
-    if (this.rooms) drawRoomsBack(ctx, this.rooms, this.viewH(view)); // ENG-W5H
+    if (this.rooms) drawRoomsBack(ctx, this.rooms, t, this.viewH(view)); // ENG-W5H
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);

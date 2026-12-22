@@ -12,7 +12,7 @@ import { NIGHT_ART_URL, nightArtReady } from './meecaNightArt.ts';
 import { NIGHT_ART } from './meecaNightData.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { w5ArtReady, drawW5 } from './w5Art.ts';
-import { FOLLOW5, followDir, MOON5_STEP, type Moon, type W5Moon } from './w5Moon.ts';
+import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type W5Moon } from './w5Moon.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
 let lotus: HTMLImageElement | null = null, lotusReady = false;
@@ -127,6 +127,8 @@ function art(n: MoonArt): HTMLCanvasElement | null {
   baked.set(n, cv);
   return cv;
 }
+/** a soft warm glow (the door he wants: w5RoomsLook.ts) */
+export const putWarm = (ctx: Ctx, x: number, y: number, a: number, kx: number, ky: number): void => put(ctx, 'warm', x, y, a, kx, ky);
 /** draw a picture with its anchor at (x, y), `kx` and `ky` times its size about it, `alpha` shown */
 function put(ctx: Ctx, n: MoonArt, x: number, y: number, alpha = 1, kx = 1, ky = kx, foot?: number): void {
   if (alpha <= 0.01) return;
@@ -141,6 +143,19 @@ function put(ctx: Ctx, n: MoonArt, x: number, y: number, alpha = 1, kx = 1, ky =
 }
 
 interface View { x0: number; x1: number; y0: number; y1: number }
+/** how long its light takes from one step to the next (s) */
+const GLOW_STEP = 1 / 3;
+/** each step's place in the way its light runs out: the nearest to the flower first (worked out once a flower) */
+const orders = new WeakMap<Moon, number[]>();
+function stepOrder(m: Moon): number[] {
+  let o = orders.get(m);
+  if (!o) {
+    const by = m.steps.map((q, i) => ({ i, d: Math.hypot(q.x - m.x, q.y - m.y) })).sort((a, b) => a.d - b.d);
+    o = m.steps.map((_, i) => by.findIndex((q) => q.i === i));
+    orders.set(m, o);
+  }
+  return o;
+}
 const springy = (u: number) => (u >= 1 ? 1 : 1 - Math.pow(1 - u, 3) * Math.cos(u * 5.2));
 
 /** behind him: the light, the flowers, the steps */
@@ -162,11 +177,18 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
         ctx.translate(m.x, m.y + 3);
         ctx.rotate(sway);
         // (the bud swells, then the bloom springs open out of it: never the two over each other for long, which reads as a ghost)
-        if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit, 1 + 0.05 * lit);
+        // (in the shade the bud breathes: a faint slow pulse, then two quicker ones just before it opens, so the wait has something to watch)
+        const left = b.phase === 'shade' ? (1 - b.u) * MOON5[run.setting].shade : 0, soon = b.phase === 'shade' ? Math.max(0, 1 - left / 1.1) : 0;
+        const pulse = b.phase === 'shade' ? 0.25 * (0.5 + 0.5 * Math.sin(b.u * MOON5[run.setting].shade * 2.4 - 1.5)) * (1 - soon) + soon * (0.5 - 0.5 * Math.cos(soon * Math.PI * 4)) : 0;
+        if (pulse > 0.02) put(ctx, 'light', 0, -128, 0.75 * pulse, 0.55 + 0.25 * pulse, 0.7 + 0.25 * pulse);
+        if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit + 0.045 * pulse, 1 + 0.05 * lit + 0.02 * pulse);
         if (lit > 0.3) put(ctx, 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), 0.5 + 0.5 * lit, 0.8 + 0.2 * lit);
         ctx.restore();
       }
     }
+    // (the light is seen to TRAVEL, the lead 12-22: as the flower opens its glow runs out along the steps, the nearest first, a third of a
+    //  second from one to the next, and back the same way as it closes. Light only: every petal is where the breath has it)
+    const order = m.dark ? [] : stepOrder(m), T = MOON5[run.setting], lap = Math.min(GLOW_STEP, (T.over * 0.75) / Math.max(1, m.steps.length - 1));
     m.steps.forEach((q, k) => {
       if (!vis(q.x, 140)) return;
       const kx = q.w / 96;
@@ -189,7 +211,12 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
         const shiver = b.phase === 'going' ? Math.sin(t * 34 + q.x) * 1.8 * Math.min(1, b.u * 4) * (1 - b.u * 0.5) : 0;
         const grow = b.phase === 'coming' ? 0.35 + 0.65 * springy(b.u) : b.phase === 'going' ? 1 - 0.3 * Math.max(0, b.u - MOON5_STEP.tell) : 1;
         const a = b.phase === 'coming' ? Math.min(1, b.u * 3) : b.phase === 'going' ? 1 - 0.65 * Math.max(0, (b.u - 0.6) / 0.4) : 1;
-        put(ctx, 'light', q.x, y + 6, 0.75 * a, 0.72 * kx, 0.4);
+        const at = order[k] * lap, since = b.phase === 'coming' ? b.u * T.over - at : b.phase === 'going' ? T.over * (1 - b.u) - at : 9;
+        const glow = Math.max(0, Math.min(1, since / 0.35));
+        // (as it reaches a step it flares a moment, then settles)
+        const flare = b.phase === 'coming' && since > 0 ? Math.max(0, 1 - since / 0.6) : 0;
+        put(ctx, 'light', q.x, y + 2 - 10 * flare, Math.min(1, (0.8 + 0.6 * flare) * glow), (0.72 + 0.5 * flare) * kx, 0.4 + 0.5 * flare);
+        if (flare > 0.05) drawFx(ctx, `spark${Math.floor(t * 12 + k) % 6}` as 'spark0', q.x, y - 16 - 26 * (1 - flare), 34, { alpha: flare });
         put(ctx, 'petal', q.x + shiver, y, a, kx * grow, 0.55 + 0.45 * grow);
       }
     });
@@ -244,12 +271,15 @@ export function drawMoonFront(ctx: Ctx, run: W5Moon, t: number, view: View, him:
       const f = run.follow[i]!, dir = followDir(m), last = m.steps[dir > 0 ? m.steps.length - 1 : 0];
       const far = m.steps.reduce((a, q) => (dir > 0 ? Math.max(a, q.x + q.w / 2) : Math.min(a, q.x - q.w / 2)), last.x);
       // (it starts well past where he stands to look, and lifts as the light reaches the far side)
-      const edge = dir > 0 ? Math.max(f.front, m.x + 150) : Math.min(f.front, m.x - 150);
+      // (on a narrow, upright view the light's edge is off the screen: there the dark comes nearer than the light has gone, so it is always
+      //  seen ahead of him, and each step is seen to come up out of it)
+      const vw = view.x1 - view.x0, near0 = vw < 760 ? 130 : 0;
+      const edge = dir > 0 ? Math.max(f.front - near0, m.x + 150 - near0 * 0.5) : Math.min(f.front + near0, m.x - 150 + near0 * 0.5);
       const left = Math.max(0, Math.min(1, (far - edge) * dir / 420));
       const near = Math.max(0, Math.min(1, 1 - (Math.abs(him.x - m.x) - 1500) / 300)), end = dir > 0 ? view.x1 : view.x0;
       const cv = left * near > 0.01 && (end - edge) * dir > 0 && him.x * dir > (m.x - dir * 900) * dir ? art('night') : null;
       if (cv) {
-        const h = view.y1 - view.y0, was = ctx.globalAlpha, soft = Math.min(330, (view.x1 - view.x0) * 0.42), x1 = edge + dir * soft;
+        const h = view.y1 - view.y0, was = ctx.globalAlpha, soft = Math.min(330, vw * 0.42), x1 = edge + dir * soft;
         ctx.globalAlpha = was * left * near;
         if (dir > 0) {
           ctx.drawImage(cv, edge, view.y0, soft, h);

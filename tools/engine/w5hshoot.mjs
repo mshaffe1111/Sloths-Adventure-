@@ -18,7 +18,7 @@ const port = Number(portArg || 5583);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const TOYS = { moon: '5-55', wave: '5-56', walkon: '5-57', rooms: '5-58', crowd: '5-59' };
+const TOYS = { moon: '5-55', wave: '5-56', walkon: '5-57', walkclip: '5-57', rooms: '5-58', crowd: '5-59' };
 const toyId = TOYS[toyName];
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -114,12 +114,31 @@ const SCENES = {
     await h.step(400);
     await h.shot('10-the-far-side', st);
   },
+  /** HE WALKS ON as it plays: he looks, turns, walks, stops, walks on: a frame every 100 ms (made into a clip by the caller) */
+  async walkclip(h) {
+    const st = state(h), x = () => h.read(() => window.__engine().player.x);
+    let n = 0;
+    const roll = async (ms) => { for (let t = 0; t < ms; t += 100) { await h.step(100); await h.shot(`f${String(n++).padStart(3, '0')}`, st); } };
+    await h.stand(2110, 900, 100);
+    await h.read(() => { window.__engine().player.facing = -1; });
+    await h.step(2200);
+    await roll(900);
+    await h.page.keyboard.down('ArrowRight');
+    while ((await x()) < 2900 && n < 60) await roll(100);
+    await h.page.keyboard.up('ArrowRight');
+    await roll(1200);
+    await h.page.keyboard.down('ArrowRight');
+    while ((await x()) < 3300 && n < 95) await roll(100);
+    await h.page.keyboard.up('ArrowRight');
+    await roll(400);
+  },
   async rooms(h) {
     const st = state(h), doors = [[660, 900, 'soft'], [1100, 860, 'crumble'], [1525, 730, 'moon'], [1980, 660, 'climb']];
     for (const [i, [x, y, n]] of doors.entries()) {
       await h.stand(x, y, 1800);
       await h.shot(`${i + 1}-room-${n}`, st);
     }
+    await h.step(2600);
     await breath(h, 'l', 0.3);
     await h.step(300);
     await h.shot('5-room-climb-light', st);

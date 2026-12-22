@@ -8,6 +8,7 @@ import { drawPetal } from './petalSprites.ts';
 import { stdStill, RUN_CYCLE, CLIMB_CYCLE } from './heroStandard.ts';
 import { stdSheet } from './heroSprite.ts';
 import { drawW5, type W5Piece } from './w5Art.ts';
+import { putWarm } from './w5MoonLook.ts';
 import { CROWD, DOING, tryAt, type Try, type W5Rooms } from './w5Rooms.ts';
 
 /** the painted door: which piece, how wide, how far its foot is drawn into the floor (px) */
@@ -17,21 +18,32 @@ export const ROOM_ART: Readonly<Record<'in' | 'out', { piece: W5Piece; w: number
 };
 /** the sheet's px to the game's (he stands 89 tall) */
 const GHOST_K = 89 / 205;
+/** a way out's door stands this far on from the spot he goes out by (px): on the line between two rooms, whole in the first one's view */
+const DOOR_ON = 22;
 /** the puff of a miss: how long (s) */
 const PUFF = 0.5;
 
 interface View { x0: number; x1: number; y0: number; y1: number }
 type Ctx = CanvasRenderingContext2D;
 
-/** behind him: each room's doors */
-export function drawRoomsBack(ctx: Ctx, run: W5Rooms, view: View): void {
-  const vis = (x: number, y: number) => x > view.x0 - 80 && x < view.x1 + 80 && y > view.y0 - 20 && y < view.y1 + 160;
+/** behind him: the doors. Between two rooms there is one, drawn at the first one's way out. The door he WANTS is lit: a warm glow, breathing, and
+ *  an open orchid over it, so the way reads at once (the lead, 12-22); the one he came in by is plain stone */
+export function drawRoomsBack(ctx: Ctx, run: W5Rooms, t: number, view: View): void {
+  const vis = (x: number, y: number) => x > view.x0 - 120 && x < view.x1 + 120 && y > view.y0 - 20 && y < view.y1 + 200;
+  const at = run.crowd ? run.crowd.room : run.at;
   run.row.rooms.forEach((r, i) => {
-    if (vis(r.door.x, r.door.floor)) drawW5(ctx, ROOM_ART.in.piece, r.door.x, r.door.floor + ROOM_ART.in.sink, ROOM_ART.in.w);
-    // (a door out that is the next room's door in is drawn once)
-    const next = run.row.rooms[i + 1];
-    if (next && Math.abs(next.door.x - r.out.x) < 110 && Math.abs(next.door.floor - r.out.floor) < 4) return;
-    if (vis(r.out.x, r.out.floor)) drawW5(ctx, ROOM_ART.out.piece, r.out.x, r.out.floor + ROOM_ART.out.sink, ROOM_ART.out.w);
+    const prev = run.row.rooms[i - 1], dir = r.out.x >= r.door.x ? 1 : -1;
+    const shared = !!prev && Math.abs(prev.out.x - r.door.x) < 160 && Math.abs(prev.out.floor - r.door.floor) < 4;
+    if (!shared && vis(r.door.x, r.door.floor)) drawW5(ctx, ROOM_ART.in.piece, r.door.x, r.door.floor + ROOM_ART.in.sink, ROOM_ART.in.w);
+    const x = r.out.x + dir * DOOR_ON, y = r.out.floor;
+    if (!vis(x, y)) return;
+    const want = i === at, breath = 0.5 + 0.5 * Math.sin(t * 2.1);
+    if (want) putWarm(ctx, x, y - 52, 0.8 + 0.2 * breath, 2.1 + 0.12 * breath, 2.0);
+    drawW5(ctx, ROOM_ART.out.piece, x, y + ROOM_ART.out.sink, ROOM_ART.out.w);
+    if (!want) return;
+    // (its inside alight, and the bloom over it)
+    putWarm(ctx, x, y - 44, 0.95, 0.62, 0.82);
+    drawW5(ctx, 'orchidOpen', x, y - 92, 54 + 3 * breath, { rot: Math.sin(t * 1.4) * 0.05 });
   });
 }
 
