@@ -18,6 +18,8 @@ import { validateStage } from './levelCheck.ts';
 import { BUTLER_TOY, clothToyLayout, RAIL_TEA, railTeaLayout } from './direct/rudeHarness.ts';
 import { TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { POUR, pourCycle, RUDE_LINES } from './w5Rude.ts';
+import fs from 'node:fs';
+import { TEA_COLORS } from './w5RudeLook.ts';
 import { engineGuideLine } from './dotLines.ts';
 import type { RudePlay } from './w5RudePlay.ts';
 
@@ -147,4 +149,20 @@ test("Dot's words at the rail's butler; the ribbon's line is a must; no other po
   assert.equal(engineGuideLine(RUDE_LINES.tug, '5-6')?.kind, 'must');
   assert.equal(engineGuideLine(RUDE_LINES.pour, '5-6')?.kind, 'teach', 'the others stay tips');
   assert.deepEqual([POUR.rest, POUR.lift, POUR.tip, POUR.pour], [[1.7, 2.2], [0.7, 0.8], [0.6, 0.8], [0.9, 0.8]]);
+});
+/** a colour's hue (degrees), how strong and how light it is (0..1) */
+const hsl = (c: string): [number, number, number] => {
+  const m = c.startsWith('#') ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : c.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+  const [r, g, b] = m.map((v) => v / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo, l = (hi + lo) / 2;
+  const h = !d ? 0 : hi === r ? 60 * (((g - b) / d + 6) % 6) : hi === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+  return [h, !d ? 0 : d / (1 - Math.abs(2 * l - 1)), l];
+};
+const red = (c: string) => { const [h, s, l] = hsl(c); return (h < 20 || h > 340) && s > 0.45 && l > 0.2 && l < 0.8; };
+test('no tea is red: every colour it is drawn in is gold or straw, and nothing in the piece is painted red by code', () => {
+  assert.ok(red('#ff5a24') && red('#e2521e'), 'the old red tea is caught (planted)');
+  for (const [k, c] of Object.entries(TEA_COLORS)) { const [h] = hsl(c); assert.ok(h >= 30 && h <= 60, `${k} ${c}: hue ${h.toFixed(0)}`); }
+  for (const f of ['w5RudeLook.ts', 'w5RudePlay.ts']) {
+    const bad = (fs.readFileSync(new URL(`./${f}`, import.meta.url), 'utf8').match(/#[0-9a-f]{6}\b|rgba?\([\d., ]+\)/gi) ?? []).filter(red);
+    assert.deepEqual(bad, [], f);
+  }
 });
