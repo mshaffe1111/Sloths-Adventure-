@@ -1,0 +1,38 @@
+== SELF ms over 30 builds | grew most: main -> freeze
+        0 ->      16  gather airPath.ts
+        0 ->      14  airFrom airPath.ts
+        0 ->      10  step airPath.ts
+        0 ->      10  lands airPath.ts
+        0 ->      10  cutFlat airPath.ts
+        0 ->       9  floodKey airPath.ts
+        0 ->       7  spans airPath.ts
+       37 ->      44  (garbage collector) 
+        0 ->       7  take airPath.ts
+        0 ->       6  near airPath.ts
+        0 ->       6  Flood airPath.ts
+        0 ->       5  airLedge levelCheck.ts
+       33 ->      37  (anon) pipeline.ts
+        0 ->       4  quick airPath.ts
+        0 ->       4  landsFrom levelCheck.ts
+        0 ->       3  rowAt airPath.ts
+        0 ->       3  some airPath.ts
+        0 ->       3  airPrint airPath.ts
+== TOTAL ms (inclusive) over 30 builds | grew most: main -> freeze
+     1006 ->    1234  (anon) pipeline.ts
+        0 ->     137  airLedge levelCheck.ts
+      119 ->     250  validateStage levelCheck.ts
+       69 ->     199  walk levelCheck.ts
+      120 ->     251  checkStage pipeline.ts
+      112 ->     240  validateStageOn levelCheck.ts
+      140 ->     267  (anon) levelCheck.ts
+      274 ->     393  checkAndRepair pipeline.ts
+        0 ->     117  landsFrom levelCheck.ts
+      472 ->     582  buildGen2StageOn pipeline.ts
+      435 ->     544  buildRolled pipeline.ts
+      435 ->     544  buildRolledOn pipeline.ts
+      473 ->     582  buildGen2Stage pipeline.ts
+      473 ->     582  withSetting settingDials.ts
+      475 ->     583  buildPlayStage seedList.ts
+      480 ->     585  window.buildTimes buildtime.ts
+      480 ->     585  evaluate 
+      480 ->     585  (anon) 

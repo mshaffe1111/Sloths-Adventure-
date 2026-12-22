@@ -33,7 +33,7 @@
  * ENG-SPIRECRUMBLE), Normal's the engine's 1.1 s. The glide gap is 380 on both (spireMovesHarness.ts
  * MOVES_ROW.glide: Easy's landing help carries a jump further; at 360 a late double jump crossed).
  *
- * The words: Dot's three teach lines (the turn, the fern, the first door) are ONE row each in dotLinesData.ts (LINE_IDS_49); the panel by id (storyStage.ts STAGE_PANELS
+ * The words: Dot's four teach lines (the turn, the fern, the first door, the glide) are ONE row each in dotLinesData.ts (LINE_IDS_49); the panel by id (storyStage.ts STAGE_PANELS
  * 'spire.look'); the crumble line is the kit's own (spireArt.ts LEDGE_LOOK, 'lesson.crumble.stone'), and so is the chimes line (w4Play.ts,
  * 'w4.chime'): nothing is laid for them. directLevel49.test.ts holds them verbatim.
  *
@@ -47,7 +47,7 @@ import type { SpireDoor } from '../spire/spireDoor.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-19: a change is a text edit in that one row) */
-export const LINE_IDS_49 = { turn: 'say.4-9.turn', fern: 'say.4-9.fern', door: 'say.4-9.door' } as const;
+export const LINE_IDS_49 = { turn: 'say.4-9.turn', fern: 'say.4-9.fern', door: 'say.4-9.door', glide: 'say.4-9.glide' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`4-9: no line '${id}' in dotLinesData.ts`);
@@ -130,9 +130,14 @@ export const HOP = 120;
  *  The kid and adult bots overshot it (castBots seeds 1-3, 12-19): a bot item, the lead's 5:50 PM */
 export const STONE_W = { normal: 160, easy: 200 } as const;
 
+/** how far the middle petal of an arc on a door's walk stands over the two beside it (px): the top of a small hop */
+export const ARC_UP = 70;
 /** where Dot teaches the turn: on the foot, where he first walks (x) */
 export const TURN_SAY = 700;
 /** where Dot teaches the frond (the lead's line, 12-19 5:18 PM): on ring 1's calm ground, this far in, before the first frond's stand */
+/** Dot's glide line (the lead's words, 12-22): from just before ring 5's climb, up it (his feet from `under` px below the ring on), so it is read
+ *  before the first gap, 300 px past the climb's top. On Normal one jump's leaf passes under the far ledge, two jumps' crosses (spireGlide.test.ts) */
+export const GLIDE_SAY = { before: -100, under: 255 } as const;
 export const FERN_SAY = 200;
 /** the spawn, on the foot */
 export const SPAWN = 500;
@@ -218,6 +223,9 @@ function layout(setting: Setting): DirectLayout {
   const hearts = (k: 1 | 2 | 3 | 4 | 5 | 6) => (easy ? FLAGS_49[k].map(([x, dx]) => ({ x: x + dx, floor: ringY(k) })) : []);
   const petal = (x: number, k: number, n = 2) => ({ x: Math.round(x), floor: ringY(k), n, apart: 120 });
   const d = s.doors!;
+  /** petals round the tower on the calm walk to a door (ENG-49REDS; the lead, 12-22): two small arcs, each a rise and a fall (a walk, a hop at
+   *  its top), the first a turn before the mouth and the second coming down at the mouth itself, so they lead the eye round to it */
+  const toDoor = (door: SpireDoor, k: number) => [door.x - 920, door.x - 280].flatMap((mid) => [-120, 0, 120].map((dx) => ({ x: Math.round(mid + dx), floor: ringY(k) - (dx ? 0 : ARC_UP), n: 1 })));
   /** a door's two buttresses (blocks from the bed to `over` above its ring), and its ring's gap between them */
   const doorRing = (door: SpireDoor) => {
     const b = M.buttress, near1 = door.x + b.near, far0 = door.to! - b.far;
@@ -274,7 +282,7 @@ function layout(setting: Setting): DirectLayout {
     says: [{ x: d[DOOR.first].x - M.door1.say, text: LINES_49.door, teach: true, band: [ringY(2) - 50, ringY(2) + 50] }],
     climbs: [...R2.climbs, up(3)],
     flags: flags(2), hearts: hearts(2),
-    petals: [petal(S2 + 350, 2), petal(runs[0].x1 + 300, 2), petal(runs[1].x1 + 250, 2), petal(runs[2].x1 + 100, 2, 1), petal(d[DOOR.first].to! + 250, 2)],
+    petals: [petal(S2 + 350, 2), petal(runs[0].x1 + 300, 2), petal(runs[1].x1 + 250, 2), petal(runs[2].x1 + 100, 2, 1), ...toDoor(d[DOOR.first], 2), petal(d[DOOR.first].to! + 250, 2)],
   });
 
   // 3 the vine band, twice
@@ -299,7 +307,8 @@ function layout(setting: Setting): DirectLayout {
     gusts: G.lanes.map((l) => ({ x0: S4 + l.x0, x1: S4 + l.x1, floor: ringY(4), dir: l.dir, chimes: [S4 + l.chime], up: G.up, force: G.force[setting] })),
     climbs: [...R4.climbs, up(5)],
     flags: flags(4), hearts: hearts(4),
-    petals: [petal(S4 + 900, 4), petal(gGaps[0][1] + 300, 4, 1), petal(gGaps[2][1] + 350, 4), petal(d[DOOR.r4].to! + 250, 4)],
+    // (the pair before the wind that turns; then the calm strip between its two lanes: where to land, and wait for the headwind to drop)
+    petals: [petal(S4 + 900, 4), petal(gGaps[0][1] + 300, 4, 1), petal(S4 + 2250, 4), petal(S4 + (G.lanes[2].x1 + G.lanes[3].x0) / 2, 4, 1), petal(gGaps[2][1] + 350, 4), petal(d[DOOR.r4].to! + 250, 4)],
   });
 
   // 5 the glide ledge, twice
@@ -310,6 +319,7 @@ function layout(setting: Setting): DirectLayout {
     name: '5 the glide ledge, a door', x0: S5, x1: START[6],
     floors: [...R5.floors, ...DB.blocks],
     climbs: [...R5.climbs, up(6)],
+    says: [{ x: S5 + GLIDE_SAY.before, text: LINES_49.glide, teach: true, warn: true, band: [ringY(5) - 50, ringY(5) + GLIDE_SAY.under] }],
     flags: flags(5), hearts: hearts(5),
     petals: [petal(S5 + 150, 5), petal(glides[0].g[1] + 300, 5), petal(glides[1].g[1] + 300, 5), petal(glides[2].g[1] + 150, 5, 1), petal(d[DOOR.r5].to! + 250, 5)],
   });
@@ -322,7 +332,8 @@ function layout(setting: Setting): DirectLayout {
     looks: [{ x0: Math.round(lookX), x1: Math.round(lookX + M.look.w), floor: ringY(6), down: SPIRE.foot + M.look.below }],
     panels: [{ id: PANEL_49, x: Math.round(lookX + M.look.w / 2), floor: ringY(6) }],
     flags: flags(6), hearts: hearts(6),
-    petals: [petal(S6 + 250, 6), petal(d[DOOR.last].to! + 300, 6)],
+    // (past the dead end the pair says the way is on round; then one by the real door's mouth)
+    petals: [petal(S6 + 250, 6), petal(S6 + 800, 6), petal(d[DOOR.last].x - 160, 6, 1), petal(d[DOOR.last].to! + 300, 6)],
   });
 
   // 7 her ledge: the feather, her door

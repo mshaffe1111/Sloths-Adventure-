@@ -109,6 +109,8 @@ import { drawCaimanSprite } from './caimanSprite.ts';
 import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
+import { heldBits, lookAtPanel, PANEL_LOOK, panelLookU, startPanelLook, stepPanelLook, type PanelLook } from './pieces/lookDownPiece.ts';
+import { spireFootRelease } from './spire/spireFoot.ts';
 import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, warmSpireArt } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawFallBodies } from './w4FallsArt.ts';
@@ -1316,6 +1318,11 @@ export class GameEngine {
   private climbSideTimer = 0;
   /** a jump / up press a moment ago: touching a trunk in the next instant still grabs it */
   private upIntent = 0;
+  /** the height he last stood at, for as long as the late-jump grace makes him still a jumper there (null: nothing left, or he took hold
+   *  of something since), and the same height while he rises off a jump made from it: a climb that tops out at that ledge has nothing
+   *  above it to climb to, so it takes neither the press nor him on the way up (the climb search). THE EATEN JUMP */
+  private lipY: number | null = null;
+  private lipJumpY: number | null = null;
   /** a quick flick that grabbed a trunk keeps the climb going for a moment, so one flick is enough to get on */
   private climbAssist = 0;
   /** same for a liana: the jump press that caught it is not also the leap off it */
@@ -1458,6 +1465,7 @@ export class GameEngine {
     this.landedOn.t = -1;
     this.skyWoke.clear();
     this.skyZ = 1;
+    this.panelLook = null;
     this.frameWide = 1;
     this.camFrame = null;
     this.lookFrame = null;
@@ -1533,7 +1541,7 @@ export class GameEngine {
     this.ringStoodY = null;
     // (a crumbling ledge on the spire is stone: its look names its own tip, spireArt.ts LEDGE_LOOK; every other stage, the lesson's own)
     setLessonLookTip('crumble', this.spire ? LEDGE_LOOK.crumbleTip : null);
-    if (!this.spire) spireArtRelease();
+    if (!this.spire) { spireArtRelease(); spireFootRelease(); }
     else warmSpireArt();
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
@@ -2193,6 +2201,13 @@ export class GameEngine {
       this.humStep();
       return;
     }
+    // (and the look down it closes on: held as it was, the view alone moves: pieces/lookDownPiece.ts PANEL_LOOK)
+    if (this.panelLook) {
+      this.stepPanelLook(dt);
+      this.drumStep();
+      this.humStep();
+      return;
+    }
     // (a tangle: the world holds while the tangle curls round him and the warm fade closes, then he is at his last lantern)
     if (this.tangle) {
       this.stepTangle(dt);
@@ -2665,6 +2680,11 @@ export class GameEngine {
     let nearTreeVine: Vine | null = null;
     let nearSwingVine: Vine | null = null;
 
+    // A jump pressed in the late-jump grace past a ledge's end belongs to the jump, and so does the way up: `lip` is the ledge it leaves
+    if (p.climbing || p.hanging || p.isVineSwinging || p.swim) this.lipY = this.lipJumpY = null;
+    if (p.grounded || p.vy >= 0) this.lipJumpY = null;
+    const lip = this.lipJumpY ?? (this.input.state.jumpPressed && !p.grounded && this.coyoteTimer - dt > 0 ? this.lipY : null);
+
     // A liana we are already swinging on stays ours however far it carries us, and no other is in reach meanwhile: the lianas swing on
     // their own (physics.ts), and a neighbour's swing can come within reach of him; it used to be taken for his own (the first match in
     // the list), which threw him across to its swing
@@ -2681,6 +2701,9 @@ export class GameEngine {
 
       if (v.vineType === 'tree_climb') {
         if (v.off || this.knocked > 0) continue;
+        // (standing at a climb's very top a jump is a jump, below; so it is for a moment past the ledge's end, and all the way up: the
+        // climb took it and turned it into the little vault off its top, and he fell. Down alone still takes the climb)
+        if (lip !== null && !p.climbing && lip <= v.topY + 14) continue;
         // (a field vine under a shut gate is not taken from on or over the gate's bough: the wood is between, fieldPlay.ts overShut)
         if (v.field && !p.climbing && this.field?.overShut(v, p.x, p.y)) continue;
       // (a draped pair reaches from beside either strand: vinePair.ts climbReach)
@@ -3194,6 +3217,7 @@ export class GameEngine {
           // (133 ms on Normal, 167 on Easy, on every stage; the early-stage help adds on top: physics.ts FORGIVE)
           // (and a hair over, so a press on the frame that reaches it, 4 frames at 30 fps for 133 ms, still counts)
           this.coyoteTimer = this.forgive.coyote + ASSIST.coyote * assist + 0.001;
+          this.lipY = p.y;
         } else {
           this.coyoteTimer = Math.max(0, this.coyoteTimer - dt);
         }
@@ -8358,15 +8382,43 @@ export class GameEngine {
   private stepPanel(dt: number) {
     const h = this.panelHold!;
     const was = h.line;
-    if (!stepHold(h, dt)) {
-      this.panelHold = null;
-      this.panelShow(false);
-    } else if (h.line !== was) this.panelShow(false);
+    if (!stepHold(h, dt)) this.panelDone();
+    else if (h.line !== was) this.panelShow(false);
   }
 
-  /** a story panel is holding play (the bots and the app read it) */
+  /** the panel's last line is done: its card goes, and play goes on, or the look down it closes on begins */
+  private panelDone() {
+    const id = this.panelHold!.id;
+    this.panelHold = null;
+    this.panelShow(false);
+    const spot = this.currentStage.panels!.find((s) => s.id === id)!, row = lookAtPanel(this.currentStage.looks, spot);
+    if (!row) return;
+    if (row.say) this.pieceHost.say?.(row.say);
+    // (the view goes down until the row's `down` stands PANEL_LOOK.foot down it, never past the level's foot; and never up)
+    const c = this.camera, vh = c.viewportHeight;
+    const to = Math.max(c.y, Math.min(row.down - vh * PANEL_LOOK.foot, this.currentStage.config.levelHeight - vh));
+    this.panelLook = { ...startPanelLook(stillMarks()), id, from: c.y, to, held: heldBits(this.input.state) };
+  }
+
+  /** the look down a panel closes on, under way (pieces/lookDownPiece.ts): the view's top when it began and at its lowest, and what was held
+   *  down the step before */
+  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number }) | null = null;
+  private stepPanelLook(dt: number) {
+    const l = this.panelLook!;
+    this.input.update(dt);
+    const now = heldBits(this.input.state), press = (now & ~l.held) !== 0;
+    l.held = now;
+    const on = stepPanelLook(l, press, dt);
+    this.camera.y = l.from + (l.to - l.from) * (on ? panelLookU(l) : 0);
+    if (on) return;
+    this.panelLook = null;
+    // (the press that ended it is spent; a direction still held walks him on)
+    this.input.dropPresses();
+  }
+
+  /** a story panel is holding play, its look down with it (the bots and the app read it) */
   public get panelHolding(): string | null {
-    return this.panelHold?.id ?? null;
+    return this.panelHold?.id ?? this.panelLook?.id ?? null;
   }
 
   /** a tap on a story panel: still typing, its line shows whole; shown whole, the next line (the last one done, play goes on) */
@@ -8374,10 +8426,8 @@ export class GameEngine {
     const h = this.panelHold;
     if (!h) return;
     const was = h.line;
-    if (!hurryHold(h)) {
-      this.panelHold = null;
-      this.panelShow(false);
-    } else this.panelShow(h.line === was);
+    if (!hurryHold(h)) this.panelDone();
+    else this.panelShow(h.line === was);
   }
 
   /** look for the first of something new ahead of the hero a few times a second; when one is there, stop and let the app explain it */
@@ -8659,7 +8709,7 @@ export class GameEngine {
       out.wants = keep;
     } else out.wants = wantsOut;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
-    out.storyPanel = !!this.panelHold;
+    out.storyPanel = !!this.panelHolding;
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;
@@ -8669,7 +8719,7 @@ export class GameEngine {
     // (a story panel holding play: the guide's Dot is not drawn while its card is up, so she is never over the card, whatever side it
     //  takes or wherever she was. She is in the card's own picture, as the chapter drew her: ENG-42A P11, 4-84 'fall', where she flew
     //  ahead of him and the card came up over her. Her words come from her place, and she says none in a hold)
-    if (this.panelHold) { out.light.on = true; out.light.held = true; }
+    if (this.panelHolding) { out.light.on = true; out.light.held = true; }
     // (3-5's lanterns: Dot will not come into the dark, she waits at the last lantern behind him, by the hum's own place rule)
     if (!out.light.on && this.lanternLit.length) {
       const at = placeOf(this.lanternLit, this.player.x, this.mode.travel === 'left' ? -1 : 1);
@@ -9093,6 +9143,7 @@ export class GameEngine {
     const o = mossStep(this.mossPaths, r, { dir: steer, easy: this.easy }, dt);
     // (coyote time as on any ground: a jump pressed a moment after a lip has thrown him still leaves as a jump)
     this.coyoteTimer = this.forgive.coyote + 0.001;
+    this.lipY = p.y;
     if (o.kind === 'on') {
       // (stopped in a valley, rising both ways: no way on; after MOSS.stuck he is set back to the last flag, nothing lost: ruling (A))
       if (r.v === 0 && mossValley(this.mossPaths[r.run], r.s)) {
@@ -9170,6 +9221,8 @@ export class GameEngine {
     // (the one carry rule, ride.ts RIDE.keep: a jump off anything that carries him keeps its sideways speed, so a hop off a drifting log
     // flies on with the log, never dropped dead behind it; still ground carries nothing. Taken once, at the take-off)
     if (p.grounded && this.carryVx) p.vx += this.carryVx * RIDE.keep.x;
+    if (p.grounded) this.lipY = p.y;
+    this.lipJumpY = this.lipY;
     p.grounded = false;
     p.jumpsLeft = 1;
     p.isDoubleJumping = false;
@@ -10126,6 +10179,8 @@ export class GameEngine {
     ctx.save();
     clipOutsideRock(ctx, s, vw / 2, this.camera.y, vw, vh);
     renderScenery(ctx, worldId, this.camera.x, this.camera.y, vw, vh, this.gameTime, this.quality > 0, stripVh);
+    // (a far view laid by its level, layer 'far': after the strips, behind the rock and everything in the world, as on a flat stage)
+    if (this.pieces.length) drawPieces(this.pieces, ctx, 'far', this.pieceHost);
     // (the far face: the falls pour past behind the spire, World 4's own falls, faded in by the angle round)
     if (far > 0.02) drawFallBodies(ctx, { x: vw / 2 - s.r - FAR_LIGHT.fallsOut, width: 2 * (s.r + FAR_LIGHT.fallsOut), top: 0, bottom: vh }, 1, this.gameTime, far);
     ctx.restore();

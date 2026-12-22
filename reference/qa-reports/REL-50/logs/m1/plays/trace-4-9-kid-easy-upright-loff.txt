@@ -1,0 +1,7 @@
+# 4-9-kid-easy-upright-loff on 7763ff0fe (vite dev, pagebot49.mjs)
+{"stage":"4-9","bot":"kid","setting":"easy","orient":"upright","wall":199,"end":"shrine","g":188.1,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Easy NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 3:08 SCORE 7,350 BEST New! PETALS 49/49"}
+EXIT 0
+ok          700 -> x1006   lag   306 @   2.6s  teach  Walk on. Her spire turns as you go!
+ok         2000 -> x2454   lag   454 @   9.4s  teach  A fern! Stand still beside it, and it gr
+ok        12284 -> x12316  lag    32 @  63.7s  teach  A door! Slide your thumb up to go throug
+BAR PASS

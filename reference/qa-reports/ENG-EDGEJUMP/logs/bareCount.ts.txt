@@ -1,0 +1,15 @@
+import '../../src/game/headlessDom.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+import { bareTop, ledgeOut } from '../../src/game/vineTop.ts';
+// climbs (field vines apart) with a bare side by the engine's own rule; `one` = a ledge on one side only; `under` = floor at the climb's foot running 60 px or
+// more out under the ledge, so he can come back to the climb from there holding away from the ledge
+for (const s of ['normal', 'easy'] as const) { setDifficulty(s); const T = { all: 0, one: 0, bare: 0, under: 0 };
+  for (const id of generateAllLevels().map((l) => l.id).filter((i) => /^([5-9]|10)-\d+$/.test(i))) { const r: any = new RealPlay(id, 1); let all = 0, one = 0, bare = 0, under = 0; const xs: number[] = [];
+    for (const v of r.vines) if (v.vineType === 'tree_climb' && !v.field) { all++; if ((ledgeOut(v, r.platforms, -1) > 0) !== (ledgeOut(v, r.platforms, 1) > 0)) one++;
+      const b = bareTop(v, r.platforms, r.vines); if (!b) continue; bare++; const x = v.x - b * 60;
+      if (r.platforms.some((q: any) => !q.broken && x >= q.x && x <= q.x + q.width && Math.abs(q.y - v.bottomY) <= 26)) { under++; xs.push(Math.round(v.x)); } }
+    T.all += all; T.one += one; T.bare += bare; T.under += under;
+    if (all) console.log(`${s} ${id}: ${all} climbs, ${one} with a ledge on one side only, ${bare} with a bare side, ${under} he can come back to from under the ledge${xs.length ? ` (x ${xs.join(' ')})` : ''}`); }
+  console.log(`ALL ${s}, Worlds 5 to 10: ${T.all} climbs, ${T.one} with a ledge on one side only, ${T.bare} with a bare side, ${T.under} he can come back to from under the ledge`); }

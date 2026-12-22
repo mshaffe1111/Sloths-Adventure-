@@ -15,7 +15,7 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Floor, type Setting } from './direct/lay.ts';
-import { C, DOOR, STRICT, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, START, TURN_SAY, ringY } from './direct/level49.ts';
+import { ARC_UP, C, DOOR, STRICT, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, START, TURN_SAY, ringY } from './direct/level49.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_HINTS } from './finds.ts';
@@ -26,6 +26,9 @@ import { spireDoorFaults } from './spire/spireDoor.ts';
 import { circ, farness, stripU } from './spire/spire.ts';
 import { DOUBLE_RISE } from './physics.ts';
 import { ROAD_STAGES } from './journalMet.ts';
+import { RealPlay } from './realPlay.ts';
+import { PAD_HOP_MS } from './padControl.ts';
+import { setDifficulty } from './difficulty.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '4-9')!, unlocked: true });
@@ -47,6 +50,7 @@ const WORDS = {
   turn: 'Walk on. Her spire turns as you go!',
   fern: 'A fern! Stand still beside it, and it grows.',
   door: 'A door! Slide your thumb up to go through.',
+  glide: 'Jump, jump, then hold the leaf.',
   panel: [['Pokey', "I'm looking down again."], ['Dot', 'Look at the up! The up is nice!']],
   row: ['sprint', 'Nothing Climbs My Cliffs', 'Her spire turns as you climb. Round and round, up to her door.'],
   journal: 'Round and round her spire, all the way up. I only looked down once.',
@@ -68,8 +72,8 @@ test('the registry: 4-9 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
 });
 
-test("the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid", () => {
-  for (const k of ['turn', 'fern', 'door'] as const) {
+test("the words, verbatim: Dot's four teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid", () => {
+  for (const k of ['turn', 'fern', 'door', 'glide'] as const) {
     const rows = DOT_LINES.filter((r) => r[0] === LINE_IDS_49[k]);
     assert.equal(rows.length, 1, `the ${k} line is one row`);
     assert.deepEqual([rows[0][1], rows[0][5]], ['4-9', WORDS[k]]);
@@ -86,9 +90,9 @@ test("the words, verbatim: Dot's three teach lines (one row each), the panel, th
   assert.ok(!(ROAD_STAGES.capuchin as readonly string[]).includes('4-9'), 'no capuchin on the spire: its road card is not met here');
   for (const s of SETTINGS) {
     const says = all(s, 'says');
-    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.turn, true, undefined], [WORDS.fern, true, undefined], [WORDS.door, true, undefined]], `${s}: the lines`);
+    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.turn, true, undefined], [WORDS.fern, true, undefined], [WORDS.door, true, undefined], [WORDS.glide, true, undefined]], `${s}: the lines`);
     // (the game lays only these: none of the old 4-9's hints (hint.4-9.*), no look row's own line)
-    assert.deepEqual((built(s).proto?.hints ?? []).map((h) => h.text), [WORDS.turn, WORDS.fern, WORDS.door], `${s}: the stage's hints`);
+    assert.deepEqual((built(s).proto?.hints ?? []).map((h) => h.text), [WORDS.turn, WORDS.fern, WORDS.door, WORDS.glide], `${s}: the stage's hints`);
     assert.ok(all(s, 'looks').every((l) => !l.say), `${s}: the look down says nothing of its own (the panel holds the lines)`);
     assert.deepEqual(all(s, 'panels').map((p) => p.id), [PANEL_49], `${s}: the one panel`);
     assert.deepEqual(all(s, 'finds').map((f) => [f.id, f.floor]), [[FIND_49, ringY(0)]], `${s}: the snail, early, on the foot`);
@@ -101,7 +105,10 @@ test('the design, in order: the foot, six rings each with its one move and its f
     assert.equal(st.spawn.floor, ringY(0), `${s}: he starts on the foot`);
     assert.ok(START.every((x, i) => i === 0 || x > START[i - 1]), `${s}: the rings start in order round`);
     // (the turn taught on the foot, where he first walks, before anything else)
-    const [turn, fern, door] = all(s, 'says');
+    const [turn, fern, door, glide] = all(s, 'says');
+    // (the glide's line: a must on every help setting, up while he climbs to ring 5, read before its first gap; nothing between)
+    const firstGlide = gapsOf(s, 5)[0], climb5 = all(s, 'climbs').find((c) => c.top === ringY(5) && c.x < START[5])!;
+    assert.ok(glide.warn && glide.x <= climb5.x && firstGlide[0] - climb5.x >= 350 && glide.band![0] < ringY(5) && glide.band![1] > ringY(5) + 200 && glide.band![1] < ringY(4), `${s}: the glide's line up the climb to ring 5, before its first gap`);
     assert.ok(turn.x === TURN_SAY && turn.x > st.spawn.x && turn.x < START[1] && turn.band![0] < ringY(0) && turn.band![1] > ringY(0), `${s}: the turn's line on the foot`);
     // (the fern taught on ring 1's calm ground before the first frond's stand, no gap between)
     const firstFrond = all(s, 'patience')[0];
@@ -279,5 +286,36 @@ test("the game's own checks, both settings: the level check, the spire draws eve
     assert.deepEqual(spireKindFaults(st), [], `${s}: a kind with no round draw`);
     assert.deepEqual(spireDoorFaults(st.spire!, st.platforms), [], `${s}: a door`);
     assert.deepEqual(validateStage(st).errors, [], `${s}: the level check`);
+  }
+});
+
+test("the petals on the walk to the first door (ENG-49REDS): two arcs, each a rise and a fall, the last petal at the door's mouth; all taken in the real engine by a walk and the pad's shortest hop, both settings", () => {
+  assert.ok(ARC_UP >= 50, `an arc's rise ${ARC_UP} px reads as one`);
+  try {
+    for (const s of SETTINGS) {
+      const door = L(s).spire!.doors![DOOR.first], y = ringY(2);
+      const lastLedge = Math.max(...all(s, 'floors').filter((f) => f.crumble && f.y === y).map((f) => f.x1));
+      setDifficulty(s);
+      const r = new RealPlay('4-9', 1);
+      const flag = (r.stage.checkpoints ?? []).map((c) => c.x).filter((x) => x > lastLedge && x < door.x)[0];
+      const walk = r.stage.collectibles.filter((c) => c.type === 'flower' && c.x > flag && c.x < door.x && c.y < y && c.y > y - 200).sort((a, b) => a.x - b.x);
+      assert.deepEqual(walk.map((c) => walk[0].y - c.y), [0, ARC_UP, 0, 0, ARC_UP, 0], `${s}: two arcs, a rise and a fall each`);
+      assert.ok(door.x - walk[5].x > 0 && door.x - walk[5].x <= 200, `${s}: the last petal ${door.x - walk[5].x} px before the mouth, in view of it`);
+      // (he walks right from the flag and taps the pad's Jump before each raised petal)
+      r.useRealInput(PAD_HOP_MS);
+      r.stand(flag, y);
+      const live = () => r.stage.collectibles.filter((c) => walk.some((w) => w.id === c.id));
+      let hold = 0;
+      for (let i = 0; i < 600 && r.p.x < door.x - 60; i++) {
+        const next = live().some((c) => !c.collected && c.y < walk[0].y && c.x > r.p.x && c.x - r.p.x < 90);
+        const press = next && r.p.grounded && !hold;
+        if (press) hold = 2;
+        r.frame({ right: true, jump: hold > 0, press });
+        if (hold) hold--;
+      }
+      assert.deepEqual(live().filter((c) => !c.collected).map((c) => c.x), [], `${s}: petals left behind`);
+    }
+  } finally {
+    setDifficulty('normal');
   }
 });
