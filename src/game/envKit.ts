@@ -602,6 +602,8 @@ const IDLE_BAKE_MS = 8;
  * 12-22). A painting takes about what drawing the plant once does.
  */
 const LATE_BAKE_MS = 100;
+/** how many steps of scale off a plant's picture may be to stand in for the one still to be painted */
+const STAND_IN = 3;
 /** a waiting plant not asked for in this many frames has left the view: let go, and asked for again when it is met */
 const DECOR_GONE = 3;
 /**
@@ -655,9 +657,9 @@ function stampDecor(ctx: CanvasRenderingContext2D, world: number, look: Look, na
       decorQueue.set(key, { key, def, look, px, py, size, k: kb, s0, asked: frameNo });
       askIdle();
     }
-    // (until its own is painted, the picture of the step below or above stands in, at most 8% off its scale: the camera eases from step to
-    // step at a stage's start, and every plant in the view went back to paths at each)
-    pic = decorPics.get(plant + (step - 1)) ?? decorPics.get(plant + (step + 1));
+    // (until its own is painted, the picture of the nearest step stands in, stretched by an eighth at most: the camera eases through two or
+    // three steps at a stage's start, and every plant in the view went back to paths at each)
+    for (let d = 1; d <= STAND_IN && !pic?.cv; d++) pic = decorPics.get(plant + (step - d)) ?? decorPics.get(plant + (step + d));
     if (!pic?.cv || canvasLost(pic.cv, 'decor plant')) return false;
   }
   if (!pic.cv) return false;
