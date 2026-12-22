@@ -20,6 +20,16 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.18',
+    date: '2026-12-22',
+    title: 'Round and round her tower',
+    items: [
+      'New stage: her tower turns as I climb it. Round and round, all the way to her door.',
+      'At the top of a vine, I step onto the ledge I was heading for.',
+      'A jump right beside a vine always jumps now.',
+    ],
+  },
+  {
     version: '0.10.17',
     date: '2026-12-21',
     title: 'Down the wet moss',
