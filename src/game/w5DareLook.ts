@@ -115,14 +115,22 @@ function steamBody(): HTMLCanvasElement | null {
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
   c.width = 128;
-  c.height = 8;
+  c.height = 96;
   const g = c.getContext('2d');
   if (!g) return null;
   const r = g.createLinearGradient(0, 0, 128, 0);
   // (the side: from nothing to half in a twelfth of the width, a brighter rim, then up to the core)
   for (const [at, a] of [[0, 0], [0.05, 0.3], [0.09, 0.52], [0.16, 0.4], [0.32, 0.5], [0.5, 0.78], [0.68, 0.5], [0.84, 0.4], [0.91, 0.52], [0.95, 0.3], [1, 0]] as const) r.addColorStop(at, `rgba(255,248,240,${a})`);
   g.fillStyle = r;
-  g.fillRect(0, 0, 128, 8);
+  g.fillRect(0, 0, 128, 96);
+  // (its foot thins away over the spout: never a flat cut)
+  const f = g.createLinearGradient(0, 0, 0, 96);
+  f.addColorStop(0, '#000');
+  f.addColorStop(0.62, '#000');
+  f.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in';
+  g.fillStyle = f;
+  g.fillRect(0, 0, 128, 96);
   baked.set('body', c);
   return c;
 }
@@ -272,7 +280,7 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
     // (a body with soft plain sides and a bright core, breaths climbing it, and a crown at its very top: where the ride begins and how high
     //  it goes. No inked edge anywhere: an outlined puff reads as something to stand on; small painted ones only by the spout)
     const w = s.x1 - s.x0, top = Math.min(a.top - 14 * st.puff, tip - 20), span = tip - top;
-    const body = steamBody(), foot = tip - 34;
+    const body = steamBody(), foot = tip + 6;
     // (soft air down to the pot's own bark, since the lift is there too; then the body, from just over the spout to its top)
     drawSoftColumn(ctx, s.x0 - 14, top - 6, w + 28, s.floor - top, 0.35 * a.k);
     if (body && foot > top + 20) {
@@ -281,7 +289,7 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
       ctx.drawImage(body, s.x0, top + 18, w, foot - top - 18);
       ctx.restore();
     }
-    stamp(ctx, breathPuff(), s.x, foot + 10, w * 0.94, { mid: true, alpha: 0.75 * a.k });
+    stamp(ctx, breathPuff(), s.x, tip - 40, w * 0.8, { mid: true, alpha: 0.7 * a.k });
     const puff = breathPuff(), n = a.phase === 'thin' || a.phase === 'sink' ? 6 : 10;
     for (let i = 0; i < n; i++) {
       const v = (t * 0.5 + i / n) % 1, wide = Math.min(1, 0.1 + v * 2.2) * w * 0.36;
