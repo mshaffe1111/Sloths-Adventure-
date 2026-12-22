@@ -1,0 +1,3 @@
+import { flyBound } from '../../../../src/game/airBound.ts'; import { flyBound as long } from './airBoundLong.ts';
+for (const m of [{ setting: 'normal', assist: 0.5, dbl: false, glide: false }, { setting: 'normal', assist: 1, dbl: true, glide: true }] as any[]) { const a = flyBound(m), b = long(m);
+  for (const k of ['ledge', 'climb'] as const) for (const [w, f] of [['at', (q: any, d: number) => q.at(d)], ['thin', (q: any, d: number) => q.gap(d, false)], ['block', (q: any, d: number) => q.gap(d, true)]] as const) { let n = 0; const ex: string[] = []; for (let d = 420; d >= -2500; d--) if (Math.abs(f(a[k], d) - f(b[k], d)) > 1e-6) { n++; if (ex.length < 8) ex.push(`${d}: ${f(a[k], d).toFixed(1)} long ${f(b[k], d).toFixed(1)}`); } console.log(k, w, n, ex.join('  ')); } }

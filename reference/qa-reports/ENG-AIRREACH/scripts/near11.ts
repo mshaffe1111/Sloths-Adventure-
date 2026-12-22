@@ -1,0 +1,2 @@
+import '../../../../src/game/headlessDom.ts'; import { RealPlay } from '../../../../src/game/realPlay.ts'; import { setDifficulty } from '../../../../src/game/difficulty.ts';
+setDifficulty('easy'); const r: any = new RealPlay('1-1', 11); for (const q of r.platforms.filter((q: any) => q.x < 16400 && q.x + q.width > 14500 && q.y > 500).sort((a: any, b: any) => a.x - b.x)) console.log(q.id, q.type, 'x', q.x, q.x + q.width, 'y', q.y, 'h', q.height);
