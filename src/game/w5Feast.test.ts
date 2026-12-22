@@ -4,6 +4,7 @@
  * Planted: every fault the maker names, one bad row each: it throws.
  */
 import './headlessDom.ts';
+import { drawFeastFar, drawFeastGround } from './w5FeastLook.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { layDirect, type Beat, type DirectLayout } from './direct/lay.ts';
@@ -240,4 +241,19 @@ test("a far thing's foot melts away only where one real drop takes most of what 
   for (let x = 700; x < 1900; x += 10) most = Math.max(most, Math.abs(footGone(x + 10, w, wide) - footGone(x, w, wide)));
   assert.ok(most < 0.2, `softly: ${most.toFixed(2)} for 10 px`);
   assert.equal(footGone(1300, w, []), 0);
+});
+
+test("the ground and the far things are drawn enlarged with 'low' smoothing, and the canvas gets its own back (5-3's frame, 12-22)", () => {
+  const f = { row: { cloths: [{ x0: 0, x1: 900, y: 300, bottom: 900, cake: true }], icing: [{ pts: [{ x: 900, y: 300 }, { x: 1300, y: 500 }] }], far: [{ kind: 'cup', x: 500, y: 300, h: 460 }] }, holes: [] };
+  for (const draw of [drawFeastFar, drawFeastGround]) {
+    const set: string[] = [], during: string[] = [];
+    let q = 'high';
+    const ctx = new Proxy({}, {
+      get: (_t, k) => (k === 'imageSmoothingQuality' ? q : k === 'globalAlpha' ? 1 : () => { during.push(q); }),
+      set: (_t, k, v) => { if (k === 'imageSmoothingQuality') set.push((q = v)); return true; },
+    }) as unknown as CanvasRenderingContext2D;
+    draw(ctx, f as unknown as Parameters<typeof draw>[1], { x0: 0, x1: 1300, y0: 0, y1: 900 });
+    assert.deepEqual(set, ['low', 'high'], draw.name);
+    assert.ok(during.every((v) => v === 'low'), draw.name);
+  }
 });
