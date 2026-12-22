@@ -37,6 +37,7 @@ import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
 import { metBarOf, routeBarOf, type MetBar, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
 import type { PostPiece } from './pieces/postPiece.ts';
+import type { DarePiece } from './pieces/darePiece.ts'; // [ENG-W5F]
 import { flagFurther, towerLead } from './gen2/tower.ts';
 import { vaultSide as vaultSideOf } from './vineTop.ts';
 import { carry as settleCarry, climbEnd, drawnOff, newSettle, settleStep } from './vineFeel.ts';
@@ -929,6 +930,21 @@ export class GameEngine {
     },
     // (a piece's line, a must on every help setting: engine.ts GuideOpts `warn`)
     say: (text) => e.guide(text, TIP_SAY_S, WARN_LINE),
+    // [ENG-W5F: the golden orchid posts' three words, pieces/darePiece.ts]
+    tip: (key, text, seconds) => {
+      const id = e.currentStage.config.id;
+      if (e.arriving || tipHeard(id, key)) return;
+      markTipHeard(id, key);
+      e.guide(text, seconds);
+    },
+    passTip: (text) => e.callbacks.onGuide?.(text, 0, true),
+    moment: (name, on = true) => {
+      const i = e.moments.indexOf(name);
+      if (on && i < 0) e.moments.push(name);
+      else if (!on && i >= 0) e.moments.splice(i, 1);
+    },
+    savePlace: (x, y, how) => e.savePlace(x, y, how),
+    // [/ENG-W5F]
     // (Dot's help when he is lost, lostWatch.ts: struggle help in its own key; at rung 2 she flies toward the place)
     help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}) } }),
     shake: (n) => {
@@ -3570,7 +3586,7 @@ export class GameEngine {
       // Checkpoints
       for (const cp of this.currentStage.checkpoints ?? []) {
         // (a flag on a shut fig gate's bough waits for the gate to open: never claimed from on or over the shut wood, fieldPlay.ts)
-        if (!cp.reached && Math.abs(p.x - cp.x) < 70 && p.y > cp.y - 150 && p.y < cp.y + 40 && !this.field?.flagWaits(cp.x, cp.y)) {
+        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && p.y > cp.y - 150 && p.y < cp.y + 40 && !this.field?.flagWaits(cp.x, cp.y)) {
           cp.reached = true;
           recorder.event('checkpoint', Math.round(cp.x));
           // a flag touched while backtracking never replaces a later one (a tall climb goes up, a run goes right, a descent goes down)
@@ -3579,7 +3595,7 @@ export class GameEngine {
             // the Android app keeps it, so a run cut off by the phone comes back here (flagResume.ts)
             if (nativeApp()) saveFlag(this.currentStage.config.id, cp.x, cp.y, this.heldRun());
           }
-          this.addFloatingText('CHECKPOINT!', cp.x, cp.y - 90, '#fde047');
+          this.addFloatingText('CHECKPOINT!', cp.x, cp.y - (cp.post ? 164 : 90), '#fde047'); // [ENG-W5F] (over a post's bloom: the flower landing is the moment)
           this.spawnSparkBurst(cp.x, cp.y - 40, '#fde047');
           sound.playCheckpoint();
           buzz('checkpoint');
@@ -7225,6 +7241,38 @@ export class GameEngine {
     }
   }
 
+  /**
+   * [ENG-W5F] a golden orchid post's rest (StagePiece host savePlace; pieces/darePiece.ts): 'shut', it saves him no more, and if it held his
+   * place he comes back to the furthest rest he has reached before it (or the start); 'open', it can be claimed again (the flags' own loop
+   * does it where he stands). The app's kept flag is written again with what he holds now, or forgotten when only the start is left
+   */
+  private savePlace(x: number, y: number, how: 'shut' | 'open' | 'same') {
+    const st = this.currentStage, cps = st.checkpoints ?? [];
+    const at = cps.find((c) => c.x === x && c.y === y);
+    if (!at) return;
+    if (how === 'open') {
+      delete at.closed;
+      at.reached = false;
+      return;
+    }
+    if (how === 'shut') {
+      at.closed = true;
+      if (this.checkpoint.x === x && this.checkpoint.y === y) {
+        let back = { x: st.spawnX, y: st.spawnY };
+        for (const c of cps) if (c.reached && !c.closed && flagFurther(st, this.mode, c, back)) back = { x: c.x, y: c.y };
+        this.checkpoint = back;
+      }
+    }
+    if (!nativeApp()) return;
+    const c = this.checkpoint;
+    if (cps.some((q) => q.x === c.x && q.y === c.y)) saveFlag(st.config.id, c.x, c.y, this.heldRun());
+    else clearFlag();
+  }
+  /** [ENG-W5F] the stage's golden orchid posts, steam and baskets, or none */
+  private get dare(): DarePiece | undefined {
+    return this.pieces.find((q) => q.kind === 'dare') as DarePiece | undefined;
+  }
+
   private flagTried = false;
 
   /** what this run holds now, kept with a flag on the Android app (flagResume.ts) so a run the phone cut off comes back whole */
@@ -7246,6 +7294,7 @@ export class GameEngine {
       },
       kills: { ...this.statKills },
       seen: Array.from(this.statSeen),
+      ...(this.dare ? { posts: this.dare.held() } : {}), // [ENG-W5F]
     };
   }
 
@@ -7278,6 +7327,7 @@ export class GameEngine {
     this.statKicks = n('kicks');
     this.statKills = { ...h.kills };
     for (const k of h.seen) this.statSeen.add(k);
+    this.dare?.restore(h.posts, this.pieceHost); // [ENG-W5F]
     this.gameTime = h.t;
     this.runScore = h.score;
     this.lives = Math.max(1, Math.min(this.maxLives, h.lives));
@@ -7643,6 +7693,7 @@ export class GameEngine {
     }
     for (const cp of this.currentStage.checkpoints ?? []) {
       if (cp.x < x0 - 80 || cp.x > x1 + 80) continue;
+      if (cp.post) continue; // [ENG-W5F] (a golden orchid post draws itself: pieces/darePiece.ts)
       // (a lantern is its own checkpoint's picture: no pennant over it, hushArt.ts)
       if (this.currentStage.hush?.lanterns.some((l) => l.x === cp.x && l.y === cp.y)) continue;
       // World 5: the painted lace pennant

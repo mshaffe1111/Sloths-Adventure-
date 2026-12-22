@@ -69,6 +69,7 @@ import { DUSK_TOY, duskToyLayout } from './direct/lightHarness.ts';
 import { COOKIE_TOY, cookieToyLayout, FEAST_TOY, feastToyLayout, HILL_TOY, hillToyLayout, JELLY_TOY, jellyToyLayout, SNIFF_TOY, sniffToyLayout } from './direct/feastHarness.ts'; // (ENG-W5D)
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
 import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
+import { BASKET_TOY, basketToyLayout, BREATH_TOY, breathToyLayout, DARE_TOY, dareToyLayout, POSTS_TOY, postsToyLayout, STEAM_TOY, steamToyLayout } from './direct/dareHarness.ts'; // [ENG-W5F]
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -405,6 +406,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   cookies: { id: COOKIE_TOY, layout: cookieToyLayout, from: '5-1', cfg: { asides: false } },
   sniff: { id: SNIFF_TOY, layout: sniffToyLayout, from: '5-1', cfg: { asides: false } },
   feast: { id: FEAST_TOY, layout: feastToyLayout, from: '5-1', cfg: { asides: false } },
+  // [ENG-W5F] (5-5's pieces, on 5-1's config too)
+  posts: { id: POSTS_TOY, layout: postsToyLayout, from: '5-1', cfg: { asides: false } },
+  steam: { id: STEAM_TOY, layout: steamToyLayout, from: '5-1', cfg: { asides: false } },
+  breath: { id: BREATH_TOY, layout: breathToyLayout, from: '5-1', cfg: { asides: false } },
+  baskets: { id: BASKET_TOY, layout: basketToyLayout, from: '5-1', cfg: { asides: false } },
+  dare: { id: DARE_TOY, layout: dareToyLayout, from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
