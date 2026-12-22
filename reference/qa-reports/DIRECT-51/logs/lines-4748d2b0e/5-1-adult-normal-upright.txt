@@ -1,0 +1,49 @@
+{"stage":"5-1","bot":"adult","setting":"normal","orient":"upright","wall":217,"end":"shrine","g":134.7,"x":31357,"exitX":31392,"lost":[],"hits":0,"rescues":0,"taps":35,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[57,57],"endText":"×3 Dot We're not staying."}
+  SAID STORY (Next): The Orchid Sanctuary was the loveliest place on the whole road, and Pokey was counting the insides of his own eyelids.
+  SAID STORY (Next): It was barely afternoon, and the orchids were already closing, a few at a time.
+  SAID STORY (Next): On the trunk of the first tree, someone had carved a message with something small and sharp.
+  SAID STORY (Next): The letters were shaky, as if they'd been cut in a hurry. POKEY. DON'T SIT. M.
+  SAID STORY (Next): She got away from them.
+  SAID STORY (Next): She what? No. I followed that column the whole way up. She walked the whole way, Pokey, I watched her—
+  SAID STORY (Next): Dot stopped and looked at the letters again.
+  SAID STORY (Next): With a hairpin. She's so resourceful. She's the most resourceful person I know.
+  SAID STORY (Next): And now she doesn't have a hairpin, so if she needs to pick a lock, and I'm saying she will, she'll do it with a spoon.
+  SAID STORY (Next): She'll find a spoon. She always finds a spoon.
+  SAID STORY (Next): If she carved one, she carved more. She never leaves just one of anything. Watch the trees.
+  SAID STORY (Next): A little table stood in the middle of the path, set for two: china cups,
+  SAID STORY (Next): a plate of tiny cakes, two soft chairs, and a card in careful handwriting on a silk napkin.
+  SAID STORY (Next): "Do sit. The pot is warm. It is always warm."
+  SAID STORY (Next): That's very polite.
+  SAID STORY (Next): That's what makes it scary.
+  SAID STORY (Next): Pokey looked at the chairs. They looked back.
+  SAID STORY (Next): Dot. Be honest. How bad would it be if I just sat for one minute?
+  SAID STORY (Next): You'd be a chair, Pokey. You'd be, forever, a very still chair.
+  SAID 2.6s x395: DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+  SAID 5.2s x1132: Dot+1Bark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+  SAID 5.7s x1271: DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+  SAID 6.4s x1455: Dot+1Bark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+  SAID 11.5s x2873: DotThey close when we get near. Rude.
+  SAID 15.3s x3905: Dot+1They close when we get near. Rude.
+  SAID 16.3s x4170: DotFlick up to hop up or over.Skip tips
+  SAID 16.9s x4235: Dot+2Flick up to hop up or over.Skip tips
+  SAID 17.9s x4530: Dot+1Flick up to hop up or over.Skip tips
+  SAID 19.5s x4822: DotThey close when we get near. Rude.
+  SAID 22.7s x5581: Dot+1They close when we get near. Rude.
+  SAID 24.7s x6114: DotThey close when we get near. Rude.
+  SAID 41.2s x9566: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 41.8s x9732: Dot+2Soft makes you sleepy, Pokey. Don't stop on it.
+  SAID 43.3s x10164: Dot+1Soft makes you sleepy, Pokey. Don't stop on it.
+  SAID 44.4s x10450: Dot+2Soft makes you sleepy, Pokey. Don't stop on it.
+  SAID 51.1s x12183: DotFlick up into the trunk to grab it.
+  SAID 53.7s x12549: DotSlide your thumb up to climb.
+  SAID 83.2s x20102: DotHow polite. Flick up and hop over it.
+  SAID 83.8s x20249: Dot+1How polite. Flick up and hop over it.
+  SAID 84.8s x20515: DotHow polite. Flick up and hop over it.
+  SAID 94.1s x21957: DotAnother one. They've been talking.
+  SAID 108.6s x25165: PokeyIs something following us?
+  SAID 109.2s x25321: Pokey+1Is something following us?
+  SAID 111.3s x25902: PokeyIs something following us?
+  SAID 112.4s x26205: Pokey+1Is something following us?
+  SAID 113s x26362: DotA flag! Fall, and you start again here.
+  SAID 132.1s x30710: Pokey+1It's set for two.
+EXIT 0

@@ -1,0 +1,21 @@
+WHAT 5-1 COSTS: 12 plays, seeds 1-3, castBots' bots in the real engine
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 3, 151 s): 11, 120 s in all, 80% of the level
+   x 46 -> 4793 (y 782 -> 1080): 4738 px, 19.1 s; from the start to on a crumbling floor; in 3 of 3 plays
+   x 4900 -> 7135: 2225 px, 10.6 s; from on a crumbling floor to on a crumbling floor; in 3 of 3 plays
+   x 7339 -> 12296 (y 910 -> 618): 5251 px, 24.1 s; from on a crumbling floor to jump over a drop; in 3 of 3 plays
+   x 12733 -> 14355 (y 630 -> 896): 1613 px, 6.9 s; from on a crumbling floor to jump over a drop; in 3 of 3 plays
+   x 14840 -> 16690: 1841 px, 9.7 s; from jump over a drop to jump over a drop; in 3 of 3 plays
+   x 18116 -> 19260: 1135 px, 5.6 s; from jump over a drop to jump over a drop; in 3 of 3 plays
+   x 20255 -> 21040 (y 850 -> 1085): 775 px, 3.7 s; from jump over a drop to trolley; in 3 of 3 plays
+   x 22712 -> 23446 (y 1115 -> 518): 1299 px, 5.9 s; from on a crumbling floor to jump over a drop; in 3 of 3 plays
+   x 23509 -> 26315: 2797 px, 12.6 s; from jump over a drop to on a crumbling floor; in 3 of 3 plays
+   x 26359 -> 29594: 3226 px, 13.5 s; from on a crumbling floor to jump over a drop; in 3 of 3 plays
+   x 31027 -> 32992: 1965 px, 8.7 s; from on a crumbling floor to the end; in 3 of 3 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there with no put-past 3/3
+   adult     0 (0-0); got there with no put-past 3/3
+   child     0 (0-0); got there with no put-past 3/3
+   middle    0 (0-0); got there with no put-past 3/3
+3. THE CRUX: none. Nobody loses a try anywhere.

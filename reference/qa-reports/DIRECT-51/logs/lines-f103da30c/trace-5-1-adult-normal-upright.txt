@@ -1,0 +1,12 @@
+# 5-1-adult-normal-upright on f103da30c (vite dev, pagebot51.mjs, fresh save)
+{"stage":"5-1","bot":"adult","setting":"normal","orient":"upright","wall":226,"end":"shrine","g":142.7,"x":34337,"exitX":34372,"lost":[],"hits":0,"rescues":0,"taps":37,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[95,95],"endText":"STAGE CLEARED! Stage 5-1 · Don't Sit Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:19 SCORE 30,343 BEST – PETALS 78/127 HITS "}
+EXIT 0
+ok          360 -> x588    lag   228 @   3.0s  Dot    Bark is safe. Soft isn't. That's the rul
+ok         2020 -> x2352   lag   332 @   9.9s  Pokey  Don't sit. All right, Meeca.
+ok         3020 -> x3549   lag   529 @  14.2s  Dot    They close when we get near. Rude.  again x5237
+ok        23690 -> x23712  lag    22 @  97.0s  Dot    Another one. They've been talking.
+ok        27560 -> x27681  lag   121 @ 115.1s  Pokey  Is something following us?
+ok        29010 -> x29130  lag   120 @ 120.8s  Dot    Just the evening. Keep walking.
+ok        32922 -> x33045  lag   123 @ 137.4s  Pokey  It's set for two.
+ok        34042 -> x34171  lag   129 @ 141.6s  Dot    We're not staying.
+BAR PASS
