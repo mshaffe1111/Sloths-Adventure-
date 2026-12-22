@@ -139,20 +139,20 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // 5 IN THE WAY: on a bough; the hollow goes by under his feet
   road('5 the butler in the way', 1280, 800, (at, y) => {
     const low = y + 172;
-    m.under = [at(180), at(1180), low]; m.two.push([at(265), at(1070)]); m.gaps.push([at(180), at(265)], [at(480), at(600)], [at(1070), at(1180)]);
+    m.under = [at(180), at(1180), low]; m.two.push([at(265), at(1275)]); m.gaps.push([at(180), at(265)], [at(480), at(600)], [at(1055), at(1155)]);
     return {
-      floors: [ground(at(0), at(180), y), bough(at(265), at(480), y), bough(at(600), at(1070), y), ground(at(180), at(1180), low), ground(at(1180), at(1280), low - 90)],
+      floors: [ground(at(0), at(180), y), bough(at(265), at(480), y), bough(at(600), at(1055), y), bough(at(1155), at(1275), y), ground(at(180), at(1180), low), ground(at(1180), at(1280), low - 90)],
       butlers2: [cup(at(860), y, 'cup')], softBeds: [{ kind: 'mossBed', x: at(700), floor: low }],
       says: [{ x: at(615), text: LINES_56.tea, story: 'Butler' }],
-      petals: [petal(at(222), y, 80), petal(at(540), y, 85), petal(at(860), y, 140), petal(at(650), low, 80), petal(at(750), low, 80), petal(at(1125), y, 70)],
+      petals: [petal(at(222), y, 80), petal(at(540), y, 85), petal(at(860), y, 140), petal(at(650), low, 80), petal(at(750), low, 80), petal(at(1105), y, 110)],
     };
   });
   // 5a THE POURING BUTLER, over the second cloth: after the ribbon and the cup, and his lesson is the level's own line, laid just before the piece's own tip would come (700 px off), which Dot's two tips in 30 s would swallow
   road('5a down to the butler', 300, 945, (at, y) => ({ says: [{ x: at(easy ? 205 : 95), text: RUDE_LINES.pour, story: 'Dot' }], flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
   road('5a the butler over the cloth', 925, Y56.low, (at, y) => {
-    const x0 = at(easy ? 300 : 270), x1 = at(790);
+    const x0 = at(270), x1 = at(790);
     m.pin = { x: x1 - 40, y };
-    return { cloths: [cloth(x0, x1, y, 'two')], butlers2: [pour(x0 + (easy ? 320 : 240), x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
+    return { cloths: [cloth(x0, x1, y, 'two')], butlers2: [pour(x0 + (easy ? 350 : 240), x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
   });
   // 5b THE FIRST DASH: two tables well apart and a butler over both; under one he is safe, between them he is not (caught, he only sits: the lesson)
   road('5b before the dash', 230, 1105, (at, y) => ({ flags: [f(at(110), y)] }));
