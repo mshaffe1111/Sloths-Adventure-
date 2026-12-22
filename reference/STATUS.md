@@ -179,3 +179,8 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   Frames REPORTED 1.49x -> 0.70x of 4-3 upright, but by a timer that may miss late drawing: the strict ratio is being taken; not quoted before that.
   Job 4 given: sky shows through the crown's foot at the join (old fault, one slit visible upright). ENG-BOTS2: two fixes in (rescues 17 -> 8 of 360),
   tracing the rest; the lead asked whether ring 2's crumbling stones are the narrowest in the game.
+- 8:30 PM: ENG-BOTS2's four bot fixes (4547ea988) READ and accepted as code; 4-9 kid + adult 160/160, 0 rescues (REPORTED); other sweeps running.
+  RULED: 4-9's crumbling stones stay (110 px, the game's narrowest hops across, 1-5 had 120; a miss costs no life; Easy 130).
+  FOUND (reported from traces): at the top of a climb a held left thumb throws him off the side with no ledge; 151 of 197 climbs in Worlds 1-4 have
+  one ledge. RULED: he goes to the one ledge there is, a fresh push away still counts. ENG-VAULT (t-eng-vault), same session, tonight to 10:15 PM;
+  its all-level sweep tomorrow. In the live game today too; not in 0.10.17.
