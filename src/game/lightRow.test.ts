@@ -154,6 +154,34 @@ test('f. a stage with no light row has none of it', () => {
 
 const TOYS = { [DUSK_TOY]: duskToyLayout, [LAMPS_TOY]: lampsToyLayout, [HALL_TOY]: hallToyLayout, [MOON_TOY]: moonToyLayout, [CANDLES_TOY]: candlesToyLayout };
 
+test('f. a drop on such a level has no water to see, and a fall into it no splash; without the light row both are as they were; the fall costs the same', () => {
+  const run = (lightOn: boolean) => {
+    const sim = play(DUSK_TOY, duskToyLayout, 'normal');
+    const e = sim.e as unknown as { currentStage: { waterY?: number; safeWater?: unknown }; player: { x: number; y: number; vy: number; grounded: boolean }; platforms: unknown[]; w5: Lit; spawnWaterSplash(...a: unknown[]): void; pricedFall(why: string): boolean; drawWaterAndFlags(c: unknown, w: unknown): void; camera: { x: number; y: number } };
+    if (!lightOn) Object.defineProperty(e.w5, 'lightView', { get: () => null, set() {} });
+    e.currentStage.waterY = 1400;
+    e.currentStage.safeWater = undefined;
+    let n = 0, splashes = 0;
+    const lost: string[] = [];
+    e.spawnWaterSplash = () => { splashes++; };
+    e.pricedFall = (why) => { lost.push(why); return true; };
+    const ctx = new Proxy({}, { get: (_t, k) => String(k).startsWith('create') ? () => ({ addColorStop() {} }) : k === 'canvas' ? { width: 800, height: 450 } : () => { n++; }, set: () => true });
+    e.currentStage.waterY = undefined;
+    e.drawWaterAndFlags(ctx, { id: 5 });
+    const none = n;
+    n = 0;
+    e.currentStage.waterY = 1400;
+    e.drawWaterAndFlags(ctx, { id: 5 });
+    const water = n > none;
+    e.platforms.length = 0;
+    Object.assign(e.player, { y: 1390, vy: 600, grounded: false });
+    for (let i = 0; i < 12 && !lost.length; i++) sim.frame();
+    return { water, splashes, lost: lost[0] };
+  };
+  assert.deepEqual(run(true), { water: false, splashes: 0, lost: 'water' });
+  assert.deepEqual(run(false), { water: true, splashes: 1, lost: 'water' });
+});
+
 test('h. every mood names a backdrop with a seam to begin at, and no wash over the world is heavy enough to hide him', () => {
   for (const [mood, look] of Object.entries(MOOD_LOOK)) {
     const seam = W5_SEAMS[LIGHT_STEM[mood as keyof typeof LIGHT_STEM]];

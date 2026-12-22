@@ -149,7 +149,7 @@ export function drawLeafBit(ctx: CanvasRenderingContext2D, set: 'green' | 'warm'
   return true;
 }
 
-/** (ENG-W5E) one painted leaf of the sheet by its name, its middle at (x, y), drawn w x h; false until the sheet has loaded */
+/** (ENG-W5E) one painted leaf of the sheet by its name, its middle at (x, y), drawn w x h (h 0: the painting's own shape); false until the sheet has loaded */
 export function drawLeafPiece(ctx: CanvasRenderingContext2D, key: string, x: number, y: number, w: number, h: number, o: { rot?: number; alpha?: number; flip?: boolean } = {}): boolean {
   load();
   const f = LEAF_FRAMES[key];
@@ -159,7 +159,8 @@ export function drawLeafPiece(ctx: CanvasRenderingContext2D, key: string, x: num
   if (o.rot) ctx.rotate(o.rot);
   if (o.flip) ctx.scale(-1, 1);
   if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
-  drawSheet(ctx, atlas, f.x, f.y, f.w, f.h, -w / 2, -h / 2, w, h);
+  const tall = h || (w * f.h) / f.w;
+  drawSheet(ctx, atlas, f.x, f.y, f.w, f.h, -w / 2, -tall / 2, w, tall);
   ctx.restore();
   return true;
 }
