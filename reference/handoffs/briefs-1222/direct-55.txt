@@ -1,0 +1,21 @@
+DIRECT-55: 5-5 "THE GOLDEN DARE". Branch t-direct-55. Pieces: ENG-W5F (orchid post, steam, baskets), ENG-W5E (pads), World 4's glide and warm air.
+A child says: "Pick the golden orchid if you're brave, but then that resting place is gone." The world's spike: Normal 48 on the meter. Dusk, gold lamps.
+ 1. FIRST THING: a post with a golden orchid on flat bark. Nothing hard follows, so a child can take it and learn what it means.
+ 2. STEAM: a steady teapot under a gap; open the leaf, ride it up. Baskets of orchids as small steps between two glides, petals on the arc.
+ 3. THE SECOND POST, before a breathing pot: the lid rattles, the steam comes, it rests. Step in early for the high road, late for the low one.
+ 4. A GLIDE ONTO LEAF PADS (three notes, 5-4's own tune), then onto soft ground: land and keep walking.
+ 5. THE THIRD POST, before the hardest piece: glide, steam, pad, liana, bark.
+ 6. THE TURN, GIVE ONE BACK: a long bare stretch and a WILTED post, just before the last hard crossing. If he carries an orchid he may plant it (the same gesture):
+    the post wakes and saves him. A treasure for a rest. He can walk by and dare it; if he carries none, a kept post stands a little further back.
+ 7. THE LAST CROSSING, the full ask: two breathing pots out of step, a basket, a liana, one long glide home into the sun.
+ 8. THE BRANCH WHERE THE ORCHIDS HANG IN ROWS. They stand. The world's middle chapter plays (W5_MID, as it does today). If he carries any orchid, one line before it.
+WORDS
+ w5.post | Dot | Rest here. Or duck and pick it. | first post in view; w5.post2 | Dot | Pick it, and this rest is gone. | as he first stands at it
+ w5.steam | Dot | Warm steam! Open your leaf and ride it. | first steam in view
+ w5.plant | Dot | Duck to plant one. It'll wake up. | the wilted post, only if he carries one
+ s55keep | Dot | Sensible. I like sensible. | leaving the first post untaken; s55take | Dot | Brave. I hate brave. | the first orchid taken (one of the two plays)
+ s55for | Pokey | They're for somebody. | the second orchid taken
+ s55rattle | Dot | The lid rattles first. Then whoosh. | first breathing pot in view
+ s55end (narration, only if he carries any) | Pokey had picked her orchids. He didn't say for whom. | before W5_MID
+Journal 5-5: "If I pick one, I can't rest there. I picked one. I'm still thinking about it." Clue: "An Orchid, Pressed Flat". Stage line: "Gold orchids on the resting
+places. Take one if you dare."

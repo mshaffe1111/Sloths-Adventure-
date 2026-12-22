@@ -1,0 +1,24 @@
+DIRECT-56: 5-6 "NO TEA, THANK YOU". Branch t-direct-56. Pieces: ENG-W5G (tablecloth, pouring butler, Dot's tug, tagged pot), W5B (trolley, bloom).
+A child says: "Creep under the tablecloth, and Dot does the rude bits." A change of pace: dim, hushed, funny. Normal 44 on the meter.
+ 1. THE CARVING "NO TEA. BE RUDE. M.", cut high on a branch. Lamps, long tables, a clock somewhere.
+ 2. A CLOTH: duck and creep. He is a bump going along the hem, tail out behind.
+ 3. A BUTLER over the next cloth, pouring at the bump, always a beat late. Creep, wait, creep.
+ 4. DOT'S FIRST TUG: a drawer with a ribbon; he stands still, she looks at him, sighs, yanks. A step up.
+ 5. THE BUTLER IN THE WAY, cup held out: "Tea, sir? It is always warm." Hop over or go under. Drinking makes him sleepy a moment, never harm.
+ 6. THE CLOTH WHIPPED OFF: Dot takes the cloth from under the china; the bare table is a safe step over a gap. The trolley comes through; creep under to let it by.
+ 7. THE TURN, TEA FOR THE FLOWER: a wilted bloom in a pot under a ledge too high to jump, a cloth beside it, a butler above. The butler always pours at his bump,
+    a beat late. Creep so that the late pour falls on the flower: it drinks, stands up, and is a bounce bloom that tosses him over. The politest rude thing he
+    has ever done. Three pours at most; Dot hints; Easy: one.
+ 8. THE FULL ASK: cloth, tug, bare table, a second flower to water, a trolley, all in one dim hall.
+ 9. THE POT WITH THE TAG "Mr. Pokey". They know his name. THE LAST BUTLER offers. Dot is out of breath. Pokey says it himself. The butler bows, a real bow.
+WORDS
+ w5.cloth | Dot | Slide down and creep under the cloth. | first cloth in view (use the engine's true duck gesture words)
+ w5.tug | Dot | Stand by the ribbon. I'll do it. | first ribbon in view
+ w5.pour | Dot | He pours, then he rests. Go then. | first pouring butler in view
+ s56tree | Pokey | Be rude. I'm not very good at that. | at the carving; s56tree2 | Dot | I am. | right after
+ s56tea | Butler | Tea, sir? It is always warm. | beat 5; s56tea2 | Pokey | It smells lovely. | s56tea3 | Dot | EXCUSE ME! He's BUSY! | right after
+ s56pull | Dot | Sorry! Not sorry. Sorry! | the first cloth whipped off
+ s56flower | Pokey | That one looks thirsty. | beat 7, first sight; s56flower2 | Dot | He pours wherever you are, Pokey. | after 8 s
+ s56tag | Pokey | It has my name on it. | the tagged pot
+ s56no | Pokey | No tea. Thank you. | the last butler; s56no2 | Dot | That was the rudest thing you've ever said. | right after
+Journal 5-6: "I said no thank you to a butler. My ears were hot for an hour." Clue: "A Tag With His Name". Stage line: "Nobody can offer you tea if you're under the table."

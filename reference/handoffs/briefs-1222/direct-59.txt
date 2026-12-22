@@ -1,0 +1,20 @@
+DIRECT-59: 5-9 "TABLE FOR ONE". Branch t-direct-59. Pieces: ENG-W5H (rooms, all tries at once) and every World 5 piece.
+A child says: "Tiny rooms. Miss, and you're back at the door before you can blink." The exam. Normal 50 on the meter. The parlour stairs, candles.
+ FOOT OF THE STAIRS: a menu card. "Tonight: Seating. Cakes. Silk. Tea. The View." Her trees stop here.
+ ROOMS, each one upright screen, one rule each, 8 to 20 s when you know it:
+ 1. SEATING: two creeping chairs; bring one to the high door. 2. CAKES: cookie, jelly, a cookie to let break. 3. SILK: five notes; the bell rings closer. 4. TEA: a cloth, a late butler, a
+ thirsty flower. 5. THE VIEW: two moonflowers against each other.
+ 6. THE TURN, THE EMPTY ROOM: one soft chair in the middle, a candle, a card with his name. The door across is open. Nothing moves. Nothing happens. After all that, the only thing to do is
+    walk past a comfortable chair. (Everybody will wait for the trick. There is none.) If he sits: wiggle, back to the door, and the card has not changed.
+ 7. EVERYTHING ONCE, a golden orchid post at its door, take it or keep it: chair, cookie, note, pour, moonlight, in one climb of three short rooms.
+ THE TOP: the last table, set for one, a week's dust, "Mr. Pokey" in careful handwriting.
+ ALL TRIES AT ONCE: the little crowd of Pokeys, one of them making it. Then the Queen's door.
+WORDS
+ w5.room | Dot | Miss one and it's back to its door. | the first room
+ s59menu | Dot | Seating. Cakes. Silk. Tea. The view. | the menu card; s59menu2 | Dot | Her trees stop here. It's just us. | right after
+ s59empty | Dot | That's it? It's just a chair? | the empty room; s59empty2 | Pokey | That's the hardest one. | as he walks out of it, never having sat
+ s59dust | Pokey | It's been waiting a while. | the last table
+ s59crowd | Dot | Look at them all. Look at you. | as the crowd runs
+ s59door | Pokey | Don't sit. Don't eat. Hands off. No tea. | at the door; s59door2 | Pokey | And don't stop. | right after (the boss scene's doily line follows, as it does today)
+Journal 5-9: "I was asked to sit eleven times. I counted, so I wouldn't." Clue: "A Place Card". Stage line: "Five courses. Don't touch any of them."
+LENGTH: a run that knows every room is still 2:00 or more; a first-timer 4 to 6 minutes, never bored: a miss costs under a second.

@@ -1,0 +1,21 @@
+DIRECT-57: 5-7 "JUST FOR A MINUTE". Branch t-direct-57. Pieces: ENG-W5G (three-ways tree, sleepers, note chair, tug), W5A (stumps), World 4's nets.
+A child says: "A whole tree of hiding places, and everyone in it sat down for just a minute." Roaming. Normal 43 on the meter. Evening, one lantern.
+ 1. THE FOOT OF THE TREE. Three ways up at once: net, vine, boughs. High up, small and pink, a BELL shows through the leaves on the very first screen: the thing they are
+    looking for has been in plain sight since the start.
+ 2. STOREY ONE: every way up comes back to the trunk. Something behind a bough that only the net can see.
+ 3. THE FIRST SLEEPER: a soldier in a soft chair, cup halfway up. Walk softly past. The bell again, nearer, from the other side.
+ 4. STOREY TWO: Dot's tug on a camp chest; a stump that finds a petal; a high road and a low road.
+ 5. THE TURN, DOT WON'T: above the camp there is a ribbon on a drawer, and Dot shakes her head: too loud here, they'd wake. For once nobody does the rude bit. He finds the
+    quiet way: along the net behind the sleepers, or up the vine through the lantern's light. (Dot's tug simply is not offered; nothing wakes, ever.)
+ 6. THE CAMP: four sleepers in a ring, an empty chair, a blanket, the note under the pink bell. He stands by it; it lifts into Dot's claws. She reads it and goes quiet.
+ 7. ON UP, three short ways again, a little harder, no words from Dot at all.
+ 8. THE TOP BOUGH: the whole moonflower valley below, still closed.
+WORDS
+ s57foot | Dot | Three ways up. They all meet. | the foot
+ s57bell | Pokey | There's a pink bell up there. | beat 3, the bell nearer
+ s57sleep | Dot | He sat. Just for a minute, probably. | the first sleeper; s57sleep2 | Pokey | His tea's still warm. | right after
+ s57shh | Dot | Not here. They'd wake. | the ribbon above the camp
+ s57note (after the note's own page) | Pokey | Dot? You've gone quiet. | s57note2 | Dot | I'm fine. Keep climbing. | right after
+ s57top | Dot | That's where she was going. | the top bough
+Finds: w5_note's place is the empty chair; its hint: "The tree of sleepers. Look for a pink bell."
+Journal 5-7: "They only sat down for a minute. I keep thinking about how long a minute is." Clue: "A Blanket, Folded". Stage line: "Climb any way you like. Tread softly."

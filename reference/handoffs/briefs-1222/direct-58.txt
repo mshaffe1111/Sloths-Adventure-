@@ -1,0 +1,20 @@
+DIRECT-58: 5-8 "WHERE SHE STOPPED". Branch t-direct-58. Pieces: ENG-W5H (moon steps, the stare, the dark flower), W5E (pads), W5F (steam), W5A (stump).
+A child says: "The moonflowers breathe. Walk when they do, and don't stop to stare." Normal 48 on the meter. Night coming; petals fall like snow.
+ 1. THE VALLEY, flowers closed. Bark steps over a gentle gap.
+ 2. THE FIRST BREATH over solid ground: it opens, petal steps glow; it closes, they fade and bark steps are there. Walk with it.
+ 3. ONE FLOWER over a real gap. The way is always somewhere.
+ 4. THE STARE: a long lit stretch, the loveliest view in the game. His eyes droop if he stands. Dot chatters so he won't look.
+ 5. TWO FLOWERS BREATHE AGAINST EACH OTHER: the light walks across the valley and he walks with it. A stump in the shade, off the road. Steam under the longest gap.
+ 6. THE DARK FLOWER that will not open. A small light comes close, once, and shows three steps.
+ 7. THE FULL ASK: the wave, leaf pads in tune, the wave again, over a real drop.
+ 8. WHERE SHE STOPPED: the great moonflower, open. Trampled ground, one grey thread on a root. The carving, as the player cut it: DON'T STOP TO LOOK. LOVE, M. No music but one line of
+    her theme. He stands on bark and reads it.
+ 9. THE TURN, HE WALKS ON: ahead is dark, no steps. While he stands and looks, nothing comes. When he turns his back on the loveliest thing in the valley and walks, the light
+    comes after him, and the steps light one by one just ahead of his feet, all the way to the parlour stairs. No hazard, no hurry, no words.
+WORDS
+ w5.moon | Dot | The flower's breathing. Walk with it. | first flower in view
+ s58stare | Dot | Anyway! Did I tell you about my cousin's nest? | beat 4; s58stare2 | Dot | It's a very bad nest. Keep walking. | 6 s on
+ s58light | Pokey | Dot, did you see that? | after the small light goes; s58light2 | Dot | See what? | right after
+ s58here | Pokey | She stopped here. | after the carving; s58here2 | Dot | And you're not going to. | right after
+Journal 5-8: "She told me not to stop, and it was the only place she did." Clue: "One Grey Thread". Stage line: "The prettiest valley on the road. Keep walking."
+ASK OF ENG-W5H's PIECES: the great flower's light follows him from behind (`follow: true`): steps ahead light only while he walks away; never dropped if he stops (what is lit stays lit).
