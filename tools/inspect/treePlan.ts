@@ -6,6 +6,7 @@
  * Where a storey has several ways up (a net, a vine, boughs; two or three of them, forked boughs too) the seed says which is taken, a
  * different one on the next storey, so a set of seeds climbs them all.
  * A storey may be of many floors (a dip, a step, a break he jumps). A crumbling floor that is broken is left out until it has grown back.
+ * A vine may hang past a broken bough's end: he leaps to it.
  * No stage id, no x. A TREE is a stage that travels UP and has, somewhere, a net AND a vine between the same two floors: its ways up are a choice. Every
  * other climb (1-4, 2-6, all of World 4's: one way up at each turn) is left to the first-timer's own skills, as it was.
  */
@@ -14,12 +15,12 @@ import { NET, netJoins, type Net } from '../../src/game/net.ts';
 
 export interface Pt { x: number; y: number }
 /** one move on: from `a` to `b` by its kind; `x` where he takes it on `a`, `lx` where it sets him down on `b` */
-export interface Leg { kind: 'hop' | 'net' | 'vine'; a: Platform; b: Platform; x: number; lx: number; net?: Net; top?: number }
+export interface Leg { kind: 'hop' | 'net' | 'vine'; a: Platform; b: Platform; x: number; lx: number; net?: Net; top?: number; /** a vine hung past a's end (its x): he leaps to it from there */ leap?: number }
 export interface TreePlan { next: ReadonlyMap<number, Leg>; goal: Platform; cost: ReadonlyMap<number, number>; joins: readonly Leg[]; exit: Pt }
 interface StageLike { platforms: Platform[]; nets?: Net[]; vines?: ReadonlyArray<{ x: number; topY: number; bottomY: number; vineType?: string }>; exitTotemX?: number; exitTotemY?: number; config?: { travel?: string } }
 
 /** px: a bough is a thin floor narrower than this; a storey's own floor is wider than `wide` */
-export const TREE = { bough: 150, wide: 180, thin: 60, up: 140, gapUp: 130, gapLow: 180, gap: 250, drop: 330, other: 700 } as const;
+export const TREE = { bough: 150, wide: 180, thin: 60, up: 140, gapUp: 130, gapLow: 180, gap: 250, drop: 330, other: 700, leap: [10, 125] } as const;
 export const isBough = (q: Platform): boolean => q.width < TREE.bough && q.height < TREE.thin;
 const clamp = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
 const right = (q: Platform) => q.x + q.width;
@@ -50,6 +51,12 @@ export function treeLegs(st: StageLike, gone?: ReadonlySet<number>): Leg[] {
     out.push({ kind: 'net', a, b, net: n, x: clamp((n.x0 + n.x1) / 2, Math.max(a.x + 4, n.x0), Math.min(right(a) - 4, n.x1)), lx: clamp((n.x0 + n.x1) / 2, b.x + 20, right(b) - 20) });
   }
   for (const v of (st.vines ?? []).filter((q) => q.vineType === 'tree_climb')) for (const a of fl) {
+    // (hung past a broken end, and over the height of his hop: leapt to, never when it can be walked to)
+    const past = v.x > right(a) ? v.x - right(a) : a.x - v.x;
+    if (past > TREE.leap[0] && past <= TREE.leap[1] && v.bottomY > a.y - 70 && v.topY < a.y - 120) {
+      const e = v.x > right(a) ? right(a) - 10 : a.x + 10;
+      for (const b of fl) if (b !== a && b.y < a.y - 60 && b.y >= v.topY - 24 && b.y <= v.topY + 110 && v.x > b.x - 50 && v.x < right(b) + 50) out.push({ kind: 'vine', a, b, x: e, lx: clamp(v.x, b.x + 20, right(b) - 20), top: v.topY, leap: v.x });
+    }
     if (Math.abs(a.y - v.bottomY) > 40 || v.x < a.x - 10 || v.x > right(a) + 10) continue;
     for (const b of fl) if (b !== a && b.y < a.y - 60 && b.y >= v.topY - 24 && b.y <= v.topY + 110 && v.x > b.x - 50 && v.x < right(b) + 50) out.push({ kind: 'vine', a, b, x: v.x, lx: clamp(v.x, b.x + 20, right(b) - 20), top: v.topY });
   }
@@ -112,7 +119,8 @@ export function treeRoutePts(plan: TreePlan, plats: readonly Platform[], from: P
     if (!l || k > 400) return null;
     c.push({ x: l.x, y: f.y });
     // (up its own line, then across onto the floor)
-    if (l.kind !== 'hop') c.push({ x: l.x, y: l.b.y });
+    if (l.leap !== undefined) c.push({ x: l.leap, y: f.y });
+    if (l.kind !== 'hop') c.push({ x: l.leap ?? l.x, y: l.b.y });
     c.push({ x: l.lx, y: l.b.y });
     f = l.b;
   }

@@ -1611,7 +1611,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (!faultsK.length) faultsK.push(...lightSourceFaults(lightRows, platforms));
   if (faultsK.length) throw new Error(`direct level ${config.id}: lights: ${faultsK.join('; ')}`);
   // ENG-W5G: the rude pieces, after every floor is laid (w5RudeLay.ts), then checked
-  const { low, ...rude } = layRude(L.beats.map(longCloths), { platforms, pid: () => pid++, pick: (c) => (pick(c), cid - 1), spawn: L.spawn });
+  const { low, ...rude } = layRude(L.beats.map(longCloths), { platforms, pid: () => pid++, pick: (c) => (pick(c), cid - 1), spawn: L.spawn, waterY: L.waterY });
   const faultsR = rudeFaults({ ...rude, low, way: L.exit.x < L.spawn.x ? -1 : 1 }, platforms, checkpoints, { trolleys, width: L.width });
   if (faultsR.length) throw new Error(`direct level ${config.id}: rude pieces: ${faultsR.join('; ')}`);
   // ── ENG-W5H ── (the moon steps' platforms last, so every row before them keeps its ids; then the rooms, over everything laid)

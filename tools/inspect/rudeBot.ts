@@ -10,6 +10,7 @@
  *           and on for the ledge it throws him to
  *   ride    a trolley on a rail over a gap: he waits on the bark by its stretch till it has come in to him, hops on its tray, stands still on it to
  *           the far bank, and walks off
+ *   low     a butler over the rail: he ducks on the tray before he comes under him, and stays low till he is past
  *   ways    THE TREE: he follows its plan (treePlan.ts), storey by storey, to the next ways up, wherever the shrine is; of a storey's net, vine
  *           and boughs he takes the one his seed says (a different one on the next storey), so all are climbed
  */
@@ -21,7 +22,7 @@ import { NET, type Net } from '../../src/game/net.ts';
 import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type TreePlan } from './treePlan.ts';
 import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, THIRST, tugOut } from '../../src/game/w5Rude.ts';
 
-export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true };
+export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true, low: true };
 
 interface Vined { x: number; topY: number; bottomY: number; vineType?: string }
 interface Bot {
@@ -32,7 +33,7 @@ interface Bot {
 /** thrown by a flower: the ledge he steers for, till he is down */
 const thrown = new WeakMap<object, { x: number; y: number; second: boolean }>();
 /** a hop under way to a floor he chose: his thumb steers for its near part, holds the jump, and jumps again at the top if he needs it */
-interface Hop { x0: number; x1: number; y: number; second: boolean; air: boolean; n: number }
+interface Hop { x0: number; x1: number; y: number; second: boolean; air: boolean; n: number; /** a vine he leaps to (its x): Up held as he comes to it */ vine?: number }
 const hops = new WeakMap<object, Hop>();
 
 /** start a hop from the ground to the floor q */
@@ -49,6 +50,14 @@ function hopping(b: Bot): Pad | null {
   if (p.climbing) { hops.delete(b); return null; }
   if (p.grounded && h.air) { hops.delete(b); return null; }
   if (!p.grounded) h.air = true;
+  // (a leap to a vine: a run's hop out over the drop, his thumb up as he comes to it; the second jump if he is sinking short of it)
+  if (h.vine !== undefined) {
+    const go: Pad = h.vine > p.x + 4 ? { right: true } : h.vine < p.x - 4 ? { left: true } : {}, near = Math.abs(h.vine - p.x) < 50;
+    if (!h.air) return ++h.n % 4 === 0 ? { ...go, jump: true, press: true } : { ...go, jump: true };
+    const again = !h.second && !near && p.vy > -60;
+    if (again) h.second = true;
+    return { ...go, ...(near ? { up: true } : {}), ...(p.vy < 0 || again ? { jump: true } : {}), ...(again ? { press: true } : {}) };
+  }
   // (the press did not take on his landing frame: again, standing, never walked off the edge without it)
   if (!h.air) return ++h.n % 4 === 0 ? { jump: true, press: true } : { jump: true };
   const tx = Math.max(h.x0, Math.min(h.x1, p.x));
@@ -102,6 +111,12 @@ function waysUp(b: Bot): Pad | null {
   if (l.kind !== 'hop') {
     if (Math.abs(l.x - p.x) > 260) return null;
     taking.set(b, l);
+    if (l.leap !== undefined) {
+      const go = to(l.x, 10);
+      if (go) return go;
+      hops.set(b, { x0: l.leap, x1: l.leap, y: l.b.y, second: false, air: false, n: 0, vine: l.leap });
+      return { ...(l.leap > p.x ? { right: true } : { left: true }), jump: true, press: true };
+    }
     return to(l.x, l.kind === 'net' ? 24 : 8) ?? { up: true };
   }
   // (from one of a storey's own floors to the next: his own legs, as on any road)
@@ -126,6 +141,8 @@ function ride(b: Bot): Pad | null {
     if (Math.abs(p.y - top) < 3 && p.x > st.x - 12 && p.x < st.x + TROLLEY.w + 12) {
       const there = way > 0 ? st.x > tr.rail.x1 - 6 : st.x + TROLLEY.w < tr.rail.x0 + 6;
       const mid = st.x + TROLLEY.w / 2;
+      const pours = (b.e.w5 as { rude?: RudePlay | null }).rude?.view.w.pourers ?? [];
+      if (RUDE_SKILL.low && pours.some((q) => q.rail && Math.abs(q.y - tr.y) < 1 && (q.x0 - p.x) * way < 110 && (q.x0 - p.x) * way > -50)) return { down: true };
       return there ? go : Math.abs(mid - p.x) > 26 ? (mid > p.x ? { right: true } : { left: true }) : {};
     }
     if (Math.abs(p.y - tr.y) > 3) continue;
@@ -224,7 +241,7 @@ export function rudeBotStep(bot: unknown): Pad | null {
   }
   // a pour ahead: short of its reach until he rests; in it, never still
   if (RUDE_SKILL.pour) for (const [i, q] of (w.pourers ?? []).entries()) {
-    if (!on(q.y)) continue;
+    if (!on(q.y) || q.rail) continue;
     const near = way > 0 ? q.x0 : q.x1, far = way > 0 ? q.x1 : q.x0;
     const d = dist(near) - POUR.half - POUR.body - HALF;
     const s = v.pourers[i];
