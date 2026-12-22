@@ -23,7 +23,7 @@ import type { NetRow } from './netLay.ts';
 type Pt = { x: number; y: number };
 type Row = { x: number; floor: number; n: number; apart?: number };
 /** the world: its ground, its size, and where the first ways stand (their outer edge) */
-export const TREE57 = { left: 420, width: 3800, ground: 4400, height: 4650, trunk: 1900 } as const;
+export const TREE57 = { left: 420, width: 3800, ground: 4500, height: 4750, trunk: 1900 } as const;
 const PETAL = 34, DECK = 34, BOUGH = 30;
 /** a road runs on this far past the ways at its end, so a step off their outer side lands on it, never at the tree's foot */
 const OUT = 230;
@@ -48,8 +48,8 @@ const WAYS: WaysRow[] = [
   { rise: 480, from: 128, nets: [[0, 128, 0]], boughs: [[200, 330, 85], [345, 460, 170], [200, 320, 255], [345, 460, 335], [200, 320, 412]] },
   // 6 the vine inside, the boughs up the outside
   { rise: 500, from: 0, vines: [[90, 0, 500]], boughs: [[-215, -115, 85], [-100, -10, 170], [-215, -115, 255], [-100, -10, 340], [-215, -115, 422]] },
-  // 7 a wide net or the vine
-  { rise: 460, from: 160, nets: [[0, 160, 0]], vines: [[225, 0, 460]] },
+  // 7 a wide net or the vine (this high: no jump off the camp's high boughs reaches its road)
+  { rise: 560, from: 160, nets: [[0, 160, 0]], vines: [[225, 0, 560]] },
   // 8 narrow boughs, or a net a hop up
   { rise: 340, from: 96, nets: [[0, 96, 80]], boughs: [[170, 260, 85], [300, 385, 170], [180, 265, 255]] },
   // 9 all three once more, as at the foot
@@ -166,7 +166,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
         nets: [{ ...span(q.x(760), q.x(1080)), top: q.y(70), bottom: q.y(-205) }],
         climbs: [{ x: q.x(230), top: q.y(300), bottom: q.y(-25) }],
         // the trunk itself, hollow at its foot: everyone goes on through the arch where the empty chair stands
-        floors: [{ ...span(q.x(1145), q.x(1315)), y: q.y(425), style: 'moss_stone', thin: 425 + 230 - ARCH }],
+        floors: [{ ...span(q.x(1145), q.x(1315)), y: q.y(525), style: 'moss_stone', thin: 525 + 230 - ARCH }],
         sleepers: [...([[880, -205], [1055, -230], [1405, -230], [1580, -205]] as const).map(([u, h]) => ({ x: q.x(u), floor: q.y(h), face: u < 1230 ? q.on : q.back })), { x: q.x(1230), floor: q.y(-230), face: q.back, note: 'w5_note' }],
         petals: [...q.pet([120, 1885, 2060])],
         flags: q.flag(420, 1990),
