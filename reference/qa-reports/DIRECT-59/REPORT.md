@@ -33,7 +33,7 @@ tries. Logs: logs/bar-one-more-normal.txt, bar-evening-normal-1-3.txt. The bar m
 3. Both tapes, Normal and Easy, up and sideways: every tape in tapes/ is for an older layout now.
 4. The late cards, and "No post, no door. It's back to the first one.": measure again, ENG-W5T's room cards are in this base (roomLines).
 5. The crux is room 10, 65% through; levelcost says "not in the last third".
-6. Room 10 took the adult a fall in every Normal run. Accepted by the lead, but look whether it is always the same one.
+6. Room 10 costs the adult on Normal one fall a run on average (6 in 6 runs). Accepted by the lead, but look whether it is always the same one.
 7. Rough in my own stills: right of room 7, sideways, the taught leap's stepped floor shows two straight upright cuts in its earth. Same cure as room 10's.
 8. ENG-W5JOIN has the drawing breach at x 6,715.
 
