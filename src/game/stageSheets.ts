@@ -64,6 +64,7 @@
  */
 import { DRESS_NEW_URLS } from './dressNewData.ts';
 import { HAND_STAGES, W3_PUZZLES } from './protoStage.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { W2_PUZZLES, W2_STAGES } from './w2Stages.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
 import { SLIDE_STAGE_ID } from './w7Slide.ts';
@@ -214,7 +215,11 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // with no hand-built plan left, rolled from its world's kit whatever the switch (stageGenerator.ts listedRoll, the same test): it
   // draws its STAGE_DRAWS row, never the old generator's whole set (1-7's bushes, props2, were never asked for, BUILD-17))
   const listed = !cfg.secret && !HAND_STAGES[cfg.id] && !!listedStage(cfg.id);
-  const built = !cfg.secret && ((sw.hand && (!!HAND_STAGES[cfg.id] || !!W2_STAGES[cfg.id])) || isGen2Stage(cfg) || listed);
+  // (a DIRECT level is one because the registry the game builds it from holds it, and needs no second list to be known here: 5-7 was in the
+  //  registry and not in HAND_STAGES, and got every animal the old generator could roll in World 5, sheets it can never show, about 100 MB
+  //  with their copies, and its own world's props late; ENG-LIGHT, 12-22)
+  const made = !!HAND_STAGES[cfg.id] || !!W2_STAGES[cfg.id] || !!DIRECT_LEVELS[cfg.id];
+  const built = !cfg.secret && ((sw.hand && made) || isGen2Stage(cfg) || listed);
   const hasKit = w === 1 || !!KIT_FRAMES[w];
   const out: string[] = [];
   // (as engine.ts decides paintKit: a hand-built stage always, any other with a kit of its own when painting is on, never a boss lair)

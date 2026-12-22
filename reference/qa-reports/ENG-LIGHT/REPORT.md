@@ -155,6 +155,12 @@ never drawn on a level with a light row (so **5-7's `crown` row shows nothing**)
 **Cost** on 5-7 now: worst 7.02 upright, 7.04 sideways (x 1578, y 1520), limit 7.5. **Tests:** 199 files, pass 2045, fail 0; J4's three reds are
 gone. Build and chunkcheck PASS. Lock, seeds and drawcheck run in ENG-W5JOIN's J6 bar.
 
+## J6a merged in: World 5's light in two pictures, by height too (50f8f5cea)
+ENG-LAIRDRAW's two pictures (4334504db) hold as they are: height only moves the mix between two moods, which their key covers. The moon's light is
+made in 1/32 steps on a climb (it was composed on 52 of a passage's 300 frames, now 32 at most); `w5LightOnce.test.ts` 4 holds both.
+**Beside World 4, the same measure, upright** (`logs/held-5-7-beside-4-3-and-4-9.txt`): the most held is 4-3 387 MB, 4-9 425, **5-7 626**; away from
+the turn into the moon 5-7 holds 542 to 568. One run read 14 MB more throughout: runs differ by that much. Tests: 199 files, pass 2049, fail 0.
+
 ## Contrast, him against what is behind him (colour step, delta E, median; `lightshoot.mjs` contrast)
 Floors: him 18, a spider 21, soft 22, a hop prop 23, the bark's top 17. I set them under my own readings; bark was drafted at 18 and set to 17
 before it was pinned, because 5-1's lowest spot reads 17.9.
