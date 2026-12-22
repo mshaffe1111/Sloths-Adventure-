@@ -349,7 +349,7 @@ for (const k of [0, 1, 2]) { const z = half && k === 2 ? x : a + Math.floor((x -
   // (480 long with the slide's level foot before it: from a shorter one an open leaf glides over it to the forest floor, and the checker's
   //  shortest way ran under the table, not down the ribbon)
   road("9b the table's edge", 480, 0, false, (at, y) => ({ says: [{ x: at(-230), text: LINES_53.end, story: 'Pokey' }], flags: [f(at(40), y)], petals: [petal(at(200), y, 70)] }));
-  push({ name: '9c down the ribbon', x0: c.x, x1: c.x + 960, floors: [{ x0: c.x, x1: c.x + 960, y: Y53.foot, style: 'moss_stone' }], ribbons: [{ x: c.x + 24, top: Y53.table, bottom: Y53.foot }], says: [{ x: c.x + 60, text: LINES_53.endDot, story: 'Dot' }],
+  push({ name: '9c down the ribbon', x0: c.x, x1: c.x + 960, floors: [{ x0: c.x, x1: c.x + 960, y: Y53.foot, style: 'moss_stone' }], ribbons: [{ x: c.x + 24, top: Y53.table, bottom: Y53.foot }], says: [{ x: c.x + 420, text: LINES_53.endDot, story: 'Dot' }], // (by the door, once "Not one crumb." has been read: at the ribbon's foot it was old news before the voice was free, 0 plays of 6)
     petals: [petal(c.x + 24, Y53.foot, 240), petal(c.x + 24, Y53.foot, 130), petal(c.x + 330, Y53.foot)] });
   line.push([c.x, c.x + 960, Y53.foot, false]);
   const width = c.x + 960;
