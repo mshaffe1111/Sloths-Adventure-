@@ -397,6 +397,20 @@ for (const set of ['normal', 'easy'] as const) for (const [what, after, go] of [
     assert.equal(w.bowSt.phase, 'gone');
   }));
 }
+test('two lines on one moment, both their spots behind him as it comes (5-4\'s end): each is said, in order', () => {
+  setDifficulty('normal');
+  const L = structuredClone(WEB_TOYS['5-74']('normal'));
+  (L.beats[0].says ??= []).push({ x: 100, text: 'It bowed. Why did it bow?', story: 'Dot', on: 'bow' }, { x: 200, text: "It knows where we're going.", story: 'Pokey', on: 'bow' });
+  DIRECT_LEVELS['5-74'] = { id: '5-74', layouts: [{ normal: L, easy: L }] };
+  try {
+    withFixtureConfig(threadFixtureLevel('5-74'), () => {
+      const sim = new RealPlay('5-74', 1);
+      sim.stand(RING_ROW.bow - 200, RING_ROW.up);
+      for (let f = 0; f < 30 * 8; f++) sim.frame({});
+      assert.deepEqual(sim.said.map((l) => l.text).filter((t) => /^It (bowed|knows)/.test(t)), ['It bowed. Why did it bow?', "It knows where we're going."]);
+    });
+  } finally { delete DIRECT_LEVELS['5-74']; }
+});
 test('the spider leaves early only for one who is more than a screen away', () => {
   const r = { x: 2050, floor: 850 };
   const run = (gone: number, screen: number) => { const s = { ...newBow(r), phase: 'look' as const, h: 0, seen: true }; let bows = 0; for (let i = 0; i < 150; i++) if (stepBow(r, s, { x: r.x + gone, y: 850 }, DT, { screen })) bows++; return bows; };
