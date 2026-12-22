@@ -40,12 +40,10 @@ export const TAG_57 = 'Not tea';
 type Pt = { x: number; y: number };
 type Row = { x: number; floor: number; n: number; apart?: number };
 /** the world: its ground, its size, and where the first ways stand (their outer edge) */
-export const TREE57 = { left: 420, width: 3800, ground: 5900, height: 6150, trunk: 1790 } as const;
+export const TREE57 = { left: 420, width: 3800, ground: 5900, height: 6150, trunk: 1790, tall: 5650 } as const;
 const PETAL = 34, DECK = 34, BOUGH = 30;
 /** a road runs on this far past the ways at its end, so a step off their outer side lands on it, never at the tree's foot */
 const OUT = 230;
-/** the arch in the trunk at the camp: this high over its floor */
-const ARCH = 190;
 /** a line's height band: this far either side of its floor (px; his feet's line is 48 under his place, engine.ts) */
 const SAY_BAND = 110;
 
@@ -144,39 +142,39 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     foot = line; o = x(len); d = d > 0 ? -1 : 1;
   };
 
-  beats.push({ name: '0 the foot of the tree', x0: 0, x1: T.width, floors: [{ x0: 0, x1: T.width, y: T.ground, style: 'moss_stone' }], says: [{ x: 0, text: LINES_57.foot, story: 'Dot', band: [T.ground - SAY_BAND, T.ground + SAY_BAND] }] });
+  beats.push({ name: '0 the foot of the tree', x0: 0, x1: T.width, floors: [{ x0: 0, x1: T.width, y: T.ground, style: 'moss_stone' }], backdrops: [{ kind: 'greatTree', x: T.trunk, floor: T.ground, tall: T.tall }], says: [{ x: 0, text: LINES_57.foot, story: 'Dot', band: [T.ground - SAY_BAND, T.ground + SAY_BAND] }] });
 
   // 1 THE FORK: hops onto the bough where a polite trolley rolls, up a tree; or over it on three boughs
   storey('1 the fork', 2300,
-    [[96, 400, 0], [520, 780, 40], [900, 1010, 80], [1120, 1840, -20], [1960, 2300 + OUT, 0]],
-    [[1060, 1160, 150], [1250, 1340, 190], [1430, 1650, 190], [1770, 1870, 120], [-190, -80, -130]],
+    [[96, 400, 0], [520, 720, 40], [830, 1010, 80], [1120, 1770, -20], [1880, 2300 + OUT, 0]],
+    [[1060, 1160, 150], [1250, 1340, 190], [1430, 1600, 190], [1710, 1800, 120], [-190, -80, -130]],
     (q) => ({
-      trolleys: [{ ...span(q.x(1300), q.x(1660)), floor: q.y(-20), id: 'tree' }],
+      trolleys: [{ ...span(q.x(1300), q.x(1590)), floor: q.y(-20), id: 'tree' }],
       tagPots: [{ x: q.x(-135), floor: q.y(-130), tag: TAG_57 }],
-      petals: [{ x: q.x(-172), floor: q.y(-130) - 40, n: 1 }, { x: q.x(-98), floor: q.y(-130) - 40, n: 1 }, ...q.pet([460], 100), ...q.pet([840], 110), ...q.hi([1205], 110), ...q.hi([1540], 60), ...q.hi([1710], 90), ...q.pet([1900], 90)],
+      petals: [{ x: q.x(-172), floor: q.y(-130) - 40, n: 1 }, { x: q.x(-98), floor: q.y(-130) - 40, n: 1 }, ...q.pet([460], 100), ...q.pet([775], 110), ...q.hi([1205], 110), ...q.hi([1520], 60), ...q.hi([1655], 90), ...q.pet([1825], 90)],
       flags: q.flag(600, 2030),
     }));
 
   // 2 THE SAG: down the bend to where the first sleeper sat, and up; or straight over him
   storey('2 the sag', 2050,
-    [[0, 370, 0], ...bend([490, -12], [790, -84]), [790, 1180, -96], ...bend([1180, -96], [1330, -48]), [1460, 1570, -20], [1700, 2050 + OUT, 0]],
+    [[0, 290, 0], ...bend([400, -12], [760, -84]), [760, 1180, -96], ...bend([1180, -96], [1350, -48]), [1470, 1580, -20], [1700, 2050 + OUT, 0]],
     [[700, 900, 25], [1030, 1230, 35]],
     (q) => ({
       sleepers: [{ x: q.x(990), floor: q.y(-96), face: q.back }],
       says: [q.say(740, -65, 'Dot', 'sleep'), q.say(1090, -65, 'Pokey', 'sleep2'), q.say(1760, 0, 'Pokey', 'bell')],
-      petals: [...q.pet([430], 100), ...q.hi([965], 100), ...q.hi([1130], 60), ...q.pet([1395], 110), ...q.pet([1635], 100)],
-      flags: q.flag(290, 1790),
+      petals: [...q.pet([345], 100), ...q.hi([965], 100), ...q.hi([1130], 60), ...q.pet([1410], 110), ...q.pet([1640], 100)],
+      flags: q.flag(200, 1790),
     }));
 
   // 3 BROKEN IN THREE: Dot's tug: the drawer is the step to the high road; the low one crumbles, and has the stump
   storey('3 broken in three', 2050,
-    [[96, 330, -24], [420, 700, 0], [820, 930, 10, 'c'], [1030, 1140, 20, 'c'], [1240, 1350, 10, 'c'], [1450, 1700, -10], [1820, 2050 + OUT, 0]],
+    [[96, 240, -24], ...bend([240, -24], [340, 0]), [340, 700, 0], [820, 930, 10, 'c'], [1030, 1140, 20, 'c'], [1240, 1350, 10, 'c'], [1450, 1780, -10], [1890, 2050 + OUT, 0]],
     [[697, 930, 210], [1070, 1240, 215], [1380, 1600, 170]],
     (q) => ({
       tugs: [{ kind: 'drawer', x: q.x(500), floor: q.y(0), side: q.on, id: 'chest' }],
       stumps: [{ x: q.x(1580), floor: q.y(-10), id: 'low' }],
-      petals: [...q.pet([375], 90), ...q.pet([760], 90), ...q.pet([1190], 100), ...q.hi([1000], 100), ...q.hi([1310], 100), ...q.ring(1580, -10), ...q.pet([1760], 90)],
-      flags: q.flag(230, 1890),
+      petals: [...q.pet([760], 90), ...q.pet([1190], 100), ...q.hi([1000], 100), ...q.hi([1310], 100), ...q.ring(1580, -10), ...q.pet([1835], 90)],
+      flags: q.flag(230, 1950),
     }));
 
   // 4 THE STAIR: hop by hop to the top of it, along the net over the break, and down
@@ -191,40 +189,40 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 5 THE TEA THEY HAD: over their cups; boughs that crumble, or the high road; and the pot they left, still steaming
   storey('5 the tea they had', 2200,
-    [[0, 360, 0], [480, 900, 20], [1010, 1110, 50, 'c'], [1210, 1310, 60, 'c'], [1420, 1720, -10], [1845, 2200 + OUT, 0]],
-    [[770, 860, 155], [920, 1030, 200], [1140, 1360, 200]],
+    [[0, 460, 0], [580, 960, 20], [1060, 1150, 50, 'c'], [1250, 1340, 60, 'c'], [1440, 1720, -10], [1845, 2200 + OUT, 0]],
+    [[855, 945, 155], [1000, 1090, 200], [1190, 1390, 200]],
     (q) => ({
-      props: [{ kind: 'cup', x: q.x(570), floor: q.y(20) }, { kind: 'pot', x: q.x(710), floor: q.y(20) }],
-      sleepers: [{ x: q.x(1600), floor: q.y(-10), face: q.back }],
+      props: [{ kind: 'cup', x: q.x(665), floor: q.y(20) }, { kind: 'pot', x: q.x(795), floor: q.y(20) }],
+      sleepers: [{ x: q.x(1610), floor: q.y(-10), face: q.back }],
       steam: [{ x: q.x(2090), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}) }],
-      petals: [...q.pet([420], 90), ...q.hi([810], 100), ...q.hi([1070], 100), ...q.hi([1250], 60), ...q.pet([1160], 100), ...q.pet([1780], 100), { x: q.x(2090), floor: q.y(260), n: 1 }],
+      petals: [...q.pet([520], 90), ...q.hi([970], 100), ...q.hi([1140], 100), ...q.hi([1290], 60), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2090), floor: q.y(260), n: 1 }],
       flags: q.flag(280, 1480),
     }));
 
   // 6 THE WATCH: boughs that crumble, or the stair to the lookout's perch, and the lookout on it, asleep at his post
   storey('6 the watch', 2200,
-    [[250, 520, 0], [630, 730, -30, 'c'], [830, 930, -40, 'c'], [1040, 1350, -30], [1450, 1530, -20, 'c'], [1600, 2200 + OUT, 0]],
+    [[250, 560, 0], [655, 745, -30, 'c'], [845, 935, -40, 'c'], [1040, 1380, -30], [1470, 1550, -20, 'c'], [1620, 2200 + OUT, 0]],
     [[640, 740, 75], [840, 930, 130], [1030, 1330, 175]],
     (q) => ({
       sleepers: [{ x: q.x(1190), floor: q.y(175), face: q.on }],
-      petals: [...q.hi([790], 110), ...q.hi([980], 100), ...q.hi([1080, 1300], 60), ...q.pet([780], 90), ...q.pet([1400], 100)],
+      petals: [...q.hi([790], 110), ...q.hi([980], 100), ...q.hi([1080, 1300], 60), ...q.pet([795], 90), ...q.pet([1425], 100)],
       flags: q.flag(420, 1690),
     }));
 
   // 7 THE KNOT: over the knot in the trunk, or under it, where somebody hid to sit down
   storey('7 the knot', 2500,
-    [[128, 440, 0], [550, 800, -40], [900, 980, 10], [1090, 1170, 45, 'c'], [1290, 1560, 65], [1690, 1790, -40], [1870, 1960, -10, 'c'], [2040, 2500 + OUT, 0]],
-    [[880, 1600, -130]],
+    [[128, 440, 0], [550, 830, -40], [930, 1000, 10], [1100, 1180, 45, 'c'], [1290, 1640, 65], [1745, 1835, -30, 'c'], [1925, 2500 + OUT, 0]],
+    [[890, 1690, -130]],
     (q) => ({
       sleepers: [{ x: q.x(1010), floor: q.y(-130), face: q.back }], stumps: [{ x: q.x(1420), floor: q.y(-130), id: 'hid' }],
-      petals: [...q.pet([495], 90), ...q.pet([850], 90), ...q.pet([1035], 100), ...q.pet([1230], 100), ...q.ring(1420, -130), ...q.pet([1625], 80), ...q.pet([1830], 90)],
+      petals: [...q.pet([495], 90), ...q.pet([880], 90), ...q.pet([1050], 100), ...q.pet([1235], 100), ...q.ring(1420, -130), ...q.pet([1695], 80), ...q.pet([1880], 90)],
       flags: q.flag(340, 2120),
     }));
 
   // 8 THE TURN AND THE CAMP: storey 3's picture; the ledge would have taken him over the camp. The net down behind the sleepers, or the vine
   //   up and over them, and down to the empty chair in the bowl of the bough. No petals here
   storey('8 the camp', 2600,
-    [[0, 430, -24], [520, 910, 0], [910, 1040, -206], ...bend([1040, -206], [1110, -230]), [1110, 1690, -230], ...bend([1690, -230], [1760, -206]), [1760, 1910, -206], [1980, 2090, -140], [2150, 2240, -66], ...bend([2240, -66], [2370, 0]), [2370, 2600 + OUT, 0]],
+    [[0, 240, -24], ...bend([240, -24], [340, 0]), [340, 910, 0], [910, 1040, -206], ...bend([1040, -206], [1110, -230]), [1110, 1690, -230], ...bend([1690, -230], [1760, -206]), [1760, 1880, -206], ...bend([1880, -206], [2370, 0]), [2370, 2600 + OUT, 0]],
     [[907, 1150, 210], [254, 790, 300], [870, 1150, 310], [1115, 1210, 90]],
     (q) => {
       marks.bell = { x: q.x(1380), y: q.y(-230) - 150 };
@@ -232,10 +230,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
         tugs: [{ kind: 'drawer', x: q.x(710), floor: q.y(0), side: q.on, refuse: true, id: 'no' }],
         nets: [{ ...span(q.x(910), q.x(1102)), top: q.y(70), bottom: q.y(-206) }],
         climbs: [{ x: q.x(230), top: q.y(300), bottom: q.y(-24) }],
-        // the trunk itself, hollow at its foot: everyone goes on through the arch where the empty chair stands
-        floors: [{ ...span(q.x(1295), q.x(1465)), y: q.y(525), style: 'moss_stone', thin: 525 + 230 - ARCH }],
+        // the trunk itself, hollow at its foot (it lays its own solid): everyone goes on through the arch where the empty chair stands
+        backdrops: [{ kind: 'treeArch', x: q.x(1380), floor: q.y(-230) }],
+        lights: [{ kind: 'lantern', x: q.x(300), floor: q.y(300) }],
         sleepers: [...([[978, -206], [1154, -230], [1640, -230], [1810, -206]] as const).map(([u, h]) => ({ x: q.x(u), floor: q.y(h), face: u < 1380 ? q.on : q.back })), { x: q.x(1380), floor: q.y(-230), face: q.back, note: 'w5_note' }],
-        petals: [...q.pet([475], 90), ...q.pet([1945], 80), ...q.pet([2120], 80)],
+        petals: [...q.pet([2130])],
         // (the note's page first; then he asks; she answers as he goes on)
         says: [q.say(1250, -230, 'Pokey', 'note', 'rude:note'), q.say(1530, -230, 'Dot', 'note2', 'rude:note')],
         flags: q.flag(350, 2390),
@@ -243,15 +242,17 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     });
 
   // 9, 10 ON UP: short, broken, quick; no words
-  storey('9 on up', 1500, [[160, 470, 0], [570, 650, 25, 'c'], [720, 830, 45], [930, 1010, 30, 'c'], [1080, 1500 + OUT, 0]], [],
-    (q) => ({ petals: [...q.pet([520], 100), ...q.pet([685], 100), ...q.pet([880], 100)], flags: q.flag(390) }));
-  storey('10 on up again', 1000, [[96, 430, 0], [520, 600, -30, 'c'], [680, 1000 + OUT, 0]], [],
-    (q) => ({ petals: [...q.pet([475], 100), ...q.pet([640], 100)], flags: q.flag(740) }));
+  storey('9 on up', 1500, [[160, 470, 0], [560, 640, 25, 'c'], [720, 830, 45], [940, 1130, -10], [1240, 1500 + OUT, 0]], [],
+    (q) => ({ petals: [...q.pet([515], 100), ...q.pet([680], 100), ...q.pet([885], 100), ...q.pet([1185], 100)], flags: q.flag(390) }));
+  storey('10 on up again', 1000, [[96, 430, 0], [540, 1000 + OUT, 0]], [],
+    (q) => ({ petals: [...q.pet([485], 100)], flags: q.flag(740) }));
   // 11 THE TOP BOUGH, past the crux: it lifts out over the valley, a walk
   storey('11 the top bough', 1250, [[96, 500, 0], ...bend([500, 0], [800, 60]), [800, 1480, 60]], [],
     (q) => { marks.exit = { x: q.x(1240), y: q.y(60) }; return { petals: [...q.pet([1000])], says: [q.say(840, 60, 'Dot', 'top')], flags: q.flag(470) }; });
 
-  return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 30, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true, beats } };
+  return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 30, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true,
+      // (one stop: the road folds back over the same x, the evening does not come and go; the forest floor is left below him)
+      light: [{ x: 0, mood: 'evening' }], crown: { from: 340, over: 420 }, beats } };
 }
 const N = build57('normal'), E = build57('easy');
 export const MARKS_57: Record<Setting, Marks57> = { normal: N.marks, easy: E.marks };
