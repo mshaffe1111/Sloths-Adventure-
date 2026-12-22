@@ -24,8 +24,9 @@ Rows on a `DirectLayout` beat; rules and numbers in `src/game/w5Dare.ts`. The ma
   post's orchid: a miss in any of them sets him at the FIRST one's door, all started again. He leaves it: each keeps its own door. Easy: once picked,
   his own door is kept for one miss more. Never: under two rooms; rooms not one after the other; a room in two shared doors; the post wilted, inside a
   room, or past the first door. A pot in a room starts again with it.
-- **Lines** may wait on `on:` 'orchid:taken', 'orchid:taken2', 'orchid:kept' (walked on from a golden post, none picked), 'orchid:planted', and 'orchid:carried'
-  (only while he carries one: s55end). In code: `carriesOrchid(stats)`.
+- **Lines** may wait on `on:` 'orchid:taken', 'orchid:taken2', 'orchid:kept' (walked on from a golden post, none picked), 'orchid:planted', 'orchid:carried'
+  (only while he carries one: s55end), and 'orchid:rested' (put back at a post that is still his rest, 0.7 s after he stands there; lay ONE row at a low x, it
+  answers wherever he is; a laid line is said once a save by itself). In code: `carriesOrchid(stats)`.
 - **A pot far under the way** is safe for the bots now: waiting on its bark is a wait, and in a hollow shut by a wall they walk to it.
 - **Dot's cards:** on Tips at most 2 start in any 30 s. Lay no second card close behind the first post's.
 - **The leaf:** the bots open it only after a line has said "leaf" or "glide". The steam's card does; put steam, or a leaf line, before the baskets.
