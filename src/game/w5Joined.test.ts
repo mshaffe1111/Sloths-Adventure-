@@ -29,7 +29,7 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the feast's cubes, crea
   assert.ok(sim.p.x >= 4000, `stopped at x ${sim.p.x.toFixed(0)}`);
 });
 
-test("a room starts the web and the steam in it again, and one he is not in changes nothing of his (ENG-W5H's rooms, ENG-W5E's and ENG-W5F's pieces)", () => {
+test("the web and the steam are on the rooms' list of pieces to start again, and only pieces that keep ENG-W5H's contract are (ENG-W5E's, ENG-W5F's)", () => {
   const src = readFileSync(new URL('./w5Play.ts', import.meta.url), 'utf8'), eng = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
   assert.match(src, /if \(this\.web\) this\.roomPieces\.push\(this\.web\);/);
   assert.match(eng, /if \(this\.dare && this\.w5\?\.rooms\) this\.w5\.roomPieces\.push\(this\.dare\);/);
