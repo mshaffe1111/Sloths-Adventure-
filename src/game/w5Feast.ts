@@ -131,6 +131,8 @@ export const FAR = {
   /** its foot is sunk this far under the ground's line in front of it (px); the ground is read over this width at the least, and a
    *  step in it moves the foot over this share of that width (all the way by the time its middle is past the step) */
   sink: 14, span: 360, ease: 0.5,
+  /** it stands while no one real drop takes more than this share of its width (footGone) */
+  stands: 0.62,
 } as const;
 export type FarKind = 'fork' | 'spoon' | 'teapot' | 'cup' | 'cakes';
 
@@ -366,6 +368,14 @@ export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing'>, x: number, w: n
   const high = Math.min(...over.map((o) => o.y));
   if (!over.length) return y;
   return Math.max(...over.map((o) => high + (o.y - high) * Math.min(1, o.w / ((x1 - x0) * FAR.ease)))) + FAR.sink;
+}
+/** a far thing over a WIDE real drop has no ground to stand on: how far its foot is gone into the haze there (0..1), by the share of its width
+ *  one hole takes. A narrow one takes too little: the thing stands crisp on the ledges both sides (5-3 has 29 drops, one of them wide) */
+export function footGone(x: number, w: number, holes: ReadonlyArray<{ x0: number; x1: number }>): number {
+  let share = 0;
+  for (const h of holes) share = Math.max(share, (Math.min(h.x1, x + w / 2) - Math.max(h.x0, x - w / 2)) / w);
+  const u = Math.max(0, Math.min(1, (share - FAR.stands) / (1 - FAR.stands) * 1.4));
+  return u * u * (3 - 2 * u);
 }
 /** the REAL drops of a laid level (nothing solid and no slide at any depth, between its first ground and its last), for the far things to keep
  *  out of */

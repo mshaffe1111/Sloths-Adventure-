@@ -397,11 +397,11 @@ export const HURT_DELAY_MS = 700;
 export const GAP_MS = 4000;
 /** a fall is only answered if the reply can come within this long; after that it is old news */
 export const HURT_WINDOW_MS = 9000;
-/** never two of them nearer than this in a stage; and one stands over play this long at most (the lead, 12-22: one stood about 8 s) */
+/** never two of them nearer than this in a stage; and one stands over play this long at most (the lead, 12-22: one stood about 8 s): 4 s with its 0.3 s fade */
 export const HURT_APART_MS = 60000;
-export const HURT_SHOW_MS = 4000;
-/** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs) */
-export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS } : { waitMs: 60000 });
+export const HURT_SHOW_MS = 3700;
+/** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs, brief) */
+export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true } : { waitMs: 60000 });
 
 export interface WayProbe {
   world: number;
