@@ -2,7 +2,7 @@
 
 STATE: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
 1. **5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7**: the step feet. FINAL, taken for 0.10.18 and J3.
-2. **44e8265f7ffc69e8063dd9db368138a2d8b3f624**: the black slabs, on top of 1. For the release after. Lock and drawcheck still running.
+2. **44e8265f7ffc69e8063dd9db368138a2d8b3f624**: the black slabs, on top of 1. For the release after. FINAL.
 NEXT STEP: the lip that pokes about 60 px into the air beside a hanging bank (3-1) or a narrow post (2-7): not started, see Owed.
 
 ## 1. The step feet
@@ -19,7 +19,7 @@ bank hangs over open air. src/game/groundPaint.ts soilTopAt: the soil starts whe
 | bar | result | log |
 |---|---|---|
 | painted pixels, 1800 feet of 60 to 400 px and 10 plain floors | base `bad 1062`; 5eca5adf `bad 0` | logs/pixels-*.txt |
-| every shipped stage, layouts 1 and 2, both settings | base: 58 of 102 stages show it (first pass of the tool; being counted again with the final one); 5eca5adf: 102 stages, 5672 feet, `bad 0` | logs/shipped-*.txt |
+| every shipped stage, layouts 1 and 2, both settings | base: 56 of 102 stages show it (listed below; my message of 10:39 said 58, a first pass that counted open air at two); 5eca5adf: 102 stages, 5672 feet, `bad 0` | logs/shipped-*.txt |
 | src/game/stepFoot.test.ts | 4/4; on the base red in all ten worlds; planted faults caught | |
 | 35 test files that import what I touched (paintFall, soilCover's, among them) | all EXIT 0 | logs/tests-35-5eca5adf.txt |
 | lock, 16 layouts, both settings | `102/102 stages unchanged, 3264 builds, 0 differ` | logs/lock16-*.txt |
@@ -27,6 +27,8 @@ bank hangs over open air. src/game/groundPaint.ts soilTopAt: the soil starts whe
 | merged with t-eng-stackseam 60127c25, and with release-0.10.18 176c1369 | no conflicts; groundStack 17, groundSeams 15, towerGround 3, stepFoot 4, none failed | logs/merged-trees.txt |
 | tsc | EXIT 0 | |
 STILLS: stills/feet-close.jpg, sheet-worlds-*.jpg, 5-1-step-*, w5d-jelly-pit-*, one before and after a stage.
+SHIPPED STAGES THAT SHOWED IT on db5991b3 (feet on the worst of the four builds read): 1-1 (33), 1-2 (18), 1-3 (17), 1-5 (10), 1-6 (62), 1-7 (40), 1-9 (29), 3-2 (6), 3-3 (1), 3-4 (7), 3-6 (15), 3-9 (6), 4-1 (28), 4-2 (6), 4-3 (7), 4-5 (7), 4-6 (10), 4-8 (4), 4-9 (108), 5-6 (12), 5-7 (37), 5-9 (57), 5-M (95), 6-1 (85), 6-2 (13), 6-3 (81), 6-4 (68), 6-5 (10), 6-6 (77), 6-7 (78), 6-9 (14), 7-1 (8), 7-3 (8), 7-4 (1), 7-5 (1), 7-7 (6), 7-9 (1), 8-1 (79), 8-2 (75), 8-3 (67), 8-5 (51), 8-6 (111), 8-8 (18), 8-9 (83), 9-1 (7), 9-3 (5), 9-4 (11), 9-5 (4), 9-6 (7), 9-8 (13), 9-9 (6), 10-1 (1), 10-3 (2), 10-6 (1), 10-7 (1), 10-9 (1).
+
 THE STEP'S END that curves back in like a mushroom: that is the painted end piece, the same in every world; left as it is.
 
 ## 2. The black slabs
@@ -41,8 +43,11 @@ rock's own paint. In World 9 the gap by a thick root bundle stays filled, as a c
 | tools/perf/endcheck.mjs, the rock stays solid | PASS, ten worlds | logs/endcheck-44e8265f.txt |
 | groundEnd.test.ts | 5/5; both new tests' planted faults caught | |
 | 35 importing test files; tsc | all EXIT 0 | logs/tests-35-44e8265f.txt |
-| lock; drawcheck on 1-6, 9-6, 10-9 | RUNNING | |
+| lock, 16 layouts, both settings | `102/102 stages unchanged, 3264 builds, 0 differ` | logs/lock16-44e8265f-*.txt |
+| drawcheck on 1-6, 9-6, 10-9, alone | `PASS (155 s)` | logs/drawcheck-44e8265f.txt |
 STILLS: stills/slabs-corners.jpg (live), slabs-pieces-before-top-after-bottom.jpg (the pieces).
+
+HOURS: 10:01 to 11:17 AM, 1 h 16 of 1 h 45. Dollars not read.
 
 ## Owed
 - The lip poking into the air in 3-1 and 2-7. Lead: bankOpen's `touches` counts a bank hanging far overhead as meeting the floor's end, so
