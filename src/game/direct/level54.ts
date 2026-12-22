@@ -1,25 +1,22 @@
 /**
  * 5-4 "The Leaf Song" (World 5's fourth stage; the lead's page direct-54.txt and his GO of 12-22): the whole level, hand-made. One idea:
- * "the leaves pop open in a tune. Learn the tune and walk across the sky." Left to right, late gold going to dusk, in the design's order:
+ * "the leaves pop open in a tune. Learn the tune and walk across the sky." Laid again for HARDER.txt (Matt, 12-22: no straight running, a fall
+ * costs from the second third on, the hardest spot in the last). In order, late gold going to dusk:
  *
- *   1 THE CARVING        HANDS OFF THE SILK. M. Then a green liana and a shiny line side by side over a shallow moss dip (the first shiny line,
- *                        petals round it: it stretches, sets him in the moss, and a bell rings, far off)
- *   2 GREEN OR SHINY     the same two over a gap, a low road under it; then the fork: the low lip has a shiny line near, the bough over it a green one
- *   3 THREE NOTES        over moss; a vine back up
- *   4 FIVE NOTES         over a real drop, the top two opening together, a bark post under them halfway
- *   5 THE ECHO           over a real drop: the first tune the other way round; then up the old tree
- *   6 A SWING ONTO A NOTE, then four leaves with the high note
- *   7 RING THE BELL      (the turn) a silent web, a real drop, a shiny line by the bark: he rings the Queen's own bell and the tune begins.
- *                        7b: a second line on the far bark that nobody needs: rung, it opens a stair of leaves to a hidden bough
- *   8 THE WIDEST GAP     the three, a liana, and the tune's ANSWER, over a kind hollow (three, a green one, a bark post, five:
- *                        a miss is a vine back to where that half began)
- *   9 QUIET BARK         the spider bows; a vine up and out
+ *   1 to 2c  the carving, the first shiny line, up the roots, green or shiny, the fork, the shiny one nearer (all over moss)
+ *   3, 4     three notes, then four, over moss: a low bough in the four's moss leads back up to the song
+ *   4b       the broken bark: FROM HERE A FALL COSTS on Normal; Easy has a soft bed and a vine under every drop
+ *   5 to 7   five notes (two leaves together), two green ones, the echo, a wide hop, a swing that lands on a note
+ *   7b       down into the dusk (the first rest)
+ *   8        RING THE BELL, the crux: three silent webs one over the other between two trees. He rings the Queen's own bell and the tune
+ *            begins; up, he rings again and it comes back over his head; up, and the answer goes home across the top; off it on a green one
+ *   8b       ring it again: nobody needs it: a stair of leaves to a hidden bough with the best find; then the last hop
+ *   9        quiet bark (the second rest): the spider bows; a vine up and out
  *
  * THE TUNE (TUNE_54) is the playground's own: so mi la, so mi. It hangs all level long (it ends on mi, on la, on so) and comes home once, on the
  * last leaf of the last gap: so la mi re DO. The leaves stand as high as their notes (RUNG a rung), so it is seen as it is heard.
  *
- * Every piece is ENG-W5E's (w5Pads.ts) and World 5's, FROZEN. Real drops: 4, 5 and 7 only. A bough ends 380 px or more before a real
- * drop, so a flying jump off it never sails into one. Two roads are never more than APART
+ * Every piece is ENG-W5E's (w5Pads.ts) and World 5's, FROZEN. Two roads are never more than APART
  * from each other, so either one is in sight from the other and nobody stands at a bough's end wondering. Easy (never harder in any number): the pieces' own Easy (slower leaves, silk and swings) and a heart by every flag.
  *
  * The words: ONE row each in dotLinesData.ts (LINE_IDS_54); the pieces' first-time lines are W5_TEACH's. directLevel54.test.ts holds them.
@@ -103,7 +100,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     m.carving = { x: at(560), y: 1005 };
     return {
       floors: [ground(0, 430, 925), ground(430, 780, 1005)], carvings: [{ x: at(560), floor: 1005, warn: 'silk' }], flags: [f(at(700), 1005)],
-      says: [{ x: at(200), text: LINES_54.tree, story: 'Pokey' }, { x: at(430), text: LINES_54.treeDot, story: 'Dot' }],
+      says: [{ x: at(200), text: LINES_54.tree, story: 'Pokey' }],
       petals: [petal(at(270), 925), petal(at(395), 925, 60), petal(at(690), 1005, 60)],
     };
   });
@@ -134,14 +131,15 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   beat('2c the shiny one is nearer', 560, (at) => ({
     floors: [moss(at(0), at(560), 1000)], silkLines: [{ x: at(30), top: 300, bottom: 690 }], lianas: [{ x: at(348), top: 365, bottom: 775 }],
     petals: [petal(at(30), 795, 150), petal(at(200), 795, 110)],
+    // (the web's own first-time line, laid just before the piece says it (520 px off) and by its thing's name: as the piece's tip it waited out
+    //  Tips' two cards in 30 s and came webs later, or never)
+    says: [{ x: at(385), text: W5_TEACH.pads, teach: true, thing: 'leafPad' }],
   }));
 
   // 3 THREE NOTES, over moss: the bark is a bough, the low road runs on under it to the web's moss, and a vine goes up to its lip
   beat('3 the bark', 360, (at) => ({
     floors: [bough(at(0), at(360), 795), ground(at(0), at(360), 1000)], flags: [f(at(120), 795)],
     petals: [petal(at(60), 795), petal(at(220), 795), petal(at(180), 1000), petal(at(300), 1000)],
-    // (the piece's own first-time line, laid here: as a tip it waited out Tips' two cards in 30 s and came webs later, or never)
-    says: [{ x: at(20), text: W5_TEACH.pads, story: 'Dot', teach: true }],
   }));
   lip('three', 795);
   beat('3 three notes', 553, (at) => ({
@@ -151,7 +149,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   }));
   beat('3b a bough over the road', 620, (at) => ({
     floors: [ground(at(0), at(200), 710), ground(at(200), at(620), 800), bough(at(180), at(440), 625)], flags: [f(at(100), 710), f(at(560), 800)],
-    says: [{ x: at(60), text: LINES_54.admire, story: 'Pokey' }, { x: at(230), text: LINES_54.admireDot, story: 'Dot' }], silkLines: [{ x: at(330), top: 100, bottom: 495 }],
+    says: [{ x: at(10), text: LINES_54.treeDot, story: 'Dot' }], silkLines: [{ x: at(330), top: 100, bottom: 495 }],
     petals: [petal(at(260), 625), petal(at(330), 625, 150), petal(at(400), 625), petal(at(40), 710)],
   }));
   // 4 FOUR NOTES, the high one on top: over moss still, close under the leaves: a miss is one good jump from the song again, off a low bough in the
@@ -160,6 +158,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   beat('4 four notes', 640, (at) => ({
     floors: [moss(at(0), at(640), 905), bough(at(228), at(318), 850)], ...(easy ? { climbs: [{ x: at(616), top: 670, bottom: 905 }] } : {}), pads: [{ id: 'four', at: leaves(at, 66, [146, 150, 144], TUNE_54.four, 800 + HOME) }],
     petals: [petal(at(273), 850), petal(at(430), 905)],
+    says: [{ x: at(20), text: LINES_54.admire, story: 'Pokey' }],
   }));
 
   // ── FROM HERE A FALL COSTS (Normal: nothing under it; Easy: a soft bed and a vine back) ──
@@ -168,7 +167,8 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     const u1 = under(at, 670, 180, 310, 95), u2 = under(at, 645, 430, 575, 95);
     return {
       floors: [ground(at(0), at(180), 670), ...(u1.floors ?? []), ground(at(310), at(430), 645), ...(u2.floors ?? []), ground(at(575), at(1010), 690)],
-      says: [{ x: at(20), text: LINES_54.hum, story: 'Pokey', on: 'pads:three:crossed' }], // (he hums it once he has walked it twice; at the first web Dot's lesson has the card to itself)
+      says: [{ x: at(150), text: LINES_54.admireDot, story: 'Dot' }, { x: at(900), text: LINES_54.hum, story: 'Pokey', on: 'pads:three:crossed' }], // (he hums it as he stops to listen to the five; at the first web Dot's lesson has the card to itself. Each line stands
+      // where the one before is read by the time he is 600 px past it: dotGuide.ts LATE drops it unsaid further on)
       flags: [f(at(100), 670), f(at(930), 690)], shyOrchids: [f(at(700), 690)],
       petals: [...arc(at(245), 668, 75), petal(at(510), 655, 116), petal(at(720), 690), petal(at(850), 690)],
     };
