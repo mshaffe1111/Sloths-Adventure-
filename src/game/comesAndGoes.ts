@@ -1,6 +1,6 @@
 /**
- * STEPS AND PADS THAT COME AND GO, for the route tracer (ENG-W5H 12-22, found by DIRECT-58): the engine marks a place that is away for now
- * `broken`, the same word as one that is really gone, and findRoute drops every broken platform as the stage stands at 0 s. So a stage of
+ * STEPS AND PADS THAT COME AND GO, for the level check and the bots' route (ENG-W5H 12-22, found by DIRECT-58): the engine marks a place that is away for now
+ * `broken`, the same word as one that is really gone, and the level check (levelCheck.ts validateStage) and findRoute drop every broken platform as the stage stands at 0 s. So a stage of
  * light-only steps, dark-flower steps, the walk-on's flowers or leaf pads traced 'failed', and a bot with no way on walked the straight line
  * to the shrine: down the wrong one of two roads. Here the places a stage's own rows say come back are handed over as there, and only those:
  *   w5.moons (w5Moon.ts)       each step once: its bark, or a light-only step's petal
@@ -8,7 +8,7 @@
  * A platform no such row names stays as it is: really gone is gone. A stage with neither is handed back itself, the same object.
  * Test, with its plants: src/game/comesAndGoes.test.ts.
  */
-import type { Stage } from './stages.ts';
+import type { Platform } from './types.ts';
 
 interface Rows {
   moons?: ReadonlyArray<{ steps: ReadonlyArray<{ petal?: number; bark?: number }> }>;
@@ -17,7 +17,7 @@ interface Rows {
 /** test plant: off, the tracer reads the stage as it stands at 0 s */
 export const COMES = { on: true };
 
-export function asIfThere(stage: Stage): Stage {
+export function asIfThere<S extends { platforms: Platform[] }>(stage: S): S {
   const w5 = (stage as { proto?: { w5?: Rows } }).proto?.w5;
   if (!COMES.on || (!w5?.moons?.length && !w5?.web?.groups?.length)) return stage;
   const steps = (w5.moons ?? []).flatMap((m) => m.steps);
