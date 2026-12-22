@@ -67,8 +67,8 @@ CHECKED: levelcost by touch, leaf in hand, Normal: seeds 1-24 on a43141d8f kid 2
 d62ff0775 the same, 1 of 36. ENG-WATCH3 counted a43141d8f too: kid 2, adult 1, nobody put past. Without the leaf the kid loses about as many
 (52 tries in 24 plays). directLevel52 25 of 25, stageQuality 25 of 25, the stage and petal checks; kid Normal on the page both ways: the
 door at 2:46, two hearts lost, no life, no error. Stills pics/J-climb-*.jpg from the built page.
-OPEN, for the lead: the climb takes about 80% of the kid's and grown-up's tries (HARDER says no spot over half); Easy has one plain run of 6.8 s
-(x 10370-11309, the back stairs), over the 6 s bar, left alone because Easy was to stay unchanged.
+THE LEAD'S WORD (12-22, 1:50 PM ET): a crux may take over half of the tries when its flag is within 10 s (here 8.3 s) and nobody is put past
+(here 1 play of 36 on this commit); the climb takes about 80%. Easy's one plain run of 6.8 s (x 10370-11309) stands. It goes into release A.
 
 ## Owed, and found that is not mine
 - A crumbling bough looks exactly like a solid one in World 5 (`pics/fault-crumble-looks-solid.jpg`): ENG-STEPFOOT, J5.
