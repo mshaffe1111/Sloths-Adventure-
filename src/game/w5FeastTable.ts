@@ -124,6 +124,12 @@ export function bakePlateShade(g: CanvasRenderingContext2D, w: number, h: number
   c.addColorStop(0, 'rgba(86, 52, 66, 0.55)'); c.addColorStop(0.6, 'rgba(86, 52, 66, 0.4)'); c.addColorStop(1, 'rgba(86, 52, 66, 0)');
   g.fillStyle = c; g.fillRect(0, 0, 2, 2);
 }
+/** a cake's round side turning out of the light, for its left */
+export function bakeCakeShade(g: CanvasRenderingContext2D, w: number, h: number): void {
+  const c = g.createLinearGradient(0, 0, w, 0);
+  c.addColorStop(0, 'rgba(122, 52, 24, 0.5)'); c.addColorStop(0.35, 'rgba(130, 60, 28, 0.24)'); c.addColorStop(1, 'rgba(130, 60, 28, 0)');
+  g.fillStyle = c; g.fillRect(0, 0, w, h);
+}
 /** crumbs on a plate */
 export function bakeCrumbs(g: CanvasRenderingContext2D, w: number, h: number): void {
   // (a few, lying where they fell: two or three together, one by itself, never in a row)

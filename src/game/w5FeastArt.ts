@@ -1,14 +1,15 @@
 /**
  * w5FeastArt — THE FEAST'S ONE LOOKUP (ENG-W5D): every picture the feast draws (w5FeastLook.ts) is asked for here by its frame's name, at
  * the size the piece needs. The painted atlas (the art lane's, 12-22) drops in as FEAST_ATLAS: a name it holds is drawn from it; a name it
- * does not is a STAND-IN cut from art already in the game (w5-props.webp, puzzle-kit.webp). Nothing here is drawn in code.
+ * does not is a STAND-IN cut from art already in the game (w5-props.webp, puzzle-kit.webp), or drawn once over it (w5FeastIcing, -Table, -Sweets).
  */
 import { KIT_ART } from './puzzleAtlasData.ts';
 import { kitSheet } from './puzzleArt.ts';
 import { w5Sheet } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
-import { bakeCrumbs, bakeFolds, bakeHem, bakePlateShade, bakeRibbon, CLOTHS } from './w5FeastTable.ts';
+import { bakeCakeShade, bakeCrumbs, bakeFolds, bakeHem, bakePlateShade, bakeRibbon, CLOTHS } from './w5FeastTable.ts';
 import { bakeIcing, bakeIcingEnd, bakeIcingWall, bakeSide, ICING } from './w5FeastIcing.ts';
+import { bakeCookie, bakeCookieCrumb, bakeJelly } from './w5FeastSweets.ts';
 import { peekPainted, shownStem } from './paintedBackdrops.ts';
 
 /** the world whose sheets these are cut from, and whose sky stands behind them */
@@ -19,10 +20,10 @@ export const DUSK = '#38241d';
 /** every frame by name (the list the lead sent the art lane): its size in game px */
 export const FEAST_FRAMES = {
   cubeA: [60, 60], cubeB: [60, 60], cream: [240, 40], jellyA: [96, 70], jellyB: [96, 70], jellyC: [96, 70], jellyBig: [240, 96],
-  cookie: [130, 40], cookieCrack1: [130, 40], cookieCrack2: [130, 40], crumbA: [14, 14], crumbB: [14, 14], crumbC: [14, 14],
+  cookie: [130, 40], crumbA: [14, 14], crumbB: [14, 14], crumbC: [14, 14],
   icingTop: [ICING.w, ICING.h], icingEnd: [64, 108], icingEndLong: [64, 108], icingWall: [64, 108], cakeSide: [26, 240], icingBody: [1024, 480],
   plateL: [66, 67], plateM: [60, 67], plateR: [66, 67], hem: [16, 64], crumbs: [56, 16], clothEnd: [132, 88], beetleA: [120, 78], beetleB: [120, 78], cakeA: [72, 74], cakeB: [72, 74], cakeC: [72, 74],
-  ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [40, 70], clothTop: [560, 88], clothFace: [768, 512], clothFaceB: [768, 512], clothFaceC: [768, 512], plateShade: [96, 32],
+  ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [40, 70], clothTop: [560, 88], clothFace: [768, 512], clothFaceB: [768, 512], clothFaceC: [768, 512], plateShade: [96, 32], cakeShade: [110, 64],
   farFork: [82, 184], farSpoon: [88, 172], farTeapot: [186, 141], farCup: [134, 101], farCakes: [178, 152], farPlate: [196, 111], farTable: [560, 88],
 } as const;
 export type FeastFrame = keyof typeof FEAST_FRAMES;
@@ -67,17 +68,35 @@ function bakeCake(g: CanvasRenderingContext2D, img: HTMLImageElement): void {
     g.strokeStyle = what === 'jam' || LAY[(i + n - 1) % n][0] === 'jam' ? 'rgba(150, 62, 96, 0.5)' : 'rgba(150, 92, 48, 0.42)';
     g.lineWidth = 1.6;
     g.stroke();
-    // (the sponge's crumb: small holes, each in its own place)
-    if (what === 'sponge' || what === 'light') for (let k = 0; k < h * 0.7; k++) {
-      const a = (k * 0.618034 + i * 0.37) % 1, b = (k * 0.754878 + i * 0.21) % 1, r = 1 + 2.2 * ((k * 0.381966) % 1);
-      g.fillStyle = k % 3 ? 'rgba(168, 104, 48, 0.28)' : 'rgba(255, 238, 200, 0.4)';
-      g.beginPath();
-      g.ellipse(6 + a * (W - 12), y + 14 + b * Math.max(1, h - 26), r * 1.5, r, 0, 0, 2 * Math.PI);
-      g.fill();
+    // (its open crumb: fine pores, light on their lower lip, a few larger ones, over soft lighter and darker patches)
+    if (what === 'sponge' || what === 'light') {
+      // (all the way to its own upper wave; the next layer lies over its lower one)
+      g.save();
+      g.beginPath(); edge(i, y + 2); g.lineTo(W, H + 40); g.lineTo(0, H + 40); g.closePath(); g.clip();
+      const top = y - 12, deep = h + 26, R = (k: number) => { const v = Math.sin((k + 1) * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
+      const wrap = (x: number, r: number, one: (x: number) => void) => { one(x); if (x < r) one(x + W); if (x > W - r) one(x - W); };
+      for (let k = 0; k < 26; k++) {
+        const r = 26 + 40 * R(k * 5 + 2);
+        wrap(W * R(k * 5), r, (x) => {
+          const cy = top + deep * R(k * 5 + 1), c = g.createRadialGradient(x, cy, 0, x, cy, r), col = k % 2 ? '150, 82, 30' : '255, 226, 160';
+          c.addColorStop(0, `rgba(${col}, 0.2)`); c.addColorStop(1, `rgba(${col}, 0)`);
+          g.fillStyle = c; g.fillRect(x - r, cy - r, 2 * r, 2 * r);
+        });
+      }
+      for (let k = 0; k < deep * 13; k++) {
+        const x = W * R(k * 4 + 300), py = top + deep * R(k * 4 + 301), r = 0.6 + 1.5 * R(k * 4 + 302) ** 3 + (k % 37 ? 0 : 1.5);
+        g.fillStyle = 'rgba(150, 84, 32, 0.3)'; g.beginPath(); g.ellipse(x, py, r * 1.5, r, 0.5 - R(k * 4 + 303), 0, 2 * Math.PI); g.fill();
+        g.fillStyle = 'rgba(255, 236, 188, 0.42)'; g.beginPath(); g.ellipse(x + 0.4, py + r * 0.95, r * 1.2, r * 0.42, 0, 0, 2 * Math.PI); g.fill();
+      }
+      g.restore();
     }
     y += h;
   }
 }
+
+/** the glossy cap the jellies' paint is cut from, and a bare piece of the painted cake for the cookie's crumb */
+const CAP = at(0, 0, 69, 43), KIT_CAP = inKit('mushroom', CAP)[1];
+const bakeBiscuit = (g: CanvasRenderingContext2D, img: HTMLImageElement): void => bakeCookie(g, 130, 40, img, at(W5_FRAMES.cakeSponge.x + 50, W5_FRAMES.cakeSponge.y + 109, 50, 9));
 
 /** STAND-INS (OWED: each of these painted): where each is cut from. `tile`: laid this many times across and down, every other one across mirrored,
  *  baked once into one picture (a face the game tiles). `haze`: sunk toward the played sky's colour, solid (a thing far off; its
@@ -85,10 +104,10 @@ function bakeCake(g: CanvasRenderingContext2D, img: HTMLImageElement): void {
 const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, number]; haze?: true; /** (sunk this far, not HAZE) */ deep?: number; bake?: (g: CanvasRenderingContext2D, img: HTMLImageElement) => void; /** a baked one's pixels a game px (1) */ res?: number }> = {
   cubeA: { from: in5('cakeSponge', at(4, 60, 144, 92)) }, cubeB: { from: in5('cakeCherry', at(8, 66, 114, 92)) },
   cream: { from: in5('silkLump'), tile: [3, 1] },
-  jellyA: { from: inKit('mushroom', at(0, 0, 69, 43)) }, jellyB: { from: inKit('mushroom', at(0, 0, 69, 43)) }, jellyC: { from: inKit('mushroom', at(0, 0, 69, 43)) },
-  jellyBig: { from: inKit('mushroom', at(0, 0, 69, 43)) },
-  cookie: { from: in5('doilyStool', at(0, 0, 224, 90)) }, cookieCrack1: { from: in5('doilyStool', at(0, 0, 224, 90)) }, cookieCrack2: { from: in5('doilyStool', at(0, 0, 224, 90)) },
-  crumbA: { from: inKit('pebble') }, crumbB: { from: inKit('pebble') }, crumbC: { from: inKit('pebble') },
+  jellyA: { from: inKit('mushroom', CAP), bake: (g, img) => bakeJelly(g, 96, 70, img, KIT_CAP, 7), res: 2 }, jellyB: { from: inKit('mushroom', CAP), bake: (g, img) => bakeJelly(g, 96, 70, img, KIT_CAP, 6), res: 2 },
+  jellyC: { from: inKit('mushroom', CAP), bake: (g, img) => bakeJelly(g, 96, 70, img, KIT_CAP, 8), res: 2 }, jellyBig: { from: inKit('mushroom', CAP), bake: (g, img) => bakeJelly(g, 240, 96, img, KIT_CAP, 13), res: 1.5 },
+  cookie: { from: in5('cakeSponge'), bake: bakeBiscuit, res: 2 },
+  crumbA: { from: in5('cakeSponge'), bake: (g) => bakeCookieCrumb(g, 14, 14, 0), res: 2 }, crumbB: { from: in5('cakeSponge'), bake: (g) => bakeCookieCrumb(g, 14, 14, 1), res: 2 }, crumbC: { from: in5('cakeSponge'), bake: (g) => bakeCookieCrumb(g, 14, 14, 2), res: 2 },
   icingTop: { from: in5('cakeSponge'), bake: bakeIcing, res: 1.5 }, icingEnd: { from: in5('cakeSponge'), bake: (g) => bakeIcingEnd(g, false), res: 1.5 },
   icingEndLong: { from: in5('cakeSponge'), bake: (g) => bakeIcingEnd(g, true), res: 1.5 }, icingWall: { from: in5('cakeSponge'), bake: bakeIcingWall, res: 1.5 }, cakeSide: { from: in5('cakeSponge'), bake: (g) => bakeSide(g, 26, 240), res: 1.5 },
   plateL: { from: in5('cakeTier2', at(0, 97, 66, 67)) }, plateM: { from: in5('cakeTier2', at(66, 97, 60, 67)) }, plateR: { from: in5('cakeTier2', at(126, 97, 66, 67)) },
@@ -99,6 +118,7 @@ const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, 
   ribbonBow: { from: in5('orchidPink') }, ribbonMid: { from: in5('silkSheet'), bake: (g) => bakeRibbon(g, 40, 128, false), res: 1.5 }, ribbonTail: { from: in5('silkSheet'), bake: (g) => bakeRibbon(g, 40, 70, true), res: 1.5 },
   clothTop: { from: in5('doilyLong', at(150, 2, 317, 106)), tile: [2, 1] }, clothFace: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK, CLOTHS[0]), res: 0.75 },
   clothFaceB: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK, CLOTHS[1]), res: 0.75 }, clothFaceC: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK, CLOTHS[2]), res: 0.75 },
+  cakeShade: { from: in5('cakeTier2'), bake: (g) => bakeCakeShade(g, 110, 64) },
   plateShade: { from: in5('cakeTier2'), bake: (g) => bakePlateShade(g, 96, 32) },
   farFork: { from: in5('lantern2'), haze: true }, farSpoon: { from: in5('lantern'), haze: true }, farTeapot: { from: in5('teapot2'), haze: true },
   farCup: { from: in5('teacup2'), haze: true }, farCakes: { from: in5('cakeTier2'), haze: true }, farPlate: { from: in5('cakePlate2'), haze: true }, farTable: { from: in5('doilyLong', at(150, 2, 317, 106)), tile: [2, 1], haze: true, deep: 0.74 },

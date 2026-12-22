@@ -6,6 +6,8 @@
  */
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
+import { drawHungSilk } from './hungSilk.ts';
+import { JAG } from './w5FeastSweets.ts';
 import { coatsOf, ICING, type Coat } from './w5FeastIcing.ts';
 import { CAKE, standings, tables, type Standing, type Table } from './w5FeastTable.ts';
 import { drawFeast, DUSK, FEAST_FRAMES, feastArtReady, feastPic, type FeastFrame } from './w5FeastArt.ts';
@@ -240,6 +242,10 @@ function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): v
   for (const c of cakes) {
     const on = f.row.icing.some((r) => r.pts[0].x === c.x1 && r.pts[0].y === c.y) ? 1 : 0; // (a pixel on, under the slope that goes on from it)
     face(ctx, 'icingBody', 0, 0, Math.max(c.x0, v.x0), Math.min(c.x1 + on, v.x1), Math.max(c.y, v.y0), Math.min(c.foot, v.y1));
+    // (its sides turn out of the light, and its foot is in the plate's own shade)
+    const w = Math.min(FEAST_FRAMES.cakeShade[0], (c.x1 - c.x0) * 0.4), top = Math.max(c.y, v.y0), h = Math.min(c.foot, v.y1) - top;
+    if (h > 0 && c.left) drawFeast(ctx, 'cakeShade', c.x0, top, w, h);
+    if (h > 0 && c.right && !on) drawFeast(ctx, 'cakeShade', c.x1 - w, top, w, h, { flip: true });
   }
   drawCoats(ctx, f, v);
   for (const c of cakes) if (c.foot < v.y1 + 20) {
@@ -259,37 +265,57 @@ function stood(ctx: CanvasRenderingContext2D, n: FeastFrame, x: number, foot: nu
   ctx.restore();
 }
 
-/** a cookie: whole; cracked where he stands, then through, shaking, its crumbs falling; broken, its two halves drop away */
-function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, k: { crack: number; broke: number }, timer: number | undefined, broken: boolean, t: number, hold: number) {
-  const x0 = c.x - COOKIE.w / 2, y0 = c.y - 5;
+/** a cookie on its two silk threads: whole; cracked where he stands, its two pieces sagging apart and shaking, its crumbs falling; broken, they drop away
+ *  and the threads fly up */
+function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, k: { crack: number; broke: number }, timer: number | undefined, broken: boolean, t: number, hold: number, up: number) {
+  const { w: W, h: H } = COOKIE, x0 = c.x - W / 2, y0 = c.y - 5, cut = Number.isNaN(k.crack) ? 0 : k.crack, at = W / 2 + cut;
+  /** one half, its broken edge jagged, turned `rot` about its outer end, moved dx, dy */
+  const half = (d: -1 | 1, dx: number, dy: number, rot: number, alpha: number) => {
+    ctx.save();
+    ctx.translate(x0 + (d < 0 ? 13 : W - 13) + dx, y0 + 14 + dy);
+    ctx.rotate(rot);
+    ctx.translate(-(d < 0 ? 13 : W - 13), -14);
+    const jag = () => JAG.forEach((j, i) => ctx.lineTo(at + j, (i * H) / (JAG.length - 1)));
+    ctx.beginPath();
+    ctx.moveTo(d < 0 ? -4 : W + 4, -4);
+    ctx.lineTo(at, -4);
+    jag();
+    ctx.lineTo(d < 0 ? -4 : W + 4, H);
+    ctx.closePath();
+    ctx.save();
+    ctx.clip();
+    drawFeast(ctx, 'cookie', 0, 0, W, H, { alpha });
+    ctx.restore();
+    // (the bare crumb along the break)
+    ctx.beginPath();
+    jag();
+    ctx.globalAlpha *= alpha;
+    ctx.strokeStyle = '#5f3518'; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.restore();
+  };
   if (broken) {
     if (k.broke > 0.9) return;
-    const u = k.broke, fall = 0.5 * 1500 * u * u;
-    for (const d of [-1, 1] as const) {
-      ctx.save();
-      ctx.translate(c.x + d * (COOKIE.w / 4 + 26 * u), c.y + 14 + fall);
-      ctx.rotate(d * u * 1.6);
-      drawFeast(ctx, 'cookieCrack2', -COOKIE.w / 4, -19, COOKIE.w / 2, COOKIE.h, { u0: d < 0 ? 0 : 0.5, u1: d < 0 ? 0.5 : 1, alpha: Math.max(0, 1 - u / 0.9) });
-      ctx.restore();
-    }
+    const u = k.broke, fall = 14 + 0.5 * 1500 * u * u;
+    drawHungSilk(ctx, { x: x0, y: y0 + 6 - 900 * u, width: W, height: 8 }, up);
+    for (const d of [-1, 1] as const) half(d, d * 26 * u, fall, d * u * 1.6, Math.max(0, 1 - u / 0.9));
     return;
   }
-  const on = timer !== undefined, u = on ? 1 - timer / hold : 0;
-  const shake = on ? Math.sin(t * 52) * (0.6 + 1.8 * u) : 0;
-  const n = !on ? 'cookie' : u < COOKIE.second ? 'cookieCrack1' : 'cookieCrack2';
-  if (!on || feastPic(n)?.painted) drawFeast(ctx, n, x0 + shake, y0 + u * 3, COOKIE.w, COOKIE.h);
-  else {
-    // (a stand-in has no painted cracks: it splits where he stands, its two pieces sagging apart, so it reads by its shape alone)
-    const cut = Number.isNaN(k.crack) ? 0 : k.crack, share = 0.5 + cut / COOKIE.w, open = 2 + 7 * u;
-    for (const d of [-1, 1] as const) {
-      const w = d < 0 ? share * COOKIE.w : (1 - share) * COOKIE.w;
-      ctx.save();
-      ctx.translate(d < 0 ? x0 : x0 + COOKIE.w, y0 + 16);
-      ctx.rotate(-d * (0.03 + 0.1 * u));
-      drawFeast(ctx, n, d < 0 ? shake : -w + open, -16, w - open, COOKIE.h, { u0: d < 0 ? 0 : share + open / COOKIE.w, u1: d < 0 ? share - open / COOKIE.w : 1 });
-      ctx.restore();
+  const on = timer !== undefined, u = on ? 1 - timer / hold : 0, shake = on ? Math.sin(t * 52) * (0.6 + 1.8 * u) : 0;
+  if (u < COOKIE.second) {
+    drawFeast(ctx, 'cookie', x0 + shake * 0.5, y0 + u * 3, W, H);
+    // (a crack where he stands, running down it as he waits)
+    if (on) {
+      const n = Math.min(JAG.length, 3 + Math.floor((u / COOKIE.second) * (JAG.length - 2)));
+      for (const [col, lw, dx] of [['rgba(255, 226, 170, 0.8)', 2, 2], ['#4f2a14', 2.6, 0]] as const) {
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) ctx.lineTo(x0 + shake * 0.5 + at + JAG[i] + dx, y0 + 3 + u * 3 + (i * (H - 5)) / (JAG.length - 1));
+        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+      }
     }
   }
+  // (each piece held by its own thread, its broken end sinking)
+  else for (const d of [-1, 1] as const) half(d, shake * 0.5 + d * (1 + 3 * u), u * 3, d * (0.04 + 0.12 * (u - COOKIE.second)), 1);
+  drawHungSilk(ctx, { x: x0 + (on ? shake * 0.5 : 0), y: y0 + 4 + u * 3, width: W, height: 32 }, up);
   if (!on || Number.isNaN(k.crack)) return;
   for (let i = 0; i < 5; i++) {
     // (each crumb falls from the crack over and over, each on its own beat)
@@ -337,7 +363,7 @@ export function drawFeastBack(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fe
   });
   R.cookies.forEach((c, i) => {
     const q = f.plat(c.id);
-    if (q && vis(c.x, 120)) drawCookie(ctx, c, st.cookies[i], q.fragileTimer, !!q.broken, t, q.creak ?? HOLD);
+    if (q && vis(c.x, 120)) drawCookie(ctx, c, st.cookies[i], q.fragileTimer, !!q.broken, t, q.creak ?? HOLD, v.y0 - 20);
   });
   R.beetles.forEach((b, i) => {
     if (!vis(b.x, 90)) return;
