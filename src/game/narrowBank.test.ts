@@ -1,0 +1,115 @@
+/**
+ * A narrow bank keeps its own grass, and a gap's shade has no level lines (5-1 at x 5220, 12-22): each end piece is some 170 long, so on a
+ * bank narrower than that the far part of one end's turf hung in the air past the other side, and the walls' shade was laid in three flat
+ * bands. Judged on the ground's own draw calls (a canvas that records each picture with its transform and the clip in force):
+ *   npx tsx --test src/game/narrowBank.test.ts
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+// (every sheet arrives the moment it is asked for; set before the game loads)
+(globalThis as Record<string, unknown>).Image = class {
+  onload: null | (() => void) = null; onerror: null | (() => void) = null;
+  width = 2048; height = 2048; naturalWidth = 2048; naturalHeight = 2048; complete = true;
+  set src(_u: string) { this.onload?.(); }
+  decode() { return { then: (ok: () => void) => ok() }; }
+};
+const { drawBankArt, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED } = await import('./protoArt.ts');
+const { END_H, END_TURF, endPieceIn, warmGround } = await import('./groundPaint.ts');
+type Platform = import('./types.ts').Platform;
+type Box = [number, number, number, number];
+
+/** a 2D context that keeps each picture's box and the clips it was drawn under (a clip: its rects, any one of which lets it show) */
+function recorder() {
+  const draws: Array<{ box: Box; clips: Box[][] }> = [];
+  let m = [1, 0, 0, 1, 0, 0], clips: Box[][] = [], path: Box[] = [], open = false;
+  const kept: Array<{ m: number[]; clips: Box[][] }> = [];
+  const at = (x: number, y: number) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+  const box = (x: number, y: number, w: number, h: number): Box => {
+    const a = at(x, y), b = at(x + w, y + h);
+    return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
+  };
+  const mul = (a: number, b: number, c: number, d: number, e: number, f: number) => {
+    const [x0, y0] = at(e, f);
+    m = [m[0] * a + m[2] * b, m[1] * a + m[3] * b, m[0] * c + m[2] * d, m[1] * c + m[3] * d, x0, y0];
+  };
+  const point = (x: number, y: number) => {
+    const [a, b] = at(x, y);
+    if (!open) { path.push([a, b, a, b]); open = true; return; }
+    const q = path[path.length - 1];
+    path[path.length - 1] = [Math.min(q[0], a), Math.min(q[1], b), Math.max(q[2], a), Math.max(q[3], b)];
+  };
+  const fns: Record<string, unknown> = {
+    save: () => kept.push({ m: [...m], clips: [...clips] }),
+    restore: () => { const k = kept.pop(); if (k) { m = k.m; clips = k.clips; } },
+    translate: (x: number, y: number) => mul(1, 0, 0, 1, x, y), scale: (x: number, y: number) => mul(x, 0, 0, y, 0, 0), transform: mul,
+    beginPath: () => { path = []; open = false; }, moveTo: (x: number, y: number) => { open = false; point(x, y); }, lineTo: point,
+    quadraticCurveTo: (_a: number, _b: number, x: number, y: number) => point(x, y), bezierCurveTo: (_a: number, _b: number, _c: number, _d: number, x: number, y: number) => point(x, y),
+    rect: (x: number, y: number, w: number, h: number) => { path.push(box(x, y, w, h)); open = false; },
+    clip: () => { clips = [...clips, path]; },
+    drawImage: (...a: number[]) => {
+      const [x, y, w, h] = a.length >= 9 ? a.slice(5) : a.slice(1);
+      draws.push({ box: box(x, y, w ?? 0, h ?? 0), clips });
+    },
+    createLinearGradient: () => ({ addColorStop: () => {} }), createPattern: () => ({}),
+  };
+  const ctx = new Proxy({ globalAlpha: 1 } as Record<string, unknown>, { get: (t, k) => (k in fns ? fns[k as string] : k in t ? t[k as string] : () => {}) });
+  const has = (b: Box, x: number, y: number) => x > b[0] && x < b[2] && y > b[1] && y < b[3];
+  return { ctx: ctx as unknown as CanvasRenderingContext2D, shows: (x: number, y: number, tall = 0) => draws.filter((d) => (!tall || Math.abs(d.box[3] - d.box[1] - tall) < 0.01) && has(d.box, x, y) && d.clips.every((c) => c.some((b) => has(b, x, y)))).length };
+}
+const bank = (width: number): Platform => ({ x: 5000, y: 1000, width, height: 900 }) as Platform;
+/** the pictures over a spot `OUT` past each side of a bank, less those over the same spot of a wide one (an end's own rim and jelly) */
+const OUT = 60, WIDE = 900;
+function past(world: number, width: number, open: Record<string, number>, y: number, seen: { n?: ReturnType<typeof recorder>; w?: ReturnType<typeof recorder> }): number {
+  const n = bank(width), w = bank(WIDE);
+  setKitWorld(world);
+  if (!seen.n) { seen.n = recorder(); drawBankArt(seen.n.ctx, n, { left: true, right: true, ...open }, false); }
+  if (!seen.w) { seen.w = recorder(); drawBankArt(seen.w.ctx, w, { left: true, right: true, ...open }, false); }
+  const both = (r: ReturnType<typeof recorder>, p: Platform) => r.shows(p.x - OUT, y) + r.shows(p.x + p.width + OUT, y);
+  return both(seen.n, n) - both(seen.w, w);
+}
+
+test("World 5: no end's turf hangs in the air past a narrow bank's other side, at every width, beside every step", () => {
+  protoArtReady(); warmGround(5);
+  const reach = endPieceIn(5, 5000);
+  assert.ok(reach > 120 && reach < 260, `an end piece runs ${reach.toFixed(0)} in`);
+  for (const width of [64, 80, 96, 120, 150, Math.floor(reach) - 1]) for (const step of [undefined, 20, 40, 58, 90]) for (const side of ['leftStep', 'rightStep'] as const) {
+    const p = bank(width), seen: { n?: ReturnType<typeof recorder> } = {}, open = step === undefined ? {} : { [side]: p.y + step };
+    for (let y = p.y - 20; y < p.y + END_TURF - 1; y += 3) {
+      assert.ok(past(5, width, open, y, seen) <= 0, `width ${width}, ${side} ${step}: turf at ${y - p.y} under the line, ${OUT} past the bank`);
+    }
+    // the bank itself is covered across, every row: no gap between the two pieces (a thin line of soil showed beside a low step)
+    const r = seen.n!;
+    for (let y = p.y + 8.5; y < p.y + 60; y += 1) for (const x of [p.x + 6, p.x + width / 2 - 1, p.x + width / 2 + 1, p.x + width - 6]) {
+      const lone = step !== undefined && step < 60 && y > p.y + step && (side === 'leftStep' ? x < p.x + width / 2 : x > p.x + width / 2);
+      // (two: the step's own piece, faded out to nothing there, and the other side's rock over it)
+      if (lone) assert.ok(r.shows(x, y, END_H) >= 2, `width ${width}, ${side} ${step}: only the soil at ${x - p.x}, ${y - p.y}`);
+    }
+  }
+});
+
+test('a bank as wide as its end pieces, and every world not yet mended, is drawn as it was', () => {
+  assert.deepEqual([...GAPS_MENDED], [5]);
+  for (const w of [1, 2, 3, 4, 6, 7, 8, 9, 10]) {
+    warmGround(w);
+    assert.ok(past(w, 80, {}, 1020, {}) > 0, `World ${w}: its pieces run on as before (and this test can see turf in the air)`);
+  }
+});
+
+test("a gap's shade comes in and goes out with no level line, and is whole between", () => {
+  for (const deep of [40, 90, 150, 154, 300, 1200]) {
+    const rows = shadeSteps(1000, 1000 + deep);
+    assert.equal(rows[0][0], 1000); assert.equal(rows[rows.length - 1][1], 1000 + deep);
+    let was = 0;
+    for (const [i, [a, b, k]] of rows.entries()) {
+      if (i) assert.equal(a, rows[i - 1][1], 'no row missing');
+      assert.ok(b > a && k >= 0 && k <= 1);
+      assert.ok(Math.abs(k - was) <= 0.2, `${deep} deep: a step of ${(k - was).toFixed(2)} at ${a - 1000}`);
+      was = k;
+    }
+    assert.ok(was <= 0.2, 'it ends in nothing');
+    if (deep > 150) assert.ok(rows.some((r) => r[2] === 1), 'whole between');
+    assert.ok(rows.length <= 80, `${rows.length} rows`);
+  }
+});
