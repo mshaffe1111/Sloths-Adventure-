@@ -225,6 +225,17 @@
    ]
   },
   {
+   "name": "broadstump",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one very low and very wide old cut tree stump, more than six times as wide as it is tall, a long perfectly level flat cut top edge, warm brown bark with deep grooves, thick roots spreading out low at both ends, warm golden afternoon light on its top, hard and solid, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, tall trunk, fern, moss, flowers, leaves, mushrooms, axe, door, log lying down, branches",
+   "w": 1536,
+   "h": 384,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
    "name": "chairbow",
    "src": "file:out/pick-chair.png",
    "prompt": "Keep exactly the same armchair: the same rose velvet seat, the same carved brown wooden back with its flat wooden top rail at the left, the same lace, studs and legs, the same size, the same side view facing right, the same painted style and the same plain background. Change only its pose: the whole armchair politely BOWS to the right, tipped forward on its two front legs, its back legs lifted off the ground, the wooden back leaning far forward.",

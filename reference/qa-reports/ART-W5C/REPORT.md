@@ -6,7 +6,7 @@ Create line: `--name paint-w5c-1 --image ostris/aitoolkit:latest --flavor rtx-pr
 
 ## Create 1 (reference/art/w5-day/c1)
 - (a) sleepy step 1B, unchanged from ART-W5SLEEPY's REPORT (21 takes, ~22 min REPORTED). Bar: line luminance 70 or more, dark band 0-1 px.
-- (b) spec-feast.json, sized to ENG-W5C's and ENG-W5D's lists (sizes.json): 19 gens (53 takes), then 11 edits (27 takes). mkspec.py writes it.
+- (b) spec-feast.json, sized to ENG-W5C's and ENG-W5D's lists (sizes.json): 20 gens (55 takes), then 11 edits (27 takes). mkspec.py writes it.
 - Made at the cut from painted pixels, $0: backMid and backLow (backTall cut shorter), the table's 84 and 56 heights and its ends, creamL/M/R,
   cubeB, bounceCushionSquash, jelly squashes, cookieCrack1 (one crack of Crack2's), the crumbs, the ribbon's bow/mid/tail, the cloth's
   top/face/hem, the beetle's second breath. All repeats are cut to join.

@@ -66,6 +66,10 @@ HAZE = ', pale hazy dusky lilac all over like something far away in mist, one so
 gen('farfork', 'one giant ornate dessert fork standing perfectly upright like a tall tower, prongs at the top' + HAZE, 448, 1536, 'spoon, knife, hand, food, plate', seeds=(11, 23))
 gen('farspoon', 'one giant ornate teaspoon standing perfectly upright like a tall tower, the round bowl at the top' + HAZE, 448, 1536, 'fork, knife, hand, food, plate', seeds=(11, 23))
 gen('farteapot', 'one giant round china teapot standing like a castle, a curved spout and a domed lid' + HAZE, 1024, 832, 'cups, steam, table, hand', seeds=(11, 23))
+# 5-1's last thing (the lead, 12-22)
+gen('broadstump', 'one very low and very wide old cut tree stump, more than six times as wide as it is tall, a long perfectly level flat cut top edge, warm brown '
+    'bark with deep grooves, thick roots spreading out low at both ends, warm golden afternoon light on its top, hard and solid', 1536, 384,
+    'tall trunk, fern, moss, flowers, leaves, mushrooms, axe, door, log lying down, branches', seeds=(11, 23))
 # Edits. The picks first, so a short run still brings the poses home.
 KEEP = ('Keep exactly the same armchair: the same rose velvet seat, the same carved brown wooden back with its flat wooden top rail at the left, the '
         'same lace, studs and legs, the same size, the same side view facing right, the same painted style and the same plain background. ')
