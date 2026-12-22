@@ -2,7 +2,7 @@
  * w5GapMist — THE MIST IN AN OPEN DROP (ENG-LIGHT, 2026-12-22; the lead, on 5-1's stills). Over a gap the painted strips behind the play
  * showed a bright mossy bank a step under the lip, crisp as a floor, and with a drop that costs a heart a child would step down onto it.
  * So over a gap, from just under the lip, everything painted behind the play sinks into mist in the mood's own colour, and the mist into
- * the dark. What he can stand on or take in the gap, and the water of a pond, is drawn after it, crisp. EVERY open drop has it, whatever a
+ * the dark, and the dark goes on down darker, with the roots of the great trees hanging away into it (ROOTS): it has no floor and no water's line. What he can stand on or take in the gap, and the water of a pond, is drawn after it, crisp. EVERY open drop has it, whatever a
  * fall there costs and on both settings: with the free ones left bare, two holes side by side looked like two kinds (the lead, playing
  * 5-1). On World 5's direct levels: in their light row's mood, or, with no row yet, in their number's (gapLight).
  *
@@ -33,9 +33,17 @@ export const GAP_MIST = {
   least: 24,
   /** it runs on this far behind the ground either side, whose painted faces lean back as they go down (never past that ground's far end) */
   under: 80,
-  /** its picture: one repeat's width and its height in the world; px a second it drifts */
-  w: 480, h: 320, drift: 6,
+  /** its picture: one repeat's width and its height in the world; px a second it drifts. By its foot it is the last dark (ABYSS of the mood's), the same
+   *  all across, and goes on down from there with no line and no streak */
+  w: 480, h: 640, drift: 6,
 } as const;
+/** the drops under a web (`under`, drawGapMist): how far lower the mist lies in them, and over how many px it goes dark (ENG-W5E, 5-4) */
+export const LOW = { down: 200, dark: 400 } as const;
+/** how dark the bottom of it is, a share of the mood's own dark */
+const ABYSS = 0.5;
+/** the great trees' roots, gone down past the lips: behind everything, slower than the ground as he walks (`par` of his way), seen in the mist and
+ *  lost in the dark. One repeat's width and height in the world, and each one's place and width (px of the repeat) */
+export const ROOTS = { w: 1280, h: 600, par: 0.6, a: 0.5, at: [[120, 96], [262, 13], [318, 20], [560, 40], [905, 124], [1010, 15], [1090, 26]] } as const;
 
 /** an open drop: its two sides, and its lips' tops (the left's, the right's) */
 export interface Drop { x0: number; x1: number; yl: number; yr: number; /** how far its mist may run on behind the ground each side */ ul: number; ur: number }
@@ -116,7 +124,7 @@ export const mistEdge = (u: number): number => {
   return GAP_MIST.wisp * Math.min(1, Math.max(0, 0.5 + 0.26 * Math.sin(w * 3 + 0.4) + 0.2 * Math.sin(w * 7 + 1.9) + 0.1 * Math.sin(w * 13 + 4.2)));
 };
 
-const PW = 192, PH = 128, STEPS = 12;
+const PW = 192, PH = 256, STEPS = 12;
 /** a colour of the light between two moods, in STEPS (r, g, b) */
 const mixed = (of: 'mist' | 'deep', a: LightMood, b: LightMood, n: number): number[] => MOOD_LOOK[a][of].map((v, i) => v + (MOOD_LOOK[b][of][i] - v) * (n / STEPS));
 const tones = new Map<string, string>();
@@ -129,8 +137,8 @@ export function deepTone(light: { a: LightMood; b: LightMood; k: number }): stri
 }
 const pics = new Map<string, HTMLCanvasElement>();
 /** its picture for the light between two moods: billows along its top that meet themselves, its colour going down into the dark */
-function pic(a: LightMood, b: LightMood, k: number): HTMLCanvasElement | null {
-  const n = Math.round(k * STEPS), key = n === 0 ? a : n === STEPS ? b : `${a}>${b}:${n}`;
+function pic(a: LightMood, b: LightMood, k: number, low = false): HTMLCanvasElement | null {
+  const n = Math.round(k * STEPS), key = `${n === 0 ? a : n === STEPS ? b : `${a}>${b}:${n}`}${low ? ' low' : ''}`, slow = low ? GAP_MIST.dark / LOW.dark : 1;
   const hit = pics.get(key);
   if (hit?.width) return hit;
   if (typeof document === 'undefined') return null;
@@ -145,16 +153,58 @@ function pic(a: LightMood, b: LightMood, k: number): HTMLCanvasElement | null {
     for (let y = 0; y < PH; y++) {
       const d = (y / (PH - 1)) * GAP_MIST.h, i = (y * PW + x) * 4;
       // (its wisps lean, as smoke does)
-      const at = mistAt(d - mistEdge(x / PW + d / 700));
+      const at = mistAt(d - mistEdge(x / PW + d / 700)) + (1 - GAP_MIST.a) * mistDark(d * slow);
       // (the dark comes up into it in slow leaning billows, never a level line nor a column; none at the lip, and all of it by the picture's foot)
       const wave = 0.5 * Math.sin(w * 2 + d / 38 + 0.4) + 0.3 * Math.sin(w * 5 - d / 27 + 1.9) + 0.2 * Math.sin(w * 7 + d / 15 + 3.1);
-      const s = mistDark(d + wave * 40 * Math.sin(Math.PI * Math.min(1, d / GAP_MIST.dark)));
-      for (let j = 0; j < 3; j++) px.data[i + j] = Math.round(mist[j] + (deep[j] - mist[j]) * s);
+      const s = mistDark((d + wave * 40 * Math.sin(Math.PI * Math.min(1, (d * slow) / GAP_MIST.dark))) * slow);
+      // (and on down it darkens, slow pale breaths of it hanging there, fewer the deeper; none at its foot)
+      const v = Math.min(1, Math.max(0, (d - 150) / (GAP_MIST.h - 170))), down = 1 - (1 - ABYSS) * v * v * (3 - 2 * v);
+      const breath = Math.max(0, 0.45 * Math.sin(w + d / 61 + 0.8) + 0.35 * Math.sin(w * 2 - d / 47 + 2.6) + 0.2 * Math.sin(w * 3 + d / 29)) * Math.sin(Math.PI * v) * 0.24;
+      for (let j = 0; j < 3; j++) px.data[i + j] = Math.round((mist[j] + (deep[j] - mist[j]) * s) * down + (mist[j] - deep[j]) * breath * s);
       px.data[i + 3] = Math.round(255 * at);
     }
   }
   c.putImageData(px, 0, 0);
   pics.set(key, cv);
+  return cv;
+}
+
+/** the roots' picture for the light: soft trunks that lean and fork as they go down, dark against the mist, a little paler than the last dark */
+const rootPics = new Map<string, HTMLCanvasElement>();
+function rootPic(a: LightMood, b: LightMood, k: number): HTMLCanvasElement | null {
+  const n = Math.round(k * STEPS), key = n === 0 ? a : n === STEPS ? b : `${a}>${b}:${n}`, hit = rootPics.get(key);
+  if (hit?.width) return hit;
+  if (typeof document === 'undefined') return null;
+  const w = 512, h = 240, cv = document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  const deep = mixed('deep', a, b, n), mist = mixed('mist', a, b, n), px = c.createImageData(w, h);
+  for (let y = 0; y < h; y++) {
+    const d = (y / (h - 1)) * ROOTS.h, u = d / ROOTS.h, low = Math.min(1, Math.max(0, (d - 170) / 200));
+    // (in at the mist, whole by a third of the way, gone by its foot)
+    const env = Math.min(1, Math.max(0, (d - 40) / 150)) * (1 - u) * (1 - u) * (1 + 1.6 * u);
+    for (let x = 0; x < w; x++) {
+      const at = (x / w) * ROOTS.w;
+      let q = 0;
+      ROOTS.at.forEach(([mid, wide], i) => {
+        // (it leans, wavers and narrows; from half way down a thinner one parts from it)
+        const thin0 = wide < 30, lean = Math.sin(i * 2.3 + 0.6) * (thin0 ? 130 : 70) * u * u + (thin0 ? 15 : 6) * Math.sin(d / 52 + i * 1.7) + 3 * Math.sin(d / 19 + i), half = (wide / 2) * (1 - 0.66 * u) + (thin0 ? 0.8 : 3) * Math.sin(d / 23 + i * 2.1);
+        const side = i % 2 ? 1 : -1, fork = Math.max(0, u - 0.12 - 0.07 * (i % 3));
+        for (const [off, thin] of [[0, 1], [side * fork * (thin0 ? 120 : 260), fork > 0 ? 0.42 : 0], [-side * Math.max(0, fork - 0.16) * 200, fork > 0.16 ? 0.26 : 0]] as const) {
+          if (!thin) continue;
+          const far = Math.abs(((at - mid - lean - off + ROOTS.w * 1.5) % ROOTS.w) - ROOTS.w / 2);
+          q = Math.max(q, Math.min(1, Math.max(0, (half * thin - far) / 5 + 0.5)));
+        }
+      });
+      const i = (y * w + x) * 4;
+      for (let j = 0; j < 3; j++) px.data[i + j] = Math.round(deep[j] * (0.86 + 0.1 * low) + (mist[j] - deep[j]) * 0.1 * low);
+      px.data[i + 3] = Math.round(255 * ROOTS.a * q * env);
+    }
+  }
+  c.putImageData(px, 0, 0);
+  rootPics.set(key, cv);
   return cv;
 }
 
@@ -181,48 +231,54 @@ function endPic(p: HTMLCanvasElement): HTMLCanvasElement | null {
 let known: { of: readonly Platform[]; n: number; foot: number; gaps: Drop[] } | null = null;
 
 /** every open drop in the view, misted, with him at `hisX` (world space: after the backdrop, before the water, the banks and all he can touch) */
-export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly Platform[], foot: number, view: { x0: number; x1: number; y0: number; y1: number }, light: { a: LightMood; b: LightMood; k: number }, hisX: number, t: number): void {
+export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly Platform[], foot: number, view: { x0: number; x1: number; y0: number; y1: number }, light: { a: LightMood; b: LightMood; k: number }, hisX: number, t: number, under?: ReadonlyArray<{ x0: number; x1: number }>): void {
   if (known?.of !== platforms || known.n !== platforms.length || known.foot !== foot) known = { of: platforms, n: platforms.length, foot, gaps: openDrops(platforms, foot) };
-  let p: HTMLCanvasElement | null = null;
   const quality = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = 'low';
   for (const g of known.gaps) {
-    const x0 = g.x0 - g.ul, x1 = g.x1 + g.ur, y = mistLevel(g, hisX);
+    // (under a web the painted garden shows through its leaves, and the mist begins lower and darkens slower: LOW)
+    const low = !!under?.some((q) => q.x0 < g.x1 && q.x1 > g.x0), y = mistLevel(g, hisX) + (low ? LOW.down : 0), over = low ? LOW.down : 0;
+    const x0 = g.x0 - g.ul, x1 = g.x1 + g.ur;
     if (x1 <= view.x0 || x0 >= view.x1 || y + GAP_MIST.from >= view.y1) continue;
-    p ??= pic(light.a, light.b, light.k);
-    if (!p) return;
-    ctx.imageSmoothingQuality = 'low';
+    const p = pic(light.a, light.b, light.k, low);
+    if (!p) continue;
     // (the lower side, if the mist lies over its ground: there it lies at that ground's own lip, and its higher sheet ends softly over it)
-    const w = Math.min(GAP_MIST.end, (g.x1 - g.x0) * 0.4), left = g.yl > y + 8, right = g.yr > y + 8;
+    const w = Math.min(GAP_MIST.end, (g.x1 - g.x0) * 0.4), yl = g.yl + over, yr = g.yr + over, left = yl > y + 8, right = yr > y + 8;
     // (it drifts; but where one lip is lower its billows are held still, the picture's edge at the soft end, so they run on into it unseamed)
-    const slip = Math.abs(g.yl - g.yr) > 8 ? -(g.yl > g.yr ? g.x0 + w : g.x1 - w) : lessMotion() ? 0 : t * GAP_MIST.drift;
+    const slip = Math.abs(yl - yr) > 8 ? -(yl > yr ? g.x0 + w : g.x1 - w) : lessMotion() ? 0 : t * GAP_MIST.drift;
     sheet(ctx, p, left ? g.x0 + w : x0, right ? g.x1 - w : x1, y, view, slip);
-    if (!left && !right) continue;
-    sheet(ctx, p, left ? x0 : g.x1 - w, left ? g.x0 + w : x1, left ? g.yl : g.yr, view, slip);
-    const e = endPic(p);
-    if (!e) continue;
-    ctx.save();
-    ctx.translate(left ? g.x0 + w : g.x1 - w, y);
-    if (left) ctx.scale(-1, 1);
-    ctx.drawImage(e, 0, 0, w, GAP_MIST.h);
-    if (view.y1 > y + GAP_MIST.h) ctx.drawImage(e, 0, PH - 1, 48, 1, 0, GAP_MIST.h, w, view.y1 - y - GAP_MIST.h);
-    ctx.restore();
+    if (left || right) {
+      sheet(ctx, p, left ? x0 : g.x1 - w, left ? g.x0 + w : x1, left ? yl : yr, view, slip);
+      const e = endPic(p);
+      if (e) {
+        ctx.save();
+        ctx.translate(left ? g.x0 + w : g.x1 - w, y);
+        if (left) ctx.scale(-1, 1);
+        ctx.drawImage(e, 0, 0, w, GAP_MIST.h);
+        if (view.y1 > y + GAP_MIST.h) ctx.drawImage(e, 0, PH - 1, 48, 1, 0, GAP_MIST.h, w, view.y1 - y - GAP_MIST.h);
+        ctx.restore();
+      }
+    }
+    // (the roots hang behind the whole gap, from under its lower lip: last, so the soft end between two heights of mist never cuts them)
+    const r = rootPic(light.a, light.b, light.k);
+    if (r) sheet(ctx, r, x0, x1, Math.max(yl, yr, y), view, -view.x0 * (1 - ROOTS.par), ROOTS);
   }
   ctx.imageSmoothingQuality = quality;
 }
 
 /** the mist over a..b, lying at y, down to the bottom of the view, its picture slid on by `slip` px */
-function sheet(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, a: number, b: number, y: number, view: { x0: number; x1: number; y1: number }, slip: number): void {
+function sheet(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, a: number, b: number, y: number, view: { x0: number; x1: number; y1: number }, slip: number, of: { w: number; h: number } = GAP_MIST): void {
   const x0 = Math.max(a, view.x0), x1 = Math.min(b, view.x1);
   if (x1 - x0 < 0.5 || y >= view.y1) return;
-  const k = PW / GAP_MIST.w;
+  const k = p.width / of.w;
   // (only the rows in the view)
-  const h = Math.min(GAP_MIST.h, view.y1 - y), rows = (h / GAP_MIST.h) * PH;
+  const h = Math.min(of.h, view.y1 - y), rows = (h / of.h) * p.height;
   for (let x = x0; x < x1 - 0.001; ) {
-    const s = (((x + slip) % GAP_MIST.w) + GAP_MIST.w) % GAP_MIST.w, w = Math.min(x1 - x, GAP_MIST.w - s);
+    const s = (((x + slip) % of.w) + of.w) % of.w, w = Math.min(x1 - x, of.w - s);
     if (w <= 0.001) break;
     ctx.drawImage(p, s * k, 0, w * k, rows, x, y, w, h);
     x += w;
   }
   // (and its last row's dark on down)
-  if (view.y1 > y + GAP_MIST.h) ctx.drawImage(p, 0, PH - 1, PW, 1, x0, y + GAP_MIST.h - 0.5, x1 - x0, view.y1 - y - GAP_MIST.h + 0.5);
+  if (of === GAP_MIST && view.y1 > y + GAP_MIST.h) ctx.drawImage(p, 0, PH - 1, PW, 1, x0, y + GAP_MIST.h - 0.5, x1 - x0, view.y1 - y - GAP_MIST.h + 0.5);
 }
