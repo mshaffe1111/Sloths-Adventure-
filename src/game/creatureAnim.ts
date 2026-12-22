@@ -65,11 +65,11 @@ export function creatureAnimsReady(names: Iterable<string>): boolean {
 let made = 0;
 export const stageMade = (): void => { made++; };
 const askedIn = new Map<string, { n: number }>();
-/** the clip sheets of every creature but these, and but those the stage made last has asked for (a creature its data does not name is asked
- *  for as its piece is made or first drawn: w5Play.ts, the Seamstress) */
-export function idleAnimUrls(keep: ReadonlySet<string>): string[] {
-  return [...URLS].filter(([n, u]) => !keep.has(n) && askedIn.get(u)?.n !== made).map(([, u]) => u);
-}
+/** the creatures the stage made last (or the one `back` before it) has asked for (one its data does not name is asked for as its piece is made or first drawn: w5Play.ts,
+ *  the Seamstress) */
+export const askedAnims = (back = 0): string[] => [...URLS].filter(([, u]) => askedIn.get(u)?.n === made - back).map(([n]) => n);
+/** the clip sheets of every creature but these */
+export const idleAnimUrls = (keep: ReadonlySet<string>): string[] => [...URLS].filter(([n]) => !keep.has(n)).map(([, u]) => u);
 
 /** a creature's clip sheet address, by its name (undefined for a creature with no clips) */
 export const creatureAnimUrl = (name: string): string | undefined => URLS.get(name);

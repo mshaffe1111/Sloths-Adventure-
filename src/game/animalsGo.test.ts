@@ -1,7 +1,8 @@
 /**
- * AN ANIMAL'S SHEETS GO WHEN THE NEXT STAGE DOES NOT USE IT (stagePreload.ts letAnimalsGo). They stayed until the world changed: by 5-9 about
+ * AN ANIMAL'S SHEETS GO WHEN NEITHER THE STAGE NOR THE ONE BEFORE IT USES IT (stagePreload.ts letAnimalsGo). They stayed until the world changed: by 5-9 about
  * 190 MB of animals 5-9 never shows.
- *   a. a stage that is up keeps its own animals and lets the rest go, clips and painted poses
+ *   a. a stage that is up keeps its own animals and the last stage's, so two neighbours go back and forth for nothing; the rest go, clips and
+ *      painted poses
  *   b. an animal its data does not name but that was asked for as it was made (the Seamstress, w5Play.ts) stays
  *   c. nothing is fetched twice within a stage, and the same stage started again fetches nothing and lets nothing go
  *   d. a lair's helpers, which only its plan names, stay for the fight
@@ -51,13 +52,23 @@ async function gone(keys: string[]): Promise<string[]> {
   return [...fetched];
 }
 
-test('a. a stage keeps its own animals and lets the others go, clips and poses', async () => {
+test('a. a stage keeps its own animals and the last one\'s, and lets the others go, clips and poses', async () => {
+  releaseWorldArt();
+  // (one with painted poses and no clips, which only its key tells of)
+  const pose = 'foe:harpy';
+  assert.ok(!stageSheets(cfg('5-6'), { hand: true, paint: true }).includes(pose));
+  await up('5-3', [pose]);
+  assert.deepEqual(await gone([pose]), [], 'a stage keeps the animals its contents name');
   releaseWorldArt();
   const one = await up('5-6', ['foe:eagle', 'foe:ocelot', 'foe:spider']);
   assert.ok(one.fetched.includes('eagle-anim.webp') && one.fetched.includes('ocelot-atlas.webp'), one.fetched.join());
   const two = await up('5-7', ['foe:spider']);
-  assert.ok(two.let >= 4, `${two.let} sheets let go`);
-  assert.deepEqual(two.fetched, [], 'the spider it shares is not fetched again');
+  assert.deepEqual(two, { let: 0, fetched: [] }, 'the last one\'s stay one stage longer');
+  assert.deepEqual((await up('5-6', ['foe:eagle', 'foe:ocelot', 'foe:spider'])).fetched, [], 'back and forth fetches nothing');
+  await up('5-7', ['foe:spider']);
+  const three = await up('5-9', ['foe:spider']);
+  assert.ok(three.let >= 4, `${three.let} sheets let go`);
+  assert.deepEqual(three.fetched, [], 'the spider it shares is not fetched again');
   const back = await gone(['foe:eagle', 'foe:ocelot']);
   for (const f of ['eagle-anim.webp', 'eagle-atlas.webp', 'ocelot-anim.webp', 'ocelot-atlas.webp']) assert.ok(back.includes(f), `${f} was let go`);
 });
@@ -70,7 +81,19 @@ test('b. one the stage asked for as it was made stays, though its data never nam
   assert.ok(!next.fetched.includes('seamstress-anim.webp'), next.fetched.join());
   assert.ok(creatureAnimsReady(['seamstress']));
   await up('5-7', ['foe:spider']);
-  assert.ok(!creatureAnimsReady(['seamstress']), 'and goes with the first stage that has none');
+  assert.ok(creatureAnimsReady(['seamstress']));
+  // (creatureAnimsReady is itself an asking: the next stage is one after that)
+  await up('5-9', ['foe:spider']);
+  await up('5-3', ['foe:spider']);
+  assert.ok(!creatureAnimsReady(['seamstress']), 'and goes once two stages have had none');
+});
+
+test('c. an animal that first came late in a stage is the last stage\'s too', async () => {
+  releaseWorldArt();
+  await up('5-7', ['foe:spider']);
+  assert.ok((await gone(['foe:turtle'])).length);
+  await up('5-9', ['foe:spider']);
+  assert.ok(!(await gone(['foe:turtle'])).includes('turtle-anim.webp'), 'its clips are still there');
 });
 
 test('c. a retry fetches nothing and lets nothing go, not even an animal that first came late in the stage', async () => {
@@ -79,8 +102,7 @@ test('c. a retry fetches nothing and lets nothing go, not even an animal that fi
   const late = ['foe:turtle'];
   assert.ok(!stageSheets(cfg('5-6'), { hand: true, paint: true }).includes(late[0]), 'one its plan does not name');
   assert.ok((await gone(late)).length, 'it came on screen in the middle of play');
-  const again = await up('5-6', ['foe:spider']);
-  assert.deepEqual(again, { let: 0, fetched: [] });
+  for (let i = 0; i < 3; i++) assert.deepEqual(await up('5-6', ['foe:spider']), { let: 0, fetched: [] }, `retry ${i + 1}`);
   assert.deepEqual(await gone(late), []);
 });
 
