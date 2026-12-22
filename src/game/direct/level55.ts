@@ -157,7 +157,7 @@ export function build55(s: Setting): DirectLayout {
   beat('5b glide, steam, two notes', p, 11600 + D, {
     // (a missed note: down onto the pot's own bark, back to the pot, and ride again. No vine out of there: hung by the bank it was caught in
     //  the air with both leaves shut, hung by the perch it was a way round the pot. The bank past the notes stands out of any flight)
-    floors: [bark(10665 + D - more(200), 11600 + D, Y.third + 170), bough(10928 + D, 11270 + D, Y.third - 130)],
+    floors: [bark(10650 + D - more(200), 11600 + D, Y.third + 170), bough(10928 + D, 11270 + D, Y.third - 130)],
     steam: [{ x: X.third, floor: Y.third + 170, top: Y.third - 310, breath: { rest: REST, offset: 2 } }],
     pads: [{ id: 'high', at: [{ x: 11336 + D, y: Y.third - 194, n: 1 }, { x: 11480 + D, y: Y.third - 258, n: 3 }] }],
     petals: [petal(p + 110, Y.third, 90), petal(p + 260, Y.third, -45), petal(X.third, Y.third - 130, 0), petal(X.third + 60, Y.third - 260, 0), petal(11408 + D, Y.third - 226, 110)],
@@ -215,7 +215,7 @@ export function build55(s: Setting): DirectLayout {
   // 7d TWO FULL LEAPS IN A ROW, and what he lands on between them is breaking: both jumps and the whole leaf, then again at once. Each is well
   //   inside the longest he can make (the lead, 12-22: at least 5%; the hard part is doing it twice). Easy: shorter, and the bough holds.
   //   Solid wood and the flag where the second one ends
-  const LEAP = 600, W = 90, edge = m + 210, mid = edge + LEAP, far2 = mid + W + LEAP, drop = Y.mid + 292;
+  const LEAP = 605, W = 90, edge = m + 210, mid = edge + LEAP, far2 = mid + W + LEAP, drop = Y.mid + 292;
   const k = far2 + 170 + 280 + 120 + 140 + 120 + 130, q = k + 420, z = q + 460;
   beat('7d the two leaps', edge, far2 + 170, {
     floors: [{ ...bough(mid - more(200), mid + W, Y.mid + 146), ...(easy ? {} : { crumble: true as const }) }, bough(far2 - more(200), far2 + 170, drop)], flags: [at(far2 + 110, drop)],
