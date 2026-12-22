@@ -10,14 +10,15 @@
  *           and on for the ledge it throws him to
  *   ride    a trolley on a rail over a gap: he waits on the bark by its stretch till it has come in to him, hops on its tray, stands still on it to
  *           the far bank, and walks off
- *   ways    THE TREE WITH THREE WAYS UP: the exit is over him, and the deck he must reach has a net, a vine and boughs up to it: he takes the
- *           one his seed says (a different one on the next storey), so all three are climbed. By the stage's own nets, vines and floors
+ *   ways    THE TREE: he follows its plan (treePlan.ts), storey by storey, to the next ways up, wherever the shrine is; of a storey's net, vine
+ *           and boughs he takes the one his seed says (a different one on the next storey), so all are climbed
  */
 import type { Platform } from '../../src/game/types.ts';
 import { TROLLEY, type Trolley, type TrolleyState } from '../../src/game/w5Kit.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { RudePlay } from '../../src/game/w5RudePlay.ts';
-import type { Net } from '../../src/game/net.ts';
+import { NET, type Net } from '../../src/game/net.ts';
+import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type TreePlan } from './treePlan.ts';
 import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, THIRST, tugOut } from '../../src/game/w5Rude.ts';
 
 export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true };
@@ -25,7 +26,7 @@ export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flowe
 interface Vined { x: number; topY: number; bottomY: number; vineType?: string }
 interface Bot {
   e: { w5?: unknown; nets?: Net[] };
-  sim: { p: { x: number; y: number; vx: number; vy: number; grounded: boolean; climbing: boolean; hanging?: boolean; isVineSwinging?: boolean }; platforms: Platform[]; vines?: Vined[]; stage: unknown };
+  sim: { p: { x: number; y: number; vx: number; vy: number; grounded: boolean; climbing: boolean; hanging?: boolean; isVineSwinging?: boolean; netId?: number; netTravel?: number }; platforms: Platform[]; vines?: Vined[]; stage: unknown };
   seed: number;
 }
 /** thrown by a flower: the ledge he steers for, till he is down */
@@ -33,8 +34,6 @@ const thrown = new WeakMap<object, { x: number; y: number; second: boolean }>();
 /** a hop under way to a floor he chose: his thumb steers for its near part, holds the jump, and jumps again at the top if he needs it */
 interface Hop { x0: number; x1: number; y: number; second: boolean; air: boolean; n: number }
 const hops = new WeakMap<object, Hop>();
-/** the way up he has chosen on this storey (its foot's y), and its kind */
-const chosen = new WeakMap<object, { y: number; way: 0 | 1 | 2 }>();
 
 /** start a hop from the ground to the floor q */
 function hopTo(b: Bot, q: { x: number; y: number; width: number }): Pad {
@@ -47,6 +46,7 @@ function hopTo(b: Bot, q: { x: number; y: number; width: number }): Pad {
 function hopping(b: Bot): Pad | null {
   const h = hops.get(b), p = b.sim.p;
   if (!h) return null;
+  if (p.climbing) { hops.delete(b); return null; }
   if (p.grounded && h.air) { hops.delete(b); return null; }
   if (!p.grounded) h.air = true;
   // (the press did not take on his landing frame: again, standing, never walked off the edge without it)
@@ -60,60 +60,60 @@ function hopping(b: Bot): Pad | null {
   return { ...(turn ?? (tx > p.x + 6 ? { right: true } : tx < p.x - 6 ? { left: true } : {})), ...(p.vy < 0 || press ? { jump: true } : {}), ...(press ? { press: true } : {}) };
 }
 
-/** the steps of thin floors from his to the deck, lowest first (each a hop from the last), or null */
-function boughsUp(plats: readonly Platform[], from: Platform, deck: Platform): Platform[] | null {
-  const steps = plats.filter((q) => q.type === 'solid' && !q.broken && q.height < 60 && q.y < from.y - 20 && q.y >= deck.y);
-  const near = (a: Platform, c: Platform) => a.y - c.y > 20 && a.y - c.y <= 140 && Math.max(c.x - (a.x + a.width), a.x - (c.x + c.width)) <= 130;
-  const queue: Platform[][] = steps.filter((q) => q !== deck && near(from, q)).map((q) => [q]);
-  while (queue.length) {
-    const path = queue.shift()!, last = path[path.length - 1];
-    if (near(last, deck)) return [...path, deck];
-    for (const q of steps) if (q !== deck && !path.includes(q) && near(last, q)) queue.push([...path, q]);
-  }
-  return null;
+/** the tree's plan for this run (treePlan.ts), off the stage as it is laid; read again when a crumbling bough breaks or grows back: a broken one is no way
+ *  on (it grows back only off his screen, regrow.ts), so he takes another, as a player does */
+const plans = new WeakMap<object, { key: string; plan: TreePlan | null }>();
+export function treeOf(bot: unknown): TreePlan | null {
+  const b = bot as Bot;
+  if (!RUDE_SKILL.ways || (b.sim.stage as { config?: { travel?: string } }).config?.travel !== 'up') return null;
+  const gone = b.sim.platforms.filter((q) => q.type === 'fragile' && q.broken).map((q) => q.id), key = gone.join(' ');
+  let c = plans.get(b.sim);
+  if (!c || c.key !== key) plans.set(b.sim, (c = { key, plan: treePlan(b.sim.stage, b.seed, new Set(gone)) }));
+  return c.plan;
 }
-
-/** the tree: up to the next deck by the way his seed says */
+/** the net he took, by the plan */
+const taking = new WeakMap<object, Leg>();
+/** THE TREE: the way his seed says, from whatever floor he is on. The road along a storey is the first-timer's own (his route is this plan's);
+ *  here: the net, the vine and the boughs, taken when he is by them */
 function waysUp(b: Bot): Pad | null {
-  const p = b.sim.p, st = b.sim.stage as { exitTotemX?: number; exitTotemY?: number; config?: { travel?: string } }, plats = b.sim.platforms;
-  if (st.config?.travel !== 'up' || st.exitTotemY === undefined || p.y - st.exitTotemY < (chosen.has(b) ? 20 : 150)) return null;
-  const under = (q: Platform) => q.type === 'solid' && !q.broken && Math.abs(q.y - p.y) < 4 && p.x >= q.x - 12 && p.x <= q.x + q.width + 12;
-  const here = plats.find(under);
-  if (!here) return null;
-  // (the next deck over him: a floor a storey up that a vine, a net and boughs all end on)
-  const nets = b.e.nets ?? [], vines = (b.sim.vines ?? []).filter((v) => v.vineType === 'tree_climb');
-  const foot = (y: number) => Math.abs(y - p.y) < 40;
-  const c = chosen.get(b);
-  let base = c && plats.find((q) => Math.abs(q.y - c.y) < 1) && p.y < c.y - 4 && p.y > c.y - 330 && here.height < 60 && here.width < 150 ? c : null;
-  // (on a bough he did not mean to be on, fallen to it from the storey over: up again by the boughs, from the wide floor under it)
-  if (!base && here.width < 150 && here.height < 60) {
-    const under = plats.filter((q) => q.type === 'solid' && !q.broken && q.width > 180 && q.y > p.y + 10).sort((a, d) => a.y - d.y)[0];
-    if (under) chosen.set(b, (base = { y: under.y, way: 2 }));
+  const plan = treeOf(b), p = b.sim.p;
+  if (!plan) return null;
+  const to = (x: number, near: number): Pad | null => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : null);
+  if (p.climbing) {
+    // (on a net: up it and across to the side its floor is on; at its top, up puts him on a floor within the engine's reach)
+    const l = p.netId === undefined ? null : offNet(plan, p.netId, taking.get(b));
+    if (!l) return null;
+    const n = l.net!, top = n.top + NET.hands;
+    const x = Math.max(n.x0 + 4, Math.min(n.x1 - 4, Math.max(l.b.x + 6, Math.min(l.b.x + l.b.width - 6, p.x))));
+    const far = l.b.x > p.x ? l.b.x - p.x : p.x - l.b.x - l.b.width;
+    hops.delete(b);
+    if (l.b.y > n.bottom - 14 && l.b.y > top + 12) return { ...(to(x, 6) ?? {}), down: true };
+    // (grabbed at its very top: a step down first, the engine's vault waits for a climb)
+    if (p.y <= top + 0.5 && (p.netTravel ?? 0) <= 4) return { down: true };
+    if (p.y > top + 0.5) return { ...(to(x, 6) ?? {}), up: true };
+    if (far > 30) return to(x, 0) ?? { up: true };
+    const m = Math.min(24, l.b.width / 3);
+    hops.set(b, { x0: l.b.x + m, x1: l.b.x + l.b.width - m, y: l.b.y, second: true, air: true, n: 0 });
+    return { up: true };
   }
-  const from = base ? plats.filter((q) => Math.abs(q.y - base.y) < 1).sort((a, d) => d.width - a.width)[0] : here;
-  for (const deck of plats.filter((q) => q.type === 'solid' && !q.broken && from.y - q.y > 200 && from.y - q.y < 520 && q.width > 180).sort((a, d) => d.y - a.y)) {
-    const net = nets.find((n) => !n.off && (base || foot(n.bottom)) && n.top <= deck.y && (Math.abs(n.x1 - deck.x) < 30 || Math.abs(n.x0 - deck.x - deck.width) < 30));
-    const vine = vines.find((v) => (base || foot(v.bottomY)) && v.topY <= deck.y && v.x > deck.x && v.x < deck.x + deck.width);
-    const steps = boughsUp(plats, from, deck);
-    if (!net || !vine || !steps) continue;
-    if (!base) chosen.set(b, { y: from.y, way: ((b.seed + Math.round(from.y / 350)) % 3) as 0 | 1 | 2 });
-    const way = chosen.get(b)!.way;
-    const walk = (x: number, near: number): Pad | null => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : null);
-    if (way === 0 && !base) return walk((net.x0 + net.x1) / 2, 30) ?? { up: true };
-    if (way === 1 && !base) return walk(vine.x, 8) ?? { up: true };
-    // (the boughs: the first step he is not on or over yet)
-    const next = steps.find((q) => q.y < p.y - 8);
-    if (!next) return null;
-    const edge = Math.max(next.x + 20, Math.min(next.x + next.width - 20, p.x));
-    const gap = Math.abs(edge - p.x);
-    // (from the wide floor he walks right up to it first: a hop's Up beside the trunk's vine would take the vine)
-    if (gap > (here.width > 180 ? 45 : 95)) {
-      const lim = edge > p.x ? here.x + here.width - 8 : here.x + 8;
-      if (Math.abs(lim - p.x) > 10 && Math.sign(lim - p.x) === Math.sign(edge - p.x)) return edge > p.x ? { right: true } : { left: true };
-    }
-    return hopTo(b, next);
+  if (!p.grounded || p.hanging) return null;
+  const here = floorAt(b.sim.platforms, p), l = here && plan.next.get(here.id);
+  if (!here || !l) return null;
+  if (l.kind !== 'hop') {
+    if (Math.abs(l.x - p.x) > 260) return null;
+    taking.set(b, l);
+    return to(l.x, l.kind === 'net' ? 24 : 8) ?? { up: true };
   }
-  return null;
+  // (from one of a storey's own floors to the next: his own legs, as on any road)
+  if (l.a.y - l.b.y < 20 || (!isBough(here) && !isBough(l.b) && (l.a.y - l.b.y < 90 || Math.abs(l.x - p.x) > 200))) return null;
+  const m = Math.min(24, l.b.width / 3), edge = Math.max(l.b.x + m, Math.min(l.b.x + l.b.width - m, p.x)), gap = Math.abs(edge - p.x);
+  if (gap > 260) return null;
+  // (from a wide floor he walks right up to it first: a hop's Up beside the trunk's vine would take the vine)
+  if (gap > (here.width > TREE.wide ? 45 : 95)) {
+    const lim = edge > p.x ? here.x + here.width - 8 : here.x + 8;
+    if (Math.abs(lim - p.x) > 10 && Math.sign(lim - p.x) === Math.sign(edge - p.x)) return edge > p.x ? { right: true } : { left: true };
+  }
+  return hopTo(b, l.b);
 }
 function ride(b: Bot): Pad | null {
   const p = b.sim.p, tv = (b.e.w5 as { trolleyView?: ReadonlyArray<{ tr: Trolley; st: TrolleyState }> } | null | undefined)?.trolleyView;
@@ -144,7 +144,7 @@ export function rudeBotStep(bot: unknown): Pad | null {
   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
   const hop = hopping(b);
   if (hop) return hop;
-  if (RUDE_SKILL.ways && b.sim.p.grounded && !b.sim.p.climbing && !b.sim.p.hanging) { const up = waysUp(b); if (up) return up; }
+  const up = waysUp(b); if (up) return up;
   if (RUDE_SKILL.ride) { const over = ride(b); if (over) return over; }
   if (!r) return null;
   const p = b.sim.p, v = r.view, w = v.w, plats = b.sim.platforms;

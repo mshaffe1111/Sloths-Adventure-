@@ -437,7 +437,8 @@ export class W5Play {
       const seen = Math.abs(r.s.x - p.x) < 700;
       if (r.rolled && seen) h.sfx('roll');
       if (r.offered && seen) h.sfx('ring');
-      if (r.s.phase !== 'home' && ahead(r.s.x + TROLLEY.w / 2, tr.y)) h.tip(said(W5_TEACH.trolley), W5_TEACH.trolley, 4);
+      const words = tr.rail ? W5_TEACH.rail : W5_TEACH.trolley;
+      if (r.s.phase !== 'home' && ahead(r.s.x + TROLLEY.w / 2, tr.y)) h.tip(said(words), words, 4);
     });
     this.placeTrolleys();
 
