@@ -53,6 +53,13 @@ try {
   }
   const step = async (ms) => { for (let t = 0; t < ms; t += 100) { await page.clock.runFor(Math.min(100, ms - t)); await sleep(5); } };
   const mb = (l, k) => +(l.filter((q) => q.kind === k).reduce((a, q) => a + q.w * q.h * 4, 0) / 1048576).toFixed(1);
+  /** every picture ever drawn that is still alive after a full collection */
+  const heldNow = () => page.evaluate(async () => {
+    for (let i = 0; i < 3; i++) { window.gc(); await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); }
+    return window.__refs.map((r) => r.deref()).filter(Boolean).map((q) => { const w = q.naturalWidth || q.width || 0, h = q.naturalHeight || q.height || 0; return { name: (q.src || '').split('/').pop().split('?')[0].slice(0, 40) || 'baked', w, h, mb: (w * h * 4) / 1048576 }; });
+  });
+  const kinds = (l) => { const b = l.filter((q) => q.name === 'baked'), n = l.filter((q) => q.name !== 'baked'), t = (a) => a.reduce((k, q) => k + q.mb, 0).toFixed(1); return `sheets ${t(n)} MB (${n.length}), baked ${t(b)} MB (${b.length})`; };
+  console.log(`before any stage: held ${kinds(await heldNow())}`);
   const all = new Map();
   for (const toy of toyArg.split(',')) {
     const e0 = errors.length;
@@ -67,7 +74,7 @@ try {
     await page.evaluate(() => window.__drawn.clear());
     const w = await page.evaluate(() => window.__engine().currentStage.config.levelWidth);
     const at = [], here = new Map();
-    let peak = 0, held = 0, heldAt = 0;
+    let peak = 0, held = 0, heldAt = 0, heldList = [];
     for (const f of PLACES) {
       at.push(await page.evaluate((x) => {
         const e = window.__engine(), hard = e.platforms.filter((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && !q.soft && q.width > 60);
@@ -83,14 +90,15 @@ try {
       peak = Math.max(peak, mb(now.map((q) => q[1]), 'canvas'));
       for (const [k, v] of now) here.set(k, v);
       // (HELD: every picture ever drawn that is still alive after a full collection, sheets and canvases together: what the game truly keeps)
-      const live = await page.evaluate(async () => { for (let i = 0; i < 3; i++) { window.gc(); await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); } return window.__refs.reduce((a, r) => { const q = r.deref(); return a + (q ? (q.naturalWidth || q.width || 0) * (q.naturalHeight || q.height || 0) * 4 : 0); }, 0) / 1048576; });
-      if (live > held) { held = live; heldAt = at[at.length - 1]; }
+      const list = await heldNow(), live = list.reduce((a, q) => a + q.mb, 0);
+      if (live > held) { held = live; heldAt = at[at.length - 1]; heldList = list; }
     }
     const drawn = [...here];
     for (const [k, v] of drawn) all.set(k, v);
     const l = drawn.map((q) => q[1]);
     const errs = errors.slice(e0);
     if (errs.length) bad++;
+    console.log(`${toy} held at its most: ${kinds(heldList)}; the largest: ${heldList.sort((a, b) => b.mb - a.mb).slice(0, 26).map((q) => `${q.name} ${q.w}x${q.h}`).join(', ')}`);
     console.log(`${toy} ${orient} opened, stood at ${at.join(' ')}; sheets ${mb(l, 'sheet')} MB, baked ${mb(l, 'canvas')} MB (one place at most ${peak}); HELD at most ${held.toFixed(1)} MB, at x ${heldAt}; errors ${errs.length}${errs.length ? ' ' + JSON.stringify(errs.slice(0, 3)) : ''}`);
   }
   const l = [...all.values()];
