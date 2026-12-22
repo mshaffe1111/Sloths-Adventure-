@@ -69,10 +69,14 @@ import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
 import { CANDLES_TOY, candlesToyLayout, DUSK_TOY, duskToyLayout, HALL_TOY, hallToyLayout, LAMPS_TOY, lampsToyLayout, MOON_TOY, moonToyLayout } from './direct/lightHarness.ts';
-import { COOKIE_TOY, cookieToyLayout, FEAST_TOY, feastToyLayout, HILL_TOY, hillToyLayout, JELLY_TOY, jellyToyLayout, SNIFF_TOY, sniffToyLayout } from './direct/feastHarness.ts'; // (ENG-W5D)
+import { COOKIE_TOY, cookieToyLayout, FEAST_TOY, feastToyLayout, HILL_TOY, hillToyLayout, JELLY_TOY, jellyToyLayout, RUN_TOY, runToyLayout, SNIFF_TOY, sniffToyLayout } from './direct/feastHarness.ts'; // (ENG-W5D)
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
 import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
 import { BASKET_TOY, basketToyLayout, BREATH_TOY, breathToyLayout, DARE_TOY, dareToyLayout, POSTS_TOY, postsToyLayout, STEAM_TOY, steamToyLayout } from './direct/dareHarness.ts'; // [ENG-W5F]
+// ── ENG-W5H ──
+import { MOON_TOY as BREATH_MOON_TOY, moonToyLayout as breathMoonToyLayout, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
+import { CROWD_TOY, crowdToyLayout, ROOMS_TOY, roomsToyLayout } from './direct/roomsHarness.ts';
+// ── /ENG-W5H ──
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -425,6 +429,14 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   ...Object.fromEntries(Object.entries(RUDE_TOYS).map(([k, t]) => [k, { id: t.id, layout: t.layout, from: '5-1', cfg: { asides: false, ...('travel' in t ? { travel: t.travel } : {}) } }])),
   // (ENG-W5T: a line said by the Butler who stands there)
   voice: { id: VOICE_TOY, layout: voiceToyLayout, from: '5-1', cfg: { asides: false } },
+  // ── ENG-W5H ── (5-8's moon steps and 5-9's rooms, on 5-1's config too)
+  moon: { id: BREATH_MOON_TOY, layout: breathMoonToyLayout, from: '5-1', cfg: { asides: false } },
+  wave: { id: WAVE_TOY, layout: waveToyLayout, from: '5-1', cfg: { asides: false } },
+  walkon: { id: WALKON_TOY, layout: walkOnToyLayout, from: '5-1', cfg: { asides: false } },
+  rooms: { id: ROOMS_TOY, layout: (s) => roomsToyLayout(s), from: '5-1', cfg: { asides: false } },
+  crowd: { id: CROWD_TOY, layout: crowdToyLayout, from: '5-1', cfg: { asides: false } },
+  // ── /ENG-W5H ──
+  cookierun: { id: RUN_TOY, layout: (s) => runToyLayout(s), from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

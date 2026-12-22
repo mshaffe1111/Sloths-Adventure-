@@ -224,8 +224,8 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // 9 THE WALK OUT: the last table; the pot with his name, at a table laid for him (story rest 2); the last butler
   table('9 the last table', Y56.low - NEED.tug, 300, 'last', 'whip2', { flags: [f(c.x + 100, Y56.low - NEED.tug)] });
   road('9 the table with his name', 760, Y56.low - NEED.tug - NEED.table, (at, y) => { m.pot = { x: at(200), y }; return { tagPots: [{ x: at(200), floor: y, tag: TAG_56 }], says: [{ x: at(40), text: LINES_56.tag, story: 'Pokey' }], cloths: [cloth(at(300), at(620), y, 'his')], petals: [petal(at(100), y), petal(at(360), y, TOP), petal(at(460), y, TOP + 30), petal(at(560), y, TOP), petal(at(700), y)] }; });
-  road('9 the last butler', 700, 685, (at, y) => ({ flags: [f(at(120), y)], butlers2: [cup(at(530), y, 'bow', { bow: true })], says: [{ x: at(280), text: LINES_56.no, story: 'Pokey', on: rudeMoment('bow') }, { x: at(650), text: LINES_56.noDot, story: 'Dot', on: rudeMoment('bow') }], petals: [petal(at(240), y), petal(at(400), y), petal(at(640), y)] }));
-  road('9 home', 900, 635, (at, y) => { m.exit = { x: at(380), y }; return { petals: [petal(at(100), y), petal(at(190), y, 60), petal(at(280), y)] }; });
+  road('9 the last butler', 700, 685, (at, y) => ({ flags: [f(at(120), y)], butlers2: [cup(at(530), y, 'bow', { bow: true })], says: [{ x: at(280), text: LINES_56.no, story: 'Pokey', on: rudeMoment('bow') }, { x: at(590), text: LINES_56.noDot, story: 'Dot', on: rudeMoment('bow') }], petals: [petal(at(240), y), petal(at(400), y), petal(at(640), y)] }));
+  road('9 home', 1100, 635, (at, y) => { m.exit = { x: at(580), y }; return { petals: [petal(at(120), y), petal(at(250), y, 60), petal(at(380), y)] }; });
 
   m.flags = beats.flatMap((b) => b.flags ?? []).map((q) => ({ x: q.x, y: q.floor })).sort((a, b) => a.x - b.x);
   return { layout: { width: c.x, height: Y56.height, spawn: f(240, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, light: [{ x: 0, mood: 'hall' }], beats }, marks: m };

@@ -9,7 +9,7 @@
  *
  * 5-90 (`?fixture=lamplight`), DUSK WITH LAMPS TO EVENING WITH ONE LANTERN; 5-91 (`?fixture=hall`), THE HALL; 5-92 (`?fixture=moonlight`),
  * MOONLIGHT; 5-94 (`?fixture=candles`), CANDLES (5-93 and 5-95 are ids gen2's own tests use). Each on one shape (moodToy): bark, a moss bed,
- * a pot, a step up, a bolster, a cup, its lights.
+ * a pot, a gap to look down into, a step up, a bolster, a cup, its lights.
  *
  * Read by lightRow.test.ts.
  */
@@ -50,7 +50,7 @@ export function duskToyLayout(_setting: Setting): DirectLayout {
 
 export const LAMPS_TOY = '5-90', HALL_TOY = '5-91', MOON_TOY = '5-92', CANDLES_TOY = '5-94';
 type Lights = NonNullable<DirectLayout['beats'][number]['lights']>;
-export const MOOD_ROW = { width: 5000, height: 1300, spawn: 160, exit: 4750, floor: 900, high: 850, step: 2400, bed: 700, pot: 1150, bolster: 3000, cup: 3450, flags: [1500, 2600] } as const;
+export const MOOD_ROW = { width: 5000, height: 1300, spawn: 160, exit: 4750, floor: 900, high: 850, step: 2400, gap: [2130, 2330], bed: 700, pot: 1150, bolster: 3000, cup: 3450, flags: [1500, 2600] } as const;
 
 /** the mood toys' one shape, in the light and with the lights given (x's; each on the floor it is over) */
 function moodToy(light: DirectLayout['light'], lights: Array<{ kind: Lights[number]['kind']; x: number; up?: number }>): DirectLayout {
@@ -60,8 +60,8 @@ function moodToy(light: DirectLayout['light'], lights: Array<{ kind: Lights[numb
     width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.high }, light,
     beats: [
       {
-        name: 'A the low road', x0: 0, x1: T.step, floors: [{ x0: 0, x1: T.step, y: T.floor, style: 'moss_stone' }], lights: at(0, T.step, T.floor),
-        softBeds: [{ kind: 'mossBed', x: T.bed, floor: T.floor, take: 'A' }], props: [{ kind: 'pot', x: T.pot, floor: T.floor }], flags: [{ x: T.flags[0], floor: T.floor }], petals: [{ x: 1850, floor: T.floor, n: 4 }],
+        name: 'A the low road', x0: 0, x1: T.step, floors: [{ x0: 0, x1: T.gap[0], y: T.floor, style: 'moss_stone' }, { x0: T.gap[1], x1: T.step, y: T.floor, style: 'moss_stone' }], lights: at(0, T.step, T.floor),
+        softBeds: [{ kind: 'mossBed', x: T.bed, floor: T.floor, take: 'A' }], props: [{ kind: 'pot', x: T.pot, floor: T.floor }], flags: [{ x: T.flags[0], floor: T.floor }], petals: [{ x: 1800, floor: T.floor, n: 4 }],
       },
       {
         name: 'B up the step', x0: T.step, x1: T.width, floors: [{ x0: T.step, x1: T.width, y: T.high, style: 'moss_stone' }], lights: at(T.step, T.width, T.high),
@@ -70,7 +70,7 @@ function moodToy(light: DirectLayout['light'], lights: Array<{ kind: Lights[numb
     ],
   };
 }
-export const lampsToyLayout = (_s: Setting): DirectLayout => moodToy([{ x: 0, mood: 'lamps' }, { x: 2600, mood: 'evening' }], [420, 940, 1380, 1760, 2250].map((x) => ({ kind: 'lamp' as const, x })).concat([{ kind: 'lantern' as never, x: 3700 }]));
-export const hallToyLayout = (_s: Setting): DirectLayout => moodToy([{ x: 0, mood: 'hall' }], [420, 1000, 1700, 2300, 2850, 3600, 4300].map((x) => ({ kind: 'lamp', x })));
+export const lampsToyLayout = (_s: Setting): DirectLayout => moodToy([{ x: 0, mood: 'lamps' }, { x: 2600, mood: 'evening' }], [420, 940, 1380, 1760, 2360].map((x) => ({ kind: 'lamp' as const, x })).concat([{ kind: 'lantern' as never, x: 3700 }]));
+export const hallToyLayout = (_s: Setting): DirectLayout => moodToy([{ x: 0, mood: 'hall' }], [420, 1000, 1700, 2360, 2850, 3600, 4300].map((x) => ({ kind: 'lamp', x })));
 export const moonToyLayout = (_s: Setting): DirectLayout => moodToy([{ x: 0, mood: 'moon' }], []);
-export const candlesToyLayout = (_s: Setting): DirectLayout => moodToy([{ x: 0, mood: 'candles' }], [380, 500, 900, 1300, 1700, 1820, 2300, 2700, 2820, 3300, 3700, 4200, 4320].map((x) => ({ kind: 'candle', x })));
+export const candlesToyLayout = (_s: Setting): DirectLayout => moodToy([{ x: 0, mood: 'candles' }], [380, 500, 900, 1300, 1700, 1820, 2360, 2700, 2820, 3300, 3700, 4200, 4320].map((x) => ({ kind: 'candle', x })));

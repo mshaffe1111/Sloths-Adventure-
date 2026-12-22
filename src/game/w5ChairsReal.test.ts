@@ -195,6 +195,29 @@ for (const s of SETTINGS) {
   });
 }
 
+test("5-64: the level's two lines REACH the card on Tips (Normal's default) and on Help: his hint by Dot, the thanks by Pokey, each once; planted: sent bare (as they were), Tips drops them (RED; DIRECT-52's find)", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const sim = toy(H.LADDER_TOY, s), T = H.LADDER_ROW, row = w5Of(sim).chairs.view[0].row;
+    sim.stand(T.face - 40, 1100);
+    sim.frame({ right: true });
+    sim.frame({ left: true });
+    for (let i = 0; i < 30 * 40 && !chair(sim).latched; i++) sim.frame();
+    const { back } = chairParts(row, chair(sim) as never);
+    // (put up there without stand(), which starts the stretch afresh)
+    Object.assign(sim.p, { x: (back.x0 + back.x1) / 2, y: back.y, vx: 0, vy: 0, grounded: true });
+    sim.frame();
+    for (let i = 0; i < 90 && !(sim.p.grounded && i > 5 && sim.p.y === row.ladder!.y); i++) sim.frame({ right: true, ...(i !== 9 ? { jump: true, press: i === 0 || i === 10 } : {}) });
+    for (let i = 0; i < 10; i++) sim.frame();
+    for (const [text, who] of [[T.say, 'Dot'], [T.thanks, 'Pokey']] as const) {
+      const lines = sim.said.filter((q) => q.text === text);
+      assert.equal(lines.length, 1, `${s}: "${text}" said ${lines.length} times`);
+      assert.equal(lines[0].o?.who, who);
+      for (const help of ['reminders', 'teach'] as const) assert.ok(sim.shows(lines[0], help), `${s}: "${text}" shown on ${help}`);
+      assert.equal(sim.shows({ text, s: lines[0].s }, 'reminders'), false, 'planted: sent bare');
+    }
+  }
+});
+
 test('held in a seat he SITS (his low crouch, eyes shut), never stands in front of it; standing heavy-eyed on soft he still stands; and every chair in view is kept clear of Dot\'s card', () => {
   const p = { sleepy: { droop: 3, seat: 'held' }, vx: 0, grounded: true } as unknown as PlayerState;
   const ev = { isHurt: () => false, isLanding: () => false, hurtUntil: 0 };
@@ -246,6 +269,37 @@ for (const s of SETTINGS) test(`a STILL chair (${s}), 5-9's empty room: the very
   hop.stand(1300, F);
   for (let i = 0; i < 90 && hop.p.x < 1650; i++) { const j = hop.p.x > 1365; hop.frame({ right: true, ...(j ? { jump: true, press: hop.p.grounded } : {}) }); assert.equal(w5Of(hop).held, false); }
   assert.ok(hop.p.x >= 1650, 'over it');
+});
+
+for (const s of SETTINGS) test(`\`bow: false\` (${s}): he hops over a chair that moves and it draws just what a still one draws, call for call, till it creeps behind him; planted: with its bow it gives itself away (RED)`, () => {
+  const make = (row: { still?: true; bow?: false }) => chairToy(H.CHAIR_TOY, (q) => { const L = H.chairToyLayout(q); L.beats[0].chairs = [{ x0: 900, x1: 2100, floor: F, at: [1500], lane: 'left', ...row }]; return L; }, s);
+  const calls = (sim: RealPlay) => {
+    const out: string[] = [];
+    const ctx = new Proxy({} as Record<string, unknown>, { get: (_o, k) => (...a: unknown[]) => { out.push(`${String(k)}(${a.join(',')})`); }, set: () => true });
+    w5Of(sim).chairs.drawBack(ctx as unknown as CanvasRenderingContext2D, () => true);
+    return out.join(';');
+  };
+  /** he runs up, hops over it and stops 200 px on: how many frames the two draw differently before the moving one crouches to come */
+  const differ = (row: { bow?: false }) => {
+    const a = make({ still: true }), b = make(row);
+    let n = 0, over = false;
+    for (const sim of [a, b]) sim.stand(1200, F);
+    for (let i = 0; i < 300; i++) {
+      const pad = b.p.x < 1700 ? { right: true, ...(b.p.x > 1365 && b.p.x < 1600 ? { jump: true, press: b.p.grounded } : {}) } : {};
+      a.frame(pad); b.frame(pad);
+      over ||= b.p.x > 1600;
+      const c = chair(b);
+      if (c.phase === 'hop' || (c.away >= CHAIRS.after[s] && beatAt(w5Of(b).chairs.view[0].st.t).u > 0.78)) break;
+      if (calls(a) !== calls(b)) n++;
+    }
+    assert.ok(over, 'he went over');
+    return n;
+  };
+  assert.equal(differ({ bow: false }), 0);
+  assert.ok(differ({}) > 0, 'planted');
+  const c = make({ bow: false });
+  c.stand(1700, F);
+  assert.ok(until(c, () => chair(c).x !== 1500, 20), 'and it does move');
 });
 
 /** a double jump of every timing from the floor by the ledge, or off the wooden back: how many get up */

@@ -57,8 +57,13 @@ import { MEECA_WARNINGS } from '../meecaLines.ts';
 import { bowFaults, layPads, padPlatform, silkFaults, webMomentNames, type BowRow, type PadRow, type SilkRow } from '../w5Pads.ts'; // (ENG-W5E)
 import { quietFaults } from '../quietPlace.ts';
 import { HOP_PROP, HOP_PROP_MAX, propSpan, SHY, softBedOf, STUMP, stumpPetalAt, TROLLEY, trolleyHomeX, type FindStump, type Carving, type HopProp, type HopPropKind, type ShyOrchid, type SoftBed, type SoftBedKind, type TeaTable, type Trolley, onLanding, RAIL } from '../w5Kit.ts';
+import { crownFaults, TREE_ARCH } from '../backdrop.ts'; // ENG-W5C
 import { chairFaults, CUSHION_W, DINING, diningFaults, ladderStop, newStretch, chairParts, type ChairStretch, type Cushion, type DiningPiece, type DiningTier } from '../w5Chairs.ts'; // ENG-W5C
 import { layRude, rudeFaults, rudeMomentNames, type RudeBeat } from '../w5RudeLay.ts'; // ENG-W5G
+// ── ENG-W5H ──
+import { layMoons, moonFaults, moonMomentNames, type Moon, type MoonRow } from '../w5Moon.ts';
+import { roomFaults, type CrowdRow, type RoomRow, type RoomsRow } from '../w5Rooms.ts';
+// ── /ENG-W5H ──
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import { DARE_MOMENTS, layDare, steamDraft, type BasketRow, type PostRow, type SteamRow } from '../w5Dare.ts'; // [ENG-W5F]
 import type { FallsBox } from '../pieces/fallsPiece.ts';
@@ -298,6 +303,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   webMomentNames, // the musical web: 'pads:<id>:heard', 'pads:<id>:crossed', 'silk:<id>', 'bell', 'bow' (w5Pads.ts)
   (beats) => knotMomentNames(beats), // Dot's knots
   (beats) => (beats.some((b) => b.posts?.length) ? Object.values(DARE_MOMENTS) : []), // the golden orchid posts (w5Dare.ts, ENG-W5F)
+  moonMomentNames, // the breathing valley: 'moon:light-gone' (w5Moon.ts, ENG-W5H)
 ];
 
 export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker ('Butler': the card points at the butler nearest on the screen; none there, it is not said: speaker.ts) */ story?: SayWho; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** A HINT AFTER A WHILE (waitLine.ts): said once he has been this many seconds in its place, x to beforeX (added up, however he moves there) ... */ after?: number; /** ... and never once this moment has come (a name as `on`'s) */ unless?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
@@ -368,10 +374,10 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   // ── ENG-W5C ── (5-2; the rules: w5Chairs.ts; checked by its chairFaults, diningFaults and lay.ts's bloomFaults)
   /** THE POLITE CHAIRS on the hard floor at `floor`, their bodies never leaving x0..x1: a chair at each `at` (its middle), beside the path
    *  till he dawdles past it (`lane`: on the road from the start, its seat opening that way). `still`: it never moves or bows, the same picture as one that does (on
-   *  the road: `lane`, 'left' by default). `ladder`: the stretch ends under a ledge
+   *  the road: `lane`, 'left' by default). `bow: false`: it moves but never bows as he passes. `ladder`: the stretch ends under a ledge
    *  (its face at `x`, its top at `floor`) and a chair that follows him there stops as a step up to it (`say` after a wait, `thanks` as he
    *  steps up). `card`: the last chair bows and holds out this card */
-  chairs?: Array<{ x0: number; x1: number; floor: number; at: number[]; lane?: 'left' | 'right'; still?: true; ladder?: { x: number; floor: number; say?: string; thanks?: string }; card?: string; id?: string }>;
+  chairs?: Array<{ x0: number; x1: number; floor: number; at: number[]; lane?: 'left' | 'right'; still?: true; bow?: false; ladder?: { x: number; floor: number; say?: string; thanks?: string }; card?: string; id?: string }>;
   /** THE DINING ROOM: a tabletop x0..x1 or a carved wooden back (its middle `x`), hard, at height 1, 2 or 3 (DINING.tops); a soft trap seat
    *  (its middle `x`) between two backs */
   dining?: Array<{ kind: 'table'; x0: number; x1: number; floor: number; tier: DiningTier } | { kind: 'back'; x: number; floor: number; tier: DiningTier } | { kind: 'seat'; x: number; floor: number }>;
@@ -401,6 +407,15 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** A QUIET PLACE (quietPlace.ts; ENG-W5E): from x0 to x1 the level's music sinks away over 2 s and the forest's sounds stay; `line` (audio/phrases.ts:
    *  'lullaby.thorn' ...) plays alone, soft, once, as he reaches `at` (default the middle) or once the moment `on` has come. At least 640 across */
   quiet?: import('../quietPlace.ts').QuietRow[];
+  // ── ENG-W5H ──
+  /** MOONFLOWERS and their LIGHT AND SHADE STEPS (World 5; w5Moon.ts MoonRow): each flower's foot, its phase in the one breath, its steps;
+   *  `dark` the one the firefly lights, `follow` the great one whose light walks on with him. Checked by moonFaults */
+  moons?: MoonRow[];
+  /** ONE-SCREEN ROOMS (World 5; w5Rooms.ts RoomRow): a miss puts him back at the room's door at once, nothing lost. Checked by roomFaults */
+  rooms?: RoomRow[];
+  /** where every try of the rooms runs at once (w5Rooms.ts CrowdRow), once, as he first reaches x. One a level */
+  crowd?: CrowdRow;
+  // ── /ENG-W5H ──
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -678,6 +693,9 @@ export interface DirectLayout {
   /** (ENG-LIGHT) THE LIGHT BY HIS X (World 5; w5LightRow.ts, lightFaults): the first stop at 0; at a stop's x the light is its mood, and it
    *  arrives over the 1600 px of walking before it (`over`, never under 1200), after at least 400 px of the steady light before it */
   light?: LightStop[];
+  /** UP IN THE CROWN (ENG-W5C; 5-7): from `from` px over the spawn's floor the forest floor behind fades to the view from up in the trees over
+   *  the next `over` px (the world's crown strips, paintedBackdrops.ts w<world>crown-mid/near). Unset: as the stage's type has it */
+  crown?: { from: number; over: number };
   /** THE GLIDE-IN: the stage opens with him gliding in on the wind (ARRIVE, arriveFaults; engine.ts startArrive) */
   arrive?: 'glide';
   /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
@@ -987,6 +1005,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (ENG-W5E)
   const padRows: PadRow[] = [], padPlats: Platform[][] = [], silkRows: SilkRow[] = [], bows: BowRow[] = [];
   const feast = newFeastRow(); // (ENG-W5D)
+  // ── ENG-W5H ──
+  const moonRows: MoonRow[] = [], roomRows: RoomRow[] = [];
+  let crowd: CrowdRow | undefined;
+  // ── /ENG-W5H ──
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
@@ -1047,7 +1069,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const l of b.lianas ?? []) { const v = lianaVine(l, vines.length + 1); vines.push(v); lianas.push(v); }
     for (const d of b.drips ?? []) pods.push(dripPod(d, pods.length + 1));
     for (const c of b.caps ?? []) { const q = capPlatform(c, pid++); platforms.push(q); caps.push(q); }
-    for (const d of b.backdrops ?? []) backdrops.push({ ...d });
+    for (const d of b.backdrops ?? []) {
+      backdrops.push({ ...d });
+      // (ENG-W5C: the hollow arch is solid over its opening, just as wide as it is drawn; its picture is the backdrop's)
+      if (d.kind === 'treeArch') platforms.push({ id: pid++, x: d.x - TREE_ARCH.w / 2, y: d.floor - TREE_ARCH.high - TREE_ARCH.solid, width: TREE_ARCH.w, height: TREE_ARCH.solid, type: 'solid', style: 'log', art: 'kit' } as Platform);
+    }
     for (const c of b.cascades ?? []) cascades.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
     for (const g of b.gusts ?? []) {
       const z = { kind: 'wind' as const, x0: g.x0, x1: g.x1, top: g.floor - (g.up ?? GUST.up), bottom: g.floor + GUST.down, baseY: g.floor, dir: g.dir, period: g.period ?? GUST.period, warn: g.warn ?? GUST.warn, active: g.active ?? GUST.active, force: g.force ?? GUST.force, offset: g.offset ?? 0 };
@@ -1221,7 +1247,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       cushions.push({ x: m.x, y: m.y, w });
     }
     for (const r of b.chairs ?? []) {
-      const s: ChairStretch = { x0: r.x0, x1: r.x1, y: r.floor, at: [...r.at], ...(r.lane || r.still ? { lane: r.lane ?? 'left' } : {}), ...(r.still ? { still: true as const } : {}), ...(r.ladder ? { ladder: { x: r.ladder.x, y: r.ladder.floor, ...(r.ladder.say ? { say: r.ladder.say } : {}), ...(r.ladder.thanks ? { thanks: r.ladder.thanks } : {}) } } : {}), ...(r.card ? { card: r.card } : {}), ...(r.id ? { id: r.id } : {}), ids: [] };
+      const s: ChairStretch = { x0: r.x0, x1: r.x1, y: r.floor, at: [...r.at], ...(r.lane || r.still ? { lane: r.lane ?? 'left' } : {}), ...(r.still ? { still: true as const } : {}), ...(r.bow === false ? { bow: false as const } : {}), ...(r.ladder ? { ladder: { x: r.ladder.x, y: r.ladder.floor, ...(r.ladder.say ? { say: r.ladder.say } : {}), ...(r.ladder.thanks ? { thanks: r.ladder.thanks } : {}) } } : {}), ...(r.card ? { card: r.card } : {}), ...(r.id ? { id: r.id } : {}), ids: [] };
       newStretch(s).chairs.forEach((c, i) => {
         const step = !!s.ladder && i === 0;
         const part = chairParts(s, step ? { x: ladderStop(s), face: s.ladder!.x > ladderStop(s) ? 1 : -1 } : c), off = step ? {} : { broken: true };
@@ -1248,7 +1274,15 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       if (b.firefly.when && !L.light?.some((q) => lightMoment(q.mood) === b.firefly!.when)) throw new Error(`direct level ${config.id}: beat '${b.name}': the firefly waits for '${b.firefly.when}', which its light never brings`);
       firefly = { ...b.firefly };
     }
-    layFeast(feast, groundCloths(b), { nextId: () => pid++, platforms, vines, moss, petal: (x, y) => pick({ type: 'flower', botanicalVariant: 'orchid', x, y }), height: L.height }); // (ENG-W5D)
+    layFeast(feast, groundCloths(b), { nextId: () => pid++, platforms, vines, moss, petal: (x, y) => pick({ type: 'flower', botanicalVariant: 'orchid', x, y }), height: L.height, way: L.exit.x >= L.spawn.x ? 1 : -1 }); // (ENG-W5D)
+    // ── ENG-W5H ──
+    moonRows.push(...(b.moons ?? []));
+    roomRows.push(...(b.rooms ?? []));
+    if (b.crowd) {
+      if (crowd) throw new Error(`direct level ${config.id}: beat '${b.name}': a second crowd (one a level)`);
+      crowd = b.crowd;
+    }
+    // ── /ENG-W5H ──
     for (const r of b.softBeds ?? []) {
       const bed = softBedOf(r.kind, r.take ? (r.take === 'A' ? 0 : 1) : ((Math.round(r.x / 97) % 2) as 0 | 1));
       const id = pid++;
@@ -1324,7 +1358,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const easy = setting === 'easy';
   const barred = L.tempo || lianas.length || pods.length || caps.length || ledges.length ? layBar({ platforms, vines, clocks: L.clocks }, L.tempo, easy, { lianas, pods, caps, ledges }) : [];
   if (barred.length) throw new Error(`direct level ${config.id}: ${barred.join('; ')}`);
-  const badBack = backdropFaults(backdrops, platforms, { width: L.width, height: L.height });
+  const badBack = [...backdropFaults(backdrops, platforms, { width: L.width, height: L.height }), ...crownFaults(L.crown, config.worldIndex)];
   if (badBack.length) throw new Error(`direct level ${config.id}: ${badBack.join('; ')}`);
   const badDoor = riverDoorFaults(riverDoors, platforms, L);
   if (badDoor.length) throw new Error(`direct level ${config.id}: ${badDoor.join('; ')}`);
@@ -1575,7 +1609,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const faultsW = [...laidPads.faults, ...silkFaults(silkRows, platforms, vines), ...bows.flatMap((r) => bowFaults(r, platforms, enemies)), ...(bows.length > 1 ? ['a second bowing spider (one a level)'] : [])];
   if (faultsW.length) throw new Error(`direct level ${config.id}: the web: ${faultsW.join('; ')}`);
   const web = padRows.length || silkRows.length || bows.length ? { ...(padRows.length ? { groups: laidPads.groups } : {}), ...(silkRows.length ? { silk: silkRows } : {}), ...(bows.length ? { bow: bows[0] } : {}) } : undefined;
-  const faultsF = feastFaults(feast, platforms, { way: L.exit.x >= L.spawn.x ? 1 : -1, flags: checkpoints }); // (ENG-W5D)
+  const faultsF = feastFaults(feast, platforms, { way: L.exit.x >= L.spawn.x ? 1 : -1, flags: checkpoints, holds: vines }); // (ENG-W5D)
   if (faultsF.length) throw new Error(`direct level ${config.id}: the feast: ${faultsF.join('; ')}`);
   // [ENG-W5F] (the golden orchid posts, teapot steam and basket rows: laid, checked and refused in words by w5Dare.ts layDare)
   const dare = layDare(config.id, L.beats, {
@@ -1593,7 +1627,18 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const { low, ...rude } = layRude(L.beats.map(longCloths), { platforms, pid: () => pid++, pick: (c) => (pick(c), cid - 1), spawn: L.spawn, waterY: L.waterY });
   const faultsR = rudeFaults({ ...rude, low, way: L.exit.x < L.spawn.x ? -1 : 1 }, platforms, checkpoints, { trolleys, width: L.width });
   if (faultsR.length) throw new Error(`direct level ${config.id}: rude pieces: ${faultsR.join('; ')}`);
-  const w5Rows = { ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  // ── ENG-W5H ── (the moon steps' platforms last, so every row before them keeps its ids; then the rooms, over everything laid)
+  const moonSet: Setting = setting === 'easy' ? 'easy' : 'normal';
+  const moons: Moon[] = moonRows.length ? layMoons(moonRows, platforms, () => pid++, moonSet) : [];
+  const roomOf = (x: number, y: number) => roomRows.findIndex((r) => x >= r.x0 && x <= r.x1 && y >= r.top && y <= r.bottom);
+  const wayAt = (x: number, y: number): 1 | -1 => { const r = roomRows[roomOf(x, y)]; return (r ? r.out.x - r.door.x : L.exit.x - L.spawn.x) < 0 ? -1 : 1; };
+  const faultsM = moons.length ? moonFaults(moons, platforms, { width: L.width }, moonSet, roomOf, wayAt) : [];
+  if (faultsM.length) throw new Error(`direct level ${config.id}: moons: ${faultsM.join('; ')}`);
+  const rooms: RoomsRow | undefined = roomRows.length || crowd ? { rooms: roomRows, ...(crowd ? { crowd } : {}) } : undefined;
+  const faultsRm = rooms ? roomFaults(rooms, { platforms, enemies, flags: checkpoints, waterY: L.waterY }, { width: L.width, height: L.height }) : [];
+  if (faultsRm.length) throw new Error(`direct level ${config.id}: rooms: ${faultsRm.join('; ')}`);
+  // ── /ENG-W5H ──
+  const w5Rows = { ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   // (ENG-W5T: the Butler with his tray stands on a floor; and a line laid as a stage speaker's (the Butler's) has him near enough to be on the screen)
   if (trayButlers.length) Object.assign(w5Rows, { butlers: trayButlers });
   const faultsG = figureFaults(figures, platforms);
@@ -1624,7 +1669,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
     ...(quiet.length ? { quiet } : {}), ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
-    ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
+    ...(L.crown ? { crown: { ...L.crown } } : {}), ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
     ...(kit ? { kit } : {}),
     ...(searchFerns.length ? { searchFerns: searchFerns.map(({ beat: _b, doorRow: _d, ...f }) => f) } : {}),

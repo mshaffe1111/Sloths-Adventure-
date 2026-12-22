@@ -12,6 +12,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { bakeStep, viewRect, type ViewRect } from './artKit.ts';
+import { cachedLinearGradient } from './gradCache.ts';
 import { GATE_FRAMES, PIT_WATER, STAGE_ART_FRAMES, type ArtFrame, type StageArtName } from './stageArtData.ts';
 
 export const STAGE_ART_URL = new URL('../assets/props/stage-art.webp', import.meta.url).href;
@@ -384,6 +385,15 @@ function pitRow(ctx: CanvasRenderingContext2D, src: CanvasImageSource, f: ArtFra
  * Worlds 1, 3, 4 and 5's painted pit water between x0 and x1, from its surface `waterY` down to `bottom`: the strip drifting slowly, its
  * deep colour under it, and its shine sliding the other way and breathing. False while its sheet loads (or for another world).
  */
+/** (ENG-LIGHT) on a level with a light row the water darkens on down into one deep tone before its painted strip ends: the strip ended in a
+ *  straight line over a flat block of colour. Set as each stage starts (engine.ts) */
+let waterSinks = false;
+export const setWaterSinks = (on: boolean): void => { waterSinks = on; };
+/** the deep tone (its colour, `k` of the way to near-black) at strength a */
+function sunk(deep: string, a: number, k = 0.62): string {
+  const n = parseInt(deep.slice(1), 16), to = [10, 7, 16];
+  return `rgba(${[n >> 16, (n >> 8) & 255, n & 255].map((v, i) => Math.round(v + (to[i] - v) * k)).join(', ')}, ${a})`;
+}
 export function drawPitWater(ctx: CanvasRenderingContext2D, world: number, x0: number, x1: number, waterY: number, bottom: number, t: number): boolean {
   const u = pitWaterUrl(world);
   if (!u) return false;
@@ -399,12 +409,19 @@ export function drawPitWater(ctx: CanvasRenderingContext2D, world: number, x0: n
   ctx.beginPath();
   ctx.rect(x0, top - 4, x1 - x0, bottom - top + 4);
   ctx.clip();
-  ctx.fillStyle = w.deep;
+  const sinks = waterSinks && /^#[0-9a-f]{6}$/i.test(w.deep);
+  ctx.fillStyle = sinks ? sunk(w.deep, 1) : w.deep;
   ctx.fillRect(x0, top + th - 2, x1 - x0, Math.max(0, bottom - (top + th - 2)));
   pitRow(ctx, strip, baked ? null : w.strip, t * 9, x0, x1, top, th);
   ctx.globalAlpha = 0.55 + 0.3 * Math.sin(t * 1.7);
   pitRow(ctx, shine, baked ? null : w.shine, -t * 16, x0, x1, top, th);
   ctx.globalAlpha = 1;
+  if (sinks) {
+    // (from under the glitter to the strip's end, wholly the deep tone by there: one kept gradient, laid at the water's top)
+    ctx.translate(0, top);
+    ctx.fillStyle = cachedLinearGradient(ctx, 0, th * 0.34, 0, th - 3, [[0, sunk(w.deep, 0)], [0.5, sunk(w.deep, 0.5)], [1, sunk(w.deep, 1)]]);
+    ctx.fillRect(x0, th * 0.34, x1 - x0, th * 0.66);
+  }
   ctx.restore();
   return true;
 }

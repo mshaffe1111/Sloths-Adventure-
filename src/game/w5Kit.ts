@@ -1304,6 +1304,12 @@ export interface W5Extras {
   feast?: import('./w5Feast.ts').FeastRow;
   /** ENG-W5G: the rude pieces (w5Rude.ts; laid by data: w5RudeLay.ts) */
   rude?: import('./w5RudePlay.ts').RudeStage;
+  // ── ENG-W5H ──
+  /** the moonflowers and their light and shade steps (laid by data: lay.ts Beat.moons; w5Moon.ts) */
+  moons?: import('./w5Moon.ts').Moon[];
+  /** the one-screen rooms, and where every try runs at once (laid by data: lay.ts Beat.rooms, Beat.crowd; w5Rooms.ts) */
+  rooms?: import('./w5Rooms.ts').RoomsRow;
+  // ── /ENG-W5H ──
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -1344,6 +1350,11 @@ export const W5_TEACH = {
   silkline: 'Shiny ones let go! Green ones hold.',
   /** the first trolley on a rail (ENG-W5G; the lead's words, 12-22; trolleyRail.test.ts holds them verbatim) */
   rail: 'It waits for you! Hop on and ride across.',
+  // ── ENG-W5H ── (the lead's words, 12-22, direct-58.txt and direct-59.txt)
+  /** the first moonflower in view; the first one-screen room */
+  moon: 'The flower\'s breathing. Walk with it.',
+  room: 'Miss one and it\'s back to its door.',
+  // ── /ENG-W5H ──
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',

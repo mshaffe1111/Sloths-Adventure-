@@ -117,6 +117,10 @@ const TEACH_ROWS: DotLineRow[] = [
   ['w5.pour', '', 'guide', 'info', RUDE_LINES.pour, RUDE_LINES.pour, null, null, 'tea'],
   ['w5.cup', '', 'guide', 'info', RUDE_LINES.cup, RUDE_LINES.cup, null, null, 'cup'],
   ['w5.duck', '', 'guide', 'info', RUDE_LINES.duck, RUDE_LINES.duck, null, null, 'tea'],
+  // ── ENG-W5H ──
+  ['w5.moon', '', 'guide', 'info', T.moon, T.moon, null, null, 'moonflower'],
+  ['w5.room', '', 'guide', 'info', T.room, T.room, null, null, 'door'],
+  // ── /ENG-W5H ──
   ['w5.chair', '', 'guide', 'info', T.chair, 'Soft chairs. They keep whoever sits.', null, null, 'soft chair'],
   ['w5.cake', '', 'guide', 'info', T.cake, 'Cakes make you slow!', null, null, 'cake'],
   ['w5.ate', '', 'guide', 'help', T.ate, 'That cake made you slow. Keep sliding.', null, null, 'pokey'],
@@ -157,6 +161,7 @@ export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   'w5.jelly', 'w5.cookie', 'w5.shell', // (ENG-W5D)
   'w5.post', 'w5.warmSteam', 'w5.plant', // [ENG-W5F]
   'w5.cloth', 'w5.pour', 'w5.cup', 'w5.rail', 'w5.duck', // ENG-W5G
+  'w5.moon', 'w5.room', // ENG-W5H
   'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-2.rules', 'hint.5-2.doze', 'hint.5-4.chain',
 ]);
