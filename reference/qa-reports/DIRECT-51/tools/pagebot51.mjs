@@ -25,8 +25,9 @@ const vp = orient === 'upright' ? { width: 390, height: 844 } : { width: 844, he
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 await ctx.route(/script\.google\.com/, (r) => r.abort());
-await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
-  try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); } catch {}
+// (SEEN: a JSON list of lesson ids his save has already had, as a player who has done Worlds 1 to 4; unset: a brand-new save)
+await ctx.addInitScript(([d, stage, bot, setting, seed, seen]) => {
+  try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); if (seen) localStorage.setItem('sloth_lessons', seen); } catch {}
   // (the page's own matchMedia, kept before any bot import: tools/inspect/firsttimer.ts:360-363 replaces it so only pointer:coarse answers
   //  true, which broke every other media query on the page, the clear card's short-screen and upright checks among them; the lead 12-15)
   const REAL_MM = window.matchMedia.bind(window);
@@ -114,7 +115,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
       } catch (e) { await new Promise((r) => setTimeout(r, 50)); }
     }
   })();
-}, [setting, stage, bot, setting, seed]);
+}, [setting, stage, bot, setting, seed, process.env.SEEN ?? ""]);
 const page = await ctx.newPage();
 const errs = [];
 page.on('pageerror', (e) => { errs.push(e.message.slice(0, 200)); console.log('PAGEERROR', e.message.slice(0, 200)); });

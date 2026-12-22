@@ -1,10 +1,10 @@
 # DIRECT-51 REPORT: 5-1 "Don't Sit", the whole level as data
 
-STATE: level at 045fd926a5eaf87c4e015e3dbfd40d08b79d6b75, J4 344e7f427 merged in. The long bars ran on e27de5c57; since then only four
-landings were widened, by 9 to 14 px, for stageQuality.test (ENG-W5C's red). HARDER.txt (12-22) is in, both settings. The lead: no more tuning.
-EXACT NEXT STEP: when J5 lands: `git merge <J5>`; put `rocks: true` on the cups in level51.ts; `npx tsx --test
-src/game/directLevel51.test.ts`; look at the mist and the rocking cup on the page, both ways
-(`ONLY=06,07,08,09 node reference/qa-reports/DIRECT-51/tools/shoot51.mjs <out> level`); send the lead what I saw; then rest.
+STATE: level at 31f1e93dcba50a53ec21f5b8ecd9bcf9e8f22282 on World 5's line A 7808b7e8f: 045fd926a's level, and its cups rock. HARDER.txt (12-22) is
+in, both settings. The long bars ran on e27de5c57. The lead: no more tuning.
+EXACT NEXT STEP: none in the level. When ENG-W5E's cure of Dot's queue lands, play the lines again:
+`bash reference/qa-reports/DIRECT-51/trace/traces51.sh <out> 5251` (a brand-new save), and the same with
+`SEEN='["gap","climb","bounce","crumble",...]'` (lesson ids, lessons.ts LESSONS) for a player who has done Worlds 1 to 4.
 
 ## The level (src/game/direct/level51.ts)
 Bark is safe, soft puts him to sleep, standing still finds secrets. The gentlest of the nine, and harder as it goes: 55 things he must do,
@@ -48,11 +48,19 @@ without help (kid 1, slow child 1); touch 108 of 108, all without. The two line 
 since the four landings.
 
 ## Open, none hidden
-- **The trolley's lesson ("How polite. Flick up and hop over it.") can go unshown on the page**: 1 of the 4 page plays on 045fd926a (grown-up
-  Normal, sideways: play-045fd926a/said-adult-normal-sideways.txt, nothing between x 17,017 and 21,346). The level sends it: 24 of 24 headless
-  plays, about 300 px before the trolley. LIKELY, not proved: "Flick up" makes it a jump tip, and he hops a gap just as it is sent, so the queue
-  counts the move as done and drops it. Dot's queue is an engine lane's.
-- World 5's painted backdrop shows a mossy bank in every gap that reads as a floor. ENG-LIGHT's mist cures it (J5).
+- **RED: the pieces' lessons on the page.** The lines bar now holds three (stump, bloom, trolley): up before he reaches the thing. All 14 page plays
+  fail it, the 8 earlier ones read again included; the eight story lines pass in all of them. Two causes:
+  1. **The stump's line ("A sparkle on bare bark. Stand by it a moment.") is never up in time, on any save.** The level sends it at x 8,950 (6 of 6
+     headless plays), 550 px before the stump; on the played-through save the card stays empty to x 15,974 though he stands by the stump 2 s
+     (lineA-31f1e93dc/lines-played-save). It is sent with a `place` (w5Play.ts:746); the trolley's and the bloom's lines, which arrive, come by
+     other calls. WHY the queue drops it is not proved. It matters: "standing still finds secrets" is a third of the level's idea.
+  2. **The bloom's and the trolley's go late or missing only on a brand-new save**, where World 1's first lessons fill the queue. With those already
+     had (2 plays) both are in time.
+- **The mist does not tell a free gap from one that costs**: the free pools have it too (close-ups.jpg, 03b-boughs against 08-across).
+- **One mossy bank still reads as a floor**: beside the pier of the last pond, sideways, seen from the island's lip (close-ups.jpg, 09-lip).
+- On a cup his ground shadow is a grey disc about twice the cup's width, hanging in the air (cup-rocks.jpg).
+- After a second fall Dot says "That's one heart. You've still got me." with two hearts gone. True of that fall, odd to read.
+- World 5's painted backdrop showed a mossy bank in every gap: the mist hides it everywhere I looked but the pier, above.
 - The broad stump he ends on is a bark block (art lane: a cut stump, 360 wide, about 55 high, flat top).
 - Before a crumbled bough comes back he must fall or leave it: alone, its gap is always one double jump; two in a row are reached by a drop
   too high to hop back up. The test holds it, and goes red on a planted one.
@@ -74,5 +82,6 @@ since the four landings.
 - A crumbling bough over water needs one with bark under it first: the slow child stands and looks for longer than it holds.
 - On a brand-new save World 1's first-gap lesson cuts whatever Dot is saying: keep her opening line and the next one 1,200 px and more apart.
 - A landing after a gap is 64 px wide or more (stageQuality.test, 5 min): run it before handing a level to a join, with the walk-under check.
+- A lines bar that checks only the story lines says PASS while a lesson is missing: list everything that must be read, with the x it is needed by.
 - Read a test's result before writing it in a commit message (8d476859c says 14 of 14; it was 13).
 - Never sleep on a background run: look at it after a minute. Nine minutes went on plays that had not started.

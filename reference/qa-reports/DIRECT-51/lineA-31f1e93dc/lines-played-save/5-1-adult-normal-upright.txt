@@ -1,0 +1,32 @@
+{"stage":"5-1","bot":"adult","setting":"normal","orient":"upright","wall":253,"end":"shrine","g":152.3,"x":32452,"exitX":32488,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":14.9,"x":2340,"y":960,"stuck":"{\"x\":2726,\"y\":912,\"t\":14.9,\"dur\":0,\"what\":\"set down here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":37,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[149,149],"endText":"STAGE CLEARED! Stage 5-1 · Don't Sit Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 0:19 SCORE 3,287 BEST – PETALS 10/121 HITS T"}
+  SAID STORY (Next): The Orchid Sanctuary was the loveliest place on the whole road, and Pokey was counting the insides of his own eyelids.
+  SAID STORY (Next): It was barely afternoon, and the orchids were already closing, a few at a time.
+  SAID STORY (Next): On the trunk of the first tree, someone had carved a message with something small and sharp.
+  SAID STORY (Next): The letters were shaky, as if they'd been cut in a hurry. POKEY. DON'T SIT. M.
+  SAID STORY (Next): She got away from them.
+  SAID STORY (Next): She what? No. I followed that column the whole way up. She walked the whole way, Pokey, I watched her—
+  SAID STORY (Next): Dot stopped and looked at the letters again.
+  SAID STORY (Next): With a hairpin. She's so resourceful. She's the most resourceful person I know.
+  SAID STORY (Next): And now she doesn't have a hairpin, so if she needs to pick a lock, and I'm saying she will, she'll do it with a spoon.
+  SAID STORY (Next): She'll find a spoon. She always finds a spoon.
+  SAID STORY (Next): If she carved one, she carved more. She never leaves just one of anything. Watch the trees.
+  SAID STORY (Next): A little table stood in the middle of the path, set for two: china cups,
+  SAID STORY (Next): a plate of tiny cakes, two soft chairs, and a card in careful handwriting on a silk napkin.
+  SAID STORY (Next): "Do sit. The pot is warm. It is always warm."
+  SAID STORY (Next): That's very polite.
+  SAID STORY (Next): That's what makes it scary.
+  SAID STORY (Next): Pokey looked at the chairs. They looked back.
+  SAID STORY (Next): Dot. Be honest. How bad would it be if I just sat for one minute?
+  SAID STORY (Next): You'd be a chair, Pokey. You'd be, forever, a very still chair.
+  SAID 3.3s x594: DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+  SAID 15s x3044: DotRun first, then flick up and forward!Skip tips
+  SAID 17.6s x3312: PokeyDon't sit. All right, Meeca.
+  SAID 22.4s x4588: DotThey close when we get near. Rude.
+  SAID 76.7s x15974: DotA bouncy bloom! Land on it to cross.
+  SAID 87.7s x18680: DotHow polite. Flick up and hop over it.
+  SAID 99.2s x21422: DotAnother one. They've been talking.
+  SAID 116.1s x24652: PokeyIs something following us?
+  SAID 124.5s x26268: DotJust the evening. Keep walking.
+  SAID 146.9s x31283: PokeyIt's set for two.
+  SAID 151.7s x32351: DotWe're not staying.
+EXIT 0
