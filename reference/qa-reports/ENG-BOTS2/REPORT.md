@@ -1,6 +1,6 @@
 # ENG-BOTS2: the bot walks back to a climb, and what went wrong at its top (REPORT)
 
-**STATUS (9:14 PM ET): DONE.** Code head **4547ea988f0dcbee28e9b2ff353eff3160d9bcec** on t-eng-bots2 (base 9b8f32205). The commits after it are this
+**STATUS (9:14 PM ET): ONE CHECK OPEN: tools/inspect/tierBots.test.ts is RED** (11 of 200 runs on 1-1 moved), being run on the base and on main. Code head **4547ea988f0dcbee28e9b2ff353eff3160d9bcec** on t-eng-bots2 (base 9b8f32205). The commits after it are this
 report and ENG-VAULT's, which touch no bot file.
 Only `tools/inspect/firsttimer.ts` and `src/game/botsLikePerson.test.ts` changed. No game code, no level data, no test loosened, skipped
 or re-pinned. Everything below is CHECKED by me unless it says otherwise. The bot is what changes here; the game is held fixed.
@@ -33,7 +33,7 @@ said 4-9 seed 8 was the first cause, because the first fix cleared it; it was th
 | Bar | Result | Log |
 |---|---|---|
 | 1. spireMoves | `# pass 16 # fail 0` (base `# pass 14 # fail 2`) | logs/tests |
-| 1. Test files that reach the bot | 96 (all that import firsttimer.ts or castBots.ts, directly or not), each its own process: **94 green, 2 red, both INHERITED**: tools/validate/validate.test.ts `# pass 39 # fail 4` and world1.test.ts `# pass 2 # fail 5`, the same names and counts on main c5c433d56 and on the base. darkBots `# pass 42 # fail 0` | logs/tests/summary-4547ea988.txt, logs/tests/inh-*.txt |
+| 1. Test files that reach the bot | 96 (all that import firsttimer.ts or castBots.ts, directly or not), each its own process: **93 green, 3 red**. tools/inspect/tierBots.test.ts `# pass 8 # fail 1`: OPEN, being run on the base and on main. The other two are INHERITED: tools/validate/validate.test.ts `# pass 39 # fail 4` and world1.test.ts `# pass 2 # fail 5`, the same names and counts on main c5c433d56 and on the base. darkBots `# pass 42 # fail 0` | logs/tests/summary-4547ea988.txt, logs/tests/inh-*.txt |
 | 2. Toys: the final test file's 11 tests for this job and ENG-BOTS1's zone, on each commit | red on base 7, after fix 1: 3, fix 2: 2, fix 3: 1, head: 0. Each fix turns its own toys green and no other | logs/plants |
 | 3. 4-9, seeds 1-40, both settings, every bot, fake | pass 347 -> **360** of 360, rescues 17 -> **0**, strands 0 -> 0, lives lost 0 -> 0, rows worse 0 | logs/castbots/cmp-4-9-fake-1-40.txt |
 | 3. The same, touch | pass 347 -> **360** of 360, rescues 13 -> **0**, strands 0 -> 0, lives lost 0 -> 0, rows worse 0 | logs/castbots/cmp-4-9-touch-1-40.txt |
@@ -77,4 +77,4 @@ Worlds 1-4: 151 of 197 on Normal, 161 of 204 on Easy. What lies off their bare s
 - A full worktree of this repo is several GB of QA pictures. Three at once filled the disk. A sparse checkout without reference/ is 0.5 GB.
 
 ## Hours and cost
-From 8:11 PM ET (start line). Cost: not looked up yet.
+From 8:11 PM ET (start line). Cost with ENG-VAULT so far: $18.67 (get_session, usage.cost_usd, 9:14 PM ET).
