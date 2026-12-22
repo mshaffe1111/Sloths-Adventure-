@@ -1,8 +1,7 @@
 # REL-51: the 0.10.19 candidate (World 5's 5-1 to 5-4). Carried by the REL-50 lane
 
-**STATE (2:10 PM ET 12-22, from `date`): preparing. The branch holds 0.10.18's tip, the version and What's New; World 5 is NOT in yet.**
-**Next step:** ENG-W5C's one final hash (about 2:40 PM), joined as one commit; main brought in once 0.10.18 is merged; then the lead's named
-bar, the freeze, and CI once 0.10.18's publish run is past its test shards.
+**STATE (3:28 PM ET 12-22, from `date`): 0.10.18 is merged (PR #95) and main a22f556fa is in the branch, 0 conflicts. World 5 is NOT in yet.**
+**Next step:** ENG-W5C's FINAL hash (3:35 to 3:40 PM), joined as one commit; `tools/bar19.sh` on that exact head; the freeze; one CI run.
 
 ## The bar before the freeze (the lead, 12-22)
 By name: farSky, softPop, w5OwnRows, zones, fallEnds, the feast's and the direct levels' tests; drawcheck 5-1 to 5-4 both shapes; the lock
@@ -18,6 +17,14 @@ levels, the old-save snail on the final head, every test that lost a number read
 | line A 0cd9906ac | the lead's named tests | 15 of 16; fallEnds red on 5-4 Easy, cured in 36459bf2f (3 of 3, its proof read) |
 | line A 36459bf2f | standing still 20 s in 5-5, 5-7, 5-9 | no silk, no heart lost (0.10.18: three hearts); ruled: ships so |
 | line A 36459bf2f | 5-3's snail on a save that has it, and on one that has not | kept, not doubled; the control gains it |
+| line A 328ba11c9 | 0.10.18's own bots over the 82 ordinary stages outside World 5, both settings, every tier | 738 runs, 738 identical row for row (`logs/early/play-outside-world5-0.10.18-vs-328ba11c9.txt`) |
+| line A 328ba11c9 | the lock against 0.10.18 | 96 of 102: 5-1 to 5-4, 5-5's three empty lists, 5-9's snail and petals |
+| line A 54dae073a | 59 test files (the named ones and World 5's), greencheck, drawcheck 5-1 to 5-4 both shapes | green; greencheck names one owed spot, w5twi2-near.webp |
+
+## New in the set, for good (the lead, 12-22)
+The time of the frames that paint NEW ground on a run, World 5 beside 4-3 and 1-6, both ways up (`tools/newground.mjs`: ENG-STEPFOOT's ringproof
+with a 1 px readback closing each timed render). drawcheck counts draws and did not see it. In 0.10.19 a number to read, not a red: its cure,
+the pacing, comes with the next levels.
 
 ## Learned
 - The lock compares layouts, not play: a rule taken out of a world's kit moves no layout. Read the tests that went, and play the old levels.
