@@ -48,7 +48,7 @@ export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fea
   for (const t of f.row.far) {
     const n = FAR_FRAME[t.kind], [fw, fh] = FEAST_FRAMES[n], w = (t.h * fw) / fh, x = cx + (t.x - cx) * FAR.par;
     if (x + w / 2 < v.x0 || x - w / 2 > v.x1) continue;
-    drawFeast(ctx, n, x - w / 2, farFoot(f.row, x, w, t.y, f.holes) - t.h, w, t.h, { flip: !!t.flip });
+    drawFeast(ctx, n, x - w / 2, farFoot(f.row, x, w, t.y) - t.h, w, t.h, { flip: !!t.flip });
   }
 }
 
