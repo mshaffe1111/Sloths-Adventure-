@@ -1969,6 +1969,10 @@ interface Fitted {
   sky0: number;
 }
 const fits = new WeakMap<Layer, Fitted[]>();
+/** a fit's pictures (itself, its foot, its soft edge) let go now, not whenever the collector gets to them */
+function freeFit(f: Fitted): void {
+  for (const cv of [f.cv, f.foot, f.edge?.cv]) if (cv) cv.width = cv.height = 0;
+}
 /** the fits made while warming, for stampSceneryFits */
 const warmMade: HTMLCanvasElement[] = [];
 /**
@@ -2121,7 +2125,7 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   const f: Fitted = { key, cv, foot: stripFoot(cv, 0, Math.max(0, cv.height - Math.max(2, Math.round(d * 0.03))), bw, Math.max(2, Math.round(d * 0.03))), grade: fitGrade, sky: !!sky, oy, d, sky0: sky ? Math.ceil(oy + skyY) : 0 };
   // (the oldest size goes: its pixels are freed now, not whenever the collector gets to them)
   // (three: this quality step's and the two lighter ones', all fitted under the title card, so a step down mid-play is a swap)
-  if (list.length >= 3) list.shift()!.cv.width = 0;
+  if (list.length >= 3) freeFit(list.shift()!);
   if (warming) warmMade.push(cv);
   list.push(f);
   fits.set(img, list);
@@ -2356,17 +2360,25 @@ export function setReveal(k: number, strips: PaintedSet | null): void {
 
 // ── ENG-LIGHT: the backdrop of a level whose light passes by his x (w5LightRow.ts) ──
 
-/** the two sets to hold and how far the sky is from the first to the second (0..1); a grade is the colour baked into that set's strips
+/** the set to hold, or the two around a turn (`xB` null: one, and b is a), and how far the sky is from the first to the second (0..1); a grade is the colour baked into that set's strips
  *  (unset: the look's own) */
 export interface LightBackdrop {
   a: string; b: string; k: number; gradeA?: string; gradeB?: string;
   /** the stops' own x's: a set's trees begin at its stop's (null: the level's first, there from the start) */
   xA: number | null; xB: number | null;
 }
-let light: { world: number; pair: LightBackdrop; k: number } | null = null;
+let light: { world: number; pair: LightBackdrop; k: number; n: number } | null = null;
 /** the most the backdrop's passage moves in a frame: his walk moves it a third of this; a set that comes in late, or a restart, passes
  *  over in under two seconds instead of popping in */
 const LIGHT_STEP = 0.02;
+/** a set asked for in play is not on screen yet: its fits (a full-size resample each) are made this many frames apart, never two together */
+const FIT_EVERY = 6;
+/** a pair's two sets by the stop they begin at (a level can come back to a light it had) */
+const lightIds = (p: LightBackdrop): [string, string] => { const a = `${p.a}@${p.xA}`; return [a, p.xB === null ? a : `${p.b}@${p.xB}`]; };
+function holdLight(world: number, pair: LightBackdrop, k: number, n: number): void {
+  light = { world, pair, k, n };
+  for (const gone of keepOnly(world, [pair.a, pair.b])) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
+}
 
 /** a stage starts: with a light row, `base` is its opening light (its ground and frame keep that look); null: a stage with none */
 export function startLightBackdrop(world: number, base: W5Mood | null, first?: string): void {
@@ -2377,19 +2389,19 @@ export function startLightBackdrop(world: number, base: W5Mood | null, first?: s
 
 /** each frame of such a level, before renderScenery */
 export function setLightBackdrop(world: number, want: LightBackdrop): void {
-  if (!light || light.world !== world) light = { world, pair: want, k: want.k };
-  const held = light.pair;
+  if (!light || light.world !== world) holdLight(world, want, want.k, 0);
+  if (!light) return;
+  light.n++;
+  const [wa, wb] = lightIds(want), [ha, hb] = lightIds(light.pair);
   let to = want.k;
-  if (want.a !== held.a || want.b !== held.b) {
-    // (on to the next pair, or back to the last: only once the passage between is wholly over, so the set they share is the one on screen)
-    const on = want.a === held.b, back = want.b === held.a;
-    if (on && light.k < 1 && !setFailed(held.b)) to = 1;
-    else if (back && !on && light.k > 0 && !setFailed(held.a)) to = 0;
-    else {
-      light.pair = want;
-      light.k = on ? 0 : back ? 1 : want.k;
-      for (const gone of keepOnly(world, [want.a, want.b])) for (const im of [gone.far, gone.mid, gone.near]) if (im) freeFits(im);
-    }
+  if (wa !== ha || wb !== hb) {
+    // (a set is let go, or the next one joined, only once the passage between the held two is wholly over: the set the old holding and the
+    //  new one share is then the one on screen, at `end` of the held pair)
+    const end = hb !== ha && (wa === hb || wb === hb) ? 1 : wa === ha || wb === ha ? 0 : null;
+    if (end !== null && light.k !== end && !setFailed(end ? light.pair.b : light.pair.a)) to = end;
+    // (a jump to a light neither held set has, a restart far back: the one on screen stays until the new one is in)
+    else if (end === null && !setNamed(want.a) && !setFailed(want.a)) to = light.k;
+    else holdLight(world, want, end === null ? want.k : (end ? hb : ha) === wa ? 0 : 1, light.n);
   } else light.pair = want;
   const p = light.pair, a = setNamed(p.a), b = p.b === p.a ? a : setNamed(p.b);
   if (!a && !b) return;
@@ -2408,7 +2420,7 @@ export const lightBackdropNow = (): { a: string; b: string; k: number } | null =
 /** a set's strips all have a fit to stamp */
 const lightFits = (s: PaintedSet): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.length);
 function freeFits(im: Layer): void {
-  for (const f of fits.get(im) ?? []) f.cv.width = 0;
+  for (const f of fits.get(im) ?? []) freeFit(f);
   fits.delete(im);
 }
 // ── end ENG-LIGHT ──
@@ -2540,8 +2552,17 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       };
       const gA = gradeOf(lt.pair.gradeA), gB = gradeOf(lt.pair.gradeB);
       stripMode = 'plan';
+      // (one fit a frame at most; a set not in view yet, its first ones FIT_EVERY frames apart)
+      const plan = (q: PaintedSet, g: string): StripMode => {
+        const kept = fitBudget;
+        if (warming || !ltA || !ltB || lightFits(q) || lt.n % FIT_EVERY === 0) return planned(q, g);
+        fitBudget = 0;
+        const m = planned(q, g);
+        fitBudget = kept;
+        return m;
+      };
       fitBudget = warming ? Infinity : 1;
-      const mA = ltA ? planned(ltA, gA) : 'raw', mB = ltB ? planned(ltB, gB) : 'raw';
+      const mA = ltA ? plan(ltA, gA) : 'raw', mB = ltB ? plan(ltB, gB) : 'raw';
       stripMode = 'raw';
       if (warming) return;
       // (a set with no fit yet is not passed to: setLightBackdrop holds the passage; alone on screen it is drawn the raw way, as below)

@@ -24,6 +24,7 @@ import type { CoachStep } from './game/touchCoach.ts';
 import { ControlSwitch } from './components/ControlSwitch.tsx';
 import { WorldMap } from './game/../components/WorldMap.tsx';
 import { TitleScreen } from './game/../components/TitleScreen.tsx';
+import { letTitleGo } from './components/title/TitleScene.tsx';
 import { StoryPlayer } from './game/../components/StoryPlayer.tsx';
 import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, thornbarkPanels } from './game/story.ts';
 import { MEMORIES, endTagPanels, finalePanels, loadMemories, nextAfterBoss, saveMemories, withMemory, type MemoryId } from './game/storyChapters.ts';
@@ -517,6 +518,10 @@ export default function App() {
     warmHeroAtlas();
   }, []);
 
+  // a stage is starting: the menus' own big pictures go (title/TitleScene.tsx letTitleGo; they fade back in over their soft copy)
+  useEffect(() => {
+    if (screen === 'playing') letTitleGo();
+  }, [screen]);
   // Update body dataset state for CSS and accessibility hooks
   useEffect(() => {
     let bodyState = 'title';

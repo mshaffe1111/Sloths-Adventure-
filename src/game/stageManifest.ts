@@ -43,6 +43,7 @@ export interface RevealStrips {
 
 /** the parts of a built stage (stageGenerator.ts GeneratedStage) that say what it draws */
 export interface BuiltStage extends StageDraws {
+  spawnX?: number;
   config: { worldIndex: number; id: string; secret?: string };
   platforms: ReadonlyArray<{ type?: string; crumbleAfter?: number; drift?: { look?: string } }>;
   boss?: unknown;

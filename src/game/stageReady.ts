@@ -23,7 +23,7 @@ import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
 import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
-import { LIGHT_STEM } from './w5LightRow.ts';
+import { LIGHT_STEM, newLight, type LightStop } from './w5LightRow.ts';
 import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
@@ -83,9 +83,10 @@ export async function readyBuiltStage(
   const plainDone = loadPlain(plains);
   // (and the strips it reveals at its top, 6-8's crown: World 7's, decoded on their own, paintedBackdrops.ts)
   const reveal = revealOf(stage);
-  // (ENG-LIGHT: a level whose light passes by his x: the first two backdrops it is between, in place of the stage's own)
-  const light = (stage.proto as { w5?: { light?: Array<{ mood: keyof typeof LIGHT_STEM }> } } | null | undefined)?.w5?.light;
-  const back = Promise.all([light ? setsReady(light.slice(0, 2).map((q) => LIGHT_STEM[q.mood])) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
+  // (ENG-LIGHT: a level whose light passes by his x: the backdrop it opens in, and the next one's where a turn is near, in place of the
+  //  stage's own: w5LightRow.ts HOLD)
+  const light = lightSets(stage, engine);
+  const back = Promise.all([light ? setsReady(light) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
   const left = () => deadline - performance.now();
   // the first frame, drawn here under the card: whatever it asks for starts loading now (a boss and its lair, a sheet a module loads
   // the first time something draws it), and everything asked for so far is waited for
@@ -152,6 +153,14 @@ export async function readyBuiltStage(
   perfNote(line);
   // (the dev server's console too, for the headless checks)
   if (import.meta.env?.DEV) console.info(line);
+}
+
+/** the strip sets a level with a light row opens on (null: a level with none) */
+function lightSets(stage: BuiltStage, engine: ReadyEngine): string[] | null {
+  const row = (stage.proto as { w5?: { light?: LightStop[] } } | null | undefined)?.w5?.light;
+  if (!row) return null;
+  const v = engine.viewNow(), { pair, two } = newLight(row, stage.spawnX ?? 0, { camX: v.x, vw: v.vw });
+  return row.slice(pair, pair + (two ? 2 : 1)).map((q) => LIGHT_STEM[q.mood]);
 }
 
 /**
