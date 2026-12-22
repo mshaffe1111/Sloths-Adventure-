@@ -685,7 +685,7 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
   const sway = (yy: number): number => {
     if (hold === undefined || inner === undefined) return 0;
     const t = yy - y - SWAY_FROM, c = (x + inner) / 2, u = Math.max(0, Math.min(1, t / 90));
-    return u * u * (3 - 2 * u) * Math.min(12, Math.abs(x - inner) * 0.16) * (0.65 * Math.sin(t / 47 + c) + 0.35 * Math.sin(t / 19 + c * 1.7));
+    return u * u * (3 - 2 * u) * Math.min(15, Math.abs(x - inner) * 0.2) * (0.65 * Math.sin(t / 38 + c) + 0.35 * Math.sin(t / 16 + c * 1.7));
   };
   const [lx, ly] = pts[pts.length - 1];
   if (hold !== undefined) for (const q of pts) q[0] += sway(q[1]);

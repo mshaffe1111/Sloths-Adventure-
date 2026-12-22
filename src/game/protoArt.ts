@@ -982,9 +982,16 @@ export function branchSlices(p: Pick<Platform, 'x' | 'width'>, span: PaintSpan |
   ];
 }
 
+/** the ground a broken bough's halves come down on (world y; Infinity over an open drop): the highest solid top under any of each half */
+export function landsOn(p: Platform, platforms: readonly Platform[]): [number, number] {
+  const under = (x0: number, x1: number) => Math.min(Infinity, ...platforms.filter((q) => q !== p && q.type === 'solid' && !q.broken && q.y > p.y && q.x < x1 - 6 && q.x + q.width > x0 + 6).map((q) => q.y));
+  return [under(p.x, p.x + p.width / 2), under(p.x + p.width / 2, p.x + p.width)];
+}
+/** a half that has landed lies there and is gone in this long (s) */
+const LAIN = 0.35;
 /** a bough that shows it will break before he stands on it (dryBough.ts) */
 const showsBreak = (p: Platform): boolean => SHOWS_BREAK.has(kitWorld) && breaks(p);
-export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state: 'whole' | 'creak' | 'snapped', since: number): boolean {
+export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state: 'whole' | 'creak' | 'snapped', since: number, land?: readonly [number, number]): boolean {
   if (!protoArtReady()) return false;
   // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
   if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
@@ -1004,20 +1011,21 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
       else blit(ctx, n, -w * 0.5, 0, w, ht * 1.3);
     };
     if (since > 1.4) return true;
-    const drop = 0.5 * 2200 * since * since;
     const half = p.width / 2;
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, 1 - since / 1.4);
-    ctx.translate(p.x + half * 0.5, y + drop);
-    ctx.rotate(0.35 * since);
-    half1('snapL', half, h);
-    ctx.restore();
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, 1 - since / 1.4);
-    ctx.translate(p.x + half * 1.5, y + drop * 1.1);
-    ctx.rotate(-0.4 * since);
-    half1('snapR', half, h);
-    ctx.restore();
+    // (`land`: over ground a half comes down on it and is gone; it fell on through, a pale end of wood standing out of the bank's earth)
+    const fall = (n: 'snapL' | 'snapR', x: number, g: number, turn: number, floor: number) => {
+      const far = floor - y - h * 0.9, drop = g * since * since, down = drop >= far, at = down ? Math.sqrt(Math.max(0, far) / g) : since;
+      const a = down ? 1 - (since - at) / LAIN : 1 - since / 1.4;
+      if (a <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1 - at / 1.4, a);
+      ctx.translate(x, y + Math.min(drop, Math.max(0, far)));
+      ctx.rotate(turn * at);
+      half1(n, half, h);
+      ctx.restore();
+    };
+    fall('snapL', p.x + half * 0.5, 1100, 0.35, land?.[0] ?? Infinity);
+    fall('snapR', p.x + half * 1.5, 1210, -0.4, land?.[1] ?? Infinity);
     return true;
   }
   const { img, f: fr } = own ?? frameOf(name);
@@ -2975,7 +2983,7 @@ export function drawProtoScene(
         // (a limb that is a drop trap's load falls as the load, castArt.ts drawTraps: no snapped halves)
         if ((p as { trapLoad?: true }).trapLoad) continue;
         if (!st.brokeAt.has(p.id)) st.brokeAt.set(p.id, t);
-        drawBranchArt(ctx, p, 'snapped', t - st.brokeAt.get(p.id)!);
+        drawBranchArt(ctx, p, 'snapped', t - st.brokeAt.get(p.id)!, SHOWS_BREAK.has(kitWorld) ? landsOn(p, platforms) : undefined);
       } else {
         st.brokeAt.delete(p.id);
         // (a creaking limb, World 1's: 1-2's rotten wood, 1-4's limbs, 1-5's snap twigs, shows its creaking crack before he steps on it:
