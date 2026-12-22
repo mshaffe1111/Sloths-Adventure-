@@ -10,12 +10,12 @@
  *   5 THE THIRD POST      the dear one: the full leap right behind it, onto a breathing pot's bank; two notes, a liana. Then the lamps,
  *                         a breath, and the full leap onto a breaking bough
  *   6 THE TURN            a pot lifts him to a lookout: the wilted post is over there, up the bare tree. Down, up two bare vines, to it
- *   7 THE LAST CROSSING   a pot, A SECOND WILTED POST, a pot out of step with it, TWO FULL LEAPS in a row with a breaking bough
+ *   7 THE LAST CROSSING   a pot, a flag, a pot out of step with it, A SECOND WILTED POST, then TWO FULL LEAPS in a row with a breaking bough
  *                         between them (the crux), two baskets, the tune come back, one long glide home over the last steam
  *   8 THE ORCHID ROWS     they stand
  *
  * WHAT A POST COSTS (the rests behind it, by design): the first nothing; the second the baskets again; the third the notes, the soft
- * ground and the baskets, with the full leap still to do. WHAT AN ORCHID BUYS: planted at the first wilted post the bare climb, at the second the climb and the pot after it. Whoever carries none
+ * ground and the baskets, with the full leap still to do. WHAT AN ORCHID BUYS: planted at the first wilted post the bare climb, at the second the pot before the crux. Whoever carries none
  * has the plain flag halfway up the climb, and nobody says a word about it (pieces/darePiece.ts: the plant's card only while he carries one).
  *
  * Every piece is FROZEN (w5Dare.ts, w5Pads.ts, barRows.ts; the maker throws on a bad row). Easy (never harder in any number): the pieces'
@@ -50,6 +50,8 @@ type Pt = { x: number; floor: number };
 const at = (x: number, floor: number): Pt => ({ x, floor });
 const bark = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
 const bough = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24 });
+/** a bough that breaks under him (1.1 s) */
+const breaking = (x0: number, x1: number, y: number): Floor => ({ ...bough(x0, x1, y), crumble: true });
 /** one petal, its middle `up` px over the floor */
 const petal = (x: number, floor: number, up: number = PETAL): Row => ({ x: Math.round(x), floor: Math.round(floor - (up - PETAL)), n: 1 });
 /** a hop's petals: up, over, down */
@@ -67,11 +69,11 @@ export const Y = {
 } as const;
 /** where each piece stands */
 export const X = {
-  spawn: 160, gold: [650, 4350, 9335], wilted: [16103, 16893],
+  spawn: 160, gold: [650, 4350, 9335], wilted: [16103, 17570],
   steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 10215, one: 16563, two: 17243,
   nook: [4530, 4700], keepsake: 4610,
   lianas: [11485, 13223],
-  flags: { high: 2840, lip: 6190, perch: 7040, bank: 11110, foot: 15923 },
+  flags: { high: 2840, lip: 6190, perch: 7040, bank: 11110, foot: 15923, between: 16893 },
   lookLip: 15423, lip: 16323,
 } as const;
 
@@ -87,9 +89,10 @@ export function build55(s: Setting): DirectLayout {
   };
   const F = X.flags;
 
-  // 1 THE FIRST POST: orchids shut as he passes, the golden one does not. Past it two gaps, a deep hollow under each: a miss costs the climb out
+  // 1 THE FIRST POST: orchids shut as he passes, the golden one does not. Past it two gaps, a deep hollow under each: a miss costs the climb out.
+  //   Over the second one the level's first BREAKING BOUGH, and another on the way to the baskets: met where a drop costs nothing, on Easy too
   beat('1 the first post', 0, 1900, {
-    floors: [bark(0, 430, Y.start), bark(430, 860, Y.first), bark(860, 1040, 2815), bark(1040, 1400, Y.first), bark(1400, 1610, 2815), bark(1610, 1900, Y.first)],
+    floors: [bark(0, 430, Y.start), bark(430, 860, Y.first), bark(860, 1040, 2815), bark(1040, 1390, Y.first), bark(1390, 1610, 2815), bark(1610, 1900, Y.first), breaking(1390, 1610, Y.first)],
     shyOrchids: [at(290, Y.start), at(380, Y.start)], posts: [at(X.gold[0], Y.first)],
     // (rested: put back at a golden post for the first time, wherever it stands: one row, no upper x)
     says: [{ x: 40, text: LINES_55.rested, story: 'Dot', on: DARE_MOMENTS.rested }, { x: X.gold[0] - 30, text: LINES_55.keep, story: 'Dot', on: DARE_MOMENTS.kept }, { x: X.gold[0] - 30, text: LINES_55.take, story: 'Dot', on: DARE_MOMENTS.taken },
@@ -105,11 +108,11 @@ export function build55(s: Setting): DirectLayout {
     petals: [petal(X.steady, 2600, 0), petal(X.steady, 2430, 0), petal(X.steady + 70, 2290, 0)],
   });
   beat('2b the high ledge', 2320, 2900, {
-    floors: [bark(2320, 2620, 2370), bark(2620, 2900, Y.high)], shyOrchids: [at(2500, 2370)], flags: [at(F.high, Y.high)], petals: [petal(2430, 2370), petal(2680, Y.high)],
+    floors: [bark(2320, 2620, Y.high), breaking(2620, 2740, Y.high), bough(2740, 2900, Y.high)], shyOrchids: [at(2400, Y.high)], flags: [at(F.high, Y.high)], petals: [petal(2470, Y.high), petal(2680, Y.high)],
   });
   beat('2c the baskets', 2900, 4000, {
     // (a flight of petals down there, one long leaf to take all three. Two ways out of the basin: a vine back up the near wall, in sight of whoever drops off the first basket, and the pot on past the petals)
-    floors: [bark(2900, 4000, Y.basin)], climbs: [{ x: 2924, top: Y.high, bottom: Y.basin }], steam: [{ x: X.basinPot, floor: Y.basin, top: 2270, flip: true }],
+    floors: [bark(2620, 4000, Y.basin)], climbs: [{ x: 2644, top: Y.high, bottom: Y.basin }], steam: [{ x: X.basinPot, floor: Y.basin, top: 2270, flip: true }],
     basketRows: [{ from: at(2900, Y.high), baskets: [{ x: 3080, y: 2300 }, { x: 3430, y: 2370 }, { x: 3640, y: 2340 }], to: at(4000, Y.second) }],
     petals: [petal(3240, Y.basin, 130), petal(3390, Y.basin, 150), petal(3540, Y.basin, 90)],
   });
@@ -202,14 +205,14 @@ export function build55(s: Setting): DirectLayout {
   });
   beat('6d the wilted post', w - 320, X.lip, { floors: [bough(w - 320, w - 128, Y.wilted), bark(w - 80, X.lip, Y.wilted)], posts: [{ ...at(w, Y.wilted), wilted: true }] });
 
-  // 7 THE CRUX, THE LAMPLIT RISE: a pot, the second wilted post, a pot out of step with it, the baskets, all over the valley. The post stands
-  //   BETWEEN the pots, on a trunk (a bough there was flown under, from the first pot's lip to the second's bark): a narrow islet there was flown over from the first pot straight into the second, its lid never read. Each bank is
-  //   wide enough to catch whoever leaves a pot from its top
+  // 7 THE CRUX, THE LAMPLIT RISE: a pot, the plain flag on a trunk (a bough there was flown under, from the first pot's lip to the second's bark; a
+  //   narrower islet was flown over, the second lid never read), a pot out of step with it, and at the leaps' own lip the second wilted post: what
+  //   he gives back there is the rest right before the hardest place. Each bank is wide enough to catch whoever leaves a pot from its top
   const wide = more(20), rest = X.lip + 480, m = rest + 680;
   beat('7a the first pot', X.lip, rest, { floors: [bark(X.one - 145 - wide, X.one + 145 + wide, Y.wilted + 170)], steam: [{ x: X.one, floor: Y.wilted + 170, top: Y.wilted - 260, breath: { rest: CRUX } }] });
-  beat('7b the second wilted post', rest, rest + 200, { floors: [bark(rest, rest + 200, Y.islet)], posts: [{ ...at(X.wilted[1], Y.islet), wilted: true }] });
-  beat('7c the second pot', rest + 200, m + 210, {
-    floors: [bark(X.two - 145 - wide, X.two + 145 + wide, Y.islet + 168), bough(m, m + 210, Y.mid)],
+  beat('7b the flag between', rest, rest + 200, { floors: [bark(rest, rest + 200, Y.islet)], flags: [at(F.between, Y.islet)] });
+  beat('7c the second pot, the second wilted post', rest + 200, m + 210, {
+    floors: [bark(X.two - 145 - wide, X.two + 145 + wide, Y.islet + 168), bough(m, m + 210, Y.mid)], posts: [{ ...at(X.wilted[1], Y.mid), wilted: true }],
     steam: [{ x: X.two, floor: Y.islet + 168, top: Y.mid - 168, breath: { rest: CRUX, offset: 3.8 } }],
   });
   // 7d TWO FULL LEAPS IN A ROW, and what he lands on between them is breaking: both jumps and the whole leaf, then again at once. Each is well
