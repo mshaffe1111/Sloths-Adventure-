@@ -1,0 +1,19 @@
+draw check: 5-1 at q0, upright and sideways, 4 spots each
+[land 15:38:59] 5-1 land 47s 4 spots, 32 counted frames, 144 sites 
+[port 15:39:03] 5-1 port 51s 4 spots, 32 counted frames, 157 sites 
+
+✓ 5-1 port
+  note shrunkOver2_5x 6.00 at spot 3 (x 35100) (reported; fails over 32)
+      src/game/bossFx.ts:64 (drawFx) 1.50/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.09/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 5-1 land
+  note shrunkOver2_5x 13.00 at spot 3 (x 35100) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 3.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/bossFx.ts:64 (drawFx) 1.50/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/w5Art.ts:62 (drawW5) 0.50/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (76 s; raw results in /tmp/drawcheck-33yVLy)
+exit 0
