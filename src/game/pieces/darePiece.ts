@@ -13,11 +13,12 @@ import { sound } from '../audio.ts';
 import { heroFeet, heroMid } from '../heroPoint.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { DARE_MOMENTS, DARE_TEACH, newPost, newSteam, orchidCount, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
+import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
 import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
 
-/** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past) */
-const SEE = 560, HEAR = 760, FLY = 0.8, PAST = 170;
+/** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past); he has
+ *  ridden a pot's steam (px up) */
+const SEE = 560, HEAR = 760, FLY = 0.8, PAST = 170, RIDDEN = 120;
 /** how long each line stays up (s) */
 const SAY_S = 4;
 /** his satchel's mouth, from his middle (px behind him, the way he faces) and his feet (px up), standing and crouched, measured on his
@@ -37,6 +38,9 @@ export class DarePiece implements StagePiece {
   private flights: Array<{ post: number; t: number; home: boolean }> = [];
   private readonly dips: number[];
   private readonly heard: number[];
+  /** where his ride on each pot began (NaN: he is not riding it), and whether he has ridden one on this stage */
+  private readonly rideFrom: number[];
+  private ridden = false;
   private resumed = false;
   private mid = -1e9;
 
@@ -46,6 +50,7 @@ export class DarePiece implements StagePiece {
     this.cps = laid.posts.map((p) => checkpoints.find((c) => c.x === p.x && c.y === p.y));
     this.dips = laid.baskets.map(() => 0);
     this.heard = laid.steams.map(() => -1);
+    this.rideFrom = laid.steams.map(() => NaN);
     warmDareArt();
   }
 
@@ -68,6 +73,13 @@ export class DarePiece implements StagePiece {
       const free = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging && !p.sleepy?.seat;
       const r = stepPost(post, this.posts[i], { dx: mid - post.x, dy: feet - post.y, free, duck: !!p.ducking, vx: p.vx, saved, carries, easy: h.easy }, dt);
       this.posts[i] = r.s;
+      // (picking or planting, he shuffles to the side he stands on (dead centre: the left), facing it: his hand goes to the flower, and the post
+      //  is seen beside him, not behind him)
+      if (r.s.hold > 0 && p.ducking && free) {
+        const side = mid - post.x > 6 ? 1 : -1, to = post.x + side * POST.beside;
+        p.x += (to - p.x) * Math.min(1, dt * 9);
+        p.facing = -side as 1 | -1;
+      }
       if (ahead(post.x, post.y)) {
         if (!post.wilted && r.s.phase === 'whole') h.tip?.('tip:w5.post', DARE_TEACH.post, SAY_S);
         if (post.wilted && r.s.phase === 'bare' && carries > 0) h.tip?.('tip:w5.plant', DARE_TEACH.plant, SAY_S);
@@ -95,12 +107,16 @@ export class DarePiece implements StagePiece {
       const was = steamAt(s, this.steams[i].t);
       const riding = !p.grounded && steamLifts(s, this.steams[i].t, mid, feet - 32) && p.vy < 0;
       this.steams[i] = stepSteam(this.steams[i], riding, dt);
+      // (he has ridden: up RIDDEN px on the leaf. The steam's card has said it: it leaves, and never lies over a pot again)
+      if (!riding) this.rideFrom[i] = NaN;
+      else if (Number.isNaN(this.rideFrom[i])) this.rideFrom[i] = feet;
+      else if (!this.ridden && this.rideFrom[i] - feet > RIDDEN) { this.ridden = true; h.passTip?.(DARE_TEACH.warmSteam); }
       const now = steamAt(s, this.steams[i].t);
-      if (ahead(s.x, s.floor) || ahead(s.x, s.top)) h.tip?.('tip:w5.warmSteam', DARE_TEACH.warmSteam, SAY_S);
+      if (!this.ridden && (ahead(s.x, s.floor) || ahead(s.x, s.top))) h.tip?.('tip:w5.warmSteam', DARE_TEACH.warmSteam, SAY_S);
       if (Math.abs(s.x - mid) > HEAR) return;
       // (heard as well as seen: the lid's rattle in quickening taps, then the whoosh of the pour)
       if (now.phase === 'rattle') {
-        const tap = Math.floor((now.u + now.u * now.u) * 4);
+        const tap = lidHop(now.u).n;
         if (tap !== this.heard[i]) { this.heard[i] = tap; sound.playPot(tap); }
       } else this.heard[i] = -1;
       if (now.phase === 'pour' && was.phase === 'rattle') sound.playWhoosh();

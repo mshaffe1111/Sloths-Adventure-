@@ -170,3 +170,31 @@ test('planted: the count kept through a restart: the ten seconds differ (RED)', 
   const again = play(sim, CLOTH_ROW.long.x0 - 120, Y);
   assert.ok(fresh.some((f, i) => f !== again[i]));
 });
+/** a room near him that he is not in is put back every frame: nothing of his may change by it (he creeps, he sits, he goes on, frame by frame the same) */
+for (const [name, x, y, far, sits] of [
+  ['cloth', CLOTH_ROW.low.x0 - 60, Y, { x0: CLOTH_ROW.long.x0 - 150, x1: CLOTH_ROW.long.x1 + 150, y0: 0, y1: 9999 }, false],
+  ['butlers', BUTLER_ROW.open.x0 + 200, BUTLER_ROW.y, { x0: BUTLER_ROW.cloth.x0 - 150, x1: BUTLER_ROW.ledge, y0: 0, y1: 9999 }, true],
+] as const) test(`ROOM-RESTART (${name}): a room he is not in, put back every frame, leaves him as he is`, () => {
+  const run = (again: boolean) => {
+    const sim = toy(name, 'normal'), out: string[] = [];
+    let crept = 0, sat = 0;
+    sim.stand(x, y);
+    for (let i = 0; i < 220; i++) { // (over before he could walk into it)
+      if (again) rude(sim).restartRoom(far, i / 30);
+      sim.frame(sits ? {} : { right: true, down: true });
+      if (again) rude(sim).restartRoom(far, i / 30);
+      if (rude(sim).creeping) crept++;
+      if (rude(sim).dozing) sat++;
+      const p = sim.p;
+      out.push(JSON.stringify([rude(sim).view.under, rude(sim).dozing, +p.x.toFixed(3), +p.y.toFixed(3), +p.vx.toFixed(3), !!p.ducking]));
+    }
+    assert.ok(sim.p.x < far.x0 - 20, 'he is not in it');
+    assert.ok(sits ? sat > 20 : crept > 60, `crept ${crept}, sat ${sat}`);
+    return { out, sim };
+  };
+  const a = run(false).out, b = run(true), k = a.findIndex((f, i) => f !== b.out[i]);
+  assert.equal(k, -1, k < 0 ? '' : `frame ${k}: ${a[k]} / ${b.out[k]}`);
+  // (and the room itself stands fresh)
+  const v = rude(b.sim).view.pourers.at(-1)!;
+  assert.ok(v.phase === 'rest' && v.t === 0, `${v.phase} ${v.t}`);
+});
