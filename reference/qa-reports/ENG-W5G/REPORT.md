@@ -59,6 +59,7 @@ The cloth and the table and the bough are made in `tablePic` / `boughPic` instea
 | ribbon; note | the satchel's ribbon and scroll, cut off their cards by code |
 | flower wilted, standing | the closed orchid and the pink orchid in a teacup |
 | tagged pot; sleeper, two breaths | teapot on the doily stool; a sloth soldier sunk in the lilac chair |
+When a painted frame replaces the lace (`doilyLong`) or World 10's crate, `artUse.test.ts` will call that old picture unused again: its allow-list only shrinks, so take the picture out or draw it elsewhere in the same commit.
 The tail tip behind the hem and the pot's tag are small code-drawn touches. Also owed: Pokey's sleepy sit frame (ENG-W5A's, still his 'blink' standing). The sheets above are asked for as the stage starts, not in stagePreload.ts: add the painted sheet there.
 
 ## The bar, at code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e unless a line names another (clean worktree; later commits hold only stills, logs and this page)
