@@ -33,6 +33,9 @@ let shots = 0;
 const SCENES = {
   async level(h) {
     const { L, M } = await h.read(async (s) => { const q = await import('/src/game/direct/level52.ts'); return { L: q.LEVEL_52.layouts[0][s], M: q.MARKS_52[s] }; }, setting);
+    // (the scenes' heights are written as level52.ts writes them; the level is laid SKY lower, and stand()/put() add it back)
+    L.exit.floor -= 300;
+    for (const q of [M.table, M.note, M.deadEnd, M.deadEnd.step, ...M.ponds, ...M.ledges]) for (const k of ['y', 'top']) if (k in q) q[k] -= 300;
     const beat = (n) => L.beats.find((b) => b.name.startsWith(n));
     const y = (n, i = 0) => beat(n).floors[i].y;
     const go = async (name, x, fy, walk = 300, wait = 0) => { await h.stand(x, fy, 500); if (walk) await h.key('ArrowRight', walk); if (wait) await h.step(wait); await h.shot(name); };
