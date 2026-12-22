@@ -13,8 +13,9 @@ import { sound } from '../audio.ts';
 import { heroFeet, heroMid } from '../heroPoint.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
+import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, REST_SAY, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
 import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
+import { inSight } from '../w5Sight.ts';
 
 /** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past); he has
  *  ridden a pot's steam (px up) */
@@ -42,6 +43,8 @@ export class DarePiece implements StagePiece {
   private readonly rideFrom: number[];
   private ridden = false;
   private resumed = false;
+  /** put back at a post that is his rest: how long he has yet to stand before its moment comes (s; 0 none) */
+  private rested = 0;
   private mid = -1e9;
 
   constructor(readonly laid: DareLaid, checkpoints: readonly Checkpoint[]) {
@@ -64,10 +67,10 @@ export class DarePiece implements StagePiece {
 
   step(dt: number, h: PieceHost): void {
     const p = h.player, mid = (this.mid = heroMid(p)), feet = heroFeet(p);
-    const ahead = (x: number, y: number) => x > mid - 40 && x - mid < SEE && Math.abs(y - feet) < 320;
     for (const f of this.flights) f.t += dt;
     if (this.flights.some((f) => f.t >= FLY)) this.flights = this.flights.filter((f) => f.t < FLY);
 
+    if (this.rested > 0 && p.grounded && (this.rested -= dt) <= 0) h.moment?.(DARE_MOMENTS.rested);
     this.laid.posts.forEach((post, i) => {
       const saved = this.saves(i), { carries } = this.count;
       const free = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging && !p.sleepy?.seat;
@@ -80,7 +83,7 @@ export class DarePiece implements StagePiece {
         p.x += (to - p.x) * Math.min(1, dt * 9);
         p.facing = -side as 1 | -1;
       }
-      if (ahead(post.x, post.y)) {
+      if (inSight(p, post.x, post.y, SEE)) {
         if (!post.wilted && r.s.phase === 'whole') h.tip?.('tip:w5.post', DARE_TEACH.post, SAY_S);
         if (post.wilted && r.s.phase === 'bare' && carries > 0) h.tip?.('tip:w5.plant', DARE_TEACH.plant, SAY_S);
       }
@@ -112,7 +115,8 @@ export class DarePiece implements StagePiece {
       else if (Number.isNaN(this.rideFrom[i])) this.rideFrom[i] = feet;
       else if (!this.ridden && this.rideFrom[i] - feet > RIDDEN) { this.ridden = true; h.passTip?.(DARE_TEACH.warmSteam); }
       const now = steamAt(s, this.steams[i].t);
-      if (!this.ridden && (ahead(s.x, s.floor) || ahead(s.x, s.top))) h.tip?.('tip:w5.warmSteam', DARE_TEACH.warmSteam, SAY_S);
+      // (its column stands from its pot, often down in a hollow, to its top: it is on his road wherever his feet are along it)
+      if (!this.ridden && inSight(p, s.x, Math.max(s.top, Math.min(s.floor, feet)), SEE)) h.tip?.('tip:w5.warmSteam', DARE_TEACH.warmSteam, SAY_S);
       if (Math.abs(s.x - mid) > HEAR) return;
       // (heard as well as seen: the lid's rattle in quickening taps, then the whoosh of the pour)
       if (now.phase === 'rattle') {
@@ -132,18 +136,31 @@ export class DarePiece implements StagePiece {
     return this.laid.steams.some((s, i) => steamLifts(s, this.steams[i].t, x, y));
   }
 
-  /** a lost life: every orchid he picked stays his. On Easy the bud he has just come back to has now saved him once more: it goes */
+  /** put back (a lost life, or a drop whose price is his last rest): every orchid he picked stays his. On Easy the bud he has just come back to has now saved him once more: it goes */
   respawn(h: PieceHost): void {
     const p = h.player, resumed = this.resumed;
     this.resumed = false;
+    this.rested = 0;
     this.posts.forEach((s, i) => {
-      const post = this.laid.posts[i];
+      const post = this.laid.posts[i], here = !resumed && Math.abs(p.x - post.x) < 1 && Math.abs(p.y - post.y) < 1;
       this.posts[i] = { ...s, hold: 0, stood: 0, armed: false };
-      if (s.phase === 'bud' && !resumed && Math.abs(p.x - post.x) < 1 && Math.abs(p.y - post.y) < 1) {
+      if (here && (s.phase === 'whole' || s.phase === 'planted') && this.saves(i)) this.rested = REST_SAY;
+      if (s.phase === 'bud' && here) {
         this.posts[i].phase = 'bare';
         h.savePlace?.(post.x, post.y, 'shut');
       }
     });
+  }
+
+  /** is the post at (x, floor) still a rest for a miss in the rooms that share its door (w5Rooms.ts SharedDoorRow)? A bud is, this once */
+  rest(x: number, floor: number, h: PieceHost): boolean {
+    const i = this.laid.posts.findIndex((p) => p.x === x && Math.abs(p.y - floor) < 1), s = this.posts[i];
+    if (s?.phase === 'bud') {
+      this.posts[i] = { ...s, phase: 'bare' };
+      h.savePlace?.(this.laid.posts[i].x, this.laid.posts[i].y, 'shut');
+      return true;
+    }
+    return s?.phase !== 'bare';
   }
 
   /** ROOM-RESTART: every pot inside the box back to its start, its clock at 0. A post is never undone by a room */

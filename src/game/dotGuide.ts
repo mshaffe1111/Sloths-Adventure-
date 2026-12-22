@@ -36,7 +36,7 @@ export type TopicId =
   | 'cocoon' | 'orchid' | 'seamstress'
   // (a puzzle room's active part: GuideView.kit)
   | 'puzzle';
-export type GuideWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker';
+export type GuideWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker' | 'Butler';
 
 export interface GuideLine {
   /** the same key is never queued twice */
@@ -56,10 +56,20 @@ export interface GuideLine {
   gesture?: string;
   /** said after this one, once it is done or read (the next step of a lesson, a boss line's second half) */
   next?: GuideLine;
+  /** a lesson and the thing it is about (world px, `x0` to `x1` at `y`): still waiting its turn once he is past the thing, or it has been on the screen and
+   *  is no more, it is dropped unsaid (and stays untaught: the engine forgets `key`, tipMemory.ts unsend), so the next one teaches it; up, it goes once read (the
+   *  lead, 12-22: "Watch first. They go in order." stood over the baskets, a screen past the web) */
+  place?: LessonPlace;
+  /** the moment of play it waited on (StageHint.on) and where that was (world px): waiting its turn it is dropped, unsaid, LATE.momentMs after its
+   *  moment, or as soon as that place is off the screen; the lines of one moment follow each other (the lead, 12-22: late is worse than lost) */
+  moment?: LineMoment;
   /** the sender asked for this long on screen (ms); the reading time is the floor */
   ms?: number;
   /** it goes after this long at most (ms), done or not: a boss fight's lines, which belong to one attack (about 6 s) */
   capMs?: number;
+  /** a word about what has just happened to him (a fall's, wayside.ts wayCard): it goes past a line that is only waiting out the gaps between lines, or
+   *  it would be old news behind it, stands its short time (capMs) before it gives way to a lesson, and never comes back (5-6 on the page: "Hot! Hot!" died behind the pour's lesson, held 30 s by Tips) */
+  brief?: true;
   /** how long it may wait in the queue before it is old news (ms) */
   waitMs?: number;
   /**
@@ -269,6 +279,8 @@ export function showFor(l: GuideLine): number {
 
 interface Waiting {
   line: GuideLine;
+  /** a lesson about a thing in one place (GuideLine.place): the side of him it was on as it came, and whether it has been on the screen */
+  place?: PlaceSeen;
   /** a move tip: the move counter when it was queued (it waits until the move is done, not for a time); -1 until the first tick */
   base?: number;
   /** old news after this (a line sent back by an interruption gets a longer wait: it was already said once) */
@@ -277,6 +289,8 @@ interface Waiting {
   seq: number;
   /** (the phone) a card cut short mid-read, waiting to be read in full: it is finished even if its lesson has since gone stale */
   back?: boolean;
+  /** it answers another speaker's line of the same moment (GuideLine.moment): it follows that one off the screen too */
+  answers?: true;
   /** a first-time lesson a level's line came in over (ENG-DQ): it comes once more, right after, unless its move is done or it is stale */
   again?: boolean;
   /** ENG-CARDLIFE (3): a card a must or a warning cut short (the cutter urgent), coming back to be read in full: dropped once he is LATE.px
@@ -296,6 +310,8 @@ interface Waiting {
   at?: number;
 }
 export interface Showing {
+  /** a lesson's thing, as it is to him (GuideLine.place) */
+  place?: PlaceSeen;
   line: GuideLine;
   startedAt: number;
   /** the move counter when it started (done once it goes past) */
@@ -315,11 +331,23 @@ export interface Showing {
   rep?: boolean;
 }
 
+export interface LessonPlace { x0: number; x1: number; y: number; /** the engine's name for the tip (tipMemory.ts) */ key?: string }
+interface PlaceSeen { side: 1 | -1; seen: boolean; gone: boolean }
+/** he is this far past a lesson's thing when it is behind him (px) */
+export const PLACE_PAST = 40;
+/** a thing over [x0, x1] is not behind him the way he faces: a piece sends its lesson only then, or one dropped as gone by would come straight back */
+export const notBehind = (x0: number, x1: number, p: { x: number; facing: number }): boolean => (p.facing < 0 ? x0 < p.x + PLACE_PAST : x1 > p.x - PLACE_PAST);
+export interface LineMoment { id: string; x: number; y: number }
 export interface TickEnv {
+  /** this place is off the screen (GuideLine.moment) */
+  offView?(at: { x: number; y: number }): boolean;
   /** Pokey is in danger: an animal at hand, falling, hurt */
   danger: boolean;
   /** (job 10) the want a line is about (GuideLine.about) has been out of the camera's view a moment: the line is over */
   away?(l: GuideLine): boolean;
+  /** (ENG-W5T) the line is said by somebody who stands in the stage (the Butler), and none of them is on the screen now: a waiting one is
+   *  dropped unsaid (speaker.ts). A card already up keeps its reading time */
+  voiceless?(l: GuideLine): boolean;
   /** how many times a move has been done in this run of the stage */
   moveCount(m: MoveId): number;
   /** he is swinging on a liana: a tip about a gap in the ground waits (heldBack) */
@@ -366,7 +394,7 @@ export interface TickEnv {
  * 3,052 px past its moment, over the finale). The clock stands still while the stage-start goal card holds every line (TickEnv.hold).
  * Must, warn and teach lines are outside it, and a card cut short mid-read and coming back to be finished (Waiting.back) is too.
  */
-export const LATE = { ms: 8000, px: 600 } as const;
+export const LATE = { ms: 8000, px: 600, momentMs: 4000 } as const;
 /**
  * ENG-DOTQ (the lead's ruling 12-19 1:09 PM): how far ahead (world px, at `speed` px/s) a line the level lays holds a REPEAT from starting:
  * the whole time from a card's start to its full floor, Dot's flight and the blink floor. A repeat started nearer would land and be cut
@@ -417,6 +445,8 @@ const firstTime = (l: GuideLine): boolean => l.source === 'lesson' || l.source =
 const rank = (l: GuideLine): number => (l.laid ? PRIORITY.teach + 0.25 : PRIORITY[l.kind] + (l.stageTeach ? 0.5 : 0));
 /** ENG-CARDLIFE: he has moved on from the card up: more than LATE.px (the line's moment) from his x where it landed */
 const movedOn = (s: Showing, env: TickEnv): boolean => s.landedX !== undefined && env.px !== undefined && Math.abs(env.px - s.landedX) > LATE.px;
+/** how far his x is from the thing a lesson is about (px) */
+const placeOff = (at: LessonPlace, px: number): number => Math.max(0, at.x0 - px, px - at.x1);
 const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
 
 export type GuideEvent =
@@ -575,6 +605,8 @@ export class GuideQueue {
   }
   private cutsIn(line: GuideLine, now: number): boolean {
     const cur = this.cur;
+    // (nothing but a must or a warning over a thing's first lesson before it has been read: firstThing)
+    if (cur && this.thingHolds(cur, now)) return false;
     // (on the phone a plain lesson waits until the card up has been read; a hazard about to hit or the stage's own teach line comes in at
     // the minimum time as before, and the card it cut comes back to be read in full: push's `heard`)
     // (the way on from where he stands may come in over the stage's own teach line, never sooner than that line's whole reading time)
@@ -612,6 +644,8 @@ export class GuideQueue {
     //  it goes back to the front of the queue, unseen. 3-4 on the page: the dark card had the screen 0.6 s before 'Ooh. They hum...' was
     //  due, and her flight plus its minimum put the level's line 701 px past its spot)
     const unseen = this.seesScreen && !cur?.onScreen;
+    // (nor over a thing's first lesson before it has been read, its thing still to come: firstThing)
+    if (cur && this.thingHolds(cur, now)) return false;
     // (nor over a hazard's first lesson (GuideLine.hazard) before it has been on screen its minimum time: it came in to show before the
     //  hazard; then the level's line may come in as over any general card, and the lesson comes back once. ENG-QUEUE)
     if (cur?.line.hazard && (!cur.onScreen && this.seesScreen || now - cur.startedAt < GUIDE.minShowMs)) return false;
@@ -638,7 +672,12 @@ export class GuideQueue {
       if (cur.line.hazard && x.back) continue;
       if (!w || rank(x.line) > rank(w.line) || (rank(x.line) === rank(w.line) && x.seq < w.seq)) w = x;
     }
-    if (!w) return false;
+    return !!w && this.takeOver(w, now, env);
+  }
+  /** the line waiting `w` takes the place of the card up, which comes back as its kind does (ownCutIn, thingCutIn) */
+  private takeOver(w: Waiting, now: number, env: TickEnv): boolean {
+    const cur = this.cur!, unseen = this.seesScreen && !cur.onScreen, early = !unseen && now - cur.startedAt < GUIDE.minShowMs;
+    // (`place`: a thing's lesson keeps which side of him its thing was on, or one already behind him would come back as if ahead)
     this.waiting.splice(this.waiting.indexOf(w), 1);
     this.events.push({ type: 'end', show: cur, why: 'cut' });
     const l = cur.line;
@@ -660,14 +699,14 @@ export class GuideQueue {
       //  6's move tip): not heard (DOT-1); it comes once more, right after. A card already seen its minimum is not brought back)
       const h = this.heard.get(norm(l.text));
       if (h) h.n = Math.max(0, h.n - 1);
-      this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? -1 : undefined, ...(unseen ? {} : wayBack) });
+      this.waiting.push({ line: l, place: cur.place, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? -1 : undefined, ...(unseen ? {} : wayBack) });
     } else if (firstTime(l) && !this.again.has(l.key)) {
       this.again.add(l.key);
-      this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? cur.base : undefined, again: true, ...wayBack });
+      this.waiting.push({ line: l, place: cur.place, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? cur.base : undefined, again: true, ...wayBack });
     } else if (this.storyBack(l, now - cur.startedAt)) {
       // (ENG-MUST (3), the lead 12-15 6:07 PM: a story card cut before its whole reading time is said again in full, once, after the
       //  level's line: 4-2's wayside card cut at 1.5 s of its 14 s was lost)
-      this.waiting.push({ line: l, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(l)), seq: -++this.seq, back: true, ...wayBack });
+      this.waiting.push({ line: l, place: cur.place, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(l)), seq: -++this.seq, back: true, ...wayBack });
     }
     this.cur = null;
     this.clearCur = false;
@@ -830,7 +869,41 @@ export class GuideQueue {
     this.endedAt = -1e9;
   }
 
+  /**
+   * A THING'S FIRST LESSON GOES BEFORE EVERY OTHER CARD (GuideLine.place; the lead, 12-22): it must be up before he reaches the thing. It is
+   * outside the gaps and the busy limit (mayStart), first in the queue, and comes in over the card up (thingCutIn), which comes back. Only a
+   * must or a warning goes ahead of it. Two waiting: the one whose thing is nearer him, then the other. (5-1: the stump's was sent 550 px
+   * short of it with no card up, and waited behind Tips' two in 30 s till he had run past: 1 page play of 16 had it in time, DIRECT-51)
+   */
+  private firstThing(env?: TickEnv): Waiting | null {
+    if (this.waiting.some((w) => isUrgent(w.line) && !heldBack(w.line, env))) return null;
+    let best: Waiting | null = null;
+    for (const w of this.waiting) {
+      if (!w.line.place || w.place?.gone || heldBack(w.line, env) || env?.hush?.(w.line)) continue;
+      if (!best || (env?.px !== undefined && placeOff(w.line.place, env.px) < placeOff(best.line.place!, env.px))) best = w;
+    }
+    return best;
+  }
+  /** a thing's first lesson is up, its thing not yet behind him, and it has not had its reading time */
+  private thingHolds(cur: Showing, now: number): boolean {
+    return this.calm && !!cur.line.place && !cur.place?.gone && now - cur.startedAt < this.readFloor(cur);
+  }
+  /** (firstThing) it comes in over the card up: at once over one not yet on the screen, else once that one has had its minimum time. Never over
+   *  a must, a warning, or another thing's first lesson whose thing is nearer him and not yet behind. The card cut comes back (takeOver) */
+  private thingCutIn(now: number, env: TickEnv): boolean {
+    const cur = this.cur, w = this.firstThing(env);
+    if (!cur || !w || !this.calm || !this.mayStart(w, now, env)) return false;
+    const l = cur.line;
+    if (isUrgent(l) || l.anyway || l.ctest) return false;
+    if (l.place && !cur.place?.gone && env.px !== undefined && placeOff(l.place, env.px) <= placeOff(w.line.place!, env.px)) return false;
+    const unseen = this.seesScreen && !cur.onScreen;
+    if (!unseen && now - cur.startedAt < GUIDE.minShowMs) return false;
+    return this.takeOver(w, now, env);
+  }
+
   private best(now: number, env?: TickEnv): Waiting | null {
+    const first = this.firstThing(env);
+    if (first) return first;
     let best: Waiting | null = null;
     // (ENG-QUEUE4: the goal line waiting goes before everything else waiting; ENG-DOTQ: but the level's NEW line (ownFirst) goes before it)
     const goal = this.waiting.find((w) => w.line.goalNext && !heldBack(w.line, env) && !env?.hush?.(w.line));
@@ -875,6 +948,14 @@ export class GuideQueue {
   }
 
   /** run the clock: ends the line on screen when it is done, and starts the next one when it may */
+  /** where a lesson's thing is to him now (GuideLine.place) */
+  private lookPlace(at: LessonPlace, was: PlaceSeen | undefined, env: TickEnv): PlaceSeen | undefined {
+    if (env.px === undefined) return was;
+    const px = env.px, side = was?.side ?? ((at.x0 + at.x1) / 2 >= px ? 1 : -1);
+    const on = !env.offView?.({ x: Math.max(at.x0, Math.min(at.x1, px)), y: at.y });
+    return { side, seen: on || !!was?.seen, gone: (side > 0 ? px > at.x1 + PLACE_PAST : px < at.x0 - PLACE_PAST) || (!!was?.seen && !on) };
+  }
+
   tick(now: number, env: TickEnv): Showing | null {
     // old news goes first (a tip for a spot he has long run past). A move tip is not old news until its move is done: it waits for
     // that, however long, so it is never dropped unseen
@@ -887,7 +968,23 @@ export class GuideQueue {
     const before = this.waiting;
     const dt = this.lastTick >= 0 ? Math.max(0, now - this.lastTick) : 0;
     this.lastTick = now;
+    this.waiting.forEach((w) => { if (w.line.place) w.place = this.lookPlace(w.line.place, w.place, env); });
+    const mates = new Map(this.cur?.line.moment ? [[this.cur.line.moment.id, this.cur.line.who]] : []);
     this.waiting = this.waiting.filter((w) => {
+      if (w.place?.gone) return false;
+      // (a word about a fall, cut short: its moment has gone, it never comes back)
+      if (w.line.brief && (w.back || w.again)) return false;
+      // (a line on a moment, GuideLine.moment: its clock stands still behind the other lines of the same moment, and where nothing may start)
+      if (w.line.moment && inWindow(w)) {
+        const m = w.line.moment;
+        // (an ANSWER, another speaker's line behind one of the same moment, follows that one wherever he is by then, within the same time (the lead,
+        //  12-22). 5-4's end: he climbs on to the door from the bow, and Pokey's "It knows where we're going." was dropped while Dot's "It bowed.
+        //  Why did it bow?" was still up)
+        if (mates.has(m.id) && mates.get(m.id) !== w.line.who) w.answers = true;
+        if (mates.has(m.id) || env.hold || env.hush?.(w.line)) w.paused = (w.paused ?? 0) + dt;
+        if (now - w.t0! - (w.paused ?? 0) > LATE.momentMs || (!w.answers && env.offView?.(m))) return false;
+        mates.set(m.id, w.line.who);
+      } else
       // (ENG-QUEUE ruling 2: a laid line or an aside past its moment, LATE.ms or LATE.px, is dropped unsaid. Its clock stands still while
       //  nothing may start (the stage-start goal card) or a moment the camera shows hushes it: it is said a breath after that moment)
       if (w.t0 !== undefined && !w.back && lateWindowed(w.line)) {
@@ -896,8 +993,11 @@ export class GuideQueue {
         //  (only a card the line laid ahead held back: one queued behind a level line already up is ruling 2's, dropped past its moment)
         if (waysideCard(w.line) && env.laidWhole?.()) w.heldFor = true;
         const forOwn = !!w.heldFor && (!!env.laidWhole?.() || (!!this.cur && ownLine(this.cur.line)));
-        if (forOwn && env.px !== undefined) w.at = env.px;
-        if (env.hold || env.hush?.(w.line) || forOwn) w.paused = (w.paused ?? 0) + dt;
+        // (and nothing may start under the goal card, nor in a stage's first seconds: a line laid at the start keeps its place with him till then.
+        //  5-4's "Hands off the silk." was lost to anyone who ran from the first frame: 600 px on before Dot may speak)
+        const opening = !!env.hold || (this.calm && now < CALM.startMs);
+        if ((forOwn || opening) && env.px !== undefined) w.at = env.px;
+        if (opening || env.hush?.(w.line) || forOwn) w.paused = (w.paused ?? 0) + dt;
         if (w.at === undefined && env.px !== undefined) w.at = env.px;
         if (now - w.t0 - (w.paused ?? 0) > LATE.ms || (w.at !== undefined && env.px !== undefined && Math.abs(env.px - w.at) > LATE.px)) return false;
       }
@@ -920,6 +1020,7 @@ export class GuideQueue {
       if (this.calm && w.line.kind === 'danger' && SAME_TIP.get(w.line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs)) return false;
       // (job 10: a line about a want that has left the view is over, waiting too)
       if (w.line.about?.length && env.away?.(w.line)) return false;
+      if (env.voiceless?.(w.line)) return false;
       // (ENG-DQ: a general tip about a thing behind him is old news, waiting or cut short: dropped, with its next steps)
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
@@ -991,16 +1092,20 @@ export class GuideQueue {
       this.endedAt = now;
     }
     // (ENG-DQ: the level's own line comes in over a general card that has had its minimum time)
-    if (this.ownCutIn(now, env)) return this.cur;
+    if (this.thingCutIn(now, env) || this.ownCutIn(now, env)) return this.cur;
     const cur = this.cur;
     if (cur) {
       const age = now - cur.startedAt;
       const l = cur.line;
+      if (l.place) cur.place = this.lookPlace(l.place, cur.place, env);
       let why: 'done' | 'read' | 'cap' | 'yield' | 'cleared' | null = null;
       const shown = age >= GUIDE.minShowMs;
       if (this.clearCur) {
         if (shown) why = 'cleared';
       } else if (l.capMs !== undefined && age >= Math.max(GUIDE.minShowMs, l.capMs)) {
+        why = 'read';
+      } else if (cur.place?.gone && age >= Math.max(GUIDE.minShowMs, readMs(l.text))) {
+        // (a lesson read, its thing gone by: GuideLine.place)
         why = 'read';
       } else if (general(l) && env.behind?.(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text))) {
         // (ENG-DQ: a general card about a thing behind him goes once read: not its unread 3x, nor a move tip's cap. It does not come back)
@@ -1047,7 +1152,7 @@ export class GuideQueue {
       //  start; it has been read, and does not come back. It stays its untapped 3x (R-165.175, the slow reader) only while nothing waits:
       //  4-3's note, 27.5 s to read, held the panel and Dot's molting line 82.5 s. A must-know card still stays: storySeen.test)
       else if (this.fadeK > 1 && !isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.handOff(now, env)) why = 'read';
-      else if (l.kind === 'story' && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
+      else if (l.kind === 'story' && !l.brief && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
         // (a line of a scene may give way again: the scene's lines come one after another over a long stretch, and a tip about a thing
         // coming up waited a whole line of it out behind one that had given way once already. 5-5's soft chairs, v198)
@@ -1094,8 +1199,9 @@ export class GuideQueue {
       this.begin(any.line, now, 0);
       return this.cur;
     }
-    const b = this.best(now, env);
+    let b = this.best(now, env);
     if (!b) return null;
+    if (!b.line.brief && !this.mayStart(b, now, env)) b = this.waiting.find((w) => w.line.brief && inWindow(w) && !heldBack(w.line, env) && !env.hush?.(w.line)) ?? b;
     // (an `anyway` line skips the breath too: her clock stands still while he blinks, so at a set-back every 2 s the breath never passed)
     // (ruling 2: an aside under the window takes the breath, not the story gap: 8 s of gap would spend its whole window)
     const gap = b.line.kind === 'story' && !b.line.scene && !b.line.laid && !inWindow(b) ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
@@ -1132,6 +1238,7 @@ export class GuideQueue {
       // (nor a story line the stage's data lays: it is said at its place, once)
       // (ENG-QUEUE: nor an aside under ruling 2's window: it is said at its moment or never, so the calm gaps that would only make it never
       //  do not hold it. 4-3's molting aside, queued with nothing up, waited out Tips' 30 s gap after the crumble tip and was dropped)
+      if (b.line.place) return true; // (a thing's first lesson: firstThing)
       const tipsFirst = !!b.line.soon || !!b.line.mech || !!b.line.laid || b.line.source === 'coach' || (b.line.kind === 'teach' && !!b.line.move) || inWindow(b);
       // (on Tips a harmless lesson, the flag's or the heart's, waits too: it is not a hazard about to hit)
       const exempt = this.gapMs >= TIPS_GAP_MS ? tipsFirst : tipsFirst || teach;
@@ -1139,7 +1246,9 @@ export class GuideQueue {
       if (now - this.startedAt < gap) return false;
       // (at most TIPS_BUSY lines start in any 30 s on Tips, HELP_BUSY on Help; only a first-time hazard about to hit may make one more)
       const busy = this.gapMs >= TIPS_GAP_MS ? TIPS_BUSY : HELP_BUSY;
-      if (!b.line.soon && !b.line.laid && !inWindow(b) && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return false;
+      // (and the first line about a new THING may make one more: its first appearance is taught. 5-1's bloom took both of Tips' two, its own line and
+      //  the bounce lesson's, and the trolley's "How polite. Flick up and hop over it." 10 s on waited out its 12 s and was never said: DIRECT-51)
+      if (!b.line.soon && !b.line.laid && !inWindow(b) && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy + (b.line.thing ? 1 : 0)) return false;
     }
     return true;
   }
@@ -1212,7 +1321,8 @@ export function moveOf(t: string): Pick<GuideLine, 'move' | 'topic' | 'glyph' | 
   // (a puzzle room's lines name a tap or a flick, but what closes them is the puzzle, not a punch or a jump: they are read)
   if (PUZZLE_WORDS.test(s)) return null;
   if (/\bleaf\b|glide|thumb on the glass as you fall|hold (jump|space) as you fall/.test(s)) return { move: 'glide', topic: 'controls', glyph: 'up', skill: 'glide' };
-  if (/again in the air|jump twice|second jump|jump again as you fly|press (jump|space) again/.test(s)) return { move: 'double', topic: topicOf(s) ?? 'controls', glyph: 'up', skill: 'double' };
+  // ("This one takes two. Jump, and jump again.", 5-2's: the double too, and its card closes as he does it. Not "jump again to let go" of a vine)
+  if (/again in the air|jump twice|second jump|jump again as you fly|press (jump|space) again|\bjump,? (and|then) jump again\b/.test(s)) return { move: 'double', topic: topicOf(s) ?? 'controls', glyph: 'up', skill: 'double' };
   if (/swing forward|let go (while|when|as)|leap off/.test(s)) return { move: 'leap', topic: 'vine', glyph: 'jump', skill: 'leap' };
   if (/into the vine|grab (it|the vine|on)|jump into the vine/.test(s)) return { move: 'grab', topic: 'vine', glyph: 'up', skill: 'swing' };
   if (/trunk|climb the/.test(s)) return { move: 'climb', topic: 'trunk', glyph: 'up', skill: 'climb' };

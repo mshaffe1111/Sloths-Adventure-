@@ -24,7 +24,7 @@ import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
 import { warmFxCuts } from './bossFx.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
-import { lightByOf, lightPlace, lightStem, type LightStop } from './w5LightRow.ts';
+import { lightByOf, lightPlace, lightStem, newLight, type LightStop } from './w5LightRow.ts';
 import { barkAt } from './w5LightLook.ts';
 import { warmBoughMoss } from './w5NightWood.ts';
 import { warmCarving } from './w5Look.ts';
@@ -33,7 +33,7 @@ import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedB
 import { perfNote } from './perfLog.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
-import { preloadEnabled, start } from './stagePreload.ts';
+import { letAnimalsGo, preloadEnabled, start } from './stagePreload.ts';
 import type { LevelConfig, Platform } from './types.ts';
 
 /** what stageReady needs of the engine (GameEngine): its built stage, where it draws, and drawing one frame (never while it plays) */
@@ -88,9 +88,11 @@ export async function readyBuiltStage(
   const plainDone = loadPlain(plains);
   // (and the strips it reveals at its top, 6-8's crown: World 7's, decoded on their own, paintedBackdrops.ts)
   const reveal = revealOf(stage);
-  // (ENG-LIGHT: a level whose light passes by his x: the first two backdrops it is between, in place of the stage's own)
-  const w5 = (stage.proto as { w5?: { light?: LightStop[]; lightFoot?: number; carvings?: Carving[] } } | null | undefined)?.w5, light = w5?.light;
-  const back = Promise.all([light ? setsReady(light.slice(0, 2).map((q) => lightStem(q.mood, lightByOf(w5!)))) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
+  const w5 = (stage.proto as { w5?: { light?: LightStop[]; lightFoot?: number; carvings?: Carving[] } } | null | undefined)?.w5;
+  // (ENG-LIGHT: a level whose light passes by his x: the backdrop it opens in, and the next one's where a turn is near, in place of the
+  //  stage's own: w5LightRow.ts HOLD)
+  const light = lightSets(stage, engine);
+  const back = Promise.all([light ? setsReady(light) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
   const left = () => deadline - performance.now();
   // the first frame, drawn here under the card: whatever it asks for starts loading now (a boss and its lair, a sheet a module loads
   // the first time something draws it), and everything asked for so far is waited for
@@ -110,6 +112,7 @@ export async function readyBuiltStage(
   const inv = (stage.proto as { invDress?: Parameters<typeof readyInvDress>[0] } | null | undefined)?.invDress;
   if (inv?.length) await Promise.race([readyInvDress(inv, cfg.worldIndex), sleep(left())]);
   frame();
+  letAnimalsGo(cfg, keys);
   await waitAll(urls);
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)
@@ -129,8 +132,8 @@ export async function readyBuiltStage(
   const k = engine.viewNow().k;
   warmStageArt(cfg.worldIndex, k, ctx);
   // (ENG-LIGHT: and Meeca's carved trunks, each in the light it stands in)
-  for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(light, lightPlace(w5!, c.x, c.trunk?.ground ?? c.y)));
-  if (light) warmBoughMoss(stage.platforms as readonly Platform[], light);
+  for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(w5!.light, lightPlace(w5!, c.x, c.trunk?.ground ?? c.y)));
+  if (w5?.light) warmBoughMoss(stage.platforms as readonly Platform[], w5.light);
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
   // (the particles' pieces, each cut from the effects sheet into its own canvas and handed to the graphics now: every stage draws dust and
   // sparks, and drawn from the whole sheet they cost every frame there was one: bossFx.ts warmFxCuts, ENG-SPIRE2 job 1)
@@ -163,6 +166,15 @@ export async function readyBuiltStage(
   perfNote(line);
   // (the dev server's console too, for the headless checks)
   if (import.meta.env?.DEV) console.info(line);
+}
+
+/** the strip sets a level with a light row opens on (null: a level with none) */
+function lightSets(stage: BuiltStage, engine: ReadyEngine): string[] | null {
+  const w = (stage.proto as { w5?: { light?: LightStop[]; lightFoot?: number } } | null | undefined)?.w5, row = w?.light, by = w && lightByOf(w);
+  if (!row) return null;
+  // (by height he starts at the foot: its stops are measured from the spawn's floor)
+  const v = engine.viewNow(), { pair, two } = newLight(row, by ? 0 : stage.spawnX ?? 0, { camX: v.x, vw: v.vw }, by);
+  return row.slice(pair, pair + (two ? 2 : 1)).map((q) => lightStem(q.mood, by));
 }
 
 /**

@@ -63,6 +63,11 @@ test("the tree's picture is laid over once for a light, again only for another, 
   assert.equal(woodKey(null), '');
   assert.equal(woodKey([{ at: 0, mood: 'gold' }]), '', 'daylight: as painted');
   const was = globalThis.Image, made: Array<{ onload?: () => void }> = [];
+  // (canvases that say whether the phone took them back: the shared headless one says yes to everything)
+  const doc = document as { createElement: unknown }, create = doc.createElement;
+  let gone = false;
+  const any: unknown = new Proxy(function () {}, { get: (_, k) => (k === 'isContextLost' ? () => gone : k === Symbol.toPrimitive ? () => 0 : any), apply: () => any, set: () => true });
+  doc.createElement = () => ({ width: 0, height: 0, getContext: () => any, addEventListener() {} });
   (globalThis as { Image: unknown }).Image = class { naturalWidth = 1056; naturalHeight = 3090; onload?: () => void; constructor() { made.push(this); } };
   try {
     const pics: unknown[] = [], ctx = { drawImage: (im: unknown) => pics.push(im) } as unknown as CanvasRenderingContext2D;
@@ -74,13 +79,21 @@ test("the tree's picture is laid over once for a light, again only for another, 
     made[0].onload!();
     assert.equal(draw(), true);
     assert.notEqual(pics[0], made[0], 'the night one, not the picture');
+    // (the phone takes it back: nothing half made is drawn, and it is loaded and made again in the same light)
+    gone = true;
+    assert.equal(draw(), false);
+    gone = false;
+    assert.equal(made.length, 2);
+    made[1].onload!();
+    assert.equal(draw(), true);
+    assert.notEqual(pics[1], made[1]);
     // (another level, as painted: the old load coming in late changes nothing)
     warmTreeArt('greatTree');
-    assert.equal(made.length, 2);
-    made[0].onload!();
-    assert.equal(draw(), false, 'not yet in');
+    assert.equal(made.length, 3);
     made[1].onload!();
+    assert.equal(draw(), false, 'not yet in');
+    made[2].onload!();
     draw();
-    assert.equal(pics[1], made[1], 'the picture itself');
-  } finally { (globalThis as { Image: unknown }).Image = was; }
+    assert.equal(pics[2], made[2], 'the picture itself');
+  } finally { (globalThis as { Image: unknown }).Image = was; doc.createElement = create; }
 });

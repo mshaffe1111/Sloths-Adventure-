@@ -17,7 +17,8 @@ export const FALL_TOY = '5-97';
 export const FALL_ROW = {
   width: 5600, height: 1400, spawn: 160, exit: 5300, y: 900,
   gaps: { one: [900, 1060], crumble: [1700, 2300], rail: [3040, 3400], rest: [4500, 4660] },
-  shelves: [[1760, 1880], [1940, 2060], [2120, 2240]] as const,
+  // (the last one longer: a running jump off the second comes down 220 px on, past a 120 px shelf and short of the far ground every time)
+  shelves: [[1760, 1880], [1940, 2060], [2120, 2280]] as const,
   pot: 1500, flag: 2420, trolley: [2700, 3700], post: 4150,
 } as const;
 
@@ -27,7 +28,9 @@ export function fallToyLayout(_setting: Setting): DirectLayout {
   return {
     width: T.width, height: T.height, spawn: { x: T.spawn, floor: y }, exit: { x: T.exit, floor: y },
     beats: [
-      { name: 'A a drop', x0: 0, x1: G.one[1], floors: [floor(0, G.one[0])] },
+      // (the toy teaches the double itself: its bots know only what this world's earlier levels said (firsttimer.ts taughtBefore), and one of
+      //  those stopped saying it when it was made by hand: the Easy kid then took a wide drop with one jump)
+      { name: 'A a drop', x0: 0, x1: G.one[1], floors: [floor(0, G.one[0])], says: [{ x: 300, text: 'Flick up again in the air to jump twice', teach: true }] },
       {
         name: 'B a crumbling run', x0: G.one[1], x1: G.crumble[1],
         floors: [floor(G.one[1], G.crumble[0]), ...T.shelves.map(([x0, x1]) => ({ x0, x1, y, thin: 24, crumble: true as const }))],

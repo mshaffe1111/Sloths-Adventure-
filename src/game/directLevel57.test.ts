@@ -46,8 +46,8 @@ test('the registry: 5-7 is its hand-made file on both settings, the same stage o
     assert.equal(JSON.stringify(st), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
   const row = stageSpec(5, 7);
-  assert.deepEqual([row?.type, row?.name, row?.desc], ['ascent', 'Just for a Minute', 'Climb any way you like. Tread softly.']);
-  assert.equal(STAGE_LINES['5-7'], 'They only sat down for a minute. I keep thinking about how long a minute is.');
+  assert.deepEqual([row?.type, row?.name, row?.desc], ['ascent', 'Just for a Minute', 'One big tree, and everyone in it is asleep. Climb quietly.']);
+  assert.equal(STAGE_LINES['5-7'], "They all sat down for just a minute. There's moss on them. I went up on my toes. I did not sit.");
   assert.equal(STAGE_CLUES['5-7'].title, 'A Blanket, Folded');
   assert.ok(JSON.stringify(STAGE_CLUES['5-7']).includes('Folded in a hurry. Somebody got up in time.'));
 });

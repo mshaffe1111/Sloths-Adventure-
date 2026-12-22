@@ -42,8 +42,9 @@ export const MOON5_STEP = {
 /** what a careful child needs (moonHolds): how long he takes to see the change, and to run to the edge and be off (s), how far he hops (edge to edge, px) and how high, how far
  *  down a landing may be, and how long the place he hops to must still stand after his own has gone (s). And of a run of timed steps he crosses
  *  without stopping (crossShare): each hop, landing to landing, for a child who takes his time and for a quick one (0.6 to 0.7 s, DIRECT-59), and the first with its run-up (s), how long a step must be there before and
- *  after he comes to it (s), and the least share of a breath in which he may set off. Bark this long (px) between two steps is a rest: the run ends on it */
-export const MOON5_CHILD = { see: 0.4, go: 0.3, hop: 110, up: 62, down: 170, after: 1.0, beat: 0.78, quick: 0.6, first: 0.75, before: 0.2, stay: 0.5, share: 0.15, rest: 80 } as const;
+ *  after he comes to it (s), and the least share of a breath in which he may set off. Bark this long (px) between two steps is a rest: the run ends on it. `back`: a seat's set-back this near
+ *  the step he sat on (px) is still the same crossing (W5Moon.landing) */
+export const MOON5_CHILD = { see: 0.4, go: 0.3, hop: 110, up: 62, down: 170, after: 1.0, beat: 0.78, quick: 0.6, first: 0.75, before: 0.2, stay: 0.5, share: 0.15, rest: 80, back: 420 } as const;
 
 /** how large a breathing flower may be painted (1: 186 x 210 px open). Past `most` its painting goes soft at 2x */
 export const MOON5_SIZE = { least: 0.8, most: 1.5 } as const;
@@ -370,7 +371,7 @@ export class W5Moon {
   readonly follow: Array<FollowState | null>;
   private readonly plat = new Map<number, Platform>();
   private easy = false;
-  /** the ground under each step, for its drawing: its trunk stands ON it, never drawn down through the soil (absent: over a drop) */
+  /** the ground under each step, for its drawing: its trunk stands ON it, however deep, never drawn down through the soil (absent: over a drop) */
   readonly ground = new Map<MoonStep, number>();
 
   constructor(readonly moons: readonly Moon[], platforms: readonly Platform[]) {
@@ -379,7 +380,7 @@ export class W5Moon {
       if (pl) this.plat.set(pl.id, pl);
     }
     for (const m of moons) for (const q of m.steps) {
-      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && p.y > q.y && p.y < q.y + 300 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2).map((p) => p.y);
+      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && p.y > q.y && p.y < q.y + 1080 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2).map((p) => p.y);
       if (under.length) this.ground.set(q, Math.min(...under));
     }
     this.dark = moons.map((m) => (m.dark ? { t: -1, lit: 0 } : null));
@@ -459,27 +460,33 @@ export class W5Moon {
   }
 
   /** a safe place to set him down from the step he sat on: the step itself while it lasts `secs` more, else the nearest one (or floor) that does */
-  landing(from: { m: Moon; st: MoonStep }, platforms: readonly Platform[], secs: number): { x: number; y: number } {
-    const s = this.setting;
-    const lasts = (m: Moon, q: MoonStep) => {
-      for (let u = 0; u <= secs; u += 0.1) if (!stepThere(q, m.phase, this.clock(m) + u, s)) return false;
+  landing(from: { m: Moon; st: MoonStep }, platforms: readonly Platform[], secs: number, clear: (x: number, y: number) => boolean = () => true): { x: number; y: number } {
+    const s = this.setting, C = MOON5_CHILD;
+    const lasts = (m: Moon, q: MoonStep, to: number) => {
+      for (let u = 0; u <= to; u += 0.1) if (!stepThere(q, m.phase, this.clock(m) + u, s)) return false;
       return true;
     };
     const yOf = (m: Moon, q: MoonStep) => {
       const b = breathAt(this.clock(m) + secs * 0.5, m.phase, s);
       return b.petal && q.petal !== undefined ? q.y - MOON5_STEP.rise * b.up : q.y;
     };
-    if (lasts(from.m, from.st)) return { x: from.st.x, y: yOf(from.m, from.st) };
-    let best: { x: number; y: number } | null = null;
-    const offer = (x: number, y: number) => {
-      if (!best || Math.hypot(x - from.st.x, y - from.st.y) < Math.hypot(best.x - from.st.x, best.y - from.st.y)) best = { x, y };
-    };
-    for (const m of this.moons) if (!m.dark && !m.follow) for (const q of m.steps) if (q !== from.st && lasts(m, q)) offer(q.x, yOf(m, q));
-    for (const p of platforms) {
-      if (p.broken || p.type !== 'solid' || p.soft || this.plat.has(p.id) || Math.abs(p.y - from.st.y) > 240) continue;
-      offer(Math.max(p.x + 40, Math.min(p.x + p.width - 40, from.st.x)), p.y);
+    // (first a place that also gives him time to see the change and be gone before it folds, near enough to be the same crossing; ENG-W5T, 12-22:
+    //  at a petal's last moment he was set back on it and dropped 0.6 s later. With none near, one that lasts the pop, as it was)
+    for (const [to, far] of [[secs + C.see + C.go + C.beat, C.back], [secs, Infinity]] as const) {
+      if (lasts(from.m, from.st, to)) return { x: from.st.x, y: yOf(from.m, from.st) };
+      let best: { x: number; y: number } | null = null, near = far;
+      const offer = (x: number, y: number) => {
+        const d = Math.hypot(x - from.st.x, y - from.st.y);
+        if (d < near && clear(x, y)) { best = { x, y }; near = d; }
+      };
+      for (const m of this.moons) if (!m.dark && !m.follow) for (const q of m.steps) if (q !== from.st && lasts(m, q, to)) offer(q.x, yOf(m, q));
+      for (const p of platforms) {
+        if (p.broken || p.type !== 'solid' || p.soft || this.plat.has(p.id) || Math.abs(p.y - from.st.y) > 240) continue;
+        offer(Math.max(p.x + 40, Math.min(p.x + p.width - 40, from.st.x)), p.y);
+      }
+      if (best) return best;
     }
-    return best ?? { x: from.st.x, y: from.st.y };
+    return { x: from.st.x, y: from.st.y };
   }
 
   step(dt: number, h: MoonHost): void {

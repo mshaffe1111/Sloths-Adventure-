@@ -20,8 +20,9 @@ const DT = 1 / 30;
 test("the lead's words, verbatim, each held once and known to Dot's lines", () => {
   assert.deepEqual({ ...RUDE_LINES }, {
     cloth: 'Slide down and creep under the cloth.', tug: "Stand by the ribbon. I'll do it.", pour: 'He pours, then he rests. Go then.', cup: "Stand still. He'll take the hint.", refuse: "Not here. They'd wake.",
+    duck: 'Duck! Your leaf will keep you dry.',
   });
-  for (const [id, text] of [['w5.cloth', RUDE_LINES.cloth], ['w5.tug', RUDE_LINES.tug], ['w5.pour', RUDE_LINES.pour], ['w5.cup', RUDE_LINES.cup]]) {
+  for (const [id, text] of [['w5.cloth', RUDE_LINES.cloth], ['w5.tug', RUDE_LINES.tug], ['w5.pour', RUDE_LINES.pour], ['w5.cup', RUDE_LINES.cup], ['w5.duck', RUDE_LINES.duck]]) {
     assert.equal(W5_DOT_LINES.find((r) => r[0] === id)?.[5], text, id);
   }
 });
@@ -127,7 +128,7 @@ test('the tug: still by the ribbon about 0.8 s and Dot does it, once; from ANY s
     assert.ok(tugOut(r.s) && (r.x + HALF <= d.x0 || r.x - HALF >= d.x1), `x ${x}: clear of it at ${r.x.toFixed(0)}`);
     assert.ok(r.pulledAt < TUG.ask + TUG.look + TUG.fly + TUG.yank + 0.6, `x ${x}: in ${r.pulledAt.toFixed(2)} s`);
   }
-  assert.equal(tug(G, G.x + TUG.reach + 5).pulls, 0, 'not from further off');
+  assert.equal(tug(G, G.x + TUG.reach + 5, {}, TUG.alone.normal - 0.5).pulls, 0, 'not from further off (until she does it unasked)');
 });
 test('planted: the ease taken out: from a spot in its way the drawer waits and he is never freed of the wait (RED), and he pushing into it is never hit', () => {
   const keep = TUG.ease;
@@ -135,11 +136,17 @@ test('planted: the ease taken out: from a spot in its way the drawer waits and h
   try { assert.equal(tug(G, G.x + 80).pulls, 0, 'planted: she waits for ever'); } finally { (TUG as { ease: number }).ease = keep; }
   assert.equal(tug(G, G.x + 80, { push: 285 }).onto, 0);
 });
-test('unasked: on Easy she does it herself after a while near it; on Normal she goes and shows the ribbon; one she will not pull she never pulls', () => {
+test('unasked: on Easy she does it herself after a while near it; on Normal she shows the ribbon at 5 s and has done it by 11; one she will not pull she never pulls', () => {
   const e = tug(G, G.x - 100, { still: false, easy: true });
-  assert.ok(e.pulls === 1 && e.pulledAt < TUG.alone + 2, `Easy, by herself at ${e.pulledAt.toFixed(1)} s`);
-  const n = tug(G, G.x - 100, { still: false });
-  assert.ok(n.pulls === 0 && tugShows(G, n.s, false), 'Normal: she waits at the ribbon');
+  assert.ok(e.pulls === 1 && e.pulledAt < TUG.alone.easy + 2, `Easy, by herself at ${e.pulledAt.toFixed(1)} s`);
+  // the lead's ruling, 12-22, 1:07 PM ET: "a piece never holds a player for good". On Normal (which only ever showed it, before): shown at 5 s,
+  // not pulled before 10 s near it, pulled by 11 s, standing (further off than asking reaches) or moving; one she refuses stays refused
+  for (const [x, still] of [[G.x - 100, false], [G.x - TUG.reach - 20, true]] as const) {
+    assert.ok(!tugShows(G, tug(G, x, { still }, 4.9).s, false) && tugShows(G, tug(G, x, { still }, 5.1).s, false), `Normal, from ${x}: shown at 5 s`);
+    const n = tug(G, x, { still });
+    assert.ok(n.pulls === 1 && n.pulledAt >= 10 && n.pulledAt <= 11, `Normal, from ${x}: by herself at ${n.pulledAt.toFixed(1)} s`);
+    assert.equal(n.onto, 0);
+  }
   for (const easy of [false, true]) { const r = tug({ ...G, refuse: true }, G.x - 100, { easy }); assert.deepEqual([r.pulls, r.s.phase], [0, 'no']); }
   assert.equal(tug({ kind: 'cloth', x: 1000, y: 900, cloth: 0 }, 1000, { under: true }).pulls, 0, 'never off over his head');
 });
@@ -206,4 +213,27 @@ test('a line of the level may wait on a tug, a cup, a flower or the note; on a n
   const on = (m: string) => base({ tugs: [{ kind: 'drawer', x: 1500, floor: 900, id: 'top' }], says: [{ x: 1200, text: 'Sorry! Not sorry. Sorry!', on: m }] });
   lay(on('rude:top'));
   assert.throws(() => lay(on('rude:nobody')), /waits on/);
+});
+
+test('nobody is held for good: one who hops by the ribbon and never stands still is shown where at 5 s, and on Normal it is out between 10 and 11 (ruled 12-22), on Easy as ever; his hops count, another storey does not, and one she refuses stays refused', () => {
+  const g: Tug = { kind: 'drawer', x: 960, y: 900, side: 1 };
+  const hops = (o: { easy?: boolean; refuse?: boolean; floor?: number; x?: number } = {}) => {
+    let s = newTug(), shown = -1, asked = -1, pulled = -1;
+    const floor = o.floor ?? 900, q = { ...g, refuse: o.refuse };
+    for (let t = 0; t < 40; t += DT) {
+      const feet = floor - 170 * Math.abs(Math.sin(t * Math.PI));
+      if (shown < 0 && tugShows(q, s, !!o.easy)) shown = t;
+      const r = stepTug(q, s, { x: o.x ?? 840, feet, stood: floor, still: false, easy: !!o.easy, under: false }, DT);
+      s = r.s;
+      if (r.asked && asked < 0) asked = t;
+      if (r.pulled && pulled < 0) pulled = t;
+    }
+    return { shown, asked, pulled, phase: s.phase };
+  };
+  const n = hops(), e = hops({ easy: true });
+  assert.ok(Math.abs(n.shown - 5) < 0.1 && n.pulled >= 10 && n.pulled <= 11, `Normal: ${JSON.stringify(n)}`);
+  assert.ok(e.shown < 0 && Math.abs(e.asked - 4) < 0.1 && e.pulled > 0, `Easy: ${JSON.stringify(e)}`);
+  for (const easy of [false, true]) assert.deepEqual([hops({ easy, refuse: true }).asked, hops({ easy, refuse: true }).phase], [-1, 'in'], 'refused');
+  assert.equal(hops({ floor: 760 }).asked, -1, 'hopping on the floor above');
+  assert.equal(hops({ x: 960 - TUG.near - 10 }).asked, -1, 'not near');
 });

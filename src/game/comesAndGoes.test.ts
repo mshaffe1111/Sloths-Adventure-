@@ -88,10 +88,14 @@ test('leaf pads by their rows; a stage with no such row is itself, on every ship
   for (const id of Object.keys(DIRECT_LEVELS)) for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s);
     const live = new RealPlay(id, 1).stage as Stage;
-    // (5-7 is the first shipped level with leaf pads: there the pads, and nothing else, are read as there)
-    const pads = new Set((live as unknown as { proto?: { w5?: { web?: { groups?: Array<{ pads: Array<{ plat: number }> }> } } } }).proto?.w5?.web?.groups?.flatMap((g) => g.pads.map((q) => q.plat)) ?? []);
-    if (!pads.size) assert.equal(asIfThere(live), live, id);
-    else assert.deepEqual(asIfThere(live).platforms, live.platforms.map((p) => (pads.has(p.id) ? { ...p, broken: false } : p)), id);
+    // (5-7 is the first shipped level with leaf pads, 5-9 the first with moon steps too: there they, and nothing else, are read as there; a step with both a
+    //  petal and a bark is one place, its bark)
+    const w5 = (live as unknown as { proto?: { w5?: { moons?: Array<{ steps: Array<{ petal?: number; bark?: number }> }>; web?: { groups?: Array<{ pads: Array<{ plat: number }> }> } } } }).proto?.w5;
+    const steps = w5?.moons?.flatMap((m) => m.steps) ?? [];
+    const there = new Set([...(w5?.web?.groups?.flatMap((g) => g.pads.map((q) => q.plat)) ?? []), ...steps.map((q) => q.bark ?? q.petal)]);
+    const twice = new Set(steps.flatMap((q) => (q.bark !== undefined && q.petal !== undefined ? [q.petal] : [])));
+    if (!there.size) assert.equal(asIfThere(live), live, id);
+    else assert.deepEqual(asIfThere(live).platforms, live.platforms.map((p) => (there.has(p.id) ? { ...p, broken: false } : twice.has(p.id) ? { ...p, broken: true } : p)), id);
     n++;
   }
   setDifficulty('normal');

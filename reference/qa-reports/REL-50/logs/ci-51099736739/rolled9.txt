@@ -1,0 +1,12 @@
+== 8 test file(s): npx tsx --test tools/difficulty/rideChannel.test.ts tools/engine/teachFirstScan.test.ts tools/inspect/barBots.test.ts tools/inspect/cageBot.test.ts tools/inspect/hopJudged.test.ts tools/inspect/snapperBonk.test.ts tools/inspect/tierBots.test.ts tools/testlink/tapeTrack.test.ts
+# Subtest: a put-back by the game is no landing: a jump that ends in a splash-back FAILED, and the next try there is a double (3-77 kid Easy 147: the friends' chimney's lit ledge, ENG-BAT job 5)
+ok 59 - a put-back by the game is no landing: a jump that ends in a splash-back FAILED, and the next try there is a double (3-77 kid Easy 147: the friends' chimney's lit ledge, ENG-BAT job 5)
+not ok 82 - every committed run (all 200) replays exactly as committed
+# tests 86
+# pass 85
+# fail 1
+== 8 test file(s): FAIL (exit 1), 4.3 min
+== teachFirstScan: npx tsx tools/engine/teachFirstScan.ts --check --seeds 20
+== teachFirstScan: PASS, 3.2 min
+rolledplan shard 9/10: FAIL
+##[error]Process completed with exit code 1.

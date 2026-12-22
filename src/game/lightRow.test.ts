@@ -239,8 +239,8 @@ test('by height: the same row read by how far he has climbed; nothing of a level
   assert.deepEqual([0, 1560, 3700, 5000].map((x) => lightAt(UP, x, 'height')), [0, 1, 1, 2]);
   assert.ok(lightAt(UP, 960, 'height') === 0.5, 'half way through a passage of RISE.over');
   // (up and down again: the pair held goes on a little past a stop and back a little under it, with no flutter between)
-  let st = newLight(UP, 0, 'height');
-  const go = (x: number) => { for (let i = 0; i < 200; i++) st = stepLight(UP, st, x, 1 / 30, 'height'); return st.pair; };
+  let st = newLight(UP, 0, undefined, 'height');
+  const go = (x: number) => { for (let i = 0; i < 200; i++) st = stepLight(UP, st, x, 1 / 30, undefined, 'height'); return st.pair; };
   assert.deepEqual([go(1560), go(1560 + RISE.turn), go(1600), go(1560)], [0, 1, 1, 0]);
   assert.ok(RISE.turn < RISE.settle, 'the next painting is asked for before its passage begins');
 });
@@ -251,9 +251,38 @@ test('by height every mood stands in the same trees, so one passes into the next
     assert.deepEqual([A.mid.from, A.near.from, A.near.cover], [B.mid.from, B.near.from, B.near.cover], `${a} and ${b}`);
   }
   for (let k = 0; k <= 1.0001; k += 0.02) assert.ok((['far', 'mid', 'near', 'shaft'] as const).filter((q) => risePart(q, k) > 0 && risePart(q, k) < 1).length <= 1, `at ${k.toFixed(2)}`);
-  const up = lightBackdrop(UP, 1, 1.5, 'height');
-  assert.deepEqual([up.a, up.b, up.k, up.rise, up.xA, up.xB], ['w5twi1', 'w5night', 0.5, true, null, null]);
-  assert.equal(lightBackdrop([{ x: 0, mood: 'gold' }, { x: 9000, mood: 'dusk' }], 0, 0.5).rise, undefined);
+  const up = lightBackdrop(UP, 1, true, 1.5, 'height');
+  assert.deepEqual([up.a, up.b, up.k, up.rise, up.xA, up.xB], ['w5twi1', 'w5night', 0.5, true, 1560, 5000]);
+  assert.equal(lightBackdrop([{ x: 0, mood: 'gold' }, { x: 9000, mood: 'dusk' }], 0, true, 0.5).rise, undefined);
+  // (one painting in two grades: two stops, told apart by where they begin, one set to hold)
+  const foot = lightBackdrop(UP, 0, true, 0.5, 'height'), alone = lightBackdrop(UP, 1, false, 1, 'height');
+  assert.deepEqual([foot.a, foot.b, foot.gradeA === foot.gradeB, alone.a, alone.b, alone.k, alone.xB], ['w5twi1', 'w5twi1', false, 'w5twi1', 'w5twi1', 0, null]);
+});
+
+test('by height, one light is held away from a passage and two around it, asked for RISE.ahead px before it begins; all he can see is held, up and down', () => {
+  const two: number[] = [];
+  let st = newLight(UP, 0, undefined, 'height'), changes = 0;
+  const climb = (x0: number, x1: number) => {
+    // (at a quick climb: 120 px a second)
+    for (let x = x0; Math.sign(x1 - x0) * (x1 - x) >= 0; x += Math.sign(x1 - x0) * 4) {
+      const was = `${st.pair}${st.two}`;
+      st = stepLight(UP, st, x, 1 / 30, undefined, 'height');
+      if (`${st.pair}${st.two}` !== was) changes++;
+      const held = st.two ? [st.pair, st.pair + 1] : [st.pair];
+      for (const n of new Set([Math.floor(st.s), Math.ceil(st.s)])) assert.ok(held.includes(n), `climbed ${x}: the light of stop ${n} shows, held ${held}`);
+      if (st.two) two.push(x);
+    }
+  };
+  climb(0, 5290);
+  // (from RISE.ahead before each passage to RISE.turn past its stop, and HOLD.wait let run, 360 px at this pace: 60 to 2120, and 3500 to the top)
+  assert.ok(Math.abs(two.length * 4 - ((1560 + 200 + 360 - 60) + (5290 - 3500))) <= 12, `two held over ${two.length * 4} px of 5290`);
+  assert.ok(two.every((x) => x < 1560 + 200 + 400 || x >= 5000 - 1200 - 300 - 4), 'none between storey 5 and the last stretch');
+  assert.equal(two.find((x) => x > 2500), 3500, 'the moon is asked for 300 px before it begins to show');
+  assert.equal(changes, 3, 'up: the night in, the twilight out, the moon in, and it is held at the door');
+  changes = 0;
+  climb(5290, 0);
+  assert.equal(changes, 2, 'down: the moon out, the twilight in (the night is still inside its 3 s at the foot, at this pace)');
+  assert.deepEqual([st.pair, st.two], [0, true]);
 });
 
 test('by height, what may not be laid: a mood with other trees, one mood twice, a passage too short, a stop over the top, lightBy with no row', () => {
