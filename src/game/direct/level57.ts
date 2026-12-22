@@ -192,12 +192,12 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
   // 5 THE TEA THEY HAD: over their cups; boughs that crumble, or the high road; and the pot they left, still steaming
   storey('5 the tea they had', 2200,
     [[0, 460, 0], [580, 960, 20], [1060, 1150, 50, 'c'], [1250, 1340, 60, 'c'], [1440, 1720, -10], [1845, 2200 + OUT, 0]],
-    [[855, 945, 155], [1000, 1090, 200], [1190, 1390, 200]],
+    [[650, 740, 155], [840, 950, 205], [1055, 1165, 205], [1265, 1390, 190]],
     (q) => ({
-      props: [{ kind: 'pot', x: q.x(790), floor: q.y(20) }, { kind: 'cup', x: q.x(1530), floor: q.y(-10) }],
+      props: [{ kind: 'pot', x: q.x(720), floor: q.y(20) }, { kind: 'cup', x: q.x(1530), floor: q.y(-10) }],
       sleepers: [{ x: q.x(1645), floor: q.y(-10), face: q.back }],
       steam: [{ x: q.x(2100), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}) }],
-      petals: [...q.pet([520], 90), ...q.hi([970], 100), ...q.hi([1140], 100), ...q.hi([1290], 60), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
+      petals: [...q.pet([520], 90), ...q.hi([790], 110), ...q.hi([1000], 100), ...q.hi([1215], 100), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
       flags: q.flag(280, 1480),
     }));
 
