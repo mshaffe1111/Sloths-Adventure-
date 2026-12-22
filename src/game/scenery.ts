@@ -1967,6 +1967,8 @@ interface Fitted {
   edge?: { x: number; cv: HTMLCanvasElement };
   /** the first whole row of the sky, carried on up to the top of the view on a screen taller than it */
   sky0: number;
+  /** the light's frame it was last stamped on (setLightBackdrop's `n`) */
+  used?: number;
 }
 const fits = new WeakMap<Layer, Fitted[]>();
 /** a fit's pictures (itself, its foot, its soft edge) let go now, not whenever the collector gets to them */
@@ -2189,6 +2191,7 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   // ('old': the newest fit of another size, same grade)
   if (!f && list) for (const x of list) if (x.grade === fitGrade && x.sky === !!sky) f = x;
   if (!f) return;
+  if (light) f.used = light.n;
   const r0 = (dh * k) / f.d;
   const r = Math.abs(r0 - 1) < 1e-9 ? 1 : r0;
   const cv = f.cv;
@@ -2402,6 +2405,8 @@ let light: { world: number; pair: LightBackdrop; k: number; n: number } | null =
 const LIGHT_STEP = 0.02;
 /** a set asked for in play is not on screen yet: its fits (a full-size resample each) are made a slice (FIT_SLICES) every this many frames */
 const FIT_EVERY = 2;
+/** a fit not stamped for this many frames is spare while two sets are held (2 s) */
+const SPARE_FRAMES = 60;
 /** a pair's two sets by the stop they begin at (a level can come back to a light it had) */
 const lightIds = (p: LightBackdrop): [string, string] => { const a = `${p.a}@${p.xA}`; return [a, p.xB === null ? a : `${p.b}@${p.xB}`]; };
 function holdLight(world: number, pair: LightBackdrop, k: number, n: number): void {
@@ -2435,6 +2440,9 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
   } else light.pair = want;
   const p = light.pair, a = setNamed(p.a), b = p.b === p.a ? a : setNamed(p.b);
   if (!a && !b) return;
+  // (two sets held is the most a level ever holds: meanwhile a strip keeps the one size it is drawn at, not the lighter quality steps' too,
+  //  about 23 MB; a step then shows it scaled while the new size is made in slices)
+  if (p.xB !== null && light.n % SPARE_FRAMES === 0) for (const q of [a, b]) if (q) for (const im of [q.far, q.mid, q.near]) if (im) spareFits(im, light.n);
   // (one of them still on its way: the other stays)
   if (!b) to = 0;
   else if (!a) to = 1;
@@ -2449,6 +2457,13 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
 /** a set's strips all have a fit to stamp */
 const lightFits = (s: PaintedSet): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.length);
+/** let go of a strip's fits not stamped lately, while one that was is there */
+function spareFits(im: Layer, n: number): void {
+  const list = fits.get(im), live = list?.filter((f) => f.used !== undefined && n - f.used < SPARE_FRAMES);
+  if (!list || !live!.length || live!.length === list.length) return;
+  for (const f of list) if (!live!.includes(f)) freeFit(f);
+  fits.set(im, live!);
+}
 function freeFits(im: Layer): void {
   for (const f of fits.get(im) ?? []) freeFit(f);
   if (going?.img === im) dropGoing();
