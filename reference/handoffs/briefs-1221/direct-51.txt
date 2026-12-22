@@ -5,7 +5,7 @@ output. A still or log is pushed before you name it. The lead's messages reach y
 checkpoint and before every run longer than 5 minutes. Every commit subject carries [skip ci]. Stop only programs you started. The "laws"
 your start text prints and main's CLAUDE.md were retired 12-03: the rules are reference/RULES.md (below).
 
-BASE AND BRANCH: release-0.10.17 (20e14f0a8a9fc5af2d59ee1ff422ef419906272e; once Matt has merged it, main's merge of it) with 5-1's
+BASE AND BRANCH: main db5991b365c2410e8af774c5fe2ec930d96f5807 (0.10.17, merged by Matt 12-21 10:30 PM) with 5-1's
 frozen pieces, t-eng-w5base 8b4c8a2d01f2ab560a66e9d531752d6c837e1c88, merged in: one merge commit. The lead's read-only trial 12-21 found
 0 conflicts. `npx tsc --noEmit -p .` after it. Your branch: t-direct-51, pushed at your start line; push to no other. Two engine lines are
 NOT in your base on purpose (t-eng-spirefoot, t-eng-bots2): the release joins them.
@@ -67,7 +67,7 @@ THE BAR, on ONE final head:
  - Right after it is laid: the whole unit suite as deploy.yml runs it (6 shards, one after another), in the background, every red read
    before the bots finish; and the 402 files ENG-W5B could not reach (logs/touched-unreached-db9332a54.txt; many are the same files).
    gen2 bot files are slow (one runs over 25 minutes): start early, push the logs as each shard ends.
-   INHERITED means red on live main c5c433d56f36ddcdee1966c2099bbcf21e76e4c4, run alone, same name. Anything else is an OPEN FAULT.
+   INHERITED means red on live main db5991b365c2410e8af774c5fe2ec930d96f5807, run alone, same name. Anything else is an OPEN FAULT.
  - tsc; generalitycheck; layDirect's checks on 5-1, both settings; directLevel51.test.ts; registrycheck --stage 5-1; seedlist --check both.
  - castBots 5-1 seeds 1-40, both settings, fake input then `--input touch`: every tier to the exit, 0 lives lost, 0 strands, no run under
    2:00, every miss named with its x and beat. Sits named: a first-timer may sit on the preview bed, no one may be held anywhere else.

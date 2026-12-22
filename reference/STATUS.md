@@ -180,3 +180,5 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
   on, the rest listed not traced. NOT COVERED: Worlds 5 to 10 never checked for bare sides. NO HELPER IS RUNNING. The lead's joined run goes on.
 - 10:27 PM: MATT 10:26 PM: "Let's do a push." PR #94 OPENED, release-0.10.17 (20e14f0a8) to main, not a draft; HE merges it. After the merge: the three runs on the
   merge commit, the live title 0.10.17, the APK on Releases, the handoff doc.
+- 10:30 PM: MATT MERGED PR #94 (10:30 PM), merge db5991b365c2410e8af774c5fe2ec930d96f5807; its files are the release branch's exactly (empty diff), so his test link needs no
+  rebuild. Running: Publish 50963615280, APK 50963615159. New work starts from this main.
