@@ -95,6 +95,7 @@ import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
 // (ENG-W5D: the feast at bug size)
+import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
 import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
 
 export type Setting = 'normal' | 'easy';
@@ -702,6 +703,9 @@ export interface DirectLayout {
   /** UP IN THE CROWN (ENG-W5C; 5-7): from `from` px over the spawn's floor the forest floor behind fades to the view from up in the trees over
    *  the next `over` px (the world's crown strips, paintedBackdrops.ts w<world>crown-mid/near). Unset: as the stage's type has it */
   crown?: { from: number; over: number };
+  /** LESSONS TAKEN AS KNOWN (World 5; w5Kit.ts W5_TEACH's names: `known: ['soft']`): Dot never says them on this level, the piece itself is
+   *  as ever (5-8: "Soft makes you sleepy" came in the middle of a joke; ENG-W5D) */
+  known?: Array<keyof typeof W5_TEACH>;
   /** THE GLIDE-IN: the stage opens with him gliding in on the wind (ARRIVE, arriveFaults; engine.ts startArrive) */
   arrive?: 'glide';
   /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
@@ -1667,7 +1671,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const faultsRm = rooms ? roomFaults(rooms, { platforms, enemies, flags: checkpoints, waterY: L.waterY }, { width: L.width, height: L.height }) : [];
   if (faultsRm.length) throw new Error(`direct level ${config.id}: rooms: ${faultsRm.join('; ')}`);
   // ── /ENG-W5H ──
-  const w5Rows = { ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  const strange = (L.known ?? []).filter((k) => !(k in W5_TEACH));
+  if (strange.length) throw new Error(`direct level ${config.id}: known: no such lesson as ${strange.join(', ')} (w5Kit.ts W5_TEACH)`);
+  const w5Rows = { ...(L.known?.length ? { known: [...L.known] } : {}), ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   // (ENG-W5T: the Butler with his tray stands on a floor; and a line laid as a stage speaker's (the Butler's) has him near enough to be on the screen)
   if (trayButlers.length) Object.assign(w5Rows, { butlers: trayButlers });
   const faultsG = figureFaults(figures, platforms);
