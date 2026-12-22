@@ -134,21 +134,25 @@ function drawCoats(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView) {
 const stood0 = new WeakMap<object, Standing[]>();
 const standingsFor = (row: FeastPlay['row']): Standing[] => { let c = stood0.get(row); if (!c) stood0.set(row, (c = standings(row))); return c; };
 /** the tablecloth's folds from `top` down over x0..x1, sinking into the dusk */
-function folds(ctx: CanvasRenderingContext2D, x0: number, x1: number, top: number, v: FeastView) {
+const CLOTH = ['clothFace', 'clothFaceB', 'clothFaceC'] as const;
+function folds(ctx: CanvasRenderingContext2D, x0: number, x1: number, top: number, v: FeastView, cloth: number) {
   const [w, h] = FEAST_FRAMES.clothFace, a = Math.max(x0, v.x0), b = Math.min(x1, v.x1), c = Math.max(top, v.y0), d = Math.min(top + h, v.y1);
   if (b <= a) return;
   if (d > c) for (let i = Math.floor(a / w); i * w < b; i++) {
     const p = Math.max(a, i * w), q = Math.min(b, (i + 1) * w);
-    if (q > p) drawFeast(ctx, 'clothFace', p, c, q - p, d - c, { u0: p / w - i, u1: q / w - i, v0: (c - top) / h, v1: (d - top) / h });
+    if (q > p) drawFeast(ctx, CLOTH[cloth], p, c, q - p, d - c, { u0: p / w - i, u1: q / w - i, v0: (c - top) / h, v1: (d - top) / h });
   }
   if (top + h < v.y1) { ctx.fillStyle = DUSK; ctx.fillRect(a, Math.max(v.y0, top + h - 1), b - a, v.y1 - Math.max(v.y0, top + h - 1)); }
 }
-/** a china plate under a cake's foot, from a to b, cut from the painted one: its two ends where no other cake stands against it, the rest drawn out between */
+/** a china plate under a cake's foot, from a to b, cut from the painted one: its two ends where no other cake stands against it, its middle over and over between */
 const PLATE = { out: 30, foot: 45 } as const;
 function plate(ctx: CanvasRenderingContext2D, a: number, b: number, foot: number, left: boolean, right: boolean) {
   const [w, h] = FEAST_FRAMES.plateL, x0 = left ? a - PLATE.out : a, x1 = right ? b + PLATE.out : b, y = foot - PLATE.foot;
   const l = left ? Math.min(w, (x1 - x0) / 2) : 0, r = right ? Math.min(w, (x1 - x0) / 2) : 0;
-  if (x1 - x0 - l - r > 0) drawFeast(ctx, 'plateM', x0 + l - 0.5, y, x1 - x0 - l - r + 1, h);
+  drawFeast(ctx, 'plateShade', x0 + (left ? 8 : 0), foot + 4, x1 - x0 - (left ? 8 : 0) - (right ? 8 : 0), 32);
+  // (its middle turn about, an odd number of times: each piece's rim runs on into the next one's, and into the ends')
+  const mid = x1 - x0 - l - r, n = Math.max(1, 2 * Math.round((mid / FEAST_FRAMES.plateM[0] - 1) / 2) + 1), mw = mid / n;
+  if (mid > 0) for (let i = 0; i < n; i++) drawFeast(ctx, 'plateM', x0 + l + i * mw - 0.5, y, mw + 1, h, { flip: i % 2 === 1 });
   if (l) drawFeast(ctx, 'plateL', x0, y, l, h);
   if (r) drawFeast(ctx, 'plateR', x1 - r, y, r, h);
 }
@@ -185,13 +189,13 @@ function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): v
   for (const r of f.row.icing) {
     const m = pathOf(r), x0 = Math.max(m.x0, v.x0), x1 = Math.min(m.x1, v.x1);
     if (x1 <= x0) continue;
-    const S = 48;
+    const S = 48, cloth = tablesFor(f.row).find((t) => Math.abs(t.x1 - m.x0) < 1)?.cloth ?? 0;
     for (let x = m.x0 + Math.floor((x0 - m.x0) / S) * S; x < x1; x += S) {
       const z = Math.min(x + S, m.x1), ya = mossY(m, x) + CAKE.deep, k = (mossY(m, z) + CAKE.deep - ya) / (z - x), [, fh] = FEAST_FRAMES.clothFace, [fw] = FEAST_FRAMES.clothFace, u0 = (((x % fw) + fw) % fw) / fw, ph = FEAST_FRAMES.plateM[1];
       ctx.save();
       ctx.transform(1, k, 0, 1, x, ya);
       if (ya + fh < v.y1 + 60) { ctx.fillStyle = DUSK; ctx.fillRect(0, fh - 1, z - x + 0.6, v.y1 + 200 - ya); }
-      drawFeast(ctx, 'clothFace', 0, 0, z - x + 0.6, fh, { u0, u1: Math.min(1, u0 + (z - x) / fw) });
+      drawFeast(ctx, CLOTH[cloth], 0, 0, z - x + 0.6, fh, { u0, u1: Math.min(1, u0 + (z - x) / fw) });
       drawFeast(ctx, 'plateM', 0, -PLATE.foot, z - x + 0.6, ph);
       ctx.restore();
     }
@@ -199,7 +203,7 @@ function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): v
   // every table, the lowest first: its cloth's folds, a free side rolling away into shadow, then its lace
   for (const t of tablesFor(f.row)) if (t.x1 + 60 > v.x0 && t.x0 - 60 < v.x1 && t.y < v.y1 + EDGE.cloth) {
     const a = t.x0 - t.left.out * 0.6, b = t.x1 + t.right.out * 0.6, top = t.y + 6, [hw] = FEAST_FRAMES.hem;
-    folds(ctx, a, b, top, v);
+    folds(ctx, a, b, top, v, t.cloth);
     for (const [e, x, flip] of [[t.left, a, false], [t.right, b - hw, true]] as const) {
       const y0 = Math.max(top, e.side), y1 = Math.min(v.y1, top + FEAST_FRAMES.clothFace[1] * 0.8);
       if (y1 > y0 + 4) drawFeast(ctx, 'hem', x, y0, hw, y1 - y0, { flip });

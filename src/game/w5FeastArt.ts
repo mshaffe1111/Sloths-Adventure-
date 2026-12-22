@@ -7,7 +7,7 @@ import { KIT_ART } from './puzzleAtlasData.ts';
 import { kitSheet } from './puzzleArt.ts';
 import { w5Sheet } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
-import { bakeCrumbs, bakeFolds, bakeHem } from './w5FeastTable.ts';
+import { bakeCrumbs, bakeFolds, bakeHem, bakePlateShade, CLOTHS } from './w5FeastTable.ts';
 import { bakeIcing, bakeIcingEnd, bakeIcingWall, bakeSide, ICING } from './w5FeastIcing.ts';
 import { peekPainted, shownStem } from './paintedBackdrops.ts';
 
@@ -22,7 +22,7 @@ export const FEAST_FRAMES = {
   cookie: [130, 40], cookieCrack1: [130, 40], cookieCrack2: [130, 40], crumbA: [14, 14], crumbB: [14, 14], crumbC: [14, 14],
   icingTop: [ICING.w, ICING.h], icingEnd: [64, 108], icingEndLong: [64, 108], icingWall: [64, 108], cakeSide: [26, 240], icingBody: [1024, 480],
   plateL: [66, 67], plateM: [60, 67], plateR: [66, 67], hem: [16, 64], crumbs: [56, 16], clothEnd: [132, 88], beetleA: [120, 78], beetleB: [120, 78], cakeA: [72, 74], cakeB: [72, 74], cakeC: [72, 74],
-  ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [44, 70], clothTop: [560, 88], clothFace: [768, 512],
+  ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [44, 70], clothTop: [560, 88], clothFace: [768, 512], clothFaceB: [768, 512], clothFaceC: [768, 512], plateShade: [96, 32],
   farFork: [82, 184], farSpoon: [88, 172], farTeapot: [186, 141], farCup: [134, 101], farCakes: [178, 152], farPlate: [196, 111], farTable: [560, 88],
 } as const;
 export type FeastFrame = keyof typeof FEAST_FRAMES;
@@ -41,7 +41,7 @@ function bakeCake(g: CanvasRenderingContext2D, img: HTMLImageElement): void {
   const [W, H] = FEAST_FRAMES.icingBody, S = W5_FRAMES.cakeSponge, C = W5_FRAMES.cakeCherry;
   const TEX = { sponge: at(S.x + 50, S.y + 139, 50, 9), light: at(S.x + 50, S.y + 109, 50, 6), cream: at(S.x + 50, S.y + 122, 50, 6), jam: at(C.x + 51, C.y + 84, 28, 5) };
   // (what, how thick): the tile's whole height between them, so its foot meets its top
-  const LAY: Array<[keyof typeof TEX, number]> = [['sponge', 84], ['cream', 20], ['light', 58], ['jam', 13], ['cream', 26], ['sponge', 100], ['jam', 18], ['light', 62], ['cream', 30], ['sponge', 54], ['cream', 15]];
+  const LAY: Array<[keyof typeof TEX, number]> = [['sponge', 82], ['cream', 22], ['light', 54], ['jam', 18], ['cream', 26], ['sponge', 96], ['jam', 20], ['light', 58], ['cream', 30], ['sponge', 50], ['cream', 24]];
   // (an edge's wave: whole turns across the tile, so its two ends meet)
   const wave = (i: number, x: number) => { const u = (x / W) * 2 * Math.PI; return 5 * Math.sin(u + i * 2.1) + 3.4 * Math.sin(2 * u + i * 4.7) + 2.2 * Math.sin(5 * u + i * 1.3) + 1.2 * Math.sin(9 * u + i * 3.9); };
   const edge = (i: number, y: number) => { for (let x = 0; x <= W; x += 8) g.lineTo(x, y + wave(i, x)); };
@@ -97,7 +97,9 @@ const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, 
   beetleA: { from: inKit('b15') }, beetleB: { from: inKit('b16') },
   cakeA: { from: in5('cakeSponge') }, cakeB: { from: in5('cakeCherry') }, cakeC: { from: in5('cupcake2') },
   ribbonBow: { from: in5('orchidPink') }, ribbonMid: { from: in5('silkSheet', at(58, 60, 70, 130)) }, ribbonTail: { from: in5('silkSheet', at(48, 170, 70, 90)) },
-  clothTop: { from: in5('doilyLong', at(150, 2, 317, 106)), tile: [2, 1] }, clothFace: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK), res: 0.75 },
+  clothTop: { from: in5('doilyLong', at(150, 2, 317, 106)), tile: [2, 1] }, clothFace: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK, CLOTHS[0]), res: 0.75 },
+  clothFaceB: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK, CLOTHS[1]), res: 0.75 }, clothFaceC: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK, CLOTHS[2]), res: 0.75 },
+  plateShade: { from: in5('cakeTier2'), bake: (g) => bakePlateShade(g, 96, 32) },
   farFork: { from: in5('lantern2'), haze: true }, farSpoon: { from: in5('lantern'), haze: true }, farTeapot: { from: in5('teapot2'), haze: true },
   farCup: { from: in5('teacup2'), haze: true }, farCakes: { from: in5('cakeTier2'), haze: true }, farPlate: { from: in5('cakePlate2'), haze: true }, farTable: { from: in5('doilyLong', at(150, 2, 317, 106)), tile: [2, 1], haze: true, deep: 0.74 },
 };
@@ -121,27 +123,6 @@ function haze(g: CanvasRenderingContext2D, cv: HTMLCanvasElement, far: HTMLImage
   g.globalCompositeOperation = 'source-atop';
   g.globalAlpha = deep;
   g.drawImage(from, 0, 0, 1, 1, 0, 0, cv.width, cv.height);
-}
-
-/**
- * THE SHADE IN A RECESS (the lead, 12-22: its back wall was a flat grey-brown box): a warm brown-violet dusk over the wall's own picture,
- * deepest just under the lip and softly at its two sides, lighter lower. Baked once, small, and stretched over each recess: one picture where
- * the flat fill was
- */
-let shadePic: HTMLCanvasElement | null = null;
-export function recessShade(): HTMLCanvasElement | null {
-  if (shadePic || typeof document === 'undefined') return shadePic;
-  const cv = document.createElement('canvas'), N = 64;
-  cv.width = cv.height = N;
-  const g = cv.getContext('2d');
-  if (!g) return null;
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    const v = j / (N - 1), side = Math.min(i, N - 1 - i) / (N / 2);
-    const lip = Math.pow(1 - v, 1.7), edge = Math.pow(Math.max(0, 1 - side * 2.6), 2);
-    g.fillStyle = `rgba(${Math.round(52 - 14 * lip)}, ${Math.round(24 - 8 * lip)}, ${Math.round(40 - 4 * lip)}, ${(0.3 + 0.5 * lip + 0.16 * edge * (1 - lip)).toFixed(3)})`;
-    g.fillRect(i, j, 1, 1);
-  }
-  return (shadePic = cv);
 }
 
 /** start the sheets loading; true once the stand-ins' two are in */
@@ -183,30 +164,6 @@ export function feastPic(n: FeastFrame): Pic | null {
   const pic: Pic = { img: cv, x: 0, y: 0, w: cv.width, h: cv.height, painted: !!f };
   baked.set(n, pic);
   return pic;
-}
-
-const misted = new Map<FeastFrame, { of: CanvasImageSource; pic: HTMLCanvasElement }>();
-/** a far thing's picture with its foot gone into the haze: its lowest part fades out (baked once from its tinted one, again under another sky) */
-export function mistedPic(n: FeastFrame): HTMLCanvasElement | null {
-  const p = feastPic(n);
-  if (!p || typeof document === 'undefined') return null;
-  const had = misted.get(n);
-  if (had && had.of === p.img) return had.pic;
-  const cv = document.createElement('canvas');
-  cv.width = p.w;
-  cv.height = p.h;
-  const g = cv.getContext('2d');
-  if (!g) return null;
-  g.drawImage(p.img, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h);
-  g.globalCompositeOperation = 'destination-out';
-  const f = g.createLinearGradient(0, p.h * 0.6, 0, p.h * 0.97);
-  f.addColorStop(0, 'rgba(0,0,0,0)');
-  f.addColorStop(0.5, 'rgba(0,0,0,0.45)');
-  f.addColorStop(1, 'rgba(0,0,0,1)');
-  g.fillStyle = f;
-  g.fillRect(0, p.h * 0.6, p.w, p.h * 0.4);
-  misted.set(n, { of: p.img, pic: cv });
-  return cv;
 }
 
 /** draw a frame in the box x0, y0, w, h (world px); `u0`, `u1`: only that share of its width (0..1), `v0`, `v1` of its height, the box being the share's. False until

@@ -6,7 +6,7 @@
 import type { FeastRow } from './w5Feast.ts';
 
 /** how deep a cake is at the least, how much deeper it may be where a lower table stands by it, and how near (px) */
-export const CAKE = { deep: 168, most: 430, near: 520, under: 64, same: 90 } as const;
+export const CAKE = { deep: 168, most: 430, near: 520, under: 64 } as const;
 export interface Standing { x0: number; x1: number; y: number; foot: number; /** its place in the row's cloths */ i: number; /** no other cake against it on that side (a slope going down from it is over its plate's end) */ left: boolean; right: boolean }
 
 const near = (a: number, b: number) => Math.abs(a - b) < 1;
@@ -26,13 +26,13 @@ export function standings(row: Pick<FeastRow, 'cloths' | 'icing'>): Standing[] {
       const by = run.filter((q) => !q.cake && q.a > p.a && q.x0 < p.x1 + CAKE.near && q.x1 > p.x0 - CAKE.near).map((q) => q.a);
       return Math.min(p.a + CAKE.most, Math.max(p.a + CAKE.deep, ...by));
     });
-    // (a cake against a lower one goes down past its top; two feet nearly level are one plate's)
+    // (a cake against a lower one goes down past its top; cakes against each other stand on one plate, the lowest one's)
     for (let pass = 0; pass < 3; pass++) for (let k = 0; k < run.length; k++) if (!Number.isNaN(foot[k])) for (const j of [k - 1, k + 1]) {
       const q = run[j];
       if (!q) continue;
       const top = j < k ? q.b : q.a;
       if (q.cake && top > run[k].a) foot[k] = Math.max(foot[k], top + CAKE.under);
-      if (!Number.isNaN(foot[j]) && Math.abs(foot[j] - foot[k]) < CAKE.same) foot[k] = Math.max(foot[k], foot[j]);
+      if (!Number.isNaN(foot[j])) foot[k] = Math.max(foot[k], foot[j]);
     }
     run.forEach((p, k) => { if (p.i >= 0 && p.cake) out.push({ x0: p.x0, x1: p.x1, y: p.a, foot: foot[k], i: p.i, left: !run[k - 1]?.cake, right: !run[k + 1]?.cake || run[k + 1].i < 0 }); });
   }
@@ -41,7 +41,7 @@ export function standings(row: Pick<FeastRow, 'cloths' | 'icing'>): Standing[] {
 
 /** one table under the feast: its cloth from x0 to x1 at y; at each end how far its round end reaches past it (0: it ends flat, against
  *  something that stands higher), and from which height down its side shows (Infinity: never, a higher table's cloth hangs before it) */
-export interface Table { x0: number; x1: number; y: number; left: TableEnd; right: TableEnd }
+export interface Table { x0: number; x1: number; y: number; left: TableEnd; right: TableEnd; /** which of the CLOTHS: never its neighbour's */ cloth: number }
 export interface TableEnd { out: number; side: number }
 export const TABLE = { least: 40, floor: 18, cake: 40 } as const;
 /** every table, the lowest first (a higher one's cloth hangs in front): floors of cloth and the cakes' feet, those level with each other one table */
@@ -53,29 +53,36 @@ export function tables(row: Pick<FeastRow, 'cloths' | 'icing'>, cakes: readonly 
     ...row.icing.map((r) => ({ x0: r.pts[0].x, x1: r.pts[r.pts.length - 1].x, y: NaN, ya: r.pts[0].y + CAKE.deep, yb: r.pts[r.pts.length - 1].y + CAKE.deep, a: r.pts[0].y, b: r.pts[r.pts.length - 1].y, cake: true })),
   ].sort((p, q) => p.x0 - q.x0);
   const out: Table[] = [];
-  let from = 0;
+  let from = 0, n = 0;
   const end = (p: P, q: P | undefined, k: 'a' | 'b'): TableEnd => {
     const out = p.cake ? TABLE.cake : TABLE.floor;
     if (!q) return { out, side: p.y };
     const foot = (k === 'a' ? q.ya : q.yb) ?? q.y;
-    // (beside a slope that starts from it the round end hangs on over the slope's own cloth)
-    return { out: q[k] - p.y > TABLE.least || (p.cake && q.ya !== undefined && k === 'a') ? out : 0, side: foot < p.y ? Infinity : q.cake && q[k] < p.y ? foot : p.y };
+    // (beside a slope that starts from it the round end hangs on over the slope's cloth, which is this same one)
+    return { out: q[k] - p.y > TABLE.least || (p.cake && q.ya !== undefined && k === 'a') ? out : 0, side: foot < p.y || (q.ya !== undefined && k === 'a') ? Infinity : q.cake && q[k] < p.y ? foot : p.y };
   };
   all.forEach((p, i) => {
     const q = all[i + 1], on = q && near(p.x1, q.x0) ? q : undefined, f = all[from], b = all[from - 1], by = b && near(b.x1, f.x0) ? b : undefined;
     if (on && Math.abs(on.y - p.y) < 8) return;
-    if (!Number.isNaN(p.y)) out.push({ x0: f.x0, x1: p.x1, y: f.y, left: end(f, by, 'b'), right: end(p, on, 'a') });
+    if (!Number.isNaN(p.y)) out.push({ x0: f.x0, x1: p.x1, y: f.y, left: end(f, by, 'b'), right: end(p, on, 'a'), cloth: n++ % CLOTHS.length });
     from = i + 1;
   });
   return out.sort((p, q) => q.y - p.y);
 }
 
+/** the cloths laid over the tables: its colour, its valleys' and its light's, how its folds go (each one's width, against the others) and how they bend */
+export const CLOTHS = [
+  { base: '#eee5da', valley: '126, 94, 92', light: '255, 252, 244', bend: 1, folds: [58, 34, 76, 46, 28, 66, 40, 88, 32, 54, 70, 38, 62, 76] },
+  { base: '#e6bfc0', valley: '142, 70, 92', light: '255, 236, 232', bend: 1.8, folds: [118, 40, 30, 96, 52, 134, 34, 44, 88, 28] },
+  { base: '#c3cbe2', valley: '82, 80, 128', light: '246, 248, 255', bend: 0.6, folds: [30, 42, 26, 36, 54, 24, 40, 30, 62, 28, 34, 46, 26, 38, 58, 30, 24, 44, 36, 28] },
+] as const;
 /** a cloth falling in folds, `w` across before it repeats, `h` down: every fold its own width and bend, darker toward its foot (a small picture: soft) */
-export function bakeFolds(g: CanvasRenderingContext2D, w: number, h: number, dusk: string): void {
-  g.fillStyle = '#e9e2dc';
+export function bakeFolds(g: CanvasRenderingContext2D, w: number, h: number, dusk: string, cloth: (typeof CLOTHS)[number]): void {
+  g.fillStyle = cloth.base;
   g.fillRect(0, 0, w, h);
-  const FOLDS = [58, 34, 76, 46, 28, 66, 40, 88, 32, 54, 70, 38, 62, 76], sum = FOLDS.reduce((a, b) => a + b, 0), k = w / sum;
-  const bend = (i: number, v: number) => (4 + (i % 3) * 3) * Math.sin(v * 2.2 + i * 1.7) * v;
+  const FOLDS: readonly number[] = cloth.folds, N0 = FOLDS.length, sum = FOLDS.reduce((a, b) => a + b, 0), k = w / sum, V = cloth.valley, H = cloth.light;
+  // (the last fold's far side is the first's near one: the tile meets itself)
+  const bend = (j: number, v: number, i = j % N0) => cloth.bend * (4 + (i % 3) * 3) * Math.sin(v * 2.2 + i * 1.7) * v;
   // (in thin slabs down, each fold's light and valley one smooth turn across it)
   // (48: whole pixels of the baked picture each, so no line shows between two)
   const N = 48, sh = h / N;
@@ -86,8 +93,8 @@ export function bakeFolds(g: CanvasRenderingContext2D, w: number, h: number, dus
       const W = f * k, x0 = x + bend(i, v), x1 = x + W + bend(i + 1, v), deep = 0.3 + 0.16 * ((i * 0.618) % 1);
       if (x1 > 0 && x0 < w) {
         const c = g.createLinearGradient(x0, 0, x1, 0);
-        c.addColorStop(0, `rgba(120, 92, 106, ${(deep * 0.75).toFixed(3)})`); c.addColorStop(0.1, 'rgba(255, 252, 246, 0.1)'); c.addColorStop(0.26, 'rgba(255, 253, 248, 0.62)'); c.addColorStop(0.45, 'rgba(255, 250, 244, 0.12)');
-        c.addColorStop(0.62, `rgba(132, 104, 116, ${(deep * 0.25).toFixed(3)})`); c.addColorStop(1, `rgba(120, 92, 106, ${deep.toFixed(3)})`);
+        c.addColorStop(0, `rgba(${V}, ${(deep * 0.75).toFixed(3)})`); c.addColorStop(0.1, `rgba(${H}, 0.1)`); c.addColorStop(0.26, `rgba(${H}, 0.62)`); c.addColorStop(0.45, `rgba(${H}, 0.12)`);
+        c.addColorStop(0.62, `rgba(${V}, ${(deep * 0.25).toFixed(3)})`); c.addColorStop(1, `rgba(${V}, ${deep.toFixed(3)})`);
         g.fillStyle = c;
         g.fillRect(x0, n * sh, x1 - x0, sh);
       }
@@ -109,6 +116,13 @@ export function bakeHem(g: CanvasRenderingContext2D, w: number, h: number): void
   c.addColorStop(0, 'rgba(84, 58, 66, 0.62)'); c.addColorStop(0.3, 'rgba(96, 70, 78, 0.26)'); c.addColorStop(1, 'rgba(96, 70, 78, 0)');
   g.fillStyle = c; g.fillRect(0, 0, w, h);
   g.fillStyle = 'rgba(74, 48, 52, 0.7)'; g.fillRect(0, 0, 1.5, h);
+}
+/** a plate's soft shadow on the cloth under it */
+export function bakePlateShade(g: CanvasRenderingContext2D, w: number, h: number): void {
+  g.scale(w / 2, h / 2);
+  const c = g.createRadialGradient(1, 1, 0.2, 1, 1, 1);
+  c.addColorStop(0, 'rgba(86, 52, 66, 0.55)'); c.addColorStop(0.6, 'rgba(86, 52, 66, 0.4)'); c.addColorStop(1, 'rgba(86, 52, 66, 0)');
+  g.fillStyle = c; g.fillRect(0, 0, 2, 2);
 }
 /** crumbs on a plate */
 export function bakeCrumbs(g: CanvasRenderingContext2D, w: number, h: number): void {

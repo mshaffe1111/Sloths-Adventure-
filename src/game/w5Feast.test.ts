@@ -4,7 +4,9 @@
  * Planted: every fault the maker names, one bad row each: it throws.
  */
 import './headlessDom.ts';
-import { drawFeastFar, drawFeastGround } from './w5FeastLook.ts';
+import { drawFeastFar, drawFeastGround, farShown } from './w5FeastLook.ts';
+import { CAKE, CLOTHS, standings, TABLE, tables } from './w5FeastTable.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { coatsOf, ICING, JOINS } from './w5FeastIcing.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,11 +14,12 @@ import { layDirect, type Beat, type DirectLayout } from './direct/lay.ts';
 import type { Platform } from './types.ts';
 import { cookieToyLayout, COOKIE_TOY, FEAST_ROW, feastToyLayout, FEAST_TOY, FEAST_TOYS, hillToyLayout, HILL_TOY, HILL_ROW, jellyToyLayout, JELLY_ROW, JELLY_TOY, RUN_ROW, RUN_TOY, runToyLayout, sniffToyLayout, SNIFF_TOY } from './direct/feastHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { generateAllLevels } from './worldsData.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PHYS } from './physics.ts';
 import {
-  FAR, farFoot, footGone, holesOf, type FeastRow, notchOf,
+  FAR, type FeastRow,
   BEETLE, COOKIE, CREAM, CUBE, DROP, DROP_STEERS, DROP_V, dropFaults, FEAST_TEACH, flyDrop, hopTime, JELLY, landJelly, newFeast, newJelly, PETAL_OVER, RUN, riseOf, shellTop, SNIFF, newSniff,
   stepJelly, stepSniff, swelling, throwFor, type SniffCake,
 } from './w5Feast.ts';
@@ -100,32 +103,56 @@ test('LET IT BREAK: every fall, from every spot on the cookie, clears the cliff 
   assert.match(dropFaults({ ...d, x1: d.x0 + 320 }).join(), /px from its ledge to the cliff/);
 });
 
-test('a far thing never hangs in the air: its foot is under the ground in front of it, everywhere the camera goes, and never jumps', () => {
-  const st = layDirect(threadFixtureLevel(FEAST_TOY), feastToyLayout('normal'), 'normal') as unknown as { proto: { w5: { feast: FeastRow } } };
-  const row = st.proto.w5.feast;
-  const ground = (x: number): number => {
-    const c = row.cloths.find((q) => x >= q.x0 && x <= q.x1);
-    if (c) return notchOf(c, row.cloths)?.top ?? c.y;
-    const p = row.icing[0].pts, i = p.findIndex((q) => q.x >= x);
-    return p[i - 1].y + ((p[i].y - p[i - 1].y) * (x - p[i - 1].x)) / (p[i].x - p[i - 1].x);
-  };
-  let most = 0, seen = 0;
-  for (const t of row.far) {
-    const w = t.h * (t.kind === 'teapot' ? 1.24 : t.kind === 'cakes' ? 0.75 : 0.24);
-    let was = NaN;
-    for (let cx = 300; cx < FEAST_ROW.width - 300; cx += 10) {
-      const x = cx + (t.x - cx) * FAR.par, y = farFoot(row, x, w, t.y);
-      // (its middle is where its foot is)
-      assert.ok(y > ground(x), `the ${t.kind} at camera ${cx}: its foot at ${y.toFixed(0)}, the ground in front of it at ${ground(x).toFixed(0)}`);
-      if (!Number.isNaN(was)) most = Math.max(most, Math.abs(y - was));
-      was = y;
-      seen++;
+test('a far thing never hangs in the air and is never cut off: each stands whole on the far table, everywhere the camera goes, drops too, and moves at one pace', () => {
+  for (const [id, lay] of [[FEAST_TOY, feastToyLayout('normal')], [RUN_TOY, runToyLayout('normal')]] as const) {
+    const { row } = { row: (layDirect(threadFixtureLevel(id), lay, 'normal') as unknown as { proto: { w5: { feast: FeastRow } } }).proto.w5.feast };
+    assert.ok(row.far.length > 0);
+    for (const [vw, vh] of [[620, 1340], [1500, 700]]) {
+      let was: ReturnType<typeof farShown> = [], seen = 0;
+      for (let x = 0; x < lay.width - vw; x += 10) {
+        const v = { x0: x, x1: x + vw, y0: 200, y1: 200 + vh }, now = farShown(row, v), top = v.y0 + vh * FAR.line;
+        assert.ok(now.length > 0, `${id}: nothing far off at ${x}`);
+        for (const f of now) {
+          assert.ok(Math.abs(f.y0 + f.h - top - FAR.sit) < 0.01, `${id} at ${x}: a ${f.n}'s foot ${(f.y0 + f.h - top).toFixed(1)} from the table's edge`);
+          assert.ok(f.y0 > v.y0, `${id} at ${x}: a ${f.n} cut off by the top of the view`);
+          // (on the screen it goes back by FAR.par of the way he comes on, never a jump)
+          const b = was.find((q) => q.n === f.n && q.w === f.w && Math.abs(q.x + 10 * (1 - FAR.par) - f.x) < 0.01);
+          if (was.length && f.x > v.x0 + 120 && f.x < v.x1 - 120) assert.ok(b, `${id} at ${x}: a ${f.n} from nowhere`);
+          seen++;
+        }
+        was = now;
+      }
+      assert.ok(seen > 400);
     }
   }
-  assert.ok(most < 14 && seen > 1000, `at most ${most.toFixed(1)} px for 10 px of the way`);
-  // planted: stood where the row says, the cake hangs over the slope
-  const t = row.far.find((q) => q.kind === 'cakes')!, x = 3300 + (t.x - 3300) * FAR.par;
-  assert.ok(t.y < ground(x + 150), 'planted (its own floor): in the air over the slope');
+});
+
+test('what the feast stands on: a cake is a few layers deep, its foot on a table by it, one plate under cakes against each other; no table under a floor of his is drawn over a bough', () => {
+  const cake = (x0: number, x1: number, y: number, c = true) => ({ x0, x1, y, bottom: 900, ...(c ? { cake: true as const } : {}) });
+  // (over a drop: CAKE.deep; by a lower table: down to it; a stair of two: one foot, under both)
+  assert.deepEqual(standings({ cloths: [cake(0, 200, 300)], icing: [] }).map((s) => [s.foot, s.left, s.right]), [[300 + CAKE.deep, true, true]]);
+  assert.equal(standings({ cloths: [cake(0, 200, 300), cake(200, 600, 520, false)], icing: [] })[0].foot, 520);
+  const [a, b] = standings({ cloths: [cake(0, 200, 300), cake(200, 400, 420)], icing: [] });
+  assert.deepEqual([a.foot === b.foot, a.foot >= 420 + CAKE.under, a.right, b.left], [true, true, false, false]);
+  let cakes = 0, looked = 0;
+  const levels = generateAllLevels();
+  for (const l of Object.values(DIRECT_LEVELS)) for (const o of l.layouts) for (const s of ['normal', 'easy'] as const) {
+    if (!o[s].beats.some((q) => q.cloths?.length)) continue;
+    const own = levels.find((q) => q.id === l.id), st = layDirect(own ? { ...own, unlocked: true } : threadFixtureLevel(l.id), o[s], s) as unknown as { platforms: Platform[]; proto: { w5: { feast: FeastRow } } }, row = st.proto.w5.feast;
+    const on = standings(row), laid = tables(row, on);
+    for (const c of on) { cakes++; assert.ok(c.foot - c.y >= CAKE.deep, `${l.id} ${s}: the cake at ${c.x0} is ${c.foot - c.y} deep`); }
+    // (neighbours never in the same cloth, and every floor of cloth has its table at its own height)
+    const across = [...laid].sort((p, q) => p.x0 - q.x0);
+    across.forEach((t, i) => { if (i) assert.notEqual(t.cloth, across[i - 1].cloth, `${l.id} ${s} at ${t.x0}`); assert.ok(t.cloth < CLOTHS.length); });
+    for (const c of row.cloths) if (!c.cake) assert.ok(laid.some((t) => t.x0 <= c.x0 && t.x1 >= c.x1 && Math.abs(t.y - c.y) < 8), `${l.id} ${s}: no table at ${c.x0}`);
+    // (5-3's boughs over the hollow at 2240 to 2730: once hidden; a table's round end may reach TABLE.cake over a floor's end, no more)
+    for (const p of st.platforms) {
+      if (p.type !== 'solid' || row.cloths.some((c) => p.x < c.x1 && p.x + p.width > c.x0 && Math.abs(c.y - p.y) < 8)) continue;
+      looked++;
+      for (const t of laid) assert.ok(!(t.y < p.y + 20 && t.x0 - t.left.out + TABLE.cake < p.x + p.width && t.x1 + t.right.out - TABLE.cake > p.x) || row.cloths.some((c) => c.y <= p.y && c.x0 < p.x + p.width && c.x1 > p.x), `${l.id} ${s}: the table at ${t.x0} hides the floor at ${p.x}`);
+    }
+  }
+  assert.ok(cakes > 60 && looked > 10, `${cakes} cakes, ${looked} floors`);
 });
 
 test('the level check passes all five toys, both settings', () => {
@@ -211,39 +238,6 @@ test('planted: a cookie run over a real drop, laid wrong each way, and the maker
   no({ flag: 300 }, /no flag/);
 });
 
-test('the horizon stays: by a real drop a far thing stands where it stood, on the ledges beside it (the lead, 12-22: sunk there, half of 5-3 had no feast behind it)', () => {
-  const st = layDirect(threadFixtureLevel(RUN_TOY), runToyLayout('normal'), 'normal') as unknown as { platforms: Platform[]; proto: { w5: { feast: FeastRow } } };
-  const row = st.proto.w5.feast, holes = holesOf(st.platforms, row.icing), hole = { x0: RUN_ROW.edge, x1: RUN_ROW.edge + 2 * RUN_ROW.side + 3 * COOKIE.w + 2 * RUN_ROW.apart };
-  assert.deepEqual(holes, [hole], 'the level knows its real drop');
-  assert.deepEqual(holesOf((layDirect(threadFixtureLevel(RUN_TOY), runToyLayout('easy'), 'easy') as unknown as typeof st).platforms, []), [], 'Easy has a floor there');
-  const feastToy = layDirect(threadFixtureLevel(FEAST_TOY), feastToyLayout('normal'), 'normal') as unknown as typeof st;
-  assert.deepEqual(holesOf(feastToy.platforms, feastToy.proto.w5.feast.icing), [], 'an icing slope is no hole');
-  assert.ok(row.far.length === 2);
-  let seen = 0;
-  for (const t of row.far) {
-    const w = t.h * (t.kind === 'teapot' ? 1.24 : 0.24);
-    for (let cx = 300; cx < RUN_ROW.width - 300; cx += 10) {
-      const y = farFoot(row, cx + (t.x - cx) * FAR.par, w, t.y);
-      assert.ok(y >= RUN_ROW.near && y <= RUN_ROW.near + RUN_ROW.up + 2 * FAR.sink, `the ${t.kind} at camera ${cx}: its foot at ${y.toFixed(0)}, off the ledges`);
-      seen++;
-    }
-  }
-  assert.ok(seen > 400);
-});
-
-test("a far thing's foot melts away only where one real drop takes most of what it stands on", () => {
-  const w = 320, wide = [{ x0: 1000, x1: 1604 }], narrow = Array.from({ length: 6 }, (_, i) => ({ x0: 1000 + i * 260, x1: 1090 + i * 260 }));
-  assert.equal(footGone(1300, w, wide), 1, 'in the middle of the wide one');
-  assert.equal(footGone(600, w, wide), 0);
-  assert.equal(footGone(1000, w, wide), 0, 'half over its edge: it stands on the ledge');
-  for (let x = 800; x < 2800; x += 10) assert.equal(footGone(x, w, narrow), 0, `narrow ones (5-3 has 28), at ${x}`);
-  assert.equal(footGone(1090, w, [{ x0: 1000, x1: 1186 }]), 0, 'a 186 px one');
-  let most = 0;
-  for (let x = 700; x < 1900; x += 10) most = Math.max(most, Math.abs(footGone(x + 10, w, wide) - footGone(x, w, wide)));
-  assert.ok(most < 0.2, `softly: ${most.toFixed(2)} for 10 px`);
-  assert.equal(footGone(1300, w, []), 0);
-});
-
 test('the icing: one coat over cakes and slopes that meet at one height, each end round where the cake ends, whole drips between', () => {
   const cake = (x0: number, x1: number, y: number, c = true) => ({ x0, x1, y, bottom: 900, ...(c ? { cake: true as const } : {}) });
   const slope = { pts: [{ x: 430, y: 300 }, { x: 800, y: 700 }, { x: 1000, y: 700 }] };
@@ -253,7 +247,7 @@ test('the icing: one coat over cakes and slopes that meet at one height, each en
   assert.equal(coatsOf({ cloths: [cake(100, 430, 260)], icing: [slope] }).length, 2, 'a step: two coats');
   // (up against something higher it runs to it, and the higher one's end hangs over: a bare side only as deep as the step)
   const [hi, lo] = coatsOf({ cloths: [cake(0, 400, 200), cake(400, 800, 300)], icing: [] });
-  assert.deepEqual([hi.right!.drop, lo.left, lo.right!.drop], [100, null, Infinity]);
+  assert.deepEqual([hi.right!.drop, lo.left!.wall, lo.left!.drop, lo.right!.drop], [100, true, 0, Infinity], 'the lower one turns up round against the wall, no square stub');
   // (every width: both ends in whole, the drips between them never drawn out or in by more than a third, and they meet the ends at an arch)
   const join = (u: number) => Math.min(...JOINS.map((j) => { const d = (((u - j) % ICING.w) + ICING.w) % ICING.w; return Math.min(d, ICING.w - d); }));
   for (let w = 60; w <= 1500; w += 7) for (const x of [0, 333, 9100]) {
@@ -266,7 +260,7 @@ test('the icing: one coat over cakes and slopes that meet at one height, each en
 });
 
 test("the ground and the far things are drawn enlarged with 'low' smoothing, and the canvas gets its own back (5-3's frame, 12-22)", () => {
-  const f = { row: { cloths: [{ x0: 0, x1: 900, y: 300, bottom: 900, cake: true }], icing: [{ pts: [{ x: 900, y: 300 }, { x: 1300, y: 500 }] }], far: [{ kind: 'cup', x: 500, y: 300, h: 460 }] }, holes: [] };
+  const f = { row: { cloths: [{ x0: 0, x1: 900, y: 300, bottom: 900, cake: true }], icing: [{ pts: [{ x: 900, y: 300 }, { x: 1300, y: 500 }] }], far: [{ kind: 'cup', x: 500, y: 300, h: 460 }] } };
   for (const draw of [drawFeastFar, drawFeastGround]) {
     const set: string[] = [], during: string[] = [];
     let q = 'high';

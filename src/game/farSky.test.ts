@@ -59,12 +59,13 @@ for (const { id, i, o } of withFar) test(`${id} layout ${i + 1}: a far thing on 
   }
 });
 
-test('planted: a feast with things all along is clean; one taken out of the middle, or all of them, is RED', () => {
+test('a feast with things all along is clean, and so is one with a gap in its row (the table is laid between); planted, no table at all: RED', () => {
   const base = FEAST_TOYS[FEAST_TOY]('normal');
   const y = base.spawn.floor, all = Array.from({ length: Math.ceil(base.width / 700) + 1 }, (_, i) => ({ kind: 'cakes' as const, x: i * 700, floor: y, h: 480 }));
   const having = (far: typeof all): DirectLayout => ({ ...base, beats: base.beats.map((b, i) => ({ ...b, farTable: i ? [] : far })) });
   assert.deepEqual(bareSky(FEAST_TOY, having(all), 'normal').bare, []);
+  // (since the far table, 12-22 evening: a wide gap between the row's own is laid with small things, so it is no longer bare)
   const mid = base.width / 2;
-  assert.ok(bareSky(FEAST_TOY, having(all.filter((f) => Math.abs(f.x - mid) > 2600)), 'normal').bare.length > 0);
+  assert.deepEqual(bareSky(FEAST_TOY, having(all.filter((f) => Math.abs(f.x - mid) > 2600)), 'normal').bare, []);
   assert.ok(bareSky(FEAST_TOY, having([]), 'normal').bare.length > 0);
 });
