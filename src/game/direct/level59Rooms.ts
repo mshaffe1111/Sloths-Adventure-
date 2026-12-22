@@ -59,7 +59,7 @@ const cloth: MakeRoom = (a) => ({
 /** 6 THIRSTY: the butler pours where he was; petals either side of the flower, so each pour is his own run past it. The bloom throws him up to the
  *  ledge, and he goes on up through the floor above */
 const thirsty: MakeRoom = (a) => ({
-  name: '6 thirsty', rise: 230, top: 334, low: 10,
+  name: '6 thirsty', rise: 230, top: 334, low: 10, up: true,
   beat: row({
     floors: [shelf(a, 0, 360, 0), slab(a, 360, 440, 230, 254)],
     butlers2: [{ kind: 'pour', x0: a.x(170), x1: a.x(310), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'late' }],

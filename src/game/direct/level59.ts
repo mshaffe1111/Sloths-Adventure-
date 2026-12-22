@@ -13,7 +13,7 @@ import { ROOM } from '../w5Rooms.ts';
 type Pt = { x: number; y: number };
 /** a place in a room: `dx` px from its left side, `up` px over its door's floor */
 export type At = { x: (dx: number) => number; y: (up: number) => number };
-export interface Made { name: string; /** how far its door out is over its door in */ rise: number; /** the box over and under the door's floor */ top: number; low: number; door?: number; sit?: 'wiggle'; /** he comes in at the right and goes out at the left */ left?: true; /** its way-out ledge goes this far on into the next room, as that room's near floor */ over?: number; beat: Partial<Beat> }
+export interface Made { name: string; /** how far its door out is over its door in */ rise: number; /** the box over and under the door's floor */ top: number; low: number; door?: number; sit?: 'wiggle'; /** he leaves by the top: up from its last floor through the thin floor over it (both sides stay shut) */ up?: true; /** he comes in at the right and goes out at the left */ left?: true; /** its way-out ledge goes this far on into the next room, as that room's near floor */ over?: number; beat: Partial<Beat> }
 /** `near`: it lays its own near floor (false: the room before has laid it) */
 export type MakeRoom = (a: At, s: Setting, near: boolean) => Made;
 
@@ -86,7 +86,7 @@ export function build59(s: Setting, only?: readonly string[], pieces: Record<str
     near = !r.over;
     beats.push({
       name: r.name, x0, x1, ...r.beat,
-      rooms: [{ id, x0, x1, top: a.y(r.top), bottom: a.y(-r.low), door: { x: a.x(r.door ?? 30), floor: floorY }, out: { x: r.left ? x0 + OUT : x1 - OUT, floor: a.y(r.rise) }, ...(r.sit ? { sit: r.sit } : {}) }],
+      rooms: [{ id, x0, x1, top: a.y(r.top), bottom: a.y(-r.low), door: { x: a.x(r.door ?? 30), floor: floorY }, out: { x: r.left ? x0 + OUT : x1 - OUT, floor: a.y(r.rise), ...(r.up ? { up: true as const } : {}) }, ...(r.sit ? { sit: r.sit } : {}) }],
     });
     rooms.push({ name: r.name, x0, x1 });
     return { x: x1, y: a.y(r.rise) };
@@ -146,7 +146,7 @@ export const ROOMS_59: Record<string, MakeRoom> = {
   tune: standIn('3 a tune', 200, [[140, 65], [250, 130]]),
   answer: standIn('4 and its answer', 200, [[210, 65], [100, 130]], { left: true }),
   cloth: standIn('5 under the cloth', 0, [], { left: true, from: 0 }),
-  thirsty: (a) => ({ name: '6 thirsty (plain steps stand in)', rise: 230, top: 334, low: 10, beat: { floors: [shelf(a, 0, 160, 0), slab(a, 160, 260, 75, 99), slab(a, 260, 360, 150, 174), slab(a, 360, ROOM.w, 230, 254)] } }),
+  thirsty: (a) => ({ name: '6 thirsty (plain steps stand in)', rise: 230, top: 334, low: 10, up: true, beat: { floors: [shelf(a, 0, 160, 0), slab(a, 160, 260, 75, 99), slab(a, 260, 360, 150, 174), slab(a, 360, ROOM.w, 230, 254)] } }),
   view1: oneFlower, view2: twoFlowers, empty,
   same: standIn('10 the same room', 220, [[140, 70], [250, 145]]),
   last: standIn('11 the last room', 256, [[140, 80], [250, 165]]),
