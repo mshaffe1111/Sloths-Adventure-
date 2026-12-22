@@ -73,7 +73,14 @@ test("the words, verbatim, each held in one place, laid in road order by their s
   }
   assert.ok(!rows.some((r) => r[1] === '5-6' && !(Object.values(LINE_IDS_56) as string[]).includes(r[0])), 'an old 5-6 line is still there');
   assert.deepEqual([RUDE_LINES.cloth, RUDE_LINES.tug, RUDE_LINES.pour], ['Slide down and creep under the cloth.', "Stand by the ribbon. I'll do it.", 'He pours, then he rests. Go then.']);
-  for (const s of SETTINGS) assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story]), (Object.keys(WORDS) as Word[]).map((k) => [WORDS[k], WHO[k]]), s);
+  const lessons: string[] = [RUDE_LINES.cloth, RUDE_LINES.pour];
+  for (const s of SETTINGS) {
+    assert.deepEqual(all(s, 'says').filter((q) => !lessons.includes(q.text)).map((q) => [q.text, q.story]), (Object.keys(WORDS) as Word[]).map((k) => [WORDS[k], WHO[k]]), s);
+    // (the two lessons the level is about are its own lines, so they are never crowded out; each well before its thing)
+    const M = MARKS_56[s], x = (t: string) => all(s, 'says').filter((q) => q.text === t).map((q) => q.x);
+    assert.equal(x(RUDE_LINES.cloth).length, 1); assert.equal(x(RUDE_LINES.pour).length, 1);
+    assert.ok(M.cloths[0].x0 - x(RUDE_LINES.cloth)[0] >= 800 && M.pourers[0].x0 - x(RUDE_LINES.pour)[0] >= 450, `${s}: a lesson too close to its thing`);
+  }
 });
 
 test('no straight running (Matt, 12-22; HARDER.txt): from one thing he must do to the next never more than 700 px; a flag at most 2300 px on; a petal trail', () => {

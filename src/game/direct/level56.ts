@@ -4,7 +4,8 @@
  * manners. The first third is safe; from the first ride on, a fall and a hot pour cost.
  *
  *   1 THE CARVING        NO TEA. BE RUDE. M., read from the step over it (story rest 1); the first hop
- *   2 THE FIRST CLOTH    duck and creep, or hop its soft top; then a broken bough over a dip
+ *   2 THE BROKEN BOUGH   the first hops, over a dip
+ *   2b THE FIRST CLOTH   duck and creep, or hop its soft top
  *   4 THE FIRST TUG      a drawer with a ribbon: the step up a ledge no jump reaches
  *   5 IN THE WAY         a butler with a cup on a broken bough: hop him, let him take the hint, or slip by in the hollow under his feet
  *   5a THE POUR          a long cloth and a butler over it who pours at the bump, a beat late; Dot's pin at its far end
@@ -26,7 +27,7 @@
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { HopPropKind } from '../w5Kit.ts';
-import { rudeMoment } from '../w5Rude.ts';
+import { RUDE_LINES, rudeMoment } from '../w5Rude.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
@@ -39,6 +40,8 @@ const line = (id: string): string => {
   if (!r?.[5]) throw new Error(`5-6: no line '${id}' in dotLinesData.ts`);
   return r[5];
 };
+/** the cloth's and the pour's lessons are the pieces' own words (RUDE_LINES), laid here as the level's lines: as plain tips they lose their turn (Dot may start
+ *  only two in any 30 s, dotGuide.ts TIPS_BUSY), and the level is about both. The same id, so each is still said once */
 export const LINES_56 = Object.fromEntries(Object.entries(LINE_IDS_56).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_56, string>;
 export const TAG_56 = 'Mr. Pokey';
 
@@ -117,16 +120,17 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     floors: [ground(at(0), at(170), y + 80), ground(at(170), at(560), y)],
     flags: [f(at(290), y)], petals: [petal(at(85), y, 60), petal(at(220), y), petal(at(430), y)],
   }));
-  // 2 THE FIRST CLOTH, nothing over it
-  road('2 the first cloth', 860, 1055, (at, y) => ({ cloths: [cloth(at(280), at(720), y, 'one')], petals: [petal(at(130), y), petal(at(410), y, TOP), petal(at(580), y, TOP), petal(at(790), y)] }));
-  road('2b the broken bough over the dip', 1010, 1010, (at, y) => {
+  // 2 THE BROKEN BOUGH over a dip: the first hops
+  road('2 the broken bough over the dip', 1010, 1010, (at, y) => {
     // (a dip deep enough to matter: 168 under the bough)
     const low = 1178;
     m.two.push([at(0), at(910)]); m.gaps.push([at(0), at(100)], [at(330), at(450)], [at(640), at(780)]);
     return { floors: [ground(at(0), at(910), low), bough(at(100), at(330), y), bough(at(450), at(640), y - 25), bough(at(780), at(930), y), ground(at(910), at(1010), 1080)], props: [prop('cup', at(480), low)], petals: [petal(at(215), y), petal(at(390), y, 85), petal(at(545), y - 25), petal(at(710), y, 85), petal(at(300), low)] };
   });
+  // 2b THE FIRST CLOTH, nothing over it; its lesson said well before it
+  road('2b the first cloth', 860, 1055, (at, y) => ({ says: [{ x: at(-620), text: RUDE_LINES.cloth, story: 'Dot' }], cloths: [cloth(at(280), at(720), y, 'one')], petals: [petal(at(130), y), petal(at(410), y, TOP), petal(at(580), y, TOP), petal(at(790), y)] }));
   // 4 DOT'S FIRST TUG
-  const drawer = (name: string, y: number, id: string, more: Partial<Beat> = {}) => road(name, 477, y, (at) => { m.drawers.push({ x: at(280), y }); return { ...more, tugs: [{ kind: 'drawer', x: at(280), floor: y, id }], petals: [petal(at(130), y), petal(at(360), y, 130), petal(at(445), y, 215)] }; });
+  const drawer = (name: string, y: number, id: string, more: Partial<Beat> = {}) => road(name, 477, y, (at) => { m.drawers.push({ x: at(280), y }); return { ...more, tugs: [{ kind: 'drawer', x: at(280), floor: y, id }], petals: [petal(at(180), y), petal(at(360), y, 130), petal(at(445), y, 215)] }; });
   // ("Be rude. I'm not very good at that." at the carving; she answers when she is: as the first drawer bangs out, and he stands still)
   drawer('4 the first tug', 1105, 'drawer', { flags: [f(c.x + 60, 1105)], says: [{ x: c.x + 60, text: LINES_56.treeDot, story: 'Dot', on: rudeMoment('drawer') }] });
   road('4b up on the ledge', 230, 1105 - NEED.tug, (at, y) => ({ flags: [f(at(120), y)], petals: [petal(at(200), y)] }));
@@ -142,7 +146,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     };
   });
   // 5a THE POURING BUTLER, over the second cloth: after the ribbon and the cup, so that his lesson comes past the 30 s in which Dot may give only two tips
-  road('5a down to the butler', 230, 945, (at, y) => ({ flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
+  road('5a down to the butler', 230, 945, (at, y) => ({ says: [{ x: at(40), text: RUDE_LINES.pour, story: 'Dot' }], flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
   road('5a the butler over the cloth', 925, Y56.low, (at, y) => {
     const x0 = at(easy ? 360 : 270), x1 = at(790);
     m.pin = { x: x1 - 40, y };

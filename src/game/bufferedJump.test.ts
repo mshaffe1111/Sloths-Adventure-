@@ -15,7 +15,7 @@ import { makeEngine, standOn, step, type Eng } from './engineCoreHarness.ts';
 import { zoneDrag, inZone } from './zones.ts';
 import { PHYS } from './physics.ts';
 import { generateAllLevels } from './worldsData.ts';
-import { buildStage } from './stageGenerator.ts';
+import { generateStage } from './stageGenerator.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -33,7 +33,7 @@ function spotIn(zones: any[], platforms: any[]) {
 }
 /** the stage it is played on: the first ordinary one with a web over a solid floor; with none (12-22: the old generated 5-6 held the last such webs, and
  *  its new hand-made level has none), an ordinary stage with the engine's own web zone laid over its widest floor. The rule is the zone's, not a stage's */
-const WEB_STAGE = generateAllLevels().filter((l) => /^\d+-\d+$/.test(l.id) && l.objectiveType !== 'boss_lair' && !l.secret).find((l) => { const st = buildStage(l, 0); return !!spotIn(st.zones ?? [], st.platforms); })?.id;
+const WEB_STAGE = generateAllLevels().filter((l) => /^\d+-\d+$/.test(l.id) && l.objectiveType !== 'boss_lair' && !l.secret).find((l) => { const st = generateStage(l); return !!spotIn(st.zones ?? [], st.platforms); })?.id;
 const STAGE = WEB_STAGE ?? '2-1';
 function webSpot(e: Eng) {
   if (!WEB_STAGE) {
