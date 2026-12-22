@@ -139,39 +139,6 @@ test("an open orchid's cup gives up its petals to a hop that lands anywhere in i
   }
 });
 
-test("5-3's first row: a running hop that sets off at most moments of the first bloom's beat crosses on the blooms and picks every cup", () => {
-  for (const seed of [1, 38]) {
-    const probe = new RealPlay('5-3', seed);
-    const st = probe.stage as unknown as { w5info: { rows: Array<{ edge: number; far: number; orchids: number[] }> }; proto: { w5: { orchids: Array<{ period: number; offset: number; petalIds: number[] }> } } };
-    const row = st.w5info.rows[0];
-    const os = row.orchids.map((k) => st.proto.w5.orchids[k]);
-    const o0 = os[0];
-    let ok = 0, n = 0;
-    for (let ph = -0.8; ph < o0.period - 0.8; ph += 0.25) {
-      const sim = new RealPlay('5-3', seed);
-      upright(sim);
-      sim.stand(row.edge - 120, G);
-      sim.t = o0.period * 20 + ((((ph - o0.offset) % o0.period) + o0.period) % o0.period);
-      let hold = 0, deep = false;
-      for (let i = 0; i < 30 * 8 && !(sim.p.grounded && sim.p.x > row.far + 30); i++) {
-        const p = sim.p;
-        let press = false;
-        if (p.grounded && hold <= 0 && !sim.platforms.some((q) => !q.broken && Math.abs(q.y - p.y) < 3 && q.x <= p.x + 30 && q.x + q.width >= p.x + 30)) {
-          press = true;
-          hold = 9;
-        }
-        sim.frame({ right: true, press, jump: hold > 0 });
-        hold--;
-        if (sim.p.y > G + 40) deep = true;
-      }
-      const ids = os.flatMap((o) => o.petalIds);
-      n++;
-      if (!deep && sim.collectibles.filter((c) => ids.includes(c.id)).every((c) => c.collected)) ok++;
-    }
-    assert.ok(ok / n >= 0.68, `seed ${seed}: ${ok} of ${n} set-off moments cross the first row`);
-  }
-});
-
 // ───────────────────────────── 3. one-step ledges, steering and flicking ─────────────────────────────
 
 /** a 320 x 782 phone with refined controls and jump help, on the ground */

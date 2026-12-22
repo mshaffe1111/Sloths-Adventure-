@@ -17,17 +17,7 @@
  *               road, sleeping spiders under it, the Butler again.
  *   6. FINISH   new pairs until about 3:20 (STAGE_SECONDS).
  *
- * 5-3 Closing Orchids (harvest, gold): "The orchids are closing early. Gather {n} before they do."
- *   1. START    the garden, with the sanctuary's orchids and the visitor chairs along the way: room for the goal before anything else.
- *   2. LEARN    the first orchid, alone, over the grass and one plain hop up, with flowers in its cup: Dot's line comes before it, and
- *               a miss (it shut) is only a drop to the grass. Then the story's "barely afternoon, and the orchids were already
- *               closing", and two in a row, still over the grass, closing one after the other.
- *   3. DEVELOP  the rhythm: orchids strung across soft pits, each a plain hop from the last, closing one after another down the row like
- *               doors down a hall (go as the first opens); a cake alone on the path, a step of orchids up to a cupful, a spider.
- *   4. TWIST    "they shut sooner now": from here each orchid stays open for less of its beat (Matt: closing earlier as it goes on),
- *               a spider after a row, a soft chair and the guests who sat, a row of four.
- *   5. FINISH   the ideas again in new pairs, a flag after each two, until about 2:55 (STAGE_SECONDS).
- *   Its flowers count most of the way to the quota on the path, and the rest is in the cups: they are what the stage is for.
+ * 5-3 is a direct level since 12-22 (direct/level53.ts): the closing orchids it held are met in 5-7 and 5-9 (gen2/worlds/w5.ts).
  *
  * Every drop is a soft pit (a mossy floor and a step back up the far side): a miss costs a climb, never a life. The hearts are lost to
  * spiders and to the silk, never to a fall.
@@ -38,12 +28,12 @@ import type { GeneratedStage } from './stageGenerator.ts';
 import { findForStage } from './finds.ts';
 import { reachJump } from './physics.ts';
 import { PAST_SHRINE } from './rules.ts';
-import { newTeapot, orchidTiming, SWAY, W5_TEACH, type Teapot, type SilkSheet, type SwayBloom, type Butler, type Cake, type Carving, type Chair, type Orchid, type TeaTable, type Thread, type W5Decor, type W5Extras, type W5Spider } from './w5Kit.ts';
+import { newTeapot, W5_TEACH, type Teapot, type SilkSheet, type Butler, type Cake, type Carving, type Chair, type TeaTable, type Thread, type W5Decor, type W5Extras, type W5Spider } from './w5Kit.ts';
 import { W5_HINTS, type W5Hint } from './w5Lines.ts';
 import { silkLine, type Cocoon, type RestBranch } from './w5Kit.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, TreeStructure, Vine } from './types.ts';
 
-export type W5Plan = '5-2' | '5-3' | '5-5';
+export type W5Plan = '5-2' | '5-5';
 
 /** the floor of a soft pit, and the step out of it (as protoStage.ts) */
 const HOLLOW_Y = 710;
@@ -74,28 +64,9 @@ export const W5_FIRST_TALL = 125;
 export const W5_HEART_UP = 34;
 /** 5-2's reminder (its first wide gap comes in a drawn piece: far enough ahead to be read, not so far it holds up the line before) */
 const GAP_TELL_52 = 1300;
-/**
- * 5-3's closing orchids: the bloom's width (its ledge), each one's beat (s), and how long it stays open: from World 5's first stage's
- * (the lesson, and the stage's start) down to its fifth's by the end (w5Kit orchidTiming): "closing earlier" as the stage goes on.
- * In a row, each opens (and closes) this much after the one before it, so they close one after another down the row as he crosses: a
- * little under the time the quickest running hop takes from one bloom to the next (210 px or more at a full run, 0.73 s), so a player
- * who sets off while the first is open finds each in turn about as open as the first was, and one who goes early never meets the next
- * still shut. (It was 0.45 s: he fell 0.3 s further behind the closing with every bloom, and a running hop that set off late in the
- * first one's beat met the third or fourth shut, QA v200 upright: 55 of 116 cup flowers missed.)
- */
-export const W5_ORCHID = { w: 124, period: 6, openFirst: orchidTiming(1).open, openLast: orchidTiming(5).open, lag: 0.6 } as const;
-/** how high an orchid over the grass stands (its ledge, px above the path): 70 px above a plain 50 px stump beside it */
-export const W5_GRASS_ORCHID = 120;
-/**
- * 5-3's first orchid, the lesson: on clear grass with nothing before it, one plain hop up from the path itself (no stump to get caught
- * behind: QA v200 at 320 x 782, Dot's "Quick!" came while Pokey was stuck in the silk behind the stump, and it shut before he was
- * free), a little narrower so its painted bloom still reaches the grass, and a generous beat: open for most of it, shut only briefly.
- */
+
+/** a closing orchid over the ground (gen2/worlds/w5.ts lays them, 5-7 and 5-9): one plain hop up, its bloom's width, its beat and how long open */
 export const W5_LESSON_ORCHID = { up: 94, w: 108, period: 8, open: 5.6 } as const;
-/** the orchids just after it (the first steps and the first row): a longer beat, and this much longer open, while the rhythm is new */
-export const W5_EARLY_ORCHID = { period: 7, more: 0.9 } as const;
-/** 5-3's quota: the share of its flowers to gather (the path's alone fall short of it: the cups are what the stage is for) */
-export const W5_HARVEST_SHARE = 0.62;
 
 // ── 5-5 Caught in Silk ──
 /** 5-5's goal: creatures freed (the stage hangs half again as many cocoons, the ones in the high web on top) */
@@ -137,10 +108,9 @@ const WEB_UP = 205;
  */
 const MOST: Record<W5Plan, { spiders: number; threads: number; sheets: number }> = {
   '5-2': { spiders: 22, threads: 15, sheets: 0 },
-  '5-3': { spiders: 12, threads: 0, sheets: 0 },
   '5-5': { spiders: 18, threads: 9, sheets: 5 },
 };
-/** the most warm teapots a hand stage holds (5-3: a few, a seasoning among its orchids) */
+/** the most warm teapots a hand stage holds */
 const POTS_MAX = 12;
 /** the story aside's return (px from the last line said): it starts once her lines have been quiet 8 s, and is clear this far on */
 const ASIDE = { after: 3000, clear: 5600 } as const;
@@ -169,16 +139,10 @@ export interface W5Info {
   tallLesson?: { hint: number; at: number; h?: number };
   /** 5-5: the high web (the silk line's vine id, the branch it reaches, and the cocoons over it, by their place in w5.cocoons) */
   web55?: { vine: number; branch: number; cocoons: number[] };
-  /** 5-3's orchids: the bloom's left and right, its top, the ground its stem grows from, how long it is open, and which piece it is in */
-  orchids: Array<{ x0: number; x1: number; y: number; ground: number; open: number; piece: 'lesson' | 'steps' | 'row' }>;
-  /** 5-3's rows of orchids over a soft pit: the near edge, the far bank, and the orchids (indices into `orchids`) */
-  rows: Array<{ edge: number; far: number; orchids: number[] }>;
-  /** 5-3's flowers in the cups of the orchids (ids), and the rest */
-  cupFlowers: number[];
 }
 
 export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): GeneratedStage & { proto: ProtoExtras; w5info: W5Info } {
-  // (5-1 rolls from 501, 5-2 from 502, 5-3 from 503)
+  // (5-2 rolls from 502, 5-5 from 505)
   const R = stream(seed * 7 + 450 + Number(plan.replace('-', '')));
   const P: Platform[] = [];
   const V: Vine[] = [];
@@ -197,11 +161,9 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   const carvings: Carving[] = [];
   const spiders: W5Spider[] = [];
   const decor: W5Decor[] = [];
-  const orchids: Orchid[] = [];
   const pots: Teapot[] = [];
-  const sways: SwayBloom[] = [];
   const sheets: SilkSheet[] = [];
-  const info: W5Info = { plan, flagSeconds: [0], gaps: [], highRoads: [], spiders: [], stumps: [], orchids: [], rows: [], cupFlowers: [] };
+  const info: W5Info = { plan, flagSeconds: [0], gaps: [], highRoads: [], spiders: [], stumps: [] };
   let doubleSaid = false;
   let tallSaid = false;
   let pid = 1, cid = 1, eid = 1;
@@ -333,16 +295,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   const garden = (x0: number, x1: number) => {
     for (let gx = x0 + R.r(40, 140); gx < x1 - 60; gx += R.r(170, 300)) {
       const k = R.f();
-      // (5-3: the sanctuary's own orchids among the bushes, and now and then one of the guests who sat)
-      if (plan === '5-3' && k > 0.74) {
-        if (k > 0.95) chairs.push({ x: r(gx), y: G, face: R.chance(0.5) ? 1 : -1, wrapped: true });
-        else {
-          // (small things only: a big painted bloom on the ground would look like a closing orchid to stand on)
-          const n = R.pick(['orchidSprout', 'orchidSprout2', 'mossRoot', 'mossRoot2', 'wrappedCup', 'wrappedStool'] as const);
-          scenery(n, gx, n.startsWith('orchidSprout') ? R.r(54, 70) : n.startsWith('mossRoot') ? R.r(90, 120) : n === 'wrappedCup' ? R.r(40, 50) : R.r(56, 66), { flip: R.chance(0.5) });
-        }
-        continue;
-      }
       scenery(k < 0.45 ? (R.chance(0.5) ? 'blossom' : 'blossom2') : 'fern', gx, k < 0.45 ? R.r(70, 110) : R.r(80, 120));
     }
   };
@@ -385,7 +337,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
    */
   const deck = (all: Array<() => void>, keep = all.length, core: number[] = [], once = 0) => {
     // (`keep`: the roll's theme, the share of the pieces it draws from, so two rolls differ in what is in them, not only in its order;
-    // `core`: the pieces every theme keeps, the stage's own idea: 5-2's cakes and Butler, 5-3's rows of orchids and its spider;
+    // `core`: the pieces every theme keeps, the stage's own idea: 5-2's cakes and Butler;
     // `once`: this many more of the rest, each drawn a single time in the play (one play holds more different pieces, while the theme,
     // what comes back, is what makes two plays differ: Matt, 2026-10-31, "very repetitive")
     const rest = R.shuffle(all.filter((_, i) => !core.includes(i)));
@@ -415,8 +367,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   function rest(len: number, petals = true) {
     const x0 = x;
     run(len);
-    // (5-3's quota is mostly in the orchids' cups: its path petals are thinner)
-    if (petals && len > 260) row(x0 + 80, x - 80, G - 34, Math.max(2, r(len / (plan === '5-3' ? 260 : 170))), R.pick(['orchid', 'hibiscus'] as const));
+    if (petals && len > 260) row(x0 + 80, x - 80, G - 34, Math.max(2, r(len / 170)), R.pick(['orchid', 'hibiscus'] as const));
     garden(x0, x);
     expert += len / RUN;
   }
@@ -443,7 +394,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
     if (tell) tell.passX = r(far + PASS_BY);
     close();
     softPit(edge, far);
-    arc(edge + 10, far - 10, G - (double ? 170 : 128), double ? 4 : plan === '5-3' ? 2 : 3);
+    arc(edge + 10, far - 10, G - (double ? 170 : 128), double ? 4 : 3);
     info.gaps.push({ edge, far, double });
     open(far);
     run(R.r(110, 150));
@@ -496,7 +447,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
     const g0 = r(r0 + len * HOP_AT), g1 = r(g0 + R.r(80, 105));
     const road = branch(r0, split ? g0 : r0 + len, roadY);
     if (split) branch(g1, r0 + len, roadY);
-    row(r0 + 60, r0 + len - 60, roadY - 34, Math.max(3, r(len / (plan === '5-3' ? 170 : 120))), 'hibiscus');
+    row(r0 + 60, r0 + len - 60, roadY - 34, Math.max(3, r(len / 120)), 'hibiscus');
     if (split) for (let i = C.length - 1; i >= 0 && C[i].y === r(roadY - 34); i--) if (C[i].x > g0 - 20 && C[i].x < g1 + 20) C.splice(i, 1);
     extra?.(r0, r0 + len, roadY);
     info.highRoads.push({ step: step.id, road: road.id });
@@ -522,7 +473,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
       const sx = x0 + 160 + sp * (i + 0.6);
       spider(sx, Math.max(bankFrom + 30, sx - 220), Math.min(x - 30, sx + 220));
     }
-    row(x0 + 80, x - 80, G - 34, Math.max(plan === '5-3' ? 1 : 2, r(len / (plan === '5-3' ? 320 : 200))), 'orchid');
+    row(x0 + 80, x - 80, G - 34, Math.max(2, r(len / 200)), 'orchid');
     garden(x0, x);
     chaseTo(x);
     expert += len / RUN + 1.4 * n;
@@ -627,146 +578,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
     garden(x0, x);
     // (a quick player's wait for the puff to pass, on the average)
     expert += (x - x0) / RUN + 1.6 * n;
-  }
-
-  // ----- 5-3's closing orchids -----
-  /** how long an orchid stays open here: from openFirst at the start down to openLast at the end ("closing earlier" as it goes on) */
-  const openNow = () => {
-    // (all the way down by the last rows: the finish's last pieces come 12 to 30 s before the end)
-    const u = Math.max(0, Math.min(1, expert / (stageSeconds('5-3') - 30)));
-    return Math.round((W5_ORCHID.openFirst + (W5_ORCHID.openLast - W5_ORCHID.openFirst) * u) * 10) / 10;
-  };
-  /** a big orchid, its bloom's ledge at `top` (`cx` its middle), its stem from `ground`; `petals` flowers in its cup */
-  const orchid = (cx: number, top: number, ground: number, openS: number, offset: number, petals: number, piece: W5Info['orchids'][number]['piece'], w: number = W5_ORCHID.w, period: number = W5_ORCHID.period) => {
-    const pl: Platform = { id: pid++, x: r(cx - w / 2), y: r(top), width: w, height: 22, type: 'solid', style: 'branch', art: 'orchid' };
-    P.push(pl);
-    const ids: number[] = [];
-    for (let k = 0; k < petals; k++) {
-      const f = flower(cx + (k - (petals - 1) / 2) * 40, top - 34, 'orchid');
-      ids.push(f.id);
-      info.cupFlowers.push(f.id);
-    }
-    orchids.push({ x: r(cx), y: r(top), w, period, open: openS, lesson: piece === 'lesson' || undefined, offset: Math.round((((offset % period) + period) % period) * 100) / 100, platformId: pl.id, petalIds: ids, stem: ground });
-    info.orchids.push({ x0: pl.x, x1: pl.x + w, y: pl.y, ground, open: openS, piece });
-    return info.orchids.length - 1;
-  };
-  /**
-   * a plain stump to step up from (1-1's first stepping stone), and the orchid over the grass beside it, one plain hop above it. (The
-   * painted bloom hangs about 110 px below the ledge on its top petals: an orchid over the grass stands that high, or it sinks into the
-   * ground; a stump makes it one plain jump.)
-   */
-  const grassOrchid = () => {
-    const sw = r(R.r(100, 120));
-    block(x, x + sw, W5_PLAIN_STUMPS.first);
-    info.stumps.push({ x: r(x), h: W5_PLAIN_STUMPS.first, taught: true });
-    run(sw + R.r(36, 48));
-  };
-  /**
-   * the first orchid: alone, on clear grass, one plain hop up from the path, long open, two flowers in its cup (a miss is a drop to the
-   * grass). The stillness waits all along its stretch (w5Play.ts): the lesson is the orchid, not the silk
-   */
-  function orchidLesson() {
-    const x0 = x;
-    const L = W5_LESSON_ORCHID;
-    run(R.r(300, 360));
-    orchid(x + L.w / 2, G - L.up, G, L.open, R.r(0, L.period), 2, 'lesson', L.w, L.period);
-    run(L.w);
-    run(R.r(260, 320));
-    garden(x0, x);
-    expert += (x - x0) / RUN + 1.2;
-  }
-  /** orchids over the grass, each a plain hop above the last, closing one after the other; a fuller cup at the top */
-  function orchidSteps(n: number, early = false) {
-    const x0 = x;
-    run(R.r(200, 260));
-    const openS = Math.round((openNow() + (early ? W5_EARLY_ORCHID.more : 0)) * 10) / 10;
-    const period = early ? W5_EARLY_ORCHID.period : W5_ORCHID.period;
-    const base = R.r(0, W5_ORCHID.period);
-    grassOrchid();
-    let cx = x + W5_ORCHID.w / 2;
-    for (let i = 0; i < n; i++) {
-      orchid(cx, G - W5_GRASS_ORCHID - (early ? 62 : stepRise) * i, G, openS, base - i * W5_ORCHID.lag, i === n - 1 ? 3 : 2, 'steps', W5_ORCHID.w, period);
-      if (i < n - 1) cx += W5_ORCHID.w + R.r(40, 60);
-    }
-    x = r(cx + W5_ORCHID.w / 2);
-    run(R.r(240, 300));
-    garden(x0, x);
-    expert += (x - x0) / RUN + 0.6 * n + 1;
-  }
-  /** a row of orchids strung across a soft pit, each a plain hop from the last (and from the banks), closing one after another */
-  /** the roll's shape for its rows of orchids: level, a zigzag, climbing bloom to bloom, or down into a dip and up (5-3 sets it a play) */
-  let rowShape: 'zig' | 'level' | 'climb' | 'dip' | 'tall' = 'zig';
-  /** how far each orchid of a flight of steps stands above the one below: a plain hop, or (5-3's tall plays) one the second jump climbs */
-  let stepRise = 62;
-  function orchidRow(n: number, early = false) {
-    run(R.r(180, 240));
-    const edge = x;
-    const openS = Math.round((openNow() + (early ? W5_EARLY_ORCHID.more : 0)) * 10) / 10;
-    const period = early ? W5_EARLY_ORCHID.period : W5_ORCHID.period;
-    const base = R.r(0, W5_ORCHID.period);
-    const top = G - 30;
-    // (the hops: from the bank's edge to a bloom's lip, bloom to bloom, and off the last: well inside one running jump, about 175 px)
-    let cx = edge + R.r(95, 115) + W5_ORCHID.w / 2;
-    const ids: number[] = [];
-    for (let i = 0; i < n; i++) {
-      // (how high each bloom stands: every shape stays a plain hop up or down from the one before, and from the banks)
-      const lift = early || rowShape === 'zig' ? (i % 2 ? R.r(0, 24) : 0)
-        : rowShape === 'level' ? 0
-        : rowShape === 'climb' ? Math.min(i, 2) * R.r(34, 42)
-        // (every other bloom a second jump up, 104 to 118 px, under the second jump's safe reach: the row asks for the double jump)
-        : rowShape === 'tall' ? (i % 2 ? R.r(104, 118) : 0)
-        : (i === 0 || i === n - 1 ? R.r(30, 40) : -R.r(10, 20));
-      ids.push(orchid(cx, top - lift, HOLLOW_Y, openS, base - i * W5_ORCHID.lag, R.chance(0.5) ? 2 : 1, 'row', W5_ORCHID.w, period));
-      // (bloom to bloom: a short hop, so upright, standing on one, the whole of the next is in view: the view shows about 290 px ahead)
-      if (i < n - 1) cx += W5_ORCHID.w + R.r(85, 100);
-    }
-    const far = r(cx + W5_ORCHID.w / 2 + R.r(95, 115));
-    close();
-    softPit(edge, far);
-    info.rows.push({ edge: r(edge), far, orchids: ids });
-    open(far);
-    run(R.r(180, 240));
-    // (the wait for the first to open, and a hop on each)
-    expert += (far - edge) / RUN + 0.45 * n + 1.4 + 200 / RUN;
-  }
-
-  /**
-   * Swaying orchids over a soft pit (5-3, Matt 2026-10-31: "a new moving bloom"): `n` open blooms on long stems rooted in the pit's
-   * floor, each head swinging SWAY.range px either way on SWAY.period, the next one half a beat behind, so the gaps open and close in
-   * turn: wait till the next swings close, then hop. From the bank to the first, bloom to bloom and off the last, a plain hop at the
-   * nearest (40 px or less) and never more than a second jump at the farthest; a miss is a drop to the soft floor. They never close.
-   */
-  function swayRow(n: number) {
-    // (its first: Dot's line as it comes into view, with room of its own before it, w5Play.ts)
-    fresh('sway', 560 - 220);
-    run(R.r(180, 240));
-    const edge = x;
-    // (ledge-sized: Pokey's body about 1.3x the bloom's head, the lead 2026-10-31: at the closing orchids' 124 px it read as a big
-    // foreground flower, not a thing to stand on)
-    const w = SWAY.w;
-    const top = G - 30;
-    const step = w + R.r(110, 130);
-    const speed = Math.round(((2 * Math.PI) / SWAY.period) * 1000) / 1000;
-    const phase0 = R.r(0, 2 * Math.PI);
-    let cx = edge + R.r(64, 76) + w / 2;
-    for (let i = 0; i < n; i++) {
-      const pl: Platform = {
-        id: pid++, x: r(cx - w / 2), y: top, width: w, height: 22, type: 'moving', style: 'branch', art: 'orchid',
-        moveRange: SWAY.range, moveSpeed: speed, baseX: r(cx - w / 2), swayOffset: Math.round(((phase0 + i * Math.PI) % (2 * Math.PI)) * 1000) / 1000,
-      };
-      P.push(pl);
-      sways.push({ platformId: pl.id, x: r(cx), rootY: HOLLOW_Y, w });
-      if (i < n - 1) cx += step;
-    }
-    const far = r(cx + w / 2 + R.r(64, 76));
-    close();
-    softPit(edge, far);
-    arc(edge + 10, far - 10, G - 150, 2);
-    open(far);
-    run(R.r(160, 220));
-    garden(edge, x);
-    // (the wait for each to swing close, and a hop on each)
-    expert += (far - edge) / RUN + (SWAY.period / 2) * n + 1;
   }
 
   // ───────────────────────────── 5-2 Don't Sit ─────────────────────────────
@@ -894,117 +705,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
       hint(x + 40, W5_HINTS.s52end);
       rest(R.r(480, 560));
       if (expert < stageSeconds('5-2')) rest((stageSeconds('5-2') - expert) * RUN + 60);
-    });
-  }
-
-  // ───────────────────────────── 5-3 Closing Orchids ─────────────────────────────
-  if (plan === '5-3') {
-    beat('Start: barely afternoon', () => {
-      // (room for the goal card and the goal before the first orchid's line: a player who runs from the first moment has the goal read,
-      // then the orchid's line well before the first bloom. The story's line waits until he has seen one close. A soft pit and two
-      // stumps in it, which carry no line: the opening was 9 s of plain walk, over the 4 s quiet rule)
-      rest(R.r(800, 900));
-      gap();
-      stumps(2);
-      rest(R.r(250, 350));
-      flag();
-    });
-    beat('Learn: the first orchid, over the grass', () => {
-      rest(R.r(260, 320));
-      orchidLesson();
-      hint(x - 120, W5_HINTS.s53start);
-      rest(R.r(380, 440));
-      orchidSteps(2, true);
-      flag();
-    });
-    beat('Develop: the rhythm, and the warm teapot', () => {
-      rest(R.r(260, 320));
-      orchidRow(2, true);
-      // the warm teapot, on its own on the grass with nothing else near: its line comes as it comes into view (w5Play.ts), and a breath
-      // of its steam only makes him sleepy for a moment (Matt, 2026-10-31: 5-3 was orchids and nothing else)
-      rest(R.r(300, 360), false);
-      potWalk(1);
-      flag();
-    });
-    beat('Finish', () => {
-      // (the roll's theme: a few of many pieces, drawn as a deck, and one more drawn once. Every piece holds orchids, a teapot or an
-      // animal; none a thread, a Butler or a sleeper, 5-2's things)
-      // (the roll's own row: two, three or four blooms long, and its shape. Rows are most of the stage, so what they share sets how a play feels)
-      const rowN = R.pick([2, 3, 4]);
-      const rowNear = () => Math.max(2, Math.min(4, rowN + (R.chance(0.3) ? (R.chance(0.5) ? 1 : -1) : 0)));
-      // (how the orchids are reached, two of four styles a play, each with its own pattern: plain hops up steps and along rows, tall ones
-      // the second jump climbs, rows broken by islands with a warm teapot on each (wait out its puff between the blooms), or with a jumping
-      // spider on each. Matt, 2026-10-31: 5-3 is "boring"; the lead: change how the orchids are reached, not how many)
-      const isle = (what: 'pot' | 'spider') => {
-        if (what === 'pot' && pots.length < POTS_MAX) {
-          run(R.r(40, 70));
-          const pot = newTeapot(r(x), G, 1);
-          pot.offset = Math.round(R.r(0, pot.idle + pot.warn + pot.puff) * 100) / 100;
-          pots.push(pot);
-          lineAt(x + 700, 'steam');
-          run(R.r(200, 240));
-          expert += 260 / RUN + 1.6;
-        } else if (what === 'spider' && info.spiders.length < MOST['5-3'].spiders) {
-          fresh('spider', 1300 - 200);
-          run(R.r(380, 440));
-          spider(x - 200, x - 330, x - 60);
-          chaseTo(x);
-          expert += 400 / RUN + 1.4;
-        } else gap();
-      };
-      const styles: Array<() => void> = [
-        () => { stepRise = 62; rowShape = R.pick(['zig', 'level', 'climb', 'dip'] as const); if (R.chance(0.4)) orchidSteps(3); else orchidRow(rowNear()); },
-        () => { stepRise = Math.round(R.r(108, 122)); rowShape = 'tall'; if (R.chance(0.4)) orchidSteps(3); else orchidRow(R.pick([3, 4])); },
-        () => { rowShape = 'level'; orchidRow(R.pick([1, 2])); isle('pot'); orchidRow(R.pick([1, 2])); isle('pot'); orchidRow(R.pick([1, 2])); },
-        () => { rowShape = 'zig'; orchidRow(R.pick([1, 2])); isle('spider'); orchidRow(R.pick([1, 2])); isle('spider'); orchidRow(R.pick([1, 2])); },
-        // the swaying orchids: a lone one first (its lesson), then rows of two or three, a closing row between
-        // (and a closing row or flight after each: the quota is in the closing orchids' cups, which the swaying ones have none of)
-        () => { swayRow(sways.length ? R.pick([2, 3]) : 1); rowShape = 'level'; if (R.chance(0.5)) orchidRow(R.pick([2, 3])); else orchidSteps(3); },
-      ];
-      // (one style the whole play: a play of tall orchids and a play of teapot islands share little; a mix of two made every play alike)
-      const one = R.pick([0, 1, 2, 3, 4]);
-      // (and in half the plays of the other styles, the swaying orchids every other time)
-      const mine = [one, one];
-      // (the cakes and the guests who sat, once each, at rolled places: the stage's own idea, never in the same spot)
-      const cakeAt = new Set([R.pick([0, 1]), R.pick([3, 4, 5])]);
-      // (early enough that their line is never held behind the late "still n petals" nag)
-      const guestsAt = R.pick([1, 2, 3]);
-      const flagDue = () => { if (expert - info.flagSeconds[info.flagSeconds.length - 1] > 20) flag(); };
-      // (and what comes between the orchids, one of these a play)
-      const season = R.pick([() => gap(), () => stumps(2), () => highRoad(R.r(440, 520)), () => potWalk(1), () => spiderRun(1, R.r(720, 820)), () => { gap(); gap(); }]);
-      let k = 0;
-      const next = () => {
-        if (R.chance(0.65)) season();
-        flagDue();
-        if (cakeAt.has(k)) cakeRow(1);
-        styles[mine[k % 2]]();
-        flagDue();
-        if (k === guestsAt) chairWalk(1, 2);
-        k++;
-      };
-      const soonerAt = R.pick([1, 2, 3]);
-      let n = 0;
-      while (expert < stageSeconds('5-3') - 6 && n < 30) {
-        if (n === soonerAt) {
-          hint(x + 60, W5_HINTS.s53sooner);
-          rest(R.r(380, 440));
-        }
-        next();
-        if (n % 2 === 1 || expert - info.flagSeconds[info.flagSeconds.length - 1] > 20) flag();
-        n++;
-      }
-      if (expert - info.flagSeconds[info.flagSeconds.length - 1] > 12) flag();
-      // (whatever the theme drew, the stage keeps its own idea: rows of orchids, three awake spiders, a cake or two, the guests who sat)
-      if (n <= soonerAt) hint(x + 60, W5_HINTS.s53sooner);
-      const cakesNow = () => cakes.length;
-      if (!chairs.some((c) => !c.wrapped) || chairs.filter((c) => c.wrapped).length < 2) chairWalk(1, 2);
-      rowShape = 'zig';
-      while (info.rows.length < 6 || orchids.length < 22) orchidRow(Math.max(3, rowN));
-      while (info.spiders.length < 3) spiderRun(1, R.r(720, 820));
-      while (cakesNow() < 2) { rest(R.r(700, 760)); cakeRow(1); }
-      hint(x + 40, W5_HINTS.s53end);
-      rest(R.r(480, 560));
-      if (expert < stageSeconds('5-3')) rest((stageSeconds('5-3') - expert) * RUN + 60);
     });
   }
 
@@ -1277,7 +977,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
           cocoonRow(1);
         },
         // NEW: cocoons on a high road with sleeping spiders on the grass under it (hop them, or stay up top: a walk into one wakes it).
-        // (Not 5-3's orchids: their line holds the screen until he hops onto one, and every line after it waits behind it)
         () => {
           const x0 = x;
           highRoad(R.r(560, 640), (a, b, y) => {
@@ -1339,7 +1038,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   }
   // (5-5: no petal at or past the shrine's door, where touching the shrine ends the stage before it can be picked)
   if (plan === '5-5') for (let i = C.length - 1; i >= 0; i--) if (C[i].type === 'flower' && C[i].x > exitX - 40) C.splice(i, 1);
-  for (const list of [cakes, butlers, chairs, threads, orchids, pots] as Array<Array<{ x?: number; x0?: number }>>) {
+  for (const list of [cakes, butlers, chairs, threads, pots] as Array<Array<{ x?: number; x0?: number }>>) {
     for (let i = list.length - 1; i >= 0; i--) if (past(list[i].x ?? list[i].x0 ?? 0)) list.splice(i, 1);
   }
   info.flagSeconds.push(expert);
@@ -1348,13 +1047,11 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   // (the hearts at the flags at walking height, as the petals are: 60 px up, a first-timer ran under them at 4 of 5 hearts; QA, 2026-10-26)
   cid = heartsAtFlags(C, checkpoints, cid, W5_HEART_UP);
   const movedPickups = fixPickups({ platforms: P, vines: V, ropes: [] }, C);
-  // (5-3's quota: a share of its flowers, more than the path holds alone)
-  const flowers = C.filter((c) => c.type === 'flower').length;
-  const cfg: LevelConfig = { ...config, levelWidth: W, levelHeight: Math.max(config.levelHeight, 900), ...(plan === '5-3' ? { targetCount: Math.round(flowers * W5_HARVEST_SHARE) } : {}) };
+  const cfg: LevelConfig = { ...config, levelWidth: W, levelHeight: Math.max(config.levelHeight, 900) };
   if (plan === '5-5') cfg.targetCount = COCOON_GOAL_55;
   const w5: W5Extras = {
     mood: 'gold', petals: true,
-    chairs, tables, cakes, butlers, threads, carvings, spiders, decor, ...(orchids.length ? { orchids } : {}), ...(pots.length ? { pots } : {}), ...(sheets.length ? { sheets } : {}), ...(sways.length ? { sways } : {}),
+    chairs, tables, cakes, butlers, threads, carvings, spiders, decor, ...(pots.length ? { pots } : {}), ...(sheets.length ? { sheets } : {}),
   };
   // 5-5: the dusk (the other take from 5-4's, w5Backdrop.ts), the cocoons and the rest branch
   if (plan === '5-5') Object.assign(w5, { mood: 'dusk', petals: false, cocoons: cocoons55, rest: rest55 } satisfies Partial<W5Extras>);

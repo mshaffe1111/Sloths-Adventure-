@@ -1,6 +1,6 @@
 /**
  * 5-3 "Not One Crumb" (direct/level53.ts): the level as laid; the lead's words verbatim, each in one place; the design's order, the turn twice
- * and the accident before it; nothing on it costs a heart; every cookie and every break flown in the real engine; the snail beside the
+ * and the accident before it; from the second third a fall costs, on Normal only; every cookie and every break flown in the real engine; the snail beside the
  * sugar; the shape of the ground (no corridor); Easy never harder; the game's own checks on both settings.
  */
 import './headlessDom.ts';
@@ -140,21 +140,40 @@ test('the turn cannot be skipped: with the cookie and the jelly gone, no jump, s
   });
 });
 
-test('nothing on it costs a heart or a life: no creature, no zone, no gap without a floor under it', () => {
-  for (const s of SETTINGS) {
-    const st = generateStage(cfg(), s) as unknown as { enemies: unknown[]; zones?: unknown[] };
-    assert.equal(st.enemies.length, 0);
-    assert.equal((st.zones ?? []).length, 0);
-    const ground = [...all(s, 'cloths'), ...all(s, 'floors').filter((q) => !q.thin), ...all(s, 'icing').map((m) => ({ x0: m.pts[0].x, x1: m.pts[m.pts.length - 1].x }))].sort((a, b) => a.x0 - b.x0);
-    let x = 0;
-    for (const q of ground) { assert.ok(q.x0 <= x, `${s}: a hole at ${x}..${q.x0}`); x = Math.max(x, q.x1); }
-    assert.equal(x, L(s).width);
+/** the drops with nothing under them: every hole in the ground (cloths, cake, slides), left to right */
+function holes(s: Setting): Array<{ x0: number; x1: number }> {
+  const ground = [...all(s, 'cloths'), ...all(s, 'floors').filter((q) => !q.thin), ...all(s, 'icing').map((m) => ({ x0: m.pts[0].x, x1: m.pts[m.pts.length - 1].x }))].sort((a, b) => a.x0 - b.x0);
+  const out: Array<{ x0: number; x1: number }> = [];
+  let x = 0;
+  for (const q of ground) { if (q.x0 > x) out.push({ x0: x, x1: q.x0 }); x = Math.max(x, q.x1); }
+  assert.equal(x, L(s).width);
+  return out;
+}
+test('harder as it goes (the lead, 12-22): Normal has no real drop in the first third, twenty or more after it, no two in one beat alike; Easy has a floor under every one', () => {
+  assert.deepEqual(holes('easy'), []);
+  const h = holes('normal');
+  assert.ok(h.length >= 20, `${h.length} drops`);
+  assert.ok(h[0].x0 > L('normal').width / 3 - 400, `the first drop at ${h[0].x0}`);
+  // (each inside his reach with room: one jump flies 163 px, two 292; a wider one asks for the second jump and is never near its end)
+  for (const q of h) { const w = q.x1 - q.x0; assert.ok(w <= 125 || (w >= 185 && w <= 215), `a drop of ${w} px at ${q.x0}`); }
+  for (const b of L('normal').beats) { const w = h.filter((q) => q.x0 >= b.x0 && q.x1 <= b.x1).map((q) => q.x1 - q.x0); assert.equal(new Set(w).size, w.length, `${b.name}: ${w.join(', ')}`); }
+  for (const s of SETTINGS) assert.equal((generateStage(cfg(), s) as unknown as { enemies: unknown[] }).enemies.length, 0, 'nobody on the table hurts him: only the drops do');
+});
+
+test("every drop's far side stands level with the near one or over it (one lying lower reads as a step down: he walks off it)", () => {
+  const tops = [...all('normal', 'cloths'), ...all('normal', 'floors').filter((q) => !q.thin)];
+  const near = (x: number, side: 'x0' | 'x1') => Math.min(...tops.filter((q) => Math.abs(q[side] - x) < 1).map((q) => q.y));
+  const shell = (x: number) => all('normal', 'beetles').some((b) => Math.abs(b.x - x) <= 66); // (a shell on its own cake: he stands 64 px over it)
+  for (const h of holes('normal')) {
+    const from = near(h.x0, 'x1') - (shell(h.x0) ? 64 : 0), to = near(h.x1, 'x0') - (shell(h.x1) ? 64 : 0);
+    assert.ok(to <= from + 30, `the drop at ${h.x0}: from ${from} to ${to}`);
   }
 });
 
+
 test('a place, not a corridor: no floor longer than 900 px without a second road; four places or more with two roads; the snail on the flat by the first sugar hill', () => {
   for (const s of SETTINGS) {
-    const two = L(s).beats.filter((b) => (b.floors ?? []).some((q) => q.thin) || /four cookies|sugar over cream|on the way|cookies over jelly/.test(b.name));
+    const two = L(s).beats.filter((b) => (b.floors ?? []).some((q) => q.thin) || /four cookies|on the way|cookies over jelly/.test(b.name));
     assert.ok(two.length >= 4, `${s}: ${two.length} places with two roads`);
     for (const b of L(s).beats.filter((q) => !two.includes(q))) for (const c of b.cloths ?? []) assert.ok(c.x1 - c.x0 <= 900, `${s}: ${b.name}: ${c.x1 - c.x0} px on one height`);
     const f = all(s, 'finds');
@@ -178,10 +197,11 @@ test('flags: at most 2,300 px apart, never on soft or on a piece, the last withi
 
 test('Easy is never harder: the same road, flags, sugar, jellies, breaks, stump and words; shorter cream, narrower gaps, a heart by every flag', () => {
   assert.deepEqual([L('easy').width, L('easy').exit], [L('normal').width, L('normal').exit]);
-  for (const k of ['flags', 'climbs', 'stumps', 'jellies', 'cubes', 'beetles', 'cookieDrops', 'sniffs', 'says', 'icing', 'ribbons', 'finds', 'floors'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
+  for (const k of ['flags', 'climbs', 'stumps', 'jellies', 'cubes', 'cookieDrops', 'sniffs', 'says', 'icing', 'ribbons', 'finds', 'floors'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
   const n = all('normal', 'cream'), e = all('easy', 'cream');
   assert.equal(e.length, n.length);
   n.forEach((c, i) => assert.ok(e[i].x0 >= c.x0 && e[i].x1 <= c.x1));
+  assert.deepEqual(all('easy', 'beetles').map((b) => b.x), all('normal', 'beetles').map((b) => b.x), 'the same shells');
   const gaps = (s: Setting) => { const c = all(s, 'cookies'); return c.slice(1).map((q, i) => q.x0 - c[i].x0 - COOKIE.w); };
   const ng = gaps('normal'), eg = gaps('easy');
   assert.equal(eg.length, ng.length);

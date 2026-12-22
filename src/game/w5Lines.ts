@@ -12,7 +12,7 @@ import { DARE_TEACH } from './w5Dare.ts'; // [ENG-W5F]
 
 /** a stage hint: where it is said, its words for the screen, the pad and the keys (old look), and its new-look line */
 export interface W5Hint {
-  stage: '5-2' | '5-3' | '5-4' | '5-5';
+  stage: '5-2' | '5-4' | '5-5';
   kind: DotLineRow[3];
   old: string;
   pad?: string;
@@ -50,18 +50,6 @@ export const W5_HINTS = {
   s52chair: { stage: '5-2', kind: 'story', old: 'Don\'t even think about sitting. You\'d be a chair, Pokey. You\'d be, forever, a very still chair', text: 'You\'d be a chair. Forever, a very still chair.' },
   s52all: { stage: '5-2', kind: 'info', old: 'Threads, cakes and chairs, all at once. Slow and steady, but never still', text: 'Keep going. Don\'t stop anywhere soft.' },
   s52end: { stage: '5-2', kind: 'info', old: 'Nearly out of the garden. Keep moving', text: 'Nearly out of the garden.' },
-  // ── 5-3 Closing Orchids ──
-  // (the story's "barely afternoon, and the orchids were already closing": said at the start, before the first orchid)
-  s53start: {
-    stage: '5-3', kind: 'info', old: 'It\'s barely afternoon, Pokey, and the orchids are closing already. Get the flowers before they shut',
-    text: 'Barely afternoon, and they\'re closing already.',
-  },
-  // (halfway on: the orchids stay open for less of their beat from here, the stage's "closing early")
-  s53sooner: {
-    stage: '5-3', kind: 'info', old: 'They\'re shutting sooner and sooner. Go the moment one opens, and don\'t stand there waiting',
-    text: 'They shut sooner now.',
-  },
-  s53end: { stage: '5-3', kind: 'info', old: 'The last of the orchids. Nearly through, Pokey', text: 'The last orchids. Nearly through.' },
   // ── 5-4 Silk Bridges (dusk: the light going as the orchids close) ──
   s54start: {
     stage: '5-4', kind: 'info', old: 'It\'s getting late, Pokey, and the orchids are closing. Swing across on the silk, and don\'t stop',

@@ -148,9 +148,9 @@ test('in the real engine: every stump only the second jump climbs is cleared by 
 
 // ───────────────────────────── 2. dips ─────────────────────────────
 
-/** every soft pit in a stage: its near edge and far bank (5-3's rows of orchids are over soft pits too) */
+/** every soft pit in a stage: its near edge and far bank */
 function pitsOf(st: Built): Array<{ edge: number; far: number }> {
-  return [...st.w5info.gaps, ...st.w5info.rows];
+  return [...st.w5info.gaps];
 }
 
 /**
