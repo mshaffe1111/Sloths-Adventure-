@@ -5,19 +5,25 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import './headlessDom.ts';
 import type { generateStage } from './stageGenerator.ts';
-import { layDirect, type DirectLayout } from './direct/lay.ts';
+import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
+import * as CH from './direct/chairsHarness.ts';
+import * as FE from './direct/feastHarness.ts';
 import { SOFT_TOY } from './direct/softHarness.ts';
+import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import { WEB_TOYS } from './direct/webHarness.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { W5_OTHER, W5_ROWS, w5Faults, type W5Built } from './w5OwnRowsHarness.ts';
+import { newFeastRow } from './w5Feast.ts';
+import { W5_FEAST_OTHER, W5_FEAST_OWN, W5_OTHER, W5_ROWS, w5Faults, type W5Built } from './w5OwnRowsHarness.ts';
 
 test("World 5's own rows are every World 5 piece lay.ts builds: a new one is counted, or named as none of the world's own", () => {
   const src = readFileSync(new URL('./direct/lay.ts', import.meta.url), 'utf8');
   const line = src.split('\n').find((l) => l.includes('const w5Rows = '));
   assert.ok(line, 'lay.ts builds its World 5 lists in w5Rows');
-  const lists = [...line!.matchAll(/\.\.\.\([^?]*\? \{ (\w+)/g)].map((m) => m[1]).sort();
-  assert.ok(lists.length >= 14, `every list is read: ${lists.join(', ')}`);
+  const lists = [...line!.matchAll(/\.\.\.\([^?]*\? (?:\{\} : )?\{ (\w+)/g)].map((m) => m[1]).sort();
+  assert.equal(lists.length, line!.split('...(').length - 1, `every list is read: ${lists.join(', ')}`);
   assert.deepEqual(lists, [...new Set([...Object.values(W5_ROWS).map((r) => r.built), ...W5_OTHER])].sort());
+  assert.deepEqual(Object.keys(newFeastRow()).sort(), [...W5_FEAST_OWN, ...W5_FEAST_OTHER].sort(), "the feast's own lists, each counted or named");
 });
 
 test('planted: a hand-made World 5 level with none of its things is red, and so is one that lost a piece or laid it out of reach', () => {
@@ -38,4 +44,17 @@ test('planted: a hand-made World 5 level with none of its things is red, and so 
   assert.deepEqual(run(flat(all), (s) => { delete (s as { proto?: { w5?: W5Built } }).proto!.w5!.trolleys; }), ['planted: its data lays 1 trolleys (trolley), its stage has 0']);
   // (a bed he comes to, and one on a far shelf no jump gets to)
   assert.deepEqual(run(flat({ softBeds: [...bed.softBeds, { kind: 'mossBed' as const, x: 2200, floor: 300 }] }, [bark(0, 3000), bark(2000, 2400, 300)])), ['planted: the soft bed at 2200 is never reached']);
+});
+
+test("every toy of World 5's pieces lays what its data says, each thing built and reached, on both settings", () => {
+  const TOYS: Record<string, (s: Setting) => DirectLayout> = {
+    [CH.CHAIR_TOY]: CH.chairToyLayout, [CH.CHAIRS_TOY]: CH.chairsToyLayout, [CH.DINING_TOY]: CH.diningToyLayout, [CH.LADDER_TOY]: (q) => CH.ladderToyLayout(q),
+    [FE.JELLY_TOY]: FE.jellyToyLayout, [FE.HILL_TOY]: FE.hillToyLayout, [FE.COOKIE_TOY]: FE.cookieToyLayout, [FE.FEAST_TOY]: FE.feastToyLayout,
+    ...WEB_TOYS, [TROLLEY_TOY]: trolleyToyLayout,
+  };
+  for (const [id, lay] of Object.entries(TOYS)) for (const d of ['normal', 'easy'] as const) {
+    const L = lay(d);
+    const s = withFixtureConfig(threadFixtureLevel(id), () => layDirect(threadFixtureLevel(id), L, d)) as ReturnType<typeof generateStage>;
+    assert.deepEqual(w5Faults(`${id} (${d})`, L.beats, s), []);
+  }
 });

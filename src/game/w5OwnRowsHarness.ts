@@ -8,11 +8,16 @@ import { validateStage } from './levelCheck.ts';
 export const W5_ROWS: Readonly<Record<string, { kind: string; built: string }>> = {
   softBeds: { kind: 'soft bed', built: 'beds' }, trolleys: { kind: 'trolley', built: 'trolleys' }, chairs: { kind: 'chair', built: 'followers' },
   dining: { kind: 'dining', built: 'dining' }, pads: { kind: 'leaf pad', built: 'web' }, silkLines: { kind: 'silk line', built: 'web' },
+  cream: { kind: 'cream', built: 'feast' }, jellies: { kind: 'jelly bridge', built: 'feast' }, cookies: { kind: 'cookie', built: 'feast' },
+  cookieDrops: { kind: 'cookie drop', built: 'feast' }, beetles: { kind: 'sleeping beetle', built: 'feast' },
 };
 /** what else lay.ts builds for World 5, and why none of it makes a level World 5's by itself: dressing, a find, a hop or a bounce any world
- *  has under another look, the light */
+ *  has under another look (the feast's cubes, sniffed cakes, ribbons, cloths, far table and icing too: W5_FEAST_OTHER), the light */
 export const W5_OTHER = ['light', 'stumps', 'props', 'shy', 'carvings', 'tables', 'firefly', 'cushions', 'blooms'];
+/** the feast's built lists (w5Feast.ts FeastRow) that hold World 5's own things, and the rest of them */
+export const W5_FEAST_OWN = ['cream', 'bridges', 'cookies', 'drops', 'beetles'], W5_FEAST_OTHER = ['cubes', 'sniffs', 'ribbons', 'cloths', 'far', 'icing'];
 export type W5Built = {
+  feast?: import('./w5Feast.ts').FeastRow;
   beds?: Array<{ x: number; y: number }>; trolleys?: Array<{ x0: number; x1: number; y: number }>; followers?: Array<{ x0: number; x1: number; y: number }>;
   dining?: Array<{ x0: number; x1: number; y: number; up: number; id?: number }>;
   web?: { groups?: Array<{ pads: Array<{ x: number; y: number; plat: number }> }>; silk?: Array<{ x: number; bottom: number }> };
@@ -22,6 +27,7 @@ export type W5Built = {
  *  leaf by its own floor; a silk line by a floor within a jump of its foot */
 export function w5Laid(s: ReturnType<typeof generateStage>): Array<{ row: string; at: string; reached: boolean }> {
   const w = (s as { proto?: { w5?: W5Built } }).proto?.w5 ?? {};
+  const f = w.feast;
   const reach = new Set(validateStage(s).reachableIds);
   const plats = s.platforms.filter((p) => reach.has(p.id));
   const along = (q: { x0: number; x1: number; y: number }) => {
@@ -37,6 +43,11 @@ export function w5Laid(s: ReturnType<typeof generateStage>): Array<{ row: string
     ...(w.dining ?? []).map((q) => ({ row: 'dining', at: `${q.x0}..${q.x1}`, reached: reach.has(q.id as number) })),
     ...(w.web?.groups ?? []).map((g) => ({ row: 'pads', at: `${g.pads[0].x}..${g.pads[g.pads.length - 1].x}`, reached: g.pads.every((p) => reach.has(p.plat)) })),
     ...(w.web?.silk ?? []).map((q) => ({ row: 'silkLines', at: `${q.x}`, reached: plats.some((p) => q.x > p.x - 320 && q.x < p.x + p.width + 320 && Math.abs(p.y - q.bottom) <= 320) })),
+    ...(f?.cream ?? []).map((q) => ({ row: 'cream', at: `${q.x0}..${q.x1}`, reached: plats.some((p) => !!p.soft && Math.abs(p.y - q.y) <= 40 && p.x < q.x1 && p.x + p.width > q.x0) })),
+    ...(f?.bridges ?? []).map((q) => ({ row: 'jellies', at: `${q.x0}`, reached: q.ids.every((i) => reach.has(i)) })),
+    ...(f?.cookies ?? []).filter((q) => !f!.drops.some((d) => d.cookie === q.id)).map((q) => ({ row: 'cookies', at: `${q.x}`, reached: reach.has(q.id) })),
+    ...(f?.drops ?? []).map((q) => ({ row: 'cookieDrops', at: `${q.x0}..${q.x1}`, reached: reach.has(q.cookie) && reach.has(q.jelly) })),
+    ...(f?.beetles ?? []).map((q) => ({ row: 'beetles', at: `${q.x}`, reached: reach.has(q.id) })),
   ];
 }
 /** what is wrong with World 5's own things in a hand-made level's built stage: none laid at all, one its data lays and the stage has not, or
@@ -45,7 +56,8 @@ export function w5Faults(id: string, beats: ReadonlyArray<object>, s: ReturnType
   const got = w5Laid(s), out: string[] = [];
   if (!got.some((q) => q.reached)) out.push(`${id}: hand-made, lays none of World 5's kinds (${Object.values(W5_ROWS).map((r) => r.kind).join(', ')}) built and reachable`);
   for (const [row, { kind }] of Object.entries(W5_ROWS)) {
-    const want = beats.reduce((n: number, b) => n + ((b as Record<string, unknown[] | undefined>)[row]?.length ?? 0), 0);
+    // (a row of cookies lays `n` of them: w5Feast.ts FeastBeat)
+    const want = beats.reduce((n: number, b) => n + ((b as Record<string, Array<{ n?: number }> | undefined>)[row] ?? []).reduce((m, r) => m + (row === 'cookies' ? r.n ?? 1 : 1), 0), 0);
     const mine = got.filter((q) => q.row === row);
     if (mine.length !== want) out.push(`${id}: its data lays ${want} ${row} (${kind}), its stage has ${mine.length}`);
     for (const q of mine) if (!q.reached) out.push(`${id}: the ${kind} at ${q.at} is never reached`);
