@@ -1,0 +1,93 @@
+draw check: 5-10, 6-10 at q0, upright and sideways, 4 spots each
+[land 14:30:12] 5-10 land 52s 4 spots, 32 counted frames, 160 sites 
+[port 14:30:12] 5-10 port 52s 4 spots, 32 counted frames, 153 sites 
+[land 14:31:07] 6-10 land 55s 4 spots, 32 counted frames, 194 sites 
+[port 14:31:07] 6-10 port 55s 4 spots, 32 counted frames, 184 sites 
+
+✗ 5-10 port
+    gradients 8.50 (limit 2)
+  ✗ gradients 8.50 at spot 2 (x 1075) > limit 2
+      src/game/lairQueenObjects.ts:165 (drawSilkBranch) 2.00/frame  | const g = ctx.createLinearGradient(0, top, 0, bot);
+      src/game/lairQueenObjects.ts:47 (drawLoamFloor) 1.00/frame  | const loam = ctx.createLinearGradient(0, top, 0, top + 70);
+      src/game/lairQueenObjects.ts:51 (drawLoamFloor) 1.00/frame  | const deep = ctx.createLinearGradient(0, top + 64, 0, top + 190);
+      src/game/lairQueenObjects.ts:78 (drawLoamFloor) 1.00/frame  | const mat = ctx.createLinearGradient(0, top - 3, 0, top + 12);
+      src/game/lairQueenObjects.ts:242 (drawSilkSling) 1.00/frame  | const g = ctx.createLinearGradient(0, top, 0, bot);
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 2.45 (limit 7.5)
+    drawImageCalls 151.50 (limit 400)
+    fillStrokeCalls 310.88 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 21.25 (limit 32)
+  note shrunkOver2_5x 21.25 at spot 2 (x 1075) (reported; fails over 32)
+      src/game/ropeArt.ts:111 (layRope) 10.00/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/lairKit.ts:40 (stamp) 6.50/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.75/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/w4Grit.ts:439 (drawGritBit) 0.56/frame  | ctx.drawImage(src, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+✗ 6-10 port
+    gradients 27.00 (limit 2)
+  ✗ gradients 27.00 at spot 2 (x 1030) > limit 2
+      src/game/lairReaverObjects.ts:73 (drawDock) 15.50/frame  | const g = ctx.createLinearGradient(0, top, 0, top + boardH);
+      src/game/lairReaverObjects.ts:153 (drawLogRaft) 4.00/frame  | const g = ctx.createLinearGradient(0, y, 0, y + rh);
+      src/game/lairReaver.ts:79 (drawReaverBack) 1.00/frame  | const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+      src/game/lairReaver.ts:127 (drawReaverBack) 1.00/frame  | const wg = ctx.createLinearGradient(0, horizon, 0, v.vh);
+      src/game/lairReaverObjects.ts:39 (drawDock) 1.00/frame  | const peat = ctx.createLinearGradient(0, top, 0, bottom);
+    shadowOrFilter 1.00 (limit 0)
+  ✗ shadowOrFilter 1.00 at spot 1 (x 1030) > limit 0
+      src/game/bossEntrance.ts:125  0.25/frame  | ctx.shadowBlur = 24;
+    readbacks 0.00 (limit 0)
+    drawImageScreens 1.92 (limit 7.5)
+    drawImageCalls 68.50 (limit 400)
+    fillStrokeCalls 627.75 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 19.00 (limit 32)
+  note shrunkOver2_5x 19.00 at spot 1 (x 1030) (reported; fails over 32)
+      src/game/lairKit.ts:40 (stamp) 17.25/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.75/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✗ 5-10 land
+    gradients 10.00 (limit 2)
+  ✗ gradients 10.00 at spot 2 (x 1075) > limit 2
+      src/game/lairQueenObjects.ts:165 (drawSilkBranch) 2.00/frame  | const g = ctx.createLinearGradient(0, top, 0, bot);
+      src/game/lairQueenObjects.ts:287 (drawTrunk) 1.75/frame  | const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+      src/game/lairQueenObjects.ts:47 (drawLoamFloor) 1.00/frame  | const loam = ctx.createLinearGradient(0, top, 0, top + 70);
+      src/game/lairQueenObjects.ts:51 (drawLoamFloor) 1.00/frame  | const deep = ctx.createLinearGradient(0, top + 64, 0, top + 190);
+      src/game/lairQueenObjects.ts:78 (drawLoamFloor) 1.00/frame  | const mat = ctx.createLinearGradient(0, top - 3, 0, top + 12);
+    shadowOrFilter 0.13 (limit 0)
+  ✗ shadowOrFilter 0.13 at spot 1 (x 1075) > limit 0
+      src/game/bossEntrance.ts:125  0.03/frame  | ctx.shadowBlur = 24;
+    readbacks 0.00 (limit 0)
+    drawImageScreens 2.62 (limit 7.5)
+    drawImageCalls 167.00 (limit 400)
+    fillStrokeCalls 460.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 24.13 (limit 32)
+  note shrunkOver2_5x 24.13 at spot 1 (x 1075) (reported; fails over 32)
+      src/game/lairKit.ts:40 (stamp) 15.50/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
+      src/game/stageArt.ts:96 (blitAt) 1.22/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/ropeArt.ts:111 (layRope) 0.53/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+✗ 6-10 land
+    gradients 41.00 (limit 2)
+  ✗ gradients 41.00 at spot 2 (x 1030) > limit 2
+      src/game/lairReaverObjects.ts:73 (drawDock) 26.25/frame  | const g = ctx.createLinearGradient(0, top, 0, top + boardH);
+      src/game/lairReaverObjects.ts:153 (drawLogRaft) 4.00/frame  | const g = ctx.createLinearGradient(0, y, 0, y + rh);
+      src/game/lairReaverObjects.ts:293 (drawTotem) 1.50/frame  | const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+      src/game/lairReaver.ts:79 (drawReaverBack) 1.00/frame  | const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+      src/game/lairReaver.ts:127 (drawReaverBack) 1.00/frame  | const wg = ctx.createLinearGradient(0, horizon, 0, v.vh);
+    shadowOrFilter 1.00 (limit 0)
+  ✗ shadowOrFilter 1.00 at spot 1 (x 1030) > limit 0
+      src/game/bossEntrance.ts:125  0.25/frame  | ctx.shadowBlur = 24;
+    readbacks 0.00 (limit 0)
+    drawImageScreens 2.37 (limit 7.5)
+    drawImageCalls 81.75 (limit 400)
+    fillStrokeCalls 859.75 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 27.00 (limit 32)
+  note shrunkOver2_5x 27.00 at spot 3 (x 1830) (reported; fails over 32)
+      src/game/lairKit.ts:40 (stamp) 17.75/frame  | ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
+      src/game/bossArt.ts:905 (drawPuddle) 2.25/frame  | ctx.drawImage(pic, h.x + (i - 1) * h.w * 0.22 - 6, h.floorY - 12 - ph * 12, 12, 12);
+      src/game/stageArt.ts:96 (blitAt) 1.75/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 4 of 4 asked (scenario x orientation)
+
+FAIL: 7 breach(es) (147 s; raw results in /tmp/drawcheck-qhjvXT)
+EXIT 1

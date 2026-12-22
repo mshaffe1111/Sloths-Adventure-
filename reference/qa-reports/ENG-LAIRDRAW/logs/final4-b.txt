@@ -1,0 +1,59 @@
+draw check: 9-10, 10-10 at q0, upright and sideways, 4 spots each
+[port 15:10:04] 9-10 port 61s 4 spots, 32 counted frames, 201 sites 
+[land 15:10:08] 9-10 land 64s 4 spots, 32 counted frames, 209 sites 
+[port 15:10:52] 10-10 port 48s 4 spots, 32 counted frames, 159 sites 
+[land 15:10:55] 10-10 land 47s 4 spots, 32 counted frames, 159 sites 
+
+✓ 9-10 port
+    gradients 0.13 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.68 (limit 7.5)
+    drawImageCalls 127.00 (limit 400)
+    fillStrokeCalls 966.50 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 1 (x 925) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.50/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 10-10 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 1.93 (limit 7.5)
+    drawImageCalls 180.25 (limit 400)
+    fillStrokeCalls 390.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 1 (x 1060) (reported; fails over 32)
+      src/game/stageArt.ts:96 (blitAt) 0.59/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 9-10 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.56 (limit 7.5)
+    drawImageCalls 151.00 (limit 400)
+    fillStrokeCalls 1625.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 6.00 (limit 32)
+  note shrunkOver2_5x 6.00 at spot 1 (x 925) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.50/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 10-10 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 2.46 (limit 7.5)
+    drawImageCalls 192.00 (limit 400)
+    fillStrokeCalls 578.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 2.00 (limit 32)
+  note shrunkOver2_5x 2.00 at spot 0 (x 1300) (reported; fails over 32)
+      src/game/stageArt.ts:96 (blitAt) 1.09/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (155 s; raw results in /tmp/drawcheck-A75MkW)
+EXIT 0

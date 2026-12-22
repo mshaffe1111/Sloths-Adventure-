@@ -1,0 +1,24 @@
+ 0 RED   turn: the rage gradient made each frame :: 3 - 6-10: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, ho | 4 - 6-10: the turn into the rage makes each look once, never one a frame | 7 - 10-10: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, h | 8 - 10-10: the turn into the rage makes each look once, never one a frame | 10 - 6-10: the rage is painted with its own looks and none of the calm's; a new try brings | 11 - 10-10: the rage is painted with its own looks and none of the calm's; a new try bring
+ 1 RED   turn: the rage laid at full, not at k :: 15 - the turn: at k the calm is painted whole and the rage over it at k; at either end onl
+ 2 RED   turn: the rage never kept apart from the calm (same key) :: 10 - 6-10: the rage is painted with its own looks and none of the calm's; a new try brings | 11 - 10-10: the rage is painted with its own looks and none of the calm's; a new try bring | 15 - the turn: at k the calm is painted whole and the rage over it at k; at either end onl
+ 3 RED   boards: one shade for all :: 12 - 6-10: every board keeps its own shade, the same one wherever the camera stands
+ 4 RED   boards 10-10: one shade for all :: 13 - 10-10: every board keeps its own shade, the same one wherever the camera stands
+ 5 RED   5-10 loam: the rage keeps the calm soil :: 9 - 5-10: the rage is painted with its own looks and none of the calm's; a new try brings 
+ 6 RED   5-10 branch: the rage keeps the calm wood :: 9 - 5-10: the rage is painted with its own looks and none of the calm's; a new try brings 
+ 7 RED   vignette: its colour left out of the key :: 9 - 5-10: the rage is painted with its own looks and none of the calm's; a new try brings  | 10 - 6-10: the rage is painted with its own looks and none of the calm's; a new try brings | 11 - 10-10: the rage is painted with its own looks and none of the calm's; a new try bring | 17 - the vignette: one ring for a shape of view, another when the shape or the colour chan
+ 8 RED   vignette: its shape left out of the key :: 17 - the vignette: one ring for a shape of view, another when the shape or the colour chan
+ 9 RED   crater: frozen glow :: 14 - 9-10: the crater and the eggs breathe as they did (within a 128th), from kept glows
+10 RED   eggs: frozen glow :: 14 - 9-10: the crater and the eggs breathe as they did (within a 128th), from kept glows
+11 RED   eyes: frozen flicker :: 19 - an entrance: no shadowBlur on the game's canvas, its eyes made once a step, its name'
+12 RED   line glow: its colour left out :: 18 - a line glow is made once, stamped in three parts end to end, and made again when its 
+13 RED   line glow: its px left out :: 18 - a line glow is made once, stamped in three parts end to end, and made again when its 
+14 RED   line glow: a lost context never seen :: 18 - a line glow is made once, stamped in three parts end to end, and made again when its 
+15 RED   name glow: a new name keeps the old pictures alive :: 19 - an entrance: no shadowBlur on the game's canvas, its eyes made once a step, its name'
+16 RED   name glow: its size left out :: 19 - an entrance: no shadowBlur on the game's canvas, its eyes made once a step, its name'
+17 RED   name glow: a lost context never seen :: 19 - an entrance: no shadowBlur on the game's canvas, its eyes made once a step, its name'
+18 RED   name glow: shadowBlur back on the frame :: 19 - an entrance: no shadowBlur on the game's canvas, its eyes made once a step, its name'
+19 RED   fronds: a gradient a leaflet :: 5 - 9-10: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, ho | 6 - 9-10: the turn into the rage makes each look once, never one a frame | 20 - a crown's lobes are one fill a colour and a frond's leaflets make two gradients a ton
+20 RED   crown: merged when see-through :: 20 - a crown's lobes are one fill a colour and a frond's leaflets make two gradients a ton
+21 RED   fillAlong: not undone :: 15 - the turn: at k the calm is painted whole and the rage over it at k; at either end onl | 16 - a kept gradient lies where the one made on the spot lay
+22 RED   trunks: made each frame :: 5 - 9-10: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, ho | 6 - 9-10: the turn into the rage makes each look once, never one a frame
+EXIT 0
