@@ -11,7 +11,7 @@ import { spireKindFaults } from './spire/spireKinds.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { netJoins, netsHeld, netTouches } from './net.ts';
 import { goalCountsPetals } from './goals.ts';
-import { withSetting } from './settingDials.ts';
+import { dialsSetting, withSetting } from './settingDials.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Difficulty } from './difficulty.ts';
 import { builtOnArcs, linkArcs } from './gen2/reach.ts';
@@ -23,6 +23,7 @@ import type { Rope } from './types.ts';
 import type { Zone } from './zones.ts';
 import { maxRise } from './protoCheck.ts';
 import { airFrom, airWorld, FloodCache, roomOn, wallIn, type AirWorld } from './airPath.ts';
+import { flyBound, type AirBound, type AirMoves } from './airBound.ts';
 import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
@@ -52,6 +53,7 @@ import {
   airStep,
   canGrabSwing,
   chainWindow,
+  easeAssist,
   isChain,
   flightReach,
   maxDropReach,
@@ -566,48 +568,17 @@ export interface CheckGraph {
 }
 
 /** his body, against the water: half its width, its height, and how far over the ground he took off from a jump can carry his head */
-/** the air test's reach by whole px of height (a plain number lookup within +-32k px; a map past that) */
-const AIR_REACH_SIZE = 65536;
-/** ENG-LOADFAST: the heights in one block of the memo (a block is made the first time a height in it is asked: a load asks a few
- *  thousand heights, and filling 4 x 512 KB with NaN on every phone load was a GC's work for nothing) */
-const AIR_REACH_BLOCK = 1024;
-class AirReachMemo {
-  private readonly blocks: Array<Float64Array | undefined> = new Array(AIR_REACH_SIZE / AIR_REACH_BLOCK);
-  private readonly far = new Map<number, number>();
-  /** the blocks made (each AIR_REACH_BLOCK x 8 bytes; all of them: the old whole array) */
-  made = 0;
-  get(d: number): number | undefined {
-    const i = d + 32768;
-    if (i >= 0 && i < 65536) {
-      const b = this.blocks[(i / AIR_REACH_BLOCK) | 0];
-      if (!b) return undefined;
-      const v = b[i % AIR_REACH_BLOCK];
-      return v === v ? v : undefined;
-    }
-    return this.far.get(d);
-  }
-  set(d: number, v: number): void {
-    const i = d + 32768;
-    if (i >= 0 && i < 65536) {
-      const k = (i / AIR_REACH_BLOCK) | 0;
-      let b = this.blocks[k];
-      if (!b) { b = this.blocks[k] = new Float64Array(AIR_REACH_BLOCK).fill(NaN); this.made++; }
-      b[i % AIR_REACH_BLOCK] = v;
-    } else this.far.set(d, v);
-  }
-}
 /**
- * The air test's reach by height and its floods, by the moves it reads (validateStageOn), the most recently used last. ENG-AIRFAST2:
- * bounded (the lead, 12-20 4:07 PM): at most AIR_REACH_KEEP move sets are kept (1 MB of reach each, and its kept floods at most AIR_FLOOD_ROWS rows),
+ * The air test's reach by height (airBound.ts: flown on the engine's own air step, by the setting, the help and whether the stage counts the leaf)
+ * and its floods, by the moves it reads (validateStageOn), the most recently used last. ENG-AIRFAST2:
+ * bounded (the lead, 12-20 4:07 PM): at most AIR_REACH_KEEP move sets are kept (their flown tables, and kept floods at most AIR_FLOOD_ROWS rows),
  * the least recently used dropped first; a dropped one is filled again when asked, the same numbers. A stage's own arcs are not in the
  * key (they were, and every stage's arcs kept another 1 MB for the session): they are put on at the lookup.
  */
 interface AirReachSet {
-  ledge: AirReachMemo;
-  climb: AirReachMemo;
-  allowDouble: boolean;
-  hold: number;
-  allowGlide: boolean;
+  /** the move set's key (airReachFor) and its furthest flights */
+  key: string;
+  bound: AirBound;
   /** the floods asked of this move set (airPath.ts FloodCache: by everything a flood reads, its reach by kind and arcs) */
   floods: FloodCache;
   /** ENG-LOADFAST: by this set's arcs and another reach's (airAgrees), the heights where the two are proven the same number: [lo, hi,
@@ -623,12 +594,13 @@ export const AIR_FLOOD_ROWS = 16384;
 export const airReachHeld = (): { keys: number; bytes: number; floods: number; floodRows: number; aliases: number; agrees: number; recent: number } => {
   let floods = 0, floodRows = 0, aliases = 0, agrees = 0;
   for (const e of AIR_REACH.values()) { floods += e.floods.size; floodRows += e.floods.heldRows; aliases += e.floods.aliasCount; agrees += e.agree.size; }
-  let blocks = 0;
-  for (const e of AIR_REACH.values()) blocks += e.ledge.made + e.climb.made;
-  return { keys: AIR_REACH.size, bytes: blocks * AIR_REACH_BLOCK * 8, floods, floodRows, aliases, agrees, recent: AIR_RECENT.length };
+  let bytes = 0;
+  for (const e of AIR_REACH.values()) bytes += e.bound.bytes;
+  return { keys: AIR_REACH.size, bytes, floods, floodRows, aliases, agrees, recent: AIR_RECENT.length };
 };
-function airReachFor(allowDouble: boolean, hold: number, allowGlide: boolean): AirReachSet {
-  const key = `${allowDouble}|${hold}|${allowGlide}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
+function airReachFor(moves: AirMoves): AirReachSet {
+  // (a held jump, CheckOptions.hold, is never longer in the air than the full one: the held walk asks the same flights)
+  const key = `${moves.setting}|${moves.assist}|${moves.glide}`;
   let m = AIR_REACH.get(key);
   if (m) { AIR_REACH.delete(key); AIR_REACH.set(key, m); return m; }
   while (AIR_REACH.size >= AIR_REACH_KEEP) {
@@ -639,53 +611,35 @@ function airReachFor(allowDouble: boolean, hold: number, allowGlide: boolean): A
     for (let i = AIR_RECENT.length - 1; i >= 0; i--) if (AIR_RECENT[i].set === gone) AIR_RECENT.splice(i, 1);
     for (const e of AIR_REACH.values()) for (const [id, r] of e.agree) if (r.with === gone) e.agree.delete(id);
   }
-  AIR_REACH.set(key, (m = { ledge: new AirReachMemo(), climb: new AirReachMemo(), allowDouble, hold, allowGlide, floods: new FloodCache(AIR_FLOOD_ROWS), agree: new Map() }));
+  AIR_REACH.set(key, (m = { key, bound: flyBound(moves), floods: new FloodCache(AIR_FLOOD_ROWS), agree: new Map() }));
   return m;
 }
-/** the air test's reach at a height (the furthest any move the set allows carries him there, +8; -1 none): a function of the set, the
- *  kind and the arcs only (a kept flood calls it after its check) */
+/** the air test's reach at a height: how far from the take-off the furthest flight the set allows is there (airBound.ts), -1 none: a
+ *  function of the set, the kind and the arcs only (a kept flood calls it after its check). A height between two whole px reads the lower */
 function airReach(e: AirReachSet, kind: 'ledge' | 'climb', arcGap: number, dy: number): number {
-  const d = Math.round(dy);
-  let r = airReachRaw(e, kind, d);
-  // (the stage's arcs, put on at the lookup: the same max, then the same +8)
-  if (d <= 20 && arcGap > r) r = arcGap;
-  return r >= 0 ? r + 8 : r;
-}
-/** the set's own reach at a whole height, before the arcs (memoised) */
-function airReachRaw(e: AirReachSet, kind: 'ledge' | 'climb', d: number): number {
-  const memo = e[kind];
-  let r = memo.get(d);
-  if (r === undefined) {
-    r = Math.max(reachJump(d, false), e.allowDouble ? reachJump(d, true) : -1);
-    if (e.hold) r = Math.max(r, reachJumpHeld(d, false, e.hold), e.allowDouble ? reachJumpHeld(d, true, e.hold) : -1);
-    if (e.allowGlide) r = Math.max(r, reachGlide(d, false), reachGlide(d, true));
-    if (kind === 'climb') r = Math.max(r, reachMin(d, PHYS.treeHopV, 240, true), reachMin(d, PHYS.treeLeapV, 330, true));
-    memo.set(d, r);
-  }
-  return r;
+  return airReachEff(e, kind, arcGap, Math.floor(dy));
 }
 /** a reach the air test asks: a move set and the stage's arcs (airReach) */
 interface AirReachOf { set: AirReachSet; arcGap: number }
-/** the reach at a whole height as airReach answers it, less its +8 (the arcs put on) */
+/** the reach at a whole height as airReach answers it (the stage's arcs put on at the lookup: flown too, and shorter) */
 const airReachEff = (e: AirReachSet, kind: 'ledge' | 'climb', arcGap: number, d: number): number => {
-  const r = airReachRaw(e, kind, d);
+  const r = e.bound[kind].at(d);
   return d <= 20 && arcGap > r ? arcGap : r;
 };
 export const AIR_AGREE_KEEP = 8;
 /**
- * ENG-LOADFAST: is reach `o`'s the same number as reach `b`'s at every whole height from lo to hi (rounded as airReach rounds)? A flood
+ * ENG-LOADFAST: is reach `o`'s the same number as reach `b`'s at every whole height from lo to hi (whole px as airReach reads them)? A flood
  * reads its reach only at heights in that span (airPath.ts airFrom: 0, the bottom's, and each row's, all between its bottom and its top),
  * so where the two agree the flood is the same flood, whichever made it. Each height is compared once (a run outward from 0, stopped for
  * good at the first height they differ). 1-1 Easy: the full walk without the arcs (easyMode.ts easyHoldSoften) asks the floods the
- * petal pass's walk with them just made (the arcs only reach past a jump's own reach at a height a flood of it never reads), and the
- * held walk the full walk's (the held jump goes further than the full one only thousands of px under the take-off: from 8,596 px on the dials levelCheckAirReach.test.ts runs).
+ * petal pass's walk with them just made (the flown bound is past every arc at every height), and the held walk is the full walk's own set.
  */
 function airAgrees(o: AirReachOf, b: AirReachOf, kind: 'ledge' | 'climb', lo: number, hi: number): boolean {
-  lo = Math.round(lo);
-  hi = Math.round(hi);
+  lo = Math.floor(lo);
+  hi = Math.floor(hi);
   if (!(lo <= 0 && hi >= 0)) return false;
   const e = o.set;
-  const id = `${kind}|${o.arcGap}|${b.arcGap}|${b.set.hold}|${b.set.allowDouble}|${b.set.allowGlide}`;
+  const id = `${kind}|${o.arcGap}|${b.arcGap}|${b.set.key}`;
   let rec = e.agree.get(id);
   if (!rec || rec.with !== b.set) {
     while (e.agree.size >= AIR_AGREE_KEEP) e.agree.delete(e.agree.keys().next().value as string);
@@ -710,15 +664,11 @@ function airAgrees(o: AirReachOf, b: AirReachOf, kind: 'ledge' | 'climb', lo: nu
   }
   return true;
 }
-/** @internal (levelCheckAirReach.test.ts) airAgrees on two reaches made from their moves and arcs */
-export const airAgreeProbe = (a: { allowDouble: boolean; hold: number; allowGlide: boolean; arcGap: number }, b: { allowDouble: boolean; hold: number; allowGlide: boolean; arcGap: number },
-  kind: 'ledge' | 'climb', lo: number, hi: number): boolean => {
-  const sa = airReachFor(a.allowDouble, a.hold, a.allowGlide), sb = airReachFor(b.allowDouble, b.hold, b.allowGlide);
-  return airAgrees({ set: sa, arcGap: a.arcGap }, { set: sb, arcGap: b.arcGap }, kind, lo, hi);
-};
-/** @internal (the same test) the two reaches' numbers at a whole height, as a flood reads them */
-export const airReachProbe = (a: { allowDouble: boolean; hold: number; allowGlide: boolean; arcGap: number }, kind: 'ledge' | 'climb', d: number): number =>
-  airReach(airReachFor(a.allowDouble, a.hold, a.allowGlide), kind, a.arcGap, d);
+/** @internal (levelCheckAirReach.test.ts) a reach made from its flights and a stage's arcs, kept by no check */
+export const airReachOfBound = (key: string, bound: AirBound, arcGap = -Infinity): AirReachOf => ({ set: { key, bound, floods: new FloodCache(1), agree: new Map() }, arcGap });
+/** @internal (the same test) airAgrees, and a reach's number at a height as a flood reads it */
+export const airAgreeProbe = airAgrees;
+export const airReachProbe = (o: AirReachOf, kind: 'ledge' | 'climb', d: number): number => airReach(o.set, kind, o.arcGap, d);
 /** the reaches the last checks kept floods by (at most AIR_RECENT_KEEP, the latest last): a check's flood may be one of theirs
  *  (airAgrees) */
 const AIR_RECENT: AirReachOf[] = [];
@@ -1051,21 +1001,21 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     return !(Math.min(inL, inR) <= back);
   };
 
-  /** how far past a piece's end his middle may be and still land on it, falling: the engine's own (engine.ts onFloor: STAND_SIDE of his
-   *  44 px, and FORGIVE.landPx a falling foot that misses by a little), on Normal, the smaller of the two settings: so this test never
-   *  counts a landing the game refuses on either setting (the lead, 12-20) */
-  const AIR_LAND = STAND_SIDE * HERO_WIDTH + FORGIVE.normal.landPx;
+  /**
+   * the furthest he flies, on the setting this stage is played on (a gen2 stage's own; else the dials the build or its judge stands on,
+   * settingDials.ts; else Normal, the smaller of the two) with the help the engine gives there (engine.ts assistNow): airBound.ts. How far
+   * past a piece's end he lands is the same flights' (`land`), so this test never counts a landing the game refuses on that setting
+   */
+  const setting = dialsSetting() ?? 'normal';
+  const airSet = airReachFor({ setting, assist: setting === 'easy' ? 1 : easeAssist(mission), glide: allowGlide });
   /**
    * is there air between the take-off and the landing at all (airPath.ts)? A leap off a climb or a drop off a ledge with a wall it cannot
    * pass between (a pocket a full-height wall closes on one side and a ledge roofs over) is no way on (ENG-SPIRE3: 4-9's block 82 was
    * reached by a leap off vine 21 through wall 81 and by drops through the ring's ledges). Only where a wall stands near: with none, the
-   * reach links stand as they were. Every reach counted generously (no margin, every move the stage allows).
+   * reach links stand as they were. Every reach is his furthest flight there (no margin, no pad, every move he has).
    */
-  let air: AirWorld = airWorld({ walls: [], lids: [], half: BODY_HALF, height: BODY_H, land: AIR_LAND, lo: 0, hi: 0 }, []);
-  const airRise = () => maxRise() + 26;
-  // (the reach by height and the floods, kept across checks by the moves this stage allows (airReachFor): the reach tables under them
-  // never change once filled (physics.ts reachTable). ENG-AIRFAST: one memo a check refilled ~180 heights each)
-  const airSet = airReachFor(allowDouble, opts.hold || 0, allowGlide);
+  let air: AirWorld = airWorld({ walls: [], lids: [], half: BODY_HALF, height: BODY_H, land: airSet.bound.land, lo: 0, hi: 0 }, []);
+  // (the reach by height and the floods, kept across checks by the moves this stage allows: airReachFor)
   const airArcGap = opts.arcs ? Math.max(opts.arcs.single.gap, opts.arcs.double.gap) : -Infinity;
   const airReachBy = { ledge: airReachFn(airSet, 'ledge', airArcGap), climb: airReachFn(airSet, 'climb', airArcGap) };
   const wallNear = (x0: number, x1: number, y0: number, y1: number) => wallIn(air, x0, x1, y0, y1);
@@ -1078,7 +1028,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     let f = floods.get(key);
     if (!f || f.bottom < b.y) {
       const bottom = Math.max(b.y, f ? f.bottom + 2 * (f.bottom - from.y0) : from.y1 + 600);
-      const rise = airRise();
+      const rise = airSet.bound[kind].top;
       const lo = from.y0 - Math.max(bottom, from.y1);
       const other = others.find(({ o }) => airAgrees(own, o, kind, lo, rise));
       const use = other ? other.o : own;
@@ -1093,17 +1043,22 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   // (a buried landing, no room over it to stand, is not this test's: the links stand as they were. roomOn, airPath.ts)
   const roomMemo = new Map<Platform, boolean>();
   const room = (b: Platform) => { let r = roomMemo.get(b); if (r === undefined) roomMemo.set(b, (r = roomOn(b, air))); return r; };
+  /** is the gap to it wider than his furthest flight onto a piece of its kind at its height, whatever stands between? */
+  const tooFar = (kind: 'ledge' | 'climb', gap: number, dy: number, b: Platform): boolean =>
+    gap > airSet.bound[kind].gap(Math.floor(dy), b.type === 'solid' && b.height >= WALL_H);
   const airLedge = (a: Platform, b: Platform): boolean => {
     if (goes(a) || goes(b) || !room(b)) return true;
     const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b);
-    if (!wallNear(Math.min(ax0, bx0) - BODY_HALF, Math.max(ax1, bx1) + BODY_HALF, a.y - airRise() - BODY_H, Math.max(a.y, b.y))) return true;
+    if (!wallNear(Math.min(ax0, bx0) - BODY_HALF, Math.max(ax1, bx1) + BODY_HALF, a.y - airSet.bound.ledge.top - BODY_H, Math.max(a.y, b.y))) return true;
+    if (tooFar('ledge', Math.max(0, bx0 - ax1, ax0 - bx1), a.y - b.y, b)) return false;
     return landsFrom(a, { x0: ax0, x1: ax1, y0: a.y, y1: a.y }, 'ledge', b);
   };
   const airClimb = (v: Vine, b: Platform): boolean => {
     if (goes(b) || !room(b)) return true;
     // (his body on the climb: the engine holds him at the vine's x, his 19 px half each side, engine.ts)
     const x0 = v.x - 19, x1 = v.x + 19, [bx0, bx1] = ext(b);
-    if (!wallNear(Math.min(x0, bx0) - BODY_HALF, Math.max(x1, bx1) + BODY_HALF, v.topY - airRise() - BODY_H, Math.max(v.bottomY, b.y))) return true;
+    if (!wallNear(Math.min(x0, bx0) - BODY_HALF, Math.max(x1, bx1) + BODY_HALF, v.topY - airSet.bound.climb.top - BODY_H, Math.max(v.bottomY, b.y))) return true;
+    if (tooFar('climb', Math.max(0, bx0 - x1, x0 - bx1), v.topY - b.y, b)) return false;
     return landsFrom(v, { x0, x1, y0: v.topY, y1: v.bottomY }, 'climb', b);
   };
 
@@ -1144,7 +1099,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // (the air between a take-off and a landing, airPath.ts: the walls as above, and every solid piece that stands where it is as a lid)
     floods.clear();
     roomMemo.clear();
-    air = airWorld({ walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: AIR_LAND, lo: stripLo, hi: stripHi }, plats);
+    air = airWorld({ walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: airSet.bound.land, lo: stripLo, hi: stripHi }, plats);
 
     // 1. jumps between platforms (only compare neighbours within a plausible horizontal window)
     // To the right the window is 460 px. To the left a platform can only be reached if the gap is within the furthest any jump
