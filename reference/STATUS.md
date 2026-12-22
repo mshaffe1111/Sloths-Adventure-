@@ -162,3 +162,8 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
   every dropped link on 1-1 is flown: none possible = re-record the 11 only; any possible = the check is too strict, to the engine line.
 - RULED: the vault is not blocked by 3-7 kid Easy 2. NEW JOB for 12-22 (live today, REPORTED): a jump pressed 0 or 1 frame past an edge beside a
   climb's top is eaten by the climb (3-7 x 10,024). Vault sweeps so far: 1-5, 3-9, 4-2 108 of 108 each; 3-7 104 of 108 before and after.
+- 9:35 PM: THE LEVEL CHECK IS TOO STRICT (REPORTED, ENG-BOTS2; lists and scripts in reference/qa-reports/ENG-BOTS2/logs/tierBots-1-1/ on t-eng-bots2): of 330 links
+  1726d31af drops on 1-1 (layouts 1-40), 202 are buried steps (right), 125 not done in ~82,000 flights, 3 real (Easy doubles over 277-287 px, 5 to
+  10 percent of timings). Line: levelCheck.ts:647-660 airReach / airPath.ts Flood.spans, 36-54 px short. It errs safe (refuses, never lets a bad
+  jump in). FIRST ENGINE JOB 12-22, BEFORE 4-9: the bound flown on the engine's own step, no pad; then re-record tierBots' moved runs only.
+  SECOND: the eaten jump (3-7 x 10,024). 4-9's release also owes a lock against live MAIN (whether the strict check moved any live layout).
