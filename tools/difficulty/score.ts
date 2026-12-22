@@ -14,7 +14,8 @@
  * al. 1993 and Fredrickson & Kahneman 1993, people judge a stretch by its peak, not its length). One constant turns raw load into the
  * 0-100 meter: SCALE, set ONCE so that 1-1 on Normal (all seeds) reads Matt's 4 (11-12 8:31 PM ET). Nothing is tuned per stage.
  */
-import { setDifficulty } from '../../src/game/difficulty.ts';
+import { isEasy, setDifficulty } from '../../src/game/difficulty.ts';
+import { fallPriceAt } from '../../src/game/fallPrice.ts';
 import { RealPlay, DT } from '../../src/game/realPlay.ts';
 import { CastPlay } from '../../src/game/castPlay.ts';
 import { castDef } from '../../src/game/predators/registry.ts';
@@ -191,6 +192,8 @@ function costAt(st: any, softOn: boolean, x0: number, x1: number, miss: JumpRepo
   const lo = Math.min(x0, x1), hi = Math.max(x0, x1);
   const hf = (st.heartFalls ?? []).find((h: any) => h.x0 <= hi && h.x1 >= lo);
   if (hf) return hf.soft ? 'soft' : 'heart';
+  // (a hand-made level's drop has its own price: fallPrice.ts, a heart on Normal, nothing on Easy)
+  if (miss === 'fall' && st.fallPrice && fallPriceAt(st.fallPrice, (lo + hi) / 2) !== 'life') return isEasy() ? 'soft' : 'heart';
   if (miss === 'fall') return softOn ? 'soft' : 'life';
   return 'retry';
 }

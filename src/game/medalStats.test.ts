@@ -1,13 +1,13 @@
 /**
  * What the engine reports at a stage's end for the medals (badges.ts StageStats), played in the real engine (realPlay.ts): World 5's
- * cakes avoided and silk shaken off, and the stage's difficulty and Dot's help setting.
+ * cakes avoided and the times he wiggled free of a soft seat (the Silk Shaker), and the stage's difficulty and Dot's help setting.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
+import { softChair, w5Where } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
-import { BUTLER, SIT, type W5Extras } from './w5Kit.ts';
-import { SILK_SHED_FROM } from './w5Play.ts';
+import { BUTLER, SOFT, type W5Extras } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
 
 const w5Of = (sim: RealPlay) => (sim.stage as unknown as { proto: { w5: W5Extras } }).proto.w5;
@@ -35,20 +35,19 @@ test("5-2: a tray punched away counts as a cake avoided, and on a clear so does 
   assert.equal(typeof s.quiet, 'boolean');
 });
 
-test('5-2: silk that had crept a quarter of the way up him and is shaken off counts once', () => {
-  const sim = new RealPlay('5-2', 1);
+test('wiggling free of a soft chair\'s seat counts once for the Silk Shaker (ENG-W5A: a shed is one wiggle-free)', () => {
+  const at = w5Where('a soft chair', (q) => !!softChair(q));
+  const sim = new RealPlay(at.id, at.seed);
   sim.safe = false;
-  sim.stand(600, G);
-  for (let i = 0; i < 3; i++) sim.frame({ right: true });
-  for (let i = 0; i < 6; i++) sim.frame();
-  // stand still until the silk has a real hold (short of the wrap)
-  for (let i = 0; i < 30 * (SIT.drowse + SIT.creep) && sim.e.w5.silk < SILK_SHED_FROM + 0.05; i++) sim.frame();
-  assert.ok(sim.e.w5.silk >= SILK_SHED_FROM, `silk ${sim.e.w5.silk}`);
+  const chair = softChair(at.st)!;
+  sim.stand(chair.x - 40, chair.y);
+  for (let i = 0; i < 6 && sim.p.x < chair.x - 4; i++) sim.frame({ right: true });
+  for (let i = 0; i < 30 * 2 && !sim.e.w5.held; i++) sim.frame();
+  assert.ok(sim.e.w5.held, 'sat in the seat');
   assert.equal(stats(sim).silkShed, 0);
-  for (let k = 0; k < 12 && sim.e.w5.silk > 0; k++) {
-    for (let i = 0; i < 3; i++) sim.frame({ left: true });
-    for (let i = 0; i < 3; i++) sim.frame({ right: true });
-  }
-  assert.equal(sim.e.w5.silk, 0, 'shaken off');
+  sim.wait(SOFT.sink + 0.2);
+  for (let k = 0; k < 8 && sim.e.w5.softNow.phase === 'held'; k++) for (let i = 0; i < 3; i++) sim.frame(k % 2 ? { right: true } : { left: true });
+  sim.wait(SOFT.pop + 0.2);
+  assert.equal(sim.e.w5.held, false, 'free');
   assert.equal(stats(sim).silkShed, 1);
 });

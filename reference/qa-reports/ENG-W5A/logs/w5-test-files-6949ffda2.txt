@@ -1,0 +1,94 @@
+w5 test files at 6949ffda2
+=== src/game/dotGuide.test.ts
+# pass 28
+# fail 0
+=== src/game/dotGuideDown.test.ts
+# pass 29
+# fail 0
+=== src/game/dotGuidePlace.test.ts
+# pass 17
+# fail 0
+=== src/game/dotGuideRoom.test.ts
+# pass 3
+# fail 0
+=== src/game/medalStats.test.ts
+# pass 2
+# fail 0
+=== src/game/meecaCamera.test.ts
+# pass 4
+# fail 0
+=== src/game/meecaFace.test.ts
+# pass 4
+# fail 0
+=== src/game/meecaFix.test.ts
+# pass 13
+# fail 0
+=== src/game/meecaQA.test.ts
+# pass 12
+# fail 0
+=== src/game/meecaReal.test.ts
+# pass 16
+# fail 0
+=== src/game/meecaStage.test.ts
+# pass 10
+# fail 0
+=== src/game/meecaWall.test.ts
+# pass 9
+# fail 0
+=== src/game/w5Anims.test.ts
+# pass 8
+# fail 0
+=== src/game/w5Backdrop.test.ts
+# pass 3
+# fail 0
+=== src/game/w5Fair.test.ts
+# pass 9
+# fail 0
+=== src/game/w5Kit.test.ts
+# pass 14
+# fail 0
+=== src/game/w5Lips.test.ts
+# pass 6
+# fail 0
+=== src/game/w5Order.test.ts
+# pass 26
+# fail 0
+=== src/game/w5Play.test.ts
+# pass 6
+# fail 0
+=== src/game/w5QA5.test.ts
+# pass 9
+# fail 0
+=== src/game/w5QA6.test.ts
+not ok 4 - 5-3's first orchid: standing still all along its stretch, no silk creeps up him (the lesson is the orchid)
+# pass 13
+# fail 1
+=== src/game/w5RealReach.test.ts
+# pass 5
+# fail 0
+=== src/game/w5RespawnStill.test.ts
+not ok 1 - 5-2: back at a flag after a lost life, standing untouched costs no heart (as at the stage start)
+# pass 0
+# fail 1
+=== src/game/w5Soft.test.ts
+# pass 10
+# fail 0
+=== src/game/w5SpiderView.test.ts
+# pass 7
+# fail 0
+=== src/game/w5Stage54.test.ts
+# pass 12
+# fail 0
+=== src/game/w5Stage55.test.ts
+# pass 13
+# fail 0
+=== src/game/w5Stages.test.ts
+# pass 13
+# fail 0
+=== src/game/w5Sway.test.ts
+# pass 1
+# fail 0
+=== src/game/w5Teach.test.ts
+# pass 2
+# fail 0
+EXIT 0

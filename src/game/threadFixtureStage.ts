@@ -58,6 +58,24 @@ import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BUD_TOY, budToyLayout } from './direct/budHarness.ts';
 import { SHADE_TOY, shadeToyLayout } from './direct/shadeHarness.ts';
 import { STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
+import { SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
+import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
+import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayout, SWING_TOY, swingToyLayout, WEB_TOY, webToyLayout } from './direct/webHarness.ts'; // (ENG-W5E)
+import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
+import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
+import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
+import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
+import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
+import { CANDLES_TOY, candlesToyLayout, DUSK_TOY, duskToyLayout, HALL_TOY, hallToyLayout, LAMPS_TOY, lampsToyLayout, MOON_TOY, moonToyLayout } from './direct/lightHarness.ts';
+import { COOKIE_TOY, cookieToyLayout, FEAST_TOY, feastToyLayout, HILL_TOY, hillToyLayout, JELLY_TOY, jellyToyLayout, RUN_TOY, runToyLayout, SNIFF_TOY, sniffToyLayout } from './direct/feastHarness.ts'; // (ENG-W5D)
+import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
+import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
+import { BASKET_TOY, basketToyLayout, BREATH_TOY, breathToyLayout, DARE_TOY, dareToyLayout, POSTS_TOY, postsToyLayout, STEAM_TOY, steamToyLayout } from './direct/dareHarness.ts'; // [ENG-W5F]
+// ── ENG-W5H ──
+import { MOON_TOY as BREATH_MOON_TOY, moonToyLayout as breathMoonToyLayout, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
+import { CROWD_TOY, crowdToyLayout, ROOMS_TOY, roomsToyLayout } from './direct/roomsHarness.ts';
+// ── /ENG-W5H ──
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -363,6 +381,59 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   rocks: { id: ROCKS_TOY, layout: rocksToyLayout, from: '4-1', cfg: { asides: false } },
   mossSpray: { id: MOSS_SPRAY_TOY, layout: mossSprayToyLayout, from: '4-1', cfg: { asides: false } },
   edge: { id: EDGE_TOY, layout: edgeToyLayout, from: '4-1', cfg: { asides: false } },
+  // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
+  soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },
+  stumps: { id: STUMP_TOY, layout: stumpToyLayout, from: '5-1', cfg: { asides: false } },
+  // (5-1's other pieces, ENG-W5B: on 5-1's config too)
+  trolley: { id: TROLLEY_TOY, layout: trolleyToyLayout, from: '5-1', cfg: { asides: false } },
+  glide: { id: ARRIVE_TOY, layout: arriveToyLayout, from: '5-1', cfg: { asides: false } },
+  props: { id: PROPS_TOY, layout: propsToyLayout, from: '5-1', cfg: { asides: false } },
+  orchids: { id: SHY_TOY, layout: shyToyLayout, from: '5-1', cfg: { asides: false } },
+  rows: { id: ROWS_TOY, layout: rowsToyLayout, from: '5-1', cfg: { asides: false } },
+  pond: { id: POND_TOY, layout: pondToyLayout, from: '5-1', cfg: { asides: false } },
+  pool: { id: POOL_TOY, layout: poolToyLayout, from: '5-1', cfg: { asides: false } },
+  // ── ENG-W5C ── (5-2's pieces: the polite chairs, the dining room, the cushion, bring a chair)
+  chair: { id: CH.CHAIR_TOY, layout: CH.chairToyLayout, from: '5-1', cfg: { asides: false } },
+  chairs: { id: CH.CHAIRS_TOY, layout: CH.chairsToyLayout, from: '5-1', cfg: { asides: false } },
+  dining: { id: CH.DINING_TOY, layout: CH.diningToyLayout, from: '5-1', cfg: { asides: false } },
+  cushion: { id: CH.CUSHION_TOY, layout: CH.cushionToyLayout, from: '5-1', cfg: { asides: false } },
+  ladder: { id: CH.LADDER_TOY, layout: (s) => CH.ladderToyLayout(s), from: '5-1', cfg: { asides: false } },
+  // (5-4's musical web, ENG-W5E: on 5-1's config too)
+  pads: { id: PADS_TOY, layout: padsToyLayout, from: '5-1', cfg: { asides: false } },
+  silkline: { id: SILK_TOY, layout: silkToyLayout, from: '5-1', cfg: { asides: false } },
+  web: { id: WEB_TOY, layout: webToyLayout, from: '5-1', cfg: { asides: false } },
+  swingpad: { id: SWING_TOY, layout: swingToyLayout, from: '5-1', cfg: { asides: false } },
+  ring: { id: RING_TOY, layout: ringToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-LIGHT: the light by his x)
+  dusk: { id: DUSK_TOY, layout: duskToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-W5T: what a fall costs)
+  falls5: { id: FALL_TOY, layout: fallToyLayout, from: '5-1', cfg: { asides: false } },
+  // (5-3's feast at bug size, ENG-W5D: on 5-1's config too)
+  jelly: { id: JELLY_TOY, layout: jellyToyLayout, from: '5-1', cfg: { asides: false } },
+  hill: { id: HILL_TOY, layout: hillToyLayout, from: '5-1', cfg: { asides: false } },
+  cookies: { id: COOKIE_TOY, layout: cookieToyLayout, from: '5-1', cfg: { asides: false } },
+  sniff: { id: SNIFF_TOY, layout: sniffToyLayout, from: '5-1', cfg: { asides: false } },
+  feast: { id: FEAST_TOY, layout: feastToyLayout, from: '5-1', cfg: { asides: false } },
+  // [ENG-W5F] (5-5's pieces, on 5-1's config too)
+  posts: { id: POSTS_TOY, layout: postsToyLayout, from: '5-1', cfg: { asides: false } },
+  steam: { id: STEAM_TOY, layout: steamToyLayout, from: '5-1', cfg: { asides: false } },
+  breath: { id: BREATH_TOY, layout: breathToyLayout, from: '5-1', cfg: { asides: false } },
+  baskets: { id: BASKET_TOY, layout: basketToyLayout, from: '5-1', cfg: { asides: false } },
+  dare: { id: DARE_TOY, layout: dareToyLayout, from: '5-1', cfg: { asides: false } },
+  lamplight: { id: LAMPS_TOY, layout: lampsToyLayout, from: '5-1', cfg: { asides: false } },
+  hall: { id: HALL_TOY, layout: hallToyLayout, from: '5-1', cfg: { asides: false } },
+  moonlight: { id: MOON_TOY, layout: moonToyLayout, from: '5-1', cfg: { asides: false } },
+  candles: { id: CANDLES_TOY, layout: candlesToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-W5G: 5-6's and 5-7's rude pieces, 5-50 to 5-54)
+  ...Object.fromEntries(Object.entries(RUDE_TOYS).map(([k, t]) => [k, { id: t.id, layout: t.layout, from: '5-1', cfg: { asides: false, ...('travel' in t ? { travel: t.travel } : {}) } }])),
+  // ── ENG-W5H ── (5-8's moon steps and 5-9's rooms, on 5-1's config too)
+  moon: { id: BREATH_MOON_TOY, layout: breathMoonToyLayout, from: '5-1', cfg: { asides: false } },
+  wave: { id: WAVE_TOY, layout: waveToyLayout, from: '5-1', cfg: { asides: false } },
+  walkon: { id: WALKON_TOY, layout: walkOnToyLayout, from: '5-1', cfg: { asides: false } },
+  rooms: { id: ROOMS_TOY, layout: (s) => roomsToyLayout(s), from: '5-1', cfg: { asides: false } },
+  crowd: { id: CROWD_TOY, layout: crowdToyLayout, from: '5-1', cfg: { asides: false } },
+  // ── /ENG-W5H ──
+  cookierun: { id: RUN_TOY, layout: (s) => runToyLayout(s), from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

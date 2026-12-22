@@ -1,0 +1,26 @@
+softshoot.mjs at 731abf8ad (wt-shot), 2:50 PM ET
+upright normal {"stage":"5-81","soft":2,"w5":true}
+shot 1-walking-on-soft-upright.png {"px":1027,"py":900,"phase":"free","t":3,"droop":1,"sleepy":{"droop":3,"seat":null},"silk":0}
+shot 2-sat-and-held-upright.png {"px":973,"py":900,"phase":"held","t":1.07,"droop":1,"sleepy":{"droop":3,"seat":"held"},"silk":1}
+shot 3-mid-wiggle-upright.png {"px":973,"py":900,"phase":"held","t":1.37,"droop":1,"sleepy":{"droop":3,"seat":"held"},"silk":1}
+shot 4-popped-off-upright.png {"px":835,"py":863,"phase":"pop","t":0.33,"droop":0.27,"sleepy":{"droop":1,"seat":"pop"},"silk":0}
+shot 5-set-down-on-bark-upright.png {"px":766,"py":900,"phase":"free","t":0.47,"droop":0,"sleepy":null,"silk":0}
+sideways normal {"stage":"5-81","soft":2,"w5":true}
+shot 1-walking-on-soft-sideways.png {"px":1027,"py":900,"phase":"free","t":3,"droop":1,"sleepy":{"droop":3,"seat":null},"silk":0}
+shot 2-sat-and-held-sideways.png {"px":973,"py":900,"phase":"held","t":1.07,"droop":1,"sleepy":{"droop":3,"seat":"held"},"silk":1}
+shot 3-mid-wiggle-sideways.png {"px":973,"py":900,"phase":"held","t":1.37,"droop":1,"sleepy":{"droop":3,"seat":"held"},"silk":1}
+shot 4-popped-off-sideways.png {"px":849,"py":859,"phase":"pop","t":0.3,"droop":0.33,"sleepy":{"droop":1,"seat":"pop"},"silk":0}
+shot 5-set-down-on-bark-sideways.png {"px":766,"py":900,"phase":"free","t":0.47,"droop":0,"sleepy":null,"silk":0}
+upright easy {"stage":"5-81","soft":2,"w5":true}
+shot 1-walking-on-soft-upright-easy.png {"px":1027,"py":900,"phase":"free","t":3,"droop":1,"sleepy":{"droop":3,"seat":null},"silk":0}
+shot 2-sat-and-held-upright-easy.png {"px":973,"py":900,"phase":"held","t":1.07,"droop":1,"sleepy":{"droop":3,"seat":"held"},"silk":1}
+shot 3-easy-stands-up-upright-easy.png {"px":890,"py":859,"phase":"pop","t":0.2,"droop":0.53,"sleepy":{"droop":2,"seat":"pop"},"silk":0}
+shot 4-easy-set-down-upright-easy.png {"px":766,"py":900,"phase":"free","t":0.37,"droop":0,"sleepy":null,"silk":0}
+sideways easy {"stage":"5-81","soft":2,"w5":true}
+shot 1-walking-on-soft-sideways-easy.png {"px":1027,"py":900,"phase":"free","t":3,"droop":1,"sleepy":{"droop":3,"seat":null},"silk":0}
+shot 2-sat-and-held-sideways-easy.png {"px":973,"py":900,"phase":"held","t":1.07,"droop":1,"sleepy":{"droop":3,"seat":"held"},"silk":1}
+shot 3-easy-stands-up-sideways-easy.png {"px":890,"py":859,"phase":"pop","t":0.2,"droop":0.53,"sleepy":{"droop":2,"seat":"pop"},"silk":0}
+shot 4-easy-set-down-sideways-easy.png {"px":766,"py":900,"phase":"free","t":0.3,"droop":0,"sleepy":null,"silk":0}
+shots 18
+no page errors
+EXIT 0

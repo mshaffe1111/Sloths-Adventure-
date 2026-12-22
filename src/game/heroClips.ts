@@ -304,6 +304,12 @@ export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame 
     const c = HERO_CLIPS.cheer;
     return frameOf('cheer', Math.floor((time - p.cheerAt) * c.fps));
   }
+  // (World 5's soft ground, standing heavy-eyed or sat in a seat: the standard hero's sleepy stand-in draws, heroStandard.ts stdPick)
+  if (p.sleepy && p.sleepy.seat !== 'pop' && (p.sleepy.seat || (p.sleepy.droop >= 2 && Math.abs(p.vx) < 10))) {
+    playing = null;
+    stillSince = time;
+    return null;
+  }
   // the redrawn run, walk and fight moves (only while hurt is not showing: the flinch keeps its own frames)
   if (!ev.isHurt(time)) {
     const mv = movePick(p, time);

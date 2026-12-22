@@ -431,6 +431,11 @@ export const TAP_MIN_MS = 400;
  *  herself). Said once a stage until he has cleared a card with a tap on this phone (dotGuideHelp.ts tapLearned). */
 export const TAP_HINT = "Tap here when you've read it. I'll wait!";
 
+/** (ENG-W5H) the view asks for quiet (GuideView.hushAll): what is up closes at once and what waits is let go, on every frame it asks */
+export function hushAll(queue: GuideQueue, v: { hushAll?: boolean }, now: number): void {
+  if (v.hushAll) queue.clear(() => true, now, true);
+}
+
 export class GuideQueue {
   /** `calm`: Dot toned down (CALM); `gapMs`: the least time from one line's start to the next's (Tips: TIPS_GAP_MS) */
   constructor(readonly calm = false, public gapMs: number = CALM.gapMs) {}
@@ -1180,10 +1185,10 @@ export function classifyLine(text: string, inBoss = false): Pick<GuideLine, 'kin
   if (/^Sealed:|Finish the goal|^The shrine's shut/i.test(t)) return { kind: 'must', topic: 'exit' };
   if (/The water is rising|breaking behind us|The ring!|Drive them all off|Clear them all to open the way/i.test(t)) return { kind: 'must' };
   if (inBoss) return { kind: 'danger' };
-  // (World 5: the silk creeping up him, the wrap itself and a thread's hum come in at once, over whatever is being read: the creep is the
-  // only warning before the wrap takes a heart, QA v193)
+  // (World 5: held in a soft seat, the wiggle line, and a thread's hum come in at once, over whatever is being read: held, the way out is
+  // told the moment he sits; ENG-W5A, the soft rule)
   // (and the water warning, LV-8: worded "Flick up and over", it read as a jump tip and was dropped unsaid once he had jumped)
-  if (/^(It saw you|She saw you|Here (she|it) comes|Hide! |Hide in the bush|Ouch!|A (thorn )?vine is stirring|Her shadow!|Eyes in the dark|The eyes are back|The glowworms noticed|Don't stand still here|Wrapped up!|Wake up, Pokey|It hummed!|Careful, water|Careful! That water)/i.test(t)) {
+  if (/^(It saw you|She saw you|Here (she|it) comes|Hide! |Hide in the bush|Ouch!|A (thorn )?vine is stirring|Her shadow!|Eyes in the dark|The eyes are back|The glowworms noticed|Wiggle! Left|It hummed!|Careful, water|Careful! That water)/i.test(t)) {
     return { kind: 'danger', topic: /bush/i.test(t) ? 'bush' : /fern/i.test(t) ? 'fern' : undefined };
   }
   if (/to open the sanctuary|before the sanctuary opens/i.test(t)) return { kind: 'goal' };

@@ -12,11 +12,10 @@ import { PAST_SHRINE } from './rules.ts';
 import { findForStage, FIND_STAGE_IN } from './finds.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
 import { TIMED, vineAmp } from './physics.ts';
-import { SEAMSTRESS, SHEET, SIT, stepSeam, newSeam, laced, W5_TEACH, type W5Extras } from './w5Kit.ts';
+import { W5_TEACH, type W5Extras } from './w5Kit.ts';
 import { W5_HINTS } from './w5Lines.ts';
 import { CATCH_Y, type W54Info } from './w5Stage54.ts';
 import { engineGuideLine } from './dotLines.ts';
-import { classifyLine, isUrgent } from './dotGuide.ts';
 import { TouchGestures, type GestureSink } from './touchGestures.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from './inputEngine.ts';
 import { w5BackdropStem, w5Mood } from './w5Backdrop.ts';
@@ -163,24 +162,15 @@ test("5-4's lines: in Dot's voice and the line bar (under 10 words; a first sigh
     assert.ok(words(h.text) <= 8, `"${h.text}"`);
     assert.equal(engineGuideLine(h.old, '5-4')!.text, h.text);
   }
-  // the silk teaches its swing (a control, the first time it is needed) and the help after he is caught names the move; the sheet and
-  // the Seamstress name the danger and its rule, never the move
-  for (const t of [W5_TEACH.silk, W5_TEACH.laced]) assert.match(engineGuideLine(t, '5-4', { dot: true })!.text, /flick|slide|tap/i);
-  for (const t of [W5_TEACH.sheet, W5_TEACH.seamstress]) {
-    const l = engineGuideLine(t, '5-4', { dot: true })!;
-    assert.ok(words(l.text) < 10, `"${l.text}"`);
-    assert.doesNotMatch(l.text, /flick|slide|tap/i, `"${l.text}" does not say the move`);
-  }
-  // the silk is named, never "it" alone (QA: "And don't admire it" named nothing)
-  assert.match(engineGuideLine(W5_TEACH.sheet, '5-4')!.text, /silk/);
-  assert.match(W5_HINTS.s54admire.text, /admire the silk/);
+  // the silk teaches its swing (a control, the first time it is needed). The sheet's and the Seamstress's lines, and the new look's
+  // fifth rule, were cut with their cost (the lead's ruling 12-21): the sheets are scenery, she only knits
+  for (const t of [W5_TEACH.silk]) assert.match(engineGuideLine(t, '5-4', { dot: true })!.text, /flick|slide|tap/i);
+  assert.equal(W5_HINTS.s54admire.text, null);
+  assert.ok(!('sheet' in W5_TEACH) && !('seamstress' in W5_TEACH));
   // the silk line's tip, then how to let go
   const silk = engineGuideLine(W5_TEACH.silk, '5-4', { dot: true })!;
   assert.match(silk.text, /silk/);
   assert.match(silk.next!.text, /flick up and forward to let go/i);
-  // the lace is a warning: it breaks in over whatever she is saying
-  assert.equal(classifyLine(W5_TEACH.laced).kind, 'danger');
-  assert.ok(isUrgent(engineGuideLine(W5_TEACH.laced, '5-4', { dot: true })!));
 });
 
 test('5-4 holds no World 5 find (finds.ts), so there is none to place', () => {
@@ -191,34 +181,6 @@ test('5-4 holds no World 5 find (finds.ts), so there is none to place', () => {
 
 // ───────────────────────────── the Seamstress and the sheets ─────────────────────────────
 
-test("the Seamstress's rule: she looks up only at a player lingering by her sheet in full view, tells for at least 0.6 s, and is called off by moving on", () => {
-  assert.ok(SEAMSTRESS.tell >= 0.6);
-  const dt = 1 / 30;
-  let st = newSeam();
-  // running past: never looks up
-  for (let i = 0; i < 90; i++) st = stepSeam(st, { lingering: false, seen: true }, dt).st;
-  assert.equal(st.phase, 'knit');
-  // lingering out of view: she keeps knitting
-  for (let i = 0; i < 90; i++) st = stepSeam(st, { lingering: true, seen: false }, dt).st;
-  assert.equal(st.phase, 'knit');
-  // lingering in view: she looks up, and casts only after the whole tell
-  let castAt = -1, tellAt = -1;
-  for (let i = 0; i < 90 && castAt < 0; i++) {
-    const r = stepSeam(st, { lingering: true, seen: true }, dt);
-    if (r.st.phase === 'tell' && st.phase === 'knit') tellAt = i * dt;
-    if (r.cast) castAt = i * dt;
-    st = r.st;
-  }
-  assert.ok(tellAt >= 0 && castAt - tellAt >= 0.6, `tell at ${tellAt.toFixed(2)}, cast at ${castAt.toFixed(2)}`);
-  // moving on during the tell calls it off
-  st = newSeam();
-  for (let i = 0; i < 30 && st.phase !== 'tell'; i++) st = stepSeam(st, { lingering: true, seen: true }, dt).st;
-  assert.equal(st.phase, 'tell');
-  const r = stepSeam(st, { lingering: false, seen: true }, dt);
-  assert.ok(!r.cast && r.st.phase === 'knit');
-  // her lace alone never wraps him
-  assert.ok(laced(0.84) < 1 && laced(0) === SEAMSTRESS.lace && laced(0.95) === 0.95);
-});
 
 /** stand him at x on the ground, take one step (so the stage has seen him move), and let go */
 function standAt(sim: RealPlay, x: number) {
@@ -227,89 +189,21 @@ function standAt(sim: RealPlay, x: number) {
   for (let i = 0; i < 6; i++) sim.frame();
 }
 
-test('5-4 in the real engine: lingering by a silk sheet brings the creep on faster than standing anywhere else; running past brings none', () => {
+test("5-4 in the real engine: lingering at the Seamstress's sheet, she knits on: she never looks up and never casts (the lead's ruling 12-21)", () => {
   const st = build(1);
-  const sheet = w5(st).sheets![0];
-  const creepAt = (x: number) => {
-    const sim = new RealPlay('5-4', 1);
-    sim.safe = false;
-    standAt(sim, x);
-    for (let i = 0; i < 30 * 8; i++) {
-      sim.frame();
-      if (sim.e.w5.silk > 0) return i / 30;
-    }
-    return Infinity;
-  };
-  const atSheet = creepAt((sheet.x0 + sheet.x1) / 2);
-  const away = creepAt(sheet.x0 - 500);
-  assert.ok(atSheet < away - 0.6, `the creep came at ${atSheet.toFixed(2)} s by the sheet, ${away.toFixed(2)} s away from it`);
-  assert.ok(Math.abs(away - SIT.drowse) < 0.3);
-  // a dawdle in front of it (slower than SHEET.pace) counts too
+  const x = w5(st);
+  const sm = x.seamstresses![0];
+  const sheet = x.sheets![sm.sheet];
   const sim = new RealPlay('5-4', 1);
   sim.safe = false;
-  standAt(sim, sheet.x0 - 20);
-  let silk = 0;
-  for (let i = 0; i < 30 * 6 && sim.p.x < sheet.x1 - 20; i++) {
-    sim.frame({ right: i % 3 === 0 });
-    silk = Math.max(silk, sim.e.w5.silk);
-  }
-  assert.ok(Math.abs(sim.p.vx) < SHEET.pace || silk > 0, 'dawdling');
-  // running straight past: no silk at all
-  const run = new RealPlay('5-4', 1);
-  run.safe = false;
-  standAt(run, sheet.x0 - 300);
-  let most = 0;
-  for (let i = 0; i < 30 * 3; i++) {
-    run.frame({ right: true });
-    most = Math.max(most, run.e.w5.silk);
-  }
-  assert.ok(run.p.x > sheet.x1 && most === 0, `ran past at x ${Math.round(run.p.x)} with silk ${most}`);
-});
-
-test("5-4 in the real engine: lingering at the Seamstress's sheet, she looks up (on screen, warned for 0.8 s), then her lace lands; walking on calls it off", () => {
-  for (const [w, h] of [[390, 844], [844, 390]]) {
-    const st = build(1);
-    const x = w5(st);
-    const sm = x.seamstresses![0];
-    const sheet = x.sheets![sm.sheet];
-    try {
-      localStorage.removeItem('sloth_tips_5-4');
-    } catch {
-      /* no storage */
-    }
-    const sim = new RealPlay('5-4', 1);
-    sim.safe = false;
-    const e = sim.e;
-    e.viewCssW = w;
-    e.viewCssH = h;
-    e.introT = 99;
-    e.applyZoom();
-    standAt(sim, sheet.x1 - 60);
-    const seams = e.w5.seams as Array<{ phase: string }>;
-    let tellAt = -1, castAt = -1;
-    for (let i = 0; i < 30 * 4 && castAt < 0; i++) {
-      sim.frame();
-      if (seams[0].phase === 'tell' && tellAt < 0) tellAt = sim.t;
-      if (seams[0].phase === 'cast' && castAt < 0) castAt = sim.t;
-    }
-    assert.ok(tellAt > 0 && castAt - tellAt >= 0.6, `${w}x${h}: tell ${tellAt.toFixed(2)} cast ${castAt.toFixed(2)}`);
-    for (let i = 0; i < 10; i++) sim.frame();
-    assert.ok(e.w5.silk >= SEAMSTRESS.lace - 0.05, `${w}x${h}: silk ${e.w5.silk}`);
-    assert.ok(sim.said.some((s) => s.text === W5_TEACH.laced), `${w}x${h}: Dot says what happened`);
-    // and walking on during the tell: no lace
-    const sim2 = new RealPlay('5-4', 1);
-    sim2.safe = false;
-    sim2.e.viewCssW = w;
-    sim2.e.viewCssH = h;
-    sim2.e.introT = 99;
-    sim2.e.applyZoom();
-    standAt(sim2, sheet.x1 - 60);
-    const s2 = sim2.e.w5.seams as Array<{ phase: string }>;
-    for (let i = 0; i < 30 * 3 && s2[0].phase !== 'tell'; i++) sim2.frame();
-    assert.equal(s2[0].phase, 'tell');
-    for (let i = 0; i < 30; i++) sim2.frame({ right: true });
-    assert.ok(!sim2.said.some((s) => s.text === W5_TEACH.laced) && (s2[0].phase as string) !== 'cast', `${w}x${h}: walked on, and she cast anyway`);
-  }
+  standAt(sim, sheet.x1 - 60);
+  const hp = sim.p.hp;
+  // (she has no look-up or cast left to step: W5Play draws her knitting; nothing reaches him)
+  assert.equal('seams' in sim.e.w5, false);
+  sim.wait(8);
+  assert.equal(sim.e.w5.silk, 0);
+  assert.equal(sim.e.w5.held, false);
+  assert.equal(sim.p.hp, hp);
 });
 
 // ───────────────────────────── the chains, with a real thumb ─────────────────────────────
