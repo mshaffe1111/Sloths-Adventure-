@@ -598,11 +598,16 @@ export class W5Pads {
     return best;
   }
 
-  /** HIS next leaf in group i: the first from the bark, the one after the one he stands on, none once he is on the last or over; none while it sleeps */
+  /** HIS next leaf in group i, always onward to its far side: on a leaf, the one after it; in the air, the first whose middle is still ahead of
+   *  him and past the leaf he left; from the bark, the first. None from the last leaf on, nor while the web sleeps */
   hisNext(i: number): number {
-    const s = this.st[i], g = this.groups[i], p = this.him, z = g.pads[g.pads.length - 1];
-    if (!s.on || !p || (s.trod < 0 && (p.x - z.x) * g.dir > -PADS.w / 2) || s.trod >= g.pads.length - 1) return -1;
-    return s.trod + 1;
+    const s = this.st[i], g = this.groups[i], p = this.him;
+    if (!s.on || !p) return -1;
+    let on = -1, near: number = PADS.w / 2 + PADS.edge;
+    g.pads.forEach((q, k) => { const d = Math.abs(q.x - p.x); if (Math.abs(q.y - p.y) < 3 && d <= near) { on = k; near = d; } });
+    const ahead = g.pads.findIndex((q) => (q.x - p.x) * g.dir > 0), n = g.pads.length;
+    const next = on >= 0 ? on + 1 : Math.max(s.trod + 1, ahead < 0 ? n : ahead);
+    return next < n ? next : -1;
   }
 
   /** every platform where its state says: a leaf open or folding is a floor, a shut one and a bud are not */

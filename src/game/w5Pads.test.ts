@@ -14,6 +14,7 @@ import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
 import { GIANT_FRAME } from './bossCamera.ts';
 import { setTimedSwing, TIMED } from './physics.ts';
 import { TUNE_KEY } from './humTune.ts';
+import { LEVEL_54 } from './direct/level54.ts';
 import type { Platform } from './types.ts';
 
 const { CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
@@ -286,4 +287,48 @@ test('THE FAR BELL: any touch of silk rings it, twice softly, a ripple with it, 
   }
   assert.ok(rings.length >= 4, `${rings.length} rings in 9 s`);
   for (let i = 1; i < rings.length; i++) assert.ok(rings[i] - rings[i - 1] >= BELL.apart - 1e-6, `${(rings[i] - rings[i - 1]).toFixed(2)} s apart`);
+});
+
+test('HIS NEXT LEAF is always onward: from the bark the first, on a leaf the one after, in the air one still ahead of him, none from the last; every leaf of every web, 5-4 and the toys, both settings, both shapes; planted (the old rule, the leaf trod and one): RED', () => {
+  type At = { web: W5Web; platforms: Platform[]; name: string };
+  const all: At[] = SETTINGS.flatMap((s) => [
+    ...Object.keys(WEB_TOYS).map((id) => ({ ...webOf(id, s), name: `${id} ${s}` })),
+    { ...((st) => ({ web: st.proto.w5.web, platforms: st.platforms }))(layDirect(threadFixtureLevel(PADS_TOY), LEVEL_54.layouts[0][s], s) as unknown as { platforms: Platform[]; proto: { w5: { web: W5Web } } }), name: `the leaf song ${s}` },
+  ]);
+  const faults = (next?: (w: W5Pads, i: number) => number): { out: string[]; seen: number } => {
+    const out: string[] = [];
+    let seen = 0;
+    for (const { web, platforms, name } of all) for (const view of [{ x: 440, y: 952 }, { x: 1240, y: 573 }]) (web.groups ?? []).forEach((g, i) => {
+      const n = g.pads.length, bark = g.from.by === 'bark' ? [{ x: g.from.x - g.dir * 30, y: g.from.y, down: true, want: 0 }] : [];
+      // (where he may be, in order: on the bark; on each leaf at its near edge, its middle and its far edge; over each hop)
+      const walk = [...bark, ...g.pads.flatMap((p, k) => {
+        const q = g.pads[k + 1];
+        return [
+          ...[-1, 0, 1].map((e) => ({ x: p.x + g.dir * e * (PADS.w / 2 - 4) * (q && Math.abs(q.x - p.x) < PADS.w ? 0.4 : 1), y: p.y, down: true, want: k + 1 < n ? k + 1 : -1 })),
+          ...(q ? [0.1, 0.3, 0.5, 0.7, 0.9].map((u) => ({ x: p.x + (q.x - p.x) * u, y: Math.min(p.y, q.y) - 70, down: false, want: k + 1 })) : []),
+        ];
+      })];
+      const run = (from: number, to: number) => {
+        const w = new W5Pads(web, platforms, 900, { pads: 'p', silkline: 's' });
+        for (const a of walk.slice(from, to)) {
+          w.st[i].on = true;
+          w.st[i].t = 0.1;
+          w.step({ t: 0, easy: name.endsWith('easy'), player: { x: a.x, y: a.y, grounded: a.down }, tip: () => {}, view: { x0: a.x - view.x / 2, x1: a.x + view.x / 2, y0: a.y - view.y / 2, y1: a.y + view.y / 2 } } as unknown as PadsHost, DT);
+          if (!w.st[i].on) continue;
+          const k = next ? next(w, i) : w.hisNext(i);
+          seen++;
+          if (k !== a.want || (k >= 0 && (g.pads[k].x - a.x) * g.dir <= 0)) out.push(`${name} ${g.id}: at x ${Math.round(a.x)} the mark is on leaf ${k + 1}, not ${a.want + 1}`);
+        }
+      };
+      // (the whole crossing, and each place on its own: he may be there with no leaf trodden, off a swing, a fall or a line)
+      run(0, walk.length);
+      walk.forEach((_a, k) => run(k, k + 1));
+    });
+    return { out, seen };
+  };
+  const now = faults();
+  assert.ok(now.seen > 2000, `${now.seen} places`);
+  assert.deepEqual(now.out.slice(0, 8), []);
+  const old = faults((w, i) => (w.st[i].trod >= w.groups[i].pads.length - 1 ? -1 : w.st[i].trod + 1));
+  assert.ok(old.out.length > 100, `the old rule: ${old.out.length} faults`);
 });

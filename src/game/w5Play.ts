@@ -1236,6 +1236,15 @@ export class W5Play {
     const lv = this.lightView;
     return lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0;
   }
+  /** the light a trunk at x stands in (w5LightLook.ts barkAt): a colour laid on its bark, none in the gold */
+  barkAt(x: number): string | null {
+    return barkAt(this.w5.light, x);
+  }
+  /** where the webs' leaves hang (world x): the mist lies lower under them (w5GapMist.ts LOW) */
+  get webSpans(): Array<{ x0: number; x1: number }> {
+    return (this.spans ??= (this.web?.groups ?? []).map((g) => { const xs = g.pads.map((q) => q.x); return { x0: Math.min(...xs), x1: Math.max(...xs) }; }));
+  }
+  private spans: Array<{ x0: number; x1: number }> | null = null;
   /** (ENG-W5E) the haze behind a web's leaves (world space, after the backdrop, before the mist and the ground) */
   drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number }) {
     if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow());

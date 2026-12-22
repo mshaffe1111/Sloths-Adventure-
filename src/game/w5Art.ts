@@ -94,31 +94,31 @@ function tinted(n: W5Piece, tint: string): HTMLCanvasElement | null {
 
 /**
  * World 5's own great trunk (trunkTall) from `top` to `bottom`, `neck` px across: its sawn top with the two twigs and its rooted foot keep
- * their shape, the bark between repeats and gives a little. `foot` false: it goes on down out of sight (a post in the mist). False until loaded.
+ * their shape, the bark between repeats and gives a little. `tint`: the light it stands in, as drawW5's. False until loaded.
  */
 const TRUNK = { neck: 128, mid: 106, cap: 112, foot: 352, sink: 7 } as const;
-export function drawW5Trunk(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number, neck: number, foot = true, from = -Infinity, to = Infinity): boolean {
+export function drawW5Trunk(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number, neck: number, from = -Infinity, to = Infinity, tint: string | null = null): boolean {
   if (!w5ArtReady()) return false;
-  const f = W5_FRAMES.trunkTall, k = neck / TRUNK.neck, x0 = x - TRUNK.mid * k, w = f.w * k;
-  const part = (sy: number, sh: number, y: number, h: number) => { if (y < to && y + h > from) ctx.drawImage(img!, f.x, f.y + sy, f.w, sh, x0, y, w, h); };
-  const capH = TRUNK.cap * k, footH = foot ? (f.h - TRUNK.foot) * k : 0, y1 = bottom + (foot ? TRUNK.sink : 0) - footH;
-  const room = y1 - top - capH, own = (TRUNK.foot - TRUNK.cap) * k;
+  const own = tint ? tinted('trunkTall', tint) : null, pic = own ?? img!, f = own ? { ...W5_FRAMES.trunkTall, x: 0, y: 0 } : W5_FRAMES.trunkTall, k = neck / TRUNK.neck, x0 = x - TRUNK.mid * k, w = f.w * k;
+  const part = (sy: number, sh: number, y: number, h: number) => { if (y < to && y + h > from) ctx.drawImage(pic, f.x, f.y + sy, f.w, sh, x0, y, w, h); };
+  const capH = TRUNK.cap * k, footH = (f.h - TRUNK.foot) * k, y1 = bottom + TRUNK.sink - footH;
+  const room = y1 - top - capH, one = (TRUNK.foot - TRUNK.cap) * k;
   // (a climb shorter than its two ends: the whole painting, pressed to its height)
-  if (room < own * 0.2) { part(0, f.h, top, bottom + TRUNK.sink - top); return true; }
-  const n = Math.max(1, Math.round(room / own)), h = room / n;
+  if (room < one * 0.2) { part(0, f.h, top, bottom + TRUNK.sink - top); return true; }
+  const n = Math.max(1, Math.round(room / one)), h = room / n;
   // (every other length is laid upside down, so bark meets its own bark and no ring shows)
   for (let i = 0; i < n; i++) {
     const y = top + capH + i * h;
     if (y >= to || y + h <= from) continue;
-    if (i % 2 === 0) { ctx.drawImage(img!, f.x, f.y + TRUNK.cap, f.w, TRUNK.foot - TRUNK.cap, x0, y - 0.5, w, h + 1); continue; }
+    if (i % 2 === 0) { ctx.drawImage(pic, f.x, f.y + TRUNK.cap, f.w, TRUNK.foot - TRUNK.cap, x0, y - 0.5, w, h + 1); continue; }
     ctx.save();
     ctx.translate(0, y + h);
     ctx.scale(1, -1);
-    ctx.drawImage(img!, f.x, f.y + TRUNK.cap, f.w, TRUNK.foot - TRUNK.cap, x0, -0.5, w, h + 1);
+    ctx.drawImage(pic, f.x, f.y + TRUNK.cap, f.w, TRUNK.foot - TRUNK.cap, x0, -0.5, w, h + 1);
     ctx.restore();
   }
   part(0, TRUNK.cap, top, capH);
-  if (foot) part(TRUNK.foot, f.h - TRUNK.foot, y1, footH);
+  part(TRUNK.foot, f.h - TRUNK.foot, y1, footH);
   return true;
 }
 

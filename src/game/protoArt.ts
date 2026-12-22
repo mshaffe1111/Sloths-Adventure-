@@ -1955,6 +1955,8 @@ function trunkVine(): HTMLCanvasElement | null {
 }
 
 export interface ProtoSceneState {
+  /** World 5: the light a trunk at x stands in, a colour laid on its bark (w5LightLook.ts barkAt) */
+  barkAt?: (x: number) => string | null;
   /** when each crumbling branch broke (game time) */
   brokeAt: Map<number, number>;
   /** game time each log last moved */
@@ -2835,7 +2837,7 @@ export function drawProtoScene(
     // (World 5: its own great trunk, a real sawn top and a rooted foot, with a liana up it: the borrowed pole was cut flat at both ends)
     if (kitWorld === 5 && !cut) {
       ctx.restore();
-      if (drawW5Trunk(ctx, v.x, top - 8, bottom, 78, true, vy0, vy1)) {
+      if (drawW5Trunk(ctx, v.x, top - 8, bottom, 78, vy0, vy1, st.barkAt?.(v.x))) {
         lianaStrand(ctx, v.x, Math.max(top + 26, vy0 - 260), bottom - 6, 0.8);
         continue;
       }

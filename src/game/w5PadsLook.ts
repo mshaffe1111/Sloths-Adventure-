@@ -30,9 +30,10 @@ export type WebPiece = keyof typeof WEB_ART;
 
 /** the leaves as drawn, each baked once at BAKE px a unit: the painting laid level, a pale rim round it, its light behind it, one picture */
 const BAKE = 3, RIM = 2.4, PAD = 46;
-const baked = new Map<WebPiece, HTMLCanvasElement>();
-function bakedLeaf(name: WebPiece): HTMLCanvasElement | null {
-  const hit = baked.get(name);
+const baked = new Map<string, HTMLCanvasElement>();
+/** (`next`: his next leaf, its rim gold and wider, its light goldLight's) */
+function bakedLeaf(name: WebPiece, next = false): HTMLCanvasElement | null {
+  const key = next ? `${name}:next` : name, rimW = next ? RIM * 1.7 : RIM, hit = baked.get(key);
   if (hit?.width) return hit;
   if (typeof document === 'undefined') return null;
   const f: WebFrame = WEB_ART[name], cut = document.createElement('canvas');
@@ -57,7 +58,7 @@ function bakedLeaf(name: WebPiece): HTMLCanvasElement | null {
     sc.fillStyle = f.dye;
     sc.fillRect(0, 0, W, H);
   }
-  if (f.glow) {
+  if (f.glow && !next) {
     const [r, g, b, a] = f.glow;
     o.save();
     o.translate(W / 2, H / 2);
@@ -69,22 +70,22 @@ function bakedLeaf(name: WebPiece): HTMLCanvasElement | null {
     o.restore();
   }
   const rim = layer(), rc = rim.getContext('2d')!;
-  for (let k = 0; k < 20; k++) rc.drawImage(shape, Math.cos((k / 20) * Math.PI * 2) * RIM * BAKE, Math.sin((k / 20) * Math.PI * 2) * RIM * BAKE);
+  for (let k = 0; k < 20; k++) rc.drawImage(shape, Math.cos((k / 20) * Math.PI * 2) * rimW * BAKE, Math.sin((k / 20) * Math.PI * 2) * rimW * BAKE);
   rc.globalCompositeOperation = 'source-in';
-  rc.fillStyle = name === 'padShut' ? 'rgb(236, 226, 196)' : 'rgb(255, 250, 222)';
+  rc.fillStyle = next ? 'rgb(255, 206, 58)' : name === 'padShut' ? 'rgb(236, 226, 196)' : 'rgb(255, 250, 222)';
   rc.fillRect(0, 0, W, H);
   o.drawImage(rim, 0, 0);
   o.drawImage(shape, 0, 0);
-  baked.set(name, out);
+  baked.set(key, out);
   return out;
 }
 
 /** draw one piece with its middle at x and its top at y (a leaf's stand line at y), `k` its size share, turned `rot`, `sy` its height's share */
-export function drawWebPiece(ctx: CanvasRenderingContext2D, name: WebPiece, x: number, y: number, o: { k?: number; sy?: number; rot?: number; alpha?: number; flip?: boolean } = {}): boolean {
+export function drawWebPiece(ctx: CanvasRenderingContext2D, name: WebPiece, x: number, y: number, o: { k?: number; sy?: number; rot?: number; alpha?: number; flip?: boolean; next?: boolean } = {}): boolean {
   const f: WebFrame = WEB_ART[name], k = o.k ?? 1;
   const h = f.h * k * (o.sy ?? 1), top = (f.top ?? 0) * k * (o.sy ?? 1);
   if (!f.leaf) return drawW5(ctx, f.w5!, x, y + h, f.w * k, { rot: o.rot, alpha: o.alpha, flip: o.flip });
-  const cv = bakedLeaf(name);
+  const cv = bakedLeaf(name, o.next);
   if (!cv) return false;
   ctx.save();
   ctx.translate(x, y - top + h / 2);
@@ -210,21 +211,23 @@ function farGlow(): HTMLCanvasElement | null {
   c.fillRect(0, 0, 96, 96);
   return (glowPic = cv);
 }
-/** the gold his next leaf stands in: a strong warm light with a bright ring, so it holds on the cream sky and on the dusk */
+/** the gold light behind his next leaf: soft, warm, gone to nothing long before its picture's edge */
 let goldPic: HTMLCanvasElement | null = null;
-function goldRing(): HTMLCanvasElement | null {
+function goldLight(): HTMLCanvasElement | null {
   if (goldPic?.width || typeof document === 'undefined') return goldPic;
   const cv = document.createElement('canvas');
-  cv.width = 340;
-  cv.height = 248;
+  cv.width = cv.height = 128;
   const c = cv.getContext('2d');
   if (!c) return null;
-  c.translate(170, 124);
-  c.scale(1, 248 / 340);
-  const g = c.createRadialGradient(0, 0, 20, 0, 0, 168);
-  for (const [at, col] of [[0, 'rgba(255, 214, 70, 0.95)'], [0.45, 'rgba(255, 186, 30, 0.85)'], [0.66, 'rgba(255, 170, 20, 0.6)'], [0.74, 'rgba(255, 240, 170, 0.95)'], [0.8, 'rgba(255, 170, 20, 0.4)'], [1, 'rgba(255, 160, 20, 0)']] as const) g.addColorStop(at, col);
-  c.fillStyle = g;
-  c.fillRect(-170, -170, 340, 340);
+  const px = c.createImageData(128, 128);
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) {
+    const d = Math.min(1, Math.hypot(x - 63.5, y - 63.5) / 63.5), i = (y * 128 + x) * 4, a = (1 - d) * (1 - d) * (1 + 2 * d);
+    px.data[i] = 255;
+    px.data[i + 1] = Math.round(206 - 40 * d);
+    px.data[i + 2] = Math.round(64 - 40 * d);
+    px.data[i + 3] = Math.round(255 * a);
+  }
+  c.putImageData(px, 0, 0);
   return (goldPic = cv);
 }
 function drawFarLantern(ctx: CanvasRenderingContext2D, g: { dir: -1 | 1; to: { by: string; x: number; y: number } }, t: number) {
@@ -244,7 +247,7 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
   const vis = (x: number, pad = 140) => x > view.x0 - pad && x < view.x1 + pad;
   drawSilkUp(ctx, web, view);
   web.groups.forEach((g, i) => {
-    const s = web.st[i], next = web.nextBeat(i), a = g.pads[0], z = g.pads[g.pads.length - 1];
+    const s = web.st[i], easyNext = web.nextBeat(i), a = g.pads[0], z = g.pads[g.pads.length - 1];
     if (!vis(Math.max(Math.min(a.x, z.x), Math.min(Math.max(a.x, z.x), (view.x0 + view.x1) / 2)), 300)) return;
     // (the web, pale, behind the leaves: its panels side by side over the group, never one over another, so a leaf and a bud stand out on it)
     const x0 = Math.min(a.x, z.x), wide = Math.abs(z.x - a.x), n = Math.max(1, Math.round((wide + PADS.w) / WEB_ART.webPanel.w)), top = Math.min(...g.pads.map((p) => p.y)) - 190;
@@ -325,32 +328,37 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
       ctx.stroke();
       ctx.restore();
     });
-    // (HIS next leaf stands in gold, shut, swelling and open: where to start from the bark, and where to go from each leaf)
+    // (HIS next leaf is edged in gold with a slow warm light behind it, shut, swelling and open: where to start from the bark, and on from each leaf)
     const his = web.hisNext(i), gp = his >= 0 ? g.pads[his] : null;
     if (gp && vis(gp.x)) {
-      const open = web.at(i, his).phase === 'open' || web.at(i, his).phase === 'fold', y = gp.y + (open ? 2 : 14), beat = 1 + 0.07 * Math.sin(t * 5), gl = goldRing();
-      if (gl) ctx.drawImage(gl, gp.x - 85 * beat, y - 62 * beat, 170 * beat, 124 * beat);
+      const ph = web.at(i, his).phase, flat = ph === 'open' || ph === 'fold', light = goldLight(), w = flat ? 290 : 210, h = flat ? 170 : 210, y = gp.y + (flat ? 6 : 14);
+      if (light) {
+        ctx.save();
+        ctx.globalAlpha *= 0.86 + 0.14 * Math.sin(t * 2.6);
+        ctx.drawImage(light, gp.x - w / 2, y - h / 2, w, h);
+        ctx.restore();
+      }
     }
     g.pads.forEach((p, k) => {
       if (!vis(p.x)) return;
       const { phase, u } = web.at(i, k);
-      const flip = k % 2 === 1, dip = web.dipOf(i, k);
-      if (phase === 'shut') drawWebPiece(ctx, 'padShut', p.x, p.y - 8, { rot: Math.sin(t * 1.3 + k) * 0.12, flip, alpha: 0.85 * dim });
+      const next = k === his, flip = k % 2 === 1, dip = web.dipOf(i, k);
+      if (phase === 'shut') drawWebPiece(ctx, 'padShut', p.x, p.y - 8, { rot: Math.sin(t * 1.3 + k) * 0.12, flip, next, alpha: next ? 1 : 0.85 * dim });
       // (it swells, and trembles the last of the way)
-      else if (phase === 'bud') drawWebPiece(ctx, 'padBud', p.x, p.y - 42 * (0.45 + 0.65 * u), { k: 0.45 + 0.65 * u, rot: Math.sin(t * 26) * 0.09 * u * u });
+      else if (phase === 'bud') drawWebPiece(ctx, 'padBud', p.x, p.y - 42 * (0.45 + 0.65 * u), { k: 0.45 + 0.65 * u, rot: Math.sin(t * 26) * 0.09 * u * u, next });
       else if (phase === 'open') {
         // (it springs open wide)
         const since = s.t - web.timesOf(i).open[k], pop = since < 0.22 ? 0.55 + 0.6 * Math.sin((since / 0.22) * 1.9) : 1;
-        drawWebPiece(ctx, 'padOpen', p.x, p.y + dip, { k: Math.min(1.08, pop), flip });
+        drawWebPiece(ctx, 'padOpen', p.x, p.y + dip, { k: Math.min(1.08, pop), flip, next });
         if (since < 0.3) drawFx(ctx, `spark${Math.min(5, Math.floor(since * 20))}` as 'spark0', p.x, p.y - 16, 66);
       } else {
         // (going: yellow, shaking harder, its edges drawing in; whole under his feet until it is shut)
         const shake = Math.sin(t * (18 + 16 * u) + k) * (0.02 + 0.05 * u);
-        drawWebPiece(ctx, 'padFold', p.x, p.y + dip, { k: 1 - 0.22 * u * u, sy: 1 + 0.35 * u, rot: shake, flip });
+        drawWebPiece(ctx, 'padFold', p.x, p.y + dip, { k: 1 - 0.22 * u * u, sy: 1 + 0.35 * u, rot: shake, flip, next });
       }
       // (Easy: the next leaf of the tune sparkles; and the hum back runs a sparkle along the leaves)
       const sung = s.sang >= 0 && Math.abs(s.sang - 0.25 - p.beat * PADS.hum) < 0.16;
-      if ((next === p.beat && phase === 'shut') || sung) drawFx(ctx, `spark${Math.floor(t * 10 + k) % 6}` as 'spark0', p.x, p.y - 10, sung ? 62 : 48);
+      if ((easyNext === p.beat && phase === 'shut') || sung) drawFx(ctx, `spark${Math.floor(t * 10 + k) % 6}` as 'spark0', p.x, p.y - 10, sung ? 62 : 48);
     });
   });
 }
