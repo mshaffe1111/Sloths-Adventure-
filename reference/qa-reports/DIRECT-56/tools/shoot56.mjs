@@ -85,11 +85,14 @@ const SCENES = {
         await until((x) => window.__engine().player.x > x, mid - 12, 6000);
         await h.shot(n); await h.page.keyboard.up('ArrowDown'); await h.step(1500);
       }],
-      ['07c-open-flower', (n) => go(n, M.flowers[1].x - 170, 0, 600)],
+      ['07b2-last-boughs', (n) => go(n, M.last[0][0] - 60, 0, 300)],
+      ['07b2-in-the-air', async (n) => { await h.stand(M.last[1][0] - 60, at(M.last[1][0] - 60, true), 0); await h.page.keyboard.down('ArrowRight'); await h.step(150); await h.page.keyboard.down('ArrowUp'); await h.step(350); await h.shot(n); await letGo(); await h.page.keyboard.up('ArrowUp'); await h.step(1500); }],
+      ['07c-far-flower', (n) => go(n, cl('flower2cloth').x0 - 90, 0, 600)],
+      ['07c-out-by-it', async (n) => { await h.stand(M.flowers[1].x - 20, M.flowers[1].y, 0); await phase(5, 'tip'); await h.shot(n); }],
       ['08-the-door', (n) => go(n, beat('8 the door').x0 + 200, 0, 500)],
       ['08-first-table', (n) => go(n, cl('long').x0 - 100, 0, 500)],
-      ['08-the-dash', async (n) => { await h.stand(cl('long').x1 + 70, cl('long').y, 0); await phase(5, 'pour'); await h.step(150); await h.shot(n); }],
-      ['08-the-drawer', async (n) => { await h.stand(M.drawers[1].x - 80, M.drawers[1].y, 0); await phase(6, 'tip'); await h.shot(n); }],
+      ['08-the-dash', async (n) => { await h.stand(cl('long').x1 + 70, cl('long').y, 0); await phase(6, 'pour'); await h.step(150); await h.shot(n); }],
+      ['08-the-drawer', async (n) => { await h.stand(M.drawers[1].x - 80, M.drawers[1].y, 0); await phase(7, 'tip'); await h.shot(n); }],
       ['08-the-brave-way', async (n) => { await h.stand(cl('long2').x0 + 70, cl('long2').y - 72, 200); await h.shot(n); }],
       ['09-last-table', (n) => go(n, cl('last').x0 - 90, 0, 600)],
       ['09-his-name', (n) => go(n, M.pot.x - 110, 0, 900)],

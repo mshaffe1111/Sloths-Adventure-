@@ -13,7 +13,7 @@
  *   6 THE CLOTH OFF      the bare table is the step; and from here a miss COSTS (HARDER.txt): the ride over open water, the broken boughs,
  *                        6e the same dash longer, with hot tea
  *   7 TEA FOR THE FLOWER the cloth is his hiding place, the wilted flower one step outside it: peek out, duck back, and the pour that chased
- *                        him falls on the flower; it stands and tosses him up the ledge. 7b a second ride and the last boughs, all crumbling; 7c a flower farther from its table
+ *                        him falls on the flower; it stands and tosses him up the ledge. 7b a second ride and the last boughs, all crumbling; 7c the same with hot tea
  *   8 THE LONG ROOM      the crux, its flag at the door: two tables, two butlers out of step, and the drawer to pull between their pours. THE BRAVE
  *                        WAY is over the tops, where they pour true: petals and a heart
  *   9 HIS NAME           the last table, a pot tagged for him (story rest 2), and the last butler, who bows
@@ -128,7 +128,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     return { floors: [ground(at(0), at(910), low), bough(at(100), at(330), y), bough(at(450), at(640), y - 25), bough(at(780), at(930), y), ground(at(910), at(1010), 1080)], props: [prop('cup', at(480), low)], petals: [petal(at(215), y), petal(at(390), y, 85), petal(at(545), y - 25), petal(at(710), y, 85), petal(at(300), low)] };
   });
   // 2b THE FIRST CLOTH, nothing over it; its lesson said well before it
-  road('2b the first cloth', 860, 1055, (at, y) => ({ says: [{ x: at(-620), text: RUDE_LINES.cloth, teach: true }], cloths: [cloth(at(280), at(720), y, 'one')], petals: [petal(at(130), y), petal(at(410), y, TOP), petal(at(580), y, TOP), petal(at(790), y)] }));
+  road('2b the first cloth', 1030, 1055, (at, y) => ({ says: [{ x: at(-350), text: RUDE_LINES.cloth, warn: true }], cloths: [cloth(at(450), at(890), y, 'one')], petals: [petal(at(130), y), petal(at(320), y), petal(at(580), y, TOP), petal(at(750), y, TOP), petal(at(960), y)] }));
   // 4 DOT'S FIRST TUG
   const drawer = (name: string, y: number, id: string, more: Partial<Beat> = {}) => road(name, 477, y, (at) => { m.drawers.push({ x: at(280), y }); return { ...more, tugs: [{ kind: 'drawer', x: at(280), floor: y, id }], petals: [petal(at(180), y), petal(at(360), y, 130), petal(at(445), y, 215)] }; });
   // ("Be rude. I'm not very good at that." at the carving; she answers when she is: as the first drawer bangs out, and he stands still)
@@ -146,11 +146,11 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     };
   });
   // 5a THE POURING BUTLER, over the second cloth: after the ribbon and the cup, and his lesson is the level's own line, laid just before the piece's own tip would come (700 px off), which Dot's two tips in 30 s would swallow
-  road('5a down to the butler', easy ? 240 : 300, 945, (at, y) => ({ says: [{ x: at(-90), text: RUDE_LINES.pour, story: 'Dot' }], flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
+  road('5a down to the butler', easy ? 240 : 300, 945, (at, y) => ({ says: [{ x: at(easy ? 35 : 5), text: RUDE_LINES.pour, story: 'Dot' }], flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
   road('5a the butler over the cloth', 925, Y56.low, (at, y) => {
     const x0 = at(easy ? 360 : 270), x1 = at(790);
     m.pin = { x: x1 - 40, y };
-    return { cloths: [cloth(x0, x1, y, 'two')], butlers2: [pour(x0 + 50, x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
+    return { cloths: [cloth(x0, x1, y, 'two')], butlers2: [pour(x0 + 150, x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
   });
   // 5b THE FIRST DASH: two tables well apart and a butler over both; under one he is safe, between them he is not (caught, he only sits: the lesson)
   road('5b before the dash', 230, 1105, (at, y) => ({ flags: [f(at(110), y)] }));
@@ -195,15 +195,15 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   dash('6e the hot dash', 380, easy ? 340 : 460, 360, ['peek', 'peek2'], {}, HOT);
   // 7 TEA FOR THE FLOWER: the flower one step out of the cloth
   road('7 before the turn', 230, 1105, (at, y) => ({ flags: [f(at(130), y)], petals: [petal(at(50), y)] }));
-  const flower = (name: string, from: number, hide: [number, number] | null, id: string, says: Beat['says'] = []) => road(name, from + 231, Y56.low, (at, y) => {
+  const flower = (name: string, from: number, hide: [number, number] | null, id: string, says: Beat['says'] = [], tea: { hot?: true } = HOT) => road(name, from + 231, Y56.low, (at, y) => {
     const fx = at(from + 140);
     m.flowers.push({ x: fx, y });
     return {
-      ...(hide ? { cloths: [cloth(at(hide[0]), at(hide[1]), y, id + 'cloth')] } : {}), butlers2: [pour(at(hide ? hide[0] + 60 : from - 200), fx + 42, y, { stands: 'left', ...HOT })], thirsty: [{ x: fx, floor: y, id }], says,
+      ...(hide ? { cloths: [cloth(at(hide[0]), at(hide[1]), y, id + 'cloth')] } : {}), butlers2: [pour(at(hide ? hide[0] + 60 : from - 200), fx + 42, y, { stands: 'left', ...tea })], thirsty: [{ x: fx, floor: y, id }], says,
       petals: [petal(at(120), y), ...(hide ? [petal(at(hide[0] + 200), y, TOP)] : [petal(at(260), y)]), petal(fx, y, 170), petal(fx + 40, y, 250), petal(fx + 90, y, 300)],
     };
   });
-  flower('7 tea for the flower', 660, [260, 660], 'flower', [{ x: c.x + 200, text: LINES_56.flower, story: 'Pokey' }, { x: c.x + 260, beforeX: c.x + 891, text: LINES_56.flowerDot, story: 'Dot', after: 8, unless: rudeMoment('flower') }]);
+  flower('7 tea for the flower', 660, [260, 660], 'flower', [{ x: c.x + 200, text: LINES_56.flower, story: 'Pokey' }, { x: c.x + 260, beforeX: c.x + 891, text: LINES_56.flowerDot, story: 'Dot', after: 8, unless: rudeMoment('flower') }], {});
   // 7b THE SECOND RIDE, open water, and a butler halfway over it who pours on his own beat: duck low on the tray
   toWater('7b down to the second water', Y56.low - NEED.flower);
   ride('7b driven under the pour', 275, 275, 'ride2', (at, y) => ({
@@ -226,8 +226,8 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     m.at.push({ name: '7b the last boughs', x: x0, y });
     c = { x: at(end + 300), y };
   }
-  // (the second flower stands 220 px out of its table, the first 140: a longer way back under)
-  flower('7c the far flower', easy ? 480 : 640, easy ? [240, 440] : [240, 560], 'flower2');
+  // (the first flower's tea is not hot: that beat is the lesson, and caught he only sits; from here it costs)
+  flower('7c the second flower', easy ? 480 : 640, easy ? [240, 440] : [240, 640], 'flower2');
   // 8 THE CRUX: its flag at the door; two tables, two butlers out of step, and the drawer to pull between their pours
   road('8 the door of the long room', 230, Y56.low - NEED.flower, (at, y) => ({ flags: [f(at(110), y)] }));
   road('8 the long room', 1827, Y56.low, (at, y) => {
