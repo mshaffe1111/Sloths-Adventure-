@@ -1,6 +1,6 @@
 # ENG-W5H: the breathing valley (5-8) and the one-screen rooms (5-9)
 
-**State:** built, code head `676cbf9f67f9e7046e49b40a2983749986d354e3` (cut on the join's J5 tree f80e45f5d, merged here) on `t-eng-w5h` (base `8b4c8a2d0`, t-eng-w5base). ENG-W5JOIN has it for J5; J3 holds 384cf5b1a.
+**State:** built, code head `05a89b7750f55c069cac350875d2879e3cca0258` (cut on the join's J5.2 b18108b2b, merged here); before it 676cbf9f6 on `t-eng-w5h` (base `8b4c8a2d0`, t-eng-w5base). ENG-W5JOIN has it for J5; J3 holds 384cf5b1a.
 **Next step (whoever picks this up):** 1. After J5, the one-room and whole-level bars of 5-9 again: at 8f69a9746 most bots turn back for good at room 5's table (Found, not mine). 2. After J5, look at a step's post over a stack of rooms (5-9's stairwell): it must end on the first floor under it. 3. 5-97 kid Normal seed 9: the bot, ENG-BOTS2's to commit (Found, not mine). 4. The difficulty meter's timed steps (dropped for 12-22 by the lead).
 
 ## For the level builder
@@ -82,6 +82,9 @@ The waits are worked out at the slow hop only.
 | 5-5 (a6534219a's level file), seeds 1-2; 5-9 (8ffc061e9's), seeds 1-3 | f83e307ea on 173290e33 | 18 of 18 and 27 of 27, no rescue |
 | leap.test, rudeRow, moonRow, w5Rooms; the leap toys seeds 1-3; tsc, generalitycheck | f83e307ea on 173290e33 | all pass; 135 runs, none rescued; PASS |
 | every World 5 toy bar, seeds 1-2; the ribbons, seeds 1-12 | 676cbf9f6 on f80e45f5d | bad 0 in every one (logs/leap-all-bars-2.txt) |
+| the posts in their place's light: stills of the real 5-8, both ways up (pics-posts/) | 05a89b775 on t-direct-58 32f0215b3 | looked at: the posts sit with the moonlit trunks, their tops the lighter; the walk-on steps too, more softly |
+| w5Moon, w5Rooms, lightRow; tsc, generalitycheck; 5-55 and 5-57 seed 1 | 05a89b775 | 98 of 98; PASS; 18 runs bad 0 |
+| drawcheck, the real 5-8 | 05a89b775 on t-direct-58 32f0215b3 | PASS (logs/drawcheck-5-8-posts-in-light.txt) |
 | every other World 5 toy bar, seeds 3-12 | 676cbf9f6 | bad 0 in every one (logs/leap-bars-seeds-3-12.txt) |
 | 5-97, seeds 1-12 | 676cbf9f6 | 108 runs, 1 bad: kid Normal seed 9, the same with the leap off |
 | fallPrice, rudeRow; leap.test; 5-5 seed 1; 5-9 (8ffc061e9's) seeds 1-2 | 676cbf9f6 | 62 of 62; 8 of 8; 9 of 9; 18 of 18 |
@@ -114,4 +117,4 @@ Older, on earlier heads, not re-run: crowd cost at CPU x6, just before fa628f0f8
 - A bot's route that says "failed" looks like a hard level. Check the trace before the layout.
 
 ## Hours
-Start 9:26 AM ET. This page brought up to date 1:30 PM ET.
+Start 9:26 AM ET. This page brought up to date 2:21 PM ET.
