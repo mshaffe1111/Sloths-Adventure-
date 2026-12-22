@@ -207,9 +207,15 @@ test('Easy is never harder: the same road, flags, sugar, jellies, breaks, stump 
   const n = all('normal', 'cream'), e = all('easy', 'cream');
   assert.equal(e.length, n.length);
   n.forEach((c, i) => assert.ok(e[i].x0 >= c.x0 && e[i].x1 <= c.x1));
-  // (Normal's learning dips hold a lump of sugar more, to climb out by: Easy's are shallow and need none)
-  for (const q of all('easy', 'cubes')) assert.ok(all('normal', 'cubes').some((z) => z.x === q.x && z.floor === q.floor && z.n === q.n), `Easy's own sugar at ${q.x}`);
-  assert.deepEqual(all('easy', 'beetles').map((b) => b.x), all('normal', 'beetles').map((b) => b.x), 'the same shells');
+  // (HARDER on Easy too, the lead 12-22: every drop is a dip he can miss, deep enough to cost a climb, and a lump of sugar at its far foot
+  //  to climb out by; the same number of shells, none moved by more than a shell's half)
+  const cl = all('easy', 'cloths') as Array<{ x0: number; x1: number; y: number }>;
+  const dips = cl.filter((q) => cl.some((z) => z.x1 === q.x0 && q.y - z.y >= 150 && q.y - z.y < 200));
+  assert.ok(dips.length >= 25, `${dips.length} dips on Easy`);
+  for (const q of dips) if (q.x1 - q.x0 <= 140) assert.ok(all('easy', 'cubes').some((z) => z.floor === q.y && z.x > q.x0 && z.x < q.x1), `no way out of the dip at ${q.x0}`);
+  const nb = all('normal', 'beetles'), eb = all('easy', 'beetles');
+  assert.equal(eb.length, nb.length);
+  nb.forEach((b, i) => assert.ok(Math.abs(b.x - eb[i].x) <= 60, `the shell at ${b.x}: Easy's at ${eb[i].x}`));
   const gaps = (s: Setting) => { const c = all(s, 'cookies'); return c.slice(1).map((q, i) => q.x0 - c[i].x0 - COOKIE.w); };
   const ng = gaps('normal'), eg = gaps('easy');
   assert.equal(eg.length, ng.length);
