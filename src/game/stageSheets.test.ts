@@ -56,11 +56,14 @@ test('a boss lair and a generated stage get only what they draw', () => {
   // a generated stage: the kit when painting is on, and every creature its world's generator can place (rolled with the stage)
   // (found by property, not by id: the first stage of a later world the old generator still rolls whole, its water signs with it; none left THROWS.
   //  It was 5-8 until 5-8 became the direct level "Where She Stopped", DIRECT-58, 12-22)
-  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && stageSheets(l, on).includes('water-signs') && stageSheets(l, on).includes('dress'));
+  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('water-signs'));
   assert.ok(roll, 'no stage is rolled whole by the old generator any more: this part of the test holds nothing');
   const w = roll.worldIndex;
-  assert.deepEqual(stageSheets(roll, on), ['kit:1', `kit:${w}`, ...genFoes(w).map((f) => `foe:${f}`), 'water-signs', 'dress', `dress:${w}`, 'perch', ...everyStage(w)]);
-  assert.deepEqual(stageSheets(roll, { ...on, paint: false }), [...genFoes(w).map((f) => `foe:${f}`), 'water-signs', 'dress', `dress:${w}`, 'perch', ...everyStage(w)]);
+  // (World 5's zones bring its own props sheet and Dot's: her silk in the web patches)
+  const own = w === 5 ? ['w5-props', 'dot-props'] : [];
+  const rest = [...genFoes(w).map((f) => `foe:${f}`), ...own, 'water-signs', 'dress', `dress:${w}`, 'perch', ...everyStage(w)];
+  assert.deepEqual(stageSheets(roll, on), ['kit:1', `kit:${w}`, ...rest]);
+  assert.deepEqual(stageSheets(roll, { ...on, paint: false }), rest);
   // (5-6 has webs, 5-8 is a climb with none: World 5's sheet too for its silk bridges, and Dot's pieces for its web patches)
   assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', ...genFoes(5).map((f) => `foe:${f}`), 'w5-props', 'dot-props', 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
   // with the hand-built stages switched off (?proto=0), a hand-built World 3 stage is a generated stage: no World 3 props

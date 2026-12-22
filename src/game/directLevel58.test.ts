@@ -164,7 +164,10 @@ test('he walks on: from the lip to the far ground nothing is said, laid to pick 
   for (const s of SETTINGS) {
     const M = MARKS_58[s], end = M.lip + 1800, inside = (x: number) => x > M.lip - 40 && x < end;
     for (const k of ['petals', 'flags', 'says', 'hearts'] as const) assert.deepEqual((all(s, k) as Array<{ x: number }>).filter((q) => inside(q.x)), [], `${s}: ${k} in the walk`);
-    assert.ok(M.lip - Math.max(...all(s, 'says').map((q) => q.x)) >= 550, `${s}: the last line is too near the walk`);
+    const last = Math.max(...all(s, 'says').map((q) => q.x));
+    assert.ok(M.lip - last >= 450, `${s}: the last line is too near the walk`);
+    // (and clear of the moment the piece closes every card, 260 px before the flower for 0.3 s: a line inside it is never said)
+    assert.ok(last >= M.flower - 260 + 0.3 * PHYS.maxRun + 20, `${s}: the last line falls where cards are closed`);
     // (a line right after another: far enough on that the first has been read, or it is dropped unsaid)
     const says = all(s, 'says').map((q) => q.x);
     for (let i = 1; i < says.length; i++) assert.ok(says[i] - says[i - 1] >= NEXT_LINE, `${s}: line ${i} is ${says[i] - says[i - 1]} px after the one before it`);

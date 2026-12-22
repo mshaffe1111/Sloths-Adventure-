@@ -260,8 +260,9 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   marks.flower = x - 330; marks.lip = x;
   // (the music sinks as he comes to the place; one line of Meeca's tune, alone, by the great flower; it stays quiet all down the walk)
   b.quiet = [{ x0: marks.carving - 300, x1: marks.lip + 1800, line: 'lullaby.thorn', at: marks.flower, once: true }];
-  // (past the tree, then before the great flower: the piece closes any card 260 px before it, and nothing shows from the lip on, w5Moon.ts)
-  say(marks.flower - 250 - NEXT_LINE, LINES_58.here, 'Pokey'); say(marks.flower - 250, LINES_58.here2, 'Dot');
+  // (past the tree, then before the great flower: the piece closes any card from 260 px before it for 0.3 s, and a line laid inside that is never
+  //  said (seen on the page); nothing shows from the lip on, w5Moon.ts)
+  say(marks.flower - 130 - NEXT_LINE, LINES_58.here, 'Pokey'); say(marks.flower - 130, LINES_58.here2, 'Dot');
 
   // 9 HE WALKS ON
   beat('9 he walks on');
