@@ -4097,6 +4097,17 @@ export class FirstTimerRun {
     if (Math.abs(p.x - d.x) <= DOOR.half - 8) return { up: true };
     return side(p.x < d.x ? 1 : -1);
   }
+  /** between his feet and `x` at his height, a gap he cannot walk over: a stretch as wide as his body with nothing within a step to stand on */
+  private gapTo(p: { x: number; y: number }, x: number): boolean {
+    const d = x > p.x ? 1 : -1;
+    let open = 0;
+    for (let u = p.x; (x - u) * d > 0; u += 4 * d) {
+      open = this.floorAt(u, p.y - 26, 58) ? 0 : open + 4;
+      if (open >= 2 * LAND_HALF) return true;
+    }
+    return false;
+  }
+
   private stillPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
     if (!STILL_SKILL.wait) return null;
     const spots: PatienceSpot[] | undefined = this.e.proto?.w4?.patience;
@@ -4117,12 +4128,20 @@ export class FirstTimerRun {
       this.stillAim = null;
       return null;
     }
+    // (a spot across a gap is not one he can walk onto: the way on's own jump takes him over first, and his wait starts there. Walked at
+    //  over the gap, the walk took the steer from a jump he had already decided on and ran him off the lip with no press; the aim, kept
+    //  while he backed out of the zone under it, did it again each time he came back up: 4-9 kid Normal 10, the lip x 5320, the frond's
+    //  ledge 120 px across, three times, rescued. ENG-BOTS2)
+    if (a && p.grounded && this.gapTo(p, (spots[a.i].x0 + spots[a.i].x1) / 2)) {
+      this.stillAim = null;
+      a = null;
+    }
     if (!a) {
       if (!p.grounded) return null;
       const i = spots.findIndex((s, k) => {
         if (this.stillDone.has(k) || w4.spotFull(k) || w4.shaded(k)) return false;
         const ahead = ((s.x0 + s.x1) / 2 - p.x) * fdir;
-        return Math.abs(spotY(s, w4.spot(k)) - p.y) < 26 && ahead > -STILL_BEHIND && ahead < STILL_AHEAD;
+        return Math.abs(spotY(s, w4.spot(k)) - p.y) < 26 && ahead > -STILL_BEHIND && ahead < STILL_AHEAD && !this.gapTo(p, (s.x0 + s.x1) / 2);
       });
       if (i < 0) return null;
       const s = spots[i];

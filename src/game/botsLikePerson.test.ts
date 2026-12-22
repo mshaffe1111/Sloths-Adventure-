@@ -13,6 +13,7 @@
  *      engine (moss is 4-7's piece) the toy has nothing to ride and is skipped.
  *   8. (ENG-BOTS2) backing out by a climb whose ledge stands on the side he walked back from (the tower's moves toy, 4-9): he leans to that
  *      ledge as he climbs and tops out on it the first time, never off the climb's far side (backOutStep).
+ *   9. (ENG-BOTS2) a still spot across a gap (4-9's frond ledge): he jumps the gap to it, never walks at it over the lip (stillPlan, gapTo).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -127,6 +128,58 @@ for (const [name, who] of WHO) for (const mirror of [false, true]) {
     }
   });
 }
+
+/**
+ * 4-9's frond ledge, as laid (x 5,320-5,600): the storey ends, a 120 px gap, then the ledge a frond grows from, its spot's middle 220 px
+ * past his take-off; a zone's floor 270 px under the gap with a climb back up. The spot in reach of his eye across the gap, he walked at it
+ * straight off the lip, the jump he had decided on never pressed, and again after each climb back out (kid Normal 10, rescued). ENG-BOTS2
+ */
+const spotGapRow = (): ReturnType<typeof hornLookToyLayout> => ({
+  width: 3000, height: 1500, spawn: { x: 160, floor: 700 }, exit: { x: 2800, floor: 700 },
+  beats: [{
+    name: 'the frond over the gap', x0: 0, x1: 3000,
+    floors: [
+      { x0: 0, x1: 1000, y: 700, style: 'moss_stone', thin: 46 }, { x0: 1120, x1: 1280, y: 700, style: 'moss_stone', thin: 46 }, { x0: 1800, x1: 3000, y: 700, style: 'moss_stone', thin: 46 },
+      { x0: 0, x1: 3000, y: 970, style: 'moss_stone' },
+    ],
+    says: [{ x: 220, text: LEAF_TEACH, teach: true }],
+    climbs: [{ x: 800, top: 700, bottom: 970 }],
+    patience: [{ id: 'frond', kind: 'frond', x0: 1160, x1: 1280, floor: 700, fill: 2.5, span: 520, dir: 1 }],
+  }],
+}) as unknown as ReturnType<typeof hornLookToyLayout>;
+
+test('a frond\'s stand across a 120 px gap (4-9): the kid jumps the gap to it, never walks at it off the lip; no rescue', () => {
+  const id = HORN_LOOK_TOY;
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: spotGapRow(), easy: spotGapRow() }] };
+  const route = Array.from({ length: 110 }, (_, i) => ({ x: 170 + i * 24, y: 700 }));
+  try {
+    const bad: string[] = [];
+    for (const [setting, who] of [['normal', { ...FT_KID, setting: 'normal' }], ['easy', FT_KID]] as const) for (let seed = 1; seed <= 12; seed++) {
+      const { falls, over, r } = withFixtureConfig(threadFixtureLevel(id), () => {
+        const r = new FirstTimerRun(id, seed, who as FirstTimer, { route, cap: 40, rescueAfter: 1000 });
+        (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+        (r as unknown as { learned: Set<string> }).learned.add('glide');
+        // (off the lip: how he left the ground at it, a jump pressed or not)
+        let was = false, falls = 0, over = false;
+        const frame = r.sim.frame.bind(r.sim);
+        r.sim.frame = (pad) => {
+          frame(pad);
+          const p = r.sim.p;
+          const down = p.grounded && p.y > 900;
+          if (down && !was) falls++;
+          was = down || (was && !p.grounded);
+          if (p.grounded && p.y < 710 && p.x > 1110) over = true;
+        };
+        r.play();
+        return { falls, over, r };
+      });
+      if (!over || falls > 1 || r.stuck.some((q) => q.rescued)) bad.push(`${setting} ${seed}: over ${over}, ${falls} times down in the zone, stuck ${JSON.stringify(r.stuck.map((q) => q.what))}`);
+    }
+    assert.deepEqual(bad, []);
+  } finally {
+    delete DIRECT_LEVELS[id];
+  }
+});
 
 /**
  * 4-7's catch vines, as laid (lip D, adult Normal 1): thrown off the lip, he catches the 1,800 px vine in the air; the way runs down into
