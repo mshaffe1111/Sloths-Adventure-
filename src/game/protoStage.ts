@@ -409,14 +409,18 @@ export type PieceKind = 'rest' | 'hollow' | 'gorge' | 'kapok' | 'log' | 'canopy'
  * swing or a landing would not work. (There is no default plan: the old default, the hand-built 1-6's 'proto', went, R-165.238.)
  */
 export function buildProtoStage(config: LevelConfig, seed: number, plan: StagePlan, easy = false): GeneratedStage & { proto: ProtoExtras } {
-  // (a stage laid by hand since, direct/registry.ts: the level itself, which is what is played. The game takes it before it gets here
-  //  (stageGenerator.ts); a test that asks this table got the old plan of 4-1 to 4-9, and of 5-1 to 5-4 an empty stage it passed on: ENG-AIRREACH 12-22)
-  const laid = directStage(config, easy ? 'easy' : 'normal');
-  if (laid) return laid as GeneratedStage & { proto: ProtoExtras };
   // water taught before it costs a life (LV-8), the petal trail (petalPass.ts): the pickups are final before the dressing sees them
   // (a stage that places its own petals, `proto.ownPetals` (the mixer's stages), gets none added by the petal pass: mixer/post.ts holds
   // them to the pass's rules itself, and petals.test.ts checks every stage)
-  const made = teachWater(buildPlan(config, seed, plan, easy));
+  const planned = buildPlan(config, seed, plan, easy);
+  // (no plan left here: the stage is a level laid by hand now, direct/registry.ts, and that is what is played. The game takes it before it asks this
+  //  table (stageGenerator.ts); a test that asks it was handed an EMPTY stage and passed on that: World 5, ENG-AIRREACH 12-22)
+  if (planned.platforms.length < 2) { // (the start's own floor and nothing after it is no stage)
+    const laid = directStage(config, easy ? 'easy' : 'normal');
+    if (!laid) throw new Error(`${config.id}: no plan '${plan}' and no level laid by hand: an empty stage`);
+    return laid as GeneratedStage & { proto: ProtoExtras };
+  }
+  const made = teachWater(planned);
   const st = made.proto.ownPetals ? made : petalPass(made);
   if (made.proto.ownPetals) ownPetals(st);
   // (a spec's secret golden seed over a mushroom, mixer/post.ts placeSeed)
