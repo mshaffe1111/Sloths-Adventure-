@@ -121,7 +121,7 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
   teaStream: (c, o) => {
     const pic = teaPic('fall'), h = o.h ?? 64;
     if (!pic) return false;
-    const w = 34, tile = (w * pic.height) / pic.width, v = ((o.t ?? 0) * 420) % tile;
+    const w = 20, tile = (w * pic.height) / pic.width, v = ((o.t ?? 0) * 420) % tile;
     c.save();
     c.beginPath();
     c.rect(-w / 2, -h, w, h);
@@ -167,7 +167,7 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
   },
   cup: (c) => drawW5(c, 'teacup2', 0, 0, 34),
 };
-/** the sleeping soldier: the General's sloth soldier (the frame of his march with his eyes shut), sunk in a soft chair to his lap, a cup held halfway
+/** the sleeping soldier: the General's sloth soldier (his turn's frame with his eyes shut), sunk in a soft chair to his lap, a cup held halfway
  *  up; `u` his breath (0 out .. 1 in) */
 function sleeper(ctx: CanvasRenderingContext2D, u: number): boolean {
   drawW5(ctx, 'armchairLilac', 0, 2, 96);
@@ -181,10 +181,17 @@ function sleeper(ctx: CanvasRenderingContext2D, u: number): boolean {
   SOLDIER_CLIPS.ready();
   const ok = SOLDIER_CLIPS.draw(ctx, SLEEP_FRAME, SLEEP_K);
   ctx.restore();
+  // (the chair's front again, over his lap: he sits IN it)
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(-60, -43, 120, 60);
+  ctx.clip();
+  drawW5(ctx, 'armchairLilac', 0, 2, 96);
+  ctx.restore();
   drawW5(ctx, 'teacup', -26, -34 - 2 * u, 26);
   return ok;
 }
-const SLEEP_FRAME = 'march_a_14', SLEEP_K = 0.62;
+const SLEEP_FRAME = 'turn_a_05', SLEEP_K = 0.62;
 
 /** the tea: World 4's painted narrow fall and its splash, tinted amber, each made once (never a silk thread: it read as a rope to climb) */
 const teaPics = new Map<string, HTMLCanvasElement>();
@@ -193,15 +200,15 @@ function teaPic(n: 'fall' | 'splash'): HTMLCanvasElement | null {
   if (had) return had;
   const im = falls();
   if (!im || typeof document === 'undefined') return null;
-  const f = n === 'fall' ? { x: 0, y: 0, w: 168, h: 598 } : { x: 470, y: 622, w: 300, h: 185 };
+  const f = n === 'fall' ? { x: 235, y: 0, w: 104, h: 598 } : { x: 470, y: 622, w: 300, h: 185 };
   const cv = document.createElement('canvas');
-  cv.width = n === 'fall' ? 84 : 150;
+  cv.width = n === 'fall' ? 52 : 150;
   cv.height = n === 'fall' ? 299 : 92;
   const c = cv.getContext('2d');
   if (!c) return null;
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'multiply';
-  c.fillStyle = '#d58a3a';
+  c.fillStyle = '#ffb648';
   c.fillRect(0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'destination-in';
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
@@ -283,7 +290,7 @@ export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
   return cv;
 }
 /** the bump's half width (px) and how far the hem lifts over him */
-export const BUMP = { half: 46, lift: 9, strip: 6 } as const;
+export const BUMP = { half: 46, lift: 9, strip: 3 } as const;
 /**
  * the cloth's front from its picture, its left at x0 on the floor y. `bump`: he is under it at that x: the drape swells over him and its hem lifts,
  * so his paws show; drawn in strips only there. One picture otherwise

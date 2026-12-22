@@ -105,12 +105,12 @@ export interface Pourer {
 }
 export const POUR = {
   /** the count (s), Normal and Easy: a slow three he can be read by, and the rest to go in */
-  rest: [1.6, 2.2],
+  rest: [1.7, 2.2],
   lift: [0.7, 0.8],
-  tip: [0.7, 0.9],
+  tip: [0.6, 0.8],
   pour: [0.9, 0.8],
-  /** he aims where Pokey was this long ago (s) */
-  late: 0.8,
+  /** he aims where Pokey was this long ago (s): with the tip, about 100 px behind a creeper as it falls, still on an upright phone's screen */
+  late: 0.4,
   /** and he never tips till the spout is this far behind one who is going on (px): clear of the pour already, and only further as he goes */
   behind: 31,
   /** how fast he walks his perch (px/s): under his own run, and quicker when Pokey is up on the cloth in front of him */
