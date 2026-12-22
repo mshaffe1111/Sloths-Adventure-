@@ -41,6 +41,8 @@ he comes down and looks up at the door. 9 teaches him to hop over and look; 10 p
    stairs with two roads (a bough over, a hollow under), about 4 s each, about 20 s in all, plus the butler's cup at the foot. Still tight: the bots decide.
 3. **The turn back left:** the whole stairwell is laid (src/game/direct/level59.ts, plain steps where a piece is missing). 18 of 18 runs reach the table through every room;
    child, middle and expert 10 of 10 with no rescue, kid and adult 8 of 8 rescued (logs/stairwell-whole.txt). With ENG-W5H.
+   ENG-WATCH3's levelcost.ts (6e225f4b0, counts a room's miss as a try) names two places where the kid and adult are put past, with the plain stand-ins: room 3, and x 1592, the landing
+   where he must go LEFT to the vine and climb. Look at both first at the join. Child, middle and expert take the vine unaided (10 of 10).
 4. **The ceiling:** a door out must stand on a floor, so room 6's door is its ledge, and he hops up through the floor above.
 5. **The golden post's teeth:** take it and rooms 10 and 11 become one (ENG-W5F's row). Its card must say so.
 
