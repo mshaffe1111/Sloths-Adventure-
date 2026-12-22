@@ -1,0 +1,23 @@
+normal [] 62
+easy [] 62
+1 the carving                  270,891 395,865 690,945
+1b hands off the silk          312,895 350,825 388,895
+1c up the roots                200,901
+2 green or shiny               100,765 250,1001 270,755
+2b the fork                    180,761
+2c the shiny one is nearer     30,645 200,685
+3 the bark                     60,761 180,966 220,761 300,966
+3 three notes                  300,966
+3b a bough over the road       40,676 260,591 330,475 400,591
+4 four notes                   273,816 430,871
+4b the broken bark             170,602 245,556 320,602 510,539 720,656 850,656
+5 five notes                   
+5b two green ones              380,495 600,495 800,586 1060,510 1260,510 1450,656 1710,656
+6 the echo                     
+6b one wide hop, down          220,571 380,489 490,616
+7 a swing onto a note          100,550 300,540 590,650
+7b down into the dusk          215,826 325,946 435,1061 600,1166 860,1166 978,711
+8 ring the bell                850,986
+8a off the top                 230,432 420,432
+8b ring it again               846,351 876,293 924,257 976,293 1006,351 1230,598
+9 quiet bark                   616,547 616,447 616,347 710,263
