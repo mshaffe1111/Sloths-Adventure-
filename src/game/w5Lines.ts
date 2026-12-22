@@ -110,6 +110,7 @@ const TEACH_ROWS: DotLineRow[] = [
   ['w5.pads', '', 'guide', 'info', T.pads, T.pads, null, null, 'leaf pad'],
   ['w5.silkline', '', 'guide', 'info', T.silkline, T.silkline, null, null, 'silk line'],
   // ENG-W5G (the words: w5Rude.ts RUDE_LINES)
+  ['w5.rail', '', 'guide', 'info', T.rail, T.rail, null, null, 'trolley'],
   ['w5.cloth', '', 'guide', 'info', RUDE_LINES.cloth, RUDE_LINES.cloth, null, null, 'cloth'],
   ['w5.tug', '', 'guide', 'info', RUDE_LINES.tug, RUDE_LINES.tug, null, null, 'ribbon'],
   ['w5.pour', '', 'guide', 'info', RUDE_LINES.pour, RUDE_LINES.pour, null, null, 'tea'],
@@ -153,7 +154,7 @@ export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   'w5.pads', 'w5.silkline', // (ENG-W5E)
   'w5.jelly', 'w5.cookie', 'w5.shell', // (ENG-W5D)
   'w5.post', 'w5.warmSteam', 'w5.plant', // [ENG-W5F]
-  'w5.cloth', 'w5.tug', 'w5.pour', 'w5.cup', // ENG-W5G
+  'w5.cloth', 'w5.tug', 'w5.pour', 'w5.cup', 'w5.rail', // ENG-W5G
   'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-2.rules', 'hint.5-2.doze', 'hint.5-4.chain',
 ]);
