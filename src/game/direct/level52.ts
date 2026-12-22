@@ -53,6 +53,10 @@ export const SKY = 300;
 /** the ponds' water and the world's height, as laid; and the most a bough stands over the road under it (px) */
 export const Y52 = { water: 990 + SKY, height: 1300 + SKY } as const;
 export const FORK_UP = 220;
+/** a table's card shows while he is this near it (px, w5Play.ts; directLevel52.test.ts holds it to the engine) */
+const TABLE_CARD = 320;
+/** a line that answers another is laid this far after it (px): nearer, the first one's reading time makes it late and it is dropped (dotGuide.ts) */
+const PAIR = 660;
 /** a petal floats this far over its floor (lay.ts PETAL_UP): a row's `floor` is its height plus this */
 const PETAL = 34;
 
@@ -114,7 +118,8 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
       floors: [ground(at(0), at(240), 900), ground(m.stump.x0, m.stump.x1, m.stump.y), ground(at(600), at(1290), 900), ground(at(1290), at(1400), 870)],
       tables: [{ x: m.table.x, floor: 900, card: CARD_52 }],
       chairs: [{ x0: at(712), x1: at(1170), floor: 900, at: [at(755)], id: 'table' }],
-      says: [{ x: at(300), text: LINES_52.start, story: 'Pokey' }, { x: at(640), text: LINES_52.start2, story: 'Dot' }],
+      // (the table's own card first: it shows within TABLE_CARD of the table; their two lines once it has gone, hers as he passes the one chair)
+      says: [{ x: m.table.x + TABLE_CARD + 10, text: LINES_52.start, story: 'Pokey' }, { x: m.table.x + TABLE_CARD + 10 + PAIR, text: LINES_52.start2, story: 'Dot' }],
       petals: [petal(at(1060), 900), petal(at(1340), 870, 60)],
     };
   });
@@ -284,13 +289,13 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     chairs: [{ x0: at(315), x1: at(755), floor: 830, at: [at(355), at(475), at(595), at(715)], id: 'bows' }],
     petals: [petal(at(415), 830, 66), petal(at(655), 830, 66), petal(at(935), 800)],
   }));
-  beat('9 the napkin', 1700, (at) => {
+  beat('9 the napkin', 1850, (at) => {
     m.napkin = at(820);
-    m.exit = { x: at(1380), y: 790 };
+    m.exit = { x: at(1530), y: 790 };
     return {
-      floors: [ground(at(0), at(260), 780), ground(at(260), at(520), 810), ground(at(520), at(1100), 840), ground(at(1100), at(1700), 790)],
+      floors: [ground(at(0), at(260), 780), ground(at(260), at(520), 810), ground(at(520), at(1100), 840), ground(at(1100), at(1850), 790)],
       chairs: [{ x0: at(640), x1: at(980), floor: 840, at: [m.napkin], card: NAPKIN_52, id: 'napkin' }],
-      says: [{ x: at(740), text: LINES_52.card, story: 'Dot' }],
+      says: [{ x: at(560), text: LINES_52.card, story: 'Dot' }],
       petals: [petal(at(130), 780), petal(at(410), 810, 80), petal(at(1240), 790)],
     };
   });

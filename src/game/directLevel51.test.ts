@@ -59,8 +59,7 @@ test('the registry: 5-1 is its hand-made file on both settings, the same stage o
   }
   assert.equal(CARD_51, 'Do sit.');
   assert.deepEqual([stageSpec(5, 1)?.type, stageSpec(5, 1)?.name, stageSpec(5, 1)?.desc], ROW);
-  // (the live 5-2 gave its name up, until its own new level lands)
-  assert.deepEqual([stageSpec(5, 2)?.type, stageSpec(5, 2)?.name, stageSpec(5, 2)?.desc], ['stealth', 'Quiet, Please', 'Sleeping spiders and grabby chairs. Stay hidden and keep moving.']);
+  // (5-2's row, once "Don't Sit" too, is its own level's now: directLevel52.test.ts)
   assert.equal(STAGE_LINES['5-1'], "Everything here is soft, and I'm not to sit on any of it. Typical.");
   assert.equal(STAGE_CLUES['5-1'].title, 'A Carving');
 });
