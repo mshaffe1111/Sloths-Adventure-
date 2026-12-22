@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const [W, out] = process.argv.slice(2); const I = (p: string) => import(W + p);
+await I('/src/game/headlessDom.ts');
+const { generateAllLevels } = await I('/src/game/worldsData.ts'); const { buildGen2Stage } = await I('/src/game/gen2/pipeline.ts'); const { listedStage, playFinish } = await I('/src/game/gen2/listed.ts');
+const { listJudge } = await I('/tools/engine/listRules.ts'); const { loadSeedList, provenList, unpackPlan, stageParts } = await I('/src/game/gen2/seedList.ts');
+const id = '1-7', row = listedStage(id)!, config = { ...generateAllLevels().find((l: any) => l.id === id)!, unlocked: true }; const also = listJudge(config, (st: any, d: any) => playFinish(row, st, d), undefined, row.kit);
+const r: any = {};
+for (const difficulty of ['normal', 'easy'] as const) { const st = buildGen2Stage({ config, kit: row.kit(), seed: 8, difficulty, also }); r[difficulty] = { rerolls: st.gen2.rerolls, seed: st.gen2.seed, errors: st.gen2.errors, plan: st.gen2.plan.map((p: any) => p.template), repairs: st.gen2.repairs, plats: st.platforms.length, width: st.config.levelWidth, spawnY: st.spawnY,
+  platforms: st.platforms.map((p: any) => [Math.round(p.x), Math.round(p.y), Math.round(p.width), Math.round(p.height)]), vines: st.vines?.map((v: any) => [Math.round(v.x), Math.round(v.topY ?? v.y)]) }; }
+fs.writeFileSync(out, JSON.stringify(r));
