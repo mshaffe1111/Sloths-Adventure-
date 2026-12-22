@@ -8,6 +8,11 @@ import { chairToy, w5Of } from './direct/chairsToy.ts';
 import * as H from './direct/chairsHarness.ts';
 import { beatAt, chairGap, CHAIRS, chairParts, DINING, LADDER, ladderStop } from './w5Chairs.ts';
 import { stdPick } from './heroStandard.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { REACH_CHAIR, RealReach } from './realReach.ts';
+import { withFixtureConfig } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
 import type { PlayerState } from './types.ts';
 import type { RealPlay } from './realPlay.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -343,3 +348,31 @@ test('the ledge heights, flown: Normal out of reach from the floor and up from t
   assert.ok(tries(176, 'normal', 'floor').ok > 0, 'planted: a lower Normal ledge is jumped from the floor');
 });
 void chairGap;
+
+// ───────────── the search player (realReach.ts workLadders) ─────────────
+
+/** the real-reach search over the ladder toy; `high`: the ledge raised that many px once laid (the maker would refuse it) */
+const reachLadder = (s: Setting, high = 0) => {
+  setDifficulty(s);
+  DIRECT_LEVELS[H.LADDER_TOY] = { id: H.LADDER_TOY, layouts: [{ normal: H.ladderToyLayout('normal'), easy: H.ladderToyLayout('easy') }] };
+  try {
+    return withFixtureConfig(threadFixtureLevel(H.LADDER_TOY), () => {
+      const rr = new RealReach(H.LADDER_TOY, 1), L = w5Of(rr.sim).chairs.view.find((q) => q.row.ladder)!.row.ladder as { x: number; y: number }, y = L.y;
+      if (high) for (const q of rr.sim.platforms) if (q.type === 'solid' && Math.abs(q.y - y) < 1 && q.x >= L.x - 1) { q.y -= high; q.height += high; }
+      if (high) { L.y -= high; rr.sim.stage.exitTotemY -= high; }
+      return rr.search();
+    });
+  } finally { delete DIRECT_LEVELS[H.LADDER_TOY]; setDifficulty('normal'); }
+};
+
+test('the search player waits for the chair and goes up by it, both settings; planted: it does not know the chair, or the ledge is a jump too high, RED', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const r = reachLadder(s);
+    assert.ok(r.exitReached, `${s}: the shrine`);
+    assert.deepEqual(r.traps.map((a) => a.key), [], s);
+    // (one jump too far: the same chair, the ledge at 330 px, past what his double jump makes off the wood)
+    assert.equal(reachLadder(s, 330 - H.LADDER_ROW.up[s]).exitReached, false, `${s}: a ledge no chair can serve`);
+  }
+  REACH_CHAIR.ladder = false;
+  try { assert.equal(reachLadder('normal').exitReached, false, 'no way up without the chair'); } finally { REACH_CHAIR.ladder = true; }
+});

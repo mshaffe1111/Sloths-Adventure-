@@ -47,6 +47,8 @@ import { awayLeft, CAP, type Capuchin, type CapState } from './capuchin.ts';
 import type { Waterfall } from './waterfalls.ts';
 import type { FruitTree } from './w4Play.ts';
 import type { FeastPlay } from './w5Feast.ts'; // (ENG-W5D)
+import { chairParts, ladderDir } from './w5Chairs.ts'; // (ENG-W5C)
+import type { ChairsPlay } from './w5ChairsPlay.ts'; // (ENG-W5C)
 import { DOOR, type SpireDoor } from './spire/spireDoor.ts';
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
@@ -195,6 +197,8 @@ const KEEP_REACH = { side: 45, before: 160, spare: 0.4, fruitWait: 12, eatWait: 
 
 /** the feast's moves (ENG-W5D; w5Feast.ts), on unless planted off (feastReach.test.ts plants each off: RED) */
 export const REACH_FEAST = { letBreak: true, swell: true, whole: true };
+/** the chair that comes to a ledge (ENG-W5C; w5Chairs.ts LADDER), on unless planted off (w5ChairsReal.test.ts plants it off: RED) */
+export const REACH_CHAIR = { ladder: true };
 
 export class RealReach {
   readonly sim: RealPlay;
@@ -1436,6 +1440,46 @@ export class RealReach {
     return found;
   }
 
+  /**
+   * A chair that comes to a ledge (ENG-W5C; w5Chairs.ts LADDER), used the way the game asks: from every reached stretch of its floor under
+   * the ledge he stands at the ledge's face with his back to it, till it has come and stopped (the engine moves it; it comes watched or
+   * not in 12 s), then goes up by its wooden back: a hop onto the wood, and a double from there. Only where the engine stands him counts.
+   */
+  private workLadders(): boolean {
+    const chairs = (this.sim.e.w5 as unknown as { chairs?: ChairsPlay | null } | null)?.chairs;
+    if (!REACH_CHAIR.ladder || !chairs) return false;
+    const sim = this.sim, eng = sim.e as unknown as { exitTotemReached: boolean };
+    let found = false;
+    for (const a of [...this.reached.values()]) for (const [s, { row }] of chairs.view.entries()) {
+      const L = row.ladder;
+      if (!L || a.kind !== 'p' || Math.abs(a.y! - row.y) >= 2) continue;
+      const d = ladderDir(row), at = L.x - d * 24, key = `${a.key}>chair${Math.round(L.x)}`;
+      if (at < a.a! - 24 || at > a.b! + 24 || this.doorsTried.has(key)) continue;
+      this.doorsTried.add(key);
+      eng.exitTotemReached = false;
+      sim.stand(Math.max(a.a!, Math.min(a.b!, at)), row.y);
+      const go = (way: number) => (way > 0 ? { right: true } : { left: true });
+      const come = () => chairs.view[s].st.chairs.find((c) => c.latched);
+      for (let f = 0; f < 40 / DT && !come() && !sim.died; f++) { sim.frame(f < 6 ? go(d) : {}); this.frames++; }
+      if (!come()) { this.notes.push(`the chair for the ledge at x ${Math.round(L.x)} never came`); continue; }
+      let end: Anchor | null = null;
+      for (let up = 0, f = 0; f < 8 / DT && !sim.died && !end; f++) {
+        const p = sim.p, { back } = chairParts(row, come()!), dx = (back.x0 + back.x1) / 2 - p.x;
+        if (p.grounded && Math.abs(p.y - L.y) < 3) { const pl = this.platformById(sim.standingOn); if (pl) end = this.standAnchor(pl, p.x); break; }
+        if (p.grounded && Math.abs(p.y - back.y) < 3) { up = 1; sim.frame({ ...go(d), jump: true, press: true }); }
+        else if (up && !p.grounded) { const u = up++ * DT; sim.frame({ ...go(d), jump: u < 0.26 || u > 0.31, press: u > 0.31 && u < 0.31 + DT * 1.5 }); }
+        else { up = 0; sim.frame(!p.grounded ? { ...(Math.abs(dx) > 8 ? go(dx) : {}), ...(p.vy < 0 ? { jump: true } : {}) } : Math.abs(dx) < 110 ? { ...go(dx), jump: true, press: true } : go(dx)); }
+        this.frames++;
+      }
+      if (sim.died) this.deaths.add(a.key);
+      if (!end) { this.notes.push(`the ledge at x ${Math.round(L.x)}: not reached by its chair from ${a.key}`); continue; }
+      const fresh = !this.reached.has(end.key);
+      this.add(end, a.key);
+      if (fresh) found = true;
+    }
+    return found;
+  }
+
   /** stand still where Dot picks a knot, and on a frond's spot, wherever those spots have been reached */
   private workPieces(): boolean {
     const sim = this.sim;
@@ -1589,7 +1633,7 @@ export class RealReach {
   private explore() {
     this.flushPending();
     // (and a spire door gone through from each reached mouth, wherever explore is called: what it opens is explored in turn, workDoors)
-    while (this.queue.length || this.workDoors()) {
+    while (this.queue.length || this.workDoors() || this.workLadders()) {
       if (!this.queue.length) continue;
       const a = this.reached.get(this.queue.shift()!)!;
       for (const t of this.openTargets()) {
