@@ -137,3 +137,6 @@ heavy; `git worktree` of the head to measure, `node_modules` linked). The real p
 | 1-1 on live main | 116.7 + 149.4 = 266 MB | 439 MB | logs/memory/1-1-upright.txt |
 One run each. What 5-4 keeps and 4-8 does not (logs/memory/): both light sets' strips (w5 and w5dusk1, near, mid and far) and 120 MB more of baked canvases. Why they
 stay is not looked into here (the lead gave it to ENG-LAIRDRAW). Both levels hold World 1's three backdrop strips, from the menus.
+**Not a fair start:** before the level opened, 5-4's page already held 134 MB and 4-8's 41 MB, so part of the 172 MB between them is the menus and when each run left
+them. Compare a before and an after the same way, more than once. On J2's code, upright, toys with no light row held 513 to 571 MB and the two light-row toys measured
+(5-80, 5-90) 679 and 682 MB, one page playing them one after another.
