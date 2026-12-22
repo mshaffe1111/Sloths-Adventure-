@@ -91,12 +91,12 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   const lip = (id: string, y: number) => { m.lips[id] = { x, y }; };
 
   // 1 THE CARVING: read from the step over it (sideways its top letters are clear of the HUD there)
-  beat('1 the carving', 1100, (at) => {
+  beat('1 the carving', 1040, (at) => {
     m.carving = { x: at(560), y: 1005 };
     return {
-      floors: [ground(0, 430, 925), ground(430, 1100, 1005)], carvings: [{ x: at(560), floor: 1005, warn: 'silk' }], flags: [f(at(860), 1005)],
+      floors: [ground(0, 430, 925), ground(430, 1040, 1005)], carvings: [{ x: at(560), floor: 1005, warn: 'silk' }], flags: [f(at(840), 1005)],
       says: [{ x: at(300), text: LINES_54.tree, story: 'Pokey' }, { x: at(470), text: LINES_54.treeDot, story: 'Dot' }],
-      petals: [petal(at(270), 925), petal(at(395), 925, 60), petal(at(720), 1005), petal(at(1010), 1005, 60)],
+      petals: [petal(at(270), 925), petal(at(395), 925, 60), petal(at(720), 1005), petal(at(960), 1005, 60)],
     };
   });
   lip('silk', 1005);
@@ -108,8 +108,8 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
       petals: [petal(at(100), 1005, 100), petal(at(312), 1005, 110), petal(at(388), 1005, 110), petal(at(350), 1005, 180)],
     };
   });
-  beat('1c over or under the roots', 1000, (at) => ({
-    floors: [ground(at(0), at(180), 1005), bough(at(160), at(480), 935), bough(at(460), at(760), 865), ground(at(180), at(520), 1080), ground(at(520), at(660), 1010), ground(at(660), at(780), 940), ground(at(780), at(1000), 865)],
+  beat('1c over or under the roots', 960, (at) => ({
+    floors: [ground(at(0), at(180), 1005), bough(at(160), at(480), 935), bough(at(460), at(760), 865), ground(at(180), at(520), 1080), ground(at(520), at(660), 1010), ground(at(660), at(780), 940), ground(at(780), at(960), 865)],
     shyOrchids: [f(at(300), 1080)], flags: [f(at(870), 865)],
     petals: [petal(at(80), 1005), petal(at(250), 935), petal(at(410), 935, 60), petal(at(540), 865), petal(at(690), 865), petal(at(300), 1080, 60), petal(at(590), 1010)],
   }));
@@ -174,10 +174,10 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   beat('5 the echo', 553, (at) => ({
     pads: [{ id: 'echo', echo: 'three', at: leaves(at, 110, [170, 165], TUNE_54.ask, 840 + HOME).map(({ x: a, y }) => ({ x: a, y })) }],
   }));
-  beat('5b up the old tree', 2220, (at) => ({
+  beat('5b up the old tree', 2140, (at) => ({
     floors: [ground(at(0), at(400), 840 - RISE), ground(at(400), at(800), 790), ground(at(800), at(1240), 850), ground(at(1240), at(1560), 770), ground(at(1560), at(1840), 715),
-      bough(at(400), at(860), 580), bough(at(940), at(1280), 640), bough(at(1260), at(1580), 560), bough(at(1560), at(1860), 500), ground(at(1840), at(2220), 640)],
-    climbs: [{ x: at(376), top: 580, bottom: 840 - RISE }], flags: [f(at(170), 840 - RISE), f(at(2010), 640)],
+      bough(at(400), at(860), 580), bough(at(940), at(1280), 640), bough(at(1260), at(1580), 560), bough(at(1560), at(1860), 500), ground(at(1840), at(2140), 640)],
+    climbs: [{ x: at(376), top: 580, bottom: 840 - RISE }], flags: [f(at(170), 840 - RISE), f(at(1990), 640)],
     props: [{ kind: 'cup', x: at(1120), floor: 850 }], shyOrchids: [f(at(700), 580), f(at(1420), 560), f(at(620), 790), f(at(1330), 770)],
     petals: [...up(at(376), 755, 100, 180), petal(at(520), 580), petal(at(780), 580), petal(at(900), 600, 90), petal(at(1100), 640), petal(at(1340), 560), petal(at(1500), 560), petal(at(1700), 500), petal(at(1920), 640, 120), petal(at(500), 790), petal(at(960), 850), petal(at(1120), 850, 110), petal(at(1680), 715)],
   }));
@@ -218,7 +218,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     return {
       floors: [ground(at(0), at(b), y), ground(at(b), at(1620), low), bough(at(b + 458), at(b + 1000), top)],
       silkLines: [{ id: 'again', x: m.again, top: y - 480, bottom: y - 105 }], pads: [{ id: 'stair', ring: { line: 'again' }, at: TUNE_54.stair.map((n, k) => ({ x: at(b + 66 + k * 108), y: y - 40 - k * 46, n })) }],
-      stumps: [{ x: m.secret.x, floor: top, id: 'again' }], flags: [f(at(170), y), f(at(1340), low)], shyOrchids: [f(at(700), low), f(at(1150), low)],
+      stumps: [{ x: m.secret.x, floor: top, id: 'again' }], flags: [f(at(215), y), f(at(1340), low)], shyOrchids: [f(at(700), low), f(at(1150), low)],
       petals: [...ring(m.secret.x, top), petal(at(b + 520), top), petal(at(b + 900), top), petal(at(b + 1040), top + 80), petal(at(620), low), petal(at(900), low), petal(at(1240), low)],
     };
   });
@@ -237,12 +237,12 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   });
 
   // 9 QUIET BARK: a little hollow under its first bough, then nothing at all but the spider; a vine up and out
-  beat('9 quiet bark', 1100, (at) => {
+  beat('9 quiet bark', 1040, (at) => {
     const y = 860, top = 420;
     m.bow = at(570);
-    m.exit = { x: at(960), y: top };
+    m.exit = { x: at(930), y: top };
     return {
-      floors: [ground(at(0), at(40), y), bough(at(0), at(300), y), ground(at(40), at(290), y + 90), ground(at(290), at(800), y), ground(at(800), at(1100), top)], bow: { x: m.bow, floor: y }, climbs: [{ x: at(776), top, bottom: y }],
+      floors: [ground(at(0), at(40), y), bough(at(0), at(300), y), ground(at(40), at(290), y + 90), ground(at(290), at(800), y), ground(at(800), at(1040), top)], bow: { x: m.bow, floor: y }, climbs: [{ x: at(776), top, bottom: y }],
       flags: [f(at(180), y)], says: [{ x: at(300), text: LINES_54.end, story: 'Dot', on: 'bow' }, { x: at(620), text: LINES_54.endPokey, story: 'Pokey', on: 'bow' }],
       petals: [...up(at(776), y, 130, 230, 330), petal(at(880), top)],
     };
