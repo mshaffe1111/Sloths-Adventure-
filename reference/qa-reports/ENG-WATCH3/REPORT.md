@@ -1,11 +1,24 @@
 # ENG-WATCH3: Dot watches where he is going, and her cards take turns (REPORT)
 
-**STATE (12:32 PM ET, 12-22): both jobs DONE and proved. levelcost and the nine-level table go on beside it (last section).**
+**STATE (3:50 PM ET, 12-22): STOPPED on the lead's word (the week's usage). Both jobs done and proved; nothing is running; all is pushed. What is open: the next section.**
 Branch t-eng-watch3, base main db5991b36 with MIDPLAY's five commits and 16d9d4f9d on it (commit one, cc375e9a0, alone). Code head **67591be71fda9b9ab150ef8988b6aadc7e542f4d**.
 
 **NEXT STEP, the lead:** it goes into J6, with 5-6 to 5-9 (your word, 12-22). I tried it in scratch on release-0.10.18's head 7ac0dc7a0 (freeze 2 and its PR text): ONE conflict, two
 import lines in engine.ts; the lines that work are in join-engine-imports.txt. With them and 4-9's two lines (below): tsc EXIT 0, 123 test files green (1,177 tests),
 4-9, 4-7 and 3-7 BAR PASS on the page, adult Normal and kid Easy (logs/door49/joined-with-7ac0dc7a0.txt). Nothing of that scratch tree was pushed.
+
+## Open when I stopped (the exact next steps)
+1. **The watch and the cards (this branch's game code, 67591be71) wait for J6's join**, not in J6 or J6.1. Use join-engine-imports.txt and join-w5e.patch; then trace 5-1 to 5-9 with
+   linesPage.mjs (the hole named below: World 5's own pieces' tips).
+2. **Release A counted whole** on line A with the cured bots (levels/table-after-0130.md, 5-4-crux-on-lineA.txt): 5-2 kid 2, adult 1; 5-3 kid 1, adult 1; 5-4 with its crux kid 2, adult 0.5; 5-1 all 0, the
+   lead's easy opener. Line A itself does NOT have the bots' cures: any castRun there without w5/j5/3-rooms and w5/j6/1-air-and-ways reads the bots' leaf fault, not the level.
+3. **Release B counted on 1b7f4d35f** (levels/table-J61.md; run 3:39 to 3:50 PM; NOT yet sent to the lead). Normal, every play at the shrine: 5-5 kid 0 [3-4], adult 0 [1-2]; 5-6 kid 3 [4], adult 1 [2]; 5-7 kid 1 [5],
+   adult 0 [2], crux at 55% (RED); 5-8 all 0 (the quiet level); 5-9 kid 3 [5-6], adult 4 [2-3] HIGH. Easy: 5-9's kid 2 [0-1] HIGH and a run of 6.2 s; 5-7 one run of 8.1 s, x 1476-2551, new since its walk
+   back was made; the rest clean. 5-5's teapot is cured (kid's worst 20 s) and 5-7's long way back too (17.5 s, it was 58 s). Still over 15 s at one place: 5-9's grown-up, 37 s near x 5071 in 3 of 12 plays; 5-6's, 16.7 s in 1 of 12.
+   So 5-5 and 5-7 are the two that still need weight: with the leaf in hand they cost a grown-up nothing.
+4. **Not checked:** the "first breathing pot" wait the tool names on 5-7 at x 1060 may be a wrong name for another pause; 5-4's kid worst 32 s at x 4743 in 1 of 12; 5-5's slow child on Easy, 37.5 s at x 16895.
+5. **Guessed, not measured:** a person's error in 5-5's leap (eye/j5/5-leap-with-error.5-5.patch), and the eye's spreads (ENG-BOTS2's).
+To run the table again: levels/table.sh.txt ($S is a scratch folder holding ENG-BOTS2's patches). On J6 and later only the leap patch is laid; the table says so out loud when a tree lacks the leaf cure.
 
 ## How it meets ENG-W5E's late-lesson rule (e5dfd3ed6)
 The two rules do not fight: ENG-W5E drops a World 5 lesson whose thing has gone by (`place`) and a line 4 s after its moment (`moment`); mine decides who goes first among the lines still

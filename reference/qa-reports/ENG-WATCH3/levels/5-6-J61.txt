@@ -1,0 +1,40 @@
+1b7f4d35f6a5b9e2fe490857724457ef77feae09
+WHAT 5-6 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 1, 154.8 s): 2, 9 s in all, 6% of the level
+   x 243 -> 1369: 1117 px, 4.9 s; from the start to jump over a drop; in 12 of 12 plays
+   x 25533 -> 26621: 1088 px, 3.9 s; from cuppers to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       3 (1-6)  target 4: TOO EASY; got there 12/12, put past a spot in 0; where: x 19753-20315 31% (silk 12); x 21816-21822 31% (silk 11, fall (silk) 1); x 13147-13674 21% (silk 8)
+   adult     1 (0-3)  target 2: TOO EASY; got there 12/12, put past a spot in 0; where: x 21816-21822 60% (silk 6); x 19778-19782 20% (silk 2); x 13146-13146 10% (silk 1)
+   child   4.5 (2-9); got there 12/12, put past a spot in 0; where: x 21817-22253 34% (silk 17, fall (silk) 3); x 19753-20278 28% (silk 15, fall (silk) 1); x 13146-13360 21% (silk 12)
+   middle    2 (0-4); got there 12/12, put past a spot in 0; where: x 13147-13619 33% (silk 9); x 21816-22152 30% (silk 8); x 19759-20325 15% (silk 4)
+   expert    1 (0-3); got there 12/12, put past a spot in 0; where: x 21816-22392 46% (silk 6); x 20334-20601 23% (silk 3); x 13224-13517 15% (silk 2)
+3. THE CRUX (kid and adult): x 21816-21822, 18 tries in 24 plays (silk 17, fall (silk) 1); 83% through the level; 9.4 s after the flag or the put-back
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 13.9 s; the worst 14.8 s at x 14903, y 1150, 2 goes (seed 6, from 101.4 s)
+   adult  median worst 11.1 s; the worst 16.7 s at x 14901, y 1150, 2 goes (seed 2, from 106.4 s); over the bar in 1 of 12 plays
+   child  median worst 18.2 s; the worst 27.3 s at x 21260, y 1150, 2 goes (seed 7, from 279.7 s)
+   middle median worst 16.5 s; the worst 17.6 s at x 14902, y 1150, 2 goes (seed 8, from 114.3 s)
+   expert median worst 15.6 s; the worst 17.6 s at x 14904, y 1150, 2 goes (seed 6, from 106.5 s)
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later; PASS the kid never over 25 s at one place; RED the grown-up never over 15 s at one place
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 11, 166.6 s): 2, 9 s in all, 5% of the level
+   x 243 -> 1370: 1118 px, 4.9 s; from the start to jump over a drop; in 12 of 12 plays
+   x 24823 -> 25910: 1087 px, 3.9 s; from cuppers to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there 12/12, put past a spot in 0
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     0 (0-0); got there 12/12, put past a spot in 0
+   middle    0 (0-0); got there 12/12, put past a spot in 0
+3. THE CRUX: none. Nobody loses a try anywhere.
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 11.8 s; the worst 18.1 s at x 21188, y 1150, 1 go (seed 11, from 162.4 s)
+   adult  median worst 11.8 s; the worst 13.8 s at x 21188, y 1150, 1 go (seed 5, from 129 s)
+   child  median worst 15.9 s; the worst 25.2 s at x 17631, y 1150, 2 goes (seed 1, from 178.9 s)
+   middle median worst 9.8 s; the worst 16.6 s at x 6993, y 1150, 1 go (seed 11, from 40.4 s)
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s; PASS the kid never over 25 s at one place; PASS the grown-up never over 15 s at one place
+
+EXIT 0

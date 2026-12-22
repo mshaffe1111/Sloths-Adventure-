@@ -1,0 +1,36 @@
+1b7f4d35f6a5b9e2fe490857724457ef77feae09
+WHAT 5-5 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 8, 152.5 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-2)  target 3 to 4: TOO EASY; got there 12/12, put past a spot in 0; where: x 12852-12861 40% (soft fall, set back 2); x 6970-6984 40% (soft fall, set back 2); x 13933-13933 20% (soft fall, set back 1)
+   adult     0 (0-1)  target 1 to 2: TOO EASY; got there 12/12, put past a spot in 0; where: x 13935-13943 100% (soft fall, set back 2)
+   child     1 (0-3), of 11 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: x 6990-7525 18% (soft fall, set back 2); x 18355-18355 18% (soft fall, set back 2); x 16795-16795 9% (soft fall, set back 1)
+   middle    1 (0-3); got there 12/12, put past a spot in 0; where: x 19020-19037 31% (soft fall, set back 5); x 20526-20560 31% (soft fall, set back 5); x 18342-18342 6% (soft fall, set back 1)
+   expert    1 (0-3); got there 12/12, put past a spot in 0; where: x 8588-8643 27% (soft fall, set back 4); x 12834-12878 27% (soft fall, set back 4); x 19033-19055 20% (soft fall, set back 3)
+3. THE CRUX (kid and adult): x 13933-13943, 3 tries in 24 plays (soft fall, set back 3); 64% through the level; 3.8 s after the flag or the put-back
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 18.6 s; the worst 20.2 s at x 10215, y 2536, 2 goes (seed 7, from 86 s); named, not counted: he waits watching the first breathing pot, 18.6 s at x 4497
+   adult  median worst 11.1 s; the worst 12.4 s at x 14455, y 1600, 1 go (seed 8, from 101.4 s); named, not counted: he waits watching the first breathing pot, 18.6 s at x 4489
+   child  median worst 18.6 s; the worst 31.7 s at x 4487, y 2450, 2 goes (seed 3, from 51.8 s); named, not counted: he waits watching the first breathing pot, 25.7 s at x 4494
+   middle median worst 13.4 s; the worst 43.2 s at x 16895, y 1012, 4 goes (seed 4, from 122.2 s); named, not counted: he waits watching the first breathing pot, 24.7 s at x 4488
+   expert median worst 12.3 s; the worst 46.5 s at x 16895, y 1012, 3 goes (seed 2, from 146.1 s)
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later; PASS the kid never over 25 s at one place; PASS the grown-up never over 15 s at one place
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 5, 161.8 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 0 to 1: OK; got there 12/12, put past a spot in 0; where: x 12290-12290 100% (soft fall, set back 1)
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     1 (0-8); got there 12/12, put past a spot in 0; where: x 18822-18854 30% (soft fall, set back 6); x 6768-6792 25% (soft fall, set back 5); x 8287-8653 15% (soft fall, set back 3)
+   middle    0 (0-2); got there 12/12, put past a spot in 0; where: x 9348-9348 33% (soft fall, set back 1); x 8653-8653 33% (soft fall, set back 1); x 13832-13832 33% (soft fall, set back 1)
+3. THE CRUX (kid and adult): x 12290-12290, 1 tries in 24 plays (soft fall, set back 1); 56% through the level; 4.5 s after the flag or the put-back
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 18.8 s; the worst 19.4 s at x 16210, y 1120, 2 goes (seed 6, from 147 s); named, not counted: he waits watching the first breathing pot, 19.8 s at x 4493
+   adult  median worst 11.4 s; the worst 11.7 s at x 19086, y 1200, 1 go (seed 12, from 135.3 s); named, not counted: he waits watching the first breathing pot, 20.4 s at x 4490
+   child  median worst 21.4 s; the worst 37.5 s at x 16895, y 1012, 3 goes (seed 4, from 207.8 s); named, not counted: he waits watching the first breathing pot, 26.3 s at x 4494
+   middle median worst 12 s; the worst 27.6 s at x 7308, y 2206, 3 goes (seed 4, from 75.3 s); named, not counted: he waits watching the first breathing pot, 19.1 s at x 4493
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s; PASS the kid never over 25 s at one place; PASS the grown-up never over 15 s at one place
+
+EXIT 0

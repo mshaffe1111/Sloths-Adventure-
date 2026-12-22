@@ -1,0 +1,52 @@
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 6400cbbda..65ba7df61 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -9126,7 +9126,7 @@ export class FirstTimerRun {
+   /** LEAP_SKILL: the leaps on his traced way (from a lip to where it lands), and the one he is on: when he left (his clock), when his second
+    *  press comes (s after), whether it has, and the way */
+   private leaps: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
+-  private leap: { q: { x0: number; y0: number; x1: number; y1: number }; dir: -1 | 1; at: number; second: number; two: boolean; back: boolean; since: number } | null = null;
++  private leap: { q: { x0: number; y0: number; x1: number; y1: number }; dir: -1 | 1; at: number; second: number; two: boolean; back: boolean; since: number; early: number } | null = null;
+   private leapFrom: object | null = null;
+   private leapTries = 0;
+   /** LEAP_SKILL is on for this stage: a hand-laid one, from World 5 on */
+@@ -9187,6 +9187,14 @@ export class FirstTimerRun {
+   private webLeaf(q: Platform): boolean {
+     return !!(this.e.w5 as { web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ plat: number }> }> } | null } | null | undefined)?.web?.groups.some((g) => g.pads.some((o) => o.plat === q.id));
+   }
++  /** A PERSON'S LEAP (ENG-WATCH3 with DIRECT-55; ERROR GUESSED): he leaves the lip his press error early, as px at his run, better after a miss; on a bough
++   *  that breaks he looks before he goes again. LEAP_ERR=none, lip, or both (unset) */
++  private leapEarly(): number {
++    if (process.env.LEAP_ERR === 'none') return 0;
++    const off = this.who.dbl2Q ? drawQ(this.r, this.who.dbl2Q, 3 * DT) - LEAP.top : (this.r() + this.r() + this.r() + this.r() - 2) * Math.sqrt(3) * (this.who.name === 'KID' ? LEAP.err.KID : LEAP.err.ADULT);
++    return Math.abs(off) * 285;
++  }
++  private leapOn = { id: -1, t: 0 };
+   private leapPad(): Pad | null {
+     if (!this.leaps.length) return null;
+     const p = this.sim.p, L = this.leap;
+@@ -9195,6 +9203,7 @@ export class FirstTimerRun {
+     const on = (d: -1 | 1): Pad => (d > 0 ? { right: true } : { left: true });
+     if (!p.grounded) {
+       if (!L || L.at < 0) return null;
++      this.leapOn.id = -1;
+       const age = this.t - L.at, over = (p.x - L.q.x1) * L.dir;
+       const steer: Pad = over < 30 ? on(L.dir) : over > 60 ? on(-L.dir as -1 | 1) : {};
+       if (!L.two && age >= L.second) { L.two = true; return { ...steer, jump: true, press: true }; }
+@@ -9210,11 +9219,13 @@ export class FirstTimerRun {
+     if (left > 300 || !this.leapOver(q, lip)) return null;
+     // (a few steps back, as far as the ledge and a room's side let him)
+     const run = Math.min(LEAP.run, here.width - 44);
+-    this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200, since: this.t };
++    this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200, since: this.t, early: this.leapEarly() * 0.5 ** (this.leapFrom === q ? this.leapTries + 1 : 0) };
++    if (this.leapOn.id !== here.id) this.leapOn = { id: here.id, t: this.t };
++    if (!process.env.LEAP_ERR && here.type === 'fragile' && this.t - this.leapOn.t < (/^(KID|CHILD)$/.test(this.who.name) ? 0.5 : 0.3)) return {};
+     const me = this.leap;
+     // (something stands behind him, a parked trolley: he goes from where he is)
+     if (me.back) { if (left < run && !(this.t - me.since > 0.4 && Math.abs(p.vx) < 5)) return on(-dir as -1 | 1); me.back = false; }
+-    if (left > LEAP.lip) return on(dir);
++    if (left > LEAP.lip + me.early) return on(dir);
+     // (a tier bot presses as the testers of its tier did, dbl2Q, their own spread; the kid and the adult miss the top by `err`. A leap he has missed he
+     //  times better: each miss halves the error)
+     this.leapTries = this.leapFrom === q ? this.leapTries + 1 : 0;
