@@ -65,6 +65,22 @@ export function openDrops(platforms: readonly Platform[], foot: number): Drop[] 
   let end = -Infinity, start = -Infinity;
   // (a lip's top: of the pieces that end right at the gap, never of a thing standing on the ground near it)
   const lip = (x: number, side: (q: Platform) => number) => Math.min(...earth.filter((q) => Math.abs(side(q) - x) < 3).map((q) => q.y));
+  // (how far it may run on behind a lip: under the ground that stands about as high as the lip, whose earth hides it. Behind a narrow bank with
+  //  lower ground past it, it came out on the far side with a straight edge, 5-1 x 13280: there no further than the bank's middle and a little)
+  const hid = (x: number, y: number, d: 1 | -1) => {
+    let at = x;
+    for (let more = true; more && Math.abs(at - x) < 240; ) {
+      more = false;
+      for (const q of earth) {
+        const near = d > 0 ? q.x : q.x + q.width, far = d > 0 ? q.x + q.width : q.x;
+        if (q.y <= y + 24 && d * (near - at) <= 3 && d * (far - at) > 0) { at = far; more = true; }
+      }
+    }
+    const run = Math.abs(at - x);
+    // (another gap past it has its own mist: the two meet behind the pier)
+    const lower = earth.some((q) => (d > 0 ? q.x <= at + 3 && q.x + q.width > at + 3 : q.x + q.width >= at - 3 && q.x < at - 3));
+    return run >= 240 || !lower ? GAP_MIST.under : Math.min(GAP_MIST.under, run * 0.6);
+  };
   for (const q of earth) {
     const open = Number.isFinite(end) && q.x - end >= GAP_MIST.least, last = out[out.length - 1];
     // (the ground after the last gap ends here: how far that gap may run on behind it)
@@ -73,6 +89,7 @@ export function openDrops(platforms: readonly Platform[], foot: number): Drop[] 
     if (open || !Number.isFinite(end)) start = q.x;
     end = Math.max(end, q.x + q.width);
   }
+  for (const g of out) { g.ul = Math.min(g.ul, hid(g.x0, g.yl, -1)); g.ur = Math.min(g.ur, hid(g.x1, g.yr, 1)); }
   return out;
 }
 
