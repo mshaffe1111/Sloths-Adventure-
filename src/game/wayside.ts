@@ -162,7 +162,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   5: {
     stages: {
       2: pokey('start', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
-      3: petal('near', 'Somebody baked all night for this. Nobody came.'),
+      3: petal('half', 'Somebody baked all night for this. Nobody came.'),
       4: dot('half', 'It\'s a bridge. It\'s a lovely bridge. I\'m not admiring it. You\'re not admiring it.'),
       5: petal('near', 'Tally marks scratched into the silk, row after row. He doesn\'t count them. He cuts the threads.'),
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
