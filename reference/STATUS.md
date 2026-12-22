@@ -29,7 +29,9 @@ Sat 12-19: `reference/archive/status/2026-12-19.md`. Thu 12-17: `2026-12-17.md`.
 - ART IS THE LEAD'S (Matt 12-12 11:42 PM); HF runs from the lead's thread whenever needed (Matt 12-15 5:59 PM). Painted art only (HF
   first); a code-drawn stand-in for a major look never ships. About $10 stays in reserve; "paint" from Matt tops it up.
 - NO TUNNEL VISION (Matt 11-18, 12-11): design choices come from fresh helpers deciding for themselves, from PLATFORMER-100-MATT.md.
-- Builders on Opus 5.5 (engine high, xhigh for the hardest; levels high; release xhigh); Fable 5.2 an advisor only.
+- EVERYBODY ON OPUS 5.6 (Matt 12-21 7:03 PM: "going forward, have everybody work in Opus 5.6."), the advisor too: engine high (xhigh for
+  the hardest), levels high, release xhigh. tools/team/models.json and its gate carry it. The four lanes already running finish on the
+  model they were started with (no tool here changes a running session); every new or replacement session is 5.6.
 - World 4 (12-11): the lead's mix `reference/design/v2/w4-mix.md`; Matt's page https://claude.ai/artifact/PmoQwr4ok6Znrrs6BwE8WV.
 
 ## Live
@@ -149,4 +151,4 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 6:32 PM: DIRECT-47C's petal F opened and accepted. 6:49 PM: 0.10.17 frozen. 6:41 PM: 4-9's flags ordered moved.
 - 7:01 PM: LANE LOOK. Four running, one of them at Matt's prompt. The lead's miss: it took the art lane's seat number unmeasured at 6:05 PM;
   found by playing the toy. COUNTERMEASURE: a painted piece he stands on is measured, painted top against solid top, before it is accepted.
-
+- 7:03 PM: Matt: everybody on Opus 5.6 going forward; the table, the gate and CLAUDE.md changed on the lead's branch.

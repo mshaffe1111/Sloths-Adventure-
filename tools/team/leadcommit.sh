@@ -73,7 +73,7 @@ judge . || { echo "leadcommit: nothing committed"; exit 1; }
 sid="$(head -1 reference/handoffs/lead.md | grep -o 'session_[A-Za-z0-9]*' | head -1)"
 [ -n "$sid" ] || { echo "leadcommit: no session id on reference/handoffs/lead.md line 1"; exit 1; }
 git add -A -- "$@" || exit 1
-git commit -q -m "$subject" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+git commit -q -m "$subject" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/$sid" || exit 1
 branch="$(git rev-parse --abbrev-ref HEAD)"
 targets="$branch"; [ -f .git/leadcommit-mirrors ] && targets="$targets $(tr '\n' ' ' < .git/leadcommit-mirrors)"
