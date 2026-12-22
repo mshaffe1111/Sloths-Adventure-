@@ -11,7 +11,7 @@
  *   4. Hits from behind: a spider's rush went on after he got past it, turning to bite his back with no warning of its own. A rush is
  *      one way now (w5Kit SPIDER5.past): coming back takes a new crouch, in view.
  */
-import { raiseStump, softChair, W5_HAND, w5Where } from './w5FindHarness.ts';
+import { stepToy, softChair, W5_HAND, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -112,38 +112,27 @@ test('a block that needs the second jump is cleared by a double flick from any r
   assert.ok(JUMP_RISE < 118);
 });
 
-test('in the real engine: a stump only the second jump climbs (raised in place to its old heights) is cleared by a quick or slow double flick, from against it', () => {
+test('in the real engine: a step only the second jump climbs (125 and 138 px, the step toy) is cleared by a quick or slow double flick, from against it', () => {
   const bad: string[] = [];
-  // (on every hand-built stage, layouts 1 to 3, its first two stumps raised in place: w5FindHarness.ts raiseStump)
   let met = 0;
-  for (const id of W5_HAND) {
-    for (const seed of [1, 2, 3]) {
-      const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as Built;
-      for (const [low, h] of st.w5info.stumps.slice(0, 2).flatMap((q) => [[q, 125], [q, 138]] as const)) {
-        met++;
-        for (const k of [2, 4, 7, 10]) {
-          for (const steer of ['none', 'lift'] as Steer[]) {
-            const sim = touch(new RealPlay(id, seed));
-            const s = raiseStump(sim, low, h);
-            sim.stand(s.x - 19 - 4, G);
-            sim.p.facing = 1;
-            sim.frame();
-            let ok = false;
-            for (let i = 0; i < 70; i++) {
-              const flick = i < 7 || (i >= k && i < k + 7);
-              sim.frame({ press: i === 0 || i === k, jump: flick, right: steer === 'lift' && !flick });
-              if (i > 2 && sim.p.grounded) {
-                ok = Math.abs(sim.p.y - (G - s.h)) < 2;
-                break;
-              }
-            }
-            if (!ok) bad.push(`${id} seed ${seed}: the ${h} px stump at ${low.x}, ${steer}, second flick ${k} frames on`);
-          }
-        }
+  for (const h of [125, 138]) for (const k of [2, 4, 7, 10]) for (const steer of ['none', 'lift'] as Steer[]) {
+    met++;
+    const toy = stepToy([h]), sim = touch(toy.sim), x = toy.steps[0].x;
+    sim.stand(x - 19 - 4, G);
+    sim.p.facing = 1;
+    sim.frame();
+    let ok = false;
+    for (let i = 0; i < 70; i++) {
+      const flick = i < 7 || (i >= k && i < k + 7);
+      sim.frame({ press: i === 0 || i === k, jump: flick, right: steer === 'lift' && !flick });
+      if (i > 2 && sim.p.grounded) {
+        ok = Math.abs(sim.p.y - (G - h)) < 2;
+        break;
       }
     }
+    if (!ok) bad.push(`the ${h} px step, ${steer}, second flick ${k} frames on`);
   }
-  assert.ok(met >= 3, `${met} tall stumps`);
+  assert.equal(met, 16);
   assert.deepEqual(bad, []);
 });
 

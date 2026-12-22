@@ -6,7 +6,7 @@
  * starting with an animal at hand). And the steps: nothing before the second jump is taught needs more than one plain jump (1-1's
  * stepping-stone numbers), and the stuck-helper still speaks at a step in World 5, over the silk's warning.
  */
-import { raiseStump, w5OpenCakes, w5Orchids, w5Where } from './w5FindHarness.ts';
+import { stepToy, w5OpenCakes, w5Orchids } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -255,13 +255,11 @@ test("Matt's line rules: World 5's new tips are 8 words or fewer, and the cake a
 });
 
 test('World 5: jumping again and again at a step, the stuck-helper speaks, and standing on bark to read it costs nothing', () => {
-  // (found by property: a step one jump climbs; and the same one raised to where only the second jump climbs it)
+  // (a step one jump climbs; and one only the second jump climbs: the step toy, w5FindHarness.ts)
   {
-    const { id, seed, st } = w5Where('a low stump', (q) => q.w5info.stumps.some((z) => z.h <= 100));
-    const low = st.w5info.stumps.find((s) => s.h <= 100)!;
-    for (const [q, line] of [[low, W5_STEP_HELP], [{ x: low.x, h: 125 }, stuckLine('keys')]] as Array<[{ x: number; h: number }, string]>) {
-      const sim = new RealPlay(id, seed);
-      if (q.h !== low.h) raiseStump(sim, low, q.h);
+    const id = 'the step toy';
+    for (const [h, line] of [[64, W5_STEP_HELP], [125, stuckLine('keys')]] as Array<[number, string]>) {
+      const { sim, steps } = stepToy([h]), q = steps[0];
       sim.safe = false;
       // (the harness turns the stuck-helper off as cosmetic, realPlay.ts: here it is what is tested)
       delete (sim.e as Record<string, unknown>).watchForStuck;

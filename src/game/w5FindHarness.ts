@@ -7,6 +7,9 @@ import { buildProtoStage, G, HAND_STAGES } from './protoStage.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
 import type { Orchid, W5Extras } from './w5Kit.ts';
 import type { W5Info } from './w5Stages.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import { CHAIR_TOY } from './direct/chairsHarness.ts';
+import type { DirectLayout, Setting } from './direct/lay.ts';
 
 export type W5Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info; proto: { w5: W5Extras } };
 /** the stages w5Stages.ts builds (5-1 to 5-4 are direct levels) */
@@ -83,4 +86,16 @@ export function w5OpenCakes(n: number, before = 300, after = 220, layouts = 8): 
   }
   if (out.length < n) throw new Error(`only ${out.length} of ${n} cakes on open floor on 5-7 and 5-9, layouts 1 to ${layouts}`);
   return out;
+}
+
+/** STEPS on World 5's own engine rules, on a laid toy that no level's change can take away (the old hand-built stages held these tests' stumps till 12-22):
+ *  open floor at G from x 0, and a solid block `wide` px across standing on it for each height, the first at STEP_X, 500 px apart. `x` = its near face */
+export const STEP_X = 1200;
+export function stepToy(heights: readonly number[], wide = 80, setting: Setting = 'normal'): { sim: RealPlay; steps: Array<{ x: number; h: number }> } {
+  const steps = heights.map((h, i) => ({ x: STEP_X + i * 500, h })), width = STEP_X + heights.length * 500 + 900;
+  const lay = (): DirectLayout => ({
+    width, height: 900, spawn: { x: 160, floor: G }, exit: { x: width - 200, floor: G },
+    beats: [{ name: 'steps', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: G, style: 'moss_stone' }, ...steps.map((q) => ({ x0: q.x, x1: q.x + wide, y: G - q.h, style: 'moss_stone' as const }))], softBeds: [{ kind: 'mossBed', x: 600, floor: G }] }],
+  });
+  return { sim: chairToy(CHAIR_TOY, lay, setting), steps };
 }

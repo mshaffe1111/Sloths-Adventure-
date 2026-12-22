@@ -15,7 +15,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { w5Orchids } from './w5FindHarness.ts';
+import { stepToy, w5Orchids } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { HERO_KEEP, keepHeroX } from './cameraFollow.ts';
 import { TouchGestures, type GestureEnv, type GestureSink } from './touchGestures.ts';
@@ -240,12 +240,12 @@ function stepsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
   return out;
 }
 
-for (const id of ['5-5']) {
-  test(`${id} in the real engine: walking into every one-step face and flicking with the steer still held lands on it, at any lean`, () => {
+{
+  test('in the real engine: walking into every one-step face (the step toy: 40 to 95 px, 260 px across) and flicking with the steer still held lands on it, at any lean', () => {
     const bad: string[] = [];
     let n = 0;
-    for (const seed of [1, 38]) {
-      const sim = new RealPlay(id, seed);
+    for (const seed of [1, 2]) {
+      const { sim } = stepToy(seed === 1 ? [40, 50, 60, 64, 70] : [76, 80, 84, 88, 95], 260);
       (sim.input as unknown as { source: string }).source = 'gesture';
       for (const { q, floor } of stepsOf(sim)) {
         for (const lean of [-1, 0, 1] as const) {
@@ -268,7 +268,7 @@ for (const id of ['5-5']) {
         }
       }
     }
-    assert.ok(n > 100, `${n} tries`);
+    assert.ok(n >= 60, `${n} tries`);
     assert.deepEqual(bad, []);
   });
 }

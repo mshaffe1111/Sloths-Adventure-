@@ -15,7 +15,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout } from './direct/rowsHarness.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
-const { BLOOM_SKILL } = await import('../../tools/inspect/firsttimer.ts');
+const { BLOOM_SKILL, firstTimer } = await import('../../tools/inspect/firsttimer.ts');
 
 function onToy<X>(fn: () => X): X {
   DIRECT_LEVELS[POND_TOY] = { id: POND_TOY, layouts: [{ normal: pondToyLayout('normal'), easy: pondToyLayout('easy') }] };
@@ -59,17 +59,18 @@ for (const bot of Object.keys(CAST_BOTS)) {
   }
 }
 
-test('planted: BLOOM_SKILL.cross off, the bots fall in the pond (lives lost or a rescue): RED', () => {
+test('planted: BLOOM_SKILL.cross off, the bots fall in the pond (a heart, World 5\'s price of a fall, a life or a rescue): RED', () => {
   onToy(() => {
     BLOOM_SKILL.cross = false;
     try {
       let lost = 0;
       for (const bot of ['kid', 'adult', 'middle']) for (const s of ['normal', 'easy'] as const) {
         setDifficulty(s);
-        const r = castRun(bot, s, POND_TOY, 1);
-        lost += r.lives + r.rescues;
+        // (in World 5 a fall is put back for a heart, no life: the bot counts it in softFalls, not in its lives; DIRECT-55's find)
+        const r = firstTimer(POND_TOY, 1, CAST_BOTS[bot][s]!, { cap: 200, dotSetting: true });
+        lost += r.harms.length + r.rescues + (r.softFalls ?? 0);
       }
-      assert.ok(lost > 0, `planted: ${lost} lives and rescues`);
+      assert.ok(lost > 0, `planted: ${lost} falls, hearts, lives and rescues`);
     } finally {
       BLOOM_SKILL.cross = true;
     }
