@@ -1,0 +1,38 @@
+5-7's frame: the great tree (code cd8fe50b1, on J6 edf699622). ms a frame, the same frozen frame replayed turn about, 25 rounds (scripts/tree-ab.mjs, from ENG-LAIRDRAW's cost3.mjs)
+old: as J6. cut: nothing drawn behind the solid trunk, the tree still smoothed high. now: both cures. The first spot of a page reads too high (warming up)
+
+upright
+4-3 upright 2100 {"now":14.8,"calls":83}
+4-3 upright 10500 {"now":9.6,"calls":71}
+4-3 upright 18900 {"now":8.5,"calls":52}
+5-7 upright 1941,5523 {"now":11.5,"old":16.6,"cut":15.2,"calls":143}
+5-7 upright 1935,5370 {"now":10.8,"old":18,"cut":14.6,"calls":165}
+5-7 upright 2230,4290 {"now":11.6,"old":15.3,"cut":15.2,"calls":149}
+5-7 upright 1985,3320 {"now":10.9,"old":16.3,"cut":14.6,"calls":134}
+5-7 upright 1790,1945 {"now":13.8,"old":19.2,"cut":17.3,"calls":182}
+5-7 upright 1637,1015 {"now":13.8,"old":20.5,"cut":17.5,"calls":159}
+4-3 upright 6300 {"now":8.8,"calls":48}
+4-3 upright 14700 {"now":9.2,"calls":45}
+4-3 upright 6300 {"now":13.1,"calls":48}
+5-7 upright 995,1996 {"now":16.9,"old":19.8,"cut":19.9,"calls":227}
+
+sideways
+4-3 sideways 6300 {"now":15.5,"calls":75}
+4-3 sideways 2100 {"now":13.7,"calls":145}
+4-3 sideways 14700 {"now":11.3,"calls":78}
+5-7 sideways 1578,1520 {"now":14.4,"old":19.6,"cut":18.1,"calls":283}
+5-7 sideways 1935,5370 {"now":11.2,"old":18.6,"cut":15.1,"calls":282}
+5-7 sideways 2093,4575 {"now":10,"old":15.5,"cut":13.6,"calls":212}
+5-7 sideways 1985,3320 {"now":10.5,"old":15.8,"cut":14.2,"calls":223}
+5-7 sideways 995,1996 {"now":15.8,"old":18,"cut":18,"calls":225}
+5-7 sideways 1372,1310 {"now":13.9,"old":18.4,"cut":17.6,"calls":249}
+
+pixels of 255, whole view (scripts/tree-same.mjs): trunk = the cut alone, low = the smoothing alone
+5-7 upright 1941,5523 {"parts":"{\"l\":0,\"r\":301,\"t\":0,\"f\":689.5,\"w\":440,\"h\":952.205128205128}","trunk":"max 0, mean 0.000, changed 0.00%, over 8: 0.000%","low":"max 12, mean 0.365, changed 35.22%, over 8: 0.002%","both":"max 12, mean 0.365, changed 35.22%, over 8: 0.002%"}
+5-7 upright 1985,3320 {"parts":"{\"l\":0,\"r\":169.5,\"t\":0,\"f\":952.2051282051284,\"w\":439.9999999999998,\"h\":952.2051282051284}","trunk":"max 0, mean 0.000, changed 0.00%, over 8: 0.000%","low":"max 7, mean 0.288, changed 27.87%, over 8: 0.000%","both":"max 7, mean 0.288, changed 27.87%, over 8: 0.000%"}
+5-7 upright 1637,1015 {"parts":"{\"l\":150.5,\"r\":421,\"t\":0,\"f\":952.2051282051282,\"w\":440,\"h\":952.2051282051282}","trunk":"max 0, mean 0.000, changed 0.00%, over 8: 0.000%","low":"max 7, mean 0.450, changed 43.89%, over 8: 0.000%","both":"max 7, mean 0.450, changed 43.89%, over 8: 0.000%"}
+5-7 upright 995,1996 {"parts":"null","trunk":"max 0, mean 0.000, changed 0.00%, over 8: 0.000%","low":"max 8, mean 0.133, changed 12.70%, over 8: 0.000%","both":"max 8, mean 0.133, changed 12.70%, over 8: 0.000%"}
+5-7 sideways 1935,5370 {"parts":"{\"l\":0,\"r\":623.5,\"t\":0,\"f\":540,\"w\":1168.6153846153843,\"h\":540}","trunk":"max 0, mean 0.000, changed 0.00%, over 8: 0.000%","low":"max 13, mean 0.440, changed 42.31%, over 8: 0.004%","both":"max 13, mean 0.440, changed 42.31%, over 8: 0.004%"}
+5-7 sideways 1985,3320 {"parts":"{\"l\":8.5,\"r\":477,\"t\":0,\"f\":540,\"w\":1168.6153846153843,\"h\":540}","trunk":"max 0, mean 0.000, changed 0.00%, over 8: 0.000%","low":"max 5, mean 0.287, changed 27.88%, over 8: 0.000%","both":"max 5, mean 0.287, changed 27.88%, over 8: 0.000%"}
+5-7 sideways 1372,1310 {"parts":"{\"l\":708,\"r\":1005,\"t\":0,\"f\":540,\"w\":1168.6153846153845,\"h\":540}","trunk":"max 0, mean 0.000, changed 0.00%, over 8: 0.000%","low":"max 9, mean 0.167, changed 16.20%, over 8: 0.000%","both":"max 9, mean 0.167, changed 16.20%, over 8: 0.000%"}
+5-7 sideways 995,1996 {"parts":"{\"l\":1058.5,\"r\":1168.6153846153845,\"t\":0,\"f\":539.9999999999998,\"w\":1168.6153846153845,\"h\":539.9999999999998}","trunk":"max 0, mean 0.000, changed 0.00%, over 8: 0.000%","low":"max 11, mean 0.207, changed 19.52%, over 8: 0.001%","both":"max 11, mean 0.207, changed 19.52%, over 8: 0.001%"}
