@@ -804,6 +804,12 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
+  "id": "src/assets/w6to10/props-made/w10b.json#crate",
+  "owner": "w10-pieces helper",
+  "world": "W10",
+  "why": "unused on 2026-10-31 (start of the gate)"
+ },
+ {
   "id": "src/assets/w6to10/props-made/w10b.json#balcony",
   "owner": "w10-pieces helper",
   "world": "W10",
