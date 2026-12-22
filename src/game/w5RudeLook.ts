@@ -191,7 +191,7 @@ function sleeper(ctx: CanvasRenderingContext2D, u: number): boolean {
   drawW5(ctx, 'teacup', -26, -34 - 2 * u, 26);
   return ok;
 }
-const SLEEP_FRAME = 'turn_a_05', SLEEP_K = 0.62;
+const SLEEP_FRAME = 'turn_a_06', SLEEP_K = 0.62;
 
 /** the tea: World 4's painted narrow fall and its splash, tinted amber, each made once (never a silk thread: it read as a rope to climb) */
 const teaPics = new Map<string, HTMLCanvasElement>();
