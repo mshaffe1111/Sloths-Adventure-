@@ -55,7 +55,7 @@ export function waveToyLayout(_s: Setting): DirectLayout {
           { x: 2420, floor: F, phase: 0.5, pool: { x0: 1670, x1: 2480 }, steps: row(1770, 895, 'blsb') },
         ],
       },
-      { name: 'C the stare', x0: T.gap.x1, x1: 3700, floors: [moss(T.gap.x1, 3700)], flags: [{ x: 2560, floor: F }], moons: [{ x: 3130, floor: F, pool: { x0: 2700, x1: 3560 }, steps: row(2790, 842, 'bbbbb') }] },
+      { name: 'C the stare', x0: T.gap.x1, x1: 3700, floors: [moss(T.gap.x1, 3700)], flags: [{ x: 2560, floor: F }], moons: [{ x: 3130, floor: F, size: 1.4, pool: { x0: 2700, x1: 3560 }, steps: row(2790, 842, 'bbbbb') }] },
       { name: 'D home', x0: 3700, x1: T.width, floors: [moss(3700, T.width)] },
     ],
   };

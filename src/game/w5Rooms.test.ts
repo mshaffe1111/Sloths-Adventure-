@@ -278,6 +278,34 @@ for (const s of BOTH) {
     });
   });
 
+  test(`${s}: the crowd after a long try: never faster than ${CROWD.pace} times as it was, its last part, the flowers as they were then; PLANTED, the whole of it at once, he flickers, RED`, (t) => {
+    onToy(CROWD_TOY, s, (sim, w5, rooms) => {
+      // (a minute to and fro at a run, then out of the door)
+      const there: Array<[number, number]> = Array.from({ length: 360 }, (_, k) => [k > 350 ? 200 + (k - 350) * 22 : 200 + Math.round(120 * Math.sin((k - 350) * 0.39)), 380]);
+      rooms.tries[3].push(mkTry(1, there.slice(0, 20), 'fall'), mkTry(2, there, 'made'));
+      rooms.count[3] = 2;
+      rooms.misses = 1;
+      sim.stand(ROOMS_ROW.crowd - 60, ROOMS_ROW.top);
+      let k = 0;
+      while (!rooms.crowd && k++ < 60) sim.frame({ right: true });
+      const c = rooms.crowd!, r = rooms.row.rooms[3], m = w5.moon!.moons.find((q) => q.steps.every((z) => z.x > r.x0 && z.x < r.x1))!;
+      // (px a frame at a pace: the quickest of its places, TRY.rate a second)
+      const most = (rate: number) => Math.max(...there.slice(1).map((q, i) => Math.abs(q[0] - there[i][0]))) * TRY.rate * rate * DT;
+      assert.ok(c.rate <= CROWD.pace && Math.abs(c.from + c.rate * c.secs - c.made.secs) < 0.01, 'its last part, to its end');
+      let step = 0, was = NaN, end = 0;
+      while (rooms.crowd) {
+        sim.frame();
+        if (!rooms.crowd) break;
+        if (was === was) step = Math.max(step, Math.abs(sim.p.x - was));
+        was = end = sim.p.x;
+        assert.ok(Math.abs(w5.moon!.clock(m) - (c.from + c.t * c.rate)) < 0.2, "the light where that try had it");
+      }
+      const planted = most(c.made.secs / CROWD.secs);
+      t.diagnostic(`a ${c.made.secs.toFixed(0)} s try: from ${c.from.toFixed(1)} s at x${c.rate.toFixed(1)}, ${step.toFixed(0)} px a frame at most (all of it at once: ${planted.toFixed(0)})`);
+      assert.ok(step < 25 && Math.abs(end - (r.x0 + 398)) < 24);
+      assert.ok(planted > 4 * step, 'PLANTED: the whole minute in the same time');
+    });
+  });
   test(`${s}: a tap ends it; and a run with no miss at all: he runs it alone, shorter, and Dot says nothing`, () => {
     onToy(CROWD_TOY, s, (sim, _w5, rooms) => {
       rooms.tries[1].push(mkTry(1, Array.from({ length: 20 }, (_, k): [number, number] => [60 + k * 18, 400]), 'made'));

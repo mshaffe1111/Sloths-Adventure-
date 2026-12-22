@@ -184,21 +184,24 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
     const ys = m.steps.map((q) => q.y), low = Math.max(...ys);
     // (its light on the valley: one wide soft pool over its steps, breathing with it, and the bloom's own glow)
     if (lit > 0.02 && vis(mid, w)) put(ctx, 'light', mid, low - 90, lit * 0.62, (w + 160) / 256, 470 / 256);
-    if (vis(m.x, 160)) {
+    if (vis(m.x, 160 * (m.size ?? 1))) {
       if (m.dark) put(ctx, 'dark', m.x, m.y + 3);
       else {
-        const sway = Math.sin(t * 1.1 + m.x) * 0.012;
-        if (lit > 0.02) put(ctx, 'light', m.x, m.y - 128, lit * 0.9, 1.25);
+        const sway = Math.sin(t * 1.1 + m.x) * 0.012, big = m.size ?? 1;
+        if (lit > 0.02) put(ctx, 'light', m.x, m.y - 128 * big, lit * 0.9, 1.25 * big);
         ctx.save();
         ctx.translate(m.x, m.y + 3);
         ctx.rotate(sway);
+        if (big !== 1) ctx.scale(big, big);
         // (the bud swells, then the bloom springs open out of it: never the two over each other for long, which reads as a ghost)
         // (in the shade the bud breathes: a faint slow pulse, then two quicker ones just before it opens, so the wait has something to watch)
         const left = b.phase === 'shade' ? (1 - b.u) * MOON5[run.setting].shade : 0, soon = b.phase === 'shade' ? Math.max(0, 1 - left / 1.1) : 0;
         const pulse = b.phase === 'shade' ? 0.25 * (0.5 + 0.5 * Math.sin(b.u * MOON5[run.setting].shade * 2.4 - 1.5)) * (1 - soon) + soon * (0.5 - 0.5 * Math.cos(soon * Math.PI * 4)) : 0;
         if (pulse > 0.02) put(ctx, 'light', 0, -128, 0.75 * pulse, 0.55 + 0.25 * pulse, 0.7 + 0.25 * pulse);
         if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit + 0.045 * pulse, 1 + 0.05 * lit + 0.02 * pulse);
-        if (lit > 0.3) put(ctx, 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), 0.5 + 0.5 * lit, 0.8 + 0.2 * lit);
+        // (a larger one from the great flower's bake, twice the pixels)
+        const k = big > 1 ? 0.5 : 1;
+        if (lit > 0.3) put(ctx, big > 1 ? 'great' : 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), (0.5 + 0.5 * lit) * k, (0.8 + 0.2 * lit) * k);
         ctx.restore();
       }
     }

@@ -18,7 +18,7 @@ import { DT, RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
-import { breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
+import { MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -163,6 +163,8 @@ test('the maker refuses a bad row: each fault, planted', () => {
   assert.match(lay(lsl, [800, 1332], [[918, 1006, 'soft'], [1126, 1214, 'soft']]), uncrossed, 'soft: he would sit');
   assert.match(lay(lsl, [800, 1332], [[918, 1006, 'crumble'], [1126, 1214, 'crumble']]), uncrossed, 'crumbling');
   assert.doesNotMatch(lay(lsl, [800, 1332], [], (x) => (x > 1160 ? 2 : x > 960 ? 1 : 0)), uncrossed, 'a door between each');
+  assert.equal(lay([{ x: 500, floor: F, size: MOON5_SIZE.most, steps: steps('bbb') }]), '');
+  assert.match(lay([{ x: 500, floor: F, size: 2, steps: steps('bbb') }]), /its size 2 is not/);
   assert.match(lay([{ x: 500, floor: F, dark: true, steps: steps('ss') }]), /2 steps, not 3/);
   assert.match(lay([{ x: 500, floor: F, dark: true, steps: steps('sss') }, { x: 1500, floor: F, dark: true, steps: steps('sss', 1600) }]), /2 dark flowers/);
   const on = (o: Partial<{ x: number; w: number; n: number; up: number }>, gap: [number, number] = [1000, 1500]) => {

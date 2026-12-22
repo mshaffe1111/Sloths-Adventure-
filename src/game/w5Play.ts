@@ -302,6 +302,7 @@ export class W5Play {
         },
         frame: (b) => h.frame?.(b),
         restart: (b: RoomBox) => { for (const q of this.roomPieces) q.restartRoom(b, h.t); },
+        on: (b: RoomBox, secs: number) => { for (const q of this.roomPieces) q.roomOn?.(b, secs); },
         say: (text) => h.say?.(text),
         sfx: (k) => h.sfx(k),
       });

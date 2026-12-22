@@ -47,6 +47,8 @@ export const TRY = {
 export const CROWD = {
   /** how long the run takes (s), a room he cleared first time, and the look at him at the far door after */
   secs: 5.2, alone: 3.2, end: 0.8,
+  /** never faster than this many times as it was: past it (a long try that made it) only its last part runs, or he would flicker about */
+  pace: 2.2,
   /** the most Pokeys drawn beside him */
   most: 14,
   /** a tap ends it once it has run this long (s) */
@@ -57,7 +59,11 @@ export interface RoomBox { x0: number; x1: number; y0: number; y1: number }
 /** what a piece offers so a room can start it again (the contract, 12-22: ENG-W5H REPORT "What a piece must offer") */
 // (called when he comes in and after a miss, and every frame while he is NOT in that room, which holds it at its first moment: so cheap, silent,
 // and only the piece's own things inside the box)
-export interface RoomPiece { restartRoom(box: RoomBox, t: number): void }
+export interface RoomPiece {
+  restartRoom(box: RoomBox, t: number): void;
+  /** (if it can: its room `secs` on from its first moment, for the crowd that begins part way through a long try) */
+  roomOn?(box: RoomBox, secs: number): void;
+}
 
 /** one room (lay.ts Beat.rooms): its box, the door in (where he comes back to, its middle on its floor) and the door out */
 export interface RoomRow {
@@ -149,6 +155,8 @@ export interface RoomsHost {
   frame(box: RoomBox): void;
   /** every piece in the box from its start */
   restart(box: RoomBox): void;
+  /** the pieces of a room `secs` on from their first moment (those that can) */
+  on?(box: RoomBox, secs: number): void;
   say(text: string): void;
   sfx(kind: 'pop' | 'ring' | 'free'): void;
 }
@@ -177,7 +185,7 @@ export class W5Rooms {
   private wasHeld = false;
   private pendingMiss: MissWhy | null = null;
   /** every try at once, while it runs */
-  crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; home: { x: number; y: number; facing: 1 | -1 }; alone: boolean } | null = null;
+  crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; /** where in the try that made it he begins (s) */ from: number; home: { x: number; y: number; facing: 1 | -1 }; alone: boolean } | null = null;
   private crowdDone = false;
   /** the room he left last, and how long ago (s) */
   private left = { room: -1, t: 0 };
@@ -357,8 +365,10 @@ export class W5Rooms {
     const alone = this.misses === 0;
     const secs = alone ? CROWD.alone : CROWD.secs;
     const p = h.player, r = this.row.rooms[i];
-    this.crowd = { room: i, t: 0, rate: Math.max(0.6, made.secs / secs), made, others, secs, home: { x: p.x, y: p.y, facing: p.facing < 0 ? -1 : 1 }, alone };
+    const rate = Math.min(CROWD.pace, Math.max(0.6, made.secs / secs)), from = Math.max(0, made.secs - rate * secs);
+    this.crowd = { room: i, t: 0, rate, made, others, secs, from, home: { x: p.x, y: p.y, facing: p.facing < 0 ? -1 : 1 }, alone };
     this.restart(i, h);
+    if (from > 0) h.on?.(boxOf(r), from);
     h.place(r.door.x, r.door.floor, { cut: true, facing: r.out.x >= r.door.x ? 1 : -1 });
     if (this.row.crowd?.say && !alone) h.say(this.row.crowd.say);
   }
@@ -376,7 +386,7 @@ export class W5Rooms {
     h.frame(this.frames[c.room]);
     this.holdOthers(dt, h, c.room);
     // (he runs the one that made it himself: his place, his way and his speed as they were, at the crowd's pace)
-    const a = tryAt(c.made, c.t * c.rate), over = c.t >= c.secs;
+    const a = tryAt(c.made, c.from + c.t * c.rate), over = c.t >= c.secs;
     const vx = over ? 0 : a.vx;
     Object.assign(p, { x: r.x0 + a.x, y: r.top + a.y, vx: Math.max(-285, Math.min(285, vx)), vy: 0, grounded: a.doing !== DOING.air, climbing: false, hanging: false, isVineSwinging: false, ducking: false });
     if (Math.abs(a.vx) > 20 && !over) p.facing = a.vx > 0 ? 1 : -1;
