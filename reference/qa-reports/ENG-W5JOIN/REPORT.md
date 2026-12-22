@@ -275,6 +275,8 @@ With ENG-W5D; the test is not to be loosened.
    ENG-W5T 6b391a8620612e8ddef5e3396a0cf22f362fcf00 (after the stop), the third of three; the first two are in J6.1. Without it 5-9's joke still flashes in the next room. REPORTED:
    looked at on the page both ways up, roomLines 6 pass.
 2. CURE, blocking: 5-9's draw breach (sent to ENG-LAIRDRAW, with toy 5-49's). The reach search blocks until the patch above is in and green on the joined head.
+   ENG-LAIRDRAW was stopped before starting on 5-9's breach or toy 5-49's: NOBODY HAS BEGUN either; both are written up as owed in their REPORT.md (t-eng-lairdraw
+   e355fc2e6a8ff8f8c309e6061f18fc806fc7a3e2). Their patch there for 5-8's frame is unfinished: do NOT join it.
 3. JOIN with ENG-W5C's line B: line A's 5-2 to 5-4; the old hand-built 5-5 goes with its tests; finds.ts for World 5 reads snail 3 and note 7, and 5-2 lays no note. Red until then:
    finds 3, findsPlaced 1, w5Order 11 and 12, w5Stage55, w5QA5's two cocoon tests.
 4. PROVE the joined head: lock, toys seeds 1 to 12, all of World 5 in drawcheck both ways, ENG-LAIRDRAW's frame time on 5-7 and 5-8, the page, then REL-50's whole suite.
