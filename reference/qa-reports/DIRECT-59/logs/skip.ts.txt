@@ -1,0 +1,26 @@
+// flown on the engine's own air step: the piece gone, from every permanent place he can stand, can he get onto the door's ledge?
+import { airStep, PHYS } from '/home/user/Sloths-Adventure-/src/game/physics.ts';
+import * as P from '/home/user/Sloths-Adventure-/src/game/physics.ts';
+import { GLIDE } from '/home/user/Sloths-Adventure-/src/game/glide.ts';
+type F=[number,number,number,number?]; // x0,x1,up,thin
+const HALF=19, STAND=11, M=26;
+function fly(from:F, to:F, all:F[]): string|null {
+  const dir = (to[0]+to[1])/2 >= (from[0]+from[1])/2 ? 1 : -1;
+  for (const D of [dir,-dir]) for (let sx=from[0]-STAND; sx<=from[1]+STAND; sx+=12) for (const v0 of [0,PHYS.maxRun]) for (let j2=0.1;j2<1.0;j2+=0.1) for (const g of [0,1]) for (const wait of [0,0.25,0.5]) {
+    const b:any={x:sx,y:0,vx:v0*D,vy:-PHYS.jumpV}; b.y=-from[2]; let used=false;
+    for (let t=0;t<5;t+=1/30){ if(!used&&t>=j2){b.vy=-PHYS.doubleV;used=true;} const py=b.y;
+      airStep(b,1/30,(t<wait?0:D) as any,true);
+      if(g&&b.vy>0&&used&&b.vy>((GLIDE as any).fall??125)) b.vy=(GLIDE as any).fall??125;
+      // walls: a thick floor's side holds him; within the hoist he is up
+      for (const q of all){ if(q[3])continue; if(b.x+HALF>q[0]&&b.x-HALF<q[1]&&-b.y<q[2]&&py>-q[2]+0){ if(-b.y>=q[2]-M&&b.vy>=-120){ if(q===to)return `x ${Math.round(sx)} up ${from[2]}, second jump at ${j2.toFixed(1)} s${g?', leaf':''}`; } b.x=b.x<(q[0]+q[1])/2?q[0]-HALF:q[1]+HALF; b.vx=0; } }
+      if(b.vy>0){ for(const q of all) if(py<=-q[2]+0.5&&b.y>=-q[2]&&b.x>q[0]-STAND&&b.x<q[1]+STAND){ if(q===to) return `x ${Math.round(sx)} up ${from[2]}, second jump at ${j2.toFixed(1)} s${g?', leaf':''}`; t=9; break; } }
+      if(-b.y<-200)break; } }
+  return null; }
+export function skip(name:string, floors:F[], door:number){ const to=floors[door]; const seen=new Set([0]); const how:Record<number,string>={}; const q=[0]; while(q.length){const i=q.shift()!; floors.forEach((f,k)=>{ if(seen.has(k))return; const h=fly(floors[i],f,floors); if(h){seen.add(k);how[k]=h;q.push(k);} }); }
+  console.log(`${seen.has(door)?'SKIPPED':'holds  '} ${name}${seen.has(door)?`  (from ${how[door]})`:''}`); }
+console.log('leaf', JSON.stringify(GLIDE).slice(0,160));
+skip('7 and 8 re-laid, no light (226)',[[0,102,0],[372,440,226]],1);
+skip('3 silk three, leaves shut (165)',[[0,90,0],[364,440,165]],1);
+for (const [n,d] of [['post',1],['left shelf',2],['door',3]] as const) skip('4 silk five, leaves shut, as far as the '+n,[[0,90,0],[364,440,165,1],[90,172,310,1],[364,440,280,1]],d);
+skip('4 turning back: the left shelf from the post alone',[[364,440,165,1],[10,100,310,1]],1);
+skip('5 cloth: hopped clean over (floor either side)',[[0,130,0],[330,440,0]],1);

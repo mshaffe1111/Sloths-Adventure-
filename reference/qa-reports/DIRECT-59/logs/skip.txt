@@ -1,0 +1,8 @@
+leaf {"fallSpeed":125,"maxTime":1.35,"onset":0.1,"minFall":40,"brake":4200,"refillUp":200,"lift":2000,"liftMax":240}
+holds   7 and 8 re-laid, no light (226)
+holds   3 silk three, leaves shut (165)
+holds   4 silk five, leaves shut, as far as the post
+holds   4 silk five, leaves shut, as far as the left shelf
+holds   4 silk five, leaves shut, as far as the door
+holds   4 turning back: the left shelf from the post alone
+SKIPPED 5 cloth: hopped clean over (floor either side)  (from x -11 up 0, second jump at 0.2 s, leaf)
