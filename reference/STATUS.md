@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 7:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (new lead from Mon 12-21 2:02 PM ET). Mon 12-21, updated 7:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is now `claude/practical-hopper-ddpvwh` (this session can push only there). The last lead's branch
@@ -69,20 +69,23 @@ Matt chose this session at 3:03 PM 12-21 (read in the other session's record). T
 - SHOWN TO MATT 4:22 PM: ART-W5PROPS's first sheet (reference/art/w5-props2/step1/sheet-phone.jpg at d874ee574), with the lead's read.
 - His handoff doc (artifact Y664eSHsuhSWhwQAq52pVa) still says 0.10.7 under "Where we are today": brought current when 0.10.17 ships.
 
-## Lanes at 7:01 PM (sessions listed, branches fetched, new work opened by the lead)
-- REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5 (release-0.10.17 bb6206ab3): the freeze above; reds to the lead at once. No PR, no deploy.
-- DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb, t-direct-49b 06aa84922. 14 flags moved to 80-130 px before the move they precede (the spire
-  is round: the mouth was off the edge); the diff READ by the lead; the respawn stills to come. The kid's misses on Normal: the lead OPENED
-  the run-B sheets: 8 s, no heart, back to a flag, crosses next try: the bot's thumb, level unchanged. Four page plays to the shrine, 0
-  lives, 0 errors (REPORTED). OPEN, FIRST ON ITS LIST: THE FRAME PASS IS RED UPRIGHT: 4-9 p95 45-48 ms against 4-3's 27-28 (1.6-1.8x, the
-  bar 1.2x), measured under load; 32.0 on 12-19. Sideways passes. Told 7:00 PM: stop its old suite, measure on a quiet box with the
-  12-19 head as the control, bisect its merges if they did it. The bar stays. The join with 69ad4d9d2 waits. Hard stop 9:30 PM.
-- ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base b024845e5 (painted props wired). THE LEAD PLAYED toy 5-83, keys only, four runs:
-  hop, ride, seat, wiggle all work. TWO FAULTS sent back: he floats 10 px over the cushion (the art's seat number was empty air: seat top
-  to 28 px, drawn sunk 3, every other top measured); the trolley turns away from a child waiting 121-300 px off and comes back 18 s later
-  (it must offer at its far end). Then the whole bar once, lock included. Hard stop 9:45 PM.
-- ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC, t-art-w5sleepy eeff7eec3: AT ITS CREATE PROMPT since 6:15 PM (no bucket, 35 min,
-  ~$1.60). NEEDS MATT'S TAP. No create after 8:00 PM. Never terminate, never status: the limit is the stop.
+## Lanes at 7:31 PM (sessions listed, branches fetched, new work opened by the lead)
+- REL-49 session_01FhBbYP1u9SYNJU9UZCN6c5 (release-0.10.17 bb6206ab3, logs 7cf7f8c59): GITHUB'S FULL SET GREEN, CHECKED: run 50928918351,
+  31 of 31 jobs success on the frozen head. Local set still finishing (drawcheck and buildcheck alone, clipcheck, 4-7 page plays, the suite by
+  name). THE LEAD PLAYS 4-7 on bb6206ab3 now (built page boots clean, 0 problems, CHECKED). No PR, no deploy.
+- DIRECT-49B session_01FhBbYJbZZzqRPTDweUebJb, t-direct-49b 758b650ce (code 9b8f32205). Lock ACCEPTED (99/102: 4-9, 9-3, 4-7, each
+  meant). All 14 flags' respawn sheets OPENED, both shapes: ACCEPTED. FRAMES, quiet box, three interleaved runs: 4-9 upright p95 35.3 ms
+  against 4-3's 23.1 = 1.53x (bar 1.2x); the 12-19 head 35.2 = 1.52x: 4-9 WAS ALWAYS OVER, the merges are cleared, and 12-19's own 1.28x was
+  already red. 7.6 ms to lose. Last job: take one layer away at a time and measure. Then REPORT and stop, 9:00 PM. The whole suite runs ONCE, after
+  the foot, the look down and the frame fix.
+- ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f (Opus 5.6), t-eng-spirefoot 1935705a8: the tower's foot stands in 4-1's painted white
+  (rough sheets OPENED: right picture). Sent back: both lower corners always under cloud; the cloud rows repeat; the white darkens toward the view's
+  foot; drawcheck beside the base. The look down pans 1.2 s down, 0.6 s, 1.2 s back, for everyone. Hard stop 9:45 PM.
+- ENG-W5B session_01FhBbYK5z7V9cQzuMrPVhtq, t-eng-w5base b024845e5: on the two trolley faults (he floats 10 px over the cushion; it turns away
+  from a child 121-300 px off). Nothing new pushed since 7:01 PM. Hard stop 9:45 PM.
+- ART-W5SLEEPY session_01FhBbYMq4khLcW9NqwbG4WC, t-art-w5sleepy cc0bc699b: step 1 back (21 takes, ~$1.60), both sheets OPENED, sent to Matt with
+  the lead's read. NOT accepted: the droop reads sad, the wiggle too fierce and wrapped like a mummy, the silk comes off his own wrist wraps, the line is
+  black where his is soft. Tonight at $0: step 1B's script and an outline measure, stop 8:30 PM. TOMORROW: one create (Matt's tap), ~$1.60.
 STOPPED TODAY: DIRECT-47C b663239c1; ENG-BREATH 97d7de752; ENG-STACKSEAM 60127c256; ART-W5PROPS 075224679 (12 pieces, ~$2.75 of $8);
 ENG-LOADFAST b4fa0963f (OWED in 4-9's release: barc2 rotated on 1-1, the CI shard like for like; check-7 arcs NOT RUN); ENG-MIDPLAY-B
 c80f5c563; ENG-MIDCAST-B 4b3c39eb7; ENG-W5A c1bf8c4de.
@@ -152,3 +155,8 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 7:01 PM: LANE LOOK. Four running, one of them at Matt's prompt. The lead's miss: it took the art lane's seat number unmeasured at 6:05 PM;
   found by playing the toy. COUNTERMEASURE: a painted piece he stands on is measured, painted top against solid top, before it is accepted.
 - 7:03 PM: Matt: everybody on Opus 5.6 going forward; the table, the gate and CLAUDE.md changed on the lead's branch.
+- 7:11 PM: 4-9's lock accepted; the tower's square cut and the missed look down FOUND BY THE LEAD in a still; ENG-SPIREFOOT started 7:12 PM.
+- 7:15 PM: the respawn sheets opened, flags accepted; the 'spire.look' panel does play for a running child (the lane read game time).
+- 7:28 PM: 4-9's quiet frame table: over the bar, always was. ROOT: 12-19's 1.28x was reported beside a 1.2x bar and not called red.
+  COUNTERMEASURE: a frame result is written as its ratio, the bar and the word PASS or RED, never as milliseconds alone.
+- 7:31 PM: LANE LOOK. Five running, none blocked. 0.10.17 green on GitHub; the lead's own play running.
