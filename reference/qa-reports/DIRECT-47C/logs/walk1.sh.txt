@@ -1,0 +1,13 @@
+#!/bin/bash
+# one test file, its own process; log + a summary line
+f="$1"; D="$2"
+n=$(echo "$f" | tr '/' '_' | sed 's/\.test\.ts$//')
+cd /home/user/Sloths-Adventure-
+mkdir "$D/.claim-$n" 2>/dev/null || exit 0
+s=$(date +%s)
+timeout 2400 npx tsx --test "$f" > "$D/$n.txt" 2>&1
+e=$?
+t=$(( $(date +%s) - s ))
+c=$(grep -E "^# (tests|pass|fail) " "$D/$n.txt" | awk '{print $2"="$3}' | tr '\n' ' ')
+nk=$(grep -E "^not ok" "$D/$n.txt" | head -3 | cut -c1-160 | tr '\n' '|')
+echo "$f EXIT $e ${t}s $c $nk" >> "$D/SUMMARY.txt"

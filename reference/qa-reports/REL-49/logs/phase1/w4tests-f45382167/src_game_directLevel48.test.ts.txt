@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the registry: 4-8 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-8 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 17.268378
+  type: 'test'
+  ...
+# Subtest: the goal (Matt's band has nothing to count on a sprint, groundwork.test.ts): the shrine alone on both settings; plants: a count, the old rescue row and Easy asking more are each caught
+ok 2 - the goal (Matt's band has nothing to count on a sprint, groundwork.test.ts): the shrine alone on both settings; plants: a count, the old rescue row and Easy asking more are each caught
+  ---
+  duration_ms: 7.165183
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the gatekeepers' lessons are the kit's own)
+ok 3 - the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the gatekeepers' lessons are the kit's own)
+  ---
+  duration_ms: 1.981242
+  type: 'test'
+  ...
+# Subtest: five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; each outcrop a climb up and back down to its own floor; the top past stair V
+ok 4 - five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; each outcrop a climb up and back down to its own floor; the top past stair V
+  ---
+  duration_ms: 0.50222
+  type: 'test'
+  ...
+# Subtest: the design's order: I the collared lookout (after the rocks), II the guard (its lane met first), III the gate (after the headwind), the rest, IV two on one ledge (Normal), V the horn lookout and its three veils
+ok 5 - the design's order: I the collared lookout (after the rocks), II the guard (its lane met first), III the gate (after the headwind), the rest, IV two on one ledge (Normal), V the horn lookout and its three veils
+  ---
+  duration_ms: 0.231181
+  type: 'test'
+  ...
+# Subtest: every lookout's watch and each veil he stands in, and the stair he goes up, in one upright screen; the horn lookout's fumble framed with him
+ok 6 - every lookout's watch and each veil he stands in, and the stair he goes up, in one upright screen; the horn lookout's fumble framed with him
+  ---
+  duration_ms: 0.147718
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same floors, flags and stairs; floor IV one gatekeeper; the rocks slower and longer warned; a heart at every flag
+ok 7 - Easy is never harder: the same floors, flags and stairs; floor IV one gatekeeper; the rocks slower and longer warned; a heart at every flag
+  ---
+  duration_ms: 0.184729
+  type: 'test'
+  ...
+# Subtest: the game's own checks pass on both settings (levelCheck), and every piece's lay check (cliffKeep's, rocks, gusts) holds, or the build throws
+ok 8 - the game's own checks pass on both settings (levelCheck), and every piece's lay check (cliffKeep's, rocks, gusts) holds, or the build throws
+  ---
+  duration_ms: 67.36439
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1082.967396

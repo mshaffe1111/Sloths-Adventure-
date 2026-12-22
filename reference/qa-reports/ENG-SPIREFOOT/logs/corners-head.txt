@@ -1,0 +1,2 @@
+2160 corners looked at; the wall stops 87.0 px under its foot; corners showing there: 0; the side goes out of sight between 16 and 70 px under the foot, its fade 33 px at most
+EXIT 0

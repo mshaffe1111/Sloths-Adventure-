@@ -188,3 +188,22 @@ test('the seat folding out never lands on him, wherever he stands, from any mome
   }
   assert.ok(trolleyHomeX(TR) > 0);
 });
+
+test("ENG-W5C: sat in it he is DRAWN back toward its open end, off the teapot, never past the cushion's end; his body does not move, and standing on it he is drawn where he is", () => {
+  const { sim, tr, seat } = seatOutBeforeHim('normal');
+  const w5 = (sim.e as unknown as { w5: { wobble(t: number): number; held: boolean } }).w5;
+  for (const at of [4, 10, 16, 22]) {
+    sim.stand(tr.x0 - 40, tr.y);
+    for (let i = 0; i < 30 * 40 && seat.broken; i++) sim.frame();
+    Object.assign(sim.p, { x: seat.x + at, y: seat.y, vx: 0, vy: 0, grounded: true });
+    sim.frame({ right: true });
+    assert.equal(w5.wobble(sim.e.gameTime), 0, 'standing: where he is');
+    for (let k = 0; k < 40; k++) sim.frame();
+    assert.ok(w5.held, 'sat');
+    const x = sim.p.x, d = w5.wobble(sim.e.gameTime);
+    assert.ok(d <= 0 && d >= -8.01 && x + d >= seat.x + 2.9, `at ${at}: drawn ${d.toFixed(1)}`);
+    assert.ok(Math.abs(d + Math.min(8, x - seat.x - 3)) < 0.01, `the whole of it (${d.toFixed(1)} at ${(x - seat.x).toFixed(1)})`);
+    sim.frame();
+    assert.equal(sim.p.x, x, 'his body stays');
+  }
+});

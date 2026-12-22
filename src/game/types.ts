@@ -102,6 +102,9 @@ export interface LevelConfig {
   bestTime: number;
   /** a hidden bonus level that is not part of the 100 (see secret.ts) */
   secret?: 'thornbark';
+  /** the stage ends at the next one's door (4-9's climb ends at her door, the guardian's line said there, once): cleared, it goes straight on
+   *  into the next stage, by that stage's own story before it, with no victory card between (screenFlow.ts straightOnTo) */
+  straightOn?: true;
   /** which way the route leads (stageModes.ts); unset is 'right'. The engine reads travel only from here */
   travel?: import('./stageKit.types.ts').Travel;
 }
@@ -352,6 +355,10 @@ export interface Platform {
   /** a creaking limb (1-4 on, the mixer's creaky boughs; World 1's own branch art): seconds it holds once stepped on (instead of the usual
    *  1.1); unlike crumbleAfter it keeps the branch's look (the notch and the shake), not World 7's tiles */
   creak?: number;
+  /** how long a crumbling platform holds once he lands on it (seconds; the engine's 1.1 when absent): the hold ONLY, with no look of its
+   *  own (crumbleAfter is World 7's ruin tile and creak World 1's branch; both carry their look). A direct level's Floor.crumbleAfter
+   *  (direct/lay.ts) is laid here */
+  hold?: number;
   /** QUIET ground (moss; ENG-NOISE, 3-5.md): a landing on it makes no noise however far he fell (heroNoise.ts landingNoise reads it).
    *  Play only: its look is the piece's own art, never this field (World 1's 'moss_stone' style is a look, and it is not quiet) */
   quiet?: boolean;
@@ -412,6 +419,9 @@ export interface Platform {
   rises?: true;
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
   art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck';
+  /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
+   *  piece draws it (`art` 'kit') */
+  ground?: true;
   /** one of the Sky Sovereign's rock pillars in 4-10 (sovereignFight.ts): its index. It is a wall with a top to stand on; it cracks, and broken it is a stump */
   pillar?: number;
   /** a knot of wood standing at the end of a high branch (4-6; a mailbox post on 2-6's porches): a little wall, so he cannot walk off it
@@ -520,6 +530,9 @@ export interface Vine {
   rope?: boolean;
   /** a silk line in World 5 (w5Kit.ts silkLine): it swings like a liana and is drawn as shining silk (terrain.ts) */
   silk?: boolean;
+  /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of
+   *  the stage's own vines, so no reach check credits it. `thin`: how near it is to letting go (0..1), drawn */
+  slip?: { thin: number };
   /**
    * a puzzle piece's climb (puzzleKit.ts: a sapling, a silk line, a vine ladder): the kit draws it and says what climbing it does, and
    * the level check leaves it out (a room's own check puts it in when it is there: puzzleCheck.ts)

@@ -2,6 +2,7 @@
  * World 5's fixes from QA's sideways gate (v198, 2026-10-26: "the Jen bot", 918 x 370 sideways, one thumb), items 2 to 9. Item 1, the
  * lips Pokey could not get up onto, is w5Lips.test.ts.
  */
+import { awakeSpiders, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -84,9 +85,10 @@ test('World 5\'s jumping spiders: a clean stomp beats one, and a jump over one, 
   assert.equal(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, sp), null, 'a spider elsewhere');
   assert.deepEqual(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, { ...sp, stompable: true }), { kind: 'stomp', damage: 1 });
   let runs = 0, hits = 0, beaten = 0;
-  for (const id of ['5-1', '5-2'] as const) {
+  for (const id of ['5-2', '5-3'] as const) {
     const base = new RealPlay(id, 1);
     const spiders = (base.e.enemies as Enemy[]).filter((e) => e.type === 'spider');
+    assert.ok(spiders.length > 0, `${id}: no spider to test`);
     assert.ok(spiders.every((e) => e.stompable), `${id}: every spider can be stomped`);
     for (const s0 of spiders.slice(0, 6)) {
       for (const off of [120, 200, 280]) {
@@ -143,11 +145,13 @@ function bangs(): { ctx: CanvasRenderingContext2D; sizes: number[] } {
   return { ctx, sizes };
 }
 
-test('5-1: a crouching spider\'s "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright', () => {
-  const sim = new RealPlay('5-1', 1);
+test('a crouching spider\'s "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright', () => {
+  const at0 = w5Where('an awake spider', (q) => awakeSpiders(q).length > 0);
+  const sim = new RealPlay(at0.id, at0.seed);
   sim.safe = false;
   const e = sim.e;
-  const sp = (e.enemies as Enemy[]).filter((q) => q.type === 'spider').sort((a, b) => a.x - b.x)[0];
+  const first = awakeSpiders(at0.st)[0].id;
+  const sp = (e.enemies as Enemy[]).find((q) => q.id === first)!;
   sim.stand(sp.x - 420, G);
   for (let i = 0; i < 40 && (e.w5.gates as Map<number, { phase: string }>).get(sp.id)!.phase !== 'windup'; i++) sim.frame({ right: true });
   assert.equal((e.w5.gates as Map<number, { phase: string }>).get(sp.id)!.phase, 'windup');

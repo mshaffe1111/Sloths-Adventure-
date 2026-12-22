@@ -1,0 +1,91 @@
+/**
+ * THE BOTS UP A FOLDING TREE (ENG-W5G; tools/inspect/treePlan.ts, rudeBot.ts waysUp): a tree whose road folds back at every storey, so that "toward
+ * the shrine" is the wrong way on every other one. Its storeys are of several floors (a sag, a break he jumps, a crumbling bough in one he can jump without it, a step); some ends
+ * have three ways up, some two, one of them out past the net, off the road; one end's boughs fork, one arm a dead end. Every tier, both settings, seeds
+ * 1 to 3: to the shrine, no rescue, no life, no heart; over the seeds every way of every end is climbed. Planted: with the plan off, RED.
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { layDirect, type Climb, type DirectLayout, type Floor } from './direct/lay.ts';
+import type { NetRow } from './direct/netLay.ts';
+import { TREE_TOY } from './direct/rudeHarness.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { validateStage } from './levelCheck.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+
+const { CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
+const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
+const { RUDE_SKILL } = await import('../../tools/inspect/rudeBot.ts');
+const { isTree } = await import('../../tools/inspect/treePlan.ts');
+
+const G = 1900, UP = 340, L0 = 300, R0 = 1900;
+const y = (k: number) => G - k * UP;
+/** the ways up from storey k, at the end `o`, the road going away on side d */
+type End = { net?: true; vine?: number; boughs?: ReadonlyArray<readonly [number, number, number, true?]> };
+const ENDS: End[] = [
+  { net: true, vine: 150, boughs: [[215, 330, 85], [325, 430, 170], [215, 320, 255]] },
+  { net: true, vine: -60 }, // (two: the vine is out past the net, off the road)
+  { vine: 150, boughs: [[215, 330, 85], [325, 430, 170, true], [90, 200, 170], [440, 540, 255], [215, 320, 255]] }, // (the boughs fork at the first; the outer arm crumbles, and forks again: 440 leads nowhere)
+  { net: true, vine: 150 },
+];
+const ROADS: Array<(at: (u: number) => number, y: number) => Array<[number, number, number, true?]>> = [
+  () => [[96, 600, 0], [600, 1000, 55], [1000, 1250, 0], [1390, 1790, 0]], // (a sag, then a break)
+  () => [[-110, 620, 0], [670, 810, 0, true], [860, 1790, 0]], // (over the hidden vine too; a crumbling bough in a break he can also jump: a broken one grows back only off his screen)
+  () => [[96, 700, 0], [700, 1000, -70], [1000, 1790, 0]], // (a step up and down)
+  () => [[96, 1500, 0]],
+];
+function foldLayout(): DirectLayout {
+  const span = (a: number, b: number) => (a < b ? { x0: a, x1: b } : { x0: b, x1: a });
+  const floors: Floor[] = [{ x0: 0, x1: 2200, y: G, style: 'moss_stone' }], nets: NetRow[] = [], climbs: Climb[] = [];
+  ENDS.forEach((e, k) => {
+    const d = k % 2 ? -1 : 1, o = d > 0 ? L0 : R0, at = (u: number) => o + d * u, foot = y(k), top = y(k + 1);
+    if (e.net) nets.push({ ...span(at(0), at(96)), top: top - 70, bottom: foot });
+    if (e.vine) climbs.push({ x: at(e.vine), top: top - 30, bottom: foot - 6 });
+    for (const [a, b, up, crumble] of e.boughs ?? []) floors.push({ ...span(at(a), at(b)), y: foot - up, style: 'moss_stone', thin: 30, ...(crumble ? { crumble } : {}) });
+    for (const [a, b, dy, crumble] of ROADS[k](at, top)) floors.push({ ...span(at(a), at(b)), y: top + dy, style: 'moss_stone', thin: 34, ...(crumble ? { crumble } : {}) });
+  });
+  return { width: 2200, height: 2150, spawn: { x: 900, floor: G }, exit: { x: 600, floor: y(4) }, beats: [{ name: 'the folding tree', x0: 0, x1: 2200, floors, nets, climbs }] };
+}
+function onFold<X>(fn: () => X): X {
+  DIRECT_LEVELS[TREE_TOY] = { id: TREE_TOY, layouts: [{ normal: foldLayout(), easy: foldLayout() }] };
+  try { return withFixtureConfig(threadFixtureLevel(TREE_TOY), fn); } finally { delete DIRECT_LEVELS[TREE_TOY]; setDifficulty('normal'); }
+}
+function climb(bot: string, s: 'normal' | 'easy', seed: number, cap = 400) {
+  setDifficulty(s);
+  const ways = new Set<string>();
+  const r = firstTimer(TREE_TOY, seed, CAST_BOTS[bot][s]!, { cap, dotSetting: true, onFrame: (sim: RealPlay) => {
+    const p = sim.p, k = Math.floor((G - p.y - 60) / UP);
+    if (p.climbing && G - p.y - k * UP > 120) ways.add(`${k} ${p.netId !== undefined ? 'net' : 'vine'}`);
+    if (p.grounded && sim.platforms.some((f) => f.height === 30 && Math.abs(f.y - p.y) < 2 && p.x > f.x && p.x < f.x + f.width)) ways.add(`${Math.floor((G - p.y) / UP)} boughs`);
+  } });
+  return { r, ways };
+}
+const ALL = ENDS.flatMap((e, k) => [...(e.net ? [`${k} net`] : []), ...(e.vine ? [`${k} vine`] : []), ...(e.boughs ? [`${k} boughs`] : [])]).sort();
+
+test('the folding tree is a good stage: the level check passes it', () => onFold(() => {
+  const v = validateStage(layDirect(threadFixtureLevel(TREE_TOY), foldLayout(), 'normal'));
+  assert.ok(v.ok, v.errors.join('; '));
+}));
+for (const bot of Object.keys(CAST_BOTS)) test(`${bot}: up the folding tree, seeds 1 to 3, clean, and by every way`, (t) => onFold(() => {
+  const all = new Set<string>();
+  for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) for (const seed of [1, 2, 3]) {
+    const { r, ways } = climb(bot, s, seed);
+    t.diagnostic(`${s} ${seed}: ${r.end} ${r.time.toFixed(0)} s, rescues ${r.rescues}, harms ${r.harms.length}, ${[...ways].join(', ')} ${JSON.stringify(r.stuck.map((q) => [q.x, q.y, q.what]))}`);
+    assert.ok(r.end === 'shrine' && r.rescues === 0 && r.harms.length === 0, `${s} ${seed}: ${r.end}, rescues ${r.rescues}, harms ${r.harms.length}`);
+    for (const w of ways) all.add(w);
+  }
+  assert.deepEqual([...all].filter((w) => ALL.includes(w)).sort(), ALL, 'every way of every end');
+}));
+test('planted: no plan: the tree is not climbed clean (RED for the proof)', () => onFold(() => {
+  RUDE_SKILL.ways = false;
+  try { for (const seed of [1, 2]) { const { r } = climb('adult', 'normal', seed, 90); assert.ok(r.end !== 'shrine' || r.rescues > 0, `seed ${seed}: ${r.end}, rescues ${r.rescues}`); } } finally { RUDE_SKILL.ways = true; }
+}));
+// (ENG-W5G 12-22: the first plan read every stage that travels up, and took 4-5's nets from the net bot: netFarBots, keepBots and offWay went red)
+test('only a tree is read as one: every other climb in the game is left to the bots as they were', () => {
+  onFold(() => assert.ok(isTree(new RealPlay(TREE_TOY, 1).stage), 'the toy is a tree'));
+  const up = ['1-4', '2-6', '4-1', '4-5', '4-6', '6-8', '7-2', '9-2', '10-2'].map((id) => ({ id, st: new RealPlay(id, 1).stage as { config: { travel?: string } } }));
+  for (const { id, st } of up) { assert.equal(st.config.travel, 'up', `${id} travels up`); assert.ok(!isTree(st), `${id} is no tree`); }
+});

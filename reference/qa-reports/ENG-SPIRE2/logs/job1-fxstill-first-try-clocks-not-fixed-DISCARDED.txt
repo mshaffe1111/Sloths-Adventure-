@@ -1,0 +1,13 @@
+FXSTILL spire 412x915: hero at 2271,930 / 2271,930, particles 11 / 11; 824x1830 px: differing 528032, over 1/255 154229, worst 245/255, in box 0,0,823,1829
+  base ready 4-96: 4 keys, 70 sheets drawn once, backdrop fits 58.4 MB, 1 sheets' mipmaps, 0 still loading, 1840 ms
+  head ready 4-96: 4 keys, 70 sheets drawn once, backdrop fits 42.4 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2672 ms
+FXSTILL spire 915x412: hero at 2271,930 / 2271,930, particles 11 / 11; 1830x824 px: differing 1107744, over 1/255 318871, worst 237/255, in box 0,0,1829,823
+  base ready 4-96: 4 keys, 70 sheets drawn once, backdrop fits 33.8 MB, 1 sheets' mipmaps, 0 still loading, 1632 ms
+  head ready 4-96: 4 keys, 70 sheets drawn once, backdrop fits 33.8 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1643 ms
+FXSTILL 4-1 412x915: hero at 360,6320 / 360,6320, particles 11 / 11; 824x1830 px: differing 17816, over 1/255 7847, worst 43/255, in box 0,759,442,1829
+  base ready 4-1: 6 keys, 64 sheets drawn once, backdrop fits 54.7 MB, 3 sheets' mipmaps, 0 still loading, 2066 ms
+  head ready 4-1: 6 keys, 64 sheets drawn once, backdrop fits 54.7 MB, 3 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2106 ms
+FXSTILL 4-1 915x412: hero at 360,6320 / 360,6320, particles 11 / 11; 1830x824 px: differing 437728, over 1/255 48222, worst 181/255, in box 0,0,1829,823
+  base ready 4-1: 6 keys, 64 sheets drawn once, backdrop fits 31.3 MB, 3 sheets' mipmaps, 0 still loading, 1975 ms
+  head ready 4-1: 6 keys, 64 sheets drawn once, backdrop fits 31.3 MB, 3 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1978 ms
+EXIT 0

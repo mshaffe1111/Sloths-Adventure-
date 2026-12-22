@@ -1,0 +1,24 @@
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"upright","wall":222,"end":"shrine","g":211.5,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":164,"x":26991,"y":1320,"stuck":"{\"x\":26991,\"y\":1320,\"t\":155.4,\"dur\":8.5,\"what\":\"the way on is 270 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":178.1,"x":28491,"y":1316,"stuck":"{\"x\":28491,\"y\":1320,\"t\":169.1,\"dur\":9,\"what\":\"a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up\",\"step\":270,\"dip\":270,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:31 SCORE 7,250 BEST New! PE"}
+  SAID 1.7s x674: BEAT 00-foot
+  SAID 2.3s x849: BEAT 01-turn-line
+  SAID 2.9s x1006: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 7.7s x2059: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.3s x2435: BEAT 02-ring1-frond
+  SAID 9.9s x2435: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 44s x7164: BEAT 03-ring2-crumble
+  SAID 80.9s x12347: DotA door! Slide your thumb up to go through.
+  SAID 80.9s x12347: BEAT 04-door-line
+  SAID 83.7s x12884: BEAT 05-door-mouth
+  SAID 85.4s x13515: BEAT 06-far-face
+  SAID 89.7s x14413: BEAT 07-ring3-band
+  SAID 124.6s x19759: DotChimes! Wind's coming.
+  SAID 125.2s x19925: Dot+1Chimes! Wind's coming.
+  SAID 127.9s x20364: BEAT 08-ring4-gust
+  SAID 130.1s x20973: DotGusts blow on a beat. Watch the leaves.
+  SAID 151.7s x26446: BEAT 09-ring5-glide
+  SAID 196.9s x32522: BEAT 10-ring6-dead-end
+  SAID 203.1s x33995: BEAT 11-ring6-door
+  SAID 207.1s x35222: BEAT 12-look-down
+  SAID 210.3s x35802: BEAT 13-her-ledge
+  SAID 210.9s x35968: BEAT 14-her-door
+EXIT 0

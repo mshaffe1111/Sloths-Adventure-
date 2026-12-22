@@ -2,15 +2,7 @@
  * World 5's hand-built stages (the Orchid Sanctuary), built the new way: planned beats, details rolled by the seed, every piece checked.
  * The mechanics are Dot's rules (w5Kit.ts, run by w5Play.ts); every prop comes from the story (reference/STORY-REWRITE.md "World 5").
  *
- * 5-1 The Loveliest Place (sprint, the golden afternoon): "Run through the loveliest place on the road. Do not stop."
- *   1. START    the first tree, with Meeca's carving: POKEY. DON'T SIT. M. (cut with a hairpin as they marched her past).
- *   2. LEARN    the little table in the middle of the path, set for two, with its card ("Do sit. The pot is warm. It is always warm.")
- *               and two soft chairs that tug (their seats are soft ground: w5Kit.ts SOFT).
- *   3. DEVELOP  the open garden: soft jumps, stumps, a high road of petals, and the jumping spider (it crouches, then rushes). Everything
- *               up to the first wide gap is one plain jump high (1-1's stepping-stone numbers); the second jump is taught at that gap,
- *               the first place that needs it (QA, 2026-10-26).
- *   4. TWIST    the guests who sat: silk-wrapped chairs along the way, soft chairs at the lip of the jumps, spiders in pairs.
- *   5. FINISH   the ideas again in new pairs, a flag after each, until a quick player has had about 2:45 (STAGE_SECONDS).
+ * (5-1 is the direct level direct/level51.ts since 2026-12-22; its old plan here is gone)
  *
  * 5-2 Don't Sit (stealth, gold): "POKEY. DON'T SIT. Stay hidden and keep moving."
  *   1. START    Dot's rules: don't sit, don't eat, don't drink, don't touch the silk, don't admire the silk (with room to say them
@@ -46,12 +38,12 @@ import type { GeneratedStage } from './stageGenerator.ts';
 import { findForStage } from './finds.ts';
 import { reachJump } from './physics.ts';
 import { PAST_SHRINE } from './rules.ts';
-import { newTeapot, orchidTiming, SWAY, TABLE_CARD, W5_TEACH, type Teapot, type SilkSheet, type SwayBloom, type Butler, type Cake, type Carving, type Chair, type Orchid, type TeaTable, type Thread, type W5Decor, type W5Extras, type W5Spider } from './w5Kit.ts';
+import { newTeapot, orchidTiming, SWAY, W5_TEACH, type Teapot, type SilkSheet, type SwayBloom, type Butler, type Cake, type Carving, type Chair, type Orchid, type TeaTable, type Thread, type W5Decor, type W5Extras, type W5Spider } from './w5Kit.ts';
 import { W5_HINTS, type W5Hint } from './w5Lines.ts';
 import { silkLine, type Cocoon, type RestBranch } from './w5Kit.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, TreeStructure, Vine } from './types.ts';
 
-export type W5Plan = '5-1' | '5-2' | '5-3' | '5-5';
+export type W5Plan = '5-2' | '5-3' | '5-5';
 
 /** the floor of a soft pit, and the step out of it (as protoStage.ts) */
 const HOLLOW_Y = 710;
@@ -80,8 +72,6 @@ const TALL_H: [number, number] = [118, 138];
 export const W5_FIRST_TALL = 125;
 /** how far up the hearts at the flags float: walking height (the engine picks up within 34 px of his middle, 20 px above his feet) */
 export const W5_HEART_UP = 34;
-/** how far before a gap's edge Dot's line about it is said (px): room to say it before he is near it, for a player at full run */
-const GAP_TELL = 760;
 /** 5-2's reminder (its first wide gap comes in a drawn piece: far enough ahead to be read, not so far it holds up the line before) */
 const GAP_TELL_52 = 1300;
 /**
@@ -146,7 +136,6 @@ const WEB_UP = 205;
  * next 5, so the rolls' difficulty stays in one band, STAGE-RULES §1b). Past it, a soft pit where the piece would be.
  */
 const MOST: Record<W5Plan, { spiders: number; threads: number; sheets: number }> = {
-  '5-1': { spiders: 14, threads: 0, sheets: 0 },
   '5-2': { spiders: 22, threads: 15, sheets: 0 },
   '5-3': { spiders: 12, threads: 0, sheets: 0 },
   '5-5': { spiders: 18, threads: 9, sheets: 5 },
@@ -213,8 +202,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   const sways: SwayBloom[] = [];
   const sheets: SilkSheet[] = [];
   const info: W5Info = { plan, flagSeconds: [0], gaps: [], highRoads: [], spiders: [], stumps: [], orchids: [], rows: [], cupFlowers: [] };
-  /** has the second jump been taught? (in 5-1, at its first wide gap; 5-2 comes after 5-1, and reminds at its first) */
-  let doubleTaught = plan !== '5-1';
   let doubleSaid = false;
   let tallSaid = false;
   let pid = 1, cid = 1, eid = 1;
@@ -435,7 +422,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   }
   /** a jump over a soft pit (two jumps' worth when `double`), petals in an arc over it */
   function gap(double = false) {
-    if (double && !doubleSaid) fresh('double', (plan === '5-1' ? GAP_TELL : GAP_TELL_52) - 140);
+    if (double && !doubleSaid) fresh('double', GAP_TELL_52 - 140);
     const x0 = x;
     // (run-ins and run-outs kept short: the walks between pieces were most of World 5's dead time, 2026-10-31)
     run(R.r(120, 170));
@@ -444,11 +431,10 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
     if (double && !doubleSaid) {
       // the first gap only the second jump crosses: 5-1 teaches it here (the first place that needs it), 5-2 reminds
       doubleSaid = true;
-      doubleTaught = true;
       // (5-2's reminder comes well ahead, at the start of its beat: its stage's story aside, once it has given way, is read to the end
       // when it comes back, and it must not be what is on screen as he reaches the gap)
-      const at = Math.min(x0 + 20, edge - (plan === '5-1' ? GAP_TELL : GAP_TELL_52));
-      tell = hint(at, plan === '5-1' ? W5_HINTS.s51double : W5_HINTS.s52double);
+      const at = Math.min(x0 + 20, edge - GAP_TELL_52);
+      tell = hint(at, W5_HINTS.s52double);
       info.doubleLesson = { hint: r(at), edge: r(edge) };
     }
     const w = r(R.r(...(double ? GAP2 : GAP1)));
@@ -465,8 +451,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   }
   /** stumps to hop: one jump high, or (taller) two */
   function stumps(n: number, tall = false) {
-    // (nothing a second jump is needed for before it is taught)
-    if (tall && !doubleTaught) throw new Error(`${plan}: tall stumps before the second jump is taught`);
     // (5-2 reminds of the second jump at its first wide gap: a drawn piece's tall stump coming first brings that gap with it)
     if (tall && plan === '5-2' && !doubleSaid) gap(true);
     let tell: StageHint | null = null;
@@ -474,7 +458,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
       // the first stump only the second jump climbs: a reminder before it (QA, 2026-10-26: the help came only after 3 to 5 tries)
       fresh('tall', 120);
       tallSaid = true;
-      tell = hint(x - 120, plan === '5-1' ? W5_HINTS.s51tall : W5_HINTS.s52tall);
+      tell = hint(x - 120, W5_HINTS.s52tall);
       info.tallLesson = { hint: r(x - 120), at: 0 };
     }
     for (let i = 0; i < n; i++) {
@@ -484,11 +468,9 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
       // (the first tall one after the lesson is the fair one: W5_FIRST_TALL; the rest climb as World 5 does)
       const firstTall = isTall && !!info.tallLesson && !info.tallLesson.at;
       // (the roll is made either way, so the rest of the stage is laid out as before)
-      const rolled = !doubleTaught
-        ? info.stumps.length === 0 ? W5_PLAIN_STUMPS.first : R.pick(W5_PLAIN_STUMPS.steps)
-        : isTall ? R.r(...TALL_H) : R.r(...STUMP_H);
+      const rolled = isTall ? R.r(...TALL_H) : R.r(...STUMP_H);
       const h = firstTall ? W5_FIRST_TALL : rolled;
-      info.stumps.push({ x: r(x), h: r(h), taught: doubleTaught });
+      info.stumps.push({ x: r(x), h: r(h), taught: true });
       if (firstTall) {
         info.tallLesson!.at = r(x);
         info.tallLesson!.h = r(h);
@@ -676,7 +658,7 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
   const grassOrchid = () => {
     const sw = r(R.r(100, 120));
     block(x, x + sw, W5_PLAIN_STUMPS.first);
-    info.stumps.push({ x: r(x), h: W5_PLAIN_STUMPS.first, taught: doubleTaught });
+    info.stumps.push({ x: r(x), h: W5_PLAIN_STUMPS.first, taught: true });
     run(sw + R.r(36, 48));
   };
   /**
@@ -785,120 +767,6 @@ export function buildW5Stage(config: LevelConfig, seed: number, plan: W5Plan): G
     garden(edge, x);
     // (the wait for each to swing close, and a hop on each)
     expert += (far - edge) / RUN + (SWAY.period / 2) * n + 1;
-  }
-
-  // ───────────────────────────── 5-1 The Loveliest Place ─────────────────────────────
-  if (plan === '5-1') {
-    beat('Start: the first tree', () => {
-      hint(60, W5_HINTS.s51start);
-      // the first tree of the sanctuary, and Meeca's warning cut into it on the move
-      const tx = 700;
-      // (the words at his eye level: the camera keeps the ground low in the view)
-      carvings.push({ x: tx, y: G - 196, lines: ['POKEY.', 'DON\'T', 'SIT.', 'M.'], size: 32, trunk: { ground: G, w: 128, h: 470 } });
-      hint(tx - 220, W5_HINTS.s51carving);
-      // (room for the first lines to be said before the table's soft chairs tug: a player who runs from the first moment has the goal
-      // card and the opening line before the chairs' tip can come; QA, 2026-10-26. Two plain stepping stones in it, 1-1's, which carry
-      // no line of their own: the opening was 9 s of plain walk, over the 4 s quiet rule)
-      rest(R.r(850, 950));
-      stumps(2);
-      rest(R.r(350, 450));
-      flag();
-    });
-    beat('Learn: the table set for two', () => {
-      gap();
-      run(R.r(320, 380));
-      const tx = x;
-      // (said before the chairs' own line: a chair's tip comes 480 px short of it, and the first chair stands 120 px short of the table)
-      hint(tx - 700, W5_HINTS.s51table);
-      tables.push({ x: tx, y: G, card: TABLE_CARD });
-      chairs.push({ x: tx - 120, y: G, face: 1, color: 'pink' }, { x: tx + 120, y: G, face: -1, color: 'lilac' });
-      told.add('chair');
-      // (the opening line gives way to the chairs' and comes back after it: it reads on until about here)
-      saidX = Math.max(saidX, r(tx + 900));
-      scenery('doily', tx - 210, 46, { b: G - 2 });
-      run(R.r(360, 420));
-      expert += 2.5; // (the card, read in passing)
-      stumps(2);
-      flag();
-    });
-    // (Matt, 2026-10-31: "very repetitive". Only the lessons are fixed now: the second jump at its first wide gap, the tall stump, the
-    // guests who sat. Everything around them is drawn, a different few of many pieces each play, so the spiders are somewhere new)
-    beat('Develop: the open garden', () => {
-      // before the second jump is taught: one-jump pieces only
-      const early = deck([
-        () => { gap(); stumps(2); },
-        () => { spiderRun(1, R.r(720, 820)); gap(); },
-        () => { highRoad(R.r(480, 600)); },
-        () => { stumps(3); gap(); },
-        () => { spiderRun(2, R.r(950, 1050)); },
-        () => { gap(); spiderRun(1, R.r(640, 720)); gap(); },
-        () => { gap(); gap(); },
-      ], 4);
-      early();
-      early();
-      flag();
-      early();
-      // the second jump, taught at the first gap that needs it, with room after the flag for its line to be said on its own and read
-      flag();
-      // (a spider drawn just before can hold the line back a moment: more room than the line alone needs)
-      rest(R.r(700, 800));
-      gap(true);
-      hint(x + 60, W5_HINTS.s51petals);
-      highRoad(R.r(560, 680));
-      flag();
-      if (R.chance(0.5)) spiderRun(R.chance(0.5) ? 1 : 2, R.r(760, 1000));
-      stumps(3, true);
-      flag();
-    });
-    beat('Finish', () => {
-      // (the roll's theme: a few of many pieces, drawn as a deck. The first is the guests who sat, with its line, on every roll)
-      let guestsSaid = false;
-      const guests = () => {
-        if (!guestsSaid) hint(x + 80, W5_HINTS.s51guests);
-        guestsSaid = true;
-        chairWalk(2, 4);
-        gap();
-      };
-      // (once, as its own lesson, after a rolled number of pieces: the guests in every piece drawn made every play alike)
-      const guestsAt = R.pick([0, 1, 2]);
-      const next = deck([
-        // three soft pits in a row, the last a wide one
-        () => { gap(); gap(); gap(true); },
-        // a pack of spiders on a long stretch of garden
-        () => { spiderRun(3, R.r(1150, 1300)); },
-        // stump stairs up to a high road, and down the far side
-        () => { stumps(3); highRoad(R.r(520, 620)); },
-        // tall stumps, then the second jump
-        () => { stumps(2, true); gap(true); },
-        // a high road with a spider pacing the grass under it: stay up, or meet it
-        () => { const x0 = x; highRoad(R.r(560, 660)); if (info.spiders.length < MOST['5-1'].spiders) spider(x0 + (x - x0) * 0.55, x0 + 60, x - 40); },
-        // a spider between two soft pits: deal with it on the narrow ground between
-        () => { gap(); spiderRun(1, R.r(640, 720)); gap(true); },
-        // soft chairs at the lip of a wide pit
-        () => { chairWalk(2, 2); gap(true); },
-        // the long high road, then spiders in a pair
-        () => { highRoad(R.r(600, 700)); spiderRun(2, R.r(900, 1000)); },
-        // a tall stump between two spiders
-        () => { spiderRun(1, R.r(700, 780)); stumps(1, true); spiderRun(1, R.r(700, 780)); },
-        // a soft chair, then a spider just past it
-        () => { chairWalk(1, 1); spiderRun(1, R.r(700, 780)); },
-        // a spider, the guests who sat with a soft chair among them, a spider
-        () => { spiderRun(1, R.r(700, 780)); chairWalk(1, 2); spiderRun(1, R.r(700, 780)); },
-      ], 2, [], 2);
-      let n = 0;
-      while (expert < stageSeconds('5-1') - 6 && n < 30) {
-        if (n === guestsAt) guests();
-        next();
-        if (n % 2 === 1) flag();
-        n++;
-      }
-      if (!guestsSaid) guests();
-      // (a roll whose theme drew few animals still meets five jumping spiders: the stage's enemy)
-      while (info.spiders.length < 5) spiderRun(Math.min(2, 5 - info.spiders.length), R.r(900, 1000));
-      hint(x + 40, W5_HINTS.s51end);
-      rest(R.r(480, 560));
-      if (expert < stageSeconds('5-1')) rest((stageSeconds('5-1') - expert) * RUN + 60);
-    });
   }
 
   // ───────────────────────────── 5-2 Don't Sit ─────────────────────────────
