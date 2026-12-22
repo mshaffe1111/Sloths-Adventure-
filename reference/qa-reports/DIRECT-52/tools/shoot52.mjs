@@ -68,6 +68,7 @@ const SCENES = {
       ['05d-boughs2', async (n) => go(n, beat('5d').x0 + 660, 615, 40)],
       ['06-pond', async (n) => go(n, M.ponds[0].x0 - 160, M.ponds[0].y, 150)],
       ['06c-waiting', async (n) => go(n, beat('6c').x0 + 10, 820, 100)],
+      ['06z-turning', async (n) => { await go(n + '-a', L.beats.find((b) => b.name.startsWith('7b')).x0 + 540, 655, 60); }],
       ['07-ledge', async (n) => { const g = M.ledges[0]; await h.stand(g.x - 420, g.y, 100); await h.shot(n + '-a-petals'); await h.key('ArrowRight', 1300); await h.step(1500); await h.shot(n + '-b-turned-away'); await h.step(1500); await h.shot(n + '-c-coming'); await h.step(1500); await h.key('ArrowLeft', 60); await h.step(300); await h.shot(n + '-d-there'); await h.put(g.x - 64 - 39 - 24, g.y - 84); await h.key('ArrowRight', 40); await h.step(200); await h.shot(n + '-e-on-its-back'); await h.put(g.x + 60, g.top); await h.key('ArrowRight', 300); await h.step(300); await h.shot(n + '-f-upstairs'); }],
       ['07g-above', async (n) => { const g = M.ledges[0]; await h.stand(g.x - 60, g.y, 100); await h.key('ArrowLeft', 40); await h.step(3500); await h.shot(n + '-a'); await h.step(4500); await h.shot(n + '-b-at-the-edge'); }],
       ['07b-down', async (n) => go(n, beat('7b').x0 + 110, 665 , 150)],
@@ -78,7 +79,7 @@ const SCENES = {
       ['08b-island', async (n) => go(n, beat('8b the island').x0 + 60, 760, 100)],
       ['08c-crux', async (n) => { const b = beat('8c'), g = M.ledges[1]; await go(n + '-a-flag', b.x0 + 150, g.y, 100); await h.stand(b.x0 + 520, g.y, 60); await h.shot(n + '-b-crumble'); await h.stand(b.x0 + 840, g.y, 200); await h.shot(n + '-c-island'); await h.stand(g.x - 60, g.y, 200); await h.shot(n + '-d-at-the-ledge'); await h.key('ArrowLeft', 40); await h.step(3500); await h.shot(n + '-e-looks-back'); await h.key('ArrowRight', 40); await h.step(4000); await h.shot(n + '-f-brought'); }],
       ['08d-out', async (n) => { const b = beat('8d'); await go(n + '-a', b.x0 - 60, 680, 20); await go(n + '-b', b.x0 + 690, 680, 0); }],
-      ['09-bows', async (n) => { const b = beat('9 the curtain'); await h.stand(b.x0 + 240, 830, 300); await h.key('ArrowRight', 750); await h.shot(n + '-a'); await h.key('ArrowRight', 800); await h.shot(n + '-b'); }],
+      ['09-bows', async (n) => { const b = beat('9 the curtain'); await h.stand(b.x0 + 170, 800, 300); await h.key('ArrowRight', 750); await h.shot(n + '-a'); await h.key('ArrowRight', 800); await h.shot(n + '-b'); }],
       ['09-napkin', async (n) => go(n, M.napkin - 250, 860, 600, 900)],
       ['09-end', async (n) => go(n, L.exit.x - 200, L.exit.floor, 200, 200)],
     ];

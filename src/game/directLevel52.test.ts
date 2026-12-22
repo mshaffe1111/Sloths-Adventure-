@@ -27,6 +27,7 @@ import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
+import { gestureMove } from './dotLines.ts';
 import { DOT_HINTS, findForStage } from './finds.ts';
 import { cardMet, ROAD_STAGES } from './journalMet.ts';
 import { CHAIRS, LADDER, ladderStop, type ChairStretch, type StretchState } from './w5Chairs.ts';
@@ -47,6 +48,7 @@ const WORDS = {
   start: "I'd only sit for a minute.",
   start2: "You'd be a chair. Forever.",
   look: "They're very quiet, for chairs.",
+  two: 'This one takes two. Jump, and jump again.',
   wait: "Don't look at it. Let it come.",
   ladder: "Thank you. I'll stand.",
   lip: 'Watch that one. Trust the other one.',
@@ -54,7 +56,7 @@ const WORDS = {
   card: '"The cakes are fresh." Oh no.',
 } as const;
 /** said by place, in road order, and by whom; the turn's two are the chair's own (its row's `say` and `thanks`) */
-const ROAD = [['start', 'Pokey'], ['start2', 'Dot'], ['look', 'Pokey'], ['rules', 'Dot'], ['card', 'Dot']] as const;
+const ROAD = [['start', 'Pokey'], ['start2', 'Dot'], ['look', 'Pokey'], ['two', undefined], ['rules', 'Dot'], ['card', 'Dot']] as const;
 
 test('the registry: 5-2 is its hand-made file on both settings, the same stage on every build; its row, journal, clue and cards as the lead gave them', () => {
   for (const s of SETTINGS) {
@@ -434,5 +436,40 @@ test("the brave way: two small boughs up off the backs to the last tabletop, whe
     for (const q of M.brave) assert.ok(q.x1 - q.x0 <= 90, `${s}: ${q.x1 - q.x0} px wide`);
     const under = all(s, 'dining').filter((d) => d.kind !== 'seat' && d.floor > M.note.y + 200 && (d.kind === 'table' ? d.x0 < M.note.x && d.x1 > M.note.x - 200 : Math.abs(d.x - M.note.x) < 200));
     assert.ok(under.length > 0, `${s}: the road goes on under the note`);
+  }
+});
+
+test('two jumps: the first gap that wants them, said on the way to it as the move it is (the test players learn it here for 5-3 to 5-8); one jump falls on the soft bed under it, whole, and he hops out; two jumps cross', () => {
+  assert.equal(gestureMove(DOT_LINES.find((r) => r[0] === LINE_IDS_52.two)![7], undefined), 'double');
+  for (const s of SETTINGS) played(s, () => {
+    const g = MARKS_52[s].two, say = all(s, 'says').find((q) => q.text === WORDS.two)!;
+    assert.ok(say.teach && g.x0 - say.x >= 500 && g.x0 - say.x <= 900, `${s}: said ${g.x0 - say.x} px before it`);
+    for (const two of [false, true]) {
+      const sim = play();
+      sim.stand(g.x0 - 150, g.y);
+      sim.p.vx = 285;
+      let t = -1, low = 0;
+      for (let i = 0; i < 90; i++) {
+        if (t < 0 && sim.p.x > g.x0 - 14) t = i;
+        sim.frame({ right: t < 0 || !sim.p.grounded || i < t + 3, press: i === t || (two && t >= 0 && i === t + 12), jump: t >= 0 && i < t + (two ? 24 : 11) && i !== t + 11 });
+        low = Math.max(low, sim.p.y);
+        if (t >= 0 && i > t + 5 && sim.p.grounded) break;
+      }
+      assert.equal(sim.p.x > g.x1 - 24 && low < g.bed - 100, two, `${s}: ${two ? 'two jumps' : 'one jump'}: at ${Math.round(sim.p.x)},${Math.round(sim.p.y)} (the far side ${g.x1})`);
+      assert.equal(sim.p.hp, sim.p.maxHp);
+      if (two) continue;
+      for (let i = 0; i < 30 * 12 && sim.p.x < g.x1 + 10; i++) sim.frame(sim.e.w5.held ? { [i % 6 < 3 ? 'left' : 'right']: true } : { right: true, press: sim.p.grounded && i % 14 === 0, jump: i % 14 < 11 });
+      assert.ok(sim.p.x >= g.x1 && sim.p.hp === sim.p.maxHp, `${s}: he never got out of it (${Math.round(sim.p.x)},${Math.round(sim.p.y)})`);
+    }
+  });
+});
+
+test('the evening goes on: dusk to past the middle, and from the crux\'s flag on the lamps are lit, one of them by the door', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_52[s], light = L(s).light!, lamps = all(s, 'lights');
+    assert.deepEqual(light.map((q) => q.mood), ['dusk', 'lamps']);
+    assert.equal(light[1].x, M.lamps);
+    assert.ok(all(s, 'flags').some((q) => q.x === M.lamps) && M.lamps - light[1].over! > M.exit.x / 2);
+    assert.ok(lamps.length >= 8 && lamps.every((q) => q.kind === 'lamp' && q.x > M.lamps) && lamps.some((q) => Math.abs(q.x - M.exit.x) < 200));
   }
 });
