@@ -222,7 +222,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.under = [at(160), at(760), low];
     m.dips.push([at(400), at(485)], [at(730), at(870)]);
     return {
-      floors: [ground(at(0), at(80), y), ...free(at(80), at(160), y), ground(at(160), at(440), low), ...free(at(440), at(525), low, at(414)), ground(at(525), at(760), low), ground(at(760), at(815), low - 65), ground(at(815), at(870), low - 130), ground(at(870), at(1000), y), shelf(at(160), at(400), y), shelf(at(485), at(730), y), /* (a step back up from the moss, halfway) */ shelf(at(424), at(476), y + 98)],
+      floors: [ground(at(0), at(80), y), ...free(at(80), at(160), y), ground(at(160), at(440), low), ...free(at(440), at(525), low, at(414)), ground(at(525), at(760), low), ground(at(760), at(815), low - 65), ground(at(815), at(870), low - 130), ground(at(870), at(1000), y), shelf(at(160), at(400), y), shelf(at(485), at(730), y), /* (a step back up from the moss, halfway: narrow, so the hop over it can still miss) */ bough(at(436), at(480), y + 98)],
       softBeds: [{ kind: 'mossBed', x: at(278), floor: low, take: 'A' }, { kind: 'mossBed', x: at(641), floor: low, take: 'A' }],
       flags: [f(at(930), y)], petals: [petal(at(290), y), petal(at(442), y, 100), petal(at(610), y), petal(at(482), low, 100)],
     };
