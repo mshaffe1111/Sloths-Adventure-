@@ -70,7 +70,7 @@ export const Y = {
 /** where each piece stands */
 export const X = {
   spawn: 160, gold: [650, 4350, 9335], wilted: [16103, 17570],
-  steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 10215, one: 16563, two: 17243,
+  steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 10170, one: 16563, two: 17243,
   nook: [4530, 4700], keepsake: 4610,
   lianas: [11485, 13223],
   flags: { high: 2840, lip: 6190, perch: 7040, bank: 11110, foot: 15923, between: 16893 },
@@ -132,8 +132,9 @@ export function build55(s: Setting): DirectLayout {
     finds: [{ x: X.keepsake, floor: lowTop + 64, id: 'w5_keepsake' }], petals: [petal(X.breath, 2300, 0), petal(X.breath + 60, 2130, 0)],
   });
   // 3c THE SAME POT OVER NOTHING. The brave way is the bough: off its end, both jumps and the whole leaf, over the pit without the steam
+  // (its bank runs on under the lip: whoever holds the leaf off the high bough flies over the pot, and is down on the moss beside it, not in the valley)
   beat('3c the breath over nothing', 5080, 6500, {
-    floors: [bark(5080, 5600, Y.low), bough(5075, 5400, up), bark(X.real - 145, X.real + 145, Y.low + 170), bough(6080, 6360, Y.lip)],
+    floors: [bark(5080, 5600, Y.low), bough(5075, 5400, up), bark(X.real - 145, 6120, Y.low + 170), bough(6080, 6360, Y.lip)],
     steam: [{ x: X.real, floor: Y.low + 170, top: Y.lip - 170, breath: { rest: REST, offset: 2 } }], flags: [at(F.lip, Y.lip)],
     petals: [petal(5180, up), petal(5340, up, 50), petal(5500, up, 70), petal(X.real - 40, 2160, 0), petal(X.real + 40, 2030, 0), petal(5330, Y.low), petal(6230, Y.lip)],
   });
@@ -160,7 +161,7 @@ export function build55(s: Setting): DirectLayout {
   beat('5b glide, steam, two notes', p, 11600 + D, {
     // (a missed note: down onto the pot's own bark, back to the pot, and ride again. No vine out of there: hung by the bank it was caught in
     //  the air with both leaves shut, hung by the perch it was a way round the pot. The bank past the notes stands out of any flight)
-    floors: [bark(10650 + D - more(200), 11600 + D, Y.third + 170), bough(10928 + D, 11270 + D, Y.third - 130)],
+    floors: [bark(10650 + D - more(200), 11600 + D, Y.third + 170), bough(10884 + D, 11270 + D, Y.third - 130)],
     steam: [{ x: X.third, floor: Y.third + 170, top: Y.third - 310, breath: { rest: REST, offset: 2 } }],
     pads: [{ id: 'high', at: [{ x: 11336 + D, y: Y.third - 194, n: 1 }, { x: 11480 + D, y: Y.third - 258, n: 3 }] }],
     petals: [petal(p + 110, Y.third, 90), petal(p + 260, Y.third, -45), petal(X.third, Y.third - 130, 0), petal(X.third + 60, Y.third - 260, 0), petal(11408 + D, Y.third - 226, 110)],
