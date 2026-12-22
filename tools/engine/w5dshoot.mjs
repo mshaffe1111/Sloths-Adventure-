@@ -166,6 +166,10 @@ try {
         console.log('shot', path.basename(file), JSON.stringify(p), state ? JSON.stringify(await state()) : '');
       },
     };
+    // (SKY=5-3: the toy under that stage's own painted sky, in place of the night a toy's id gets)
+    if (process.env.SKY) {
+      await page.evaluate(async (id) => { const b = await import('/src/game/paintedBackdrops.ts'); b.setBackdropStage(id); await b.backdropReady(5, id); }, process.env.SKY);
+    }
     // (the stage's intro card has its few seconds first)
     await step(5500);
     await SCENES[toyName](h);

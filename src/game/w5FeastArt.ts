@@ -7,6 +7,10 @@ import { KIT_ART } from './puzzleAtlasData.ts';
 import { kitSheet } from './puzzleArt.ts';
 import { w5Sheet } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
+import { peekPainted, shownStem } from './paintedBackdrops.ts';
+
+/** the world whose sheets these are cut from, and whose sky stands behind them */
+const WORLD = 5;
 
 /** every frame by name (the list the lead sent the art lane): its size in game px */
 export const FEAST_FRAMES = {
@@ -72,7 +76,7 @@ function bakeCake(g: CanvasRenderingContext2D, img: HTMLImageElement): void {
 }
 
 /** STAND-INS (OWED: each of these painted): where each is cut from. `tile`: laid this many times across and down, every other one across mirrored,
- *  baked once into one picture (a face the game tiles). `haze`: sunk toward the night sky's colour, solid (a thing far off; the painted ones
+ *  baked once into one picture (a face the game tiles). `haze`: sunk toward the sky's colour, solid (a thing far off; the painted ones
  *  are painted so) */
 const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, number]; haze?: true; bake?: (g: CanvasRenderingContext2D, img: HTMLImageElement) => void }> = {
   cubeA: { from: in5('cakeSponge', at(4, 60, 144, 92)) }, cubeB: { from: in5('cakeCherry', at(8, 66, 114, 92)) },
@@ -92,8 +96,24 @@ const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, 
 
 export interface Pic { img: CanvasImageSource; x: number; y: number; w: number; h: number; painted: boolean }
 const baked = new Map<FeastFrame, Pic>();
-/** the night sky's blue behind the garden, laid over a far thing */
-const HAZE = 'rgba(48, 82, 134, 0.66)';
+/** how far a far thing is sunk toward the sky */
+const HAZE = 0.62;
+/** which painted sky the hazed pictures were baked under */
+let hazedUnder = '';
+/** the colour of the sky being played, over a baked picture: the backdrop's own far strip, its middle, shrunk to one colour (no reading back) */
+function haze(g: CanvasRenderingContext2D, cv: HTMLCanvasElement, far: HTMLImageElement): void {
+  let from: CanvasImageSource = far, r = [0, far.naturalHeight * 0.4, far.naturalWidth, far.naturalHeight * 0.4];
+  for (const k of [64, 8, 1]) {
+    const c = document.createElement('canvas');
+    c.width = c.height = k;
+    c.getContext('2d')!.drawImage(from, r[0], r[1], r[2], r[3], 0, 0, k, k);
+    from = c;
+    r = [0, 0, k, k];
+  }
+  g.globalCompositeOperation = 'source-atop';
+  g.globalAlpha = HAZE;
+  g.drawImage(from, 0, 0, 1, 1, 0, 0, cv.width, cv.height);
+}
 
 /** start the sheets loading; true once the stand-ins' two are in */
 export const feastArtReady = (): boolean => { const a = w5Sheet(), b = kitSheet(); return !!a && !!b; };
@@ -105,6 +125,13 @@ export function feastPic(n: FeastFrame): Pic | null {
   const s = STAND_IN[n], [from, c] = s.from, img = from === 'w5' ? w5Sheet() : kitSheet();
   if (!img) { baked.delete(n); return null; }
   if (!s.tile && !s.haze && !s.bake) return { img, ...c, painted: false };
+  // (a far thing takes the sky it stands under: the level's own, gold, dusk or night; another sky, and it is baked again)
+  const sky = s.haze ? peekPainted(WORLD) : null;
+  if (s.haze) {
+    if (!sky) return null;
+    const under = shownStem(WORLD);
+    if (under !== hazedUnder) { for (const k of baked.keys()) if (STAND_IN[k].haze) baked.delete(k); hazedUnder = under; }
+  }
   const had = baked.get(n);
   if (had) return had;
   if (typeof document === 'undefined') return null;
@@ -121,11 +148,7 @@ export function feastPic(n: FeastFrame): Pic | null {
     g.drawImage(img, c.x, c.y, c.w, c.h, -c.w / 2, -c.h / 2, c.w, c.h);
     g.restore();
   }
-  if (s.haze) {
-    g.globalCompositeOperation = 'source-atop';
-    g.fillStyle = HAZE;
-    g.fillRect(0, 0, cv.width, cv.height);
-  }
+  if (s.haze) haze(g, cv, sky!.far);
   const pic: Pic = { img: cv, x: 0, y: 0, w: cv.width, h: cv.height, painted: false };
   baked.set(n, pic);
   return pic;
