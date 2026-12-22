@@ -49,14 +49,18 @@ Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane besid
 | DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | laid at 4748d2b0e; SENT BACK 10:00: too flat (roots, a dip, a bough over the trolley, the evening stairs), 45 min; takes the light and the step fix | release after 0.10.18 |
 | DIRECT-52 (new 10:01) | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | plan due 10:30 | same |
 | DIRECT-54 (new 10:01) | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | plan due 10:30 | same |
+| DIRECT-53 (new 10:06) | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | plan due 10:36 | same |
+| DIRECT-55 (new 10:10) | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | plan due 10:40 | same |
+| DIRECT-58 (new 10:09) | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | plan due 10:40; HE WALKS ON approved as the toy plays it (4730dddee) | same |
+| DIRECT-59 (new 10:09) | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | rooms on paper due 10:50 | same |
 | ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | 0343e473e given to 5-2; then seated pose + lap threads on every soft thing | DIRECT-52 |
 | ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | cookies, let-it-break, jellies seen by the lead (e541d763d); other toys, seeds next | DIRECT-53 |
 | ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 28b4d5465 given to 5-4; owes the bell that starts a web, the echo, a lit strand | DIRECT-54 |
 | ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | posts, steam, baskets built; stills due | DIRECT-55 (needs W5E too) |
-| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | cloth and pour in work b4897b2ca; stills due | DIRECT-56, -57 |
+| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | all six pieces play 069bc3553, 540 bot runs 0 bad (REPORTED); stills due, then 5-6 and 5-7 start | DIRECT-56, -57 |
 | ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | moonflower and rooms seen by the lead (96faf9191); HE WALKS ON next | DIRECT-58, -59 |
 | ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | gold to dusk OUT bfb95700c; walk-in forest seam; lists for hall and candles (no art exists for 5-6 and 5-9: Matt decides) | every World 5 level |
-| ENG-STEPFOOT (new 9:54) | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | the square hole at the foot of a 60 px step on World 5's moss | every World 5 level |
+| ENG-STEPFOOT (new 9:54) | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | CAUSE PROVEN 10:07: live in ALL ten worlds (1102 of 1800 step feet show the backdrop; 0.10.17's soil fade made it worse, 703 before) | IN 0.10.18, then every World 5 level |
 | ENG-SWIM (xhigh) | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | World 6's swim, fish behind him; first swim 11:15 for Matt's link | Matt feels it |
 | ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | both creates ready 2440e09c0, at most $8.30 | WAITS FOR MATT'S "ready", two taps |
 | ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | midplay, the danger watch, cards that leave once done | release after 0.10.18 |
