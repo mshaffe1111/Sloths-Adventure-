@@ -259,13 +259,16 @@ const lipOut = { u: 0, end: 0 };
 function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, lips: Pic[], ledges: readonly SpireLedge[], back: boolean): void {
   const lim = lipLimit(s, s.depth), R = s.r + s.depth, k = v.k, texH = lips[0].height;
   const h = LEDGE_FACE.h * k;
+  // (a ledge's far lip stands this much higher than its front: it is drawn from the moment that shows at the view's foot, so no ledge pops
+  //  in there as the view comes down on it)
+  const up = LIP.top + rise(R, lim);
   for (let i = 0; i < ledges.length; i++) {
     const pl = ledges[i];
     if (pl.broken || pl.art) continue;
     // (her ledge is drawn from its painting, drawHerLedge)
     const hl = s.herLedge;
     if (hl && pl.y === hl.y && pl.x >= hl.x0 - 1 && pl.x + pl.width <= hl.x1 + 1) continue;
-    if (pl.y + LEDGE_FACE.h < v.camY || pl.y - LIP.top > v.camY + v.vh) continue;
+    if (pl.y + LEDGE_FACE.h < v.camY || pl.y - up > v.camY + v.vh) continue;
     // (a crumbling ledge going: how far gone, 0..1; it shakes and is drawn a shade darker)
     const go = pl.fragileTimer === undefined ? 0 : Math.max(0, Math.min(1, 1 - pl.fragileTimer / (pl.crumbleAfter ?? pl.hold ?? CRUMBLE.hold)));
     const shakeY = go > 0 ? Math.sin((v.t ?? 0) * 83) * CRUMBLE.shake * go * k : 0;
@@ -407,7 +410,7 @@ function drawHerLedge(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView,
   const im = herLedgePic();
   if (!im) return;
   const R = s.r + s.depth, k = v.k, top = hl.y - HER.walk;
-  if (top + HER.h < v.camY || top > v.camY + v.vh) return;
+  if (top + HER.h < v.camY || top - rise(R, Math.PI / 2) > v.camY + v.vh) return;
   let a0 = (hl.x0 - v.centre) / s.r, a1 = (hl.x1 - v.centre) / s.r;
   if (a1 < -Math.PI / 2 || a0 > Math.PI / 2) return;
   a0 = Math.max(a0, -Math.PI / 2);
