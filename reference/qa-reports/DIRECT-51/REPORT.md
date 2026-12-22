@@ -1,8 +1,10 @@
 # DIRECT-51 REPORT: 5-1 "Don't Sit", the whole level as data
 
-STATE: level on t-direct-51 at 80aa4f040c9475a559638f08e567df9084add490. Holds ENG-W5JOIN J3 d5867ccb2, ENG-STEPFOOT 5eca5adf1. HARDER.txt (12-22) is in, both settings.
-EXACT NEXT STEP: when the lead sends J5 (mist, the rocking cup): `git merge <J5>`; put `rocks: true` on the cups in level51.ts;
-`npx tsx --test src/game/directLevel51.test.ts`; then the long bars once on that head ("Not run", below).
+STATE: level at 045fd926a5eaf87c4e015e3dbfd40d08b79d6b75, J4 344e7f427 merged in. The long bars ran on e27de5c57; since then only four
+landings were widened, by 9 to 14 px, for stageQuality.test (ENG-W5C's red). HARDER.txt (12-22) is in, both settings. The lead: no more tuning.
+EXACT NEXT STEP: when J5 lands: `git merge <J5>`; put `rocks: true` on the cups in level51.ts; `npx tsx --test
+src/game/directLevel51.test.ts`; look at the mist and the rocking cup on the page, both ways
+(`ONLY=06,07,08,09 node reference/qa-reports/DIRECT-51/tools/shoot51.mjs <out> level`); send the lead what I saw; then rest.
 
 ## The level (src/game/direct/level51.ts)
 Bark is safe, soft puts him to sleep, standing still finds secrets. The gentlest of the nine, and harder as it goes: 55 things he must do,
@@ -21,17 +23,25 @@ Easy: the same asks, landings 9 px wider at each end, a fall loses nothing.
 Where tries go: the last pond, the boughs across, the third trolley's drop, the brave way.
 Pieces I could not make hard: the shy orchid (only dressing: w5Kit SHY); the pot, cup and rug (a miss costs nothing).
 
-## The bar
-| line | result | head |
-|---|---|---|
-| directLevel51.test | 14 of 14 | 80aa4f040 |
-| the lines, four page plays, brand-new saves | BAR PASS, all four: every line once, in order (logs/lines-adfa4f153). Then "Another one" moved to the third trolley: two of the four played again, BAR PASS (logs/lines-4e93adcff); the other two not yet | adfa4f153, 4e93adcff |
-| the built page, grown-up Normal upright and kid Easy sideways | door both times, 156.3 s and 148 s, 0 px drift, 0 hearts (play-80aa4f040). The picture sheets there are of the hash before, 4e93adcff: one 44 px step differs | 80aa4f040 |
-| hardness meter | Normal 2.9, Easy 2.6 on f103da30c, before HARDER; not run since. **The 41 is dropped for 5-1 (the lead, 12-22): a meter that reads the shipped 4-7 as 0 cannot judge a hand-made level; the lead judges it by playing it.** | f103da30c |
+## The bar (on e27de5c57 unless a line says another; logs/bar-e27de5c57)
+| line | result |
+|---|---|
+| directLevel51.test, stageQuality.test, the walk-under check | 14 of 14, 25 of 25, no slot on either setting, on 045fd926a |
+| tsc, generalitycheck, registrycheck 5-1 | clean; PASS; "a hand-made level, its sheets registered" (generality and registry on 80aa4f040) |
+| 17 test files the old 5-1 touched | 17 of 17 green, on 80aa4f040 |
+| castBots 1-40, both settings, fake input | 360 of 360 reach the shrine, none under 2:00 (shortest 145.2 s); 357 without help: put past a spot kid 2, slow child 1 |
+| the same, `--input touch` | 360 of 360, shortest 145.1 s; 359 without help: kid 1; 0 lives |
+| medians, Normal, fake | grown-up 2:48, kid 2:49, expert 3:16, middle 3:48, slow child 6:25 |
+| lives lost, fake (5 hearts gone) | slow child 16, middle 4, expert 2, in 40 plays each; kid and grown-up 0 |
+| the lock against J4, 16 layouts, both settings | 101 of 102 stages unchanged; only 5-1 moved |
+| drawcheck 5-1, both ways up | PASS |
+| frame time, render and a readback, two rounds each way, the same minutes | **RED against 4-3** (bar 1.2x): median 1.47x upright, 1.23x sideways; slowest twentieth 1.40x and 1.70x. Against the OLD 5-1: median 1.00x and 0.90x, slowest twentieth 0.95x and 1.19x: PASS. So the cost is World 5's look, as the old 5-1 had it, not this level's rows; not traced further |
+| the lines, four page plays, brand-new saves | BAR PASS, all four, on adfa4f153. Then "Another one" moved to the third trolley: two of the four again, BAR PASS, on 4e93adcff |
+| the built page, grown-up Normal upright, kid Easy sideways | door both times, 156.3 s and 148 s, 0 px drift, 0 hearts, on 80aa4f040 (one 44 px bough more than now). Its sheets are 4e93adcff's |
+| hardness meter | Normal 2.9, Easy 2.6 on f103da30c, before HARDER; not run since. **The 41 is dropped for 5-1 (the lead, 12-22): a meter that reads the shipped 4-7 as 0 cannot judge a hand-made level; the lead judges it by playing it.** |
 
-**Not run on this shape, plainly:** the whole suite, registrycheck, the lock (only 5-1 moved), castBots 1-40 fake and touch, drawcheck, frame
-time against the old 5-1 and 4-3, the touched-unreached list. They passed or were part-run on the easy level before HARDER, which proves
-nothing now.
+**Not run, plainly:** the whole suite (the lead: it runs once, in ENG-W5JOIN's bar), so also the touched-unreached list; two of the four line
+plays and the built page after the last changes.
 
 ## Open, none hidden
 - World 5's painted backdrop shows a mossy bank in every gap that reads as a floor. ENG-LIGHT's mist cures it (J5).
@@ -55,5 +65,6 @@ nothing now.
 - A lesson must be on the only road; on one of two roads it comes late or twice.
 - A crumbling bough over water needs one with bark under it first: the slow child stands and looks for longer than it holds.
 - On a brand-new save World 1's first-gap lesson cuts whatever Dot is saying: keep her opening line and the next one 1,200 px and more apart.
+- A landing after a gap is 64 px wide or more (stageQuality.test, 5 min): run it before handing a level to a join, with the walk-under check.
 - Read a test's result before writing it in a commit message (8d476859c says 14 of 14; it was 13).
 - Never sleep on a background run: look at it after a minute. Nine minutes went on plays that had not started.

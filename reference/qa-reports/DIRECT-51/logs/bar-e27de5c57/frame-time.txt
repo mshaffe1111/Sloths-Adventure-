@@ -1,0 +1,16 @@
+port 1 new 5-1 n 242 median 34.5 ms p95 49.3 ms errors 0
+port 1 new 4-3 n 239 median 25.4 ms p95 37.1 ms errors 0
+port 1 old 5-1 n 239 median 36.3 ms p95 53.5 ms errors 0
+port 2 new 5-1 n 242 median 42.8 ms p95 62.4 ms errors 0
+port 2 new 4-3 n 239 median 27.3 ms p95 42.9 ms errors 0
+port 2 old 5-1 n 239 median 40.7 ms p95 64.1 ms errors 0
+land 1 new 5-1 n 240 median 36.5 ms p95 71.3 ms errors 0
+land 1 new 4-3 n 239 median 31.0 ms p95 45.7 ms errors 0
+land 1 old 5-1 n 239 median 45.1 ms p95 69.1 ms errors 0
+land 2 new 5-1 n 240 median 44.2 ms p95 87.3 ms errors 0
+land 2 new 4-3 n 238 median 34.8 ms p95 47.4 ms errors 0
+land 2 old 5-1 n 242 median 44.5 ms p95 63.8 ms errors 0
+port new 5-1 against old 5-1 median 1.00x  p95 0.95x
+port new 5-1 against new 4-3 median 1.47x  p95 1.40x
+land new 5-1 against old 5-1 median 0.90x  p95 1.19x
+land new 5-1 against new 4-3 median 1.23x  p95 1.70x
