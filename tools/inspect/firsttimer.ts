@@ -138,7 +138,7 @@ import { eyeOf } from './timingEye.ts'; // a human eye on World 5's timed pieces
 import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
 import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts'; // (ENG-W5H)
-import { carriedOver, leapable, tallBetween } from './leap.ts'; // (ENG-W5H)
+import { carriedOver, leapable, LEAST, tallBetween } from './leap.ts'; // (ENG-W5H)
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 import { chairParts, CHAIRS, ladderDir, type ChairStretch, type StretchState } from '../../src/game/w5Chairs.ts'; // ENG-W5C
@@ -435,7 +435,7 @@ const MOON_HOP = { beat: 0.78, quick: 0.6, before: 0.2, after: 0.5, lip: 12, aim
  * it (the lead: it changes no live run). `most`: the widest it tries (px); `least`: a shorter gap is a jump's business
  */
 export const LEAP_SKILL = { on: true, from: 5 };
-const LEAP = { least: 200, most: 720, top: 0.4, hold: 0.3, run: 120, lip: 10, err: { KID: 0.12, ADULT: 0.05 } } as const;
+const LEAP = { least: LEAST, most: 720, top: 0.4, hold: 0.3, run: 120, lip: 10, err: { KID: 0.12, ADULT: 0.05 } } as const;
 /** roomPad: a next place this far up (px) is a tall jump; a plain hop's height, drop and gap (px; flown: logs/rise.txt) */
 const ROOM_HOP = { step: 16, tall: 105, up: 102, down: 170, gap: 90, /** how far round him he looks for steps (px) */ near: 460 } as const;
 // ── /ENG-W5H ──

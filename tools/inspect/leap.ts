@@ -16,6 +16,8 @@ interface Carriers {
   moons?: ReadonlyArray<{ steps: ReadonlyArray<Pt & { w: number }> }>;
   web?: { groups?: ReadonlyArray<{ pads: readonly Pt[]; from?: { by: string; x: number }; to?: { by: string; x: number } }>; silk?: ReadonlyArray<{ x: number }> };
 }
+/** a gap narrower than this is a jump's, never a leap's (px, lip to lip) */
+export const LEAST = 200;
 /** a place this near a lip is a plain hop from it (px, its middle to the lip; and up or down) */
 const NEAR = { x: 170, y: 110 };
 /** World 5's rows that never take him over a gap: what he looks at, walks past or is told, and the two kinds read by their sets below. EVERY OTHER kind
@@ -39,6 +41,7 @@ function places(q: unknown, out: Array<{ x0: number; x1: number; y?: number }> =
  *                             the gap). A set that only leads up to the near lip (5-9's last room) is no way over
  *   everything else           (a trolley on its rail, a drawer, a bloom, a jelly, a chair) anything of it in the gap, but for NO_WAY's kinds; and steam
  *   a basket                  a thin floor hung in the gap at the lips' own height
+ *   the ground itself         floors at that height going on past a lip (he stands on a low table), so that no open stretch is as wide as a leap
  */
 export function carriedOver(stage: unknown, a: Pt, b: Pt): boolean {
   const st = stage as { proto?: { w5?: Carriers }; updrafts?: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number }>; platforms?: ReadonlyArray<{ x: number; y: number; width: number; height: number; broken?: boolean }> };
@@ -46,6 +49,9 @@ export function carriedOver(stage: unknown, a: Pt, b: Pt): boolean {
   const inGap = (x: number) => x > lo && x < hi;
   if ((st.updrafts ?? []).some((q) => q.x0 < hi && q.x1 > lo && q.top < low + BAND.under && q.bottom > top - BAND.over)) return true;
   if ((st.platforms ?? []).some((q) => !q.broken && q.height < 50 && q.x > lo + 20 && q.x + q.width < hi - 20 && q.y > top - NEAR.y && q.y < low + 40)) return true;
+  let from0 = lo, open = 0;
+  for (const q of (st.platforms ?? []).filter((c) => !c.broken && c.x < hi && c.x + c.width > lo && c.y > top - NEAR.y && c.y < low + 40).sort((c, d) => c.x - d.x)) { open = Math.max(open, q.x - from0); from0 = Math.max(from0, q.x + q.width); }
+  if (Math.max(open, hi - from0) < LEAST) return true;
   const w5 = st.proto?.w5;
   if (!w5) return false;
   for (const [kind, rows] of Object.entries(w5)) {
