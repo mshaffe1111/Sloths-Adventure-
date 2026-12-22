@@ -35,9 +35,16 @@ export function drawRoomsBack(ctx: Ctx, run: W5Rooms, t: number, view: View): vo
     const prev = run.row.rooms[i - 1], dir = r.out.x >= r.door.x ? 1 : -1;
     const shared = !!prev && Math.abs(prev.out.x - r.door.x) < 160 && Math.abs(prev.out.floor - r.door.floor) < 4;
     if (!shared && vis(r.door.x, r.door.floor)) drawW5(ctx, ROOM_ART.in.piece, r.door.x, r.door.floor + ROOM_ART.in.sink, ROOM_ART.in.w);
+    const want = i === at, breath = 0.5 + 0.5 * Math.sin(t * 2.1);
+    if (r.out.up) {
+      // (out by the top: no arch at a side; light comes down through the floor over him, the bloom in it)
+      if (!want || !vis(r.out.x, r.out.floor)) return;
+      putWarm(ctx, r.out.x, r.top + 26, 0.8 + 0.2 * breath, 1.5 + 0.1 * breath, 1.7);
+      drawW5(ctx, 'orchidOpen', r.out.x, r.top + 40, 54 + 3 * breath, { rot: Math.sin(t * 1.4) * 0.05 });
+      return;
+    }
     const x = r.out.x + dir * DOOR_ON, y = r.out.floor;
     if (!vis(x, y)) return;
-    const want = i === at, breath = 0.5 + 0.5 * Math.sin(t * 2.1);
     if (want) putWarm(ctx, x, y - 52, 0.8 + 0.2 * breath, 2.1 + 0.12 * breath, 2.0);
     drawW5(ctx, ROOM_ART.out.piece, x, y + ROOM_ART.out.sink, ROOM_ART.out.w);
     if (!want) return;
