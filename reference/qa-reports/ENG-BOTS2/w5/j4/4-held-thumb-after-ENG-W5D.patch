@@ -1,0 +1,156 @@
+diff --git a/src/game/heldBots.test.ts b/src/game/heldBots.test.ts
+new file mode 100644
+index 000000000..bc3828e33
+--- /dev/null
++++ b/src/game/heldBots.test.ts
+@@ -0,0 +1,56 @@
++/**
++ * THE BOTS WITH A THUMB THAT STAYS DOWN (ENG-BOTS2, 12-22; the shape is ENG-W5D's, heldThumb.test.ts; DIRECT-53 found the fault on the real page).
++ * On the game's own input a direction is sent only when it changes. If the game wipes one he is still holding, he stands, as a child does, and the run is
++ * no pass (firsttimer.ts heldLost). Every level of World 5's own, once per tier and setting; the toys of the pieces that take his thumb for a
++ * moment; and the wipe planted: caught.
++ */
++import './headlessDom.ts';
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { DIRECT_LEVELS } from './direct/registry.ts';
++import { withFixtureConfig } from './realPlay.ts';
++import { threadFixtureLevel, toyLayoutOf } from './threadFixtureStage.ts';
++import { setDifficulty } from './difficulty.ts';
++
++const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
++const { FirstTimerRun, freshPhone } = await import('../../tools/inspect/firsttimer.ts');
++const SETTINGS = ['normal', 'easy'] as const;
++
++/** every tier once on `id`, seed 1, the thumb held: where the game dropped it */
++function dropped(id: string): string[] {
++  const out: string[] = [];
++  for (const s of SETTINGS) for (const bot of Object.keys(CAST_BOTS)) {
++    if (!CAST_BOTS[bot][s]) continue;
++    const r = castRun(bot, s, id, 1, 'touch');
++    for (const h of r.heldLost ?? []) out.push(`${id} ${bot} ${s}: x ${h.x}, ${h.t} s, ${h.frames} frames, going ${h.dir > 0 ? 'right' : 'left'}`);
++  }
++  return out;
++}
++
++for (const id of Object.keys(DIRECT_LEVELS).filter((q) => /^5-\d$|^5-10$/.test(q))) test(`${id}: no bot's held thumb is dropped by the game`, () => assert.deepEqual(dropped(id), []));
++
++test('every World 5 toy: no bot\'s held thumb is dropped by the game', () => {
++  const out: string[] = [], ran: string[] = [];
++  for (let k = 50; k < 100; k++) {
++    const id = `5-${k}`, layout = toyLayoutOf(id);
++    if (!layout) continue;
++    DIRECT_LEVELS[id] = { id, layouts: [{ normal: layout('normal'), easy: layout('easy') }] };
++    try { withFixtureConfig(threadFixtureLevel(id), () => out.push(...dropped(id))); ran.push(id); } finally { delete DIRECT_LEVELS[id]; setDifficulty('normal'); }
++  }
++  assert.ok(ran.length >= 20, `toys: ${ran.join(' ')}`);
++  assert.deepEqual(out, []);
++});
++
++test('planted: the game wipes his held direction once: written down, he stands, and the run is no pass; on the fake input nobody would see it', () => {
++  const play = (realInput: boolean) => {
++    freshPhone('normal');
++    const r = new FirstTimerRun('1-1', 1, CAST_BOTS.adult.normal!, { cap: 12, ...(realInput ? { realInput: true } : {}) });
++    const frame = r.sim.frame.bind(r.sim);
++    let n = 0;
++    r.sim.frame = (pad = {}) => { frame(pad); if (pad.right && r.sim.p.grounded && ++n === 60) r.e.input.state.right = false; };
++    return r.play().heldLost;
++  };
++  const lost = play(true);
++  assert.ok(lost.length >= 1 && lost[0].dir === 1 && lost[0].frames >= 1, JSON.stringify(lost));
++  assert.equal(play(false).length, 0);
++});
+diff --git a/tools/inspect/castBots.ts b/tools/inspect/castBots.ts
+index 3d7707cd2..e8ec6b352 100644
+--- a/tools/inspect/castBots.ts
++++ b/tools/inspect/castBots.ts
+@@ -83,6 +83,8 @@ export interface CastRun {
+   friends?: FTRun['friends'];
+   /** a tangle kind's catches (FTRun.catches; absent: none) */
+   catches?: number;
++  /** where the game dropped a direction he was holding (FTRun.heldLost; `--input touch` or `pad` only; absent: nowhere). Such a run is no pass */
++  heldLost?: FTRun['heldLost'];
+   /** his seconds held still waiting out a sleeping roof-rail head (FTRun.railHeld; absent: none) */
+   railHeld?: FTRun['railHeld'];
+   /** the dark: rims gone over, and the ones not lit 1 s ahead (FTRun.dark; absent on a stage with no lit dark) */
+@@ -105,9 +107,10 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
+   for (const h of r.harms) hitBy[h.cause] = (hitBy[h.cause] ?? 0) + 1;
+   const goalFull = !r.goal || r.goal.got >= r.goal.need;
+   return {
+-    bot, setting, stage, seed, end: r.end, pass: r.end === 'shrine' && goalFull && r.rescues === 0, time: r.time, goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks ?? 0,
++    bot, setting, stage, seed, end: r.end, pass: r.end === 'shrine' && goalFull && r.rescues === 0 && !r.heldLost?.length, time: r.time, goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks ?? 0,
+     hits: r.harms.filter((h) => h.kind === 'hit').length, lives: r.harms.filter((h) => h.kind === 'life').length, hitBy, cast: r.cast ?? null,
+     ...(r.catches ? { catches: r.catches } : {}),
++    ...(r.heldLost?.length ? { heldLost: r.heldLost } : {}),
+     ...(r.railHeld ? { railHeld: r.railHeld } : {}),
+     stuck: castStuck(r.stuck),
+     ...(r.rescues ? { rescueXs: r.rescueXs, rescueWhat: r.rescueWhat } : {}),
+@@ -192,6 +195,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
+       for (const [k, v] of [...ends].sort((a, b) => b[1] - a[1])) console.log(`        fail ${v}: ${k}  (seeds ${R.filter((r) => !r.pass && (r.error ? `error ${r.error.slice(0, 80)}` : `${r.end}${r.goal && r.goal.got < r.goal.need ? ` goal ${r.goal.got}/${r.goal.need}` : ''}${r.rescues ? ` rescued x${r.rescues}` : ''}`) === k).map((r) => r.seed).join(',')})`);
+       const places = rescuePlaces(R);
+       if (places) console.log(`        rescued at: ${places}`);
++      const held = R.flatMap((r) => (r.heldLost ?? []).map((h) => `seed ${r.seed} x ${h.x} at ${h.t} s, ${h.frames} frames`));
++      if (held.length) console.log(`        A HELD THUMB DROPPED BY THE GAME ${held.length} times: ${held.slice(0, 6).join('; ')}${held.length > 6 ? ' ...' : ''}`);
+     }
+   }
+ }
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index d6c813bbf..6ec68fdcf 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -1479,6 +1479,8 @@ export interface FTRun {
+   holdOn: { hit: Harm | null; life: Harm | null };
+   /** a tangle kind's catches this run (hush.ts; absent: none) */
+   catches?: number;
++  /** where the game dropped a direction he was holding (FirstTimerRun.heldLost; absent: nowhere, or not played on the game's own input) */
++  heldLost?: Array<{ t: number; x: number; dir: -1 | 1; frames: number }>;
+   /** waiting out a sleeping roof-rail head (railPlan, ENG-RAIL): his seconds held still so, in all and the longest one (absent: none) */
+   railHeld?: { total: number; longest: number };
+   /** hits and lives lost in the bot's own first 5 s */
+@@ -10292,6 +10294,30 @@ export class FirstTimerRun {
+     this.rimWatch.step(e.gameTime, this.sim.p, (l) => e.glowWake.get(l.id ?? -1));
+   }
+ 
++  /**
++   * THE HELD THUMB (ENG-BOTS2, 12-22; ENG-W5D's shape, DIRECT-53's find). A finger sends its direction once, when it goes down or turns, and
++   * nothing while it is held; a sim that sets the pad afresh each frame put back whatever the game had wiped, so no bot saw a child stand still
++   * after a soft seat until he lifted his thumb. With the game's own input (RunOptions.realInput) every frame is checked: what he holds left or
++   * right, the input must still say. A spell where it does not is written down (castBots.ts fails the run). Put back or started again, his
++   * presses are dropped on purpose: not looked at till he next turns his thumb
++   */
++  readonly heldLost: Array<{ t: number; x: number; dir: -1 | 1; frames: number }> = [];
++  private thumb: { dir: -1 | 0 | 1; free: boolean; lost: boolean; lives: number } = { dir: 0, free: false, lost: false, lives: -1 };
++  private thumbKept(pad: Pad): void {
++    if (!this.opts.realInput) return;
++    const p = this.sim.p, w = this.thumb, st = this.e.input.state;
++    const dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0;
++    if (dir !== w.dir) w.free = false;
++    w.dir = dir;
++    if (w.lives < 0) w.lives = this.e.lives;
++    if (this.placed || this.e.lives !== w.lives || (this.frames > 1 && Math.hypot(p.x - this.lastX, p.y - this.lastY) >= 100)) w.free = true;
++    w.lives = this.e.lives;
++    const lost = dir !== 0 && !w.free && !(dir > 0 ? st.right && !st.left : st.left && !st.right);
++    if (lost && !w.lost) this.heldLost.push({ t: +this.t.toFixed(1), x: Math.round(p.x), dir: dir as -1 | 1, frames: 0 });
++    if (lost) this.heldLost[this.heldLost.length - 1].frames++;
++    w.lost = lost;
++  }
++
+   play(): this {
+     // (three times the stage's own length where it has one (STAGE_SECONDS), as 360 s is for a two-minute stage: World 4's longer stages ran out of time at 360 s while
+     // the bot was still making its way up, round 5 2026-10-29)
+@@ -10302,6 +10328,7 @@ export class FirstTimerRun {
+       this.prog.overLine = !!this.lineOverhead();
+       const pad = this.pad();
+       this.sim.frame(pad);
++      this.thumbKept(pad);
+       this.watchRims();
+       if (PRESS_TRACE.on && pad.press && this.pressWant !== undefined) PRESS_TRACE.rows.push({ want: this.pressWant, got: this.t });
+       if (this.hopOpen) {
+@@ -10459,6 +10486,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
+     goal: run.goalNow(),
+     holdOn: hold,
+     ...(run.catches ? { catches: run.catches } : {}),
++    ...(run.heldLost.length ? { heldLost: run.heldLost } : {}),
+     ...(run.railHeld > 0 ? { railHeld: { total: +run.railHeld.toFixed(1), longest: +run.railHeldLongest.toFixed(1) } } : {}),
+     opening: harms.filter((h) => h.t < 5),
+     harms,

@@ -1,0 +1,41 @@
+ok 1 - 5-1: no bot's held thumb is dropped by the game
+not ok 2 - every World 5 toy: no bot's held thumb is dropped by the game
+  error: |-
+    +   '5-60 kid normal: x 3140, 11.8 s, 28 frames, going left',
+    +   '5-60 child normal: x 3140, 38.8 s, 28 frames, going left',
+    +   '5-60 kid easy: x 3140, 11.8 s, 28 frames, going left',
+    +   '5-60 child easy: x 3140, 30.4 s, 27 frames, going left',
+    +   '5-62 kid normal: x 1220, 6 s, 30 frames, going left',
+    +   '5-62 child normal: x 1194, 12.8 s, 27 frames, going left',
+    +   '5-62 middle normal: x 1220, 7 s, 29 frames, going left',
+    +   '5-62 middle normal: x 2414, 17.2 s, 30 frames, going left',
+    +   '5-62 kid easy: x 1220, 6 s, 30 frames, going left',
+    +   '5-62 kid easy: x 1800, 12.8 s, 30 frames, going left',
+    +   '5-62 middle easy: x 1220, 7.7 s, 30 frames, going left',
+    +   '5-62 middle easy: x 1774, 14.1 s, 27 frames, going left',
+    +   '5-68 kid normal: x 545, 1.5 s, 149 frames, going right',
+    +   '5-68 kid normal: x 1945, 12.6 s, 104 frames, going right',
+    +   '5-68 adult normal: x 545, 1.5 s, 537 frames, going right',
+    +   '5-68 adult normal: x 1245, 21.6 s, 83 frames, going right',
+    +   '5-68 child normal: x 545, 2.4 s, 1 frames, going right',
+    +   '5-68 child normal: x 1245, 14.2 s, 2 frames, going right',
+    +   '5-68 middle normal: x 543, 1.9 s, 3 frames, going right',
+    +   '5-68 middle normal: x 543, 2 s, 15 frames, going right',
+    +   '5-68 middle normal: x 1945, 12.2 s, 6 frames, going right',
+    +   '5-68 middle normal: x 1924, 12.9 s, 80 frames, going right',
+    +   '5-68 expert normal: x 542, 1.7 s, 10 frames, going right',
+    +   '5-68 expert normal: x 522, 2.4 s, 59 frames, going right',
+    +   '5-68 expert normal: x 1945, 12.7 s, 34 frames, going right',
+    +   '5-68 kid easy: x 545, 1.5 s, 201 frames, going right',
+    +   '5-68 kid easy: x 1245, 11 s, 15 frames, going right',
+    +   '5-68 adult easy: x 545, 1.5 s, 84 frames, going right',
+    +   '5-68 adult easy: x 1945, 10.5 s, 128 frames, going right',
+    +   '5-68 child easy: x 545, 3.7 s, 5 frames, going right',
+    +   '5-68 child easy: x 1245, 14.7 s, 30 frames, going right',
+    +   '5-68 middle easy: x 545, 3 s, 7 frames, going right',
+    +   '5-68 middle easy: x 533, 3.6 s, 61 frames, going right',
+    +   '5-68 middle easy: x 1943, 14 s, 6 frames, going right',
+    +   '5-68 middle easy: x 1940, 14.5 s, 7 frames, going right'
+ok 3 - planted: the game wipes his held direction once: written down, he stands, and the run is no pass; on the fake input nobody would see it
+# pass 2
+# fail 1

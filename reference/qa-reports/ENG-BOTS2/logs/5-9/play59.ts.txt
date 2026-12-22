@@ -1,0 +1,13 @@
+import '../../src/game/headlessDom.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { withFixtureConfig } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
+import { build59 } from '../../src/game/direct/level59.ts';
+import { CAST_BOTS } from './castBots.ts';
+import { firstTimer, freshPhone } from './firsttimer.ts';
+const only = process.argv[2] === 'all' ? undefined : [process.argv[2]]; const id = '5-58';
+for (const s of ['normal', 'easy'] as const) for (const bot of ['kid', 'adult', 'child', 'middle', 'expert']) for (const seed of [1, 2]) { const who = CAST_BOTS[bot][s]; if (!who) continue; freshPhone(s); setDifficulty(s);
+  const B = { normal: build59('normal', only), easy: build59('easy', only) }; DIRECT_LEVELS[id] = { id, layouts: [{ normal: B.normal.layout, easy: B.easy.layout }] };
+  withFixtureConfig(threadFixtureLevel(id), () => { const seen = new Map<number, number>(); let miss = 0, last = 0; const r: any = firstTimer(id, seed, who, { cap: only ? 90 : 700, dotSetting: true, ...(only ? {} : { route: B[s].way }), onFrame: (sim: any) => { const q = sim.e.w5?.rooms; if (q?.at >= 0) { seen.set(q.at, (seen.get(q.at) ?? 0) + 1 / 30); last = q.at; } miss = q?.misses ?? miss; } } as any);
+    console.log(s, bot, seed, r.end, 'last room', last + 1, 'rescues', r.rescues, (r.rescueXs ?? []).join(' '), (r.rescueWhat ?? []).join('; ').slice(0, 120), 'secs by room', [...seen].map(([k, v]) => `${k + 1}:${v.toFixed(0)}`).join(' ')); }); }

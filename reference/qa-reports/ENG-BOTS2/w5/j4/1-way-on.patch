@@ -1,9 +1,9 @@
 diff --git a/src/game/wayOn.test.ts b/src/game/wayOn.test.ts
 new file mode 100644
-index 000000000..995e3a8dd
+index 000000000..9710309f3
 --- /dev/null
 +++ b/src/game/wayOn.test.ts
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,51 @@
 +/**
 + * IN A ROOM THE WAY ON IS THE ROOM'S OWN DOOR OUT (ENG-BOTS2, 12-22; found by DIRECT-59). The bots' skills at World 5's rude and dare
 + * pieces took the way on as towards the shrine. In a room that turns back left, a table's cloth lay "behind" him: every bot stopped at it for good.
@@ -34,7 +34,8 @@ index 000000000..995e3a8dd
 +});
 +
 +test('the way on: the room\'s door out while he is in it, the shrine everywhere else', () => {
-+  const sim = (x: number, at: number) => ({ p: { x, y: Y }, stage: { exitTotemX: 2250 }, e: { w5: { rooms: { at, row: { rooms: [{ out: { x: 740 } }] } } } } });
++  const sim = (x: number, at: number) => ({ p: { x, y: Y }, stage: { exitTotemX: 2250 }, e: { w5: { rooms: { at, row: { rooms: [{ door: { x: 1100 }, out: { x: 740 } }] } } } } });
++  assert.equal(wayOn(sim(739, 0)), -1, 'past the door out, still in the room: on, never back in');
 +  assert.deepEqual([wayOn(sim(1000, 0)), wayOn(sim(1000, -1)), wayOn(sim(2400, -1)), wayOn({ p: { x: 5, y: 0 }, stage: { exitTotemX: 50 }, e: {} })], [-1, 1, -1, 1]);
 +});
 +
@@ -121,17 +122,19 @@ index a6f556a3b..0bffe7afa 100644
    if (p.climbing || p.hanging || p.isVineSwinging) return null;
 diff --git a/tools/inspect/wayOn.ts b/tools/inspect/wayOn.ts
 new file mode 100644
-index 000000000..ab1882808
+index 000000000..4765bfa8a
 --- /dev/null
 +++ b/tools/inspect/wayOn.ts
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,12 @@
 +/**
 + * WHICH WAY IS ON, for the skills that wait at a piece (rudeBot.ts, dareBot.ts): 1 right, -1 left. In one of World 5's one-screen rooms it is
-+ * the room's own door out (w5Rooms.ts), for a level of rooms turns back on itself; everywhere else, towards the shrine. ENG-BOTS2, for DIRECT-59's 5-9
++ * from the room's door in to its door out (w5Rooms.ts), for a level of rooms turns back on itself. Read from the
++ * room, never from where he stands: the door out is 40 px inside the room's side, and past it, still in the room, he turned back in (DIRECT-59); everywhere else, towards the shrine. ENG-BOTS2, for DIRECT-59's 5-9
 + */
 +interface Sim { p: { x: number; y: number }; stage: unknown; e: unknown }
 +export function wayOn(sim: Sim): -1 | 1 {
-+  const rooms = (sim.e as { w5?: { rooms?: { at: number; row: { rooms: ReadonlyArray<{ out: { x: number } }> } } | null } | null }).w5?.rooms;
-+  const out = rooms && rooms.at >= 0 ? rooms.row.rooms[rooms.at].out.x : (sim.stage as { exitTotemX?: number }).exitTotemX ?? sim.p.x;
-+  return out < sim.p.x ? -1 : 1;
++  const rooms = (sim.e as { w5?: { rooms?: { at: number; row: { rooms: ReadonlyArray<{ door: { x: number }; out: { x: number } }> } } | null } | null }).w5?.rooms;
++  const r = rooms && rooms.at >= 0 ? rooms.row.rooms[rooms.at] : null;
++  if (r && r.out.x !== r.door.x) return r.out.x < r.door.x ? -1 : 1;
++  return (r ? r.out.x : (sim.stage as { exitTotemX?: number }).exitTotemX ?? sim.p.x) < sim.p.x ? -1 : 1;
 +}
