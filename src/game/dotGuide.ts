@@ -63,6 +63,9 @@ export interface GuideLine {
   /** the moment of play it waited on (StageHint.on) and where that was (world px): waiting its turn it is dropped, unsaid, LATE.momentMs after its
    *  moment, or as soon as that place is off the screen; the lines of one moment follow each other (the lead, 12-22: late is worse than lost) */
   moment?: LineMoment;
+  /** on a level made of one-screen rooms, the room (or the way between two) it was said for: it goes with that room, up or waiting, the moment he is
+   *  through its door (GuideQueue.leaveRoom; 5-9: the leap's words stood in the empty room, and its joke went up in the next one; the lead, 12-22) */
+  room?: number;
   /** the sender asked for this long on screen (ms); the reading time is the floor */
   ms?: number;
   /** it goes after this long at most (ms), done or not: a boss fight's lines, which belong to one attack (about 6 s) */
@@ -390,6 +393,8 @@ export interface TickEnv {
   /** (ENG-47FIX item 3 guard, the lead 3:57 PM) he is within the goal lesson's ask distance of the door (lessons.ts goalNear): a held
    *  wayside card never starts there (the stage's end is the goal's) */
   nearGoal?(): boolean;
+  /** he is at the way out of the one-screen room he is in: its lines do not go up now (GuideLine.room) */
+  roomDoor?: boolean;
 }
 
 /**
@@ -676,7 +681,7 @@ export class GuideQueue {
       if (cur.line.hazard && x.back) continue;
       if (!w || rank(x.line) > rank(w.line) || (rank(x.line) === rank(w.line) && x.seq < w.seq)) w = x;
     }
-    return !!w && this.takeOver(w, now, env);
+    return !!w && !(env.roomDoor && w.line.room !== undefined) && this.takeOver(w, now, env);
   }
   /** the line waiting `w` takes the place of the card up, which comes back as its kind does (ownCutIn, thingCutIn) */
   private takeOver(w: Waiting, now: number, env: TickEnv): boolean {
@@ -850,6 +855,17 @@ export class GuideQueue {
       this.cur = null;
     }
     this.begin(line, now, 0);
+  }
+
+  /**
+   * He is through a room's door (GuideLine.room): every line of that room is over. Up, it goes at once, read or not: its least time counts only
+   * while he is in the room. Waiting, it is never said. One he never had time to see is handed back unseen (takeDropped), so a lesson stays untaught
+   */
+  leaveRoom(room: number, now: number): void {
+    const c = this.cur;
+    for (const w of this.waiting) if (w.line.room === room && !this.saidAt.has(w.line.key)) this.dropped.push(w.line);
+    if (c?.line.room === room && (now - c.startedAt < GUIDE.minShowMs || (this.seesScreen && !c.onScreen))) this.dropped.push(c.line);
+    this.clear((l) => l.room === room, now, true);
   }
 
   /** the lines the queue's own rules dropped before they were ever said (tick), since the last takeDropped */
@@ -1225,7 +1241,7 @@ export class GuideQueue {
    *  urgent; (calm) not in the stage's first seconds, and the gaps and the busy limit between lines. tick starts it by this; a card read
    *  in full gives way to it by this too (ENG-MUST (B)) */
   private mayStart(b: Waiting, now: number, env: TickEnv): boolean {
-    if (env.hold) return false;
+    if (env.hold || (env.roomDoor && b.line.room !== undefined)) return false;
     // (ENG-DOTQ: a repeat, a general line said before, does not start with the level's own line due a blink away ahead: it would be cut
     //  at once. It waits and comes after that line)
     if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;
