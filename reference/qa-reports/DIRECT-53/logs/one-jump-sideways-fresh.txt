@@ -1,0 +1,14 @@
+sideways fresh {"ledge":{"x0":27095,"x1":27285,"y":653,"cake":true},"s1":{"x0":27377,"x1":27487,"y":583,"cake":true},"s2":{"x0":27597,"x1":27707,"y":441,"cake":true},"top":{"x0":27811,"x1":28061,"y":323,"cake":true}}
+  DOT before any fall: Dot +3 They just had one. Just one. Tap here when you've read it. I'll wait!
+  DOT before any fall: Dot +3 Flick up to hop up or over. Skip tips
+FALL 1 at 10.2 s, back at x 27432 y 583, hearts 4, lives 3
+FALL 2 at 13.1 s, back at x 27432 y 583, hearts 3, lives 3
+FALL 3 at 15.9 s, back at x 27432 y 583, hearts 2, lives 3
+  DOT 6.6 s after fall 1, falls so far 3: Dot +3 Jump, then flick up again in the air!
+FALL 4 at 18.7 s, back at x 27432 y 583, hearts 1, lives 3
+  DOT 10.6 s after fall 1, falls so far 4: Dot +2 Jump, then flick up again in the air!
+FALL 5 at 21.5 s, back at x 27589 y 2084, hearts 1, lives 2
+FALL 6 at 25.0 s, back at x 27432 y 583, hearts 4, lives 2
+  DOT 17.2 s after fall 1 (he stands still): Dot +2 They just had one. Just one.
+  DOT 19.3 s after fall 1 (he stands still): Dot Shaky branches drop. Don't stop on them!
+  DOT 22.6 s after fall 1 (he stands still): Dot +1 Shaky branches drop. Don't stop on them!
