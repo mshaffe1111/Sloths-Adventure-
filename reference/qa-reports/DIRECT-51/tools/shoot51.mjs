@@ -39,6 +39,7 @@ const SCENES = {
     /** the road's height at x (its lowest floor), or the bough's over it */
     const at = (x, up) => { const q = floors.filter((f) => x >= f.x0 && x < f.x1).map((f) => f.y).sort((a, b) => b - a); if (!q.length) throw new Error(`no floor at x ${x}: a gap`); return up ? q[q.length - 1] : q[0]; };
     const go = async (name, x, walk = 300, wait = 0, up = false) => { await h.stand(x, at(x, up), 500); if (walk) await h.key('ArrowRight', walk); if (wait) await h.step(wait); await h.shot(name); };
+    let cupT = 0;
     const only = process.env.ONLY?.split(',');
     const shots = [
       ['01-landed', (n) => go(n, 420, 0, 300)],
@@ -88,6 +89,10 @@ const SCENES = {
       ['09-lip', (n) => go(n, beat('9 the boughs that give').x0 - 40, 0, 300)],
       ['09-on-the-first', async (n) => { const [a, b, y] = M.crumbles.at(-2); await h.stand((a + b) / 2, y, 300); await h.shot(n); }],
       ['09-pier', (n) => go(n, M.pier.x + 90, 0, 100)],
+      // (line A, 12-22: the narrow banks between two gaps; a cup as he lands on it; Dot after a fall)
+      ...[4540, 5220, 5800].map((x) => [`11-bank-${x}`, (n) => go(n, x, 0, 200)]),
+      ['12-cup', async (n) => { const c = L.beats.flatMap((b) => b.props ?? []).find((q) => q.rocks); await h.stand(c.x + 8, c.floor - 90, 0); for (const t of [200, 100, 100, 100, 200, 400]) { await h.step(t); await h.shot(`${n}-${(cupT += t)}ms`, () => h.read(() => window.__engine().w5?.cupSt ?? null)); } }],
+      ['13-fall', async (n) => { const d = M.drops[0]; for (let k = 1; k <= 2; k++) { await h.stand(d.x0 - 30, d.y, 300); await h.key('ArrowRight', 500); for (const t of [900, 1500, 2000]) { await h.step(t); await h.shot(`${n}${k}-${t}`, () => h.read(() => ({ hp: window.__engine().player.hp }))); } await h.step(21000); } }],
       ['10-last-stairs', (n) => go(n, beat('10 the last stairs').x0 + 200, 200)],
       ['10-table', (n) => go(n, M.end[0] - 260, 300, 300)],
       ['10-end', (n) => go(n, M.exit.x - 90, 0, 200)],
