@@ -1,0 +1,15 @@
+0 39 5-4 · THE LEAF SONG Normal
+0 39 This stage:
+0 39 reach the shrine
+39 171 Hands off the silk.
+195 345 Did you hear that? Something heard that.
+195 345 Tap here when you've read it. I'll wait!
+363 465 Shiny ones let go! Green ones hold.
+363 465 Skip tips
+489 681 Watch first. They go in order.
+825 957 Don't admire it, either.
+969 1095 You're admiring it.
+1125 1257 I'm guarding you from it.
+1269 1635 Hm, hm, hmm.
+2307 2481 They won't open. Don't look at that silk.
+2493 2697 Just one little ring.
