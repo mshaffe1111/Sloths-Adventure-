@@ -29,6 +29,22 @@ export const SLOT = {
  *  assist (Normal past the early stages). walkUnder.test.ts reads engine.ts and fails if the two part */
 export const STEP_WALK = 14;
 /**
+ * A step up onto a thin floor laid beside his road on a hand-made level (levelCheck.ts thinSteps; DIRECT-57's find, the lead 12-22). A floor
+ * under WALL_H deep, or a crumbling one of any depth, has no side: at any step over STEP_WALK he walks in under it and falls, however it
+ * compares with its depth. MEASURED on the engine in RealPlay on 5-2, both ways, from rest and from a run, floors 24, 34 and 49 deep, every
+ * step 1-230 (walkUnderSlot.test.ts flies the edges):
+ */
+export const THIN_STEP = {
+  /** the highest thin floor one jump puts him on (px; Easy's, Normal's is 111): a floor higher than that is another storey over his head,
+   *  not a step in his road */
+  hop: 117,
+  /** a floor under the thin one holds him if it starts this near past the joint (px): level with his or up to STEP_WALK lower (Normal with
+   *  no early help, the narrower; SLOT.walk's 60 was measured on 1-1, with it) */
+  hold: 40,
+  /** ... and this near if it is higher than his, up to STEP_WALK */
+  holdUp: 22,
+} as const;
+/**
  * Does a thin piece (`shelf`) beside a floor whose top is `floorTop` make a walk-under fall (ENG-FALL, the lead 12-11)? Walking along
  * that floor into the shelf's side, he neither walks up onto it (its top more than STEP_WALK over his feet) nor meets a wall (it is
  * under WALL_H), and its bottom is no higher than his feet (+ SLOT.level): he passes into or under it and falls (RealPlay, ENG-FALL's

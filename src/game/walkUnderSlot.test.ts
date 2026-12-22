@@ -3,6 +3,9 @@
  * whose bottom is level with a floor running up to its side, nothing under it: he walks out under it and falls. 3-7's roof walk at
  * 09c55760f (shelves 40 thick, ditches 40 deep) had twelve; the toy below copies it. The live ones found the day the rule landed are in
  * walkUnderSlot.known.json, which only shrinks.
+ *
+ * On a hand-made level (stage.direct) the check knows every such step, not only one as high as the shelf is deep (DIRECT-57's find, the lead
+ * 12-22): 5-7's old fork, below.
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -16,6 +19,9 @@ import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { easyStage } from './easyMode.ts';
 import { withGoals } from './goals.ts';
 import KNOWN from './walkUnderSlot.known.json' with { type: 'json' };
+import { RealPlay } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { STEP_WALK, THIN_STEP } from './walkBand.ts';
 
 let pid = 1;
 const P = (x0: number, x1: number, y: number, height: number): Platform => ({ id: pid++, x: x0, y, width: x1 - x0, height, type: 'solid' } as Platform);
@@ -99,6 +105,78 @@ test('validateStage carries the slot errors (once, from its top call); a known l
   assert.equal(ids.length, 1, 'the planted slot is found');
   assert.equal(validateStage(planted).errors.filter((e) => e.includes('walk-under slot')).length, 1, 'unlisted: refused (validateStage)');
   assert.equal(walkUnderSlots(planted, new Set(ids)).length, 0, 'known: not refused');
+});
+
+// ── hand-made levels: every step up onto a thin floor (DIRECT-57's find) ──
+const direct = (id: string, platforms: Platform[]) => ({ ...stageOf(id, platforms), direct: true }) as GeneratedStage;
+/** a road as 5-7 wrote it: each floor from, to and how high over the storey's line, 34 px thin, side by side */
+const road = (segs: ReadonlyArray<readonly [number, number, number]>, deep = 34) => segs.map(([a, b, h]) => P(a, b, 4000 - h, deep));
+/** 5-7's fork as it was (259bb8509, storey 1): steps of 30, 30, 55, 25, 45, 30 and 55 px between floors 34 deep */
+const FORK = [[96, 330, 0], [330, 600, 30], [600, 880, 60], [880, 1180, 5], [1180, 2080, -20], [2080, 2300, 25], [2300, 2540, 55], [2540, 3130, 0]] as const;
+/** each joint, and the way he walks to meet the higher floor's side */
+const FORK_JOINTS = ['x330 right', 'x600 right', 'x880 left', 'x1180 left', 'x2080 right', 'x2300 right', 'x2540 left'];
+const joints = (st: GeneratedStage) => walkUnderSlotsAll(st).map((q) => q.id.split('|').slice(1, 3).join(' '));
+/** a bare world of these floors over a floor 1,000 px down, walked by the engine from the lower side of a joint, no jump: does he fall past it? */
+function falls(r: RealPlay, plats: Platform[], x: number, way: 'left' | 'right'): boolean {
+  const dir = way === 'right' ? 1 : -1, p = r.p;
+  const low = plats.filter((q) => (dir > 0 ? Math.abs(q.x + q.width - x) : Math.abs(q.x - x)) <= 6).sort((a, b) => b.y - a.y)[0];
+  r.bare([...plats.map((q) => ({ ...q })), P(-5000, 10000, 5400, 200)]);
+  r.stand(x - dir * Math.min(60, low.width / 2), low.y);
+  for (let f = 0; f < 60; f++) {
+    r.frame(dir > 0 ? { right: true } : { left: true });
+    if (p.y > low.y + 60) return true;
+    // (on the next piece, up a step or on a floor under it: held)
+    if (p.grounded && r.standingOn !== low.id) return false;
+  }
+  return false;
+}
+
+test('a hand-made level: 5-7\'s old fork is RED at all 7 of its steps, each with its x and both heights; the engine drops him at every one', () => {
+  const plats = road(FORK), got = walkUnderSlots(direct('5-7', plats));
+  assert.deepEqual(joints(direct('5-7', plats)).sort(), [...FORK_JOINTS].sort());
+  assert.match(got.find((q) => q.includes('x=330:'))!, /^5-7: walk-under slot at x=330: walking right on the floor x96-330 y4000, the next floor x330-600 y3970 is 30 px higher \(he walks up 14 at most\) and only 34 deep \(no wall under 50\): he walks in under it and falls$/);
+  setDifficulty('normal');
+  const r = new RealPlay('5-2', 1);
+  for (const j of FORK_JOINTS) { const [x, way] = j.slice(1).split(' '); assert.equal(falls(r, plats, Number(x), way as 'left' | 'right'), true, `the engine, ${j}`); }
+  // (the same road bent in steps of 12, as 5-7 lays it now: green, and he walks it)
+  const bent = road([[96, 330, 0], [330, 420, 10], [420, 510, 20], [510, 900, 30]]);
+  assert.deepEqual(walkUnderSlots(direct('5-7', bent)), []);
+  for (const x of [330, 420, 510]) assert.equal(falls(r, bent, x, 'right'), false, `the engine walks up at x=${x}`);
+});
+test('hand-made levels only: the same floors on a rolled stage are judged as before (a step as high as the floor is deep)', () => {
+  assert.deepEqual(walkUnderSlots(stageOf('5-7', road(FORK))), []);
+  assert.equal(walkUnderSlots(stageOf('5-7', road([[0, 500, 0], [500, 900, 34]]))).length, 1);
+});
+test('a hand-made level, the edges of the rule: 15 to 117 px up, under 50 deep or crumbling, nothing there to hold him; the engine agrees', () => {
+  const two = (step: number, deep = 34, more: Platform[] = []) => [P(0, 500, 4000, 34), P(500, 900, 4000 - step, deep), ...more];
+  const n = (plats: Platform[]) => walkUnderSlots(direct('toy', plats)).length;
+  setDifficulty('normal');
+  const r = new RealPlay('5-2', 1);
+  for (const [what, plats, want] of [
+    ['14 up: he walks up', two(STEP_WALK), 0], ['15 up', two(STEP_WALK + 1), 1], ['as high as a hop', two(THIN_STEP.hop), 1],
+    ['49 deep', two(30, WALL_H - 1), 1], ['50 deep: his wall', two(30, WALL_H), 0],
+    ['crumbling, 60 deep', [P(0, 500, 4000, 34), { ...P(500, 900, 3970, 60), type: 'fragile' } as Platform], 1],
+    ['a floor under it, 40 px on', two(30, 24, [P(500 + THIN_STEP.hold, 900, 4000, 34)]), 0], ['a floor under it, 14 lower', two(30, 24, [P(500, 900, 4014, 34)]), 0],
+    ['a floor under it, 70 px on', two(30, 24, [P(570, 900, 4000, 34)]), 1], ['a floor under it, 14 higher', two(60, 24, [P(500, 900, 3986, 34)]), 0],
+  ] as Array<[string, Platform[], number]>) {
+    assert.equal(n(plats), want, what);
+    assert.equal(falls(r, plats, 500, 'right'), want === 1, `${what}: the engine`);
+  }
+  // (higher than one hop is another storey over his head, not a step in his road)
+  assert.equal(n(two(THIN_STEP.hop + 1)), 0);
+});
+test('THIN_STEP.hop is the highest thin floor one jump puts him on (the engine, Easy: the higher of the two settings)', () => {
+  setDifficulty('easy');
+  const r = new RealPlay('5-2', 1), p = r.p;
+  const lands = (up: number) => [10, 30, 50, 70, 90].some((back) => {
+    r.bare([P(1000, 2000, 5000, 34), P(2000, 3000, 5000 - up, 34), P(0, 4000, 6000, 200)]);
+    r.stand(2000 - back, 5000);
+    for (let f = 0; f < 60; f++) { r.frame({ right: true, jump: true, press: f === 0 }); if (p.grounded && p.y < 4990) return true; }
+    return false;
+  });
+  assert.equal(lands(THIN_STEP.hop), true);
+  assert.equal(lands(THIN_STEP.hop + 1), false);
+  setDifficulty('normal');
 });
 
 test('the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)', () => {
