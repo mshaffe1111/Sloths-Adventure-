@@ -128,6 +128,7 @@ test('planted: a bad row of each piece, and the maker throws', () => {
   // cream: too short, no hard ground past its end, two run together
   bad(HILL_TOY, changed(H, 1, (b) => ({ cream: [{ ...b.cream![0], x1: b.cream![0].x0 + CREAM.min - 10 }] })), /px long/);
   bad(HILL_TOY, changed(H, 1, (b) => ({ cream: [{ x0: HILL_ROW.hill.x1 - 200, x1: HILL_ROW.hill.x1 - 20, floor: b.cream![0].floor }] })), /no hard floor under it and 60 px past/);
+  bad(HILL_TOY, changed(H, 1, (b) => ({ cream: [{ x0: 1240, x1: 1420, floor: b.cream![0].floor }] })), /another piece stands within 60 px/);
   // jelly: a gap he could fall in, five of them, a bank too far, a far bank too short
   bad(JELLY_TOY, changed(J, 1, (b) => ({ jellies: [{ ...b.jellies![0], gap: 40 }] })), /px between its jellies/);
   bad(JELLY_TOY, changed(J, 3, (b) => ({ jellies: [{ ...b.jellies![0], n: 3 }] })), /no hard bank within 20 px of its right end/);

@@ -102,8 +102,8 @@ export const SNIFF = {
   clear: 110, apart: 600, most: 4,
   /** how near its side he is stopped (px) */
   touch: 3,
-  /** his lean (rad), and Dot's drawn size as she pulls */
-  tilt: 0.2, dot: 0.42,
+  /** his lean (rad); Dot's drawn size as she pulls, and how far behind his middle she is (px) */
+  tilt: 0.2, dot: 0.62, at: 46,
 } as const;
 
 export const RIBBON = { w: 40, ledge: 40, foot: 100, speed: 220 } as const;
@@ -407,6 +407,8 @@ export function feastFaults(row: FeastRow, platforms: readonly Platform[], o: { 
     const at = `the cream at ${c.x0}..${c.x1}`, w = c.x1 - c.x0;
     if (w < CREAM.min || w > CREAM.max) out.push(`${at}: ${w} px long (${CREAM.min} to ${CREAM.max})`);
     if (!covers(platforms.filter((q) => !q.soft && !q.broken && q.type === 'solid'), c.y, c.x0 - 60, c.x1 + 60)) out.push(`${at}: no hard floor under it and 60 px past both ends (where a wiggle sets him down)`);
+    // (nor anything standing there: a slot narrower than he is held a bot hopping between a shell and the cream's lip, 5-66)
+    if (!clear(c.x0 - 60, c.x0, c.y - 90, c.y - 1, []) || !clear(c.x1, c.x1 + 60, c.y - 90, c.y - 1, [])) out.push(`${at}: another piece stands within 60 px of its end (he is set down there, and a slot under 60 px holds him)`);
     if (row.cream.some((d) => d !== c && Math.abs(d.y - c.y) < 1 && d.x0 < c.x1 + 60 && d.x1 > c.x0 - 60)) out.push(`${at}: another cream within 60 px of its end`);
   }
   for (const b of row.bridges) {
@@ -545,6 +547,8 @@ export interface FeastHost {
   player: PlayerState;
   steer: -1 | 0 | 1;
   tip(key: string, text: string, seconds: number): void;
+  /** a story line for this very moment, by its speaker (the sniffs, LET IT BREAK's two): once a stage, as tip */
+  say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number): void;
   sfx(kind: 'puff' | 'crack' | 'free' | 'wiggle' | 'cake'): void;
 }
 export interface RoomBox { x0: number; x1: number; y0: number; y1: number }
@@ -604,6 +608,14 @@ export class FeastPlay {
     if (!o) return null;
     const lean = o.t < SNIFF.lean ? Math.min(1, o.t / 0.16) : Math.max(0, 1 - (o.t - SNIFF.lean) / 0.16);
     return { lean, tug: Math.max(0, Math.min(1, (o.t - SNIFF.lean) / SNIFF.tug)), dir: o.dir, t: o.t, cake: this.row.sniffs[o.i] };
+  }
+
+  /** what Dot's card keeps clear of now (engine.ts guideView `wants`): the jellies, and a drop's cookie and jelly, while he is by them, so he
+   *  sees where he comes down */
+  guideWants(p: { x: number; y: number }, out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    const by = (x0: number, x1: number, y0: number, y1: number) => { if (p.x > x0 - 160 && p.x < x1 + 160 && p.y > y0 - 420 && p.y < y1 + 40) out.push({ x0: Math.max(x0, p.x - 260), x1: Math.min(x1, p.x + 260), y0, y1 }); };
+    for (const b of this.row.bridges) by(b.x0, b.x0 + b.n * (JELLY.w + b.gap), b.y - 16, b.foot);
+    for (const d of this.row.drops) by(Math.min(d.x0, d.x1), Math.max(d.x0, d.x1), d.y - 8, d.foot);
   }
 
   /** a respawn, or set down somewhere new: he is let go, the jellies are still. (A cake sniffed stays sniffed; the cookies are the engine's) */
@@ -672,7 +684,7 @@ export class FeastPlay {
         if (!f.over && p.y < d.cliff - 8) {
           f.over = true;
           h.sfx('free');
-          if (d.fly) h.tip('drop:fly', d.fly, 3.6);
+          if (d.fly) h.say?.('drop:fly', d.fly, 'Dot', 3.6);
         }
       }
     }
@@ -681,7 +693,7 @@ export class FeastPlay {
       if (p.x < lo - 260 || p.x > hi || p.y < d.cliff + 40 || p.y > d.y + DROP.fall + 60) return;
       k.t += dt;
       k.still = p.grounded && Math.abs(p.vx) < 10 && h.steer === 0 ? k.still + dt : 0;
-      if (d.hint && (k.t >= DROP.hint || k.still >= DROP.stood)) h.tip('drop:hint', d.hint, 4);
+      if (d.hint && (k.t >= DROP.hint || k.still >= DROP.stood)) h.say?.('drop:hint', d.hint, 'Dot', 4);
     });
 
     // the sniff
@@ -692,7 +704,7 @@ export class FeastPlay {
     if (r.tugged) {
       h.sfx('wiggle');
       const line = [FEAST_TEACH.sniff1, FEAST_TEACH.sniff2, FEAST_TEACH.sniff3][s.sniff.n - 1];
-      if (line) h.tip('tip:' + line, line, 2.6);
+      if (line) h.say?.('tip:' + line, line, s.sniff.n === 2 ? 'Pokey' : 'Dot', 2.6);
     }
   }
 }

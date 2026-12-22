@@ -8598,6 +8598,7 @@ export class GameEngine {
     const keep = this.guideKeep;
     keep.length = 0;
     if (this.pieces.length) piecesGuideWants(this.pieces, keep);
+    this.w5?.feast?.guideWants(this.player, keep); // (ENG-W5D: the jellies he is coming down on)
     if (shelter || keep.length) {
       for (const b of wantsOut) keep.push(b);
       if (shelter) keep.push(shelter);
@@ -8617,7 +8618,7 @@ export class GameEngine {
     if (this.panelHold) { out.light.on = true; out.light.held = true; }
     // (ENG-W5D: while she tugs him off a cake the feast draws her at his back, w5FeastLook.ts: no second Dot)
     const sniff = this.w5?.feast?.sniffing;
-    if (sniff && sniff.t > 0.2) Object.assign(out.light, { on: true, held: true, x: this.player.x - sniff.dir * 34, y: this.player.y - 52 });
+    if (sniff && sniff.t > 0.2) Object.assign(out.light, { on: true, held: true, x: this.player.x - sniff.dir * SNIFF.at, y: this.player.y - 58 });
     // (3-5's lanterns: Dot will not come into the dark, she waits at the last lantern behind him, by the hum's own place rule)
     if (!out.light.on && this.lanternLit.length) {
       const at = placeOf(this.lanternLit, this.player.x, this.mode.travel === 'left' ? -1 : 1);
@@ -11694,6 +11695,12 @@ export class GameEngine {
         if (this.arriving || tipHeard(id, key)) return;
         markTipHeard(id, key);
         this.guide(text, seconds);
+      },
+      // (ENG-W5D: the feast's story lines, each by its speaker, seen on every help setting: GuideOpts.laid)
+      say: (key, text, who, seconds) => {
+        if (tipHeard(id, key)) return;
+        markTipHeard(id, key);
+        this.guide(text, seconds, { who, laid: true });
       },
       clearTip: () => this.clearGuide(),
       clearTipIf: (text) => {

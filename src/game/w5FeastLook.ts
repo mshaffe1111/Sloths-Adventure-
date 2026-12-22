@@ -1,12 +1,12 @@
 /**
  * w5FeastLook — draws the feast (ENG-W5D; w5Feast.ts has its rules and its state): the tablecloth and the cake it runs over, the icing on
  * its slopes, sugar cubes, cream, the jellies as they squash and swell, the cookies as they crack, crumble and fall, the sleeping beetles
- * on their breath, the cakes he sniffs with Dot pulling him back, the hanging ribbons, and the things standing far off on the table. Every
+ * on their breath, the cakes he sniffs, Dot pulling him back, the hanging ribbons, and the things standing far off on the table. Every
  * picture comes through one lookup (w5FeastArt.ts), so a painted frame drops in by name. Only what is in view is drawn.
  */
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
-import { drawFeast, FEAST_FRAMES, feastArtReady, type FeastFrame } from './w5FeastArt.ts';
+import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, type FeastFrame } from './w5FeastArt.ts';
 import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, jellyShape, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
 
 export interface FeastView { x0: number; x1: number; y0: number; y1: number }
@@ -116,7 +116,20 @@ function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, 
   }
   const on = timer !== undefined, u = on ? 1 - timer / 1.1 : 0;
   const shake = on ? Math.sin(t * 52) * (0.6 + 1.8 * u) : 0;
-  drawFeast(ctx, !on ? 'cookie' : u < COOKIE.second ? 'cookieCrack1' : 'cookieCrack2', x0 + shake, y0 + u * 3, COOKIE.w, COOKIE.h);
+  const n = !on ? 'cookie' : u < COOKIE.second ? 'cookieCrack1' : 'cookieCrack2';
+  if (!on || feastPic(n)?.painted) drawFeast(ctx, n, x0 + shake, y0 + u * 3, COOKIE.w, COOKIE.h);
+  else {
+    // (a stand-in has no painted cracks: it splits where he stands, its two pieces sagging apart, so it reads by its shape alone)
+    const cut = Number.isNaN(k.crack) ? 0 : k.crack, share = 0.5 + cut / COOKIE.w, open = 2 + 7 * u;
+    for (const d of [-1, 1] as const) {
+      const w = d < 0 ? share * COOKIE.w : (1 - share) * COOKIE.w;
+      ctx.save();
+      ctx.translate(d < 0 ? x0 : x0 + COOKIE.w, y0 + 16);
+      ctx.rotate(-d * (0.03 + 0.1 * u));
+      drawFeast(ctx, n, d < 0 ? shake : -w + open, -16, w - open, COOKIE.h, { u0: d < 0 ? 0 : share + open / COOKIE.w, u1: d < 0 ? share - open / COOKIE.w : 1 });
+      ctx.restore();
+    }
+  }
   if (!on || Number.isNaN(k.crack)) return;
   for (let i = 0; i < 5; i++) {
     // (each crumb falls from the crack over and over, each on its own beat)
@@ -128,7 +141,7 @@ function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, 
 }
 
 /** everything he may stand on or bump, behind him */
-export function drawFeastBack(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView, hero: { x: number; y: number } | null): void {
+export function drawFeastBack(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   const vis = (x: number, pad: number) => x > v.x0 - pad && x < v.x1 + pad;
   const { row: R, st } = f, t = st.t;
   for (const r of R.ribbons) {
@@ -177,9 +190,14 @@ export function drawFeastBack(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fe
     const [w, h] = FEAST_FRAMES[CAKES[s.take]];
     stood(ctx, CAKES[s.take], s.x, s.y + 3, w, h, { sx: 1 + j, sy: 1 - j });
   }
-  // DOT TUGS HIM BACK (a stand-in pose of her own painted frames): at his back, leaning away from the cake
-  if (sn && hero && sn.t > 0.2) {
-    const inn = Math.min(1, (sn.t - 0.2) / 0.25), x = hero.x - sn.dir * (34 + 30 * (1 - inn)), y = hero.y - 52 - 26 * (1 - inn);
-    drawDotFrame(ctx, sn.tug > 0 ? 'yelp' : 'flinch', x, y, SNIFF.dot, sn.dir, (sn.tug > 0 ? -0.35 : 0) - Math.sin(sn.t * 40) * 0.05 * sn.tug);
-  }
+}
+
+/** DOT TUGS HIM BACK, over him (her own painted frames, a stand-in for the painted tug): she darts to his back as he leans in, takes hold
+ *  and pulls away from the cake, leaning right back */
+export function drawFeastFront(ctx: CanvasRenderingContext2D, f: FeastPlay, hero: { x: number; y: number } | null): void {
+  const sn = f.sniffing;
+  if (!sn || !hero || sn.t <= 0.2) return;
+  const inn = Math.min(1, (sn.t - 0.2) / 0.25), pull = sn.tug > 0 ? 1 : 0;
+  const x = hero.x - sn.dir * (SNIFF.at + 34 * (1 - inn) + 6 * Math.sin(sn.t * 26) * pull), y = hero.y - 58 - 30 * (1 - inn);
+  drawDotFrame(ctx, pull ? 'yelp' : 'flinch', x, y, SNIFF.dot, sn.dir, -0.4 * pull);
 }

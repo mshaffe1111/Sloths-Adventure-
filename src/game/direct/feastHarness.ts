@@ -41,7 +41,7 @@ export function jellyToyLayout(_s: Setting): DirectLayout {
 
 export const HILL_ROW = {
   width: 3400, height: 1300, spawn: 160, exit: 3150, floor: 1000, hill: { x0: 850, x1: 2350 },
-  beetle: 1500, cream: [{ x0: 1240, x1: 1420 }, { x0: 1580, x1: 1800 }], second: 2060,
+  beetle: 1500, cream: [{ x0: 1200, x1: 1390 }, { x0: 1610, x1: 1830 }], second: 2060,
 } as const;
 export function hillToyLayout(_s: Setting): DirectLayout {
   const T = HILL_ROW, top = T.floor - 4 * CUBE.h, w = CUBE.w;

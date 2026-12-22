@@ -89,6 +89,7 @@ const SCENES = {
       if (!i) await h.shot('2-he-leans-in', () => feast(h));
       await until(h, [], () => (window.__engine().w5.feast.sniffing?.t ?? 9) > 0.62, undefined, 20);
       await h.shot(`3-dot-tugs-him-back${n}`, () => feast(h));
+      await h.step(500); await h.shot(`3b-the-line${n}`, () => feast(h));
     }
     await h.stand(R.r.x - 90, R.r.top, 1300); await h.shot('4-the-ribbon-from-its-ledge', () => feast(h));
     await h.read((r) => { const e = window.__engine(), p = e.player; Object.assign(p, { x: r.x, y: r.top + 220, vx: 0, vy: 0, grounded: false, climbing: true, climbingVineId: r.vineId }); }, R.r);
@@ -121,6 +122,8 @@ try {
     await page.close();
   }
   for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }]) {
+    // (ORIENT=upright or sideways: that one only, so the two can shoot at the same time from one server)
+    if (process.env.ORIENT && process.env.ORIENT !== orient.id) continue;
     const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await ctx.route(/script\.google\.com/, (r) => r.abort());
     if (setting === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
