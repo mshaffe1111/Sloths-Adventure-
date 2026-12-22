@@ -141,6 +141,8 @@ import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOW
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, MIST_LOOK, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
+import { ROOM } from './w5Rooms.ts'; // ENG-W5H
+const ROOM_GRACE = ROOM.grace; // ENG-W5H
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
 import { calmedLineUp, drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
@@ -4500,7 +4502,8 @@ export class GameEngine {
     if (this.tide?.on && this.tide.y - p.y < 260) danger = 1;
     const boss = this.boss && !this.boss.defeated ? Math.max(1, Math.min(3, this.boss.phase)) : 0;
     const exitItem = boss ? undefined : this.collectibles.find((c) => c.type === 'exit_totem' && !c.isLocked);
-    const exit = exitItem ? clamp01((900 - Math.abs(exitItem.x - p.x)) / 500) : 0;
+    // (ENG-W5H: and in a moonflower's light the piece fills in the same way, as far as the stare has him: w5Moon.ts)
+    const exit = Math.max(exitItem ? clamp01((900 - Math.abs(exitItem.x - p.x)) / 500) : 0, this.w5?.stare ?? 0);
     const room = this.kit?.inRoom ?? -1;
     const puzzle = room >= 0 && !this.kit!.solved(room) ? 1 : 0;
     // (a hum stage: the band's layers, and the recorded piece rests: adaptive.ts humBand)
@@ -6636,6 +6639,7 @@ export class GameEngine {
   private damagePlayer(amount: number, fromX?: number, hold = false) {
     const p = this.player;
     if (this.isGameOver || p.invincibleTimer > 0 || this.stompGrace > 0) return;
+    if (this.w5?.miss('hurt')) return; // ENG-W5H (in a one-screen room a hurt is a miss: back at its door, no heart)
 
     this.statHeartsLost += amount;
     p.hp = Math.max(0, p.hp - amount);
@@ -11696,6 +11700,12 @@ export class GameEngine {
       ate: () => {
         recordCake(id);
       },
+      // ── ENG-W5H ──
+      standing: this.standingOnId,
+      frame: (b) => this.pieceHost.frame(b),
+      place: (x, y, o) => this.roomPlace(x, y, o),
+      say: (text) => this.guide(text, 3.6, { who: 'Dot', laid: true }),
+      // ── /ENG-W5H ──
       sfx: (kind) => {
         if (sound.playPuzzle(kind)) return;
         if (kind === 'hum') sound.playVineGrab();
@@ -11711,6 +11721,40 @@ export class GameEngine {
     this.dragSpeed *= out.speed;
     if (p.grounded) this.windV += out.pull;
   }
+
+  // ── ENG-W5H ──
+  /** set him on his feet at (x, feet y) with nothing lost and nothing of the last try left on him: a one-screen room's door the frame he
+   *  misses (w5Rooms.ts), or its crowd's room and back (`cut`: the view goes there at once, the iris opening on it) */
+  private roomPlace(x: number, y: number, o: { cut?: boolean; facing: 1 | -1 }) {
+    const p = this.player;
+    Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, isVineSwinging: false, hanging: false, ducking: false, diving: false, facing: o.facing, jumpsLeft: 2, isDoubleJumping: false, somersaultAngle: 0, punching: false, kicking: false, bounce: undefined, swim: undefined, squashX: 0.8, squashY: 1.24 });
+    p.invincibleTimer = Math.max(p.invincibleTimer, 0.4);
+    this.letGoOfRope(0.2);
+    this.airDrive = newAirDrive();
+    this.glide.on = false;
+    this.glideOpen = 0;
+    this.atk = null;
+    this.atkQueue = null;
+    this.chainTimer = 0;
+    this.kickChain = 0;
+    this.coyoteTimer = 0;
+    this.jumpBufferTimer = 0;
+    this.launched = false;
+    this.airRide = 0;
+    this.standingOnId = -1;
+    this.leftFloorId = -1;
+    this.inputGrace = ROOM_GRACE;
+    this.graceMoves = this.input.moves;
+    this.dropPresses();
+    if (!o.cut) return;
+    this.irisOpen = IRIS_OPEN_SECS;
+    const fr = framing(this.viewCssW, this.viewCssH, this.camera.viewportWidth);
+    this.camera.x = this.camera.targetX = Math.max(0, x - this.camera.viewportWidth * FRAME.across);
+    this.camera.y = this.camera.targetY = Math.max(0, y - this.camera.viewportHeight * travelFeet(fr.feetAt, towerLead(this.currentStage, this.mode)));
+    this.camCut = true;
+    this.camAnchorY = NaN;
+  }
+  // ── /ENG-W5H ──
 
   /** THE FERNS at the stage's start (fernPiece.ts): a run a fern, each right fern's thing found by its id, every cover shown */
   private startFerns() {

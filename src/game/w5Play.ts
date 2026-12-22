@@ -16,6 +16,12 @@ import {
 } from './w5Kit.ts';
 import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { WALL_H } from './physics.ts';
+// ── ENG-W5H ──
+import { W5Moon } from './w5Moon.ts';
+import { drawMoonBack, drawMoonFront, warmMoonArt } from './w5MoonLook.ts';
+import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
+import { drawCrowd, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
+// ── /ENG-W5H ──
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
 import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_SEQ } from './flickerAnimData.ts';
@@ -69,6 +75,16 @@ export interface W5Host {
   rescue?(): void;
   /** a cake was eaten (World 5's cake record) */
   ate?(): void;
+  // ── ENG-W5H ──
+  /** the platform he stands on (-1 none) */
+  standing?: number;
+  /** keep this box in the view this step (the engine's own framing, eased) */
+  frame?(box: { x0: number; y0: number; x1: number; y1: number }): void;
+  /** set him on his feet here with nothing lost, everything a try leaves behind gone; `cut`: the view goes there at once */
+  place?(x: number, y: number, o: { cut?: boolean; facing: 1 | -1 }): void;
+  /** a line of the level's own (Dot's, as the crowd runs) */
+  say?(text: string): void;
+  // ── /ENG-W5H ──
 }
 
 /** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */
@@ -228,6 +244,14 @@ export class W5Play {
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
     this.placeTrolleys();
+    // ── ENG-W5H ──
+    this.moon = w5.moons?.length ? new W5Moon(w5.moons, platforms) : null;
+    this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
+    if (this.moon) {
+      this.roomPieces.push(this.moon);
+      warmMoonArt();
+    }
+    // ── /ENG-W5H ──
   }
 
   /** each trolley's body and seat platforms where its state has them (home: not solid, out of his lane; the seat a floor only when out) */
@@ -244,6 +268,84 @@ export class W5Play {
       }
     });
   }
+
+  // ── ENG-W5H ── the moon steps (w5Moon.ts) and the one-screen rooms (w5Rooms.ts)
+  readonly moon: W5Moon | null;
+  readonly rooms: W5Rooms | null;
+  /** every piece a room can start again (w5Rooms.ts RoomPiece: `restartRoom(box, t)`): a lane adds its own here, one line in the constructor */
+  readonly roomPieces: RoomPiece[] = [];
+  private moonTold = false;
+
+  /** a piece or a hurt that would cost him, said to the room he is in: true when a room took it as a miss (then it costs nothing) */
+  miss(why: MissWhy): boolean {
+    return this.rooms?.miss(why) ?? false;
+  }
+  /** how far the stare has him (0..1): the music fills in with it (engine.ts musicState) */
+  get stare(): number {
+    return this.moon?.stare ?? 0;
+  }
+
+  private stepW5H(dt: number, h: W5Host): void {
+    const p = h.player, rooms = this.rooms, moon = this.moon;
+    if (rooms) {
+      const seated = this.soft.phase === 'sink' || this.soft.phase === 'held';
+      rooms.step(dt, {
+        player: p, t: h.t, platforms: h.platforms, held: this.soft.phase === 'held', sat: this.soft.phase !== 'free', poke: !!h.poke,
+        place: (x, y, o) => {
+          this.calm();
+          if (seated) this.dropSeatCard(h);
+          h.place?.(x, y, o);
+          this.last = { x, y };
+        },
+        frame: (b) => h.frame?.(b),
+        restart: (b: RoomBox) => { for (const q of this.roomPieces) q.restartRoom(b, h.t); },
+        say: (text) => h.say?.(text),
+        sfx: (k) => h.sfx(k),
+      });
+      if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, 3.6);
+    }
+    if (!moon) return;
+    moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k) });
+    if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && Math.abs(m.y - p.y) < 420)) {
+      this.moonTold = true;
+      h.tip(said(W5_TEACH.moon), W5_TEACH.moon, 4);
+    }
+    // (THE STARE: the view opens a little about him, eased with it; a room holds its own view)
+    if (moon.stare > 0 && !(rooms && (rooms.at >= 0 || rooms.playing))) {
+      const k = moon.stare * moon.stare * (3 - 2 * moon.stare);
+      h.frame?.({ x0: p.x - 30 - 194 * k, x1: p.x + 30 + 194 * k, y0: p.y - 95 - 385 * k, y1: p.y + 12 });
+    }
+  }
+
+  private dropSeatCard(h: W5Host): void {
+    this.pendingTip = this.pendingTip?.text === W5_TEACH.sat ? null : this.pendingTip;
+    h.clearTipIf?.(W5_TEACH.sat);
+  }
+
+  /** he sits on a petal: it carries him; as it goes he is set down on the bark under it (or, with none, popped to the nearest place that
+   *  stays); and a pop never throws him off into the drop: it sets him down on a step that will be there (w5Moon.ts landing) */
+  private seatOnPetal(h: W5Host, popped: boolean): void {
+    const st = this.seat, at = st && this.moon?.petalStep(st.span.x0);
+    if (!st || !at) return;
+    const p = h.player, s = this.soft;
+    if (s.phase === 'sink' || s.phase === 'held') {
+      if (!at.petal.broken) st.y = st.span.y = at.petal.y;
+      else if (at.bark && !at.bark.broken) {
+        Object.assign(s, newSoft(), { droop: 0.6 });
+        Object.assign(p, { y: at.bark.y, vx: 0, vy: 0, grounded: true });
+        this.seat = null;
+        this.dropSeatCard(h);
+      } else {
+        Object.assign(s, { phase: 'pop', t: 0 });
+        popped = true;
+      }
+    }
+    if (popped && this.seat) {
+      const to = this.moon!.landing(at, h.platforms, SOFT.pop + 0.4);
+      st.land = { x: to.x, y: to.y };
+    }
+  }
+  // ── /ENG-W5H ──
 
   /** the shy orchids, for the tests and the stills: how open each is (1 open .. 0 closed) */
   get shyView(): ReadonlyArray<{ open: number; shut: boolean }> {
@@ -318,7 +420,7 @@ export class W5Play {
   }
   /** a soft seat has him (sinking in, held, or popping off): his thumb is not his (engine.ts w5Controls) */
   get held(): boolean {
-    return this.soft.phase !== 'free';
+    return this.soft.phase !== 'free' || !!this.rooms?.playing; // (ENG-W5H: nor while every try runs at once)
   }
   /** the soft rule's state, for the tests, the bots and his sleepy frames (heroSprite.ts): his droop, and the seat's phase and time */
   get softNow(): Readonly<SoftState> {
@@ -421,6 +523,8 @@ export class W5Play {
     });
     this.placeTrolleys();
 
+    if (this.moon || this.rooms) this.stepW5H(dt, h); // ENG-W5H (before the soft rule: the petals are where the breath has them)
+
     // SOFT GROUND (the world's rule, w5Kit.ts SOFT): soft droops his eyes; stopped on it, he sits, held in silk until he wiggles free
     if (h.steer !== 0 || !p.grounded) this.moved = true;
     const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), ...chairSeats];
@@ -451,6 +555,7 @@ export class W5Play {
       h.sfx('pop');
       if (r.popped === 'wiggle') this.silkShed++;
     }
+    if (this.moon) this.seatOnPetal(h, !!r.popped); // ENG-W5H
     const st = this.seat;
     if (st && (r.s.phase === 'sink' || r.s.phase === 'held')) {
       Object.assign(p, { x: st.x, y: st.y, vx: 0, vy: 0, grounded: true, ducking: false });
@@ -728,6 +833,8 @@ export class W5Play {
   drawBack(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number }) {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
+    if (this.moon) drawMoonBack(ctx, this.moon, t, this.viewH(view)); // ENG-W5H
+    if (this.rooms) drawRoomsBack(ctx, this.rooms, this.viewH(view)); // ENG-W5H
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
@@ -813,6 +920,12 @@ export class W5Play {
       drawCake(ctx, c.x, c.y + Math.sin(t * 3 + c.x * 0.02) * 3, 34, t, true, true);
     });
     this.drawFreed(ctx, t, vis);
+    if (this.rooms?.crowd) drawCrowd(ctx, this.rooms, t); // ENG-W5H
+  }
+  /** ENG-W5H: the view with its height (drawBack is given only its sides: the last height drawFront had) */
+  private viewY = { y0: -1e6, y1: 1e6 };
+  private viewH(view: { x0: number; x1: number }): { x0: number; x1: number; y0: number; y1: number } {
+    return { ...view, ...this.viewY };
   }
 
   /** over Pokey: the silk creeping up him, the spiders' marks, the card when he is at the table, a flying tray, the falling petals */
@@ -820,6 +933,11 @@ export class W5Play {
   drawFront(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0: number; y1: number; zoom?: number; hud?: number }) {
     const w5 = this.w5;
     const p = this.player;
+    // ── ENG-W5H ──
+    this.viewY = { y0: view.y0 - 60, y1: view.y1 + 60 };
+    if (this.moon && p) drawMoonFront(ctx, this.moon, t, view, p);
+    if (this.rooms) drawRoomsFront(ctx, this.rooms, t);
+    // ── /ENG-W5H ──
     for (const d of w5.decor ?? []) if (d.front && d.x > view.x0 - d.w && d.x < view.x1 + d.w) this.decor(ctx, d, t);
     // (on a trolley's seat the silk's pale splat under his feet is not drawn: it stuck out past the cushion into the air, the lead 12-21;
     //  Pokey's painted sleepy frames replace that look later)

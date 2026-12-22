@@ -78,6 +78,10 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'w5.stump': 'stump',
   'w5.trolley': 'trolley',
   'w5.bloom': 'bloom',
+  // ── ENG-W5H ──
+  'w5.moon': 'moonflower',
+  'w5.room': 'room',
+  // ── /ENG-W5H ──
   'w5.chair': 'chair',
   'hint.5-2.rules': 'chair',
   'w5.cake': 'cake',
