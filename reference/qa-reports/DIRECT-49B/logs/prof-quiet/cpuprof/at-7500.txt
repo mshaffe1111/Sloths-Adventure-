@@ -1,0 +1,60 @@
+CPU profile over 10234.3 ms (self time, top 40: ms, %):
+      5411  52.9%  restore (native)
+    3433.1  33.5%  setTransform (native)
+     923.9     9%  (program) (native)
+      56.4   0.6%  drawImage (native)
+      34.4   0.3%  (garbage collector) (native)
+      33.8   0.3%  update /src/game/engine.ts
+      18.1   0.2%  tick /src/components/dot/DotGuide.tsx
+      17.2   0.2%  P.update (native)
+      15.9   0.2%  renderSpire /src/game/engine.ts
+      15.3   0.1%  save (native)
+      10.8   0.1%  at /src/game/spire/spire.ts
+       9.4   0.1%  (idle) (native)
+       8.8   0.1%  render /src/game/engine.ts
+         7   0.1%  setFrame /src/components/dot/DotGuide.tsx
+       6.8   0.1%  resizeCanvas /src/game/engine.ts
+       6.4   0.1%  drawLedges /src/game/spire/spireArt.ts
+       6.4   0.1%  updateCamera /src/game/engine.ts
+       5.5   0.1%  getContext (native)
+       4.6     0%  getGamepads (native)
+       4.3     0%  shearStamp /src/game/spire/spireArt.ts
+       3.8     0%  drawStrip /src/game/scenery.ts
+       3.7     0%  requestAnimationFrame (native)
+       3.7     0%  drawFitted /src/game/scenery.ts
+       3.5     0%  (anon) /src/components/TouchController.tsx
+       3.4     0%  P.render (native)
+       3.3     0%  renderScenery /src/game/scenery.ts
+       3.2     0%  drawStandard /src/game/heroSprite.ts
+       3.2     0%  drawHeroSprite /src/game/heroSprite.ts
+         3     0%  GameEngine.loop /src/game/engine.ts
+         3     0%  renderWorldObjects /src/game/terrain.ts
+       2.9     0%  isHeldSheet /src/game/heldSheet.ts
+       2.8     0%  stampRound /src/game/spire/spireArt.ts
+       2.8     0%  wayDodgeOn /src/game/engine.ts
+       2.6     0%  getBoundingClientRect (native)
+       2.6     0%  heroClipsLive /src/game/heroClips.ts
+       2.5     0%  (anon) /src/game/w4Play.ts
+       2.5     0%  planThin /src/game/platformPlan.ts
+       2.5     0%  guideView /src/game/engine.ts
+       2.5     0%  ellipse (native)
+       2.5     0%  fillRect (native)
+native canvas calls by their caller (ms, %):
+      5410  52.9%  restore <- drawStandard src/game/heroSprite.ts:404
+      36.9   0.4%  drawImage <- shearStamp src/game/spire/spireArt.ts:217
+      11.2   0.1%  save <- render src/game/engine.ts:9259
+       9.2   0.1%  drawImage <- drawFitted src/game/scenery.ts:2040
+       7.5   0.1%  drawImage <- drawFallBodies src/game/w4FallsArt.ts:194
+       2.6     0%  save <- begin src/game/spire/spireCtx.ts:52
+       2.5     0%  fillRect <- renderSpire src/game/engine.ts:10099
+       2.3     0%  clip <- clipOutsideRock src/game/spire/spireArt.ts:300
+       1.5     0%  drawImage <- mistDrift src/game/scenery.ts:1485
+       1.4     0%  drawImage <- drawSheet src/game/sheetBake.ts:82
+       0.7     0%  restore <- renderSpire src/game/engine.ts:10099
+       0.7     0%  fill <- drawStandard src/game/heroSprite.ts:404
+       0.6     0%  save <- mistDrift src/game/scenery.ts:1485
+       0.4     0%  save <- drawStandard src/game/heroSprite.ts:404
+       0.3     0%  save <- drawFallBodies src/game/w4FallsArt.ts:194
+       0.3     0%  restore <- end src/game/spire/spireCtx.ts:64
+       0.3     0%  save <- renderSpire src/game/engine.ts:10099
+SPIREPROF 4-9-412x915-x1-q0-at7500_1860-prof card=false frames=204 fps=20.32 work p50=41.7 p95=58 max=83.5 draw p95=57.4 gaps>50=79 worstGap=77 quality=0 hero={"x":7500,"y":2130,"zoom":0.9363636363636364}

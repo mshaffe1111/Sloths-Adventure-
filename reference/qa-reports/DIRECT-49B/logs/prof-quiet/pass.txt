@@ -1,0 +1,43 @@
+# 7:14 PM load 0.93 5.54 6.99 [head] 4-3 walk
+SPIREPROF 4-3-412x915-x1-q0 card=false frames=903 fps=29.4 work p50=16.8 p95=23.1 max=47.7 draw p95=22.7 gaps>50=16 worstGap=71.3 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+# 7:15 PM load 2.12 5.17 6.78 [head] 4-9 walk
+SPIREPROF 4-9-412x915-x1-q0 card=false frames=884 fps=28.61 work p50=30.6 p95=38.2 max=62.8 draw p95=37.7 gaps>50=8 worstGap=65.6 quality=0 hero={"x":1721,"y":2400,"zoom":0.9363636363636364}
+# 7:16 PM load 2.04 4.77 6.58 [ctl] 4-9 walk
+SPIREPROF 4-9-412x915-x1-q0 frames=891 fps=28.81 work p50=24.2 p95=35.2 max=51.9 draw p95=34.8 gaps>50=15 worstGap=64.6 quality=0 hero={"x":1721,"y":2400,"zoom":0.9363636363636364}
+# 7:16 PM load 1.85 4.33 6.33 [head] 4-3 walk
+SPIREPROF 4-3-412x915-x1-q0 card=false frames=860 fps=27.71 work p50=17.3 p95=26.3 max=45.8 draw p95=25.9 gaps>50=49 worstGap=73.1 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+# 7:17 PM load 1.93 4.04 6.14 [head] 4-9 walk
+SPIREPROF 4-9-412x915-x1-q0 card=false frames=906 fps=29.46 work p50=29.6 p95=35.3 max=44.7 draw p95=34.9 gaps>50=3 worstGap=63 quality=0 hero={"x":1721,"y":2377,"zoom":0.9363636363636364}
+# 7:18 PM load 1.66 3.72 5.94 [ctl] 4-9 walk
+SPIREPROF 4-9-412x915-x1-q0 frames=897 fps=29.11 work p50=23.8 p95=32.8 max=46.2 draw p95=32.5 gaps>50=21 worstGap=67.7 quality=0 hero={"x":1721,"y":2400,"zoom":0.9363636363636364}
+# 7:19 PM load 1.87 3.51 5.77 [head] 4-3 walk
+SPIREPROF 4-3-412x915-x1-q0 card=false frames=906 fps=29.4 work p50=16.8 p95=22.7 max=55.2 draw p95=22.4 gaps>50=11 worstGap=84.7 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+# 7:19 PM load 1.74 3.29 5.60 [head] 4-9 walk
+SPIREPROF 4-9-412x915-x1-q0 card=false frames=901 fps=29.23 work p50=30.3 p95=34.9 max=43.8 draw p95=34.4 gaps>50=3 worstGap=53.2 quality=0 hero={"x":1721,"y":2400,"zoom":0.9363636363636364}
+# 7:20 PM load 2.14 3.23 5.47 [ctl] 4-9 walk
+SPIREPROF 4-9-412x915-x1-q0 frames=866 fps=27.97 work p50=24.8 p95=35.9 max=58.1 draw p95=34.9 gaps>50=29 worstGap=66.2 quality=0 hero={"x":1721,"y":2400,"zoom":0.9363636363636364}
+# 7:21 PM load 2.10 3.09 5.33 [head] 4-9 1100:2400
+SPIREPROF 4-9-412x915-x1-q0-at1100_2400 card=false frames=271 fps=27.02 work p50=33.4 p95=36.6 max=45.3 draw p95=36.2 gaps>50=0 worstGap=50 quality=0 hero={"x":1100,"y":2400,"zoom":0.9363636363636364}
+# 7:21 PM load 2.33 3.08 5.27 [ctl] 4-9 1100:2400
+SPIREPROF 4-9-412x915-x1-q0-at1100_2400 frames=220 fps=21.89 work p50=37.5 p95=40.2 max=48.4 draw p95=39.6 gaps>50=10 worstGap=56.1 quality=0 hero={"x":1100,"y":2400,"zoom":0.9363636363636364}
+# 7:21 PM load 2.08 2.96 5.17 [head] 4-9 7500:1860
+SPIREPROF 4-9-412x915-x1-q0-at7500_1860 card=false frames=264 fps=26.27 work p50=34.7 p95=37.8 max=44.3 draw p95=37.2 gaps>50=0 worstGap=48.3 quality=0 hero={"x":7500,"y":2130,"zoom":0.9363636363636364}
+# 7:22 PM load 1.83 2.83 5.07 [ctl] 4-9 7500:1860
+SPIREPROF 4-9-412x915-x1-q0-at7500_1860 frames=227 fps=22.66 work p50=34.6 p95=38.8 max=42.7 draw p95=38.3 gaps>50=12 worstGap=54.6 quality=0 hero={"x":7500,"y":2130,"zoom":0.9363636363636364}
+# 7:22 PM load 1.54 2.68 4.96 [head] 4-9 15000:1590
+SPIREPROF 4-9-412x915-x1-q0-at15000_1590 card=false frames=299 fps=29.84 work p50=30.8 p95=32.8 max=40.6 draw p95=32.5 gaps>50=0 worstGap=49.1 quality=0 hero={"x":15000,"y":1860,"zoom":0.7030716723549488}
+# 7:23 PM load 1.62 2.62 4.89 [ctl] 4-9 15000:1590
+SPIREPROF 4-9-412x915-x1-q0-at15000_1590 frames=289 fps=28.77 work p50=26.8 p95=29.1 max=31.7 draw p95=28.7 gaps>50=0 worstGap=49.4 quality=0 hero={"x":15000,"y":1860,"zoom":0.7030716723549488}
+# 7:23 PM load 1.93 2.63 4.83 [head] 4-9 27500:1050
+SPIREPROF 4-9-412x915-x1-q0-at27500_1050 card=false frames=272 fps=27.1 work p50=33.9 p95=37.1 max=43.4 draw p95=36.8 gaps>50=0 worstGap=46.1 quality=0 hero={"x":27500,"y":1050,"zoom":0.9363636363636364}
+# 7:23 PM load 1.92 2.58 4.76 [ctl] 4-9 27500:1050
+SPIREPROF 4-9-412x915-x1-q0-at27500_1050 frames=227 fps=22.63 work p50=33.5 p95=38.3 max=43.2 draw p95=37.7 gaps>50=11 worstGap=56.5 quality=0 hero={"x":27500,"y":1050,"zoom":0.9363636363636364}
+# 7:24 PM load 1.80 2.50 4.67 [head] 4-9 35200:780
+SPIREPROF 4-9-412x915-x1-q0-at35200_780 card=false frames=237 fps=23.62 work p50=30.4 p95=35.9 max=42.1 draw p95=35.4 gaps>50=59 worstGap=69 quality=0 hero={"x":35200,"y":780,"zoom":0.9363636363636364}
+# 7:24 PM load 2.72 2.69 4.68 [ctl] 4-9 35200:780
+SPIREPROF 4-9-412x915-x1-q0-at35200_780 frames=252 fps=25.1 work p50=24.3 p95=27.9 max=125 draw p95=27.5 gaps>50=54 worstGap=154.3 quality=0 hero={"x":35200,"y":780,"zoom":0.9363636363636364}
+# 7:25 PM load 2.26 2.59 4.59 [head] 4-9 35800:510
+SPIREPROF 4-9-412x915-x1-q0-at35800_510 card=false frames=263 fps=26.23 work p50=24.4 p95=29.2 max=35.1 draw p95=28.7 gaps>50=3 worstGap=52.6 quality=0 hero={"x":35800,"y":510,"zoom":0.9363636363636364}
+# 7:25 PM load 1.98 2.49 4.50 [ctl] 4-9 35800:510
+SPIREPROF 4-9-412x915-x1-q0-at35800_510 frames=266 fps=26.57 work p50=18.3 p95=23 max=31.2 draw p95=22.4 gaps>50=2 worstGap=52.7 quality=0 hero={"x":35800,"y":510,"zoom":0.9363636363636364}
+QUIET PASS DONE 7:26 PM
