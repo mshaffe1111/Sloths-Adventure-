@@ -1197,7 +1197,7 @@ class DotShadow {
         this.prevJR = jr;
         this.struggle.otherMove();
       }
-      this.help(this.struggle.step(DT * 1000, v.px, v.py, v.flags));
+      this.help(this.struggle.step(DT * 1000, v.px, v.py, v.flags, v.swinging));
     }
     this.prevLives = v.lives;
     const danger = !v.flight && (inDanger(v) || v.boss || v.chase);

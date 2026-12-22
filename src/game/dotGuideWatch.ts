@@ -212,9 +212,10 @@ export class StruggleWatch {
    * A frame of play: is he getting anywhere? Stuck is going back and forth with no progress (STRUGGLE.turns turns of direction), never
    * time alone: a player standing still to think is not stuck (DOT-11). A NEW FLAG is progress too, and his best counts from it (`flags`:
    * how many he has reached): a level may turn back or come down, and "further right or higher" alone called him stuck all the way up 5-4's
-   * tower, whose way goes back left (DIRECT-54, 12-22)
+   * tower, whose way goes back left (DIRECT-54, 12-22). `swinging`: on a liana the vine goes back and forth, not he: waiting on 5-4's for the
+   * leaf to open, as he should, was six turns in 9 s. None is counted there; those he made on his own feet are kept
    */
-  step(dtMs: number, x: number, y: number, flags = 0): StruggleHelp | null {
+  step(dtMs: number, x: number, y: number, flags = 0, swinging = false): StruggleHelp | null {
     this.clock += dtMs;
     if (flags !== this.flags) {
       const more = flags > this.flags;
@@ -229,6 +230,11 @@ export class StruggleWatch {
       this.bestX = Math.max(this.bestX, x);
       this.bestY = Math.min(this.bestY, y);
       this.turns = 0;
+      return null;
+    }
+    if (swinging) {
+      this.dir = 0;
+      this.turnX = x;
       return null;
     }
     if (Number.isNaN(this.turnX)) this.turnX = x;
