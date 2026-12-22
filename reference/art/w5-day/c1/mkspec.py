@@ -70,13 +70,13 @@ gen('ribbon', 'one long satin ribbon hanging straight down, a neat big bow at th
 gen('cloth', 'the side of a giant cream linen tablecloth hanging down from a perfectly straight level flat table edge that runs the whole width at the '
     'top, even gentle straight vertical folds, plain linen in the middle, and along the bottom a band of rose and lilac orchid embroidery and an '
     'even scalloped lace hem', 1024, 640, 'table legs, plates, cups, curtain rod, curtain, chairs, wood')
-HAZE = (', solid and opaque, all one pale bluish lilac like something far away in mist, soft flat tones with very little contrast, no bright highlights, not see-through')
-gen('farfork', 'one giant ornate dessert fork standing perfectly upright like a tall tower, prongs at the top' + HAZE, 448, 1536, 'spoon, knife, hand, food, plate', seeds=(11, 23))
-gen('farspoon', 'one giant ornate teaspoon standing perfectly upright like a tall tower, the round bowl at the top' + HAZE, 448, 1536, 'fork, knife, hand, food, plate', seeds=(11, 23))
-gen('farteapot', 'one giant round china teapot standing like a castle, a curved spout and a domed lid' + HAZE, 1024, 832, 'cups, steam, table, hand', seeds=(11, 23))
-gen('farcup', 'one giant round china teacup on its saucer standing like a tower, one curled handle' + HAZE, 896, 704, 'steam, tea spilling, spoon, table, hand', seeds=(11, 23))
-gen('farcakes', 'one giant stack of three round cakes, each smaller than the one below, standing like a far-off castle' + HAZE, 896, 832,
-    'candles, plate, table, hand, cherries, bright colours', seeds=(11, 23))
+PLAIN = ', painted solid in its own plain natural colours, simple big shapes with little small detail, not see-through'  # (the game tints the far layer itself, ENG-W5D 24902ea51)
+gen('farfork', 'one giant ornate silver dessert fork standing perfectly upright like a tall tower, prongs at the top' + PLAIN, 448, 1536, 'spoon, knife, hand, food, plate', seeds=(11, 23))
+gen('farspoon', 'one giant ornate silver teaspoon standing perfectly upright like a tall tower, the round bowl at the top' + PLAIN, 448, 1536, 'fork, knife, hand, food, plate', seeds=(11, 23))
+gen('farteapot', 'one giant round cream china teapot with painted lilac orchids standing like a castle, a curved spout and a domed lid' + PLAIN, 1024, 832, 'cups, steam, table, hand', seeds=(11, 23))
+gen('farcup', 'one giant round cream china teacup with painted lilac orchids on its saucer standing like a tower, one curled handle' + PLAIN, 896, 704, 'steam, tea spilling, spoon, table, hand', seeds=(11, 23))
+gen('farcakes', 'one giant stack of three round cakes with rose and cream icing, each smaller than the one below, standing like a far-off castle' + PLAIN, 896, 832,
+    'candles, plate, table, hand, mist, haze, blue', seeds=(11, 23))
 # 5-1's last thing (the lead, 12-22)
 gen('broadstump', 'one very low and very wide old cut tree stump, more than six times as wide as it is tall, a long perfectly level flat cut top edge, warm brown '
     'bark with deep grooves, thick roots spreading out low at both ends, warm golden afternoon light on its top, hard and solid', 1536, 384,
