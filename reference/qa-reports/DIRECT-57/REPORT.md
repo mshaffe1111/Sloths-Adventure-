@@ -1,7 +1,18 @@
 # DIRECT-57: 5-7 "Just for a Minute"
 
-**State, 12-22, 3:29 PM ET: J6.1.** The lead played J6 to the top and asked for one cure: the long walk back after a miss at the crux. It is in, on J6 (`edf699622`), in the commit this report comes with. The sections below "J6.1" describe the J6 version (`af2672a8e`).
-**Next step:** ENG-W5JOIN takes this head for J6.1; the lead plays kid seed 2 on it. ENG-LAIRDRAW measures frame time; if it is still over 1.2x it is an engine job (the lead).
+**State, 12-22, 3:50 PM ET: stopped at the lead's word (usage).** 5-7 is `a6a60c8f63f16fc12b48096461544df7413732ee`, accepted for J6.1. No level or tool file has changed since. The sections below "J6.1" describe the J6 version (`af2672a8e`).
+**Next step, if release B still wants it:** the harder ending below. Start from its last bullet.
+
+## Open
+1. **The harder ending (the lead, for release B): NOT DONE.** Wanted by touch over 40 seeds: kid 3, adult 1, nobody helped on, the hardest place after 75%, a miss at most 12 s back, Easy untouched. Now: kid median 1 (average 1.4), adult 1, one kid of 40 helped on. Tried on `const TOP` in `level57.ts` (lip, bough from, bough to, next bough), all put back:
+   - The length of the first leap hardly matters: 212 to 240 px gave the same count. At 254 px the bots' whole plan broke.
+   - The width of the bough between is the lever: 46 px or more does nothing; 42 px or less makes the second leap fail over and over (at 42 px, 29 of 48 plays were helped on). I found no width between that gives kid 3 with nobody helped on.
+   - So more tries need more places to miss, not a harder one: the next thing to try is a third leap. It would cost the view of the door from the lip, which the lead wants kept.
+2. **The bough between must not crumble.** A broken bough grows back only after 30 s and off his screen (`regrow.ts`, `engine.ts:3782`), and there it stays in view: one miss would leave him no way on.
+3. **A bough under storey 5's high road: not built, and I advise against it.** I named that road by mistake; the 58 s was storey 10's second leap, now cured. In 280 plays on J6's bots two drops there cost 11 and 16 s. A bough there would hang within a jump of storey 4's net and let him skip a storey.
+4. **Frame time** on J6 with the light in two pictures: ENG-LAIRDRAW measures.
+5. **Not run on this head:** the unit suite, the lock, drawcheck.
+6. `STAGE_SECONDS` for 5-7 in `protoStage.ts` should be 150 (given to ENG-W5JOIN).
 
 ## J6.1: the way back from the crux
 An overshoot at storey 10's second leap glided past the left end of storey 9's road and fell under the leaves. Now the leap stands 170 px further right, the road reaches 60 px further left and ends 60 px higher, and the vine up stands by the crux's start. The second leap's own numbers are unchanged; the first is 15 px shorter than J6's, because J6's newer bots missed it three times running.
