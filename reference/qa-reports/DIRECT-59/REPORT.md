@@ -1,5 +1,46 @@
 # DIRECT-59: 5-9 "Table for One" (stopped 12-22, 3:47 PM ET, on the lead's word: the week's usage)
 
+## EVENING, 12-22, 5:41 to 6:02 PM ET (stopped again on the lead's word; this part is newer than all below it)
+
+On release B's base 4cda5837c3b77f0f2be644f528e6e62d23e96acf, merged. NOT in any join yet.
+
+**Changed (level data only)**
+- Room 7 on Easy: a second petal between the first and the door. What cost the kid was the one 166 px climb off a single petal. Normal is the same.
+- Room 13 on Easy: the petal stands at 140 across, 240 up. Nearer, he waited for its light on the third leaf until that folded under him: one fall in every run.
+- The last walk: one polite chair between his table and the shrine, on BOTH settings (Normal had 4.6 s there too). Walked by, it only bows; whoever stops with his back to it is
+  asked to sit. If the lead wants it on Easy only, it is one row in level59.ts, `one-more`.
+- Room 10's bank: its ledge and the landing after it are one floor, and room 9's floor and room 10's near floor are one floor. The straight seam and the small dark square are gone
+  (evening/upright.jpg, evening/sideways.jpg).
+- Petals on every landing: 16 on Normal, 15 on Easy. The longest stretch without one is 1,230 px (it was 3,700 from x 3,090; petals.test's line is 2,080).
+
+**The 68 s question: THE PLAYS ARE RIGHT, THE TEST'S ESTIMATE IS WRONG.** In the real engine on Normal, to the shrine: adult 134.9 to 182.7 s, middle one 149.7 (seeds 1 to 6), kid 191.8 to
+244.6, middle one 209.5. The model says typical 68, fast 57: it times the way walked and knows nothing of a room's waits (the light, the butler's rest, the leaves, the chair) or its
+tries. Logs: logs/bar-one-more-normal.txt, bar-evening-normal-1-3.txt. The bar must not come down; the model needs the rooms (stageTime.ts, ENG-W5JOIN's).
+
+**Checked**
+| what | layout | result |
+|---|---|---|
+| bar seeds 1 to 6 | before the petals and the joined floor of 9 and 10 | 24 of 24 to the shrine, no lifts, no lives. Falls and misses a run: kid Normal 3.17, adult Normal 2.67, kid Easy 0.67, adult Easy 0 |
+| bar seeds 1 to 3 | final | 12 of 12, no lifts, no lives: 3.33, 2.67, 0.33, 0 |
+| ENG-WATCH3's levelcost, seeds 1 to 12 | before the chair and the joined floors | kid Easy 0 (0 to 2), target 0 to 1; kid Normal 4.5 and adult 3, "OK" by its table |
+| level check, pickups | final | 0 errors on both |
+| directLevel59 | final | 6 of 6; tsc clean |
+
+**Left, in order**
+1. levelcost again on the final layout: does the chair end the 6.2 s run (Easy) and the 4.6 s one (Normal)? By the tool's rules it should; not run. The opening, x 163 to 993, is 3.3 s
+   and 822 px with nothing in it (the line is 700).
+2. petals.test itself on the final layout (its own numbers pass, the test was not run again), World 5's test files, the drawcheck.
+3. Both tapes, Normal and Easy, up and sideways: every tape in tapes/ is for an older layout now.
+4. The late cards, and "No post, no door. It's back to the first one.": measure again, ENG-W5T's room cards are in this base (roomLines).
+5. The crux is room 10, 65% through; levelcost says "not in the last third".
+6. Room 10 took the adult a fall in every Normal run. Accepted by the lead, but look whether it is always the same one.
+7. Rough in my own stills: right of room 7, sideways, the taught leap's stepped floor shows two straight upright cuts in its earth. Same cure as room 10's.
+8. ENG-W5JOIN has the drawing breach at x 6,715.
+
+---
+
+# The afternoon (to 3:47 PM); its open items 1, 2, 3, 5 and 6 are done above
+
 **Where it stands.** The level is built and the lead accepted it on Normal. Its layout is the one of 7808671b63f1774f5f5a97cf37107dd27ea16213, in J6. For J6.1 the
 hash is 3f987f3f546a9ca82a56f75aa9f9f6fc22f24201: the same layout, and the old 5-9's tests moved to a toy. Later commits on this branch hold evidence, this
 report and one more tape only. Easy is still too hard, and the open list below is not started unless it says so.
