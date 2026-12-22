@@ -1,10 +1,10 @@
 # DIRECT-57: 5-7 "Just for a Minute"
 
-**State, 12-22, 3:31 PM ET: J6.1.** The lead played J6 to the top and asked for one cure: the long walk back after a miss at the crux. It is in, on J6 (`edf699622`), in the commit this report comes with. The sections below "J6.1" describe the J6 version (`af2672a8e`).
+**State, 12-22, 3:29 PM ET: J6.1.** The lead played J6 to the top and asked for one cure: the long walk back after a miss at the crux. It is in, on J6 (`edf699622`), in the commit this report comes with. The sections below "J6.1" describe the J6 version (`af2672a8e`).
 **Next step:** ENG-W5JOIN takes this head for J6.1; the lead plays kid seed 2 on it. ENG-LAIRDRAW measures frame time; if it is still over 1.2x it is an engine job (the lead).
 
 ## J6.1: the way back from the crux
-An overshoot at storey 10's second leap glided past the left end of storey 9's road and fell under the leaves. Now the leap stands 170 px further right, the road reaches 60 px further left and ends 60 px higher, and the vine up stands by the crux's start. The second leap's own numbers are unchanged; the first is 7 px shorter than J6's, because J6's newer bots missed it three times running.
+An overshoot at storey 10's second leap glided past the left end of storey 9's road and fell under the leaves. Now the leap stands 170 px further right, the road reaches 60 px further left and ends 60 px higher, and the vine up stands by the crux's start. The second leap's own numbers are unchanged; the first is 15 px shorter than J6's, because J6's newer bots missed it three times running.
 
 | By touch, on J6, seeds 1-40, leaf and double known | Before (`af2672a8e`) | Now |
 |---|---|---|
