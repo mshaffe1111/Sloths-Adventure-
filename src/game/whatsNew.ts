@@ -28,6 +28,7 @@ export const WHATS_NEW: Release[] = [
       "On her tower, the view looks down to show me how high I've climbed.",
       'At the top of a vine, I step onto the ledge I was heading for.',
       "When I jump off a ledge by the top of a vine, the vine doesn't grab me now.",
+      'Tidied the ground: no more little gaps where a bank meets a step.',
     ],
   },
   {
