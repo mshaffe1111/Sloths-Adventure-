@@ -11,25 +11,30 @@ export const W5_ROWS: Readonly<Record<string, { kind: string; built: string; /**
   cream: { kind: 'cream', built: 'feast' }, jellies: { kind: 'jelly bridge', built: 'feast' }, cookies: { kind: 'cookie', built: 'feast', n: (r: { n?: number }) => r.n ?? 1 },
   cookieDrops: { kind: 'cookie drop', built: 'feast' }, beetles: { kind: 'sleeping beetle', built: 'feast' },
   posts: { kind: 'orchid post', built: 'dare' }, steam: { kind: 'teapot steam', built: 'dare' },
+  cloths: { kind: 'long cloth', built: 'rude', n: (r: object) => ('floor' in r ? 1 : 0) }, butlers2: { kind: 'rude butler', built: 'rude' },
+  thirsty: { kind: 'thirsty flower', built: 'rude' }, tugs: { kind: 'tug', built: 'rude' },
   basketRows: { kind: 'basket', built: 'dare', n: (r: { baskets: unknown[] }) => r.baskets.length },
 };
 /** what else lay.ts builds for World 5, and why none of it makes a level World 5's by itself: dressing, a find, a hop or a bounce any world
- *  has under another look (the feast's cubes, sniffed cakes, ribbons, cloths, far table and icing too: W5_FEAST_OTHER), the light */
+ *  has under another look (the feast's cubes, sniffed cakes, ribbons, cloths, far table and icing too: W5_FEAST_OTHER; the camp's tagged pots and sleepers), the light */
 export const W5_OTHER = ['light', 'lights', 'stumps', 'props', 'shy', 'carvings', 'tables', 'firefly', 'cushions', 'blooms'];
 /** the feast's built lists (w5Feast.ts FeastRow) that hold World 5's own things, and the rest of them */
 export const W5_FEAST_OWN = ['cream', 'bridges', 'cookies', 'drops', 'beetles'], W5_FEAST_OTHER = ['cubes', 'sniffs', 'ribbons', 'cloths', 'far', 'icing'];
 export type W5Built = {
+  rude?: import('./w5Rude.ts').RudeRows;
   feast?: import('./w5Feast.ts').FeastRow;
-  beds?: Array<{ x: number; y: number }>; trolleys?: Array<{ x0: number; x1: number; y: number }>; followers?: Array<{ x0: number; x1: number; y: number }>;
+  beds?: Array<{ x: number; y: number }>; trolleys?: Array<{ x0: number; x1: number; y: number; rail?: unknown }>; followers?: Array<{ x0: number; x1: number; y: number }>;
   dining?: Array<{ x0: number; x1: number; y: number; up: number; id?: number }>;
   web?: { groups?: Array<{ pads: Array<{ x: number; y: number; plat: number }> }>; silk?: Array<{ x: number; bottom: number }> };
 };
 /** World 5's own things of a BUILT stage, by beat row: one entry for each the data asks for, and whether he can come to it (validateStage's
- *  reachableIds): a bed by its soft floor; a trolley and a stretch of chairs by a hard floor along the whole of it; a dining piece and every
+ *  reachableIds): a bed by its soft floor; a trolley and a stretch of chairs by a hard floor along the whole of it
+ *  (one on a silk rail over a gap: at both ends of its run); a dining piece and every
  *  leaf by its own floor; a silk line by a floor within a jump of its foot */
 export function w5Laid(s: ReturnType<typeof generateStage>): Array<{ row: string; at: string; reached: boolean }> {
   const w = (s as { proto?: { w5?: W5Built } }).proto?.w5 ?? {};
-  const f = w.feast, d = s.dare;
+  const f = w.feast, d = s.dare, g = w.rude;
+  const floorAt = (x: number, y: number) => plats.some((p) => Math.abs(p.y - y) < 1 && x >= p.x && x <= p.x + p.width);
   const reach = new Set(validateStage(s).reachableIds);
   const plats = s.platforms.filter((p) => reach.has(p.id));
   const along = (q: { x0: number; x1: number; y: number }) => {
@@ -40,7 +45,7 @@ export function w5Laid(s: ReturnType<typeof generateStage>): Array<{ row: string
   };
   return [
     ...(w.beds ?? []).map((q) => ({ row: 'softBeds', at: `${q.x}`, reached: plats.some((p) => !!p.soft && q.x > p.x && q.x < p.x + p.width && p.y <= q.y && p.y > q.y - 120) })),
-    ...(w.trolleys ?? []).map((q) => ({ row: 'trolleys', at: `${q.x0}..${q.x1}`, reached: along(q) })),
+    ...(w.trolleys ?? []).map((q) => ({ row: 'trolleys', at: `${q.x0}..${q.x1}`, reached: q.rail ? floorAt(q.x0, q.y) && floorAt(q.x1, q.y) : along(q) })),
     ...(w.followers ?? []).map((q) => ({ row: 'chairs', at: `${q.x0}..${q.x1}`, reached: along(q) })),
     ...(w.dining ?? []).map((q) => ({ row: 'dining', at: `${q.x0}..${q.x1}`, reached: reach.has(q.id as number) })),
     ...(w.web?.groups ?? []).map((g) => ({ row: 'pads', at: `${g.pads[0].x}..${g.pads[g.pads.length - 1].x}`, reached: g.pads.every((p) => reach.has(p.plat)) })),
@@ -50,6 +55,10 @@ export function w5Laid(s: ReturnType<typeof generateStage>): Array<{ row: string
     ...(f?.cookies ?? []).filter((q) => !f!.drops.some((d) => d.cookie === q.id)).map((q) => ({ row: 'cookies', at: `${q.x}`, reached: reach.has(q.id) })),
     ...(f?.drops ?? []).map((q) => ({ row: 'cookieDrops', at: `${q.x0}..${q.x1}`, reached: reach.has(q.cookie) && reach.has(q.jelly) })),
     ...(f?.beetles ?? []).map((q) => ({ row: 'beetles', at: `${q.x}`, reached: reach.has(q.id) })),
+    ...(g?.cloths ?? []).map((q) => ({ row: 'cloths', at: `${q.x0}..${q.x1}`, reached: along(q) })),
+    ...[...(g?.pourers ?? []).map((q) => ({ x: (q.x0 + q.x1) / 2, y: q.y })), ...(g?.cuppers ?? [])].map((q) => ({ row: 'butlers2', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
+    ...(g?.thirsty ?? []).map((q) => ({ row: 'thirsty', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
+    ...(g?.tugs ?? []).map((q) => ({ row: 'tugs', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     ...(d?.posts ?? []).map((q) => ({ row: 'posts', at: `${q.x}`, reached: plats.some((p) => Math.abs(p.y - q.y) < 1 && q.x >= p.x && q.x <= p.x + p.width) })),
     ...(d?.steams ?? []).map((q) => ({ row: 'steam', at: `${q.x}`, reached: plats.some((p) => Math.abs(p.y - q.floor) < 1 && q.x >= p.x && q.x <= p.x + p.width) })),
     ...(d?.baskets ?? []).map((q) => ({ row: 'basketRows', at: `${q.x}`, reached: reach.has(q.id) })),
