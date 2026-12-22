@@ -1390,7 +1390,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const faultsP = propFaults([...props, ...beds.map((d) => ({ kind: d.piece, x: d.x, y: d.y, id: d.id, w: d.w, h: d.up }))], platforms, stumps, trolleys);
   if (faultsP.length) throw new Error(`direct level ${config.id}: props: ${faultsP.join('; ')}`);
   // (a bloom over water: a teaching pool under it, or a flag within reach before it: bloomFaults)
-  const faultsB = bloomFaults(bloomPlats, platforms, L.waterY, safeWater, checkpoints);
+  const faultsB = bloomFaults(bloomPlats, platforms, L.waterY, safeWater, checkpoints.filter((c) => !c.post)); // [ENG-W5F: a golden post is no such flag: he may pick it away]
   if (faultsB.length) throw new Error(`direct level ${config.id}: blooms: ${faultsB.join('; ')}`);
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
   const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
