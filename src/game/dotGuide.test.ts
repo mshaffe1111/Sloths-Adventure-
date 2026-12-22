@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FADE_K, GUIDE, GuideQueue, classifyLine, readMs, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
+import { FADE_K, GUIDE, GuideQueue, TIPS_GAP_MS, classifyLine, readMs, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { W5_TEACH } from './w5Kit.ts';
 import { StruggleWatch, STRUGGLE, STRUGGLE_LINES, MoveWatch, inDanger } from './dotGuideWatch.ts';
 import { helpAllows } from './dotGuideHelp.ts';
 import { emptyGuideView } from './dotGuideView.ts';
@@ -389,6 +391,59 @@ test('struggle: stuck is back and forth with no progress, never a clock (DOT-11)
   for (let t = 0; t < 40000; t += 100) assert.equal(s3.step(100, 100, 2000 - t / 40), null);
 });
 
+// (DIRECT-54, 12-22: "This way, Pokey! Try over here." while he crossed 5-4's tower the right way: it goes back left, and he had been further right and higher)
+test('struggle: a new flag is progress, whichever way the level goes to it; one who is stuck gets her within the same seconds, after a flag as before one', () => {
+  /** back and forth over `wide` px from x until she speaks (s); null: she never did in 5 minutes */
+  const stuckFor = (s: StruggleWatch, x: number, y: number, flags: number, wide = 200): number | null => {
+    for (let t = 0, at = 0, d = 1; t < 300; t += 1 / 30) {
+      at += (d * 200) / 30;
+      if (at > wide || at < 0) d = at > 0 ? -1 : 1;
+      if (s.step(1000 / 30, x + at, y, flags)) return t;
+    }
+    return null;
+  };
+  // the tower: up it he has been further right (13,000) and higher (300) already; each of its rounds goes left and back, a flag at each
+  const tower = (tell: boolean) => {
+    const s = new StruggleWatch();
+    s.restart(13000, 300);
+    let said = 0;
+    for (let round = 0; round < 6; round++) for (let k = 0; k < 4; k++) for (let i = 0; i < 60; i++) if (s.step(1000 / 30, 12600 - round * 60 + (k % 2 ? 200 - i * 3.3 : i * 3.3), 900 - round * 90, tell ? round : 0)) said++;
+    return said;
+  };
+  assert.equal(tower(true), 0);
+  assert.ok(tower(false) > 0, 'planted, the flags not told: she speaks');
+  const before = stuckFor(new StruggleWatch(), 1000, 500, 0)!;
+  const s = new StruggleWatch();
+  s.restart(5000, 100);
+  s.step(1000 / 30, 1000, 500, 3);
+  const after = stuckFor(s, 1000, 500, 3)!;
+  assert.ok(before > 0 && Math.abs(after - before) < 0.2, `${before.toFixed(1)} s, after a flag ${after.toFixed(1)} s`);
+  // (a flag heard of again is no news, and fewer of them, a run begun again, is none either)
+  const w = new StruggleWatch();
+  w.step(1000 / 30, 1000, 500, 4);
+  assert.ok(Math.abs(stuckFor(w, 1000, 500, 4)! - before) < 0.2);
+  assert.ok(Math.abs(stuckFor(w, 1000, 500, 1)! - 45) < 3, 'and never twice within 45 s');
+});
+
+test('struggle: hanging on a liana that swings him to and fro is not going back and forth; planted, not told he swings: she speaks; one who runs to and fro between two swings still gets her', () => {
+  const hang = (told: boolean) => {
+    const s = new StruggleWatch();
+    s.restart(1000, 500);
+    for (let t = 0; t < 60; t += 1 / 30) if (s.step(1000 / 30, 1000 + 170 * Math.sin((t * 2 * Math.PI) / 2.85), 500, 0, told)) return t;
+    return null;
+  };
+  assert.equal(hang(true), null);
+  assert.ok(hang(false)! < 15);
+  const s = new StruggleWatch();
+  s.restart(1200, 500);
+  let got = 0;
+  for (let i = 0; i < 30 * 60 && !got; i++) {
+    const t = i / 30, swinging = t % 12 > 9;
+    if (s.step(1000 / 30, swinging ? 1000 + 150 * Math.sin(t * 2.2) : 1000 + 90 * Math.sin(t * 1.6), 500, 0, swinging)) got = t;
+  }
+  assert.ok(got > 0 && got < 30, `${got.toFixed(1)} s`);
+});
+
 test('struggle: three kicks in a row with nothing in reach is a thumb that meant to run', () => {
   const s = new StruggleWatch();
   assert.equal(s.kick(false), null);
@@ -768,4 +823,30 @@ test('a lesson about a thing in one place: still waiting once he is past it, or 
   assert.ok(late.said === 1 && late.x! > 1200, `planted, no place: said ${late.x} px on, past the web`);
   assert.deepEqual(run({ busy: 6, place: true }), { said: 0, x: undefined, dropped: ['tip:pads'] }, 'dropped unsaid, and handed back as untaught');
   assert.deepEqual(run({ busy: 6, place: true, turn: true }).said, 0, 'he turned back: it was on the screen and is no more');
+});
+
+// ── DIRECT-51, 12-22: 5-1's trolley was never taught, 1 play in 4 ──
+test('a tip about a thing: two lines just said do not hold it back till it is old news, a third holds the next; and a hop over a gap is not its answer', () => {
+  const thing = (id: string): GuideLine => ({ key: `engine:${id}`, text: 'How polite. Flick up and hop over it.', kind: 'teach', who: 'Dot', source: 'engine', thing: true, mech: id, skill: id });
+  /** on Tips, `n` cards read 4 s apart, then the tip 10 s after the first; `hop`: he jumps on the frame it is sent and twice more: when it came up (s), null never */
+  const when = (n: number, tip: GuideLine, hop: boolean) => {
+    const q = new GuideQueue(true, TIPS_GAP_MS);
+    let jumps = 0, up: number | null = null;
+    for (let t = 0; t < 40000; t += 100) {
+      if (t % 4000 === 0 && t / 4000 < n) q.push({ key: `one${t}`, text: `Line ${t}`, kind: 'info', who: 'Dot', source: 'engine', laid: true, capMs: 2000 }, t);
+      if (t === 14000) { q.push(tip, t); if (hop) jumps++; }
+      if (hop && (t === 14100 || t === 15000)) jumps++;
+      if (q.tick(t, env({ jump: jumps }))?.line.key === tip.key && up === null) up = t / 1000;
+    }
+    return up;
+  };
+  for (const hop of [false, true]) {
+    assert.ok((when(2, thing('trolley'), hop) ?? 99) < 15, `after two lines, ${hop ? 'hopping a gap as it comes' : 'walking'}`);
+    assert.equal(when(3, thing('trolley'), hop), null, 'three lines in 30 s are enough');
+  }
+  const { thing: _t, ...plain } = thing('trolley');
+  assert.equal(when(2, plain, false), null, 'planted, no thing: never said');
+  // (its line asks for no move of the queue, though its words name one: so no jump can answer it)
+  const l = engineGuideLine(W5_TEACH.trolley, '5-1', { dot: true })!;
+  assert.deepEqual([l.key, l.thing, l.move], ['engine:w5.trolley', true, undefined]);
 });
