@@ -26,6 +26,7 @@ import { withGoals } from './goals.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
+import { JUMP_RISE } from './physics.ts';
 import { RealPlay } from './realPlay.ts';
 import { gestureMove } from './dotLines.ts';
 import { DOT_HINTS, findForStage } from './finds.ts';
@@ -474,4 +475,28 @@ test('the evening goes on: dusk to past the middle, and from the crux\'s flag on
     assert.ok(all(s, 'flags').some((q) => q.x === M.lamps) && M.lamps - light[1].over! > M.exit.x / 2);
     assert.ok(lamps.length >= 8 && lamps.every((q) => q.kind === 'lamp' && q.x > M.lamps) && lamps.some((q) => Math.abs(q.x - M.exit.x) < 200));
   }
+});
+
+test('the crux\'s climb, on Normal: a small bough and a long one, each over the one before by more than one jump and well inside two, over a real drop, so a leaf does not cross it: held from the first bough\'s end it falls short of both; the flag stands on the ledge just before', () => {
+  const s = 'normal', M = MARKS_52[s], floors = all(s, 'floors');
+  assert.deepEqual(MARKS_52.easy.climb, []);
+  const [isle, long] = M.climb, from = floors.find((q) => q.thin && q.x1 === isle.x0 - 120)!;
+  for (const [a, b] of [[from, isle], [isle, long]] as const) {
+    assert.ok(a.y - b.y > JUMP_RISE + 3 && a.y - b.y <= 151, `${a.y - b.y} px up`);
+    assert.ok(drops(s).some((d) => d.x0 === a.x1 && d.x1 === b.x0), `no drop between ${a.x1} and ${b.x0}`);
+  }
+  assert.ok(isle.x1 - isle.x0 >= 90);
+  assert.ok(all(s, 'flags').some((q) => q.x < from.x0 && from.x0 - q.x < 200));
+  played(s, () => {
+    const sim = play();
+    sim.stand(from.x1 - 120, from.y);
+    sim.p.vx = 285;
+    let t = -1;
+    for (let i = 0; i < 30 * 6 && !(t >= 0 && sim.p.y > from.y + 250); i++) {
+      if (t < 0 && sim.p.x > from.x1 - 14) t = i;
+      sim.frame({ right: true, press: i === t, jump: t >= 0 });
+      if (t >= 0 && i > t + 4 && sim.p.grounded) break;
+    }
+    assert.ok(sim.p.y > from.y + 200, `one jump and the leaf held: he stands at ${Math.round(sim.p.x)},${Math.round(sim.p.y)}`);
+  });
 });
