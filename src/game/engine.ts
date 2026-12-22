@@ -846,7 +846,7 @@ export class GameEngine {
   private airRide = 0;
   /** the eased subject the camera aims at: a re-picked anchor or a snapped body eases in, never in one frame (cameraFollow.ts repick) */
   private camRepick = newRepick();
-  /** how far the view is up for a pouring butler (px, 0 or less; updateCamera, ENG-W5G) */
+  /** how far the view is up for a pouring butler or a lip chair over him (px, 0 or less; updateCamera, ENG-W5G, ENG-W5C) */
   private camRudeY = 0;
   /** the view was lifted for a bounce (updateCamera's `lift`): its way back down is held to CAM_RISE_STEP a frame too */
   private camLifted = false;
@@ -8089,9 +8089,12 @@ export class GameEngine {
     this.camLandY += (landY - this.camLandY) * lk;
     this.camera.targetX += this.camLandX;
     this.camera.targetY += this.camLandY;
-    // (a pouring butler on the screen or about to be: up just enough that he and his pot stand clear of the progress plank, for his count must be read; eased in
-    //  and out, and never so far that Pokey's feet leave the bottom tenth. ENG-W5G)
-    const top = this.w5?.rude?.camTop({ x0: this.camera.x - 40, x1: this.camera.x + vw + 160 }) ?? null;
+    // (a pouring butler on the screen or about to be, or a lip chair on the ledge over him: up just enough that it stands clear of the progress plank, for his
+    //  count must be read and its creeping seen; eased in and out, and never so far that Pokey's feet leave the bottom tenth. One easing, the higher top of the
+    //  two: ENG-W5G's and ENG-W5C's)
+    const view5 = { x0: this.camera.x - 40, x1: this.camera.x + vw + 160 };
+    const topR = this.w5?.rude?.camTop(view5) ?? null, topC = this.w5?.chairs?.camTop(view5, p) ?? null;
+    const top = topR === null ? topC : topC === null ? topR : Math.min(topR, topC);
     const lift5 = top === null ? 0 : Math.max(Math.min(0, top - (this.viewCssH > this.viewCssW ? HUD_BAND.port : HUD_BAND.land) / this.zoom - this.camera.targetY), Math.min(0, p.y - vh * 0.9 - this.camera.targetY));
     this.camRudeY += (lift5 - this.camRudeY) * Math.min(1, dt * 3.5);
     if (Math.abs(this.camRudeY) < 0.05 && lift5 === 0) this.camRudeY = 0;
