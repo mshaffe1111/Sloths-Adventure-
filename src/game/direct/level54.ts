@@ -301,6 +301,8 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
       floors: [...(u.floors ?? []), ...(v.floors ?? []), ...(dip.floors ?? []), ...stair, ...steps, bough(at(x3 + SONG.w2), at(songW), songTop)], climbs: [...(u.climbs ?? []), ...(v.climbs ?? []), ...(dip.climbs ?? [])],
       pads: [{ id: 'sing', at: leaves(at, SONG.a0, SONG.a, TUNE_54.sing, y + HOME) }, { id: 'along', at: leaves(at, x3 + SONG.b0, SONG.b, TUNE_54.along, last.y + HOME) }],
       flags: [f(at(SONG.w1 + 22), y - SONG.up)],
+      // (one on the first high step and one on the far bough: the way he should go, and no bare run over 2,080 px)
+      petals: [petal((steps[1].x0 + steps[1].x1) / 2, steps[1].y), petal(at(x3 + SONG.w2 + SONG.end / 2), songTop)],
     };
   });
 
