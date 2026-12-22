@@ -110,7 +110,7 @@ test('where a miss costs: no creature, no wind; every gap in the ground is a rid
     assert.equal((st.zones ?? []).length, 0);
     assert.ok(!st.proto.w4 && !st.proto.cast);
     const M = MARKS_56[s];
-    const wet = [...M.rides.map((r): [number, number] => [r.x0, r.x1]), [M.boughs[0][0], M.boughs[M.boughs.length - 1][1]] as [number, number]].sort((a, b) => a[0] - b[0]);
+    const wet = [...M.rides.map((r): [number, number] => [r.x0, r.x1]), ...[M.boughs, M.last].map((g): [number, number] => [g[0][0], g[g.length - 1][1]])].sort((a, b) => a[0] - b[0]);
     const ground = all(s, 'floors').filter((q) => !q.thin).sort((a, b) => a.x0 - b.x0);
     const gaps: Array<[number, number]> = [];
     for (let i = 1, x = ground[0].x1; i < ground.length; i++) { if (ground[i].x0 > x) gaps.push([x, ground[i].x0]); x = Math.max(x, ground[i].x1); }
