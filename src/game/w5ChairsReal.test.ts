@@ -248,6 +248,37 @@ for (const s of SETTINGS) test(`a STILL chair (${s}), 5-9's empty room: the very
   assert.ok(hop.p.x >= 1650, 'over it');
 });
 
+for (const s of SETTINGS) test(`\`bow: false\` (${s}): he hops over a chair that moves and it draws just what a still one draws, call for call, till it creeps behind him; planted: with its bow it gives itself away (RED)`, () => {
+  const make = (row: { still?: true; bow?: false }) => chairToy(H.CHAIR_TOY, (q) => { const L = H.chairToyLayout(q); L.beats[0].chairs = [{ x0: 900, x1: 2100, floor: F, at: [1500], lane: 'left', ...row }]; return L; }, s);
+  const calls = (sim: RealPlay) => {
+    const out: string[] = [];
+    const ctx = new Proxy({} as Record<string, unknown>, { get: (_o, k) => (...a: unknown[]) => { out.push(`${String(k)}(${a.join(',')})`); }, set: () => true });
+    w5Of(sim).chairs.drawBack(ctx as unknown as CanvasRenderingContext2D, () => true);
+    return out.join(';');
+  };
+  /** he runs up, hops over it and stops 200 px on: how many frames the two draw differently before the moving one crouches to come */
+  const differ = (row: { bow?: false }) => {
+    const a = make({ still: true }), b = make(row);
+    let n = 0, over = false;
+    for (const sim of [a, b]) sim.stand(1200, F);
+    for (let i = 0; i < 300; i++) {
+      const pad = b.p.x < 1700 ? { right: true, ...(b.p.x > 1365 && b.p.x < 1600 ? { jump: true, press: b.p.grounded } : {}) } : {};
+      a.frame(pad); b.frame(pad);
+      over ||= b.p.x > 1600;
+      const c = chair(b);
+      if (c.phase === 'hop' || (c.away >= CHAIRS.after[s] && beatAt(w5Of(b).chairs.view[0].st.t).u > 0.78)) break;
+      if (calls(a) !== calls(b)) n++;
+    }
+    assert.ok(over, 'he went over');
+    return n;
+  };
+  assert.equal(differ({ bow: false }), 0);
+  assert.ok(differ({}) > 0, 'planted');
+  const c = make({ bow: false });
+  c.stand(1700, F);
+  assert.ok(until(c, () => chair(c).x !== 1500, 20), 'and it does move');
+});
+
 /** a double jump of every timing from the floor by the ledge, or off the wooden back: how many get up */
 function tries(up: number, s: Setting, from: 'floor' | 'back', short = 0): { ok: number; n: number } {
   const was = LADDER.ledge;
