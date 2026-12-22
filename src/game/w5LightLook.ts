@@ -10,7 +10,7 @@
 import type { LightBackdrop } from './scenery.ts';
 import { LIGHT_STEM, passPart, type LightMood, type LightStop } from './w5LightRow.ts';
 import type { W5Mood } from './w5Backdrop.ts';
-import { drawW5Sun, fillView } from './w5Look.ts';
+import { drawW5Light } from './w5Look.ts';
 
 type Rgba = readonly [number, number, number, number];
 interface MoodLook {
@@ -54,11 +54,7 @@ export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: numb
   const down = passPart('sun', k), up = 1 - passPart('sun', 1 - k);
   // (the sun goes in the passage's first part, and comes back in its last)
   const sun = MOOD_LOOK[a].sun * (1 - down) + MOOD_LOOK[b].sun * up;
-  ctx.save();
-  if (sun > 0.004) drawW5Sun(ctx, vw, vh, t, sun, 'sun');
-  fillView(ctx, wash(ctx, a, b, k), vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
-  if (sun > 0.004) drawW5Sun(ctx, vw, vh, t, sun, 'beams');
-  ctx.restore();
+  drawW5Light(ctx, vw, vh, { sun: sun > 0.004 ? sun : 0, wash: wash(ctx, a, b, k) }, t);
 }
 
 /** the backdrops to hold for the light shown: `pair` is the stop whose set and the next one's are held, `s` where the light is */

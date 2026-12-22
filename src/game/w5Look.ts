@@ -1500,25 +1500,25 @@ export function drawPennant(ctx: CanvasRenderingContext2D, x: number, ground: nu
 }
 
 /** the golden afternoon (5-1 to 5-3), the dusk and the misty violet twilight: a wash over the whole view, never night */
-export function drawW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: number, mood: 'gold' | 'dusk' | 'twilight', t: number) {
-  ctx.save();
-  if (mood === 'gold') drawW5Sun(ctx, vw, vh, t, 1, 'sun');
-  // (the wash runs from the top left corner to (0.4 vw, vh))
-  fillView(ctx, cachedLinearGradient(ctx, 0, 0, 1, 0, W5_LIGHT[mood]), vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
-  if (mood === 'gold') drawW5Sun(ctx, vw, vh, t, 1, 'beams');
-  ctx.restore();
-}
-
-/** the gold afternoon's low sun (its glow, under the wash) and its beams (over it), at strength `a` (1: the gold of the live stages) */
-export function drawW5Sun(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number, a: number, part: 'sun' | 'beams') {
+export function drawW5Light(ctx: CanvasRenderingContext2D, vw: number, vh: number, mood: 'gold' | 'dusk' | 'twilight' | { sun: number; wash: CanvasGradient }, t: number) {
+  // (ENG-LIGHT: a light row passes its own wash, and how much of the gold afternoon's sun is left: w5LightLook.ts)
+  const row = typeof mood === 'object' ? mood : null;
+  const sun = row ? row.sun : mood === 'gold' ? 1 : 0;
   const alpha = ctx.globalAlpha;
-  ctx.globalAlpha = alpha * a;
-  if (part === 'sun') {
+  ctx.save();
+  if (sun > 0) {
     // the low sun from the upper left: a warm glow screened over the view (it lightens and warms, never muddies the lilac)
+    ctx.globalAlpha = alpha * sun;
     ctx.globalCompositeOperation = 'screen';
     fillView(ctx, cachedRadialGradient(ctx, 0, 0, 0, 0, 0, 1, W5_SUN), vw, vh, vw * 0.1, -vh * 0.1, 0, Math.max(vw, vh) * 1.1);
-  } else {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = alpha;
+  }
+  // (the wash runs from the top left corner to (0.4 vw, vh))
+  fillView(ctx, row ? row.wash : cachedLinearGradient(ctx, 0, 0, 1, 0, W5_LIGHT[mood as 'gold' | 'dusk' | 'twilight']), vw, vh, 0, 0, Math.atan2(vh, vw * 0.4), Math.hypot(vw * 0.4, vh));
+  if (sun > 0) {
     // long, soft sunbeams slanting down through the canopy (one gradient, laid at each beam at the fill, running (0.35 vh, vh) along it)
+    ctx.globalAlpha = alpha * sun;
     ctx.globalCompositeOperation = 'lighter';
     ctx.fillStyle = cachedLinearGradient(ctx, 0, 0, 1, 0, W5_BEAM);
     for (let i = 0; i < 3; i++) {
@@ -1537,8 +1537,7 @@ export function drawW5Sun(ctx: CanvasRenderingContext2D, vw: number, vh: number,
       ctx.restore();
     }
   }
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.globalAlpha = alpha;
+  ctx.restore();
 }
 
 /**
@@ -1557,7 +1556,7 @@ const W5_LIGHT: Record<'gold' | 'dusk' | 'twilight', readonly (readonly [number,
 const W5_SUN = [[0, 'rgba(255, 206, 110, 0.5)'], [0.5, 'rgba(255, 190, 110, 0.2)'], [1, 'rgba(255, 180, 120, 0.06)']] as const;
 const W5_BEAM = [[0, 'rgba(255, 226, 150, 0.12)'], [1, 'rgba(255, 226, 150, 0)']] as const;
 /** the view (0, 0, vw, vh) filled with a unit gradient laid at (x, y), turned by ang and scaled by s */
-export function fillView(ctx: CanvasRenderingContext2D, g: CanvasGradient, vw: number, vh: number, x: number, y: number, ang: number, s: number) {
+function fillView(ctx: CanvasRenderingContext2D, g: CanvasGradient, vw: number, vh: number, x: number, y: number, ang: number, s: number) {
   ctx.beginPath();
   ctx.rect(0, 0, vw, vh);
   ctx.save();
