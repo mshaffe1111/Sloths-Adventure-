@@ -22,7 +22,7 @@ let vout = '';
 vite.stdout.on('data', (d) => (vout += d));
 vite.stderr.on('data', (d) => (vout += d));
 for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--js-flags=--expose-gc'] });
 const errors = [];
 let bad = 0;
 try {
@@ -32,11 +32,11 @@ try {
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 300)));
   page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errors.push(`console: ${m.text().slice(0, 300)}`); });
   await page.addInitScript(() => {
-    const seen = (window.__drawn = new Map()), ids = new WeakMap();
+    const seen = (window.__drawn = new Map()), ids = new WeakMap(), refs = (window.__refs = []);
     let n = 0;
     const d = CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage = function (src, ...a) {
-      if (!ids.has(src)) ids.set(src, ++n);
+      if (!ids.has(src)) { ids.set(src, ++n); refs.push(new WeakRef(src)); }
       const w = src.naturalWidth || src.width || 0, h = src.naturalHeight || src.height || 0;
       seen.set(ids.get(src), { kind: src instanceof HTMLImageElement || (window.ImageBitmap && src instanceof ImageBitmap) ? 'sheet' : 'canvas', name: (src.src || '').split('/').pop().slice(0, 50), w, h });
       return d.call(this, src, ...a);
@@ -67,7 +67,7 @@ try {
     await page.evaluate(() => window.__drawn.clear());
     const w = await page.evaluate(() => window.__engine().currentStage.config.levelWidth);
     const at = [], here = new Map();
-    let peak = 0;
+    let peak = 0, held = 0, heldAt = 0;
     for (const f of PLACES) {
       at.push(await page.evaluate((x) => {
         const e = window.__engine(), hard = e.platforms.filter((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && !q.soft && q.width > 60);
@@ -82,13 +82,16 @@ try {
       const now = await page.evaluate(() => { const l = [...window.__drawn]; window.__drawn.clear(); return l; });
       peak = Math.max(peak, mb(now.map((q) => q[1]), 'canvas'));
       for (const [k, v] of now) here.set(k, v);
+      // (HELD: every picture ever drawn that is still alive after a full collection, sheets and canvases together: what the game truly keeps)
+      const live = await page.evaluate(async () => { for (let i = 0; i < 3; i++) { window.gc(); await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); } return window.__refs.reduce((a, r) => { const q = r.deref(); return a + (q ? (q.naturalWidth || q.width || 0) * (q.naturalHeight || q.height || 0) * 4 : 0); }, 0) / 1048576; });
+      if (live > held) { held = live; heldAt = at[at.length - 1]; }
     }
     const drawn = [...here];
     for (const [k, v] of drawn) all.set(k, v);
     const l = drawn.map((q) => q[1]);
     const errs = errors.slice(e0);
     if (errs.length) bad++;
-    console.log(`${toy} ${orient} opened, stood at ${at.join(' ')}; sheets ${mb(l, 'sheet')} MB, baked ${mb(l, 'canvas')} MB (one place at most ${peak}); errors ${errs.length}${errs.length ? ' ' + JSON.stringify(errs.slice(0, 3)) : ''}`);
+    console.log(`${toy} ${orient} opened, stood at ${at.join(' ')}; sheets ${mb(l, 'sheet')} MB, baked ${mb(l, 'canvas')} MB (one place at most ${peak}); HELD at most ${held.toFixed(1)} MB, at x ${heldAt}; errors ${errs.length}${errs.length ? ' ' + JSON.stringify(errs.slice(0, 3)) : ''}`);
   }
   const l = [...all.values()];
   console.log(`ALL TOYS TOGETHER ${orient}: sheets ${mb(l, 'sheet')} MB (${l.filter((q) => q.kind === 'sheet').length}), baked ${mb(l, 'canvas')} MB`);
