@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""
+The painted sky over a World 5 forest, joined to it (ENG-LIGHT, 12-22; the lead: "a straight soft line right across the screen just under the HUD").
+
+Upright, the room over the far strip is its painted sky (scenery.ts SKY_OVERLAP: the sky's last rows fade over the strip's first twentieth). The evening's sky
+(w5dusk1) ended in a band of ruled lines and a pale edge, with the strip's clouds cut off flat under it; the afternoon's (w5) the same, fainter.
+Here the sky goes on up out of the strip itself: over the join it is the strip's own first rows, folded upward and softer the higher they go, and
+passes into the old sky above. Rows are at one scale in both pictures, so nothing moves.
+
+  python3 tools/art/w5/skyjoin.py w5dusk1 w5        (writes src/assets/backdrops/<set>-sky.webp in place; run it on the ORIGINAL pictures only)
+"""
+import sys
+import numpy as np
+from PIL import Image, ImageFilter
+
+D = 'src/assets/backdrops/'
+OVERLAP = 0.05   # scenery.ts SKY_OVERLAP
+REACH = 0.7      # how much of the sky, from the join up, the strip's own colours take to be gone
+CLEAN = 0.30     # of the old sky, only its rows over this share are clean of the ruled band; the lowest of them is carried down under the passage
+
+
+def blur_x_wrapped(a, r):
+    """a gaussian blur that meets itself at the picture's sides (the strip repeats)"""
+    p = int(r * 3) + 2
+    w = a.shape[1]
+    p = min(p, w)
+    b = np.concatenate([a[:, -p:], a, a[:, :p]], axis=1)
+    im = Image.fromarray(np.clip(b, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r))
+    return np.asarray(im).astype(float)[:, p:p + w]
+
+
+def join(name):
+    far = np.asarray(Image.open(f'{D}{name}-far.webp').convert('RGB')).astype(float)
+    sky0 = Image.open(f'{D}{name}-sky.webp').convert('RGBA')
+    sky = np.asarray(sky0).astype(float)
+    h, w = sky.shape[:2]
+    fh = far.shape[0]
+    assert far.shape[1] == w, (name, far.shape, sky.shape)
+    over = round(fh * OVERLAP)          # the sky's last rows lie over the strip's first
+    top = h - over                      # the sky row at which the strip's own top is
+    # the strip folded up over its own top: row y of the sky shows strip row |y - top|
+    ys = np.abs(np.arange(h) - top)
+    ys = np.minimum(ys, fh // 3)
+    fold = far[ys]
+    # softer the higher it goes: a few blurs, passed between by height
+    radii = [0, 8, 24, 56, 100]
+    at = [0.0, 0.035, 0.11, 0.25, 0.55]
+    levels = [fold] + [blur_x_wrapped(fold, r) for r in radii[1:]]
+    up = np.clip((top - np.arange(h)) / top, 0, 1)      # 0 at the join .. 1 at the sky's own top
+    soft = np.zeros_like(fold)
+    for i in range(h):
+        u = up[i]
+        j = max(0, min(len(at) - 2, int(np.searchsorted(at, u, side='right')) - 1))
+        k = min(1, (u - at[j]) / (at[j + 1] - at[j]))
+        soft[i] = levels[j][i] * (1 - k) + levels[j + 1][i] * k
+    # the old sky, its ruled rows replaced by the lowest clean ones, much blurred
+    clean = sky[:, :, :3].copy()
+    c = int(h * CLEAN)
+    tone = blur_x_wrapped(clean[max(0, c - 60):c], 40).mean(axis=0, keepdims=True)
+    fade = np.clip((np.arange(h) - (c - 70)) / 70, 0, 1)[:, None, None]
+    clean = clean * (1 - fade) + tone * fade
+    m = np.clip(up / REACH, 0, 1)
+    m = (m * m * (3 - 2 * m))[:, None, None]
+    rgb = soft * (1 - m) + clean * m
+    out = np.dstack([np.clip(rgb, 0, 255), sky[:, :, 3]]).round().astype('uint8')
+    # (all solid but the last rows, which fade over the strip as before)
+    Image.fromarray(out, 'RGBA').save(f'{D}{name}-sky.webp', quality=92, method=6)
+    print(name, sky.shape, 'join at row', top)
+
+
+for n in sys.argv[1:]:
+    join(n)
