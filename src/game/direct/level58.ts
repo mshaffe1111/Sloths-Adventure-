@@ -147,7 +147,9 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     flower(at(1840), 1140, st.slice(5), { phase: paced(1260), pool: { x0: at(1560), x1: at(2170) } });
     up.forEach(([dx, y], i) => petal(at(dx), y, i % 2 ? 100 : 74));
     petal(at(120), 1010); petal(at(1120), 1040, 60); petal(at(1280), 1040, 60); petal(at(2280), 1080);
-    say(at(420), LINES_58.stare, 'Dot'); say(at(1920), LINES_58.stare2, 'Dot');
+    say(at(420), LINES_58.stare, 'Dot');
+    // (the answer on the far bank: on a fresh save the boughs' own lesson cuts the first half short, and it needs the room to come back before this one)
+    say(at(2580), LINES_58.stare2, 'Dot');
     x = at(2440); b.x1 = x;
   }
 
@@ -208,9 +210,10 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     const ys = [1285, 1250, 1212];
     flower(marks.dark, 1290, ys.map((y, i) => ({ x: x + OFF + W / 2 + i * APART, y: Y(y) })), { dark: true });
     x += OFF + 3 * APART;
-    // (once the small light has gone, 10.6 s after it came: laid so far on that he is seldom there before it has, and never hears the answer first)
-    const seen = x + 830;
-    say(seen, LINES_58.light, 'Pokey', 'moon:light-gone'); say(seen + NEXT_LINE, LINES_58.light2, 'Dot', 'moon:light-gone');
+    // (once the small light has gone, 10.6 s after it came: every bot saw it go between x 17092 and 17408, and this is laid past that. By place, not on
+    //  the moment 'moon:light-gone': a line on a moment is dropped once the moment's place is off the screen, and the answer never came; 12-22)
+    const seen = x + 1000;
+    say(seen, LINES_58.light, 'Pokey'); say(seen + NEXT_LINE, LINES_58.light2, 'Dot');
     road(340, 1200, 220);
     const x0 = x;
     if (easy) {
